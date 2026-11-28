@@ -23,6 +23,8 @@ checked and what you couldn't check.
 - `npm run test:season`: bots play whole seasons of the city (racing stubbed) and report crashes, dead ends, and how the money
   and the heat ran. `node tests/season.mjs 40 --list` plays more and lists every dialog seen.
 - `npm run test:talk`: checks the function that writes the characters' live lines, without the network.
+- `npm run test:lines`: checks what the city's people say and do (`src/city/lines/*.json`): shape, every condition and effect,
+  people, places and pictures named, sizes, and the content rules. Run it after editing any of those files.
 - `npm run test:art`: checks the photographs on the server side without Netlify or the network: the list of pictures and what
   their prompts must and must not say, made-once-and-kept, the lock, giving up after failures, and the call to the image model.
 - `npm run test:photo`: plays the city with photographs in headless Chrome against a stand-in server with placeholder
@@ -55,8 +57,8 @@ checked and what you couldn't check.
   - `bridge.js`: everything the city needs from the racing, as `window.HS`, and the switch between the city's garage and
     tour and free play's (`cityOn`, `cityOff`, `PKEY`). See Side Hustle City below.
 - `src/city/`: Side Hustle City. `city.js` is one closure of its own, built to `dist/js/city.js` and loaded after the
-  game. `build.mjs` joins `art.js`, `photo.js`, `ui.js`, `hustle.js`, `life.js`, `street.js` and `talk.js` into it at their `//@name`
-  lines, and `cast.json` at `/*@cast*/`, so they all share its scope. **Do not join it into the game's scope**: it has its own `stage`, `reset`, `render`, `tick`, `log`, `S`, `P`, `L`.
+  game. `build.mjs` joins `art.js`, `photo.js`, `ui.js`, `hustle.js`, `life.js`, `street.js`, `talk.js`, `cut.js` and `folk.js` into it at
+  their `//@name` lines, `cast.json` at `/*@cast*/` and every `lines/*.json` at `/*@lines*/` (in folk.js), so they all share its scope. **Do not join it into the game's scope**: it has its own `stage`, `reset`, `render`, `tick`, `log`, `S`, `P`, `L`.
   `city.css` and `city.html` are put into a `<template id="cityT">` in the page (`/*@citycss*/`, `<!--@city-->`), which
   the script copies into a shadow root on `<div id="city">`, so the city's styles and the race's cannot meet.
 - `netlify/functions/`: `talk.mts` (live lines), `art.mts` (serves the photographs) and `artmake.mts` (makes them, in the
@@ -77,7 +79,8 @@ to the built hull they replace.
 ## Side Hustle City
 
 The main game. A season in a city: $200, a studio apartment, a bare ski, rent every week, jobs, hustles, heat and
-cops, and eight people (Rosa, Nia, Dex, Marcus, Sal, June, Tommy, Kowalski, all invented) who each hold a bond with you
+cops, and sixteen people (Rosa, Nia, Dex, Marcus, Sal, June, Tommy, Kowalski, and since the third pass Lena, Fitz, Carol,
+ Reyes, Pike, Theo, Benny and Hale, all invented) who each hold a bond with you
 and a trust in you that move separately, remember what you did, text you for help, and talk to each other. It is
 written for adults: crime, drinking, fights, dating that fades to black. The racers on the water are the real roster;
 none of them is a character in the city.
@@ -111,8 +114,7 @@ none of them is a character in the city.
   bond and trust, where each one is now. **You** (`youView`): the aim, money, skills, your life, the street log, Free play
   and New life. The **phone** (`phoneView`, `PH`): Messages, Clout, Runner, Bank, News, Map, and Pike the lawyer once the
   heat is on. Dialogs come up from the bottom and show the face of whoever they're about (`whoOf`).
-- **Faces** (`FACE`, `face(k, mood, size)` in art.js): every person, plus Reyes, Vance, Lena, Fitz, Carol, the IA woman and
-  a generic crew, drawn from a spec, with four expressions (up, flat, down, cold). All original.
+- **Faces** (`FACE`, `face(k, mood, size)` in art.js): every person, plus Vance, the IA woman and a generic crew, drawn from a spec, with four expressions (up, flat, down, cold). All original.
 - **Who is where** (`SCHED`, `where(k)` in ui.js): each person keeps hours across the city. Talk buttons per place are gone;
   you talk to whoever is there. Marcus has to be at the ramp for a drag run.
 - **Pop-ups** (`snap`, `deltas`, `toast`, `did1`): every tap that does something is wrapped in a before and after snapshot;
@@ -173,9 +175,11 @@ none of them is a character in the city.
 
 The city's places and people are photographs where one exists, and the drawings in art.js everywhere else.
 
-- **What they are.** 65 pictures (`CATALOG` in `netlify/lib/art.mts`): each place by day and by night, four homes (bare studio,
-  furnished studio, one-bedroom, lake house), a block party, fight night, race day and the boat show, and a portrait of each
-  of the eight people in each of four moods plus Reyes, Vance, Carol, the IA woman and a generic crew. Night pictures, events
+- **What they are.** 105 pictures (`CATALOG` in `netlify/lib/art.mts`; 65 until the third pass): each place by day and by
+  night, four homes (bare studio, furnished studio, one-bedroom, lake house), a block party, fight night, race day and the
+  boat show, ten backdrops for dates and missions (pier, Marisol's, the taco truck, a rooftop, the river, county, Hale's boat,
+  the precinct, an alley, an apartment), and a portrait of each of the sixteen people in each of four moods plus Vance, the
+  IA woman and a generic crew. Night pictures, events
   and moods are made by editing the first picture (`from`), so a place stays the same place and a face the same person.
 - **How they are made.** By an image model (Gemini, `MODELS`, `HS_ART_MODEL` to override) through Netlify's AI Gateway, so
   there is no key anywhere. `POST /api/art-make {key}` (artmake.mts, a background function, because a picture can take longer
@@ -198,14 +202,44 @@ The city's places and people are photographs where one exists, and the drawings 
   the next; a face that has still to load fades in over the drawing. You has the Photos/Drawn switch (`shc.photo`), a count,
   the latest failure, "Make the rest now" (every picture at once, about ten minutes with the game open) and a sheet of every
   picture made (`photoWall`). The map and the icons stay drawn.
+- **Story scenes** (third pass, Dustin's call on Nov 28 2026 to drop "no recognizable people in place photos" for them): one
+  photograph per story beat and per date, of the people of the city in the place, made from the place's photograph plus
+  their portraits as reference pictures (`refs`), so they look like themselves. build.mjs (`scenePics`) picks the first panel
+  with people in it, puts its key (`x-` and a hash of the beat or date id) on the scene's panels as `pic`, and writes
+  `netlify/lib/scenes.json`, which art.mts turns into catalog entries. `make` makes a scene's place and portraits first. The
+  player is never in shot: the camera is their eyes. A beat's photograph is asked for quietly as soon as the beat shows.
 - **Rules for the prompts.** Every person is an invented adult with a stated age; no real people, no one from the roster, no
-  brands or logos, nothing sexual, no recognizable faces in the places. tests/art.mjs checks the words; do not loosen them.
+  brands or logos, nothing sexual; scenes add fully clothed and nothing suggestive; places other than story scenes still show
+  nobody recognizable. tests/art.mjs checks the words; do not loosen them.
 - **Proven and not.** Making works on the live site: the first pictures were made there on Nov 28 2026 (the diner by day
   and night, Rosa, Nia, Dex), about 10 to 15 seconds each, and they are served through the Image CDN as planned. Only the
   diner by day and Rosa's small portrait have been looked at. The rest are made as people play, or all at once from You,
-  "Make the rest now", which Dustin presses himself because it spends his credits. Once all 65 exist, review every one
+  "Make the rest now", which Dustin presses himself because it spends his credits. Once all exist, review every one
   (You, "See all") and fix a bad one by changing its prompt. The sandbox still cannot reach the gateway, and deploy previews
   sit behind the Netlify login, so pictures can only be made and seen on the live site.
+
+### People, conversations and cutaways (third pass)
+
+- **What people say and do is data**: `src/city/lines/<person>.json` (plus `street.json`), read by `folk.js`, checked by
+  `tools/lines-check.mjs` (`npm run test:lines`). Each file has `greet` (opening lines per stage 0-3 and mood), `chats`
+  (conversations: `ask`, their `line`, 2-3 replies with reactions and effects; two unused ones show as things to say, one
+  counts a day per person, `st -1` ones help you back from "done with you"), `beats` (a personal story arc, each beat a
+  cutaway waiting at a place and hour, or `ev` beats that come to you, rolled each morning by `folkDay`), `dates` (people
+  with `rom` in cast.json: a first date and two of each plan in `PLANS`), `texts` (joined into `ASK`) and `epi` (epilogue).
+  Conditions (`when`) and effects (`fx`) are a fixed vocabulary: `whenOk` and `fxDo` in folk.js are the whole of it, and the
+  checker refuses anything else. Story flags live in `S.f` (name: day set), finished beats in `S.bt`, written street
+  encounters' last day in `S.se`; per person `cs` (chats had), `dv` (date scenes seen), `gl` (last greeting), `chat` (day).
+- **Cutaways** (`cut.js`): any dialog can carry a picture (`modal(t, x, ch, lock, o)`, `o = {bg, h, who, o, full}`): one of the
+  nine places drawn by `scene()`, or a set drawn by `setArt()` (pier, Marisol's, the taco truck, a rooftop, the river, county,
+  Hale's boat, the precinct, an alley, an apartment, black for the cut away), with faces along the bottom and the place's
+  photograph over the drawing when there is one. `cut(title, panels, end)` plays panels full screen, one dialog each, with
+  Skip and Next; the last panel carries the choices. Older story dialogs get a picture from their title (`CINE`). Nights cut
+  to black: the checker makes every `first` and `stay` date end on a black panel.
+- **Romance is for anyone with `rom`** (Nia, June, Lena, Reyes, Theo, Benny): asked out and taken out where they are
+  (`romActs`, `dating()`); being caught with two, the stranger at the bar and jail apply to all of them.
+- **Writing rules** (the checker catches the words; a person has to catch the rest): adults only, nothing sexual (a kiss is
+  the limit, nights cut to black), no one from the real roster, no real brands or places, no real-world how-to, no slurs,
+  the player never gendered or named, no em dashes. Do not loosen the checker's lists.
 
 ## Modes
 

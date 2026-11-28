@@ -1,0 +1,1588 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Sal looks up from a stack of twenties and smiles like a headwaiter. \"Welcome. Everything here is for sale, including advice, which is the expensive part.\"",
+    "Sal is whistling something tragic and cheerful at once. \"Buying or selling? Either way, you've found the right man.\"",
+    "\"Come in, come in.\" Sal waves you toward the cases. \"Nothing bites. Except the prices, a little.\""
+   ],
+   "flat": [
+    "Sal doesn't look up from the watch in his hand. \"One moment. I'm finding out what this watch has been lying about.\"",
+    "Sal turns a tray of rings so the tags face you. \"Browse. Looking is free. Dropping is not.\"",
+    "Sal is writing in a ledger in handwriting so perfect it looks printed. He finishes the line before he looks up."
+   ],
+   "down": [
+    "Sal is wrapping a wedding band in tissue with great care. He holds up one finger, very politely. Somehow it's a threat.",
+    "Sal counts the register twice. \"If you're here to sell me a sad story, I already have one in stock.\"",
+    "Sal is very quiet today, and very courteous, which the regulars know to be afraid of."
+   ]
+  },
+  "1": {
+   "up": [
+    "\"Ah. My favorite walk-in.\" Sal pulls the stool out from behind the counter for you.",
+    "Sal is conducting the big aria with a pen. He doesn't stop. He nods you in on the beat.",
+    "\"You're in luck. A man just pawned a trumpet and I'm in a generous mood. That will pass. Quickly, talk.\""
+   ],
+   "flat": [
+    "Sal nods at you over a guitar he's pricing. \"Look at this. A man brought me his dreams and wanted forty dollars.\"",
+    "\"You again. Good. Repeat business is the only kind I trust.\"",
+    "Sal slides the loupe up onto his forehead like a pair of reading glasses. \"Speak. I'm listening and appraising at the same time.\""
+   ],
+   "down": [
+    "Sal's voice is soft on the phone. \"No. No, I understand completely.\" He hangs up and smiles at you. It's a terrible smile.",
+    "Sal polishes the same ring for the third time. \"Some days the city sells me nothing but grief, and grief doesn't move.\"",
+    "\"Forgive me,\" Sal says, \"I'm in a mood. My nephew alphabetized the watches.\""
+   ]
+  },
+  "2": {
+   "up": [
+    "Sal comes around the counter to shake your hand with both of his. \"Espresso? I had the machine fixed by a man who owed me.\"",
+    "\"There's my associate.\" Sal says the word like he's been saving it.",
+    "Sal is humming and pricing a mandolin at a number that makes you laugh. \"Everybody laughs. Then somebody pays it.\""
+   ],
+   "flat": [
+    "Sal slides out the good stool, the one with the cushion. \"Sit. I want an opinion I don't have to pay for.\"",
+    "Sal is reading the obituaries through the loupe. \"Professional interest. Estates.\" He folds the page for you anyway.",
+    "\"Close the door behind you, the cold air is for customers.\" He means you're not one. He means it nicely."
+   ],
+   "down": [
+    "Sal flips the sign to CLOSED when you come in and doesn't explain. He wanted company for ten minutes.",
+    "\"My sister called,\" Sal says, before you ask. \"Family is a loan you can never call in.\"",
+    "Sal is sitting on the customer's side of his own counter. You've never seen him there. He looks smaller from that side."
+   ]
+  },
+  "3": {
+   "up": [
+    "There's an espresso waiting for you on a saucer with a twist of lemon. \"I took the liberty. I always take the liberty.\"",
+    "\"Enter, stage left,\" Sal announces to the empty shop, and gives you a small, perfect bow.",
+    "Sal holds up a gold watch. \"Guess. Within twenty dollars and I'll tell you a secret about Carol.\" You'll never get within twenty dollars."
+   ],
+   "flat": [
+    "Sal hands you the loupe without a word and points at a watch. He wants to know if you can see it yet. You can.",
+    "Sal locks the register when you walk in, then unlocks it again. \"Habit. Not with you.\"",
+    "\"Good. Mind the counter. I have to call my sister and I need someone to roll my eyes at.\""
+   ],
+   "down": [
+    "Sal pours two small glasses of something from the drawer under the counter. \"Don't tell Carol. She thinks I quit. I did. Today I'm starting again.\"",
+    "Sal doesn't look up, but he moves the stool out with his foot. That's how you know it's bad.",
+    "\"Sit with me,\" Sal says. \"Don't talk. Just be someone who isn't selling anything.\""
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "sal_c_square",
+   "st": -1,
+   "stx": 0,
+   "mood": "cold",
+   "ask": "\"I want to square things, Sal.\"",
+   "line": "\"Square.\" Sal sets down the loupe. \"A square has four equal sides. What we have is a triangle, and you're the short one.\"",
+   "opts": [
+    {
+     "t": "\"Then tell me what it costs.\"",
+     "r": "\"Finally, a sentence I understand.\" He writes on the back of a pawn ticket. It isn't a number. It says: time. \"Come back in a week. Buy something.\"",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"I'm sorry. I mean that.\"",
+     "r": "\"Sorry is a currency with no exchange rate.\" But he takes his hand off the register.",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"You don't scare me, Sal.\"",
+     "r": "\"I've never tried to.\" He goes back to the watch. \"Fear is a customer's own business. I only deal in what I can price.\"",
+     "fx": {
+      "t": -2
+     }
+    }
+   ],
+   "when": {
+    "tx": 30
+   }
+  },
+  {
+   "id": "sal_c_rosa2",
+   "st": -1,
+   "stx": 0,
+   "when": {
+    "q": {
+     "rosa": 2
+    }
+   },
+   "ask": "\"No hard feelings about Rosa?\"",
+   "line": "\"Hard feelings are for amateurs. I have soft feelings and a very long memory.\" He smiles. \"You cut my note in half, in my own shop, with my own pen. I'm still impressed. That's the problem.\"",
+   "opts": [
+    {
+     "t": "\"She'd have lost everything.\"",
+     "r": "\"She'd have lost a diner. Everyone loses a diner eventually. I've watched forty of them die.\" He sighs. \"But hers has good pie. Fine. Fine.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"I'd do it again.\"",
+     "r": "\"I know. That's why I respect you. It's also why I'm counting my spoons.\"",
+     "fx": {
+      "b": 2,
+      "t": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_aria",
+   "st": 0,
+   "ask": "\"What's that you're whistling?\"",
+   "line": "\"The tenor's last aria. He's in a prison, it's dawn, they're going to shoot him in an hour, and he sings about the stars.\" Sal smiles. \"Very relatable, in my line of work.\"",
+   "opts": [
+    {
+     "t": "\"Does he get away?\"",
+     "r": "\"Nobody gets away in opera. That's why I like it. It's honest about the ending.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Sounds depressing.\"",
+     "r": "\"Depressing is a rent increase. This is tragedy. Tragedy has costumes.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Whistle me another one.\"",
+     "r": "He does, softly, a whole minute, polishing a ring the entire time. A man browsing the guitars stops to listen. Sal doesn't charge him for it.",
+     "fx": {
+      "b": 4,
+      "mood": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_goldline",
+   "st": 0,
+   "ask": "\"Why's it called Gold Line?\"",
+   "line": "\"It was a jewelry store before it was this. Same counter, same glass, same families. First they bought here. Now they sell back.\" He polishes the case. \"I kept the name. The name never lost value.\"",
+   "opts": [
+    {
+     "t": "\"That's bleak.\"",
+     "r": "\"It's a cycle. Bleak is when the cycle stops.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Who ran it before you?\"",
+     "r": "Sal looks at the framed license on the wall a moment longer than he needs to. \"Someone with better taste in customers.\" That's all you get.",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"How much for the sign?\"",
+     "r": "\"More than you have. More than anyone has.\" He says it lightly, and he means every word.",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_rules",
+   "st": 0,
+   "ask": "\"Any rules in this shop?\"",
+   "line": "\"Two. I don't buy anything still warm, and I don't sell anything I'd be sad to read about.\" He straightens a tag. \"There's a third, but I break it so often it would embarrass us both.\"",
+   "opts": [
+    {
+     "t": "\"What's the third?\"",
+     "r": "\"Never lend to someone I like.\" He looks at you pleasantly. \"So far you're safe.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"What counts as still warm?\"",
+     "r": "\"If the owner might come through that door looking for it before lunch.\" He glances at the door. \"Today, nobody. Today is a lovely day.\"",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Rules are for people who get caught.\"",
+     "r": "\"No. Rules are for people who want to be in business next year.\" He goes back to his ledger. You've lost a little value.",
+     "fx": {
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_rosa5",
+   "st": 0,
+   "when": {
+    "q": {
+     "rosa": 5
+    }
+   },
+   "ask": "\"How's the diner business?\"",
+   "line": "Sal winces, small and genuine. \"I've learned three things. Eggs go bad. Carmine can't flip them before they do. And Rosa, waiting tables in what used to be hers, is the most frightening thing I've ever seen.\"",
+   "opts": [
+    {
+     "t": "\"Sell it back to her.\"",
+     "r": "\"For three thousand, the note is anyone's. I'm sentimental, but at a price.\" He looks out the window toward Lucky's. \"Soon, ideally. The coffee is costing me customers.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"You wanted it.\"",
+     "r": "\"I wanted to win. Nobody tells you winning comes with a deep fryer.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_v6",
+   "st": 0,
+   "when": {
+    "v": 6
+   },
+   "mood": "cold",
+   "ask": "\"Business good on your end, Sal?\"",
+   "line": "\"You work for a man who wanted my mother's name.\" Sal doesn't stop polishing. \"I'll buy your crates, because I'm a professional. I'll never ask how you are, because I'm also a person.\"",
+   "opts": [
+    {
+     "t": "\"It's just business.\"",
+     "r": "\"Yes. That's what makes it so ugly.\"",
+     "fx": {
+      "t": -2
+     }
+    },
+    {
+     "t": "\"I didn't have a choice.\"",
+     "r": "\"Everyone had a choice. Dex had one too. He chose to trust you.\" Sal sets the ring down very gently, like it might break.",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_rosa0",
+   "st": 1,
+   "when": {
+    "met": "rosa",
+    "q": {
+     "rosa": 0
+    },
+    "dayx": 20
+   },
+   "ask": "\"Are you really taking Rosa's diner?\"",
+   "line": "\"I'm not taking anything. I'm collecting. The difference is paperwork.\" He folds his hands. \"She borrowed two thousand to keep the lights on. The lights are on. I'm told they're lovely.\"",
+   "opts": [
+    {
+     "t": "\"She feeds half the block on credit.\"",
+     "r": "\"Then she understands loans better than anyone.\" But he looks down at the ledger a moment longer than he has to.",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"What would it take to back off?\"",
+     "r": "\"Money, or a better argument than money. I've yet to hear the second one.\" He smiles. \"I'm always listening.\"",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Good. She's a terrible businesswoman.\"",
+     "r": "\"She's a wonderful cook and a terrible businesswoman. I'm a terrible cook and a wonderful businessman. Together we'd be unbeatable. She says I can drop dead.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_rosa1",
+   "st": 1,
+   "when": {
+    "q": {
+     "rosa": 1
+    }
+   },
+   "ask": "\"Rosa's paid up, then.\"",
+   "line": "\"Paid in full, on time, by a third party. My favorite kind of sad story, the kind with a check.\" He pats the register. \"You'll forgive me if my nephew drives past now and then. He likes the pie.\"",
+   "opts": [
+    {
+     "t": "\"Tell your nephew to tip.\"",
+     "r": "\"Carmine tips in compliments. It's a family failing. I'll speak to him.\" He won't.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Leave her alone now, Sal.\"",
+     "r": "\"Debts end. I'm a lender, not a ghost.\" He holds up one hand. \"She's free. You have my word, which is worth more than most of what's in this case.\"",
+     "fx": {
+      "t": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_piece",
+   "st": 1,
+   "when": {
+    "piece": 1
+   },
+   "ask": "\"About what you sold me...\"",
+   "line": "\"I sold you nothing.\" Sal doesn't stop polishing. \"I sold you a velvet ring tray. A heavy problem happened to be sitting on it. The tray was six hundred dollars. Very fine velvet. The problem was free.\"",
+   "opts": [
+    {
+     "t": "\"Got it. Never happened.\"",
+     "r": "\"Good. Keep it dry. Never show it to anyone to impress them. And if you ever use it, have the decency to lose my number first.\"",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Do you carry one yourself?\"",
+     "r": "\"Never.\" He holds up his hands, soft and clean, a widower's ring still on one finger. \"These are for counting. That's all they've ever done.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_dex",
+   "st": 1,
+   "when": {
+    "met": "dex"
+   },
+   "ask": "\"You and Dex?\"",
+   "line": "\"Dex sold me his first crate thirty years ago. Transistor radios. Half of them only picked up the ball game.\" Sal smiles fondly. \"I paid double. I've paid double ever since. Some habits are investments.\"",
+   "opts": [
+    {
+     "t": "\"Why double?\"",
+     "r": "\"Because nothing he's sold me has ever come back looking for him. Do you know what that's worth in this city? Exactly double.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"He calls you a habit too.\"",
+     "r": "\"Of course he does. We're two old men who've outlived everyone who'd testify.\" He seems pleased.",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_booked",
+   "st": 1,
+   "when": {
+    "booked": 1
+   },
+   "ask": "\"I did three days in county.\"",
+   "line": "\"I heard. I hear everything that costs money.\" He slides a small envelope across the counter. Forty dollars. \"Toothbrush, decent coffee, a sandwich. Everyone who comes out needs the same three things, and nobody ever gives them.\"",
+   "opts": [
+    {
+     "t": "\"I'll pay you back.\"",
+     "r": "\"It isn't a loan. It's a tradition. My father did it for his customers. Most of them went right back in. He kept doing it anyway.\"",
+     "fx": {
+      "b": 4,
+      "cash": 40
+     }
+    },
+    {
+     "t": "\"I don't need charity, Sal.\"",
+     "r": "\"It's not charity, it's customer retention.\" He leaves the envelope on the counter until you take it.",
+     "fx": {
+      "b": 2,
+      "cash": 40
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_carol",
+   "st": 2,
+   "when": {
+    "met": "carol"
+   },
+   "ask": "\"What's the deal with you and Carol?\"",
+   "line": "\"Nine years ago she walked in here with a pension and a grudge and asked for eight thousand to start a card game. I asked for collateral. She told me what I owed, to whom, to the dollar.\" Sal smiles. \"I gave her ten.\"",
+   "opts": [
+    {
+     "t": "\"She could ruin you.\"",
+     "r": "\"In an afternoon. Before lunch, if she's had coffee.\" He sounds almost proud. \"That's a real partner. Someone who could, and doesn't.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Are you two together?\"",
+     "r": "\"We go to the opera once a year and argue about the soprano the whole drive home. At our age, that's more than most marriages.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_vance",
+   "st": 2,
+   "when": {
+    "v": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "ask": "\"What do you make of Vance?\"",
+   "line": "\"A man who buys a freezer on a pier and calls it an empire.\" Sal's voice drops, which is how you know. \"He asked what I'd take for my loan book. I said my mother's name isn't for sale. He said everything is. He's been here five minutes.\"",
+   "opts": [
+    {
+     "t": "\"What will you do?\"",
+     "r": "\"Nothing loud. A man like that wants a fight because fights are where he's comfortable. So I'll be uncomfortable for him. Patiently.\"",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"He scares Dex.\"",
+     "r": "\"Dex is scared of weather. But yes.\" Sal turns the ring on his finger. \"He scares me too. Don't repeat that. Nobody would believe you.\"",
+     "fx": {
+      "t": 4,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Maybe sell before he takes it.\"",
+     "r": "Sal looks at you through the loupe without lifting it to his eye. \"I'll pretend you were joking. That's a gift. Don't ask for another one.\"",
+     "fx": {
+      "t": -4,
+      "b": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_family",
+   "st": 2,
+   "ask": "\"Do you have family, Sal?\"",
+   "line": "\"A sister, Teresa, who calls every Sunday to ask why Carmine isn't a doctor. A late wife, Angela, who knew not to ask me anything before coffee. And this.\" He gestures at the shop. \"The shop is the one that doesn't talk back.\"",
+   "opts": [
+    {
+     "t": "\"Tell me about Angela.\"",
+     "r": "Sal takes off his glasses. \"She'd come in and rearrange the windows so the cheap things looked expensive. She was better at this than me. Nine years now.\" Glasses back on. \"That's all of that, for today.\"",
+     "fx": {
+      "b": 4,
+      "t": 3,
+      "mem": "Told you about Angela"
+     }
+    },
+    {
+     "t": "\"Carmine doesn't seem like a doctor.\"",
+     "r": "\"Carmine doesn't seem like anything yet. That's what twenty-four is for, apparently. At twenty-four I had this shop, a mortgage and an ulcer.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Sounds lonely.\"",
+     "r": "\"It's quiet. Lonely is what people call quiet when they're selling something.\" He doesn't look at you for a while.",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_v9",
+   "st": 2,
+   "when": {
+    "v": 9
+   },
+   "mood": "up",
+   "ask": "\"Vance is gone.\"",
+   "line": "\"So I hear.\" Sal pours two espressos, which he never does before noon. \"I've outlasted three men like him. A loan shark from up the coast, a bank, and a man selling pawnshops on the internet.\" He lifts his cup. \"The internet was the worst.\"",
+   "opts": [
+    {
+     "t": "\"To outlasting.\"",
+     "r": "\"To outlasting.\" He touches your cup so gently it barely makes a sound.",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"I had something to do with it.\"",
+     "r": "\"I know exactly what you had to do with it, and I'd like to know nothing more. I've put something aside in case you ever need a lawyer.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_rosa3",
+   "st": 2,
+   "when": {
+    "q": {
+     "rosa": 3
+    }
+   },
+   "ask": "\"Rosa won't look at me.\"",
+   "line": "\"No. She won't.\" Sal closes the ledger. \"You did a cold thing well, and I paid you for it. I won't pretend to be ashamed of my half. Don't ask me to make you feel better about yours.\"",
+   "opts": [
+    {
+     "t": "\"I needed the money.\"",
+     "r": "\"Everyone who sits on that stool needed the money. That's why there's a stool.\"",
+     "fx": {
+      "b": 1
+     }
+    },
+    {
+     "t": "\"How do I fix it?\"",
+     "r": "\"Slowly, with no witnesses. With pie, if she'll sell you any.\" A pause. \"I've never fixed one of mine. Take that as a warning, not advice.\"",
+     "fx": {
+      "t": 2,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_dex_gone",
+   "st": 2,
+   "when": {
+    "v": 7
+   },
+   "mood": "down",
+   "ask": "\"You miss Dex?\"",
+   "line": "Sal takes a long time to answer. \"I have a crate of transistor radios in the back. The first thing he ever sold me.\" He doesn't look at you. \"I turned one on this morning. Somebody struck out.\"",
+   "opts": [
+    {
+     "t": "\"I'm sorry, Sal.\"",
+     "r": "\"Everyone's sorry. Sorry is the cheapest thing in this city, and somehow nobody ever has any on hand.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"He knew the risks.\"",
+     "r": "\"Everyone knows the risks. Knowing has never once saved anybody.\" He turns the radio off.",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_mother",
+   "st": 3,
+   "ask": "\"What was your mother like?\"",
+   "line": "\"Graziella. Five feet tall, eyes like a jeweler's scale. She could look at a ring once and tell you the price and the marriage.\" He touches the license on the wall. \"Still her name on there. The city mails a renewal to a dead woman every year, and every year I sign it.\"",
+   "opts": [
+    {
+     "t": "\"She'd be proud.\"",
+     "r": "\"She'd be appalled. She sold rings to people starting their lives. I buy them from people ending things.\" He smiles anyway. \"But she'd like that the glass is clean.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Why not put your own name up?\"",
+     "r": "\"Because nobody here would sell their grandmother's cross to a Salvatore. They'd sell it to a Graziella. Even now.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_hands",
+   "st": 3,
+   "ask": "\"Have you ever hit anybody, Sal?\"",
+   "line": "\"Never.\" He says it at once, with something like pride. \"Sixty-eight years. Not in school, not in the army, not the night a man held a knife on my mother at that counter.\" He holds up his soft, clean hands. \"These count. That's all they do.\"",
+   "opts": [
+    {
+     "t": "\"What happened with the knife?\"",
+     "r": "\"I opened the register, gave him everything and asked if he'd eaten.\" Sal shrugs. \"He hadn't. A month later he came back and paid it back. Not everyone's a villain. Some are just hungry with a knife.\"",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "mem": "Told you about the night with the knife"
+     }
+    },
+    {
+     "t": "\"You've had people hit for you, though.\"",
+     "r": "Sal is quiet a while. \"That,\" he says, \"is a distinction I need you to let me keep.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_carmine",
+   "st": 3,
+   "when": {
+    "seen": "sal_skim"
+   },
+   "ask": "\"How's Carmine doing?\"",
+   "line": "\"He priced a watch correctly yesterday. To the dollar.\" Sal says it like a man announcing a moon landing. \"Then he gave the seller an extra twenty because she reminded him of his grandmother. So. Halfway.\"",
+   "opts": [
+    {
+     "t": "\"Sounds like he takes after somebody.\"",
+     "r": "\"Not me. I've never given anyone an extra twenty.\" A pause. \"Not where anyone could see.\"",
+     "fx": {
+      "b": 5,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Fire him.\"",
+     "r": "\"He's family. You can't fire family. You can only outlive them.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sal_c_price",
+   "st": 3,
+   "ask": "\"Teach me to price something.\"",
+   "line": "Sal hands you a gold chain and the loupe. \"Three questions. What is it. What does the seller think it is. And what will the next person through that door pay to believe it.\" He folds his arms. \"Go.\"",
+   "opts": [
+    {
+     "t": "Take your time with it",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 4,
+       "xp": "charm"
+      },
+      "r": "You find the stamp, the worn clasp, the solder somebody tried to hide. You say a number. Sal says nothing for a while, then writes your number on the tag. \"Twenty dollars high. You're an optimist. It's curable.\""
+     },
+     "lose": {
+      "fx": {
+       "b": 3
+      },
+      "r": "You say a number with great confidence. Sal laughs so hard the loupe falls out of your eye. \"That's a hundred and ten dollars of brass. But you said it beautifully.\""
+     }
+    },
+    {
+     "t": "\"It's worth whatever they need.\"",
+     "r": "\"That's the most dangerous sentence in this business. It's also correct.\" He takes the chain back. \"Lesson two is next year.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "sal_ring",
+   "at": "pawn",
+   "h": [
+    9,
+    19
+   ],
+   "label": "A ring on Sal's counter",
+   "sub": "somebody's worst week",
+   "hrs": 1,
+   "when": {
+    "met": "sal",
+    "day": 3
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 11,
+     "who": [
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "cap": "A woman in a hospital cafeteria uniform is at the counter with a ring in a tissue. Her mother's, she says, twice. Sal has the loupe in and the patience of a priest.",
+     "say": [
+      [
+       "sal",
+       "Ten karat, a chip of a stone, a great deal of love. I can do eighty dollars."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 11,
+     "who": [
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "cap": "She takes the eighty and goes fast, the way people do when they've decided not to cry until the bus. Sal sets the ring on a velvet tray and turns to you.",
+     "say": [
+      [
+       "sal",
+       "Every ring in that case is somebody's worst week. You were watching me like I'm the villain. So. What should I have paid?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Hold it for her. No interest.\"",
+     "fx": {
+      "b": 2,
+      "t": 3,
+      "flag": "sal_held"
+     },
+     "r": "Sal looks at you a long moment. Then he writes HOLD on the tag in red, and a date ninety days out. \"If she comes back, I'll say it was a slow quarter. If she doesn't, you owe me a lecture on sentiment.\""
+    },
+    {
+     "t": "Buy it back and catch her at the bus stop",
+     "cost": 120,
+     "fx": {
+      "t": 4,
+      "b": 1,
+      "mood": 8,
+      "flag": "sal_held",
+      "mem": "Bought back a stranger's ring"
+     },
+     "r": "Sal sells it to you for a hundred and twenty, fifty percent profit in four minutes, and he tells you so. You catch her at the stop. She doesn't say thank you. She holds it in her fist the whole ride, and you watch the bus go."
+    },
+    {
+     "t": "\"Eighty's what it's worth.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     },
+     "r": "\"Correct.\" Sal tags the ring. \"Most people learn that in a year. Some never do, and they go into social work.\" He seems to like you a little more. You're not sure that's good."
+    }
+   ]
+  },
+  {
+   "id": "sal_carmine",
+   "at": "pawn",
+   "h": [
+    10,
+    18
+   ],
+   "label": "Sal's nephew is minding the counter",
+   "sub": "badly · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 1,
+    "seen": "sal_ring",
+    "day": 7
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 14,
+     "who": [
+      [
+       "sal",
+       "down"
+      ]
+     ],
+     "cap": "Carmine, twenty-four, sunglasses indoors, is pricing a used guitar at nine thousand dollars. Sal watches from the back like a man watching his house burn on the news.",
+     "say": [
+      [
+       "sal",
+       "My sister's boy. One day he inherits everything my mother built. This morning he tried to buy a stolen phone with a coupon."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 14,
+     "who": [
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "sal",
+       "He's soft. Soft is fine for bread. I need him to see this work once, up close, so he can decide."
+      ],
+      [
+       "sal",
+       "A man on Ninth Street is three weeks late on four hundred. Take Carmine. Let him watch. Nobody touches anybody. Two hundred for your trouble."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Carmine on the collection",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "cash": 200,
+       "b": 5,
+       "t": 4,
+       "heat": 3,
+       "xp": "charm",
+       "flag": "sal_kid_saw"
+      },
+      "then": [
+       {
+        "bg": "alley",
+        "h": 16,
+        "cap": "The man on Ninth pays before you finish your first sentence. On the walk back Carmine takes off his sunglasses for the first time. \"He had a kid's drawing on his fridge. Do you think about that?\" You tell him the truth. He's quiet the whole way."
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "en": -15,
+       "heat": 3,
+       "flag": "sal_kid_saw"
+      },
+      "r": "The man on Ninth Street has a brother, and the brother has opinions. Carmine stands frozen in the doorway through all of it. On the way back he buys you an ice pack and won't stop apologizing, the most useful thing he does all day."
+     }
+    },
+    {
+     "t": "\"Let the kid be soft, Sal.\"",
+     "fx": {
+      "b": 4,
+      "t": 4,
+      "flag": "sal_kid_soft"
+     },
+     "r": "Sal opens his mouth to argue, and nothing comes out. After a while: \"His grandmother was soft. She ran this counter thirty-one years.\" He looks at Carmine, and for a second he looks relieved."
+    },
+    {
+     "t": "\"I'm nobody's babysitter.\"",
+     "fx": {
+      "b": -1
+     },
+     "r": "\"Of course. Forgive me.\" Sal pays Carmine twenty dollars to sweep. Carmine sweeps the same square foot for an hour."
+    }
+   ]
+  },
+  {
+   "id": "sal_vance",
+   "ev": 1,
+   "title": "Gold Line",
+   "when": {
+    "st": 1,
+    "v": [
+     1,
+     3,
+     4,
+     5
+    ],
+    "day": 11
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 9,
+     "who": [
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "cap": "Sal calls at nine sharp. \"Come by the shop. Wear a clean shirt.\" When you get there, a man in a good coat is at the ring case, peeling an orange onto the velvet.",
+     "say": [
+      [
+       "sal",
+       "Our guest is admiring the merchandise."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 9,
+     "who": [
+      [
+       "vance",
+       "flat"
+      ],
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vance",
+       "I'll take the loan book. Every name, every marker. Cash, today, more than it's worth."
+      ],
+      [
+       "sal",
+       "It isn't for sale."
+      ],
+      [
+       "vance",
+       "Everything's for sale, Salvatore. It's on your sign."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 10,
+     "who": [
+      [
+       "sal",
+       "cold"
+      ]
+     ],
+     "cap": "Vance leaves the peel on the velvet. Sal waits until the door closes, then picks up every curl of it with a tissue, like evidence.",
+     "say": [
+      [
+       "sal",
+       "My mother's tray. He put his garbage on my mother's tray."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Want me to send him a message?\"",
+     "fx": {
+      "t": 4,
+      "b": 2,
+      "mem": "Offered to answer Vance for him"
+     },
+     "r": "\"No.\" Very soft. \"I've never raised a hand, and I won't rent one at sixty-eight because a man was rude to some velvet.\" Then, quieter: \"But thank you. Nobody's offered in years.\""
+    },
+    {
+     "t": "\"Let's find out who he pays.\"",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "flag": "sal_vs_vance",
+      "mem": "Started digging into Vance with you"
+     },
+     "r": "Sal looks at you over his glasses. Then he writes three names on the back of a pawn ticket: a Harbor Patrol sergeant, a city inspector, a man who rents boats. \"All in here lately, buying things they can't afford. Start there.\""
+    },
+    {
+     "t": "\"Maybe sell, Sal. He's going to win.\"",
+     "fx": {
+      "b": -4,
+      "t": -3
+     },
+     "r": "\"Maybe.\" Sal drops the peel in the trash. \"Maybe you should go, and come back on a day when you're on my side.\""
+    },
+    {
+     "t": "Help him wipe down the tray",
+     "fx": {
+      "b": 2
+     },
+     "r": "You wipe the velvet together and say nothing about it. That turns out to be exactly the right amount to say."
+    }
+   ]
+  },
+  {
+   "id": "sal_carol",
+   "at": "bar",
+   "h": [
+    21,
+    23
+   ],
+   "label": "Sal and Carol at a corner table",
+   "sub": "a bottle between them",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "seen": "sal_carmine",
+    "with": "carol",
+    "v": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "scene": [
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "sal",
+       "up"
+      ],
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "cap": "Sal and Carol have the corner table and a bottle of something old, arguing about a soprano dead forty years. Nine years of the back room tonight. They toast it the way other people pay a bill.",
+     "say": [
+      [
+       "carol",
+       "She went flat in the third act, hon. I was there."
+      ],
+      [
+       "sal",
+       "You were nine."
+      ],
+      [
+       "carol",
+       "I had good ears at nine."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "cap": "Sal goes to the restroom. Carol doesn't stop shuffling.",
+     "say": [
+      [
+       "carol",
+       "The nephew's been coming up light on my cash box for weeks. Now I know where it goes. Dice, on Pier 4, against Vance's people."
+      ],
+      [
+       "carol",
+       "He's in them for twenty-four hundred, and they've started calling him Gold Line. That's not a joke, hon. That's a plan. I can't be the one to tell Sal. I like him too much to watch his face."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Sal when he sits back down",
+     "fx": {
+      "b": 4,
+      "t": 6,
+      "tk": {
+       "carol": 2
+      },
+      "flag": [
+       "sal_told",
+       "sal_night"
+      ],
+      "mem": "Told him about Carmine"
+     },
+     "then": [
+      {
+       "bg": "bar",
+       "h": 23,
+       "who": [
+        [
+         "sal",
+         "down"
+        ],
+        [
+         "carol",
+         "flat"
+        ]
+       ],
+       "cap": "Sal hears all of it with his hands folded. He doesn't raise his voice. He finishes his glass. \"Thank you,\" he says, to both of you. Then he sits very still, an old man doing the hardest arithmetic of his life."
+      }
+     ]
+    },
+    {
+     "t": "\"I'll talk to Carmine first.\"",
+     "fx": {
+      "b": 2,
+      "t": 2,
+      "bk": {
+       "carol": 3
+      },
+      "flag": [
+       "sal_kid_talk",
+       "sal_night"
+      ]
+     },
+     "r": "Carol nods once. \"That's the kind thing. It's also the slow thing, and Vance's people aren't slow.\" Sal comes back and pours, and you both pretend to be arguing about sopranos."
+    },
+    {
+     "t": "\"Not my family, Carol.\"",
+     "fx": {
+      "bk": {
+       "carol": -1
+      },
+      "flag": "sal_night"
+     },
+     "r": "\"No, hon. Just your city.\" She deals you a card you didn't ask for. The ace of spades. She doesn't explain it."
+    }
+   ]
+  },
+  {
+   "id": "sal_skim",
+   "at": "pawn",
+   "h": [
+    9,
+    19
+   ],
+   "label": "Carmine has a black eye",
+   "sub": "Sal wants a word · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "since": {
+     "sal_night": 2
+    }
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 12,
+     "who": [
+      [
+       "sal",
+       "cold"
+      ]
+     ],
+     "cap": "Carmine is behind the counter in his sunglasses, which don't cover the eye. Sal has the sign turned to CLOSED and his voice so low you have to lean in.",
+     "say": [
+      [
+       "sal",
+       "Twenty-four hundred dollars, lost on dice on Pier 4, to Vance's people. Friday, they say, they take it out of the shop. A piece of the shop."
+      ],
+      [
+       "sal",
+       "He told me the truth this morning. That's the only reason he's still behind my counter."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 12,
+     "who": [
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "cap": "Sal slides an envelope across the glass. Eight hundred dollars.",
+     "say": [
+      [
+       "sal",
+       "I've never raised my hand and I won't start. And I won't pay a man who wants my mother's name on his wall."
+      ],
+      [
+       "sal",
+       "Get the boy's marker back. Nobody hurt, nobody paid who doesn't deserve it. That's yours for the trouble."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Win the marker back at their dice game",
+     "odds": {
+      "base": 0.35,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "cash": 800,
+       "b": 8,
+       "t": 6,
+       "rep": 4,
+       "heat": 6,
+       "flag": "sal_marker",
+       "mem": "Won Carmine's marker back off Pier 4",
+       "gossip": [
+        5,
+        "you won Carmine's marker back from Vance's people"
+       ]
+      },
+      "then": [
+       {
+        "bg": "docks",
+        "h": 1,
+        "o": {
+         "vance": 1
+        },
+        "cap": "Pier 4, a folding table, a lot of men in good shoes. You play careful, then lucky, then careful again. At two in the morning you fold Carmine's marker into your pocket and walk out slow, because running is a kind of confession."
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 3,
+       "en": -25,
+       "heat": 6,
+       "flag": "sal_paid"
+      },
+      "r": "The dice go cold and the men stay cold. You walk out with Sal's envelope empty. On Friday Sal pays the twenty-four hundred himself, in person, in his good suit, and doesn't let anyone see his face."
+     }
+    },
+    {
+     "t": "Add $1,600 of your own and pay it off",
+     "cost": 1600,
+     "fx": {
+      "b": 12,
+      "t": 10,
+      "flag": "sal_marker",
+      "mem": "Covered Carmine's debt with your own money",
+      "gossip": [
+       6,
+       "you paid off Carmine's debt for Sal"
+      ]
+     },
+     "r": "Sal's eight hundred and your sixteen go in one envelope. A man on Pier 4 counts it and hands over the marker without a word. Sal holds it a long time, then tears it into very small pieces. \"I'll remember this precisely.\" From Sal, that's a vow."
+    },
+    {
+     "t": "Take the piece to Pier 4",
+     "need": {
+      "piece": 1
+     },
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "fight": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "cash": 800,
+       "rep": 8,
+       "heat": 15,
+       "b": 2,
+       "t": -6,
+       "flag": "sal_marker",
+       "mem": "Got the marker back with the gun he sold you"
+      },
+      "r": "Nobody on Pier 4 wants to be the first to find out. You walk out with the marker. Sal takes it, looks at your waistband, then at you. \"I never sold you that,\" he says quietly. \"I am very much regretting it.\""
+     },
+     "lose": {
+      "fx": {
+       "en": -30,
+       "heat": 20,
+       "t": -8,
+       "flag": "sal_paid"
+      },
+      "r": "There are more of them than you counted, and they had the same idea. You get out by the water with a cut over one eye. Sal pays the debt himself on Friday and never asks what happened. He doesn't need to. It was on the radio."
+     }
+    },
+    {
+     "t": "\"Pay it, Sal. It's only money.\"",
+     "fx": {
+      "b": 1,
+      "flag": "sal_paid"
+     },
+     "r": "\"Only money.\" Sal says it like a phrase in a foreign language. But Friday he puts on his good suit and walks to Pier 4 himself, Carmine carrying the envelope, so the boy will remember the walk."
+    }
+   ]
+  },
+  {
+   "id": "sal_loupe",
+   "at": "pawn",
+   "h": [
+    17,
+    19
+   ],
+   "label": "Sal has the license off the wall",
+   "sub": "Gold Line, after hours",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "seen": "sal_skim",
+    "day": 28
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 18,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "cap": "Sal has the license down off the wall: Graziella's name in a dead clerk's typewriter letters, under glass that's been wiped every morning for forty years.",
+     "say": [
+      [
+       "sal",
+       "The city wants a living name on the renewal this year. Somebody downtown found a computer."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 18,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "sal",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "sal",
+       "My mother's name comes off. Mine was never going on it. Carmine's, someday, if he ever prices a guitar like a guitar."
+      ],
+      [
+       "sal",
+       "Until then I need someone behind this counter on the days I can't be. Someone who knows what a thing is worth, and pays it anyway, sometimes."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 18,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "sal",
+       "up"
+      ]
+     ],
+     "cap": "He sets his mother's loupe on the glass between you. Brass, worn smooth, older than the two of you put together."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the loupe",
+     "fx": {
+      "b": 10,
+      "t": 8,
+      "flag": "sal_loupe",
+      "mem": "Gave you his mother's loupe",
+      "gossip": [
+       6,
+       "Sal gave you his mother's loupe"
+      ]
+     },
+     "r": "Sal closes your fingers over it with both his hands. \"Saturdays. You'll be terrible. Everyone is, the first year.\" He hangs the license back on the wall. \"One more year with her name. Let the computer wait.\""
+    },
+    {
+     "t": "\"Give it to Carmine.\"",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "flag": "sal_kid_loupe"
+     },
+     "r": "Sal looks at the loupe, then at the back room, where Carmine is singing badly to his phone. \"He'll lose it in a week.\" He calls the boy out anyway. Carmine takes off his sunglasses to look at it and doesn't put them back on."
+    },
+    {
+     "t": "\"Keep her name on, Sal.\"",
+     "fx": {
+      "b": 4,
+      "t": 2
+     },
+     "r": "\"I fully intend to. I'll sign for a dead woman until they arrest me for it.\" He hangs the license and straightens it twice. \"It would be the first thing they ever got me for.\""
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "sal_t_espresso",
+   "when": {
+    "st": 1
+   },
+   "rep": 1,
+   "text": "The machine is broken and the man who owes me for fixing it has left the state. An espresso, if you're passing. I'll repay you in conversation.",
+   "opts": [
+    {
+     "t": "\"On my way.\"",
+     "cost": 6,
+     "fx": {
+      "b": 3,
+      "hrs": 1
+     },
+     "r": "Sal drinks it in one swallow, standing, like medicine. \"Better. Now I can be civil to the public.\""
+    },
+    {
+     "t": "\"Get your own, Sal.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "Sal: \"I will. Slowly. Resentfully. Thank you for the motivation.\""
+    }
+   ]
+  },
+  {
+   "id": "sal_t_nephew",
+   "when": {
+    "seen": "sal_carmine"
+   },
+   "text": "If my nephew calls to borrow money, the answer is no, and the reason is me. If he calls for any other reason, answer. He doesn't have many friends.",
+   "opts": [
+    {
+     "t": "\"Understood.\"",
+     "fx": {
+      "t": 2
+     },
+     "r": "Sal: \"Thank you.\" A minute later: \"He's a good boy. Don't tell him I said so.\""
+    },
+    {
+     "t": "\"He's a grown man, Sal.\"",
+     "fx": {
+      "b": 1,
+      "t": -1
+     },
+     "r": "Sal: \"He's a grown man with my last name and no idea what it costs.\" Then nothing for an hour."
+    }
+   ]
+  },
+  {
+   "id": "sal_t_names",
+   "when": {
+    "flag": "sal_vs_vance",
+    "v": [
+     3,
+     4
+    ]
+   },
+   "text": "The boat-rental man paid cash this morning for a bracelet he could never afford. Somebody on Pier 4 is being generous. Tell your friend with the seeds.",
+   "opts": [
+    {
+     "t": "Pass it to Dex",
+     "fx": {
+      "t": 2,
+      "bk": {
+       "dex": 2
+      },
+      "tk": {
+       "dex": 2
+      }
+     },
+     "r": "Dex reads it twice and writes the name on a napkin. \"Sal has eyes like a hawk that does accounting.\""
+    },
+    {
+     "t": "\"Keep it to yourself for now.\"",
+     "fx": {
+      "t": -1
+     },
+     "r": "Sal: \"I always do. That's why people tell me things.\""
+    }
+   ]
+  },
+  {
+   "id": "sal_t_see",
+   "when": {
+    "st": 2
+   },
+   "rep": 1,
+   "text": "Something came in this morning that you should see before I price it.",
+   "need": "see_sal",
+   "what": "Go see Sal at Gold Line",
+   "win": {
+    "fx": {
+     "b": 2,
+     "t": 2
+    },
+    "r": "It's a cheap old wristwatch with a cracked face. Sal just wanted to tell you it belonged to a man who raced the Lake fifty years ago, and to watch you hold it."
+   }
+  },
+  {
+   "id": "sal_t_opera",
+   "when": {
+    "st": 2,
+    "met": "carol"
+   },
+   "text": "Carol and I have an extra ticket for the opera on Saturday. The one where everyone dies in the last act. That narrows it down to all of them.",
+   "opts": [
+    {
+     "t": "\"I'm in.\"",
+     "fx": {
+      "b": 4,
+      "mood": 10,
+      "bk": {
+       "carol": 2
+      }
+     },
+     "r": "You sit between Sal and Carol in the balcony. Sal weeps at the end, silently, with great dignity. Carol hands him a handkerchief without looking. They argue about the soprano the whole way home."
+    },
+    {
+     "t": "\"Not my kind of thing.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "Sal: \"It's nobody's kind of thing until the third act. I'll ask again next year.\""
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "sal_loupe"
+   },
+   "x": "On Saturdays you stand behind Gold Line's counter with Graziella's loupe in your eye. Sal says you overpay. He says it proudly."
+  },
+  {
+   "when": {
+    "flag": "sal_kid_loupe"
+   },
+   "x": "Carmine works the counter at Gold Line now, without the sunglasses. He still overpays grandmothers. Sal lets him."
+  },
+  {
+   "when": {
+    "q": {
+     "rosa": 5
+    }
+   },
+   "x": "Sal still owns Lucky's. He eats there every morning and complains about the coffee, which is his."
+  },
+  {
+   "when": {
+    "st": 2
+   },
+   "x": "Every spring Sal sends you an opera ticket in an envelope with no note. Carol drives. They argue about the soprano the whole way home."
+  }
+ ]
+}

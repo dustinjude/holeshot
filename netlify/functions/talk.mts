@@ -24,7 +24,7 @@ const FLAGS: Record<string, string> = {
   dex_sold: "The street believes the player walked Dex onto Pier 4 for Vance. Nobody can prove it.",
   vance_here: "A man called Vance has bought the cold storage on Pier 4 and is muscling in on the docks. People are nervous about him.",
   vance_gone: "Vance has been run out of town. The docks are calmer.",
-  kow_gone: "Officer Kowalski has been transferred out. A stricter cop, Reyes, has his beat.",
+  kow_gone: "Officer Kowalski has been transferred out. His partner, Officer Reyes, a stricter cop, has his beat.",
   lucky_sal: "Sal has taken Lucky's diner from Rosa over a debt. Rosa waits tables in her own place.",
   lucky_saved: "The player helped Rosa keep Lucky's diner out of Sal's hands.",
   owns_garage: "The player owns Tommy's Garage now. Tommy still comes in every morning.",

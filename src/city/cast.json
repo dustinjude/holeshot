@@ -57,7 +57,7 @@
   },
   "know": [
    "He drove a city bus for nineteen years. Says the routes are why he knows every alley.",
-   "He has a daughter in Phoenix who thinks he sells restaurant equipment.",
+   "He has a daughter out west who thinks he sells restaurant equipment.",
    "He's scared of somebody. He won't say who, but he never does business on a Tuesday."
   ],
   "cold": "Dex folds his paper. \"I don't know you. Walk.\"",
@@ -168,5 +168,177 @@
   ],
   "cold": "Kowalski sets his cup down. \"Sit somewhere else.\"",
   "v": "Weary beat cop, deadpan. Has heard every story and says so. Dry, patient, not cruel. Counts the years to his pension."
+ },
+ "lena": {
+  "n": "Lena",
+  "role": "boat thief",
+  "g": "she",
+  "rom": 1,
+  "treat": [
+   "Buy her a coffee and a cigarette's worth of quiet",
+   8
+  ],
+  "mood": {
+   "up": "Lena's sitting on a bollard with her boots up, grinning at nothing.",
+   "flat": "Lena's watching the water like it owes her money.",
+   "down": "Lena's got her hood up and her hands jammed in her jacket. She isn't talking."
+  },
+  "know": [
+   "She learned to drive a boat at nine, on her uncle's shrimper, because he was too drunk to.",
+   "She's never stolen from anybody who'd miss it. She checks first. It's the only rule she has.",
+   "She did eighteen months upstate at twenty-two. She was the driver, and the guy who talked was her boyfriend."
+  ],
+  "cold": "Lena looks right through you and keeps walking. \"I don't know you.\"",
+  "v": "Thirty-one, a getaway driver and boat thief. Dry, fast, a little reckless, funny when nobody expects it. Hates cops, loves engines, never explains herself. Short sentences. Tests people before she trusts them."
+ },
+ "fitz": {
+  "n": "Fitz",
+  "role": "talker",
+  "g": "he",
+  "treat": [
+   "Buy him a scratch ticket",
+   5
+  ],
+  "mood": {
+   "up": "Fitz is mid-story to three strangers, and all three are laughing.",
+   "flat": "Fitz is flipping a quarter across his knuckles, sizing up the room.",
+   "down": "Fitz is quiet, which nobody has ever seen. He's doing math on a napkin."
+  },
+  "know": [
+   "Fitz isn't his name. It's Fitzgerald, which is his last name, which also isn't his.",
+   "He sold a parking lot that wasn't his to a man who was sure it was. He still sends the man a Christmas card.",
+   "He has a son in the Navy who writes him every month. Fitz answers every letter and has never once lied in one."
+  ],
+  "cold": "Fitz smiles at you the way he smiles at marks. \"Friend. Long time.\" He's already looking past you.",
+  "v": "Forty-four, a grifter and fast talker. Charming, warm, slippery, endlessly quotable, half his stories are true. Calls people friend. Never threatens anyone. Honest only when it costs him something."
+ },
+ "carol": {
+  "n": "Carol",
+  "role": "card dealer",
+  "g": "she",
+  "treat": [
+   "Bring her a lemon bar from Lucky's",
+   4
+  ],
+  "mood": {
+   "up": "Carol's shuffling with one hand and humming something from before you were born.",
+   "flat": "Carol's stacking chips in perfect towers of twenty.",
+   "down": "Carol's dealing solitaire to herself and losing on purpose."
+  },
+  "know": [
+   "She dealt twenty-six years in a real casino before the Low End. She left with a pension and a grudge.",
+   "She knows exactly what everybody in this city owes and to whom. She has never written any of it down.",
+   "Sal bankrolls the back room. Carol could put him out of business in an afternoon and they both know it."
+  ],
+  "cold": "Carol doesn't look up from the felt. \"Table's closed to you, hon.\"",
+  "v": "Sixty-one, deals the back-room game at the Low End. Unflappable, dry as dust, calls everyone hon, sees every tell. Says little and means all of it. Kind in a way she'd deny."
+ },
+ "reyes": {
+  "n": "Reyes",
+  "role": "patrol officer",
+  "g": "she",
+  "rom": 1,
+  "treat": [
+   "Bring her a coffee, black",
+   3
+  ],
+  "mood": {
+   "up": "Reyes is off the clock in a hoodie, and she actually smiles when she sees you.",
+   "flat": "Reyes is writing in her notebook. She closes it when you get close.",
+   "down": "Reyes is sitting in her cruiser with the door open, staring at the steering wheel."
+  },
+  "know": [
+   "She grew up four blocks from the docks. Half the people she arrests went to her high school.",
+   "She joined because a cop once drove her home instead of booking her. She has never told him she became one.",
+   "She's filed two complaints about Kowalski's envelopes. Both went nowhere. She's keeping copies."
+  ],
+  "cold": "Reyes looks at you like a license plate she's running. \"Keep walking.\"",
+  "v": "Thirty-four, a patrol officer, Kowalski's partner. By the book, sharp, funny in a deadpan way, impossible to bribe, tired of the precinct's rot. Direct. Will not pretend she doesn't know what you do."
+ },
+ "pike": {
+  "n": "Pike",
+  "role": "lawyer",
+  "g": "she",
+  "treat": [
+   "Pick up her dry cleaning",
+   15
+  ],
+  "mood": {
+   "up": "Pike's reading a brief over pie and laughing at someone's mistake in it.",
+   "flat": "Pike's on the phone, saying \"no\" in nine different tones.",
+   "down": "Pike's got four files open and her shoes off under the table."
+  },
+  "know": [
+   "Dolores Pike was a prosecutor for eleven years. She switched sides the day they made her charge a kid she'd watched them frame.",
+   "She bills everyone. She has also quietly done forty cases this year for nothing.",
+   "She keeps a ledger of every cop who's lied on a stand in front of her. Kowalski is in it. So is a captain."
+  ],
+  "cold": "Pike doesn't look up. \"I don't take clients who lie to their lawyer. Find another one.\"",
+  "v": "Fifty-seven, a defense attorney. Brilliant, unsentimental, very dry, talks in short sharp clauses. Bills from the first ring. Contempt for crooked cops, soft spot for underdogs she'd never admit."
+ },
+ "theo": {
+  "n": "Theo",
+  "role": "dock hand at the Lake",
+  "g": "he",
+  "rom": 1,
+  "treat": [
+   "Bring him a cold drink from the bait shop",
+   4
+  ],
+  "mood": {
+   "up": "Theo's filming the ramp with his phone, narrating like it's a nature documentary.",
+   "flat": "Theo's coiling lines on the floating dock, slow and neat.",
+   "down": "Theo's sitting on the end of the dock with his feet in the water, not filming anything."
+  },
+  "know": [
+   "He shoots every race from the dock and edits them at night. He's better at it than anybody being paid to.",
+   "He came to the Lake to race and blew his knee out his first season. He never got back on a ski.",
+   "He's been offered a real job filming in another city. He hasn't said yes. He hasn't said no either."
+  ],
+  "cold": "Theo keeps his eyes on the water. \"Launch is that way.\"",
+  "v": "Thirty-three, dock hand at the Lake who films every race. Easygoing, warm, observant, a little melancholy about the racing career he lost. Says the nice thing out loud. Teases gently."
+ },
+ "benny": {
+  "n": "Benny",
+  "role": "runs a taco truck",
+  "g": "he",
+  "rom": 1,
+  "treat": [
+   "Bring him limes from the market",
+   6
+  ],
+  "mood": {
+   "up": "Benny's singing along to the radio in the truck and getting every word wrong.",
+   "flat": "Benny's prepping onions with the speed of a man who's done it a million times.",
+   "down": "Benny's leaning on the counter of the truck staring at his receipts."
+  },
+  "know": [
+   "Benny was a line cook at a fancy hotel for twelve years. He quit the day the chef took credit for his mole.",
+   "The truck is his whole life savings and a loan from his aunt, who calls every Sunday to ask about it.",
+   "He feeds the guys at the docks for free after midnight. He says it's leftovers. It isn't."
+  ],
+  "cold": "Benny slides your order across without a word and turns the radio up.",
+  "v": "Thirty-nine, runs a taco truck that moves around the city. Big-hearted, loud, proud of his food, quick to laugh and quicker to feed people. Talks with his hands. Gets serious about money and family."
+ },
+ "hale": {
+  "n": "Hale",
+  "role": "doctor, off the books",
+  "g": "he",
+  "treat": [
+   "Bring him a bag of oranges",
+   6
+  ],
+  "mood": {
+   "up": "Hale's doing a crossword in pen and humming.",
+   "flat": "Hale's wiping down a pair of scissors with something that smells like a hospital.",
+   "down": "Hale's staring into a cup of tea that went cold an hour ago."
+  },
+  "know": [
+   "He ran an emergency room for twenty years. He lost his license over a prescription pad he signed for somebody else's mistake.",
+   "He patches up anyone who knocks on his boat, no names, no questions. He's set bones for both sides of the same fight.",
+   "He sends money every month to a woman whose son died on his table. She doesn't know who it's from."
+  ],
+  "cold": "Hale doesn't open the door all the way. \"I'm closed. Go to a hospital.\"",
+  "v": "Fifty-seven, a struck-off ER doctor who stitches people up on his houseboat at the docks. Calm, precise, gently sardonic, tired. Talks like a doctor delivering news: clear and kind. Will not lie about how bad something is."
  }
 }

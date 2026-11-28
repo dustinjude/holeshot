@@ -69,6 +69,10 @@ const FACE={
  carol:{sk:"#eccbb1",hr:"bob",hc:"#aaa49c",gl:0,top:"dealer",tc:"#7a1f2b",bg:"#144a2b"},
  ia:{sk:"#d8b08f",hr:"bob",hc:"#2b2321",top:"suit",tc:"#5b5e66",tie:"#2b2d38",bg:"#3b3e46"},
  crew:{sk:"#a8714d",hr:"fade",hc:"#120f0f",fh:"goatee",top:"hoodie",tc:"#2a2a30",bg:"#3a1f24"},
+ pike:{sk:"#d9a77f",hr:"bun",hc:"#6a5a4e",gl:1,ear:"stud",top:"suit",tc:"#3a2f45",tie:"#8a2f3c",bg:"#4a3a20"},
+ theo:{sk:"#8d5a3b",hr:"messy",hc:"#1a1412",fh:"goatee",top:"tee",tc:"#2f8fa0",bg:"#145a63"},
+ benny:{sk:"#c98d62",hr:"cap",cap:"#c2492f",hc:"#1b1512",fh:"mus",top:"apron",tc:"#f3ede3",ac:"#2f6b4a",bg:"#7a4a1a",hw:19.5},
+ hale:{sk:"#e8c2a2",hr:"neat",hc:"#bdb7ae",gl:1,fh:"beard",top:"shirt",tc:"#6a7a8a",bg:"#2a3a40",hw:18.5},
  you:{sk:"#c9a07e",hr:"fade",hc:"#2a211c",top:"tee",tc:"#ff3d7f",bg:"#2b2d31"}};
 function face(k,m,size,cls){
   // a photograph if there is one; one that has still to load fades in over the drawing

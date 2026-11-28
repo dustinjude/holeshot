@@ -14,7 +14,7 @@
 const ART={on:false,total:0,ready:{},bad:{},gone:{},seen:{},raw:{},fly:{},tries:{},q:[],pause:0,gen:0,dirty:0,down:0,hold:0,cdnFail:0,nocdn:0,kick:0,tm:0,watch:0,pane:null,fails:0,note:null,rest:[],all:0};
 const artVis=()=>ART.pane==null||(ART.pane==="phone"?!!PH.open:ART.pane===$("app").dataset.tab);
 // Who has a photograph: 1 means one for every mood, 0 just the one.
-const SITTERS={rosa:1,nia:1,dex:1,marcus:1,sal:1,june:1,tommy:1,kow:1,reyes:0,vance:0,carol:0,ia:0,crew:0};
+const SITTERS={rosa:1,nia:1,dex:1,marcus:1,sal:1,june:1,tommy:1,kow:1,lena:1,fitz:1,carol:1,reyes:1,pike:1,theo:1,benny:1,hale:1,vance:0,ia:0,crew:0};
 const photoOn=()=>{try{return localStorage.getItem("shc.photo")!=="0"}catch(e){return true}};
 const artHas=k=>!!ART.ready[k]&&!ART.bad[k];
 // Photographs are in play: some exist or can be made, and the player has not chosen the drawings.
@@ -211,8 +211,9 @@ function photoSet(on){try{localStorage.setItem("shc.photo",on?"1":"0")}catch(e){
 function photoAll(){ART.all=1;ART.fails=0;ART.pause=0;ART.tries={};artKick()}
 const ARTNAME={home0:"Your studio, bare",home0f:"Your studio, furnished",home1:"The one-bedroom",home2:"The lake house"};
 function artLabel(k){
+  if(PICNAME[k])return PICNAME[k];
   const [a,b]=k.split("-"),what={day:"day",night:"night",flat:"",up:"happy",down:"worried",cold:"cold",party:"block party",fight:"fight night",race:"race day",boat:"boat show"}[b]||b;
-  const who=ARTNAME[a]||(L[a]&&L[a].n)||(P[a]&&P[a].n)||({reyes:"Reyes",vance:"Vance",carol:"Carol",ia:"Internal Affairs",crew:"A crew"})[a]||a;
+  const who=ARTNAME[a]||(L[a]&&L[a].n)||(P[a]&&P[a].n)||SETS[a]||({reyes:"Reyes",vance:"Vance",carol:"Carol",ia:"Internal Affairs",crew:"A crew"})[a]||a;
   return who+(what?" · "+what:"");
 }
 // Every photograph made so far, on one sheet.

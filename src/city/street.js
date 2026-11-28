@@ -177,7 +177,7 @@ function movePad(){
   const n=S.z.pad+1,p=PAD[n];
   modal("Move somewhere better",n===1?"A one-bedroom over the bodega, across from the court. Doors that lock. A closet you could hide things in. $1,500 to move in, then $750 a week.":"Two bedrooms on the water with its own dock. No landlord, no neighbors, nobody watching you launch at night. $28,000, cash, and Sal knows a guy who won't ask where it came from.",[
    [(n===1?"Sign the lease · ":"Buy it · ")+$$(p[2]),()=>{S.cash-=p[2];S.z.pad=n;S.mood=cl(S.mood+20);S.missed=0;
-     for(const k of["nia","june"])if(pp(k).rom>=2&&pp(k).rom<4)bond(k,5);
+     for(const k of dating())bond(k,5);
      log(n===1?"You carry everything you own up one flight in two trips. It echoes. You love it.":"You sit on your own dock with your feet in the water until the sun's gone. Nobody can tape a notice to this door.")},S.cash<p[2]],
    ["Not yet",0]]);
 }
@@ -239,7 +239,7 @@ function stranger(){
    ["Leave together",()=>{
      S.z.strayDay=S.day;S.cash=Math.max(0,S.cash-20);S.mood=cl(S.mood+25);tick(7,1);S.en=cl(S.en-10);
      log("The cab ride is short. You wake up in "+w[1]+", coffee already going, no last names exchanged. Nobody's sorry.");
-     for(const k of["nia","june"])if((pp(k).rom===2||pp(k).rom===3)&&r()<(k==="nia"?.5:.3)){scar(k,25,15);bond(k,-15);rem(k,"Heard who you left the bar with");pq("strayed:"+k)}}],
+     for(const k of dating())if(r()<(k==="nia"?.5:k==="lena"||k==="carol"?.4:.3)){scar(k,25,15);bond(k,-15);rem(k,"Heard who you left the bar with");pq("strayed:"+k)}}],
    ["Call it a night",()=>{S.mood=cl(S.mood+3);log("You tip well and walk home alone, which is its own kind of smart.")}]]);
 }
 // Showing the gun ends most arguments. Now and then it goes off.
@@ -320,7 +320,7 @@ Object.assign(EV,{
    ["\"Talk to my lawyer.\" · $400",()=>{S.cash-=400;S.heat=cl(S.heat-10);log("Dolores Pike arrives in eleven minutes, still chewing. The conversation ends. Heat −10.")},S.cash<400],
    ["Talk your way through it · Charm "+c,()=>{xp("charm");if(r()<.35+.12*c){S.heat=cl(S.heat-15);log("You give them forty minutes of nothing, warmly. They leave thinking you're an idiot. Perfect.")}else{const k=pick(STREETP.filter(k=>pp(k).met&&!gone(k)));if(k){trust(k,-8);rem(k,"Your name and theirs came up in the same interview")}log("You talk too much. Somewhere in there you said a name you shouldn't have.");crime(10)}}],
    ["Go out the window",()=>{if(r()<.4+.08*lvl("drive")){S.rep=cl(S.rep+3);log("Fire escape, dumpster, alley. You hear one of them say \"Really?\"");crime(10)}else jail()}]])},
- strayed(k){const p=pp(k);if(p.rom!==2&&p.rom!==3)return;modal(P[k].n,k==="nia"?"\"I pour the drinks in that bar. I watched you leave.\" She isn't crying. She's past that already.":"\"Somebody at the Low End saw you leave with a stranger.\" June's taping her own hands. \"I don't ask twice. Is it true?\"",[
+ strayed(k){const p=pp(k);if(p.rom!==2&&p.rom!==3)return;modal(P[k].n,k==="nia"?"\"I pour the drinks in that bar. I watched you leave.\" She isn't crying. She's past that already.":k==="june"?"\"Somebody at the Low End saw you leave with a stranger.\" June's taping her own hands. \"I don't ask twice. Is it true?\"":"\"Somebody saw you leave the Low End with a stranger. This city's six blocks wide.\" "+P[k].n+" waits. \"Is it true?\"",[
    ["Tell the truth",()=>{trust(k,6);log(P[k].n+": \"At least you didn't lie.\" That's all you get. It's more than you earned.")}],
    ["Deny it",()=>{if(r()<.35)return log(P[k].n+" lets it go. For now.");p.rom=4;scar(k,20,15);bond(k,-20);if(k==="nia"&&(S.q.nia===3||S.q.nia===1))S.q.nia=0;log(P[k].n+": \"So you'll lie to my face too.\" That's the end of that.")}]])}});
 // With the piece on you, being cornered has one more answer.

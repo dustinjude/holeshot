@@ -1,0 +1,240 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Rosa's humming over the grill. She points a spatula at a stool. \"Sit. You look like you skipped breakfast.\"", "Rosa slides a menu at you without looking up. \"Special's good today. I'm not saying that to be nice.\"", "Rosa's arguing with the toaster and winning. \"Sit anywhere. Not there. There.\"", "Rosa clocks you from the grill. \"New face. Eggs or the special? Both is also an answer.\"", "Rosa's got a pencil behind each ear and forgets both. \"Coffee? Coffee.\" It's already poured."],
+   "flat": ["Rosa glances over her reading glasses. \"Coffee's a dollar. Refills are free if you don't make it weird.\"", "Rosa's writing tomorrow's special on the board with her tongue between her teeth.", "Rosa wipes the counter in front of you in one long stroke. \"Menu's on the wall. Prices are firm. So's the meatloaf.\"", "Rosa looks you over like a delivery she didn't order. \"You eating or loitering? Loitering's extra.\"", "\"Morning,\" Rosa says, whatever time it is."],
+   "down": ["Rosa's scrubbing a clean counter. \"We're open. Barely. What do you want?\"", "Rosa doesn't look up from the register. \"If you're selling something, I'm broke. If you're eating, sit.\"", "Rosa's on hold with somebody and losing. She slides you a mug without looking.", "Rosa counts the register twice and frowns at it both times. \"Order. Quick. Before I cry in the hash browns.\"", "Rosa's sitting on an upturned milk crate behind the counter. She stands when she sees you, like she got caught."]
+  },
+  "1": {
+   "up": ["\"There's my regular.\" Rosa pours your coffee before you've sat down.", "Rosa's telling a trucker a story that's ninety percent hands. She waves you in without stopping.", "\"Look who learned where the good coffee is.\" Rosa tops you off before the first sip.", "Rosa's singing along to the radio, badly and on purpose. She points at you on the high note.", "Rosa sets down a plate you didn't order. \"Mistake in the kitchen. Eat my mistake.\""],
+   "flat": ["Rosa nods you to your usual stool. \"Meatloaf or eggs. Pick fast, I've got a rush coming.\"", "\"You again.\" Rosa says it like it's good news she doesn't want to admit.", "Rosa's doing the crossword with a grill fork. \"Seven letters. Somebody who never pays his tab.\"", "\"Your stool's open. I kicked a guy off it.\" She didn't. Probably.", "Rosa tips her chin at the pie case. \"Cherry's gone. You snooze, you lose.\""],
+   "down": ["Rosa's got the phone pinned to her shoulder, saying \"I know, I know\" to somebody. She holds up one finger at you.", "\"Don't ask,\" Rosa says, before you've asked.", "Rosa's reading a letter with the envelope still clenched in her other hand. She folds it small when she sees you.", "Rosa pours your coffee and half of it goes in the saucer. She doesn't notice.", "Rosa's leaning on a mop in a puddle by the walk-in. \"It's leaking. I'm leaking. Coffee?\""]
+  },
+  "2": {
+   "up": ["Rosa comes around the counter to hug you, which she's never done in front of customers. \"Shut up. Sit down.\"", "\"Saved you the end piece of the meatloaf.\" Rosa's grinning like she robbed a bank.", "Rosa throws a dish towel at you from across the room. It lands on your shoulder. \"Ten points.\"", "\"Get in here, I made the thing you like.\" She did. There are two of them.", "Rosa's telling the whole counter about you. She stops, satisfied, when you sit down. \"That's who I meant.\""],
+   "flat": ["Rosa sets down your coffee and a second cup for herself. That means she's taking her break with you.", "\"You eating, or you just here to watch me work?\" She's already making your plate.", "Rosa slides you the newspaper with the good sections already pulled out. \"Sports are garbage today. Read the funnies.\"", "\"You look tired. Sit. Not that stool, it wobbles. I've been meaning to fix it for nine years.\"", "Rosa hands you a fork without a word and pushes half her lunch over."],
+   "down": ["Rosa sits on the stool next to you and doesn't say anything for a while. Then: \"Long week.\"", "Rosa's eyes are red. \"Onions,\" she says. There are no onions.", "Rosa's on the back step with a coffee she isn't drinking. She shifts over to make room.", "\"Talk to me about anything,\" Rosa says. \"I mean it. Weather. Lie to me about the weather.\"", "Rosa's mopping the same square of floor. She hands you the mop when you get close and sits down."]
+  },
+  "3": {
+   "up": ["\"Family's here.\" Rosa says it loud enough for the whole counter. Nobody argues.", "Rosa has your name on a mug now. It's ugly. She's very proud of it.", "\"There's my partner in crime.\" Rosa says it loud. \"Not real crime. Pie crime.\"", "Rosa grabs your face in both hands like she's checking a melon. \"Good. Sit. Eat.\"", "There's a napkin folded on your stool that says RESERVED in Rosa's handwriting. She'd deny it under oath."],
+   "flat": ["Rosa hands you an apron without a word. Apparently you work here when it's busy now.", "\"Good, you're here. Taste this and lie to me.\"", "\"Register's yours for ten minutes. I need to sit down and hate my feet.\"", "Rosa slides the order pad at you. \"Table four wants to talk to a manager. Go be the manager.\"", "Rosa nods at the coffee pot, then at you, then at the counter. A whole conversation."],
+   "down": ["Rosa pulls you into the office and shuts the door. She just needed somebody to sit with for a minute.", "\"Tell me something that isn't bills,\" Rosa says, and pours two coffees.", "Rosa takes your hand across the counter and holds it a second, then lets go and pretends she was checking for burns.", "\"Stay a while,\" Rosa says. \"Don't talk. Just stay.\"", "Rosa's got the old photo of opening day off the wall and is looking at it. She hangs it back up when you come in, a little crooked."]
+  }
+ },
+ "chats": [
+  {"id": "rosa_c_pie", "st": 0, "ask": "\"Who makes the pies?\"", "line": "\"Me. Four in the morning, every day, for twenty-two years.\" She taps the glass case. \"The cherry's my mother's. The rest I stole.\"",
+   "opts": [
+    {"t": "\"Your mother had good taste.\"", "r": "\"She had terrible taste. She married my father.\" But she cuts you a slice anyway.", "fx": {"b": 3, "food": 15}},
+    {"t": "\"Stole from who?\"", "r": "\"A diner up the coast that doesn't exist anymore. Because their pie wasn't as good as mine.\" She's very pleased with that one.", "fx": {"b": 2}},
+    {"t": "\"Four in the morning? Why?\"", "r": "\"Because at five the deliveries come and at six the cops come and at seven everybody else.\" She shrugs. \"Sleep's for people with a manager.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "rosa_c_name", "st": 0, "ask": "\"Why's it called Lucky's?\"", "line": "\"My ex won the lease in a card game. He thought Lucky's was funny.\" She snaps a towel at a fly. \"He left. The name stayed. So did the lease. Ha ha.\"",
+   "opts": [
+    {"t": "\"Ever think of changing it?\"", "r": "\"Every day. Then I think about paying a sign man.\" She looks up at the neon. \"And then I think, it's mine now. The joke's mine.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"Sounds like it worked out for you.\"", "r": "\"Twenty-two years of four in the morning. You call that luck?\" But she's almost smiling.", "fx": {"b": 2}},
+    {"t": "\"Card games, huh. Who deals around here?\"", "r": "\"Carol, at the Low End. If you play her, eat first. You won't be able to afford it after.\"", "fx": {"b": 1}}
+   ]},
+  {"id": "rosa_c_tab", "st": 0, "ask": "\"Can I run a tab?\"", "line": "\"I don't run tabs.\" Behind you, an old man in a fishing hat finishes his eggs and walks out without paying. Rosa waves at him. \"See you tomorrow, Eddie.\"",
+   "opts": [
+    {"t": "\"Eddie didn't pay.\"", "r": "\"Eddie paid in 1998. Big tipper that year.\" She pours your refill. \"Mind your eggs.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"I'll pay for mine. And Eddie's.\"", "cost": 6, "r": "Rosa looks at the six dollars a long time. \"He's going to be insufferable about this.\" She takes it anyway.", "fx": {"b": 3, "t": 2}},
+    {"t": "\"So that's a yes on the tab.\"", "r": "\"That's a no on the tab and a yes on minding your business.\" She writes nothing down. She never does.", "fx": {"b": 3}}
+   ]},
+  {"id": "rosa_c_new", "st": 0, "ask": "\"I'm new in town. Any advice?\"", "line": "Rosa holds up fingers. \"Don't borrow from Gold Line. Don't race Marcus for money. Don't drink anything Nia calls a special. Eat breakfast.\" She folds the last finger. \"That's the whole city.\"",
+   "opts": [
+    {"t": "\"What if I already borrowed from Gold Line?\"", "r": "Rosa closes her eyes. \"Then eat two breakfasts.\" She puts a second piece of toast on your plate.", "fx": {"b": 2, "food": 10}},
+    {"t": "\"Nia's specials are that bad?\"", "r": "\"They're that good. That's the problem.\"", "fx": {"b": 2}},
+    {"t": "\"Why should I listen to you?\"", "r": "\"Because I've watched this street eat people for twenty-two years and I'm still here. Pass the ketchup.\"", "fx": {"b": 1, "t": 2}}
+   ]},
+  {"id": "rosa_c_lost", "st": 0, "when": {"q": {"rosa": 5}}, "mood": "down", "ask": "\"How are you holding up?\"", "line": "Rosa's wearing a name tag. In her own diner. \"Sal's nephew put the coffee in a machine. It talks. It says enjoy.\" She tears the tag off and then pins it back on.",
+   "opts": [
+    {"t": "\"I should have done something.\"", "r": "\"Yes.\" She lets that sit. Then she fills your cup from the old pot she keeps under the counter. \"Drink the real stuff while you can.\"", "fx": {"t": 3, "b": 1}},
+    {"t": "\"We'll get it back.\"", "r": "\"With what? Sal wants three thousand for my own deed.\" She looks at you. \"Don't you dare. Okay. Dare a little.\"", "fx": {"b": 3, "t": 1}},
+    {"t": "\"The machine coffee's not bad.\"", "r": "Rosa takes your cup, pours it in the sink, and walks away.", "fx": {"b": -3}}
+   ]},
+  {"id": "rosa_c_kow", "st": 1, "when": {"met": "kow"}, "ask": "Ask about Kowalski's coffee", "line": "\"Black, two sugars, ten minutes, never sits facing the door.\" She lowers her voice. \"He was a good cop once. Maybe still is, on Tuesdays.\"",
+   "opts": [
+    {"t": "\"What happened to him?\"", "r": "\"Divorce, a bad shooting, a worse sergeant.\" Rosa wipes the counter. \"Some men break loud. He broke quiet.\"", "fx": {"t": 2, "mem": "Talked to you about Kowalski"}},
+    {"t": "\"Does he pay for the coffee?\"", "r": "Rosa laughs. \"Every day. Exact change. He's the only one who does.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "rosa_c_paid", "st": 1, "when": {"q": {"rosa": 1}}, "mood": "up", "ask": "\"How's business, partner?\"", "line": "\"Partner.\" She rolls her eyes so hard it looks painful. \"Business is good. Sal's nephew drives by twice a day to look at it. I wave.\"",
+   "opts": [
+    {"t": "\"Wave with one finger.\"", "r": "\"I'm a lady.\" She demonstrates which finger. It is not a lady's finger.", "fx": {"b": 4}},
+    {"t": "\"Let me know if he comes in.\"", "r": "\"He won't. Not while you're around.\" She says it like a compliment and a worry at once.", "fx": {"t": 2}}
+   ]},
+  {"id": "rosa_c_nephew", "st": 1, "when": {"q": {"rosa": 2}}, "mood": "up", "ask": "\"Has Sal bothered you since?\"", "line": "\"He sends his nephew in for pie. Pays full price, counts out the change, tips exactly nothing.\" She looks delighted. \"It's killing Sal. Every slice.\"",
+   "opts": [
+    {"t": "\"Charge him double.\"", "r": "\"I'm not a crook.\" Pause. \"I charge him for the whipped cream. He doesn't get whipped cream.\"", "fx": {"b": 3}},
+    {"t": "\"Go easy on him. He's not his uncle.\"", "r": "Rosa considers it. \"He did say please. Nobody in that family's said please since the moon landing.\" Next time she hands him a fork before he has to ask.", "fx": {"t": 3, "b": 1}},
+    {"t": "\"If he comes back with Sal, call me.\"", "r": "\"I'll call you. Then Tommy. Then Tommy's big wrench.\" She's kidding. Mostly.", "fx": {"t": 2}}
+   ]},
+  {"id": "rosa_c_tommy", "st": 1, "when": {"met": "tommy"}, "ask": "\"How long have you known Tommy?\"", "line": "\"Since before the beard went gray. He fixed the grill the week we opened and wouldn't take a dime. He and his wife ate here every Sunday for sixteen years.\" She straightens a sugar jar. \"Now it's just him. Weekdays. Six sharp.\"",
+   "opts": [
+    {"t": "\"What was his wife like?\"", "r": "\"Dot. Best laugh on the block. Did his books and half of mine.\" Rosa goes quiet a second. \"He doesn't say her name. So you didn't hear it from me.\"", "fx": {"t": 3, "b": 1, "flag": "heard_dot", "mem": "Told you about Tommy's wife"}},
+    {"t": "\"Tommy wouldn't take money?\"", "r": "\"Tommy charges the river for water. But not friends.\" She points her spatula at you. \"Be his friend and see.\"", "fx": {"b": 2}},
+    {"t": "\"Are you two...?\"", "r": "Rosa laughs so loud a man drops his fork. \"Me and Tommy? I'd kill him in a week. He'd let me.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "rosa_c_booked", "st": 1, "when": {"booked": true}, "ask": "\"You heard where I spent the night.\"", "line": "\"Everybody heard. Reyes ordered the eggs and told me without me asking.\" Rosa slides a plate over. \"Eat. County food is a crime they should arrest somebody for.\"",
+   "opts": [
+    {"t": "\"It was a misunderstanding.\"", "r": "\"Sure. I had one of those once, before you were born. I still don't talk about it.\" She won't say more. Her eyebrows say plenty.", "fx": {"b": 3}},
+    {"t": "\"It won't happen again.\"", "r": "\"Don't promise me. Promise yourself. I'm not the one who sat in the cell.\"", "fx": {"t": 2, "b": 1}},
+    {"t": "\"County's not so bad.\"", "r": "\"Then you're spending too much time there.\" She takes the toast back. \"No toast for people who like county.\"", "fx": {"b": -1}}
+   ]},
+  {"id": "rosa_c_ex", "st": 2, "ask": "\"Tell me about the ex.\"", "line": "Rosa takes off her glasses, which means it's a real answer. \"Frank. Funny, handsome, allergic to work. We opened this place together and he left with the boat.\"",
+   "opts": [
+    {"t": "\"His loss.\"", "r": "\"Everybody says that.\" She puts her glasses back on. \"It was mostly my loss. But thanks.\"", "fx": {"b": 3}},
+    {"t": "\"Do you miss him?\"", "r": "A long pause. \"I miss being somebody's idiot. Not his, specifically.\" She goes to refill a coffee that doesn't need it.", "fx": {"b": 2, "t": 3, "mem": "Told you about Frank"}},
+    {"t": "\"Where's the boat now?\"", "r": "\"Rotting at the Lake with a FOR SALE sign on it, last I heard.\" Her mouth goes thin. \"Don't you dare.\"", "fx": {"b": 1, "flag": "rosa_boat"}}
+   ]},
+  {"id": "rosa_c_gar", "st": 2, "when": {"gar": true}, "ask": "\"I bought Tommy's garage.\"", "line": "\"I know. He came in at six, ordered the usual, and sat there holding the coffee until it went cold.\" Rosa leans on the counter. \"Forty years. You know what that is, to hand somebody?\"",
+   "opts": [
+    {"t": "\"I'll take care of it.\"", "r": "\"Take care of him. The garage can take care of itself.\" She pours. \"Give him a reason to keep waking up at six.\"", "fx": {"t": 4, "b": 2, "bk": {"tommy": 2}}},
+    {"t": "\"It was a good price.\"", "r": "\"It was a gift with a price tag on it. Don't mix those up.\"", "fx": {"b": -1, "t": 1}},
+    {"t": "\"Was he okay?\"", "r": "\"He cried in my bathroom for ten minutes, came out, and complained about the toast.\" Rosa smiles. \"So yes. He's okay.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "rosa_c_chop", "st": 2, "when": {"chop": true}, "mood": "down", "ask": "\"Tommy seem all right to you?\"", "line": "\"Tommy didn't eat this morning. Tommy always eats.\" She sets the pot down hard. \"He said bay three has a tarp on it now. That's all he said. What's under the tarp?\"",
+   "opts": [
+    {"t": "\"Nothing you want to know about.\"", "r": "\"That's what Frank used to say.\" She walks to the other end of the counter and stays there.", "fx": {"b": -3, "t": -2}},
+    {"t": "\"It's temporary.\"", "r": "\"So's everything. That's not an answer, that's a fortune cookie.\" She slides your plate over anyway. \"Make it more temporary.\"", "fx": {"t": -1, "b": 1}},
+    {"t": "Tell her the truth", "r": "Rosa hears all of it. Then, very quietly: \"That man loves that shop more than his own knees. Don't let it be the thing that takes him down.\"", "fx": {"t": 3, "b": -1, "mem": "Told her the truth about bay three"}}
+   ]},
+  {"id": "rosa_c_tabs", "st": 2, "ask": "\"How do you keep track of the tabs?\"", "line": "\"What tabs?\" Rosa looks at you over her glasses. \"I don't write them down. If I wrote them down, I'd have to read them.\"",
+   "opts": [
+    {"t": "\"You could be owed thousands.\"", "r": "\"Thousands. Easy.\" She shrugs. \"And the block eats. You see a lot of hungry kids on this street? You don't. That's my tab.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"Let me collect some of it for you.\"", "r": "\"Touch one of my regulars about money and you can eat at the taco truck.\" She means it.", "fx": {"b": -3, "t": -1}},
+    {"t": "\"That's the best thing I've heard all week.\"", "r": "\"Don't tell anybody. They'll start paying out of guilt and ruin it.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "rosa_c_dex", "st": 2, "when": {"dexDead": true}, "mood": "down", "ask": "\"You knew Dex?\"", "line": "\"Rye toast, dry, and a coffee he never finished. Tipped in quarters, every one polished.\" Rosa's eyes are wet. \"Drove a city bus for years. Used to stop it in front of my door and honk for his toast.\"",
+   "opts": [
+    {"t": "\"I should've done more for him.\"", "r": "\"Everybody should've.\" She sets a fresh cup at the end of the counter where nobody sits. \"That one's his for a week.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"He knew what he was into.\"", "r": "\"Everybody knows what they're into. Doesn't mean they deserve the harbor.\"", "fx": {"b": -2, "t": 1}},
+    {"t": "\"Tell me about the bus.\"", "r": "She tells you about the bus. The night he drove a woman in labor to the hospital off his route and got written up for it. Twenty minutes of Dex stories, and the whole counter listening.", "fx": {"b": 4}}
+   ]},
+  {"id": "rosa_c_sell", "st": 3, "ask": "\"Would you ever sell this place?\"", "line": "\"My sister Connie calls every Sunday to ask me that. She lives up the coast in a condo with a pool she's never once been in.\" Rosa wipes the same spot. \"I'd go crazy in a week. I'd start cooking for the pool.\"",
+   "opts": [
+    {"t": "\"Then don't sell. Ever.\"", "r": "\"Tell Connie. She thinks I'm going to die in that walk-in.\" Pause. \"I might. Happily.\"", "fx": {"b": 3}},
+    {"t": "\"Maybe you've earned a pool.\"", "r": "Rosa thinks about it longer than you expected. \"Maybe. Ask me again when I'm seventy. I'll lie to you then too.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"Give me the phone. I'll talk to Connie.\"", "r": "You talk to Connie for twenty minutes. She asks if you're eating. Apparently it runs in the family.", "fx": {"b": 4, "t": 1, "hrs": 1}}
+   ]},
+  {"id": "rosa_c_dream", "st": 3, "ask": "\"What did you want to be, before all this?\"", "line": "Rosa laughs, then doesn't. \"A pilot. Little planes, the kind that drop mail on islands.\" She holds the coffee pot like a control stick. \"Then there was Frank, and a lease, and twenty-two years.\"",
+   "opts": [
+    {"t": "\"There's an airfield out past the Lake.\"", "r": "\"Is there.\" She says it flat. She also writes something on the back of her hand with a pen.", "fx": {"b": 3, "t": 2, "flag": "rosa_fly"}},
+    {"t": "\"You'd have been a good pilot.\"", "r": "\"I'd have been a terrible pilot. I'd have landed on every island to feed somebody.\"", "fx": {"b": 3}},
+    {"t": "\"Lucky's is better than a plane.\"", "r": "\"Planes don't need a new fryer.\" But she pats your hand.", "fx": {"b": 2}}
+   ]},
+  {"id": "rosa_c_cherry", "st": 3, "ask": "\"Teach me the cherry pie.\"", "line": "Rosa goes still. \"My mother's.\" She looks at you a long time, then takes a stained index card out of her apron, the one she's never once looked at while baking. \"Four in the morning. Tomorrow. Late, and I give it to Benny.\"",
+   "opts": [
+    {"t": "\"I'll be there at a quarter to.\"", "r": "You are. It takes three hours and she slaps your hand twice. The pie comes out ugly and perfect. She cuts the first slice for you and doesn't charge you.", "fx": {"b": 6, "t": 4, "food": 20, "en": -10, "hrs": 3, "flag": "rosa_cherry", "mem": "Taught you her mother's cherry pie"}},
+    {"t": "\"Four? Can we do seven?\"", "r": "\"Seven's when people eat pie. Four's when people make it.\" The card goes back in the apron. \"Ask again when you're serious.\"", "fx": {"b": -1}},
+    {"t": "\"Don't trust me with that.\"", "r": "\"Too late,\" Rosa says. She tucks the card in your shirt pocket for one second, then takes it back. \"Someday.\"", "fx": {"t": 3, "b": 2}}
+   ]},
+  {"id": "rosa_c_kowgone", "st": 3, "when": {"kowGone": true}, "ask": "\"Kowalski doesn't come in anymore.\"", "line": "\"Twenty-two years, black, two sugars. Now there's a woman in a pressed uniform who orders tea and tips well.\" Rosa looks at you. \"Somebody gave him up. If it was you, don't tell me.\"",
+   "opts": [
+    {"t": "Say nothing", "r": "Rosa nods slowly. \"Good. Keep not telling me.\" She pours Reyes a refill without being asked.", "fx": {"t": 1, "b": 1}},
+    {"t": "\"It wasn't me.\"", "r": "\"I said don't tell me.\" She's not looking at you now. She believes you, or she doesn't, and she won't decide today.", "fx": {"b": 1}},
+    {"t": "\"He was taking envelopes, Rosa.\"", "r": "\"I know what he was taking. I also know he paid for his coffee.\" She sets the pot down. \"Both things. Always both things.\"", "fx": {"t": 2, "b": 2}}
+   ]},
+  {"id": "rosa_c_sold", "st": -1, "stx": 0, "when": {"q": {"rosa": 3}}, "mood": "cold", "ask": "\"About the register...\"", "line": "Rosa sets down the pot. \"You want to talk about the register. In my diner. To my face.\"",
+   "opts": [
+    {"t": "\"I'm sorry. I mean it.\"", "r": "\"I know you mean it. That's the worst part.\" She pours you a coffee and leaves the pot on your side of the counter. It's not forgiveness. It's not nothing.", "fx": {"t": 4, "mem": "Said sorry about the register"}},
+    {"t": "\"It was business.\"", "r": "\"Then this is business too.\" She takes your cup back.", "fx": {"b": -4, "t": -3}}
+   ]},
+  {"id": "rosa_c_door", "st": -1, "stx": 0, "mood": "cold", "ask": "\"Can I at least buy a coffee?\"", "line": "Rosa looks at you for a long second. \"Coffee's a dollar. Same as for anybody.\" She sets a cup down. \"That's what you are now. Anybody.\"",
+   "opts": [
+    {"t": "Put a dollar down. Drink it. Go.", "r": "You drink it standing up. She takes the dollar without touching your fingers. On your way out you hear her say \"thank you\" to nobody in particular.", "fx": {"t": 3}},
+    {"t": "Leave a twenty and walk out", "r": "The twenty is back in your jacket pocket before you reach the door. You never saw her move. \"I said a dollar.\"", "fx": {"t": 2, "b": 1}},
+    {"t": "\"You can't stay mad forever.\"", "r": "\"Watch me. I've got a diner full of stools and nowhere to be.\"", "fx": {"b": -2}}
+   ]}
+ ],
+ "beats": [
+  {"id": "rosa_inventory", "at": "diner", "h": [20, 22], "label": "Help Rosa close up", "sub": "count stock · 2 hrs", "hrs": 2, "when": {"st": 1, "day": 3},
+   "scene": [
+    {"bg": "diner", "h": 22, "o": {"closed": 1}, "who": [["rosa", "flat"]], "cap": "Chairs up, grill scraped, the neon off. Rosa hands you a clipboard and a pencil older than you.", "say": [["rosa", "Count the cans. Out loud. If you skip the tomatoes I'll know."]]},
+    {"bg": "diner", "h": 23, "o": {"closed": 1}, "who": [["rosa", "down"]], "cap": "Somewhere around the creamed corn she stops counting.", "say": [["rosa", "Twenty-two years I've done this alone. You know how many people have offered to help? You. Today."], ["you", "That's a low number."], ["rosa", "It's a terrible number."]]}
+   ],
+   "ch": [
+    {"t": "Keep her company until she's done", "fx": {"b": 6, "t": 3, "mem": "Stayed late to help her close"}, "then": [{"bg": "diner", "h": 23, "o": {"closed": 1}, "who": [["rosa", "up"]], "cap": "You finish the cans, then the freezer, then a pie nobody bought. She walks you to the door and locks it behind you, then knocks on the glass and waves."}]},
+    {"t": "Make her laugh about the creamed corn", "fx": {"b": 5}, "r": "You do a whole bit about the creamed corn. She laughs until she has to sit down on a milk crate."},
+    {"t": "Count the cans and go", "fx": {"b": 2}, "r": "You finish the count. She says \"thanks\" like she means more than that and doesn't know how to say it."}
+   ]},
+  {"id": "rosa_boat", "at": "lake", "h": [17, 20], "label": "Rosa's at the ramp", "sub": "looking at a boat", "any": 1, "hrs": 2, "when": {"st": 2, "flag": "rosa_boat"},
+   "scene": [
+    {"bg": "lake", "h": 19, "who": [["rosa", "down"]], "cap": "Rosa's standing at the top of the ramp in her apron, looking at a sun-bleached cabin cruiser with a FOR SALE sign taped in the window.", "say": [["rosa", "We named her after my mother. He painted over it. Look. The brass R's still under the paint."]]},
+    {"bg": "lake", "h": 19, "who": [["rosa", "flat"]], "say": [["rosa", "Twelve thousand. For that. He always did think he was worth more than he was."], ["you", "You want it back?"], ["rosa", "I want my twenties back. The boat's just the thing I can see."]]}
+   ],
+   "ch": [
+    {"t": "\"Let's take the R.\"", "fx": {"b": 8, "t": 2, "heat": 3, "flag": "rosa_r", "mem": "Pried her mother's letter off Frank's boat with you"}, "then": [{"bg": "lake", "h": 20, "who": [["rosa", "up"]], "cap": "It takes a screwdriver and four minutes. The brass R goes into her apron pocket. She doesn't say thank you. She holds your arm the whole walk back up the ramp."}]},
+    {"t": "\"Let it rot.\"", "fx": {"b": 4, "t": 3, "pmood": "up"}, "r": "Rosa looks at the boat a while longer, then laughs once. \"Let it rot.\" She says it again on the walk back, like she's trying it on."},
+    {"t": "Walk her back without a word", "fx": {"b": 3}, "r": "You stand with her until the light goes. Neither of you says anything. It's the right amount of nothing."}
+   ]},
+  {"id": "rosa_name", "at": "diner", "h": [15, 21], "label": "Rosa wants a word", "sub": "in the office", "when": {"st": 3, "q": {"rosa": [1, 2]}, "day": 18, "t": 60},
+   "scene": [
+    {"bg": "diner", "h": 16, "who": [["rosa", "flat"]], "cap": "The office is a closet with a desk in it. Rosa pushes a folder across to you.", "say": [["rosa", "My lawyer says I need to write down who gets this place if I drop dead in the walk-in."], ["rosa", "I wrote you. Don't make that face."]]}
+   ],
+   "ch": [
+    {"t": "\"I'll keep the name on the sign.\"", "fx": {"b": 10, "t": 8, "mem": "Promised to keep the name on the sign", "flag": "rosa_heir", "gossip": [6, "Rosa put you in her will"]}, "then": [{"bg": "diner", "h": 16, "who": [["rosa", "up"]], "cap": "She signs it before you can change your mind, then makes you eat a slice of cherry. \"Now you have to live up to it. That's the trick.\""}]},
+    {"t": "\"Write down somebody who deserves it.\"", "fx": {"b": 4, "t": 6}, "r": "\"I did.\" She closes the folder. \"You don't get a vote. Eat your pie.\""}
+   ]},
+  {"id": "rosa_benny", "ev": 1, "when": {"st": 1, "met": "benny", "day": 10, "q": {"rosa": [0, 1, 2]}},
+   "title": "Rosa",
+   "scene": [
+    {"bg": "diner", "h": 9, "who": [["rosa", "cold"], ["benny", "flat"]], "cap": "A taco truck has parked across the street from Lucky's for three days running. Rosa's got the blinds half shut and a dish towel wrung into a rope.", "say": [["rosa", "He's taking my lunch. My whole lunch. You know him, don't you?"]]}
+   ],
+   "ch": [
+    {"t": "Talk to Benny for her", "fx": {"b": 4, "bk": {"benny": -2}, "flag": "benny_moved"}, "r": "You walk across the street. Benny hears you out, sighs, and moves the truck two blocks down. \"Tell her I said her pie's better than my churros. Don't tell her I said that.\""},
+    {"t": "\"Make him a deal. Your pie on his truck.\"", "need": {"lvl": {"charm": 2}}, "fx": {"b": 5, "bk": {"benny": 4}, "flag": "rosa_benny_deal", "cash": 50, "hrs": 1, "gossip": [4, "you got Rosa and Benny selling each other's food"]}, "r": "It takes an hour and two coffees. Lucky's pie goes on Benny's menu, his salsa goes on Rosa's eggs, and they both pretend it was their idea. Rosa slips you $50 \"for the gas.\""},
+    {"t": "\"It's a free country, Rosa.\"", "fx": {"b": -4, "bk": {"benny": 2}}, "r": "\"Free.\" She snaps the blinds shut. \"Nothing's free. Ask anybody who owns something.\""}
+   ]},
+  {"id": "rosa_frank", "at": "diner", "h": [7, 15], "label": "A man on your stool", "sub": "Rosa's ex is back in town", "hrs": 1, "when": {"st": 2, "seen": "rosa_boat", "day": 22},
+   "scene": [
+    {"bg": "diner", "h": 10, "who": [["rosa", "cold"]], "cap": "A man with a boat-shoe tan and a very good smile is on your stool, telling the counter how great he looks. Rosa's holding the coffee pot like a club.", "say": [["rosa", "This is Frank. Frank was just leaving."]]},
+    {"bg": "diner", "h": 10, "who": [["rosa", "down"]], "cap": "Frank was not just leaving. Frank is broke, the boat won't sell, and Frank has an idea: Rosa buys it back. For her mother. Three thousand, cash, by Friday.", "say": [["rosa", "He wants me to buy my mother's name back from him."], ["you", "And?"], ["rosa", "And I'm thinking about it. That's the worst part."]]}
+   ],
+   "ch": [
+    {"t": "\"You're on my stool, Frank.\"", "odds": {"base": 0.45, "lvl": {"fight": 0.1, "charm": 0.05}},
+     "win": {"fx": {"b": 6, "t": 3, "rep": 2, "mem": "Ran Frank out of Lucky's"}, "r": "Frank looks at you, at Rosa, at the door. He leaves a dollar for a three-dollar coffee and goes. Rosa watches him cross the street and then laughs until she has to hold the counter."},
+     "lose": {"fx": {"b": 4, "en": -15, "heat": 3}, "r": "Frank is faster than he looks. You both end up on the floor in a puddle of decaf. Rosa throws you both out, then lets you back in, then makes you mop."}},
+    {"t": "Offer him cash for the boat, today, take it or leave it", "cost": 800, "fx": {"b": 12, "t": 6, "flag": "rosa_boat_back", "mem": "Bought her mother's boat off Frank", "gossip": [5, "you bought Rosa's old boat off Frank"]},
+     "then": [{"bg": "lake", "h": 19, "who": [["rosa", "up"]], "cap": "Frank takes the $800. Of course he takes it. That evening Rosa sits in the cabin of a boat that smells like mildew, with a screwdriver and a can of paint and her mother's name to put back.", "say": [["rosa", "She's a wreck."], ["rosa", "She's my wreck."]]}]},
+    {"t": "Let Rosa handle it", "fx": {"b": 2, "t": 1}, "r": "Rosa fills Frank's coffee slowly, all the way to the brim and then over. \"Your boat, Frank. Your problem.\" He leaves damp."}
+   ]},
+  {"id": "rosa_tin", "at": "diner", "h": [19, 22], "label": "Rosa's by the back door", "sub": "after close · 3 hrs", "hrs": 3, "when": {"q": {"rosa": 5}, "st": 1, "day": 21},
+   "scene": [
+    {"bg": "diner", "h": 21, "o": {"lost": 1}, "who": [["rosa", "down"]], "cap": "Rosa's still in her name tag. Sal's nephew is clearing out the office Thursday, and everything in the filing cabinet goes in the dumpster.", "say": [["rosa", "My mother's tin is in the bottom drawer. Forty years of cards in her handwriting."], ["rosa", "They're not his. They were never his."]]},
+    {"bg": "alley", "h": 23, "who": [["rosa", "flat"]], "cap": "The back door has a new lock. Rosa still has a way in through the window over the sink, because nobody ever thinks about the window over the sink.", "say": [["rosa", "I'm not asking you. I'm telling you where I'll be."]]}
+   ],
+   "ch": [
+    {"t": "Go in over the sink", "odds": {"base": 0.55, "lvl": {"wrench": 0.08, "fight": 0.05}},
+     "win": {"fx": {"b": 10, "t": 6, "heat": 4, "flag": "rosa_tin", "mem": "Got her mother's tin back out of Sal's office"}, "then": [{"bg": "alley", "h": 0, "who": [["rosa", "up"]], "cap": "You come back out over the sink with a dented cookie tin under your arm. Rosa opens it in the alley by the light of her phone and reads the first card out loud like it's scripture."}]},
+     "lose": {"fx": {"b": 6, "t": 4, "heat": 10, "flag": "rosa_tin", "bk": {"sal": -3}, "tk": {"sal": -4}}, "r": "You get the tin and put your elbow through a stack of plates on the way out. Lights come on upstairs. You run. Rosa runs. Rosa is faster. By morning Sal knows exactly who, and says nothing, which is how Sal says a lot."}},
+    {"t": "Knock and ask the nephew for it", "need": {"lvl": {"charm": 2}}, "fx": {"b": 8, "t": 5, "flag": "rosa_tin", "bk": {"sal": 1}, "mem": "Talked Sal's nephew out of her mother's tin"}, "r": "The nephew opens the door in his socks. You tell him what's in the drawer. He goes and gets it himself and hands it over like it's hot. \"Don't tell my uncle I did something nice. He already thinks I'm soft.\""},
+    {"t": "\"Not like this, Rosa.\"", "fx": {"b": -2, "t": 2}, "r": "\"No. Not like this.\" She stands in the alley a long time, then goes home. You don't know if you were right."}
+   ]}
+ ],
+ "texts": [
+  {"id": "rosa_t_soup", "when": {"st": 2, "day": 6}, "rep": 1, "text": "Made too much soup. Come get some before I give it to the cops.", "opts": [
+   {"t": "\"On my way.\"", "fx": {"b": 2, "food": 25, "hrs": 1, "flag": "rosa_soup"}, "r": "Rosa hands you a quart of soup in a takeout tub with your name on the lid in marker."},
+   {"t": "\"Give it to the cops.\"", "fx": {"b": 1}, "r": "Rosa: \"Rude. Correct, but rude.\""}
+  ]},
+  {"id": "rosa_t_heat", "when": {"st": 1, "heat": 40}, "text": "Two men in nice shoes asked about you at the counter. I told them you only come in for the pie. Be careful, kid.", "opts": [
+   {"t": "\"Thanks, Rosa.\"", "fx": {"t": 2}},
+   {"t": "\"What did they look like?\"", "fx": {"t": 1, "heat": -3}, "r": "Rosa: \"Like they've never paid for coffee in their lives.\" Good to know. You keep your head down."}
+  ]},
+  {"id": "rosa_t_tommy", "when": {"st": 1, "met": "tommy", "day": 7, "chance": 0.25}, "text": "Tommy didn't come in for breakfast. Sixteen years of Sundays and six of weekdays, he has never missed. Go look in on him? Don't say I sent you.", "need": "see_tommy", "what": "Look in on Tommy for Rosa",
+   "win": {"fx": {"b": 3, "bk": {"tommy": 3}, "tk": {"tommy": 2}}, "r": "Tommy's fine. His alarm clock died and he's furious at the alarm clock. He pretends he isn't glad to see you. He's glad to see you."}},
+  {"id": "rosa_t_eat", "rep": 1, "when": {"st": 2, "chance": 0.3}, "text": "You eat today? Don't lie. I can hear it over the phone.", "opts": [
+   {"t": "\"Yes.\"", "fx": {"b": 1}, "r": "Rosa: \"Liar. Come in.\""},
+   {"t": "\"Define eat.\"", "fx": {"b": 2, "food": 30, "hrs": 1}, "r": "Rosa: \"Get over here.\" When you do, there's a plate waiting at your stool with a napkin over it to keep it warm."}
+  ]},
+  {"id": "rosa_t_fly", "when": {"st": 2, "since": {"rosa_fly": 3}}, "text": "I did a thing. I booked one flying lesson at the airfield. Don't laugh. Come with me so I can't chicken out in the parking lot.", "opts": [
+   {"t": "\"I'll come.\"", "fx": {"b": 6, "t": 3, "hrs": 4, "flag": "rosa_flew", "mem": "Went with her to her first flying lesson"}, "r": "She flies for twenty minutes and lands like she's parking a delivery van. She climbs out shaking and grinning. \"Never again.\" She books another one before you're out of the parking lot."},
+   {"t": "\"Send me a picture.\"", "fx": {"b": 2}, "r": "Rosa sends a blurry picture of a cloud and the inside of a headset. Then, a minute later: \"I DID IT.\""}
+  ]}
+ ],
+ "epi": [
+  {"when": {"flag": "rosa_heir"}, "x": "Rosa's will has your name in it. She mentions it every time you're late."},
+  {"when": {"flag": "rosa_tin", "q": {"rosa": 5}}, "x": "Sal has the deed to Lucky's. Rosa has her mother's recipe tin. She says she got the better half."},
+  {"when": {"flag": "rosa_boat_back"}, "x": "Rosa's mother's boat sits at the Lake with fresh paint and the right name on the stern. It doesn't run. Rosa doesn't care."},
+  {"when": {"flag": "rosa_r"}, "x": "There's a brass R screwed to the wall over Lucky's register."}
+ ]
+}

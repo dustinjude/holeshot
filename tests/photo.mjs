@@ -108,12 +108,12 @@ try {
   v = await view();
   check(v.scene === 'diner-day' && v.shown && !v.tint && !v.shut, 'the diner at nine in the morning: ' + v.scene);
   check(v.chips.join() === 'rosa-up,kow-down', 'the people there have photographs that match their moods: ' + v.chips.join(', '));
-  check(v.people.length === 8 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
+  check(v.people.length === 16 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
   check(v.fold === true && !v.wide, 'the first thing to do is on screen, and nothing scrolls sideways');
   await page.screenshot({path: join(OUT, 'photo-here.png')});
   check(art.posts.length === 0, 'with everything made, nothing is asked for');
   await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(300);
-  check(await page.evaluate(() => { const i = [...document.getElementById('city').shadowRoot.querySelectorAll('#sheet .who .fc img')].pop(); return !!i && i.dataset.art === 'rosa-up' && i.classList.contains('on'); }), 'a conversation shows her photograph');
+  check(await page.evaluate(() => { const i = [...document.getElementById('city').shadowRoot.querySelectorAll('#sheet .cwho .fc img, #sheet .who .fc img')].pop(); return !!i && i.dataset.art === 'rosa-up' && i.classList.contains('on'); }), 'a conversation shows her photograph');
   await page.screenshot({path: join(OUT, 'photo-talk.png')});
   await closeModals();
   // walking somewhere: the same scene box stays on the page and the new place's picture comes in over the old one
@@ -184,9 +184,9 @@ try {
   console.log('The player\'s switch');
   v = await at({h: 10, at: 'diner'}, {rosa: met});
   await tabTo('you'); await sleep(150);
-  check(await page.evaluate(() => /All 65 photos are made/.test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent)), 'You says how many photographs exist');
+  check(await page.evaluate(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length), 'You says how many photographs exist');
   await press('See all'); await sleep(500);
-  check(await page.evaluate(() => { const r = document.getElementById('city').shadowRoot; return r.querySelectorAll('#sheet .wall figure').length === 65 && [...r.querySelectorAll('#sheet .wall:not(.faces) img')].every(i => i.naturalWidth > 0); }), 'and shows all of them on one sheet');
+  check(await page.evaluate(n => { const r = document.getElementById('city').shadowRoot; return r.querySelectorAll('#sheet .wall figure').length === n && [...r.querySelectorAll('#sheet .wall:not(.faces) img')].every(i => i.naturalWidth > 0); }, ALL.length), 'and shows all of them on one sheet');
   await page.screenshot({path: join(OUT, 'photo-wall.png')});
   await closeModals(); art.posts = []; delete art.ready['sal-up'];
   await press('Drawn'); await sleep(300); await tabTo('here'); v = await view();
@@ -204,8 +204,8 @@ try {
   art.on = true; art.ready = {}; art.posts = []; art.slow = 150;
   v = await at({h: 10, at: 'diner'}, {rosa: met, kow: met}); await tabTo('you'); await sleep(300);
   check(await press('Make the rest now'), 'You offers to make every photograph now');
-  await page.waitForFunction(() => /All 65 photos are made/.test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), null, {timeout: 240000});
-  check(Object.keys(art.ready).length === 65 && art.peak <= 2 && new Set(art.posts).size === art.posts.length, 'and it makes all 65, two at a time, each asked for once (' + art.posts.length + ' asks)');
+  await page.waitForFunction(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length, {timeout: Math.max(240000, ALL.length * 2600)});
+  check(Object.keys(art.ready).length === ALL.length && art.peak <= 2 && new Set(art.posts).size === art.posts.length, 'and it makes all ' + ALL.length + ', two at a time, each asked for once (' + art.posts.length + ' asks)');
   art.slow = 1200; art.ready = everything();
 
   console.log('A smaller phone');

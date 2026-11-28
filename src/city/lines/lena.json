@@ -1,0 +1,298 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Lena's eating sunflower seeds she clearly took off somebody and spitting the shells at a gull. She looks you over once. \"You're the one with the bare ski.\"", "Lena's grinning at an outboard like it just told her a joke. She doesn't explain. She doesn't stop grinning either.", "\"Lost, or shopping?\" Lena tilts her head at the water. \"Either way, keep your hands where I can see them.\""],
+   "flat": ["Lena clocks you without turning her head and goes on retying a knot that was fine already.", "Lena's jacket smells like two-stroke and rain. \"Help you?\" It is not an offer.", "Lena's counting something on the far shore under her breath. She stops when you get close."],
+   "down": ["Lena's got her back to the wall and her boots crossed. \"Not tonight,\" she says, to nobody, or to you.", "Lena flicks a bottle cap into the water and watches it sink. She doesn't look up.", "Lena's sitting on her heels at the edge of the dock, very still. It seems like a bad idea to startle her."]
+  },
+  "1": {
+   "up": ["\"Look who learned where I sit.\" Lena kicks a crate toward you with her boot. That's a chair now.", "Lena's got grease to the elbow and a grin to match. \"Listen.\" She makes an idling engine noise with her mouth. It is unsettlingly accurate.", "Lena tosses you a seed without warning. You catch it. \"Okay,\" she says, like that settles something."],
+   "flat": ["Lena nods at you. From Lena, that's a paragraph.", "\"You again.\" Lena slides over half a foot. Not enough room. On purpose.", "Lena's reading the police blotter like a racing form. \"Somebody took a pontoon off the north ramp at nine at night. Amateur.\""],
+   "down": ["Lena doesn't say hi. She hands you one end of a rope and keeps coiling the other. You coil. It helps.", "\"Don't ask about the phone call,\" Lena says. You hadn't. Now you want to.", "Lena's knuckles are scraped raw. \"Door was harder than me,\" she says. \"Don't look at me like that.\""]
+  },
+  "2": {
+   "up": ["Lena whistles you over with two fingers and half the room turns around. She doesn't care. \"Finally. I've been bored for an hour.\"", "\"Got you something.\" It's a spark plug, cleaned, gapped and wrapped in a napkin. From Lena, that's flowers.", "Lena's jingling a ring of keys that aren't hers. She's in a mood to start trouble and she's decided you're coming."],
+   "flat": ["Lena bumps your shoulder with hers instead of hello and goes back to watching the water.", "\"Sit. You make this place look less like a crime scene.\" She hands you her coffee. It's cold. You drink it.", "Lena's got a map of the river on her knee with every bridge circled. She folds it when you sit. \"Nothing. Hobby.\""],
+   "down": ["Lena leans on you for a second without a word. Then she straightens up like it never happened.", "\"Bad day,\" Lena says. \"Uncle stuff.\" She's quiet a while. \"Stay a minute.\"", "Lena's turning an unlit cigarette over and over. \"Quit years ago. I still hold one when it's bad.\""]
+  },
+  "3": {
+   "up": ["Lena sees you and something in her face lets go of its grip. \"There you are. Come on, we're going somewhere.\" Where, she doesn't say.", "\"My favorite bad decision.\" Lena says it right in front of people. Lena never says anything in front of people.", "Lena has two coffees and she paid for both of them. She wants you to know that."],
+   "flat": ["Lena makes room for you without looking, like you've always sat there.", "\"Hey.\" Lena reaches over and straightens your collar, which nobody asked her to do, and doesn't explain.", "Lena's teaching herself a one-handed knot. \"In case,\" she says. In case of what, she doesn't say. You stay and watch."],
+   "down": ["Lena takes hold of your sleeve and keeps hold of it, like the dock is moving.", "\"I'm fine,\" Lena says. Then: \"I'm not fine. You're the only one I'd say that to, so don't make it weird.\"", "Lena's eyes are red and her jaw is set. \"Say something stupid,\" she says. \"I need to laugh or hit something.\""]
+  }
+ },
+ "chats": [
+  {"id": "lena_c_back", "st": -1, "stx": 0, "when": {"tx": 30}, "mood": "cold", "ask": "\"Give me one minute.\"", "line": "Lena keeps walking. \"Clock's running.\"",
+   "opts": [
+    {"t": "\"I messed up. I know it.\"", "r": "\"Everybody knows it. Saying it isn't the hard part.\" She stops walking, though. She doesn't turn around, but she stops.", "fx": {"t": 4, "mem": "Owned up to it without excuses"}},
+    {"t": "\"You don't get to just walk away from me.\"", "r": "\"Watch.\" She does.", "fx": {"b": -3, "t": -3}}
+   ]},
+  {"id": "lena_c_talked", "st": -1, "stx": 0, "when": {"booked": true, "tx": 30}, "mood": "cold", "ask": "\"I didn't say your name in there.\"", "line": "Lena stops. \"County's got thin walls. Somebody told me you were singing.\"",
+   "opts": [
+    {"t": "\"I didn't. Ask anybody who was inside.\"", "r": "\"I did ask.\" A long pause. \"They said you ate the bologna and kept your mouth shut.\" Something in her shoulders comes down an inch.", "fx": {"t": 6, "mem": "Kept quiet in county"}},
+    {"t": "\"I said what I had to say.\"", "r": "Lena nods slowly, like a door swinging shut. \"Then we're done saying things.\"", "fx": {"b": -3, "t": -5}}
+   ]},
+  {"id": "lena_c_ski", "st": 0, "ask": "\"You ride?\"", "line": "\"I drive. Riding is what passengers do.\" She looks at your hands. \"You ride. I can tell from here.\"",
+   "opts": [
+    {"t": "\"Show me the difference.\"", "r": "\"Maybe. If you're still around next week.\" She says it like a dare.", "fx": {"b": 3}},
+    {"t": "\"Big talk from somebody sitting on a post.\"", "r": "Lena laughs, once, surprised out of her. \"Okay. That was fair.\"", "fx": {"b": 4}},
+    {"t": "\"What do you drive?\"", "r": "\"Whatever isn't tied down properly.\" A beat. \"That was a joke. Mostly.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "lena_c_rule", "st": 0, "ask": "\"Heard you take boats.\"", "line": "Lena doesn't blink. \"Heard you talk to strangers about crimes. Bad habit.\"",
+   "opts": [
+    {"t": "\"Just wondering how you pick them.\"", "r": "\"Carefully.\" She flicks a seed into the water. \"Rich men's second boats. Nobody cries over a second boat.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"I could use somebody like you.\"", "r": "\"Everybody could use somebody like me. That's why I'm careful who.\" She goes back to watching the water.", "fx": {"b": 1, "t": -1}},
+    {"t": "\"Forget I asked.\"", "r": "\"Already did.\" But she watches you go.", "fx": {"b": 1}}
+   ]},
+  {"id": "lena_c_heat", "st": 0, "when": {"heat": 40}, "ask": "\"Why'd you move away from me?\"", "line": "\"Because you're hot, and not the nice way. Harbor Patrol's had your ski on a whiteboard all week. Don't sit next to me.\"",
+   "opts": [
+    {"t": "\"So where should I sit?\"", "r": "\"Somewhere with a back door.\" She points at one without looking. \"That's free. Next one costs.\"", "fx": {"t": 2}},
+    {"t": "\"I can handle it.\"", "r": "\"Everybody can handle it, right up until a Tuesday.\" She moves one seat over.", "fx": {"b": -1}},
+    {"t": "\"Teach me to lose them.\"", "r": "\"Lose them? Don't get found. Different skill.\" She thinks. \"Ride the dark side of the river. Never the same bridge twice.\"", "fx": {"b": 2, "xp": "drive"}}
+   ]},
+  {"id": "lena_c_dex", "st": 0, "when": {"met": "dex", "dexDead": false}, "ask": "\"You know Dex?\"", "line": "\"Dex fenced my first outboard. I was fifteen. He gave me forty dollars and a lecture about gloves.\"",
+   "opts": [
+    {"t": "\"Good lecture?\"", "r": "\"Best one I ever got. I still wear the gloves.\" She holds up her hands. She does.", "fx": {"b": 3}},
+    {"t": "\"Forty for an outboard? He robbed you.\"", "r": "\"He robbed me and taught me what it was worth. Cheapest school in the city.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "lena_c_engine", "st": 0, "ask": "\"What's that noise you're humming?\"", "line": "Lena's been humming low and lumpy under her breath. \"Big inboard with a bad lifter. Went by an hour ago. It's going to die on somebody by Friday.\"",
+   "opts": [
+    {"t": "\"Can you hear what's wrong with mine?\"", "r": "She listens to you describe it, then makes the noise back at you, better. \"Wear ring. See Tommy before it eats your impeller.\"", "fx": {"b": 3, "xp": "wrench"}},
+    {"t": "\"That's a weird party trick.\"", "r": "\"It's not a party trick. It's the only trick.\"", "fx": {"b": 1}}
+   ]},
+  {"id": "lena_c_name", "st": 1, "ask": "\"Lena what?\"", "line": "\"Just Lena. Last names are for paperwork, and I've done enough paperwork for three lives.\"",
+   "opts": [
+    {"t": "\"Fair enough, Just Lena.\"", "r": "\"Don't make that a thing.\" It's going to be a thing. She knows it.", "fx": {"b": 3}},
+    {"t": "\"Paperwork like a parole officer?\"", "r": "Her face goes flat as the water. \"Like none of your business.\" Then, quieter: \"Some weeks left. Not that I'm counting.\" She is counting.", "fx": {"b": 1, "t": 2}}
+   ]},
+  {"id": "lena_c_gus", "st": 1, "ask": "\"Tell me about your uncle.\"", "line": "\"Gus. Shrimper, forty years. Best boat handler on this coast before noon.\" She picks at the paint on the bollard. \"Sober two years now. Lost his boat right before. Figures.\"",
+   "opts": [
+    {"t": "\"Lost it how?\"", "r": "\"Slip fees. A man named Royce Pell bought the marina and every old debt in it. Now Gus's boat sits on Pell's lawn with flowers in it.\" Her jaw works. \"Flowers.\"", "fx": {"t": 3}},
+    {"t": "\"Two years sober is a lot.\"", "r": "\"It's everything.\" She looks at you differently for a second. \"Most people ask about the boat.\"", "fx": {"b": 4, "t": 2}}
+   ]},
+  {"id": "lena_c_fitz", "st": 1, "when": {"met": "fitz"}, "ask": "\"How do you know Fitz?\"", "line": "\"Fitz has known me since I was stealing gum. He's the only person who's never once asked me for anything back.\"",
+   "opts": [
+    {"t": "\"Fitz? He asks everybody for something.\"", "r": "\"Not me. I asked him why once. He said somebody had to look out for the amateurs.\" She smiles despite herself. \"I was fourteen. I was furious.\"", "fx": {"b": 3, "t": 1}},
+    {"t": "\"Are you two...?\"", "r": "Lena laughs so hard she has to put a hand on your arm. \"Fitz? He's my oldest friend. He's basically my aunt.\"", "fx": {"b": 4}}
+   ]},
+  {"id": "lena_c_nia", "st": 1, "when": {"romo": {"nia": [2, 3]}}, "ask": "\"Something on your mind?\"", "line": "\"You're with Nia. Everybody at the Low End knows it. I'm checking that you know it too.\"",
+   "opts": [
+    {"t": "\"I know it.\"", "r": "\"Good.\" She looks relieved and annoyed in about equal parts. \"She's good people. Be good people.\"", "fx": {"t": 3}},
+    {"t": "\"It's not that serious.\"", "r": "\"Then tell her that, not me.\" She gets up and goes to stand at the water.", "fx": {"b": -2, "t": -3}}
+   ]},
+  {"id": "lena_c_v6", "st": 1, "when": {"v": 6}, "mood": "cold", "ask": "\"You heard what happened to Dex.\"", "line": "\"I heard. I heard who walked him onto the pier.\" Lena's voice doesn't change at all, which is the frightening part. \"Tell me it isn't true.\"",
+   "opts": [
+    {"t": "\"It isn't.\"", "r": "She looks at you for a long time. \"I always know when people lie. I wish I didn't.\"", "fx": {"b": -6, "t": -10}},
+    {"t": "\"It's true. It was him or me.\"", "r": "\"It's always him or me. That's what people say right before it's him.\" She stands up. \"I'll drive for you. I won't sit with you.\"", "fx": {"b": -4, "t": -5}},
+    {"t": "Say nothing", "r": "You say nothing. Lena nods like that's an answer, because it is.", "fx": {"t": -3}}
+   ]},
+  {"id": "lena_c_shane", "st": 2, "when": {"know": 3}, "ask": "\"What happened with the guy who talked?\"", "line": "\"Shane.\" She says it like spitting out a seed. \"He cried in the interview room for about four minutes, then gave them me, the boat, the route and the color of my socks. He did nine months. I did eighteen.\"",
+   "opts": [
+    {"t": "\"Where is he now?\"", "r": "\"Selling insurance two towns over. I looked him up once, then I looked at the water for a long time.\" She shrugs. \"Didn't do anything. That's the part I'm proud of.\"", "fx": {"b": 2, "t": 3}},
+    {"t": "\"I'd never do that to you.\"", "r": "\"Everybody says that. He said that.\" She looks at you a long time. \"Say it again in a month.\"", "fx": {"t": 2, "mem": "Swore you'd never talk"}},
+    {"t": "\"Do you still miss him?\"", "r": "\"I miss the kid who drove for him. She was an idiot, and she could take a corner like nobody.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "lena_c_score", "st": 2, "when": {"rep": 30, "day": 18}, "ask": "\"Ever think about the casino boat?\"", "line": "\"The Second Wind? I can see her lights every night.\" Lena doesn't look away from the horizon. \"Three miles out. One way home, by water, with every patrol in the county coming. You'd need a driver.\"",
+   "opts": [
+    {"t": "\"I'd need you.\"", "r": "\"Damn right you would.\" She finally looks at you. \"Ask me properly when you're ready. I'll be the one who doesn't blink.\"", "fx": {"b": 3, "t": 3, "flag": "lena_score"}},
+    {"t": "\"Fitz could run a decoy.\"", "r": "\"Fitz could talk Harbor Patrol into towing us home.\" She grins. \"Okay. Now I'm thinking about it too.\"", "fx": {"b": 2, "bk": {"fitz": 2}}},
+    {"t": "\"Too big for us.\"", "r": "\"Everything's too big until it isn't.\" She sounds almost disappointed.", "fx": {"b": 1}}
+   ]},
+  {"id": "lena_c_booked", "st": 2, "when": {"booked": true}, "ask": "\"County was rough.\"", "line": "\"Three days?\" Lena snorts, then catches herself. \"Sorry. First time's the worst. It's not the bed. It's the noise. Nobody in there ever stops talking.\"",
+   "opts": [
+    {"t": "\"How do you stand it?\"", "r": "\"You count something. Tiles. Days. I rebuilt engines in my head, part by part.\" She taps her temple. \"Did a whole inboard once without touching a wrench.\"", "fx": {"b": 3, "t": 3}},
+    {"t": "\"I'm never going back.\"", "r": "\"Good. Mean it every morning. It's not a thing you say once.\"", "fx": {"t": 2}}
+   ]},
+  {"id": "lena_c_reyes", "st": 2, "when": {"seen": "lena_reyes"}, "ask": "\"So. You and Reyes.\"", "line": "\"Me and Reyes. She was a senior when I was a freshman. She stopped two guys stuffing me in a locker, then gave me detention for biting one of them.\"",
+   "opts": [
+    {"t": "\"Sounds like she was on your side.\"", "r": "\"She's on the law's side. Sometimes I'm standing next to it.\" Lena chews on that. \"Don't tell her I said she was decent.\"", "fx": {"t": 3}},
+    {"t": "\"Sounds like she's had it in for you since.\"", "r": "\"Since before. Some people are born holding a clipboard.\" She's pleased you said it. It's not quite true and she knows that too.", "fx": {"b": 3}}
+   ]},
+  {"id": "lena_c_chop", "st": 2, "when": {"chop": true}, "ask": "\"Know anybody who needs parts?\"", "line": "\"I know about bay three, if that's what you're asking. Tarp over the window. Real subtle.\" She squints at you. \"Whose skis are those?\"",
+   "opts": [
+    {"t": "\"Nobody who'll miss them.\"", "r": "\"You checked?\" She waits. \"You didn't check.\" She shakes her head. \"Check. Always check. It's the only rule worth having.\"", "fx": {"b": 1, "t": -2}},
+    {"t": "\"Want a cut?\"", "r": "\"I want you not to get Tommy arrested. He's the only mechanic in this city who's never cheated me.\"", "fx": {"t": 1}},
+    {"t": "\"Mind your own business.\"", "r": "\"I am. That's how I know about it.\"", "fx": {"b": -2}}
+   ]},
+  {"id": "lena_c_kow", "st": 2, "when": {"kowGone": true}, "ask": "\"Kowalski's gone.\"", "line": "\"Good. He took envelopes from people who couldn't afford them.\" She doesn't celebrate, though. \"Now Reyes has the beat. Kowalski you could buy. Reyes you can only outrun.\"",
+   "opts": [
+    {"t": "\"Then I'll outrun her.\"", "r": "\"Then you'd better practice.\" She tosses you a key on a ring. It doesn't open anything. It's a gesture.", "fx": {"b": 2, "xp": "drive"}},
+    {"t": "\"Maybe that's better for everybody.\"", "r": "Lena looks at you like you said it in another language. \"Better for people who stay home at night.\"", "fx": {"b": -1, "t": 1}}
+   ]},
+  {"id": "lena_c_want", "st": 3, "ask": "\"What do you want, Lena? Really.\"", "line": "She takes a long time. \"A boat with my name on the paperwork. Legal. A dog that bites cops. Somebody to come home to who doesn't flinch when I say where I've been.\"",
+   "opts": [
+    {"t": "\"That's not too much.\"", "r": "\"It's way too much. That's why I never say it.\" She bumps your knee with hers. \"Now you know. Don't lose it.\"", "fx": {"b": 5, "t": 3, "mem": "Told you what she really wants"}},
+    {"t": "\"The dog's the easy part.\"", "r": "She laughs. \"The dog's the hard part. You have to stay in one place for a dog.\"", "fx": {"b": 4}}
+   ]},
+  {"id": "lena_c_teach", "st": 3, "ask": "\"Teach me to drive like you.\"", "line": "\"Nobody drives like me. That's the point of me.\" But she's already on her feet. \"Rule one: the boat doesn't care how you feel. Rule two: look where you want to go, never at what scares you.\"",
+   "opts": [
+    {"t": "\"What's rule three?\"", "r": "\"Rule three is don't take advice from a felon.\" She grins. \"Rule four is ignore rule three.\"", "fx": {"b": 3, "xp": {"drive": 2}}},
+    {"t": "\"That second one isn't about boats.\"", "r": "\"Nothing's about boats.\" She looks at you a second too long. \"Except boats.\"", "fx": {"b": 4, "t": 2}}
+   ]},
+  {"id": "lena_c_gar", "st": 3, "when": {"gar": true}, "ask": "\"I own Tommy's now.\"", "line": "\"I heard. A shop with a test tank and a key to the front door.\" She sounds almost jealous. \"Do you know what I'd give for a key to a front door?\"",
+   "opts": [
+    {"t": "\"Here. Have a copy.\"", "r": "She turns the key over like it might be a trick. \"You're insane.\" She puts it on her ring with the others. It's the only one on there she didn't take.", "fx": {"b": 6, "t": 4, "flag": "lena_key", "mem": "Gave her a key to Tommy's"}},
+    {"t": "\"Come work for me. On the books.\"", "r": "\"On the books.\" Lena laughs, then stops laughing. \"My PO would faint.\" A pause. \"Ask me again when my paper's done.\"", "fx": {"t": 3, "flag": "lena_job"}}
+   ]},
+  {"id": "lena_c_mercy", "st": 3, "when": {"flag": "lena_mercy_home"}, "mood": "up", "ask": "\"How's Gus?\"", "line": "\"Up at four every morning on that boat, sober and furious about the price of diesel.\" She's beaming. \"He named his new net after you. It's a terrible net.\"",
+   "opts": [
+    {"t": "\"Tell him I'm honored.\"", "r": "\"I told him you'd say that. He said you'd be lying.\" She's still beaming.", "fx": {"b": 4}},
+    {"t": "\"Did he say anything about you?\"", "r": "She goes quiet. \"He said I drive like his brother. My dad.\" She swallows. \"First time anybody's ever said that like it was a good thing.\"", "fx": {"b": 3, "t": 3}}
+   ]}
+ ],
+ "beats": [
+  {"id": "lena_test", "at": "docks", "h": [23, 4], "label": "The woman on the bollard", "sub": "wants to see you ride · 2 hrs", "hrs": 2, "when": {"st": 0, "day": 3},
+   "scene": [
+    {"bg": "docks", "h": 23, "who": [["lena", "flat"]], "cap": "A woman in a leather jacket is sitting on a bollard at the end of the docks, boots up, watching you tie off your ski. She's been watching a while.", "say": [["lena", "You launch like you're apologizing to the water."], ["you", "And you are?"], ["lena", "Lena. Ride with me. Under the rail bridge and back, lights off. Keep up and we'll talk."]]},
+    {"bg": "river", "h": 0, "who": [["lena", "up"]], "cap": "Her ski is a black hull with no numbers on it. It doesn't so much start as wake up. Then she's gone into the dark under the bridge, and you're chasing a wake you can barely see."}
+   ],
+   "ch": [
+    {"t": "Stay on her wake, lights off", "odds": {"base": 0.35, "lvl": {"drive": 0.12}},
+     "win": {"fx": {"b": 6, "t": 4, "xp": {"drive": 2}, "flag": ["lena_tested", "lena_pass"], "mem": "Kept up with her under the rail bridge"}, "then": [{"bg": "river", "h": 1, "who": [["lena", "up"]], "cap": "You come out from under the bridge one ski length behind her, which is exactly where she meant you to be. She kills her engine and you drift together in the black.", "say": [["lena", "Okay. You're not nothing."], ["lena", "Same time some night. Don't tell anybody where we went."]]}]},
+     "lose": {"fx": {"b": 3, "en": -10, "xp": "drive", "flag": "lena_tested"}, "r": "You lose her wake at the second piling and spend ten minutes finding your own way back. She's on the bollard when you get there, eating seeds. \"You'll get there. Probably.\""}},
+    {"t": "Turn your lights on and ride your own pace", "fx": {"b": 2, "t": 3, "flag": "lena_tested"}, "r": "You ride it with your lights on. She circles back twice to make sure you're alive, which she'll deny. \"Careful,\" she says at the dock, and it sounds like it might be a compliment."},
+    {"t": "\"Not tonight.\"", "r": "\"Suit yourself.\" She doesn't look disappointed. She doesn't look anything."}
+   ]},
+  {"id": "lena_mercy", "at": "docks", "h": [23, 4], "label": "Lena's looking across the water", "sub": "at the marina lights · 2 hrs", "hrs": 2, "when": {"st": 1, "seen": "lena_test", "day": 7},
+   "scene": [
+    {"bg": "docks", "h": 23, "who": [["lena", "down"]], "cap": "Lena's at the end of the pier with binoculars much nicer than her jacket. She hands them over without a word. Across the water, on the lawn at Pell Harbor Marina, a wooden shrimp boat sits on blocks with flower boxes along her rail.", "say": [["lena", "Little Mercy. My uncle Gus worked her forty years."]]},
+    {"bg": "docks", "h": 0, "who": [["lena", "flat"], ["fitz", "up"]], "cap": "Fitz turns up out of nowhere with three coffees, like he's been listening, which he has.", "say": [["fitz", "Royce Pell bought the marina and every unpaid slip fee in it, friend. Then he put Gus's living on his lawn as a planter."], ["lena", "Gus is sixty-six and two years sober. He wants one more season on her."], ["lena", "Pell won't even notice she's gone. He's never once looked at her."]]}
+   ],
+   "ch": [
+    {"t": "\"I'm in.\"", "fx": {"b": 5, "t": 4, "flag": "lena_in", "meet": "fitz", "bk": {"fitz": 2}, "mem": "Said yes to Little Mercy before you heard the plan"}, "r": "Lena looks you over like she's checking a hull for cracks. Then she takes the binoculars back. \"Don't say yes that fast next time. But okay.\""},
+    {"t": "\"What's in it for me?\"", "fx": {"b": -1, "t": 1, "flag": "lena_in", "meet": "fitz"}, "r": "\"Gus pays in shrimp and gratitude, and he's short on both.\" Lena considers you. \"Four hundred. My money. And you never ask me that again.\""},
+    {"t": "\"I can't. Not now.\"", "fx": {"meet": "fitz"}, "r": "\"Nobody asked you to.\" She lifts the binoculars again. Fitz hands you a coffee anyway, which somehow makes it worse."}
+   ]},
+  {"id": "lena_reyes", "at": "docks", "h": [23, 4], "label": "Lena's scouting the marina", "sub": "binoculars and a thermos · 2 hrs", "hrs": 2, "when": {"st": 1, "since": {"lena_in": 3}},
+   "scene": [
+    {"bg": "docks", "h": 1, "who": [["lena", "up"]], "cap": "Lena's timing the marina's night guard with a stopwatch and a thermos of coffee strong enough to stand a spoon in. Forty-one minutes between his rounds. She's delighted.", "say": [["lena", "Forty-one. He sits in his truck and watches videos. I could steal the lawn."]]},
+    {"bg": "docks", "h": 1, "who": [["lena", "cold"], ["reyes", "flat"]], "cap": "Headlights sweep the pier. A cruiser rolls up slow and Officer Reyes gets out with a flashlight she doesn't need.", "say": [["reyes", "Lena. Parolee, after midnight, at a marina, with binoculars."], ["lena", "Birdwatching."], ["reyes", "Name the bird. And you, I know your face. Tell me why I shouldn't call her PO right now."]]}
+   ],
+   "ch": [
+    {"t": "Tell Reyes a long story about night fishing", "odds": {"base": 0.35, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"b": 4, "t": 4, "xp": "charm", "tk": {"reyes": -2}, "flag": "lena_clean"}, "r": "You give Reyes ten minutes on the habits of night-feeding redfish, most of which you invent. She doesn't believe a word. She also can't write any of it down. \"Go home, both of you.\" Lena waits for the taillights to go before she starts laughing."},
+     "lose": {"fx": {"b": 2, "heat": 5, "tk": {"reyes": -4}, "flag": "lena_writeup"}, "r": "Reyes lets you finish, then writes down both your names. \"Great story. Tell it to her PO.\" Lena doesn't speak the whole walk back. At the corner she says \"You tried,\" like it cost her something."}},
+    {"t": "\"The binoculars are mine. She's keeping me company.\"", "fx": {"b": 6, "t": 6, "heat": 8, "tk": {"reyes": -3}, "flag": "lena_cover", "mem": "Took the binoculars off her when Reyes came"}, "r": "Reyes looks at you a long time, then at Lena, then writes down your name and only yours. \"Funny. I'd have bet the other way round.\" When the cruiser's gone, Lena takes the binoculars back very gently, like they might break."},
+    {"t": "Keep your mouth shut", "fx": {"b": 2, "t": 5, "tk": {"reyes": -1}, "mem": "Didn't say a word to Reyes"}, "r": "You say nothing. Reyes asks twice. Lena says nothing too, and eventually Reyes runs out of night. \"I'll see you both again,\" she says, and means it. Lena watches the taillights go. \"You didn't say a word.\" It's the nicest thing she's ever said to you."}
+   ]},
+  {"id": "lena_twojobs", "at": "bar", "h": [21, 23], "label": "Lena and Fitz in the corner booth", "sub": "something's being planned · 1 hr", "hrs": 1, "when": {"st": 2, "seen": "lena_reyes", "flag": "lena_in", "with": "fitz", "day": 14},
+   "scene": [
+    {"bg": "bar", "h": 22, "who": [["lena", "flat"], ["fitz", "up"]], "cap": "Lena and Fitz are in the corner booth with a napkin between them covered in arrows. Fitz pushes a beer at you before you sit.", "say": [["fitz", "Friend. Thursday, Royce Pell is at the yacht club fundraiser until two. He's never left a party early in his life."], ["lena", "The guard watches videos. I take Mercy off the lawn, down the river, and she's home before he sobers up."]]},
+    {"bg": "bar", "h": 22, "who": [["fitz", "flat"], ["lena", "cold"]], "cap": "Then they both look at you.", "say": [["fitz", "His boathouse office is right there on the lawn. There's a ledger in the desk. Every slip fee he made up, every old man he squeezed."], ["lena", "I take boats. I don't take ledgers. He'd miss a ledger."], ["fitz", "He'd miss it. That's the point, kid."]]}
+   ],
+   "ch": [
+    {"t": "\"Take the ledger. Pell's earned it.\"", "fx": {"b": -2, "t": -3, "bk": {"fitz": 5}, "flag": ["lena_plan", "lena_ledger"]}, "r": "Fitz raps the table like a gavel. Lena folds the napkin into a very small square. \"Fine. Once. And that one's on you, not me.\""},
+    {"t": "\"Just the boat. Her job, her rule.\"", "fx": {"b": 5, "t": 5, "bk": {"fitz": -2}, "flag": "lena_plan", "mem": "Backed her rule over Fitz's ledger"}, "r": "Lena doesn't smile, but she unfolds her arms. Fitz sighs at the ceiling. \"Integrity. In my booth. I'm going to need another drink.\""},
+    {"t": "\"Photograph the pages and leave it in the desk.\"", "need": {"lvl": {"charm": 2}}, "fx": {"b": 4, "t": 3, "bk": {"fitz": 3}, "flag": ["lena_plan", "lena_copy", "lena_ledger"]}, "r": "It takes them a second. Then Fitz laughs out loud and Lena almost does. \"He never knows it's gone,\" Fitz says, \"and we know everything.\" Lena: \"Nobody misses anything. I can live with that.\""},
+    {"t": "\"Count me out of this one.\"", "r": "\"Then you never saw the napkin.\" Fitz eats it. Not all of it. Enough to make a point."}
+   ]},
+  {"id": "lena_night", "at": "docks", "h": [23, 4], "label": "Little Mercy goes home tonight", "sub": "Lena's waiting · 3 hrs", "hrs": 3, "when": {"st": 2, "since": {"lena_plan": 2}},
+   "scene": [
+    {"bg": "docks", "h": 23, "who": [["lena", "up"]], "cap": "Lena's in black head to toe with a coil of rope over one shoulder and the happiest face you've ever seen on her. Gus's old key hangs from a shoelace round her neck. He never gave it back.", "say": [["lena", "Pell's at the yacht club till two. The guard's on his third video. Let's go get her."]]},
+    {"bg": "river", "h": 1, "who": [["lena", "flat"]], "cap": "Little Mercy slides off her blocks and into the water like she's been holding her breath for two years. The diesel coughs twice and catches. Upriver, by the rail bridge, a Harbor Patrol light is sweeping slow across the water.", "say": [["lena", "She does eight knots flat out. They do forty. Somebody has to make them look the other way."]]}
+   ],
+   "ch": [
+    {"t": "Light up your ski and pull the patrol downriver", "odds": {"base": 0.4, "lvl": {"drive": 0.1}},
+     "win": {"fx": {"b": 8, "t": 6, "heat": 12, "cash": 400, "food": 20, "xp": {"drive": 2}, "flag": "lena_mercy_home", "mem": "Pulled Harbor Patrol off Little Mercy", "gossip": [5, "you helped Lena get her uncle's boat back"]}, "then": [{"bg": "docks", "h": 4, "who": [["lena", "up"]], "cap": "You lose the patrol in the cut behind the rail yard and come in on fumes. Little Mercy is tied up at the shrimp dock, and an old man in a cap stands on her deck in the dark, crying without making a sound.", "say": [["lena", "Gus wants to give you four hundred dollars and a bag of shrimp. Take both or he'll be insulted for a year."]]}]},
+     "lose": {"fx": {"b": 5, "t": 4, "heat": 25, "en": -25, "flag": "lena_mercy_home", "mem": "Took the heat so Little Mercy could get home"}, "r": "The patrol doesn't fall for the decoy. It falls for you. You ride an hour with a spotlight on your back and only shake it by going under the trestle at a speed you'd rather not think about. Little Mercy makes it home. You make a Harbor Patrol whiteboard."}},
+    {"t": "Take Mercy's wheel and let Lena run the decoy", "odds": {"base": 0.45, "lvl": {"wrench": 0.08}},
+     "win": {"fx": {"b": 7, "t": 7, "heat": 10, "cash": 400, "xp": {"wrench": 2}, "flag": "lena_mercy_home", "mem": "Drove her uncle's boat home while she drew the patrol"}, "then": [{"bg": "river", "h": 2, "who": [["lena", "up"]], "cap": "The old diesel dies twice under the bridge and you bring it back twice with a screwdriver and some language. Somewhere behind you, Lena is giving Harbor Patrol a tour of every sandbar in the county, laughing the whole way.", "say": [["lena", "You drove my uncle's boat. Nobody drives my uncle's boat. Gus is going to have a heart attack. A happy one."]]}]},
+     "lose": {"fx": {"b": 4, "t": 3, "heat": 15, "en": -20, "flag": "lena_mercy_home"}, "r": "The diesel dies for good a hundred yards short. Lena has to come back and tow Mercy home behind her ski, both of you soaked, the patrol light circling closer. You make it. Nobody's proud of how."}},
+    {"t": "Stand lookout on the pier with your phone", "fx": {"b": 3, "t": 2, "heat": 4, "flag": "lena_mercy_home"}, "r": "You watch from the pier while Lena does it alone, the way she probably always has. The patrol light never turns her way. At four she texts you a photo of an old man on a wooden deck with both hands over his face. Nothing else."}
+   ]},
+  {"id": "lena_paper", "ev": 1, "title": "Lena", "when": {"st": 1, "day": 38, "seen": "lena_test"},
+   "scene": [
+    {"bg": "home", "h": 7, "who": [["lena", "up"]], "cap": "Someone kicks your door instead of knocking. Lena's in the hallway with two coffees and a sheet of paper folded into a small square.", "say": [["lena", "Nine years of paper. Signed off this morning. As of eight-oh-four I'm nobody's."]]},
+    {"bg": "home", "h": 7, "who": [["lena", "flat"]], "cap": "She sits on your counter, since there's nowhere else, and turns the coffee in her hands.", "say": [["lena", "There's a shrimp crew going down the coast for the winter. They need somebody who can drive."], ["lena", "I've never lived anywhere the cops didn't know my name. I could."], ["lena", "Or I could stay. I've never had a choice before that wasn't a getaway."]]}
+   ],
+   "ch": [
+    {"t": "\"Stay. I'd like you to stay.\"", "fx": {"b": 6, "t": 4, "flag": "lena_stays", "mem": "Asked her to stay when her paper came through"}, "r": "Lena looks at the paper, then at you. \"Nobody's ever asked. They usually just tell me where to be.\" She doesn't say yes. She drinks her coffee in your kitchen until it's gone, which is a yes."},
+    {"t": "\"Go. You've earned somewhere new.\"", "fx": {"b": 4, "t": 6, "flag": "lena_goes", "mem": "Told her to go and see somewhere new"}, "r": "\"Yeah.\" Her voice catches on it and she glares at you like it's your fault. \"Yeah. I have.\" She leaves you the second coffee. It's the good kind."},
+    {"t": "\"Whatever you pick, I'm glad for you.\"", "fx": {"b": 3, "t": 3}, "r": "\"Coward,\" Lena says, fondly. She drinks her coffee. \"Me too. I'm glad for me too.\""}
+   ]}
+ ],
+ "dates": [
+  {"id": "lena_d_first", "plan": "first", "scene": [
+   {"bg": "docks", "h": 23, "who": [["lena", "up"]], "cap": "Lena doesn't do restaurants. She's at the end of the docks in a borrowed skiff with a thermos and a blanket that smells like engine oil.", "say": [["lena", "I asked to borrow it. The owner's asleep, so he hasn't said no."], ["you", "So it's stolen."], ["lena", "It's pending."]]},
+   {"bg": "river", "h": 1, "who": [["lena", "up"]], "cap": "She cuts the motor under the rail bridge and lets the current turn you slowly. A freight train goes over, a mile of noise, and she watches your face the whole time instead of the train.", "say": [["lena", "That's my favorite thing in the city. You're the second person I've shown."], ["you", "Who was the first?"], ["lena", "Gus. He fell asleep."]]},
+   {"bg": "black", "cap": "She walks you to your door and kisses you once, quick, like she's stealing that too. Then she's gone into the dark before you can think of anything clever."}
+  ]},
+  {"id": "lena_d_pier1", "plan": "pier", "scene": [
+   {"bg": "pier", "h": 21, "who": [["lena", "up"]], "cap": "Lena brought a hand line and a tub of bait and is very bad at fishing. She's been bad at it for an hour and refuses to stop.", "say": [["lena", "Gus could pull a fish out of a parking lot. I got the driving. He kept the fishing."], ["lena", "Don't you dare catch one before me."]]},
+   {"bg": "pier", "h": 22, "who": [["lena", "flat"]], "cap": "You catch one before her. It's tiny. She looks at it, then at you, then throws it back with enormous dignity.", "say": [["lena", "That didn't count. It was a baby."], ["you", "Rematch?"], ["lena", "Every night until I win. However long that takes."]]}
+  ]},
+  {"id": "lena_d_pier2", "plan": "pier", "scene": [
+   {"bg": "pier", "h": 22, "who": [["lena", "up"]], "cap": "Lena walks the pier reading the moored boats out loud like a menu.", "say": [["lena", "Too slow. Too loud. Owner sleeps on that one. That one belongs to a cop's brother-in-law."], ["lena", "And that one I'd take tonight, if I wasn't with you."]]},
+   {"bg": "pier", "h": 22, "who": [["lena", "flat"]], "cap": "She takes your arm and walks you right past the one she wanted without looking back. It costs her visible effort.", "say": [["you", "Because you'd get caught with me?"], ["lena", "Because I'd want to show off for you, and showing off is how people get caught."]]}
+  ]},
+  {"id": "lena_d_dinner1", "plan": "dinner", "scene": [
+   {"bg": "rest", "h": 20, "who": [["lena", "flat"]], "cap": "Lena reads the menu at Marisol's like it's her own rap sheet, line by line, looking for the catch. The tablecloth makes her nervous. She keeps smoothing it flat.", "say": [["lena", "Last time I sat somewhere with cloth napkins, a judge was talking."]]},
+   {"bg": "rest", "h": 21, "who": [["lena", "up"]], "cap": "She orders the cheapest thing. You catch the waiter and change it to the dish she kept staring at. She's annoyed for about one bite.", "say": [["lena", "Okay. This is unfair. You can't just do that to a person."], ["lena", "Do it again sometime."]]}
+  ]},
+  {"id": "lena_d_dinner2", "plan": "dinner", "when": {"know": 3}, "scene": [
+   {"bg": "rest", "h": 21, "who": [["lena", "flat"]], "cap": "Halfway through dinner Lena puts her fork down and lines it up with the edge of the plate, perfectly straight.", "say": [["lena", "Shane used to take me to places like this before a job. Said a good meal was luck."], ["lena", "Then he sat in a room for four minutes and gave them my whole life."]]},
+   {"bg": "rest", "h": 21, "who": [["lena", "down"]], "say": [["you", "I'm not Shane."], ["lena", "I know. That's what scares me. I don't know what to do with somebody who isn't."]], "cap": "She picks the fork back up. She lets you have the last bite of hers, which is the most romantic thing Lena knows how to do."}
+  ]},
+  {"id": "lena_d_truck1", "plan": "truck", "scene": [
+   {"bg": "truck", "h": 22, "who": [["lena", "up"], ["benny", "up"]], "cap": "Benny sees Lena coming and starts cooking before she orders. She fixed his generator last winter at two in the morning and wouldn't take a dollar.", "say": [["benny", "For the mechanic, the good salsa. For you, because you came with the mechanic, also the good salsa."], ["lena", "He has never once given me the good salsa. You're a bad influence."]]},
+   {"bg": "truck", "h": 22, "who": [["lena", "up"]], "cap": "She eats standing up with hot sauce on everything, talking with her mouth full about the generator, the truck's bad alternator, the salsa, you.", "say": [["lena", "This is a perfect night. Don't say anything. You'll ruin it."]]}
+  ]},
+  {"id": "lena_d_truck2", "plan": "truck", "scene": [
+   {"bg": "truck", "h": 1, "who": [["lena", "flat"]], "cap": "Rain at one in the morning. You and Lena under the truck's awning with one plate and one paper towel, watching the street turn into a river.", "say": [["lena", "Gus used to drink in the wheelhouse when it rained. I'd drive us home and he'd sing to the fish."]]},
+   {"bg": "truck", "h": 1, "who": [["lena", "up"]], "say": [["you", "Did the fish like it?"], ["lena", "The fish had no taste."]], "cap": "She laughs, and then she leans her head on your shoulder and leaves it there until the rain lets up, and a good while after."}
+  ]},
+  {"id": "lena_d_roof1", "plan": "roof", "scene": [
+   {"bg": "roof", "h": 23, "who": [["lena", "up"]], "cap": "Lena's halfway up the water tower ladder before you've opened the bottle. \"Come on,\" she calls down. \"The view's better from where you're not supposed to be.\""},
+   {"bg": "roof", "h": 23, "who": [["lena", "up"]], "cap": "From the catwalk you can see every light on the water. She names them for you: the Lake, the shrimp dock, the Second Wind three miles out, lit up like a birthday cake.", "say": [["lena", "Every boat out there, I know how she starts."], ["lena", "You I haven't figured out yet. It's annoying. I kind of like it."]]}
+  ]},
+  {"id": "lena_d_roof2", "plan": "roof", "fx": {"t": 2}, "scene": [
+   {"bg": "roof", "h": 0, "who": [["lena", "cold"]], "cap": "She's quiet on the roof tonight, picking at the label on her bottle.", "say": [["lena", "Somebody saw you talking to Reyes outside Lucky's. Laughing."], ["you", "She was buying coffee. I was standing there."], ["lena", "Everybody's just standing there, right up until they aren't."]]},
+   {"bg": "roof", "h": 1, "who": [["lena", "flat"]], "cap": "It takes a while. Eventually she sets her bottle down between you, which is how Lena apologizes.", "say": [["lena", "I test people. I know I do. I'm sorry you're always on the test."], ["you", "Have I passed?"], ["lena", "You're still up here, aren't you?"]]}
+  ]},
+  {"id": "lena_d_ride1", "plan": "ride", "scene": [
+   {"bg": "river", "h": 22, "who": [["lena", "up"]], "cap": "Lena rides behind you for exactly one bend of the river, then reaches around and takes the bars. \"Sorry,\" she says. She isn't. \"I can't be a passenger. It's medical.\""},
+   {"bg": "river", "h": 23, "who": [["lena", "flat"]], "cap": "Under the rail bridge she cuts the engine and holds up a hand for quiet. A train goes over, the whole bridge singing, and she leans back against you to feel it come up through the hull.", "say": [["lena", "There. That's what I wanted you to hear."]]}
+  ]},
+  {"id": "lena_d_ride2", "plan": "ride", "scene": [
+   {"bg": "river", "h": 22, "who": [["lena", "up"]], "cap": "She wins by a hull length and circles back, because your engine has picked tonight to cough and die in the middle of the river.", "say": [["lena", "Loser buys breakfast. That was the deal. I said it out loud. There were witnesses."]]},
+   {"bg": "river", "h": 23, "who": [["lena", "up"]], "cap": "She tows you home at walking pace, lecturing you the whole way about what your fuel filter has been through and how you ought to feel about it.", "say": [["you", "You towed me. Breakfast should be on you."], ["lena", "Towing you was the best part of my week. Pancakes. Lots of them."]]}
+  ]},
+  {"id": "lena_d_stay1", "plan": "stay", "scene": [
+   {"bg": "apt", "h": 22, "who": [["lena", "flat"]], "cap": "Lena's place is one room over the bait shop. There's an outboard on the kitchen table, half rebuilt, and nowhere to eat except around it.", "say": [["lena", "Don't touch the carburetor. It's in a mood."], ["lena", "Sit. I'll make the coffee I stole. Bought. I bought it. Old habit."]]},
+   {"bg": "apt", "h": 23, "who": [["lena", "up"]], "cap": "She teaches you the name of every part on the table and then quizzes you. You get most of them wrong. You've never seen her happier."},
+   {"bg": "black", "cap": "Around midnight she switches off the lamp and says \"Stay,\" like it's the easiest word she knows. It isn't. The rest of the night is nobody's business."}
+  ]},
+  {"id": "lena_d_stay2", "plan": "stay", "scene": [
+   {"bg": "apt", "h": 23, "who": [["lena", "down"]], "cap": "Bad day. Lena doesn't say why and you don't ask. She puts on an old bank-job movie and critiques every getaway in it.", "say": [["lena", "No. No. You never park facing a wall. Amateurs."]]},
+   {"bg": "apt", "h": 0, "who": [["lena", "flat"]], "cap": "Halfway through she stops talking. Then she says, very quietly, \"Thanks for not asking,\" and leans into your shoulder."},
+   {"bg": "black", "cap": "She's asleep before the getaway. You let the movie run out and don't move."}
+  ]}
+ ],
+ "texts": [
+  {"id": "lena_t_ride", "rep": 1, "when": {"st": 1, "seen": "lena_test"}, "text": "River's flat as glass. Docks, after eleven. Bring your ski and your nerve.", "need": "see_lena", "what": "Meet Lena at the docks after 11pm", "win": {"fx": {"b": 2, "xp": "drive"}, "r": "You ride the river with Lena until the water stops being flat. Neither of you says much. Your hands remember it for a week."}},
+  {"id": "lena_t_hot", "when": {"st": 1, "heat": 50}, "text": "Harbor Patrol has two boats at the north ramp and a description of your ski. Stay off the water tonight. I mean it.", "opts": [
+   {"t": "\"Thanks. I owe you.\"", "fx": {"t": 2, "heat": -3}, "r": "Lena: \"You do.\""},
+   {"t": "\"I'll be fine.\"", "fx": {"b": -1}, "r": "Lena: \"Famous last words. I collect them.\""}
+  ]},
+  {"id": "lena_t_late", "rep": 1, "when": {"st": 2}, "text": "Can't sleep. Something's knocking in my engine and something's knocking in my head. Talk to me.", "opts": [
+   {"t": "\"What's the engine doing?\"", "fx": {"b": 3}, "r": "You spend an hour texting about a knock at half throttle. It turns out to be a loose heat shield. Lena: \"Fixed. Night.\""},
+   {"t": "\"What's in your head?\"", "fx": {"b": 2, "t": 3}, "r": "Lena: \"Old stuff. Doesn't matter.\" Ten minutes later: \"Thanks for asking the second one.\""},
+   {"t": "\"Go to sleep, Lena.\"", "fx": {"b": -1}, "r": "Lena: \"Wow. Okay.\" Then a photo of a wrench. You're not sure what it means. You're sure it isn't good."}
+  ]},
+  {"id": "lena_t_score", "when": {"st": 2, "rep": 30, "day": 18}, "text": "Saw the Second Wind's lights again. You thinking what I'm thinking? Because I'm thinking it a lot.", "opts": [
+   {"t": "\"Thinking about it.\"", "fx": {"b": 2, "flag": "lena_score"}, "r": "Lena: \"Good. When you're done thinking, I'm done waiting.\""},
+   {"t": "\"Too big.\"", "fx": {"b": -1}, "r": "Lena: \"Nothing's too big. Some things are just far.\""}
+  ]},
+  {"id": "lena_t_gus", "rep": 1, "when": {"st": 2, "flag": "lena_mercy_home"}, "text": "Gus says the shrimp are running and you look underfed. Shrimp dock, dawn, if you want a bag.", "opts": [
+   {"t": "\"Save me a bag.\"", "fx": {"b": 2, "food": 30, "hrs": 1}, "r": "Gus hands you a bag of shrimp and a lecture about knots. Lena stands behind him rolling her eyes the whole time, smiling."},
+   {"t": "\"Tell him thanks. Can't today.\"", "fx": {"b": 1}, "r": "Lena: \"He says you're busy. He says it like it's a compliment.\""}
+  ]},
+  {"id": "lena_t_roof", "rep": 1, "when": {"rom": [2, 3]}, "text": "Roof over the bait shop. I've got a radio and two bad beers. You've got till midnight.", "need": "see_lena", "what": "Find Lena by the docks tonight", "win": {"fx": {"b": 3, "mood": 10}, "r": "You find her on the roof over the bait shop with the radio and the two bad beers. The beers are as bad as promised. The company isn't."}}
+ ],
+ "epi": [
+  {"when": {"flag": "lena_stays", "rom": [2, 3]}, "x": "Lena's paper is done and she stayed. She still won't sit with her back to a door, but she sits next to you."},
+  {"when": {"flag": "lena_goes"}, "x": "Lena went down the coast with a shrimp crew. Every few weeks a postcard comes with no return address and an engine drawn on it, very accurately."},
+  {"when": {"flag": "lena_mercy_home"}, "x": "Little Mercy works the bay again with an old man at the wheel. Royce Pell has a new planter."},
+  {"when": {"st": 2}, "x": "Lena still sits on the bollard at the end of the docks. Whistle, and she whistles back."}
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Reyes nods at you over her coffee, the exact minimum a cop owes a citizen. \"Morning.\"", "Reyes is laughing at something on her radio. She stops when she sees you, but not all the way.", "\"Citizen.\" Reyes tips her cup at you. It might be a joke. It might be a category."],
+   "flat": ["Reyes looks you over once, top to bottom, the way she'd look at a car at a checkpoint. Then she goes back to her coffee.", "\"Can I help you?\" Reyes says it the way cops say it, which means the opposite.", "Reyes is writing a plate number on her hand because her notebook's full. She doesn't hide it from you. She doesn't explain it either."],
+   "down": ["Reyes has her radio turned all the way down and her jaw set. She doesn't look up.", "\"Long shift,\" Reyes says, to nobody, and finishes her coffee like it's evidence.", "Reyes is rubbing her eyes with the heels of her hands. When she sees you she stops, like you caught her at something."]
+  },
+  "1": {
+   "up": ["\"You again.\" Reyes almost smiles. \"I'm starting to think you're following me. That's a misdemeanor.\"", "Reyes spots you in the mirror behind the counter and lifts her cup a quarter inch. From her, that's a wave.", "Reyes slides over a stool's width, which from her is a hug."],
+   "flat": ["\"Hey.\" Reyes keeps writing. \"I'm almost done. I'm not almost done. Sit anyway.\"", "Reyes checks your hands, your eyes and your boots in about a second. Then: \"You eat today?\"", "Reyes is watching the door. She lets you sit where you block her view of it, which means something."],
+   "down": ["Reyes has two complaint forms in front of her and a pen she's chewed flat. \"Precinct stuff. Don't ask.\"", "\"I've had a day,\" Reyes says. \"Tell me something stupid. Not illegal. Just stupid.\"", "Reyes is eating a sandwich standing up, one ear on her radio. \"Ten minutes. Then somebody's having a worse day than me.\""]
+  },
+  "2": {
+   "up": ["\"There you are.\" Reyes hooks the stool beside her out with her boot. \"Sit. I saved it from a man with a warrant.\"", "Reyes is telling a story about a man who tried to bribe her with a live lobster. She saved the ending for you.", "Reyes bumps your shoulder with hers. \"I didn't run your plate today. Growth.\""],
+   "flat": ["Reyes hands you the other half of her sandwich without asking if you're hungry. You are.", "\"Sit. I'm on break for eleven more minutes and I'm going to spend them not being a cop.\"", "Reyes is doing a crossword Kowalski left in the cruiser. She's doing it in pen, wrong, to annoy him."],
+   "down": ["Reyes doesn't say anything. She just moves her hat off the seat next to her.", "\"Somebody I went to high school with,\" Reyes says, before you ask. \"I booked him at six this morning.\"", "Reyes is staring at her notebook without writing in it. \"Tell me you had a quiet night. Just tell me.\""]
+  },
+  "3": {
+   "up": ["Reyes sees you and her whole face gives her away. She tries to fix it and can't.", "\"My favorite suspect.\" Reyes says it loud enough for people to hear. Nobody knows what to do with that.", "Reyes has written you a ticket for being late to be looked at. The fine is a whole morning."],
+   "flat": ["Reyes hands you her coffee to hold while she writes something down. She trusts you with the coffee. That's the big one.", "\"Good, you're here. Tell me if I'm crazy.\" She turns the notebook around. You're allowed to read it now.", "Reyes is leaning on you a little and pretending it's the wind."],
+   "down": ["Reyes leans her forehead on your shoulder for exactly three seconds. Then she's a cop again.", "\"Don't be nice to me,\" Reyes says. \"I'll fall apart in public and have to arrest myself.\"", "Reyes stays close and quiet. \"Stay out of trouble tonight. Please. I'm asking with the please.\""]
+  }
+ },
+ "chats": [
+  {"id": "reyes_c_back", "st": -1, "stx": 0, "ask": "\"Can we talk? Off the record.\"", "line": "\"There is no off the record. That's the whole point of me.\" Reyes doesn't put the notebook away. \"But go ahead. I'm writing either way.\"",
+   "opts": [
+    {"t": "\"Then on the record: I'm sorry.\"", "r": "She writes it down. Underlines it. \"Noted.\" It's the warmest thing she's said to you in weeks.", "fx": {"t": 4, "b": 1}},
+    {"t": "\"I'm getting out of it. Whatever it is.\"", "r": "\"Whatever it is.\" She reads it back like a suspect's statement. \"Come tell me again when you can say what it is.\"", "fx": {"t": 2}},
+    {"t": "\"You used to like me.\"", "r": "\"I used to like a lot of things. Precinct coffee. My lieutenant. Being surprised by people.\"", "fx": {"b": -2, "t": -1}}
+   ]},
+  {"id": "reyes_c_back2", "st": -1, "stx": 0, "when": {"heatx": 20}, "ask": "\"I've been keeping my nose clean.\"", "line": "\"I know. I check.\" She doesn't make it sound like a compliment. \"A whole week without your plate on a report. That's a personal best.\"",
+   "opts": [
+    {"t": "\"Eight days tomorrow.\"", "r": "\"We'll see.\" But the corner of her mouth goes, a little, before she gets it back.", "fx": {"t": 5, "b": 1}},
+    {"t": "\"You're keeping count?\"", "r": "\"I keep count of everything. It's not personal.\" It's a little personal.", "fx": {"t": 3, "b": 2}}
+   ]},
+  {"id": "reyes_c_coffee", "st": 0, "when": {"heatx": 39}, "ask": "\"Black coffee, no sugar?\"", "line": "\"Sugar is how they get you.\" Reyes taps her cup. \"First it's sugar. Then a free refill. Then a free slice of pie. Then one day there's an envelope under the saucer and you think, well, I already took the pie.\"",
+   "opts": [
+    {"t": "\"That's a slippery slope for a refill.\"", "r": "\"Every slope's slippery if you're standing on it.\"", "fx": {"b": 2}},
+    {"t": "\"Who's taking envelopes?\"", "r": "She looks at you for one long second. \"Nobody I'd tell you about.\" She writes something down anyway.", "fx": {"t": 2}},
+    {"t": "\"Let me get this one.\"", "r": "\"No.\" Exact change hits the counter. \"Nice try. Most people wait for the second conversation.\"", "fx": {"b": 1, "t": 1}}
+   ]},
+  {"id": "reyes_c_plate", "st": 0, "when": {"heat": 20}, "ask": "\"Why are you looking at me like that?\"", "line": "\"I ran your plate this morning. Habit.\" Reyes doesn't blink. \"Then I ran it again, because the first time didn't explain why you're out at four in the morning so often.\"",
+   "opts": [
+    {"t": "\"I'm an early riser.\"", "r": "\"So am I. So are burglars. It's a big club.\"", "fx": {"b": 1, "t": -1}},
+    {"t": "\"Are you going to arrest me?\"", "r": "\"Not over coffee. I have standards.\" She sips. \"Low ones. But standards.\"", "fx": {"b": 2}},
+    {"t": "\"Run it a third time. Get to know me.\"", "r": "\"That's either flirting or a confession.\" She considers you. \"I'll work out which and get back to you.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "reyes_c_hood", "st": 0, "when": {"heatx": 59}, "ask": "\"You grew up around here?\"", "line": "\"Four blocks from the docks. Ferry and Ninth.\" She says it like a badge number. \"Half the people I book went to my high school. The other half went to the one across the river, and I book them harder.\"",
+   "opts": [
+    {"t": "\"That must be awkward.\"", "r": "\"My reunion's going to be a lineup.\"", "fx": {"b": 3}},
+    {"t": "\"Why come back as a cop?\"", "r": "\"Somebody had to know which kids were bad and which ones were just bored. The cops from outside never could tell.\"", "fx": {"t": 2, "b": 1}},
+    {"t": "\"Do they still talk to you?\"", "r": "\"My mother does. Three times a day. Mostly about my hair.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "reyes_c_kow", "st": 0, "when": {"met": "kow", "kowGone": false}, "ask": "\"How's Kowalski as a partner?\"", "line": "\"He's the best cop I know at not being a cop.\" Reyes stirs a coffee with nothing in it. \"He taught me every street on this beat. He also taught me which ones to drive slow down.\"",
+   "opts": [
+    {"t": "\"Sounds like you love the guy.\"", "r": "\"I do. That's what makes it hard.\"", "fx": {"t": 2, "b": 2}},
+    {"t": "\"Drive slow down which streets?\"", "r": "\"The ones where people come out to the car with something in their hand.\" She lets that sit there.", "fx": {"t": 2}},
+    {"t": "\"He seems all right to me.\"", "r": "\"He seems all right to everybody. That's his gift.\"", "fx": {"b": 1}}
+   ]},
+  {"id": "reyes_c_dex", "st": 0, "when": {"met": "dex", "dexDead": false}, "ask": "\"You know Dex?\"", "line": "\"Everybody knows Dex. Nobody's ever caught Dex.\" Reyes narrows her eyes. \"Those two facts are related to the sunflower seeds somehow. I haven't worked out how.\"",
+   "opts": [
+    {"t": "\"He's harmless.\"", "r": "\"Nobody who lasts that long at the docks is harmless. They're careful. Careful is worse.\"", "fx": {"t": -1, "b": 1}},
+    {"t": "\"He drove a bus for nineteen years.\"", "r": "\"I looked it up. Spotless. Not one complaint in nineteen years.\" She frowns. \"That's what bothers me.\"", "fx": {"b": 2}},
+    {"t": "\"Leave him alone.\"", "r": "\"I leave everybody alone until they make me not.\" She makes a note. You hope it's about the weather.", "fx": {"t": -2}}
+   ]},
+  {"id": "reyes_c_ticket", "st": 1, "when": {"heatx": 49}, "ask": "\"Write me a ticket, then.\"", "line": "Reyes tears a page out of her notebook and hands it over. It says: LOITERING NEAR AN OFFICER WITH INTENT TO CHAT. FINE: ONE COFFEE.",
+   "opts": [
+    {"t": "\"I'll pay it tomorrow.\"", "r": "\"Late fee's a second coffee. I'm a monster.\"", "fx": {"b": 3}},
+    {"t": "\"I want to contest this.\"", "r": "\"Court's Thursday. The judge is me. You lose.\"", "fx": {"b": 4}},
+    {"t": "\"Is this a date?\"", "r": "\"It's a citation. Read the fine print.\" There isn't any. She's very pleased with herself.", "fx": {"b": 3}}
+   ]},
+  {"id": "reyes_c_booked", "st": 1, "when": {"booked": true}, "ask": "\"You heard I did some time.\"", "line": "\"Three days in county isn't time. It's a waiting room with a toilet in it.\" She doesn't look at you. \"I read the report. I read all the reports.\"",
+   "opts": [
+    {"t": "\"What did it say?\"", "r": "\"That you were polite. That's either good news or practice.\"", "fx": {"t": 2}},
+    {"t": "\"I'm not going back.\"", "r": "\"Everybody says that at the door. Say it to me in a month.\"", "fx": {"t": 3, "b": 1}},
+    {"t": "\"Didn't stop you sitting here.\"", "r": "\"No. It didn't.\" She says it like it surprised her too.", "fx": {"b": 3}}
+   ]},
+  {"id": "reyes_c_lena", "st": 1, "when": {"met": "lena"}, "ask": "\"You know Lena?\"", "line": "\"Same high school. She was a freshman, I was a senior. I pulled two boys off her at a locker, and then she bit one of them anyway, so I wrote her up.\" Reyes almost smiles. \"I was a hall monitor. Even then.\"",
+   "opts": [
+    {"t": "\"She says you've never forgiven her.\"", "r": "\"She's never forgiven me for the write-up. I'd do it again. You don't bite people after you've already won.\"", "fx": {"b": 3}},
+    {"t": "\"She's all right.\"", "r": "\"She's a lot of things. Be careful who you get in a boat with. I mean that as a cop and as a hall monitor.\"", "fx": {"t": 2}},
+    {"t": "\"Ever catch her at anything since?\"", "r": "\"Somebody took my cruiser off a curb on Ninth once and brought it back an hour later with a full tank. I know it was her. I can't prove it. I don't try very hard.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "reyes_c_heat", "st": 1, "when": {"heat": 40}, "ask": "\"You seem tense around me.\"", "line": "\"Your name's on a whiteboard in the squad room. Not in a good column.\" Her voice stays level. \"I'm telling you that because I'd tell anybody. I'm not telling you anything else.\"",
+   "opts": [
+    {"t": "\"Thanks for the warning.\"", "r": "\"It wasn't a warning. It was weather.\"", "fx": {"t": 2}},
+    {"t": "\"Which column?\"", "r": "\"The one written in the marker that doesn't come off.\"", "fx": {"b": 1}},
+    {"t": "\"Erase it for me.\"", "r": "She stands up. \"That's the last time you ask me something like that. I mean the last time.\"", "fx": {"t": -6, "b": -3}}
+   ]},
+  {"id": "reyes_c_warned", "st": 1, "when": {"flag": "reyes_warned"}, "mood": "cold", "ask": "\"You've been quiet with me.\"", "line": "\"Kowalski moved his handshakes to the parking lot. The day after I asked you to sign.\" She folds her napkin into a square, then a smaller square. \"I'm a good cop. I can count days.\"",
+   "opts": [
+    {"t": "\"I told him. He's my friend too.\"", "r": "\"I know.\" The napkin gets smaller. \"At least you're saying it to my face. Loyalty's a nice thing to watch from the wrong side of.\"", "fx": {"t": 3, "b": -2}},
+    {"t": "\"It wasn't me.\"", "r": "\"Okay.\" She writes it down. Then she writes something next to it, and doesn't show you.", "fx": {"t": -8}}
+   ]},
+  {"id": "reyes_c_copies", "st": 2, "when": {"know": 3, "kowGone": false}, "ask": "\"Did the complaints ever go anywhere?\"", "line": "\"Unfounded, both of them. Different years, same font, same signature.\" She pats her bag. \"I keep copies. In a shoebox. Under my bed, next to my academy shoes.\"",
+   "opts": [
+    {"t": "\"Why keep them?\"", "r": "\"Because one day somebody's going to ask me if I knew. And I'm going to hand them a shoebox.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"Give them to Pike.\"", "r": "\"Pike.\" She laughs once, not happily. \"That woman would eat the whole precinct and pick her teeth with my badge.\"", "fx": {"b": 2}},
+    {"t": "\"Burn them. He's your partner.\"", "r": "\"He's my partner. That's why I kept copies instead of burning anything.\"", "fx": {"t": -2, "b": 1}}
+   ]},
+  {"id": "reyes_c_miss", "st": 2, "when": {"kowGone": true}, "ask": "\"Do you miss Kowalski?\"", "line": "\"Every morning at six, when nobody tells Rosa a joke she's heard.\" Reyes turns her cup a quarter turn. \"I wanted him gone for two years. Now I drink his coffee alone.\"",
+   "opts": [
+    {"t": "\"Call him.\"", "r": "\"He texts me once a week. Same thing every time. You were right, kid.\" She looks at her phone. \"I never answer.\"", "fx": {"b": 3, "t": 1}},
+    {"t": "\"You did the right thing.\"", "r": "\"I didn't do anything. I filed paper.\" She looks right at you. \"Somebody else did the thing.\"", "fx": {"t": 2}},
+    {"t": "\"He had it coming.\"", "r": "\"Everybody's got something coming. Most of us just don't get it delivered.\"", "fx": {"b": 1}}
+   ]},
+  {"id": "reyes_c_v9", "st": 2, "when": {"v": 9}, "ask": "\"Heard about Pier 4?\"", "line": "\"A sergeant on leave, a cold-storage building full of evidence or ash depending who you ask.\" She studies you over the cup. \"I worked that case on my own time for a year. Then it closed itself in a week. Funny how the city does that.\"",
+   "opts": [
+    {"t": "\"Lucky break.\"", "r": "\"I don't believe in luck. I believe in somebody.\"", "fx": {"b": 2}},
+    {"t": "\"Somebody did your job for you.\"", "r": "\"Somebody did a job. Whether it was mine depends on how they did it.\"", "fx": {"t": 1}},
+    {"t": "\"You're welcome.\"", "r": "\"Careful. That's a confession with a bow on it.\" But she's smiling, and she buys the pie.", "fx": {"b": 3, "t": 2, "heat": 2}}
+   ]},
+  {"id": "reyes_c_dexdead", "st": 2, "when": {"dexDead": true}, "ask": "\"They found Dex.\"", "line": "\"I was on the boat that pulled him out. Reading glasses still in his shirt pocket.\" She doesn't say anything for a while. \"Twenty years nobody caught him. Then somebody did, the wrong way.\"",
+   "opts": [
+    {"t": "\"He didn't deserve that.\"", "r": "\"No. He deserved a court date. That's the whole job.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"Who did it?\"", "r": "\"I've got a list. You're on it, under knew him. Don't make me move you to another column.\"", "fx": {"t": -1}},
+    {"t": "\"Let it go.\"", "r": "\"I don't let things go. I put them in boxes. The boxes go under my bed.\"", "fx": {"b": 1}}
+   ]},
+  {"id": "reyes_c_cop", "st": 2, "when": {"know": 2}, "ask": "\"Who was the cop who drove you home?\"", "line": "\"Sergeant Abel Ruiz. Retired. Fishes off the city pier every Sunday with a bucket he never fills.\" She shrugs. \"He doesn't know. I've walked past him a hundred times.\"",
+   "opts": [
+    {"t": "\"Go tell him.\"", "r": "\"And say what? You were right about me? He'd want to know what I did to need the ride.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"Maybe he knows already.\"", "r": "\"He'd have said something. Cops can't keep good news to themselves. It's so rare.\"", "fx": {"b": 3}},
+    {"t": "\"What did you do?\"", "r": "\"I was a kid with a borrowed car and no license, going nowhere fast. That's all you get.\" It's more than she's told anybody.", "fx": {"t": 3}}
+   ]},
+  {"id": "reyes_c_lost", "st": 1, "when": {"flag": "reyes_lost"}, "mood": "down", "ask": "\"Are we okay?\"", "line": "\"I lost a folder for you. I've never lost a single thing in my life. I find things. It's the only thing I'm good at.\" She isn't angry. That's the hard part.",
+   "opts": [
+    {"t": "\"I'll make it worth it.\"", "r": "\"You can't. That's not how it works. You can only not make it worse.\"", "fx": {"t": 3}},
+    {"t": "\"Thank you.\"", "r": "\"Don't thank me. Thanking me makes it a transaction, and then I really am him.\"", "fx": {"t": -2, "b": 2}}
+   ]},
+  {"id": "reyes_c_mom", "st": 3, "ask": "\"Tell me about your mother.\"", "line": "\"Luz Reyes. Calls at six, at noon and at nine to ask if I've been shot. I say no, and she sounds a little let down that she worried for nothing.\"",
+   "opts": [
+    {"t": "\"Can I meet her?\"", "r": "\"She'd take your fingerprints with a casserole. Then she'd ask me why I ran them.\"", "fx": {"b": 4}},
+    {"t": "\"She loves you.\"", "r": "\"She loves me like a smoke alarm loves a kitchen. Loudly and all the time.\"", "fx": {"b": 3}},
+    {"t": "\"Does she know about me?\"", "r": "\"She knows there's a someone who keeps me up past nine. She thinks you're an accountant. Don't make her wrong in a way she'd read about in the paper.\"", "fx": {"b": 4, "t": 1}}
+   ]},
+  {"id": "reyes_c_quit", "st": 3, "when": {"heat": 30}, "ask": "\"Would you ever quit the force?\"", "line": "\"Every day around four. Then a kid says thank you, or I find somebody's dog, and I sign up again.\" She looks at you sideways. \"Would you ever quit whatever it is you do at night?\"",
+   "opts": [
+    {"t": "\"For the right reason.\"", "r": "\"Name one.\" You can't, out loud. She lets you off the hook, which she never does.", "fx": {"t": 2}},
+    {"t": "\"Yes. For you.\"", "r": "\"Don't say that unless you mean it on a Tuesday, with nothing in it for you.\" She holds your eyes until you look away first.", "fx": {"b": 4, "t": 2}},
+    {"t": "\"No.\"", "r": "\"At least you didn't lie.\" She finishes her coffee. \"I'd have hated it more if you lied.\"", "fx": {"t": 3, "b": -1}}
+   ]},
+  {"id": "reyes_c_notebook", "st": 3, "ask": "\"What's actually in the notebook?\"", "line": "She opens it. Every page is plates, times, a few names. On the last page, in smaller writing, is a line that just says you, and nothing after it.",
+   "opts": [
+    {"t": "\"Why is that there?\"", "r": "\"Because I haven't decided what goes after it. Every time I pick up the pen your heat goes up or down.\"", "fx": {"t": 3}},
+    {"t": "\"Write 'good company.'\"", "r": "She writes it. Then she crosses it out. Then she writes it again, smaller, like she's hiding it from herself.", "fx": {"b": 5}},
+    {"t": "\"Tear it out.\"", "r": "\"That's not how notebooks work. Or me.\"", "fx": {"t": 1}}
+   ]},
+  {"id": "reyes_c_partner", "st": 3, "when": {"rom": [2, 3]}, "ask": "\"What do we tell people?\"", "line": "\"That you're a friend from high school.\" Reyes considers it. \"Nobody from my high school would believe I had a friend.\"",
+   "opts": [
+    {"t": "\"Tell them the truth.\"", "r": "\"The truth is a cop is seeing somebody she shouldn't. That's not a thing you tell people. That's a thing people find out.\"", "fx": {"t": 2, "b": 2}},
+    {"t": "\"Tell them nothing.\"", "r": "\"Nothing it is. I'm very good at nothing. I've practiced on my mother for years.\"", "fx": {"b": 3}}
+   ]}
+ ],
+ "beats": [
+  {"id": "reyes_coffee", "at": "diner", "h": [10, 11], "label": "The cop at the counter", "sub": "Kowalski's partner", "hrs": 1, "when": {"st": 0, "day": 2, "kowGone": false, "notseen": "reyes_desk"},
+   "scene": [
+    {"bg": "diner", "h": 10, "who": [["kow", "up"], ["reyes", "flat"]], "cap": "Kowalski's paying for his coffee in exact change, the way Rosa says he always does. On his way out a man in a windbreaker shakes his hand. Something flat goes from one palm to the other."},
+    {"bg": "diner", "h": 10, "who": [["reyes", "flat"]], "cap": "The woman on the next stool watched it too. Patrol uniform, hair pinned flat, a black coffee she hasn't touched.", "say": [["reyes", "You saw that."], ["you", "Saw what?"], ["reyes", "Good answer. Wrong, but good. Officer Reyes. I'm his partner. I see it every Tuesday."]]}
+   ],
+   "ch": [
+    {"t": "\"I saw it.\"", "fx": {"b": 3, "t": 6, "flag": ["reyes_intro", "reyes_saw"], "mem": "Told her the truth about the handshake"}, "then": [{"bg": "diner", "h": 10, "who": [["reyes", "up"]], "cap": "Reyes looks at you like you passed a test she didn't mean to give. She writes something in her notebook and turns it so you can't read it.", "say": [["reyes", "Most people in this diner have never seen anything in their lives. You might be the first honest one."]]}]},
+    {"t": "\"I don't see anything before ten.\"", "fx": {"b": 2, "flag": "reyes_intro"}, "r": "\"Smart.\" She finally drinks the coffee. \"Smart's not the same thing as right. But it lives longer.\""},
+    {"t": "Mind your own coffee", "fx": {"t": -2, "flag": "reyes_intro"}, "r": "She nods, like you told her something about yourself. Then she minds her own coffee, loudly."}
+   ]},
+  {"id": "reyes_desk", "at": "diner", "h": [6, 11], "label": "Somebody's on Kowalski's stool", "sub": "a patrol officer, new", "hrs": 1, "when": {"st": 0, "kowGone": true, "notseen": "reyes_coffee"},
+   "scene": [
+    {"bg": "diner", "h": 7, "who": [["reyes", "cold"]], "cap": "Kowalski's stool at the end of the counter has somebody new on it. Patrol uniform, hair pinned flat. Rosa pours, and the woman puts exact change down before the pot leaves the cup.", "say": [["reyes", "Reyes. I have his beat now. Not his habits."]]},
+    {"bg": "diner", "h": 7, "who": [["reyes", "flat"]], "say": [["reyes", "Twenty-two years he worked these six blocks. Then Internal Affairs got a civilian witness, and his desk was empty by Friday."], ["reyes", "I'm learning the regulars. You're a regular."]]}
+   ],
+   "ch": [
+    {"t": "\"Welcome to the neighborhood.\"", "fx": {"b": 2, "t": 2, "flag": "reyes_intro"}, "r": "\"I grew up here. Four blocks from the docks.\" She turns back to her coffee. \"The neighborhood should welcome you.\""},
+    {"t": "\"I liked Kowalski.\"", "fx": {"b": 1, "t": 3, "flag": "reyes_intro"}, "r": "\"So did I.\" It comes out fast, like it got out on its own. \"That was never the problem.\""},
+    {"t": "Leave her to it", "fx": {"flag": "reyes_intro"}, "r": "You give her the counter. She watches you go in the mirror behind the pies."}
+   ]},
+  {"id": "reyes_copies", "at": "lake", "h": [12, 16], "label": "Reyes wants a word", "sub": "on her lunch, with a folder", "hrs": 1, "when": {"st": 1, "flag": "reyes_intro", "kowGone": false, "day": 6, "notseen": "reyes_ia"},
+   "scene": [
+    {"bg": "lake", "h": 13, "who": [["reyes", "flat"]], "cap": "Reyes is eating lunch at the top of the ramp, a sandwich she isn't eating and a folder she keeps one hand on.", "say": [["reyes", "I've filed two complaints about my partner in two years. Both came back unfounded, in the same font."]]},
+    {"bg": "lake", "h": 13, "who": [["reyes", "down"]], "say": [["reyes", "A third one with a civilian statement doesn't go in a drawer. You're at Lucky's most mornings. You've seen the handshakes."], ["reyes", "I'm not asking you to like it. I'm asking you to sign what you saw."]]}
+   ],
+   "ch": [
+    {"t": "Sign it", "fx": {"t": 10, "b": 4, "heat": -3, "tk": {"kow": -5}, "flag": ["reyes_stmt", "reyes_step2"], "mem": "Signed a statement about the envelopes"}, "then": [{"bg": "lake", "h": 14, "who": [["reyes", "up"]], "cap": "You read it twice and sign it on the hood of her cruiser. She tucks the folder under her arm like it might try to leave.", "say": [["reyes", "I'll keep your name out of it as long as I can. That isn't forever. I don't lie on paper."]]}]},
+    {"t": "\"I've paid him myself.\"", "fx": {"t": 6, "heat": 4, "flag": ["reyes_step2", "reyes_paid"], "mem": "Admitted paying Kowalski"}, "r": "Reyes closes the folder. \"Then you're not a witness. You're evidence.\" She thinks about it a long time. \"Thank you for not lying to me. It makes this worse in a way I respect.\""},
+    {"t": "Stall her, then tip off Kowalski", "fx": {"flag": ["reyes_step2", "reyes_warned"], "bk": {"kow": 5}, "tk": {"kow": 5}}, "r": "You say you'll think about it. That evening you find Kowalski and tell him his partner keeps a folder. He doesn't look surprised. He looks tired. \"She's a good cop,\" he says. \"Worst thing you can be in that building.\""},
+    {"t": "\"Not my business.\"", "fx": {"b": -1, "flag": "reyes_step2"}, "r": "\"Everybody's business is somebody's business.\" She puts the folder away. \"I'm at Lucky's at ten if yours changes.\""}
+   ]},
+  {"id": "reyes_ia", "at": "diner", "h": [6, 11], "label": "Reyes wants a word", "sub": "about Kowalski", "hrs": 1, "when": {"st": 1, "flag": "reyes_intro", "kowGone": true, "day": 6, "notseen": "reyes_copies"},
+   "scene": [
+    {"bg": "diner", "h": 9, "who": [["reyes", "flat"]], "cap": "Reyes is on Kowalski's old stool, doing nothing with a coffee, which for her is a lot.", "say": [["reyes", "Two years I filed complaints about Kowalski. Nothing. Then IA gets one civilian and he's gone in a week."]]},
+    {"bg": "diner", "h": 9, "who": [["reyes", "cold"]], "say": [["reyes", "The file says the civilian eats at Lucky's. I can count, and I can read."], ["reyes", "So I'm going to ask you once. Was it you?"]]}
+   ],
+   "ch": [
+    {"t": "\"Yes.\"", "fx": {"t": 8, "b": 2, "flag": ["reyes_step2", "reyes_ia_yes"], "mem": "Told her you gave Kowalski to IA"}, "then": [{"bg": "diner", "h": 9, "who": [["reyes", "down"]], "cap": "She nods for a long time. Behind the counter Rosa drops a spoon and nobody picks it up.", "say": [["reyes", "You did in a week what I couldn't do in two years. I should thank you."], ["reyes", "I'm going to need a while before I can."]]}]},
+    {"t": "\"No.\"", "fx": {"t": -6, "flag": "reyes_step2"}, "r": "\"Okay.\" She writes one word in her notebook and doesn't show you. \"I asked once. I said I would.\""},
+    {"t": "\"Does it matter who?\"", "fx": {"t": 2, "flag": "reyes_step2"}, "r": "\"It matters to me. It doesn't matter to the city.\" She puts her change down. \"The city's never once asked what matters to me.\""}
+   ]},
+  {"id": "reyes_pier4", "at": "diner", "h": [10, 11], "label": "Reyes is working a case", "sub": "on her own time", "hrs": 1, "when": {"st": 1, "flag": "reyes_step2", "day": 10, "v": [1, 3, 4, 5, 7], "notseen": "reyes_photo"},
+   "scene": [
+    {"bg": "diner", "h": 10, "who": [["reyes", "flat"]], "cap": "Reyes has a harbor chart folded small under her saucer. Pier 4 is circled in pencil, hard enough to tear.", "say": [["reyes", "Cold storage on Pier 4 changed hands this season. Cash buyer, from up the coast. Since then a Harbor Patrol sergeant pays his boat loan off early."]]},
+    {"bg": "diner", "h": 10, "who": [["reyes", "flat"]], "say": [["reyes", "Nobody in my precinct wants this. It's Harbor Patrol's water, and Harbor Patrol says the cameras on Pier 4 don't work."], ["reyes", "You're on the water at night. Don't tell me you're not. I'm not asking what you carry. I'm asking what you see."]]}
+   ],
+   "ch": [
+    {"t": "Tell her what you've seen on Pier 4", "fx": {"t": 8, "b": 3, "heat": -5, "rep": -3, "flag": "reyes_source", "mem": "Told her what goes on at Pier 4"}, "then": [{"bg": "diner", "h": 10, "who": [["reyes", "up"]], "cap": "You give her boats with no lights, a man in a good coat, and the hours a patrol boat idles off the end of the pier without ever looking at it. She writes it all down in a hand you can't read upside down.", "say": [["reyes", "If anybody asks, we talked about pie."]]}]},
+    {"t": "Give her a story with a little truth in it", "odds": {"base": 0.35, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"b": 2, "heat": -3, "flag": "reyes_source"}, "r": "You give her enough truth to float a lie on. She writes it down, and she doesn't write down the parts that matter to you. Either you're good, or she's letting you think so."},
+     "lose": {"fx": {"t": -8, "b": -2}, "r": "Halfway through she closes the notebook. \"You put the boat on the wrong side of the pier. People who've seen a thing don't do that.\" She pays for both coffees, which is worse than leaving."}},
+    {"t": "\"I don't see anything out there.\"", "fx": {"t": -1}, "r": "\"Then wear a life vest.\" She folds the chart away. \"Blind people drown out there.\""}
+   ]},
+  {"id": "reyes_photo", "at": "diner", "h": [10, 11], "label": "Reyes has a photograph", "sub": "and your coffee's going cold", "hrs": 1, "when": {"st": 1, "flag": "reyes_step2", "day": 10, "v": [2, 6], "notseen": "reyes_pier4"},
+   "scene": [
+    {"bg": "diner", "h": 10, "who": [["reyes", "cold"]], "cap": "Reyes puts a photograph face down next to your plate and keeps one finger on it.", "say": [["reyes", "Harbor Patrol says the cameras on Pier 4 don't work. A bait shop across the channel has one that does."]]},
+    {"bg": "diner", "h": 10, "who": [["reyes", "cold"]], "cap": "She turns it over. Grainy, green, two in the morning. A jet ski tied off at the cold storage, and somebody who stands the way you stand.", "say": [["reyes", "I haven't shown this to anybody. I want to know why I haven't."]]}
+   ],
+   "ch": [
+    {"t": "\"Because I'm not the one you want.\"", "fx": {"t": 4, "heat": -4, "rep": -3, "flag": ["reyes_source", "reyes_saw_photo"], "mem": "Gave her Pier 4 instead of yourself"}, "then": [{"bg": "diner", "h": 10, "who": [["reyes", "flat"]], "cap": "You give her the man in the good coat and the patrol boat that idles and never looks. You don't give her your own name. She doesn't ask for it. Yet.", "say": [["reyes", "This doesn't make you clean. It makes you useful. Those are different words."]]}]},
+    {"t": "\"That's not me.\"", "fx": {"t": -6, "heat": 6, "flag": "reyes_saw_photo"}, "r": "\"Okay.\" The photo goes back in her jacket. \"Then I'll show it to people who don't know you, and they can tell me who it is.\""},
+    {"t": "Push the photo back and eat your eggs", "fx": {"heat": 3, "flag": "reyes_saw_photo"}, "r": "You eat. She watches you eat. Neither of you says anything, and the photo goes back in her jacket, and somehow that's an agreement neither of you made."}
+   ]},
+  {"id": "reyes_bullet", "at": "docks", "h": [20, 4], "any": 1, "label": "Reyes is at Hale's boat", "sub": "off duty, in a hoodie", "hrs": 1, "when": {"st": 1, "flag": ["reyes_intro", "hale_kid"], "met": "hale", "with": "hale"},
+   "scene": [
+    {"bg": "docks", "h": 22, "who": [["reyes", "flat"]], "cap": "Reyes is on the dock in a hoodie, off duty, talking to the closed door of Hale's houseboat. The door is not talking back.", "say": [["reyes", "A kid walked into County General with a gunshot wound somebody already stitched. Better stitches than County does. I'm not here about the stitches."]]},
+    {"bg": "boat", "h": 22, "who": [["hale", "cold"], ["reyes", "flat"]], "cap": "Hale opens the door the width of a hand and sees you behind her.", "say": [["hale", "Your friend is a police officer."], ["you", "She's off duty."], ["hale", "Nobody's off duty. I'm not, and I don't even have a license."]]},
+    {"bg": "boat", "h": 22, "who": [["reyes", "flat"], ["hale", "flat"]], "say": [["reyes", "The bullet. That's all I want. If it matches what I think it matches, it puts a man from Pier 4 in a room he can't buy his way out of."]]}
+   ],
+   "ch": [
+    {"t": "\"She's straight, Doc. I'll stand behind her.\"", "odds": {"base": 0.45, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"t": 6, "b": 4, "tk": {"hale": 3}, "bk": {"hale": 2}, "flag": "reyes_bullet", "memk": {"hale": "Vouched for a cop on his own dock, and was right"}, "mem": "Got her the bullet from Hale's jar"}, "then": [{"bg": "boat", "h": 23, "who": [["hale", "flat"], ["reyes", "up"]], "cap": "Hale goes below and comes back with a pickle jar. Inside are bullets, each in its own little bag with a date in his neat hand. He picks one and puts it in her palm like a prescription.", "say": [["hale", "Nobody's ever seen the jar. Spend it wisely."], ["reyes", "I'll bring it back when it's done."], ["hale", "Don't. I'd only start a second jar."]]}]},
+     "lose": {"fx": {"t": -2, "tk": {"hale": -4}, "memk": {"hale": "Brought a cop to his door"}}, "r": "Hale looks at you a long time. \"I like you. That's not the same as trusting your friends.\" The door shuts. At the top of the dock Reyes says, \"You tried. That counts with me. Apparently not with him.\""}},
+    {"t": "\"Doc's right. Go home, Reyes.\"", "fx": {"t": -4, "b": -2, "tk": {"hale": 5}, "bk": {"hale": 3}}, "r": "Reyes looks at you, then the door, then the water. \"Okay.\" On her way past she says, very quietly, \"I'll remember which side you stood on. That's not a threat. It's just how I'm built.\""},
+    {"t": "Tell her everything Hale does on this boat", "fx": {"t": -2, "tk": {"hale": -20}, "bk": {"hale": -12}, "flag": "reyes_hale_named", "memk": {"hale": "Told a cop everything about his boat, through his own door"}}, "r": "Reyes listens without writing a word of it down. \"I don't want a doctor. I want a bullet.\" Through the door, Hale heard every word."},
+    {"t": "Leave them to work it out", "r": "You walk away. From the top of the dock you look back: the door's still shut and Reyes is sitting on Hale's cooler, waiting. She looks like she could wait all night."}
+   ]},
+  {"id": "reyes_true", "at": "home", "h": [20, 24], "any": 1, "label": "Reyes is outside your place", "sub": "two coffees, no uniform", "hrs": 2, "when": {"st": 2, "flag": "reyes_step2", "day": 16, "heat": 10},
+   "scene": [
+    {"bg": "home", "h": 21, "who": [["reyes", "flat"]], "cap": "Reyes is sitting on the steps outside your building in a hoodie, with two coffees from somewhere that isn't Lucky's.", "say": [["reyes", "I'm off duty. That doesn't mean anything legally. It means I took the belt off."]]},
+    {"bg": "roof", "h": 22, "who": [["reyes", "down"]], "cap": "Up on the roof by the water tower, she gives you the coffee that isn't hers.", "say": [["reyes", "Everybody I know lies to me. Suspects, my lieutenant, my mother about her blood pressure. It's my whole life."], ["reyes", "I want one true thing from you. About what you do. I won't write it down. I'm asking as me."]]}
+   ],
+   "ch": [
+    {"t": "Tell her the truth. All of it.", "fx": {"t": 12, "b": 6, "flag": "reyes_truth", "pmood": "down", "mem": "Told her the truth about what you do"}, "then": [
+     {"bg": "roof", "h": 23, "who": [["reyes", "down"]], "cap": "You tell her. The water, the nights, the money. She listens to all of it without her face doing anything a lawyer could use.", "say": [["reyes", "Okay."], ["reyes", "I didn't hear that as a cop. I heard it as... don't make me finish that sentence."]]},
+     {"bg": "roof", "h": 23, "who": [["reyes", "flat"]], "cap": "She finishes her coffee and stands.", "say": [["reyes", "Now I know. That's worse and better. Mostly worse. Thank you."]]}]},
+    {"t": "Tell her one small true thing", "fx": {"t": 4, "b": 4, "flag": "reyes_half"}, "r": "You tell her you're scared of the water at night, which is true, and that you go out on it anyway, which is truer. She hears what you didn't say and lets you keep it. \"That's a start. Starts count.\""},
+    {"t": "\"I fix skis. That's it.\"", "fx": {"t": -10, "b": -3, "flag": "reyes_lie", "mem": "Lied to her on the roof"}, "r": "She looks at you over the coffee for a long time. \"I asked for one.\" She leaves the cup on the ledge. You hear her on the stairs, all six flights."},
+    {"t": "\"Ask me something easier.\"", "fx": {"b": 1}, "r": "\"Fine. Favorite pie at Lucky's.\" You tell her. \"See? That one was true. We'll work up to it.\""}
+   ]},
+  {"id": "reyes_badge", "ev": 1, "title": "Reyes", "when": {"st": 2, "flag": "reyes_step2", "day": 24, "heat": 25, "notseen": "reyes_vouch"},
+   "scene": [
+    {"bg": "home", "h": 23, "who": [["reyes", "cold"]], "cap": "Last night, eleven o'clock: Reyes at your door in uniform, which she never is. She didn't come in.", "say": [["reyes", "They put me on the Pier 4 detail. Task force. It's everything I asked for."]]},
+    {"bg": "home", "h": 23, "who": [["reyes", "down"]], "say": [["reyes", "There are eleven surveillance photos with your ski in them. They're in a folder on my desk. Nobody's opened it but me."], ["reyes", "I could lose that folder. I've never lost anything in my life."]]},
+    {"bg": "home", "h": 23, "who": [["reyes", "down"]], "say": [["reyes", "So I'm asking you what I should do, because I don't trust myself to decide it alone. That's never happened to me before either."]]}
+   ],
+   "ch": [
+    {"t": "\"Do your job.\"", "fx": {"t": 14, "b": 6, "heat": 8, "flag": "reyes_badge", "mem": "Told her to do her job"}, "then": [{"bg": "home", "h": 23, "who": [["reyes", "down"]], "cap": "She closes her eyes for a second.", "say": [["reyes", "Okay. The folder goes in Monday. That gives you a weekend to become somebody who isn't in it."], ["reyes", "I'm not leaving. I want that on the record. I'm just not lying."]]}]},
+    {"t": "\"Lose the folder.\"", "fx": {"heat": -25, "b": 4, "scar": [15, 15], "flag": "reyes_lost", "mem": "Asked her to lose the photos, and she did"}, "then": [{"bg": "home", "h": 23, "who": [["reyes", "cold"]], "cap": "She doesn't argue. That's the worst part. She nods like a woman signing something she's already read.", "say": [["reyes", "It's gone. I just became my partner."], ["reyes", "Don't call me for a while. I need to work out who I am now."]]}]},
+    {"t": "Give her bigger fish than you", "odds": {"base": 0.4, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"heat": -12, "t": 6, "rep": -4, "flag": ["reyes_badge", "reyes_source"]}, "r": "You give her names, boats, hours, a sergeant's habits. Bigger fish, every one. She writes until her hand cramps. \"Your photos go in with the rest. At the bottom. Under all of this.\" It isn't losing them. It's honest burying."},
+     "lose": {"fx": {"t": -6, "heat": 6, "flag": "reyes_badge"}, "r": "\"Don't.\" She stops you at the first name. \"Don't bargain with me like I'm a cop. I came here as me.\" The folder goes in Monday."}},
+    {"t": "Say nothing", "fx": {"heat": 5, "flag": "reyes_badge"}, "r": "You don't say anything. Neither does she, for a long minute. \"That's an answer too,\" she says finally, and goes down the stairs. The folder goes in Monday."}
+   ]},
+  {"id": "reyes_vouch", "ev": 1, "title": "Reyes", "when": {"st": 2, "flag": "reyes_step2", "day": 24, "heatx": 24, "notseen": "reyes_badge"},
+   "scene": [
+    {"bg": "diner", "h": 8, "who": [["reyes", "flat"]], "cap": "A text at six: Lucky's. Now. When you get there she's on your usual stool, with your usual coffee, going cold.", "say": [["reyes", "Task force rules. The lieutenant asked who I'm close to off the job. I gave him your name."]]},
+    {"bg": "diner", "h": 8, "who": [["reyes", "down"]], "say": [["reyes", "He said your name comes up. I said not in anything I've seen. I put that in writing."], ["reyes", "If you make a liar out of me, it's my badge, not yours. I wanted you to know what you're holding."]]}
+   ],
+   "ch": [
+    {"t": "\"I won't make you a liar.\"", "fx": {"t": 10, "b": 6, "flag": ["reyes_promise", "reyes_badge"], "mem": "Promised not to make her a liar"}, "then": [{"bg": "diner", "h": 8, "who": [["reyes", "up"]], "cap": "She pushes the cold coffee over to you and waves at Rosa for two more.", "say": [["reyes", "Then I'll see you here tomorrow. And the day after. That's how promises work. They're boring. I love boring."]]}]},
+    {"t": "\"You shouldn't have.\"", "fx": {"t": 3, "b": 2, "flag": "reyes_badge"}, "r": "\"I know.\" She drinks your coffee. \"It's the first thing I've done in years I shouldn't have. I wanted to see how it felt.\" She doesn't tell you how it felt."},
+    {"t": "\"Take my name back.\"", "fx": {"t": 2, "b": -3}, "r": "\"Can't. It's in ink.\" She stands up. \"So am I, I guess.\""}
+   ]},
+  {"id": "reyes_oldman", "at": "lake", "h": [12, 16], "label": "Reyes wants to show you someone", "sub": "out at the city pier", "hrs": 2, "when": {"st": 3, "know": 2, "day": 18},
+   "scene": [
+    {"bg": "pier", "h": 17, "who": [["reyes", "flat"]], "cap": "Reyes walks you out on the city pier on her day off. Halfway down, an old man in a canvas hat sits on an upside-down bucket, with a rod and a second bucket that's empty.", "say": [["reyes", "Sergeant Abel Ruiz. Retired. Thirty-one years. He drove me home once when he should have booked me."]]},
+    {"bg": "pier", "h": 17, "who": [["reyes", "down"]], "say": [["reyes", "I was a kid in a car that wasn't mine. He said, you've got a face that's going to be somebody. Don't let it be a mugshot."], ["reyes", "I walk past him every Sunday. He doesn't know I'm a cop. He doesn't know I'm me."]]}
+   ],
+   "ch": [
+    {"t": "\"Go tell him. I'll wait here.\"", "fx": {"b": 8, "t": 6, "flag": "reyes_ruiz", "mem": "Waited on the pier while she told Ruiz"}, "then": [{"bg": "pier", "h": 18, "who": [["reyes", "up"]], "cap": "You lean on the rail for twenty minutes. She stands, then sits on his empty bucket. At some point the old man takes off his hat and puts it on her head. When she comes back her eyes are red and she's laughing.", "say": [["reyes", "He knew. He reads the paper. He's been waiting eleven years for me to say hello."]]}]},
+    {"t": "Walk her down to him together", "fx": {"b": 6, "t": 4, "flag": "reyes_ruiz"}, "r": "She introduces you as a friend, and him as the reason she's a cop. He shakes your hand and says, \"Then she's doing all right,\" and Reyes has to look at the water for a while."},
+    {"t": "\"Some things are better left unsaid.\"", "fx": {"b": 1, "t": -1}, "r": "\"Maybe.\" She watches him reel in nothing. \"I've been telling myself that for eleven years. It sounded better in my own voice.\""}
+   ]}
+ ],
+ "dates": [
+  {"id": "reyes_d_first", "plan": "first", "fx": {"b": 2},
+   "scene": [
+    {"bg": "pier", "h": 20, "who": [["reyes", "up"]], "cap": "Reyes shows up in jeans and a jacket that still somehow looks like a uniform. She's brought two ice creams, and her badge, in case.", "say": [["reyes", "Full disclosure. I ran your plate before I said yes. Twice. The second time was personal."]]},
+    {"bg": "alley", "h": 21, "who": [["reyes", "flat"]], "cap": "Halfway down the boardwalk a man grabs a woman's purse and bolts for an alley. Reyes hands you her ice cream and is gone. Ninety seconds later she walks him back by the collar, in date shoes, barely breathing hard.", "say": [["reyes", "Sorry. Reflex. Where were we?"], ["you", "You were holding two ice creams. Now I am."]]},
+    {"bg": "black", "cap": "She walks you home the long way and kisses you once at the bottom of your stairs, quick, like she's signing for something. Then she looks up at your window, and at you, and the rest of the night is nobody's business."}
+   ]},
+  {"id": "reyes_d_pier1", "plan": "pier", "when": {"heatx": 39},
+   "scene": [
+    {"bg": "pier", "h": 21, "who": [["reyes", "up"]], "cap": "Reyes walks the pier like she's on patrol, then catches herself doing it and puts her hands in her pockets on purpose.", "say": [["reyes", "I used to come here as a kid to watch the boats come in. I wanted to be Coast Guard. Then I found out you have to like being wet."]]},
+    {"bg": "pier", "h": 22, "who": [["reyes", "up"]], "cap": "She finds a flat stone and skips it off the end of the pier. Four. You get two. She writes you a ticket.", "say": [["reyes", "Failure to skip. That's a fine, citizen."], ["you", "What's the fine?"], ["reyes", "Stay till they turn the lights off."]]}
+   ]},
+  {"id": "reyes_d_pier2", "plan": "pier", "when": {"heat": 40},
+   "scene": [
+    {"bg": "pier", "h": 21, "who": [["reyes", "flat"]], "cap": "Reyes keeps a full board between you the length of the pier. When a patrol car rolls slow along the road behind the string lights, she watches it until it's gone.", "say": [["reyes", "Your name came up at roll call this morning. I didn't say anything. I'm telling you I didn't say anything."]]},
+    {"bg": "pier", "h": 22, "who": [["reyes", "down"]], "cap": "At the end of the pier she finally leans on the rail beside you, close enough that your shoulders touch.", "say": [["reyes", "I like you. I want that on the record before the record gets complicated."], ["you", "Is it going to get complicated?"], ["reyes", "You tell me. You're the one who knows."]]}
+   ]},
+  {"id": "reyes_d_dinner1", "plan": "dinner",
+   "scene": [
+    {"bg": "rest", "h": 20, "who": [["reyes", "up"]], "cap": "Marisol's. Candles in wine bottles. The waiter takes one look at Reyes and goes a very pale color.", "say": [["reyes", "I arrested his brother. Nice kid. Terrible at stealing cars. He kept stalling them."]]},
+    {"bg": "rest", "h": 21, "who": [["reyes", "up"]], "cap": "He brings the bread like it might be evidence. Reyes orders in Spanish, asks after his brother by name, and tips forty percent in cash she counted out at home.", "say": [["reyes", "Everybody in this city's related to somebody I booked. You learn to tip."]]}
+   ]},
+  {"id": "reyes_d_dinner2", "plan": "dinner",
+   "scene": [
+    {"bg": "rest", "h": 20, "who": [["reyes", "flat"]], "cap": "Reyes puts her notebook on the table between the candles and opens it to a clean page.", "say": [["reyes", "New rule. One question each. You answer it true or you pass. No lying at Marisol's. It's a nice place."]]},
+    {"bg": "rest", "h": 21, "who": [["reyes", "flat"]], "cap": "You ask her why she became a cop. She tells you about a man who drove her home once. Then she asks if you've ever hurt anybody.", "say": [["reyes", "You don't have to answer."], ["you", "Pass."], ["reyes", "Okay. That's an answer too. I'll take dessert as an apology."]]}
+   ]},
+  {"id": "reyes_d_truck1", "plan": "truck", "when": {"heatx": 39}, "fx": {"bk": {"benny": 1}},
+   "scene": [
+    {"bg": "truck", "h": 22, "who": [["reyes", "flat"], ["benny", "up"]], "cap": "Benny sees Reyes in line and starts piling tacos on a plate before she's ordered.", "say": [["benny", "For the officer! On the house!"], ["reyes", "Benny. I'll pay."], ["benny", "You insult my truck."], ["reyes", "You insult my badge."]]},
+    {"bg": "truck", "h": 22, "who": [["reyes", "up"], ["benny", "flat"]], "cap": "It goes on for five minutes. She pays full price, then stuffs a twenty in his tip jar while he's turned around. He finds it and shouts at the street.", "say": [["reyes", "Nobody feeds me for free. Not even the good ones. Especially not the good ones."]]}
+   ]},
+  {"id": "reyes_d_truck2", "plan": "truck", "when": {"heat": 40},
+   "scene": [
+    {"bg": "truck", "h": 22, "who": [["reyes", "cold"]], "cap": "Halfway through her second taco Reyes goes still. A man in line has a face she knows from a flyer on the squad room wall. He's laughing at something on his phone.", "say": [["reyes", "Don't look. I'm off duty. I'm on a date. I'm off duty."]]},
+    {"bg": "truck", "h": 23, "who": [["reyes", "down"]], "cap": "She watches him take his food and walk off down the block. She doesn't follow. She doesn't finish the taco either.", "say": [["reyes", "Ten years ago I'd have had him on the hood. Now I'm eating tacos with somebody who's probably on a flyer too."], ["reyes", "I'm not mad. I'm just counting."]]}
+   ]},
+  {"id": "reyes_d_roof1", "plan": "roof",
+   "scene": [
+    {"bg": "roof", "h": 23, "who": [["reyes", "up"]], "cap": "Reyes brought something cheap in a bottle and two mugs from the precinct. From up here she can name every street by what went wrong on it.", "say": [["reyes", "That's Fourth. My first car chase. I lost him and found a lost dog. The dog's family sends me a card every year. He never did."]]},
+    {"bg": "roof", "h": 23, "who": [["reyes", "up"]], "cap": "She points at a dark block down by the water.", "say": [["reyes", "That's where I grew up. My mother still lives there. She thinks I'm at choir practice."], ["you", "Do you sing?"], ["reyes", "Terribly. It's the only cover story she'd believe."]]}
+   ]},
+  {"id": "reyes_d_roof2", "plan": "roof", "when": {"kowGone": false},
+   "scene": [
+    {"bg": "roof", "h": 23, "who": [["reyes", "down"]], "cap": "Reyes sits on the ledge with her boots over six floors of nothing and tells you about the shoebox.", "say": [["reyes", "Two complaints about Kowalski. Copies under my bed next to my academy shoes. I love that old man. I'd testify against him tomorrow. Both of those are true."]]},
+    {"bg": "roof", "h": 0, "who": [["reyes", "flat"]], "cap": "She swaps her mug for yours, for no reason she explains.", "say": [["reyes", "Everybody thinks the hard part of the job is the guns. It's the people you like."], ["reyes", "Present company included."]]}
+   ]},
+  {"id": "reyes_d_ride1", "plan": "ride", "when": {"heatx": 39},
+   "scene": [
+    {"bg": "river", "h": 22, "who": [["reyes", "up"]], "cap": "Reyes climbs on behind you in a borrowed life vest buckled to the last strap. The river is flat and black under the rail bridge.", "say": [["reyes", "If Harbor Patrol lights us up, I'm your hostage. I want that understood."]]},
+    {"bg": "river", "h": 22, "who": [["reyes", "up"]], "cap": "You open it up on the straight and she yells the whole way, not from fear. When you idle back under the bridge she's soaked and laughing so hard she has to hold on to your shoulders.", "say": [["reyes", "Do it again. That's an order. I'm not allowed to give you orders. Do it again."]]}
+   ]},
+  {"id": "reyes_d_ride2", "plan": "ride", "when": {"heat": 40},
+   "scene": [
+    {"bg": "river", "h": 23, "who": [["reyes", "flat"]], "cap": "Under the rail bridge she taps your shoulder twice. Kill it. You do. The ski drifts in the dark and the river slaps at the pilings.", "say": [["reyes", "Everybody who runs from Harbor Patrol comes here. They think it's a secret. It's in the training manual."]]},
+    {"bg": "river", "h": 23, "who": [["reyes", "down"]], "say": [["reyes", "You knew exactly where to drift. You didn't even look."], ["you", "Lucky guess."], ["reyes", "I'm going to pretend that's true for one more hour. Then I have to be me again."]]}
+   ]},
+  {"id": "reyes_d_stay1", "plan": "stay",
+   "scene": [
+    {"bg": "apt", "h": 22, "who": [["reyes", "up"]], "cap": "Reyes's apartment is small and painfully clean. One framed photo: her academy class, everybody squinting. Her mother calls twice in the first hour.", "say": [["reyes", "Ma. I'm fine. No. Alone. Watching the news. Yes, I locked it. Love you. Goodbye."], ["reyes", "I lie to that woman about choir. I have never once lied to her about being alone. Look what you've done to me."]]},
+    {"bg": "black", "cap": "She puts on a terrible movie, steals the blanket and narrates every crime in it with the right section of the penal code. Somewhere in the second act she stops talking, and the rest of the night is nobody's business."}
+   ]},
+  {"id": "reyes_d_stay2", "plan": "stay",
+   "scene": [
+    {"bg": "apt", "h": 23, "who": [["reyes", "down"]], "cap": "Reyes comes home off a double, drops her keys on the counter and sits down on the couch like somebody cut her strings.", "say": [["reyes", "Two hours. I just need two hours of not being anything."]]},
+    {"bg": "apt", "h": 23, "who": [["reyes", "down"]], "cap": "She's asleep before the kettle boils, boots still on. You unlace the boots, put a blanket over her and turn her radio down."},
+    {"bg": "black", "cap": "You sit up in the chair by the window, keeping watch on a street she's kept watch on for years. Around three she reaches out, finds your hand, and holds on. Then it's morning."}
+   ]}
+ ],
+ "texts": [
+  {"id": "reyes_t_fine", "rep": 1, "when": {"st": 1, "heatx": 49, "h": [6, 10]}, "text": "Ticket: failure to appear at Lucky's. Fine is one coffee, black. Payable at ten.", "need": "see_reyes", "what": "Pay Reyes's fine: a coffee with her", "win": {"fx": {"b": 3}, "r": "Reyes accepts the coffee as payment in full and writes you a receipt on a napkin."}},
+  {"id": "reyes_t_plate", "when": {"st": 0, "heat": 40}, "text": "Your plate came across my desk today. I didn't run it. Don't make me.", "opts": [
+   {"t": "\"Thanks.\"", "fx": {"t": 1}, "r": "Reyes: Don't thank me. It's not a favor. It was lunch."},
+   {"t": "\"Run it. I'm clean.\"", "fx": {"t": -2}, "r": "Reyes: Clean people don't say that. They don't know they need to."},
+   {"t": "\"Why didn't you?\"", "fx": {"b": 2}, "r": "Reyes: I was eating a sandwich. Don't read into it. I'm reading into it."}
+  ]},
+  {"id": "reyes_t_power", "rep": 1, "when": {"st": 2}, "text": "Power's out on my block. I have a flashlight, cold pizza and a crossword Kowalski left in the cruiser. Bring a pen.", "opts": [
+   {"t": "\"On my way.\"", "fx": {"b": 4, "t": 1, "food": 15, "hrs": 2}, "r": "You do the crossword by flashlight on her fire escape. She's right about fourteen down and wrong about everything else, loudly."},
+   {"t": "\"Can't tonight.\"", "fx": {"b": -1}, "r": "Reyes: Fine. I'll do it alone and lie about how fast."}
+  ]},
+  {"id": "reyes_t_county", "when": {"st": 1, "booked": true}, "text": "Saw your name on an intake sheet. I'm not asking. I just wanted you to know somebody saw it who wasn't happy to.", "opts": [
+   {"t": "\"I'm okay.\"", "fx": {"t": 2}, "r": "Reyes: Okay. I'm going to believe that for exactly one day."},
+   {"t": "\"Come by. I could use a face.\"", "fx": {"b": 3, "hrs": 1}, "r": "Reyes turns up with two coffees and doesn't say a single cop thing for an hour. You didn't know she could."}
+  ]},
+  {"id": "reyes_t_count", "rep": 1, "when": {"flag": "reyes_promise"}, "text": "Daily count. How many laws did you break today? Round down.", "opts": [
+   {"t": "\"Zero.\"", "fx": {"t": 1}, "r": "Reyes: Good. I'm writing it down. I'm actually writing it down."},
+   {"t": "\"One small one.\"", "fx": {"t": -2, "b": 1}, "r": "Reyes: I didn't hear that. I'm hearing it now. Don't make me hear it twice."}
+  ]},
+  {"id": "reyes_t_river", "rep": 1, "when": {"rom": [2, 3], "heatx": 39}, "text": "The river's flat tonight. Not that I'd know. Not that I've been looking.", "opts": [
+   {"t": "\"Is that a hint?\"", "fx": {"b": 2}, "r": "Reyes: It's a weather report. From a cop. Interpret it."},
+   {"t": "\"Wear the vest.\"", "fx": {"b": 3}, "r": "Reyes: I always wear the vest. I'll wear it tighter."}
+  ]}
+ ],
+ "epi": [
+  {"when": {"flag": "reyes_lost"}, "x": "Reyes lost a folder once, for you. She's found everything else since. She still can't look at you for very long."},
+  {"when": {"flag": "reyes_bullet", "v": 9}, "x": "Exhibit 14 in the Pier 4 case was a bullet from a pickle jar. Reyes testified for two days and never said where she got it."},
+  {"when": {"flag": "reyes_badge", "rom": [2, 3]}, "x": "Reyes kept the badge and kept you. She writes you a ticket most mornings. You've never paid one."},
+  {"when": {"st": 2}, "x": "Officer Reyes still runs your plate now and then. She says it's habit. It isn't habit."}
+ ]
+}

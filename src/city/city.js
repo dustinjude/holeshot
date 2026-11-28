@@ -24,15 +24,17 @@ const WHO={diner:"rosa",bar:"nia",pawn:"sal",garage:"tommy",gym:"june",lake:"mar
 // The eight people of the city: what they are, the line for each mood, what they tell you as they come to trust you, and how
 // they talk. Kept in cast.json so the function that writes their live lines (netlify/functions/talk.mts) reads the same people.
 const P=/*@cast*/null;
-const TIES=[["rosa","tommy",1],["rosa","kow",.6],["rosa","nia",.6],["rosa","sal",-.6],["nia","marcus",.9],["marcus","june",.7],["marcus","kow",-.5],["dex","sal",.5],["dex","kow",-.4],["june","nia",.4],["tommy","marcus",.4]];
-const STRAIGHT=["rosa","tommy","june","nia"],STREETP=["dex","marcus","sal"];
+const TIES=[["rosa","tommy",1],["rosa","kow",.6],["rosa","nia",.6],["rosa","sal",-.6],["nia","marcus",.9],["marcus","june",.7],["marcus","kow",-.5],["dex","sal",.5],["dex","kow",-.4],["june","nia",.4],["tommy","marcus",.4],
+ ["lena","fitz",.8],["lena","dex",.4],["lena","kow",-.5],["fitz","carol",.6],["carol","sal",.5],["carol","nia",.4],["reyes","kow",.7],["reyes","dex",-.6],["reyes","lena",-.5],
+ ["pike","sal",.3],["pike","reyes",-.3],["theo","marcus",.7],["theo","june",.3],["benny","rosa",-.3],["benny","tommy",.6],["benny","marcus",.4],["hale","june",.6],["hale","dex",.4],["hale","kow",-.3]];
+const STRAIGHT=["rosa","tommy","june","nia","theo","benny","reyes"],STREETP=["dex","marcus","sal","lena","fitz","carol"];
 const STG={"-1":"Done with you",0:"Stranger",1:"Knows you",2:"Friend",3:"Close"},ROM=["","Flirting","Dating","Serious","Ex"];
 const SK={drive:"Riding",wrench:"Wrenching",charm:"Charm",fight:"Fighting"};
 const UP={bed:["A real bed",350,"better sleep"],fridge:["A fridge that works",250,"cheaper, bigger meals"],tv:["Big TV and a console",400,"more mood at home"],safe:["Floor safe",600,"halves what jail and muggers take"]};
 const $=id=>root.getElementById(id),cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),r=()=>Math.random(),$$=n=>"$"+Math.round(n).toLocaleString(),pick=a=>a[Math.floor(r()*a.length)];
-const mkp=()=>({b:5,t:50,cap:100,met:0,seen:1,talk:0,gift:0,know:0,mood:"flat",rom:0,sorry:-9,date:0,b0:5,t0:50,mem:[]});
+const mkp=()=>({b:5,t:50,cap:100,met:0,seen:1,talk:0,gift:0,know:0,mood:"flat",rom:0,sorry:-9,date:0,b0:5,t0:50,mem:[],cs:[],dv:[],gl:-1,chat:0});
 const fresh=()=>{const pp={};for(const k in P)pp[k]=mkp();return {day:1,h:8,cash:200,en:80,food:70,mood:60,rep:0,heat:0,at:"home",crates:0,car:0,tune:0,coupe:0,missed:0,bribes:0,crime:0,crimes:0,pk:0,mwins:0,salt:0,tsh:0,gar:0,chop:0,loan:null,lastEv:0,niaWait:0,prom:0,free:0,fin:0,openDay:0,dragDay:0,season0:0,life:5*HS.info().total,hot:0,race:null,tourPos:0,
- sk:{drive:0,wrench:0,charm:0,fight:0},home:{bed:0,fridge:0,tv:0,safe:0},q:{dex:0,rosa:0,marcus:0,nia:0,june:0},pp,inbox:[],proms:[],done:{},pend:[],log:[],over:0,z:freshZ(),cl:freshCl(),gig:freshGig(),tn:freshTn(),asp:"",booked:0,hap:null}};
+ sk:{drive:0,wrench:0,charm:0,fight:0},home:{bed:0,fridge:0,tv:0,safe:0},q:{dex:0,rosa:0,marcus:0,nia:0,june:0},pp,inbox:[],proms:[],done:{},pend:[],log:[],over:0,z:freshZ(),cl:freshCl(),gig:freshGig(),tn:freshTn(),asp:"",booked:0,hap:null,f:{},bt:{},se:{}}};
 let S=fresh();
 try{const o=JSON.parse(localStorage.getItem("shc"));if(o){Object.assign(S,o);const f=fresh();
   for(const k of["sk","home","q"])S[k]=Object.assign(f[k],o[k]||{});
@@ -70,16 +72,20 @@ const open=()=>$("modal").classList.contains("show"),pq=k=>{S.pend.includes(k)||
 let MQ=[],RT=0;
 // A dialog comes up from the bottom. When its title names a person (see whoOf in ui.js) it shows their face, and for one of
 // the eight, where you stand with them. Texts look like texts.
-function draw(t,x,ch){
-  modal.cur=[t,x,ch];const k=whoOf(t),q=k&&P[k]?pp(k):null;
-  const head=k?`<div class="who">${face(k,q?moodOf(k):"flat",artUse()?88:64)}<div><h3>${t}</h3>${q&&q.met?`<small>${q.rom?ROM[q.rom]:STG[stage(k)]}</small><div class="bars"><div><i style="width:${q.b}%"></i></div><div class="tr"><i style="width:${q.t}%"></i></div></div>`:q?`<small>${P[k].role}</small>`:""}</div></div>`:`<h3>${t}</h3>`;
-  $("sheet").className="sheet"+(/^Text from |^Unknown number$/.test(t)?" text":"");
-  $("sheet").innerHTML=`${head}<div class="body">${x}</div><div class="acts">${ch.map((c,i)=>`<button data-ch="${i}"${c[2]?" disabled":""}>${c[0]}</button>`).join("")}</div>`;
+// o, when given, makes it a picture dialog (cut.js): {bg, h, who, o, full}. Story dialogs named in CINE get one from their title.
+function draw(t,x,ch,o){
+  modal.cur=[t,x,ch,o];o=o||(!/^Text from |^Unknown number$/.test(t)?cineOf(t):null);
+  const k=whoOf(t),q=k&&P[k]?pp(k):null,bars=q&&q.met?`<small>${q.rom?ROM[q.rom]:STG[stage(k)]}</small><div class="bars"><div><i style="width:${q.b}%"></i></div><div class="tr"><i style="width:${q.t}%"></i></div></div>`:q?`<small>${P[k].role}</small>`:"";
+  if(o&&!o.who&&k)o=Object.assign({},o,{who:[[k,q?moodOf(k):"flat"]]});
+  const head=o?cineHead(o)+`<div class="who"><div><h3>${t}</h3>${bars}</div></div>`
+   :k?`<div class="who">${face(k,q?moodOf(k):"flat",artUse()?88:64)}<div><h3>${t}</h3>${bars}</div></div>`:`<h3>${t}</h3>`;
+  $("sheet").className="sheet"+(/^Text from |^Unknown number$/.test(t)?" text":"")+(o?" cine"+(o.full?" full":""):"");
+  $("sheet").innerHTML=`${head}<div class="body">${x}</div><div class="acts${o&&o.full&&ch.length===2&&ch[1][0]==="Next"?" step":""}">${ch.map((c,i)=>`<button data-ch="${i}"${c[2]?" disabled":""}${o&&o.full&&c[0]==="Next"?' class="next"':o&&o.full&&c[0]==="Skip"?' class="skip"':""}>${c[0]}</button>`).join("")}</div>`;
   modal.ch=ch;$("modal").classList.add("show");$("sheet").scrollTop=0}
-function modal(t,x,ch,lock){
+function modal(t,x,ch,lock,o){
   if(S.over&&!lock)return;
-  if(lock)MQ=[];else if(open()){MQ.push([t,x,ch]);return}
-  draw(t,x,ch);
+  if(lock)MQ=[];else if(open()){MQ.push([t,x,ch,o]);return}
+  draw(t,x,ch,o);
 }
 function reset(){S=fresh();HS.resetAll();MQ=[];clearInterval(RT);RT=0;PH.open=0;TRAVEL=null;lastCash=null;$("modal").classList.remove("show");log("Day 1. $200, a studio apartment and a bare ski. Rent's due on day 8. The first race weekend is day 5.")}
 function hot(){if(S.heat<100||S.over)return;const K=pp("kow");if(!S.tipped&&!S.kowGone&&K.b>=35&&K.t>=55){S.tipped=1;S.heat=88;pq("tip")}else if(!S.z.raided)raid();else end("raid")}
@@ -119,10 +125,10 @@ function newDay(){
   const D=pp("dex"),M=pp("marcus");
   if(D.met&&!S.z.dexDead&&D.t<30&&!S.dexRat&&S.heat>=40){S.dexRat=1;S.heat=cl(S.heat+20);log(S.ci?"Dex has been talking to Kowalski about you. You'd know that notebook anywhere.":"Somebody's been talking. The cops know where you sleep now.")}
   if(S.q.marcus!==3&&M.met&&(M.t<30||S.salt>=3&&stage("marcus")<2)&&r()<.25){S.salt=0;pq("jumped")}
-  if(pp("nia").rom>=2&&pp("nia").rom<4&&pp("june").rom>=2&&pp("june").rom<4&&r()<.25)pq("caught");
+  if(dating().length>=2&&r()<.25)pq("caught");
   if(S.chop&&S.heat>=60&&r()<.4)pq("inspect");
   if(S.day>(S.life||45)&&!S.free&&!S.fin){S.fin=1;pq("finale")}
-  streetDay();cloutDay();hapRoll();
+  streetDay();cloutDay();hapRoll();folkDay();
   pq("recap");
 }
 function dawn(){
@@ -169,7 +175,7 @@ kow_name:{who:"kow",once:1,title:"Unknown number",when:()=>S.day>=7&&(S.heat>=30
   ["Give him a name you made up",()=>{S.heat=cl(S.heat-15);S.fake=S.day+3;log("\"Ricky Delgado.\" There is no Ricky Delgado. Yet.")}],
   ["\"I don't hear anything.\"",()=>{trust("kow",-3);S.rep=cl(S.rep+2);log("Kowalski: \"Suit yourself.\"")}]]},
 kow_ia:{who:"kow",once:1,must:1,raw:1,title:"Gray suit",when:()=>S.bribes>=2&&S.day>=12&&!S.kowGone,text:"A woman in a gray suit sits down across from you and orders nothing. Internal Affairs. She knows about the envelopes. She wants Kowalski, not you.",opts:()=>[
-  ["Tell her everything",()=>{S.kowGone=1;S.heat=cl(S.heat-30);S.rep=cl(S.rep-10);gossip("kow",-8,"you gave Kowalski up to Internal Affairs");log("Kowalski's desk is empty by Friday. The new guy, Reyes, doesn't take coffee from anybody.")}],
+  ["Tell her everything",()=>{S.kowGone=1;S.heat=cl(S.heat-30);S.rep=cl(S.rep-10);gossip("kow",-8,"you gave Kowalski up to Internal Affairs");log("Kowalski's desk is empty by Friday. His partner, Reyes, takes his beat, and she doesn't take coffee from anybody.")}],
   ["\"Never met the man.\"",()=>{bond("kow",15);trust("kow",20);S.kowOwes=1;rem("kow","IA asked about him and you said nothing");log("She leaves a card. Kowalski finds you that night. \"I heard you didn't say a word. I won't forget it.\"")}],
   ["\"What's it worth?\"",()=>{S.cash+=1000;S.kowGone=1;S.rep=cl(S.rep-15);S.heat=cl(S.heat-20);gossip("kow",-10,"you sold Kowalski to Internal Affairs for a grand");log("A thousand dollars in a plain envelope, which is funny if you think about it. Kowalski's gone by Friday.")}]]}};
 function queueAsk(id){const a=ASK[id];S.done[id]=S.day;S.inbox.push({id,day:S.day});pq("ask:"+id);a.on&&a.on();if(!a.raw)log("Text from "+(a.title||P[a.who].n)+".")}
@@ -188,14 +194,14 @@ function did(need){
 }
 // hanging out
 function hang(k,free){
-  const p=pp(k),c=P[k];if(!free)tick(1);if(S.over)return;meet(k);if(k==="nia")did("see_nia");
-  if(stage(k)<0)return modal(c.n,c.cold,[["Try to make it right",()=>amends(k)]].concat(sayOn()?[["Say something in your own words",()=>sayOpen(k)]]:[],[["Leave",0]]));
-  const ch=[["Ask how "+c.g+"'s really doing",()=>talk(k,"listen")],["Joke around",()=>talk(k,"joke")]];
+  const p=pp(k),c=P[k];if(!free)tick(1);if(S.over)return;meet(k);did("see_"+k);
+  if(stage(k)<0)return modal(c.n,c.cold,chatsFor(k).map(x=>[x.ask,()=>runChat(k,x)]).concat([["Try to make it right",()=>amends(k)]]).concat(sayOn()?[["Say something in your own words",()=>sayOpen(k)]]:[],[["Leave",0]]));
+  const ch=chatsFor(k).map(x=>[x.ask,()=>runChat(k,x)]).concat([["Ask how "+c.g+"'s really doing",()=>talk(k,"listen")],["Joke around",()=>talk(k,"joke")]]);
   if(sayOn())ch.push(["Say something in your own words",()=>sayOpen(k)]);
   if(c.rom&&p.rom<2||p.rom===4)ch.push(["Flirt",()=>talk(k,"flirt")]);
   if(!p.gift)ch.push([c.treat[0]+" · $"+c.treat[1],()=>{S.cash-=c.treat[1];p.gift=1;bond(k,p.mood==="down"?6:4);log(c.treat[0]+". "+c.n+(p.mood==="down"?" needed that more than "+c.g+" lets on.":" pretends it's no big deal."))},S.cash<c.treat[1]]);
   if(p.t<45)ch.push(["Try to make it right",()=>amends(k)]);
-  modal(c.n,c.mood[p.mood]+(S.heat>=50&&STRAIGHT.includes(k)?" "+c.n+" lowers "+(c.g==="she"?"her":"his")+" voice. \"People have been asking about you.\"":""),ch.concat([["Leave it there",0]]));
+  modal(c.n,greetOf(k)+(S.heat>=50&&STRAIGHT.includes(k)?" "+c.n+" lowers "+(c.g==="she"?"her":"his")+" voice. \"People have been asking about you.\"":""),ch.concat([["Leave it there",0]]),0,{bg:S.at,o:placeOpts(S.at),who:[[k,moodOf(k)]]});
 }
 function talk(k,how){
   const p=pp(k),c=P[k],m=p.mood,ch=lvl("charm")>=4?2:lvl("charm")>=2?1:0;xp("charm");
@@ -219,17 +225,6 @@ function amends(k){const p=pp(k),c=P[k];
    ["Apologize. No excuses.",()=>{if(S.day-p.sorry<3)return log(c.n+": \"You said that already.\" Words wear out.");p.sorry=S.day;trust(k,6+2*lvl("charm"));p.hurt=0;log(c.n+" hears you out. Doesn't say it's okay. Doesn't leave, either.")}],
    ["Put money behind it · $200",()=>{S.cash-=200;trust(k,10);bond(k,2);p.hurt=0;log(c.n+" takes the envelope. \"This doesn't fix it. It's a start.\"")},S.cash<200],
    ["Not today",0]]);
-}
-function romActs(k,add){const p=pp(k),c=P[k];
-  if(p.rom===1&&p.b>=40)add("Ask "+c.n+" out","$60 · 5 hrs",S.cash>=60,()=>{S.cash-=60;p.rom=2;bond(k,8);S.mood=cl(S.mood+30);rem(k,"First date, her place after");tick(5);meet(k);
-    modal("Late night",k==="nia"?"Late dinner, too many drinks, a cab back to her place. Morning comes with coffee and a note on the pillow: \"Don't be a stranger.\"":"She takes you to a taco truck behind the gym and out-eats you. Later, her place: fight posters and a cat named Sugar Ray. Morning comes with coffee and \"Don't be late to training.\"",[["Not planning on it",0]])},1);
-  if(p.rom===2||p.rom===3)add("Take "+c.n+" out","pick a plan",true,()=>{
-    const f=(cost,hrs,b,txt,sleep)=>()=>{const first=p.date!==S.day;S.cash-=cost;if(first){bond(k,b+(p.mood==="down"&&sleep?3:0));trust(k,1)}S.mood=cl(S.mood+(first?15:5));tick(hrs,sleep);p.date=S.day;meet(k);if(k==="nia")did("see_nia");log(txt)};
-    modal("A night with "+c.n,c.mood[p.mood],[
-     ["Walk the pier · free · 3 hrs",f(0,3,5,c.n+" steals your jacket by the second bench. You let her.")],
-     ["Dinner and drinks · $60 · 4 hrs",f(60,4,9,"Corner table, two hours, one dessert, two forks. "+c.n+" laughs with her whole face."),S.cash<60],
-     ["Stay in at her place · $30 · 8 hrs",f(30,8,6,"Takeout and a bad movie. You wake up at "+c.n+"'s place. She stole all the blankets again.",1),S.cash<30],
-     ["Another night",0]])});
 }
 function niaMove(){S.q.nia=3;pp("nia").rom=3;S.mood=cl(S.mood+20);bond("nia",6);meet("nia");rem("nia","Moved in with you");log("Nia moves in with four boxes and a cactus. Rent's $200 now. The cactus has a name.")}
 function niaStory(){
@@ -338,14 +333,14 @@ function A(){const a=[],add=(n,s,ok,fn,hot)=>a.push({n,s,ok,fn,hot}),at=S.at,H=S
     const mh=where("marcus")==="lake";
     add("Line up against Marcus",ms<0?"his crew won't let you near the strip":S.dragDay===S.day?"one run a day":!mh?"he's not at the ramp right now":"drag strip · 2 hrs",ms>=0&&mh&&S.dragDay!==S.day&&S.en>=15,dragMarcus);
   }
-  moreActs(at,add);hustleActs(at,add);hapActs(at,add);
+  moreActs(at,add);hustleActs(at,add);hapActs(at,add);folkActs(at,add);
   return a}
 function dex(){
   if(S.z.dexDead)return noDex();
   tick(1);const D=pp("dex");
   if(!D.met){meet("dex");bond("dex",3);rem("dex","Met you, sized you up");return modal("Dex","Gold chain, reading glasses, eating sunflower seeds. \"You look broke. Broke's good. Broke people listen.\" He's got crates: electronics, no paperwork. $150 each, and Sal pays double.",[["Buy a crate ($150)",()=>buyCrate(150),S.cash<150],["Not today",0]])}
-  meet("dex");
-  if(stage("dex")<0)return modal("Dex",P.dex.cold,[["Try to make it right",()=>amends("dex")],["Leave",0]]);
+  meet("dex");did("see_dex");
+  if(stage("dex")<0)return modal("Dex",P.dex.cold,chatsFor("dex").map(x=>[x.ask,()=>runChat("dex",x)]).concat([["Try to make it right",()=>amends("dex")],["Leave",0]]));
   const big=D.b>=45&&D.t>=40&&S.pk>=2&&!S.q.dex,cp=stage("dex")>=3?120:150,ch=[];
   if(big&&S.at==="docks")ch.push(["The warehouse job",heist]);
   if(D.b>=20)ch.push(["Run a package for him ($400)",pickupHow]);
@@ -489,7 +484,7 @@ function jail(){
   for(const k of STRAIGHT)if(pp(k).met&&!(k==="nia"&&S.q.nia===2)){trust(k,pp(k).rom>=2?-12:-6);rem(k,"You did three days in county")}
   if(S.bag){S.bag=0;scar("dex",20,8);rem("dex","Cops took his bag out of your place")}
   for(let i=0;i<3&&!S.over;i++){S.day++;newDay()}if(S.over)return;dawn();S.h=9;S.at="home";
-  for(const k of["nia","june"])if((pp(k).rom===2||pp(k).rom===3)&&pp(k).t<30)pq("dump:"+k);
+  for(const k of dating())if(pp(k).t<30)pq("dump:"+k);
   log("Three days in county. Bail cost "+$$(t)+".");modal("County","Three days, one phone call, a bologna sandwich. Bail eats "+$$(t)+". Whatever you promised anybody this week, you missed it.",[["Walk out",0]]);
 }
 const STREET=[
@@ -503,14 +498,14 @@ const EV={
  raceday(){const I=HS.info();if(I.round<I.total&&S.day===motoDay(I.round))modal("Race day","Round "+(I.round+1)+" of "+I.total+" is today, at "+I.next+": two motos. Be at the Lake before 8pm with some energy left. Miss it and the rest of the field shares the points.",[["Got it",0]])},
  niaMove(){if(S.q.nia===1)modal("Nia","Five days and you kept your word. She shows up at your door with boxes. \"Don't make it weird.\"",[["Make it a little weird",niaMove]])},
  niaBust(){const p=pp("nia");p.rom=4;scar("nia",35,25);bond("nia",-20);S.mood=cl(S.mood-30);rem("nia","You lied to her face");modal("Nia","She heard. Of course she heard. \"You looked me in the eye.\" She's gone before you find a sentence.",[["Damn",0]])},
- nag(k){const p=pp(k);if(p.rom!==2&&p.rom!==3)return;p.mood="down";modal("Text from "+P[k].n,"\"So are we doing this or not? Three days. I'm not mad. I'm keeping count.\"",[["Go see her",0]])},
+ nag(k){const p=pp(k);if(p.rom!==2&&p.rom!==3)return;p.mood="down";modal("Text from "+P[k].n,"\"So are we doing this or not? Three days. I'm not mad. I'm keeping count.\"",[["Go see "+her(k),0]])},
  dump(k){const p=pp(k);if(p.rom!==2&&p.rom!==3)return;const lived=k==="nia"&&S.q.nia===3;p.rom=4;scar(k,10,10);bond(k,-20);S.mood=cl(S.mood-20);if(k==="nia"&&(S.q.nia===3||S.q.nia===1))S.q.nia=0;rem(k,"You weren't there when it counted");
-  modal(P[k].n,"A long text. The short version: she's done waiting on somebody who doesn't show up."+(lived?" Her boxes are gone when you get home. So is the cactus.":""),[["Damn",0]])},
- caught(){const ok=k=>pp(k).rom===2||pp(k).rom===3;if(!ok("nia")||!ok("june"))return;
+  modal(P[k].n,"A long text. The short version: "+(P[k].g==="she"?"she's":"he's")+" done waiting on somebody who doesn't show up."+(lived?" Her boxes are gone when you get home. So is the cactus.":""),[["Damn",0]])},
+ caught(){const two=dating().filter(k=>pp(k).met);if(two.length<2)return;const [x,y]=two.slice(0,2).sort((a,b)=>(a==="nia"?-1:b==="nia"?1:0)),N=P[x].n,M=P[y].n;
   const out=k=>{pp(k).rom=4;scar(k,30,20);bond(k,-25);if(k==="nia"&&(S.q.nia===3||S.q.nia===1))S.q.nia=0},
    drop=(k,o)=>()=>{out(k);rem(k,"You were seeing "+P[o].n+" the whole time");scar(o,15,10);rem(o,"Found out about "+P[k].n+" and stayed anyway");log(P[k].n+" leaves without slamming the door, which is worse. "+P[o].n+" stays. For now.")};
-  modal("Both of them","Nia and June are standing in your doorway, together. Turns out Nia does kickboxing at the Iron Den on Tuesdays, and people talk between rounds.",[["\"Nia. It's Nia.\"",drop("june","nia")],["\"June. It's June.\"",drop("nia","june")],
-   ["Say nothing",()=>{for(const k of["nia","june"]){out(k);rem(k,"You couldn't even pick")}S.mood=cl(S.mood-25);gossip("nia",-6,"you two-timed Nia and June");log("They leave together. You hear them laughing on the stairs. It's not a nice laugh.")}]])},
+  modal("Both of them",N+" and "+M+" are standing in your doorway, together. "+(x==="nia"&&y==="june"?"Turns out Nia does kickboxing at the Iron Den on Tuesdays, and people talk between rounds.":"This city is about six blocks wide, and people talk."),[["\""+N+". It's "+N+".\"",drop(y,x)],["\""+M+". It's "+M+".\"",drop(x,y)],
+   ["Say nothing",()=>{for(const k of[x,y]){out(k);rem(k,"You couldn't even pick")}S.mood=cl(S.mood-25);gossip(x,-6,"you two-timed "+N+" and "+M);log("They leave together. You hear them laughing on the stairs. It's not a nice laugh.")}]])},
  salTakes(){const R=pp("rosa");R.mood="down";if(R.b>=40){trust("rosa",-8);rem("rosa","You knew about Sal and stayed out of it")}modal("Lucky's","Sal changed the locks at Lucky's overnight. Rosa's still there, waiting tables in her own diner. His nephew's on the grill. The special costs more and tastes like it knows.",[["Damn",0]])},
  bagPickup(){if(!S.bag)return;S.bag=0;S.cash+=300;bond("dex",8);trust("dex",10);rem("dex","You held his bag and never touched it");log("Dex picks up the bag, weighs it in one hand, and nods. $300. \"You'd be surprised how many people can't do nothing for two days.\"")},
  niaPays(){if(!S.oweDay)return;S.oweDay=0;const p=pp("nia");if(p.t>=40&&p.rom!==4){S.cash+=200;bond("nia",3);log("Nia slides $200 across the bar in a napkin. The napkin says \"thank you\" in eyeliner.")}else log("Friday comes and goes. Nia doesn't mention the $200. You don't either.")},
@@ -554,7 +549,7 @@ function epi(){const q=S.q,N=pp("nia"),J=pp("june"),fr=friends(),bn=Object.keys(
   S.loan?"You still owe Sal "+$$(S.loan.amt)+". He hasn't forgotten.":"",
   S.tourPos>1?"You finished the series "+ord(S.tourPos)+".":"",
   fr?fr+(fr===1?" person":" people")+" in this city would pick up at 3 a.m. for you.":"Nobody in this city would pick up at 3 a.m. for you.",
-  bn?bn+(bn===1?" crosses":" cross")+" the street when you walk by.":"",...moreEpi(),aimEpi()].filter(Boolean);
+  bn?bn+(bn===1?" crosses":" cross")+" the street when you walk by.":"",...moreEpi(),...folkEpi(),aimEpi()].filter(Boolean);
   return `<br><br>${e.join(" ")}<br><br><b>${$$(S.cash)}</b> · Respect ${S.rep} · Heat ${S.heat} · Day ${S.day}`}
 const ENDS={evicted:["Evicted","Two missed rents and nobody close enough to call. Your stuff's on the curb in contractor bags. A guy is already carrying off your TV."],
  raid:["Locked up","6 a.m. They kick in the door. Turns out the city remembered everything. Dex's name never comes up. Yours does, a lot."]};
@@ -566,12 +561,14 @@ function end(k){S.over=k;save();modal(ENDS[k][0],ENDS[k][1]+epi(),[["Start a new
 //@life
 //@street
 //@talk
+//@cut
+//@folk
 function go(k){
   if(k===S.at){tab("here");return}
   if(S.over||open())return;const from=S.at,onMap=$("app").dataset.tab==="map";
   S.at=k;tick(S.car?0:1);log((S.car?"You drive to ":"You walk to ")+L[k].n+".");
   const now=S.day*24+S.h;
-  if(!S.over&&now-S.lastEv>=6&&r()<.3){S.lastEv=now;pick(STREET)()}
+  if(!S.over&&now-S.lastEv>=6&&r()<.3){S.lastEv=now;streetPick()()}
   else if(S.h>=20||S.h<5)copRoll(.5*hapCops());
   TRAVEL={from,to:k};render();
   if(onMap)setTimeout(()=>{if($("app").dataset.tab==="map")tab("here")},900);else tab("here");
@@ -625,7 +622,7 @@ for(const i of root.querySelectorAll("#tabs [data-i]"))i.outerHTML=ico(i.dataset
 const first=!S.log.length;if(first)log("Day 1. $200, a studio apartment and a bare ski. Rent's due on day 8. The first race weekend is day 5.");
 artLoad();render();
 if(!first&&!S.asp&&!S.over)aimPick();
-if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> are the eight who'll remember what you do.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
+if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> are the sixteen who'll remember what you do.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
 if(first)aimPick();
 if(S.over)end(S.over);
 

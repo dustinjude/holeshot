@@ -209,7 +209,7 @@ try {
   await setUp({top: {day: 20, h: 20, en: 80, at: 'bar', heat: 0, over: 0}, pp: {nia: {met: 1, b: 30, t: 50, seen: 20, mem: []}}}); await fresh();
   const sheet = () => page.evaluate(() => document.getElementById('city').shadowRoot.getElementById('sheet').textContent);
   const type = v => page.evaluate(v => { document.getElementById('city').shadowRoot.getElementById('say').value = v; }, v);
-  await who('nia'); check(/Nia/.test((await city()).modal || '') && await page.evaluate(() => !!document.getElementById('city').shadowRoot.querySelector('#sheet .who .fc')), 'tapping Nia opens a conversation with her face on it');
+  await who('nia'); check(/Nia/.test((await city()).modal || '') && await page.evaluate(() => !!document.getElementById('city').shadowRoot.querySelector('#sheet .cwho .fc, #sheet .who .fc')), 'tapping Nia opens a conversation with her face on it');
   check(await press('Say something in your own words'), 'Nia can be spoken to in your own words');
   await type('Rough night?'); await press('Say it');
   await page.waitForFunction(() => /Sit down/.test(document.getElementById('city').shadowRoot.getElementById('sheet').textContent), null, {timeout: 5000});

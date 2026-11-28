@@ -32,8 +32,8 @@ class Store {
 const bytes = s => new TextEncoder().encode(s.padEnd(3000, '.'));
 // A stand-in for the image model: remembers what it was asked and answers with bytes that name the prompt.
 const model = (how = {}) => {
-  const g = async (spec, base) => {
-    g.calls.push({spec, base});
+  const g = async (spec, base, refs) => {
+    g.calls.push({spec, base, refs});
     if (how.slow) await new Promise(r => setTimeout(r, how.slow));
     if (how.err) throw how.err;
     return {type: 'image/png', data: bytes('PIC ' + spec.p.slice(0, 40)), model: 'fake'};
@@ -43,10 +43,12 @@ const model = (how = {}) => {
 };
 
 console.log('The list');
-const keys = Object.keys(CATALOG), places = keys.filter(k => CATALOG[k].ar === '16:9'), faces = keys.filter(k => CATALOG[k].ar === '1:1');
-check(keys.length === 65 && places.length === 28 && faces.length === 37, `65 pictures: ${places.length} of places, ${faces.length} of people`);
+const keys = Object.keys(CATALOG), scenes = keys.filter(k => /^x-/.test(k)), places = keys.filter(k => CATALOG[k].ar === '16:9' && !/^x-/.test(k)), faces = keys.filter(k => CATALOG[k].ar === '1:1');
+const TOTAL = 105 + scenes.length;
+check(keys.length === TOTAL && places.length === 38 && faces.length === 67, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${scenes.length} story scenes`);
 check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
-check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the eight has a picture for every mood');
+check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the sixteen people of the city has a picture for every mood');
+check(['pier', 'rest', 'truck', 'roof', 'river', 'alley', 'apt', 'boat'].every(p => CATALOG[p + '-night']) && CATALOG['county-day'] && CATALOG['office-day'], 'every backdrop for dates and missions has a picture');
 check(keys.every(k => !CATALOG[k].from || CATALOG[CATALOG[k].from]) && keys.every(k => /^[a-f0-9]{10}$/.test(tagOf(k))), 'every edited picture names one that exists, and every picture has a tag');
 check(new Set(keys.map(tagOf)).size > 40 && tagOf('diner-night') !== tagOf('diner-day') && tagOf('rosa-up') !== tagOf('nia-up'), 'tags differ between pictures, and an edit of one person is not an edit of another');
 check(keys.every(k => /^[a-z0-9-]{3,24}$/.test(k)), 'names are safe to put in an address');
@@ -61,6 +63,8 @@ const firsts = faces.filter(k => /-flat$/.test(k));
 check(firsts.every(k => { const a = /\bof (\d\d)\b/.exec(CATALOG[k].p); return a && +a[1] >= 25 && /invented adult/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p); }), 'every person is an invented adult with a stated age of 25 or more');
 check(faces.filter(k => CATALOG[k].from).every(k => /same invented person/.test(CATALOG[k].p) && /Change only the expression/.test(CATALOG[k].p) && CATALOG[k].from === k.split('-')[0] + '-flat'), 'a mood is an edit of the same person that changes only the expression');
 check(places.every(k => /nobody recognizable/.test(CATALOG[k].p)), 'no place shows a recognizable person');
+check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && places.includes(s.from) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /invented adult, fully clothed/.test(s.p) && /nothing in it is sexual or suggestive/.test(s.p) && /Not a real person/.test(s.p) && /who is not in the picture/.test(s.p); }), 'a story scene is made from its place and its people\'s portraits, all adults, fully clothed, nothing sexual, and the player out of shot');
+check(scenes.every(k => !CATALOG[k].refs.length || tagOf(k) !== tagOf(CATALOG[k].refs[0])), 'a scene has its own tag, which follows its portraits');
 
 console.log('Making and keeping');
 let st = new Store(), g = model(), r;
@@ -83,6 +87,18 @@ const before = g.calls.length;
 r = await makeAll('home0f-night', {store: st, gen: g, on: true});
 check(r.body.ok && r.body.key === 'home0f-night' && g.calls.length === before + 3 && ['home0-day', 'home0f-day', 'home0f-night'].every(k => st.m.has('img/' + k + '.' + tagOf(k))), 'a picture two edits deep is made in one go, with both pictures under it');
 
+{
+  // a story scene: its place and its people's portraits are made first, then the scene with all of them sent along
+  const sk = Object.keys(CATALOG).find(k => /^x-/.test(k) && CATALOG[k].refs.length >= 2) || Object.keys(CATALOG).find(k => /^x-/.test(k));
+  if (sk) {
+    const sc = CATALOG[sk], s2 = new Store(), g2 = model();
+    const r2 = await makeAll(sk, {store: s2, gen: g2, on: true});
+    const last = g2.calls[g2.calls.length - 1];
+    check(r2.body.ok && r2.body.key === sk && [sc.from, ...sc.refs].every(k => s2.m.has('img/' + k + '.' + tagOf(k))) && last.base && last.refs.length === sc.refs.length,
+      `a story scene (${sk}) is made after its place and its ${sc.refs.length} portrait${sc.refs.length > 1 ? 's' : ''}, all in one call, and gets them all as pictures`);
+  }
+}
+
 console.log('One maker at a time');
 st = new Store(); g = model({slow: 30});
 const both = await Promise.all([make('court-day', {store: st, gen: g, on: true}), make('court-day', {store: st, gen: g, on: true})]);
@@ -93,7 +109,7 @@ await st.setJSON(lock, {t: now - 10_000});
 r = await make('lake-day', {store: st, gen: g, on: true, now});
 check(r.body.wait && !g.calls.length, 'a lock ten seconds old is respected');
 let mf = await manifest(st, true, now);
-check(mf.busy.join() === 'lake-night,lake-race,lake-boat,lake-day'.split(',').sort((a, b) => Object.keys(CATALOG).indexOf(a) - Object.keys(CATALOG).indexOf(b)).join() && !mf.gone.length, 'while it is being made, it and everything edited from it are reported busy: ' + mf.busy.join(', '));
+check(mf.busy.filter(k => !/^x-/.test(k)).join() === 'lake-night,lake-race,lake-boat,lake-day'.split(',').sort((a, b) => Object.keys(CATALOG).indexOf(a) - Object.keys(CATALOG).indexOf(b)).join() && !mf.gone.length, 'while it is being made, it and everything edited from it are reported busy: ' + mf.busy.join(', '));
 r = await make('lake-day', {store: st, gen: g, on: true, now: now + 100_000});
 check(r.body.wait && !g.calls.length, 'a lock is still respected after 100 seconds, which a slow picture can take');
 r = await make('lake-day', {store: st, gen: g, on: true, now: now + 200_000});
@@ -106,7 +122,7 @@ check(tries.join(' ') === '200wait 200wait 410gone 410gone 410gone' && g.calls.l
 r = await make('bar-day', {store: st, gen: g, on: true, now: now + 9});
 check(r.status === 410 && g.calls.length === 3, 'a picture edited from one that has failed is given up on too');
 mf = await manifest(st, true, now + 10);
-check(mf.gone.join() === 'bar-night,bar-day' && !mf.busy.length && !mf.ready['bar-night'], 'the list reports it, and what is edited from it, as given up on');
+check(mf.gone.filter(k => !/^x-/.test(k)).join() === 'bar-night,bar-day' && Object.keys(CATALOG).filter(k => /^x-/.test(k) && ['bar-night', 'bar-day'].includes(CATALOG[k].from)).every(k => mf.gone.includes(k)) && !mf.busy.length && !mf.ready['bar-night'], 'the list reports it, and what is edited from it, as given up on');
 r = await make('bar-night', {store: st, gen: model(), on: true, now: now + 8 * 864e5});
 check(r.body.ok, 'after a week it is tried again');
 st = new Store(); g = model({err: new GenError('the gateway is rate-limited', true, 60)});
@@ -120,8 +136,8 @@ st = new Store(); g = model();
 await make('diner-day', {store: st, gen: g, on: true}); await make('nia-flat', {store: st, gen: g, on: true});
 await st.set('img/diner-day.0000000000', bytes('old').buffer, {}); await st.set('img/junk', bytes('x').buffer, {}); await st.set('img/constructor.abc', bytes('x').buffer, {});
 const m = await manifest(st, true);
-check(m.on === true && m.total === 65 && Object.keys(m.ready).sort().join() === 'diner-day,nia-flat' && m.ready['diner-day'] === tagOf('diner-day') && !m.busy.length && !m.gone.length, 'the list of what exists holds only pictures with their current tag');
-check(m.rest.length === 63 && !m.rest.includes('diner-day') && m.rest.every(k => !CATALOG[k].from || m.ready[CATALOG[k].from] || m.rest.indexOf(CATALOG[k].from) < m.rest.indexOf(k)), 'and names every picture still to make, each after the one it is edited from');
+check(m.on === true && m.total === TOTAL && Object.keys(m.ready).sort().join() === 'diner-day,nia-flat' && m.ready['diner-day'] === tagOf('diner-day') && !m.busy.length && !m.gone.length, 'the list of what exists holds only pictures with their current tag');
+check(m.rest.length === TOTAL - 2 && !m.rest.includes('diner-day') && m.rest.every(k => !CATALOG[k].from || m.ready[CATALOG[k].from] || m.rest.indexOf(CATALOG[k].from) < m.rest.indexOf(k)), 'and names every picture still to make, each after the one it is edited from');
 const hit = await fetchImg(st, tagOf('nia-flat'), 'nia-flat');
 check(hit && hit.type === 'image/png' && (await new Response(hit.data).text()).startsWith('PIC A photorealistic head'), 'a picture is served with its type');
 check(await fetchImg(st, '0000000000', 'diner-day') === null && await fetchImg(st, tagOf('rosa-flat'), 'rosa-flat') === null && await fetchImg(st, 'abc', 'constructor') === null, 'an old tag, a picture not made yet and a made-up name all get nothing');

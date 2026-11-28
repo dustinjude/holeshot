@@ -34,13 +34,23 @@ new Function(game);   // parses only: a syntax error stops the build here instea
 // Side Hustle City is a script of its own, so its names stay out of the game's scope. Its styles and markup go into a
 // <template> in the page, which the script copies into a shadow root.
 let city = trim(read(src('city/city.js'))) + '\n';
-for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'talk']) {
+for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'talk', 'cut', 'folk']) {
   const mark = '//@' + k;
   if (city.split(mark).length !== 2) throw new Error(`src/city/city.js needs exactly one "${mark}" line`);
   city = city.replace(mark, () => trim(read(src(`city/${k}.js`))));
 }
 if (city.split('/*@cast*/null').length !== 2) throw new Error('src/city/city.js needs exactly one /*@cast*/null');
 city = city.replace('/*@cast*/null', () => JSON.stringify(JSON.parse(read(src('city/cast.json')))));
+// What the people say and do (src/city/lines/<name>.json, read by folk.js), one object keyed by file name.
+{
+  const dir = src('city/lines'), lines = {};
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
+    try { lines[f.slice(0, -5)] = JSON.parse(read(join(dir, f))); } catch (e) { throw new Error(`src/city/lines/${f}: ${e.message}`); }
+  }
+  scenePics(lines);
+  if (city.split('/*@lines*/null').length !== 2) throw new Error('src/city/folk.js needs exactly one /*@lines*/null');
+  city = city.replace('/*@lines*/null', () => JSON.stringify(lines));
+}
 new Function(city);
 
 let html = read(src('index.html'));
@@ -81,3 +91,38 @@ writeFileSync(join(OUT, 'sw.js'), sw);
 const kb = n => (n / 1024).toFixed(0) + ' KB';
 const total = files.reduce((a, f) => a + statSync(join(OUT, f)).size, 0);
 console.log(`built ${relative(ROOT, OUT)}/ (${files.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, cache ${version}`);
+
+// Story scenes get a photograph each (netlify/lib/art.mts makes them): for every story beat and every date, the first panel
+// with people in it is the shot. Its key goes on that panel, and on the scene's other panels in the same place, as pic; what
+// the server needs to make it goes in netlify/lib/scenes.json, which the server reads. Changing a scene's words changes its
+// prompt and so its picture.
+function scenePics(lines) {
+  const SETPIC = {pier: 'pier-night', rest: 'rest-night', truck: 'truck-night', roof: 'roof-night', river: 'river-night', county: 'county-day',
+    boat: 'boat-night', office: 'office-day', alley: 'alley-night', apt: 'apt-night'};
+  const dark = h => h >= 20 || h < 6;
+  // the bar has no windows and is shown open, so it is always its night picture
+  const fromOf = (bg, night) => SETPIC[bg] || (bg === 'home' ? 'home0' : bg) + (night || bg === 'bar' ? '-night' : '-day');
+  const out = {};
+  const shoot = (id, panels, extra, hh) => {
+    // not at home: the player's home changes (furnished, moved), so it keeps its own photograph for how it is now
+    const i = (panels || []).findIndex(p => p.bg !== 'black' && p.bg !== 'home' && (p.who || []).length);
+    if (i < 0) return;
+    const p = panels[i], h = p.h != null ? p.h : hh != null ? hh : 21, night = dark(h);
+    const key = 'x-' + createHash('sha256').update(id).digest('hex').slice(0, 8);
+    const what = (p.cap || (p.say || []).map(([k, x]) => x).join(' ')).replace(/["\u201c\u201d]/g, '').slice(0, 420);
+    out[key] = {from: fromOf(p.bg, night), who: p.who, what, night};
+    // the shot also stands in for the scene's other panels in the same place, at the same time of day, with nobody else in them
+    for (const q of [...panels, ...extra]) if (q.bg === p.bg && (q.h == null || dark(q.h) === night || q.bg === 'bar')
+      && (q.who || []).every(([w]) => p.who.some(([x]) => x === w))) q.pic = key;
+  };
+  for (const [k, d] of Object.entries(lines)) {
+    for (const b of d.beats || []) {
+      const then = (b.ch || []).flatMap(c => [...(c.then || []), ...((c.win || {}).then || []), ...((c.lose || {}).then || [])]);
+      shoot(k + ':' + b.id, b.scene, then, b.h && b.h[0]);
+    }
+    for (const x of d.dates || []) shoot(k + ':' + x.id, x.scene, [], 21);
+  }
+  const file = join(ROOT, 'netlify/lib/scenes.json'), next = JSON.stringify(out, Object.keys(out).sort().concat(['from', 'who', 'what', 'night']), 1) + '\n';
+  let prev = ''; try { prev = read(file); } catch (e) {}
+  if (prev !== next) writeFileSync(file, next);
+}
