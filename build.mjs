@@ -100,43 +100,45 @@ console.log(`built ${relative(ROOT, OUT)}/ (${files.length + 1} files, ${kb(tota
 // panel's key goes on it as pic; what the server needs goes in netlify/lib/scenes.json. A key is a hash of the scene and
 // the panel's words, so changing a panel's words remakes that picture and adding a panel disturbs no other.
 function scenePics(lines) {
-  const SETPIC = {pier: 'pier-night', rest: 'rest-night', truck: 'truck-night', roof: 'roof-night', river: 'river-night', county: 'county-day',
-    boat: 'boat-night', office: 'office-day', alley: 'alley-night', apt: 'apt-night'};
   const dark = h => h >= 20 || h < 6;
   // the bar has no windows and is shown open, so it is always its night picture; the club and the night market likewise
-  const DIM = ['bar', 'club', 'market'];
-  const fromOf = (bg, night) => SETPIC[bg] || bg + (night || DIM.includes(bg) ? '-night' : '-day');
+  const DIM = ['bar', 'club', 'market', 'vesper'];
+  const fromOf = (bg, night) => bg + (night || DIM.includes(bg) ? '-night' : '-day');
   const hash = x => 'x-' + createHash('sha256').update(x).digest('hex').slice(0, 8);
   const out = {};
-  const shoot = (id, panels, hh, loose) => {
+  const shoot = (id, panels, hh, alternate = false) => {
     const lead = {};
-    (panels || []).forEach((p, i) => {
+    (panels || []).forEach(p => {
       // not at home: the player's home changes (furnished, moved), so it keeps its own photograph for how it is now
-      if (!p || p.bg === 'black' || p.bg === 'home' || p.bg === 'vesper') return;
-      const h = p.h != null ? p.h : hh != null ? hh : 21, night = dark(h), who = p.who || [];
+      if (!p || p.bg === 'black' || p.bg === 'home') return;
+      if (alternate && (p.h != null || DIM.includes(p.bg))) return;
+      const h = p.h != null ? p.h : hh != null ? hh : 21, night = dark(h) || p.bg === 'vesper', who = p.who || [];
       const what = (p.cap || (p.say || []).map(([k, x]) => x).join(' ')).replace(/["“”]/g, '').slice(0, 420);
       const grp = p.bg + (night || DIM.includes(p.bg) ? '|n' : '|d'), first = lead[grp];
       // the scene's opening shot keeps the scene's own key
       const key = !Object.keys(lead).length ? hash(id) : hash(id + '|' + p.bg + '|' + who.join(';') + '|' + what);
-      p.pic = key;
-      // a scene that can come up at any hour (loose) has a picture of one time of day: the city shows it only then
-      if (loose && p.h == null && !DIM.includes(p.bg)) p.dn = night ? 1 : 0;
-      if (out[key]) return;
+      if (alternate) p.otherPic = key;
+      else p.pic = key;
       if (!first) { lead[grp] = {key, who}; out[key] = {from: fromOf(p.bg, night), who, what, night}; return; }
-      out[key] = {from: fromOf(p.bg, night), of: first.key, who, what, night};
-      if (who.every(([w]) => first.who.some(([x]) => x === w))) p.alt = first.key;
+      if (key !== first.key) out[key] = {from: fromOf(p.bg, night), of: first.key, who, what, night};
+      if (!alternate && key !== first.key && who.every(([w]) => first.who.some(([x]) => x === w))) p.alt = first.key;
     });
+  };
+  const anytime = (id, panels, hour) => {
+    shoot(id, panels, hour);
+    shoot(id + ':other-light', panels, dark(hour) ? 14 : 22, true);
+    for (const panel of panels) if (panel?.otherPic) panel.dn = dark(hour) ? 1 : 0;
   };
   const after = ch => (ch || []).flatMap(c => [...(c.then || []), ...((c.win || {}).then || []), ...((c.lose || {}).then || [])]);
   for (const [k, d] of Object.entries(lines)) {
     for (const b of d.beats || []) shoot(k + ':' + b.id, [...b.scene, ...after(b.ch)], b.h && b.h[0]);
     for (const x of d.dates || []) shoot(k + ':' + x.id, [...x.scene, ...after(x.ch)], 21);
-    for (const c of d.chats || []) shoot(k + ':' + c.id, after(c.opts), 14, 1);
-    for (const t of d.texts || []) shoot(k + ':' + t.id, after(t.opts), 14, 1);
+    for (const c of d.chats || []) anytime(k + ':' + c.id, after(c.opts), 14);
+    for (const t of d.texts || []) anytime(k + ':' + t.id, after(t.opts), 14);
     for (const e of d.street || []) {
       // a street encounter written as one paragraph is one panel: where it happens and whose face it shows
       if (!e.scene) e.scene = [{bg: e.bg || 'alley', who: e.face ? [[e.face, 'flat']] : [], cap: e.x}];
-      shoot(k + ':' + e.id, [...e.scene, ...after(e.ch)], e.when && e.when.h ? e.when.h[0] : 14, 1);
+      anytime(k + ':' + e.id, [...e.scene, ...after(e.ch)], e.when && e.when.h ? e.when.h[0] : 14);
     }
   }
   const file = join(ROOT, 'netlify/lib/scenes.json'), next = JSON.stringify(out, Object.keys(out).sort().concat(['from', 'of', 'who', 'what', 'night']), 1) + '\n';

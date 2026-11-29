@@ -8,7 +8,7 @@
 // /api/art (art.mts) which pictures exist, are being made, or have been given up on.
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
-import { dailyCap, enabled, openai, makeAll } from "../lib/art.mts";
+import { dailyCap, enabled, imageGenerator, makeAll } from "../lib/art.mts";
 import type { Gen } from "../lib/art.mts";
 
 const env = (k: string): string | undefined => (globalThis as any).Netlify?.env?.get(k) ?? process.env[k];
@@ -28,7 +28,7 @@ export async function ask(req: Request, d: { store: () => any; gen: () => Gen; o
 export default async (req: Request) => {
   // Nothing may be thrown from here: Netlify runs a background function again if it fails, and the work must not be paid for twice.
   try {
-    const how = await ask(req, { store: () => getStore({ name: "art", consistency: "strong" }), gen: () => openai(env), on: enabled(env), cap: dailyCap(env) });
+    const how = await ask(req, { store: () => getStore({ name: "art", consistency: "strong" }), gen: () => imageGenerator(env), on: enabled(env), cap: dailyCap(env) });
     if (how !== "made" && how !== "there") console.log("artmake:", how);
   } catch (e: any) { console.error("artmake failed:", e?.message || e); }
 };

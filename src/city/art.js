@@ -89,13 +89,14 @@ const FACE={
  jules:{sk:"#d19a72",hr:"curls",hc:"#5f2624",freck:1,ear:"hoop",top:"coat",tc:"#a22e55",bg:"#713248"},
  silas:{sk:"#68432c",hr:"bald",hc:"#211916",fh:"goatee",top:"work",tc:"#254746",bg:"#384c48",hw:20},
  you:{sk:"#c9a07e",hr:"fade",hc:"#2a211c",top:"tee",tc:"#ff3d7f",bg:"#2b2d31"}};
+let FACEID=0;
 function face(k,m,size,cls){
   // a photograph if there is one; one that has still to load fades in over the drawing
   const ph=photoFace(k,m||"flat",size);
   if(ph&&!ART.fresh)return `<span class="fc pic${cls?" "+cls:""}" style="width:${size}px;height:${size}px">${ph}</span>`;
   const f=FACE[k]||FACE.you,s=f.sk,sd=shade(s,-.16),dk=shade(s,-.34),h=f.hc,hd=shade(h,-.25),hw=f.hw||18,hh=f.hh||22,
-   lip=shade(s,-.42),o=[];
-  o.push(`<rect width="100" height="100" fill="${f.bg}"/><circle cx="50" cy="40" r="34" fill="#fff" opacity=".07"/>`);
+   lip=shade(s,-.42),o=[],id="pt"+(++FACEID);
+  o.push(`<defs><radialGradient id="${id}b" cx="30%" cy="26%" r="78%"><stop stop-color="${shade(f.bg,.25)}"/><stop offset=".62" stop-color="${f.bg}"/><stop offset="1" stop-color="${shade(f.bg,-.65)}"/></radialGradient><radialGradient id="${id}s" cx="32%" cy="33%" r="74%"><stop stop-color="${shade(s,.24)}"/><stop offset=".67" stop-color="${s}"/><stop offset="1" stop-color="${sd}"/></radialGradient><linearGradient id="${id}t" x2="1" y2="1"><stop stop-color="${shade(f.tc,.14)}"/><stop offset=".63" stop-color="${f.tc}"/><stop offset="1" stop-color="${shade(f.tc,-.28)}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id}b)"/><path d="M0 67L33 0h15L13 100H0z" fill="#ffdcab" opacity=".08"/>`);
   // hair that sits behind the head
   if(f.hr==="curls")o.push(`<g fill="${h}">${[[33,35,11],[40,25,11.5],[50,22,12.5],[60,25,11.5],[67,35,11],[30,47,9],[70,47,9],[33,57,7],[67,57,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`);
   if(f.hr==="pony")o.push(`<path d="M63 28c13 0 17 16 11 33-2-10-6-17-13-22z" fill="${h}"/>`);
@@ -104,7 +105,7 @@ function face(k,m,size,cls){
   // shoulders and clothes
   const torso=`M8 100C10 85 24 77 37 75h26c13 2 27 10 29 25z`;
   if(f.top==="tank"){o.push(`<path d="${torso}" fill="${sd}"/><path d="M35 77h5q10 9 20 0h5l3 23H32z" fill="${f.tc}"/>`)}
-  else o.push(`<path d="${torso}" fill="${f.tc}"/>`);
+  else o.push(`<path d="${torso}" fill="url(#${id}t)"/>`);
   if(f.top==="apron")o.push(`<path d="M39 79h22l2 21H37z" fill="${f.ac}"/><path d="M39 79l-5-4M61 79l5-4" stroke="${f.ac}" stroke-width="2.4"/>`);
   if(f.top==="jersey")o.push(`<path d="M8 100C10 88 18 81 27 78l4 22z M92 100C90 88 82 81 73 78l-4 22z" fill="#fff" opacity=".9"/><text x="37" y="89" text-anchor="middle" font-family="Bungee,sans-serif" font-size="9" fill="#fff">${f.num||""}</text>`);
   if(f.top==="suit"||f.top==="coat"){
@@ -124,7 +125,7 @@ function face(k,m,size,cls){
   o.push(`<path d="M42 58v17q8 6 16 0V58z" fill="${sd}"/>`);
   if(f.top==="coat")o.push(`<path d="M41 68h18l1 10H40z" fill="#16161a"/>`);
   o.push(`<ellipse cx="${50-hw-1}" cy="47" rx="3.6" ry="5" fill="${sd}"/><ellipse cx="${50+hw+1}" cy="47" rx="3.6" ry="5" fill="${sd}"/>`);
-  o.push(`<ellipse cx="50" cy="45" rx="${hw}" ry="${hh}" fill="${s}"/>`);
+  o.push(`<path d="M${50-hw} 44C${50-hw} ${45-hh} ${50+hw} ${44-hh} ${50+hw} 44C${50+hw} 56 ${50+hw*.55} ${45+hh} 50 ${45+hh}S${50-hw} 57 ${50-hw} 44Z" fill="url(#${id}s)"/><path d="M${50-hw+2} 47Q${50-hw+3} 58 44 ${41+hh}" stroke="${shade(s,.35)}" stroke-width=".8" fill="none" opacity=".48"/>`);
   if(f.freck)o.push(`<g fill="${shade(s,-.3)}" opacity=".7">${[[40,52],[43,54],[38,55],[60,52],[57,54],[62,55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8"/>`).join("")}</g>`);
   // hair on top of the head
   const cap=(y1,y2)=>`M${50-hw-1} ${y1}C${50-hw-1} 26 41 ${y2} 50 ${y2}s${hw+1} 7 ${hw+1} ${y1-23}C${44+hw} 33 57 30 50 30S${55-hw} 33 ${50-hw-1} ${y1}z`;
@@ -134,7 +135,7 @@ function face(k,m,size,cls){
   if(f.hr==="fade")o.push(`<path d="M${51-hw} 42C${51-hw} 29 41 23 50 23s${hw-1} 6 ${hw-1} 19c-4-8-10-11-${hw-1}-11s-14 3-${hw-1} 11z" fill="${h}"/>`);
   if(f.hr==="slick")o.push(`<path d="M${50-hw-1} 44C${50-hw-2} 27 40 21 50 21s${hw+2} 6 ${hw+1} 23c-2-9-8-15-${hw+1}-16s-15 7-${hw+1} 16z" fill="${h}"/><path d="M42 25q8-3 16 1" stroke="${shade(h,.35)}" stroke-width="1.6" fill="none"/>`+(f.temple?`<path d="M${50-hw} 44q0-6 3-9l1 9z M${50+hw} 44q0-6-3-9l-1 9z" fill="${f.temple}"/>`:""));
   if(f.hr==="pony")o.push(`<path d="M31 44C30 28 39 22 50 22s20 6 19 22c-3-8-10-13-19-13s-16 5-19 13z" fill="${h}"/><path d="M57 24q-8 3-12 9" stroke="${shade(h,.3)}" stroke-width="1.4" fill="none"/>`);
-  if(f.hr==="bob")o.push(`<path d="M31 42C31 27 40 22 50 22s19 5 19 20q-6-9-21-10-11 1-17 10z" fill="${h}"/>`);
+  if(f.hr==="bob")o.push(`<path d="M31 42C31 27 40 22 50 22s19 5 19 20q-6-9-21-10-11 1-17 10z" fill="${h}"/>`+(f.streak?`<path d="M46 24q-9 3-13 14" stroke="#c4b9b3" stroke-width="2" fill="none"/>`:""));
   if(f.hr==="neat")o.push(`<path d="M${50-hw} 41C${50-hw} 28 41 23 50 23s${hw} 5 ${hw} 18c-3-6-8-10-14-10l-3 1-2-1c-7 0-11 4-${hw-6} 10z" fill="${h}"/><path d="M45 25l-1 7" stroke="${shade(h,.3)}" stroke-width="1.2"/>`);
   if(f.hr==="undercut")o.push(`<path d="M32 43C30 27 41 20 52 21s17 7 16 16c-6-6-14-8-23-6-6 2-10 6-13 12z" fill="${h}"/><path d="M60 33q5 2 8 10" stroke="${shade(s,-.25)}" stroke-width="3" opacity=".5" fill="none"/>`);
   if(f.hr==="messy")o.push(`<path d="M31 42l1-9 4 3 1-9 5 5 3-9 4 7 4-8 3 8 5-6 1 9 4-3 1 12c-4-6-10-10-18-10s-14 4-18 10z" fill="${h}"/>`);
@@ -146,13 +147,14 @@ function face(k,m,size,cls){
     o.push(`<path d="M28 34c2-10 11-15 22-15s20 5 22 15z" fill="#1b2846"/><path d="M28 33h44v5H28z" fill="#0b0f1a"/><path d="M30 38q20 7 40 0l1 2q-21 11-42 0z" fill="#06080d"/><path d="M46 23l4-2 4 2-.6 5-3.4 2-3.4-2z" fill="#e2b33f"/>`)}
   // the face itself
   const ey=47,mo=m||"flat";
-  o.push(`<g fill="#17171b"><ellipse cx="43" cy="${ey}" rx="2.1" ry="${mo==="cold"?1.6:2.5}"/><ellipse cx="57" cy="${ey}" rx="2.1" ry="${mo==="cold"?1.6:2.5}"/></g><circle cx="43.7" cy="${ey-.9}" r=".6" fill="#fff"/><circle cx="57.7" cy="${ey-.9}" r=".6" fill="#fff"/>`);
+  const lid=mo==="cold"?2.2:4.2,iris=f.gl?"#545549":shade(f.bg,-.30);
+  o.push(`<g>${[43,57].map(cx=>`<path d="M${cx-3.8} ${ey}q3.8 -${lid} 7.6 0q-3.8 2.7-7.6 0z" fill="#eee1d3"/><ellipse cx="${cx+.2}" cy="${ey-.2}" rx="1.55" ry="${mo==="cold"?1.15:1.7}" fill="${iris}"/><circle cx="${cx+.2}" cy="${ey-.15}" r=".85" fill="#211b23"/><circle cx="${cx+.65}" cy="${ey-.75}" r=".48" fill="#fff5de"/><path d="M${cx-3.8} ${ey}q3.8 -${lid} 7.6 0" fill="none" stroke="${shade(s,-.62)}" stroke-width=".95" stroke-linecap="round"/>`).join("")}</g>`);
   const br={up:["M38 40.5Q42.5 37.8 47 39.8","M53 39.8Q57.5 37.8 62 40.5"],flat:["M38 40.6L47 40","M53 40L62 40.6"],
    down:["M38 41.2L47 38.8","M53 38.8L62 41.2"],cold:["M38 38.6L47 41.6","M53 41.6L62 38.6"]}[mo]||[];
   const bc=f.hr==="bald"||f.hr==="police"&&!f.bunb?shade(f.hc,-.1):hd;
-  o.push(`<g stroke="${bc}" stroke-width="2.3" stroke-linecap="round" fill="none"><path d="${br[0]}"/><path d="${br[1]}"/></g>`);
+  o.push(`<g stroke="${bc}" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="${br[0]}"/><path d="${br[1]}"/></g>`);
   if(f.scar)o.push(`<path d="M59 37.5l3 4.5" stroke="${shade(s,.35)}" stroke-width="1.2"/>`);
-  o.push(`<path d="M50 48.5q-2.4 5.6.6 6.8" stroke="${dk}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`);
+  o.push(`<path d="M49.6 46.5l-1.8 7 1.4 1.2" fill="${shade(s,.23)}" opacity=".7"/><path d="M47.8 54.5q1.7 1.5 4.2-.2" stroke="${dk}" stroke-width=".85" fill="none" stroke-linecap="round"/>`);
   if(f.fh==="beard")o.push(`<path d="M${51-hw} 47c1 16 9 21 18 21s17-5 18-21c-3 8-9 12-18 12s-15-4-18-12z" fill="${h}"/>`);
   if(f.fh==="goatee")o.push(`<path d="M46 64q4 5 8 0-4 2-8 0z" fill="${h}"/><path d="M44.5 57.4q5.5-2 11 0" stroke="${h}" stroke-width="1.4" fill="none"/>`);
   const mouth={up:`<path d="M43.5 59Q50 66 56.5 59Q50 61.5 43.5 59z" fill="${lip}"/><path d="M45.5 59.6q4.5 1.3 9 0" stroke="#fff" stroke-width="1.1" opacity=".8" fill="none"/>`,
@@ -173,7 +175,7 @@ function face(k,m,size,cls){
 // place goes dark behind a sign. Ids in a scene carry a counter so two scenes on one page never share them.
 const dark=h=>h>=20||h<6;
 // Places that are only ever seen open after dark, lit from inside: their photograph is the same at any open hour.
-const DIM=k=>k==="bar"||k==="club"||k==="market";
+const DIM=k=>k==="bar"||k==="club"||k==="market"||k==="vesper";
 let SCN=0;
 function skyAt(h){return h<5||h>=21?["#060918","#1b1d48"]:h<7?["#2a2458","#e48a5c"]:h<17?["#3f8fe0","#bfe0ff"]:h<19?["#4b3584","#ff9560"]:["#17163c","#5a3a7c"]}
 // a deterministic random for scenery, so nothing moves between frames
@@ -356,7 +358,11 @@ function scene(k,h,o){
     p.push(`<path d="M51 62V14h298v48H51z" fill="#171922" stroke="#754b4b" stroke-width="3"/><path d="M53 54q40-10 75 0t76 0 76 0 67 0v7H53z" fill="#2a4350"/><path d="M200 16v45M53 36h294" stroke="#754b4b" stroke-width="2"/><path d="M136 100V42h128v58" fill="#310f25" stroke="#b87563" stroke-width="2"/>`);
     p.push(`<path d="M137 43h126v10q-29 18-63 0-32 18-63 0zM137 49h31q-3 34-19 51h-12zm126 0h-31q3 34 19 51h12z" fill="#762543" stroke="#a74a63" stroke-width="1"/><ellipse cx="200" cy="103" rx="74" ry="9" fill="#a8666b"/><path d="M200 60v42" stroke="#f1cc97" stroke-width="2"/>`);
     p.push(`<path d="M6 86h112v7H6zm282 0h106v7H288z" fill="#743843"/><path d="M14 93v30m93-30v30m191-30v30m85-30v30" stroke="#723e48" stroke-width="3"/><path d="M33 87V70m59 17V70m226 17V70m58 17V70" stroke="#c99764"/>`);
-    if(!o.closed)g.push(lamp(200,81,"p",55),lamp(62,83,"y",38),lamp(340,83,"y",38));
+    if(o.set){
+      const color=o.set==="blue"?"#9ad7df":"#ffc48f",lean=o.set==="blue"?-13:14;
+      g.push(`<path d="M196 25h8l41 80H155z" fill="${color}" opacity=".22"/><ellipse cx="200" cy="104" rx="35" ry="5" fill="${color}" opacity=".40"/><g transform="rotate(${lean} 204 78)" fill="#231326" stroke="${color}" stroke-width=".7"><circle cx="205" cy="64" r="4.2"/><path d="M201 69l8 .4 2 14-8 3-4-4z"/><path d="M202 71l-5 5-6-5m18 0 6-7 1-7m-11 28-4 17-5 1m13-19 5 8 7 4" stroke="#231326" stroke-width="3" stroke-linecap="round" fill="none"/></g>`);
+      g.push(`<path d="M149 149q-6-22 16-25 20 1 19 25m43 0q-3-22 16-24 20 2 18 24m15 0q-1-17 12-18 15-1 17 18" fill="#160d18"/>`);
+    }else if(!o.closed)g.push(lamp(200,81,"p",55),lamp(62,83,"y",38),lamp(340,83,"y",38));
     g.push(neon(200,32,"VESPER PIER",glow,18));
   }
   if(k==="walk"){

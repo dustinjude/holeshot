@@ -19,7 +19,7 @@ function openCity(storage = new Map()) {
     getElementById(id) {
       if (!nodes.has(id)) {
         const classes = new Set();
-        nodes.set(id, {setAttribute() {}, classList: {contains: name => classes.has(name), add: name => classes.add(name), remove: name => classes.delete(name)}});
+        nodes.set(id, {setAttribute() {}, querySelector() { return null; }, classList: {contains: name => classes.has(name), add: name => classes.add(name), remove: name => classes.delete(name)}});
       }
       return nodes.get(id);
     }
@@ -31,8 +31,9 @@ function openCity(storage = new Map()) {
       actions: (prefix = 'The Waterline') => A().filter(a => a.ok && a.n.startsWith(prefix)),
       people: () => present(S.at).join(','), chat: talkTo,
       map: () => { mapView(); return $('map').innerHTML; },
-      drawn: () => { ART.on = true; return !photoPick(S.at, S.h, {}) && !photoWait(S.at, S.h, {}); },
-      heading: () => modal.cur[0], choices: () => modal.ch.map(ch => ch[0]).join('|'),
+      roomPhoto: () => sceneKeys(S.at, S.h, placeOpts(S.at))[0],
+      panelPhoto: () => panelPic(modal.cur[3], S.h),
+      heading: () => modal.cur[0], picture: () => $('sheet').innerHTML, choices: () => modal.ch.map(ch => ch[0]).join('|'),
       choose: label => {
         const ch = modal.ch.find(ch => ch[0] === label && !ch[2]);
         if (!ch) throw new Error('No available choice: ' + label);
@@ -131,10 +132,18 @@ test('Vesper Pier: map, hours, cast, paid shift and show', () => {
   assert.equal(game.state().cash, cash + 65);
   assert.equal(game.state().pp.silas.met, 1);
   assert.equal(game.people(), 'lydia,jules,silas');
-  assert.equal(game.drawn(), true);
+  assert.equal(game.roomPhoto(), 'vesper-night');
   game.actions(show)[0].fn();
   assert.equal(game.state().cash, cash + 50);
   assert.equal(game.state().pp.jules.rom, 0);
+  assert.equal(game.panelPhoto(), 'stage-blue');
+  assert.match(game.picture(), /#9ad7df.*Shot 1 \/ 3/);
+  game.choose('Next');
+  assert.equal(game.panelPhoto(), 'stage-amber');
+  assert.match(game.picture(), /#ffc48f.*Shot 2 \/ 3/);
+  game.choose('Next');
+  assert.equal(game.panelPhoto(), 'stage-bow');
+  assert.match(game.picture(), /class="cwho n1".*<b>Jules<\/b>.*Shot 3 \/ 3/);
   game.choose('Back to the floor');
   game.save();
 
