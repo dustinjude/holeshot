@@ -44,10 +44,10 @@ const model = (how = {}) => {
 
 console.log('The list');
 const keys = Object.keys(CATALOG), scenes = keys.filter(k => /^x-/.test(k)), talks = keys.filter(k => /^t-/.test(k)), places = keys.filter(k => CATALOG[k].ar === '16:9' && !/^[xt]-/.test(k)), faces = keys.filter(k => CATALOG[k].ar === '1:1');
-const TOTAL = 105 + talks.length + scenes.length;
-check(keys.length === TOTAL && places.length === 38 && faces.length === 67 && talks.length === 64, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${talks.length} of conversations, ${scenes.length} story panels`);
-check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
-check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the sixteen people of the city has a picture for every mood');
+const TOTAL = 165 + talks.length + scenes.length;
+check(keys.length === TOTAL && places.length === 50 && faces.length === 115 && talks.length === 112, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${talks.length} of conversations, ${scenes.length} story panels`);
+check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
+check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the twenty-eight people of the city has a picture for every mood');
 check(['pier', 'rest', 'truck', 'roof', 'river', 'alley', 'apt', 'boat'].every(p => CATALOG[p + '-night']) && CATALOG['county-day'] && CATALOG['office-day'], 'every backdrop for dates and missions has a picture');
 check(keys.every(k => !CATALOG[k].from || CATALOG[CATALOG[k].from]) && keys.every(k => /^[a-f0-9]{10}$/.test(tagOf(k))), 'every edited picture names one that exists, and every picture has a tag');
 check(new Set(keys.map(tagOf)).size > 40 && tagOf('diner-night') !== tagOf('diner-day') && tagOf('rosa-up') !== tagOf('nia-up'), 'tags differ between pictures, and an edit of one person is not an edit of another');
@@ -65,9 +65,9 @@ check(faces.filter(k => CATALOG[k].from).every(k => /same invented person/.test(
 check(places.every(k => /nobody recognizable/.test(CATALOG[k].p)), 'no place shows a recognizable person');
 check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && (places.includes(s.from) || scenes.includes(s.from) && places.includes(CATALOG[s.from].from)) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /invented adult, fully clothed/.test(s.p) && /nothing in it is sexual or suggestive/.test(s.p) && /Not a real person/.test(s.p) && /who is not in the picture/.test(s.p); }), 'a story panel is made from its place, or from its scene\'s first shot, and its people\'s portraits: all adults, fully clothed, nothing sexual, and the player out of shot');
 check(scenes.some(k => scenes.includes(CATALOG[k].from)) && scenes.filter(k => scenes.includes(CATALOG[k].from)).every(k => /same scene as the first picture/.test(CATALOG[k].p) && keys.indexOf(CATALOG[k].from) < keys.indexOf(k)), 'a later panel is another shot of the same scene, listed after the shot it is made from');
-const people16 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale'];
+const people16 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'];
 check(people16.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }) && talks.every(k => /invented adult, fully clothed/.test(CATALOG[k].p) && /nothing in it is sexual or suggestive/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p)),
-  'each of the sixteen has a conversation picture where they usually are, made from the place and their portrait, and one per mood edited from it');
+  'each of the twenty-eight has a conversation picture where they usually are, made from the place and their portrait, and one per mood edited from it');
 check(scenes.every(k => !CATALOG[k].refs.length || tagOf(k) !== tagOf(CATALOG[k].refs[0])), 'a scene has its own tag, which follows its portraits');
 
 console.log('Making and keeping');

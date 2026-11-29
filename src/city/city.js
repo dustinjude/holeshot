@@ -11,35 +11,47 @@ const HS=window.HS;
 {const st=()=>{const t=document.documentElement.dataset.theme;if(t)host.dataset.theme=t;else delete host.dataset.theme};st();new MutationObserver(st).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}
 
 const L={
-home:{n:"Your place",x:60,y:55,c:"#5b6170",o:[0,24],d:"Studio over a laundromat. The radiator bangs all night."},
-diner:{n:"Lucky's",x:200,y:55,c:"#c2492f",o:[6,22],d:"24 stools and one grill. Kowalski takes his coffee here before ten."},
-court:{n:"Court",x:335,y:55,c:"#2f8f6b",o:[6,21],d:"Chain nets, cracked asphalt, trash talk free of charge."},
+home:{n:"Your place",x:60,y:55,c:"#5b6170",o:[0,24],d:"Studio over the Spin Cycle. A ceiling fan, a water line on the stairwell wall, and a radiator this city never needed."},
+diner:{n:"Lucky's",x:200,y:55,c:"#c2492f",o:[6,22],d:"24 stools and one grill. Red beans on Monday, chicory in the coffee. Kowalski takes his here before ten."},
+court:{n:"Court",x:335,y:55,c:"#2f8f6b",o:[6,21],d:"Chain nets, cracked asphalt, a live oak over the fence. Trash talk free of charge, and the second line comes past on Sundays."},
 bar:{n:"The Low End",s:"Low End",x:60,y:162,c:"#8a2f5c",o:[18,4],d:"Dark, sticky, good jukebox. Dex keeps the back booth."},
 pawn:{n:"Gold Line Pawn",s:"Gold Line",x:200,y:162,c:"#b08a22",o:[9,19],d:"Sal buys anything and lends to anyone. Prices drop when the heat's on you."},
 garage:{n:"Tommy's Garage",s:"Tommy's",x:335,y:162,c:"#3a6ea5",o:[8,18],d:"Three bays and a test tank, forty years of two-stroke in the floor. Skis get built here."},
-docks:{n:"Docks",x:60,y:262,c:"#33545e",o:[20,4],d:"Containers, fog, guys who don't give their names."},
+docks:{n:"Docks",x:60,y:262,c:"#33545e",o:[20,4],d:"The river wharves behind the levee. Containers, fog, guys who don't give their names."},
 gym:{n:"Iron Den",x:200,y:262,c:"#6b4a8a",o:[6,24],d:"Boxing gym that smells like liniment. Fight night in the basement after nine."},
-lake:{n:"The Lake",x:335,y:262,c:"#0f8a9a",o:[6,20],d:"Launch ramp, pit tents, race gas in the air. The tour comes through every five days."}};
-const WHO={diner:"rosa",bar:"nia",pawn:"sal",garage:"tommy",gym:"june",lake:"marcus",docks:"dex"};
+lake:{n:"The Lake",x:335,y:262,c:"#0f8a9a",o:[6,20],d:"The big lake at the top of the city. Launch ramp, pit tents, race gas in the air. The tour comes through every five days."},
+// the fourth pass: a bigger city
+wash:{n:"Spin Cycle",x:60,y:162,c:"#4aa3b8",o:[6,23],d:"The laundromat under your studio. Winnie owns it, and your ceiling. Everything on the block comes through in the wash."},
+scrap:{n:"Hutch's Yard",s:"The Yard",x:335,y:262,c:"#a8632e",o:[7,18],d:"Boats the last storm left in trees, stacked three high under a live oak. A crane, a camper out back, and a three-legged dog on the gate."},
+market:{n:"Night Market",x:60,y:362,c:"#d9662e",o:[17,1],d:"Stalls and smoke under the overpass after dark, where the neighborhood met before the highway came. Mama Lu's noodles, boiled crawfish, and anything else if you ask right."},
+club:{n:"The Tide Room",s:"Tide Room",x:200,y:362,c:"#7b3fd1",o:[20,6],d:"The dance club in the old cannery, open dusk to dawn. Bounce in the floor, brass off the street, Remy on the rope, and a rumor about the staff."},
+walk:{n:"The Boardwalk",s:"Boardwalk",x:200,y:462,c:"#e0a13a",o:[6,24],d:"Planks along the lakefront: an arcade, a rail to fish from, a busker, a fortune machine that's never wrong enough."},
+marina:{n:"Crown Point",x:335,y:462,c:"#e9e3d2",o:[7,22],d:"The yacht club on the lake. White hulls, a dress code, and a dockmaster who notices everything."}};
+const WHO={diner:"rosa",bar:"nia",pawn:"sal",garage:"tommy",gym:"june",lake:"marcus",docks:"dex",wash:"winnie",walk:"ozzie",market:"lu",scrap:"hutch",marina:"ines",club:"cass"};
 // The eight people of the city: what they are, the line for each mood, what they tell you as they come to trust you, and how
 // they talk. Kept in cast.json so the function that writes their live lines (netlify/functions/talk.mts) reads the same people.
 const P=/*@cast*/null;
 const TIES=[["rosa","tommy",1],["rosa","kow",.6],["rosa","nia",.6],["rosa","sal",-.6],["nia","marcus",.9],["marcus","june",.7],["marcus","kow",-.5],["dex","sal",.5],["dex","kow",-.4],["june","nia",.4],["tommy","marcus",.4],
  ["lena","fitz",.8],["lena","dex",.4],["lena","kow",-.5],["fitz","carol",.6],["carol","sal",.5],["carol","nia",.4],["reyes","kow",.7],["reyes","dex",-.6],["reyes","lena",-.5],
- ["pike","sal",.3],["pike","reyes",-.3],["theo","marcus",.7],["theo","june",.3],["benny","rosa",-.3],["benny","tommy",.6],["benny","marcus",.4],["hale","june",.6],["hale","dex",.4],["hale","kow",-.3]];
-const STRAIGHT=["rosa","tommy","june","nia","theo","benny","reyes"],STREETP=["dex","marcus","sal","lena","fitz","carol"];
+ ["pike","sal",.3],["pike","reyes",-.3],["theo","marcus",.7],["theo","june",.3],["benny","rosa",-.3],["benny","tommy",.6],["benny","marcus",.4],["hale","june",.6],["hale","dex",.4],["hale","kow",-.3],
+ ["winnie","rosa",.7],["winnie","kow",.4],["winnie","sal",-.4],["ozzie","wren",.8],["ozzie","hale",.4],["ozzie","crane",-.7],["wren","cass",.6],["wren","nia",.4],["wren","crane",-.4],
+ ["lu","benny",.7],["lu","rosa",.5],["lu","sal",-.5],["lu","cass",.3],["hutch","tommy",-.3],["hutch","marcus",.5],["hutch","lena",.4],["ines","theo",.6],["ines","crane",-.3],["ines","lena",-.4],
+ ["crane","sal",.4],["crane","marcus",.3],["crane","pike",-.5],["cass","nia",.5],["cass","dex",.3],["cass","carol",.4],
+ ["sera","cass",.7],["sera","remy",.8],["sera","june",.4],["sera","crane",-.4],["remy","cass",.7],["remy","carol",.5],["remy","kow",-.3],
+ ["dell","dex",.4],["dell","lena",.4],["dell","reyes",-.8],["dell","kow",-.5],["amos","hutch",.7],["amos","rosa",.5],["amos","hale",.5],["amos","dell",-.3]];
+const STRAIGHT=["rosa","tommy","june","nia","theo","benny","reyes","winnie","ozzie","lu","ines","amos"],STREETP=["dex","marcus","sal","lena","fitz","carol","cass","hutch","dell","remy"];
 const STG={"-1":"Done with you",0:"Stranger",1:"Knows you",2:"Friend",3:"Close"},ROM=["","Flirting","Dating","Serious","Ex"];
 const SK={drive:"Riding",wrench:"Wrenching",charm:"Charm",fight:"Fighting"};
 const UP={bed:["A real bed",350,"better sleep"],fridge:["A fridge that works",250,"cheaper, bigger meals"],tv:["Big TV and a console",400,"more mood at home"],safe:["Floor safe",600,"halves what jail and muggers take"]};
 const $=id=>root.getElementById(id),cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),r=()=>Math.random(),$$=n=>"$"+Math.round(n).toLocaleString(),pick=a=>a[Math.floor(r()*a.length)];
 const mkp=()=>({b:5,t:50,cap:100,met:0,seen:1,talk:0,gift:0,know:0,mood:"flat",rom:0,sorry:-9,date:0,b0:5,t0:50,mem:[],cs:[],dv:[],gl:-1,chat:0});
 const fresh=()=>{const pp={};for(const k in P)pp[k]=mkp();return {day:1,h:8,cash:200,en:80,food:70,mood:60,rep:0,heat:0,at:"home",crates:0,car:0,tune:0,coupe:0,missed:0,bribes:0,crime:0,crimes:0,pk:0,mwins:0,salt:0,tsh:0,gar:0,chop:0,loan:null,lastEv:0,niaWait:0,prom:0,free:0,fin:0,openDay:0,dragDay:0,season0:0,life:5*HS.info().total,hot:0,race:null,tourPos:0,
- sk:{drive:0,wrench:0,charm:0,fight:0},home:{bed:0,fridge:0,tv:0,safe:0},q:{dex:0,rosa:0,marcus:0,nia:0,june:0},pp,inbox:[],proms:[],done:{},pend:[],log:[],over:0,z:freshZ(),cl:freshCl(),gig:freshGig(),tn:freshTn(),asp:"",booked:0,hap:null,f:{},bt:{},se:{}}};
+ sk:{drive:0,wrench:0,charm:0,fight:0},home:{bed:0,fridge:0,tv:0,safe:0},q:{dex:0,rosa:0,marcus:0,nia:0,june:0},pp,inbox:[],proms:[],done:{},pend:[],log:[],over:0,z:freshZ(),cl:freshCl(),gig:freshGig(),tn:freshTn(),w:freshW(),asp:"",booked:0,hap:null,f:{},bt:{},se:{}}};
 let S=fresh();
 try{const o=JSON.parse(localStorage.getItem("shc"));if(o){Object.assign(S,o);const f=fresh();
   for(const k of["sk","home","q"])S[k]=Object.assign(f[k],o[k]||{});
   S.z=Object.assign(f.z,o.z||{});S.z.stash=Object.assign(freshZ().stash,(o.z||{}).stash||{});
-  S.cl=Object.assign(f.cl,o.cl||{});S.gig=Object.assign(f.gig,o.gig||{});S.tn=Object.assign(f.tn,o.tn||{});
+  S.cl=Object.assign(f.cl,o.cl||{});S.gig=Object.assign(f.gig,o.gig||{});S.tn=Object.assign(f.tn,o.tn||{});S.w=Object.assign(f.w,o.w||{});S.w.ci=Object.assign(freshW().ci,(o.w||{}).ci||{});S.w.dw=S.w.dw||{};
   S.pp=f.pp;for(const k in P){const p=S.pp[k];if(o.pp)Object.assign(p,o.pp[k]||{});else{const v=(o.rel||{})[k]||0,m=(o.mem||{})[k]||[];p.b=cl(8+v*2.2);p.t=cl(50+Math.min(0,v)*2);p.met=v||m.length?1:0;p.mem=m;p.seen=S.day;p.b0=p.b;p.t0=p.t}}
   if(!o.pp){const n=S.pp.nia;if(o.dating)n.rom=2;if(S.q.nia===3||S.q.nia===2)n.rom=3;if(S.q.nia===4){n.rom=4;n.t=15}if(S.q.rosa===3)S.pp.rosa.t=10;if(S.q.marcus===3)S.pp.marcus.b=70;if(S.q.marcus===2)S.pp.marcus.t=25}
   delete S.rel;delete S.mem;delete S.dating;
@@ -333,7 +345,7 @@ function A(){const a=[],add=(n,s,ok,fn,hot)=>a.push({n,s,ok,fn,hot}),at=S.at,H=S
     const mh=where("marcus")==="lake";
     add("Line up against Marcus",ms<0?"his crew won't let you near the strip":S.dragDay===S.day?"one run a day":!mh?"he's not at the ramp right now":"drag strip · 2 hrs",ms>=0&&mh&&S.dragDay!==S.day&&S.en>=15,dragMarcus);
   }
-  moreActs(at,add);hustleActs(at,add);hapActs(at,add);folkActs(at,add);
+  moreActs(at,add);worldActs(at,add);hustleActs(at,add);hapActs(at,add);folkActs(at,add);
   return a}
 function dex(){
   if(S.z.dexDead)return noDex();
@@ -560,6 +572,7 @@ function end(k){S.over=k;save();modal(ENDS[k][0],ENDS[k][1]+epi(),[["Start a new
 //@hustle
 //@life
 //@street
+//@world
 //@talk
 //@cut
 //@folk

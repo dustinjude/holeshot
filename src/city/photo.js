@@ -14,7 +14,7 @@
 const ART={on:false,total:0,ready:{},bad:{},gone:{},seen:{},raw:{},fly:{},tries:{},q:[],pause:0,gen:0,dirty:0,down:0,hold:0,cdnFail:0,nocdn:0,kick:0,tm:0,watch:0,pane:null,fails:0,note:null,rest:[],all:0};
 const artVis=()=>ART.pane==null||(ART.pane==="phone"?!!PH.open:ART.pane===$("app").dataset.tab);
 // Who has a photograph: 1 means one for every mood, 0 just the one.
-const SITTERS={rosa:1,nia:1,dex:1,marcus:1,sal:1,june:1,tommy:1,kow:1,lena:1,fitz:1,carol:1,reyes:1,pike:1,theo:1,benny:1,hale:1,vance:0,ia:0,crew:0};
+const SITTERS={sera:1,remy:1,dell:1,amos:1,winnie:1,ozzie:1,wren:1,lu:1,hutch:1,ines:1,crane:1,cass:1,rosa:1,nia:1,dex:1,marcus:1,sal:1,june:1,tommy:1,kow:1,lena:1,fitz:1,carol:1,reyes:1,pike:1,theo:1,benny:1,hale:1,vance:0,ia:0,crew:0};
 const photoOn=()=>{try{return localStorage.getItem("shc.photo")!=="0"}catch(e){return true}};
 const artHas=k=>!!ART.ready[k]&&!ART.bad[k];
 // Photographs are in play: some exist or can be made, and the player has not chosen the drawings.
@@ -138,7 +138,7 @@ async function artPoll(){
 function sceneKeys(k,h,o){
   const n=dark(h),t=n?"-night":"-day";
   if(k==="home")return [(o.pad===2?"home2":o.pad===1?"home1":(!!o.bed+!!o.tv+!!o.fridge>=2?"home0f":"home0"))+t];
-  if(k==="bar")return [o.closed&&!n?"bar-day":"bar-night"];   // a bar with no windows looks the same whenever it is open
+  if(DIM(k))return [o.closed&&!n?k+"-day":k+"-night"];   // a bar with no windows looks the same whenever it is open; so do the club and the market
   if(k==="court"&&o.party)return ["court-party","court"+t];
   if(k==="gym"&&o.fight&&!o.closed)return ["gym-fight","gym-night"];
   if(k==="lake"&&!n&&!o.closed&&(o.race||o.boat))return [o.race?"lake-race":"lake-boat","lake-day"];
@@ -153,10 +153,10 @@ function photoPick(k,h,o){
   let use=want.find(artHas),fx="";
   if(!use){   // until the night picture exists, the day picture darkened; the bar and the docks, first seen at night, lend their night picture to the day
     const alt=want[want.length-1].replace(/-(day|night)$/,(m,t)=>t==="day"?"-night":"-day"),day=/-day$/.test(alt);
-    if(artHas(alt)&&(day||k==="bar"||k==="docks")){use=alt;if(n&&day)fx=" asnight"}
+    if(artHas(alt)&&(day||DIM(k)||k==="docks")){use=alt;if(n&&day)fx=" asnight"}
   }
   if(!use)return null;
-  return {k:use,fx,tint:fx?"night":!/-day$|-race$|-boat$/.test(use)||k==="bar"?"":h===6?"dawn":h===18?"gold":h===19?"dusk":""};
+  return {k:use,fx,tint:fx?"night":!/-day$|-race$|-boat$/.test(use)||DIM(k)?"":h===6?"dawn":h===18?"gold":h===19?"dusk":""};
 }
 // Brings the scene box (#scene, which stays on the page while the rest of Here is rebuilt) up to date. A new photograph is
 // laid over whatever is showing and fades in once it has loaded, so one place dissolves into the next and day into night;
@@ -198,12 +198,12 @@ function photoFace(k,m,size){
 }
 // Everyday conversations: a photograph of each person where they usually are (TALK in netlify/lib/art.mts), one per mood.
 // It is used when you talk to them there at the time of day it was taken; anywhere else the place and their face are shown.
-const TALKAT={rosa:"diner",kow:"diner",nia:"bar",dex:"docks",marcus:"lake",sal:"pawn",june:"gym",tommy:"garage",lena:"docks",fitz:"court",carol:"bar",reyes:"diner",pike:"diner",theo:"lake",benny:"court",hale:"docks"};
-const TALKNIGHT={nia:1,dex:1,lena:1,carol:1,hale:1};
+const TALKAT={rosa:"diner",kow:"diner",nia:"bar",dex:"docks",marcus:"lake",sal:"pawn",june:"gym",tommy:"garage",lena:"docks",fitz:"court",carol:"bar",reyes:"diner",pike:"diner",theo:"lake",benny:"court",hale:"docks",winnie:"wash",ozzie:"walk",wren:"walk",lu:"market",hutch:"scrap",ines:"marina",crane:"marina",cass:"club",sera:"club",remy:"club",dell:"market",amos:"scrap"};
+const TALKNIGHT={nia:1,dex:1,lena:1,carol:1,hale:1,lu:1,cass:1,sera:1,remy:1,dell:1};
 function talkPic(k,m){
   if(TALKAT[k]!==S.at||!artUse())return null;
   const o=placeOpts(S.at);if(o.party||o.fight||o.closed||o.lost||o.vance&&S.at==="docks")return null;   // the picture is of an ordinary day there
-  if(S.at!=="bar"&&(TALKNIGHT[k]?!(dark(S.h)||S.h>=18):dark(S.h)))return null;
+  if(!DIM(S.at)&&(TALKNIGHT[k]?!(dark(S.h)||S.h>=18):dark(S.h)))return null;
   return {pic:"t-"+k+"-"+(m||"flat"),alt:"t-"+k+"-flat"};
 }
 // A conversation's picture: the place and the face, and the photograph of them there when there is one.
@@ -214,7 +214,7 @@ function artFrame(){
   ART.gen++;
   if(!ART.on||!photoOn())return;
   const so={pad:S.z.pad,bed:S.home.bed,tv:S.home.tv,fridge:S.home.fridge};
-  for(const k in L)for(const h of [12,23])for(const x of sceneKeys(k,h,k==="home"?so:{closed:k==="bar"&&h===12}))artWant(x,k===S.at?30:10);
+  for(const k in L)for(const h of [12,23])for(const x of sceneKeys(k,h,k==="home"?so:{closed:DIM(k)&&h===12}))artWant(x,k===S.at?30:10);
   for(const k in SITTERS)artWant(k+"-flat",SITTERS[k]?20:5);
   // whoever is here and can be talked to: their conversation picture, so it is likely there by the time they are tapped
   for(const k of present(S.at)){const t=talkPic(k,moodOf(k));if(t&&artMay(t.pic))artWant(t.pic,25)}

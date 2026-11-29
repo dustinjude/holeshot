@@ -43,7 +43,10 @@ const HAP={
  boat:{n:"Boat show at the Lake",s:"10am to 6pm · booth work and good footage",at:"lake",from:10,to:18},
  card:{n:"Fight night's stacked",s:"the Iron Den after 9pm · purses double",at:"gym",from:21,to:24},
  check:{n:"Police checkpoints on the bridges",s:"after dark · careful what you carry",at:null,from:20,to:5},
- sale:{n:"Sal's paying top dollar",s:"Gold Line, 9am to 7pm · a quarter more for crates",at:"pawn",from:9,to:19}};
+ sale:{n:"Sal's paying top dollar",s:"Gold Line, 9am to 7pm · a quarter more for crates",at:"pawn",from:9,to:19},
+ line:{n:"Second line past the court",s:"2pm to 6pm · a brass band and the whole avenue behind it",at:"court",from:14,to:18},
+ boil:{n:"Crawfish boil at Hutch's Yard",s:"noon to 5pm · eight dollars, eat till you can't",at:"scrap",from:12,to:17},
+ bounce:{n:"Bounce night at the Tide Room",s:"after 10pm · the floor's packed",at:"club",from:22,to:4}};
 const hap=id=>S.hap&&S.hap.day===S.day&&(!id||S.hap.id===id)?HAP[S.hap.id]:null;
 const hapOn=id=>{const h=hap(id);return !!h&&isOpen([h.from,h.to],S.h)};
 function hapRoll(){S.hap=r()<.45?{id:pick(Object.keys(HAP)),day:S.day}:null}

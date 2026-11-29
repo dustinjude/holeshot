@@ -19,9 +19,21 @@ const SCHED={
  carol:[["diner",14,16],["bar",21,4]],
  reyes:[["diner",6,10,()=>!!S.kowGone],["diner",10,11],["lake",12,16,d=>d%2===0],["court",17,19,d=>d%3===1]],
  pike:[["diner",12,14],["pawn",15,17,d=>d%2===0]],
- theo:[["lake",7,17],["bar",20,23,d=>d%2===1]],
- benny:[["court",11,15],["lake",16,20],["docks",22,2,d=>d%2===0]],
- hale:[["gym",21,24,d=>d%2===0],["docks",18,4]]};
+ theo:[["marina",7,10,d=>d%3===0],["lake",7,17],["bar",20,23,d=>d%2===1]],
+ benny:[["court",11,15],["lake",16,20],["market",20,24,d=>d%2===1],["docks",22,2,d=>d%2===0]],
+ hale:[["gym",21,24,d=>d%2===0],["docks",18,4]],
+ winnie:[["diner",12,13,d=>d%3===0],["wash",6,23]],
+ ozzie:[["market",22,24,d=>d%2===0],["walk",6,22]],
+ wren:[["walk",12,19],["market",19,21,d=>d%2===1],["club",21,1,d=>d%2===0]],
+ lu:[["wash",9,11,d=>d%2===0],["market",17,1]],
+ hutch:[["bar",19,22,d=>d%3===1],["scrap",7,18]],
+ ines:[["marina",7,19],["walk",19,21,d=>d%2===0],["bar",21,23,d=>d%3===0]],
+ crane:[["lake",10,14,d=>d%5===0],["marina",11,17],["club",22,1,d=>d%3===0]],
+ cass:[["diner",13,15,d=>d%3===2],["market",18,20,d=>d%2===0],["club",21,4]],
+ sera:[["market",20,22,d=>d%2===0],["club",22,5]],
+ remy:[["gym",14,16,d=>d%7===2],["club",20,6]],
+ dell:[["diner",15,17,d=>d%2===0],["market",19,21],["club",22,4]],
+ amos:[["diner",6,8],["scrap",8,16],["market",18,21]]};
 function where(k){if(gone(k))return null;if(hapOn("party")&&["nia","marcus","june"].includes(k))return "court";for(const [at,a,b,f] of SCHED[k]||[])if(isOpen([a,b],S.h)&&(!f||f(S.day)))return at;return null}
 const present=at=>Object.keys(P).filter(k=>where(k)===at);
 const moodOf=k=>stage(k)<0?"cold":pp(k).mood;
@@ -30,7 +42,7 @@ function talkTo(k){if(S.over||open())return;if(k==="dex")return dex();hang(k)}
 
 // ---- what just changed ----
 // A snapshot before a tap and one after: the difference becomes the pop-ups. Overnight changes go to the morning recap instead.
-function snap(){const p={};for(const k in P){const q=pp(k);p[k]=[q.b,q.t,q.met]}return {cash:S.cash,heat:S.heat,rep:S.rep,f:S.cl.f,lv:Object.keys(SK).map(lvl),p,day:S.day}}
+function snap(){const p={};for(const k in P){const q=pp(k);p[k]=[q.b,q.t,q.met]}return {cash:S.cash,heat:S.heat,rep:S.rep,f:S.cl.f,lv:Object.keys(SK).map(lvl),dn:dlvl(),p,day:S.day}}
 function deltas(a,b){
   const t=[],d=(x,y)=>Math.round(y-x);
   const c=d(a.cash,b.cash);if(c)t.push([c>0?"gain":"loss",(c>0?"+":"−")+$$(Math.abs(c)),"cash"]);
@@ -38,6 +50,7 @@ function deltas(a,b){
   const rp=d(a.rep,b.rep);if(rp)t.push([rp>0?"up":"down","Rep "+(rp>0?"+":"−")+Math.abs(rp),"rep"]);
   const f=d(a.f,b.f);if(f)t.push([f>0?"up":"down",(f>0?"+":"−")+Math.abs(f).toLocaleString()+" followers","cam"]);
   Object.keys(SK).forEach((k,i)=>{if(b.lv[i]>a.lv[i])t.push(["lvl",SK[k]+" level "+b.lv[i],"star"])});
+  if(b.dn>a.dn)t.push(["lvl","Dancing level "+b.dn,"star"]);
   if(a.day!==b.day)return t;
   for(const k in P){const [b0,t0,m0]=a.p[k],[b1,t1,m1]=b.p[k];if(!m1)continue;
     if(!m0){t.push(["met","Met "+P[k].n,null,k]);continue}
@@ -95,6 +108,11 @@ function goals(){
     else if(!S.car&&S.cash>=1200)add(12,"ski","Buy Tommy's old truck","$1,200 · no more walking","garage");
     if(!pp("dex").met&&S.day>=2)add(10,"alert","Who's in the Low End's back booth?","after 6pm","bar","dex");
     if(!pp("nia").met)add(8,"people","Get a drink at the Low End","Nia hears everything","bar","nia");
+    // the bigger city: a first reason to go to each new corner of it
+    if(!pp("winnie").met)add(9,"people","Meet your landlady downstairs","the Spin Cycle · she already knows your name","wash","winnie");
+    if(S.day>=2&&!S.w.dance)add(7,"people","The Tide Room's open till dawn","the dance club · after 8pm","club","remy");
+    if(S.day>=3&&!pp("lu").met)add(6,"people","Eat at the Night Market","under the overpass · after 5pm","market","lu");
+    if(S.day>=4&&!pp("ozzie").met)add(5,"people","Walk the Boardwalk","an arcade, a rail to fish from","walk","ozzie");
     if(lvl("wrench")>=1&&S.tn.jobs<1&&pp("tommy").met)add(11,"wrench","Take a tuning job at Tommy's","customers pay for a reflash","garage","tommy");
     // somebody you haven't met is out right now
     const nw=Object.keys(P).find(k=>!pp(k).met&&!gone(k)&&where(k)&&where(k)!==S.at&&isOpen(L[where(k)].o,S.h)&&!["tommy","dex","nia"].includes(k));
@@ -154,21 +172,21 @@ function mapView(){
   mapBase();
   const n=dark(S.h),I=HS.info(),rd=I.round<I.total&&S.day===motoDay(I.round),gl=GL,hot={},st=Math.ceil(S.heat/20);
   for(const x of gl)if(x.at&&L[x.at]&&!hot[x.at]&&x.pri>=30)hot[x.at]=x;
-  let svg=MAPBASE+(n?`<rect width="400" height="560" fill="#050817" opacity=".4"/>`+MAPNITE:"");
+  let svg=MAPBASE+(n?`<rect width="400" height="${MH}" fill="#050817" opacity=".4"/>`+MAPNITE:"");
   for(const k in L){const [x,y]=MXY[k],op=isOpen(L[k].o,S.h),all=L[k].o[1]-L[k].o[0]===24;
     const s=all?"always open":k==="lake"&&rd&&op?"race day":op?"open · till "+fmtH(L[k].o[1]):"opens "+fmtH(L[k].o[0]);
     svg+=`<g class="loc${op?"":" shut"}" data-go="${k}" role="button" tabindex="0" aria-label="Go to ${L[k].n}${op?"":", closed"}">${mapPlace(k,L[k].c)}<rect x="${x-56}" y="${y-46}" width="112" height="98" fill="#000" opacity="0"/>`
       +`<rect x="${x-48}" y="${y+12}" width="96" height="27" rx="6" fill="#0b0c10" opacity=".92" stroke="${k===S.at?"#ff3d7f":L[k].c}" stroke-width="${k===S.at?2:1}"/><text x="${x}" y="${y+24.5}" text-anchor="middle" class="nm">${L[k].s||L[k].n}</text><text x="${x}" y="${y+34.5}" text-anchor="middle" class="st">${s}</text></g>`}
-  if(n&&st>=2)svg+=`<g aria-hidden="true"><rect x="-8" y="-4.5" width="16" height="9" rx="2.5" fill="#eef1f6"/><rect x="-3.5" y="-5.5" width="7" height="3"><animate attributeName="fill" values="#ff2b3b;#2b6bff" dur=".45s" repeatCount="indefinite" calcMode="discrete"/></rect><animateMotion dur="${30-st*4}s" repeatCount="indefinite" rotate="auto" path="M133 0V420H267V150H400M400 150H267V290H0H133V0"/></g>`;
-  if(st>=3)svg+=`<g aria-hidden="true"><path d="M-10 0h18l4-5h-24z" fill="#e8ecf2"/><rect x="-2" y="-9" width="5" height="4"><animate attributeName="fill" values="#ff2b3b;#2b6bff" dur=".45s" repeatCount="indefinite" calcMode="discrete"/></rect><animateMotion dur="22s" repeatCount="indefinite" path="M30 520Q140 470 250 530T380 512Q260 560 30 520z"/></g>`;
+  if(n&&st>=2)svg+=`<g aria-hidden="true"><rect x="-8" y="-4.5" width="16" height="9" rx="2.5" fill="#eef1f6"/><rect x="-3.5" y="-5.5" width="7" height="3"><animate attributeName="fill" values="#ff2b3b;#2b6bff" dur=".45s" repeatCount="indefinite" calcMode="discrete"/></rect><animateMotion dur="${30-st*4}s" repeatCount="indefinite" rotate="auto" path="M133 0V570H267V150H400M400 150H267V430H0H133V0"/></g>`;
+  if(st>=3)svg+=`<g aria-hidden="true"><path d="M-10 0h18l4-5h-24z" fill="#e8ecf2"/><rect x="-2" y="-9" width="5" height="4"><animate attributeName="fill" values="#ff2b3b;#2b6bff" dur=".45s" repeatCount="indefinite" calcMode="discrete"/></rect><animateMotion dur="22s" repeatCount="indefinite" path="M30 672Q140 622 250 682T380 664Q260 706 30 672z"/></g>`;
   const from=TRAVEL?TRAVEL.from:S.at,[fx,fy]=MXY[from];
   svg+=`<g id="me" style="transform:translate(${fx-38}px,${fy-38}px)" aria-hidden="true"><circle r="11" fill="#ff3d7f" opacity=".3"><animate attributeName="r" values="9;16;9" dur="1.6s" repeatCount="indefinite"/></circle><circle r="8" fill="#ff3d7f" stroke="#fff" stroke-width="2.5"/><circle r="3" fill="#fff"/></g>`;
   $("map").innerHTML=svg;
   // faces of whoever is at each place, and a marker where something is waiting
   let ov="";
   for(const k in L){const [x,y]=MXY[k],w=present(k),n2=w.length;
-    w.forEach((p,i)=>{ov+=`<span class="mf${pp(p).met?"":" new"}" style="left:${((x+6-(n2-1)*12+i*24)/4).toFixed(2)}%;top:${((y-12)/5.6).toFixed(2)}%">${face(p,moodOf(p),26)}</span>`});
-    if(hot[k])ov+=`<span class="mk" style="left:${((x+44)/4).toFixed(2)}%;top:${((y-38)/5.6).toFixed(2)}%">${ico(hot[k].ic==="flag"?"flag":"alert")}</span>`}
+    w.forEach((p,i)=>{ov+=`<span class="mf${pp(p).met?"":" new"}" style="left:${((x+6-(n2-1)*12+i*24)/4).toFixed(2)}%;top:${((y-12)/MH*100).toFixed(2)}%">${face(p,moodOf(p),26)}</span>`});
+    if(hot[k])ov+=`<span class="mk" style="left:${((x+44)/4).toFixed(2)}%;top:${((y-38)/MH*100).toFixed(2)}%">${ico(hot[k].ic==="flag"?"flag":"alert")}</span>`}
   $("mapover").innerHTML=ov;
   $("mapgoals").innerHTML=(gl.length?`<h3>Next up</h3>`+gl.slice(0,6).map(x=>goalBtn(x)).join(""):"")+`<p class="note">Tap a place to go there. ${S.car?"You've got the truck, so it's quick.":"Walking takes an hour. Tommy's old truck would fix that."}${n?" The cops are out after dark.":""}</p>`;
   if(TRAVEL){const t=TRAVEL;TRAVEL=null;travel(t.from,t.to)}
@@ -176,7 +194,7 @@ function mapView(){
 // The marker walks the streets from one place to the next: out to the nearest road, along it, round the corner, and in.
 function travel(a,b){
   const me=$("me");if(!me)return;
-  const [ax,ay]=MXY[a],[bx,by]=MXY[b],ra=MROW[a],rb=MROW[b],below=[150,290,420,420],above=[150,150,290,420];
+  const [ax,ay]=MXY[a],[bx,by]=MXY[b],ra=MROW[a],rb=MROW[b],below=[150,290,430,570,570],above=[150,150,290,430,570];
   const ya=rb>ra?below[ra]:rb<ra?above[ra]:below[ra],yb=rb>ra?above[rb]:rb<ra?below[rb]:ya;
   const cx=ROADX.reduce((m,c)=>Math.abs(ax-c)+Math.abs(bx-c)<Math.abs(ax-m)+Math.abs(bx-m)?c:m,ROADX[0]);
   const pts=[[ax-38,ay-38],[ax,ya],[cx,ya],[cx,yb],[bx,yb],[bx-38,by-38]].filter((p,i,arr)=>!i||p[0]!==arr[i-1][0]||p[1]!==arr[i-1][1]);
@@ -213,7 +231,7 @@ function youView(){
    +aimCard()+sec("Money",row("Cash",$$(S.cash))+(inc?row("Daily take",$$(inc)+(S.chop?" · chop shop running":"")):"")+(rentAmt()?row("Rent",$$(rentAmt())+" due day "+nr+(S.missed?" · 1 missed":"")):row("Rent","none: the house is yours"))
      +(S.loan?row("Owed to Sal",$$(S.loan.amt)+" by day "+S.loan.due):"")+(S.oweDay?row("Nia owes you","$200"):"")+sponsorRows())
    +(S.proms.length?sec("You promised",S.proms.map(pr=>row(ASK[pr.id].what,pr.due>today?"tomorrow":"today")).join("")):"")
-   +sec("Skills",Object.entries(SK).map(([k,n])=>`<div class="row"><span>${n}</span><b class="pips" aria-label="level ${lvl(k)} of 5">${"●".repeat(lvl(k))+"○".repeat(5-lvl(k))}</b></div>`).join(""))
+   +sec("Skills",Object.entries(SK).map(([k,n])=>`<div class="row"><span>${n}</span><b class="pips" aria-label="level ${lvl(k)} of 5">${"●".repeat(lvl(k))+"○".repeat(5-lvl(k))}</b></div>`).join("")+`<div class="row"><span>Dancing</span><b class="pips" aria-label="level ${dlvl()} of 5">${"●".repeat(dlvl())+"○".repeat(5-dlvl())}</b></div>`)
    +sec("Your life",row("Ride",S.car?"Old pickup":"On foot")+row("Ski",I.craft+" · "+I.cls+" · "+I.parts+" part level"+(I.parts===1?"":"s")+(I.wear<60?" · needs service":""))
      +row("Series",I.round>=I.total?"Finished "+ord(S.tourPos||I.pos):(I.round?ord(I.pos)+" on "+I.pts+" pts · ":"")+(I.mid?"moto 2 of ":"")+"round "+(I.round+1)+" on day "+motoDay(I.round))
      +row("Place",(S.z.pad?PAD[S.z.pad][0]:own.length?"Studio with "+own.join(", "):"Mattress on the floor")+(S.q.nia===3?", and Nia":"")+(S.bag?", and Dex's bag":""))+moreYou())

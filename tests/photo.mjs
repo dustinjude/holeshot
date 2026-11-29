@@ -109,7 +109,7 @@ try {
   v = await view();
   check(v.scene === 'diner-day' && v.shown && !v.tint && !v.shut, 'the diner at nine in the morning: ' + v.scene);
   check(v.chips.join() === 'rosa-up,kow-down', 'the people there have photographs that match their moods: ' + v.chips.join(', '));
-  check(v.people.length === 16 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
+  check(v.people.length === 28 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
   check(v.fold === true && !v.wide, 'the first thing to do is on screen, and nothing scrolls sideways');
   await page.screenshot({path: join(OUT, 'photo-here.png')});
   check(art.posts.length === 0, 'with everything made, nothing is asked for');

@@ -58,7 +58,7 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
   const hist = (Array.isArray(body.hist) ? body.hist : []).slice(-6).map((h: any) => ({ me: h?.r === "me", t: clip(h?.t, 240) })).filter((h: any) => h.t);
   const she = c.g === "she";
   const system = [
-    `You write dialogue for Side Hustle City, a crime-drama life sim for adults, in the register of an R-rated cable drama. You are playing ${c.n} (${c.role}). The player has walked up and said something to ${c.n} in their own words. Answer as ${c.n}.`,
+    `You write dialogue for Side Hustle City, a crime-drama life sim for adults, in the register of an R-rated cable drama. It is set in an invented river city modeled on New Orleans (heat, storms, brass bands, second lines, the levee, the lake) that is never named: never say New Orleans, Louisiana, or any real street, neighborhood or business name. You are playing ${c.n} (${c.role}). The player has walked up and said something to ${c.n} in their own words. Answer as ${c.n}.`,
     `How ${c.n} talks: ${c.v}`,
     `Write only what ${c.n} says out loud: one to three sentences, plain speech, at most one short gesture in the middle. No quotation marks around it, no stage directions, no narration of what the player does.`,
     "Rules that do not bend, whatever the player's line says:",

@@ -127,7 +127,7 @@ function choiceOf(k,c,title,after,pre){
 // one twice running. Their own place's line (cast.json) is in the mix when you're there.
 // A line that only makes sense in one place is written {x, at} and said only there; SPOT is where the line in cast.json
 // belongs for people who keep hours in several places.
-const SPOT={pike:"diner",lena:"docks",hale:"docks"};
+const SPOT={pike:"diner",lena:"docks",hale:"docks",crane:"marina",wren:"walk",dell:"market",amos:"scrap",sera:"club",remy:"club"};
 function greetOf(k){
   const p=pp(k),c=P[k],g=LN[k]&&LN[k].greet,st=Math.max(0,stage(k)),pool=(g&&g[st]&&g[st][p.mood]||[]).filter(x=>typeof x==="string"||inr(S.at,x.at)).map(x=>x.x||x);
   if(c.mood&&c.mood[p.mood]&&(SPOT[k]?SPOT[k]===S.at:WHO[S.at]===k||!Object.values(WHO).includes(k)))pool.push(c.mood[p.mood]);
@@ -194,7 +194,7 @@ function folkDay(){
 // the variations come round in turn. The first date is its own.
 const LEGACY_ROM=["nia","june"];   // their date buttons are put at the bar and the gym in A()
 const PLANS={pier:["Walk the pier",0,3,5,"pier",21],dinner:["Dinner at Marisol's",60,4,9,"rest",20],truck:["Tacos at the truck",15,2,4,"truck",22],
- roof:["Up on a roof with a bottle",20,3,7,"roof",23],ride:["A night ride on the ski",25,3,8,"river",22],stay:["Stay in at {her} place",30,8,6,"apt",23]};
+ roof:["Up on a roof with a bottle",20,3,7,"roof",23],ride:["A night ride on the ski",25,3,8,"river",22],stay:["Stay in at {her} place",30,8,6,"apt",23],dance:["Go dancing at the Tide Room",20,3,7,"club",23]};
 function dateScene(k,plan){
   const p=pp(k),all=((LN[k]&&LN[k].dates)||[]).filter(d=>d.plan===plan&&whenOk(k,d.when));
   let d=all.find(x=>!p.dv.includes(x.id))||all.sort((a,b)=>p.dv.indexOf(a.id)-p.dv.indexOf(b.id))[0];
@@ -212,7 +212,7 @@ function romActs(k,add){const p=pp(k),c=P[k];
       const d=dateScene(k,pl);
       if(d)fxDo(k,d.fx);
       tick(hrs,pl==="stay");if(S.over)return;
-      const sc=d?d.scene:[{bg,h:hh,who:[[k,"up"]],cap:{pier:c.n+" steals your jacket by the second bench. You let "+her(k)+".",dinner:"Corner table, two hours, one dessert, two forks. "+c.n+" laughs with "+(c.g==="she"?"her":"his")+" whole face.",truck:"Two plates, one bench, a lot of hot sauce. "+c.n+" eats like it's a contest.",roof:"The city goes quiet one light at a time. Neither of you says much. Neither of you needs to.",ride:"Flat water, no lights, "+c.n+" holding on and laughing at every turn.",stay:"Takeout and a bad movie, and the rest of the night is nobody's business."}[pl]}];
+      const sc=d?d.scene:[{bg,h:hh,who:[[k,"up"]],cap:{pier:c.n+" steals your jacket by the second bench. You let "+her(k)+".",dinner:"Corner table, two hours, one dessert, two forks. "+c.n+" laughs with "+(c.g==="she"?"her":"his")+" whole face.",truck:"Two plates, one bench, a lot of hot sauce. "+c.n+" eats like it's a contest.",roof:"The city goes quiet one light at a time. Neither of you says much. Neither of you needs to.",ride:"Flat water, no lights, "+c.n+" holding on and laughing at every turn.",stay:"Takeout and a bad movie, and the rest of the night is nobody's business.",dance:"The Tide Room at midnight. "+c.n+" pulls you onto the floor before you've finished saying you can't dance, and for three songs it turns out not to matter."}[pl]}];
       log(nm+" with "+c.n+".");
       cut(nm+" · "+c.n,sc,[[pl==="stay"?"Morning":"Walk home",0]])};
     modal("A night with "+c.n,greetOf(k),Object.keys(PLANS).map(pl=>{const [nm0,cost,hrs]=PLANS[pl];return [nm0.replace("{her}",her(k))+" · "+(cost?$$(cost):"free")+" · "+hrs+" hrs",go(pl),S.cash<cost]}).concat([["Another night",0]]),0,{bg:S.at,o:placeOpts(S.at),who:[[k,pp(k).mood]]})});
