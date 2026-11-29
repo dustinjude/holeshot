@@ -80,6 +80,7 @@ try {
     await page.reload(); await page.waitForFunction(() => window.__hs && window.CITY); await closeModals(); await sleep(450);
   };
   const met = {met: 1, b: 40, t: 60, seen: 9, mood: 'flat'};
+  const at0 = async (top, pp) => { await setUp(top, pp); };
 
   console.log('A city with no photographs yet');
   await page.goto('http://localhost:8767/');
@@ -114,8 +115,46 @@ try {
   check(art.posts.length === 0, 'with everything made, nothing is asked for');
   await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(300);
   check(await page.evaluate(() => { const i = [...document.getElementById('city').shadowRoot.querySelectorAll('#sheet .cwho .fc img, #sheet .who .fc img')].pop(); return !!i && i.dataset.art === 'rosa-up' && i.classList.contains('on'); }), 'a conversation shows her photograph');
+  await sleep(500);
+  const cpic = () => page.evaluate(() => { const c = document.getElementById('city').shadowRoot.querySelector('#sheet .cpic'); if (!c) return null; return {arts: [...c.querySelectorAll('img.scn')].map(x => x.dataset.art + (x.classList.contains('on') ? '' : ' (not shown)')).join(), pend: c.dataset.pend || ''}; });
+  const late = k => page.waitForFunction(k => { const i = document.getElementById('city').shadowRoot.querySelector(`#sheet .cpic img.scn[data-art="${k}"]`); return i && i.classList.contains('on'); }, k, {timeout: 20000}).then(() => true, () => false);
+  let c = await cpic();
+  check(c && c.arts === 't-rosa-up' && !c.pend, 'and above it, a photograph of her at the counter in that mood: ' + (c && c.arts));
   await page.screenshot({path: join(OUT, 'photo-talk.png')});
   await closeModals();
+
+  console.log('Conversations and story panels');
+  // a mood's conversation picture not made yet: her ordinary one stands in, and the right one is laid in when it arrives
+  delete art.ready['t-rosa-up']; art.posts = [];
+  await at0({day: 9, h: 9, at: 'diner', en: 80}, {rosa: {...met, mood: 'up'}});
+  await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(600);
+  c = await cpic();
+  check(c && c.arts === 't-rosa-flat' && c.pend === 't-rosa-up', 'a conversation picture still to be made: the ordinary one stands in (' + (c && c.arts) + ', waiting for ' + (c && c.pend) + ')');
+  check(await late('t-rosa-up') && art.posts.includes('t-rosa-up'), 'and the one for her mood fades in over it, in the open dialog, once it is made');
+  await closeModals();
+  // not where she usually is, or at the wrong time of day for the picture: the place and her face, as before
+  await at0({day: 9, h: 21, at: 'diner', en: 80}, {rosa: met});
+  await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(600);
+  c = await cpic();
+  check(c && !c.arts && !c.pend, 'after dark the daytime conversation picture is not used');
+  await closeModals();
+  // a story beat: every panel has its own photograph; until a later one exists the scene's first shot stands in
+  const LNs = JSON.parse(readFileSync(join(ROOT, 'dist-test', 'js', 'city.js'), 'utf8').match(/const LN=(\{.*?\});\n/s)[1]);
+  const beat = LNs.fitz.beats.find(b => b.id === 'fitz_shill'), [p1, p2] = beat.scene.map(p => p.pic);
+  check(p1 && p2 && p1 !== p2 && beat.scene[1].alt === p1 && CATALOG[p2].from === p1, 'the build gives each panel of a beat its own picture, the second made from the first');
+  delete art.ready[p2]; art.posts = [];
+  await at0({day: 9, h: 12, at: 'court', en: 80}, {fitz: met});
+  check(await press(beat.label), 'the beat is there to play: ' + beat.label);
+  await sleep(700); c = await cpic();
+  check(c && c.arts === p1, 'its first panel shows the scene\'s photograph');
+  check(art.posts.includes(p2), 'and the next panel\'s photograph is asked for as the scene opens');
+  await press('Next'); await sleep(300); c = await cpic();
+  check(c && (c.arts === p1 && c.pend === p2 || c.arts.split(',').pop() === p2), 'the second panel shows the first shot until its own is made');
+  check(await late(p2), 'and then its own');
+  await page.screenshot({path: join(OUT, 'photo-panel.png')});
+  await closeModals();
+  art.ready = everything(); art.posts = [];
+  await at0({day: 9, h: 9, at: 'diner', en: 80}, {rosa: {...met, mood: 'up'}, kow: {...met, mood: 'down'}});
   // walking somewhere: the same scene box stays on the page and the new place's picture comes in over the old one
   await page.evaluate(() => { document.getElementById('city').shadowRoot.getElementById('scene').dataset.mark = 'kept'; });
   // (no street event on the way: the city rolls for one with Math.random)
@@ -186,7 +225,10 @@ try {
   await tabTo('you'); await sleep(150);
   check(await page.evaluate(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length), 'You says how many photographs exist');
   await press('See all'); await sleep(500);
-  check(await page.evaluate(n => { const r = document.getElementById('city').shadowRoot; return r.querySelectorAll('#sheet .wall figure').length === n && [...r.querySelectorAll('#sheet .wall:not(.faces) img')].every(i => i.naturalWidth > 0); }, ALL.length), 'and shows all of them on one sheet');
+  check(await page.evaluate(async n => { const r = document.getElementById('city').shadowRoot, imgs = [...r.querySelectorAll('#sheet .wall:not(.faces) img')], last = imgs[imgs.length - 1];
+    if (r.querySelectorAll('#sheet .wall figure').length !== n || !imgs.slice(0, 4).every(i => i.naturalWidth > 0)) return false;
+    last.scrollIntoView(); for (let t = 0; t < 50 && !(last.naturalWidth > 0); t++) await new Promise(f => setTimeout(f, 100));
+    return last.naturalWidth > 0; }, ALL.length), 'and shows all of them on one sheet, fetching each as it is scrolled to');
   await page.screenshot({path: join(OUT, 'photo-wall.png')});
   await closeModals(); art.posts = []; delete art.ready['sal-up'];
   await press('Drawn'); await sleep(300); await tabTo('here'); v = await view();
@@ -201,11 +243,13 @@ try {
   art.on = false; art.ready = {'diner-day': tagFor('diner-day'), 'rosa-flat': tagFor('rosa-flat')}; art.posts = [];
   v = await at({h: 9, at: 'diner'}, {rosa: met, kow: met}); await sleep(5000); v = await view();
   check(v.scene === 'diner-day' && v.chips.join() === 'rosa-flat,drawn' && art.posts.length === 0, 'with making switched off, what exists is shown and nothing is asked for');
-  art.on = true; art.ready = {}; art.posts = []; art.slow = 150;
+  // all but a sample of every kind already exist, so this takes a minute and not twenty
+  const sample = ALL.filter((k, i) => i % 9 === 0);
+  art.on = true; art.ready = Object.fromEntries(ALL.filter(k => !sample.includes(k)).map(k => [k, tagFor(k)])); art.posts = []; art.peak = 0; art.slow = 150;
   v = await at({h: 10, at: 'diner'}, {rosa: met, kow: met}); await tabTo('you'); await sleep(300);
   check(await press('Make the rest now'), 'You offers to make every photograph now');
-  await page.waitForFunction(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length, {timeout: Math.max(240000, ALL.length * 2600)});
-  check(Object.keys(art.ready).length === ALL.length && art.peak <= 2 && new Set(art.posts).size === art.posts.length, 'and it makes all ' + ALL.length + ', two at a time, each asked for once (' + art.posts.length + ' asks)');
+  await page.waitForFunction(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length, {timeout: Math.max(240000, sample.length * 2600)});
+  check(Object.keys(art.ready).length === ALL.length && art.peak <= 4 && art.peak > 2 && new Set(art.posts).size === art.posts.length && art.posts.length <= sample.length, 'and it makes the ' + sample.length + ' that were missing of ' + ALL.length + ', four at a time, each asked for once (' + art.posts.length + ' asks)');
   art.slow = 1200; art.ready = everything();
 
   console.log('A smaller phone');

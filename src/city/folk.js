@@ -60,6 +60,8 @@ function whenOk(k,w){
     case"pad":ok=inr(S.z.pad,v);break;
     case"hap":ok=hapOn(v);break;
     case"rounds":ok=HS.info().round>=v;break;
+    case"mwins":ok=S.mwins>=v;break;
+    case"bribes":ok=S.bribes>=v;break;
     case"chance":ok=r()<v;break;
     default:ok=false}
     if(!ok)return false}
@@ -102,7 +104,8 @@ function fxDo(k,fx){
 // make it a roll ({base, lvl:{skill: per level}, b: per point of bond}) with a win and a lose branch. A branch (or the choice
 // itself) is {fx, r, then}: effects, a line for the street log and the screen, and panels to play after. pre runs first: a beat,
 // chat or street scene is only marked as used once a choice is made, so a phone that kills the app mid-scene loses nothing.
-function needOk(c){const n=c.need||{};return S.cash>=(c.cost||0)&&(!n.cash||S.cash>=n.cash)&&(!n.en||S.en>=n.en)&&(!n.rep||S.rep>=n.rep)&&(!n.piece||!!S.z.piece)&&(!n.car||!!S.car)&&(!n.lvl||Object.entries(n.lvl).every(([s,v])=>lvl(s)>=v))}
+// A choice that costs nothing never depends on what is in your pocket, so there is always a way out of a scene.
+function needOk(c){const n=c.need||{};return (!c.cost||S.cash>=c.cost)&&(!n.cash||S.cash>=n.cash)&&(!n.en||S.en>=n.en)&&(!n.rep||S.rep>=n.rep)&&(!n.piece||!!S.z.piece)&&(!n.car||!!S.car)&&(!n.lvl||Object.entries(n.lvl).every(([s,v])=>lvl(s)>=v))}
 function choiceOf(k,c,title,after,pre){
   const n=c.need||{},lab=c.t+(c.cost?" · "+$$(c.cost):"")+(n.lvl?" · "+Object.entries(n.lvl).map(([s,v])=>SK[s]+" "+v).join(", "):"")
    +(c.odds&&c.odds.lvl?" · "+Object.keys(c.odds.lvl).map(s=>SK[s]+" "+lvl(s)).join(", "):"");
@@ -122,9 +125,12 @@ function choiceOf(k,c,title,after,pre){
 // ---- greetings ----
 // What you see when you go up to someone: a line for where you stand with them and how their day is going, never the same
 // one twice running. Their own place's line (cast.json) is in the mix when you're there.
+// A line that only makes sense in one place is written {x, at} and said only there; SPOT is where the line in cast.json
+// belongs for people who keep hours in several places.
+const SPOT={pike:"diner",lena:"docks",hale:"docks"};
 function greetOf(k){
-  const p=pp(k),c=P[k],g=LN[k]&&LN[k].greet,st=Math.max(0,stage(k)),pool=(g&&g[st]&&g[st][p.mood]||[]).slice();
-  if(c.mood&&c.mood[p.mood]&&(WHO[S.at]===k||!Object.values(WHO).includes(k)))pool.push(c.mood[p.mood]);
+  const p=pp(k),c=P[k],g=LN[k]&&LN[k].greet,st=Math.max(0,stage(k)),pool=(g&&g[st]&&g[st][p.mood]||[]).filter(x=>typeof x==="string"||inr(S.at,x.at)).map(x=>x.x||x);
+  if(c.mood&&c.mood[p.mood]&&(SPOT[k]?SPOT[k]===S.at:WHO[S.at]===k||!Object.values(WHO).includes(k)))pool.push(c.mood[p.mood]);
   if(!pool.length)return c.mood?c.mood[p.mood]:"";
   let i=Math.floor(r()*pool.length);if(pool.length>1&&i===p.gl)i=(i+1)%pool.length;p.gl=i;return pool[i];
 }
@@ -142,7 +148,7 @@ function chatsFor(k){
 }
 function runChat(k,c){
   const p=pp(k),used=()=>{p.chat=S.day;if(!p.cs.includes(c.id))p.cs.push(c.id);xp("charm")};meet(k);
-  const o={bg:S.at,o:placeOpts(S.at),who:[[k,c.mood||p.mood]]};
+  const o=talkOpts(k,c.mood||p.mood);
   modal(P[k].n,c.line,c.opts.map(x=>choiceOf(k,x,P[k].n,o,used)),0,o);
 }
 
@@ -153,9 +159,14 @@ const BEAT={};
 for(const k in LN)for(const b of (LN[k].beats||[]))BEAT[b.id]=Object.assign({k},b);
 // what each story-scene photograph is of, for the sheet of every photo (artLabel in photo.js)
 const PICNAME={};
-for(const k in LN){const who=P[k]?P[k].n:"The street";
-  for(const b of (LN[k].beats||[]))for(const x of b.scene.concat(...(b.ch||[]).map(c=>[...(c.then||[]),...((c.win||{}).then||[]),...((c.lose||{}).then||[])])))if(x.pic&&!PICNAME[x.pic])PICNAME[x.pic]=who+" · "+(b.label||b.title||"story");
-  for(const d of (LN[k].dates||[]))for(const x of d.scene)if(x.pic&&!PICNAME[x.pic])PICNAME[x.pic]=who+" · date"+(d.plan==="first"?", the first":"")}
+{const after=ch=>(ch||[]).flatMap(c=>[...(c.then||[]),...((c.win||{}).then||[]),...((c.lose||{}).then||[])]);
+ const name=(who,what,ps)=>{let n=0;for(const x of ps)if(x&&x.pic&&!PICNAME[x.pic])PICNAME[x.pic]=who+" · "+what+(++n>1?" · "+n:"")};
+ for(const k in LN){const who=P[k]?P[k].n:"The street",d=LN[k];
+  for(const b of d.beats||[])name(who,b.label||b.title||"story",b.scene.concat(after(b.ch)));
+  for(const x of d.dates||[])name(who,"date"+(x.plan==="first"?", the first":""),x.scene);
+  for(const c of d.chats||[])name(who,"talk",after(c.opts));
+  for(const t of d.texts||[])name(who,"text",after(t.opts));
+  for(const e of d.street||[])name(who,e.t,(e.scene||[]).concat(after(e.ch)))}}
 const beatLive=b=>!S.bt[b.id]&&(!b.k||!P[b.k]||!gone(b.k))&&whenOk(P[b.k]?b.k:null,b.when);
 function folkActs(at,add){
   for(const id in BEAT){const b=BEAT[id];if(b.ev||!inr(at,b.at)||b.h&&!isOpen(b.h,S.h))continue;
@@ -169,6 +180,8 @@ function playBeat(id){
   const b=BEAT[id],k=P[b.k]?b.k:null,used=()=>{if(S.bt[id])return;S.bt[id]=S.day;if(b.cost)S.cash-=b.cost};
   if(k)meet(k);if(b.hrs)tick(b.hrs);if(S.over)return;
   const t=b.title||(k?P[k].n:"");
+  // what follows each choice is asked for too, behind the scene's own panels
+  if(artUse())for(const c of b.ch||[])for(const x of [...(c.then||[]),...((c.win||{}).then||[]),...((c.lose||{}).then||[])])if(x.pic&&artMay(x.pic))artWant(x.pic,40);
   cut(t,b.scene,b.ch&&b.ch.length?b.ch.map(c=>choiceOf(k,c,t,null,used)):[["Go on",used]]);
 }
 EV.beat=id=>{const b=BEAT[id];if(b&&beatLive(b))playBeat(id)};

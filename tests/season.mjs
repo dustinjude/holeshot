@@ -44,21 +44,22 @@ try {
     };
     const click = b => b.dispatchEvent(new MouseEvent('click', {bubbles: true}));
     // close whatever dialog the last season left open, then start a new life
-    for (let i = 0; i < 30 && $('modal').classList.contains('show'); i++) { const ch = [...$('sheet').querySelectorAll('[data-ch]')].filter(b => !b.disabled); click(ch[ch.length - 1]); }
+    for (let i = 0; i < 30 && $('modal').classList.contains('show'); i++) { const ch = [...$('sheet').querySelectorAll('[data-ch]')].filter(b => !b.disabled); if (!ch.length) throw new Error('a dialog left open with no way out: ' + $('sheet').querySelector('h3').textContent + ' / ' + JSON.stringify((s => ({cash: s.cash, over: s.over, day: s.day, en: s.en, loan: s.loan, log: s.log && s.log.slice(0, 6)}))(S()))); click(ch[ch.length - 1]); }
     if (!keep) $('reset').click();
     const out = {days: 0, end: '', stuck: 0, steps: 0, cashAt: {}, heatMax: 0};
     const pickOf = l => l[Math.floor(rnd() * l.length)];
-    let idle = 0, lastDay = 0;
+    let idle = 0, lastDay = 0, last = '';
     for (; out.steps < 60000; out.steps++) {
       const s = S();
       if (s.over) { out.end = s.over; break; }
+      if (!(s.cash >= 0)) { out.stuck = 'cash went to ' + s.cash + ' after: ' + last; break; }
       if (s.day !== lastDay) { lastDay = s.day; out.heatMax = Math.max(out.heatMax, s.heat); if (s.day % 5 === 0) out.cashAt[s.day] = s.cash; }
       if (s.day > 46 && !$('modal').classList.contains('show')) { out.end = 'season'; out.final = s; break; }
       if ($('modal').classList.contains('show')) {
         const h = $('sheet').querySelector('h3').textContent; seen.modals.add(h);
         const ch = [...$('sheet').querySelectorAll('[data-ch]')].filter(b => !b.disabled && !/Start a new life/.test(b.textContent));
         if (!ch.length) { out.stuck = 'modal with no way out: ' + h; break; }
-        click(pickOf(ch)); idle = 0; continue;
+        const pick = pickOf(ch); last = h + ' > ' + pick.textContent + ' (day ' + s.day + ', $' + s.cash + ')'; click(pick); idle = 0; continue;
       }
       // what can be tapped: the place's actions, the faces of whoever is here, and the hustle buttons (post, sign, a delivery shift)
       const acts = [...R.querySelectorAll('[data-a],[data-who],[data-x]')].filter(b => !b.disabled), by = t => acts.find(b => b.dataset.a && b.textContent.includes(t));
@@ -75,7 +76,7 @@ try {
         if (!acts.length || rnd() < .22) { const l = [...R.querySelectorAll('[data-go]')]; go(pickOf(l).dataset.go); if (++idle > 400) { out.stuck = 'nothing to do at ' + s.at + ' day ' + s.day + ' ' + s.h + 'h'; break; } continue; }
         b = pickOf(acts);
       }
-      seen.acts.add(b.textContent.replace(/[\d$,.]+/g, '#').slice(0, 40)); idle = 0; click(b);
+      seen.acts.add(b.textContent.replace(/[\d$,.]+/g, '#').slice(0, 40)); idle = 0; last = b.textContent.slice(0, 60) + ' (day ' + s.day + ', $' + s.cash + ')'; click(b);
     }
     const f = out.final || S();
     out.days = f.day; out.sum = {cash: f.cash, heat: f.heat, rep: f.rep, v: f.z.v, pad: f.z.pad, dexDead: f.z.dexDead, gar: f.gar, friends: Object.values(f.pp).filter(p => p.met && p.t >= 20 && p.b >= 35).length, fol: f.cl.f, spon: Object.keys(f.cl.spon).length, gigs: f.gig.runs, tunes: f.tn.jobs};

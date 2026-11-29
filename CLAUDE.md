@@ -159,7 +159,8 @@ none of them is a character in the city.
   End after 9, a gun (`piece`) that changes how being cornered ends, morning radio (`news()`), and Vance (`S.z.v`, see the
   comment above `noDex`): he wants the docks, Dex can die, and it ends by the book (Kowalski), in fire (allies), or with you
   holding the docks for him. One big score late on, the Second Wind (`bigScore`): a crew that takes a cut, then a run with
-  the bag. The first raid costs a week and half the money; the second is the end.
+  the bag. If Fitz drew the decoy on a napkin with you first (flag `fitz_score`), his decoy takes two patrols off, not one.
+  The first raid costs a week and half the money; the second is the end.
 - **Live lines** (`src/city/talk.js` at `//@talk`, `netlify/functions/talk.mts`, served at `/api/talk`): "Say something in your
   own words" in any conversation. Claude writes the reply in character, through Netlify's AI Gateway, so there is no key in
   the repo or the browser. The rules are in the function: adults, strong language and crime are in; **nothing sexually
@@ -175,7 +176,8 @@ none of them is a character in the city.
 
 The city's places and people are photographs where one exists, and the drawings in art.js everywhere else.
 
-- **What they are.** 105 pictures (`CATALOG` in `netlify/lib/art.mts`; 65 until the third pass): each place by day and by
+- **What they are.** About 650 pictures (`CATALOG` in `netlify/lib/art.mts`): 105 of places and faces, 64 of everyday
+  conversations and one for every panel of every story (478 at the last count; tests/art.mjs prints the numbers). Each place by day and by
   night, four homes (bare studio, furnished studio, one-bedroom, lake house), a block party, fight night, race day and the
   boat show, ten backdrops for dates and missions (pier, Marisol's, the taco truck, a rooftop, the river, county, Hale's boat,
   the precinct, an alley, an apartment), and a portrait of each of the sixteen people in each of four moods plus Vance, the
@@ -185,7 +187,7 @@ The city's places and people are photographs where one exists, and the drawings 
   there is no key anywhere. `POST /api/art-make {key}` (artmake.mts, a background function, because a picture can take longer
   than the 60 seconds an ordinary function gets) makes one picture if nobody has, and keeps it in the site-wide Blobs store
   `art`, which deploy previews and the live site share. **This spends the site's Netlify credits**: about 7 cents a picture,
-  about $5 for all 65, once. The guard rails are in the lib: only listed pictures, each once, a lock, three paid-for answers
+  about $45 for all of them, once. The guard rails are in the lib: only listed pictures, each once, a lock, three paid-for answers
   with no picture in them and a picture is left alone for a week, and `HS_ART=off` stops all making (kept pictures are still
   served). A request the gateway refuses or cannot take costs nothing and is simply tried again later; if the listed models
   are ever retired, the function asks the gateway which picture models it has.
@@ -200,34 +202,45 @@ The city's places and people are photographs where one exists, and the drawings 
   18+ answer, while racing, or with drawings chosen, and four tries in a row that bring nothing stop the asking for a while.
   The scene box (`#scene`, `sceneSync`) stays on the page while the rest of Here is rebuilt, so one photograph dissolves into
   the next; a face that has still to load fades in over the drawing. You has the Photos/Drawn switch (`shc.photo`), a count,
-  the latest failure, "Make the rest now" (every picture at once, about ten minutes with the game open) and a sheet of every
-  picture made (`photoWall`). The map and the icons stay drawn.
-- **Story scenes** (third pass, Dustin's call on Nov 28 2026 to drop "no recognizable people in place photos" for them): one
-  photograph per story beat and per date, of the people of the city in the place, made from the place's photograph plus
-  their portraits as reference pictures (`refs`), so they look like themselves. build.mjs (`scenePics`) picks the first panel
-  with people in it, puts its key (`x-` and a hash of the beat or date id) on the scene's panels as `pic`, and writes
-  `netlify/lib/scenes.json`, which art.mts turns into catalog entries. `make` makes a scene's place and portraits first. The
-  player is never in shot: the camera is their eyes. A beat's photograph is asked for quietly as soon as the beat shows.
+  the latest failure, "Make the rest now" (every picture, four at a time, about 45 minutes with the game open) and a sheet of
+  every picture made (`photoWall`). The map and the icons stay drawn.
+- **Story panels** (third pass, Dustin's call on Nov 28 2026 to drop "no recognizable people in place photos" for them, and
+  later that day to give every panel its own): a photograph for every panel of every story beat, date, street encounter and
+  what follows a choice, of the people of the city in the place. In each scene the first panel in a place is the
+  establishing shot, made from the place's photograph plus the portraits of who is in it as reference pictures (`refs`), so
+  they look like themselves; every later panel in that place is made from that shot (`of` in scenes.json), so the room, the
+  light and the clothes hold still. build.mjs (`scenePics`) puts each panel's key (`x-` and a hash of the scene and the
+  panel's words) on it as `pic`, the establishing shot as `alt` (shown until the panel's own picture exists), and writes
+  `netlify/lib/scenes.json`, which art.mts turns into catalog entries. `make` makes whatever a picture is made from first.
+  The player is never in shot: the camera is their eyes. A scene's panels are asked for as it opens (`cut`), and a picture
+  that arrives while its dialog is open fades in there (`picLate`). Panels at home keep the home's own photograph.
+- **Everyday conversations** (`TALK` in art.mts, `talkPic` in photo.js): a wide photograph of each of the sixteen where they
+  usually are (`t-<person>-<mood>`, the moods edited from the flat one), shown when you talk to them there at the time of
+  day it was taken. Anywhere else a conversation shows the place and the face, as before.
 - **Rules for the prompts.** Every person is an invented adult with a stated age; no real people, no one from the roster, no
   brands or logos, nothing sexual; scenes add fully clothed and nothing suggestive; places other than story scenes still show
   nobody recognizable. tests/art.mjs checks the words; do not loosen them.
 - **Proven and not.** Making works on the live site: the first pictures were made there on Nov 28 2026 (the diner by day
   and night, Rosa, Nia, Dex), about 10 to 15 seconds each, and they are served through the Image CDN as planned. Only the
   diner by day and Rosa's small portrait have been looked at. The rest are made as people play, or all at once from You,
-  "Make the rest now", which Dustin presses himself because it spends his credits. Once all exist, review every one
+  "Make the rest now", which Dustin presses himself because it spends his credits. No story panel or conversation picture
+  had been made or seen when they were merged: whether a later panel really holds its scene's look, and whether people look
+  like their portraits, is unproven. Once all exist, review every one
   (You, "See all") and fix a bad one by changing its prompt. The sandbox still cannot reach the gateway, and deploy previews
   sit behind the Netlify login, so pictures can only be made and seen on the live site.
 
 ### People, conversations and cutaways (third pass)
 
 - **What people say and do is data**: `src/city/lines/<person>.json` (plus `street.json`), read by `folk.js`, checked by
-  `tools/lines-check.mjs` (`npm run test:lines`). Each file has `greet` (opening lines per stage 0-3 and mood), `chats`
+  `tools/lines-check.mjs` (`npm run test:lines`). Each file has `greet` (opening lines per stage 0-3 and mood; a line that
+  only makes sense in one place is `{x, at}` and is said only there), `chats`
   (conversations: `ask`, their `line`, 2-3 replies with reactions and effects; two unused ones show as things to say, one
   counts a day per person, `st -1` ones help you back from "done with you"), `beats` (a personal story arc, each beat a
   cutaway waiting at a place and hour, or `ev` beats that come to you, rolled each morning by `folkDay`), `dates` (people
   with `rom` in cast.json: a first date and two of each plan in `PLANS`), `texts` (joined into `ASK`) and `epi` (epilogue).
   Conditions (`when`) and effects (`fx`) are a fixed vocabulary: `whenOk` and `fxDo` in folk.js are the whole of it, and the
-  checker refuses anything else. Story flags live in `S.f` (name: day set), finished beats in `S.bt`, written street
+  checker refuses anything else. `mwins` (drag wins over Marcus) and `bribes` (envelopes to Kowalski) are conditions, and
+  Sal's collection on Tommy sets `col_tommy`, `col_paid` or `col_warned` from code (`CODEFLAGS` in the checker). Story flags live in `S.f` (name: day set), finished beats in `S.bt`, written street
   encounters' last day in `S.se`; per person `cs` (chats had), `dv` (date scenes seen), `gl` (last greeting), `chat` (day).
 - **Cutaways** (`cut.js`): any dialog can carry a picture (`modal(t, x, ch, lock, o)`, `o = {bg, h, who, o, full}`): one of the
   nine places drawn by `scene()`, or a set drawn by `setArt()` (pier, Marisol's, the taco truck, a rooftop, the river, county,

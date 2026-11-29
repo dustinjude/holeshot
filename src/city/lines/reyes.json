@@ -149,7 +149,8 @@
    "opts": [
     {"t": "\"Tell them the truth.\"", "r": "\"The truth is a cop is seeing somebody she shouldn't. That's not a thing you tell people. That's a thing people find out.\"", "fx": {"t": 2, "b": 2}},
     {"t": "\"Tell them nothing.\"", "r": "\"Nothing it is. I'm very good at nothing. I've practiced on my mother for years.\"", "fx": {"b": 3}}
-   ]}
+   ]},
+  {"id": "reyes_c_saucer", "st": 1, "when": {"bribes": 2, "kowGone": false}, "ask": "\"You keep watching Kowalski's saucer.\"", "line": "\"I watch everything. That's the job.\" Reyes closes the notebook. \"But yes. Twice now his saucer's gone back heavier than it came out, and both times you were sitting close enough to pass the salt.\"", "opts": [{"t": "\"That's a lot to see in a saucer.\"", "r": "\"It's a small diner.\" She finishes her coffee. \"I haven't written it down. I want you to know that. I also want you to know I could.\"", "fx": {"t": 2, "b": 1}}, {"t": "\"What would you do, in his shoes?\"", "r": "She thinks about it, really thinks. \"Twenty-two years in? I don't know. That's what scares me about him. I can see how you'd get there one refill at a time.\"", "fx": {"t": 3, "b": 3}}, {"t": "\"Mind your own saucer.\"", "r": "\"That's the nicest way anyone's told me to back off this week.\" The notebook opens again. She writes one line, and she doesn't hide that she's writing it.", "fx": {"b": -2, "t": -2, "heat": 3}}]}
  ],
  "beats": [
   {"id": "reyes_coffee", "at": "diner", "h": [10, 11], "label": "The cop at the counter", "sub": "Kowalski's partner", "hrs": 1, "when": {"st": 0, "day": 2, "kowGone": false, "notseen": "reyes_desk"},

@@ -34,7 +34,7 @@ async function artList(){
     ART.on=!!m.on;ART.total=+m.total||0;ART.ready=rd;ART.note=m.note&&typeof m.note.why==="string"?m.note:null;
     ART.rest=(Array.isArray(m.rest)?m.rest:[]).filter(k=>/^[a-z0-9-]{3,24}$/.test(k));
     for(const k of Array.isArray(m.gone)?m.gone:[])ART.gone[k]=1;
-    if(news){artSave();artDirty()}
+    if(news){artSave();artDirty();picLate()}
     return m;
   }catch(e){return null}
 }
@@ -78,7 +78,7 @@ function artDirty(){
 
 // ---- asking for pictures ----
 // Every picture a screen would like and does not have goes on the list with a priority; the newest screen's wants go first.
-// Two are asked for at a time. The server takes the request and makes the picture in its own time, so after asking, the city
+// Two are asked for at a time (four once the player asks for all of them). The server takes the request and makes the picture in its own time, so after asking, the city
 // looks at the server's list every few seconds until the picture is there. Nothing is asked for until the player has said
 // they are an adult, while the city is hidden behind a race, or with the drawings chosen.
 function artWant(k,p){
@@ -93,7 +93,9 @@ function artPump(){
   if(!ART.on||!photoOn()||!adult()||document.hidden||host.hidden||navigator.onLine===false)return;
   const now=Date.now(),later=ms=>{clearTimeout(ART.tm);ART.tm=setTimeout(artPump,Math.max(200,ms))};
   if(now<ART.pause)return later(ART.pause-now);
-  while(Object.keys(ART.fly).length<2){
+  // two at a time as the city is played; four when the player has asked for every picture now, so several hundred take
+  // about half an hour and not twice that
+  while(Object.keys(ART.fly).length<(ART.all?4:2)){
     const c=ART.q.filter(x=>x.t<=now).sort((a,b)=>(b.g===ART.gen?1000:0)+b.p-(a.g===ART.gen?1000:0)-a.p)[0];
     if(!c){const nx=Math.min(...ART.q.map(x=>x.t));if(isFinite(nx))later(nx-now);return}
     ART.q.splice(ART.q.indexOf(c),1);artAsk(c);
@@ -194,6 +196,18 @@ function photoFace(k,m,size){
   ART.fresh=true;
   return artImg(use,px,px,"");
 }
+// Everyday conversations: a photograph of each person where they usually are (TALK in netlify/lib/art.mts), one per mood.
+// It is used when you talk to them there at the time of day it was taken; anywhere else the place and their face are shown.
+const TALKAT={rosa:"diner",kow:"diner",nia:"bar",dex:"docks",marcus:"lake",sal:"pawn",june:"gym",tommy:"garage",lena:"docks",fitz:"court",carol:"bar",reyes:"diner",pike:"diner",theo:"lake",benny:"court",hale:"docks"};
+const TALKNIGHT={nia:1,dex:1,lena:1,carol:1,hale:1};
+function talkPic(k,m){
+  if(TALKAT[k]!==S.at||!artUse())return null;
+  const o=placeOpts(S.at);if(o.party||o.fight||o.closed||o.lost||o.vance&&S.at==="docks")return null;   // the picture is of an ordinary day there
+  if(S.at!=="bar"&&(TALKNIGHT[k]?!(dark(S.h)||S.h>=18):dark(S.h)))return null;
+  return {pic:"t-"+k+"-"+(m||"flat"),alt:"t-"+k+"-flat"};
+}
+// A conversation's picture: the place and the face, and the photograph of them there when there is one.
+const talkOpts=(k,m)=>Object.assign({bg:S.at,o:placeOpts(S.at),who:[[k,m]]},talkPic(k,m));
 // Called as each screen is drawn. The everyday pictures (every place by day and night, everyone's ordinary face) are asked for
 // quietly behind whatever is on screen, so the city fills in during the first few minutes anyone plays it.
 function artFrame(){
@@ -202,6 +216,8 @@ function artFrame(){
   const so={pad:S.z.pad,bed:S.home.bed,tv:S.home.tv,fridge:S.home.fridge};
   for(const k in L)for(const h of [12,23])for(const x of sceneKeys(k,h,k==="home"?so:{closed:k==="bar"&&h===12}))artWant(x,k===S.at?30:10);
   for(const k in SITTERS)artWant(k+"-flat",SITTERS[k]?20:5);
+  // whoever is here and can be talked to: their conversation picture, so it is likely there by the time they are tapped
+  for(const k of present(S.at)){const t=talkPic(k,moodOf(k));if(t&&artMay(t.pic))artWant(t.pic,25)}
   if(ART.all)ART.rest.forEach((k,i)=>artWant(k,4-i/100));   // the player asked for all of them: the rest follow, in the server's order
 }
 
@@ -212,20 +228,23 @@ function photoAll(){ART.all=1;ART.fails=0;ART.pause=0;ART.tries={};artKick()}
 const ARTNAME={home0:"Your studio, bare",home0f:"Your studio, furnished",home1:"The one-bedroom",home2:"The lake house"};
 function artLabel(k){
   if(PICNAME[k])return PICNAME[k];
+  if(/^t-/.test(k)){const [,w,m]=k.split("-");return (P[w]?P[w].n:w)+" · talking"+({up:", happy",down:", worried",cold:", cold"}[m]||"")}
   const [a,b]=k.split("-"),what={day:"day",night:"night",flat:"",up:"happy",down:"worried",cold:"cold",party:"block party",fight:"fight night",race:"race day",boat:"boat show"}[b]||b;
   const who=ARTNAME[a]||(L[a]&&L[a].n)||(P[a]&&P[a].n)||SETS[a]||({reyes:"Reyes",vance:"Vance",carol:"Carol",ia:"Internal Affairs",crew:"A crew"})[a]||a;
   return who+(what?" · "+what:"");
 }
 // Every photograph made so far, on one sheet.
 function photoWall(){
-  const ks=Object.keys(ART.ready).filter(artHas),pl=ks.filter(k=>!/-(flat|up|down|cold)$/.test(k)),pe=ks.filter(k=>/-(flat|up|down|cold)$/.test(k));
-  modal("Photos",`<div class="wall">${pl.map(k=>`<figure>${artImg(k,480,270,"")}<figcaption>${artLabel(k)}</figcaption></figure>`).join("")}</div>`
-   +`<div class="wall faces">${pe.map(k=>`<figure><span class="fc pic" style="width:76px;height:76px">${artImg(k,256,256,"")}</span><figcaption>${artLabel(k)}</figcaption></figure>`).join("")}</div>`,[["Close",0]]);
+  const ks=Object.keys(ART.ready).filter(artHas),face=k=>/-(flat|up|down|cold)$/.test(k)&&!/^t-/.test(k),pl=ks.filter(k=>!face(k)),pe=ks.filter(face);
+  // several hundred pictures: the ones off screen are fetched as the sheet is scrolled to them
+  const lazy=h=>h.replace("<img ","<img loading=\"lazy\" ");
+  modal("Photos",`<div class="wall">${pl.map(k=>`<figure>${lazy(artImg(k,480,270,""))}<figcaption>${artLabel(k)}</figcaption></figure>`).join("")}</div>`
+   +`<div class="wall faces">${pe.map(k=>`<figure><span class="fc pic" style="width:76px;height:76px">${lazy(artImg(k,256,256,""))}</span><figcaption>${artLabel(k)}</figcaption></figure>`).join("")}</div>`,[["Close",0]]);
 }
 function photoCard(){
   const n=Object.keys(ART.ready).length,on=photoOn();
   const say=!on?"The drawn city. Switch to Photos for the real thing."
-   :ART.on?(n>=ART.total?"All "+n+" photos are made.":ART.all?n+" of "+ART.total+" photos made. Making the rest now: keep the game open, about "+Math.max(1,Math.ceil((ART.total-n)/6))+" minutes."
+   :ART.on?(n>=ART.total?"All "+n+" photos are made.":ART.all?n+" of "+ART.total+" photos made. Making the rest now: keep the game open, about "+Math.max(1,Math.ceil((ART.total-n)/14))+" minutes."
      :n+" of "+ART.total+" photos made. The rest are made as you play: each takes a few seconds, once, and is kept for everyone.")
    :n?n+" photos. New ones can't be made right now, so anything missing is drawn.":"Photos need the live site and a connection. Until then the city is drawn.";
   return `<section class="card"><h3>${ico("cam")}Pictures<small>${on&&(ART.on||n)?"photos":"drawn"}</small></h3>

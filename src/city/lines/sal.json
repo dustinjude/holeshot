@@ -2,68 +2,68 @@
  "greet": {
   "0": {
    "up": [
-    "Sal looks up from a stack of twenties and smiles like a headwaiter. \"Welcome. Everything here is for sale, including advice, which is the expensive part.\"",
+    {"x": "Sal looks up from a stack of twenties and smiles like a headwaiter. \"Welcome. Everything here is for sale, including advice, which is the expensive part.\"", "at": "pawn"},
     "Sal is whistling something tragic and cheerful at once. \"Buying or selling? Either way, you've found the right man.\"",
-    "\"Come in, come in.\" Sal waves you toward the cases. \"Nothing bites. Except the prices, a little.\""
+    {"x": "\"Come in, come in.\" Sal waves you toward the cases. \"Nothing bites. Except the prices, a little.\"", "at": "pawn"}
    ],
    "flat": [
     "Sal doesn't look up from the watch in his hand. \"One moment. I'm finding out what this watch has been lying about.\"",
-    "Sal turns a tray of rings so the tags face you. \"Browse. Looking is free. Dropping is not.\"",
+    {"x": "Sal turns a tray of rings so the tags face you. \"Browse. Looking is free. Dropping is not.\"", "at": "pawn"},
     "Sal is writing in a ledger in handwriting so perfect it looks printed. He finishes the line before he looks up."
    ],
    "down": [
-    "Sal is wrapping a wedding band in tissue with great care. He holds up one finger, very politely. Somehow it's a threat.",
-    "Sal counts the register twice. \"If you're here to sell me a sad story, I already have one in stock.\"",
+    {"x": "Sal is wrapping a wedding band in tissue with great care. He holds up one finger, very politely. Somehow it's a threat.", "at": "pawn"},
+    {"x": "Sal counts the register twice. \"If you're here to sell me a sad story, I already have one in stock.\"", "at": "pawn"},
     "Sal is very quiet today, and very courteous, which the regulars know to be afraid of."
    ]
   },
   "1": {
    "up": [
-    "\"Ah. My favorite walk-in.\" Sal pulls the stool out from behind the counter for you.",
+    {"x": "\"Ah. My favorite walk-in.\" Sal pulls the stool out from behind the counter for you.", "at": "pawn"},
     "Sal is conducting the big aria with a pen. He doesn't stop. He nods you in on the beat.",
     "\"You're in luck. A man just pawned a trumpet and I'm in a generous mood. That will pass. Quickly, talk.\""
    ],
    "flat": [
-    "Sal nods at you over a guitar he's pricing. \"Look at this. A man brought me his dreams and wanted forty dollars.\"",
+    {"x": "Sal nods at you over a guitar he's pricing. \"Look at this. A man brought me his dreams and wanted forty dollars.\"", "at": "pawn"},
     "\"You again. Good. Repeat business is the only kind I trust.\"",
     "Sal slides the loupe up onto his forehead like a pair of reading glasses. \"Speak. I'm listening and appraising at the same time.\""
    ],
    "down": [
     "Sal's voice is soft on the phone. \"No. No, I understand completely.\" He hangs up and smiles at you. It's a terrible smile.",
-    "Sal polishes the same ring for the third time. \"Some days the city sells me nothing but grief, and grief doesn't move.\"",
+    {"x": "Sal polishes the same ring for the third time. \"Some days the city sells me nothing but grief, and grief doesn't move.\"", "at": "pawn"},
     "\"Forgive me,\" Sal says, \"I'm in a mood. My nephew alphabetized the watches.\""
    ]
   },
   "2": {
    "up": [
-    "Sal comes around the counter to shake your hand with both of his. \"Espresso? I had the machine fixed by a man who owed me.\"",
+    {"x": "Sal comes around the counter to shake your hand with both of his. \"Espresso? I had the machine fixed by a man who owed me.\"", "at": "pawn"},
     "\"There's my associate.\" Sal says the word like he's been saving it.",
-    "Sal is humming and pricing a mandolin at a number that makes you laugh. \"Everybody laughs. Then somebody pays it.\""
+    {"x": "Sal is humming and pricing a mandolin at a number that makes you laugh. \"Everybody laughs. Then somebody pays it.\"", "at": "pawn"}
    ],
    "flat": [
-    "Sal slides out the good stool, the one with the cushion. \"Sit. I want an opinion I don't have to pay for.\"",
+    {"x": "Sal slides out the good stool, the one with the cushion. \"Sit. I want an opinion I don't have to pay for.\"", "at": "pawn"},
     "Sal is reading the obituaries through the loupe. \"Professional interest. Estates.\" He folds the page for you anyway.",
-    "\"Close the door behind you, the cold air is for customers.\" He means you're not one. He means it nicely."
+    {"x": "\"Close the door behind you, the cold air is for customers.\" He means you're not one. He means it nicely.", "at": "pawn"}
    ],
    "down": [
-    "Sal flips the sign to CLOSED when you come in and doesn't explain. He wanted company for ten minutes.",
+    {"x": "Sal flips the sign to CLOSED when you come in and doesn't explain. He wanted company for ten minutes.", "at": "pawn"},
     "\"My sister called,\" Sal says, before you ask. \"Family is a loan you can never call in.\"",
-    "Sal is sitting on the customer's side of his own counter. You've never seen him there. He looks smaller from that side."
+    {"x": "Sal is sitting on the customer's side of his own counter. You've never seen him there. He looks smaller from that side.", "at": "pawn"}
    ]
   },
   "3": {
    "up": [
-    "There's an espresso waiting for you on a saucer with a twist of lemon. \"I took the liberty. I always take the liberty.\"",
-    "\"Enter, stage left,\" Sal announces to the empty shop, and gives you a small, perfect bow.",
+    {"x": "There's an espresso waiting for you on a saucer with a twist of lemon. \"I took the liberty. I always take the liberty.\"", "at": "pawn"},
+    {"x": "\"Enter, stage left,\" Sal announces to the empty shop, and gives you a small, perfect bow.", "at": "pawn"},
     "Sal holds up a gold watch. \"Guess. Within twenty dollars and I'll tell you a secret about Carol.\" You'll never get within twenty dollars."
    ],
    "flat": [
     "Sal hands you the loupe without a word and points at a watch. He wants to know if you can see it yet. You can.",
-    "Sal locks the register when you walk in, then unlocks it again. \"Habit. Not with you.\"",
-    "\"Good. Mind the counter. I have to call my sister and I need someone to roll my eyes at.\""
+    {"x": "Sal locks the register when you walk in, then unlocks it again. \"Habit. Not with you.\"", "at": "pawn"},
+    {"x": "\"Good. Mind the counter. I have to call my sister and I need someone to roll my eyes at.\"", "at": "pawn"}
    ],
    "down": [
-    "Sal pours two small glasses of something from the drawer under the counter. \"Don't tell Carol. She thinks I quit. I did. Today I'm starting again.\"",
+    {"x": "Sal pours two small glasses of something from the drawer under the counter. \"Don't tell Carol. She thinks I quit. I did. Today I'm starting again.\"", "at": "pawn"},
     "Sal doesn't look up, but he moves the stool out with his foot. That's how you know it's bad.",
     "\"Sit with me,\" Sal says. \"Don't talk. Just be someone who isn't selling anything.\""
    ]
@@ -712,7 +712,9 @@
      }
     }
    ]
-  }
+  },
+  {"id": "sal_c_tommy", "st": 0, "when": {"flag": "col_tommy"}, "ask": "\"Tommy paid. We done with that?\"", "line": "\"Done, and done politely, I'm told.\" Sal squares a stack of receipts. \"You know what I liked? He wasn't afraid of you. He was ashamed in front of you. Fear, a man gets over. That other thing collects for years.\"", "opts": [{"t": "\"I didn't enjoy it.\"", "r": "\"Good. The ones who enjoy it get expensive. They start improvising.\" He slides the receipts into a drawer. \"Dislike it and do it well. That's the whole profession.\"", "fx": {"t": 3, "b": 2}}, {"t": "\"Got anything else?\"", "r": "\"Appetite. Wonderful.\" He makes a small note in the ledger, in the perfect handwriting. \"I'll call. Not soon. I like my associates a little hungry.\"", "fx": {"b": 3, "t": 2}}, {"t": "\"Never send me to a friend again.\"", "r": "Sal looks honestly puzzled. \"But that's who pays. A stranger owes you nothing. A friend owes you an explanation.\" He inclines his head. \"Noted, all the same.\"", "fx": {"t": 1, "b": -1}}]},
+  {"id": "sal_c_around", "st": 0, "when": {"flag": "col_warned"}, "ask": "\"You heard about Tommy.\"", "line": "\"I heard he arrived with an envelope before I'd sent anyone to ask. Remarkable timing, for a man who can't find his own reading glasses.\" Sal smiles the pleasant smile. \"Somebody is running a charity out of my collections.\"", "opts": [{"t": "\"You got paid, didn't you?\"", "r": "\"I did. Which is the only reason this is a conversation and not a lesson.\" He straightens his cuffs. \"Next time you want to be kind, be kind with your own afternoon. Not with mine.\"", "fx": {"t": 2, "b": 1}}, {"t": "\"He's an old man, Sal.\"", "r": "\"So am I. Nobody warns me about anything.\" But something in it lands. He's quiet a moment. \"My mother would have liked you. She'd have gone broke in a year, liking people like you.\"", "fx": {"t": 3, "b": 2}}, {"t": "\"I don't know what you mean.\"", "r": "\"Of course.\" He writes a single line in the ledger and blots it. \"I keep a column for things people don't know. It's the longest column in the book.\"", "fx": {"t": -2}}]}
  ],
  "beats": [
   {

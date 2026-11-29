@@ -144,7 +144,8 @@
     {"t": "Put a dollar down. Drink it. Go.", "r": "You drink it standing up. She takes the dollar without touching your fingers. On your way out you hear her say \"thank you\" to nobody in particular.", "fx": {"t": 3}},
     {"t": "Leave a twenty and walk out", "r": "The twenty is back in your jacket pocket before you reach the door. You never saw her move. \"I said a dollar.\"", "fx": {"t": 2, "b": 1}},
     {"t": "\"You can't stay mad forever.\"", "r": "\"Watch me. I've got a diner full of stools and nowhere to be.\"", "fx": {"b": -2}}
-   ]}
+   ]},
+  {"id": "rosa_c_six", "st": 0, "when": {"flag": "col_tommy", "met": "tommy"}, "ask": "\"Has Tommy said anything about me?\"", "line": "\"Tommy hasn't said anything about anything. He ate his eggs standing up and left the toast.\" Rosa wipes the same spot on the counter twice. \"Twenty years that man has never left toast. So you tell me.\"", "opts": [{"t": "Tell her what you did for Sal", "r": "She listens to all of it with the coffee pot in her hand and never pours. \"I told him you were a good kid.\" She sets the pot down. \"I don't like being wrong in my own diner. Go fix it. Then come eat.\"", "fx": {"t": 3, "b": -2}}, {"t": "\"Maybe he wasn't hungry.\"", "r": "\"Maybe.\" She doesn't believe it and doesn't hide it. Your refill comes a little slower than usual, and a little colder.", "fx": {"t": -2, "b": -1}}, {"t": "\"I'll talk to him.\"", "r": "\"Bring him the toast.\" She wraps two slices in foil like it's a peace treaty. \"He won't take an apology. He'll take toast.\"", "fx": {"b": 2, "t": 1}}]}
  ],
  "beats": [
   {"id": "rosa_inventory", "at": "diner", "h": [20, 22], "label": "Help Rosa close up", "sub": "count stock · 2 hrs", "hrs": 2, "when": {"st": 1, "day": 3},

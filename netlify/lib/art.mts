@@ -132,8 +132,32 @@ export const MOODS: Record<string, string> = {
 const SLOOK = "A photorealistic film still from a crime drama, shot on location: full-frame cinema camera, 35mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
 const SRULES = "Everyone in the picture is an invented adult, fully clothed, and nothing in it is sexual or suggestive. Not a real person and not a lookalike of anyone famous. No brand names, logos, license plates or watermarks, and no readable text other than a sign already in the place. Wide 16:9 frame.";
 const FEEL: Record<string, string> = { up: "warm and smiling", flat: "calm, a little guarded", down: "worried and worn out", cold: "cold and hostile" };
-type Scene = { from: string; who: [string, string][]; what: string; night: boolean };
+type Scene = { from: string; of?: string; who: [string, string][]; what: string; night: boolean };
 const SC = SCENES as unknown as Record<string, Scene>;
+const EYES = `The camera is the eyes of the person they are with, who is not in the picture: where the words say "you", that is the camera, so never show that person, their face, hands or body.`;
+
+// ---- everyday conversations ----
+// Walking up to someone where they usually are: one wide photograph of them there, looking at you, and one for each mood
+// made by editing it, so the room and the person hold still while the face changes. from is the place's photograph at the
+// hours they keep; doing is what they are in the middle of. The city shows these in an ordinary conversation at that place.
+const TALK: Record<string, { from: string; doing: string }> = {
+  rosa: { from: "diner-day", doing: "standing behind the diner counter with a glass coffee pot in one hand" },
+  kow: { from: "diner-day", doing: "sitting alone in a booth with a mug of coffee and a folded newspaper in front of him" },
+  nia: { from: "bar-night", doing: "standing behind the bar drying a glass with a white towel" },
+  dex: { from: "docks-night", doing: "standing by a stack of crates with a clipboard under one arm" },
+  marcus: { from: "lake-day", doing: "leaning on the tailgate of a pickup truck at the top of the boat ramp with his arms folded" },
+  sal: { from: "pawn-day", doing: "standing behind the glass counter with a jeweler's loupe in his hand" },
+  june: { from: "gym-day", doing: "leaning on the ropes of the boxing ring with hand wraps on" },
+  tommy: { from: "garage-day", doing: "wiping his hands on a shop rag beside a workbench" },
+  lena: { from: "docks-night", doing: "sitting on a mooring bollard with her boots up on a crate" },
+  fitz: { from: "court-day", doing: "sitting on the bench at the edge of the court with a paper cup in his hand" },
+  carol: { from: "bar-night", doing: "sitting at a small table at the back, squaring a deck of playing cards" },
+  reyes: { from: "diner-day", doing: "standing at the counter writing in a small notebook, a paper coffee cup beside her" },
+  pike: { from: "diner-day", doing: "sitting in a booth with open case files spread on the table and a plate of pie pushed aside" },
+  theo: { from: "lake-day", doing: "crouching on the dock coiling a rope, a small video camera beside him" },
+  benny: { from: "court-day", doing: "leaning out of the serving window of a small white food truck parked at the edge of the court" },
+  hale: { from: "docks-night", doing: "sitting on a folding chair on the dock beside an old houseboat, with a worn leather doctor's bag at his feet" },
+};
 
 export const CATALOG: Record<string, Spec> = { ...PLACES };
 for (const [k, s] of Object.entries(PEOPLE)) {
@@ -141,13 +165,27 @@ for (const [k, s] of Object.entries(PEOPLE)) {
   if (s.moods) for (const [m, look] of Object.entries(MOODS))
     CATALOG[k + "-" + m] = { ar: "1:1", from: k + "-flat", p: `Edit this portrait. It must stay the same invented person: the same face, age, skin, hair, clothes, background, framing and light. Change only the expression: ${m === "up" && s.up || look}. Keep it photorealistic, like the next frame from the same camera. ${PRULES}` };
 }
-for (const [key, sc] of Object.entries(SC)) {
+for (const [k, t] of Object.entries(TALK)) {
+  const s = PEOPLE[k], they = s.g === "her" ? "she" : "he", their = s.g === "her" ? "her" : "his";
+  CATALOG["t-" + k + "-flat"] = { ar: "16:9", from: t.from, refs: [k + "-flat"],
+    p: `${SLOOK} ${WORLD} The place is the one in the first picture: keep it the same place, seen from a natural angle, ${/-night$/.test(t.from) ? "at night" : "by day"}. The person is the one in picture 2: keep exactly the same face, age, skin, hair and clothes. ${they[0].toUpperCase() + they.slice(1)} is ${t.doing}, seen from the waist up a few steps away, and has just looked up at the camera. The camera is the eyes of someone who has walked up to talk, who is not in the picture. ${their[0].toUpperCase() + their.slice(1)} expression is ${s.face || "neutral and watchful, mouth closed"}. Nobody else is close by. ${SRULES}` };
+  for (const [m, look] of Object.entries(MOODS))
+    CATALOG["t-" + k + "-" + m] = { ar: "16:9", from: "t-" + k + "-flat", p: `Edit this film still. It must stay the same place and the same invented person: the same face, age, skin, hair, clothes, pose, framing and light. Change only the expression: ${m === "up" && s.up || look}. Keep it photorealistic, like the next frame from the same camera. ${SRULES}` };
+}
+const person = ([k, m]: [string, string], i: number) => `The ${["first", "second", "third"][i]} person is the one in picture ${i + 2}: keep exactly the same face, age, skin, hair and clothes; here ${PEOPLE[k].g === "her" ? "she" : "he"} looks ${FEEL[m] || FEEL.flat}.`;
+// establishing shots first, so that every picture comes after the one it is made from
+for (const [key, sc] of Object.entries(SC).sort((a, b) => +!!a[1].of - +!!b[1].of)) {
   // the crew is nobody in particular, so its portrait is not given: strangers are drawn as the words describe them
   const who = sc.who.filter(([k]) => PEOPLE[k] && k !== "crew").slice(0, 3);
-  if (!CATALOG[sc.from]) continue;
-  const people = who.map(([k, m], i) => `The ${["first", "second", "third"][i]} person is the one in picture ${i + 2}: keep exactly the same face, age, skin, hair and clothes; here ${PEOPLE[k].g === "her" ? "she" : "he"} looks ${FEEL[m] || FEEL.flat}.`).join(" ");
-  CATALOG[key] = { ar: "16:9", from: sc.from, refs: who.map(([k]) => k + "-flat"),
-    p: `${SLOOK} ${WORLD} The place is the one in the first picture: keep it the same place, seen from a natural angle, ${sc.night ? "at night" : "by day"}. ${people} The camera is the eyes of the person they are with, who is not in the picture: where the words say "you", that is the camera, so never show that person, their face, hands or body. Anyone else the words mention is drawn as they describe. What is happening: ${sc.what} ${SRULES}` };
+  if (!CATALOG[sc.from] || sc.of && !SC[sc.of]) continue;
+  const people = who.map(person).join(" ") || "None of the city's regulars is in this shot.";
+  const refs = who.map(([k]) => k + "-flat");
+  // the establishing shot of a scene is made from the place; a later panel is made from that shot, so the scene holds together
+  CATALOG[key] = !sc.of
+    ? { ar: "16:9", from: sc.from, refs,
+      p: `${SLOOK} ${WORLD} The place is the one in the first picture: keep it the same place, seen from a natural angle, ${sc.night ? "at night" : "by day"}. ${people} ${EYES} Anyone else the words mention is drawn as they describe. What is happening: ${sc.what} ${SRULES}` }
+    : { ar: "16:9", from: sc.of, refs,
+      p: `${SLOOK} Make another shot from the same scene as the first picture, a little later: the same place, the same time of day and light, and anyone who appears in both wearing the same clothes. The camera may have moved. ${people} ${EYES} Anyone else the words mention is drawn as they describe. Someone who is in the first picture but not in these words has left. What is happening now: ${sc.what} ${SRULES}` };
 }
 
 // A picture's tag is a short hash of everything that decides what it looks like: its own words and, for an edited picture,

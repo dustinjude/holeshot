@@ -20,7 +20,7 @@ function lawFor(x){
 let RUN=null,bjIn=0;
 // o: {type:"drop" or "chase", name, site, rev, extra (stars added for this job), done(res)}. The race page takes over until it reports.
 function waterRun(o){
-  const w=lawFor(o.extra);if(o.decoy)w.cops=Math.max(1,w.cops-1);RUN=o;S.race={kind:"run",day:S.day};save();
+  const w=lawFor(o.extra);if(o.decoy)w.cops=Math.max(1,w.cops-(o.decoy===2?2:1));RUN=o;S.race={kind:"run",day:S.day};save();
   HS.open({mode:"run",run:{type:o.type,name:o.name,site:o.site,rev:!!o.rev,laps:1,cops:w.cops,level:w.level,pace:.3+.15*w.level},turn:1+.008*lvl("drive"),top:S.en<40?.98:1,done:runDone,exit:cityBack});
   host.hidden=true;
 }
@@ -332,21 +332,25 @@ Object.assign(EV,{
 // --- the big one ---
 // A gambling boat anchored past the limit. One try. Crew take a cut and shift the odds; the way out is a run with the bag.
 function bigScore(){
+  // Fitz planned his decoy with you weeks ago (the napkin, flag fitz_score in fitz.json): it draws two patrols off, not one,
+  // and it helps a little more on the way in
+  const plan=flagOn("fitz_score")&&pp("fitz").met&&!gone("fitz");
   const go=(lena,fitz)=>()=>{
     const cut=1-(lena?.2:0)-(fitz?.2:0),who=(lena&&fitz?"Lena and Fitz":lena?"Lena":fitz?"Fitz":"nobody"),
      how=(k,p,txt)=>[txt+" · "+SK[k]+" "+lvl(k),()=>{
        S.cash-=500;tick(3);xp(k,2);
-       if(r()>=p+(lena&&k!=="charm"?.14:0)+(fitz?.05:0)){
+       if(r()>=p+(lena&&k!=="charm"?.14:0)+(fitz?plan?.1:.05:0)){
          S.z.big=1;S.en=cl(S.en-40);S.mood=cl(S.mood-15);news("Security on the gaming vessel Second Wind detained a group overnight. The Coast Guard is investigating.");crime(25);
          if(S.over)return;
          return modal("Blown","A pit boss with a radio makes you before you're past the roulette wheel. "+(lena?"Lena puts two of them through a blackjack table buying you the rail. ":"")+"You go over the side into black water with nothing but the $500 you already spent."+(r()<.5?"":" A patrol boat is waiting where you come up."),[["Swim",()=>{if(r()<.45)jail()}]])}
-       waterRun({type:"drop",name:"The Second Wind",site:"stormhead",extra:3,decoy:fitz,done:res=>{
+       waterRun({type:"drop",name:"The Second Wind",site:"stormhead",extra:3,decoy:fitz?plan?2:1:0,done:res=>{
          if(res.ok){
            const p=Math.round(14000*Math.max(.35,res.cargo/100)*cut/100)*100;S.z.big=2;S.cash+=p;S.rep=cl(S.rep+15);S.mood=cl(S.mood+25);
            for(const k of["sal","dex","marcus"])if(pp(k).met&&!gone(k)){bond(k,5);rem(k,"Knows who took the Second Wind")}
            news("The gaming vessel Second Wind was robbed overnight by "+(lena||fitz?"a crew":"a lone thief")+" who escaped by jet ski. The owners decline to say how much was taken.");crime(40);
            if(S.over)return;
-           modal("The Second Wind",(res.cargo>=90?"The bag comes ashore dry. ":"Some of it's floating in the bay for the gulls. ")+(cut<1?"You split it on the hood of the truck by flashlight, "+who+" counting out loud. ":"You count it alone, twice. ")+"Your end is "+$$(p)+". For about a minute nobody says anything, and then everybody's laughing too loud.",[["Count it again",0]]);
+           if(fitz&&plan){bond("fitz",6);trust("fitz",3);rem("fitz","Ran the decoy off the napkin, horn and all")}
+           modal("The Second Wind",(res.cargo>=90?"The bag comes ashore dry. ":"Some of it's floating in the bay for the gulls. ")+(fitz&&plan?"Out past the channel markers a horn that could wake the dead is still going, and a searchlight is waving at nothing: Fitz, on his cousin's tender, being an idiot professionally, with half of Harbor Patrol behind him. ":"")+(cut<1?"You split it on the hood of the truck by flashlight, "+who+" counting out loud. ":"You count it alone, twice. ")+"Your end is "+$$(p)+". For about a minute nobody says anything, and then everybody's laughing too loud.",[["Count it again",0]]);
          }else if(res.how==="quit"){S.z.big=1;crime(20);log("You let the bag go in open water and it sinks like it never happened. "+(cut<1?who+" won't be calling you again.":"Nobody knows but you."))}
          else{S.z.big=1;busted("They found the bag. Pike says not to say anything to anybody, including her.")}
        }})},S.cash<500];
@@ -356,9 +360,9 @@ function bigScore(){
       [S.z.piece?"Come over the stern rail with the piece · Fighting "+lvl("fight"):"Come over the stern rail (you'd need a piece)",how("fight",.42+.1*lvl("fight"),"")[1],!S.z.piece||S.cash<500],
       ["Not tonight",0]])};
   modal("The Second Wind","A gambling boat anchored three miles out, where nobody's laws quite reach. Friday nights the cage holds more cash than Gold Line sees in a year. It costs $500 in gear to try, and you get one try. Who's coming? Each of them takes a fifth.",[
-   ["Lena and Fitz · muscle, and a tender to draw one patrol off",go(1,1)],
+   [plan?"Lena and Fitz · muscle, and the decoy off the napkin: two patrols":"Lena and Fitz · muscle, and a tender to draw one patrol off",go(1,1)],
    ["Lena · she hits like a closing door",go(1,0)],
-   ["Fitz · he runs a decoy on the way out",go(0,1)],
+   [plan?"Fitz · the decoy you drew on a napkin: it pulls two patrols":"Fitz · he runs a decoy on the way out",go(0,1)],
    ["Alone · nobody to pay, nobody to save you",go(0,0)],
    ["Walk away",0]]);
 }

@@ -3,22 +3,22 @@
   "0": {
    "up": ["Pike's circling a typo in a judge's order with real delight. \"Somebody went to law school for this.\"", "Pike looks at you over her glasses. \"You have the face of a future client. That isn't a compliment.\"", "Pike's underlining a transcript and humming. \"Somebody perjured himself in iambic pentameter. Sit if you must.\""],
    "flat": ["Pike's got a phone wedged on her shoulder and a pen moving. She holds up one finger without looking at you.", "\"I bill from the first sentence,\" Pike says, before you've said one.", "Pike glances at you, then at her watch, then back at her file. You've been timed."],
-   "down": ["Pike's rubbing her temples with both thumbs. \"Unless you're bleeding, wait.\"", "Pike's stabbing a salad she doesn't want. \"Whatever it is, the answer's no until it's maybe.\"", "Pike's eating crackers out of her bag for lunch. \"Don't. I know. Sit or don't.\""]
+   "down": ["Pike's rubbing her temples with both thumbs. \"Unless you're bleeding, wait.\"", {"x": "Pike's stabbing a salad she doesn't want. \"Whatever it is, the answer's no until it's maybe.\"", "at": "diner"}, "Pike's eating crackers out of her bag for lunch. \"Don't. I know. Sit or don't.\""]
   },
   "1": {
    "up": ["\"My favorite future client.\" Pike moves a file so you can sit.", "Pike's grinning at a police report. \"The officer spelled suspect four different ways. On one page.\"", "\"Sit. I just made a detective say I don't recall eleven times before ten a.m.\" Pike is glowing."],
-   "flat": ["Pike nods you into the booth. \"Five minutes. I'm counting, and so is the meter.\"", "Pike doesn't look up. \"Still out of jail. Good. Keep it boring.\"", "Pike pushes the creamer at you without looking up. She remembers how you take it. It's unsettling."],
-   "down": ["Pike's pinching the bridge of her nose. \"A judge called me dear today. Sit. Don't call me anything.\"", "\"Lost one,\" Pike says, flat, and pushes the pie at you because she can't finish it.", "Pike's phone buzzes. She turns it face down. \"Whoever that is can be wrong without me for ten minutes.\""]
+   "flat": [{"x": "Pike nods you into the booth. \"Five minutes. I'm counting, and so is the meter.\"", "at": "diner"}, "Pike doesn't look up. \"Still out of jail. Good. Keep it boring.\"", {"x": "Pike pushes the creamer at you without looking up. She remembers how you take it. It's unsettling.", "at": "diner"}],
+   "down": ["Pike's pinching the bridge of her nose. \"A judge called me dear today. Sit. Don't call me anything.\"", {"x": "\"Lost one,\" Pike says, flat, and pushes the pie at you because she can't finish it.", "at": "diner"}, "Pike's phone buzzes. She turns it face down. \"Whoever that is can be wrong without me for ten minutes.\""]
   },
   "2": {
-   "up": ["Pike orders your coffee before you sit. \"It's on the firm. I'm the firm.\"", "\"Good news,\" Pike says. \"Nobody downtown said your name today. I checked.\"", "\"There's my alibi,\" Pike says, which is a joke. Probably."],
-   "flat": ["Pike hands you a file to hold while she eats. You don't read it. She notices you don't.", "\"Sit. Talk. I'll pretend I'm not listening for anything I can use.\"", "Pike's got your name on a sticky note on her file, with nothing written under it. That's good. Empty is good."],
-   "down": ["Pike's looking at a photo of a young man in a cap and gown. It goes back in her bag when she sees you.", "\"Bad day in a good cause,\" Pike says. \"The worst kind.\"", "Pike's shoes are off, her coffee's cold, and she still moves her bag so you can sit."]
+   "up": [{"x": "Pike orders your coffee before you sit. \"It's on the firm. I'm the firm.\"", "at": "diner"}, "\"Good news,\" Pike says. \"Nobody downtown said your name today. I checked.\"", "\"There's my alibi,\" Pike says, which is a joke. Probably."],
+   "flat": [{"x": "Pike hands you a file to hold while she eats. You don't read it. She notices you don't.", "at": "diner"}, "\"Sit. Talk. I'll pretend I'm not listening for anything I can use.\"", "Pike's got your name on a sticky note on her file, with nothing written under it. That's good. Empty is good."],
+   "down": ["Pike's looking at a photo of a young man in a cap and gown. It goes back in her bag when she sees you.", "\"Bad day in a good cause,\" Pike says. \"The worst kind.\"", {"x": "Pike's shoes are off, her coffee's cold, and she still moves her bag so you can sit.", "at": "diner"}]
   },
   "3": {
-   "up": ["Pike waves you in with her fork. \"I told a sergeant today you were my most promising client. He went pale.\"", "Pike is laughing before you sit down. Pike doesn't laugh. Something wonderful happened to someone terrible.", "Pike has ordered for you. She's ordered correctly. She's insufferable about it."],
-   "flat": ["Pike slides half her pie across without discussing it.", "\"There you are. Sit. Tell me something that isn't evidence.\"", "\"Sit. Habeas brought me a lizard this morning. Alive. We're not speaking.\""],
-   "down": ["Pike's quiet, which you've never seen. She turns her cup in slow circles and doesn't drink from it.", "\"Stay a minute,\" Pike says. \"I won't bill you for it. Don't bill me.\"", "Pike's looking out the window at nothing. \"Tell me you've had a boring week. Lie if you have to.\""]
+   "up": [{"x": "Pike waves you in with her fork. \"I told a sergeant today you were my most promising client. He went pale.\"", "at": "diner"}, "Pike is laughing before you sit down. Pike doesn't laugh. Something wonderful happened to someone terrible.", {"x": "Pike has ordered for you. She's ordered correctly. She's insufferable about it.", "at": "diner"}],
+   "flat": [{"x": "Pike slides half her pie across without discussing it.", "at": "diner"}, "\"There you are. Sit. Tell me something that isn't evidence.\"", "\"Sit. Habeas brought me a lizard this morning. Alive. We're not speaking.\""],
+   "down": [{"x": "Pike's quiet, which you've never seen. She turns her cup in slow circles and doesn't drink from it.", "at": "diner"}, "\"Stay a minute,\" Pike says. \"I won't bill you for it. Don't bill me.\"", "Pike's looking out the window at nothing. \"Tell me you've had a boring week. Lie if you have to.\""]
   }
  },
  "chats": [
@@ -140,7 +140,8 @@
    "opts": [
     {"t": "\"I'll visit you at the old lawyers' home.\"", "r": "\"Bring files. Real ones. I'll be bored by Tuesday.\"", "fx": {"b": 4}},
     {"t": "\"You could teach.\"", "r": "\"I do teach. You're the class. You're not doing great.\" She says it fondly, which is a first.", "fx": {"b": 3, "t": 2}}
-   ]}
+   ]},
+  {"id": "pike_c_env", "st": 1, "when": {"bribes": 1}, "ask": "\"Hypothetically. Paying off a cop.\"", "line": "\"Stop.\" Pike holds up a hand without looking up. \"Hypothetically is the most expensive word in the language. People say it right before they tell me something I then have to un-know.\" She caps her pen. \"Go on. Carefully.\"", "opts": [{"t": "\"What does it cost, if it comes out?\"", "r": "\"Him? His pension and his name. You? You become the witness, which is worse, because witnesses have to show up on time.\" She uncaps the pen. \"If a woman in a gray suit ever sits down across from you, order nothing and call me.\"", "fx": {"t": 3, "b": 1}}, {"t": "\"Forget I said anything.\"", "r": "\"Forgotten. I'm excellent at it. I've forgotten things that would curl your hair.\" She goes back to her file. \"That's on the house. The forgetting. The advice was going to be forty dollars.\"", "fx": {"b": 2}}, {"t": "\"Everybody does it.\"", "r": "\"Everybody does. And every one of them thinks the envelope is the end of the conversation.\" She looks at you over her glasses. \"It's a subscription.\"", "fx": {"t": 2, "b": 2}}]}
  ],
  "beats": [
   {"id": "pike_free", "at": "diner", "h": [12, 14], "label": "Pike's working a case over pie", "sub": "a free one · 1 hr", "hrs": 1, "when": {"st": 1, "met": "nia", "day": 5},

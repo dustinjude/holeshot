@@ -98,9 +98,16 @@ function setArt(k,h){
 // The picture for a panel: the drawing, with the photograph of the place laid over it when there is one.
 function picHTML(o){
   const bg=o.bg,h=o.h==null?S.h:o.h;
+  PICPEND="";
   if(bg==="black")return setArt("black",h);
-  // a story scene's own photograph: the people in the place (see scenePics in build.mjs)
-  if(o.pic&&artUse()&&artMay(o.pic)){artWant(o.pic,99);if(artHas(o.pic))return (L[bg]?scene(bg,h,o.o||placeOpts(bg)):setArt(SETS[bg]!==undefined?bg:"alley",h))+artImg(o.pic,960,640,"cine-img scn")}
+  // a panel's own photograph: the people in the place (see scenePics in build.mjs, and talkPic in photo.js). Until it has been
+  // made, the scene's establishing shot (alt) stands in; PICPEND names the one still to come, so it can be laid in when it arrives.
+  if(o.pic&&artUse()&&(o.dn==null||!!o.dn===dark(h))&&(artMay(o.pic)||o.alt&&artHas(o.alt))){
+    if(artMay(o.pic))artWant(o.pic,99);
+    const use=artHas(o.pic)?o.pic:o.alt&&artHas(o.alt)?o.alt:"";
+    if(use!==o.pic&&artMay(o.pic))PICPEND=o.pic;
+    if(use)return (L[bg]?scene(bg,h,o.o||(bg===S.at?placeOpts(bg):{})):setArt(SETS[bg]!==undefined?bg:"alley",h))+artImg(use,960,640,"cine-img scn");
+  }
   // a place without options of its own is shown as it is now: your home furnished, the party on, the chop shop running
   if(L[bg]){const so=o.o||(bg===S.at||bg==="home"?placeOpts(bg):{}),ph=photoPick(bg,h,so);
     return scene(bg,h,so)+(ph?artImg(ph.k,960,720,"cine-img"+ph.fx):"")+(ph&&ph.tint?`<i class="tint ${ph.tint}"></i>`:"")}
@@ -108,11 +115,21 @@ function picHTML(o){
   let ph="";if(artUse()&&key&&fits&&artMay(key)){artWant(key,95);if(artHas(key))ph=artImg(key,960,720,"cine-img")}
   return setArt(SETS[bg]!==undefined?bg:"alley",h)+ph;
 }
+let PICPEND="";
+// The photograph the open dialog was waiting for has been made: lay it over what is showing, and it fades in.
+function picLate(){
+  const c=$("sheet").querySelector(".cpic[data-pend]");if(!c||!open())return;
+  const k=c.dataset.pend;if(!artHas(k))return;
+  c.removeAttribute("data-pend");
+  const t=document.createElement("template");t.innerHTML=artImg(k,960,640,"cine-img scn");
+  c.insertBefore(t.content.firstChild,c.querySelector(".cwho"));
+}
 // What a picture dialog shows above its words: the picture, and the faces of who is in it along the bottom.
 function cineHead(o){
   const w=(o.who||[]).filter(x=>x&&(P[x[0]]||FACE[x[0]])).slice(0,3),n=w.length;
   const fs=(o.full?1.2:1)*(n>=3?76:n===2?92:104);
-  return `<div class="cpic${o.bg==="black"?" blk":""}">${picHTML(o)}${n?`<div class="cwho n${n}">${w.map(([k,m])=>`<span>${face(k,m||(P[k]?moodOf(k):"flat"),fs)}<b>${P[k]?P[k].n:({reyes:"Reyes",vance:"Vance",lena:"Lena",fitz:"Fitz",carol:"Carol",ia:"Internal Affairs",crew:"",you:"You"})[k]||""}</b></span>`).join("")}</div>`:""}</div>`;
+  const pic=picHTML(o);
+  return `<div class="cpic${o.bg==="black"?" blk":""}"${PICPEND?` data-pend="${PICPEND}"`:""}>${pic}${n?`<div class="cwho n${n}">${w.map(([k,m])=>`<span>${face(k,m||(P[k]?moodOf(k):"flat"),fs)}<b>${P[k]?P[k].n:({reyes:"Reyes",vance:"Vance",lena:"Lena",fitz:"Fitz",carol:"Carol",ia:"Internal Affairs",crew:"",you:"You"})[k]||""}</b></span>`).join("")}</div>`:""}</div>`;
 }
 // The words of a panel: narration, then who says what.
 const nm=k=>k==="you"?"You":P[k]?P[k].n:({reyes:"Reyes",vance:"Vance",ia:"Gray suit",crew:"Him"})[k]||"";
@@ -126,6 +143,8 @@ function panelText(pn){
 // Each step is an ordinary dialog, so a choice can open the next one and anything queued waits until the scene is over.
 function cut(t,panels,end,lock){
   panels=(panels||[]).filter(Boolean);if(!panels.length){if(end&&end.length)modal(t,"",end,lock);return}
+  // every panel's photograph is asked for as the scene opens, in order, so the later ones are being made while the first are read
+  if(artUse())panels.forEach((p,i)=>{if(p.pic&&artMay(p.pic)&&(p.dn==null||!!p.dn===dark(p.h==null?S.h:p.h)))artWant(p.pic,90-i)});
   const run=i=>{const pn=panels[i],last=i===panels.length-1;
     const ch=last?(end&&end.length?end:[["Go on",0]]):[["Skip",()=>run(panels.length-1)],["Next",()=>run(i+1)]];
     modal(t,panelText(pn),ch,i===0&&lock,Object.assign({full:1},pn))};

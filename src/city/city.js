@@ -201,7 +201,7 @@ function hang(k,free){
   if(c.rom&&p.rom<2||p.rom===4)ch.push(["Flirt",()=>talk(k,"flirt")]);
   if(!p.gift)ch.push([c.treat[0]+" · $"+c.treat[1],()=>{S.cash-=c.treat[1];p.gift=1;bond(k,p.mood==="down"?6:4);log(c.treat[0]+". "+c.n+(p.mood==="down"?" needed that more than "+c.g+" lets on.":" pretends it's no big deal."))},S.cash<c.treat[1]]);
   if(p.t<45)ch.push(["Try to make it right",()=>amends(k)]);
-  modal(c.n,greetOf(k)+(S.heat>=50&&STRAIGHT.includes(k)?" "+c.n+" lowers "+(c.g==="she"?"her":"his")+" voice. \"People have been asking about you.\"":""),ch.concat([["Leave it there",0]]),0,{bg:S.at,o:placeOpts(S.at),who:[[k,moodOf(k)]]});
+  modal(c.n,greetOf(k)+(S.heat>=50&&STRAIGHT.includes(k)?" "+c.n+" lowers "+(c.g==="she"?"her":"his")+" voice. \"People have been asking about you.\"":""),ch.concat([["Leave it there",0]]),0,talkOpts(k,moodOf(k)));
 }
 function talk(k,how){
   const p=pp(k),c=P[k],m=p.mood,ch=lvl("charm")>=4?2:lvl("charm")>=2?1:0;xp("charm");
@@ -258,9 +258,9 @@ function rosaStory(){const can=lvl("charm")>=2||S.rep>=25;
 }
 function salCollect(){
   modal("Sal","\"Tommy. From the garage. Six hundred, two weeks late. He's old, so be polite. But be clear.\"",[
-   ["Collect from Tommy",()=>{S.cash+=300;bond("sal",8);trust("sal",8);scar("tommy",30,15);bond("tommy",-15);rem("tommy","You shook him down for Sal");rem("sal","You collected from Tommy");gossip("tommy",-10,"you leaned on Tommy for Sal");log("Tommy counts it out of the register without looking at you. \"Rosa said you were a good kid.\"");crime(5)}],
-   ["Pay Tommy's $600 yourself",()=>{S.cash-=600;bond("sal",3);trust("sal",4);S.covered=S.day+2;rem("sal","You paid another man's debt");log("Sal takes your money and squints. \"You're either a saint or an idiot. I don't lend to either.\"")},S.cash<600],
-   ["Warn Tommy and tell Sal no",()=>{bond("tommy",8);trust("tommy",10);bond("sal",-5);trust("sal",-8);rem("tommy","You warned him about Sal");rem("sal","You went around him to Tommy");log("Tommy goes pale, then nods. \"I'll handle it. Thanks for not being that guy.\"")}]]);
+   ["Collect from Tommy",()=>{S.cash+=300;bond("sal",8);trust("sal",8);scar("tommy",30,15);bond("tommy",-15);rem("tommy","You shook him down for Sal");rem("sal","You collected from Tommy");S.f.col_tommy=S.day;gossip("tommy",-10,"you leaned on Tommy for Sal");log("Tommy counts it out of the register without looking at you. \"Rosa said you were a good kid.\"");crime(5)}],
+   ["Pay Tommy's $600 yourself",()=>{S.cash-=600;bond("sal",3);trust("sal",4);S.covered=S.day+2;S.f.col_paid=S.day;rem("sal","You paid another man's debt");log("Sal takes your money and squints. \"You're either a saint or an idiot. I don't lend to either.\"")},S.cash<600],
+   ["Warn Tommy and tell Sal no",()=>{bond("tommy",8);trust("tommy",10);bond("sal",-5);trust("sal",-8);rem("tommy","You warned him about Sal");rem("sal","You went around him to Tommy");S.f.col_warned=S.day;log("Tommy goes pale, then nods. \"I'll handle it. Thanks for not being that guy.\"")}]]);
 }
 function openBag(){
   modal("Dex's bag","Two grand in rubber bands. Under it, a notebook: dates, license plates, and a badge number in the margin. You've seen that badge number on a flashlight.",[
@@ -294,7 +294,7 @@ function A(){const a=[],add=(n,s,ok,fn,hot)=>a.push({n,s,ok,fn,hot}),at=S.at,H=S
     add("Run pickup games","2 hrs",S.en>=25,()=>{S.en=cl(S.en-20);S.mood=cl(S.mood+15);S.rep=cl(S.rep+2);tick(2);const w=["marcus","june","nia","tommy"].filter(k=>pp(k).met&&stage(k)>=0);
       if(w.length&&r()<.35){const k=pick(w);bond(k,3);meet(k);log(P[k].n+" shows up"+(k==="tommy"?" to heckle from a lawn chair. It's the happiest you've seen him.":" and you run twos together. You two don't lose."))}
       else if(r()<.5){clip("court",1,"Game winner at the court");log("You hit the game winner over some guy's outstretched hand. He won't stop talking about it. Neither will you.")}else log("You get cooked in the post. Still fun.")});
-    add("Play one-on-one for money","$50 · 1 hr",S.cash>=50&&S.en>=15,()=>{S.en=cl(S.en-15);tick(1);if(r()<.45+S.rep/250){S.cash+=50;S.rep=cl(S.rep+1);log("Game point, step-back, cash. +$50.")}else{S.cash-=50;log("He banks in a prayer from the hash mark. There goes $50.")}});
+    add("Play one-on-one for money","$50 · 1 hr",S.cash>=50&&S.en>=15,()=>{S.en=cl(S.en-15);tick(1);if(r()<.45+S.rep/250){S.cash+=50;S.rep=cl(S.rep+1);log("Game point, step-back, cash. +$50.")}else{S.cash=Math.max(0,S.cash-50);log("He banks in a prayer from the hash mark. There goes $50.")}});   // the hour can run past midnight and rent, so the fifty may not all be there
   }
   if(at==="bar"){const N=pp("nia"),fd=stage("nia")>=2&&S.drank!==S.day;
     add("Have a drink",(fd?"first one's on Nia":"$12")+" · 1 hr",fd||S.cash>=12,()=>{if(fd)S.drank=S.day;else S.cash-=12;S.mood=cl(S.mood+15);S.en=cl(S.en-8);tick(1);log("Whiskey, neat, jukebox playing something older than you are.")});

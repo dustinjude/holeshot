@@ -49,7 +49,9 @@ const keysOnly = (f, where, o, allowed) => { for (const k in o) if (!allowed.inc
 
 const WHEN = ['st', 'stx', 'b', 'bx', 't', 'tx', 'rom', 'know', 'mood', 'day', 'dayx', 'h', 'at', 'heat', 'heatx', 'cash', 'rep', 'repx', 'pmood',
   'flag', 'noflag', 'since', 'met', 'notmet', 'with', 'seen', 'notseen', 'q', 'lvl', 'sto', 'stox', 'romo', 'gar', 'car', 'chop', 'piece',
-  'kowGone', 'dexDead', 'booked', 'nurse', 'dove', 'v', 'pad', 'hap', 'rounds', 'chance'];
+  'kowGone', 'dexDead', 'booked', 'nurse', 'dove', 'v', 'pad', 'hap', 'rounds', 'mwins', 'bribes', 'chance'];
+// flags the city's own code sets (salCollect in city.js), which the written lines may read
+const CODEFLAGS = ['col_tommy', 'col_paid', 'col_warned'];
 const Q = {rosa: [0, 1, 2, 3, 5], nia: [0, 1, 2, 3, 4], june: [0, 1, 2], marcus: [0, 2, 3, 4], dex: [0, 2, 3]};
 function when(f, where, w, chanceOk) {
   if (w == null) return;
@@ -67,6 +69,7 @@ function when(f, where, w, chanceOk) {
     if (['flag', 'noflag'].includes(k)) [].concat(v).forEach(x => ID.test(x) || err(f, where, `bad flag "${x}"`));
     if (k === 'chance' && !chanceOk) err(f, where, 'chance is only for texts and the street (it would flicker on the map)');
     if (['st', 'stx'].includes(k) && !(Number.isInteger(v) && v >= -1 && v <= 3)) err(f, where, `${k} must be -1 to 3`);
+    if (['mwins', 'bribes'].includes(k) && !(Number.isInteger(v) && v >= 1 && v <= 9)) err(f, where, `${k} is a count, 1 to 9`);
   }
 }
 const FX = ['b', 't', 'scar', 'bk', 'tk', 'cash', 'heat', 'rep', 'mood', 'en', 'food', 'pmood', 'flag', 'unflag', 'mem', 'memk', 'gossip', 'rom', 'xp', 'log', 'news', 'did', 'meet', 'hrs', 'sleep'];
@@ -162,7 +165,13 @@ for (const f of list) {
   for (const st of ['0', '1', '2', '3']) for (const m of ['up', 'flat', 'down']) {
     const a = (g[st] || {})[m];
     if (!Array.isArray(a) || a.length < 1 || a.length > 5) err(f, `greet.${st}.${m}`, 'needs 1 to 5 lines');
-    else a.forEach((x, i) => { text(f, `greet.${st}.${m}[${i}]`, x, 240); gn++; });
+    else {
+      // a line tied to a place is {x, at}; every stage and mood needs at least one that can be said anywhere
+      a.forEach((x, i) => { const w = `greet.${st}.${m}[${i}]`; gn++;
+        if (x && typeof x === 'object') { keysOnly(f, w, x, ['x', 'at']); text(f, w, x.x, 240); const at = [].concat(x.at || []); if (!at.length) err(f, w, 'a greeting written as {x, at} needs at'); at.forEach(p => PLACES.includes(p) || err(f, w, `unknown place "${p}"`)); }
+        else text(f, w, x, 240); });
+      if (!a.some(x => typeof x === 'string')) err(f, `greet.${st}.${m}`, 'needs at least one line that is not tied to a place');
+    }
   }
   (d.chats || []).forEach((c, i) => {
     const w = `chats[${i}]`;
@@ -221,7 +230,7 @@ for (const f of list) {
     if (k === 'when' && v && v.since) Object.keys(v.since).forEach(x => read.push([x, path]));
     walk(v, path); } };
   for (const f of list) { try { walk(JSON.parse(readFileSync(f, 'utf8')), basename(f)); } catch (e) {} }
-  if (!files.length) for (const [x, p] of read) if (!set.has(x)) { bad++; console.log(`${p}: flag "${x}" is read but never set by any file`); }
+  if (!files.length) for (const [x, p] of read) if (!set.has(x) && !CODEFLAGS.includes(x)) { bad++; console.log(`${p}: flag "${x}" is read but never set by any file`); }
 }
 if (STATS) for (const [k, s] of stats) console.log(k.padEnd(8), s);
 console.log(bad ? `${bad} problem${bad > 1 ? 's' : ''}` : `lines ok (${list.length} file${list.length > 1 ? 's' : ''})`);

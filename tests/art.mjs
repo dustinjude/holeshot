@@ -43,9 +43,9 @@ const model = (how = {}) => {
 };
 
 console.log('The list');
-const keys = Object.keys(CATALOG), scenes = keys.filter(k => /^x-/.test(k)), places = keys.filter(k => CATALOG[k].ar === '16:9' && !/^x-/.test(k)), faces = keys.filter(k => CATALOG[k].ar === '1:1');
-const TOTAL = 105 + scenes.length;
-check(keys.length === TOTAL && places.length === 38 && faces.length === 67, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${scenes.length} story scenes`);
+const keys = Object.keys(CATALOG), scenes = keys.filter(k => /^x-/.test(k)), talks = keys.filter(k => /^t-/.test(k)), places = keys.filter(k => CATALOG[k].ar === '16:9' && !/^[xt]-/.test(k)), faces = keys.filter(k => CATALOG[k].ar === '1:1');
+const TOTAL = 105 + talks.length + scenes.length;
+check(keys.length === TOTAL && places.length === 38 && faces.length === 67 && talks.length === 64, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${talks.length} of conversations, ${scenes.length} story panels`);
 check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
 check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the sixteen people of the city has a picture for every mood');
 check(['pier', 'rest', 'truck', 'roof', 'river', 'alley', 'apt', 'boat'].every(p => CATALOG[p + '-night']) && CATALOG['county-day'] && CATALOG['office-day'], 'every backdrop for dates and missions has a picture');
@@ -53,7 +53,7 @@ check(keys.every(k => !CATALOG[k].from || CATALOG[CATALOG[k].from]) && keys.ever
 check(new Set(keys.map(tagOf)).size > 40 && tagOf('diner-night') !== tagOf('diner-day') && tagOf('rosa-up') !== tagOf('nia-up'), 'tags differ between pictures, and an edit of one person is not an edit of another');
 check(keys.every(k => /^[a-z0-9-]{3,24}$/.test(k)), 'names are safe to put in an address');
 // what the prompts must and must not say
-const real = /vanjae|vaylon|ramgeet|garrett|loftin|mclean|macclugage|dustin|charrier|deven|tory\b|andre\b|\bgj\b/i;
+const real = /vanjae|vaylon|ramgeet|garrett|loftin|mclean|macclugage|dustin|charrier|deven|\btory\b|andre\b|\bgj\b/i;   // whole word, so "story" and "history" in a panel are not Tory
 const brand = /yamaha|sea-?doo|kawasaki|monster|red bull|nike|adidas|coca|pepsi|ford\b|chevy|toyota|honda/i;
 const lewd = /nude|naked|lingerie|bikini|sexy|seductive|cleavage|topless|underwear/i;
 check(keys.every(k => !real.test(CATALOG[k].p)), 'no racer from the real roster is in any prompt');
@@ -63,7 +63,11 @@ const firsts = faces.filter(k => /-flat$/.test(k));
 check(firsts.every(k => { const a = /\bof (\d\d)\b/.exec(CATALOG[k].p); return a && +a[1] >= 25 && /invented adult/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p); }), 'every person is an invented adult with a stated age of 25 or more');
 check(faces.filter(k => CATALOG[k].from).every(k => /same invented person/.test(CATALOG[k].p) && /Change only the expression/.test(CATALOG[k].p) && CATALOG[k].from === k.split('-')[0] + '-flat'), 'a mood is an edit of the same person that changes only the expression');
 check(places.every(k => /nobody recognizable/.test(CATALOG[k].p)), 'no place shows a recognizable person');
-check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && places.includes(s.from) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /invented adult, fully clothed/.test(s.p) && /nothing in it is sexual or suggestive/.test(s.p) && /Not a real person/.test(s.p) && /who is not in the picture/.test(s.p); }), 'a story scene is made from its place and its people\'s portraits, all adults, fully clothed, nothing sexual, and the player out of shot');
+check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && (places.includes(s.from) || scenes.includes(s.from) && places.includes(CATALOG[s.from].from)) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /invented adult, fully clothed/.test(s.p) && /nothing in it is sexual or suggestive/.test(s.p) && /Not a real person/.test(s.p) && /who is not in the picture/.test(s.p); }), 'a story panel is made from its place, or from its scene\'s first shot, and its people\'s portraits: all adults, fully clothed, nothing sexual, and the player out of shot');
+check(scenes.some(k => scenes.includes(CATALOG[k].from)) && scenes.filter(k => scenes.includes(CATALOG[k].from)).every(k => /same scene as the first picture/.test(CATALOG[k].p) && keys.indexOf(CATALOG[k].from) < keys.indexOf(k)), 'a later panel is another shot of the same scene, listed after the shot it is made from');
+const people16 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale'];
+check(people16.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }) && talks.every(k => /invented adult, fully clothed/.test(CATALOG[k].p) && /nothing in it is sexual or suggestive/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p)),
+  'each of the sixteen has a conversation picture where they usually are, made from the place and their portrait, and one per mood edited from it');
 check(scenes.every(k => !CATALOG[k].refs.length || tagOf(k) !== tagOf(CATALOG[k].refs[0])), 'a scene has its own tag, which follows its portraits');
 
 console.log('Making and keeping');
@@ -109,7 +113,7 @@ await st.setJSON(lock, {t: now - 10_000});
 r = await make('lake-day', {store: st, gen: g, on: true, now});
 check(r.body.wait && !g.calls.length, 'a lock ten seconds old is respected');
 let mf = await manifest(st, true, now);
-check(mf.busy.filter(k => !/^x-/.test(k)).join() === 'lake-night,lake-race,lake-boat,lake-day'.split(',').sort((a, b) => Object.keys(CATALOG).indexOf(a) - Object.keys(CATALOG).indexOf(b)).join() && !mf.gone.length, 'while it is being made, it and everything edited from it are reported busy: ' + mf.busy.join(', '));
+check(mf.busy.filter(k => !/^[xt]-/.test(k)).join() === 'lake-night,lake-race,lake-boat,lake-day'.split(',').sort((a, b) => Object.keys(CATALOG).indexOf(a) - Object.keys(CATALOG).indexOf(b)).join() && !mf.gone.length, 'while it is being made, it and everything edited from it are reported busy: ' + mf.busy.join(', '));
 r = await make('lake-day', {store: st, gen: g, on: true, now: now + 100_000});
 check(r.body.wait && !g.calls.length, 'a lock is still respected after 100 seconds, which a slow picture can take');
 r = await make('lake-day', {store: st, gen: g, on: true, now: now + 200_000});
@@ -122,7 +126,7 @@ check(tries.join(' ') === '200wait 200wait 410gone 410gone 410gone' && g.calls.l
 r = await make('bar-day', {store: st, gen: g, on: true, now: now + 9});
 check(r.status === 410 && g.calls.length === 3, 'a picture edited from one that has failed is given up on too');
 mf = await manifest(st, true, now + 10);
-check(mf.gone.filter(k => !/^x-/.test(k)).join() === 'bar-night,bar-day' && Object.keys(CATALOG).filter(k => /^x-/.test(k) && ['bar-night', 'bar-day'].includes(CATALOG[k].from)).every(k => mf.gone.includes(k)) && !mf.busy.length && !mf.ready['bar-night'], 'the list reports it, and what is edited from it, as given up on');
+check(mf.gone.filter(k => !/^[xt]-/.test(k)).join() === 'bar-night,bar-day' && Object.keys(CATALOG).filter(k => /^x-/.test(k) && ['bar-night', 'bar-day'].includes(CATALOG[k].from)).every(k => mf.gone.includes(k)) && !mf.busy.length && !mf.ready['bar-night'], 'the list reports it, and what is edited from it, as given up on');
 r = await make('bar-night', {store: st, gen: model(), on: true, now: now + 8 * 864e5});
 check(r.body.ok, 'after a week it is tried again');
 st = new Store(); g = model({err: new GenError('the gateway is rate-limited', true, 60)});
