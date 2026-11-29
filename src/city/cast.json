@@ -340,5 +340,261 @@
   ],
   "cold": "Hale doesn't open the door all the way. \"I'm closed. Go to a hospital.\"",
   "v": "Fifty-seven, a struck-off ER doctor who stitches people up on his houseboat at the docks. Calm, precise, gently sardonic, tired. Talks like a doctor delivering news: clear and kind. Will not lie about how bad something is."
+ },
+ "winnie": {
+  "n": "Winnie",
+  "role": "runs the laundromat, your landlady",
+  "g": "she",
+  "treat": [
+   "Bring her a roll of quarters and a crossword",
+   5
+  ],
+  "mood": {
+   "up": "Winnie's folding somebody else's sheets into perfect squares and singing along to the oldies station.",
+   "flat": "Winnie's feeding quarters into the change machine and listening to every conversation in the room.",
+   "down": "Winnie's sitting on the folding table with her shoes off, watching one dryer go round."
+  },
+  "know": [
+   "She bought the Spin Cycle with a settlement from the cannery, the year it closed. She owns the building, including your ceiling.",
+   "She knows what everybody on the block is hiding, because sooner or later it all comes through in the wash.",
+   "Her son hasn't called in three years. She keeps his room upstairs exactly the way it was, two doors down from yours."
+  ],
+  "cold": "Winnie taps the sign that says NO LOITERING and goes back to her folding.",
+  "v": "Sixty-seven, owns the Spin Cycle laundromat and the building over it, so she is also the player's landlady. Nosy, sharp, warm underneath, misses nothing. Talks in short verdicts and laundry wisdom. Calls everyone hon. Hard on rent, soft on people."
+ },
+ "ozzie": {
+  "n": "Ozzie",
+  "role": "runs the boardwalk arcade",
+  "g": "he",
+  "treat": [
+   "Bring him a coffee and a bag of bait",
+   7
+  ],
+  "mood": {
+   "up": "Ozzie's got the back off a pinball machine and he's whistling into it like a man tuning a piano.",
+   "flat": "Ozzie's making change out of an apron full of tokens, one eye on the claw machine.",
+   "down": "Ozzie's sitting on an upturned bucket at the rail with a line in the water, not checking it."
+  },
+  "know": [
+   "He did six years upstate for driving a truck he says he didn't know was full. He learned to fix anything with a circuit board in the prison shop.",
+   "He fishes off the rail every dawn before the arcade opens. He throws most of them back. He says it's about the hour, not the fish.",
+   "The arcade's lease runs out at the end of the season, and the man who owns the boardwalk wants it for a seafood place with a view."
+  ],
+  "cold": "Ozzie turns the sign on the token booth to BACK IN 5 and doesn't come back.",
+  "v": "Forty-six, runs Ozzie's Arcade on the boardwalk and fishes at dawn. Ex-con gone straight and staying that way. Gentle, slow-talking, dry, patient as a man who has done time. Fixes machines by listening. Gives advice in fishing terms."
+ },
+ "wren": {
+  "n": "Wren",
+  "role": "busker",
+  "g": "she",
+  "rom": 1,
+  "treat": [
+   "Drop a five in her case and stay for the whole song",
+   5
+  ],
+  "mood": {
+   "up": "Wren's playing something fast with her eyes shut, and a little crowd has stopped walking.",
+   "flat": "Wren's retuning between songs and counting the case with a glance.",
+   "down": "Wren's sitting on her amp with the guitar across her knees, not playing it."
+  },
+  "know": [
+   "She left a conservatory two semesters short of finishing, the week her scholarship did. She tells people she dropped out. She didn't.",
+   "She writes a song about everyone she gets to know. She won't play you yours until she decides how it ends.",
+   "A label man left his card in her case in the spring. She keeps it in the lining and hasn't called, and she can't say why."
+  ],
+  "cold": "Wren stops playing when you walk up, and doesn't start again until you're gone.",
+  "v": "Twenty-seven, a street musician who plays guitar and sings on the boardwalk and some nights at the Tide Room. Quick, funny, guarded, proud of doing it her own way, afraid of being bought. Notices everything and turns it into lyrics. Teases first, trusts slowly."
+ },
+ "lu": {
+  "n": "Mama Lu",
+  "role": "noodle stall, lending circle",
+  "g": "she",
+  "treat": [
+   "Bring her a bag of good oranges for the stall",
+   8
+  ],
+  "mood": {
+   "up": "Mama Lu's pulling noodles by hand and bossing three stalls at once, laughing at her own orders.",
+   "flat": "Mama Lu's counting bowls with one hand and stirring with the other, watching the whole market.",
+   "down": "Mama Lu's turned the flame down low and is wiping a counter that's already clean."
+  },
+  "know": [
+   "Everybody at the Night Market pays into her circle every week, and every week one of them takes the whole pot home. Nobody has ever skipped a payment twice.",
+   "She came here with a wok and a cousin's address, thirty years ago. The cousin had moved. She set up under the overpass that night.",
+   "The city wants the market gone from under the overpass. She has outlasted four councilmen and she keeps a folder on the fifth."
+  ],
+  "cold": "Mama Lu ladles your bowl half full, takes your money, and serves the person behind you.",
+  "v": "Fifty-eight, runs the noodle stall at the Night Market under the overpass and the lending circle that keeps the market alive. Blunt, generous, impossible to lie to, feeds you while she tells you what you're doing wrong. Short sentences. Money is trust you can count."
+ },
+ "hutch": {
+  "n": "Hutch",
+  "role": "scrapyard",
+  "g": "he",
+  "treat": [
+   "Bring a bag of biscuits for the dog",
+   6
+  ],
+  "mood": {
+   "up": "Hutch is on the crane, swinging a wrecked pontoon across the yard and grinning like a kid with a kite.",
+   "flat": "Hutch is sorting brass from aluminum by the sound it makes in the bin, with Gasket asleep on his boots.",
+   "down": "Hutch is sitting on a tailgate looking at a hull with a faded number on it. Gasket's head is on his knee."
+  },
+  "know": [
+   "He raced Tommy for the lake title in 1986 and lost by a boat length. They haven't had a civil conversation since, and neither one remembers exactly why.",
+   "Every wreck in the yard has a story, and he knows them all. He won't crush one until he knows who it belonged to.",
+   "Gasket has three legs and showed up in the back of a wrecked truck. Hutch says the dog came with the truck. He paid four hundred for the truck."
+  ],
+  "cold": "Hutch whistles, and the three-legged dog walks you back to the gate.",
+  "v": "Sixty-one, owns the scrapyard out past the garage, where wrecked boats and skis end up. Loud, stubborn, funny, sentimental about junk, holds a forty-year grudge against Tommy that is mostly affection. Talks in part numbers and old race stories. Loves his three-legged dog, Gasket, more than people."
+ },
+ "ines": {
+  "n": "Ines",
+  "role": "dockmaster at Crown Point",
+  "g": "she",
+  "rom": 1,
+  "treat": [
+   "Bring her a real coffee, not the clubhouse kind",
+   6
+  ],
+  "mood": {
+   "up": "Ines is walking the dock with a clipboard, calling every boat by name like they're kids at a pool.",
+   "flat": "Ines is retying somebody's bad knot without comment and writing them up for it.",
+   "down": "Ines is standing at the end of the fuel dock watching the channel, radio turned down."
+  },
+  "know": [
+   "She piloted harbor tugs for ten years, until a night in the fog that the inquiry called nobody's fault. She hasn't taken a wheel since.",
+   "The members think she works for them. She thinks she works for the boats. She has had three commodores and outlasted two.",
+   "She knows which yachts at Crown Point are paid for, which are borrowed against, and which one goes out at night with its lights off."
+  ],
+  "cold": "Ines points at the sign that says MEMBERS AND GUESTS and waits for you to read all of it.",
+  "v": "Thirty-eight, dockmaster at the Crown Point yacht club, a former tug pilot. Capable, dry, exact, unimpressed by money, quietly carrying one bad night on the water. Speaks in clean short sentences, like radio traffic. Warms slowly and then all the way."
+ },
+ "crane": {
+  "n": "Crane",
+  "role": "commodore, money",
+  "g": "he",
+  "treat": [
+   "Send a bottle to his table",
+   40
+  ],
+  "mood": {
+   "up": "Crane's holding court on the clubhouse deck with a drink he hasn't touched, laughing at the right moments.",
+   "flat": "Crane's reading something on his phone with the face of a man checking a price.",
+   "down": "Crane's alone at the rail in a good jacket, watching the working boats come in."
+  },
+  "know": [
+   "Victor Crane made his money buying waterfront nobody wanted and waiting. He owns the boardwalk, two piers and a piece of everything with a view.",
+   "He grew up over a bait shop four blocks from the docks. Nobody at Crown Point knows that, and he'd pay a great deal to keep it that way.",
+   "He sponsors riders the way other men buy racehorses. He's had three. None of them are still racing."
+  ],
+  "cold": "Crane looks at you the way he'd look at a stain on the deck, and somebody in a club blazer asks if you're lost.",
+  "v": "Fifty-four, commodore of the Crown Point yacht club and the man who owns most of the waterfront. Smooth, generous, patient, always buying something. Never raises his voice and never offers anything for nothing. Speaks like a man who has read the contract. Charming until it costs him."
+ },
+ "cass": {
+  "n": "Cass",
+  "role": "runs the Tide Room",
+  "g": "he",
+  "rom": 1,
+  "treat": [
+   "Bring him a late-night plate from the market",
+   9
+  ],
+  "mood": {
+   "up": "Cass is behind the booth with one headphone on, grinning at a dance floor that's doing exactly what he told it to.",
+   "flat": "Cass is walking the room with a clicker, counting heads and checking the door.",
+   "down": "Cass is sitting on the edge of the empty stage with the house lights up, staring at the books."
+  },
+  "know": [
+   "He built the Tide Room in a flooded cannery with a borrowed sound system and a liquor license in his sister's name.",
+   "He hasn't missed a night in four years. The last night off he took was for a funeral, and he opened late after it.",
+   "He owes the wrong person for the sound system, and the payments have started coming due in favors instead of cash."
+  ],
+  "cold": "Cass nods to the man on the door, and your name comes off the list while you watch.",
+  "v": "Thirty, owner, promoter and sometimes DJ of the Tide Room, a nightclub in an old cannery. Fast, charming, restless, loyal, always working three angles and one of them is a bad idea. Talks in rhythm, reads a room in one look. Hides how tired he is."
+ },
+ "sera": {
+  "n": "Seraphine",
+  "role": "headline dancer at the Tide Room",
+  "g": "she",
+  "rom": 1,
+  "treat": [
+   "Bring her a cold hibiscus tea before her set",
+   6
+  ],
+  "mood": {
+   "up": "Seraphine's stretching at the edge of the stage with the python draped over her shoulders like a scarf, humming along to the sound check.",
+   "flat": "Seraphine's watching the floor from the wings with her arms folded, counting something only she can hear.",
+   "down": "Seraphine's sitting in the dark behind the speaker stack with her feet in a bucket of ice."
+  },
+  "know": [
+   "At nineteen she was the lead of a Carnival dance troupe. A fall from a float ended ballet. The snake act started as rehab and a dare.",
+   "Nobody has seen her in daylight in six years. She says it's a skin condition, and she says it a little differently every time.",
+   "She's saving to buy the building next door for a dance school for the neighborhood. She hasn't told anybody, because people would start being nice to her."
+  ],
+  "cold": "Seraphine looks at a point just over your shoulder until you understand that you are not there.",
+  "v": "Thirty-three, the headline dancer at the Tide Room, who performs with a python named Duchess. Commanding, amused, formal, unhurried. Does not explain herself. A rumor says the club's people are vampires; she has never denied it. Calls people darling, and means it about half the time."
+ },
+ "remy": {
+  "n": "Remy",
+  "role": "works the door at the Tide Room",
+  "g": "he",
+  "treat": [
+   "Bring him a hot plate from the market to eat at the door",
+   9
+  ],
+  "mood": {
+   "up": "Remy's working the line like an auctioneer, selling the night to people who are already paying to get in.",
+   "flat": "Remy's on his stool at the rope with the clicker in one hand and the list in the other, reading faces.",
+   "down": "Remy's letting the line stand in silence, which nobody on that block has ever heard before."
+  },
+  "know": [
+   "He called the sideshow for a traveling carnival for twenty years, until it folded in a field two parishes over. The Tide Room's door is the same job with a better roof.",
+   "He has never once danced on the floor he sells. He has two left feet, he knows it, and he takes a lesson every Tuesday afternoon where nobody can see.",
+   "He keeps a ledger of everyone he's ever turned away and why. Half of what this city is ashamed of is in it."
+  ],
+  "cold": "Remy unhooks the rope for the couple behind you and hooks it again before you can move.",
+  "v": "Forty-five, the door man and barker of the Tide Room, an old carnival talker. Sells the night in patter, lists and rhyme, never forgets a face, decides who gets in. Big, courtly, funny, gentle off the clock. Plays up the rumor that nobody who works there has a reflection."
+ },
+ "dell": {
+  "n": "Dell",
+  "role": "passing through",
+  "g": "he",
+  "treat": [
+   "Buy him a coffee and don't ask where he's from",
+   4
+  ],
+  "mood": {
+   "up": "Dell's at a corner table with his back to the wall, almost smiling at something in a newspaper.",
+   "flat": "Dell's watching the door without seeming to, turning a matchbook over in his fingers.",
+   "down": "Dell's staring at a phone that isn't ringing, jaw tight, a full cup gone cold in front of him."
+  },
+  "know": [
+   "He and his younger brother took a cash car two states over, and it went loud. What his brother did that day, Dell can't forgive and can't walk away from.",
+   "He has rules: nobody who isn't in the game gets hurt, you keep your word, you pay what you owe. His brother has none, and Dell has spent his life being the difference.",
+   "They're waiting on a man with a boat who can get them across the Gulf. Every day they wait, the brother gets worse."
+  ],
+  "cold": "Dell looks at you the way a man checks a door he's already decided not to use.",
+  "v": "Thirty-eight, a professional stick-up man lying low in the city with his unstable younger brother, Rory. Calm, courteous, dry, exact, dangerous without ever showing it. Speaks quietly and means every word. Lives by a code and is watching it fail him."
+ },
+ "amos": {
+  "n": "Amos",
+  "role": "used to be a pastor",
+  "g": "he",
+  "treat": [
+   "Bring him a thermos of chicory coffee",
+   5
+  ],
+  "mood": {
+   "up": "Amos is welding a bracket onto the camper with his mask up, singing a hymn under his breath without noticing.",
+   "flat": "Amos is sitting on the camper's step with a closed book on his knee, watching the street.",
+   "down": "Amos is in the driver's seat of the camper with the engine off and both hands on the wheel."
+  },
+  "know": [
+   "He led a church across the lake for twenty-two years. His wife died in a hospital with no power, four days after the storm. He hasn't opened the book since, though he still carries it.",
+   "He lives in a camper van with his grown daughter, Naomi, who drove them here and will not let him quit on everything. He welds for Hutch to pay for the parking.",
+   "People still bring him their troubles. He listens to every one and tells them he isn't that anymore. He's lying, and he half knows it."
+  ],
+  "cold": "Amos nods at you the way he'd nod at a stranger on the road, and goes back to his welding.",
+  "v": "Fifty-six, a former pastor who lost his faith after his wife died and now lives in a camper parked behind the scrapyard with his adult daughter Naomi. Gentle, tired, honest, slow to speak, with a preacher's cadence he can't shake. Never preaches. Tells hard truths kindly."
  }
 }

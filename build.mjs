@@ -34,7 +34,7 @@ new Function(game);   // parses only: a syntax error stops the build here instea
 // Side Hustle City is a script of its own, so its names stay out of the game's scope. Its styles and markup go into a
 // <template> in the page, which the script copies into a shadow root.
 let city = trim(read(src('city/city.js'))) + '\n';
-for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'talk', 'cut', 'folk']) {
+for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'world', 'talk', 'cut', 'folk']) {
   const mark = '//@' + k;
   if (city.split(mark).length !== 2) throw new Error(`src/city/city.js needs exactly one "${mark}" line`);
   city = city.replace(mark, () => trim(read(src(`city/${k}.js`))));
@@ -103,8 +103,9 @@ function scenePics(lines) {
   const SETPIC = {pier: 'pier-night', rest: 'rest-night', truck: 'truck-night', roof: 'roof-night', river: 'river-night', county: 'county-day',
     boat: 'boat-night', office: 'office-day', alley: 'alley-night', apt: 'apt-night'};
   const dark = h => h >= 20 || h < 6;
-  // the bar has no windows and is shown open, so it is always its night picture
-  const fromOf = (bg, night) => SETPIC[bg] || bg + (night || bg === 'bar' ? '-night' : '-day');
+  // the bar has no windows and is shown open, so it is always its night picture; the club and the night market likewise
+  const DIM = ['bar', 'club', 'market'];
+  const fromOf = (bg, night) => SETPIC[bg] || bg + (night || DIM.includes(bg) ? '-night' : '-day');
   const hash = x => 'x-' + createHash('sha256').update(x).digest('hex').slice(0, 8);
   const out = {};
   const shoot = (id, panels, hh, loose) => {
@@ -114,12 +115,12 @@ function scenePics(lines) {
       if (!p || p.bg === 'black' || p.bg === 'home') return;
       const h = p.h != null ? p.h : hh != null ? hh : 21, night = dark(h), who = p.who || [];
       const what = (p.cap || (p.say || []).map(([k, x]) => x).join(' ')).replace(/["“”]/g, '').slice(0, 420);
-      const grp = p.bg + (night || p.bg === 'bar' ? '|n' : '|d'), first = lead[grp];
+      const grp = p.bg + (night || DIM.includes(p.bg) ? '|n' : '|d'), first = lead[grp];
       // the scene's opening shot keeps the scene's own key
       const key = !Object.keys(lead).length ? hash(id) : hash(id + '|' + p.bg + '|' + who.join(';') + '|' + what);
       p.pic = key;
       // a scene that can come up at any hour (loose) has a picture of one time of day: the city shows it only then
-      if (loose && p.h == null && p.bg !== 'bar') p.dn = night ? 1 : 0;
+      if (loose && p.h == null && !DIM.includes(p.bg)) p.dn = night ? 1 : 0;
       if (out[key]) return;
       if (!first) { lead[grp] = {key, who}; out[key] = {from: fromOf(p.bg, night), who, what, night}; return; }
       out[key] = {from: fromOf(p.bg, night), of: first.key, who, what, night};

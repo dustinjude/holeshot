@@ -57,7 +57,7 @@ checked and what you couldn't check.
   - `bridge.js`: everything the city needs from the racing, as `window.HS`, and the switch between the city's garage and
     tour and free play's (`cityOn`, `cityOff`, `PKEY`). See Side Hustle City below.
 - `src/city/`: Side Hustle City. `city.js` is one closure of its own, built to `dist/js/city.js` and loaded after the
-  game. `build.mjs` joins `art.js`, `photo.js`, `ui.js`, `hustle.js`, `life.js`, `street.js`, `talk.js`, `cut.js` and `folk.js` into it at
+  game. `build.mjs` joins `art.js`, `photo.js`, `ui.js`, `hustle.js`, `life.js`, `street.js`, `world.js`, `talk.js`, `cut.js` and `folk.js` into it at
   their `//@name` lines, `cast.json` at `/*@cast*/` and every `lines/*.json` at `/*@lines*/` (in folk.js), so they all share its scope. **Do not join it into the game's scope**: it has its own `stage`, `reset`, `render`, `tick`, `log`, `S`, `P`, `L`.
   `city.css` and `city.html` are put into a `<template id="cityT">` in the page (`/*@citycss*/`, `<!--@city-->`), which
   the script copies into a shadow root on `<div id="city">`, so the city's styles and the race's cannot meet.
@@ -79,12 +79,31 @@ to the built hull they replace.
 ## Side Hustle City
 
 The main game. A season in a city: $200, a studio apartment, a bare ski, rent every week, jobs, hustles, heat and
-cops, and sixteen people (Rosa, Nia, Dex, Marcus, Sal, June, Tommy, Kowalski, and since the third pass Lena, Fitz, Carol,
- Reyes, Pike, Theo, Benny and Hale, all invented) who each hold a bond with you
+cops, and twenty-eight people (Rosa, Nia, Dex, Marcus, Sal, June, Tommy, Kowalski; since the third pass Lena, Fitz, Carol,
+Reyes, Pike, Theo, Benny and Hale; since the fourth Winnie, Ozzie, Wren, Mama Lu, Hutch, Ines, Crane, Cass, Seraphine, Remy,
+Dell and Amos, all invented) who each hold a bond with you
 and a trust in you that move separately, remember what you did, text you for help, and talk to each other. It is
 written for adults: crime, drinking, fights, dating that fades to black. The racers on the water are the real roster;
 none of them is a character in the city.
 
+- **The city is modeled on New Orleans** (Dustin's call, Nov 29 2026) and never named: heat, storms, the levee, the river
+  and the lake, brass bands, second lines, bounce, streetcars, red beans on Monday. No real street, neighborhood, business,
+  band or krewe name, and not the words New Orleans, Louisiana or Mississippi (`REALPLACE` in the lines checker). Seraphine,
+  Remy, Dell and Amos were asked for "in the spirit of" a 1996 film about outlaws and a bar open dusk till dawn: they are
+  original characters, share no name, line or scene with it, and the rumor that the Tide Room's staff are vampires stays a rumor.
+- **Fifteen places** (`L` in city.js): the first nine, and since the fourth pass the Spin Cycle laundromat under your studio
+  (`wash`), Hutch's Yard (`scrap`), the Night Market (`market`), the Tide Room dance club (`club`, open dusk to dawn), the
+  Boardwalk (`walk`) and Crown Point yacht club (`marina`). What there is to do at them is `src/city/world.js` (`worldActs`,
+  state in `S.w`): laundry and odd jobs; fishing, the arcade and working the crowd; noodles, a stall and Mama Lu's circle;
+  picking the stacks and stripping wrecks; yacht work, a charter and an exhibition ride; and at the club dancing (a level of
+  its own, `dlvl`), dancing with someone, dance-offs, lessons from Seraphine, the door with Remy, promoting a night. Three
+  more happenings (a second line past the court, a crawfish boil at the Yard, bounce night) and a seventh date plan, dancing.
+  The dance floor and the dance-off are played: `tapGame` in world.js puts a tap-on-the-beat game in the dialog (a ring
+  closes on a pad once a beat), with an ordinary button to skip it, after which the result is rolled as it used to be. Bots
+  and tests take the button. Not yet felt on a phone: the timing windows (105 ms perfect, 200 ms good) are a guess. What a
+  game costs is held in `S.w.owed` until it ends and given back at load if the page was lost mid-song. The club and the
+  market run past midnight, so their once-a-night things count by `nite()` (the night a small hour belongs to), not the date.
+  The map (`mapBase`, `MXY`, `MH` in art.js) is three columns by five rows, 400 by 710.
 - The city is a full-screen layer over the race page. While it shows, `window.CITYON` is true and `frame()` and `key()`
   do nothing. The city never touches the game's internals: it calls `window.HS` (bridge.js) and nothing else.
 - **One wallet.** In the city `gar.cash` is a getter and setter over the city's money (`HS.wallet`), so rent, parts,
@@ -122,8 +141,8 @@ none of them is a character in the city.
   to the **morning recap** (`EV.recap`, queued from `newDay`): yesterday's money, heat, people, the radio, today's happening
   and the top of the list. Quiet synth sounds go with them; the speaker button in You turns them off (`shc.snd`).
 - **Next up** (`goals()` in ui.js, `GL` once per render): race day, promises, texts, rent, Sal, a clip to post, today's
-  happening, story beats waiting elsewhere (actions added with `hot` 2 in `A()`), the aim, and a nudge when nothing is
-  pressing. It drives the "Next" line on Here, the list under the map and the map's markers.
+  happening, story beats waiting elsewhere (actions added with `hot` 2 in `A()`), up to two beats that are ready but not
+  on this hour with where and when they will be (`beatsSoon`), the aim, and a nudge when nothing is pressing. It drives the "Next" line on Here, the list under the map and the map's markers.
 - **Side hustles** (hustle.js): **Clout** (`S.cl`): races, drag wins, fights, getaways, the court and stunt sessions at the
   Lake make clips (`clip`); posting one (`post`) brings followers (bigger the better the clip, sometimes viral; a getaway
   clip brings heat), and invented sponsors (`SPON`) sign you at follower thresholds and pay every rent day while you keep
@@ -176,20 +195,22 @@ none of them is a character in the city.
 
 The city's places and people are photographs where one exists, and the drawings in art.js everywhere else.
 
-- **What they are.** About 650 pictures (`CATALOG` in `netlify/lib/art.mts`): 105 of places and faces, 64 of everyday
-  conversations and one for every panel of every story (478 at the last count; tests/art.mjs prints the numbers). Each place by day and by
+- **What they are.** 1,262 pictures at the last count (`CATALOG` in `netlify/lib/art.mts`): 165 of places and faces, 112 of
+  everyday conversations and 985 story panels, one for every panel of every story (tests/art.mjs prints the numbers). Each place by day and by
   night, four homes (bare studio, furnished studio, one-bedroom, lake house), a block party, fight night, race day and the
   boat show, ten backdrops for dates and missions (pier, Marisol's, the taco truck, a rooftop, the river, county, Hale's boat,
-  the precinct, an alley, an apartment), and a portrait of each of the sixteen people in each of four moods plus Vance, the
+  the precinct, an alley, an apartment), and a portrait of each of the twenty-eight people in each of four moods plus Vance, the
   IA woman and a generic crew. Night pictures, events
   and moods are made by editing the first picture (`from`), so a place stays the same place and a face the same person.
 - **How they are made.** By an image model (Gemini, `MODELS`, `HS_ART_MODEL` to override) through Netlify's AI Gateway, so
   there is no key anywhere. `POST /api/art-make {key}` (artmake.mts, a background function, because a picture can take longer
   than the 60 seconds an ordinary function gets) makes one picture if nobody has, and keeps it in the site-wide Blobs store
   `art`, which deploy previews and the live site share. **This spends the site's Netlify credits**: about 7 cents a picture,
-  about $45 for all of them, once. The guard rails are in the lib: only listed pictures, each once, a lock, three paid-for answers
-  with no picture in them and a picture is left alone for a week, and `HS_ART=off` stops all making (kept pictures are still
-  served). A request the gateway refuses or cannot take costs nothing and is simply tried again later; if the listed models
+  about $88 for all of them, once (about 226 had been made by Nov 29 2026, when the account's credits ran out and the
+  whole site answered 503 "Usage exceeded" until more were added: check that before anything else if the site is down). The guard rails are in the lib: only listed pictures, each once, a lock, three paid-for answers
+  with no picture in them and a picture is left alone for a week, no more than `HS_ART_DAILY` new pictures a day (150 unless
+  set, 0 for no limit; the city is told through `today` in the list and stops asking), and `HS_ART=off` stops all making
+  (kept pictures are still served). A request the gateway refuses or cannot take costs nothing and is simply tried again later; if the listed models
   are ever retired, the function asks the gateway which picture models it has.
 - **How they are served.** `GET /api/art` (art.mts) says which exist, which are still to make, are being made, or have been
   given up on, and carries the latest failure (`note`) for an hour: open that address to see why pictures are not coming. A picture's
@@ -214,22 +235,30 @@ The city's places and people are photographs where one exists, and the drawings 
   `netlify/lib/scenes.json`, which art.mts turns into catalog entries. `make` makes whatever a picture is made from first.
   The player is never in shot: the camera is their eyes. A scene's panels are asked for as it opens (`cut`), and a picture
   that arrives while its dialog is open fades in there (`picLate`). Panels at home keep the home's own photograph.
-- **Everyday conversations** (`TALK` in art.mts, `talkPic` in photo.js): a wide photograph of each of the sixteen where they
+- **Everyday conversations** (`TALK` in art.mts, `talkPic` in photo.js): a wide photograph of each of the twenty-eight where they
   usually are (`t-<person>-<mood>`, the moods edited from the flat one), shown when you talk to them there at the time of
   day it was taken. Anywhere else a conversation shows the place and the face, as before.
+- **The old places are not in the New Orleans look.** The first 38 place pictures and the scenes made from them were paid
+  for before the city was re-set there, and `WORLD` in art.mts still says "an invented waterfront city in a warm climate":
+  changing it would change every tag and remake them all. The six new places' prompts carry the look themselves. Remaking the
+  old ones in the new look is Dustin's call, because it spends his credits twice.
 - **Rules for the prompts.** Every person is an invented adult with a stated age; no real people, no one from the roster, no
   brands or logos, nothing sexual; scenes add fully clothed and nothing suggestive; places other than story scenes still show
   nobody recognizable. tests/art.mjs checks the words; do not loosen them.
 - **Proven and not.** Making works on the live site: the first pictures were made there on Nov 28 2026 (the diner by day
   and night, Rosa, Nia, Dex), about 10 to 15 seconds each, and they are served through the Image CDN as planned. Only the
   diner by day and Rosa's small portrait have been looked at. The rest are made as people play, or all at once from You,
-  "Make the rest now", which Dustin presses himself because it spends his credits. No story panel or conversation picture
-  had been made or seen when they were merged: whether a later panel really holds its scene's look, and whether people look
-  like their portraits, is unproven. Once all exist, review every one
+  "Make the rest now", which Dustin presses himself because it spends his credits. On Nov 29 2026, with 253 made, seventeen
+  were looked at from the sandbox (two places, Rosa in two moods, four conversation pictures, nine story panels): portraits
+  keep the same face across moods, conversation pictures put the right person in the right place, and a later panel holds
+  its scene's room and person. One date panel had drawn the player as a second person at the table, so the scene prompt
+  (`EYES`) now says more firmly that nobody stands where the camera is; that changed every scene's tag, so the 84 scenes made
+  before it are made again. Once all exist, review every one
   (You, "See all") and fix a bad one by changing its prompt. The sandbox still cannot reach the gateway, and deploy previews
-  sit behind the Netlify login, so pictures can only be made and seen on the live site.
+  sit behind the Netlify login, so pictures can only be made on the live site. The `holeshot` cloud environment allows
+  holeshotgame.netlify.app, so a session in it can fetch `/api/art` and the pictures and look at them.
 
-### People, conversations and cutaways (third pass)
+### People, conversations and cutaways (third and fourth passes)
 
 - **What people say and do is data**: `src/city/lines/<person>.json` (plus `street.json`), read by `folk.js`, checked by
   `tools/lines-check.mjs` (`npm run test:lines`). Each file has `greet` (opening lines per stage 0-3 and mood; a line that
@@ -243,7 +272,7 @@ The city's places and people are photographs where one exists, and the drawings 
   Sal's collection on Tommy sets `col_tommy`, `col_paid` or `col_warned` from code (`CODEFLAGS` in the checker). Story flags live in `S.f` (name: day set), finished beats in `S.bt`, written street
   encounters' last day in `S.se`; per person `cs` (chats had), `dv` (date scenes seen), `gl` (last greeting), `chat` (day).
 - **Cutaways** (`cut.js`): any dialog can carry a picture (`modal(t, x, ch, lock, o)`, `o = {bg, h, who, o, full}`): one of the
-  nine places drawn by `scene()`, or a set drawn by `setArt()` (pier, Marisol's, the taco truck, a rooftop, the river, county,
+  fifteen places drawn by `scene()`, or a set drawn by `setArt()` (pier, Marisol's, the taco truck, a rooftop, the river, county,
   Hale's boat, the precinct, an alley, an apartment, black for the cut away), with faces along the bottom and the place's
   photograph over the drawing when there is one. `cut(title, panels, end)` plays panels full screen, one dialog each, with
   Skip and Next; the last panel carries the choices. Older story dialogs get a picture from their title (`CINE`). Nights cut

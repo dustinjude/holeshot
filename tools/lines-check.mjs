@@ -13,20 +13,22 @@ const args = process.argv.slice(2), STATS = args.includes('--stats');
 const files = args.filter(a => !a.startsWith('--'));
 const list = files.length ? files : readdirSync(DIR).filter(f => f.endsWith('.json')).map(f => join(DIR, f));
 
-const PLACES = ['home', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake'];
+const PLACES = ['home', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina'];
 const SETS = ['pier', 'rest', 'truck', 'roof', 'river', 'county', 'boat', 'office', 'alley', 'apt', 'black'];
 const FACEONLY = ['vance', 'ia', 'crew'];
 const PEOPLE = Object.keys(CAST), WHOK = [...PEOPLE, ...FACEONLY];
 const MOODS = ['up', 'flat', 'down', 'cold'];
 const SKILLS = ['drive', 'wrench', 'charm', 'fight'];
 const NEEDS = ['shift_diner', 'fix_walkin', 'shift_garage', 'help_marcus', 'race', 'train', 'fight', 'nightrun', 'respray', ...PEOPLE.map(k => 'see_' + k)];
-const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'stay'];
+const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'stay', 'dance'];
 const SCENEO = ['closed', 'party', 'fight', 'race', 'boat', 'vance', 'chop', 'lost', 'pad', 'bed', 'tv', 'fridge', 'safe', 'cactus'];
 
 // The content rules. The roster and brand lists match tests/art.mjs.
 const ROSTER = /vanjae|vaylon|ramgeet|garrett|loftin|mclean|macclugage|dustin|charrier|deven|\btory\b|\bandre\b|\bgj\b/i;
 const BRANDS = /yamaha|sea-?doo|kawasaki|monster energy|red bull|nike|adidas|coca|pepsi|\bford\b|chevy|toyota|honda|rolex|gucci|uber|instagram|tiktok|facebook|venmo|walmart|starbucks|budweiser|jack daniel|hennessy|marlboro/i;
 const LEWD = /\bsex\b|\bsexy\b|sexual|nude|naked|lingerie|bikini|seductive|cleavage|topless|underwear|orgasm|\bmoan|breasts?\b|erotic|aroused|horny|condom|\bstrip(ped|s)? (off|down)|undress|in bed together|make love|making love|hook(ed)? up/i;
+// The city is modeled on New Orleans but invented: none of its real names may appear.
+const REALPLACE = /new orleans|\bnola\b|louisiana|mississippi|bourbon street|french quarter|\btrem[eé]\b|superdome|canal street|frenchmen street|pontchartrain|garden district|jackson square|caf[eé] du monde|bywater|marigny|st\. charles|magazine street|ninth ward|9th ward|congo square|preservation hall|katrina|zulu|rex parade|endymion|bacchus/i;
 const DRUGHOW = /\bcook(ing)? (meth|crack)|recipe for|how to (make|cook|build)/i;
 
 let bad = 0;
@@ -40,6 +42,7 @@ function text(f, where, x, max) {
   if (ROSTER.test(x)) err(f, where, `names someone from the real race roster: "${x.match(ROSTER)[0]}"`);
   if (BRANDS.test(x)) err(f, where, `names a real brand: "${x.match(BRANDS)[0]}"`);
   if (LEWD.test(x)) err(f, where, `sexual wording is not allowed: "${x.match(LEWD)[0]}"`);
+  if (REALPLACE.test(x)) err(f, where, `names a real place or thing from New Orleans (the city is invented): "${x.match(REALPLACE)[0]}"`);
   if (DRUGHOW.test(x)) err(f, where, `reads like real-world instructions: "${x.match(DRUGHOW)[0]}"`);
   if (/[<>]/.test(x)) err(f, where, 'no < or > (no HTML)');
   if (/\{|\}/.test(x)) err(f, where, 'no { or } (there are no templates)');

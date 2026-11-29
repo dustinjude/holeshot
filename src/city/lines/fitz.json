@@ -661,6 +661,101 @@
      }
     }
    ]
+  },
+  {
+   "id": "fitz_c_n1",
+   "st": 1,
+   "when": {
+    "met": "ozzie"
+   },
+   "ask": "\"You know Ozzie, at the arcade?\"",
+   "line": "\"Friend, Ozzie is the only man on that boardwalk I never got a nickel past.\" Fitz walks the quarter across his knuckles. \"I ran a ring toss by his door one summer. Third day he comes over, buys me a coffee, and says, very gently: your rings are a quarter inch small. He'd measured. He let me finish the week. Then he helped me carry the table to the bus.\"",
+   "opts": [
+    {
+     "t": "\"He didn't turn you in?\"",
+     "r": "\"He's been where they send people, friend. He doesn't hand anybody to anybody.\" Fitz catches the quarter. \"But he's straight now, and I mean ruler straight. Don't bring that man an angle. Bring him a coffee and a busted machine. He has more patience for those.\"",
+     "fx": {
+      "t": 2,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"A quarter inch. He measured?\"",
+     "r": "\"With a little brass ruler, while I was at lunch.\" Fitz sounds like a man describing a sunset. \"No anger in it. That's what got me. I've been caught by experts, friend. I'd never been caught kindly. I couldn't work the lakefront for a year. It felt rude.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"So where do you work now?\"",
+     "r": "\"Wherever Ozzie isn't looking, which is nowhere on those planks. So: elsewhere.\" He spreads his hands. \"Play his machines, though. They pay what the sign says. I checked every one, professionally, and it broke my heart.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_n2",
+   "st": 0,
+   "ask": "\"Ever been inside Crown Point?\"",
+   "line": "\"Friend, I was a member. Eleven days.\" Fitz straightens a tie he isn't wearing. \"A blazer from a church sale, a firm handshake, and the name of a boat that was always just out having her bottom painted. Nobody at a yacht club will ever ask to see your yacht. It would mean admitting they hadn't heard of it.\"",
+   "opts": [
+    {
+     "t": "\"What happened on day twelve?\"",
+     "r": "\"The dockmaster asked which slip my boat was in. Only that. Pleasant as you like, with a pen out.\" He winces. \"I said the first number that came to me. It was her own skiff's. I left by the service gate, friend, and I left briskly.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"What did you get out of it?\"",
+     "r": "\"Eleven lunches, a very nice towel, and an education.\" He holds up the quarter. \"Rich people don't check your story. They check your shoes. Remember that if you ever work out there: clean shoes, and never look impressed by a boat.\"",
+     "fx": {
+      "t": 2,
+      "b": 2,
+      "xp": "charm"
+     }
+    },
+    {
+     "t": "\"You're unbelievable.\"",
+     "r": "\"That's the kindest and most accurate thing anyone's said to me all day.\" He bows from the waist, sitting down. \"Unbelievable is the whole trade. Believable is just what happens on a good afternoon.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_n3",
+   "st": 0,
+   "ask": "\"What does 'lagniappe' mean?\"",
+   "line": "\"A little something extra, friend. The thirteenth roll in the dozen. The spoonful over the line.\" Fitz says the word like a toast. \"Every shop in this city used to do it, and the good ones still do. It costs a penny and it buys a customer for life. I've studied it for thirty years. It's the only honest trick I know that works better than the crooked ones.\"",
+   "opts": [
+    {
+     "t": "\"So what's your lagniappe?\"",
+     "r": "\"The story.\" He doesn't hesitate. \"Somebody who's been taken by me goes home a little lighter, but with something to tell at dinner for the rest of their life. I have never once left a person with nothing to say.\" He believes this completely.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Sounds like a con with good manners.\"",
+     "r": "\"Friend, good manners are the con. That's the whole city.\" He hands you a wrapped peppermint from his pocket, with ceremony. \"There. Lagniappe. Now you'll think well of me for an hour, and it cost me nothing. It came off a restaurant counter.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Who still does it?\"",
+     "r": "\"The snowball stand by the court: ask nicely and the second syrup's free. The noodle woman under the overpass: an egg you didn't order. Rosa, if she likes you, and she'd deny it under oath.\" He taps his nose. \"Never ask for it. Ask, and it's a discount. Wait, and it's love.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
   }
  ],
  "beats": [

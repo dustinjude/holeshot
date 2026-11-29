@@ -73,6 +73,18 @@ const FACE={
  theo:{sk:"#8d5a3b",hr:"messy",hc:"#1a1412",fh:"goatee",top:"tee",tc:"#2f8fa0",bg:"#145a63"},
  benny:{sk:"#c98d62",hr:"cap",cap:"#c2492f",hc:"#1b1512",fh:"mus",top:"apron",tc:"#f3ede3",ac:"#2f6b4a",bg:"#7a4a1a",hw:19.5},
  hale:{sk:"#e8c2a2",hr:"neat",hc:"#bdb7ae",gl:1,fh:"beard",top:"shirt",tc:"#6a7a8a",bg:"#2a3a40",hw:18.5},
+ winnie:{sk:"#7a4c33",hr:"curls",hc:"#bdb8b0",gl:1,ear:"stud",top:"shirt",tc:"#9585c2",bg:"#2a7385"},
+ ozzie:{sk:"#b98562",hr:"fade",hc:"#2a2522",fh:"goatee",top:"work",tc:"#4f6f94",bg:"#8a5a1a",hw:18.5},
+ wren:{sk:"#f0c9a8",hr:"pony",hc:"#9a4526",freck:1,ear:"hoop",top:"tee",tc:"#d9a13a",bg:"#24507d"},
+ lu:{sk:"#e2b88f",hr:"bun",hc:"#1b1716",streak:1,top:"apron",tc:"#c2492f",ac:"#f3ede3",bg:"#7a3a1a",hw:19},
+ hutch:{sk:"#e0a184",hr:"cap",hc:"#b9b4ad",cap:"#a8632e",fh:"beard",top:"work",tc:"#6a5540",bg:"#4a3018",hw:20},
+ ines:{sk:"#b07a55",hr:"pony",hc:"#17120f",top:"shirt",tc:"#e9e3d2",bg:"#1f4a6a"},
+ crane:{sk:"#e3b592",hr:"slick",hc:"#c9c6c0",temple:"#e6e3dd",top:"suit",tc:"#1f2a44",tie:"#b08a22",bg:"#3a4a5a",hw:18},
+ cass:{sk:"#a8704a",hr:"fade",hc:"#120f10",fh:"beard",ear:"stud",top:"tee",tc:"#16161c",chain:1,bg:"#4a1f8a"},
+ sera:{sk:"#6a3f2a",hr:"fade",hc:"#b4532a",ear:"hoop",top:"coat",tc:"#0f6b4a",bg:"#3a1466",hw:17.5},
+ remy:{sk:"#b98562",hr:"bald",hc:"#1b1512",fh:"mus",top:"dealer",tc:"#5a2a8a",bg:"#2a1038",hw:20},
+ dell:{sk:"#e6c1a4",hr:"fade",hc:"#b89a6a",top:"suit",tc:"#5b5e66",tie:"#5b5e66",bg:"#2a2d33",hw:17.5},
+ amos:{sk:"#70452e",hr:"fade",hc:"#8a8580",gl:1,fh:"beard",top:"work",tc:"#4f6f94",bg:"#3a3024",hw:19},
  you:{sk:"#c9a07e",hr:"fade",hc:"#2a211c",top:"tee",tc:"#ff3d7f",bg:"#2b2d31"}};
 function face(k,m,size,cls){
   // a photograph if there is one; one that has still to load fades in over the drawing
@@ -157,6 +169,8 @@ function face(k,m,size,cls){
 // 400 by 150. The sky follows the clock; after dark the place dims and only its lights, signs and screens stay bright; a closed
 // place goes dark behind a sign. Ids in a scene carry a counter so two scenes on one page never share them.
 const dark=h=>h>=20||h<6;
+// Places that are only ever seen open after dark, lit from inside: their photograph is the same at any open hour.
+const DIM=k=>k==="bar"||k==="club"||k==="market";
 let SCN=0;
 function skyAt(h){return h<5||h>=21?["#060918","#1b1d48"]:h<7?["#2a2458","#e48a5c"]:h<17?["#3f8fe0","#bfe0ff"]:h<19?["#4b3584","#ff9560"]:["#17163c","#5a3a7c"]}
 // a deterministic random for scenery, so nothing moves between frames
@@ -181,7 +195,7 @@ function scene(k,h,o){
   // a window onto the street: sky, a few stars after dark, and the buildings across the road
   const win=(x,y,w,hh,seed)=>{const q=rng(seed+99);let st="";if(n)for(let i=0;i<8;i++)st+=`<circle cx="${(x+6+q()*(w-12)).toFixed(0)}" cy="${(y+4+q()*hh*.4).toFixed(0)}" r=".8" fill="#fff" opacity=".7"/>`;
     return `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${SKY}"/>${st}${skyline(y+hh,"#0e1220",seed,h,x,x+w,y+hh*.3)}<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="none" stroke="#1a1b21" stroke-width="5"/><path d="M${x+w/2} ${y}v${hh}M${x} ${y+hh/2}h${w}" stroke="#1a1b21" stroke-width="3"/>`};
-  const inside=k==="home"&&o.pad!==2||k==="diner"||k==="bar"||k==="gym";
+  const inside=k==="home"&&o.pad!==2||k==="diner"||k==="bar"||k==="gym"||k==="wash"||k==="club";
   if(k==="home"){
     if(o.pad===2){
       p.push(`<rect width="400" height="150" fill="${SKY}"/>${stars(7)}<path d="M0 78q60-18 120-6t130-4 150 8v12H0z" fill="${n?"#141a2c":"#5d6b52"}"/><rect y="86" width="400" height="64" fill="${WATER}"/>`);
@@ -282,6 +296,82 @@ function scene(k,h,o){
     if(n)g.push(`<circle cx="320" cy="26" r="9" fill="#f4f1de"/><path d="M300 100h40M310 108h22M316 116h10" stroke="#f4f1de" stroke-width="1.4" opacity=".5"/>`);
   }
   // after dark the room dims (more indoors, where the lights are off) and only what glows stays bright
+  // ---- the fourth pass: six more places ----
+  if(k==="wash"){
+    p.push(`<rect width="400" height="150" fill="#cfdad6"/><rect y="120" width="400" height="30" fill="#93a6a2"/><g stroke="#7f928e" stroke-width="1">${Array.from({length:14},(_,i)=>`<path d="M${i*30} 120l-12 30"/>`).join("")}</g>`);
+    p.push(win(252,12,132,58,21));
+    p.push([16,60,104,148,192].map((x,i)=>`<rect x="${x}" y="66" width="40" height="54" rx="3" fill="#f3f1eb"/><rect x="${x}" y="66" width="40" height="9" fill="#d5d9dc"/><circle cx="${x+8}" cy="70.5" r="2" fill="${i===1?"#39d98a":"#9aa3a8"}"/><circle cx="${x+20}" cy="98" r="14" fill="#2b3a4a"/><circle cx="${x+20}" cy="98" r="10" fill="${i%2?"#4aa3b8":"#33586e"}"/><path d="M${x+13} 95q7-6 14 0" stroke="#ffffff66" stroke-width="1.6" fill="none"/>`).join(""));
+    p.push(`<rect x="252" y="78" width="132" height="42" fill="#a7b0b4"/>${[262,304,346].map(x=>`<rect x="${x}" y="82" width="34" height="34" rx="3" fill="#8d979c"/><circle cx="${x+17}" cy="99" r="12" fill="#1f2a36"/><circle cx="${x+17}" cy="99" r="8" fill="#3a2f2a"/>`).join("")}`);
+    p.push(`<rect x="70" y="126" width="190" height="7" fill="#e9dfcd"/><path d="M80 133v17M250 133v17" stroke="#8a7a66" stroke-width="3"/><path d="M100 126l6-12h36l6 12z" fill="#e8f1ff"/><path d="M170 126v-9h34v9z" fill="#c97b4a"/><path d="M286 132h44l-5 16h-34z" fill="#3f8fa0"/><path d="M290 136h36M291 141h34" stroke="#2f6f7c"/>`);
+    p.push(`<rect x="8" y="14" width="46" height="34" fill="#b08a5a"/>${[[12,18,"#f4f1ea"],[26,18,"#ffd27a"],[40,20,"#f4f1ea"],[14,32,"#9fd0ff"],[30,33,"#f4f1ea"]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="10" height="11" fill="${c}"/>`).join("")}`);
+    g.push(`<rect x="70" y="4" width="110" height="5" fill="#eef4ff" opacity=".9"/><rect x="230" y="4" width="110" height="5" fill="#eef4ff" opacity=".9"/>`+(n?lamp(125,8,"c",50)+lamp(285,8,"c",50):""));
+    g.push(neon(152,40,"SPIN CYCLE",o.closed?"#3f6a75":"#19c2e6",15));
+  }
+  if(k==="scrap"){
+    p.push(`<rect width="400" height="150" fill="${SKY}"/>${stars(41)}${skyline(96,n?"#10142a":"#8a8a80",43,h,0,400,40)}<rect y="96" width="400" height="54" fill="${n?"#2a241c":"#7a6a52"}"/>`);
+    // racks of wrecked hulls, three high
+    p.push(`<g stroke="#3a3f48" stroke-width="3">${[20,84,148].map(x=>`<path d="M${x} 30v84"/>`).join("")}${[52,78,104].map(y=>`<path d="M20 ${y}h128"/>`).join("")}</g>`);
+    p.push([[26,40,"#b5442f"],[90,40,"#e8e2d4"],[26,66,"#2f6fa5"],[90,66,"#d9a03a"],[26,92,"#e8e2d4"],[90,92,"#3f7f5f"]].map(([x,y,c])=>`<path d="M${x} ${y+10}q4-12 18-12h30l6 6-6 6z" fill="${c}"/><path d="M${x+6} ${y+4}h36" stroke="#00000030" stroke-width="1.6"/>`).join(""));
+    // the crane, a wrecked pickup, the shack, a pile, the dog
+    p.push(`<path d="M250 112V26h10v86z" fill="#c9a227"/><path d="M196 22h112v8H196z" fill="#c9a227"/><g stroke="#8a6f12" stroke-width="1.4" fill="none">${Array.from({length:9},(_,i)=>`<path d="M${200+i*12} 22l6 8l6-8"/>`).join("")}</g><path d="M214 30v30" stroke="#2a2a2a" stroke-width="1.6"/><path d="M209 60q5 8 10 0" stroke="#2a2a2a" stroke-width="2.4" fill="none"/><rect x="240" y="108" width="30" height="10" fill="#6b5a1a"/>`);
+    p.push(`<rect x="318" y="64" width="70" height="50" fill="#7a8088"/>${Array.from({length:7},(_,i)=>`<path d="M${324+i*10} 64v50" stroke="#5e646b"/>`).join("")}<path d="M312 64l40-14 42 14z" fill="#5a3a2a"/><rect x="328" y="82" width="18" height="32" fill="#3a2a1d"/><rect x="356" y="78" width="22" height="16" fill="${n?"#ffcf7a":"#9fc4dc"}"/>`);
+    p.push(`<path d="M168 126h62l-6-16h-22l-8-10h-20l-6 12z" fill="#6f7f8a"/><circle cx="182" cy="128" r="7" fill="#15161a"/><circle cx="218" cy="128" r="7" fill="#15161a"/><path d="M280 132l12-16 12 8 10-12 12 20z" fill="#8a5a3a"/>`);
+    p.push(`<path d="M296 138q0-9 10-9h10l4-5 3 5v9h-4v6h-3v-6h-12v6h-3z" fill="#9a6a3a"/>`);
+    g.push(`<path d="M300 30v20" stroke="#222"/>`+lamp(300,52,"y",n?44:20));
+  }
+  if(k==="market"){
+    p.push(`<rect width="400" height="150" fill="${SKY}"/>${stars(51)}${skyline(104,n?"#0e1220":"#7f8fa8",53,h,0,400,50)}<rect y="100" width="400" height="50" fill="#2e3036"/>`);
+    // the overpass and its pillars
+    p.push(`<rect width="400" height="26" fill="#4a4f58"/><rect y="24" width="400" height="5" fill="#34383f"/>${[46,196,346].map(x=>`<rect x="${x}" y="28" width="20" height="92" fill="#565b64"/><rect x="${x-4}" y="28" width="28" height="8" fill="#4a4f58"/>`).join("")}`);
+    // stalls with awnings, shut under tarps by day
+    const stall=(x,c,w)=>o.closed?`<rect x="${x}" y="84" width="${w}" height="36" fill="#3a6a8a"/><path d="M${x} 96h${w}M${x} 108h${w}" stroke="#2a4a66"/>`
+      :`<rect x="${x}" y="88" width="${w}" height="32" fill="#3a2a22"/><path d="M${x-6} 76h${w+12}l-4 14H${x-2}z" fill="${c}"/><path d="M${x-6} 76h${w+12}" stroke="#fff" stroke-width="2" stroke-dasharray="7 7" opacity=".7"/><rect x="${x+4}" y="96" width="${w-8}" height="5" fill="#c9ccd1"/>`;
+    p.push(stall(76,"#c2492f",70)+stall(230,"#d9a03a",64)+stall(300,"#2f6f4f",44));
+    if(!o.closed){
+      p.push(`<rect x="92" y="88" width="14" height="9" rx="2" fill="#8a8f96"/><rect x="118" y="86" width="18" height="11" rx="2" fill="#6a6f76"/><path d="M96 86q-4-8 2-14M124 84q-5-9 2-16M130 84q4-8-1-14" stroke="#ffffff55" stroke-width="2" fill="none"/>`);
+      p.push([150,170,250,330].map(x=>`<rect x="${x}" y="124" width="10" height="12" rx="2" fill="#d9662e"/>`).join("")+`<rect x="160" y="118" width="60" height="5" fill="#c9ccd1"/><path d="M166 123v14M214 123v14" stroke="#9a9ea6" stroke-width="2"/>`);
+      g.push(`<path d="M0 44q50 14 100 0t100 0 100 0 100 0" stroke="#2a2a2a" fill="none"/>`+Array.from({length:21},(_,i)=>`<circle cx="${i*20}" cy="${(44+7*Math.abs(Math.sin(i*Math.PI/5))).toFixed(1)}" r="2.4" fill="${i%2?"#ffd88a":"#ffe9b8"}" ${GLOW}/>`).join("")+lamp(110,82,"y",46)+lamp(262,82,"y",40));
+    }
+  }
+  if(k==="club"){
+    p.push(`<rect width="400" height="150" fill="#16101f"/><rect y="118" width="400" height="32" fill="#24202c"/><g stroke="#2e2638" stroke-width="3">${[40,120,200,280,360].map(x=>`<path d="M${x} 0v20"/>`).join("")}<path d="M0 20h400"/></g>`);
+    p.push(`<g fill="#3a2a2a" opacity=".5">${Array.from({length:40},(_,i)=>`<rect x="${(i%10)*40+(Math.floor(i/10)%2?20:0)}" y="${28+Math.floor(i/10)*12}" width="36" height="9"/>`).join("")}</g>`);
+    // the stage: booth and speaker stacks
+    p.push(`<rect x="110" y="96" width="180" height="24" fill="#0e0b14"/><rect x="160" y="78" width="80" height="20" rx="3" fill="#1d1826"/><circle cx="182" cy="86" r="6" fill="#0b0910" stroke="#5a5466"/><circle cx="218" cy="86" r="6" fill="#0b0910" stroke="#5a5466"/>${[118,254].map(x=>`<rect x="${x}" y="52" width="28" height="46" fill="#0b0910"/><circle cx="${x+14}" cy="64" r="7" fill="#2a2633"/><circle cx="${x+14}" cy="84" r="10" fill="#2a2633"/>`).join("")}`);
+    // the bar along the right
+    p.push(`<rect x="318" y="84" width="82" height="36" fill="#2a2030"/><rect x="318" y="80" width="82" height="5" fill="#4a3a55"/>${[326,340,354,368,382].map((x,i)=>`<rect x="${x}" y="${62+i%2*3}" width="5" height="${18-i%2*3}" rx="2" fill="${["#3de2ff","#ff7ac8","#ffd27a","#39d98a","#b08cff"][i]}" opacity=".8"/>`).join("")}`);
+    if(o.closed)p.push(`<rect x="60" y="122" width="6" height="22" fill="#8a8f96"/><path d="M52 144h22l-3-10H55z" fill="#5a6a7a"/>`);
+    else{
+      g.push(`<g>${[[70,0,150,118,"#b08cff"],[200,0,120,118,"#3de2ff"],[200,0,290,118,"#ff7ac8"],[330,0,240,118,"#b08cff"]].map(([a,b,c,d,col])=>`<path d="M${a} ${b}L${c-22} ${d}h44z" fill="${col}" opacity=".16"/>`).join("")}</g>`);
+      g.push(`<g fill="#07050a">${Array.from({length:16},(_,i)=>{const x=20+i*18+(i%3)*4,y=124+(i%4)*3;return `<circle cx="${x}" cy="${y}" r="5"/><rect x="${x-6}" y="${y+4}" width="12" height="22" rx="4"/>`}).join("")}</g>`);
+      g.push(`<rect x="318" y="118" width="82" height="2" fill="#ff7ac8" ${GLOW}/>`+lamp(70,4,"p",30)+lamp(330,4,"p",30)+lamp(200,4,"c",30));
+    }
+  }
+  if(k==="walk"){
+    p.push(`<rect width="400" height="150" fill="${SKY}"/>${stars(61)}<rect y="70" width="400" height="40" fill="${WATER}"/><path d="M280 76h120v4H280z" fill="${n?"#141a2c":"#5a4a3a"}"/>${[292,320,348,376].map(x=>`<path d="M${x} 80v12" stroke="${n?"#141a2c":"#5a4a3a"}" stroke-width="3"/>`).join("")}`);
+    p.push(`<rect y="104" width="400" height="46" fill="#8a6a48"/><g stroke="#6b4f34" stroke-width="1.4">${Array.from({length:21},(_,i)=>`<path d="M${i*20} 104l${(i-10)*3} 46"/>`).join("")}</g>`);
+    // the rail, with rods leaning on it
+    p.push(`<path d="M170 92h230M170 100h230" stroke="#4a3322" stroke-width="2.6"/>${[180,220,260,300,340,380].map(x=>`<path d="M${x} 90v16" stroke="#4a3322" stroke-width="3"/>`).join("")}<path d="M236 104l14-44M246 104l16-40" stroke="#2a2a2a" stroke-width="1.4"/>`);
+    // the arcade front
+    p.push(`<rect x="0" y="30" width="158" height="84" fill="#3a2a4a"/><rect x="0" y="30" width="158" height="22" fill="#221832"/><rect x="12" y="60" width="134" height="54" fill="${o.closed?"#15121c":"#120e1a"}"/>`);
+    if(!o.closed)p.push([20,46,72,98,124].map((x,i)=>`<rect x="${x}" y="72" width="18" height="42" rx="2" fill="#2a2633"/><rect x="${x+2}" y="76" width="14" height="12" fill="${["#3de2ff","#ff7ac8","#ffd27a","#39d98a","#b08cff"][i]}" opacity=".9"/>`).join(""));
+    else p.push(`<g stroke="#3e444e" stroke-width="1.6">${Array.from({length:7},(_,i)=>`<path d="M12 ${64+i*7.5}h134"/>`).join("")}</g>`);
+    g.push(neon(79,47,"ARCADE",o.closed?"#5a3a55":"#ff7ac8",17));
+    // the fortune booth and a bench
+    p.push(`<rect x="176" y="62" width="30" height="46" fill="#5a2a3a"/><path d="M172 62h38l-6-12h-26z" fill="#c2492f"/><path d="M176 56h30" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/><rect x="181" y="70" width="20" height="18" fill="${n?"#ffcf7a":"#2b3a4a"}" opacity=".9"/><path d="M300 124h60v4h-60zM306 128v12M354 128v12M300 116h60v3h-60z" fill="#4a3322" stroke="#4a3322" stroke-width="1.6"/>`);
+    g.push(`<path d="M0 22q50 12 100 0t100 0 100 0 100 0" stroke="#2a2a2a" fill="none"/>`+Array.from({length:21},(_,i)=>`<circle cx="${i*20}" cy="${(22+6*Math.abs(Math.sin(i*Math.PI/5))).toFixed(1)}" r="2.2" fill="${i%2?"#ffd88a":"#ffe9b8"}" ${GLOW}/>`).join("")+(n?lamp(260,60,"y",30):""));
+  }
+  if(k==="marina"){
+    p.push(`<rect width="400" height="150" fill="${SKY}"/>${stars(71)}<path d="M0 74q80-14 160-6t240-6v16H0z" fill="${n?"#141a2c":"#5d6b52"}"/><rect y="76" width="400" height="74" fill="${WATER}"/>`);
+    // the clubhouse with its deck
+    p.push(`<rect x="262" y="26" width="138" height="56" fill="#f4f1ea"/><path d="M254 26h146v-8H266z" fill="#2f5f94"/><rect x="262" y="52" width="138" height="5" fill="#d8d4c8"/>${[274,304,334,364].map(x=>`<rect x="${x}" y="32" width="20" height="16" fill="${n?"#ffcf7a":"#9fc4dc"}"/><rect x="${x}" y="60" width="20" height="18" fill="${n?"#ffcf7a":"#7fa8c4"}"/>`).join("")}<path d="M250 82h150v5H250z" fill="#c9c5b6"/>${[256,286,316,346,376].map(x=>`<path d="M${x} 72v10" stroke="#f4f1ea" stroke-width="2"/>`).join("")}<path d="M250 72h150" stroke="#f4f1ea" stroke-width="2"/>`);
+    p.push(`<path d="M236 10v72" stroke="#d8d4c8" stroke-width="2.4"/><path d="M236 12h24l-6 6 6 6h-24z" fill="#2f5f94"/>`);
+    // floating docks and white hulls
+    p.push(`<rect x="0" y="112" width="250" height="7" fill="#b8b2a2"/>${[40,110,180].map(x=>`<rect x="${x}" y="88" width="6" height="26" fill="#b8b2a2"/>`).join("")}`);
+    p.push([[8,96,1],[66,94,1.15],[136,96,1],[200,98,.8]].map(([x,y,sc])=>`<g transform="translate(${x} ${y}) scale(${sc})"><path d="M0 8h44l8-8H-4z" fill="#f7f5ef"/><path d="M6 0h24l4-9H12z" fill="#eceae2"/><path d="M14-6h14" stroke="#2b4a66" stroke-width="2.4"/><path d="M-2 4h50" stroke="#2f5f94" stroke-width="1.4"/></g>`).join(""));
+    p.push(`<path d="M30 138q50-6 100 0t120 0" stroke="#ffffff33" stroke-width="1.4" fill="none"/>`);
+    if(n)g.push([40,110,180].map(x=>lamp(x+3,88,"y",18)).join("")+lamp(330,56,"y",50));
+  }
   const dim=o.closed?.62:n?(inside?.4:.28):h<7||h>=18?.12:0;
   if(dim)p.push(`<rect width="400" height="150" fill="#05071a" opacity="${dim}"/>`);
   if(o.closed)g.push(`<rect x="140" y="58" width="120" height="34" rx="5" fill="#16171c" stroke="#ff3d7f" stroke-width="2"/>`+neon(200,81,"CLOSED","#ff3d7f",16));
@@ -293,49 +383,60 @@ ${rad("y","#ffd27a")}${rad("c","#bfe8ff")}${rad("p","#ff7ac8")}<filter id="${u}g
 }
 
 // ---- the map ----
-// 400 by 560, three rows of blocks above the water. The streets, blocks and filler buildings never change, so they are drawn
-// once (MAPBASE); the lit windows and street lamps once more for the night (MAPNITE). Places, people and markers are laid on top
-// by the city each time it renders.
-const MXY={home:[66,78],diner:[200,78],court:[334,78],bar:[66,220],pawn:[200,220],garage:[334,220],docks:[86,478],gym:[200,356],lake:[318,478]};
-const MROW={home:0,diner:0,court:0,bar:1,pawn:1,garage:1,gym:2,docks:3,lake:3};
-const ROADY=[150,290,420],ROADX=[133,267];
+// Three columns, four rows of blocks, and the harbour along the bottom: 400 wide, MH high. The streets, blocks and filler
+// buildings never change, so they are drawn once (MAPBASE); the lit windows and street lamps once more for the night
+// (MAPNITE). Places, people and markers are laid on top by the city each time it renders.
+const MH=710;
+const MXY={home:[66,78],diner:[200,78],court:[334,78],wash:[66,220],pawn:[200,220],garage:[334,220],bar:[66,360],gym:[200,360],scrap:[334,360],market:[66,500],club:[200,500],lake:[334,496],docks:[86,628],walk:[200,628],marina:[318,628]};
+const MROW={home:0,diner:0,court:0,wash:1,pawn:1,garage:1,bar:2,gym:2,scrap:2,market:3,club:3,lake:3,docks:4,walk:4,marina:4};
+const ROADY=[150,290,430,570],ROADX=[133,267];
 let MAPBASE="",MAPNITE="";
 function mapBase(){
   if(MAPBASE)return;
-  const q=rng(40),o=[],nite=[],blocks=[[8,14,117,128],[142,14,117,128],[276,14,116,128],[8,158,117,124],[142,158,117,124],[276,158,116,124],[8,298,117,114],[142,298,117,114],[276,298,116,114]];
+  const q=rng(40),o=[],nite=[],blocks=[];
+  for(const [y,h] of [[14,128],[158,124],[298,124],[438,124]])for(const [x,w] of [[8,117],[142,117],[276,116]])blocks.push([x,y,w,h]);
   o.push(`<defs><linearGradient id="mpW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3346"/><stop offset="1" stop-color="#061722"/></linearGradient>
 <radialGradient id="mpL"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>`);
-  o.push(`<rect width="400" height="560" fill="#121419"/>`);
-  o.push(`<path d="M0 432q50-6 100 0t100 2 100-4 100 2v128H0z" fill="url(#mpW)"/><g stroke="#ffffff14" stroke-width="1.2">${Array.from({length:16},()=>{const x=q()*370,y=448+q()*100;return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}h${(10+q()*24).toFixed(0)}"/>`}).join("")}</g>`);
-  // the blocks and the plain buildings that fill them, leaving room in the middle of each for its place
+  o.push(`<rect width="400" height="${MH}" fill="#121419"/>`);
+  o.push(`<path d="M0 582q50-6 100 0t100 2 100-4 100 2v${MH-582}H0z" fill="url(#mpW)"/><g stroke="#ffffff14" stroke-width="1.2">${Array.from({length:16},()=>{const x=q()*370,y=598+q()*100;return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}h${(10+q()*24).toFixed(0)}"/>`}).join("")}</g>`);
+  // the blocks and the plain buildings that fill them, leaving room in the middle of each for its place. The court (2) and
+  // the park round the lake (11) are open ground; the yard (8) is rust and the market (9) is awnings.
   blocks.forEach(([x,y,w,h],i)=>{
     o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#1b1e25"/>`);
-    if(i===2||i===8)return;
+    if(i===2||i===11)return;
     const keep=[x+w/2-44,y+h/2-40,88,74];
     for(let t=0;t<14;t++){const bw=14+q()*26,bh=14+q()*26,bx=x+4+q()*(w-bw-8),by=y+4+q()*(h-bh-8);
       if(bx<keep[0]+keep[2]&&bx+bw>keep[0]&&by<keep[1]+keep[3]&&by+bh>keep[1])continue;
-      if(i===6){o.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(bw*1.3).toFixed(1)}" height="9" fill="${["#9a3a2a","#2a5a8a","#b08a2a","#2f6f4f","#7a3a5f"][t%5]}"/>`);continue}
+      if(i===9){o.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(bw*.9).toFixed(1)}" height="9" rx="2" fill="${["#c2492f","#d9a03a","#2f6f4f","#b5442f","#e0c060"][t%5]}"/>`);if(q()<.6)nite.push(`<circle cx="${(bx+bw*.45).toFixed(1)}" cy="${(by+4.5).toFixed(1)}" r="2" fill="#ffd47a" opacity=".8"/>`);continue}
+      if(i===8){o.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(bw*1.1).toFixed(1)}" height="${(6+bh*.3).toFixed(1)}" rx="3" fill="${["#6b4a2e","#5a5e66","#7a3a22","#4a5560","#8a6a3a"][t%5]}"/>`);continue}
       const c=["#262a33","#2b2f38","#23262e","#2e323c"][t%4];o.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${c}"/><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="3" fill="#ffffff0d"/>`);
       for(let wy=by+5;wy<by+bh-3;wy+=5)for(let wx=bx+3;wx<bx+bw-3;wx+=5)if(q()<.35)nite.push(`<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="2" height="2" fill="#ffd47a" opacity="${(.45+q()*.5).toFixed(2)}"/>`)}
   });
-  // the park by the lake and the yard by the docks
-  o.push(`<rect x="276" y="298" width="116" height="114" rx="6" fill="#18261d"/>${Array.from({length:16},()=>`<circle cx="${(284+q()*100).toFixed(0)}" cy="${(306+q()*96).toFixed(0)}" r="${(5+q()*5).toFixed(1)}" fill="${q()<.5?"#21402b":"#1d3726"}"/>`).join("")}`);
+  // the park and the lake in it, with the launch ramp and the course buoys
+  o.push(`<rect x="276" y="438" width="116" height="124" rx="6" fill="#18261d"/>${Array.from({length:18},()=>`<circle cx="${(284+q()*100).toFixed(0)}" cy="${(446+q()*108).toFixed(0)}" r="${(5+q()*5).toFixed(1)}" fill="${q()<.5?"#21402b":"#1d3726"}"/>`).join("")}`);
+  o.push(`<path d="M288 474q46-26 92 0v46q-46 30-92 0z" fill="url(#mpW)" stroke="#0b2a3a" stroke-width="2"/><path d="M300 520l22 0 6 16h-22z" fill="#6f6f6c"/><g fill="#ff7a2e">${[[306,484],[334,476],[362,486],[352,506],[316,504]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4"/>`).join("")}</g>`);
+  // the highway overpass above the market
+  o.push(`<rect x="0" y="446" width="130" height="12" fill="#3a3f48"/><path d="M0 452h130" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="6 6" opacity=".4"/>${[20,64,108].map(x=>`<rect x="${x}" y="456" width="6" height="8" fill="#2c3038"/>`).join("")}`);
   // streets with their centre lines, then the shore road
   for(const y of ROADY)o.push(`<rect x="0" y="${y-8}" width="400" height="16" fill="#2c3038"/><path d="M0 ${y}h400" stroke="#d9b44a" stroke-width="1" stroke-dasharray="7 7" opacity=".45"/>`);
-  for(const x of ROADX)o.push(`<rect x="${x-8}" y="0" width="16" height="428" fill="#2c3038"/><path d="M${x} 0v428" stroke="#d9b44a" stroke-width="1" stroke-dasharray="7 7" opacity=".45"/>`);
+  for(const x of ROADX)o.push(`<rect x="${x-8}" y="0" width="16" height="578" fill="#2c3038"/><path d="M${x} 0v578" stroke="#d9b44a" stroke-width="1" stroke-dasharray="7 7" opacity=".45"/>`);
   for(const x of ROADX)for(const y of ROADY)o.push(`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#2c3038"/>`);
-  // the piers off the docks, and the ramp and buoys at the lake
-  o.push(`<g fill="#4a3a2c">${[24,62,100,138].map(x=>`<rect x="${x}" y="426" width="10" height="64"/>`).join("")}<rect x="20" y="486" width="132" height="8"/></g>`);
-  o.push(`<path d="M290 426l50 0 14 40h-50z" fill="#6f6f6c"/><g fill="#ff7a2e">${[[300,500],[340,512],[372,494],[356,530],[318,528]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join("")}</g>`);
-  for(const [x,y] of [[60,150],[200,150],[340,150],[60,290],[200,290],[340,290],[60,420],[200,420],[340,420],[133,80],[267,80],[133,220],[267,220],[133,356],[267,356]])
-    nite.push(`<circle cx="${x}" cy="${y}" r="16" fill="url(#mpL)"/><circle cx="${x}" cy="${y}" r="1.6" fill="#fff4cf"/>`);
+  // the piers off the docks, the boardwalk and its pier, and the floating docks of the yacht club
+  o.push(`<g fill="#4a3a2c">${[24,62,100,138].map(x=>`<rect x="${x}" y="576" width="10" height="64"/>`).join("")}<rect x="20" y="636" width="132" height="8"/></g>`);
+  o.push(`<rect x="156" y="580" width="96" height="14" fill="#7a5a3a"/><g stroke="#5a4028" stroke-width="1">${Array.from({length:12},(_,i)=>`<path d="M${160+i*8} 580v14"/>`).join("")}</g>`);
+  o.push(`<g fill="#d8d4c8"><rect x="272" y="590" width="112" height="5"/>${[284,312,340,368].map(x=>`<rect x="${x}" y="595" width="4" height="18"/>`).join("")}</g><g fill="#f4f1ea">${[[292,599],[320,600],[348,599],[374,601]].map(([x,y])=>`<path d="M${x} ${y}h10l3 3-3 3h-10z"/>`).join("")}</g>`);
+  for(const x of [60,200,340])for(const y of ROADY)nite.push(`<circle cx="${x}" cy="${y}" r="16" fill="url(#mpL)"/><circle cx="${x}" cy="${y}" r="1.6" fill="#fff4cf"/>`);
+  for(const x of ROADX)for(const y of [80,220,360,500])nite.push(`<circle cx="${x}" cy="${y}" r="16" fill="url(#mpL)"/><circle cx="${x}" cy="${y}" r="1.6" fill="#fff4cf"/>`);
   MAPBASE=o.join("");MAPNITE=nite.join("");
 }
 // The building or ground each place stands on, in its colour.
 function mapPlace(k,c){
   const [x,y]=MXY[k];
   if(k==="court")return `<rect x="${x-46}" y="${y-38}" width="92" height="64" rx="3" fill="#25553f"/><rect x="${x-40}" y="${y-32}" width="80" height="52" fill="none" stroke="#e6e6e6" stroke-width="1.2" opacity=".7"/><path d="M${x} ${y-32}v52" stroke="#e6e6e6" stroke-width="1" opacity=".6"/><circle cx="${x}" cy="${y-6}" r="9" fill="none" stroke="#e6e6e6" stroke-width="1" opacity=".6"/>`;
-  if(k==="docks")return `<g>${[[30,430,"#b5442f"],[62,432,"#2f6fa5"],[94,430,"#d9a03a"],[46,446,"#3f7f5f"]].map(([a,b,cc])=>`<rect x="${a}" y="${b}" width="28" height="10" fill="${cc}"/>`).join("")}</g><rect x="${x-56}" y="${y-34}" width="112" height="8" fill="none"/>`;
-  if(k==="lake")return `<g>${[[296,404,"#ff3d7f"],[322,404,"#2f8fe0"],[348,404,"#f4c542"]].map(([a,b,cc])=>`<path d="M${a-10} ${b}l10-10 10 10z" fill="${cc}"/>`).join("")}</g>`;
+  if(k==="docks")return `<g>${[[30,580,"#b5442f"],[62,582,"#2f6fa5"],[94,580,"#d9a03a"],[46,596,"#3f7f5f"]].map(([a,b,cc])=>`<rect x="${a}" y="${b}" width="28" height="10" fill="${cc}"/>`).join("")}</g>`;
+  if(k==="lake")return `<g>${[[296,462,"#ff3d7f"],[322,460,"#2f8fe0"],[348,462,"#f4c542"]].map(([a,b,cc])=>`<path d="M${a-10} ${b}l10-10 10 10z" fill="${cc}"/>`).join("")}</g>`;
+  // the boardwalk and the yacht club stand on what the base map draws: a lit arcade front and a clubhouse are enough
+  if(k==="walk")return `<rect x="${x-30}" y="${y-36}" width="60" height="10" rx="2" fill="${shade(c,-.2)}"/><g fill="#ffd47a">${[0,1,2,3,4,5].map(i=>`<circle cx="${x-25+i*10}" cy="${y-31}" r="1.6"/>`).join("")}</g>`;
+  if(k==="marina")return `<rect x="${x-26}" y="${y-36}" width="52" height="12" rx="2" fill="#f4f1ea"/><rect x="${x-26}" y="${y-36}" width="52" height="4" rx="2" fill="#2f5f94"/>`;
   return `<rect x="${x-44}" y="${y-36}" width="88" height="62" rx="4" fill="${shade(c,-.25)}"/><rect x="${x-44}" y="${y-36}" width="88" height="10" rx="4" fill="${c}"/><rect x="${x-36}" y="${y-20}" width="72" height="30" fill="#00000026"/>`;
 }
