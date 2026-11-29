@@ -1,358 +1,2985 @@
 {
  "greet": {
   "0": {
-   "up": ["Nia's got a pen behind her ear and a grin she's rationing. \"What can I get you, new face?\"", "Nia slides a coaster at you like a card dealer. \"House rule: you tip, I remember your name.\"", "Nia's humming along to the speaker and stops the second she catches you looking. \"Didn't happen.\"", "Nia catches your eye, holds up one finger, finishes three things at once, and is in front of you before the finger comes down.", "Nia's still laughing at something a regular said when she turns to you. \"Sorry. He's funnier than he looks. What'll it be?\""],
-   "flat": ["Nia gives you the once-over she gives everybody. \"Your life story's not my problem. Your tab is. What are we drinking?\"", "\"Hang on.\" Nia finishes a ticket, then looks up. \"Okay. You're my problem now. Go.\"", "Nia's cutting limes and doesn't stop. \"Talk while I cut. I'm listening. Mostly.\"", "Nia's reading something on her phone with her eyebrows all the way up. She puts it away. \"Hi. You saw nothing. What do you need?\"", "\"You look like somebody with a question.\" Nia folds her arms. \"I charge for answers. Tips count.\""],
-   "down": ["Nia's pouring with her jaw set. \"Tonight is not the night for your life story. Order.\"", "Nia looks up, sees a stranger, looks back down. \"Everything's closed. Except me. Barely. What do you want?\"", "\"If you're about to complain about your drink, I will cry, and then you'll feel bad, and nobody wins.\"", "Nia rubs her eyes with the heel of her hand. \"Sorry. Long day. What do you need, hon?\" She winces. \"I've been around Carol too much.\"", "Nia hangs up on someone mid-whisper and smiles at you like a customer service robot. \"Hi.\""]
+   "up": [
+    "Nia's got a pen behind her ear and a grin she's rationing. \"What can I get you, new face?\"",
+    "Nia slides a coaster at you like a card dealer. \"House rule: you tip, I remember your name.\"",
+    "Nia's humming along to the speaker and stops the second she catches you looking. \"Didn't happen.\"",
+    "Nia catches your eye, holds up one finger, finishes three things at once, and is in front of you before the finger comes down.",
+    "Nia's still laughing at something a regular said when she turns to you. \"Sorry. He's funnier than he looks. What'll it be?\""
+   ],
+   "flat": [
+    "Nia gives you the once-over she gives everybody. \"Your life story's not my problem. Your tab is. What are we drinking?\"",
+    "\"Hang on.\" Nia finishes a ticket, then looks up. \"Okay. You're my problem now. Go.\"",
+    "Nia's cutting limes and doesn't stop. \"Talk while I cut. I'm listening. Mostly.\"",
+    "Nia's reading something on her phone with her eyebrows all the way up. She puts it away. \"Hi. You saw nothing. What do you need?\"",
+    "\"You look like somebody with a question.\" Nia folds her arms. \"I charge for answers. Tips count.\""
+   ],
+   "down": [
+    "Nia's pouring with her jaw set. \"Tonight is not the night for your life story. Order.\"",
+    "Nia looks up, sees a stranger, looks back down. \"Everything's closed. Except me. Barely. What do you want?\"",
+    "\"If you're about to complain about your drink, I will cry, and then you'll feel bad, and nobody wins.\"",
+    "Nia rubs her eyes with the heel of her hand. \"Sorry. Long day. What do you need, hon?\" She winces. \"I've been around Carol too much.\"",
+    "Nia hangs up on someone mid-whisper and smiles at you like a customer service robot. \"Hi.\""
+   ]
   },
   "1": {
-   "up": ["\"Oh, it's you.\" Nia's already reaching for your glass. \"See? I remember. Tip accordingly.\"", "Nia drums on the bar when she sees you. \"Finally. Somebody who isn't going to explain crypto to me.\"", "Nia points at the stool nearest the taps. \"That one's yours. It wobbles. You've earned the wobble.\"", "Nia sees you and does a little drumroll on the counter. \"The regular! Live and in person!\"", "\"Guess who finally learned your order.\" Nia sets it down with a flourish. \"Me. I learned it. Clap.\""],
-   "flat": ["Nia nods you in without breaking off her conversation with a guy who is definitely being cut off.", "\"The usual, or are you being interesting tonight?\"", "Nia's on the phone with her mom saying \"yes ma'am\" a lot. She mouths at you: two minutes.", "Nia's doing three things at once and nods at you with her chin, which at this hour counts as a hug.", "\"Talk fast. I've got a table over there that thinks I'm a waitress.\""],
-   "down": ["Nia's phone is face down and her mouth is tight. \"Don't ask. Drink.\"", "\"Hey.\" That's all you get. She sets your drink down gentler than usual, though.", "Nia's leaning on the back bar with her eyes shut for exactly three seconds. Then she's working again.", "Nia's staring at her phone like it bit her. She flips it over when she sees you. \"Hey. It's nothing. Family nothing.\"", "Nia gives you a smile that runs out halfway across her face."]
+   "up": [
+    "\"Oh, it's you.\" Nia's already reaching for your glass. \"See? I remember. Tip accordingly.\"",
+    "Nia drums on the bar when she sees you. \"Finally. Somebody who isn't going to explain crypto to me.\"",
+    "Nia points at the stool nearest the taps. \"That one's yours. It wobbles. You've earned the wobble.\"",
+    "Nia sees you and does a little drumroll on the counter. \"The regular! Live and in person!\"",
+    "\"Guess who finally learned your order.\" Nia sets it down with a flourish. \"Me. I learned it. Clap.\""
+   ],
+   "flat": [
+    "Nia nods you in without breaking off her conversation with a guy who is definitely being cut off.",
+    "\"The usual, or are you being interesting tonight?\"",
+    "Nia's on the phone with her mom saying \"yes ma'am\" a lot. She mouths at you: two minutes.",
+    "Nia's doing three things at once and nods at you with her chin, which at this hour counts as a hug.",
+    "\"Talk fast. I've got a table over there that thinks I'm a waitress.\""
+   ],
+   "down": [
+    "Nia's phone is face down and her mouth is tight. \"Don't ask. Drink.\"",
+    "\"Hey.\" That's all you get. She sets your drink down gentler than usual, though.",
+    "Nia's leaning on the back bar with her eyes shut for exactly three seconds. Then she's working again.",
+    "Nia's staring at her phone like it bit her. She flips it over when she sees you. \"Hey. It's nothing. Family nothing.\"",
+    "Nia gives you a smile that runs out halfway across her face."
+   ]
   },
   "2": {
-   "up": ["\"There you are.\" Nia comes around the end of the bar just to bump your shoulder. \"Sit. Talk. Entertain me.\"", "Nia has already poured yours, and something for herself she'll swear is soda.", "Nia's showing a regular a card trick Carol taught her and getting it wrong. She waves you over to watch her fail.", "Nia's in a mood so good it's suspicious. \"Don't ask why. You'll jinx it. Just bask.\"", "Nia leans across with her chin on her fists. \"Tell me something stupid. I had a great day and I want a stupid story to go with it.\""],
-   "flat": ["Nia's got a textbook propped open behind the ice well. \"Quiz me between orders. Tell anybody and you're cut off.\"", "\"You're late.\" You never said you were coming. \"I know. Still late.\"", "Nia hands you a rag. \"You're a regular now. Regulars wipe.\"", "Nia slides over a plate of fries nobody ordered. \"Kitchen made extra. The kitchen is me. I made extra.\"", "\"You hear about the guy who tried to pay his tab in scratch tickets?\" She's clearly been waiting all day to tell somebody."],
-   "down": ["Nia sits on the cooler behind the bar, which she never does. \"Give me one good thing. Just one.\"", "\"Sunday's coming,\" Nia says, like that explains it. With her, it does.", "Nia skips the bit. She pours yours and leaves her hand on the bar next to it for a second.", "Nia's sitting with her elbows on her knees. \"Sit with me a minute before I have to be a person again.\"", "\"My mom called,\" Nia says. \"Everybody's fine. That's what she always says. That's how I know.\""]
+   "up": [
+    "\"There you are.\" Nia comes around the end of the bar just to bump your shoulder. \"Sit. Talk. Entertain me.\"",
+    "Nia has already poured yours, and something for herself she'll swear is soda.",
+    "Nia's showing a regular a card trick Carol taught her and getting it wrong. She waves you over to watch her fail.",
+    "Nia's in a mood so good it's suspicious. \"Don't ask why. You'll jinx it. Just bask.\"",
+    "Nia leans across with her chin on her fists. \"Tell me something stupid. I had a great day and I want a stupid story to go with it.\""
+   ],
+   "flat": [
+    "Nia's got a textbook propped open behind the ice well. \"Quiz me between orders. Tell anybody and you're cut off.\"",
+    "\"You're late.\" You never said you were coming. \"I know. Still late.\"",
+    "Nia hands you a rag. \"You're a regular now. Regulars wipe.\"",
+    "Nia slides over a plate of fries nobody ordered. \"Kitchen made extra. The kitchen is me. I made extra.\"",
+    "\"You hear about the guy who tried to pay his tab in scratch tickets?\" She's clearly been waiting all day to tell somebody."
+   ],
+   "down": [
+    "Nia sits on the cooler behind the bar, which she never does. \"Give me one good thing. Just one.\"",
+    "\"Sunday's coming,\" Nia says, like that explains it. With her, it does.",
+    "Nia skips the bit. She pours yours and leaves her hand on the bar next to it for a second.",
+    "Nia's sitting with her elbows on her knees. \"Sit with me a minute before I have to be a person again.\"",
+    "\"My mom called,\" Nia says. \"Everybody's fine. That's what she always says. That's how I know.\""
+   ]
   },
   "3": {
-   "up": ["Nia sees you and laughs before you've said a word. \"I don't know why. You just have a face.\"", "\"My favorite person in this zip code.\" She says it loud. The regulars groan like they've heard it before.", "Nia steals a sip of your drink before she hands it over. \"Tax.\"", "Nia hops up to sit on the counter when she sees you, which breaks a rule she enforces on everybody else.", "\"There you are. I saved you the good stool and the good mood.\""],
-   "flat": ["Nia slides you her phone. \"Read this text from my mom and tell me how to answer it without starting a war.\"", "\"Stay till close?\" It isn't really a question.", "Nia's running on fumes and stubbornness. She brightens anyway, a little, when you sit down.", "Nia's half asleep standing up. She opens one eye at you. \"Oh, good. You. I can stop performing.\"", "Nia hands you a pen and a birthday card. \"Sign it for my mom. She asked if you're coming Sunday. I said you'd sign the card.\""],
-   "down": ["Nia leans her forehead on your shoulder for a second. Then she straightens up like nothing happened.", "\"I'm fine,\" Nia says. She means: stay.", "Nia's tired all the way through. \"Talk to me about anything that isn't my family or money.\"", "Nia doesn't say hi. She reaches over and fixes your collar, slowly, like it gives her hands something to do.", "\"Bad day,\" Nia says. \"Not a you day. A me day. Stay anyway.\""]
+   "up": [
+    "Nia sees you and laughs before you've said a word. \"I don't know why. You just have a face.\"",
+    "\"My favorite person in this zip code.\" She says it loud. The regulars groan like they've heard it before.",
+    "Nia steals a sip of your drink before she hands it over. \"Tax.\"",
+    "Nia hops up to sit on the counter when she sees you, which breaks a rule she enforces on everybody else.",
+    "\"There you are. I saved you the good stool and the good mood.\""
+   ],
+   "flat": [
+    "Nia slides you her phone. \"Read this text from my mom and tell me how to answer it without starting a war.\"",
+    "\"Stay till close?\" It isn't really a question.",
+    "Nia's running on fumes and stubbornness. She brightens anyway, a little, when you sit down.",
+    "Nia's half asleep standing up. She opens one eye at you. \"Oh, good. You. I can stop performing.\"",
+    "Nia hands you a pen and a birthday card. \"Sign it for my mom. She asked if you're coming Sunday. I said you'd sign the card.\""
+   ],
+   "down": [
+    "Nia leans her forehead on your shoulder for a second. Then she straightens up like nothing happened.",
+    "\"I'm fine,\" Nia says. She means: stay.",
+    "Nia's tired all the way through. \"Talk to me about anything that isn't my family or money.\"",
+    "Nia doesn't say hi. She reaches over and fixes your collar, slowly, like it gives her hands something to do.",
+    "\"Bad day,\" Nia says. \"Not a you day. A me day. Stay anyway.\""
+   ]
   }
  },
  "chats": [
-  {"id": "nia_c_cold", "st": -1, "stx": 0, "mood": "cold", "ask": "\"Can I at least get a drink?\"", "line": "Nia sets a glass down hard enough to slop. \"You can get a drink. That's what the sign says. Sign doesn't say I have to talk to you.\"",
+  {
+   "id": "nia_c_cold",
+   "st": -1,
+   "stx": 0,
+   "mood": "cold",
+   "ask": "\"Can I at least get a drink?\"",
+   "line": "Nia sets a glass down hard enough to slop. \"You can get a drink. That's what the sign says. Sign doesn't say I have to talk to you.\"",
    "opts": [
-    {"t": "\"Then don't talk. Just listen for a minute.\"", "r": "She doesn't walk off. She wipes the same spot for a long time while you say it. At the end: \"Okay. I heard you. That's all you get tonight.\"", "fx": {"t": 4, "mem": "Stood there and said it to her face"}},
-    {"t": "Leave a big tip and go", "cost": 50, "r": "You leave a fifty under the glass. She pockets it without looking at you. Fair enough. That's coffee can money now.", "fx": {"t": 2, "b": 1}},
-    {"t": "\"Forget it.\"", "r": "\"Already did.\"", "fx": {"b": -2}}
-   ]},
-  {"id": "nia_c_lied", "st": -1, "stx": 0, "mood": "cold", "when": {"q": {"nia": 4}}, "ask": "\"About the promise. Going straight.\"", "line": "Nia's laugh has no air in it. \"You looked me in the eye. You know who looks me in the eye in this job? Drunks and liars. I thought you were a third thing.\"",
+    {
+     "t": "\"Then don't talk. Just listen for a minute.\"",
+     "r": "She doesn't walk off. She wipes the same spot for a long time while you say it. At the end: \"Okay. I heard you. That's all you get tonight.\"",
+     "fx": {
+      "t": 4,
+      "mem": "Stood there and said it to her face"
+     }
+    },
+    {
+     "t": "Leave a big tip and go",
+     "cost": 50,
+     "r": "You leave a fifty under the glass. She pockets it without looking at you. Fair enough. That's coffee can money now.",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Forget it.\"",
+     "r": "\"Already did.\"",
+     "fx": {
+      "b": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_lied",
+   "st": -1,
+   "stx": 0,
+   "mood": "cold",
+   "when": {
+    "q": {
+     "nia": 4
+    }
+   },
+   "ask": "\"About the promise. Going straight.\"",
+   "line": "Nia's laugh has no air in it. \"You looked me in the eye. You know who looks me in the eye in this job? Drunks and liars. I thought you were a third thing.\"",
    "opts": [
-    {"t": "\"I lied. I'm not lying now.\"", "r": "\"That's exactly what the second lie sounds like.\" But she says it slower. Like she's checking.", "fx": {"t": 5, "mem": "Admitted the lie without making a speech"}},
-    {"t": "\"You'd have done the same.\"", "r": "\"No.\" She doesn't even raise her voice. \"I wouldn't have.\" She goes to the far end of the bar and stays there.", "fx": {"t": -3, "b": -3}},
-    {"t": "Say nothing. Just sit.", "r": "You sit through two songs. She refills your water once. Could be a reflex. Could not be.", "fx": {"t": 2}}
-   ]},
-  {"id": "nia_c_tips", "st": 0, "ask": "\"Best tip you ever got?\"", "line": "\"A guy tipped me a boat once. A little one. Title and everything.\" She shrugs. \"Next morning his wife came in and tipped me a slap. I gave back the boat. Kept the slap.\"",
+    {
+     "t": "\"I lied. I'm not lying now.\"",
+     "r": "\"That's exactly what the second lie sounds like.\" But she says it slower. Like she's checking.",
+     "fx": {
+      "t": 5,
+      "mem": "Admitted the lie without making a speech"
+     }
+    },
+    {
+     "t": "\"You'd have done the same.\"",
+     "r": "\"No.\" She doesn't even raise her voice. \"I wouldn't have.\" She goes to the far end of the bar and stays there.",
+     "fx": {
+      "t": -3,
+      "b": -3
+     }
+    },
+    {
+     "t": "Say nothing. Just sit.",
+     "r": "You sit through two songs. She refills your water once. Could be a reflex. Could not be.",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_tips",
+   "st": 0,
+   "ask": "\"Best tip you ever got?\"",
+   "line": "\"A guy tipped me a boat once. A little one. Title and everything.\" She shrugs. \"Next morning his wife came in and tipped me a slap. I gave back the boat. Kept the slap.\"",
    "opts": [
-    {"t": "\"You kept the slap?\"", "r": "\"Earned it, didn't I? Flirted with a married man for a boat.\" She grins. \"Wasn't even a good boat.\"", "fx": {"b": 3}},
-    {"t": "\"I'd have kept the boat.\"", "r": "\"Yeah. You look like a keep-the-boat person.\" She means it as a warning. Mostly.", "fx": {"b": 1, "t": -1}},
-    {"t": "Tip her now. A real one.", "cost": 20, "r": "She folds the twenty into a coffee filter instead of the jar. \"That one's going somewhere. Thanks.\"", "fx": {"b": 3, "t": 2}}
-   ]},
-  {"id": "nia_c_hear", "st": 0, "ask": "\"Bartenders hear everything, right?\"", "line": "\"Everything. Who's broke, who's cheating, who's about to do something stupid.\" She tops off your glass. \"The trick is hearing it and not saying it. You'd be amazed how few people can do the second part.\"",
+    {
+     "t": "\"You kept the slap?\"",
+     "r": "\"Earned it, didn't I? Flirted with a married man for a boat.\" She grins. \"Wasn't even a good boat.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"I'd have kept the boat.\"",
+     "r": "\"Yeah. You look like a keep-the-boat person.\" She means it as a warning. Mostly.",
+     "fx": {
+      "b": 1,
+      "t": -1
+     }
+    },
+    {
+     "t": "Tip her now. A real one.",
+     "cost": 20,
+     "r": "She folds the twenty into a coffee filter instead of the jar. \"That one's going somewhere. Thanks.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_hear",
+   "st": 0,
+   "ask": "\"Bartenders hear everything, right?\"",
+   "line": "\"Everything. Who's broke, who's cheating, who's about to do something stupid.\" She tops off your glass. \"The trick is hearing it and not saying it. You'd be amazed how few people can do the second part.\"",
    "opts": [
-    {"t": "\"Can you?\"", "r": "\"I just gave you three categories and zero names. So yes.\" She taps her temple. \"Vault.\"", "fx": {"t": 3}},
-    {"t": "\"What have you heard about me?\"", "r": "\"That you're new and you ask a lot of questions.\" She smiles. \"See? Vault.\"", "fx": {"b": 2}},
-    {"t": "\"Give me one name. Just one.\"", "r": "\"Sure. Yours, to the next person who asks me for one.\" She walks off to serve somebody else, and it isn't a joke.", "fx": {"t": -3}}
-   ]},
-  {"id": "nia_c_drink", "st": 0, "ask": "\"What do you drink after a shift?\"", "line": "\"Water. Standing up. At the sink. At four in the morning.\" She laughs. \"Nobody makes the bartender a drink. That's the rule. It's a bad rule.\"",
+    {
+     "t": "\"Can you?\"",
+     "r": "\"I just gave you three categories and zero names. So yes.\" She taps her temple. \"Vault.\"",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"What have you heard about me?\"",
+     "r": "\"That you're new and you ask a lot of questions.\" She smiles. \"See? Vault.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Give me one name. Just one.\"",
+     "r": "\"Sure. Yours, to the next person who asks me for one.\" She walks off to serve somebody else, and it isn't a joke.",
+     "fx": {
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_drink",
+   "st": 0,
+   "ask": "\"What do you drink after a shift?\"",
+   "line": "\"Water. Standing up. At the sink. At four in the morning.\" She laughs. \"Nobody makes the bartender a drink. That's the rule. It's a bad rule.\"",
    "opts": [
-    {"t": "\"Someday I'll make you one.\"", "r": "\"You'll make it wrong.\" She points a straw at you. \"I'll drink it anyway. Low bar. Ha. Bar.\"", "fx": {"b": 3}},
-    {"t": "\"Water's smart.\"", "r": "\"Water's sad. But I've seen what the other option does to people, every night, from about here.\"", "fx": {"b": 1, "t": 1}}
-   ]},
-  {"id": "nia_c_stick", "st": 0, "when": {"met": "marcus"}, "ask": "\"You know Marcus?\"", "line": "\"Know him? I taught him to drive stick in the Lucky's parking lot when he was fifteen. He stalled forty times and backed into Rosa's dumpster.\" She sighs. \"He's my cousin. I regret both things.\"",
+    {
+     "t": "\"Someday I'll make you one.\"",
+     "r": "\"You'll make it wrong.\" She points a straw at you. \"I'll drink it anyway. Low bar. Ha. Bar.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Water's smart.\"",
+     "r": "\"Water's sad. But I've seen what the other option does to people, every night, from about here.\"",
+     "fx": {
+      "b": 1,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_stick",
+   "st": 0,
+   "when": {
+    "met": "marcus"
+   },
+   "ask": "\"You know Marcus?\"",
+   "line": "\"Know him? I taught him to drive stick in the Lucky's parking lot when he was fifteen. He stalled forty times and backed into Rosa's dumpster.\" She sighs. \"He's my cousin. I regret both things.\"",
    "opts": [
-    {"t": "\"He drives better now.\"", "r": "\"He drives faster now. Different thing.\" But she's smiling. \"Don't tell him I said he got better. He'll put it on a shirt.\"", "fx": {"b": 3, "bk": {"marcus": 1}}},
-    {"t": "\"Rosa's dumpster?\"", "r": "\"There's still a dent. Rosa calls it the Marcus. She points at it every time he comes in.\"", "fx": {"b": 2}}
-   ]},
-  {"id": "nia_c_coat", "st": 0, "when": {"v": 2}, "ask": "\"Anybody new around lately?\"", "line": "\"Little man in a good coat. Sat in the corner, peeled an orange, tipped like a dentist.\" She doesn't look at you. \"Asked if you come in here. I said everybody comes in here.\"",
+    {
+     "t": "\"He drives better now.\"",
+     "r": "\"He drives faster now. Different thing.\" But she's smiling. \"Don't tell him I said he got better. He'll put it on a shirt.\"",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "marcus": 1
+      }
+     }
+    },
+    {
+     "t": "\"Rosa's dumpster?\"",
+     "r": "\"There's still a dent. Rosa calls it the Marcus. She points at it every time he comes in.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_coat",
+   "st": 0,
+   "when": {
+    "v": 2
+   },
+   "ask": "\"Anybody new around lately?\"",
+   "line": "\"Little man in a good coat. Sat in the corner, peeled an orange, tipped like a dentist.\" She doesn't look at you. \"Asked if you come in here. I said everybody comes in here.\"",
    "opts": [
-    {"t": "\"Thanks for that.\"", "r": "\"Didn't do it for you. I don't like people who eat fruit in a bar.\" But the look she gives you is half worry.", "fx": {"t": 3}},
-    {"t": "\"He's a friend.\"", "r": "\"Then you need better friends.\" She slides your glass a little closer to you, like that could help.", "fx": {"t": -2, "b": 1}}
-   ]},
-  {"id": "nia_c_jalen", "st": 1, "ask": "\"You said your brother's around. Sort of.\"", "line": "\"County. Possession. Eleven months, and he's done four.\" She keeps her voice flat. \"I go every Sunday. I tell my mom he's fine. He's not fine. He's nineteen.\"",
+    {
+     "t": "\"Thanks for that.\"",
+     "r": "\"Didn't do it for you. I don't like people who eat fruit in a bar.\" But the look she gives you is half worry.",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"He's a friend.\"",
+     "r": "\"Then you need better friends.\" She slides your glass a little closer to you, like that could help.",
+     "fx": {
+      "t": -2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_jalen",
+   "st": 1,
+   "ask": "\"You said your brother's around. Sort of.\"",
+   "line": "\"County. Possession. Eleven months, and he's done four.\" She keeps her voice flat. \"I go every Sunday. I tell my mom he's fine. He's not fine. He's nineteen.\"",
    "opts": [
-    {"t": "\"What's he like?\"", "r": "\"Funny. Funnier than me, which is rude. He draws. Little cartoons of the guards on the back of commissary slips.\" She almost smiles. \"Jalen. His name's Jalen.\"", "fx": {"b": 4, "t": 2, "mem": "Told you about Jalen"}},
-    {"t": "\"Does your mom know how bad it is?\"", "r": "\"She knows. She doesn't want to know. So I don't make her.\" A tight shrug. \"We're good at that in my family.\"", "fx": {"t": 3}},
-    {"t": "\"Possession of what?\"", "r": "\"Of bad luck.\" And that's the end of that.", "fx": {"b": -1}}
-   ]},
-  {"id": "nia_c_book", "st": 1, "ask": "\"What's the book under the bar?\"", "line": "Nia slaps it shut too fast. Anatomy, a library copy, soft from use. \"Nothing. A thing. I'm saving for the nursing program at the community college.\" She waits for you to laugh.",
+    {
+     "t": "\"What's he like?\"",
+     "r": "\"Funny. Funnier than me, which is rude. He draws. Little cartoons of the guards on the back of commissary slips.\" She almost smiles. \"Jalen. His name's Jalen.\"",
+     "fx": {
+      "b": 4,
+      "t": 2,
+      "mem": "Told you about Jalen"
+     }
+    },
+    {
+     "t": "\"Does your mom know how bad it is?\"",
+     "r": "\"She knows. She doesn't want to know. So I don't make her.\" A tight shrug. \"We're good at that in my family.\"",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Possession of what?\"",
+     "r": "\"Of bad luck.\" And that's the end of that.",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_book",
+   "st": 1,
+   "ask": "\"What's the book under the bar?\"",
+   "line": "Nia slaps it shut too fast. Anatomy, a library copy, soft from use. \"Nothing. A thing. I'm saving for the nursing program at the community college.\" She waits for you to laugh.",
    "opts": [
-    {"t": "\"You'd be a great nurse.\"", "r": "\"You don't know that.\" She opens the book back up anyway. \"I'm good with drunks and blood. That's most of it, right?\"", "fx": {"b": 4, "t": 2, "mem": "Didn't laugh about the nursing program"}},
-    {"t": "\"Why nursing?\"", "r": "\"First time Jalen got jumped, a nurse sat with my mom for an hour after her shift was over. Unpaid. I want to be that. On purpose.\"", "fx": {"b": 3, "t": 3}},
-    {"t": "\"Bartending pays better.\"", "r": "\"Wow. Okay.\" The book goes back under the bar, and something in her face goes with it.", "fx": {"b": -3}}
-   ]},
-  {"id": "nia_c_carol", "st": 1, "when": {"met": "carol"}, "ask": "\"What's Carol's story?\"", "line": "\"Carol's been dealing cards since before there were cards.\" Nia glances at the back table. \"She calls everybody hon. When she says it to me, I think she means it.\"",
+    {
+     "t": "\"You'd be a great nurse.\"",
+     "r": "\"You don't know that.\" She opens the book back up anyway. \"I'm good with drunks and blood. That's most of it, right?\"",
+     "fx": {
+      "b": 4,
+      "t": 2,
+      "mem": "Didn't laugh about the nursing program"
+     }
+    },
+    {
+     "t": "\"Why nursing?\"",
+     "r": "\"First time Jalen got jumped, a nurse sat with my mom for an hour after her shift was over. Unpaid. I want to be that. On purpose.\"",
+     "fx": {
+      "b": 3,
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Bartending pays better.\"",
+     "r": "\"Wow. Okay.\" The book goes back under the bar, and something in her face goes with it.",
+     "fx": {
+      "b": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_carol",
+   "st": 1,
+   "when": {
+    "met": "carol"
+   },
+   "ask": "\"What's Carol's story?\"",
+   "line": "\"Carol's been dealing cards since before there were cards.\" Nia glances at the back table. \"She calls everybody hon. When she says it to me, I think she means it.\"",
    "opts": [
-    {"t": "\"She scares me.\"", "r": "\"She's not scary. She's correct. It feels the same.\"", "fx": {"b": 2}},
-    {"t": "\"Does she ever lose?\"", "r": "\"Carol doesn't play. Carol deals. That's the whole lesson, if you want one.\"", "fx": {"b": 1, "t": 2}}
-   ]},
-  {"id": "nia_c_shoes", "st": 1, "when": {"heat": 40}, "ask": "\"Anybody asking about me?\"", "line": "\"Besides the two guys in clean shoes who drank club soda for an hour?\" Nia wipes the bar in a slow circle. \"Nobody drinks club soda for an hour unless they're working.\"",
+    {
+     "t": "\"She scares me.\"",
+     "r": "\"She's not scary. She's correct. It feels the same.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Does she ever lose?\"",
+     "r": "\"Carol doesn't play. Carol deals. That's the whole lesson, if you want one.\"",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_shoes",
+   "st": 1,
+   "when": {
+    "heat": 40
+   },
+   "ask": "\"Anybody asking about me?\"",
+   "line": "\"Besides the two guys in clean shoes who drank club soda for an hour?\" Nia wipes the bar in a slow circle. \"Nobody drinks club soda for an hour unless they're working.\"",
    "opts": [
-    {"t": "\"What did you tell them?\"", "r": "\"That I don't remember faces. Which is a lie. Which you owe me for.\"", "fx": {"t": 3, "heat": -2}},
-    {"t": "Lay low in the corner till close", "r": "She lets you sit in the dark by the jukebox until last call. Nobody comes back. You owe her a drink she'll never let you buy.", "fx": {"b": 2, "heat": -4, "hrs": 2}},
-    {"t": "\"Probably nothing.\"", "r": "\"Sure. Probably. Drink your probably.\"", "fx": {"b": -1}}
-   ]},
-  {"id": "nia_c_county", "st": 1, "when": {"booked": true}, "ask": "\"I did a few nights in county.\"", "line": "\"I heard. Of course I heard.\" She drops her voice. \"Did you see him? Skinny, nineteen, draws on everything. Jalen.\"",
+    {
+     "t": "\"What did you tell them?\"",
+     "r": "\"That I don't remember faces. Which is a lie. Which you owe me for.\"",
+     "fx": {
+      "t": 3,
+      "heat": -2
+     }
+    },
+    {
+     "t": "Lay low in the corner till close",
+     "r": "She lets you sit in the dark by the jukebox until last call. Nobody comes back. You owe her a drink she'll never let you buy.",
+     "fx": {
+      "b": 2,
+      "heat": -4,
+      "hrs": 2
+     }
+    },
+    {
+     "t": "\"Probably nothing.\"",
+     "r": "\"Sure. Probably. Drink your probably.\"",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_county",
+   "st": 1,
+   "when": {
+    "booked": true
+   },
+   "ask": "\"I did a few nights in county.\"",
+   "line": "\"I heard. Of course I heard.\" She drops her voice. \"Did you see him? Skinny, nineteen, draws on everything. Jalen.\"",
    "opts": [
-    {"t": "\"I saw him. He's holding up.\"", "r": "She closes her eyes for a second. \"Holding up. Okay. Okay.\" She doesn't charge you for anything the rest of the night.", "fx": {"b": 5, "t": 2}},
-    {"t": "\"Honestly? It's rough in there.\"", "r": "\"I know it's rough.\" Her voice cracks on rough, and she turns away to pull a beer nobody ordered.", "fx": {"t": 3, "b": 1, "pmood": "down"}},
-    {"t": "\"I kept my head down.\"", "r": "\"Smart. That's what I tell him.\" She sounds disappointed anyway. At the world, not at you.", "fx": {"t": 2}}
-   ]},
-  {"id": "nia_c_mom", "st": 2, "ask": "\"Tell me about your mom.\"", "line": "\"Loretta. Church Sunday, numbers Thursday, never once in her life said she was tired.\" Nia smiles. \"She thinks I'm a hostess at a seafood place. Don't you dare.\"",
+    {
+     "t": "\"I saw him. He's holding up.\"",
+     "r": "She closes her eyes for a second. \"Holding up. Okay. Okay.\" She doesn't charge you for anything the rest of the night.",
+     "fx": {
+      "b": 5,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Honestly? It's rough in there.\"",
+     "r": "\"I know it's rough.\" Her voice cracks on rough, and she turns away to pull a beer nobody ordered.",
+     "fx": {
+      "t": 3,
+      "b": 1,
+      "pmood": "down"
+     }
+    },
+    {
+     "t": "\"I kept my head down.\"",
+     "r": "\"Smart. That's what I tell him.\" She sounds disappointed anyway. At the world, not at you.",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_mom",
+   "st": 2,
+   "ask": "\"Tell me about your mom.\"",
+   "line": "\"Loretta. Church Sunday, numbers Thursday, never once in her life said she was tired.\" Nia smiles. \"She thinks I'm a hostess at a seafood place. Don't you dare.\"",
    "opts": [
-    {"t": "\"A hostess?\"", "r": "\"Seafood. Very classy. I've described the lobster tank to her in detail. There is no lobster tank.\"", "fx": {"b": 4}},
-    {"t": "\"Why not tell her?\"", "r": "\"Because she'd come in. And sit there. And watch every man who talks to me, all night, every night.\" A pause. \"Actually that sounds kind of nice.\"", "fx": {"b": 3, "t": 2}}
-   ]},
-  {"id": "nia_c_june", "st": 2, "when": {"met": "june"}, "ask": "\"You and June know each other?\"", "line": "\"I kick bags at the Iron Den sometimes. June watches me like I'm a car making a noise.\" Nia rolls her shoulder. \"She says I drop my left. I don't drop my left.\"",
+    {
+     "t": "\"A hostess?\"",
+     "r": "\"Seafood. Very classy. I've described the lobster tank to her in detail. There is no lobster tank.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Why not tell her?\"",
+     "r": "\"Because she'd come in. And sit there. And watch every man who talks to me, all night, every night.\" A pause. \"Actually that sounds kind of nice.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_june",
+   "st": 2,
+   "when": {
+    "met": "june"
+   },
+   "ask": "\"You and June know each other?\"",
+   "line": "\"I kick bags at the Iron Den sometimes. June watches me like I'm a car making a noise.\" Nia rolls her shoulder. \"She says I drop my left. I don't drop my left.\"",
    "opts": [
-    {"t": "\"You definitely drop your left.\"", "r": "\"You've never seen me hit anything.\" She thinks about it. \"Okay. I drop my left.\"", "fx": {"b": 3}},
-    {"t": "\"June says that to everybody.\"", "r": "\"No, she doesn't. That's what bugs me. She doesn't waste words on people who can't fix it.\"", "fx": {"b": 2, "t": 1}}
-   ]},
-  {"id": "nia_c_backroom", "st": 2, "when": {"q": {"nia": 2}}, "ask": "\"How's the back room?\"", "line": "\"Profitable. Stupid. Both.\" Nia counts a stack by feel without looking down. \"Carol watches me carry a box like I'm carrying a body. I told her it's not a body. She said that's what they all say.\"",
+    {
+     "t": "\"You definitely drop your left.\"",
+     "r": "\"You've never seen me hit anything.\" She thinks about it. \"Okay. I drop my left.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"June says that to everybody.\"",
+     "r": "\"No, she doesn't. That's what bugs me. She doesn't waste words on people who can't fix it.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_backroom",
+   "st": 2,
+   "when": {
+    "q": {
+     "nia": 2
+    }
+   },
+   "ask": "\"How's the back room?\"",
+   "line": "\"Profitable. Stupid. Both.\" Nia counts a stack by feel without looking down. \"Carol watches me carry a box like I'm carrying a body. I told her it's not a body. She said that's what they all say.\"",
    "opts": [
-    {"t": "\"We can stop any time.\"", "r": "\"Can we? Because I've done the math on the coffee can, and the math says no.\" She hands you your cut like a phone number she doesn't want to remember.", "fx": {"t": 3, "b": 1}},
-    {"t": "\"Bigger loads next week.\"", "r": "\"Bigger loads, bigger heat. I'm a bartender, not a warehouse.\" She doesn't say no, though.", "fx": {"b": -1, "heat": 3, "rep": 1}}
-   ]},
-  {"id": "nia_c_kept", "st": 2, "when": {"q": {"nia": 1}}, "ask": "\"Do you still believe me?\"", "line": "\"Day by day.\" Nia counts on her fingers. \"That's how I believe anybody. Jalen. My mom. The ice machine.\" She pokes you in the chest. \"You're doing okay. Don't get cocky.\"",
+    {
+     "t": "\"We can stop any time.\"",
+     "r": "\"Can we? Because I've done the math on the coffee can, and the math says no.\" She hands you your cut like a phone number she doesn't want to remember.",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Bigger loads next week.\"",
+     "r": "\"Bigger loads, bigger heat. I'm a bartender, not a warehouse.\" She doesn't say no, though.",
+     "fx": {
+      "b": -1,
+      "heat": 3,
+      "rep": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_kept",
+   "st": 2,
+   "when": {
+    "q": {
+     "nia": 1
+    }
+   },
+   "ask": "\"Do you still believe me?\"",
+   "line": "\"Day by day.\" Nia counts on her fingers. \"That's how I believe anybody. Jalen. My mom. The ice machine.\" She pokes you in the chest. \"You're doing okay. Don't get cocky.\"",
    "opts": [
-    {"t": "\"I'm keeping it.\"", "r": "\"Good. Keep keeping it.\" She leaves her hand where it is a second too long.", "fx": {"b": 3, "t": 3}},
-    {"t": "\"It's harder than I thought.\"", "r": "\"Yeah. That's how you know it's real.\" She doesn't make a face. She pours you a soda and stays.", "fx": {"t": 4, "b": 1}}
-   ]},
-  {"id": "nia_c_booth", "st": 2, "when": {"dexDead": true}, "ask": "\"The back booth's empty.\"", "line": "\"Nobody sits there. Somebody tried Tuesday and three different people told him to move.\" Nia nods at a bag of sunflower seeds on the table. \"I don't throw them out. I don't know why. He wasn't even nice to me.\"",
+    {
+     "t": "\"I'm keeping it.\"",
+     "r": "\"Good. Keep keeping it.\" She leaves her hand where it is a second too long.",
+     "fx": {
+      "b": 3,
+      "t": 3
+     }
+    },
+    {
+     "t": "\"It's harder than I thought.\"",
+     "r": "\"Yeah. That's how you know it's real.\" She doesn't make a face. She pours you a soda and stays.",
+     "fx": {
+      "t": 4,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_booth",
+   "st": 2,
+   "when": {
+    "dexDead": true
+   },
+   "ask": "\"The back booth's empty.\"",
+   "line": "\"Nobody sits there. Somebody tried Tuesday and three different people told him to move.\" Nia nods at a bag of sunflower seeds on the table. \"I don't throw them out. I don't know why. He wasn't even nice to me.\"",
    "opts": [
-    {"t": "\"He was, a little.\"", "r": "\"He paid for two drinks a night he never drank and called me sweetheart once in four years.\" She sniffs. \"Yeah. A little.\"", "fx": {"b": 3, "t": 2}},
-    {"t": "\"Better him than us.\"", "r": "Nia looks at you for a long time. \"Don't say that in here.\"", "fx": {"t": -4}}
-   ]},
-  {"id": "nia_c_knew", "st": 2, "when": {"flag": "nia_settled"}, "ask": "\"You look like you want to yell at me.\"", "line": "\"Jalen told me. Sunday. Through the glass, like it was a funny story.\" Nia's hands are flat on the bar. \"You went to the docks and settled my brother's debt and never said one word to me.\"",
+    {
+     "t": "\"He was, a little.\"",
+     "r": "\"He paid for two drinks a night he never drank and called me sweetheart once in four years.\" She sniffs. \"Yeah. A little.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Better him than us.\"",
+     "r": "Nia looks at you for a long time. \"Don't say that in here.\"",
+     "fx": {
+      "t": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_knew",
+   "st": 2,
+   "when": {
+    "flag": "nia_settled"
+   },
+   "ask": "\"You look like you want to yell at me.\"",
+   "line": "\"Jalen told me. Sunday. Through the glass, like it was a funny story.\" Nia's hands are flat on the bar. \"You went to the docks and settled my brother's debt and never said one word to me.\"",
    "opts": [
-    {"t": "\"He asked me not to tell you.\"", "r": "\"He's nineteen. He asks for a lot of stupid things.\" She breathes out. \"Thank you. I'm still mad. Both of those are true.\"", "fx": {"b": 5, "t": 2}},
-    {"t": "\"You'd have emptied the can.\"", "r": "\"Yes. Because it's my can and my brother and my family.\" Then, quieter: \"I would have. God, I hate that you're right.\"", "fx": {"b": 3, "t": 4}},
-    {"t": "\"I'd do it again.\"", "r": "\"I know you would. That's the problem with you.\" She says it like it isn't one.", "fx": {"b": 6, "t": -1}}
-   ]},
-  {"id": "nia_c_five", "st": 3, "ask": "\"Where do you see yourself in five years?\"", "line": "\"Night shift on a children's ward. Jalen with a real job. My mom in a house with a porch she complains about.\" She sets down the glass. \"You're in there somewhere. I haven't decided where. Don't push.\"",
+    {
+     "t": "\"He asked me not to tell you.\"",
+     "r": "\"He's nineteen. He asks for a lot of stupid things.\" She breathes out. \"Thank you. I'm still mad. Both of those are true.\"",
+     "fx": {
+      "b": 5,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"You'd have emptied the can.\"",
+     "r": "\"Yes. Because it's my can and my brother and my family.\" Then, quieter: \"I would have. God, I hate that you're right.\"",
+     "fx": {
+      "b": 3,
+      "t": 4
+     }
+    },
+    {
+     "t": "\"I'd do it again.\"",
+     "r": "\"I know you would. That's the problem with you.\" She says it like it isn't one.",
+     "fx": {
+      "b": 6,
+      "t": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_five",
+   "st": 3,
+   "ask": "\"Where do you see yourself in five years?\"",
+   "line": "\"Night shift on a children's ward. Jalen with a real job. My mom in a house with a porch she complains about.\" She sets down the glass. \"You're in there somewhere. I haven't decided where. Don't push.\"",
    "opts": [
-    {"t": "\"I'll take any spot.\"", "r": "\"Any spot. Wow. Have some standards.\" She's pleased, though. You can tell by how hard she wipes the bar.", "fx": {"b": 4, "t": 2}},
-    {"t": "\"What about the bar?\"", "r": "\"The bar's where I wait for my life to start.\" She hears herself say it and goes quiet. \"Huh. I didn't know I thought that.\"", "fx": {"b": 3, "t": 3}}
-   ]},
-  {"id": "nia_c_oranges", "st": 3, "when": {"nurse": true}, "ask": "\"How's nursing school?\"", "line": "\"They make you practice shots on an orange. I've stabbed forty oranges. I'm a menace to citrus.\" Nia's beaming and trying not to. \"Clinicals start in the fall. Real people. Real arms.\"",
+    {
+     "t": "\"I'll take any spot.\"",
+     "r": "\"Any spot. Wow. Have some standards.\" She's pleased, though. You can tell by how hard she wipes the bar.",
+     "fx": {
+      "b": 4,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"What about the bar?\"",
+     "r": "\"The bar's where I wait for my life to start.\" She hears herself say it and goes quiet. \"Huh. I didn't know I thought that.\"",
+     "fx": {
+      "b": 3,
+      "t": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_oranges",
+   "st": 3,
+   "when": {
+    "nurse": true
+   },
+   "ask": "\"How's nursing school?\"",
+   "line": "\"They make you practice shots on an orange. I've stabbed forty oranges. I'm a menace to citrus.\" Nia's beaming and trying not to. \"Clinicals start in the fall. Real people. Real arms.\"",
    "opts": [
-    {"t": "\"Practice on me.\"", "r": "\"Absolutely not. You'd flinch, I'd get a bad grade, and then I'd have to hate you.\"", "fx": {"b": 4}},
-    {"t": "\"I'm proud of you.\"", "r": "Nia opens her mouth to make a joke and nothing comes out. \"Shut up,\" she says eventually, and squeezes your hand under the bar.", "fx": {"b": 5, "t": 2, "mem": "Told her you were proud of her"}}
-   ]},
-  {"id": "nia_c_thing", "st": 3, "when": {"rom": [2, 3]}, "ask": "\"So are we a thing?\"", "line": "\"We're a thing.\" Nia doesn't look up from the glass she's polishing. \"I don't say that. I want it noted that I said it, in front of the ice machine. A witness.\"",
+    {
+     "t": "\"Practice on me.\"",
+     "r": "\"Absolutely not. You'd flinch, I'd get a bad grade, and then I'd have to hate you.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"I'm proud of you.\"",
+     "r": "Nia opens her mouth to make a joke and nothing comes out. \"Shut up,\" she says eventually, and squeezes your hand under the bar.",
+     "fx": {
+      "b": 5,
+      "t": 2,
+      "mem": "Told her you were proud of her"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_thing",
+   "st": 3,
+   "when": {
+    "rom": [
+     2,
+     3
+    ]
+   },
+   "ask": "\"So are we a thing?\"",
+   "line": "\"We're a thing.\" Nia doesn't look up from the glass she's polishing. \"I don't say that. I want it noted that I said it, in front of the ice machine. A witness.\"",
    "opts": [
-    {"t": "\"Noted.\"", "r": "\"Good. Now never bring it up again. Kidding. Bring it up sometimes.\"", "fx": {"b": 4, "t": 2}},
-    {"t": "\"What kind of thing?\"", "r": "\"The kind where if you lie to me, I set your stuff on fire.\" She smiles sweetly. \"Romantic, right?\"", "fx": {"b": 2, "t": 2}},
-    {"t": "\"Let's not label it.\"", "r": "\"Okay.\" Fast. Too fast. \"Sure. No labels. Labels are for soup.\"", "fx": {"b": -3, "t": -1}}
-   ]},
-  {"id": "nia_c_gordo", "st": 3, "when": {"q": {"nia": 3}}, "ask": "\"How's the cactus?\"", "line": "\"Gordo is thriving. Gordo has never been more alive. You moved him off the windowsill.\" Nia narrows her eyes. \"Gordo needs morning light. Gordo has needs.\"",
+    {
+     "t": "\"Noted.\"",
+     "r": "\"Good. Now never bring it up again. Kidding. Bring it up sometimes.\"",
+     "fx": {
+      "b": 4,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"What kind of thing?\"",
+     "r": "\"The kind where if you lie to me, I set your stuff on fire.\" She smiles sweetly. \"Romantic, right?\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Let's not label it.\"",
+     "r": "\"Okay.\" Fast. Too fast. \"Sure. No labels. Labels are for soup.\"",
+     "fx": {
+      "b": -3,
+      "t": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_c_gordo",
+   "st": 3,
+   "when": {
+    "q": {
+     "nia": 3
+    }
+   },
+   "ask": "\"How's the cactus?\"",
+   "line": "\"Gordo is thriving. Gordo has never been more alive. You moved him off the windowsill.\" Nia narrows her eyes. \"Gordo needs morning light. Gordo has needs.\"",
    "opts": [
-    {"t": "\"I'll put him back.\"", "r": "\"Thank you. He forgives you. I'm still deciding.\"", "fx": {"b": 3}},
-    {"t": "\"Gordo is a plant.\"", "r": "\"Gordo is family. I've had Gordo longer than I've had you.\" She points at you. \"Gordo doesn't leave dishes in the sink.\"", "fx": {"b": 2, "pmood": "up"}}
-   ]}
+    {
+     "t": "\"I'll put him back.\"",
+     "r": "\"Thank you. He forgives you. I'm still deciding.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Gordo is a plant.\"",
+     "r": "\"Gordo is family. I've had Gordo longer than I've had you.\" She points at you. \"Gordo doesn't leave dishes in the sink.\"",
+     "fx": {
+      "b": 2,
+      "pmood": "up"
+     }
+    }
+   ]
+  }
  ],
  "beats": [
-  {"id": "nia_close", "at": "bar", "h": [2, 4], "label": "Nia's counting out", "sub": "after close · 1 hr", "hrs": 1, "when": {"st": 1, "day": 3},
+  {
+   "id": "nia_close",
+   "at": "bar",
+   "h": [
+    2,
+    4
+   ],
+   "label": "Nia's counting out",
+   "sub": "after close · 1 hr",
+   "hrs": 1,
+   "when": {
+    "st": 1,
+    "day": 3
+   },
    "scene": [
-    {"bg": "bar", "h": 3, "o": {"closed": 1}, "who": [["nia", "flat"]], "cap": "Last call was an hour ago. Chairs up, jukebox unplugged. Nia's counting tips into stacks on the bar, lips moving.", "say": [["nia", "Don't talk. I lose count, I start over, and then I hate you."]]},
-    {"bg": "bar", "h": 3, "o": {"closed": 1}, "who": [["nia", "down"]], "cap": "She bands the stack, folds it into a coffee filter, and puts it in her bag next to a library book with a cracked spine.", "say": [["nia", "Ones and fives go in a coffee can at home. Three years. Tuition's due in the spring."], ["you", "And then?"], ["nia", "And then I start my life, or I keep pouring drinks for people who start theirs."]]},
-    {"bg": "bar", "h": 3, "o": {"closed": 1}, "who": [["nia", "flat"]], "say": [["nia", "Ten years behind this bar and nobody's ever made me a drink. Not once. Isn't that funny?"], ["you", "Not really."], ["nia", "No. It isn't."]]}
+    {
+     "bg": "bar",
+     "h": 3,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Last call was an hour ago. Chairs up, jukebox unplugged. Nia's counting tips into stacks on the bar, lips moving.",
+     "say": [
+      [
+       "nia",
+       "Don't talk. I lose count, I start over, and then I hate you."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 3,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "nia",
+       "down"
+      ]
+     ],
+     "cap": "She bands the stack, folds it into a coffee filter, and puts it in her bag next to a library book with a cracked spine.",
+     "say": [
+      [
+       "nia",
+       "Ones and fives go in a coffee can at home. Three years. Tuition's due in the spring."
+      ],
+      [
+       "you",
+       "And then?"
+      ],
+      [
+       "nia",
+       "And then I start my life, or I keep pouring drinks for people who start theirs."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 3,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "nia",
+       "Ten years behind this bar and nobody's ever made me a drink. Not once. Isn't that funny?"
+      ],
+      [
+       "you",
+       "Not really."
+      ],
+      [
+       "nia",
+       "No. It isn't."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Go behind the bar and make her one", "odds": {"base": 0.5, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"b": 7, "t": 3, "mem": "Made her a drink after close", "flag": "nia_drink"}, "then": [{"bg": "bar", "h": 3, "o": {"closed": 1}, "who": [["nia", "up"]], "cap": "Too much lime and not enough of anything else. She drinks the whole thing standing up and tells you it's the worst drink she's ever had, and she's smiling the entire time.", "say": [["nia", "Same time tomorrow. You're getting better or you're getting fired."]]}]},
-     "lose": {"fx": {"b": 5, "flag": "nia_drink"}, "r": "You knock over the bitters, the grenadine and her faith in you. She makes it herself, laughing so hard she has to hold the rail, and hands you half."}},
-    {"t": "Slip a twenty into the coffee filter", "cost": 20, "r": "She sees you do it. She doesn't give it back. \"That's tuition now. You can't take money back from tuition.\"", "fx": {"b": 3, "t": 4, "mem": "Put twenty in the coffee can"}},
-    {"t": "Walk her to her car", "r": "Her hatchback's driver door only opens from the inside. She climbs across from the passenger side like she's done it a thousand times. \"Don't laugh.\" You laugh. So does she.", "fx": {"b": 4, "t": 2}}
-   ]},
-  {"id": "nia_county", "ev": 1, "title": "Sunday", "hrs": 5, "when": {"st": 2, "seen": "nia_close", "day": 7, "rom": [0, 1, 2, 3]},
+    {
+     "t": "Go behind the bar and make her one",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 7,
+       "t": 3,
+       "mem": "Made her a drink after close",
+       "flag": "nia_drink"
+      },
+      "then": [
+       {
+        "bg": "bar",
+        "h": 3,
+        "o": {
+         "closed": 1
+        },
+        "who": [
+         [
+          "nia",
+          "up"
+         ]
+        ],
+        "cap": "Too much lime and not enough of anything else. She drinks the whole thing standing up and tells you it's the worst drink she's ever had, and she's smiling the entire time.",
+        "say": [
+         [
+          "nia",
+          "Same time tomorrow. You're getting better or you're getting fired."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 5,
+       "flag": "nia_drink"
+      },
+      "r": "You knock over the bitters, the grenadine and her faith in you. She makes it herself, laughing so hard she has to hold the rail, and hands you half."
+     }
+    },
+    {
+     "t": "Slip a twenty into the coffee filter",
+     "cost": 20,
+     "r": "She sees you do it. She doesn't give it back. \"That's tuition now. You can't take money back from tuition.\"",
+     "fx": {
+      "b": 3,
+      "t": 4,
+      "mem": "Put twenty in the coffee can"
+     }
+    },
+    {
+     "t": "Walk her to her car",
+     "r": "Her hatchback's driver door only opens from the inside. She climbs across from the passenger side like she's done it a thousand times. \"Don't laugh.\" You laugh. So does she.",
+     "fx": {
+      "b": 4,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nia_county",
+   "ev": 1,
+   "title": "Sunday",
+   "hrs": 5,
+   "when": {
+    "st": 2,
+    "seen": "nia_close",
+    "day": 7,
+    "rom": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
    "scene": [
-    {"bg": "home", "h": 8, "who": [["nia", "flat"]], "cap": "Sunday, eight a.m. Nia's at your door with a bus schedule in one hand and a dead battery's worth of fury on her face.", "say": [["nia", "Visiting hours end at noon. My car won't turn over and I'm not doing that bus alone. I hate asking people for things. I'm asking."]]},
-    {"bg": "county", "h": 10, "who": [["nia", "up"]], "cap": "County visiting room: bolted stools, scratched glass, a vending machine that eats dollars. Jalen is skinny and nineteen and grins at his sister like the room isn't there.", "say": [["nia", "He drew you. Look. He gave you a huge head."]]},
-    {"bg": "county", "h": 11, "cap": "Nia goes to fight the vending machine. Jalen leans close to the glass and the grin drops. He owes a man in here named Pope fifteen hundred dollars. Pope has a cousin outside, and the cousin knows where Nia works. Don't tell her, he says. She'll empty the can."}
+    {
+     "bg": "home",
+     "h": 8,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Sunday, eight a.m. Nia's at your door with a bus schedule in one hand and a dead battery's worth of fury on her face.",
+     "say": [
+      [
+       "nia",
+       "Visiting hours end at noon. My car won't turn over and I'm not doing that bus alone. I hate asking people for things. I'm asking."
+      ]
+     ]
+    },
+    {
+     "bg": "county",
+     "h": 10,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "County visiting room: bolted stools, scratched glass, a vending machine that eats dollars. Jalen is skinny and nineteen and grins at his sister like the room isn't there.",
+     "say": [
+      [
+       "nia",
+       "He drew you. Look. He gave you a huge head."
+      ]
+     ]
+    },
+    {
+     "bg": "county",
+     "h": 11,
+     "cap": "Nia goes to fight the vending machine. Jalen leans close to the glass and the grin drops. He owes a man in here named Pope fifteen hundred dollars. Pope has a cousin outside, and the cousin knows where Nia works. Don't tell her, he says. She'll empty the can."
+    }
    ],
    "ch": [
-    {"t": "Tell Nia on the bus home", "fx": {"t": 4, "b": 2, "flag": "nia_told", "mem": "Told her the truth about Jalen's debt"}, "then": [{"bg": "home", "h": 13, "who": [["nia", "down"]], "cap": "You tell her two stops from home. She doesn't yell. She takes the coffee can out of her bag, which means she had it with her the whole time, and holds it in her lap the rest of the way.", "say": [["nia", "Fifteen hundred. That's a year of Saturdays."]]}]},
-    {"t": "Keep his secret. Handle it yourself.", "fx": {"b": 1, "flag": "nia_secret"}, "r": "You tell Nia he looks good. She believes you, because she wants to. Somewhere down at the docks, Pope's cousin is waiting to be found."},
-    {"t": "Tell Jalen to tell her himself", "fx": {"t": 2, "flag": "nia_told"}, "r": "Jalen nods like he's agreeing to do homework. Nia comes back with two bags of chips and a stolen dollar, triumphant. Two days later, she knows. Not from him."}
-   ]},
-  {"id": "nia_pope", "at": "bar", "h": [21, 3], "label": "Someone's waiting on Nia", "sub": "end of the bar", "hrs": 1, "when": {"flag": "nia_told", "since": {"nia_told": 2}, "rom": [0, 1, 2, 3]},
+    {
+     "t": "Tell Nia on the bus home",
+     "fx": {
+      "t": 4,
+      "b": 2,
+      "flag": "nia_told",
+      "mem": "Told her the truth about Jalen's debt"
+     },
+     "then": [
+      {
+       "bg": "home",
+       "h": 13,
+       "who": [
+        [
+         "nia",
+         "down"
+        ]
+       ],
+       "cap": "You tell her two stops from home. She doesn't yell. She takes the coffee can out of her bag, which means she had it with her the whole time, and holds it in her lap the rest of the way.",
+       "say": [
+        [
+         "nia",
+         "Fifteen hundred. That's a year of Saturdays."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Keep his secret. Handle it yourself.",
+     "fx": {
+      "b": 1,
+      "flag": "nia_secret"
+     },
+     "r": "You tell Nia he looks good. She believes you, because she wants to. Somewhere down at the docks, Pope's cousin is waiting to be found."
+    },
+    {
+     "t": "Tell Jalen to tell her himself",
+     "fx": {
+      "t": 2,
+      "flag": "nia_told"
+     },
+     "r": "Jalen nods like he's agreeing to do homework. Nia comes back with two bags of chips and a stolen dollar, triumphant. Two days later, she knows. Not from him."
+    }
+   ]
+  },
+  {
+   "id": "nia_pope",
+   "at": "bar",
+   "h": [
+    21,
+    3
+   ],
+   "label": "Someone's waiting on Nia",
+   "sub": "end of the bar",
+   "hrs": 1,
+   "when": {
+    "flag": "nia_told",
+    "since": {
+     "nia_told": 2
+    },
+    "rom": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
    "scene": [
-    {"bg": "bar", "h": 22, "who": [["nia", "cold"], ["crew", "flat"]], "cap": "A man at the end of the bar has been nursing one beer for two hours. Pope's cousin. Nia's poured him nothing else and said nothing to him. Her bag is under the register. The coffee can is in it.", "say": [["nia", "He says tonight. Fifteen hundred, or Jalen slips in the shower."]]},
-    {"bg": "bar", "h": 22, "who": [["nia", "down"], ["carol", "flat"]], "cap": "At the back table, Carol shuffles a deck without looking at it. She's watching the cousin the way she watches a man about to bet the rent.", "say": [["carol", "Hon. I know that boy's mother. Ask me nice."]]}
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "cold"
+      ],
+      [
+       "crew",
+       "flat"
+      ]
+     ],
+     "cap": "A man at the end of the bar has been nursing one beer for two hours. Pope's cousin. Nia's poured him nothing else and said nothing to him. Her bag is under the register. The coffee can is in it.",
+     "say": [
+      [
+       "nia",
+       "He says tonight. Fifteen hundred, or Jalen slips in the shower."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "down"
+      ],
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "cap": "At the back table, Carol shuffles a deck without looking at it. She's watching the cousin the way she watches a man about to bet the rent.",
+     "say": [
+      [
+       "carol",
+       "Hon. I know that boy's mother. Ask me nice."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Pay him yourself", "cost": 1500, "fx": {"b": 10, "t": 6, "flag": "nia_debt_done", "mem": "Paid Jalen's debt so she could keep the can", "gossip": [5, "you paid off Nia's brother's debt"]}, "then": [{"bg": "bar", "h": 23, "who": [["nia", "flat"]], "cap": "The cousin counts it twice and leaves a quarter on the bar for a tip. Nia picks up the quarter, looks at it, and drops it in the coffee can.", "say": [["nia", "I'm paying you back. Don't argue. It'll take me till I'm forty. Don't argue."]]}]},
-    {"t": "Ask Carol what she knows", "odds": {"base": 0.45, "lvl": {"charm": 0.12}},
-     "win": {"fx": {"b": 7, "t": 5, "bk": {"carol": 3}, "meet": "carol", "flag": "nia_debt_done", "xp": "charm"}, "then": [{"bg": "bar", "h": 23, "who": [["carol", "flat"], ["nia", "up"]], "cap": "Carol walks over and says something to the cousin, low, about an old marker of his mother's at a card game, and what it would cost if she remembered it out loud. He leaves. He leaves the beer.", "say": [["carol", "Everybody owes somebody, hon. That's the whole city."]]}]},
-     "lose": {"fx": {"t": 2, "b": -1, "meet": "carol", "flag": ["nia_debt_done", "nia_can_empty"], "pmood": "down"}, "r": "Carol hears you out and goes back to her shuffle. \"Not my table, hon.\" Nia pays him out of the coffee can. A year of Saturdays goes out the door in a paper bag."}},
-    {"t": "Walk him out back for a talk", "odds": {"base": 0.35, "lvl": {"fight": 0.12}, "piece": 0.2},
-     "win": {"fx": {"b": 5, "t": 3, "rep": 3, "heat": 4, "flag": "nia_debt_done", "xp": "fight"}, "r": "Out by the dumpsters it's short and loud. He leaves holding his wrist. Nia watches from the door with a bar towel pressed to her mouth. \"Is that it? Is it over?\" For Jalen, it is. Probably."},
-     "lose": {"fx": {"b": 2, "t": -2, "en": -25, "heat": 3, "flag": ["nia_debt_done", "nia_can_empty"]}, "r": "He's bigger standing up. You come to against the dumpster with Nia kneeling over you, checking your pupils like a professional. The can is gone. So is he."}},
-    {"t": "Let her handle it", "fx": {"t": -2, "flag": ["nia_debt_done", "nia_can_empty"], "pmood": "down"}, "r": "Nia hands him the bag. He doesn't even look inside. Three years of ones and fives walk out under his arm, and she goes right back to pouring."}
-   ]},
-  {"id": "nia_pope_alone", "at": "docks", "h": [21, 4], "any": 1, "label": "Find Pope's cousin", "sub": "Jalen's debt · 2 hrs", "hrs": 2, "when": {"flag": "nia_secret", "since": {"nia_secret": 1}},
+    {
+     "t": "Pay him yourself",
+     "cost": 1500,
+     "fx": {
+      "b": 10,
+      "t": 6,
+      "flag": "nia_debt_done",
+      "mem": "Paid Jalen's debt so she could keep the can",
+      "gossip": [
+       5,
+       "you paid off Nia's brother's debt"
+      ]
+     },
+     "then": [
+      {
+       "bg": "bar",
+       "h": 23,
+       "who": [
+        [
+         "nia",
+         "flat"
+        ]
+       ],
+       "cap": "The cousin counts it twice and leaves a quarter on the bar for a tip. Nia picks up the quarter, looks at it, and drops it in the coffee can.",
+       "say": [
+        [
+         "nia",
+         "I'm paying you back. Don't argue. It'll take me till I'm forty. Don't argue."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Ask Carol what she knows",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.12
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 7,
+       "t": 5,
+       "bk": {
+        "carol": 3
+       },
+       "meet": "carol",
+       "flag": "nia_debt_done",
+       "xp": "charm"
+      },
+      "then": [
+       {
+        "bg": "bar",
+        "h": 23,
+        "who": [
+         [
+          "carol",
+          "flat"
+         ],
+         [
+          "nia",
+          "up"
+         ]
+        ],
+        "cap": "Carol walks over and says something to the cousin, low, about an old marker of his mother's at a card game, and what it would cost if she remembered it out loud. He leaves. He leaves the beer.",
+        "say": [
+         [
+          "carol",
+          "Everybody owes somebody, hon. That's the whole city."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "t": 2,
+       "b": -1,
+       "meet": "carol",
+       "flag": [
+        "nia_debt_done",
+        "nia_can_empty"
+       ],
+       "pmood": "down"
+      },
+      "r": "Carol hears you out and goes back to her shuffle. \"Not my table, hon.\" Nia pays him out of the coffee can. A year of Saturdays goes out the door in a paper bag."
+     }
+    },
+    {
+     "t": "Walk him out back for a talk",
+     "odds": {
+      "base": 0.35,
+      "lvl": {
+       "fight": 0.12
+      },
+      "piece": 0.2
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 3,
+       "rep": 3,
+       "heat": 4,
+       "flag": "nia_debt_done",
+       "xp": "fight"
+      },
+      "r": "Out by the dumpsters it's short and loud. He leaves holding his wrist. Nia watches from the door with a bar towel pressed to her mouth. \"Is that it? Is it over?\" For Jalen, it is. Probably."
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "t": -2,
+       "en": -25,
+       "heat": 3,
+       "flag": [
+        "nia_debt_done",
+        "nia_can_empty"
+       ]
+      },
+      "r": "He's bigger standing up. You come to against the dumpster with Nia kneeling over you, checking your pupils like a professional. The can is gone. So is he."
+     }
+    },
+    {
+     "t": "Let her handle it",
+     "fx": {
+      "t": -2,
+      "flag": [
+       "nia_debt_done",
+       "nia_can_empty"
+      ],
+      "pmood": "down"
+     },
+     "r": "Nia hands him the bag. He doesn't even look inside. Three years of ones and fives walk out under his arm, and she goes right back to pouring."
+    }
+   ]
+  },
+  {
+   "id": "nia_pope_alone",
+   "at": "docks",
+   "h": [
+    21,
+    4
+   ],
+   "any": 1,
+   "label": "Find Pope's cousin",
+   "sub": "Jalen's debt · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "flag": "nia_secret",
+    "since": {
+     "nia_secret": 1
+    }
+   },
    "scene": [
-    {"bg": "docks", "h": 23, "who": [["crew", "flat"]], "cap": "Pope's cousin isn't hard to find. He's under the one working light on Pier 2, eating out of a foam box, like a man who has never once been surprised.", "say": [["crew", "You're not the sister."], ["you", "No. I'm the other problem."]]}
+    {
+     "bg": "docks",
+     "h": 23,
+     "who": [
+      [
+       "crew",
+       "flat"
+      ]
+     ],
+     "cap": "Pope's cousin isn't hard to find. He's under the one working light on Pier 2, eating out of a foam box, like a man who has never once been surprised.",
+     "say": [
+      [
+       "crew",
+       "You're not the sister."
+      ],
+      [
+       "you",
+       "No. I'm the other problem."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Pay him the fifteen hundred", "cost": 1500, "fx": {"b": 4, "t": 6, "flag": ["nia_debt_done", "nia_settled"], "mem": "Paid Jalen's debt and never told her"}, "r": "He counts it under the light and nods. \"Tell the kid he's good.\" You don't tell anybody anything. That was the deal."},
-    {"t": "Talk him down to $750, or pay the full $1,500", "need": {"cash": 1500}, "odds": {"base": 0.4, "lvl": {"charm": 0.12}},
-     "win": {"fx": {"cash": -750, "b": 2, "t": 4, "flag": ["nia_debt_done", "nia_settled"], "xp": "charm"}, "r": "\"Seven-fifty, and I never heard of the kid.\" He takes it before either of you can change your mind."},
-     "lose": {"fx": {"cash": -1500, "t": 4, "flag": ["nia_debt_done", "nia_settled"]}, "r": "\"Funny. Now it's fifteen hundred and you stop making jokes.\" You pay it. He makes a show of counting it slow."}},
-    {"t": "Lean on him", "odds": {"base": 0.3, "lvl": {"fight": 0.1}, "piece": 0.2},
-     "win": {"fx": {"heat": 6, "rep": 4, "flag": ["nia_debt_done", "nia_settled"], "xp": "fight"}, "r": "You don't say much. He reads the rest off your face, closes the foam box, and walks away from the debt and the pier both."},
-     "lose": {"fx": {"en": -30, "heat": 4, "flag": ["nia_debt_done", "nia_can_empty"]}, "r": "He has friends under the next light. You limp home. Two days later Nia's coffee can is empty, and she won't tell anybody why."}},
-    {"t": "Walk away. Not your debt.", "fx": {"mood": -5, "flag": ["nia_debt_done", "nia_can_empty"]}, "r": "You walk away. On Sunday Nia empties the coffee can into a paper bag and doesn't say why. You know why."}
-   ]},
-  {"id": "nia_stitch", "at": "bar", "h": [0, 3], "label": "Somebody's bleeding on the floor", "sub": "Nia needs help", "title": "Past midnight", "when": {"st": 2, "seen": "nia_close", "day": 13, "rom": [0, 1, 2, 3]},
+    {
+     "t": "Pay him the fifteen hundred",
+     "cost": 1500,
+     "fx": {
+      "b": 4,
+      "t": 6,
+      "flag": [
+       "nia_debt_done",
+       "nia_settled"
+      ],
+      "mem": "Paid Jalen's debt and never told her"
+     },
+     "r": "He counts it under the light and nods. \"Tell the kid he's good.\" You don't tell anybody anything. That was the deal."
+    },
+    {
+     "t": "Talk him down to $750, or pay the full $1,500",
+     "need": {
+      "cash": 1500
+     },
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.12
+      }
+     },
+     "win": {
+      "fx": {
+       "cash": -750,
+       "b": 2,
+       "t": 4,
+       "flag": [
+        "nia_debt_done",
+        "nia_settled"
+       ],
+       "xp": "charm"
+      },
+      "r": "\"Seven-fifty, and I never heard of the kid.\" He takes it before either of you can change your mind."
+     },
+     "lose": {
+      "fx": {
+       "cash": -1500,
+       "t": 4,
+       "flag": [
+        "nia_debt_done",
+        "nia_settled"
+       ]
+      },
+      "r": "\"Funny. Now it's fifteen hundred and you stop making jokes.\" You pay it. He makes a show of counting it slow."
+     }
+    },
+    {
+     "t": "Lean on him",
+     "odds": {
+      "base": 0.3,
+      "lvl": {
+       "fight": 0.1
+      },
+      "piece": 0.2
+     },
+     "win": {
+      "fx": {
+       "heat": 6,
+       "rep": 4,
+       "flag": [
+        "nia_debt_done",
+        "nia_settled"
+       ],
+       "xp": "fight"
+      },
+      "r": "You don't say much. He reads the rest off your face, closes the foam box, and walks away from the debt and the pier both."
+     },
+     "lose": {
+      "fx": {
+       "en": -30,
+       "heat": 4,
+       "flag": [
+        "nia_debt_done",
+        "nia_can_empty"
+       ]
+      },
+      "r": "He has friends under the next light. You limp home. Two days later Nia's coffee can is empty, and she won't tell anybody why."
+     }
+    },
+    {
+     "t": "Walk away. Not your debt.",
+     "fx": {
+      "mood": -5,
+      "flag": [
+       "nia_debt_done",
+       "nia_can_empty"
+      ]
+     },
+     "r": "You walk away. On Sunday Nia empties the coffee can into a paper bag and doesn't say why. You know why."
+    }
+   ]
+  },
+  {
+   "id": "nia_stitch",
+   "at": "bar",
+   "h": [
+    0,
+    3
+   ],
+   "label": "Somebody's bleeding on the floor",
+   "sub": "Nia needs help",
+   "title": "Past midnight",
+   "when": {
+    "st": 2,
+    "seen": "nia_close",
+    "day": 13,
+    "rom": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
    "scene": [
-    {"bg": "bar", "h": 1, "who": [["nia", "cold"]], "cap": "Past one at the Low End. Two regulars got into it over a pool game and one had a box cutter. The other is on the floor with Nia's hands clamped on his arm. She's very calm, which is worse than yelling.", "say": [["nia", "No ambulance. He's got a warrant and he'll walk out of the ER bleeding. You know people. Is there anybody?"]]},
-    {"bg": "boat", "h": 2, "who": [["hale", "flat"], ["nia", "flat"]], "cap": "Hale's houseboat. Hale looks at the arm, then at Nia's hands, still holding pressure exactly where they should be. He puts a needle driver in her palm.", "say": [["hale", "You've done this before."], ["nia", "In a book."], ["hale", "Then you've done it once. Hold it like a pencil."]]}
+    {
+     "bg": "bar",
+     "h": 1,
+     "who": [
+      [
+       "nia",
+       "cold"
+      ]
+     ],
+     "cap": "Past one at the Low End. Two regulars got into it over a pool game and one had a box cutter. The other is on the floor with Nia's hands clamped on his arm. She's very calm, which is worse than yelling.",
+     "say": [
+      [
+       "nia",
+       "No ambulance. He's got a warrant and he'll walk out of the ER bleeding. You know people. Is there anybody?"
+      ]
+     ]
+    },
+    {
+     "bg": "boat",
+     "h": 2,
+     "who": [
+      [
+       "hale",
+       "flat"
+      ],
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Hale's houseboat. Hale looks at the arm, then at Nia's hands, still holding pressure exactly where they should be. He puts a needle driver in her palm.",
+     "say": [
+      [
+       "hale",
+       "You've done this before."
+      ],
+      [
+       "nia",
+       "In a book."
+      ],
+      [
+       "hale",
+       "Then you've done it once. Hold it like a pencil."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Stay and hold the light", "fx": {"b": 6, "t": 4, "bk": {"hale": 3}, "meet": "hale", "flag": "nia_hale", "mem": "Held the light while she stitched a man on Hale's boat", "hrs": 3}, "then": [{"bg": "boat", "h": 4, "who": [["nia", "up"], ["hale", "flat"]], "cap": "Eleven stitches, a little crooked toward the end. Hale checks every one and redoes none. Out on the dock at four in the morning, Nia shakes so hard she has to sit down, and then she starts laughing.", "say": [["hale", "Come back Tuesdays. I'll teach you what the books leave out."]]}]},
-    {"t": "Watch the dock for his friends", "fx": {"b": 4, "t": 3, "heat": 2, "meet": "hale", "flag": "nia_hale", "xp": "fight", "hrs": 3}, "r": "The other guy's friends come looking around three. You meet them at the gangplank and they decide this is the wrong boat. Inside, Nia ties off the last stitch on her own."},
-    {"t": "Get her out of there before it goes bad", "fx": {"b": 1, "t": -1, "bk": {"hale": -1}, "hrs": 1}, "r": "You take Nia home while Hale finishes alone. She's silent the whole ride. At her door: \"I had it. I had it, and you pulled me off it.\""}
-   ]},
-  {"id": "nia_deposit", "at": "bar", "h": [18, 2], "label": "Nia's doing math on a napkin", "sub": "the tuition deposit · 1 hr", "hrs": 1, "when": {"st": 2, "nurse": true, "rom": [0, 1, 2, 3]},
+    {
+     "t": "Stay and hold the light",
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "bk": {
+       "hale": 3
+      },
+      "meet": "hale",
+      "flag": "nia_hale",
+      "mem": "Held the light while she stitched a man on Hale's boat",
+      "hrs": 3
+     },
+     "then": [
+      {
+       "bg": "boat",
+       "h": 4,
+       "who": [
+        [
+         "nia",
+         "up"
+        ],
+        [
+         "hale",
+         "flat"
+        ]
+       ],
+       "cap": "Eleven stitches, a little crooked toward the end. Hale checks every one and redoes none. Out on the dock at four in the morning, Nia shakes so hard she has to sit down, and then she starts laughing.",
+       "say": [
+        [
+         "hale",
+         "Come back Tuesdays. I'll teach you what the books leave out."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Watch the dock for his friends",
+     "fx": {
+      "b": 4,
+      "t": 3,
+      "heat": 2,
+      "meet": "hale",
+      "flag": "nia_hale",
+      "xp": "fight",
+      "hrs": 3
+     },
+     "r": "The other guy's friends come looking around three. You meet them at the gangplank and they decide this is the wrong boat. Inside, Nia ties off the last stitch on her own."
+    },
+    {
+     "t": "Get her out of there before it goes bad",
+     "fx": {
+      "b": 1,
+      "t": -1,
+      "bk": {
+       "hale": -1
+      },
+      "hrs": 1
+     },
+     "r": "You take Nia home while Hale finishes alone. She's silent the whole ride. At her door: \"I had it. I had it, and you pulled me off it.\""
+    }
+   ]
+  },
+  {
+   "id": "nia_deposit",
+   "at": "bar",
+   "h": [
+    18,
+    2
+   ],
+   "label": "Nia's doing math on a napkin",
+   "sub": "the tuition deposit · 1 hr",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "nurse": true,
+    "rom": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
    "scene": [
-    {"bg": "bar", "h": 20, "who": [["nia", "flat"]], "cap": "Nia's got a napkin covered in numbers and a pen she's chewed flat. Her acceptance letter is taped to the register where she can see it all shift.", "say": [["nia", "Deposit's eight hundred, due Friday. Between the can and three paychecks I've got five-forty. I've done the math nine times. It keeps being the same math."]]},
-    {"bg": "bar", "h": 21, "who": [["nia", "down"]], "cap": "The owner called this afternoon. He wants her to manage the place: more money, more hours, her name on a little plastic badge. Nights, every night, right through the fall.", "say": [["nia", "Ten years and he's never offered me anything. He heard about the letter. That's not a coincidence. That's a leash."]]}
+    {
+     "bg": "bar",
+     "h": 20,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Nia's got a napkin covered in numbers and a pen she's chewed flat. Her acceptance letter is taped to the register where she can see it all shift.",
+     "say": [
+      [
+       "nia",
+       "Deposit's eight hundred, due Friday. Between the can and three paychecks I've got five-forty. I've done the math nine times. It keeps being the same math."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 21,
+     "who": [
+      [
+       "nia",
+       "down"
+      ]
+     ],
+     "cap": "The owner called this afternoon. He wants her to manage the place: more money, more hours, her name on a little plastic badge. Nights, every night, right through the fall.",
+     "say": [
+      [
+       "nia",
+       "Ten years and he's never offered me anything. He heard about the letter. That's not a coincidence. That's a leash."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Cover the difference", "cost": 260, "fx": {"b": 6, "t": 4, "flag": "nia_deposit", "mem": "Covered the rest of her tuition deposit"}, "r": "\"Two hundred and sixty dollars.\" She stares at the bills. \"You're not allowed to be this exact about it. Exact is my thing.\" She tapes the receipt up next to the letter."},
-    {"t": "Work the bar with her tonight", "need": {"en": 30}, "fx": {"b": 7, "t": 3, "en": -30, "xp": "charm", "flag": "nia_deposit", "hrs": 6}, "r": "Six hours behind the bar with her on a packed night. You break four glasses and make two hundred and seventy dollars in tips, every cent of it hers. Friday she pays the deposit in person, in ones and fives, and makes the clerk count it."},
-    {"t": "\"Take the badge AND the program.\"", "fx": {"b": 2, "t": -1, "flag": ["nia_deposit", "nia_both"], "pmood": "flat"}, "r": "She takes both. Days at school, nights at the bar, the badge pinned over her heart and the letter in her pocket. \"Sleep,\" she says, \"is for October.\" She doesn't laugh. Neither do you."},
-    {"t": "\"It's your call. I'm here either way.\"", "fx": {"b": 3, "t": 2, "flag": "nia_deposit"}, "r": "\"My call.\" She looks at the letter a long time. Friday she pays the deposit out of her rent money and eats rice for two weeks without complaining once, which is how you know it hurt."}
-   ]},
-  {"id": "nia_dinner", "at": "bar", "h": [18, 22], "label": "Nia's got an invitation", "sub": "Sunday dinner · 4 hrs", "hrs": 4, "when": {"st": 3, "flag": "pike_heard", "notseen": "nia_birthday", "met": "marcus", "day": 24, "rom": [0, 1, 2, 3]},
+    {
+     "t": "Cover the difference",
+     "cost": 260,
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "flag": "nia_deposit",
+      "mem": "Covered the rest of her tuition deposit"
+     },
+     "r": "\"Two hundred and sixty dollars.\" She stares at the bills. \"You're not allowed to be this exact about it. Exact is my thing.\" She tapes the receipt up next to the letter."
+    },
+    {
+     "t": "Work the bar with her tonight",
+     "need": {
+      "en": 30
+     },
+     "fx": {
+      "b": 7,
+      "t": 3,
+      "en": -30,
+      "xp": "charm",
+      "flag": "nia_deposit",
+      "hrs": 6
+     },
+     "r": "Six hours behind the bar with her on a packed night. You break four glasses and make two hundred and seventy dollars in tips, every cent of it hers. Friday she pays the deposit in person, in ones and fives, and makes the clerk count it."
+    },
+    {
+     "t": "\"Take the badge AND the program.\"",
+     "fx": {
+      "b": 2,
+      "t": -1,
+      "flag": [
+       "nia_deposit",
+       "nia_both"
+      ],
+      "pmood": "flat"
+     },
+     "r": "She takes both. Days at school, nights at the bar, the badge pinned over her heart and the letter in her pocket. \"Sleep,\" she says, \"is for October.\" She doesn't laugh. Neither do you."
+    },
+    {
+     "t": "\"It's your call. I'm here either way.\"",
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "flag": "nia_deposit"
+     },
+     "r": "\"My call.\" She looks at the letter a long time. Friday she pays the deposit out of her rent money and eats rice for two weeks without complaining once, which is how you know it hurt."
+    }
+   ]
+  },
+  {
+   "id": "nia_dinner",
+   "at": "bar",
+   "h": [
+    18,
+    22
+   ],
+   "label": "Nia's got an invitation",
+   "sub": "Sunday dinner · 4 hrs",
+   "hrs": 4,
+   "when": {
+    "st": 3,
+    "flag": "pike_heard",
+    "notseen": "nia_birthday",
+    "met": "marcus",
+    "day": 24,
+    "rom": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
    "scene": [
-    {"bg": "bar", "h": 19, "who": [["nia", "up"]], "cap": "Nia's off tonight and here anyway, which means she came in to ask you something in person.", "say": [["nia", "Jalen's welcome home dinner. My mom's place. She wants to meet you. She's making greens, which means she's serious. Marcus is coming. I'm sorry in advance about Marcus."]]},
-    {"bg": "apt", "h": 20, "who": [["nia", "flat"], ["marcus", "up"]], "cap": "Loretta's apartment smells like smoked turkey and lemon cleaner. Plastic on the good couch. A drawing of a guard with a huge head on the fridge. Jalen's at the table in a shirt with the store creases still in it.", "say": [["marcus", "Cuz says you're cool. I told her cool is a strong word."], ["nia", "Marcus, sit down."], ["marcus", "I am sitting down."], ["nia", "Sit down harder."]]},
-    {"bg": "apt", "h": 21, "who": [["nia", "up"], ["marcus", "flat"]], "cap": "Loretta asks you three questions: where your people are from, whether you go to church, and what your intentions are with her daughter. She asks the last one while passing you the greens, so you can't run."}
+    {
+     "bg": "bar",
+     "h": 19,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Nia's off tonight and here anyway, which means she came in to ask you something in person.",
+     "say": [
+      [
+       "nia",
+       "Jalen's welcome home dinner. My mom's place. She wants to meet you. She's making greens, which means she's serious. Marcus is coming. I'm sorry in advance about Marcus."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 20,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ],
+      [
+       "marcus",
+       "up"
+      ]
+     ],
+     "cap": "Loretta's apartment smells like smoked turkey and lemon cleaner. Plastic on the good couch. A drawing of a guard with a huge head on the fridge. Jalen's at the table in a shirt with the store creases still in it.",
+     "say": [
+      [
+       "marcus",
+       "Cuz says you're cool. I told her cool is a strong word."
+      ],
+      [
+       "nia",
+       "Marcus, sit down."
+      ],
+      [
+       "marcus",
+       "I am sitting down."
+      ],
+      [
+       "nia",
+       "Sit down harder."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 21,
+     "who": [
+      [
+       "nia",
+       "up"
+      ],
+      [
+       "marcus",
+       "flat"
+      ]
+     ],
+     "cap": "Loretta asks you three questions: where your people are from, whether you go to church, and what your intentions are with her daughter. She asks the last one while passing you the greens, so you can't run."
+    }
    ],
    "ch": [
-    {"t": "\"Honorable, ma'am. Mostly.\"", "odds": {"base": 0.5, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"b": 8, "t": 4, "bk": {"marcus": 4}, "flag": "nia_family", "mem": "Made her mother laugh at Sunday dinner"}, "then": [{"bg": "apt", "h": 22, "who": [["nia", "up"]], "cap": "Loretta laughs, once, short and surprised. She puts a second piece of cornbread on your plate without asking. On the stairs after, Nia grabs your arm.", "say": [["nia", "She has never given anybody the second piece. Marcus didn't get a second piece until he was twenty."]]}]},
-     "lose": {"fx": {"b": 4, "bk": {"marcus": 2}, "flag": "nia_family"}, "r": "Loretta looks at you for a long, long time. \"Mostly,\" she repeats. Marcus chokes on his tea. Nia kicks him under the table. You get one piece of cornbread, and you earn it."}},
-    {"t": "Help Jalen with the dishes", "fx": {"b": 6, "t": 5, "flag": "nia_family"}, "r": "In the kitchen, Jalen shows you his sketchbook and says he wants to do tattoos someday. He's good. Through the door you hear Loretta tell Nia: \"That one washes. Keep that one.\""},
-    {"t": "Talk racing with Marcus all night", "fx": {"b": 3, "bk": {"marcus": 5}, "flag": "nia_family"}, "r": "You and Marcus argue launch timing for two hours with the salt shakers. Loretta calls you both children. Driving you home, Nia says it was the best dinner they've had in a year, and sounds surprised about it."}
-   ]},
-  {"id": "nia_birthday", "at": "bar", "h": [18, 22], "label": "Nia's got an invitation", "sub": "her mom's birthday · 4 hrs", "hrs": 4, "when": {"st": 3, "noflag": "pike_heard", "notseen": "nia_dinner", "seen": "nia_county", "met": "marcus", "day": 30, "rom": [0, 1, 2, 3]},
+    {
+     "t": "\"Honorable, ma'am. Mostly.\"",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "t": 4,
+       "bk": {
+        "marcus": 4
+       },
+       "flag": "nia_family",
+       "mem": "Made her mother laugh at Sunday dinner"
+      },
+      "then": [
+       {
+        "bg": "apt",
+        "h": 22,
+        "who": [
+         [
+          "nia",
+          "up"
+         ]
+        ],
+        "cap": "Loretta laughs, once, short and surprised. She puts a second piece of cornbread on your plate without asking. On the stairs after, Nia grabs your arm.",
+        "say": [
+         [
+          "nia",
+          "She has never given anybody the second piece. Marcus didn't get a second piece until he was twenty."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 4,
+       "bk": {
+        "marcus": 2
+       },
+       "flag": "nia_family"
+      },
+      "r": "Loretta looks at you for a long, long time. \"Mostly,\" she repeats. Marcus chokes on his tea. Nia kicks him under the table. You get one piece of cornbread, and you earn it."
+     }
+    },
+    {
+     "t": "Help Jalen with the dishes",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "flag": "nia_family"
+     },
+     "r": "In the kitchen, Jalen shows you his sketchbook and says he wants to do tattoos someday. He's good. Through the door you hear Loretta tell Nia: \"That one washes. Keep that one.\""
+    },
+    {
+     "t": "Talk racing with Marcus all night",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "marcus": 5
+      },
+      "flag": "nia_family"
+     },
+     "r": "You and Marcus argue launch timing for two hours with the salt shakers. Loretta calls you both children. Driving you home, Nia says it was the best dinner they've had in a year, and sounds surprised about it."
+    }
+   ]
+  },
+  {
+   "id": "nia_birthday",
+   "at": "bar",
+   "h": [
+    18,
+    22
+   ],
+   "label": "Nia's got an invitation",
+   "sub": "her mom's birthday · 4 hrs",
+   "hrs": 4,
+   "when": {
+    "st": 3,
+    "noflag": "pike_heard",
+    "notseen": "nia_dinner",
+    "seen": "nia_county",
+    "met": "marcus",
+    "day": 30,
+    "rom": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
    "scene": [
-    {"bg": "bar", "h": 19, "who": [["nia", "flat"]], "cap": "Nia's off tonight and here anyway, which means she came in to ask you something in person.", "say": [["nia", "My mom's birthday. Sunday. She wants to meet you, which is a threat. Marcus is coming, which is a second threat."]]},
-    {"bg": "apt", "h": 20, "who": [["nia", "flat"], ["marcus", "up"]], "cap": "Loretta's apartment: plastic on the good couch, smoked turkey, a cake with too many candles. At the end of the table there's a place set for Jalen. Nobody sits in it. Nobody mentions it.", "say": [["marcus", "Cuz says you're cool. I told her cool is a strong word."], ["nia", "Marcus, sit down."], ["marcus", "I am sitting down."], ["nia", "Sit down harder."]]},
-    {"bg": "apt", "h": 21, "who": [["nia", "down"], ["marcus", "flat"]], "cap": "At nine the phone rings. A collect call from county. Loretta takes it in the kitchen, then the phone goes round the table hand to hand, and everyone gets a minute with Jalen. Then it comes to you."}
+    {
+     "bg": "bar",
+     "h": 19,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Nia's off tonight and here anyway, which means she came in to ask you something in person.",
+     "say": [
+      [
+       "nia",
+       "My mom's birthday. Sunday. She wants to meet you, which is a threat. Marcus is coming, which is a second threat."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 20,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ],
+      [
+       "marcus",
+       "up"
+      ]
+     ],
+     "cap": "Loretta's apartment: plastic on the good couch, smoked turkey, a cake with too many candles. At the end of the table there's a place set for Jalen. Nobody sits in it. Nobody mentions it.",
+     "say": [
+      [
+       "marcus",
+       "Cuz says you're cool. I told her cool is a strong word."
+      ],
+      [
+       "nia",
+       "Marcus, sit down."
+      ],
+      [
+       "marcus",
+       "I am sitting down."
+      ],
+      [
+       "nia",
+       "Sit down harder."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 21,
+     "who": [
+      [
+       "nia",
+       "down"
+      ],
+      [
+       "marcus",
+       "flat"
+      ]
+     ],
+     "cap": "At nine the phone rings. A collect call from county. Loretta takes it in the kitchen, then the phone goes round the table hand to hand, and everyone gets a minute with Jalen. Then it comes to you."
+    }
    ],
    "ch": [
-    {"t": "Take the phone and make him laugh", "odds": {"base": 0.5, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"b": 8, "t": 4, "bk": {"marcus": 3}, "flag": "nia_family", "mem": "Made Jalen laugh on her mom's birthday"}, "then": [{"bg": "apt", "h": 21, "who": [["nia", "up"]], "cap": "You tell Jalen about Marcus stalling the hatchback forty times. Jalen laughs so loud the whole table hears it through the receiver. Loretta puts down her fork and closes her eyes, just to listen.", "say": [["nia", "Nobody's made him laugh like that since March. Who are you?"]]}]},
-     "lose": {"fx": {"b": 4, "flag": "nia_family"}, "r": "You freeze and say \"happy birthday\" to Jalen, who isn't the one having a birthday. There's a long pause. Then he says \"you too,\" very kindly, and the whole table loses it."}},
-    {"t": "Talk racing with Marcus all night", "fx": {"b": 3, "bk": {"marcus": 5}, "flag": "nia_family"}, "r": "You and Marcus argue launch timing for two hours with the salt shakers. Loretta calls you both children. Driving you home, Nia says it's the first birthday in a year that didn't feel like a waiting room."},
-    {"t": "Pass the phone back without a word", "fx": {"b": 2, "t": 2, "flag": "nia_family"}, "r": "You hand it to Loretta. She holds it against her chest a moment before she gives it back to the wall. Later, on the stairs, Nia says thank you for not making it about you. You don't know what you did. She does."}
-   ]}
+    {
+     "t": "Take the phone and make him laugh",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "t": 4,
+       "bk": {
+        "marcus": 3
+       },
+       "flag": "nia_family",
+       "mem": "Made Jalen laugh on her mom's birthday"
+      },
+      "then": [
+       {
+        "bg": "apt",
+        "h": 21,
+        "who": [
+         [
+          "nia",
+          "up"
+         ]
+        ],
+        "cap": "You tell Jalen about Marcus stalling the hatchback forty times. Jalen laughs so loud the whole table hears it through the receiver. Loretta puts down her fork and closes her eyes, just to listen.",
+        "say": [
+         [
+          "nia",
+          "Nobody's made him laugh like that since March. Who are you?"
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 4,
+       "flag": "nia_family"
+      },
+      "r": "You freeze and say \"happy birthday\" to Jalen, who isn't the one having a birthday. There's a long pause. Then he says \"you too,\" very kindly, and the whole table loses it."
+     }
+    },
+    {
+     "t": "Talk racing with Marcus all night",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "marcus": 5
+      },
+      "flag": "nia_family"
+     },
+     "r": "You and Marcus argue launch timing for two hours with the salt shakers. Loretta calls you both children. Driving you home, Nia says it's the first birthday in a year that didn't feel like a waiting room."
+    },
+    {
+     "t": "Pass the phone back without a word",
+     "fx": {
+      "b": 2,
+      "t": 2,
+      "flag": "nia_family"
+     },
+     "r": "You hand it to Loretta. She holds it against her chest a moment before she gives it back to the wall. Later, on the stairs, Nia says thank you for not making it about you. You don't know what you did. She does."
+    }
+   ]
+  },
+  {
+   "id": "nia_lastcall",
+   "at": "bar",
+   "h": [
+    22,
+    2
+   ],
+   "label": "The last round gets rough",
+   "sub": "closing time, 1 hr",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "day": 10
+   },
+   "scene": [
+    {
+     "bg": "bar",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Closing time at the Low End. Stools going up, lights half down. A regular named Ellis is slumped at the end of the bar, still reaching for a glass that is not there.",
+     "say": [
+      [
+       "nia",
+       "Ellis. Hey. You are done for tonight, sweetheart. I mean it kindly and I mean it fully."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 0,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ],
+      [
+       "crew",
+       "flat"
+      ]
+     ],
+     "cap": "Ellis tries to stand and thinks better of it. Nia is already there with water and a bar towel, calm the way she gets when a night turns.",
+     "say": [
+      [
+       "nia",
+       "Drink this first. Then we get you home safe. That is the whole plan."
+      ],
+      [
+       "you",
+       "I can call his sister if you want."
+      ],
+      [
+       "nia",
+       "You read my mind. The number is taped under the register."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 0,
+     "who": [
+      [
+       "nia",
+       "down"
+      ]
+     ],
+     "cap": "His sister answers on the second ring. She has done this before. She says she is ten minutes out and to keep him off the street.",
+     "say": [
+      [
+       "nia",
+       "Ten minutes. We keep it easy, we keep it kind, and we do not let him order another thing."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with Ellis and keep him talking",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "mem": "Sat with Ellis until his sister came",
+      "flag": "nia_ellis"
+     },
+     "r": "You talk about nothing: the jukebox, the rain, the team that never wins. He stays awake. His sister thanks you twice and Nia walks you to the door like you did something that mattered."
+    },
+    {
+     "t": "Fetch water and wipe down the bar",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 4,
+       "xp": "charm"
+      },
+      "r": "You keep the water coming and the bar clean. Ellis steadies. Nia watches you work and says you pour like somebody who listens."
+     },
+     "lose": {
+      "fx": {
+       "b": 2
+      },
+      "r": "You spill half the water and knock over the tip jar. Nia laughs despite herself and sets it right. Ellis steadies anyway."
+     }
+    },
+    {
+     "t": "Head out and let Nia handle it",
+     "fx": {
+      "b": -1
+     },
+     "r": "Nia nods. You say goodnight. In the morning she tells you Ellis got home fine, and to mind your business next time, said with love."
+    }
+   ]
+  },
+  {
+   "id": "nia_b_last_song",
+   "at": "bar",
+   "h": [22, 4],
+   "label": "Stay for the last song",
+   "sub": "The Low End after midnight",
+   "title": "Last song at the Low End",
+   "when": {"st": 1},
+   "scene": [
+    {"bg": "bar", "h": 23, "who": [["nia", "flat"]], "cap": "Rain drums on the vent. Two musicians pack their gear while an argument starts at the bar. Nia polishes the same glass twice.", "say": [["nia", "Some asshole put forty bucks in the jukebox to hear his breakup song. He left an hour ago. The machine's still grieving."]]},
+    {"bg": "bar", "h": 0, "who": [["nia", "cold"]], "cap": "A regular makes a show of counting dollar bills. Nia takes his glass away mid-sentence. The singer keeps her back to the room.", "say": [["nia", "He's taking bets on who the singer slept with. Thirty bucks says he hasn't slept with anyone since the city still had a pay phone."]]}
+   ],
+   "ch": [
+    {"t": "Kill the gossip. Pick a dance number", "fx": {"b": 2, "t": 3, "hrs": 1}, "r": "The regular loses the room before the first chorus. Nia writes DJ on your soda tab and crosses out the total."},
+    {"t": "Tip the musicians and stay out of it", "cost": 10, "fx": {"rep": 2, "mood": 3}, "r": "The singer sees the ten go into the jar. She mouths thanks. The regular spends the rest of the night wondering if anybody can hear him."},
+    {"t": "Call it a night", "r": "Out in the alley the same miserable chorus comes through the wall, muffled enough that it finally sounds good."}
+   ]
+  }
  ],
  "dates": [
-  {"id": "nia_d_first", "plan": "first",
+  {
+   "id": "nia_d_after_hours",
+   "plan": "bar",
    "scene": [
-    {"bg": "diner", "h": 23, "o": {"closed": 1}, "who": [["nia", "up"]], "cap": "Nia doesn't want dinner. She wants the Lucky's parking lot after close and her hatchback with the bad clutch.", "say": [["nia", "I taught my idiot cousin to drive stick right here. He hit that dumpster. You're going to do better than him, or I'm walking home."]]},
-    {"bg": "diner", "h": 0, "o": {"closed": 1}, "who": [["nia", "up"]], "cap": "You stall it four times. On the fifth you get it rolling and she whoops so loud a light comes on upstairs. She laughs with her forehead on the dashboard.", "say": [["nia", "Okay. Okay. Better than Marcus. Don't let it go to your head."], ["you", "Too late."]]},
-    {"bg": "black", "cap": "She drives you home the long way, down by the water with the windows down. At the curb she kisses you once, quick, like she's checking a fact. The rest of the night is nobody's business."}
-   ]},
-  {"id": "nia_d_pier1", "plan": "pier",
+    {"bg": "bar", "h": 23, "who": [["nia", "up"]], "cap": "Nia takes the corner booth under a broken lamp. Two drinks land on a clean towel. The band is down to a bassist and a drummer who both think they're the lead.", "say": [["nia", "If anybody asks, I'm not working, I don't know where the mop is, and you convinced me to come here with your devastating charm."], ["you", "I asked once."], ["nia", "Yeah. It's a nice change."]]},
+    {"bg": "alley", "h": 0, "who": [["nia", "flat"]], "cap": "Bass hums through the brick. Under a weak light by the service door, Nia rolls a paper receipt between her fingers.", "say": [["nia", "I like you. I want more than drunk texts and whatever the hell we're calling the morning after."], ["nia", "Are you here because you want to be, or because you don't like going home alone?"]]}
+   ],
+   "ch": [
+    {"t": "I'm here for you", "fx": {"t": 4, "b": 2}, "then": [{"bg": "black", "cap": "She asks if she can kiss you. You say yes. The jukebox starts the same damn song again."}]},
+    {"t": "I like you. Let's not promise more tonight", "fx": {"t": 2}, "r": "Nia studies you for a second, then nods. You wait together for her cab. For once neither of you fills the silence just to fill it."}
+   ]
+  },
+  {
+   "id": "nia_d_first",
+   "plan": "first",
    "scene": [
-    {"bg": "pier", "h": 21, "who": [["nia", "up"]], "cap": "String lights buzzing, old men with buckets. Nia walks the rail like a balance beam with her shoes in her hand.", "say": [["nia", "My dad used to bring us out here to fish. We never caught anything. He'd buy fish on the way home and lie to my mom about it."], ["you", "Did she know?"], ["nia", "Every time. She cooked it anyway. That's marriage, I think."]]},
-    {"bg": "pier", "h": 22, "who": [["nia", "flat"]], "cap": "She doesn't talk about her dad again. She takes your hand to hop down off the rail and doesn't let go until the end of the pier, where there's nothing but black water and the far lights of the Lake.", "say": [["nia", "Don't make it a thing."]]}
-   ]},
-  {"id": "nia_d_pier2", "plan": "pier",
+    {
+     "bg": "diner",
+     "h": 23,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Nia doesn't want dinner. She wants the Lucky's parking lot after close and her hatchback with the bad clutch.",
+     "say": [
+      [
+       "nia",
+       "I taught my idiot cousin to drive stick right here. He hit that dumpster. You're going to do better than him, or I'm walking home."
+      ]
+     ]
+    },
+    {
+     "bg": "diner",
+     "h": 0,
+     "o": {
+      "closed": 1
+     },
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "You stall it four times. On the fifth you get it rolling and she whoops so loud a light comes on upstairs. She laughs with her forehead on the dashboard.",
+     "say": [
+      [
+       "nia",
+       "Okay. Okay. Better than Marcus. Don't let it go to your head."
+      ],
+      [
+       "you",
+       "Too late."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "She drives you home the long way, down by the water with the windows down. At the curb she kisses you once, quick, like she's checking a fact. The rest of the night is nobody's business."
+    }
+   ]
+  },
+  {
+   "id": "nia_d_pier1",
+   "plan": "pier",
    "scene": [
-    {"bg": "pier", "h": 21, "who": [["nia", "up"]], "cap": "An old man on the pier has caught nothing in three hours. Nia gets invested. By the second bench she's coaching him.", "say": [["nia", "Slower. You're yanking it. Fish can feel desperation."], ["you", "Can they?"], ["nia", "Everybody can."]]},
-    {"bg": "pier", "h": 22, "who": [["nia", "up"]], "cap": "He catches one. It's tiny. Nia screams like it's a championship, and he lets her hold it before he throws it back. She's still talking about it at the end of the pier.", "say": [["nia", "Best date I've ever been on, and we did nothing. Write that down somewhere."]]}
-   ]},
-  {"id": "nia_d_dinner1", "plan": "dinner",
+    {
+     "bg": "pier",
+     "h": 21,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "String lights buzzing, old men with buckets. Nia walks the rail like a balance beam with her shoes in her hand.",
+     "say": [
+      [
+       "nia",
+       "My dad used to bring us out here to fish. We never caught anything. He'd buy fish on the way home and lie to my mom about it."
+      ],
+      [
+       "you",
+       "Did she know?"
+      ],
+      [
+       "nia",
+       "Every time. She cooked it anyway. That's marriage, I think."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "She doesn't talk about her dad again. She takes your hand to hop down off the rail and doesn't let go until the end of the pier, where there's nothing but black water and the far lights of the Lake.",
+     "say": [
+      [
+       "nia",
+       "Don't make it a thing."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_pier2",
+   "plan": "pier",
    "scene": [
-    {"bg": "rest", "h": 20, "who": [["nia", "flat"]], "cap": "Marisol's: candles in jars, eight tables, one waiter. Nia keeps half standing up to help him, and you keep pulling her back down by the sleeve.", "say": [["nia", "Table six has been waiting on water for ten minutes. I can't just sit here."], ["you", "You're off tonight."], ["nia", "I'm never off. It's a condition."]]},
-    {"bg": "rest", "h": 21, "who": [["nia", "up"]], "cap": "By dessert she's stopped watching the room. She's watching you, chin on her hand, and she lets the waiter fill her glass without once checking how heavy he pours.", "say": [["nia", "First time in ten years somebody poured for me. Don't ruin it by saying anything."]]}
-   ]},
-  {"id": "nia_d_dinner2", "plan": "dinner",
+    {
+     "bg": "pier",
+     "h": 21,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "An old man on the pier has caught nothing in three hours. Nia gets invested. By the second bench she's coaching him.",
+     "say": [
+      [
+       "nia",
+       "Slower. You're yanking it. Fish can feel desperation."
+      ],
+      [
+       "you",
+       "Can they?"
+      ],
+      [
+       "nia",
+       "Everybody can."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "He catches one. It's tiny. Nia screams like it's a championship, and he lets her hold it before he throws it back. She's still talking about it at the end of the pier.",
+     "say": [
+      [
+       "nia",
+       "Best date I've ever been on, and we did nothing. Write that down somewhere."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_dinner1",
+   "plan": "dinner",
    "scene": [
-    {"bg": "rest", "h": 20, "who": [["nia", "flat"]], "cap": "Nia orders the most expensive thing on the menu, panics, and changes it to the second cheapest. You change it back. She glares at you over the candle.", "say": [["nia", "That's a car payment."], ["you", "It's a fish."], ["nia", "It's a car payment shaped like a fish."]]},
-    {"bg": "rest", "h": 21, "who": [["nia", "down"]], "cap": "Halfway through, she tells you about the night Jalen was born. She was eleven, and her mom made her hold the baby in the back of the cab because the driver wouldn't slow down. She tells it like a joke. Her eyes don't.", "say": [["nia", "I've been holding him in the back of a cab ever since. That's the whole family story."]]}
-   ]},
-  {"id": "nia_d_truck1", "plan": "truck",
+    {
+     "bg": "rest",
+     "h": 20,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Marisol's: candles in jars, eight tables, one waiter. Nia keeps half standing up to help him, and you keep pulling her back down by the sleeve.",
+     "say": [
+      [
+       "nia",
+       "Table six has been waiting on water for ten minutes. I can't just sit here."
+      ],
+      [
+       "you",
+       "You're off tonight."
+      ],
+      [
+       "nia",
+       "I'm never off. It's a condition."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "By dessert she's stopped watching the room. She's watching you, chin on her hand, and she lets the waiter fill her glass without once checking how heavy he pours.",
+     "say": [
+      [
+       "nia",
+       "First time in ten years somebody poured for me. Don't ruin it by saying anything."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_dinner2",
+   "plan": "dinner",
    "scene": [
-    {"bg": "truck", "h": 22, "who": [["nia", "up"], ["benny", "up"]], "cap": "Benny's truck at the curb, a line of night-shift workers, one bench. Nia orders for you both in a voice that says she's been here a hundred times.", "say": [["nia", "Don't look at the menu. The menu's for tourists. You get what I get and you say thank you."], ["benny", "She says thank you for both of you. Every time."]]},
-    {"bg": "truck", "h": 22, "who": [["nia", "up"]], "cap": "On the bench she steals your lime without asking and puts her feet up on the cooler.", "say": [["nia", "Benny used to bring the bar staff the burnt ones for free. Now they're not burnt, and they're not free. That's called growth."]]}
-   ]},
-  {"id": "nia_d_truck2", "plan": "truck",
+    {
+     "bg": "rest",
+     "h": 20,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Nia orders the most expensive thing on the menu, panics, and changes it to the second cheapest. You change it back. She glares at you over the candle.",
+     "say": [
+      [
+       "nia",
+       "That's a car payment."
+      ],
+      [
+       "you",
+       "It's a fish."
+      ],
+      [
+       "nia",
+       "It's a car payment shaped like a fish."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "nia",
+       "down"
+      ]
+     ],
+     "cap": "Halfway through, she tells you about the night Jalen was born. She was eleven, and her mom made her hold the baby in the back of the cab because the driver wouldn't slow down. She tells it like a joke. Her eyes don't.",
+     "say": [
+      [
+       "nia",
+       "I've been holding him in the back of a cab ever since. That's the whole family story."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_truck1",
+   "plan": "truck",
    "scene": [
-    {"bg": "truck", "h": 22, "who": [["nia", "up"]], "cap": "Two plates and a hot sauce Nia swears isn't that hot. It is that hot. You're crying. She's delighted.", "say": [["nia", "You're doing great. You're a hero. Drink the horchata."], ["you", "Why aren't you crying?"], ["nia", "Ten years of bar fruit. I have no taste buds left. I'm a ghost."]]},
-    {"bg": "truck", "h": 23, "who": [["nia", "flat"]], "cap": "Later she puts her head on your shoulder and goes quiet in a way she never is at work.", "say": [["nia", "Tired is when I like people most. Everything gets slower. You get to stay."]]}
-   ]},
-  {"id": "nia_d_roof1", "plan": "roof", "when": {"noflag": "pike_heard"},
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "up"
+      ],
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Benny's truck at the curb, a line of night-shift workers, one bench. Nia orders for you both in a voice that says she's been here a hundred times.",
+     "say": [
+      [
+       "nia",
+       "Don't look at the menu. The menu's for tourists. You get what I get and you say thank you."
+      ],
+      [
+       "benny",
+       "She says thank you for both of you. Every time."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "On the bench she steals your lime without asking and puts her feet up on the cooler.",
+     "say": [
+      [
+       "nia",
+       "Benny used to bring the bar staff the burnt ones for free. Now they're not burnt, and they're not free. That's called growth."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_truck2",
+   "plan": "truck",
    "scene": [
-    {"bg": "roof", "h": 23, "who": [["nia", "flat"]], "cap": "A bottle of the cheap stuff and two folding chairs from the hallway. Nia points out the lights one at a time: the bar, Lucky's, the bridge, the county jail.", "say": [["nia", "Third window from the left. That's his block. Sometimes I go up on my own roof and say goodnight to it. That's crazy, right?"], ["you", "No."]]},
-    {"bg": "roof", "h": 0, "who": [["nia", "down"]], "cap": "She drinks from the bottle and passes it back. Down in the street a car alarm goes off and stops. She tips her head back and shuts her eyes.", "say": [["nia", "When he gets out, I'm bringing him up here, and he's going to say goodnight to it. So he remembers."]]}
-   ]},
-  {"id": "nia_d_roof2", "plan": "roof", "when": {"nurse": false},
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Two plates and a hot sauce Nia swears isn't that hot. It is that hot. You're crying. She's delighted.",
+     "say": [
+      [
+       "nia",
+       "You're doing great. You're a hero. Drink the horchata."
+      ],
+      [
+       "you",
+       "Why aren't you crying?"
+      ],
+      [
+       "nia",
+       "Ten years of bar fruit. I have no taste buds left. I'm a ghost."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Later she puts her head on your shoulder and goes quiet in a way she never is at work.",
+     "say": [
+      [
+       "nia",
+       "Tired is when I like people most. Everything gets slower. You get to stay."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_roof1",
+   "plan": "roof",
+   "when": {
+    "noflag": "pike_heard"
+   },
    "scene": [
-    {"bg": "roof", "h": 23, "who": [["nia", "up"]], "cap": "Nia brought her anatomy flash cards to the roof. Of course she did. She makes you quiz her between sips.", "say": [["you", "Smallest bone in the body."], ["nia", "Stapes. In the ear. Ask me a hard one."], ["you", "Why did you bring flash cards on a date?"], ["nia", "Because you'd let me. That's why you're here."]]},
-    {"bg": "roof", "h": 0, "who": [["nia", "flat"]], "cap": "Somewhere around the lymph nodes she stops answering and just looks at the city. The water tower creaks. She tucks the cards into your pocket.", "say": [["nia", "Keep those. If I don't get in, I never want to see them again. If I do, I want them back."]]}
-   ]},
-  {"id": "nia_d_roof3", "plan": "roof", "when": {"flag": "pike_heard"},
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "A bottle of the cheap stuff and two folding chairs from the hallway. Nia points out the lights one at a time: the bar, Lucky's, the bridge, the county jail.",
+     "say": [
+      [
+       "nia",
+       "Third window from the left. That's his block. Sometimes I go up on my own roof and say goodnight to it. That's crazy, right?"
+      ],
+      [
+       "you",
+       "No."
+      ]
+     ]
+    },
+    {
+     "bg": "roof",
+     "h": 0,
+     "who": [
+      [
+       "nia",
+       "down"
+      ]
+     ],
+     "cap": "She drinks from the bottle and passes it back. Down in the street a car alarm goes off and stops. She tips her head back and shuts her eyes.",
+     "say": [
+      [
+       "nia",
+       "When he gets out, I'm bringing him up here, and he's going to say goodnight to it. So he remembers."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_roof2",
+   "plan": "roof",
+   "when": {
+    "nurse": false
+   },
    "scene": [
-    {"bg": "roof", "h": 23, "who": [["nia", "up"]], "cap": "Nia brought Jalen's sketchbook up to show you. He's drawn the whole family: Loretta at the stove, Marcus on a ski with a head three times too big, Nia behind a bar with wings.", "say": [["nia", "He drew me with wings. I said it's corny. He said it's accurate. Nineteen and already a liar."]]},
-    {"bg": "roof", "h": 0, "who": [["nia", "up"]], "cap": "She closes the book and leans back. For the first time since you've known her, she isn't counting anything. Not tips, not days, not Sundays.", "say": [["nia", "He's home. He's on my mom's couch eating cereal at midnight like a raccoon. Home. I keep saying it just to hear it."]]}
-   ]},
-  {"id": "nia_d_ride1", "plan": "ride",
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Nia brought her anatomy flash cards to the roof. Of course she did. She makes you quiz her between sips.",
+     "say": [
+      [
+       "you",
+       "Smallest bone in the body."
+      ],
+      [
+       "nia",
+       "Stapes. In the ear. Ask me a hard one."
+      ],
+      [
+       "you",
+       "Why did you bring flash cards on a date?"
+      ],
+      [
+       "nia",
+       "Because you'd let me. That's why you're here."
+      ]
+     ]
+    },
+    {
+     "bg": "roof",
+     "h": 0,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Somewhere around the lymph nodes she stops answering and just looks at the city. The water tower creaks. She tucks the cards into your pocket.",
+     "say": [
+      [
+       "nia",
+       "Keep those. If I don't get in, I never want to see them again. If I do, I want them back."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_roof3",
+   "plan": "roof",
+   "when": {
+    "flag": "pike_heard"
+   },
    "scene": [
-    {"bg": "river", "h": 22, "who": [["nia", "flat"]], "cap": "Flat black water under the rail bridge. Nia climbs on behind you, grabs two fistfuls of your jacket, and announces she's never ridden one of these and never wanted to.", "say": [["nia", "If you flip us, I'm telling Marcus you flipped us, and he'll tell the whole Lake. Forever."]]},
-    {"bg": "river", "h": 22, "who": [["nia", "up"]], "cap": "Two turns in she's laughing. Four turns in she's yelling go faster. A train crosses overhead, the whole river shakes, and she screams the entire time, happily.", "say": [["nia", "Okay. Okay. I get it now. I get why he's an idiot about it."]]}
-   ]},
-  {"id": "nia_d_ride2", "plan": "ride",
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Nia brought Jalen's sketchbook up to show you. He's drawn the whole family: Loretta at the stove, Marcus on a ski with a head three times too big, Nia behind a bar with wings.",
+     "say": [
+      [
+       "nia",
+       "He drew me with wings. I said it's corny. He said it's accurate. Nineteen and already a liar."
+      ]
+     ]
+    },
+    {
+     "bg": "roof",
+     "h": 0,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "She closes the book and leans back. For the first time since you've known her, she isn't counting anything. Not tips, not days, not Sundays.",
+     "say": [
+      [
+       "nia",
+       "He's home. He's on my mom's couch eating cereal at midnight like a raccoon. Home. I keep saying it just to hear it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_ride1",
+   "plan": "ride",
    "scene": [
-    {"bg": "river", "h": 23, "who": [["nia", "flat"]], "cap": "You kill the engine in the middle of the river and drift. Nia lies back along the seat, looking up at the underside of the bridge.", "say": [["nia", "My dad painted that bridge. Thirty feet up, every summer, till his back went."], ["you", "Is that why you hate heights?"], ["nia", "I don't hate heights. I hate watching people I love up on them."]]},
-    {"bg": "river", "h": 23, "who": [["nia", "up"]], "cap": "The current turns you slowly in a circle. Neither of you reaches for the engine for a long time."}
-   ]},
-  {"id": "nia_d_stay1", "plan": "stay", "when": {"q": {"nia": [0, 1, 2]}},
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "Flat black water under the rail bridge. Nia climbs on behind you, grabs two fistfuls of your jacket, and announces she's never ridden one of these and never wanted to.",
+     "say": [
+      [
+       "nia",
+       "If you flip us, I'm telling Marcus you flipped us, and he'll tell the whole Lake. Forever."
+      ]
+     ]
+    },
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Two turns in she's laughing. Four turns in she's yelling go faster. A train crosses overhead, the whole river shakes, and she screams the entire time, happily.",
+     "say": [
+      [
+       "nia",
+       "Okay. Okay. I get it now. I get why he's an idiot about it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nia_d_ride2",
+   "plan": "ride",
    "scene": [
-    {"bg": "apt", "h": 23, "who": [["nia", "up"]], "cap": "Nia's apartment: a fold-out couch, a hundred library books, and a coffee can on top of the fridge, where nobody would ever think to look, which is exactly where everybody would look.", "say": [["nia", "Don't look at the can. Look at me. The can is shy."]]},
-    {"bg": "apt", "h": 0, "who": [["nia", "up"]], "cap": "She makes grilled cheese at midnight because it's the one thing she cooks that doesn't set off the smoke alarm. It sets off the smoke alarm. She fans it with a textbook, laughing.", "say": [["nia", "Stay. The couch is terrible. Stay anyway."]]},
-    {"bg": "black", "cap": "She turns off the lamp. The smoke alarm chirps once more, like it wants the last word, and the night is nobody's business."}
-   ]},
-  {"id": "nia_d_stay2", "plan": "stay", "when": {"q": {"nia": [0, 1, 2]}},
+    {
+     "bg": "river",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "You kill the engine in the middle of the river and drift. Nia lies back along the seat, looking up at the underside of the bridge.",
+     "say": [
+      [
+       "nia",
+       "My dad painted that bridge. Thirty feet up, every summer, till his back went."
+      ],
+      [
+       "you",
+       "Is that why you hate heights?"
+      ],
+      [
+       "nia",
+       "I don't hate heights. I hate watching people I love up on them."
+      ]
+     ]
+    },
+    {
+     "bg": "river",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "The current turns you slowly in a circle. Neither of you reaches for the engine for a long time."
+    }
+   ]
+  },
+  {
+   "id": "nia_d_stay1",
+   "plan": "stay",
+   "when": {
+    "q": {
+     "nia": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
    "scene": [
-    {"bg": "apt", "h": 23, "who": [["nia", "down"]], "cap": "Shift from hell: a bachelor party, a broken tap, the owner on the phone about the ice machine. Nia lets you in, kicks off her shoes, and lies face down on the couch.", "say": [["nia", "Talk. About anything. Your voice is like a fan. I mean that nicely."]]},
-    {"bg": "apt", "h": 0, "who": [["nia", "up"]], "cap": "You talk about nothing for an hour. Somewhere in there she rolls over and starts arguing about whether a hot dog is a sandwich, which means she's feeling better.", "say": [["nia", "It's a taco. Structurally it's a taco. I will die on this couch."]]},
-    {"bg": "black", "cap": "She falls asleep mid-argument, wakes up to finish it, and doesn't. What's left of the night is nobody's business."}
-   ]},
-  {"id": "nia_d_stay3", "plan": "stay", "when": {"q": {"nia": 3}},
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Nia's apartment: a fold-out couch, a hundred library books, and a coffee can on top of the fridge, where nobody would ever think to look, which is exactly where everybody would look.",
+     "say": [
+      [
+       "nia",
+       "Don't look at the can. Look at me. The can is shy."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 0,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "She makes grilled cheese at midnight because it's the one thing she cooks that doesn't set off the smoke alarm. It sets off the smoke alarm. She fans it with a textbook, laughing.",
+     "say": [
+      [
+       "nia",
+       "Stay. The couch is terrible. Stay anyway."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "She turns off the lamp. The smoke alarm chirps once more, like it wants the last word, and the night is nobody's business."
+    }
+   ]
+  },
+  {
+   "id": "nia_d_stay2",
+   "plan": "stay",
+   "when": {
+    "q": {
+     "nia": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
    "scene": [
-    {"bg": "home", "h": 23, "o": {"cactus": 1}, "who": [["nia", "up"]], "cap": "Your place is her place now. Gordo the cactus is back on the windowsill where he belongs, and Nia has made a dish schedule with your name on it four times and hers once.", "say": [["nia", "I made the schedule. Making the schedule is labor."]]},
-    {"bg": "home", "h": 23, "o": {"cactus": 1}, "who": [["nia", "flat"]], "cap": "She puts on the movie she always puts on, the one where everybody's in love by the end and nobody deserves it. She cries at the same part. She dares you to say something.", "say": [["nia", "One word and Gordo gets your pillow."]]},
-    {"bg": "black", "cap": "Lights off. Gordo keeps watch. The rest of the night belongs to the two of you and nobody else."}
-   ]}
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "nia",
+       "down"
+      ]
+     ],
+     "cap": "Shift from hell: a bachelor party, a broken tap, the owner on the phone about the ice machine. Nia lets you in, kicks off her shoes, and lies face down on the couch.",
+     "say": [
+      [
+       "nia",
+       "Talk. About anything. Your voice is like a fan. I mean that nicely."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 0,
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "You talk about nothing for an hour. Somewhere in there she rolls over and starts arguing about whether a hot dog is a sandwich, which means she's feeling better.",
+     "say": [
+      [
+       "nia",
+       "It's a taco. Structurally it's a taco. I will die on this couch."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "She falls asleep mid-argument, wakes up to finish it, and doesn't. What's left of the night is nobody's business."
+    }
+   ]
+  },
+  {
+   "id": "nia_d_stay3",
+   "plan": "stay",
+   "when": {
+    "q": {
+     "nia": 3
+    }
+   },
+   "scene": [
+    {
+     "bg": "home",
+     "h": 23,
+     "o": {
+      "cactus": 1
+     },
+     "who": [
+      [
+       "nia",
+       "up"
+      ]
+     ],
+     "cap": "Your place is her place now. Gordo the cactus is back on the windowsill where he belongs, and Nia has made a dish schedule with your name on it four times and hers once.",
+     "say": [
+      [
+       "nia",
+       "I made the schedule. Making the schedule is labor."
+      ]
+     ]
+    },
+    {
+     "bg": "home",
+     "h": 23,
+     "o": {
+      "cactus": 1
+     },
+     "who": [
+      [
+       "nia",
+       "flat"
+      ]
+     ],
+     "cap": "She puts on the movie she always puts on, the one where everybody's in love by the end and nobody deserves it. She cries at the same part. She dares you to say something.",
+     "say": [
+      [
+       "nia",
+       "One word and Gordo gets your pillow."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "Lights off. Gordo keeps watch. The rest of the night belongs to the two of you and nobody else."
+    }
+   ]
+  }
  ],
  "texts": [
-  {"id": "nia_t_double", "rep": 1, "when": {"st": 1, "chance": 0.3}, "text": "They put me on a double. I've eaten six maraschino cherries today and nothing else. Bring me real food?", "need": "see_nia", "what": "Bring Nia real food at the bar", "win": {"fx": {"b": 2}, "r": "You bring her a sandwich. She eats it in four bites behind the ice machine and calls you a saint with her mouth full."}},
-  {"id": "nia_t_cousin", "when": {"st": 1, "met": "marcus"}, "text": "My cousin says you're quick for a civilian. Tell me he's wrong. I need him humbled.", "opts": [
-   {"t": "\"He's wrong. I'm quicker.\"", "fx": {"b": 2}, "r": "Nia: \"Screenshotting this. Sending it to him. Goodbye.\""},
-   {"t": "\"He's right. He's fast.\"", "fx": {"b": 1, "bk": {"marcus": 2}}, "r": "Nia: \"Traitor. He's going to be unbearable at Thanksgiving.\""}
-  ]},
-  {"id": "nia_t_bones", "rep": 1, "when": {"nurse": true, "chance": 0.3}, "text": "There are twenty-seven bones in the hand. Why does a hand need twenty-seven bones. Who approved this.", "opts": [
-   {"t": "\"Quiz you tonight?\"", "fx": {"b": 3}, "r": "Nia: \"Yes. Bring snacks. Do not bring flash cards. I have four hundred flash cards.\""},
-   {"t": "\"Counting is overrated.\"", "fx": {"b": 1}, "r": "Nia: \"Says somebody who's never been graded.\""}
-  ]},
-  {"id": "nia_t_shoes", "when": {"st": 1, "heat": 55}, "text": "A woman with a cop haircut sat at my bar all night on one ginger ale and asked what you drive. I said a shopping cart. Be careful. I mean it.", "opts": [
-   {"t": "\"Thanks. Laying low.\"", "fx": {"t": 2, "heat": -3}, "r": "Nia: \"Good. Lay lower.\""},
-   {"t": "\"Ginger ale doesn't scare me.\"", "fx": {"t": -1}, "r": "Nia: \"It scares me. That should scare you.\""}
-  ]},
-  {"id": "nia_t_jalen", "when": {"flag": "pike_heard", "since": {"pike_heard": 3}}, "text": "Jalen wants me to tell you he got a job at the car wash on Ninth. Fourth day. He's never had a fourth day of anything.", "opts": [
-   {"t": "\"Tell him I'm proud of him.\"", "fx": {"b": 3, "t": 1}, "r": "Nia: \"He says you're corny. He's smiling though. I can hear it from the kitchen.\""},
-   {"t": "\"Day five's the hard one.\"", "fx": {"b": 2}, "r": "Nia: \"Don't jinx him. I will find you.\""}
-  ]},
-  {"id": "nia_t_door", "rep": 1, "when": {"rom": [2, 3], "chance": 0.25}, "text": "Slow night. Carol's teaching me a card trick and I keep looking at the door instead. That's your fault.", "opts": [
-   {"t": "\"Look again in an hour.\"", "fx": {"b": 3}, "r": "Nia: \"Bold. Okay. One hour. Then I'm learning the trick for real.\""},
-   {"t": "\"Learn the trick. I'll judge it.\"", "fx": {"b": 1}, "r": "Nia: \"Carol says you'll lose either way. Carol's never wrong.\""}
-  ]}
+  {
+   "id": "nia_t_double",
+   "rep": 1,
+   "when": {
+    "st": 1,
+    "chance": 0.3
+   },
+   "text": "They put me on a double. I've eaten six maraschino cherries today and nothing else. Bring me real food?",
+   "need": "see_nia",
+   "what": "Bring Nia real food at the bar",
+   "win": {
+    "fx": {
+     "b": 2
+    },
+    "r": "You bring her a sandwich. She eats it in four bites behind the ice machine and calls you a saint with her mouth full."
+   }
+  },
+  {
+   "id": "nia_t_cousin",
+   "when": {
+    "st": 1,
+    "met": "marcus"
+   },
+   "text": "My cousin says you're quick for a civilian. Tell me he's wrong. I need him humbled.",
+   "opts": [
+    {
+     "t": "\"He's wrong. I'm quicker.\"",
+     "fx": {
+      "b": 2
+     },
+     "r": "Nia: \"Screenshotting this. Sending it to him. Goodbye.\""
+    },
+    {
+     "t": "\"He's right. He's fast.\"",
+     "fx": {
+      "b": 1,
+      "bk": {
+       "marcus": 2
+      }
+     },
+     "r": "Nia: \"Traitor. He's going to be unbearable at Thanksgiving.\""
+    }
+   ]
+  },
+  {
+   "id": "nia_t_bones",
+   "rep": 1,
+   "when": {
+    "nurse": true,
+    "chance": 0.3
+   },
+   "text": "There are twenty-seven bones in the hand. Why does a hand need twenty-seven bones. Who approved this.",
+   "opts": [
+    {
+     "t": "\"Quiz you tonight?\"",
+     "fx": {
+      "b": 3
+     },
+     "r": "Nia: \"Yes. Bring snacks. Do not bring flash cards. I have four hundred flash cards.\""
+    },
+    {
+     "t": "\"Counting is overrated.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "Nia: \"Says somebody who's never been graded.\""
+    }
+   ]
+  },
+  {
+   "id": "nia_t_shoes",
+   "when": {
+    "st": 1,
+    "heat": 55
+   },
+   "text": "A woman with a cop haircut sat at my bar all night on one ginger ale and asked what you drive. I said a shopping cart. Be careful. I mean it.",
+   "opts": [
+    {
+     "t": "\"Thanks. Laying low.\"",
+     "fx": {
+      "t": 2,
+      "heat": -3
+     },
+     "r": "Nia: \"Good. Lay lower.\""
+    },
+    {
+     "t": "\"Ginger ale doesn't scare me.\"",
+     "fx": {
+      "t": -1
+     },
+     "r": "Nia: \"It scares me. That should scare you.\""
+    }
+   ]
+  },
+  {
+   "id": "nia_t_jalen",
+   "when": {
+    "flag": "pike_heard",
+    "since": {
+     "pike_heard": 3
+    }
+   },
+   "text": "Jalen wants me to tell you he got a job at the car wash on Ninth. Fourth day. He's never had a fourth day of anything.",
+   "opts": [
+    {
+     "t": "\"Tell him I'm proud of him.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     },
+     "r": "Nia: \"He says you're corny. He's smiling though. I can hear it from the kitchen.\""
+    },
+    {
+     "t": "\"Day five's the hard one.\"",
+     "fx": {
+      "b": 2
+     },
+     "r": "Nia: \"Don't jinx him. I will find you.\""
+    }
+   ]
+  },
+  {
+   "id": "nia_t_door",
+   "rep": 1,
+   "when": {
+    "rom": [
+     2,
+     3
+    ],
+    "chance": 0.25
+   },
+   "text": "Slow night. Carol's teaching me a card trick and I keep looking at the door instead. That's your fault.",
+   "opts": [
+    {
+     "t": "\"Look again in an hour.\"",
+     "fx": {
+      "b": 3
+     },
+     "r": "Nia: \"Bold. Okay. One hour. Then I'm learning the trick for real.\""
+    },
+    {
+     "t": "\"Learn the trick. I'll judge it.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "Nia: \"Carol says you'll lose either way. Carol's never wrong.\""
+    }
+   ]
+  }
  ],
  "epi": [
-  {"when": {"flag": "nia_family", "nurse": true}, "x": "Loretta sets a place for you every Sunday now. Nia comes to dinner in her scrubs and falls asleep on the plastic couch cover."},
-  {"when": {"flag": "nia_both"}, "x": "Nia manages the Low End at night and goes to nursing school by day. The badge is pinned over her heart. The letter is still in her pocket."},
-  {"when": {"flag": "nia_hale", "nurse": true}, "x": "Nia still goes to Hale's boat on Tuesdays. Her stitches are straight now. She says the books leave out the screaming."},
-  {"when": {"flag": "nia_can_empty"}, "x": "Nia started a new coffee can. It's a smaller can. She says that's on purpose."}
+  {
+   "when": {
+    "flag": "nia_family",
+    "nurse": true
+   },
+   "x": "Loretta sets a place for you every Sunday now. Nia comes to dinner in her scrubs and falls asleep on the plastic couch cover."
+  },
+  {
+   "when": {
+    "flag": "nia_both"
+   },
+   "x": "Nia manages the Low End at night and goes to nursing school by day. The badge is pinned over her heart. The letter is still in her pocket."
+  },
+  {
+   "when": {
+    "flag": "nia_hale",
+    "nurse": true
+   },
+   "x": "Nia still goes to Hale's boat on Tuesdays. Her stitches are straight now. She says the books leave out the screaming."
+  },
+  {
+   "when": {
+    "flag": "nia_can_empty"
+   },
+   "x": "Nia started a new coffee can. It's a smaller can. She says that's on purpose."
+  }
  ]
 }

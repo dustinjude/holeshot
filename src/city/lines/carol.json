@@ -1,250 +1,1796 @@
 {
  "greet": {
   "0": {
-   "up": ["Carol cuts the deck with one hand and squares it with two fingers. \"Sit if you're sitting, hon.\"", "Carol glances up for exactly one second. You've been sized, priced and filed.", "\"Minimum's twenty-five, hon. Conversation's free, and worth about that.\""],
-   "flat": ["Carol's sorting a jar of loose chips by color without looking down. She doesn't miss one.", "Carol nods at the empty seat without looking at you. \"Buying in or just breathing near my table?\"", "Carol's rubbing a smudge off a chip with her thumb. \"House rules, hon: no phones, no crying, no credit.\""],
-   "down": ["Carol's running her thumb along the edge of the felt like she's hunting a splinter. \"Not now, hon. Unless you're buying in.\"", "Carol's got her reading glasses up on her head and a coffee gone cold beside the shoe. She doesn't look up.", "\"Table's open,\" Carol says, in the voice of a woman who wishes it weren't."]
+   "up": [
+    "Carol cuts the deck with one hand and squares it with two fingers. \"Sit if you're sitting, hon.\"",
+    "Carol glances up for exactly one second. You've been sized, priced and filed.",
+    "\"Minimum's twenty-five, hon. Conversation's free, and worth about that.\""
+   ],
+   "flat": [
+    "Carol's sorting a jar of loose chips by color without looking down. She doesn't miss one.",
+    "Carol nods at the empty seat without looking at you. \"Buying in or just breathing near my table?\"",
+    "Carol's rubbing a smudge off a chip with her thumb. \"House rules, hon: no phones, no crying, no credit.\""
+   ],
+   "down": [
+    "Carol's running her thumb along the edge of the felt like she's hunting a splinter. \"Not now, hon. Unless you're buying in.\"",
+    "Carol's got her reading glasses up on her head and a coffee gone cold beside the shoe. She doesn't look up.",
+    "\"Table's open,\" Carol says, in the voice of a woman who wishes it weren't."
+   ]
   },
   "1": {
-   "up": ["\"Look who came back to lose.\" Carol almost smiles. Almost.", "Carol moves her coffee off the stool next to her. That's where you're sitting, apparently.", "Carol taps the felt twice in front of the empty seat. That's her version of a hug."],
-   "flat": ["Carol nods you to the stool by the felt. \"Watch, don't talk. You learn more.\"", "\"You again, hon.\" From Carol, that's practically a parade.", "Carol's watching a man in a gold watch lose. She tips her head at him for you. \"Watch his thumb.\""],
-   "down": ["Carol's rubbing her wrist like it's raining somewhere. \"Thirty-five years of shuffling. Don't do anything that long.\"", "\"Not a night for chatter,\" Carol says, and then tells you about her sister for ten minutes.", "Carol's counting chips twice, which she never does. \"Long night already, hon.\""]
+   "up": [
+    "\"Look who came back to lose.\" Carol almost smiles. Almost.",
+    "Carol moves her coffee off the stool next to her. That's where you're sitting, apparently.",
+    "Carol taps the felt twice in front of the empty seat. That's her version of a hug."
+   ],
+   "flat": [
+    "Carol nods you to the stool by the felt. \"Watch, don't talk. You learn more.\"",
+    "\"You again, hon.\" From Carol, that's practically a parade.",
+    "Carol's watching a man in a gold watch lose. She tips her head at him for you. \"Watch his thumb.\""
+   ],
+   "down": [
+    "Carol's rubbing her wrist like it's raining somewhere. \"Thirty-five years of shuffling. Don't do anything that long.\"",
+    "\"Not a night for chatter,\" Carol says, and then tells you about her sister for ten minutes.",
+    "Carol's counting chips twice, which she never does. \"Long night already, hon.\""
+   ]
   },
   "2": {
-   "up": ["Carol pushes a lemon bar across the felt. \"Don't tell Rosa I had two.\"", "\"Sit, hon. Tell me who's lying in this room.\" It's a test. With Carol it's always a test.", "\"Hon. Sit. I've got a story about Sal's nephew and a parrot.\" Carol is almost giddy, by Carol standards."],
-   "flat": ["Carol deals you in without asking, and deals you out the second you start losing.", "Carol pats the seat beside her. \"Brown jacket. Watch his hands and tell me something.\"", "Carol hands you a coffee you didn't order. \"You look like a person who's about to bet badly.\""],
-   "down": ["Carol's sitting with the felt covered and the lights half off. \"Pull up a sawhorse.\"", "\"Somebody paid a marker in pennies today,\" Carol says. \"On purpose. Sit with me a minute.\"", "Carol's reading glasses are off and she's rubbing her eyes. \"Tell me something dull, hon. I'm begging.\""]
+   "up": [
+    "Carol pushes a lemon bar across the felt. \"Don't tell Rosa I had two.\"",
+    "\"Sit, hon. Tell me who's lying in this room.\" It's a test. With Carol it's always a test.",
+    "\"Hon. Sit. I've got a story about Sal's nephew and a parrot.\" Carol is almost giddy, by Carol standards."
+   ],
+   "flat": [
+    "Carol deals you in without asking, and deals you out the second you start losing.",
+    "Carol pats the seat beside her. \"Brown jacket. Watch his hands and tell me something.\"",
+    "Carol hands you a coffee you didn't order. \"You look like a person who's about to bet badly.\""
+   ],
+   "down": [
+    "Carol's sitting with the felt covered and the lights half off. \"Pull up a sawhorse.\"",
+    "\"Somebody paid a marker in pennies today,\" Carol says. \"On purpose. Sit with me a minute.\"",
+    "Carol's reading glasses are off and she's rubbing her eyes. \"Tell me something dull, hon. I'm begging.\""
+   ]
   },
   "3": {
-   "up": ["Carol calls you kid instead of hon. Everybody at the table notices the promotion.", "Carol's humming out loud. When she sees you she doesn't stop, which is how you know.", "Carol slides you a lemon bar and an extra napkin. \"Second one's for later. Don't argue.\""],
-   "flat": ["Carol hands you a deck to shuffle for her. Nobody else touches her decks.", "\"There you are.\" Carol says it like she's been counting the door.", "Carol deals you a hand face up, just to show you what she'd have done with it."],
-   "down": ["Carol's turning an old casino chip over and over. \"Sit with me. Don't say anything smart.\"", "Carol looks tired all the way down. \"Walk me to my car later, hon. Not because I'm scared. Because I'm old.\"", "Carol's sitting on the stool by the fire door with her coat on. \"Not leaving. Thinking about it. Sit.\""]
+   "up": [
+    "Carol calls you kid instead of hon. Everybody at the table notices the promotion.",
+    "Carol's humming out loud. When she sees you she doesn't stop, which is how you know.",
+    "Carol slides you a lemon bar and an extra napkin. \"Second one's for later. Don't argue.\""
+   ],
+   "flat": [
+    "Carol hands you a deck to shuffle for her. Nobody else touches her decks.",
+    "\"There you are.\" Carol says it like she's been counting the door.",
+    "Carol deals you a hand face up, just to show you what she'd have done with it."
+   ],
+   "down": [
+    "Carol's turning an old casino chip over and over. \"Sit with me. Don't say anything smart.\"",
+    "Carol looks tired all the way down. \"Walk me to my car later, hon. Not because I'm scared. Because I'm old.\"",
+    "Carol's sitting on the stool by the fire door with her coat on. \"Not leaving. Thinking about it. Sit.\""
+   ]
   }
  },
  "chats": [
-  {"id": "carol_cx_table", "st": -1, "stx": 0, "when": {"tx": 30}, "mood": "cold", "ask": "\"Deal me back in, Carol.\"", "line": "Carol keeps shuffling. \"Table's closed to you, hon. The door isn't. Those are different things. Learn which is which.\"",
+  {
+   "id": "carol_cx_table",
+   "st": -1,
+   "stx": 0,
+   "when": {
+    "tx": 30
+   },
+   "mood": "cold",
+   "ask": "\"Deal me back in, Carol.\"",
+   "line": "Carol keeps shuffling. \"Table's closed to you, hon. The door isn't. Those are different things. Learn which is which.\"",
    "opts": [
-    {"t": "\"Small stakes. I'll play it straight.\"", "r": "\"Everybody plays straight at small stakes.\" She sets one chip in front of the empty seat. Not an invitation. Not nothing.", "fx": {"t": 4}},
-    {"t": "\"I'll make it worth your while.\"", "cost": 100, "r": "She lets the hundred sit on the felt a long time before it disappears. \"That's a tip, hon. Not an apology. I'll take it anyway.\"", "fx": {"t": 3, "b": 1}},
-    {"t": "\"Fine. Your loss.\"", "r": "\"It usually is, hon. That's why I keep the house's side of the table.\"", "fx": {"b": -2, "t": -2}}
-   ]},
-  {"id": "carol_cx_skim", "st": -1, "when": {"flag": "carol_skim_cut"}, "mood": "cold", "ask": "\"About the nephew, Carol...\"", "line": "\"You took a cut of a boy's mistake and called it a favor. Twenty-six years I watched men do that up the coast. I didn't miss it.\"",
+    {
+     "t": "\"Small stakes. I'll play it straight.\"",
+     "r": "\"Everybody plays straight at small stakes.\" She sets one chip in front of the empty seat. Not an invitation. Not nothing.",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"I'll make it worth your while.\"",
+     "cost": 100,
+     "r": "She lets the hundred sit on the felt a long time before it disappears. \"That's a tip, hon. Not an apology. I'll take it anyway.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Fine. Your loss.\"",
+     "r": "\"It usually is, hon. That's why I keep the house's side of the table.\"",
+     "fx": {
+      "b": -2,
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_cx_skim",
+   "st": -1,
+   "when": {
+    "flag": "carol_skim_cut"
+   },
+   "mood": "cold",
+   "ask": "\"About the nephew, Carol...\"",
+   "line": "\"You took a cut of a boy's mistake and called it a favor. Twenty-six years I watched men do that up the coast. I didn't miss it.\"",
    "opts": [
-    {"t": "\"I'll put it back. All of it.\"", "cost": 200, "r": "She watches you set it on the felt. \"It goes in Sal's box, not my purse.\" It does. The next night she calls you hon. Once.", "fx": {"t": 7, "b": 2, "unflag": "carol_skim_cut", "mem": "Put the nephew's skim back in Sal's box"}},
-    {"t": "\"Everybody's got an angle.\"", "r": "\"Everybody's got hands, too. Doesn't mean they all go in other people's pockets.\"", "fx": {"t": -2}}
-   ]},
-  {"id": "carol_c_hon", "st": 0, "ask": "\"Do you call everybody hon?\"", "line": "\"Everybody whose name I don't need yet, hon.\"",
+    {
+     "t": "\"I'll put it back. All of it.\"",
+     "cost": 200,
+     "r": "She watches you set it on the felt. \"It goes in Sal's box, not my purse.\" It does. The next night she calls you hon. Once.",
+     "fx": {
+      "t": 7,
+      "b": 2,
+      "unflag": "carol_skim_cut",
+      "mem": "Put the nephew's skim back in Sal's box"
+     }
+    },
+    {
+     "t": "\"Everybody's got an angle.\"",
+     "r": "\"Everybody's got hands, too. Doesn't mean they all go in other people's pockets.\"",
+     "fx": {
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_hon",
+   "st": 0,
+   "ask": "\"Do you call everybody hon?\"",
+   "line": "\"Everybody whose name I don't need yet, hon.\"",
    "opts": [
-    {"t": "\"What's it take to get a name?\"", "r": "\"Losing gracefully. Nobody does. You'd be the first in about nine years.\"", "fx": {"b": 2, "t": 1}},
-    {"t": "\"I'll take hon.\"", "r": "\"Smart. Hon never owes anybody anything.\"", "fx": {"b": 3}},
-    {"t": "\"Don't call me that.\"", "r": "\"Okay, hon.\" She deals the next card without a flicker.", "fx": {"b": 1}}
-   ]},
-  {"id": "carol_c_odds", "st": 0, "ask": "\"What are my odds tonight?\"", "line": "\"Same as every night. A little worse than you think. That's the whole business, hon. A little worse than you think, all night long.\"",
+    {
+     "t": "\"What's it take to get a name?\"",
+     "r": "\"Losing gracefully. Nobody does. You'd be the first in about nine years.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"I'll take hon.\"",
+     "r": "\"Smart. Hon never owes anybody anything.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Don't call me that.\"",
+     "r": "\"Okay, hon.\" She deals the next card without a flicker.",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_odds",
+   "st": 0,
+   "ask": "\"What are my odds tonight?\"",
+   "line": "\"Same as every night. A little worse than you think. That's the whole business, hon. A little worse than you think, all night long.\"",
    "opts": [
-    {"t": "\"Then why does anybody play?\"", "r": "\"Because a little worse still feels like a chance. People pay a lot for a feeling like that. Look around.\"", "fx": {"b": 2, "xp": "charm"}},
-    {"t": "\"Tell me when to walk away.\"", "r": "\"When you start thinking about the money you'll win back. That thought's the house talking in your voice.\"", "fx": {"t": 2}},
-    {"t": "\"I'm feeling lucky.\"", "r": "\"Luck's a word for not counting.\" She deals. You'd have lost. She doesn't look surprised.", "fx": {"b": 1}}
-   ]},
-  {"id": "carol_c_casino", "st": 0, "ask": "\"Where'd you learn to deal like that?\"", "line": "\"Twenty-six years at a real casino up the coast. Carpet that hid everything, no clocks anywhere. They said they pumped extra air in. I never believed it. I never got sleepy, either.\"",
+    {
+     "t": "\"Then why does anybody play?\"",
+     "r": "\"Because a little worse still feels like a chance. People pay a lot for a feeling like that. Look around.\"",
+     "fx": {
+      "b": 2,
+      "xp": "charm"
+     }
+    },
+    {
+     "t": "\"Tell me when to walk away.\"",
+     "r": "\"When you start thinking about the money you'll win back. That thought's the house talking in your voice.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"I'm feeling lucky.\"",
+     "r": "\"Luck's a word for not counting.\" She deals. You'd have lost. She doesn't look surprised.",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_casino",
+   "st": 0,
+   "ask": "\"Where'd you learn to deal like that?\"",
+   "line": "\"Twenty-six years at a real casino up the coast. Carpet that hid everything, no clocks anywhere. They said they pumped extra air in. I never believed it. I never got sleepy, either.\"",
    "opts": [
-    {"t": "\"Why'd you leave?\"", "r": "\"A pension came in and a grudge came due. Ask me some other year.\"", "fx": {"t": 2, "b": 1}},
-    {"t": "\"Do you miss it?\"", "r": "\"I miss new cards every shift. Here I wash them. Don't ask with what.\"", "fx": {"b": 3}}
-   ]},
-  {"id": "carol_c_sal", "st": 0, "when": {"met": "sal"}, "ask": "\"Sal runs the back room?\"", "line": "\"Sal owns the felt and the sawhorses. I own the hands. We have an understanding: he never counts in front of me, and I never tell him what I see.\"",
+    {
+     "t": "\"Why'd you leave?\"",
+     "r": "\"A pension came in and a grudge came due. Ask me some other year.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Do you miss it?\"",
+     "r": "\"I miss new cards every shift. Here I wash them. Don't ask with what.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_sal",
+   "st": 0,
+   "when": {
+    "met": "sal"
+   },
+   "ask": "\"Sal runs the back room?\"",
+   "line": "\"Sal owns the felt and the sawhorses. I own the hands. We have an understanding: he never counts in front of me, and I never tell him what I see.\"",
    "opts": [
-    {"t": "\"What do you see?\"", "r": "\"Everything, hon. Hence the understanding.\"", "fx": {"t": 2}},
-    {"t": "\"Sounds like you could take him.\"", "r": "\"In an afternoon.\" She says it like the weather. \"Then who would I work for? Me? I'd be a terrible boss. I'd catch everything.\"", "fx": {"b": 3}}
-   ]},
-  {"id": "carol_c_rosa3", "st": 0, "when": {"q": {"rosa": 3}}, "mood": "cold", "ask": "\"You keep looking at me funny.\"", "line": "\"Word about Rosa's register got to my table before you did, hon. I remember the faces that go with a story like that.\"",
+    {
+     "t": "\"What do you see?\"",
+     "r": "\"Everything, hon. Hence the understanding.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Sounds like you could take him.\"",
+     "r": "\"In an afternoon.\" She says it like the weather. \"Then who would I work for? Me? I'd be a terrible boss. I'd catch everything.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_rosa3",
+   "st": 0,
+   "when": {
+    "q": {
+     "rosa": 3
+    }
+   },
+   "mood": "cold",
+   "ask": "\"You keep looking at me funny.\"",
+   "line": "\"Word about Rosa's register got to my table before you did, hon. I remember the faces that go with a story like that.\"",
    "opts": [
-    {"t": "\"It was a job.\"", "r": "\"Most things are. That's not an excuse. It's a description.\"", "fx": {"t": -2}},
-    {"t": "\"I'm not proud of it.\"", "r": "\"Good. Stay not proud. It's the first useful thing about you.\"", "fx": {"t": 3, "b": 1}}
-   ]},
-  {"id": "carol_c_owe", "st": 1, "ask": "\"Is it true you know what everybody owes?\"", "line": "\"I know what people do with their hands when they're losing money they don't have, hon. Same thing, mostly.\"",
+    {
+     "t": "\"It was a job.\"",
+     "r": "\"Most things are. That's not an excuse. It's a description.\"",
+     "fx": {
+      "t": -2
+     }
+    },
+    {
+     "t": "\"I'm not proud of it.\"",
+     "r": "\"Good. Stay not proud. It's the first useful thing about you.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_owe",
+   "st": 1,
+   "ask": "\"Is it true you know what everybody owes?\"",
+   "line": "\"I know what people do with their hands when they're losing money they don't have, hon. Same thing, mostly.\"",
    "opts": [
-    {"t": "\"So what do I owe?\"", "r": "\"Nothing yet. You've got the face of somebody who'd pay, though. That's rarer than you think.\"", "fx": {"b": 2, "t": 1}},
-    {"t": "\"Tell me one.\"", "r": "\"No.\" That's all. And you understand, all at once, why everybody in this city tells her things.", "fx": {"t": 4}},
-    {"t": "\"What would it cost to buy one?\"", "r": "Carol looks at you over her glasses for a long, cold second. \"More than you'd want to be known for paying.\"", "fx": {"t": -2, "b": 1}}
-   ]},
-  {"id": "carol_c_dove", "st": 1, "when": {"dove": true}, "ask": "\"You catch the fight at the Iron Den?\"", "line": "\"I had forty on you, hon. Then I watched you go down from a punch my sister would've laughed at. And Bev's seventy.\"",
+    {
+     "t": "\"So what do I owe?\"",
+     "r": "\"Nothing yet. You've got the face of somebody who'd pay, though. That's rarer than you think.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"Tell me one.\"",
+     "r": "\"No.\" That's all. And you understand, all at once, why everybody in this city tells her things.",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"What would it cost to buy one?\"",
+     "r": "Carol looks at you over her glasses for a long, cold second. \"More than you'd want to be known for paying.\"",
+     "fx": {
+      "t": -2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_dove",
+   "st": 1,
+   "when": {
+    "dove": true
+   },
+   "ask": "\"You catch the fight at the Iron Den?\"",
+   "line": "\"I had forty on you, hon. Then I watched you go down from a punch my sister would've laughed at. And Bev's seventy.\"",
    "opts": [
-    {"t": "\"It paid better than winning.\"", "r": "\"It always does, the first time. Then it's the only thing anybody pays you for.\"", "fx": {"b": -1, "t": -2}},
-    {"t": "\"I'll get your forty back.\"", "cost": 40, "r": "She takes it and folds it once. \"That's not the forty I'm sore about.\" She keeps it anyway.", "fx": {"t": 2, "b": 1}}
-   ]},
-  {"id": "carol_c_nia", "st": 1, "when": {"met": "nia"}, "ask": "\"You and Nia get along?\"", "line": "\"She pours, I deal, we both hear everything and say nothing. She's the only one in this bar I'd let hold my purse.\"",
+    {
+     "t": "\"It paid better than winning.\"",
+     "r": "\"It always does, the first time. Then it's the only thing anybody pays you for.\"",
+     "fx": {
+      "b": -1,
+      "t": -2
+     }
+    },
+    {
+     "t": "\"I'll get your forty back.\"",
+     "cost": 40,
+     "r": "She takes it and folds it once. \"That's not the forty I'm sore about.\" She keeps it anyway.",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_nia",
+   "st": 1,
+   "when": {
+    "met": "nia"
+   },
+   "ask": "\"You and Nia get along?\"",
+   "line": "\"She pours, I deal, we both hear everything and say nothing. She's the only one in this bar I'd let hold my purse.\"",
    "opts": [
-    {"t": "\"High praise.\"", "r": "\"Highest I give. My own sister doesn't hold my purse.\"", "fx": {"b": 2}},
-    {"t": "\"Does she know what you know?\"", "r": "\"Give or take a week. That's why she has that face.\"", "fx": {"t": 2, "b": 1}}
-   ]},
-  {"id": "carol_c_fitz", "st": 1, "when": {"met": "fitz"}, "ask": "\"Fitz says you two go way back.\"", "line": "\"Fitz says a lot of things. Some of them on purpose. He's the only man who ever tried to cheat my table and apologized before I caught him.\"",
+    {
+     "t": "\"High praise.\"",
+     "r": "\"Highest I give. My own sister doesn't hold my purse.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Does she know what you know?\"",
+     "r": "\"Give or take a week. That's why she has that face.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_fitz",
+   "st": 1,
+   "when": {
+    "met": "fitz"
+   },
+   "ask": "\"Fitz says you two go way back.\"",
+   "line": "\"Fitz says a lot of things. Some of them on purpose. He's the only man who ever tried to cheat my table and apologized before I caught him.\"",
    "opts": [
-    {"t": "\"Why'd he apologize?\"", "r": "\"Said he could tell I'd seen it coming and didn't want to waste my evening. Best manners I ever saw on a thief.\"", "fx": {"b": 3}},
-    {"t": "\"Did you forgive him?\"", "r": "\"I let him buy me a drink. Then I made him tip the waitress twice. Where I come from, that's forgiveness.\"", "fx": {"b": 2, "t": 1}}
-   ]},
-  {"id": "carol_c_rosa", "st": 1, "when": {"q": {"rosa": [1, 2]}}, "ask": "\"You heard what I did for Rosa?\"", "line": "\"Sal told me. Sal doesn't tell me things, hon. He tells me what annoys him. You annoyed him in a way he respects.\"",
+    {
+     "t": "\"Why'd he apologize?\"",
+     "r": "\"Said he could tell I'd seen it coming and didn't want to waste my evening. Best manners I ever saw on a thief.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Did you forgive him?\"",
+     "r": "\"I let him buy me a drink. Then I made him tip the waitress twice. Where I come from, that's forgiveness.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_rosa",
+   "st": 1,
+   "when": {
+    "q": {
+     "rosa": [
+      1,
+      2
+     ]
+    }
+   },
+   "ask": "\"You heard what I did for Rosa?\"",
+   "line": "\"Sal told me. Sal doesn't tell me things, hon. He tells me what annoys him. You annoyed him in a way he respects.\"",
    "opts": [
-    {"t": "\"Is that good?\"", "r": "\"It's the best thing you can be to Sal. Better than his friend. His friends owe him.\"", "fx": {"b": 3, "t": 2}},
-    {"t": "\"Rosa deserved it.\"", "r": "\"Rosa feeds half this block on credit she never writes down. She deserves a lot more than that. It's a start.\"", "fx": {"b": 2, "t": 3}}
-   ]},
-  {"id": "carol_c_tell", "st": 1, "ask": "\"What's my tell?\"", "line": "Carol doesn't even look up. \"You touch your ear when you've got nothing. You sit up straight when you've got something. You did both just now.\"",
+    {
+     "t": "\"Is that good?\"",
+     "r": "\"It's the best thing you can be to Sal. Better than his friend. His friends owe him.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Rosa deserved it.\"",
+     "r": "\"Rosa feeds half this block on credit she never writes down. She deserves a lot more than that. It's a start.\"",
+     "fx": {
+      "b": 2,
+      "t": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_tell",
+   "st": 1,
+   "ask": "\"What's my tell?\"",
+   "line": "Carol doesn't even look up. \"You touch your ear when you've got nothing. You sit up straight when you've got something. You did both just now.\"",
    "opts": [
-    {"t": "\"How do I stop?\"", "r": "\"You don't. You learn to do it on purpose, at the wrong time. That's the whole trick, hon.\"", "fx": {"xp": {"charm": 2}, "b": 2}},
-    {"t": "\"What's yours?\"", "r": "\"I don't have one.\" She looks right at you. \"That's my tell.\"", "fx": {"b": 3, "xp": "charm"}}
-   ]},
-  {"id": "carol_c_ex", "st": 2, "ask": "\"Were you ever married?\"", "line": "\"Once. Walter. A pit boss. He could count a rack of chips from across the floor and never once counted to our anniversary.\"",
+    {
+     "t": "\"How do I stop?\"",
+     "r": "\"You don't. You learn to do it on purpose, at the wrong time. That's the whole trick, hon.\"",
+     "fx": {
+      "xp": {
+       "charm": 2
+      },
+      "b": 2
+     }
+    },
+    {
+     "t": "\"What's yours?\"",
+     "r": "\"I don't have one.\" She looks right at you. \"That's my tell.\"",
+     "fx": {
+      "b": 3,
+      "xp": "charm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_ex",
+   "st": 2,
+   "ask": "\"Were you ever married?\"",
+   "line": "\"Once. Walter. A pit boss. He could count a rack of chips from across the floor and never once counted to our anniversary.\"",
    "opts": [
-    {"t": "\"What happened?\"", "r": "\"He bet the rent on a horse named Patient Woman. It lost. So did he.\" She lets that sit. \"He's in a condo somewhere with a lady named Trish. I hope she's patient.\"", "fx": {"b": 3, "t": 2, "mem": "Told you about Walter and the horse"}},
-    {"t": "\"His loss.\"", "r": "\"Everybody's loss is somebody's win, hon. I got the good dishes.\"", "fx": {"b": 3}}
-   ]},
-  {"id": "carol_c_bev", "st": 2, "ask": "\"Got any family?\"", "line": "\"A sister. Bev. Lives by the ocean and calls every Sunday to ask if I've found God. I tell her he's into the house for more than he can cover.\"",
+    {
+     "t": "\"What happened?\"",
+     "r": "\"He bet the rent on a horse named Patient Woman. It lost. So did he.\" She lets that sit. \"He's in a condo somewhere with a lady named Trish. I hope she's patient.\"",
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "mem": "Told you about Walter and the horse"
+     }
+    },
+    {
+     "t": "\"His loss.\"",
+     "r": "\"Everybody's loss is somebody's win, hon. I got the good dishes.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_bev",
+   "st": 2,
+   "ask": "\"Got any family?\"",
+   "line": "\"A sister. Bev. Lives by the ocean and calls every Sunday to ask if I've found God. I tell her he's into the house for more than he can cover.\"",
    "opts": [
-    {"t": "\"Does she ever laugh?\"", "r": "\"Not once in sixty years. That's why I keep telling it. Someday she'll crack, and I'll be on the line.\"", "fx": {"b": 4}},
-    {"t": "\"You should go see her.\"", "r": "\"She's got a spare room and a porch that faces the wrong way.\" A pause. \"I've thought about it. Don't tell anybody I've thought about it.\"", "fx": {"b": 2, "t": 3, "flag": "carol_bev"}}
-   ]},
-  {"id": "carol_c_dex", "st": 2, "when": {"dexDead": true}, "mood": "down", "ask": "\"You heard about Dex.\"", "line": "\"Dex never owed anybody in this city a dime. Only man I ever met who could say so. Funny what that didn't buy him.\"",
+    {
+     "t": "\"Does she ever laugh?\"",
+     "r": "\"Not once in sixty years. That's why I keep telling it. Someday she'll crack, and I'll be on the line.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"You should go see her.\"",
+     "r": "\"She's got a spare room and a porch that faces the wrong way.\" A pause. \"I've thought about it. Don't tell anybody I've thought about it.\"",
+     "fx": {
+      "b": 2,
+      "t": 3,
+      "flag": "carol_bev"
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_dex",
+   "st": 2,
+   "when": {
+    "dexDead": true
+   },
+   "mood": "down",
+   "ask": "\"You heard about Dex.\"",
+   "line": "\"Dex never owed anybody in this city a dime. Only man I ever met who could say so. Funny what that didn't buy him.\"",
    "opts": [
-    {"t": "\"He was careful.\"", "r": "\"With money. Nobody's careful with Tuesdays.\"", "fx": {"b": 2, "t": 1}},
-    {"t": "\"I should've done something.\"", "r": "Carol puts her hand flat on yours on the felt, once, then deals. \"Everybody should've. That's what the empty booth is for.\"", "fx": {"b": 4, "t": 2}}
-   ]},
-  {"id": "carol_c_gar", "st": 2, "when": {"gar": true}, "ask": "\"I own Tommy's place now.\"", "line": "\"I know, hon. Tommy paid off a marker at my table six years ago by fixing my car for a year. Tell him the clutch still slips.\"",
+    {
+     "t": "\"He was careful.\"",
+     "r": "\"With money. Nobody's careful with Tuesdays.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"I should've done something.\"",
+     "r": "Carol puts her hand flat on yours on the felt, once, then deals. \"Everybody should've. That's what the empty booth is for.\"",
+     "fx": {
+      "b": 4,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_gar",
+   "st": 2,
+   "when": {
+    "gar": true
+   },
+   "ask": "\"I own Tommy's place now.\"",
+   "line": "\"I know, hon. Tommy paid off a marker at my table six years ago by fixing my car for a year. Tell him the clutch still slips.\"",
    "opts": [
-    {"t": "\"I'll fix it myself.\"", "r": "\"For free?\" She almost smiles. \"Now I know you're new at owning things.\"", "fx": {"b": 3}},
-    {"t": "\"Tommy played cards?\"", "r": "\"One night, after his wife passed. One. He never came back. I'd have thrown him out if he had, and he knew it.\"", "fx": {"t": 3, "b": 2}}
-   ]},
-  {"id": "carol_c_pike", "st": 2, "when": {"met": "pike"}, "ask": "\"How do you know Dolores Pike?\"", "line": "\"She came up the coast once, thirty years ago, for somebody's bachelorette weekend. Argued with my pit boss about the odds on a hard eight. She was right. He comped her room to make her leave.\"",
+    {
+     "t": "\"I'll fix it myself.\"",
+     "r": "\"For free?\" She almost smiles. \"Now I know you're new at owning things.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Tommy played cards?\"",
+     "r": "\"One night, after his wife passed. One. He never came back. I'd have thrown him out if he had, and he knew it.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_pike",
+   "st": 2,
+   "when": {
+    "met": "pike"
+   },
+   "ask": "\"How do you know Dolores Pike?\"",
+   "line": "\"She came up the coast once, thirty years ago, for somebody's bachelorette weekend. Argued with my pit boss about the odds on a hard eight. She was right. He comped her room to make her leave.\"",
    "opts": [
-    {"t": "\"That sounds like her.\"", "r": "\"She hasn't changed. She bills for it now, that's all.\"", "fx": {"b": 3, "bk": {"pike": 1}}},
-    {"t": "\"Would you trust her?\"", "r": "\"With my money? No. With my life? Without thinking. Funny how that works with lawyers.\"", "fx": {"t": 3}}
-   ]},
-  {"id": "carol_c_why", "st": 3, "when": {"notseen": "carol_debt"}, "ask": "\"Why'd you really leave the casino?\"", "line": "\"They said I was nine thousand short on my rack one night in ninety-seven. I wasn't. The man who said so was. I signed a paper so I could keep my job, and I've been leaving ever since.\"",
+    {
+     "t": "\"That sounds like her.\"",
+     "r": "\"She hasn't changed. She bills for it now, that's all.\"",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "pike": 1
+      }
+     }
+    },
+    {
+     "t": "\"Would you trust her?\"",
+     "r": "\"With my money? No. With my life? Without thinking. Funny how that works with lawyers.\"",
+     "fx": {
+      "t": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_why",
+   "st": 3,
+   "when": {
+    "notseen": "carol_debt"
+   },
+   "ask": "\"Why'd you really leave the casino?\"",
+   "line": "\"They said I was nine thousand short on my rack one night in ninety-seven. I wasn't. The man who said so was. I signed a paper so I could keep my job, and I've been leaving ever since.\"",
    "opts": [
-    {"t": "\"Who was he?\"", "r": "\"A floor man. Rings on every finger he could fit one on. If he's alive, he's still counting other people's money.\"", "fx": {"t": 3, "b": 2}},
-    {"t": "\"You should have fought it.\"", "r": "\"Against the house? Hon. I was the house. That's why they picked me.\"", "fx": {"b": 3, "t": 1}}
-   ]},
-  {"id": "carol_c_feet", "st": 3, "ask": "\"Teach me something real.\"", "line": "\"Everybody bluffs with their face. Nobody bluffs with their feet. When a man's really got a hand, his feet point at the door he plans to leave through rich.\"",
+    {
+     "t": "\"Who was he?\"",
+     "r": "\"A floor man. Rings on every finger he could fit one on. If he's alive, he's still counting other people's money.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"You should have fought it.\"",
+     "r": "\"Against the house? Hon. I was the house. That's why they picked me.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_feet",
+   "st": 3,
+   "ask": "\"Teach me something real.\"",
+   "line": "\"Everybody bluffs with their face. Nobody bluffs with their feet. When a man's really got a hand, his feet point at the door he plans to leave through rich.\"",
    "opts": [
-    {"t": "\"And when he's bluffing?\"", "r": "\"His feet point at you, hon. He's making sure you're still there to fool.\"", "fx": {"xp": {"charm": 2}, "b": 2}},
-    {"t": "\"Where are my feet pointing?\"", "r": "She looks under the table. \"At me. So you're either bluffing or you like me. I'll allow either.\"", "fx": {"b": 4, "xp": "charm"}}
-   ]},
-  {"id": "carol_c_student", "st": 3, "ask": "\"Am I any good at this yet?\"", "line": "\"At reading people? Better than most cops. Worse than most bartenders. Nia could read you from the parking lot with the lights off.\"",
+    {
+     "t": "\"And when he's bluffing?\"",
+     "r": "\"His feet point at you, hon. He's making sure you're still there to fool.\"",
+     "fx": {
+      "xp": {
+       "charm": 2
+      },
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Where are my feet pointing?\"",
+     "r": "She looks under the table. \"At me. So you're either bluffing or you like me. I'll allow either.\"",
+     "fx": {
+      "b": 4,
+      "xp": "charm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_student",
+   "st": 3,
+   "ask": "\"Am I any good at this yet?\"",
+   "line": "\"At reading people? Better than most cops. Worse than most bartenders. Nia could read you from the parking lot with the lights off.\"",
    "opts": [
-    {"t": "\"What would make me good?\"", "r": "\"Losing a lot of money watching. Nobody learns it winning.\"", "fx": {"xp": "charm", "b": 2}},
-    {"t": "\"Better than you?\"", "r": "\"Hon.\" That's the whole answer. It's plenty.", "fx": {"b": 3}}
-   ]},
-  {"id": "carol_c_after", "st": 3, "when": {"seen": "carol_last", "noflag": "carol_stays"}, "ask": "\"The last shoe's coming up.\"", "line": "\"Then I count the chips one more time, hand Sal his key, and go sit on a porch that faces the wrong way.\" She deals. \"Don't make it a whole thing, hon.\"",
+    {
+     "t": "\"What would make me good?\"",
+     "r": "\"Losing a lot of money watching. Nobody learns it winning.\"",
+     "fx": {
+      "xp": "charm",
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Better than you?\"",
+     "r": "\"Hon.\" That's the whole answer. It's plenty.",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "carol_c_after",
+   "st": 3,
+   "when": {
+    "seen": "carol_last",
+    "noflag": "carol_stays"
+   },
+   "ask": "\"The last shoe's coming up.\"",
+   "line": "\"Then I count the chips one more time, hand Sal his key, and go sit on a porch that faces the wrong way.\" She deals. \"Don't make it a whole thing, hon.\"",
    "opts": [
-    {"t": "\"It's going to be a whole thing.\"", "r": "\"I know. I can see it on your face. Stop it.\" She's pleased. She'd never say so.", "fx": {"b": 4}},
-    {"t": "\"I'll miss you.\"", "r": "Carol doesn't look up. She deals two hands very carefully and gets the second one wrong, for the first time since you've known her.", "fx": {"b": 5, "t": 2}}
-   ]}
+    {
+     "t": "\"It's going to be a whole thing.\"",
+     "r": "\"I know. I can see it on your face. Stop it.\" She's pleased. She'd never say so.",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"I'll miss you.\"",
+     "r": "Carol doesn't look up. She deals two hands very carefully and gets the second one wrong, for the first time since you've known her.",
+     "fx": {
+      "b": 5,
+      "t": 2
+     }
+    }
+   ]
+  }
  ],
  "beats": [
-  {"id": "carol_cheat", "at": "bar", "h": [21, 4], "label": "Carol needs a second pair of eyes", "sub": "the back room · 2 hrs", "hrs": 2, "when": {"st": 1, "day": 4},
+  {
+   "id": "carol_cheat",
+   "at": "bar",
+   "h": [
+    21,
+    4
+   ],
+   "label": "Carol needs a second pair of eyes",
+   "sub": "the back room · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 1,
+    "day": 4
+   },
    "scene": [
-    {"bg": "bar", "h": 23, "who": [["carol", "flat"]], "cap": "The back room, half past eleven. Carol deals without looking at her hands. Between shuffles she talks without moving her mouth much.", "say": [["carol", "Brown jacket, third seat. Up fourteen hundred in an hour. Nobody's that lucky on my shoe, hon."], ["carol", "Somebody's feeding him. Sit at the bar, watch the mirror, and tell me who."]]},
-    {"bg": "bar", "h": 0, "who": [["carol", "flat"], ["crew", "flat"]], "cap": "You nurse a beer and watch the room in the glass behind the bottles. A man by the jukebox keeps scratching his eyebrow. The brown jacket wins every time he does. Too neat. You don't need lessons to see it's too neat."}
+    {
+     "bg": "bar",
+     "h": 23,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "cap": "The back room, half past eleven. Carol deals without looking at her hands. Between shuffles she talks without moving her mouth much.",
+     "say": [
+      [
+       "carol",
+       "Brown jacket, third seat. Up fourteen hundred in an hour. Nobody's that lucky on my shoe, hon."
+      ],
+      [
+       "carol",
+       "Somebody's feeding him. Sit at the bar, watch the mirror, and tell me who."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 0,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ],
+      [
+       "crew",
+       "flat"
+      ]
+     ],
+     "cap": "You nurse a beer and watch the room in the glass behind the bottles. A man by the jukebox keeps scratching his eyebrow. The brown jacket wins every time he does. Too neat. You don't need lessons to see it's too neat."
+    }
    ],
    "ch": [
-    {"t": "Keep watching before you say anything", "odds": {"base": 0.45, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"b": 5, "t": 4, "xp": {"charm": 2}, "cash": 150, "flag": "carol_spotter", "mem": "Spotted the real signal at her table"}, "then": [
-      {"bg": "bar", "h": 1, "who": [["carol", "up"]], "cap": "The eyebrow is a decoy. The real one is a woman at the end of the bar who sets her glass down on the left when the dealer's weak. You tell Carol. She watches two hands, then has the door guy walk them both to the alley.", "say": [["carol", "Hundred and fifty. Finder's fee. And you just learned the first thing: the loud one is never the one."]]}]},
-     "lose": {"fx": {"b": 2, "xp": "charm"}, "r": "You call the eyebrow man. Carol has him walked out, and the brown jacket keeps winning anyway. Twenty minutes later she spots the woman at the end of the bar herself. \"Close, hon. Close doesn't pay.\""}},
-    {"t": "Point out the eyebrow man right now", "fx": {"b": 3, "cash": 50, "xp": "charm"}, "r": "The door guy walks him out. The brown jacket loses four hands in a row and goes home. Carol slides you fifty. \"There was a second one, hon. There's always a second one. You'll learn.\""},
-    {"t": "Tell her you just came to drink", "fx": {"b": -1}, "r": "\"Then drink, hon.\" She doesn't ask again. The brown jacket leaves up two grand."}
-   ]},
-  {"id": "carol_tells", "at": "diner", "h": [14, 16], "label": "Carol's holding class at Lucky's", "sub": "a lesson in tells · 1 hr", "hrs": 1, "when": {"st": 1, "seen": "carol_cheat", "day": 7, "with": "rosa"},
+    {
+     "t": "Keep watching before you say anything",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 4,
+       "xp": {
+        "charm": 2
+       },
+       "cash": 150,
+       "flag": "carol_spotter",
+       "mem": "Spotted the real signal at her table"
+      },
+      "then": [
+       {
+        "bg": "bar",
+        "h": 1,
+        "who": [
+         [
+          "carol",
+          "up"
+         ]
+        ],
+        "cap": "The eyebrow is a decoy. The real one is a woman at the end of the bar who sets her glass down on the left when the dealer's weak. You tell Carol. She watches two hands, then has the door guy walk them both to the alley.",
+        "say": [
+         [
+          "carol",
+          "Hundred and fifty. Finder's fee. And you just learned the first thing: the loud one is never the one."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "xp": "charm"
+      },
+      "r": "You call the eyebrow man. Carol has him walked out, and the brown jacket keeps winning anyway. Twenty minutes later she spots the woman at the end of the bar herself. \"Close, hon. Close doesn't pay.\""
+     }
+    },
+    {
+     "t": "Point out the eyebrow man right now",
+     "fx": {
+      "b": 3,
+      "cash": 50,
+      "xp": "charm"
+     },
+     "r": "The door guy walks him out. The brown jacket loses four hands in a row and goes home. Carol slides you fifty. \"There was a second one, hon. There's always a second one. You'll learn.\""
+    },
+    {
+     "t": "Tell her you just came to drink",
+     "fx": {
+      "b": -1
+     },
+     "r": "\"Then drink, hon.\" She doesn't ask again. The brown jacket leaves up two grand."
+    }
+   ]
+  },
+  {
+   "id": "carol_tells",
+   "at": "diner",
+   "h": [
+    14,
+    16
+   ],
+   "label": "Carol's holding class at Lucky's",
+   "sub": "a lesson in tells · 1 hr",
+   "hrs": 1,
+   "when": {
+    "st": 1,
+    "seen": "carol_cheat",
+    "day": 7,
+    "with": "rosa"
+   },
    "scene": [
-    {"bg": "diner", "h": 15, "who": [["carol", "up"], ["rosa", "flat"]], "cap": "Carol's in the back booth at Lucky's with a lemon bar and a deck of cards she isn't using. She pats the seat.", "say": [["carol", "Lesson one. Everybody's telling you something, hon. Most of them don't know it."], ["carol", "Watch Rosa. She's about to tell that trucker the pie's fresh."]]},
-    {"bg": "diner", "h": 15, "who": [["rosa", "up"], ["carol", "flat"]], "say": [["rosa", "Pie's fresh this morning. Cherry. You want it warm?"], ["carol", "Thumb on the counter. She rubs it when it's yesterday's pie. Every time, nine years running."], ["rosa", "I can hear you, Carol."], ["carol", "I know. That's lesson two. They can always hear you."]]}
+    {
+     "bg": "diner",
+     "h": 15,
+     "who": [
+      [
+       "carol",
+       "up"
+      ],
+      [
+       "rosa",
+       "flat"
+      ]
+     ],
+     "cap": "Carol's in the back booth at Lucky's with a lemon bar and a deck of cards she isn't using. She pats the seat.",
+     "say": [
+      [
+       "carol",
+       "Lesson one. Everybody's telling you something, hon. Most of them don't know it."
+      ],
+      [
+       "carol",
+       "Watch Rosa. She's about to tell that trucker the pie's fresh."
+      ]
+     ]
+    },
+    {
+     "bg": "diner",
+     "h": 15,
+     "who": [
+      [
+       "rosa",
+       "up"
+      ],
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "rosa",
+       "Pie's fresh this morning. Cherry. You want it warm?"
+      ],
+      [
+       "carol",
+       "Thumb on the counter. She rubs it when it's yesterday's pie. Every time, nine years running."
+      ],
+      [
+       "rosa",
+       "I can hear you, Carol."
+      ],
+      [
+       "carol",
+       "I know. That's lesson two. They can always hear you."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Practice on the trucker at the counter", "odds": {"base": 0.5, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"xp": {"charm": 3}, "b": 4}, "r": "You call it: he'll order the special and complain about the special. He does both, in that order. Carol nods once, like you just passed the bar exam."},
-     "lose": {"fx": {"xp": {"charm": 2}, "b": 2}, "r": "You say he's broke. He pays with a hundred. Carol doesn't laugh, which is worse. \"Lesson three, hon. Money has tells too. It just wears better shoes.\""}},
-    {"t": "Practice on Rosa", "fx": {"xp": {"charm": 2}, "b": 3, "bk": {"rosa": 2}}, "r": "You tell Rosa she's annoyed with Carol. Rosa says she isn't. She is. All three of you know it. Rosa refills both your coffees out of pure spite and doesn't charge you."},
-    {"t": "Ask what your own tell is", "fx": {"xp": "charm", "b": 2, "t": 2}, "r": "\"You smile with half your mouth when you're scared. It's almost charming. Fix it before somebody bets against it.\""}
-   ]},
-  {"id": "carol_books", "at": "bar", "h": [21, 4], "label": "Carol's counting after the game", "sub": "Sal's cash box · 1 hr", "hrs": 1, "when": {"st": 2, "met": "sal", "seen": "carol_tells", "day": 12},
+    {
+     "t": "Practice on the trucker at the counter",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "xp": {
+        "charm": 3
+       },
+       "b": 4
+      },
+      "r": "You call it: he'll order the special and complain about the special. He does both, in that order. Carol nods once, like you just passed the bar exam."
+     },
+     "lose": {
+      "fx": {
+       "xp": {
+        "charm": 2
+       },
+       "b": 2
+      },
+      "r": "You say he's broke. He pays with a hundred. Carol doesn't laugh, which is worse. \"Lesson three, hon. Money has tells too. It just wears better shoes.\""
+     }
+    },
+    {
+     "t": "Practice on Rosa",
+     "fx": {
+      "xp": {
+       "charm": 2
+      },
+      "b": 3,
+      "bk": {
+       "rosa": 2
+      }
+     },
+     "r": "You tell Rosa she's annoyed with Carol. Rosa says she isn't. She is. All three of you know it. Rosa refills both your coffees out of pure spite and doesn't charge you."
+    },
+    {
+     "t": "Ask what your own tell is",
+     "fx": {
+      "xp": "charm",
+      "b": 2,
+      "t": 2
+     },
+     "r": "\"You smile with half your mouth when you're scared. It's almost charming. Fix it before somebody bets against it.\""
+    }
+   ]
+  },
+  {
+   "id": "carol_books",
+   "at": "bar",
+   "h": [
+    21,
+    4
+   ],
+   "label": "Carol's counting after the game",
+   "sub": "Sal's cash box · 1 hr",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "met": "sal",
+    "seen": "carol_tells",
+    "day": 12
+   },
    "scene": [
-    {"bg": "bar", "h": 3, "who": [["carol", "down"]], "cap": "Three in the morning. The game's gone home. Carol's at the felt with Sal's cash box and a pencil she never uses, because she never writes anything down.", "say": [["carol", "Two hundred light. Every Thursday for six weeks. Same nights Sal's nephew carries the box over to the pawn shop."]]},
-    {"bg": "bar", "h": 3, "who": [["carol", "flat"]], "say": [["carol", "I tell Sal, the boy's finished in this city. Sal never raises his own hand, hon. He doesn't need to."], ["you", "And if you don't tell him?"], ["carol", "Then Sal decides I'm the one who's light. He'll get there by Christmas. He's slow, not stupid."]]}
+    {
+     "bg": "bar",
+     "h": 3,
+     "who": [
+      [
+       "carol",
+       "down"
+      ]
+     ],
+     "cap": "Three in the morning. The game's gone home. Carol's at the felt with Sal's cash box and a pencil she never uses, because she never writes anything down.",
+     "say": [
+      [
+       "carol",
+       "Two hundred light. Every Thursday for six weeks. Same nights Sal's nephew carries the box over to the pawn shop."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 3,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "carol",
+       "I tell Sal, the boy's finished in this city. Sal never raises his own hand, hon. He doesn't need to."
+      ],
+      [
+       "you",
+       "And if you don't tell him?"
+      ],
+      [
+       "carol",
+       "Then Sal decides I'm the one who's light. He'll get there by Christmas. He's slow, not stupid."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Talk to the nephew. Get it paid back quietly.", "odds": {"base": 0.4, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"b": 7, "t": 6, "bk": {"sal": 1}, "xp": "charm", "flag": "carol_kid_square", "mem": "Squared Sal's nephew for her, quietly"}, "r": "You catch the nephew behind Gold Line at closing. He's twenty-four and terrified of his uncle in a way that's almost sweet. Twelve hundred goes back in the box over four Thursdays. Sal never knows. Carol starts humming again."},
-     "lose": {"fx": {"b": 2, "bk": {"sal": -1}}, "r": "The nephew swears, then cries, then calls Sal himself to get ahead of it. Sal sends him to an aunt up the coast by Monday. Carol deals the next night without a word, then: \"Well, hon. That's one way.\""}},
-    {"t": "Tell Sal yourself", "fx": {"bk": {"sal": 4}, "tk": {"sal": 3}, "cash": 300, "b": -2, "t": -3}, "r": "Sal listens with the loupe still in his eye. He pays you three hundred for the information and says thank you like he means it. The nephew isn't behind the counter on Monday. Carol deals the next week without humming."},
-    {"t": "Take a piece of the kid's skim yourself", "fx": {"cash": 200, "heat": 4, "rep": 2, "b": -10, "scar": [20, 15], "flag": "carol_skim_cut"}, "r": "You make the nephew a different offer: a hundred a week and your mouth stays shut. He pays the first two on the spot. Carol knows inside a day. She doesn't say a word. She just stops calling you hon."},
-    {"t": "Stay out of Sal's books", "fx": {"b": -1}, "r": "\"Smart,\" Carol says. It isn't a compliment and it isn't an insult. It's just the word."}
-   ]},
-  {"id": "carol_debt", "ev": 1, "title": "Carol", "when": {"st": 2, "seen": "carol_books", "day": 18},
+    {
+     "t": "Talk to the nephew. Get it paid back quietly.",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 7,
+       "t": 6,
+       "bk": {
+        "sal": 1
+       },
+       "xp": "charm",
+       "flag": "carol_kid_square",
+       "mem": "Squared Sal's nephew for her, quietly"
+      },
+      "r": "You catch the nephew behind Gold Line at closing. He's twenty-four and terrified of his uncle in a way that's almost sweet. Twelve hundred goes back in the box over four Thursdays. Sal never knows. Carol starts humming again."
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "bk": {
+        "sal": -1
+       }
+      },
+      "r": "The nephew swears, then cries, then calls Sal himself to get ahead of it. Sal sends him to an aunt up the coast by Monday. Carol deals the next night without a word, then: \"Well, hon. That's one way.\""
+     }
+    },
+    {
+     "t": "Tell Sal yourself",
+     "fx": {
+      "bk": {
+       "sal": 4
+      },
+      "tk": {
+       "sal": 3
+      },
+      "cash": 300,
+      "b": -2,
+      "t": -3
+     },
+     "r": "Sal listens with the loupe still in his eye. He pays you three hundred for the information and says thank you like he means it. The nephew isn't behind the counter on Monday. Carol deals the next week without humming."
+    },
+    {
+     "t": "Take a piece of the kid's skim yourself",
+     "fx": {
+      "cash": 200,
+      "heat": 4,
+      "rep": 2,
+      "b": -10,
+      "scar": [
+       20,
+       15
+      ],
+      "flag": "carol_skim_cut"
+     },
+     "r": "You make the nephew a different offer: a hundred a week and your mouth stays shut. He pays the first two on the spot. Carol knows inside a day. She doesn't say a word. She just stops calling you hon."
+    },
+    {
+     "t": "Stay out of Sal's books",
+     "fx": {
+      "b": -1
+     },
+     "r": "\"Smart,\" Carol says. It isn't a compliment and it isn't an insult. It's just the word."
+    }
+   ]
+  },
+  {
+   "id": "carol_debt",
+   "ev": 1,
+   "title": "Carol",
+   "when": {
+    "st": 2,
+    "seen": "carol_books",
+    "day": 18
+   },
    "scene": [
-    {"bg": "home", "h": 10, "who": [["carol", "down"]], "cap": "A knock at ten in the morning. Carol, at your door, in daylight, which is like seeing a cat in church. She's holding a lemon bar on a napkin like it's a bribe.", "say": [["carol", "Can I come in, hon. I don't do this."]]},
-    {"bg": "home", "h": 10, "who": [["carol", "flat"]], "cap": "She sits on the edge of your only chair and tells it flat. A floor man named Lyle Pruitt. A nine-thousand-dollar shortage on her table in ninety-seven that was his, not hers. A marker she signed so she could keep her job.", "say": [["carol", "I paid six. He says I owe three, plus thirty years. He's in town. Thursday, the back room. He wants my pension."]]}
+    {
+     "bg": "home",
+     "h": 10,
+     "who": [
+      [
+       "carol",
+       "down"
+      ]
+     ],
+     "cap": "A knock at ten in the morning. Carol, at your door, in daylight, which is like seeing a cat in church. She's holding a lemon bar on a napkin like it's a bribe.",
+     "say": [
+      [
+       "carol",
+       "Can I come in, hon. I don't do this."
+      ]
+     ]
+    },
+    {
+     "bg": "home",
+     "h": 10,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "cap": "She sits on the edge of your only chair and tells it flat. A floor man named Lyle Pruitt. A nine-thousand-dollar shortage on her table in ninety-seven that was his, not hers. A marker she signed so she could keep her job.",
+     "say": [
+      [
+       "carol",
+       "I paid six. He says I owe three, plus thirty years. He's in town. Thursday, the back room. He wants my pension."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "\"I'll sit next to you when he comes.\"", "fx": {"b": 6, "t": 5, "flag": "carol_pruitt", "mem": "Said you'd sit with her when Pruitt came"}, "r": "Carol nods once. \"Wear something that looks like it means business. And don't talk unless I kick you.\""},
-    {"t": "\"Let me put money toward it.\"", "cost": 800, "fx": {"b": 4, "t": 3, "flag": ["carol_pruitt", "carol_lent"]}, "r": "She looks at the envelope like a hand she isn't sure about. \"This is a loan, hon. I'll know if you forget.\" She keeps it. \"Come Thursday anyway. Money's never been what scares him.\""},
-    {"t": "\"That's not my table, Carol.\"", "fx": {"b": -5, "t": -3, "food": 5}, "r": "\"No,\" she says. \"It isn't.\" She leaves the lemon bar on your counter on the way out."}
-   ]},
-  {"id": "carol_pruitt", "at": "bar", "h": [21, 4], "label": "Pruitt's at Carol's table", "sub": "the back room · 2 hrs", "hrs": 2, "when": {"st": 1, "flag": "carol_pruitt"},
+    {
+     "t": "\"I'll sit next to you when he comes.\"",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "flag": "carol_pruitt",
+      "mem": "Said you'd sit with her when Pruitt came"
+     },
+     "r": "Carol nods once. \"Wear something that looks like it means business. And don't talk unless I kick you.\""
+    },
+    {
+     "t": "\"Let me put money toward it.\"",
+     "cost": 800,
+     "fx": {
+      "b": 4,
+      "t": 3,
+      "flag": [
+       "carol_pruitt",
+       "carol_lent"
+      ]
+     },
+     "r": "She looks at the envelope like a hand she isn't sure about. \"This is a loan, hon. I'll know if you forget.\" She keeps it. \"Come Thursday anyway. Money's never been what scares him.\""
+    },
+    {
+     "t": "\"That's not my table, Carol.\"",
+     "fx": {
+      "b": -5,
+      "t": -3,
+      "food": 5
+     },
+     "r": "\"No,\" she says. \"It isn't.\" She leaves the lemon bar on your counter on the way out."
+    }
+   ]
+  },
+  {
+   "id": "carol_pruitt",
+   "at": "bar",
+   "h": [
+    21,
+    4
+   ],
+   "label": "Pruitt's at Carol's table",
+   "sub": "the back room · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 1,
+    "flag": "carol_pruitt"
+   },
    "scene": [
-    {"bg": "bar", "h": 22, "who": [["carol", "cold"], ["crew", "flat"]], "cap": "Lyle Pruitt is seventy, tanned the color of a good handbag, a ring on four fingers. He sits at the felt like he owns it and orders a drink Carol has to fetch herself.", "say": [["crew", "Three thousand, Carol. Plus what time does to money. Call it eleven. Or I call your pension people about an old marker."]]},
-    {"bg": "bar", "h": 22, "who": [["carol", "flat"], ["crew", "up"]], "cap": "Carol shuffles, slow. Under the table her foot finds yours. Pruitt turns his rings every time he says the word pension.", "say": [["carol", "He's never called anybody in his life, hon. Look at his hands."]]}
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "carol",
+       "cold"
+      ],
+      [
+       "crew",
+       "flat"
+      ]
+     ],
+     "cap": "Lyle Pruitt is seventy, tanned the color of a good handbag, a ring on four fingers. He sits at the felt like he owns it and orders a drink Carol has to fetch herself.",
+     "say": [
+      [
+       "crew",
+       "Three thousand, Carol. Plus what time does to money. Call it eleven. Or I call your pension people about an old marker."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ],
+      [
+       "crew",
+       "up"
+      ]
+     ],
+     "cap": "Carol shuffles, slow. Under the table her foot finds yours. Pruitt turns his rings every time he says the word pension.",
+     "say": [
+      [
+       "carol",
+       "He's never called anybody in his life, hon. Look at his hands."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Call his bluff, out loud", "odds": {"base": 0.45, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"b": 10, "t": 8, "xp": {"charm": 2}, "rep": 3, "flag": "carol_pruitt_gone", "mem": "Read Pruitt's rings and ran him off", "gossip": [5, "you ran Carol's old floor man out of the Low End"]}, "then": [
-      {"bg": "bar", "h": 23, "who": [["carol", "up"], ["crew", "down"]], "cap": "You tell him pleasantly that he hasn't got a number for any pension office, and that the man who was short on that table in ninety-seven is sitting right here wearing his share on four fingers. The rings stop turning. He finishes his drink. He leaves the marker on the felt.", "say": [["carol", "Look at that, hon. He folded."]]}]},
-     "lose": {"fx": {"b": 4, "t": 3, "flag": "carol_paidoff"}, "r": "You push. He smiles and pushes back. \"Who's this, Carol? Your nephew?\" In the end she counts fifteen hundred out of her purse to make him go away. \"Cheaper than another Thursday.\" She isn't angry at you. She's angry at ninety-seven."}},
-    {"t": "Call Dolores Pike", "cost": 300, "fx": {"meet": "pike", "b": 8, "t": 6, "bk": {"pike": 3}, "flag": "carol_pruitt_gone", "memk": {"pike": "Came out at night to run off Carol's old floor man"}}, "then": [
-      {"bg": "bar", "h": 23, "who": [["pike", "up"], ["carol", "flat"], ["crew", "down"]], "cap": "Pike arrives eleven minutes later in a raincoat, eating a pickle from Lucky's. She reads the marker once, holding it by the corner.", "say": [["pike", "Signed under duress, for a loss the house never reported, thirty years past any limit that matters. This isn't a debt, Mr. Pruitt. It's a napkin with ambitions."], ["pike", "My card. If I see you again, tonight's bill goes to you."]]},
-      {"bg": "bar", "h": 0, "who": [["carol", "up"], ["pike", "flat"]], "cap": "Pruitt leaves the way men leave when they've been explained to. The marker stays on the felt. Carol pours Pike a drink from the good bottle. Pike drinks it standing up.", "say": [["carol", "You still argue with pit bosses, Dolores."], ["pike", "Only the ones who are wrong. Your friend paid me at the door, Carol. In cash. I may adopt them."]]}]},
-    {"t": "Stand behind his chair and look large", "odds": {"base": 0.5, "lvl": {"fight": 0.08}},
-     "win": {"fx": {"b": 5, "rep": 4, "heat": 3, "flag": "carol_pruitt_gone"}, "r": "You stand behind his chair and say nothing for a full hand. The rings stop turning. He folds the marker into his jacket, thinks better of it, and leaves it on the felt. \"Keep it, Carol. A souvenir.\""},
-     "lose": {"fx": {"heat": 6, "en": -20, "b": 2, "flag": "carol_paidoff"}, "r": "Pruitt's driver isn't seventy. You and he go out the fire door together and keep going into the dumpsters. When you come back Carol has paid him fifteen hundred. \"I said look large, hon. Not audition.\""}},
-    {"t": "Sit quiet and let Carol play it", "fx": {"b": 3, "t": 4, "flag": "carol_paidoff"}, "r": "Carol plays it. She talks him down to fifteen hundred and gets the marker back, then tears it into exactly twenty pieces and stacks them like chips. \"Paid in full.\" Her hands are shaking. Only you see it."}
-   ]},
-  {"id": "carol_last", "at": "bar", "h": [21, 4], "label": "Carol's taking the felt down", "sub": "one last hand · 2 hrs", "hrs": 2, "when": {"st": 2, "seen": "carol_tells", "day": 36},
+    {
+     "t": "Call his bluff, out loud",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 10,
+       "t": 8,
+       "xp": {
+        "charm": 2
+       },
+       "rep": 3,
+       "flag": "carol_pruitt_gone",
+       "mem": "Read Pruitt's rings and ran him off",
+       "gossip": [
+        5,
+        "you ran Carol's old floor man out of the Low End"
+       ]
+      },
+      "then": [
+       {
+        "bg": "bar",
+        "h": 23,
+        "who": [
+         [
+          "carol",
+          "up"
+         ],
+         [
+          "crew",
+          "down"
+         ]
+        ],
+        "cap": "You tell him pleasantly that he hasn't got a number for any pension office, and that the man who was short on that table in ninety-seven is sitting right here wearing his share on four fingers. The rings stop turning. He finishes his drink. He leaves the marker on the felt.",
+        "say": [
+         [
+          "carol",
+          "Look at that, hon. He folded."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 4,
+       "t": 3,
+       "flag": "carol_paidoff"
+      },
+      "r": "You push. He smiles and pushes back. \"Who's this, Carol? Your nephew?\" In the end she counts fifteen hundred out of her purse to make him go away. \"Cheaper than another Thursday.\" She isn't angry at you. She's angry at ninety-seven."
+     }
+    },
+    {
+     "t": "Call Dolores Pike",
+     "cost": 300,
+     "fx": {
+      "meet": "pike",
+      "b": 8,
+      "t": 6,
+      "bk": {
+       "pike": 3
+      },
+      "flag": "carol_pruitt_gone",
+      "memk": {
+       "pike": "Came out at night to run off Carol's old floor man"
+      }
+     },
+     "then": [
+      {
+       "bg": "bar",
+       "h": 23,
+       "who": [
+        [
+         "pike",
+         "up"
+        ],
+        [
+         "carol",
+         "flat"
+        ],
+        [
+         "crew",
+         "down"
+        ]
+       ],
+       "cap": "Pike arrives eleven minutes later in a raincoat, eating a pickle from Lucky's. She reads the marker once, holding it by the corner.",
+       "say": [
+        [
+         "pike",
+         "Signed under duress, for a loss the house never reported, thirty years past any limit that matters. This isn't a debt, Mr. Pruitt. It's a napkin with ambitions."
+        ],
+        [
+         "pike",
+         "My card. If I see you again, tonight's bill goes to you."
+        ]
+       ]
+      },
+      {
+       "bg": "bar",
+       "h": 0,
+       "who": [
+        [
+         "carol",
+         "up"
+        ],
+        [
+         "pike",
+         "flat"
+        ]
+       ],
+       "cap": "Pruitt leaves the way men leave when they've been explained to. The marker stays on the felt. Carol pours Pike a drink from the good bottle. Pike drinks it standing up.",
+       "say": [
+        [
+         "carol",
+         "You still argue with pit bosses, Dolores."
+        ],
+        [
+         "pike",
+         "Only the ones who are wrong. Your friend paid me at the door, Carol. In cash. I may adopt them."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Stand behind his chair and look large",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "fight": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "rep": 4,
+       "heat": 3,
+       "flag": "carol_pruitt_gone"
+      },
+      "r": "You stand behind his chair and say nothing for a full hand. The rings stop turning. He folds the marker into his jacket, thinks better of it, and leaves it on the felt. \"Keep it, Carol. A souvenir.\""
+     },
+     "lose": {
+      "fx": {
+       "heat": 6,
+       "en": -20,
+       "b": 2,
+       "flag": "carol_paidoff"
+      },
+      "r": "Pruitt's driver isn't seventy. You and he go out the fire door together and keep going into the dumpsters. When you come back Carol has paid him fifteen hundred. \"I said look large, hon. Not audition.\""
+     }
+    },
+    {
+     "t": "Sit quiet and let Carol play it",
+     "fx": {
+      "b": 3,
+      "t": 4,
+      "flag": "carol_paidoff"
+     },
+     "r": "Carol plays it. She talks him down to fifteen hundred and gets the marker back, then tears it into exactly twenty pieces and stacks them like chips. \"Paid in full.\" Her hands are shaking. Only you see it."
+    }
+   ]
+  },
+  {
+   "id": "carol_last",
+   "at": "bar",
+   "h": [
+    21,
+    4
+   ],
+   "label": "Carol's taking the felt down",
+   "sub": "one last hand · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "seen": "carol_tells",
+    "day": 36
+   },
    "scene": [
-    {"bg": "bar", "h": 3, "who": [["carol", "up"]], "cap": "The game's done. Carol is taking the felt off the door with a staple remover, one staple at a time, dropping each one into a coffee cup.", "say": [["carol", "Thirty-five years, hon. When the season turns, that's my last shoe. Bev's got a spare room by the ocean and a porch that faces the wrong way."]]},
-    {"bg": "bar", "h": 3, "who": [["carol", "flat"]], "cap": "She shuffles one more deck the old casino way, with her whole wrists, and the cards sound like rain on a tin roof.", "say": [["carol", "One hand. No money on it. You've been learning. Show me."]]}
+    {
+     "bg": "bar",
+     "h": 3,
+     "who": [
+      [
+       "carol",
+       "up"
+      ]
+     ],
+     "cap": "The game's done. Carol is taking the felt off the door with a staple remover, one staple at a time, dropping each one into a coffee cup.",
+     "say": [
+      [
+       "carol",
+       "Thirty-five years, hon. When the season turns, that's my last shoe. Bev's got a spare room by the ocean and a porch that faces the wrong way."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 3,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "cap": "She shuffles one more deck the old casino way, with her whole wrists, and the cards sound like rain on a tin roof.",
+     "say": [
+      [
+       "carol",
+       "One hand. No money on it. You've been learning. Show me."
+      ]
+     ]
+    }
    ],
    "ch": [
-    {"t": "Play the hand and read her", "odds": {"base": 0.4, "lvl": {"charm": 0.1}},
-     "win": {"fx": {"b": 8, "t": 5, "xp": {"charm": 3}, "flag": "carol_beat_her", "mem": "Beat her once, on the last night"}, "then": [
-      {"bg": "bar", "h": 4, "who": [["carol", "up"]], "cap": "You watch her shoulders, not the cards. You stand on fifteen. She turns a ten under her six and busts, and for the first time since you met her, Carol laughs. Out loud. It sounds like a door nobody has opened in years.", "say": [["carol", "Well. The house finally lost one. Don't you dare tell anybody."]]}]},
-     "lose": {"fx": {"b": 6, "xp": {"charm": 2}}, "r": "She turns a five on her sixteen. Twenty-one. \"House always wins, hon. Even the night it closes.\" She gives you the deck anyway, rubber band and all."}},
-    {"t": "Ask her to stay one more season", "fx": {"b": 4, "t": 3, "flag": "carol_stays"}, "r": "She looks at the bare door a long time. \"Bev's porch faces the wrong way anyway.\" She staples the felt back up. One staple at a time."},
-    {"t": "Throw her a send-off at the Low End", "cost": 150, "fx": {"b": 10, "mood": 10, "bk": {"nia": 3, "sal": 2, "fitz": 3}, "flag": "carol_sendoff"}, "r": "Nia waters nothing for one night. Sal brings a cake with a playing card on it. Fitz gives a toast that's at least half true. Carol stands at the back in her coat the whole time and leaves last."},
-    {"t": "Help her pull the staples", "fx": {"b": 5}, "r": "You pull staples until four. Neither of you says much. At the door she hands you the deck. \"Count it. Fifty-two. It always was.\""}
-   ]}
+    {
+     "t": "Play the hand and read her",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "t": 5,
+       "xp": {
+        "charm": 3
+       },
+       "flag": "carol_beat_her",
+       "mem": "Beat her once, on the last night"
+      },
+      "then": [
+       {
+        "bg": "bar",
+        "h": 4,
+        "who": [
+         [
+          "carol",
+          "up"
+         ]
+        ],
+        "cap": "You watch her shoulders, not the cards. You stand on fifteen. She turns a ten under her six and busts, and for the first time since you met her, Carol laughs. Out loud. It sounds like a door nobody has opened in years.",
+        "say": [
+         [
+          "carol",
+          "Well. The house finally lost one. Don't you dare tell anybody."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 6,
+       "xp": {
+        "charm": 2
+       }
+      },
+      "r": "She turns a five on her sixteen. Twenty-one. \"House always wins, hon. Even the night it closes.\" She gives you the deck anyway, rubber band and all."
+     }
+    },
+    {
+     "t": "Ask her to stay one more season",
+     "fx": {
+      "b": 4,
+      "t": 3,
+      "flag": "carol_stays"
+     },
+     "r": "She looks at the bare door a long time. \"Bev's porch faces the wrong way anyway.\" She staples the felt back up. One staple at a time."
+    },
+    {
+     "t": "Throw her a send-off at the Low End",
+     "cost": 150,
+     "fx": {
+      "b": 10,
+      "mood": 10,
+      "bk": {
+       "nia": 3,
+       "sal": 2,
+       "fitz": 3
+      },
+      "flag": "carol_sendoff"
+     },
+     "r": "Nia waters nothing for one night. Sal brings a cake with a playing card on it. Fitz gives a toast that's at least half true. Carol stands at the back in her coat the whole time and leaves last."
+    },
+    {
+     "t": "Help her pull the staples",
+     "fx": {
+      "b": 5
+     },
+     "r": "You pull staples until four. Neither of you says much. At the door she hands you the deck. \"Count it. Fifty-two. It always was.\""
+    }
+   ]
+  },
+  {
+   "id": "carol_marker",
+   "at": "bar",
+   "h": [
+    21,
+    1
+   ],
+   "label": "Carol calls in a marker",
+   "sub": "the back room, 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "day": 11
+   },
+   "scene": [
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ]
+     ],
+     "cap": "Back room, cards put away. A tired man in a work jacket counts the same short stack twice. He owes the table four hundred from last month and tonight was supposed to fix it.",
+     "say": [
+      [
+       "carol",
+       "You came to pay or to ask for time, hon. Say which one on the way in so we both stand up straight."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 23,
+     "who": [
+      [
+       "carol",
+       "flat"
+      ],
+      [
+       "crew",
+       "flat"
+      ]
+     ],
+     "cap": "He asks for two more weeks. Carol listens without touching the deck. She has heard every version of this speech and she still lets him finish it.",
+     "say": [
+      [
+       "crew",
+       "Work dried up. I have half now. I swear the rest by payday."
+      ],
+      [
+       "carol",
+       "Half now is real. The rest is air. Put the real on the felt."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 0,
+     "who": [
+      [
+       "carol",
+       "down"
+      ]
+     ],
+     "cap": "He puts two hundreds down and his hands shake. Carol takes half for the house and slides the rest back toward him for gas and food. Kindness, but booked like business.",
+     "say": [
+      [
+       "carol",
+       "Two weeks. In writing. You miss, you do not come back through that door until you can."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Vouch that he will pay on time",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 4,
+       "flag": "carol_vouch",
+       "mem": "Vouched for a debtor in her back room"
+      },
+      "r": "He pays on the day, down to the dollar. Carol tells you your word is good paper here now. She means it as praise and as warning."
+     },
+     "lose": {
+      "fx": {
+       "b": 2
+      },
+      "r": "He misses by three days and a hundred dollars. Carol covers it and docks your standing a little. Trust is a ledger, hon, she says."
+     }
+    },
+    {
+     "t": "Offer to cover half yourself",
+     "cost": 200,
+     "fx": {
+      "b": 4,
+      "t": 3,
+      "mem": "Covered half of a marker"
+     },
+     "r": "You put two hundreds on the felt. The man stares at the floor. Carol writes it all down in a neat hand and says the debt is yours to forgive or collect."
+    },
+    {
+     "t": "Stay out of it and watch",
+     "fx": {
+      "b": 1
+     },
+     "r": "You watch and learn. Carol settles it without raising her voice: half now, the rest in writing. On the way out she says you did right to listen first."
+    }
+   ]
+  }
  ],
  "texts": [
-  {"id": "carol_t_lemon", "rep": 1, "when": {"st": 1}, "text": "Rosa's lemon bars are out. Bring me one and I'll tell you a secret about somebody you don't like, hon.", "need": "see_carol", "what": "Bring Carol a lemon bar ($4)", "win": {"fx": {"b": 3, "cash": -4}, "r": "Carol eats the lemon bar in two bites and tells you exactly who at the Low End owes Sal the most. You'll never look at him the same way."}},
-  {"id": "carol_t_tip", "when": {"st": 2, "chance": 0.3}, "text": "Hon. Man in the green hat at the court owes Sal eight hundred and plans to leave town tonight. You didn't hear it from me.", "opts": [
-   {"t": "Pass it to Sal", "fx": {"bk": {"sal": 3}, "cash": 100, "b": 1}, "r": "Sal: \"Tell Carol thank you.\" A hundred dollars turns up under your door in an envelope. Somebody in a green hat has a long night."},
-   {"t": "Warn the guy in the green hat", "fx": {"rep": 1, "b": -1}, "r": "Carol: \"Your call, hon. Mine was to tell you.\""},
-   {"t": "Delete it", "fx": {"t": 1}, "r": "Carol: \"Smart. Most things aren't your business.\""}
-  ]},
-  {"id": "carol_t_heat", "when": {"st": 1, "heat": 50}, "text": "Two club sodas at the bar asking about you. I said you lose too much to be interesting. You're welcome, hon.", "opts": [
-   {"t": "\"Thanks, Carol.\"", "fx": {"t": 2}},
-   {"t": "\"What did they look like?\"", "fx": {"t": 1, "heat": -3}, "r": "Carol: \"Cheap shoes, expensive watches. Cops, or something that costs more. Stay home tonight.\""}
-  ]},
-  {"id": "carol_t_spot", "when": {"st": 1, "flag": "carol_spotter"}, "text": "Eyebrow's back with a new friend. Come sit at the bar tonight and tell me who it is.", "need": "see_carol", "what": "Watch Carol's table tonight", "win": {"fx": {"b": 3, "xp": "charm", "cash": 50}, "r": "It's the friend's shoes. They tap twice when the dealer's soft. Carol slides you fifty and a look that might, in poor light, be pride."}},
-  {"id": "carol_t_framed", "when": {"flag": "carol_pruitt_gone"}, "text": "Framed Pruitt's marker. Hung it over Sal's cash box. Sal thinks it's art.", "opts": [
-   {"t": "\"It is art.\"", "fx": {"b": 2}, "r": "Carol: \"Don't encourage Sal. He'll start charging admission.\""},
-   {"t": "\"Frame my debts next.\"", "fx": {"b": 1}, "r": "Carol: \"Yours would need a bigger wall, hon.\""}
-  ]},
-  {"id": "carol_t_repay", "when": {"seen": "carol_pruitt", "since": {"carol_lent": 7}}, "text": "Your envelope's in Sal's safe with your name on it, hon. Eight hundred. Counted twice. Don't make me ask you to come get it.", "opts": [
-   {"t": "\"Thanks, Carol.\"", "fx": {"cash": 800, "t": 2}, "r": "Carol: \"Don't thank me. Thank me by never needing to lend it again.\""},
-   {"t": "\"Keep it. Buy Bev a better porch.\"", "fx": {"b": 6, "t": 4, "mem": "Wouldn't take the loan back"}, "r": "Carol: \"Hon.\" Nothing else for a minute. Then: \"The porch is fine. I'll put it toward the bus.\""}
-  ]}
+  {
+   "id": "carol_t_lemon",
+   "rep": 1,
+   "when": {
+    "st": 1
+   },
+   "text": "Rosa's lemon bars are out. Bring me one and I'll tell you a secret about somebody you don't like, hon.",
+   "need": "see_carol",
+   "what": "Bring Carol a lemon bar ($4)",
+   "win": {
+    "fx": {
+     "b": 3,
+     "cash": -4
+    },
+    "r": "Carol eats the lemon bar in two bites and tells you exactly who at the Low End owes Sal the most. You'll never look at him the same way."
+   }
+  },
+  {
+   "id": "carol_t_tip",
+   "when": {
+    "st": 2,
+    "chance": 0.3
+   },
+   "text": "Hon. Man in the green hat at the court owes Sal eight hundred and plans to leave town tonight. You didn't hear it from me.",
+   "opts": [
+    {
+     "t": "Pass it to Sal",
+     "fx": {
+      "bk": {
+       "sal": 3
+      },
+      "cash": 100,
+      "b": 1
+     },
+     "r": "Sal: \"Tell Carol thank you.\" A hundred dollars turns up under your door in an envelope. Somebody in a green hat has a long night."
+    },
+    {
+     "t": "Warn the guy in the green hat",
+     "fx": {
+      "rep": 1,
+      "b": -1
+     },
+     "r": "Carol: \"Your call, hon. Mine was to tell you.\""
+    },
+    {
+     "t": "Delete it",
+     "fx": {
+      "t": 1
+     },
+     "r": "Carol: \"Smart. Most things aren't your business.\""
+    }
+   ]
+  },
+  {
+   "id": "carol_t_heat",
+   "when": {
+    "st": 1,
+    "heat": 50
+   },
+   "text": "Two club sodas at the bar asking about you. I said you lose too much to be interesting. You're welcome, hon.",
+   "opts": [
+    {
+     "t": "\"Thanks, Carol.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"What did they look like?\"",
+     "fx": {
+      "t": 1,
+      "heat": -3
+     },
+     "r": "Carol: \"Cheap shoes, expensive watches. Cops, or something that costs more. Stay home tonight.\""
+    }
+   ]
+  },
+  {
+   "id": "carol_t_spot",
+   "when": {
+    "st": 1,
+    "flag": "carol_spotter"
+   },
+   "text": "Eyebrow's back with a new friend. Come sit at the bar tonight and tell me who it is.",
+   "need": "see_carol",
+   "what": "Watch Carol's table tonight",
+   "win": {
+    "fx": {
+     "b": 3,
+     "xp": "charm",
+     "cash": 50
+    },
+    "r": "It's the friend's shoes. They tap twice when the dealer's soft. Carol slides you fifty and a look that might, in poor light, be pride."
+   }
+  },
+  {
+   "id": "carol_t_framed",
+   "when": {
+    "flag": "carol_pruitt_gone"
+   },
+   "text": "Framed Pruitt's marker. Hung it over Sal's cash box. Sal thinks it's art.",
+   "opts": [
+    {
+     "t": "\"It is art.\"",
+     "fx": {
+      "b": 2
+     },
+     "r": "Carol: \"Don't encourage Sal. He'll start charging admission.\""
+    },
+    {
+     "t": "\"Frame my debts next.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "Carol: \"Yours would need a bigger wall, hon.\""
+    }
+   ]
+  },
+  {
+   "id": "carol_t_repay",
+   "when": {
+    "seen": "carol_pruitt",
+    "since": {
+     "carol_lent": 7
+    }
+   },
+   "text": "Your envelope's in Sal's safe with your name on it, hon. Eight hundred. Counted twice. Don't make me ask you to come get it.",
+   "opts": [
+    {
+     "t": "\"Thanks, Carol.\"",
+     "fx": {
+      "cash": 800,
+      "t": 2
+     },
+     "r": "Carol: \"Don't thank me. Thank me by never needing to lend it again.\""
+    },
+    {
+     "t": "\"Keep it. Buy Bev a better porch.\"",
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "mem": "Wouldn't take the loan back"
+     },
+     "r": "Carol: \"Hon.\" Nothing else for a minute. Then: \"The porch is fine. I'll put it toward the bus.\""
+    }
+   ]
+  }
  ],
  "epi": [
-  {"when": {"flag": "carol_skim_cut"}, "x": "Carol cut you out of the back room for good. She still knows exactly what you owe. So do you."},
-  {"when": {"flag": "carol_stays"}, "x": "Carol didn't retire. The felt's back on the door, and there's a stool beside it nobody else sits on."},
-  {"when": {"flag": "carol_pruitt_gone", "seen": "carol_last"}, "x": "Carol deals solitaire on her sister's porch now, under Lyle Pruitt's marker in a frame. She says it's the only debt she ever collected."},
-  {"when": {"seen": "carol_last"}, "x": "Carol packed thirty-five years into two suitcases and went to her sister's by the ocean. She mails you a postcard of a lemon bar."},
-  {"when": {"st": 1}, "x": "Carol still deals the back room at the Low End and still knows what everybody owes. She has never once told anybody what you do."}
+  {
+   "when": {
+    "flag": "carol_skim_cut"
+   },
+   "x": "Carol cut you out of the back room for good. She still knows exactly what you owe. So do you."
+  },
+  {
+   "when": {
+    "flag": "carol_stays"
+   },
+   "x": "Carol didn't retire. The felt's back on the door, and there's a stool beside it nobody else sits on."
+  },
+  {
+   "when": {
+    "flag": "carol_pruitt_gone",
+    "seen": "carol_last"
+   },
+   "x": "Carol deals solitaire on her sister's porch now, under Lyle Pruitt's marker in a frame. She says it's the only debt she ever collected."
+  },
+  {
+   "when": {
+    "seen": "carol_last"
+   },
+   "x": "Carol packed thirty-five years into two suitcases and went to her sister's by the ocean. She mails you a postcard of a lemon bar."
+  },
+  {
+   "when": {
+    "st": 1
+   },
+   "x": "Carol still deals the back room at the Low End and still knows what everybody owes. She has never once told anybody what you do."
+  }
  ]
 }

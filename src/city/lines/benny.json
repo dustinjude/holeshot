@@ -1509,6 +1509,13 @@
   }
  ],
  "dates": [
+  {"id": "benny_d_after_hours", "plan": "bar", "scene": [
+   {"bg": "bar", "h": 23, "who": [["benny", "up"]], "cap": "Benny takes off his apron and folds it beside a whiskey. The jukebox cuts out just as a man at the bar starts bragging about the size of his boat.", "say": [["benny", "Funny thing about divorce. You keep all the bills and forget how to order a drink for just yourself."], ["you", "You ordered one for me too."], ["benny", "Shit. See?"]]},
+   {"bg": "bar", "h": 0, "who": [["benny", "flat"]], "cap": "The bar empties out. Benny takes the receipt from under your glass before a ring of water reaches it.", "say": [["benny", "My ex and I got good at going to bed mad and calling it passion. I'm too damn old to do that again."], ["benny", "Can we just say what we want this time?"]]}
+  ], "ch": [
+   {"t": "Tell him you want something real", "fx": {"b": 2, "t": 4}, "r": "Benny worries the receipt into a ball, then lets it go. He asks you to meet him for breakfast. Not at the truck. Somewhere neither of you is working."},
+   {"t": "Tell him tonight was enough for now", "fx": {"t": 2}, "r": "He laughs, just once. You got the honest part right, he says. He sticks the receipt in his apron and walks you to the corner."}
+  ]},
   {
    "id": "benny_d_first",
    "plan": "first",

@@ -204,26 +204,13 @@ try {
   if (/Red and blue/.test(c.modal || '')) { await press('Run for the water'); s = await hs(); check(s.kind === 'run' && s.run.cops >= 3, 'a getaway from a stop starts a chase: ' + JSON.stringify(s.run)); await page.click('#pauseBtn').catch(() => {}); await page.evaluate(() => document.getElementById('toSetup').click()); c = await city(); check(!c.hidden, 'giving yourself up comes back to the city: ' + (c.modal || '').slice(0, 60)); }
   await closeModals();
 
-  console.log('In your own words');
-  await page.route('**/api/talk', r => r.fulfill({json: {say: "Rough one. Sit down, I'll pour.", bond: 2, trust: 1, mood: 'up', note: 'Asked how her night was <b>'}}));
+  console.log('In your own words (off for now)');
   await setUp({top: {day: 20, h: 20, en: 80, at: 'bar', heat: 0, over: 0}, pp: {nia: {met: 1, b: 30, t: 50, seen: 20, mem: []}}}); await fresh();
   const sheet = () => page.evaluate(() => document.getElementById('city').shadowRoot.getElementById('sheet').textContent);
-  const type = v => page.evaluate(v => { document.getElementById('city').shadowRoot.getElementById('say').value = v; }, v);
   await who('nia'); check(/Nia/.test((await city()).modal || '') && await page.evaluate(() => !!document.getElementById('city').shadowRoot.querySelector('#sheet .cwho .fc, #sheet .who .fc')), 'tapping Nia opens a conversation with her face on it');
-  check(await press('Say something in your own words'), 'Nia can be spoken to in your own words');
-  await type('Rough night?'); await press('Say it');
-  await page.waitForFunction(() => /Sit down/.test(document.getElementById('city').shadowRoot.getElementById('sheet').textContent), null, {timeout: 5000});
-  check(/Rough night\?/.test(await sheet()) && /I'll pour/.test(await sheet()), 'her reply comes back under what you said');
-  let nia = await page.evaluate(() => JSON.parse(localStorage.getItem('shc')).pp.nia);
-  check(nia.mood === 'up' && nia.b > 30 && nia.mem[0] === 'Asked how her night was &lt;b&gt;', 'bond, mood and memory took it, with markup made safe: bond ' + nia.b + ', remembers "' + nia.mem[0] + '"');
+  check(!/in your own words/.test(await sheet()), 'with the live lines off the option is gone and the scripted choices remain');
   await page.screenshot({path: join(OUT, 'talk.png')});
-  await press('Leave it there');
-  await page.unroute('**/api/talk'); await page.route('**/api/talk', r => r.fulfill({status: 503, json: {error: 'off'}}));
-  await who('nia'); await press('Say something in your own words'); await type('Still there?'); await press('Say it');
-  await page.waitForFunction(() => /doesn't catch that/.test(document.getElementById('city').shadowRoot.getElementById('sheet').textContent), null, {timeout: 5000});
-  await press('OK'); await who('nia');
-  check(!/in your own words/.test(await sheet()), 'with the function off the option goes away and the scripted choices remain');
-  await closeModals(); await page.unroute('**/api/talk');
+  await closeModals();
 
   console.log('The phone, the hustles, the recap');
   await setUp({top: {day: 21, h: 14, en: 80, at: 'garage', heat: 10, over: 0, cash: 900, inbox: [{id: 'rosa_cover', day: 21}], sk: {drive: 3, wrench: 6, charm: 0, fight: 0}, cl: {f: 1200, clip: {kind: 'race', q: 4, t: 'Round 4 at Bayou: 2nd', h: 0, day: 21}, spon: {}, warn: {}, stunt: -9, last: 19, posts: 2, best: 1200}}, pp: {tommy: {met: 1, b: 40, t: 60, seen: 21}, rosa: {met: 1, b: 30, t: 55, seen: 21}}}); await fresh();

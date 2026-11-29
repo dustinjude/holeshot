@@ -80,6 +80,17 @@
   "what": "Marcus idles out beside him the whole way, yelling the dumbest encouragement you've ever heard. Theo rides two laps of the practice loop. Back at the dock Marcus claims he has something in his eye.",
   "night": false
  },
+ "x-0328da82": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Closing time at the Low End. Stools going up, lights half down. A regular named Ellis is slumped at the end of the bar, still reaching for a glass that is not there.",
+  "night": true
+ },
  "x-042b227b": {
   "from": "pawn-day",
   "who": [
@@ -744,6 +755,18 @@
   "what": "He hangs up, sees you, and his face goes back to normal like a garage door coming down.",
   "night": false
  },
+ "x-227d0c25": {
+  "from": "bar-night",
+  "of": "x-31444ea3",
+  "who": [
+   [
+    "carol",
+    "down"
+   ]
+  ],
+  "what": "He puts two hundreds down and his hands shake. Carol takes half for the house and slides the rest back toward him for gas and food. Kindness, but booked like business.",
+  "night": true
+ },
  "x-22c22e75": {
   "from": "river-night",
   "who": [
@@ -1124,6 +1147,17 @@
   "what": "Twenty-two years he worked these six blocks. Then Internal Affairs got a civilian witness, and his desk was empty by Friday. I'm learning the regulars. You're a regular.",
   "night": false
  },
+ "x-31444ea3": {
+  "from": "bar-night",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "Back room, cards put away. A tired man in a work jacket counts the same short stack twice. He owes the table four hundred from last month and tonight was supposed to fix it.",
+  "night": true
+ },
  "x-31e50df5": {
   "from": "truck-night",
   "of": "x-7980f277",
@@ -1169,6 +1203,22 @@
    ]
   ],
   "what": "You catch one before her. It's tiny. She looks at it, then at you, then throws it back with enormous dignity.",
+  "night": true
+ },
+ "x-332be662": {
+  "from": "docks-night",
+  "of": "x-8c447a85",
+  "who": [
+   [
+    "dex",
+    "down"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "A patrol light sweeps the far fence and keeps going. Dex does not move. A figure crosses near the cold storage and keeps walking, hands in pockets, minding their own night.",
   "night": true
  },
  "x-34429b43": {
@@ -2399,6 +2449,18 @@
   "what": "Tommy's holding a letter from the county like it's a live wire. Late filings, a penalty, a date circled in red. On the shelf above him is a green ledger with a pencil tucked in the spine.",
   "night": false
  },
+ "x-67c680d6": {
+  "from": "bar-night",
+  "of": "x-0328da82",
+  "who": [
+   [
+    "nia",
+    "down"
+   ]
+  ],
+  "what": "His sister answers on the second ring. She has done this before. She says she is ten minutes out and to keep him off the street.",
+  "night": true
+ },
  "x-67df178d": {
   "from": "bar-night",
   "of": "x-0f60e5b2",
@@ -2921,6 +2983,18 @@
   "what": "Carol walks over and says something to the cousin, low, about an old marker of his mother's at a card game, and what it would cost if she remembered it out loud. He leaves. He leaves the beer.",
   "night": true
  },
+ "x-785ffc02": {
+  "from": "docks-night",
+  "of": "x-8c447a85",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "The fog thins by one degree. Dex marks the clipboard twice and calls it. Nothing crossed, nothing lost, and the night stays a story about weather.",
+  "night": true
+ },
  "x-79189682": {
   "from": "rest-night",
   "who": [
@@ -3253,6 +3327,22 @@
   "what": "Rosa's plan is a picnic basket the size of a suitcase: his wife's Sunday breakfast. Biscuits, peach jam, eggs the way she made them, which Rosa says is wrong but correct.",
   "night": false
  },
+ "x-8a9de407": {
+  "from": "bar-night",
+  "of": "x-31444ea3",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "He asks for two more weeks. Carol listens without touching the deck. She has heard every version of this speech and she still lets him finish it.",
+  "night": true
+ },
  "x-8b1164d9": {
   "from": "roof-night",
   "of": "x-bdec23ed",
@@ -3289,6 +3379,17 @@
    ]
   ],
   "what": "Dex walks you along the river, under the rail bridge, to a chain-link fence. Behind it, in the floodlights, forty city buses sit nose to tail with their route signs dark.",
+  "night": true
+ },
+ "x-8c447a85": {
+  "from": "docks-night",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "Fog so thick the cranes are only sounds. Dex walks you to the gate with a clipboard and a dead flashlight. A small boat idles somewhere out past the pilings, patient.",
   "night": true
  },
  "x-8d0ed11b": {
@@ -4246,6 +4347,22 @@
   ],
   "what": "Benny's drawn a map on a paper plate. There's a big X on it, and a lot of arrows, and what might be a drawing of a ferry.",
   "night": false
+ },
+ "x-bc8aa42c": {
+  "from": "bar-night",
+  "of": "x-0328da82",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "Ellis tries to stand and thinks better of it. Nia is already there with water and a bar towel, calm the way she gets when a night turns.",
+  "night": true
  },
  "x-bcedbd5b": {
   "from": "boat-night",

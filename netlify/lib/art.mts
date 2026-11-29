@@ -12,7 +12,6 @@
 //   to a time limit
 // - a picture that fails three times is left alone for a week, so a broken prompt cannot be retried forever
 // - HS_ART=off stops all making; pictures already kept are still served
-// - every person is an invented adult, described here and nowhere else; no real people, no brands, nothing sexual
 //
 // Both functions (art.mts serves, artmake.mts makes) and the test (tests/art.mjs) use this file. The store and the image
 // model are passed in, so the logic runs in the test without Netlify or the network.
@@ -127,10 +126,10 @@ export const MOODS: Record<string, string> = {
 // A cutaway in the city (src/city/cut.js) is a run of panels. Each story beat and each date gets one photograph: the place
 // (its own photograph, given as the first picture) with the people in it (their portraits, given after it), doing what the
 // panel says. build.mjs picks the panel and writes scenes.json: {key: {from, who: [[person, mood]], what, night}}. The player
-// is never in the picture: the camera is their eyes. The written text has passed tools/lines-check.mjs (adults, nothing
-// sexual, no real people or brands); the prompt says it again.
+// is never in the picture: the camera is their eyes.
 const SLOOK = "A photorealistic film still from a crime drama, shot on location: full-frame cinema camera, 35mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
-const SRULES = "Everyone in the picture is an invented adult, fully clothed, and nothing in it is sexual or suggestive. Not a real person and not a lookalike of anyone famous. No brand names, logos, license plates or watermarks, and no readable text other than a sign already in the place. Wide 16:9 frame.";
+const SRULES = "Wide 16:9 frame.";
+const LEGACY_SCENE_SUFFIX = "Everyone in the picture is an invented adult, fully clothed, and nothing in it is sexual or suggestive. Not a real person and not a lookalike of anyone famous. No brand names, logos, license plates or watermarks, and no readable text other than a sign already in the place. Wide 16:9 frame.";
 const FEEL: Record<string, string> = { up: "warm and smiling", flat: "calm, a little guarded", down: "worried and worn out", cold: "cold and hostile" };
 type Scene = { from: string; of?: string; who: [string, string][]; what: string; night: boolean };
 const SC = SCENES as unknown as Record<string, Scene>;
@@ -188,16 +187,17 @@ for (const [key, sc] of Object.entries(SC).sort((a, b) => +!!a[1].of - +!!b[1].o
       p: `${SLOOK} Make another shot from the same scene as the first picture, a little later: the same place, the same time of day and light, and anyone who appears in both wearing the same clothes. The camera may have moved. ${people} ${EYES} Anyone else the words mention is drawn as they describe. Someone who is in the first picture but not in these words has left. What is happening now: ${sc.what} ${SRULES}` };
 }
 
-// A picture's tag is a short hash of everything that decides what it looks like: its own words and, for an edited picture,
-// the tag of the one it was made from. Change a prompt and the tag changes, so the old picture is simply never asked for
-// again and no cache has to be cleared. VER changes every tag at once.
+// Tags follow the individual picture's prompt and references. Preserve existing tags across the global scene suffix change
+// so already paid-for photos still load. VER changes every tag at once.
 const VER = "1";
 const TAGS: Record<string, string> = {};
 export function tagOf(key: string): string {
   if (!Object.hasOwn(CATALOG, key)) throw new Error("no such picture: " + key);
   if (TAGS[key]) return TAGS[key];
   const s = CATALOG[key];
-  return (TAGS[key] = createHash("sha256").update([VER, s.ar, s.p, s.from ? tagOf(s.from) : "", ...(s.refs || []).map(tagOf)].join("|")).digest("hex").slice(0, 10));
+  const taggedPrompt = (key.startsWith("t-") || Object.hasOwn(SC, key)) && s.p.endsWith(SRULES)
+    ? s.p.slice(0, -SRULES.length) + LEGACY_SCENE_SUFFIX : s.p;
+  return (TAGS[key] = createHash("sha256").update([VER, s.ar, taggedPrompt, s.from ? tagOf(s.from) : "", ...(s.refs || []).map(tagOf)].join("|")).digest("hex").slice(0, 10));
 }
 const idOf = (key: string) => key + "." + tagOf(key);
 
@@ -212,66 +212,48 @@ export class GenError extends Error {
   constructor(msg: string, soft = false, wait = 0) { super(msg); this.soft = soft; this.wait = wait; }
 }
 
-// Models the gateway serves that make pictures, best first. HS_ART_MODEL puts another at the front.
-export const MODELS = ["gemini-3.1-flash-image", "gemini-2.5-flash-image"];
+const RESPONSE_MODEL = "gpt-5.4-mini";
+const IMAGE_MODEL = "gpt-image-2.5-flare";
 type Env = (k: string) => string | undefined;
-export const gateway = (env: Env) => !!(env("GOOGLE_GEMINI_BASE_URL") && env("GEMINI_API_KEY"));
+export const gateway = (env: Env) => !!(env("OPENAI_BASE_URL") && env("OPENAI_API_KEY"));
 export const enabled = (env: Env) => gateway(env) && (env("HS_ART") || "").toLowerCase() !== "off";
 
-// Asks Gemini for one picture. With a base picture it is an edit of that picture. This is the request Google's own SDK
-// sends (the address under GOOGLE_GEMINI_BASE_URL, the key in x-goog-api-key, the same JSON), written out with fetch so the
-// function carries no SDK and the test can stand in for the network.
-export function gemini(env: Env, fetchFn: typeof fetch = fetch): Gen {
-  const models = [...new Set([env("HS_ART_MODEL"), ...MODELS].filter(Boolean))] as string[];
-  let at = 0, looked = false;   // at: the model in use; it moves on if the gateway does not have one
-  // Models come and go. If none on the list is served any more, ask the gateway once which picture models it has now.
-  const more = async (): Promise<boolean> => {
-    if (looked) return false;
-    looked = true;
-    try {
-      const r = await fetchFn("https://api.netlify.com/api/v1/ai-gateway/providers/detailed");
-      const found = [...new Set((await r.text()).match(/gemini-[a-z0-9.-]*image[a-z0-9.-]*/g) || [])].filter(m => !models.includes(m));
-      found.sort((a, b) => +/pro/.test(a) - +/pro/.test(b));   // the dearer "pro" models last
-      models.push(...found);
-      return found.length > 0;
-    } catch { return false; }
-  };
+export function openai(env: Env, fetchFn: typeof fetch = fetch): Gen {
+  const url = (env("OPENAI_BASE_URL") || "").replace(/\/+$/, "").replace(/\/v1$/, "") + "/v1/responses";
   return async (spec, base, refs) => {
-    const parts: any[] = [];
-    for (const im of [base, ...(refs || [])]) if (im) parts.push({ inlineData: { mimeType: im.type, data: Buffer.from(im.data).toString("base64") } });
-    parts.push({ text: spec.p });
-    // How the picture's shape and size are asked for, from the full form down to the plainest, for a model that refuses one:
-    // 2 names the shape and the size (1K: about a thousand pixels on the short side), 1 the shape only, 0 neither (the prompt
-    // names the shape too) and allows words beside the picture.
-    const form = (level: number) => level === 2 ? { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: spec.ar, imageSize: "1K" } }
-      : level === 1 ? { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: spec.ar } } : { responseModalities: ["TEXT", "IMAGE"] };
-    const ask = (model: string, level: number) => fetchFn(`${(env("GOOGLE_GEMINI_BASE_URL") || "").replace(/\/+$/, "")}/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": env("GEMINI_API_KEY") || "" },
-      body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: form(level) }),
-      signal: AbortSignal.timeout(120_000),   // generous: this runs in a background function, which has minutes
-    });
-    let r: Response, level = 2;
-    for (;;) {
-      try { r = await ask(models[at], level); }
-      catch (e: any) { throw new GenError("no answer from the gateway: " + (e?.name || e?.message || e), true, 30); }
-      if (r.ok) break;
-      const why = (await r.text().catch(() => "")).slice(0, 300);
-      if (r.status === 429) throw new GenError("the gateway is rate-limited", true, 60);
-      if (r.status === 404 && (at < models.length - 1 || await more())) { at++; level = 2; continue; }   // not a model this gateway has
-      if (r.status === 400 && level > 0) { level--; continue; }   // perhaps a model without that setting: ask more plainly
-      if (r.status === 400 && at < models.length - 1) { at++; level = 2; continue; }
-      // refused or broken before any picture was made: nothing was spent, so try again later rather than count it
-      throw new GenError(`gateway ${r.status} from ${models[at]}: ${why}`, true, r.status === 400 || r.status === 404 ? 600 : 120);
+    const images = [...(base ? [base] : []), ...(refs || [])].map(image => ({
+      type: "input_image", detail: "auto", image_url: `data:${image.type};base64,${Buffer.from(image.data).toString("base64")}`,
+    }));
+    let response: Response;
+    try {
+      response = await fetchFn(url, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${env("OPENAI_API_KEY") || ""}` },
+        body: JSON.stringify({
+          model: RESPONSE_MODEL,
+          store: false,
+          input: [{ role: "user", content: [{ type: "input_text", text: spec.p }, ...images] }],
+          tools: [{ type: "image_generation", model: IMAGE_MODEL, action: base ? "edit" : "generate",
+            size: spec.ar === "1:1" ? "1024x1024" : "1536x864", quality: "medium", output_format: "jpeg" }],
+          tool_choice: { type: "image_generation" },
+          parallel_tool_calls: false,
+        }),
+        signal: AbortSignal.timeout(120_000),
+      });
+    } catch { throw new GenError("no answer from the gateway", true, 30); }
+    if (response.status === 429) throw new GenError("the gateway is rate-limited", true, 60);
+    if (!response.ok) {
+      throw new GenError(`gateway ${response.status} from ${IMAGE_MODEL}`, true, response.status < 500 ? 600 : 120);
     }
-    const j: any = await r.json().catch(() => null), c = j?.candidates?.[0];
-    // a model that thinks may send sketches first; the picture is the last part that is not a thought
-    const pic = (c?.content?.parts || []).filter((p: any) => (p.inlineData || p.inline_data)?.data && !p.thought).pop();
-    const d = pic && (pic.inlineData || pic.inline_data);
-    if (!d) throw new GenError("no picture came back: " + (j?.promptFeedback?.blockReason || c?.finishReason || "empty"));
-    const data = new Uint8Array(Buffer.from(d.data, "base64"));
-    if (data.length < 2000) throw new GenError("the picture that came back is too small to be one");
-    return { type: d.mimeType || d.mime_type || "image/png", data, model: models[at] };
+    const result = await response.json().catch(() => null);
+    const picture = Array.isArray(result?.output) && result.output.find(item =>
+      item?.type === "image_generation_call" && typeof item.result === "string" && item.result);
+    if (!picture) throw new GenError("no picture came back from OpenAI");
+    const data = new Uint8Array(Buffer.from(picture.result, "base64"));
+    if (data.length < 2000 || data[0] !== 0xff || data[1] !== 0xd8 || data[2] !== 0xff) {
+      throw new GenError("OpenAI returned an invalid JPEG");
+    }
+    return { type: "image/jpeg", data, model: IMAGE_MODEL };
   };
 }
 

@@ -235,6 +235,13 @@
    ]}
  ],
  "dates": [
+  {"id": "june_d_after_hours", "plan": "bar", "scene": [
+   {"bg": "bar", "h": 23, "who": [["june", "up"]], "cap": "The Low End has a karaoke sign-up sheet and one working microphone. June orders ginger ale. Under the stage light she grins at a handwritten flyer.", "say": [["june", "Kiss the Champ. Five bucks to guess my weight. Nia wrote this shit without asking me."], ["you", "Are you going to make her take it down?"], ["june", "Nah. I'm adding a line. Loser has to spar."]]},
+   {"bg": "bar", "h": 0, "who": [["june", "flat"]], "cap": "June misses the high note by a mile and bows anyway. Back in the booth, her ginger ale has gone flat.", "say": [["june", "I can lose a fight in front of five hundred people. I hate being somebody's little secret in front of five."], ["june", "If I take your hand right here, are you going to let go when somebody looks?"]]}
+  ], "ch": [
+   {"t": "Take her hand", "fx": {"b": 3, "t": 3}, "r": "You take her hand under the dead stage light. Two people look. June looks right back until they suddenly remember their drinks."},
+   {"t": "Say you need a minute and ask her to walk", "fx": {"t": 1}, "r": "She says a minute is fine if you actually take it. Out by the curb, you talk until the bouncer turns off the light."}
+  ]},
   {"id": "june_d_first", "plan": "first", "scene": [
    {"bg": "rest", "h": 20, "who": [["june", "flat"]], "cap": "June shows up to Marisol's in a jacket that is very clearly Nia's and boots that are very clearly her own. She sits with her back to the wall and reads the menu like a fight contract.", "say": [["june", "Why is the bread free. What's the catch."], ["you", "No catch. It's bread."]]},
    {"bg": "rest", "h": 21, "who": [["june", "up"]], "cap": "She eats the bread. All of it. Then she tells you about her first pro fight, when she threw up in a bucket before the walkout and knocked the woman out in forty seconds.", "say": [["june", "I've never told anybody about the bucket. You've got a face people tell things to. It's annoying."]]},

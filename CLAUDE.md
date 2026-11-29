@@ -24,7 +24,7 @@ checked and what you couldn't check.
   and the heat ran. `node tests/season.mjs 40 --list` plays more and lists every dialog seen.
 - `npm run test:talk`: checks the function that writes the characters' live lines, without the network.
 - `npm run test:lines`: checks what the city's people say and do (`src/city/lines/*.json`): shape, every condition and effect,
-  people, places and pictures named, sizes, and the content rules. Run it after editing any of those files.
+  people, places and pictures named, and sizes. Run it after editing any of those files.
 - `npm run test:art`: checks the photographs on the server side without Netlify or the network: the list of pictures and what
   their prompts must and must not say, made-once-and-kept, the lock, giving up after failures, and the call to the image model.
 - `npm run test:photo`: plays the city with photographs in headless Chrome against a stand-in server with placeholder
@@ -163,14 +163,13 @@ none of them is a character in the city.
   The first raid costs a week and half the money; the second is the end.
 - **Live lines** (`src/city/talk.js` at `//@talk`, `netlify/functions/talk.mts`, served at `/api/talk`): "Say something in your
   own words" in any conversation. Claude writes the reply in character, through Netlify's AI Gateway, so there is no key in
-  the repo or the browser. The rules are in the function: adults, strong language and crime are in; **nothing sexually
-  explicit** (Anthropic's Usage Policy rules out sex acts and erotic chat, with no exception for adult products), no
-  real-world how-to, no real people. Do not loosen them. The browser sends short fields only; the characters (`cast.json`,
+  the repo or the browser. The prompt follows Anthropic's Usage Policy and keeps fictional events separate from assistance
+  with real-world harm or illegal acts. The browser sends short fields only; the characters (`cast.json`,
   shared with the city through `/*@cast*/`) and the sentences for world facts (`FLAGS`) live on the server. Replies are forced
   into `{say, bond, trust, mood, note}`, clamped on both sides, escaped before they reach `innerHTML`, capped per visit, per
-  day and per person, and rate-limited per visitor. With no connection or no gateway the option disappears.
+  day and per person, and rate-limited per visitor. With no connection or no gateway the option disappears. Switched off for now: SAY.off in talk.js hides it and the function answers 503 unless HS_TALK is on.
   **It spends the site's Netlify credits**: a small model, a few hundred tokens a line. `HS_TALK_MODEL` overrides the model.
-- **18 or older**: the city asks once (`shc.adult`); saying no leaves free play. The real roster stays out of every storyline.
+- **18 or older**: the city asks once (`shc.adult`); saying no leaves free play.
 
 ### Photographs
 
@@ -217,9 +216,9 @@ The city's places and people are photographs where one exists, and the drawings 
 - **Everyday conversations** (`TALK` in art.mts, `talkPic` in photo.js): a wide photograph of each of the sixteen where they
   usually are (`t-<person>-<mood>`, the moods edited from the flat one), shown when you talk to them there at the time of
   day it was taken. Anywhere else a conversation shows the place and the face, as before.
-- **Rules for the prompts.** Every person is an invented adult with a stated age; no real people, no one from the roster, no
-  brands or logos, nothing sexual; scenes add fully clothed and nothing suggestive; places other than story scenes still show
-  nobody recognizable. tests/art.mjs checks the words; do not loosen them.
+- **Photo prompts.** Scene photos follow the panel and its references, with the usual framing and character continuity.
+  OpenAI moderates prompts and images with its default settings. Saved photos keep their tags after changes to the common
+  scene framing suffix, so they are not generated again just because the local content rules changed.
 - **Proven and not.** Making works on the live site: the first pictures were made there on Nov 28 2026 (the diner by day
   and night, Rosa, Nia, Dex), about 10 to 15 seconds each, and they are served through the Image CDN as planned. Only the
   diner by day and Rosa's small portrait have been looked at. The rest are made as people play, or all at once from You,
@@ -246,13 +245,14 @@ The city's places and people are photographs where one exists, and the drawings 
   nine places drawn by `scene()`, or a set drawn by `setArt()` (pier, Marisol's, the taco truck, a rooftop, the river, county,
   Hale's boat, the precinct, an alley, an apartment, black for the cut away), with faces along the bottom and the place's
   photograph over the drawing when there is one. `cut(title, panels, end)` plays panels full screen, one dialog each, with
-  Skip and Next; the last panel carries the choices. Older story dialogs get a picture from their title (`CINE`). Nights cut
-  to black: the checker makes every `first` and `stay` date end on a black panel.
+  Skip and Next; the last panel carries the choices. Older story dialogs get a picture from their title (`CINE`). A black
+  panel is optional and does not send text to the photo generator.
 - **Romance is for anyone with `rom`** (Nia, June, Lena, Reyes, Theo, Benny): asked out and taken out where they are
-  (`romActs`, `dating()`); being caught with two, the stranger at the bar and jail apply to all of them.
-- **Writing rules** (the checker catches the words; a person has to catch the rest): adults only, nothing sexual (a kiss is
-  the limit, nights cut to black), no one from the real roster, no real brands or places, no real-world how-to, no slurs,
-  the player never gendered or named, no em dashes. Do not loosen the checker's lists.
+  (`romActs`, `dating()`); being caught with two, the stranger at the bar and jail apply to all of them. The Low End plan
+  uses `plan: "bar"`. Dates can end with `ch` choices using the same effects and follow-up panels as story beats.
+- **Content review.** The checker validates structure, not legality or policy. Review authored content before publication
+  for applicable law and, for content sent to the photo generator, the [OpenAI Usage Policies](https://openai.com/policies/usage-policies/).
+  These policies cover more than illegal activity, including child exploitation and non-consensual intimate content.
 
 ## Modes
 

@@ -615,7 +615,7 @@ const CITY=window.CITY={enter(){HS.city(true);host.hidden=false;render();host.sc
 const adult=()=>{try{return localStorage.getItem("shc.adult")==="1"}catch(e){return true}};
 function gate(){
   if(open()&&modal.cur&&modal.cur[0]!=="Adults only")MQ.unshift(modal.cur);
-  draw("Adults only","Side Hustle City is a crime story for adults: violence, drugs, strong language, and sex that cuts away. The racing on its own is for everybody.",[["I'm 18 or older",()=>{try{localStorage.setItem("shc.adult","1")}catch(e){}}],["Just the racing",()=>CITY.leave()]]);
+  draw("Adults only","Side Hustle City is a crime story for adults: violence, drugs, strong language, and sexual themes. The racing on its own is for everybody.",[["I'm 18 or older",()=>{try{localStorage.setItem("shc.adult","1")}catch(e){}}],["Just the racing",()=>CITY.leave()]]);
 }
 HS.city(true);host.hidden=false;if(!adult())gate();
 for(const i of root.querySelectorAll("#tabs [data-i]"))i.outerHTML=ico(i.dataset.i);$("phico").outerHTML=ico("phone");
