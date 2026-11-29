@@ -7,7 +7,7 @@
 // ../lib/art.mts. A picture's address carries its tag, which changes whenever its prompt does, so it can be cached for good.
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
-import { enabled, fetchImg, manifest } from "../lib/art.mts";
+import { enabled, fetchImg, manifest, dailyCap } from "../lib/art.mts";
 
 const env = (k: string): string | undefined => (globalThis as any).Netlify?.env?.get(k) ?? process.env[k];
 const fresh = { "cache-control": "no-store" };
@@ -18,7 +18,7 @@ export default async (req: Request, context: Context) => {
   const store = getStore({ name: "art", consistency: "strong" });
   const { tag, key } = context.params || {};
   try {
-    if (!key) return Response.json(await manifest(store, enabled(env)), { headers: fresh });
+    if (!key) return Response.json(await manifest(store, enabled(env), Date.now(), dailyCap(env)), { headers: fresh });
     const img = await fetchImg(store, String(tag), String(key));
     if (!img) return new Response("no such picture", { status: 404, headers: fresh });
     return new Response(img.data, { headers: {

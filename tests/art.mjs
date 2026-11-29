@@ -2,7 +2,7 @@
 // and what their prompts must and must not say, that each picture is made once and kept, that an edited picture waits for the
 // one it is made from, that a lock stops two makers, that failures stop being retried, and the call to the image model.
 //   npm run test:art
-import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, gemini, enabled, GenError} from '../netlify/lib/art.mts';
+import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, gemini, enabled, GenError, dailyCap} from '../netlify/lib/art.mts';
 const fail = [];
 const check = (ok, what) => { if (!ok) fail.push(what); console.log((ok ? '  ok   ' : '  FAIL ') + what); };
 
@@ -135,6 +135,24 @@ check(r.status === 200 && r.body.wait === 60 && g.calls.length === 5 && ![...st.
 mf = await manifest(st, true, now + 60_000);
 check(mf.note && mf.note.key === 'gym-day' && /rate-limited/.test(mf.note.why) && mf.note.ago === 60 && !mf.gone.length && !(await manifest(st, true, now + 2 * 36e5)).note, 'the latest failure is on the list for an hour, so it can be read without the logs');
 
+console.log("The day's limit");
+{
+  const s3 = new Store(), g3 = model(), D1 = Date.UTC(2026, 10, 29, 12), day = {store: s3, gen: g3, on: true, now: D1, cap: 2};
+  const a1 = await make('diner-day', day), a2 = await make('court-day', day), a3 = await make('pawn-day', day);
+  check(a1.body.made && a2.body.made && !a3.body.ok && a3.body.capped && a3.status === 200 && g3.calls.length === 2, 'with a limit of two a day, the third picture is not made and no call is paid for');
+  const m3 = await manifest(s3, true, D1, 2);
+  check(m3.today && m3.today.n === 2 && m3.today.max === 2 && !m3.ready['pawn-day'] && !m3.gone.length, 'the list says the day is spent: ' + JSON.stringify(m3.today));
+  check(!(await manifest(s3, true, D1)).today, 'with no limit the list says nothing about the day');
+  const a4 = await makeAll('diner-night', day);
+  check(!a4.body.ok && a4.body.capped && g3.calls.length === 2, 'a picture edited from one that exists is held back too');
+  const a5 = await make('pawn-day', {...day, now: D1 + 864e5});
+  check(a5.body.made && g3.calls.length === 3 && (await manifest(s3, true, D1 + 864e5, 2)).today.n === 1, 'the next day it is made, and the count starts again');
+  const a6 = await make('gym-day', {...day, cap: 0}), a7 = await make('lake-day', {...day, cap: 0});
+  check(a6.body.made && a7.body.made, 'a limit of 0 is no limit');
+  const sent = [];
+  for (const [k, want] of [['HS_ART_DAILY', undefined], ['x', '40'], ['x', '0'], ['x', 'lots']]) sent.push(dailyCap(n => n === 'HS_ART_DAILY' ? want : undefined));
+  check(sent.join() === '150,40,0,150', 'HS_ART_DAILY sets the limit, 150 a day unless it says otherwise: ' + sent.join(', '));
+}
 console.log('Serving');
 st = new Store(); g = model();
 await make('diner-day', {store: st, gen: g, on: true}); await make('nia-flat', {store: st, gen: g, on: true});

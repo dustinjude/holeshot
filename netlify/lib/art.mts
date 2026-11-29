@@ -12,6 +12,7 @@
 //   to a time limit
 // - a picture that fails three times is left alone for a week, so a broken prompt cannot be retried forever
 // - HS_ART=off stops all making; pictures already kept are still served
+// - no more than HS_ART_DAILY new pictures a day (150 unless set; 0 for no limit)
 // - every person is an invented adult, described here and nowhere else; no real people, no brands, nothing sexual
 //
 // Both functions (art.mts serves, artmake.mts makes) and the test (tests/art.mjs) use this file. The store and the image
@@ -254,6 +255,11 @@ export const MODELS = ["gemini-3.1-flash-image", "gemini-2.5-flash-image"];
 type Env = (k: string) => string | undefined;
 export const gateway = (env: Env) => !!(env("GOOGLE_GEMINI_BASE_URL") && env("GEMINI_API_KEY"));
 export const enabled = (env: Env) => gateway(env) && (env("HS_ART") || "").toLowerCase() !== "off";
+// A day's limit on new pictures, so that a burst of players, or one press of "Make the rest now", cannot empty the account
+// in an afternoon: that took the whole site down once (Nov 29 2026). HS_ART_DAILY sets it; 0 means no limit. The day is UTC.
+export const dailyCap = (env: Env) => { const n = parseInt(env("HS_ART_DAILY") || "", 10); return Number.isFinite(n) && n >= 0 ? n : 150; };
+const dayKey = (now: number) => "day/" + new Date(now).toISOString().slice(0, 10);
+const spent = async (store: any, now: number): Promise<number> => +((await store.get(dayKey(now), { type: "json" }))?.n || 0);
 
 // Asks Gemini for one picture. With a base picture it is an edit of that picture. This is the request Google's own SDK
 // sends (the address under GOOGLE_GEMINI_BASE_URL, the key in x-goog-api-key, the same JSON), written out with fetch so the
@@ -324,7 +330,7 @@ const out = (status: number, body: Record<string, unknown>): Out => ({ status, b
 // being made right now (a picture counts as busy while the one it is edited from is being made); gone is those that have
 // failed too often, and anything edited from them; note is the latest failure. The city asks for this as it opens, and
 // every few seconds while it is waiting for a picture.
-export async function manifest(store: any, on: boolean, now = Date.now()): Promise<Record<string, unknown>> {
+export async function manifest(store: any, on: boolean, now = Date.now(), cap = 0): Promise<Record<string, unknown>> {
   const ready: Record<string, string> = {}, locked: string[] = [], failed: string[] = [];
   const { blobs } = await store.list();   // pictures, locks and failure notes together: a few hundred short names at most
   for (const b of blobs) {
@@ -341,7 +347,9 @@ export async function manifest(store: any, on: boolean, now = Date.now()): Promi
   const rest = Object.keys(CATALOG).filter(k => !ready[k]);
   const note = await store.get("note", { type: "json" });   // the latest failure, if it is from the last hour
   // rest is every picture not made yet, in the order they should be made (a picture after the one it is edited from)
-  return { on, total: Object.keys(CATALOG).length, ready, rest, busy: rest.filter(k => up(k, live)), gone: rest.filter(k => up(k, dead)),
+  // today: how many pictures have been made today against the day's limit, when there is one
+  const today = cap ? { n: await spent(store, now), max: cap } : undefined;
+  return { on, total: Object.keys(CATALOG).length, ready, rest, ...(today ? { today } : {}), busy: rest.filter(k => up(k, live)), gone: rest.filter(k => up(k, dead)),
     ...(note && now - note.t < 36e5 ? { note: { key: String(note.key), why: String(note.why), ago: Math.round((now - note.t) / 1000) } } : {}) };
 }
 
@@ -359,7 +367,7 @@ export async function fetchImg(store: any, tag: string, key: string): Promise<{ 
 //   {error:"gone"}                 it has failed too often; leave it alone
 //   {error:"off"}                  making is switched off
 // makeAll below is what the function calls: it keeps going until the picture asked for exists or cannot be made.
-export async function make(key: string, d: { store: any; gen: Gen; on: boolean; now?: number }): Promise<Out> {
+export async function make(key: string, d: { store: any; gen: Gen; on: boolean; now?: number; cap?: number }): Promise<Out> {
   if (typeof key !== "string" || !Object.hasOwn(CATALOG, key)) return out(400, { error: "unknown picture" });
   const { store } = d, now = d.now ?? Date.now(), spec = CATALOG[key], tag = tagOf(key), id = idOf(key);
   if (await store.getMetadata("img/" + id)) return out(200, { ok: true, key, tag });
@@ -377,6 +385,8 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
   const base = spec.from ? need.shift() : undefined;
   const fail = await store.get("fail/" + id, { type: "json" });
   if (fail && fail.n >= STRIKES && now - fail.t < REST_MS) return out(410, { error: "gone" });
+  // the day's limit: nothing more is made today, and the city is told so it stops asking
+  if (d.cap && await spent(store, now) >= d.cap) return out(200, { ok: false, wait: 3600, capped: true });
   // one maker at a time: the lock is taken only if nobody holds it, or if the holder is long past the time a function may run
   const mine = { t: now };
   let took = (await store.setJSON("lock/" + id, mine, { onlyIfNew: true })).modified;
@@ -390,6 +400,7 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
     const img = await d.gen(spec, base, need.length ? need : undefined);
     const bytes = img.data.buffer.slice(img.data.byteOffset, img.data.byteOffset + img.data.byteLength) as ArrayBuffer;   // Blobs takes an ArrayBuffer
     await store.set("img/" + id, bytes, { metadata: { type: img.type, model: img.model || "", at: new Date(now).toISOString() }, onlyIfNew: true });
+    await store.setJSON(dayKey(now), { n: await spent(store, now) + 1 }).catch(() => {});   // counted against the day's limit
     return out(200, { ok: true, key, tag, made: true });
   } catch (e: any) {
     const soft = e instanceof GenError && e.soft;
@@ -397,6 +408,7 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
     // the latest failure is kept where the list of pictures can show it, so a fault can be read without the function logs
     await store.setJSON("note", { t: now, key, why: String(e?.message || e).slice(0, 200) }).catch(() => {});
     if (soft) return out(200, { ok: false, wait: e.wait || 60 });
+    await store.setJSON(dayKey(now), { n: await spent(store, now) + 1 }).catch(() => {});   // an answer with no picture in it was paid for too
     const n = fail && now - fail.t < REST_MS ? fail.n + 1 : 1;
     await store.setJSON("fail/" + id, { n, t: now, why: String(e?.message || e).slice(0, 200) });
     return n >= STRIKES ? out(410, { error: "gone" }) : out(200, { ok: false, wait: 20 * n });
@@ -407,7 +419,7 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
 
 // Makes a picture and, first, whatever it is made from: a scene needs its place and up to three portraits, each of which may be
 // an edit itself, so it keeps going for up to eight pictures in one call.
-export async function makeAll(key: string, d: { store: any; gen: Gen; on: boolean; now?: number }): Promise<Out> {
+export async function makeAll(key: string, d: { store: any; gen: Gen; on: boolean; now?: number; cap?: number }): Promise<Out> {
   let r = await make(key, d);
   for (let i = 0; i < 8 && r.body.again; i++) r = await make(key, d);
   return r;

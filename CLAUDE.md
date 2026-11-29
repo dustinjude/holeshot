@@ -98,6 +98,9 @@ none of them is a character in the city.
   picking the stacks and stripping wrecks; yacht work, a charter and an exhibition ride; and at the club dancing (a level of
   its own, `dlvl`), dancing with someone, dance-offs, lessons from Seraphine, the door with Remy, promoting a night. Three
   more happenings (a second line past the court, a crawfish boil at the Yard, bounce night) and a seventh date plan, dancing.
+  The dance floor and the dance-off are played: `tapGame` in world.js puts a tap-on-the-beat game in the dialog (a ring
+  closes on a pad once a beat), with an ordinary button to skip it, after which the result is rolled as it used to be. Bots
+  and tests take the button. Not yet felt on a phone: the timing windows (105 ms perfect, 200 ms good) are a guess.
   The map (`mapBase`, `MXY`, `MH` in art.js) is three columns by five rows, 400 by 710.
 - The city is a full-screen layer over the race page. While it shows, `window.CITYON` is true and `frame()` and `key()`
   do nothing. The city never touches the game's internals: it calls `window.HS` (bridge.js) and nothing else.
@@ -136,8 +139,8 @@ none of them is a character in the city.
   to the **morning recap** (`EV.recap`, queued from `newDay`): yesterday's money, heat, people, the radio, today's happening
   and the top of the list. Quiet synth sounds go with them; the speaker button in You turns them off (`shc.snd`).
 - **Next up** (`goals()` in ui.js, `GL` once per render): race day, promises, texts, rent, Sal, a clip to post, today's
-  happening, story beats waiting elsewhere (actions added with `hot` 2 in `A()`), the aim, and a nudge when nothing is
-  pressing. It drives the "Next" line on Here, the list under the map and the map's markers.
+  happening, story beats waiting elsewhere (actions added with `hot` 2 in `A()`), up to two beats that are ready but not
+  on this hour with where and when they will be (`beatsSoon`), the aim, and a nudge when nothing is pressing. It drives the "Next" line on Here, the list under the map and the map's markers.
 - **Side hustles** (hustle.js): **Clout** (`S.cl`): races, drag wins, fights, getaways, the court and stunt sessions at the
   Lake make clips (`clip`); posting one (`post`) brings followers (bigger the better the clip, sometimes viral; a getaway
   clip brings heat), and invented sponsors (`SPON`) sign you at follower thresholds and pay every rent day while you keep
@@ -203,8 +206,9 @@ The city's places and people are photographs where one exists, and the drawings 
   `art`, which deploy previews and the live site share. **This spends the site's Netlify credits**: about 7 cents a picture,
   about $88 for all of them, once (about 226 had been made by Nov 29 2026, when the account's credits ran out and the
   whole site answered 503 "Usage exceeded" until more were added: check that before anything else if the site is down). The guard rails are in the lib: only listed pictures, each once, a lock, three paid-for answers
-  with no picture in them and a picture is left alone for a week, and `HS_ART=off` stops all making (kept pictures are still
-  served). A request the gateway refuses or cannot take costs nothing and is simply tried again later; if the listed models
+  with no picture in them and a picture is left alone for a week, no more than `HS_ART_DAILY` new pictures a day (150 unless
+  set, 0 for no limit; the city is told through `today` in the list and stops asking), and `HS_ART=off` stops all making
+  (kept pictures are still served). A request the gateway refuses or cannot take costs nothing and is simply tried again later; if the listed models
   are ever retired, the function asks the gateway which picture models it has.
 - **How they are served.** `GET /api/art` (art.mts) says which exist, which are still to make, are being made, or have been
   given up on, and carries the latest failure (`note`) for an hour: open that address to see why pictures are not coming. A picture's
