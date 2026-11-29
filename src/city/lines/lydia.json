@@ -1,0 +1,31 @@
+{
+ "greet": {
+  "0": {"up": ["‘I’m Lydia. Whatever you heard about the floor, it's only half sunk.’"], "flat": ["Lydia checks you out over the top of her glasses. ‘What can I do for you?’"], "down": ["‘If it's a bill, put it with its friends.’"]},
+  "1": {"up": ["‘You again. If you keep showing up, I might start relying on it.’"], "flat": ["Lydia doesn't stop counting, but she leaves a finger on the page for you."], "down": ["‘I can't be charming and do arithmetic at the same time tonight.’"]},
+  "2": {"up": ["‘If they ask, tell them I've always been this reasonable.’"], "flat": ["Lydia puts the pencil down with the point facing her. ‘Go on.’"], "down": ["‘Ask me how I am again when I've put the money away.’"]},
+  "3": {"up": ["‘Pour yourself something. If you offer me mine in that glass I'll know you forgot which one is cracked.’"], "flat": ["Lydia lets you see the tide mark under the counter."], "down": ["‘Don't tell me it'll work out. Just keep me company while I figure out if it can.’"]}
+ },
+ "chats": [
+  {"id": "lydia_watermark", "ask": "Ask about the old waterline", "st": 0, "line": "Up to my elbows behind the bar. Higher in the dressing room. Every time somebody wants me to paint it over I tell them to buy the paint themselves.", "opts": [
+   {"t": "Ask why she kept the mark", "fx": {"b": 4, "t": 2}, "r": "‘People think it's memorial. Some of it is. Some of it is so I'll know how high to put the damn light switches.’"},
+   {"t": "Tell her she doesn't owe anyone a clean wall", "fx": {"b": 2}, "r": "She looks at the wall. ‘Good. I can afford not to clean it.’"}
+  ]},
+  {"id": "lydia_payday", "ask": "Ask how payday works", "st": 1, "line": "The crew gets paid first and nobody pays me for the privilege of working here. This shocks some of the people who call themselves businessmen.", "opts": [
+   {"t": "Ask how she keeps the place afloat", "fx": {"b": 3, "t": 3}, "r": "Lydia slides you a fresh sheet of paper and starts writing numbers. For once she doesn't round up."},
+   {"t": "Tell her that shouldn't be unusual", "fx": {"b": 4}, "r": "‘No. It shouldn't.’ She sounds less tired when she says it back to you."}
+  ]}
+ ],
+ "beats": [
+  {"id": "lydia_housecut", "at": "vesper", "h": [22, 4], "label": "The House Cut · Who gets a say", "title": "The House Cut · Who gets a say", "sub": "Lydia needs to answer the offer", "when": {"flag": "vesper_terms"}, "scene": [
+   {"bg": "vesper", "h": 23, "who": [["lydia", "down"], ["jules", "flat"]], "cap": "The sponsor's contract sits by the bell. The roof leaks into a bucket above the word publicity. Jules pulls up a chair. Lydia pushes the contract into the middle of the table.", "say": [["lydia", "We can turn him down in front of the whole floor and ask them to come back for a benefit, or keep it in the family and open the books to the crew. He's not getting the film. Which trouble do we want?"]]}
+  ], "ch": [
+   {"t": "Back a benefit show, with no recording", "fx": {"flag": "vesper_benefit", "rep": 4, "b": 5, "t": 3, "bk": {"jules": 3}, "mem": "Helped keep the benefit live and off camera"}, "r": "Lydia writes ‘No Cameras’ twice as big as the date. Jules writes the first name on the bill herself. The sponsor takes the empty camera bag and leaves without saying goodbye."},
+   {"t": "Back a private meeting with the whole crew", "fx": {"flag": "vesper_crew", "b": 4, "t": 7, "tk": {"jules": 3, "silas": 3}, "mem": "Backed opening the books to the people who work here"}, "r": "Lydia turns the ledger around. They drop an overpriced supplier and agree on a new crew rate: $75 a shift. Out on the water, something answers the bell. Silas doesn't get up to look."}
+  ]},
+  {"id": "lydia_benefit", "at": "vesper", "h": [22, 4], "label": "The House Cut · Pass the hat", "title": "The House Cut · Pass the hat", "sub": "The pier's benefit is on", "when": {"flag": "vesper_benefit", "since": {"vesper_benefit": 1}}, "scene": [
+   {"bg": "vesper", "h": 23, "who": [["lydia", "up"], ["jules", "up"]], "cap": "The benefit opens with Jules and a live trumpet. The coat rack fills twice, then the bucket by the door. Under the chalkboard rules someone has tacked up an old photo of the building, faces and all.", "say": [["lydia", "Well. Now we can afford to keep being stubborn."]]}
+  ], "ch": [
+   {"t": "Stay for the curtain call", "fx": {"mood": 12, "b": 3, "memk": {"jules": "Came back to see the pier benefit"}}, "r": "Jules doesn't leave the stage till the trumpet player gets his own bow. Lydia rings the bell exactly once."}
+  ]}
+ ]
+}

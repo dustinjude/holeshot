@@ -754,6 +754,23 @@
   {"id":"nia_c_n3","st":0,"when":{"at":"bar"},"ask":"\"What's with the cake on the bar?\"","line":"\"King cake. Carnival season, there's one on the bar every night till it's over.\" Nia cuts you a piece without asking. \"House rule: find the little plastic baby in your slice, and you buy the next cake. Carol has had the baby four years running and has never bought a cake. She says it's luck. Carol doesn't have luck. Carol has hands.\"","opts":[{"t":"Eat the slice, carefully","r":"No baby. Purple sugar on your fingers and a ribbon of cinnamon gone a little stale in the bar air, and it's still the best thing you've eaten today. \"Next time,\" Nia says, like a threat.","fx":{"b":2,"food":10}},{"t":"\"What's Carnival like from behind a bar?\"","r":"\"Three weeks of doubles. Beads in the drains, glitter in the limes, a tuba player asleep in the bathroom.\" She says it like a complaint and looks like a kid describing a birthday. \"Best tips of the year. The coffee can gets fat.\"","fx":{"b":3,"t":1}},{"t":"\"You cut that so I'd get the baby.\"","r":"\"I would never.\" She would. She watches you chew the whole slice with her chin on her fist, and looks honestly let down when you swallow.","fx":{"b":3}}]}
  ],
  "beats": [
+  {"id": "nia_waterline", "at": "bar", "h": [18, 4], "label": "The Waterline · The other roll call", "title": "The Waterline · The other roll call", "sub": "Play the tape for Nia", "when": {"flag": "waterline_tape"},
+   "scene": [
+    {"bg": "bar", "h": 21, "who": [["nia", "down"]], "cap": "Nia unplugs the jukebox. On the tape a younger version of her asks who needs dry socks. She lets that voice run for a few seconds. The first time it cracks, she switches it off.", "say": [["nia", "They told us to go home. Some of us didn't have a damn home left. Afterward the city filed a report that said the place was empty."]]},
+    {"bg": "bar", "h": 21, "who": [["nia", "flat"]], "cap": "She puts a second, blank cassette on the bar, then stops herself from sliding it over.", "say": [["nia", "Seraphine ran the roll call. If she wants something played, let it be her voice now, not those people then. She's at the Tide Room from ten. You can tell her I said that, if you can look her in the eye when you do."]]}
+   ],
+   "ch": [
+    {"t": "Ask what she wants people to hear", "fx": {"flag": "waterline_witness", "b": 3, "t": 2, "mem": "Asked what she wanted the city to hear"}, "r": "‘That we kept each other alive.’ Nia pushes both cassettes across. ‘And that staying alive isn't the same as being all right.’"},
+    {"t": "Promise the old tape stays private", "fx": {"flag": "waterline_witness", "t": 4, "mem": "Promised not to air the names on the old tape"}, "r": "Nia slides over the blank cassette first. ‘Good. Nobody on the old one agreed to be anybody's evidence.’ Then she hands you back the original."}
+   ]},
+  {"id": "nia_waterline_public", "at": "bar", "h": [18, 4], "label": "The Waterline · The morning edition", "title": "The Waterline · The morning edition", "sub": "See what the city heard", "when": {"flag": "waterline_public", "since": {"waterline_public": 1}},
+   "scene": [
+    {"bg": "bar", "h": 19, "who": [["nia", "up"]], "cap": "The paper gave Seraphine three inches on page seven. Nia taped all three above the till. The city is reviewing its records. Four people have come in tonight to say they remember the shelter, too.", "say": [["nia", "One man remembered the socks. I didn't remember his face till he said that. Then I did."]]}
+   ],
+   "ch": [
+    {"t": "Stay with her for a while", "fx": {"b": 6, "t": 3, "mood": 5, "hrs": 1, "mem": "Stayed while she read the shelter story again"}, "r": "Nia puts the jukebox back on. She picks something she used to hate because the man who remembered the socks used to sing it. She lets you sit with her through the whole song."},
+    {"t": "Let her have the moment to herself", "fx": {"t": 3, "mem": "Gave her space after the shelter story ran"}, "r": "You leave her with the clipping and the quiet. From the sidewalk you watch her take it down, fold it carefully, and put it in her own pocket."}
+   ]},
   {
    "id": "nia_close",
    "at": "bar",

@@ -90,6 +90,18 @@ const AIR=["Ninety-four today and a heat index nobody wants to hear. Storms afte
 
 function worldActs(at,add){
   const w=S.w,ch=lvl("charm"),wr=lvl("wrench"),dr=lvl("drive"),fi=lvl("fight");
+  if(at==="vesper"&&isOpen(L.vesper.o,S.h)){
+    const night=nite(),show=S.h>=22||S.h<4,shift=S.h>=21||S.h<3,payRate=flagOn("vesper_crew")?75:65;
+    add("Catch Jules's stage set",w.vesperShow===night?"seen tonight":show?"$15 · 1 hr · mood boost":"first set at 10pm",show&&w.vesperShow!==night&&S.cash>=15&&S.en>=8,()=>{
+      const hour=S.h;w.vesperShow=night;S.cash-=15;tick(1);if(S.over)return;
+      S.mood=cl(S.mood+14);
+      cut("Jules's stage set",[{bg:"vesper",h:hour,o:{closed:false},cap:"The lights go down on a room that knows when to shut up. Jules works the pole through a slow trumpet number, sheds her sequined jacket on the break, and catches the last beat on one heel. The applause starts before the lights come up."}],[["Back to the floor",0]]);
+    });
+    add("Work a stage crew shift",w.vesperShift===night?"worked tonight":shift?$$(payRate)+" pay · 2 hrs · 18 energy needed":"too late for a shift",shift&&w.vesperShift!==night&&S.en>=18,()=>{
+      w.vesperShift=night;tick(2);if(S.over)return;S.cash+=payRate;S.en=cl(S.en-10);xp("wrench");meet("silas");bond("silas",3);trust("silas",2);
+      log("You catch a slipping followspot and fix a chair somebody swore was fine. Silas pays you "+$$(payRate)+" and writes your name on next week's crew sheet.");
+    });
+  }
   if(at==="home"&&w.fish>0)add("Fry up your catch",w.fish+" fish in the cooler · 1 hr",true,()=>{w.fish--;S.food=cl(S.food+60);S.mood=cl(S.mood+6);tick(1);log("Cornmeal, hot oil, a paper towel for a plate. You caught this. It tastes like it.")});
 
   if(at==="wash"){

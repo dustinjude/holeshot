@@ -155,6 +155,15 @@
    ]}
  ],
  "beats": [
+  {"id": "remy_waterline", "at": "club", "h": [20, 5], "label": "The Waterline · A voice in the rain", "title": "The Waterline · A voice in the rain", "sub": "Remy has a tape for the Low End", "when": {"st": 0, "day": 2},
+   "scene": [
+    {"bg": "club", "h": 22, "who": [["remy", "down"]], "cap": "Rain marches down the cannery wall. For once Remy isn't selling the night. He's holding a cassette by its edges. On the label, in blue ink: ALL PRESENT.", "say": [["remy", "They used this place as a shelter the night the levee went. That's the roll call. What the city filed says nobody was here."]]},
+    {"bg": "club", "h": 22, "who": [["remy", "flat"]], "cap": "He presses play. Sixteen people answer to their names. Then someone knocks three times. Remy stops the tape. From inside the cannery comes a fourth knock.", "say": [["remy", "Nia was here that night. Take it to the Low End. Let her decide whether she wants to hear it."]]}
+   ],
+   "ch": [
+    {"t": "Promise to take it straight to Nia", "fx": {"flag": "waterline_tape", "t": 3, "mem": "Trusted you with the shelter tape"}, "r": "Remy slips you the cassette, wrapped in a clean handkerchief. ‘The Low End. Nia's behind the bar from six.’"},
+    {"t": "Ask whose voice he's listening for", "fx": {"flag": "waterline_tape", "b": 3, "mem": "Asked who he was still listening for"}, "r": "‘My brother. He made it out. That's not the part I can't explain.’ Remy folds the cassette in a handkerchief and gives it to you. ‘Nia's at the Low End from six.’"}
+   ]},
   {"id": "remy_rope", "at": "club", "h": [20, 5], "label": "The line at the Tide Room", "sub": "a big man is working it", "hrs": 1, "when": {"st": 0, "day": 2},
    "scene": [
     {"bg": "club", "h": 22, "who": [["remy", "up"]], "cap": "The old cannery at ten at night: purple neon on wet brick and a line down the wall to the corner. At the rope a huge man in a brocade vest stands on the rung of a stool with his arms wide, selling the building to the people already waiting to get into it.", "say": [["remy", "Brass on the stage and ice in the glass! A floor with spring and a queen with class! Sundown to sunup, friends: the night is in there and you are out here. Explain yourselves!"]]},

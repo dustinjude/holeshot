@@ -1,0 +1,25 @@
+{
+ "greet": {
+  "0": {"up": ["Step on the left side. I just fixed the right."], "flat": ["Silas gives you one nod. He makes the next one cost a conversation."], "down": ["Give me a second. I'm listening to something."]},
+  "1": {"up": ["You're getting the hang of coming in without an announcement."], "flat": ["Silas pulls out the second chair with his heel."], "down": ["Some nights I'm glad nobody expects much out of me but the door."]},
+  "2": {"up": ["You can sit. You can also tell me that stair sounds brand new."], "flat": ["Silas hands you the second cup without asking."], "down": ["Have a seat. The quiet'll do with two of us."]},
+  "3": {"up": ["If I ever get used to seeing you, do me the favor of coming in another door."], "flat": ["Silas saves the chair that doesn't pitch forward."], "down": ["I won't ask you to stay. I'd be grateful if you did."]}
+ },
+ "chats": [
+  {"id": "silas_bell", "ask": "Ask about the brass bell", "st": 0, "line": "Old supper club used it to call the boat back. Now Lydia rings it when she needs a word with me. Different boat, I guess.", "opts": [
+   {"t": "Ask what it sounds like from the water", "fx": {"b": 4, "t": 2}, "r": "Silas looks out through the glass. ‘Closer than it ought to.’"},
+   {"t": "Tell him it makes a fine doorbell", "fx": {"b": 2}, "r": "‘It does. Don't ring it to find out.’"}
+  ]},
+  {"id": "silas_after", "ask": "Ask who gets the empty chair", "st": 1, "line": "There was a second deckhand on my boat. She always wanted the view. So I keep her the damn view.", "opts": [
+   {"t": "Leave the chair where it is", "fx": {"b": 5, "mem": "Understood why he keeps the chair empty"}, "r": "Silas goes back to the door. He trusts you to leave the chair alone."},
+   {"t": "Ask what she was like", "fx": {"b": 3, "t": 2}, "r": "‘Better at knots. Worse at cards. We were even.’"}
+  ]}
+ ],
+ "beats": [
+  {"id": "silas_housecut", "at": "vesper", "h": [22, 4], "label": "The House Cut · A camera at the door", "title": "The House Cut · A camera at the door", "sub": "Silas has a bag he won't check", "when": {"st": 0, "day": 2}, "scene": [
+   {"bg": "vesper", "h": 22, "who": [["silas", "flat"]], "cap": "A sponsor leaves a little black camera bag by the rope. Silas leaves it there. Behind him the brass bell swings, but there isn't enough wind in the room to move a napkin.", "say": [["silas", "He'll cover the pier repairs if we put the acts online. He can afford to ask like it's nothing. Go find Jules. Ask her what it costs."]]}
+  ], "ch": [
+   {"t": "Go hear Jules out", "fx": {"flag": "vesper_camera", "t": 2}, "r": "Silas unhooks the rope. The bell goes still the instant you step through."}
+  ]}
+ ]
+}

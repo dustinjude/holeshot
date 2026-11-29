@@ -26,8 +26,9 @@ scrap:{n:"Hutch's Yard",s:"The Yard",x:335,y:262,c:"#a8632e",o:[7,18],d:"Boats t
 market:{n:"Night Market",x:60,y:362,c:"#d9662e",o:[17,1],d:"Stalls and smoke under the overpass after dark, where the neighborhood met before the highway came. Mama Lu's noodles, boiled crawfish, and anything else if you ask right."},
 club:{n:"The Tide Room",s:"Tide Room",x:200,y:362,c:"#7b3fd1",o:[20,6],d:"The dance club in the old cannery, open dusk to dawn. Bounce in the floor, brass off the street, Remy on the rope, and a rumor about the staff."},
 walk:{n:"The Boardwalk",s:"Boardwalk",x:200,y:462,c:"#e0a13a",o:[6,24],d:"Planks along the lakefront: an arcade, a rail to fish from, a busker, a fortune machine that's never wrong enough."},
-marina:{n:"Crown Point",x:335,y:462,c:"#e9e3d2",o:[7,22],d:"The yacht club on the lake. White hulls, a dress code, and a dockmaster who notices everything."}};
-const WHO={diner:"rosa",bar:"nia",pawn:"sal",garage:"tommy",gym:"june",lake:"marcus",docks:"dex",wash:"winnie",walk:"ozzie",market:"lu",scrap:"hutch",marina:"ines",club:"cass"};
+marina:{n:"Crown Point",x:335,y:462,c:"#e9e3d2",o:[7,22],d:"The yacht club on the lake. White hulls, a dress code, and a dockmaster who notices everything."},
+vesper:{n:"Vesper Pier",x:200,y:558,c:"#b74b62",o:[21,4],d:"An adults-only strip club at the end of the boardwalk, in a supper club the lake never quite took. Cash tips, no cameras, and a brass bell nobody rings after closing."}};
+const WHO={diner:"rosa",bar:"nia",pawn:"sal",garage:"tommy",gym:"june",lake:"marcus",docks:"dex",wash:"winnie",walk:"ozzie",market:"lu",scrap:"hutch",marina:"ines",club:"cass",vesper:"lydia"};
 // The eight people of the city: what they are, the line for each mood, what they tell you as they come to trust you, and how
 // they talk. Kept in cast.json so the function that writes their live lines (netlify/functions/talk.mts) reads the same people.
 const P=/*@cast*/null;
@@ -38,7 +39,8 @@ const TIES=[["rosa","tommy",1],["rosa","kow",.6],["rosa","nia",.6],["rosa","sal"
  ["lu","benny",.7],["lu","rosa",.5],["lu","sal",-.5],["lu","cass",.3],["hutch","tommy",-.3],["hutch","marcus",.5],["hutch","lena",.4],["ines","theo",.6],["ines","crane",-.3],["ines","lena",-.4],
  ["crane","sal",.4],["crane","marcus",.3],["crane","pike",-.5],["cass","nia",.5],["cass","dex",.3],["cass","carol",.4],
  ["sera","cass",.7],["sera","remy",.8],["sera","june",.4],["sera","crane",-.4],["remy","cass",.7],["remy","carol",.5],["remy","kow",-.3],
- ["dell","dex",.4],["dell","lena",.4],["dell","reyes",-.8],["dell","kow",-.5],["amos","hutch",.7],["amos","rosa",.5],["amos","hale",.5],["amos","dell",-.3]];
+ ["dell","dex",.4],["dell","lena",.4],["dell","reyes",-.8],["dell","kow",-.5],["amos","hutch",.7],["amos","rosa",.5],["amos","hale",.5],["amos","dell",-.3],
+ ["lydia","jules",.8],["lydia","silas",.8],["jules","silas",.6],["jules","sera",.5],["silas","remy",.5],["lydia","nia",.5]];
 const STRAIGHT=["rosa","tommy","june","nia","theo","benny","reyes","winnie","ozzie","lu","ines","amos"],STREETP=["dex","marcus","sal","lena","fitz","carol","cass","hutch","dell","remy"];
 const STG={"-1":"Done with you",0:"Stranger",1:"Knows you",2:"Friend",3:"Close"},ROM=["","Flirting","Dating","Serious","Ex"];
 const SK={drive:"Riding",wrench:"Wrenching",charm:"Charm",fight:"Fighting"};
@@ -631,14 +633,14 @@ const CITY=window.CITY={enter(){HS.city(true);host.hidden=false;render();host.sc
 const adult=()=>{try{return localStorage.getItem("shc.adult")==="1"}catch(e){return true}};
 function gate(){
   if(open()&&modal.cur&&modal.cur[0]!=="Adults only")MQ.unshift(modal.cur);
-  draw("Adults only","Side Hustle City is a crime story for adults: violence, drugs, strong language, and sexual themes. The racing on its own is for everybody.",[["I'm 18 or older",()=>{try{localStorage.setItem("shc.adult","1")}catch(e){}}],["Just the racing",()=>CITY.leave()]]);
+  draw("Adults only","Side Hustle City is a crime story for adults: violence, drugs, strong language, sexual themes, and strip-club scenes. The racing on its own is for everybody.",[["I'm 18 or older",()=>{try{localStorage.setItem("shc.adult","1")}catch(e){}}],["Just the racing",()=>CITY.leave()]]);
 }
 HS.city(true);host.hidden=false;if(!adult())gate();
 for(const i of root.querySelectorAll("#tabs [data-i]"))i.outerHTML=ico(i.dataset.i);$("phico").outerHTML=ico("phone");
 const first=!S.log.length;if(first)log("Day 1. $200, a studio apartment and a bare ski. Rent's due on day 8. The first race weekend is day 5.");
 artLoad();render();
 if(!first&&!S.asp&&!S.over)aimPick();
-if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> are the twenty-eight who'll remember what you do.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
+if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> keeps track of who you've met and how they remember you.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
 if(first)aimPick();
 if(S.over)end(S.over);
 

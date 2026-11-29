@@ -127,7 +127,7 @@ function choiceOf(k,c,title,after,pre){
 // one twice running. Their own place's line (cast.json) is in the mix when you're there.
 // A line that only makes sense in one place is written {x, at} and said only there; SPOT is where the line in cast.json
 // belongs for people who keep hours in several places.
-const SPOT={pike:"diner",lena:"docks",hale:"docks",crane:"marina",wren:"walk",dell:"market",amos:"scrap",sera:"club",remy:"club"};
+const SPOT={pike:"diner",lena:"docks",hale:"docks",crane:"marina",wren:"walk",dell:"market",amos:"scrap",sera:"club",remy:"club",lydia:"vesper",jules:"vesper",silas:"vesper"};
 function greetOf(k){
   const p=pp(k),c=P[k],g=LN[k]&&LN[k].greet,st=Math.max(0,stage(k)),pool=(g&&g[st]&&g[st][p.mood]||[]).filter(x=>typeof x==="string"||inr(S.at,x.at)).map(x=>x.x||x);
   if(c.mood&&c.mood[p.mood]&&(SPOT[k]?SPOT[k]===S.at:WHO[S.at]===k||!Object.values(WHO).includes(k)))pool.push(c.mood[p.mood]);

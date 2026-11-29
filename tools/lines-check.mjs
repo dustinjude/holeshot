@@ -13,7 +13,7 @@ const args = process.argv.slice(2), STATS = args.includes('--stats');
 const files = args.filter(a => !a.startsWith('--'));
 const list = files.length ? files : readdirSync(DIR).filter(f => f.endsWith('.json')).map(f => join(DIR, f));
 
-const PLACES = ['home', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina'];
+const PLACES = ['home', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina', 'vesper'];
 const SETS = ['pier', 'rest', 'truck', 'roof', 'river', 'county', 'boat', 'office', 'alley', 'apt', 'black'];
 const FACEONLY = ['vance', 'ia', 'crew'];
 const PEOPLE = Object.keys(CAST), WHOK = [...PEOPLE, ...FACEONLY];

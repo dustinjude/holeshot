@@ -1,0 +1,34 @@
+{
+ "greet": {
+  "0": {"up": ["Jules looks you over. ‘Please tell me you're not here to request a song.’"], "flat": ["‘Hey. I'm Jules.’ She finishes the count she was keeping with her thumb."], "down": ["‘Give me a breath, honey.’ She takes two."]},
+  "1": {"up": ["‘Good. Somebody who can hold a conversation between the beats.’"], "flat": ["Jules moves her notebook over an inch. ‘That's as much as you're getting of the table.’"], "down": ["‘Don't make me guess what you want tonight.’"]},
+  "2": {"up": ["Jules points to the empty chair. ‘You earned the one that doesn't wobble.’"], "flat": ["‘You can read it,’ she says of the open notebook. ‘Don't turn the page.’"], "down": ["‘You can stay. I don't have a good line ready, though.’"]},
+  "3": {"up": ["‘There you are. I was about to start being charming to strangers.’"], "flat": ["Jules remembers where you left off, exactly."], "down": ["‘Sit somewhere I don't have to turn my head to see you.’"]}
+ },
+ "chats": [
+  {"id": "jules_count", "ask": "Ask why she counts the brass breaks", "st": 0, "line": "When the trumpet drops out, the room thinks the record is over. That empty beat is the only part nobody else gets to use.", "opts": [
+   {"t": "Ask what she does with the empty beat", "fx": {"b": 4, "t": 2}, "r": "‘Something I don't tell you about before the show.’ She grins."},
+   {"t": "Admit you always clap in the wrong place", "fx": {"b": 3}, "r": "‘Most people do. You're the first to confess.’"}
+  ]},
+  {"id": "jules_bet", "ask": "Ask about the practice-room fund", "st": 1, "line": "First and last month's rent, a mirror I didn't get out of somebody's trash, and a lock I paid for. That's the dream. Glamorous, right?", "opts": [
+   {"t": "Ask what she'll choreograph first", "fx": {"b": 5, "t": 2}, "r": "‘Something nobody has to tell me will sell.’ She opens the notebook to a page she hasn't shown you before."},
+   {"t": "Tell her a door of her own sounds good", "fx": {"b": 3, "t": 3}, "r": "‘It sounds like this.’ She closes the notebook, gently, then opens it when she's good and ready."}
+  ]}
+ ],
+ "beats": [
+  {"id": "jules_housecut", "at": "vesper", "h": [22, 4], "label": "The House Cut · Between sets", "title": "The House Cut · Between sets", "sub": "Jules has terms of her own", "when": {"flag": "vesper_camera"}, "scene": [
+   {"bg": "vesper", "h": 23, "who": [["jules", "down"]], "cap": "Jules unpins a price list from the noticeboard. Under it is a photo of the pier before the water came in. All the faces are in shadow except a woman the caption doesn't name.", "say": [["jules", "I strip on my stage because I say yes to that room, for that set. It doesn't mean I said yes to the whole damn internet. Tell Lydia I don't want her deciding alone. Neither do the others."]]}
+  ], "ch": [
+   {"t": "Ask if she wants to tell Lydia together", "fx": {"flag": "vesper_terms", "b": 5, "t": 3, "mem": "Offered to back the dancers without speaking for them"}, "r": "‘Yeah. I'll do the talking. You help me see it through.’ Jules takes the photo down and slips it in her notebook."},
+   {"t": "Offer to pass on her terms", "fx": {"flag": "vesper_terms", "t": 2}, "r": "‘Say I want everybody who works here at the table. Not just the people with money.’"}
+  ]}
+ ],
+ "dates": [
+  {"id": "jules_first", "plan": "first", "scene": [
+   {"bg": "vesper", "h": 3, "who": [["jules", "up"]], "cap": "After the last set, Jules turns two chairs toward the lake. The musicians are gone, the lights are up, and there's a bag of fries where the tip jar was.", "say": [["jules", "None of this is on the clock. I just wanted to see if we could sit together without the music telling us how."]]}
+  ], "ch": [
+   {"t": "Ask if you can kiss her", "fx": {"b": 4, "t": 2}, "r": "She says yes, gets salt on your cheek, and laughs before either of you can get self-conscious."},
+   {"t": "Stay a while and split the fries", "fx": {"b": 3, "t": 3}, "r": "‘Take the last one,’ she says. It turns out that means come back."}
+  ]}
+ ]
+}

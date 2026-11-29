@@ -141,6 +141,7 @@ async function artPoll(){
 // ---- which picture ----
 // The pictures a place would like at this hour, best first.
 function sceneKeys(k,h,o){
+  if(k==="vesper")return [];
   const n=dark(h),t=n?"-night":"-day";
   if(k==="home")return [(o.pad===2?"home2":o.pad===1?"home1":(!!o.bed+!!o.tv+!!o.fridge>=2?"home0f":"home0"))+t];
   if(DIM(k))return [o.closed&&!n?k+"-day":k+"-night"];   // a bar with no windows looks the same whenever it is open; so do the club and the market
@@ -154,6 +155,7 @@ function sceneKeys(k,h,o){
 function photoPick(k,h,o){
   if(!artUse())return null;
   const want=sceneKeys(k,h,o),n=dark(h);
+  if(!want.length)return null;
   want.forEach((x,i)=>artWant(x,(artVis()?100:50)-i*5));
   let use=want.find(artHas),fx="";
   if(!use){   // until the night picture exists, the day picture darkened; the bar and the docks, first seen at night, lend their night picture to the day
@@ -184,7 +186,7 @@ function sceneSync(k,h,o,over){
    +(photoWait(k,h,o)?`<span class="making">${ico("cam")}photo on its way</span>`:"")+over;
 }
 // True while the photograph a place wants at this hour is still to come, for the note on the scene.
-function photoWait(k,h,o){const w=sceneKeys(k,h,o)[0];return photoOn()&&ART.on&&!ART.cap&&ART.fails<4&&!ART.ready[w]&&!ART.gone[w]}
+function photoWait(k,h,o){const w=sceneKeys(k,h,o)[0];return !!w&&photoOn()&&ART.on&&!ART.cap&&ART.fails<4&&!ART.ready[w]&&!ART.gone[w]}
 // A person's photograph for a mood, or "" for the drawing. Until the mood's own picture exists their ordinary one stands in.
 // A picture that has not loaded yet fades in over something: their ordinary photograph if that has loaded, otherwise the
 // drawing, which face() puts underneath when ART.fresh is set.

@@ -596,5 +596,26 @@
   ],
   "cold": "Amos nods at you the way he'd nod at a stranger on the road, and goes back to his welding.",
   "v": "Fifty-six, a former pastor who lost his faith after his wife died and now lives in a camper parked behind the scrapyard with his adult daughter Naomi. Gentle, tired, honest, slow to speak, with a preacher's cadence he can't shake. Never preaches. Tells hard truths kindly."
+ },
+ "lydia": {
+  "n": "Lydia", "role": "owns Vesper Pier", "g": "she", "treat": ["Bring her a bag of market satsumas", 6],
+  "mood": {"up": "Lydia's singing along to the trumpet part, which she insists is a different key from everybody else's.", "flat": "Lydia counts the till with the brass bell within reach.", "down": "Lydia keeps smoothing the same envelope against the bar."},
+  "know": ["She bought the ruined supper club with seventeen years of tip money and a loan from a woman she still calls every Sunday.", "She won't let a camera into the room. She knows what it costs to be recognized somewhere you didn't choose to be seen.", "She kept a key to her mother's room long after there was no room to open. Now it opens the cash box."],
+  "cold": "Lydia counts the rest of the change without looking up.",
+  "v": "Forty-seven, owner of the Vesper Pier strip club and a retired dancer. Blunt, dry, fiercely proud of paying her crew on time. Talks about money plainly and grief sideways."
+ },
+ "jules": {
+  "n": "Jules", "role": "headliner at Vesper Pier", "g": "she", "rom": 1, "treat": ["Bring her a ginger soda", 5],
+  "mood": {"up": "Jules is sewing a loose sequin back onto her jacket and telling it not to waste her time.", "flat": "Jules times the break in the record with two fingers on her knee.", "down": "Jules sits under the stairs with a towel around her shoulders, where the room can't ask anything of her."},
+  "know": ["She designed her first act around the trumpet because a brass player at her first club was the only person who kept time.", "Seraphine taught her how to take a bow without apologizing. Jules still sends her the first recording of every new routine.", "She is saving to rent a practice room with a door that locks from the inside. Not to hide. To decide when to open it."],
+  "cold": "Jules puts her headphones back on.",
+  "v": "Twenty-nine, a dancer and choreographer who headlines the Vesper Pier strip club. Funny, stubborn about her craft, direct about what is work and what is hers. Keeps a paper notebook full of trumpet breaks and half-finished routines."
+ },
+ "silas": {
+  "n": "Silas", "role": "works the door and stage at Vesper Pier", "g": "he", "treat": ["Bring him hot chicory coffee", 4],
+  "mood": {"up": "Silas has fixed the middle stair. He waits for somebody to notice it doesn't squeak.", "flat": "Silas watches the pier from a chair angled toward the exit.", "down": "Silas listens to the pilings like a man waiting for bad news over the radio."},
+  "know": ["He grew up helping his aunt mend nets. The first thing he ever fixed at Vesper Pier was the rope on the service bell.", "He worked the rescue boats the year the levee went. Remy was on the next boat over.", "He keeps a chair by the door turned toward the lake. It isn't for him."],
+  "cold": "Silas sets the chain across the side entrance without saying why.",
+  "v": "Fifty-three, a former deckhand who works the door and runs the stage at the Vesper Pier strip club. Quiet, observant, sardonic when he knows somebody. Repairs things rather than making promises."
  }
 }
