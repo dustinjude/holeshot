@@ -100,7 +100,9 @@ none of them is a character in the city.
   more happenings (a second line past the court, a crawfish boil at the Yard, bounce night) and a seventh date plan, dancing.
   The dance floor and the dance-off are played: `tapGame` in world.js puts a tap-on-the-beat game in the dialog (a ring
   closes on a pad once a beat), with an ordinary button to skip it, after which the result is rolled as it used to be. Bots
-  and tests take the button. Not yet felt on a phone: the timing windows (105 ms perfect, 200 ms good) are a guess.
+  and tests take the button. Not yet felt on a phone: the timing windows (105 ms perfect, 200 ms good) are a guess. What a
+  game costs is held in `S.w.owed` until it ends and given back at load if the page was lost mid-song. The club and the
+  market run past midnight, so their once-a-night things count by `nite()` (the night a small hour belongs to), not the date.
   The map (`mapBase`, `MXY`, `MH` in art.js) is three columns by five rows, 400 by 710.
 - The city is a full-screen layer over the race page. While it shows, `window.CITYON` is true and `frame()` and `key()`
   do nothing. The city never touches the game's internals: it calls `window.HS` (bridge.js) and nothing else.
@@ -246,11 +248,15 @@ The city's places and people are photographs where one exists, and the drawings 
 - **Proven and not.** Making works on the live site: the first pictures were made there on Nov 28 2026 (the diner by day
   and night, Rosa, Nia, Dex), about 10 to 15 seconds each, and they are served through the Image CDN as planned. Only the
   diner by day and Rosa's small portrait have been looked at. The rest are made as people play, or all at once from You,
-  "Make the rest now", which Dustin presses himself because it spends his credits. No story panel or conversation picture
-  had been made or seen when they were merged: whether a later panel really holds its scene's look, and whether people look
-  like their portraits, is unproven. Once all exist, review every one
+  "Make the rest now", which Dustin presses himself because it spends his credits. On Nov 29 2026, with 253 made, seventeen
+  were looked at from the sandbox (two places, Rosa in two moods, four conversation pictures, nine story panels): portraits
+  keep the same face across moods, conversation pictures put the right person in the right place, and a later panel holds
+  its scene's room and person. One date panel had drawn the player as a second person at the table, so the scene prompt
+  (`EYES`) now says more firmly that nobody stands where the camera is; that changed every scene's tag, so the 84 scenes made
+  before it are made again. Once all exist, review every one
   (You, "See all") and fix a bad one by changing its prompt. The sandbox still cannot reach the gateway, and deploy previews
-  sit behind the Netlify login, so pictures can only be made and seen on the live site.
+  sit behind the Netlify login, so pictures can only be made on the live site. The `holeshot` cloud environment allows
+  holeshotgame.netlify.app, so a session in it can fetch `/api/art` and the pictures and look at them.
 
 ### People, conversations and cutaways (third and fourth passes)
 
