@@ -87,6 +87,26 @@ let GL=[];
 const NEEDAT={shift_diner:"diner",fix_walkin:"diner",shift_garage:"garage",see_nia:"bar",help_marcus:"garage",race:"lake",train:"gym",fight:"gym",nightrun:"docks",respray:"garage"};
 // where a promise is kept: the place for a job, or wherever the person is right now for "go see them"
 const needAt=n=>NEEDAT[n]||(/^see_/.test(n||"")&&P[n.slice(4)]?where(n.slice(4)):null);
+// Up to n story beats whose conditions hold but which cannot be played this minute, each with the next time and place it
+// can be within two days: {b, at, txt}. The clock is moved forward an hour at a time to ask the same questions the city asks
+// (who is where, what is open), and put back.
+function beatsSoon(n){
+  const out=[],h0=S.h,d0=S.day,at0=S.at;
+  try{
+    for(const id in BEAT){if(out.length>=n)break;const b=BEAT[id],k=P[b.k]?b.k:null;
+      if(b.ev||S.bt[id]||k&&(gone(k)||!pp(k).met&&(b.when||{}).st>0))continue;
+      // everything but the hour and the place has to hold already
+      const w=Object.assign({},b.when);delete w.h;delete w.at;delete w.with;
+      if(!whenOk(k,w))continue;
+      const on=()=>[].concat(b.at).find(at=>isOpen(L[at].o,S.h)&&(!b.h||isOpen(b.h,S.h))&&(!k||b.any||where(k)===at)&&(S.at=at,whenOk(k,b.when)));
+      S.h=h0;S.day=d0;if(on())continue;   // it is on now: the list above already has it
+      for(let t=1;t<48;t++){S.h=(h0+t)%24;S.day=d0+Math.floor((h0+t)/24);const at=on();
+        if(at){out.push({b,at,txt:(S.day===d0?(S.h>=18?"tonight ":"today "):S.day===d0+1?(S.h<5?"tonight ":"tomorrow "):"day "+S.day+" ")+fmtH(S.h)});break}}
+    }
+  }catch(e){}
+  S.h=h0;S.day=d0;S.at=at0;
+  return out;
+}
 function goals(){
   const g=[],I=HS.info(),today=S.day-(S.h<5?1:0),add=(pri,ic,t,s,at,who)=>g.push({pri,ic,t,s,at,who});
   if(I.round<I.total){const d=motoDay(I.round);
@@ -102,6 +122,9 @@ function goals(){
   for(const k in L){if(k===here||!isOpen(L[k].o,S.h))continue;S.at=k;let acts=[];try{acts=A()}catch(e){}S.at=here;
     for(const a of acts)if(a.hot===2&&a.ok)add(75,"alert",a.n,L[k].n,k,WHO[k])}
   S.at=here;
+  // stories that are ready but not on right now (the person is somewhere else, or it is the wrong hour): say where and when,
+  // so a beat with a narrow window, like a lesson one afternoon a week, can be found. Below 30, so the map shows no marker.
+  if(g.length<6)for(const w of beatsSoon(2))add(28,"people",w.b.label,(L[w.at].s||L[w.at].n)+" · "+w.txt,w.at,P[w.b.k]?w.b.k:null);
   if(ASP[S.asp]&&g.length<5)add(20,ASP[S.asp].ic,"Aim: "+ASP[S.asp].n,ASP[S.asp].line(),ASP[S.asp].at);
   if(g.length<4){
     if(!pp("tommy").met)add(12,"wrench","Meet Tommy at the garage","he hires, and he builds your ski","garage","tommy");

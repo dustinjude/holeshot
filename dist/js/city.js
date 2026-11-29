@@ -1351,6 +1351,26 @@ let GL=[];
 const NEEDAT={shift_diner:"diner",fix_walkin:"diner",shift_garage:"garage",see_nia:"bar",help_marcus:"garage",race:"lake",train:"gym",fight:"gym",nightrun:"docks",respray:"garage"};
 // where a promise is kept: the place for a job, or wherever the person is right now for "go see them"
 const needAt=n=>NEEDAT[n]||(/^see_/.test(n||"")&&P[n.slice(4)]?where(n.slice(4)):null);
+// Up to n story beats whose conditions hold but which cannot be played this minute, each with the next time and place it
+// can be within two days: {b, at, txt}. The clock is moved forward an hour at a time to ask the same questions the city asks
+// (who is where, what is open), and put back.
+function beatsSoon(n){
+  const out=[],h0=S.h,d0=S.day,at0=S.at;
+  try{
+    for(const id in BEAT){if(out.length>=n)break;const b=BEAT[id],k=P[b.k]?b.k:null;
+      if(b.ev||S.bt[id]||k&&(gone(k)||!pp(k).met&&(b.when||{}).st>0))continue;
+      // everything but the hour and the place has to hold already
+      const w=Object.assign({},b.when);delete w.h;delete w.at;delete w.with;
+      if(!whenOk(k,w))continue;
+      const on=()=>[].concat(b.at).find(at=>isOpen(L[at].o,S.h)&&(!b.h||isOpen(b.h,S.h))&&(!k||b.any||where(k)===at)&&(S.at=at,whenOk(k,b.when)));
+      S.h=h0;S.day=d0;if(on())continue;   // it is on now: the list above already has it
+      for(let t=1;t<48;t++){S.h=(h0+t)%24;S.day=d0+Math.floor((h0+t)/24);const at=on();
+        if(at){out.push({b,at,txt:(S.day===d0?(S.h>=18?"tonight ":"today "):S.day===d0+1?(S.h<5?"tonight ":"tomorrow "):"day "+S.day+" ")+fmtH(S.h)});break}}
+    }
+  }catch(e){}
+  S.h=h0;S.day=d0;S.at=at0;
+  return out;
+}
 function goals(){
   const g=[],I=HS.info(),today=S.day-(S.h<5?1:0),add=(pri,ic,t,s,at,who)=>g.push({pri,ic,t,s,at,who});
   if(I.round<I.total){const d=motoDay(I.round);
@@ -1366,6 +1386,9 @@ function goals(){
   for(const k in L){if(k===here||!isOpen(L[k].o,S.h))continue;S.at=k;let acts=[];try{acts=A()}catch(e){}S.at=here;
     for(const a of acts)if(a.hot===2&&a.ok)add(75,"alert",a.n,L[k].n,k,WHO[k])}
   S.at=here;
+  // stories that are ready but not on right now (the person is somewhere else, or it is the wrong hour): say where and when,
+  // so a beat with a narrow window, like a lesson one afternoon a week, can be found. Below 30, so the map shows no marker.
+  if(g.length<6)for(const w of beatsSoon(2))add(28,"people",w.b.label,(L[w.at].s||L[w.at].n)+" · "+w.txt,w.at,P[w.b.k]?w.b.k:null);
   if(ASP[S.asp]&&g.length<5)add(20,ASP[S.asp].ic,"Aim: "+ASP[S.asp].n,ASP[S.asp].line(),ASP[S.asp].at);
   if(g.length<4){
     if(!pp("tommy").met)add(12,"wrench","Meet Tommy at the garage","he hires, and he builds your ski","garage","tommy");
@@ -2199,6 +2222,61 @@ const CATCH=["a speckled trout","a redfish with one spot","a catfish that croaks
 const FORTUNE=["The water remembers. So does your landlady.","A stranger will owe you. Collect politely.","Beware a man who counts out loud.","You will be offered a dance. Take it.","The fast way is the wet way.","Someone is feeding the dog behind your back.",
  "What you fix today you will race on tomorrow.","Pay what you owe before the band comes round the corner.","A door man knows your name. That is not always good news.","The thing you are looking for is under something you already moved."];
 
+// ---- a game of timing ----
+// The dance floor is played, not rolled: a ring closes on a pad once a beat and you tap as it lands. o is {title, sub, bpm, n
+// (beats that count), skip (the words on the way round it), col}. done(p) is told how it went, 0 to 1, or null when the
+// player took the way round; the caller then rolls, as it did before there was a game. Underneath it is an ordinary dialog
+// with one ordinary button, so a bot, a test, or anyone who would rather not play can always get past it.
+function tapGame(o,done){
+  // something else has the screen (a day turned over and wants to say so): no game, just the roll
+  if(open()||S.over)return done(null);
+  const n=o.n||16,iv=60000/(o.bpm||108),lead=4,hit=new Array(lead+n).fill(null),sheet=$("sheet");
+  let start=performance.now()+500,last=start-500,beat=-1,raf=0,over=0,combo=0;
+  sheet.className="sheet tapg";
+  sheet.innerHTML=`<h3>${o.title}</h3><p class="note">${o.sub||"Tap as each ring lands on the pad."}</p><div class="tgstage" id="tgstage" style="--c:${o.col||"#ff3d7f"}"><div class="tgring" id="tgring"></div><div class="tgpad" id="tgpad"><b id="tgcount"></b></div><div class="tgsay" id="tgsay"></div><div class="tgbar"><i id="tgbar"></i></div></div><div class="acts"><button data-ch="0">${o.skip||"Just dance"}</button></div>`;
+  const ring=$("tgring"),pad=$("tgpad"),cnt=$("tgcount"),say=$("tgsay"),bar=$("tgbar");
+  const stop=()=>{over=1;cancelAnimationFrame(raf)};
+  const tell=(t,c)=>{say.textContent=t;say.className="tgsay "+c};
+  const score=()=>hit.slice(lead).reduce((a,b)=>a+(b||0),0)/n;
+  // the way round: the dialog's own button, handled like any other choice
+  modal.ch=[[o.skip||"Just dance",()=>{stop();done(null)}]];modal.cur=null;
+  $("modal").classList.add("show");sheet.scrollTop=0;
+  $("tgstage").addEventListener("pointerdown",e=>{
+    e.preventDefault();if(over)return;
+    const now=performance.now(),j=Math.round((now-start)/iv);
+    if(j<lead||j>=lead+n||hit[j]!=null)return;
+    const err=Math.abs(now-(start+j*iv));
+    hit[j]=err<=105?1:err<=200?.6:0;combo=hit[j]?combo+1:0;
+    tell(hit[j]===1?"Perfect":hit[j]?"Good":"Off the beat",hit[j]?"good":"bad");
+    pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);
+    if(hit[j]&&AC&&sndOn())tone(hit[j]===1?880:660,0,.08,"triangle",.05);
+  });
+  const frame=now=>{
+    if(over)return;
+    if(now-last>400)start+=now-last;   // the page was in the background: the music waits
+    last=now;
+    const t=(now-start)/iv,b=Math.floor(t);
+    if(b>beat&&b>=0&&b<lead+n){beat=b;
+      if(AC&&sndOn()){tone(b%4?70:95,0,.13,"sine",.09);if(b%2)tone(3200,0,.03,"square",.012)}
+      cnt.textContent=b<lead-1?String(lead-1-b):b===lead-1?"GO":combo>1?combo:"";
+      if(b<lead)tell(b===lead-1?"":"Get ready","")}
+    // a beat nobody tapped is a miss once its window has gone by
+    for(let j=lead;j<Math.min(lead+n,b+1);j++)if(hit[j]==null&&now>start+j*iv+200){hit[j]=0;combo=0;tell("Missed","bad")}
+    const f=t<0?1:1-(t-Math.floor(t));   // 1 just after a beat, 0 as the next one lands
+    ring.style.transform="scale("+(1+1.5*f).toFixed(3)+")";ring.style.opacity=(t>=lead+n-1?0:.35+.65*(1-f)).toFixed(2);
+    bar.style.width=Math.max(0,Math.min(100,(t-lead+1)/n*100)).toFixed(1)+"%";
+    if(t>=lead+n-.5){stop();const p=score(),got=hit.slice(lead).filter(x=>x).length;
+      tell(p>=.85?"You owned it":p>=.6?"That'll do":p>=.35?"You survived":"Two left feet",p>=.6?"good":"bad");cnt.textContent=got+"/"+n;
+      modal.ch=[["...",0]];sheet.querySelector(".acts").innerHTML="";
+      setTimeout(()=>{$("modal").classList.remove("show");did1(()=>{done(p);if(!open()&&MQ.length&&!S.over)draw(...MQ.shift())})},1100);
+      return}
+    raf=requestAnimationFrame(frame);
+  };
+  raf=requestAnimationFrame(frame);
+}
+// How a turn on the floor went when it was not played: a roll that leans on how well you dance.
+const danceRoll=()=>Math.max(0,Math.min(1,.25+.11*dlvl()+r()*.4));
+
 function worldActs(at,add){
   const w=S.w,ch=lvl("charm"),wr=lvl("wrench"),dr=lvl("drive"),fi=lvl("fight");
   if(at==="home"&&w.fish>0)add("Fry up your catch",w.fish+" fish in the cooler · 1 hr",true,()=>{w.fish--;S.food=cl(S.food+60);S.mood=cl(S.mood+6);tick(1);log("Cornmeal, hot oil, a paper towel for a plate. You caught this. It tastes like it.")});
@@ -2270,14 +2348,19 @@ function worldActs(at,add){
     const bn=hapOn("bounce"),free=stage("remy")>=2||stage("cass")>=2||w.door===S.day,ppl=present("club").filter(k=>pp(k).met&&stage(k)>=1),
      // who you can ask to dance: someone you're sweet on or could be, or a friend; not the men you do business with
      partners=ppl.filter(k=>(P[k].rom||stage(k)>=2)&&!["crane","dell","sal","dex","kow"].includes(k));
-    add("Hit the dance floor",(free?"no cover for you":"$10 cover")+" · 2 hrs · Dancing "+dlvl()+(bn?" · bounce night":""),(free||S.cash>=10)&&S.en>=14,()=>{if(!free)S.cash-=10;w.dance=S.day;tick(2);if(S.over)return;S.en=cl(S.en-12);S.mood=cl(S.mood+(bn?22:15)+2*dlvl());dxp(bn?2:1);meet("remy");
-      const k=ppl.length?pick(ppl):null;if(k)bond(k,1.5);if(dlvl()>=3&&r()<.35)clip("party",3,"Owned the floor at the Tide Room");
-      log((bn?"Bounce night. The beams shake and the floor is one animal. ":"")+["You have two moves. You use both of them.","The bass comes up through your shoes and you stop thinking about rent.","You're keeping up now. People make a little room.","Somebody copies your footwork. That's new.","A circle opens and you're the one in it.","The floor is yours and the floor knows it."][dlvl()]+(k?" "+P[k].n+" finds you in the crowd.":""))});
+    add("Hit the dance floor",(free?"no cover for you":"$10 cover")+" · 2 hrs · Dancing "+dlvl()+(bn?" · bounce night":""),(free||S.cash>=10)&&S.en>=14,()=>{if(!free)S.cash-=10;w.dance=S.day;tick(2);if(S.over)return;S.en=cl(S.en-12);meet("remy");
+      tapGame({title:bn?"Bounce night":"The dance floor",sub:"Tap as each ring lands on the pad. Stay on the beat.",bpm:(bn?122:104)+3*dlvl(),n:16,col:bn?"#3de2ff":"#ff3d7f"},p0=>{
+        const p=p0==null?danceRoll():p0;S.mood=cl(S.mood+(bn?12:8)+Math.round(12*p)+dlvl());dxp((bn?2:1)+(p>=.6?1:0));
+        const k=ppl.length?pick(ppl):null;if(k)bond(k,1+p);if(p>=.8&&dlvl()>=2&&r()<.5)clip("party",3,"Owned the floor at the Tide Room");
+        log((bn?"Bounce night. The beams shake and the floor is one animal. ":"")+(p>=.85?"You don't miss a beat, and by the second song there's a circle with you in it.":p>=.6?"You find the beat and keep most of it. Somebody nods at you like you belong here.":p>=.35?"You're a half step behind the room all night and having too good a time to care.":"You have two moves. You use both of them, off the beat.")+(k?" "+P[k].n+" finds you in the crowd.":""))})});
     for(const k of partners.slice(0,2))add("Dance with "+P[k].n,"1 hr",w.dw[k]!==S.day&&S.en>=8,()=>{w.dw[k]=S.day;tick(1);if(S.over)return;S.en=cl(S.en-6);bond(k,2.5+.5*dlvl());S.mood=cl(S.mood+8);dxp(1);did("see_"+k);
       log(dlvl()>=3?"You and "+P[k].n+" take the middle of the floor for three songs. People notice.":P[k].n+" drags you out there. You step on "+(P[k].g==="she"?"her":"his")+" foot once and get laughed at kindly.")});
     if(S.day%3===0&&(S.h>=23||S.h<3))add("Enter the dance-off","$20 · Dancing "+dlvl(),S.cash>=20&&w.off!==S.day&&S.en>=15,()=>{S.cash-=20;w.off=S.day;tick(1);if(S.over)return;S.en=cl(S.en-12);
-      if(r()<.12+.16*dlvl()+.03*ch){const p=120+Math.round(r()*80);S.cash+=p;S.rep=cl(S.rep+3);dxp(2);clip("party",4,"Won the dance-off at the Tide Room");for(const k of ["sera","cass","remy"])if(near(k))bond(k,2);log("The circle closes, the DJ cuts the track down to the drum, and you do the thing you've been practicing in your kitchen. The room picks you. "+$$(p)+" and a week of strangers nodding at you.")}
-      else{dxp(1);S.mood=cl(S.mood-3);log("A woman in work boots takes you apart in eight bars. You shake her hand. You learned something, and it cost twenty dollars.")}});
+      tapGame({title:"The dance-off",sub:"The circle's open and the track is down to the drum. Tap as each ring lands. It's faster than the floor.",bpm:126+3*dlvl(),n:20,col:"#ffd27a",skip:"Just go for it"},p0=>{
+        // played, it is your timing against hers; rolled, it is the old odds
+        const win=p0==null?r()<.12+.16*dlvl()+.03*ch:p0*100+6*dlvl()+r()*10>64+r()*24;
+        if(win){const p=120+Math.round(r()*80);S.cash+=p;S.rep=cl(S.rep+3);dxp(2);clip("party",4,"Won the dance-off at the Tide Room");for(const k of ["sera","cass","remy"])if(near(k))bond(k,2);log("The circle closes, the DJ cuts the track down to the drum, and you do the thing you've been practicing in your kitchen. The room picks you. "+$$(p)+" and a week of strangers nodding at you.")}
+        else{dxp(1);S.mood=cl(S.mood-3);log("A woman in work boots takes you apart in eight bars. You shake her hand. You learned something, and it cost twenty dollars.")}})});
     if(near("sera")&&stage("sera")>=1)add("A lesson from Seraphine",(stage("sera")>=2?"free":"$25")+" · 1 hr",w.less!==S.day&&(stage("sera")>=2||S.cash>=25),()=>{if(stage("sera")<2)S.cash-=25;w.less=S.day;tick(1);if(S.over)return;dxp(2);bond("sera",1.5);S.en=cl(S.en-8);
       log("Seraphine moves your shoulders with two fingers, like adjusting a picture. \"Again. From the floor up, darling. Everything is from the floor up.\"")});
     if(S.h>=20||S.h<2)add("Work the door with Remy","5 hrs · ~$"+(70+10*fi),once("door")&&S.en>=28&&(fi>=1||stage("remy")>=1),()=>{w.door=S.day;tick(5);if(S.over)return;const p=pay(64+10*fi+Math.round(r()*14));S.cash+=p;S.en=cl(S.en-24);meet("remy");bond("remy",1.5);
