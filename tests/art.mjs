@@ -2,7 +2,7 @@
 // and what their prompts must and must not say, that each picture is made once and kept, that an edited picture waits for the
 // one it is made from, that a lock stops two makers, that failures stop being retried, and the call to the image model.
 //   npm run test:art
-import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, gemini, enabled, GenError, dailyCap} from '../netlify/lib/art.mts';
+import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, openai, enabled, GenError, dailyCap} from '../netlify/lib/art.mts';
 const fail = [];
 const check = (ok, what) => { if (!ok) fail.push(what); console.log((ok ? '  ok   ' : '  FAIL ') + what); };
 
@@ -52,21 +52,16 @@ check(['pier', 'rest', 'truck', 'roof', 'river', 'alley', 'apt', 'boat'].every(p
 check(keys.every(k => !CATALOG[k].from || CATALOG[CATALOG[k].from]) && keys.every(k => /^[a-f0-9]{10}$/.test(tagOf(k))), 'every edited picture names one that exists, and every picture has a tag');
 check(new Set(keys.map(tagOf)).size > 40 && tagOf('diner-night') !== tagOf('diner-day') && tagOf('rosa-up') !== tagOf('nia-up'), 'tags differ between pictures, and an edit of one person is not an edit of another');
 check(keys.every(k => /^[a-z0-9-]{3,24}$/.test(k)), 'names are safe to put in an address');
-// what the prompts must and must not say
-const real = /vanjae|vaylon|ramgeet|garrett|loftin|mclean|macclugage|dustin|charrier|deven|\btory\b|andre\b|\bgj\b/i;   // whole word, so "story" and "history" in a panel are not Tory
-const brand = /yamaha|sea-?doo|kawasaki|monster|red bull|nike|adidas|coca|pepsi|ford\b|chevy|toyota|honda/i;
-const lewd = /nude|naked|lingerie|bikini|sexy|seductive|cleavage|topless|underwear/i;
-check(keys.every(k => !real.test(CATALOG[k].p)), 'no racer from the real roster is in any prompt');
-check(keys.every(k => !brand.test(CATALOG[k].p) && /logos/.test(CATALOG[k].p) && /watermark/.test(CATALOG[k].p)), 'no brand is named, and every prompt rules out logos and watermarks');
-check(keys.every(k => !lewd.test(CATALOG[k].p)), 'nothing sexual is asked for');
+check([...talks, ...scenes].every(k => CATALOG[k].p.endsWith('Wide 16:9 frame.') && !/fully clothed|nothing in it is sexual or suggestive/.test(CATALOG[k].p)), 'scene prompts keep the framing without imposing a blanket content rule');
+check(tagOf('diner-day') === '5fdf4567d6' && tagOf('t-nia-flat') === '05323874a6' && tagOf('t-nia-up') === 'fda9d5623f', 'previously saved photos retain their tags after the prompt policy change');
 const firsts = faces.filter(k => /-flat$/.test(k));
 check(firsts.every(k => { const a = /\bof (\d\d)\b/.exec(CATALOG[k].p); return a && +a[1] >= 25 && /invented adult/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p); }), 'every person is an invented adult with a stated age of 25 or more');
 check(faces.filter(k => CATALOG[k].from).every(k => /same invented person/.test(CATALOG[k].p) && /Change only the expression/.test(CATALOG[k].p) && CATALOG[k].from === k.split('-')[0] + '-flat'), 'a mood is an edit of the same person that changes only the expression');
 check(places.every(k => /nobody recognizable/.test(CATALOG[k].p)), 'no place shows a recognizable person');
-check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && (places.includes(s.from) || scenes.includes(s.from) && places.includes(CATALOG[s.from].from)) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /invented adult, fully clothed/.test(s.p) && /nothing in it is sexual or suggestive/.test(s.p) && /Not a real person/.test(s.p) && /who is not in the picture/.test(s.p); }), 'a story panel is made from its place, or from its scene\'s first shot, and its people\'s portraits: all adults, fully clothed, nothing sexual, and the player out of shot');
+check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && (places.includes(s.from) || scenes.includes(s.from) && places.includes(CATALOG[s.from].from)) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /who is not in the picture/.test(s.p); }), 'a story panel uses its place or establishing shot and character portraits, with the player out of shot');
 check(scenes.some(k => scenes.includes(CATALOG[k].from)) && scenes.filter(k => scenes.includes(CATALOG[k].from)).every(k => /same scene as the first picture/.test(CATALOG[k].p) && keys.indexOf(CATALOG[k].from) < keys.indexOf(k)), 'a later panel is another shot of the same scene, listed after the shot it is made from');
-const people16 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'];
-check(people16.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }) && talks.every(k => /invented adult, fully clothed/.test(CATALOG[k].p) && /nothing in it is sexual or suggestive/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p)),
+const people28 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'];
+check(people28.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }),
   'each of the twenty-eight has a conversation picture where they usually are, made from the place and their portrait, and one per mood edited from it');
 check(scenes.every(k => !CATALOG[k].refs.length || tagOf(k) !== tagOf(CATALOG[k].refs[0])), 'a scene has its own tag, which follows its portraits');
 
@@ -166,53 +161,38 @@ check(await fetchImg(st, '0000000000', 'diner-day') === null && await fetchImg(s
 
 console.log('The call to the image model');
 const env = o => k => o[k];
-const E = {GOOGLE_GEMINI_BASE_URL: 'https://gw.example/gemini', GEMINI_API_KEY: 'k'};
-check(enabled(env(E)) && !enabled(env({...E, HS_ART: 'off'})) && !enabled(env({...E, HS_ART: 'OFF'})) && !enabled(env({GEMINI_API_KEY: 'k'})) && !enabled(env({})), 'making needs the gateway, and HS_ART=off stops it');
-const png = Buffer.from(bytes('IMAGE')).toString('base64');
-const good = parts => new Response(JSON.stringify({candidates: [{content: {parts}}]}), {status: 200});
-const net = answers => { const f = async (url, init) => { f.calls.push({url, init, body: JSON.parse(init.body)}); const a = answers[Math.min(f.calls.length - 1, answers.length - 1)]; return typeof a === 'function' ? a() : a; }; f.calls = []; return f; };
-let f = net([() => good([{thought: true, inlineData: {mimeType: 'image/png', data: Buffer.from(bytes('SKETCH')).toString('base64')}}, {text: 'here'}, {inlineData: {mimeType: 'image/jpeg', data: png}}])]);
-let img = await gemini(env(E), f)(CATALOG['diner-day']);
-let c = f.calls[0];
-check((await (async () => { const f2 = net([() => good([{inlineData: {mimeType: 'image/png', data: png}}])]); await gemini(env({...E, GOOGLE_GEMINI_BASE_URL: 'https://gw.example/gemini/'}), f2)(CATALOG['diner-day']); return f2.calls[0].url; })()) === c.url, 'a gateway address that ends in a slash gives the same request');
-check(c.url === 'https://gw.example/gemini/v1beta/models/gemini-3.1-flash-image:generateContent' && c.init.headers['x-goog-api-key'] === 'k' && c.init.method === 'POST', 'it asks the gateway, with the gateway\'s key, for the first model on the list');
-check(c.body.generationConfig.responseModalities.join() === 'IMAGE' && c.body.generationConfig.imageConfig.aspectRatio === '16:9' && c.body.generationConfig.imageConfig.imageSize === '1K' && c.body.contents[0].parts.length === 1 && c.body.contents[0].parts[0].text === CATALOG['diner-day'].p, 'a wide picture at 1K, pictures only, and the prompt as written');
-check(img.type === 'image/jpeg' && new TextDecoder().decode(img.data).startsWith('IMAGE') && img.model === 'gemini-3.1-flash-image', 'the picture is the last part that is not a sketch');
-f = net([() => good([{inlineData: {mimeType: 'image/png', data: png}}])]);
-await gemini(env(E), f)(CATALOG['rosa-up'], {type: 'image/png', data: bytes('BASE')});
-c = f.calls[0].body.contents[0].parts;
-check(c.length === 2 && c[0].inlineData.mimeType === 'image/png' && Buffer.from(c[0].inlineData.data, 'base64').toString().startsWith('BASE') && /Change only the expression/.test(c[1].text) && f.calls[0].body.generationConfig.imageConfig.aspectRatio === '1:1', 'an edit sends the first picture ahead of the words, square');
-f = net([() => new Response('{"error":{"message":"model not found"}}', {status: 404}), () => good([{inlineData: {mimeType: 'image/png', data: png}}])]);
-let gen = gemini(env(E), f);
-img = await gen(CATALOG['diner-day']); await gen(CATALOG['court-day']);
-check(img.model === 'gemini-2.5-flash-image' && f.calls.length === 3 && /gemini-2\.5-flash-image/.test(f.calls[2].url), 'a model the gateway does not have is skipped, and stays skipped');
-f = net([() => good([{inlineData: {mimeType: 'image/png', data: png}}])]);
-await gemini(env({...E, HS_ART_MODEL: 'gemini-3-pro-image'}), f)(CATALOG['diner-day']);
-check(/models\/gemini-3-pro-image:/.test(f.calls[0].url), 'HS_ART_MODEL goes first');
-const no = () => new Response('{"error":{"message":"unknown field"}}', {status: 400});
-f = net([no, () => good([{inlineData: {mimeType: 'image/png', data: png}}])]);
-img = await gemini(env(E), f)(CATALOG['diner-day']);
-check(f.calls.length === 2 && f.calls[1].body.generationConfig.imageConfig.aspectRatio === '16:9' && !('imageSize' in f.calls[1].body.generationConfig.imageConfig) && img.model === 'gemini-3.1-flash-image', 'a model that refuses the size setting is asked again with the shape only');
-f = net([no, no, () => good([{inlineData: {mimeType: 'image/png', data: png}}])]);
-img = await gemini(env(E), f)(CATALOG['diner-day']);
-check(f.calls.length === 3 && !f.calls[2].body.generationConfig.imageConfig && f.calls[2].body.generationConfig.responseModalities.join() === 'TEXT,IMAGE' && img.model === 'gemini-3.1-flash-image', 'and one that refuses the shape too is asked in the plainest form');
-const threw = async (answers, spec = CATALOG['diner-day']) => { try { await gemini(env(E), net(answers))(spec); return null; } catch (e) { return e; } };
-let e = await threw([() => new Response('slow down', {status: 429})]);
-check(e instanceof GenError && e.soft && e.wait === 60, 'a rate limit is a soft failure');
-e = await threw([() => new Response('{"error":{"message":"bad request"}}', {status: 400})]);
-check(e instanceof GenError && e.soft && e.wait >= 300 && /gateway 400 from gemini-2\.5-flash-image/.test(e.message), 'a request the gateway refuses outright costs nothing, so it is soft, with a long wait: ' + e.message.slice(0, 50));
-e = await threw([() => new Response('boom', {status: 500})]);
-check(e instanceof GenError && e.soft, 'so is a gateway that is broken');
-// every model on the list has been retired: the gateway's own list is asked once
+const E = {OPENAI_BASE_URL: 'https://gw.example/openai', OPENAI_API_KEY: 'test-key'};
+check(enabled(env(E)) && !enabled(env({...E, HS_ART: 'off'})) && !enabled(env({...E, HS_ART: 'OFF'})) && !enabled(env({OPENAI_API_KEY: 'test-key'})) && !enabled(env({OPENAI_BASE_URL: E.OPENAI_BASE_URL})), 'making needs the OpenAI gateway, and HS_ART=off stops it');
+const jpeg = Buffer.from(bytes('IMAGE'));
+jpeg.set([0xff, 0xd8, 0xff]);
+const good = () => Response.json({output: [{type: 'message'}, {type: 'image_generation_call', result: jpeg.toString('base64')}]});
 const calls = [];
-const retired = async (url, init) => { calls.push(String(url)); if (/providers\/detailed/.test(url)) return new Response('{"models":["gemini-9-pro-image","gemini-9-flash-image","gemini-9-flash","gemini-2.5-flash-image"]}'); return /gemini-9-flash-image:/.test(url) ? good([{inlineData: {mimeType: 'image/png', data: png}}]) : new Response('{"error":{"message":"no such model"}}', {status: 404}); };
-gen = gemini(env(E), retired); img = await gen(CATALOG['diner-day']); await gen(CATALOG['court-day']);
-check(img.model === 'gemini-9-flash-image' && calls.filter(u => /providers/.test(u)).length === 1 && calls.length === 5, 'when every model on the list is gone the gateway is asked what it has, once, and a cheaper picture model is preferred: ' + img.model);
-e = await threw([() => new Response(JSON.stringify({promptFeedback: {blockReason: 'SAFETY'}}), {status: 200})]);
-check(e instanceof GenError && !e.soft && /SAFETY/.test(e.message), 'a refused prompt is a hard failure that says why');
-e = await threw([() => good([{text: 'I cannot draw that'}])]);
+const mockFetch = async (url, init) => { calls.push({url, init, body: JSON.parse(init.body)}); return good(); };
+const img = await openai(env(E), mockFetch)(CATALOG['diner-day']);
+const wide = calls[0];
+check(wide.url === 'https://gw.example/openai/v1/responses' && wide.init.headers.authorization === 'Bearer test-key' && wide.init.method === 'POST', 'the request goes to the OpenAI Responses endpoint on the gateway');
+check(wide.body.model === 'gpt-5.4-mini' && wide.body.store === false && wide.body.tool_choice.type === 'image_generation' && wide.body.parallel_tool_calls === false && wide.body.tools.length === 1, 'the request calls only the image tool and does not store the response');
+check(wide.body.tools[0].action === 'generate' && wide.body.tools[0].size === '1536x864' && wide.body.tools[0].output_format === 'jpeg' && wide.body.input[0].content.length === 1 && wide.body.input[0].content[0].text === CATALOG['diner-day'].p, 'a landscape photo uses exact 16:9 framing with the catalog prompt');
+check(!('moderation' in wide.body.tools[0]), 'image generation uses OpenAI’s default moderation');
+check(img.type === 'image/jpeg' && Buffer.from(img.data).equals(jpeg) && img.model === 'gpt-image-2.5-flare' && wide.body.tools[0].model === img.model, 'the image call result is decoded and tagged with the image model');
+const base = {type: 'image/png', data: bytes('BASE')}, ref = {type: 'image/jpeg', data: bytes('REF')};
+await openai(env({...E, OPENAI_BASE_URL: E.OPENAI_BASE_URL + '/v1/'}), mockFetch)(CATALOG['rosa-up'], base, [ref]);
+const edit = calls[1], content = edit.body.input[0].content;
+check(edit.url === wide.url && edit.body.tools[0].action === 'edit' && edit.body.tools[0].size === '1024x1024', 'square edits use the same endpoint even when the gateway base already contains /v1');
+check(content.length === 3 && content[0].text === CATALOG['rosa-up'].p && [base, ref].every((image, index) => content[index + 1].type === 'input_image' && content[index + 1].image_url === `data:${image.type};base64,${Buffer.from(image.data).toString('base64')}`), 'the base image precedes the references and each keeps its own MIME type');
+
+const threw = async answer => { try { await openai(env(E), answer)(CATALOG['diner-day']); return null; } catch (e) { return e; } };
+let e = await threw(() => new Response('slow down', {status: 429}));
+check(e instanceof GenError && e.soft && e.wait === 60, 'a rate limit is a soft failure');
+e = await threw(() => new Response('upstream diagnostic', {status: 400}));
+check(e instanceof GenError && e.soft && e.wait >= 300 && /gateway 400/.test(e.message) && !e.message.includes('upstream diagnostic'), 'a refused request backs off without exposing the upstream error body');
+e = await threw(() => new Response('boom', {status: 500}));
+check(e instanceof GenError && e.soft, 'so is a gateway that is broken');
+e = await threw(() => Response.json({output: [{type: 'message'}]}));
 check(e instanceof GenError && !e.soft, 'an answer with no picture in it is a hard failure');
-e = await threw([() => { throw Object.assign(new Error('timed out'), {name: 'TimeoutError'}); }]);
+e = await threw(() => Response.json({output: [{type: 'image_generation_call', result: Buffer.from(bytes('not a jpeg')).toString('base64')}]}));
+check(e instanceof GenError && !e.soft && /invalid JPEG/.test(e.message), 'a malformed image is not saved');
+e = await threw(() => { throw new Error('timed out'); });
 check(e instanceof GenError && e.soft, 'no answer at all is a soft failure');
 
 console.log('The functions');

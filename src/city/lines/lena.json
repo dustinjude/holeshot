@@ -215,6 +215,13 @@
    ]}
  ],
  "dates": [
+  {"id": "lena_d_after_hours", "plan": "bar", "scene": [
+   {"bg": "bar", "h": 23, "who": [["lena", "cold"]], "cap": "At the Low End, a man in a shiny shirt talks too close to the drummer. An old flame across the room raises a glass. Lena moves your drinks to the far booth.", "say": [["lena", "The one waving is my ex. The other one's selling coke and calling it a networking event. Bet you twenty he puts tonight on his taxes."]]},
+   {"bg": "alley", "h": 0, "who": [["lena", "flat"]], "cap": "Streetlights turn the puddles orange. Lena folds a drink receipt into a tiny square while a cab idles at the curb.", "say": [["lena", "I like you. I'm not going home with anybody tonight. Not you, not my ex, not the idiot with the expense account."], ["lena", "That doesn't mean I wanted the night to suck."]]}
+  ], "ch": [
+   {"t": "Offer to wait with her for the cab", "fx": {"t": 4}, "r": "In the next two minutes you hear the worst story anybody has ever told about a rented boat. The cab pulls up just before you can ask whether she's making it up."},
+   {"t": "Say goodnight and leave it there", "fx": {"t": 1}, "r": "Lena gives you the little smile you were trying too hard to get all night. Goodnight turns out to be a complete sentence."}
+  ]},
   {"id": "lena_d_first", "plan": "first", "scene": [
    {"bg": "docks", "h": 23, "who": [["lena", "up"]], "cap": "Lena doesn't do restaurants. She's at the end of the docks in a borrowed skiff with a thermos and a blanket that smells like engine oil.", "say": [["lena", "I asked to borrow it. The owner's asleep, so he hasn't said no."], ["you", "So it's stolen."], ["lena", "It's pending."]]},
    {"bg": "river", "h": 1, "who": [["lena", "up"]], "cap": "She cuts the motor under the rail bridge and lets the current turn you slowly. A freight train goes over, a mile of noise, and she watches your face the whole time instead of the train.", "say": [["lena", "That's my favorite thing in the city. You're the second person I've shown."], ["you", "Who was the first?"], ["lena", "Gus. He fell asleep."]]},

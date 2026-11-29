@@ -1570,6 +1570,120 @@
      "r": "\"I don't sleep. That's the whole problem.\" But the ticket goes into his shirt pocket, next to his glasses."
     }
    ]
+  },
+  {
+   "id": "dex_fog",
+   "at": "docks",
+   "h": [
+    22,
+    2
+   ],
+   "label": "Fog on the water",
+   "sub": "a quiet night, 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "day": 12
+   },
+   "scene": [
+    {
+     "bg": "docks",
+     "h": 23,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ]
+     ],
+     "cap": "Fog so thick the cranes are only sounds. Dex walks you to the gate with a clipboard and a dead flashlight. A small boat idles somewhere out past the pilings, patient.",
+     "say": [
+      [
+       "dex",
+       "Nobody runs anything tonight. We watch the gate, we stay warm, and we notice who else is out in this soup."
+      ]
+     ]
+    },
+    {
+     "bg": "docks",
+     "h": 0,
+     "who": [
+      [
+       "dex",
+       "down"
+      ],
+      [
+       "crew",
+       "flat"
+      ]
+     ],
+     "cap": "A patrol light sweeps the far fence and keeps going. Dex does not move. A figure crosses near the cold storage and keeps walking, hands in pockets, minding their own night.",
+     "say": [
+      [
+       "dex",
+       "Easy. Hands where they can see them if it comes back. We are two men talking about buses."
+      ]
+     ]
+    },
+    {
+     "bg": "docks",
+     "h": 1,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ]
+     ],
+     "cap": "The fog thins by one degree. Dex marks the clipboard twice and calls it. Nothing crossed, nothing lost, and the night stays a story about weather.",
+     "say": [
+      [
+       "dex",
+       "See? Boring is a win. Boring means everybody goes home."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep watch at the gate",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 3,
+       "xp": "charm"
+      },
+      "r": "You stay put and note two trucks and one walker. Dex is pleased. Boring, he says again, like a toast."
+     },
+     "lose": {
+      "fx": {
+       "b": 2
+      },
+      "r": "You stamp your feet and look away at the wrong minute. Dex sees it too and says nothing. The night still ends quiet, but he stops asking you to watch."
+     }
+    },
+    {
+     "t": "Buy him hot coffee after",
+     "cost": 10,
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "mem": "Brought Dex coffee on a fog night"
+     },
+     "r": "The diner is closed so you walk to the all night window. He holds the cup with both hands and talks about the old bus routes until the fog lifts."
+    },
+    {
+     "t": "Call it early and head home",
+     "fx": {
+      "b": -1
+     },
+     "r": "Dex nods and marks the sheet himself. Quiet nights count too, he says. You walk home through fog that smells like diesel and rain."
+    }
+   ]
   }
  ],
  "texts": [

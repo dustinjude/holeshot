@@ -1713,6 +1713,13 @@
   }
  ],
  "dates": [
+  {"id": "theo_d_after_hours", "plan": "bar", "scene": [
+   {"bg": "bar", "h": 23, "who": [["theo", "up"]], "cap": "A light taped to the shelf makes every cocktail look like a luxury watch. Theo sits just outside its glare while a phone vibrates against the wood.", "say": [["theo", "A liquor brand offered to pay me to stage a breakup in here. They said nobody could tell I'd been single for six months."], ["you", "What'd you say?"], ["theo", "I asked if they'd pay double for the actual date. They said it'd look fake."]]},
+   {"bg": "alley", "h": 0, "who": [["theo", "flat"]], "cap": "Theo slips his phone into his jacket. The light above the service door turns off, then back on.", "say": [["theo", "We can be seen together. I just don't want strangers voting on what happens after we leave."]]}
+  ], "ch": [
+   {"t": "Keep the night between you", "fx": {"b": 2, "t": 3}, "then": [{"bg": "black", "cap": "You put your phone away too. He asks if you'd like to come up. You do. For once there's nothing to post."}]},
+   {"t": "Call it a night and plan a second one", "fx": {"t": 1}, "r": "Theo says next time he picks the bar. He wants somewhere with terrible reception and a jukebox that takes actual quarters."}
+  ]},
   {
    "id": "theo_d_first",
    "plan": "first",

@@ -282,6 +282,13 @@
    ]}
  ],
  "dates": [
+  {"id": "reyes_d_after_hours", "plan": "bar", "scene": [
+   {"bg": "bar", "h": 23, "who": [["reyes", "flat"], ["nia", "flat"]], "cap": "Reyes takes the booth facing the entrance. Nia sets down two beers, then looks from Reyes to the old man buying rounds at the far end.", "say": [["reyes", "That's a councilman. Last month he voted to close this place. Tonight his expense report's going to say community outreach."], ["you", "What are you going to put on yours?"], ["reyes", "One date. No overtime. Nobody got arrested."]]},
+   {"bg": "bar", "h": 0, "who": [["reyes", "down"]], "cap": "Her phone lights up beside the coaster. She turns it over, then squares it with the edge of the table.", "say": [["reyes", "People I date either want favors or want me to pretend I don't know what they do all day."], ["reyes", "I'd settle for somebody who can tell me one damn thing that's true."]]}
+  ], "ch": [
+   {"t": "Admit how much it matters that she showed up", "fx": {"t": 4, "b": 1}, "r": "Reyes doesn't make a joke out of it. She puts her phone in her coat and asks what you want to do next Saturday."},
+   {"t": "Tell her you're not ready for that conversation", "fx": {"t": 1}, "r": "Fair, she says. But don't make me ask twice forever. You split the tab and leave before the councilman starts his speech."}
+  ]},
   {"id": "reyes_d_first", "plan": "first", "fx": {"b": 2},
    "scene": [
     {"bg": "pier", "h": 20, "who": [["reyes", "up"]], "cap": "Reyes shows up in jeans and a jacket that still somehow looks like a uniform. She's brought two ice creams, and her badge, in case.", "say": [["reyes", "Full disclosure. I ran your plate before I said yes. Twice. The second time was personal."]]},

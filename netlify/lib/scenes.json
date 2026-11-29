@@ -163,6 +163,23 @@
   "what": "Marcus idles out beside him the whole way, yelling the dumbest encouragement you've ever heard. Theo rides two laps of the practice loop. Back at the dock Marcus claims he has something in his eye.",
   "night": false
  },
+ "x-0328da82": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Closing time at the Low End. Stools going up, lights half down. A regular named Ellis is slumped at the end of the bar, still reaching for a glass that is not there.",
+  "night": true
+ },
+ "x-039c6cde": {
+  "from": "bar-night",
+  "who": [],
+  "what": "Somebody has hung a velvet rope in front of a plywood booth. A man in a shiny dinner jacket guards it with a clipboard and a half-empty glass.",
+  "night": true
+ },
  "x-0429e01a": {
   "from": "walk-night",
   "of": "x-287ed715",
@@ -1117,6 +1134,18 @@
   "what": "The lake at six, flat and pink, the far shore not there at all. Two old stand-up skis idle side by side off the ramp in blue smoke: the yellow 19 and a shop mule with no number. Two old men in wet jackets are not looking at each other so hard it shows. Gasket sits on the dock between them.",
   "night": false
  },
+ "x-1887f961": {
+  "from": "bar-night",
+  "of": "x-7fe04f9d",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "June misses the high note by a mile and bows anyway. Back in the booth, her ginger ale has gone flat.",
+  "night": true
+ },
  "x-18ac3676": {
   "from": "roof-night",
   "who": [
@@ -1126,6 +1155,17 @@
    ]
   ],
   "what": "On the roof of the old cannery there is a table with a white cloth, two chairs and one candle in a jar, which somebody large carried up four flights. The river is a dark bend behind her. She pours you chicory coffee and herself hibiscus tea, and sits as if the roof were a ballroom.",
+  "night": true
+ },
+ "x-18b32865": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Nia takes the corner booth under a broken lamp. Two drinks land on a clean towel. The band is down to a bassist and a drummer who both think they're the lead.",
   "night": true
  },
  "x-1905d4f2": {
@@ -1359,6 +1399,18 @@
   ],
   "what": "He hangs up, sees you, and his face goes back to normal like a garage door coming down.",
   "night": false
+ },
+ "x-227d0c25": {
+  "from": "bar-night",
+  "of": "x-31444ea3",
+  "who": [
+   [
+    "carol",
+    "down"
+   ]
+  ],
+  "what": "He puts two hundreds down and his hands shake. Carol takes half for the house and slides the rest back toward him for gas and food. Kindness, but booked like business.",
+  "night": true
  },
  "x-2285e822": {
   "from": "club-night",
@@ -1761,6 +1813,17 @@
   "what": "Sal from the pawnshop stands at the Spin Cycle's counter in a pressed shirt, dry in heat that has everyone else wilting, a thin folder open between him and Winnie. Half the washers have OUT OF ORDER cards taped to them. Out back something bangs like a slow fist.",
   "night": false
  },
+ "x-2acfb154": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Rain drums on the vent. Two musicians pack their gear while an argument starts at the bar. Nia polishes the same glass twice.",
+  "night": true
+ },
  "x-2b0f7b4b": {
   "from": "walk-day",
   "of": "x-4a771c37",
@@ -2075,6 +2138,17 @@
   "what": "Ozzie picks up the check and reads it a third time. Then he puts one finger on the lease and slides it back across the glass to Crane.",
   "night": false
  },
+ "x-31444ea3": {
+  "from": "bar-night",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "Back room, cards put away. A tired man in a work jacket counts the same short stack twice. He owes the table four hundred from last month and tonight was supposed to fix it.",
+  "night": true
+ },
  "x-3152c9b3": {
   "from": "market-night",
   "who": [
@@ -2143,6 +2217,34 @@
    ]
   ],
   "what": "You catch one before her. It's tiny. She looks at it, then at you, then throws it back with enormous dignity.",
+  "night": true
+ },
+ "x-332be662": {
+  "from": "docks-night",
+  "of": "x-8c447a85",
+  "who": [
+   [
+    "dex",
+    "down"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "A patrol light sweeps the far fence and keeps going. Dex does not move. A figure crosses near the cold storage and keeps walking, hands in pockets, minding their own night.",
+  "night": true
+ },
+ "x-338809e9": {
+  "from": "bar-night",
+  "of": "x-909d32ca",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "Her phone lights up beside the coaster. She turns it over, then squares it with the edge of the table.",
   "night": true
  },
  "x-33d65b52": {
@@ -3866,6 +3968,17 @@
   "what": "At the quiet end of the bar, Sal sits with an espresso he seems to have brought himself and a small ledger closed beside it. In the corner banquette, Victor Crane has a folder on the table and a bottle he hasn't opened. They nod to each other like men at the same auction.",
   "night": true
  },
+ "x-58dbacdc": {
+  "from": "alley-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Bass hums through the brick. Under a weak light by the service door, Nia rolls a paper receipt between her fingers.",
+  "night": true
+ },
  "x-591fef46": {
   "from": "rest-night",
   "who": [
@@ -3929,6 +4042,18 @@
    ]
   ],
   "what": "One in the morning. Seraphine stands in the open doorway behind the stool in an emerald jacket, no python on her shoulders tonight, the light of the dance floor at her back and one hand held out. Remy has turned to look at her, the clicker forgotten in his fist.",
+  "night": true
+ },
+ "x-5adba25a": {
+  "from": "bar-night",
+  "of": "x-8a248660",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "The bar empties out. Benny takes the receipt from under your glass before a ring of water reaches it.",
   "night": true
  },
  "x-5aea44b0": {
@@ -4509,6 +4634,18 @@
   ],
   "what": "Tommy's holding a letter from the county like it's a live wire. Late filings, a penalty, a date circled in red. On the shelf above him is a green ledger with a pencil tucked in the spine.",
   "night": false
+ },
+ "x-67c680d6": {
+  "from": "bar-night",
+  "of": "x-0328da82",
+  "who": [
+   [
+    "nia",
+    "down"
+   ]
+  ],
+  "what": "His sister answers on the second ring. She has done this before. She says she is ten minutes out and to keep him off the street.",
+  "night": true
  },
  "x-67df178d": {
   "from": "bar-night",
@@ -5481,6 +5618,18 @@
   "what": "Wren plays the last verse looking straight at you, which she has never done for anyone, and lets the final chord ring out over the lake until it's gone.",
   "night": false
  },
+ "x-785ffc02": {
+  "from": "docks-night",
+  "of": "x-8c447a85",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "The fog thins by one degree. Dex marks the clipboard twice and calls it. Nothing crossed, nothing lost, and the night stays a story about weather.",
+  "night": true
+ },
  "x-79189682": {
   "from": "rest-night",
   "who": [
@@ -5527,6 +5676,17 @@
    ]
   ],
   "what": "A week later, under the overpass at the Night Market: a folding bench with a work light, a soldering iron and a hand-lettered sign, OZZIE FIXES IT. A pinball table glows beside it. People wait in line holding a dead radio, a box fan, a child's toy keyboard.",
+  "night": true
+ },
+ "x-7a38be13": {
+  "from": "alley-night",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Theo slips his phone into his jacket. The light above the service door turns off, then back on.",
   "night": true
  },
  "x-7a567770": {
@@ -5793,6 +5953,17 @@
   "who": [],
   "what": "The dryer you were about to use is full of somebody else's laundry. On top, a gray security guard's shirt, still warm, HARBOR COLD STORAGE over the pocket and ODELL stitched under it. A folded pink paper has come through the wash in the pocket, still readable. A layoff notice. Nine weeks old.",
   "night": false
+ },
+ "x-7fe04f9d": {
+  "from": "bar-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "The Low End has a karaoke sign-up sheet and one working microphone. June orders ginger ale. Under the stage light she grins at a handwritten flyer.",
+  "night": true
  },
  "x-800d5154": {
   "from": "rest-night",
@@ -6259,6 +6430,17 @@
   "what": "Rosa's plan is a picnic basket the size of a suitcase: his wife's Sunday breakfast. Biscuits, peach jam, eggs the way she made them, which Rosa says is wrong but correct.",
   "night": false
  },
+ "x-8a248660": {
+  "from": "bar-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny takes off his apron and folds it beside a whiskey. The jukebox cuts out just as a man at the bar starts bragging about the size of his boat.",
+  "night": true
+ },
  "x-8a5fe7fc": {
   "from": "club-night",
   "of": "x-449a967f",
@@ -6269,6 +6451,22 @@
    ]
   ],
   "what": "Seraphine looks at the money in her hand for a long time. Then she takes a small ledger out of her jacket, uncaps a pen with her teeth, which you would not have believed of her, and writes it down.",
+  "night": true
+ },
+ "x-8a9de407": {
+  "from": "bar-night",
+  "of": "x-31444ea3",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "He asks for two more weeks. Carol listens without touching the deck. She has heard every version of this speech and she still lets him finish it.",
   "night": true
  },
  "x-8b1164d9": {
@@ -6371,6 +6569,17 @@
    ]
   ],
   "what": "At Marisol's, Ines reads the wine list front to back, closes it, and sets it parallel to the edge of the table. Two tables over, a Crown Point member in a blazer is being loud about a boat.",
+  "night": true
+ },
+ "x-8c447a85": {
+  "from": "docks-night",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "Fog so thick the cranes are only sounds. Dex walks you to the gate with a clipboard and a dead flashlight. A small boat idles somewhere out past the pilings, patient.",
   "night": true
  },
  "x-8c5f458e": {
@@ -6492,6 +6701,21 @@
   ],
   "what": "Wren is playing the same song for the fourth time. A man in a visor stands a foot from her guitar and feeds a dollar into the case every time it ends. One more. It was our song. She's parking the car. Wren catches your eye over his shoulder. Her smile hasn't moved in ten minutes. Help me, it says.",
   "night": false
+ },
+ "x-909d32ca": {
+  "from": "bar-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ],
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Reyes takes the booth facing the entrance. Nia sets down two beers, then looks from Reyes to the old man buying rounds at the far end.",
+  "night": true
  },
  "x-90aee94d": {
   "from": "pier-night",
@@ -7902,6 +8126,17 @@
   "what": "The officer stops at your table. Her flashlight rests on the paper sack, then on your face, then on the sack.",
   "night": true
  },
+ "x-b0bfee96": {
+  "from": "alley-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Streetlights turn the puddles orange. Lena folds a drink receipt into a tiny square while a cab idles at the curb.",
+  "night": true
+ },
  "x-b17cd820": {
   "from": "scrap-day",
   "of": "x-6612b3c3",
@@ -8550,6 +8785,22 @@
    ]
   ],
   "what": "She looks you over once, shoes to face. A bowl lands on the counter before you've opened your mouth: broth, hand-pulled noodles, greens, a soft egg.",
+  "night": true
+ },
+ "x-bc8aa42c": {
+  "from": "bar-night",
+  "of": "x-0328da82",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "Ellis tries to stand and thinks better of it. Nia is already there with water and a bar towel, calm the way she gets when a night turns.",
   "night": true
  },
  "x-bc9f9621": {
@@ -10062,6 +10313,18 @@
   "what": "Two days later the envelope comes back by the same blazer, initialed in fountain pen: V.C. Wren reads it standing up, and then sitting down.",
   "night": false
  },
+ "x-d8d7b9af": {
+  "from": "bar-night",
+  "of": "x-2acfb154",
+  "who": [
+   [
+    "nia",
+    "cold"
+   ]
+  ],
+  "what": "A regular makes a show of counting dollar bills. Nia takes his glass away mid-sentence. The singer keeps her back to the room.",
+  "night": true
+ },
  "x-d929cd45": {
   "from": "gym-night",
   "of": "x-065f6d13",
@@ -10547,6 +10810,17 @@
   "what": "Pie's fresh this morning. Cherry. You want it warm? Thumb on the counter. She rubs it when it's yesterday's pie. Every time, nine years running. I can hear you, Carol. I know. That's lesson two. They can always hear you.",
   "night": false
  },
+ "x-e5f37e79": {
+  "from": "bar-night",
+  "who": [
+   [
+    "lena",
+    "cold"
+   ]
+  ],
+  "what": "At the Low End, a man in a shiny shirt talks too close to the drummer. An old flame across the room raises a glass. Lena moves your drinks to the far booth.",
+  "night": true
+ },
  "x-e68a6234": {
   "from": "rest-night",
   "who": [
@@ -10814,6 +11088,17 @@
    ]
   ],
   "what": "Ten long seconds. Then, one at a time, red, green and white come on along the big sportfisher, and she goes round the launch slow and wide, like any other boat. Ines watches her out past the last marker onto the open lake. Then she takes one hand off the wheel, looks at it, and puts it back.",
+  "night": true
+ },
+ "x-ed861e85": {
+  "from": "bar-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "A light taped to the shelf makes every cocktail look like a luxury watch. Theo sits just outside its glare while a phone vibrates against the wood.",
   "night": true
  },
  "x-eeaddc2e": {

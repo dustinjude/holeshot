@@ -8,11 +8,10 @@
 // /api/art (art.mts) which pictures exist, are being made, or have been given up on.
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
-import { dailyCap, enabled, gemini, makeAll } from "../lib/art.mts";
+import { dailyCap, enabled, openai, makeAll } from "../lib/art.mts";
 import type { Gen } from "../lib/art.mts";
 
 const env = (k: string): string | undefined => (globalThis as any).Netlify?.env?.get(k) ?? process.env[k];
-let gen: Gen | undefined;   // kept between calls so it remembers which model the gateway has
 
 // Reads the request and does the work. Returns a word for the log and the test; the caller never sees it.
 export async function ask(req: Request, d: { store: () => any; gen: () => Gen; on: boolean; cap?: number }): Promise<string> {
@@ -29,7 +28,7 @@ export async function ask(req: Request, d: { store: () => any; gen: () => Gen; o
 export default async (req: Request) => {
   // Nothing may be thrown from here: Netlify runs a background function again if it fails, and the work must not be paid for twice.
   try {
-    const how = await ask(req, { store: () => getStore({ name: "art", consistency: "strong" }), gen: () => (gen = gen || gemini(env)), on: enabled(env), cap: dailyCap(env) });
+    const how = await ask(req, { store: () => getStore({ name: "art", consistency: "strong" }), gen: () => openai(env), on: enabled(env), cap: dailyCap(env) });
     if (how !== "made" && how !== "there") console.log("artmake:", how);
   } catch (e: any) { console.error("artmake failed:", e?.message || e); }
 };

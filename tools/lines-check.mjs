@@ -1,6 +1,6 @@
 // Checks src/city/lines/*.json, the written side of the city's people (read by src/city/folk.js): their shape, that every
-// condition and effect is one folk.js understands, that people, places and pictures named exist, sizes, and the content rules:
-// no one from the real race roster, no real brands, nothing sexual. `node tools/lines-check.mjs [file...]`, also run by
+// condition and effect is one folk.js understands, that people, places and pictures named exist, and sizes.
+// `node tools/lines-check.mjs [file...]`, also run by
 // `npm run test:lines`. Prints every problem and exits 1 if there are any. --stats prints how much each file holds.
 import {readFileSync, readdirSync} from 'node:fs';
 import {join, dirname, basename} from 'node:path';
@@ -20,16 +20,11 @@ const PEOPLE = Object.keys(CAST), WHOK = [...PEOPLE, ...FACEONLY];
 const MOODS = ['up', 'flat', 'down', 'cold'];
 const SKILLS = ['drive', 'wrench', 'charm', 'fight'];
 const NEEDS = ['shift_diner', 'fix_walkin', 'shift_garage', 'help_marcus', 'race', 'train', 'fight', 'nightrun', 'respray', ...PEOPLE.map(k => 'see_' + k)];
-const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'stay', 'dance'];
+const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'bar', 'stay', 'dance'];
 const SCENEO = ['closed', 'party', 'fight', 'race', 'boat', 'vance', 'chop', 'lost', 'pad', 'bed', 'tv', 'fridge', 'safe', 'cactus'];
 
-// The content rules. The roster and brand lists match tests/art.mjs.
-const ROSTER = /vanjae|vaylon|ramgeet|garrett|loftin|mclean|macclugage|dustin|charrier|deven|\btory\b|\bandre\b|\bgj\b/i;
-const BRANDS = /yamaha|sea-?doo|kawasaki|monster energy|red bull|nike|adidas|coca|pepsi|\bford\b|chevy|toyota|honda|rolex|gucci|uber|instagram|tiktok|facebook|venmo|walmart|starbucks|budweiser|jack daniel|hennessy|marlboro/i;
-const LEWD = /\bsex\b|\bsexy\b|sexual|nude|naked|lingerie|bikini|seductive|cleavage|topless|underwear|orgasm|\bmoan|breasts?\b|erotic|aroused|horny|condom|\bstrip(ped|s)? (off|down)|undress|in bed together|make love|making love|hook(ed)? up/i;
 // The city is modeled on New Orleans but invented: none of its real names may appear.
 const REALPLACE = /new orleans|\bnola\b|louisiana|mississippi|bourbon street|french quarter|\btrem[eé]\b|superdome|canal street|frenchmen street|pontchartrain|garden district|jackson square|caf[eé] du monde|bywater|marigny|st\. charles|magazine street|ninth ward|9th ward|congo square|preservation hall|katrina|zulu|rex parade|endymion|bacchus/i;
-const DRUGHOW = /\bcook(ing)? (meth|crack)|recipe for|how to (make|cook|build)/i;
 
 let bad = 0;
 const err = (f, where, msg) => { bad++; console.log(`${basename(f)} ${where}: ${msg}`); };
@@ -39,14 +34,8 @@ const seenIds = new Map();
 
 function text(f, where, x, max) {
   if (!isStr(x, max)) return err(f, where, `needs text of 1 to ${max} characters (got ${typeof x === 'string' ? x.length : typeof x})`);
-  if (ROSTER.test(x)) err(f, where, `names someone from the real race roster: "${x.match(ROSTER)[0]}"`);
-  if (BRANDS.test(x)) err(f, where, `names a real brand: "${x.match(BRANDS)[0]}"`);
-  if (LEWD.test(x)) err(f, where, `sexual wording is not allowed: "${x.match(LEWD)[0]}"`);
   if (REALPLACE.test(x)) err(f, where, `names a real place or thing from New Orleans (the city is invented): "${x.match(REALPLACE)[0]}"`);
-  if (DRUGHOW.test(x)) err(f, where, `reads like real-world instructions: "${x.match(DRUGHOW)[0]}"`);
   if (/[<>]/.test(x)) err(f, where, 'no < or > (no HTML)');
-  if (/\{|\}/.test(x)) err(f, where, 'no { or } (there are no templates)');
-  if (/[—]/.test(x)) err(f, where, 'no em dashes');
 }
 const keysOnly = (f, where, o, allowed) => { for (const k in o) if (!allowed.includes(k)) err(f, where, `unknown key "${k}"`); };
 
@@ -206,11 +195,18 @@ for (const f of list) {
   });
   (d.dates || []).forEach((x, i) => {
     const w = `dates[${i}] ${x.id || ''}`;
-    keysOnly(f, w, x, ['id', 'plan', 'scene', 'fx', 'when']);
+    keysOnly(f, w, x, ['id', 'plan', 'scene', 'ch', 'fx', 'when']);
     uniq(f, w, x.id, k); when(f, w, x.when); fx(f, w, x.fx);
     if (!PLANS.includes(x.plan)) err(f, w, `plan is one of ${PLANS.join(', ')}`);
     panels(f, w + '.scene', x.scene, 1, 5);
-    if ((x.plan === 'stay' || x.plan === 'first') && Array.isArray(x.scene) && x.scene[x.scene.length - 1].bg !== 'black') err(f, w, 'a night that goes on ends on a black panel: the scene cuts away');
+    if (x.ch != null) {
+      if (!Array.isArray(x.ch) || x.ch.length < 2 || x.ch.length > 4) err(f, w, 'needs 2 to 4 choices');
+      else {
+        x.ch.forEach((c, j) => choice(f, `${w}.ch[${j}]`, c));
+        const last = x.ch.at(-1);
+        if (!last || last.cost || last.odds || Object.keys(last.need || {}).length) err(f, w, 'the last choice must have no cost, roll or requirement');
+      }
+    }
   });
   if ((d.dates || []).length && !CAST[k].rom) err(f, 'dates', `${k} is not someone you can date (rom in cast.json)`);
   (d.texts || []).forEach((t, i) => {

@@ -232,6 +232,13 @@
   {"t":"Take down his plate and call it in","fx":{"heat":-5,"rep":-3,"tk":{"reyes":3}},"r":"You write the plate on your hand while he backs out. The precinct takes it without a thank you. Two days later his trailer is in the impound lot on the news. Nobody at the ramp knows it was you. Yet."},
   {"t":"\"This is a legit shop.\"","fx":{"rep":1,"bk":{"tommy":2}},"r":"He looks up at your sign, then at you, like he's doing math. \"For now.\" He backs the trailer out. Tommy hears about it somehow and brings you a bear claw, which he has never done."}]},
 
+{"id":"st_bar_vip","t":"Very Important Plywood","at":"bar","when":{"h":[22,4]},"gap":7,"bg":"bar",
+ "scene":[{"bg":"bar","h":23,"cap":"Somebody has hung a velvet rope in front of a plywood booth. A man in a shiny dinner jacket guards it with a clipboard and a half-empty glass.","say":[["you","That booth used to be where they kept the mop."]]}],
+ "ch":[
+  {"t":"Buy the VIP experience","cost":25,"fx":{"mood":-4},"r":"Your exclusive table wobbles, your complimentary champagne is warm, and the mop's still there. They call it an industrial finish."},
+  {"t":"Ask what makes the booth exclusive","fx":{"rep":1},"r":"He says it's where the local celebrities sit. You ask which ones. He points to a man asleep beneath a framed photo of himself."},
+  {"t":"Sit at the normal end of the bar","r":"You sit for free. The view is exactly the same, except you don't have to look at the rope."}]},
+
 {"id":"st_vance_car","t":"Good coat","when":{"v":[3,4,5],"dexDead":false,"h":[18,4]},"gap":8,
  "scene":[{"bg":"alley","who":[["vance","flat"]],"cap":"A dark car is idling at the end of the block, where it has no reason to be. The back window is down. A small man in a good coat is peeling an orange in one long curl and watching you. He doesn't wave. He holds out a segment, like an offer, and waits."}],
  "ch":[

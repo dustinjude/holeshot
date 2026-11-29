@@ -2,7 +2,8 @@
 
 Side Hustle City and jet ski closed-course racing from behind your ski. The app opens in the city: a season of rent,
 jobs, hustles and people, with a race weekend every five days, your ski built at Tommy's Garage, and one wallet for all
-of it. The city is written for adults and asks once: crime, violence, drugs, strong language. It has runs
+of it. The city is written for adults and asks once: crime, violence, drugs, strong language, and sexual themes. After hours
+at the Low End brings bar gossip, late-night side encounters, and dates with choices that affect your relationships. The city has runs
 from Harbor Patrol on the ski, product to move, a wanted level, a man called Vance who wants the docks, and people you
 can talk to in your own words, with Claude writing their replies. Its places and people are photographs, made once by an
 image model and kept, with drawings underneath for anywhere a photograph is missing. It's laid out for a phone: tabs for where you are, the
@@ -33,11 +34,11 @@ Talking to characters in your own words needs the site to be on Netlify from thi
 replies come from a small function, `netlify/functions/talk.mts`, which uses Netlify's AI Gateway and spends the site's
 Netlify credits. Everything else works on any host, and the game falls back to its scripted lines without it.
 
-The photographs need the same: they are made by `netlify/functions/artmake.mts` through the AI Gateway, the first time
-anyone's screen asks for each one, and kept in Netlify Blobs. That costs about 7 cents of credits a picture and about $5
-for all 65, once; after that they are served like any other image. On another host, or with a dragged folder, the city is
-drawn instead. To stop any more being made, set the environment variable `HS_ART` to `off` in Netlify and redeploy. You,
-in the city, has a Photos/Drawn switch and a sheet of every photograph made so far.
+The photographs need the same: `netlify/functions/artmake.mts` uses OpenAI's GPT Image 2.5 Flare through Netlify's AI
+Gateway. Each missing photo is generated on demand using Netlify credits and saved in Netlify Blobs. Already saved
+photos are reused without another generation request. On another host, or with a dragged folder, the city is drawn
+instead. To stop any more being made, set `HS_ART` to `off` in Netlify and redeploy. You, in the city, has a Photos/Drawn
+switch and a sheet of every photograph made so far.
 
 Then on the iPhone, open the link in Safari, tap Share, then Add to Home Screen. It opens full screen with its own
 icon, and after the first visit it plays with no connection. Upload a new `dist` after changes; installed copies

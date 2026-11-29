@@ -4,7 +4,9 @@
 // bond, trust and mood, and sometimes something the character will remember. Without a connection, or with the function
 // switched off, the option goes away and the scripted choices are all there is.
 // visit: lines in one conversation. day: lines in one day. What a day of talk can move for one person is capped as well.
-const SAY={url:"/api/talk",visit:6,day:40,cap:6,off:0,seq:0};
+// Switched off for now: off:1 hides the option everywhere (sayOn) and the function answers 503 unless HS_TALK=on.
+// To bring the live lines back, flip this to off:0 and set HS_TALK=on.
+const SAY={url:"/api/talk",visit:6,day:40,cap:6,off:1,seq:0};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]);
 const sayOn=()=>!SAY.off&&navigator.onLine!==false&&typeof fetch==="function";
 // what else is true in the city, as keys the function knows the sentences for

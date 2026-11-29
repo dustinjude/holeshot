@@ -130,7 +130,7 @@ function scenePics(lines) {
   const after = ch => (ch || []).flatMap(c => [...(c.then || []), ...((c.win || {}).then || []), ...((c.lose || {}).then || [])]);
   for (const [k, d] of Object.entries(lines)) {
     for (const b of d.beats || []) shoot(k + ':' + b.id, [...b.scene, ...after(b.ch)], b.h && b.h[0]);
-    for (const x of d.dates || []) shoot(k + ':' + x.id, x.scene, 21);
+    for (const x of d.dates || []) shoot(k + ':' + x.id, [...x.scene, ...after(x.ch)], 21);
     for (const c of d.chats || []) shoot(k + ':' + c.id, after(c.opts), 14, 1);
     for (const t of d.texts || []) shoot(k + ':' + t.id, after(t.opts), 14, 1);
     for (const e of d.street || []) {

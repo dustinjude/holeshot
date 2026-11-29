@@ -163,7 +163,7 @@ const PICNAME={};
  const name=(who,what,ps)=>{let n=0;for(const x of ps)if(x&&x.pic&&!PICNAME[x.pic])PICNAME[x.pic]=who+" · "+what+(++n>1?" · "+n:"")};
  for(const k in LN){const who=P[k]?P[k].n:"The street",d=LN[k];
   for(const b of d.beats||[])name(who,b.label||b.title||"story",b.scene.concat(after(b.ch)));
-  for(const x of d.dates||[])name(who,"date"+(x.plan==="first"?", the first":""),x.scene);
+  for(const x of d.dates||[])name(who,x.plan==="bar"?"after hours":"date"+(x.plan==="first"?", the first":""),x.scene.concat(after(x.ch)));
   for(const c of d.chats||[])name(who,"talk",after(c.opts));
   for(const t of d.texts||[])name(who,"text",after(t.opts));
   for(const e of d.street||[])name(who,e.t,(e.scene||[]).concat(after(e.ch)))}}
@@ -194,28 +194,34 @@ function folkDay(){
 // the variations come round in turn. The first date is its own.
 const LEGACY_ROM=["nia","june"];   // their date buttons are put at the bar and the gym in A()
 const PLANS={pier:["Walk the pier",0,3,5,"pier",21],dinner:["Dinner at Marisol's",60,4,9,"rest",20],truck:["Tacos at the truck",15,2,4,"truck",22],
- roof:["Up on a roof with a bottle",20,3,7,"roof",23],ride:["A night ride on the ski",25,3,8,"river",22],stay:["Stay in at {her} place",30,8,6,"apt",23],dance:["Go dancing at the Tide Room",20,3,7,"club",23]};
+ roof:["Up on a roof with a bottle",20,3,7,"roof",23],ride:["A night ride on the ski",25,3,8,"river",22],
+ bar:["After hours at the Low End",35,3,6,"bar",23],stay:["Stay in at {her} place",30,8,6,"apt",23],dance:["Go dancing at the Tide Room",20,3,7,"club",23]};
+const datesFor=(k,plan)=>((LN[k]&&LN[k].dates)||[]).filter(d=>d.plan===plan&&whenOk(k,d.when));
 function dateScene(k,plan){
-  const p=pp(k),all=((LN[k]&&LN[k].dates)||[]).filter(d=>d.plan===plan&&whenOk(k,d.when));
+  const p=pp(k),all=datesFor(k,plan);
   let d=all.find(x=>!p.dv.includes(x.id))||all.sort((a,b)=>p.dv.indexOf(a.id)-p.dv.indexOf(b.id))[0];
   if(d){p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id)}
   return d;
 }
+const dateEnd=(k,d,title,fallback)=>d?.ch?.length?d.ch.map(c=>choiceOf(k,c,title)):[[fallback,0]];
 function romActs(k,add){const p=pp(k),c=P[k];
   if(p.rom===1&&p.b>=40)add("Ask "+c.n+" out","$60 · 5 hrs",S.cash>=60,()=>{S.cash-=60;p.rom=2;bond(k,8);S.mood=cl(S.mood+30);rem(k,"First date");meet(k);p.date=S.day;
     const d=dateScene(k,"first");tick(5);
-    if(d){fxDo(k,d.fx);cut("A first date",d.scene,[["Not planning on being a stranger",0]])}
+    if(d){fxDo(k,d.fx);cut("A first date",d.scene,dateEnd(k,d,"A first date","Not planning on being a stranger"))}
     else modal("Late night",k==="nia"?"Late dinner, too many drinks, a cab back to her place. Morning comes with coffee and a note on the pillow: \"Don't be a stranger.\"":k==="june"?"She takes you to a taco truck behind the gym and out-eats you. Later, her place: fight posters and a cat named Sugar Ray. Morning comes with coffee and \"Don't be late to training.\"":"Dinner, a long walk nowhere in particular, and a goodnight that takes a while.",[["Not planning on it",0]])},1);
   if(p.rom===2||p.rom===3)add("Take "+c.n+" out","pick a plan",true,()=>{
-    const go=pl=>()=>{const [nm0,cost,hrs,b,bg,hh]=PLANS[pl],first=p.date!==S.day,nm=nm0.replace("{her}",her(k));S.cash-=cost;
+    const go=pl=>()=>{const [nm0,cost,hrs,b,bg,hh]=PLANS[pl],first=p.date!==S.day,nm=nm0.replace("{her}",her(k));
+      const barDate=pl==="bar"?dateScene(k,pl):null;if(pl==="bar"&&!barDate)return;S.cash-=cost;
       if(first){bond(k,b+(p.mood==="down"&&pl==="stay"?3:0));trust(k,1)}S.mood=cl(S.mood+(first?15:5));p.date=S.day;meet(k);did("see_"+k);
-      const d=dateScene(k,pl);
+      const d=barDate||dateScene(k,pl);
       if(d)fxDo(k,d.fx);
       tick(hrs,pl==="stay");if(S.over)return;
       const sc=d?d.scene:[{bg,h:hh,who:[[k,"up"]],cap:{pier:c.n+" steals your jacket by the second bench. You let "+her(k)+".",dinner:"Corner table, two hours, one dessert, two forks. "+c.n+" laughs with "+(c.g==="she"?"her":"his")+" whole face.",truck:"Two plates, one bench, a lot of hot sauce. "+c.n+" eats like it's a contest.",roof:"The city goes quiet one light at a time. Neither of you says much. Neither of you needs to.",ride:"Flat water, no lights, "+c.n+" holding on and laughing at every turn.",stay:"Takeout and a bad movie, and the rest of the night is nobody's business.",dance:"The Tide Room at midnight. "+c.n+" pulls you onto the floor before you've finished saying you can't dance, and for three songs it turns out not to matter."}[pl]}];
       log(nm+" with "+c.n+".");
-      cut(nm+" · "+c.n,sc,[[pl==="stay"?"Morning":"Walk home",0]])};
-    modal("A night with "+c.n,greetOf(k),Object.keys(PLANS).map(pl=>{const [nm0,cost,hrs]=PLANS[pl];return [nm0.replace("{her}",her(k))+" · "+(cost?$$(cost):"free")+" · "+hrs+" hrs",go(pl),S.cash<cost]}).concat([["Another night",0]]),0,{bg:S.at,o:placeOpts(S.at),who:[[k,pp(k).mood]]})});
+      const title=nm+" · "+c.n;
+      cut(title,sc,dateEnd(k,d,title,pl==="stay"?"Morning":"Walk home"))};
+    const plans=Object.keys(PLANS).filter(pl=>pl!=="bar"||datesFor(k,pl).length);
+    modal("A night with "+c.n,greetOf(k),plans.map(pl=>{const [nm0,cost,hrs]=PLANS[pl];return [nm0.replace("{her}",her(k))+" · "+(cost?$$(cost):"free")+" · "+hrs+" hrs",go(pl),S.cash<cost]}).concat([["Another night",0]]),0,{bg:S.at,o:placeOpts(S.at),who:[[k,pp(k).mood]]})});
 }
 // Everyone you're seeing, for the things that happen to all of them (jail, the stranger at the bar, being caught).
 const dating=()=>Object.keys(P).filter(k=>pp(k).rom===2||pp(k).rom===3);
