@@ -160,7 +160,7 @@ const SRULES = "Everyone in the picture is an invented adult, fully clothed, and
 const FEEL: Record<string, string> = { up: "warm and smiling", flat: "calm, a little guarded", down: "worried and worn out", cold: "cold and hostile" };
 type Scene = { from: string; of?: string; who: [string, string][]; what: string; night: boolean };
 const SC = SCENES as unknown as Record<string, Scene>;
-const EYES = `The camera is the eyes of the person they are with, who is not in the picture: where the words say "you", that is the camera, so never show that person, their face, hands or body.`;
+const EYES = `The camera is the eyes of the person they are with, who is not in the picture: where the words say "you", that is the camera. Do not draw that person at all: no face, no hands, no arms, no back of a head, and nobody sitting or standing where the camera is. The seat or the spot facing them is empty, because that is where the camera stands. A date or a talk between "you" and one person shows that one person only.`;
 
 // ---- everyday conversations ----
 // Walking up to someone where they usually are: one wide photograph of them there, looking at you, and one for each mood

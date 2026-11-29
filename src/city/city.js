@@ -283,7 +283,7 @@ function openBag(){
 // places
 function A(){const a=[],add=(n,s,ok,fn,hot)=>a.push({n,s,ok,fn,hot}),at=S.at,H=S.home,prom=id=>S.proms.some(x=>x.id===id);
   if(at==="home"){
-    add("Sleep","8 hrs",true,()=>{tick(8,1);if(S.q.nia===3)meet("nia");S.mood=cl(S.mood+5+(H.bed?10:0)+(S.q.nia===3?5:0)+[0,4,10][S.z.pad]);log(H.bed?"Eight hours in a real bed. You wake up human.":"You sleep like the dead. The radiator wins again.")});
+    add("Sleep","8 hrs",true,()=>{tick(8,1);if(S.q.nia===3)meet("nia");S.mood=cl(S.mood+5+(H.bed?10:0)+(S.q.nia===3?5:0)+[0,4,10][S.z.pad]);log(H.bed?"Eight hours in a real bed. You wake up human.":"You sleep like the dead under a ceiling fan that clicks on every turn.")});
     const c=H.fridge?4:6;
     add(H.fridge?"Cook a real meal":"Cook ramen","$"+c+" · 1 hr",S.cash>=c,()=>{S.cash-=c;S.food=cl(S.food+(H.fridge?55:35));tick(1);log(H.fridge?"Chicken, rice, hot sauce. You're basically a chef.":"Ramen with a sad egg. It hits.")});
     add(H.tv?"Game on the big screen":"Lay low, play video games","3 hrs",true,()=>{S.mood=cl(S.mood+(H.tv?22:12));S.heat=cl(S.heat-3);tick(3);log("Three hours, zero progress, great mood.")});
@@ -623,6 +623,8 @@ root.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.p){i
 root.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(g.dataset.go)}});
 HS.wallet(()=>S.cash,v=>{S.cash=Math.max(0,Math.round(v));save()});
 if(S.race)S.race=null;
+// a game on the dance floor that was cut short (the page was closed mid-song): what it cost comes back, and so does the night's dance-off
+if(S.w.owed){S.cash+=S.w.owed;S.w.owed=0;S.w.off=0}
 // The app opens in the city. Free play (the race menu on its own, with its own garage and tour) is a button away, and comes back here.
 const CITY=window.CITY={enter(){HS.city(true);host.hidden=false;render();host.scrollTop=0;if(!adult())gate()},leave(){host.hidden=true;HS.city(false)}};
 // The city is written for adults. It asks once; saying no leaves the racing, which is for everybody.
@@ -636,7 +638,7 @@ for(const i of root.querySelectorAll("#tabs [data-i]"))i.outerHTML=ico(i.dataset
 const first=!S.log.length;if(first)log("Day 1. $200, a studio apartment and a bare ski. Rent's due on day 8. The first race weekend is day 5.");
 artLoad();render();
 if(!first&&!S.asp&&!S.over)aimPick();
-if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> are the sixteen who'll remember what you do.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
+if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> are the twenty-eight who'll remember what you do.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
 if(first)aimPick();
 if(S.over)end(S.over);
 

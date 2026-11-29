@@ -95,11 +95,12 @@ function beatsSoon(n){
   try{
     for(const id in BEAT){if(out.length>=n)break;const b=BEAT[id],k=P[b.k]?b.k:null;
       if(b.ev||S.bt[id]||k&&(gone(k)||!pp(k).met&&(b.when||{}).st>0))continue;
-      // everything but the hour and the place has to hold already
+      // everything but the hour and the place has to hold already, by the real clock
+      S.h=h0;S.day=d0;S.at=at0;
       const w=Object.assign({},b.when);delete w.h;delete w.at;delete w.with;
       if(!whenOk(k,w))continue;
       const on=()=>[].concat(b.at).find(at=>isOpen(L[at].o,S.h)&&(!b.h||isOpen(b.h,S.h))&&(!k||b.any||where(k)===at)&&(S.at=at,whenOk(k,b.when)));
-      S.h=h0;S.day=d0;if(on())continue;   // it is on now: the list above already has it
+      if(on())continue;   // it is on now: the list above already has it
       for(let t=1;t<48;t++){S.h=(h0+t)%24;S.day=d0+Math.floor((h0+t)/24);const at=on();
         if(at){out.push({b,at,txt:(S.day===d0?(S.h>=18?"tonight ":"today "):S.day===d0+1?(S.h<5?"tonight ":"tomorrow "):"day "+S.day+" ")+fmtH(S.h)});break}}
     }

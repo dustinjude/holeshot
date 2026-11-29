@@ -39,7 +39,7 @@ const FLAGS: Record<string, string> = {
 };
 const STAGE = ["wants nothing to do with the player", "barely knows the player", "knows the player a little", "counts the player as a friend", "is close to the player"];
 const ROM = ["", "There has been some flirting between them.", "They are dating.", "They are serious about each other.", "They used to be together and it ended badly."];
-const WHERE: Record<string, string> = { home: "the player's place", diner: "Lucky's diner", court: "the basketball court", bar: "the Low End, a bar", pawn: "Gold Line Pawn", garage: "Tommy's Garage", docks: "the docks", gym: "the Iron Den boxing gym", lake: "the launch ramp at the Lake" };
+const WHERE: Record<string, string> = { home: "the player's place", diner: "Lucky's diner", court: "the basketball court", bar: "the Low End, a bar", pawn: "Gold Line Pawn", garage: "Tommy's Garage", docks: "the docks", gym: "the Iron Den boxing gym", lake: "the launch ramp at the Lake", wash: "the Spin Cycle laundromat", scrap: "Hutch's Yard, a scrapyard", market: "the Night Market under the overpass", club: "the Tide Room, a dance club", walk: "the Boardwalk on the lakefront", marina: "Crown Point yacht club" };
 
 const clip = (v: unknown, n: number): string => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const num = (v: unknown, lo: number, hi: number, d = 0): number => { const x = Math.round(Number(v)); return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : d; };

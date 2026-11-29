@@ -20,7 +20,7 @@ const PEOPLE = Object.keys(CAST), WHOK = [...PEOPLE, ...FACEONLY];
 const MOODS = ['up', 'flat', 'down', 'cold'];
 const SKILLS = ['drive', 'wrench', 'charm', 'fight'];
 const NEEDS = ['shift_diner', 'fix_walkin', 'shift_garage', 'help_marcus', 'race', 'train', 'fight', 'nightrun', 'respray', ...PEOPLE.map(k => 'see_' + k)];
-const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'stay'];
+const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'stay', 'dance'];
 const SCENEO = ['closed', 'party', 'fight', 'race', 'boat', 'vance', 'chop', 'lost', 'pad', 'bed', 'tv', 'fridge', 'safe', 'cactus'];
 
 // The content rules. The roster and brand lists match tests/art.mjs.

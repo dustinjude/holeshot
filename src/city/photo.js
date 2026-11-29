@@ -42,6 +42,7 @@ async function artList(){
 async function artLoad(){
   try{ART.ready=artClean(JSON.parse(localStorage.getItem("shc.art")||"null"))}catch(e){}
   if(!await artList())ART.on=false;
+  if(ART.cap)artCapWait();
   artDirty();
 }
 
@@ -112,6 +113,8 @@ async function artAsk(c){
   // not taken: too many asks, no connection, or no such function on this host
   delete ART.fly[c.k];ART.pause=Date.now()+(st===429?60000:30000);artBack(c,45);artPump();
 }
+// While the day's limit holds, the list is looked at every ten minutes, so a game left open starts asking again when it clears.
+function artCapWait(){if(ART.capTm)return;ART.capTm=setTimeout(async()=>{ART.capTm=0;await artList();if(ART.cap)artCapWait();else{artDirty();artKick()}},600000)}
 function artWatch(){if(!ART.watch)ART.watch=setTimeout(artPoll,4000)}
 async function artPoll(){
   ART.watch=0;
@@ -129,7 +132,7 @@ async function artPoll(){
     }
   }
   if(m&&!m.on){ART.on=false;ART.q=[];ART.fly={}}
-  if(ART.cap){ART.q=[];ART.fly={}}   // the day's limit on new pictures is reached: nothing more is asked for until tomorrow
+  if(ART.cap){ART.q=[];ART.fly={};artCapWait()}   // the day's limit on new pictures is reached: nothing more is asked for until it clears
   if(!m)ART.pause=now+30000;
   if(Object.keys(ART.fly).length)artWatch();
   artPump();
