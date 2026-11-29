@@ -37,7 +37,7 @@ const picture = k => isPlace(k)
   ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue(k)},55%,${/night|fight/.test(k) ? 14 : 62}%)"/><stop offset="1" stop-color="hsl(${(hue(k) + 40) % 360},45%,${/night|fight/.test(k) ? 6 : 34}%)"/></linearGradient></defs><rect width="1200" height="675" fill="url(#g)"/><rect y="470" width="1200" height="205" fill="#0006"/><text x="600" y="350" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="88" fill="#fff">${k}</text></svg>`
   : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="hsl(${hue(k)},40%,30%)"/><circle cx="96" cy="80" r="44" fill="hsl(${hue(k.split('-')[0])},45%,62%)"/><rect x="30" y="132" width="132" height="70" rx="34" fill="hsl(${hue(k.split('-')[0])},45%,45%)"/><text x="96" y="186" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="22" fill="#fff">${k.split('-')[1]}</text></svg>`;
 async function mock(page) {
-  await page.route(u => u.pathname === '/api/art', r => { art.lists++; r.fulfill({json: {on: art.on, total: ALL.length, ready: art.ready, rest: ALL.filter(k => !art.ready[k]), busy: [...art.busy], gone: art.gone, ...(art.note ? {note: art.note} : {})}}); });
+  await page.route(u => u.pathname === '/api/art', r => { art.lists++; r.fulfill({json: {on: art.on, total: ALL.length, ready: art.ready, rest: ALL.filter(k => !art.ready[k]), busy: [...art.busy], gone: art.gone, ...(art.today ? {today: art.today} : {}), ...(art.note ? {note: art.note} : {})}}); });
   await page.route(u => u.pathname === '/api/art-make', r => {
     const k = JSON.parse(r.request().postData()).key;
     art.posts.push(k); if (art.broken) return r.fulfill({status: 202, body: ''});
@@ -109,7 +109,7 @@ try {
   v = await view();
   check(v.scene === 'diner-day' && v.shown && !v.tint && !v.shut, 'the diner at nine in the morning: ' + v.scene);
   check(v.chips.join() === 'rosa-up,kow-down', 'the people there have photographs that match their moods: ' + v.chips.join(', '));
-  check(v.people.length === 16 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
+  check(v.people.length === 28 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
   check(v.fold === true && !v.wide, 'the first thing to do is on screen, and nothing scrolls sideways');
   await page.screenshot({path: join(OUT, 'photo-here.png')});
   check(art.posts.length === 0, 'with everything made, nothing is asked for');
@@ -243,6 +243,11 @@ try {
   art.on = false; art.ready = {'diner-day': tagFor('diner-day'), 'rosa-flat': tagFor('rosa-flat')}; art.posts = [];
   v = await at({h: 9, at: 'diner'}, {rosa: met, kow: met}); await sleep(5000); v = await view();
   check(v.scene === 'diner-day' && v.chips.join() === 'rosa-flat,drawn' && art.posts.length === 0, 'with making switched off, what exists is shown and nothing is asked for');
+  // the day's limit on new pictures has been reached: nothing is asked for, and You says why
+  art.on = true; art.today = {n: 150, max: 150}; art.ready = {'diner-day': tagFor('diner-day')}; art.posts = [];
+  v = await at({h: 9, at: 'diner'}, {rosa: met}); await sleep(4000); await tabTo('you'); await sleep(250);
+  check(art.posts.length === 0 && await page.evaluate(() => /Today's limit of 150 new photos/.test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent)) && !(await press('Make the rest now')), "with the day's limit reached nothing is asked for, You says so, and there is no button to make the rest");
+  art.today = null;
   // all but a sample of every kind already exist, so this takes a minute and not twenty
   const sample = ALL.filter((k, i) => i % 9 === 0);
   art.on = true; art.ready = Object.fromEntries(ALL.filter(k => !sample.includes(k)).map(k => [k, tagFor(k)])); art.posts = []; art.peak = 0; art.slow = 150;

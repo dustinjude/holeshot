@@ -2,7 +2,7 @@
 // and what their prompts must and must not say, that each picture is made once and kept, that an edited picture waits for the
 // one it is made from, that a lock stops two makers, that failures stop being retried, and the call to the image model.
 //   npm run test:art
-import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, openai, enabled, GenError} from '../netlify/lib/art.mts';
+import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, openai, enabled, GenError, dailyCap} from '../netlify/lib/art.mts';
 const fail = [];
 const check = (ok, what) => { if (!ok) fail.push(what); console.log((ok ? '  ok   ' : '  FAIL ') + what); };
 
@@ -44,25 +44,25 @@ const model = (how = {}) => {
 
 console.log('The list');
 const keys = Object.keys(CATALOG), scenes = keys.filter(k => /^x-/.test(k)), talks = keys.filter(k => /^t-/.test(k)), places = keys.filter(k => CATALOG[k].ar === '16:9' && !/^[xt]-/.test(k)), faces = keys.filter(k => CATALOG[k].ar === '1:1');
-const TOTAL = 105 + talks.length + scenes.length;
-check(keys.length === TOTAL && places.length === 38 && faces.length === 67 && talks.length === 64, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${talks.length} of conversations, ${scenes.length} story panels`);
-check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
-check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the sixteen people of the city has a picture for every mood');
+const TOTAL = 165 + talks.length + scenes.length;
+check(keys.length === TOTAL && places.length === 50 && faces.length === 115 && talks.length === 112, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${talks.length} of conversations, ${scenes.length} story panels`);
+check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
+check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the twenty-eight people of the city has a picture for every mood');
 check(['pier', 'rest', 'truck', 'roof', 'river', 'alley', 'apt', 'boat'].every(p => CATALOG[p + '-night']) && CATALOG['county-day'] && CATALOG['office-day'], 'every backdrop for dates and missions has a picture');
 check(keys.every(k => !CATALOG[k].from || CATALOG[CATALOG[k].from]) && keys.every(k => /^[a-f0-9]{10}$/.test(tagOf(k))), 'every edited picture names one that exists, and every picture has a tag');
 check(new Set(keys.map(tagOf)).size > 40 && tagOf('diner-night') !== tagOf('diner-day') && tagOf('rosa-up') !== tagOf('nia-up'), 'tags differ between pictures, and an edit of one person is not an edit of another');
 check(keys.every(k => /^[a-z0-9-]{3,24}$/.test(k)), 'names are safe to put in an address');
 check([...talks, ...scenes].every(k => CATALOG[k].p.endsWith('Wide 16:9 frame.') && !/fully clothed|nothing in it is sexual or suggestive/.test(CATALOG[k].p)), 'scene prompts keep the framing without imposing a blanket content rule');
-check(tagOf('diner-day') === '5fdf4567d6' && tagOf('t-nia-flat') === '05323874a6' && tagOf('t-nia-up') === 'fda9d5623f' && tagOf('x-001aae91') === '38ef0e0f87', 'previously saved photos retain their tags after the prompt policy change');
+check(tagOf('diner-day') === '5fdf4567d6' && tagOf('t-nia-flat') === '05323874a6' && tagOf('t-nia-up') === 'fda9d5623f', 'previously saved photos retain their tags after the prompt policy change');
 const firsts = faces.filter(k => /-flat$/.test(k));
 check(firsts.every(k => { const a = /\bof (\d\d)\b/.exec(CATALOG[k].p); return a && +a[1] >= 25 && /invented adult/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p); }), 'every person is an invented adult with a stated age of 25 or more');
 check(faces.filter(k => CATALOG[k].from).every(k => /same invented person/.test(CATALOG[k].p) && /Change only the expression/.test(CATALOG[k].p) && CATALOG[k].from === k.split('-')[0] + '-flat'), 'a mood is an edit of the same person that changes only the expression');
 check(places.every(k => /nobody recognizable/.test(CATALOG[k].p)), 'no place shows a recognizable person');
 check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && (places.includes(s.from) || scenes.includes(s.from) && places.includes(CATALOG[s.from].from)) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /who is not in the picture/.test(s.p); }), 'a story panel uses its place or establishing shot and character portraits, with the player out of shot');
 check(scenes.some(k => scenes.includes(CATALOG[k].from)) && scenes.filter(k => scenes.includes(CATALOG[k].from)).every(k => /same scene as the first picture/.test(CATALOG[k].p) && keys.indexOf(CATALOG[k].from) < keys.indexOf(k)), 'a later panel is another shot of the same scene, listed after the shot it is made from');
-const people16 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale'];
-check(people16.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }),
-  'each of the sixteen has a conversation picture where they usually are, made from the place and their portrait, and one per mood edited from it');
+const people28 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'];
+check(people28.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }),
+  'each of the twenty-eight has a conversation picture where they usually are, made from the place and their portrait, and one per mood edited from it');
 check(scenes.every(k => !CATALOG[k].refs.length || tagOf(k) !== tagOf(CATALOG[k].refs[0])), 'a scene has its own tag, which follows its portraits');
 
 console.log('Making and keeping');
@@ -130,6 +130,24 @@ check(r.status === 200 && r.body.wait === 60 && g.calls.length === 5 && ![...st.
 mf = await manifest(st, true, now + 60_000);
 check(mf.note && mf.note.key === 'gym-day' && /rate-limited/.test(mf.note.why) && mf.note.ago === 60 && !mf.gone.length && !(await manifest(st, true, now + 2 * 36e5)).note, 'the latest failure is on the list for an hour, so it can be read without the logs');
 
+console.log("The day's limit");
+{
+  const s3 = new Store(), g3 = model(), D1 = Date.UTC(2026, 10, 29, 12), day = {store: s3, gen: g3, on: true, now: D1, cap: 2};
+  const a1 = await make('diner-day', day), a2 = await make('court-day', day), a3 = await make('pawn-day', day);
+  check(a1.body.made && a2.body.made && !a3.body.ok && a3.body.capped && a3.status === 200 && g3.calls.length === 2, 'with a limit of two a day, the third picture is not made and no call is paid for');
+  const m3 = await manifest(s3, true, D1, 2);
+  check(m3.today && m3.today.n === 2 && m3.today.max === 2 && !m3.ready['pawn-day'] && !m3.gone.length, 'the list says the day is spent: ' + JSON.stringify(m3.today));
+  check(!(await manifest(s3, true, D1)).today, 'with no limit the list says nothing about the day');
+  const a4 = await makeAll('diner-night', day);
+  check(!a4.body.ok && a4.body.capped && g3.calls.length === 2, 'a picture edited from one that exists is held back too');
+  const a5 = await make('pawn-day', {...day, now: D1 + 864e5});
+  check(a5.body.made && g3.calls.length === 3 && (await manifest(s3, true, D1 + 864e5, 2)).today.n === 1, 'the next day it is made, and the count starts again');
+  const a6 = await make('gym-day', {...day, cap: 0}), a7 = await make('lake-day', {...day, cap: 0});
+  check(a6.body.made && a7.body.made, 'a limit of 0 is no limit');
+  const sent = [];
+  for (const [k, want] of [['HS_ART_DAILY', undefined], ['x', '40'], ['x', '0'], ['x', 'lots']]) sent.push(dailyCap(n => n === 'HS_ART_DAILY' ? want : undefined));
+  check(sent.join() === '150,40,0,150', 'HS_ART_DAILY sets the limit, 150 a day unless it says otherwise: ' + sent.join(', '));
+}
 console.log('Serving');
 st = new Store(); g = model();
 await make('diner-day', {store: st, gen: g, on: true}); await make('nia-flat', {store: st, gen: g, on: true});

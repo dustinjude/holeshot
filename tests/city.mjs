@@ -25,6 +25,7 @@ try {
   const page = await browser.newPage({viewport: {width: 440, height: 956}, deviceScaleFactor: 2, hasTouch: true, isMobile: true});
   page.on('pageerror', e => fail.push('page error: ' + e.message));
   const hs = () => page.evaluate(() => window.__hs.state());
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
   // what the city shows: its clock, cash, open dialog, the actions on offer, the newest log lines
   const city = () => page.evaluate(() => {
     const h = document.getElementById('city'), r = h.shadowRoot, m = r.getElementById('modal');
@@ -250,6 +251,52 @@ try {
   check(/^Day \d+/.test(c.modal || '') && /Money/.test(c.modal), 'waking up brings the recap: ' + (c.modal || '').slice(0, 80));
   await page.screenshot({path: join(OUT, 'recap.png')});
   await closeModals();
+
+  console.log('The bigger city');
+  {
+    const R = f => page.evaluate(f);
+    const sv = () => R(() => JSON.parse(localStorage.getItem('shc')));
+    const load = async patch => { await save(patch); await page.reload(); await page.waitForFunction(() => window.__hs && window.CITY); await closeModals(); };
+    await load({day: 18, h: 13, en: 90, food: 80, cash: 300, at: 'home', heat: 0});
+    await tabTo('map'); await sleep(300);
+    const places = await R(() => [...document.getElementById('city').shadowRoot.querySelectorAll('#map [data-go]')].map(g => g.dataset.go));
+    check(places.length === 15 && ['wash', 'scrap', 'market', 'club', 'walk', 'marina'].every(k => places.includes(k)), 'the map has fifteen places: ' + places.join(' '));
+    check(await R(() => { const m = document.getElementById('city').shadowRoot.getElementById('map'), b = m.getBoundingClientRect(); return m.getAttribute('viewBox') === '0 0 400 710' && [...m.querySelectorAll('[data-go]')].every(g => { const r = g.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1 && r.bottom <= b.bottom + 1; }); }), 'every place sits inside the taller map');
+    await page.screenshot({path: join(OUT, 'map-15.png')});
+    // the laundromat downstairs
+    await load({at: 'wash', h: 10});
+    c = await city();
+    check(['Do your laundry', 'Take an odd job off the board', 'Dig in the lost-and-found'].every(t => c.acts.some(a => a.includes(t))), 'the Spin Cycle has laundry, the board and the lost-and-found');
+    let b0 = await sv(); await press('Do your laundry'); await closeModals(); let b1 = await sv();
+    check(b1.cash === b0.cash - 4 && b1.w.wash === b1.day && b1.h === b0.h + 1 && (await city()).acts.some(a => /Do your laundry.*\(x\)/.test(a)), 'laundry costs $4 and an hour, once a day');
+    // the boardwalk
+    await load({at: 'walk', h: 14});
+    b0 = await sv(); await press('Fish off the rail'); await closeModals(); b1 = await sv();
+    check(b1.cash === b0.cash - 5 && b1.h === b0.h + 2 && b1.w.fish >= b0.w.fish, 'fishing costs $5 of bait and two hours');
+    // the dance club: shut by day, open dusk to dawn, and the floor is a game with a way round it
+    await load({at: 'club', h: 14});
+    check(!(await city()).acts.some(a => /dance floor/.test(a)), 'the Tide Room is shut by day');
+    await load({at: 'club', h: 22, en: 90});
+    c = await city();
+    check(c.acts.some(a => /Hit the dance floor/.test(a)) && c.acts.some(a => /Work the door/.test(a)), 'by night it offers the floor and the door: ' + c.acts.filter(a => /dance|door/i.test(a)).map(a => a.slice(0, 22)).join(' | '));
+    b0 = await sv(); await press('Hit the dance floor'); await sleep(400);
+    const g = await R(() => { const r = document.getElementById('city').shadowRoot; return {open: r.getElementById('modal').classList.contains('show'), pad: !!r.getElementById('tgpad'), skip: [...r.querySelectorAll('#sheet [data-ch]')].map(x => x.textContent).join()}; });
+    check(g.open && g.pad && g.skip === 'Just dance', 'the dance floor opens a game of timing, with one button to skip it');
+    await page.screenshot({path: join(OUT, 'dance.png')});
+    await press('Just dance'); await sleep(300); await closeModals(); b1 = await sv();
+    check(b1.w.dn > b0.w.dn && b1.mood > b0.mood - 1 && b1.w.dance === b0.day && !/tapg/.test(await R(() => document.getElementById('city').shadowRoot.getElementById('modal').className)), 'skipped, the night is rolled: dancing ' + b0.w.dn + ' to ' + b1.w.dn + ', mood ' + b0.mood + ' to ' + b1.mood);
+    // played: tap as the ring lands
+    await load({at: 'club', h: 22, en: 90, day: 19});
+    b0 = await sv(); await press('Hit the dance floor'); await sleep(300);
+    await R(() => { const r = document.getElementById('city').shadowRoot; let armed = true; const f = () => { const ring = r.getElementById('tgring'), st = r.getElementById('tgstage'); if (!ring || !st) return; const sc = +(/scale\(([\d.]+)\)/.exec(ring.style.transform) || [0, 9])[1]; if (sc < 1.12 && armed) { armed = false; st.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); } if (sc > 1.6) armed = true; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    await page.waitForFunction(() => !document.getElementById('city').shadowRoot.getElementById('tgpad') || !document.getElementById('city').shadowRoot.getElementById('modal').classList.contains('show'), null, {timeout: 40000});
+    await closeModals(); b1 = await sv();
+    check(b1.w.dn >= b0.w.dn + 2 && b1.log.some(l => /don't miss a beat|find the beat/.test(l.x)), 'played on the beat, it goes well: dancing ' + b0.w.dn + ' to ' + b1.w.dn);
+    // You shows dancing with the skills
+    await tabTo('you'); await sleep(200);
+    check(await R(() => /Dancing/.test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent)), 'You lists Dancing with the skills');
+    await tabTo('here');
+  }
 
   console.log('A smaller phone');
   await save({day: 17, h: 10, en: 80, at: 'garage'}); await page.setViewportSize({width: 390, height: 780});

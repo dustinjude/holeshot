@@ -144,7 +144,7 @@ function raid(){
   dawn();S.h=9;S.at="home";
   news("Police say a dawn raid on an apartment over a laundromat ended a months-long investigation. One arrest.");
   log("Raided. Seven days in county and "+$$(t)+" gone. Pike got you probation. There won't be a second deal.");
-  modal("6 a.m.","They come through the door before the radiator wakes up. Everything you were holding is evidence now. Seven days in county, a judge who has heard it all, and Dolores Pike trading half your money for the word probation. \"That was the one,\" she says on the courthouse steps. \"There isn't another.\"",[["Walk out",0]]);
+  modal("6 a.m.","They come through the door before the street wakes up. Everything you were holding is evidence now. Seven days in county, a judge who has heard it all, and Dolores Pike trading half your money for the word probation. \"That was the one,\" she says on the courthouse steps. \"There isn't another.\"",[["Walk out",0]]);
 }
 
 // --- the law, the lawyer, the morning radio ---
@@ -155,6 +155,7 @@ function phoneMore(){
 function streetMorning(){
   const z=S.z;
   if(z.news.length)log("Radio: "+z.news.shift());
+  else if(r()<.4)log("Radio: "+pick(AIR));   // a quiet morning: the weather, and the city talking to itself (world.js)
   if(z.crash){z.crash=0;S.en=cl(S.en-25);S.mood=cl(S.mood-15);log("Last night's powder sends the bill. Your skull feels two sizes too small.")}
   else if(z.habit>=6&&z.usedDay<S.day-1){S.mood=cl(S.mood-10);log("Your hands want something your wallet shouldn't buy. It's a long morning.")}
 }

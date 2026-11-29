@@ -8,27 +8,27 @@
 // /api/art (art.mts) which pictures exist, are being made, or have been given up on.
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
-import { enabled, openai, makeAll } from "../lib/art.mts";
+import { dailyCap, enabled, openai, makeAll } from "../lib/art.mts";
 import type { Gen } from "../lib/art.mts";
 
 const env = (k: string): string | undefined => (globalThis as any).Netlify?.env?.get(k) ?? process.env[k];
 
 // Reads the request and does the work. Returns a word for the log and the test; the caller never sees it.
-export async function ask(req: Request, d: { store: () => any; gen: () => Gen; on: boolean }): Promise<string> {
+export async function ask(req: Request, d: { store: () => any; gen: () => Gen; on: boolean; cap?: number }): Promise<string> {
   // only this site's own pages may ask
   const origin = req.headers.get("origin");
   if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return "forbidden"; } catch { return "forbidden"; } }
   let key: unknown;
   try { const t = await req.text(); if (t.length > 200) return "too long"; key = JSON.parse(t)?.key; } catch { return "bad json"; }
   if (typeof key !== "string") return "bad json";
-  const r = await makeAll(key, { store: d.store(), gen: d.gen(), on: d.on });
-  return r.body.ok ? (r.body.made ? "made" : "there") : String(r.body.error || (r.body.wait ? "wait" : "again"));
+  const r = await makeAll(key, { store: d.store(), gen: d.gen(), on: d.on, cap: d.cap });
+  return r.body.ok ? (r.body.made ? "made" : "there") : String(r.body.error || (r.body.capped ? "capped" : r.body.wait ? "wait" : "again"));
 }
 
 export default async (req: Request) => {
   // Nothing may be thrown from here: Netlify runs a background function again if it fails, and the work must not be paid for twice.
   try {
-    const how = await ask(req, { store: () => getStore({ name: "art", consistency: "strong" }), gen: () => openai(env), on: enabled(env) });
+    const how = await ask(req, { store: () => getStore({ name: "art", consistency: "strong" }), gen: () => openai(env), on: enabled(env), cap: dailyCap(env) });
     if (how !== "made" && how !== "there") console.log("artmake:", how);
   } catch (e: any) { console.error("artmake failed:", e?.message || e); }
 };

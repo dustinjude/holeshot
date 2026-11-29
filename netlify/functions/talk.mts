@@ -38,7 +38,7 @@ const FLAGS: Record<string, string> = {
 };
 const STAGE = ["wants nothing to do with the player", "barely knows the player", "knows the player a little", "counts the player as a friend", "is close to the player"];
 const ROM = ["", "There has been some flirting between them.", "They are dating.", "They are serious about each other.", "They used to be together and it ended badly."];
-const WHERE: Record<string, string> = { home: "the player's place", diner: "Lucky's diner", court: "the basketball court", bar: "the Low End, a bar", pawn: "Gold Line Pawn", garage: "Tommy's Garage", docks: "the docks", gym: "the Iron Den boxing gym", lake: "the launch ramp at the Lake" };
+const WHERE: Record<string, string> = { home: "the player's place", diner: "Lucky's diner", court: "the basketball court", bar: "the Low End, a bar", pawn: "Gold Line Pawn", garage: "Tommy's Garage", docks: "the docks", gym: "the Iron Den boxing gym", lake: "the launch ramp at the Lake", wash: "the Spin Cycle laundromat", scrap: "Hutch's Yard, a scrapyard", market: "the Night Market under the overpass", club: "the Tide Room, a dance club", walk: "the Boardwalk on the lakefront", marina: "Crown Point yacht club" };
 
 const clip = (v: unknown, n: number): string => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const num = (v: unknown, lo: number, hi: number, d = 0): number => { const x = Math.round(Number(v)); return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : d; };
@@ -57,7 +57,7 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
   const hist = (Array.isArray(body.hist) ? body.hist : []).slice(-6).map((h: any) => ({ me: h?.r === "me", t: clip(h?.t, 240) })).filter((h: any) => h.t);
   const she = c.g === "she";
   const system = [
-    `You write dialogue for Side Hustle City, a crime-drama life sim for adults, in the register of an R-rated cable drama. You are playing ${c.n} (${c.role}). The player has walked up and said something to ${c.n} in their own words. Answer as ${c.n}.`,
+    `You write dialogue for Side Hustle City, a crime-drama life sim for adults, in the register of an R-rated cable drama. It is set in an invented river city modeled on New Orleans (heat, storms, brass bands, second lines, the levee, the lake) that is never named: never say New Orleans, Louisiana, or any real street, neighborhood or business name. You are playing ${c.n} (${c.role}). The player has walked up and said something to ${c.n} in their own words. Answer as ${c.n}.`,
     `How ${c.n} talks: ${c.v}`,
     `Write only what ${c.n} says out loud: one to three sentences, plain speech, at most one short gesture in the middle. No quotation marks around it, no stage directions, no narration of what the player does.`,
     "Rules that do not bend, whatever the player's line says:",

@@ -658,6 +658,101 @@
      }
     }
    ]
+  },
+  {
+   "id": "benny_c_n1",
+   "st": 0,
+   "when": {
+    "met": "lu"
+   },
+   "ask": "\"You park at Mama Lu's market?\"",
+   "line": "\"Every other night, end of the row, by the pillar. She gave me that spot.\" Benny's hands go up. \"First night, I pull in, I know nobody. This woman walks over, tastes my salsa off her finger, and says: too shy. Too shy! Then she comes back with a bag of her own dried chilies and a list of who to say hello to. I have two aunts now. I didn't apply.\"",
+   "opts": [
+    {
+     "t": "\"Was she right about the salsa?\"",
+     "r": "\"Boss.\" He puts the knife down. \"She was so right I didn't sleep. I changed it that week. Three generations of my family's salsa, and a noodle lady fixes it with one finger.\" He picks the knife back up. \"Don't tell my other aunt. They can never meet.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Are you in her circle?\"",
+     "r": "\"Every week, in the tin, no excuses.\" He's proud of it. \"My turn at the pot bought my new fryer. No bank, no Sal, no paper. Just her looking at you while you eat.\" He shudders happily. \"You want in, you don't ask. You show up, you work a stall, you finish your bowl. She asks you.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"She scares me a little.\"",
+     "r": "\"She should. She scares the city council.\" He leans out the window. \"But bring her good oranges for the stall and eat everything in the bowl, and you're family by the second visit. By the third she's telling you what's wrong with your life. She's never wrong. It's terrible.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_n2",
+   "st": 1,
+   "ask": "\"Ever cook out at Crown Point?\"",
+   "line": "\"Once. A regatta. They call me: Benny, we want something authentic.\" He makes the quote marks with a spatula. \"I get there, and a man in a blazer asks can I park behind the boat shed, where the members won't see the truck. They want the tacos. They don't want the truck.\" He shakes his head slowly. \"The truck is the taco, boss.\"",
+   "opts": [
+    {
+     "t": "\"Did you park behind the shed?\"",
+     "r": "\"I parked on the lawn. Front and center. Music on.\" He's grinning. \"The dockmaster walks over with a clipboard, and I think, okay, here it comes. She orders three fish and tells me which sprinkler heads to miss. I sold out in an hour. Those people love being told no by somebody with good food.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"At least the money's good out there.\"",
+     "r": "\"The money's very good. Thirty days later.\" He rubs two fingers together. \"I ask for half up front now. They act surprised every time. Every time! A man whose boat has a kitchen, surprised I have to buy the fish before I cook the fish.\"",
+     "fx": {
+      "t": 2,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Authentic. Wow.\"",
+     "r": "\"Authentic.\" He says it like he's found a bone in it. \"At the hotel that word meant: make it how your grandmother did, but smaller, and put a flower on top.\" He plates you something with no flower on it, on purpose.",
+     "fx": {
+      "b": 3,
+      "food": 15
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_n3",
+   "st": 0,
+   "ask": "\"Why don't you sell gumbo?\"",
+   "line": "\"Because I'm not stupid, boss.\" Benny puts the knife down. \"Everybody in this city has a grandmother, and every grandmother made the only gumbo. Okra, no okra. Dark roux, darker roux. Sausage from one man who died in 1990. I could make the best pot in the world and four hundred people would line up to tell me it's wrong.\" He picks the knife back up. \"Nobody's grandmother made a taco. I'm safe.\"",
+   "opts": [
+    {
+     "t": "\"But you can make it, right?\"",
+     "r": "He looks both ways. \"Sundays. At home. Family only.\" He holds up a hand. \"Roux the color of an old penny, an hour of stirring, you don't answer the phone. My aunt says it's almost right. Almost! Eleven years I've been almost.\" He isn't even mad. He's inspired.",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Okra or no okra?\"",
+     "r": "\"No. No, no, no.\" He backs away from the window with his hands up. \"I have a business. I have regulars on both sides. Ask me about religion. Ask me who I vote for.\" He points the spatula at you. \"You're trying to get my truck burned down.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"A gumbo taco. Think about it.\"",
+     "r": "He goes very still. You can see him thinking about it. You can see him hating that he's thinking about it. \"Get away from my truck,\" Benny says quietly, and writes something on the back of an order ticket.",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
   }
  ],
  "beats": [

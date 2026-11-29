@@ -755,6 +755,102 @@
    "when": {
     "at": "bar"
    }
+  },
+  {
+   "id": "dex_c_n1",
+   "st": 1,
+   "when": {
+    "met": "cass"
+   },
+   "ask": "\"You do business with Cass?\"",
+   "line": "\"I know a young man who needs forty cases a month of something brown, and I know a truck that's careless.\" Dex shells a seed. \"He pays me on the day. Every time, to the dollar. That's what worries me about him.\"",
+   "opts": [
+    {
+     "t": "\"Why would paying on time worry you?\"",
+     "r": "\"His age, a room that size? Nobody's that square. When the small debts get paid that neat, look for the big one he's being neat around.\" He folds the paper. \"I didn't say that. I was talking about the weather.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"He seems like a good guy.\"",
+     "r": "\"He is. He tips my delivery man. Nobody tips the delivery man.\" Dex almost smiles. \"Good's not the same as careful, though. I had a lot of good ride my bus. Good rings the bell late.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"What's really in the bottles?\"",
+     "r": "\"Something brown.\" He looks at you over the glasses. \"You go dancing there, drink the beer. It comes with a cap on it.\" A seed cracks. \"That one's free. The next piece of advice is retail.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_n2",
+   "st": 0,
+   "ask": "\"You ever go out to the Boardwalk?\"",
+   "line": "\"Sundays, early. I put a quarter in Madame Odessa, the fortune teller in the glass box.\" Dex cracks a seed. \"Nine times now she's told me I'll take a long journey over water. I drove a bus nineteen years and never crossed anything wider than the canal. I keep paying. A man likes to hear he's going somewhere.\"",
+   "opts": [
+    {
+     "t": "\"Maybe she means it.\"",
+     "r": "\"Maybe.\" He's kept the last card. It's in his shirt pocket, behind the reading glasses. \"West, I always figured. I never ask her which way. For a quarter you get the journey. Directions, she'd want a dollar.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Why Sundays?\"",
+     "r": "\"No business on a Sunday morning. The lakefront's all church clothes and fishing poles, and nobody out there wants anything from me.\" He makes it sound like a vacation. \"Also the planks are public. You can stand on a public plank all day without a reason.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"It's a machine, Dex. It's rigged.\"",
+     "r": "\"Every game on a boardwalk leans a little. The claw, the rings, the scale that guesses your weight.\" He shrugs. \"That's the charm. It's the one place in this city where they hang a sign on it and charge admission.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_n3",
+   "st": 0,
+   "ask": "\"You ever drive the streetcar?\"",
+   "line": "\"Never. Streetcar men and bus men don't mix.\" Dex says it like a family feud. \"They get a track down the middle of the neutral ground, a bell, and visitors taking their picture. I got the 14 Crosstown, a wet brake, and a man asleep on the back seat since the Thursday before. But when the streets flood, the streetcar stops. The bus goes around.\"",
+   "opts": [
+    {
+     "t": "\"You sound jealous.\"",
+     "r": "\"Of a man who can't turn left?\" He cracks a seed, hard. Then, quieter: \"They can ring that bell whenever they want. I wanted a bell. Nineteen years, I had a horn that sounded like a goose with a cold.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"What do I do when it floods?\"",
+     "r": "He looks pleased to be asked. \"Rain comes down hard, you park up on the neutral ground with everybody else. It's the high spot. Nobody tickets it.\" He taps the table. \"Only law this city suspends on purpose. Then you stay out of the underpasses. Water goes where bus drivers know it goes.\"",
+     "fx": {
+      "t": 2,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Ever ride it, at least?\"",
+     "r": "\"End to end, once, the day I turned in my keys. Sat in the back with the windows down, under the oaks.\" He's quiet a second. \"Driver took a curve too fast. I didn't say anything. Thought it, though.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    }
+   ]
   }
  ],
  "beats": [

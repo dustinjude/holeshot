@@ -244,5 +244,185 @@
  "ch":[
   {"t":"Walk up and take the segment","fx":{"mood":-4,"rep":1,"tk":{"dex":-3}},"r":"He watches you eat it. \"Sweet, isn't it? Everything's sweet until it isn't.\" The window goes up and the car pulls away, in no hurry. By morning Dex has heard you took fruit off Vance. He doesn't mention it. He doesn't have to."},
   {"t":"Go three blocks out of your way","fx":{"hrs":1,"mood":-3},"r":"You take the long way. When you get where you're going, there's a curl of orange peel in the gutter by your door. Just that."},
-  {"t":"Walk straight past without turning your head","fx":{"rep":2,"mood":-2},"r":"You pass close enough to the window to smell the orange. You don't look. Behind you, very quietly, somebody laughs. It doesn't sound unfriendly. That's the bad part."}]}
+  {"t":"Walk straight past without turning your head","fx":{"rep":2,"mood":-2},"r":"You pass close enough to the window to smell the orange. You don't look. Behind you, very quietly, somebody laughs. It doesn't sound unfriendly. That's the bad part."}]},
+
+{"id":"st_wash_twenty","t":"Dryer six","at":"wash","when":{"met":"winnie","with":"winnie","h":[7,22]},"gap":8,"who":"winnie","face":"winnie","bg":"wash",
+ "x":"A twenty-dollar bill is going round in the window of dryer six, flattening against the glass every few seconds like it wants out. Three people are watching it in silence. None of them owns the load. Winnie doesn't look up from her folding. \"Four minutes left on that one, hon. After that it's a legal matter.\"",
+ "ch":[
+  {"t":"\"That's mine. I wondered where it went.\"","odds":{"base":0.3,"lvl":{"charm":0.1}},
+   "win":{"fx":{"cash":20,"rep":-1},"r":"Winnie looks at you over her glasses for a long moment and lets it go. The dryer stops. You collect a very warm twenty in front of three people who know exactly what you are."},
+   "lose":{"fx":{"b":-2,"t":-2},"r":"\"Hon, you've washed two shirts and a towel since you moved in, and you paid for all of it in dimes.\" The three watchers nod. The twenty goes in the jar on her counter marked FOUND, which has never once been emptied in front of anybody."}},
+  {"t":"Wait for whoever owns the load","fx":{"b":3,"t":2,"rep":1,"hrs":1},"r":"A line cook comes back for his aprons an hour later. You point at the window. He stares at the twenty like a lottery ticket, then buys all four of you a soda from the machine. Winnie writes something on the back of her hand. With her, that's a gold star."},
+  {"t":"Leave it to the court of dryer six","r":"Behind you the dryer buzzes. Nobody moves. \"Well,\" Winnie says, \"somebody's about to show me who they are.\""}]},
+
+{"id":"st_wash_sashes","t":"Forty sashes","at":"wash","when":{"h":[8,21]},"gap":10,"bg":"wash",
+ "x":"A woman has taken the whole long folding table: forty gold sashes, one iron, and a shoebox of loose sequins. Her marching club walks Sunday. \"Thirty-nine ladies who can step, and not one who can sew. You've got steady hands. Thread me some needles before I go blind out of spite.\"",
+ "ch":[
+  {"t":"Thread needles for an hour","fx":{"cash":10,"mood":6,"rep":1,"hrs":1},"r":"You thread twenty needles and stand them in a bar of soap in a row, the way she shows you. She talks the whole time about who can't keep step and who thinks she can. At the end she tucks ten dollars in your pocket and a sequin behind your ear. \"Sunday. Stand where I can see you.\""},
+  {"t":"Sew on a row of sequins yourself","odds":{"base":0.35,"lvl":{"wrench":0.1}},
+   "win":{"fx":{"rep":2,"mood":8,"xp":"wrench"},"r":"She holds your row up to the light, looking for the mistake. She keeps looking. \"Hm,\" she says, and puts that sash on top of the pile. Sunday, one of the forty will be yours, and you'll never know which."},
+   "lose":{"fx":{"mood":2},"r":"She picks out your whole row with one pull, like a zipper. \"That's all right. Some hands are for engines.\" She gives you the iron instead, and watches you with it very closely."}},
+  {"t":"Tell her they look good and go","r":"\"They look like forty rags,\" she says, pleased. \"Sunday they'll look like something.\""}]},
+
+{"id":"st_walk_request","t":"One more time","at":"walk","when":{"met":"wren","with":"wren","h":[12,19]},"gap":7,"who":"wren","face":"wren","bg":"walk",
+ "x":"Wren is playing the same song for the fourth time. A man in a visor stands a foot from her guitar and feeds a dollar into the case every time it ends. \"One more. It was our song. She's parking the car.\" Wren catches your eye over his shoulder. Her smile hasn't moved in ten minutes. Help me, it says.",
+ "ch":[
+  {"t":"Drop a five in the case and ask for anything else","cost":5,"fx":{"b":3,"t":1,"mood":4},"r":"\"Five beats one,\" Wren tells the man, kindly, and plays something fast and mean that nobody ever got married to. He stays for it anyway. Between verses she mouths two words at you: I owe."},
+  {"t":"Sing the harmony so he gets his money's worth","odds":{"base":0.35,"lvl":{"charm":0.1}},
+   "win":{"fx":{"b":4,"rep":1,"mood":6},"r":"You come in on the chorus. It isn't good, but it's loud and it's sincere, and the man in the visor puts his hand on his heart. People stop walking. The case fills. Wren's face can't decide between grateful and appalled."},
+   "lose":{"fx":{"b":1,"mood":2},"r":"You come in a third too high and stay there. Wren laughs so hard she drops the chord. The man in the visor looks wounded. \"That's not how it goes.\" It's the best thing that's happened to her all day."}},
+  {"t":"Ask him how long it takes to park a car","fx":{"b":2},"r":"He checks his watch. He checks the lot. His face does some arithmetic. \"Forty minutes,\" he says, and goes to look. Wren shakes out her hand. \"That was either very kind or very cruel.\" She plays you eight bars of something else, on the house."},
+  {"t":"Give her a sympathetic look and keep walking","r":"Behind you the song ends. A dollar lands. It starts again."}]},
+
+{"id":"st_walk_claw","t":"The claw","at":"walk","when":{"with":"ozzie","h":[10,21]},"gap":8,"who":"ozzie","face":"ozzie","bg":"walk",
+ "x":"A man in a nice shirt has been at the claw machine in the arcade doorway long enough to have a stack of tokens and a dead look. He wants the plush crawfish. Ozzie watches from the booth with real sorrow. \"Twenty-two tries. I can't tell him. You don't tell a man there's no fish in his spot.\"",
+ "ch":[
+  {"t":"Take one try yourself","cost":1,"odds":{"base":0.25},
+   "win":{"fx":{"cash":10,"rep":1,"mood":8,"b":2},"r":"The claw comes down crooked, catches the crawfish by one whisker and, against every law of the boardwalk, holds. The man makes a sound like a kettle. He pays you ten dollars for it on the spot. Ozzie writes the date on the wall of the booth."},
+   "lose":{"fx":{"cash":1,"mood":2,"b":1},"r":"The claw strokes the crawfish gently on the head and goes home empty. The man nods at you the way soldiers nod. You're in it together now. Ozzie slides your dollar back across the counter. \"Keep it. You already learned what it teaches.\""}},
+  {"t":"Ask Ozzie, quietly, to let the man win","fx":{"b":3,"t":1},"r":"Ozzie thinks it over like he's reading the water. Then he walks out with his keys, says the machine sounds funny, and opens the back. While he's listening to it, a crawfish falls into the chute. \"Huh,\" Ozzie says. \"Loose one.\" The man nearly hugs the machine."},
+  {"t":"Leave them both to it","r":"Try twenty-three. The claw comes up with nothing, slowly, so he can watch."}]},
+
+{"id":"st_market_taste","t":"Tell me what's wrong","at":"market","when":{"met":"lu","with":"lu","h":[17,1]},"gap":7,"who":"lu","face":"lu","bg":"market",
+ "x":"Mama Lu puts a spoon in front of your face before you've said hello. New broth, dark, something sour under it. \"Taste. Then tell me what's wrong with it. Don't tell me nothing's wrong. Four people told me nothing's wrong tonight. I charged them full price.\"",
+ "ch":[
+  {"t":"\"It wants more heat at the back.\"","odds":{"base":0.45},
+   "win":{"fx":{"b":4,"t":3,"food":25},"r":"She tastes it again and looks at you like you fixed her radio. A spoon of chili oil goes in. \"Hm. Sit.\" You get the first bowl out of the fixed pot, with an extra dumpling floating on top. \"That one's lagniappe. Don't get used to it.\""},
+   "lose":{"fx":{"b":1,"t":1,"food":15},"r":"\"Wrong. It wants salt. But you said something, so you eat.\" She salts the pot, fills a bowl and watches you finish it. \"See? Salt. Now you know two things: salt, and how to guess with your chin up.\""}},
+  {"t":"\"Nothing's wrong with it.\"","cost":6,"fx":{"t":-2,"food":20},"r":"\"Five,\" she tells the stall next door, and holds out her hand to you. Six dollars. It's a very good bowl. She watches you eat every bit of it, to be sure you know exactly what you lied about."},
+  {"t":"\"I'm not hungry enough to be honest.\"","fx":{"b":1},"r":"That gets a short laugh out of her, which costs her something. \"Come back hungry. Hungry people tell the truth.\""}]},
+
+{"id":"st_market_sauce","t":"Three drops","at":"market","when":{"h":[18,1]},"gap":9,"bg":"market",
+ "x":"A stall with one bottle on it and no label. The man behind it wears goggles pushed up on his forehead. His sign: THREE DROPS, ONE MINUTE, NO WATER. FIVE TO TRY, TWENTY-FIVE IF YOU LAST. On the overpass pillar behind him are photographs of people crying. There are a lot of photographs.",
+ "ch":[
+  {"t":"Three drops","cost":5,"odds":{"base":0.3,"lvl":{"fight":0.08}},
+   "win":{"fx":{"cash":25,"rep":2,"en":-5},"r":"The first ten seconds are fine. The next fifty take a year. You hold onto the table and think about cold lake water. He counts sixty out loud, slowly, and pays you with real respect. You can't feel your teeth. Your photograph does not go on the pillar."},
+   "lose":{"fx":{"en":-8,"mood":-3,"food":5},"r":"Thirty-one seconds. Then you're drinking out of a stranger's cup of ice with both hands and no memory of crossing the market. He takes your photograph. \"Everybody thinks it's a pepper,\" he says. \"It's a decision.\" Somebody hands you bread."}},
+  {"t":"Watch the next person try","fx":{"mood":5},"r":"A big man in a union jacket goes next, very sure of himself. Nineteen seconds. He walks in a small circle, sits down on the curb and asks for his mother. His friends pay five dollars each to see it again in the photograph."},
+  {"t":"Keep your tongue and your five dollars","r":"The man with the goggles shrugs. \"Bottle's here every night. It isn't going anywhere. Neither is the pillar.\""}]},
+
+{"id":"st_scrap_gasket","t":"Gasket has it","at":"scrap","when":{"with":"hutch","h":[8,17]},"gap":7,"who":"hutch","face":"hutch","bg":"scrap",
+ "x":"A three-legged dog trots past you at the gate with something brass in his mouth and his tail up like a flag. Behind him comes Hutch, not trotting. \"That's a bronze prop nut off a 1974 lugger and it's the only one this side of the river! Gasket! Drop it! He won't drop it. He knows what it's worth.\"",
+ "ch":[
+  {"t":"Chase the dog","need":{"en":10},"fx":{"en":-10,"b":2,"mood":5},"r":"Three legs are plenty. He takes you twice round the pontoon rack, under a shrimp boat and through a puddle with a rainbow on it. Then he lies down and drops the nut on your shoe, because the game was the point. Hutch is laughing too hard to say thank you."},
+  {"t":"Offer him half your sandwich","fx":{"food":-8,"b":4,"t":1},"r":"Gasket weighs the brass against the sandwich like a pawnbroker. The nut hits the dirt. Hutch wipes it on his shirt and holds it up to the sun. \"He's never once traded for me. Forty years in salvage and I get outbargained by a ham sandwich.\""},
+  {"t":"Sit down and act like you don't want it","odds":{"base":0.5},
+   "win":{"fx":{"b":3,"rep":1},"r":"You sit on a tire and study the sky. It takes four minutes. Gasket comes over, sets the nut down next to you and leans on your leg like it was his idea. \"That,\" Hutch says, \"is how I got him to come out of the truck.\""},
+   "lose":{"fx":{"b":1},"r":"You sit on a tire and study the sky. Gasket watches you do it, decides you're no fun, and buries the nut somewhere behind the crane. Hutch sighs. \"It'll turn up. Everything in here turns up. That's the whole business.\""}},
+  {"t":"Stay out of it","r":"Dog, then Hutch, twice around the crane. Neither one is in a hurry. You get the feeling this is how most afternoons go."}]},
+
+{"id":"st_scrap_visit","t":"Visiting hours","at":"scrap","when":{"h":[8,17]},"gap":12,"bg":"scrap",
+ "x":"An old man sits in a lawn chair in front of a shrimp boat on the storm rack, her hull stove in, her name still on the stern in gold leaf. He has a thermos and a paper sack. \"Every week,\" he says. \"She floated forty years. She can stand a little company on the hard. I came for her bell, if my hands still agree.\"",
+ "ch":[
+  {"t":"Get the bell off for him","odds":{"base":0.45,"lvl":{"wrench":0.12}},
+   "win":{"fx":{"cash":20,"rep":2,"mood":6,"xp":"wrench"},"r":"Four bolts, green with salt, and every one of them fights. The bell comes away in your hands, heavier than it looks. He rings it once. The whole yard goes quiet, even the crane. He folds a twenty into your palm and closes your fingers over it."},
+   "lose":{"fx":{"en":-5,"mood":2,"xp":"wrench"},"r":"Three bolts come. The fourth has been there longer than the yard and plans to stay. \"Leave it,\" he says. \"Gives me a reason for next week.\" He pours you coffee from the thermos, with chicory, strong enough to stand a spoon in."}},
+  {"t":"Sit down and ask about the boat","fx":{"mood":7,"food":5,"hrs":1},"r":"She was his father's. She fed three families and outran two hurricanes and lost to the third tied up at the dock, which he says is the insulting part. He shares the sack: boiled peanuts. When you get up he shakes your hand like you'd been on the crew."},
+  {"t":"Nod and leave them be","r":"He lifts the thermos cup an inch. Behind you he's talking again, low, and not to you."}]},
+
+{"id":"st_marina_knot","t":"Slip fourteen","at":"marina","when":{"met":"ines","with":"ines","h":[7,19]},"gap":8,"who":"ines","face":"ines","bg":"marina",
+ "x":"Ines is standing over a dock cleat with her clipboard, looking at a line the way a teacher looks at a forged note. Sixty feet of white yacht is hanging off a knot that looks like a shoelace done in a hurry. \"Slip fourteen. Second time this month. Go on. Tell me what you'd do with it.\"",
+ "ch":[
+  {"t":"Retie it yourself","odds":{"base":0.4,"lvl":{"wrench":0.1}},
+   "win":{"fx":{"b":3,"t":2,"xp":"wrench"},"r":"Under, round, across, locked. Ines pulls on it once, hard, with her whole weight. It doesn't move. \"Acceptable.\" She writes slip fourteen up anyway and puts your initials next to the fix, which nobody has ever asked her to do."},
+   "lose":{"fx":{"b":1,"xp":"wrench"},"r":"Ines undoes your knot with one finger. \"That would hold in a bathtub.\" She ties it herself, slowly enough for you to follow, which is as close as she comes to a lesson. \"Again tomorrow. On a cleat nobody's using.\""}},
+  {"t":"\"Leave it and let him learn.\"","fx":{"b":2,"t":-1},"r":"\"He wouldn't learn. The boat would.\" But the corner of her mouth moves. \"Tempting, though. I have thought about it. In detail.\" She fixes the line in three seconds and writes him up with great care."},
+  {"t":"\"I'd ask the dockmaster.\"","fx":{"b":1},"r":"\"Correct answer.\" She fixes it in three seconds without looking down. \"Most of the job is knowing who to ask. The rest is knots.\""}]},
+
+{"id":"st_marina_dog","t":"Staff","at":"marina","when":{"h":[9,20]},"gap":10,"bg":"marina",
+ "x":"A man in a club blazer puts a small white dog into your arms without once looking at your face. \"Twenty minutes. She won't walk on grass. Or gravel. She likes the fuel dock.\" He folds a twenty into your shirt pocket and is already on his phone. The dog looks up at you. She has seen a lot of staff come and go.",
+ "ch":[
+  {"t":"Walk the dog","fx":{"cash":20,"mood":5,"hrs":1},"r":"The collar says Admiral. She won't walk on the dock either. You carry her the length of Crown Point like a casserole while she inspects each yacht and sneezes at two of them. When you hand her back, the man says thank you to the dog."},
+  {"t":"\"Twenty covers grass. Gravel is extra.\"","odds":{"base":0.35,"lvl":{"charm":0.1}},
+   "win":{"fx":{"cash":45,"mood":6,"hrs":1},"r":"He looks at you for the first time, and you watch him decide you must be very good at this. Another twenty and a five. Admiral rides the length of the dock in your arms and sneezes at two yachts. You've never been tipped for nerve before. It's a strange feeling."},
+   "lose":{"fx":{"mood":-2},"r":"He looks at you for the first time and takes the dog back, and the twenty, with two fingers. \"I'll find the regular one.\" Admiral watches you over his shoulder all the way up the dock. You're fairly sure she was on your side."}},
+  {"t":"\"I don't work here.\"","fx":{"mood":3},"r":"He looks at you for the first time. \"Then why are you holding my dog?\" Neither of you has a good answer. He takes her back, and the twenty, and goes looking for somebody in a polo shirt. Admiral sighs like a much larger animal."}]},
+
+{"id":"st_club_marshal","t":"Twelve over","at":"club","when":{"met":"cass","with":"cass","h":[22,3]},"gap":8,"who":"cass","face":"cass","bg":"club",
+ "x":"Cass comes through the crowd sideways with the clicker in his fist and a smile he's holding up by hand. \"Fire marshal's at the door with a flashlight and I'm twelve over. I need twelve people to fall in love with fresh air for ten minutes. You look like somebody who loves a loading dock.\"",
+ "ch":[
+  {"t":"Lead a dozen people out the back","fx":{"b":4,"t":2,"mood":4},"r":"You tell eleven strangers there's a better party on the loading dock. There isn't, and then for ten minutes there is: somebody has a speaker, somebody has a flask, a woman teaches the whole dock a step. Cass opens the door when the marshal's gone and has to ask twice before anybody comes back in."},
+  {"t":"Keep the marshal talking while Cass thins the room","odds":{"base":0.35,"lvl":{"charm":0.1}},
+   "win":{"fx":{"b":5,"t":2,"rep":1},"r":"You ask the marshal about the sprinkler heads. It turns out nobody has ever asked him about the sprinkler heads. Eight minutes later he's still explaining, and behind him Cass is walking twelve people out through the kitchen one at a time. He signs the sheet without counting."},
+   "lose":{"fx":{"b":-1,"heat":2},"r":"\"And who are you with?\" The flashlight comes up to your face and stays there. He counts the room twice on account of you. Cass eats a warning, in writing, and smiles the whole way through it. Later he says it's fine. He says it too fast."}},
+  {"t":"\"I just got here, Cass.\"","r":"\"Then you're thirteen over,\" he says, already moving, already grinning at somebody else. He finds his twelve by the bar. He always finds his twelve."}]},
+
+{"id":"st_club_circle","t":"The circle","at":"club","when":{"h":[22,3]},"gap":7,"bg":"club",
+ "x":"The bounce comes on and the floor opens like somebody pulled a plug: a circle ten feet across, and one dancer at a time going into the middle of it to answer the last one. The beat is all drums and a voice calling orders. There's a hand in the small of your back. You are next, according to the hand.",
+ "ch":[
+  {"t":"Go in","need":{"en":10},"odds":{"base":0.35,"lvl":{"charm":0.08}},
+   "win":{"fx":{"rep":3,"mood":10,"en":-10},"r":"You don't think. That's the whole trick. For twenty seconds your body knows something you never taught it, and the circle makes a noise like a wave coming in. A stranger grabs your arm on the way out. \"Who ARE you?\" Somebody from the Lake, you say. It doesn't cover it."},
+   "lose":{"fx":{"mood":4,"en":-10},"r":"You do the thing you do at weddings. The circle gives it the respect a wedding would. Then a woman of about sixty steps in beside you and does it too, on purpose, better, and the room comes apart cheering. You were the setup. It's still a good joke."}},
+  {"t":"Stay on the edge and make noise","fx":{"mood":6,"en":-3},"r":"You yell until your voice cracks for a man in work boots who dances like he's putting out a fire. He points at you on his way out of the middle. On the edge of a circle the yelling is a job, and you did it."},
+  {"t":"Slide off toward the bar","r":"The hand finds somebody else. From the bar you can't see the middle, just the ring of backs, moving like one animal."}]},
+
+{"id":"st_secondline","t":"Second line","when":{"day":2,"h":[13,18]},"gap":9,"bg":"court",
+ "x":"You hear it two blocks before you see it: a bass drum, then the brass on top. A band comes round the corner taking up the whole street, and behind the band, everybody: parasols, handkerchiefs, a man dancing on a porch rail, a cooler on wheels. Traffic has given up and switched off. One driver is dancing on the hood of her own car.",
+ "ch":[
+  {"t":"Fall in behind the band","fx":{"en":-8,"mood":12,"rep":1,"hrs":1},"r":"Nobody asks who you're with. You're with the tuba. Eight blocks later you've been handed a handkerchief, a cold drink and somebody's grandmother's elbow to hold at the curbs. When it breaks up outside a corner bar you can't remember where you were going. It can't have been this good."},
+  {"t":"Buy a cold drink off the cooler and watch","cost":2,"fx":{"mood":6,"food":3},"r":"Two dollars, and he opens it for you on his wedding ring. You stand on the curb beside a woman in a kitchen chair who names every horn player going by and what his mother thinks of him. The last trombone dips his slide at her. She taught him."},
+  {"t":"Cut through to get where you're going","fx":{"mood":3},"r":"There is no through. A woman with a parasol takes your wrist, turns you once under her arm and sets you down on the far curb facing the right way. \"There you go, baby.\" It's the fastest you've crossed a street all week."},
+  {"t":"Wait on the corner till it passes","r":"It takes ten minutes to pass, and another ten for the street to remember it's a street. The drum is the last thing you can hear."}]},
+
+{"id":"st_flood","t":"Ten minutes of rain","when":{"day":3,"chance":0.5,"h":[14,18]},"gap":10,"bg":"court",
+ "x":"The storm lasts ten minutes and leaves the corner a lake to the shin. Neighbors are running their cars up onto the neutral ground like a fire drill they've done all their lives. One sedan didn't make it: it sits dead in the middle of the intersection with its wipers still going and the driver on the roof, on the phone, describing it to someone.",
+ "ch":[
+  {"t":"Wade out and push","need":{"en":12},"fx":{"en":-12,"cash":20,"rep":2},"r":"You and two men off a porch get it rolling, water to your knees and warm as soup. It beaches on the neutral ground between a pickup and somebody's boat. The driver climbs down, shakes three hands and pays in wet twenties. Your shoes will finish drying next week."},
+  {"t":"Find the storm drain and clear it by hand","odds":{"base":0.45,"lvl":{"wrench":0.08}},
+   "win":{"fx":{"rep":3,"mood":6,"en":-5},"r":"It's under a foot of water, a mat of oak leaves, a strand of parade beads and one flip-flop. You pull the lot. The whole corner goes down with a sound like a bathtub. A woman on a gallery applauds with a dish towel. \"The city's been promising to do that since the last mayor.\""},
+   "lose":{"fx":{"en":-5,"mood":-2},"r":"You find the drain with your shin. It's clear. It's just full, like the pipe under it and the canal past that. A man on a porch explains the pumps to you for ten minutes while the water stays exactly where it is. You have learned a lot. You are still wet."}},
+  {"t":"Take your shoes off and go through","fx":{"mood":4},"r":"Shoes in one hand, the other out for balance. The water is warm and you can't see your feet. A man goes by the other way in a kayak, in no hurry, and nods the way people nod on a sidewalk."},
+  {"t":"Go round by the high side of the street","r":"Everybody here knows which side of the street is six inches higher. You follow a woman with groceries along the top of somebody's garden wall and come down dry on the far corner. She never looked back to see if you made it. She knew."}]},
+
+{"id":"st_streetcar","t":"Off the wire","when":{"h":[8,20]},"gap":10,"bg":"court",
+ "x":"A streetcar is stopped dead on the neutral ground with its pole swinging loose off the wire. The operator is out back with the rope, fishing for the wire against the sun and missing. Forty passengers hang out of the windows giving directions. \"Left! Your other left!\" Nobody is in a hurry. Somebody has opened a bakery box.",
+ "ch":[
+  {"t":"Take the rope and try","odds":{"base":0.4,"lvl":{"wrench":0.1}},
+   "win":{"fx":{"rep":2,"mood":7,"food":5,"xp":"wrench"},"r":"You feel the wheel find the wire through the rope, like a fish taking. The lights come on. Forty people cheer out of forty windows. The operator rings the bell twice for you, and a slice of something comes out of a window on a napkin."},
+   "lose":{"fx":{"mood":3},"r":"A shower of blue sparks, a bang, and a noise from forty windows like a crowd at a missed free throw. The operator takes the rope back, gently, and gets it next try. \"It's a wrist thing,\" he says. \"Took me two years.\" They applaud you anyway."}},
+  {"t":"Get on and wait with everybody","fx":{"mood":6,"food":8,"hrs":1},"r":"The bakery box is a king cake, months out of season, and nobody explains it. It comes down the aisle hand to hand. Your slice has the little plastic baby in it. The whole car cheers, because that means you owe everybody the next cake. A woman writes her address on your napkin, in case you're honest."},
+  {"t":"Walk on","r":"Behind you: \"Left!\" A bang. A groan from forty windows. It's a nice day to be stuck."}]},
+
+{"id":"st_boil","t":"You can peel","when":{"h":[12,19]},"gap":12,"bg":"court",
+ "x":"A shotgun house with the whole front yard turned into a kitchen: a pot the size of an oil drum on a roaring burner, newspaper down a folding table, a heap of red crawfish steaming in the middle with corn and potatoes. A man with a paddle points it at you over the fence. \"You. You look hungry and you look like you can peel. Gate's open.\"",
+ "ch":[
+  {"t":"Run to the corner for a bag of ice first","cost":4,"fx":{"food":35,"mood":9,"rep":2,"hrs":1},"r":"Nobody shows up to a boil with empty hands, and now you haven't. The ice gets you a seat by the pot and an aunt who drills you on the pinch and the twist until you can do it without looking. You leave with orange fingers, a foil packet and four people's first names."},
+  {"t":"Sit down and eat","fx":{"food":30,"mood":7,"hrs":1},"r":"Elbow to elbow with people who've known each other since the last flood. You are slow. A woman across the table peels three for every one of yours and starts sliding the extras your way without comment. Your lips burn for an hour after. Worth it."},
+  {"t":"Challenge the man with the paddle to a peeling race","odds":{"base":0.2},
+   "win":{"fx":{"food":25,"rep":3,"mood":10,"hrs":1},"r":"Ten each, go. You don't know how you did it. Neither does he. The yard goes off like a touchdown. He sits you at the head of the table and tells everybody who comes through the gate, for an hour, that he let you win."},
+   "lose":{"fx":{"food":25,"mood":6,"hrs":1},"r":"He's done before you've got the third tail out. He's been peeling since before the pot was his. \"Speed's not the thing,\" he says, pouring you a cold drink. \"The thing is to not stop.\" You don't stop. Nobody stops you."}},
+  {"t":"Thank him and keep moving","fx":{"food":8},"r":"\"Next time, then.\" He scoops a paper sack full anyway and hands it over the fence. It's hot through the paper for three blocks."}]},
+
+{"id":"st_funeral","t":"Slow, then fast","when":{"day":3,"h":[10,17]},"gap":15,"bg":"court",
+ "x":"A brass band in black comes up the middle of the street at a walk, playing a hymn so slow it leans. Behind them a family under umbrellas, and behind the family half the neighborhood. Along the sidewalk people stop where they are. Hats come off. A man sets his groceries down on the curb and stands up straight.",
+ "ch":[
+  {"t":"Stand with them","fx":{"mood":3},"r":"You stand. It goes by an arm's length away. At the corner the drummer hits something that isn't a hymn, the horns come up, and a block of people in black start to dance, because the hard part is done. The man beside you picks his groceries back up. \"That's how I want mine,\" he says."},
+  {"t":"Ask the woman next to you who it's for","fx":{"rep":1,"mood":2},"r":"\"Miss Lorraine. Forty years behind the counter of the sweet shop and never once gave correct change. Always over.\" She fans herself with the program. \"Half this crowd owes her a dollar. That's why it's so long.\" She gives you the program. There's a praline recipe on the back."},
+  {"t":"Follow when the music turns","fx":{"en":-5,"mood":9,"hrs":1},"r":"You fall in at the back when the band cuts loose. Nobody minds. A cousin from out of town is crying and dancing at once and doing both well. At the cemetery gate, among the white tombs, they play one more slow one, and then everybody goes somewhere to eat."},
+  {"t":"Wait quietly till the street is clear","r":"It takes a while. Nobody honks. Even the bus waits, with its doors open."}]},
+
+{"id":"st_pralines","t":"Opinions free","when":{"h":[9,18]},"gap":9,"bg":"court",
+ "x":"A man at a card table under a live oak, pralines laid out on wax paper, and a hand-lettered sign: PRALINES 2 DOLLARS. OPINIONS FREE. He looks you up and down as you come along the sidewalk and takes a breath, the way a man does before he starts in on something.",
+ "ch":[
+  {"t":"Buy one","cost":2,"fx":{"food":8,"mood":6},"r":"Still warm, all brown sugar and pecans, gone in three bites. \"My mother's. She'd say I rush the stir.\" He wraps the crumbs for you too. The opinion comes anyway: you need a hat in this sun, and you should call whoever it is you've been meaning to call."},
+  {"t":"Buy a dozen for people you know","cost":20,"fx":{"food":5,"mood":5,"bk":{"rosa":2,"winnie":2,"tommy":1,"june":1}},"r":"He boxes them and ties the box with string. \"Now that's somebody who was raised.\" Over the next day the box gets lighter. Nobody you hand one to says much. They just stop what they're doing while they eat it, which is the whole review."},
+  {"t":"\"Just the opinion.\"","fx":{"mood":2},"r":"\"You walk like you owe somebody. You carry your shoulders like you can pay.\" He nods, satisfied. \"That's a good combination, short term.\" He breaks a corner off a praline and hands it over. \"Sample. That's not charity. That's advertising.\""},
+  {"t":"Smile and keep walking","r":"\"Shoes!\" he calls after you. Just the one word. You look down at them for the rest of the block."}]},
+
+{"id":"st_parade","t":"Throw me something","when":{"day":4,"h":[17,22]},"gap":12,"bg":"court",
+ "x":"A parade you didn't know about has the avenue: a marching club in gold sashes stepping in time, a band on a flatbed, then floats, with masked riders throwing beads, cups and coins into a forest of hands. One rider is holding up a glittered oyster shell, the throw people wait all year for, and looking for somebody to give it to.",
+ "ch":[
+  {"t":"Jump for the oyster shell","odds":{"base":0.35},
+   "win":{"fx":{"mood":10,"rep":2},"r":"You go up with thirty other hands and come down with it: gold glitter, and an eye painted in the bowl of the shell. A woman next to you offers forty dollars for it before you've landed. You say no. You're surprised how fast you say it."},
+   "lose":{"fx":{"mood":3,"en":-3},"r":"A man in a folding chair catches it without getting up. He's been in that spot since noon. He has a net. You come down with a strand of purple beads over one ear and a plastic cup, which is, honestly, a good cup."}},
+  {"t":"Yell with everybody and catch what comes","fx":{"mood":6},"r":"\"Throw me something!\" Four strands of beads, a cup, a foam football and a gold coin stamped with a pelican. At the front the forty gold sashes turn the corner in step, and the whole block yells for them. Not one of them breaks step to wave. That's how you know they're good."},
+  {"t":"Stand back and watch the floats","fx":{"mood":3},"r":"From the back you can see the whole thing: the hands, the arcs, the masks turning. A strand of beads comes over everybody's head and lands on your shoulder anyway. Nobody stands far enough back for that."}]},
+
+{"id":"st_waterline","t":"It was here","when":{"day":3,"h":[8,19]},"gap":15,"bg":"court",
+ "x":"On the side of the corner store there's a stripe of fresh paint at chest height, a slightly different tan from the wall around it. Under the stripe, small, in marker: IT WAS HERE. A man on the stoop across the street watches you read it. \"Landlord paints over the line every spring. Somebody writes it back every summer.\"",
+ "ch":[
+  {"t":"Ask him about that year","fx":{"mood":-2,"rep":1,"hrs":1},"r":"He tells it like weather. Nine days. The attic, then the roof, then a neighbor with a flat boat and a list of names in a sandwich bag. He points down the block at who came back and which lots are still grass. \"That line's the only thing the water left that tells the truth. That's why he paints it.\""},
+  {"t":"Go over the letters so they last","fx":{"rep":2,"mood":3},"r":"He tosses you a marker underhand, like he keeps one for this. You go over each letter twice. A woman coming out of the store stops, reads it, and touches the wall under the line with two fingers on her way past, the way some people touch a doorframe."},
+  {"t":"Put your hand flat on the line","fx":{"mood":-2},"r":"It comes to your collarbone. You stand there long enough to picture it: this street, that deep, and quiet. When you take your hand away there's tan on your palm. The paint is that new."},
+  {"t":"Walk on","r":"Now that you've seen one, you see them all the way down the block: on the pharmacy, the church, a porch post. Every one a slightly different tan."}]}
 ]}

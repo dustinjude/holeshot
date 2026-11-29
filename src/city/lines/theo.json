@@ -705,6 +705,104 @@
      }
     }
    ]
+  },
+  {
+   "id": "theo_c_n1",
+   "st": 1,
+   "when": {
+    "met": "ines"
+   },
+   "ask": "\"You and Ines know each other?\"",
+   "line": "\"Ten years. Two docks at opposite ends of the same lake.\" Theo grins. \"She ran tugs back when I was still racing. Now she's got two hundred yachts and a staff in pressed whites, and I've got a ramp, a bait line and the Admiral. We trade. I send her footage of anybody throwing a wake through her no-wake zone. She sends me her used dock line, which is nicer than my new.\"",
+   "opts": [
+    {
+     "t": "\"Dock hands stick together.\"",
+     "r": "\"Somebody has to. Riders get trophies, owners get plaques. Dock hands get each other, and a group text that's mostly photos of bad knots.\" He shows you one. It's a very bad knot. Ines has replied with a single period.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"What's she like when she's not working?\"",
+     "r": "\"I've never seen it.\" He thinks. \"No. Once. Sunrise, flat water, nobody at her dock. She was at the end of it with her coffee, watching a tug go out the channel, and she waved at it. Just a little one. Ines doesn't wave.\" He shrugs. \"I never asked.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Any tips for working her dock?\"",
+     "r": "\"Be early, coil left to right, and never call a line a rope where she can hear.\" He counts on his fingers. \"And bring her a real coffee, from outside. The clubhouse kind comes out of a machine with a member's name on a plaque. She says it tastes like the plaque.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_n2",
+   "st": 0,
+   "ask": "\"You ever film out at Hutch's Yard?\"",
+   "line": "\"Every few weeks, last hour of light.\" Theo holds his hands up like a frame. \"Forty hulls up on racks, all pointing different ways, and the sun comes through the cracked ones like stained glass. There's a cabin cruiser out there with a tree growing up through the deck. Hutch won't cut it. He says the tree has seniority.\"",
+   "opts": [
+    {
+     "t": "\"Sounds sad.\"",
+     "r": "\"I thought so too, the first time. Then I watched the footage.\" He shakes his head. \"They're not sad. They're done. There's a difference. I'm still working on telling those apart, in general.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Does he mind the camera?\"",
+     "r": "\"He directs. 'Get the pontoon, that's her good side.'\" Theo does the voice, loud and proud. \"And he tells me who every boat belonged to, so now I've got forty hours of wrecks with a scrapyard man narrating. It might be the best thing I've ever shot.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Take me along next time.\"",
+     "r": "\"Last hour of light, day after tomorrow. Wear real shoes, the ground's mostly screws.\" He's already planning it. \"And bring a biscuit for the dog. He's the one who signs the release forms.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_n3",
+   "st": 0,
+   "when": {
+    "at": "lake"
+   },
+   "ask": "\"Why's everybody pulling out? It's sunny.\"",
+   "line": "\"It's two forty.\" Theo points west, where the sky over the swamp has gone the color of a bruise. \"Summer here, it builds all day over the wet and walks in across the lake at three, like it's got a shift. Twenty minutes of the end of the world, then steam coming off the ramp and everybody back in the water by four. Locals just plan around it. Like a train.\"",
+   "opts": [
+    {
+     "t": "\"Do you film it?\"",
+     "r": "\"Every single one, from under the bait shop awning.\" He's lit up. \"Lightning over open water, slowed all the way down. I've got a folder called WEATHER that's bigger than the one called RACES. Don't tell the riders.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Twenty minutes. I could ride through that.\"",
+     "r": "\"You could ride through the rain. But the lake's nine miles of flat, and you'd be the tallest thing on it.\" He says it gently, the way you'd take scissors from a child. \"Be on the trailer by quarter to. I've pulled two people out who thought twenty minutes wasn't long.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"What do you do for twenty minutes?\"",
+     "r": "\"Sit under the awning with whoever's stuck there. The best conversations on this lake happen at three o'clock. Nobody can leave and nobody can hear their phone.\" He makes room on a bench that isn't there yet. \"Tomorrow, ten to three. Bring something cold.\"",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
   }
  ],
  "beats": [

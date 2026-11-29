@@ -13,14 +13,14 @@ const args = process.argv.slice(2), STATS = args.includes('--stats');
 const files = args.filter(a => !a.startsWith('--'));
 const list = files.length ? files : readdirSync(DIR).filter(f => f.endsWith('.json')).map(f => join(DIR, f));
 
-const PLACES = ['home', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake'];
+const PLACES = ['home', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina'];
 const SETS = ['pier', 'rest', 'truck', 'roof', 'river', 'county', 'boat', 'office', 'alley', 'apt', 'black'];
 const FACEONLY = ['vance', 'ia', 'crew'];
 const PEOPLE = Object.keys(CAST), WHOK = [...PEOPLE, ...FACEONLY];
 const MOODS = ['up', 'flat', 'down', 'cold'];
 const SKILLS = ['drive', 'wrench', 'charm', 'fight'];
 const NEEDS = ['shift_diner', 'fix_walkin', 'shift_garage', 'help_marcus', 'race', 'train', 'fight', 'nightrun', 'respray', ...PEOPLE.map(k => 'see_' + k)];
-const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'bar', 'stay'];
+const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'bar', 'stay', 'dance'];
 const SCENEO = ['closed', 'party', 'fight', 'race', 'boat', 'vance', 'chop', 'lost', 'pad', 'bed', 'tv', 'fridge', 'safe', 'cactus'];
 
 let bad = 0;
