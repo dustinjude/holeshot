@@ -190,8 +190,8 @@ none of them is a character in the city.
 
 The city's places and people are photographs where one exists, and the drawings in art.js everywhere else.
 
-- **What they are.** A little over 1,300 pictures (`CATALOG` in `netlify/lib/art.mts`): 165 of places and faces, 112 of
-  everyday conversations and one for every panel of every story (tests/art.mjs prints the numbers). Each place by day and by
+- **What they are.** 1,262 pictures at the last count (`CATALOG` in `netlify/lib/art.mts`): 165 of places and faces, 112 of
+  everyday conversations and 985 story panels, one for every panel of every story (tests/art.mjs prints the numbers). Each place by day and by
   night, four homes (bare studio, furnished studio, one-bedroom, lake house), a block party, fight night, race day and the
   boat show, ten backdrops for dates and missions (pier, Marisol's, the taco truck, a rooftop, the river, county, Hale's boat,
   the precinct, an alley, an apartment), and a portrait of each of the twenty-eight people in each of four moods plus Vance, the
@@ -201,7 +201,8 @@ The city's places and people are photographs where one exists, and the drawings 
   there is no key anywhere. `POST /api/art-make {key}` (artmake.mts, a background function, because a picture can take longer
   than the 60 seconds an ordinary function gets) makes one picture if nobody has, and keeps it in the site-wide Blobs store
   `art`, which deploy previews and the live site share. **This spends the site's Netlify credits**: about 7 cents a picture,
-  about $45 for all of them, once. The guard rails are in the lib: only listed pictures, each once, a lock, three paid-for answers
+  about $88 for all of them, once (about 226 had been made by Nov 29 2026, when the account's credits ran out and the
+  whole site answered 503 "Usage exceeded" until more were added: check that before anything else if the site is down). The guard rails are in the lib: only listed pictures, each once, a lock, three paid-for answers
   with no picture in them and a picture is left alone for a week, and `HS_ART=off` stops all making (kept pictures are still
   served). A request the gateway refuses or cannot take costs nothing and is simply tried again later; if the listed models
   are ever retired, the function asks the gateway which picture models it has.
@@ -231,6 +232,10 @@ The city's places and people are photographs where one exists, and the drawings 
 - **Everyday conversations** (`TALK` in art.mts, `talkPic` in photo.js): a wide photograph of each of the twenty-eight where they
   usually are (`t-<person>-<mood>`, the moods edited from the flat one), shown when you talk to them there at the time of
   day it was taken. Anywhere else a conversation shows the place and the face, as before.
+- **The old places are not in the New Orleans look.** The first 38 place pictures and the scenes made from them were paid
+  for before the city was re-set there, and `WORLD` in art.mts still says "an invented waterfront city in a warm climate":
+  changing it would change every tag and remake them all. The six new places' prompts carry the look themselves. Remaking the
+  old ones in the new look is Dustin's call, because it spends his credits twice.
 - **Rules for the prompts.** Every person is an invented adult with a stated age; no real people, no one from the roster, no
   brands or logos, nothing sexual; scenes add fully clothed and nothing suggestive; places other than story scenes still show
   nobody recognizable. tests/art.mjs checks the words; do not loosen them.
@@ -243,7 +248,7 @@ The city's places and people are photographs where one exists, and the drawings 
   (You, "See all") and fix a bad one by changing its prompt. The sandbox still cannot reach the gateway, and deploy previews
   sit behind the Netlify login, so pictures can only be made and seen on the live site.
 
-### People, conversations and cutaways (third pass)
+### People, conversations and cutaways (third and fourth passes)
 
 - **What people say and do is data**: `src/city/lines/<person>.json` (plus `street.json`), read by `folk.js`, checked by
   `tools/lines-check.mjs` (`npm run test:lines`). Each file has `greet` (opening lines per stage 0-3 and mood; a line that

@@ -110,6 +110,21 @@
   "what": "Six in the morning on the lakefront. The lake is flat and the color of a nickel, the air already warm. The arcade is dark behind its shutter. A man with a shaved head and a graying goatee sits on an upturned bucket at the rail in a faded denim shirt, a line in the water, a second bucket beside him, empty.",
   "night": false
  },
+ "x-0267a9ab": {
+  "from": "apt-night",
+  "who": [
+   [
+    "crew",
+    "cold"
+   ],
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "Room nine at the motor court, one o'clock. Rory sits on the bed in his boots with the television on its one channel. The bag at his feet is not the bag Dell packed for him, and something in it is heavy.",
+  "night": true
+ },
  "x-027addb6": {
   "from": "wash-day",
   "who": [
@@ -256,6 +271,22 @@
   ],
   "what": "Little Mercy slides off her blocks and into the water like she's been holding her breath for two years. The diesel coughs twice and catches. Upriver, by the rail bridge, a Harbor Patrol light is sweeping slow across the water.",
   "night": true
+ },
+ "x-05eef726": {
+  "from": "river-night",
+  "of": "x-282ffd80",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "On the walk back along the levee his phone rings at last. He lets it go twice, answers, listens, and puts it away. Rory is wearing the gray jacket. Dell, in his undershirt in the rain, looks like any tired man walking his brother home.",
+  "night": false
  },
  "x-065319f9": {
   "from": "walk-day",
@@ -822,6 +853,17 @@
   "what": "She has you take the ski out to the middle of the river and cut the engine. The current turns you slowly. A tug goes by pushing barges, lit like a small town, and its wake lifts you and sets you down.",
   "night": true
  },
+ "x-11f545aa": {
+  "from": "market-night",
+  "who": [
+   [
+    "lu",
+    "up"
+   ]
+  ],
+  "what": "The next evening. The net maker's daughter is Miss Eula, seventy, who sells pralines from a card table at the Night Market. You sit on an upturned crate for two hours telling her what the loft would be. She marched in a troupe herself, before the highway. At the next stall Mama Lu pretends to count bowls.",
+  "night": false
+ },
  "x-1219c6d2": {
   "from": "club-night",
   "who": [
@@ -999,6 +1041,18 @@
   "what": "Reyes puts a photograph face down next to your plate and keeps one finger on it.",
   "night": false
  },
+ "x-16761a22": {
+  "from": "river-night",
+  "of": "x-660c9239",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ]
+  ],
+  "what": "Midnight. Cruisers nose to tail along the levee road with their lights off, Officer Reyes at the lead car with her radio turned down. Out at the camp on stilts a lantern goes out. A shrimp boat backs off her mooring, sees something she doesn't like, and runs for open water. Nobody is on the dock. Nobody will be.",
+  "night": true
+ },
  "x-1686fe1d": {
   "from": "docks-night",
   "of": "x-79a2ba23",
@@ -1163,17 +1217,6 @@
   "what": "Six the next morning at Lucky's. Hutch is on the stool one down from Tommy's, cap on the counter, talking with his fork. Tommy eats his eggs and looks straight ahead. Under the counter Gasket lies exactly halfway between two pairs of boots.",
   "night": false
  },
- "x-1d67d290": {
-  "from": "market-night",
-  "who": [
-   [
-    "lu",
-    "up"
-   ]
-  ],
-  "what": "The net maker's daughter is Miss Eula, seventy, who sells pralines from a card table at the Night Market. You sit on an upturned crate for two hours and tell her what the loft would be. She marched in a troupe herself, before the highway. At the next stall Mama Lu pretends to count bowls.",
-  "night": false
- },
  "x-1da2a51e": {
   "from": "garage-day",
   "who": [
@@ -1265,6 +1308,17 @@
   ],
   "what": "That night a brass band cuts straight through the market and the whole row is hitting pot lids in time. Mama Lu has a laminated card with a number on it propped against the register.",
   "night": true
+ },
+ "x-20b27813": {
+  "from": "market-night",
+  "who": [
+   [
+    "lu",
+    "flat"
+   ]
+  ],
+  "what": "The Night Market under the overpass, shoulder to shoulder, trucks drumming overhead. Mama Lu hands a bowl across her counter and points her ladle at the one empty chair in sight: a folding table against a concrete pillar, where a man in a gray suit jacket sits alone with a paper cup.",
+  "night": false
  },
  "x-20db6927": {
   "from": "river-night",
@@ -1547,6 +1601,21 @@
    ]
   ],
   "what": "The Boardwalk at dusk, the lake going dark behind the rail. Ozzie, on his bucket with a line in the water, has turned to look, and farther down Wren has stopped in the middle of a song with her hand flat on the strings. Both are looking the same way, at what's coming down the planks beside Crane's navy blazer.",
+  "night": false
+ },
+ "x-282ffd80": {
+  "from": "river-night",
+  "who": [
+   [
+    "crew",
+    "down"
+   ],
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "You find Rory on top of the levee as the light goes, soaked through, sitting in the wet grass with his knees up. He is calling out the names on the tugs and barges as they push upriver, one after another, like a roll call. Dell takes off his jacket.",
   "night": false
  },
  "x-287ed715": {
@@ -2017,6 +2086,18 @@
   "what": "Early evening at the noodle stall, before the rush, the bulbs just coming on under the highway. Mama Lu listens without stopping work, all the way to the end. Then she puts the ladle down.",
   "night": false
  },
+ "x-3191682b": {
+  "from": "scrap-day",
+  "of": "x-3d818090",
+  "who": [
+   [
+    "amos",
+    "down"
+   ]
+  ],
+  "what": "He keeps his eyes on the mask in his hands and tells it plainly, like a man reading out a list.",
+  "night": false
+ },
  "x-31e50df5": {
   "from": "truck-night",
   "of": "x-7980f277",
@@ -2473,6 +2554,21 @@
   "what": "County visiting room: bolted stools, scratched glass, a vending machine that eats dollars. Jalen is skinny and nineteen and grins at his sister like the room isn't there.",
   "night": false
  },
+ "x-3cec4b79": {
+  "from": "alley-night",
+  "who": [
+   [
+    "crew",
+    "cold"
+   ],
+   [
+    "dell",
+    "flat"
+   ]
+  ],
+  "what": "Behind the cannery, under the one working light on the loading dock: Rory, a younger man in a hood, pacing, a bottle in his left hand and his right hand deep in his jacket pocket. Around the corner forty people stand in line for the door. Dell walks toward him slowly with his palms showing.",
+  "night": true
+ },
  "x-3d818090": {
   "from": "scrap-day",
   "who": [
@@ -2799,6 +2895,18 @@
   "what": "She makes real coffee, dark, with chicory, in a dented steel pot that came off a tug, pours two mugs, and watches until you've emptied yours. Then she gets up and makes the next pot herself, which you understand by now is a declaration.",
   "night": true
  },
+ "x-4670c74c": {
+  "from": "market-night",
+  "of": "x-fa7f7161",
+  "who": [
+   [
+    "dell",
+    "cold"
+   ]
+  ],
+  "what": "The next evening Dell is at his table by the pillar exactly as before: same jacket, same paper, same cup. Three people knew about Prosper, and one of them doesn't speak to police. He looks at you once, the way a man checks a door he has already decided not to use, and goes back to the tide tables.",
+  "night": false
+ },
  "x-4678f940": {
   "from": "market-night",
   "of": "x-6871cfb4",
@@ -3017,13 +3125,6 @@
   "what": "He's never once let me film him properly. Says it's bad luck. It is bad luck. Every time you film me, I lose. That's not luck. That's turn three.",
   "night": false
  },
- "x-49eacdb1": {
-  "from": "market-night",
-  "of": "x-6871cfb4",
-  "who": [],
-  "what": "Naomi takes the pins out of her mouth to talk. She says he has the road atlas out again. She says she has driven that camper through eleven states and she is done driving. She isn't leaving him and she isn't leaving here, and somebody has to tell him both. She says he listens to you, because you never knew him as anything.",
-  "night": false
- },
  "x-49f57ca1": {
   "from": "diner-day",
   "who": [
@@ -3065,6 +3166,18 @@
    ]
   ],
   "what": "The eyebrow is a decoy. The real one is a woman at the end of the bar who sets her glass down on the left when the dealer's weak. You tell Carol. She watches two hands, then has the door guy walk them both to the alley.",
+  "night": true
+ },
+ "x-4a396cc9": {
+  "from": "market-night",
+  "of": "x-20b27813",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ]
+  ],
+  "what": "A patrol car idles along the edge of the stalls. The officer at the wheel looks over every table under the bare bulbs, one by one, and his eyes step over this one like a puddle. The man in the gray jacket turns a page.",
   "night": true
  },
  "x-4a6e2213": {
@@ -3158,6 +3271,18 @@
   ],
   "what": "Reyes has a harbor chart folded small under her saucer. Pier 4 is circled in pencil, hard enough to tear.",
   "night": false
+ },
+ "x-4c78d806": {
+  "from": "club-night",
+  "of": "x-c73075fd",
+  "who": [
+   [
+    "remy",
+    "up"
+   ]
+  ],
+  "what": "On the sidewalk under the neon a huge man in a purple vest turns a slow waltz square with his arms out, counting, while the brass band on the curb picks up his time and the whole line claps him toward the open door.",
+  "night": true
  },
  "x-4c81d88a": {
   "from": "boat-night",
@@ -3657,6 +3782,18 @@
   "what": "Sal goes to the restroom. Carol doesn't stop shuffling.",
   "night": true
  },
+ "x-570c7245": {
+  "from": "market-night",
+  "of": "x-fa7f7161",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ]
+  ],
+  "what": "He lays a sealed envelope on the folding table and squares it to the edge with one finger.",
+  "night": true
+ },
  "x-5732e100": {
   "from": "gym-night",
   "of": "x-065f6d13",
@@ -3751,6 +3888,22 @@
   "what": "Lena walks the pier reading the moored boats out loud like a menu.",
   "night": true
  },
+ "x-59f8bbea": {
+  "from": "alley-night",
+  "of": "x-3cec4b79",
+  "who": [
+   [
+    "dell",
+    "down"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "It takes twenty minutes. At the end of it Rory is sitting on the edge of the loading dock with his forehead on his knees, and Dell stands beside him with one hand resting on the back of his brother's neck, looking at nothing.",
+  "night": true
+ },
  "x-5a63eb17": {
   "from": "walk-day",
   "who": [
@@ -3761,6 +3914,22 @@
   ],
   "what": "Outside Ozzie's Arcade, in the thick afternoon heat off the lake, a woman in a mustard-yellow T-shirt is playing guitar through a little amp. Auburn ponytail, one silver hoop, an open case at her feet. A dozen people have stopped. She sings like she's telling one of them a secret and hasn't picked which.",
   "night": false
+ },
+ "x-5ac0187d": {
+  "from": "club-night",
+  "of": "x-c73075fd",
+  "who": [
+   [
+    "sera",
+    "up"
+   ],
+   [
+    "remy",
+    "flat"
+   ]
+  ],
+  "what": "One in the morning. Seraphine stands in the open doorway behind the stool in an emerald jacket, no python on her shoulders tonight, the light of the dance floor at her back and one hand held out. Remy has turned to look at her, the clicker forgotten in his fist.",
+  "night": true
  },
  "x-5aea44b0": {
   "from": "docks-night",
@@ -3898,6 +4067,22 @@
    ]
   ],
   "what": "Gold Line. Sal hears the whole pitch without blinking, the loupe still in one eye.",
+  "night": false
+ },
+ "x-5e08a0f7": {
+  "from": "diner-day",
+  "of": "x-ab41fc19",
+  "who": [
+   [
+    "amos",
+    "flat"
+   ],
+   [
+    "rosa",
+    "down"
+   ]
+  ],
+  "what": "The next morning at Lucky's. In the end booth the road atlas lies open by Amos's plate with a route inked on it, going north. Naomi has taken a room near the market from the first of the month, with a key of her own. Rosa sets down his biscuit and says nothing, at volume.",
   "night": false
  },
  "x-5e809e5b": {
@@ -4236,6 +4421,17 @@
   ],
   "what": "A man with a boat-shoe tan and a very good smile is on your stool, telling the counter how great he looks. Rosa's holding the coffee pot like a club.",
   "night": false
+ },
+ "x-660c9239": {
+  "from": "river-night",
+  "who": [
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "The bayou a little before midnight: cypress knees, hanging moss, frogs loud as machinery. A camp on stilts with one lantern. A wide man in white shrimp boots counts the envelope twice by the light of it, slowly, and looks at you across the black water for a long time.",
+  "night": true
  },
  "x-6612b3c3": {
   "from": "scrap-day",
@@ -4697,6 +4893,21 @@
   ],
   "what": "Ozzie reads both pages twice, slowly, moving one finger under the lines. Then he looks up, past the man in the suit.",
   "night": false
+ },
+ "x-6f00157f": {
+  "from": "river-night",
+  "who": [
+   [
+    "dell",
+    "down"
+   ],
+   [
+    "crew",
+    "cold"
+   ]
+  ],
+  "what": "The levee past the pumping station, two o'clock. A shrimp boat idles in the channel without lights. Dell stands at the water with one bag. Rory stands on the crown of the levee with the wrong one and won't come down. Far back on the shell road, headlights turn onto the levee and go dark.",
+  "night": true
  },
  "x-6f30388b": {
   "from": "truck-night",
@@ -5475,6 +5686,22 @@
   "what": "It takes two calls and some exaggeration about his starts. She agrees to see him. Marcus hears it from the scout, not you. He walks up the ramp very slowly and stands in front of you and can't find a single word, which has never happened.",
   "night": false
  },
+ "x-7d6f42c3": {
+  "from": "river-night",
+  "of": "x-6f00157f",
+  "who": [
+   [
+    "dell",
+    "down"
+   ],
+   [
+    "crew",
+    "cold"
+   ]
+  ],
+  "what": "You put them ashore a mile downriver in the willows, engine off, drifting the last of it. Rory is laughing without any sound. Dell watches the lights on the levee until the boat he waited a month for is gone.",
+  "night": true
+ },
  "x-7db15dcf": {
   "from": "apt-night",
   "of": "x-e4d7fc75",
@@ -5578,6 +5805,18 @@
   ],
   "what": "Between courses Wren gets up, puts a five in the jar on the piano and stands there through the entire song with her hands folded, the only person in the room facing him. He plays the last half for her alone. She comes back to the table glowing.",
   "night": true
+ },
+ "x-801f7b5f": {
+  "from": "diner-day",
+  "of": "x-ab41fc19",
+  "who": [
+   [
+    "amos",
+    "flat"
+   ]
+  ],
+  "what": "He sets the book on the table between the plates, shut, keeps his hand flat on it a moment, and then takes it back onto the seat beside him.",
+  "night": false
  },
  "x-8021b21d": {
   "from": "walk-day",
@@ -5971,6 +6210,18 @@
    ]
   ],
   "what": "She doesn't wait for Friday. Lot 9, across the canal: one streetlight, cracked asphalt, the pumping station humming behind a chain-link fence. By ten Mama Lu has the wok on a folding table with a blue flame under it, and stall after stall is rolling in out of the dark behind her.",
+  "night": true
+ },
+ "x-893462e5": {
+  "from": "river-night",
+  "of": "x-6f00157f",
+  "who": [
+   [
+    "dell",
+    "up"
+   ]
+  ],
+  "what": "Three people on a ski built for one, low and dark across the channel. Hands come over the shrimp boat's rail and take Rory first. Dell steps across last, turns, and tucks an envelope inside your vest, squared to the zipper.",
   "night": true
  },
  "x-89b0a7c1": {
@@ -6613,6 +6864,18 @@
   "what": "You keep your hands where he put them and ask the kid about the races, his mother, anything. Hale works for forty minutes with steady hands. At the end the kid's asleep and the bullet is in a little bag with a date on it, in a jar on the shelf with the others.",
   "night": true
  },
+ "x-99e90876": {
+  "from": "river-night",
+  "of": "x-6f00157f",
+  "who": [
+   [
+    "crew",
+    "cold"
+   ]
+  ],
+  "what": "Dell wades out to the skiff Prosper sends in. He does not look back, because he knows what he would do. On the crown of the levee Rory watches the shrimp boat turn for the Gulf. The headlights on the shell road come on: a man with a cast net and a bucket.",
+  "night": true
+ },
  "x-9a1459dc": {
   "from": "club-night",
   "of": "x-6dd91350",
@@ -6683,6 +6946,17 @@
   "what": "Sunup below the levee, an hour upriver. A wet field of cut cane with mist lying in the rows and one leaning pole with no light on it. A big man in a purple vest stands in the middle of it with a rolled poster in his hand, looking at a patch of ground where nothing is.",
   "night": false
  },
+ "x-9cc1e6dd": {
+  "from": "club-night",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ]
+  ],
+  "what": "The Tide Room on a brass-band night, the old cannery floor going up and down like one animal. In the darkest corner the man from the market sits with a cup of black coffee, the only one in the building. On the chair beside him: a brown paper sack, the top folded over twice.",
+  "night": true
+ },
  "x-9cd63f7e": {
   "from": "diner-day",
   "of": "x-f5e7374a",
@@ -6695,6 +6969,21 @@
   "what": "Reyes looks at you like you passed a test she didn't mean to give. She writes something in her notebook and turns it so you can't read it.",
   "night": false
  },
+ "x-9ce4c3e4": {
+  "from": "apt-night",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "A motor court out past the canal, the old flood line still on the stucco at four feet. Room nine: two beds, a television with one channel, a pressed shirt on a wire hanger. Dell takes off his sleeping brother's boots and sets them side by side, toes to the wall.",
+  "night": true
+ },
  "x-9d896c60": {
   "from": "marina-day",
   "of": "x-c3107cae",
@@ -6705,6 +6994,18 @@
    ]
   ],
   "what": "Laurel Sykes was second. Fastest thing I ever saw. A team down the coast wanted her, and the paper said she couldn't ride for anybody else for five years. She sat them out. She sells boat insurance now. Joss Pereira read every page, signed anyway and quit inside a year. Crane never did a thing to any of us. That's the trick. He holds the paper and waits for you to stop.",
+  "night": false
+ },
+ "x-9d96cb7a": {
+  "from": "diner-day",
+  "of": "x-b653e439",
+  "who": [
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "He turns the matchbook over on the table, end over end, without looking at it. His other hand lies flat beside the phone, not touching it.",
   "night": false
  },
  "x-9d99814f": {
@@ -6979,6 +7280,13 @@
   "what": "By dessert she's stopped watching the room. She's watching you, chin on her hand, and she lets the waiter fill her glass without once checking how heavy he pours.",
   "night": true
  },
+ "x-a44cb06d": {
+  "from": "market-night",
+  "of": "x-6871cfb4",
+  "who": [],
+  "what": "Naomi takes the pins out of her mouth to talk. He has the road atlas out again, she says. She has driven that camper through eleven states and she is done driving. She isn't leaving him and she isn't leaving here, and somebody has to tell him both. He listens to you, she says, because you never knew him as anything.",
+  "night": false
+ },
  "x-a4902d1b": {
   "from": "club-night",
   "who": [
@@ -7012,6 +7320,18 @@
   ],
   "what": "She nods for a long time. Behind the counter Rosa drops a spoon and nobody picks it up.",
   "night": false
+ },
+ "x-a4fff70d": {
+  "from": "river-night",
+  "of": "x-6f00157f",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ]
+  ],
+  "what": "The headlights come back on blue. Two cruisers on the crown of the levee, a Harbor Patrol boat swinging its lamp down the channel. The shrimp boat is already turning for open water. Up on the levee an officer you know walks the grass with a flashlight, reading the ground.",
+  "night": true
  },
  "x-a5100c3e": {
   "from": "river-night",
@@ -7172,6 +7492,17 @@
   "what": "The clubhouse deck at Crown Point: white tablecloths, ceiling fans, the whole lake laid out below. A silver-haired man in a navy blazer sits alone at the best table with a pair of binoculars beside a drink he hasn't touched. He lifts two fingers, and a steward pulls out the other chair.",
   "night": false
  },
+ "x-a731a9d7": {
+  "from": "club-night",
+  "who": [
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "One in the morning, a bounce night, the bass coming up through the legs of the chairs. Dell's phone lights up on the table for the fifth time. He reads it, stands, and buttons his jacket in one motion.",
+  "night": true
+ },
  "x-a77eb953": {
   "from": "club-night",
   "of": "x-6dd91350",
@@ -7310,6 +7641,18 @@
    ]
   ],
   "what": "The next morning at Lucky's, six o'clock. Amos is in the end booth with the book open flat beside his grits and one finger resting on a line of red pencil. He isn't reading aloud. Rosa refills his cup and, for once in her life, asks nothing.",
+  "night": false
+ },
+ "x-abb2b862": {
+  "from": "market-night",
+  "of": "x-20b27813",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ]
+  ],
+  "what": "Up close: a sandy buzz cut, a nose that was broken once, two days of stubble, a newspaper folded to the tide tables. He hasn't looked at you, and he knows what you ordered. He lifts his cup off the table so your bowl has room.",
   "night": false
  },
  "x-abe851a8": {
@@ -7547,6 +7890,18 @@
   "what": "Halfway through dinner Lena puts her fork down and lines it up with the edge of the plate, perfectly straight.",
   "night": true
  },
+ "x-b0b980f7": {
+  "from": "club-night",
+  "of": "x-9cc1e6dd",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "The officer stops at your table. Her flashlight rests on the paper sack, then on your face, then on the sack.",
+  "night": true
+ },
  "x-b17cd820": {
   "from": "scrap-day",
   "of": "x-6612b3c3",
@@ -7693,6 +8048,17 @@
   "what": "A cruiser rolls up the block behind you at walking pace. No lights. Not yet. Just there. The thing in your jacket suddenly weighs about forty pounds.",
   "night": false
  },
+ "x-b36cce67": {
+  "from": "office-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "The precinct, late, one desk lamp on. Officer Reyes has a bulletin from two states over flat on her blotter: two faces, one of them the man from the market. She writes down the bayou camp and the name Prosper, and underlines neither.",
+  "night": true
+ },
  "x-b370c863": {
   "from": "pawn-day",
   "who": [
@@ -7752,6 +8118,18 @@
    ]
   ],
   "what": "Carol shuffles, slow. Under the table her foot finds yours. Pruitt turns his rings every time he says the word pension.",
+  "night": true
+ },
+ "x-b3d87527": {
+  "from": "club-night",
+  "of": "x-9cc1e6dd",
+  "who": [
+   [
+    "dell",
+    "up"
+   ]
+  ],
+  "what": "Dell sits back down sixty minutes after he left, to the minute. He looks at the fold of the sack, then at you, and lays four fifties on the table, squared to the edge.",
   "night": true
  },
  "x-b430621c": {
@@ -7824,6 +8202,21 @@
   ],
   "what": "Halfway through she stops talking. Then she says, very quietly, Thanks for not asking, and leans into your shoulder.",
   "night": true
+ },
+ "x-b653e439": {
+  "from": "diner-day",
+  "who": [
+   [
+    "dell",
+    "down"
+   ],
+   [
+    "rosa",
+    "flat"
+   ]
+  ],
+  "what": "Four o'clock at Lucky's, and the afternoon storm has come down like a dropped tray. Out the window a streetcar sits stopped on the neutral ground with its lights on. Dell is in the back booth, facing the door, a phone face up beside a full cup gone cold. Rosa tops the cup up anyway.",
+  "night": false
  },
  "x-b68459d9": {
   "from": "walk-day",
@@ -7950,6 +8343,18 @@
   "what": "Reyes is eating lunch at the top of the ramp, a sandwich she isn't eating and a folder she keeps one hand on.",
   "night": false
  },
+ "x-b8834552": {
+  "from": "river-night",
+  "of": "x-6f00157f",
+  "who": [
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "Dell looks up the levee at his brother for a long time. Then he unbuckles his watch, winds it, and puts it in your hand. It is warm.",
+  "night": true
+ },
  "x-b8a9176a": {
   "from": "county-day",
   "of": "x-3cdf34ab",
@@ -8014,22 +8419,6 @@
    ]
   ],
   "what": "From the cab you can see the whole yard, every rack and every chalked hull, the levee beyond the fence, and four blocks off the roof of Tommy's Garage.",
-  "night": false
- },
- "x-bb043900": {
-  "from": "diner-day",
-  "of": "x-ab41fc19",
-  "who": [
-   [
-    "amos",
-    "flat"
-   ],
-   [
-    "rosa",
-    "down"
-   ]
-  ],
-  "what": "The last morning. The camper idles at the curb outside Lucky's with the atlas on the dash and nobody in the passenger seat. Naomi has a room near the market now, and a key of her own. Amos comes in for one plate. Rosa wraps a second in foil and says nothing, at volume.",
   "night": false
  },
  "x-bb1b4d60": {
@@ -8199,6 +8588,18 @@
    ]
   ],
   "what": "He points without having to look: number 3108, third row, a crack across the windshield like a lightning bolt. I put that there. Hailstorm, Easter Sunday. Never reported it. He says it like a man pointing at the house he grew up in.",
+  "night": true
+ },
+ "x-bd5e9ad3": {
+  "from": "club-night",
+  "of": "x-9cc1e6dd",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "He's been gone twenty minutes when the house lights come up a notch. A patrol officer in uniform is walking the edge of the dance floor with a flashlight and a noise complaint, looking over every table in turn. She is four tables from yours.",
   "night": true
  },
  "x-bdec23ed": {
@@ -8702,6 +9103,22 @@
   "what": "Renee hears you out politely, the way she must listen to patients explain how it fell on them. Then: Dad. Can we take a walk. Dex takes off his apron. He doesn't look at you on the way out, and it isn't anger. It's relief.",
   "night": false
  },
+ "x-c54d42e6": {
+  "from": "alley-night",
+  "of": "x-3cec4b79",
+  "who": [
+   [
+    "dell",
+    "down"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "Rory has fallen asleep sitting up. Dell takes off his jacket and lays it over him, and stands under the dock light in a white undershirt.",
+  "night": true
+ },
  "x-c5955fad": {
   "from": "lake-day",
   "of": "x-fd3bb3c2",
@@ -8809,7 +9226,7 @@
     "up"
    ]
   ],
-  "what": "The Season Ball, the last big night of the racing season. The line runs down the cannery wall and round the corner, riders and wrenches and lake people in their good shirts. The Cinder Block Brass Band plays them in from a flatbed at the curb. Remy stands on the stool rung with both arms up, bigger than the door.",
+  "what": "The last night of the season. The line runs down the cannery wall, round the corner and up over the levee: riders, wrenches and lake people in their good shirts. On the sidewalk the Cinder Block Brass Band is tuning up. Remy stands on the stool rung with both arms up, bigger than the door.",
   "night": true
  },
  "x-c7c2e9a9": {
@@ -8894,6 +9311,22 @@
   "what": "Theo sits behind you on the ski with both arms around your middle and his bad leg out stiff like a kickstand.",
   "night": true
  },
+ "x-ca51c676": {
+  "from": "river-night",
+  "of": "x-6f00157f",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "Dell doesn't shout. He holds one hand out, palm up, the way you would to a child at a curb, and waits. Rory looks at the dark headlights, at the town, at the hand. Then he comes down the levee, drops the heavy bag in the grass and leaves it there.",
+  "night": true
+ },
  "x-ca818de1": {
   "from": "gym-day",
   "of": "x-f1ed8c0d",
@@ -8956,22 +9389,6 @@
    ]
   ],
   "what": "She stands over the steaming pot with her arms folded, watching the bowl go down like somebody checking her own work.",
-  "night": true
- },
- "x-cc09b7ac": {
-  "from": "club-night",
-  "of": "x-c73075fd",
-  "who": [
-   [
-    "sera",
-    "up"
-   ],
-   [
-    "remy",
-    "flat"
-   ]
-  ],
-  "what": "One in the morning. Seraphine stands in the open doorway behind the stool in a long dark dress, the light of the dance floor at her back, one hand held out. Remy has turned to look at her, the clicker forgotten in his fist.",
   "night": true
  },
  "x-cc128445": {
@@ -9102,18 +9519,6 @@
    ]
   ],
   "what": "He goes on the applause. One scoop, the whole case under his arm, bills blowing out behind him down the boardwalk. Wren's hands stay on the guitar. She doesn't take a single step.",
-  "night": false
- },
- "x-cef08912": {
-  "from": "scrap-day",
-  "of": "x-3d818090",
-  "who": [
-   [
-    "amos",
-    "down"
-   ]
-  ],
-  "what": "He tells it to the mask, plainly, like a man reading out a list.",
   "night": false
  },
  "x-cf12ecfb": {
@@ -9469,6 +9874,22 @@
   "what": "He tapes an orange notice to the concrete pillar by her stall, right over the old flood line, and moves on down the row.",
   "night": false
  },
+ "x-d581f1b2": {
+  "from": "market-night",
+  "of": "x-fa7f7161",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ],
+   [
+    "dell",
+    "flat"
+   ]
+  ],
+  "what": "Lena leans on the far side of the pillar with a paper tray of fried shrimp, not quite at his table, the way a cat is not quite in a room.",
+  "night": true
+ },
  "x-d59949d5": {
   "from": "bar-night",
   "who": [
@@ -9696,6 +10117,18 @@
   ],
   "what": "He sits down on the ring apron in his sock feet. The canvas dips under him.",
   "night": false
+ },
+ "x-da11052d": {
+  "from": "club-night",
+  "of": "x-9cc1e6dd",
+  "who": [
+   [
+    "dell",
+    "cold"
+   ]
+  ],
+  "what": "Dell sits down on the minute. He looks at the sack for about as long as it takes to read a clock.",
+  "night": true
  },
  "x-da4657be": {
   "from": "gym-night",
@@ -10395,6 +10828,22 @@
   "what": "When they've gone he sits on the step and does the math out loud, the way some people pray.",
   "night": true
  },
+ "x-eec69b4e": {
+  "from": "diner-day",
+  "of": "x-b653e439",
+  "who": [
+   [
+    "amos",
+    "flat"
+   ],
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "The door bangs and a broad gray man comes in out of the rain carrying a steel thermos. He stops when he sees the back booth, nods as if he had expected to find the man there, and sits down across from him without being asked.",
+  "night": false
+ },
  "x-eeebdb2a": {
   "from": "diner-day",
   "who": [
@@ -10428,6 +10877,18 @@
    ]
   ],
   "what": "He builds the lake on the bar: a coaster for the last buoy, a peanut for himself, a bottle cap for Tommy.",
+  "night": true
+ },
+ "x-ef560f05": {
+  "from": "club-night",
+  "of": "x-9cc1e6dd",
+  "who": [
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "His phone lights up face down on the table. He turns it over and reads it, and something behind his face closes like a shutter ahead of a storm.",
   "night": true
  },
  "x-f00c7d3b": {
@@ -10501,6 +10962,22 @@
   ],
   "what": "Nineteen years on the 14 Crosstown. I knew every pothole by its first name. One night a kid gets on bleeding. Seventeen, maybe. Somebody stuck him outside a party. He says, just drive. So I drove. Off the route, past eleven stops, right up to the emergency doors. Full bus. Nobody said a word.",
   "night": true
+ },
+ "x-f0f51592": {
+  "from": "diner-day",
+  "of": "x-b653e439",
+  "who": [
+   [
+    "amos",
+    "flat"
+   ],
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "Amos fills the thermos lid with Rosa's coffee and drinks it standing, one hand on the back of the booth, in no hurry to answer. Rain runs down the window behind him.",
+  "night": false
  },
  "x-f0fed5d1": {
   "from": "rest-night",
@@ -10866,6 +11343,17 @@
   "what": "Amos sits on the camper's step with the keys in one hand and the closed book on his knee. The tank is full. The atlas is on the dash. He looks rested, which is new, and undecided, which isn't.",
   "night": false
  },
+ "x-f70e3851": {
+  "from": "club-night",
+  "who": [
+   [
+    "dell",
+    "up"
+   ]
+  ],
+  "what": "Dell is at his corner table in the Tide Room when you come in off the water with swamp to your knees. He hears the hour and the place without writing anything down, and for a moment his shoulders come down an inch from where he carries them.",
+  "night": true
+ },
  "x-f71966cb": {
   "from": "scrap-day",
   "of": "x-33d65b52",
@@ -10936,6 +11424,13 @@
   "what": "On top of the levee the sun comes up brown and gold over the river behind a line of barges. Seraphine stands in it with her chin lifted. Nothing happens. She takes off the glasses. In daylight she has freckles, and is thirty-three and tired and very pleased with herself.",
   "night": false
  },
+ "x-f85836dc": {
+  "from": "club-night",
+  "of": "x-9cc1e6dd",
+  "who": [],
+  "what": "Under the table, by the light of your phone: banded cash, more than you have ever held, in old soft bills. On top of it, ironed and folded square, one white undershirt. You count the bands. You can't help it. The officer's flashlight goes by one table over and doesn't stop. You fold the top back down twice.",
+  "night": true
+ },
  "x-f872d9ed": {
   "from": "bar-night",
   "of": "x-db736501",
@@ -10962,18 +11457,6 @@
    ]
   ],
   "what": "I'll take the loan book. Every name, every marker. Cash, today, more than it's worth. It isn't for sale. Everything's for sale, Salvatore. It's on your sign.",
-  "night": false
- },
- "x-f9c250d3": {
-  "from": "diner-day",
-  "of": "x-ab41fc19",
-  "who": [
-   [
-    "amos",
-    "flat"
-   ]
-  ],
-  "what": "He sets the book on the table between you, shut, and keeps his hand on it one second more.",
   "night": false
  },
  "x-f9c2d0bc": {
@@ -11028,6 +11511,17 @@
    ]
   ],
   "what": "Benny sees the mustard shirt coming and leans out of the taco truck's window on both arms.",
+  "night": true
+ },
+ "x-fa7f7161": {
+  "from": "market-night",
+  "who": [
+   [
+    "dell",
+    "down"
+   ]
+  ],
+  "what": "Dell's table by the pillar. A storm is coming in off the lake and every tarp in the market is snapping. He has folded his newspaper down to a square the size of a playing card, which from him is shouting.",
   "night": true
  },
  "x-fac3021b": {
@@ -11112,18 +11606,6 @@
    ]
   ],
   "what": "Third ring. Fourth. Winnie hasn't put the sheet down and she hasn't taken her eyes off the phone on the wall. Her glasses swing on their chain.",
-  "night": true
- },
- "x-fc5d27d7": {
-  "from": "club-night",
-  "of": "x-c73075fd",
-  "who": [
-   [
-    "remy",
-    "up"
-   ]
-  ],
-  "what": "On the sidewalk under the neon a huge man in a purple vest turns a slow waltz square with his arms out, counting, while the brass band on the flatbed picks up his time and the whole line claps him toward the open door.",
   "night": true
  },
  "x-fc5f01a2": {
@@ -11226,6 +11708,17 @@
    ]
   ],
   "what": "At eleven his phone rings. It's her. He answers, says three words, and hands you the phone without warning.",
+  "night": true
+ },
+ "x-fdcd1158": {
+  "from": "club-night",
+  "who": [
+   [
+    "dell",
+    "flat"
+   ]
+  ],
+  "what": "Midnight at the Tide Room, a brass band on the floor and the whole cannery stamping. Dell is at the corner table in a clean undershirt and a brushed jacket. For the first time the table in front of him is bare: no paper, no matchbook, no cup.",
   "night": true
  },
  "x-fdcfee88": {

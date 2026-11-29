@@ -76,7 +76,8 @@ const stage=k=>{const p=pp(k);return p.t<20?-1:p.b<15?0:p.b<35?1:p.b<60?2:3};
 const rem=(k,t)=>{const m=pp(k).mem;if(m[0]!==t)m.unshift(t);m.length=Math.min(m.length,4)};
 function gossip(k,amt,txt){for(const [a,b,w] of TIES){const o=a===k?b:b===k?a:0;if(!o||!pp(o).met)continue;const d=amt*w;bond(o,d*.5);trust(o,d*.4);if(Math.abs(d)>=3)rem(o,"Heard "+txt)}}
 const tieTxt=k=>{const g=[],b=[];for(const [a,c,w] of TIES){const o=a===k?c:c===k?a:0;if(o)(w>0?g:b).push(P[o].n)}return (g.length?"Talks to "+g.join(", ")+". ":"")+(b.length?"No love for "+b.join(", ")+".":"")};
-const gone=k=>k==="kow"&&!!S.kowGone||k==="dex"&&!!S.z.dexDead;
+// Kowalski can be taken off the beat and Dex can die; Dell leaves town when his story has him go (a flag his lines set).
+const gone=k=>k==="kow"&&!!S.kowGone||k==="dex"&&!!S.z.dexDead||k==="dell"&&S.f.dell_gone!=null;
 const friends=()=>Object.keys(P).filter(k=>pp(k).met&&stage(k)>=2&&!gone(k)).length;
 const income=()=>(S.gar?220+30*lvl("wrench")+(stage("tommy")>=2?60:0):0)+(S.chop?500:0)+(S.q.rosa===1?80:0)+(S.q.nia===2?150:0)+streetInc();
 const rentDay=d=>d>1&&d%7===1,rentAmt=()=>{const b=PAD[S.z.pad][1];return S.q.nia===3?b/2:b};
