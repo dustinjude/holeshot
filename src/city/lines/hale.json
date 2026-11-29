@@ -1,0 +1,263 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Hale's peeling an orange in one long spiral. \"If you're bleeding, sit. If you're not, sit anyway. I need somebody to show this to.\"", "Hale looks up from a crossword in pen. \"Fourteen down. Opposite of a hospital. Seven letters.\" He looks around at where he's sitting. \"Never mind.\"", "\"Evening.\" Hale squints at you the way he'd squint at an X-ray. \"You're fine. Mostly. Good.\""],
+   "flat": ["Hale nods without getting up. \"I'm closed, unless it's bad. Is it bad?\"", "Hale's rolling bandages on a folding chair, slow and tidy, like a man who expects a busy night.", "Hale looks at your hands, then your eyes, then your hands again. Diagnosis complete. He goes back to his book."],
+   "down": ["Hale doesn't stand up. \"If it can wait till morning, let it.\"", "Hale's sitting on an upturned crate in a cardigan with the elbows gone, holding a tea he isn't drinking. \"Quiet night. I don't trust them.\"", "\"I'm not much company,\" Hale says. \"I'm barely a doctor tonight.\""]
+  },
+  "1": {
+   "up": [{"x": "\"My favorite patient who isn't currently bleeding.\" Hale moves a stack of old medical journals off the other chair.", "at": "docks"}, "Hale tosses you an orange without looking. \"Vitamin C. You look like a person who lives on vending machines.\"", "Hale's humming something from an opera he claims not to like. He stops when he sees you. \"You didn't hear that.\""],
+   "flat": ["\"Let me see the hands.\" Hale checks your knuckles like it's a toll booth. \"Fine. Sit down.\"", {"x": "Hale's boiling water for tea, or for instruments. With him it's hard to tell.", "at": "docks"}, "\"You again.\" Hale says it the way a doctor says stable. Good news, no fuss."],
+   "down": [{"x": "Hale has the radio on the news and his glasses pushed up on his head. \"Somebody got hurt tonight who didn't come here. I hate those.\"", "at": "docks"}, "Hale's washing his hands for the third time. \"Long night. Not mine. I was just there for it.\""]
+  },
+  "2": {
+   "up": [{"x": "Hale has two cups out before you reach him. \"Saw you coming. You walk like you ate today. Well done.\"", "at": "docks"}, "\"I've diagnosed you,\" Hale says. \"Terminal good company. No known cure. Sit down.\"", "Hale's grinning over the crossword. \"Nine minutes, in pen. I'm going to mail it to the paper. Anonymously.\""],
+   "flat": ["Hale hands you a roll of gauze to wind while you talk. He says it's good for your hands. It's good for his nerves.", "\"Sit. Tell me what hurts. Not just the body parts.\"", "Hale's reading a medical journal from eleven years ago like it's a thriller. \"They got this one wrong. I said so at the time.\""],
+   "down": [{"x": "Hale pats the bench next to him and doesn't say anything. The boat lists a little to port.", "at": "docks"}, "\"Bad night,\" Hale says. \"Somebody's son. Not one of mine. They're all somebody's son. That's the trouble.\"", {"x": "Hale's holding a money order and not filling it in. It goes in a drawer when he sees you.", "at": "docks"}]
+  },
+  "3": {
+   "up": ["\"There's my emergency contact,\" Hale says. \"I put you down on a form. Don't make that face.\"", "Hale has carved an orange into a small boat. \"Surgical training. Wasted on fruit, these days.\"", {"x": "Hale laughs when he sees you, the real one that rocks the boat. \"I was just thinking you hadn't been by.\"", "at": "docks"}],
+   "flat": [{"x": "Hale moves his bag off the good chair, the one he never offers anybody. \"Sit. I'll pretend you're a patient so I can fuss.\"", "at": "docks"}, "\"Good. You can hand me things,\" Hale says. Nobody's bleeding. He just likes the company.", {"x": "Hale pours you tea without asking how you take it. He knows. He's known for a while.", "at": "docks"}],
+   "down": [{"x": "Hale's sitting on the deck in the dark. \"Stay a minute. Doctor's orders. Mine, for me.\"", "at": "docks"}, {"x": "\"Some days I count,\" Hale says quietly. \"Eleven years.\" He pours two teas and doesn't drink his.", "at": "docks"}, "Hale grips your shoulder once, hard, the way he does with patients who are going to be all right. You're not sure which of you it's for."]
+  }
+ },
+ "chats": [
+  {"id": "hale_c_back", "st": -1, "stx": 0, "ask": "\"I need you to look at something.\"", "line": "Hale looks at the hand you're holding out, then at your face. \"That isn't what needs looking at. But fine. Sit. I don't turn away the bleeding. It's the one rule I kept.\"",
+   "opts": [
+    {"t": "\"I'm sorry. About all of it.\"", "r": "\"Sorry is for the waiting room.\" But he wraps the hand twice as neatly as it needs, and he doesn't charge you.", "fx": {"t": 5, "b": 1}},
+    {"t": "\"Just the hand, Doc.\"", "r": "He cleans it and wraps it and doesn't say a word. At the end: \"Keep it dry. Keep it away from me for a while, too.\"", "fx": {"t": 3}},
+    {"t": "\"You're no saint either.\"", "r": "\"No. I'm a doctor. It's a much lower bar, and I still clear it.\" He finishes the wrap and opens the door.", "fx": {"t": -2, "b": -1}}
+   ]},
+  {"id": "hale_c_back2", "st": -1, "stx": 0, "when": {"at": "docks"}, "ask": "\"I brought oranges.\"", "line": "\"Leave them on the dock.\" He doesn't come out. \"I'll decide later whether you poisoned them.\"",
+   "opts": [
+    {"t": "\"They're just oranges.\"", "r": "\"Nothing's just anything on the docks.\" An hour later, through the porthole, you see him peeling one.", "fx": {"t": 3, "b": 1}},
+    {"t": "Sit on the dock and wait", "r": "You sit on the dock for an hour. Eventually the door opens and a mug of tea comes out, followed by nobody. It isn't forgiveness. It's tea.", "fx": {"t": 4, "hrs": 1}}
+   ]},
+  {"id": "hale_c_boat", "st": 0, "when": {"at": "docks"}, "ask": "\"Nice boat.\"", "line": "\"It's a terrible boat. It lists to port when I'm sad and to starboard when I cook. She's called the Bedside Manner. I didn't name her. I just never painted over it.\"",
+   "opts": [
+    {"t": "\"Fitting.\"", "r": "\"Everybody says that. Nobody ever says it about the listing.\"", "fx": {"b": 2}},
+    {"t": "\"Who named her?\"", "r": "\"A dentist who drank. Long story, short ending.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"Does it float?\"", "r": "\"Mostly. Medically speaking, mostly is a good outcome.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "hale_c_why", "st": 0, "ask": "\"Why the docks?\"", "line": "\"Rent's cheap, nobody asks for a license and the tide does my dishes.\" He wipes down a pair of scissors. \"Also, this is where people bleed. A doctor goes where the bleeding is.\"",
+   "opts": [
+    {"t": "\"That's noble.\"", "r": "\"It's geography.\"", "fx": {"b": 1, "t": 1}},
+    {"t": "\"Why not a hospital?\"", "r": "\"Hospitals want a license. I had one. They wanted it back.\"", "fx": {"t": 2}},
+    {"t": "\"You'll get caught.\"", "r": "\"By whom? Everybody who'd arrest me has needed stitches at some point.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "hale_c_fight", "st": 0, "when": {"at": "gym"}, "ask": "\"You work fight nights?\"", "line": "\"June pays me forty dollars and all the ice I can carry. I check pupils, set noses and tell grown men to stay down. They never listen.\"",
+   "opts": [
+    {"t": "\"Do you bet?\"", "r": "\"I bet on the one with the better jaw. I'm always right and I never collect. It feels unethical.\"", "fx": {"b": 3}},
+    {"t": "\"Ever stopped a fight?\"", "r": "\"Twice. June didn't speak to me for a month either time. Both men can still say their own names.\"", "fx": {"t": 2, "b": 1}},
+    {"t": "\"What's the worst you've seen?\"", "r": "\"A man who fought on a broken hand because his mother was watching. She was the one who told him to stay down.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "hale_c_heat", "st": 0, "when": {"heat": 30}, "ask": "\"Do you ever ask what happened?\"", "line": "\"Never. People lie to doctors anyway. Tell me where it hurts and how long ago. The rest is for whoever's chasing you.\" He looks at your boots. \"Somebody's chasing you.\"",
+   "opts": [
+    {"t": "\"Nobody's chasing me.\"", "r": "\"Then you limp for fun.\"", "fx": {"b": 1}},
+    {"t": "\"Harbor Patrol, sometimes.\"", "r": "\"Then don't come straight here after. They know which boats have a light on at four in the morning.\"", "fx": {"t": 3}},
+    {"t": "\"Is that a problem?\"", "r": "\"Only if you lead them up my gangplank.\"", "fx": {"t": 1, "b": 1}}
+   ]},
+  {"id": "hale_c_oranges", "st": 0, "ask": "\"What's with all the oranges?\"", "line": "\"Vitamin C. Scurvy's making a comeback on the docks. I've seen two cases this year. Two. In this century.\"",
+   "opts": [
+    {"t": "\"You're joking.\"", "r": "\"I never joke about scurvy. Ask anyone.\"", "fx": {"b": 3}},
+    {"t": "\"Want me to bring some?\"", "r": "\"I'd take it as a sign of character.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"Who had scurvy?\"", "r": "\"A man who lived on gas station coffee and beef jerky for a year. Lost two teeth. Now he eats an orange in front of me every week, to prove it.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "hale_c_kow", "st": 1, "when": {"met": "kow", "kowGone": false}, "ask": "\"You know Kowalski?\"", "line": "\"He arrested me once for practicing without a license. Booked me, fed me, and on the way out asked me to look at his dog's paw.\"",
+   "opts": [
+    {"t": "\"Did you?\"", "r": "\"A thorn. Took a minute. The charges went away and the dog sends me a card at Christmas. In Kowalski's handwriting.\"", "fx": {"b": 3}},
+    {"t": "\"So you're even.\"", "r": "\"Nobody's ever even with a cop. They just stop counting for a while.\"", "fx": {"t": 2}},
+    {"t": "\"He says you're a menace.\"", "r": "\"I'm a very gentle menace. I took a thorn out of his dog for free and he still writes me up for the gangplank.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "hale_c_dex", "st": 1, "when": {"met": "dex", "dexDead": false}, "ask": "\"You and Dex are friends?\"", "line": "\"Dex brings me sunflower seeds and gossip. I take his blood pressure and he ignores it. It's the healthiest relationship either of us has.\" Hale lowers his voice. \"He's been checking the door more.\"",
+   "opts": [
+    {"t": "\"Is he in trouble?\"", "r": "\"Everybody at the docks is in trouble. Dex is in trouble on purpose, which is better. He plans for it.\"", "fx": {"t": 2}},
+    {"t": "\"Tell him to switch to decaf.\"", "r": "\"He did. It made him worse. Decaf is how a man knows he's frightened.\"", "fx": {"b": 3}},
+    {"t": "\"What's his blood pressure?\"", "r": "\"Confidential. Also terrible.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "hale_c_dexdead", "st": 1, "when": {"dexDead": true}, "ask": "\"Did they call you for Dex?\"", "line": "\"No. There was nothing to call me for.\" He folds the crossword in half. \"He used to read me the clues upside down. He got half of them wrong on purpose so I'd correct him.\"",
+   "opts": [
+    {"t": "\"I'm sorry.\"", "r": "\"So am I. It doesn't help, but I prescribe it anyway.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"Was it Vance?\"", "r": "\"I set the arm of one of Vance's men last week. He told me it was a fall. I know what falls look like, and I know what they don't.\"", "fx": {"t": 2}},
+    {"t": "\"He knew the risks.\"", "r": "Hale looks at you over his glasses for a long moment. \"Everybody knows the risks. That's never once been the point.\"", "fx": {"t": -3}}
+   ]},
+  {"id": "hale_c_dove", "st": 1, "when": {"dove": true}, "ask": "\"Did you see my fight?\"", "line": "\"I checked your pupils after. They were fine. You went down from a jab that wouldn't bruise a peach.\" He doesn't look up. \"I don't judge. I just notice. It's my whole job.\"",
+   "opts": [
+    {"t": "\"I needed the money.\"", "r": "\"Everybody needs the money. Not everybody lies down on June's canvas for it.\"", "fx": {"t": -2, "b": 1}},
+    {"t": "\"Don't tell June.\"", "r": "\"June knew before you hit the floor. She's better at this than I am.\"", "fx": {"t": 1}},
+    {"t": "\"It was a good punch.\"", "r": "\"It was a terrible punch. I've treated stronger sneezes.\"", "fx": {"t": -3}}
+   ]},
+  {"id": "hale_c_booked", "st": 1, "when": {"booked": true}, "ask": "\"I did three days in county.\"", "line": "\"County.\" Hale puts two fingers on your wrist without asking. \"Bologna on white three times a day and a mattress with a history. Your pulse is fine. Your eyes aren't.\"",
+   "opts": [
+    {"t": "\"I'm fine.\"", "r": "\"You're not, but you're not my patient tonight, so I'll take your word for it.\"", "fx": {"b": 1}},
+    {"t": "\"Is it that obvious?\"", "r": "\"You flinch at keys now. Everybody does, for about a week. Then it goes away, unless you go back.\" He pours you tea. \"Don't go back.\"", "fx": {"t": 3, "b": 2}}
+   ]},
+  {"id": "hale_c_pad", "st": 2, "when": {"know": 1}, "ask": "\"What really happened with your license?\"", "line": "\"A resident wrote a prescription he shouldn't have, on my pad, under my name. A patient nearly died. I signed the chart after, because he was twenty-eight and brilliant and I was forty-six and tired.\" He shrugs. \"He runs the department now.\"",
+   "opts": [
+    {"t": "\"You took the fall for him.\"", "r": "\"I took a fall. Whether it was for him or for me, I still haven't decided.\"", "fx": {"t": 4, "b": 2}},
+    {"t": "\"Does he know what you did?\"", "r": "\"He sends a fruit basket every Christmas. No oranges. So yes, he knows.\"", "fx": {"b": 3}},
+    {"t": "\"That's a stupid reason.\"", "r": "\"Most reasons are, when you read them back.\"", "fx": {"b": 1, "t": 2}}
+   ]},
+  {"id": "hale_c_nurse", "st": 2, "when": {"nurse": true, "met": "nia"}, "ask": "\"Nia got into the nursing program.\"", "line": "\"The bartender from the Low End?\" Hale actually puts the crossword down. \"Good. The world needs nurses who've heard every lie a drunk can tell. She'll be better than half the doctors I trained.\"",
+   "opts": [
+    {"t": "\"You should tell her that.\"", "r": "\"I'll send a note. Unsigned. It's sort of my thing.\"", "fx": {"b": 3}},
+    {"t": "\"You could teach her a few things.\"", "r": "\"An unlicensed doctor tutoring a nursing student. That's how you end up in a newspaper.\" He thinks about it. \"Tuesdays, maybe.\"", "fx": {"b": 2, "t": 2}}
+   ]},
+  {"id": "hale_c_v4", "st": 2, "when": {"v": 4}, "ask": "\"If it goes bad on Pier 4...\"", "line": "\"Then they come to me, both sides, and I patch them up in the order they bleed. I don't take sides. I take temperatures.\" He looks at you. \"But I'd rather it wasn't you on the table. Make a note.\"",
+   "opts": [
+    {"t": "\"Noted.\"", "r": "\"Good. Also eat something before. People who fight hungry bleed faster. That's not science, it's twenty years of watching.\"", "fx": {"b": 3, "food": 10}},
+    {"t": "\"Would you ever take a side?\"", "r": "\"I took one once. It cost me everything I had and I'd do it again.\" He goes back to the crossword. \"Ask me again when you're bleeding.\"", "fx": {"t": 3}},
+    {"t": "\"Patch me up first.\"", "r": "\"I'll patch you up in the order you bleed, like everybody else. Bleed first and you'll go first. Don't.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "hale_c_kid", "st": 2, "when": {"flag": "hale_hands"}, "ask": "\"How's the kid?\"", "line": "\"Healing. He came back to have the stitches out and asked for you again. I said you didn't have a name. He said that figured.\"",
+   "opts": [
+    {"t": "\"Is he going back to the corner?\"", "r": "\"He's nineteen. He's going back to the corner. I gave him a card for a job at a body shop and he looked at it like a summons.\"", "fx": {"t": 2}},
+    {"t": "\"Did he say who shot him?\"", "r": "\"He said nobody. Nobody's having a very busy year.\"", "fx": {"b": 2}},
+    {"t": "\"Good. That's good.\"", "r": "\"It is. Write it down somewhere. They're not all good, and you'll want the list later.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "hale_c_celia", "st": 2, "when": {"flag": "hale_celia", "noflag": "hale_told"}, "ask": "\"Do you think Celia knows it's you?\"", "line": "\"She's not a fool. Eleven years of money orders from nobody, the same day every month, starting the week after.\" Hale turns his cup. \"She knows. She's decided not to know. I'm grateful to her for that.\"",
+   "opts": [
+    {"t": "\"Maybe she wants to thank you.\"", "r": "\"For what? I'm the last man who saw her son alive, and I didn't keep him that way.\"", "fx": {"t": 3}},
+    {"t": "\"Maybe she's waiting for you to knock.\"", "r": "Hale doesn't answer. He gets up and washes a clean cup, which is how you know you hit something.", "fx": {"b": 3, "t": 2}}
+   ]},
+  {"id": "hale_c_family", "st": 3, "ask": "\"Did you ever have a family?\"", "line": "\"A wife who left when I started sleeping at the hospital. A dog who stayed. The dog had better judgment, and worse breath.\" He smiles at nothing. \"She sends a card when somebody we both knew dies.\"",
+   "opts": [
+    {"t": "\"Do you miss her?\"", "r": "\"I miss being married to someone who understood the hours. I don't think I miss her. That's a terrible thing to know about yourself.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"What happened to the dog?\"", "r": "\"Lived to sixteen. Died on this boat, in my lap, with the radio on. Best death I've ever seen, and I've seen a professional number.\"", "fx": {"b": 4}},
+    {"t": "\"You've got the docks now.\"", "r": "\"I've got the docks. The docks have me. Neither of us asked.\" But he looks pleased.", "fx": {"b": 3}}
+   ]},
+  {"id": "hale_c_again", "st": 3, "ask": "\"Would you sign that chart again?\"", "line": "Hale thinks about it seriously, the way he thinks about everything. \"That resident has saved, by my count, about four thousand people since. I've saved maybe nine hundred on this boat.\"",
+   "opts": [
+    {"t": "\"So yes.\"", "r": "\"So yes. And I'd resent him exactly as much as I do now, which is not at all, which is the worst part.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"That's a lot of math to not be angry.\"", "r": "\"Math is what doctors do instead of being angry. It's healthier than drinking. Slightly.\"", "fx": {"b": 3}},
+    {"t": "\"Nine hundred is a lot of people.\"", "r": "He's quiet a moment. \"Nobody's ever said that part back to me.\" He blows his nose, loudly, as a medical professional.", "fx": {"b": 4, "t": 1}}
+   ]},
+  {"id": "hale_c_yes", "st": 3, "when": {"seen": "hale_letter_yes"}, "ask": "\"How does it feel to be a doctor again?\"", "line": "\"I was always a doctor. Now I'm allowed to be one where people can see.\" He shows you the license. He's framed it and hung it next to the jar.",
+   "opts": [
+    {"t": "\"You look ten years younger.\"", "r": "\"I look exactly my age. I just look like I'm sleeping again.\"", "fx": {"b": 3}},
+    {"t": "\"Who's watching the docks at night?\"", "r": "\"Me, still, more often than I should. Licensed doctors are supposed to know better. I know better. I'm here anyway.\"", "fx": {"t": 3, "b": 1}}
+   ]},
+  {"id": "hale_c_no", "st": 3, "when": {"seen": "hale_letter_no"}, "ask": "\"Do you regret telling them the truth?\"", "line": "\"No. I regret that it was the truth.\" Hale screws the cap onto a bottle of iodine very tight. \"There's a difference, and it's the only one that matters at three in the morning.\"",
+   "opts": [
+    {"t": "\"You could apply again.\"", "r": "\"In two years. I'll be fifty-nine. Medicine doesn't mind old doctors. It minds tired ones.\"", "fx": {"t": 2}},
+    {"t": "\"The docks got the better deal.\"", "r": "He laughs, surprised. \"The docks got a doctor who can't be fired. There's a freedom in it. Don't tell anyone I said so.\"", "fx": {"b": 4}}
+   ]}
+ ],
+ "beats": [
+  {"id": "hale_stitch", "at": "gym", "h": [21, 24], "label": "The doctor at ringside", "sub": "fight night", "hrs": 1, "when": {"st": 0, "day": 2, "notseen": "hale_cut"},
+   "scene": [
+    {"bg": "gym", "h": 22, "o": {"fight": 1}, "who": [["june", "flat"]], "cap": "Fight night in the Iron Den basement. The crowd surges when somebody goes down, and a stranger's elbow opens your eyebrow like a letter."},
+    {"bg": "gym", "h": 22, "o": {"fight": 1}, "who": [["hale", "flat"]], "cap": "A tall gray man in a cardigan sits you on an upturned bucket by the ring and tips your face to the light. He smells like oranges and rubbing alcohol.", "say": [["hale", "Hale. I'm the doctor, in the loosest sense the law allows. Hold still."], ["hale", "Four stitches, or a scar that tells people you lost. Your choice."]]}
+   ],
+   "ch": [
+    {"t": "\"Four stitches.\"", "cost": 40, "fx": {"b": 5, "t": 4, "flag": "hale_met", "mem": "Stitched your eyebrow at fight night"}, "r": "It takes three minutes. He talks the whole time about the fighter in the ring, whose left hand he set last spring and who is now using it badly. \"Forty dollars. June gets ice for free. You don't.\""},
+    {"t": "\"Leave the scar. I like a story.\"", "fx": {"b": 3, "flag": "hale_met"}, "r": "\"Then tell it better than this.\" He tapes it shut with a butterfly strip and hands you a towel. \"So far the story is somebody's elbow. Work on it.\""},
+    {"t": "\"I'm fine.\"", "fx": {"flag": "hale_met"}, "r": "\"You're bleeding into your collar, but sure.\" He presses a gauze pad into your hand anyway. \"No charge. Go to a hospital if it opens again. You won't.\""}
+   ]},
+  {"id": "hale_cut", "at": "docks", "h": [20, 4], "label": "A light on a houseboat", "sub": "you're bleeding a little", "hrs": 1, "when": {"st": 0, "heat": 10, "notseen": "hale_stitch"},
+   "scene": [
+    {"bg": "docks", "h": 1, "cap": "You come off the water with your forearm opened on a cleat, which is a stupid way to bleed. At the end of the dock one houseboat still has a light on. A card in the window says CLOSED in marker, and under it, smaller: UNLESS IT'S BAD."},
+    {"bg": "boat", "h": 1, "who": [["hale", "flat"]], "cap": "The man who opens the door is tall and gray, in reading glasses and a cardigan with the elbows gone. He looks at the arm, then at the water behind you, then at the arm again.", "say": [["hale", "Cleat. Rusty. Inside. Don't tell me how. I don't take notes."]]}
+   ],
+   "ch": [
+    {"t": "Let him stitch it", "cost": 60, "fx": {"b": 5, "t": 5, "flag": "hale_met", "mem": "Stitched your arm at one in the morning"}, "r": "He cleans it like he's angry at it and stitches it like he's apologizing. A tetanus shot out of a little fridge full of oranges. \"Sixty. Come back in ten days, or take them out yourself and earn the infection.\""},
+    {"t": "\"What do I owe if I can't pay?\"", "fx": {"b": 4, "t": 2, "flag": "hale_met"}, "r": "\"Oranges. A bag. Whenever.\" He stitches it anyway. \"Half the docks owe me oranges. It's an unusual economy.\""},
+    {"t": "Wrap it in your shirt and go", "fx": {"flag": "hale_met"}, "r": "\"Suit yourself.\" He throws a roll of gauze after you. \"When it goes red at the edges, I'll be here. I'm always here. It's the main thing wrong with me.\""}
+   ]},
+  {"id": "hale_kid", "ev": 1, "title": "Hale", "hrs": 2, "when": {"st": 1, "flag": "hale_met", "day": 7},
+   "scene": [
+    {"bg": "boat", "h": 3, "who": [["hale", "cold"], ["benny", "down"]], "cap": "Your phone, at three in the morning. Hale, very calm: I need a pair of hands that don't shake. Docks. Now. When you get there Benny from the taco truck is on the gangplank with blood on his apron that isn't his.", "say": [["benny", "I found him behind the truck. He's just a kid. He kept saying no hospital, no hospital."]]},
+    {"bg": "boat", "h": 3, "who": [["hale", "flat"]], "cap": "On the galley table, a skinny kid, nineteen by the ID in his wallet, shot through the meat of the shoulder. He's gray in the face and trying very hard to be brave about it.", "say": [["hale", "Through and through. Nothing important hit. He'll live, if you keep pressure where I put your hands and don't faint on my patient."]]}
+   ],
+   "ch": [
+    {"t": "Keep the pressure on and keep him talking", "fx": {"b": 8, "t": 8, "flag": ["hale_kid", "hale_hands"], "bk": {"benny": 4}, "mem": "Kept pressure on the kid while he worked"}, "then": [{"bg": "boat", "h": 5, "who": [["hale", "up"]], "cap": "You keep your hands where he put them and ask the kid about the races, his mother, anything. Hale works for forty minutes with steady hands. At the end the kid's asleep and the bullet is in a little bag with a date on it, in a jar on the shelf with the others.", "say": [["hale", "Good hands. Most people look away at the wrong moment. You looked away at all the right ones."]]}]},
+    {"t": "\"He needs a hospital, Doc.\"", "fx": {"b": 2, "t": 3, "flag": ["hale_kid", "hale_hands"]}, "r": "\"He needs a hospital that doesn't call the police, and that's me.\" Hale doesn't stop working. \"Hold the door or hold the kid. Either helps.\" You hold the door. It helps."},
+    {"t": "Walk Benny home and stay out of it", "fx": {"b": -2, "flag": "hale_kid", "bk": {"benny": 2}}, "r": "You walk Benny back to his truck and make him coffee on his own burner. Down at the end of the dock, Hale's light burns until dawn."}
+   ]},
+  {"id": "hale_celia", "at": "docks", "h": [20, 4], "label": "Hale has an envelope", "sub": "and a favor to ask", "hrs": 2, "when": {"st": 2, "flag": "hale_kid", "day": 13},
+   "scene": [
+    {"bg": "boat", "h": 21, "who": [["hale", "down"]], "cap": "Hale has a money order on the galley table, filled in and unsigned. He's looking at it the way he looks at an X-ray.", "say": [["hale", "Every month for eleven years I've sent one of these to a woman named Celia Moss. Her son died on my table. Eli. He was twenty."]]},
+    {"bg": "boat", "h": 21, "who": [["hale", "down"]], "say": [["hale", "Last month's came back. She's moved. The post office won't tell a stranger where, and I am a stranger. That's rather the point."], ["hale", "You know people. Find her. Put it in her mailbox. Don't tell her who it's from."]]}
+   ],
+   "ch": [
+    {"t": "Find her and leave it, no name", "fx": {"b": 8, "t": 8, "hrs": 3, "flag": "hale_celia", "mem": "Found Celia Moss and left the envelope"}, "r": "It takes three hours of phone calls. Rosa knows a woman from church who knows. Celia Moss lives over a dry cleaner across the river now. You put the envelope in her box and walk away fast, like you robbed it. Hale says thank you like it's a diagnosis."},
+    {"t": "Find her, and tell her who it's from", "fx": {"b": 4, "scar": [6, 5], "hrs": 3, "flag": ["hale_celia", "hale_told"], "mem": "Told Celia Moss his name"}, "then": [
+     {"bg": "apt", "h": 23, "cap": "Celia Moss opens the door on the chain, small and very straight-backed. She reads the money order, then your face, for a long time.", "say": [["you", "It's from the doctor. Hale. It's always been him."]]},
+     {"bg": "boat", "h": 1, "who": [["hale", "cold"]], "cap": "Hale takes it badly, then quietly, then he sits down.", "say": [["hale", "You had no right."], ["hale", "What did she say?"], ["you", "She said to tell him to come himself. She'd like to see what kind of man."]]}]},
+    {"t": "\"Mail it yourself, Doc.\"", "fx": {"b": -1}, "r": "\"I can't find her myself. That's what I'm telling you.\" He puts the envelope in a drawer with others like it. \"Never mind. It was too much to ask.\" It wasn't."}
+   ]},
+  {"id": "hale_call", "at": "docks", "h": [20, 4], "label": "Hale needs a driver", "sub": "a house call, tonight", "hrs": 3, "when": {"st": 1, "flag": "hale_kid", "day": 16},
+   "scene": [
+    {"bg": "boat", "h": 22, "who": [["hale", "flat"]], "cap": "Hale is in a sport coat with his bag at his feet, which you've never seen. He looks like a doctor in a movie about a doctor.", "say": [["hale", "A man in a motel off the highway has something in his leg he can't explain to a hospital. His friends will pay eight hundred dollars and they'd like me there in an hour."], ["hale", "I don't drive. Haven't since. I need a driver who doesn't ask why."]]},
+    {"bg": "docks", "h": 22, "who": [["hale", "flat"], ["crew", "cold"]], "cap": "A car idles at the top of the dock with its lights off. Nobody in it is in a hurry to get out.", "say": [["hale", "They offered to drive me. I'd rather arrive with somebody who'll bring me back."]]}
+   ],
+   "ch": [
+    {"t": "Drive him in your car", "need": {"car": 1}, "fx": {"cash": 400, "b": 6, "t": 6, "heat": 6, "flag": "hale_drove", "mem": "Drove him to the motel and back"}, "r": "Room 14. Three men who stand up when you come in, one on the bed who can't. Hale works with the television on mute. At the end somebody counts out eight hundred dollars and Hale hands you half without looking. \"Gas money. Don't argue. They'd remember you if you argued.\""},
+    {"t": "Take him up the river on the ski", "odds": {"base": 0.5, "lvl": {"drive": 0.08}},
+     "win": {"fx": {"cash": 400, "b": 6, "t": 5, "heat": 8, "xp": {"drive": 1}, "flag": "hale_drove", "mem": "Took him to a house call on the back of a ski"}, "r": "Hale rides behind you with his bag in his lap and his eyes shut, saying \"I'm not here\" the whole way. Forty minutes in a motel bathroom. Home by three with four hundred dollars each. \"Never again,\" he says. \"Also, thank you.\""},
+     "lose": {"fx": {"heat": 14, "b": 2, "en": -20}, "r": "Harbor Patrol's sitting under the bridge. You run dark into the reeds and wait an hour with a doctor beside you praying in Latin, which he says is for medical reasons. When you reach the motel the room is empty. Nobody pays."}},
+    {"t": "\"Let them drive you.\"", "fx": {"b": -2, "t": -1}, "r": "\"Of course.\" He picks up his bag. \"If I'm not back by four, tell June. She'll be furious with me, which is how she grieves.\" He's back by four. He never says a word about it."}
+   ]},
+  {"id": "hale_board", "at": "docks", "h": [20, 4], "label": "Hale has a hearing", "sub": "up the coast, at nine", "hrs": 6, "when": {"st": 2, "seen": "hale_celia", "day": 22},
+   "scene": [
+    {"bg": "boat", "h": 23, "who": [["hale", "down"]], "cap": "A suit on a hanger on the cabin door. A letter on the table with a state seal on it. Hale has been reading it for an hour.", "say": [["hale", "The medical board will hear my petition. Nine tomorrow, up the coast. The man whose mistake I signed for runs emergency medicine now. He's testifying."], ["hale", "I keep an old sedan in the lot that I never drive. I need a driver for it. And somebody to stop me opening the bottle I bought for after."]]}
+   ],
+   "ch": [
+    {"t": "Run his statement with him all night", "odds": {"base": 0.4, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"b": 6, "t": 6, "en": -20, "flag": ["hale_heard", "hale_yes"]}, "then": [
+      {"bg": "black", "cap": "Two hours up the coast at dawn. A long table, a pitcher nobody drinks from, five people with his file. They ask if he has practiced since. He says yes, on a houseboat, for anyone who knocked, and tells them about the jar of bullets on his shelf, each in a bag with a date."},
+      {"bg": "boat", "h": 20, "who": [["hale", "flat"]], "say": [["hale", "They let me finish. That's never happened. One of them wrote something down and underlined it twice."], ["hale", "The letter comes in a few days. Doctors are cowards about their own results."]]}]},
+     "lose": {"fx": {"b": 6, "t": 4, "en": -20, "flag": ["hale_heard", "hale_no"]}, "then": [
+      {"bg": "black", "cap": "Two hours up the coast at dawn. Five people with his file. They ask if he has practiced since. He says yes. The chief of emergency medicine looks at the table through the whole of his own testimony."},
+      {"bg": "boat", "h": 20, "who": [["hale", "down"]], "say": [["hale", "I've delivered enough bad news to know when I'm getting some. The letter will just make it official."]]}]}},
+    {"t": "\"Tell them the boat never happened.\"", "fx": {"t": -5, "flag": ["hale_heard", "hale_no"]}, "then": [
+     {"bg": "boat", "h": 23, "who": [["hale", "cold"]], "cap": "He looks at you over his glasses.", "say": [["hale", "I don't lie about how bad something is. Not to a patient, not to a board, not to myself on a good day."]]},
+     {"bg": "black", "cap": "In the hearing room they ask if he has practiced since. He tells them about the boat, every knock, the jar of bullets. You wait in the car. He comes out looking lighter, and worse."}]},
+    {"t": "Just drive him and wait in the car", "fx": {"b": 3, "flag": ["hale_heard", "hale_no"]}, "r": "You drive. He doesn't talk. You wait two hours in a lot full of nice cars. He comes out, gets in and says, \"They asked if I'd practiced since. I told them.\" It's all he says the whole way home."}
+   ]},
+  {"id": "hale_letter_yes", "ev": 1, "title": "Hale", "when": {"flag": "hale_yes", "since": {"hale_yes": 3}},
+   "scene": [
+    {"bg": "docks", "h": 20, "who": [["hale", "up"]], "cap": "Hale finds you, which he never does. He's holding a letter folded in thirds and an orange he hasn't peeled.", "say": [["hale", "Reinstated. Probationary, supervised, nights at County General. They want me back."], ["hale", "I don't know what to do with that. I've been a man on a boat for eleven years."]]},
+    {"bg": "boat", "h": 21, "who": [["hale", "flat"]], "say": [["hale", "If I take it, the boat goes dark. Whoever knocks at four in the morning gets a card in the window that says go to the hospital. Some of them won't."]]}
+   ],
+   "ch": [
+    {"t": "\"Take it. You earned it back.\"", "fx": {"b": 6, "t": 4, "flag": "hale_back", "mem": "Told him to go back to County"}, "r": "He takes it. His first night, he calls you from the hospital parking lot at three in the morning just to say the coffee is worse than he remembered. He sounds twenty years younger."},
+    {"t": "\"The docks need you more.\"", "fx": {"b": 5, "t": 5, "flag": "hale_stays"}, "r": "Hale looks at the letter, then the water, then folds the letter into a paper boat and doesn't put it in. \"County has a hundred doctors. The docks have me. You're right, and I hate it.\" He frames the license anyway."},
+    {"t": "\"Do both.\"", "fx": {"b": 4, "t": 3, "flag": ["hale_back", "hale_both"]}, "r": "\"Nights at County, mornings on the boat, sleep in the afterlife.\" He considers it seriously, which is how you know he'll do it. \"I'll be dead in a year. Happy, but dead.\""}
+   ]},
+  {"id": "hale_letter_no", "ev": 1, "title": "Hale", "when": {"flag": "hale_no", "since": {"hale_no": 3}},
+   "scene": [
+    {"bg": "boat", "h": 21, "who": [["hale", "down"]], "cap": "A letter on Hale's galley table, opened, read, folded back into its envelope as if that might undo it.", "say": [["hale", "Denied. They admired my candor. It says so. Admired."], ["hale", "I have the bottle I bought for after. I'd like you to watch me not open it."]]}
+   ],
+   "ch": [
+    {"t": "Sit with him until morning", "fx": {"b": 8, "t": 6, "hrs": 4, "flag": "hale_sat", "mem": "Sat up with him the night the letter came"}, "then": [{"bg": "boat", "h": 4, "who": [["hale", "flat"]], "cap": "You do the crossword together until four. He's better at it. At first light he pours the bottle over the side, slowly, like a burial at sea.", "say": [["hale", "I'd have liked to be a doctor again in daylight. I'm a doctor anyway. That part they can't revoke."]]}]},
+    {"t": "\"Go see Celia. Tell her yourself.\"", "fx": {"b": 4, "t": 4, "flag": ["hale_told", "hale_went"]}, "r": "\"Today?\" He looks at the bottle, then at you. \"Fine. If I'm having a terrible day, I'll have it all at once.\" You find her address and drive him. He stands at her door for nine minutes before he knocks. You don't see what happens. He's gone an hour, and when he comes back his face looks like a window somebody finally opened."},
+    {"t": "\"Burn the letter.\"", "fx": {"b": 3}, "r": "He burns it in the sink. The smoke alarm goes off and he stands under it laughing, waving a dish towel, until it stops. \"There,\" he says. \"Now I've had a medical event.\""}
+   ]}
+ ],
+ "texts": [
+  {"id": "hale_t_oranges", "rep": 1, "when": {"st": 1}, "text": "Out of oranges. Also gauze. Mostly oranges.", "need": "see_hale", "what": "Bring Hale some oranges", "win": {"fx": {"b": 3}, "r": "Hale peels one on the spot. \"For the record, the gauze was the emergency.\""}},
+  {"id": "hale_t_kid", "when": {"flag": "hale_hands"}, "text": "He's awake. Asked who helped. I said nobody. Nobody did good work.", "opts": [
+   {"t": "\"Tell him to stay off the corner.\"", "fx": {"t": 2}, "r": "Hale: I did. He said yes the way they all say yes."},
+   {"t": "\"Glad he made it.\"", "fx": {"b": 2}, "r": "Hale: So am I. It's rarer than you'd think."}
+  ]},
+  {"id": "hale_t_soup", "rep": 1, "when": {"st": 2}, "text": "Tide's out, boat's crooked, I made soup for six. I am one person.", "opts": [
+   {"t": "\"On my way.\"", "fx": {"b": 3, "food": 30, "hrs": 1}, "r": "The soup is very good and slightly too salty. Hale says the salt is medicinal. It isn't."},
+   {"t": "\"Freeze it.\"", "fx": {"b": 1}, "r": "Hale: The freezer is full of soup I froze last time. That's how this started."}
+  ]},
+  {"id": "hale_t_patrol", "when": {"st": 1, "heat": 50}, "text": "Harbor Patrol idled past my boat last night asking about a ski that looks like yours. I told them I only treat barnacles. Lie low a few days.", "opts": [
+   {"t": "\"Thanks, Doc.\"", "fx": {"t": 2}, "r": "Hale: Don't thank me. Stay off the water. That's the thank you."},
+   {"t": "\"What did they look like?\"", "fx": {"t": 1, "heat": -3}, "r": "Hale: Like men who've never needed stitches and someday will. You keep your head down a day."}
+  ]},
+  {"id": "hale_t_fight", "rep": 1, "when": {"st": 1, "day": 4}, "text": "Fight night tonight. If you're fighting, eat something. If you're betting, don't.", "opts": [
+   {"t": "\"Who are you betting on?\"", "fx": {"b": 2}, "r": "Hale: The one with the better jaw. I've seen his X-rays. Don't tell June."},
+   {"t": "\"I'll be there.\"", "fx": {"b": 1}, "r": "Hale: Bring your own ice. June charges."}
+  ]}
+ ],
+ "epi": [
+  {"when": {"flag": "hale_both"}, "x": "Dr. Hale works nights at County General and mornings on the Bedside Manner. He says he'll sleep when he's dead. He says it cheerfully."},
+  {"when": {"flag": "hale_back"}, "x": "Dr. Hale works nights at County General. The card in his boat's window says GO TO THE HOSPITAL. ASK FOR ME."},
+  {"when": {"flag": "hale_told"}, "x": "Celia Moss knows whose money it was. Once a month now, a bag of oranges turns up on Hale's dock."},
+  {"when": {"st": 1}, "x": "At the end of the docks a houseboat still keeps its light on till four, for anybody who knocks."}
+ ]
+}

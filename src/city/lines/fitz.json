@@ -1,0 +1,1553 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Fitz is halfway through a story with a parrot and a bailiff in it. He winks at you without missing a beat. \"Friend. Pull up a seat, this is the good part.\"",
+    "A man in a green hoodie hands you a business card. It says FITZ and a phone number with one digit missing. \"The last digit's a test.\"",
+    "Fitz is walking a quarter across his knuckles. \"Heads, you buy me a coffee. Tails, I tell you something worth knowing.\" He doesn't let you see how it lands."
+   ],
+   "flat": [
+    "Fitz is watching the room the way other people watch television. \"Don't mind me. Just people. Best show there is.\"",
+    "\"Friend.\" Fitz says it like he's known you for years. He hasn't. He's very good at it.",
+    "Fitz is reading a newspaper upside down. When you mention it, he says \"It's a better paper this way,\" and keeps going."
+   ],
+   "down": [
+    "Fitz is folding a betting slip into smaller and smaller squares. He tucks it away when you get close. \"Just a little arithmetic. Nothing that bites.\"",
+    "Fitz is quiet. It doesn't suit him. \"Friend,\" he says, and then can't think of the rest.",
+    "Fitz is scratching a lottery ticket very slowly, like it might change its mind. It doesn't."
+   ]
+  },
+  "1": {
+   "up": [
+    "\"There's my favorite unknown quantity.\" Fitz pats the seat beside him. \"Sit. I've told everyone you're dangerous. Don't ruin it.\"",
+    "Fitz flips you his quarter. You catch it. \"Keep it warm for me,\" he says, and takes it back thirty seconds later.",
+    "Fitz is buying a round for people he met four minutes ago. With whose money is an excellent question."
+   ],
+   "flat": [
+    "Fitz lifts two fingers off the table in greeting, which from him is a whole speech held back.",
+    "\"Friend. You look like you've got a question. I've got answers. Some of them are even to that question.\"",
+    "Fitz is reading a man's palm off a napkin. The man is spellbound. Fitz catches your eye over his head and shrugs."
+   ],
+   "down": [
+    "Fitz has his reading glasses on, which is how you know it's bad. There's a letter in his shirt pocket and he keeps touching it.",
+    "\"Don't ask about my week,\" Fitz says. \"I'll tell you about it, and then we'll both be sad.\"",
+    "Fitz is down to his last scratch ticket and saving it, which is the saddest thing he could possibly be doing."
+   ]
+  },
+  "2": {
+   "up": [
+    "Fitz throws his arms wide. \"My partner! Everybody, my partner. No, don't shake hands, they're shy.\"",
+    "Fitz has saved you a seat, a coffee and a terrible joke. He delivers the joke first.",
+    "\"I was just telling Carol about you,\" Fitz says. \"She doesn't believe a word. Carol never believes a word I say. It's the foundation of our friendship.\""
+   ],
+   "flat": [
+    "Fitz slides half a sandwich across to you without comment. You don't ask where it came from. Benny's, probably. Paid for, possibly.",
+    "\"Sit with me a minute,\" Fitz says. \"I want to practice listening. I'm told it's a skill.\"",
+    "Fitz is flipping the quarter and not catching it, just letting it land. \"Superstition,\" he says. \"I've got a feeling I can't afford.\""
+   ],
+   "down": [
+    "Fitz looks older than forty-four today. \"Friend,\" he says, and for once it doesn't sound like a sales pitch.",
+    "Fitz is rereading a letter. \"From my boy,\" he says, before you can ask. He folds it along the same creases as always.",
+    "Fitz has his head in his hands. He comes up smiling, because he's a professional. You catch the half second before he does, though."
+   ]
+  },
+  "3": {
+   "up": [
+    "Fitz hugs you. Fitz does not hug people. He pats your back twice, very fast, like he's checking you for a wallet, and says \"Don't make it a thing.\"",
+    "\"You,\" Fitz says, pointing, \"are the only good investment I've ever made, and I didn't even have to steal you.\"",
+    "Fitz has written you into the story he's telling, and you're the hero. It's mostly true. That's the nicest thing he's done for anyone all year."
+   ],
+   "flat": [
+    "Fitz moves his coat off the chair beside him without being asked. That chair is yours now.",
+    "\"Here's the thing about you,\" Fitz says the second you sit. Then he can't remember what the thing is and laughs. \"It'll come to me.\"",
+    "Fitz pushes his scratch ticket across for you to do the honors. \"You're lucky,\" he says. \"I'm just persistent.\""
+   ],
+   "down": [
+    "Fitz nods at the seat and waits until you're in it. \"I'm not going to do a bit,\" he says. \"I'm going to tell you something true. Give me a minute.\"",
+    "Fitz's hands are still. You've never once seen them still. \"I owe a lot of people,\" he says. \"You're the only one I'd want to pay back.\"",
+    "\"Tell me I'm a good father,\" Fitz says. \"No. Don't. Tell me something you'd actually say.\""
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "fitz_c_back",
+   "st": -1,
+   "stx": 0,
+   "mood": "cold",
+   "ask": "\"Fitz, hear me out.\"",
+   "line": "\"Friend, I've been heard out by experts.\" He gives you the smile he gives marks. \"Hearing people out is my job. You know that. You watched me do it.\"",
+   "opts": [
+    {
+     "t": "\"No act. I'm sorry.\"",
+     "r": "The smile slips, just a little. \"Well. That's a new one.\" He doesn't forgive you. He does buy you a coffee.",
+     "fx": {
+      "t": 4,
+      "mem": "Said sorry with no angle on it"
+     }
+    },
+    {
+     "t": "\"You'd have done the same.\"",
+     "r": "\"I would have. That's exactly why I know what it's worth.\" He looks past you, at someone more interesting.",
+     "fx": {
+      "b": -2,
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_mark",
+   "st": -1,
+   "stx": 0,
+   "mood": "cold",
+   "ask": "\"Am I a mark to you now?\"",
+   "line": "\"Friend, everybody's a mark to me.\" He flips the quarter and doesn't watch it land. \"You used to be the exception. I liked having one.\"",
+   "opts": [
+    {
+     "t": "\"Let me be the exception again.\"",
+     "r": "\"Exceptions are earned, not asked for. I'd know. I've asked for plenty.\" But he leaves the chair beside him empty, and he doesn't put his coat on it.",
+     "fx": {
+      "t": 4,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Fine. Then I'll treat you like one.\"",
+     "r": "Fitz smiles, wide and warm and completely empty. \"There it is. Now we understand each other.\" It's the coldest thing you've ever seen him do.",
+     "fx": {
+      "b": -3,
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_rosa",
+   "st": 0,
+   "when": {
+    "q": {
+     "rosa": 3
+    }
+   },
+   "mood": "cold",
+   "ask": "\"You heard about Rosa's register.\"",
+   "line": "\"The whole city heard. I've done low things, friend. I have never taken a dime from Rosa. Nobody takes from Rosa. It's the one law out here everybody keeps.\"",
+   "opts": [
+    {
+     "t": "\"I've paid for it. Believe me.\"",
+     "r": "\"Not to her, you haven't.\" He taps the table. \"Go pay her. Then come back and we'll talk about forgiveness. I'm an expert. I've needed a lot of it.\"",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"It was business.\"",
+     "r": "\"Everything's business. That's what I tell myself when I want to sleep. It has never once worked.\"",
+     "fx": {
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_name",
+   "st": 0,
+   "ask": "\"Is Fitz your real name?\"",
+   "line": "\"It's the name I answer to, friend, which is all a name ever has to do.\"",
+   "opts": [
+    {
+     "t": "\"That's not a yes.\"",
+     "r": "\"You're sharp. I like sharp. Sharp people buy their own drinks.\" He slides you the bill.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Fair enough, Fitz.\"",
+     "r": "\"See? We're going to get along beautifully. You don't pull threads.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_quarter",
+   "st": 0,
+   "ask": "\"What's with the quarter?\"",
+   "line": "\"Same quarter, thirty years. I flipped it once to decide whether to go straight.\" He walks it across his knuckles. \"Best two out of three.\"",
+   "opts": [
+    {
+     "t": "\"What happened on the third?\"",
+     "r": "\"I never flipped the third. Kept my options open.\" He looks extremely pleased with himself.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Teach me the knuckle thing.\"",
+     "r": "He does, patiently, for twenty minutes. You drop it eleven times. \"There. Now nobody can trust you either.\"",
+     "fx": {
+      "b": 2,
+      "xp": "charm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_court",
+   "st": 0,
+   "ask": "\"Why do you hang around the court?\"",
+   "line": "\"Best people in the city come through here. Ballers, bettors, a man who sells socks out of a baby stroller.\" He spreads his hands. \"I'm a student of people, friend. This is my library.\"",
+   "opts": [
+    {
+     "t": "\"You're casing them.\"",
+     "r": "\"I'm admiring them. Casing is just admiring with a plan.\" He winks. You check your pockets. Everything's there. He's a little hurt you checked.",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Who's the best player out here?\"",
+     "r": "\"Marcus, before nine in the morning, when he thinks nobody's watching. Plays like a different man. Kinder. Passes more.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_kow",
+   "st": 0,
+   "when": {
+    "met": "kow"
+   },
+   "ask": "\"You know Kowalski?\"",
+   "line": "\"Kowalski arrested me when I was young and stupid and then bought me breakfast, because I hadn't eaten in two days. I've been trying to pay him back for twenty years. He won't let me. It's maddening.\"",
+   "opts": [
+    {
+     "t": "\"Maybe he likes you owing him.\"",
+     "r": "Fitz stops. \"Huh. Maybe he does.\" He looks genuinely shaken. \"That's a very cop move. I respect it.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Why would a cop feed you?\"",
+     "r": "\"Because some of them are people first. Don't repeat that. I have a reputation.\"",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_lot",
+   "st": 1,
+   "when": {
+    "know": 2
+   },
+   "ask": "\"Tell me about the parking lot man.\"",
+   "line": "\"Mr. Albertson. Lovely man. Terrible judge of paperwork.\" Fitz smiles at nothing. \"Every Christmas I send him a card. No return address. Just: hope the lot's treating you well.\"",
+   "opts": [
+    {
+     "t": "\"That's cruel.\"",
+     "r": "\"It's honest. It's the only honest thing I ever sent him.\" He thinks about it. \"Maybe it's cruel. I'll keep doing it. People should hear from the ones who know them.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"That's kind of sweet.\"",
+     "r": "\"Thank you. Nobody ever says that. Carol says it's psychotic.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_sal",
+   "st": 1,
+   "when": {
+    "met": "sal"
+   },
+   "ask": "\"How much do you owe Sal?\"",
+   "line": "\"Owe is a strong word. Sal and I have a long-running conversation about money, and he's winning it by about eighteen hundred dollars.\" He flips the quarter. \"Plus what he calls feelings.\"",
+   "opts": [
+    {
+     "t": "\"Is he going to hurt you?\"",
+     "r": "\"Sal's never laid a hand on anybody in his life. He has nephews for that. Soft nephews.\" Fitz brightens. \"I could take a soft nephew.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Want help paying it?\"",
+     "r": "\"Friend, never offer a grifter money. It's like offering a dog a steak and asking for change.\" But he looks touched. \"Ask me again when it's worse.\"",
+     "fx": {
+      "b": 1,
+      "t": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_son",
+   "st": 1,
+   "ask": "\"Do you have family?\"",
+   "line": "Fitz goes still, which for him is a whole performance. \"A son. Owen. He's in the Navy, on a ship bigger than this neighborhood.\" He pats the pocket where he keeps the letters. \"He writes me every month.\"",
+   "opts": [
+    {
+     "t": "\"What do you tell him?\"",
+     "r": "\"The weather. The ball scores. What I had for dinner.\" A small smile. \"Not what I paid for it.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Is he proud of you?\"",
+     "r": "\"He's proud of a man I describe very carefully.\" He finishes his coffee. \"Next question. Ask me about the parrot.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_booked",
+   "st": 1,
+   "when": {
+    "booked": true
+   },
+   "ask": "\"County's not so bad.\"",
+   "line": "\"Did they still have the bologna? That bologna's been the same since I was your age. I think it's literally the same bologna.\" He leans in. \"Who'd you sit with?\"",
+   "opts": [
+    {
+     "t": "\"Nobody. Kept to myself.\"",
+     "r": "\"Good. The ones who keep to themselves come out with the same number of friends they went in with.\"",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Made a few friends.\"",
+     "r": "\"Ah. Then you came out with debts. Friends from county are a loan with interest.\" He writes on a napkin and hands it to you. It says: be careful.",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_carol",
+   "st": 1,
+   "when": {
+    "met": "carol"
+   },
+   "ask": "\"What's with you and Carol?\"",
+   "line": "\"Carol is the only person in this city who reads me like a large-print menu. I proposed to her once, at her own table. She dealt me out of the hand.\"",
+   "opts": [
+    {
+     "t": "\"Did you mean it?\"",
+     "r": "\"Every word. That's what scared her. She'd never once seen me mean anything.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Smart woman.\"",
+     "r": "\"The smartest. She still lets me sit at her table. Some nights that's the whole reason I get out of bed.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_dex",
+   "st": 2,
+   "when": {
+    "dexDead": true
+   },
+   "ask": "\"You knew Dex.\"",
+   "line": "\"I knew Dex the way you know weather. Thirty years in the same six blocks and we spoke maybe nine times.\" He turns his cup. \"I didn't like him and I'm going to miss him. That's this city in one sentence.\"",
+   "opts": [
+    {
+     "t": "\"Who's going to miss you?\"",
+     "r": "\"Carol, for about a week. Sal, for exactly eighteen hundred dollars.\" He tries to smile. \"My boy. Don't ask me that again.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Who runs the docks now?\"",
+     "r": "\"Whoever's least afraid of the water, friend. Rule one of my whole life: never grift anybody who'd rather shoot you than sue you. The docks are full of them now.\"",
+     "fx": {
+      "b": 1,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_score",
+   "st": 2,
+   "when": {
+    "rep": 30,
+    "day": 18
+   },
+   "ask": "\"The Second Wind. Could it be done?\"",
+   "line": "\"Anything can be done, friend. The question is who's laughing at the end and who's swimming.\" He draws a little boat on a napkin. \"You'd want a decoy on the way out. Loud, slow, and looks like a getaway.\"",
+   "opts": [
+    {
+     "t": "\"Something like you.\"",
+     "r": "\"I was hoping you'd say that. My cousin has a tender with a horn that could wake the dead and a searchlight I can wave around like an idiot.\" He beams. \"I've always wanted to be an idiot professionally.\"",
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "flag": "fitz_score"
+     }
+    },
+    {
+     "t": "\"It needs a driver, not a decoy.\"",
+     "r": "\"It needs both, friend. A driver gets you out. A decoy makes sure nobody's watching when you go.\" He taps the napkin. \"Take everybody who still likes you. I'm on that list. Shockingly.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Too risky.\"",
+     "r": "\"Good. Say that out loud often. It keeps people alive.\"",
+     "fx": {
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_gar",
+   "st": 2,
+   "when": {
+    "gar": true
+   },
+   "ask": "\"I own a garage now.\"",
+   "line": "\"Friend, I heard. A real business. A sign, a ledger, a man who sweeps.\" Fitz looks wistful. \"I've always wanted to be legitimate for a little while. Just to see what it's like.\"",
+   "opts": [
+    {
+     "t": "\"Come answer my phone. I'll pay you.\"",
+     "r": "\"On the books? Under what name?\" He laughs, then stops laughing. \"Let me think about that. Really. Nobody's ever asked.\"",
+     "fx": {
+      "b": 3,
+      "t": 3,
+      "flag": "fitz_job"
+     }
+    },
+    {
+     "t": "\"It's mostly paperwork.\"",
+     "r": "\"Paperwork's my favorite part. That's where all the lies live.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_v6",
+   "st": 1,
+   "when": {
+    "v": 6
+   },
+   "mood": "cold",
+   "ask": "\"You've been avoiding me.\"",
+   "line": "\"I have, friend. I heard who walked Dex onto that pier, and what it paid.\" No smile at all. \"I work for money. I've never once worked for anybody who'd do that, and I won't sit with them.\"",
+   "opts": [
+    {
+     "t": "\"It was him or me.\"",
+     "r": "\"That's what they all say, and then it's always him.\" He leaves a dollar for his coffee. He's never left a dollar for anything.",
+     "fx": {
+      "b": -3,
+      "t": -6
+     }
+    },
+    {
+     "t": "\"You don't know what happened.\"",
+     "r": "\"No. But I know you, a little. I know which story you'd tell.\" He gets up anyway.",
+     "fx": {
+      "t": -3
+     }
+    },
+    {
+     "t": "Say nothing",
+     "r": "\"That's honest, at least,\" Fitz says, and goes.",
+     "fx": {
+      "t": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_lena",
+   "st": 2,
+   "when": {
+    "met": "lena"
+   },
+   "ask": "\"How do you know Lena?\"",
+   "line": "\"Since she was a skinny kid stealing props off the shrimp dock. I caught her once and told her she was doing it wrong.\" He sighs. \"I've regretted it and been proud of it ever since.\"",
+   "opts": [
+    {
+     "t": "\"She says you're her oldest friend.\"",
+     "r": "Fitz blinks a few times. \"She said that? Out loud?\" He takes off his glasses and cleans them, very busy. \"Don't tell her I got something in my eye.\"",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "lena": 1
+      }
+     }
+    },
+    {
+     "t": "\"Did you teach her everything?\"",
+     "r": "\"I taught her to talk her way out. She learned to drive her way out instead. Hers works better.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_ledger",
+   "st": 2,
+   "when": {
+    "flag": [
+     "lena_ledger",
+     "lena_mercy_home"
+    ]
+   },
+   "ask": "\"What's in Pell's ledger?\"",
+   "line": "\"Friend, it reads like a horror novel written by an accountant. Slip fees doubled for old men who couldn't read the contract.\" He's almost giddy. \"Seventeen families. I'm going to mail every one of them their page.\"",
+   "opts": [
+    {
+     "t": "\"Mail them their page and a cut of Pell's money.\"",
+     "r": "Fitz looks at you like you've suggested he set himself on fire. Then: \"If Pell's money ever comes my way, a cut goes in the envelopes. Fine. A grifter with a conscience. I'll be the laughingstock of the court.\"",
+     "fx": {
+      "b": 2,
+      "t": 4,
+      "mem": "Talked him into promising the shrimpers a cut of Pell's money"
+     }
+    },
+    {
+     "t": "\"Or sell it back to Pell.\"",
+     "r": "\"Blackmail? With you? I'm touched.\" He considers it seriously. \"No. He'd pay, and then he'd keep doing it. I want him to stop.\"",
+     "fx": {
+      "b": 2,
+      "t": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_realname",
+   "st": 3,
+   "ask": "\"What's your real name?\"",
+   "line": "Fitz looks at you a long time. \"Tell you that and you'll be the third person alive who knows it. My mother, my boy, and you.\" He flips the quarter, catches it, and doesn't look.",
+   "opts": [
+    {
+     "t": "\"Then tell me.\"",
+     "r": "He leans in and tells you. It's so ordinary that you laugh, and then he laughs, and neither of you can stop for a good minute. \"Now you see why I changed it,\" he says. \"It's a dentist's name.\"",
+     "fx": {
+      "b": 4,
+      "t": 4,
+      "flag": "fitz_name",
+      "mem": "Told you his real name"
+     }
+    },
+    {
+     "t": "\"Keep it. It's yours.\"",
+     "r": "\"Friend.\" He puts the quarter in your hand and closes your fingers over it. \"That's the nicest thing anybody's said to me in ten years. Hold this. Give it back when I'm worthy.\"",
+     "fx": {
+      "b": 6,
+      "flag": "fitz_quarter",
+      "mem": "Gave you his quarter to hold"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_half",
+   "st": 3,
+   "ask": "\"Tell me one true thing.\"",
+   "line": "\"One true thing.\" He takes it seriously, which is rare. \"Half my stories are true. I never tell anybody which half. You want the secret? Some days I can't remember anymore.\"",
+   "opts": [
+    {
+     "t": "\"That sounds lonely.\"",
+     "r": "\"It's very lonely, friend. That's why I talk so much. Fill up the room.\" He smiles. \"You're good company in a quiet room. Don't spread it around.\"",
+     "fx": {
+      "b": 4,
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Which half was the parrot?\"",
+     "r": "\"The parrot was real. His name was Judge. He bit a bailiff.\" He grins. \"That one I'll swear to.\"",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_truth",
+   "st": 3,
+   "when": {
+    "flag": "fitz_truth",
+    "since": {
+     "fitz_truth": 3
+    }
+   },
+   "ask": "\"How are things with Owen?\"",
+   "line": "Fitz takes out two pages, soft from folding. \"The first one's angry. I read it every morning so I don't forget I earned it. The second one says he'd still like me at the wedding, under whichever name I want.\"",
+   "opts": [
+    {
+     "t": "\"Which name will you use?\"",
+     "r": "\"The real one. It's a dentist's name. I'll survive.\" He laughs, and his eyes are wet, and he doesn't hide it.",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "flag": "fitz_wedding"
+     }
+    },
+    {
+     "t": "\"Told you the truth would work.\"",
+     "r": "\"It didn't work. It hurt. It just hurt in the right direction.\"",
+     "fx": {
+      "t": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_c_dodge",
+   "st": 3,
+   "when": {
+    "flag": "fitz_dodge",
+    "since": {
+     "fitz_dodge": 3
+    }
+   },
+   "ask": "\"Did Owen write back?\"",
+   "line": "\"He did. He said: between jobs, Dad? For thirty years?\" Fitz turns the letter over and over. \"He's smarter than me. He always was.\"",
+   "opts": [
+    {
+     "t": "\"Write him the truth now.\"",
+     "r": "\"Now? After I dodged?\" He sighs. \"Yeah. Yeah, it'll only be worse later.\" He borrows your pen and doesn't give it back.",
+     "fx": {
+      "t": 4,
+      "flag": "fitz_truth",
+      "mem": "Talked him into telling his son the truth"
+     }
+    },
+    {
+     "t": "\"He'll get over it.\"",
+     "r": "\"That's what my father said about me.\" Fitz folds the letter away. \"He was wrong too.\"",
+     "fx": {
+      "b": -1,
+      "t": -1
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "fitz_shill",
+   "at": "court",
+   "h": [
+    11,
+    16
+   ],
+   "label": "A man is losing to a quarter",
+   "sub": "loudly · 1 hr",
+   "hrs": 1,
+   "when": {
+    "st": 0,
+    "day": 2
+   },
+   "scene": [
+    {
+     "bg": "court",
+     "h": 13,
+     "who": [
+      [
+       "fitz",
+       "up"
+      ]
+     ],
+     "cap": "On the bleachers by the chain nets, a man in a green hoodie is losing money to a coin toss, loudly. Three guys in work boots are watching him lose and getting interested.",
+     "say": [
+      [
+       "fitz",
+       "Friend! Thank God. You look lucky. Call it for me, I can't call it to save my life."
+      ]
+     ]
+    },
+    {
+     "bg": "court",
+     "h": 13,
+     "who": [
+      [
+       "fitz",
+       "flat"
+      ]
+     ],
+     "cap": "He drops his voice under the noise of the game.",
+     "say": [
+      [
+       "fitz",
+       "Win forty off me, loud as you like, and walk away. Those three will want a turn. You get twenty for the show."
+      ],
+      [
+       "fitz",
+       "Fitz, by the way. Everybody's friend."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Win loud and walk",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 3,
+       "cash": 25,
+       "xp": "charm",
+       "flag": "fitz_shilled",
+       "mem": "Played the shill for him on the bleachers",
+       "heat": 2
+      },
+      "r": "You win forty off Fitz with your whole chest and walk away counting it. Behind you the work boots are already lining up. An hour later Fitz finds you, takes his forty back, and slides you a twenty and a five. \"The five's for the face you made.\""
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "rep": -1
+      },
+      "r": "You overdo it. One of the work boots squints at you, then at Fitz, then leaves. Fitz sighs. \"Subtle, friend. It's a word. Look it up.\" He buys you a soda anyway."
+     }
+    },
+    {
+     "t": "Tell the work boots it's a hustle",
+     "fx": {
+      "b": -3,
+      "t": 3,
+      "rep": 2
+     },
+     "r": "You say it loud enough. The three guys laugh and wander off. Fitz watches them go, then laughs too, all the way from his belly. \"Honest! In my office! Oh, you're going to be a problem. I like problems.\""
+    },
+    {
+     "t": "Keep walking",
+     "r": "\"Another time, friend,\" Fitz calls after you, already turning back to the quarter."
+    }
+   ]
+  },
+  {
+   "id": "fitz_pell",
+   "at": "bar",
+   "h": [
+    21,
+    2
+   ],
+   "label": "Fitz has a folder",
+   "sub": "which is alarming · 1 hr",
+   "hrs": 1,
+   "when": {
+    "st": 1,
+    "seen": "fitz_shill",
+    "day": 6
+   },
+   "scene": [
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "fitz",
+       "up"
+      ]
+     ],
+     "cap": "Fitz has a corner table and a folder, which is alarming, because Fitz doesn't own folders. Inside are glossy drawings of condos where the shrimp docks are now. PELL LANDING, it says, in gold.",
+     "say": [
+      [
+       "fitz",
+       "Royce Pell. Bought the marina, then the slip debts of every old shrimper who couldn't pay. Now he wants the docks."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 22,
+     "who": [
+      [
+       "fitz",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "fitz",
+       "He also wants the marsh behind the rail yard for parking. The city owns it. He doesn't know that, because I've been telling him I do."
+      ],
+      [
+       "fitz",
+       "I need somebody to play the other buyer. Hard to read. Bored. Always about to outbid him."
+      ],
+      [
+       "you",
+       "And that's me?"
+      ],
+      [
+       "fitz",
+       "Friend, nobody can read you. I've been trying for a week."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm in.\"",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "flag": "fitz_in",
+      "mem": "Signed on for the Pell job"
+     },
+     "r": "Fitz clinks his glass on yours. \"Rule one: never tell him a lie he can check. Rule two: always let him think he's the smart one. Rule three: I do the talking.\""
+    },
+    {
+     "t": "\"Why do you care about some shrimpers?\"",
+     "fx": {
+      "b": 2,
+      "t": 3,
+      "flag": "fitz_in"
+     },
+     "r": "He's quiet a second. \"I don't, friend. I care about a man who buys old people's debts and calls it development.\" He flips the quarter. \"And it pays. Let's not pretend it doesn't. You're in, then. I can tell.\""
+    },
+    {
+     "t": "\"I'll pass.\"",
+     "r": "\"Shame.\" Fitz closes the folder. \"Keep the drawing. Put it on your fridge. Remind yourself what greed looks like in gold leaf.\""
+    }
+   ]
+  },
+  {
+   "id": "fitz_sal",
+   "at": "pawn",
+   "h": [
+    16,
+    19
+   ],
+   "label": "Fitz at Sal's counter",
+   "sub": "this looks expensive",
+   "hrs": 1,
+   "when": {
+    "st": 1,
+    "flag": "fitz_in",
+    "day": 10,
+    "with": "sal"
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 17,
+     "who": [
+      [
+       "fitz",
+       "down"
+      ],
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "cap": "Fitz is at Sal's counter trying to pawn a gold watch. Sal has the loupe in his eye and an expression of deep, sorrowful patience.",
+     "say": [
+      [
+       "sal",
+       "This is brass, Fitzgerald. It was brass last year. It will be brass at your funeral."
+      ],
+      [
+       "fitz",
+       "Sentimental value, Sal."
+      ],
+      [
+       "sal",
+       "Then sell it to your sentiments."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 17,
+     "who": [
+      [
+       "sal",
+       "cold"
+      ],
+      [
+       "fitz",
+       "flat"
+      ]
+     ],
+     "cap": "Sal turns the loupe on you.",
+     "say": [
+      [
+       "sal",
+       "Eighteen hundred. The suit rental, the printing, a fancy office by the hour. You said Friday. It is not Friday. It is three Fridays."
+      ],
+      [
+       "fitz",
+       "The deal's coming, Sal. I've got a partner now."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Put $500 on the counter for him",
+     "cost": 500,
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "bk": {
+       "sal": 2
+      },
+      "flag": "fitz_carry",
+      "mem": "Put $500 on Sal's counter for him"
+     },
+     "r": "Sal counts it twice and writes in a little book. \"Thirteen hundred. Two weeks, for your partner's sake.\" Outside, Fitz doesn't say thank you. He says \"I'll pay you back with interest,\" then \"I mean it,\" and looks surprised at himself."
+    },
+    {
+     "t": "\"The deal's real, Sal. I've seen it.\"",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 4,
+       "t": 3,
+       "tk": {
+        "sal": -1
+       }
+      },
+      "r": "Sal looks at you a long time. \"I like you. I don't like him. Two weeks, because of the one I like.\" Fitz bows to you on the way out, all the way down."
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "bk": {
+        "sal": -2
+       },
+       "tk": {
+        "sal": -3
+       }
+      },
+      "r": "\"The last three people who told me that,\" Sal says pleasantly, \"I also liked.\" He keeps the brass watch for nothing. Fitz takes it like weather."
+     }
+    },
+    {
+     "t": "Stay out of it",
+     "fx": {
+      "b": -2
+     },
+     "r": "You study the ceiling. Fitz takes the hint and the watch. \"No, you're right. Never come between a man and his creditor. It's like a marriage.\""
+    }
+   ]
+  },
+  {
+   "id": "fitz_dinner",
+   "at": "court",
+   "h": [
+    11,
+    16
+   ],
+   "label": "Fitz needs you in a suit",
+   "sub": "dinner with Pell · 5 hrs",
+   "hrs": 5,
+   "when": {
+    "st": 2,
+    "seen": "fitz_sal",
+    "flag": "fitz_in",
+    "day": 15
+   },
+   "scene": [
+    {
+     "bg": "court",
+     "h": 14,
+     "who": [
+      [
+       "fitz",
+       "up"
+      ]
+     ],
+     "cap": "Fitz holds up a suit on a hanger. It still has the rental tag.",
+     "say": [
+      [
+       "fitz",
+       "Tonight, friend, you represent an anonymous buyer from up the coast. You're polite. You're bored. You keep checking your phone like you've got somewhere better to be."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 20,
+     "who": [
+      [
+       "fitz",
+       "up"
+      ]
+     ],
+     "cap": "Marisol's, the corner table. Royce Pell is pink, loud and sixty, with a gold pen he never stops clicking. He talks about \"revitalizing\" the docks like it's a disease he's curing.",
+     "say": [
+      [
+       "fitz",
+       "Mr. Pell, I'm obliged to tell you my associate's principal has made an offer on the marsh."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "fitz",
+       "flat"
+      ]
+     ],
+     "cap": "Pell turns his whole chair to face you. \"So. How much is your guy paying?\" Under the table, Fitz goes very still."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay bored. Check your phone. Give him nothing",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 6,
+       "t": 4,
+       "cash": 600,
+       "heat": 6,
+       "xp": {
+        "charm": 2
+       },
+       "flag": "fitz_hooked",
+       "mem": "Sat across from Royce Pell and gave him nothing"
+      },
+      "then": [
+       {
+        "bg": "rest",
+        "h": 22,
+        "who": [
+         [
+          "fitz",
+          "up"
+         ]
+        ],
+        "cap": "You check your phone. You sigh. You say \"I'm not authorized\" twice. By dessert Pell is sweating, and Fitz is pretending to talk him out of paying a deposit.",
+        "say": [
+         [
+          "fitz",
+          "Six hundred. Your share of his good-faith deposit. He paid a deposit, friend. On a swamp. I could weep."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 3,
+       "heat": 4
+      },
+      "r": "You name a number. It's a little too round. Pell's eyes narrow, then he laughs and says he'll think about it. Outside, Fitz loosens his tie. \"He's still on the hook. Barely. Next time, be bored. Bored is a superpower.\""
+     }
+    },
+    {
+     "t": "Outbid him out loud, with a real number",
+     "odds": {
+      "base": 0.3,
+      "lvl": {
+       "charm": 0.12
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 2,
+       "cash": 900,
+       "heat": 8,
+       "xp": {
+        "charm": 2
+       },
+       "flag": "fitz_hooked"
+      },
+      "r": "You say a number like it bores you. Pell says a bigger one before you've finished your water. Fitz kicks you under the table, twice, out of pure joy. Your end of the deposit is nine hundred."
+     },
+     "lose": {
+      "fx": {
+       "b": -2,
+       "t": -2,
+       "heat": 4
+      },
+      "r": "Pell laughs in your face. \"Nobody from up the coast pays that for a swamp.\" He gets the check and leaves Fitz the tip. Fitz stares at the tablecloth for a long time. \"Well,\" he says. \"He's still interested. Somehow.\""
+     }
+    },
+    {
+     "t": "Fake a phone call and leave Fitz to it",
+     "fx": {
+      "b": -4
+     },
+     "r": "You step out to take a call nobody made and don't come back. Fitz lands it alone, barely, and doesn't call you for two days. \"I had it,\" he says, when he does. \"Mostly.\""
+    }
+   ]
+  },
+  {
+   "id": "fitz_letter",
+   "ev": 1,
+   "title": "Fitz",
+   "when": {
+    "st": 2,
+    "seen": "fitz_dinner",
+    "day": 20
+   },
+   "scene": [
+    {
+     "bg": "home",
+     "h": 9,
+     "who": [
+      [
+       "fitz",
+       "down"
+      ]
+     ],
+     "cap": "Fitz is sitting on the stairs outside your door at nine in the morning, in yesterday's clothes, holding a letter like it might go off.",
+     "say": [
+      [
+       "fitz",
+       "It's from Owen. My boy. He writes every month and I answer every one, and I have never, friend, not once, told him a lie in a letter."
+      ]
+     ]
+    },
+    {
+     "bg": "home",
+     "h": 9,
+     "who": [
+      [
+       "fitz",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "fitz",
+       "He's getting married. Her father's going to ask what Owen's old man does for a living. So Owen's asking me first."
+      ],
+      [
+       "fitz",
+       "What do I do for a living? Help me write it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Tell him the truth. All of it.\"",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "flag": "fitz_truth",
+      "mem": "Sat with him while he told his son the truth"
+     },
+     "then": [
+      {
+       "bg": "home",
+       "h": 11,
+       "who": [
+        [
+         "fitz",
+         "down"
+        ]
+       ],
+       "cap": "It takes two hours and most of a pad of paper. He doesn't make it funny once. When it's done he reads it back to you, and his voice goes on the third line and doesn't come back.",
+       "say": [
+        [
+         "fitz",
+         "Thirty years of good letters, and this is the one that's true all the way down. Mail it before I steal it back."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"Say you're between jobs. It's not a lie.\"",
+     "fx": {
+      "b": 3,
+      "t": -1,
+      "flag": "fitz_dodge"
+     },
+     "r": "Fitz laughs, a little too long. \"Between jobs. Technically correct, friend. The best kind of correct.\" He writes it in four lines and seals it fast, like he's scared of the envelope."
+    },
+    {
+     "t": "\"That's between you and him.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"Yeah,\" Fitz says. \"Yeah, it is. That's the trouble.\" He puts the letter back in his pocket, unanswered, and goes to find a coffee he can afford."
+    }
+   ]
+  },
+  {
+   "id": "fitz_close",
+   "at": "court",
+   "h": [
+    11,
+    16
+   ],
+   "label": "Pell wants to close today",
+   "sub": "the big one · 3 hrs",
+   "hrs": 3,
+   "when": {
+    "st": 2,
+    "seen": "fitz_letter",
+    "day": 25
+   },
+   "scene": [
+    {
+     "bg": "court",
+     "h": 12,
+     "who": [
+      [
+       "fitz",
+       "up"
+      ]
+     ],
+     "cap": "Royce Pell's car is double-parked by the court with the engine running. Fitz is in the rental suit, holding deeds to a swamp printed on very heavy paper.",
+     "say": [
+      [
+       "fitz",
+       "A cashier's check for nine thousand, for a marsh the city owns. Sal gets his, the suit goes back, and your end is twenty-five hundred."
+      ],
+      [
+       "fitz",
+       "And Pell never builds his parking, friend, because he never owned the land."
+      ]
+     ]
+    },
+    {
+     "bg": "court",
+     "h": 12,
+     "who": [
+      [
+       "fitz",
+       "cold"
+      ]
+     ],
+     "cap": "Pell gets out of the car, and so does a younger man in a pressed shirt with a laptop. \"My nephew,\" Pell says. \"He checks things. Humor him.\" The nephew opens the laptop.",
+     "say": [
+      [
+       "fitz",
+       "This is where I'd normally be very calm. I'd like you to be very calm for both of us."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the nephew talking while Fitz closes",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "t": 6,
+       "cash": 2500,
+       "heat": 12,
+       "rep": 4,
+       "flag": "fitz_paid",
+       "mem": "Closed the Pell job with him",
+       "news": "A waterfront developer has told police he paid for marshland behind the rail yard that belongs to the city. The seller has not been found."
+      },
+      "then": [
+       {
+        "bg": "bar",
+        "h": 22,
+        "who": [
+         [
+          "fitz",
+          "up"
+         ]
+        ],
+        "cap": "That night at the Low End, Fitz pays Sal back in cash in front of everybody, then counts your end onto the table one bill at a time.",
+        "say": [
+         [
+          "fitz",
+          "Twenty-five hundred, friend. And Pell Landing just lost its parking. No parking, no condos. The shrimp docks stay ugly. God bless them."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 3,
+       "t": 3,
+       "heat": 18,
+       "en": -20,
+       "flag": "fitz_blown"
+      },
+      "r": "The nephew finds the city's name on the parcel map in about ninety seconds. Pell goes purple. You and Fitz go over the chain-link behind the court, through a yard with a very offended dog, and don't stop until the river. Fitz is laughing so hard he can't breathe. \"No check! Nothing! Best day of my life!\""
+     }
+    },
+    {
+     "t": "Slip the nephew $300 to see what he's supposed to see",
+     "cost": 300,
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "cash": 2500,
+      "heat": 14,
+      "flag": "fitz_paid",
+      "mem": "Bought Pell's own nephew for three hundred",
+      "news": "A waterfront developer has told police he paid for marshland behind the rail yard that belongs to the city. The seller has not been found."
+     },
+     "r": "The nephew pockets your three hundred without looking at it. \"Parcel checks out, Uncle Royce.\" Pell signs. Fitz looks at you with something like awe. \"Family,\" he whispers. \"Always the weak point.\" Your end is twenty-five hundred."
+    },
+    {
+     "t": "\"Fitz. Walk away. Right now.\"",
+     "fx": {
+      "b": 2,
+      "t": 8,
+      "flag": "fitz_walked",
+      "mem": "Told him to walk away from Pell, and he did"
+     },
+     "then": [
+      {
+       "bg": "court",
+       "h": 13,
+       "who": [
+        [
+         "fitz",
+         "flat"
+        ]
+       ],
+       "cap": "Fitz looks at you, then at the laptop, then at the heavy paper in his hands. Then he tears the deeds in half, very politely, and hands Pell both halves.",
+       "say": [
+        [
+         "fitz",
+         "Mr. Pell, I've had a change of heart. The marsh isn't for sale. It never was. Neither are the shrimp docks, if you take my meaning."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "fitz_t_lunch",
+   "rep": 1,
+   "when": {
+    "st": 1,
+    "h": [
+     8,
+     15
+    ]
+   },
+   "text": "Friend. Benny's giving away the broken tacos. I'm at the court. Bring napkins and an appetite for gossip.",
+   "need": "see_fitz",
+   "what": "Find Fitz at the court before 4pm",
+   "win": {
+    "fx": {
+     "b": 2,
+     "food": 20
+    },
+    "r": "Fitz feeds you broken tacos and the week's gossip, about half of which is true. You can't tell which half. That's the fun of it."
+   }
+  },
+  {
+   "id": "fitz_t_ticket",
+   "rep": 1,
+   "when": {
+    "st": 1
+   },
+   "text": "Scratch ticket update: I won four dollars. I'm a rich man. Lunch is on me, if lunch costs four dollars.",
+   "opts": [
+    {
+     "t": "\"Buy another ticket.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "Fitz: \"I did. I lost. Easy come, easy go, friend. Mostly go.\""
+    },
+    {
+     "t": "\"Save it.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     },
+     "r": "Fitz: \"Save it? Like a citizen? Okay. It's in a jar. I feel strange.\""
+    }
+   ]
+  },
+  {
+   "id": "fitz_t_sal",
+   "when": {
+    "st": 1,
+    "flag": "fitz_in",
+    "met": "sal"
+   },
+   "text": "Sal's soft nephew is following me around Gold Line with a clipboard. A clipboard! Come distract him?",
+   "opts": [
+    {
+     "t": "\"On my way.\"",
+     "fx": {
+      "b": 3,
+      "hrs": 1
+     },
+     "r": "You ask Sal's nephew for directions to a street that doesn't exist. Twenty minutes later Fitz texts a single thumbs-up and the word \"artist.\""
+    },
+    {
+     "t": "\"Pay Sal, Fitz.\"",
+     "fx": {
+      "t": 2
+     },
+     "r": "Fitz: \"Wounded. Correct, but wounded.\""
+    }
+   ]
+  },
+  {
+   "id": "fitz_t_heat",
+   "when": {
+    "st": 1,
+    "heat": 60
+   },
+   "text": "Friend. Two plainclothes at the court asking about you by your ski. I told them you're a florist. Be a florist for a few days.",
+   "opts": [
+    {
+     "t": "\"Thanks, Fitz.\"",
+     "fx": {
+      "t": 2,
+      "heat": -3
+     },
+     "r": "Fitz: \"Don't thank me. Buy some flowers. Commit to the bit.\""
+    },
+    {
+     "t": "\"A florist?\"",
+     "fx": {
+      "b": 2
+     },
+     "r": "Fitz: \"It was that or a dentist, and I have a thing about dentists.\""
+    }
+   ]
+  },
+  {
+   "id": "fitz_t_owen",
+   "when": {
+    "st": 2,
+    "flag": "fitz_truth",
+    "since": {
+     "fitz_truth": 2
+    }
+   },
+   "text": "Owen wrote back. Two pages. I'm scared to read the second one. Will you come sit with me while I do?",
+   "need": "see_fitz",
+   "what": "Sit with Fitz while he reads Owen's letter",
+   "win": {
+    "fx": {
+     "b": 5,
+     "t": 3
+    },
+    "r": "Fitz reads the second page with you sitting there. He laughs once, puts a hand over his mouth, then just hands it to you. The last line says: bring your friend to the wedding."
+   }
+  },
+  {
+   "id": "fitz_t_payback",
+   "when": {
+    "st": 1,
+    "flag": [
+     "fitz_carry",
+     "fitz_paid"
+    ]
+   },
+   "text": "Friend. Sal's square, the suit's back, and I owe you five hundred plus interest. Interest is a word I've only ever heard from the other side. Look under your door.",
+   "opts": [
+    {
+     "t": "\"Thanks, Fitz.\"",
+     "fx": {
+      "cash": 600,
+      "b": 2,
+      "t": 4
+     },
+     "r": "Six hundred in an envelope with PAID written on it, spelled right. Fitz: \"I kept a promise. I feel faint.\""
+    },
+    {
+     "t": "\"Keep it. Buy Owen a wedding present.\"",
+     "fx": {
+      "b": 5,
+      "t": 5,
+      "mem": "Told him to spend your money on Owen's wedding"
+     },
+     "r": "Nothing for a minute. Then Fitz: \"A toaster. A good one. From both of us.\""
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "fitz_truth"
+   },
+   "x": "Fitz went to his son's wedding under his real name. He still won't tell anyone else what it is. He says it sounds like a dentist."
+  },
+  {
+   "when": {
+    "flag": "fitz_paid"
+   },
+   "x": "Royce Pell owns nine thousand dollars' worth of swamp behind the rail yard. Fitz sends him a Christmas card."
+  },
+  {
+   "when": {
+    "flag": "fitz_walked"
+   },
+   "x": "Fitz tore up the best con of his life in front of the mark. He tells the story at the Low End about once a week, and every time, it's true."
+  },
+  {
+   "when": {
+    "st": 1
+   },
+   "x": "Fitz still works the bleachers at the court and calls everybody friend. He calls you partner."
+  }
+ ]
+}

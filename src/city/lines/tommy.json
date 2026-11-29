@@ -1,0 +1,252 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Tommy looks up, looks you over, looks back down. \"Help you?\" It's almost friendly.", "Tommy's humming something older than you are. He stops when he sees you, like he got caught.", "\"You're the one with the bare ski.\" Tommy nods. \"Everybody starts somewhere. Most people start better.\"", "Tommy says \"Morning\" first. He seems surprised at himself.", "Tommy's in a mood to explain things. \"See this? Wear ring. You're going to learn to hate it.\""],
+   "flat": ["Tommy grunts. That's hello, apparently.", "Tommy wipes his hands on a rag dirtier than his hands. \"What.\"", "\"If it's about a ski, talk. If it's about anything else, talk faster.\"", "Tommy squints at you over his glasses like you're a part number he can't read.", "Tommy holds up one finger without looking. You wait. He finishes a thought with a bolt. \"Go.\""],
+   "down": ["Tommy doesn't look up. \"Whatever it is, it's gonna cost more than you think.\"", "Tommy's rubbing his back with one fist. \"Not today. Or, fine. What.\"", "\"I'm busy,\" Tommy says, sitting completely still.", "Tommy's on the phone about a shipment. \"No. No. You said Tuesday.\" He hangs up and glares at you like you're the shipment.", "Tommy's got coffee in his beard and doesn't care who knows it."]
+  },
+  "1": {
+   "up": ["\"Hey, it's the kid.\" Tommy calls everybody under sixty the kid. You're still a little flattered.", "Tommy tosses you a rag without a word. That's a promotion.", "Tommy's grinning at an old pump like it told him a joke. \"Forty years old and still lying to me.\"", "\"You're early. Or I'm late. Either way, coffee's on the bench.\"", "Tommy drums on a fender. \"Guess who passed his physical. Not you. Me. Still got it.\""],
+   "flat": ["Tommy nods at you, then at a coffee can of bolts. \"Sort those. Then we'll talk.\"", "\"Back for more punishment.\" Tommy doesn't sound unhappy about it.", "Tommy's reading the paper at arm's length. \"Who wrote this. A child?\"", "\"Don't lean on that. Don't lean on that either. Just stand there like a person.\"", "Tommy grunts at you, in a friendlier key than last time."],
+   "down": ["Tommy's sitting on a tailgate with a coffee gone cold. \"Don't ask.\"", "\"Back's talking to me today,\" Tommy says. \"Mostly cussing.\"", "Tommy's staring at a pump on the bench like it owes him money. It might.", "Tommy's got a stack of bills pinned under a wrench so the fan won't blow them away. He wishes the fan would.", "\"Don't let anybody tell you sixty-eight is the new anything,\" Tommy says, standing up in three stages."]
+  },
+  "2": {
+   "up": ["\"There's my second set of hands.\" Tommy claps you on the shoulder hard enough to hurt. He means it nicely.", "Tommy's got the oldies station up loud and is pretending he isn't singing along.", "\"Saved you the good seat.\" There is no good seat. It's a milk crate. He's put a clean rag on it.", "Tommy waves you over with a wrench. \"Come here, I want you to hear something.\"", "Tommy's telling somebody you're the best young wrench on the Lake. He stops when you walk up. \"Didn't say anything.\""],
+   "flat": ["Tommy hands you a coffee without looking. Black. He remembered.", "\"Took you long enough.\" You weren't expected. He says it anyway.", "Tommy's eating a bear claw with his elbows out. \"Don't tell Rosa. She thinks I'm on a diet.\"", "Tommy points at a ski on the stand. \"Tell me what's wrong with it. Don't touch it. Just tell me.\"", "\"Sit,\" Tommy says, and kicks a bucket over for you."],
+   "down": ["Tommy's turning a wedding ring on a chain around his neck. It goes back under his shirt when he sees you.", "\"Sit a minute,\" Tommy says, and doesn't say anything else for a while.", "Tommy's back is bad and he's too proud to sit. He leans on the bench like it was his idea.", "Tommy's looking at the photo of a woman in a sun hat. \"Long day,\" he says, to the photo.", "Tommy's tightening a bolt that's already tight. He hands you the wrench like he needs somebody to take it away."]
+  },
+  "3": {
+   "up": ["\"Good, you're here. Now it's a real shop.\" Tommy says it like a weather report. It isn't.", "Tommy's got two coffees and two bear claws. He's been waiting a while. He says he hasn't.", "Tommy points a screwdriver at you. \"Best hands on the Lake. Don't let it go to your head. It went to mine in '81 and look at me.\"", "\"There's my partner.\" Tommy says it like it costs him nothing. It's the most expensive word he owns.", "Tommy's whistling. Tommy doesn't whistle. Rosa is going to want to hear about this."],
+   "flat": ["Tommy slides a clipboard at you. \"Two jobs today. I'll take the easy one. I'm old.\"", "\"Sit. You make me tired standing.\"", "Tommy's showing you a trick with a feeler gauge for the third time. You let him. He knows you know.", "Tommy pours you coffee from his own thermos, the one nobody touches.", "\"You eat?\" Tommy asks. Rosa's rubbing off on him and he hates it."],
+   "down": ["Tommy's sitting on the back step with the radio off. He shifts over without a word.", "\"Stay a while,\" Tommy says, to the engine he's working on. He means you.", "Tommy's got the green ledger on the bench and his hand flat on top of it, like it might get away.", "Tommy's quiet. He hands you half his sandwich, which is how he says he's glad you came.", "\"Bad night,\" Tommy says. \"Old man stuff. Talk to me about pumps.\""]
+  }
+ },
+ "chats": [
+  {"id": "tommy_c_look", "st": 0, "ask": "\"Can you look at my ski?\"", "line": "Tommy doesn't get up. He listens to you idle it in the lot for four seconds. \"Wear ring's tired, timing's lazy, and somebody sat on the hood.\" He goes back to his coffee. \"That's free. The rest isn't.\"",
+   "opts": [
+    {"t": "\"How'd you hear all that?\"", "r": "\"Forty years. You listen to a thing long enough, it starts talking.\" He almost smiles. \"Yours has a lot to say.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"Nobody sat on the hood.\"", "r": "\"Somebody sat on the hood.\" He points. There's a print in the wax exactly the size of somebody.", "fx": {"b": 3}},
+    {"t": "\"I'll fix it myself.\"", "r": "\"Good. Bring it back when you don't.\"", "fx": {"b": 1, "xp": "wrench"}}
+   ]},
+  {"id": "tommy_c_smell", "st": 0, "ask": "\"What's that smell?\"", "line": "\"Two-stroke premix. Forty years of it, soaked into the floor.\" Tommy breathes in like it's the ocean. \"My wife used to say it'd outlive me. She was right about most things.\"",
+   "opts": [
+    {"t": "\"Smells like money.\"", "r": "\"Smells like debt. Money doesn't stay long enough to smell.\"", "fx": {"b": 2}},
+    {"t": "\"It's giving me a headache.\"", "r": "\"Then you're in the wrong line of work.\" He props the bay door open for you anyway.", "fx": {"b": 1, "t": 1}},
+    {"t": "\"Used to say? She doesn't anymore?\"", "r": "Tommy goes quiet and finds something to do with a bolt on the other side of the shop. That's the end of that.", "fx": {"b": -2}}
+   ]},
+  {"id": "tommy_c_tank", "st": 0, "ask": "\"What's the big tank for?\"", "line": "\"Test tank. You run a pump in it and listen.\" He drops a wrench in. It goes clunk. \"Also where wrenches go to die. Thirty years of them down there.\"",
+   "opts": [
+    {"t": "\"Want me to fish them out?\"", "r": "You fish out eleven wrenches, a ring of keys, and a set of false teeth. Tommy holds up the teeth to the light. \"Earl. I knew it.\"", "fx": {"b": 3, "t": 1, "hrs": 1}},
+    {"t": "\"Teach me to listen.\"", "r": "\"Can't teach it. You hear it or you rebuild a lot of pumps.\" He runs one anyway. \"Hear the rattle? No? Rebuild a lot of pumps.\"", "fx": {"b": 2, "xp": "wrench"}},
+    {"t": "\"Why not just plug in a computer?\"", "r": "Tommy looks at you like you suggested he eat soup with a fork. \"Get out of my tank room.\"", "fx": {"b": -1}}
+   ]},
+  {"id": "tommy_c_rosa", "st": 0, "when": {"met": "rosa"}, "ask": "\"Rosa says you're all right.\"", "line": "\"Rosa says a lot of things. Half of them to my face.\" He wipes his hands. \"She sent you, huh. She does that. Feeds a stray, then sends it over here to get fixed.\"",
+   "opts": [
+    {"t": "\"Do I look like a stray?\"", "r": "\"You look like somebody who eats at Lucky's twice a day and can't afford it.\" Fair.", "fx": {"b": 2}},
+    {"t": "\"She worries about you.\"", "r": "\"She worries about the weather. I'm just more weather.\" But he stands up a little straighter.", "fx": {"b": 3, "bk": {"rosa": 1}}},
+    {"t": "\"She also said you're cheap.\"", "r": "\"I'm not cheap. I'm expensive slowly.\" That's going on a shirt someday.", "fx": {"b": 3}}
+   ]},
+  {"id": "tommy_c_truck", "st": 0, "when": {"car": true}, "ask": "\"The truck pulls to the left.\"", "line": "\"She's pulled left since 1994. You don't fix it, you lean right.\" Tommy looks out at it like an old dog. \"My wife learned to drive stick in that truck. Took out the same mailbox twice.\"",
+   "opts": [
+    {"t": "\"I'll take care of her.\"", "r": "\"Change the oil when it asks and talk nice to her on cold mornings.\" He means the truck. Mostly.", "fx": {"b": 3, "t": 1}},
+    {"t": "\"Any chance of a free alignment?\"", "r": "\"That was the discount.\" He goes back to work.", "fx": {"b": 1}},
+    {"t": "\"Whose mailbox?\"", "r": "\"Never mind whose mailbox.\" But he's smiling at the floor.", "fx": {"b": 2}}
+   ]},
+  {"id": "tommy_c_racer", "st": 1, "ask": "\"Did you ever race?\"", "line": "Tommy points at a photo over the register: a skinny kid with a mustache, soaking wet, holding a trophy shaped like a fish. \"Second at the Lake, '83. Number seven. Beat by a dentist.\"",
+   "opts": [
+    {"t": "\"Why'd you stop?\"", "r": "\"Hip. Then money. Then I met somebody who didn't like getting phone calls from the hospital.\" He looks at the photo. \"Good trade.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"A dentist?\"", "r": "\"Best rider I ever saw. Steady hands. Comes with the job.\" Tommy shakes his head. \"I still hate him. He sends a card every Christmas.\"", "fx": {"b": 3}},
+    {"t": "\"You've still got the mustache.\"", "r": "\"It went gray. It's still in charge.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "tommy_c_marcus", "st": 1, "when": {"met": "marcus"}, "ask": "\"Marcus calls you a dinosaur.\"", "line": "\"Marcus built a ski out of three wrecks and won on it. That kid can call me whatever he wants.\" Tommy spits in a coffee can. \"Don't tell him I said that.\"",
+   "opts": [
+    {"t": "\"I'm telling him.\"", "r": "\"Then I'm charging him for the air in his trailer tires.\" He's grinning.", "fx": {"b": 2, "bk": {"marcus": 2}}},
+    {"t": "\"He's not better than me.\"", "r": "\"No. He's hungrier. That's worse for you.\"", "fx": {"b": 1, "t": 1}},
+    {"t": "\"Would you build for him?\"", "r": "\"I'd build for him if he showed up on time once. Once.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "tommy_c_benny", "st": 1, "when": {"met": "benny"}, "ask": "\"You eat at Benny's truck?\"", "line": "\"Thursdays. He feeds me, I keep his generator alive.\" Tommy lowers his voice. \"Don't tell Rosa. She'll serve me decaf and smile about it.\"",
+   "opts": [
+    {"t": "\"Your secret's safe.\"", "r": "\"Nothing's safe in this city. That's why I pay cash.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"She already knows.\"", "r": "Tommy goes pale under the grease. \"How long?\" He thinks. \"That explains the decaf.\"", "fx": {"b": 3}},
+    {"t": "\"Whose food is better?\"", "r": "Tommy looks around the empty garage like somebody might be listening. \"Next question.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "tommy_c_radio", "st": 1, "ask": "\"Why is it always the oldies station?\"", "line": "\"Because it plays the same forty songs I already know.\" He taps the radio. \"In about six minutes they'll play the one about the car. Then the one about the other car.\"",
+   "opts": [
+    {"t": "Wait six minutes", "r": "Six minutes later, the one about the car. Tommy doesn't even look up. You've never been more impressed by anything.", "fx": {"b": 3}},
+    {"t": "\"Ever think about a new station?\"", "r": "\"Thought about it in 1988. Didn't care for it.\" But he lets you flip through three before he flips it back.", "fx": {"b": 1, "t": 1}},
+    {"t": "\"Dance with me, Tommy.\"", "r": "\"Get out of my shop.\" He does one shoulder shimmy when he thinks you aren't looking. You were looking.", "fx": {"b": 2}}
+   ]},
+  {"id": "tommy_c_booked", "st": 1, "when": {"booked": true}, "ask": "\"I spent a night in county.\"", "line": "\"I heard. Rosa told me before the coffee was poured.\" Tommy doesn't look up. \"I did two nights in '81. Ran a ski up the river at two in the morning on a dare.\"",
+   "opts": [
+    {"t": "\"Did you win the dare?\"", "r": "\"Course I won. The cop who arrested me bought that ski off me a year later.\"", "fx": {"b": 3}},
+    {"t": "\"It wasn't my fault.\"", "r": "\"Mine was all my fault. Made it easier to sleep.\" He hands you a coffee. \"Try that sometime.\"", "fx": {"t": 2, "b": 1}},
+    {"t": "\"Don't tell anybody.\"", "r": "\"Kid, everybody already knows. That's what this city is for.\"", "fx": {"b": 1}}
+   ]},
+  {"id": "tommy_c_wife", "st": 2, "ask": "\"Who's the woman in the photo?\"", "line": "A woman in a sun hat on the end of a dock, laughing at whoever's holding the camera. Tommy takes a long time. \"My wife. Thirty-four years. Six since.\" He doesn't say her name.",
+   "opts": [
+    {"t": "Look at it with him", "r": "You look at it with him. After a while he says, \"She hated that hat,\" and goes back to work. It's the most he's said all week.", "fx": {"b": 4, "t": 3}},
+    {"t": "\"What was her name?\"", "r": "Tommy's jaw works. \"Ask me another day.\" He means it kindly. He also means it.", "fx": {"b": 1, "t": 1}},
+    {"t": "\"You should get out more.\"", "r": "\"I get out. I go to Lucky's. I come here. That's out.\"", "fx": {"b": -2}}
+   ]},
+  {"id": "tommy_c_gar", "st": 2, "when": {"gar": true}, "ask": "\"How does it feel, not owning it?\"", "line": "\"Like a hip replacement. Hurts, but I can walk.\" Tommy runs his hand along the bench. \"I still come in at eight. You notice that? You're gonna have to fire me.\"",
+   "opts": [
+    {"t": "\"You're not fired. You're on payroll.\"", "r": "\"Payroll.\" He tries the word on like new boots. \"What's it pay?\" You tell him: coffee. \"Done.\"", "fx": {"b": 5, "t": 3}},
+    {"t": "\"I've got some changes in mind.\"", "r": "\"Change whatever you want. Not the radio. Or the tank. Or the bench. Or me.\"", "fx": {"b": 1, "t": -1}},
+    {"t": "\"Maybe you should rest. Take a day.\"", "r": "\"I rested once. 1997. Didn't care for it.\"", "fx": {"b": 1, "t": 1}}
+   ]},
+  {"id": "tommy_c_chop", "st": 2, "when": {"chop": true}, "mood": "down", "ask": "\"You've been quiet.\"", "line": "Tommy's looking at the tarp over bay three. \"Skis come in at night with no paperwork and leave in boxes. I'm old. I'm not dumb.\" He doesn't look at you. \"My name's still on that sign.\"",
+   "opts": [
+    {"t": "\"It's just for a while.\"", "r": "\"That's what everybody says right before the while ends.\"", "fx": {"t": -2}},
+    {"t": "\"Your name's not on the deed anymore.\"", "r": "Tommy flinches like you hit him. \"No. It's not.\" He leaves early. He has never once left early.", "fx": {"b": -6, "t": -4, "mem": "Told him the shop wasn't his anymore"}},
+    {"t": "\"Want me to take your name off the sign?\"", "r": "\"Don't you dare touch that sign.\" A long breath. \"Just be careful. That's all I want. Be careful in my shop.\"", "fx": {"t": 2, "b": 1}}
+   ]},
+  {"id": "tommy_c_sell", "st": 2, "when": {"gar": false}, "ask": "\"You ever think about retiring?\"", "line": "\"Every morning at seven fifty-nine.\" Tommy cracks his back. \"Somebody's gonna have to buy this place someday. Somebody who won't turn it into a car wash.\" He's looking very hard at not looking at you.",
+   "opts": [
+    {"t": "\"Somebody like me?\"", "r": "\"Somebody like somebody.\" He picks up a part and puts it down. \"Wouldn't be cheap. Wouldn't be expensive either. For the right somebody.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"A car wash would make money.\"", "r": "Tommy points a wrench at you. \"That's how it starts.\"", "fx": {"b": -2}},
+    {"t": "\"You'd go crazy without it.\"", "r": "\"I'm already crazy. Without it I'd just be crazy at home.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "tommy_c_heat", "st": 2, "when": {"heat": 40}, "ask": "\"Anybody been asking about me?\"", "line": "\"Two cops this morning. Wanted to know whose ski was on stand two.\" Tommy chews his coffee stirrer. \"I said I don't know nobody's anything. I'm old. They believe old.\"",
+   "opts": [
+    {"t": "\"Thanks, Tommy.\"", "r": "\"Don't thank me. Stop giving them reasons to ask.\"", "fx": {"t": 1, "b": 2}},
+    {"t": "\"What did they look like?\"", "r": "\"Like cops.\" He thinks. \"The woman wrote everything down. The man didn't bother. Watch the woman.\"", "fx": {"t": 1, "heat": -2}},
+    {"t": "\"Should've told them to get a warrant.\"", "r": "\"I'm sixty-eight. I'm not getting arrested for your mouth.\"", "fx": {"b": -1}}
+   ]},
+  {"id": "tommy_c_ear", "st": 3, "ask": "\"Teach me to hear a bad wear ring.\"", "line": "Tommy shuts the radio off, which he has never done. \"Close your eyes. Don't listen to the engine. Listen for what's missing from it.\" He runs a pump in the tank. \"Now. What's missing?\"",
+   "opts": [
+    {"t": "\"There's a gap. Like a skipped breath.\"", "odds": {"base": 0.3, "lvl": {"wrench": 0.15}},
+     "win": {"fx": {"b": 5, "t": 3, "xp": {"wrench": 2}, "mem": "Heard the bad wear ring"}, "r": "Tommy opens his eyes. \"Yeah.\" That's all. He turns the radio back on, and you see his hand shake a little on the dial."},
+     "lose": {"fx": {"b": 2, "xp": "wrench"}, "r": "\"No. But you're closer than you were.\" He runs it again. And again. Until the lot lights come on."}},
+    {"t": "\"I don't hear anything.\"", "r": "\"Good. Honest. Most people guess.\" He keeps you at it for an hour anyway.", "fx": {"b": 3, "t": 2, "xp": "wrench"}},
+    {"t": "\"Just tell me what it is.\"", "r": "\"Then you'd know it, not hear it.\" The radio goes back on. Lesson over.", "fx": {"b": -1}}
+   ]},
+  {"id": "tommy_c_rosa2", "st": 3, "when": {"met": "rosa"}, "ask": "\"You and Rosa ever...?\"", "line": "Tommy laughs so hard he has to put the wrench down. \"Me and Rosa. She'd kill me in a week.\" He picks it back up. \"I'd let her, too. That's friendship. It's not the other thing.\"",
+   "opts": [
+    {"t": "\"She said the exact same thing.\"", "r": "\"Course she did. We've had a long time to get the story straight.\"", "fx": {"b": 4, "bk": {"rosa": 1}}},
+    {"t": "\"Everybody in town thinks you are.\"", "r": "\"Everybody in town thinks there's a monster in the Lake. Let 'em.\"", "fx": {"b": 3}},
+    {"t": "\"Why not? You're both alone.\"", "r": "Tommy stops smiling. \"I'm not alone. I'm married to somebody who isn't here.\" He goes back to work, and after a while he says, \"Thanks for asking straight.\"", "fx": {"b": -1, "t": 3}}
+   ]},
+  {"id": "tommy_c_miss", "st": 3, "ask": "\"Do you miss racing?\"", "line": "\"Every time a kid comes through that door with a ski and no sense.\" Tommy looks at you. \"So, every time you come through that door.\"",
+   "opts": [
+    {"t": "\"Ride with me Sunday.\"", "r": "\"My hips would file a complaint.\" He thinks about it all afternoon. You can tell, because he hums.", "fx": {"b": 3, "t": 1}},
+    {"t": "\"You can live through me.\"", "r": "\"Kid, I'd rather live through a hurricane.\" He's smiling. \"Win something. Then we'll talk.\"", "fx": {"b": 3}},
+    {"t": "\"Build one more. One last ski.\"", "r": "Tommy doesn't answer. He looks at the tarp in the back of bay two for a long time.", "fx": {"t": 2, "b": 2}}
+   ]},
+  {"id": "tommy_c_books", "st": 3, "when": {"flag": "tommy_books"}, "ask": "\"Have you looked at the ledger again?\"", "line": "\"Every night. Just the last page.\" Tommy's voice is rough. \"Her handwriting. Then yours. You write your sevens like a crook, you know that?\"",
+   "opts": [
+    {"t": "\"I'll learn to write them like hers.\"", "r": "\"Don't. Write your own. That's the point.\" He blows his nose like a foghorn. \"Allergies.\"", "fx": {"b": 5, "t": 3}},
+    {"t": "\"She'd have caught my mistakes.\"", "r": "\"She caught all of mine. Thirty-four years.\" He laughs. \"I caught two of yours. Page nine.\"", "fx": {"b": 4}},
+    {"t": "\"We could put it all on a computer.\"", "r": "\"Over my dead body.\" A beat. \"Over my dead body you can do what you want. Before that, pencil.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "tommy_c_part", "st": -1, "stx": 0, "mood": "cold", "ask": "\"I just need one part.\"", "line": "Tommy keeps wiping his hands. \"Parts store's out on the highway. Forty minutes. They'll sell you the wrong one with a smile.\"",
+   "opts": [
+    {"t": "\"Then I'll drive forty minutes.\"", "r": "\"Good.\" You're at the door when he says, \"Ask for Rudy. Tell him I said don't rob you.\"", "fx": {"t": 3}},
+    {"t": "\"Please, Tommy.\"", "cost": 40, "r": "He looks at you a long time. Then he tosses a wear ring across the shop, underhand. You catch it. \"Money on the bench. Don't talk to me.\"", "fx": {"t": 4, "b": 1}},
+    {"t": "\"You're the only real shop on the Lake.\"", "r": "\"And I'll still be the only real shop on the Lake after you're gone. Out.\"", "fx": {"t": -2}}
+   ]},
+  {"id": "tommy_c_sorry", "st": -1, "stx": 0, "mood": "cold", "ask": "\"I know what I did.\"", "line": "\"Do you.\" Tommy sets the wrench down. \"Forty years I've had people try to stiff me, rob me, sue me. Not one of them ever looked me in the eye first. You did. That's the part.\"",
+   "opts": [
+    {"t": "\"I'm sorry. I'd take it back.\"", "r": "\"You can't. That's how it works.\" He picks the wrench back up. \"But you can come by Thursday and sweep. We'll see.\"", "fx": {"t": 5, "mem": "Said sorry to his face and meant it"}},
+    {"t": "\"I had my reasons.\"", "r": "\"Everybody's got reasons. I got a bad back and a dead wife and I still don't do it.\"", "fx": {"t": -2, "b": -1}}
+   ]},
+  {"id": "tommy_c_six", "st": 0, "when": {"flag": "col_tommy"}, "ask": "\"About the six hundred.\"", "line": "Tommy keeps his eyes on the impeller in his hands. \"It's paid. You saw to that.\" He turns it to the light. \"I've owed Sal before. He always sent somebody I didn't know. Easier that way. For everybody.\"", "opts": [{"t": "Put $300 on the bench: your cut", "cost": 300, "r": "He looks at the money a long time. \"That doesn't make it not happen.\" He drops it in the coffee can over the bench without counting. \"It makes it something else, though. I don't know what yet. Come back Thursday and hand me things.\"", "fx": {"t": 6, "b": 5, "mem": "Gave back your cut of his own money"}}, {"t": "\"I should have warned you.\"", "r": "\"Yeah.\" He sets the impeller down. \"You should have.\" A minute goes by. \"Rosa doesn't know. I'd keep it that way, if I were you. Not for your sake.\"", "fx": {"t": 3, "b": 1}}, {"t": "\"It was just business.\"", "r": "\"That's what Sal says. He's got the suit for it.\" Tommy goes back to work. \"You don't.\"", "fx": {"b": -3, "t": -2}}]},
+  {"id": "tommy_c_warned", "st": 0, "when": {"flag": "col_warned"}, "ask": "\"Did it get sorted? With Sal?\"", "line": "\"Sold the trailer. The good one.\" Tommy shrugs like it's nothing, and it's clearly not nothing. \"Walked the money over myself, in an envelope, like a grown man. Sal offered me an espresso. I drank it. It was a good espresso, damn him.\"", "opts": [{"t": "\"I'm sorry about the trailer.\"", "r": "\"It's a trailer. I've had nine.\" He wipes his hands. \"What I haven't had is somebody come tell me first. Forty years. You're the only one.\"", "fx": {"b": 4, "t": 4}}, {"t": "\"What was the six hundred for?\"", "r": "He's quiet. \"My sister's roof, up the coast. She thinks the roofer gave her a break.\" He points a wrench at you. \"She keeps thinking that.\"", "fx": {"t": 5, "b": 2, "mem": "Knows what the six hundred was for"}}, {"t": "\"You owe me one.\"", "r": "\"I owe you a lot of ones.\" He's not smiling, but his ears are. \"Don't count them out loud. It's tacky.\"", "fx": {"b": 3}}]},
+  {"id": "tommy_c_covered", "st": 0, "when": {"since": {"col_paid": 2}}, "ask": "\"Everything square with Sal?\"", "line": "\"That's the thing.\" Tommy puts down his coffee. \"I walked over there with half of it and a speech. He says it's settled. Paid in full, days ago.\" He looks at you the way he listens to an engine. \"I didn't pay it.\"", "opts": [{"t": "\"Must have been a clerical error.\"", "r": "\"Sal doesn't make those.\" He picks the coffee back up. \"Fine. A clerical error. There's a clerical error's worth of labor on your next rebuild. Don't argue with the books.\"", "fx": {"b": 5, "t": 5, "mem": "Knows who paid his debt to Sal"}}, {"t": "\"It was me.\"", "r": "He nods slowly, like a bolt finally seating. \"I figured. I wanted to hear if you'd say it.\" He writes a number on the bench in grease pencil and stands so you can't see it. \"I'll pay you back. Slowly. I do everything slowly.\"", "fx": {"b": 6, "t": 7, "mem": "Knows who paid his debt to Sal"}}, {"t": "\"Don't look at me.\"", "r": "\"I'm looking at you.\" He keeps looking. Then he lets it go, the way he lets a customer keep a bad idea. \"All right. Somebody out there's a saint or an idiot.\"", "fx": {"b": 2, "t": 1}}]}
+ ],
+ "beats": [
+  {"id": "tommy_hull", "at": "garage", "h": [9, 17], "label": "What's under the tarp?", "sub": "back of bay two · 2 hrs", "hrs": 2, "when": {"st": 1, "day": 4},
+   "scene": [
+    {"bg": "garage", "h": 16, "who": [["tommy", "flat"]], "cap": "In the back corner of bay two, under a tarp and a lot of dust, there's a race hull. Narrow, mean, a number 7 in hand-cut vinyl on the side.", "say": [["tommy", "Don't touch that."], ["tommy", "Fine. Touch it. Gently."]]},
+    {"bg": "garage", "h": 17, "who": [["tommy", "down"]], "cap": "He pulls the tarp the rest of the way off. The engine's on a stand. The pump's in a box. Every box is labeled in a woman's tidy handwriting.", "say": [["tommy", "Was gonna finish it for her sixtieth. One lap at the Lake so she could watch me be an idiot one more time."], ["tommy", "Then there wasn't a sixtieth."]]}
+   ],
+   "ch": [
+    {"t": "\"Let's finish it.\"", "fx": {"b": 6, "t": 3, "flag": "tommy_build", "mem": "Said you'd help him finish the number 7"}, "r": "Tommy stares at you. Then he takes a coffee can down off the shelf and pours a few hundred bolts out on the bench. \"Sort those. We'll see if you mean it.\""},
+    {"t": "\"Tell me about her.\"", "fx": {"b": 5, "t": 4}, "then": [{"bg": "garage", "h": 18, "o": {"closed": 1}, "who": [["tommy", "flat"]], "cap": "He tells you she did the books and cut the vinyl numbers and did the yelling. She could back a trailer down the ramp better than any man on the Lake. He never says her name. You don't ask."}]},
+    {"t": "Help him put the tarp back", "fx": {"b": 2}, "r": "You tuck the tarp back over it together, careful at the corners. \"Thanks,\" he says, to the tarp."}
+   ]},
+  {"id": "tommy_ledger", "at": "garage", "h": [9, 17], "label": "Tommy's holding a letter", "sub": "from the county · 3 hrs", "hrs": 3, "when": {"st": 2, "seen": "tommy_hull", "day": 10},
+   "scene": [
+    {"bg": "garage", "h": 11, "who": [["tommy", "down"]], "cap": "Tommy's holding a letter from the county like it's a live wire. Late filings, a penalty, a date circled in red. On the shelf above him is a green ledger with a pencil tucked in the spine.", "say": [["tommy", "She did the books. I haven't opened that since."], ["tommy", "Six years. You'd think a man could open a book."]]},
+    {"bg": "garage", "h": 11, "who": [["tommy", "flat"]], "say": [["you", "Want me to?"], ["tommy", "No."], ["tommy", "Yes. Don't read me anything. Just do it."]]}
+   ],
+   "ch": [
+    {"t": "Open the ledger and do the books", "fx": {"b": 8, "t": 6, "flag": "tommy_books", "mem": "Opened his wife's ledger for him"}, "then": [{"bg": "garage", "h": 14, "who": [["tommy", "down"]], "cap": "Her last entry is a Tuesday: a pump rebuild, $340, and a note in the margin. Buy T new boots. He won't. You do six years of receipts out of three coffee cans. Tommy pretends to work and reads every line over your shoulder."}]},
+    {"t": "Take the letter to Pike", "cost": 250, "fx": {"meet": "pike", "b": 4, "t": 4, "tk": {"pike": 3}}, "r": "Pike reads the letter in one glance and bills you for the glance. Two phone calls later the county offers a payment plan and something close to an apology. \"Tell your friend to open his own books,\" Pike says. \"That part's free.\""},
+    {"t": "\"Not my business, Tommy.\"", "fx": {"b": -2}, "r": "\"No,\" he says. \"It isn't.\" He slides the letter into the ledger without opening it, and the ledger back on the shelf."}
+   ]},
+  {"id": "tommy_sunday", "at": "diner", "h": [6, 8], "label": "Tommy's not eating", "sub": "Rosa grabs your sleeve · 2 hrs", "hrs": 2, "when": {"st": 2, "seen": "tommy_ledger", "day": 14, "met": "rosa", "sto": {"rosa": 1}, "q": {"rosa": [0, 1, 2]}},
+   "scene": [
+    {"bg": "diner", "h": 7, "who": [["rosa", "flat"], ["tommy", "down"]], "cap": "Tommy's on his stool with his eggs going cold. Rosa catches your sleeve at the register and pulls you down to whisper.", "say": [["rosa", "It's the day. Six years. He'll go lock himself in bay two and not come out until dark."], ["rosa", "Every year I let him. This year I've got you."]]},
+    {"bg": "diner", "h": 7, "who": [["rosa", "up"]], "cap": "Rosa's plan is a picnic basket the size of a suitcase: his wife's Sunday breakfast. Biscuits, peach jam, eggs the way she made them, which Rosa says is wrong but correct.", "say": [["rosa", "Get him to the Lake. I'll close for an hour. I have never closed for an hour."]]}
+   ],
+   "ch": [
+    {"t": "Get him out to the Lake", "odds": {"base": 0.4, "b": 0.006},
+     "win": {"fx": {"b": 8, "t": 4, "bk": {"rosa": 5}, "flag": "tommy_dot", "mem": "Took him to the Lake on the day"}, "then": [{"bg": "lake", "h": 9, "who": [["tommy", "up"], ["rosa", "up"]], "cap": "Three people on the end of a dock eating biscuits at nine in the morning. Tommy doesn't say much. Then he reaches for the jar.", "say": [["tommy", "Dot always put too much jam on."], ["you", "Dot?"], ["tommy", "Dot. Dorothy. Hated being called Dorothy."]]}]},
+     "lose": {"fx": {"b": 3, "bk": {"rosa": 2}, "flag": "tommy_dot"}, "r": "Tommy says no. Then no louder. Then he takes one biscuit out of the basket and walks to the shop. But he leaves the bay door open all day, which Rosa says has never happened."}},
+    {"t": "Sit with him instead", "fx": {"b": 6, "t": 5, "bk": {"rosa": 3}, "flag": "tommy_dot"}, "r": "You don't make him go anywhere. You take the stool next to him and eat his cold eggs while he watches the street. At ten he says \"Thanks,\" and pays for both of you, which he has never done."},
+    {"t": "\"Leave him be, Rosa.\"", "fx": {"b": 1, "bk": {"rosa": -2}}, "r": "Rosa lets go of your sleeve. \"Fine. You're both stubborn. Go be stubborn together somewhere else.\""}
+   ]},
+  {"id": "tommy_back", "ev": 1, "title": "Tommy", "hrs": 2, "when": {"st": 2, "seen": "tommy_ledger", "day": 18},
+   "scene": [
+    {"bg": "garage", "h": 6, "o": {"closed": 1}, "who": [["tommy", "down"]], "cap": "Your phone goes at six in the morning. Tommy, short of breath. He bent over for a socket and now he's on the floor of bay one and can't get up.", "say": [["tommy", "Don't call an ambulance. They charge by the mile and I'm worth about four miles."]]},
+    {"bg": "garage", "h": 7, "o": {"closed": 1}, "who": [["tommy", "down"]], "cap": "You find him flat on the concrete with his cap over his face and the radio still going.", "say": [["tommy", "Sixty-eight. My father worked till seventy-five. My father was an idiot."], ["you", "Can you move your legs?"], ["tommy", "I can move them enough to kick you. Help me up."]]}
+   ],
+   "ch": [
+    {"t": "Drive him to Hale's boat", "cost": 100, "need": {"car": true}, "fx": {"meet": "hale", "b": 8, "t": 6, "bk": {"hale": 3}, "flag": "tommy_hurt", "mem": "Got him to the doctor on the boat when his back went"},
+     "then": [{"bg": "boat", "h": 8, "who": [["hale", "flat"], ["tommy", "down"]], "cap": "Hale has him face down on a bench in ten minutes and an answer in eleven.", "say": [["hale", "Pinched nerve. He'll walk tomorrow. He will not lift anything heavier than a coffee cup for a month."], ["tommy", "Define heavy."], ["hale", "Your opinions, for a start."]]}]},
+    {"t": "Get him up yourself", "odds": {"base": 0.45, "lvl": {"fight": 0.1}},
+     "win": {"fx": {"b": 6, "t": 4, "flag": "tommy_hurt"}, "r": "On three. Then on three again. He comes up swearing in a language you didn't know he spoke, sits in the office chair, and lets you open the shop for him."},
+     "lose": {"fx": {"b": 3, "en": -15, "flag": "tommy_hurt", "bk": {"benny": 1}}, "r": "On three he yells, you drop him, he yells more. Benny's truck is going by and Benny hears it. It takes the two of you and a moving blanket, and Benny feeds him a taco while he lies there."}},
+    {"t": "Call the ambulance anyway", "fx": {"t": 3, "b": 1, "flag": "tommy_hurt"}, "r": "He calls you every name he knows on the way in. The ER says pinched nerve and sends him home with a bill he reads out loud to you twice. He wasn't wrong about the miles."}
+   ]},
+  {"id": "tommy_keys", "at": "garage", "h": [8, 18], "label": "Tommy's looking at the sign", "sub": "it still says TOMMY'S", "hrs": 1, "when": {"gar": true, "st": 1},
+   "scene": [
+    {"bg": "garage", "h": 9, "who": [["tommy", "flat"]], "cap": "Your garage now. Tommy's standing in the lot with his coffee, looking up at the neon. TOMMY'S, in blue, the S flickering since spring.", "say": [["tommy", "Sign man comes Thursday. You'll want your own name up there."], ["tommy", "It's fine. It's a sign. I'm not sentimental."]]},
+    {"bg": "garage", "h": 9, "who": [["tommy", "down"]], "cap": "He is extremely sentimental. He hasn't blinked in a while."}
+   ],
+   "ch": [
+    {"t": "\"It stays TOMMY'S.\"", "fx": {"b": 8, "t": 4, "flag": "tommy_sign", "mem": "Kept his name on the sign", "gossip": [5, "you kept Tommy's name on the sign"]}, "r": "Tommy nods once and goes inside. A minute later the oldies station comes on, loud."},
+    {"t": "Keep the name and fix the S", "cost": 80, "fx": {"b": 10, "t": 4, "flag": "tommy_sign", "mem": "Kept his name up and fixed the S", "gossip": [5, "you kept Tommy's name on the sign"]}, "then": [{"bg": "garage", "h": 21, "o": {"closed": 1}, "who": [["tommy", "up"]], "cap": "That night the whole sign lights for the first time since spring. Tommy drives by twice. The second time he honks."}]},
+    {"t": "\"Thursday's fine. New sign.\"", "fx": {"b": -4}, "r": "\"Good. Fresh start.\" He finishes his coffee in one swallow and goes to check on a part that doesn't need checking."}
+   ]},
+  {"id": "tommy_launch", "at": "lake", "h": [9, 18], "any": 1, "label": "Tommy's at the ramp", "sub": "with the number 7 · 3 hrs", "hrs": 3, "when": {"st": 3, "since": {"tommy_build": 14}, "seen": "tommy_back", "day": 25},
+   "scene": [
+    {"bg": "lake", "h": 10, "who": [["tommy", "up"], ["marcus", "flat"]], "cap": "Three weeks of stolen evenings, and the number 7 is on a trailer at the top of the ramp, shining with fresh wax. Half the pits have wandered over. Marcus is pretending he hasn't.", "say": [["marcus", "That thing's older than my mom."], ["tommy", "So are your mom's opinions. Out of the way."]]},
+    {"bg": "lake", "h": 10, "who": [["tommy", "down"]], "cap": "At the water's edge Tommy stops. He's holding the spare vinyl 7 she cut, still on its backing paper, like a ticket.", "say": [["tommy", "Somebody's got to ride it. My hips say it's not me."], ["tommy", "My hips are liars."]]}
+   ],
+   "ch": [
+    {"t": "\"You ride it. I'll be on the dock.\"", "fx": {"b": 10, "t": 6, "flag": "tommy_rode", "bk": {"marcus": 2}, "mem": "Watched him ride the number 7", "gossip": [6, "Tommy put the old number 7 back on the water"]},
+     "then": [{"bg": "lake", "h": 11, "who": [["tommy", "up"], ["marcus", "up"]], "cap": "One lap. Wide on turn one, wider on turn two, and down the back straight he's standing up and yelling something nobody can hear. Marcus is filming it on his phone and yelling too."}]},
+    {"t": "Ride it for him", "odds": {"base": 0.4, "lvl": {"drive": 0.12}},
+     "win": {"fx": {"b": 8, "t": 4, "rep": 4, "flag": "tommy_seven", "mem": "Rode the number 7 for him"}, "then": [{"bg": "lake", "h": 11, "who": [["tommy", "up"]], "cap": "The 7 is twitchy and loud and faster than anything that old has a right to be. You come in hot and he's at the end of the dock shaking his fist and laughing.", "say": [["tommy", "Too wide on two! Too wide! Exactly like me!"]]}]},
+     "lose": {"fx": {"b": 6, "en": -10, "rep": -1, "flag": "tommy_seven"}, "r": "You make it to turn two, and then you're underwater and the 7 is upside down. Tommy wades in up to his knees in his work boots to right it. \"Forty years and she still throws people.\" He's delighted."}},
+    {"t": "\"Let's just look at her a while.\"", "fx": {"b": 4, "t": 2}, "r": "You sit on the trailer fender together and look at it. \"Next week,\" he says. You both know there's always a next week, until there isn't."}
+   ]}
+ ],
+ "texts": [
+  {"id": "tommy_t_coffee", "rep": 1, "when": {"st": 1, "chance": 0.3}, "text": "Bring a coffee when you come by. Not the gas station kind. Rosa's.", "need": "see_tommy", "what": "Bring Tommy a coffee from Lucky's",
+   "win": {"fx": {"b": 2, "cash": -2}, "r": "Tommy takes the coffee, sniffs it, and nods. \"Rosa's.\" That's a thank you."}},
+  {"id": "tommy_t_marcus", "when": {"met": "marcus", "st": 1, "day": 6}, "text": "Marcus left his ski on my stand three days. Tell him storage is twenty a day or I part it out. Don't tell him I'm kidding.", "opts": [
+   {"t": "\"Telling him now.\"", "fx": {"b": 2, "bk": {"marcus": 2}}, "r": "Marcus picks it up within the hour, swearing the whole time. Tommy texts you one word: \"Ha.\""},
+   {"t": "\"Part it out. I'll take the pump.\"", "fx": {"b": 1, "bk": {"marcus": -1}}, "r": "Tommy: \"Ruthless. I like it. No.\""}
+  ]},
+  {"id": "tommy_t_hurt", "when": {"since": {"tommy_hurt": 1}}, "text": "Back's better. Doc says no lifting. I lifted a coffee. Don't tell him.", "opts": [
+   {"t": "\"Your secret's safe.\"", "fx": {"b": 2}, "r": "Tommy: \"Good.\" Then, a minute later: \"Thanks for the other morning.\""},
+   {"t": "\"I'm telling on you.\"", "fx": {"b": 1, "t": 2}, "r": "Tommy: \"Snitch.\" Then: \"Fine. Two days. Then I'm lifting coffee again.\""}
+  ]},
+  {"id": "tommy_t_bay", "rep": 1, "when": {"gar": true, "chance": 0.25}, "text": "Bay two's leaking oil. I'm not saying anything. I'm just saying it.", "opts": [
+   {"t": "\"On it.\"", "fx": {"b": 2, "hrs": 1, "xp": "wrench"}, "r": "It's a drain plug. He knew it was a drain plug. He wanted to watch you find it."},
+   {"t": "\"It's my oil now, Tommy.\"", "fx": {"b": -1}, "r": "Tommy: \"It's my floor. Forty years.\""}
+  ]},
+  {"id": "tommy_t_watch", "when": {"st": 1, "heat": 50}, "text": "Car sat across from the shop an hour this morning. Nice car. Nobody got out. Thought you'd want to know.", "opts": [
+   {"t": "\"Thanks. Lock up early.\"", "fx": {"t": 2, "heat": -2}, "r": "Tommy: \"Already did. Took the radio home with me.\""},
+   {"t": "\"Probably nothing.\"", "fx": {"t": -1}, "r": "Tommy: \"Probably. Nothing's what got my cousin.\""}
+  ]}
+ ],
+ "epi": [
+  {"when": {"flag": "tommy_rode"}, "x": "Tommy takes the old number 7 out every Sunday morning. Still too wide on turn two. He says it's a style."},
+  {"when": {"flag": "tommy_seven"}, "x": "The number 7 hangs from the rafters at Tommy's now, over the bench, with a new scratch on it nobody's allowed to mention."},
+  {"when": {"flag": "tommy_sign", "gar": true}, "x": "The sign over your garage still says TOMMY'S. He slows down every time he drives past it."},
+  {"when": {"flag": "tommy_books"}, "x": "The green ledger's back in use, two kinds of handwriting in it. Your sevens still look like a crook's, according to Tommy."}
+ ]
+}

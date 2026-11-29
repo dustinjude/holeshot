@@ -34,13 +34,23 @@ new Function(game);   // parses only: a syntax error stops the build here instea
 // Side Hustle City is a script of its own, so its names stay out of the game's scope. Its styles and markup go into a
 // <template> in the page, which the script copies into a shadow root.
 let city = trim(read(src('city/city.js'))) + '\n';
-for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'talk']) {
+for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'talk', 'cut', 'folk']) {
   const mark = '//@' + k;
   if (city.split(mark).length !== 2) throw new Error(`src/city/city.js needs exactly one "${mark}" line`);
   city = city.replace(mark, () => trim(read(src(`city/${k}.js`))));
 }
 if (city.split('/*@cast*/null').length !== 2) throw new Error('src/city/city.js needs exactly one /*@cast*/null');
 city = city.replace('/*@cast*/null', () => JSON.stringify(JSON.parse(read(src('city/cast.json')))));
+// What the people say and do (src/city/lines/<name>.json, read by folk.js), one object keyed by file name.
+{
+  const dir = src('city/lines'), lines = {};
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
+    try { lines[f.slice(0, -5)] = JSON.parse(read(join(dir, f))); } catch (e) { throw new Error(`src/city/lines/${f}: ${e.message}`); }
+  }
+  scenePics(lines);
+  if (city.split('/*@lines*/null').length !== 2) throw new Error('src/city/folk.js needs exactly one /*@lines*/null');
+  city = city.replace('/*@lines*/null', () => JSON.stringify(lines));
+}
 new Function(city);
 
 let html = read(src('index.html'));
@@ -81,3 +91,54 @@ writeFileSync(join(OUT, 'sw.js'), sw);
 const kb = n => (n / 1024).toFixed(0) + ' KB';
 const total = files.reduce((a, f) => a + statSync(join(OUT, f)).size, 0);
 console.log(`built ${relative(ROOT, OUT)}/ (${files.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, cache ${version}`);
+
+// Every panel of a story gets a photograph (netlify/lib/art.mts makes them): story beats and what follows a choice, dates,
+// things that happen on the street, and the panels after a choice in a conversation or a text. In each scene the first panel
+// in a place is the establishing shot, made from the place's photograph and the portraits of who is in it. Every later panel
+// in that place is made from that shot (of), so the room, the light and what people are wearing stay put while the moment
+// changes; until its own picture exists a later panel shows the establishing shot (alt) when nobody new has walked in. A
+// panel's key goes on it as pic; what the server needs goes in netlify/lib/scenes.json. A key is a hash of the scene and
+// the panel's words, so changing a panel's words remakes that picture and adding a panel disturbs no other.
+function scenePics(lines) {
+  const SETPIC = {pier: 'pier-night', rest: 'rest-night', truck: 'truck-night', roof: 'roof-night', river: 'river-night', county: 'county-day',
+    boat: 'boat-night', office: 'office-day', alley: 'alley-night', apt: 'apt-night'};
+  const dark = h => h >= 20 || h < 6;
+  // the bar has no windows and is shown open, so it is always its night picture
+  const fromOf = (bg, night) => SETPIC[bg] || bg + (night || bg === 'bar' ? '-night' : '-day');
+  const hash = x => 'x-' + createHash('sha256').update(x).digest('hex').slice(0, 8);
+  const out = {};
+  const shoot = (id, panels, hh, loose) => {
+    const lead = {};
+    (panels || []).forEach((p, i) => {
+      // not at home: the player's home changes (furnished, moved), so it keeps its own photograph for how it is now
+      if (!p || p.bg === 'black' || p.bg === 'home') return;
+      const h = p.h != null ? p.h : hh != null ? hh : 21, night = dark(h), who = p.who || [];
+      const what = (p.cap || (p.say || []).map(([k, x]) => x).join(' ')).replace(/["“”]/g, '').slice(0, 420);
+      const grp = p.bg + (night || p.bg === 'bar' ? '|n' : '|d'), first = lead[grp];
+      // the scene's opening shot keeps the scene's own key
+      const key = !Object.keys(lead).length ? hash(id) : hash(id + '|' + p.bg + '|' + who.join(';') + '|' + what);
+      p.pic = key;
+      // a scene that can come up at any hour (loose) has a picture of one time of day: the city shows it only then
+      if (loose && p.h == null && p.bg !== 'bar') p.dn = night ? 1 : 0;
+      if (out[key]) return;
+      if (!first) { lead[grp] = {key, who}; out[key] = {from: fromOf(p.bg, night), who, what, night}; return; }
+      out[key] = {from: fromOf(p.bg, night), of: first.key, who, what, night};
+      if (who.every(([w]) => first.who.some(([x]) => x === w))) p.alt = first.key;
+    });
+  };
+  const after = ch => (ch || []).flatMap(c => [...(c.then || []), ...((c.win || {}).then || []), ...((c.lose || {}).then || [])]);
+  for (const [k, d] of Object.entries(lines)) {
+    for (const b of d.beats || []) shoot(k + ':' + b.id, [...b.scene, ...after(b.ch)], b.h && b.h[0]);
+    for (const x of d.dates || []) shoot(k + ':' + x.id, x.scene, 21);
+    for (const c of d.chats || []) shoot(k + ':' + c.id, after(c.opts), 14, 1);
+    for (const t of d.texts || []) shoot(k + ':' + t.id, after(t.opts), 14, 1);
+    for (const e of d.street || []) {
+      // a street encounter written as one paragraph is one panel: where it happens and whose face it shows
+      if (!e.scene) e.scene = [{bg: e.bg || 'alley', who: e.face ? [[e.face, 'flat']] : [], cap: e.x}];
+      shoot(k + ':' + e.id, [...e.scene, ...after(e.ch)], e.when && e.when.h ? e.when.h[0] : 14, 1);
+    }
+  }
+  const file = join(ROOT, 'netlify/lib/scenes.json'), next = JSON.stringify(out, Object.keys(out).sort().concat(['from', 'of', 'who', 'what', 'night']), 1) + '\n';
+  let prev = ''; try { prev = read(file); } catch (e) {}
+  if (prev !== next) writeFileSync(file, next);
+}

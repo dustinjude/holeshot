@@ -1,0 +1,2187 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "The cook in the taco truck is singing along to the radio, getting every single word wrong, loudly, with total confidence. \"Hungry? You look hungry.\"",
+    "\"Step up, step up!\" The cook leans out the window with his hands already going. \"First time? First time is the best time. Second time is better.\"",
+    "The taco man waves a pair of tongs at you like he's directing traffic. \"Line's short! It's a sign from God!\""
+   ],
+   "flat": [
+    "The cook's chopping onions so fast it sounds like rain on the roof of the truck. \"One second, boss. Board's up there.\"",
+    "\"Menu's on the side,\" the taco man says without looking up from the grill. \"Everything's good. Some things are better.\"",
+    "He's counting change into a coffee can. \"Ordering or just admiring the truck? Both is fine. She's beautiful.\""
+   ],
+   "down": [
+    "The cook's leaning on the counter, staring at a stack of receipts like they insulted his mother.",
+    "\"Yeah,\" says the taco man, flat, the radio off for once. \"What can I get you?\"",
+    "The truck's open, but the cook is sitting on the back step with a cold coffee. He gets up when he sees you. Slowly."
+   ]
+  },
+  "1": {
+   "up": [
+    "\"It's my customer!\" Benny bangs the counter with both palms. \"The usual? You don't have a usual. Today you have a usual.\"",
+    "Benny's already making your order when you walk up. He's wrong about what you wanted. It's better.",
+    "\"Boss!\" Benny points his knife at you, remembers it's a knife, and points his elbow instead."
+   ],
+   "flat": [
+    "Benny gives you a chin jerk at the board. \"Pastor's good today. Fish is okay. Okay is a word I don't like.\"",
+    "\"You again. Good. Taste this, tell me if it needs lime.\" It needs lime. According to Benny, everything needs lime.",
+    "Benny's on the phone saying \"sí, sí, sí\" in seven different tones. He holds up a finger and slides you a free chip."
+   ],
+   "down": [
+    "Benny's scrubbing a grill that's already clean. \"Don't ask. Eat.\"",
+    "\"Slow day,\" Benny says. It's a slow day the way a funeral is a slow party.",
+    "Benny's talking without his hands, which you've never seen him do. \"What can I make you? Make me feel useful.\""
+   ]
+  },
+  "2": {
+   "up": [
+    "Benny comes out of the truck to hug you, which means leaving the grill, which he does for nobody. \"Quick, quick, the onions are watching.\"",
+    "\"I made something new.\" Benny pushes a paper boat at you. \"You're the first. Lie to me if it's bad. It isn't bad.\"",
+    "Benny's got a crate turned over by the window for you. \"Reserved,\" he says. \"For the critic.\""
+   ],
+   "flat": [
+    "Benny hands you an apron without a word. The line's long enough that, apparently, you work here now.",
+    "\"Sit, sit.\" Benny's eating standing up and points his taco at the step. \"Five minute break. You're my five minutes.\"",
+    "Benny's arguing with the radio. \"That's not the words! I know the words!\" He does not know the words."
+   ],
+   "down": [
+    "Benny's sitting on the back bumper with a plate he hasn't touched. He pushes it at you. \"You eat it. I can't today.\"",
+    "\"My aunt,\" Benny says, by way of hello, and scrubs his whole face with both hands.",
+    "Benny is quiet, really quiet, which on Benny looks like a fever. \"Stay a minute. You don't have to talk. I'll talk. Later.\""
+   ]
+  },
+  "3": {
+   "up": [
+    "\"Family's here!\" Benny tells the whole line, and hands you a plate on the house. The line boos. He boos them back.",
+    "Benny's written YOUR CRATE on the crate by the window in marker, with a little heart. He denies the heart.",
+    "Benny sees you and turns the radio all the way up and sings at you, every word wrong, with his whole chest."
+   ],
+   "flat": [
+    "Benny hands you a spoon. \"Taste. Be honest. I'm going to ignore you, but be honest.\"",
+    "\"Good, you're here.\" Benny passes you a bag of limes and a knife. \"Cut. Careful. I can't serve a finger.\"",
+    "Benny leans out the window on his elbows and just looks at you for a second, like you're the specials board."
+   ],
+   "down": [
+    "Benny shuts the window for five minutes, which costs him money, and sits on the step with you. \"Tell me something that isn't money.\"",
+    "Benny holds onto your arm a little longer than hello needs. \"Bad call with my aunt. Stay for one taco.\"",
+    "\"I'm okay,\" Benny says, very fast, and makes you three plates, which means he isn't."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "benny_c_back",
+   "st": -1,
+   "stx": 0,
+   "when": {
+    "tx": 30
+   },
+   "mood": "cold",
+   "ask": "\"Can I still get a plate?\"",
+   "line": "Benny slides a plate across. No napkin, no fork, no hello. \"Plate's a plate. I feed everybody.\" He wipes his hands. \"That's not the same as liking them.\"",
+   "opts": [
+    {
+     "t": "\"I know I messed up, Benny.\"",
+     "r": "\"Okay.\" He puts a fork on the plate. It's a small thing. He knows it's a small thing. He does it anyway.",
+     "fx": {
+      "t": 4,
+      "mem": "Said sorry at the window"
+     }
+    },
+    {
+     "t": "\"Come on. It's tacos.\"",
+     "r": "\"It's not tacos.\" He taps the counter, once. \"It's never been tacos.\"",
+     "fx": {
+      "b": -3,
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_register",
+   "st": -1,
+   "stx": 0,
+   "when": {
+    "tx": 30,
+    "q": {
+     "rosa": 3
+    }
+   },
+   "mood": "cold",
+   "ask": "\"This is about Rosa, isn't it?\"",
+   "line": "\"You emptied her register in front of her.\" Benny shakes his head slowly. \"I don't even like Rosa. And I wanted to walk over there and hug her.\"",
+   "opts": [
+    {
+     "t": "\"I'm trying to make it right.\"",
+     "r": "\"Then go make it right with her. I'm not who you owe.\" He puts extra salsa on your plate anyway. He can't help it.",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"She owed Sal. It was business.\"",
+     "r": "\"Everybody owes somebody.\" He turns the radio up and stops hearing you.",
+     "fx": {
+      "b": -3,
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_menu",
+   "st": 0,
+   "ask": "\"What's good?\"",
+   "line": "\"Everything. Next question.\" He leans out the window. \"Okay. Carnitas if you're sad, fish if you're happy, al pastor if you don't know yet.\" He squints at you. \"You don't know yet.\"",
+   "opts": [
+    {
+     "t": "\"Al pastor, then.\"",
+     "cost": 6,
+     "r": "He builds it like he's defusing something, hands it over, and watches you take the first bite with his whole face. You make a noise. He looks like he won something.",
+     "fx": {
+      "b": 2,
+      "food": 25
+     }
+    },
+    {
+     "t": "\"Whatever you'd eat.\"",
+     "r": "\"Nobody asks that.\" He makes you something that isn't on the board. It's the best thing you've eaten in this city and he knows it, and he doesn't charge you, and he knows that too.",
+     "fx": {
+      "b": 4,
+      "food": 25
+     }
+    },
+    {
+     "t": "\"Just a water.\"",
+     "r": "\"Water.\" He hands it over like you've hurt him personally. \"I'll get you next time. Everybody comes back.\"",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_lupe",
+   "st": 0,
+   "ask": "\"Who's La Lupe?\"",
+   "line": "\"My aunt. She paid for half of this truck.\" He pats the painted name on the door. \"I named it after her so she'd stop asking about the payments.\"",
+   "opts": [
+    {
+     "t": "\"Did it work?\"",
+     "r": "\"No. Now she asks about the payments and also tells her whole church she's famous.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Is she nice?\"",
+     "r": "\"She's terrifying. She raised me.\" He shrugs, big. \"Those go together.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_hands",
+   "st": 0,
+   "ask": "\"Do you always talk with your hands?\"",
+   "line": "\"If I don't, I can't hear myself.\" He's holding a knife, so he puts it down first, carefully. \"Twelve years on a hotel line. You learn to put the knife down before the story.\"",
+   "opts": [
+    {
+     "t": "\"What hotel?\"",
+     "r": "\"The big one on the bay, with the fountain.\" He picks the knife back up, which means the story's over. \"I don't talk about it yet. Yet is a big word.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Keep the knife down. For everyone's sake.\"",
+     "r": "He laughs, a real one, from the stomach. \"Okay, boss. Okay. For everyone.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_rosa",
+   "st": 0,
+   "when": {
+    "met": "rosa"
+   },
+   "ask": "\"You know Rosa? From Lucky's?\"",
+   "line": "\"Do I know Rosa.\" He crosses himself, which seems like a lot. \"Her pie is a gift from God. Her coffee is a punishment from the same God. She looks at my truck like it ran over her dog.\"",
+   "opts": [
+    {
+     "t": "\"She's not so bad.\"",
+     "r": "\"I know she's not so bad. That's what makes it hard.\" He sighs at the grill. \"Bad, I could fight.\"",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Her coffee is pretty bad.\"",
+     "r": "\"Thank you! Finally! A person with a tongue!\" He gives you a free horchata for it, then makes you promise never to tell her.",
+     "fx": {
+      "b": 3,
+      "food": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_regulars",
+   "st": 0,
+   "ask": "\"Who eats here?\"",
+   "line": "\"Tommy, every day, same order, says it's too spicy every day. Marcus's crew at the Lake. Theo from the dock, who pays me in videos.\" He counts on his fingers. \"The ball players from the court when they have three dollars. When they don't, also.\"",
+   "opts": [
+    {
+     "t": "\"When they don't?\"",
+     "r": "He shrugs. \"Then they have three dollars next time. Or they don't. They're young and they're hungry. It's not a philosophy.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Tommy eats spicy?\"",
+     "r": "\"He sweats through his shirt and says it's the weather. It's the salsa. That man would die before he ordered mild.\"",
+     "fx": {
+      "b": 2,
+      "bk": {
+       "tommy": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_moved",
+   "st": 1,
+   "when": {
+    "flag": "benny_moved"
+   },
+   "ask": "\"Sorry about the corner by Lucky's.\"",
+   "line": "\"Two blocks down, I lose forty lunches a day. Forty.\" He holds up four fingers, then adds a zero with his other hand. \"But okay. She was there first. You were right to ask me.\"",
+   "opts": [
+    {
+     "t": "\"I'll send people your way.\"",
+     "r": "\"Send hungry ones. Send ones with cousins.\" He's smiling again. \"Send Tommy twice.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"You'll find a better spot.\"",
+     "r": "\"There's always a better spot,\" Benny says. \"Somebody always owns it.\" He doesn't say who. He doesn't have to.",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Rosa was being dramatic.\"",
+     "r": "\"Rosa's always dramatic. Doesn't mean she's wrong.\" He hands you your change. \"Don't talk bad about her to me. That's my job.\"",
+     "fx": {
+      "b": -1,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_deal",
+   "st": 1,
+   "when": {
+    "flag": "rosa_benny_deal"
+   },
+   "mood": "up",
+   "ask": "\"How's Rosa's pie selling?\"",
+   "line": "\"Sold out by two, every day. I hate it. I'm so happy.\" He leans in. \"She came by. She ate a taco standing up. She said, fine.\" He grabs your arm. \"Boss. Rosa said fine.\"",
+   "opts": [
+    {
+     "t": "\"That's a five-star review.\"",
+     "r": "\"From Rosa that's a parade. That's a statue.\" He's going to tell his aunt about this for a year.",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "rosa": 1
+      }
+     }
+    },
+    {
+     "t": "\"You two should open a place together.\"",
+     "r": "\"We'd kill each other in a week.\" He thinks about it. \"It'd be the best week of food this city ever had.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_aunt",
+   "st": 1,
+   "ask": "\"How's your aunt?\"",
+   "line": "\"Sunday call. Forty minutes. Twenty on the truck, ten on my love life, ten on her knees.\" He flips a tortilla with his fingers. \"The knees are the only part going well.\"",
+   "opts": [
+    {
+     "t": "\"Your love life?\"",
+     "r": "\"Is a closed subject,\" he announces, \"says my aunt, who opens it every Sunday.\" He grins at you a half second too long.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"What does she want for the truck?\"",
+     "r": "\"For it to be worth it.\" He says it plain, no hands. \"That's all. That's everything.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_mole",
+   "st": 1,
+   "ask": "\"What won't you put on the menu?\"",
+   "line": "\"Mole. My grandmother's. Twenty-eight things and two days.\" His hands are still for once. \"I made it at the hotel for twelve years. The chef put it on the menu with his own name.\"",
+   "opts": [
+    {
+     "t": "\"That's theft.\"",
+     "r": "\"That's a kitchen.\" He shrugs. Then: \"But yeah. It's theft.\"",
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "mem": "Told you about the stolen mole"
+     }
+    },
+    {
+     "t": "\"Make it for me sometime.\"",
+     "r": "\"When I trust you.\" He grins. \"That's not a no. That's a when.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"So beat him.\"",
+     "r": "He looks at you a long time. \"There's a contest at the end of the month. He judges it.\" He laughs like it's a crazy idea. It's not that kind of laugh.",
+     "fx": {
+      "b": 2,
+      "t": 2,
+      "flag": "benny_dare"
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_gar",
+   "st": 1,
+   "when": {
+    "gar": true
+   },
+   "ask": "\"Truck's alternator still squealing?\"",
+   "line": "\"Like a pig at a wedding.\" He bangs the side panel. \"Tommy says you own the garage now. So now I'm your problem. Congratulations.\"",
+   "opts": [
+    {
+     "t": "\"Bring it in. No charge.\"",
+     "r": "\"No charge.\" He looks at you like you said a word in a language he forgot he knew. \"Okay. But you eat free. That's not a negotiation.\"",
+     "fx": {
+      "b": 4,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Shop rate's shop rate.\"",
+     "r": "He pays it, sixty dollars, cash. He also shorts your salsa for a week, very precisely, by exactly sixty dollars of salsa.",
+     "fx": {
+      "b": -1,
+      "cash": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_docks",
+   "st": 2,
+   "ask": "\"Why do you go to the docks after midnight?\"",
+   "line": "\"Leftovers,\" he says, way too fast. \"I have leftovers. The guys on the night shift have stomachs.\" He spreads his hands. \"It's economics.\"",
+   "opts": [
+    {
+     "t": "\"Benny. You cook extra.\"",
+     "r": "\"I cook what I cook.\" He won't look at you. \"Some nights I cook a lot.\"",
+     "fx": {
+      "t": 4,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Can I come?\"",
+     "r": "\"If you carry the cooler. It's heavy. It's full of leftovers.\" He winks so hard his whole face does it.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"You can't afford that.\"",
+     "r": "\"No,\" Benny says. \"I can't.\" He keeps chopping. \"I also can't afford to be a man who doesn't.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_flirt",
+   "st": 2,
+   "when": {
+    "rom": 0
+   },
+   "ask": "\"Do you save the good stuff for anybody special?\"",
+   "line": "\"My aunt and the health inspector. One because I love her, one because I'm scared.\" He looks at you a beat too long. \"Why? You want on the list?\"",
+   "opts": [
+    {
+     "t": "\"Put me between them.\"",
+     "r": "\"Between love and fear.\" He laughs and wipes his hands on his apron three times. \"That's... yeah, boss. Yeah. That's where you go.\"",
+     "fx": {
+      "rom": 1,
+      "b": 4
+     }
+    },
+    {
+     "t": "\"I'm happy at the window.\"",
+     "r": "\"Window's good,\" he says, nodding a lot. \"Window's a great place. Very popular.\"",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_who",
+   "st": 2,
+   "when": {
+    "seen": "benny_inspector"
+   },
+   "ask": "\"Who do you think called the inspector?\"",
+   "line": "\"First I thought Rosa.\" He frowns. \"Then I see Sal's nephew drive past the Lake twice in one hour. Slow. In a car too clean for this city.\"",
+   "opts": [
+    {
+     "t": "\"It's Sal.\"",
+     "r": "\"Sal.\" He nods slowly. \"When Sal wants something, first you get trouble. Then you get an offer. I'm waiting for the offer.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Forget who. Pass the next one.\"",
+     "r": "\"You're right. Clean truck, no story.\" He scrubs the clean counter again, harder.",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Could've been Rosa.\"",
+     "r": "\"Could've.\" He thinks about it and shakes his head. \"No. Rosa would come yell at me. That's her way. It's a good way.\"",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_county",
+   "st": 2,
+   "when": {
+    "booked": true
+   },
+   "ask": "\"Don't ask about the jail food.\"",
+   "line": "\"I'm not asking. I'm cooking.\" He's already building a plate with everything on it. \"Three days of county bologna. That's not a punishment. That's a crime.\"",
+   "opts": [
+    {
+     "t": "\"You're a good man, Benny.\"",
+     "r": "\"I'm a medium man with a good truck.\" He puts the plate down in front of you and stands there until you eat.",
+     "fx": {
+      "b": 3,
+      "food": 30
+     }
+    },
+    {
+     "t": "\"Put it on my tab.\"",
+     "r": "\"There's no tab. There's me, deciding.\" He decides. You don't pay.",
+     "fx": {
+      "b": 2,
+      "food": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_dex",
+   "st": 2,
+   "when": {
+    "dexDead": true
+   },
+   "ask": "\"Did you know Dex?\"",
+   "line": "\"He tipped in sunflower seeds. One plate a night at the docks, one handful of seeds on the counter. I thought it was an insult for a year.\" He wipes the spot where the seeds used to go. \"It wasn't.\"",
+   "opts": [
+    {
+     "t": "\"He liked you.\"",
+     "r": "\"He liked my carnitas.\" Benny's voice goes thick. \"Same thing, with Dex.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Stay out of the docks for a while.\"",
+     "r": "\"I make food. I'm mixed up with everybody.\" He shakes his head. \"That's what food is.\"",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_hotel",
+   "st": 3,
+   "ask": "\"Do you still think about the hotel?\"",
+   "line": "\"Every time I make it right.\" He shrugs. \"Never when I make it wrong. Funny, huh?\"",
+   "opts": [
+    {
+     "t": "\"You don't need his kitchen.\"",
+     "r": "\"I know. I have a kitchen. It has wheels.\" He slaps the counter. \"His doesn't go anywhere.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"What do you actually want?\"",
+     "r": "\"My name on my food.\" He says it like he's said it in the dark a hundred times. \"That's it. That's the whole dream. It fits on a truck.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_family",
+   "st": 3,
+   "ask": "\"Tell me about your family.\"",
+   "line": "\"My mother, three sisters, eleven nephews, my aunt, and a cousin we don't talk about because he sells timeshares.\" He runs out of fingers. \"Sunday dinner is forty people. I cook. Nobody else is allowed.\"",
+   "opts": [
+    {
+     "t": "\"Invite me.\"",
+     "r": "\"You want to meet forty people at once?\" He's thrilled. \"They'll interrogate you. My aunt will ask about your intentions holding a spoon.\"",
+     "fx": {
+      "b": 4,
+      "flag": "benny_sunday",
+      "mem": "Asked to come to Sunday dinner"
+     }
+    },
+    {
+     "t": "\"That sounds loud.\"",
+     "r": "\"It's the loudest place on earth.\" He smiles at nothing. \"I fall asleep there like a baby.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_won",
+   "st": 3,
+   "when": {
+    "flag": "benny_won",
+    "noflag": "benny_cheat"
+   },
+   "mood": "up",
+   "ask": "\"How's it feel to beat the chef?\"",
+   "line": "\"Like I'm twenty-six and nobody stole anything yet.\" He laughs. \"Pascal sent a card. One word. Congratulations. His handwriting is very small, like his heart.\"",
+   "opts": [
+    {
+     "t": "\"Frame it.\"",
+     "r": "\"It's already framed. It's in the truck. Over the fryer.\" He grins. \"Where it gets hot.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Now put the mole on the menu.\"",
+     "r": "He points at the board. It's already there, in fresh chalk. BENNY'S MOLE. \"Every Friday,\" he says. \"Like church.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "benny_c_money",
+   "st": 3,
+   "ask": "\"How are you really doing? Money-wise.\"",
+   "line": "He puts the knife down, which means it's real. \"Good week, the truck clears four hundred. The loan eats two. The docks eat one. My aunt eats the rest in guilt.\" He laughs. Then he doesn't.",
+   "opts": [
+    {
+     "t": "\"Let me help.\"",
+     "r": "\"You help. You eat here, you bring people, you carry the cooler.\" He picks the knife back up. \"Money, no. Money changes the taste.\"",
+     "fx": {
+      "t": 4,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Cut the docks.\"",
+     "r": "\"Cut the docks.\" He says it back to you slowly, like he's checking it for bones. \"No. Cut something else. Cut me.\"",
+     "fx": {
+      "t": 2,
+      "b": -1
+     }
+    },
+    {
+     "t": "\"You'll make it.\"",
+     "r": "\"I know.\" He doesn't, quite. \"Say it again tomorrow.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "benny_rush",
+   "at": "court",
+   "h": [
+    11,
+    15
+   ],
+   "label": "Benny's slammed",
+   "sub": "lunch rush · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 0,
+    "day": 2
+   },
+   "scene": [
+    {
+     "bg": "truck",
+     "h": 12,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "There's a line twenty deep at the taco truck and one man inside it, sweating, singing, and taking three orders at once with his hands.",
+     "say": [
+      [
+       "benny",
+       "You! Yes, you, with the face! Can you count change?"
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 13,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "He ties an apron on you that says LA LUPE in iron-on letters and puts you on the window. You get four orders wrong in the first ten minutes. He fixes all of them without once stopping talking.",
+     "say": [
+      [
+       "benny",
+       "Two pastor, no onion. She says no onion with her eyes. Look at her eyes!"
+      ],
+      [
+       "benny",
+       "I'm Benny. Don't drop that."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stick it out to the end of the rush",
+     "fx": {
+      "b": 6,
+      "t": 2,
+      "cash": 60,
+      "en": -15,
+      "food": 30,
+      "mem": "Worked his window in a rush"
+     },
+     "r": "Two hours, three hundred tacos, one small burn on your wrist. Benny pays you sixty in cash and a plate you can't finish. \"You're terrible. Come back Thursday.\""
+    },
+    {
+     "t": "Work the line like you were born to it",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "t": 2,
+       "cash": 80,
+       "rep": 1,
+       "en": -15,
+       "food": 30,
+       "mem": "Worked his window like a pro"
+      },
+      "r": "By the second hour the line is laughing at your jokes and tipping in the jar. Benny pays you eighty and stares at you like you're a new spice. \"Who are you? Where did you come from?\""
+     },
+     "lose": {
+      "fx": {
+       "b": 3,
+       "cash": 40,
+       "en": -15,
+       "food": 20
+      },
+      "r": "You call a man's order back to him as \"the big sad one.\" It's accurate. He leaves. Benny pays you forty and laughs about it for a week."
+     }
+    },
+    {
+     "t": "\"Sorry. I've got somewhere to be.\"",
+     "fx": {
+      "b": 0
+     },
+     "r": "\"Everybody's got somewhere to be!\" Benny yells after you, cheerful. \"Somewhere is hungry too!\""
+    }
+   ]
+  },
+  {
+   "id": "benny_inspector",
+   "at": "lake",
+   "h": [
+    16,
+    20
+   ],
+   "label": "Inspector at the taco truck",
+   "sub": "Benny's sweating",
+   "hrs": 1,
+   "when": {
+    "st": 1,
+    "seen": "benny_rush",
+    "day": 7
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 17,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "A man with a clipboard and no joy in him is standing inside Benny's truck with a thermometer, writing slowly, the way men write when they want you to watch.",
+     "say": [
+      [
+       "benny",
+       "Second time this month. Somebody called him. Who calls on a taco truck? What kind of person?"
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 17,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "The inspector taps the cooler. It's reading four degrees warm. The rubber seal on the door has a split in it you could post a letter through.",
+     "say": [
+      [
+       "benny",
+       "It was fine yesterday. It's always fine yesterday."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Let me look at that seal.\"",
+     "need": {
+      "lvl": {
+       "wrench": 1
+      }
+     },
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "flag": "benny_passed",
+      "mem": "Fixed his cooler in front of the inspector"
+     },
+     "r": "You pull the seal, turn it, and reseat it so it closes tight. The needle drops. The inspector writes PASS like it hurts his hand. Benny hugs you hard enough to lift you off the ground."
+    },
+    {
+     "t": "Talk the inspector down",
+     "odds": {
+      "base": 0.35,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 2,
+       "flag": "benny_passed"
+      },
+      "r": "You ask about his kids, his back, his commute. Twenty minutes later he's showing you photos of his fishing boat and writing a warning instead of a fine."
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "t": 1
+      },
+      "r": "He listens to all of it and writes the fine anyway, slower. \"Two hundred,\" he tells Benny. \"Fix the seal.\" Benny pays it out of the tip jar, one bill at a time."
+     }
+    },
+    {
+     "t": "Slip the inspector a hundred",
+     "cost": 100,
+     "fx": {
+      "heat": 3,
+      "b": -2,
+      "t": -4,
+      "flag": [
+       "benny_passed",
+       "benny_bribe"
+      ],
+      "mem": "Watched you bribe the inspector"
+     },
+     "r": "The inspector takes it without looking at it and writes PASS. Benny watches the whole thing and doesn't say thank you. Later he says, \"Now he comes back every month. You know that, right?\""
+    },
+    {
+     "t": "Stay out of it",
+     "fx": {
+      "b": 1
+     },
+     "r": "Benny takes the fine, two hundred out of the tip jar, and fixes the seal himself with tape and prayer. \"Next time,\" he says, \"I'm going to be ready.\" He doesn't sound ready."
+    }
+   ]
+  },
+  {
+   "id": "benny_lupe",
+   "ev": 1,
+   "title": "Benny",
+   "when": {
+    "st": 1,
+    "seen": "benny_rush",
+    "day": 11
+   },
+   "scene": [
+    {
+     "bg": "truck",
+     "h": 8,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "Benny calls at seven in the morning, which he has never done. When you get to the truck it's closed, and he's sitting on the step with his phone in both hands like it might go off.",
+     "say": [
+      [
+       "benny",
+       "My aunt's coming. Today. She wants to see the truck. She wants to see the books."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 8,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "benny",
+       "I'm six hundred behind on her payments. Three months. She doesn't know."
+      ],
+      [
+       "benny",
+       "She thinks I'm a success. I told her I'm a success. She's sixty-eight and she sold her car for this truck."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Here. Make the payment.\"",
+     "cost": 600,
+     "fx": {
+      "b": 10,
+      "t": 6,
+      "flag": "benny_owed",
+      "mem": "Covered his aunt's payments"
+     },
+     "r": "He won't take it. Then he takes it, and writes you an IOU on a napkin with the date, his full name, and a little drawing of a taco. \"I pay you back. With interest. Interest is food.\""
+    },
+    {
+     "t": "\"Tell her the truth. I'll stand right there.\"",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.08
+      },
+      "b": 0.002
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "t": 6,
+       "flag": "benny_truth",
+       "mem": "Stood next to him when he told his aunt"
+      },
+      "then": [
+       {
+        "bg": "truck",
+        "h": 12,
+        "who": [
+         [
+          "benny",
+          "up"
+         ]
+        ],
+        "cap": "Tía Lupe is four foot ten and furious for exactly eleven minutes. Then she eats three tacos, says they need salt, and pushes the payments back six months. On her way out she pats your cheek and says you have honest eyes."
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 4,
+       "t": 3,
+       "pmood": "down",
+       "flag": "benny_truth"
+      },
+      "then": [
+       {
+        "bg": "truck",
+        "h": 12,
+        "who": [
+         [
+          "benny",
+          "down"
+         ]
+        ],
+        "cap": "She listens with her purse in her lap and cries without making a sound. She takes the bus home. Benny calls her every night for a week. On the eighth night she picks up."
+       }
+      ]
+     }
+    },
+    {
+     "t": "Help him fake it for one day",
+     "fx": {
+      "b": 3,
+      "t": -1,
+      "flag": "benny_lie"
+     },
+     "r": "You fill the cooler, tape up old receipts, and play a happy regular. Tía Lupe eats a taco, says \"You're doing so well,\" and pats his face. After her bus pulls away, Benny sits on the curb and doesn't get up for a while."
+    },
+    {
+     "t": "\"Good luck, Benny.\"",
+     "fx": {
+      "b": -1
+     },
+     "r": "\"Yeah,\" he says. \"Luck.\" He goes inside to scrub a grill that's already clean."
+    }
+   ]
+  },
+  {
+   "id": "benny_spot",
+   "at": "court",
+   "h": [
+    11,
+    15
+   ],
+   "label": "Benny's got a plan",
+   "sub": "it involves Sal",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "seen": "benny_inspector",
+    "day": 15,
+    "met": "sal"
+   },
+   "scene": [
+    {
+     "bg": "court",
+     "h": 12,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Benny's drawn a map on a paper plate. There's a big X on it, and a lot of arrows, and what might be a drawing of a ferry.",
+     "say": [
+      [
+       "benny",
+       "The ferry landing. Shift change, three hundred people, every day, and nobody feeding them. Nobody! It's a sin."
+      ],
+      [
+       "benny",
+       "Sal holds the license on the lot. Come with me. Around Sal I talk too much with my hands."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 13,
+     "who": [
+      [
+       "sal",
+       "flat"
+      ],
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "Gold Line. Sal hears the whole pitch without blinking, the loupe still in one eye.",
+     "say": [
+      [
+       "sal",
+       "Two hundred a week. Or a favor. Favors are cheaper, and they last longer."
+      ],
+      [
+       "benny",
+       "What favor?"
+      ],
+      [
+       "sal",
+       "Your friend knows what a favor is."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Talk Sal down",
+     "odds": {
+      "base": 0.35,
+      "lvl": {
+       "charm": 0.12
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 6,
+       "t": 3,
+       "tk": {
+        "sal": 1
+       },
+       "flag": "benny_spot",
+       "mem": "Got him the ferry lot from Sal"
+      },
+      "r": "You work Sal down to a hundred a week and a free lunch every Friday, which he'll never eat, which is the point. Sal shakes on it. \"You'd have made a good pawnbroker, friend.\""
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "tk": {
+        "sal": -1
+       }
+      },
+      "r": "Sal lets you talk, then names the same number. \"I've been doing this since before you had teeth.\" Benny thanks him for his time and walks out very straight, like a man leaving church."
+     }
+    },
+    {
+     "t": "\"I'll do the favor.\"",
+     "fx": {
+      "heat": 8,
+      "b": 4,
+      "t": -3,
+      "bk": {
+       "sal": 3
+      },
+      "tk": {
+       "sal": 3
+      },
+      "flag": [
+       "benny_spot",
+       "benny_favor"
+      ],
+      "mem": "Did a favor for Sal to get him the lot"
+     },
+     "then": [
+      {
+       "bg": "alley",
+       "h": 22,
+       "cap": "The favor is a heavy gym bag carried from the back of Gold Line to a car with no plates behind the court, unopened. Twenty minutes. Benny gets his lot. He never asks what was in the bag, which is how you know he knows."
+      }
+     ]
+    },
+    {
+     "t": "Pay Sal the first week for him",
+     "cost": 200,
+     "fx": {
+      "b": 5,
+      "t": 2,
+      "bk": {
+       "sal": 1
+      },
+      "flag": "benny_spot",
+      "mem": "Paid Sal for his lot"
+     },
+     "r": "You count two hundred onto Sal's glass. Benny watches the money go like it's his own blood. \"I pay you back,\" he says outside, \"or I feed you until you die. One of those.\""
+    },
+    {
+     "t": "\"Benny. Walk away from Sal.\"",
+     "fx": {
+      "b": 2,
+      "t": 4
+     },
+     "r": "He looks at you, then at Sal, then folds the paper plate in half. \"You're right. A lot from Sal costs forever.\" Outside he says, \"I'm still mad,\" and buys you a coffee."
+    }
+   ]
+  },
+  {
+   "id": "benny_contest",
+   "ev": 1,
+   "title": "The cook-off",
+   "when": {
+    "st": 2,
+    "seen": "benny_inspector",
+    "met": "theo",
+    "day": 23
+   },
+   "scene": [
+    {
+     "bg": "court",
+     "h": 10,
+     "o": {
+      "party": 1
+     },
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "The Waterfront Cook-Off has taken over the court: twelve tents, a stage, and three judges. The one in the middle is Chef Pascal from the hotel on the bay, the man who put his name on Benny's mole.",
+     "say": [
+      [
+       "benny",
+       "My cousin quit this morning. Food poisoning, he says. At a cooking contest. He's a liar or a genius."
+      ]
+     ]
+    },
+    {
+     "bg": "court",
+     "h": 11,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ],
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Theo's got a tripod by Benny's tent because somebody told him there'd be a fight. There might be.",
+     "say": [
+      [
+       "theo",
+       "I came for drama and stayed for free food."
+      ],
+      [
+       "benny",
+       "Nothing is free! Stir this!"
+      ]
+     ]
+    },
+    {
+     "bg": "court",
+     "h": 12,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "benny",
+       "Two hours. I make tacos, I come second, I go home."
+      ],
+      [
+       "benny",
+       "Or I make the mole, he tastes it, and he knows I know. Boss. Which one?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Make the mole. Make him taste it.\"",
+     "odds": {
+      "base": 0.4,
+      "b": 0.004
+     },
+     "win": {
+      "fx": {
+       "b": 10,
+       "t": 4,
+       "cash": 500,
+       "rep": 3,
+       "bk": {
+        "theo": 3
+       },
+       "flag": "benny_won",
+       "mem": "Won the cook-off with you on the stove",
+       "gossip": [
+        5,
+        "Benny won the cook-off with you on the stove"
+       ],
+       "news": "A taco truck called La Lupe took first at the Waterfront Cook-Off. The winning dish was a family mole."
+      },
+      "then": [
+       {
+        "bg": "court",
+        "h": 15,
+        "who": [
+         [
+          "benny",
+          "up"
+         ],
+         [
+          "theo",
+          "up"
+         ]
+        ],
+        "cap": "Pascal tastes it and sets his spoon down very carefully, like it might go off. The other two judges are close to tears. Benny wins fifteen hundred dollars and a plastic trophy, and pushes five hundred of it into your hands with both of his.",
+        "say": [
+         [
+          "benny",
+          "He knew. Did you see his face? He knew!"
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 6,
+       "t": 3,
+       "cash": 150,
+       "bk": {
+        "theo": 2
+       },
+       "flag": "benny_tried"
+      },
+      "then": [
+       {
+        "bg": "court",
+        "h": 15,
+        "who": [
+         [
+          "benny",
+          "flat"
+         ]
+        ],
+        "cap": "Second place. Pascal calls the mole derivative into the microphone. Benny laughs so loud the whole court hears it, and afterward hands you a hundred and fifty and calls it the proudest second place in history.",
+        "say": [
+         [
+          "benny",
+          "Derivative. Of what? Of me!"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "\"Play it safe. Make the tacos.\"",
+     "fx": {
+      "b": 4,
+      "cash": 150,
+      "flag": "benny_tried"
+     },
+     "r": "Second place, clean, and a hundred and fifty for you out of his three hundred. Benny smiles for every photo. Packing up, he says, \"Next year, the mole,\" and doesn't sound sure."
+    },
+    {
+     "t": "Sneak over and turn down Pascal's burner",
+     "odds": {
+      "base": 0.5
+     },
+     "win": {
+      "fx": {
+       "cash": 300,
+       "b": -3,
+       "scar": [
+        8,
+        8
+       ],
+       "tk": {
+        "theo": -2
+       },
+       "heat": 2,
+       "flag": [
+        "benny_won",
+        "benny_cheat"
+       ],
+       "mem": "Found out you rigged the cook-off"
+      },
+      "r": "Pascal's sauce breaks during tasting and Benny takes first on a technicality. An hour later Theo shows him the footage. Benny hands you your cut of the prize and doesn't look at you while he does it."
+     },
+     "lose": {
+      "fx": {
+       "b": -8,
+       "scar": [
+        10,
+        10
+       ],
+       "rep": -3,
+       "bk": {
+        "theo": -2
+       },
+       "mem": "Got the both of you thrown out of the cook-off"
+      },
+      "r": "Pascal catches you at his burner and has security walk you off the court in front of everybody. Theo gets all of it on camera. Benny is disqualified for keeping bad company."
+     }
+    },
+    {
+     "t": "Just cheer him on",
+     "fx": {
+      "b": 3
+     },
+     "r": "You yell from the folding chairs. Benny makes the tacos, comes second, and points at you from the stage like you did it."
+    }
+   ]
+  },
+  {
+   "id": "benny_midnight",
+   "at": "docks",
+   "h": [
+    22,
+    2
+   ],
+   "label": "Benny's handing out plates",
+   "sub": "after midnight",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "seen": "benny_rush",
+    "day": 18
+   },
+   "scene": [
+    {
+     "bg": "docks",
+     "h": 0,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "The truck's parked under the container cranes with the window up and the lights low. Thirty men off the night shift are eating standing up. Nobody's paying. Nobody's asking.",
+     "say": [
+      [
+       "benny",
+       "Leftovers. Big night for leftovers."
+      ]
+     ]
+    },
+    {
+     "bg": "docks",
+     "h": 0,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ],
+      [
+       "hale",
+       "flat"
+      ]
+     ],
+     "cap": "A tired man in a cardigan comes off a houseboat for a plate of tamales. Benny gives him two.",
+     "say": [
+      [
+       "hale",
+       "He paid for twelve stitches in tamales once. I'm still in his debt."
+      ],
+      [
+       "benny",
+       "You're in nobody's debt, Doc. Eat."
+      ]
+     ]
+    },
+    {
+     "bg": "docks",
+     "h": 1,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "When they've gone he sits on the step and does the math out loud, the way some people pray.",
+     "say": [
+      [
+       "benny",
+       "Ninety dollars a night, four nights a week. My aunt would kill me."
+      ],
+      [
+       "benny",
+       "The shipping company laid off half of them in the spring. What am I going to do? Not cook?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Thursdays, the groceries are on me.\"",
+     "cost": 90,
+     "fx": {
+      "b": 8,
+      "t": 4,
+      "rep": 2,
+      "flag": "benny_thurs",
+      "mem": "Buys the docks groceries on Thursdays"
+     },
+     "r": "He tries to argue and you're already walking toward the market. By the next Thursday the men under the cranes have a nickname for you, and it's a nice one."
+    },
+    {
+     "t": "Shame the shipping company into paying for it",
+     "odds": {
+      "base": 0.3,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 6,
+       "t": 3,
+       "rep": 4,
+       "flag": "benny_fund",
+       "mem": "Got the shipping company to pay for the plates",
+       "news": "A shipping company at the docks says it will fund hot meals for its night crews, starting this week."
+      },
+      "r": "You walk into the shipping office in the morning with a photo of thirty men eating dinner off a truck in the dark. The manager signs a meal budget to make the photo go away. Benny cries on the phone to his aunt in two languages."
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "t": 1
+      },
+      "r": "The manager says it isn't his department. It's never anybody's department. Benny says he could have told you that, and then tells you he's glad you tried."
+     }
+    },
+    {
+     "t": "Carry the cooler and hand out plates",
+     "fx": {
+      "b": 5,
+      "t": 2,
+      "en": -10
+     },
+     "r": "You hand out plates and learn eleven names. On the walk back Benny doesn't say thank you. He says, \"Same time Thursday,\" which is better."
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "benny_d_first",
+   "plan": "first",
+   "fx": {
+    "b": 2
+   },
+   "scene": [
+    {
+     "bg": "truck",
+     "h": 21,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Benny shuts the window at nine sharp, which he has never done, and flips the sign. Inside the truck there's one stool, one plate, and a candle stuck in half a lime.",
+     "say": [
+      [
+       "benny",
+       "Tonight the truck is closed to the public. Tonight it's a restaurant with one table. You're the table."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "He cooks for you for two hours, and tells you what every dish is, who taught him, and who he stole the good part from. He only sits down to eat when you make him.",
+     "say": [
+      [
+       "benny",
+       "Is it good? Don't lie. Lie a little."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "He walks you to the door of the truck, which is three steps, and makes it take a very long time."
+    }
+   ]
+  },
+  {
+   "id": "benny_d_pier1",
+   "plan": "pier",
+   "scene": [
+    {
+     "bg": "pier",
+     "h": 21,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Benny's brought a thermos of hot chocolate thick enough to stand a spoon in, and a paper bag of sweet bread from a bakery he swears is the last honest one in the city.",
+     "say": [
+      [
+       "benny",
+       "My aunt makes this. Not this one. This one I made. Hers is better. Don't tell her I said hers."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "At the end of the pier he goes quiet, looking at the water like it's a bill he's deciding whether to open.",
+     "say": [
+      [
+       "benny",
+       "Twelve years at a stove with no window. Now I've got a whole truck full of windows and I'm still scared to look out."
+      ],
+      [
+       "you",
+       "Look out now."
+      ],
+      [
+       "benny",
+       "I am. It's not so bad. You're in it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_pier2",
+   "plan": "pier",
+   "scene": [
+    {
+     "bg": "pier",
+     "h": 21,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "Benny gets two steps onto the pier and stops dead. It's moving a little in the wind.",
+     "say": [
+      [
+       "benny",
+       "Okay. Confession. I get seasick. On piers. Piers aren't even boats."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "h": 21,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "You walk him to the end on your arm like an old man at a wedding. He narrates every board. At the end he looks down at the water, very pale and very proud.",
+     "say": [
+      [
+       "benny",
+       "Look at me! A sailor! Take my picture. No. Don't. I'm green."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_dinner1",
+   "plan": "dinner",
+   "scene": [
+    {
+     "bg": "rest",
+     "h": 20,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "Marisol's. Benny reads the whole menu, front and back, twice, with his lips moving, like it's a contract.",
+     "say": [
+      [
+       "benny",
+       "Thirty-one dollars for a chicken. I want to meet this chicken."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "He tastes it and goes silent. He asks the waiter, very politely, who's cooking tonight. It's a young cook he trained at the hotel years ago, who comes out in his whites and hugs him in front of the whole room.",
+     "say": [
+      [
+       "benny",
+       "He was a baby! Look at him! He salts like a man now!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_dinner2",
+   "plan": "dinner",
+   "scene": [
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "The check comes and Benny grabs it before it touches the table. You both look at the number. He goes a little gray.",
+     "say": [
+      [
+       "you",
+       "Let me."
+      ],
+      [
+       "benny",
+       "No. No. I'm a man with a truck. I can pay for a chicken."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "You split it anyway. Outside he laughs about it so hard he has to lean on a mailbox, then holds your hand all the way down the block, still laughing.",
+     "say": [
+      [
+       "benny",
+       "That was my pride talking. My pride is broke."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_truck1",
+   "plan": "truck",
+   "scene": [
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "After close Benny lights the back burner and takes down a jar he keeps behind the hot sauce, wrapped in a dish towel like a relic.",
+     "say": [
+      [
+       "benny",
+       "My grandmother's mole. Twenty-eight things and two days. Nobody gets this. Nobody."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "It's dark and bitter and sweet and something you don't have a word for. He watches you eat it the way some people watch fireworks.",
+     "say": [
+      [
+       "benny",
+       "Now you know what he stole. Now somebody knows."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_truck2",
+   "plan": "truck",
+   "scene": [
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Benny puts you on the window for the late crowd as a joke. It stops being a joke when the bars let out.",
+     "say": [
+      [
+       "benny",
+       "Two fish, one pastor, and that guy wants to know if you're single. Tell him no. Tell him the cook is very big."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Near midnight you split the last order of fries sitting on the counter with your feet out the window, both of you smelling like onions, both of you laughing at nothing at all."
+    }
+   ]
+  },
+  {
+   "id": "benny_d_roof1",
+   "plan": "roof",
+   "scene": [
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Benny carries a tiny charcoal grill up five flights of stairs and sets it next to the water tower like he's done it a hundred times.",
+     "say": [
+      [
+       "benny",
+       "Every cook needs one view. This is mine. I stole it. The building doesn't know."
+      ]
+     ]
+    },
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "He grills corn and tells you about his grandmother's kitchen: one window, a radio, a cat on the fridge, a pot always going.",
+     "say": [
+      [
+       "benny",
+       "She said food is how you tell people you're staying. I've been saying it to this whole city."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_roof2",
+   "plan": "roof",
+   "scene": [
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "No grill tonight. Benny's sitting on a crate with his apron still on, looking out at the lights toward the docks.",
+     "say": [
+      [
+       "benny",
+       "Some nights I think, give it up. Go back to a hotel. Wear the white coat. Sleep."
+      ]
+     ]
+    },
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "He leans his head on your shoulder. He smells like lime and smoke.",
+     "say": [
+      [
+       "you",
+       "And then?"
+      ],
+      [
+       "benny",
+       "And then somebody at the window says, this is like my mother's. And I'm ruined again. For another week."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_ride1",
+   "plan": "ride",
+   "scene": [
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "Benny's in a life jacket two sizes too small, holding on behind you with a grip like a bear trap.",
+     "say": [
+      [
+       "benny",
+       "I'm not scared. This is my face. My face looks like this."
+      ]
+     ]
+    },
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "By the rail bridge he's screaming. By the second bend he's screaming happily. When you cut the engine under the bridge he's laughing so hard he gets the hiccups.",
+     "say": [
+      [
+       "benny",
+       "Again! No! Yes! Again!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_ride2",
+   "plan": "ride",
+   "scene": [
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "This time Benny's brought a dry bag, and in the dry bag, wrapped in foil, are four tacos still hot.",
+     "say": [
+      [
+       "benny",
+       "A man learns. You don't ride a river on an empty stomach."
+      ]
+     ]
+    },
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "You eat them sitting on the ski in the dark under the bridge, drifting, the freight trains going over. He's quiet for once.",
+     "say": [
+      [
+       "benny",
+       "My grandmother never saw the ocean. Not once. Tonight I'm going to tell her about this."
+      ],
+      [
+       "benny",
+       "She can't hear me. I'm going to tell her anyway."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benny_d_stay1",
+   "plan": "stay",
+   "scene": [
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ]
+     ],
+     "cap": "Benny's apartment is over a tire shop. It's small and spotless and smells like cumin. One whole wall is photos of a family that would fill a stadium.",
+     "say": [
+      [
+       "benny",
+       "That's my aunt. That's my aunt again. That's my aunt yelling at the photographer."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "At eleven his phone rings. It's her. He answers, says three words, and hands you the phone without warning.",
+     "say": [
+      [
+       "benny",
+       "She wants to meet you. Say something good. Say I eat vegetables."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "You tell Tía Lupe he eats vegetables. She doesn't believe you. Benny turns off the lamp, still laughing."
+    }
+   ]
+  },
+  {
+   "id": "benny_d_stay2",
+   "plan": "stay",
+   "scene": [
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "benny",
+       "down"
+      ]
+     ],
+     "cap": "Benny's bone tired. He makes you a plate, sits down next to you on the couch, and falls asleep halfway through a sentence about cilantro."
+    },
+    {
+     "bg": "black",
+     "cap": "You put a blanket over him and stay. In the morning he wakes up horrified and makes you breakfast for six."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "benny_t_birria",
+   "rep": 1,
+   "when": {
+    "st": 1
+   },
+   "text": "Made too much birria. This is an emergency. Come eat or I give it to Tommy and he cries.",
+   "opts": [
+    {
+     "t": "\"On my way.\"",
+     "fx": {
+      "b": 2,
+      "food": 30,
+      "hrs": 1
+     },
+     "r": "Benny hands you a quart of birria and a bag of tortillas still warm, and won't take a dollar."
+    },
+    {
+     "t": "\"Give it to Tommy.\"",
+     "fx": {
+      "b": 1,
+      "bk": {
+       "tommy": 1
+      }
+     },
+     "r": "Benny: \"He cried. He says it's the weather. It's not the weather.\""
+    }
+   ]
+  },
+  {
+   "id": "benny_t_sunday",
+   "rep": 1,
+   "when": {
+    "st": 2,
+    "chance": 0.4
+   },
+   "text": "Aunt called. Forty minutes. I need a beer and a person I'm not related to.",
+   "need": "see_benny",
+   "what": "Have a beer with Benny",
+   "win": {
+    "fx": {
+     "b": 3,
+     "mood": 5
+    },
+    "r": "One beer, forty minutes of Benny doing his aunt's voice. He feels better. So do you."
+   }
+  },
+  {
+   "id": "benny_t_clipboard",
+   "when": {
+    "st": 1,
+    "seen": "benny_inspector",
+    "chance": 0.5
+   },
+   "text": "The clipboard man is back. He's just standing there. Watching my onions. Help.",
+   "need": "see_benny",
+   "what": "Back Benny up at the truck",
+   "due": 0,
+   "win": {
+    "fx": {
+     "b": 3,
+     "t": 2
+    },
+    "r": "The inspector sees you leaning on the counter and finds somewhere else to be."
+   }
+  },
+  {
+   "id": "benny_t_heat",
+   "when": {
+    "st": 1,
+    "heat": 50
+   },
+   "text": "Two guys asked me which ski is yours. I said I don't know skis. I know tacos. Be careful, boss.",
+   "opts": [
+    {
+     "t": "\"Thanks, Benny.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"What did they look like?\"",
+     "fx": {
+      "t": 1,
+      "heat": -3
+     },
+     "r": "Benny: \"Like men who never tipped in their lives.\" You stay off the main streets for a day."
+    }
+   ]
+  },
+  {
+   "id": "benny_t_payback",
+   "when": {
+    "flag": "benny_owed",
+    "since": {
+     "benny_owed": 10
+    }
+   },
+   "text": "My aunt is paid. You are paid. Don't argue. There's an envelope under your door and a tamale on top of the envelope.",
+   "opts": [
+    {
+     "t": "\"Benny, you didn't have to.\"",
+     "fx": {
+      "cash": 700,
+      "b": 4
+     },
+     "r": "Seven hundred dollars and a tamale, still warm. The napkin IOU is in there too, with PAID written across the little taco."
+    },
+    {
+     "t": "\"Keep it. Fix the cooler for real.\"",
+     "fx": {
+      "cash": 100,
+      "b": 6,
+      "t": 4
+     },
+     "r": "Benny: \"You're impossible.\" The envelope under your door has a hundred in it instead, and a new rule written on the flap: you never pay at the truck again."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "benny_won",
+    "noflag": "benny_cheat"
+   },
+   "x": "La Lupe has a plastic trophy bolted to the dash and a line down the block. The mole is on the menu every Friday now, under Benny's own name."
+  },
+  {
+   "when": {
+    "flag": "benny_spot"
+   },
+   "x": "Benny's truck owns the ferry landing at shift change. He pays Sal every Friday and complains about it every Friday."
+  },
+  {
+   "when": {
+    "flag": "rosa_benny_deal"
+   },
+   "x": "Lucky's pie is still on Benny's menu and his salsa is still on Rosa's eggs. They don't talk. They trade."
+  },
+  {
+   "when": {
+    "st": 0
+   },
+   "x": "Benny still feeds the docks after midnight. He still says it's leftovers. It still isn't."
+  }
+ ]
+}

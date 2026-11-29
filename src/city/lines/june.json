@@ -1,0 +1,317 @@
+{
+ "greet": {
+  "0": {
+   "up": ["June's yelling combinations at three teenagers and doesn't stop to look at you. \"Ten bucks for the bags. Sign the clipboard. Don't touch my radio.\"", "June glances at you between rounds, once, the way she'd size somebody up at a weigh-in. \"You lost, or you training?\"", "A bell rings. June's grinning at a kid who just landed his first clean jab. The grin's gone by the time she turns around to you.", "June's skipping rope so fast it whistles, coaching a kid on the bags without missing a turn. \"Hands up, Luis. Hands up.\" She sees you and doesn't stop.", "\"New face.\" June looks you up and down. \"Shoulders tight, chin out. You've been hit before and didn't like it. Good. Clipboard.\""],
+   "flat": ["June's taping somebody's hands and doesn't look up. \"Clipboard's by the door. Waiver's on the back. Read it or don't.\"", "\"Gym's open. Mouth's closed.\" June points at a sign that says the same thing, in marker, underlined twice.", "June's stacking last night's folding chairs against the wall, one-handed. \"Bags are ten. Ring time's twenty. Advice is free and you won't like it.\"", "June's on a stool by the door eating cold rice out of a container. She points her fork at the clipboard without looking up.", "\"You here to train or to look around?\" June doesn't wait for an answer. \"Looking around is also ten bucks.\""],
+   "down": ["June's on the ring apron with a stack of envelopes and a face like a split lip. \"If you're from the power company, I'm not here.\"", "June's patching a split heavy bag with gray tape, which is how she fixes everything this month. She doesn't say anything at all.", "June's on the phone in the office with the door open. \"Thirty days. You said thirty days.\" She sees you and shuts the door with her foot.", "June's mopping the ring herself, slowly, at an hour when somebody else should be doing it. \"We're open,\" she says, like it costs her something.", "June's on the apron rolling hand wraps, jaw like a locked door. \"Ten bucks. Don't talk to me today.\""]
+  },
+  "1": {
+   "up": ["\"Look who came back.\" June tosses you a jump rope before you're through the door. \"Three rounds. Then we talk.\"", "June's showing a ten-year-old how to turn a hook over and laughing at how serious he is. She waves you in with the mitt.", "\"You're early. Good.\" From June, that's practically a parade.", "June's in the ring holding pads for Tasha and calling numbers. Between combinations she nods you toward the speed bag. \"Warm up. You're next.\"", "\"Hey. You.\" June points with a mitt. \"Kids have been asking where you went. I told them jail. Prove me wrong.\""],
+   "flat": ["June nods at you, then at the bags. That's hello.", "June's wiping down the ring ropes with something that stings your eyes from ten feet away. \"Wrap your hands. You know where.\"", "June's taping a kid's hands and talks to you without looking. \"Your left dropped every time last week. Fix it today or I tie it to your ear.\"", "June's writing names on the fight-night board in marker. She adds a question mark by an empty slot and looks at you. Then erases it. \"Not yet.\"", "\"Same as always.\" June tosses you a pair of wraps. \"Rope, bag, mitts, mop.\""],
+   "down": ["June's sitting on the bottom rope with her head down. \"Not today. Hit something and go home.\"", "June's writing a check, tearing it up, and writing it again smaller. She points you at the bags without looking.", "June's alone in the bleachers with a cold coffee and a letter she keeps folding smaller. \"Train,\" she says. \"I'll be over in a minute.\"", "June's hitting the heavy bag so hard the chain screams. She doesn't stop when you come in. You decide to use the other bag.", "\"Kid didn't show today. Third time.\" June's staring at the door. \"Train. I'm not good company.\""]
+  },
+  "2": {
+   "up": ["June throws you a pair of gloves with your initials markered on the cuffs. \"Don't get sentimental. I was labeling.\"", "\"There's my problem.\" June says it to the whole gym. A couple of the kids actually cheer.", "June's in a good mood and showing it the only way she knows how, which is by making you do burpees.", "June's laughing at something Tasha said, the real laugh. She waves you over to hear it again. Tasha refuses. June tells it anyway, badly.", "\"Look at this.\" June holds up a newspaper clipping of a kid from the gym who made the regional amateurs. She's had it laminated. \"Don't make it weird.\""],
+   "flat": ["June slides you a cup of the office coffee, which should be illegal. \"Drink it. You look slow.\"", "June's watching Tasha spar with her arms crossed. She shifts over to make room on the apron for you.", "June hands you a mitt. \"Hold for the little ones. If you flinch, they flinch.\"", "\"Sit.\" June shoves a clipboard at you. \"Read me the names for Saturday. My eyes are tired and I'm not getting glasses.\"", "June nods at you over a kid's head. She doesn't smile. She does move the good jump rope to where you'll find it."],
+   "down": ["June's in the office with the door half open, staring at a wall of old fight posters. She lets you lean in the doorway.", "\"Sit.\" June pats the apron. She doesn't say anything else for a full round. Then: \"Bad week. Don't ask.\"", "June's in the locker room putting the first aid kit back together piece by piece, like it might fix something else. \"Hand me the tape.\"", "June's looking at the fight-night bucket on the desk. It's light. \"Don't say anything clever,\" she says. \"Just stand there.\"", "\"Somebody's kid got picked up last night.\" June doesn't say whose. \"Train. Give me something to watch that's going right.\""]
+  },
+  "3": {
+   "up": ["June grabs you by the back of the neck, quick and rough, which is a hug if you've known her long enough. \"About time.\"", "\"Coach.\" The Saturday kids call you that now. June started it. She will deny it under oath.", "June's doing the books and humming, a sound nobody in this gym has ever heard. She stops when she sees you. Not fast enough.", "June tosses you the gym keys before you've said hello. \"Lock up tonight. I've got a date with a bathtub and a cat.\"", "\"Look at you. Standing like a fighter.\" June squares your shoulders with both hands and leaves them there a second longer than she needs to."],
+   "flat": ["June hands you a roll of tape without a word. You tape the kids' hands now. Apparently that got decided.", "\"Sugar Ray threw up in my shoe this morning.\" June says it like a weather report and goes back to the mitts.", "June sets two cups of the terrible office coffee on the apron. One's yours. She doesn't say anything. She doesn't need to.", "\"Kids are yours till noon.\" June's already heading for the office. \"Don't let Luis talk you into sparring. He bites.\"", "June's watching you hold mitts for the little ones. When you look over she pretends to read the clipboard. It's upside down."],
+   "down": ["June's sitting in the office with the lights off. She leaves the door open when she sees it's you.", "June's on the apron, holding her own taped hands in her lap. \"Stay a minute,\" she says. She has never once asked for anything.", "June's sitting on the bottom step of the basement stairs. When you sit next to her she leans her shoulder into yours and leaves it there.", "\"Tell me I'm not doing this wrong.\" June says it without looking up from the tape on her hands. \"Lie if you have to.\"", "June's wrapping and unwrapping the same hand in the office. \"Don't ask,\" she says, and then she tells you anyway."]
+  }
+ },
+ "chats": [
+  {"id": "june_c_dive", "st": -1, "stx": 0, "when": {"dove": true}, "mood": "cold", "ask": "\"About the dive...\"", "line": "June keeps wrapping her hands. Around and around. \"You lay down in my basement for money. In front of my regulars. Half of them had five bucks on you.\"",
+   "opts": [
+    {"t": "\"I needed the money. That's the truth.\"", "r": "\"I know it's the truth. Truth's not the problem.\" She tears the tape with her teeth. \"Bags are ten bucks. Same as everybody.\"", "fx": {"t": 4, "b": 1, "mem": "Told her the truth about the dive"}},
+    {"t": "Pay back everybody who bet on you", "cost": 100, "r": "You go down the clipboard. Ten regulars, five bucks each, and you pay them double. June watches the whole thing and says nothing. Saying nothing is a step up.", "fx": {"t": 6, "b": 3, "rep": 2, "mem": "Paid back everybody who bet on you"}},
+    {"t": "\"Everybody takes one sometime.\"", "r": "\"I didn't. Fourteen and two, and I got up both times.\" She turns her back on you, which in June's gym is a sentence with no parole.", "fx": {"b": -4, "t": -4}}
+   ]},
+  {"id": "june_c_back", "st": -1, "stx": 0, "mood": "cold", "ask": "\"Can I still train here?\"", "line": "June doesn't stop holding mitts for the kid in front of her. \"Gym's a public business. You can pay to hit a bag. You can't pay to be somebody I talk to.\"",
+   "opts": [
+    {"t": "\"Then I'll pay and hit the bag.\"", "r": "You hit the bag for an hour in the far corner. On your way out June says \"Elbow's flying out on the hook.\" It's the first thing she's said to you in days.", "fx": {"t": 3, "b": 1, "xp": "fight"}},
+    {"t": "\"You talk to everybody who walks in.\"", "r": "\"I yell at everybody who walks in. It's different.\" Still, she almost smiles. Almost.", "fx": {"t": 2, "b": 1}},
+    {"t": "\"Fine. Your loss.\"", "r": "\"Nope.\" She doesn't even turn around.", "fx": {"t": -3}}
+   ]},
+  {"id": "june_c_free", "st": 0, "ask": "\"Kids train free? How do you pay rent?\"", "line": "\"Badly.\" June ties off a glove. \"Under sixteen, free. Since the day I signed the lease. Somebody let me in free once. Least I can do is run the tab forward.\"",
+   "opts": [
+    {"t": "\"Who let you in?\"", "r": "\"Old man named Clement. Ran this place before it had a name. Said I had a chin and no sense. Both true.\" She looks at the ceiling a second. \"He'd hate the radio.\"", "fx": {"b": 3, "t": 1}},
+    {"t": "\"That's a bad business model.\"", "r": "\"It's not a business. It's a habit with a lease.\" She doesn't sound offended. She sounds like she's said it to a bank.", "fx": {"b": 2}},
+    {"t": "Pay for a kid this month", "cost": 40, "r": "June takes the forty, writes a name on the clipboard and PAID next to it, and underlines PAID twice. \"That's Luis. He's terrible. He'll get better.\"", "fx": {"b": 5, "t": 2, "mem": "Paid a month for a kid named Luis"}}
+   ]},
+  {"id": "june_c_smell", "st": 0, "ask": "\"What is that smell?\"", "line": "\"Liniment, sweat, and thirty years of bad decisions in the carpet.\" June breathes in like she's standing in a garden. \"You get used to it. Then you miss it.\"",
+   "opts": [
+    {"t": "\"I'll never get used to it.\"", "r": "\"Everybody says that. Two weeks.\" She holds up two taped fingers. \"Then you'll smell it in the shower and feel at home.\"", "fx": {"b": 2}},
+    {"t": "\"Smells like somebody's trying.\"", "r": "June looks at you a little longer than she needs to. \"Yeah,\" she says. \"That's what it smells like.\"", "fx": {"b": 4, "t": 1}},
+    {"t": "\"Ever heard of a window?\"", "r": "\"Window's been painted shut since before I got here. It's load-bearing now.\" She points a mitt at it. \"Don't.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "june_c_pro", "st": 0, "ask": "\"Did you fight? For money?\"", "line": "\"Some.\" June keeps taping. \"Long enough to know the canvas is harder than it looks on TV. Bags are ten bucks.\"",
+   "opts": [
+    {"t": "\"Were you any good?\"", "r": "\"Good enough to get hit by people who were better.\" That's all you get today, and she seems to think it's plenty.", "fx": {"b": 2, "t": 1}},
+    {"t": "\"Got any of your fights on tape?\"", "r": "Something crosses June's face and leaves again. \"One. Don't ask about it.\" You don't. She notices you didn't.", "fx": {"b": 3, "t": 2}},
+    {"t": "\"I'll stop asking.\"", "r": "\"Good.\" She seems to like you a little more for it. \"Ten bucks. Clipboard.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "june_c_marcus", "st": 0, "when": {"met": "marcus"}, "ask": "\"Marcus says you taught him to box.\"", "line": "\"Marcus says a lot of things.\" June shakes out a towel. \"Twelve years old and fighting in parking lots over nothing. Some cop dropped him at my door in the rain and said this one's yours now.\"",
+   "opts": [
+    {"t": "\"Was he any good?\"", "r": "\"Terrible. Brave, loud, terrible.\" She's smiling. \"Same as now, just on a jet ski.\"", "fx": {"b": 3, "bk": {"marcus": 1}}},
+    {"t": "\"What cop?\"", "r": "June's face shuts like a door. \"Doesn't matter. Cops don't stay the same cop.\" She goes back to her clipboard.", "fx": {"b": 1, "t": 1, "flag": "june_kowkid"}},
+    {"t": "\"Teach me like you taught him.\"", "r": "\"I taught him with a mop and a threat.\" She hands you the mop. It turns out she isn't joking.", "fx": {"b": 3, "xp": "fight"}}
+   ]},
+  {"id": "june_c_rules", "st": 0, "ask": "\"Any rules I should know?\"", "line": "\"Three.\" June counts on taped fingers. \"Show up. Hands up. Nobody fights outside my gym and calls it training.\" She thinks. \"Four. Don't touch the radio.\"",
+   "opts": [
+    {"t": "\"What's on the radio?\"", "r": "\"Old soul, all day, one station.\" She glares at the dial like it's family. \"The kids hate it. They'll thank me at forty.\"", "fx": {"b": 2}},
+    {"t": "\"What happens if somebody breaks one?\"", "r": "\"They mop. Then they leave. Then sometimes they come back and mop again, and those are the ones I keep.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "Turn the radio up", "r": "June turns it back down without looking. Then she makes you skip rope for an entire album side.", "fx": {"b": 1, "en": -5, "xp": "fight"}}
+   ]},
+  {"id": "june_c_tasha", "st": 1, "ask": "\"Tell me about Tasha.\"", "line": "June watches Tasha work the double-end bag across the room. \"Showed up eight years ago with her brother's gloves and a black eye she wouldn't explain. She's nineteen now. Now she's the best thing I've ever done, and I didn't do it. She did.\"",
+   "opts": [
+    {"t": "\"She's lucky to have you.\"", "r": "\"No. I'm lucky she keeps showing up.\" June says it fast, like she wants it out of the room. \"Don't tell her. She'll want a raise.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Is she going pro?\"", "r": "\"She's going to finish her classes at the college. Then she's going to decide.\" June's jaw sets. \"Nobody decides for her. Not me. Not some man with a contract.\"", "fx": {"b": 2, "t": 3}},
+    {"t": "\"What about the black eye?\"", "r": "June's quiet a second. \"Her brother's ex. He doesn't come around anymore.\" She doesn't say why. She cracks her knuckles, and that's why.", "fx": {"b": 2, "t": 2}}
+   ]},
+  {"id": "june_c_nia", "st": 1, "when": {"met": "nia"}, "ask": "\"Nia trains here?\"", "line": "\"Tuesdays. Kickboxing.\" June shakes her head, impressed against her will. \"She kicks like she's mad at the tip jar. Gave a fireman a nosebleed with her shin last month. He asked her out.\"",
+   "opts": [
+    {"t": "\"Did she say yes?\"", "r": "\"She said go ice that.\" June grins. \"That's my kind of woman.\"", "fx": {"b": 3, "bk": {"nia": 1}}},
+    {"t": "\"Remind me never to tip her badly.\"", "r": "\"Too late. She told me how you tip.\" June doesn't say what Nia said. She doesn't have to.", "fx": {"b": 3}},
+    {"t": "\"You two are close?\"", "r": "\"She closes a bar, I close a gym. Different hours, same problems.\" She shrugs. \"She's the only one who calls me when she's not bleeding.\"", "fx": {"b": 2, "t": 2}}
+   ]},
+  {"id": "june_c_bucket", "st": 1, "ask": "\"Who holds the money on fight nights?\"", "line": "\"I do. The bucket.\" June points at a dented paint bucket by the office door. \"Nobody touches the bucket. Not the house, not the fighters, not the guy who says he's with the guy.\"",
+   "opts": [
+    {"t": "\"Anybody ever try?\"", "r": "\"Once.\" She doesn't say what happened. There's a dent in the bucket roughly the shape of a forehead.", "fx": {"b": 3}},
+    {"t": "\"Isn't the whole thing illegal?\"", "r": "\"Lights cost money. Kids eat.\" She doesn't blink. \"I don't take a cut of anybody's purse. I take five bucks at the door. That's my crime and I'll do the time for it.\"", "fx": {"b": 1, "t": 3}},
+    {"t": "\"I could hold it for you sometime.\"", "r": "June looks at you, then at the bucket, then at you. \"No.\" It isn't personal. It's the bucket.", "fx": {"b": 2}}
+   ]},
+  {"id": "june_c_scar", "st": 1, "ask": "\"How'd you get the scar?\"", "line": "June touches the line through her eyebrow like she's checking it's still there. \"Elbow. Round six. Ref was looking at his shoes.\" She shrugs. \"Fourteen stitches from a doctor who's not a doctor anymore.\"",
+   "opts": [
+    {"t": "\"Did you finish the fight?\"", "r": "\"Went the distance. Couldn't see out of that eye the last four rounds.\" A pause. \"Lost anyway. That's the part people skip.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"It suits you.\"", "r": "June snorts. \"It's a scar. It doesn't suit anything. It's just where I was.\" But she doesn't stop you looking.", "fx": {"b": 3}},
+    {"t": "\"Who's the doctor?\"", "r": "\"Ask on the docks. Houseboat. Bring oranges.\" She says it like a secret recipe, which on the docks it is.", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "june_c_heat", "st": 1, "when": {"heat": 40}, "ask": "\"Anybody been asking about me?\"", "line": "\"Two guys in a sedan sat across the street for an hour yesterday. I don't get sedans.\" June doesn't look at you. \"Whatever you're doing, keep it off my mat. These kids don't get second chances. I'm their second chance.\"",
+   "opts": [
+    {"t": "\"I'll keep it off your mat.\"", "r": "\"Keep it off your own too, if you're smart.\" She hands you a jump rope. \"You're not, but try.\"", "fx": {"t": 3}},
+    {"t": "\"It's not what you think.\"", "r": "\"I don't think. I watch.\" She goes back to the mitts. That's the end of it, for now.", "fx": {"t": -2}},
+    {"t": "\"Cops, or the other kind?\"", "r": "\"In this city? Either. Both. Brothers-in-law.\" She almost smiles. \"Watch your back. I'll watch the door.\"", "fx": {"b": 2, "t": 1, "heat": -2}}
+   ]},
+  {"id": "june_c_hale", "st": 2, "when": {"met": "hale"}, "ask": "\"How do you know Hale?\"", "line": "\"He stitched my face when he still had a hospital to do it in.\" June tapes a kid's wrists without looking. \"Now he stitches my fighters on a boat and won't take money. I send oranges. He sends back advice I don't take.\"",
+   "opts": [
+    {"t": "\"He's a good man.\"", "r": "\"He's a tired man who's good at one thing.\" She thinks about it. \"Same as me.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Why won't he take money?\"", "r": "\"Says he owes the universe. Won't say what for.\" June shrugs. \"Everybody down here's paying something off. You too, probably.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"I'll take him some oranges.\"", "r": "\"The big ones, not the little ones. He'll pretend they're not from me. Let him.\"", "fx": {"b": 3, "bk": {"hale": 2}}}
+   ]},
+  {"id": "june_c_banner", "st": 2, "when": {"seen": "june_manager"}, "ask": "\"Tell me about Banner.\"", "line": "June's jaw does a thing. \"Lyle signed me at nineteen. Paid my rent, bought me shoes, called me family. Forty percent, ten years. He sold the tape of the second Vasko fight and I never saw a dime of it.\"",
+   "opts": [
+    {"t": "\"Why'd you stay ten years?\"", "r": "\"Because he was the only one who ever said I'd be somebody.\" She says it flat, like a weight she's lifted a thousand times. \"Turns out you can believe that and still get robbed.\"", "fx": {"b": 3, "t": 4, "mem": "Asked about Banner and listened"}},
+    {"t": "\"Want me to find him?\"", "r": "\"No. I want him old and far away.\" A pause. \"He's both. That's enough.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"At least Tasha's got you.\"", "r": "June nods once. \"Tasha's got me. That's the whole point of me.\"", "fx": {"b": 4}}
+   ]},
+  {"id": "june_c_kow", "st": 2, "when": {"met": "kow"}, "ask": "\"What's with you and Kowalski?\"", "line": "\"Nothing's with me and Kowalski.\" June hits the bag once, hard. \"He brought me a kid once. Years later he took one away. Dario. Three years upstate for a fight outside a bar. I'm not over the math.\"",
+   "opts": [
+    {"t": "\"Maybe he didn't have a choice.\"", "r": "\"Everybody's got a choice. Some of them come with a pension.\" But she stops hitting the bag.", "fx": {"b": 1, "t": 2}},
+    {"t": "\"Where's Dario now?\"", "r": "\"Drives a forklift at the port. Two kids. Comes by every Christmas with a ham.\" June's mouth softens. \"He turned out fine. That's not the point.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Which kid did he bring you?\"", "r": "June looks at you for a long time. \"Ask him. If he remembers, maybe he's still a person.\"", "fx": {"b": 2, "flag": "june_kowkid"}}
+   ]},
+  {"id": "june_c_gar", "st": 2, "when": {"gar": true}, "ask": "\"Heard I own Tommy's now?\"", "line": "\"I heard.\" June looks you over like you came in at a new weight. \"Owners pay full membership. And Tommy still comes in Fridays to hit the speed bag for his back, badly. Don't change that.\"",
+   "opts": [
+    {"t": "\"Tommy hits a speed bag?\"", "r": "\"Twenty minutes, every Friday, like it owes him rent.\" June shrugs. \"He says it's for his back. It's for his wife. Don't ask him.\"", "fx": {"b": 3, "t": 2, "bk": {"tommy": 1}}},
+    {"t": "\"Full membership? Not a friend rate?\"", "r": "\"This is the friend rate.\" She writes a number on the clipboard. It's the same number as everybody's. \"You're welcome.\"", "fx": {"b": 2}},
+    {"t": "\"Anything here need fixing? On me.\"", "r": "\"The office door. The radiator. The ring post. The window.\" She keeps going. You regret it. She's delighted.", "fx": {"b": 4, "t": 2, "xp": "wrench"}}
+   ]},
+  {"id": "june_c_county", "st": 2, "when": {"booked": true}, "ask": "\"So. I did a night in County.\"", "line": "\"I know. Whole gym knows.\" June keeps her eyes on the mitts. \"Kids asked if you're a gangster now. I said you made a bad call and slept on a bench. Which is it?\"",
+   "opts": [
+    {"t": "\"Bad call. Bench.\"", "r": "\"Good. Benches are for learning.\" She taps your gloves with the mitts, twice, the way she does with the kids when they get something right.", "fx": {"b": 3, "t": 3}},
+    {"t": "\"Little of both.\"", "r": "\"That's honest, which is the only reason you're still in here.\" She tosses you a rope. \"Skip. Think about which one you want to be.\"", "fx": {"b": 1, "t": 2}},
+    {"t": "\"Gangster sounds better.\"", "r": "June stops. \"Not in front of them. Ever.\" She doesn't raise her voice. She doesn't have to.", "fx": {"b": -3, "t": -3}}
+   ]},
+  {"id": "june_c_money", "st": 2, "ask": "\"How's the gym really doing?\"", "line": "\"Real answer?\" June sits on the apron. \"Forty kids free, twenty adults paying, and a fight night that keeps the lights on until somebody decides it shouldn't. Every month I'm one bad Friday from a yard sale.\"",
+   "opts": [
+    {"t": "\"What would fix it?\"", "r": "\"Sixty paying adults. Or one rich donor with a guilty conscience.\" She looks at you sideways. \"You're neither, so put the gloves on.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "Slip $100 in the bucket", "cost": 100, "r": "You think she didn't see. She saw. She says nothing, but the next morning there's a coffee on the apron with your name on the cup, misspelled on purpose.", "fx": {"b": 5, "t": 2}},
+    {"t": "\"You could charge the kids five bucks.\"", "r": "\"I could also sell my teeth.\" She gets up. \"Five bucks is the difference between a kid in here and a kid on a corner. You'd know.\"", "fx": {"b": -2, "t": 1}}
+   ]},
+  {"id": "june_c_after", "st": 3, "ask": "\"What do you do when you're not here?\"", "line": "June thinks about it like it's a trick question. \"Laundry. Feed the cat. Watch old fights with the sound off. Sleep four hours.\" She frowns. \"That's a sad list. Don't say it's a sad list.\"",
+   "opts": [
+    {"t": "\"It's a sad list.\"", "r": "\"I said don't.\" But she's laughing, the real one, the one the kids do impressions of. \"Fine. Add something to it. Your idea.\"", "fx": {"b": 4, "t": 1}},
+    {"t": "\"What's the cat's name?\"", "r": "\"Sugar Ray. Fourteen pounds and undefeated.\" She shows you a photo on her phone. It's the only photo on her phone.", "fx": {"b": 4}},
+    {"t": "\"Teach me to watch with the sound off.\"", "r": "\"Watch the feet. Everything's in the feet. The sound's just people lying about what happened.\"", "fx": {"b": 3, "xp": "fight"}}
+   ]},
+  {"id": "june_c_quit", "st": 3, "ask": "\"Why'd you stop fighting?\"", "line": "June doesn't answer for a while. \"After the second Vasko fight I couldn't see a right hand coming from that side for a year. Doctor said one more good one and I'd be learning to read again.\" She shrugs. \"So I bought a gym. Same thing, safer.\"",
+   "opts": [
+    {"t": "\"Do you miss it?\"", "r": "\"Every day, about four in the afternoon. That's when I used to start getting scared.\" She smiles a little. \"I miss being scared like that. Clean scared.\"", "fx": {"b": 4, "t": 3, "mem": "Asked if she misses fighting"}},
+    {"t": "\"You'd still beat most people.\"", "r": "\"I'd still beat everybody in this room.\" She looks around. \"Including you. Get in the ring, I'll prove it.\" She proves it.", "fx": {"b": 3, "en": -10, "xp": "fight"}},
+    {"t": "\"The kids are lucky you bought it.\"", "r": "\"Don't.\" She says it quietly. \"You start telling me I'm good for people, I'll start believing it, and then where will we be.\"", "fx": {"b": 3, "t": 3}}
+   ]},
+  {"id": "june_c_corner", "st": 3, "when": {"q": {"june": 1}}, "ask": "\"What does 'your corner' mean, exactly?\"", "line": "June tapes her own hand as she talks. \"Your corner tells you the truth between rounds. Stops the fight when you won't. Is there when the lights come on and you're on the floor.\" She looks up. \"That's what you signed.\"",
+   "opts": [
+    {"t": "\"I know what I signed.\"", "r": "\"Good.\" She tears the tape. \"Most people don't read it.\"", "fx": {"b": 4, "t": 4}},
+    {"t": "\"Would you stop the fight if it was me?\"", "r": "\"Faster than you'd like.\" She doesn't hesitate. \"And you'd hate me for a week. And you'd be alive to.\"", "fx": {"b": 5, "t": 3, "mem": "Asked if she'd stop the fight for you"}},
+    {"t": "\"That's a lot of rules for a feeling.\"", "r": "\"Rules are how you keep a feeling from getting you killed.\" She almost laughs. \"Write that down. I'll put it on a shirt.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "june_c_future", "st": 3, "when": {"seen": "june_manager"}, "ask": "\"What happens to Tasha now?\"", "line": "\"Amateurs till spring. A pro license when she's ready, not when somebody's ready to sell her.\" June's fists close and open. \"And a lawyer to read every page. I asked Pike. She said she bills by the hour. I said good, take your time.\"",
+   "opts": [
+    {"t": "\"And you in her corner.\"", "r": "\"Until she fires me. That's the job. Train them till they don't need you.\"", "fx": {"b": 4, "t": 2}},
+    {"t": "Put money toward the lawyer", "cost": 150, "r": "June stares at the money. \"Pike's going to love you.\" She takes it, and that's how you know it matters.", "fx": {"b": 6, "t": 3, "mem": "Paid toward Tasha's lawyer"}},
+    {"t": "\"You're scared for her.\"", "r": "\"Every day.\" No pause. \"That's how you know you're doing it right.\"", "fx": {"b": 4, "t": 2}}
+   ]}
+ ],
+ "beats": [
+  {"id": "june_tape", "at": "gym", "h": [20, 24], "label": "June's at the old TV", "sub": "a tape she's never watched · 1 hr", "hrs": 1, "when": {"st": 1, "know": 1, "day": 3},
+   "scene": [
+    {"bg": "gym", "h": 22, "who": [["june", "flat"]], "cap": "Everybody's gone. June has rolled a TV on a cart out of the office and is staring at a videotape like it might bite. The label says VASKO II in her handwriting.", "say": [["june", "Fourteen years I've had this. Never once put it in."]]},
+    {"bg": "gym", "h": 22, "who": [["june", "down"]], "say": [["you", "Why tonight?"], ["june", "Tasha asked me what it feels like to lose. I said I'd tell her. Then I realized I don't remember. I just remember the ceiling lights."]]}
+   ],
+   "ch": [
+    {"t": "\"Put it in. I'll sit with you.\"", "fx": {"b": 6, "t": 3, "flag": "june_watched", "mem": "Watched the Vasko tape with her"}, "then": [
+     {"bg": "gym", "h": 23, "who": [["june", "down"]], "cap": "Round six. On the screen Renata Vasko's elbow opens June's eyebrow and the ref is looking at his shoes. June on the folding chair doesn't flinch. June on the screen doesn't either. She fights four more rounds half blind."},
+     {"bg": "gym", "h": 23, "who": [["june", "up"]], "say": [["june", "Huh."], ["june", "I didn't quit. Fourteen years I thought I quit in there."], ["june", "I can tell Tasha now. It feels like getting up."]]}
+    ]},
+    {"t": "\"Burn it. You know how it ends.\"", "fx": {"b": 2, "t": 1}, "r": "June looks at the tape a long time, then puts it back in the drawer. \"Maybe. Not tonight.\" She doesn't burn it. She doesn't watch it either."},
+    {"t": "Say goodnight and leave her to it", "fx": {"b": 1}, "r": "You say goodnight. Through the front window on your way out you see the blue light of the TV come on."}
+   ]},
+  {"id": "june_bill", "at": "gym", "h": [8, 20], "label": "June's doing the books", "sub": "on the ring apron", "when": {"st": 1, "day": 8},
+   "scene": [
+    {"bg": "gym", "h": 11, "who": [["june", "down"]], "cap": "June's on the ring apron with a shoebox of envelopes. The top one is red. Final notice: $1,400 to the power company by Friday.", "say": [["june", "Forty kids train here free. Forty. I did the math once, and then I stopped doing math."]]},
+    {"bg": "gym", "h": 11, "who": [["june", "flat"]], "say": [["you", "What happens Friday?"], ["june", "Lights go off. Kids go back to the parking lot. I teach them in the dark, I guess. I've done worse."]]}
+   ],
+   "ch": [
+    {"t": "Put money toward the bill", "cost": 400, "fx": {"b": 8, "t": 5, "mem": "Paid part of the gym's power bill", "gossip": [5, "you paid part of the Iron Den's power bill"]}, "r": "June stares at the money like a punch she didn't see coming. \"I'll pay you back.\" She won't, and you both know it, and she knows you know."},
+    {"t": "\"Open sparring Saturday. Five bucks a round.\"", "odds": {"base": 0.45, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"b": 6, "t": 3, "rep": 3, "hrs": 4, "flag": "june_fund", "bk": {"marcus": 2}}, "r": "Saturday the whole block shows up to watch Tasha tag Marcus with a jab he swears he saw coming. Five bucks a round. The bucket comes to $1,460. June counts it three times."},
+     "lose": {"fx": {"b": 2, "hrs": 4, "mood": -5}, "r": "Eleven people show up, three of them friends of June's mother. $230 in the bucket. June says \"It's a start\" in a voice that means it isn't."}},
+    {"t": "\"Stack Friday's fight night. Bigger bets.\"", "fx": {"b": 2, "heat": 6, "flag": "june_stacked"}, "r": "June doesn't like it. She does it anyway. Friday's basement is standing room only and somebody's cousin gets knocked cold on the stairs. The lights stay on. So do a lot of eyes."},
+    {"t": "Wish her luck", "fx": {"b": -1}, "r": "June nods without looking up. \"Luck. Sure.\""}
+   ]},
+  {"id": "june_hale", "at": "gym", "h": [21, 24], "label": "Somebody's bleeding", "sub": "Hale's in the locker room", "when": {"st": 2, "day": 12, "with": "hale"},
+   "scene": [
+    {"bg": "gym", "h": 22, "who": [["june", "flat"], ["hale", "flat"]], "cap": "A head clash in sparring. There's blood on the canvas and Hale is in the locker room with Tasha and a curved needle, calm as a pharmacist.", "say": [["hale", "Eyebrow. Clean. Six stitches. She'll have a story to tell."]]},
+    {"bg": "gym", "h": 22, "who": [["june", "down"], ["hale", "flat"]], "cap": "June won't go in. She's in the doorway with a hand over her own scar like it opened up too.", "say": [["hale", "I put fourteen in hers, you know. Back when I had a badge on a lanyard and an ER to run. She didn't cry. She asked if she could go back out."], ["june", "I could have."]]}
+   ],
+   "ch": [
+    {"t": "Go in and hold Tasha's hand", "fx": {"b": 5, "t": 3, "meet": "hale", "tk": {"hale": 3}}, "r": "Tasha squeezes hard enough to hurt. Hale ties off the last stitch and says \"Good hands\" to nobody in particular. June watches you from the doorway the whole time."},
+    {"t": "Stay in the doorway with June", "fx": {"b": 7, "t": 2, "meet": "hale", "mem": "Stood with her in the doorway"}, "then": [
+     {"bg": "gym", "h": 23, "who": [["june", "down"]], "cap": "She doesn't say anything for a while. Then she takes her hand off the scar.", "say": [["june", "Every time one of them bleeds I'm back on that canvas looking for the ref."], ["june", "Don't tell anybody I said that."]]}
+    ]},
+    {"t": "Pay Hale for the stitches", "cost": 60, "fx": {"b": 3, "meet": "hale", "bk": {"hale": 4}}, "r": "Hale folds the money into the pocket of his cardigan. \"June never pays me either. I'll consider this her installment.\""},
+    {"t": "Get out of the way", "fx": {"meet": "hale"}, "r": "You step back out into the gym. Too many people in a small room. It's the right instinct, and June nods at you for it later."}
+   ]},
+  {"id": "june_manager", "ev": 1, "title": "June", "hrs": 2, "when": {"st": 2, "day": 17, "seen": "june_bill"},
+   "scene": [
+    {"bg": "gym", "h": 9, "who": [["june", "cold"], ["crew", "flat"]], "cap": "June calls at nine in the morning, which she has never done. \"Get down here.\" A man in a camel coat is sitting on her ring apron like he owns it, talking to Tasha.", "say": [["june", "That's Lyle Banner. He managed me. Forty percent of fourteen fights and all of the two I lost."]]},
+    {"bg": "gym", "h": 9, "who": [["june", "cold"], ["crew", "up"]], "cap": "There's an envelope on the apron between Banner and Tasha. It's thick.", "say": [["crew", "Big future, this one. I'm just giving the family a little something now. A handshake. Paper when she's of age."], ["june", "Paper when she's of age means his paper. It always means his paper."]]}
+   ],
+   "ch": [
+    {"t": "Walk Banner to the door", "odds": {"base": 0.5, "lvl": {"fight": 0.1}},
+     "win": {"fx": {"b": 8, "t": 5, "rep": 2, "flag": "june_banner_out"}, "r": "You stand close enough that Banner has to look up. He picks up his envelope and his coat and goes. On the sidewalk he says \"She'll call me.\" Tasha shuts the door on him."},
+     "lose": {"fx": {"b": 5, "t": 3, "en": -15, "flag": "june_banner_out"}, "r": "Banner's driver gets out of the car. It's a long morning and a sore jaw, but Banner leaves, and June holds the ice to your face herself and calls you an idiot six times, gently."}},
+    {"t": "Ask Tasha what she wants", "fx": {"b": 4, "t": 6, "flag": "june_banner_out", "mem": "Asked Tasha instead of telling her"}, "r": "Tasha looks at June, then at the envelope. \"I'm nineteen. I'll read it with a lawyer, and then I'll probably say no.\" Banner leaves the envelope anyway. June mails it back to him, postage due."},
+    {"t": "Take Banner's card, and his money", "fx": {"cash": 300, "b": -10, "scar": [15, 8], "flag": "june_banner_paid", "mem": "Took Lyle Banner's money in her gym"}, "r": "Banner presses three hundreds into your hand on the way out. \"For keeping me in the loop.\" June saw. June sees everything in her gym."},
+    {"t": "Stay out of it", "fx": {"b": -2}, "r": "June handles it herself. It takes four minutes. Banner leaves with his coat over his arm and his envelope in his teeth, more or less."}
+   ]},
+  {"id": "june_vasko", "at": "gym", "h": [18, 23], "label": "Somebody's in June's doorway", "sub": "a woman with June's nose", "hrs": 1, "when": {"st": 2, "day": 24, "seen": ["june_manager", "june_tape"]},
+   "scene": [
+    {"bg": "gym", "h": 19, "who": [["june", "cold"]], "cap": "A woman with gray at her temples and a nose broken the same way as June's is standing in the doorway holding a gym bag. The whole gym goes quiet, because June has.", "say": [["june", "Renata."]]},
+    {"bg": "gym", "h": 19, "who": [["june", "flat"]], "cap": "Renata Vasko runs a gym two hours up the coast. She heard about the power bill. She wants three rounds on the next card. Headgear, no decision, the whole gate to the Iron Den.", "say": [["june", "She wants to fix it. Like you can fix it."], ["you", "Do you want to?"], ["june", "If I say yes, you work my corner. Nobody else."]]}
+   ],
+   "ch": [
+    {"t": "\"Take it. I'll work your corner.\"", "odds": {"base": 0.5, "lvl": {"fight": 0.08}},
+     "win": {"fx": {"b": 10, "t": 6, "rep": 4, "flag": ["june_rematch", "june_rematch_won"], "mem": "Worked her corner against Renata Vasko", "gossip": [6, "June fought Renata Vasko again and you worked her corner"]}, "then": [
+      {"bg": "gym", "h": 23, "o": {"fight": 1}, "who": [["june", "up"]], "cap": "Three rounds in the basement. In the second, June slips the same elbow that cut her fourteen years ago and lands a right hand that turns the room inside out. No decision. Nobody needs one.", "say": [["june", "Did you see it? I saw it coming. I saw it coming."]]}
+     ]},
+     "lose": {"fx": {"b": 8, "t": 5, "rep": 2, "flag": "june_rematch", "mem": "Worked her corner against Renata Vasko"}, "then": [
+      {"bg": "gym", "h": 23, "o": {"fight": 1}, "who": [["june", "up"]], "cap": "The old scar opens in the second round. You stop the bleeding between rounds with your thumb and a prayer, and June finishes on her feet, laughing through the blood, with her arm around Renata's neck.", "say": [["june", "Same eyebrow. I'm consistent."]]}
+     ]}},
+    {"t": "\"You don't owe her anything.\"", "fx": {"b": 4, "t": 3, "pmood": "up"}, "r": "June looks at Renata a long time. \"You heard.\" She shakes her hand at the door like they're old business partners. After, she hits the heavy bag until the chain squeaks, and she's smiling the whole time."},
+    {"t": "\"This is between you two.\"", "fx": {"b": 1}, "r": "June nods. She and Renata go into the office and shut the door. You never find out what they said. June never brings it up, and the bill gets paid anyway."}
+   ]},
+  {"id": "june_raid", "ev": 1, "title": "June", "when": {"st": 1, "flag": "kow_ignored", "since": {"kow_ignored": 2}, "kowGone": false},
+   "scene": [
+    {"bg": "county", "h": 6, "who": [["june", "cold"]], "cap": "Your phone at six a.m. It's June, from the payphone at County. The vans came on fight night, through the back, like somebody knew the way. Thirty people in the basement. June's the one they kept.", "say": [["june", "Bail's four hundred. I'm not asking. I'm telling you what it is."]]}
+   ],
+   "ch": [
+    {"t": "Pay her bail", "cost": 400, "fx": {"b": 10, "t": 6, "flag": "june_bailed", "mem": "Bailed her out of County"}, "r": "She walks out of County with her hands still taped from the night before. She doesn't say thank you. She buys you breakfast at Lucky's and eats yours too."},
+    {"t": "Call Kowalski", "fx": {"b": 4, "t": 2, "bk": {"kow": -3}, "tk": {"kow": 2}}, "r": "Kowalski picks up on the first ring. \"I told you.\" He makes a call anyway. June's out by noon with no charge and no idea who to thank, and he'd like to keep it that way."},
+    {"t": "\"I can't right now.\"", "fx": {"b": -8, "t": -6, "pmood": "down"}, "r": "\"Right.\" Dial tone. Tasha's mother bails her out at noon. June doesn't call you again for a while."}
+   ]}
+ ],
+ "dates": [
+  {"id": "june_d_first", "plan": "first", "scene": [
+   {"bg": "rest", "h": 20, "who": [["june", "flat"]], "cap": "June shows up to Marisol's in a jacket that is very clearly Nia's and boots that are very clearly her own. She sits with her back to the wall and reads the menu like a fight contract.", "say": [["june", "Why is the bread free. What's the catch."], ["you", "No catch. It's bread."]]},
+   {"bg": "rest", "h": 21, "who": [["june", "up"]], "cap": "She eats the bread. All of it. Then she tells you about her first pro fight, when she threw up in a bucket before the walkout and knocked the woman out in forty seconds.", "say": [["june", "I've never told anybody about the bucket. You've got a face people tell things to. It's annoying."]]},
+   {"bg": "black", "cap": "At her door a fourteen-pound cat named Sugar Ray stares at you like a referee. June kisses you once, quick as a jab, and holds the door open. The rest of the night is nobody's business."}
+  ]},
+  {"id": "june_d_pier1", "plan": "pier", "scene": [
+   {"bg": "pier", "h": 21, "who": [["june", "up"]], "cap": "June doesn't walk the pier. She does roadwork on it, and you're expected to keep up. Fishermen move their buckets as she goes by. One of them says \"Evening, champ.\" She doesn't slow down."},
+   {"bg": "pier", "h": 22, "who": [["june", "flat"]], "cap": "At the far end she finally stops, breathing easy, looking at the string lights in the water.", "say": [["june", "My dad brought me here after my first loss. Amateur. Bought me a hot dog and didn't say a word for an hour. Best thing anybody ever did for me."], ["you", "Want me to not say anything for an hour?"], ["june", "Yeah. Starting now."]]}
+  ]},
+  {"id": "june_d_pier2", "plan": "pier", "scene": [
+   {"bg": "pier", "h": 21, "who": [["june", "up"]], "cap": "An old man fishing off the rail recognizes her. He saw her fight twice, in a hall that's a mattress store now. He still keeps the ticket stub in his wallet and shows it to her.", "say": [["june", "Front row. You were the one yelling about my feet."]]},
+   {"bg": "pier", "h": 22, "who": [["june", "up"]], "cap": "By the end of the night June's teaching him to throw a jab without spilling his bait and he's teaching you to cast, and nobody catches anything. She walks back holding your hand like she's forgotten she's doing it."}
+  ]},
+  {"id": "june_d_dinner1", "plan": "dinner", "scene": [
+   {"bg": "rest", "h": 20, "who": [["june", "flat"]], "cap": "Corner table at Marisol's. June reads the dessert menu first, which she says she has never once done in her life.", "say": [["june", "Twenty years of weight cuts. Before a fight you don't eat dessert. After a fight you can't chew."], ["june", "I'm getting three."]]},
+   {"bg": "rest", "h": 21, "who": [["june", "up"]], "cap": "She gets three. She lets you have one bite of one, which she makes clear is a historic event. The waiter asks if she's somebody. She says \"I was,\" and then, looking at you, \"I'm somebody else now.\""}
+  ]},
+  {"id": "june_d_dinner2", "plan": "dinner", "when": {"heat": 25}, "scene": [
+   {"bg": "rest", "h": 20, "who": [["june", "cold"]], "cap": "Halfway through the pasta June puts her fork down. Somebody at the Low End told her where you were last night and what you were carrying.", "say": [["june", "I don't care what you do. I care that I heard it from a bartender."]]},
+   {"bg": "rest", "h": 21, "who": [["june", "flat"]], "say": [["you", "I didn't want you worried."], ["june", "I'm a boxing coach. Worried is the job. Lying to me takes the job away from me."]], "cap": "She picks the fork back up. It isn't over. It's a round, not the fight."}
+  ]},
+  {"id": "june_d_truck1", "plan": "truck", "scene": [
+   {"bg": "truck", "h": 22, "who": [["june", "up"], ["benny", "up"]], "cap": "Benny sees June coming and starts four orders before she's said a word. She trains his nephew on Saturdays and he pays her in carnitas.", "say": [["benny", "Champ! Your date eats like a bird. You eat like the whole flock."], ["june", "I'm cutting weight."], ["benny", "For what? You're retired!"]]},
+   {"bg": "truck", "h": 22, "who": [["june", "up"]], "cap": "June eats four tacos standing up, steals your last one, and pays for everything before you can reach for your wallet.", "say": [["june", "Don't argue. I've got the reach advantage."]]}
+  ]},
+  {"id": "june_d_truck2", "plan": "truck", "scene": [
+   {"bg": "truck", "h": 22, "who": [["june", "flat"]], "cap": "You bet June you can eat more tacos than she can. This is a mistake, and everybody at the curb knows it except you."},
+   {"bg": "truck", "h": 23, "who": [["june", "up"]], "cap": "Seven tacos in, June puts a hand flat on your chest like a referee stepping in.", "say": [["june", "I'm stopping it. For your safety."], ["june", "First time I ever stopped a fight I was winning. Don't tell the kids."]]}
+  ]},
+  {"id": "june_d_roof1", "plan": "roof", "scene": [
+   {"bg": "roof", "h": 23, "who": [["june", "up"]], "cap": "Up by the water tower June shadowboxes the skyline. Jab at the bank tower, hook at the bridge, a right hand that would put the courthouse on its back."},
+   {"bg": "roof", "h": 23, "who": [["june", "up"]], "say": [["june", "My mother wanted me to be a dental hygienist. Steady work, she said. People are always going to have teeth."], ["june", "I said, Ma, I'll make sure of it."]], "cap": "She laughs at her own joke for a full minute. You've never heard her laugh that long."}
+  ]},
+  {"id": "june_d_roof2", "plan": "roof", "scene": [
+   {"bg": "roof", "h": 23, "who": [["june", "down"]], "cap": "June's sitting with her back against the water tower, not drinking from the bottle you brought, turning the cap over and over in her fingers.", "say": [["june", "I can't sleep before Tasha fights. I didn't sleep before mine either, but that was me. I knew what I'd do. With her I just have to watch."]]},
+   {"bg": "roof", "h": 0, "who": [["june", "flat"]], "say": [["you", "You'll be in her corner."], ["june", "Worst seat in the house. You see everything and you can't throw a punch."]], "cap": "She leans her head on your shoulder, quick, like she's testing whether it'll hold. It holds."}
+  ]},
+  {"id": "june_d_ride1", "plan": "ride", "scene": [
+   {"bg": "river", "h": 22, "who": [["june", "down"]], "cap": "June climbs on the back of the ski and holds on like a clinch. On flat water under the rail bridge, she finally admits it.", "say": [["june", "I can't swim. Never learned. Don't laugh."]]},
+   {"bg": "river", "h": 22, "who": [["june", "up"]], "cap": "You go slow. Then less slow. By the second bridge she's laughing into your back and yelling \"Faster\" like it's a combination.", "say": [["june", "If I go in, you come in after me. That's the corner rule."]]}
+  ]},
+  {"id": "june_d_ride2", "plan": "ride", "scene": [
+   {"bg": "river", "h": 22, "who": [["june", "up"]], "cap": "June wants to drive. She drives a ski the way she fights: straight at the problem, no wasted motion, no brakes."},
+   {"bg": "river", "h": 23, "who": [["june", "up"]], "cap": "She cuts under the rail bridge so close you both duck. When she finally lets off the throttle she's grinning wider than you've ever seen.", "say": [["june", "Okay. Now I get Marcus. I get him. Don't you dare tell him."]]}
+  ]},
+  {"id": "june_d_stay1", "plan": "stay", "scene": [
+   {"bg": "apt", "h": 22, "who": [["june", "flat"]], "cap": "June's apartment: fight posters in cheap frames, a heavy bag hung from a ceiling beam in the living room, and Sugar Ray asleep inside a pair of boxing gloves.", "say": [["june", "Give me your hand."], ["you", "Why?"], ["june", "Because you held the bag wrong all week and your knuckles look like a bad week."]]},
+   {"bg": "apt", "h": 23, "who": [["june", "up"]], "cap": "She ices your hand with a bag of frozen peas older than the cat and tapes it while an old fight plays with the sound off. She points out the footwork. You watch her instead."},
+   {"bg": "black", "cap": "Sugar Ray takes the warm spot on the couch. June turns off the lamp. The rest belongs to the two of you."}
+  ]},
+  {"id": "june_d_stay2", "plan": "stay", "scene": [
+   {"bg": "apt", "h": 22, "who": [["june", "up"]], "cap": "Takeout on the floor, because June doesn't own a table, only a folding chair she uses for wrapping hands. She tells you about every poster on the wall, one fight at a time."},
+   {"bg": "apt", "h": 23, "who": [["june", "down"]], "say": [["june", "That one's the first Vasko fight. I don't hang the second."], ["june", "You're the only person I've had up here since the gym opened. I don't know what I'm doing with this part."], ["you", "Neither do I."], ["june", "Good. Then we're even."]]},
+   {"bg": "black", "cap": "She falls asleep mid-sentence about a southpaw she fought at nineteen. You pull the blanket over her and the cat settles on your feet. Cut."}
+  ]}
+ ],
+ "texts": [
+  {"id": "june_t_six", "when": {"st": 1}, "rep": 1, "text": "Six a.m. Don't make me come get you.", "need": "train", "what": "Train at the Iron Den", "due": 1, "win": {"fx": {"b": 2}, "r": "June's already got the round timer running when you walk in. \"Late,\" she says. You're four minutes early."}},
+  {"id": "june_t_bill", "when": {"st": 1, "seen": "june_bill"}, "text": "Power company called again. Don't send money. I'm just telling somebody.", "opts": [
+   {"t": "Send $100 anyway", "cost": 100, "fx": {"b": 5, "t": 3}, "r": "June: \"I said don't.\" An hour later: \"Thank you.\""},
+   {"t": "\"Want company?\"", "fx": {"b": 3}, "r": "June: \"No.\" Then: \"Bring coffee.\""},
+   {"t": "\"That's rough.\"", "fx": {"b": 1}, "r": "June: \"Yeah.\""}
+  ]},
+  {"id": "june_t_tasha", "when": {"st": 2}, "text": "Tasha asked if you're coming Saturday. I told her you're busy. Prove me wrong.", "need": "see_june", "what": "Show up for Tasha at the Iron Den", "due": 1, "win": {"fx": {"b": 3}, "r": "Tasha hits the pads for you like she's showing off, because she is. June pretends not to watch you watching."}},
+  {"id": "june_t_cat", "when": {"rom": [2, 3]}, "text": "Sugar Ray knocked your picture off my fridge. Twice. He's jealous. I'm not saying anything else.", "opts": [
+   {"t": "\"Tell him I'll bring treats.\"", "fx": {"b": 3}, "r": "June: \"He'll take a bribe. He's from this city.\""},
+   {"t": "\"Put it back up.\"", "fx": {"b": 4}, "r": "June: \"I did. Higher.\""}
+  ]},
+  {"id": "june_t_ice", "when": {"st": 2, "chance": 0.3}, "rep": 1, "text": "You looked slow this week. Ice your hands. Eat something green. Sleep. That's not a suggestion.", "opts": [
+   {"t": "\"Yes, coach.\"", "fx": {"b": 2, "en": 5}, "r": "June: \"Good.\" Then a thumbs up, which from June is a love letter."},
+   {"t": "\"I'm fine.\"", "fx": {"b": 1}, "r": "June: \"Everybody's fine until the third round.\""}
+  ]}
+ ],
+ "epi": [
+  {"when": {"flag": "june_banner_paid"}, "x": "June never mentions Lyle Banner's three hundred dollars. She doesn't have to. You're not allowed to hold the mitts for Tasha anymore."},
+  {"when": {"flag": "june_rematch"}, "x": "There's a photo over the Iron Den's office door of June and Renata Vasko, both bleeding, both laughing. Under it, in marker: NO DECISION."},
+  {"when": {"flag": "june_bailed"}, "x": "June's mugshot is taped up in the Iron Den office. She says it's to scare the kids. It's to remember who showed up."},
+  {"when": {"flag": "june_watched"}, "x": "June finally told Tasha what it feels like to lose. It took fourteen years and one videotape."}
+ ]
+}

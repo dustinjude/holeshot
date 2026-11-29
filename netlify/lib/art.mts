@@ -17,8 +17,12 @@
 // Both functions (art.mts serves, artmake.mts makes) and the test (tests/art.mjs) use this file. The store and the image
 // model are passed in, so the logic runs in the test without Netlify or the network.
 import { createHash } from "node:crypto";
+// The story scenes, one picture each, written out by build.mjs from src/city/lines/*.json (see SCENES below).
+import SCENES from "./scenes.json" with { type: "json" };
 
-export type Spec = { ar: "16:9" | "1:1"; p: string; from?: string };
+// from: the picture this one is made from (an edit of it). refs: more pictures given to the model alongside it, so a scene
+// can show the people of the city as they look in their own portraits.
+export type Spec = { ar: "16:9" | "1:1"; p: string; from?: string; refs?: string[] };
 
 // ---- how every picture should look ----
 const LOOK = "A photorealistic documentary photograph that could pass for a real photo taken on location: full-frame camera, 28mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
@@ -35,7 +39,7 @@ const again = (from: string, change: string): Spec => ({ ar: "16:9", from, p: `E
 const PLACES: Record<string, Spec> = {
   // home: the studio bare, the studio once there is furniture in it, the one-bedroom, the house on the lake
   "home0-day": place("Inside a cheap studio apartment above a laundromat: a bare mattress with a rumpled gray blanket on a scuffed wooden floor, two plastic milk crates used as a table with a takeout box on top, a duffel bag, an old cast-iron radiator under a tall window with bent blinds, stained plaster walls and a bare bulb on a cord. Through the window, flat rooftops and power lines.", "Late-morning sun slants through the blinds and stripes the floor."),
-  "home0-night": again("home0-day", "Make it night: the bare bulb is on and warm, orange streetlight comes through the blinds, and the rooftops outside are dark with a few lit windows."),
+  "home0-night": again("home0-day", "Make it night: the bare bulb is on and warm, orange streetlight comes through the blinds, and the rooftops outside are dark with a few lit windows. No neon signs, shop signs or lettering of any kind are visible outside."),
   "home0f-day": again("home0-day", "The tenant has made some money. Replace the mattress on the floor with a real bed on a simple wooden frame with a blue blanket, and add a small flat television on a low stand, a white refrigerator in the corner and a floor lamp. The radiator, window, walls and floor stay as they are."),
   "home0f-night": again("home0f-day", "Make it night: the floor lamp is on and warm, the television glows blue, orange streetlight comes through the blinds, and the rooftops outside are dark with a few lit windows."),
   "home1-day": place("Inside a modest one-bedroom apartment over a corner store: a worn burgundy sofa, a low coffee table, a patterned rug, a tall potted plant, a bookshelf, and a big window that looks down on a fenced asphalt basketball court across the street. Clean and lived in, nothing fancy.", "Soft afternoon light fills the room."),
@@ -51,26 +55,37 @@ const PLACES: Record<string, Spec> = {
   "court-party": again("court-night", "A block party has taken over the court: strings of warm bulbs run across the fence, a pickup truck with big speakers on its bed is parked at the edge, smoke rises from a barrel grill, and a crowd dances and stands around, seen from behind and from a distance so that no face can be made out."),
 
   // the bar is seen open at night first; by day it is shut
-  "bar-night": place("Inside a dark neighborhood dive bar called the Low End: a long scarred wooden bar with worn stools, shelves of bottles lit from below, an old jukebox glowing in the corner, a pool table at the back, red vinyl booths, and a pink neon sign on the wall that reads THE LOW END.", "Moody and hazy, lit only by neon and a few warm lamps."),
-  "bar-day": again("bar-night", "It is the middle of the day and the bar is shut: the neon and the lamps are off, stools stand upside down on the bar, a mop and bucket are on the floor, and hard daylight comes in through the propped-open front door with dust hanging in it. Nobody is there."),
+  "bar-night": place("Inside a dark neighborhood dive bar called the Low End: a long scarred wooden bar with worn stools, shelves of bottles lit from below, an old jukebox glowing in the corner, a pool table at the back, red vinyl booths, and a pink neon sign on the wall that reads THE LOW END. That is the only sign or lettering in the room: the other walls hold unlettered framed photographs, with no other neon, posters or notices.", "Nearly empty, with a few regulars far at the back seen from behind. Moody and hazy, lit only by neon and a few warm lamps."),
+  "bar-day": again("bar-night", "It is the middle of the day and the bar is shut: the neon and the lamps are off, the same round bar stools stand upside down on the bar top, a mop and bucket are on the floor, and hard daylight comes in through the propped-open front door with fine dust motes drifting in the beam of light, and no smoke, steam or mist. Nobody is there."),
 
-  "pawn-day": place("Inside a cramped pawn shop called Gold Line Pawn: glass display counters full of watches and gold jewelry, electric guitars hanging in a row on the wall, shelves of power tools and old stereos, a brass scale and a jeweler's loupe on the counter, a barred cashier's window, and gold lettering on the back wall that reads GOLD LINE PAWN.", "Fluorescent tubes overhead and daylight from a barred front window."),
+  "pawn-day": place("Inside a cramped pawn shop called Gold Line Pawn: glass display counters full of watches and gold jewelry, electric guitars hanging in a row on the wall, shelves of power tools and old stereos, a brass scale and a jeweler's loupe on the counter, a barred service window with plain glass and no lettering on it, and gold lettering on the back wall that reads GOLD LINE PAWN.", "Fluorescent tubes overhead and daylight from a barred front window."),
   "pawn-night": again("pawn-day", "Make it night, after closing: the overhead lights are off, one desk lamp and a small security monitor glow behind the counter, steel shutters are down over the front window, and the display cases are dark."),
 
-  "garage-day": place("Inside a small marine repair garage called Tommy's: three bays with the roll-up doors open to bright daylight, a sit-down jet ski with a plain unmarked hull and its engine cover off on a work stand in the middle bay, red tool chests, a cluttered workbench, a steel water test tank, an oil-stained concrete floor, and a hand-painted sign on the back wall that reads TOMMY'S.", "Daylight floods in through the open doors."),
+  "garage-day": place("Inside a small marine repair garage called Tommy's: three bays with the roll-up doors open to bright daylight, a modern three-seat sit-down personal watercraft, long and sleek with a plain unmarked white hull, a padded seat and handlebars, its engine hatch open, up on a work stand in the middle bay, red tool chests, a cluttered workbench, a steel water test tank, an oil-stained concrete floor, and a hand-painted sign on the back wall that reads TOMMY'S.", "Daylight floods in through the open doors."),
   "garage-night": again("garage-day", "Make it night, after closing: the roll-up doors are shut, one fluorescent tube over the workbench is on, and the rest of the shop is in shadow."),
 
   // the docks are seen at night first, when they are working; by day they are empty
-  "docks-night": place("A small freight dock at night: stacked steel shipping containers in faded colors, a yellow gantry crane, a corrugated cold-storage warehouse on the pier, wooden pilings, wet concrete, coiled rope and black water. Empty and a little menacing.", "Sodium lamps glow orange in a light fog."),
+  "docks-night": place("A small freight dock at night: stacked steel shipping containers in faded colors, a yellow gantry crane, a corrugated cold-storage warehouse on the pier, wooden pilings, wet concrete, coiled rope and black water. There are no signs, posts with signs, stencilled numbers or lettering anywhere: plain unmarked containers and walls. Empty and a little menacing.", "Sodium lamps glow orange in a light fog."),
   "docks-day": again("docks-night", "Make it the middle of the day: flat hard sunlight, heat haze over the concrete, the lamps off, the water gray-green, and nobody around."),
 
   "gym-day": place("Inside an old boxing gym called the Iron Den: a ring with red and white ropes, heavy bags hanging on chains, a speed bag, cracked mirrors, a rack of gloves, worn mats, and brick walls with big hand-painted letters that read IRON DEN.", "Dusty daylight from high windows and a few fluorescent tubes."),
   "gym-night": again("gym-day", "Make it night: the high windows are black and the room is lit by fluorescent tubes, hard and a little green."),
   "gym-fight": place("The basement of a boxing gym on fight night: a boxing ring under one hard overhead light, a packed crowd in shadow pressed around it and seen from behind so that no face can be made out, hands in the air, haze hanging in the light. The ring is empty between bouts.", "Everything outside the ring light falls off into darkness."),
 
-  "lake-day": place("A concrete boat launch ramp on a wide lake: a floating dock beside the ramp, an old pickup truck with an empty jet ski trailer backed down to the water, a line of orange racing buoys laid out across the water, low brown hills on the far shore and a big sky.", "Bright, clear late-morning sun and glitter on the water."),
+  "lake-day": place("A concrete boat launch ramp on a wide lake: a floating dock beside the ramp, an old unbadged pickup truck backed straight down the ramp with an empty jet ski trailer hitched in line behind it, its wheels at the water's edge, a line of orange racing buoys laid out across the water, low brown hills on the far shore and a big sky. There are no signs or lettering anywhere.", "Bright, clear late-morning sun and glitter on the water."),
   "lake-night": again("lake-day", "Make it night: moonlight on calm black water, one lamp on a pole at the top of the ramp, the truck gone, nobody there."),
   "lake-race": again("lake-day", "It is race day: pop-up canopy tents in bright colors line the shore, strings of pennant flags run between poles, jet skis sit on stands at the waterline, a checkered flag hangs from a pole, more buoys mark out a course, and a crowd watches from the shore, small and distant."),
+  // places off the map, where dates and missions happen (SETS in src/city/cut.js)
+  "pier-night": place("A long wooden fishing pier running out over dark water from a waterfront city: worn planks, a wooden railing, a few empty benches, and strings of warm bulbs on posts along the rail, with the city's lights across the water.", "Late evening, lit by the string lights and a low moon."),
+  "rest-night": place("Inside a small family-run restaurant called Marisol's: a handful of tables with white cloths and candles in glass, a wine rack on a brick wall, a big front window onto a quiet street, and a small painted sign above the kitchen door that reads MARISOL'S.", "Evening, lit warm by candles and a few pendant lamps."),
+  "truck-night": place("A white food truck with a red awning parked at a city curb, its serving window lit up, strings of bulbs running from the truck to a lamp post, two folding tables with plastic chairs on the sidewalk, and a sandwich board with no writing on it.", "Night, lit by the truck's window and the string lights."),
+  "roof-night": place("The flat tar roof of an old apartment building: a low brick parapet, a wooden water tower, two folding chairs and a cooler, a string of bulbs, and the lit windows of the city spreading out below toward the water.", "Night, clear, a few stars."),
+  "river-night": place("A wide, slow river under a steel railroad truss bridge: dark water with a long pale wake curving across it, concrete bridge piers, overgrown banks and a few distant lights.", "Night, moonlight on the water and one work light under the bridge."),
+  "county-day": place("Inside a county jail holding cell: pale painted cinderblock walls, a steel bench bolted to the wall, a heavy barred door, and a scuffed concrete floor. Empty.", "Hard fluorescent light from a caged fixture."),
+  "boat-night": place("Inside the cabin of an old wooden houseboat: wood-paneled walls, two round portholes, a narrow cot made up tight, a fold-down table with a desk lamp, a steel medical cabinet and a first-aid kit, a kettle on a two-burner stove, and books stacked everywhere.", "Night, lit by the lamp, with dark water outside the portholes."),
+  "office-day": place("A worn city police squad room: rows of metal desks with old computer monitors, stacks of case folders, a coffee machine, tall windows with venetian blinds, a corkboard of pinned papers too small to read, and a water cooler. Nobody at the desks.", "Flat daylight through the blinds and fluorescent tubes."),
+  "alley-night": place("A narrow city alley between brick buildings: a green dumpster, a rusted fire escape, puddles on cracked asphalt, steam from a grate, and one caged bulb over a back door.", "Night, wet, lit by the single bulb and a distant streetlight."),
+  "apt-night": place("Inside a small, lived-in city apartment: a worn orange sofa with cushions, a record player on a crate of records, plants on the windowsill, a big window looking out over lit apartment windows, a floor lamp, and small lights pinned along a shelf.", "Night, warm lamp light."),
   "lake-boat": again("lake-day", "A boat show has set up: new speedboats and jet skis sit on trailers along the shore under white tents, strings of flags run overhead, and families walk between them, small and distant."),
 };
 
@@ -78,7 +93,7 @@ const PLACES: Record<string, Spec> = {
 // Each is invented, and an adult with a stated age. who is what the camera sees; face is how they look when nothing much is
 // going on; behind is what is out of focus at their back. The eight people of the city (those in cast.json) also get a picture
 // for each of the other three moods, made by editing the first so the face stays the same person.
-type Sitter = { who: string; g: "her" | "him"; face?: string; behind: string; moods?: boolean };
+type Sitter = { who: string; g: "her" | "him"; face?: string; behind: string; moods?: boolean; up?: string };
 const PEOPLE: Record<string, Sitter> = {
   rosa: { g: "her", moods: true, who: "a woman of 58 with warm brown skin, dark hair with one gray streak pulled back in a bun, reading glasses, small gold stud earrings, and a cream apron over a red blouse", face: "level and no-nonsense, with the hint of a dry half-smile", behind: "the counter and red stools of a diner in warm light" },
   nia: { g: "her", moods: true, who: "a Black woman of 28 with a full head of natural dark curls, gold hoop earrings, a black T-shirt and a white bar towel over one shoulder", behind: "a dim bar with pink and amber neon" },
@@ -86,11 +101,18 @@ const PEOPLE: Record<string, Sitter> = {
   marcus: { g: "him", moods: true, who: "a Black man of 25 with a short fade haircut, a goatee and one small stud earring, wearing a blue long-sleeved race jersey with white shoulders and no lettering", behind: "a boat ramp and a lake in bright sun" },
   sal: { g: "him", moods: true, who: "a man of 62 with olive skin, slicked-back dark hair going gray at the temples, clean-shaven, in a charcoal suit, white shirt and dark gold tie", behind: "the shelves of a pawn shop" },
   june: { g: "her", moods: true, who: "a woman of 41 with a lean, strong boxer's build, straight black hair in a tight ponytail and a thin old scar through her left eyebrow, wearing a purple athletic tank top", behind: "a boxing gym with heavy bags" },
-  tommy: { g: "him", moods: true, who: "a white man of 68 with a weathered face and a gray beard, a faded plain blue ball cap, and a gray mechanic's work shirt with a red shop rag over one shoulder", behind: "a marine repair garage" },
+  // his first smiling picture barely smiled, so his asks for more
+  tommy: { g: "him", moods: true, up: "a broad, open grin with the teeth showing and deep crinkles at the eyes, unmistakably happy, as if an old friend has just walked in", who: "a white man of 68 with a weathered face and a gray beard, a faded plain blue ball cap, and a gray mechanic's work shirt with a red shop rag over one shoulder", behind: "a marine repair garage" },
   kow: { g: "him", moods: true, who: "a white man of 51 with a tired, decent face and a brown mustache, wearing a dark navy police uniform shirt and a peaked police cap with a plain metal badge that has no words on it", behind: "a city street in morning light" },
-  reyes: { g: "her", who: "a Latina woman of 34 with dark hair in a low bun under a peaked police cap with a plain metal badge that has no words on it, wearing a dark navy police uniform shirt", face: "stern and by the book", behind: "a city street at dusk with red and blue lights" },
+  lena: { g: "her", moods: true, who: "a woman of 31 with light brown skin, dark hair shaved short on one side and longer on top, small gold hoop earrings, and a worn black leather jacket over a gray T-shirt", behind: "a marina at dusk with boats tied up" },
+  fitz: { g: "him", moods: true, who: "a white man of 44 with a freckled face, messy copper-red hair going thin, a quick crooked grin, and a faded green hooded sweatshirt", behind: "a city basketball court in afternoon sun" },
+  pike: { g: "her", moods: true, who: "a woman of 57 with tan skin, graying brown hair pinned up in a neat bun, rimless reading glasses, small pearl stud earrings, and a dark plum suit jacket over a white blouse", behind: "a busy diner counter" },
+  theo: { g: "him", moods: true, who: "a Black man of 33 with short twisted hair, a neat short beard, a sun-faded teal T-shirt, and a lanyard with no writing on it", behind: "a floating dock on a lake in bright sun" },
+  benny: { g: "him", moods: true, who: "a Latino man of 39, broad and round-faced, with a thick black mustache, a red cap worn backwards, and a white apron over a dark green T-shirt", behind: "the lit serving window of a food truck at night" },
+  hale: { g: "him", moods: true, who: "a white man of 57 with a trimmed gray beard, short gray hair, wire reading glasses pushed up on his head, and a rumpled blue-gray button-up shirt with the sleeves rolled", behind: "the cabin of an old wooden houseboat with a lamp" },
+  reyes: { g: "her", moods: true, who: "a Latina woman of 34 with dark hair in a low bun under a peaked police cap with a plain metal badge that has no words on it, wearing a dark navy police uniform shirt", face: "stern and by the book", behind: "a city street at dusk with red and blue lights" },
   vance: { g: "him", who: "a pale white man of 48 with neat dark hair, clean-shaven, wearing a camel overcoat over a black turtleneck", face: "calm and cold, faintly amused", behind: "a foggy freight dock at dusk" },
-  carol: { g: "her", who: "a white woman of 61 with a gray bob haircut, wearing a white dress shirt, a black bow tie and a burgundy vest, the clothes of a card dealer", face: "stony, giving nothing away", behind: "a dim back room and a green felt card table" },
+  carol: { g: "her", moods: true, who: "a white woman of 61 with a gray bob haircut, wearing a white dress shirt, a black bow tie and a burgundy vest, the clothes of a card dealer", face: "stony, giving nothing away", behind: "a dim back room and a green felt card table" },
   ia: { g: "her", who: "a woman of 45 with a dark chin-length bob, wearing a gray suit jacket, a white shirt and a dark tie", face: "guarded and professional", behind: "a plain gray office" },
   // the crew is nobody in particular: a hood, a streetlight, and most of the face left in shadow
   crew: { g: "him", who: "a man of 27 in a dark hoodie with the hood up, lit from above by one streetlight so that hard shadow hides most of his face and only the jaw, the mouth and a glint of the eyes catch the light", face: "set and unfriendly", behind: "a city alley at night" },
@@ -101,11 +123,69 @@ export const MOODS: Record<string, string> = {
   cold: "cold and unwelcoming: a hard flat stare, jaw set, no trace of a smile",
 };
 
+// ---- the story scenes ----
+// A cutaway in the city (src/city/cut.js) is a run of panels. Each story beat and each date gets one photograph: the place
+// (its own photograph, given as the first picture) with the people in it (their portraits, given after it), doing what the
+// panel says. build.mjs picks the panel and writes scenes.json: {key: {from, who: [[person, mood]], what, night}}. The player
+// is never in the picture: the camera is their eyes. The written text has passed tools/lines-check.mjs (adults, nothing
+// sexual, no real people or brands); the prompt says it again.
+const SLOOK = "A photorealistic film still from a crime drama, shot on location: full-frame cinema camera, 35mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
+const SRULES = "Everyone in the picture is an invented adult, fully clothed, and nothing in it is sexual or suggestive. Not a real person and not a lookalike of anyone famous. No brand names, logos, license plates or watermarks, and no readable text other than a sign already in the place. Wide 16:9 frame.";
+const FEEL: Record<string, string> = { up: "warm and smiling", flat: "calm, a little guarded", down: "worried and worn out", cold: "cold and hostile" };
+type Scene = { from: string; of?: string; who: [string, string][]; what: string; night: boolean };
+const SC = SCENES as unknown as Record<string, Scene>;
+const EYES = `The camera is the eyes of the person they are with, who is not in the picture: where the words say "you", that is the camera, so never show that person, their face, hands or body.`;
+
+// ---- everyday conversations ----
+// Walking up to someone where they usually are: one wide photograph of them there, looking at you, and one for each mood
+// made by editing it, so the room and the person hold still while the face changes. from is the place's photograph at the
+// hours they keep; doing is what they are in the middle of. The city shows these in an ordinary conversation at that place.
+const TALK: Record<string, { from: string; doing: string }> = {
+  rosa: { from: "diner-day", doing: "standing behind the diner counter with a glass coffee pot in one hand" },
+  kow: { from: "diner-day", doing: "sitting alone in a booth with a mug of coffee and a folded newspaper in front of him" },
+  nia: { from: "bar-night", doing: "standing behind the bar drying a glass with a white towel" },
+  dex: { from: "docks-night", doing: "standing by a stack of crates with a clipboard under one arm" },
+  marcus: { from: "lake-day", doing: "leaning on the tailgate of a pickup truck at the top of the boat ramp with his arms folded" },
+  sal: { from: "pawn-day", doing: "standing behind the glass counter with a jeweler's loupe in his hand" },
+  june: { from: "gym-day", doing: "leaning on the ropes of the boxing ring with hand wraps on" },
+  tommy: { from: "garage-day", doing: "wiping his hands on a shop rag beside a workbench" },
+  lena: { from: "docks-night", doing: "sitting on a mooring bollard with her boots up on a crate" },
+  fitz: { from: "court-day", doing: "sitting on the bench at the edge of the court with a paper cup in his hand" },
+  carol: { from: "bar-night", doing: "sitting at a small table at the back, squaring a deck of playing cards" },
+  reyes: { from: "diner-day", doing: "standing at the counter writing in a small notebook, a paper coffee cup beside her" },
+  pike: { from: "diner-day", doing: "sitting in a booth with open case files spread on the table and a plate of pie pushed aside" },
+  theo: { from: "lake-day", doing: "crouching on the dock coiling a rope, a small video camera beside him" },
+  benny: { from: "court-day", doing: "leaning out of the serving window of a small white food truck parked at the edge of the court" },
+  hale: { from: "docks-night", doing: "sitting on a folding chair on the dock beside an old houseboat, with a worn leather doctor's bag at his feet" },
+};
+
 export const CATALOG: Record<string, Spec> = { ...PLACES };
 for (const [k, s] of Object.entries(PEOPLE)) {
   CATALOG[k + "-flat"] = { ar: "1:1", p: `${PLOOK} The subject is ${s.who}. Expression: ${s.face || "neutral and watchful, mouth closed"}. Behind ${s.g}, out of focus: ${s.behind}. ${PRULES}` };
   if (s.moods) for (const [m, look] of Object.entries(MOODS))
-    CATALOG[k + "-" + m] = { ar: "1:1", from: k + "-flat", p: `Edit this portrait. It must stay the same invented person: the same face, age, skin, hair, clothes, background, framing and light. Change only the expression: ${look}. Keep it photorealistic, like the next frame from the same camera. ${PRULES}` };
+    CATALOG[k + "-" + m] = { ar: "1:1", from: k + "-flat", p: `Edit this portrait. It must stay the same invented person: the same face, age, skin, hair, clothes, background, framing and light. Change only the expression: ${m === "up" && s.up || look}. Keep it photorealistic, like the next frame from the same camera. ${PRULES}` };
+}
+for (const [k, t] of Object.entries(TALK)) {
+  const s = PEOPLE[k], they = s.g === "her" ? "she" : "he", their = s.g === "her" ? "her" : "his";
+  CATALOG["t-" + k + "-flat"] = { ar: "16:9", from: t.from, refs: [k + "-flat"],
+    p: `${SLOOK} ${WORLD} The place is the one in the first picture: keep it the same place, seen from a natural angle, ${/-night$/.test(t.from) ? "at night" : "by day"}. The person is the one in picture 2: keep exactly the same face, age, skin, hair and clothes. ${they[0].toUpperCase() + they.slice(1)} is ${t.doing}, seen from the waist up a few steps away, and has just looked up at the camera. The camera is the eyes of someone who has walked up to talk, who is not in the picture. ${their[0].toUpperCase() + their.slice(1)} expression is ${s.face || "neutral and watchful, mouth closed"}. Nobody else is close by. ${SRULES}` };
+  for (const [m, look] of Object.entries(MOODS))
+    CATALOG["t-" + k + "-" + m] = { ar: "16:9", from: "t-" + k + "-flat", p: `Edit this film still. It must stay the same place and the same invented person: the same face, age, skin, hair, clothes, pose, framing and light. Change only the expression: ${m === "up" && s.up || look}. Keep it photorealistic, like the next frame from the same camera. ${SRULES}` };
+}
+const person = ([k, m]: [string, string], i: number) => `The ${["first", "second", "third"][i]} person is the one in picture ${i + 2}: keep exactly the same face, age, skin, hair and clothes; here ${PEOPLE[k].g === "her" ? "she" : "he"} looks ${FEEL[m] || FEEL.flat}.`;
+// establishing shots first, so that every picture comes after the one it is made from
+for (const [key, sc] of Object.entries(SC).sort((a, b) => +!!a[1].of - +!!b[1].of)) {
+  // the crew is nobody in particular, so its portrait is not given: strangers are drawn as the words describe them
+  const who = sc.who.filter(([k]) => PEOPLE[k] && k !== "crew").slice(0, 3);
+  if (!CATALOG[sc.from] || sc.of && !SC[sc.of]) continue;
+  const people = who.map(person).join(" ") || "None of the city's regulars is in this shot.";
+  const refs = who.map(([k]) => k + "-flat");
+  // the establishing shot of a scene is made from the place; a later panel is made from that shot, so the scene holds together
+  CATALOG[key] = !sc.of
+    ? { ar: "16:9", from: sc.from, refs,
+      p: `${SLOOK} ${WORLD} The place is the one in the first picture: keep it the same place, seen from a natural angle, ${sc.night ? "at night" : "by day"}. ${people} ${EYES} Anyone else the words mention is drawn as they describe. What is happening: ${sc.what} ${SRULES}` }
+    : { ar: "16:9", from: sc.of, refs,
+      p: `${SLOOK} Make another shot from the same scene as the first picture, a little later: the same place, the same time of day and light, and anyone who appears in both wearing the same clothes. The camera may have moved. ${people} ${EYES} Anyone else the words mention is drawn as they describe. Someone who is in the first picture but not in these words has left. What is happening now: ${sc.what} ${SRULES}` };
 }
 
 // A picture's tag is a short hash of everything that decides what it looks like: its own words and, for an edited picture,
@@ -117,13 +197,13 @@ export function tagOf(key: string): string {
   if (!Object.hasOwn(CATALOG, key)) throw new Error("no such picture: " + key);
   if (TAGS[key]) return TAGS[key];
   const s = CATALOG[key];
-  return (TAGS[key] = createHash("sha256").update([VER, s.ar, s.p, s.from ? tagOf(s.from) : ""].join("|")).digest("hex").slice(0, 10));
+  return (TAGS[key] = createHash("sha256").update([VER, s.ar, s.p, s.from ? tagOf(s.from) : "", ...(s.refs || []).map(tagOf)].join("|")).digest("hex").slice(0, 10));
 }
 const idOf = (key: string) => key + "." + tagOf(key);
 
 // ---- the image model ----
 export type Img = { type: string; data: Uint8Array; model?: string };
-export type Gen = (spec: Spec, base?: Img) => Promise<Img>;
+export type Gen = (spec: Spec, base?: Img, refs?: Img[]) => Promise<Img>;
 // Thrown by a Gen. soft means the attempt cost nothing and says nothing about the prompt (the gateway was busy, away, or
 // refused the request outright), so it is not counted against the picture. What is counted is an answer that was paid for
 // and had no picture in it.
@@ -156,9 +236,9 @@ export function gemini(env: Env, fetchFn: typeof fetch = fetch): Gen {
       return found.length > 0;
     } catch { return false; }
   };
-  return async (spec, base) => {
+  return async (spec, base, refs) => {
     const parts: any[] = [];
-    if (base) parts.push({ inlineData: { mimeType: base.type, data: Buffer.from(base.data).toString("base64") } });
+    for (const im of [base, ...(refs || [])]) if (im) parts.push({ inlineData: { mimeType: im.type, data: Buffer.from(im.data).toString("base64") } });
     parts.push({ text: spec.p });
     // How the picture's shape and size are asked for, from the full form down to the plainest, for a model that refuses one:
     // 2 names the shape and the size (1K: about a thousand pixels on the short side), 1 the shape only, 0 neither (the prompt
@@ -219,7 +299,8 @@ export async function manifest(store: any, on: boolean, now = Date.now()): Promi
   const live = new Set<string>(), dead = new Set<string>();
   for (const key of locked) { const l = await store.get("lock/" + idOf(key), { type: "json" }); if (l && now - (l.t || 0) < LOCK_MS) live.add(key); }
   for (const key of failed) { const f = await store.get("fail/" + idOf(key), { type: "json" }); if (f && f.n >= STRIKES && now - f.t < REST_MS) dead.add(key); }
-  const up = (key: string, set: Set<string>): boolean => set.has(key) || (!!CATALOG[key].from && up(CATALOG[key].from as string, set));
+  const deps = (key: string) => [CATALOG[key].from, ...(CATALOG[key].refs || [])].filter(Boolean) as string[];
+  const up = (key: string, set: Set<string>): boolean => set.has(key) || deps(key).some(k => up(k, set));
   const rest = Object.keys(CATALOG).filter(k => !ready[k]);
   const note = await store.get("note", { type: "json" });   // the latest failure, if it is from the last hour
   // rest is every picture not made yet, in the order they should be made (a picture after the one it is edited from)
@@ -246,15 +327,17 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
   const { store } = d, now = d.now ?? Date.now(), spec = CATALOG[key], tag = tagOf(key), id = idOf(key);
   if (await store.getMetadata("img/" + id)) return out(200, { ok: true, key, tag });
   if (!d.on) return out(503, { error: "off" });
-  let base: Img | undefined;
-  if (spec.from) {
-    const got = await store.getWithMetadata("img/" + idOf(spec.from), { type: "arrayBuffer" });
-    if (!got) {   // make the picture this one is edited from, and let the city ask again for this one
-      const r = await make(spec.from, d);
+  // what it is made from, and its references: any that do not exist yet are made first, one per call, and the city asks again
+  const need: Img[] = [];
+  for (const dep of [spec.from, ...(spec.refs || [])].filter(Boolean) as string[]) {
+    const got = await store.getWithMetadata("img/" + idOf(dep), { type: "arrayBuffer" });
+    if (!got) {
+      const r = await make(dep, d);
       return r.body.ok ? out(200, { ok: false, again: true, key: r.body.key, tag: r.body.tag }) : r;
     }
-    base = { type: String(got.metadata?.type || "image/png"), data: new Uint8Array(got.data) };
+    need.push({ type: String(got.metadata?.type || "image/png"), data: new Uint8Array(got.data) });
   }
+  const base = spec.from ? need.shift() : undefined;
   const fail = await store.get("fail/" + id, { type: "json" });
   if (fail && fail.n >= STRIKES && now - fail.t < REST_MS) return out(410, { error: "gone" });
   // one maker at a time: the lock is taken only if nobody holds it, or if the holder is long past the time a function may run
@@ -267,7 +350,7 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
     if (!took) return out(200, { ok: false, wait: 8 });
   }
   try {
-    const img = await d.gen(spec, base);
+    const img = await d.gen(spec, base, need.length ? need : undefined);
     const bytes = img.data.buffer.slice(img.data.byteOffset, img.data.byteOffset + img.data.byteLength) as ArrayBuffer;   // Blobs takes an ArrayBuffer
     await store.set("img/" + id, bytes, { metadata: { type: img.type, model: img.model || "", at: new Date(now).toISOString() }, onlyIfNew: true });
     return out(200, { ok: true, key, tag, made: true });
@@ -285,9 +368,10 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
   }
 }
 
-// Makes a picture and, first, whatever it is edited from (two edits deep at most).
+// Makes a picture and, first, whatever it is made from: a scene needs its place and up to three portraits, each of which may be
+// an edit itself, so it keeps going for up to eight pictures in one call.
 export async function makeAll(key: string, d: { store: any; gen: Gen; on: boolean; now?: number }): Promise<Out> {
   let r = await make(key, d);
-  for (let i = 0; i < 3 && r.body.again; i++) r = await make(key, d);
+  for (let i = 0; i < 8 && r.body.again; i++) r = await make(key, d);
   return r;
 }

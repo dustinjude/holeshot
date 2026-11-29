@@ -1,0 +1,5743 @@
+{
+ "x-001aae91": {
+  "from": "lake-night",
+  "who": [
+   [
+    "marcus",
+    "flat"
+   ],
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Later, with the coals going grey, Marcus sits on the tailgate between you and his cousin and looks at the dark water like it's a map.",
+  "night": true
+ },
+ "x-00ceec78": {
+  "from": "alley-night",
+  "who": [
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "A guy on a bike swerves up beside you, slaps a fat envelope into your hand, says from Teddy, he says you know, and is gone around the corner. You do not know Teddy. The envelope holds two hundred dollars and a phone number on the flap.",
+  "night": true
+ },
+ "x-00d94646": {
+  "from": "diner-day",
+  "of": "x-f5e7374a",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "The woman on the next stool watched it too. Patrol uniform, hair pinned flat, a black coffee she hasn't touched.",
+  "night": false
+ },
+ "x-00fb774f": {
+  "from": "truck-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Two plates, one bench, and an argument about whether you can rate tacos the way he rates sunsets.",
+  "night": true
+ },
+ "x-015b02e3": {
+  "from": "lake-day",
+  "of": "x-8167d5d1",
+  "who": [
+   [
+    "tommy",
+    "up"
+   ],
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "One lap. Wide on turn one, wider on turn two, and down the back straight he's standing up and yelling something nobody can hear. Marcus is filming it on his phone and yelling too.",
+  "night": false
+ },
+ "x-02cb4359": {
+  "from": "lake-day",
+  "of": "x-38869e21",
+  "who": [
+   [
+    "theo",
+    "up"
+   ],
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "Marcus idles out beside him the whole way, yelling the dumbest encouragement you've ever heard. Theo rides two laps of the practice loop. Back at the dock Marcus claims he has something in his eye.",
+  "night": false
+ },
+ "x-042b227b": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ],
+   [
+    "sal",
+    "up"
+   ]
+  ],
+  "what": "Gold Line's back room. Under a tarp: two deep fryers, a flat-top, a steam table and a neon sign that says STARLITE GRILL with the S burned out. Sal stands in front of it like a museum guard.",
+  "night": false
+ },
+ "x-0476f00e": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "down"
+   ]
+  ],
+  "what": "Marcus is sitting on his ski at the bottom of the ramp with the engine off and the tryout flyer in his hand, folded so many times it's soft as cloth.",
+  "night": false
+ },
+ "x-04a4a99a": {
+  "from": "court-day",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "A fruit cart on the corner. A tall tired man in a cardigan is turning oranges over one at a time like he's reading charts. Hale. This one's bruised to the pith, he tells the vendor, kindly, the way he'd tell you about a fracture. He has nine. He wants twelve.",
+  "night": false
+ },
+ "x-04ceadf9": {
+  "from": "river-night",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Reyes climbs on behind you in a borrowed life vest buckled to the last strap. The river is flat and black under the rail bridge.",
+  "night": true
+ },
+ "x-04ef7218": {
+  "from": "bar-night",
+  "who": [
+   [
+    "carol",
+    "cold"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "Lyle Pruitt is seventy, tanned the color of a good handbag, a ring on four fingers. He sits at the felt like he owns it and orders a drink Carol has to fetch herself.",
+  "night": true
+ },
+ "x-04ffb6fa": {
+  "from": "river-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Little Mercy slides off her blocks and into the water like she's been holding her breath for two years. The diesel coughs twice and catches. Upriver, by the rail bridge, a Harbor Patrol light is sweeping slow across the water.",
+  "night": true
+ },
+ "x-065f6d13": {
+  "from": "gym-night",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ],
+   [
+    "june",
+    "cold"
+   ]
+  ],
+  "what": "Kowalski's in the Iron Den doorway in a windbreaker, which on him looks more like a uniform than the uniform does. June sees him and points at the door with a focus mitt.",
+  "night": true
+ },
+ "x-066dc79c": {
+  "from": "alley-night",
+  "who": [],
+  "what": "The man on Ninth pays before you finish your first sentence. On the walk back Carmine takes off his sunglasses for the first time. He had a kid's drawing on his fridge. Do you think about that? You tell him the truth. He's quiet the whole way.",
+  "night": false
+ },
+ "x-06c4d523": {
+  "from": "boat-night",
+  "of": "x-54c060cd",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "They let me finish. That's never happened. One of them wrote something down and underlined it twice. The letter comes in a few days. Doctors are cowards about their own results.",
+  "night": true
+ },
+ "x-06dee10f": {
+  "from": "roof-night",
+  "of": "x-4d27e582",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Somewhere around the lymph nodes she stops answering and just looks at the city. The water tower creaks. She tucks the cards into your pocket.",
+  "night": true
+ },
+ "x-08040899": {
+  "from": "bar-night",
+  "of": "x-2a21d14d",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Ten years behind this bar and nobody's ever made me a drink. Not once. Isn't that funny? Not really. No. It isn't.",
+  "night": true
+ },
+ "x-086130e9": {
+  "from": "pier-night",
+  "of": "x-3e67ce57",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "At the far end she finally stops, breathing easy, looking at the string lights in the water.",
+  "night": true
+ },
+ "x-08d4309f": {
+  "from": "river-night",
+  "of": "x-2b94d050",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "You go slow. Then less slow. By the second bridge she's laughing into your back and yelling Faster like it's a combination.",
+  "night": true
+ },
+ "x-09262ad9": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "cold"
+   ],
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "Marcus and Theo are on the dock, not quite yelling. Marcus is holding a letter folded so many times it's gone soft. Theo's letter. It fell out of the camera bag.",
+  "night": false
+ },
+ "x-09ead862": {
+  "from": "apt-night",
+  "who": [
+   [
+    "lena",
+    "down"
+   ]
+  ],
+  "what": "Bad day. Lena doesn't say why and you don't ask. She puts on an old bank-job movie and critiques every getaway in it.",
+  "night": true
+ },
+ "x-0a36e273": {
+  "from": "truck-night",
+  "of": "x-fbe02370",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "She eats standing up with hot sauce on everything, talking with her mouth full about the generator, the truck's bad alternator, the salsa, you.",
+  "night": true
+ },
+ "x-0b2e4c48": {
+  "from": "apt-night",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Theo's apartment is a mattress, a bike trainer for the knee, and a wall of hard drives with masking tape labels. ROUND 1. ROUND 2. THE ADMIRAL. YOU.",
+  "night": true
+ },
+ "x-0b47d133": {
+  "from": "lake-day",
+  "of": "x-f4c8e934",
+  "who": [
+   [
+    "marcus",
+    "down"
+   ],
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Marcus watches it again. And again. Then he closes the laptop very gently.",
+  "night": false
+ },
+ "x-0b7708e1": {
+  "from": "docks-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "A woman in a leather jacket is sitting on a bollard at the end of the docks, boots up, watching you tie off your ski. She's been watching a while.",
+  "night": true
+ },
+ "x-0d025c4a": {
+  "from": "docks-night",
+  "who": [
+   [
+    "lena",
+    "down"
+   ]
+  ],
+  "what": "Lena's at the end of the pier with binoculars much nicer than her jacket. She hands them over without a word. Across the water, on the lawn at Pell Harbor Marina, a wooden shrimp boat sits on blocks with flower boxes along her rail.",
+  "night": true
+ },
+ "x-0d4480fa": {
+  "from": "lake-day",
+  "of": "x-38869e21",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "So find out. June says the knee's fine. June says it's my head. June is very annoying when she's right.",
+  "night": false
+ },
+ "x-0d6f0ec6": {
+  "from": "river-night",
+  "of": "x-ff249615",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "By the rail bridge he's screaming. By the second bend he's screaming happily. When you cut the engine under the bridge he's laughing so hard he gets the hiccups.",
+  "night": true
+ },
+ "x-0e01f990": {
+  "from": "gym-night",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "Everybody's gone. June has rolled a TV on a cart out of the office and is staring at a videotape like it might bite. The label says VASKO II in her handwriting.",
+  "night": true
+ },
+ "x-0e815acc": {
+  "from": "lake-night",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ],
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "It's the whole season, from the dock. Every round. The crowd boos Marcus on cue and Marcus bows. Then the reel slows down, and for one long minute it's just you, getting better.",
+  "night": true
+ },
+ "x-0e9ca06e": {
+  "from": "lake-day",
+  "of": "x-fd3bb3c2",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "He doesn't lift at a hundred feet. Not this time. He takes you by a full length, and the scout writes for a long time. On the ramp Marcus grabs your head in both hands and yells something nobody can make out.",
+  "night": false
+ },
+ "x-0f578d1f": {
+  "from": "river-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Theo drives tonight. You hold on. He takes the river easy, then not easy at all, carving long S's through the black water under the bridge lights.",
+  "night": true
+ },
+ "x-0f60e5b2": {
+  "from": "bar-night",
+  "who": [
+   [
+    "carol",
+    "down"
+   ]
+  ],
+  "what": "Three in the morning. The game's gone home. Carol's at the felt with Sal's cash box and a pencil she never uses, because she never writes anything down.",
+  "night": true
+ },
+ "x-108d44ca": {
+  "from": "lake-day",
+  "of": "x-09262ad9",
+  "who": [
+   [
+    "marcus",
+    "flat"
+   ],
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "It takes an hour and most of a cooler. At the end, Marcus walks back down the dock and hands Theo his letter, folded the right way.",
+  "night": false
+ },
+ "x-11ae83fb": {
+  "from": "pier-night",
+  "of": "x-fd23e2c0",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "You walk him to the end on your arm like an old man at a wedding. He narrates every board. At the end he looks down at the water, very pale and very proud.",
+  "night": true
+ },
+ "x-11b08b52": {
+  "from": "diner-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Officer Reyes slides into the booth across from you at Lucky's, sets a notebook on the table and doesn't open it.",
+  "night": false
+ },
+ "x-11b4898b": {
+  "from": "pier-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes walks you out on the city pier on her day off. Halfway down, an old man in a canvas hat sits on an upside-down bucket, with a rod and a second bucket that's empty.",
+  "night": false
+ },
+ "x-11b79ad5": {
+  "from": "diner-day",
+  "of": "x-65906117",
+  "who": [
+   [
+    "rosa",
+    "down"
+   ]
+  ],
+  "what": "Frank was not just leaving. Frank is broke, the boat won't sell, and Frank has an idea: Rosa buys it back. For her mother. Three thousand, cash, by Friday.",
+  "night": false
+ },
+ "x-11bff23c": {
+  "from": "roof-night",
+  "of": "x-259bea9a",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "From the catwalk you can see every light on the water. She names them for you: the Lake, the shrimp dock, the Second Wind three miles out, lit up like a birthday cake.",
+  "night": true
+ },
+ "x-125b2073": {
+  "from": "diner-night",
+  "of": "x-eaf4a2f2",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "You stall it four times. On the fifth you get it rolling and she whoops so loud a light comes on upstairs. She laughs with her forehead on the dashboard.",
+  "night": true
+ },
+ "x-1287e68e": {
+  "from": "diner-day",
+  "who": [
+   [
+    "kow",
+    "down"
+   ]
+  ],
+  "what": "Kowalski's coffee has a skin on it. Rosa sets a slice of pie in front of him without being asked and walks away. Today's the day, apparently.",
+  "night": false
+ },
+ "x-12c09574": {
+  "from": "river-night",
+  "of": "x-20db6927",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "You eat them sitting on the ski in the dark under the bridge, drifting, the freight trains going over. He's quiet for once.",
+  "night": true
+ },
+ "x-1325c9fc": {
+  "from": "garage-day",
+  "who": [
+   [
+    "tommy",
+    "flat"
+   ]
+  ],
+  "what": "In the back corner of bay two, under a tarp and a lot of dust, there's a race hull. Narrow, mean, a number 7 in hand-cut vinyl on the side.",
+  "night": false
+ },
+ "x-13645f7c": {
+  "from": "truck-night",
+  "of": "x-369ea8b5",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "She watches him take his food and walk off down the block. She doesn't follow. She doesn't finish the taco either.",
+  "night": true
+ },
+ "x-1390ba1c": {
+  "from": "diner-day",
+  "who": [
+   [
+    "pike",
+    "up"
+   ]
+  ],
+  "what": "Two days later, Lucky's. Pike has ordered two slices and pushes one across without a word. On the napkin under it, in small neat handwriting: PAID IN FULL.",
+  "night": false
+ },
+ "x-1546471e": {
+  "from": "rest-night",
+  "of": "x-591fef46",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "You split it anyway. Outside he laughs about it so hard he has to lean on a mailbox, then holds your hand all the way down the block, still laughing.",
+  "night": true
+ },
+ "x-15e0b996": {
+  "from": "apt-night",
+  "of": "x-fac3021b",
+  "who": [
+   [
+    "june",
+    "down"
+   ]
+  ],
+  "what": "That one's the first Vasko fight. I don't hang the second. You're the only person I've had up here since the gym opened. I don't know what I'm doing with this part. Neither do I. Good. Then we're even.",
+  "night": true
+ },
+ "x-15e207c5": {
+  "from": "river-night",
+  "of": "x-caa3b3a2",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Under the rail bridge she cuts the engine and holds up a hand for quiet. A train goes over, the whole bridge singing, and she leans back against you to feel it come up through the hull.",
+  "night": true
+ },
+ "x-15e5d602": {
+  "from": "river-night",
+  "of": "x-1eacd892",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "The current turns you slowly in a circle. Neither of you reaches for the engine for a long time.",
+  "night": true
+ },
+ "x-16641538": {
+  "from": "diner-day",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ]
+  ],
+  "what": "Reyes puts a photograph face down next to your plate and keeps one finger on it.",
+  "night": false
+ },
+ "x-1686fe1d": {
+  "from": "docks-night",
+  "of": "x-79a2ba23",
+  "who": [
+   [
+    "lena",
+    "cold"
+   ],
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Headlights sweep the pier. A cruiser rolls up slow and Officer Reyes gets out with a flashlight she doesn't need.",
+  "night": true
+ },
+ "x-16ff4fd6": {
+  "from": "diner-day",
+  "of": "x-ffc11902",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "She pushes the cold coffee over to you and waves at Rosa for two more.",
+  "night": false
+ },
+ "x-1905d4f2": {
+  "from": "pawn-day",
+  "of": "x-af905362",
+  "who": [
+   [
+    "sal",
+    "down"
+   ]
+  ],
+  "what": "My mother's name comes off. Mine was never going on it. Carmine's, someday, if he ever prices a guitar like a guitar. Until then I need someone behind this counter on the days I can't be. Someone who knows what a thing is worth, and pays it anyway, sometimes.",
+  "night": false
+ },
+ "x-1932553d": {
+  "from": "court-day",
+  "who": [],
+  "what": "A wedding party is spilling out of the union hall onto the sidewalk, all lavender and shouting. The groom is on his knees at the storm drain with his phone light, close to tears. The best man explains: He was showing everybody the ring. He's a gesture guy. Was.",
+  "night": false
+ },
+ "x-1a49685e": {
+  "from": "pier-night",
+  "of": "x-11b4898b",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "I was a kid in a car that wasn't mine. He said, you've got a face that's going to be somebody. Don't let it be a mugshot. I walk past him every Sunday. He doesn't know I'm a cop. He doesn't know I'm me.",
+  "night": false
+ },
+ "x-1da2a51e": {
+  "from": "garage-day",
+  "who": [
+   [
+    "tommy",
+    "cold"
+   ]
+  ],
+  "what": "Tommy is waiting at the door at nine with his reading glasses on. A rebuild kit is gone off the shelf: top-end gaskets, a fresh impeller. Four hundred dollars of parts.",
+  "night": false
+ },
+ "x-1db7e959": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Nia's got a napkin covered in numbers and a pen she's chewed flat. Her acceptance letter is taped to the register where she can see it all shift.",
+  "night": true
+ },
+ "x-1eacd892": {
+  "from": "river-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "You kill the engine in the middle of the river and drift. Nia lies back along the seat, looking up at the underside of the bridge.",
+  "night": true
+ },
+ "x-1fd3393e": {
+  "from": "court-day",
+  "who": [
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "Red hat, skinny, twenty-two at most, driving left every time like his right hand owes him money. He sees you watching and knows exactly why.",
+  "night": false
+ },
+ "x-20db6927": {
+  "from": "river-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "This time Benny's brought a dry bag, and in the dry bag, wrapped in foil, are four tacos still hot.",
+  "night": true
+ },
+ "x-211d23ac": {
+  "from": "river-night",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "The state line is a green sign on a bridge over a river, ordinary as a mailbox. Marcus pulls over, gets out, and stands with one foot on each side of it, laughing at nothing and everything at one in the morning.",
+  "night": true
+ },
+ "x-212d8a90": {
+  "from": "bar-night",
+  "of": "x-3dd66b4a",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "He hangs up, sees you, and his face goes back to normal like a garage door coming down.",
+  "night": false
+ },
+ "x-22c22e75": {
+  "from": "river-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Her ski is a black hull with no numbers on it. It doesn't so much start as wake up. Then she's gone into the dark under the bridge, and you're chasing a wake you can barely see.",
+  "night": true
+ },
+ "x-231c32f4": {
+  "from": "river-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Under the rail bridge she taps your shoulder twice. Kill it. You do. The ski drifts in the dark and the river slaps at the pilings.",
+  "night": true
+ },
+ "x-2328d294": {
+  "from": "pier-night",
+  "of": "x-29a762ad",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "She doesn't talk about her dad again. She takes your hand to hop down off the rail and doesn't let go until the end of the pier, where there's nothing but black water and the far lights of the Lake.",
+  "night": true
+ },
+ "x-237a9f9b": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "down"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "You find the kit in twenty minutes, still in the box, in the bed of Marcus's truck. Little Ray's on the tailgate, nineteen and miserable. Marcus didn't know. You can tell from his face that he knows now.",
+  "night": false
+ },
+ "x-259bea9a": {
+  "from": "roof-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Lena's halfway up the water tower ladder before you've opened the bottle. Come on, she calls down. The view's better from where you're not supposed to be.",
+  "night": true
+ },
+ "x-26d36529": {
+  "from": "bar-night",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "The back room, half past eleven. Carol deals without looking at her hands. Between shuffles she talks without moving her mouth much.",
+  "night": true
+ },
+ "x-26d46c10": {
+  "from": "apt-night",
+  "of": "x-a42ab732",
+  "who": [
+   [
+    "nia",
+    "down"
+   ],
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "At nine the phone rings. A collect call from county. Loretta takes it in the kitchen, then the phone goes round the table hand to hand, and everyone gets a minute with Jalen. Then it comes to you.",
+  "night": true
+ },
+ "x-2715087e": {
+  "from": "lake-day",
+  "of": "x-a6306045",
+  "who": [
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "It starts right after the last round. I keep making a list of pros and cons, and the cons column is just you, written a bunch of different ways.",
+  "night": false
+ },
+ "x-297b896f": {
+  "from": "rest-night",
+  "of": "x-a67a8ee0",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "He tastes it and goes silent. He asks the waiter, very politely, who's cooking tonight. It's a young cook he trained at the hotel years ago, who comes out in his whites and hugs him in front of the whole room.",
+  "night": true
+ },
+ "x-29a44356": {
+  "from": "lake-night",
+  "of": "x-0e815acc",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "The last shot is the empty lake at dawn, gulls and flat water, and a card: for the ones who ride it.",
+  "night": true
+ },
+ "x-29a762ad": {
+  "from": "pier-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "String lights buzzing, old men with buckets. Nia walks the rail like a balance beam with her shoes in her hand.",
+  "night": true
+ },
+ "x-2a0c831b": {
+  "from": "roof-night",
+  "of": "x-a5a0ed44",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "She leans her head on your shoulder, quick, like she's testing whether it'll hold. It holds.",
+  "night": true
+ },
+ "x-2a21d14d": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Last call was an hour ago. Chairs up, jukebox unplugged. Nia's counting tips into stacks on the bar, lips moving.",
+  "night": true
+ },
+ "x-2ac1ee2f": {
+  "from": "bar-night",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "There's a one-way bus ticket on the table between the seeds and the paper. Dex keeps squaring it to the edge of the napkin holder, like it might leave without him.",
+  "night": false
+ },
+ "x-2b11f0c7": {
+  "from": "lake-night",
+  "who": [
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "You work under the truck's headlights until the bugs get too bad. He tells you which bolt came from which wreck, all over again. Around midnight he starts trash talking again, which is how you know he's back.",
+  "night": true
+ },
+ "x-2b17c473": {
+  "from": "garage-day",
+  "of": "x-67b1288d",
+  "who": [
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "Her last entry is a Tuesday: a pump rebuild, $340, and a note in the margin. Buy T new boots. He won't. You do six years of receipts out of three coffee cans. Tommy pretends to work and reads every line over your shoulder.",
+  "night": false
+ },
+ "x-2b197dba": {
+  "from": "roof-night",
+  "of": "x-6dda2fdc",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "It takes a while. Eventually she sets her bottle down between you, which is how Lena apologizes.",
+  "night": true
+ },
+ "x-2b33cce0": {
+  "from": "gym-night",
+  "of": "x-60e0c405",
+  "who": [
+   [
+    "june",
+    "down"
+   ],
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "June won't go in. She's in the doorway with a hand over her own scar like it opened up too.",
+  "night": true
+ },
+ "x-2b58d121": {
+  "from": "lake-day",
+  "of": "x-8167d5d1",
+  "who": [
+   [
+    "tommy",
+    "up"
+   ]
+  ],
+  "what": "The 7 is twitchy and loud and faster than anything that old has a right to be. You come in hot and he's at the end of the dock shaking his fist and laughing.",
+  "night": false
+ },
+ "x-2b94d050": {
+  "from": "river-night",
+  "who": [
+   [
+    "june",
+    "down"
+   ]
+  ],
+  "what": "June climbs on the back of the ski and holds on like a clinch. On flat water under the rail bridge, she finally admits it.",
+  "night": true
+ },
+ "x-2c0ccc05": {
+  "from": "river-night",
+  "of": "x-53019a3e",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "She tows you home at walking pace, lecturing you the whole way about what your fuel filter has been through and how you ought to feel about it.",
+  "night": true
+ },
+ "x-2d347803": {
+  "from": "rest-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes puts her notebook on the table between the candles and opens it to a clean page.",
+  "night": true
+ },
+ "x-2f08c104": {
+  "from": "boat-night",
+  "of": "x-54c060cd",
+  "who": [
+   [
+    "hale",
+    "cold"
+   ]
+  ],
+  "what": "He looks at you over his glasses.",
+  "night": true
+ },
+ "x-2f65a08d": {
+  "from": "court-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes falls into step beside you like she was waiting. Funny thing. Your name came up today. Twice. Different desks. She keeps her eyes ahead. I'm not telling you anything. I'm walking. This is my beat.",
+  "night": false
+ },
+ "x-2ff49624": {
+  "from": "pier-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "An old man on the pier has caught nothing in three hours. Nia gets invested. By the second bench she's coaching him.",
+  "night": true
+ },
+ "x-3062a4e3": {
+  "from": "diner-day",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ]
+  ],
+  "what": "Kowalski's stool at the end of the counter has somebody new on it. Patrol uniform, hair pinned flat. Rosa pours, and the woman puts exact change down before the pot leaves the cup.",
+  "night": false
+ },
+ "x-306d26c0": {
+  "from": "bar-night",
+  "who": [
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "That night at the Low End, Fitz pays Sal back in cash in front of everybody, then counts your end onto the table one bill at a time.",
+  "night": true
+ },
+ "x-30802435": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "After close Benny lights the back burner and takes down a jar he keeps behind the hot sauce, wrapped in a dish towel like a relic.",
+  "night": true
+ },
+ "x-30a6c886": {
+  "from": "rest-night",
+  "of": "x-92074279",
+  "who": [
+   [
+    "nia",
+    "down"
+   ]
+  ],
+  "what": "Halfway through, she tells you about the night Jalen was born. She was eleven, and her mom made her hold the baby in the back of the cab because the driver wouldn't slow down. She tells it like a joke. Her eyes don't.",
+  "night": true
+ },
+ "x-30dcc36b": {
+  "from": "rest-night",
+  "of": "x-b0b693b0",
+  "who": [
+   [
+    "lena",
+    "down"
+   ]
+  ],
+  "what": "She picks the fork back up. She lets you have the last bite of hers, which is the most romantic thing Lena knows how to do.",
+  "night": true
+ },
+ "x-30dda54a": {
+  "from": "boat-night",
+  "of": "x-51800dc0",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "You do the crossword together until four. He's better at it. At first light he pours the bottle over the side, slowly, like a burial at sea.",
+  "night": true
+ },
+ "x-30e038c8": {
+  "from": "diner-day",
+  "of": "x-3062a4e3",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Twenty-two years he worked these six blocks. Then Internal Affairs got a civilian witness, and his desk was empty by Friday. I'm learning the regulars. You're a regular.",
+  "night": false
+ },
+ "x-31e50df5": {
+  "from": "truck-night",
+  "of": "x-7980f277",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "On the bench she steals your lime without asking and puts her feet up on the cooler.",
+  "night": true
+ },
+ "x-32db580c": {
+  "from": "pawn-day",
+  "of": "x-fc88f26e",
+  "who": [
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "Sal slides an envelope across the glass. Eight hundred dollars.",
+  "night": false
+ },
+ "x-32e39df0": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "Sal calls at nine sharp. Come by the shop. Wear a clean shirt. When you get there, a man in a good coat is at the ring case, peeling an orange onto the velvet.",
+  "night": false
+ },
+ "x-331539bf": {
+  "from": "pier-night",
+  "of": "x-5598057a",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "You catch one before her. It's tiny. She looks at it, then at you, then throws it back with enormous dignity.",
+  "night": true
+ },
+ "x-34429b43": {
+  "from": "diner-day",
+  "of": "x-4c6d3500",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Nobody in my precinct wants this. It's Harbor Patrol's water, and Harbor Patrol says the cameras on Pier 4 don't work. You're on the water at night. Don't tell me you're not. I'm not asking what you carry. I'm asking what you see.",
+  "night": false
+ },
+ "x-3485e54a": {
+  "from": "bar-night",
+  "of": "x-26d36529",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "You nurse a beer and watch the room in the glass behind the bottles. A man by the jukebox keeps scratching his eyebrow. The brown jacket wins every time he does. Too neat. You don't need lessons to see it's too neat.",
+  "night": true
+ },
+ "x-3523e480": {
+  "from": "docks-night",
+  "who": [],
+  "what": "You come off the water with your forearm opened on a cleat, which is a stupid way to bleed. At the end of the dock one houseboat still has a light on. A card in the window says CLOSED in marker, and under it, smaller: UNLESS IT'S BAD.",
+  "night": true
+ },
+ "x-352e8492": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny puts you on the window for the late crowd as a joke. It stops being a joke when the bars let out.",
+  "night": true
+ },
+ "x-35bb2239": {
+  "from": "bar-night",
+  "of": "x-04ef7218",
+  "who": [
+   [
+    "carol",
+    "up"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "You tell him pleasantly that he hasn't got a number for any pension office, and that the man who was short on that table in ninety-seven is sitting right here wearing his share on four fingers. The rings stop turning. He finishes his drink. He leaves the marker on the felt.",
+  "night": true
+ },
+ "x-369ea8b5": {
+  "from": "truck-night",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ]
+  ],
+  "what": "Halfway through her second taco Reyes goes still. A man in line has a face she knows from a flyer on the squad room wall. He's laughing at something on his phone.",
+  "night": true
+ },
+ "x-37eac50a": {
+  "from": "pier-night",
+  "of": "x-bf6f487e",
+  "who": [
+   [
+    "ia",
+    "flat"
+   ]
+  ],
+  "what": "The gray suit reads one page under a string light and says a word that isn't in any regulation. She puts the bag under her arm and walks off the far end of the pier to a boat you didn't see. The sedan never moves.",
+  "night": true
+ },
+ "x-38174e62": {
+  "from": "court-day",
+  "who": [],
+  "what": "The bench by the old bus depot. Somebody has left a little pile of sunflower seeds on the slats, already shelled, the way he used to do it. The pigeons are still coming at four o'clock. Nobody has told them.",
+  "night": false
+ },
+ "x-381e31a1": {
+  "from": "gym-day",
+  "who": [
+   [
+    "june",
+    "cold"
+   ]
+  ],
+  "what": "A woman with gray at her temples and a nose broken the same way as June's is standing in the doorway holding a gym bag. The whole gym goes quiet, because June has.",
+  "night": false
+ },
+ "x-38375e1f": {
+  "from": "lake-day",
+  "of": "x-fd3bb3c2",
+  "who": [
+   [
+    "marcus",
+    "cold"
+   ]
+  ],
+  "what": "You take him by half a ski length. The scout writes something down for the first time all day. Then she walks past Marcus to you and holds out a card.",
+  "night": false
+ },
+ "x-38869e21": {
+  "from": "lake-day",
+  "who": [
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "Your ski's tied off at the floating dock. Theo's sitting beside it with his bad leg straight out, one hand flat on the hull like it's a horse that might spook.",
+  "night": false
+ },
+ "x-38a4ade0": {
+  "from": "diner-day",
+  "of": "x-16641538",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "You give her the man in the good coat and the patrol boat that idles and never looks. You don't give her your own name. She doesn't ask for it. Yet.",
+  "night": false
+ },
+ "x-390f42d6": {
+  "from": "lake-day",
+  "of": "x-38869e21",
+  "who": [
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "He makes it fifty yards before the knee locks on a bit of chop and he goes in sideways. He swims back holding the hull, jaw tight, and won't let you help him up the ladder.",
+  "night": false
+ },
+ "x-39d880a1": {
+  "from": "lake-day",
+  "of": "x-fd3bb3c2",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "You make it close enough to look real and give it up by a hair at the end. The scout writes for a long time. Marcus is too happy to notice. Bones notices, and gives you one slow nod from the tailgate.",
+  "night": false
+ },
+ "x-39dc14bc": {
+  "from": "roof-night",
+  "who": [
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "No projector tonight. Theo's lying flat on the warm tar with his bad leg propped up on a crate, looking at the sky.",
+  "night": true
+ },
+ "x-3a2cffe9": {
+  "from": "diner-day",
+  "who": [
+   [
+    "rosa",
+    "flat"
+   ],
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "Tommy's on his stool with his eggs going cold. Rosa catches your sleeve at the register and pulls you down to whisper.",
+  "night": false
+ },
+ "x-3b16a330": {
+  "from": "gym-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "Three rounds in the basement. In the second, June slips the same elbow that cut her fourteen years ago and lands a right hand that turns the room inside out. No decision. Nobody needs one.",
+  "night": true
+ },
+ "x-3c6b6d50": {
+  "from": "pier-night",
+  "of": "x-48c6690c",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "At the end of the pier he goes quiet, looking at the water like it's a bill he's deciding whether to open.",
+  "night": true
+ },
+ "x-3cdf34ab": {
+  "from": "county-day",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "County visiting room: bolted stools, scratched glass, a vending machine that eats dollars. Jalen is skinny and nineteen and grins at his sister like the room isn't there.",
+  "night": false
+ },
+ "x-3dd66b4a": {
+  "from": "bar-night",
+  "who": [
+   [
+    "dex",
+    "up"
+   ]
+  ],
+  "what": "Dex has a flip phone pressed to one ear and a finger in the other. He's using a voice you've never heard from him: bright, a little loud, like a man in a commercial.",
+  "night": false
+ },
+ "x-3e15efa6": {
+  "from": "rest-night",
+  "who": [
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "Theo's pushing his food around the plate like he's setting up buoys.",
+  "night": true
+ },
+ "x-3e67ce57": {
+  "from": "pier-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "June doesn't walk the pier. She does roadwork on it, and you're expected to keep up. Fishermen move their buckets as she goes by. One of them says Evening, champ. She doesn't slow down.",
+  "night": true
+ },
+ "x-3f2a8383": {
+  "from": "roof-night",
+  "of": "x-4cb7c9b1",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "He leans his head on your shoulder. He smells like lime and smoke.",
+  "night": true
+ },
+ "x-3f3b9eca": {
+  "from": "court-day",
+  "of": "x-8e45ae53",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ],
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Theo's got a tripod by Benny's tent because somebody told him there'd be a fight. There might be.",
+  "night": false
+ },
+ "x-3fd32bc1": {
+  "from": "bar-night",
+  "of": "x-2a21d14d",
+  "who": [
+   [
+    "nia",
+    "down"
+   ]
+  ],
+  "what": "She bands the stack, folds it into a coffee filter, and puts it in her bag next to a library book with a cracked spine.",
+  "night": true
+ },
+ "x-400d1491": {
+  "from": "river-night",
+  "of": "x-22c22e75",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "You come out from under the bridge one ski length behind her, which is exactly where she meant you to be. She kills her engine and you drift together in the black.",
+  "night": true
+ },
+ "x-40f15bd3": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny shuts the window at nine sharp, which he has never done, and flips the sign. Inside the truck there's one stool, one plate, and a candle stuck in half a lime.",
+  "night": true
+ },
+ "x-4114fd34": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "down"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "At the ramp the crew is doing math on a pizza box: fuel, trailer tires, entry, two nights in a motel. Nine hundred dollars. They have three hundred and twelve.",
+  "night": false
+ },
+ "x-448efdb6": {
+  "from": "truck-night",
+  "of": "x-5af3df59",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Tía Lupe is four foot ten and furious for exactly eleven minutes. Then she eats three tacos, says they need salt, and pushes the payments back six months. On her way out she pats your cheek and says you have honest eyes.",
+  "night": false
+ },
+ "x-44d838d6": {
+  "from": "apt-night",
+  "who": [],
+  "what": "Celia Moss opens the door on the chain, small and very straight-backed. She reads the money order, then your face, for a long time.",
+  "night": true
+ },
+ "x-4530d147": {
+  "from": "lake-day",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Theo's holding a letter, an actual paper letter, folded so many times it's gone soft.",
+  "night": false
+ },
+ "x-45e43003": {
+  "from": "gym-night",
+  "of": "x-6fcd3deb",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "A tall gray man in a cardigan sits you on an upturned bucket by the ring and tips your face to the light. He smells like oranges and rubbing alcohol.",
+  "night": true
+ },
+ "x-4693281e": {
+  "from": "truck-night",
+  "of": "x-5af3df59",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "She listens with her purse in her lap and cries without making a sound. She takes the bus home. Benny calls her every night for a week. On the eighth night she picks up.",
+  "night": false
+ },
+ "x-46b5fea2": {
+  "from": "lake-day",
+  "of": "x-be4ded9f",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "On the screen your ski goes into the second turn too hot, kicks sideways, and somehow comes out ahead of two riders who did it right.",
+  "night": false
+ },
+ "x-471f457b": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "If I take it, the boat goes dark. Whoever knocks at four in the morning gets a card in the window that says go to the hospital. Some of them won't.",
+  "night": true
+ },
+ "x-4757721f": {
+  "from": "garage-day",
+  "of": "x-1da2a51e",
+  "who": [
+   [
+    "tommy",
+    "flat"
+   ],
+   [
+    "marcus",
+    "flat"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "Ray puts the box on the counter and says sorry to the floor. Tommy looks at him a long time, then at Marcus, then at you.",
+  "night": false
+ },
+ "x-4852b31f": {
+  "from": "river-night",
+  "of": "x-04ceadf9",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "You open it up on the straight and she yells the whole way, not from fear. When you idle back under the bridge she's soaked and laughing so hard she has to hold on to your shoulders.",
+  "night": true
+ },
+ "x-48c6690c": {
+  "from": "pier-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny's brought a thermos of hot chocolate thick enough to stand a spoon in, and a paper bag of sweet bread from a bakery he swears is the last honest one in the city.",
+  "night": true
+ },
+ "x-49442a7c": {
+  "from": "lake-day",
+  "of": "x-71d56b2a",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ],
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "He's never once let me film him properly. Says it's bad luck. It is bad luck. Every time you film me, I lose. That's not luck. That's turn three.",
+  "night": false
+ },
+ "x-49f57ca1": {
+  "from": "diner-day",
+  "who": [
+   [
+    "rosa",
+    "cold"
+   ],
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "A taco truck has parked across the street from Lucky's for three days running. Rosa's got the blinds half shut and a dish towel wrung into a rope.",
+  "night": false
+ },
+ "x-4a3345dc": {
+  "from": "bar-night",
+  "of": "x-26d36529",
+  "who": [
+   [
+    "carol",
+    "up"
+   ]
+  ],
+  "what": "The eyebrow is a decoy. The real one is a woman at the end of the bar who sets her glass down on the left when the dealer's weak. You tell Carol. She watches two hands, then has the door guy walk them both to the alley.",
+  "night": true
+ },
+ "x-4a6e2213": {
+  "from": "truck-night",
+  "of": "x-8b6c9776",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "June eats four tacos standing up, steals your last one, and pays for everything before you can reach for your wallet.",
+  "night": true
+ },
+ "x-4b4d9178": {
+  "from": "diner-day",
+  "who": [
+   [
+    "pike",
+    "flat"
+   ]
+  ],
+  "what": "Pike has a file open beside her pie and eats with the hand she isn't using to underline. She doesn't look up.",
+  "night": false
+ },
+ "x-4c6d3500": {
+  "from": "diner-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes has a harbor chart folded small under her saucer. Pier 4 is circled in pencil, hard enough to tear.",
+  "night": false
+ },
+ "x-4c81d88a": {
+  "from": "boat-night",
+  "of": "x-5beb17d4",
+  "who": [
+   [
+    "hale",
+    "cold"
+   ]
+  ],
+  "what": "Hale takes it badly, then quietly, then he sits down.",
+  "night": true
+ },
+ "x-4ca490fa": {
+  "from": "truck-night",
+  "of": "x-40f15bd3",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "He cooks for you for two hours, and tells you what every dish is, who taught him, and who he stole the good part from. He only sits down to eat when you make him.",
+  "night": true
+ },
+ "x-4cb7c9b1": {
+  "from": "roof-night",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "No grill tonight. Benny's sitting on a crate with his apron still on, looking out at the lights toward the docks.",
+  "night": true
+ },
+ "x-4cdb0fb7": {
+  "from": "garage-day",
+  "of": "x-bbbbfabd",
+  "who": [
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "You find him flat on the concrete with his cap over his face and the radio still going.",
+  "night": false
+ },
+ "x-4d20b725": {
+  "from": "gym-day",
+  "who": [
+   [
+    "june",
+    "down"
+   ]
+  ],
+  "what": "June's on the ring apron with a shoebox of envelopes. The top one is red. Final notice: $1,400 to the power company by Friday.",
+  "night": false
+ },
+ "x-4d27e582": {
+  "from": "roof-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Nia brought her anatomy flash cards to the roof. Of course she did. She makes you quiz her between sips.",
+  "night": true
+ },
+ "x-4d4ce69d": {
+  "from": "lake-day",
+  "who": [
+   [
+    "theo",
+    "up"
+   ],
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Theo's hung a bedsheet off the pit tent and borrowed a projector from somebody's church. Benny's truck is parked by the ramp selling tacos at half price because Theo promised him a credit at the end.",
+  "night": false
+ },
+ "x-4f54d889": {
+  "from": "pawn-day",
+  "of": "x-a04487d2",
+  "who": [
+   [
+    "dex",
+    "up"
+   ]
+  ],
+  "what": "When it's over, she says: Dad, I work nights in a city hospital. You think I've never met a fence? Dex laughs so hard he has to sit down on a steam table.",
+  "night": false
+ },
+ "x-4fd0fdbe": {
+  "from": "diner-day",
+  "of": "x-4b4d9178",
+  "who": [
+   [
+    "pike",
+    "cold"
+   ]
+  ],
+  "what": "The officer says he found it in the kid's sock. The kid was wearing sandals. Somebody at the court filmed the stop on a phone, then got smart and disappeared. Skinny, red hat, plays every afternoon. Find him for me.",
+  "night": false
+ },
+ "x-51800dc0": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "down"
+   ]
+  ],
+  "what": "A letter on Hale's galley table, opened, read, folded back into its envelope as if that might undo it.",
+  "night": true
+ },
+ "x-51e58053": {
+  "from": "apt-night",
+  "of": "x-f12589b1",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "She makes grilled cheese at midnight because it's the one thing she cooks that doesn't set off the smoke alarm. It sets off the smoke alarm. She fans it with a textbook, laughing.",
+  "night": true
+ },
+ "x-53019a3e": {
+  "from": "river-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "She wins by a hull length and circles back, because your engine has picked tonight to cough and die in the middle of the river.",
+  "night": true
+ },
+ "x-530caa4e": {
+  "from": "diner-day",
+  "of": "x-83a69737",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ]
+  ],
+  "what": "The file says the civilian eats at Lucky's. I can count, and I can read. So I'm going to ask you once. Was it you?",
+  "night": false
+ },
+ "x-53224ddf": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Nia's out back of the Low End on her break, sitting on an empty keg with her apron balled up in her lap. She doesn't smoke anymore. She just stands where the smokers stand because it's the only quiet spot on the block. Five minutes. Then I go back to being nice to people.",
+  "night": true
+ },
+ "x-53a03bee": {
+  "from": "truck-night",
+  "of": "x-8e47cbc0",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Later she puts her head on your shoulder and goes quiet in a way she never is at work.",
+  "night": true
+ },
+ "x-53bbc3e9": {
+  "from": "docks-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "The truck's parked under the container cranes with the window up and the lights low. Thirty men off the night shift are eating standing up. Nobody's paying. Nobody's asking.",
+  "night": true
+ },
+ "x-53ca3df7": {
+  "from": "court-day",
+  "who": [
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "A guy in a sun-bleached pit shirt peels a flyer off a stack and presses it into your hand. It says RIVER, a time, and a ski with flames he clearly drew himself. Under the rail bridge. No numbers, no officials, no crying. Bring your own nerve.",
+  "night": false
+ },
+ "x-5453d829": {
+  "from": "diner-day",
+  "who": [
+   [
+    "pike",
+    "down"
+   ]
+  ],
+  "what": "Pike's at her booth with no pie. That's how you know. Four files open, shoes off under the table.",
+  "night": false
+ },
+ "x-54c060cd": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "down"
+   ]
+  ],
+  "what": "A suit on a hanger on the cabin door. A letter on the table with a state seal on it. Hale has been reading it for an hour.",
+  "night": true
+ },
+ "x-54cb6ba3": {
+  "from": "gym-day",
+  "of": "x-4d20b725",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "What happens Friday? Lights go off. Kids go back to the parking lot. I teach them in the dark, I guess. I've done worse.",
+  "night": false
+ },
+ "x-55008ce0": {
+  "from": "diner-day",
+  "who": [
+   [
+    "carol",
+    "up"
+   ],
+   [
+    "rosa",
+    "flat"
+   ]
+  ],
+  "what": "Carol's in the back booth at Lucky's with a lemon bar and a deck of cards she isn't using. She pats the seat.",
+  "night": false
+ },
+ "x-5598057a": {
+  "from": "pier-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Lena brought a hand line and a tub of bait and is very bad at fishing. She's been bad at it for an hour and refuses to stop.",
+  "night": true
+ },
+ "x-55fda381": {
+  "from": "diner-day",
+  "who": [
+   [
+    "pike",
+    "up"
+   ],
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Lucky's at lunch. Pike's eating pie with both hands for once. Nia's in the booth across from her in last night's bar shirt, tearing a napkin into a snowflake.",
+  "night": false
+ },
+ "x-5638695b": {
+  "from": "court-day",
+  "of": "x-8e45ae53",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "Two hours. I make tacos, I come second, I go home. Or I make the mole, he tastes it, and he knows I know. Boss. Which one?",
+  "night": false
+ },
+ "x-56c3b9d0": {
+  "from": "court-day",
+  "who": [],
+  "what": "Somebody painted the side of the laundromat overnight: the Lake, the ramp, a pack of skis coming out of turn one in a wall of spray. One has your colors. The number's wrong and the rider looks a lot tougher than you, but it's you.",
+  "night": false
+ },
+ "x-570a51a5": {
+  "from": "bar-night",
+  "of": "x-726f6b6f",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "Sal goes to the restroom. Carol doesn't stop shuffling.",
+  "night": true
+ },
+ "x-5732e100": {
+  "from": "gym-night",
+  "of": "x-065f6d13",
+  "who": [
+   [
+    "june",
+    "down"
+   ],
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "June lowers the mitt.",
+  "night": true
+ },
+ "x-57e0a78a": {
+  "from": "bar-night",
+  "of": "x-74e1a4cc",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "She shuffles one more deck the old casino way, with her whole wrists, and the cards sound like rain on a tin roof.",
+  "night": true
+ },
+ "x-591fef46": {
+  "from": "rest-night",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "The check comes and Benny grabs it before it touches the table. You both look at the number. He goes a little gray.",
+  "night": true
+ },
+ "x-596dc806": {
+  "from": "pier-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Lena walks the pier reading the moored boats out loud like a menu.",
+  "night": true
+ },
+ "x-5aea44b0": {
+  "from": "docks-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Lena's in black head to toe with a coil of rope over one shoulder and the happiest face you've ever seen on her. Gus's old key hangs from a shoelace round her neck. He never gave it back.",
+  "night": true
+ },
+ "x-5af3df59": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "Benny calls at seven in the morning, which he has never done. When you get to the truck it's closed, and he's sitting on the step with his phone in both hands like it might go off.",
+  "night": false
+ },
+ "x-5b46af02": {
+  "from": "diner-day",
+  "who": [
+   [
+    "pike",
+    "flat"
+   ]
+  ],
+  "what": "Pike sets a black ledger on the table between the ketchup and your coffee. Cloth cover worn white at the corners, every page in the same small hand.",
+  "night": false
+ },
+ "x-5ba44e87": {
+  "from": "rest-night",
+  "of": "x-79189682",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "She orders the cheapest thing. You catch the waiter and change it to the dish she kept staring at. She's annoyed for about one bite.",
+  "night": true
+ },
+ "x-5bcd49a6": {
+  "from": "rest-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Marisol's: candles in jars, eight tables, one waiter. Nia keeps half standing up to help him, and you keep pulling her back down by the sleeve.",
+  "night": true
+ },
+ "x-5beb17d4": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "down"
+   ]
+  ],
+  "what": "Hale has a money order on the galley table, filled in and unsigned. He's looking at it the way he looks at an X-ray.",
+  "night": true
+ },
+ "x-5c3e45fe": {
+  "from": "garage-day",
+  "who": [
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "A man with a heavy gold watch is waiting at your bay door with a ski on a trailer. The hull numbers aren't on it anymore. Heard you're new here. New people need cash. I need this to look like a different ski by Friday. No paperwork, either of us.",
+  "night": false
+ },
+ "x-5c9bc05a": {
+  "from": "diner-day",
+  "of": "x-55fda381",
+  "who": [
+   [
+    "nia",
+    "down"
+   ],
+   [
+    "pike",
+    "flat"
+   ]
+  ],
+  "what": "He's home. He's asleep on my mom's couch with his shoes on. Real shoes. Don't hug me. I bill for hugs.",
+  "night": false
+ },
+ "x-5d6de6ae": {
+  "from": "apt-night",
+  "who": [
+   [
+    "nia",
+    "down"
+   ]
+  ],
+  "what": "Shift from hell: a bachelor party, a broken tap, the owner on the phone about the ice machine. Nia lets you in, kicks off her shoes, and lies face down on the couch.",
+  "night": true
+ },
+ "x-5d7543fb": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "sal",
+    "flat"
+   ],
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "Gold Line. Sal hears the whole pitch without blinking, the loupe still in one eye.",
+  "night": false
+ },
+ "x-5e93e3c9": {
+  "from": "river-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Flat black water under the rail bridge. Nia climbs on behind you, grabs two fistfuls of your jacket, and announces she's never ridden one of these and never wanted to.",
+  "night": true
+ },
+ "x-5f2b9a2e": {
+  "from": "pawn-day",
+  "of": "x-042b227b",
+  "who": [
+   [
+    "dex",
+    "down"
+   ],
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "One day. Saturday. A sheet over your sign out front, my name on the sheet. Your name. On my mother's window. Thirty years, Sal, and I never once asked you for something you couldn't sell me. That is exactly what worries me.",
+  "night": false
+ },
+ "x-60002d22": {
+  "from": "garage-day",
+  "of": "x-1325c9fc",
+  "who": [
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "He pulls the tarp the rest of the way off. The engine's on a stand. The pump's in a box. Every box is labeled in a woman's tidy handwriting.",
+  "night": false
+ },
+ "x-60e0c405": {
+  "from": "gym-night",
+  "who": [
+   [
+    "june",
+    "flat"
+   ],
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "A head clash in sparring. There's blood on the canvas and Hale is in the locker room with Tasha and a curved needle, calm as a pharmacist.",
+  "night": true
+ },
+ "x-60e1ed66": {
+  "from": "court-day",
+  "of": "x-e896067a",
+  "who": [
+   [
+    "fitz",
+    "flat"
+   ]
+  ],
+  "what": "He drops his voice under the noise of the game.",
+  "night": false
+ },
+ "x-6282f46a": {
+  "from": "docks-night",
+  "of": "x-5aea44b0",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "You lose the patrol in the cut behind the rail yard and come in on fumes. Little Mercy is tied up at the shrimp dock, and an old man in a cap stands on her deck in the dark, crying without making a sound.",
+  "night": true
+ },
+ "x-62ee75e8": {
+  "from": "boat-night",
+  "of": "x-7dfaa54c",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "On the galley table, a skinny kid, nineteen by the ID in his wallet, shot through the meat of the shoulder. He's gray in the face and trying very hard to be brave about it.",
+  "night": true
+ },
+ "x-62f87126": {
+  "from": "truck-night",
+  "of": "x-9d99814f",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "He ties an apron on you that says LA LUPE in iron-on letters and puts you on the window. You get four orders wrong in the first ten minutes. He fixes all of them without once stopping talking.",
+  "night": false
+ },
+ "x-637b9be3": {
+  "from": "roof-night",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "Up on the roof by the water tower, she gives you the coffee that isn't hers.",
+  "night": true
+ },
+ "x-640d2314": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "sal",
+    "down"
+   ]
+  ],
+  "what": "Carmine, twenty-four, sunglasses indoors, is pricing a used guitar at nine thousand dollars. Sal watches from the back like a man watching his house burn on the news.",
+  "night": false
+ },
+ "x-64684c42": {
+  "from": "pier-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "An old man fishing off the rail recognizes her. He saw her fight twice, in a hall that's a mattress store now. He still keeps the ticket stub in his wallet and shows it to her.",
+  "night": true
+ },
+ "x-6476573e": {
+  "from": "gym-night",
+  "of": "x-60e0c405",
+  "who": [
+   [
+    "june",
+    "down"
+   ]
+  ],
+  "what": "She doesn't say anything for a while. Then she takes her hand off the scar.",
+  "night": true
+ },
+ "x-648cdd49": {
+  "from": "gym-day",
+  "of": "x-381e31a1",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "Renata Vasko runs a gym two hours up the coast. She heard about the power bill. She wants three rounds on the next card. Headgear, no decision, the whole gate to the Iron Den.",
+  "night": false
+ },
+ "x-64fcc2e8": {
+  "from": "court-day",
+  "who": [
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "Royce Pell's car is double-parked by the court with the engine running. Fitz is in the rental suit, holding deeds to a swamp printed on very heavy paper.",
+  "night": false
+ },
+ "x-65906117": {
+  "from": "diner-day",
+  "who": [
+   [
+    "rosa",
+    "cold"
+   ]
+  ],
+  "what": "A man with a boat-shoe tan and a very good smile is on your stool, telling the counter how great he looks. Rosa's holding the coffee pot like a club.",
+  "night": false
+ },
+ "x-667afd6e": {
+  "from": "boat-night",
+  "of": "x-d78fd43b",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ],
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Hale goes below and comes back with a pickle jar. Inside are bullets, each in its own little bag with a date in his neat hand. He picks one and puts it in her palm like a prescription.",
+  "night": true
+ },
+ "x-676b9973": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ],
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "Hale has him face down on a bench in ten minutes and an answer in eleven.",
+  "night": false
+ },
+ "x-67b1288d": {
+  "from": "garage-day",
+  "who": [
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "Tommy's holding a letter from the county like it's a live wire. Late filings, a penalty, a date circled in red. On the shelf above him is a green ledger with a pencil tucked in the spine.",
+  "night": false
+ },
+ "x-67df178d": {
+  "from": "bar-night",
+  "of": "x-0f60e5b2",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "I tell Sal, the boy's finished in this city. Sal never raises his own hand, hon. He doesn't need to. And if you don't tell him? Then Sal decides I'm the one who's light. He'll get there by Christmas. He's slow, not stupid.",
+  "night": true
+ },
+ "x-68048ec8": {
+  "from": "river-night",
+  "of": "x-231c32f4",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "You knew exactly where to drift. You didn't even look. Lucky guess. I'm going to pretend that's true for one more hour. Then I have to be me again.",
+  "night": true
+ },
+ "x-6848e1bd": {
+  "from": "rest-night",
+  "of": "x-9674267d",
+  "who": [
+   [
+    "fitz",
+    "flat"
+   ]
+  ],
+  "what": "Pell turns his whole chair to face you. So. How much is your guy paying? Under the table, Fitz goes very still.",
+  "night": true
+ },
+ "x-68ae6d90": {
+  "from": "pier-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "A man going gray at the temples is trying to film the moon with his phone and getting a white blob. Theo can't help himself.",
+  "night": true
+ },
+ "x-68c1f68e": {
+  "from": "pier-night",
+  "of": "x-68ae6d90",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "The man gets a real moon and hurries off to show his wife. Theo watches him go like he's watching his own dad.",
+  "night": true
+ },
+ "x-693efbb8": {
+  "from": "diner-night",
+  "who": [
+   [
+    "rosa",
+    "flat"
+   ]
+  ],
+  "what": "Chairs up, grill scraped, the neon off. Rosa hands you a clipboard and a pencil older than you.",
+  "night": true
+ },
+ "x-69c95bc2": {
+  "from": "alley-night",
+  "who": [],
+  "what": "The favor is a heavy gym bag carried from the back of Gold Line to a car with no plates behind the court, unopened. Twenty minutes. Benny gets his lot. He never asks what was in the bag, which is how you know he knows.",
+  "night": true
+ },
+ "x-6a205c5a": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "A woman in a hospital cafeteria uniform is at the counter with a ring in a tissue. Her mother's, she says, twice. Sal has the loupe in and the patience of a priest.",
+  "night": false
+ },
+ "x-6aa6f577": {
+  "from": "docks-night",
+  "who": [
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "Pope's cousin isn't hard to find. He's under the one working light on Pier 2, eating out of a foam box, like a man who has never once been surprised.",
+  "night": true
+ },
+ "x-6b9644e3": {
+  "from": "diner-day",
+  "of": "x-5b46af02",
+  "who": [
+   [
+    "pike",
+    "flat"
+   ]
+  ],
+  "what": "A book in my bag is a hobby. A book on the right desk ends a career. When it's time, I need somebody to carry it who nobody's watching. I'm asking if that's you.",
+  "night": false
+ },
+ "x-6c72e88d": {
+  "from": "bar-night",
+  "of": "x-d4296b20",
+  "who": [
+   [
+    "nia",
+    "down"
+   ],
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "At the back table, Carol shuffles a deck without looking at it. She's watching the cousin the way she watches a man about to bet the rent.",
+  "night": true
+ },
+ "x-6cc9c7aa": {
+  "from": "roof-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Nia brought Jalen's sketchbook up to show you. He's drawn the whole family: Loretta at the stove, Marcus on a ski with a head three times too big, Nia behind a bar with wings.",
+  "night": true
+ },
+ "x-6d89186b": {
+  "from": "truck-night",
+  "of": "x-b30373c0",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "Seven tacos in, June puts a hand flat on your chest like a referee stepping in.",
+  "night": true
+ },
+ "x-6d8d8755": {
+  "from": "roof-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny carries a tiny charcoal grill up five flights of stairs and sets it next to the water tower like he's done it a hundred times.",
+  "night": true
+ },
+ "x-6dc3d913": {
+  "from": "diner-day",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "Carol's on the bench at the bus stop across from Lucky's, handbag square on her knees, watching the road the way she watches a table. Eleven minutes late, hon. New driver. He brakes like he owes somebody money. She pats the bench.",
+  "night": false
+ },
+ "x-6dda2fdc": {
+  "from": "roof-night",
+  "who": [
+   [
+    "lena",
+    "cold"
+   ]
+  ],
+  "what": "She's quiet on the roof tonight, picking at the label on her bottle.",
+  "night": true
+ },
+ "x-6e3c699c": {
+  "from": "roof-night",
+  "of": "x-a51ec8bd",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "She points at a dark block down by the water.",
+  "night": true
+ },
+ "x-6eace95b": {
+  "from": "apt-night",
+  "of": "x-c82fdd4c",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "She ices your hand with a bag of frozen peas older than the cat and tapes it while an old fight plays with the sound off. She points out the footwork. You watch her instead.",
+  "night": true
+ },
+ "x-6f30388b": {
+  "from": "truck-night",
+  "of": "x-352e8492",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Near midnight you split the last order of fries sitting on the counter with your feet out the window, both of you smelling like onions, both of you laughing at nothing at all.",
+  "night": true
+ },
+ "x-6fcd3deb": {
+  "from": "gym-night",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "Fight night in the Iron Den basement. The crowd surges when somebody goes down, and a stranger's elbow opens your eyebrow like a letter.",
+  "night": true
+ },
+ "x-70a9bb97": {
+  "from": "pawn-day",
+  "of": "x-32e39df0",
+  "who": [
+   [
+    "sal",
+    "cold"
+   ]
+  ],
+  "what": "Vance leaves the peel on the velvet. Sal waits until the door closes, then picks up every curl of it with a tissue, like evidence.",
+  "night": false
+ },
+ "x-716e1eb8": {
+  "from": "rest-night",
+  "of": "x-3e15efa6",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "He reaches across the table and holds your hand all the way through dessert. Neither of you mentions the letter again.",
+  "night": true
+ },
+ "x-71b37bc1": {
+  "from": "truck-night",
+  "of": "x-00fb774f",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Then he steals the last bite off your plate and blames the Admiral, who is two miles away and asleep.",
+  "night": true
+ },
+ "x-71b7b806": {
+  "from": "apt-night",
+  "of": "x-a42ab732",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "You tell Jalen about Marcus stalling the hatchback forty times. Jalen laughs so loud the whole table hears it through the receiver. Loretta puts down her fork and closes her eyes, just to listen.",
+  "night": true
+ },
+ "x-71d56b2a": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ],
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Marcus is backing his trailer down the ramp crooked, on purpose, right through the shot Theo's been setting up all morning.",
+  "night": false
+ },
+ "x-726f6b6f": {
+  "from": "bar-night",
+  "who": [
+   [
+    "sal",
+    "up"
+   ],
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "Sal and Carol have the corner table and a bottle of something old, arguing about a soprano dead forty years. Nine years of the back room tonight. They toast it the way other people pay a bill.",
+  "night": true
+ },
+ "x-736b82e1": {
+  "from": "roof-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "A bottle of the cheap stuff and two folding chairs from the hallway. Nia points out the lights one at a time: the bar, Lucky's, the bridge, the county jail.",
+  "night": true
+ },
+ "x-73d05f7d": {
+  "from": "apt-night",
+  "of": "x-f9c2d0bc",
+  "who": [
+   [
+    "nia",
+    "up"
+   ],
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "Loretta asks you three questions: where your people are from, whether you go to church, and what your intentions are with her daughter. She asks the last one while passing you the greens, so you can't run.",
+  "night": true
+ },
+ "x-73d56292": {
+  "from": "diner-day",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "Two forms on the counter by his cup. One is his retirement papers, four years early, half the pension. The other is a statement to Internal Affairs in his own handwriting. Six pages, front and back.",
+  "night": false
+ },
+ "x-742435ac": {
+  "from": "lake-day",
+  "of": "x-09262ad9",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Marcus walks off to kick something. Theo watches him go and talks to you without looking at you.",
+  "night": false
+ },
+ "x-742ce46d": {
+  "from": "diner-day",
+  "who": [
+   [
+    "pike",
+    "flat"
+   ]
+  ],
+  "what": "A woman in a good gray suit and sneakers stops you outside Lucky's with a business card between two fingers. DOLORES PIKE, ATTORNEY. You did three days in county. I read the sheet. Next time you call me before you say one word to a badge. Including good morning.",
+  "night": false
+ },
+ "x-747386d3": {
+  "from": "garage-day",
+  "of": "x-67b1288d",
+  "who": [
+   [
+    "tommy",
+    "flat"
+   ]
+  ],
+  "what": "Want me to? No. Yes. Don't read me anything. Just do it.",
+  "night": false
+ },
+ "x-74a4e665": {
+  "from": "diner-day",
+  "of": "x-4c6d3500",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "You give her boats with no lights, a man in a good coat, and the hours a patrol boat idles off the end of the pier without ever looking at it. She writes it all down in a hand you can't read upside down.",
+  "night": false
+ },
+ "x-74b26d47": {
+  "from": "lake-night",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "He doesn't want to take it. He takes it. He writes IOU 600 on the pizza box and makes you sign it as a witness.",
+  "night": true
+ },
+ "x-74e1a4cc": {
+  "from": "bar-night",
+  "who": [
+   [
+    "carol",
+    "up"
+   ]
+  ],
+  "what": "The game's done. Carol is taking the felt off the door with a staple remover, one staple at a time, dropping each one into a coffee cup.",
+  "night": true
+ },
+ "x-74e1ea9b": {
+  "from": "river-night",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "Bridge to bridge in the dark, six skis, a phone flashlight for a start. You win by a hood length. The lake-house crowd pays up with the faces of people who've never lost money before.",
+  "night": true
+ },
+ "x-74f78ec7": {
+  "from": "roof-night",
+  "of": "x-39dc14bc",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "And now? Now I'm counting them so I don't have to look straight at you. You're a lot. In a good way. Mostly.",
+  "night": true
+ },
+ "x-750a3222": {
+  "from": "docks-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Past the last container, somebody in a dark jacket is crouched on a trailer, working the straps off a jet ski by flashlight. Lena. She sees you and doesn't stop.",
+  "night": true
+ },
+ "x-75110a99": {
+  "from": "pier-night",
+  "of": "x-2ff49624",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "He catches one. It's tiny. Nia screams like it's a championship, and he lets her hold it before he throws it back. She's still talking about it at the end of the pier.",
+  "night": true
+ },
+ "x-756217db": {
+  "from": "court-day",
+  "who": [
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "BOLOGNA! A big man in a reflective vest is crossing four lanes to hug you. Terrence, from your cell in county, who cried at the phone and then taught everybody a card game with no rules. I got a job! Road crew! They gave me a vest!",
+  "night": false
+ },
+ "x-76274ce0": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "cold"
+   ]
+  ],
+  "what": "Down at the ramp, Marcus is pretending he didn't see the scout hand you that card. He's very bad at pretending. He's been tightening the same bolt for ten minutes.",
+  "night": false
+ },
+ "x-76d15870": {
+  "from": "diner-day",
+  "of": "x-5b46af02",
+  "who": [
+   [
+    "pike",
+    "cold"
+   ]
+  ],
+  "what": "Kowalski's in it once. He looked sick saying it, which puts him in the top ten percent. Captain Ostrow is in it nineteen times. He's the one who taught the rest of them how.",
+  "night": false
+ },
+ "x-7715fae4": {
+  "from": "pier-night",
+  "of": "x-8797de5d",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "She finds a flat stone and skips it off the end of the pier. Four. You get two. She writes you a ticket.",
+  "night": true
+ },
+ "x-7799a0f8": {
+  "from": "bar-night",
+  "of": "x-d4296b20",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ],
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Carol walks over and says something to the cousin, low, about an old marker of his mother's at a card game, and what it would cost if she remembered it out loud. He leaves. He leaves the beer.",
+  "night": true
+ },
+ "x-79189682": {
+  "from": "rest-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Lena reads the menu at Marisol's like it's her own rap sheet, line by line, looking for the catch. The tablecloth makes her nervous. She keeps smoothing it flat.",
+  "night": true
+ },
+ "x-7980f277": {
+  "from": "truck-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ],
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny's truck at the curb, a line of night-shift workers, one bench. Nia orders for you both in a voice that says she's been here a hundred times.",
+  "night": true
+ },
+ "x-79a2ba23": {
+  "from": "docks-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Lena's timing the marina's night guard with a stopwatch and a thermos of coffee strong enough to stand a spoon in. Forty-one minutes between his rounds. She's delighted.",
+  "night": true
+ },
+ "x-7cf7603a": {
+  "from": "docks-night",
+  "who": [],
+  "what": "Pier 4, a folding table, a lot of men in good shoes. You play careful, then lucky, then careful again. At two in the morning you fold Carmine's marker into your pocket and walk out slow, because running is a kind of confession.",
+  "night": true
+ },
+ "x-7d562d6d": {
+  "from": "river-night",
+  "of": "x-0f578d1f",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "He kills the engine in the middle of the river and you both sit there dripping, listening to the water slap the hull.",
+  "night": true
+ },
+ "x-7d60bbdf": {
+  "from": "lake-day",
+  "of": "x-76274ce0",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "It takes two calls and some exaggeration about his starts. She agrees to see him. Marcus hears it from the scout, not you. He walks up the ramp very slowly and stands in front of you and can't find a single word, which has never happened.",
+  "night": false
+ },
+ "x-7db15dcf": {
+  "from": "apt-night",
+  "of": "x-e4d7fc75",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "She teaches you the name of every part on the table and then quizzes you. You get most of them wrong. You've never seen her happier.",
+  "night": true
+ },
+ "x-7dfaa54c": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "cold"
+   ],
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "Your phone, at three in the morning. Hale, very calm: I need a pair of hands that don't shake. Docks. Now. When you get there Benny from the taco truck is on the gangplank with blood on his apron that isn't his.",
+  "night": true
+ },
+ "x-7f248424": {
+  "from": "apt-night",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "Benny's bone tired. He makes you a plate, sits down next to you on the couch, and falls asleep halfway through a sentence about cilantro.",
+  "night": true
+ },
+ "x-7f27e641": {
+  "from": "boat-night",
+  "of": "x-d78fd43b",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ],
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "The bullet. That's all I want. If it matches what I think it matches, it puts a man from Pier 4 in a room he can't buy his way out of.",
+  "night": true
+ },
+ "x-7f68fe0d": {
+  "from": "bar-night",
+  "of": "x-04ef7218",
+  "who": [
+   [
+    "carol",
+    "up"
+   ],
+   [
+    "pike",
+    "flat"
+   ]
+  ],
+  "what": "Pruitt leaves the way men leave when they've been explained to. The marker stays on the felt. Carol pours Pike a drink from the good bottle. Pike drinks it standing up.",
+  "night": true
+ },
+ "x-7fb0e786": {
+  "from": "pawn-day",
+  "of": "x-b370c863",
+  "who": [
+   [
+    "sal",
+    "cold"
+   ],
+   [
+    "fitz",
+    "flat"
+   ]
+  ],
+  "what": "Sal turns the loupe on you.",
+  "night": false
+ },
+ "x-80959f3a": {
+  "from": "truck-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Rain at one in the morning. You and Lena under the truck's awning with one plate and one paper towel, watching the street turn into a river.",
+  "night": true
+ },
+ "x-80de71c5": {
+  "from": "lake-day",
+  "of": "x-4530d147",
+  "who": [
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "It's two states away. Starts right after the last round here. Everybody I've told says go. I noticed I haven't told anybody who'd say anything else. So I'm telling you.",
+  "night": false
+ },
+ "x-8167d5d1": {
+  "from": "lake-day",
+  "who": [
+   [
+    "tommy",
+    "up"
+   ],
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "Three weeks of stolen evenings, and the number 7 is on a trailer at the top of the ramp, shining with fresh wax. Half the pits have wandered over. Marcus is pretending he hasn't.",
+  "night": false
+ },
+ "x-81a179bf": {
+  "from": "docks-night",
+  "who": [
+   [
+    "hale",
+    "up"
+   ]
+  ],
+  "what": "Hale finds you, which he never does. He's holding a letter folded in thirds and an orange he hasn't peeled.",
+  "night": true
+ },
+ "x-828d4dd5": {
+  "from": "docks-night",
+  "of": "x-0d025c4a",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ],
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "Fitz turns up out of nowhere with three coffees, like he's been listening, which he has.",
+  "night": true
+ },
+ "x-83a69737": {
+  "from": "diner-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes is on Kowalski's old stool, doing nothing with a coffee, which for her is a lot.",
+  "night": false
+ },
+ "x-83b78434": {
+  "from": "garage-day",
+  "of": "x-1325c9fc",
+  "who": [
+   [
+    "tommy",
+    "flat"
+   ]
+  ],
+  "what": "He tells you she did the books and cut the vinyl numbers and did the yelling. She could back a trailer down the ramp better than any man on the Lake. He never says her name. You don't ask.",
+  "night": false
+ },
+ "x-83c90fc6": {
+  "from": "court-night",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "Kowalski's cruiser is idling at the curb with the dome light on and a sandwich on the dash. The window comes down halfway. Do me a favor tonight, he says, not looking at you. Be boring. Four years to my pension. I'd like to spend this one eating.",
+  "night": true
+ },
+ "x-850a34a1": {
+  "from": "alley-night",
+  "who": [
+   [
+    "vance",
+    "flat"
+   ]
+  ],
+  "what": "A dark car is idling at the end of the block, where it has no reason to be. The back window is down. A small man in a good coat is peeling an orange in one long curl and watching you. He doesn't wave. He holds out a segment, like an offer, and waits.",
+  "night": false
+ },
+ "x-8577af3f": {
+  "from": "court-day",
+  "who": [
+   [
+    "fitz",
+    "flat"
+   ]
+  ],
+  "what": "Fitz has a folding table at the edge of the court and three paper cups going so fast they hum. Find the pea, friend, and I find you twenty dollars. A man in a church hat has lost four times and is reaching for his wallet again.",
+  "night": false
+ },
+ "x-85b29131": {
+  "from": "roof-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "Up by the water tower June shadowboxes the skyline. Jab at the bank tower, hook at the bridge, a right hand that would put the courthouse on its back.",
+  "night": true
+ },
+ "x-868e7e18": {
+  "from": "river-night",
+  "of": "x-ca29dc83",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Under the rail bridge you cut the engine and drift. A freight train goes over, so loud you feel it in the hull. Theo's laughing, the kind of laughing that's half something else.",
+  "night": true
+ },
+ "x-8797de5d": {
+  "from": "pier-night",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Reyes walks the pier like she's on patrol, then catches herself doing it and puts her hands in her pockets on purpose.",
+  "night": true
+ },
+ "x-889d2aa0": {
+  "from": "lake-day",
+  "of": "x-f4341de4",
+  "who": [
+   [
+    "rosa",
+    "flat"
+   ]
+  ],
+  "what": "Twelve thousand. For that. He always did think he was worth more than he was. You want it back? I want my twenties back. The boat's just the thing I can see.",
+  "night": false
+ },
+ "x-89fa9f58": {
+  "from": "diner-day",
+  "of": "x-3a2cffe9",
+  "who": [
+   [
+    "rosa",
+    "up"
+   ]
+  ],
+  "what": "Rosa's plan is a picnic basket the size of a suitcase: his wife's Sunday breakfast. Biscuits, peach jam, eggs the way she made them, which Rosa says is wrong but correct.",
+  "night": false
+ },
+ "x-8b1164d9": {
+  "from": "roof-night",
+  "of": "x-bdec23ed",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "She swaps her mug for yours, for no reason she explains.",
+  "night": true
+ },
+ "x-8b6c9776": {
+  "from": "truck-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ],
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny sees June coming and starts four orders before she's said a word. She trains his nephew on Saturdays and he pays her in carnitas.",
+  "night": true
+ },
+ "x-8c31eeea": {
+  "from": "river-night",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "Dex walks you along the river, under the rail bridge, to a chain-link fence. Behind it, in the floodlights, forty city buses sit nose to tail with their route signs dark.",
+  "night": true
+ },
+ "x-8d0ed11b": {
+  "from": "garage-day",
+  "who": [
+   [
+    "tommy",
+    "flat"
+   ]
+  ],
+  "what": "Your garage now. Tommy's standing in the lot with his coffee, looking up at the neon. TOMMY'S, in blue, the S flickering since spring.",
+  "night": false
+ },
+ "x-8e45ae53": {
+  "from": "court-day",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "The Waterfront Cook-Off has taken over the court: twelve tents, a stage, and three judges. The one in the middle is Chef Pascal from the hotel on the bay, the man who put his name on Benny's mole.",
+  "night": false
+ },
+ "x-8e47cbc0": {
+  "from": "truck-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Two plates and a hot sauce Nia swears isn't that hot. It is that hot. You're crying. She's delighted.",
+  "night": true
+ },
+ "x-8f51b528": {
+  "from": "bar-night",
+  "of": "x-a8ac9cc7",
+  "who": [
+   [
+    "fitz",
+    "flat"
+   ],
+   [
+    "lena",
+    "cold"
+   ]
+  ],
+  "what": "Then they both look at you.",
+  "night": true
+ },
+ "x-910d4eeb": {
+  "from": "court-day",
+  "of": "x-64fcc2e8",
+  "who": [
+   [
+    "fitz",
+    "flat"
+   ]
+  ],
+  "what": "Fitz looks at you, then at the laptop, then at the heavy paper in his hands. Then he tears the deeds in half, very politely, and hands Pell both halves.",
+  "night": false
+ },
+ "x-913ca87e": {
+  "from": "gym-day",
+  "who": [
+   [
+    "june",
+    "cold"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "June calls at nine in the morning, which she has never done. Get down here. A man in a camel coat is sitting on her ring apron like he owns it, talking to Tasha.",
+  "night": false
+ },
+ "x-92074279": {
+  "from": "rest-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Nia orders the most expensive thing on the menu, panics, and changes it to the second cheapest. You change it back. She glares at you over the candle.",
+  "night": true
+ },
+ "x-931d4752": {
+  "from": "rest-night",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Marisol's has cloth napkins and a wine list, and Theo is sitting like the chair might report him.",
+  "night": true
+ },
+ "x-9414f0bb": {
+  "from": "court-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Officer Reyes is walking her beat on foot, which she never does. Transmission, she says before you can ask. The city bought forty cruisers the same year. They're all dying together, like the pension fund.",
+  "night": false
+ },
+ "x-948b84b9": {
+  "from": "roof-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Theo's brought a little projector and an extension cord borrowed from somebody's kitchen. He aims it at the water tower.",
+  "night": true
+ },
+ "x-958467d5": {
+  "from": "apt-night",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Reyes's apartment is small and painfully clean. One framed photo: her academy class, everybody squinting. Her mother calls twice in the first hour.",
+  "night": true
+ },
+ "x-9586a2d5": {
+  "from": "rest-night",
+  "of": "x-b267a5bc",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "She eats the bread. All of it. Then she tells you about her first pro fight, when she threw up in a bucket before the walkout and knocked the woman out in forty seconds.",
+  "night": true
+ },
+ "x-9674267d": {
+  "from": "rest-night",
+  "who": [
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "Marisol's, the corner table. Royce Pell is pink, loud and sixty, with a gold pen he never stops clicking. He talks about revitalizing the docks like it's a disease he's curing.",
+  "night": true
+ },
+ "x-96f60027": {
+  "from": "bar-night",
+  "of": "x-3dd66b4a",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "The number on the card rings here. Nia answers Dex Restaurant Supply. It's beautiful. Some nights Nia's off. Some nights I need somebody else who can say fryer with a straight face.",
+  "night": true
+ },
+ "x-97a83b5d": {
+  "from": "river-night",
+  "of": "x-8c31eeea",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "He hooks his fingers through the fence.",
+  "night": true
+ },
+ "x-99927bf1": {
+  "from": "boat-night",
+  "of": "x-7dfaa54c",
+  "who": [
+   [
+    "hale",
+    "up"
+   ]
+  ],
+  "what": "You keep your hands where he put them and ask the kid about the races, his mother, anything. Hale works for forty minutes with steady hands. At the end the kid's asleep and the bullet is in a little bag with a date on it, in a jar on the shelf with the others.",
+  "night": true
+ },
+ "x-9cd63f7e": {
+  "from": "diner-day",
+  "of": "x-f5e7374a",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Reyes looks at you like you passed a test she didn't mean to give. She writes something in her notebook and turns it so you can't read it.",
+  "night": false
+ },
+ "x-9d99814f": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "There's a line twenty deep at the taco truck and one man inside it, sweating, singing, and taking three orders at once with his hands.",
+  "night": false
+ },
+ "x-9ec3fcc5": {
+  "from": "diner-day",
+  "of": "x-11b08b52",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "Reyes listens without writing anything down. When you get to Mrs. Okafor and the bottle opener, she closes the notebook.",
+  "night": false
+ },
+ "x-9f02482c": {
+  "from": "roof-night",
+  "of": "x-637b9be3",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "You tell her. The water, the nights, the money. She listens to all of it without her face doing anything a lawyer could use.",
+  "night": true
+ },
+ "x-9f411dcf": {
+  "from": "lake-day",
+  "of": "x-f4c8e934",
+  "who": [
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "He hits play. Twenty launches. He's quick off the line every time, and every time, at about a hundred feet, he lifts. Just a hair. You see it if you know where to look.",
+  "night": false
+ },
+ "x-9f70fcd2": {
+  "from": "river-night",
+  "of": "x-a5100c3e",
+  "who": [
+   [
+    "crew",
+    "up"
+   ]
+  ],
+  "what": "Out to the third piling and back. Hundred to get in, winner takes the box. You racing, or you here for the view?",
+  "night": true
+ },
+ "x-a01037e7": {
+  "from": "diner-day",
+  "of": "x-73d56292",
+  "who": [
+   [
+    "kow",
+    "down"
+   ]
+  ],
+  "what": "Retire, I walk with half and nobody looks under the rug. Sign the statement, and Mrs. Okafor's money becomes evidence and I become a story Rosa tells. You've got opinions about cops. Have one about this one.",
+  "night": false
+ },
+ "x-a04487d2": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "dex",
+    "up"
+   ],
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "A bedsheet hangs over GOLD LINE PAWN with DEX RESTAURANT SUPPLY painted on it in house paint. The Starlite's fryers gleam. Sal wears an apron and the face of a man held hostage by his own kindness.",
+  "night": false
+ },
+ "x-a0a4b108": {
+  "from": "garage-night",
+  "who": [
+   [
+    "tommy",
+    "up"
+   ]
+  ],
+  "what": "That night the whole sign lights for the first time since spring. Tommy drives by twice. The second time he honks.",
+  "night": true
+ },
+ "x-a139bde6": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "up"
+   ],
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Benny sees Theo coming and starts yelling before you've reached the curb.",
+  "night": true
+ },
+ "x-a172e6e2": {
+  "from": "apt-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Takeout on the floor. Theo edits with one hand and eats with the other, and keeps asking you to choose between two shots that are the same shot.",
+  "night": true
+ },
+ "x-a2031ad4": {
+  "from": "roof-night",
+  "of": "x-6cc9c7aa",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "She closes the book and leans back. For the first time since you've known her, she isn't counting anything. Not tips, not days, not Sundays.",
+  "night": true
+ },
+ "x-a278fa98": {
+  "from": "diner-day",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "Kowalski taps the stool next to his without looking up. By his cup there's a spiral notebook open to a page of names. Some in pen. Some in pencil.",
+  "night": false
+ },
+ "x-a30adab6": {
+  "from": "gym-night",
+  "of": "x-0e01f990",
+  "who": [
+   [
+    "june",
+    "down"
+   ]
+  ],
+  "what": "Why tonight? Tasha asked me what it feels like to lose. I said I'd tell her. Then I realized I don't remember. I just remember the ceiling lights.",
+  "night": true
+ },
+ "x-a42ab732": {
+  "from": "apt-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ],
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "Loretta's apartment: plastic on the good couch, smoked turkey, a cake with too many candles. At the end of the table there's a place set for Jalen. Nobody sits in it. Nobody mentions it.",
+  "night": true
+ },
+ "x-a44a3cee": {
+  "from": "rest-night",
+  "of": "x-5bcd49a6",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "By dessert she's stopped watching the room. She's watching you, chin on her hand, and she lets the waiter fill her glass without once checking how heavy he pours.",
+  "night": true
+ },
+ "x-a4ec9066": {
+  "from": "rest-night",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Marisol's. Candles in wine bottles. The waiter takes one look at Reyes and goes a very pale color.",
+  "night": true
+ },
+ "x-a4ef48de": {
+  "from": "diner-day",
+  "of": "x-83a69737",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "She nods for a long time. Behind the counter Rosa drops a spoon and nobody picks it up.",
+  "night": false
+ },
+ "x-a5100c3e": {
+  "from": "river-night",
+  "who": [],
+  "what": "Under the rail bridge a dozen skis idle in the dark with their lights taped over. Somebody on the bank holds a lantern for a start line. A guy in a hoodie with a shoebox is taking bets and writing nothing down.",
+  "night": true
+ },
+ "x-a51ec8bd": {
+  "from": "roof-night",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Reyes brought something cheap in a bottle and two mugs from the precinct. From up here she can name every street by what went wrong on it.",
+  "night": true
+ },
+ "x-a5334ca6": {
+  "from": "bar-night",
+  "of": "x-d4296b20",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "The cousin counts it twice and leaves a quarter on the bar for a tip. Nia picks up the quarter, looks at it, and drops it in the coffee can.",
+  "night": true
+ },
+ "x-a5a0ed44": {
+  "from": "roof-night",
+  "who": [
+   [
+    "june",
+    "down"
+   ]
+  ],
+  "what": "June's sitting with her back against the water tower, not drinking from the bottle you brought, turning the cap over and over in her fingers.",
+  "night": true
+ },
+ "x-a5a5fa32": {
+  "from": "court-day",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "A man in a windbreaker comes out of the corner store with a paper bag: bread, a can of coffee, one orange. It takes you a second. No uniform, no belt, no cruiser. Kowalski. He sees you before you can decide to cross the street.",
+  "night": false
+ },
+ "x-a5e50249": {
+  "from": "diner-night",
+  "who": [
+   [
+    "rosa",
+    "down"
+   ]
+  ],
+  "what": "Rosa's still in her name tag. Sal's nephew is clearing out the office Thursday, and everything in the filing cabinet goes in the dumpster.",
+  "night": true
+ },
+ "x-a6306045": {
+  "from": "lake-day",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Theo's holding a letter, folded so many times it's gone soft. He doesn't hand it to you. He just holds it where you can see.",
+  "night": false
+ },
+ "x-a6727e4c": {
+  "from": "pawn-day",
+  "of": "x-a04487d2",
+  "who": [
+   [
+    "dex",
+    "up"
+   ]
+  ],
+  "what": "Renee is tall, in scrubs under a raincoat, with Dex's chin exactly. She hugs him a long time. Then she walks the room touching everything, the way a nurse checks a patient.",
+  "night": false
+ },
+ "x-a67a8ee0": {
+  "from": "rest-night",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "Marisol's. Benny reads the whole menu, front and back, twice, with his lips moving, like it's a contract.",
+  "night": true
+ },
+ "x-a689c845": {
+  "from": "lake-day",
+  "of": "x-38869e21",
+  "who": [
+   [
+    "theo",
+    "down"
+   ],
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "Halfway round, the knee gives and he goes in. Marcus is off his own ski and in the water before you can move, hauling him up onto the swim deck. Nobody says anything all the way back.",
+  "night": false
+ },
+ "x-a7f26bd8": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ],
+   [
+    "nia",
+    "flat"
+   ],
+   [
+    "crew",
+    "up"
+   ]
+  ],
+  "what": "The night before Marcus leaves, the crew grills at the ramp. His ski is strapped to the trailer under a tarp. Nia came straight from the bar in her apron with a foil tray from her mom.",
+  "night": false
+ },
+ "x-a8ac9cc7": {
+  "from": "bar-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ],
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "Lena and Fitz are in the corner booth with a napkin between them covered in arrows. Fitz pushes a beer at you before you sit.",
+  "night": true
+ },
+ "x-aaf20b54": {
+  "from": "boat-night",
+  "of": "x-bcedbd5b",
+  "who": [
+   [
+    "nia",
+    "up"
+   ],
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "Eleven stitches, a little crooked toward the end. Hale checks every one and redoes none. Out on the dock at four in the morning, Nia shakes so hard she has to sit down, and then she starts laughing.",
+  "night": true
+ },
+ "x-abfd4288": {
+  "from": "gym-night",
+  "of": "x-0e01f990",
+  "who": [
+   [
+    "june",
+    "down"
+   ]
+  ],
+  "what": "Round six. On the screen Renata Vasko's elbow opens June's eyebrow and the ref is looking at his shoes. June on the folding chair doesn't flinch. June on the screen doesn't either. She fights four more rounds half blind.",
+  "night": true
+ },
+ "x-ac12ab5e": {
+  "from": "diner-day",
+  "of": "x-a278fa98",
+  "who": [
+   [
+    "kow",
+    "down"
+   ]
+  ],
+  "what": "He finishes his coffee and doesn't order another.",
+  "night": false
+ },
+ "x-ad3f2091": {
+  "from": "lake-day",
+  "of": "x-8167d5d1",
+  "who": [
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "At the water's edge Tommy stops. He's holding the spare vinyl 7 she cut, still on its backing paper, like a ticket.",
+  "night": false
+ },
+ "x-ae72b844": {
+  "from": "truck-night",
+  "of": "x-a139bde6",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ],
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Benny brings out things that aren't on the board and stands over you until you eat them. Theo films him doing it.",
+  "night": true
+ },
+ "x-af354bf2": {
+  "from": "pawn-day",
+  "of": "x-a04487d2",
+  "who": [
+   [
+    "dex",
+    "down"
+   ],
+   [
+    "sal",
+    "cold"
+   ]
+  ],
+  "what": "Renee stops at a fryer and turns over the paper tag tied to its handle. GOLD LINE PAWN, ITEM 4471, in Sal's perfect handwriting. She looks at it. Then at her father. Then at you.",
+  "night": false
+ },
+ "x-af905362": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "Sal has the license down off the wall: Graziella's name in a dead clerk's typewriter letters, under glass that's been wiped every morning for forty years.",
+  "night": false
+ },
+ "x-b0b693b0": {
+  "from": "rest-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Halfway through dinner Lena puts her fork down and lines it up with the edge of the plate, perfectly straight.",
+  "night": true
+ },
+ "x-b1dee00f": {
+  "from": "pier-night",
+  "of": "x-bf6f487e",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ],
+   [
+    "ia",
+    "flat"
+   ]
+  ],
+  "what": "Reyes shows up in a hoodie, takes one look at the sedan, and walks straight at it with her badge out. It leaves. At the far rail she hands the gray suit a folder of her own: two complaints, filed and buried, in copies.",
+  "night": true
+ },
+ "x-b267a5bc": {
+  "from": "rest-night",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "June shows up to Marisol's in a jacket that is very clearly Nia's and boots that are very clearly her own. She sits with her back to the wall and reads the menu like a fight contract.",
+  "night": true
+ },
+ "x-b286bcc6": {
+  "from": "lake-day",
+  "of": "x-71d56b2a",
+  "who": [
+   [
+    "marcus",
+    "flat"
+   ],
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "Marcus slaps the hood of his ski. It's a slightly different color than the rest of the hull.",
+  "night": false
+ },
+ "x-b2e93e3b": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "Hale is in a sport coat with his bag at his feet, which you've never seen. He looks like a doctor in a movie about a doctor.",
+  "night": true
+ },
+ "x-b30373c0": {
+  "from": "truck-night",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "You bet June you can eat more tacos than she can. This is a mistake, and everybody at the curb knows it except you.",
+  "night": true
+ },
+ "x-b3324fab": {
+  "from": "pier-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes keeps a full board between you the length of the pier. When a patrol car rolls slow along the road behind the string lights, she watches it until it's gone.",
+  "night": true
+ },
+ "x-b335d359": {
+  "from": "alley-night",
+  "who": [],
+  "what": "A cruiser rolls up the block behind you at walking pace. No lights. Not yet. Just there. The thing in your jacket suddenly weighs about forty pounds.",
+  "night": false
+ },
+ "x-b370c863": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "fitz",
+    "down"
+   ],
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "Fitz is at Sal's counter trying to pawn a gold watch. Sal has the loupe in his eye and an expression of deep, sorrowful patience.",
+  "night": false
+ },
+ "x-b38b9e91": {
+  "from": "rest-night",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "Corner table at Marisol's. June reads the dessert menu first, which she says she has never once done in her life.",
+  "night": true
+ },
+ "x-b3c38656": {
+  "from": "pier-night",
+  "of": "x-b3324fab",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "At the end of the pier she finally leans on the rail beside you, close enough that your shoulders touch.",
+  "night": true
+ },
+ "x-b3ca151c": {
+  "from": "bar-night",
+  "of": "x-04ef7218",
+  "who": [
+   [
+    "carol",
+    "flat"
+   ],
+   [
+    "crew",
+    "up"
+   ]
+  ],
+  "what": "Carol shuffles, slow. Under the table her foot finds yours. Pruitt turns his rings every time he says the word pension.",
+  "night": true
+ },
+ "x-b4aa61c4": {
+  "from": "bar-night",
+  "of": "x-2a21d14d",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Too much lime and not enough of anything else. She drinks the whole thing standing up and tells you it's the worst drink she's ever had, and she's smiling the entire time.",
+  "night": true
+ },
+ "x-b6145e00": {
+  "from": "apt-night",
+  "of": "x-09ead862",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Halfway through she stops talking. Then she says, very quietly, Thanks for not asking, and leans into your shoulder.",
+  "night": true
+ },
+ "x-b6c77a5f": {
+  "from": "roof-night",
+  "of": "x-85b29131",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "She laughs at her own joke for a full minute. You've never heard her laugh that long.",
+  "night": true
+ },
+ "x-b81834ed": {
+  "from": "lake-day",
+  "of": "x-38869e21",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "He idles out past the no-wake buoys stiff as a plank. Then he opens it up. You can hear him laughing over the engine all the way from the dock. He comes back soaked and doesn't say anything for a while.",
+  "night": false
+ },
+ "x-b8349137": {
+  "from": "lake-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes is eating lunch at the top of the ramp, a sandwich she isn't eating and a folder she keeps one hand on.",
+  "night": false
+ },
+ "x-b8a9176a": {
+  "from": "county-day",
+  "of": "x-3cdf34ab",
+  "who": [],
+  "what": "Nia goes to fight the vending machine. Jalen leans close to the glass and the grin drops. He owes a man in here named Pope fifteen hundred dollars. Pope has a cousin outside, and the cousin knows where Nia works. Don't tell her, he says. She'll empty the can.",
+  "night": false
+ },
+ "x-bb1b4d60": {
+  "from": "truck-night",
+  "of": "x-c7c8f24f",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ],
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "It goes on for five minutes. She pays full price, then stuffs a twenty in his tip jar while he's turned around. He finds it and shouts at the street.",
+  "night": true
+ },
+ "x-bb826c1f": {
+  "from": "court-day",
+  "who": [
+   [
+    "dex",
+    "flat"
+   ]
+  ],
+  "what": "Dex is on a bench by the old bus depot, shelling sunflower seeds and dropping halves for the pigeons. He has names for them. That one's Route Nine. Always late, always full. He doesn't look at you. Sit if you're sitting.",
+  "night": false
+ },
+ "x-bb9f632e": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Nia's off tonight and here anyway, which means she came in to ask you something in person.",
+  "night": false
+ },
+ "x-bbbbfabd": {
+  "from": "garage-day",
+  "who": [
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "Your phone goes at six in the morning. Tommy, short of breath. He bent over for a socket and now he's on the floor of bay one and can't get up.",
+  "night": false
+ },
+ "x-bbee8ac6": {
+  "from": "bar-night",
+  "of": "x-04ef7218",
+  "who": [
+   [
+    "pike",
+    "up"
+   ],
+   [
+    "carol",
+    "flat"
+   ],
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "Pike arrives eleven minutes later in a raincoat, eating a pickle from Lucky's. She reads the marker once, holding it by the corner.",
+  "night": true
+ },
+ "x-bc1462af": {
+  "from": "diner-day",
+  "of": "x-73d56292",
+  "who": [
+   [
+    "kow",
+    "up"
+   ]
+  ],
+  "what": "He signs all six pages and initials every one. Then he sits back on the stool and looks, for the first time since you've known him, at the door.",
+  "night": false
+ },
+ "x-bc30aaec": {
+  "from": "court-day",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny's drawn a map on a paper plate. There's a big X on it, and a lot of arrows, and what might be a drawing of a ferry.",
+  "night": false
+ },
+ "x-bcedbd5b": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ],
+   [
+    "nia",
+    "flat"
+   ]
+  ],
+  "what": "Hale's houseboat. Hale looks at the arm, then at Nia's hands, still holding pressure exactly where they should be. He puts a needle driver in her palm.",
+  "night": true
+ },
+ "x-bd59db44": {
+  "from": "river-night",
+  "of": "x-8c31eeea",
+  "who": [
+   [
+    "dex",
+    "up"
+   ]
+  ],
+  "what": "He points without having to look: number 3108, third row, a crack across the windshield like a lightning bolt. I put that there. Hailstorm, Easter Sunday. Never reported it. He says it like a man pointing at the house he grew up in.",
+  "night": true
+ },
+ "x-bdec23ed": {
+  "from": "roof-night",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "Reyes sits on the ledge with her boots over six floors of nothing and tells you about the shoebox.",
+  "night": true
+ },
+ "x-bdf73ca1": {
+  "from": "apt-night",
+  "of": "x-0b2e4c48",
+  "who": [
+   [
+    "theo",
+    "down"
+   ]
+  ],
+  "what": "He puts on his own old race footage, number nineteen, from before the knee, and talks over all of it. Then he stops talking.",
+  "night": true
+ },
+ "x-be4ded9f": {
+  "from": "lake-day",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "A dock hand with a knee brace waves you down the floating dock. He's got a laptop open on a cooler, the hinge held together with tape, and a one-footed gull guarding it.",
+  "night": false
+ },
+ "x-bec064c2": {
+  "from": "court-day",
+  "of": "x-8e45ae53",
+  "who": [
+   [
+    "benny",
+    "up"
+   ],
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Pascal tastes it and sets his spoon down very carefully, like it might go off. The other two judges are close to tears. Benny wins fifteen hundred dollars and a plastic trophy, and pushes five hundred of it into your hands with both of his.",
+  "night": false
+ },
+ "x-bf6f487e": {
+  "from": "pier-night",
+  "who": [
+   [
+    "ia",
+    "flat"
+   ]
+  ],
+  "what": "The pier at midnight. String lights, a man fishing for nothing, and a woman in a gray suit at the far rail. At the foot of the pier a sedan idles with its lights off.",
+  "night": true
+ },
+ "x-bfc22594": {
+  "from": "gym-night",
+  "of": "x-0e01f990",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "Huh. I didn't quit. Fourteen years I thought I quit in there. I can tell Tasha now. It feels like getting up.",
+  "night": true
+ },
+ "x-bfc7b496": {
+  "from": "truck-night",
+  "of": "x-80959f3a",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "She laughs, and then she leans her head on your shoulder and leaves it there until the rain lets up, and a good while after.",
+  "night": true
+ },
+ "x-c080c9b2": {
+  "from": "gym-day",
+  "of": "x-913ca87e",
+  "who": [
+   [
+    "june",
+    "cold"
+   ],
+   [
+    "crew",
+    "up"
+   ]
+  ],
+  "what": "There's an envelope on the apron between Banner and Tasha. It's thick.",
+  "night": false
+ },
+ "x-c0f8b526": {
+  "from": "truck-night",
+  "of": "x-30802435",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "It's dark and bitter and sweet and something you don't have a word for. He watches you eat it the way some people watch fireworks.",
+  "night": true
+ },
+ "x-c1176cdd": {
+  "from": "pawn-day",
+  "of": "x-6a205c5a",
+  "who": [
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "She takes the eighty and goes fast, the way people do when they've decided not to cry until the bus. Sal sets the ring on a velvet tray and turns to you.",
+  "night": false
+ },
+ "x-c17ed1ee": {
+  "from": "lake-day",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Theo is crouched on the floating dock with his phone out, whispering. And here, the great blue heron. Patient. Ancient. Thinks nobody can see him. The heron is four feet away and can absolutely see him. Your footsteps are about to end this documentary.",
+  "night": false
+ },
+ "x-c1bbe17e": {
+  "from": "court-day",
+  "of": "x-64fcc2e8",
+  "who": [
+   [
+    "fitz",
+    "cold"
+   ]
+  ],
+  "what": "Pell gets out of the car, and so does a younger man in a pressed shirt with a laptop. My nephew, Pell says. He checks things. Humor him. The nephew opens the laptop.",
+  "night": false
+ },
+ "x-c21cf7f1": {
+  "from": "pier-night",
+  "of": "x-fedada18",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "You walk to the end and back, twice. He tells you about the first time he saw the Lake, nineteen, from the back of his dad's truck, and how it looked like a place a person could become somebody.",
+  "night": true
+ },
+ "x-c26029d4": {
+  "from": "roof-night",
+  "of": "x-736b82e1",
+  "who": [
+   [
+    "nia",
+    "down"
+   ]
+  ],
+  "what": "She drinks from the bottle and passes it back. Down in the street a car alarm goes off and stops. She tips her head back and shuts her eyes.",
+  "night": true
+ },
+ "x-c3486538": {
+  "from": "rest-night",
+  "of": "x-2d347803",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "You ask her why she became a cop. She tells you about a man who drove her home once. Then she asks if you've ever hurt anybody.",
+  "night": true
+ },
+ "x-c39355b3": {
+  "from": "alley-night",
+  "who": [
+   [
+    "crew",
+    "cold"
+   ]
+  ],
+  "what": "Two men are leaning on a car outside your building, very patient. One is eating peanuts out of a paper bag and dropping the shells in a neat pile. He smiles when he sees you.",
+  "night": false
+ },
+ "x-c40ff2c4": {
+  "from": "roof-night",
+  "of": "x-6d8d8755",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "He grills corn and tells you about his grandmother's kitchen: one window, a radio, a cat on the fridge, a pot always going.",
+  "night": true
+ },
+ "x-c42b19b4": {
+  "from": "lake-day",
+  "of": "x-b8349137",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "A third one with a civilian statement doesn't go in a drawer. You're at Lucky's most mornings. You've seen the handshakes. I'm not asking you to like it. I'm asking you to sign what you saw.",
+  "night": false
+ },
+ "x-c47e61ad": {
+  "from": "court-day",
+  "who": [],
+  "what": "A woman of about seventy stops dead on the sidewalk and grabs her husband's arm. That's them. From the Lake. Went wide in turn two and still passed everybody. She holds out a marker and her own forearm. Her husband looks like he'll need a lot of soap.",
+  "night": false
+ },
+ "x-c534cf1a": {
+  "from": "pawn-day",
+  "of": "x-a04487d2",
+  "who": [
+   [
+    "dex",
+    "down"
+   ]
+  ],
+  "what": "Renee hears you out politely, the way she must listen to patients explain how it fell on them. Then: Dad. Can we take a walk. Dex takes off his apron. He doesn't look at you on the way out, and it isn't anger. It's relief.",
+  "night": false
+ },
+ "x-c5955fad": {
+  "from": "lake-day",
+  "of": "x-fd3bb3c2",
+  "who": [
+   [
+    "marcus",
+    "down"
+   ]
+  ],
+  "what": "The scout clicks her pen. She wants him side by side against somebody local. Somebody real. Marcus looks down the ramp at his crew, at the other riders, and then at you.",
+  "night": false
+ },
+ "x-c5a6a4d8": {
+  "from": "lake-night",
+  "who": [
+   [
+    "rosa",
+    "up"
+   ]
+  ],
+  "what": "It takes a screwdriver and four minutes. The brass R goes into her apron pocket. She doesn't say thank you. She holds your arm the whole walk back up the ramp.",
+  "night": true
+ },
+ "x-c6045df6": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "cold"
+   ]
+  ],
+  "what": "Past one at the Low End. Two regulars got into it over a pool game and one had a box cutter. The other is on the floor with Nia's hands clamped on his arm. She's very calm, which is worse than yelling.",
+  "night": true
+ },
+ "x-c697b042": {
+  "from": "court-day",
+  "who": [],
+  "what": "The sky goes green and then just lets go. Warm rain, sideways, loud as a crowd. The whole block piles under the laundromat awning: two nurses, a man holding a sheet cake, a guy with a basketball, and you.",
+  "night": false
+ },
+ "x-c707e410": {
+  "from": "alley-night",
+  "of": "x-f1144354",
+  "who": [
+   [
+    "kow",
+    "down"
+   ]
+  ],
+  "what": "What is it? Every envelope anybody on these six blocks ever handed me. Most of it. I keep twenty for coffee. My partner thinks I'm dirty. She's right. She's just wrong about where it goes.",
+  "night": false
+ },
+ "x-c7c2e9a9": {
+  "from": "apt-night",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "Benny's apartment is over a tire shop. It's small and spotless and smells like cumin. One whole wall is photos of a family that would fill a stadium.",
+  "night": true
+ },
+ "x-c7c8f24f": {
+  "from": "truck-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ],
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny sees Reyes in line and starts piling tacos on a plate before she's ordered.",
+  "night": true
+ },
+ "x-c82fdd4c": {
+  "from": "apt-night",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "June's apartment: fight posters in cheap frames, a heavy bag hung from a ceiling beam in the living room, and Sugar Ray asleep inside a pair of boxing gloves.",
+  "night": true
+ },
+ "x-c9e89580": {
+  "from": "river-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "She cuts the motor under the rail bridge and lets the current turn you slowly. A freight train goes over, a mile of noise, and she watches your face the whole time instead of the train.",
+  "night": true
+ },
+ "x-c9f68f82": {
+  "from": "apt-night",
+  "of": "x-d7bc7c95",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "She's asleep before the kettle boils, boots still on. You unlace the boots, put a blanket over her and turn her radio down.",
+  "night": true
+ },
+ "x-ca29dc83": {
+  "from": "river-night",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Theo sits behind you on the ski with both arms around your middle and his bad leg out stiff like a kickstand.",
+  "night": true
+ },
+ "x-caa3b3a2": {
+  "from": "river-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Lena rides behind you for exactly one bend of the river, then reaches around and takes the bars. Sorry, she says. She isn't. I can't be a passenger. It's medical.",
+  "night": true
+ },
+ "x-cb276a71": {
+  "from": "alley-night",
+  "who": [],
+  "what": "A pop somewhere, and six blocks go dark at once. No streetlights, no signs, nothing humming. For one second the neighborhood is silent. Then everybody's out on the stoops with candles and phones, and somebody's radio starts up on batteries.",
+  "night": true
+ },
+ "x-cc128445": {
+  "from": "court-day",
+  "who": [],
+  "what": "A parking officer is standing behind your truck with her ticket book open and the pen hovering. The meter says zero. Judging by her face, it has said zero for a while.",
+  "night": false
+ },
+ "x-cc1d18ff": {
+  "from": "diner-night",
+  "of": "x-693efbb8",
+  "who": [
+   [
+    "rosa",
+    "down"
+   ]
+  ],
+  "what": "Somewhere around the creamed corn she stops counting.",
+  "night": true
+ },
+ "x-cd4d7bc1": {
+  "from": "pier-night",
+  "of": "x-596dc806",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "She takes your arm and walks you right past the one she wanted without looking back. It costs her visible effort.",
+  "night": true
+ },
+ "x-cf6d1a2a": {
+  "from": "lake-day",
+  "who": [
+   [
+    "rosa",
+    "up"
+   ]
+  ],
+  "what": "Frank takes the $800. Of course he takes it. That evening Rosa sits in the cabin of a boat that smells like mildew, with a screwdriver and a can of paint and her mother's name to put back.",
+  "night": false
+ },
+ "x-cfa0a511": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "The man who opens the door is tall and gray, in reading glasses and a cardigan with the elbows gone. He looks at the arm, then at the water behind you, then at the arm again.",
+  "night": true
+ },
+ "x-d20bd0ed": {
+  "from": "rest-night",
+  "of": "x-a4ec9066",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "He brings the bread like it might be evidence. Reyes orders in Spanish, asks after his brother by name, and tips forty percent in cash she counted out at home.",
+  "night": true
+ },
+ "x-d25f1705": {
+  "from": "rest-night",
+  "of": "x-931d4752",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Halfway through the second course he relaxes and starts quietly narrating the couple at the next table until you're crying into your bread.",
+  "night": true
+ },
+ "x-d35b2489": {
+  "from": "docks-night",
+  "who": [
+   [
+    "hale",
+    "flat"
+   ],
+   [
+    "crew",
+    "cold"
+   ]
+  ],
+  "what": "A car idles at the top of the dock with its lights off. Nobody in it is in a hurry to get out.",
+  "night": true
+ },
+ "x-d4296b20": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "cold"
+   ],
+   [
+    "crew",
+    "flat"
+   ]
+  ],
+  "what": "A man at the end of the bar has been nursing one beer for two hours. Pope's cousin. Nia's poured him nothing else and said nothing to him. Her bag is under the register. The coffee can is in it.",
+  "night": true
+ },
+ "x-d42c43c1": {
+  "from": "rest-night",
+  "of": "x-b38b9e91",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "She gets three. She lets you have one bite of one, which she makes clear is a historic event. The waiter asks if she's somebody. She says I was, and then, looking at you, I'm somebody else now.",
+  "night": true
+ },
+ "x-d495396b": {
+  "from": "court-day",
+  "who": [],
+  "what": "A man in a tracksuit is walking an iguana on a leash. The iguana wears a tiny harness and an expression of total contempt. They stop at the light together. The man sees you looking. His name's Sergeant. He's not friendly. Don't make eye contact.",
+  "night": false
+ },
+ "x-d54559ab": {
+  "from": "lake-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "It's a good one. Orange, then pink, then a purple that makes the whole Lake look like it's holding its breath. He doesn't rate it. You notice he doesn't rate it.",
+  "night": true
+ },
+ "x-d59949d5": {
+  "from": "bar-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Nia's off tonight and here anyway, which means she came in to ask you something in person.",
+  "night": false
+ },
+ "x-d5ebc21e": {
+  "from": "diner-day",
+  "of": "x-eeebdb2a",
+  "who": [
+   [
+    "rosa",
+    "up"
+   ]
+  ],
+  "what": "She signs it before you can change your mind, then makes you eat a slice of cherry. Now you have to live up to it. That's the trick.",
+  "night": false
+ },
+ "x-d5ec5a0a": {
+  "from": "bar-night",
+  "of": "x-726f6b6f",
+  "who": [
+   [
+    "sal",
+    "down"
+   ],
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "Sal hears all of it with his hands folded. He doesn't raise his voice. He finishes his glass. Thank you, he says, to both of you. Then he sits very still, an old man doing the hardest arithmetic of his life.",
+  "night": true
+ },
+ "x-d6648bb7": {
+  "from": "apt-night",
+  "of": "x-5d6de6ae",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "You talk about nothing for an hour. Somewhere in there she rolls over and starts arguing about whether a hot dog is a sandwich, which means she's feeling better.",
+  "night": true
+ },
+ "x-d670a8b8": {
+  "from": "pawn-day",
+  "of": "x-af905362",
+  "who": [
+   [
+    "sal",
+    "up"
+   ]
+  ],
+  "what": "He sets his mother's loupe on the glass between you. Brass, worn smooth, older than the two of you put together.",
+  "night": false
+ },
+ "x-d78fd43b": {
+  "from": "boat-night",
+  "who": [
+   [
+    "hale",
+    "cold"
+   ],
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Hale opens the door the width of a hand and sees you behind her.",
+  "night": true
+ },
+ "x-d7bc7c95": {
+  "from": "apt-night",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "Reyes comes home off a double, drops her keys on the counter and sits down on the couch like somebody cut her strings.",
+  "night": true
+ },
+ "x-d929cd45": {
+  "from": "gym-night",
+  "of": "x-065f6d13",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "He talks to you, low, with his eyes on the basement stairs.",
+  "night": true
+ },
+ "x-da4657be": {
+  "from": "gym-night",
+  "of": "x-065f6d13",
+  "who": [
+   [
+    "june",
+    "flat"
+   ],
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "June looks past you at Kowalski for a long time. Then she walks over and stands in front of him, close enough to slip a jab.",
+  "night": true
+ },
+ "x-db2587a2": {
+  "from": "lake-day",
+  "of": "x-b8349137",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "You read it twice and sign it on the hood of her cruiser. She tucks the folder under her arm like it might try to leave.",
+  "night": false
+ },
+ "x-db736501": {
+  "from": "bar-night",
+  "who": [
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "Fitz has a corner table and a folder, which is alarming, because Fitz doesn't own folders. Inside are glossy drawings of condos where the shrimp docks are now. PELL LANDING, it says, in gold.",
+  "night": true
+ },
+ "x-dd370ba4": {
+  "from": "bar-night",
+  "of": "x-2ac1ee2f",
+  "who": [
+   [
+    "dex",
+    "down"
+   ]
+  ],
+  "what": "End of the season. After your last race. I want to see your last race. Thing is, a man doesn't just leave the docks. Somebody calls it running. Somebody wants your corner, your buyers, your little book. So I'm asking you. What do I do with the little book?",
+  "night": true
+ },
+ "x-dd674297": {
+  "from": "alley-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Halfway down the boardwalk a man grabs a woman's purse and bolts for an alley. Reyes hands you her ice cream and is gone. Ninety seconds later she walks him back by the collar, in date shoes, barely breathing hard.",
+  "night": true
+ },
+ "x-de25195a": {
+  "from": "diner-day",
+  "of": "x-a278fa98",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "Your name is at the bottom. In pencil.",
+  "night": false
+ },
+ "x-e130fc41": {
+  "from": "river-night",
+  "of": "x-e7487347",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "She cuts under the rail bridge so close you both duck. When she finally lets off the throttle she's grinning wider than you've ever seen.",
+  "night": true
+ },
+ "x-e1897099": {
+  "from": "bar-night",
+  "of": "x-74e1a4cc",
+  "who": [
+   [
+    "carol",
+    "up"
+   ]
+  ],
+  "what": "You watch her shoulders, not the cards. You stand on fifteen. She turns a ten under her six and busts, and for the first time since you met her, Carol laughs. Out loud. It sounds like a door nobody has opened in years.",
+  "night": true
+ },
+ "x-e2d56b20": {
+  "from": "roof-night",
+  "of": "x-948b84b9",
+  "who": [
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Your race comes up thirty feet tall on the side of the tank, warped and a little green. You going into turn two too hot. On the audio, Theo on the dock, saying oh no out loud.",
+  "night": true
+ },
+ "x-e2e9bbce": {
+  "from": "docks-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "Lena doesn't do restaurants. She's at the end of the docks in a borrowed skiff with a thermos and a blanket that smells like engine oil.",
+  "night": true
+ },
+ "x-e4d7fc75": {
+  "from": "apt-night",
+  "who": [
+   [
+    "lena",
+    "flat"
+   ]
+  ],
+  "what": "Lena's place is one room over the bait shop. There's an outboard on the kitchen table, half rebuilt, and nowhere to eat except around it.",
+  "night": true
+ },
+ "x-e5d7232f": {
+  "from": "diner-day",
+  "of": "x-55008ce0",
+  "who": [
+   [
+    "rosa",
+    "up"
+   ],
+   [
+    "carol",
+    "flat"
+   ]
+  ],
+  "what": "Pie's fresh this morning. Cherry. You want it warm? Thumb on the counter. She rubs it when it's yesterday's pie. Every time, nine years running. I can hear you, Carol. I know. That's lesson two. They can always hear you.",
+  "night": false
+ },
+ "x-e68a6234": {
+  "from": "rest-night",
+  "who": [
+   [
+    "june",
+    "cold"
+   ]
+  ],
+  "what": "Halfway through the pasta June puts her fork down. Somebody at the Low End told her where you were last night and what you were carrying.",
+  "night": true
+ },
+ "x-e7487347": {
+  "from": "river-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "June wants to drive. She drives a ski the way she fights: straight at the problem, no wasted motion, no brakes.",
+  "night": true
+ },
+ "x-e80997a7": {
+  "from": "alley-night",
+  "who": [
+   [
+    "rosa",
+    "flat"
+   ]
+  ],
+  "what": "The back door has a new lock. Rosa still has a way in through the window over the sink, because nobody ever thinks about the window over the sink.",
+  "night": true
+ },
+ "x-e896067a": {
+  "from": "court-day",
+  "who": [
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "On the bleachers by the chain nets, a man in a green hoodie is losing money to a coin toss, loudly. Three guys in work boots are watching him lose and getting interested.",
+  "night": false
+ },
+ "x-e90c5943": {
+  "from": "court-day",
+  "who": [
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "Fitz holds up a suit on a hanger. It still has the rental tag.",
+  "night": false
+ },
+ "x-eaf4a2f2": {
+  "from": "diner-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Nia doesn't want dinner. She wants the Lucky's parking lot after close and her hatchback with the bad clutch.",
+  "night": true
+ },
+ "x-eaf70beb": {
+  "from": "roof-night",
+  "of": "x-637b9be3",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "She finishes her coffee and stands.",
+  "night": true
+ },
+ "x-ec507ad0": {
+  "from": "gym-night",
+  "of": "x-3b16a330",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "The old scar opens in the second round. You stop the bleeding between rounds with your thumb and a prayer, and June finishes on her feet, laughing through the blood, with her arm around Renata's neck.",
+  "night": true
+ },
+ "x-ec5cb3ce": {
+  "from": "diner-day",
+  "of": "x-ffc11902",
+  "who": [
+   [
+    "reyes",
+    "down"
+   ]
+  ],
+  "what": "He said your name comes up. I said not in anything I've seen. I put that in writing. If you make a liar out of me, it's my badge, not yours. I wanted you to know what you're holding.",
+  "night": false
+ },
+ "x-ec6e1b64": {
+  "from": "pier-night",
+  "of": "x-11b4898b",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "You lean on the rail for twenty minutes. She stands, then sits on his empty bucket. At some point the old man takes off his hat and puts it on her head. When she comes back her eyes are red and she's laughing.",
+  "night": false
+ },
+ "x-ec91e647": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "The taco truck sits dark on the shoulder with its hazards ticking. Benny is in the street with the hood up and his phone light in his teeth. He takes it out to talk.",
+  "night": true
+ },
+ "x-ed1e4287": {
+  "from": "truck-night",
+  "of": "x-5af3df59",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "I'm six hundred behind on her payments. Three months. She doesn't know. She thinks I'm a success. I told her I'm a success. She's sixty-eight and she sold her car for this truck.",
+  "night": false
+ },
+ "x-eeaddc2e": {
+  "from": "docks-night",
+  "of": "x-53bbc3e9",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "When they've gone he sits on the step and does the math out loud, the way some people pray.",
+  "night": true
+ },
+ "x-eeebdb2a": {
+  "from": "diner-day",
+  "who": [
+   [
+    "rosa",
+    "flat"
+   ]
+  ],
+  "what": "The office is a closet with a desk in it. Rosa pushes a folder across to you.",
+  "night": false
+ },
+ "x-ef1968e9": {
+  "from": "court-day",
+  "of": "x-8e45ae53",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ]
+  ],
+  "what": "Second place. Pascal calls the mole derivative into the microphone. Benny laughs so loud the whole court hears it, and afterward hands you a hundred and fifty and calls it the proudest second place in history.",
+  "night": false
+ },
+ "x-f00c7d3b": {
+  "from": "truck-night",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "The inspector taps the cooler. It's reading four degrees warm. The rubber seal on the door has a split in it you could post a letter through.",
+  "night": false
+ },
+ "x-f0177f92": {
+  "from": "lake-day",
+  "who": [
+   [
+    "tommy",
+    "up"
+   ],
+   [
+    "rosa",
+    "up"
+   ]
+  ],
+  "what": "Three people on the end of a dock eating biscuits at nine in the morning. Tommy doesn't say much. Then he reaches for the jar.",
+  "night": false
+ },
+ "x-f0b22ec3": {
+  "from": "river-night",
+  "of": "x-8c31eeea",
+  "who": [
+   [
+    "dex",
+    "down"
+   ]
+  ],
+  "what": "Nineteen years on the 14 Crosstown. I knew every pothole by its first name. One night a kid gets on bleeding. Seventeen, maybe. Somebody stuck him outside a party. He says, just drive. So I drove. Off the route, past eleven stops, right up to the emergency doors. Full bus. Nobody said a word.",
+  "night": true
+ },
+ "x-f0fed5d1": {
+  "from": "rest-night",
+  "of": "x-9674267d",
+  "who": [
+   [
+    "fitz",
+    "up"
+   ]
+  ],
+  "what": "You check your phone. You sigh. You say I'm not authorized twice. By dessert Pell is sweating, and Fitz is pretending to talk him out of paying a deposit.",
+  "night": true
+ },
+ "x-f1144354": {
+  "from": "alley-night",
+  "who": [
+   [
+    "kow",
+    "flat"
+   ]
+  ],
+  "what": "Kowalski's cruiser is idling at your curb at seven in the morning. He rolls the window down and holds out a fat envelope without looking at you.",
+  "night": false
+ },
+ "x-f122b6db": {
+  "from": "river-night",
+  "of": "x-5e93e3c9",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Two turns in she's laughing. Four turns in she's yelling go faster. A train crosses overhead, the whole river shakes, and she screams the entire time, happily.",
+  "night": true
+ },
+ "x-f12589b1": {
+  "from": "apt-night",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Nia's apartment: a fold-out couch, a hundred library books, and a coffee can on top of the fridge, where nobody would ever think to look, which is exactly where everybody would look.",
+  "night": true
+ },
+ "x-f17fd94e": {
+  "from": "boat-night",
+  "of": "x-54c060cd",
+  "who": [
+   [
+    "hale",
+    "down"
+   ]
+  ],
+  "what": "I've delivered enough bad news to know when I'm getting some. The letter will just make it official.",
+  "night": true
+ },
+ "x-f2210d9c": {
+  "from": "pier-night",
+  "of": "x-64684c42",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "By the end of the night June's teaching him to throw a jab without spilling his bait and he's teaching you to cast, and nobody catches anything. She walks back holding your hand like she's forgotten she's doing it.",
+  "night": true
+ },
+ "x-f2d2e300": {
+  "from": "garage-day",
+  "of": "x-8d0ed11b",
+  "who": [
+   [
+    "tommy",
+    "down"
+   ]
+  ],
+  "what": "He is extremely sentimental. He hasn't blinked in a while.",
+  "night": false
+ },
+ "x-f36a3f6b": {
+  "from": "bar-night",
+  "of": "x-1db7e959",
+  "who": [
+   [
+    "nia",
+    "down"
+   ]
+  ],
+  "what": "The owner called this afternoon. He wants her to manage the place: more money, more hours, her name on a little plastic badge. Nights, every night, right through the fall.",
+  "night": true
+ },
+ "x-f3d1301a": {
+  "from": "alley-night",
+  "of": "x-e80997a7",
+  "who": [
+   [
+    "rosa",
+    "up"
+   ]
+  ],
+  "what": "You come back out over the sink with a dented cookie tin under your arm. Rosa opens it in the alley by the light of her phone and reads the first card out loud like it's scripture.",
+  "night": true
+ },
+ "x-f3e41a33": {
+  "from": "diner-day",
+  "of": "x-1287e68e",
+  "who": [
+   [
+    "kow",
+    "down"
+   ]
+  ],
+  "what": "He came out of a dark doorway with something in his hand. It was a bottle opener. He lived. He doesn't walk. Cleared in a week. My wife left in a month. His mother lives on Ninth. I carry her groceries Thursdays. She knows it's me. She lets me anyway. I don't know which of us that's for.",
+  "night": false
+ },
+ "x-f40c3a5d": {
+  "from": "diner-night",
+  "of": "x-693efbb8",
+  "who": [
+   [
+    "rosa",
+    "up"
+   ]
+  ],
+  "what": "You finish the cans, then the freezer, then a pie nobody bought. She walks you to the door and locks it behind you, then knocks on the glass and waves.",
+  "night": true
+ },
+ "x-f4341de4": {
+  "from": "lake-day",
+  "who": [
+   [
+    "rosa",
+    "down"
+   ]
+  ],
+  "what": "Rosa's standing at the top of the ramp in her apron, looking at a sun-bleached cabin cruiser with a FOR SALE sign taped in the window.",
+  "night": false
+ },
+ "x-f4627ad7": {
+  "from": "court-day",
+  "of": "x-1fd3393e",
+  "who": [
+   [
+    "crew",
+    "down"
+   ]
+  ],
+  "what": "That cop knows my car. You know what happens to people who embarrass that cop? Nothing. Nothing ever happens again. They just get pulled over every day for the rest of their life.",
+  "night": false
+ },
+ "x-f4a8df07": {
+  "from": "diner-day",
+  "of": "x-16641538",
+  "who": [
+   [
+    "reyes",
+    "cold"
+   ]
+  ],
+  "what": "She turns it over. Grainy, green, two in the morning. A jet ski tied off at the cold storage, and somebody who stands the way you stand.",
+  "night": false
+ },
+ "x-f4c8e934": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "up"
+   ],
+   [
+    "theo",
+    "flat"
+   ]
+  ],
+  "what": "Marcus has a laptop on his tailgate and Theo's footage of his last twenty starts lined up in a grid. Theo stands off to one side with his arms crossed, like a man whose art is being used for evil.",
+  "night": false
+ },
+ "x-f5e7374a": {
+  "from": "diner-day",
+  "who": [
+   [
+    "kow",
+    "up"
+   ],
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Kowalski's paying for his coffee in exact change, the way Rosa says he always does. On his way out a man in a windbreaker shakes his hand. Something flat goes from one palm to the other.",
+  "night": false
+ },
+ "x-f68451ac": {
+  "from": "pawn-day",
+  "of": "x-a04487d2",
+  "who": [
+   [
+    "dex",
+    "down"
+   ],
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "Dex unties the tag and holds it a while. Baby, I never sold a fryer in my life. Sal quietly turns the sign to CLOSED and goes into the back. Renee doesn't let go of her father's hand the whole time he talks.",
+  "night": false
+ },
+ "x-f699c12a": {
+  "from": "pier-night",
+  "who": [
+   [
+    "reyes",
+    "up"
+   ]
+  ],
+  "what": "Reyes shows up in jeans and a jacket that still somehow looks like a uniform. She's brought two ice creams, and her badge, in case.",
+  "night": true
+ },
+ "x-f7a99b46": {
+  "from": "boat-night",
+  "of": "x-5beb17d4",
+  "who": [
+   [
+    "hale",
+    "down"
+   ]
+  ],
+  "what": "Last month's came back. She's moved. The post office won't tell a stranger where, and I am a stranger. That's rather the point. You know people. Find her. Put it in her mailbox. Don't tell her who it's from.",
+  "night": true
+ },
+ "x-f7f38efc": {
+  "from": "county-day",
+  "who": [
+   [
+    "june",
+    "cold"
+   ]
+  ],
+  "what": "Your phone at six a.m. It's June, from the payphone at County. The vans came on fight night, through the back, like somebody knew the way. Thirty people in the basement. June's the one they kept.",
+  "night": false
+ },
+ "x-f872d9ed": {
+  "from": "bar-night",
+  "of": "x-db736501",
+  "who": [
+   [
+    "fitz",
+    "flat"
+   ]
+  ],
+  "what": "He also wants the marsh behind the rail yard for parking. The city owns it. He doesn't know that, because I've been telling him I do. I need somebody to play the other buyer. Hard to read. Bored. Always about to outbid him. And that's me? Friend, nobody can read you. I've been trying for a week.",
+  "night": true
+ },
+ "x-f984e3ff": {
+  "from": "pawn-day",
+  "of": "x-32e39df0",
+  "who": [
+   [
+    "vance",
+    "flat"
+   ],
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "I'll take the loan book. Every name, every marker. Cash, today, more than it's worth. It isn't for sale. Everything's for sale, Salvatore. It's on your sign.",
+  "night": false
+ },
+ "x-f9c2d0bc": {
+  "from": "apt-night",
+  "who": [
+   [
+    "nia",
+    "flat"
+   ],
+   [
+    "marcus",
+    "up"
+   ]
+  ],
+  "what": "Loretta's apartment smells like smoked turkey and lemon cleaner. Plastic on the good couch. A drawing of a guard with a huge head on the fridge. Jalen's at the table in a shirt with the store creases still in it.",
+  "night": true
+ },
+ "x-fac3021b": {
+  "from": "apt-night",
+  "who": [
+   [
+    "june",
+    "up"
+   ]
+  ],
+  "what": "Takeout on the floor, because June doesn't own a table, only a folding chair she uses for wrapping hands. She tells you about every poster on the wall, one fight at a time.",
+  "night": true
+ },
+ "x-fadc66b4": {
+  "from": "lake-day",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "A man with a clipboard and no joy in him is standing inside Benny's truck with a thermometer, writing slowly, the way men write when they want you to watch.",
+  "night": false
+ },
+ "x-fbe02370": {
+  "from": "truck-night",
+  "who": [
+   [
+    "lena",
+    "up"
+   ],
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "Benny sees Lena coming and starts cooking before she orders. She fixed his generator last winter at two in the morning and wouldn't take a dollar.",
+  "night": true
+ },
+ "x-fc06f3fb": {
+  "from": "rest-night",
+  "of": "x-e68a6234",
+  "who": [
+   [
+    "june",
+    "flat"
+   ]
+  ],
+  "what": "She picks the fork back up. It isn't over. It's a round, not the fight.",
+  "night": true
+ },
+ "x-fc88f26e": {
+  "from": "pawn-day",
+  "who": [
+   [
+    "sal",
+    "cold"
+   ]
+  ],
+  "what": "Carmine is behind the counter in his sunglasses, which don't cover the eye. Sal has the sign turned to CLOSED and his voice so low you have to lean in.",
+  "night": false
+ },
+ "x-fc8ba31f": {
+  "from": "docks-night",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "Reyes is on the dock in a hoodie, off duty, talking to the closed door of Hale's houseboat. The door is not talking back.",
+  "night": true
+ },
+ "x-fd23e2c0": {
+  "from": "pier-night",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "Benny gets two steps onto the pier and stops dead. It's moving a little in the wind.",
+  "night": true
+ },
+ "x-fd3bb3c2": {
+  "from": "lake-day",
+  "who": [
+   [
+    "marcus",
+    "flat"
+   ]
+  ],
+  "what": "The scout is a woman in a team polo with a stopwatch and no expression at all. She watches Marcus run the strip alone, twice, and writes nothing down.",
+  "night": false
+ },
+ "x-fd7300eb": {
+  "from": "river-night",
+  "who": [],
+  "what": "Flares and cones at the foot of the bridge. Two cruisers, one dog, a line of cars with the windows down. An officer swings his flashlight at you. On foot or not, you're going through.",
+  "night": false
+ },
+ "x-fdbb3da7": {
+  "from": "apt-night",
+  "of": "x-c7c2e9a9",
+  "who": [
+   [
+    "benny",
+    "up"
+   ]
+  ],
+  "what": "At eleven his phone rings. It's her. He answers, says three words, and hands you the phone without warning.",
+  "night": true
+ },
+ "x-fdfcfb9f": {
+  "from": "docks-night",
+  "of": "x-53bbc3e9",
+  "who": [
+   [
+    "benny",
+    "flat"
+   ],
+   [
+    "hale",
+    "flat"
+   ]
+  ],
+  "what": "A tired man in a cardigan comes off a houseboat for a plate of tamales. Benny gives him two.",
+  "night": true
+ },
+ "x-fe717646": {
+  "from": "lake-day",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "Theo's set two folding chairs at the very end of the floating dock with a cooler between them. The camcorder's on a tripod, pointed at the sky.",
+  "night": false
+ },
+ "x-fedada18": {
+  "from": "pier-night",
+  "who": [
+   [
+    "theo",
+    "up"
+   ]
+  ],
+  "what": "String lights all the way down the pier. Theo films them for about four seconds, then puts the camera away inside his jacket.",
+  "night": true
+ },
+ "x-ff249615": {
+  "from": "river-night",
+  "who": [
+   [
+    "benny",
+    "down"
+   ]
+  ],
+  "what": "Benny's in a life jacket two sizes too small, holding on behind you with a grip like a bear trap.",
+  "night": true
+ },
+ "x-ff48549b": {
+  "from": "apt-night",
+  "of": "x-f9c2d0bc",
+  "who": [
+   [
+    "nia",
+    "up"
+   ]
+  ],
+  "what": "Loretta laughs, once, short and surprised. She puts a second piece of cornbread on your plate without asking. On the stairs after, Nia grabs your arm.",
+  "night": true
+ },
+ "x-ff7ba861": {
+  "from": "river-night",
+  "of": "x-04ffb6fa",
+  "who": [
+   [
+    "lena",
+    "up"
+   ]
+  ],
+  "what": "The old diesel dies twice under the bridge and you bring it back twice with a screwdriver and some language. Somewhere behind you, Lena is giving Harbor Patrol a tour of every sandbar in the county, laughing the whole way.",
+  "night": true
+ },
+ "x-ffc11902": {
+  "from": "diner-day",
+  "who": [
+   [
+    "reyes",
+    "flat"
+   ]
+  ],
+  "what": "A text at six: Lucky's. Now. When you get there she's on your usual stool, with your usual coffee, going cold.",
+  "night": false
+ },
+ "x-ffd26c67": {
+  "from": "pawn-day",
+  "of": "x-640d2314",
+  "who": [
+   [
+    "sal",
+    "flat"
+   ]
+  ],
+  "what": "He's soft. Soft is fine for bread. I need him to see this work once, up close, so he can decide. A man on Ninth Street is three weeks late on four hundred. Take Carmine. Let him watch. Nobody touches anybody. Two hundred for your trouble.",
+  "night": false
+ }
+}

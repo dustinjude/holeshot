@@ -1,0 +1,255 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Marcus spots you and spreads his arms. \"Look who came to watch me! Nobody! Nobody came!\"", "\"New face at the ramp.\" Marcus looks you up and down. \"You ride, or you just like the smell of race gas?\"", "Marcus is doing a play-by-play of his last run for the crew, sound effects included, and doesn't stop for you.", "Marcus is reenacting a crash for the crew with two soda cans and somehow making himself the hero of it.", "\"Hey! You're standing in my good luck spot.\" There is no good luck spot. He grins. \"Now there is.\""],
+   "flat": ["Marcus pulls out one earbud. \"Yeah?\"", "Marcus is on his back under the hull with a flashlight in his teeth. A hand comes out and waves you off.", "\"You need something, or you sightseeing?\" Marcus doesn't look up from the wear ring.", "Marcus squints at you over his sunglasses. \"Do I owe you money? I feel like I owe somebody money.\"", "Marcus is eating a gas station burrito and arguing with a seagull over it. The seagull is winning."],
+   "down": ["Marcus is on the tailgate, staring at the water like it owes him money. \"Not today.\"", "\"If you came to talk trash, get in line. The line is me.\"", "Marcus spits off the end of the ramp and doesn't say anything at all.", "Marcus is staring at his own ski like it said something about his mother.", "\"Whatever you're selling, I already lost money on one.\""]
+  },
+  "1": {
+   "up": ["\"There's my favorite loser.\" Marcus says it with real warmth. The crew snickers.", "Marcus tosses you a can out of the cooler before you ask. \"Don't get used to it.\"", "\"You see that last run? Tell me you saw that last run.\"", "Marcus does finger guns at you from across the ramp. Both hands. Full commitment.", "\"Oh good, it's my rival. Crew, act natural.\" The crew does not act natural."],
+   "flat": ["Marcus gives you the chin. \"You running today or just standing there looking pretty?\"", "Marcus is sorting bolts into an egg carton by which wreck they came off. \"Busy. Talk while I count.\"", "\"Oh. You.\" He's trying not to look glad. He's bad at it.", "Marcus is losing an argument with Tito about trailer tire pressure. He waves you over to take his side.", "\"You again.\" He says it like he's been waiting."],
+   "down": ["Marcus's pump is in pieces on a tarp. \"Don't. Don't say anything.\"", "\"Rough day,\" Marcus says, which from him is a speech.", "Marcus is on the phone saying \"I know, Auntie, I know\" over and over. He holds up one finger at you.", "Marcus has his helmet on his knee and his forehead on the helmet.", "\"Don't look at the hull,\" Marcus says. There's a fresh crack in the hull."]
+  },
+  "2": {
+   "up": ["Marcus hooks an arm around your neck and drags you into the crew huddle. \"Tell them. Tell them about the time you almost beat me.\"", "\"That's my rival!\" Marcus yells it across the whole ramp. People look. He doesn't care.", "Marcus saved you a spot on the tailgate. Bones had to move. Bones is sulking about it.", "Marcus grabs your shoulders and shakes you a little. \"Tell me something good. No. Something great.\"", "Marcus is wearing a shirt with your number on it. Ironically. Mostly ironically."],
+   "flat": ["Marcus hands you a wrench without looking. \"Hold this. Don't do anything with it. Just hold it.\"", "\"You eat today? You look like you didn't eat.\" He sounds exactly like Nia. Don't tell him.", "Marcus nods at the water. \"Wind's wrong. Sit with me till it fixes itself.\"", "Marcus hands you half a sandwich without asking if you're hungry. Crew rules.", "\"Sit. Bones is telling a story and it's been forty minutes. You have to suffer too.\""],
+   "down": ["Marcus doesn't do a bit. He just slides over on the tailgate to make room.", "\"Sit. Don't cheer me up. Just sit.\"", "Marcus is turning a bolt over and over in his fingers. \"Off the first ski I ever wrecked. Don't ask me why I'm holding it.\"", "Marcus skips the bit. He's watching the strip with his sunglasses on and his jaw tight.", "\"Aunt Loretta called,\" Marcus says. \"I'm fine. Everybody's fine.\" Nobody says fine like that when it's fine."]
+  },
+  "3": {
+   "up": ["\"Family!\" Marcus calls it like a race call. The crew says it back, out of habit now.", "Marcus has your number on a sticker on his cooler. He claims it was an accident. It's very straight for an accident.", "Marcus sees you and starts laughing for no reason. \"I was literally just talking about you.\"", "Marcus lifts you off the ground in a hug and sets you down like he's checking you still work.", "\"My favorite person who isn't related to me!\" He thinks about it. \"Top three, counting family.\""],
+   "flat": ["\"Sit. I need your eyes on something.\" He's already got Theo's footage cued up.", "Marcus tosses you his keys. \"Move the truck. Nobody else drives the truck. Don't make it weird.\"", "\"You hungry? Crew's grilling. You're crew. Crew eats.\"", "Marcus slides the egg carton of bolts over. \"Help me sort. You know which wreck these came off by now.\"", "\"Crew vote,\" Marcus says. \"You ride in the truck to the next round. Unanimous. Bones abstained.\""],
+   "down": ["Marcus doesn't get up. He just says your name, like he's checking you're real.", "\"Long week,\" Marcus says. No trash talk. That's how you know.", "Marcus leans his shoulder on yours and looks at the water for a while. Neither of you says anything.", "Marcus sits down next to you without a word and bumps your knee with his. That's the whole conversation.", "\"Can I just be quiet with you a minute?\" From Marcus, that's terrifying."]
+  }
+ },
+ "chats": [
+  {"id": "marcus_c_slip", "st": -1, "stx": 0, "mood": "cold", "when": {"q": {"marcus": 2}}, "ask": "\"About your ski.\"", "line": "Marcus finally turns around. \"My ski. The one I built out of three wrecks. The one in Sal's window with a price tag hanging off the bars.\" The crew goes quiet. \"Go ahead. About my ski.\"",
+   "opts": [
+    {"t": "\"I'll buy it back from Sal for you.\"", "cost": 2500, "r": "Sal couldn't move it. Nobody wants a ski built from three wrecks except the man who built it. He lets it go for less than he paid and wraps the lanyard in tissue paper. Marcus doesn't say thank you. He sits on the ski in the parking lot for an hour without starting it.", "fx": {"t": 15, "b": 10, "flag": "marcus_bought", "mem": "Bought his ski back out of Sal's window"}},
+    {"t": "\"I won it fair.\"", "r": "\"You won it fair.\" Marcus nods slowly. \"And I hate you fair. We're both being real fair today.\"", "fx": {"t": 2, "b": -2}},
+    {"t": "Leave him alone", "r": "You go. The crew watches you all the way to the parking lot."}
+   ]},
+  {"id": "marcus_c_minute", "st": -1, "stx": 0, "mood": "cold", "ask": "\"Can we talk? Without the crew?\"", "line": "Marcus waves the crew off. They go about ten feet, which is their idea of privacy. \"One minute. I'm counting out loud.\"",
+   "opts": [
+    {"t": "\"I messed up. I want to fix it.\"", "r": "\"Fix it how? You're not a wrench.\" But he stops counting at forty. \"Show me. Don't tell me.\"", "fx": {"t": 4}},
+    {"t": "\"Your crew jumped me.\"", "r": "\"My crew does what my crew does.\" He doesn't look proud of it. \"You want that to stop, stop giving them reasons.\"", "fx": {"t": 2, "b": -1}},
+    {"t": "\"Forget it.\"", "r": "\"Sixty,\" Marcus says, and turns back to his ski.", "fx": {"b": -1}}
+   ]},
+  {"id": "marcus_c_build", "st": 0, "ask": "\"Nice ski. Where'd you get it?\"", "line": "\"Get it? GET it?\" Marcus slaps the hull. \"Three wrecks, two summers, one Tommy. Hood off a ski that sank at the Lake. Pump off one that caught fire. Seat off a guy who owed me money.\"",
+   "opts": [
+    {"t": "\"Which bolt came from which?\"", "r": "He lights up. He actually tells you, bolt by bolt, for ten minutes. The crew has clearly heard it a hundred times and listens anyway.", "fx": {"b": 4, "mem": "Asked him about his build"}},
+    {"t": "\"Looks like it.\"", "r": "\"Looks like it. Wow.\" He turns to the crew. \"You hear that? Looks like it.\" They boo you, cheerfully.", "fx": {"b": 1}},
+    {"t": "\"I'd have just bought one.\"", "r": "\"With what money? You see money here?\" He laughs, but there's an edge. \"You buy a ski, it's a ski. You build one, it's yours.\"", "fx": {"b": -1, "t": 1}}
+   ]},
+  {"id": "marcus_c_crew", "st": 0, "ask": "\"Who are these guys?\"", "line": "\"The crew.\" Marcus points. \"Bones: tall, quiet, hits a wear ring with a mallet like it's personal. Tito: pit board, cooler, legal advice. Little Ray: nineteen, nobody invited him, we can't get rid of him.\"",
+   "opts": [
+    {"t": "\"What does a crew do?\"", "r": "\"Whatever I need. And I do whatever they need. That's a crew. Anything else is just guys standing near you.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"Can I join?\"", "r": "Bones and Tito look at each other. Marcus laughs. \"You don't join. You get stuck. Ask Ray.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "marcus_c_june", "st": 0, "when": {"met": "june"}, "ask": "\"You know June at the Iron Den?\"", "line": "Marcus straightens up like she might be watching. \"June taught me to box when I was twelve so I'd quit fighting in parking lots. Didn't work. I just started winning in parking lots.\"",
+   "opts": [
+    {"t": "\"She'd be proud of you.\"", "r": "\"June's never been proud of anything. She's been not disappointed. That's the top of the scale.\"", "fx": {"b": 3}},
+    {"t": "\"Spar me sometime.\"", "r": "\"You? Me?\" He grins. \"Bring a mouthguard and a note from home.\"", "fx": {"b": 2, "xp": "fight"}}
+   ]},
+  {"id": "marcus_c_stick", "st": 0, "when": {"met": "nia"}, "ask": "\"Nia says she taught you to drive.\"", "line": "\"Nia says a lot of things.\" Marcus points at you. \"That dumpster was in the wrong place. Rosa moved it. Ask anybody. Rosa moved it.\"",
+   "opts": [
+    {"t": "\"Rosa calls the dent the Marcus.\"", "r": "\"Rosa is a liar and a great cook.\" He tries to stay mad and doesn't make it. \"Okay. I hit it twice.\"", "fx": {"b": 3}},
+    {"t": "\"Nia's kind of scary.\"", "r": "\"Nia is the scariest person in this family, and my uncle did eight years.\" He shrugs. \"She also bailed me out twice. Scary's useful.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "marcus_c_light", "st": 0, "when": {"met": "kow", "kowGone": false}, "ask": "\"Kowalski giving you trouble?\"", "line": "\"Pulled my truck over three times this month. Taillight. Taillight. Same taillight.\" Marcus spits. \"He wants something. He just won't say what.\"",
+   "opts": [
+    {"t": "\"Fix the taillight.\"", "r": "\"Fix the... You know what, that's fair. That's very fair, and I hate it.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"Want me to talk to him?\"", "r": "\"No. Nobody talks to cops for me. Nobody.\" He looks at you hard. \"Remember I said that.\"", "fx": {"t": 3, "mem": "Told you nobody talks to cops for him"}},
+    {"t": "\"He wants your crew.\"", "r": "Marcus goes quiet. \"Yeah. That's what I figured.\" He looks over at Ray, who is nineteen and dumb and fast, and frowns.", "fx": {"t": 2}}
+   ]},
+  {"id": "marcus_c_theo", "st": 1, "when": {"met": "theo"}, "ask": "\"You and Theo go back?\"", "line": "Marcus looks over at the dock, where Theo's filming. \"Came up the same summer. He was better than me. Smoother. First season he went down in turn two and his knee went the wrong way. I'm the one who pulled him out.\"",
+   "opts": [
+    {"t": "\"Do you two ever talk about it?\"", "r": "\"We talk about everything else. He films me. I ride. That's how we talk about it.\"", "fx": {"b": 3, "t": 3, "mem": "Told you about pulling Theo out of the water"}},
+    {"t": "\"So you ride for both of you.\"", "r": "Marcus looks at you like you've been reading his mail. \"Don't say that where he can hear it.\"", "fx": {"b": 4, "t": 2}}
+   ]},
+  {"id": "marcus_c_state", "st": 1, "ask": "\"Ever raced anywhere else?\"", "line": "\"Never left the state.\" Fast, like pulling a bandage. \"Not once. Never been on a plane. I race because for three laps it feels like going somewhere. Don't you dare laugh.\"",
+   "opts": [
+    {"t": "\"Where would you go?\"", "r": "\"Anywhere with a factory team and a hotel with the little soaps.\" He grins. \"I'd take every soap. Every one.\"", "fx": {"b": 4, "t": 2}},
+    {"t": "\"This place isn't so bad.\"", "r": "\"This place is fine. That's the problem. Fine is how it gets you.\"", "fx": {"b": 2}},
+    {"t": "Laugh", "r": "You laugh. He doesn't. Neither does the crew. It's a long walk back up the ramp.", "fx": {"b": -4, "t": -2}}
+   ]},
+  {"id": "marcus_c_pump", "st": 1, "when": {"q": {"marcus": 4}}, "ask": "\"How's my pump running?\"", "line": "\"Your pump?\" Marcus pats the hull. \"Our pump. My pump. It runs beautiful. Thank you for your generous donation to the Marcus Fund.\"",
+   "opts": [
+    {"t": "\"I'll win it back.\"", "r": "\"You won't. But I love that you think so. Keep thinking so. It's good for business.\"", "fx": {"b": 3}},
+    {"t": "\"Enjoy it.\"", "r": "\"Oh, I am. Every day.\" A pause. \"You took it like a pro, though. People don't, usually. I noticed.\"", "fx": {"b": 2, "t": 4}}
+   ]},
+  {"id": "marcus_c_owe", "st": 1, "when": {"q": {"marcus": 3}}, "ask": "\"You still owe me one.\"", "line": "\"I know.\" No grin. \"You had my whole build on a trailer and you tossed the lanyard back. Nobody in this city gives anything back.\" He points at you. \"Whatever it is, whenever it is, I'm there.\"",
+   "opts": [
+    {"t": "\"I'll hold you to it.\"", "r": "\"You better. I hate owing people.\"", "fx": {"b": 3, "t": 3}},
+    {"t": "\"Call it even.\"", "r": "\"It's not even. Don't do that. Let me owe you.\"", "fx": {"b": 4, "t": 2}}
+   ]},
+  {"id": "marcus_c_county", "st": 1, "when": {"booked": true}, "ask": "\"I did a few nights in county.\"", "line": "\"Welcome to the club. We meet nowhere and the jackets are orange.\" Marcus tosses you a drink. \"You keep your mouth shut in there?\"",
+   "opts": [
+    {"t": "\"Every minute.\"", "r": "\"Good.\" He nods slowly, like he's adding it to a file. \"Good. People ask.\"", "fx": {"t": 4, "b": 2}},
+    {"t": "\"Mostly.\"", "r": "\"Mostly.\" He repeats it to Bones. Bones repeats it to Tito. You're going to hear that word for a week.", "fx": {"t": -3}}
+   ]},
+  {"id": "marcus_c_cousin", "st": 2, "when": {"romo": {"nia": [2, 3]}}, "ask": "\"About me and Nia...\"", "line": "Marcus puts the wrench down very slowly. \"Me and Nia. My cousin. Who taught me to drive. Who bailed me out twice.\" He stands up. He's taller standing up. \"Go on.\"",
+   "opts": [
+    {"t": "\"I'm serious about her.\"", "r": "\"Serious.\" He looks at you a long time. \"Okay. Serious people don't make her cry. You make her cry, you swim home from the middle of the Lake.\"", "fx": {"b": 4, "t": 4}},
+    {"t": "\"It's casual.\"", "r": "Marcus laughs with no fun in it. \"Nia doesn't do casual. Nia does it or she doesn't. Figure out which one you are before she does.\"", "fx": {"b": -2, "t": -2}},
+    {"t": "\"You'll get used to it.\"", "r": "\"I hate that you're right.\" He picks the wrench back up. \"Sunday dinner, she's going to make you sit next to me. Prepare yourself.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "marcus_c_hood", "st": 2, "when": {"chop": true}, "ask": "\"Heard anything about bay three?\"", "line": "Marcus doesn't look up. \"Heard there's a garage where skis go in whole and come out in pieces.\" He tightens a bolt. \"Tito's ski walked out of his mom's driveway last week. Blue hood. You seen a blue hood?\"",
+   "opts": [
+    {"t": "\"I'll make sure it comes back.\"", "cost": 200, "r": "\"Make sure it comes back,\" he says, \"and I never asked.\" Two days later Tito's ski is in his mom's driveway with a full tank.", "fx": {"b": 3, "t": 5, "mem": "Got Tito's ski back out of bay three"}},
+    {"t": "\"Never seen it.\"", "r": "\"Huh.\" Marcus looks at you a long time. \"Okay.\" It isn't okay. Bones stops saying hi to you.", "fx": {"t": -6}},
+    {"t": "\"Business is business.\"", "r": "\"Yeah?\" Marcus stands up. \"Tito's business is a ski his mom co-signed for. Get out of my pit.\"", "fx": {"b": -6, "t": -8}}
+   ]},
+  {"id": "marcus_c_reyes", "st": 2, "when": {"kowGone": true}, "ask": "\"Kowalski's gone.\"", "line": "\"Gone, and Reyes got his blocks.\" Marcus shakes his head. \"Kowalski you could figure out. Envelope, coffee, done. Reyes is honest. You know how scary an honest cop is? She remembers stuff.\"",
+   "opts": [
+    {"t": "\"Fix your taillight.\"", "r": "\"I FIXED the taillight.\" He's yelling. Bones is laughing. \"She pulled me over to tell me it looked good.\"", "fx": {"b": 4}},
+    {"t": "\"Honest is good for you.\"", "r": "\"Honest is good for you. I'm a man with a trailer full of parts I can't totally explain.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "marcus_c_flyer", "st": 2, "when": {"notseen": "marcus_tape"}, "ask": "\"Ever think about going pro?\"", "line": "Marcus pulls a folded paper out of his wallet, soft from opening. A flyer for the Saltline factory team tryouts. \"Every day. A ride, a truck with the logo, a mechanic who isn't me. You have to get scouted. Nobody scouts this lake.\"",
+   "opts": [
+    {"t": "\"Make them notice.\"", "r": "\"How? Win louder?\" But he folds the flyer back up carefully, like it might still work.", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Get Theo to cut you a tape.\"", "r": "Marcus stares at you. Then at Theo's dock. \"Theo's got six years of me on a hard drive.\" He's already walking. \"You're a genius. Don't let it go to your head.\"", "fx": {"b": 4, "t": 2}}
+   ]},
+  {"id": "marcus_c_card", "st": 2, "when": {"flag": "marcus_scout_you"}, "ask": "\"About the scout...\"", "line": "\"Don't.\" Marcus holds up a hand. \"You beat me in front of her. Clean. She asked for your number, not mine.\" He breathes out. \"I'm mad. I'm going to be mad a while. But if you don't call her back, I'll kill you.\"",
+   "opts": [
+    {"t": "\"I'll tell her about you.\"", "r": "\"Tell her I'm the guy who made you fast.\" He points at you. \"That's the story. Stick to it.\"", "fx": {"b": 5, "t": 3}},
+    {"t": "\"I didn't mean to.\"", "r": "\"Yes, you did. That's the only reason it counts.\"", "fx": {"b": 2, "t": 2}}
+   ]},
+  {"id": "marcus_c_dad", "st": 3, "ask": "\"Where's your dad in all this?\"", "line": "\"Gone since I was six. Sends a card when he remembers, which is never my birthday.\" A shrug. \"Aunt Loretta raised me half the time. Nia the other half. Tommy and June did the rest. I'm a group project.\"",
+   "opts": [
+    {"t": "\"Group project came out alright.\"", "r": "\"Came out loud.\" He laughs. \"But yeah. Alright.\"", "fx": {"b": 4, "t": 2}},
+    {"t": "\"Ever look for him?\"", "r": "\"Once. Found him. He asked me for forty bucks.\" Marcus spins a bolt on the tailgate. \"I gave it to him. Best forty I ever spent. Never had to wonder again.\"", "fx": {"b": 3, "t": 4, "mem": "Told you about his father"}}
+   ]},
+  {"id": "marcus_c_quit", "st": 3, "ask": "\"Ever think about quitting?\"", "line": "\"Every time I lose.\" No joke. \"Then I see somebody else on the line and think, that guy's going to have my spot. And I can't stand it. So I don't quit. That's it. That's the whole secret.\"",
+   "opts": [
+    {"t": "\"Spite works.\"", "r": "\"Spite is premium fuel.\" He knocks his can against yours.", "fx": {"b": 3}},
+    {"t": "\"You'd be fine without it.\"", "r": "\"Fine at a desk somewhere, with a badge that opens one door.\" He shudders. \"Don't curse me like that.\"", "fx": {"b": 2, "t": 2}}
+   ]},
+  {"id": "marcus_c_trash", "st": 3, "ask": "\"Why do you trash talk everybody?\"", "line": "\"Trash talk is a handshake. If I'm not talking about you, I don't see you.\" Marcus grins. \"You've been getting a lot of it lately. Think about what that means.\"",
+   "opts": [
+    {"t": "\"It means you're scared of me.\"", "r": "\"There it is.\" He points at you, thrilled. \"Now you're talking. Now we're friends.\"", "fx": {"b": 4}},
+    {"t": "\"It means you're insecure.\"", "r": "\"Okay, therapist.\" But he goes quiet a second. \"Maybe. Don't tell Bones.\"", "fx": {"b": 2, "t": 3}}
+   ]},
+  {"id": "marcus_c_letter", "st": 3, "when": {"flag": "marcus_signed"}, "ask": "\"So. The factory team.\"", "line": "\"Tryout invite. Not a ride. An invite.\" He keeps saying the difference like he doesn't want to jinx it. \"I read the letter every morning. Bones caught me reading it to the ski.\"",
+   "opts": [
+    {"t": "\"You'll make it.\"", "r": "\"You don't know that.\" A grin breaks through anyway. \"Say it again.\"", "fx": {"b": 4}},
+    {"t": "\"Read it to me.\"", "r": "He does. All of it, even the address. His voice catches on his own name.", "fx": {"b": 5, "t": 2}}
+   ]},
+  {"id": "marcus_c_strip1", "st": 0, "when": {"mwins": 1}, "ask": "\"About that run on the strip.\"", "line": "\"What run.\" Marcus doesn't look up from the wear ring. Bones coughs. Tito finds something to do in the cooler. \"Oh. That run. The one where my light was slow and your ski was on borrowed luck. I remember it differently, is all.\"", "opts": [{"t": "\"I can show you the clip.\"", "r": "\"Don't you dare.\" But Little Ray already has it up, and the whole crew watches it over his shoulder, twice. Marcus watches too. \"Okay. That's a launch. I'm allowed to say that once.\"", "fx": {"b": 3, "rep": 1}}, {"t": "\"You'll get me next time.\"", "r": "\"Don't do that. Don't be nice about it.\" He points the flashlight at you. \"Next time I'm leaving so early you'll think I got the day wrong.\"", "fx": {"b": 2, "t": 1}}, {"t": "\"Borrowed luck still pays.\"", "r": "The crew goes ooooh in three-part harmony. Marcus grins the grin that means he's already building something in his head. \"Keep it warm for me. I'm coming to collect.\"", "fx": {"b": 2}}]},
+  {"id": "marcus_c_strip3", "st": 1, "when": {"mwins": 3}, "ask": "\"That's three now. On the strip.\"", "line": "\"I can count.\" Marcus pulls out one earbud. \"Tito can count too. He put it on the pit board. Three, in marker, where my mother could see it.\" He looks at the water a second. \"Nobody's had three on me since I built this thing.\"", "opts": [{"t": "\"What am I doing that you're not?\"", "r": "He thinks about lying. \"You leave like you've got nothing to lose. I leave like the whole ramp's watching.\" He puts the earbud back in. \"They are watching. That's the problem.\"", "fx": {"t": 3, "b": 2, "xp": "drive"}}, {"t": "\"Want me to lose one?\"", "r": "It gets very quiet on the tailgate. \"Say that again and we're done. I mean done.\" Then, lower: \"I'd know. I'd always know.\"", "fx": {"b": -2, "t": 2}}, {"t": "\"Tell Tito to leave room on the board.\"", "r": "\"Tito!\" Marcus yells. \"Get a bigger board!\" Tito holds up the marker like a toast. Somewhere in the insult there's a welcome.", "fx": {"b": 4}}]}
+ ],
+ "beats": [
+  {"id": "marcus_tape", "at": "lake", "h": [12, 17], "label": "Marcus wants your eyes", "sub": "Theo's footage · 1 hr", "hrs": 1, "when": {"st": 1, "day": 5, "q": {"marcus": [0, 3, 4]}},
+   "scene": [
+    {"bg": "lake", "h": 15, "who": [["marcus", "up"], ["theo", "flat"]], "cap": "Marcus has a laptop on his tailgate and Theo's footage of his last twenty starts lined up in a grid. Theo stands off to one side with his arms crossed, like a man whose art is being used for evil.", "say": [["marcus", "Saltline's sending a scout. Here. This lake. Factory team."], ["theo", "He found out yesterday. He hasn't slept."]]},
+    {"bg": "lake", "h": 15, "who": [["marcus", "flat"]], "cap": "He hits play. Twenty launches. He's quick off the line every time, and every time, at about a hundred feet, he lifts. Just a hair. You see it if you know where to look.", "say": [["marcus", "Tell me the truth. I can take it. Can I take it? Tell me anyway."]]}
+   ],
+   "ch": [
+    {"t": "\"You lift at a hundred feet. Every time.\"", "fx": {"t": 6, "b": 2, "flag": "marcus_scout", "xp": "drive", "mem": "Told him the truth about his starts"}, "then": [{"bg": "lake", "h": 16, "who": [["marcus", "down"], ["theo", "up"]], "cap": "Marcus watches it again. And again. Then he closes the laptop very gently.", "say": [["marcus", "Six years. Nobody told me. Theo, did you know?"], ["theo", "I've been telling you for six years."], ["marcus", "Then say it LOUDER."]]}]},
+    {"t": "\"Let me run against you. We'll find out.\"", "fx": {"b": 3, "t": 3, "flag": "marcus_scout", "xp": {"drive": 2}, "en": -10, "hrs": 1}, "r": "Five runs off the barge. On the third he lifts, and you go by him. He doesn't trash talk. He just says \"again,\" and you run it again, and again, until the light goes."},
+    {"t": "\"It's perfect. You're ready.\"", "fx": {"b": 5, "t": -2, "flag": "marcus_scout"}, "r": "\"See?\" Marcus slaps the laptop shut. \"Ready.\" Behind him, Theo shakes his head at you slowly and walks back to the dock."}
+   ]},
+  {"id": "marcus_ray", "ev": 1, "title": "Tommy's Garage", "hrs": 2, "when": {"st": 1, "met": "tommy", "flag": "marcus_scout", "since": {"marcus_scout": 2}},
+   "scene": [
+    {"bg": "garage", "h": 9, "who": [["tommy", "cold"]], "cap": "Tommy is waiting at the door at nine with his reading glasses on. A rebuild kit is gone off the shelf: top-end gaskets, a fresh impeller. Four hundred dollars of parts.", "say": [["tommy", "You've been in and out of the back all week. I'm asking once."]]},
+    {"bg": "lake", "h": 10, "who": [["marcus", "down"], ["crew", "down"]], "cap": "You find the kit in twenty minutes, still in the box, in the bed of Marcus's truck. Little Ray's on the tailgate, nineteen and miserable. Marcus didn't know. You can tell from his face that he knows now.", "say": [["marcus", "He did it for the scout. For me. He's an idiot. He's my idiot."]]}
+   ],
+   "ch": [
+    {"t": "Walk Ray into Tommy's to return it himself", "fx": {"b": 5, "t": 5, "bk": {"tommy": 3}, "tk": {"tommy": 4}, "mem": "Made Ray own up to Tommy"}, "then": [{"bg": "garage", "h": 11, "who": [["tommy", "flat"], ["marcus", "flat"], ["crew", "down"]], "cap": "Ray puts the box on the counter and says sorry to the floor. Tommy looks at him a long time, then at Marcus, then at you.", "say": [["tommy", "Sweep the shop Saturdays for a month. Both of you."], ["marcus", "Both of... I didn't even..."], ["tommy", "Both of you."]]}]},
+    {"t": "Tell Tommy you took it by mistake", "fx": {"b": 8, "t": 6, "tk": {"tommy": -6}, "bk": {"tommy": -2}, "mem": "Took the blame for Ray at Tommy's"}, "r": "Tommy takes the kit back and says nothing, which is worse than yelling. Marcus finds you that night and stands there a while. \"Nobody ever covered for my crew before. Nobody.\""},
+    {"t": "Tell Tommy it was Ray", "fx": {"b": -4, "t": -4, "tk": {"tommy": 5}}, "r": "Tommy has his kit back by lunch. Marcus gets a call from Tommy by one. By two the whole ramp knows you named one of the crew. Ray won't look at you."},
+    {"t": "Tell Marcus to sort it out", "fx": {"b": 1, "tk": {"tommy": -2}}, "r": "Marcus sorts it out. The kit turns up on Tommy's shelf the next morning with a note in Ray's handwriting. Tommy keeps looking at you sideways for a week anyway."}
+   ]},
+  {"id": "marcus_theo", "at": "lake", "h": [9, 17], "label": "Marcus and Theo are arguing", "sub": "on the dock", "hrs": 1, "when": {"st": 2, "seen": "marcus_tape", "met": "theo", "with": "theo", "notseen": "marcus_scout"},
+   "scene": [
+    {"bg": "lake", "h": 14, "who": [["marcus", "cold"], ["theo", "down"]], "cap": "Marcus and Theo are on the dock, not quite yelling. Marcus is holding a letter folded so many times it's gone soft. Theo's letter. It fell out of the camera bag.", "say": [["marcus", "A job? Filming? Somewhere else? When were you going to tell me, from the plane?"], ["theo", "I haven't said yes, Marcus."], ["marcus", "You haven't said no."]]},
+    {"bg": "lake", "h": 14, "who": [["theo", "flat"]], "cap": "Marcus walks off to kick something. Theo watches him go and talks to you without looking at you.", "say": [["theo", "He pulled me out of the water. He co-signed my ski. I've filmed every run he's made for six years. I'm allowed to want one thing that isn't his."]]}
+   ],
+   "ch": [
+    {"t": "Tell Marcus he's allowed to want it", "odds": {"base": 0.4, "lvl": {"charm": 0.12}},
+     "win": {"fx": {"b": 4, "t": 5, "bk": {"theo": 3}, "flag": "marcus_theo_ok", "xp": "charm"}, "then": [{"bg": "lake", "h": 16, "who": [["marcus", "flat"], ["theo", "up"]], "cap": "It takes an hour and most of a cooler. At the end, Marcus walks back down the dock and hands Theo his letter, folded the right way.", "say": [["marcus", "Film my scout run. Then do whatever you want. I mean it. Mostly."], ["theo", "Mostly is the most you've ever meant anything."]]}]},
+     "lose": {"fx": {"b": -5, "t": -2}, "r": "\"Allowed? I pulled him out of the water!\" Marcus gets right in your face, then storms up the ramp. Theo films the empty dock for a long time after he's gone."}},
+    {"t": "\"Theo films the scout run. Decide after.\"", "fx": {"b": 4, "bk": {"theo": 1}, "flag": "marcus_theo_ok"}, "r": "Theo shrugs. \"I was always going to film it.\" Marcus pretends he knew that all along, and buys him lunch, which is how Marcus says the big things."},
+    {"t": "Stay out of it", "r": "You leave them to it. From the parking lot you look back: they're sitting on the end of the dock, side by side, not talking. Maybe that's how they do it."}
+   ]},
+  {"id": "marcus_scout", "at": "lake", "h": [10, 18], "label": "The Saltline scout is here", "sub": "a test run · 2 hrs", "hrs": 2, "when": {"st": 1, "flag": "marcus_scout", "since": {"marcus_scout": 8}},
+   "scene": [
+    {"bg": "lake", "h": 11, "who": [["marcus", "flat"]], "cap": "The scout is a woman in a team polo with a stopwatch and no expression at all. She watches Marcus run the strip alone, twice, and writes nothing down.", "say": [["marcus", "She didn't write anything. Why didn't she write anything? That's bad. Is that bad?"]]},
+    {"bg": "lake", "h": 12, "who": [["marcus", "down"]], "cap": "The scout clicks her pen. She wants him side by side against somebody local. Somebody real. Marcus looks down the ramp at his crew, at the other riders, and then at you.", "say": [["marcus", "You. You're the only one who ever beats me. Run it for real. If you sandbag it, she'll know. I'll know."]]}
+   ],
+   "ch": [
+    {"t": "Run it flat out, all the way through the line", "odds": {"base": 0.38, "lvl": {"drive": 0.1}},
+     "win": {"fx": {"rep": 8, "b": -6, "t": 2, "flag": "marcus_scout_you", "mem": "Beat him in front of the scout"}, "then": [{"bg": "lake", "h": 13, "who": [["marcus", "cold"]], "cap": "You take him by half a ski length. The scout writes something down for the first time all day. Then she walks past Marcus to you and holds out a card.", "say": [["marcus", "Yeah. Okay. Yeah."]]}]},
+     "lose": {"fx": {"b": 8, "t": 4, "rep": 2, "flag": "marcus_signed", "gossip": [6, "Marcus got a factory tryout"]}, "then": [{"bg": "lake", "h": 13, "who": [["marcus", "up"]], "cap": "He doesn't lift at a hundred feet. Not this time. He takes you by a full length, and the scout writes for a long time. On the ramp Marcus grabs your head in both hands and yells something nobody can make out.", "say": [["marcus", "Did you see it? I didn't lift! I didn't LIFT!"]]}]}},
+    {"t": "Push him hard, let him take it at the line", "need": {"lvl": {"drive": 1}}, "fx": {"b": 10, "t": 3, "flag": "marcus_signed", "gossip": [6, "Marcus got a factory tryout"]}, "then": [{"bg": "lake", "h": 13, "who": [["marcus", "up"], ["crew", "flat"]], "cap": "You make it close enough to look real and give it up by a hair at the end. The scout writes for a long time. Marcus is too happy to notice. Bones notices, and gives you one slow nod from the tailgate.", "say": [["marcus", "Tryout invite! Out of state! I have to buy a suitcase. Do I own a suitcase?"]]}]},
+    {"t": "Tell her to watch him against Bones instead", "fx": {"b": -2, "t": 1, "flag": "marcus_passed"}, "r": "Bones is slow, Marcus wins by a mile, and it proves nothing. The scout thanks everybody and drives off with her notebook blank. Marcus sits at the bottom of the ramp with the engine off until dark."}
+   ]},
+  {"id": "marcus_card", "ev": 1, "title": "Unknown number", "when": {"flag": "marcus_scout_you", "since": {"marcus_scout_you": 1}},
+   "scene": [
+    {"bg": "home", "h": 9, "cap": "The scout calls at nine sharp. Saltline wants you at the tryout. Out of state, two days, they cover the motel. She doesn't mention Marcus at all."},
+    {"bg": "lake", "h": 11, "who": [["marcus", "cold"]], "cap": "Down at the ramp, Marcus is pretending he didn't see the scout hand you that card. He's very bad at pretending. He's been tightening the same bolt for ten minutes."}
+   ],
+   "ch": [
+    {"t": "Take the tryout", "fx": {"rep": 6, "b": -8, "flag": "you_tryout", "mem": "Took the tryout he wanted"}, "r": "You tell her yes. When you tell Marcus, he nods for a long time. \"Go. Win. Then tell them there's a guy back home who doesn't lift anymore.\" It's the nicest thing he's ever said to you. It costs him."},
+    {"t": "Tell her to take Marcus instead", "odds": {"base": 0.45, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"b": 15, "t": 8, "flag": "marcus_signed", "mem": "Gave his tryout to him", "gossip": [8, "you gave Marcus your factory tryout"]}, "then": [{"bg": "lake", "h": 12, "who": [["marcus", "up"]], "cap": "It takes two calls and some exaggeration about his starts. She agrees to see him. Marcus hears it from the scout, not you. He walks up the ramp very slowly and stands in front of you and can't find a single word, which has never happened.", "say": [["marcus", "Why. Why would you."]]}]},
+     "lose": {"fx": {"b": 6, "t": 4, "flag": "marcus_passed"}, "r": "\"I invited who I invited,\" the scout says, and hangs up. You tell Marcus you tried. He believes you. Somehow that's worse."}},
+    {"t": "Say you'll think about it", "fx": {"b": -2}, "r": "You let the next call ring out. Then the one after. By the end of the week the card is in a drawer, and Marcus has stopped tightening that bolt."}
+   ]},
+  {"id": "marcus_road", "at": "lake", "h": [16, 20], "label": "The crew's doing math", "sub": "on a pizza box", "when": {"st": 1, "flag": "marcus_signed", "since": {"marcus_signed": 3}},
+   "scene": [
+    {"bg": "lake", "h": 19, "who": [["marcus", "down"], ["crew", "flat"]], "cap": "At the ramp the crew is doing math on a pizza box: fuel, trailer tires, entry, two nights in a motel. Nine hundred dollars. They have three hundred and twelve.", "say": [["marcus", "Tito says there's a run on the river tonight. Lake-house money, bridge to bridge, cash on the hood. Eight hundred to the winner."]]}
+   ],
+   "ch": [
+    {"t": "Front him the six hundred", "cost": 600, "fx": {"b": 10, "t": 6, "flag": "marcus_going", "mem": "Paid for his trip to the tryout"}, "then": [{"bg": "lake", "h": 20, "who": [["marcus", "up"]], "cap": "He doesn't want to take it. He takes it. He writes IOU 600 on the pizza box and makes you sign it as a witness.", "say": [["marcus", "First factory check, you get it back. With interest. Bad interest. Like Sal."]]}]},
+    {"t": "Ride the river race for him", "odds": {"base": 0.4, "lvl": {"drive": 0.1}},
+     "win": {"fx": {"heat": 10, "rep": 5, "b": 8, "t": 4, "flag": "marcus_going", "xp": "drive", "hrs": 3}, "then": [{"bg": "river", "h": 23, "who": [["marcus", "up"]], "cap": "Bridge to bridge in the dark, six skis, a phone flashlight for a start. You win by a hood length. The lake-house crowd pays up with the faces of people who've never lost money before.", "say": [["marcus", "Eight hundred! You're insane! I love you! Don't tell anybody I said that!"]]}]},
+     "lose": {"fx": {"heat": 12, "en": -25, "b": 3, "flag": "marcus_short", "hrs": 3}, "r": "You're leading under the second bridge when the patrol boat lights come on. Everybody scatters. You lose the race and most of your nerve. Marcus is still six hundred short."}},
+    {"t": "\"Ask Nia. She's got savings.\"", "fx": {"b": -6, "bk": {"nia": -4}, "tk": {"nia": -3}, "flag": "marcus_short"}, "r": "Marcus looks at you like you suggested robbing a church. \"Nia's coffee can? Her nursing money? I'd sleep in the truck first.\" Somehow Nia hears about it anyway."},
+    {"t": "\"You'll figure it out.\"", "fx": {"b": -1, "flag": "marcus_short"}, "r": "\"Yeah,\" Marcus says. \"I always do.\" On Monday his good helmet is in Sal's window."}
+   ]},
+  {"id": "marcus_ramp", "at": "lake", "h": [16, 20], "label": "Marcus is sitting on the ramp", "sub": "engine off", "hrs": 2, "when": {"st": 1, "flag": "marcus_passed", "since": {"marcus_passed": 2}},
+   "scene": [
+    {"bg": "lake", "h": 18, "who": [["marcus", "down"]], "cap": "Marcus is sitting on his ski at the bottom of the ramp with the engine off and the tryout flyer in his hand, folded so many times it's soft as cloth.", "say": [["marcus", "She didn't even say no. She just didn't say anything. Nobody scouts this lake. I knew that. I knew it."]]}
+   ],
+   "ch": [
+    {"t": "Strip the pump with him tonight. Start over.", "need": {"lvl": {"wrench": 1}}, "fx": {"b": 8, "t": 4, "xp": {"wrench": 2}, "flag": "marcus_rebuild", "hrs": 3}, "then": [{"bg": "lake", "h": 21, "who": [["marcus", "flat"]], "cap": "You work under the truck's headlights until the bugs get too bad. He tells you which bolt came from which wreck, all over again. Around midnight he starts trash talking again, which is how you know he's back.", "say": [["marcus", "Next year I go to them. I'll drive the whole way. I'll find out where the state ends."]]}]},
+    {"t": "Take him to the Low End and let him be loud", "cost": 40, "fx": {"b": 5, "mood": 5, "bk": {"nia": 2}, "hrs": 3}, "r": "Nia cuts you both off at midnight and drives you home in her hatchback, one cousin up front and one idiot in the back. Marcus sings the whole way. Badly."},
+    {"t": "Sit with him till dark", "fx": {"b": 4, "t": 2}, "r": "You sit on the ramp with him until the Lake goes black. He doesn't talk. Neither do you. When he finally stands up he says \"same time tomorrow,\" and he means the strip."}
+   ]},
+  {"id": "marcus_sendoff", "at": "lake", "h": [17, 20], "label": "Marcus leaves tomorrow", "sub": "the ramp · 2 hrs", "hrs": 2, "when": {"st": 2, "flag": "marcus_signed", "seen": "marcus_road", "day": 30},
+   "scene": [
+    {"bg": "lake", "h": 19, "who": [["marcus", "up"], ["nia", "flat"], ["crew", "up"]], "cap": "The night before Marcus leaves, the crew grills at the ramp. His ski is strapped to the trailer under a tarp. Nia came straight from the bar in her apron with a foil tray from her mom.", "say": [["nia", "Mom says call when you cross the state line. Not text. Call."], ["marcus", "Nobody calls, Nia."], ["nia", "She's going to sit by the phone, Marcus."]]},
+    {"bg": "lake", "h": 20, "who": [["marcus", "flat"], ["nia", "up"]], "cap": "Later, with the coals going grey, Marcus sits on the tailgate between you and his cousin and looks at the dark water like it's a map.", "say": [["marcus", "Never left the state. Not once. Tomorrow I drive till it stops being here."], ["nia", "You're going to stall it at the first light."], ["marcus", "I'm going to stall it at the first light."]]}
+   ],
+   "ch": [
+    {"t": "Give him something for luck", "fx": {"b": 8, "t": 3, "bk": {"nia": 3}, "flag": "marcus_luck", "mem": "Gave him something for luck before he left"}, "r": "You give him the first thing you find in your pocket. It isn't much. He threads it onto his lanyard right there and holds it up to the coals like it's gold. \"Going on the ski,\" he says. \"Every run.\""},
+    {"t": "Ride with him to the state line", "fx": {"b": 10, "t": 4, "en": -20, "bk": {"nia": 2}, "flag": "marcus_rode", "mem": "Rode with him to the state line", "hrs": 6}, "then": [{"bg": "river", "h": 1, "who": [["marcus", "up"]], "cap": "The state line is a green sign on a bridge over a river, ordinary as a mailbox. Marcus pulls over, gets out, and stands with one foot on each side of it, laughing at nothing and everything at one in the morning.", "say": [["marcus", "Here. Now here. Now here."]]}]},
+    {"t": "\"Don't come back.\"", "fx": {"b": 5}, "r": "Marcus laughs so hard he chokes on his drink. \"I'm coming back. In a truck with my name on the side, and I'm parking it in your spot.\" Nia throws a napkin at both of you."}
+   ]}
+ ],
+ "texts": [
+  {"id": "marcus_t_clip", "rep": 1, "when": {"st": 1, "chance": 0.3}, "text": "Theo cut my holeshot in slow motion with music. I've watched it eleven times. Tell me it's the best thing you've ever seen.", "opts": [
+   {"t": "\"Best thing I've ever seen.\"", "fx": {"b": 2}, "r": "Marcus: \"I KNEW it. Sending it to my aunt.\""},
+   {"t": "\"You lift at a hundred feet.\"", "fx": {"t": 2, "b": -1}, "r": "Marcus: \"Blocked. Unblocked. What do you mean, a hundred feet.\""}
+  ]},
+  {"id": "marcus_t_ice", "rep": 1, "when": {"st": 2, "chance": 0.25}, "text": "Crew's grilling at the ramp. Bring ice. This is not a request. Ice is a crew responsibility.", "need": "see_marcus", "what": "Bring ice to Marcus at the Lake", "win": {"fx": {"b": 2}, "r": "You bring two bags of ice. Bones nods at you, which is the most Bones has ever said."}},
+  {"id": "marcus_t_sleep", "when": {"flag": "marcus_scout", "notseen": "marcus_scout"}, "text": "Can't sleep. Is it normal to dream about a stopwatch? Asking for me.", "opts": [
+   {"t": "\"Go run the strip at dawn.\"", "fx": {"b": 2, "t": 1}, "r": "Marcus: \"Already here. It's dark. The ducks are looking at me.\""},
+   {"t": "\"Count wear rings.\"", "fx": {"b": 2}, "r": "Marcus: \"That's what I'm doing. I'm at four hundred.\""}
+  ]},
+  {"id": "marcus_t_pump", "when": {"q": {"marcus": 4}}, "text": "Your old pump says hi. It misses you. Kidding. It loves me.", "opts": [
+   {"t": "\"Tell it I'm coming for it.\"", "fx": {"b": 2}, "r": "Marcus: \"It says bring a better ski.\""},
+   {"t": "\"Enjoy it while it lasts.\"", "fx": {"b": 1}, "r": "Marcus: \"Every day, baby. Every single day.\""}
+  ]},
+  {"id": "marcus_t_soap", "when": {"seen": "marcus_sendoff", "since": {"marcus_signed": 6}}, "text": "Made it. Motel has the little soaps. I took all of them. Tryout's at seven. Called my aunt. Don't tell Nia I called first.", "opts": [
+   {"t": "\"Don't lift.\"", "fx": {"b": 3}, "r": "Marcus: \"I don't lift anymore. I'm a new man. I'm a man with soap.\""},
+   {"t": "\"Take the towels too.\"", "fx": {"b": 2}, "r": "Marcus: \"Tito said the same thing. I'm surrounded by criminals.\""}
+  ]}
+ ],
+ "epi": [
+  {"when": {"flag": "you_tryout"}, "x": "You went to the Saltline tryout. Marcus watched the stream from his tailgate and screamed at every one of your starts."},
+  {"when": {"flag": ["marcus_signed", "marcus_rode"]}, "x": "Marcus crossed the state line with you riding shotgun. He keeps a photo of himself standing on it with one foot on each side."},
+  {"when": {"flag": "marcus_signed"}, "x": "Marcus got his tryout. Win or lose, he left the state, and he called his aunt from the other side."},
+  {"when": {"flag": "marcus_rebuild"}, "x": "Marcus is building his ski again for next season, out of four wrecks this time. One of the bolts is yours."}
+ ]
+}

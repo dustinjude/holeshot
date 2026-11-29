@@ -1,0 +1,261 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Kowalski's telling Rosa the one about the priest and the parking ticket. She's mouthing the punchline along with him.", "Kowalski looks at you over his cup, decides you're not interesting yet, and goes back to the sports page.", "\"Morning.\" Kowalski says it to you the way he says it to the napkin dispenser. Polite. Thorough. Done.", "Kowalski's laughing at something in the paper. He stops when he sees you, folds it, and gives you the regular look: polite, patient, filing.", "\"Pie's good today,\" Kowalski tells you, a total stranger, which is apparently what he does when he's in a good mood."],
+   "flat": ["Kowalski's working the crossword with the pen cap in his teeth. He doesn't look up. \"Whatever you're about to ask, the answer's probably no.\"", "Kowalski's on the end stool with his back to the door, which Rosa says he's done for twenty-two years. He clocks you, then your shoes, then his coffee.", "Kowalski's reading a parking ticket somebody left on the counter, frowning at the handwriting. \"Not mine,\" he says. \"Mine are neater.\"", "Kowalski's explaining to the cook why you say 'copy' on the radio and not 'okay.' The cook didn't ask. Neither did you.", "Kowalski's radio mutters about a stolen trailer at the ramp. He turns it down. \"Whatever it is, it was there before I sat down.\""],
+   "down": ["Kowalski's radio is turned all the way down, which Rosa says means he heard something on it he didn't like.", "Kowalski's hat is upside down on the counter and he's looking into it like there's something at the bottom.", "Kowalski's rubbing his knee under the counter and pretending he isn't. \"Rain coming,\" he says to nobody. There isn't a cloud in the sky.", "Kowalski's reading the obituaries. He reads every one, start to finish, and taps one with his pen before he turns the page.", "Kowalski doesn't look up when you sit. \"Long night. Somebody's kid. Eat your eggs.\""]
+  },
+  "1": {
+   "up": ["\"There's my person of interest.\" Kowalski moves his hat off the stool next to him. That's an invitation.", "Kowalski's in a good mood, which shows as his tie being loosened about a quarter inch. \"Sit. Rosa made the good pie.\"", "\"Morning, trouble.\" Kowalski pushes the creamer your way. \"Nobody's called your shirt in on the radio yet today. I'm proud of you.\"", "Kowalski's showing Rosa a picture of a fish he didn't catch. It's torn out of a magazine. He's extremely pleased with the joke.", "Kowalski's whistling. Badly. Rosa's pretending she can't hear it, which is a kind of love."],
+   "flat": ["Kowalski nods without lifting his head from the crossword. \"Six letters. 'Avoids eye contact.' Not you, I hope.\"", "\"You again.\" Kowalski flips a page in his notebook. Not to write anything. Just so you see him flip it.", "Kowalski raises his cup about an inch when you walk in. Twenty-two years on these blocks, and that inch is a whole sentence.", "\"Sit if you're sitting,\" Kowalski says. \"Don't hover. Hovering looks guilty.\"", "Kowalski's counting out exact change for his coffee, coin by coin, like it's evidence."],
+   "down": ["Kowalski's on his third coffee and hasn't touched any of them. \"Rough night on the radio. Don't take it personal.\"", "Kowalski looks older today, and he knows it. \"Twenty-two years,\" he says, to nobody, and that's all.", "Kowalski's notebook is closed and the pen's in his pocket. He doesn't take them out when you sit. That's either very good or very bad.", "\"Don't,\" Kowalski says, before you've said anything. Then, quieter: \"Sorry. Sit. It's not you.\"", "Kowalski's watching rain run down the front window and not drinking his coffee. \"Bad day for a stairwell,\" he says, and doesn't explain."]
+  },
+  "2": {
+   "up": ["Kowalski slides half his toast your way without a word. Rosa sees it and raises an eyebrow all the way into her hairline.", "\"Got a joke for you. You'll hate it.\" He tells it. You hate it. He's thrilled.", "Kowalski's actually smiling at the crossword. \"Finished it. In pen. Before nine. Somebody write this down.\"", "\"Sit, I've got one for you.\" Kowalski has a clue circled: seven letters, small-time hustler. He's grinning. You're not going to like the answer.", "Kowalski's telling the whole counter about the time a goat got loose on Fourth Street. He waves you in for the good part."],
+   "flat": ["Kowalski taps the stool next to his. \"Sit. Talk. Make my morning less like my morning.\"", "Kowalski's got the notebook out, but he closes it when you sit down. That's a courtesy he doesn't give everybody.", "Kowalski moves his radio off the stool so you can sit. Then he turns it down, which nobody at this counter has ever seen.", "\"You eat yet?\" Kowalski asks. It's the most fatherly thing he's ever said, and he immediately looks embarrassed about it.", "Kowalski's reading the crime blotter. \"Not you,\" he says, without looking up. \"I checked.\""],
+   "down": ["Kowalski's turning a wedding ring in his fingers. It hasn't been on a finger in years. It lives in his shirt pocket now.", "\"Don't ask how I am,\" Kowalski says. \"Ask me something easy. Like who's lying to me today.\"", "Kowalski's stirring sugar into a coffee he's already sugared. Twice. He notices and stops. \"Long night.\"", "Kowalski's got his hat on, which means he's about to leave and hasn't. \"Sit,\" he says. \"Give me an excuse to be late.\"", "\"My ex called,\" Kowalski says. \"About the dog's ashes. Wanted to know if I wanted half.\" He doesn't say what he told her."]
+  },
+  "3": {
+   "up": ["Kowalski orders your coffee before you get there and pays for it in exact change. Rosa says it's the first time in twenty-two years he's bought for anybody.", "\"Here's trouble.\" Kowalski says it like it's the nicest thing he knows how to say. It probably is.", "Kowalski has saved your stool by putting his hat on it, and he glares at a trucker who reaches for it. \"Taken.\"", "\"There's the one I don't have to worry about.\" Kowalski thinks about it. \"Today.\"", "Kowalski's showing you a catalog page of folding chairs. Two of them are circled."],
+   "flat": ["Kowalski moves the sugar to your side of the counter, two packets already torn. He remembered.", "Kowalski slides the crossword between you. \"Seven down. You're better at the long ones.\"", "Kowalski hands you half the newspaper without asking which half you want. He's right. He's always right about that.", "\"Morning.\" Kowalski taps your cup with his. That's new. Neither of you mentions it.", "Kowalski's doing the crossword and leaving the hard ones blank for you. There's a little star next to each."],
+   "down": ["Kowalski isn't doing the crossword. The pen's capped. When you sit down he breathes out like he's been holding it.", "\"Stay till ten,\" Kowalski says. \"Then I've got to go be somebody else.\"", "Kowalski's sitting facing the door for once, like he's waiting for something to come through it. When you sit he turns back around. \"Morning.\"", "\"Just sit there,\" Kowalski says. \"Eat something. Act normal. I need somebody acting normal near me.\"", "Kowalski's on his feet when you come in, hat on, about to go. He sits back down. \"Five minutes,\" he says. It's an hour."]
+  }
+ },
+ "chats": [
+  {"id": "kow_c_over", "st": -1, "stx": 0, "when": {"tx": 30}, "mood": "cold", "ask": "\"Can we start over?\"", "line": "Kowalski doesn't look up from the crossword. \"Over's a word for people with time. I've got four years and a bad knee.\" He fills in a word. \"What've you got?\"",
+   "opts": [
+    {"t": "\"Nothing to hide, for once.\"", "r": "\"For once.\" He writes it in the margin like a clue. \"I'll check.\" He will, too. It's not nothing.", "fx": {"t": 4}},
+    {"t": "Pay for his coffee", "cost": 4, "r": "He lets you pay. He doesn't say thanks. He does slide the sugar over, which is how you know it landed.", "fx": {"t": 2, "b": 2}},
+    {"t": "\"Forget it.\"", "r": "\"Already have,\" he says, and turns the page.", "fx": {"t": -1}}
+   ]},
+  {"id": "kow_c_quiet", "st": -1, "stx": 0, "when": {"heatx": 15, "tx": 30}, "mood": "cold", "ask": "\"I'm out of it. Look me up.\"", "line": "\"I did.\" He sets the pen down. \"You've been quiet. Quiet's either clean or careful, and from this stool they look the same.\"",
+   "opts": [
+    {"t": "\"Give me a month and see.\"", "r": "\"A month.\" He circles a date on the newspaper's little calendar. \"I'll be right here. I'm always right here.\"", "fx": {"t": 5}},
+    {"t": "\"Clean. I swear.\"", "r": "\"Everybody swears. Rosa swears. The coffee machine swears.\" Still, he nods once. \"Noted.\"", "fx": {"t": 3}},
+    {"t": "\"Careful, then.\"", "r": "That gets very nearly a smile. \"Honest, at least. Honest I can work with.\"", "fx": {"t": 4, "b": 1}}
+   ]},
+  {"id": "kow_c_cross", "st": 0, "ask": "\"Need help with that crossword?\"", "line": "\"Nobody needs help with a crossword. That's the point of a crossword.\" He taps a row of empty squares. \"Six letters. 'Fixed, as a fight.'\"",
+   "opts": [
+    {"t": "\"Thrown.\"", "r": "He writes it in. \"You got that awful quick.\" He looks at you over his glasses for a second, then lets it go.", "fx": {"b": 3}},
+    {"t": "\"Rigged.\"", "r": "He counts it on the counter with one finger. Six. \"Huh.\" He writes it in, in pen, and it's wrong, and he leaves it.", "fx": {"b": 2}},
+    {"t": "\"Not a word I'd know, officer.\"", "r": "\"Sure.\" He fills it in himself. \"Nobody on my six blocks knows any of the words. It's a miracle anybody finishes a sentence.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "kow_c_blocks", "st": 0, "ask": "\"How long have you worked this beat?\"", "line": "\"Longer than you've been anything.\" He doesn't say it proud. \"I know which of these stools wobbles. I know Rosa's pie schedule better than her mother did. I know whose kid everybody on these blocks is. Except you.\"",
+   "opts": [
+    {"t": "\"Maybe I'm nobody's kid.\"", "r": "\"Everybody's somebody's. You look both ways on a one-way street, so you're not from here.\" He sips. \"Which means you came here on purpose. Running from something or toward it. I'll find out which.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"Sounds like a long time.\"", "r": "\"About eight thousand coffees.\" He's done the math. Of course he's done the math.", "fx": {"b": 3}},
+    {"t": "\"Ever want a different beat?\"", "r": "\"Every day. Then I'd have to learn new stools.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "kow_c_door", "st": 0, "ask": "\"Why do you sit with your back to the door?\"", "line": "He doesn't turn around. \"If somebody comes through that door for me, I don't want to see it coming. I want to be drinking coffee.\" He sips. \"Joke. Mostly.\"",
+   "opts": [
+    {"t": "\"Has anybody ever come?\"", "r": "\"Once. He wanted directions.\" A pause. \"I gave him wrong ones. He was rude.\"", "fx": {"b": 3}},
+    {"t": "\"That's the saddest thing I've heard today.\"", "r": "\"It's eight in the morning. Give it time.\"", "fx": {"b": 3, "t": 1}},
+    {"t": "\"I'll watch it for you.\"", "r": "He looks at you sideways. \"You'd be the first person to offer.\" Then: \"Don't. People will talk.\"", "fx": {"b": 4, "t": 2}}
+   ]},
+  {"id": "kow_c_look", "st": 0, "when": {"heat": 20}, "ask": "\"Why are you looking at me like that?\"", "line": "\"Like what?\" He sets the cup down. \"Like somebody whose radio said your shirt twice this week? I don't know what you mean.\"",
+   "opts": [
+    {"t": "\"Lot of people wear this shirt.\"", "r": "\"Sure. Lot of people.\" He writes something small in the notebook. \"Wear a different one tomorrow. For variety.\"", "fx": {"t": 1, "heat": -2}},
+    {"t": "Slide a twenty across the counter", "r": "He looks at the twenty like a hair in his soup and slides it back. \"Not before ten. Rosa's watching.\" He doesn't say what happens after ten.", "fx": {"t": -2, "flag": "kow_offered"}},
+    {"t": "\"I'd love to hear your radio.\"", "r": "\"You'd hate it. It's all me saying 'copy' and a dispatcher who can't stand me.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "kow_c_rosa", "st": 0, "when": {"met": "rosa"}, "ask": "\"You and Rosa go back?\"", "line": "\"I've had her coffee every morning since she opened.\" He lowers his voice. \"Her ex owed some people. They came by, once. I was sitting right here. They didn't come by twice.\"",
+   "opts": [
+    {"t": "\"What'd you do?\"", "r": "\"Drank my coffee very slowly while looking at them.\" He sips. \"It's a skill.\"", "fx": {"b": 3, "bk": {"rosa": 1}}},
+    {"t": "\"Does she know?\"", "r": "\"Rosa knows everything. She lets me pay full price so neither of us has to say it.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"You've got a soft spot.\"", "r": "\"I've got a bad knee and a pension to protect. Soft spots are for people with dental.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "kow_c_pension", "st": 1, "ask": "\"How long till you retire?\"", "line": "\"Four years, two months, nine days.\" He doesn't check anything. \"I count it in coffees now. Somewhere around year fifteen this stopped being the job I signed up for. Now it's the job paying for the one I want.\"",
+   "opts": [
+    {"t": "\"What's the job you want?\"", "r": "\"Sitting at the Lake with a rod and not catching anything.\" He thinks about it. \"On purpose. No bait.\"", "fx": {"b": 3, "t": 1}},
+    {"t": "\"What did you sign up for?\"", "r": "\"Helping.\" He says the word like a joke he used to tell. \"Turns out mostly you write things down after they already happened.\"", "fx": {"b": 2, "t": 3, "mem": "Asked him what he signed up for"}},
+    {"t": "\"I'll try not to cost you it.\"", "r": "\"That's the nicest threat I've had all week.\"", "fx": {"b": 3}}
+   ]},
+  {"id": "kow_c_env", "st": 1, "when": {"heat": 30, "noflag": "kow_paid"}, "ask": "\"Any way to make my problems smaller?\"", "line": "Kowalski folds the paper in half, then in half again. \"There are ways. Most of them end with me in a room with a woman in a gray suit.\" He checks the clock over the pie case. Five to ten.",
+   "opts": [
+    {"t": "Leave $150 under his saucer", "cost": 150, "r": "He finishes his coffee and stands, and the saucer's empty when Rosa clears it. \"Drive the speed limit,\" he says, to the door.", "fx": {"heat": -10, "b": 2, "t": -2, "flag": "kow_paid", "mem": "Took an envelope from you at the counter"}},
+    {"t": "Leave $400 under his saucer", "cost": 400, "r": "He looks at the saucer. Then at you. \"That's a lot of problems.\" It's gone when he gets up. So is a good chunk of what they had on you.", "fx": {"heat": -20, "b": 3, "t": -4, "flag": "kow_paid", "mem": "Took a fat envelope from you at the counter"}},
+    {"t": "\"Never mind. I'll handle it.\"", "r": "\"That's what worries me.\"", "fx": {"t": 2}}
+   ]},
+  {"id": "kow_c_marcus", "st": 1, "when": {"met": "marcus"}, "ask": "\"What's your problem with Marcus?\"", "line": "\"I don't have a problem with Marcus. Marcus has a problem with me.\" He stirs. \"I've known him since he was twelve. He doesn't remember, and I'd like to keep it that way.\"",
+   "opts": [
+    {"t": "\"Why?\"", "r": "\"Because a kid needs a cop to hate. It's a vitamin.\" He drinks. \"He turned out fine on it.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"I could tell him you're not so bad.\"", "r": "\"Do that and I'll write you for jaywalking every day until I retire.\" He means it. Mostly.", "fx": {"b": 2}},
+    {"t": "\"His crew says you're crooked.\"", "r": "\"His crew thinks the moon landing was a boat show.\" He doesn't deny it, you notice.", "fx": {"b": 2, "t": -1}}
+   ]},
+  {"id": "kow_c_reyes", "st": 1, "when": {"met": "reyes"}, "ask": "\"Your partner doesn't like me.\"", "line": "\"My partner doesn't like anybody before ten. After ten she doesn't like anybody either, she's just more polite about it.\" He almost smiles. \"Reyes is the best cop in that building. Don't tell her I said so. She'll file it.\"",
+   "opts": [
+    {"t": "\"Does she like you?\"", "r": "\"She tolerates me the way you tolerate a bad tooth. She keeps copies of everything I do.\" He shrugs. \"Good for her.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Then why's she stuck with you?\"", "r": "\"Nobody else will ride with me, and nobody else will ride with her. We're the island of misfit badges.\"", "fx": {"b": 3}},
+    {"t": "\"She'd never take an envelope.\"", "r": "Kowalski sets his cup down very carefully. \"No. She wouldn't.\" That's all he says. It's plenty.", "fx": {"b": -1, "t": 2}}
+   ]},
+  {"id": "kow_c_ex", "st": 1, "ask": "\"You ever married?\"", "line": "\"Nineteen years.\" He taps his shirt pocket, where something small and round makes a bump. \"She got the house, the dog and the good years. I got the stool. Fair split. She did more of the work.\"",
+   "opts": [
+    {"t": "\"Why carry the ring?\"", "r": "\"Habit. Like the door thing.\" He doesn't take it out. \"Some mornings I forget it's there. Those are good mornings.\"", "fx": {"b": 3, "t": 3, "mem": "Asked about the ring in his pocket"}},
+    {"t": "\"Do you still talk?\"", "r": "\"Christmas card. She signs the dog's name too.\" He drinks. \"The dog died in March. She's still signing it.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Her loss.\"", "r": "\"Nope.\" He's very sure. \"That one was mine.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "kow_c_booked", "st": 2, "when": {"booked": true}, "ask": "\"You know I did three days in County.\"", "line": "\"I know everybody who's done time in County since the bench was new.\" He doesn't look at you. \"They still got the one with the initials carved in it?\"",
+   "opts": [
+    {"t": "\"R.D. plus somebody.\"", "r": "\"That'd be Ricky Delgado's. Allegedly.\" He looks at you a little too long. \"Funny name to keep running into.\"", "fx": {"b": 3}},
+    {"t": "\"I'm never going back.\"", "r": "\"Everybody says that on the way out. Make it the one thing you didn't lie about.\"", "fx": {"t": 3}},
+    {"t": "\"Could've used a friend in there.\"", "r": "\"You had one. Who do you think got you the blanket that doesn't smell?\" He says it to the crossword. \"Don't make me do it twice.\"", "fx": {"b": 4, "t": 2}}
+   ]},
+  {"id": "kow_c_paid", "st": 2, "when": {"flag": "kow_paid"}, "ask": "\"We good, you and me?\"", "line": "\"We're paid. That's not the same as good.\" Kowalski turns his cup a quarter turn on the saucer. \"Good's what you are when nobody's handing anybody anything. I haven't been good since about year twelve.\"",
+   "opts": [
+    {"t": "\"Where does the money go?\"", "r": "He looks at you a long time. \"Not where you think.\" That's all you get today. It's more than he meant to give.", "fx": {"b": 2, "t": 4}},
+    {"t": "\"Same time next month?\"", "r": "\"Don't.\" He says it tired, not angry. \"Don't make it a schedule. A schedule's evidence.\"", "fx": {"b": 1, "t": -2}},
+    {"t": "\"I'd rather be good than paid.\"", "r": "\"Then stop doing the things.\" He goes back to the crossword. \"It's not complicated. It's just hard.\"", "fx": {"t": 3}}
+   ]},
+  {"id": "kow_c_seeds", "st": 2, "when": {"know": 3, "dexDead": false}, "ask": "\"Your seed-eating friend says hi.\"", "line": "Kowalski doesn't even blink. \"I don't know anybody who eats seeds.\" Then, lower: \"If he's talking about me to you, he's either scared or he likes you. Both are bad for him.\"",
+   "opts": [
+    {"t": "\"He's scared.\"", "r": "\"Then he's smarter than he looks.\" Kowalski taps the pen on the counter. \"Tell him to keep his Tuesdays quiet. He'll know what I mean.\"", "fx": {"b": 3, "t": 4}},
+    {"t": "\"He likes me.\"", "r": "\"Then he's getting soft. Soft gets people found in the river.\" He looks at you. \"Look after him. Somebody should.\"", "fx": {"b": 3, "t": 3, "bk": {"dex": 2}}},
+    {"t": "\"Maybe I'll tell people.\"", "r": "He puts the pen down. \"Then he dies, I lose my best ears, and you lose the only fence in town who'd sell to you. Think it through.\"", "fx": {"t": -6, "b": -3}}
+   ]},
+  {"id": "kow_c_dex", "st": 2, "when": {"dexDead": true}, "ask": "\"About Dex.\"", "line": "Kowalski's been on the same crossword square for ten minutes. \"Nineteen years he drove a city bus. Then years more he told me who was moving what. Never once lied to me.\" He puts the pen down. \"I should've pulled him in.\"",
+   "opts": [
+    {"t": "\"It wasn't your fault.\"", "r": "\"Everybody's fault is somebody's.\" He finishes the coffee cold. \"I'll find out whose.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"He knew the risks.\"", "r": "\"He knew the routes.\" Kowalski stands. \"Risks are what you call it after.\"", "fx": {"b": 1}},
+    {"t": "Say nothing. Sit with him.", "r": "You sit. He sits. Rosa refills both cups and doesn't charge either of you. After a while he says \"Okay,\" like the two of you agreed on something.", "fx": {"b": 5, "t": 3}}
+   ]},
+  {"id": "kow_c_pier", "st": 2, "when": {"v": [2, 3, 4, 5]}, "ask": "\"What do you know about Pier 4?\"", "line": "\"That it's not my six blocks, thank God.\" He lowers the paper. \"New money down there. Good coat. Harbor Patrol drives past his cold storage like it's a church. Whatever you're doing near it, I can't help you once it starts.\"",
+   "opts": [
+    {"t": "\"What if I could hand you something?\"", "r": "\"Then hand it to me before ten, in a bag, and don't tell me how you got it.\" He goes back to the paper. \"I didn't say that.\"", "fx": {"b": 2, "t": 4}},
+    {"t": "\"I'm nowhere near it.\"", "r": "\"Sure.\" He doesn't look up. \"Your ski's been seen near it three times. Paint it, at least.\"", "fx": {"t": -1}},
+    {"t": "\"Maybe I want it to start.\"", "r": "\"Then I'll see you on a gurney or in a photograph.\" He drinks. \"Hale does nice stitches. The photographs are worse.\"", "fx": {"b": 1, "t": -2}}
+   ]},
+  {"id": "kow_c_cop", "st": 2, "when": {"flag": "june_kowkid"}, "ask": "\"June says a cop dropped Marcus at her door.\"", "line": "Kowalski is quiet a while. \"Raining. Kid had a split lip and somebody else's watch. I could have booked him. I drove him to the only person in this city scarier than me.\" He turns the cup. \"Don't tell either of them.\"",
+   "opts": [
+    {"t": "\"Why not?\"", "r": "\"Because then Marcus owes me and June has to forgive me, and none of us wants that much paperwork.\"", "fx": {"b": 4, "t": 3}},
+    {"t": "\"June deserves to know.\"", "r": "\"June deserves a lot of things.\" He stands and leaves exact change. \"I've never been one of them.\"", "fx": {"b": 2, "t": 2}},
+    {"t": "\"Your secret's safe.\"", "r": "\"I've got a lot of those. That one's the only one I like.\"", "fx": {"b": 4, "t": 4, "mem": "Kept the Marcus secret for him"}}
+   ]},
+  {"id": "kow_c_why", "st": 3, "ask": "\"Why'd you become a cop?\"", "line": "\"My old man was a mailman. Walked the same route thirty years and knew every dog by name.\" He shrugs. \"I thought a cop was a mailman who could help. Turns out it's a mailman who only delivers the bad news.\"",
+   "opts": [
+    {"t": "\"You still help.\"", "r": "\"I still deliver.\" He looks at you. \"Some of it's good. Not much. Some.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Should've been a mailman.\"", "r": "\"Every Tuesday I think that.\" He grins, which you didn't know he could do. \"Dogs are worse than crooks. Crooks don't bite.\"", "fx": {"b": 3}},
+    {"t": "\"What did your father think?\"", "r": "\"He thought it was a good pension.\" A pause. \"He wasn't wrong. He wasn't right, either.\"", "fx": {"b": 2, "t": 2}}
+   ]},
+  {"id": "kow_c_list", "st": 3, "when": {"seen": "kow_list"}, "ask": "\"Is my name still in pencil?\"", "line": "Kowalski takes out the notebook and opens it to the page without looking. He's had it open to that page more than once. \"See for yourself.\"",
+   "opts": [
+    {"t": "Look", "r": "Pencil. It's been gone over so many times the paper's gone shiny there. He's been rubbing it out and writing it back in for weeks.", "fx": {"b": 4, "t": 3}},
+    {"t": "\"Write it in pen. I dare you.\"", "r": "\"Pen's for people I've given up on.\" He puts the notebook away. \"You're not getting off that easy.\"", "fx": {"b": 4, "t": 2}},
+    {"t": "\"Don't show me.\"", "r": "He closes the notebook. \"Smart. Not wanting to know is a skill.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "kow_c_after", "st": 3, "ask": "\"What will you do after?\"", "line": "\"Buy a folding chair. Sit at the Lake. Watch you idiots race and wave at Harbor Patrol like they're my nephews.\" He thinks. \"Learn to cook one thing. Maybe eggs.\"",
+   "opts": [
+    {"t": "\"I'll teach you eggs.\"", "r": "\"Rosa's been trying for twenty years.\" But he writes EGGS in the margin of the crossword and underlines it.", "fx": {"b": 4}},
+    {"t": "\"You'll be bored in a week.\"", "r": "\"I'm counting on it. I've earned boring.\"", "fx": {"b": 3, "t": 1}},
+    {"t": "\"Save me a chair.\"", "r": "He looks at you over his glasses. \"I'll bring two. Don't tell anybody I bought two.\"", "fx": {"b": 5, "t": 2}}
+   ]},
+  {"id": "kow_c_board", "st": 3, "when": {"heat": 60}, "ask": "\"How bad is my name downtown?\"", "line": "\"Bad enough I'm not the only one who knows your shoe size.\" He doesn't look up. \"There's a detective with a corkboard. You're getting string.\"",
+   "opts": [
+    {"t": "\"What do I do?\"", "r": "\"Be boring. A week of it. Go to the gym, eat Rosa's eggs, go to bed.\" He looks up. \"I can't make it go away. I can make it slower.\"", "fx": {"t": 3, "heat": -5}},
+    {"t": "\"Can you lose the corkboard?\"", "r": "\"I'm a beat cop. I can lose my keys.\" He sighs. \"I'll lose them near his office. That's all you get.\"", "fx": {"b": 2, "t": -2, "heat": -8}},
+    {"t": "\"Let them come.\"", "r": "\"They will.\" He finishes his coffee. \"And I'll be right here on this stool, reading about it.\"", "fx": {"t": -3, "b": -2}}
+   ]},
+  {"id": "kow_c_envs", "st": 1, "when": {"bribes": 2}, "ask": "\"How many envelopes is that now?\"", "line": "Kowalski doesn't answer right away. He lines the sugar packets up against the napkin holder, all facing the same way. \"I don't count them. I count what they paid for. That's how I sleep.\" He doesn't look like a man who sleeps.", "opts": [{"t": "\"What did they pay for?\"", "r": "\"A lawyer, a long time ago. Then a second lawyer to fix the first.\" He turns his cup a quarter turn. \"After that it just pays for itself. That's the trick of it. Nobody tells you that part.\"", "fx": {"t": 3, "b": 2}}, {"t": "\"You could stop taking them.\"", "r": "\"You could stop offering.\" He lets that sit between the two of you. \"See? Neither one of us is going to like the answer.\"", "fx": {"t": 2, "b": 1}}, {"t": "\"Long as it keeps working.\"", "r": "\"It works until it doesn't. Then it's a photograph of you and me and a saucer.\" He puts his cap on. \"Finish your coffee somewhere else today.\"", "fx": {"b": -2, "t": -1}}]}
+ ],
+ "beats": [
+  {"id": "kow_list", "at": "diner", "h": [6, 10], "label": "Kowalski saved you a stool", "sub": "a notebook full of names", "when": {"st": 1, "day": 3},
+   "scene": [
+    {"bg": "diner", "h": 7, "who": [["kow", "flat"]], "cap": "Kowalski taps the stool next to his without looking up. By his cup there's a spiral notebook open to a page of names. Some in pen. Some in pencil.", "say": [["kow", "Every kid on my six blocks who's headed for County or a box. I keep it so I know who to say good morning to."]]},
+    {"bg": "diner", "h": 7, "who": [["kow", "flat"]], "cap": "Your name is at the bottom. In pencil.", "say": [["kow", "Pencil means I'm not sure yet."], ["you", "What makes it pen?"], ["kow", "Usually? Me finding out I was right."]]}
+   ],
+   "ch": [
+    {"t": "\"Erase it.\"", "fx": {"t": 4, "b": 3, "flag": "kow_erase", "mem": "Asked him to erase your name"}, "r": "He looks at you a long time, then turns the pencil around and rubs your name out. It leaves a gray smudge. \"Smudge stays,\" he says. \"That's the deal.\""},
+    {"t": "\"Leave it in pencil. I'm not sure either.\"", "fx": {"b": 4, "t": 3}, "r": "That gets something close to a laugh. \"Honest. Rare before ten.\" He closes the notebook."},
+    {"t": "\"Whose went to pen last?\"", "fx": {"b": 3, "t": 2, "mood": -3}, "then": [
+     {"bg": "diner", "h": 7, "who": [["kow", "down"]], "say": [["kow", "Danny Ruiz. Nineteen. The docks, a Tuesday."], ["kow", "I said good morning to him every day for two years. Turns out that's not a plan."]], "cap": "He finishes his coffee and doesn't order another."}
+    ]},
+    {"t": "\"Not my business.\"", "fx": {"b": 1}, "r": "\"It's exactly your business.\" He closes the notebook anyway. \"But fine.\""}
+   ]},
+  {"id": "kow_mother", "at": "diner", "h": [6, 10], "label": "Kowalski's coffee has gone cold", "sub": "he hasn't touched it", "when": {"st": 1, "day": 9, "seen": "kow_list"},
+   "scene": [
+    {"bg": "diner", "h": 8, "who": [["kow", "down"]], "cap": "Kowalski's coffee has a skin on it. Rosa sets a slice of pie in front of him without being asked and walks away. Today's the day, apparently.", "say": [["kow", "Eleven years ago today I shot a man in the stairwell of the Harmon building."]]},
+    {"bg": "diner", "h": 8, "who": [["kow", "down"]], "say": [["kow", "He came out of a dark doorway with something in his hand. It was a bottle opener. He lived. He doesn't walk."], ["kow", "Cleared in a week. My wife left in a month. His mother lives on Ninth. I carry her groceries Thursdays."], ["kow", "She knows it's me. She lets me anyway. I don't know which of us that's for."]]}
+   ],
+   "ch": [
+    {"t": "\"Can I come Thursday? Carry the other bag.\"", "fx": {"b": 8, "t": 5, "flag": "kow_thursday", "mem": "Offered to carry the groceries on Ninth with him"}, "r": "He looks at you like you said something in a language he forgot he spoke. \"Ten a.m. She likes the good bread. Don't let her pay you.\""},
+    {"t": "\"You were cleared. That's done.\"", "fx": {"b": -2, "t": 1}, "r": "\"Cleared.\" He puts the spoon down. \"That's what the paperwork says. The stairwell says something else.\""},
+    {"t": "\"Eat the pie. Rosa's watching.\"", "fx": {"b": 4, "bk": {"rosa": 2}}, "r": "He eats the pie. Rosa nods once from the register, like a cornerman."},
+    {"t": "Leave him with it", "fx": {}, "r": "You leave him with it. Some things a person has to sit with alone, at the same stool, every year."}
+   ]},
+  {"id": "kow_envelope", "ev": 1, "title": "Kowalski", "when": {"st": 2, "day": 15, "seen": "kow_mother"},
+   "scene": [
+    {"bg": "alley", "h": 7, "who": [["kow", "flat"]], "cap": "Kowalski's cruiser is idling at your curb at seven in the morning. He rolls the window down and holds out a fat envelope without looking at you.", "say": [["kow", "Ninth Street. 4B. Mrs. Okafor. Slide it under the door. Don't knock."]]},
+    {"bg": "alley", "h": 7, "who": [["kow", "down"]], "say": [["you", "What is it?"], ["kow", "Every envelope anybody on these six blocks ever handed me. Most of it. I keep twenty for coffee."], ["kow", "My partner thinks I'm dirty. She's right. She's just wrong about where it goes."]]}
+   ],
+   "ch": [
+    {"t": "Deliver it", "fx": {"b": 6, "t": 8, "hrs": 1, "flag": "kow_delivered", "mem": "Delivered the envelope to Mrs. Okafor"}, "r": "4B has a welcome mat that says BLESS THIS MESS. The envelope goes under the door. From inside you can hear a game show and a woman laughing at it."},
+    {"t": "Take a cut off the top. He'll never count it.", "odds": {"base": 0.5, "lvl": {"charm": 0.05}},
+     "win": {"fx": {"cash": 200, "hrs": 1, "flag": ["kow_delivered", "kow_skim"]}, "r": "Two hundred off the top. Mrs. Okafor never says how much she got. Kowalski never asks. You'll know, though. You'll always know."},
+     "lose": {"fx": {"cash": 200, "hrs": 1, "b": -10, "scar": [25, 12], "flag": ["kow_delivered", "kow_skim"], "mem": "Skimmed Mrs. Okafor's envelope"}, "r": "Mrs. Okafor calls Kowalski that night to thank him for the nine hundred. He handed you eleven. He doesn't call you. He doesn't need to."}},
+    {"t": "\"I'm not your mailman.\"", "fx": {"b": -3, "t": -1}, "r": "\"Fair.\" He rolls the window up. You watch him park on Ninth and carry the envelope up himself, slow, like it weighs more than paper."}
+   ]},
+  {"id": "kow_reyes", "ev": 1, "title": "Reyes", "when": {"st": 1, "met": "reyes", "day": 20, "flag": "kow_delivered"},
+   "scene": [
+    {"bg": "diner", "h": 10, "who": [["reyes", "flat"]], "cap": "Officer Reyes slides into the booth across from you at Lucky's, sets a notebook on the table and doesn't open it.", "say": [["reyes", "You were seen taking an envelope from my partner's cruiser. That's backwards from how it usually goes. Explain it to me."]]}
+   ],
+   "ch": [
+    {"t": "Tell her where the money goes", "fx": {"b": -2, "t": 2, "bk": {"reyes": 4}, "tk": {"reyes": 6}, "flag": "kow_reyes_knows"}, "then": [
+     {"bg": "diner", "h": 10, "who": [["reyes", "down"]], "cap": "Reyes listens without writing anything down. When you get to Mrs. Okafor and the bottle opener, she closes the notebook.", "say": [["reyes", "Eleven years. He could have told me."], ["reyes", "It's still a crime. It's just a sadder one."]]}
+    ]},
+    {"t": "\"He was paying me back for a ski part.\"", "fx": {"tk": {"reyes": -4}, "b": 3, "t": 3}, "r": "Reyes writes it down, word for word, which is worse than not believing you."},
+    {"t": "\"Talk to your partner, not me.\"", "fx": {"tk": {"reyes": -1}}, "r": "\"I have. For three years.\" She leaves money for her coffee and a dollar extra for Rosa."}
+   ]},
+  {"id": "kow_june", "at": "gym", "h": [21, 24], "any": 1, "label": "Kowalski's at the Iron Den", "sub": "plain clothes · by the door", "when": {"st": 2, "day": 18, "met": "june", "seen": "kow_mother", "with": "june"},
+   "scene": [
+    {"bg": "gym", "h": 21, "o": {"fight": 1}, "who": [["kow", "flat"], ["june", "cold"]], "cap": "Kowalski's in the Iron Den doorway in a windbreaker, which on him looks more like a uniform than the uniform does. June sees him and points at the door with a focus mitt.", "say": [["june", "Not in my gym."], ["kow", "I'm not in it. I'm in the doorway."]]},
+    {"bg": "gym", "h": 21, "who": [["kow", "flat"]], "cap": "He talks to you, low, with his eyes on the basement stairs.", "say": [["kow", "New captain wants a headline. Fight night, vans out back, sometime this week. She won't hear it from me. She hasn't heard anything from me since Dario."], ["kow", "So you tell her. Or you don't. I was never here."]]}
+   ],
+   "ch": [
+    {"t": "Tell June. Cancel the card.", "fx": {"b": 5, "t": 6, "bk": {"june": 5}, "tk": {"june": 4}, "flag": "kow_warned"}, "then": [
+     {"bg": "gym", "h": 22, "who": [["june", "flat"], ["kow", "flat"]], "cap": "June looks past you at Kowalski for a long time. Then she walks over and stands in front of him, close enough to slip a jab.", "say": [["june", "Card's cancelled. Doesn't mean we're good."], ["kow", "Didn't think it did."]]}
+    ]},
+    {"t": "Tell June. And tell her about Marcus.", "fx": {"b": 6, "t": 4, "bk": {"june": 7}, "tk": {"june": 6}, "flag": ["kow_warned", "kow_marcus"], "memk": {"june": "Told her Kowalski was the cop who brought her Marcus"}}, "then": [
+     {"bg": "gym", "h": 22, "who": [["june", "down"], ["kow", "flat"]], "cap": "June lowers the mitt.", "say": [["june", "That was you? In the rain, with the kid in the back seat?"], ["kow", "He had somebody else's watch. I gave it back."], ["june", "I remember a cop. I didn't remember the cop."], ["june", "Card's cancelled. Sit down before you fall down, Kowalski."]]}
+    ]},
+    {"t": "Pay him to send the vans somewhere else", "cost": 500, "fx": {"b": 2, "t": -3, "heat": -5, "flag": ["kow_paid", "kow_warned"]}, "r": "He takes it without looking, which is how you know he hates himself for it. The vans hit an empty warehouse on the wrong side of the river. June never knows."},
+    {"t": "\"Not my gym. Not my problem.\"", "fx": {"b": -2, "flag": "kow_ignored"}, "r": "Kowalski nods like he expected it. \"Nobody's gym is anybody's problem. That's the whole city.\" He's gone before June gets to the door."}
+   ]},
+  {"id": "kow_papers", "at": "diner", "h": [6, 10], "label": "Kowalski has two forms", "sub": "and one pen", "when": {"st": 2, "day": 30, "seen": "kow_envelope"},
+   "scene": [
+    {"bg": "diner", "h": 7, "who": [["kow", "flat"]], "cap": "Two forms on the counter by his cup. One is his retirement papers, four years early, half the pension. The other is a statement to Internal Affairs in his own handwriting. Six pages, front and back.", "say": [["kow", "Reyes has copies of everything. She's been decent about it. Decent runs out."]]},
+    {"bg": "diner", "h": 7, "who": [["kow", "down"]], "say": [["kow", "Retire, I walk with half and nobody looks under the rug. Sign the statement, and Mrs. Okafor's money becomes evidence and I become a story Rosa tells."], ["kow", "You've got opinions about cops. Have one about this one."]]}
+   ],
+   "ch": [
+    {"t": "\"Sign the statement.\"", "fx": {"b": 6, "t": 10, "flag": "kow_confess", "mem": "Told him to sign the statement", "tk": {"reyes": 4}}, "then": [
+     {"bg": "diner", "h": 8, "who": [["kow", "up"]], "cap": "He signs all six pages and initials every one. Then he sits back on the stool and looks, for the first time since you've known him, at the door.", "say": [["kow", "Huh. Lighter than I thought."]]}
+    ]},
+    {"t": "\"Take the half and go fishing.\"", "fx": {"b": 6, "t": 4, "flag": "kow_retire", "mem": "Told him to take the pension and go"}, "r": "He signs the retirement papers and slides the statement into his jacket. \"I'll keep this. In case I ever get brave.\" He leaves exact change and an extra dollar for Rosa, which he has never done."},
+    {"t": "\"Neither. Four more years. Do them right.\"", "fx": {"b": 4, "t": 6, "flag": "kow_stay", "mem": "Told him to stay and do it right"}, "r": "He folds both forms and puts them under his cup like coasters. \"Four years. You're going to hold me to that.\" It isn't a question."},
+    {"t": "\"That's yours to carry.\"", "fx": {"b": -1}, "r": "\"Yeah.\" He puts both forms in his jacket. \"Everything is.\""}
+   ]}
+ ],
+ "texts": [
+  {"id": "kow_t_sugar", "when": {"st": 1}, "rep": 1, "text": "Rosa's out of the good sugar and won't order till Friday. Corner store, yellow bag, before ten. I'll pay you back.", "need": "see_kow", "what": "Bring Kowalski the good sugar before ten", "due": 1, "win": {"fx": {"b": 2}, "r": "Kowalski pays you back in exact change and a nod. Rosa swears she didn't run out on purpose."}},
+  {"id": "kow_t_heat", "when": {"st": 1, "heat": 50}, "text": "Your name came up at roll call. Not in a good sentence. Stay off the bridges after dark this week.", "opts": [
+   {"t": "\"Thanks.\"", "fx": {"t": 2, "heat": -3}, "r": "Kowalski: \"Don't thank me. Just be boring.\""},
+   {"t": "\"Why are you telling me?\"", "fx": {"b": 2, "t": 1}, "r": "Kowalski: \"Because I'd rather write you a ticket than a report.\""},
+   {"t": "\"Mind your business.\"", "fx": {"t": -3}, "r": "Kowalski: \"You are my business. That's the whole problem.\""}
+  ]},
+  {"id": "kow_t_cross", "when": {"st": 2}, "rep": 1, "text": "Nine letters. What a cop and a crook both want at 3 a.m.", "opts": [
+   {"t": "\"Breakfast.\"", "fx": {"b": 2}, "r": "Kowalski: \"Fits. I hate that it fits.\""},
+   {"t": "\"Alibi.\"", "fx": {"b": 1}, "r": "Kowalski: \"Five letters. And I'm going to pretend you didn't answer that so fast.\""},
+   {"t": "\"Witnesses.\"", "fx": {"b": 1, "t": -1}, "r": "Kowalski: \"Fits. Now I'm worried about you.\""}
+  ]},
+  {"id": "kow_t_dex", "when": {"st": 1, "dexDead": true}, "text": "I'm sorry about Dex. Not sorry in a way that helps anybody. Just sorry.", "opts": [
+   {"t": "\"Me too.\"", "fx": {"b": 3, "t": 2}, "r": "Kowalski: \"Coffee's on me tomorrow. Don't make it weird.\""},
+   {"t": "\"You could have stopped it.\"", "fx": {"b": -2, "t": 1}, "r": "Kowalski doesn't answer. The read receipt sits there all night."}
+  ]},
+  {"id": "kow_t_thursday", "when": {"flag": "kow_thursday"}, "rep": 1, "text": "Thursday. Mrs. Okafor wants the good bread again. Meet me at Lucky's first.", "need": "see_kow", "what": "Carry Mrs. Okafor's groceries with Kowalski", "due": 1, "win": {"fx": {"b": 3, "t": 2}, "r": "Two bags each, four flights. Mrs. Okafor feeds you both cookies and calls Kowalski \"Officer\" like it's his first name. He doesn't correct her."}}
+ ],
+ "epi": [
+  {"when": {"flag": "kow_confess", "kowGone": false}, "x": "Kowalski signed six pages for Internal Affairs and lost the badge. He kept the stool at Lucky's. Rosa still charges him full price, and he still pays it."},
+  {"when": {"flag": "kow_retire", "kowGone": false}, "x": "Kowalski retired four years early on half a pension. Most mornings he's at the Lake in a folding chair, fishing with no bait. There's always a second chair."},
+  {"when": {"flag": "kow_stay", "kowGone": false}, "x": "Kowalski's still on the same six blocks, four years from a pension. You're holding him to it."},
+  {"when": {"kowGone": true, "flag": "kow_delivered"}, "x": "Somebody still slides an envelope under 4B's door on Ninth Street. It isn't Kowalski anymore."},
+  {"when": {"kowGone": true}, "x": "Reyes has Kowalski's six blocks now. Nobody sits on the end stool at Lucky's before ten. Rosa still sets out a cup."}
+ ]
+}

@@ -1,0 +1,2369 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "A guy on the floating dock is narrating the ramp into his phone like a nature documentary. \"And here comes a new one. Cautious. Underfed.\" He waves.",
+    "The guy with the knee brace gives you a thumbs up, then points a camcorder the size of a toaster at you like he's checking the light.",
+    "\"Good light today,\" says the guy with the camera, to nobody, or to you. Hard to tell. He seems happy either way."
+   ],
+   "flat": [
+    "He's coiling a line, slow and neat, and doesn't look up until the last loop is done. \"Help you?\"",
+    "He's changing the battery in an old camcorder. \"One sec. The Admiral's watching my stuff.\" A one-footed gull is watching his stuff.",
+    "\"I just tie the boats,\" he says, friendly enough, when you ask what he does. \"And film them. Mostly film them.\""
+   ],
+   "down": [
+    "He's sitting at the very end of the dock with his feet in the water and the camera switched off in his lap.",
+    "He's rubbing his knee through the brace and staring at the race buoys like they owe him something.",
+    "\"Not filming today,\" he says, before you ask. \"Light's bad.\" The light is fine."
+   ]
+  },
+  "1": {
+   "up": [
+    "\"There's my rookie.\" Theo swings the camera onto you. \"Say something for the season reel. Something dumb. Dumb plays.\"",
+    "Theo holds up his phone: you, frozen mid-turn, spray coming off the hull like a wing. \"Tell me that isn't the best thing you've ever seen.\"",
+    "\"The Admiral was asking about you,\" Theo says. The gull, on cue, screams."
+   ],
+   "flat": [
+    "Theo nods you over and hands you one end of a camera cable. \"Hold this. Congratulations, you're useful now.\"",
+    "Theo's eating a sandwich over the water so the crumbs go to the fish. \"Efficient,\" he explains.",
+    "\"Sunset's going to be a six,\" Theo says by way of hello. \"Six and a half if the haze behaves.\""
+   ],
+   "down": [
+    "Theo's got the laptop open and isn't editing. He shuts it when he sees you. \"Dad called. It's fine. It's always fine.\"",
+    "Theo gives you a smile that stops short of his eyes. \"Knee's talking today. It's a whole speech. Lot of notes.\"",
+    "\"Don't mind me,\" Theo says. \"I'm being quiet on purpose. It's a bit. It's not a good bit.\""
+   ]
+  },
+  "2": {
+   "up": [
+    "Theo sees you coming and does a slow-motion walk to meet you, with his own sound effects.",
+    "\"I cut a thing last night,\" Theo says, practically bouncing. \"Thirty seconds. You're in all thirty. Don't let it go to your head. Let it go a little.\"",
+    "Theo's holding two cold drinks and hands you one like he knew you were coming. He did. He always does."
+   ],
+   "flat": [
+    "Theo hands you the camera. \"Point it at the ramp. Don't film your thumb.\" You film your thumb.",
+    "\"Busy day,\" Theo says, which for him means four boats and a dog. He makes room for you on the cooler.",
+    "Theo pats the spot next to him without looking up from what he's doing. That's the whole invitation."
+   ],
+   "down": [
+    "Theo's not filming. He's just watching the water go flat. \"Sit with me a second?\"",
+    "\"Dad asked when I'm getting a real job,\" Theo says. \"Tell me something stupid so I stop hearing it.\"",
+    "Theo's got his bad leg stretched straight out and his jaw tight. \"Knee day. Talk at me. About anything.\""
+   ]
+  },
+  "3": {
+   "up": [
+    "\"There they are,\" Theo tells the Admiral. \"My favorite subject. Don't be jealous. Okay, be a little jealous.\"",
+    "Theo grins the second he sees you and has given up trying to hide it. \"Saved you the good seat.\" It's a bucket.",
+    "Theo narrates you walking up: \"And here, returning, the one who makes all my footage better.\" He bows from the waist."
+   ],
+   "flat": [
+    "Theo leans into your shoulder without a word and keeps doing what he was doing. That's hello now.",
+    "\"Quiet day,\" Theo says. \"I like quiet days with you in them.\" He says the nice thing out loud. He always does.",
+    "Theo tosses you his spare key. \"Lock up if I fall asleep standing. I edited until four.\""
+   ],
+   "down": [
+    "Theo just puts his forehead on your shoulder. \"Thirty seconds. Then I'll be a person again.\"",
+    "Theo's holding the old camcorder in both hands like it's his dad's, which it is. \"Remind me why I'm good at this.\"",
+    "\"Don't fix it,\" Theo says when you sit down. \"Just be here. You're very good at here.\""
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "theo_c_back",
+   "st": -1,
+   "stx": 0,
+   "when": {
+    "tx": 30,
+    "at": "lake"
+   },
+   "mood": "cold",
+   "ask": "\"Can we start over?\"",
+   "line": "Theo keeps coiling the line. \"I've got four hundred hours of footage of this lake. You know what it's taught me? People do the same thing twice.\"",
+   "opts": [
+    {
+     "t": "\"Then film me not doing it.\"",
+     "r": "He looks up for the first time. \"Fine. Camera's rolling.\" He doesn't pick up the camera. It's a figure of speech. It's also a start.",
+     "fx": {
+      "t": 4,
+      "b": 1,
+      "mem": "Asked to start over"
+     }
+    },
+    {
+     "t": "\"You're a dock hand. Get over yourself.\"",
+     "r": "\"Yeah,\" he says. \"I am.\" He walks to the far end of the dock and stays there until you leave.",
+     "fx": {
+      "b": -4,
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_patrol",
+   "st": -1,
+   "stx": 0,
+   "when": {
+    "tx": 30,
+    "heat": 40,
+    "at": "lake"
+   },
+   "mood": "cold",
+   "ask": "\"I'm not what they're saying.\"",
+   "line": "\"Nobody's saying anything. Patrol boats don't talk.\" He nods at one idling off the ramp. \"They just come by a lot more since you started launching here.\"",
+   "opts": [
+    {
+     "t": "\"I'm sorry. I'll keep it off your dock.\"",
+     "r": "\"Don't do it for my dock.\" But he hands you a cold drink out of the cooler without being asked, which is something.",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"Help me out and I'll make it worth your while.\"",
+     "r": "He actually laughs. \"You still don't get it. That's fine. Most people don't.\"",
+     "fx": {
+      "t": -4,
+      "b": -2
+     }
+    },
+    {
+     "t": "\"I'll launch somewhere else.\"",
+     "r": "\"That's not what I...\" He stops. \"Okay. Maybe for a while.\"",
+     "fx": {
+      "t": 2,
+      "b": -1,
+      "heat": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_camera",
+   "st": 0,
+   "ask": "\"What are you filming?\"",
+   "line": "\"Everything. The ramp, the gulls, the guy who backs his trailer in crooked every Saturday.\" He pats the camcorder. \"Mostly the races. Every one. From right here.\"",
+   "opts": [
+    {
+     "t": "\"Film me sometime.\"",
+     "r": "\"Already have. You've got a tell in the second turn. You look at the buoy instead of past it.\" He says it like a compliment and a warning.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Who pays you for it?\"",
+     "r": "\"Nobody. That's what makes it good.\" He thinks about it. \"Also what makes it nobody's.\"",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Isn't that a little creepy?\"",
+     "r": "\"It's a public lake.\" He considers. \"It's a little creepy.\" He grins and keeps filming the gulls.",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_knee",
+   "st": 0,
+   "ask": "\"Do you race?\"",
+   "line": "\"Did. One season. Number nineteen.\" He taps the brace. \"Then my knee went one way at forty miles an hour and I went the other. Six years ago. I still tie up next to the buoy I hit.\"",
+   "opts": [
+    {
+     "t": "\"You could come back.\"",
+     "r": "\"Everybody says that.\" He smiles without much in it. \"Usually the ones who've never had to.\"",
+     "fx": {
+      "b": 1,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"What happened to the ski?\"",
+     "r": "\"Salvage. Somebody bought what was left for parts.\" He looks across the ramp. \"I know who. I'm not ready for that one yet.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"That's rough.\"",
+     "r": "\"It was. Now it's just a knee.\" He stands up a little straighter, the way people do when they want you to stop looking at a thing.",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_admiral",
+   "st": 0,
+   "when": {
+    "at": "lake"
+   },
+   "ask": "\"Is that gull following you?\"",
+   "line": "\"That's the Admiral. One foot, zero manners. He's been on this dock longer than me and he has never once helped.\"",
+   "opts": [
+    {
+     "t": "\"Does the Admiral have a story?\"",
+     "r": "Theo lowers his voice into the documentary. \"The Admiral lost his foot in a dispute over a french fry. He won the fry.\" The gull stares at you like it's true.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"I'll throw him some bread.\"",
+     "r": "\"Don't. He bites. He bit a sponsor once.\" Theo sighs happily. \"Best day of my life.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_sunset",
+   "st": 0,
+   "when": {
+    "at": "lake"
+   },
+   "ask": "\"Is it always this pretty out here?\"",
+   "line": "\"Tonight's going to be a seven. The clouds are trying, the haze is lazy.\" He shrugs at your face. \"I rate them. Six years. I've never given one a ten.\"",
+   "opts": [
+    {
+     "t": "\"What would a ten look like?\"",
+     "r": "\"I'll know it when I'm not filming it.\" He says it fast, like he's said it before, and then looks like he just heard it for the first time.",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"That's a strange hobby.\"",
+     "r": "\"I'm a dock hand who films races for free. Strange is the whole brand.\"",
+     "fx": {
+      "b": 1
+     }
+    },
+    {
+     "t": "\"That sky's a ten right now. Look at it.\"",
+     "r": "He looks. He really looks. \"Eight,\" he says. \"But that was a good try. You argued like you meant it.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_rookie",
+   "st": 0,
+   "when": {
+    "rounds": 1,
+    "at": "lake"
+   },
+   "ask": "\"Any advice for a rookie?\"",
+   "line": "\"Look where you want to go, not where you're scared of going.\" He points down the course with his chin. \"And Marcus brakes early into turn three. He'll tell you he doesn't. He does.\"",
+   "opts": [
+    {
+     "t": "\"Why help me?\"",
+     "r": "\"Because you're fun to film. And you're more fun to film when you win.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"I don't need advice.\"",
+     "r": "\"Cool.\" He doesn't sound hurt. \"Turn three's still going to be there.\"",
+     "fx": {
+      "b": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_marcus",
+   "st": 1,
+   "when": {
+    "met": "marcus",
+    "at": "lake"
+   },
+   "ask": "\"What's with you and Marcus?\"",
+   "line": "\"We came up the same season. He was loud and I was fast.\" Theo watches Marcus yelling at his crew across the ramp. \"He's still loud.\"",
+   "opts": [
+    {
+     "t": "\"Were you faster?\"",
+     "r": "\"For eleven races. He'll tell you nine.\" He's smiling at the water now. \"It was eleven.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"You two should race again.\"",
+     "r": "\"One of us has a bad knee and one of us has an ego. Guess which one heals.\" He doesn't say no, though.",
+     "fx": {
+      "b": 1,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"He says you were never that fast.\"",
+     "r": "\"That's how he says he misses me. Marcus can't say anything nice in English. He has to translate it into an insult first.\"",
+     "fx": {
+      "b": 2,
+      "bk": {
+       "marcus": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_june",
+   "st": 1,
+   "when": {
+    "met": "june"
+   },
+   "ask": "\"June says you were her worst client.\"",
+   "line": "\"June put me through rehab at the Iron Den. For free. She said if I cried on her mat she'd start charging.\" He rubs the brace. \"I paid twice.\"",
+   "opts": [
+    {
+     "t": "\"Did it work?\"",
+     "r": "\"I walk. I climb in and out of boats all day. I don't race.\" He shrugs. \"She says that last one isn't the knee. She's annoying when she's right.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"June doesn't do anything for free.\"",
+     "r": "\"She does. She just yells the whole time so nobody notices.\"",
+     "fx": {
+      "b": 2,
+      "bk": {
+       "june": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_dad",
+   "st": 1,
+   "ask": "\"Who taught you to film?\"",
+   "line": "\"My dad. He sells bait, and he filmed everything on this.\" He holds up the old camcorder. \"He co-signed the loan on my ski. After the knee I spent five years on this dock paying it off.\"",
+   "opts": [
+    {
+     "t": "\"Does he know you're good at it?\"",
+     "r": "\"He thinks it's a phase.\" Theo considers this. \"I'm thirty-three. It's a long phase.\"",
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "mem": "Told you about his dad and the loan"
+     }
+    },
+    {
+     "t": "\"So why are you still here?\"",
+     "r": "\"Paid it off last spring.\" He's quiet a second. \"Now I don't know why I'm still here. Don't tell anybody I said that.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"That thing's older than the lake.\"",
+     "r": "\"Respect the brick,\" he says. \"The brick has seen things.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_clip",
+   "st": 1,
+   "when": {
+    "flag": "theo_clip"
+   },
+   "mood": "up",
+   "ask": "\"That clip you shot did numbers.\"",
+   "line": "\"I saw. My mom saw. She asked if you're single, which I am choosing not to pass on.\" He's trying not to look pleased. He's failing.",
+   "opts": [
+    {
+     "t": "\"Let's make more. Pick the spot.\"",
+     "r": "\"Practice days, second buoy, low sun. And don't look at me. Look past the buoy.\" He's already planning angles out loud.",
+     "fx": {
+      "b": 2,
+      "rep": 1
+     }
+    },
+    {
+     "t": "\"You should be getting paid for this.\"",
+     "r": "\"Should. Am not. Those are two different words.\" But he writes something down on the back of his hand.",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Tell your mom I said hi.\"",
+     "r": "Theo laughs into his elbow so he doesn't scare off the Admiral. \"Absolutely not.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_lena",
+   "st": 1,
+   "when": {
+    "met": "lena"
+   },
+   "ask": "\"Who do you like filming most?\"",
+   "line": "\"Honestly? There's a woman who comes some afternoons, sits on the bollard by the marina, and watches the boats like she's shopping.\" He lowers the camera. \"I've never filmed her. Something tells me not to.\"",
+   "opts": [
+    {
+     "t": "\"Good instinct.\"",
+     "r": "\"Yeah?\" He looks at you, then back toward the marina. \"Yeah. I figured.\"",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Point her out.\"",
+     "r": "\"No,\" he says, easy. \"That's the whole point of the instinct.\"",
+     "fx": {
+      "b": 1,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_leave",
+   "st": 2,
+   "when": {
+    "day": 14,
+    "at": "lake"
+   },
+   "ask": "\"You ever think about leaving the Lake?\"",
+   "line": "\"Every day around four, when the light goes flat and everybody packs up.\" He watches a trailer pull out. \"Then the sun does something stupid and I forget.\"",
+   "opts": [
+    {
+     "t": "\"What would make you go?\"",
+     "r": "\"Somebody asking.\" He coils a line that's already coiled. \"Which, uh. Somebody might have.\" He doesn't say any more, and you can tell he wants you to notice.",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Don't.\"",
+     "r": "\"That's not an argument.\" He's smiling anyway. \"It's the kind that works on me, though.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_flirt",
+   "st": 2,
+   "when": {
+    "rom": 0
+   },
+   "ask": "\"You ever film anything that isn't a ski?\"",
+   "line": "\"Sunsets. Gulls. Marcus losing.\" He checks the camera's screen instead of your face. \"And, apparently, you. More than I'd like to explain.\"",
+   "opts": [
+    {
+     "t": "\"Explain it over a drink.\"",
+     "r": "He smiles at the camera, then at you. \"That's... yeah. Okay. Yes. I'm going to pretend I was cool just now.\"",
+     "fx": {
+      "rom": 1,
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Send me the good ones.\"",
+     "r": "\"They're all good ones.\" He winces. \"That came out more honest than I planned.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Keep it on the races.\"",
+     "r": "\"Right. Races. Noted.\" He clicks the camera off and back on, twice, like a nervous habit.",
+     "fx": {
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_drive",
+   "st": 2,
+   "when": {
+    "flag": "theo_deleted"
+   },
+   "ask": "\"Do you think about that drive?\"",
+   "line": "\"Every time a patrol boat idles past the dock. They wave at me now. I wave back.\" He picks at the tape on his laptop hinge. \"I hate that I'm good at it.\"",
+   "opts": [
+    {
+     "t": "\"I owe you.\"",
+     "r": "\"You do. I'm going to collect in sunsets. Long ones.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"It won't happen again.\"",
+     "r": "\"Don't promise me that.\" He looks at you straight. \"Just don't make me find out.\"",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"You'd have done it for anybody.\"",
+     "r": "\"No,\" Theo says. \"I wouldn't.\" He goes back to the hinge.",
+     "fx": {
+      "b": 3,
+      "t": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_chop",
+   "st": 2,
+   "when": {
+    "chop": true
+   },
+   "ask": "\"Seen anything weird at the marina?\"",
+   "line": "\"A three-seater went missing off a lift last week. Then I saw the same pump housing on a hull going into bay three at Tommy's.\" He doesn't look at you. \"I know hulls. I wasn't looking for it.\"",
+   "opts": [
+    {
+     "t": "\"You didn't see anything.\"",
+     "r": "\"I know what I didn't see.\" He finally turns. \"I would really like to stop not seeing it.\"",
+     "fx": {
+      "t": -5,
+      "heat": -2
+     }
+    },
+    {
+     "t": "\"I'll shut it down.\"",
+     "r": "\"Don't tell me what you'll do.\" He picks up the camera. \"Do it. I'll notice. Noticing's my one trick.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"It's complicated.\"",
+     "r": "\"Everything's complicated from the inside,\" he says. \"From the dock it looks pretty simple.\"",
+     "fx": {
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_rode",
+   "st": 2,
+   "when": {
+    "flag": "theo_rode"
+   },
+   "mood": "up",
+   "ask": "\"How's the knee?\"",
+   "line": "\"Sore. Happy. Mostly happy.\" He did squats on the dock this morning in front of the whole bait line. \"I took a practice loop yesterday. Alone. Nobody saw. I want somebody to have seen.\"",
+   "opts": [
+    {
+     "t": "\"Race the next open with me.\"",
+     "r": "Theo goes very quiet. \"Ask me again after the next round,\" he says. It's the closest thing to a yes he's said in six years.",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Next time I'll be there.\"",
+     "r": "\"Bring a towel. I fall in a lot. Gracefully.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Don't push it.\"",
+     "r": "\"June said the same thing.\" He grins. \"With more swearing.\"",
+     "fx": {
+      "b": 1,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_reel",
+   "st": 3,
+   "ask": "\"What's on the drive with my name on it?\"",
+   "line": "\"Everything. Your first race, when you went wide in turn two and waved at nobody. The day you passed three riders in one corner. You laughing at the Admiral.\" He taps the laptop. \"I'm cutting it into something. Don't ask what.\"",
+   "opts": [
+    {
+     "t": "\"Put the bad ones in too.\"",
+     "r": "\"The bad ones are the best ones.\" He says it like he's been waiting for somebody to ask. \"That's where you can see somebody trying.\"",
+     "fx": {
+      "b": 4,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Can I see it?\"",
+     "r": "\"When it's done. It's not done. It might never be done. That's how you know it's good.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_home",
+   "st": 3,
+   "ask": "\"Tell me about where you grew up.\"",
+   "line": "\"One stoplight. One reservoir. My dad's shop, with a sign out front that says LIVE BAIT AND VIDEO, because he rented movies too, right up until movies stopped being a thing you rent.\"",
+   "opts": [
+    {
+     "t": "\"Take me there sometime.\"",
+     "r": "\"He'd sell you a dozen crickets and ask about your intentions.\" Theo thinks about it and turns a little pink. \"I'd let him.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Do you miss it?\"",
+     "r": "\"I miss being nineteen there.\" He sets the camera down. \"That's a different thing. Took me a while to figure that out.\"",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_going",
+   "st": 3,
+   "when": {
+    "flag": "theo_go"
+   },
+   "ask": "\"Have you started packing?\"",
+   "line": "\"Two boxes. Both of them are hard drives.\" He spreads his hands. \"I own four shirts. I'm traveling light in every way but one.\"",
+   "opts": [
+    {
+     "t": "\"Leave me a sunset.\"",
+     "r": "\"I'll leave you a nine.\" He bumps your shoulder. \"I'm saving the ten. You know what for.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"I'll help you pack.\"",
+     "r": "\"You'll help me pack and then you'll make me unpack and look at everything.\" He's right. You do.",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "theo_c_staying",
+   "st": 3,
+   "when": {
+    "flag": "theo_stay",
+    "at": "lake"
+   },
+   "ask": "\"Any regrets about staying?\"",
+   "line": "\"I turned down health insurance for a lake.\" He squints at the water. \"My knee's furious. The rest of me's fine.\"",
+   "opts": [
+    {
+     "t": "\"The Lake's lucky.\"",
+     "r": "\"The Lake doesn't know I exist.\" He leans into you. \"But you do. That's the part I stayed for.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Ask them again next year.\"",
+     "r": "\"Maybe.\" He doesn't sound like he will. He sounds like he's fine with that, which is new.",
+     "fx": {
+      "t": 3
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "theo_footage",
+   "at": "lake",
+   "h": [
+    7,
+    17
+   ],
+   "label": "The guy filming on the dock",
+   "sub": "he got your race",
+   "hrs": 1,
+   "when": {
+    "st": 0,
+    "rounds": 1
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 15,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "A dock hand with a knee brace waves you down the floating dock. He's got a laptop open on a cooler, the hinge held together with tape, and a one-footed gull guarding it.",
+     "say": [
+      [
+       "theo",
+       "You're the new one. Come here. You have to see what you did in turn two."
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 15,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "On the screen your ski goes into the second turn too hot, kicks sideways, and somehow comes out ahead of two riders who did it right.",
+     "say": [
+      [
+       "theo",
+       "I've watched it eleven times. You look at the buoy instead of past it, and you still made it work. That's talent or a death wish."
+      ],
+      [
+       "you",
+       "Can it be both?"
+      ],
+      [
+       "theo",
+       "On this lake it's usually both. I'm Theo."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Send me that.\"",
+     "fx": {
+      "b": 4,
+      "rep": 2,
+      "flag": "theo_clip",
+      "mem": "Gave you your first real clip"
+     },
+     "r": "He drops it to your phone and types Shot from the dock into the caption himself. \"Credit's all I ask. Credit and maybe a cold drink sometime.\""
+    },
+    {
+     "t": "\"Show me the turn again. Slower.\"",
+     "fx": {
+      "b": 5,
+      "t": 2,
+      "xp": {
+       "drive": 1
+      },
+      "mem": "Walked you through your turn two"
+     },
+     "r": "He runs it frame by frame, narrating like a nature documentary. \"The rookie approaches the buoy. Its eyes are on the wrong thing.\" By the end you can see the line he means."
+    },
+    {
+     "t": "\"Delete that.\"",
+     "fx": {
+      "b": -2
+     },
+     "r": "\"It's a public lake,\" he says, but he closes the laptop. \"Your loss. That was a good one.\""
+    }
+   ]
+  },
+  {
+   "id": "theo_marcus",
+   "at": "lake",
+   "h": [
+    9,
+    17
+   ],
+   "label": "Theo and Marcus are at it",
+   "sub": "down at the ramp",
+   "hrs": 1,
+   "when": {
+    "st": 1,
+    "seen": "theo_footage",
+    "met": "marcus",
+    "day": 6
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 11,
+     "who": [
+      [
+       "marcus",
+       "up"
+      ],
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "Marcus is backing his trailer down the ramp crooked, on purpose, right through the shot Theo's been setting up all morning.",
+     "say": [
+      [
+       "marcus",
+       "Hollywood! Get my good side!"
+      ],
+      [
+       "theo",
+       "You'd have to turn around."
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 11,
+     "who": [
+      [
+       "marcus",
+       "flat"
+      ],
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "cap": "Marcus slaps the hood of his ski. It's a slightly different color than the rest of the hull.",
+     "say": [
+      [
+       "marcus",
+       "Know where this hood came from? Ask him."
+      ],
+      [
+       "theo",
+       "Number nineteen. My ski. He bought the wreck off the salvage yard for two hundred bucks."
+      ],
+      [
+       "marcus",
+       "Best part of the whole thing. The rest of you was slow."
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 11,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ],
+      [
+       "marcus",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "theo",
+       "He's never once let me film him properly. Says it's bad luck."
+      ],
+      [
+       "marcus",
+       "It is bad luck. Every time you film me, I lose."
+      ],
+      [
+       "theo",
+       "That's not luck. That's turn three."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Marcus, let him shoot you properly. For sponsors.\"",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "t": 2,
+       "bk": {
+        "marcus": 4
+       },
+       "flag": "theo_mvid",
+       "gossip": [
+        4,
+        "you got Theo and Marcus working together"
+       ],
+       "mem": "Got Marcus in front of his camera"
+      },
+      "r": "Marcus pretends to think about it for a full minute. \"Fine. Good side only.\" Theo films him for two hours. By sundown they're arguing about turn three like it's six years ago, which is the happiest you've seen either of them."
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "bk": {
+        "marcus": -2
+       }
+      },
+      "r": "Marcus laughs and launches without answering. Theo films the wake he leaves. \"That's as close as I get,\" he says, not as lightly as he means to."
+     }
+    },
+    {
+     "t": "\"That hood still looks slow.\"",
+     "fx": {
+      "b": 4,
+      "bk": {
+       "marcus": -2
+      }
+     },
+     "r": "Theo laughs so hard he has to put the camera down. Marcus points at you from the water. \"You. Drag strip. Later.\""
+    },
+    {
+     "t": "Stay out of it",
+     "fx": {
+      "b": 1
+     },
+     "r": "Smart. They've been doing this since before you owned a ski, and they're both enjoying it more than they'd admit."
+    }
+   ]
+  },
+  {
+   "id": "theo_tape",
+   "ev": 1,
+   "title": "Theo",
+   "when": {
+    "st": 1,
+    "seen": "theo_footage",
+    "heat": 35,
+    "day": 9
+   },
+   "scene": [
+    {
+     "bg": "home",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "cap": "Theo's sitting on the stairs outside your door with a hard drive in a sandwich bag. He hasn't knocked. From the look of him he's been there a while.",
+     "say": [
+      [
+       "theo",
+       "Harbor Patrol came by the dock today. Asked nice. They want everything I shot Thursday night."
+      ]
+     ]
+    },
+    {
+     "bg": "home",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "theo",
+       "I leave a camera on the ramp overnight for the time-lapse. It's the sky, mostly."
+      ],
+      [
+       "theo",
+       "And for nine seconds it's a hull with your number on it, going fast with no lights."
+      ],
+      [
+       "theo",
+       "I haven't given it to them. I haven't deleted it. I wanted to see your face first."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Delete it. Please.\"",
+     "fx": {
+      "heat": -12,
+      "b": 4,
+      "t": -2,
+      "flag": "theo_deleted",
+      "mem": "Deleted the tape for you"
+     },
+     "r": "He looks at you for a long time. Then he takes the drive out of the bag and puts it in your hand. \"I don't have a copy. I'm not built for having a copy.\" He goes down the stairs without saying goodnight."
+    },
+    {
+     "t": "\"Cut my nine seconds. Give them the rest.\"",
+     "odds": {
+      "base": 0.55,
+      "lvl": {
+       "charm": 0.05
+      }
+     },
+     "win": {
+      "fx": {
+       "heat": -8,
+       "b": 2,
+       "t": -1,
+       "flag": "theo_deleted",
+       "mem": "Cut you out of the tape"
+      },
+      "r": "He does it right there on your stairs, laptop on his knees. The cut is clean. \"It's a time-lapse with a hiccup in it,\" he says. \"Clouds skip. Nobody looks at clouds but me.\""
+     },
+     "lose": {
+      "fx": {
+       "heat": 10,
+       "t": -6,
+       "b": -2,
+       "mem": "Cut the tape for you and got caught"
+      },
+      "r": "Two days later a patrol officer asks Theo why his sky jumps at 2:14 in the morning. He says it's a glitch. They don't believe him and they don't need to. Now they know exactly where to look."
+     }
+    },
+    {
+     "t": "Offer him money for the drive",
+     "fx": {
+      "heat": -12,
+      "b": -6,
+      "t": -5,
+      "flag": "theo_deleted",
+      "mem": "Offered him money to bury the tape"
+     },
+     "r": "He looks at the cash like you handed him something dead. He gives you the drive anyway. \"Put that away before I start thinking that's what I am to you.\""
+    },
+    {
+     "t": "\"Your camera. Your call.\"",
+     "fx": {
+      "t": 5,
+      "b": 2,
+      "heat": 4,
+      "flag": "theo_kept"
+     },
+     "r": "He blinks, like nobody's ever said that to him. \"Then it goes in a drawer, and the drawer stays shut.\" Harbor Patrol comes back Monday. He tells them the camera was off. Nobody believes anybody."
+    }
+   ]
+  },
+  {
+   "id": "theo_ride",
+   "at": "lake",
+   "h": [
+    9,
+    17
+   ],
+   "label": "Theo's looking at your ski",
+   "sub": "for a long time",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "seen": "theo_footage",
+    "day": 13
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 16,
+     "who": [
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "cap": "Your ski's tied off at the floating dock. Theo's sitting beside it with his bad leg straight out, one hand flat on the hull like it's a horse that might spook.",
+     "say": [
+      [
+       "theo",
+       "Six years. I can tell you the pump on every ski on this lake by the sound. I can't tell you what it feels like anymore."
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 16,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "you",
+       "So find out."
+      ],
+      [
+       "theo",
+       "June says the knee's fine. June says it's my head."
+      ],
+      [
+       "theo",
+       "June is very annoying when she's right."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Get on. I'll talk you through it.\"",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "drive": 0.08
+      },
+      "b": 0.002
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "t": 4,
+       "mood": 10,
+       "flag": "theo_rode",
+       "mem": "Got him back on a ski",
+       "gossip": [
+        5,
+        "you got Theo back on a ski"
+       ]
+      },
+      "then": [
+       {
+        "bg": "lake",
+        "h": 17,
+        "who": [
+         [
+          "theo",
+          "up"
+         ]
+        ],
+        "cap": "He idles out past the no-wake buoys stiff as a plank. Then he opens it up. You can hear him laughing over the engine all the way from the dock. He comes back soaked and doesn't say anything for a while.",
+        "say": [
+         [
+          "theo",
+          "Okay. Okay. That's what it feels like."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 3,
+       "pmood": "down",
+       "flag": "theo_fell",
+       "mem": "Tried to ride again and went in"
+      },
+      "then": [
+       {
+        "bg": "lake",
+        "h": 17,
+        "who": [
+         [
+          "theo",
+          "down"
+         ]
+        ],
+        "cap": "He makes it fifty yards before the knee locks on a bit of chop and he goes in sideways. He swims back holding the hull, jaw tight, and won't let you help him up the ladder.",
+        "say": [
+         [
+          "theo",
+          "Not today. Don't. It was a good idea. Just not today."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "\"Let Marcus lead him out.\"",
+     "odds": {
+      "base": 0.6
+     },
+     "win": {
+      "fx": {
+       "b": 7,
+       "t": 3,
+       "bk": {
+        "marcus": 4
+       },
+       "flag": "theo_rode",
+       "mem": "Got him back on a ski",
+       "gossip": [
+        5,
+        "you got Theo back on a ski"
+       ]
+      },
+      "then": [
+       {
+        "bg": "lake",
+        "h": 17,
+        "who": [
+         [
+          "theo",
+          "up"
+         ],
+         [
+          "marcus",
+          "up"
+         ]
+        ],
+        "cap": "Marcus idles out beside him the whole way, yelling the dumbest encouragement you've ever heard. Theo rides two laps of the practice loop. Back at the dock Marcus claims he has something in his eye.",
+        "say": [
+         [
+          "marcus",
+          "Still slow, Hollywood."
+         ],
+         [
+          "theo",
+          "Still behind me, though."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 3,
+       "bk": {
+        "marcus": 1
+       },
+       "pmood": "down",
+       "flag": "theo_fell",
+       "mem": "Tried to ride again and went in"
+      },
+      "then": [
+       {
+        "bg": "lake",
+        "h": 17,
+        "who": [
+         [
+          "theo",
+          "down"
+         ],
+         [
+          "marcus",
+          "flat"
+         ]
+        ],
+        "cap": "Halfway round, the knee gives and he goes in. Marcus is off his own ski and in the water before you can move, hauling him up onto the swim deck. Nobody says anything all the way back."
+       }
+      ]
+     }
+    },
+    {
+     "t": "\"You don't have to prove anything.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "He takes his hand off the hull. \"I know. That's the worst part. Nobody's making me.\" He films your launch instead, and it's a good shot."
+    }
+   ]
+  },
+  {
+   "id": "theo_offer",
+   "at": "lake",
+   "label": "Theo wants to talk",
+   "sub": "he's got a letter",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "seen": "theo_ride",
+    "day": 21,
+    "rom": [
+     0,
+     1,
+     4
+    ],
+    "notseen": "theo_offer_r"
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 16,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "Theo's holding a letter, an actual paper letter, folded so many times it's gone soft.",
+     "say": [
+      [
+       "theo",
+       "Production house that shoots the national series. They saw my edits. They want me running a camera boat."
+      ],
+      [
+       "theo",
+       "Salary. Insurance. A knee doctor who isn't June."
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 16,
+     "who": [
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "theo",
+       "It's two states away. Starts right after the last round here."
+      ],
+      [
+       "theo",
+       "Everybody I've told says go. I noticed I haven't told anybody who'd say anything else. So I'm telling you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Go. You've earned it.\"",
+     "fx": {
+      "b": 4,
+      "t": 6,
+      "flag": [
+       "theo_go",
+       "theo_asked"
+      ],
+      "mem": "Told you to take the job"
+     },
+     "r": "He nods slowly, like he's hearing it in a different voice. \"Okay. Yeah. Okay.\" He folds the letter one more time and puts it in his shirt pocket, over his heart, which he'd hate you noticing."
+    },
+    {
+     "t": "\"Stay. The Lake needs somebody who sees it.\"",
+     "fx": {
+      "b": 6,
+      "t": 2,
+      "flag": [
+       "theo_stay",
+       "theo_asked"
+      ],
+      "mem": "Asked him to stay at the Lake"
+     },
+     "r": "\"The Lake doesn't need anything. It's a lake.\" But he puts the letter away without folding it again, and that night he films the whole sunset start to finish, which he never does."
+    },
+    {
+     "t": "\"I can't make that call for you.\"",
+     "fx": {
+      "b": 1,
+      "t": 2,
+      "flag": "theo_asked"
+     },
+     "r": "\"No. I guess nobody can.\" He's still holding the letter when you leave, turning it over like there might be more on the back."
+    }
+   ]
+  },
+  {
+   "id": "theo_offer_r",
+   "at": "lake",
+   "label": "Theo wants to talk",
+   "sub": "he's got a letter",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "seen": "theo_ride",
+    "day": 21,
+    "rom": [
+     2,
+     3
+    ],
+    "notseen": "theo_offer"
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 16,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "Theo's holding a letter, folded so many times it's gone soft. He doesn't hand it to you. He just holds it where you can see.",
+     "say": [
+      [
+       "theo",
+       "They want me. The national series. A camera boat, a salary, insurance. Two states away."
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 16,
+     "who": [
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "theo",
+       "It starts right after the last round."
+      ],
+      [
+       "theo",
+       "I keep making a list of pros and cons, and the cons column is just you, written a bunch of different ways."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Go. I'll visit. A lot.\"",
+     "fx": {
+      "b": 5,
+      "t": 6,
+      "flag": [
+       "theo_go",
+       "theo_asked"
+      ],
+      "mem": "Told you to go and promised to visit"
+     },
+     "r": "\"A lot,\" he repeats, like he's writing it down. \"I'll hold you to that. I'll film you holding to it.\" He kisses you once, quick, like he's sealing an envelope."
+    },
+    {
+     "t": "\"Stay. Stay with me.\"",
+     "fx": {
+      "b": 8,
+      "t": 2,
+      "rom": 3,
+      "flag": [
+       "theo_stay",
+       "theo_asked"
+      ],
+      "mem": "Asked him to stay"
+     },
+     "r": "He doesn't answer. He folds the letter into a paper boat and sets it on the water. The Admiral attacks it immediately. \"That's a yes,\" Theo says. \"The bird decided.\""
+    },
+    {
+     "t": "\"Take me with you.\"",
+     "fx": {
+      "b": 7,
+      "t": 4,
+      "rom": 3,
+      "flag": [
+       "theo_go",
+       "theo_withyou",
+       "theo_asked"
+      ],
+      "mem": "Asked to come with him"
+     },
+     "r": "He laughs, then stops laughing when he sees your face. \"After the last round,\" he says. \"You finish your season. Then we load the truck.\" He's holding your hand so hard it hurts a little."
+    },
+    {
+     "t": "\"I can't decide that for you.\"",
+     "fx": {
+      "b": 1,
+      "t": 2,
+      "flag": "theo_asked"
+     },
+     "r": "\"I know.\" He puts the letter away. \"I just wanted to hear you not decide it.\""
+    }
+   ]
+  },
+  {
+   "id": "theo_screen",
+   "at": "lake",
+   "h": [
+    17,
+    20
+   ],
+   "any": 1,
+   "label": "Theo's screening something",
+   "sub": "a bedsheet on the ramp",
+   "hrs": 2,
+   "when": {
+    "st": 2,
+    "seen": "theo_footage",
+    "day": 37
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 19,
+     "who": [
+      [
+       "theo",
+       "up"
+      ],
+      [
+       "benny",
+       "up"
+      ]
+     ],
+     "cap": "Theo's hung a bedsheet off the pit tent and borrowed a projector from somebody's church. Benny's truck is parked by the ramp selling tacos at half price because Theo promised him a credit at the end.",
+     "say": [
+      [
+       "benny",
+       "Half price! For art! Nobody tell my aunt!"
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 20,
+     "o": {
+      "race": 1
+     },
+     "who": [
+      [
+       "theo",
+       "flat"
+      ],
+      [
+       "marcus",
+       "up"
+      ]
+     ],
+     "cap": "It's the whole season, from the dock. Every round. The crowd boos Marcus on cue and Marcus bows. Then the reel slows down, and for one long minute it's just you, getting better."
+    },
+    {
+     "bg": "lake",
+     "h": 20,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "The last shot is the empty lake at dawn, gulls and flat water, and a card: for the ones who ride it.",
+     "say": [
+      [
+       "theo",
+       "Well? Be honest. No. Don't. Be nice."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"It's a ten.\"",
+     "fx": {
+      "b": 6,
+      "t": 3,
+      "flag": "theo_ten",
+      "mem": "Called his reel a ten"
+     },
+     "r": "Theo has never given anything a ten. He looks at you like you cheated at cards. \"You can't just say that.\" Then, quieter: \"Say it again.\""
+    },
+    {
+     "t": "Get up and thank him in front of everybody",
+     "odds": {
+      "base": 0.5,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 8,
+       "rep": 3,
+       "bk": {
+        "marcus": 2,
+        "benny": 2,
+        "june": 2
+       },
+       "mem": "Thanked him in front of the whole Lake"
+      },
+      "r": "You climb onto Benny's bumper and make a speech. It's short and a little bit of a mess and everyone claps, mostly for Theo, who hides behind the projector until Marcus drags him out."
+     },
+     "lose": {
+      "fx": {
+       "b": 4,
+       "rep": -1
+      },
+      "r": "You get up on Benny's bumper, say \"So,\" and forget everything else. Marcus starts a slow clap. Theo laughs so hard he knocks the projector over, which, he says later, was the best ending it could have had."
+     }
+    },
+    {
+     "t": "Watch it again from the back",
+     "fx": {
+      "b": 3,
+      "t": 1
+     },
+     "r": "You watch it three more times while the crowd thins out. Theo sits next to you, not watching it. Watching you watch it."
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "theo_d_first",
+   "plan": "first",
+   "fx": {
+    "b": 2
+   },
+   "scene": [
+    {
+     "bg": "lake",
+     "h": 19,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Theo's set two folding chairs at the very end of the floating dock with a cooler between them. The camcorder's on a tripod, pointed at the sky.",
+     "say": [
+      [
+       "theo",
+       "I'm not filming us. I'm filming the sunset. You just happen to be in front of it."
+      ]
+     ]
+    },
+    {
+     "bg": "lake",
+     "h": 20,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "It's a good one. Orange, then pink, then a purple that makes the whole Lake look like it's holding its breath. He doesn't rate it. You notice he doesn't rate it.",
+     "say": [
+      [
+       "you",
+       "Well?"
+      ],
+      [
+       "theo",
+       "No number. I'm on a date. It'd be rude to the sunset."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "He reaches over and turns the camera off before he kisses you. That's how you know he means it."
+    }
+   ]
+  },
+  {
+   "id": "theo_d_pier1",
+   "plan": "pier",
+   "scene": [
+    {
+     "bg": "pier",
+     "h": 21,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "String lights all the way down the pier. Theo films them for about four seconds, then puts the camera away inside his jacket.",
+     "say": [
+      [
+       "theo",
+       "Nope. Not tonight. Some things I want to just have."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "h": 21,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "You walk to the end and back, twice. He tells you about the first time he saw the Lake, nineteen, from the back of his dad's truck, and how it looked like a place a person could become somebody.",
+     "say": [
+      [
+       "theo",
+       "And I did. Just not the somebody I planned on."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_pier2",
+   "plan": "pier",
+   "scene": [
+    {
+     "bg": "pier",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "A man going gray at the temples is trying to film the moon with his phone and getting a white blob. Theo can't help himself.",
+     "say": [
+      [
+       "theo",
+       "Tap the moon. Hold it. Now slide the brightness down. There. See?"
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "The man gets a real moon and hurries off to show his wife. Theo watches him go like he's watching his own dad.",
+     "say": [
+      [
+       "theo",
+       "Somebody showed me that once. Best thing anybody ever taught me, and it took four seconds."
+      ],
+      [
+       "you",
+       "Who?"
+      ],
+      [
+       "theo",
+       "My dad. Don't tell him I said best."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_dinner1",
+   "plan": "dinner",
+   "scene": [
+    {
+     "bg": "rest",
+     "h": 20,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "Marisol's has cloth napkins and a wine list, and Theo is sitting like the chair might report him.",
+     "say": [
+      [
+       "theo",
+       "I wore my good shirt. This is my good shirt. I need you to know that."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Halfway through the second course he relaxes and starts quietly narrating the couple at the next table until you're crying into your bread.",
+     "say": [
+      [
+       "theo",
+       "The male approaches with the check. He has not yet been told about the split."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_dinner2",
+   "plan": "dinner",
+   "when": {
+    "flag": "theo_asked"
+   },
+   "scene": [
+    {
+     "bg": "rest",
+     "h": 20,
+     "who": [
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "cap": "Theo's pushing his food around the plate like he's setting up buoys.",
+     "say": [
+      [
+       "theo",
+       "If I go, I miss your last round. If I stay, I miss the only shot like this I'm ever going to get."
+      ]
+     ]
+    },
+    {
+     "bg": "rest",
+     "h": 21,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "He reaches across the table and holds your hand all the way through dessert. Neither of you mentions the letter again.",
+     "say": [
+      [
+       "you",
+       "You don't have to pick tonight."
+      ],
+      [
+       "theo",
+       "I know. I just wanted to say it somewhere with candles, so it'd sound less like a dock problem."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_truck1",
+   "plan": "truck",
+   "scene": [
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "up"
+      ],
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Benny sees Theo coming and starts yelling before you've reached the curb.",
+     "say": [
+      [
+       "benny",
+       "Hollywood! You bring me a customer finally?"
+      ],
+      [
+       "theo",
+       "I brought a date, Benny."
+      ],
+      [
+       "benny",
+       "A date! Sit! Nobody pays! Okay, you pay. But less."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "benny",
+       "flat"
+      ],
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Benny brings out things that aren't on the board and stands over you until you eat them. Theo films him doing it.",
+     "say": [
+      [
+       "benny",
+       "No camera! I'm not wearing my good hat!"
+      ],
+      [
+       "theo",
+       "You don't have a good hat."
+      ],
+      [
+       "benny",
+       "Exactly!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_truck2",
+   "plan": "truck",
+   "scene": [
+    {
+     "bg": "truck",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Two plates, one bench, and an argument about whether you can rate tacos the way he rates sunsets.",
+     "say": [
+      [
+       "theo",
+       "Carnitas, eight. Fish, seven. Whatever Benny calls the green one, nine and a half."
+      ],
+      [
+       "you",
+       "No ten?"
+      ],
+      [
+       "theo",
+       "Never a ten. The ten keeps me honest."
+      ]
+     ]
+    },
+    {
+     "bg": "truck",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Then he steals the last bite off your plate and blames the Admiral, who is two miles away and asleep."
+    }
+   ]
+  },
+  {
+   "id": "theo_d_roof1",
+   "plan": "roof",
+   "scene": [
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Theo's brought a little projector and an extension cord borrowed from somebody's kitchen. He aims it at the water tower.",
+     "say": [
+      [
+       "theo",
+       "Okay. Don't laugh."
+      ]
+     ]
+    },
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "Your race comes up thirty feet tall on the side of the tank, warped and a little green. You going into turn two too hot. On the audio, Theo on the dock, saying oh no out loud.",
+     "say": [
+      [
+       "theo",
+       "That's my favorite moment of the season. Not the race. Me saying oh no. I really meant it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_roof2",
+   "plan": "roof",
+   "scene": [
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "cap": "No projector tonight. Theo's lying flat on the warm tar with his bad leg propped up on a crate, looking at the sky.",
+     "say": [
+      [
+       "theo",
+       "When I first got hurt I used to go up on my building's roof and count planes. Something always leaving. I'd wonder which one I'd be on."
+      ]
+     ]
+    },
+    {
+     "bg": "roof",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "you",
+       "And now?"
+      ],
+      [
+       "theo",
+       "Now I'm counting them so I don't have to look straight at you. You're a lot. In a good way. Mostly."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_ride1",
+   "plan": "ride",
+   "when": {
+    "noflag": "theo_rode"
+   },
+   "scene": [
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "Theo sits behind you on the ski with both arms around your middle and his bad leg out stiff like a kickstand.",
+     "say": [
+      [
+       "theo",
+       "I'm not driving. I'm being driven. It's different. It doesn't count."
+      ]
+     ]
+    },
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Under the rail bridge you cut the engine and drift. A freight train goes over, so loud you feel it in the hull. Theo's laughing, the kind of laughing that's half something else.",
+     "say": [
+      [
+       "theo",
+       "Okay. I missed this. Don't make it a whole thing."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_ride2",
+   "plan": "ride",
+   "when": {
+    "flag": "theo_rode"
+   },
+   "scene": [
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Theo drives tonight. You hold on. He takes the river easy, then not easy at all, carving long S's through the black water under the bridge lights."
+    },
+    {
+     "bg": "river",
+     "h": 22,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "He kills the engine in the middle of the river and you both sit there dripping, listening to the water slap the hull.",
+     "say": [
+      [
+       "theo",
+       "Six years I let one bad turn tell me who I was."
+      ],
+      [
+       "theo",
+       "Thanks for not letting it anymore."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_d_stay1",
+   "plan": "stay",
+   "scene": [
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "flat"
+      ]
+     ],
+     "cap": "Theo's apartment is a mattress, a bike trainer for the knee, and a wall of hard drives with masking tape labels. ROUND 1. ROUND 2. THE ADMIRAL. YOU.",
+     "say": [
+      [
+       "you",
+       "There's a drive with my name on it."
+      ],
+      [
+       "theo",
+       "There's a drive for the gull. You're not special."
+      ],
+      [
+       "theo",
+       "Okay. You're a little special."
+      ]
+     ]
+    },
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "down"
+      ]
+     ],
+     "cap": "He puts on his own old race footage, number nineteen, from before the knee, and talks over all of it. Then he stops talking."
+    },
+    {
+     "bg": "black",
+     "cap": "He closes the laptop. The hard drives keep humming in the dark like they're keeping a secret."
+    }
+   ]
+  },
+  {
+   "id": "theo_d_stay2",
+   "plan": "stay",
+   "scene": [
+    {
+     "bg": "apt",
+     "h": 23,
+     "who": [
+      [
+       "theo",
+       "up"
+      ]
+     ],
+     "cap": "Takeout on the floor. Theo edits with one hand and eats with the other, and keeps asking you to choose between two shots that are the same shot.",
+     "say": [
+      [
+       "theo",
+       "Left or right?"
+      ],
+      [
+       "you",
+       "They're identical."
+      ],
+      [
+       "theo",
+       "One of them has a better gull."
+      ]
+     ]
+    },
+    {
+     "bg": "black",
+     "cap": "Around midnight he shuts the laptop and announces he's off the clock. The rest of the night is nobody's business."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "theo_t_shot",
+   "rep": 1,
+   "when": {
+    "st": 1,
+    "rounds": 1
+   },
+   "text": "Got a shot of you from the last round that I'm unreasonably proud of. Want it?",
+   "opts": [
+    {
+     "t": "\"Send it.\"",
+     "fx": {
+      "b": 1,
+      "rep": 1
+     },
+     "r": "It's you coming out of turn two with the sun behind you. You look like you know exactly what you're doing. You didn't."
+    },
+    {
+     "t": "\"Delete it. I looked terrible.\"",
+     "fx": {
+      "b": -1
+     },
+     "r": "Theo: \"You looked like somebody trying. That's my favorite kind of shot.\" He sends it anyway."
+    }
+   ]
+  },
+  {
+   "id": "theo_t_sunset",
+   "rep": 1,
+   "when": {
+    "st": 2,
+    "chance": 0.5
+   },
+   "text": "Sunset's going to be a solid eight tonight. Come find me before I lose the light.",
+   "need": "see_theo",
+   "what": "Find Theo before the light goes",
+   "win": {
+    "fx": {
+     "b": 2,
+     "mood": 8
+    },
+    "r": "An eight, like he said. He was right about the clouds."
+   }
+  },
+  {
+   "id": "theo_t_marcus",
+   "when": {
+    "st": 1,
+    "seen": "theo_marcus"
+   },
+   "text": "Marcus just asked me to film his practice. On purpose. Is he dying? Should I call somebody?",
+   "opts": [
+    {
+     "t": "\"He's growing as a person.\"",
+     "fx": {
+      "b": 2
+     },
+     "r": "Theo: \"Gross. Okay. I'm bringing two batteries.\""
+    },
+    {
+     "t": "\"Film it. Then never let him forget it.\"",
+     "fx": {
+      "b": 2,
+      "bk": {
+       "marcus": 1
+      }
+     },
+     "r": "Theo: \"Already titled it. MARCUS ASKS NICELY. Running time four seconds.\""
+    }
+   ]
+  },
+  {
+   "id": "theo_t_patrol",
+   "when": {
+    "st": 1,
+    "heat": 50
+   },
+   "text": "Patrol boat's been parked off the ramp all afternoon. They keep looking at the slips. Your slip. Just saying.",
+   "opts": [
+    {
+     "t": "\"Thanks for the heads up.\"",
+     "fx": {
+      "t": 2,
+      "heat": -3
+     },
+     "r": "You stay off the water for a day. The patrol boat gets bored before you do."
+    },
+    {
+     "t": "\"Let them look.\"",
+     "fx": {
+      "t": -1,
+      "rep": 1
+     },
+     "r": "Theo: \"Okay. I'll film them looking. It'll be a very boring documentary.\""
+    }
+   ]
+  },
+  {
+   "id": "theo_t_knee",
+   "rep": 1,
+   "when": {
+    "st": 2,
+    "flag": "theo_rode"
+   },
+   "text": "Knee survived another practice loop. I'm being unbearable about it. Come be unbearable with me.",
+   "need": "see_theo",
+   "what": "Go be unbearable with Theo",
+   "win": {
+    "fx": {
+     "b": 3,
+     "mood": 6
+    },
+    "r": "Theo shows you the loop on his phone four times. It is the same loop."
+   }
+  },
+  {
+   "id": "theo_t_late",
+   "when": {
+    "st": 3
+   },
+   "text": "Two in the morning, still editing. You're in about forty percent of this season. I'm not apologizing.",
+   "opts": [
+    {
+     "t": "\"Make it fifty.\"",
+     "fx": {
+      "b": 3
+     },
+     "r": "Theo: \"Done. Firing Marcus from his own highlights.\""
+    },
+    {
+     "t": "\"Go to sleep, Theo.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     },
+     "r": "Theo: \"Sleeping. Not sleeping. Sleeping.\" Three minutes later he sends a gull."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "theo_withyou"
+   },
+   "x": "After the last round you and Theo load four boxes of hard drives into a truck and drive two states over. He films the whole drive. He gives the sunset a ten."
+  },
+  {
+   "when": {
+    "flag": "theo_go"
+   },
+   "x": "Theo runs a camera boat for the national series now. His first broadcast credit thanks the dock, the Admiral, and you, in that order."
+  },
+  {
+   "when": {
+    "flag": [
+     "theo_stay",
+     "theo_rode"
+    ]
+   },
+   "x": "Theo stayed. He races the Limited class on a ski with a knee brace and a hood that matches, and films every race he isn't in."
+  },
+  {
+   "when": {
+    "seen": "theo_footage"
+   },
+   "x": "Somewhere on Theo's hard drives there are a few hundred hours of you. He's kept every one."
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{"street":[
+{"id":"st_shell","t":"Three cups","at":"court","when":{"h":[11,16]},"gap":6,"who":"fitz","face":"fitz","bg":"court",
+ "x":"Fitz has a folding table at the edge of the court and three paper cups going so fast they hum. \"Find the pea, friend, and I find you twenty dollars.\" A man in a church hat has lost four times and is reaching for his wallet again.",
+ "ch":[
+  {"t":"Play a round","cost":20,"odds":{"base":0.22},
+   "win":{"fx":{"cash":40,"b":2},"r":"You point. He lifts the cup. The pea is there, and for half a second Fitz looks honestly surprised. \"Beginner's luck is still luck, friend.\" He pays you, and then very gently folds up the table."},
+   "lose":{"fx":{"b":1},"r":"You point. Empty. Of course it's empty. Fitz pats your shoulder like you lost a pet. \"It was never under any of them, friend. That's the lesson. I'm giving you the lesson for free.\""}},
+  {"t":"Tell him quietly to let the church hat win one","odds":{"base":0.45,"lvl":{"charm":0.1}},
+   "win":{"fx":{"b":2,"t":3,"rep":1},"r":"Fitz never stops moving the cups. \"Friend,\" he says through the smile, \"you are expensive.\" Next round the church hat wins and walks off glowing. Fitz winks at you. You owe him a story for that."},
+   "lose":{"fx":{"b":-2},"r":"Fitz's smile gets wider. \"Sir, this one says you can't find a pea by yourself.\" The church hat takes it personally and loses another twenty out of spite. Fitz mouths thank you."}},
+  {"t":"Be his lucky winner for a few rounds","fx":{"cash":30,"heat":2,"b":3,"t":2},"r":"You win twice, loudly, with a lot of hand waving. The crowd thickens. Fitz slips you thirty under the table and calls you a natural, which from him is not a compliment."},
+  {"t":"Keep walking","r":"Behind you: \"Find the pea, friend!\" Somebody always thinks they can. It's never the man in the hat."}]},
+
+{"id":"st_benny_stall","t":"Dead truck","when":{"h":[20,23]},"gap":8,"who":"benny",
+ "scene":[{"bg":"truck","who":[["benny","down"]],"cap":"The taco truck sits dark on the shoulder with its hazards ticking. Benny is in the street with the hood up and his phone light in his teeth. He takes it out to talk.","say":[["benny","Don't look at me like that. I'm a cook. I can make a mole with nine chiles. I cannot make this thing start."]]}],
+ "ch":[
+  {"t":"Look under the hood","need":{"lvl":{"wrench":1}},"fx":{"b":5,"t":3,"food":30,"xp":"wrench","hrs":1},"r":"A battery cable, loose and green with crust. You clean it up and snug it down. It catches on the second try. Benny yells at the sky like he won a fight, then loads you up with two days of food."},
+  {"t":"Help him push it to the gas station","need":{"en":15},"fx":{"b":3,"en":-15,"food":20,"hrs":1},"r":"Half a mile, uphill both ways somehow. Benny steers and narrates. At the pumps he hands you a plate through the window. \"You're a horse. A beautiful horse. Eat.\""},
+  {"t":"Sit on the curb and wait for the tow with him","fx":{"b":2,"t":1,"food":10,"mood":4,"hrs":1},"r":"He tells you about his aunt's loan, every term of it, from memory. The tow comes an hour later. He makes you take a quesadilla for your trouble, and won't hear no."},
+  {"t":"Wish him luck","r":"\"Luck!\" Benny tells the engine. \"You hear that? Luck!\" It does not start."}]},
+
+{"id":"st_theo_heron","t":"Wildlife footage","at":"lake","when":{"h":[7,17]},"gap":7,"who":"theo","face":"theo","bg":"lake",
+ "x":"Theo is crouched on the floating dock with his phone out, whispering. \"And here, the great blue heron. Patient. Ancient. Thinks nobody can see him.\" The heron is four feet away and can absolutely see him. Your footsteps are about to end this documentary.",
+ "ch":[
+  {"t":"Freeze and tiptoe around","odds":{"base":0.5},
+   "win":{"fx":{"b":4,"t":1},"r":"You make it past. The heron takes a fish. Theo turns around with his whole face lit up. \"Did you see that? You're in the credits. Special thanks.\""},
+   "lose":{"fx":{"b":2},"r":"A board creaks. The heron leaves like it has an appointment. Theo lowers the phone, then laughs. \"No, that's good. That's the story now. The intruder.\" He makes you watch it twice."}},
+  {"t":"Narrate for him in a big serious voice","fx":{"b":3,"rep":1,"mood":5},"r":"\"The heron,\" you whisper, \"has a mortgage.\" Theo has to sit down on the dock. The heron, insulted, leaves. Theo keeps the take anyway."},
+  {"t":"Stomp past and wave","fx":{"b":-1},"r":"The heron goes. Theo watches it fly off, then watches you. \"Morning,\" he says, and it's very polite."}]},
+
+{"id":"st_reyes_foot","t":"On foot","when":{"h":[10,19],"heatx":39},"gap":8,"who":"reyes","face":"reyes","bg":"court",
+ "x":"Officer Reyes is walking her beat on foot, which she never does. \"Transmission,\" she says before you can ask. \"The city bought forty cruisers the same year. They're all dying together, like the pension fund.\"",
+ "ch":[
+  {"t":"Walk a block with her","fx":{"b":3,"t":2},"r":"She points out every building she got in trouble behind as a kid. There are a lot of them. At the corner she peels off. \"Don't make me write about you,\" she says, which from her is warm."},
+  {"t":"\"Need a ride? Oh. Right.\"","fx":{"b":2},"r":"Reyes looks at you for a long second. \"Hilarious. Ninth time today. Best one yet.\" It wasn't. She almost smiles anyway."},
+  {"t":"Cross the street","r":"You cross. She notices you crossing, because she notices everything. She doesn't take it personally. She takes it down."}]},
+
+{"id":"st_reyes_name","t":"Your name came up","when":{"heat":50,"h":[8,20]},"gap":6,"who":"reyes","face":"reyes","bg":"court",
+ "x":"Reyes falls into step beside you like she was waiting. \"Funny thing. Your name came up today. Twice. Different desks.\" She keeps her eyes ahead. \"I'm not telling you anything. I'm walking. This is my beat.\"",
+ "ch":[
+  {"t":"\"What did it come up for?\"","fx":{"t":3,"heat":-3},"r":"\"Nothing I can say.\" She stops at the corner. \"Something I can see. You're tired, you're carrying something heavy, and you think nobody's counting. Somebody's counting.\" She leaves you there."},
+  {"t":"Slip her a folded fifty","fx":{"t":-8,"b":-4,"heat":8},"r":"She looks at the fifty, then at you, like you told a joke in very poor taste. \"Put that away before I have to see it.\" She writes something in her notebook. It isn't long. It doesn't need to be."},
+  {"t":"\"Nice day for a walk.\"","fx":{"t":-1},"r":"\"It is.\" She lets you go on ahead. You can feel exactly where she's standing for a block and a half."}]},
+
+{"id":"st_hale_oranges","t":"Oranges","when":{"h":[10,17]},"gap":9,"who":"hale","face":"hale","bg":"court",
+ "x":"A fruit cart on the corner. A tall tired man in a cardigan is turning oranges over one at a time like he's reading charts. Hale. \"This one's bruised to the pith,\" he tells the vendor, kindly, the way he'd tell you about a fracture. He has nine. He wants twelve.",
+ "ch":[
+  {"t":"Buy him the last three","cost":6,"fx":{"b":4,"t":2},"r":"Hale looks at the bag, then at you. \"Thank you. They're for practice. The peel takes a stitch the way skin does.\" He presses one into your hand. \"That one's for eating. The rest I'm going to ruin.\""},
+  {"t":"\"Why does a man need twelve oranges?\"","fx":{"b":2,"t":1},"r":"\"Three to eat. Nine to practice stitches on. You lose your hands if you don't use them.\" He says it the way other people say they like jazz. \"Also scurvy. Nobody gets scurvy on my boat.\""},
+  {"t":"Nod and keep going","r":"He nods back without looking up. Behind you, the vendor is losing the argument about pith."}]},
+
+{"id":"st_carol_bus","t":"The bus stop","when":{"h":[11,14]},"gap":8,"who":"carol","face":"carol","bg":"diner",
+ "x":"Carol's on the bench at the bus stop across from Lucky's, handbag square on her knees, watching the road the way she watches a table. \"Eleven minutes late, hon. New driver. He brakes like he owes somebody money.\" She pats the bench.",
+ "ch":[
+  {"t":"Sit and wait with her","fx":{"b":3,"t":2,"hrs":1},"r":"She doesn't make conversation. She makes observations. The man across the street is cheating on his diet. The woman at the light is about to quit her job. When the bus comes: \"And you're doing better than you were. Don't get cocky, hon.\""},
+  {"t":"Bet her ten the bus comes in five minutes","cost":10,"odds":{"base":0.2},
+   "win":{"fx":{"cash":20,"b":3},"r":"It comes in four. Carol hands you a ten without a word, which from her is a standing ovation."},
+   "lose":{"fx":{"b":2},"r":"Nine minutes. Carol folds your ten into a perfect square and puts it away. \"Never bet against a woman who's been riding this bus for thirty years, hon.\""}},
+  {"t":"Offer to walk her wherever she's going","fx":{"b":2},"r":"\"On these knees? Hon, the bus is the whole point.\" But she liked that you asked. You can tell because she doesn't say so."}]},
+
+{"id":"st_lena_borrow","t":"Borrowed","at":"docks","when":{"h":[22,4]},"gap":7,"who":"lena",
+ "scene":[{"bg":"docks","who":[["lena","up"]],"cap":"Past the last container, somebody in a dark jacket is crouched on a trailer, working the straps off a jet ski by flashlight. Lena. She sees you and doesn't stop.","say":[["lena","Not stealing. He owns four of these and a boat named after his ex-wife. I'm borrowing it from his conscience."]]}],
+ "ch":[
+  {"t":"Hold the light for her","fx":{"b":5,"t":4,"heat":6,"cash":60},"r":"You hold the light. She's fast and explains nothing. At the water she peels three twenties off a roll. \"Flashlight rental.\" Then she's gone with no lights on, laughing at something."},
+  {"t":"\"Bring it back by morning.\"","fx":{"b":3,"t":2},"r":"Lena thinks about it. \"Fine. Full tank, even. I'm not an animal.\" Next morning it's back on the trailer, rinsed off. The owner will never know how generous he was."},
+  {"t":"Whistle like a cop is coming","odds":{"base":0.5},
+   "win":{"fx":{"b":2,"t":-1},"r":"She's off the trailer and behind a container before the whistle ends. Then she hears you laughing. A beat. Then she's laughing too, which is worse. \"Do that again and I'll steal your shoes.\""},
+   "lose":{"fx":{"b":-3,"t":-3},"r":"She doesn't laugh. She looks at you over the flashlight for a long time. \"Cute.\" She finishes the straps and leaves you standing on the dock."}},
+  {"t":"Walk on","r":"\"You didn't see me,\" she says. You didn't."}]},
+
+{"id":"st_downpour","t":"Rain","when":{"day":2,"chance":0.5,"h":[8,21]},"gap":7,"bg":"court",
+ "x":"The sky goes green and then just lets go. Warm rain, sideways, loud as a crowd. The whole block piles under the laundromat awning: two nurses, a man holding a sheet cake, a guy with a basketball, and you.",
+ "ch":[
+  {"t":"Run for it","fx":{"en":-5,"mood":6},"r":"You run. You're soaked in four steps and laughing by six. The man with the cake shouts encouragement."},
+  {"t":"Wait it out under the awning","fx":{"hrs":1,"mood":5,"food":10,"rep":1},"r":"Forty minutes of strangers. The nurses argue about the best tacos in the city. The cake was for a retirement party that is now a wet cake, so everybody eats some."},
+  {"t":"Go stand in it on purpose","fx":{"mood":10,"en":-3},"r":"You walk out to the middle of the empty street and just stand there. The guy with the basketball joins you. Then a nurse. The man with the cake holds it over his head like a trophy."}]},
+
+{"id":"st_flyer","t":"No numbers","when":{"rounds":1,"h":[9,20],"noflag":"st_flyer"},"gap":3,"face":"crew","bg":"court",
+ "x":"A guy in a sun-bleached pit shirt peels a flyer off a stack and presses it into your hand. It says RIVER, a time, and a ski with flames he clearly drew himself. \"Under the rail bridge. No numbers, no officials, no crying. Bring your own nerve.\"",
+ "ch":[
+  {"t":"Pocket the flyer","fx":{"flag":"st_flyer"},"r":"You fold it into your wallet. The flames are honestly pretty good."},
+  {"t":"\"Is that legal?\"","fx":{"flag":"st_flyer","rep":-1},"r":"He looks at you for a long time. \"It's a river.\" He puts a second flyer in your hand, in case you lose the first one being a cop about it."},
+  {"t":"Hand it back","r":"He shrugs and gives it to the next person, somebody's grandmother. She reads it twice and looks interested."}]},
+
+{"id":"st_river_drag","t":"Under the bridge","at":"docks","when":{"flag":"st_flyer","since":{"st_flyer":1},"h":[21,3]},"gap":5,
+ "scene":[
+  {"bg":"river","cap":"Under the rail bridge a dozen skis idle in the dark with their lights taped over. Somebody on the bank holds a lantern for a start line. A guy in a hoodie with a shoebox is taking bets and writing nothing down."},
+  {"bg":"river","who":[["crew","up"]],"say":[["crew","Out to the third piling and back. Hundred to get in, winner takes the box. You racing, or you here for the view?"]]}],
+ "ch":[
+  {"t":"Put in a hundred and race","cost":100,"odds":{"base":0.3,"lvl":{"drive":0.1}},
+   "win":{"fx":{"cash":250,"rep":4,"heat":3,"xp":"drive"},"r":"You turn the third piling so tight you feel the concrete in your teeth and come home with spray hanging in the lantern light. The shoebox guy pays out without a word. Somebody starts calling you Third Piling."},
+   "lose":{"fx":{"rep":-1,"heat":3,"xp":"drive"},"r":"You go wide at the piling and the other ski doesn't. The guy with the shoebox is very polite about keeping your hundred."}},
+  {"t":"Race one heat for nothing","odds":{"base":0.35,"lvl":{"drive":0.1}},
+   "win":{"fx":{"rep":3,"mood":8,"heat":2,"xp":"drive"},"r":"You win by a hull length. Nobody pays you, but the guy with the lantern raises it at you, and on this river that seems to count for something."},
+   "lose":{"fx":{"mood":3,"heat":2,"xp":"drive"},"r":"Second, by a lot. The winner idles over and tells you what you did wrong at the piling, in detail, kindly. He's right."}},
+  {"t":"Watch from the bank","fx":{"mood":4},"r":"You watch three heats from the bank. Somebody flips at the piling and comes up cheering. Nobody here has a lawyer and nobody seems to want one."}]},
+
+{"id":"st_autograph","t":"A fan","when":{"rep":25,"rounds":2},"gap":10,"bg":"court",
+ "x":"A woman of about seventy stops dead on the sidewalk and grabs her husband's arm. \"That's them. From the Lake. Went wide in turn two and still passed everybody.\" She holds out a marker and her own forearm. Her husband looks like he'll need a lot of soap.",
+ "ch":[
+  {"t":"Sign her arm","fx":{"rep":2,"mood":8},"r":"You sign. She stares at it like it's a tattoo. Her husband sighs and asks if you'd sign his cast too. You do, and add a little ski. He is not impressed."},
+  {"t":"Sign her hat instead","fx":{"rep":1,"mood":6},"r":"\"Washable,\" you tell her husband. He mouths thank you. She puts the hat on backwards so everybody behind her can read it."},
+  {"t":"\"Wrong rider, ma'am.\"","fx":{"mood":-3},"r":"Her face falls a full inch. Her husband steers her on. Behind you she's telling him she's sure it was you."}]},
+
+{"id":"st_meter","t":"The meter","when":{"car":true,"h":[8,18]},"gap":8,"bg":"court",
+ "x":"A parking officer is standing behind your truck with her ticket book open and the pen hovering. The meter says zero. Judging by her face, it has said zero for a while.",
+ "ch":[
+  {"t":"Charm her before the pen comes down","odds":{"base":0.35,"lvl":{"charm":0.1}},
+   "win":{"fx":{"mood":4},"r":"You tell her the truck was your grandfather's, which is true of somebody's grandfather. She closes the book. \"Move it in five minutes or it belongs to the city.\""},
+   "lose":{"fx":{"cash":-35},"r":"She writes while you talk and hands you the ticket mid-sentence. \"That was a lovely story. Thirty-five dollars.\""}},
+  {"t":"Feed the meter, fast","cost":2,"r":"You jam in quarters while she watches, pen still up. She lets you sweat a full ten seconds before she moves on to the next car."},
+  {"t":"Let her write it","fx":{"cash":-35,"mood":-3},"r":"Thirty-five dollars. She tucks it under the wiper with care, like she's leaving you a note. In a way she is."}]},
+
+{"id":"st_checkpoint","t":"Checkpoint","when":{"hap":"check","piece":false},"gap":3,"bg":"river",
+ "x":"Flares and cones at the foot of the bridge. Two cruisers, one dog, a line of cars with the windows down. An officer swings his flashlight at you. On foot or not, you're going through.",
+ "ch":[
+  {"t":"Walk through easy, hands where they can see them","odds":{"base":0.6,"lvl":{"charm":0.08}},
+   "win":{"fx":{"heat":-3},"r":"The dog sniffs your shoes, loses interest and sits. The officer waves you on. \"Good boy,\" he says. He means the dog."},
+   "lose":{"fx":{"heat":5,"hrs":1,"mood":-4},"r":"The dog sits down next to you for no reason at all, and now it's an hour on the curb. They let you go in the end. Your name goes in a notebook anyway."}},
+  {"t":"Take the long way round","fx":{"hrs":1,"en":-5},"r":"Under the other bridge, past the rail yard, an hour of your life. Nobody wrote your name down, though."}]},
+
+{"id":"st_kow_cruiser","t":"Be boring","when":{"kowGone":false,"heat":40,"h":[20,4]},"gap":6,"who":"kow","face":"kow","bg":"court",
+ "x":"Kowalski's cruiser is idling at the curb with the dome light on and a sandwich on the dash. The window comes down halfway. \"Do me a favor tonight,\" he says, not looking at you. \"Be boring. Four years to my pension. I'd like to spend this one eating.\"",
+ "ch":[
+  {"t":"\"I'm the most boring person you know.\"","fx":{"t":2,"heat":-4},"r":"\"You're not in my top hundred.\" He takes a bite. \"Go home. Watch something with a laugh track.\" The window goes up."},
+  {"t":"Bring him a coffee from the corner","cost":4,"fx":{"b":3,"t":2,"heat":-5},"r":"He looks at the cup a while. \"Black, two sugars. Who told you?\" He drinks it. \"This doesn't buy anything.\" It buys a little."},
+  {"t":"\"Why tell me?\"","fx":{"t":1},"r":"\"Paperwork.\" Then he does look at you. \"And I've watched this go one way for people like you about a hundred times. I'm tired of watching it.\""}]},
+
+{"id":"st_kow_civvies","t":"Civilian","when":{"kowGone":true,"h":[9,18]},"gap":15,
+ "scene":[{"bg":"court","who":[["kow","flat"]],"cap":"A man in a windbreaker comes out of the corner store with a paper bag: bread, a can of coffee, one orange. It takes you a second. No uniform, no belt, no cruiser. Kowalski. He sees you before you can decide to cross the street.","say":[["kow","Relax. I'm a civilian. Civilians are allowed to buy bread."]]}],
+ "ch":[
+  {"t":"\"I'm sorry about how it went.\"","fx":{"mood":-4},"r":"He moves the bag to his other arm. \"No, you're not. You're sorry you ran into me.\" He thinks about it. \"That's still something. Most people aren't even that.\""},
+  {"t":"\"You had it coming.\"","fx":{"mood":-2},"r":"\"Probably.\" He doesn't argue, which is the worst part. \"Twenty-two years and I had it coming. Enjoy the beat. It's Reyes's now. She's better at it than I was.\""},
+  {"t":"Say nothing and let him pass","r":"He walks by close enough that you can smell the coffee in the bag. He doesn't say anything either. He's had more practice."}]},
+
+{"id":"st_envelope","t":"Wrong hands","when":{"h":[21,3],"day":5,"noflag":"st_env"},"gap":5,"face":"crew","bg":"alley",
+ "x":"A guy on a bike swerves up beside you, slaps a fat envelope into your hand, says \"from Teddy, he says you know,\" and is gone around the corner. You do not know Teddy. The envelope holds two hundred dollars and a phone number on the flap.",
+ "ch":[
+  {"t":"Keep it","fx":{"cash":200,"heat":4,"flag":"st_env"},"r":"Two hundred dollars. Somewhere, a person who does know Teddy is about to have a very confusing night."},
+  {"t":"Call the number on the flap","fx":{"cash":20,"rep":2,"flag":["st_env","st_env_done"]},"r":"A woman answers on the first ring, frantic. She shows up in slippers ten minutes later, counts it twice and gives you a twenty for your trouble. \"Teddy,\" she says, like a swear word."},
+  {"t":"Drop it in the mailbox","fx":{"flag":["st_env","st_env_done"]},"r":"You drop it in the blue mailbox on the corner. Let the government figure out Teddy."}]},
+
+{"id":"st_envelope_back","t":"Teddy's friends","when":{"flag":"st_env","noflag":"st_env_done","since":{"st_env":2},"h":[18,4]},"gap":2,
+ "scene":[{"bg":"alley","who":[["crew","cold"]],"cap":"Two men are leaning on a car outside your building, very patient. One is eating peanuts out of a paper bag and dropping the shells in a neat pile. He smiles when he sees you.","say":[["crew","Teddy's money went into the wrong courier's hand, then the wrong pocket. We're just walking back along the line. Here we are."]]}],
+ "ch":[
+  {"t":"Hand it back","cost":200,"fx":{"flag":"st_env_done"},"r":"He counts it on the hood of the car. \"Honest mistake. Happens.\" He means it. They drive off. Your hands don't stop buzzing for an hour."},
+  {"t":"\"Never saw any envelope.\"","odds":{"base":0.35,"lvl":{"charm":0.1}},
+   "win":{"fx":{"rep":3,"flag":"st_env_done"},"r":"You hold his eye a long time. He decides you're either telling the truth or not worth the trouble. \"Teddy's gonna be so upset,\" he says, and they go."},
+   "lose":{"fx":{"cash":-200,"en":-20,"mood":-10,"flag":"st_env_done"},"r":"He doesn't believe you. It's a short, ugly conversation, mostly with your ribs. They take two hundred out of your wallet and call it square."}},
+  {"t":"Turn around and go somewhere else","fx":{"flag":"st_env","hrs":2},"r":"You walk to Lucky's and drink coffee until the car's gone. It'll be back. People who wait on cars always come back."}]},
+
+{"id":"st_dex_pigeons","t":"Pigeons","when":{"dexDead":false,"met":"dex","h":[15,18]},"gap":7,"who":"dex","face":"dex","bg":"court",
+ "x":"Dex is on a bench by the old bus depot, shelling sunflower seeds and dropping halves for the pigeons. He has names for them. \"That one's Route Nine. Always late, always full.\" He doesn't look at you. \"Sit if you're sitting.\"",
+ "ch":[
+  {"t":"Sit with him","fx":{"b":3,"t":2,"hrs":1},"r":"An hour. He tells you about a woman who rode the Nine every day for eleven years and never once paid. \"I let her. Some people, the city owes.\" Then he gets up like you were never there."},
+  {"t":"\"Who are you watching for, Dex?\"","fx":{"b":1,"t":-2},"r":"He keeps feeding the birds. \"Pigeons.\" A long time later: \"Never walk home the same way twice. That one's free.\" It's the most he's ever said about it."},
+  {"t":"Leave him to his birds","r":"\"Smart,\" Dex tells the pigeons."}]},
+
+{"id":"st_dex_bench","t":"The bench","when":{"dexDead":true,"h":[8,18]},"gap":10,
+ "scene":[{"bg":"court","cap":"The bench by the old bus depot. Somebody has left a little pile of sunflower seeds on the slats, already shelled, the way he used to do it. The pigeons are still coming at four o'clock. Nobody has told them."}],
+ "ch":[
+  {"t":"Buy a bag of seeds and leave it open","cost":2,"fx":{"mood":3},"r":"You leave it on the bench. It isn't enough. It's what there is."},
+  {"t":"Sit a minute","fx":{"hrs":1,"mood":-3},"r":"You sit where he sat. From here you can see three alleys and the door of the Low End. Of course you can."}]},
+
+{"id":"st_pike_card","t":"A card","when":{"booked":true,"noflag":"st_pike","h":[11,18]},"gap":4,"who":"pike","face":"pike","bg":"diner",
+ "x":"A woman in a good gray suit and sneakers stops you outside Lucky's with a business card between two fingers. DOLORES PIKE, ATTORNEY. \"You did three days in county. I read the sheet. Next time you call me before you say one word to a badge. Including good morning.\"",
+ "ch":[
+  {"t":"Take the card","fx":{"t":3,"b":1,"flag":"st_pike"},"r":"She watches you put it in your wallet. \"Not the wallet. They take the wallet. Memorize the number.\" She makes you say it back to her. Twice."},
+  {"t":"\"What's that going to cost me?\"","fx":{"t":2,"b":2,"flag":"st_pike"},"r":"\"More than nothing. Less than county.\" She's already walking. \"I bill from the first ring. This one was free, because I started it.\""},
+  {"t":"\"I don't need a lawyer.\"","fx":{"t":-1,"flag":"st_pike"},"r":"\"Everybody in county said that.\" She tucks the card in your shirt pocket anyway and pats it. \"For when you're wrong.\""}]},
+
+{"id":"st_cellmate","t":"Bologna","when":{"booked":true,"h":[7,18]},"gap":12,"face":"crew","bg":"court",
+ "x":"\"BOLOGNA!\" A big man in a reflective vest is crossing four lanes to hug you. Terrence, from your cell in county, who cried at the phone and then taught everybody a card game with no rules. \"I got a job! Road crew! They gave me a vest!\"",
+ "ch":[
+  {"t":"Buy him a coffee","cost":3,"fx":{"mood":8,"rep":1},"r":"He talks the whole time. His daughter visits Sunday. He's learning what the cones mean. On the way out he leans in: \"The quiet one from our cell is out too. Stay away from him. He was quiet for a reason.\""},
+  {"t":"Hug him back","fx":{"mood":6},"r":"He lifts you clean off the ground. Two of his road crew applaud. One asks if you're looking for work too. It isn't the worst offer you've had this week."},
+  {"t":"Pretend you don't know him","fx":{"mood":-4},"r":"\"Bologna?\" He stops in the middle of the road. Then he gets it, and nods, and goes back to his cones. That's worse than if he'd yelled."}]},
+
+{"id":"st_blackout","t":"Blackout","when":{"h":[20,2],"day":4,"chance":0.5},"gap":12,
+ "scene":[{"bg":"alley","h":22,"cap":"A pop somewhere, and six blocks go dark at once. No streetlights, no signs, nothing humming. For one second the neighborhood is silent. Then everybody's out on the stoops with candles and phones, and somebody's radio starts up on batteries."}],
+ "ch":[
+  {"t":"Help the corner store man watch his door","fx":{"cash":30,"rep":2,"hrs":2},"r":"Two hours on a milk crate with Mr. Oh and a flashlight. Nobody tries a thing. He pays you thirty and a bag of chips and gives you his full opinion of the power company, which is long and correct."},
+  {"t":"The phone store's gate is still up","fx":{"cash":150,"heat":10,"mood":-3},"r":"In and out in the dark. Sal gives you a hundred and fifty for the box the next day and doesn't ask which night it fell out of. You don't sleep great."},
+  {"t":"Sit on a stoop with strangers","fx":{"mood":10,"rep":1,"hrs":1},"r":"Somebody's grandmother passes a thermos of coffee. A man in a bathrobe points out the stars, which you forgot were up there. When the lights come back on, the whole block groans."}]},
+
+{"id":"st_iguana","t":"Sergeant","when":{"day":2,"h":[7,20]},"gap":15,"bg":"court",
+ "x":"A man in a tracksuit is walking an iguana on a leash. The iguana wears a tiny harness and an expression of total contempt. They stop at the light together. The man sees you looking. \"His name's Sergeant. He's not friendly. Don't make eye contact.\"",
+ "ch":[
+  {"t":"Make eye contact","odds":{"base":0.5},
+   "win":{"fx":{"mood":8,"rep":1},"r":"You and Sergeant lock eyes. Something passes between you. The man is stunned. \"He's never done that. He likes you. Sergeant doesn't like anybody.\" The light changes and Sergeant walks off without looking back."},
+   "lose":{"fx":{"mood":4},"r":"Sergeant hisses like a tire going flat. The man scoops him up. \"I told you. I told you!\" They cross against the light, both deeply offended."}},
+  {"t":"Ask how old Sergeant is","fx":{"mood":4},"r":"\"Nineteen. He's outlived two of my marriages and a car.\" He says it with real pride. You get the whole history before the light changes. Twice."},
+  {"t":"Don't make eye contact","fx":{"mood":2},"r":"You study the traffic light very hard. Sergeant studies you. You can feel it the whole way across."}]},
+
+{"id":"st_mural","t":"The wall","when":{"rounds":3,"rep":30},"gap":30,"bg":"court",
+ "x":"Somebody painted the side of the laundromat overnight: the Lake, the ramp, a pack of skis coming out of turn one in a wall of spray. One has your colors. The number's wrong and the rider looks a lot tougher than you, but it's you.",
+ "ch":[
+  {"t":"Take a picture with it","fx":{"rep":2,"mood":8},"r":"A woman doing her laundry comes out to take it for you. She looks at the wall, then at you, then the wall. \"They made you bigger.\" They did."},
+  {"t":"Find the painter and leave a twenty","cost":20,"fx":{"rep":1,"mood":8,"bk":{"theo":1}},"r":"There's a tiny wave signed in the corner. The laundromat owner says it's the guy upstairs who watches every race on Theo's videos. You slide a twenty under the door with a note: thank you, and also the number's wrong."},
+  {"t":"Keep walking","fx":{"mood":3},"r":"You keep walking. On the way back you walk past it again, on purpose, a little slower."}]},
+
+{"id":"st_wedding","t":"The ring","when":{"h":[14,22]},"gap":15,"bg":"court",
+ "x":"A wedding party is spilling out of the union hall onto the sidewalk, all lavender and shouting. The groom is on his knees at the storm drain with his phone light, close to tears. The best man explains: \"He was showing everybody the ring. He's a gesture guy. Was.\"",
+ "ch":[
+  {"t":"Get down there and fish for it","odds":{"base":0.4,"lvl":{"wrench":0.1}},
+   "win":{"fx":{"rep":3,"mood":10,"food":25,"cash":50},"r":"Ten minutes, a coat hanger and a lot of patience, and the ring comes up shining in the phone light. The bride screams. You end up at the head table for an hour, and somebody's uncle presses fifty dollars on you."},
+   "lose":{"fx":{"mood":3,"food":15},"r":"It's gone, probably to the river. The bride hands you a slice of cake anyway. \"It's a ring,\" she tells him. \"I married you, not the ring.\" He cries harder."}},
+  {"t":"Hold the light and give moral support","fx":{"mood":5,"food":10},"r":"You hold the light. The best man holds the groom. Nobody finds anything. The bride comes out, sees all three of you on your knees in the gutter, and laughs so hard she has to sit on the curb."},
+  {"t":"Congratulate them and keep going","fx":{"mood":2},"r":"\"Congratulations!\" The groom waves from the gutter. The bride waves from the steps. They both mean it."}]},
+
+{"id":"st_nia_break","t":"Five minutes","at":"bar","when":{"met":"nia","h":[20,3]},"gap":6,"who":"nia","face":"nia","bg":"bar",
+ "x":"Nia's out back of the Low End on her break, sitting on an empty keg with her apron balled up in her lap. She doesn't smoke anymore. She just stands where the smokers stand because it's the only quiet spot on the block. \"Five minutes. Then I go back to being nice to people.\"",
+ "ch":[
+  {"t":"Stand there with her and say nothing","fx":{"b":3,"t":2},"r":"Five minutes of nothing. For the last one she leans her shoulder on yours. Then she ties the apron back on. \"Thanks. You're very good at shutting up. It's rare.\""},
+  {"t":"Do your impression of her worst regular","odds":{"base":0.4,"lvl":{"charm":0.1}},
+   "win":{"fx":{"b":4,"mood":5},"r":"You do the guy who orders a beer by describing it. She laughs so hard she has to put a hand on the wall. \"Oh no. Oh no, that's him. Do it again.\""},
+   "lose":{"fx":{"b":-1},"r":"She gives you a pity smile. \"That's not him. That's nobody. Go inside, the bar's warmer than your act.\""}},
+  {"t":"Leave her to her five minutes","fx":{"b":1},"r":"You nod and go round the front. Through the window you see her come back in four and a half minutes later, smiling at a regular like she means it."}]},
+
+{"id":"st_piece","t":"Heavy jacket","when":{"piece":true,"h":[19,4]},"gap":4,"bg":"alley",
+ "x":"A cruiser rolls up the block behind you at walking pace. No lights. Not yet. Just there. The thing in your jacket suddenly weighs about forty pounds.",
+ "ch":[
+  {"t":"Keep the same pace and turn at the corner","odds":{"base":0.5,"lvl":{"charm":0.08}},
+   "win":{"fx":{"mood":-3},"r":"You turn. It goes straight. You don't breathe until the next block, and not well then."},
+   "lose":{"fx":{"heat":8,"mood":-6},"r":"It follows you round the corner. A spotlight comes on, sweeps over you once and goes off. They don't stop. They will remember. You can feel it."}},
+  {"t":"Duck into the first open door","fx":{"hrs":1,"mood":-2},"r":"A laundromat, then the back door into a different street. You walk home the long way with your heart going and somebody's sock stuck to your sleeve."}]},
+
+{"id":"st_cash_work","t":"Off the books","at":"garage","when":{"gar":true,"chop":false,"h":[8,18]},"gap":8,"face":"crew","bg":"garage",
+ "x":"A man with a heavy gold watch is waiting at your bay door with a ski on a trailer. The hull numbers aren't on it anymore. \"Heard you're new here. New people need cash. I need this to look like a different ski by Friday. No paperwork, either of us.\"",
+ "ch":[
+  {"t":"\"Leave it. Cash up front.\"","fx":{"cash":250,"heat":10,"tk":{"tommy":-3}},"r":"He counts two hundred and fifty onto your bench. By Friday it's a different color with a different past. Tommy stops by, looks at it for a long time, and doesn't ask. He doesn't have to."},
+  {"t":"Take down his plate and call it in","fx":{"heat":-5,"rep":-3,"tk":{"reyes":3}},"r":"You write the plate on your hand while he backs out. The precinct takes it without a thank you. Two days later his trailer is in the impound lot on the news. Nobody at the ramp knows it was you. Yet."},
+  {"t":"\"This is a legit shop.\"","fx":{"rep":1,"bk":{"tommy":2}},"r":"He looks up at your sign, then at you, like he's doing math. \"For now.\" He backs the trailer out. Tommy hears about it somehow and brings you a bear claw, which he has never done."}]},
+
+{"id":"st_vance_car","t":"Good coat","when":{"v":[3,4,5],"dexDead":false,"h":[18,4]},"gap":8,
+ "scene":[{"bg":"alley","who":[["vance","flat"]],"cap":"A dark car is idling at the end of the block, where it has no reason to be. The back window is down. A small man in a good coat is peeling an orange in one long curl and watching you. He doesn't wave. He holds out a segment, like an offer, and waits."}],
+ "ch":[
+  {"t":"Walk up and take the segment","fx":{"mood":-4,"rep":1,"tk":{"dex":-3}},"r":"He watches you eat it. \"Sweet, isn't it? Everything's sweet until it isn't.\" The window goes up and the car pulls away, in no hurry. By morning Dex has heard you took fruit off Vance. He doesn't mention it. He doesn't have to."},
+  {"t":"Go three blocks out of your way","fx":{"hrs":1,"mood":-3},"r":"You take the long way. When you get where you're going, there's a curl of orange peel in the gutter by your door. Just that."},
+  {"t":"Walk straight past without turning your head","fx":{"rep":2,"mood":-2},"r":"You pass close enough to the window to smell the orange. You don't look. Behind you, very quietly, somebody laughs. It doesn't sound unfriendly. That's the bad part."}]}
+]}

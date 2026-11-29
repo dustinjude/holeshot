@@ -13,7 +13,15 @@ const SCHED={
  marcus:[["court",6,9],["lake",9,20]],
  sal:[["pawn",9,19],["bar",20,23,d=>d%3===0]],
  june:[["gym",6,24]],
- tommy:[["diner",6,8],["garage",8,18]]};
+ tommy:[["diner",6,8],["garage",8,18]],
+ lena:[["lake",13,17,d=>d%3===0],["bar",20,23,d=>d%2===0],["docks",23,4]],
+ fitz:[["court",11,16],["pawn",16,19,d=>d%2===1],["bar",21,2]],
+ carol:[["diner",14,16],["bar",21,4]],
+ reyes:[["diner",6,10,()=>!!S.kowGone],["diner",10,11],["lake",12,16,d=>d%2===0],["court",17,19,d=>d%3===1]],
+ pike:[["diner",12,14],["pawn",15,17,d=>d%2===0]],
+ theo:[["lake",7,17],["bar",20,23,d=>d%2===1]],
+ benny:[["court",11,15],["lake",16,20],["docks",22,2,d=>d%2===0]],
+ hale:[["gym",21,24,d=>d%2===0],["docks",18,4]]};
 function where(k){if(gone(k))return null;if(hapOn("party")&&["nia","marcus","june"].includes(k))return "court";for(const [at,a,b,f] of SCHED[k]||[])if(isOpen([a,b],S.h)&&(!f||f(S.day)))return at;return null}
 const present=at=>Object.keys(P).filter(k=>where(k)===at);
 const moodOf=k=>stage(k)<0?"cold":pp(k).mood;
@@ -64,12 +72,14 @@ function sfx(k){
 // elsewhere in the city (actions marked 2 in A()), and a nudge or two when nothing is pressing. Highest priority first.
 let GL=[];
 const NEEDAT={shift_diner:"diner",fix_walkin:"diner",shift_garage:"garage",see_nia:"bar",help_marcus:"garage",race:"lake",train:"gym",fight:"gym",nightrun:"docks",respray:"garage"};
+// where a promise is kept: the place for a job, or wherever the person is right now for "go see them"
+const needAt=n=>NEEDAT[n]||(/^see_/.test(n||"")&&P[n.slice(4)]?where(n.slice(4)):null);
 function goals(){
   const g=[],I=HS.info(),today=S.day-(S.h<5?1:0),add=(pri,ic,t,s,at,who)=>g.push({pri,ic,t,s,at,who});
   if(I.round<I.total){const d=motoDay(I.round);
     if(d===S.day)add(S.h<20?100:15,"flag",(I.mid?"Moto 2 of round ":"Race day: round ")+(I.round+1),I.next+" · at the Lake by 8pm","lake");
     else if(d>S.day)add(d-S.day<=1?70:30,"flag","Round "+(I.round+1)+" on day "+d,I.next+(I.round?" · you're "+ord(I.pos)+" in the series":""),"lake")}
-  for(const pr of S.proms){const a=ASK[pr.id];add(90,"msg",a.what,pr.due>today?"by tomorrow night":"by tonight",NEEDAT[a.need]||null,a.who)}
+  for(const pr of S.proms){const a=ASK[pr.id];add(90,"msg",a.what,pr.due>today?"by tomorrow night":"by tonight",needAt(a.need)||null,a.who)}
   if(S.inbox.length)add(85,"msg",S.inbox.length+(S.inbox.length>1?" texts":" text")+" waiting","open your phone","phone",ASK[S.inbox[0].id].who);
   {let nr=S.day+1;while(!rentDay(nr))nr++;const a=rentAmt();if(a){const dl=nr-S.day;add(S.cash<a?(dl<=2?95:55):22,"here","Rent "+$$(a)+" due day "+nr,S.cash>=a?"you've got it covered":"you're "+$$(a-S.cash)+" short",null)}}
   if(S.loan)add(S.loan.due-S.day<=1?92:50,"cash","Pay Sal back "+$$(S.loan.amt),"by day "+S.loan.due,"pawn","sal");
@@ -86,6 +96,9 @@ function goals(){
     if(!pp("dex").met&&S.day>=2)add(10,"alert","Who's in the Low End's back booth?","after 6pm","bar","dex");
     if(!pp("nia").met)add(8,"people","Get a drink at the Low End","Nia hears everything","bar","nia");
     if(lvl("wrench")>=1&&S.tn.jobs<1&&pp("tommy").met)add(11,"wrench","Take a tuning job at Tommy's","customers pay for a reflash","garage","tommy");
+    // somebody you haven't met is out right now
+    const nw=Object.keys(P).find(k=>!pp(k).met&&!gone(k)&&where(k)&&where(k)!==S.at&&isOpen(L[where(k)].o,S.h)&&!["tommy","dex","nia"].includes(k));
+    if(nw)add(9,"people","Someone new at "+L[where(nw)].n,P[nw].role,where(nw),nw);
   }
   return g.sort((a,b)=>b.pri-a.pri);
 }
@@ -109,10 +122,13 @@ function hud(){
 }
 
 // ---- Here: the place you're in ----
+// How a place looks right now (the options scene() and the photographs take): your home as it is, the party, the chop shop.
+function placeOpts(at){const p=L[at],op=isOpen(p.o,S.h),I=HS.info(),rd=I.round<I.total&&S.day===motoDay(I.round);
+  return {pad:S.z.pad,bed:S.home.bed,tv:S.home.tv,fridge:S.home.fridge,safe:S.home.safe,cactus:S.q.nia===3,closed:!op,race:rd&&at==="lake",chop:S.chop,vance:S.z.v>=1&&S.z.v<9,fight:at==="gym"&&S.h>=21,lost:S.q.rosa===5,party:at==="court"&&hapOn("party"),boat:at==="lake"&&hapOn("boat")}}
 function hereView(){
   const p=L[S.at],op=isOpen(p.o,S.h),acts=op?A():[],who=present(S.at),I=HS.info(),rd=I.round<I.total&&S.day===motoDay(I.round),all=p.o[1]-p.o[0]===24;
   render.acts=acts;
-  const so={pad:S.z.pad,bed:S.home.bed,tv:S.home.tv,fridge:S.home.fridge,safe:S.home.safe,cactus:S.q.nia===3,closed:!op,race:rd&&S.at==="lake",chop:S.chop,vance:S.z.v>=1&&S.z.v<9,fight:S.at==="gym"&&S.h>=21,lost:S.q.rosa===5,party:S.at==="court"&&hapOn("party"),boat:S.at==="lake"&&hapOn("boat")};
+  const so=placeOpts(S.at);
   const hrs=all?"always open":op?(S.at==="lake"&&rd?"race day · till 8pm":"open · till "+fmtH(p.o[1])):"closed · opens "+fmtH(p.o[0]);
   const desc=S.at==="garage"&&S.gar?"Yours now. Tommy still shows up at eight out of habit. Parts are at cost.":S.at==="diner"&&S.q.rosa===5?"Sal's nephew is on the grill. The coffee got worse.":S.at==="home"&&S.z.pad?PAD[S.z.pad][3]:p.d;
   // a mood line is written for the person's own spot (Nia's is about the bar), so it shows only there
@@ -121,7 +137,7 @@ function hereView(){
   // The picture of the place stays on the page between redraws (sceneSync in photo.js), so one photograph can fade into the
   // next. Everything under it is rebuilt each time.
   if(!$("scene"))$("here").innerHTML=`<div class="scene" id="scene"><div id="lay"></div><div id="sceneover"></div></div><div id="herebody"></div>`;
-  sceneSync(S.at,S.h,so,who.length?`<div class="whohere">${who.map(k=>`<button class="chip${pp(k).met?"":" new"}" data-who="${k}" aria-label="Talk to ${P[k].n}">${face(k,moodOf(k),50)}<b>${P[k].n}</b></button>`).join("")}</div>`:"");
+  sceneSync(S.at,S.h,so,who.length?`<div class="whohere">${who.map(k=>`<button class="chip${pp(k).met?"":" new"}" data-who="${k}" aria-label="Talk to ${P[k].n}">${face(k,moodOf(k),who.length>5?38:who.length>3?44:50)}<b>${P[k].n}</b></button>`).join("")}</div>`:"");
   let h=`<div class="phead"><h2>${p.n}</h2><span class="hrs${op?"":" shut"}">${hrs}</span></div>`;
   if(last)h+=`<p class="story"><time>${last.t}</time>${last.x}</p>`;
   h+=`<p class="desc">${desc}${ml?` <em>${ml}</em>`:""}</p>`;
@@ -220,7 +236,7 @@ function phoneView(){
   }else if(PH.app==="msgs"){
     const today=S.day-(S.h<5?1:0);
     x=head("Messages")+(S.inbox.length?S.inbox.map(m=>{const a=ASK[m.id];return `<button class="thread" data-ask="${m.id}">${a.title&&a.title!=="Text from "+P[a.who].n?`<span class="fc anon" style="width:40px;height:40px">?</span>`:face(a.who,moodOf(a.who),40)}<span><b>${a.title||P[a.who].n}</b><small>${a.raw?a.text:"“"+a.text+"”"}</small></span><em>reply</em></button>`}).join(""):`<p class="empty">No new texts. Nobody needs anything. Enjoy it.</p>`)
-      +(S.proms.length?`<h4>You promised</h4>`+S.proms.map(pr=>{const a=ASK[pr.id],at=NEEDAT[a.need];return `<div class="thread">${face(a.who,moodOf(a.who),40)}<span><b>${a.what}</b><small>${pr.due>today?"by tomorrow night":"by tonight"}${at?" · "+L[at].n:""}</small></span>${at?`<button class="mini" data-go="${at}">Go</button>`:""}</div>`}).join(""):"");
+      +(S.proms.length?`<h4>You promised</h4>`+S.proms.map(pr=>{const a=ASK[pr.id],at=needAt(a.need);return `<div class="thread">${face(a.who,moodOf(a.who),40)}<span><b>${a.what}</b><small>${pr.due>today?"by tomorrow night":"by tonight"}${at?" · "+L[at].n:""}</small></span>${at?`<button class="mini" data-go="${at}">Go</button>`:""}</div>`}).join(""):"");
   }else if(PH.app==="bank"){
     const inc=income(),parts=[[S.gar,"Garage",220+30*lvl("wrench")+(stage("tommy")>=2?60:0)],[S.chop,"Chop shop",500],[S.q.rosa===1,"Lucky's, your cut",80],[S.q.nia===2,"Nia's back room",150],[S.z.v===6,"Vance's docks",300],[S.z.v===9&&S.z.docks,"The docks",250]].filter(p=>p[0]);
     let nr=S.day+1;while(!rentDay(nr))nr++;

@@ -1,0 +1,1631 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Dex looks you over the top of his reading glasses and spits a shell into a paper cup. \"New face. New faces are cops or customers. You don't walk like a cop.\"",
+    "Dex is humming something with no tune. \"Sunflower seed? No? More for me. Sit or don't, I'm not going anywhere.\"",
+    "Dex is grinning at the crossword. \"Seven letters, what you are. I put nervous.\" He hasn't looked up once."
+   ],
+   "flat": [
+    "Dex turns a page without looking up. \"If you're lost, the bus stop's two blocks east. If you're not, sit.\"",
+    "Dex looks at you like a fare who's short a quarter. \"Help you?\"",
+    "Dex cracks a seed with his front teeth and lets the silence do the asking."
+   ],
+   "down": [
+    "Dex's eyes go to the door, then to your hands, then to the door again. \"Whatever it is, make it quick.\"",
+    "Dex has his back flat to the wall and the paper folded to the shipping schedules. \"Bad night for strangers.\"",
+    "Dex hasn't touched his seeds. \"I don't know you, so I'm going to assume the worst. It saves time.\""
+   ]
+  },
+  "1": {
+   "up": [
+    "\"There's my rider.\" Dex slides the seed bag across the table like it's a cigar.",
+    "Dex is in a mood good enough that he's doing the crossword in pen. \"Eleven letters. Restitution. I knew that one personally.\"",
+    "Dex is chuckling at the paper. \"Councilman says the harbor's never been safer. Says it with a straight face. You have to respect that.\""
+   ],
+   "flat": [
+    "Dex nods you over to his left side. Never his right. His right is for watching who's coming.",
+    "\"You again.\" Dex marks his place in the paper with a seed shell. \"Talk low. Walls are thin and people are thinner.\"",
+    "Dex lifts two fingers off the table. That's hello. That's also, depending on the night, sit down and don't order anything."
+   ],
+   "down": [
+    "Dex taps the table twice, which means sit, and once, which means shut up. You do both.",
+    "Dex is shelling seeds without eating them. There's a neat little pile, like he's counting something down.",
+    "\"Not tonight,\" Dex says, then, \"Fine. Sit. But tonight I'm a man who sells nothing.\""
+   ]
+  },
+  "2": {
+   "up": [
+    "Dex pushes a coffee across before you sit. \"Got you the regular. I don't know your regular. This is mine. Now it's yours.\"",
+    "\"Look who it is. The only honest crook I know.\" Dex says it loud enough to annoy everybody in earshot.",
+    "Dex has a story ready before you sit. It involves a goat, a city bus and a man from the water department. It's mostly true."
+   ],
+   "flat": [
+    "Dex folds the paper and actually puts it down for you, which he doesn't do for the police.",
+    "\"Sit. I've been saving up things to tell somebody who won't write them down.\"",
+    "Dex pushes the paper across, folded to the shipping page, one line underlined. He wants your opinion. Nobody gets Dex's paper."
+   ],
+   "down": [
+    "Dex looks older tonight. \"Don't ask me how I am. Ask me how the harbor is. The harbor I can answer.\"",
+    "Dex pours half his seeds into your hand without a word. That's as close as he gets to saying it was a bad day.",
+    "Dex is reading the same obituary for the third time. \"Man I used to know. Drove the 9 out to the airport. Nice guy. Terrible parker.\""
+   ]
+  },
+  "3": {
+   "up": [
+    "Dex stands up when he sees you. Dex doesn't stand up for anybody. He pretends he was stretching.",
+    "Dex has saved you a bag of seeds, unopened, salted. On the bag he's written your initial in marker, badly.",
+    "\"Here's my favorite problem.\" There's a photo of a young woman in scrubs propped against the napkins, and he isn't hiding it."
+   ],
+   "flat": [
+    "Dex shifts so you can both see who's coming. It's the nicest thing he knows how to do.",
+    "\"Took the long way here so I'd have something to tell you.\" Dex taps the seat. \"There's an alley behind the cannery that's changed my whole outlook.\"",
+    "\"Good. You're here. Settle something. Is a fryer furniture or equipment? Renee says furniture. She's wrong and I can't tell her why.\""
+   ],
+   "down": [
+    "Dex doesn't say anything when you sit. He just stops watching who's coming, because now you're watching for him.",
+    "\"Stay a while,\" Dex says, and that's the whole conversation for ten minutes. It's a good conversation.",
+    "Dex takes off his glasses and rubs his eyes. \"Tell me about your day. Slowly. Make it boring. I need boring.\""
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "dex_c_back",
+   "st": -1,
+   "stx": 0,
+   "mood": "cold",
+   "ask": "\"Give me five minutes, Dex.\"",
+   "line": "Dex doesn't look up. \"Five minutes is the 14 Crosstown from here to the bridge. I drove it ten thousand times. Never once did the bridge say sorry.\"",
+   "opts": [
+    {
+     "t": "\"I'm not a bridge. I'm sorry.\"",
+     "r": "\"Hm.\" He turns a page. He doesn't tell you to leave. With Dex, that's a long speech.",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"Then I'll ride till you let me off.\"",
+     "r": "\"Fare's steep.\" He holds out his hand. You put a five in it. He keeps it, and he lets you sit.",
+     "fx": {
+      "t": 3,
+      "b": 1
+     },
+     "cost": 5
+    },
+    {
+     "t": "\"Forget it, old man.\"",
+     "r": "\"Already have.\"",
+     "fx": {
+      "b": -3
+     }
+    }
+   ],
+   "when": {
+    "tx": 30
+   }
+  },
+  {
+   "id": "dex_c_county",
+   "st": -1,
+   "stx": 0,
+   "mood": "cold",
+   "when": {
+    "booked": 1,
+    "tx": 30
+   },
+   "ask": "\"I didn't say anything inside.\"",
+   "line": "\"Everybody says that. Then their lawyer says something, then the lawyer's cousin, and then I'm reading about myself.\" He finally looks at you. \"Did you?\"",
+   "opts": [
+    {
+     "t": "\"Not a word. Not your name.\"",
+     "r": "Dex holds your eyes a long time, like he's reading a bus schedule for the one mistake. \"Okay,\" he says. Just that.",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "\"They asked about you. I'll tell you who.\"",
+     "r": "\"Of course they did.\" He cracks a seed. \"What did they look like? Did they eat anything?\" You tell him everything. He listens the way other people pray.",
+     "fx": {
+      "t": 4,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Doesn't matter now.\"",
+     "r": "\"It's the only thing that matters.\" He goes back to the paper.",
+     "fx": {
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_seeds",
+   "st": 0,
+   "ask": "\"What's with the seeds?\"",
+   "line": "\"Quit smoking twenty years ago at a red light. Seeds keep the mouth busy.\" He cracks one. \"A busy mouth doesn't say things.\"",
+   "opts": [
+    {
+     "t": "\"Twenty years. Proud of you.\"",
+     "r": "\"Don't be. I traded one habit for one that's harder to arrest me for.\" He pushes the bag an inch toward you.",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Got any for me?\"",
+     "r": "He pours exactly six into your palm. \"Six. You earn the seventh.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Spitting shells on the floor is disgusting.\"",
+     "r": "\"Nia sweeps them up and charges me for it. Everybody here's in business.\" He spits the next one in the cup, pointedly.",
+     "fx": {
+      "b": 1,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_paper",
+   "st": 0,
+   "ask": "\"Anything good in the paper?\"",
+   "line": "\"Obituaries and shipping schedules. Who's leaving, and what's coming in.\" He turns a page. \"Everything else is opinion.\"",
+   "opts": [
+    {
+     "t": "\"Anybody I know in the obituaries?\"",
+     "r": "\"Not yet.\" He lets that sit one second too long. Then he smiles. \"Joke. Mostly.\"",
+     "fx": {
+      "b": 1,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"What's coming in?\"",
+     "r": "\"That's a question that costs money, friend.\" But he taps a line about a container ship due Thursday, and then taps it again.",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Who reads a paper paper anymore?\"",
+     "r": "\"Nobody can hack a newspaper. Nobody can subpoena what I read with my eyes.\" He folds it into a square like a flag.",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_booth",
+   "st": 0,
+   "ask": "\"Why this booth?\"",
+   "line": "\"Back to the wall, eyes on the door, kitchen exit six steps that way.\" He doesn't point. \"And the jukebox can't reach it. You can't think with somebody's heartbreak playing.\"",
+   "opts": [
+    {
+     "t": "\"Six steps. You've counted.\"",
+     "r": "\"Five if I'm motivated.\" He almost smiles.",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"Nia lets you keep it?\"",
+     "r": "\"Nia rents it to me. Two drinks a night I don't drink. She waters them and thinks I don't know. I tip extra so she knows I know.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Slide into the seat facing the door",
+     "r": "Dex looks at you for one long, flat second. You move. He nods, like you just passed something.",
+     "fx": {
+      "b": -1,
+      "t": 2
+     }
+    }
+   ],
+   "when": {
+    "at": "bar"
+   }
+  },
+  {
+   "id": "dex_c_tuesday",
+   "st": 0,
+   "ask": "\"Can I come by Tuesday?\"",
+   "line": "\"Tuesday I'm closed.\" He cracks a seed. \"Bad luck day. Ask any driver. Tuesday's when the brakes go.\"",
+   "opts": [
+    {
+     "t": "\"What happened on a Tuesday?\"",
+     "r": "\"Nothing yet.\" He goes back to the paper. Conversation over.",
+     "fx": {
+      "t": -1,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Wednesday, then.\"",
+     "r": "\"Wednesday's beautiful. Nobody ever died on a Wednesday.\" He seems to really believe it.",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_v5",
+   "st": 0,
+   "when": {
+    "v": 5
+   },
+   "mood": "down",
+   "ask": "\"You still mad at me?\"",
+   "line": "\"Mad's for young men. I'm doing math.\" He doesn't offer the seeds. \"You said it wasn't your fight. Fine. Lot of fights in this city aren't yours. They all end up at your door anyway.\"",
+   "opts": [
+    {
+     "t": "\"I changed my mind.\"",
+     "r": "\"Minds are cheap. Tell me Thursday, sober, with a plan.\" But he moves the seeds an inch toward you.",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    },
+    {
+     "t": "\"I'm sorry, Dex.\"",
+     "r": "\"I know.\" He goes back to the paper. \"So am I.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"I've got my own problems.\"",
+     "r": "\"Everybody does. Mine just has a freezer on Pier 4.\"",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_alleys",
+   "st": 1,
+   "ask": "\"How do you know every alley in this city?\"",
+   "line": "\"I drove them. Nineteen years on a city bus, the 14 Crosstown, six in the morning till the bars let out.\" He taps the table. \"You learn which streets flood, which cops sleep, and which corners a man can stand on without a reason.\"",
+   "opts": [
+    {
+     "t": "\"You drove a bus?\"",
+     "r": "\"Had a hat and everything. Pension, dental. Then I didn't.\" He says it lightly, the way people say things that aren't light.",
+     "fx": {
+      "b": 3,
+      "t": 1,
+      "mem": "Told you he drove the 14 Crosstown"
+     }
+    },
+    {
+     "t": "\"What was the best run?\"",
+     "r": "\"Last one on a Friday. Nurses going home, drunks going home, kids pretending they had somewhere to go. Everybody quiet. You could hear the city breathe.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Why'd you stop?\"",
+     "r": "Dex's face closes like a bus door. \"Route got cut.\" That's all you get tonight.",
+     "fx": {
+      "t": -1,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_sal",
+   "st": 1,
+   "when": {
+    "met": "sal"
+   },
+   "ask": "\"You and Sal go back?\"",
+   "line": "\"Same year, same block. He had a jewelry counter. I had a bus pass.\" Dex cracks a seed. \"Sal's never hit anybody in his life. He has a nephew for that. The nephew's never hit anybody either. That's Sal's problem.\"",
+   "opts": [
+    {
+     "t": "\"Do you trust him?\"",
+     "r": "\"I trust him to be Sal. That's more than I can say for most men, me included.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"He pays double for your crates.\"",
+     "r": "\"He pays double for crates that come from me. That's not generosity. That's a man paying for a habit.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Sal says you've gone soft.\"",
+     "r": "Dex looks at you a long time. \"Sal never said that. Sal doesn't use words that cheap.\" He goes back to the paper. You've been graded.",
+     "fx": {
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_kow",
+   "st": 1,
+   "when": {
+    "met": "kow"
+   },
+   "ask": "\"Kowalski giving you trouble?\"",
+   "line": "\"Kowalski and I have an understanding.\" Dex reads the same line of the paper twice. \"He understands me, and I let him.\"",
+   "opts": [
+    {
+     "t": "\"Sounds like you two talk.\"",
+     "r": "Something goes very still in Dex's face. \"I talk to everybody. That's what talking's for.\" He doesn't offer you a seed the rest of the night.",
+     "fx": {
+      "t": -2,
+      "b": -1
+     }
+    },
+    {
+     "t": "\"None of my business.\"",
+     "r": "\"Now you're learning the business.\" He pushes the bag an inch toward you.",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"He never sits facing the door at Rosa's.\"",
+     "r": "\"Then he's a fool, or he trusts Rosa. Both, probably.\" Dex files that away somewhere behind his glasses.",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_blown",
+   "st": 1,
+   "when": {
+    "q": {
+     "dex": 3
+    }
+   },
+   "ask": "\"About the warehouse...\"",
+   "line": "\"We don't talk about the warehouse.\" He lines up three seeds on the table. \"But since you're going to: I left. You stayed too long. For about ten seconds we were both right.\"",
+   "opts": [
+    {
+     "t": "\"You left me there.\"",
+     "r": "\"I did. I'm not young and I run like a sofa. You'd have done the same.\" He slides one seed over to you. \"That's an apology. Don't spend it all at once.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"I got greedy. That's on me.\"",
+     "r": "\"Most people never say that. They say the truck was too slow.\" Dex looks at you differently after that. Better.",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "\"Forget it. What's next?\"",
+     "r": "\"Nothing's next for a while. The warehouse people are counting consoles and looking at faces.\"",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_v1",
+   "st": 1,
+   "when": {
+    "v": 1
+   },
+   "mood": "down",
+   "ask": "\"Tell me about this Vance.\"",
+   "line": "\"Bought the cold storage on Pier 4 with cash that still smelled like the bank.\" Dex shells a seed and doesn't eat it. \"He eats oranges at night. Who does that? A man who wants you to watch him peel.\"",
+   "opts": [
+    {
+     "t": "\"You scared of him?\"",
+     "r": "\"I'm scared of every man who's patient.\" He folds the paper wrong and doesn't fix it. \"Scared is how you get old in this business.\"",
+     "fx": {
+      "t": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Want me to keep my ears open?\"",
+     "r": "\"Open, yes. Mouth closed. You hear something on a Tuesday, you tell me on a Wednesday.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Maybe he pays better.\"",
+     "r": "Dex looks at you over his glasses for a long time. \"Maybe he does,\" he says, and writes something on a napkin.",
+     "fx": {
+      "t": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_v2",
+   "st": 1,
+   "when": {
+    "v": 2
+   },
+   "mood": "cold",
+   "ask": "\"You hear things?\"",
+   "line": "\"I hear you're riding loads into Pier 4.\" Dex doesn't look up. \"Man pays double, he's buying something besides your driving. Ask yourself what.\"",
+   "opts": [
+    {
+     "t": "\"Money's money, Dex.\"",
+     "r": "\"No. Money's a bus. It goes where the route says. Find out the route before you get on.\"",
+     "fx": {
+      "b": -2
+     }
+    },
+    {
+     "t": "\"I'm watching him for you.\"",
+     "r": "\"Are you.\" It isn't a question. \"Then watch with both eyes. He's got more than two.\"",
+     "fx": {
+      "t": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"I'll stop.\"",
+     "r": "\"Stop slow. A man like that notices when a habit ends.\"",
+     "fx": {
+      "t": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_v3",
+   "st": 2,
+   "when": {
+    "v": 3
+   },
+   "ask": "\"I told Vance no.\"",
+   "line": "\"I heard. You got your coffee, which from me is a parade.\" He lowers his voice. \"Thing is, a man like that doesn't hear no. He hears not yet.\"",
+   "opts": [
+    {
+     "t": "\"Then we say it louder.\"",
+     "r": "\"Louder is how people end up in the paper.\" But he's pleased. You can tell by how fast he's shelling.",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Maybe next time I say yes.\"",
+     "r": "\"Then don't tell me first.\" He isn't joking.",
+     "fx": {
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_v4",
+   "st": 2,
+   "when": {
+    "v": 4
+   },
+   "ask": "\"How do we do this, Dex?\"",
+   "line": "\"Quietly. Then loudly. Then never again.\" He sketches Pier 4 on a napkin, a seed shell for the door. \"Ledger first. Without the ledger it's just us being angry on a pier.\"",
+   "opts": [
+    {
+     "t": "\"Who stands with us?\"",
+     "r": "\"Whoever still likes you. Marcus has a crew. June can hit. Sal won't swing, but he'll pay for the gas.\" He taps the napkin. \"Make friends this week. It's cheaper than funerals.\"",
+     "fx": {
+      "t": 2,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"What if we take it to the cops?\"",
+     "r": "Dex is quiet a long time. \"There's one cop on those six blocks who might read it. Might.\" He doesn't say the name. He doesn't need to.",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"What if we lose?\"",
+     "r": "\"Then the back of the paper gets a little thicker.\" He means the obituaries. \"So don't.\"",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_v9",
+   "st": 2,
+   "when": {
+    "v": 9,
+    "at": "bar"
+   },
+   "mood": "up",
+   "ask": "\"Docks are quiet.\"",
+   "line": "\"Quiet like a bus at the end of the line. Engine ticking, nobody getting on.\" He's eating his seeds tonight instead of piling the shells. \"I sleep now. Four, five hours. It's obscene.\"",
+   "opts": [
+    {
+     "t": "\"You earned it.\"",
+     "r": "\"We earned it. I'm just the one bragging.\" He buys you a drink and forgets to have Nia water it.",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Somebody else will come.\"",
+     "r": "\"Somebody always comes. But now they'll ask around first, and what they'll hear about is you.\"",
+     "fx": {
+      "t": 3,
+      "rep": 2
+     }
+    },
+    {
+     "t": "\"Wonder where the good coat went.\"",
+     "r": "Dex laughs, the real one, like a rusty gate. \"I hope he wore it all the way up the coast. I hope it was hot.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_renee",
+   "st": 2,
+   "when": {
+    "seen": "dex_renee",
+    "at": "bar"
+   },
+   "mood": "up",
+   "ask": "\"How's Renee?\"",
+   "line": "Dex lights up like a Friday night bus. \"Charge nurse. Nights. Tells doctors what to do and they do it.\" He shows you a picture on a flip phone the size of a sandwich. \"She has my chin. Don't tell her. She thinks it's her mother's.\"",
+   "opts": [
+    {
+     "t": "\"She looks like trouble.\"",
+     "r": "\"The best kind. The kind that pays its taxes.\"",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Does she know about any of this?\"",
+     "r": "\"She knows I sell fryers and steam tables.\" He puts the phone away. \"She knows a lot of things that aren't true. I love her too much to fix it.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"You should go see her.\"",
+     "r": "\"And leave all this?\" He waves at the sticky booth, the jukebox, the water stain shaped like a fish. It's a joke. Mostly.",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_lena",
+   "st": 2,
+   "when": {
+    "met": "lena"
+   },
+   "ask": "\"What do you make of Lena?\"",
+   "line": "\"Best driver on this water. Never says thank you, never says sorry, always brings the boat back in one piece.\" He smiles. \"I'd adopt her if she'd stand still long enough to sign.\"",
+   "opts": [
+    {
+     "t": "\"She speaks well of you.\"",
+     "r": "\"She does not. She says I'm a cheap old man who smells like a birdfeeder.\" He's delighted.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Would you trust her with a load?\"",
+     "r": "\"With my life. My money I keep in my sock.\"",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_name",
+   "st": 3,
+   "ask": "\"Is Dex your real name?\"",
+   "line": "Dex takes off his glasses and cleans them on his tie. \"Desmond. My mother called me Desmond when I broke something. Everybody else called me Dex, because it was already broken.\"",
+   "opts": [
+    {
+     "t": "\"Desmond. Very distinguished.\"",
+     "r": "\"Say it again and I'll charge you full price for life.\" He's smiling, though.",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Your secret's safe.\"",
+     "r": "\"I know. That's why you have it.\"",
+     "fx": {
+      "t": 4,
+      "mem": "Told you his real name"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_can",
+   "st": 3,
+   "when": {
+    "seen": "dex_renee"
+   },
+   "mood": "flat",
+   "ask": "\"If something happens to you...\"",
+   "line": "\"Then it happens.\" He writes an address on a napkin, slowly, the way he must write Renee's birthday cards. \"Coffee can behind the water heater at my place. It goes to her. Not all at once. She'd ask questions.\"",
+   "opts": [
+    {
+     "t": "Take the napkin",
+     "r": "You fold it twice and put it in your wallet. Dex watches you do it, and he seems to set down something heavy he's been carrying a long way.",
+     "fx": {
+      "t": 6,
+      "b": 3,
+      "flag": "dex_can",
+      "mem": "Gave you the napkin with Renee's address"
+     }
+    },
+    {
+     "t": "\"Nothing's happening to you.\"",
+     "r": "\"That's sweet. Take the napkin anyway.\" You do.",
+     "fx": {
+      "t": 5,
+      "b": 4,
+      "flag": "dex_can"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_out",
+   "st": 3,
+   "ask": "\"You ever think about getting out?\"",
+   "line": "\"Every day at four in the morning. Then the sun comes up and I'm a fence again.\" He looks at the door. \"Problem with getting out is you need somewhere to get to. I've got a whole city and nowhere.\"",
+   "opts": [
+    {
+     "t": "\"You've got Renee.\"",
+     "r": "\"I've got a daughter who loves a man who sells fryers.\" He turns his cup a quarter turn. \"Different man.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Drive a bus again.\"",
+     "r": "He laughs. Then he doesn't. \"They'd want a background check.\" He shells one seed very slowly. \"And the background would have questions.\"",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dex_c_seat",
+   "st": 3,
+   "ask": "\"Can I have the seat facing the door?\"",
+   "line": "Dex looks at the door. Then at you. Then he slides out and sits on the other side, back to the room, for the first time in maybe twenty years.",
+   "opts": [
+    {
+     "t": "Sit and watch the door",
+     "r": "You watch the door. He watches you watch it. In ten minutes he's asleep sitting up, a seed still between two fingers.",
+     "fx": {
+      "b": 6,
+      "t": 3,
+      "mem": "Let you have the seat facing the door"
+     }
+    },
+    {
+     "t": "\"I was kidding, Dex.\"",
+     "r": "\"I wasn't.\" He stays where he is anyway.",
+     "fx": {
+      "b": 3
+     }
+    }
+   ],
+   "when": {
+    "at": "bar"
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "dex_renee",
+   "at": "bar",
+   "h": [
+    18,
+    21
+   ],
+   "label": "Dex is on the phone",
+   "sub": "in the back booth",
+   "hrs": 1,
+   "when": {
+    "st": 1,
+    "day": 4
+   },
+   "scene": [
+    {
+     "bg": "bar",
+     "h": 19,
+     "who": [
+      [
+       "dex",
+       "up"
+      ]
+     ],
+     "cap": "Dex has a flip phone pressed to one ear and a finger in the other. He's using a voice you've never heard from him: bright, a little loud, like a man in a commercial.",
+     "say": [
+      [
+       "dex",
+       "Fryers, baby. Big week for fryers. Everybody wants to fry something."
+      ],
+      [
+       "dex",
+       "No, I'm eating. I'm eating right now. Vegetables."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 19,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ]
+     ],
+     "cap": "He hangs up, sees you, and his face goes back to normal like a garage door coming down.",
+     "say": [
+      [
+       "dex",
+       "My daughter. Renee. Charge nurse, nights, smarter than me and her mother put together."
+      ],
+      [
+       "dex",
+       "She thinks I sell restaurant equipment. I have business cards."
+      ],
+      [
+       "you",
+       "You have business cards?"
+      ],
+      [
+       "dex",
+       "Five hundred. I ordered the minimum."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 20,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "dex",
+       "The number on the card rings here. Nia answers Dex Restaurant Supply. It's beautiful."
+      ],
+      [
+       "dex",
+       "Some nights Nia's off. Some nights I need somebody else who can say fryer with a straight face."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Dex Restaurant Supply, how can I help you?\"",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "flag": "dex_cover",
+      "mem": "Agreed to answer his fake business line"
+     },
+     "r": "You say it so smoothly that Dex snorts a shell across the table. \"You're hired. The pay is nothing and the dental is worse.\""
+    },
+    {
+     "t": "\"She'd rather know the truth.\"",
+     "fx": {
+      "t": 3,
+      "b": -1
+     },
+     "r": "\"Everybody'd rather know the truth until they know it.\" He pats the phone in his shirt pocket. \"People die in front of her every week. Let her father sell fryers.\""
+    },
+    {
+     "t": "\"Your secret's safe with me.\"",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "\"It's not a secret. It's a business plan with one customer.\" He slides you the seeds."
+    }
+   ]
+  },
+  {
+   "id": "dex_route",
+   "at": "docks",
+   "h": [
+    21,
+    3
+   ],
+   "label": "Dex wants to show you something",
+   "sub": "a walk by the river · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 1,
+    "seen": "dex_renee",
+    "day": 8
+   },
+   "scene": [
+    {
+     "bg": "river",
+     "h": 23,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ]
+     ],
+     "cap": "Dex walks you along the river, under the rail bridge, to a chain-link fence. Behind it, in the floodlights, forty city buses sit nose to tail with their route signs dark.",
+     "say": [
+      [
+       "dex",
+       "Transit yard. Where they put the old ones before the scrap man comes."
+      ]
+     ]
+    },
+    {
+     "bg": "river",
+     "h": 23,
+     "who": [
+      [
+       "dex",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "dex",
+       "Nineteen years on the 14 Crosstown. I knew every pothole by its first name."
+      ],
+      [
+       "dex",
+       "One night a kid gets on bleeding. Seventeen, maybe. Somebody stuck him outside a party. He says, just drive."
+      ],
+      [
+       "dex",
+       "So I drove. Off the route, past eleven stops, right up to the emergency doors. Full bus. Nobody said a word."
+      ]
+     ]
+    },
+    {
+     "bg": "river",
+     "h": 0,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ]
+     ],
+     "cap": "He hooks his fingers through the fence.",
+     "say": [
+      [
+       "dex",
+       "Kid lived. I got written up. Then a man with a calculator said the 14 lost money, and they cut it, and me with it."
+      ],
+      [
+       "dex",
+       "Pension was eleven months short. Eleven months. The docks never asked for a reference."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You saved a kid's life. That's the whole reference.\"",
+     "fx": {
+      "b": 6,
+      "t": 3,
+      "mem": "Showed you the old buses"
+     },
+     "r": "Dex doesn't say anything for a while. Then he laughs once, through his nose. \"Don't make me cry in front of a scrap yard. It's a professional setting.\""
+    },
+    {
+     "t": "\"Which one was yours?\"",
+     "fx": {
+      "b": 5,
+      "t": 1
+     },
+     "then": [
+      {
+       "bg": "river",
+       "h": 0,
+       "who": [
+        [
+         "dex",
+         "up"
+        ]
+       ],
+       "cap": "He points without having to look: number 3108, third row, a crack across the windshield like a lightning bolt. \"I put that there. Hailstorm, Easter Sunday. Never reported it.\" He says it like a man pointing at the house he grew up in."
+      }
+     ]
+    },
+    {
+     "t": "\"Did the kid ever find you?\"",
+     "fx": {
+      "t": 4,
+      "b": 3,
+      "flag": "dex_kid"
+     },
+     "r": "\"Every Christmas, a card. No return address. Just: still here.\" Dex takes his glasses off. \"I keep them in a shoebox. Don't tell anybody I have a shoebox.\""
+    }
+   ]
+  },
+  {
+   "id": "dex_call",
+   "ev": 1,
+   "title": "Dex",
+   "when": {
+    "st": 1,
+    "seen": "dex_route",
+    "day": 12
+   },
+   "scene": [
+    {
+     "bg": "home",
+     "h": 8,
+     "who": [
+      [
+       "dex",
+       "down"
+      ]
+     ],
+     "cap": "Somebody knocks at eight in the morning like you owe them money. It's Dex, in daylight, which you've never seen. He looks like a vampire at a picnic.",
+     "say": [
+      [
+       "dex",
+       "Renee's coming. Here. To this city. Saturday."
+      ]
+     ]
+    },
+    {
+     "bg": "home",
+     "h": 8,
+     "who": [
+      [
+       "dex",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "dex",
+       "Some nursing conference. She wants to see the showroom. She said it like that. The showroom."
+      ],
+      [
+       "you",
+       "You don't have a showroom."
+      ],
+      [
+       "dex",
+       "I don't have a showroom."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"So we build one.\"",
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "flag": "dex_help"
+     },
+     "r": "Dex looks at you like you just offered to rob the moon. Then he takes out a pen. \"Sal. Sal has a whole dead restaurant in his back room.\""
+    },
+    {
+     "t": "\"Or you tell her the truth.\"",
+     "fx": {
+      "t": 3,
+      "b": -2,
+      "flag": "dex_help"
+     },
+     "r": "\"Saturday. You want me to tell her Saturday.\" He sits down on the edge of your bed. After a while: \"Help me find a showroom first. Then I'll decide what to say in it.\""
+    },
+    {
+     "t": "\"I can't help with this one, Dex.\"",
+     "fx": {
+      "b": -2,
+      "flag": "dex_nohelp"
+     },
+     "r": "\"No. No, sure.\" He's already at the door. \"I'll tell her it's being remodeled. Everything in my life is being remodeled.\""
+    }
+   ]
+  },
+  {
+   "id": "dex_showroom",
+   "at": "pawn",
+   "h": [
+    10,
+    18
+   ],
+   "any": 1,
+   "label": "Dex and Sal are haggling",
+   "sub": "over fryers · 2 hrs",
+   "hrs": 2,
+   "when": {
+    "st": 1,
+    "flag": "dex_help",
+    "with": "sal"
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 14,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ],
+      [
+       "sal",
+       "up"
+      ]
+     ],
+     "cap": "Gold Line's back room. Under a tarp: two deep fryers, a flat-top, a steam table and a neon sign that says STARLITE GRILL with the S burned out. Sal stands in front of it like a museum guard.",
+     "say": [
+      [
+       "sal",
+       "The Starlite died owing me nine thousand dollars. This is the body. You want to rent a corpse, Dex."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 14,
+     "who": [
+      [
+       "dex",
+       "down"
+      ],
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "dex",
+       "One day. Saturday. A sheet over your sign out front, my name on the sheet."
+      ],
+      [
+       "sal",
+       "Your name. On my mother's window."
+      ],
+      [
+       "dex",
+       "Thirty years, Sal, and I never once asked you for something you couldn't sell me."
+      ],
+      [
+       "sal",
+       "That is exactly what worries me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pay Sal for the day",
+     "cost": 300,
+     "fx": {
+      "b": 4,
+      "t": 2,
+      "bk": {
+       "sal": 3
+      },
+      "flag": "dex_showroom",
+      "cash": 50
+     },
+     "r": "Sal counts your three hundred twice and then, very slowly, hands back fifty. \"For the sheet. I'm not a monster. I'm a landlord.\""
+    },
+    {
+     "t": "\"You two go back thirty years. Act like it.\"",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 5,
+       "bk": {
+        "sal": 4
+       },
+       "tk": {
+        "sal": 2
+       },
+       "flag": "dex_showroom"
+      },
+      "r": "Sal looks at Dex. Dex looks at the fryers. \"His first crate,\" Sal admits. \"Transistor radios. Half of them only got the ball game.\" He pulls the tarp off. \"Saturday. One day. Nobody touches the neon.\""
+     },
+     "lose": {
+      "fx": {
+       "b": 1,
+       "bk": {
+        "sal": -1
+       },
+       "flag": "dex_showroom"
+      },
+      "r": "\"Sentiment is a terrible currency,\" Sal says pleasantly. Dex pays him four hundred out of his sock, counted slow, every bill a small funeral."
+     }
+    },
+    {
+     "t": "Let them work it out",
+     "fx": {
+      "b": 1,
+      "flag": "dex_showroom"
+     },
+     "r": "It takes an hour, two espressos and an argument about whether a deep fryer can be sentimental. Dex pays four hundred. Sal throws in the neon."
+    }
+   ]
+  },
+  {
+   "id": "dex_renee_day",
+   "at": "pawn",
+   "h": [
+    11,
+    17
+   ],
+   "any": 1,
+   "label": "Dex Restaurant Supply",
+   "sub": "Renee's visit · 3 hrs",
+   "hrs": 3,
+   "when": {
+    "st": 1,
+    "since": {
+     "dex_showroom": 2
+    },
+    "with": "sal"
+   },
+   "scene": [
+    {
+     "bg": "pawn",
+     "h": 12,
+     "who": [
+      [
+       "dex",
+       "up"
+      ],
+      [
+       "sal",
+       "flat"
+      ]
+     ],
+     "cap": "A bedsheet hangs over GOLD LINE PAWN with DEX RESTAURANT SUPPLY painted on it in house paint. The Starlite's fryers gleam. Sal wears an apron and the face of a man held hostage by his own kindness.",
+     "say": [
+      [
+       "sal",
+       "If anyone asks, I'm the warehouse manager. My name is Gerald."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 13,
+     "who": [
+      [
+       "dex",
+       "up"
+      ]
+     ],
+     "cap": "Renee is tall, in scrubs under a raincoat, with Dex's chin exactly. She hugs him a long time. Then she walks the room touching everything, the way a nurse checks a patient.",
+     "say": [
+      [
+       "dex",
+       "And this is my associate. Best salesperson I've got."
+      ]
+     ]
+    },
+    {
+     "bg": "pawn",
+     "h": 13,
+     "who": [
+      [
+       "dex",
+       "down"
+      ],
+      [
+       "sal",
+       "cold"
+      ]
+     ],
+     "cap": "Renee stops at a fryer and turns over the paper tag tied to its handle. GOLD LINE PAWN, ITEM 4471, in Sal's perfect handwriting. She looks at it. Then at her father. Then at you."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Explain: auction tags, from the liquidation",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.1
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 6,
+       "t": 3,
+       "bk": {
+        "sal": 2
+       },
+       "flag": "dex_lie",
+       "mem": "Lied to his daughter for him, beautifully"
+      },
+      "r": "You explain the Starlite's liquidation and the auctioneer's tags so well you almost buy a fryer yourself. Renee laughs, kisses her father's cheek, and asks if he's eating. He says vegetables."
+     },
+     "lose": {
+      "fx": {
+       "b": 2,
+       "t": 2,
+       "flag": "dex_truth"
+      },
+      "then": [
+       {
+        "bg": "pawn",
+        "h": 14,
+        "who": [
+         [
+          "dex",
+          "down"
+         ]
+        ],
+        "cap": "Renee hears you out politely, the way she must listen to patients explain how it fell on them. Then: \"Dad. Can we take a walk.\" Dex takes off his apron. He doesn't look at you on the way out, and it isn't anger. It's relief."
+       }
+      ]
+     }
+    },
+    {
+     "t": "Look at Dex, and wait",
+     "fx": {
+      "b": 8,
+      "t": 6,
+      "flag": "dex_truth",
+      "mem": "Stood by him while he told Renee the truth"
+     },
+     "then": [
+      {
+       "bg": "pawn",
+       "h": 14,
+       "who": [
+        [
+         "dex",
+         "down"
+        ],
+        [
+         "sal",
+         "flat"
+        ]
+       ],
+       "cap": "Dex unties the tag and holds it a while. \"Baby, I never sold a fryer in my life.\" Sal quietly turns the sign to CLOSED and goes into the back. Renee doesn't let go of her father's hand the whole time he talks."
+      },
+      {
+       "bg": "pawn",
+       "h": 16,
+       "who": [
+        [
+         "dex",
+         "up"
+        ]
+       ],
+       "cap": "When it's over, she says: \"Dad, I work nights in a city hospital. You think I've never met a fence?\" Dex laughs so hard he has to sit down on a steam table."
+      }
+     ]
+    },
+    {
+     "t": "Step outside and give them the room",
+     "fx": {
+      "b": 3,
+      "t": 3,
+      "flag": "dex_truth"
+     },
+     "r": "You stand on the sidewalk forty minutes, reading the bedsheet backwards through the glass. When Renee comes out, her eyes are red and she's holding her father's arm. She thanks you for being his friend. She doesn't say which kind."
+    }
+   ]
+  },
+  {
+   "id": "dex_ticket",
+   "at": "bar",
+   "h": [
+    18,
+    21
+   ],
+   "label": "Dex has a bus ticket",
+   "sub": "on the table, in plain sight",
+   "hrs": 1,
+   "when": {
+    "st": 2,
+    "seen": "dex_renee_day",
+    "day": 20
+   },
+   "scene": [
+    {
+     "bg": "bar",
+     "h": 19,
+     "who": [
+      [
+       "dex",
+       "flat"
+      ]
+     ],
+     "cap": "There's a one-way bus ticket on the table between the seeds and the paper. Dex keeps squaring it to the edge of the napkin holder, like it might leave without him.",
+     "say": [
+      [
+       "dex",
+       "Renee's hospital runs a shuttle. Parking garage to the front doors, twelve hours a day. They need a driver with a clean license."
+      ],
+      [
+       "dex",
+       "Mine's clean. Nineteen years and one Easter hailstorm."
+      ]
+     ]
+    },
+    {
+     "bg": "bar",
+     "h": 20,
+     "who": [
+      [
+       "dex",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "dex",
+       "End of the season. After your last race. I want to see your last race."
+      ],
+      [
+       "dex",
+       "Thing is, a man doesn't just leave the docks. Somebody calls it running. Somebody wants your corner, your buyers, your little book."
+      ],
+      [
+       "dex",
+       "So I'm asking you. What do I do with the little book?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Buy his book of buyers",
+     "cost": 1500,
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "rep": 8,
+      "flag": [
+       "dex_ticket",
+       "dex_book"
+      ],
+      "mem": "Sold you his little book so he could leave",
+      "gossip": [
+       5,
+       "Dex is getting out and leaving you his buyers"
+      ]
+     },
+     "r": "Dex slides a black notebook across, held shut with a rubber band. Thirty years of names. \"Never call the ones with a star before noon.\" He folds your money into his sock and looks ten years younger."
+    },
+    {
+     "t": "\"Burn the book. Go clean.\"",
+     "fx": {
+      "b": 8,
+      "t": 4,
+      "flag": "dex_ticket",
+      "mem": "Told him to burn the book and go"
+     },
+     "r": "Dex looks at the notebook a long time. Then he tears out the pages one by one and feeds them to the candle on the table, slowly, like a man paying respects. Nia watches from the bar and says nothing about the smoke."
+    },
+    {
+     "t": "\"The docks need you, Dex.\"",
+     "fx": {
+      "b": 2,
+      "t": -2,
+      "flag": "dex_stays"
+     },
+     "r": "\"The docks don't need anybody. That's what makes them the docks.\" He tucks the ticket into his shirt pocket anyway. \"I'll hang onto it. In case they change their mind.\""
+    },
+    {
+     "t": "\"Sleep on it.\"",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"I don't sleep. That's the whole problem.\" But the ticket goes into his shirt pocket, next to his glasses."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "dex_t_seeds",
+   "when": {
+    "st": 1
+   },
+   "rep": 1,
+   "text": "Out of seeds. The corner store by you has the good ones, salted, the blue bag. I'm good for it.",
+   "opts": [
+    {
+     "t": "\"On my way.\"",
+     "cost": 5,
+     "fx": {
+      "b": 3,
+      "cash": 10,
+      "hrs": 1
+     },
+     "r": "Dex takes the blue bag like a sacrament. He pays you with a ten and won't take change."
+    },
+    {
+     "t": "\"Buy your own, old man.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "Dex: \"Rude. Accurate. Rude.\""
+    }
+   ]
+  },
+  {
+   "id": "dex_t_scrubs",
+   "when": {
+    "st": 2,
+    "seen": "dex_renee"
+   },
+   "text": "Renee sent a picture in her new scrubs. Blue. What does a restaurant equipment man text back to that",
+   "opts": [
+    {
+     "t": "\"Proud of you, baby.\"",
+     "fx": {
+      "b": 3,
+      "t": 1
+     },
+     "r": "Dex: \"Sent it. She sent back eleven hearts. Eleven. I counted.\""
+    },
+    {
+     "t": "\"They match the fryers.\"",
+     "fx": {
+      "b": 2
+     },
+     "r": "Dex: \"I sent that. She said Dad you're so weird. I think that's a good review.\""
+    }
+   ]
+  },
+  {
+   "id": "dex_t_booth",
+   "when": {
+    "st": 1
+   },
+   "rep": 1,
+   "text": "Come by the booth tonight. It's not a phone thing.",
+   "need": "see_dex",
+   "what": "See Dex at the Low End after 6",
+   "win": {
+    "fx": {
+     "b": 2,
+     "t": 2
+    },
+    "r": "Dex just wanted to tell you about a pigeon that rode the 14 Crosstown every morning for a year and always got off at the courthouse. It was worth the trip."
+   }
+  },
+  {
+   "id": "dex_t_v4",
+   "when": {
+    "v": 4
+   },
+   "text": "Don't sleep at your place tonight. Just a feeling. My feelings have a good record.",
+   "opts": [
+    {
+     "t": "Sleep on a friend's couch",
+     "fx": {
+      "t": 3,
+      "en": -10,
+      "heat": -3
+     },
+     "r": "You sleep badly on somebody's couch. In the morning there's a cigarette butt outside your door that wasn't there yesterday. Nobody you know smokes."
+    },
+    {
+     "t": "\"I'll take my chances.\"",
+     "fx": {
+      "b": -1
+     },
+     "r": "Dex: \"Everybody takes their chances. The trick is giving some back.\""
+    }
+   ]
+  },
+  {
+   "id": "dex_t_tuesday",
+   "when": {
+    "st": 2,
+    "chance": 0.25
+   },
+   "rep": 1,
+   "text": "It's Tuesday. Stay off the water tonight. Humor me.",
+   "opts": [
+    {
+     "t": "\"Humoring you.\"",
+     "fx": {
+      "t": 2,
+      "b": 1
+     },
+     "r": "Dex: \"Good. Wednesday the coffee's on me.\""
+    },
+    {
+     "t": "\"What's on Tuesday, Dex?\"",
+     "fx": {
+      "t": -1
+     },
+     "r": "Dex: \"Tuesday.\" That's the whole text."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "dexDead": 1,
+    "seen": "dex_ticket"
+   },
+   "x": "When they pulled Dex out of the harbor, there was a one-way bus ticket in his shirt pocket, next to his glasses. He was going to use it after your last race."
+  },
+  {
+   "when": {
+    "dexDead": 1,
+    "flag": "dex_can"
+   },
+   "x": "Every month you mail Renee a money order from the coffee can behind Dex's water heater. Never all at once. She'd ask questions."
+  },
+  {
+   "when": {
+    "dexDead": 0,
+    "flag": "dex_ticket"
+   },
+   "x": "Dex drives a hospital shuttle in another city now, garage to front doors. Renee says he waves at everybody. He mails you a postcard of a fryer."
+  },
+  {
+   "when": {
+    "dexDead": 0,
+    "flag": "dex_truth"
+   },
+   "x": "Renee knows what her father does for a living. She calls him every Sunday anyway and asks if he's eating. He says vegetables."
+  }
+ ]
+}

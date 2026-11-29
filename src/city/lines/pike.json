@@ -1,0 +1,252 @@
+{
+ "greet": {
+  "0": {
+   "up": ["Pike's circling a typo in a judge's order with real delight. \"Somebody went to law school for this.\"", "Pike looks at you over her glasses. \"You have the face of a future client. That isn't a compliment.\"", "Pike's underlining a transcript and humming. \"Somebody perjured himself in iambic pentameter. Sit if you must.\""],
+   "flat": ["Pike's got a phone wedged on her shoulder and a pen moving. She holds up one finger without looking at you.", "\"I bill from the first sentence,\" Pike says, before you've said one.", "Pike glances at you, then at her watch, then back at her file. You've been timed."],
+   "down": ["Pike's rubbing her temples with both thumbs. \"Unless you're bleeding, wait.\"", {"x": "Pike's stabbing a salad she doesn't want. \"Whatever it is, the answer's no until it's maybe.\"", "at": "diner"}, "Pike's eating crackers out of her bag for lunch. \"Don't. I know. Sit or don't.\""]
+  },
+  "1": {
+   "up": ["\"My favorite future client.\" Pike moves a file so you can sit.", "Pike's grinning at a police report. \"The officer spelled suspect four different ways. On one page.\"", "\"Sit. I just made a detective say I don't recall eleven times before ten a.m.\" Pike is glowing."],
+   "flat": [{"x": "Pike nods you into the booth. \"Five minutes. I'm counting, and so is the meter.\"", "at": "diner"}, "Pike doesn't look up. \"Still out of jail. Good. Keep it boring.\"", {"x": "Pike pushes the creamer at you without looking up. She remembers how you take it. It's unsettling.", "at": "diner"}],
+   "down": ["Pike's pinching the bridge of her nose. \"A judge called me dear today. Sit. Don't call me anything.\"", {"x": "\"Lost one,\" Pike says, flat, and pushes the pie at you because she can't finish it.", "at": "diner"}, "Pike's phone buzzes. She turns it face down. \"Whoever that is can be wrong without me for ten minutes.\""]
+  },
+  "2": {
+   "up": [{"x": "Pike orders your coffee before you sit. \"It's on the firm. I'm the firm.\"", "at": "diner"}, "\"Good news,\" Pike says. \"Nobody downtown said your name today. I checked.\"", "\"There's my alibi,\" Pike says, which is a joke. Probably."],
+   "flat": [{"x": "Pike hands you a file to hold while she eats. You don't read it. She notices you don't.", "at": "diner"}, "\"Sit. Talk. I'll pretend I'm not listening for anything I can use.\"", "Pike's got your name on a sticky note on her file, with nothing written under it. That's good. Empty is good."],
+   "down": ["Pike's looking at a photo of a young man in a cap and gown. It goes back in her bag when she sees you.", "\"Bad day in a good cause,\" Pike says. \"The worst kind.\"", {"x": "Pike's shoes are off, her coffee's cold, and she still moves her bag so you can sit.", "at": "diner"}]
+  },
+  "3": {
+   "up": [{"x": "Pike waves you in with her fork. \"I told a sergeant today you were my most promising client. He went pale.\"", "at": "diner"}, "Pike is laughing before you sit down. Pike doesn't laugh. Something wonderful happened to someone terrible.", {"x": "Pike has ordered for you. She's ordered correctly. She's insufferable about it.", "at": "diner"}],
+   "flat": [{"x": "Pike slides half her pie across without discussing it.", "at": "diner"}, "\"There you are. Sit. Tell me something that isn't evidence.\"", "\"Sit. Habeas brought me a lizard this morning. Alive. We're not speaking.\""],
+   "down": [{"x": "Pike's quiet, which you've never seen. She turns her cup in slow circles and doesn't drink from it.", "at": "diner"}, "\"Stay a minute,\" Pike says. \"I won't bill you for it. Don't bill me.\"", "Pike's looking out the window at nothing. \"Tell me you've had a boring week. Lie if you have to.\""]
+  }
+ },
+ "chats": [
+  {"id": "pike_cx_lied", "st": -1, "stx": 0, "when": {"tx": 30}, "mood": "cold", "ask": "\"I need a lawyer. A real one.\"", "line": "Pike doesn't look up. \"You had one. You lied to her. She remembers.\"",
+   "opts": [
+    {"t": "\"I lied. It won't happen again.\"", "r": "\"Everybody says that. Then they say it again.\" She turns a page. \"Again is the word I listen for.\"", "fx": {"t": 4}},
+    {"t": "\"Double your rate. Cash.\"", "cost": 300, "r": "She takes the money without looking at it. \"That isn't an apology. It's a retainer. I'm still angry.\"", "fx": {"t": 6, "b": 1}},
+    {"t": "\"You're not the only lawyer in town.\"", "r": "\"No. I'm the only one who picks up at two in the morning.\" She goes back to her pie.", "fx": {"b": -3, "t": -2}}
+   ]},
+  {"id": "pike_cx_book", "st": -1, "stx": 0, "when": {"flag": "pike_sold"}, "mood": "cold", "ask": "\"About the ledger, Dolores...\"", "line": "\"You sold my book to the man on nineteen of its pages. It's Ms. Pike. You've lost the use of my first name.\"",
+   "opts": [
+    {"t": "\"I needed the money.\"", "r": "\"Everybody on those pages needed something.\" She leaves cash for her pie and goes.", "fx": {"t": -2}},
+    {"t": "\"Tell me what fixes it.\"", "r": "\"Nothing fixes it. You can stop making it worse. That's the whole menu.\" She doesn't get up, though. That's something.", "fx": {"t": 4, "mem": "Asked her what would fix it"}}
+   ]},
+  {"id": "pike_c_bill", "st": 0, "ask": "\"Do you bill for this?\"", "line": "\"I bill for everything. That sentence was eleven dollars. This one's free, because I like your face. That one wasn't.\"",
+   "opts": [
+    {"t": "\"Put it on my tab.\"", "r": "\"I don't run tabs. Rosa runs tabs. Look how that's going for her.\"", "fx": {"b": 2}},
+    {"t": "\"What's the hourly?\"", "r": "\"More than you make. Less than I'm worth. About what a good plumber gets, and I'm tidier.\"", "fx": {"b": 2, "t": 1}},
+    {"t": "\"Then I'll keep it short.\"", "r": "\"Clients never do.\" But she checks her watch, and you get the feeling she's rooting for you.", "fx": {"b": 1, "t": 2}}
+   ]},
+  {"id": "pike_c_report", "st": 0, "ask": "\"What are you reading?\"", "line": "\"A police report. It's fiction. Bad fiction. The officer's car is in two places at once, and both of them are a bar.\"",
+   "opts": [
+    {"t": "\"Can you use that?\"", "r": "\"I can use everything. That's the job. They write it, and I read it out loud in a room with a flag in it.\"", "fx": {"t": 2, "b": 1}},
+    {"t": "\"Sounds like a page-turner.\"", "r": "\"Chapter four, he finds a gun that isn't there. I couldn't put it down.\"", "fx": {"b": 3}},
+    {"t": "\"Cops lie?\"", "r": "Pike looks at you over her glasses for a long time. \"Sit down. Order something. This is going to take a while.\"", "fx": {"b": 2, "t": 2}}
+   ]},
+  {"id": "pike_c_switch", "st": 0, "ask": "\"Were you always on this side?\"", "line": "\"No. Eleven years a prosecutor. I was very good at it. That was the problem.\"",
+   "opts": [
+    {"t": "\"What changed?\"", "r": "\"They asked me to charge a boy I'd watched them frame. I said no in writing. Then I said it out loud, in a hallway, to a captain. Then I cleaned out my desk.\"", "fx": {"t": 3, "b": 2, "mem": "Told you why she switched sides"}},
+    {"t": "\"Do you miss it?\"", "r": "\"I miss the parking spot. I do not miss the people I parked next to.\"", "fx": {"b": 3}},
+    {"t": "\"Prosecutors are the good guys.\"", "r": "\"Some are. Most are just the side with the bigger budget.\" She goes back to her file. You've been filed with it.", "fx": {"b": -1, "t": 1}}
+   ]},
+  {"id": "pike_c_sal", "st": 0, "when": {"met": "sal"}, "ask": "\"You and Sal go back?\"", "line": "\"Sal pays his invoices in cash on the first of the month. He's my most reliable client and I've never once asked what for. It's the healthiest relationship I have.\"",
+   "opts": [
+    {"t": "\"What's he done?\"", "r": "\"Privilege. Look it up. It means I'd go to jail before I told you, and I'm too old for jail.\"", "fx": {"t": 3}},
+    {"t": "\"That's a little sad, Dolores.\"", "r": "\"It's efficient. Sad is for people with time.\" But she lets the Dolores go, which she doesn't do for everybody.", "fx": {"b": 3}}
+   ]},
+  {"id": "pike_c_trouble", "st": 0, "when": {"heat": 20}, "ask": "\"Am I in trouble?\"", "line": "\"Everybody's in trouble. You're in the kind I can see from this booth.\"",
+   "opts": [
+    {"t": "\"Can you make some of it go away?\"", "cost": 250, "r": "She takes the money, makes one call from the booth, says no three times and thank you once. \"Something got misfiled. Don't make me find it again.\"", "fx": {"heat": -8, "t": 1}},
+    {"t": "\"I'm careful.\"", "r": "\"Careful people don't have to ask.\"", "fx": {"b": 2}},
+    {"t": "\"What would it cost to fix, long term?\"", "r": "\"Depends what you keep doing. Stop, and I'm cheap. Keep going, and I'm a house payment.\"", "fx": {"t": 2}}
+   ]},
+  {"id": "pike_c_free", "st": 1, "when": {"met": "rosa"}, "ask": "\"Rosa says you work for free sometimes.\"", "line": "\"Rosa should bill for gossip. She'd retire.\" Pike lowers her voice. \"Forty this year. Don't spread it. People will want discounts.\"",
+   "opts": [
+    {"t": "\"Why do it?\"", "r": "\"Because somebody has to, and I'm the one who knows how. That isn't virtue. It's a skill set with nowhere else to go.\"", "fx": {"t": 3, "b": 1}},
+    {"t": "\"Your secret's safe with me.\"", "r": "\"Nothing's safe. But it's quieter with you than with Rosa.\"", "fx": {"t": 2, "b": 2}},
+    {"t": "\"Do mine for free.\"", "r": "\"Get framed and I'll consider it. Do it yourself and I bill double.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "pike_c_booked", "st": 1, "when": {"booked": true}, "ask": "\"So I've got a record now.\"", "line": "\"You've got an arrest. A record is what happens when people like you don't call people like me.\" She eats a bite of pie. \"Did you say anything in there?\"",
+   "opts": [
+    {"t": "\"Nothing. Just ate the sandwich.\"", "r": "\"Good. The sandwich is the only thing in county that won't testify against you.\"", "fx": {"t": 3, "b": 2}},
+    {"t": "\"I talked a little.\"", "r": "Pike puts her fork down. \"Define a little.\" You do. She writes three words on a napkin and puts it in her bag. \"That one's on the house. The next one's a car payment.\"", "fx": {"t": 1, "heat": -3}},
+    {"t": "\"Does it even matter?\"", "r": "\"Every cop who runs your name sees it now. They'll stop you for driving too carefully. It matters.\"", "fx": {"t": 2}}
+   ]},
+  {"id": "pike_c_kow", "st": 1, "when": {"met": "kow"}, "ask": "\"What do you make of Kowalski?\"", "line": "\"A tired man in a uniform that doesn't fit his conscience anymore.\" She sips her coffee. \"He's in my book. Once.\"",
+   "opts": [
+    {"t": "\"What book?\"", "r": "\"A book I keep.\" That's all you get. She doesn't look like a woman who says a thing like that by accident.", "fx": {"t": 2}},
+    {"t": "\"He's not a bad guy.\"", "r": "\"No. He's a regular guy with a gun and a pension. That's worse in some ways. Bad guys you see coming.\"", "fx": {"b": 2}}
+   ]},
+  {"id": "pike_c_kowgone", "st": 1, "when": {"kowGone": true}, "ask": "\"Kowalski's gone.\"", "line": "\"Internal Affairs got there before me. First time in history. I sent them a fruit basket. They sent it back unopened. Integrity.\"",
+   "opts": [
+    {"t": "\"That was me. Sort of.\"", "r": "Pike looks at you a long moment. \"Then I'll be careful what I say in front of you. That isn't an insult. It's a note.\"", "fx": {"t": -2, "b": 2}},
+    {"t": "\"Reyes has his beat now.\"", "r": "\"Reyes doesn't take envelopes. She doesn't take my calls, either. Two out of two.\"", "fx": {"b": 2, "t": 1}}
+   ]},
+  {"id": "pike_c_rule", "st": 1, "ask": "\"Give me one rule.\"", "line": "\"Don't talk. Not to cops, not to friends, not to the nice woman in the cell next to you. She isn't nice. She's working.\"",
+   "opts": [
+    {"t": "\"That's three rules.\"", "r": "\"It's one rule with examples. You're going to be a difficult client.\"", "fx": {"b": 3}},
+    {"t": "\"What if I'm innocent?\"", "r": "\"Then especially. Innocent people talk the most. They think the truth is a door. It's a window, and they're on the wrong side of it.\"", "fx": {"t": 2, "xp": "charm"}}
+   ]},
+  {"id": "pike_c_leaned", "st": 1, "when": {"flag": "pike_leaned"}, "mood": "cold", "ask": "\"About your witness...\"", "line": "\"He says you stood close enough to count his teeth. He also says he'd do it again for the bartender's brother. You got lucky.\"",
+   "opts": [
+    {"t": "\"It worked.\"", "r": "\"So does a hammer. I don't hire hammers.\"", "fx": {"b": -2, "t": -2}},
+    {"t": "\"I'll find him and apologize.\"", "r": "\"Bring a sandwich. Witnesses love sandwiches. So do I, for the record.\"", "fx": {"t": 3, "b": 1}}
+   ]},
+  {"id": "pike_c_favor", "st": 2, "when": {"heat": 30, "noflag": "pike_owe"}, "ask": "\"Can you make some of this heat go away?\"", "line": "\"I can. It won't be a bill. It'll be a favor. I collect those the way Sal collects watches: slowly, and they're all worth more later.\"",
+   "opts": [
+    {"t": "\"Do it.\"", "r": "She makes one call. She says your name once and the word regrettable twice. \"Done. Now you owe me one. I'll tell you when.\"", "fx": {"heat": -18, "t": 2, "flag": "pike_owe", "mem": "You owe her a favor"}},
+    {"t": "\"I'll pay cash instead.\"", "cost": 600, "r": "\"Cash is less interesting. Fine.\" One call, two minutes, no favors owed.", "fx": {"heat": -12}},
+    {"t": "\"What kind of favor?\"", "r": "\"The kind I tell you about when I need it. That's what makes it a favor and not a contract.\" She waits. You don't answer. \"Smart. Ask me again when you're desperate.\"", "fx": {"t": 2}}
+   ]},
+  {"id": "pike_c_kid", "st": 2, "when": {"seen": "pike_won"}, "ask": "\"How's Nia's brother doing?\"", "line": "\"Working at the car wash on Ninth. Hates it. Shows up at seven every day anyway. That's the whole miracle. Nobody makes movies about it.\"",
+   "opts": [
+    {"t": "\"You should go see him.\"", "r": "\"I did. He tried to wash my car for free. I paid him double and made him keep it. Tell no one.\"", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Another one for the wall.\"", "r": "\"I don't have a wall. I have a drawer full of thank-you cards I don't read.\" She reads them. You can tell.", "fx": {"b": 3}}
+   ]},
+  {"id": "pike_c_vance", "st": 2, "when": {"v": 9}, "ask": "\"You hear about Pier 4?\"", "line": "\"A Harbor Patrol sergeant's lawyer called me at six this morning to ask if I'd consult. I said I don't represent people I'd rather cross-examine.\"",
+   "opts": [
+    {"t": "\"Would you have taken it?\"", "r": "\"For his money? No. For the look on his face when I said no? I'd have paid him.\"", "fx": {"b": 3}},
+    {"t": "\"I might know something about that.\"", "r": "\"Then don't tell me. I'd have to decide what I know, and it's been a long week.\" She smiles into her coffee anyway.", "fx": {"t": 3}}
+   ]},
+  {"id": "pike_c_cat", "st": 2, "ask": "\"Do you ever go home?\"", "line": "\"Sometimes. I have a cat named Habeas who believes I'm staff. He isn't wrong.\"",
+   "opts": [
+    {"t": "\"Habeas?\"", "r": "\"As in corpus. As in produce the body. He leaves one on the doormat every morning. Best litigator in the house.\"", "fx": {"b": 4}},
+    {"t": "\"Anybody besides the cat?\"", "r": "\"An ex-husband who's a family court judge. We're very civil. He sends me his opinions and I grade them. He's a solid C.\"", "fx": {"b": 3, "t": 2, "mem": "Told you about her ex, the judge"}}
+   ]},
+  {"id": "pike_c_dex", "st": 2, "when": {"dexDead": true}, "mood": "down", "ask": "\"Dex is gone.\"", "line": "Pike sets her fork down. \"I represented him twice. Both times he paid in rolled quarters. I still have a roll in my desk. I never spent it.\"",
+   "opts": [
+    {"t": "\"Why not?\"", "r": "\"Because it's the last of his money that isn't evidence.\" She picks the fork back up. She doesn't eat.", "fx": {"b": 3, "t": 2}},
+    {"t": "\"He knew what he was in.\"", "r": "\"Everybody knows what they're in. Nobody knows when it closes.\"", "fx": {"b": 1, "t": 1}}
+   ]},
+  {"id": "pike_c_why", "st": 3, "ask": "\"Why do you really do the free ones?\"", "line": "Pike takes her glasses off. \"The boy I wouldn't charge. Somebody else charged him the next morning. He's twenty-nine now and still inside. I write him every month. He writes back about baseball.\"",
+   "opts": [
+    {"t": "\"That wasn't your fault.\"", "r": "\"No. It was my job. I quit it. That isn't the same as fixing it.\" Glasses back on. \"Forty a year. They don't add up to one. I do them anyway.\"", "fx": {"b": 4, "t": 4, "mem": "Told you about the boy she wouldn't charge"}},
+    {"t": "\"Can you get him out?\"", "r": "\"I've filed nine times. The tenth is in my drawer. I'm waiting for a judge who's had a good breakfast.\"", "fx": {"b": 3, "t": 3, "flag": "pike_tenth"}},
+    {"t": "Say nothing. Push the pie back to her.", "r": "She eats the rest of it, slowly. That's how you know it helped.", "fx": {"b": 5}}
+   ]},
+  {"id": "pike_c_take", "st": 3, "ask": "\"If I go down, will you take my case?\"", "line": "\"Yes. I'll also yell at you in the hallway, which I bill as consultation, and bring you a sandwich, which I don't.\"",
+   "opts": [
+    {"t": "\"That's the nicest thing you've ever said.\"", "r": "\"Don't spread it. I'm known for being expensive and unpleasant. Both are true. Neither is the whole thing.\"", "fx": {"b": 4}},
+    {"t": "\"What would you charge me?\"", "r": "\"Exactly what I charge everybody. That's the respect. Discounts are for people you pity.\"", "fx": {"t": 4}}
+   ]},
+  {"id": "pike_c_done", "st": 3, "when": {"flag": "pike_done", "since": {"pike_done": 3}}, "mood": "up", "ask": "\"Ostrow put in his papers.\"", "line": "\"Medical retirement. Bad back. I imagine it's from carrying nineteen pages of himself around.\" She's smiling. This time she doesn't hide it.",
+   "opts": [
+    {"t": "\"Was it worth it?\"", "r": "\"Ask me in a year, when somebody he trained stops lying on a stand because they're scared of a book.\"", "fx": {"t": 3, "b": 3}},
+    {"t": "\"Pie's on me.\"", "cost": 8, "r": "\"Two slices. I'm celebrating. Don't watch me eat them.\"", "fx": {"b": 5, "food": 10}}
+   ]},
+  {"id": "pike_c_last", "st": 3, "ask": "\"When do you stop?\"", "line": "\"When the book's empty. So, never.\" She waves her cup for more coffee. \"Retirement is for people who like the beach. I'm allergic to sand and to idleness.\"",
+   "opts": [
+    {"t": "\"I'll visit you at the old lawyers' home.\"", "r": "\"Bring files. Real ones. I'll be bored by Tuesday.\"", "fx": {"b": 4}},
+    {"t": "\"You could teach.\"", "r": "\"I do teach. You're the class. You're not doing great.\" She says it fondly, which is a first.", "fx": {"b": 3, "t": 2}}
+   ]},
+  {"id": "pike_c_env", "st": 1, "when": {"bribes": 1}, "ask": "\"Hypothetically. Paying off a cop.\"", "line": "\"Stop.\" Pike holds up a hand without looking up. \"Hypothetically is the most expensive word in the language. People say it right before they tell me something I then have to un-know.\" She caps her pen. \"Go on. Carefully.\"", "opts": [{"t": "\"What does it cost, if it comes out?\"", "r": "\"Him? His pension and his name. You? You become the witness, which is worse, because witnesses have to show up on time.\" She uncaps the pen. \"If a woman in a gray suit ever sits down across from you, order nothing and call me.\"", "fx": {"t": 3, "b": 1}}, {"t": "\"Forget I said anything.\"", "r": "\"Forgotten. I'm excellent at it. I've forgotten things that would curl your hair.\" She goes back to her file. \"That's on the house. The forgetting. The advice was going to be forty dollars.\"", "fx": {"b": 2}}, {"t": "\"Everybody does it.\"", "r": "\"Everybody does. And every one of them thinks the envelope is the end of the conversation.\" She looks at you over her glasses. \"It's a subscription.\"", "fx": {"t": 2, "b": 2}}]}
+ ],
+ "beats": [
+  {"id": "pike_free", "at": "diner", "h": [12, 14], "label": "Pike's working a case over pie", "sub": "a free one · 1 hr", "hrs": 1, "when": {"st": 1, "met": "nia", "day": 5},
+   "scene": [
+    {"bg": "diner", "h": 13, "who": [["pike", "flat"]], "cap": "Pike has a file open beside her pie and eats with the hand she isn't using to underline. She doesn't look up.", "say": [["pike", "You drink at the Low End. The bartender's little brother is nineteen and sitting in county on a possession charge."], ["pike", "I took it. Free. Don't make that face, it's bad for my brand."]]},
+    {"bg": "diner", "h": 13, "who": [["pike", "cold"]], "say": [["pike", "The officer says he found it in the kid's sock. The kid was wearing sandals."], ["pike", "Somebody at the court filmed the stop on a phone, then got smart and disappeared. Skinny, red hat, plays every afternoon. Find him for me."]]}
+   ],
+   "ch": [
+    {"t": "\"I'll find him.\"", "fx": {"b": 4, "t": 3, "flag": "pike_find", "mem": "Said you'd find her witness"}, "r": "\"Good. Don't scare him. Scared witnesses remember less and lie more.\" She goes back to underlining."},
+    {"t": "\"Does Nia know you're doing this?\"", "fx": {"b": 2, "t": 2, "flag": "pike_find"}, "r": "\"Nia thinks the public defender found a spare hour. Let her.\" Pike closes the file. \"Tell her and I'll bill her. That's a threat. Now go find the red hat.\""},
+    {"t": "\"Not my business.\"", "fx": {"b": -2}, "r": "\"Nothing is, until it's yours.\" She underlines something twice."}
+   ]},
+  {"id": "pike_witness", "at": "court", "h": [13, 19], "any": 1, "label": "Find Pike's witness", "sub": "red hat · 1 hr", "hrs": 1, "when": {"flag": "pike_find"},
+   "scene": [
+    {"bg": "court", "h": 16, "who": [["crew", "flat"]], "cap": "Red hat, skinny, twenty-two at most, driving left every time like his right hand owes him money. He sees you watching and knows exactly why.", "say": [["crew", "I didn't film nothing. My phone's broke. Also I deleted it."]]},
+    {"bg": "court", "h": 16, "who": [["crew", "down"]], "say": [["crew", "That cop knows my car. You know what happens to people who embarrass that cop? Nothing. Nothing ever happens again. They just get pulled over every day for the rest of their life."]]}
+   ],
+   "ch": [
+    {"t": "Talk him into it", "odds": {"base": 0.4, "lvl": {"charm": 0.1}},
+     "win": {"fx": {"b": 3, "xp": "charm", "flag": ["pike_clip", "pike_looked"]}, "r": "You talk about his car, his mother, and what a sandal is. He sends the clip to Pike's number with his thumb shaking. \"Tell her my name's not on it. Tell her I'm not brave. I'm just tired.\""},
+     "lose": {"fx": {"xp": "charm", "flag": "pike_looked"}, "r": "He listens, nods, and drives left one more time, right off the court and down the block. The clip goes with him."}},
+    {"t": "Pay for a new phone screen", "cost": 150, "fx": {"t": 1, "flag": ["pike_clip", "pike_looked"]}, "r": "A hundred and fifty buys him a screen without a crack and buys Pike a copy of the clip. Technically it's a gift. Don't explain it to her."},
+    {"t": "Lean on him", "need": {"lvl": {"fight": 2}}, "fx": {"heat": 3, "rep": 2, "flag": ["pike_clip", "pike_looked", "pike_leaned"]}, "r": "You stand close enough to count his breaths. He sends the clip. On his way out he says you're no better than that cop, and he isn't all the way wrong."},
+    {"t": "Leave him be", "fx": {"mood": 2, "flag": "pike_looked"}, "r": "You let him play. Some people have been through enough for one season. Pike will have to do it with a badge's word against a kid's."}
+   ]},
+  {"id": "pike_won", "ev": 1, "title": "Pike", "when": {"seen": "pike_witness", "since": {"pike_clip": 2}},
+   "scene": [
+    {"bg": "diner", "h": 13, "who": [["pike", "up"], ["nia", "up"]], "cap": "Lucky's at lunch. Pike's eating pie with both hands for once. Nia's in the booth across from her in last night's bar shirt, tearing a napkin into a snowflake.", "say": [["pike", "Dismissed. The officer remembered the sandals on the stand. Suddenly. Under questioning. It was beautiful."], ["nia", "She says you found the guy with the phone."]]},
+    {"bg": "diner", "h": 13, "who": [["nia", "down"], ["pike", "flat"]], "say": [["nia", "He's home. He's asleep on my mom's couch with his shoes on. Real shoes."], ["pike", "Don't hug me. I bill for hugs."]]}
+   ],
+   "ch": [
+    {"t": "Hug Pike anyway", "fx": {"b": 5, "t": 3, "bk": {"nia": 6}, "tk": {"nia": 4}, "memk": {"nia": "Found the witness who got her brother home"}, "gossip": [6, "you helped get the bartender's brother off"], "flag": "pike_heard"}, "r": "Pike stands there like a coat rack being hugged. Then, very briefly, she pats your back twice. \"That's two hundred dollars,\" she says. The bill never comes."},
+    {"t": "Tell Nia it was all Pike", "fx": {"b": 4, "t": 4, "bk": {"nia": 4}, "tk": {"nia": 3}, "flag": "pike_heard"}, "r": "Nia looks at Pike. Pike looks at her pie. \"It was mostly me,\" Pike says. \"The phone thing was good, though.\""},
+    {"t": "Ask what happens to the officer", "fx": {"t": 3, "bk": {"nia": 2}, "flag": ["pike_heard", "pike_cop"]}, "r": "\"Nothing. He goes in my book. Page forty-one.\" Pike taps her bag. \"Someday the book goes somewhere.\""}
+   ]},
+  {"id": "pike_lost", "ev": 1, "title": "Pike", "when": {"seen": "pike_witness", "since": {"pike_looked": 2}, "noflag": "pike_clip"},
+   "scene": [
+    {"bg": "diner", "h": 13, "who": [["pike", "down"]], "cap": "Pike's at her booth with no pie. That's how you know. Four files open, shoes off under the table.", "say": [["pike", "Plea. Eighteen months probation and a record that follows him into every job interview he'll ever sit. He took it because his mother cried."], ["pike", "No phone, so it was his word against a badge. It's always his word against a badge."]]}
+   ],
+   "ch": [
+    {"t": "Sit with her a while", "fx": {"b": 4, "t": 2, "flag": "pike_heard"}, "r": "You sit. She works. After an hour she slides half a grilled cheese across the table without looking up. It isn't thanks. It's company."},
+    {"t": "Go tell Nia somebody tried", "fx": {"b": 1, "bk": {"nia": 2}, "tk": {"nia": 2}, "flag": "pike_heard"}, "r": "Nia already knew it was Pike. She didn't know about you. She pours you one on the house and doesn't say anything else, which from Nia is a speech."},
+    {"t": "Ask what happens to the officer", "fx": {"t": 3, "flag": ["pike_heard", "pike_cop"]}, "r": "\"Nothing. He goes in my book. Page forty-one.\" Pike taps her bag. \"Someday the book goes somewhere.\""}
+   ]},
+  {"id": "pike_ledger", "at": "diner", "h": [12, 14], "label": "Pike wants to show you something", "sub": "in her bag · 1 hr", "hrs": 1, "when": {"st": 2, "flag": "pike_heard", "day": 15},
+   "scene": [
+    {"bg": "diner", "h": 13, "who": [["pike", "flat"]], "cap": "Pike sets a black ledger on the table between the ketchup and your coffee. Cloth cover worn white at the corners, every page in the same small hand.", "say": [["pike", "Every cop who's lied under oath in front of me. Date, case, the lie, the truth. Twenty-six years."], ["pike", "Two hundred and twelve entries. Thirty-one names."]]},
+    {"bg": "diner", "h": 13, "who": [["pike", "cold"]], "say": [["pike", "Kowalski's in it once. He looked sick saying it, which puts him in the top ten percent."], ["pike", "Captain Ostrow is in it nineteen times. He's the one who taught the rest of them how."]]},
+    {"bg": "diner", "h": 13, "who": [["pike", "flat"]], "say": [["pike", "A book in my bag is a hobby. A book on the right desk ends a career. When it's time, I need somebody to carry it who nobody's watching. I'm asking if that's you."]]}
+   ],
+   "ch": [
+    {"t": "\"When it's time, it's me.\"", "fx": {"b": 6, "t": 6, "flag": "pike_courier", "mem": "Said you'd carry her ledger when it's time"}, "r": "\"Good. Don't tell anybody. Don't tell me either, if somebody asks.\" The book goes back in her bag like it was never out."},
+    {"t": "\"Take Kowalski out of it first.\"", "fx": {"b": 2, "t": 2, "bk": {"kow": 2}, "flag": "pike_courier"}, "r": "\"No.\" She closes the book. \"But I'll write in the margin that he looked sick. That's the most I do for anybody.\" A beat. \"You'll still carry it?\" You nod."},
+    {"t": "\"Why not hand it over yourself?\"", "fx": {"t": 3, "flag": "pike_courier"}, "r": "\"Because Ostrow keeps a man outside my office every night I work late, and I work late every night.\" She drinks your coffee. \"Nobody watches you. Yet. So: yes?\" You find you've said yes."},
+    {"t": "\"That's not me, Dolores.\"", "fx": {"b": -3, "t": -2}, "r": "\"Then forget you saw it.\" She already has. She goes back to her pie."}
+   ]},
+  {"id": "pike_favor", "ev": 1, "title": "Pike", "when": {"st": 1, "heat": 45, "noflag": "pike_owe"},
+   "scene": [
+    {"bg": "home", "h": 7, "who": [["pike", "flat"]], "cap": "Your phone, at seven in the morning. It's Pike. She's chewing.", "say": [["pike", "There's a warrant application on a desk downtown with your name on it, typed wrong. I can see that it gets lost under a desk with my name on it, typed right."], ["pike", "No bill. A favor. When I call it in, you come. That's the deal."]]}
+   ],
+   "ch": [
+    {"t": "\"Deal.\"", "fx": {"heat": -25, "b": 2, "t": 3, "flag": "pike_owe", "mem": "You owe her one"}, "r": "\"Good. Go back to sleep. You sound terrible.\" By noon two detectives have a reason to look at somebody else."},
+    {"t": "\"I'll pay cash instead.\"", "cost": 900, "fx": {"heat": -20, "t": 2}, "r": "\"Fine. I like cash. Cash doesn't call me at seven in the morning.\" Click."},
+    {"t": "\"I'll take my chances.\"", "fx": {"t": -2}, "r": "\"Everybody does, once.\" Click."}
+   ]},
+  {"id": "pike_captain", "at": "home", "h": [21, 24], "any": 1, "label": "Somebody knocking, late", "sub": "Pike, with a bag · 2 hrs", "hrs": 2, "title": "Pike", "when": {"st": 1, "flag": "pike_courier", "day": 24},
+   "scene": [
+    {"bg": "home", "h": 23, "who": [["pike", "cold"]], "cap": "A knock, late. Pike, in the raincoat, with a grocery bag that has no groceries in it.", "say": [["pike", "It's time. The gray suit from Internal Affairs is at the end of the city pier at midnight. Ostrow's man is outside my office, watching my light."], ["pike", "This is the one. Whatever you think you owe me, this squares it."]]},
+    {"bg": "pier", "h": 0, "who": [["ia", "flat"]], "cap": "The pier at midnight. String lights, a man fishing for nothing, and a woman in a gray suit at the far rail. At the foot of the pier a sedan idles with its lights off."}
+   ],
+   "ch": [
+    {"t": "Walk it straight down the pier", "odds": {"base": 0.55, "lvl": {"charm": 0.06}},
+     "win": {"fx": {"b": 10, "t": 10, "rep": 4, "flag": "pike_done", "unflag": "pike_owe", "mem": "Carried her ledger down the pier", "news": "A police captain has been placed on administrative leave pending an internal review, the department said this morning."}, "then": [
+      {"bg": "pier", "h": 0, "who": [["ia", "flat"]], "cap": "The gray suit reads one page under a string light and says a word that isn't in any regulation. She puts the bag under her arm and walks off the far end of the pier to a boat you didn't see. The sedan never moves."},
+      {"bg": "diner", "h": 13, "who": [["pike", "up"]], "cap": "Two days later, Lucky's. Pike has ordered two slices and pushes one across without a word. On the napkin under it, in small neat handwriting: PAID IN FULL."}]},
+     "lose": {"fx": {"heat": 12, "en": -20, "b": 6, "t": 6, "flag": "pike_done", "unflag": "pike_owe", "news": "A police captain has been placed on administrative leave pending an internal review, the department said this morning."}, "r": "Halfway down the pier the sedan door opens. You run the last forty yards and throw the bag to the gray suit like a relay baton. It lands. The man from the sedan catches up to you instead, and that's a long night. But the book's on the right desk by morning."}},
+    {"t": "Call Reyes and walk it down together", "fx": {"meet": "reyes", "b": 8, "t": 8, "bk": {"reyes": 5}, "tk": {"reyes": 6}, "rep": 2, "flag": ["pike_done", "pike_reyes"], "unflag": "pike_owe", "memk": {"reyes": "Walked Pike's ledger down the pier with you"}, "news": "A police captain has been placed on administrative leave pending an internal review, the department said this morning."}, "then": [
+      {"bg": "pier", "h": 0, "who": [["reyes", "cold"], ["ia", "flat"]], "cap": "Reyes shows up in a hoodie, takes one look at the sedan, and walks straight at it with her badge out. It leaves. At the far rail she hands the gray suit a folder of her own: two complaints, filed and buried, in copies.", "say": [["reyes", "Since we're doing this."]]}]},
+    {"t": "Take it to the sedan instead", "fx": {"cash": 2500, "heat": -20, "rep": -6, "b": -20, "scar": [50, 35], "flag": "pike_sold", "unflag": "pike_owe", "gossip": [-8, "you sold Pike's ledger to a police captain"]}, "r": "You walk to the sedan. The window comes down two inches. An envelope comes out. Nobody says thank you. In the morning your heat is gone and so is Pike: she walks past you at Lucky's like you're a coat rack."},
+    {"t": "\"Find somebody else, Dolores.\"", "fx": {"b": -6, "t": -8}, "r": "\"I'll remember you said that.\" She takes the bag and goes back down your stairs. Pike bills for everything, and this one she'll bill for the rest of your life."}
+   ]}
+ ],
+ "texts": [
+  {"id": "pike_t_dry", "rep": 1, "when": {"st": 1, "h": [7, 13]}, "text": "Pick up my dry cleaning on Fifth and bring it by at lunch. It's paid. Mostly. You owe me a sentence anyway.", "need": "see_pike", "what": "Bring Pike her dry cleaning ($15)", "win": {"fx": {"b": 4, "cash": -15}, "r": "Pike checks the receipt, then the collar, then you. \"You covered the fifteen. I'll take it off your next bill.\" There is no next bill. Yet."}},
+  {"id": "pike_t_heat", "rep": 1, "when": {"st": 0, "heat": 30, "chance": 0.4}, "text": "Somebody downtown said your name in a sentence with the word pattern. Stop making a pattern. This text is free. The next one isn't.", "opts": [
+   {"t": "\"Noted, counselor.\"", "fx": {"t": 1}, "r": "Pike: \"Counselor. Good. You're learning the words.\""},
+   {"t": "\"What pattern?\"", "fx": {"heat": -2, "b": 1}, "r": "Pike: \"Tuesdays. Stop doing things on Tuesdays.\""}
+  ]},
+  {"id": "pike_t_booked", "when": {"booked": true}, "text": "I heard. Next time say nothing and call me first. Say nothing to me either, on this phone.", "opts": [
+   {"t": "\"Got it.\"", "fx": {"t": 2}, "r": "Pike: \"Good. You learn faster than most of my clients. Low bar, but you cleared it.\""},
+   {"t": "\"Can you fix it?\"", "fx": {"b": 1}, "r": "Pike: \"I can't unring a bell. I can make it ring quieter. Come see me at lunch.\""}
+  ]},
+  {"id": "pike_t_hearing", "when": {"flag": "pike_clip", "notseen": "pike_won"}, "text": "Hearing's tomorrow. You're not testifying. I just wanted to tell somebody it's going to go well. Don't reply.", "opts": [
+   {"t": "\"Good luck.\"", "fx": {"b": 2}, "r": "Pike: \"Luck is for people without exhibits.\""},
+   {"t": "Leave it on read", "fx": {"b": 3}, "r": "You don't reply. Somehow she knows you read it."}
+  ]},
+  {"id": "pike_t_owe", "when": {"st": 1, "flag": "pike_owe"}, "text": "Reminder: you owe me one. I'm not calling it in today. I just like saying it.", "opts": [
+   {"t": "\"Noted, counselor.\"", "fx": {"b": 2}, "r": "Pike: \"I'll put that in the file.\""},
+   {"t": "\"What if I pay it off?\"", "fx": {"t": 1}, "r": "Pike: \"Favors don't take cash. That's what makes them expensive.\""}
+  ]}
+ ],
+ "epi": [
+  {"when": {"flag": "pike_sold"}, "x": "Pike's ledger has a new page. Your name is on it, and nothing on it is a lie."},
+  {"when": {"flag": "pike_done"}, "x": "Captain Ostrow retired early, for his back. Pike sends you an invoice every month marked PAID IN FULL."},
+  {"when": {"seen": "pike_won"}, "x": "Nia's brother works at a car wash and wears real shoes. Pike won't let anybody thank her for it."},
+  {"when": {"seen": "pike_free"}, "x": "Pike still eats pie with one hand and underlines with the other. She says your file is the thinnest she's got."}
+ ]
+}
