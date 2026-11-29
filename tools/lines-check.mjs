@@ -23,6 +23,9 @@ const NEEDS = ['shift_diner', 'fix_walkin', 'shift_garage', 'help_marcus', 'race
 const PLANS = ['first', 'pier', 'dinner', 'truck', 'roof', 'ride', 'bar', 'stay', 'dance'];
 const SCENEO = ['closed', 'party', 'fight', 'race', 'boat', 'vance', 'chop', 'lost', 'pad', 'bed', 'tv', 'fridge', 'safe', 'cactus'];
 
+// The city is modeled on New Orleans but invented: none of its real names may appear.
+const REALPLACE = /new orleans|\bnola\b|louisiana|mississippi|bourbon street|french quarter|\btrem[eé]\b|superdome|canal street|frenchmen street|pontchartrain|garden district|jackson square|caf[eé] du monde|bywater|marigny|st\. charles|magazine street|ninth ward|9th ward|congo square|preservation hall|katrina|zulu|rex parade|endymion|bacchus/i;
+
 let bad = 0;
 const err = (f, where, msg) => { bad++; console.log(`${basename(f)} ${where}: ${msg}`); };
 const isStr = (x, max) => typeof x === 'string' && x.trim().length > 0 && x.length <= max;
@@ -31,6 +34,7 @@ const seenIds = new Map();
 
 function text(f, where, x, max) {
   if (!isStr(x, max)) return err(f, where, `needs text of 1 to ${max} characters (got ${typeof x === 'string' ? x.length : typeof x})`);
+  if (REALPLACE.test(x)) err(f, where, `names a real place or thing from New Orleans (the city is invented): "${x.match(REALPLACE)[0]}"`);
   if (/[<>]/.test(x)) err(f, where, 'no < or > (no HTML)');
 }
 const keysOnly = (f, where, o, allowed) => { for (const k in o) if (!allowed.includes(k)) err(f, where, `unknown key "${k}"`); };
