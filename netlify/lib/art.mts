@@ -181,7 +181,7 @@ const TALK: Record<string, { from: string; doing: string }> = {
   reyes: { from: "diner-day", doing: "standing at the counter writing in a small notebook, a paper coffee cup beside her" },
   pike: { from: "diner-day", doing: "sitting in a booth with open case files spread on the table and a plate of pie pushed aside" },
   theo: { from: "lake-day", doing: "crouching on the dock coiling a rope, a small video camera beside him" },
-  benny: { from: "court-day", doing: "leaning out of the serving window of a small white food truck parked at the edge of the court" },
+  benny: { from: "court-day", doing: "standing in the foreground in front of his small white food truck, which is parked at the edge of the court behind him, wiping his hands on his apron" },
   hale: { from: "docks-night", doing: "sitting on a folding chair on the dock beside an old houseboat, with a worn leather doctor's bag at his feet" },
   winnie: { from: "wash-day", doing: "standing at the folding table with a stack of folded towels in front of her" },
   ozzie: { from: "walk-day", doing: "standing in the open front of the arcade with a canvas apron of tokens at his waist" },
