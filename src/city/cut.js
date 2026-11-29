@@ -7,8 +7,8 @@
 
 // Places that are not on the map, where dates and missions happen. Each is drawn for any hour; the photograph is of one time.
 const SETS={pier:"The pier",rest:"Marisol's",truck:"The taco truck",roof:"A rooftop",river:"The river",county:"County",boat:"Hale's boat",office:"The precinct",alley:"An alley",apt:"An apartment",black:""};
-const SETPIC={pier:"pier-night",rest:"rest-night",truck:"truck-night",roof:"roof-night",river:"river-night",county:"county-day",boat:"boat-night",office:"office-day",alley:"alley-night",apt:"apt-night"};
 const artMay=k=>!!ART.ready[k]||ART.rest.includes(k);
+const panelPic=(o,h)=>o.dn==null||!!o.dn===dark(h)?o.pic:o.otherPic;
 
 // 400 by 150, like scene(): the sky follows the clock, and after dark only what glows stays bright.
 function setArt(k,h){
@@ -100,19 +100,19 @@ function picHTML(o){
   const bg=o.bg,h=o.h==null?S.h:o.h;
   PICPEND="";
   if(bg==="black")return setArt("black",h);
-  // a panel's own photograph: the people in the place (see scenePics in build.mjs, and talkPic in photo.js). Until it has been
-  // made, the scene's establishing shot (alt) stands in; PICPEND names the one still to come, so it can be laid in when it arrives.
-  if(o.pic&&artUse()&&(o.dn==null||!!o.dn===dark(h))&&(artMay(o.pic)||o.alt&&artHas(o.alt))){
-    if(artMay(o.pic))artWant(o.pic,99);
-    const use=artHas(o.pic)?o.pic:o.alt&&artHas(o.alt)?o.alt:"";
-    if(use!==o.pic&&artMay(o.pic))PICPEND=o.pic;
-    if(use)return (L[bg]?scene(bg,h,o.o||(bg===S.at?placeOpts(bg):{})):setArt(SETS[bg]!==undefined?bg:"alley",h))+artImg(use,960,640,"cine-img scn");
+  const shot=panelPic(o,h),alt=shot===o.pic?o.alt:"";
+  // A conversation can hold its establishing shot (alt); cutaways use the current panel's illustrated cast until its own photo arrives.
+  if(shot&&artUse()&&(artMay(shot)||alt&&artHas(alt))){
+    if(artMay(shot))artWant(shot,99);
+    const use=artHas(shot)?shot:!o.full&&alt&&artHas(alt)?alt:"";
+    if(use!==shot&&artMay(shot))PICPEND=shot;
+    if(use)return (L[bg]?scene(bg,h,o.o||(bg===S.at?placeOpts(bg):{})):setArt(SETS[bg]!==undefined?bg:"alley",h))+artImg(use,960,540,"cine-img scn");
   }
   // a place without options of its own is shown as it is now: your home furnished, the party on, the chop shop running
-  if(L[bg]){const so=o.o||(bg===S.at||bg==="home"?placeOpts(bg):{}),ph=photoPick(bg,h,so);
+  if(L[bg]){const so=o.o||(bg===S.at||bg==="home"?placeOpts(bg):{}),ph=so.set?null:photoPick(bg,h,so);
     return scene(bg,h,so)+(ph?artImg(ph.k,960,720,"cine-img"+ph.fx):"")+(ph&&ph.tint?`<i class="tint ${ph.tint}"></i>`:"")}
-  const key=SETPIC[bg],fits=key&&(/-night$/.test(key)?dark(h)||h>=18:!dark(h));
-  let ph="";if(artUse()&&key&&fits&&artMay(key)){artWant(key,95);if(artHas(key))ph=artImg(key,960,720,"cine-img")}
+  const key=(SETS[bg]!==undefined?bg:"alley")+(dark(h)?"-night":"-day");
+  let ph="";if(artUse()&&artMay(key)){artWant(key,95);if(artHas(key))ph=artImg(key,960,720,"cine-img")}
   return setArt(SETS[bg]!==undefined?bg:"alley",h)+ph;
 }
 let PICPEND="";
@@ -121,22 +121,24 @@ function picLate(){
   const c=$("sheet").querySelector(".cpic[data-pend]");if(!c||!open())return;
   const k=c.dataset.pend;if(!artHas(k))return;
   c.removeAttribute("data-pend");
-  const t=document.createElement("template");t.innerHTML=artImg(k,960,640,"cine-img scn");
-  c.insertBefore(t.content.firstChild,c.querySelector(".cwho"));
+  const t=document.createElement("template");t.innerHTML=artImg(k,960,540,"cine-img scn");
+  c.insertBefore(t.content.firstChild,c.querySelector(".cwho, .cslate"));
 }
 // What a picture dialog shows above its words: the picture, and the faces of who is in it along the bottom.
 function cineHead(o){
   const w=(o.who||[]).filter(x=>x&&(P[x[0]]||FACE[x[0]])).slice(0,3),n=w.length;
-  const fs=(o.full?1.2:1)*(n>=3?76:n===2?92:104);
+  const fs=o.full?240:n>=3?76:n===2?92:104;
   const pic=picHTML(o);
-  return `<div class="cpic${o.bg==="black"?" blk":""}"${PICPEND?` data-pend="${PICPEND}"`:""}>${pic}${n?`<div class="cwho n${n}">${w.map(([k,m])=>`<span>${face(k,m||(P[k]?moodOf(k):"flat"),fs)}<b>${P[k]?P[k].n:({reyes:"Reyes",vance:"Vance",lena:"Lena",fitz:"Fitz",carol:"Carol",ia:"Internal Affairs",crew:"",you:"You"})[k]||""}</b></span>`).join("")}</div>`:""}</div>`;
+  const where=L[o.bg]?.n||SETS[o.bg]||"";
+  const slate=o.full?`<div class="cslate" id="shot-slate">${where?`<span>${esc(where)}</span>`:""}<span>Shot ${o.frame+1} / ${o.frames}</span><i aria-hidden="true" style="--progress:${(o.frame+1)/o.frames}"></i></div>`:"";
+  return `<div class="cpic${o.bg==="black"?" blk":""}${o.full&&o.frame%2?" reverse":""}"${PICPEND?` data-pend="${PICPEND}"`:""}>${pic}${n?`<div class="cwho n${n}">${w.map(([k,m])=>`<span>${face(k,m||(P[k]?moodOf(k):"flat"),fs)}<b>${esc(nm(k))}</b></span>`).join("")}</div>`:""}${slate}</div>`;
 }
 // The words of a panel: narration, then who says what.
-const nm=k=>k==="you"?"You":P[k]?P[k].n:({reyes:"Reyes",vance:"Vance",ia:"Gray suit",crew:"Him"})[k]||"";
+const nm=k=>k==="you"?"You":P[k]?P[k].n:({reyes:"Reyes",vance:"Vance",lena:"Lena",fitz:"Fitz",carol:"Carol",ia:"Gray suit",crew:"Him"})[k]||"";
 function panelText(pn){
   let i=0;const t=[];
   if(pn.cap)t.push(`<p class="cap" style="--d:${i++}">${pn.cap}</p>`);
-  for(const [k,x] of pn.say||[])t.push(`<p class="say${k==="you"?" me":""}" style="--d:${i++}"><b>${nm(k)}</b>${x}</p>`);
+  for(const [k,x] of pn.say||[])t.push(`<p class="say${k==="you"?" me":""}" style="--d:${i++}">${nm(k)?`<b>${esc(nm(k))}</b>`:""}${x}</p>`);
   return t.join("");
 }
 // Plays panels one after another. The last one carries the choices (end); with none, a single button closes it.
@@ -144,10 +146,11 @@ function panelText(pn){
 function cut(t,panels,end,lock){
   panels=(panels||[]).filter(Boolean);if(!panels.length){if(end&&end.length)modal(t,"",end,lock);return}
   // every panel's photograph is asked for as the scene opens, in order, so the later ones are being made while the first are read
-  if(artUse())panels.forEach((p,i)=>{if(p.pic&&artMay(p.pic)&&(p.dn==null||!!p.dn===dark(p.h==null?S.h:p.h)))artWant(p.pic,90-i)});
+  if(artUse())panels.forEach((p,i)=>{const shot=panelPic(p,p.h==null?S.h:p.h);if(shot&&artMay(shot))artWant(shot,90-i)});
   const run=i=>{const pn=panels[i],last=i===panels.length-1;
     const ch=last?(end&&end.length?end:[["Go on",0]]):[["Skip",()=>run(panels.length-1)],["Next",()=>run(i+1)]];
-    modal(t,panelText(pn),ch,i===0&&lock,Object.assign({full:1},pn))};
+    modal(t,panelText(pn),ch,i===0&&lock,{...pn,full:1,frame:i,frames:panels.length});
+    if(i>0)$('sheet').querySelector('h3[tabindex]')?.focus({preventScroll:true})};
   run(0);
 }
 

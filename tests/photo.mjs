@@ -109,7 +109,7 @@ try {
   v = await view();
   check(v.scene === 'diner-day' && v.shown && !v.tint && !v.shut, 'the diner at nine in the morning: ' + v.scene);
   check(v.chips.join() === 'rosa-up,kow-down', 'the people there have photographs that match their moods: ' + v.chips.join(', '));
-  check(v.people.length === 28 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
+  check(v.people.length === 31 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
   check(v.fold === true && !v.wide, 'the first thing to do is on screen, and nothing scrolls sideways');
   await page.screenshot({path: join(OUT, 'photo-here.png')});
   check(art.posts.length === 0, 'with everything made, nothing is asked for');
@@ -138,7 +138,7 @@ try {
   c = await cpic();
   check(c && !c.arts && !c.pend, 'after dark the daytime conversation picture is not used');
   await closeModals();
-  // a story beat: every panel has its own photograph; until a later one exists the scene's first shot stands in
+  // a story beat: every panel has its own photograph, with an illustration until that photo arrives
   const LNs = JSON.parse(readFileSync(join(ROOT, 'dist-test', 'js', 'city.js'), 'utf8').match(/const LN=(\{.*?\});\n/s)[1]);
   const beat = LNs.fitz.beats.find(b => b.id === 'fitz_shill'), [p1, p2] = beat.scene.map(p => p.pic);
   check(p1 && p2 && p1 !== p2 && beat.scene[1].alt === p1 && CATALOG[p2].from === p1, 'the build gives each panel of a beat its own picture, the second made from the first');
@@ -149,7 +149,7 @@ try {
   check(c && c.arts === p1, 'its first panel shows the scene\'s photograph');
   check(art.posts.includes(p2), 'and the next panel\'s photograph is asked for as the scene opens');
   await press('Next'); await sleep(300); c = await cpic();
-  check(c && (c.arts === p1 && c.pend === p2 || c.arts.split(',').pop() === p2), 'the second panel shows the first shot until its own is made');
+  check(c && (!c.arts && c.pend === p2 || c.arts === p2), 'the second panel uses its own shot or illustration, not the first shot');
   check(await late(p2), 'and then its own');
   await page.screenshot({path: join(OUT, 'photo-panel.png')});
   await closeModals();
@@ -246,13 +246,13 @@ try {
   // the day's limit on new pictures has been reached: nothing is asked for, and You says why
   art.on = true; art.today = {n: 150, max: 150}; art.ready = {'diner-day': tagFor('diner-day')}; art.posts = [];
   v = await at({h: 9, at: 'diner'}, {rosa: met}); await sleep(4000); await tabTo('you'); await sleep(250);
-  check(art.posts.length === 0 && await page.evaluate(() => /Today's limit of 150 new photos/.test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent)) && !(await press('Make the rest now')), "with the day's limit reached nothing is asked for, You says so, and there is no button to make the rest");
+  check(art.posts.length === 0 && await page.evaluate(() => /Today's limit of 150 new photos/.test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent)) && !(await press('Queue missing photos')), "with the day's limit reached nothing is asked for, You says so, and there is no button to make the rest");
   art.today = null;
   // all but a sample of every kind already exist, so this takes a minute and not twenty
   const sample = ALL.filter((k, i) => i % 9 === 0);
   art.on = true; art.ready = Object.fromEntries(ALL.filter(k => !sample.includes(k)).map(k => [k, tagFor(k)])); art.posts = []; art.peak = 0; art.slow = 150;
   v = await at({h: 10, at: 'diner'}, {rosa: met, kow: met}); await tabTo('you'); await sleep(300);
-  check(await press('Make the rest now'), 'You offers to make every photograph now');
+  check(await press('Queue missing photos'), 'You offers to queue the missing photographs');
   await page.waitForFunction(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length, {timeout: Math.max(240000, sample.length * 2600)});
   check(Object.keys(art.ready).length === ALL.length && art.peak <= 4 && art.peak > 2 && new Set(art.posts).size === art.posts.length && art.posts.length <= sample.length, 'and it makes the ' + sample.length + ' that were missing of ' + ALL.length + ', four at a time, each asked for once (' + art.posts.length + ' asks)');
   art.slow = 1200; art.ready = everything();

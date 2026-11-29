@@ -37,11 +37,11 @@ The `dist` folder is the whole app. Upload it to any static https host:
 
 The city uses scripted dialogue. Live AI dialogue is currently disabled; the written conversations and story choices work on any host.
 
-The photographs need the same: `netlify/functions/artmake.mts` uses OpenAI's GPT Image 2.5 Flare through Netlify's AI
-Gateway. Each missing photo is generated on demand using Netlify credits and saved in Netlify Blobs. Already saved
-photos are reused without another generation request. On another host, or with a dragged folder, the city is drawn
-instead. To stop any more being made, set `HS_ART` to `off` in Netlify and redeploy. You, in the city, has a Photos/Drawn
-switch and a sheet of every photograph made so far.
+City photos use Gemini 3.1 Flash Image through Netlify AI Gateway and are saved in Netlify Blobs. The published site
+fills missing images in the background, even with no players online, and images requested during a scene are also queued.
+An existing photo is reused instead of being generated again. The daily generation limit defaults to 150; illustrations
+stand in when photos aren’t available. `HS_ART=off` stops new generation without removing existing photos. The city’s
+You tab shows progress, a Photos/Drawn switch, and a gallery of the ready photos. Free-play racing visuals are unchanged.
 
 Then on the iPhone, open the link in Safari, tap Share, then Add to Home Screen. It opens full screen with its own
 icon, and after the first visit it plays with no connection. Upload a new `dist` after changes; installed copies

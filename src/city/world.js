@@ -95,7 +95,11 @@ function worldActs(at,add){
     add("Catch Jules's stage set",w.vesperShow===night?"seen tonight":show?"$15 · 1 hr · mood boost":"first set at 10pm",show&&w.vesperShow!==night&&S.cash>=15&&S.en>=8,()=>{
       const hour=S.h;w.vesperShow=night;S.cash-=15;tick(1);if(S.over)return;
       S.mood=cl(S.mood+14);
-      cut("Jules's stage set",[{bg:"vesper",h:hour,o:{closed:false},cap:"The lights go down on a room that knows when to shut up. Jules works the pole through a slow trumpet number, sheds her sequined jacket on the break, and catches the last beat on one heel. The applause starts before the lights come up."}],[["Back to the floor",0]]);
+      cut("Jules's stage set",[
+        {bg:"vesper",h:hour,pic:"stage-blue",o:{set:"blue"},cap:"Blue light finds Jules at center stage. A trumpet sounds once from the wings. She waits through the silence until the room stops fidgeting."},
+        {bg:"vesper",h:hour,pic:"stage-amber",o:{set:"amber"},cap:"On the break, she sends her sequined jacket sliding across the boards and catches the last beat on one heel. A glass stops halfway to somebody's mouth."},
+        {bg:"vesper",h:hour,pic:"stage-bow",o:{closed:false},who:[["jules","up"]],cap:"The applause starts before the lights come up. Jules looks over the front row, catches your eye, and gives you a quick, crooked grin."}
+      ],[["Back to the floor",0]]);
     });
     add("Work a stage crew shift",w.vesperShift===night?"worked tonight":shift?$$(payRate)+" pay · 2 hrs · 18 energy needed":"too late for a shift",shift&&w.vesperShift!==night&&S.en>=18,()=>{
       w.vesperShift=night;tick(2);if(S.over)return;S.cash+=payRate;S.en=cl(S.en-10);xp("wrench");meet("silas");bond("silas",3);trust("silas",2);

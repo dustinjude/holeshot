@@ -92,7 +92,7 @@ function draw(t,x,ch,o){
   modal.cur=[t,x,ch,o];o=o||(!/^Text from |^Unknown number$/.test(t)?cineOf(t):null);
   const k=whoOf(t),q=k&&P[k]?pp(k):null,bars=q&&q.met?`<small>${q.rom?ROM[q.rom]:STG[stage(k)]}</small><div class="bars"><div><i style="width:${q.b}%"></i></div><div class="tr"><i style="width:${q.t}%"></i></div></div>`:q?`<small>${P[k].role}</small>`:"";
   if(o&&!o.who&&k)o=Object.assign({},o,{who:[[k,q?moodOf(k):"flat"]]});
-  const head=o?cineHead(o)+`<div class="who"><div><h3>${t}</h3>${bars}</div></div>`
+  const head=o?cineHead(o)+`<div class="who"><div><h3${o.full?' tabindex="-1" aria-describedby="shot-slate"':''}>${t}</h3>${bars}</div></div>`
    :k?`<div class="who">${face(k,q?moodOf(k):"flat",artUse()?88:64)}<div><h3>${t}</h3>${bars}</div></div>`:`<h3>${t}</h3>`;
   $("sheet").className="sheet"+(/^Text from |^Unknown number$/.test(t)?" text":"")+(o?" cine"+(o.full?" full":""):"");
   $("sheet").innerHTML=`${head}<div class="body">${x}</div><div class="acts${o&&o.full&&ch.length===2&&ch[1][0]==="Next"?" step":""}">${ch.map((c,i)=>`<button data-ch="${i}"${c[2]?" disabled":""}${o&&o.full&&c[0]==="Next"?' class="next"':o&&o.full&&c[0]==="Skip"?' class="skip"':""}>${c[0]}</button>`).join("")}</div>`;

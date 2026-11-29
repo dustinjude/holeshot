@@ -160,7 +160,11 @@ for(const k in LN)for(const b of (LN[k].beats||[]))BEAT[b.id]=Object.assign({k},
 // what each story-scene photograph is of, for the sheet of every photo (artLabel in photo.js)
 const PICNAME={};
 {const after=ch=>(ch||[]).flatMap(c=>[...(c.then||[]),...((c.win||{}).then||[]),...((c.lose||{}).then||[])]);
- const name=(who,what,ps)=>{let n=0;for(const x of ps)if(x&&x.pic&&!PICNAME[x.pic])PICNAME[x.pic]=who+" · "+what+(++n>1?" · "+n:"")};
+ const name=(who,what,ps)=>{let n=0;for(const x of ps)if(x&&x.pic&&!PICNAME[x.pic]){
+   const label=who+" · "+what+(++n>1?" · "+n:"");
+   PICNAME[x.pic]=label+(x.otherPic?(x.dn?" · Night":" · Day"):"");
+   if(x.otherPic)PICNAME[x.otherPic]=label+(x.dn?" · Day":" · Night");
+ }};
  for(const k in LN){const who=P[k]?P[k].n:"The street",d=LN[k];
   for(const b of d.beats||[])name(who,b.label||b.title||"story",b.scene.concat(after(b.ch)));
   for(const x of d.dates||[])name(who,x.plan==="bar"?"after hours":"date"+(x.plan==="first"?", the first":""),x.scene.concat(after(x.ch)));

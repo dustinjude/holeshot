@@ -15,7 +15,7 @@
 const ART={cap:0,on:false,total:0,ready:{},bad:{},gone:{},seen:{},raw:{},fly:{},tries:{},q:[],pause:0,gen:0,dirty:0,down:0,hold:0,cdnFail:0,nocdn:0,kick:0,tm:0,watch:0,pane:null,fails:0,note:null,rest:[],all:0};
 const artVis=()=>ART.pane==null||(ART.pane==="phone"?!!PH.open:ART.pane===$("app").dataset.tab);
 // Who has a photograph: 1 means one for every mood, 0 just the one.
-const SITTERS={sera:1,remy:1,dell:1,amos:1,winnie:1,ozzie:1,wren:1,lu:1,hutch:1,ines:1,crane:1,cass:1,rosa:1,nia:1,dex:1,marcus:1,sal:1,june:1,tommy:1,kow:1,lena:1,fitz:1,carol:1,reyes:1,pike:1,theo:1,benny:1,hale:1,vance:0,ia:0,crew:0};
+const SITTERS={lydia:1,jules:1,silas:1,sera:1,remy:1,dell:1,amos:1,winnie:1,ozzie:1,wren:1,lu:1,hutch:1,ines:1,crane:1,cass:1,rosa:1,nia:1,dex:1,marcus:1,sal:1,june:1,tommy:1,kow:1,lena:1,fitz:1,carol:1,reyes:1,pike:1,theo:1,benny:1,hale:1,vance:0,ia:0,crew:0};
 const photoOn=()=>{try{return localStorage.getItem("shc.photo")!=="0"}catch(e){return true}};
 const artHas=k=>!!ART.ready[k]&&!ART.bad[k];
 // Photographs are in play: some exist or can be made, and the player has not chosen the drawings.
@@ -141,7 +141,6 @@ async function artPoll(){
 // ---- which picture ----
 // The pictures a place would like at this hour, best first.
 function sceneKeys(k,h,o){
-  if(k==="vesper")return [];
   const n=dark(h),t=n?"-night":"-day";
   if(k==="home")return [(o.pad===2?"home2":o.pad===1?"home1":(!!o.bed+!!o.tv+!!o.fridge>=2?"home0f":"home0"))+t];
   if(DIM(k))return [o.closed&&!n?k+"-day":k+"-night"];   // a bar with no windows looks the same whenever it is open; so do the club and the market
@@ -205,7 +204,7 @@ function photoFace(k,m,size){
 }
 // Everyday conversations: a photograph of each person where they usually are (TALK in netlify/lib/art.mts), one per mood.
 // It is used when you talk to them there at the time of day it was taken; anywhere else the place and their face are shown.
-const TALKAT={rosa:"diner",kow:"diner",nia:"bar",dex:"docks",marcus:"lake",sal:"pawn",june:"gym",tommy:"garage",lena:"docks",fitz:"court",carol:"bar",reyes:"diner",pike:"diner",theo:"lake",benny:"court",hale:"docks",winnie:"wash",ozzie:"walk",wren:"walk",lu:"market",hutch:"scrap",ines:"marina",crane:"marina",cass:"club",sera:"club",remy:"club",dell:"market",amos:"scrap"};
+const TALKAT={lydia:"vesper",jules:"vesper",silas:"vesper",rosa:"diner",kow:"diner",nia:"bar",dex:"docks",marcus:"lake",sal:"pawn",june:"gym",tommy:"garage",lena:"docks",fitz:"court",carol:"bar",reyes:"diner",pike:"diner",theo:"lake",benny:"court",hale:"docks",winnie:"wash",ozzie:"walk",wren:"walk",lu:"market",hutch:"scrap",ines:"marina",crane:"marina",cass:"club",sera:"club",remy:"club",dell:"market",amos:"scrap"};
 const TALKNIGHT={nia:1,dex:1,lena:1,carol:1,hale:1,lu:1,cass:1,sera:1,remy:1,dell:1};
 function talkPic(k,m){
   if(TALKAT[k]!==S.at||!artUse())return null;
@@ -232,8 +231,9 @@ function artFrame(){
 function photoSet(on){try{localStorage.setItem("shc.photo",on?"1":"0")}catch(e){}if(on)artKick();else{ART.q=[];ART.all=0}}
 // Make every picture now instead of as each is first needed. It lasts until the page is closed.
 function photoAll(){ART.all=1;ART.fails=0;ART.pause=0;ART.tries={};artKick()}
-const ARTNAME={home0:"Your studio, bare",home0f:"Your studio, furnished",home1:"The one-bedroom",home2:"The lake house"};
+const ARTNAME={home0:"Your studio, bare",home0f:"Your studio, furnished",home1:"The one-bedroom",home2:"The lake house","stage-blue":"Jules’s set · Blue spotlight","stage-amber":"Jules’s set · Amber finale","stage-bow":"Jules’s set · Curtain call"};
 function artLabel(k){
+  if(ARTNAME[k])return ARTNAME[k];
   if(PICNAME[k])return PICNAME[k];
   if(/^t-/.test(k)){const [,w,m]=k.split("-");return (P[w]?P[w].n:w)+" · talking"+({up:", happy",down:", worried",cold:", cold"}[m]||"")}
   const [a,b]=k.split("-"),what={day:"day",night:"night",flat:"",up:"happy",down:"worried",cold:"cold",party:"block party",fight:"fight night",race:"race day",boat:"boat show"}[b]||b;
@@ -251,10 +251,10 @@ function photoWall(){
 function photoCard(){
   const n=Object.keys(ART.ready).length,on=photoOn();
   const say=!on?"The drawn city. Switch to Photos for the real thing."
-   :ART.on?(n>=ART.total?"All "+n+" photos are made.":ART.cap?n+" of "+ART.total+" photos made. Today's limit of "+ART.cap+" new photos has been reached, so the rest wait for tomorrow. Anything missing is drawn.":ART.all?n+" of "+ART.total+" photos made. Making the rest now: keep the game open, about "+Math.max(1,Math.ceil((ART.total-n)/14))+" minutes."
-     :n+" of "+ART.total+" photos made. The rest are made as you play: each takes a few seconds, once, and is kept for everyone.")
+   :ART.on?(n>=ART.total?"All "+n+" photos are made.":ART.cap?n+" of "+ART.total+" photos made. Today's limit of "+ART.cap+" new photos has been reached, so the rest wait for tomorrow. Anything missing is drawn."
+     :n+" of "+ART.total+" photos made. The live site generates the rest in the background, with priority for what you're viewing. Anything missing is drawn until its photo is ready.")
    :n?n+" photos. New ones can't be made right now, so anything missing is drawn.":"Photos need the live site and a connection. Until then the city is drawn.";
   return `<section class="card"><h3>${ico("cam")}Pictures<small>${on&&(ART.on||n)?"photos":"drawn"}</small></h3>
 <div class="seg"><button data-x="${xa(()=>photoSet(1))}" aria-pressed="${on}">Photos</button><button data-x="${xa(()=>photoSet(0))}" aria-pressed="${!on}">Drawn</button></div>
-<p class="note">${say}</p>${on&&ART.on&&ART.note&&ART.note.ago<900&&n<ART.total?`<p class="note">The last one didn't come through (${esc(ART.note.why.slice(0,110))}). It will be tried again.</p>`:""}${on&&n?`<button class="go" data-x="${xa(photoWall)}">${ico("cam")}See all ${n}</button>`:""}${on&&ART.on&&!ART.cap&&n<ART.total&&!ART.all?` <button class="go" data-x="${xa(photoAll)}">${ico("bolt")}Make the rest now</button>`:""}</section>`;
+<p class="note">${say}</p>${on&&ART.on&&ART.note&&ART.note.ago<900&&n<ART.total?`<p class="note">The latest photo didn’t come through. It will be tried again.</p>`:""}${on&&n?`<button class="go" data-x="${xa(photoWall)}">${ico("cam")}See all ${n}</button>`:""}${on&&ART.on&&!ART.cap&&n<ART.total&&!ART.all?` <button class="go" data-x="${xa(photoAll)}">${ico("bolt")}Queue missing photos</button>`:""}</section>`;
 }

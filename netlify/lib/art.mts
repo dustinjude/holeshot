@@ -2,7 +2,7 @@
 //
 // The city's places and people were drawn in code (src/city/art.js). This gives each of them a photograph instead. The
 // pictures are made by an image model through Netlify's AI Gateway, which supplies the credentials, so there is no key in
-// this repo. Each picture is made once, the first time a player's screen asks for it, kept in Netlify Blobs, and from then
+// this repo. The scheduled fill or a player's screen requests a picture, which is kept in Netlify Blobs and from then
 // on served like any other image. The drawn art stays as the fallback for anything not made yet.
 //
 // Guard rails, because making a picture spends the site owner's credits:
@@ -17,6 +17,7 @@
 // Both functions (art.mts serves, artmake.mts makes) and the test (tests/art.mjs) use this file. The store and the image
 // model are passed in, so the logic runs in the test without Netlify or the network.
 import { createHash } from "node:crypto";
+import { GoogleGenAI, Modality, type GenerateContentParameters, type GenerateContentResponse } from "@google/genai";
 // The story scenes, one picture each, written out by build.mjs from src/city/lines/*.json (see SCENES below).
 import SCENES from "./scenes.json" with { type: "json" };
 
@@ -28,8 +29,8 @@ export type Spec = { ar: "16:9" | "1:1"; p: string; from?: string; refs?: string
 const LOOK = "A photorealistic documentary photograph that could pass for a real photo taken on location: full-frame camera, 28mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
 const WORLD = "The setting is an invented, gritty, working-class American waterfront city in a warm climate, present day, a little run down.";
 const RULES = "Wide 16:9 frame with the subject across the middle. No people close to the camera and nobody recognizable: at most small, distant figures. No brand names, logos, license plates or watermarks, and no readable text other than a sign named here.";
-const PLOOK = "A photorealistic head-and-shoulders portrait photograph of an invented adult character from a crime drama. Not a real person and not a lookalike of anyone famous. Full-frame camera, 85mm lens at f/2: the face is sharp and the background is soft. Natural light, real skin texture with pores and small flaws, no beauty retouching.";
-const PRULES = "Square frame. The head is centered with the eyes about two fifths of the way down, both shoulders in frame, looking straight into the lens. No hands in frame. No text, logos, name tags or watermarks.";
+const PLOOK = "A photorealistic editorial casting portrait of an invented adult character from a lakeside neo-noir ensemble. Not a real person or celebrity lookalike. Give this character screen presence: flattering soft side light with a catchlight in each eye, intentional grooming that suits their work, a relaxed three-quarter turn and a specific, expressive gaze. Retain their individual features, age, skin texture, and build; no airbrushing, generic model face or plastic skin. Full-frame camera, 85mm at f/2, gentle highlight rolloff and fine film grain.";
+const PRULES = "Square head-and-shoulders frame, eyes about two fifths of the way down, both shoulders inside the frame. No hands, text, logos, name tags or watermarks.";
 
 const place = (what: string, light: string): Spec => ({ ar: "16:9", p: `${LOOK} ${WORLD} ${what} ${light} ${RULES}` });
 // The same place seen again: later in the day, or with something going on. Made by editing the first picture, so the room,
@@ -37,6 +38,8 @@ const place = (what: string, light: string): Spec => ({ ar: "16:9", p: `${LOOK} 
 const again = (from: string, change: string): Spec => ({ ar: "16:9", from, p: `Edit this photograph. Keep the same place, the same camera position and framing, and every fixed thing exactly where it is. ${change} Keep it photorealistic, like a second photo taken from the same spot. ${RULES}` });
 
 const PLACES: Record<string, Spec> = {
+  "vesper-night": place("Inside a restored lakeside supper club called Vesper Pier. A small brass-edged stage and burgundy velvet curtains, Art Deco fixtures, warm table lights, a worn mahogany bar with a brass bell, and broad windows over dark water. No people; a quiet room with a rich history.", "Warm amber practicals on the tables and cool blue reflections at the windows."),
+  "vesper-day": again("vesper-night", "The club is closed in the daytime. Daylight off the lake reflects in the windows. The stage lights are off and there are no customers."),
   // home: the studio bare, the studio once there is furniture in it, the one-bedroom, the house on the lake
   "home0-day": place("Inside a cheap studio apartment above a laundromat: a bare mattress with a rumpled gray blanket on a scuffed wooden floor, two plastic milk crates used as a table with a takeout box on top, a duffel bag, an old cast-iron radiator under a tall window with bent blinds, stained plaster walls and a bare bulb on a cord. Through the window, flat rooftops and power lines.", "Late-morning sun slants through the blinds and stripes the floor."),
   "home0-night": again("home0-day", "Make it night: the bare bulb is on and warm, orange streetlight comes through the blinds, and the rooftops outside are dark with a few lit windows. No neon signs, shop signs or lettering of any kind are visible outside."),
@@ -100,6 +103,16 @@ const PLACES: Record<string, Spec> = {
   "walk-night": again("walk-day", "Make it night: the strings of bulbs are lit, the arcade glows in many colours, the lake is black with a few distant lights on it, and the planks shine a little."),
   "marina-day": place("A private yacht club marina on a wide, flat lake in a hot Southern city, with live oaks behind the clubhouse: floating docks lined with white motor yachts and sailboats, a fuel dock, coiled lines and white fenders, a two-storey white clubhouse with a wide deck and blue umbrellas, a flagpole with a plain blue pennant, and calm green water.", "Clear morning light."),
   "marina-night": again("marina-day", "Make it night: the clubhouse windows and its deck are lit warm, small lamps glow along the docks, the yachts are pale shapes with a few cabin lights, and the water is black and still."),
+  "pier-day": again("pier-night", "Make it daytime: sun glints off the lake, the string lights are off and the farther shoreline is clearly visible."),
+  "rest-day": again("rest-night", "Make it daytime: sunlight filters through the windows onto the tablecloths and the candles are unlit."),
+  "truck-day": again("truck-night", "Make it daytime: the street is lit by the sun, the serving window is open and the strings of bulbs are switched off."),
+  "roof-day": again("roof-night", "Make it daytime: afternoon sun falls across the chairs and power lines are visible against the hazy sky."),
+  "river-day": again("river-night", "Make it daytime: cool sunlight and reflected sky show the overgrown banks and the underside of the bridge."),
+  "county-night": again("county-day", "It is after midnight. The cell is still empty, lit by a single caged light and a dim corridor beyond the door."),
+  "boat-day": again("boat-night", "Make it daytime: moving patches of reflected water light come in through the portholes."),
+  "office-night": again("office-day", "Make it night: the windows are dark and a few desk lamps light the quiet office."),
+  "alley-day": again("alley-night", "Make it daytime: the pavement is still damp and reflected daylight brings out details in the brickwork."),
+  "apt-day": again("apt-night", "Make it daytime: soft daylight filters through the windows, with the lamps switched off."),
 };
 
 // ---- the people ----
@@ -135,6 +148,9 @@ const PEOPLE: Record<string, Sitter> = {
   remy: { g: "him", moods: true, who: "a big, heavyset man of 45 with light brown skin, a shaved head, a thick black handlebar mustache, and a purple brocade vest over a black shirt", face: "a showman's knowing look, one eyebrow up, mouth closed", behind: "a red velvet rope and the lit doorway of a nightclub at night" },
   dell: { g: "him", moods: true, who: "a wiry white man of 38 with a sandy buzz cut, pale gray eyes, a nose that was broken once, two days of stubble, and a gray suit jacket over a white undershirt", face: "still and watchful, giving nothing away", behind: "the bare bulbs of a night market, far out of focus" },
   amos: { g: "him", moods: true, who: "a Black man of 56 with a short graying beard, tired, kind eyes behind wire-rimmed glasses, and a worn denim jacket over a gray henley shirt", behind: "the side of an old camper van parked in a scrapyard" },
+  lydia: { g: "her", moods: true, who: "a confident woman of 47 with warm brown skin, a precise dark bob with a silver streak, gold studs, and a tailored plum jacket over a cream blouse", face: "composed, with a trace of dry amusement", behind: "the amber table lamps and dark wood at Vesper Pier" },
+  jules: { g: "her", moods: true, who: "a magnetic woman of 29 with copper-brown curls, freckles, small gold hoops, and a finely tailored berry jacket over a black crew neck", face: "alert and playful, as if deciding whether to let you in on a joke", up: "a quick, crooked grin that reaches her eyes", behind: "the soft blue light at the stage door at Vesper Pier" },
+  silas: { g: "him", moods: true, who: "a quietly charismatic Black man of 53 with a shaved head, closely kept goatee, and a deep teal work shirt", face: "steady, with an almost imperceptible smile", behind: "the dark lake and brass railing at Vesper Pier" },
   reyes: { g: "her", moods: true, who: "a Latina woman of 34 with dark hair in a low bun under a peaked police cap with a plain metal badge that has no words on it, wearing a dark navy police uniform shirt", face: "stern and by the book", behind: "a city street at dusk with red and blue lights" },
   vance: { g: "him", who: "a pale white man of 48 with neat dark hair, clean-shaven, wearing a camel overcoat over a black turtleneck", face: "calm and cold, faintly amused", behind: "a foggy freight dock at dusk" },
   carol: { g: "her", moods: true, who: "a white woman of 61 with a gray bob haircut, wearing a white dress shirt, a black bow tie and a burgundy vest, the clothes of a card dealer", face: "stony, giving nothing away", behind: "a dim back room and a green felt card table" },
@@ -154,6 +170,8 @@ export const MOODS: Record<string, string> = {
 // panel says. build.mjs picks the panel and writes scenes.json: {key: {from, who: [[person, mood]], what, night}}. The player
 // is never in the picture: the camera is their eyes.
 const SLOOK = "A photorealistic film still from a crime drama, shot on location: full-frame cinema camera, 35mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
+const CUTLOOK = "A photorealistic still from a lakeside neo-noir film: motivated practical lighting, carefully composed depth, fine film grain and readable faces. Frame for the scene's focal action, not a cast lineup. Capture a specific gesture or exchange of looks. No visible titles, captions, or watermarks.";
+const COVERAGE = ["Use a medium reaction shot from a plausible position, focusing on the person whose expression changes.", "Frame the exchange with a medium two-shot if there are two people; otherwise use a close profile with the location still legible behind it.", "Favor a low, wide frame or a detail in the foreground that matters to this beat; keep the characters in context."];
 const SRULES = "Wide 16:9 frame.";
 const LEGACY_SCENE_SUFFIX = "Everyone in the picture is an invented adult, fully clothed, and nothing in it is sexual or suggestive. Not a real person and not a lookalike of anyone famous. No brand names, logos, license plates or watermarks, and no readable text other than a sign already in the place. Wide 16:9 frame.";
 const FEEL: Record<string, string> = { up: "warm and smiling", flat: "calm, a little guarded", down: "worried and worn out", cold: "cold and hostile" };
@@ -194,6 +212,9 @@ const TALK: Record<string, { from: string; doing: string }> = {
   remy: { from: "club-night", doing: "sitting on a tall stool beside a red velvet rope just inside the door, with a hand clicker and a clipboard" },
   dell: { from: "market-night", doing: "sitting alone at a folding table at the edge of the market with a paper cup of coffee, his back to a concrete pillar" },
   amos: { from: "scrap-day", doing: "sitting on the step of an old white camper van with a welding mask pushed up on his head and a closed black book on his knee" },
+  lydia: { from: "vesper-night", doing: "closing a worn ledger at the mahogany bar, the brass bell near her elbow" },
+  jules: { from: "vesper-night", doing: "sitting just offstage with a paper notebook of routines, marking a break with two fingers" },
+  silas: { from: "vesper-night", doing: "resting beside the door with a screwdriver on the table, checking the latch he just repaired" },
 };
 
 export const CATALOG: Record<string, Spec> = { ...PLACES };
@@ -209,6 +230,12 @@ for (const [k, t] of Object.entries(TALK)) {
   for (const [m, look] of Object.entries(MOODS))
     CATALOG["t-" + k + "-" + m] = { ar: "16:9", from: "t-" + k + "-flat", p: `Edit this film still. It must stay the same place and the same invented person: the same face, age, skin, hair, clothes, pose, framing and light. Change only the expression: ${m === "up" && s.up || look}. Keep it photorealistic, like the next frame from the same camera. ${SRULES}` };
 }
+CATALOG["stage-blue"] = { ar: "16:9", from: "vesper-night", refs: ["jules-flat"],
+  p: `${CUTLOOK} Wide opening shot of the stage from the middle of the room in picture one. The adult performer in picture two, Jules, holds still in a cold blue spotlight as a trumpeter waits in the wings. Keep her face and copper curls; she wears a berry sequined jacket over a black fitted dance top and tailored trousers. No visible audience faces. ${SRULES}` };
+CATALOG["stage-amber"] = { ar: "16:9", from: "stage-blue", refs: ["jules-flat"],
+  p: `${CUTLOOK} Medium-wide shot from a slightly lower seat in the same room a few seconds later. Jules finishes a dance turn on one heel under amber light. Her sequined jacket is sliding across the stage, and she is wearing the same black dance top and tailored trousers as in the opening shot. Keep her face and hair consistent with picture two. ${SRULES}` };
+CATALOG["stage-bow"] = { ar: "16:9", from: "stage-amber", refs: ["jules-flat"],
+  p: `${CUTLOOK} A waist-up reaction shot from a front-row seat in the same room. The performer from picture two in the same dance clothes lets out a crooked grin and sweeps a small bow as the warm house lights come up. The applause is implied by the out-of-focus silhouettes at the edges. ${SRULES}` };
 const person = ([k, m]: [string, string], i: number) => `The ${["first", "second", "third"][i]} person is the one in picture ${i + 2}: keep exactly the same face, age, skin, hair and clothes; here ${PEOPLE[k].g === "her" ? "she" : "he"} looks ${FEEL[m] || FEEL.flat}.`;
 // establishing shots first, so that every picture comes after the one it is made from
 for (const [key, sc] of Object.entries(SC).sort((a, b) => +!!a[1].of - +!!b[1].of)) {
@@ -217,17 +244,18 @@ for (const [key, sc] of Object.entries(SC).sort((a, b) => +!!a[1].of - +!!b[1].o
   if (!CATALOG[sc.from] || sc.of && !SC[sc.of]) continue;
   const people = who.map(person).join(" ") || "None of the city's regulars is in this shot.";
   const refs = who.map(([k]) => k + "-flat");
+  const coverage = COVERAGE[parseInt(key.slice(2), 16) % COVERAGE.length];
   // the establishing shot of a scene is made from the place; a later panel is made from that shot, so the scene holds together
   CATALOG[key] = !sc.of
     ? { ar: "16:9", from: sc.from, refs,
-      p: `${SLOOK} ${WORLD} The place is the one in the first picture: keep it the same place, seen from a natural angle, ${sc.night ? "at night" : "by day"}. ${people} ${EYES} Anyone else the words mention is drawn as they describe. What is happening: ${sc.what} ${SRULES}` }
+      p: `${CUTLOOK} ${WORLD} Establish the geography in a wide or medium-wide shot, with the place in the first picture seen from a natural angle ${sc.night ? "at night" : "by day"}. ${people} ${EYES} Anyone else the words mention is drawn as they describe. What is happening: ${sc.what} ${SRULES}` }
     : { ar: "16:9", from: sc.of, refs,
-      p: `${SLOOK} Make another shot from the same scene as the first picture, a little later: the same place, the same time of day and light, and anyone who appears in both wearing the same clothes. The camera may have moved. ${people} ${EYES} Anyone else the words mention is drawn as they describe. Someone who is in the first picture but not in these words has left. What is happening now: ${sc.what} ${SRULES}` };
+      p: `${CUTLOOK} Make another shot from the same scene as the first picture, a little later: the same place, the same time of day and light, and anyone who appears in both wearing the same clothes. Change camera distance or angle from the first picture. ${coverage} ${people} ${EYES} Anyone else the words mention is drawn as they describe. Someone who is in the first picture but not in these words has left. What is happening now: ${sc.what} ${SRULES}` };
 }
 
 // Tags follow the individual picture's prompt and references. Preserve existing tags across the global scene suffix change
 // so already paid-for photos still load. VER changes every tag at once.
-const VER = "1";
+const VER = "2";
 const TAGS: Record<string, string> = {};
 export function tagOf(key: string): string {
   if (!Object.hasOwn(CATALOG, key)) throw new Error("no such picture: " + key);
@@ -250,53 +278,56 @@ export class GenError extends Error {
   constructor(msg: string, soft = false, wait = 0) { super(msg); this.soft = soft; this.wait = wait; }
 }
 
-const RESPONSE_MODEL = "gpt-5.4-mini";
-const IMAGE_MODEL = "gpt-image-2.5-flare";
+const IMAGE_MODEL = "gemini-3.1-flash-image";
 type Env = (k: string) => string | undefined;
-export const gateway = (env: Env) => !!(env("OPENAI_BASE_URL") && env("OPENAI_API_KEY"));
+export const gateway = (env: Env) => !!(env("NETLIFY_AI_GATEWAY_URL") && env("NETLIFY_AI_GATEWAY_KEY"));
 export const enabled = (env: Env) => gateway(env) && (env("HS_ART") || "").toLowerCase() !== "off";
-// A day's limit on new pictures, so that a burst of players, or one press of "Make the rest now", cannot empty the account
-// in an afternoon: that took the whole site down once (Nov 29 2026). HS_ART_DAILY sets it; 0 means no limit. The day is UTC.
+// A day's limit shared by queued photos and direct player requests. HS_ART_DAILY sets it; 0 means no limit. The day is UTC.
 export const dailyCap = (env: Env) => { const n = parseInt(env("HS_ART_DAILY") || "", 10); return Number.isFinite(n) && n >= 0 ? n : 150; };
 const dayKey = (now: number) => "day/" + new Date(now).toISOString().slice(0, 10);
 const spent = async (store: any, now: number): Promise<number> => +((await store.get(dayKey(now), { type: "json" }))?.n || 0);
+async function changeSpent(store: any, now: number, delta: 1 | -1, cap = 0) {
+  const key = dayKey(now);
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const current = await store.getWithMetadata(key, { type: "json" });
+    const count = Math.max(0, Number(current?.data?.n) || 0);
+    if (delta > 0 && cap && count >= cap) return "capped";
+    if (delta < 0 && !count) return "ok";
+    const opts = current ? { onlyIfMatch: current.etag } : { onlyIfNew: true };
+    if ((await store.setJSON(key, { n: count + delta }, opts)).modified) return "ok";
+  }
+  return "busy";
+}
 
-export function openai(env: Env, fetchFn: typeof fetch = fetch): Gen {
-  const url = (env("OPENAI_BASE_URL") || "").replace(/\/+$/, "").replace(/\/v1$/, "") + "/v1/responses";
+export function imageGenerator(env: Env, generate?: (params: GenerateContentParameters) => Promise<GenerateContentResponse>): Gen {
   return async (spec, base, refs) => {
     const images = [...(base ? [base] : []), ...(refs || [])].map(image => ({
-      type: "input_image", detail: "auto", image_url: `data:${image.type};base64,${Buffer.from(image.data).toString("base64")}`,
+      inlineData: { mimeType: image.type, data: Buffer.from(image.data).toString("base64") },
     }));
-    let response: Response;
+    let response: GenerateContentResponse;
     try {
-      response = await fetchFn(url, {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${env("OPENAI_API_KEY") || ""}` },
-        body: JSON.stringify({
-          model: RESPONSE_MODEL,
-          store: false,
-          input: [{ role: "user", content: [{ type: "input_text", text: spec.p }, ...images] }],
-          tools: [{ type: "image_generation", model: IMAGE_MODEL, action: base ? "edit" : "generate",
-            size: spec.ar === "1:1" ? "1024x1024" : "1536x864", quality: "medium", output_format: "jpeg" }],
-          tool_choice: { type: "image_generation" },
-          parallel_tool_calls: false,
-        }),
-        signal: AbortSignal.timeout(120_000),
+      const models = generate ? undefined : new GoogleGenAI({
+        apiKey: env("NETLIFY_AI_GATEWAY_KEY"),
+        httpOptions: { baseUrl: env("NETLIFY_AI_GATEWAY_URL")?.replace(/\/+$/, ""), timeout: 120_000 },
+      }).models;
+      response = await (generate || ((params) => models!.generateContent(params)))({
+        model: IMAGE_MODEL,
+        contents: [{ role: "user", parts: [{ text: spec.p }, ...images] }],
+        config: { responseModalities: [Modality.IMAGE], imageConfig: { aspectRatio: spec.ar, imageSize: "1K" } },
       });
-    } catch { throw new GenError("no answer from the gateway", true, 30); }
-    if (response.status === 429) throw new GenError("the gateway is rate-limited", true, 60);
-    if (!response.ok) {
-      throw new GenError(`gateway ${response.status} from ${IMAGE_MODEL}`, true, response.status < 500 ? 600 : 120);
+    } catch (error) {
+      const status = Number((error as { status?: number })?.status);
+      if (status === 429) throw new GenError("the gateway is rate-limited", true, 60);
+      if (status >= 400 && status < 600) throw new GenError(`gateway ${status} from ${IMAGE_MODEL}`, true, status < 500 ? 600 : 120);
+      throw new GenError("no answer from the gateway", true, 30);
     }
-    const result = await response.json().catch(() => null);
-    const picture = Array.isArray(result?.output) && result.output.find(item =>
-      item?.type === "image_generation_call" && typeof item.result === "string" && item.result);
-    if (!picture) throw new GenError("no picture came back from OpenAI");
-    const data = new Uint8Array(Buffer.from(picture.result, "base64"));
-    if (data.length < 2000 || data[0] !== 0xff || data[1] !== 0xd8 || data[2] !== 0xff) {
-      throw new GenError("OpenAI returned an invalid JPEG");
-    }
-    return { type: "image/jpeg", data, model: IMAGE_MODEL };
+    const picture = response.candidates?.flatMap(candidate => candidate.content?.parts || []).find(part => part.inlineData?.data)?.inlineData;
+    if (!picture?.data) throw new GenError("no picture came back from the gateway");
+    const data = Buffer.from(picture.data, "base64");
+    const jpeg = data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff;
+    const png = data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+    if (data.length < 2000 || !(jpeg || png)) throw new GenError("the gateway returned an invalid image");
+    return { type: jpeg ? "image/jpeg" : "image/png", data, model: IMAGE_MODEL };
   };
 }
 
@@ -335,6 +366,21 @@ export async function manifest(store: any, on: boolean, now = Date.now(), cap = 
     ...(note && now - note.t < 36e5 ? { note: { key: String(note.key), why: String(note.why), ago: Math.round((now - note.t) / 1000) } } : {}) };
 }
 
+export async function nextPhoto(store: any, now: number, cap: number) {
+  if (cap && await spent(store, now) >= cap) return;
+  const note = await store.get("note", { type: "json" });
+  if (note?.retryAt > now) return;
+  const status = await manifest(store, true, now) as { ready: Record<string, string>; rest: string[]; busy: string[]; gone: string[] };
+  const pending = new Set(status.rest), unavailable = new Set([...status.busy, ...status.gone]);
+  const first = ["vesper-night", "jules-flat", "stage-blue", "stage-amber", "stage-bow", "lydia-flat", "silas-flat"];
+  return [...first, ...status.rest].find(key => {
+    if (!pending.has(key) || unavailable.has(key)) return false;
+    if (note?.key === key && now - note.t < 5 * 60_000) return false;
+    const spec = CATALOG[key];
+    return (!spec.from || status.ready[spec.from]) && (spec.refs || []).every(ref => status.ready[ref]);
+  });
+}
+
 // One picture, for the address /api/art/<tag>/<picture>. Null if there is no such picture or it has not been made.
 export async function fetchImg(store: any, tag: string, key: string): Promise<{ data: ReadableStream; type: string } | null> {
   if (!Object.hasOwn(CATALOG, key) || tagOf(key) !== tag) return null;
@@ -367,8 +413,6 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
   const base = spec.from ? need.shift() : undefined;
   const fail = await store.get("fail/" + id, { type: "json" });
   if (fail && fail.n >= STRIKES && now - fail.t < REST_MS) return out(410, { error: "gone" });
-  // the day's limit: nothing more is made today, and the city is told so it stops asking
-  if (d.cap && await spent(store, now) >= d.cap) return out(200, { ok: false, wait: 3600, capped: true });
   // one maker at a time: the lock is taken only if nobody holds it, or if the holder is long past the time a function may run
   const mine = { t: now };
   let took = (await store.setJSON("lock/" + id, mine, { onlyIfNew: true })).modified;
@@ -378,19 +422,27 @@ export async function make(key: string, d: { store: any; gen: Gen; on: boolean; 
     took = cur ? (await store.setJSON("lock/" + id, mine, { onlyIfMatch: cur.etag })).modified : (await store.setJSON("lock/" + id, mine, { onlyIfNew: true })).modified;
     if (!took) return out(200, { ok: false, wait: 8 });
   }
+  let reserved = false;
   try {
+    if (await store.getMetadata("img/" + id)) return out(200, { ok: true, key, tag });
+    const reservation = await changeSpent(store, now, 1, d.cap);
+    if (reservation !== "ok") return reservation === "capped"
+      ? out(200, { ok: false, wait: 3600, capped: true }) : out(200, { ok: false, wait: 8 });
+    reserved = true;
     const img = await d.gen(spec, base, need.length ? need : undefined);
     const bytes = img.data.buffer.slice(img.data.byteOffset, img.data.byteOffset + img.data.byteLength) as ArrayBuffer;   // Blobs takes an ArrayBuffer
     await store.set("img/" + id, bytes, { metadata: { type: img.type, model: img.model || "", at: new Date(now).toISOString() }, onlyIfNew: true });
-    await store.setJSON(dayKey(now), { n: await spent(store, now) + 1 }).catch(() => {});   // counted against the day's limit
     return out(200, { ok: true, key, tag, made: true });
   } catch (e: any) {
+    if (!reserved) throw e;
     const soft = e instanceof GenError && e.soft;
     console.error("art: " + key + " failed:", e?.message || e);
     // the latest failure is kept where the list of pictures can show it, so a fault can be read without the function logs
-    await store.setJSON("note", { t: now, key, why: String(e?.message || e).slice(0, 200) }).catch(() => {});
-    if (soft) return out(200, { ok: false, wait: e.wait || 60 });
-    await store.setJSON(dayKey(now), { n: await spent(store, now) + 1 }).catch(() => {});   // an answer with no picture in it was paid for too
+    await store.setJSON("note", { t: now, key, why: String(e?.message || e).slice(0, 200), ...(soft ? { retryAt: now + (e.wait || 60) * 1000 } : {}) }).catch(() => {});
+    if (soft) {
+      await changeSpent(store, now, -1).catch(() => {});
+      return out(200, { ok: false, wait: e.wait || 60 });
+    }
     const n = fail && now - fail.t < REST_MS ? fail.n + 1 : 1;
     await store.setJSON("fail/" + id, { n, t: now, why: String(e?.message || e).slice(0, 200) });
     return n >= STRIKES ? out(410, { error: "gone" }) : out(200, { ok: false, wait: 20 * n });

@@ -2,7 +2,7 @@
 // and what their prompts must and must not say, that each picture is made once and kept, that an edited picture waits for the
 // one it is made from, that a lock stops two makers, that failures stop being retried, and the call to the image model.
 //   npm run test:art
-import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, openai, enabled, GenError, dailyCap} from '../netlify/lib/art.mts';
+import {CATALOG, MOODS, tagOf, make, makeAll, manifest, fetchImg, imageGenerator, enabled, GenError, dailyCap, nextPhoto} from '../netlify/lib/art.mts';
 const fail = [];
 const check = (ok, what) => { if (!ok) fail.push(what); console.log((ok ? '  ok   ' : '  FAIL ') + what); };
 
@@ -43,29 +43,44 @@ const model = (how = {}) => {
 };
 
 console.log('The list');
-const keys = Object.keys(CATALOG), scenes = keys.filter(k => /^x-/.test(k)), talks = keys.filter(k => /^t-/.test(k)), places = keys.filter(k => CATALOG[k].ar === '16:9' && !/^[xt]-/.test(k)), faces = keys.filter(k => CATALOG[k].ar === '1:1');
-const TOTAL = 165 + talks.length + scenes.length;
-check(keys.length === TOTAL && places.length === 50 && faces.length === 115 && talks.length === 112, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${talks.length} of conversations, ${scenes.length} story panels`);
-check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
+const keys = Object.keys(CATALOG), scenes = keys.filter(k => /^x-/.test(k)), talks = keys.filter(k => /^t-/.test(k)), places = keys.filter(k => CATALOG[k].ar === '16:9' && !/^(x-|t-|stage-)/.test(k)), faces = keys.filter(k => CATALOG[k].ar === '1:1');
+const stage = ['stage-blue', 'stage-amber', 'stage-bow'], TOTAL = 192 + talks.length + scenes.length;
+check(keys.length === TOTAL && places.length === 62 && faces.length === 127 && talks.length === 124, `${TOTAL} pictures: ${places.length} of places, ${faces.length} of people, ${talks.length} of conversations, ${scenes.length} story panels and ${stage.length} show shots`);
+check(['home0', 'home0f', 'home1', 'home2', 'diner', 'court', 'bar', 'pawn', 'garage', 'docks', 'gym', 'lake', 'wash', 'scrap', 'market', 'club', 'walk', 'marina', 'vesper'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every place, and every home, by day and by night');
 check(['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'].every(p => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[p + '-' + m])), 'each of the twenty-eight people of the city has a picture for every mood');
-check(['pier', 'rest', 'truck', 'roof', 'river', 'alley', 'apt', 'boat'].every(p => CATALOG[p + '-night']) && CATALOG['county-day'] && CATALOG['office-day'], 'every backdrop for dates and missions has a picture');
+check(['pier', 'rest', 'truck', 'roof', 'river', 'alley', 'apt', 'boat', 'county', 'office'].every(p => CATALOG[p + '-day'] && CATALOG[p + '-night']), 'every backdrop for dates and missions has a day and night picture');
 check(keys.every(k => !CATALOG[k].from || CATALOG[CATALOG[k].from]) && keys.every(k => /^[a-f0-9]{10}$/.test(tagOf(k))), 'every edited picture names one that exists, and every picture has a tag');
 check(new Set(keys.map(tagOf)).size > 40 && tagOf('diner-night') !== tagOf('diner-day') && tagOf('rosa-up') !== tagOf('nia-up'), 'tags differ between pictures, and an edit of one person is not an edit of another');
 check(keys.every(k => /^[a-z0-9-]{3,24}$/.test(k)), 'names are safe to put in an address');
 check([...talks, ...scenes].every(k => CATALOG[k].p.endsWith('Wide 16:9 frame.') && !/fully clothed|nothing in it is sexual or suggestive/.test(CATALOG[k].p)), 'scene prompts keep the framing without imposing a blanket content rule');
-check(tagOf('diner-day') === '5fdf4567d6' && tagOf('t-nia-flat') === '05323874a6' && tagOf('t-nia-up') === 'fda9d5623f', 'previously saved photos retain their tags after the prompt policy change');
+check(tagOf('diner-day') !== '5fdf4567d6' && tagOf('t-nia-flat') !== '05323874a6' && tagOf('t-nia-up') !== 'fda9d5623f', 'the new photo library replaces old assets without reusing the old cache tags');
+check(['lydia', 'jules', 'silas'].every(k => ['flat', ...Object.keys(MOODS)].every(m => CATALOG[k + '-' + m])) && CATALOG['vesper-night'], 'Vesper Pier and all three characters have photo references');
+check(stage.every((k, i) => CATALOG[k].from === (stage[i-1] || 'vesper-night') && CATALOG[k].refs.join() === 'jules-flat'), 'all three shots in the set use Jules and preserve stage continuity');
 const firsts = faces.filter(k => /-flat$/.test(k));
 check(firsts.every(k => { const a = /\bof (\d\d)\b/.exec(CATALOG[k].p); return a && +a[1] >= 25 && /invented adult/.test(CATALOG[k].p) && /Not a real person/.test(CATALOG[k].p); }), 'every person is an invented adult with a stated age of 25 or more');
 check(faces.filter(k => CATALOG[k].from).every(k => /same invented person/.test(CATALOG[k].p) && /Change only the expression/.test(CATALOG[k].p) && CATALOG[k].from === k.split('-')[0] + '-flat'), 'a mood is an edit of the same person that changes only the expression');
 check(places.every(k => /nobody recognizable/.test(CATALOG[k].p)), 'no place shows a recognizable person');
 check(scenes.every(k => { const s = CATALOG[k]; return s.ar === '16:9' && (places.includes(s.from) || scenes.includes(s.from) && places.includes(CATALOG[s.from].from)) && s.refs.length <= 3 && !s.refs.includes('crew-flat') && s.refs.every(r => /-flat$/.test(r) && CATALOG[r]) && /who is not in the picture/.test(s.p); }), 'a story panel uses its place or establishing shot and character portraits, with the player out of shot');
 check(scenes.some(k => scenes.includes(CATALOG[k].from)) && scenes.filter(k => scenes.includes(CATALOG[k].from)).every(k => /same scene as the first picture/.test(CATALOG[k].p) && keys.indexOf(CATALOG[k].from) < keys.indexOf(k)), 'a later panel is another shot of the same scene, listed after the shot it is made from');
-const people28 = ['rosa', 'nia', 'dex', 'marcus', 'sal', 'june', 'tommy', 'kow', 'lena', 'fitz', 'carol', 'reyes', 'pike', 'theo', 'benny', 'hale', 'winnie', 'ozzie', 'wren', 'lu', 'hutch', 'ines', 'crane', 'cass', 'sera', 'remy', 'dell', 'amos'];
-check(people28.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }),
-  'each of the twenty-eight has a conversation picture where they usually are, made from the place and their portrait, and one per mood edited from it');
+const people = firsts.filter(k => CATALOG[k.replace(/-flat$/, '-up')]).map(k => k.replace(/-flat$/, ''));
+check(people.length === 31 && people.every(p => { const f = CATALOG['t-' + p + '-flat']; return f && places.includes(f.from) && f.refs.join() === p + '-flat' && /who is not in the picture/.test(f.p) && Object.keys(MOODS).every(m => { const c = CATALOG['t-' + p + '-' + m]; return c && c.from === 't-' + p + '-flat' && /Change only the expression/.test(c.p); }); }),
+  'all thirty-one characters have conversation photos and their own mood variants');
 check(scenes.every(k => !CATALOG[k].refs.length || tagOf(k) !== tagOf(CATALOG[k].refs[0])), 'a scene has its own tag, which follows its portraits');
 
 console.log('Making and keeping');
+{
+  const store = new Store(), gen = model({slow: 20}), now = Date.UTC(2026, 10, 29);
+  check(await nextPhoto(store, now, 1) === 'vesper-night', 'background fill prioritizes Vesper Pier without starting an edit before its references exist');
+  const batch = await Promise.all(['vesper-night', 'jules-flat'].map(key => make(key, {store, gen, on: true, cap: 1, now})));
+  check(gen.calls.length === 1 && batch.filter(result => result.body.capped).length === 1 && !(await nextPhoto(store, now, 1)), 'overlapping requests for different photos cannot pass the daily limit');
+  await make('vesper-night', {store, gen, on: true, now});
+  await make('jules-flat', {store, gen, on: true, now});
+  check(await nextPhoto(store, now, 100) === 'stage-blue', 'background fill queues the first show shot when its references are ready');
+  const limited = model({err: new GenError('rate limit', true, 60)});
+  await make('stage-blue', {store, gen: limited, on: true, now});
+  const counts = await manifest(store, true, now, 100);
+  check(counts.today.n === 2 && !(await nextPhoto(store, now, 100)), 'soft failures release the reserved slot and briefly pause background requests');
+}
 let st = new Store(), g = model(), r;
 r = await make('diner-day', {store: st, gen: g, on: false});
 check(r.status === 503 && r.body.error === 'off' && !g.calls.length, 'switched off: nothing is made');
@@ -156,49 +171,47 @@ const m = await manifest(st, true);
 check(m.on === true && m.total === TOTAL && Object.keys(m.ready).sort().join() === 'diner-day,nia-flat' && m.ready['diner-day'] === tagOf('diner-day') && !m.busy.length && !m.gone.length, 'the list of what exists holds only pictures with their current tag');
 check(m.rest.length === TOTAL - 2 && !m.rest.includes('diner-day') && m.rest.every(k => !CATALOG[k].from || m.ready[CATALOG[k].from] || m.rest.indexOf(CATALOG[k].from) < m.rest.indexOf(k)), 'and names every picture still to make, each after the one it is edited from');
 const hit = await fetchImg(st, tagOf('nia-flat'), 'nia-flat');
-check(hit && hit.type === 'image/png' && (await new Response(hit.data).text()).startsWith('PIC A photorealistic head'), 'a picture is served with its type');
+check(hit && hit.type === 'image/png' && (await new Response(hit.data).text()).startsWith('PIC ' + CATALOG['nia-flat'].p.slice(0, 40)), 'a picture is served with its type');
 check(await fetchImg(st, '0000000000', 'diner-day') === null && await fetchImg(st, tagOf('rosa-flat'), 'rosa-flat') === null && await fetchImg(st, 'abc', 'constructor') === null, 'an old tag, a picture not made yet and a made-up name all get nothing');
 
 console.log('The call to the image model');
 const env = o => k => o[k];
-const E = {OPENAI_BASE_URL: 'https://gw.example/openai', OPENAI_API_KEY: 'test-key'};
-check(enabled(env(E)) && !enabled(env({...E, HS_ART: 'off'})) && !enabled(env({...E, HS_ART: 'OFF'})) && !enabled(env({OPENAI_API_KEY: 'test-key'})) && !enabled(env({OPENAI_BASE_URL: E.OPENAI_BASE_URL})), 'making needs the OpenAI gateway, and HS_ART=off stops it');
+const E = {NETLIFY_AI_GATEWAY_URL: 'https://gw.example', NETLIFY_AI_GATEWAY_KEY: 'test-key'};
+check(enabled(env(E)) && !enabled(env({...E, HS_ART: 'off'})) && !enabled(env({...E, HS_ART: 'OFF'})) && !enabled(env({NETLIFY_AI_GATEWAY_KEY: 'test-key'})) && !enabled(env({NETLIFY_AI_GATEWAY_URL: E.NETLIFY_AI_GATEWAY_URL})), 'making needs the gateway, and HS_ART=off stops it');
 const jpeg = Buffer.from(bytes('IMAGE'));
 jpeg.set([0xff, 0xd8, 0xff]);
-const good = () => Response.json({output: [{type: 'message'}, {type: 'image_generation_call', result: jpeg.toString('base64')}]});
+const picture = data => ({candidates: [{content: {parts: [{text: 'finished'}, {inlineData: {data: data.toString('base64')}}]}}]});
 const calls = [];
-const mockFetch = async (url, init) => { calls.push({url, init, body: JSON.parse(init.body)}); return good(); };
-const img = await openai(env(E), mockFetch)(CATALOG['diner-day']);
+const generate = async params => { calls.push(params); return picture(jpeg); };
+const img = await imageGenerator(env(E), generate)(CATALOG['diner-day']);
 const wide = calls[0];
-check(wide.url === 'https://gw.example/openai/v1/responses' && wide.init.headers.authorization === 'Bearer test-key' && wide.init.method === 'POST', 'the request goes to the OpenAI Responses endpoint on the gateway');
-check(wide.body.model === 'gpt-5.4-mini' && wide.body.store === false && wide.body.tool_choice.type === 'image_generation' && wide.body.parallel_tool_calls === false && wide.body.tools.length === 1, 'the request calls only the image tool and does not store the response');
-check(wide.body.tools[0].action === 'generate' && wide.body.tools[0].size === '1536x864' && wide.body.tools[0].output_format === 'jpeg' && wide.body.input[0].content.length === 1 && wide.body.input[0].content[0].text === CATALOG['diner-day'].p, 'a landscape photo uses exact 16:9 framing with the catalog prompt');
-check(!('moderation' in wide.body.tools[0]), 'image generation uses OpenAI’s default moderation');
-check(img.type === 'image/jpeg' && Buffer.from(img.data).equals(jpeg) && img.model === 'gpt-image-2.5-flare' && wide.body.tools[0].model === img.model, 'the image call result is decoded and tagged with the image model');
+check(wide.config.responseModalities.join() === 'IMAGE' && wide.config.imageConfig.aspectRatio === '16:9' && wide.contents[0].parts[0].text === CATALOG['diner-day'].p, 'a landscape photo uses the landscape ratio with the catalog prompt');
+check(img.type === 'image/jpeg' && Buffer.from(img.data).equals(jpeg) && img.model === 'gemini-3.1-flash-image' && wide.model === img.model, 'the image call result is decoded and tagged with the image model');
 const base = {type: 'image/png', data: bytes('BASE')}, ref = {type: 'image/jpeg', data: bytes('REF')};
-await openai(env({...E, OPENAI_BASE_URL: E.OPENAI_BASE_URL + '/v1/'}), mockFetch)(CATALOG['rosa-up'], base, [ref]);
-const edit = calls[1], content = edit.body.input[0].content;
-check(edit.url === wide.url && edit.body.tools[0].action === 'edit' && edit.body.tools[0].size === '1024x1024', 'square edits use the same endpoint even when the gateway base already contains /v1');
-check(content.length === 3 && content[0].text === CATALOG['rosa-up'].p && [base, ref].every((image, index) => content[index + 1].type === 'input_image' && content[index + 1].image_url === `data:${image.type};base64,${Buffer.from(image.data).toString('base64')}`), 'the base image precedes the references and each keeps its own MIME type');
+await imageGenerator(env(E), generate)(CATALOG['rosa-up'], base, [ref]);
+const edit = calls[1], content = edit.contents[0].parts;
+check(edit.config.imageConfig.aspectRatio === '1:1' && content.length === 3 && content[0].text === CATALOG['rosa-up'].p && [base, ref].every((image, index) => content[index + 1].inlineData.mimeType === image.type && content[index + 1].inlineData.data === Buffer.from(image.data).toString('base64')), 'square edits preserve the reference order and MIME type');
 
-const threw = async answer => { try { await openai(env(E), answer)(CATALOG['diner-day']); return null; } catch (e) { return e; } };
-let e = await threw(() => new Response('slow down', {status: 429}));
+const threw = async answer => { try { await imageGenerator(env(E), answer)(CATALOG['diner-day']); return null; } catch (e) { return e; } };
+const providerError = status => () => { throw Object.assign(new Error('upstream diagnostic'), {status}); };
+let e = await threw(providerError(429));
 check(e instanceof GenError && e.soft && e.wait === 60, 'a rate limit is a soft failure');
-e = await threw(() => new Response('upstream diagnostic', {status: 400}));
+e = await threw(providerError(400));
 check(e instanceof GenError && e.soft && e.wait >= 300 && /gateway 400/.test(e.message) && !e.message.includes('upstream diagnostic'), 'a refused request backs off without exposing the upstream error body');
-e = await threw(() => new Response('boom', {status: 500}));
+e = await threw(providerError(500));
 check(e instanceof GenError && e.soft, 'so is a gateway that is broken');
-e = await threw(() => Response.json({output: [{type: 'message'}]}));
+e = await threw(() => ({}));
 check(e instanceof GenError && !e.soft, 'an answer with no picture in it is a hard failure');
-e = await threw(() => Response.json({output: [{type: 'image_generation_call', result: Buffer.from(bytes('not a jpeg')).toString('base64')}]}));
-check(e instanceof GenError && !e.soft && /invalid JPEG/.test(e.message), 'a malformed image is not saved');
+e = await threw(() => picture(Buffer.from(bytes('not an image'))));
+check(e instanceof GenError && !e.soft && /invalid image/.test(e.message), 'a malformed image is not saved');
 e = await threw(() => { throw new Error('timed out'); });
 check(e instanceof GenError && e.soft, 'no answer at all is a soft failure');
 
 console.log('The functions');
-const a = await import('../netlify/functions/art.mts'), b = await import('../netlify/functions/artmake.mts');
+const a = await import('../netlify/functions/art.mts'), b = await import('../netlify/functions/artmake.mts'), fill = await import('../netlify/functions/art-fill.mts');
 check(a.config.path.join() === '/api/art,/api/art/:tag/:key' && a.config.method === 'GET' && typeof a.default === 'function', 'art.mts answers GET /api/art and /api/art/<tag>/<picture>');
 check(b.config.path === '/api/art-make' && b.config.method === 'POST' && b.config.background === true && b.config.rateLimit.windowLimit <= 60 && typeof b.default === 'function', 'artmake.mts answers POST /api/art-make in the background, with a limit per visitor');
+check(!!fill.config.schedule && !fill.config.background, 'the scheduled function delegates generation to the background worker');
 st = new Store(); g = model();
 const post = (body, headers = {}) => b.ask(new Request('https://x.test/api/art-make', {method: 'POST', headers, body}), {store: () => st, gen: () => g, on: true});
 const said = [await post('{"key":"diner-day"}', {origin: 'https://evil.test'}), await post('x'.repeat(500)), await post('{"key":5}'), await post('not json'), await post('{"key":"nope"}')];
