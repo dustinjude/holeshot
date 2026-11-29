@@ -145,6 +145,28 @@
    ]}
  ],
  "beats": [
+  {"id": "sera_waterline", "at": "club", "h": [22, 5], "label": "The Waterline · An open microphone", "title": "The Waterline · An open microphone", "sub": "Let Seraphine choose what to say", "when": {"flag": "waterline_witness"},
+   "scene": [
+    {"bg": "club", "h": 23, "who": [["sera", "flat"]], "cap": "Seraphine listens with one palm flat on the table. Outside, a storm drain coughs. On the tape her own voice says there's room for one more. She stops it before the knocking starts.", "say": [["sera", "People think a haunting is the dead refusing to leave. Sometimes it's the living refusing to admit who was in the room."]]},
+    {"bg": "club", "h": 23, "who": [["sera", "flat"]], "cap": "She records a new account: her name, the date, what she saw. No roll call. When she's done she sets the two tapes side by side. Out front, somebody tests a microphone.", "say": [["sera", "I'll play my statement tonight if you'll stand there with me. Or we keep both tapes at the club, and I offer the people who were here first say in what happens to them. I can live with either. I won't have it done behind my back."]]}
+   ],
+   "ch": [
+    {"t": "Stand with her while she plays her statement", "fx": {"flag": "waterline_public", "b": 4, "t": 3, "rep": 4, "hrs": 1, "mem": "Stood beside her when she spoke about the shelter"}, "then": [
+     {"bg": "club", "h": 0, "who": [["sera", "up"]], "cap": "Seraphine plays the new tape. The floor stays quiet until a woman at the bar says, ‘I was there too.’ Somebody else puts a hand up. You never touch the microphone.", "say": [["sera", "Go see Nia at the Low End tomorrow night. She ought to hear how it went before somebody makes a better story out of it."]]}
+    ]},
+    {"t": "Keep the tapes for the people on them", "fx": {"flag": "waterline_private", "b": 5, "t": 6, "hrs": 1, "mem": "Helped keep the shelter tapes in the survivors' hands"}, "then": [
+     {"bg": "club", "h": 0, "who": [["sera", "up"]], "cap": "Seraphine puts both tapes in a biscuit tin and wraps it in her green coat. Upstairs the bass starts again. No one in the club knows what almost happened, and for once that's a mercy.", "say": [["sera", "Come back tomorrow night. There are people I haven't called in years. I may need someone to sit with me after."]]}
+    ]}
+   ]},
+  {"id": "sera_waterline_private", "at": "club", "h": [22, 5], "label": "The Waterline · The empty floor", "title": "The Waterline · The empty floor", "sub": "Find Seraphine by the stage", "when": {"flag": "waterline_private", "since": {"waterline_private": 1}},
+   "scene": [
+    {"bg": "club", "h": 22, "who": [["sera", "down"]], "cap": "One of the women she called brought a shoebox of shelter photos. Seraphine is on the edge of the stage, looking through them. Someone has written everybody's name on the back except hers.", "say": [["sera", "I was always taking the picture. I seem to have made a habit of that. Would you sit here for a minute, darling?"]]},
+    {"bg": "club", "h": 22, "who": [["sera", "flat"]], "cap": "Three knocks come from beneath the stage. Seraphine presses her heel to the boards. When she lifts it, there's a dark print in the shape of her shoe. Neither of you waits for the fourth knock."}
+   ],
+   "ch": [
+    {"t": "Sit close and ask to take her hand", "fx": {"b": 7, "t": 3, "mood": 7, "mem": "Asked before taking her hand on the empty stage"}, "r": "She turns her hand palm up. ‘Just this, tonight.’ You sit together until the cleaners start stacking the chairs. Neither of you asks what tomorrow means."},
+    {"t": "Sit with her and label the photographs", "fx": {"b": 5, "t": 5, "mood": 5, "mem": "Helped her put names to the shelter photographs"}, "r": "The last photograph catches her in a storefront reflection, camera up. You write her name on the back. ‘There I am,’ she says, as if the pen has brought her into the room."}
+   ]},
   {"id": "sera_set", "at": "club", "h": [22, 5], "label": "The headliner goes on at midnight", "sub": "a woman and a python · 1 hr", "hrs": 1, "when": {"st": 0, "day": 3},
    "scene": [
     {"bg": "club", "h": 0, "who": [["cass", "up"]], "cap": "Midnight at the Tide Room. The bounce cuts off in the middle of a bar and every light in the old cannery goes down to one gold spot on an empty stage. Four hundred people who were shouting a second ago go quiet all at once.", "say": [["cass", "Tide Room. She doesn't need an introduction, so I'm not giving her one."]]},

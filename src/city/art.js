@@ -85,6 +85,9 @@ const FACE={
  remy:{sk:"#b98562",hr:"bald",hc:"#1b1512",fh:"mus",top:"dealer",tc:"#5a2a8a",bg:"#2a1038",hw:20},
  dell:{sk:"#e6c1a4",hr:"fade",hc:"#b89a6a",top:"suit",tc:"#5b5e66",tie:"#5b5e66",bg:"#2a2d33",hw:17.5},
  amos:{sk:"#70452e",hr:"fade",hc:"#8a8580",gl:1,fh:"beard",top:"work",tc:"#4f6f94",bg:"#3a3024",hw:19},
+ lydia:{sk:"#a76b52",hr:"bob",hc:"#231718",streak:1,ear:"stud",top:"suit",tc:"#43213a",tie:"#c58d60",bg:"#612d45"},
+ jules:{sk:"#d19a72",hr:"curls",hc:"#5f2624",freck:1,ear:"hoop",top:"coat",tc:"#a22e55",bg:"#713248"},
+ silas:{sk:"#68432c",hr:"bald",hc:"#211916",fh:"goatee",top:"work",tc:"#254746",bg:"#384c48",hw:20},
  you:{sk:"#c9a07e",hr:"fade",hc:"#2a211c",top:"tee",tc:"#ff3d7f",bg:"#2b2d31"}};
 function face(k,m,size,cls){
   // a photograph if there is one; one that has still to load fades in over the drawing
@@ -347,6 +350,15 @@ function scene(k,h,o){
       g.push(`<rect x="318" y="118" width="82" height="2" fill="#ff7ac8" ${GLOW}/>`+lamp(70,4,"p",30)+lamp(330,4,"p",30)+lamp(200,4,"c",30));
     }
   }
+  if(k==="vesper"){
+    const glow=o.closed?"#6d4044":"#ff798c";
+    p.push(`<rect width="400" height="150" fill="#1a0e19"/><path d="M0 103h400v47H0z" fill="#2f1922"/><path d="M0 131h400M0 145h400" stroke="#563137" opacity=".6"/>`);
+    p.push(`<path d="M51 62V14h298v48H51z" fill="#171922" stroke="#754b4b" stroke-width="3"/><path d="M53 54q40-10 75 0t76 0 76 0 67 0v7H53z" fill="#2a4350"/><path d="M200 16v45M53 36h294" stroke="#754b4b" stroke-width="2"/><path d="M136 100V42h128v58" fill="#310f25" stroke="#b87563" stroke-width="2"/>`);
+    p.push(`<path d="M137 43h126v10q-29 18-63 0-32 18-63 0zM137 49h31q-3 34-19 51h-12zm126 0h-31q3 34 19 51h12z" fill="#762543" stroke="#a74a63" stroke-width="1"/><ellipse cx="200" cy="103" rx="74" ry="9" fill="#a8666b"/><path d="M200 60v42" stroke="#f1cc97" stroke-width="2"/>`);
+    p.push(`<path d="M6 86h112v7H6zm282 0h106v7H288z" fill="#743843"/><path d="M14 93v30m93-30v30m191-30v30m85-30v30" stroke="#723e48" stroke-width="3"/><path d="M33 87V70m59 17V70m226 17V70m58 17V70" stroke="#c99764"/>`);
+    if(!o.closed)g.push(lamp(200,81,"p",55),lamp(62,83,"y",38),lamp(340,83,"y",38));
+    g.push(neon(200,32,"VESPER PIER",glow,18));
+  }
   if(k==="walk"){
     p.push(`<rect width="400" height="150" fill="${SKY}"/>${stars(61)}<rect y="70" width="400" height="40" fill="${WATER}"/><path d="M280 76h120v4H280z" fill="${n?"#141a2c":"#5a4a3a"}"/>${[292,320,348,376].map(x=>`<path d="M${x} 80v12" stroke="${n?"#141a2c":"#5a4a3a"}" stroke-width="3"/>`).join("")}`);
     p.push(`<rect y="104" width="400" height="46" fill="#8a6a48"/><g stroke="#6b4f34" stroke-width="1.4">${Array.from({length:21},(_,i)=>`<path d="M${i*20} 104l${(i-10)*3} 46"/>`).join("")}</g>`);
@@ -386,9 +398,9 @@ ${rad("y","#ffd27a")}${rad("c","#bfe8ff")}${rad("p","#ff7ac8")}<filter id="${u}g
 // Three columns, four rows of blocks, and the harbour along the bottom: 400 wide, MH high. The streets, blocks and filler
 // buildings never change, so they are drawn once (MAPBASE); the lit windows and street lamps once more for the night
 // (MAPNITE). Places, people and markers are laid on top by the city each time it renders.
-const MH=710;
-const MXY={home:[66,78],diner:[200,78],court:[334,78],wash:[66,220],pawn:[200,220],garage:[334,220],bar:[66,360],gym:[200,360],scrap:[334,360],market:[66,500],club:[200,500],lake:[334,496],docks:[86,628],walk:[200,628],marina:[318,628]};
-const MROW={home:0,diner:0,court:0,wash:1,pawn:1,garage:1,bar:2,gym:2,scrap:2,market:3,club:3,lake:3,docks:4,walk:4,marina:4};
+const MH=804;
+const MXY={home:[66,78],diner:[200,78],court:[334,78],wash:[66,220],pawn:[200,220],garage:[334,220],bar:[66,360],gym:[200,360],scrap:[334,360],market:[66,500],club:[200,500],lake:[334,496],docks:[86,628],walk:[200,628],marina:[318,628],vesper:[200,738]};
+const MROW={home:0,diner:0,court:0,wash:1,pawn:1,garage:1,bar:2,gym:2,scrap:2,market:3,club:3,lake:3,docks:4,walk:4,marina:4,vesper:4};
 const ROADY=[150,290,430,570],ROADX=[133,267];
 let MAPBASE="",MAPNITE="";
 function mapBase(){
@@ -421,6 +433,7 @@ function mapBase(){
   for(const y of ROADY)o.push(`<rect x="0" y="${y-8}" width="400" height="16" fill="#2c3038"/><path d="M0 ${y}h400" stroke="#d9b44a" stroke-width="1" stroke-dasharray="7 7" opacity=".45"/>`);
   for(const x of ROADX)o.push(`<rect x="${x-8}" y="0" width="16" height="578" fill="#2c3038"/><path d="M${x} 0v578" stroke="#d9b44a" stroke-width="1" stroke-dasharray="7 7" opacity=".45"/>`);
   for(const x of ROADX)for(const y of ROADY)o.push(`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#2c3038"/>`);
+  o.push(`<rect x="184" y="582" width="32" height="173" fill="#674d42"/><path d="M185 594v161m30-161v161" stroke="#906d54"/><path d="M185 604h30m-30 12h30m-30 12h30m-30 12h30m-30 12h30m-30 12h30m-30 12h30m-30 12h30m-30 12h30" stroke="#49352d"/>`);
   // the piers off the docks, the boardwalk and its pier, and the floating docks of the yacht club
   o.push(`<g fill="#4a3a2c">${[24,62,100,138].map(x=>`<rect x="${x}" y="576" width="10" height="64"/>`).join("")}<rect x="20" y="636" width="132" height="8"/></g>`);
   o.push(`<rect x="156" y="580" width="96" height="14" fill="#7a5a3a"/><g stroke="#5a4028" stroke-width="1">${Array.from({length:12},(_,i)=>`<path d="M${160+i*8} 580v14"/>`).join("")}</g>`);
@@ -438,5 +451,6 @@ function mapPlace(k,c){
   // the boardwalk and the yacht club stand on what the base map draws: a lit arcade front and a clubhouse are enough
   if(k==="walk")return `<rect x="${x-30}" y="${y-36}" width="60" height="10" rx="2" fill="${shade(c,-.2)}"/><g fill="#ffd47a">${[0,1,2,3,4,5].map(i=>`<circle cx="${x-25+i*10}" cy="${y-31}" r="1.6"/>`).join("")}</g>`;
   if(k==="marina")return `<rect x="${x-26}" y="${y-36}" width="52" height="12" rx="2" fill="#f4f1ea"/><rect x="${x-26}" y="${y-36}" width="52" height="4" rx="2" fill="#2f5f94"/>`;
+  if(k==="vesper")return `<path d="M${x-39} ${y-20}l11-13h56l11 13v36h-78z" fill="#4b2238" stroke="${c}"/><path d="M${x-28} ${y-15}h56m-56 5h56" stroke="#df8d7c" stroke-width="2"/><path d="M${x-9} ${y+13}v-16h18v16" fill="#241824" stroke="#b46b72"/>`;
   return `<rect x="${x-44}" y="${y-36}" width="88" height="62" rx="4" fill="${shade(c,-.25)}"/><rect x="${x-44}" y="${y-36}" width="88" height="10" rx="4" fill="${c}"/><rect x="${x-36}" y="${y-20}" width="72" height="30" fill="#00000026"/>`;
 }

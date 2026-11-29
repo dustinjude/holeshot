@@ -112,7 +112,7 @@ function scenePics(lines) {
     const lead = {};
     (panels || []).forEach((p, i) => {
       // not at home: the player's home changes (furnished, moved), so it keeps its own photograph for how it is now
-      if (!p || p.bg === 'black' || p.bg === 'home') return;
+      if (!p || p.bg === 'black' || p.bg === 'home' || p.bg === 'vesper') return;
       const h = p.h != null ? p.h : hh != null ? hh : 21, night = dark(h), who = p.who || [];
       const what = (p.cap || (p.say || []).map(([k, x]) => x).join(' ')).replace(/["“”]/g, '').slice(0, 420);
       const grp = p.bg + (night || DIM.includes(p.bg) ? '|n' : '|d'), first = lead[grp];

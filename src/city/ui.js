@@ -33,7 +33,10 @@ const SCHED={
  sera:[["market",20,22,d=>d%2===0],["club",22,5]],
  remy:[["gym",14,16,d=>d%7===2],["club",20,6]],
  dell:[["diner",15,17,d=>d%2===0],["market",19,21],["club",22,4]],
- amos:[["diner",6,8],["scrap",8,16],["market",18,21]]};
+ amos:[["diner",6,8],["scrap",8,16],["market",18,21]],
+ lydia:[["vesper",21,4],["market",18,20,d=>d%2===0]],
+ jules:[["vesper",22,4],["walk",17,19,d=>d%2===1]],
+ silas:[["vesper",21,4]]};
 function where(k){if(gone(k))return null;if(hapOn("party")&&["nia","marcus","june"].includes(k))return "court";for(const [at,a,b,f] of SCHED[k]||[])if(isOpen([a,b],S.h)&&(!f||f(S.day)))return at;return null}
 const present=at=>Object.keys(P).filter(k=>where(k)===at);
 const moodOf=k=>stage(k)<0?"cold":pp(k).mood;
@@ -135,6 +138,7 @@ function goals(){
     // the bigger city: a first reason to go to each new corner of it
     if(!pp("winnie").met)add(9,"people","Meet your landlady downstairs","the Spin Cycle · she already knows your name","wash","winnie");
     if(S.day>=2&&!S.w.dance)add(7,"people","The Tide Room's open till dawn","the dance club · after 8pm","club","remy");
+    if(!pp("lydia").met)add(9,"people","Find Vesper Pier","strip club · 9pm–4am","vesper","lydia");
     if(S.day>=3&&!pp("lu").met)add(6,"people","Eat at the Night Market","under the overpass · after 5pm","market","lu");
     if(S.day>=4&&!pp("ozzie").met)add(5,"people","Walk the Boardwalk","an arcade, a rail to fish from","walk","ozzie");
     if(lvl("wrench")>=1&&S.tn.jobs<1&&pp("tommy").met)add(11,"wrench","Take a tuning job at Tommy's","customers pay for a reflash","garage","tommy");
@@ -194,6 +198,7 @@ function hereView(){
 let TRAVEL=null;
 function mapView(){
   mapBase();
+  $("map").setAttribute("viewBox","0 0 400 "+MH);
   const n=dark(S.h),I=HS.info(),rd=I.round<I.total&&S.day===motoDay(I.round),gl=GL,hot={},st=Math.ceil(S.heat/20);
   for(const x of gl)if(x.at&&L[x.at]&&!hot[x.at]&&x.pri>=30)hot[x.at]=x;
   let svg=MAPBASE+(n?`<rect width="400" height="${MH}" fill="#050817" opacity=".4"/>`+MAPNITE:"");
