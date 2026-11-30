@@ -91,7 +91,8 @@ const AIR=["Ninety-four today and a heat index nobody wants to hear. Storms afte
 function worldActs(at,add){
   const w=S.w,ch=lvl("charm"),wr=lvl("wrench"),dr=lvl("drive"),fi=lvl("fight");
   if(at==="vesper"&&isOpen(L.vesper.o,S.h)){
-    const night=nite(),show=S.h>=22||S.h<4,shift=S.h>=21||S.h<3,payRate=flagOn("vesper_crew")?75:65;
+    const night=nite(),show=S.h>=22||S.h<4,shift=S.h>=21||S.h<3,payRate=flagOn("vesper_sponsor")?90:flagOn("vesper_crew")?75:65;
+    add("Rehearse the lights with Jules",show?"3 cues · practice only":"Jules gets in at 10pm",show,rehearseLights);
     add("Catch Jules's stage set",w.vesperShow===night?"seen tonight":show?"$15 · 1 hr · mood boost":"first set at 10pm",show&&w.vesperShow!==night&&S.cash>=15&&S.en>=8,()=>{
       const hour=S.h;w.vesperShow=night;S.cash-=15;tick(1);if(S.over)return;
       S.mood=cl(S.mood+14);

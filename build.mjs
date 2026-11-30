@@ -34,7 +34,7 @@ new Function(game);   // parses only: a syntax error stops the build here instea
 // Side Hustle City is a script of its own, so its names stay out of the game's scope. Its styles and markup go into a
 // <template> in the page, which the script copies into a shadow root.
 let city = trim(read(src('city/city.js'))) + '\n';
-for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'world', 'talk', 'cut', 'folk']) {
+for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'world', 'talk', 'cut', 'folk', 'cast-room']) {
   const mark = '//@' + k;
   if (city.split(mark).length !== 2) throw new Error(`src/city/city.js needs exactly one "${mark}" line`);
   city = city.replace(mark, () => trim(read(src(`city/${k}.js`))));
@@ -71,6 +71,7 @@ cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(OUT, 'js/GLTFLoader.js'));
 cpSync(src('manifest.webmanifest'), join(OUT, 'manifest.webmanifest'));
 cpSync(src('icons'), join(OUT, 'icons'), {recursive: true});
 cpSync(join(ROOT, 'models'), join(OUT, 'models'), {recursive: true});
+cpSync(src('city/references'), join(OUT, 'cast-references'), {recursive: true});
 
 // The offline cache lists every file and is named from a hash of their contents, so an installed copy picks up a
 // new build by itself.

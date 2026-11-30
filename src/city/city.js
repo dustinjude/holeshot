@@ -579,6 +579,7 @@ function end(k){S.over=k;save();modal(ENDS[k][0],ENDS[k][1]+epi(),[["Start a new
 //@talk
 //@cut
 //@folk
+//@cast-room
 function go(k){
   if(k===S.at){tab("here");return}
   if(S.over||open())return;const from=S.at,onMap=$("app").dataset.tab==="map";
