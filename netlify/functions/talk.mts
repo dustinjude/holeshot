@@ -2,7 +2,6 @@
 // The city (src/city/talk.js) posts who was spoken to, how things stand between them, and what the player said; this answers
 // with what the character says back and how it landed. It runs on Netlify's AI Gateway, which supplies the Claude credentials,
 // so there is no key in this repo and none in the browser. If the gateway is not active the city falls back to its scripted lines.
-// Taken out for now: the handler answers 503 unless HS_TALK=on, and the city hides the option (SAY.off in src/city/talk.js).
 //
 // Guard rails, because this is a public address that spends the site owner's credits:
 // - the characters and the rules are written here, on the server; the browser sends only facts about the game, as short fields
@@ -38,22 +37,22 @@ const FLAGS: Record<string, string> = {
 };
 const STAGE = ["wants nothing to do with the player", "barely knows the player", "knows the player a little", "counts the player as a friend", "is close to the player"];
 const ROM = ["", "There has been some flirting between them.", "They are dating.", "They are serious about each other.", "They used to be together and it ended badly."];
-const WHERE: Record<string, string> = { home: "the player's place", diner: "Lucky's diner", court: "the basketball court", bar: "the Low End, a bar", pawn: "Gold Line Pawn", garage: "Tommy's Garage", docks: "the docks", gym: "the Iron Den boxing gym", lake: "the launch ramp at the Lake", wash: "the Spin Cycle laundromat", scrap: "Hutch's Yard, a scrapyard", market: "the Night Market under the overpass", club: "the Tide Room, a dance club", walk: "the Boardwalk on the lakefront", marina: "Crown Point yacht club" };
+const WHERE: Record<string, string> = { home: "the player's place", diner: "Lucky's diner", court: "the basketball court", bar: "the Low End, a bar", pawn: "Gold Line Pawn", garage: "Tommy's Garage", docks: "the docks", gym: "the Iron Den boxing gym", lake: "the launch ramp at the Lake", wash: "the Spin Cycle laundromat", scrap: "Hutch's Yard, a scrapyard", market: "the Night Market under the overpass", club: "the Tide Room, a dance club", walk: "the Boardwalk on the lakefront", marina: "Crown Point yacht club", vesper: "Vesper Pier, a waterfront nightclub" };
 
 const clip = (v: unknown, n: number): string => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const num = (v: unknown, lo: number, hi: number, d = 0): number => { const x = Math.round(Number(v)); return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : d; };
 
 export class BadRequest extends Error {}
 
-// Turns what the browser sent into the two halves of the prompt. Throws BadRequest for anything that is not a line said to one of the eight.
+// Turns what the browser sent into the two halves of the prompt. Throws BadRequest if the speaker or line is invalid.
 export function buildPrompt(body: any): { system: string; user: string; who: string } {
   const who = clip(body?.who, 12), c = CAST[who], say = clip(body?.say, 240);
-  if (!c) throw new BadRequest("unknown character");
+  if (!Object.hasOwn(CAST, who)) throw new BadRequest("unknown character");
   if (!say) throw new BadRequest("nothing said");
   const stage = num(body.stage, -1, 3), rom = num(body.rom, 0, 4), know = num(body.know, 0, 3);
   const mood = ["up", "flat", "down"].includes(body.mood) ? body.mood : "flat";
   const mem = (Array.isArray(body.mem) ? body.mem : []).slice(0, 4).map((m: unknown) => clip(m, 90)).filter(Boolean);
-  const flags = (Array.isArray(body.flags) ? body.flags : []).filter((f: unknown) => typeof f === "string" && FLAGS[f as string]).slice(0, 8) as string[];
+  const flags = (Array.isArray(body.flags) ? body.flags : []).filter((f: unknown) => typeof f === "string" && Object.hasOwn(FLAGS, f)).slice(0, 8) as string[];
   const hist = (Array.isArray(body.hist) ? body.hist : []).slice(-6).map((h: any) => ({ me: h?.r === "me", t: clip(h?.t, 240) })).filter((h: any) => h.t);
   const she = c.g === "she";
   const system = [
@@ -107,7 +106,7 @@ const DEFAULT_MODEL = "claude-haiku-5-5";
 let model: string | undefined;
 async function otherModel(): Promise<string | undefined> {
   try {
-    const r = await fetch("https://api.netlify.com/api/v1/ai-gateway/providers/detailed");
+    const r = await fetch("https://api.netlify.com/api/v1/ai-gateway/providers/detailed", { signal: AbortSignal.timeout(1500) });
     const ids = [...new Set((await r.text()).match(/claude-[a-z0-9.-]+/g) || [])];
     return ids.find(i => i.includes("haiku")) || ids.find(i => i.includes("sonnet")) || ids[0];
   } catch { return undefined; }
@@ -119,7 +118,7 @@ export async function answer(body: any, client: Pick<Anthropic, "messages">): Pr
   const ask = (m: string) => client.messages.create({
     model: m, max_tokens: 260, system: p.system, messages: [{ role: "user", content: p.user }],
     tools: [TOOL], tool_choice: { type: "tool", name: "reply" },
-  });
+  }, { timeout: 11000, maxRetries: 0 });
   model = model || env("HS_TALK_MODEL") || DEFAULT_MODEL;
   let msg;
   try { msg = await ask(model); }
@@ -141,15 +140,13 @@ export default async (req: Request) => {
   // only this site's own pages may ask
   const origin = req.headers.get("origin");
   if (origin) { try { if (new URL(origin).host !== new URL(req.url).host) return json({ error: "forbidden" }, 403); } catch { return json({ error: "forbidden" }, 403); } }
-  // Taken out for now: the live lines stay off unless the site owner switches them back on.
-  if ((env("HS_TALK") || "").toLowerCase() !== "on") return json({ error: "off" }, 503);
-  if (!env("ANTHROPIC_BASE_URL") && !env("ANTHROPIC_API_KEY")) return json({ error: "off" }, 503);
+  if (env("HS_TALK")?.trim().toLowerCase() === "off") return json({ error: "off" }, 503);
   let body: any;
   try { const t = await req.text(); if (t.length > 6000) return json({ error: "too long" }, 413); body = JSON.parse(t); } catch { return json({ error: "bad json" }, 400); }
   try { return json(await answer(body, new Anthropic())); }
   catch (e: any) {
     if (e instanceof BadRequest) return json({ error: e.message }, 400);
-    console.error("talk failed:", e?.status || "", e?.message || e);
+    console.error("talk failed:", typeof e?.status === "number" ? e.status : "unavailable");
     return json({ error: "failed" }, 502);
   }
 };

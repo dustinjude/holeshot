@@ -186,7 +186,7 @@ none of them is a character in the city.
   with real-world harm or illegal acts. The browser sends short fields only; the characters (`cast.json`,
   shared with the city through `/*@cast*/`) and the sentences for world facts (`FLAGS`) live on the server. Replies are forced
   into `{say, bond, trust, mood, note}`, clamped on both sides, escaped before they reach `innerHTML`, capped per visit, per
-  day and per person, and rate-limited per visitor. With no connection or no gateway the option disappears. Switched off for now: SAY.off in talk.js hides it and the function answers 503 unless HS_TALK is on.
+  day and per person, and rate-limited per visitor. Written choices remain available offline and if live dialogue fails. `HS_TALK=off` disables the endpoint.
   **It spends the site's Netlify credits**: a small model, a few hundred tokens a line. `HS_TALK_MODEL` overrides the model.
 - **18 or older**: the city asks once (`shc.adult`); saying no leaves free play.
 
