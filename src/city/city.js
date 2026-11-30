@@ -575,6 +575,7 @@ function end(k){S.over=k;save();modal(ENDS[k][0],ENDS[k][1]+epi(),[["Start a new
 //@hustle
 //@life
 //@street
+//@getaway
 //@world
 //@talk
 //@cut
@@ -603,6 +604,8 @@ const did1=fn=>{const a=snap();fn();render();toast(deltas(a,snap()))};
 root.addEventListener("click",e=>{
   const t=e.target;
   if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(err){}
+  const drive=t.closest("[data-drive]");
+  if(drive&&!drive.disabled)return driveGetaway(drive.dataset.drive);
   const c=t.closest("[data-ch]");
   if(c){$("modal").classList.remove("show");const f=modal.ch[+c.dataset.ch][1];return did1(()=>{f&&f();if(!open()&&MQ.length&&!S.over)draw(...MQ.shift())})}
   if(open())return;
@@ -623,7 +626,11 @@ root.addEventListener("click",e=>{
   if(t.closest("#free"))CITY.leave();
 });
 root.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.p){if(d.open)S.openP=d.dataset.p;else if(S.openP===d.dataset.p)S.openP=""}},true);
-root.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(g.dataset.go)}});
+root.addEventListener("keydown",e=>{
+  const board=$("getaway-board");
+  if(board&&Object.hasOwn(GETAWAY_KEYS,e.key)){e.preventDefault();if(!e.repeat)driveGetaway(GETAWAY_KEYS[e.key]);return}
+  const g=e.target.closest&&e.target.closest("[data-go]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(g.dataset.go)}
+});
 HS.wallet(()=>S.cash,v=>{S.cash=Math.max(0,Math.round(v));save()});
 if(S.race)S.race=null;
 // a game on the dance floor that was cut short (the page was closed mid-song): what it cost comes back, and so does the night's dance-off
