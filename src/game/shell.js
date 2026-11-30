@@ -143,7 +143,7 @@ function buildGarage(){
   CLASSES.forEach((c,i)=>{const t=E('button','tab',c.name); t.id='cls'+i; t.setAttribute('aria-pressed',String(i===gar.cls)); t.addEventListener('click',()=>{gar.cls=i; saveGar(); garChanged();}); cl.appendChild(t);});
   box.append(cl,E('p','fine',CLASSES[gar.cls].name+' class: parts count up to level '+cap+', and the whole field is built to that limit. A win against Pro rivals pays '+money(PURSE[0]*CLASSES[gar.cls].pay)+'.'));
   // in the city, parts are bought at Tommy's Garage only, at whatever price the city has earned there
-  box.appendChild(E('div','eyebrow',HX.shop?'Parts'+(HX.disc<1?' · '+Math.round((1-HX.disc)*100)+'% off, shop price':''):'Parts · bought and fitted at Tommy\'s Garage'));
+  box.appendChild(E('div','eyebrow',HX.shop?'Parts'+(HX.disc<1?' · '+Math.round((1-HX.disc)*100)+'% off, shop price':''):'Parts · bought and fitted at '+cityGarage));
   PARTS.forEach((p,i)=>{
     const row=E('div','grow'), l=b.p[i], left=E('div'), nm=E('b',null,p.name), pips=E('span','pips');
     for(let k=0;k<3;k++){const d=E('i'); if(k<l) d.className=k<cap?'on':'over'; pips.appendChild(d);}
@@ -872,7 +872,7 @@ function refreshSetup(){
   el.quit.hidden=!live||dr||HX.on; el.quit.textContent='Abandon tour'; quitArm=false;
   // from the city the plate is the pits for one thing: a weekend, an open race, a drag run, or the garage with nothing to start
   el.go.hidden=HX.on&&HX.kind==='garage';
-  el.startEyebrow.textContent=!HX.on?'Closed course · 10 riders':HX.kind==='garage'?'Tommy\'s Garage · your ski':t?'Race weekend · 10 riders':dr?'Drag strip · you against '+cityRival.name:'Open race · 10 riders';
+  el.startEyebrow.textContent=!HX.on?'Closed course · 10 riders':HX.kind==='garage'?cityGarage+' · your ski':t?'Race weekend · 10 riders':dr?'Drag strip · you against '+cityRival.name:'Open race · 10 riders';
   syncOpts(); summary(); showTab(tab);
 }
 function setMode(m){

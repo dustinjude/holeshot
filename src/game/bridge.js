@@ -8,7 +8,8 @@ const vegasEdition=!!document.querySelector('#city[data-vegas]');
 const PKEY=k=>HX.on?(vegasEdition?'velvet.':'city.')+k:k;
 const pcost=(p,l)=>Math.round(p.cost[l]*HX.disc/10)*10;
 // Marcus, the city's rival, only ever lines up on the drag strip, so nobody on the real roster gives up a place to him.
-const cityRival=vegasEdition?{name:'Kit',full:'Kit Navarro',num:77,hull:'#ae4763',trim:'#efcf8e'}:{name:'Marcus',full:'Marcus',num:13,hull:'#b3261e',trim:'#fcfdfb'};
+const cityRival=vegasEdition?{name:'Farah',full:'Farah Moss',num:41,hull:'#1f626c',trim:'#ffbc48',resident:'pilot'}:{name:'Marcus',full:'Marcus',num:13,hull:'#b3261e',trim:'#fcfdfb'};
+const cityGarage=vegasEdition?'Dead Reckoning Marine':"Tommy's Garage";
 let free=null;      // what free play had loaded, kept while the city has its own garage and tour in
 
 function cityOn(){

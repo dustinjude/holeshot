@@ -687,6 +687,11 @@ function g3RiderGeo(s){
   h.tube([-.15,-.5,0],[.8,.9,0],.85,.8,skin,6);
   h.ball([1.3,2,0],[2.05,1.9,1.8],lid,14,9); h.ball([2.55,1.05,0],[1.25,.92,1.38],lid,10,6); h.ball([2.72,2.1,0],[.62,.72,1.42],blk,9,6);
   h.wedge(1.9,4.6,1.6,1.25,3.25,3.6,3,3.2,jersey); h.box(1.1,3.82,0,2.7,.22,.75,jersey); h.box(.2,2.15,0,.35,.6,3.7,blk);
+  if(s.resident==='pilot'){
+    for(const side of [-1,1]){h.ball([.9,2,side*1.76],[.87,.96,.48],vest,9,6);t.box(2.6,3.8,side*2.56,1.9,2,.78,jersey);}
+    t.box(.4,4.2,0,1.6,3.1,3.7,dk);t.box(-.4,4.65,0,.35,.65,2.7,vest);
+    h.tube([.8,1.7,-2],[2.85,1.08,-1.5],.14,.2,blk,6);
+  }
   // limbs, each built along its own length from the joint it hangs from
   const bone=(len,r0,r1,col,end,ec)=>{const b=new Bld(); b.ball([0,0,0],[r0*1.08,r0*1.08,r0*1.08],col,8,5); b.tube([0,0,0],[0,len,0],r0,r1,col,8); if(end) b.ball([0,len,0],[end,end,end],ec,8,5); return b.done();};
   return {torso:t.done(),head:h.done(),ua:bone(RIG.ua,1.02,.86,jersey),fa:bone(RIG.fa,.84,.68,jersey,.88,blk),th:bone(RIG.th,1.38,1.08,pants),sn:bone(RIG.sn,1.12,.82,dk,.9,blk)};
@@ -1333,7 +1338,7 @@ function g3Models(){
 function g3UseModels(){
   if(!G.mdl) return;
   for(const s of skis){
-    const w=G.mdl[s.ri]; if(!w||!s.parts) continue;
+    const w=G.mdl[s.ri]; if(!w||!s.parts||s.resident) continue;
     // sized to the built hull it replaces, so wakes, spray and shadow still line up
     const b=s.hullBox, len=b.max.x-b.min.x, k=len/w.userData.len;
     w.scale.setScalar(k); w.position.set((b.max.x+b.min.x)/2,b.min.y+.4,0);
@@ -1691,7 +1696,7 @@ function g3RiderKey(s){return s.hull+'|'+s.trim;}
 function g3UseRiders(){
   const src=G.rider; if(!src) return;
   for(const s of skis){
-    const R=s.rig; if(!R||!s.g3||s.model) continue;
+    const R=s.rig; if(!R||!s.g3||s.model||s.resident) continue;
     if(!R.k3){
       const K=g3RiderCopy(src); R.k3=K; src.used.push(K);
       K.mesh.material=src.mesh.material.clone(); K.mesh.material.skinning=true;

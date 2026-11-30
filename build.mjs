@@ -5,7 +5,10 @@ import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, sta
 import {createHash} from 'node:crypto';
 import {join, relative, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {vegasText} from './src/vegas/edition.mjs';
+import {locals} from './src/vegas/locals.mjs';
+import {modelArt} from './src/vegas/models.mjs';
+import {vegasSource} from './tools/vegas-source.mjs';
+import {residentGlb} from './tools/resident-glb.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const TEST = process.argv.includes('--test');
@@ -34,25 +37,28 @@ new Function(game);   // parses only: a syntax error stops the build here instea
 
 // Side Hustle City is a script of its own, so its names stay out of the game's scope. Its styles and markup go into a
 // <template> in the page, which the script copies into a shadow root.
-let city = trim(read(src('city/city.js'))) + '\n';
-for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'getaway', 'world', 'talk', 'cut', 'folk', 'cast-room','residency']) {
-  const mark = '//@' + k;
-  if (city.split(mark).length !== 2) throw new Error(`src/city/city.js needs exactly one "${mark}" line`);
-  city = city.replace(mark, () => trim(read(src(k==='residency'?'vegas/residency.js':`city/${k}.js`))));
-}
-if (city.split('/*@cast*/null').length !== 2) throw new Error('src/city/city.js needs exactly one /*@cast*/null');
-city = city.replace('/*@cast*/null', () => JSON.stringify(JSON.parse(read(src('city/cast.json')))));
-// What the people say and do (src/city/lines/<name>.json, read by folk.js), one object keyed by file name.
-{
-  const dir = src('city/lines'), lines = {};
-  for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
-    try { lines[f.slice(0, -5)] = JSON.parse(read(join(dir, f))); } catch (e) { throw new Error(`src/city/lines/${f}: ${e.message}`); }
+let city;
+if (TEST) {
+  city = trim(read(src('city/city.js'))) + '\n';
+  for (const k of ['icons','art','photo','ui','side-work','hustle','life','street','getaway','rhythm','world','talk','cut','folk','cast-room']) {
+    const mark = '//@' + k;
+    if (city.split(mark).length !== 2) throw new Error(`src/city/city.js needs exactly one "${mark}" line`);
+    city = city.replace(mark, () => trim(read(src(`city/${k}.js`))));
   }
-  scenePics(lines);
-  if (city.split('/*@lines*/null').length !== 2) throw new Error('src/city/folk.js needs exactly one /*@lines*/null');
-  city = city.replace('/*@lines*/null', () => JSON.stringify(lines));
+  if (city.split('/*@cast*/null').length !== 2) throw new Error('src/city/city.js needs exactly one /*@cast*/null');
+  city = city.replace('/*@cast*/null', () => JSON.stringify(JSON.parse(read(src('city/cast.json')))));
+  // What the people say and do (src/city/lines/<name>.json, read by folk.js), one object keyed by file name.
+  {
+    const dir = src('city/lines'), lines = {};
+    for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
+      try { lines[f.slice(0, -5)] = JSON.parse(read(join(dir, f))); } catch (e) { throw new Error(`src/city/lines/${f}: ${e.message}`); }
+    }
+    scenePics(lines);
+    if (city.split('/*@lines*/null').length !== 2) throw new Error('src/city/folk.js needs exactly one /*@lines*/null');
+    city = city.replace('/*@lines*/null', () => JSON.stringify(lines));
+  }
+  new Function(city);
 }
-new Function(city);
 
 let html = read(src('index.html'));
 if (html.split('/*@css*/').length !== 2) throw new Error('src/index.html needs exactly one /*@css*/');
@@ -65,24 +71,31 @@ for (const [mark, file] of [['/*@citycss*/', 'city/city.css'], ['<!--@city-->', 
 rmSync(OUT, {recursive: true, force: true});
 mkdirSync(join(OUT, 'js'), {recursive: true});
 if(TEST){writeFileSync(join(OUT, 'classic.html'), html);writeFileSync(join(OUT,'js/city.js'),city);}
-const vegas = vegasText(html).replace('<title>Holeshot</title>', '<title>The Velvet Mile · Holeshot Las Vegas</title>')
+const vegas = html.replace('Side Hustle Mobile','Mile Dispatch').replace('<title>Holeshot</title>', '<title>The Velvet Mile · Holeshot Las Vegas</title>')
   .replace('Jet ski closed-course racing from behind your ski.', 'Build a life in Las Vegas: work the Strip, make rent, fall for the locals and race at Lake Mead.')
   .replace('<div id="city" hidden>', '<div id="city" data-vegas hidden>')
-  .replace('<div class="app"', '<div class="mile-head"><small>HOLESHOT &nbsp; / &nbsp; LAS VEGAS, NV</small><strong>The Velvet Mile</strong><span>RESIDENT EDITION &nbsp; ♦ &nbsp; NEVADA</span></div><div class="app"')
+  .replace('<div class="app"', '<div class="mile-head"><small>HOLESHOT &nbsp; / &nbsp; LAS VEGAS, NV</small><strong>The Velvet Mile</strong><span>THE NIGHT SHIFT &nbsp; ♦ &nbsp; RESIDENT EDITION</span></div><div class="app"')
   .replace('<div class="mile-head">', '<link rel="stylesheet" href="vegas/resident.css"><div class="mile-head">')
   .replace('<script src="js/city.js"></script>', '<div id="vegas-loading" role="status" style="position:fixed;inset:0;z-index:21;display:grid;place-content:center;background:#211a22;color:#efca82;font:italic 30px Georgia,serif">Checking in to Las Vegas…</div><script type="module" src="vegas/save.js"></script>');
 writeFileSync(join(OUT, 'index.html'), vegas);
 mkdirSync(join(OUT, 'vegas'), {recursive:true});
-for (const file of ['resident.css', 'save.js', 'strip.svg']) cpSync(src('vegas/'+file), join(OUT,'vegas',file));
+for (const file of ['resident.css','save.js','strip.svg','life.mjs','locals.mjs','stories.mjs','models.mjs']) cpSync(src('vegas/'+file), join(OUT,'vegas',file));
+mkdirSync(join(OUT,'vegas/cast'),{recursive:true});
+for(const [id,person] of Object.entries(locals)){
+  for(const portrait of [true,false])writeFileSync(join(OUT,'vegas/cast',id+(portrait?'':'-figure')+'.svg'),modelArt(person.look,{portrait}));
+  writeFileSync(join(OUT,'vegas/cast',id+'.glb'),residentGlb(person));
+}
 writeFileSync(join(OUT, 'js/game.js'), game);
-const vegasCity=vegasText(city);new Function(vegasCity);writeFileSync(join(OUT,'js/vegas.js'),vegasCity);
+writeFileSync(join(OUT,'js/vegas.js'),vegasSource(path=>read(src(path))));
 cpSync(join(ROOT, 'vendor/three.min.js'), join(OUT, 'js/three.min.js'));
 cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(OUT, 'js/GLTFLoader.js'));
 cpSync(src('manifest.webmanifest'), join(OUT, 'manifest.webmanifest'));
 cpSync(src('icons'), join(OUT, 'icons'), {recursive: true});
 cpSync(join(ROOT, 'models'), join(OUT, 'models'), {recursive: true});
-cpSync(src('city/references'), join(OUT, 'cast-references'), {recursive: true});
-cpSync(src('city/portraits'), join(OUT, 'cast-portraits'), {recursive: true});
+if(TEST){
+  cpSync(src('city/references'), join(OUT, 'cast-references'), {recursive: true});
+  cpSync(src('city/portraits'), join(OUT, 'cast-portraits'), {recursive: true});
+}
 
 // The offline cache lists every file and is named from a hash of their contents, so an installed copy picks up a
 // new build by itself.
