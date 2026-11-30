@@ -8,6 +8,7 @@
 const host=document.getElementById("city"),root=host.attachShadow({mode:"open"});
 root.appendChild(document.getElementById("cityT").content.cloneNode(true));
 const HS=window.HS;
+const inVegas=host.hasAttribute('data-vegas'),lifeKey=inVegas?'vegas.life':'shc';
 {const st=()=>{const t=document.documentElement.dataset.theme;if(t)host.dataset.theme=t;else delete host.dataset.theme};st();new MutationObserver(st).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}
 
 const L={
@@ -32,6 +33,8 @@ const WHO={diner:"rosa",bar:"nia",pawn:"sal",garage:"tommy",gym:"june",lake:"mar
 // The eight people of the city: what they are, the line for each mood, what they tell you as they come to trust you, and how
 // they talk. Kept in cast.json so the function that writes their live lines (netlify/functions/talk.mts) reads the same people.
 const P=/*@cast*/null;
+//@residency
+if(inVegas) vegasDistricts();
 const TIES=[["rosa","tommy",1],["rosa","kow",.6],["rosa","nia",.6],["rosa","sal",-.6],["nia","marcus",.9],["marcus","june",.7],["marcus","kow",-.5],["dex","sal",.5],["dex","kow",-.4],["june","nia",.4],["tommy","marcus",.4],
  ["lena","fitz",.8],["lena","dex",.4],["lena","kow",-.5],["fitz","carol",.6],["carol","sal",.5],["carol","nia",.4],["reyes","kow",.7],["reyes","dex",-.6],["reyes","lena",-.5],
  ["pike","sal",.3],["pike","reyes",-.3],["theo","marcus",.7],["theo","june",.3],["benny","rosa",-.3],["benny","tommy",.6],["benny","marcus",.4],["hale","june",.6],["hale","dex",.4],["hale","kow",-.3],
@@ -50,7 +53,7 @@ const mkp=()=>({b:5,t:50,cap:100,met:0,seen:1,talk:0,gift:0,know:0,mood:"flat",r
 const fresh=()=>{const pp={};for(const k in P)pp[k]=mkp();return {day:1,h:8,cash:200,en:80,food:70,mood:60,rep:0,heat:0,at:"home",crates:0,car:0,tune:0,coupe:0,missed:0,bribes:0,crime:0,crimes:0,pk:0,mwins:0,salt:0,tsh:0,gar:0,chop:0,loan:null,lastEv:0,niaWait:0,prom:0,free:0,fin:0,openDay:0,dragDay:0,season0:0,life:5*HS.info().total,hot:0,race:null,tourPos:0,
  sk:{drive:0,wrench:0,charm:0,fight:0},home:{bed:0,fridge:0,tv:0,safe:0},q:{dex:0,rosa:0,marcus:0,nia:0,june:0},pp,inbox:[],proms:[],done:{},pend:[],log:[],over:0,z:freshZ(),cl:freshCl(),gig:freshGig(),tn:freshTn(),w:freshW(),asp:"",booked:0,hap:null,f:{},bt:{},se:{}}};
 let S=fresh();
-try{const o=JSON.parse(localStorage.getItem("shc"));if(o){Object.assign(S,o);const f=fresh();
+try{const o=JSON.parse(localStorage.getItem(lifeKey));if(o){Object.assign(S,o);const f=fresh();
   for(const k of["sk","home","q"])S[k]=Object.assign(f[k],o[k]||{});
   S.z=Object.assign(f.z,o.z||{});S.z.stash=Object.assign(freshZ().stash,(o.z||{}).stash||{});
   S.cl=Object.assign(f.cl,o.cl||{});S.gig=Object.assign(f.gig,o.gig||{});S.tn=Object.assign(f.tn,o.tn||{});S.w=Object.assign(f.w,o.w||{});S.w.ci=Object.assign(freshW().ci,(o.w||{}).ci||{});S.w.dw=S.w.dw||{};
@@ -59,7 +62,7 @@ try{const o=JSON.parse(localStorage.getItem("shc"));if(o){Object.assign(S,o);con
   delete S.rel;delete S.mem;delete S.dating;
   for(const k of["pend","inbox","proms"])S[k]=S[k]||[];S.done=S.done||{};
   if(S.over==="garage"){S.gar=1;S.over=0}if(S.over==="time"){S.over=0;S.free=1;S.fin=1}}}catch(e){S=fresh()}
-const save=()=>{try{localStorage.setItem("shc",JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(lifeKey,JSON.stringify(S));if(inVegas)window.vegasBackup?.()}catch(e){}};
 const isOpen=(o,h)=>o[0]<o[1]?h>=o[0]&&h<o[1]:h>=o[0]||h<o[1];
 const fmtH=h=>{h%=24;return (h%12||12)+(h<12?"am":"pm")};
 const log=t=>{S.log.unshift({t:"D"+S.day+" "+fmtH(S.h),x:t});S.log=S.log.slice(0,60)};
@@ -94,7 +97,7 @@ function draw(t,x,ch,o){
   if(o&&!o.who&&k)o=Object.assign({},o,{who:[[k,q?moodOf(k):"flat"]]});
   const head=o?cineHead(o)+`<div class="who"><div><h3${o.full?' tabindex="-1" aria-describedby="shot-slate"':''}>${t}</h3>${bars}</div></div>`
    :k?`<div class="who">${face(k,q?moodOf(k):"flat",artUse()?88:64)}<div><h3>${t}</h3>${bars}</div></div>`:`<h3>${t}</h3>`;
-  $("sheet").className="sheet"+(/^Text from |^Unknown number$/.test(t)?" text":"")+(o?" cine"+(o.full?" full":""):"");
+  $("sheet").className="sheet"+(inVegas&&t==="Welcome to Las Vegas"?" checkin":"")+(/^Text from |^Unknown number$/.test(t)?" text":"")+(o?" cine"+(o.full?" full":""):"");
   $("sheet").innerHTML=`${head}<div class="body">${x}</div><div class="acts${o&&o.full&&ch.length===2&&ch[1][0]==="Next"?" step":""}">${ch.map((c,i)=>`<button data-ch="${i}"${c[2]?" disabled":""}${o&&o.full&&c[0]==="Next"?' class="next"':o&&o.full&&c[0]==="Skip"?' class="skip"':""}>${c[0]}</button>`).join("")}</div>`;
   modal.ch=ch;$("modal").classList.add("show");$("sheet").scrollTop=0}
 function modal(t,x,ch,lock,o){
@@ -284,6 +287,7 @@ function openBag(){
 }
 // places
 function A(){const a=[],add=(n,s,ok,fn,hot)=>a.push({n,s,ok,fn,hot}),at=S.at,H=S.home,prom=id=>S.proms.some(x=>x.id===id);
+  if(inVegas)vegasActions(add);
   if(at==="home"){
     add("Sleep","8 hrs",true,()=>{tick(8,1);if(S.q.nia===3)meet("nia");S.mood=cl(S.mood+5+(H.bed?10:0)+(S.q.nia===3?5:0)+[0,4,10][S.z.pad]);log(H.bed?"Eight hours in a real bed. You wake up human.":"You sleep like the dead under a ceiling fan that clicks on every turn.")});
     const c=H.fridge?4:6;
@@ -454,6 +458,7 @@ function raceDone(res){
   modal(tour?"Round "+res.round+" of "+res.total:res.dnf?"Did not finish":"Open race",L.join(" "),[["OK",0]]);
 }
 function dragDone(R,res){
+  if(inVegas&&R.masterTape)vegasFinishTape(res);
   const L=[];S.dragDay=S.day;tick(2);if(S.over)return;
   S.en=cl(S.en-15);xp("drive",1);meet("marcus");
   if(res.win){S.mwins++;S.rep=cl(S.rep+3);S.mood=cl(S.mood+8);clip("drag",R.pinks?5:3,R.pinks?"Won Marcus's ski on a pink slip":"Beat Marcus down the strip");if(pal())bond("marcus",1);else{S.salt++;bond("marcus",-2)}L.push("You beat Marcus down the strip.")}
@@ -640,15 +645,16 @@ const CITY=window.CITY={enter(){HS.city(true);host.hidden=false;render();host.sc
 // The city is written for adults. It asks once; saying no leaves the racing, which is for everybody.
 const adult=()=>{try{return localStorage.getItem("shc.adult")==="1"}catch(e){return true}};
 function gate(){
-  if(open()&&modal.cur&&modal.cur[0]!=="Adults only")MQ.unshift(modal.cur);
-  draw("Adults only","Side Hustle City is a crime story for adults: violence, drugs, strong language, sexual themes, and strip-club scenes. The racing on its own is for everybody.",[["I'm 18 or older",()=>{try{localStorage.setItem("shc.adult","1")}catch(e){}}],["Just the racing",()=>CITY.leave()]]);
+  if(open()&&modal.cur&&modal.cur[0]!=="Adults only"&&modal.cur[0]!=="Welcome to Las Vegas")MQ.unshift(modal.cur);
+  draw(inVegas?"Welcome to Las Vegas":"Adults only",(inVegas?"The Velvet Mile is an adult life sim set between Fremont Street, the Strip and Lake Mead. ":"Side Hustle City is a crime story for adults. ")+"Expect violence, drugs, strong language, sexual themes, and strip-club scenes. The racing on its own is for everybody.",[["I'm 18 or older",()=>{try{localStorage.setItem("shc.adult","1")}catch(e){}}],["Just the racing",()=>CITY.leave()]]);
 }
 HS.city(true);host.hidden=false;if(!adult())gate();
 for(const i of root.querySelectorAll("#tabs [data-i]"))i.outerHTML=ico(i.dataset.i);$("phico").outerHTML=ico("phone");
 const first=!S.log.length;if(first)log("Day 1. $200, a studio apartment and a bare ski. Rent's due on day 8. The first race weekend is day 5.");
 artLoad();render();
 if(!first&&!S.asp&&!S.over)aimPick();
-if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> keeps track of who you've met and how they remember you.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
+if(first&&inVegas)modal('Room 17 · Day 1','The motel clerk gives you a brass key and circles next week on the calendar. You have $200, a bare ski and seven days before rent comes due.<ul><li><b>Map:</b> try a breakfast shift at Dot’s, or visit the garage to build your ski. Food, sleep and travel all take time.</li><li><b>Tonight:</b> the Velvet Mile hires at 8pm. Stay past ten for Ruby and Orrin’s missing encore.</li><li><b>Lake Mead:</b> Kit runs grudge races. Your first tour weekend is day 5. Your rent and your race parts come out of the same wallet.</li></ul>',[['Pick up the key',0]]);
+else if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> keeps track of who you've met and how they remember you.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
 if(first)aimPick();
 if(S.over)end(S.over);
 

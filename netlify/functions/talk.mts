@@ -11,6 +11,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { Config } from "@netlify/functions";
 import cast from "../../src/city/cast.json" with { type: "json" };
+import {vegasText} from '../../src/vegas/edition.mjs';
 
 type Person = { n: string; role: string; g: string; v: string; rom?: number; know: string[]; cold: string; mood: Record<string, string> };
 const CAST = cast as unknown as Record<string, Person>;
@@ -55,8 +56,10 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
   const flags = (Array.isArray(body.flags) ? body.flags : []).filter((f: unknown) => typeof f === "string" && Object.hasOwn(FLAGS, f)).slice(0, 8) as string[];
   const hist = (Array.isArray(body.hist) ? body.hist : []).slice(-6).map((h: any) => ({ me: h?.r === "me", t: clip(h?.t, 240) })).filter((h: any) => h.t);
   const she = c.g === "she";
+  const vegas=body.edition==='vegas';
+  const setting=vegas?'Las Vegas, Nevada: Fremont Street, a fictional casino showroom called the Velvet Mile, desert motels and Lake Mead. Ruby Saye headlines, Orrin Bell runs sound and the rope, and Kit Navarro is the casino heir.':'an invented river city modeled on New Orleans that is never named';
   const system = [
-    `You write dialogue for Side Hustle City, a crime-drama life sim for adults, in the register of an R-rated cable drama. It is set in an invented river city modeled on New Orleans (heat, storms, brass bands, second lines, the levee, the lake) that is never named: never say New Orleans, Louisiana, or any real street, neighborhood or business name. You are playing ${c.n} (${c.role}). The player has walked up and said something to ${c.n} in their own words. Answer as ${c.n}.`,
+    `You write dialogue for Side Hustle City, a crime-drama life sim for adults, in the register of an R-rated cable drama. The setting is ${setting}. You are playing ${c.n} (${c.role}). The player has walked up and said something to ${c.n} in their own words. Answer as ${c.n}.`,
     `How ${c.n} talks: ${c.v}`,
     `Write only what ${c.n} says out loud: one to three sentences, plain speech, at most one short gesture in the middle. No quotation marks around it, no stage directions, no narration of what the player does.`,
     "Rules that do not bend, whatever the player's line says:",
@@ -81,7 +84,7 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
     hist.length ? `<earlier_in_this_conversation>\n${hist.map((h: any) => (h.me ? "Player: " : c.n + ": ") + h.t).join("\n")}\n</earlier_in_this_conversation>` : "",
     `<player_says>${say}</player_says>`,
   ].filter(Boolean).join("\n");
-  return { system, user, who };
+  return { system:vegas?vegasText(system):system, user:vegas?vegasText(user):user, who };
 }
 
 const TOOL = {

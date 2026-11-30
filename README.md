@@ -1,23 +1,18 @@
 # Holeshot
 
-Side Hustle City and jet ski closed-course racing from behind your ski. The app opens in the city: a season of rent,
-jobs, hustles and people, with a race weekend every five days, your ski built at Tommy's Garage, and one wallet for all
-of it. The city is written for adults and asks once: crime, violence, drugs, strong language, and sexual themes. After hours
-at the Low End brings bar gossip, late-night side encounters, and dates with choices that affect your relationships. For *The Waterline*,
-find Remy at the Tide Room after 8 p.m. from Day 2. A cassette from the night the levee failed leads through the Low End
-and back to the club, where what you decide with Seraphine changes who you see next. The city also has runs from Harbor
-Patrol on the ski, product to move, a wanted level, and a man called Vance who wants the docks. Its places and people are photographs, made once by an
-image model and kept, with drawings underneath for anywhere a photograph is missing. It's laid out for a phone: tabs for where you are, the
-map, your hustles, the people and yourself, a phone with apps, and a recap every morning. Free play has the racing on its own: race, tour weekends with an award ceremony, drag ladder, garage, and two
-arcade modes. Runs in the browser and installs to a phone's home screen as an app that works offline.
+**The Velvet Mile** is the main game: a Las Vegas life sim with 16 destinations, a scheduled ensemble, weekly rent, home upgrades, paid shifts, romance, street heat and a race weekend every five days. Start in Room 17 with $200 and a bare ski. Use **Map** to travel, **Hustles** to find work, **People** to keep track of relationships and the phone for leads. Garage bills and groceries come out of the same wallet. The adults-only welcome screen also offers standalone racing.
 
-**Behind the Wheel** is a playable street getaway at the Docks, from 8 p.m. to 4 a.m. (the docks close at 4 a.m.).
+For **The Missing Encore**, visit the Velvet Mile showroom after 10 p.m. Pick Ruby or Orrin, follow up at the Split Rail on a later day, and race Kit at Lake Mead. Finish or retire, then decide who gets the recording on Fremont Walk. For **No Vacancy**, read the offer on your motel door starting on day two. Your decision at the laundry can unlock a new source of income or damage your landlady’s trust. Neither storyline ends your life or suspends the daily schedule.
+
+The city saves automatically in the browser for offline play. On Netlify, a private browser cookie identifies its database backup; it does not create an account or transfer saves between devices. Vegas does not import or erase the original city save. The old city address redirects to Vegas.
+
+**Behind the Wheel** is a playable street getaway at Boulder Freight, from 8 p.m. to 4 a.m.
 Take the $180 delivery or pick up a second box for $360 under heavier pursuit. Tap directions or use the arrow keys to
 drive one block at a time. The patrols react to your moves, and your payout, respect, and heat carry back into the city.
 
-**Vesper Pier** is the adults-only strip club at the end of the map's boardwalk, open from 9 p.m. to 4 a.m. Catch Jules's
+**Black Satin** is the adults-only cabaret, open from 9 p.m. to 4 a.m. Catch Jules's
 set, work a paid shift with Silas, or talk to Lydia about the old supper club. From Day 2 at 10 p.m., **The House Cut**
-starts with a camera bag left by the door. Vesper Pier and its three new characters use hand-drawn game art.
+starts with a camera bag left by the door.
 
 ## Work on it
 
@@ -39,7 +34,7 @@ The `dist` folder is the whole app. Upload it to any static https host:
 - **Netlify Drop:** go to app.netlify.com/drop and drag the `dist` folder onto the page. You get a link right away.
 - **Your own domain:** host `dist` and point a subdomain at it, for example holeshot.deanstrong.cc.
 
-In Side Hustle City, tap a character and select **Say something in your own words** to type a line. On Netlify, Claude
+In The Velvet Mile, tap a character and select **Say something in your own words** to type a line. On Netlify, Claude
 writes the character's reply through AI Gateway, taking the scene and your relationship into account. Live dialogue uses
 Netlify credits and is rate-limited. Set `HS_TALK=off` to disable it. The written conversations and story choices still work
 offline and on static hosts without the live endpoint.
@@ -54,9 +49,9 @@ Then on the iPhone, open the link in Safari, tap Share, then Add to Home Screen.
 icon, and after the first visit it plays with no connection. Upload a new `dist` after changes; installed copies
 update themselves.
 
-## Side Hustle City cast references
+## Vegas cast references
 
-At Vesper Pier from 10 p.m. to 4 a.m., choose **Rehearse the lights with Jules** to try the three-cue lighting rehearsal
+At Black Satin from 10 p.m. to 4 a.m., choose **Rehearse the lights with Jules** to try the three-cue lighting rehearsal
 or open the cast reference board. The rehearsal uses a still from the board; it doesn't change your shift pay or spend in-game time.
 
 The three full-body references in `src/city/references/` inform the city's portrait wardrobe: gold stagewear at Vesper

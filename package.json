@@ -10,6 +10,7 @@
     "test": "node tests/smoke.mjs",
     "model": "node tools/prep-model.mjs",
     "test:city": "node tests/city.mjs",
+    "test:vegas": "node tests/vegas.mjs && node tests/vegas-save.mjs",
     "test:season": "node tests/season.mjs",
     "test:talk": "node tests/talk.mjs",
     "test:art": "node tests/art.mjs",
@@ -21,11 +22,16 @@
   },
   "devDependencies": {
     "@netlify/functions": "^6.1.2",
+    "drizzle-kit": "^1.0.0-beta.22",
+    "jsdom": "^26.1.0",
     "playwright": "1.64.1"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "@google/genai": "3.6.1",
-    "@netlify/blobs": "^11.1.12"
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/database": "^2.0.4",
+    "@netlify/server": "^0.1.6",
+    "drizzle-orm": "^1.0.0-beta.22"
   }
 }

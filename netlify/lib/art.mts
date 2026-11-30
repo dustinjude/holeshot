@@ -20,6 +20,7 @@ import { createHash } from "node:crypto";
 import { GoogleGenAI, Modality, type GenerateContentParameters, type GenerateContentResponse } from "@google/genai";
 // The story scenes, one picture each, written out by build.mjs from src/city/lines/*.json (see SCENES below).
 import SCENES from "./scenes.json" with { type: "json" };
+import {vegasText} from '../../src/vegas/edition.mjs';
 
 // from: the picture this one is made from (an edit of it). refs: more pictures given to the model alongside it, so a scene
 // can show the people of the city as they look in their own portraits.
@@ -27,7 +28,7 @@ export type Spec = { ar: "16:9" | "1:1"; p: string; from?: string; refs?: string
 
 // ---- how every picture should look ----
 const LOOK = "A photorealistic documentary photograph that could pass for a real photo taken on location: full-frame camera, 28mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
-const WORLD = "The setting is an invented, gritty, working-class American waterfront city in a warm climate, present day, a little run down.";
+const WORLD = "Present-day greater Las Vegas, Nevada: a working city beyond the casino postcards, with dry desert light, stucco, sun-faded signs and mountains on the horizon.";
 const RULES = "Wide 16:9 frame with the subject across the middle. No people close to the camera and nobody recognizable: at most small, distant figures. No brand names, logos, license plates or watermarks, and no readable text other than a sign named here.";
 const PLOOK = "A photorealistic editorial casting portrait of an invented adult character from a lakeside neo-noir ensemble. Not a real person or celebrity lookalike. Give this character screen presence: flattering soft side light with a catchlight in each eye, intentional grooming that suits their work, a relaxed three-quarter turn and a specific, expressive gaze. Retain their individual features, age, skin texture, and build; no airbrushing, generic model face or plastic skin. Full-frame camera, 85mm at f/2, gentle highlight rolloff and fine film grain.";
 const PRULES = "Square head-and-shoulders frame, eyes about two fifths of the way down, both shoulders inside the frame. No hands, text, logos, name tags or watermarks.";
@@ -217,6 +218,21 @@ const TALK: Record<string, { from: string; doing: string }> = {
   silas: { from: "vesper-night", doing: "resting beside the door with a screwdriver on the table, checking the latch he just repaired" },
 };
 
+const vegasLocations: Record<string,string> = {
+  'home0-day':'Inside Room 17 at a modest weekly motel near Fremont Street. Milk crates, bare mattress, small kitchenette, motel parking lot visible through sun-bent blinds.',
+  'diner-day':'Dot’s Graveyard Grill on East Fremont. Red vinyl stools, a stainless griddle and a motel vacancy sign visible across the asphalt.',
+  'wash-day':'Suds & Slots. Rows of battered commercial dryers below a weekly motel office. Detergent dispenser, folding table and a single vintage video poker cabinet.',
+  'court-day':'Huntridge neighborhood basketball court, sun-bleached asphalt, shade cloth, desert landscaping and the low Las Vegas skyline.',
+  'lake-day':'Lake Mead public launch, dramatic pale mineral bathtub rings on red desert mountains, a jet ski pit tent and starting buoys on blue water.',
+  'market-night':'A small Las Vegas Chinatown night bazaar, steam rising from noodle stalls between costume racks and folding tables in a strip mall parking lot.',
+  'club-night':'Inside the Velvet Mile casino showroom on the Strip. Black lacquer stage, a vocal mic, amber footlights, the sound booth and a red velvet rope beside a bank of gaming tables.',
+  'bar-night':'The Split Rail, a dark Las Vegas neighborhood bar beside an all-night wedding chapel. Cracked leather booth, jukebox and a chapel glow through the blinds.',
+  'walk-day':'Fremont Street pedestrian arcade beneath the long vaulted LED canopy, old casino facades and a street performer’s empty amp. No water or piers.',
+  'scrap-day':'A Las Vegas sign boneyard with retired marquee letters, dusty jet ski hulls, a crane and a camper under an improvised metal shade canopy.',
+  'docks-night':'Boulder Freight at a desert reservoir service yard. Trucks, marine trailers and a small loading dock under sodium floodlights; dry rocky slopes behind.',
+  'vesper-night':'Black Satin, a late-night Vegas cabaret in a converted wedding showroom. Brass-edged stage, ivory arches, faded velvet curtains and mahogany bar.',
+};
+for(const [key,description] of Object.entries(vegasLocations))PLACES[key]=place(description,key.endsWith('-night')?'After dark.':'Daytime.');
 export const CATALOG: Record<string, Spec> = { ...PLACES };
 for (const [k, s] of Object.entries(PEOPLE)) {
   CATALOG[k + "-flat"] = { ar: "1:1", p: `${PLOOK} The subject is ${s.who}. Expression: ${s.face || "neutral and watchful, mouth closed"}. Behind ${s.g}, out of focus: ${s.behind}. ${PRULES}` };
@@ -256,6 +272,7 @@ for (const [key, sc] of Object.entries(SC).sort((a, b) => +!!a[1].of - +!!b[1].o
 // Tags follow the individual picture's prompt and references. Preserve existing tags across the global scene suffix change
 // so already paid-for photos still load. VER changes every tag at once.
 const VER = "2";
+for(const spec of Object.values(CATALOG))spec.p=vegasText(spec.p);
 const TAGS: Record<string, string> = {};
 export function tagOf(key: string): string {
   if (!Object.hasOwn(CATALOG, key)) throw new Error("no such picture: " + key);
