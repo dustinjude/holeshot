@@ -392,6 +392,7 @@ function moreActs(at,add){
   }
   if(SPOTS[at]&&held())add("Move product",held()+" on you · "+(want(at)>0?"buyers around":"sold out here today"),want(at)>0,()=>sell(at));
   if(at==="docks"){
+    if(isOpen(L.docks.o,S.h))add("Behind the Wheel",S.en>=25?"getaway job · up to $360":"need 25 energy",S.en>=25,getawayBrief,2);
     if(!z.dexDead&&D.met&&D.b>=30&&S.pk>=1&&stage("dex")>=0)add("Night run for Dex",z.nightDay===S.day?"one a night":night?"a load off the boat · you ride it":"after 8pm",night&&z.nightDay!==S.day&&S.en>=20,()=>nightRun("dex"),1);
     if(z.v===2||z.v===6)add("Run a load for Vance",z.vanceDay===S.day?"one a night":night?"$1,800 · you ride it":"after 8pm",night&&z.vanceDay!==S.day&&S.en>=20,()=>nightRun("vance"),1);
     if(!z.big&&S.rep>=30&&S.day>=18&&(stage("sal")>=2||S.q.dex===2||z.v===6||z.v===9))add("The Second Wind","the big one · a casino boat, three miles out",S.cash>=500&&S.en>=30,bigScore,2);

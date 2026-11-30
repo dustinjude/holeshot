@@ -11,6 +11,10 @@ image model and kept, with drawings underneath for anywhere a photograph is miss
 map, your hustles, the people and yourself, a phone with apps, and a recap every morning. Free play has the racing on its own: race, tour weekends with an award ceremony, drag ladder, garage, and two
 arcade modes. Runs in the browser and installs to a phone's home screen as an app that works offline.
 
+**Behind the Wheel** is a playable street getaway at the Docks, from 8 p.m. to 4 a.m. (the docks close at 4 a.m.).
+Take the $180 delivery or pick up a second box for $360 under heavier pursuit. Tap directions or use the arrow keys to
+drive one block at a time. The patrols react to your moves, and your payout, respect, and heat carry back into the city.
+
 **Vesper Pier** is the adults-only strip club at the end of the map's boardwalk, open from 9 p.m. to 4 a.m. Catch Jules's
 set, work a paid shift with Silas, or talk to Lydia about the old supper club. From Day 2 at 10 p.m., **The House Cut**
 starts with a camera bag left by the door. Vesper Pier and its three new characters use hand-drawn game art.
