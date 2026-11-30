@@ -83,7 +83,7 @@ try {
   const at0 = async (top, pp) => { await setUp(top, pp); };
 
   console.log('A city with no photographs yet');
-  await page.goto('http://localhost:8767/');
+  await page.goto('http://localhost:8767/classic.html');
   await page.waitForFunction(() => window.__hs && window.CITY);
   await closeModals(); await press('Champion'); await closeModals(); await sleep(400);
   let v = await view();

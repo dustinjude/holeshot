@@ -4,7 +4,17 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/classic.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/classic"
+  to = "/"
+  status = 301
 
 # The service worker must always be fetched fresh so new versions reach phones.
 [[headers]]

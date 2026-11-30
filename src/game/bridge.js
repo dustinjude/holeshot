@@ -4,10 +4,11 @@
 // The city has a garage and a tour of its own, saved apart from free play (PKEY), and one wallet: in the city, gar.cash is the
 // city's money. HX holds what the city asked for when it opened the pits: prices, purse, small rider edges, and where to report.
 const HX={on:false,kind:'',disc:1,svc:1,purse:1,top:1,turn:1,shop:true,done:null,exit:null,won:0,run:null,wget:()=>0,wset:()=>{}};
-const PKEY=k=>HX.on?'city.'+k:k;
+const vegasEdition=!!document.querySelector('#city[data-vegas]');
+const PKEY=k=>HX.on?(vegasEdition?'velvet.':'city.')+k:k;
 const pcost=(p,l)=>Math.round(p.cost[l]*HX.disc/10)*10;
 // Marcus, the city's rival, only ever lines up on the drag strip, so nobody on the real roster gives up a place to him.
-const MARCUS={name:'Marcus',full:'Marcus',num:13,hull:'#b3261e',trim:'#fcfdfb'};
+const cityRival=vegasEdition?{name:'Kit',full:'Kit Navarro',num:77,hull:'#ae4763',trim:'#efcf8e'}:{name:'Marcus',full:'Marcus',num:13,hull:'#b3261e',trim:'#fcfdfb'};
 let free=null;      // what free play had loaded, kept while the city has its own garage and tour in
 
 function cityOn(){

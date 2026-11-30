@@ -21,7 +21,7 @@ try {
   const page = await browser.newPage({viewport: {width: 440, height: 956}, hasTouch: true, isMobile: true});
   page.on('pageerror', e => fail.push('page error: ' + e.message));
   await page.addInitScript(() => { try { localStorage.setItem('shc.adult', '1'); } catch (e) {} });
-  await page.goto('http://localhost:8767/');
+  await page.goto('http://localhost:8767/classic.html');
   await page.waitForFunction(() => window.__hs && window.CITY);
   // one season, played inside the page. Returns what happened.
   const play = (seed, sane, skill, keep) => page.evaluate(([seed, sane, skill, keep]) => {

@@ -29,7 +29,7 @@ function saySend(k,hist){
   const my=++SAY.seq,ctl=typeof AbortController==="function"?new AbortController():null,to=setTimeout(()=>ctl&&ctl.abort(),15000);
   modal(c.n,"<p class=\"say me\"><b>You</b>"+esc(t)+"</p><p class=\"note\" role=\"status\">"+c.n+" thinks about that.</p>",[["Never mind",()=>{SAY.seq++;clearTimeout(to);ctl?.abort();sayOpen(k,hist)}]]);
   fetch(SAY.url,{method:"POST",headers:{"content-type":"application/json"},signal:ctl?ctl.signal:undefined,
-    body:JSON.stringify({who:k,say:t,at:S.at,hour:S.h,day:S.day,mood:p.mood,stage:stage(k),rom:p.rom,know:p.know,bond:Math.round(p.b),trust:Math.round(p.t),rep:Math.round(S.rep),mem:p.mem,flags:sayFlags(),hist})})
+    body:JSON.stringify({edition:typeof inVegas!=='undefined'&&inVegas?'vegas':'classic',who:k,say:t,at:S.at,hour:S.h,day:S.day,mood:p.mood,stage:stage(k),rom:p.rom,know:p.know,bond:Math.round(p.b),trust:Math.round(p.t),rep:Math.round(S.rep),mem:p.mem,flags:sayFlags(),hist})})
    .then(r=>{if(!r.ok)throw r.status;if(!r.headers.get("content-type")?.includes("application/json"))throw 404;return r.json()})
    .then(o=>{clearTimeout(to);if(my===SAY.seq)sayLand(k,hist,t,o)})
    .catch(e=>{clearTimeout(to);if(my!==SAY.seq)return;if(e===404||e===403||e===503)SAY.off=1;sayFail(k)});

@@ -55,7 +55,7 @@ try {
   };
   const again = () => page.evaluate(() => { const b = document.getElementById('again'); const t = b.textContent; b.click(); return t; });
 
-  await page.goto('http://localhost:8766/');
+  await page.goto('http://localhost:8766/classic.html');
   await page.waitForFunction(() => window.__hs && window.CITY);
   console.log('The app opens in the city');
   let s = await hs(), c = await city();

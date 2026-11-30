@@ -116,6 +116,7 @@ function beatsSoon(n){
 }
 function goals(){
   const g=[],I=HS.info(),today=S.day-(S.h<5?1:0),add=(pri,ic,t,s,at,who)=>g.push({pri,ic,t,s,at,who});
+  if(inVegas)vegasLeads(add);
   if(I.round<I.total){const d=motoDay(I.round);
     if(d===S.day)add(S.h<20?100:15,"flag",(I.mid?"Moto 2 of round ":"Race day: round ")+(I.round+1),I.next+" · at the Lake by 8pm","lake");
     else if(d>S.day)add(d-S.day<=1?70:30,"flag","Round "+(I.round+1)+" on day "+d,I.next+(I.round?" · you're "+ord(I.pos)+" in the series":""),"lake")}
