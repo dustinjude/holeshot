@@ -9,6 +9,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const sayOn=()=>!SAY.off&&typeof fetch==="function"&&globalThis.navigator?.onLine!==false;
 // what else is true in the city, as keys the function knows the sentences for
 function sayFlags(){
+  if(typeof inVegas!=='undefined'&&inVegas)return ['racer',...(S.heat>=60?['hot']:[])];
   const z=S.z,f=[];
   if(z.dexDead)f.push("dex_dead");if(z.v===6)f.push("dex_sold");if(z.v>=1&&z.v<=6)f.push("vance_here");if(z.v===9)f.push("vance_gone");
   if(S.kowGone)f.push("kow_gone");if(S.q.rosa===5)f.push("lucky_sal");if(S.q.rosa===1||S.q.rosa===2)f.push("lucky_saved");

@@ -8,7 +8,7 @@
 const host=document.getElementById("city"),root=host.attachShadow({mode:"open"});
 root.appendChild(document.getElementById("cityT").content.cloneNode(true));
 const HS=window.HS;
-const inVegas=host.hasAttribute('data-vegas'),lifeKey=inVegas?'vegas.life':'shc';
+const inVegas=false,lifeKey='shc';
 {const st=()=>{const t=document.documentElement.dataset.theme;if(t)host.dataset.theme=t;else delete host.dataset.theme};st();new MutationObserver(st).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}
 
 const L={
@@ -33,8 +33,6 @@ const WHO={diner:"rosa",bar:"nia",pawn:"sal",garage:"tommy",gym:"june",lake:"mar
 // The eight people of the city: what they are, the line for each mood, what they tell you as they come to trust you, and how
 // they talk. Kept in cast.json so the function that writes their live lines (netlify/functions/talk.mts) reads the same people.
 const P=/*@cast*/null;
-//@residency
-if(inVegas) vegasDistricts();
 const TIES=[["rosa","tommy",1],["rosa","kow",.6],["rosa","nia",.6],["rosa","sal",-.6],["nia","marcus",.9],["marcus","june",.7],["marcus","kow",-.5],["dex","sal",.5],["dex","kow",-.4],["june","nia",.4],["tommy","marcus",.4],
  ["lena","fitz",.8],["lena","dex",.4],["lena","kow",-.5],["fitz","carol",.6],["carol","sal",.5],["carol","nia",.4],["reyes","kow",.7],["reyes","dex",-.6],["reyes","lena",-.5],
  ["pike","sal",.3],["pike","reyes",-.3],["theo","marcus",.7],["theo","june",.3],["benny","rosa",-.3],["benny","tommy",.6],["benny","marcus",.4],["hale","june",.6],["hale","dex",.4],["hale","kow",-.3],
@@ -287,7 +285,6 @@ function openBag(){
 }
 // places
 function A(){const a=[],add=(n,s,ok,fn,hot)=>a.push({n,s,ok,fn,hot}),at=S.at,H=S.home,prom=id=>S.proms.some(x=>x.id===id);
-  if(inVegas)vegasActions(add);
   if(at==="home"){
     add("Sleep","8 hrs",true,()=>{tick(8,1);if(S.q.nia===3)meet("nia");S.mood=cl(S.mood+5+(H.bed?10:0)+(S.q.nia===3?5:0)+[0,4,10][S.z.pad]);log(H.bed?"Eight hours in a real bed. You wake up human.":"You sleep like the dead under a ceiling fan that clicks on every turn.")});
     const c=H.fridge?4:6;
@@ -458,7 +455,6 @@ function raceDone(res){
   modal(tour?"Round "+res.round+" of "+res.total:res.dnf?"Did not finish":"Open race",L.join(" "),[["OK",0]]);
 }
 function dragDone(R,res){
-  if(inVegas&&R.masterTape)vegasFinishTape(res);
   const L=[];S.dragDay=S.day;tick(2);if(S.over)return;
   S.en=cl(S.en-15);xp("drive",1);meet("marcus");
   if(res.win){S.mwins++;S.rep=cl(S.rep+3);S.mood=cl(S.mood+8);clip("drag",R.pinks?5:3,R.pinks?"Won Marcus's ski on a pink slip":"Beat Marcus down the strip");if(pal())bond("marcus",1);else{S.salt++;bond("marcus",-2)}L.push("You beat Marcus down the strip.")}
@@ -574,13 +570,16 @@ function epi(){const q=S.q,N=pp("nia"),J=pp("june"),fr=friends(),bn=Object.keys(
 const ENDS={evicted:["Evicted","Two missed rents and nobody close enough to call. Your stuff's on the curb in contractor bags. A guy is already carrying off your TV."],
  raid:["Locked up","6 a.m. They kick in the door. Turns out the city remembered everything. Dex's name never comes up. Yours does, a lot."]};
 function end(k){S.over=k;save();modal(ENDS[k][0],ENDS[k][1]+epi(),[["Start a new life",reset]],1)}
+//@icons
 //@art
 //@photo
 //@ui
+//@side-work
 //@hustle
 //@life
 //@street
 //@getaway
+//@rhythm
 //@world
 //@talk
 //@cut
@@ -653,8 +652,7 @@ for(const i of root.querySelectorAll("#tabs [data-i]"))i.outerHTML=ico(i.dataset
 const first=!S.log.length;if(first)log("Day 1. $200, a studio apartment and a bare ski. Rent's due on day 8. The first race weekend is day 5.");
 artLoad();render();
 if(!first&&!S.asp&&!S.over)aimPick();
-if(first&&inVegas)modal('Room 17 · Day 1','The motel clerk gives you a brass key and circles next week on the calendar. You have $200, a bare ski and seven days before rent comes due.<ul><li><b>Map:</b> try a breakfast shift at Dot’s, or visit the garage to build your ski. Food, sleep and travel all take time.</li><li><b>Tonight:</b> the Velvet Mile hires at 8pm. Stay past ten for Ruby and Orrin’s missing encore.</li><li><b>Lake Mead:</b> Kit runs grudge races. Your first tour weekend is day 5. Your rent and your race parts come out of the same wallet.</li></ul>',[['Pick up the key',0]]);
-else if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> keeps track of who you've met and how they remember you.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
+if(first)modal("Day 1","New city, $200, a bare ski, and rent due on day 8.<ul><li><b>Here</b> is where you are and what you can do. Tap a face to talk. <b>Map</b> gets you around. <b>Hustles</b> is every way to make money. <b>People</b> keeps track of who you've met and how they remember you.</li><li>A race weekend every five days, starting day 5, at the Lake. Your ski gets built at Tommy's Garage out of the same money you live on.</li><li>Bond is how close you are. Trust is whether they believe you. They move separately, and people talk.</li><li>Your phone buzzes. Saying yes is a promise.</li><li>Not everything here is legal. Heat brings the law, on the street and on the water.</li></ul>",[["Let's go",0]]);
 if(first)aimPick();
 if(S.over)end(S.over);
 

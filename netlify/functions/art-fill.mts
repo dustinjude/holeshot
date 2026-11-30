@@ -7,7 +7,7 @@ const env = (key: string): string | undefined => (globalThis as any).Netlify?.en
 export default async (_request: Request, context: Context) => {
   if (!enabled(env) || !context.site.url) return;
   const store = getStore({ name: "art", consistency: "strong" });
-  const key = await nextPhoto(store, Date.now(), dailyCap(env));
+  const key = await nextPhoto(store, Date.now(), dailyCap(env),true);
   if (!key) return;
   const url = new URL("/api/art-make", context.site.url);
   url.protocol = "https:";

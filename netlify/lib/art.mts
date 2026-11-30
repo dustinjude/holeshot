@@ -220,7 +220,7 @@ const TALK: Record<string, { from: string; doing: string }> = {
 
 const vegasLocations: Record<string,string> = {
   'home0-day':'Inside Room 17 at a modest weekly motel near Fremont Street. Milk crates, bare mattress, small kitchenette, motel parking lot visible through sun-bent blinds.',
-  'diner-day':'Dot’s Graveyard Grill on East Fremont. Red vinyl stools, a stainless griddle and a motel vacancy sign visible across the asphalt.',
+  'diner-day':'Graveyard Grill on Boulder Highway. Red vinyl stools, a stainless griddle, breakfast tins by the counter and an employee bus stop across the asphalt.',
   'wash-day':'Suds & Slots. Rows of battered commercial dryers below a weekly motel office. Detergent dispenser, folding table and a single vintage video poker cabinet.',
   'court-day':'Huntridge neighborhood basketball court, sun-bleached asphalt, shade cloth, desert landscaping and the low Las Vegas skyline.',
   'lake-day':'Lake Mead public launch, dramatic pale mineral bathtub rings on red desert mountains, a jet ski pit tent and starting buoys on blue water.',
@@ -231,6 +231,10 @@ const vegasLocations: Record<string,string> = {
   'scrap-day':'A Las Vegas sign boneyard with retired marquee letters, dusty jet ski hulls, a crane and a camper under an improvised metal shade canopy.',
   'docks-night':'Boulder Freight at a desert reservoir service yard. Trucks, marine trailers and a small loading dock under sodium floodlights; dry rocky slopes behind.',
   'vesper-night':'Black Satin, a late-night Vegas cabaret in a converted wedding showroom. Brass-edged stage, ivory arches, faded velvet curtains and mahogany bar.',
+  'garage-day':'Dead Reckoning Marine on Boulder Highway. Open repair bays with suspended hulls, tuning forks and analog gauges on a sunlit workbench. No people.',
+  'pawn-day':'Silver Dollar Exchange on Fremont East. A letterpress case in a narrow pawnshop filled with wedding watches and brass printing type. No people.',
+  'gym-day':'Silver Gloves in Huntridge. Speed ropes hang beside the sprung wood training floor. Desert sunlight through clerestory windows. No people.',
+  'marina-day':'Copper Basin Club at Lake Mead. A covered dispatch booth, chalkboard and floating slips under a red sandstone ridge. No people.',
 };
 for(const [key,description] of Object.entries(vegasLocations))PLACES[key]=place(description,key.endsWith('-night')?'After dark.':'Daytime.');
 export const CATALOG: Record<string, Spec> = { ...PLACES };
@@ -383,14 +387,14 @@ export async function manifest(store: any, on: boolean, now = Date.now(), cap = 
     ...(note && now - note.t < 36e5 ? { note: { key: String(note.key), why: String(note.why), ago: Math.round((now - note.t) / 1000) } } : {}) };
 }
 
-export async function nextPhoto(store: any, now: number, cap: number) {
+export async function nextPhoto(store: any, now: number, cap: number,venuesOnly=false) {
   if (cap && await spent(store, now) >= cap) return;
   const note = await store.get("note", { type: "json" });
   if (note?.retryAt > now) return;
   const status = await manifest(store, true, now) as { ready: Record<string, string>; rest: string[]; busy: string[]; gone: string[] };
   const pending = new Set(status.rest), unavailable = new Set([...status.busy, ...status.gone]);
   const first = ["vesper-night", "jules-flat", "stage-blue", "stage-amber", "stage-bow", "lydia-flat", "silas-flat"];
-  return [...first, ...status.rest].find(key => {
+  return (venuesOnly?[...Object.keys(vegasLocations),...Object.keys(PLACES).filter(key=>/-(day|night)$/.test(key))]:[...first, ...status.rest]).find(key => {
     if (!pending.has(key) || unavailable.has(key)) return false;
     if (note?.key === key && now - note.t < 5 * 60_000) return false;
     const spec = CATALOG[key];
