@@ -29,7 +29,7 @@ function openCity(storage = new Map()) {
     window.test = {
       state: () => S, save, visit: (at, day, h) => Object.assign(S, {at, day, h}),
       actions: (prefix = 'The Waterline') => A().filter(a => a.ok && a.n.startsWith(prefix)),
-      people: () => present(S.at).join(','), chat: talkTo,
+      people: () => present(S.at).join(','), chat: talkTo, face: key => face(key, 'flat', 64),
       map: () => { mapView(); return $('map').innerHTML; },
       roomPhoto: () => sceneKeys(S.at, S.h, placeOpts(S.at))[0],
       panelPhoto: () => panelPic(modal.cur[3], S.h),
@@ -57,6 +57,55 @@ const chapter = (game, name, story = 'The Waterline') => {
   action.fn();
   assert.equal(game.heading(), title);
 };
+
+test('every named city character has a bundled portrait, with the drawn mode still available', () => {
+  const storage = new Map();
+  const game = openCity(storage);
+  for (const key of [...Object.keys(JSON.parse(read('cast.json'))), 'vance', 'ia']) {
+    const image = readFileSync(new URL(`portraits/${key}.webp`, source));
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP', key);
+    assert.match(game.face(key), new RegExp(`cast-portraits/${key}\\.webp`));
+    storage.set('shc.photo', '0');
+    assert.match(game.face(key), /<svg /);
+    storage.delete('shc.photo');
+  }
+});
+
+for (const [key, at, hour, offHour, cashChanges, trustUp] of [
+  ['odette', 'vesper', 23, 22, [0, 45], [true, false]],
+  ['imani', 'lake', 8, 11, [0, 0], [true, false]],
+  ['celeste', 'walk', 16, 14, [0, 0], [true, true]]
+]) {
+  for (const branch of [0, 1]) test(`${key}: branch ${branch + 1} follows the player to their next visit`, () => {
+    const day = 2, storage = new Map([['shc', JSON.stringify({day, h: hour, at})]]);
+    let game = openCity(storage);
+    game.visit(at, day, offHour);
+    assert.ok(!game.people().split(',').includes(key));
+    game.visit(at, day, hour);
+    assert.ok(game.people().split(',').includes(key));
+    game.chat(key);
+    assert.equal(game.state().pp[key].met, 1);
+    assert.match(game.picture(), new RegExp(`data-cast="${key}"`));
+    const [initial, ...followUps] = lines[key].chats;
+    const beforeCash = game.state().cash, beforeTrust = game.state().pp[key].t, choiceDay = game.state().day;
+    game.choose(initial.ask);
+    game.choose(initial.opts[branch].t);
+    game.choose('Go on');
+    assert.equal(game.state().cash, beforeCash + cashChanges[branch]);
+    assert.equal(game.state().pp[key].t > beforeTrust, trustUp[branch]);
+    assert.equal(game.state().f[initial.opts[branch].fx.flag], choiceDay);
+    game.save();
+    game = openCity(storage);
+    game.visit(at, choiceDay + 1, hour);
+    game.chat(key);
+    assert.ok(game.choices().split('|').includes(followUps[branch].ask));
+    assert.ok(!game.choices().split('|').includes(followUps[1 - branch].ask));
+    assert.ok(!game.choices().split('|').includes(initial.ask));
+    game.choose(followUps[branch].ask);
+    game.choose(followUps[branch].opts.at(-1).t);
+    assert.ok(game.state().pp[key].cs.includes(followUps[branch].id));
+  });
+}
 
 for (const [route, ending, memory] of [
   ['public', 'Stay with her for a while', /read the shelter story/],
@@ -183,7 +232,7 @@ test('Vesper Pier: map, hours, cast, paid shift and show', () => {
   game.actions(shift)[0].fn();
   assert.equal(game.state().cash, cash + 65);
   assert.equal(game.state().pp.silas.met, 1);
-  assert.equal(game.people(), 'lydia,jules,silas');
+  assert.equal(game.people(), 'lydia,jules,silas,odette');
   assert.equal(game.roomPhoto(), 'vesper-night');
   game.actions(show)[0].fn();
   assert.equal(game.state().cash, cash + 50);

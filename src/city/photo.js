@@ -191,6 +191,9 @@ function photoWait(k,h,o){const w=sceneKeys(k,h,o)[0];return !!w&&photoOn()&&ART
 // drawing, which face() puts underneath when ART.fresh is set.
 function photoFace(k,m,size){
   ART.fresh=false;
+  if(photoOn()&&(Object.hasOwn(P,k)||k==="vance"||k==="ia")){
+    return `<img class="on cast-portrait" src="./cast-portraits/${k}.webp" data-cast="${k}" alt="" decoding="async" draggable="false">`;
+  }
   if(!artUse()||!SITTERS.hasOwnProperty(k))return "";
   const flat=k+"-flat",want=SITTERS[k]&&m&&m!=="flat"?k+"-"+m:flat;
   artWant(want,artVis()?80:30);
@@ -202,18 +205,7 @@ function photoFace(k,m,size){
   ART.fresh=true;
   return artImg(use,px,px,"");
 }
-// Everyday conversations: a photograph of each person where they usually are (TALK in netlify/lib/art.mts), one per mood.
-// It is used when you talk to them there at the time of day it was taken; anywhere else the place and their face are shown.
-const TALKAT={lydia:"vesper",jules:"vesper",silas:"vesper",rosa:"diner",kow:"diner",nia:"bar",dex:"docks",marcus:"lake",sal:"pawn",june:"gym",tommy:"garage",lena:"docks",fitz:"court",carol:"bar",reyes:"diner",pike:"diner",theo:"lake",benny:"court",hale:"docks",winnie:"wash",ozzie:"walk",wren:"walk",lu:"market",hutch:"scrap",ines:"marina",crane:"marina",cass:"club",sera:"club",remy:"club",dell:"market",amos:"scrap"};
-const TALKNIGHT={nia:1,dex:1,lena:1,carol:1,hale:1,lu:1,cass:1,sera:1,remy:1,dell:1};
-function talkPic(k,m){
-  if(TALKAT[k]!==S.at||!artUse())return null;
-  const o=placeOpts(S.at);if(o.party||o.fight||o.closed||o.lost||o.vance&&S.at==="docks")return null;   // the picture is of an ordinary day there
-  if(!DIM(S.at)&&(TALKNIGHT[k]?!(dark(S.h)||S.h>=18):dark(S.h)))return null;
-  return {pic:"t-"+k+"-"+(m||"flat"),alt:"t-"+k+"-flat"};
-}
-// A conversation's picture: the place and the face, and the photograph of them there when there is one.
-const talkOpts=(k,m)=>Object.assign({bg:S.at,o:placeOpts(S.at),who:[[k,m]]},talkPic(k,m));
+const talkOpts=(k,m)=>({bg:S.at,o:placeOpts(S.at),who:[[k,m]]});
 // Called as each screen is drawn. The everyday pictures (every place by day and night, everyone's ordinary face) are asked for
 // quietly behind whatever is on screen, so the city fills in during the first few minutes anyone plays it.
 function artFrame(){
@@ -222,8 +214,6 @@ function artFrame(){
   const so={pad:S.z.pad,bed:S.home.bed,tv:S.home.tv,fridge:S.home.fridge};
   for(const k in L)for(const h of [12,23])for(const x of sceneKeys(k,h,k==="home"?so:{closed:DIM(k)&&h===12}))artWant(x,k===S.at?30:10);
   for(const k in SITTERS)artWant(k+"-flat",SITTERS[k]?20:5);
-  // whoever is here and can be talked to: their conversation picture, so it is likely there by the time they are tapped
-  for(const k of present(S.at)){const t=talkPic(k,moodOf(k));if(t&&artMay(t.pic))artWant(t.pic,25)}
   if(ART.all)ART.rest.forEach((k,i)=>artWant(k,4-i/100));   // the player asked for all of them: the rest follow, in the server's order
 }
 

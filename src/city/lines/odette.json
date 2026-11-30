@@ -1,0 +1,22 @@
+{
+  "greet": {
+    "0": {"up": ["Odette shakes a length of gold fabric loose. ‘Looks like money from across the room. That's the idea.’"], "flat": ["Odette points you to a chair without taking her foot off the pedal. ‘Not the one with the pins.’"], "down": ["Odette tries the same zipper twice. ‘Not tonight. I've got enough things talking back.’"]},
+    "1": {"up": ["Odette takes off her red glasses. ‘Look at you. Back with all your buttons.’"], "flat": ["Odette slides a coffee cup far away from the edge of the cutting table."], "down": ["Odette presses a thumb into the bridge of her nose. ‘Everybody wants a rush job when it ain't their Friday.’"]},
+    "2": {"up": ["Odette lets you hold a finished cuff up to the light. ‘There. That's an honest day's lie.’"], "flat": ["Odette leaves a corner of the table clear for you, the way she does for people she expects."], "down": ["Odette looks at the invoice before she looks at you. ‘Tell me a thing that paid on time this week.’"]},
+    "3": {"up": ["Odette laughs before you've said a word. ‘Go on. Tell me what you tore.’"], "flat": ["Odette hands you a fabric weight and goes back to her conversation mid-sentence."], "down": ["Odette doesn't ask you to leave. She puts another cup on the table."]}
+  },
+  "chats": [
+    {"id": "odette_invoice", "st": 0, "ask": "Who owes you for the gold dress?", "line": "‘The promoter paid for a fitting. He's selling posters with my dress on them and calling his nephew the designer.’ Odette folds the bill once. ‘He's offering you forty-five to bring him a receipt marked paid in full. I'm offering you nothing to leave it right here.’", "opts": [
+      {"t": "Leave the invoice unpaid and back her claim.", "r": "Odette smooths the paper back out. ‘Good. When he says nobody remembers, there'll be two of us.’", "fx": {"b": 7, "t": 8, "flag": "odette_credit", "mem": "Backed my claim to the gold dress without taking his money"}},
+      {"t": "Take the $45 and carry the receipt.", "r": "‘You can carry it. You can't get my signature on it.’ She slides the blank receipt away from the dress so you won't brush it on the way out.", "fx": {"cash": 45, "t": -9, "flag": "odette_fee", "mem": "Took the promoter's fee to carry an unsigned receipt"}}
+    ]},
+    {"id": "odette_credit_next", "st": 0, "when": {"since": {"odette_credit": 1}}, "ask": "Did he put your name on it?", "line": "‘Second print run. Right at the bottom, next to the address.’ She lays the poster flat. ‘It's small. But his nephew is gone.’", "opts": [
+      {"t": "Keep a copy above the machine.", "r": "She folds the blank edge under and pins it to the wall. ‘Well. Now he can't take it back.’", "fx": {"b": 5}},
+      {"t": "The credit is a start. What about the bill?", "r": "‘Still out. I'll put his name on that part myself.’ For the first time tonight she's smiling.", "fx": {"t": 5}}
+    ]},
+    {"id": "odette_fee_next", "st": 0, "when": {"since": {"odette_fee": 1}}, "ask": "Did he come back for the signature?", "line": "‘He says I must've lost the money. Funny how an empty envelope'll turn into a whole story if the right man tells it.’", "opts": [
+      {"t": "Put the $45 toward her bill.", "cost": 45, "r": "‘That's a payment. It isn't an apology, but it's a payment.’ She opens her ledger.", "fx": {"t": 7, "b": 2}},
+      {"t": "Tell her you'll own up to taking the fee.", "r": "‘Tell him the same thing you just told me. Don't clean it up first.’ She tucks the receipt under the lamp.", "fx": {"t": 3}}
+    ]}
+  ]
+}
