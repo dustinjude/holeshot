@@ -72,6 +72,7 @@ cpSync(src('manifest.webmanifest'), join(OUT, 'manifest.webmanifest'));
 cpSync(src('icons'), join(OUT, 'icons'), {recursive: true});
 cpSync(join(ROOT, 'models'), join(OUT, 'models'), {recursive: true});
 cpSync(src('city/references'), join(OUT, 'cast-references'), {recursive: true});
+cpSync(src('city/portraits'), join(OUT, 'cast-portraits'), {recursive: true});
 
 // The offline cache lists every file and is named from a hash of their contents, so an installed copy picks up a
 // new build by itself.

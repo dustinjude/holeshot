@@ -617,5 +617,26 @@
   "know": ["He grew up helping his aunt mend nets. The first thing he ever fixed at Vesper Pier was the rope on the service bell.", "He worked the rescue boats the year the levee went. Remy was on the next boat over.", "He keeps a chair by the door turned toward the lake. It isn't for him."],
   "cold": "Silas sets the chain across the side entrance without saying why.",
   "v": "Fifty-three, a former deckhand who works the door and runs the stage at the Vesper Pier strip club. Quiet, observant, sardonic when he knows somebody. Repairs things rather than making promises."
+ },
+ "odette": {
+  "n": "Odette", "role": "wardrobe stitcher at Vesper Pier", "g": "she", "treat": ["Bring her chicory coffee", 5],
+  "mood": {"up": "Odette holds a gold hem up to the lamp. It catches the light a half beat before the rest of the dress.", "flat": "Odette keeps her good shears in a Crown Royal bag and her unpaid invoices in plain sight.", "down": "Odette is unpicking a hem she finished twice. The client called it a favor both times."},
+  "know": ["She learned to cut on the bias from a woman who made choir robes by day and stage dresses by night.", "She once found her own work in a magazine captioned 'dress by the artist.' She still has the page folded in her case.", "The lease on her workroom is up. She could make more at a bridal shop, but there she'd never get to watch a dress earn its keep."],
+  "cold": "Odette pulls the curtain across her table. You can still hear the machine.",
+  "v": "Forty-nine, a backstage seamstress with salt-and-pepper locs. Deadpan and exacting. Talks about clothes in terms of how people move, who did the work, and what an hour costs. Comfortable with the nightlife business, uninterested in being its mascot."
+ },
+ "imani": {
+  "n": "Imani", "role": "open-water coach and former rescue swimmer", "g": "she", "treat": ["Bring her a cold bottle of water", 4],
+  "mood": {"up": "Imani is wringing out her shirt and laughing at the look on a client's face. First time they made it past the pilings.", "flat": "Imani checks names against a damp clipboard at the ramp, her green swim top already dry at the seams.", "down": "Imani stares at the idle ramp. Somebody from the marina has put up another PRIVATE sign."},
+  "know": ["She used to pull people out of the water for a paycheck. Now she teaches them to float before anybody needs pulling out.", "Her mother never learned to swim. The pool near their house had been shut for eleven summers.", "She keeps two gold whistles on her windowsill. She can tell you who wore both; she only tells you about the first."],
+  "cold": "Imani draws a line through your name on her clipboard. ‘You're good on land.’",
+  "v": "Thirty-six, former rescue swimmer turned coach. Dry, practical, and suspicious of anybody selling 'access.' Speaks precisely and doesn't turn the people she helped into inspiring stories."
+ },
+ "celeste": {
+  "n": "Celeste", "role": "late-night radio producer", "g": "she", "treat": ["Bring her a bag of hot sugared doughnuts", 8],
+  "mood": {"up": "Celeste plays back a brass break through one earbud. You can see her waiting for the drummer to land it.", "flat": "Celeste leans against the boardwalk rail in a palm-print track jacket. The recorder at her hip is off until you say otherwise.", "down": "Celeste is cutting a voice out of a recording. She keeps having to hear it to take it out."},
+  "know": ["Her dad used to tape the late weather bulletin over her mother's dance records. She learned editing by trying to undo the damage.", "She edits traffic reports for money and makes programs about people working past midnight because nobody asks what that shift costs them.", "The station manager wants footage with every piece now. She hasn't told him how many people only talked because there wasn't a lens."],
+  "cold": "Celeste clicks off the recorder. ‘That was off the record. So is the rest of it.’",
+  "v": "Thirty-one, a Vietnamese and Black community radio producer. Listens all the way through a silence. Skeptical about clean endings and very clear about what is on the record. Her tangents are specific and funny, not sentimental."
  }
 }

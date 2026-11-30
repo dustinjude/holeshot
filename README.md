@@ -56,10 +56,14 @@ update themselves.
 At Vesper Pier from 10 p.m. to 4 a.m., choose **Rehearse the lights with Jules** to try the three-cue lighting rehearsal
 or open the cast reference board. The rehearsal uses a still from the board; it doesn't change your shift pay or spend in-game time.
 
-Each entry in `src/city/cast-room.js` points to a full-body WebP in `src/city/references/` and has a name, alt text,
-and silhouette or wardrobe notes. Match the neutral background and full-body framing for the next character, but give
-them a distinct silhouette. For actual 3D, provide matching front, side, and back views or a rigged `.glb` with embedded
-textures and named idle, walk, and talk clips. Start at 8,000–12,000 triangles for a lead (including outfit and hair).
+The three full-body references in `src/city/references/` inform the city's portrait wardrobe: gold stagewear at Vesper
+Pier, sea-glass tones on the lakefront, and palm-print athletic layers on the boardwalk. Meet Odette at Vesper Pier
+from 11 p.m.–3 a.m., Imani at the Lake from 7–11 a.m., or Celeste on the Boardwalk from 3–8 p.m. Each has a conversation
+that plays out differently when you return a day later.
+
+Playable portraits are 384×384 WebPs in `src/city/portraits/`, named for the character ID in `src/city/cast.json`.
+They're bundled for offline play and used in routine conversations instead of the older mood-by-mood photos. The Drawn
+setting still uses the illustrated cast. Story cinematics and the full-body rehearsal reference are separate assets.
 
 ## Add a racer's model
 

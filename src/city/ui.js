@@ -36,7 +36,10 @@ const SCHED={
  amos:[["diner",6,8],["scrap",8,16],["market",18,21]],
  lydia:[["vesper",21,4],["market",18,20,d=>d%2===0]],
  jules:[["vesper",22,4],["walk",17,19,d=>d%2===1]],
- silas:[["vesper",21,4]]};
+ silas:[["vesper",21,4]],
+ odette:[["vesper",23,3],["market",18,20,d=>d%2===0]],
+ imani:[["lake",7,11],["marina",15,17,d=>d%2===0]],
+ celeste:[["walk",15,20],["bar",22,24,d=>d%2===1]]};
 function where(k){if(gone(k))return null;if(hapOn("party")&&["nia","marcus","june"].includes(k))return "court";for(const [at,a,b,f] of SCHED[k]||[])if(isOpen([a,b],S.h)&&(!f||f(S.day)))return at;return null}
 const present=at=>Object.keys(P).filter(k=>where(k)===at);
 const moodOf=k=>stage(k)<0?"cold":pp(k).mood;

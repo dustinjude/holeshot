@@ -86,8 +86,11 @@ const FACE={
  dell:{sk:"#e6c1a4",hr:"fade",hc:"#b89a6a",top:"suit",tc:"#5b5e66",tie:"#5b5e66",bg:"#2a2d33",hw:17.5},
  amos:{sk:"#70452e",hr:"fade",hc:"#8a8580",gl:1,fh:"beard",top:"work",tc:"#4f6f94",bg:"#3a3024",hw:19},
  lydia:{sk:"#a76b52",hr:"bob",hc:"#231718",streak:1,ear:"stud",top:"suit",tc:"#43213a",tie:"#c58d60",bg:"#612d45"},
- jules:{sk:"#d19a72",hr:"curls",hc:"#5f2624",freck:1,ear:"hoop",top:"coat",tc:"#a22e55",bg:"#713248"},
+ jules:{sk:"#d19a72",hr:"curls",hc:"#5f2624",freck:1,ear:"hoop",top:"coat",tc:"#b6924f",bg:"#713248"},
  silas:{sk:"#68432c",hr:"bald",hc:"#211916",fh:"goatee",top:"work",tc:"#254746",bg:"#384c48",hw:20},
+ odette:{sk:"#643e30",hr:"bun",hc:"#625653",gl:1,ear:"stud",top:"coat",tc:"#692f44",bg:"#584037"},
+ imani:{sk:"#5a3729",hr:"curls",hc:"#251918",top:"work",tc:"#48837b",bg:"#456466"},
+ celeste:{sk:"#956751",hr:"pony",hc:"#312323",gl:1,top:"coat",tc:"#435f42",bg:"#61624c"},
  you:{sk:"#c9a07e",hr:"fade",hc:"#2a211c",top:"tee",tc:"#ff3d7f",bg:"#2b2d31"}};
 let FACEID=0;
 function face(k,m,size,cls){

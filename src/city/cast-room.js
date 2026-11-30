@@ -1,7 +1,7 @@
 const CAST_REFS={
-  jules:{name:"Jules · Stage look",file:"jules-stage.webp",alt:"Front-view wardrobe reference: a floor-length gold dress with a side slit and heels",notes:"Eveningwear reference. Keep the drape asymmetrical and the hem distinct from the legs."},
-  swim:{name:"Pier · Swim look",file:"pier-swim.webp",alt:"Front-view wardrobe reference: a green two-piece swimsuit and loosely pinned curls",notes:"Swimwear reference. Use the draped neckline and pinned curls as silhouette cues for a future cast member."},
-  active:{name:"Boardwalk · Active look",file:"boardwalk-active.webp",alt:"Front-view wardrobe reference: a green palm-print crop top and fitted shorts",notes:"Activewear reference. Put the palm print in the texture; keep the torso and hip joints clear for movement."}
+  jules:{name:"Jules · Stage look",file:"jules-stage.webp",alt:"Front-view wardrobe reference: a floor-length gold dress with a side slit and heels",notes:"Jules wears the gold onstage. Odette wears wine satin at the sewing table; the brass tape at her neck is the only gold she needs. Catch her here from 11 p.m. to 3 a.m."},
+  swim:{name:"Pier · Swim look",file:"pier-swim.webp",alt:"Front-view wardrobe reference: a green two-piece swimsuit and loosely pinned curls",notes:"Imani takes the sea-glass green to the public ramp: a technical swim top under a sun-bleached linen shirt. Find her at the Lake from 7 to 11 a.m."},
+  active:{name:"Boardwalk · Active look",file:"boardwalk-active.webp",alt:"Front-view wardrobe reference: a green palm-print crop top and fitted shorts",notes:"Celeste keeps the palm print on a track jacket, with a recorder strapped to her side. She's on the Boardwalk from 3 to 8 p.m."}
 };
 
 const LIGHTS={out:"Blackout",blue:"Blue wash",amber:"Amber special"};

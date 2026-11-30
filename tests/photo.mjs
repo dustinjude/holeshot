@@ -65,7 +65,7 @@ try {
   // what the city is showing
   const view = () => page.evaluate(() => {
     const h = document.getElementById('city'), r = h.shadowRoot, sc = r.querySelector('.scene'), pic = [...sc.querySelectorAll('img.scene-pic')].pop(), b = sc.getBoundingClientRect(), act = r.querySelector('[data-a]');
-    const faces = sel => [...r.querySelectorAll(sel)].map(f => { const i = [...f.querySelectorAll('img')].pop(); return i ? i.dataset.art + (i.classList.contains('on') ? '' : ' (not shown)') : 'drawn'; });
+    const faces = sel => [...r.querySelectorAll(sel)].map(f => { const i = [...f.querySelectorAll('img')].pop(); return i ? (i.dataset.cast || i.dataset.art) + (i.classList.contains('on') && i.naturalWidth ? '' : ' (not shown)') : 'drawn'; });
     return {scene: pic ? pic.dataset.art : null, shown: !!pic && pic.classList.contains('on') && pic.naturalWidth > 0, src: pic ? pic.getAttribute('src') : '', cls: sc.className + (pic ? ' / ' + pic.className : ''),
       drawn: !!sc.querySelector('svg.scene-art') && !pic, layers: sc.querySelectorAll('#lay > *').length, making: !!sc.querySelector('.making'), ratio: +(b.width / b.height).toFixed(2), tint: (sc.querySelector('.tint') || {}).className || '', shut: !!sc.querySelector('.shuttag'),
       chips: faces('.whohere .fc'), people: faces('.pane-people .fc'), fold: act ? act.getBoundingClientRect().bottom < innerHeight - 70 : null,
@@ -108,35 +108,27 @@ try {
   await setUp({day: 9, h: 9, at: 'diner', en: 80}, {rosa: {...met, mood: 'up'}, kow: {...met, mood: 'down'}});
   v = await view();
   check(v.scene === 'diner-day' && v.shown && !v.tint && !v.shut, 'the diner at nine in the morning: ' + v.scene);
-  check(v.chips.join() === 'rosa-up,kow-down', 'the people there have photographs that match their moods: ' + v.chips.join(', '));
-  check(v.people.length === 31 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
+  check(v.chips.join() === 'rosa,kow', 'the people there have their bundled cast portraits: ' + v.chips.join(', '));
+  check(v.people.length === 34 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
   check(v.fold === true && !v.wide, 'the first thing to do is on screen, and nothing scrolls sideways');
   await page.screenshot({path: join(OUT, 'photo-here.png')});
   check(art.posts.length === 0, 'with everything made, nothing is asked for');
   await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(300);
-  check(await page.evaluate(() => { const i = [...document.getElementById('city').shadowRoot.querySelectorAll('#sheet .cwho .fc img, #sheet .who .fc img')].pop(); return !!i && i.dataset.art === 'rosa-up' && i.classList.contains('on'); }), 'a conversation shows her photograph');
+  check(await page.evaluate(() => !!document.getElementById('city').shadowRoot.querySelector('#sheet img[data-cast="rosa"]')?.naturalWidth), 'a conversation shows her bundled photograph');
   await sleep(500);
   const cpic = () => page.evaluate(() => { const c = document.getElementById('city').shadowRoot.querySelector('#sheet .cpic'); if (!c) return null; return {arts: [...c.querySelectorAll('img.scn')].map(x => x.dataset.art + (x.classList.contains('on') ? '' : ' (not shown)')).join(), pend: c.dataset.pend || ''}; });
   const late = k => page.waitForFunction(k => { const i = document.getElementById('city').shadowRoot.querySelector(`#sheet .cpic img.scn[data-art="${k}"]`); return i && i.classList.contains('on'); }, k, {timeout: 20000}).then(() => true, () => false);
   let c = await cpic();
-  check(c && c.arts === 't-rosa-up' && !c.pend, 'and above it, a photograph of her at the counter in that mood: ' + (c && c.arts));
+  check(c && !c.arts && !c.pend, 'the legacy conversation still does not cover the new portrait');
   await page.screenshot({path: join(OUT, 'photo-talk.png')});
   await closeModals();
 
   console.log('Conversations and story panels');
-  // a mood's conversation picture not made yet: her ordinary one stands in, and the right one is laid in when it arrives
-  delete art.ready['t-rosa-up']; art.posts = [];
-  await at0({day: 9, h: 9, at: 'diner', en: 80}, {rosa: {...met, mood: 'up'}});
-  await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(600);
-  c = await cpic();
-  check(c && c.arts === 't-rosa-flat' && c.pend === 't-rosa-up', 'a conversation picture still to be made: the ordinary one stands in (' + (c && c.arts) + ', waiting for ' + (c && c.pend) + ')');
-  check(await late('t-rosa-up') && art.posts.includes('t-rosa-up'), 'and the one for her mood fades in over it, in the open dialog, once it is made');
-  await closeModals();
-  // not where she usually is, or at the wrong time of day for the picture: the place and her face, as before
+  art.posts = [];
   await at0({day: 9, h: 21, at: 'diner', en: 80}, {rosa: met});
   await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(600);
   c = await cpic();
-  check(c && !c.arts && !c.pend, 'after dark the daytime conversation picture is not used');
+  check(c && !c.arts && !c.pend && !art.posts.some(key => key.startsWith('t-rosa-')), 'the same portrait is used after dark without asking for a conversation still');
   await closeModals();
   // a story beat: every panel has its own photograph, with an illustration until that photo arrives
   const LNs = JSON.parse(readFileSync(join(ROOT, 'dist-test', 'js', 'city.js'), 'utf8').match(/const LN=(\{.*?\});\n/s)[1]);
@@ -184,12 +176,12 @@ try {
   v = await at({h: 14, at: 'home', z: {pad: 2}}); check(v.scene === 'home2-day', 'the house on the lake');
   await page.screenshot({path: join(OUT, 'photo-home.png')});
   v = await at({h: 10, at: 'diner', z: {pad: 0}, home: {bed: 0, tv: 0, fridge: 0, safe: 0}}, {rosa: {...met, t: 5}});
-  check(v.chips[0] === 'rosa-cold', 'someone who is done with you looks it: ' + v.chips[0]);
+  check(v.chips[0] === 'rosa', 'someone who is done with you still has their cast portrait: ' + v.chips[0]);
 
   console.log('When a picture is missing or will not load');
-  delete art.ready['rosa-up']; delete art.ready['court-night']; art.posts = []; art.hold = new Set(['rosa-up', 'court-night']);
+  delete art.ready['rosa-up']; delete art.ready['court-night']; art.posts = []; art.hold = new Set(['court-night']);
   v = await at({h: 10, at: 'diner'}, {rosa: {...met, mood: 'up'}});
-  check(v.chips[0] === 'rosa-flat' && art.posts.includes('rosa-up'), 'a mood not made yet shows her ordinary photograph and asks for the mood');
+  check(v.chips[0] === 'rosa' && !art.posts.includes('rosa-up'), 'a portrait does not depend on an available mood photograph');
   v = await at({h: 22, at: 'court'});
   check(v.scene === 'court-day' && /asnight/.test(v.cls) && /night/.test(v.tint) && v.making && art.posts.includes('court-night'), 'a night not made yet shows the day picture darkened, and asks for the night');
   art.hold = new Set(); art.busy.delete('court-night'); art.ready['court-night'] = tagFor('court-night');
@@ -199,7 +191,7 @@ try {
   art.ready = everything(); art.busy.clear(); art.dead = new Set(['diner-day', 'kow-flat']);
   v = await at({h: 9, at: 'diner'}, {rosa: {...met, mood: 'flat'}, kow: {...met, mood: 'flat'}});
   await sleep(600); v = await view();
-  check(v.drawn && !v.scene && v.chips.join() === 'rosa-flat,drawn', 'pictures that will not load fall back to the drawings, one by one: scene drawn, ' + v.chips.join(', '));
+  check(v.drawn && !v.scene && v.chips.join() === 'rosa,kow', 'a missing scene falls back to the drawing but does not affect bundled portraits: ' + v.chips.join(', '));
   art.dead = new Set(); art.nocdn = true; art.raw = 0;
   v = await at({h: 10, at: 'diner'}); await sleep(700); v = await view();
   check(v.scene === 'diner-day' && v.shown && art.raw > 0 && /^\/api\/art\/[a-f0-9]+\/diner-day$/.test(v.src), 'with the Image CDN down the picture is shown as it was made: ' + v.src);
@@ -237,12 +229,12 @@ try {
   await setUp({h: 10, at: 'pawn'}, {sal: {...met, mood: 'up'}}); await sleep(5000);
   check(art.posts.length === 0 && (await view()).drawn, 'with drawings chosen nothing is asked for, even after a reload');
   await tabTo('you'); await press('Photos'); await sleep(400); await tabTo('here'); v = await view();
-  check(v.scene === 'pawn-day' && v.chips[0] === 'sal-flat', 'Photos brings them back');
+  check(v.scene === 'pawn-day' && v.chips[0] === 'sal', 'Photos brings them back');
   await sleep(1500);
-  check(art.posts.includes('sal-up'), 'and asking starts again');
+  check(!art.posts.includes('sal-up'), 'without asking for a remote mood portrait');
   art.on = false; art.ready = {'diner-day': tagFor('diner-day'), 'rosa-flat': tagFor('rosa-flat')}; art.posts = [];
   v = await at({h: 9, at: 'diner'}, {rosa: met, kow: met}); await sleep(5000); v = await view();
-  check(v.scene === 'diner-day' && v.chips.join() === 'rosa-flat,drawn' && art.posts.length === 0, 'with making switched off, what exists is shown and nothing is asked for');
+  check(v.scene === 'diner-day' && v.chips.join() === 'rosa,kow' && art.posts.length === 0, 'with making switched off, bundled faces and existing scenes show without asking for new photos');
   // the day's limit on new pictures has been reached: nothing is asked for, and You says why
   art.on = true; art.today = {n: 150, max: 150}; art.ready = {'diner-day': tagFor('diner-day')}; art.posts = [];
   v = await at({h: 9, at: 'diner'}, {rosa: met}); await sleep(4000); await tabTo('you'); await sleep(250);

@@ -1,0 +1,22 @@
+{
+  "greet": {
+    "0": {"up": ["Celeste waits for a whole brass line to pass before she says hello."], "flat": ["Celeste winds a headphone cable around three fingers. ‘We can talk. I'm not rolling.’"], "down": ["Celeste holds her earbud out for a second, then changes her mind and winds it up."]},
+    "1": {"up": ["Celeste taps the recorder against her palm. ‘You caught me between complaints. Rare.’"], "flat": ["Celeste leaves a gap at the rail wide enough for somebody who isn't in a hurry."], "down": ["Celeste watches the little battery symbol blink. ‘Three cuts and I still don't like the end.’"]},
+    "2": {"up": ["Celeste slips you an earbud. The drummer is laughing three seconds before the count."], "flat": ["Celeste turns the recorder face down before you even ask."], "down": ["Celeste takes out both earbuds this time. ‘Say something I don't have to edit.’"]},
+    "3": {"up": ["Celeste makes you listen to a lousy joke three times because the laugh behind it was perfect."], "flat": ["Celeste has two coffees at the rail. She won't claim she knew you'd come."], "down": ["Celeste leans against the rail beside you until the last horn is out of earshot."]}
+  },
+  "chats": [
+    {"id": "celeste_tape", "st": 0, "ask": "What's on the tape you won't play?", "line": "‘A night cleaner telling me what the old bandstand paid before the new owners. A voice the boss would know by the second word.’ The recorder goes back in her pocket. ‘The station wants a name on it. I want him to have a shift tomorrow.’", "opts": [
+      {"t": "Get permission to quote the words, not the voice.", "r": "‘I'll read him the whole cut first. There are ways to give somebody a byline without giving away their shift.’", "fx": {"b": 6, "t": 8, "flag": "celeste_quote", "mem": "Wanted the night cleaner to approve his own words before broadcast"}},
+      {"t": "Advise her to hold the story until it's safe.", "r": "‘That's a story nobody gets to hear right now. It's also a man with a key to the building tomorrow.’ She clicks the recorder off for real.", "fx": {"b": 3, "t": 5, "flag": "celeste_hold", "mem": "Told me not to run a story at the expense of the cleaner's shift"}}
+    ]},
+    {"id": "celeste_quote_next", "st": 0, "when": {"since": {"celeste_quote": 1}}, "ask": "Did he sign off on the final cut?", "line": "‘He scratched out his own name and put Night Shift where it was. Then he made me fix one number. He wasn't mad about the name. He was mad I'd shorted them two dollars an hour.’", "opts": [
+      {"t": "Keep Night Shift in the credits.", "r": "‘Already did. That's what the other people on the shift heard, too.’", "fx": {"b": 5}},
+      {"t": "Make sure he gets a copy of the cut.", "r": "‘He got the first copy. Not my station manager. Him.’", "fx": {"t": 5}}
+    ]},
+    {"id": "celeste_hold_next", "st": 0, "when": {"since": {"celeste_hold": 1}}, "ask": "Did you find another way to tell it?", "line": "‘I walked the block after midnight and counted how many lights stayed on for people sweeping up. I'm making a piece about that. The tape stays where it is.’", "opts": [
+      {"t": "Let the workers hear the piece first.", "r": "‘I'll ask. Some of them want to leave work at work. I should've thought of that sooner.’", "fx": {"t": 5}},
+      {"t": "I'll listen when it goes out.", "r": "‘Midnight. Don't call in and tell me my voice sounds different on the radio.’", "fx": {"b": 5}}
+    ]}
+  ]
+}

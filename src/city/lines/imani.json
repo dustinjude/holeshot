@@ -1,0 +1,22 @@
+{
+  "greet": {
+    "0": {"up": ["Imani shakes lake water out of her twists. ‘Don't step on that towel unless you're planning to swim in it.’"], "flat": ["Imani checks the wind by the way a loose mooring line knocks the dock."], "down": ["Imani looks at the padlock before she looks at the water."]},
+    "1": {"up": ["Imani moves her bag over with one bare foot. ‘You can sit. Don't get comfortable.’"], "flat": ["Imani rinses sand off a pair of goggles, then loops them around her wrist."], "down": ["Imani rubs a bare patch on the clipboard where the paper used to be."]},
+    "2": {"up": ["Imani points out the wake before it gets to you. ‘See? Somebody taught you to pay attention.’"], "flat": ["Imani pauses the lesson roll to tell you who's finally coming back."], "down": ["Imani sits with her heels over the edge. ‘Some days the water ain't the problem.’"]},
+    "3": {"up": ["Imani keeps your side of the bench dry with the same stubbornness she does everything else."], "flat": ["Imani passes you half a sandwich, still in the wax paper."], "down": ["Imani makes room without looking up. She knows you know how to wait."]}
+  },
+  "chats": [
+    {"id": "imani_ramp", "st": 0, "ask": "Who put the lock on the ramp?", "line": "‘Marina board. They say insurance. The key still works for the members with boats.’ Imani looks at the water. ‘They'll fund lessons if I move them to the club dock. You bring in my class list, you get a referral fee. Not one family on it wants to be on that list at the gate.’", "opts": [
+      {"t": "Back the public lessons. Keep the names private.", "r": "‘We can give them numbers without giving them anybody's name.’ Imani tears a blank page off the back of the clipboard.", "fx": {"b": 6, "t": 8, "rep": 3, "flag": "imani_public", "mem": "Kept my swim class list out of the marina's hands"}},
+      {"t": "Offer to take the referral fee without the list.", "r": "‘They pay for names, not your company.’ She pockets the clipboard. ‘If you want a commission, keep me out of the pitch.’", "fx": {"t": -6, "flag": "imani_referral", "mem": "Asked about a referral fee before asking about my class"}}
+    ]},
+    {"id": "imani_public_next", "st": 0, "when": {"since": {"imani_public": 1}}, "ask": "Did the numbers make a difference?", "line": "‘Two mornings a week. No membership check. The letter calls it a temporary accommodation.’ She looks at all the people waiting. ‘I call it Monday.’", "opts": [
+      {"t": "Keep counting who actually gets in.", "r": "She writes the date on a clean page. ‘Right. Getting a key and keeping a key are different things.’", "fx": {"t": 5}},
+      {"t": "Take the win. The dock looks busy.", "r": "She looks down the ramp. Somebody brought an extra towel. ‘Yeah. It does.’", "fx": {"b": 5}}
+    ]},
+    {"id": "imani_referral_next", "st": 0, "when": {"since": {"imani_referral": 1}}, "ask": "Where did the class end up?", "line": "‘Across town. Two buses and nowhere to put a bag. I can run it, but I don't know who can afford to get there.’", "opts": [
+      {"t": "Cover $20 in bus fares.", "cost": 20, "r": "‘All right. I'll make sure the people who need it get it.’ She folds the bills into the old roll sheet.", "fx": {"t": 6, "b": 3}},
+      {"t": "Admit you were thinking about the money.", "r": "‘I was, too. Just somebody else's.’ She makes a little room on the bench.", "fx": {"t": 3}}
+    ]}
+  ]
+}
