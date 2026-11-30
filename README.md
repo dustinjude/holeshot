@@ -39,7 +39,10 @@ The `dist` folder is the whole app. Upload it to any static https host:
 - **Netlify Drop:** go to app.netlify.com/drop and drag the `dist` folder onto the page. You get a link right away.
 - **Your own domain:** host `dist` and point a subdomain at it, for example holeshot.deanstrong.cc.
 
-The city uses scripted dialogue. Live AI dialogue is currently disabled; the written conversations and story choices work on any host.
+In Side Hustle City, tap a character and select **Say something in your own words** to type a line. On Netlify, Claude
+writes the character's reply through AI Gateway, taking the scene and your relationship into account. Live dialogue uses
+Netlify credits and is rate-limited. Set `HS_TALK=off` to disable it. The written conversations and story choices still work
+offline and on static hosts without the live endpoint.
 
 City photos use Gemini 3.1 Flash Image through Netlify AI Gateway and are saved in Netlify Blobs. The published site
 fills missing images in the background, even with no players online, and images requested during a scene are also queued.
