@@ -21,6 +21,12 @@
   ], "ch": [
    {"t": "Ask if she wants to tell Lydia together", "fx": {"flag": "vesper_terms", "b": 5, "t": 3, "mem": "Offered to back the dancers without speaking for them"}, "r": "‘Yeah. I'll do the talking. You help me see it through.’ Jules takes the photo down and slips it in her notebook."},
    {"t": "Offer to pass on her terms", "fx": {"flag": "vesper_terms", "t": 2}, "r": "‘Say I want everybody who works here at the table. Not just the people with money.’"}
+  ]},
+  {"id": "jules_sponsor", "at": "vesper", "h": [22, 4], "label": "The House Cut · The name on the door", "title": "The House Cut · The name on the door", "sub": "Jules saw who got paid", "when": {"flag": "vesper_sponsor", "since": {"vesper_sponsor": 1}}, "scene": [
+   {"bg": "vesper", "h": 23, "who": [["jules", "down"]], "cap": "Bolt holes in the old sign let four pinpricks of light through. The new letters are on a delivery blanket by the door. Jules has the crew's emergency envelope out, counting what's in it twice.", "say": [["jules", "I took the raise. I needed the damn raise. But you got two nights' pay for putting his name over mine. You keeping it?"]]}
+  ], "ch": [
+   {"t": "Put your fee in the crew's emergency fund", "cost": 180, "fx": {"t": 8, "mem": "Gave the whole broker's fee to the crew's emergency fund"}, "r": "She counts it into the envelope without thanking you. ‘This covers somebody's rent when they can't work. It doesn't take his name off the door.’ She leaves the envelope on the bar between you."},
+   {"t": "Keep the money and tell her why", "fx": {"t": -6, "mem": "Kept the broker's fee after she asked about it"}, "r": "You tell her what the money means to you. Jules listens until you're done. ‘Fine. Next time you say you've got my back, I'll ask what you're getting paid.’ She takes the envelope with her."}
   ]}
  ],
  "dates": [

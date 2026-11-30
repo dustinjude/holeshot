@@ -47,6 +47,16 @@ Then on the iPhone, open the link in Safari, tap Share, then Add to Home Screen.
 icon, and after the first visit it plays with no connection. Upload a new `dist` after changes; installed copies
 update themselves.
 
+## Side Hustle City cast references
+
+At Vesper Pier from 10 p.m. to 4 a.m., choose **Rehearse the lights with Jules** to try the three-cue lighting rehearsal
+or open the cast reference board. The rehearsal uses a still from the board; it doesn't change your shift pay or spend in-game time.
+
+Each entry in `src/city/cast-room.js` points to a full-body WebP in `src/city/references/` and has a name, alt text,
+and silhouette or wardrobe notes. Match the neutral background and full-body framing for the next character, but give
+them a distinct silhouette. For actual 3D, provide matching front, side, and back views or a rigged `.glb` with embedded
+textures and named idle, walk, and talk clips. Start at 8,000–12,000 triangles for a lead (including outfit and hair).
+
 ## Add a racer's model
 
     npm run model -- path/to/their-ski.glb their-name

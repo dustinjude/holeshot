@@ -8,7 +8,7 @@ const read = name => readFileSync(new URL(name, source), 'utf8');
 const lines = Object.fromEntries(readdirSync(new URL('lines/', source)).filter(name => name.endsWith('.json'))
   .map(name => [name.slice(0, -5), JSON.parse(read('lines/' + name))]));
 const city = read('city.js').split('root.addEventListener("click",')[0]
-  .replace(/^\/\/@(\w+)$/gm, (_, name) => read(name + '.js'))
+  .replace(/^\/\/@([\w-]+)$/gm, (_, name) => read(name + '.js'))
   .replace('/*@cast*/null', () => read('cast.json'))
   .replace('/*@lines*/null', () => JSON.stringify(lines));
 
@@ -117,6 +117,58 @@ for (const [route, ending, memory] of [
   });
 }
 
+test('Vesper Pier: the rehearsal reference board can browse all three bundled full-body photos', () => {
+  const game = openCity();
+  const label = 'Rehearse the lights with Jules';
+  game.visit('vesper', 2, 21);
+  assert.equal(game.actions(label).length, 0);
+  game.visit('vesper', 2, 22);
+  game.actions(label)[0].fn();
+  game.choose('Open cast reference board');
+  assert.equal(game.heading(), 'Cast reference board');
+  assert.match(game.picture(), /src="\.\/cast-references\/jules-stage\.webp"/);
+  game.choose('Pier · Swim look');
+  assert.match(game.picture(), /src="\.\/cast-references\/pier-swim\.webp"/);
+  game.choose('Boardwalk · Active look');
+  assert.match(game.picture(), /src="\.\/cast-references\/boardwalk-active\.webp"/);
+  for (const file of ['jules-stage.webp', 'pier-swim.webp', 'boardwalk-active.webp']) {
+    assert.equal(readFileSync(new URL('references/' + file, source)).toString('ascii', 8, 12), 'WEBP');
+  }
+  game.choose('Back to rehearsal');
+  game.choose('Leave backstage');
+  game.visit('vesper', 3, 4);
+  assert.equal(game.actions(label).length, 0);
+});
+
+test('Vesper Pier: cue feedback, practice score, and replay without spending time or cash', () => {
+  const game = openCity();
+  game.visit('vesper', 2, 23);
+  const before = JSON.stringify(game.state());
+  game.actions('Rehearse the lights with Jules')[0].fn();
+  game.choose('Take the board');
+  game.choose('Amber special');
+  assert.equal(game.heading(), 'Missed cue');
+  assert.match(game.picture(), /cast-amber/);
+  game.choose('Next cue');
+  assert.match(game.picture(), /Cue 2 \/ 3 · Blue wash/);
+  game.choose('Amber special');
+  assert.equal(game.heading(), 'Cue called');
+  game.choose('Next cue');
+  game.choose('Blackout');
+  game.choose('See the cue sheet');
+  assert.match(game.picture(), /2 \/ 3 cues hit/);
+  game.choose('Rehearse again');
+  game.choose('Take the board');
+  game.choose('Blue wash');
+  game.choose('Next cue');
+  game.choose('Amber special');
+  game.choose('Next cue');
+  game.choose('Blackout');
+  game.choose('See the cue sheet');
+  assert.match(game.picture(), /3 \/ 3 cues hit/);
+  assert.equal(JSON.stringify(game.state()), before);
+});
+
 test('Vesper Pier: map, hours, cast, paid shift and show', () => {
   const storage = new Map([['shc', JSON.stringify({day: 2, h: 20, at: 'vesper'})]]);
   let game = openCity(storage);
@@ -178,35 +230,76 @@ test('Vesper Pier: Jules has a separate, optional first date', () => {
   assert.equal(game.state().pp.jules.rom, 2);
 });
 
-for (const [choice, flag] of [
-  ['Back a benefit show, with no recording', 'vesper_benefit'],
-  ['Back a private meeting with the whole crew', 'vesper_crew']
-]) {
-  test(`The House Cut: ${choice}`, () => {
-    const game = openCity();
-    game.visit('vesper', 2, 22);
-    chapter(game, 'A camera at the door', 'The House Cut');
-    game.choose('Go hear Jules out');
+function houseDeal(game) {
+  game.visit('vesper', 2, 22);
+  chapter(game, 'A camera at the door', 'The House Cut');
+  game.choose('Go hear Jules out');
+  game.choose('Go on');
+  chapter(game, 'Between sets', 'The House Cut');
+  game.choose('Ask if she wants to tell Lydia together');
+  game.choose('Go on');
+  chapter(game, 'Who gets a say', 'The House Cut');
+}
+
+const benefitChoice = 'Front the money for a public benefit · $80';
+
+test('The House Cut: a public benefit costs money and keeps standard shift pay', () => {
+  const game = openCity();
+  houseDeal(game);
+  const cash = game.state().cash;
+  game.choose(benefitChoice);
+  game.choose('Go on');
+  assert.equal(game.state().cash, cash - 80);
+  assert.equal(game.state().rep, 4);
+  assert.equal(game.state().f.vesper_benefit, 2);
+  assert.equal(game.actions('The House Cut').length, 0);
+  game.visit('vesper', 3, 22);
+  chapter(game, 'Pass the hat', 'The House Cut');
+  game.choose('Stay for the curtain call');
+  game.choose('Go on');
+  assert.match(game.state().pp.jules.mem[0], /pier benefit/);
+  game.actions('Work a stage crew shift')[0].fn();
+  assert.equal(game.state().cash, cash - 80 + 65);
+});
+
+test('The House Cut: the crew can still negotiate when you cannot afford a benefit', () => {
+  const game = openCity(new Map([['shc', JSON.stringify({cash: 79})]]));
+  houseDeal(game);
+  const trust = game.state().pp.jules.t;
+  assert.throws(() => game.choose(benefitChoice), /No available choice/);
+  game.choose('Open the books and keep it in the crew');
+  game.choose('Go on');
+  assert.equal(game.state().f.vesper_crew, 2);
+  assert.equal(game.state().pp.jules.t, trust - 5);
+  assert.equal(game.state().cash, 79);
+  game.visit('vesper', 3, 22);
+  assert.equal(game.actions('The House Cut').length, 0);
+  game.actions('Work a stage crew shift')[0].fn();
+  assert.equal(game.state().cash, 154);
+});
+
+for (const donate of [true, false]) {
+  test(`The House Cut: sponsor deal and ${donate ? 'give up' : 'keep'} the fee after reloading`, () => {
+    const storage = new Map();
+    let game = openCity(storage);
+    houseDeal(game);
+    const cash = game.state().cash, trust = game.state().pp.jules.t;
+    game.choose('Sell the sign and take the $180 fee');
     game.choose('Go on');
-    chapter(game, 'Between sets', 'The House Cut');
-    game.choose('Ask if she wants to tell Lydia together');
-    game.choose('Go on');
-    chapter(game, 'Who gets a say', 'The House Cut');
-    game.choose(choice);
-    game.choose('Go on');
-    assert.equal(game.state().f[flag], 2);
+    assert.equal(game.state().cash, cash + 180);
+    assert.equal(game.state().pp.jules.t, trust - 18);
+    assert.equal(game.state().f.vesper_sponsor, 2);
     assert.equal(game.actions('The House Cut').length, 0);
+    game.save();
+
+    game = openCity(storage);
     game.visit('vesper', 3, 22);
-    if (flag === 'vesper_benefit') {
-      chapter(game, 'Pass the hat', 'The House Cut');
-      game.choose('Stay for the curtain call');
-      game.choose('Go on');
-      assert.match(game.state().pp.jules.mem[0], /pier benefit/);
-    } else {
-      assert.equal(game.actions('The House Cut').length, 0);
-      const cash = game.state().cash;
-      game.actions('Work a stage crew shift')[0].fn();
-      assert.equal(game.state().cash, cash + 75);
-    }
+    chapter(game, 'The name on the door', 'The House Cut');
+    game.choose(donate ? "Put your fee in the crew's emergency fund · $180" : 'Keep the money and tell her why');
+    game.choose('Go on');
+    assert.equal(game.state().pp.jules.t, trust - (donate ? 10 : 24));
+    assert.equal(game.actions('The House Cut').length, 0);
+    game.actions('Work a stage crew shift')[0].fn();
+    assert.equal(game.state().cash, cash + 90 + (donate ? 0 : 180));
   });
 }
