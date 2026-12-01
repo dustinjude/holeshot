@@ -94,8 +94,10 @@ function fixedAt(wd,sl){
   const s=slotId(sl),key=slotKey(g,wd,s);
   if(S.bt[key]!=null)return null;
   if(S.hub&&S.hub.dn===S.dn&&wd===wdNow()&&S.hub.slots.includes(s)&&S.hub.n<S.hub.max&&hubLeft().length)return {kind:"hub",key,b:BEAT[S.hub.id]};
-  const b=fixedBeat(g.id,wd,s);if(b)return {kind:b.hub?"hubopen":"beat",key,b};
-  const sm=seamAt(g,wd,s);if(sm)return {kind:"seam",key,v:sm.v,story:sm.story,g,wd,slot:s};
+  // A fixed beat on an engine seam (the meeting, qualifying, a moto, Bay 7...) plays first and the seam still runs after
+  // it in the same slot; only hosp and press are seams whose content a pack beat replaces (nour_hosp, nour_cold).
+  const sm=seamAt(g,wd,s),eng=sm&&!sm.story&&!["hosp","press"].includes(sm.v)?{kind:"seam",key,v:sm.v,story:sm.story,g,wd,slot:s}:null;
+  const b=fixedBeat(g.id,wd,s);if(b)return {kind:b.hub?"hubopen":"beat",key,b,then:eng};if(sm)return {kind:"seam",key,v:sm.v,story:sm.story,g,wd,slot:s};
   return null;
 }
 const fixedNow=()=>{const it=fixedAt(wdNow(),S.sl);return it&&it.key===PLAY?null:it};
@@ -108,7 +110,7 @@ function playFixed(it){
   // The slot is marked filled as soon as a choice is made (playBeat's used), and S.owed says the slot is still to be
   // spent: a reload in the middle of a choice's then panels finishes the slot (boot) instead of playing the seam again.
   const done=()=>{S.bt[it.key]={d:S.dn,l:S.leg};S.owed=null;PLAY="";afterScene(1)};
-  if(it.kind==="beat")return playBeat(it.b,{fixed:1,done,key:it.key});
+  if(it.kind==="beat")return playBeat(it.b,{fixed:1,key:it.key,done:it.then?()=>{const f=SEAM[it.then.v];if(f)f({g:it.then.g,wd:it.then.wd,slot:it.then.slot,v:it.then.v,done});else done()}:done});
   if(it.kind==="hubopen")return hubOpen(it.b,done,it.key);
   if(it.kind==="hub")return hubMenu(done,it.key);
   const f=SEAM[it.v];

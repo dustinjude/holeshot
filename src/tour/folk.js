@@ -135,9 +135,22 @@ const WHEN={
   woo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].wo>=n),
   // Added 1 Dec 2026 (tech 2.7): another person's trust at least n ({rafael:40}), the condition twin of the tk effect.
   tk:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].t>=n),
+  // Added 1 Dec 2026 (tech 2.7): at least n dates played with each person named ({ari:3}). dc counts every date played;
+  // an older save has only dv, the distinct dates seen, which is a floor.
+  dates:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&Math.max(p.dc||0,arr(p.dv).length)>=n}),
+  // Added 1 Dec 2026 (tech 2.7): you have fitted a part (an id from rules.parts, or a list: any of them), or none of them;
+  // your ski is impounded right now (law.js sets S.impound at a pinch; it ends with the leg).
+  part:v=>arr(v).some(x=>S.parts.includes(x)), nopart:v=>!arr(v).some(x=>S.parts.includes(x)),
+  impound:v=>!!S.impound===v,
+  // Added 1 Dec 2026 (tech 2.7): at least n chats had with each person named ({marlo:2}); a chat plays once, so p.cs (the
+  // chats had) is the count.
+  chats:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&arr(p.cs).length>=n}),
   // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
   // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
-  leakd:v=>{const hit=o=>S.sec.some(s=>s.via&&s.kind==="love"&&(o==null||s.o===o||(s.o==="*"&&s.k!==o)));return v===false?!hit():hit(v===true?null:v)},
+  // leakd: a love secret has leaked. true or false for any; a person id for a secret involving that person (whoever it
+  // reached); {to:id} for one that reached that person (head writer, Dec 1).
+  leakd:v=>{const L=S.sec.filter(s=>s.via&&s.kind==="love");if(v===false)return !L.length;if(v===true)return L.length>0;
+    if(v&&typeof v==="object"){const o=v.to;return L.some(s=>s.o===o||(s.o==="*"&&s.k!==o))}return L.some(s=>s.k===v)},
   romany:v=>Object.values(S.pp).some(p=>inr(p.st,v)), romn:v=>claims().length>=v, romnx:v=>claims().length<=v,
   // the player and the world
   en:v=>S.en>=v, adr:v=>(S.adr>0)===v, sober:v=>!S.drunk===v, hung:v=>!!S.hung===v, lodge:v=>inr(S.lodge,v),
@@ -274,8 +287,13 @@ const FX={
 function fxDo(k,fx){
   if(!fx)return;
   if(P[k])meet(k);
-  for(const c in fx){const f=FX[c];if(f)f(fx[c],k,P[k]?pp(k):null);else note("Unknown effect "+c);if(S.over)return}
+  // Effects that give (card, part, keep, flag and the rest) apply before effects that start something (run, ride, show,
+  // cue), whatever order the keys are written in, so what was given is in hand when it starts: tamsin_lights'
+  // card:"hav_card_lights" is held when run:"hav_r_bag" builds its tiles. Otherwise the written order holds.
+  const keys=Object.keys(fx),last=keys.filter(c=>FX_LAST.has(c));
+  for(const c of [...keys.filter(c=>!FX_LAST.has(c)),...last]){const f=FX[c];if(f)f(fx[c],k,P[k]?pp(k):null);else note("Unknown effect "+c);if(S.over)return}
 }
+const FX_LAST=new Set(["run","ride","show","cue"]);
 
 // ---------- choices ----------
 // A written choice as a dialog button: [label, what it does, disabled], or null when it is a ♥ choice that cannot be
@@ -299,6 +317,8 @@ function choiceOf(k,c,title,after,pre){
   // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
   // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
   if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
+  // A shop choice that gives a part you have already fitted (fx.part) is hidden: buying it again would do nothing.
+  if(c.fx&&typeof c.fx.part==="string"&&S.parts.includes(c.fx.part))return null;
   const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
   return [lab,()=>{
     // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
@@ -380,12 +400,16 @@ function seenB(b){const x=S.bt[b.id];if(x==null||b.once===false)return false;
   return b.rep==="day"?x.d===S.dn:b.rep==="leg"?x.l===S.leg:true}
 const markB=id=>{S.bt[id]={d:S.dn,l:S.leg}};
 const timeOk=b=>(b.leg==null||legIn(b.leg))&&(b.wd==null||inr(wdNow(),b.wd))&&(b.slot==null||inr(slotId(S.sl),b.slot));
-const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,b.when);
+// o.rolled: the beat was already picked with its when (a chance rolled once there), so chance is not rolled again.
+const noChance=w=>{if(!w||w.chance==null)return w;const x=Object.assign({},w);delete x.chance;return x};
+const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,o.rolled?noChance(b.when):b.when);
 // A var group plays one member: the first by pri (highest first), then file order, whose when holds. Once one has played
-// the whole group is done.
+// the whole group is done. A group gate (vgate, the same when on every member that carries one) is read first: when it
+// fails no member plays and the slot is free. stat ignores it, as it ignores every condition.
 function varPick(name,o={}){
   const ms=VARS[name]||[];
   if(ms.some(m=>S.bt[m.id]!=null&&seenB(m)))return null;
+  const gm=ms.find(m=>m.vgate);if(gm&&!o.stat&&!whenOk(gm.k,gm.vgate))return null;
   return ms.map((m,i)=>[m,i]).sort((a,b)=>(b[0].pri||0)-(a[0].pri||0)||a[1]-b[1]).map(x=>x[0]).find(m=>o.stat?true:beatLive(m,o))||null;
 }
 // Picks what plays among beats offered together: singles as they are, each var group resolved once.
@@ -400,7 +424,12 @@ function beatPick(list,o={}){
 // what may change before then.
 const fixedBeat=(legId,wd,s,stat)=>beatPick(FIXED[legId+"|"+wd+"|"+s]||[],{stat})[0]||null;
 // A host's live parts: their panels are spliced in after the host's and their choices (up to two each) join the host's set.
+// A var group's members share their name's parts.
 const partsOf=b=>[...(PARTS[b.id]||[]),...(b.var&&b.var!==b.id?PARTS[b.var]||[]:[])].filter(x=>!seenB(x)&&whenOk(x.k,x.when));
+// One level of nesting: a part (or a hub conversation) may host parts of its own. A host's scene is each live part followed
+// by that part's live parts; a part played as a hub conversation brings its own. A nested part plays only inside its
+// parent part, so never when the parent did not, and never on its own (cueChain and EV.beat refuse any beat with in).
+const sceneParts=b=>b.hub?[]:partsOf(b).flatMap(x=>b.in?[x]:[x,...partsOf(x)]);
 // Plays a beat as a cutscene. o.done ends a fixed item; o.free means it uses no slot (a beat that came to you); otherwise
 // it uses the slot it was played in. The beat (its parts, and its var group) is marked seen once a choice is made.
 function playBeat(b,o={}){
@@ -409,7 +438,7 @@ function playBeat(b,o={}){
   // passing, or a fixed item's done): no slot, recap or call comes between (the finale: hav_res cues hav_shore, which cues
   // enddock). pend0 is what was waiting before, so only this beat's own cues are taken.
   const pend0=new Set(S.pend);
-  const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=b.hub?[]:partsOf(b);
+  const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=sceneParts(b);
   if(k)meet(k);
   const used=()=>{if(o.key&&S.bt[o.key]==null){S.bt[o.key]={d:S.dn,l:S.leg};S.owed={key:o.key,n:0,sleep:0}}
     if(S.bt[b.id]!=null&&seenB(b))return;markB(b.id);for(const x of parts)markB(x.id);
@@ -428,8 +457,10 @@ function cueChain(ids,fin){
   if(!ids.length)return fin();
   const id=ids.shift(),rest=()=>cueChain(ids,fin);
   if(id==="enddock")return HOOK.enddock(rest);
-  const b=BEAT[id];
-  if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
+  // A cue may name a var group (its name) or any member: the whole group resolves, and the first passing member by pri plays.
+  const g=BEAT[id]&&BEAT[id].var||(VARS[id]?id:null);
+  const b=g?varPick(g,{any:1}):BEAT[id];
+  if(b&&!b.in&&beatLive(b,{any:1,rolled:!!g}))playBeat(b,{done:rest});else rest();
 }
 // The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
 // from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims).
@@ -545,7 +576,9 @@ function playDate(k,d,pl){
   S.cash-=pl.cost||0;if(pl.en)S.en=cl(S.en+pl.en);
   if(pl.at&&L[pl.at])S.at=pl.at;
   if(S.hearts.dn!==S.dn)S.hearts={dn:S.dn,n:0};S.hearts.n++;
-  p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id);p.cx=S.dn;
+  p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id);p.cx=S.dn;p.dc=(p.dc||0)+1;
+  // A played date is seen like a beat, so seen:"ari_d_colada" reads it.
+  markB(d.id);
   fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2)p.st=2;
   const ch=choices(k,d.ch,t,()=>afterScene(1));
   cut(t,arr(d.scene).map(pn=>Object.assign({_k:k},pn)),ch.length?ch:[["Walk home",()=>afterScene(1)]],{src:d.id,k});
@@ -558,12 +591,21 @@ function playDate(k,d,pl){
 function morning(){
   if(S.inbox.length>=3)return;
   laterGhosts();
-  const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
-    &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)});
+  const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return !slotText(t)&&textLive(id)});
   if(!ids.length)return;
   const id=pick(ids);S.inbox.push({id,d:S.dn});
   if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++;
 }
+// A text that can arrive now: not seen, not already waiting, from someone met, on its leg, its condition holding.
+function textLive(id){const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
+  &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)}
+// A text whose condition names a slot (a Sunday-night card text, a goodnight) is not one of the morning's texts: it
+// arrives at the start of that slot, every such text whose condition holds, past the morning's limit of three waiting.
+const slotText=t=>!!(t&&t.when&&t.when.slot!=null);
+function slotTexts(){
+  for(const id of Object.keys(TEXTS))if(slotText(TEXTS[id])&&textLive(id)){S.inbox.push({id,d:S.dn});if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++}
+}
+slotHook(6,"slottexts",()=>slotTexts());
 function dawn(){
   // kept promises are done; one still to come waits; one whose day has passed is broken
   S.prom=S.prom.filter(p=>{if(p.kept)return false;if(now()<=p.due)return true;

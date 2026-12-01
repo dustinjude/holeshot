@@ -260,6 +260,8 @@ export function fxOf(it) {
 export function whensOf(it) {
   const o = it.o, out = [];
   if (o.when && typeof o.when === 'object') out.push({w: o.when, path: `${it.path}.when`, own: true});
+  // A var group member's group gate is a when like its own.
+  if (o.vgate && typeof o.vgate === 'object') out.push({w: o.vgate, path: `${it.path}.vgate`, own: true});
   if (o.need && typeof o.need === 'object') out.push({w: o.need, path: `${it.path}.need`});
   const {seqs, choices} = seqsOf(it);
   for (const {ch, path} of choices) if (ch.need && typeof ch.need === 'object') out.push({w: ch.need, path: `${path}.need`});
@@ -268,15 +270,16 @@ export function whensOf(it) {
   return out;
 }
 
-// The legs an item can play on: its leg, its when.leg or when.c, its host's legs for a part, or its pack's legs.
-export function itemLegs(M, it, byId) {
+// The legs an item can play on: its leg, its when.leg or when.c, its host's legs for a part (a nested part's parent part's,
+// and so up to its host: d counts the steps so a loop of ins cannot recurse forever), or its pack's legs.
+export function itemLegs(M, it, byId, d = 0) {
   const o = it.o;
   if (o.leg != null) return M.legsOf(o.leg).legs;
   if (o.fixed && o.fixed.leg) return M.legsOf(o.fixed.leg).legs;
   if (o.after != null) return M.legsOf(o.after).legs;
   if (o.when?.leg != null) return M.legsOf(o.when.leg).legs;
   if (o.when?.c != null) { const cs = arr(o.when.c); return M.legs.filter(g => cs.includes(g.c) && g.kind !== 'epi'); }
-  if (o.in && byId && byId[o.in] && byId[o.in] !== it) return itemLegs(M, byId[o.in], null);
+  if (o.in && byId && byId[o.in] && byId[o.in] !== it) return itemLegs(M, byId[o.in], d < 2 ? byId : null, d + 1);
   if (['dock', 'epi', 'endp', 'end', 'endtext'].includes(it.type)) return M.legs.filter(g => g.kind === 'epi').length ? M.legs.filter(g => g.kind === 'epi') : M.legs.slice(-1);
   if (it.type === 'home' || o.ev === 'home') return M.legs.filter(g => g.c === 'mia' && g.kind === 'home');
   if (it.c === 'tr') return M.legs.filter(g => g.kind !== 'epi');
@@ -284,12 +287,13 @@ export function itemLegs(M, it, byId) {
   return M.legsOfPack(it.c);
 }
 
-// The earliest (wd, slot) an item can play at on a leg: its own wd and slot, or its when's, or its host's.
-export function itemTime(M, it, byId) {
+// The earliest (wd, slot) an item can play at on a leg: its own wd and slot, or its when's, or its host's (a nested part's
+// parent part's, and so up to the host).
+export function itemTime(M, it, byId, d = 0) {
   const o = it.o;
   let wd = o.wd ?? o.fixed?.wd ?? o.when?.wd, slot = o.slot ?? o.fixed?.slot ?? o.when?.slot;
   if ((wd == null || slot == null) && o.in && byId && byId[o.in] && byId[o.in] !== it) {
-    const h = itemTime(M, byId[o.in], null);
+    const h = itemTime(M, byId[o.in], d < 2 ? byId : null, d + 1);
     if (wd == null) wd = h.wd;
     if (slot == null) slot = h.slot;
   }
@@ -510,10 +514,14 @@ export function plan(L, M = model(L)) {
   // Story panels.
   const list = items(M);
   const byId = indexItems(list);
-  // Parts of a host share its chains (they play inside it); hub conversations are scenes of their own.
+  // Parts of a host share its chains (they play inside it); hub conversations are scenes of their own. A nested part (a
+  // part of a part or of a hub conversation) joins its parent's scene, so it lands in the same chain as the host's, right
+  // after its parent, in the order the kernel plays them.
   const partsOf = {};
+  const joins = it => typeof it.o.in === 'string' && byId[it.o.in] && byId[it.o.in] !== it && !byId[it.o.in].o.hub;
   // A part naming a var group joins the group's first beat's chains.
-  for (const it of list) if (typeof it.o.in === 'string' && byId[it.o.in] && !byId[it.o.in].o.hub) (partsOf[byId[it.o.in].o.id] ||= []).push(it);
+  for (const it of list) if (joins(it)) (partsOf[byId[it.o.in].o.id] ||= []).push(it);
+  const sceneOf = (it, d = 0) => [it, ...(d < 2 ? (partsOf[it.o.id] || []).flatMap(x => sceneOf(x, d + 1)) : [])];
   const stampedOf = it => {
     // The same item inside the stamped copy, found by its file and path.
     const parts = it.path.match(/[^.[\]]+/g) || [];
@@ -617,8 +625,8 @@ export function plan(L, M = model(L)) {
   const sceneOrd = it => { const g = legOf(it); const t = itemTime(M, it, byId); return ordOf(g?.li, t.wd, t.slot); };
   for (const it of list) {
     if (!['beat', 'chat', 'date', 'call', 'home', 'morning', 'leak', 'leakp', 'ult', 'dock', 'street', 'wake', 'end', 'endp'].includes(it.type)) continue;
-    if (typeof it.o.in === 'string' && byId[it.o.in] && !byId[it.o.in].o.hub) continue;
-    shootScene([it, ...(partsOf[it.o.id] || [])], sceneOrd, legOf);
+    if (joins(it)) continue;
+    shootScene(sceneOf(it), sceneOrd, legOf);
   }
   // Epilogue cards name a picture that already exists: an insert, a place, or <c>:<place>.
   for (const it of list) if (it.type === 'epi' && it.o.card && typeof it.o.card.pic === 'string') {
