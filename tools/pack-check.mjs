@@ -87,7 +87,7 @@ const KEYS = {
   ult: ['id', 'demand', 'days', 'when', 'scene', 'met', 'missed'],
   epi: ['when', 'x', 'card'],
   street: ['id', 'when', 'at', 'slot', 'gap', 'scene', 'ch', 'leg', 'wd', 'title'],
-  run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards'],
+  run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards', 'made', 'lost', 'gone', 'pinched'],
   panel: ['bg', 'light', 'who', 'shot', 'cap', 'say', 'tag', 'kind', 'insert', 'night', 'v', 'wear'],
   choice: ['t', 'heart', 'tone', 'cost', 'dcost', 'need', 'odds', 'win', 'lose', 'fx', 'r', 'then', 'remember', 'drink'],
   follow: ['greet', 'chats', 'race', 'sched'],
@@ -107,7 +107,7 @@ const WHEN = {
   dirty: 'n', debt: 'x', roofp: 'n', heat: 'n', heatx: 'n', bars: 'n', barsx: 'n', desc: 'b', case: 'n', casex: 'n', fol: 'n', mrep: 'n',
   shows: 'n', spm: 'n', spon: 'x', nospon: 'x', card: 's', side: 's', keep: 's', quinnhold: 'b', raced: 'b', res: 'o', m1: 'o', rm1: 'o',
   rdnf1: 's', last: 'n', lastx: 'n', lastdnf: 'b', ahead: 's', behind: 's', mahead: 's', mbehind: 's', contact: 's', holeshot: 'b', pos: 'n', posx: 'n',
-  stand: 'n', gap: 'n', gapx: 'n', lead: 'b', alive: 'b', wins: 'n', pods: 'n', streak: 'n', qual: 'n', rpos: 'o', rposx: 'o', rres: 'o',
+  stand: 'n', gap: 'n', gapx: 'n', lead: 'b', alive: 'b', wins: 'n', pods: 'n', streak: 'n', qual: 'n', rpos: 'o', rposx: 'o', crownp: 'o', rres: 'o',
   grudge: 'o', respect: 'o', h2h: 'o', throw: 's', crown: 's', plate: 's', champ: 'b', wear: 'n', wearx: 'n',
   // Added 1 Dec 2026 for Nour and Vale (tech.md 2.1): who was kissed for luck, who came up for Champagne (an id, a list, or
   // null for nobody), and at most n claims.
@@ -454,7 +454,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         else for (const x of v) if (x !== 'you' && !rivalIds.has(x)) notRival(x, file, p);
       }
       if (['ahead', 'behind', 'mahead', 'mbehind', 'contact', 'rdnf1'].includes(k)) for (const x of arr(v)) if (!rivalIds.has(x)) notRival(x, file, p);
-      if (['rm1', 'rres', 'rpos', 'rposx', 'grudge', 'respect', 'h2h'].includes(k) && isObj(v)) for (const x of Object.keys(v)) if (!rivalIds.has(x)) notRival(x, file, p);
+      if (['rm1', 'rres', 'rpos', 'rposx', 'crownp', 'grudge', 'respect', 'h2h'].includes(k) && isObj(v)) for (const x of Object.keys(v)) if (!rivalIds.has(x)) notRival(x, file, p);
       if (k === 'leg') legRuleCheck(v, file, p);
       if (k === 'legx' && !M.legById[v]) say('REF', file, p, `leg "${v}" does not exist`);
       if ((k === 'c' || k === 'visited')) for (const x of arr(v)) if (!packCodes.has(x)) pendOr(pendPack(x), 'REF', file, p, `pack "${x}" does not exist`);
@@ -511,6 +511,12 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (k === 'leak' && !(v === true || v === 'told')) say('FX', file, p, 'leak is true or "told"');
       if ((k === 'jlall' || k === 'know') && typeof v !== 'number') say('FX', file, p, `"${k}" takes a number`);
       if (k === 'know' && typeof v === 'number' && ![30, 50, 70, 1, 2, 3].includes(v)) say('FX', file, p, 'know names a trust reveal (1-3, or 30, 50, 70)');
+      // A throw band may say what each verdict does (GDD 6.5): ok (landed clean), review (too obvious), out (outside the
+      // band) and cross (the double-cross), each an fx the engine applies when the band is judged.
+      if (k === 'band' && isObj(v)) {
+        for (const x of Object.keys(v)) if (!['lo', 'hi', 'moto', 'vs', 'fee', 'ok', 'review', 'out', 'cross'].includes(x)) say('FX', file, `${p}.${x}`, `band takes lo, hi, moto, vs, fee, ok, review, out, cross, not "${x}"`);
+        for (const o of ['ok', 'review', 'out', 'cross']) if (v[o] != null) { if (isObj(v[o])) checkFx(v[o], file, `${p}.${o}`, ctx); else say('FX', file, `${p}.${o}`, `band ${o} is an fx object`); }
+      }
       if (k === 'band' && isObj(v) && Array.isArray(T.rules?.band?.fee) && typeof v.fee === 'number') {
         const [lo, hi] = T.rules.band.fee; if (v.fee < lo || v.fee > hi) say('FX', file, p, `band fee ${v.fee} is outside rules.band.fee`);
       }
@@ -769,6 +775,11 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     // Runs.
     arr(pk.runs).forEach((r, i) => {
       if (!['pickup', 'drop', 'chase'].includes(r?.kind)) say('SHAPE', `${c}/runs.json`, `[${i}].kind`, 'kind is pickup, drop or chase');
+      // What each result of the run does (the fence's card words, tech S12): an fx applied by law.js when the run ends so.
+      for (const o of ['made', 'lost', 'gone', 'pinched']) if (r?.[o] != null) {
+        if (!isObj(r[o])) say('SHAPE', `${c}/runs.json`, `[${i}].${o}`, `${o} is an fx object: what happens when the run ends "${o}"`);
+        else checkFx(r[o], `${c}/runs.json`, `[${i}].${o}`, {c});
+      }
     });
   }
   // Pack-level shapes for radio, press, plans.
@@ -1747,8 +1758,10 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     // The finale town (the leg with !enddock: Havasu) has no heart and gives no card (bible 0.4 #6 and 5.8: "The card at
     // Havasu: none"; tech.md 8: no fling at Havasu). Every other race town has both.
     const finale = M.raceLegsOf(c).some(g => M.seams(g).some(s => s.v === '!enddock'));
-    // Every beat in the town's story table exists somewhere (Boyd's hav_houseboat is written in hav with k:"boyd").
-    for (const b of bib.town?.[c] || []) if (!anyBeat(b)) say('MIN', cf, '', `the bible's story beat ${b} is missing`);
+    // Every beat in the town's story table exists somewhere. Some were renamed by the owner-id rule since the bible was
+    // written: Boyd's houseboat (bible 5.8 Story 3, hav_houseboat) is boyd_houseboat in mia/lines/boyd.json.
+    const RENAMED = {hav_houseboat: 'boyd_houseboat'};
+    for (const b of bib.town?.[c] || []) if (!anyBeat(RENAMED[b] || b)) say('MIN', cf, '', `the bible's story beat ${RENAMED[b] || b} is missing`);
     for (const r of ['hero', 'keeper', ...(finale ? [] : ['heart']), 'wire', 'helper']) if (!locals.includes(r)) say('MIN', `${c}/people.json`, '', `a town has a ${r}`);
     const packItems = list.filter(it => it.c === c && it.type === 'beat');
     for (const g of M.raceLegsOf(c)) {

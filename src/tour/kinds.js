@@ -156,11 +156,12 @@ function drawPanel(pn,light){
   const u="k"+(++KSEQ);
   switch(pn.kind){
     case "phone":{
-      // the thread over the sender's usual place, blurred: the phone in the middle, bubbles without words (the words are
-      // in the caption band below), and the photo a photo text carries as an inset
+      // the thread over the sender's usual place, blurred: the phone in the middle, the message in its bubble (and in the
+      // caption band below), and the photo a photo text carries as an inset
       const place=k&&HOOK.where(k)||S.at;
+      const w=pn._w,msg=w?[w.cap,...w.say.map(x=>x[1])].filter(Boolean).join(" "):"";
       return `<div class="blur">${drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
-        `<i class="bub l"></i><i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}<i class="bub l"></i></div>`}
+        `<i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}${msg?`<p class="bub l txt">${esc(msg)}</p>`:`<i class="bub l"></i>`}</div>`}
     case "ring":
       return `<div class="blur">${drawBg(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
     case "vc":
