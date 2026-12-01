@@ -1758,8 +1758,10 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     // The finale town (the leg with !enddock: Havasu) has no heart and gives no card (bible 0.4 #6 and 5.8: "The card at
     // Havasu: none"; tech.md 8: no fling at Havasu). Every other race town has both.
     const finale = M.raceLegsOf(c).some(g => M.seams(g).some(s => s.v === '!enddock'));
-    // Every beat in the town's story table exists somewhere (Boyd's hav_houseboat is written in hav with k:"boyd").
-    for (const b of bib.town?.[c] || []) if (!anyBeat(b)) say('MIN', cf, '', `the bible's story beat ${b} is missing`);
+    // Every beat in the town's story table exists somewhere. Some were renamed by the owner-id rule since the bible was
+    // written: Boyd's houseboat (bible 5.8 Story 3, hav_houseboat) is boyd_houseboat in mia/lines/boyd.json.
+    const RENAMED = {hav_houseboat: 'boyd_houseboat'};
+    for (const b of bib.town?.[c] || []) if (!anyBeat(RENAMED[b] || b)) say('MIN', cf, '', `the bible's story beat ${RENAMED[b] || b} is missing`);
     for (const r of ['hero', 'keeper', ...(finale ? [] : ['heart']), 'wire', 'helper']) if (!locals.includes(r)) say('MIN', `${c}/people.json`, '', `a town has a ${r}`);
     const packItems = list.filter(it => it.c === c && it.type === 'beat');
     for (const g of M.raceLegsOf(c)) {
