@@ -335,8 +335,8 @@ ok(JSON.stringify(S) !== before && t.whenOk('noa', {trav: true, rom: 2, ult: 'u1
   S0.sec = [{k: 'bram', o: 'noa', w: 10, kind: 'love'}, {k: 'noa', o: 'bram', w: 10, kind: 'crime', via: 'written', out: 1}, {k: 'tavi', o: 'lise', w: 5, kind: 'love', out: 1, conf: 1}];
   const none = t.whenOk(null, {leakd: false}) && !t.whenOk(null, {leakd: true}) && !t.whenOk(null, {leakd: 'lise'});
   S0.sec[0].out = 1; S0.sec[0].via = 'gossip';
-  ok(none && t.whenOk(null, {leakd: true}) && t.whenOk(null, {leakd: 'noa'}) && !t.whenOk(null, {leakd: 'bram'}) && !t.whenOk(null, {leakd: false}),
-    'leakd: a leaked love secret (not a crime one, not a confession), to anyone or to that person');
+  ok(none && t.whenOk(null, {leakd: true}) && t.whenOk(null, {leakd: 'bram'}) && !t.whenOk(null, {leakd: 'noa'}) && t.whenOk(null, {leakd: {to: 'noa'}}) && !t.whenOk(null, {leakd: {to: 'bram'}}) && !t.whenOk(null, {leakd: false}),
+    'leakd: a leaked love secret (not a crime one, not a confession): an id is a secret involving that person, {to} one that reached them');
   const keep = S0.res[S0.leg];
   S0.res[S0.leg] = {done: 1, p: 4, rv: {vela: 2, cruz: 7}};
   ok(t.whenOk(null, {rr: ['vela', 'you']}) && t.whenOk(null, {rr: ['you', 'cruz']}) && !t.whenOk(null, {rr: ['you', 'vela']}) && !t.whenOk(null, {rr: ['vela', 'nico']}), 'rr: the first ahead of the second this weekend');
