@@ -337,5 +337,28 @@
    "aperitivo"
   ],
   "check": true
+ },
+ "shows": {
+  "olb_show": {
+   "label": "Your set on the Lantern's aft deck",
+   "at": "lantern",
+   "pay": [
+    1500,
+    5000
+   ],
+   "great": {
+    "fol": 4000,
+    "mrep": 4,
+    "pmood": 6
+   },
+   "ok": {
+    "fol": 1500,
+    "mrep": 2
+   },
+   "miss": {
+    "fol": 300,
+    "pmood": -4
+   }
+  }
  }
 }
