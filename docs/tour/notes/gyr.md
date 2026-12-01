@@ -66,3 +66,15 @@ R6 is Mon 12 – Sun 18 Jul 2027. Week `std`. Seams: 1m `!arrive`, 3a `!turn`, 4
 
 ## Words for a speaker's check
 `lang.safe`: szia, sziasztok (hi), köszönöm, kösz (thank you, thanks), egészségedre (cheers; bible 5.6), lángos, pálinka, fröccs (wine spritzer), tejföl (sour cream), drágám (my dear: Erzsi's word for everyone), néni (auntie, after a name), basszus, francba (Gergő's mild curses; "a francba" is "damn it"), igen, nem. None has had a native speaker's check.
+
+## Hand-in (1 Dec 2026)
+
+- Every file was drafted by one agent and reviewed and fixed by a different one: Erzsi, Alex, Kozma, Gergő and Lili. I wrote city, people and street.
+- `node tools/pack-check.mjs src/tour/packs`: 0 errors. Warnings in gyr are length warnings only (three lines between 81 and 82 characters).
+- Pictures: 188 of 220 (the engine raised gyr's budget from 200, with the head writer's approval).
+- `--complete` was run on a scratch tree with `plate-one-tr` and `plate-one-mia`. Every remaining gyr error points at work not written yet:
+  - `tr_side_brito`, `tr_side_kerr`, `tr_side_boyd` (and `side` brito/kerr) are read in Kozma's greetings and epilogue. They are set by C5's door parts in `gyr_phone`, which are not on plate-one-mia yet.
+  - `hav:enddock` (Alex's dock panel) is in the Havasu pack, which isn't written yet.
+- Gergő's schedule gained a Thursday night shift, `["factory",22,30,{wd:[4], when:{noflag:"gyr_foreman_ok"}}]`, so that the foreman's "tonight off" means something.
+- Added flags beyond the plan, each read inside gyr: `gyr_erzsi_stage`, `gyr_erzsi_life`, `gyr_alex_gone`, `gyr_alex_night`, `gyr_lili_tip`.
+- The Sunday resolution is lit as night under the string lights, matching Nico's part. Alex's evening scenes before Sunday are lit as day (July, 18:00).
