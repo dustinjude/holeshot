@@ -94,3 +94,6 @@ Still open:
 3. Lesson 22 and result text: two choice results ("his hand is warm and dry", "pours you more wine") put something
    in the player's hand in words only, not in a picture. Left as they are.
 4. Bastianu stands on the quay by his pilot boat in the party's opening shot, refusing to board.
+
+Head writer's answers to the hand-in (1 Dec): Venturi's sensitivity and name read goes on the gate list (bible 7.3);
+Efisio's "Not today" stays; lesson 22 covers pictures only, so result text may mention a hand; Bastianu on the quay stays.
