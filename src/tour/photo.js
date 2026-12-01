@@ -8,19 +8,20 @@
 // that is not in the server's catalog, and nothing here splits a key to learn what it is: the pack's tables say.
 //
 // It plugs into the cutscene player and the screens through HOOK: artHas(key), artMay(key) (true while a picture may still
-// come, and asks for it), artImg(key, cls), want(panel, i) (a scene's panels, as it starts), face(k, mood, size) (a
-// portrait over a face chip), picLate (cut.js's dissolve, called here when a picture arrives) and photoSwitch (the
-// Photos/Drawn switch in You).
+// come, and asks for it), artImg(key, cls), want(panel, i) (a scene's panels, as it starts), face(k, mood, size, o) (a
+// portrait over a face chip; o.vc for the video call's face), kitOf(k, place, light) (the kit behind a phone thread),
+// picLate (cut.js's dissolve, called here when pictures arrive) and photoSwitch (the Photos/Drawn switch in You).
 //
 // Asking (lifted from the old city): what is on screen first, two at a time, then everything else quietly by priority.
-// Nothing is asked for before the 18+ answer, while the story is hidden behind a race or free play, with Drawn chosen, or
-// offline. Four tries in a row that bring nothing stop the asking for a while. A picture made from a person's portrait
+// The open scene's pictures (its panels, as it starts, and whatever the panel on screen is waiting for) are a tier of
+// their own while the sheet is open, so the everyday wants a render re-ranks never go ahead of them. Nothing is asked
+// for, and the server is not polled, before the 18+ answer, while the story is hidden behind a race or free play, with
+// Drawn chosen, or offline. Four tries in a row that bring nothing stop the asking for a while. A picture made from a person's portrait
 // waits until Dustin has approved (pinned) that portrait, so it is not asked for before then (§5.5).
 //
-// Castings (S10): cut.js looks a panel's pictures up by castKey(who). The compiler keys a panel's map by every two-casting
-// person in its scene's chain, including someone seen earlier at the same place but not in this panel, so want() adds an
-// alias for the panel's own castKey to the entry that matches the castings in play now. A map with no entry for them
-// shows the place photo with face chips, never another casting's picture.
+// Castings (S10): cut.js's pickKey takes the entry of a panel's casting map that matches the castings in play now (the
+// map is keyed by every two-casting person in the scene's chain, not only those in the panel). A map with no entry for
+// them shows the place photo with face chips, never another casting's picture.
 //
 // Kits (§5.3): a panel with one person in it and no picture of its own (a greeting, a chat line) shows that person's kit
 // for the place: the schedule row that puts them there now, in its one light, flat or up, in their casting. A mood with no
@@ -31,7 +32,7 @@
 // sent only as x-pin-token to /api/tour-art-pin), each picture gets Approve and Reject, and a pack gets "Approve all shown".
 
 const ART={on:false,ready:{},bad:{},gone:{},seen:{},raw:{},fly:{},tries:{},q:[],rests:{},busys:{},tot:{},listed:{},note:null,
-  pause:0,gen:0,kick:0,tm:0,watch:0,fails:0,nocdn:0,cdnFail:0,dirty:0,down:0,pins:null,rejects:{},pinT:0,c:"",next:{},wall:null};
+  pause:0,gen:0,sc:0,hid:0,kick:0,tm:0,watch:0,fails:0,nocdn:0,cdnFail:0,dirty:0,down:0,pins:null,rejects:{},pinT:0,c:"",next:{},wall:null};
 const AKEY=/^[a-z0-9-]{3,24}$/;
 const photoOn=()=>load("tour.photo")!=="0";
 const pinTok=()=>load("tour.pintoken")||"";
@@ -47,7 +48,7 @@ const restHas=k=>Object.values(ART.rests).some(s=>s.has(k));
 const isBad=k=>!!ART.bad[k]&&Date.now()-ART.bad[k]<300000;
 HOOK.artHas=k=>{k=kbase(k);return photoOn()&&!!ART.ready[k]&&!isBad(k)};
 // True while the picture is still to come, and asks for it at once: the panel on screen wants it now.
-HOOK.artMay=k=>{k=kbase(k);if(!photoOn()||!ART.on||ART.ready[k]||ART.gone[k]||!restHas(k))return false;artWant(k,120);return true};
+HOOK.artMay=k=>{k=kbase(k);if(!photoOn()||!ART.on||ART.ready[k]||ART.gone[k]||!restHas(k))return false;artWant(k,120,1);return true};
 
 // ---------- the pack's tables ----------
 // A person's portraits (anchor, moods, video-call portraits, kiss...) and kits: from their pack, or carried with them when
@@ -85,19 +86,7 @@ function kitFor(k,bg,mood,light){
 }
 
 // ---------- which picture ----------
-// A panel's casting maps: an alias for this panel's castKey to the entry for the castings in play now (see the top).
-const ALIAS=new WeakMap(),KITP=new WeakSet();
-function castAlias(pn){
-  const ck=castKey(pn.who);
-  for(const f of ["pic","alt","of"]){
-    const v=pn[f];if(!v||typeof v!=="object"||Array.isArray(v))continue;
-    const old=ALIAS.get(v);if(old!=null&&old!==ck)delete v[old];
-    if(Object.prototype.propertyIsEnumerable.call(v,ck))continue;
-    const hit=Object.keys(v).find(m=>m.split(",").every(s=>{if(!s)return true;const [a,b]=s.split(":");return castOfK(a)===b}));
-    if(hit!=null){Object.defineProperty(v,ck,{value:v[hit],enumerable:false,configurable:true,writable:true});ALIAS.set(v,ck)}
-    else{if(old!=null)delete v[old];ALIAS.delete(v)}
-  }
-}
+const KITP=new WeakSet();
 // A photo panel with one person and no picture of its own shows their kit (see the top). Worked out again for each scene,
 // because the casting, the hour and the mood can all have changed.
 function kitSet(pn){
@@ -110,17 +99,27 @@ function kitSet(pn){
 // What each picture is made from that Dustin must approve first: the portraits of who is in it.
 const DEP={};
 function depSet(key,who,mood){key=kbase(key);if(!key||DEP[key])return;const d=who.map(([k,m])=>anchorKey(k,mood||m)||anchorKey(k,"flat")).filter(Boolean);if(d.length)DEP[key]=d}
+// A scene's panels, as it starts (cut.js): each a want in the open scene's tier (ART.sc counts scenes).
 HOOK.want=(pn,i)=>{
   if(!pn||typeof pn!=="object")return;
-  castAlias(pn);kitSet(pn);
+  if(!+i)ART.sc++;
+  kitSet(pn);
   if(!photoOn())return;
-  const ck=castKey(pn.who),p=100-Math.min(+i||0,40),who=arr(pn.who).filter(w=>Array.isArray(w)&&P[w[0]]),kind=pn.kind||"photo";
-  const own=pickKey(pn.pic,ck),alt=pickKey(pn.alt,ck);
-  if(own){depSet(own,who,KITP.has(pn)?"flat":kind==="kiss"?"up":kind==="morning"?"flat":null);artWant(kbase(own),p);preload(kbase(own))}
-  if(alt){artWant(alt,p-2);preload(alt)}
-  if(kind==="insert"&&pn.insert)artWant("tr-i-"+pn.insert,p);
-  if(pn.bg&&pn.bg!=="black"){const pl=placePic(pn.bg,lightOf(pn));if(pl){artWant(pl,p-4);preload(pl)}}
-  for(const [k,m] of who)faceWant(k,m||"flat",p-6);
+  const p=100-Math.min(+i||0,40),who=arr(pn.who).filter(w=>Array.isArray(w)&&P[w[0]]),kind=pn.kind||"photo";
+  const own=pickKey(pn.pic),alt=pickKey(pn.alt);
+  if(own){depSet(own,who,KITP.has(pn)?"flat":kind==="kiss"?"up":kind==="morning"?"flat":null);artWant(kbase(own),p,1);preload(kbase(own))}
+  if(alt){artWant(alt,p-2,1);preload(alt)}
+  if(kind==="insert"&&pn.insert)artWant("tr-i-"+pn.insert,p,1);
+  if(pn.bg&&pn.bg!=="black"){const pl=placePic(pn.bg,lightOf(pn));if(pl){artWant(pl,p-4,1);preload(pl)}}
+  for(const [k,m] of who)faceWant(k,m||"flat",p-6,1);
+};
+// The kit behind a phone thread from k (cut.js): their flat kit where they are now, when it has been made; else it is
+// asked for (it is on screen) and the thread is drawn over the drawing of that place.
+HOOK.kitOf=(k,at,light)=>{
+  if(!photoOn()||!P[k]||!at)return "";
+  const kk=kitFor(k,at,"flat",light);if(!kk)return "";
+  if(HOOK.artHas(kk))return kk;
+  depSet(kk,[[k,"flat"]],"flat");artWant(kk,110,1);return "";
 };
 
 // ---------- the pictures themselves ----------
@@ -147,14 +146,14 @@ function preload(k){
 }
 preload.on={};
 // A portrait over a face chip, in the mood asked for; until the mood's own picture exists their flat one stands in. The
-// video call's face (kinds.js draws it at 170) is a ♥ role's video-call portrait when there is one (§4.11 vc).
-const VC_SIZE=170;
-function faceWant(k,mood,p){const f=anchorKey(k,"flat"),m=anchorKey(k,mood);if(f)artWant(f,p);if(m&&m!==f){if(f)DEP[m]=DEP[m]||[f];artWant(m,p-1)}}
-HOOK.face=(k,mood,size)=>{
+// video call's face (kinds.js marks it o.vc) is a ♥ role's video-call portrait when there is one (§4.11 vc); anyone else's
+// is their anchor in the call's mood.
+function faceWant(k,mood,p,top){const f=anchorKey(k,"flat"),m=anchorKey(k,mood);if(f)artWant(f,p,top);if(m&&m!==f){if(f)DEP[m]=DEP[m]||[f];artWant(m,p-1,top)}}
+HOOK.face=(k,mood,size,o)=>{
   if(!photoOn()||!P[k])return "";
   const t=peopleArt(k)||{};
-  if(size===VC_SIZE&&t.vc){const v=byCast(mood==="up"&&t.vcu?t.vcu:t.vc,k);
-    if(v){if(!DEP[v])DEP[v]=[anchorKey(k,"flat")].filter(Boolean);artWant(v,90);if(HOOK.artHas(v))return imgTag(v,960,1280,"")}}
+  if(o&&o.vc&&t.vc){const v=byCast(mood==="up"&&t.vcu?t.vcu:t.vc,k);
+    if(v){if(!DEP[v])DEP[v]=[anchorKey(k,"flat")].filter(Boolean);artWant(v,90,1);if(HOOK.artHas(v))return imgTag(v,960,1280,"")}}
   const flat=anchorKey(k,"flat"),want=anchorKey(k,mood)||flat;if(!want)return "";
   faceWant(k,mood,80);
   const use=HOOK.artHas(want)?want:flat&&HOOK.artHas(flat)?flat:"";
@@ -170,26 +169,16 @@ root.addEventListener("error",e=>{const t=e.target;if(t.tagName!=="IMG"||!t.data
   ART.bad[t.dataset.art]=Date.now();
   // a broken picture in the open scene falls back at once to what the panel would show without it
   const lay=t.closest(".cpic .layer");
-  if(lay&&SH&&SH.o&&HOOK.isOpen()){const pic=panelPic(SH.o);lay.dataset.key=pic.key;lay.innerHTML=pic.html}
-  else t.remove();
+  if(!(lay&&HOOK.isOpen()&&HOOK.picLate()))t.remove();
   artDirty()},true);
 // A finger on the screen: hold off re-drawing until it lifts, so a tap is never lost to a picture arriving.
 root.addEventListener("pointerdown",()=>{ART.down=Date.now()},true);
 for(const ev of ["pointerup","pointercancel"])window.addEventListener(ev,()=>{ART.down=0},true);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)artKick()});
 
-// Pictures arrived: the open scene dissolves its own in (cut.js picLate), the screen redraws at a quiet moment.
-// cut.js dissolves only a picture it marked as pending; one that betters what the panel shows (its own picture over its
-// establishing shot, a kit with a mood chip) is marked here first.
-function artArrived(keys){
-  for(const k of keys)HOOK.picLate(k);
-  const c=root.querySelector("#sheet:not([hidden]) .cpic");
-  if(c&&SH&&SH.o){
-    const now=c.querySelector(".layer:not(.old)"),p=panelPic(SH.o);
-    if(keys.includes(kbase(p.key))&&(!now||now.dataset.key!==p.key)){c.dataset.pend=p.key;HOOK.picLate(p.key)}
-  }
-  artDirty();
-}
+// Pictures arrived: the open panel works its picture out again and dissolves in a better one (cut.js picLate), and the
+// screen redraws at a quiet moment.
+function artArrived(){HOOK.picLate();artDirty()}
 function artDirty(){
   if(ART.dirty)return;ART.dirty=1;
   const go=()=>{if(ART.down&&Date.now()-ART.down<4000||HOOK.isOpen())return setTimeout(go,400);
@@ -213,7 +202,7 @@ async function artList(c){
     ART.busys[c]=new Set(Array.isArray(m.busy)?m.busy:[]);
     for(const k of Array.isArray(m.gone)?m.gone:[])ART.gone[k]=1;
     ART.note=m.note&&typeof m.note.why==="string"?m.note:null;
-    if(news){artSave();artArrived(got)}
+    if(news){artSave();artArrived()}
     return m;
   }catch(e){return null}
 }
@@ -234,6 +223,7 @@ function artFrame(){
   if(now-ART.pinT>60000){ART.pinT=now;pinList()}
   nextTown();
   artWants();
+  artKick();
 }
 // The everyday pictures, by priority: the place you are in, who is here (faces and kits), this town's places and people,
 // the shared sets and travellers, Miami's faces (the phone), the endings' pictures of people you have met, and from
@@ -268,26 +258,33 @@ function nextTown(){
 // Every picture a screen would like and does not have goes on the list with a priority; the newest screen's wants go
 // first. Two are asked for at a time. The server takes the request and makes the picture in its own time (a background
 // function), so after asking, the list is looked at every few seconds until the picture is there.
-function artWant(k,p){
+// top marks a want of the open scene (ART.sc): it keeps its own priority, tp, in a tier above everything else while a
+// sheet is open, whatever the everyday wants of later renders say.
+function artWant(k,p,top){
   if(!k||!AKEY.test(k)||!ART.on||!photoOn()||ART.ready[k]||ART.gone[k]||ART.fly[k])return;
   let x=ART.q.find(y=>y.k===k);
-  if(!x){x={k,p,t:0,g:ART.gen};ART.q.push(x)}
+  if(!x){x={k,p,t:0,g:ART.gen,top:-1,tp:0};ART.q.push(x)}
   else if(x.g!==ART.gen){x.g=ART.gen;x.p=p}else if(p>x.p)x.p=p;
+  if(top){if(x.top!==ART.sc){x.top=ART.sc;x.tp=p}else if(p>x.tp)x.tp=p}
   artKick();
 }
+const artRank=x=>x.top===ART.sc&&HOOK.isOpen()?1e6+x.tp:(x.g===ART.gen?1000:0)+x.p;
 function artKick(){if(ART.kick)return;ART.kick=1;setTimeout(()=>{ART.kick=0;artPump()},0)}
 // A picture made from a portrait Dustin has not approved yet waits; the portrait itself is asked for instead.
 function pinWait(k){
   const d=DEP[k];if(!d||!ART.pins)return false;
-  let wait=false;for(const a of d)if(!ART.ready[a]||ART.pins[a]!==ART.ready[a]){wait=true;if(!ART.ready[a])artWant(a,(ART.q.find(y=>y.k===k)||{p:10}).p)}
+  const x=ART.q.find(y=>y.k===k)||{p:10,top:-1,tp:0},top=x.top===ART.sc;
+  let wait=false;for(const a of d)if(!ART.ready[a]||ART.pins[a]!==ART.ready[a]){wait=true;if(!ART.ready[a])artWant(a,top?x.tp:x.p,top)}
   return wait;
 }
 function artPump(){
   if(!ART.on||!live())return;
+  // back from hidden: watching what is being made starts again
+  if(Object.keys(ART.fly).length)artWatch();
   const now=Date.now(),later=ms=>{clearTimeout(ART.tm);ART.tm=setTimeout(artPump,Math.max(200,ms))};
   if(now<ART.pause)return later(ART.pause-now);
   while(Object.keys(ART.fly).length<2){
-    const c=ART.q.filter(x=>x.t<=now&&!pinWait(x.k)).sort((a,b)=>(b.g===ART.gen?1000:0)+b.p-(a.g===ART.gen?1000:0)-a.p)[0];
+    const c=ART.q.filter(x=>x.t<=now&&!pinWait(x.k)).sort((a,b)=>artRank(b)-artRank(a))[0];
     if(!c){const nx=Math.min(...ART.q.filter(x=>x.t>now).map(x=>x.t));if(isFinite(nx))later(nx-now);return}
     ART.q.splice(ART.q.indexOf(c),1);
     if(ART.ready[c.k]||ART.gone[c.k])continue;
@@ -308,6 +305,10 @@ function artWatch(){if(!ART.watch)ART.watch=setTimeout(artPoll,4000)}
 async function artPoll(){
   ART.watch=0;
   const fly=Object.keys(ART.fly);if(!fly.length)return;
+  // nothing is polled while the story is hidden (a race, free play, the page in the background): artPump starts the
+  // watch again on the way back, and the time away does not count against a picture being made
+  if(!live()){if(!ART.hid)ART.hid=Date.now();return}
+  if(ART.hid){const away=Date.now()-ART.hid;ART.hid=0;for(const f of Object.values(ART.fly))f.idle+=away}
   // the current town's answer covers tr, Miami and the endings; a picture of another town is looked up in that town's
   const cs=new Set([ART.c||S.c,...fly.map(kpre).filter(p=>p&&p!=="tr"&&p!=="mia")]);
   let m=null;for(const c of cs){const a=await artList(c);if(c===(ART.c||S.c))m=a}
@@ -425,4 +426,4 @@ root.addEventListener("click",async e=>{
 .wall figcaption{font-size:12px;color:var(--mute);overflow-wrap:anywhere}.pwb{display:flex;gap:4px}.pwb button{min-height:34px;margin:0;font-size:12px;padding:0 4px}`;root.appendChild(st)}
 
 // Test hooks for tests/photo.mjs, only when the page asked for them.
-if(window.__tourTest)window.__tourPhoto={ART,kitFor,anchorKey,kitsOf,castAlias,artList,artFrame,pinWait,DEP,wallOpen};
+if(window.__tourTest)window.__tourPhoto={ART,kitFor,anchorKey,kitsOf,artRank,artList,artFrame,pinWait,DEP,wallOpen};

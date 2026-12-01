@@ -140,32 +140,34 @@ function drawBg(x,light){
 
 // ---------- faces ----------
 // faceStub: a round chip with the person's initials on the accent, the ring in the colour of their mood. P3's photo.js
-// may lay a portrait over it (HOOK.face). The player has no face.
+// may lay a portrait over it (HOOK.face). The player has no face. o.vc marks the video call's face, which for a ♥ role is
+// their video-call portrait rather than the anchor (tech 4.11 vc).
 const MOODC={up:"#ffd166",flat:"#cfd8dc",down:"#6c8ca8",cold:"#8fb3ff"};
 const initials=k=>{const n=(P[k]&&(P[k].full||P[k].n))||String(k||"?");const w=n.replace(/[^\p{L}\s'-]/gu,"").split(/\s+/).filter(Boolean);
   return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
-function faceStub(k,mood="flat",size=44){
-  const ph=HOOK.face?HOOK.face(k,mood,size):"";
+function faceStub(k,mood="flat",size=44,o){
+  const ph=HOOK.face?HOOK.face(k,mood,size,o||null):"";
   return `<span class="face m-${esc(mood)}" style="--s:${size}px;--mc:${MOODC[mood]||MOODC.flat}" aria-hidden="true"><b>${esc(initials(k))}</b>${ph||""}</span>`;
 }
 
 // ---------- the drawn panels ----------
 // Panels that are always drawn: what each looks like, as the contents of the picture box. who is the panel's [[k, mood]].
-function drawPanel(pn,light){
+// kit is the sender's kit picture for a phone thread (photo.js, via cut.js), drawn blurred in place of their place's drawing.
+function drawPanel(pn,light,kit){
   const n=light==="night"||light==="dim",who=arr(pn.who).filter(w=>w&&P[w[0]]),k=who[0]&&who[0][0],m=(who[0]&&who[0][1])||"flat";
   const u="k"+(++KSEQ);
   switch(pn.kind){
     case "phone":{
-      // the thread over the sender's usual place, blurred: the phone in the middle, the message in its bubble (and in the
-      // caption band below), and the photo a photo text carries as an inset
+      // the thread over the sender's kit where they are now (or the drawing of that place), blurred: the phone in the
+      // middle, the message in its bubble (and in the caption band below), and the photo a photo text carries as an inset
       const place=k&&HOOK.where(k)||S.at;
       const w=pn._w,msg=w?[w.cap,...w.say.map(x=>x[1])].filter(Boolean).join(" "):"";
-      return `<div class="blur">${drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
+      return `<div class="blur">${kit&&HOOK.artImg(kit,"pic")||drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
         `<i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}${msg?`<p class="bub l txt">${esc(msg)}</p>`:`<i class="bub l"></i>`}</div>`}
     case "ring":
       return `<div class="blur">${drawBg(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
     case "vc":
-      return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170):""}</div></div><span class="pip">Camera off</span></div>`;
+      return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170,{vc:1}):""}</div></div><span class="pip">Camera off</span></div>`;
     case "black":return `<div class="blackf"></div>`;
     case "pov":
       return kwrap(u,n,K.sky(u)+K.stars(n,9)+K.sea(u,170)+`<path d="M-20 400q60-140 170-150q110 10 170 150z" fill="#16181c"/><path d="M20 290q130-40 260 0" stroke="#2b3036" stroke-width="14" fill="none" stroke-linecap="round"/>`+
