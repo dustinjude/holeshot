@@ -91,13 +91,14 @@ const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1};
 const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.78},{name:'Pro',pace:1}];
 // top: straight-line speed. skill: how hard they corner. line: how far they cut to the inside of a turn.
 // ease: how much a rival well ahead of the player backs off. push: how much one behind is spurred on.
-// A rival never has more engine than the player's own machine. Up to about pace .69 it has less; from there to Hard it
-// has the same; over the last stretch to Pro it gains FLOW_TOP, what five buoys of flow give the player (1.5% each, see
-// stepSki), so a Pro rival rides as if it never dropped its flow. What makes Pro harder than that is cornering:
-// PRO_SKILL (how hard they plan their corners) and PRO_GRIP (how much more grip than you), both reached at Pro. They are
-// first guesses, to be set once Dustin has played a few Pro races on his phone. Measured with a strong synthetic player
-// at Pro on the same machine: grip .07 gives no wins in 20 and 11 podiums; grip .04 with skill .15 gives 1 win and 12;
-// grip .02 with skill .12 gives 2 wins and 13.
+// A rival never has more engine than the same machine would give the player at full flow. Up to about pace .69 it has
+// less than the bare machine; from there to Hard it has the same; over the last stretch to Pro it gains FLOW_TOP, what
+// five buoys of flow give the player (1.5% each, see stepSki), so a Pro rival rides as if it never dropped its flow. What
+// makes Pro harder than that is cornering: PRO_SKILL (how hard they plan their corners) and PRO_GRIP (how much more grip
+// than you), both reached at Pro. They are first guesses, to be set once Dustin has played a few Pro races on his phone.
+// Measured on Dec 1 2026 with a strong synthetic player at Pro on the same Stock-class machine, 20 races: grip .07 with
+// skill .09 gives 2 wins and 15 podiums; grip .04 with skill .15 gives 5 wins and 16; grip .02 with skill .12 gives 6
+// wins and 16. Both of the others are easier, so a harder Pro needs more of one or both.
 const FLOW_TOP=.075, PRO_SKILL=.09, PRO_GRIP=.07;
 function rivalSpec(p){
   p=clamp(p,0,1);
