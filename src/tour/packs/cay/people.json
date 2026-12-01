@@ -1,0 +1,333 @@
+{
+ "deroy": {
+  "n": "Deroy",
+  "full": "Captain Deroy Whitlock",
+  "age": 55,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "stingray-boat captain in North Sound who scouts the reef line with you and hosts the North Sound sprint; raced powerboats round the island as a young man",
+  "v": "A storyteller's rhythm, unhurried, every story with a turn in it; calls everyone younger than him \"child\", which is everyone; island-proud; wry about visiting money; never a phonetic accent.",
+  "know": [
+   "In his twenties he raced open powerboats round the island, East End to West Bay, and won it twice. He still has the cracked helmet.",
+   "In Ivan he rode out the storm in the mangroves of the Sound with his boat tied to six trees. He came home to half a roof and a boat with no scratch on it.",
+   "Years ago he ferried Clive's guests out to the yachts for good money and asked no questions. He still feels it, and he says so to nobody."
+  ],
+  "cold": "Polite and brief, the way he is with cruise passengers who want their money back.",
+  "mood": {
+   "up": "A big slow grin, the cap pushed back.",
+   "flat": "Squinting at the water, reading it.",
+   "down": "Quiet at the wheel, looking past you at the reef.",
+   "cold": "A captain's courtesy, and nothing behind it."
+  },
+  "look": "a Caymanian man of 55, dark-brown skin, grey stubble, strong forearms, sunglasses pushed up on his head, crow's feet from forty years of glare",
+  "wear": {
+   "usual": "a salt-white cap, a faded plain tee, old shorts, bare feet"
+  },
+  "sched": [
+   [
+    "camp",
+    12,
+    20,
+    {
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "gtbar",
+    18,
+    21,
+    {
+     "wd": [
+      1,
+      2,
+      5
+     ]
+    }
+   ],
+   [
+    "sound",
+    7,
+    16,
+    {}
+   ]
+  ],
+  "ties": {
+   "verna": 2,
+   "jody": 2,
+   "marlon": 2,
+   "clive": 1
+  },
+  "treat": [
+   "A cold ginger beer",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "verna": {
+  "n": "Verna",
+  "full": "Miss Verna Tatum",
+  "age": 68,
+  "g": "she",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "matriarch of a family that has held its Easter spot on Seven Mile Beach since before the condos, Marlon's grandmother",
+  "v": "Commanding, warm and funny; calls everyone \"darling\"; feeds you before she asks you anything; church on Sunday and the condo in her sights on Monday.",
+  "know": [
+   "The family has camped this spot every Easter since 1962. Her father cut the first tarp poles himself.",
+   "The condo's seawall made the erosion worse. Everybody on the beach knows it, and nobody will say it at the meeting.",
+   "The condo has offered the family money to move for good, and she is tempted, for Marlon's sake. College, or a ski. Either."
+  ],
+  "cold": "She feeds you anyway, and says nothing while you eat, which is worse.",
+  "mood": {
+   "up": "Laughing with her whole body, fork in the air.",
+   "flat": "Reading glasses on, watching everything at once.",
+   "down": "Sitting for once, hat in her lap, looking at the tide line.",
+   "cold": "Arms folded over the apron, chin up."
+  },
+  "look": "a Caymanian woman of 68, dark-brown skin, a round warm face, reading glasses on a cord, grey hair under a wide sun hat",
+  "wear": {
+   "usual": "a flowered apron over a church dress, a wide sun hat, sandals, a barbecue fork in one hand",
+   "church": "a white church dress and a white hat with a ribbon"
+  },
+  "sched": [
+   [
+    "camp",
+    6,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "marlon": 3,
+   "deroy": 2,
+   "jody": 1,
+   "clive": 1
+  },
+  "treat": [
+   "A slice of heavy cake from the bakery",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "jody": {
+  "n": "Jody",
+  "full": "Jody Halloran",
+  "age": 33,
+  "rom": 1,
+  "town": "heart",
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "honest"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "role": "dive instructor who crews the safety boat at the East End checkpoint on race day; Caymanian; has no say over anyone's result",
+  "v": "Calm and wry, a diver's patience; proud of the island and funny about visiting money; asks one good question instead of three; never a phonetic accent.",
+  "know": [
+   "Jody has dived the wall off East End since the age of nine, and still goes down alone at dawn when nobody is booked.",
+   "Jody's dive concession sits on a lease from the condo on Seven Mile. One phone call and the shack is gone.",
+   "Jody would leave the island for one person, once, and hasn't met them yet. Probably."
+  ],
+  "cold": "Professional and pleasant, the voice for tourists who touch the coral.",
+  "mood": {
+   "up": "The wide easy smile, all of it.",
+   "flat": "Head tilted, watching the water and you in turns.",
+   "down": "Looking out past the blowhole, jaw tight.",
+   "cold": "A diver's calm with the door shut behind it."
+  },
+  "look": {
+   "m": "a Caymanian man of 33, dark-brown skin, short locs, a trimmed beard, salt-dried eyebrows, a wide easy smile",
+   "w": "a Caymanian woman of 33, dark-brown skin, a shaved head, small gold studs, salt-dried eyebrows, a wide easy smile"
+  },
+  "wear": {
+   "usual": "a red safety-crew vest without logos over a navy rash guard, board shorts, a black dive watch",
+   "off": "a loose white linen shirt over a rash guard, a black dive watch"
+  },
+  "sched": [
+   [
+    "eastend",
+    6,
+    16,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "gtbar",
+    21,
+    23,
+    {
+     "wd": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "eastend",
+    7,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "deroy": 2,
+   "verna": 1,
+   "marlon": 1
+  },
+  "treat": [
+   "Conch fritters in a paper bag",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "clive": {
+  "n": "Clive",
+  "full": "Clive Abernathy",
+  "age": 49,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "a visiting director of a trust company in George Town, and Vos's banker; the satire of offshore money, aimed at him and never at the island",
+  "v": "Smooth public-school English; euphemism as a native language (\"forward-looking structures\", \"discreet liquidity\"); never says what is in an envelope; buys the round so he can keep talking.",
+  "know": [
+   "He is from Surrey, he hates the heat, and he has been posted here eleven years.",
+   "VOS Capital's accounts route through his firm. He says it as if it were a compliment to both.",
+   "He is frightened of Boyd. Not of the law, not of Vos. Of Boyd."
+  ],
+  "cold": "Perfect manners and a glance at his watch.",
+  "mood": {
+   "up": "Pink and expansive, a glass raised.",
+   "flat": "Dabbing his upper lip with a folded handkerchief.",
+   "down": "Staring into his drink, the panama on the bar.",
+   "cold": "A thin smile and a glance at his watch."
+  },
+  "look": "an Englishman of 49, pale skin pinked by the sun, thinning sandy hair, a soft jaw, sweat on the upper lip",
+  "wear": {
+   "usual": "a pale linen suit, a pink tie, a panama hat, a folded white handkerchief"
+  },
+  "sched": [
+   [
+    "lantern",
+    21,
+    26,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "gtbar",
+    17,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "vos": 3,
+   "teo": 2,
+   "marlo": 1
+  },
+  "treat": [
+   "A proper pot of tea",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "marlon": {
+  "n": "Marlon",
+  "full": "Marlon Tatum",
+  "age": 26,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "Verna's grandson; a fuel runner for the race; crews yachts for visiting money and hates it; wants to race",
+  "v": "Quick, funny, practical; teases his grandmother and is terrified of her; talks in lap times and litres.",
+  "know": [
+   "He crews the big yachts for tips: polishing rails, carrying bags, smiling at people who call him \"the boy\".",
+   "He wants a ski of his own and one real season. He has the season planned to the week, on paper, in his room.",
+   "He would take the condo's money for his grandmother tomorrow if she would let him. She won't."
+  ],
+  "cold": "Busy with the fuel cans, short answers, no jokes.",
+  "mood": {
+   "up": "Grinning, cap backwards, already moving.",
+   "flat": "Doing sums on his fingers.",
+   "down": "Sitting on a fuel can, rag twisted in his hands.",
+   "cold": "Back turned, coiling a hose too carefully."
+  },
+  "look": "a Caymanian man of 26, wiry, dark-brown skin, a quick grin, short hair",
+  "wear": {
+   "usual": "a cap on backwards, a grey rash guard, board shorts, a fuel-stained rag in the back pocket"
+  },
+  "sched": [
+   [
+    "sevenmile",
+    7,
+    17,
+    {}
+   ],
+   [
+    "camp",
+    18,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "verna": 3,
+   "deroy": 2
+  },
+  "treat": [
+   "Beef patties from the gas station",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ }
+}

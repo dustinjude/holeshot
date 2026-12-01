@@ -1,0 +1,355 @@
+{
+ "c": "cay",
+ "n": "Grand Cayman",
+ "country": "the Cayman Islands",
+ "accent": "#2ec4b6",
+ "trophy": "The Island Run",
+ "world": "Present-day Grand Cayman: water from glassy aqua to cobalt where the wall drops, black ironshore at East End, pastel cottages with zinc roofs, sea grape and casuarinas, families' Easter camps of tents, tarps and barbecue drums along the beach, cruise tenders off George Town.",
+ "allow": [
+  "Grand Cayman",
+  "Cayman",
+  "Caymanian",
+  "Caymanians",
+  "the Cayman Islands",
+  "Cayman Islands",
+  "Seven Mile Beach",
+  "Seven Mile",
+  "George Town",
+  "East End",
+  "North Sound",
+  "the Sound",
+  "Stingray City",
+  "the Caribbean Sea",
+  "Caribbean",
+  "Ivan",
+  "Nor'wester",
+  "Nor'westers",
+  "Surrey",
+  "Rum Point",
+  "Bodden Town",
+  "West Bay",
+  "Pedro"
+ ],
+ "deny": [
+  "Jet Around Cayman",
+  "Watler",
+  "Ebanks",
+  "Elliott",
+  "Rankin",
+  "Ritz-Carlton",
+  "Ritz",
+  "Westin",
+  "Kimpton",
+  "Margaritaville",
+  "Butterfield",
+  "Cayman National",
+  "Camana Bay"
+ ],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "gtbar",
+  "lantern",
+  "sevenmile"
+ ],
+ "places": {
+  "sevenmile": {
+   "n": "the start at Seven Mile Beach",
+   "kind": "pits",
+   "roles": [
+    "pits"
+   ],
+   "o": [
+    6,
+    24
+   ],
+   "venue": true,
+   "p": "Pale sand curving away for miles, glassy aqua water, white canopies and ski trailers under casuarinas, a start pontoon off the beach.",
+   "pn": "Canopy lights on the pale sand, cable drums and coolers under them, the anchor lights of boats offshore on black water.",
+   "acts": [
+    "cay_a_practice",
+    "cay_a_shade"
+   ]
+  },
+  "camp": {
+   "n": "Verna's Easter camp",
+   "kind": "eat",
+   "roles": [
+    "eat",
+    "beach"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "Blue and green tarps strung between sea grape trees on the sand, folding tables, coolers, a barbecue drum smoking, a ski on its trailer beside the camp.",
+   "pn": "String lights over the tarps between sea grapes, the barbecue drum glowing orange, a radio on a cooler, the sea dark beyond.",
+   "acts": [
+    "cay_a_eat",
+    "cay_a_tarps"
+   ]
+  },
+  "sound": {
+   "n": "Deroy's stingray boat in North Sound",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    7,
+    18
+   ],
+   "dim": 1,
+   "p": "A white open boat at anchor over pale sand flats in impossibly clear shallow water, the reef line a dark seam beyond, the sky huge.",
+   "acts": [
+    "cay_a_scout"
+   ]
+  },
+  "eastend": {
+   "n": "East End ironshore",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    6,
+    23
+   ],
+   "p": "Black jagged ironshore over cobalt water, a blowhole throwing spray, a checkpoint tent, a small dive shack with tanks racked outside, a safety boat on a mooring.",
+   "acts": [
+    "cay_a_dive",
+    "cay_a_marshal"
+   ],
+   "pn": "Black ironshore under a big moon, the blowhole's spray silver, one bulb over the dive shack's door, the sea loud and dark."
+  },
+  "lantern": {
+   "n": "the Lantern at anchor",
+   "kind": "party",
+   "roles": [
+    "party"
+   ],
+   "o": [
+    10,
+    26
+   ],
+   "p": "A tall white motor yacht at anchor in cobalt water off George Town, its swim platform lowered, a tender tied alongside, no markings.",
+   "pn": "A white motor yacht at anchor at night, deck lights warm on teak, a tender at the lowered swim platform, the town's lights behind."
+  },
+  "gtbar": {
+   "n": "The Lee Side",
+   "kind": "bar",
+   "roles": [
+    "bar"
+   ],
+   "o": [
+    16,
+    25
+   ],
+   "dim": 1,
+   "pn": "An open-sided wooden bar on stilts over the harbour at night, ceiling fans turning, rum bottles without labels, cruise ships lit beyond.",
+   "acts": [
+    "cay_a_drink"
+   ]
+  },
+  "cottages": {
+   "n": "Seagrape Cottages",
+   "kind": "hotel",
+   "roles": [
+    "stay"
+   ],
+   "lodge": "teamhotel",
+   "o": [
+    0,
+    24
+   ],
+   "p": "A row of small pastel cottages with zinc roofs and deep verandas behind the beach, hammocks, sea grape and a sandy path to the water.",
+   "pn": "Pastel cottages at night, one porch light on each veranda, an empty hammock, tree frogs and the sea beyond the sea grapes."
+  }
+ },
+ "ev": {
+  "sevenmile": {
+   "race": "Canopies and flags with no logos on the pale sand at sunrise, a start pontoon off the beach, ski trailers in rows, the sea glassy aqua to the horizon."
+  }
+ },
+ "acts": [
+  {
+   "id": "cay_a_practice",
+   "at": "sevenmile",
+   "label": "Practice laps off the beach",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "cay_a_shade",
+   "at": "sevenmile",
+   "label": "Sit in the casuarinas' shade",
+   "slot": [
+    "a"
+   ],
+   "cost": 0,
+   "en": 5
+  },
+  {
+   "id": "cay_a_eat",
+   "at": "camp",
+   "label": "Eat at Verna's table",
+   "slot": [
+    "m",
+    "a",
+    "e"
+   ],
+   "cost": 0,
+   "en": 20,
+   "fx": {
+    "bk": {
+     "verna": 2
+    }
+   }
+  },
+  {
+   "id": "cay_a_tarps",
+   "at": "camp",
+   "label": "Help the family with the tarps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "fx": {
+    "bk": {
+     "verna": 2,
+     "marlon": 1
+    },
+    "pmood": 2
+   }
+  },
+  {
+   "id": "cay_a_scout",
+   "at": "sound",
+   "label": "Scout the reef line with Deroy",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 20
+   },
+   "fx": {
+    "slots": 1,
+    "bk": {
+     "deroy": 2
+    }
+   }
+  },
+  {
+   "id": "cay_a_dive",
+   "at": "eastend",
+   "label": "Dive the wall at East End",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 80,
+   "en": -15,
+   "fx": {
+    "pmood": 6
+   }
+  },
+  {
+   "id": "cay_a_marshal",
+   "at": "eastend",
+   "label": "Help the marshals set the checkpoint",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "xp": {
+    "charm": 5
+   }
+  },
+  {
+   "id": "cay_a_drink",
+   "at": "gtbar",
+   "label": "A drink over the harbour",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 12,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  }
+ ],
+ "dates": {
+  "cay_dive": {
+   "label": "A sunset dive at East End",
+   "at": "eastend",
+   "slot": "e",
+   "cost": 80,
+   "en": -10
+  },
+  "cay_camp": {
+   "label": "Supper at Verna's camp",
+   "at": "camp",
+   "slot": "e",
+   "cost": 0,
+   "en": -5
+  },
+  "cay_condo": {
+   "label": "Drinks at the condo's beach bar",
+   "at": "sevenmile",
+   "slot": "e",
+   "cost": 60,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} round {town}.",
+   "{town}: {me} wins the long way round.",
+   "One lap of the island, and {me} is first home."
+  ],
+  "pod": [
+   "A podium for {me} after a lap of {town}.",
+   "{me} on the {trophy} podium.",
+   "{town}: {me} survives the island and the podium."
+  ],
+  "pts": [
+   "{me} scores points round {town}.",
+   "{place} in {town} for {me}.",
+   "{me} brings it home in {place} after the island."
+  ],
+  "back": [
+   "{town} takes its toll on {me}.",
+   "A long lap for {me} in {town}.",
+   "{me} finishes {place} in {town}."
+  ],
+  "dnf": [
+   "{me} out on the island lap.",
+   "{town} ends early for {me}.",
+   "No finish for {me} on the {trophy}."
+  ]
+ },
+ "lang": {
+  "safe": [],
+  "check": true
+ }
+}
