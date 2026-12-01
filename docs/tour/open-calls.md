@@ -93,3 +93,17 @@
 | K6 `money.js` / K5 | A throw band's `vs` makes `lo`–`hi` that rival's place in that moto. Its `ok`, `review`, `out` and `cross` fx are applied when the band is judged (e.g. `ok:{debt:{boyd:"clear"}}` for boyd_sunday). |
 | C5 / head writer | VOS's wrap and clause 14 follow GDD 5.7, which outranks the bible: a mirror-chrome hull with black trim and teal slashes (tour.json), and a first breach withholds the round's $2,500 (mood −10), the second ends the deal. Bible 4.13's pink-and-chrome and "a breach ends the deal" must change; lines say "the chrome ski". |
 | K5 / K6 | A relative throw band `{moto, behind: "camille", fee}` is landed by finishing behind that rival in that moto (the lap and places tests as usual). |
+
+### Picture budgets raised (for the totals at the gate)
+
+The coordinator's standing rule (Dec 1): any town may go up to 230 on request. Raised so far: olb 210 → 230, gyr 200 → 220, dab 210 → 230 (tr's Daytona panels and kits counted in).
+
+| For | Settled (Dec 1, Toba writer's ask) |
+|---|---|
+| K5 / K6 | **Hangover from drinking.** A choice with `drink:true` in an Evening or Night scene sets a hangover for the next day: energy −10 at the next morning, and if that day races (a moto, quali or a duel), turning −0.01 inside the one cap and no kiss for luck (GDD 5.1's Saturday-night rule, extended to any night). Writers only mark the choice `drink:true`; no effect key is needed. |
+
+| For | Settled (Dec 1, the Havasu review, docs/tour/reviews/hav-1.md) |
+|---|---|
+| K6 `law.js` (fix round) | **Havasu's cards are bag-run helpers, not town cards** (bible 5.8: Havasu gives none). Cards with the `hav_card_` prefix: `hav_card_walk` and `hav_card_lights` are tiles on `hav_r_bag` only and are not shown on the cards shown before the final; `hav_card_hose` counts only for the Brito and Kerr sting and pays no evidence money on the boyd or teo sides. |
+| K1 / K6 | **Effect order in one choice:** `card` is applied before `run`, whatever order the keys are written in, so a card given by the same choice is in hand when the run's tiles are built (tamsin_lights). |
+| K5 `race.js` | **The Havasu wind:** `hav_wind_known` gives +0.005 for moto 4 on the edge sheet, inside the one cap; `dutch_hour` drops its own edge. The R9 wd7 morning seam (before moto 4) plays beats with `ev:"pre"`, `wd:7`. |
