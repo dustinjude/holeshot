@@ -181,5 +181,26 @@
  },
  "ironshore": {
   "p": "A small jagged piece of black ironshore rock resting on a sun-bleached wooden rail, the sea out of focus behind."
+ },
+ "slate": {
+  "p": "A diver's blank white plastic slate on a short cord with a grease pencil tied to it, lying on a boat's sun-bleached teak deck."
+ },
+ "chartlog": {
+  "p": "A leather-bound log open on a yacht's chart table at night, the pages blurred, the instruments' glow on them."
+ },
+ "wheelplate": {
+  "p": "A white race number plate with a blank face fixed above a yacht's wheel, the sea bright through the windscreen."
+ },
+ "sternlight": {
+  "p": "A yacht's white stern light, small and far out on a dark bay, going away."
+ },
+ "phoneplate": {
+  "p": "A phone lying face down beside a plate of rice and black beans on a carport table at night, its edges lit by an incoming call."
+ },
+ "caseseal": {
+  "p": "Close on a plastic security seal threaded through the latch of a black hard case on a wooden bulkhead at night, its stamped digits too small and blurred to read."
+ },
+ "billboard": {
+  "p": "A crane lowering a huge billboard panel beside a causeway at dusk, its face turned away from view, traffic lights below."
  }
 }

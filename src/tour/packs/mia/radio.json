@@ -5,6 +5,7 @@
   {"when": {"heat": 20}, "lines": ["Somebody ran the bay with no lights last night. The manatees want a word.", "Night riding on the bay is illegal. Somebody on {mynum} missed the memo.", "Marine patrol says it was a quiet night. We heard the engines."]},
   {"when": {"desc": true}, "lines": ["Traffic, weather, and a description: a {desc}.", "Today's lookout: a {desc}. If it's yours, take the bus.", "We just read the card, folks. A {desc}. Witnesses say fast."]},
   {"when": {"leg": "R8", "wd": 1}, "lines": ["A storm named Quilla formed overnight. The towers say they're ready. Sure.", "Quilla is a name, not a plan. Buy water, not crypto."]},
+  {"when": {"leg": "R8", "wd": 2, "flag": "dab_cody_crate", "noflag": "dab_cody_warned"}, "lines": ["A deputy stopped a tire-shop counterman on I-95 last night. Sealed crate, Miami plates.", "Daytona's local stock racer, arrested on I-95. His shop says he's a good kid. He's 30."]},
   {"when": {"leg": "R8", "wd": [2, 3]}, "lines": ["Quilla's cone is turning our way. The Basin vote goes ahead anyway.", "Storm week and race week, the same week. Miami never does one thing at a time."]},
   {"when": {"leg": "R8", "wd": 4}, "lines": ["Shutters up today. Quilla brushes us tonight. Stay off the bay, all of you.", "Last call for plywood. The hardware stores are out of patience too."]},
   {"when": {"leg": "R8", "wd": 5}, "lines": ["Quilla came and went. The bay is brown, the palms are bald, the Basin stands.", "Power's back on most streets. The street feast is on tonight. Bring a dish."]},

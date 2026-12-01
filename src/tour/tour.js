@@ -291,18 +291,18 @@ const CITY=window.CITY={
 //@road
 //@race (K5)
 //@rivals (K5)
-//@money (K6)
-//@law (K6)
-//@fame (K6)
-//@music (K6)
-//@sponsor (K6)
-//@tap (K6)
+//@money
+//@law
+//@fame
+//@music
+//@sponsor
+//@tap
 //@cut
 //@ui
 //@phone
 //@map
 //@kinds
-//@photo (P3)
+//@photo
 //@create (K7)
 //@open (K7)
 //@epi (K7)

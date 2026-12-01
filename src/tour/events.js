@@ -19,7 +19,8 @@ function dispatch(e){
 const later=(what,pkg)=>a=>log("("+what+(a?" ("+a+")":"")+": "+pkg+".)");
 
 // A part (in:) plays only inside its host, never on its own through a cue.
-EV.beat=id=>{const b=BEAT[id];if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{free:1})};
+// A queued beat was picked when it was queued (its chance rolled then), so it is not rolled again here.
+EV.beat=id=>{const b=BEAT[id];if(b&&!b.in&&beatLive(b,{any:1,rolled:1}))playBeat(b,{free:1})};
 EV.ask=id=>showText(id);
 EV.call=id=>ringCall(id);
 EV.recap=()=>recap();
