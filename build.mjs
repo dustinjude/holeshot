@@ -26,7 +26,7 @@ let game = "(()=>{'use strict';\n" + trim(read(src('game/core.js'))) + '\n' + tr
 if (TEST) {
   // hooks for tests only: read the state, let the player's ski drive itself, run the sim faster than real time
   const hooks = ";window.__hs={state:()=>({mode,gmode,site:site.id,place:place(),lap:pl.lap,laps:LAPS,quality:QUAL,dpr:DPR," +
-    "models:skis.filter(s=>s.model).map(s=>s.ri),gl:!!G.on,city:HX.on,cityOn:!!window.CITYON,kind:HX.kind,tour:tour.round,cash:gar.cash,run:wd.run?{bust:wd.run.bust,cargo:wd.run.cargo,hits:wd.run.hits,cops:ais.length}:null}),auto:()=>{pl.ai=true;pl.skill=.9;}," +
+    "skins:skis.filter(s=>s.skin).length,riders:skis.filter(s=>s.rig&&s.rig.k3).length,resc:pl.resc,fin:pl.fin,paused,t:wd.t,gl:!!G.on,city:HX.on,cityOn:!!window.CITYON,kind:HX.kind,tour:tour.round,cash:gar.cash,run:wd.run?{bust:wd.run.bust,cargo:wd.run.cargo,hits:wd.run.hits,cops:ais.length}:null}),auto:()=>{pl.ai=true;pl.skill=.9;}," +
     "run:sec=>{for(let i=0;i<sec*120&&!paused;i++)update(1/120);},pay:n=>{gar.cash+=n;}};\n";
   game = game.replace(/\}\)\(\);\n$/, () => hooks + '})();\n');
 }

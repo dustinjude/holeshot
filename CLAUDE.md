@@ -341,9 +341,24 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
 ## Testing
 
 - After any change to core.js, run the sim. A healthy course: 0 rescues, 0 DNF, 0 offCourseSteps at every pace, both
-  directions. Hops, air and bumps are fine.
-- After visual changes, run `npm test`, then look at the screenshots in `tests/out/`. For more, build with
-  `node build.mjs --test`, which exposes `window.__hs` (`state()`, `auto()`, `run(seconds)`).
+  directions. Hops, air and bumps are fine. Its flags, with or without a course name:
+  - `--grids 0,3,6,9` races each row once with the player as each of those racers, so each is a different grid order
+    (264 races in all). Off-course counts move a lot with the grid order: judge a change on this set, never on one row.
+  - `--contacts` adds, for each course, turn-buoy contacts a race, wrong-side passes (crossing a buoy's gate line on its
+    inside), and every off-course episode with its nearest turn and whether the ski went off on the inside or the outside.
+  - `--line .9` gives the player's bot a racing line. Without it the bot keeps to the middle of the lane (makeSki gives
+    the player line 0), so it says little about how close a racer gets to the buoys.
+  - With any flag it ends with totals. Before the racing work of Dec 2026, `--grids 0,3,6,9 --contacts` gave 89 off-course
+    episodes (10,031 steps, every one on the outside of a turn), 0 rescues, 245 wrong-side passes (Daytona and Stormhead,
+    all rivals) and 6.2 buoy contacts a race.
+- After visual changes, run `npm test`, then look at the screenshots in `tests/out/`. It drives every race with the test
+  hooks (`__hs.run`), so slow software frames cannot decide anything, and checks a whole race (every lap counted, the place
+  on the plate, ten rows, no rescue), pausing when the page is hidden and resuming, a drag run, a tour weekend of two motos,
+  that the skis get painted and the riders rigged (fewer than ten painted is only a warning, since painting is slow on a
+  busy machine), and no sideways scroll. About 90 s at 3x. `SMOKE_PORT=8790` serves on another port; `SMOKE_DIR=folder`
+  tests that folder without building, for a copy with a deliberate bug in it. It rebuilds `dist-test/`, so don't run it
+  while someone else is serving that folder. For more, build with `node build.mjs --test`, which exposes `window.__hs`
+  (`state()`, `auto()`, `run(seconds)`).
 - Headless Chrome renders with software WebGL. Its frame rate says nothing about a phone, and the auto quality
   drops to its lowest there. For performance, ask Dustin for a screen recording from his phone. His last one held
   60 frames a second, the most a screen recording captures, at the old 2x pixel cap; the 3x top level
@@ -361,7 +376,7 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   `CHROME=/opt/pw-browsers/chromium_headless_shell` if Playwright says its browser is missing.
 - After any change to the chase in core.js, run `node tools/chase.mjs` as well as the sim: ordinary races must come out
   exactly as before (`node tools/sim.mjs havasu` before and after, compared). `npm test` (the racing smoke test) steps out
-  of the city to free play first; on a machine with only software rendering it can time out waiting for frames at 3x.
+  of the city to free play first.
 
 ## Conventions
 
