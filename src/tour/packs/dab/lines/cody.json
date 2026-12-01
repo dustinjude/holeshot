@@ -4,11 +4,20 @@
    "up": [
     "Hey. Water's good. Go ride it.",
     "Doing fine, thanks for asking. Gotta go.",
-    "Sun's out, tide's out. I'm about to be out too."
+    {
+     "x": "Sun's out, tide's out. I'm about to be out too.",
+     "at": "paddock",
+     "when": {
+      "slot": "a"
+     }
+    }
    ],
    "flat": [
     "Mm-hm. What can I do for you.",
-    "I'm working on the ski. Say it quick.",
+    {
+     "x": "I'm working on the ski. Say it quick.",
+     "at": "paddock"
+    },
     "Heard you. Got it. Anything else?"
    ],
    "down": [
@@ -38,7 +47,13 @@
    "flat": [
     "Watch the soft sand up by the dunes. It eats rentals.",
     "Hey there. Tide's going out. That's the good news.",
-    "Grab some shade if you want. Sun up here bites.",
+    {
+     "x": "Grab some shade if you want. Sun up here bites.",
+     "at": "paddock",
+     "when": {
+      "slot": "a"
+     }
+    },
     {
      "x": "Pull up a bench. Shrimp's good, beer's cold, jukebox is busted.",
      "at": "fishcamp"
@@ -57,8 +72,11 @@
   },
   "1": {
    "up": [
-    "There's my Miami buddy!",
-    "Sand's packed like concrete today. Feel that?",
+    "My Miami buddy! Get over here.",
+    {
+     "x": "Sand's packed like concrete today. Feel that?",
+     "at": "paddock"
+    },
     "Saw your practice lap. You hold it pinned longer than I figured.",
     {
      "x": "Slide in. Saved you the end of the bench. The good end.",
@@ -103,7 +121,7 @@
      }
     },
     {
-     "x": "Offshore course. Smart. Boring as church, but smart.",
+     "x": "Offshore course. Smart. Boring as a Tuesday, but smart.",
      "when": {
       "flag": "dab_offshore"
      }
@@ -144,11 +162,17 @@
   },
   "3": {
    "up": [
-    "There's my favorite visitor!",
-    "Fastest beach in the world and you're standing on it. Grin, would you?",
+    "Well, look what the tide dragged in. Hell yeah.",
+    {
+     "x": "Fastest beach in the world and you're standing on it. Grin, would you?",
+     "at": "paddock"
+    },
     "I told the whole deck about you. Some of it was true.",
     "When you win a big one, send me a postcard. Trophy on the front.",
-    "Sand's perfect, sun's perfect, you're here. Can't complain.",
+    {
+     "x": "Sand's perfect, sun's perfect, you're here. Can't complain.",
+     "at": "paddock"
+    },
     {
      "x": "Folks at the fish camp call you the one who beat Cody. I let 'em.",
      "when": {
@@ -156,7 +180,7 @@
      }
     },
     {
-     "x": "Been sleeping like a baby since I told those Miami fellas no.",
+     "x": "Been sleeping like a baby since I made that phone call. You know the one.",
      "when": {
       "flag": "dab_cody_warned"
      }
@@ -170,7 +194,10 @@
     "Hey, friend. Peanuts?",
     {
      "x": "Bulbs on, river still. Best seat in Florida, right here.",
-     "at": "fishcamp"
+     "at": "fishcamp",
+     "when": {
+      "slot": "n"
+     }
     },
     {
      "x": "Miami job's still on. Easy money. Don't look at me like that.",
@@ -257,7 +284,7 @@
    "ask": "Ask who pays for all this",
    "st": 1,
    "when": {
-    "t": 57
+    "t": 52
    },
    "line": "Sponsor? A credit card. I work a tire-shop counter. The ski's on the card.",
    "opts": [
@@ -321,7 +348,7 @@
       "flag": "dab_cody_warned",
       "b": 6
      },
-     "r": "Cody looks at his boots a long time. Somewhere in Miami, Boyd's patience gets shorter."
+     "r": "Cody studies the sand a long time. Then: \"Yeah. Okay. Yeah.\""
     },
     {
      "t": "Tell him to drive safe",
@@ -375,7 +402,7 @@
   "joke": {
    "up": [
     "Ha! That's going straight to the fish camp. I'm stealing it.",
-    "Ha! Do another one. Slower."
+    "Oh, that's mean. Do another one. Slower."
    ],
    "flat": [
     "Heh. Okay. That one's a slow burn.",
@@ -390,7 +417,7 @@
  "race": {
   "win": [
    "Hell yeah! On my beach! Somebody get this one a cold one!",
-   "You just won on the hard sand. I'm gonna tell it till I'm ninety.",
+   "You just won in that surf. I'm gonna tell it till I'm ninety.",
    "Fastest thing I've seen on this beach since Granddad's stories."
   ],
   "pod": [
@@ -399,7 +426,7 @@
    "Podium on the Atlantic. Granddad would've leaned on the horn."
   ],
   "pts": [
-   "Points in that surf? That's a good day's work.",
+   "Points in that shore break? That's a good day's work.",
    "Scored and kept the ski in one piece. On my budget, that's a win.",
    "Not bad at all. Next year you'll know the sand like I do."
   ],
@@ -441,139 +468,12 @@
  },
  "beats": [
   {
-   "id": "dab_cody_crate",
-   "leg": "R4",
-   "wd": 2,
-   "slot": "a",
-   "at": "paddock",
-   "label": "Cody on the hard sand",
-   "var": "dab_cody",
-   "pri": 2,
-   "when": {
-    "t": 58
-   },
-   "scene": [
-    {
-     "bg": "paddock",
-     "who": [
-      [
-       "cody",
-       "up"
-      ]
-     ],
-     "shot": "Cody crouches on wide hard-packed sand at low tide in the afternoon, one palm pressed flat to it, the surf far out behind him.",
-     "say": [
-      [
-       "cody",
-       "Feel that. Hard as a church pew. Low tide, it's the fastest road in Florida."
-      ]
-     ]
-    },
-    {
-     "bg": "paddock",
-     "who": [
-      [
-       "cody",
-       "flat"
-      ]
-     ],
-     "shot": "Cody holds a pair of old leather-strapped racing goggles toward the camera on the hard sand in the afternoon, cap pushed back.",
-     "say": [
-      [
-       "cody",
-       "Granddad's. He raced cars down this beach, back before the big track inland."
-      ]
-     ]
-    },
-    {
-     "bg": "paddock",
-     "who": [
-      [
-       "cody",
-       "up"
-      ]
-     ],
-     "shot": "Cody points north along the empty hard sand toward the distant pier in the afternoon, grinning, the tide line glittering.",
-     "say": [
-      [
-       "cody",
-       "Come at dawn. Cold sand packs tighter. No wind, no tourists. Just speed."
-      ]
-     ]
-    },
-    {
-     "bg": "paddock",
-     "who": [
-      [
-       "cody",
-       "flat"
-      ]
-     ],
-     "shot": "Cody sits on the tailgate of a rusty pickup on the hard sand in the afternoon, turning his cap over in his hands.",
-     "say": [
-      [
-       "cody",
-       "Got me a side job next month. Haul a crate up from Miami. Good money."
-      ]
-     ]
-    },
-    {
-     "bg": "paddock",
-     "who": [
-      [
-       "cody",
-       "up"
-      ]
-     ],
-     "shot": "Cody grins on the rusty pickup's tailgate on the hard sand in the afternoon, both hands spread wide, cap back on.",
-     "say": [
-      [
-       "cody",
-       "Polite fella in a fishing shirt. Boyd. Said don't ask what's in it. So I didn't."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"Tell them no, Cody.\"",
-     "tone": "honest",
-     "fx": {
-      "flag": "dab_cody_warned",
-      "b": 10
-     },
-     "remember": "cody",
-     "r": "Cody goes quiet. Somewhere in Miami, Boyd's patience gets a little shorter."
-    },
-    {
-     "t": "Ask what it pays",
-     "tone": "funny",
-     "fx": {
-      "flag": "dab_cody_crate",
-      "b": 4,
-      "t": 2
-     },
-     "r": "\"Two grand and gas.\" He says it like a fortune. To Cody it is."
-    },
-    {
-     "t": "Let it go",
-     "tone": "cool",
-     "fx": {
-      "flag": "dab_cody_crate",
-      "b": 6
-     },
-     "r": "Cody's already back on the dawn sand, drawing the line with his heel."
-    }
-   ]
-  },
-  {
    "id": "dab_cody",
    "leg": "R4",
    "wd": 2,
    "slot": "a",
    "at": "paddock",
    "label": "Cody on the hard sand",
-   "var": "dab_cody",
    "scene": [
     {
      "bg": "paddock",
@@ -612,15 +512,28 @@
      "who": [
       [
        "cody",
-       "up"
+       "flat"
       ]
      ],
-     "shot": "Cody points north along the empty hard sand toward the distant pier in the afternoon, grinning, the tide line glittering.",
+     "shot": "Cody sits on the tailgate of a rusty pickup on the hard sand in the afternoon, cap in his hands, looking up the beach toward the distant pier.",
      "say": [
       [
        "cody",
        "Come at dawn. Cold sand packs tighter. No wind, no tourists. Just speed."
       ]
+     ],
+     "v": [
+      {
+       "when": {
+        "t": 54
+       },
+       "say": [
+        [
+         "cody",
+         "Side job next month. Haul a crate up from Miami for a fella named Boyd."
+        ]
+       ]
+      }
      ]
     }
    ],
@@ -632,7 +545,10 @@
       "b": 6,
       "t": 2
      },
-     "r": "Cody draws the dawn line in the sand with a stick: pier, tide line, an X. \"Bring coffee.\""
+     "r": "Cody draws the dawn line in the sand with a stick: pier, tide line, an X. \"Bring coffee.\"",
+     "need": {
+      "tx": 53
+     }
     },
     {
      "t": "Ask what his granddad drove",
@@ -640,7 +556,38 @@
      "fx": {
       "b": 6
      },
-     "r": "\"A coupe with the fenders pulled off. Built it in a chicken shed.\""
+     "r": "\"A coupe with the fenders pulled off. Built it in a chicken shed.\"",
+     "need": {
+      "tx": 53
+     }
+    },
+    {
+     "t": "\"Tell them no, Cody.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": [
+       "dab_cody_crate",
+       "dab_cody_warned"
+      ],
+      "b": 10
+     },
+     "remember": "cody",
+     "r": "Cody goes quiet. Somewhere in Miami, Boyd's patience gets a little shorter.",
+     "need": {
+      "t": 54
+     }
+    },
+    {
+     "t": "Let it go",
+     "tone": "cool",
+     "fx": {
+      "flag": "dab_cody_crate",
+      "b": 6
+     },
+     "r": "\"Two grand and gas. Fella said don't ask what's in it.\" Cody grins. He didn't ask.",
+     "need": {
+      "t": 54
+     }
     }
    ]
   },
@@ -664,7 +611,7 @@
      "wear": {
       "cody": "race"
      },
-     "shot": "Cody in a patched yellow race suit straddles a sun-faded yellow stock ski in the shallows off the hard sand, low tide, afternoon, grinning.",
+     "shot": "Cody in his race suit straddles a sun-faded yellow stock ski in the shallows at low tide, afternoon, grinning, pickups and folding chairs on the sand behind.",
      "say": [
       [
        "cody",
@@ -714,12 +661,6 @@
        ]
       }
      ]
-    },
-    {
-     "bg": "paddock",
-     "who": [],
-     "shot": "A row of rusty pickup trucks parked on the hard sand with tailgates down, locals in folding chairs facing the water, afternoon.",
-     "cap": "Half of Ormond came down in pickups. Cody told everybody he knows."
     }
    ],
    "ch": [
@@ -841,7 +782,7 @@
    "when": {
     "flag": "dab_cody_warned"
    },
-   "text": "Told the Miami fellas no. Picked up Saturdays at work instead. Feels good.",
+   "text": "Picked up Saturdays at the shop. Honest money spends the same. Slower, is all.",
    "opts": [
     {
      "t": "\"Proud of you, Cody.\"",
