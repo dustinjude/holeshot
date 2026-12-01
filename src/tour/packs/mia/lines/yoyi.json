@@ -62,7 +62,7 @@
    "up": [
     "Pez! Perfect timing. I need ears.",
     "There you are. I made something. You're hearing it.",
-    "Sit, sit. Don't touch the knobs. Fine, touch one knob.",
+    "Sit, sit. Don't touch the dials. Fine. Touch one dial.",
     {
      "x": "Our track has nine streams. Seven are me. It's a movement.",
      "when": {
@@ -99,6 +99,12 @@
   "2": {
    "up": [
     "Pez! I sampled a pelican. It's a hook. Don't laugh.",
+    {
+     "x": "Both tracks in. My name on both. Yours in the thank-yous. Big font.",
+     "when": {
+      "flag": "mia_yoyi_kept"
+     }
+    },
     "You came! Okay. Act normal. I'm acting extremely normal.",
     "Grab the mic. I don't care what you say. Say something.",
     {
@@ -300,7 +306,7 @@
    "when": {
     "t": 70
    },
-   "line": "Seventeen, my bedroom, a hook. Lux heard it through the window. Then the radio did.",
+   "line": "Seventeen, my bedroom, a hook. Lux heard it through the window. Then the radio.",
    "opts": [
     {
      "t": "Stay with Yoyi a while",
@@ -367,7 +373,7 @@
      }
     },
     {
-     "t": "Bring a used drum machine from the pawn shop",
+     "t": "Bring Yoyi a used drum machine",
      "cost": 40,
      "fx": {
       "t": 4,
@@ -516,7 +522,7 @@
       ]
      ],
      "shot": "Yoyi Lazo at a cluttered mixing desk inside the container at night, blue studio light, ringed fingers on the pads, eyes closed, listening.",
-     "cap": "A loop: a halyard ringing on a boat outside, slowed down until it sounds like church."
+     "cap": "A loop: a halyard ringing on a boat outside, slowed until it sounds like church."
     },
     {
      "bg": "riveryard",
@@ -815,7 +821,7 @@
      "say": [
       [
        "yoyi",
-       "Ying's club booked you. A stage. In Thailand. Pez, that's a show."
+       "A beach club in Thailand booked you. A stage. Pez, that's a show."
       ]
      ]
     },
@@ -1418,7 +1424,7 @@
       ]
      ],
      "shot": "Yoyi Lazo sitting cross-legged on the container's roof at night beside a small speaker, the river's lit freighters below.",
-     "cap": "Yoyi has climbed onto the container's roof. There's a ladder. There's a speaker. There's a speech."
+     "cap": "Yoyi's up on the container roof. There's a ladder, a speaker, and a speech."
     },
     {
      "bg": "riveryard",
@@ -2088,7 +2094,7 @@
       ]
      ],
      "shot": "Yoyi Lazo holding a phone up at arm's length toward the low sun over anchored boats, its glow on the face, rings bright.",
-     "cap": "The light goes gold. Yoyi gets the shot: the boats, the sun, the back of your head."
+     "cap": "The light goes gold. Yoyi gets the shot: boats, sun, the back of your head."
     },
     {
      "bg": "dock",
@@ -2370,7 +2376,7 @@
      "say": [
       [
        "yoyi",
-       "Ying's stage! Are you nervous? I'm nervous. For you. Professionally."
+       "A real stage! Are you nervous? I'm nervous. For you. Professionally."
       ]
      ],
      "v": [
@@ -2850,7 +2856,7 @@
     "wd": 5
    },
    "bid": true,
-   "text": "Prop me on a speaker side of stage. I'll watch the whole set. Don't look at me. Look once.",
+   "text": "Prop me on a speaker by the stage. Don't look at me. Okay, look once.",
    "opts": [
     {
      "t": "Prop the phone on a speaker",
@@ -2906,7 +2912,7 @@
     ]
    },
    "bid": true,
-   "text": "They raided the tower with the wave. Slack Tide's on nine. Our advance came out of there.",
+   "text": "They raided the tower with the wave. Slack Tide's in it. So was our advance.",
    "opts": [
     {
      "t": "\"We'll figure it out. Together.\"",
@@ -2938,7 +2944,7 @@
     ],
     "cxa": 10
    },
-   "text": "Slack Tide bought our track. My name on it. You weren't picking up. I'm sorry. I'm not.",
+   "text": "Slack Tide bought our track. My name on it. You weren't picking up. Sorry.",
    "opts": [
     {
      "t": "\"You sold it?\"",
@@ -2973,7 +2979,7 @@
        ]
       ],
       "shot": "Yoyi Lazo seen from behind at airport arrivals, holding a big hand-lettered cardboard sign up toward the doors, headphones around the neck.",
-      "cap": "Arrivals. Yoyi made a sign. From here it's all cardboard. You'll never know what it said."
+      "cap": "Arrivals. Yoyi made a sign. From here it's all cardboard. You'll never know."
      },
      {
       "bg": "gate",
@@ -3359,7 +3365,7 @@
      "when": {
       "flag": "lux_credit_yoyi"
      },
-     "cap": "Yoyi, at the end of the dock, crying and not hiding it. Two credits in one season."
+     "cap": "Yoyi, at the end of the dock, crying, not hiding it. Two credits in one season."
     }
    ]
   }
