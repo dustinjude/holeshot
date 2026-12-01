@@ -39,6 +39,7 @@
 11. **Stay places:** town writers add one where the bible has none. Teo at Toba goes to C12, Cayman's `!forecast` to C8, `hav_houseboat` to C5 in `boyd.json`.
 12. **`/t/`'s model copies and the old root service worker:** the 13 MB copy is accepted until merge two. Renaming `/t/`'s caches would not help: the frozen root's worker deletes every cache except its own two on activate, whatever their names. A phone that opens `/` after `/t/` re-downloads `/t/` once, online. Accepted until merge two, when the root's worker is replaced.
 13. **The picture figure** (about $239 made ahead, ceiling about $348) is below the estimate Dustin accepted; treated as approved. The `look` texts in `tour.json` are frozen from here: changing one remakes every picture that uses it.
+14. **Dustin approved both rivals' first scenes** on 1 Dec 2026 (`camille_meet`, `camille_pools`, Nico's dawn duel as `open_dawn`, `nico_t1`): call 10's first item is settled.
 
 ## 2. Open points found in this build
 
