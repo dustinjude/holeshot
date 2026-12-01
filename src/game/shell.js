@@ -1071,7 +1071,10 @@ function audioSleep(){
   const ac=snd.ac;
   if(!ac) return;
   try{const t=ac.currentTime; snd.eg.gain.setValueAtTime(0,t); snd.wg.gain.setValueAtTime(0,t);}catch(e){}
-  if(ac.state!=='running') return;
+  // It is suspended whatever state it reports. The tap that brings the city back has already asked for a resume on its lifted
+  // finger, and that resume is still on its way, so the context reads 'suspended' here and would start running under the city.
+  // On an iPhone an interrupted context would also start again by itself once the interruption ends.
+  if(ac.state==='closed') return;
   try{const p=ac.suspend(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
 }
 // How slowly (a time constant in seconds) the engine and the water fade once the results plate is up after the flag.
