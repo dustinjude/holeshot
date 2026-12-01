@@ -106,7 +106,7 @@
     {
      "x": "That slab you propped is holding. Don't let it go to your head.",
      "when": {
-      "seen": "walt_shore"
+      "flag": "dab_walt_slab"
      }
     }
    ],
@@ -116,7 +116,7 @@
     "Sit with me, chief. I'm not good company, but I'm company."
    ],
    "cold": [
-    "I'm not mad, chief. I'm sixty-four. It looks the same.",
+    "Don't read the face, chief. It's looked like this since Carter.",
     "Say it plain. I've had enough fine print for one life.",
     "I'll get over it. I got over a wall."
    ]
@@ -142,7 +142,7 @@
     "Got a new letter from the insurer. I'm framing this one.",
     "Some folks you know forty years. Some, a week. Sit down, chief.",
     {
-     "x": "Tide's out. The slabs look like teeth. Old teeth.",
+     "x": "At low tide the slabs look like teeth. Old teeth.",
      "at": "seawall"
     }
    ],
@@ -309,13 +309,40 @@
    ]
   },
   {
+   "id": "walt_c_drawer",
+   "ask": "Ask what happens to the place",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "Developer's offer, top drawer. I sign it end of the month. Unless.",
+   "opts": [
+    {
+     "t": "Ask what would change it",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"A miracle,\" Walt says. \"Or a camera. Miracles don't return calls.\""
+    },
+    {
+     "t": "Tell him not to sign",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "Walt laughs. Then he doesn't. \"Peg said that too. About the bank loan.\""
+    }
+   ]
+  },
+  {
    "id": "walt_c_back",
    "ask": "Sit down with Walt and say sorry",
    "st": -1,
    "line": "An apology and nothing in your hands. Peg would say take it anyway. Sit.",
    "opts": [
     {
-     "t": "Apologise properly",
+     "t": "Say you were wrong, plainly",
      "tone": "honest",
      "fx": {
       "t": 10,
@@ -348,8 +375,8 @@
    ],
    "flat": [
     "Mm-hm. I'm listening.",
-    "Go on. The wall's not going anywhere.",
-    "Take your time, chief. I've got nothing but time and a cane."
+    "Go on. I've heard worse from my insurer.",
+    "Take your time, chief. The tide does."
    ],
    "down": [
     "Yeah. I know that one.",
@@ -398,11 +425,11 @@
   ],
   "dnf": [
    "You okay? Say yes. Then we talk about the ski.",
-   "Ice in the office. Help yourself. I mean it, chief.",
+   "Bad luck's a tide, chief. Goes out the way it came in.",
    "Machines quit. People don't. Sit down."
   ],
   "crash": [
-   "I drove to the med tent on a bad knee. Don't you dare get up.",
+   "I got to the med tent on a bad knee. Don't you dare get up.",
    "Chief. Look at me. Okay. Okay. Sit right there.",
    "Saw it from the seawall. Took a year off me. I didn't have it to spare."
   ],
@@ -475,7 +502,7 @@
      "say": [
       [
        "walt",
-       "Peg would've had us done by now. She bossed concrete around."
+       "Peg would've had us done by now. She picked the coral and bossed the concrete."
       ]
      ]
     }
@@ -486,6 +513,7 @@
      "tone": "bold",
      "fx": {
       "b": 6,
+      "flag": "dab_walt_slab",
       "xp": {
        "fit": 10
       },
@@ -536,7 +564,7 @@
      "say": [
       [
        "walt",
-       "Insurer calls it earth movement. Ocean moved the earth onto my lot. Not covered."
+       "Letter says earth movement. I say the ocean. They say not covered."
       ]
      ]
     },
@@ -594,9 +622,7 @@
     {
      "t": "Neither",
      "tone": "cool",
-     "fx": {
-      "b": -2
-     },
+     "fx": {},
      "r": "Walt looks at the slabs like they said something. He doesn't tell the joke."
     }
    ]
@@ -765,7 +791,7 @@
        "say": [
         [
          "walt",
-         "Quinn's crew films the lot at seven. Peg's coral, on television, chief."
+         "Quinn's crew films the lot at first light. Peg's coral, on television, chief."
         ]
        ]
       }
@@ -780,11 +806,11 @@
        "up"
       ]
      ],
-     "shot": "Dee in her navy windbreaker and plain cap sits on the motel steps at dusk, headset around her neck, eating a sandwich, laughing.",
+     "shot": "Dee in her navy windbreaker and plain cap sits on the motel steps at dusk, headset around her neck, a plain can in hand, laughing.",
      "say": [
       [
        "dee",
-       "I ate a whole sandwich during the last moto. First time this year."
+       "Headset's off for the first time since Monday. You won, and I lost nobody."
       ]
      ],
      "v": [
@@ -795,7 +821,7 @@
        "say": [
         [
          "dee",
-         "You won it through the break. I aged a year a lap. Still finished the sandwich."
+         "You won it through the break. I aged a year a lap. Worth it. Barely."
         ]
        ]
       },
@@ -806,7 +832,7 @@
        "say": [
         [
          "dee",
-         "Offshore, clean, nobody swam, and I ate a whole sandwich. Dream weekend."
+         "Offshore, clean, nobody in a rip, and you won. Let me sit and enjoy it."
         ]
        ]
       }
@@ -847,7 +873,7 @@
       "b": 3,
       "keep": "A Sandpiper Court room key"
      },
-     "r": "Walt takes the key to Room 6 off the board. \"Peg's favorite. Keep it, chief.\""
+     "r": "You sign under Peg's hand from '85. Walt takes Room 6's key off the board: \"Keep it, chief.\""
     }
    ]
   },
@@ -906,7 +932,7 @@
      "say": [
       [
        "walt",
-       "Up there on the box, chief! It's going on the sign. If the sign ever lights."
+       "A podium, chief! It's going on the sign. If the sign ever lights."
       ]
      ],
      "v": [
@@ -967,9 +993,9 @@
       },
       {
        "when": {
-        "ahead": "camille"
+        "flag": "nico_exposed"
        },
-       "cap": "Word comes up from the paddock: Camille skipped the podium photo."
+       "cap": "The lot empties. Word is Nico isn't speaking to you. Walt leaves the light on."
       }
      ]
     }
@@ -1001,7 +1027,21 @@
       ]
      ],
      "shot": "Walt on a lounger at the edge of the empty pool at dusk, reading glasses on his forehead, a plain can on the tiles beside him.",
-     "cap": "Points. Walt calls it a paycheck, and he means it kindly."
+     "cap": "Points. Walt says points pay the rent, then remembers his don't.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_debt_crate"
+       },
+       "cap": "Points. Decent money. Somewhere in Miami, Boyd is counting yours."
+      },
+      {
+       "when": {
+        "flag": "dab_card_lading"
+       },
+       "cap": "Points, a can of Walt's beer, and a bill of lading still on your phone."
+      }
+     ]
     },
     {
      "bg": "seawall",
@@ -1020,21 +1060,8 @@
      "say": [
       [
        "cody",
-       "Get in. Low tide, hard sand, a sunset. That's Granddad's whole religion."
+       "Get in. Hard sand and a sunset. That's Granddad's whole religion."
       ]
-     ],
-     "v": [
-      {
-       "when": {
-        "behind": "nico"
-       },
-       "say": [
-        [
-         "jordan",
-         "{He:nico} was crying in the water. Don't tell {him:nico} I told you."
-        ]
-       ]
-      }
      ]
     },
     {
@@ -1054,6 +1081,17 @@
       ]
      ],
      "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "jordan",
+         "{He:nico} was crying in the water. Don't tell {him:nico} I told you."
+        ]
+       ]
+      },
       {
        "when": {
         "flag": "dab_break"
@@ -1077,26 +1115,6 @@
        ]
       }
      ]
-    },
-    {
-     "bg": "seawall",
-     "light": "dim",
-     "shot": "A pickup's taillights moving away down the wide hard sand at dusk, the coral motel and the broken seawall behind, the surf white alongside.",
-     "cap": "Cody drives the beach at the legal twenty and swears it feels like ninety.",
-     "v": [
-      {
-       "when": {
-        "flag": "dab_card_lading"
-       },
-       "cap": "Cody drives slow. The bill of lading photo rides along in your pocket."
-      },
-      {
-       "when": {
-        "flag": "dab_debt_crate"
-       },
-       "cap": "Cody drives the beach slow. Somewhere south, Boyd is counting what you owe."
-      }
-     ]
     }
    ],
    "ch": [
@@ -1109,7 +1127,7 @@
       },
       "pmood": 3
      },
-     "r": "The sun goes down behind the river. Cody honks at every pelican."
+     "r": "Cody drives the sand at the legal ten and swears it's ninety. He honks at every pelican."
     }
    ]
   },
@@ -1189,7 +1207,7 @@
      "say": [
       [
        "dee",
-       "I'm off the clock. I'm here for Walt's beer. Sit down before you fall down."
+       "Off the clock. I'm only here for Walt's beer. Sit before you fall over."
       ]
      ],
      "v": [
@@ -1297,7 +1315,7 @@
       "b": 3,
       "en": 10
      },
-     "r": "Ice, a towel and a lecture about the knee he doesn't have. Walt feels better."
+     "r": "Ice, a towel, and a lecture on knees from a man with a cane. Walt feels better."
     }
    ]
   },
@@ -1317,22 +1335,11 @@
      "who": [
       [
        "walt",
-       "flat"
-      ]
-     ],
-     "shot": "Walt alone at the edge of the broken seawall at dusk, cane planted on a tilted slab, watching the surf come in white.",
-     "cap": "Race over, wall still broken. Walt watches the tide like it owes him money."
-    },
-    {
-     "bg": "seawall",
-     "light": "dim",
-     "who": [
-      [
-       "walt",
        "up"
       ]
      ],
      "shot": "Walt turns from the seawall toward the camera at dusk, a slow grin, reading glasses on his forehead, the coral motel behind.",
+     "cap": "Race over. The wall's still broken. Walt has one joke left in him.",
      "say": [
       [
        "walt",
@@ -1347,7 +1354,7 @@
        "say": [
         [
          "walt",
-         "Tell your grandmother from me: earth movement. She'll know the letter."
+         "Tell your grandmother from me: don't get tired. She'll know what I mean."
         ]
        ]
       }
