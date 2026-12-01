@@ -74,3 +74,23 @@ Drinks are served at `corso`, `lantern`, `tender`. Date plans: `olb_freedive` (c
 5. `marlo_log` is R5 wd5 n, not fixed, cued by `olb_show`.
 6. Andrea: "chose the sea" is its own heartbreak route (`andrea_last_sea`); the con adds a crime secret.
 7. Budget +20 approved (asked of the engine).
+
+## Hand-in (1 Dec)
+
+All six files written, each drafted by one agent and reviewed and fixed by another: andrea, bastianu, efisio, aurelio,
+marta (Margaux's one panel is `olb_galley` in bastianu.json), plus city, people and street.
+- `pack-check src/tour/packs`: 0 errors; no warnings in olb files (the rest are PENDING waivers for other packs).
+- `--complete` over this branch plus `plate-one-tr` and `plate-one-mia`: 0 errors in olb files (244 elsewhere).
+- Pictures: 184 of 230.
+
+Flags added beyond the table above: `olb_dawn_haul` (Efisio's dawn text, read by the resolution), `olb_wind_called`,
+`olb_bastianu_brother`, `olb_marta_crew`, `olb_marta_ref`. Band: `{moto:2, behind:"camille", fee:40000}` (engine, 1 Dec).
+Ids beyond the bible: `olb_res_andrea` (Andrea's text in the resolution, a part, only if met), `andrea_last_sea`,
+`olb_tender_lines`, `aurelio_stern`, `aurelio_t_offer`, `aurelio_t_midnight`, `efisio_t_help`, `marta_join_log`, `marta_join_bye`.
+
+Still open:
+1. Venturi needs a real sensitivity read (bible 7.3); the review did a first pass (no mafia, honour or food-pushing shorthand).
+2. Efisio's duel offers "Not today" (bond -3, no flag); the bible has only win or lose. Head writer's call.
+3. Lesson 22 and result text: two choice results ("his hand is warm and dry", "pours you more wine") put something
+   in the player's hand in words only, not in a picture. Left as they are.
+4. Bastianu stands on the quay by his pilot boat in the party's opening shot, refusing to board.

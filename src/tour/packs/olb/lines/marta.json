@@ -4,7 +4,7 @@
    "up": [
     "Good mood. Not for you. Keep walking.",
     "I'm off shift and happy. You're about to change one of those.",
-    "The smile's for the waiter. Sorry."
+    "The smile's for the gelato. Sorry."
    ],
    "flat": [
     "What.",
@@ -24,13 +24,13 @@
   },
   "0": {
    "up": [
-    "You're the rider. Efisio's rider. I'm the cousin with the manners.",
+    "You're the rider. Efisio mentioned you twice, which for him is a speech.",
     "Marta. Stewardess. Four languages, all of them sarcastic.",
     "Off a superyacht and on dry land. Look at me, a person again.",
     {"x": "Sit. A spritz here costs less than one ice cube on my boat.", "at": "corso"}
    ],
    "flat": [
-    "Marta. Efisio's cousin. Don't believe a word he said about me.",
+    "Marta. Efisio's cousin. I got the mouth, he got the mussels.",
     "You look like someone who's never read a guest preference sheet. Lucky.",
     "Hello. I'm off duty, which means I'm allowed to judge you.",
     {"x": "Somebody has to watch your knots. Today it's me.", "at": "quay"}
@@ -56,7 +56,7 @@
    ],
    "flat": [
     "Hey. Sit or walk, but decide. I decide things for a living.",
-    "Same polo. Different boat. Same owner, basically.",
+    "New owner every charter. Same man every time.",
     "I've worked out your crew. It's you. That's the problem.",
     {"x": "Every table here acts like it owns a yacht. None would last a day in the mess.", "at": "corso"}
    ],
@@ -84,11 +84,11 @@
     "Hey. You look like you slept. Teach me.",
     "The gulf is full of boats that never move. Professionally, I find that rude.",
     "Efisio's floats, Bastianu's wind, my opinions. The town's complete.",
-    {"x": "Quinn's clip is going round the crew phones. Nobody's saying whose idea.", "when": {"flag": "olb_quinn_clip"}}
+    {"x": "Quinn filmed the steps at one. The tender crew never looked up. Amateurs.", "when": {"flag": "olb_quinn_clip"}}
    ],
    "down": [
     "Someone's caviar was the wrong temperature. My fault, apparently.",
-    "I'm tired in four languages.",
+    "My smile's still on duty. The rest of me clocked off.",
     "Sit. I'll be funny again in a minute."
    ],
    "cold": [
@@ -99,7 +99,7 @@
   },
   "3": {
    "up": [
-    "Dai, sit. I saved you the chair that faces the water.",
+    "Dai, sit. I saved you the chair out of the wind.",
     "My favourite rider. Also my only rider. Still counts.",
     "I told a captain I'm busy with a racing team. He laughed. I didn't.",
     "You make this town feel like the night before a charter. The good part.",
@@ -110,7 +110,7 @@
    "flat": [
     "Hey. Sit. Don't talk yet, I'm people-watching.",
     "Ferry in, ferry out. Somebody's whole holiday, every hour.",
-    "Four languages and still no word for how you ride. Yet.",
+    "There's a Sardinian word for how you ride. I'm not telling you it.",
     "Nothing to report. Which on this coast means something's happening.",
     "My aunt asks about you. I tell her you eat properly. Lie to her too.",
     {"x": "Your launch looked good. I'd say better, but then you'd relax.", "at": "quay"}
@@ -132,18 +132,17 @@
    "id": "marta_c_job",
    "ask": "Ask what a stewardess does all day",
    "st": 0,
-   "line": "Eighteen hours. Cabins, bar, laundry. His preference sheet says: agree with him.",
+   "line": "Six till midnight. Cabins, bar, laundry, and agreeing with whoever's paying.",
    "opts": [
     {"t": "Ask about the worst guest", "tone": "funny", "fx": {"b": 3}, "r": "\"Wanted every ice cube the same size. I used a ruler. He checked.\""},
-    {"t": "Ask what it pays", "tone": "honest", "fx": {"t": 3}, "r": "\"The wage is small. The tips are the job. When they come.\""},
-    {"t": "Say it sounds glamorous", "fx": {"b": 1}, "r": "Marta laughs so loud a waiter comes over to check on her."}
+    {"t": "Ask what it pays", "tone": "honest", "fx": {"t": 3}, "r": "\"The salary's fine. The tips are the real job. When they come.\""},
+    {"t": "Say it sounds glamorous", "fx": {"b": 1}, "r": "Marta laughs so loud a gull takes off."}
    ]
   },
   {
    "id": "marta_c_home",
    "ask": "Ask where she grew up",
    "st": 1,
-   "when": {"t": 30},
    "line": "A flat over the ferry terminal. I watched the yachts. Counted who never left.",
    "opts": [
     {"t": "Ask why she counted", "tone": "honest", "fx": {"t": 4}, "r": "\"Practice. I wanted to know which ones were hiring.\""},
@@ -155,7 +154,7 @@
    "id": "marta_c_tips",
    "ask": "Ask about her last charter",
    "st": 1,
-   "when": {"t": 50},
+   "when": {"t": 55},
    "line": "Three months of tips owed. Cheque's in the post, he says. He lives on a yacht.",
    "opts": [
     {"t": "\"Want me to go and ask him?\"", "tone": "bold", "fx": {"b": 3}, "r": "\"You, on his deck? I'd sell tickets.\""},
@@ -239,33 +238,33 @@
  },
  "race": {
   "win": [
-   "There's a bottle on ice that belongs to a man who'll never count them. Find me.",
+   "Every yacht in the harbour sounded its horn. Fine, two. I counted.",
    "You won in a maestrale. Every crew mess on this coast just went quiet."
   ],
   "pod": [
    "A podium! I screamed. A guest asked if I was ill. I said yes, gloriously.",
-   "A podium in this wind. I've seen owners cry over less, on bigger boats."
+   "A podium. The owners along the quay had to clap. I watched them hate it."
   ],
   "pts": [
    "Points. Nobody on a yacht will mention it. On this coast that's a compliment.",
    "Not a podium, not a disaster. What owners call a quiet season."
   ],
   "back": [
-   "Back of the field. My last owner finished worse at everything. Tips nobody.",
+   "Back of the field. No yacht noticed. Yachts never notice anything.",
    "Bad day. The gulf does that to everyone. Even boats that cost more."
   ],
   "dnf": [
-   "There's a cooler of ice on the quay with your name on it. I wrote the name.",
-   "It stopped out there? I've got ice and towels. Sympathy when you're dry."
+   "It stopped? I've got towels and an opinion. You only want one of them.",
+   "Dead in the water. Don't explain. I've heard owners explain for nine years."
   ],
   "crash": [
    "You went in like a dropped tray of glasses. Whole? Then that was magnificent.",
-   "I saw you go in from the quay. Don't stand up. I'm in charge now."
+   "I saw you go in. Don't stand up. I'm in charge now."
   ],
   "ahead": {
    "camille": {
-    "win": ["Ahead of Camille in Camille's own sea. The crew phones are melting."],
-    "pod": ["Ahead of the champion. I'm telling every deckhand from here to Genoa."],
+    "win": ["You beat Camille here. Every crew phone in the harbour buzzed at once."],
+    "pod": ["Ahead of the champion. I'm having it stitched on the crew-mess towels."],
     "pts": ["Ahead of Camille. Quietly. I'll be loud about it for you."]
    }
   },
@@ -279,7 +278,7 @@
    "win": ["Every crew mess in the Med is watching your clip. One of them is mine."],
    "pod": ["Podium! The chief stew let me scream for ten whole seconds."],
    "pts": ["Points. Good. Next time, make the yachts look up."],
-   "back": ["Bad weekend? Mine was worse. A guest wanted the sea warmer."],
+   "back": ["Bad weekend? Mine had a birthday cake for the owner's dog. Two tiers."],
    "dnf": ["Tell me you're fine. I'm on watch and I can't come and fetch you."],
    "crash": ["I saw it on a deckhand's phone. Call me before I swim over."]
   }
@@ -310,7 +309,7 @@
      "bg": "corso",
      "who": [["marta", "up"]],
      "shot": "Marta points a breadstick across the café table at dusk like a pen, sharp dark eyes on the camera, string lights above.",
-     "say": [["marta", "I've held a forty-metre stern in a crosswind. Your ski's a toy. Two days."]]
+     "say": [["marta", "I've fendered forty metres stern-to in a crosswind. Your ski's a toy. Hire me."]]
     }
    ],
    "ch": [
@@ -332,7 +331,7 @@
      "light": "night",
      "who": [["marta", "flat"]],
      "shot": "Marta sits on a stone bollard on the quay at night under a lamp, still in her crew polo, a ferry's lit decks towering behind.",
-     "cap": "Marta is on the quay after a fourteen-hour shift, wide awake, waiting for you."
+     "cap": "Midnight on the quay. Marta is off shift, wide awake and waiting for you."
     },
     {
      "bg": "quay",
@@ -353,7 +352,7 @@
      "light": "night",
      "who": [["marta", "up"]],
      "shot": "Marta grins under a quay lamp at night, arms folded, a tall white yacht's deck lights glowing along the quay beyond her.",
-     "say": [["marta", "Your sponsor's boat and Mr Venturi's boat are very good friends at one in the morning."]]
+     "say": [["marta", "Your sponsor's boat and Mr Venturi's: very good friends at one in the morning."]]
     }
    ],
    "ch": [
@@ -449,8 +448,8 @@
     }
    ],
    "ch": [
-    {"t": "Write her a reference", "tone": "sweet", "fx": {"flag": "olb_marta_ref", "b": 3}, "r": "You write it on hotel paper. Marta reads it twice and pretends she didn't."},
-    {"t": "\"Next season. Hold me to it.\"", "fx": {"b": 1}, "r": "\"I will. Crew remember everything.\""}
+    {"t": "Write her a reference", "tone": "sweet", "fx": {"flag": "olb_marta_ref", "b": 3}, "r": "You write it on the back of a menu. Marta reads it twice and pretends she didn't."},
+    {"t": "\"Next season. Hold me to it.\"", "fx": {"b": 1}, "r": "\"I'll hold you to it. I've held heavier things.\""}
    ]
   }
  ],
@@ -458,9 +457,9 @@
   {
    "id": "marta_t_trial",
    "when": {"leg": "R5", "wd": 2, "slot": "n", "flag": "olb_marta_trial"},
-   "text": "Quay, one o'clock tomorrow. I'll be holding your stern and judging your knots.",
+   "text": "Told the chief stew I've got the dentist at one. All week. Don't make me a liar.",
    "opts": [
-    {"t": "\"My knots are fine.\"", "tone": "funny", "fx": {"b": 2}, "r": "\"They're not. Bring rope.\""},
+    {"t": "\"All week?\"", "tone": "funny", "fx": {"b": 2}, "r": "\"Terrible teeth. Bring the ski.\""},
     {"t": "\"See you at one.\"", "fx": {"b": 1}}
    ]
   },
@@ -492,7 +491,7 @@
     "pic": "lanyard",
     "lines": [
      "Marta held your stern from Olbia to the last start line.",
-     "She swore at every start in a different language. Never the same one twice."
+     "She swore at every start in all four languages, in a different order each time."
     ]
    }
   },
