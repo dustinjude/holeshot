@@ -486,6 +486,26 @@
      }
     }
    ]
+  },
+  {
+   "id": "noa_t_postcard",
+   "leg": "L2",
+   "when": {
+    "flag": "kel_teo_help"
+   },
+   "text": "A postcard from the quay. The water misses you.",
+   "opts": [
+    {
+     "t": "Write back",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Keep it",
+     "fx": {}
+    }
+   ]
   }
  ],
  "dock": [

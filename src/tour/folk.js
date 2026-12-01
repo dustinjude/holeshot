@@ -28,6 +28,17 @@ function index(){
     for(const c of arr(l.calls))CALLS[c.id]=Object.assign({},c,{k:c.k||own});
     for(const t of arr(l.texts))TEXTS[t.id]=Object.assign({},t,{k:t.k||own})}
   if(EPI)for(const c in EPI.people||{})for(const k in EPI.people[c])EPIP[k]=EPI.people[c][k];
+  // Postcards (packs.mjs later): a town person's texts on a later leg, from epi.json, offered like any text.
+  for(const k in EPIP)for(const t of arr(EPIP[k].later))if(!TEXTS[t.id])TEXTS[t.id]=Object.assign({},t,{k,later:1});
+  laterGhosts();
+}
+// A postcard's sender whose pack is gone is put back in P from the carried record (name, casting, portraits), so the text
+// shows their name and face. Only for someone you met; like a keeper, they are never in town.
+function laterGhosts(){
+  if(!S)return;
+  for(const k in EPIP){const e=EPIP[k];if(!arr(e.later).length||P[k]||!S.pp[k]||!S.pp[k].met)continue;
+    const c=Object.keys((EPI&&EPI.people)||{}).find(c=>EPI.people[c][k]===e);
+    P[k]=Object.assign({},e.who||{},{id:k,c,away:1,art:{people:e.art}})}
 }
 // A follower out of their own town speaks and keeps hours from their follow block (tech 2.5, 4.4).
 const following=k=>!!(S&&S.pp[k]&&S.pp[k].trav&&P[k]&&P[k].c!==S.c&&EPIP[k]&&EPIP[k].follow);
@@ -122,6 +133,11 @@ const WHEN={
   // other people
   spo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].sp>=n), jlo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].jl>=n),
   woo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].wo>=n),
+  // Added 1 Dec 2026 (tech 2.7): another person's trust at least n ({rafael:40}), the condition twin of the tk effect.
+  tk:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].t>=n),
+  // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
+  // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
+  leakd:v=>{const hit=o=>S.sec.some(s=>s.via&&s.kind==="love"&&(o==null||s.o===o||(s.o==="*"&&s.k!==o)));return v===false?!hit():hit(v===true?null:v)},
   romany:v=>Object.values(S.pp).some(p=>inr(p.st,v)), romn:v=>claims().length>=v, romnx:v=>claims().length<=v,
   // the player and the world
   en:v=>S.en>=v, adr:v=>(S.adr>0)===v, sober:v=>!S.drunk===v, hung:v=>!!S.hung===v, lodge:v=>inr(S.lodge,v),
@@ -138,6 +154,10 @@ const WHEN={
   m1:v=>{const x=resNow().m1;return !!x&&(v.p==null||x.p>=v.p)&&(v.px==null||x.p<=v.px)},
   rm1:v=>{const x=(resNow().m1||{}).rv||{};return Object.entries(v).every(([o,q])=>x[o]!=null&&rng(x[o],q))},
   rdnf1:v=>arr(v).every(o=>arr((resNow().m1||{}).rdnf).includes(o)),
+  // ["nico","camille"]: this weekend's result has the first ahead of the second ("you" is the player). race.js (K5) fills
+  // resNow().rv with each rival's weekend place; until then, or with either place missing, it is false.
+  rr:v=>{const x=resNow();if(!x.done||!Array.isArray(v)||v.length!==2)return false;const at=o=>o==="you"?x.p:(x.rv||{})[o];
+    const a=at(v[0]),b=at(v[1]);return a!=null&&b!=null&&a<b},
   last:v=>tab().last>=v, lastx:v=>tab().last!=null&&tab().last<=v, lastdnf:v=>(tab().lastBand==="dnf")===v,
   ahead:v=>has(resNow().ahead,v), behind:v=>has(resNow().behind,v), mahead:v=>has(resNow().mahead,v), mbehind:v=>has(resNow().mbehind,v),
   contact:v=>has(resNow().contact,v), holeshot:v=>!!resNow().holeshot===v,
@@ -216,7 +236,11 @@ const FX={
   forfeit:()=>{S.forfeit=S.leg;note("The next moto is given up; race.js books it")},
   // money (K6 money.js)
   dirty:v=>{S.dirty=Math.max(0,S.dirty+v)},
-  debt:v=>{for(const [w,n] of Object.entries(v)){if(w==="boyd"){if(n==="favour")S.debt.fav++;else{S.debt.boyd=Math.max(0,S.debt.boyd+n);if(S.debt.since==null&&n>0)S.debt.since=S.dn}}else S.debt[w]=Math.max(0,(S.debt[w]||0)+n)}},
+  // {boyd:n} adds n dollars (negative pays down), {boyd:"favour"} a favour owed, {boyd:"clear"} clears the dollars and the
+  // favours owed to that person (Boyd's favours are S.debt.fav; anyone else's S.fav[w]). money.js (K6) keeps the same rule.
+  debt:v=>{for(const [w,n] of Object.entries(v)){
+    if(n==="clear"){if(w==="boyd"){S.debt.boyd=0;S.debt.fav=0;S.debt.since=null}else{S.debt[w]=0;if(S.fav)delete S.fav[w]}continue}
+    if(w==="boyd"){if(n==="favour")S.debt.fav++;else{S.debt.boyd=Math.max(0,S.debt.boyd+n);if(S.debt.since==null&&n>0)S.debt.since=S.dn}}else S.debt[w]=Math.max(0,(S.debt[w]||0)+n)}},
   roof:v=>{const n=Math.min(S.cash,v);S.cash-=n;S.roof+=n},
   claim:v=>{S.claims.push(v)},
   // the law (K6 law.js)
@@ -270,6 +294,9 @@ function tone0(k,tone){const q=P[k];if(!q||!q.tones||!tone)return;
 function choiceOf(k,c,title,after,pre){
   c=Object.assign({_k:k},c);
   if(c.heart&&!HOOK.heartOk(k,c))return null;
+  // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
+  // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
+  if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
   const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
   return [lab,()=>{
     // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
@@ -370,23 +397,46 @@ function beatPick(list,o={}){
 // The fixed beat at a slot of a leg, or null. stat (for "Skip to …") ignores conditions, so the label never depends on
 // what may change before then.
 const fixedBeat=(legId,wd,s,stat)=>beatPick(FIXED[legId+"|"+wd+"|"+s]||[],{stat})[0]||null;
-// A host's live parts: their panels are spliced in after the host's and their one choice joins the host's set.
+// A host's live parts: their panels are spliced in after the host's and their choices (up to two each) join the host's set.
 const partsOf=b=>[...(PARTS[b.id]||[]),...(b.var&&b.var!==b.id?PARTS[b.var]||[]:[])].filter(x=>!seenB(x)&&whenOk(x.k,x.when));
 // Plays a beat as a cutscene. o.done ends a fixed item; o.free means it uses no slot (a beat that came to you); otherwise
 // it uses the slot it was played in. The beat (its parts, and its var group) is marked seen once a choice is made.
 function playBeat(b,o={}){
   if(typeof b==="string")b=BEAT[b];if(!b)return;
+  // Cues this beat queues (fx cue) play right after it, back to back in the same slot, before its own ending (the slot
+  // passing, or a fixed item's done): no slot, recap or call comes between (the finale: hav_res cues hav_shore, which cues
+  // enddock). pend0 is what was waiting before, so only this beat's own cues are taken.
+  const pend0=new Set(S.pend);
   const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=b.hub?[]:partsOf(b);
   if(k)meet(k);
   const used=()=>{if(o.key&&S.bt[o.key]==null){S.bt[o.key]={d:S.dn,l:S.leg};S.owed={key:o.key,n:0,sleep:0}}
     if(S.bt[b.id]!=null&&seenB(b))return;markB(b.id);for(const x of parts)markB(x.id);
     if(b.var)for(const m of VARS[b.var]||[])if(S.bt[m.id]==null)markB(m.id);
-    if(b.cost)S.cash-=b.cost;if(b.fx)fxDo(k,b.fx)};
-  const after=()=>{if(o.done)o.done();else afterScene(o.free?0:1)};
+    if(b.cost)S.cash-=b.cost;if(b.fx)fxDo(k,b.fx);
+    // A part's own cost and fx apply as it plays, as its owner's (camille_camp sets camille_saw on the part).
+    for(const x of parts){if(x.cost)S.cash-=x.cost;if(x.fx)fxDo(P[x.k]?x.k:null,x.fx)}};
+  const fin=()=>{if(o.done)o.done();else afterScene(o.free?0:1)};
+  const after=()=>{const ids=[];S.pend=S.pend.filter(e=>{const m=/^beat:(.+)$/.exec(e);if(m&&!pend0.has(e)){ids.push(m[1]);return false}return true});cueChain(ids,fin)};
   const scene=[...arr(b.scene).map(pn=>Object.assign({_k:k},pn)),...parts.flatMap(x=>arr(x.scene).map(pn=>Object.assign({_k:x.k},pn)))];
-  const ch=[...choices(k,b.ch,t,after,used),...parts.flatMap(x=>choices(x.k,arr(x.ch).slice(0,1),t,after,used))];
+  const ch=[...choices(k,b.ch,t,after,used),...parts.flatMap(x=>choices(x.k,x.ch,t,after,used).slice(0,2))];
   cut(t,scene,ch.length?ch:[["Go on",()=>{used();after()}]],{src:b.id,k,summary:t});
 }
+// Plays cued beats one after another, then fin. A part never plays on its own; "enddock" is the End of the Dock.
+function cueChain(ids,fin){
+  if(!ids.length)return fin();
+  const id=ids.shift(),rest=()=>cueChain(ids,fin);
+  if(id==="enddock")return HOOK.enddock(rest);
+  const b=BEAT[id];
+  if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
+}
+// The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
+// from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims).
+HOOK.enddock=HOOK.enddock||(done=>{
+  if(S.bt.enddock!=null)return done();markB("enddock");
+  const ks=claims().filter(k=>dockOf(k).length).sort((a,b)=>{const x=pp(a),y=pp(b);return (y.b+y.t+(y.sp||0))-(x.b+x.t+(x.sp||0))});
+  const panels=[...arr(EPI&&EPI.endings&&EPI.endings.dock),...(ks[0]?dockOf(ks[0]).map(pn=>Object.assign({_k:ks[0]},pn)):[])];
+  cut("The End of the Dock",panels.length?panels:[{kind:"card",cap:"The end of the dock."}],[["Go on",done]],{src:"enddock"});
+});
 // A hub: the opening everyone sees, then a menu of its conversations (parts with in: the hub's id), one per slot it spans,
 // at most max. A missed conversation never happens.
 function hubOpen(b,done,key){
@@ -505,6 +555,7 @@ function playDate(k,d,pl){
 // saying yes is a promise, kept by going there that day, broken at dawn after it.
 function morning(){
   if(S.inbox.length>=3)return;
+  laterGhosts();
   const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
     &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)});
   if(!ids.length)return;
