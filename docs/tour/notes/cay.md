@@ -53,4 +53,8 @@ Branch `plate-one-cay`. Bible 5.3. Files: `src/tour/packs/cay/{city,people,stree
 
 ## Open items
 
-- Errors that exist only because other writers' files are not on this branch: listed at hand-in.
+- Checker: 0 errors on this branch. `--complete` over this branch plus `plate-one-tr`, `plate-one-mia` and `plate-one-doh`: 0 errors in cay files (the tr branch's older `inserts.json` lacks `ironshore`; the engine's has it).
+- Pictures: 181 of 210.
+- Waiting on others: Marlo's part `marlo_anchor` (C4: the lie, with dirty 5000 and en -30, and "Hand Marlo the envelope"); Quinn's `quinn_t_lantern` reading `cay_run` without `cay_kept`; Nour's `nour_crew` at `cay:sevenmile`.
+- Jody's `dock` panel is set at East End as a memory; the head writer may prefer a Havasu place.
+- Verna's DNF variant reads the engine's `cay_jody_met`.
