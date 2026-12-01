@@ -1,0 +1,95 @@
+[
+ {
+  "id": "olb_st_shells",
+  "title": "Perfect shells",
+  "leg": "R5",
+  "at": "cove",
+  "slot": ["m", "a"],
+  "scene": [
+   {
+    "bg": "cove",
+    "shot": "Clear turquoise shallows between pink granite boulders in the morning, a scatter of pale spiral shells and pink pebbles on the sand underwater.",
+    "cap": "In the shallows, shells like somebody set them out for a catalogue."
+   },
+   {
+    "bg": "cove",
+    "shot": "Close on a few pale spiral shells and a smooth pink granite pebble resting on white sand at the waterline, sunlight rippling over them.",
+    "cap": "One is perfect. It would look good on the shelf at Bay 7. Nobody is watching."
+   }
+  ],
+  "ch": [
+   {"t": "Pocket a few", "tone": "wild", "fx": {"flag": "olb_shells", "pmood": 3}, "r": "Into the pocket. Sardinia will never miss them."},
+   {"t": "Leave them where they are", "fx": {"flag": "olb_shells_left"}, "r": "You leave the island its shells."}
+  ]
+ },
+ {
+  "id": "olb_st_ferry",
+  "title": "A ferry's wake",
+  "leg": "R5",
+  "at": "piers",
+  "slot": ["m", "a"],
+  "scene": [
+   {
+    "bg": "piers",
+    "who": [["efisio", "cold"]],
+    "shot": "Efisio stands in his small work boat in the old harbour, glaring after a huge white ferry as its wake heaves through the rows of mussel floats.",
+    "cap": "A ferry the size of a hospital goes by. Its wake rips through Efisio's floats."
+   },
+   {
+    "bg": "piers",
+    "who": [["efisio", "cold"]],
+    "shot": "Efisio in a yellow oilskin hauls a snapped mussel line out of green water, the floats tangled behind him, his jaw set.",
+    "cap": "Efisio swears at it for a full minute, never repeating himself. Then he reaches for the line."
+   }
+  ],
+  "ch": [
+   {"t": "Jump in and help re-tie the lines", "tone": "sweet", "fx": {"bk": {"efisio": 3}, "en": -10}, "r": "Two broken lines, re-tied. Efisio says nothing. He hands you the good gloves."},
+   {"t": "Keep walking", "fx": {}}
+  ]
+ },
+ {
+  "id": "olb_st_cork",
+  "title": "Lunch inland",
+  "leg": "R5",
+  "when": {"met": "marta"},
+  "at": "corso",
+  "slot": ["e"],
+  "scene": [
+   {
+    "bg": "corso",
+    "who": [["marta", "up"]],
+    "shot": "Marta leans on a café table under string lights at dusk, ponytail swinging, waving a car key toward the camera with a wicked grin.",
+    "say": [["marta", "My aunt cooks for twelve. There are four of us. Tomorrow at one. You're coming."]]
+   },
+   {
+    "bg": "corso",
+    "who": [["marta", "up"]],
+    "shot": "Marta laughs at a café table under string lights at dusk, counting off dishes on her fingers.",
+    "say": [["marta", "Up in the cork oaks. Bring nothing. If you bring something, she's offended."]]
+   }
+  ],
+  "ch": [
+   {"t": "\"One o'clock. I'll bring nothing.\"", "tone": "funny", "fx": {"bk": {"marta": 4}, "en": 15, "slots": 1}, "r": "Lunch in the cork oaks lasts four hours. Her aunt sends you home with half a cheese."},
+   {"t": "\"I'm riding tomorrow. Next time.\"", "fx": {}}
+  ]
+ },
+ {
+  "id": "olb_st_wind",
+  "title": "Three in the morning",
+  "leg": "R5",
+  "at": "hotel",
+  "slot": ["n"],
+  "scene": [
+   {
+    "bg": "hotel",
+    "light": "night",
+    "shot": "Green wooden shutters straining against their hooks on a dark hotel window at night, the harbour lights shaking through the slats.",
+    "cap": "At three, the maestrale finds every shutter in town and tries them all at once."
+   }
+  ],
+  "ch": [
+   {"t": "Pillow over your head. Sleep anyway.", "fx": {"en": -5}, "r": "You sleep in pieces. The wind does not."},
+   {"t": "Get up and watch the harbour", "fx": {"en": -10, "pmood": 4}, "r": "Whitecaps under the quay lamps. The ferries ride it like it's nothing."}
+  ]
+ }
+]
