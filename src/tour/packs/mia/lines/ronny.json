@@ -122,7 +122,10 @@
     {
      "x": "I been on a plane! Me! I clapped when it landed. Everybody looked.",
      "when": {
-      "flag": "mia_ronny_plane"
+      "flag": "mia_ronny_plane",
+      "visited": [
+       "pat"
+      ]
      }
     }
    ],
@@ -191,7 +194,7 @@
     "What's the plan, {mynum}? I'm the plan. Kidding. You're the plan.",
     "Rory says I talk too much. Rory's right. Anyway.",
     "Water's glass this morning. Rare. Like a good customer.",
-    "I watch your motos back with the sound off. Your hands talk.",
+    "I watch your motos back at half speed. Your hands talk.",
     "Rory gave me a whole wrench. To keep. I named it. I'm not saying the name.",
     {
      "x": "Grate's clean, plugs gapped. I didn't touch the pump. Rory would kill me.",
@@ -219,9 +222,9 @@
     "My mother's back hurts. She won't stop working. I can't make her.",
     "Stay a minute? I'll watch the inlet, you watch the inlet. Easy.",
     {
-     "x": "Nights in that tower. Every night. I hate that building.",
+     "x": "My mother's in that tower every night. I hate that building.",
      "when": {
-      "t": 58
+      "t": 50
      }
     }
    ],
@@ -278,7 +281,7 @@
    "id": "ronny_c_season",
    "ask": "Ask what he thinks of your riding",
    "st": 1,
-   "line": "Honest? You ride scared in turn one. Then angry in two. Pick one, {mynum}.",
+   "line": "Real talk? You ride scared in turn one. Then angry in two. Pick one, {mynum}.",
    "opts": [
     {
      "t": "Which one should I pick?",
@@ -344,7 +347,8 @@
    "ask": "Ask where he'd fly if he could",
    "st": 1,
    "when": {
-    "t": 55
+    "t": 30,
+    "noflag": "mia_ronny_plane"
    },
    "line": "Anywhere. I never been on a plane. Not once. I just watch them come in.",
    "opts": [
@@ -372,7 +376,7 @@
    "ask": "Ask about his mother",
    "st": 2,
    "when": {
-    "t": 58
+    "t": 50
    },
    "line": "She cleans offices. Nights. Brickell, Vos's tower, top floor down. Every night.",
    "opts": [
@@ -503,7 +507,7 @@
   "joke": {
    "up": [
     "Stop! I'm telling the whole dock!",
-    "That's going in my material. I'm stealing it."
+    "That's going on the dock whiteboard. Under my name."
    ],
    "flat": [
     "Okay, that's funny. Rory's funnier. Don't tell Rory.",
@@ -539,7 +543,7 @@
   ],
   "crash": [
    "You're okay? You're okay. You're okay. Say you're okay.",
-   "You're okay? Okay. Okay. Don't ever do that again. Please."
+   "You're okay? Okay. Okay. Next time I'm not letting go of the stern."
   ],
   "remote": {
    "win": [
@@ -668,7 +672,9 @@
       "ride": {
        "mode": "practice",
        "laps": 1,
-       "rough": true
+       "cond": {
+        "chop": 0.6
+       }
       }
      }
     }
@@ -908,7 +914,7 @@
      "say": [
       [
        "ronny",
-       "Holder's ticket. I know it's a lot. I'll hold that stern like it owes me money."
+       "Holder's ticket. I know. I'll hold that stern like the last rental on a holiday."
       ]
      ]
     }
@@ -979,7 +985,7 @@
        "flat"
       ]
      ],
-     "shot": "Ronny Pierre sweeping the shop floor under fluorescent tubes at night, the race ski on its stand, a box fan turning.",
+     "shot": "Ronny Pierre sweeping the shop floor under fluorescent tubes at night, a box fan turning.",
      "cap": "Ronny sweeps the shop for nothing. He says it's practice for being famous."
     },
     {
@@ -1332,7 +1338,10 @@
        "ronny",
        "Hands on, {mynum}. I got you. I got you. Breathe. Okay. Go."
       ]
-     ]
+     ],
+     "wear": {
+      "ronny": "race"
+     }
     }
    ]
   },
@@ -1347,11 +1356,12 @@
      "mia_ronny_false"
     ],
     "tx": 35,
-    "cxa": 7
+    "cxa": 7,
+    "b": 60
    },
    "scene": [
     {
-     "bg": "bay7",
+     "bg": "@pits",
      "light": "day",
      "who": [
       [
@@ -1362,11 +1372,11 @@
      "tag": [
       "case"
      ],
-     "shot": "Rory Quintero kneeling at the race ski on its stand in the shop at dawn, the engine cover off, jaw tight, a work lamp on the floor.",
+     "shot": "Rory Quintero crouched under the pit canopy at dawn beside an open toolbox and a work lamp, jaw tight, holding up a cut wire.",
      "cap": "Someone knew where the ski slept last night. Ronny's phone is off."
     },
     {
-     "bg": "bay7",
+     "bg": "@pits",
      "light": "day",
      "who": [
       [
@@ -1377,11 +1387,11 @@
      "tag": [
       "case"
      ],
-     "shot": "Rory Quintero standing in the shop's open roll-up door at dawn, wiping both hands on a rag, looking out at the empty strip.",
+     "shot": "Rory Quintero under the pit canopy at dawn, wiping both hands on a rag, looking out across the empty paddock.",
      "say": [
       [
        "rory",
-       "Somebody was in my shop. Six hundred and two hours, or race it like this."
+       "Somebody got to the ski. Six hundred dollars, two hours. Or race it like this."
       ]
      ]
     }
@@ -1461,7 +1471,8 @@
    "id": "ronny_holder_r9",
    "leg": "R9",
    "when": {
-    "flag": "mia_ronny_holder",
+    "noflag": "mia_ronny_holder",
+    "seen": "ronny_inlet",
     "wd": [
      5,
      6

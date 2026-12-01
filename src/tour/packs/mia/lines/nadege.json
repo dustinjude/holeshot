@@ -102,7 +102,7 @@
    "cold": [
     "You're late. I wasn't waiting. I was pitching, which is better.",
     "I heard about your weekend. I'm deciding how to spin it.",
-    "Don't hug me. The blazer is on loan from my sister.",
+    "Arms down. The blazer is on loan from my sister.",
     {
      "x": "Chrome on your hull, chrome in my budget. Neither one is real.",
      "when": {
@@ -245,7 +245,7 @@
      "fx": {
       "t": 2
      },
-     "r": "\"Podiums, photographs, clean hands. In that order, but all three.\""
+     "r": "\"Podiums, photographs, clean hands. All three, every round.\""
     },
     {
      "t": "\"Sounds like a long shot.\"",
@@ -444,13 +444,13 @@
    ],
    "down": [
     "No advice, please. I'm only airing it out, like a blazer.",
-    "I'm not crying. It's the humidity. It's always the humidity.",
+    "Give me a minute. The county doesn't get to see this part.",
     "Thank you. I can't say this part to my sister. She'll say she told me."
    ]
   },
   "joke": {
    "up": [
-    "Ha! I'm stealing that for seat four. He likes jokes about parking.",
+    "Ha! Seat four gets that one. He likes jokes about parking.",
     "Funny and fast. Stop, you'll make the deck jealous.",
     "Oh, mon cœur. Awful. I'm using it at the hearing."
    ],
@@ -1917,7 +1917,7 @@
      "say": [
       [
        "nadege",
-       "One: a grandstand. Two: a September. Three: a rider who keeps showing up."
+       "A grandstand. A September. A rider who keeps showing up."
       ]
      ]
     },
@@ -2236,6 +2236,14 @@
       "cx": 1
      },
      "r": "She picks up on the first ring and doesn't pitch you anything for ten minutes."
+    },
+    {
+     "t": "Send her a photo of the trophy",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "She forwards it to all five commissioners. Caption: next September."
     }
    ]
   },
@@ -2282,7 +2290,7 @@
      "say": [
       [
        "nadege",
-       "I watched every lap with no sound. The Basin was very quiet with me."
+       "I watched every lap from our grandstand. The Basin was very quiet with me."
       ]
      ],
      "v": [
@@ -2348,6 +2356,18 @@
       },
       {
        "when": {
+        "flag": "tr_northwake",
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "A factory ski, and still behind the seven. Even on a pier."
+        ]
+       ]
+      },
+      {
+       "when": {
         "behind": "nico"
        },
        "say": [
@@ -2369,6 +2389,16 @@
       "cx": 1
      },
      "r": "\"Next September,\" she says, before hello."
+    },
+    {
+     "t": "Drive home with Chela",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "chela": 3
+      }
+     },
+     "r": "Four hours. Chela narrates every exit. Yanet turns the radio up."
     }
    ]
   },
@@ -2402,6 +2432,36 @@
       [
        "rafael",
        "Thirty-six years, and they give it to a privateer. I'll read about it."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_northwake"
+       },
+       "say": [
+        [
+         "rafael",
+         "Thirty-six years, and they give it to Northwake's second rider."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels at the pit fence below the grandstand in golden light, helmet under one arm, nodding once toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Home water, and you took it. Enjoy it. I'm writing it down."
       ]
      ]
     },
@@ -2490,6 +2550,143 @@
       "b": 5
      },
      "r": "Neither of you says anything until the work lights come on."
+    },
+    {
+     "t": "Leave her the grandstand",
+     "fx": {
+      "t": 2
+     },
+     "r": "Halfway down the steps you hear her laugh. Then she starts pitching someone."
+    }
+   ]
+  },
+  {
+   "id": "mia_res_pod_nico",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "pri": 6,
+   "when": {
+    "res": {
+     "band": "pod"
+    },
+    "behind": "nico",
+    "noflag": "nico_cut"
+   },
+   "title": "On the box at home",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin at the Basin's edge among folding canopies in golden light, a phone at each ear, laughing.",
+     "cap": "Nadège is on two calls at once. Both of them are about next September."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin lowers both phones and turns toward the camera at the water's edge in golden light, bangles sliding down her wrists.",
+     "say": [
+      [
+       "nadege",
+       "Behind the Altamar crowd's darling, but on the box. In my water. I'll sell it."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, open silk shirt, lifting Nico Altamar in a crimson-and-chrome race suit onto his shoulders by the podium canopy in golden light.",
+     "cap": "Rafael carries the seven on his shoulders to the canopy. He doesn't look at you."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels on the podium steps in golden light, a trophy in one hand, looking down toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Look up. Higher. That's where the good step is."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela in a floral housedress at the grandstand rail in golden light, the domino elders beside her, fanning herself with a few dollar bills.",
+     "say": [
+      [
+       "chela",
+       "Eleven dollars from the domino table! On you. The elders want a recount."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_flood"
+       },
+       "say": [
+        [
+         "chela",
+         "Eleven dollars from the window. That's one shingle. One. I'll take it."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Put it in the deck.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Slide one. It was always going to be slide one.\""
+    },
+    {
+     "t": "\"Slide one is the crowd.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "She writes it on her wrist in eyeliner. \"Fine. Slide two is you.\""
     }
    ]
   },
@@ -2595,6 +2792,47 @@
      "light": "day",
      "who": [
       [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels on the podium steps in golden light, a trophy in one hand, looking down toward the camera.",
+     "say": [
+      [
+       "nico",
+       "A box at home. Don't get used to the view."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "You beat me on my water. I'll be hearing about it at dinner."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Look up. Higher. That's where the good step is."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
        "chela",
        "up"
       ]
@@ -2603,7 +2841,7 @@
      "say": [
       [
        "chela",
-       "Eleven dollars from the domino table! For once I bet on you. Never again."
+       "Eleven dollars from the domino table! On you. The elders want a recount."
       ]
      ],
      "v": [
@@ -2629,6 +2867,14 @@
       "b": 3
      },
      "r": "\"Slide one. It was always going to be slide one.\""
+    },
+    {
+     "t": "\"Slide one is the crowd.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "She writes it on her wrist in eyeliner. \"Fine. Slide two is you.\""
     }
    ]
   },
@@ -2704,6 +2950,30 @@
      "v": [
       {
        "when": {
+        "flag": "tr_northwake",
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "You beat the seven with Northwake's money. Don't make a habit of it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_northwake",
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "A factory ski. Still behind the seven."
+        ]
+       ]
+      },
+      {
+       "when": {
         "ahead": "nico"
        },
        "say": [
@@ -2721,6 +2991,47 @@
         [
          "rafael",
          "Privateers."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels leaning on the grandstand rail in golden light, helmet hanging from two fingers, half a smile toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Points. Everybody gets points. Not everybody gets a crowd."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Ahead of me. Don't say it. I can see you about to say it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Nice ride. From up front it looked very brave."
         ]
        ]
       }
@@ -2765,6 +3076,16 @@
       "b": 2
      },
      "r": "Nadège takes a photograph of you with a stranger's cooler. Slide two."
+    },
+    {
+     "t": "Help Chela with the cooler",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "chela": 2
+      }
+     },
+     "r": "Chela feeds three rows of strangers. Every stranger gets rice."
     }
    ]
   },
@@ -2856,6 +3177,47 @@
      "light": "day",
      "who": [
       [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels walking past the pit fence in golden light, helmet under one arm, glancing back toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Rough one. The Basin bites the locals hardest."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Behind everybody but me. Don't. Not one word."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Hear that? My number. You'll get used to it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
        "chela",
        "flat"
       ]
@@ -2890,6 +3252,14 @@
       "b": 2
      },
      "r": "\"Don't apologise. I'll put the crowd in the deck. Crowds don't check results.\""
+    },
+    {
+     "t": "Go and load the trailer",
+     "tone": "cool",
+     "fx": {
+      "t": 1
+     },
+     "r": "Nadège waves without looking up. She's already drafting next year."
     }
    ]
   },
@@ -2970,6 +3340,36 @@
      "light": "day",
      "who": [
       [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels pausing by the half-lowered canopy in golden light, helmet in hand, looking toward the camera without a grin.",
+     "say": [
+      [
+       "nico",
+       "Bad luck, {mynum}. I mean it. Mostly."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "I'd stay, but they want me on the box. Rain check."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
        "chela",
        "down"
       ]
@@ -3004,6 +3404,14 @@
       "b": 3
      },
      "r": "\"Chapter one: the local rider broke down in front of everybody and came back. Next year.\""
+    },
+    {
+     "t": "\"Leave the engine out of it.\"",
+     "tone": "funny",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"The engine is the hero of chapter two. Trust me.\""
     }
    ]
   },

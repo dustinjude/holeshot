@@ -103,7 +103,7 @@
   "2": {
    "up": [
     "My favourite menace. Come look at this.",
-    "You smell like race fuel. It's almost charming.",
+    "There's fuel on your neck. It's almost charming.",
     "I was hoping you'd come by. Don't read into it.",
     {
      "x": "Admiral surfaced right by the stake. You just missed it.",
@@ -137,7 +137,7 @@
    ],
    "down": [
     "Bad count. I'd take some company.",
-    "Sit with me a minute. Don't fix anything.",
+    "Sit with me a minute. Just sit.",
     "Lupe's not right today. Tell me something dumb."
    ],
    "cold": [
@@ -154,11 +154,21 @@
   },
   "3": {
    "up": [
-    "Hi. Come here. You're sunburnt.",
-    "Honestly? Best part of my day, and I saw a calf.",
+    {
+     "x": "Hi. Come here. You're sunburnt.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
+    "Hi. You're sunburnt.",
+    "Honestly? I've wanted to tell somebody about a calf all day. You'll do.",
     "I laughed at your text in a commission meeting. Thanks for that.",
     "You. Good. Hold still, I'm ninety percent mud.",
-    "I named a sea grape after you. It's prickly.",
+    "I named a sea urchin after you. It's prickly.",
     {
      "x": "Low tide's ours. Grab a clicker.",
      "at": "dock"
@@ -186,13 +196,33 @@
     }
    ],
    "down": [
-    "Hold on to me a second. Rough day out there.",
+    {
+     "x": "Hold on to me a second. Rough day out there.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
+    "Stay a second. Rough day out there.",
     "Found a dead patch of grass. I just need quiet.",
     "Don't go anywhere for a bit. Okay?"
    ],
    "cold": [
     "We need to talk. Not here.",
-    "Don't touch me yet. Talk first.",
+    {
+     "x": "Don't touch me yet. Talk first.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
+    "Not yet. Talk first.",
     "I'm cold because I'm scared. Give me a minute."
    ]
   }
@@ -403,7 +433,7 @@
     "Huh. Okay. Say more."
    ],
    "down": [
-    "Thanks. For not fixing it.",
+    "Thanks. For just listening.",
     "Just stay. That's the whole ask."
    ]
   },
@@ -439,7 +469,7 @@
  "race": {
   "win": [
    "You won. Okay. I'm breathing again. Was anyone hurt?",
-   "First. Good. Now tell me: was anyone hurt?"
+   "First. Good. Now show me your hands."
   ],
   "pod": [
    "A podium. And you climbed off on your own. That's my favourite part.",
@@ -459,12 +489,12 @@
   ],
   "crash": [
    "Are you breathing? Say something.",
-   "Say my name. Okay. Okay. Never do that to me again."
+   "Look at me. There you are. I'm keeping hold of your sleeve."
   ],
   "remote": {
    "win": [
     "You won? I can't watch the replay yet. Was anyone hurt?",
-    "First place. I'm not crying, it's the lab freezer. Was anyone hurt?"
+    "First place. I'll watch it again when my hands stop shaking. Call me."
    ],
    "pod": [
     "Podium. I saw you climb off by yourself. Good.",
@@ -613,7 +643,7 @@
        "say": [
         [
          "ari",
-         "With a no-wake sign you idled right past. Learn to read, rider."
+         "Past a no-motor sign, at low tide, over seagrass. Learn to read, rider."
         ]
        ]
       }
@@ -835,7 +865,7 @@
        "cold"
       ]
      ],
-     "shot": "Ari Lozano close by the tents, sign lowered, field vest, nodding toward the glossy hulls on stands behind the camera.",
+     "shot": "Ari Lozano close by the tents, a hand-painted sign held face-in against one leg, field vest, nodding toward the glossy hulls on stands behind the camera.",
      "say": [
       [
        "ari",
@@ -942,6 +972,9 @@
        20,
        "crime"
       ]
+     },
+     "need": {
+      "flag": "mia_vos_signed"
      }
     },
     {
@@ -2184,7 +2217,7 @@
        "say": [
         [
          "ari",
-         "You won. I scared a grad student. Was anyone hurt?"
+         "You won. I scared a grad student. Tell me everybody walked off."
         ]
        ]
       },
@@ -2954,7 +2987,7 @@
     "scene": [
      {
       "bg": "window",
-      "light": "dim",
+      "light": "night",
       "who": [
        [
         "ari",
@@ -2966,7 +2999,7 @@
      },
      {
       "bg": "window",
-      "light": "dim",
+      "light": "night",
       "who": [
        [
         "ari",
@@ -3012,7 +3045,7 @@
   "confess": [
    {
     "bg": "window",
-    "light": "dim",
+    "light": "night",
     "who": [
      [
       "ari",
@@ -3029,7 +3062,7 @@
    },
    {
     "bg": "window",
-    "light": "dim",
+    "light": "night",
     "who": [
      [
       "ari",
@@ -3049,7 +3082,7 @@
    "ok": [
     {
      "bg": "window",
-     "light": "dim",
+     "light": "night",
      "who": [
       [
        "ari",
@@ -3068,7 +3101,7 @@
    "fail": [
     {
      "bg": "window",
-     "light": "dim",
+     "light": "night",
      "who": [
       [
        "ari",
@@ -3088,7 +3121,7 @@
   "blame": [
    {
     "bg": "window",
-    "light": "dim",
+    "light": "night",
     "who": [
      [
       "ari",
@@ -3107,7 +3140,7 @@
   "walk": [
    {
     "bg": "window",
-    "light": "dim",
+    "light": "night",
     "shot": "The empty domino table by the shuttered coffee window under a string of bulbs, a clipboard left face down.",
     "cap": "Ari doesn't follow. Ari also doesn't leave until the bulbs go out."
    }

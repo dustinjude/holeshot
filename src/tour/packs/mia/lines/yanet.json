@@ -76,7 +76,7 @@
   },
   "1": {
    "up": [
-    "Racer! You smell like two-stroke and bad decisions.",
+    "Racer! You look like two-stroke and bad decisions.",
     "Let me see your hands. Fine. You can eat.",
     "I made a spreadsheet of your season. It's mostly red. Sit.",
     {
@@ -585,7 +585,10 @@
       ]
      ],
      "shot": "Yanet at the long carport table under the mango tree, afternoon, laptop open, printed invoices weighted down with a coffee cup.",
-     "cap": "Yanet took the afternoon off. Yanet has never taken an afternoon off."
+     "cap": "Yanet took the afternoon off. Yanet has never taken an afternoon off.",
+     "wear": {
+      "yanet": "off"
+     }
     },
     {
      "bg": "casa",
@@ -601,7 +604,10 @@
        "yanet",
        "Teo's freight invoices. Yours. Half the paddock's. Look who pays them."
       ]
-     ]
+     ],
+     "wear": {
+      "yanet": "off"
+     }
     },
     {
      "kind": "insert",
@@ -622,7 +628,10 @@
        "yanet",
        "Why does a crypto fund pay a forwarder in cash equivalents, racer?"
       ]
-     ]
+     ],
+     "wear": {
+      "yanet": "off"
+     }
     },
     {
      "bg": "casa",
@@ -633,7 +642,10 @@
       ]
      ],
      "shot": "Yanet glances toward the jalousie windows of the pale green house, a television glow inside, her hand flat on the invoices.",
-     "cap": "Through the jalousies, Abuela's soap opera swells. Yanet lowers her voice."
+     "cap": "Through the jalousies, Abuela's soap opera swells. Yanet lowers her voice.",
+     "wear": {
+      "yanet": "off"
+     }
     }
    ],
    "ch": [
@@ -659,7 +671,10 @@
          "yanet",
          "Good. Pull up a chair. Bring the flan. This takes a while."
         ]
-       ]
+       ],
+       "wear": {
+        "yanet": "off"
+       }
       }
      ]
     },
@@ -684,7 +699,10 @@
          "yanet",
          "You know something."
         ]
-       ]
+       ],
+       "wear": {
+        "yanet": "off"
+       }
       }
      ]
     },
@@ -709,7 +727,10 @@
          "yanet",
          "Nobody. Yet."
         ]
-       ]
+       ],
+       "wear": {
+        "yanet": "off"
+       }
       }
      ]
     }
@@ -821,7 +842,7 @@
        "say": [
         [
          "yanet",
-         "The billboard man wrote this in an hour. Nobody's said nicer things about me."
+         "The billboard lawyer wrote this in an hour. Nobody's said nicer things about me."
         ]
        ]
       },
@@ -962,7 +983,7 @@
        "tag": [
         "run"
        ],
-       "shot": "Yanet sits on an upturned bucket in Bay 7 at night, papers in her lap, staring at the ski on its stand.",
+       "shot": "Yanet sits on an upturned bucket in Bay 7 at night, papers in her lap, staring at the half-open roll-up door.",
        "say": [
         [
          "yanet",
@@ -1125,9 +1146,6 @@
     "t": 50
    },
    "title": "The shoebox",
-   "fx": {
-    "flag": "mia_yanet_buried"
-   },
    "scene": [
     {
      "kind": "ring",
@@ -1180,7 +1198,8 @@
      "t": "\"Thank you.\"",
      "tone": "sweet",
      "fx": {
-      "b": 4
+      "b": 4,
+      "flag": "mia_yanet_buried"
      }
     },
     {
@@ -1701,43 +1720,6 @@
  ],
  "texts": [
   {
-   "id": "yanet_clause",
-   "leg": "L0",
-   "when": {
-    "wd": 1,
-    "slot": "a"
-   },
-   "text": "Page six, three lines down. Read it before you sign anything shiny.",
-   "opts": [
-    {
-     "t": "Read clause fourteen",
-     "fx": {
-      "t": 2
-     },
-     "then": [
-      {
-       "kind": "insert",
-       "insert": "contract",
-       "cap": "VOS, clause 14: any public scandal at two light bars or more ends the deal."
-      }
-     ]
-    },
-    {
-     "t": "\"What if I already signed?\"",
-     "fx": {
-      "b": 1
-     },
-     "r": "\"Then read it twice. Slowly. Out loud, so God hears.\""
-    },
-    {
-     "t": "Leave it on read",
-     "fx": {
-      "t": -1
-     }
-    }
-   ]
-  },
-  {
    "id": "yanet_t_rice",
    "leg": "L0",
    "when": {
@@ -1791,7 +1773,8 @@
    "id": "yanet_t_freight",
    "when": {
     "leg": "L2",
-    "wd": 1
+    "wd": 1,
+    "noflag": "mia_boyd_freight"
    },
    "text": "Pattaya freight is $4,600. I've seen your account. I have opinions. And savings.",
    "opts": [
@@ -1807,6 +1790,31 @@
      "fx": {
       "b": 1
      }
+    }
+   ]
+  },
+  {
+   "id": "yanet_t_freight_b",
+   "when": {
+    "leg": "L2",
+    "wd": 1,
+    "flag": "mia_boyd_freight"
+   },
+   "text": "Boyd's paying Pattaya's freight. I hate that I'm relieved.",
+   "opts": [
+    {
+     "t": "\"Me too.\"",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Don't. One of us has to hate it properly.\""
+    },
+    {
+     "t": "\"It's only freight.\"",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"That's what freight always says.\""
     }
    ]
   },
@@ -1862,7 +1870,7 @@
     "slot": "n",
     "flag": "mia_duel_rode"
    },
-   "text": "Shutters are up. All nine. Alone, in the rain. Abuela held the flashlight wrong.",
+   "text": "Shutters are up. All nine. Abuela supervised with a flashlight. Badly.",
    "opts": [
     {
      "t": "Drive over now",
@@ -1877,7 +1885,7 @@
      "fx": {
       "b": -5
      },
-     "r": "\"Good. Then you can pay for the window that broke.\""
+     "r": "\"Good. Then you can pay for the shutter that bent.\""
     }
    ]
   }

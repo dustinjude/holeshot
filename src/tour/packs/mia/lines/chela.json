@@ -3,7 +3,7 @@
   "0": {
    "up": [
     "Look who remembers the address!",
-    "Kid! You got thin. Sit, sit.",
+    "Mi vida! You got thin. Sit, sit.",
     "I was just telling the saint about you. Mostly good things.",
     {
      "x": "Back already? The elders will think you miss them.",
@@ -60,7 +60,7 @@
      "at": "window"
     },
     {
-     "x": "Sit. The pot has been waiting longer than me.",
+     "x": "Dale, sit. The pot has been waiting longer than me.",
      "at": "casa"
     },
     {
@@ -178,7 +178,13 @@
     },
     {
      "x": "The mango's heavy this year. Take a bag for Rory.",
-     "at": "casa"
+     "at": "casa",
+     "when": {
+      "leg": [
+       "L7",
+       "R8"
+      ]
+     }
     },
     {
      "x": "Dry. Not a drop. When it rains I sit inside just to hear it not leak.",
@@ -230,7 +236,7 @@
    ],
    "down": [
     "The radio says a storm. The radio always says a storm.",
-    "Hold my hand a minute. My hand, not my purse.",
+    "Hold my hand a minute, mi cielo. My hand, not my purse.",
     {
      "x": "I keep counting the money in my head. It doesn't get bigger.",
      "at": "casa"
@@ -541,26 +547,26 @@
   "remote": {
    "win": [
     "You won? The window is screaming. I can't hear you. I'm screaming too.",
-    "The elders owe me money and they're paying in dimes. Slowly. Did you eat?"
+    "The elders owe me money and they're paying in dimes. Slowly. Your fault."
    ],
    "pod": [
     "A podium! I told everyone. The rooster knows.",
-    "Third, second, I don't care. A box! You stood on a box! Did you eat?"
+    "Third, second, I don't care. A box! You stood on a box!"
    ],
    "pts": [
-    "Points. Good. Did you eat, though? Really eat?",
+    "Points. Good. The elders say it's a start. For once they're right.",
     "Yanet says points are money. Money is food. Eat."
    ],
    "back": [
-    "Bad day. I don't care about days. Did they feed you there?",
-    "The water was rude to you. Forget the water. Did you eat?"
+    "Bad day. I don't care about days. The saint and I will talk.",
+    "The water was rude to you. Forget the water. Come home."
    ],
    "dnf": [
     "Tell me you're not hurt. Don't lie on the phone. I can hear lying.",
     "Four candles. Four saints. Tell me you're in one piece."
    ],
    "crash": [
-    "I saw it on Ronny's phone. Say my name. Say it. Okay. Now I'm angry.",
+    "I saw it on Yanet's phone. Talk. Say anything. Okay. Now I'm angry.",
     "I'm getting on a plane. I don't fly. I'm getting on a plane."
    ]
   }
@@ -596,7 +602,7 @@
        "flat"
       ]
      ],
-     "shot": "Old men around a domino table on Calle Ocho, morning, dropping dimes into a coffee can while Chela writes in a notebook.",
+     "shot": "Old men around a domino table on Calle Ocho, morning, dropping dimes into a plain unlabelled tin can while Chela writes in a notebook.",
      "cap": "Dimes on your Doha weekend. Chela holds the book. Nobody holds Chela."
     },
     {
@@ -681,8 +687,8 @@
        "flat"
       ]
      ],
-     "shot": "Hap peeling a mango with a pocketknife at the carport table at dusk, Yanet beside him frowning at a laptop, its glow on her face.",
-     "cap": "Hap peels a mango with a knife older than you. Yanet has your receipts open.",
+     "shot": "Hap peeling an orange with a pocketknife at the carport table at dusk, Yanet beside him frowning at a laptop, its glow on her face.",
+     "cap": "Hap peels an orange with a knife older than you. Yanet has your receipts open.",
      "v": [
       {
        "when": {
@@ -690,7 +696,10 @@
        },
        "cap": "Yanet counts the place settings. One too many. She looks at the gate."
       }
-     ]
+     ],
+     "wear": {
+      "yanet": "off"
+     }
     },
     {
      "bg": "casa",
@@ -765,7 +774,10 @@
       ]
      ],
      "shot": "Chela under strings of small lights at the long carport table at night, ladle raised, a roasting box smoking in the yard behind.",
-     "cap": "Noche Buena. The roasting box has been smoking since six this morning."
+     "cap": "Noche Buena. The roasting box has been smoking since six this morning.",
+     "wear": {
+      "chela": "noche"
+     }
     },
     {
      "bg": "casa",
@@ -780,7 +792,7 @@
      "say": [
       [
        "chela",
-       "Sit. Not there. There. The first chair is yours, so choose well."
+       "Sit. Not there. There. Next to me, where I can reach your plate."
       ]
      ],
      "v": [
@@ -795,7 +807,10 @@
         ]
        ]
       }
-     ]
+     ],
+     "wear": {
+      "chela": "noche"
+     }
     },
     {
      "kind": "insert",
@@ -821,7 +836,11 @@
        "yanet",
        "They won't renew. They drop the house in January. The roof's too old."
       ]
-     ]
+     ],
+     "wear": {
+      "chela": "noche",
+      "yanet": "off"
+     }
     },
     {
      "bg": "casa",
@@ -838,7 +857,10 @@
        "chela",
        "It's nothing. A letter. I've had worse letters from better people."
       ]
-     ]
+     ],
+     "wear": {
+      "chela": "noche"
+     }
     },
     {
      "bg": "casa",
@@ -855,7 +877,10 @@
        "chela",
        "Armando put that roof on with his own hands. I don't leave. They can drop me."
       ]
-     ]
+     ],
+     "wear": {
+      "chela": "noche"
+     }
     }
    ],
    "ch": [
@@ -907,7 +932,7 @@
        "flat"
       ]
      ],
-     "shot": "Chela at the carport table at night under the bulb, a single sheet of paper held down by a mango, reading glasses on.",
+     "shot": "Chela at the carport table at night under the bulb, a single sheet of paper held down by a sugar bowl, reading glasses on.",
      "cap": "A man came about the roof. He left a paper and a smell of cigarettes."
     },
     {
@@ -997,7 +1022,7 @@
          "down"
         ]
        ],
-       "shot": "Chela at the carport table at night holding an old coffee tin in both hands, wiping one eye fast with her wrist.",
+       "shot": "Chela at the carport table at night holding an old plain tin with no label in both hands, wiping one eye fast with her wrist.",
        "cap": "She cries once. Then she's angry that she cried."
       }
      ]
@@ -1019,7 +1044,7 @@
          "cold"
         ]
        ],
-       "shot": "Chela putting an old coffee tin back into a chest freezer under the carport at night, lips pressed thin.",
+       "shot": "Chela putting an old plain tin with no label back into a chest freezer under the carport at night, lips pressed thin.",
        "say": [
         [
          "chela",
@@ -1154,13 +1179,14 @@
        "flat"
       ]
      ],
-     "shot": "Chela at the carport table at dusk writing a shopping list on the back of an envelope, a battery radio beside her.",
+     "shot": "Chela at the carport table in early evening light writing a shopping list on the back of an envelope, a battery radio beside her.",
      "say": [
       [
        "chela",
        "Wednesday I cook for the storm. Bring somebody. One of the ones you race."
       ]
-     ]
+     ],
+     "light": "day"
     },
     {
      "bg": "casa",
@@ -1170,13 +1196,14 @@
        "up"
       ]
      ],
-     "shot": "Chela leaning across the carport table toward the camera at dusk, pen pointed, eyebrows up over her reading glasses.",
+     "shot": "Chela leaning across the carport table toward the camera in early evening light, pen pointed, eyebrows up over her reading glasses.",
      "say": [
       [
        "chela",
        "The Altamar one, I knew the grandmother. The French one, I want to see eat."
       ]
-     ]
+     ],
+     "light": "day"
     }
    ],
    "ch": [
@@ -1235,8 +1262,9 @@
        "flat"
       ]
      ],
-     "shot": "Chela looking Nico up and down at the carport gate at dusk, Nico in a printed silk shirt holding a white bakery box.",
-     "cap": "Nico brought a cake from a bakery. Chela accepts it like evidence."
+     "shot": "Chela looking Nico up and down at the carport gate in early evening light, Nico in a printed silk shirt holding a white bakery box.",
+     "cap": "Nico brought a cake from a bakery. Chela accepts it like evidence.",
+     "light": "day"
     },
     {
      "bg": "casa",
@@ -1250,13 +1278,14 @@
        "flat"
       ]
      ],
-     "shot": "Chela pointing a wooden spoon across the carport table at dusk, laughing, Nico frozen mid-bite across the table.",
+     "shot": "Chela pointing a wooden spoon across the carport table in early evening light, laughing, Nico frozen mid-bite across the table.",
      "say": [
       [
        "chela",
        "Altamar. I knew your grandmother. Hands of a saint. Mouth of a sailor."
       ]
-     ]
+     ],
+     "light": "day"
     },
     {
      "bg": "casa",
@@ -1267,7 +1296,8 @@
       ]
      ],
      "shot": "Nico at the carport sink at night with sleeves rolled, washing a tall stack of plates, an apron over the silk shirt.",
-     "cap": "After dinner Chela hands Nico an apron. Nobody has ever handed Nico an apron."
+     "cap": "After dinner Chela hands Nico an apron. Nobody has ever handed Nico an apron.",
+     "light": "night"
     },
     {
      "bg": "casa",
@@ -1283,7 +1313,8 @@
        "nico",
        "My father has never washed a plate. I think that's the lesson."
       ]
-     ]
+     ],
+     "light": "night"
     }
    ],
    "ch": [
@@ -1353,8 +1384,9 @@
        "flat"
       ]
      ],
-     "shot": "Chela and Camille facing each other across the carport table at dusk, Camille sitting very straight, a plate untouched.",
-     "cap": "Chela interrogates. Camille answers in French. Neither one slows down."
+     "shot": "Chela and Camille facing each other across the carport table in early evening light, Camille sitting very straight, a plate untouched.",
+     "cap": "Chela interrogates. Camille answers in French. Neither one slows down.",
+     "light": "day"
     },
     {
      "bg": "casa",
@@ -1374,7 +1406,8 @@
        "chela",
        "This one doesn't smile. Good. Smiling is for people selling something."
       ]
-     ]
+     ],
+     "light": "night"
     },
     {
      "bg": "casa",
@@ -1389,7 +1422,8 @@
       ]
      ],
      "shot": "Camille holding out an empty plate toward Chela at the carport table at night for a second helping, back held very straight.",
-     "cap": "Camille asks for seconds. In this house, that is a treaty."
+     "cap": "Camille asks for seconds. In this house, that is a treaty.",
+     "light": "night"
     }
    ],
    "ch": [
@@ -1436,8 +1470,9 @@
        "down"
       ]
      ],
-     "shot": "Chela at the carport table at dusk counting candles and tins of beans into a cardboard box, a battery radio beside her.",
-     "cap": "Quilla's cone turned this afternoon. Chela counts candles like rosary beads."
+     "shot": "Chela at the carport table in early evening light counting candles and plain unlabelled tins of beans into a cardboard box, a battery radio beside her.",
+     "cap": "Quilla's cone turned this afternoon. Chela counts candles like rosary beads.",
+     "light": "day"
     },
     {
      "bg": "casa",
@@ -1447,13 +1482,14 @@
        "flat"
       ]
      ],
-     "shot": "Chela holding a battery radio up toward the camera under the carport at dusk, the sky green-grey beyond the mango tree.",
+     "shot": "Chela holding a battery radio up toward the camera under the carport in early evening light, the sky green-grey beyond the mango tree.",
      "say": [
       [
        "chela",
        "In ninety-two I sat in the bathtub under a mattress. This one, I eat."
       ]
-     ]
+     ],
+     "light": "day"
     }
    ],
    "ch": [
@@ -1561,7 +1597,7 @@
          "up"
         ]
        ],
-       "shot": "Chela holding a stepladder steady by the pale green house in storm light, rain starting to slant, accordion shutters half closed.",
+       "shot": "Chela at the foot of a stepladder in storm light, both hands gripping its rails, looking up toward the camera, rain starting to slant, accordion shutters half closed.",
        "cap": "You close every shutter. Chela holds the ladder and criticises your technique."
       }
      ]
@@ -1571,15 +1607,29 @@
      "fx": {
       "ride": {
        "mode": "duel",
-       "vs": "nico"
+       "rival": "nico",
+       "site": "basin",
+       "laps": 1
       },
       "go": "basin",
-      "grudge": {
-       "nico": 4
-      },
-      "cash": 1000,
       "b": -3,
       "flag": "mia_duel_rode"
+     },
+     "win": {
+      "fx": {
+       "cash": 1000,
+       "grudge": {
+        "nico": 6
+       }
+      }
+     },
+     "lose": {
+      "fx": {
+       "cash": 300,
+       "grudge": {
+        "nico": 2
+       }
+      }
      },
      "then": [
       {
@@ -1592,7 +1642,7 @@
         ]
        ],
        "shot": "Yanet alone on a stepladder at the pale green house, dragging an accordion shutter closed in sheeting rain and green storm light.",
-       "cap": "Yanet leaves the port early. She shutters the house alone, in the rain."
+       "cap": "Yanet leaves the port early. Nine shutters, one ladder, nobody holding it."
       }
      ]
     }
@@ -1676,7 +1726,7 @@
          "up"
         ]
        ],
-       "shot": "Chela holding a stepladder steady by the pale green house in storm light, rain starting to slant, accordion shutters half closed.",
+       "shot": "Chela at the foot of a stepladder in storm light, both hands gripping its rails, looking up toward the camera, rain starting to slant, accordion shutters half closed.",
        "cap": "You close every shutter. Chela holds the ladder and criticises your technique."
       }
      ]
@@ -1686,15 +1736,29 @@
      "fx": {
       "ride": {
        "mode": "duel",
-       "vs": "nico"
+       "rival": "nico",
+       "site": "basin",
+       "laps": 1
       },
       "go": "basin",
-      "grudge": {
-       "nico": 4
-      },
-      "cash": 1000,
       "b": -3,
       "flag": "mia_duel_rode"
+     },
+     "win": {
+      "fx": {
+       "cash": 1000,
+       "grudge": {
+        "nico": 6
+       }
+      }
+     },
+     "lose": {
+      "fx": {
+       "cash": 300,
+       "grudge": {
+        "nico": 2
+       }
+      }
      },
      "then": [
       {
@@ -1707,7 +1771,7 @@
         ]
        ],
        "shot": "Yanet alone on a stepladder at the pale green house, dragging an accordion shutter closed in sheeting rain and green storm light.",
-       "cap": "Yanet leaves the port early. She shutters the house alone, in the rain."
+       "cap": "Yanet leaves the port early. Nine shutters, one ladder, nobody holding it."
       }
      ]
     }
@@ -1767,8 +1831,17 @@
         "flag": "mia_duel_rode"
        },
        "cap": "The whole street grills its thawing freezers. Yanet won't look at you."
+      },
+      {
+       "when": {
+        "flag": "mia_ledger_boyd"
+       },
+       "cap": "Hap has the fire. He hands the tongs to Yanet, not you."
       }
-     ]
+     ],
+     "wear": {
+      "yanet": "off"
+     }
     },
     {
      "bg": "casa",
@@ -1785,7 +1858,10 @@
        "yanet",
        "Claim denied. They dropped the house in January. Nothing's covered."
       ]
-     ]
+     ],
+     "wear": {
+      "yanet": "off"
+     }
     },
     {
      "bg": "casa",
@@ -1880,8 +1956,17 @@
         "flag": "mia_duel_rode"
        },
        "cap": "The whole street grills its thawing freezers. Yanet won't look at you."
+      },
+      {
+       "when": {
+        "flag": "mia_ledger_boyd"
+       },
+       "cap": "Hap has the fire. He hands the tongs to Yanet, not you."
       }
-     ]
+     ],
+     "wear": {
+      "yanet": "off"
+     }
     },
     {
      "bg": "casa",
@@ -1910,7 +1995,10 @@
        "hap": 3
       }
      },
-     "r": "Hap lets you hold the tongs. It's a promotion."
+     "r": "Hap lets you hold the tongs. It's a promotion.",
+     "need": {
+      "noflag": "mia_ledger_boyd"
+     }
     },
     {
      "t": "Sit with Chela under the roof",
@@ -1932,9 +2020,15 @@
    ]
   },
   {
-   "id": "chela_dimes_paid",
+   "id": "chela_dimes_dnf",
    "leg": [
-    "road",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
     "R8"
    ],
    "wd": 7,
@@ -1943,8 +2037,76 @@
    "remote": true,
    "rep": "leg",
    "title": "The dime book",
+   "var": "chela_dimes",
+   "pri": 2,
+   "vgate": {
+    "flag": "mia_dimes"
+   },
    "when": {
-    "flag": "mia_dimes",
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Forget the dimes. The book is closed. Are you whole? Then I don't care."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm whole, Chela.\"",
+     "fx": {
+      "unflag": "mia_dimes",
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_dimes_paid",
+   "leg": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "rep": "leg",
+   "title": "The dime book",
+   "var": "chela_dimes",
+   "pri": 1,
+   "vgate": {
+    "flag": "mia_dimes"
+   },
+   "when": {
     "res": {
      "px": 3
     }
@@ -1989,7 +2151,13 @@
   {
    "id": "chela_dimes_lost",
    "leg": [
-    "road",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
     "R8"
    ],
    "wd": 7,
@@ -1998,11 +2166,9 @@
    "remote": true,
    "rep": "leg",
    "title": "The dime book",
-   "when": {
-    "flag": "mia_dimes",
-    "res": {
-     "p": 4
-    }
+   "var": "chela_dimes",
+   "vgate": {
+    "flag": "mia_dimes"
    },
    "scene": [
     {
@@ -2033,60 +2199,6 @@
    "ch": [
     {
      "t": "\"Save me one next time.\"",
-     "fx": {
-      "unflag": "mia_dimes",
-      "cx": 1
-     }
-    }
-   ]
-  },
-  {
-   "id": "chela_dimes_dnf",
-   "leg": [
-    "road",
-    "R8"
-   ],
-   "wd": 7,
-   "slot": "n",
-   "ev": "call",
-   "remote": true,
-   "rep": "leg",
-   "title": "The dime book",
-   "when": {
-    "flag": "mia_dimes",
-    "res": {
-     "band": "dnf"
-    }
-   },
-   "scene": [
-    {
-     "kind": "ring",
-     "who": [
-      [
-       "chela",
-       "flat"
-      ]
-     ]
-    },
-    {
-     "kind": "phone",
-     "who": [
-      [
-       "chela",
-       "down"
-      ]
-     ],
-     "say": [
-      [
-       "chela",
-       "Forget the dimes. The book is closed. Are you whole? Then I don't care."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "\"I'm whole, Chela.\"",
      "fx": {
       "unflag": "mia_dimes",
       "cx": 1
@@ -2974,33 +3086,6 @@
  ],
  "texts": [
   {
-   "id": "chela_t_mango",
-   "leg": "R8",
-   "when": {
-    "wd": 4,
-    "slot": "n",
-    "flag": "mia_shuttered"
-   },
-   "text": "The mango tree went over. It missed the house. Your shutters held. Are you safe?",
-   "opts": [
-    {
-     "t": "\"Safe. I'm coming at first light.\"",
-     "fx": {
-      "cx": 1,
-      "b": 2
-     }
-    },
-    {
-     "t": "\"Are YOU safe?\"",
-     "fx": {
-      "cx": 1,
-      "b": 1,
-      "wo": -5
-     }
-    }
-   ]
-  },
-  {
    "id": "chela_t_mango_b",
    "leg": "R8",
    "when": {
@@ -3008,7 +3093,7 @@
     "slot": "n",
     "flag": "mia_duel_rode"
    },
-   "text": "The mango tree went over. Yanet is asleep in a chair. I hope it was worth it.",
+   "text": "The mango tree went over. Yanet is still awake, mad at it. Was it worth it?",
    "opts": [
     {
      "t": "\"It wasn't. I'm sorry.\"",
@@ -3032,7 +3117,7 @@
  "epi": [
   {
    "when": {
-    "case": 40
+    "pinched": true
    },
    "x": "Visiting day on Christmas Eve. Chela brought lechón the guards won't let in.",
    "card": {
