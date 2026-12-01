@@ -302,7 +302,7 @@ const CITY=window.CITY={
 //@phone
 //@map
 //@kinds
-//@photo (P3)
+//@photo
 //@create (K7)
 //@open (K7)
 //@epi (K7)
