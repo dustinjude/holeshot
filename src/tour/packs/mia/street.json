@@ -8,14 +8,14 @@
   ],
   "scene": [
    {
-    "bg": "bay7",
+    "bg": "truckcab",
     "light": "day",
     "who": [],
-    "shot": "A large green iguana sprawled across a ski trailer's fender at a red light, palms and traffic behind, seen through a truck's open side window.",
+    "shot": "Seen from a pickup's open passenger window at a red light, a large green iguana sprawled across the race trailer's fender, palms and traffic behind.",
     "cap": "An iguana drops out of a palm onto your trailer at the light. It looks offended."
    },
    {
-    "bg": "bay7",
+    "bg": "truckcab",
     "light": "day",
     "who": [
      [
@@ -23,7 +23,7 @@
       "up"
      ]
     ],
-    "shot": "Ronny in a plain rash guard leaning out of a truck's passenger window, laughing, phone raised with its back to the camera, sunglasses slipping, palms overhead.",
+    "shot": "Ronny twisted round in a pickup's driver's seat at a red light, filming back toward the trailer on his phone, laughing so hard his sunglasses slip.",
     "say": [
      [
       "ronny",
@@ -113,25 +113,38 @@
     "bg": "tower",
     "light": "day",
     "who": [],
-    "shot": "A pop-up sales booth on a Brickell sidewalk, a glossy model of a waterfront condo tower under a white tent, a smiling salesperson waving toward the camera.",
+    "shot": "A pop-up sales table in a glass-and-chrome Brickell lobby, a glossy model of a waterfront condo tower on it, a smiling salesperson waving toward the camera.",
     "cap": "A condo booth. The model tower has a marina, a spa and no ground floor."
    },
    {
     "bg": "tower",
     "light": "day",
     "who": [],
-    "shot": "The salesperson beside the condo model gestures toward the camera to step in for a photo, grinning, the bay glittering behind the white tent.",
+    "shot": "The salesperson beside the condo model gestures toward the camera to step in for a photo, grinning, the bay glittering through the lobby glass behind.",
     "cap": "\"A local athlete! One photo. Three hundred cash. Say waterfront living.\""
    }
   ],
   "ch": [
    {
     "t": "Pose with the tower",
+    "need": {
+     "spon": "halyard"
+    },
     "fx": {
      "cash": 300,
      "spm": -2
     },
-    "r": "Lourdes will see that photo."
+    "r": "It's on the booth's feed before you reach the truck."
+   },
+   {
+    "t": "Pose with the tower",
+    "need": {
+     "nospon": "halyard"
+    },
+    "fx": {
+     "cash": 300
+    },
+    "r": "It's on the booth's feed before you reach the truck."
    },
    {
     "t": "Ask to see the flood maps",
@@ -253,8 +266,7 @@
   "id": "mia_st_fan",
   "title": "A rash guard",
   "slot": [
-   "a",
-   "e"
+   "a"
   ],
   "when": {
    "fol": 5000
@@ -264,7 +276,7 @@
     "bg": "basin",
     "light": "day",
     "who": [],
-    "shot": "A grown man in a faded team cap holds out a plain blue rash guard and a marker toward the camera at the edge of the Basin, grinning.",
+    "shot": "A grown man in a faded plain cap holds out a plain blue rash guard and a marker toward the camera at the edge of the Basin, grinning.",
     "cap": "A grown man holds out a rash guard. \"For my daughter. And me. Mostly me.\""
    }
   ],
@@ -285,24 +297,24 @@
      "pmood": 3
     }
    }
-  ]
+  ],
+  "at": "basin"
  },
  {
   "id": "mia_st_hello",
   "title": "A gas pump",
   "slot": [
-   "a",
-   "e"
+   "a"
   ],
   "when": {
    "debt": true
   },
   "scene": [
    {
-    "bg": "bay7",
+    "bg": "truckcab",
     "light": "day",
     "who": [],
-    "shot": "An older man in a faded fishing shirt at the next gas pump, cap brim low, nodding once toward the camera, a plain pickup behind him.",
+    "shot": "Through a pickup's open window, an older man at the next unbranded gas pump nods once toward the camera, cap brim low, a plain pickup behind him.",
     "cap": "The man at the next pump hangs up the nozzle. \"Boyd says hello.\" Nothing else."
    }
   ],
@@ -329,18 +341,18 @@
   "id": "mia_st_hellob",
   "title": "A gas pump",
   "slot": [
-   "a",
-   "e"
+   "e",
+   "n"
   ],
   "when": {
    "bars": 2
   },
   "scene": [
    {
-    "bg": "bay7",
+    "bg": "truckcab",
     "light": "night",
     "who": [],
-    "shot": "An older man in a faded fishing shirt at the next gas pump at night under white canopy lights, cap low, nodding once toward the camera.",
+    "shot": "Through a pickup's open window at night, an older man at the next unbranded gas pump under a plain white canopy with no signs nods once toward the camera.",
     "cap": "The man at the next pump doesn't look up. \"Boyd says hello. Drive careful.\""
    }
   ],
@@ -357,8 +369,7 @@
   "id": "mia_st_vosbros",
   "title": "The Tide token",
   "slot": [
-   "a",
-   "e"
+   "a"
   ],
   "when": {
    "flag": "mia_vos_signed",
@@ -369,7 +380,7 @@
     "bg": "tower",
     "light": "day",
     "who": [],
-    "shot": "Three young men in matching plain grey hoodies crowd toward the camera outside a Brickell tower, grinning, one raising a phone with its back to the lens.",
+    "shot": "Three men in matching plain grey hoodies with a blank chrome stripe hold up phones toward the camera in a glass-and-chrome tower lobby.",
     "cap": "Three matching hoodies. \"Chrome ski! Tide token, baby. To the moon.\""
    }
   ],
@@ -391,7 +402,8 @@
     },
     "r": "Vos texts within the hour: \"Bad optics, buddy.\""
    }
-  ]
+  ],
+  "at": "tower"
  },
  {
   "id": "mia_st_storm",
@@ -410,7 +422,7 @@
     "light": "day",
     "who": [],
     "shot": "Rain sheeting off the edge of the Basin's concrete grandstand roof in the afternoon, the bay grey and pocked, lightning over the skyline.",
-    "cap": "The three o'clock storm, on time. You run for the grandstand's shade."
+    "cap": "The three o'clock storm, on time. You run for cover under the grandstand."
    },
    {
     "bg": "basin",
@@ -451,14 +463,14 @@
     "light": "day",
     "who": [],
     "shot": "A drawbridge over the Miami River raised high, an old freighter stacked with bicycles and mattresses sliding through beneath it, crew waving from the rail.",
-    "cap": "The bridge goes up. A freighter for Port-au-Prince slides under, bikes ten high."
+    "cap": "The bridge goes up. A freighter for Port-au-Prince slides through, bikes stacked."
    },
    {
     "bg": "riveryard",
     "light": "day",
     "who": [],
     "shot": "A freighter deckhand leans on the rail and waves toward the camera, a stack of mattresses behind him, the bridge's raised span overhead.",
-    "cap": "A deckhand waves at your trailer. Twelve minutes. Nobody hurries."
+    "cap": "A deckhand waves at your trailer. Twelve minutes. The bridge won't be rushed."
    }
   ],
   "ch": [
@@ -492,14 +504,14 @@
     "bg": "tower",
     "light": "day",
     "who": [],
-    "shot": "A Brickell street flooded ankle-deep under a bright clear sky, seawater bubbling up from a storm drain, a doorman in a suit holding his shoes.",
+    "shot": "Through a tower lobby's floor-to-ceiling glass, a Brickell street flooded ankle-deep under a clear sky, seawater bubbling from a storm drain.",
     "cap": "King tide: blue sky, salt water bubbling out of the drains."
    },
    {
     "bg": "tower",
     "light": "day",
     "who": [],
-    "shot": "A doorman in a dark suit stands barefoot in ankle-deep seawater outside a glass tower, shoes in one hand, shrugging toward the camera.",
+    "shot": "A doorman in a dark suit stands barefoot in ankle-deep seawater at the lobby's glass doors, shoes in one hand, shrugging toward the camera.",
     "cap": "The doorman holds his shoes and shrugs. Miami."
    }
   ],
@@ -522,11 +534,17 @@
  },
  {
   "id": "mia_st_coladas",
-  "title": "Twelve coladas",
+  "title": "Coladas for the table",
   "at": "window",
   "slot": "m",
   "when": {
-   "met": "chela"
+   "met": "chela",
+   "dow": [
+    2,
+    3,
+    4,
+    6
+   ]
   },
   "scene": [
    {
@@ -542,7 +560,7 @@
     "say": [
      [
       "chela",
-      "Twelve coladas for the table. You carry. I am eighty-one, I don't carry."
+      "Three coladas for the table. You carry, corazón. I'm eighty-one. I don't carry."
      ]
     ]
    }
@@ -569,7 +587,7 @@
       "charm": 5
      }
     },
-    "r": "The elders toast you with thimbles."
+    "r": "The elders raise their little cups to you."
    }
   ]
  }

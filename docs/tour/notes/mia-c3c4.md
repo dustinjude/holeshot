@@ -41,3 +41,21 @@ Writer session on branch `plate-one-mia`. Files: `mia/city.json`, `mia/people.js
   (vos, boyd, brito, lourdes, rafael, lionel, kerr; `mallory` is a cameo).
 - 8 `[SEAM]` for R8's home-round seams (`!arrive`, `!vote`, `!shutters`, `!storm`, `!feast`, `!summons`, `!resolve`,
   `!depart`): C5's R8 beats (and the arrival).
+
+## Review mia-1 (head writer, 32 findings): applied
+- Vale's `look` (both castings) is bible 4.16's prompt text word for word from "Venezuelan-Lebanese American model and
+  influencer..."; `wear.usual` is the prompt's wear clause, sneakers dropped. (The slice-1 note that called it word for word
+  was wrong.) Other looks are left until the engine changes the anchor template (#2/#32).
+- `world` is bible 4.1's line exactly. Ronny's `@pits` row has `leg:["road","R8"]` again (in town on the road by `fly`).
+  Mallory has no schedule. Voice tics: Boyd "Captain", Yanet "racer" or nothing, Vos "{mynum}, the brand". Marlo's, Chela's
+  and Vale's `v`/`know` carry the bible's specifics.
+- Acts: coaching `rnd:2`; the Lowlight show energy -30; the dime book sets `mia_dimes` (Chela's file pays it out after the
+  weekend); the counter cues C5's `lourdes_counter`; added `mia_a_delivery_b` (Boyd's delivery, sets `mia_delivery_boyd`,
+  heat +5: for C5 to read), `mia_a_dealer` (Halyard dealer day), `mia_a_content` (VOS content day).
+- Street: traffic and gas-pump encounters use the `truckcab` set with unbranded pumps; fan `at:basin`, VOS hoodies
+  `at:tower`; condo and king tide moved into or against the tower lobby; slots fit the light; coladas only on Chela's
+  window days; twins for the condo pose by sponsor. **Not done:** the tourist rescue's "Reese bond +4 if present": there is no
+  "not with" condition, so a twin would leave the plain choice missing when you've met Reese elsewhere. Kept one choice.
+- **For the speaker check** (kept in `lang.safe` on the head writer's word, to a native speaker before merge two): corazón,
+  cariño, mi vida, mi cielo, colada, coladas, cafecito, cortadito, pastelito, pastelitos, croqueta, croquetas, abuela, dale,
+  pana, Noche Buena, Nochebuena, mon cœur, Pez, bodega, guayabera, mojo, lechón, flan, tostada.

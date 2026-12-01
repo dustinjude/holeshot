@@ -7,7 +7,7 @@
   "rom": 0,
   "dz": "fear",
   "role": "the grandmother who raised you from twelve; a retired seamstress who runs a dime book on your motos at the domino tables",
-  "v": "Cuban-born; Spanish and English mixed mid-sentence; bossy, funny, devout, practical. Insults as love. Never says I love you: says Eat. Calls you corazón or kid. Comments on everyone's weight, job and posture.",
+  "v": "Cuban-born; Spanish and English mixed mid-sentence; bossy, funny, devout, practical. Insults as love. Never says I love you: says Eat. Calls you corazón or kid. Comments on everyone's weight, job and posture. Sees people as a seamstress does: hems, seams, who had their trousers taken in; her insults are fittings ('You look like a racer, which is not a compliment.'). Will talk about anything except Armando's death; turns it to food or church.",
   "know": [
    "She came alone at seventeen with one suitcase and a sewing machine, and sewed wedding dresses in a back room in Hialeah for forty years.",
    "Her husband Armando built the house with his brothers in 1971; the roof is the last thing he touched before he died.",
@@ -89,7 +89,7 @@
   "rom": 0,
   "dz": "fear",
   "role": "Chela's granddaughter and your sister in all but blood; a dispatcher at the port who keeps your books and reads your contracts",
-  "v": "Rapid, sardonic, bilingual, in lists. Protective by attacking. Texts in capitals when angry. Calls you racer; your first name only when it's serious.",
+  "v": "Rapid, sardonic, bilingual, in lists. Protective by attacking. Texts in capitals when angry. Calls you racer; when it's serious, she stops calling you anything.",
   "know": [
    "She failed the law-school entrance exam once and never told Chela.",
    "She has paid Bay 7's rent twice from her own savings.",
@@ -277,6 +277,7 @@
     18,
     {
      "leg": [
+      "road",
       "R8"
      ],
      "wd": [
@@ -540,7 +541,7 @@
   },
   "sp0": 35,
   "role": "your ex, first officer of the Lantern, the motor yacht Vos charters; Colombian-American, raised in Kendall; left you two seasons ago when you were losing",
-  "v": "Cool and clipped, maritime precise: Copy. Negative. Noted. A smile you have to earn. Never says what Marlo feels; shows it by what Marlo remembers. Hates sweet talk. Teases sharp, then stops.",
+  "v": "Cool and clipped, maritime precise: Copy. Negative. Noted. A smile you have to earn. Never says what Marlo feels; shows it by what Marlo remembers: your coffee order, your bad knee, the number on your first ski. Sweet talk gets one word: Don't. Teases sharp, then stops.",
   "know": [
    "Your old helmet sticker is still stuck under the Lantern's chart table.",
    "Why Marlo left: you asked Marlo to give up the yacht ticket for a season you couldn't pay for. Marlo said no, then left before you could say it was fine.",
@@ -981,8 +982,8 @@
   "v": "On camera she poses and her team's captions speak for her. Off camera she says very little, most of it about light or money, flat and exact. Says dale to agree. Calls you Prop, later pana, and in love mi vida. Hates flattery. Never says I love you; says Look at me. Not at the lens. Hurt: one true sentence, then she leaves. In a fight, fast and loud, then a laugh she can't stop. Never writes your captions, never names a real brand, model, photographer or platform, never poses for a photo.",
   "know": [
    "Vale has posed on forty-one skis and never started one. She came from Caracas at nineteen with her mother and two suitcases; her first Miami job was handing out perfume samples in a mall.",
-   "Everything you've ever seen Vale love was a contract: eight months with a shortstop, never one dinner alone. Her team writes her captions, her messages, even the birthday post to her own mother.",
-   "The clause: $40,000 at twenty-four for a likeness clause. The brand owns a finished digital double of her face and voice, has posted it as her three times this spring, and means to keep it and not renew her. I'm thirty in June. It isn't."
+   "Everything you've ever seen Vale love was a contract: eight months with a shortstop, two press releases, never one dinner alone. Her team writes her captions, her messages, even the birthday post to her own mother. She fired her mother as her manager at twenty-six; they text at Christmas.",
+   "The clause: $40,000 at twenty-four for a likeness clause. The brand owns a finished digital double of her face and voice, has posted it as her three times this spring, and means to keep it and not renew her. Her words: \"I'm thirty in June. It isn't.\""
   ],
   "cold": "Sunglasses down. One true sentence, and she is already walking.",
   "mood": {
@@ -992,11 +993,11 @@
    "cold": "Sunglasses down, mouth a straight line."
   },
   "look": {
-   "w": "a 29-year-old Venezuelan-Lebanese American woman, tall with a slim athletic build, warm golden-tan skin, long very dark brown hair almost black in loose glossy waves past the shoulders with a centre parting, thick softly arched dark brows, dark grey-brown almond-shaped eyes with a fine dark winged liner, a slim straight nose, berry-mauve lipstick, a wide bright smile with very white teeth, medium faceted pale-gold hoop earrings, dark sunglasses with gold temples pushed up on top of the head",
-   "m": "a 29-year-old Venezuelan-Lebanese American man, tall with a lean swimmer's build, warm golden-tan skin, thick very dark brown hair in loose glossy waves to the jaw pushed back off the face, thick straight dark brows, dark grey-brown almond-shaped eyes, a slim straight nose, a short neatly kept dark beard, a wide bright smile with very white teeth, small faceted pale-gold hoop earrings, dark sunglasses with gold temples pushed up into the hair"
+   "w": "Venezuelan-Lebanese American model and influencer, the face of an eyewear campaign, tall with a slim athletic build, warm golden-tan skin, long very dark brown hair in loose glossy waves past the shoulders with a centre parting, thick softly arched dark brows, dark grey-brown almond-shaped eyes with a fine winged liner, a slim straight nose, berry-mauve lipstick, a wide bright smile with very white teeth, medium faceted pale-gold hoop earrings, dark sunglasses with gold temples pushed up on top of the head",
+   "m": "Venezuelan-Lebanese American model and influencer, the face of an eyewear campaign, tall with a lean swimmer's build, warm golden-tan skin, thick very dark brown hair in loose glossy waves to the jaw pushed back off the face, thick straight dark brows, dark grey-brown almond-shaped eyes, a slim straight nose, a short neatly kept dark beard, a wide bright smile with very white teeth, small faceted pale-gold hoop earrings, dark sunglasses with gold temples pushed up into the hair"
   },
   "wear": {
-   "usual": "a loose white linen shirt worn open over a fitted short-sleeved turquoise-and-white rash guard, white shorts to mid-thigh with turquoise side panels, clean white canvas sneakers",
+   "usual": "a loose white linen shirt open over a fitted short-sleeved turquoise-and-white rash guard and white shorts to mid-thigh with turquoise side panels",
    "night": "a pale-turquoise linen suit over a white tee, white loafers, the gold hoops, the sunglasses still pushed up",
    "off": "an old grey hoodie with the hood up, dark sunglasses on, no makeup, flip-flops",
    "water": "the turquoise-and-white rash guard and a life jacket",
@@ -1286,7 +1287,7 @@
   "rom": 0,
   "dz": "cold",
   "role": "founder of VOS Capital, an invented crypto fund with a chrome logo nobody can read; your flashiest possible sponsor; Boyd's laundromat",
-  "v": "Hype: content, the brand, let's build, aligned. Invented coin talk about the Tide token. Says your name as if it's a product. Never finishes a sentence about money. Under pressure, a whine.",
+  "v": "Hype: content, the brand, let's build, aligned. Invented coin talk about the Tide token. Says your plate number like a product: '{mynum}, the brand.' Never finishes a sentence about money. Under pressure, a whine.",
   "know": [
    "He grew up in a trailer in Ohio and changed his name from Steven Voskuil.",
    "The fund is underwater and has been since spring.",
@@ -1357,7 +1358,7 @@
   "rom": 0,
   "dz": "cold",
   "role": "the book: runs a book on the tour from a stilt house on the flats; loans, then freight, then runs, then throws",
-  "v": "Courtly, quiet, Old Florida; nautical metaphors; never threatens directly. Calls you by your first name, never your racing name. Gifts instead of threats.",
+  "v": "Courtly, quiet, Old Florida; nautical metaphors; never threatens directly. Calls you 'Captain', courtly and a little mocking; never your name. Gifts instead of threats.",
   "know": [
    "He paid Hap's lawyer in 1988, and never once visited.",
    "He started his book in 1979 because a race promoter cheated him out of a purse.",
@@ -1764,21 +1765,6 @@
   "look": "a tanned white man of 52, a square jaw, silver temples, tinted glasses, not a lookalike of anyone",
   "wear": {
    "usual": "a navy linen suit"
-  },
-  "sched": [
-   [
-    "marina",
-    17,
-    27,
-    {
-     "leg": [
-      "L4"
-     ],
-     "wd": [
-      3
-     ]
-    }
-   ]
-  ]
+  }
  }
 }

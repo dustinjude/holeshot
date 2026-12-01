@@ -4,7 +4,7 @@
  "country": "United States",
  "accent": "#14a3a3",
  "trophy": "the Basin Revival",
- "world": "Present-day Miami, Florida: shallow green Biscayne Bay inside the barrier islands, the Atlantic outside, a working river through downtown, humid haze, afternoon thunderheads, royal palms and sea grape, terrazzo and jalousie windows, chain-link and coral-rock walls, iguanas on seawalls, pelicans on pilings.",
+ "world": "Present-day Miami, Florida, United States: shallow green Biscayne Bay inside the barrier islands, the Atlantic outside, a working river through downtown, humid haze, afternoon thunderheads, royal palms and sea grape, terrazzo and jalousie windows, chain-link and coral-rock walls, iguanas on seawalls, pelicans on pilings.",
  "allow": [
   "Miami",
   "Florida",
@@ -239,6 +239,9 @@
    "map": [
     270,
     380
+   ],
+   "acts": [
+    "mia_a_content"
    ]
   },
   "marina": {
@@ -256,7 +259,9 @@
    "pn": "Halyards against masts in the dark, a tall white yacht's deck lights and masthead light glowing, black water between the docks.",
    "acts": [
     "mia_a_counter",
-    "mia_a_delivery"
+    "mia_a_delivery",
+    "mia_a_delivery_b",
+    "mia_a_dealer"
    ],
    "map": [
     200,
@@ -526,14 +531,18 @@
   {
    "id": "mia_a_dimes",
    "at": "window",
-   "label": "Chela's dime book: dimes on your next moto",
+   "label": "Chela's dime book: twenty in dimes on your next weekend",
    "slot": [
     "m"
    ],
    "cost": 20,
    "en": 0,
    "fx": {
-    "pmood": 3
+    "pmood": 3,
+    "flag": "mia_dimes"
+   },
+   "when": {
+    "noflag": "mia_dimes"
    }
   },
   {
@@ -620,8 +629,7 @@
     "cash": 200
    },
    "when": {
-    "legx": "R8",
-    "rnd": 3
+    "rnd": 2
    }
   },
   {
@@ -632,7 +640,10 @@
     "a"
    ],
    "cost": 0,
-   "en": 0
+   "en": 0,
+   "fx": {
+    "cue": "lourdes_counter"
+   }
   },
   {
    "id": "mia_a_delivery",
@@ -646,6 +657,26 @@
    "fx": {
     "cash": 400,
     "slots": 3
+   }
+  },
+  {
+   "id": "mia_a_delivery_b",
+   "at": "marina",
+   "label": "Deliver a boat for a man who pays cash",
+   "slot": [
+    "m"
+   ],
+   "cost": 0,
+   "en": -30,
+   "when": {
+    "flag": "mia_boyd_freight",
+    "chance": 0.5
+   },
+   "fx": {
+    "cash": 400,
+    "slots": 3,
+    "flag": "mia_delivery_boyd",
+    "heat": 5
    }
   },
   {
@@ -718,7 +749,7 @@
     "n"
    ],
    "cost": 0,
-   "en": -15,
+   "en": -30,
    "xp": {
     "flow": 10
    },
@@ -729,6 +760,39 @@
    "fx": {
     "show": "mia_show_lowlight",
     "mrep": 5
+   }
+  },
+  {
+   "id": "mia_a_dealer",
+   "at": "marina",
+   "label": "Halyard dealer day",
+   "slot": [
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "when": {
+    "flag": "mia_halyard_signed"
+   },
+   "fx": {
+    "spm": 3
+   }
+  },
+  {
+   "id": "mia_a_content",
+   "at": "tower",
+   "label": "A VOS content day",
+   "slot": [
+    "a"
+   ],
+   "cost": 0,
+   "en": -15,
+   "when": {
+    "flag": "mia_vos_signed",
+    "noflag": "mia_vos_cut"
+   },
+   "fx": {
+    "fol": 2000
    }
   }
  ],
