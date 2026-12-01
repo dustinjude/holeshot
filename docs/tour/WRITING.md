@@ -372,6 +372,7 @@ A tour person (`tour:true`; Nour first) may have `seam` in their lines file: tex
 - `debt: {"boyd": "clear"}` sets the dollars and the favours owed to Boyd to 0; numbers and `"favour"` work as before.
 - `rform: {"camille": {"top": 0.01}}` or `{"camille": {"turn": -0.02}}`: the rival's form for the next race only, one axis per key (`top`, `turn`, `launch`), clamped with the rest at 0.02 summed. Two choices, two `rform`s (helped: +0.01; kept secret: -0.02).
 - An opening beat about one person (`mia/lines/open.json`, `ev:"open"`, `k:"nico"`) may take that person's id (`nico_dawn`, `rory_sheet`) and counts as their bible beat.
+- Shows: a town's `city.json` (and `mia/city.json`) may carry `"shows": {"kel_strand_fire": {"label": "Play by the fires on the strand", "at": "strand", "pay": [200, 900], "window": 180, "wmod": [{"when": {"mrep": 20}, "ms": 40}], "great": {...}, "ok": {...}, "miss": {...}}}`. The id takes your pack's code, `at` is one of your places, `pay` is whole dollars (low, high), `window` and `wmod` are optional, and the three grades are fx (no `heat`, `bet` and the like in a `crime:false` town). The label is a line: 90 characters at most, English or your checked list. `{"show": "kel_strand_fire"}` in any fx plays it.
 - Strong language (decisions 7) is on `tour.json` `en`: shit, fuck, asshole and their forms, bastard, goddamn, damn, hell, piss.
 
 ## 5. The content line

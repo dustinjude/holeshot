@@ -124,7 +124,7 @@
              "prologueCap": 90}
   },
   "sets": ["gate", "plane", "crewmotel", "teamhotel", "niceplace", "hallway", "hauler", "box", "truckcab", "meeting", "techbay", "pontoon", "medtent"],
-  "budget": {"tr": 760, "mia": 1040, "doh": 230, "pat": 220, "cay": 210, "dab": 210, "olb": 210, "gyr": 200, "tob": 220, "hav": 150, "epi": 130, "town": 230},
+  "budget": {"tr": 760, "mia": 1040, "doh": 230, "pat": 220, "cay": 210, "dab": 210, "olb": 230, "gyr": 200, "tob": 220, "hav": 150, "epi": 130, "town": 230},
   "look": {
     "place": "Photoreal location still for a sports and crime drama shot on real locations: natural light only, salt haze in the air, noon light blown white, sodium-amber lamps and red and green navigation lights on black water at night, a teal and amber grade, deep focus, a 35 mm lens at eye height. The place is the subject: nobody in focus, any people small, far off and turned away. No text, logos or insignia anywhere: signs, hulls, boats, vehicles and uniforms are plain and unbranded, and nothing is readable.",
     "portrait": "Photoreal editorial portrait for a glamorous sports drama: one person, head and shoulders, facing the lens with a strong, confident expression, soft daylight from one side with a warm rim light, a plain softly blurred background, real skin texture, natural make-up, good styling, sharp eyes, a teal and amber grade, an 85 mm lens.",

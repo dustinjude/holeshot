@@ -674,7 +674,7 @@ Every key a lines file may hold:
 | | `spon` / `unspon` | Sign or drop a sponsor |
 | | `mrep` | Music rep ± |
 | | `track` | `{subject, q?}` |
-| | `show` | A show id |
+| | `show` | A show id: a key of a town's (or Miami's) `city.json` `shows`, or of `tour.json` `rules.music.shows` (tr's label shows). A show is `{label, at, pay:[lo, hi], window?, wmod?:[{when, ms}], great, ok, miss}`: its id takes the pack's code (`kel_strand_fire`), `at` is a place in that pack (tr: `@role`, a set or `c:place`), `pay` whole dollars with lo ≤ hi, `window` a positive number of ms, `wmod` a condition and a number of ms each, and the three grades are fx (in a `crime:false` pack, held to §2.3). pack-check: SHAPE, ID, DUPID, REF, WHEN, FX, CRIMEFREE, and the label through LEN, LANG and TOKEN |
 | | `press` | A headline id |
 | Racing | `edge` | `{top?, turn?, launch?, until?, unless?}`: queued for the next moto (or until a leg), clamped at application |
 | | `rform` | `{camille: {turn: -0.02}}`: the next race only, clamped |

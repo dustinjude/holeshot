@@ -433,7 +433,9 @@ function cueChain(ids,fin){
   if(!ids.length)return fin();
   const id=ids.shift(),rest=()=>cueChain(ids,fin);
   if(id==="enddock")return HOOK.enddock(rest);
-  const b=BEAT[id];
+  // A cue may name a var group (its name) or any member: the whole group resolves, and the first passing member by pri plays.
+  const g=BEAT[id]&&BEAT[id].var||(VARS[id]?id:null);
+  const b=g?varPick(g,{any:1}):BEAT[id];
   if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
 }
 // The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
