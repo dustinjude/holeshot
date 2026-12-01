@@ -179,7 +179,7 @@
    ],
    "flat": [
     "You.",
-    "You. Sit. The coffee here is a crime.",
+    "Coffee. The paddock's is terrible, so I brought two.",
     "Sit. I'll tell you about the wind.",
     "I was thinking about you. Your starts. Only the starts.",
     "Hm. You slept. Good.",
@@ -770,14 +770,18 @@
       [
        "camille",
        "flat"
-      ],
-      [
-       "nour",
-       "flat"
       ]
      ],
-     "shot": "Camille at the press rail on the quay at dusk, phones and microphones held out, Nour Wassef at the edge of the riser with a handheld mic.",
-     "cap": "Saturday's scrum on the quay. Somebody asks Camille about the American rookies."
+     "shot": "Camille at the press rail on the quay at night under canopy work lights, reporters beside the rail holding phones and microphones toward Camille.",
+     "cap": "Saturday's scrum on the quay. Somebody asks Camille about the American rookies.",
+     "v": [
+      {
+       "when": {
+        "flag": "rory_doha_hosp"
+       },
+       "cap": "Rory's on a drip across town. A reporter asks Camille about you."
+      }
+     ]
     },
     {
      "bg": "@pits",
@@ -788,7 +792,7 @@
        "up"
       ]
      ],
-     "shot": "Camille at the quay press rail at dusk, hands in the blazer pockets, looking past the reporters toward the camera.",
+     "shot": "Camille at the quay press rail at night under the canopy work lights, hands in the blazer pockets, looking past the reporters toward the camera.",
      "say": [
       [
        "camille",
@@ -818,7 +822,7 @@
        "flat"
       ]
      ],
-     "shot": "Reporters at the quay press rail at dusk swing their phones and cameras toward the camera, Camille behind them, arms folded.",
+     "shot": "Reporters at the quay press rail at night under the canopy work lights swing their phones and cameras toward the camera, Camille behind them, arms folded.",
      "cap": "The scrum laughs. Every lens swings round to you."
     }
    ],
@@ -834,6 +838,9 @@
        "camille": 3
       },
       "fol": 500
+     },
+     "need": {
+      "noflag": "rory_doha_hosp"
      }
     },
     {
@@ -844,6 +851,21 @@
        "camille": 2
       },
       "spm": 2
+     },
+     "need": {
+      "noflag": "rory_doha_hosp"
+     }
+    },
+    {
+     "t": "\"My crew chief's in hospital. Ask me in Pattaya.\"",
+     "tone": "honest",
+     "need": {
+      "flag": "rory_doha_hosp"
+     },
+     "fx": {
+      "respect": {
+       "camille": 3
+      }
      }
     }
    ]
@@ -1896,15 +1918,9 @@
   {
    "id": "camille_table",
    "k": "camille",
-   "title": "Chela's table",
-   "leg": "R8",
-   "wd": 3,
-   "slot": "e",
-   "at": "mia:casa",
    "when": {
     "flag": "mia_inv_camille"
    },
-   "label": "Camille at Chela's table",
    "scene": [
     {
      "bg": "mia:casa",
@@ -1969,6 +1985,19 @@
        "camille",
        "Chela asked if I'm good enough for you. I said no. She liked that."
       ]
+     ],
+     "v": [
+      {
+       "when": {
+        "tx": 39
+       },
+       "say": [
+        [
+         "camille",
+         "Chela asked if I'm good enough for you. I said yes. Wrong answer."
+        ]
+       ]
+      }
      ]
     }
    ],
@@ -1976,13 +2005,18 @@
     {
      "t": "Pass Camille the rice",
      "tone": "sweet",
+     "need": {
+      "t": 40
+     },
      "fx": {
       "b": 8,
       "flag": "mia_chela_camille"
      },
      "r": "Chela approves. The whole street will know by Friday."
     }
-   ]
+   ],
+   "in": "chela_rival",
+   "leg": "R8"
   },
   {
    "id": "camille_orders",
