@@ -34,10 +34,10 @@
     "Tell me what the ski needs. Not what you want. What it needs.",
     "One minute. My brother. Yes, yes. Okay. Now you.",
     {"x": "Faisal's coffee first. Otherwise he's offended. Then business.", "at": "yard"},
-    {"x": "Your box was out by Monday noon. Remarkable. I won't ask.", "when": {"flag": "doh_teo_help"}}
+    {"x": "Your box is out already? Then you need nothing from me. Sad day.", "when": {"flag": "doh_teo_help"}}
    ],
    "down": [
-    "Bad morning. A shipment sitting in a port I won't name.",
+    "Bad morning. A shipment sitting in Mumbai, enjoying the view.",
     "Hot. Even my phones are sweating.",
     "Customs. Always customs. Sit, the shade is free."
    ],
@@ -156,7 +156,7 @@
    "line": "Your grate is tired. Your plate is fine. You, I wouldn't change. Much.",
    "opts": [
     {"t": "Ask what \"much\" means", "tone": "funny", "fx": {"b": 2}, "r": "\"You brake before the second turn. Like a tourist. Lovingly.\""},
-    {"t": "Ask him to price the grate", "tone": "honest", "fx": {"t": 2}, "r": "Four hundred. At cost. Because you asked straight."},
+    {"t": "Ask him to price the grate", "tone": "honest", "fx": {"t": 2}, "r": "\"For you, a price that makes my brother shout. Come to my canopy.\""},
     {"t": "\"I'll keep the tired one.\"", "tone": "cool", "fx": {"b": -1}}
    ]
   },
@@ -182,7 +182,7 @@
    "flat": [
     "Mm. I'm listening. One ear each side.",
     "Okay. Slowly. I'm doing sums and listening.",
-    "Go on. Straight bat. Tell it plain."
+    "Go on. From the start. Don't skip the good part."
    ],
    "down": [
     "Some days the ball just keeps the edge.",
@@ -199,7 +199,7 @@
    "flat": [
     "Funny. I'll laugh properly when the phone stops.",
     "Ha. Okay. Decent. Two runs.",
-    "My brother tells it better. He's a bad man for jokes."
+    "My brother tells it better. Then he explains it. Terrible."
    ],
    "down": [
     "Later I'll laugh. I promise. Later.",
@@ -305,7 +305,7 @@
       }
      ]
     },
-    {"t": "Buy the next round", "cost": 2, "tone": "sweet", "fx": {"b": 3}, "r": "Anil lets you. He's keeping score, and he's delighted."},
+    {"t": "Pay for the next karak", "cost": 2, "tone": "sweet", "fx": {"b": 3}, "r": "Anil lets you. He's keeping score, and he's delighted."},
     {"t": "Ask him to explain cricket", "tone": "funny", "fx": {"b": 4}, "r": "Forty minutes, three glasses. You still don't understand. He's thrilled."}
    ]
   },
@@ -327,7 +327,7 @@
   {
    "id": "anil_t_pump",
    "when": {"leg": "R1", "wd": 4, "slot": "m", "flag": "doh_anil_way"},
-   "text": "Your pump is in Faisal's hull. Six this morning. Straight bat, my friend.",
+   "text": "Your pump has been in the club hull since six. You're batting now, my friend.",
    "opts": [
     {"t": "\"You're a legend.\"", "fx": {"b": 2}},
     {"t": "\"What do I owe you?\"", "fx": {"t": 2}}

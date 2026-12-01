@@ -62,7 +62,7 @@
    ],
    "down": [
     "Glasses off. Sorry. It's been a long day of liars.",
-    "Somebody explained a ride plate to me today. To me.",
+    "Somebody explained the sound limit to me today. To me.",
     "Bad day. Not yours. Mine."
    ],
    "cold": [
@@ -81,7 +81,7 @@
    ],
    "flat": [
     "Ask. I'll answer exactly, or not at all.",
-    "The lane smells of cardamom. I've decided to live here.",
+    {"x": "The lane smells of cardamom. I've decided to live here.", "at": "souq"},
     "Your number. I'd know it in the dark now.",
     {"x": "The basin is flat tonight. Look at it. Free inspection.", "at": "quay"}
    ],
@@ -109,9 +109,9 @@
     "Sit. Tell me one true thing about today.",
     "I drew your hull from memory. I got it right.",
     "Exactement. That face. Keep it until Sunday.",
-    "The lanterns are on. We could pretend this is a holiday.",
+    {"x": "The lanterns are on. We could pretend this is a holiday.", "at": "souq"},
     "I don't need a reason to come over. I checked the rules.",
-    {"x": "Quiet in here. Your ski isn't mine to check. Thankfully.", "at": "techbay"}
+    {"x": "Quiet in here. Your ski isn't mine to check. Thankfully.", "at": "techbay", "when": {"flag": "doh_sacha_recused"}}
    ],
    "down": [
     "Not a good day. Better now.",
@@ -212,7 +212,8 @@
    "scene": [
     {"bg": "quay", "who": [["sacha", "flat"]],
      "shot": "Sacha sits on the edge of a ski trailer under canopy work lights at dusk, clipboard on one knee, a setup sheet held up to read.",
-     "say": [["sacha", "Your launch map. I asked at dinner. You changed the subject beautifully."]]},
+     "say": [["sacha", "Your launch map. I asked at dinner. You changed the subject beautifully."]],
+     "v": [{"when": {"notseen": "sacha_d_souq"}, "say": [["sacha", "Your launch map. Which one do you run off the line? Professional curiosity."]]}]},
     {"bg": "quay", "who": [["sacha", "up"]],
      "shot": "Sacha holds a phone over a setup sheet laid on a ski's seat, under canopy work lights at dusk, smiling slightly.",
      "cap": "Sacha photographs your setup sheet with {his:sacha} own phone. For the tech file."}],
@@ -232,27 +233,29 @@
    "scene": [
     {"bg": "techbay", "who": [["sacha", "cold"]],
      "shot": "Sacha crouches at a race ski's hull in the tech bay, morning, a sound meter held out, clipboard balanced on one knee.",
-     "say": [["sacha", "Hull, plate, grate, sound. All within spec. Clean. Next."]]}]},
+     "say": [["sacha", "Hull, plate, grate, sound. All within spec. Clean. Next."]],
+     "v": [{"when": {"flag": "doh_anil_way"}, "say": [["sacha", "Hull, plate, sound: fine. The impeller: no. Fix it before practice."]]}]}]},
 
   {"id": "sacha_drive_hurt", "leg": "R1", "wd": 7, "slot": "n", "at": "dhows", "label": "The Corniche, ten o'clock",
-   "var": "sacha_drive", "pri": 3, "when": {"flag": "doh_sacha_lied"}, "fx": {"t": -15, "sp": -10},
+   "var": "sacha_drive", "pri": 3, "when": {"flag": "doh_sacha_lied"}, "fx": {"t": -15, "sp": -10, "rom": 4},
    "scene": [
     {"bg": "dhows", "who": [],
      "shot": "An empty kerb on the Corniche at night under a streetlamp, the lit dhows moored beyond, the West Bay towers glowing across the water.",
      "cap": "Ten o'clock on the Corniche. Sacha's car doesn't come."},
     {"bg": "hotel", "who": [],
      "shot": "The hotel's front desk at midnight, one folded sheet of paper waiting alone on the marble under a lamp.",
-     "cap": "At the desk, a recusal form: your number, Sacha's signature. Not a word else."}]},
+     "cap": "At the desk, a recusal form for the season. Your number. Sacha's signature."}]},
   {"id": "sacha_drive_con", "leg": "R1", "wd": 7, "slot": "n", "at": "dhows", "label": "The Corniche, ten o'clock",
    "var": "sacha_drive", "pri": 2, "when": {"flag": "doh_sacha_map", "noflag": "doh_sacha_asked"},
-   "fx": {"flag": "doh_sacha_con"},
+   "fx": {"flag": "doh_sacha_con", "rom": 4},
    "scene": [
     {"bg": "dhows", "who": [["sacha", "up"]],
      "shot": "Sacha reaches across to lift a blue folder off the passenger seat of a small white car at the Corniche kerb at night.",
      "cap": "A folder on the passenger seat. Sacha moves it to the back before you get in."},
     {"bg": "dhows", "who": [["sacha", "up"]],
      "shot": "A red traffic light through a car windscreen at night on the Corniche, Sacha in profile at the wheel, smiling slightly.",
-     "cap": "At the red light, Sacha's hand finds yours. Once. The light stays red a while."},
+     "cap": "At the red light, Sacha's hand finds yours. Once. The light stays red a while.",
+     "v": [{"when": {"noflag": "doh_sacha_recused"}, "cap": "At the red light, Sacha checks the mirror twice and says nothing."}]},
     {"bg": "hotel", "who": [["sacha", "flat"]],
      "shot": "Sacha turned toward the camera from the driver's seat of a car stopped outside a hotel entrance at night, glasses pushed up.",
      "say": [["sacha", "Not here. I'll see you on the tech line. Somewhere."]]}],
@@ -260,7 +263,7 @@
     {"t": "Hold on through the green", "heart": true, "tone": "cool", "fx": {"sp": 4}},
     {"t": "\"Good night, Sacha.\"", "fx": {"b": 2}}]},
   {"id": "sacha_drive_end", "leg": "R1", "wd": 7, "slot": "n", "at": "dhows", "label": "The Corniche, ten o'clock",
-   "var": "sacha_drive",
+   "var": "sacha_drive", "pri": 1, "when": {"flag": "doh_sacha_recused"},
    "scene": [
     {"bg": "dhows", "who": [["sacha", "up"]],
      "shot": "Sacha leans across to push open the passenger door of a small white car at the Corniche kerb at night, the lit dhows behind.",
@@ -277,10 +280,19 @@
      "say": [["sacha", "Not here. Not this week. Ask me properly, somewhere else."]]}],
    "ch": [
     {"t": "\"Come to Europe. Ask for the European rounds.\"", "heart": true, "tone": "honest",
-     "need": {"b": 50, "sp": 60}, "fx": {"trav": 1, "flag": "doh_sacha_euro", "sp": 6}},
+     "need": {"b": 50, "sp": 60}, "fx": {"trav": 1, "rom": 2, "flag": "doh_sacha_euro", "sp": 6}},
     {"t": "\"Havasu. Promise me.\"", "heart": true, "tone": "cool", "remember": "sacha",
-     "fx": {"flag": "hv_sacha", "sp": 4}},
-    {"t": "\"Good night, Sacha.\"", "tone": "honest", "fx": {"flag": "doh_sacha_memory", "b": 3}}]}
+     "fx": {"flag": "hv_sacha", "rom": 7, "sp": 4}},
+    {"t": "\"Thank you for this week, Sacha.\"", "tone": "honest", "fx": {"flag": "doh_sacha_memory", "rom": 0, "b": 3}}]},
+  {"id": "sacha_drive_plain", "leg": "R1", "wd": 7, "slot": "n", "at": "dhows", "label": "The Corniche, ten o'clock",
+   "var": "sacha_drive",
+   "scene": [
+    {"bg": "dhows", "who": [["sacha", "flat"]],
+     "shot": "Sacha leans on the open door of a small white car at the Corniche kerb at night, glasses pushed up, the lit dhows behind.",
+     "say": [["sacha", "Last night in Doha. Nobody flies out without seeing the Corniche lit. My rule."]]}],
+   "ch": [
+    {"t": "Ride along the Corniche", "tone": "honest", "fx": {"b": 3, "sp": 2}},
+    {"t": "\"Good night, Sacha.\"", "fx": {"b": 1}}]}
  ],
  "dates": [
   {"id": "sacha_d_souq", "plan": "doh_souq",
@@ -303,11 +315,11 @@
      "say": [["sacha", "Not here."]]}],
    "ch": [
     {"t": "Tell Sacha why you really race", "tone": "honest", "fx": {"sp": 6, "b": 4}},
-    {"t": "Slide the napkin back: \"Your sponson's two degrees off.\"", "tone": "cool", "fx": {"sp": 6, "b": 2}},
+    {"t": "Slide the napkin back: \"Your sponson's two degrees off.\"", "tone": "cool", "fx": {"flag": "doh_sacha_napkin", "sp": 6, "b": 2}},
     {"t": "Split the bill to the last coin", "tone": "funny", "fx": {"b": 3, "t": 2}}]}
  ],
  "texts": [
-  {"id": "sacha_t_napkin", "when": {"seen": "sacha_d_souq", "leg": "R1"}, "bid": true, "photo": "napkin",
+  {"id": "sacha_t_napkin", "when": {"flag": "doh_sacha_napkin", "leg": "R1"}, "bid": true, "photo": "napkin",
    "text": "Corrected the sponson on the napkin. You were right. Don't get used to it.",
    "opts": [
     {"t": "\"Two degrees. I told you.\"", "tone": "cool", "fx": {"cx": 1, "sp": 2}},
@@ -324,7 +336,7 @@
     {"t": "\"Clean check.\"", "tone": "cool", "fx": {"cx": 1, "b": 2}},
     {"t": "\"Is that all?\"", "tone": "funny", "fx": {"cx": 1}}]},
   {"id": "sacha_t_olbia", "leg": "R5", "when": {"flag": "doh_sacha_memory"}, "photo": "postcard",
-   "text": "A postcard from Toulon. On the back, a hull. The chine is where I said.",
+   "text": "Toulon for a week. I drew it on a postcard for you. The chine is where I said.",
    "opts": [
     {"t": "\"It looks fast.\"", "fx": {"cx": 1, "b": 2}},
     {"t": "Pin it up in the box", "fx": {"keep": "A postcard with a hull drawn on it"}}]}
@@ -357,10 +369,10 @@
    "crash": ["I came the second I saw it. Sit. Let me look at you."]
   },
   "sched": [
-   ["techbay", 8, 12, {"wd": [5]}],
-   ["@pits", 8, 18, {"wd": [5, 6, 7]}],
-   ["@eat", 18, 21, {"wd": [2, 3]}],
-   ["@bar", 21, 23, {}]
+   ["techbay", 8, 12, {"wd": [5], "leg": ["R5", "R6", "R7", "R8", "R9"]}],
+   ["@eat", 18, 21, {"wd": [2, 3], "leg": ["R5", "R6", "R7", "R8", "R9"]}],
+   ["@pits", 7, 19, {"leg": ["R5", "R6", "R7", "R8", "R9"]}],
+   ["@bar", 21, 23, {"leg": ["R5", "R6", "R7", "R8", "R9"]}]
   ]
  },
  "dock": [
@@ -374,12 +386,12 @@
   {"when": {"flag": "doh_sacha_lied"}, "x": "Every round, a colleague did your tech. Sacha never said why. You knew.",
    "card": {"pic": "plate", "lines": ["One recusal form, signed in Doha, kept on file all season.", "Your number on it, and nothing else."]}},
   {"when": {"flag": "doh_sacha_euro"}, "x": "From Olbia on, Sacha checked every ski in the paddock but yours.",
-   "card": {"pic": "ticket", "lines": ["Sacha Marchand asked for the European rounds, and got them.", "The recusal form travelled with them, every round."]}},
+   "card": {"pic": "ticket", "lines": ["Sacha Marchand asked for the European rounds, and got them.", "The recusal form travelled too, every round."]}},
   {"when": {"flag": "hv_sacha"}, "x": "At Havasu, Sacha was on the tech line. Your ski went to the next table.",
    "card": {"pic": "lanyard", "lines": ["A promise made at a red light, kept in Arizona.", "Sacha checked your lanyard anyway. Twice. Off the record."]}},
   {"when": {"flag": "doh_sacha_memory"}, "x": "A postcard from Toulon at Olbia: a hull, finished at last.",
    "card": {"pic": "postcard", "lines": ["One dinner, one drive, one red light on the Corniche.", "The chine is exactly where Sacha said it would be."]}},
   {"x": "A scrutineer in Doha read your hull number twice. You still remember it.",
-   "card": {"pic": "napkin", "lines": ["Sacha Marchand, technical officials, round one.", "A napkin with a hull on it, two degrees off."]}}
+   "card": {"pic": "plate", "lines": ["Sacha Marchand, technical officials, round one.", "Your hull number, read aloud twice, as if it might change."]}}
  ]
 }

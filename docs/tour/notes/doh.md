@@ -42,3 +42,9 @@ Branch `plate-one-doh`, from `794b506`. Files: `src/tour/packs/doh/{city,people,
 
 - `camille_meet` (host of Friday's meeting and tech), Nour's `nour_hosp` (5e, left free), Camille's `camille_pools` (6e), Rory's `rory_heat` (6a): all `tr`.
 - References to `teo`, `rory`, `quinn`, `nico`, `camille` as people and to `rory_doha_hosp` as a flag.
+
+## After review (both files reviewed by a second agent and fixed)
+
+- With `tr` from plate-one-tr in a scratch tree: 0 errors, 0 warnings in doh; 194 of 230 pictures.
+- Sacha: the ending drive needs `doh_sacha_recused`; a plain friendly goodbye (`sacha_drive_plain`) is the catch-all. Heartbreak and the con set state ex (`rom 4`). The follow block's rows are limited to R5–R9 ("from Olbia"); if `trav` should place Sacha from R2, drop those `leg` rules (engine question). Heartbreak comes only from the lie (`doh_sacha_lied`): no Doha file plants a part from Boyd's man, which would sit too close to Doha's crime-free rule.
+- Open for the head writer: `hamad_offer` and `joy_singapore` are gated at trust 50 (bible: Hamad's reveal is 70). If trust starts at 50, they are open at once; raising Hamad's to 70 makes Faisal's `doh_tellhamad` near unreachable in one week. New flag `doh_sacha_napkin` (inside sacha.json).
