@@ -1,0 +1,1886 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Ciao. You're the one with the plate. Stand out of my light.",
+    "A rider who looks at the sky first. Rare. Ciao.",
+    "Ciao. The gulf is in a good mood. Use it.",
+    {
+     "x": "Good.",
+     "when": {
+      "flag": "olb_shells_left"
+     }
+    }
+   ],
+   "flat": [
+    "Ciao.",
+    "Watch the floats, not the flags. Flags lie.",
+    "Northwest wind blows three days, or six, or nine. Plan for nine.",
+    {
+     "x": "Mind the boards. Half this pier is older than me.",
+     "at": "piers"
+    },
+    {
+     "x": "Lot of canopies. Lot of people who never look up.",
+     "at": "quay"
+    }
+   ],
+   "down": [
+    "Sit. The bench doesn't charge.",
+    "The sea's in a mood. So am I.",
+    "Bad water? The gulf has bad hours. Not bad days."
+   ],
+   "cold": [
+    "Mm. Ciao.",
+    "Say it. The wind's coming.",
+    "I'm working. Talk while I look."
+   ]
+  },
+  "1": {
+   "up": [
+    "Ah. The rider who listens. Ciao.",
+    "Cloud on Tavolara's head means rain by supper. Not today. Today is clean.",
+    "Efisio says you're stubborn. From Efisio, that's love.",
+    {
+     "x": "Good.",
+     "when": {
+      "flag": "olb_shells_left"
+     }
+    },
+    {
+     "x": "You told Venturi's tender no. The whole harbour heard.",
+     "when": {
+      "flag": "olb_refused"
+     }
+    }
+   ],
+   "flat": [
+    "Ciao. Sit. Say nothing for a minute. Then talk.",
+    "Sardinians read the sky before the paper. The sky is honest.",
+    "Gulls sitting on the water. Calm until the next ferry.",
+    {
+     "x": "Spritz glasses everywhere and nobody looking at the sky. Every summer.",
+     "at": "corso"
+    }
+   ],
+   "down": [
+    "Sit. The bench has held worse than you.",
+    "The sea takes some days. It's not personal.",
+    "Bad laps? The wind was against you. The wind is against everyone."
+   ],
+   "cold": [
+    "Say what you came for.",
+    "You're standing in my light again.",
+    "I've pulled worse than you out of this harbour. Talk.",
+    {
+     "x": "Something rattles in your pocket. Shells. The airport will hear it too.",
+     "when": {
+      "flag": "olb_shells"
+     }
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. The gulf asked about you. I said nothing.",
+    "Ciao, pilot. Yes, you. Almost.",
+    "Wind's backing west. You'll like the water later.",
+    {
+     "x": "Good.",
+     "when": {
+      "flag": "olb_shells_left"
+     }
+    },
+    {
+     "x": "Efisio's floats are all tied. He'll say he did it alone.",
+     "at": "piers"
+    }
+   ],
+   "flat": [
+    "Sit. Here, on the side out of the wind.",
+    "Red sky behind Tavolara, glass water at first light. Remember it.",
+    "Your grandmother. She knows you ride in the maestrale?",
+    {
+     "x": "Watch the ferry smoke. It leans before the flags do.",
+     "at": "quay"
+    }
+   ],
+   "down": [
+    "Sit with me. We don't have to talk.",
+    "The wind turns. It always turns.",
+    "Whatever it is, the gulf has seen worse."
+   ],
+   "cold": [
+    "You were short with me. The wind is short. You don't have to be.",
+    "Sit or don't. The pier doesn't mind.",
+    "I'm not angry. I'm watching the sky. It's easier.",
+    {
+     "x": "I pilot Venturi's boat. I don't eat at his table. You did.",
+     "when": {
+      "flag": "tr_throw_r5"
+     }
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "Ajò, sit! Efisio, move over. Our rider is here.",
+    "You ride this gulf like you were born on the pier.",
+    "Thirty years I don't smile at riders. Look at me.",
+    "Ciao, friend. The gulf is flat for you. Don't tell anyone.",
+    "Next year you come out on the pilot boat at first light. No arguing.",
+    {
+     "x": "Good.",
+     "when": {
+      "flag": "olb_shells_left"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. We'll watch the floats and say nothing important.",
+    "Northwest wind: three days, six, nine. You get a week. Then go.",
+    "Efisio talks about you while he hauls. He drops lines doing it.",
+    "Grazie for sitting with an old man.",
+    "The sea is kind to you this week. Don't get used to it.",
+    {
+     "x": "The corso is loud. Sit at the end. The wind is honest down there.",
+     "at": "corso"
+    }
+   ],
+   "down": [
+    "Whatever it is, it's smaller out of the wind. Sit.",
+    "Sit. I'll watch the water for both of us.",
+    "Even ferries come in crooked some days."
+   ],
+   "cold": [
+    "I'm not angry. The sky is slower today. That's all.",
+    "Friends can be fools. Sit.",
+    "Something happened. Tell me, or don't.",
+    {
+     "x": "You took Venturi's money. I'll still bring you in. Not happily.",
+     "when": {
+      "flag": "tr_throw_r5"
+     }
+    }
+   ]
+  },
+  "-1": {
+   "up": [
+    "You're back. The wind came back too. Neither of you asked me.",
+    "Mm. Sit, if you're sitting.",
+    "The harbour forgives fast. I'm slower."
+   ],
+   "flat": [
+    "Mm.",
+    "The gulf is that way. Go and look at it.",
+    "I'm reading the water. It talks less than you.",
+    {
+     "x": "You ate at Venturi's table. I can still smell the varnish.",
+     "when": {
+      "flag": "tr_throw_r5"
+     }
+    }
+   ],
+   "down": [
+    "Not now. The sky is busy.",
+    "Some days I talk. Not this one.",
+    "Go and ride. Leave an old man to his weather."
+   ],
+   "cold": [
+    "No.",
+    "The pier is public. I'm not.",
+    "Look at the sky. It's friendlier.",
+    {
+     "x": "The island counts its shells. So does the airport.",
+     "when": {
+      "flag": "olb_shells"
+     }
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "bastianu_c_pilot",
+   "ask": "Ask about piloting the ferries",
+   "st": 0,
+   "line": "Thirty-one years bringing in ships taller than the church. Not a scratch.",
+   "opts": [
+    {
+     "t": "Ask about the worst one",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "A January night, a ferry sideways to the wind. He brought it in. He shrugs."
+    },
+    {
+     "t": "Ask if you can ride along",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Ferries don't take passengers on the bridge.\" A pause. \"Ask me again.\""
+    },
+    {
+     "t": "Whistle",
+     "tone": "funny",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_wind",
+   "ask": "Ask how he reads the wind",
+   "st": 1,
+   "line": "Watch the floats, the gulls, the ferry smoke. Then forget them. Feel it.",
+   "opts": [
+    {
+     "t": "Ask what you should feel",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "xp": {
+       "ride": 5
+      }
+     },
+     "r": "\"The water gets heavy before it gets rough.\" He's right, the next day."
+    },
+    {
+     "t": "Say you trust the forecast",
+     "tone": "cool",
+     "fx": {
+      "b": -1
+     },
+     "r": "Bastianu laughs once, like a door banging."
+    },
+    {
+     "t": "Watch the floats with him",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_island",
+   "ask": "Ask what he looks at past Tavolara",
+   "st": 2,
+   "line": "Water. Only water. I look anyway.",
+   "opts": [
+    {
+     "t": "Wait for more",
+     "tone": "sweet",
+     "fx": {
+      "t": 4
+     },
+     "r": "He lifts the binoculars again. That's the end of it, for now."
+    },
+    {
+     "t": "Ask about the island instead",
+     "tone": "honest",
+     "fx": {
+      "b": 3
+     },
+     "r": "Goats, a lighthouse, cliffs straight out of the sea. He talks for ten minutes."
+    },
+    {
+     "t": "Leave him to it",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_venturi",
+   "ask": "Ask about Venturi's yacht",
+   "st": 1,
+   "line": "I bring his yacht in. I take it out. In between, I wash my hands.",
+   "opts": [
+    {
+     "t": "Ask why he does it",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"A pilot doesn't choose the ship. Only the water.\""
+    },
+    {
+     "t": "Say Venturi seems charming",
+     "tone": "cool",
+     "fx": {
+      "b": -2
+     },
+     "r": "\"So is the maestrale, from a balcony.\""
+    },
+    {
+     "t": "Say nothing",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_season",
+   "ask": "Let him ask about your season",
+   "st": 0,
+   "line": "Nine races, nine waters. Which one frightens you? Say it. The sea already knows.",
+   "opts": [
+    {
+     "t": "Admit it: this one",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 3
+     },
+     "r": "\"Good. Fear keeps your eyes open.\""
+    },
+    {
+     "t": "Say none of them",
+     "tone": "bold",
+     "fx": {
+      "b": -1
+     },
+     "r": "Bastianu looks at the sky as if it said something stupid."
+    },
+    {
+     "t": "Say your grandmother worries for you",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"Then ride so she sleeps.\""
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_back",
+   "st": -1,
+   "ask": "Come back with coffee and an apology",
+   "line": "Sit. The wind changes. People can too. Sometimes.",
+   "opts": [
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 2
+     }
+    },
+    {
+     "t": "Explain yourself",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Just drink the coffee beside him",
+     "tone": "sweet",
+     "fx": {
+      "t": 6
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Go on.",
+    "Ah. And then?",
+    "That's a good story. Finish it slowly."
+   ],
+   "flat": [
+    "Mm.",
+    "Go on. The wind is listening too.",
+    "I hear you. Keep going."
+   ],
+   "down": [
+    "The sea takes. Sometimes it gives back.",
+    "Sit a while. Talk if you want.",
+    "It passes. Wind always does."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. I'll tell that to the ferry captains.",
+    "Funny. Efisio's jokes are worse.",
+    "That one's good. Don't tell it twice."
+   ],
+   "flat": [
+    "Mm. Funny.",
+    "I laughed. You didn't see it. Inside.",
+    "The gulls liked it."
+   ],
+   "down": [
+    "Not today.",
+    "Later I'll laugh. Not now.",
+    "Keep it for a calmer day."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Good. The gulf saw that. So did I.",
+   "Ajò! Now the whole harbour will be unbearable.",
+   "Every pilot on the quay is pretending not to smile. Me too."
+  ],
+  "pod": [
+   "A podium in this water. I'll tell the ferry captains.",
+   "Good. The maestrale let you through. It doesn't let many.",
+   "Not the top. Close enough to see it. Next time."
+  ],
+  "pts": [
+   "Points. Fine. Next week, more.",
+   "The gulf gave you something. Say grazie and come back.",
+   "Not the top, not the bottom. Good water to learn in."
+  ],
+  "back": [
+   "The wind doesn't care. Neither should you.",
+   "The sea humbles pilots too. Every winter.",
+   "One bad day on the water. There are many more days."
+  ],
+  "dnf": [
+   "Machines break. Sit. Tell me what you felt before it went.",
+   "Not your fault. Not the sea's. Nobody's. Sit.",
+   "The water lets go of everyone some days. Breathe."
+  ],
+  "crash": [
+   "I came. Sit. Don't stand up for me.",
+   "The water hit you hard. Breathe, then tell me if anything is broken.",
+   "I saw it from the quay. I ran. I don't run."
+  ],
+  "ahead": {
+   "camille": {
+    "win": [
+     "Ahead of the French champion, in rough water. The quay won't stop talking."
+    ],
+    "pod": [
+     "Ahead of the French one. In a maestrale. Remember it."
+    ],
+    "pts": [
+     "Behind some, ahead of the champion. That's worth a coffee."
+    ],
+    "back": [
+     "Back of the field, and still ahead of the champion. Strange water."
+    ]
+   }
+  },
+  "behind": {
+   "camille": {
+    "pod": [
+     "The champion rides chop like a pilot. Learn from it."
+    ],
+    "pts": [
+     "The champion was ahead. The champion grew up in this kind of wind."
+    ],
+    "back": [
+     "The champion knows this sea. You'll know it too. Not yet."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "The gulf heard. Ajò."
+   ],
+   "pod": [
+    "A podium. I told the ferry captains."
+   ],
+   "pts": [
+    "Points. Good. Watch the sky next time."
+   ],
+   "back": [
+    "The wind doesn't keep score. Rest."
+   ],
+   "dnf": [
+    "Machines break. Riders don't. Call me if you need."
+   ],
+   "crash": [
+    "Efisio told me. Call. I'm awake."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "olb_wind",
+   "leg": "R5",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "quay",
+   "title": "Maestrale",
+   "fx": {
+    "flag": "olb_wind_called"
+   },
+   "scene": [
+    {
+     "bg": "quay",
+     "shot": "Canopies straining on the stone quay in hard morning wind, whitecaps across the harbour between the piers, a red flag stiff on its pole.",
+     "cap": "Practice is cancelled. The maestrale has the harbour by the collar."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico in a crimson-and-chrome race suit launches a crimson ski off the quay ramp into white chop, grinning back over one shoulder, morning.",
+     "cap": "Nico goes out anyway. There's a camera crew. There is always a camera crew."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "An unmarked grey patrol launch tows a crimson ski back into the harbour in morning wind, Nico sitting on it, soaked through and scowling.",
+     "cap": "The harbour patrol tows Nico back in. Ski first, pride after."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Bastianu in a navy wool jumper at the wheel of a small pilot boat by the quay, binoculars on his chest, squinting at the gulf, morning wind.",
+     "say": [
+      [
+       "bastianu",
+       "Two o'clock. Then it drops."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Laugh at Nico",
+     "tone": "funny",
+     "fx": {
+      "grudge": {
+       "nico": 3
+      }
+     },
+     "r": "Nico hears you. Nico was always going to hear you."
+    },
+    {
+     "t": "Help pull Nico's ski up the ramp",
+     "tone": "sweet",
+     "fx": {
+      "respect": {
+       "nico": 3
+      }
+     },
+     "r": "Nico says nothing at all, which from Nico is a speech."
+    },
+    {
+     "t": "Ask Bastianu how he knows",
+     "tone": "honest",
+     "fx": {
+      "b": 4
+     },
+     "r": "He points his chin at the gulf. \"It talks. Nobody listens.\""
+    }
+   ]
+  },
+  {
+   "id": "bastianu_tavolara",
+   "leg": "R5",
+   "wd": 2,
+   "slot": "e",
+   "at": "piers",
+   "label": "Out to Tavolara with Bastianu",
+   "title": "Tavolara",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "up"
+      ]
+     ],
+     "shot": "Bastianu at the wheel of a small pilot boat idling at the end of the old pier in low gold evening sun, waving toward the camera.",
+     "say": [
+      [
+       "bastianu",
+       "Come. The island is showing off. It doesn't do it often."
+      ]
+     ]
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "A small pilot boat lying off a pink granite cove at dusk, Bastianu at the rail, the cliff of Tavolara black against a red sky.",
+     "cap": "Engine off where the gulf opens. Tavolara stands out of the sea like a wall."
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "bastianu",
+       "down"
+      ]
+     ],
+     "shot": "Bastianu at the pilot boat's rail at dusk, binoculars raised toward the open sea past Tavolara, very still, the water glassy.",
+     "say": [
+      [
+       "bastianu",
+       "Past the island, the water changes. You feel it in the hull first."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "t": 60
+       },
+       "say": [
+        [
+         "bastianu",
+         "My brother went out past there in eighty-nine. The maestrale kept him."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Bastianu lowers his binoculars at the pilot boat's wheel at dusk, the first harbour lights of Olbia far behind him.",
+     "cap": "He says nothing on the way back. The engine says enough for both of you."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay quiet with him",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     },
+     "r": "At the pier he ties up and nods once. You passed something."
+    },
+    {
+     "t": "Ask about his brother",
+     "tone": "honest",
+     "need": {
+      "t": 60
+     },
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "flag": "olb_bastianu_brother"
+     },
+     "r": "\"Faster than me. Not faster than the wind.\" He's never said it to a rider."
+    },
+    {
+     "t": "Ask him to teach you the water",
+     "tone": "bold",
+     "fx": {
+      "b": 4,
+      "xp": {
+       "ride": 5
+      }
+     },
+     "r": "Heavy water, light water, the line between. Two hours of it."
+    }
+   ]
+  },
+  {
+   "id": "olb_party",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "at": "lantern",
+   "hub": {
+    "slots": [
+     "e"
+    ],
+    "max": 1
+   },
+   "title": "The party on the Lantern",
+   "scene": [
+    {
+     "bg": "lantern",
+     "shot": "Guests in summer linen with glasses on a tall white yacht's teak aft deck in warm evening light, the stone quay and harbour beyond the rail.",
+     "cap": "Sponsor hospitality is on a yacht this week. Nobody complains."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "margaux",
+       "up"
+      ]
+     ],
+     "shot": "Margaux Fenn in a white chef's jacket laughing over a gleaming yacht galley range, flames leaping under a wide pan, evening.",
+     "cap": "A TV chef has taken the galley. Garlic and smoke drift to the quay."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ],
+      [
+       "bastianu",
+       "cold"
+      ]
+     ],
+     "shot": "Aurelio Venturi greets guests at the yacht's rail in evening light; below, Bastianu stands at the helm of a varnished launch at the stone steps.",
+     "cap": "Venturi works the rail. Bastianu runs the tender below and never comes aboard."
+    }
+   ]
+  },
+  {
+   "id": "olb_margaux_galley",
+   "k": "margaux",
+   "in": "olb_party",
+   "scene": [
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "margaux",
+       "up"
+      ]
+     ],
+     "shot": "Margaux Fenn in a white chef's jacket holds out a spoon of mussels and bottarga toward the camera in the yacht's bright galley, laughing.",
+     "say": [
+      [
+       "margaux",
+       "Taste this. No, taste it. Good. It's called the holeshot now."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Post a photo of the holeshot",
+     "tone": "wild",
+     "fx": {
+      "fol": 5000,
+      "b": 2
+     },
+     "r": "Margaux plates it like a trophy. The post travels faster than the boat."
+    },
+    {
+     "t": "Ask what goes in it",
+     "tone": "honest",
+     "fx": {
+      "b": 4
+     },
+     "r": "Mussels, bottarga, lemon, nerve. \"Mostly nerve,\" she says."
+    }
+   ]
+  },
+  {
+   "id": "olb_show",
+   "k": "bastianu",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "lantern",
+   "title": "Your set on the Lantern",
+   "fx": {
+    "show": "olb_show",
+    "cue": "marlo_log"
+   },
+   "scene": [
+    {
+     "bg": "lantern",
+     "shot": "View from a small stage on a yacht's aft deck at night, a crowd of guests in silhouette under warm deck lights, the harbour lamps beyond.",
+     "cap": "A stage on the aft deck. A crowd that came for the bar and stayed for you."
+    },
+    {
+     "bg": "lantern",
+     "shot": "Raised hands and glasses in silhouette on a yacht's aft deck at night, coloured stage light sweeping over them, a white ferry's lit decks behind.",
+     "cap": "By the last song, the ferry across the harbour is listening too."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Play the set you rehearsed",
+     "tone": "cool",
+     "fx": {
+      "pmood": 3
+     }
+    },
+    {
+     "t": "Throw out the set list",
+     "tone": "wild",
+     "fx": {
+      "fol": 1500,
+      "en": -5
+     },
+     "r": "Three songs nobody planned. The deck shakes."
+    }
+   ]
+  },
+  {
+   "id": "olb_res_found",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "Maestrale",
+   "pri": 8,
+   "when": {
+    "res": {
+     "band": [
+      "pod",
+      "pts",
+      "back"
+     ]
+    },
+    "behind": "camille",
+    "flag": "tr_throw_r5"
+   },
+   "fx": {
+    "grudge": {
+     "camille": 20
+    },
+    "respect": {
+     "camille": -20
+    }
+   },
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille in a navy blazer walks the length of the old harbour pier in low evening sun, jaw set, eyes fixed on the camera.",
+     "cap": "Venturi told the story on his yacht at lunch. Camille heard it by three.",
+     "v": [
+      {
+       "when": {
+        "flag": "olb_quinn_clip"
+       },
+       "cap": "Quinn's clip went round the Northwake tent in an hour. Camille watched it twice."
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille close on the pier in evening light, very still, grey eyes flat, moored work boats behind.",
+     "say": [
+      [
+       "camille",
+       "I don't need a rich man's help. Least of all in my own sea."
+      ]
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "cold"
+      ]
+     ],
+     "shot": "Efisio in a yellow oilskin coils a rope too hard on his small work boat at the pier, back half turned, evening light.",
+     "say": [
+      [
+       "efisio",
+       "You raced like someone hauling another man's lines."
+      ]
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "marta",
+       "cold"
+      ]
+     ],
+     "shot": "Marta sits on a bollard on the pier in evening light, arms folded, eyebrows raised, looking straight at the camera.",
+     "say": [
+      [
+       "marta",
+       "Nine years serving men like Venturi. I know that face. Now it's yours."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "andrea",
+       "down"
+      ]
+     ],
+     "cap": "Andrea texts: \"No class at the cove tomorrow. I need to breathe alone.\""
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "cold"
+      ]
+     ],
+     "shot": "Bastianu at the end of the pier at dusk, binoculars hanging on his chest, looking at the sky instead of the camera.",
+     "say": [
+      [
+       "bastianu",
+       "Bought wind blows for nobody. Remember that."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Camille the truth, all of it",
+     "tone": "honest",
+     "fx": {
+      "tk": {
+       "camille": 3
+      }
+     },
+     "r": "Camille hears you out to the end. Then walks away without a word."
+    },
+    {
+     "t": "Say nothing",
+     "tone": "cool",
+     "fx": {
+      "b": -2
+     },
+     "r": "Bastianu looks at the sky until you leave."
+    }
+   ]
+  },
+  {
+   "id": "olb_res_win",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "Maestrale",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ],
+      [
+       "bastianu",
+       "up"
+      ]
+     ],
+     "shot": "Efisio and Bastianu on the old harbour pier in low evening sun, Efisio drumming on an orange mussel float, Bastianu laughing.",
+     "cap": "The piers hear first. Efisio is playing a mussel float like a drum.",
+     "v": [
+      {
+       "when": {
+        "flag": "tr_throw_r5"
+       },
+       "cap": "You took Venturi's money and won anyway. The piers don't know."
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "The piers cheer. Ahead of the champion, in a maestrale. Efisio drums a float."
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Efisio grinning on the pier in evening sun, a bulging net sack of mussels slung over one shoulder.",
+     "say": [
+      [
+       "efisio",
+       "Ajò! Two sacks of mussels at your container. The good ones. No arguing."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_duel_won"
+       },
+       "say": [
+        [
+         "efisio",
+         "You beat me Thursday and everyone today. Now I'm second in my own harbour."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "olb_duel_lost"
+       },
+       "say": [
+        [
+         "efisio",
+         "You hauled my lines at dawn and still won. I'm telling the whole harbour."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "marta",
+       "up"
+      ]
+     ],
+     "shot": "Marta on the pier in evening sun holds up an unlabelled bottle of champagne toward the camera, ponytail swinging, grinning.",
+     "say": [
+      [
+       "marta",
+       "Champagne. Liberated from a yacht that won't miss it. Drink before it does."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_marta_trial"
+       },
+       "say": [
+        [
+         "marta",
+         "I held your stern. Now I hold this. Off a yacht. Don't ask which one."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "cap": "A text from Andrea at the cove: \"Bravo. Now come and rest your lungs.\""
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Bastianu at the end of the pier at dusk, binoculars raised toward a large yacht's lights far out on the gulf.",
+     "say": [
+      [
+       "bastianu",
+       "The wind respects you."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_throw_r5_dx"
+       },
+       "say": [
+        [
+         "bastianu",
+         "Venturi's yacht is leaving before dawn. Someone in Miami will hear why."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_throw_r5"
+       },
+       "say": [
+        [
+         "bastianu",
+         "His money, your win. His yacht leaves before dawn. The answer comes later."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "olb_shells"
+       },
+       "say": [
+        [
+         "bastianu",
+         "The wind respects you. The airport won't. Empty your pockets."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask what the wind does tomorrow",
+     "tone": "honest",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Northwest, then nothing. Go home rested.\" He's right, of course."
+    },
+    {
+     "t": "Send the second sack to Efisio's family",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "efisio": 4
+      }
+     },
+     "r": "Efisio pretends to be offended for almost a minute."
+    }
+   ]
+  },
+  {
+   "id": "olb_res_pod",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "Maestrale",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "scene": [
+    {
+     "bg": "box",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Efisio in a yellow oilskin drops a dripping net sack of mussels at the doors of an open steel container on the quay, evening.",
+     "cap": "A podium. Efisio leaves mussels at your container and says they fell there.",
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "A podium. Camille took more today. Efisio's mussels arrive anyway."
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "A podium, ahead of the champion. Efisio leaves mussels and says they fell there."
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Efisio on the pier in evening light, a quick sideways grin under his beard, miming steam rising from a pot.",
+     "say": [
+      [
+       "efisio",
+       "Steam them with a little wine. Not too much. They should taste of here."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_duel_won"
+       },
+       "say": [
+        [
+         "efisio",
+         "You beat me Thursday. I forgive you, mostly. Steam them with a little wine."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "marta",
+       "up"
+      ]
+     ],
+     "shot": "Marta on the pier in evening light, phone on its lanyard in one hand, laughing toward the camera.",
+     "say": [
+      [
+       "marta",
+       "A podium in a maestrale. I'm telling every crew on every yacht."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_marta_trial"
+       },
+       "say": [
+        [
+         "marta",
+         "I held your stern. Put me in the photo next time."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "cap": "Andrea texts: \"On the podium. The sea let you through. It doesn't, often.\""
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "up"
+      ]
+     ],
+     "shot": "Bastianu on the pier in low evening sun, binoculars lowered, blue eyes creased in a short laugh.",
+     "cap": "Bastianu nods once. Then twice. Efisio says that is practically a parade.",
+     "v": [
+      {
+       "when": {
+        "flag": "tr_throw_r5_dx",
+        "behind": "camille"
+       },
+       "cap": "Venturi raises a glass from his tender. He thinks he bought this."
+      },
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "From the Northwake tent: Camille said, \"In my sea. Next time.\" Bastianu shrugs."
+      },
+      {
+       "when": {
+        "flag": "olb_shells"
+       },
+       "cap": "Bastianu nods twice. Then he looks at your pocket. \"Put them back.\""
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Steam the mussels on the pier with Efisio",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "efisio": 3
+      },
+      "en": 5
+     },
+     "r": "A camping stove, a splash of wine, a pot. The best thing you eat all season."
+    },
+    {
+     "t": "Thank Bastianu for calling the wind",
+     "tone": "honest",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"The wind called it,\" he says. \"I only listened.\""
+    }
+   ]
+  },
+  {
+   "id": "olb_res_pts",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "Maestrale",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "marta",
+       "flat"
+      ],
+      [
+       "aurelio",
+       "flat"
+      ]
+     ],
+     "shot": "Marta on the pier in evening light, arms folded, nodding toward a varnished launch at the quay steps where Aurelio Venturi sits with a glass.",
+     "cap": "Points. At the steps, Venturi sits on his tender and doesn't look your way.",
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Points, behind Camille. From the tender, Venturi raises a glass to you."
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "marta",
+       "flat"
+      ]
+     ],
+     "shot": "Marta leans on a pier post in evening light, ponytail high, sizing up the camera with a half smile.",
+     "say": [
+      [
+       "marta",
+       "Respectable. Boring."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_marta_trial"
+       },
+       "say": [
+        [
+         "marta",
+         "Respectable. Boring. I held a boring stern. Next time, scare me."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "flat"
+      ]
+     ],
+     "shot": "Efisio hauling a mussel line onto his small work boat at the pier in evening light, eyes on the water.",
+     "say": [
+      [
+       "efisio",
+       "Points in the maestrale. My grandfather would call that a decent haul."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_duel_lost"
+       },
+       "say": [
+        [
+         "efisio",
+         "You hauled my lines and scored points. A decent week's work."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "cap": "Andrea texts: \"You looked calm out there. Were you?\""
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Bastianu on the pier in evening light, binoculars up, reading the gulf, Tavolara grey on the horizon.",
+     "say": [
+      [
+       "bastianu",
+       "The gulf gave you a little. Say grazie and come back."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_shells"
+       },
+       "say": [
+        [
+         "bastianu",
+         "The gulf gave you points. Give the island its shells back."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Find Marta on the corso later",
+     "tone": "funny",
+     "fx": {
+      "bk": {
+       "marta": 3
+      }
+     },
+     "r": "Marta orders for you. Marta was right."
+    },
+    {
+     "t": "Ask Bastianu what you missed",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "\"Turn three. You fought the chop. Ride its back.\""
+    }
+   ]
+  },
+  {
+   "id": "olb_res_back",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "Maestrale",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "down"
+      ]
+     ],
+     "shot": "Efisio sitting on the gunwale of his work boat at the pier in evening light, hands hanging, looking up toward the camera.",
+     "say": [
+      [
+       "efisio",
+       "The back of the field in my sea. It happens to everyone. Mostly to me."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_duel_won"
+       },
+       "say": [
+        [
+         "efisio",
+         "You beat me Thursday. The sea beat you today. Now we're even."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "marta",
+       "down"
+      ]
+     ],
+     "shot": "Marta sitting on a bollard on the pier in evening light, phone dark on its lanyard, a rueful smile.",
+     "say": [
+      [
+       "marta",
+       "Back of the pack. I've seen worse. I've served worse, too."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "say": [
+        [
+         "marta",
+         "Camille's party, Venturi's bet. Let them have it. Come and eat."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "cap": "Andrea texts: \"Come to the cove at dawn. Just float. No numbers.\""
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Bastianu at the wheel of a small pilot boat idling at the end of the pier in low evening sun, nodding toward the camera.",
+     "say": [
+      [
+       "bastianu",
+       "Get in. Don't talk. Not yet."
+      ]
+     ]
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "bastianu",
+       "down"
+      ]
+     ],
+     "shot": "A small pilot boat lying off a pink granite cove at dusk, Bastianu at the rail, Tavolara black against a red sky.",
+     "cap": "He cuts the engine off the cove. Tavolara goes black against the red.",
+     "v": [
+      {
+       "when": {
+        "seen": "bastianu_tavolara"
+       },
+       "cap": "The same island as before. That's the point, he says. It doesn't move."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with him till the light goes",
+     "tone": "sweet",
+     "fx": {
+      "b": 5
+     },
+     "r": "Nobody says anything. It is the best hour of the week."
+    },
+    {
+     "t": "Ask him how he never loses",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"I lose every day. I just don't race.\""
+    }
+   ]
+  },
+  {
+   "id": "olb_res_dnf",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "Maestrale",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "flat"
+      ]
+     ],
+     "shot": "Efisio at the tiller of his small work boat coming into the old harbour in evening light, a tow rope running taut out of frame.",
+     "say": [
+      [
+       "efisio",
+       "I towed you in. Remember it. I'll remind you for ten years."
+      ]
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "marta",
+       "flat"
+      ]
+     ],
+     "shot": "Marta crouched on the pier with a bag of ice and a towel in evening light, looking up toward the camera.",
+     "say": [
+      [
+       "marta",
+       "Ice. Sit. Don't be brave. Nobody's filming."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "andrea",
+       "down"
+      ]
+     ],
+     "cap": "Andrea texts: \"The sea spits everyone out some days. Breathe slow.\""
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "down"
+      ]
+     ],
+     "shot": "Bastianu sitting on a bollard on the pier at dusk, looking out past Tavolara, very still.",
+     "say": [
+      [
+       "bastianu",
+       "Machines break. The sea forgets. Only people keep score."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "say": [
+        [
+         "bastianu",
+         "Camille's trophy. Venturi's bet. By next week the sea forgets both."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank Efisio for the tow",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "efisio": 4
+      }
+     },
+     "r": "\"Ten years,\" Efisio says again, pleased."
+    },
+    {
+     "t": "Sit with Bastianu",
+     "fx": {
+      "b": 4
+     },
+     "r": "He moves over on the bollard. There isn't room. He makes room."
+    }
+   ]
+  },
+  {
+   "id": "olb_res_any",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "Maestrale",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Bastianu alone at the end of the old pier in evening light, binoculars on his chest, the mussel floats in rows behind him.",
+     "say": [
+      [
+       "bastianu",
+       "Wind comes, wind goes. The island stays."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stand with him a while",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Go and pack",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "olb_fine",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "ev": "travel",
+   "when": {
+    "flag": "olb_shells"
+   },
+   "title": "The shells",
+   "scene": [
+    {
+     "bg": "gate",
+     "shot": "An airport security officer in a plain uniform holds up a small clear bag of pale shells toward the camera under bright gate lights, eyebrows raised.",
+     "cap": "At the gate, an officer finds the shells. She is not amused. Then, a little."
+    },
+    {
+     "bg": "gate",
+     "shot": "Close on a small clear bag of spiral shells and a pink pebble on a steel inspection tray under bright airport lights.",
+     "cap": "Shells from a Sardinian beach stay in Sardinia. The fine is no souvenir."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pay the fine and apologise",
+     "tone": "honest",
+     "fx": {
+      "cash": -500
+     },
+     "r": "She stamps the form. \"Come back. Leave the beach where it is.\""
+    },
+    {
+     "t": "Argue that they are very small shells",
+     "tone": "funny",
+     "fx": {
+      "cash": -500,
+      "pmood": -3
+     },
+     "r": "She agrees they are very small. The fine is the same size."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "bastianu_t_havasu",
+   "leg": "R9",
+   "when": {
+    "flag": "olb_wind_called"
+   },
+   "text": "The wind always comes. Be ready.",
+   "opts": [
+    {
+     "t": "\"Ready.\"",
+     "fx": {
+      "pmood": 3
+     }
+    },
+    {
+     "t": "\"Grazie, Bastianu.\"",
+     "fx": {
+      "pmood": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "olb_bastianu_brother"
+   },
+   "x": "A photo from Olbia: Tavolara at dusk from a pilot boat. No words.",
+   "card": {
+    "pic": "cove",
+    "lines": [
+     "Bastianu still watches the water past Tavolara.",
+     "Now somebody knows why."
+    ]
+   }
+  },
+  {
+   "x": "A voice note from Olbia: a ferry horn, halyards ringing, and one word. \"Ajò.\"",
+   "card": {
+    "pic": "piers",
+    "lines": [
+     "Bastianu still brings the ferries in.",
+     "On the quay, nobody argues with his wind."
+    ]
+   }
+  }
+ ]
+}
