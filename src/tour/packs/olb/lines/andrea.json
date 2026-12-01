@@ -371,7 +371,7 @@
  "race": {
   "win": [
    "You breathed. I saw.",
-   "Ajò! Last turn, you breathed out. I watched you do it.",
+   "Last turn, you breathed out. I watched you do it. Bravo.",
    {
     "x": "You beat Camille in Camille's own sea. I won't say it twice.",
     "when": {

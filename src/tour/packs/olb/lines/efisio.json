@@ -94,7 +94,7 @@
      }
     },
     {
-     "x": "You came to haul before the wind. I don't forget that.",
+     "x": "You said yes to the lines before the wind. I don't forget that.",
      "when": {
       "flag": "olb_efisio_help"
      }
@@ -140,7 +140,7 @@
      }
     },
     {
-     "x": "Race day. My hands are shaking and I'm not even in your race.",
+     "x": "Support class first, then you. I'm nervous for both of us.",
      "at": "quay"
     }
    ],
