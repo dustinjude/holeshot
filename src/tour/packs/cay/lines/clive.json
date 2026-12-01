@@ -3,12 +3,12 @@
   "-1": {
    "up": [
     "Ah. You. Well, the gin doesn't discriminate. I do, a little.",
-    "Do sit, if you must. The fans are communal.",
+    {"x": "Do sit, if you must. The fans are communal.", "at": "gtbar"},
     "Still on the island? How resilient of you."
    ],
    "flat": [
     "Mm. I'm afraid I'm between conversations.",
-    "The bar's open to all. That's rather its weakness.",
+    {"x": "The bar's open to all. That's rather its weakness.", "at": "gtbar"},
     "One nods. One doesn't necessarily chat."
    ],
    "down": [
@@ -20,14 +20,14 @@
     "We've nothing to discuss. That's the beauty of it.",
     "I don't believe we've met. Let's keep it that way.",
     "My diary is full. It's always full, for you.",
-    {"x": "Post that goes astray gets found, old thing. It always does.", "when": {"flag": "cay_kept"}}
+    {"x": "You kept the post. I've had to explain that to people who hate explanations.", "when": {"flag": "cay_kept"}}
    ]
   },
   "0": {
    "up": [
     "Another one in from the water! Sit. The round's on me. It always is.",
     "You've the look of someone with prize money. Do sit by me.",
-    "Clive Abernathy. Trusts, mostly. Sit, the fans are better here.",
+    {"x": "Abernathy. Do take the stool by me. The fan's better at this end.", "at": "gtbar"},
     {"x": "A yacht and a gin. One could almost forgive the climate.", "at": "lantern"}
    ],
    "flat": [
@@ -38,7 +38,7 @@
    "down": [
     "Forgive me. The humidity has defeated another suit.",
     "Eleven years and I still can't bear the heat. Sit anyway.",
-    "Don't mind me. I'm watching the cruise ships leave. Lucky things."
+    {"x": "Don't mind me. I'm watching the cruise ships leave. Lucky things.", "at": "gtbar"}
    ],
    "cold": [
     "Yes? I'm rather busy being discreet.",
@@ -48,19 +48,19 @@
   },
   "1": {
    "up": [
-    "There you are! I've ordered you something with ice in it.",
+    "Ah, good. I've ordered you something with ice in it.",
     "My favourite racer. Don't tell the others. I have several favourites.",
     "Sit. I've been telling a man from head office all about you.",
-    {"x": "I talked rather a lot the other night. Gin does that. Forget it, there's a dear.", "when": {"flag": "cay_clive_vos"}}
+    {"x": "I said rather too much over that gin. Forget it, there's a dear.", "when": {"flag": "cay_clive_vos"}}
    ],
    "flat": [
-    "Sit. The fans are on and the gin is honest. One of us is.",
+    {"x": "Sit. The fans are on and the gin is honest. One of us is.", "at": "gtbar"},
     "I'd offer you shade, but this is as shady as it gets.",
     "Let's not be vulgar and talk about money. Let's talk about yours.",
     {"x": "The deck keeps moving. I'm told that's normal. I refuse to believe it.", "at": "lantern"}
    ],
    "down": [
-    "Head office rang. Head office always rings at the hottest hour.",
+    "Head office rang. Head office always rings just as I've cooled down.",
     "I've sweated through the good linen. Sit. Commiserate.",
     "Don't look at me. Look at the harbour. It's lovelier."
    ],
@@ -73,15 +73,15 @@
   },
   "2": {
    "up": [
-    "Ah! Sit. I've saved you the stool under the good fan.",
-    "You laugh at my jokes. Nobody else on the rail does. Sit.",
-    "A round for the rail, and a better one for you.",
-    {"x": "Sunday's little errand. Terribly kind. I'll stand you rounds till Christmas.", "when": {"flag": "cay_run", "noflag": "cay_kept"}}
+    {"x": "Ah! Sit. I've saved you the stool under the good fan.", "at": "gtbar"},
+    {"x": "You laugh at my jokes. Nobody else on the rail does. Sit.", "at": "gtbar"},
+    "A round for everyone, and a better one for you.",
+    {"x": "Sunday's little errand. Terribly kind. I'll stand you rounds till Christmas.", "when": {"flag": "cay_run", "noflag": "cay_kept", "wd": [4, 6]}}
    ],
    "flat": [
     "Sit. I've given up on the heat and taken up the gin.",
     "Trusts are like marriages, you know. The paperwork is the romance.",
-    "Let's not be vulgar. Tell me your lap times instead.",
+    "Money's a dreary subject. Tell me your lap times instead.",
     "Eleven years here and I've never once been in the sea. One doesn't, in linen."
    ],
    "down": [
@@ -95,24 +95,24 @@
     "You've been asking about me. I can always tell. Sit.",
     "Careful. I'm polite to everyone. It isn't the same as liking them.",
     {"x": "Marlo stared at me all through dessert. I wonder who told Marlo what.", "when": {"flag": "cay_told_marlo"}},
-    {"x": "Teo tells me you said no. One remembers who said no, I'm afraid.", "when": {"flag": "cay_refused"}}
+    {"x": "Teo tells me you said no to him. I've never once managed that. Teach me.", "when": {"flag": "cay_refused"}}
    ]
   },
   "3": {
    "up": [
     "My favourite person on the island. The round's yours. I mean mine.",
-    "I've told the barman you're family. He looked appalled. Sit.",
+    {"x": "I've told the barman you're family. He looked appalled. Sit.", "at": "gtbar"},
     "If I adopted anyone, it would be you. Surrey would be thrilled.",
     "Gin, a fan, and you. Almost civilised.",
     "You've the only honest face at this bar. Present company included.",
-    {"x": "You carried my post. I'll carry your rounds. Fair's fair.", "when": {"flag": "cay_run", "noflag": "cay_kept"}},
+    {"x": "Last night never happened. Let's drink to it not happening.", "when": {"flag": "cay_run", "noflag": "cay_kept", "wd": 7}},
     {"x": "Easter on a yacht, and you aboard. One could almost like the tropics.", "at": "lantern"}
    ],
    "flat": [
     "Sit. Let's be quiet and pink together.",
     "Posted here eleven years. You're the first thing I'd pack.",
     "Shall I tell you about Surrey? It's grey. It's bliss.",
-    "Let's not be vulgar about money. Let's be vulgar about the weather.",
+    "Enough about money. Let's complain about the weather, like civilised people.",
     "One more round and I'll tell you what I really do. Never mind. Two.",
     {"x": "The deck and I have reached an understanding. I hold the rail.", "at": "lantern"}
    ],
@@ -125,7 +125,7 @@
     "Even friends get the thin smile some days. This is one.",
     "I'm cross, and I'm English, so you'll never know why.",
     "Sit. I'll forgive you after the second gin.",
-    {"x": "You've kept something that isn't yours. Friends don't. Give it back.", "when": {"flag": "cay_kept"}}
+    {"x": "You've kept something that isn't yours. Please. It isn't me they'll ask.", "when": {"flag": "cay_kept"}}
    ]
   }
  },
@@ -138,7 +138,7 @@
    "opts": [
     {"t": "Ask what kind of things", "tone": "honest", "fx": {"t": 2}, "r": "\"Things, plural. Let's not be vulgar.\""},
     {"t": "Say it sounds dull", "tone": "funny", "fx": {"b": 3}, "r": "\"It is! That's the whole selling point.\""},
-    {"t": "Let him buy the next round", "drink": true, "fx": {"b": 3, "pmood": 2}}
+    {"t": "Let him get the next one", "drink": true, "fx": {"b": 3, "pmood": 2}}
    ]
   },
   {
@@ -237,7 +237,7 @@
  },
  "race": {
   "win": [
-   "Splendid. Your sponsor will be thrilled.",
+   "Splendid. Mr Vos will be thrilled. He adores a winner.",
    "Splendid! I've had the bar ring the bell. They had to find a bell.",
    "Winners are so much easier to invest in. Well done."
   ],
@@ -258,8 +258,8 @@
   ],
   "dnf": [
    "Was the ski insured? Do tell me the ski was insured.",
-   "Broken? Insured with whom? I might know them.",
-   "A write-off. I do hope the paperwork's in order."
+   "Insured with whom? I might know them. I know most of them.",
+   "Did not finish. I do hope the paperwork's in order."
   ],
   "crash": [
    "I heard. I don't do hospitals, so I've sent a fruit basket.",
@@ -316,7 +316,7 @@
      "light": "night",
      "who": [["clive", "up"]],
      "shot": "Clive leans in at the bar at night, pink tie loosened, one finger raised as if making a fine point, the dark harbour behind him.",
-     "say": [["clive", "Mr Vos has such forward-looking structures. Your sponsor, or soon to be."]]
+     "say": [["clive", "Mr Vos has such forward-looking structures. Your sponsor, or keen to be."]]
     }
    ],
    "ch": [
@@ -363,6 +363,7 @@
     {
      "bg": "gtbar",
      "light": "night",
+     "tag": ["run"],
      "who": [["clive", "cold"]],
      "shot": "Clive at the bar table at night, looking at his wristwatch rather than the envelope, pink tie straight, a folded handkerchief in his breast pocket.",
      "say": [["clive", "Correspondence. Terribly dull. One simply prefers it not to travel by tender."]]
@@ -373,8 +374,8 @@
      "tag": ["run"],
      "who": [["teo", "up"]],
      "shot": "Teo smiling warmly across the bar table at night, palms open, the leather folder under one arm, cruise ships lit in the harbour behind him.",
-     "say": [["teo", "By ski, during the party. Five thousand on delivery. Everybody eats, my friend."]],
-     "v": [{"when": {"flag": "cay_clive_vos"}, "say": [["teo", "You know whose post it is. Five thousand when it's aboard. Everybody eats."]]}]
+     "say": [["teo", "By ski, at the party. Five thousand once it's aboard. Simple freight, my friend."]],
+     "v": [{"when": {"flag": "cay_clive_vos"}, "say": [["teo", "You know whose post it is. Five thousand when it's aboard. Simple freight."]]}]
     }
    ],
    "ch": [
@@ -466,7 +467,7 @@
      "bg": "lantern",
      "light": "night",
      "tag": ["run"],
-     "shot": "Point of view over bare black handlebars at night, crossing dark chop toward a white motor yacht lit at anchor, music and deck lights ahead.",
+     "shot": "Point of view over bare handlebars at night, crossing dark chop toward a white motor yacht lit at anchor, music and deck lights ahead.",
      "cap": "Easter night. The Nor'wester's first gusts. An envelope zipped in your vest."
     },
     {
@@ -508,6 +509,7 @@
     {
      "bg": "lantern",
      "light": "night",
+     "tag": ["run"],
      "shot": "The lit swim platform of a white motor yacht at night, a guest tender tied alongside, guests climbing aboard, gusts snapping the plain flags.",
      "cap": "You came out on the guest tender. The envelope stayed ashore, under a mattress."
     },
@@ -522,6 +524,7 @@
     {
      "bg": "lantern",
      "light": "night",
+     "tag": ["run"],
      "who": [["clive", "cold"]],
      "shot": "Clive alone in a lamplit yacht salon at night, pink and sweating, dabbing his lip with a handkerchief, a phone face down beside his glass.",
      "say": [["clive", "Teo will be disappointed. I'm told the old gentleman doesn't do disappointed."]]

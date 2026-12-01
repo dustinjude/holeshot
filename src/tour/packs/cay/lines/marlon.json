@@ -8,7 +8,7 @@
    ],
    "flat": [
     "Cans to fill. Talk while I pour, if you have to.",
-    "Need fuel, ask the marshals. I'm busy.",
+    {"x": "Need fuel, ask the marshals. I'm busy.", "at": "sevenmile"},
     "Sums don't lie. Neither do I. You know what you did."
    ],
    "down": [
@@ -33,52 +33,52 @@
    "flat": [
     "Hold on, I'm counting litres. Okay. Hi.",
     "Fuel runner. If it burns, I carry it.",
-    "Racers always ask where the shade is. It's there. It's taken.",
+    {"x": "Racers always ask where the shade is. It's there. It's taken.", "at": "sevenmile"},
     {"x": "Mind the cans. They're all full and I counted them twice.", "at": "sevenmile"},
     {"x": "Grandma's watching you from the drum. Don't look. Too late.", "at": "camp"}
    ],
    "down": [
-    "Long day carrying cans. Ask me tomorrow. I'm funnier tomorrow.",
-    "Sun's cooking my head. Sit in the shade with me.",
-    "Bad day. Somebody else's bags, somebody else's boat. You don't want it."
+    {"x": "Long day carrying cans. Ask me tomorrow. I'm funnier tomorrow.", "at": "camp"},
+    {"x": "Sun's cooking my head. Sit in the shade with me.", "at": "sevenmile"},
+    "Somebody kicked over a full can and blamed the sand. I'm not over it."
    ],
    "cold": [
     "Need something?",
-    "Fuel's over there. Help yourself.",
+    {"x": "Fuel's over there. Help yourself.", "at": "sevenmile"},
     "I'm working. Talk fast."
    ]
   },
   "1": {
    "up": [
-    "There you are! I clocked your practice lap. Want the number?",
-    "Hey, hey! I did your sums all day. You're welcome.",
+    "Oh, good, you. I clocked your practice lap. Want the number?",
+    {"x": "Hey, hey! I did your sums all day. You're welcome.", "at": "camp"},
     "Grandma asked if you've eaten. Have you? Lie to her if not.",
     {"x": "You moved the tarps with us. Grandma noticed. She never notices me.", "when": {"flag": "cay_camp_help"}},
     {"x": "I rode your ski. I still can't feel my face. Best thing ever.", "when": {"flag": "cay_marlon_rode"}}
    ],
    "flat": [
-    "Sums don't lie. Your second lap was faster. Trust the sums.",
-    "Wind's light. Glass off the beach. Lap times are going to drop.",
-    "Hold this can. Other hand. Thanks. Now we're friends.",
+    "Your second lap was faster than your first. I wrote both down.",
+    "Ask me your lap time. Go on. I know it to the tenth.",
+    {"x": "Hold this can. Other hand. Thanks. Now we're friends.", "at": "sevenmile"},
     {"x": "Canopy shade's the only cool thing on Seven Mile. Sit.", "at": "sevenmile"},
     {"x": "Grandma made too much. She always makes too much. That's the plan.", "at": "camp"}
    ],
    "down": [
     "Spilled fuel on my good shorts. These are my good shorts.",
-    "Long day. Short temper. Medium hungry.",
+    {"x": "Long day. Short temper. Medium hungry.", "at": "camp"},
     "Don't mind me. I'm sulking at the sea."
    ],
    "cold": [
     "You again. Okay.",
     "Say it quick. These cans don't carry themselves.",
     "I'm not mad. I'm counting. Counting's different.",
-    {"x": "Heard you've got business with Abernathy's people. Careful who you carry for.", "when": {"flag": "cay_run"}}
+    {"x": "Heard you've got business with Abernathy's people. Careful who you carry for.", "when": {"flag": "cay_run", "wd": [4, 6]}}
    ]
   },
   "2": {
    "up": [
-    "My favourite racer. Don't tell the others. I don't know the others.",
-    "Come here, come here. I did your fuel sums twice. Same answer. Beautiful.",
+    "Best racer on this beach. I'd say it to the others. I don't know the others.",
+    "I did your fuel sums twice. Same answer both times. Beautiful.",
     "Grandma likes you more than me. I've accepted it. Mostly.",
     {"x": "Every yacht crew on the island heard about my lap on your ski. Every one.", "when": {"flag": "cay_marlon_rode"}},
     {"x": "The condo man ate three plates at that meeting. Three! Grandma's still glowing.", "when": {"flag": "cay_peace"}},
@@ -90,8 +90,8 @@
     "You eat yet? Grandma will ask me, and I'll get the blame.",
     {"x": "Hand me that funnel. No, the clean one. There is a clean one.", "at": "sevenmile"},
     {"x": "String lights are up. Grandma says that means sit and stop talking.", "at": "camp"},
-    {"x": "Lean fuel, light ski. I'm nervous and excited. Same feeling, different face.", "when": {"flag": "cay_fuel_lean"}},
-    {"x": "We're carrying the heavy fuel. Slow and home. Grandma's kind of plan.", "when": {"flag": "cay_fuel_safe"}}
+    {"x": "Lean fuel, light ski. I'm nervous and excited. Same feeling, different face.", "when": {"flag": "cay_fuel_lean", "wd": [3, 6]}},
+    {"x": "Full tank. You'll feel the weight off the start. You won't at East End.", "when": {"flag": "cay_fuel_safe", "wd": [3, 6]}}
    ],
    "down": [
     "Grandma's tired. She won't say it. I can tell by how she holds the fork.",
@@ -102,30 +102,30 @@
     "You hurt my feelings. I'll get over it before Grandma does.",
     "Fuel's done. I'm done. What do you want.",
     "I'm being polite because Grandma's watching.",
-    {"x": "Abernathy's errand, at night, before the island lap? You'll ride it half asleep.", "when": {"flag": "cay_run"}}
+    {"x": "Abernathy's errand, at night, before the island lap? You'll ride it half asleep.", "when": {"flag": "cay_run", "wd": [4, 6]}}
    ]
   },
   "3": {
    "up": [
-    "There's my racer! I told everybody we're friends. Now we have to be.",
+    "I told everybody we're friends. So now we have to be. Sorry.",
     "You! Come, sit, I've got numbers for you.",
     "Grandma says you're family now. Family carries cans. Welcome.",
-    "Seen your splits? Quicker every lap. Sums don't lie.",
-    "Next year I'm on that grid. This year I'm your crew. Both true.",
+    "Seen your splits? Quicker every lap. I keep them in pencil, for luck.",
+    "Fuel runner, lap timer, crew. Three jobs, no pay. Best week of my year.",
     {"x": "You said grace at Grandma's table and nobody laughed. I'd have laughed.", "when": {"flag": "cay_grace"}},
     {"x": "Grandma's got your picture on the cooler. Next to mine. Above mine.", "when": {"flag": "cay_camp_photo"}},
-    {"x": "Condo left us alone and Grandma's singing at the drum. Singing!", "when": {"flag": "cay_peace"}}
+    {"x": "Condo backed off and Grandma sang at the drum. Sang! Out loud!", "when": {"flag": "cay_peace"}}
    ],
    "flat": [
     "Sit. Two minutes. I've got litres in my head and nowhere to put them.",
-    "Glass water off the beach. Perfect for being fast. Go be fast.",
+    "Go be fast. I'll be here, counting. Counting's how I cheer.",
     "Grandma wants to hear about your grandmother. Bring a photo next time.",
-    "I wrote your lap times next to mine. Yours are better. For now.",
+    "I wrote your lap times next to the leaders'. The gap's shrinking.",
     "Bring Rory next time. Rory laughs at my jokes. Rory's polite.",
     {"x": "Ski trailers all the way to the casuarinas. Best view on the island.", "at": "sevenmile"},
     {"x": "Grandma saved you the chair with four legs. That's love, here.", "at": "camp"},
-    {"x": "Lean tank, so ride it smooth on the north side. Smooth is litres.", "when": {"flag": "cay_fuel_lean"}},
-    {"x": "Heavy tank, so don't fight it in the chop. Let it sit down and go.", "when": {"flag": "cay_fuel_safe"}}
+    {"x": "Lean tank, so ride it smooth on the north side. Smooth is litres.", "when": {"flag": "cay_fuel_lean", "wd": [3, 6]}},
+    {"x": "Heavy tank, so don't fight it in the chop. Let it sit down and go.", "when": {"flag": "cay_fuel_safe", "wd": [3, 6]}}
    ],
    "down": [
     "Bad day. I'd tell you, but you'd tell Grandma.",
@@ -136,7 +136,7 @@
     "You know what you did. I'm still your crew. Just quieter.",
     "I'm sore with you. Give me a lap or two.",
     "Sums don't lie. You did, a bit.",
-    {"x": "Abernathy's errand, then the whole island on no sleep? Grandma can't hear this.", "when": {"flag": "cay_run"}}
+    {"x": "Abernathy's errand, then the whole island on no sleep? Grandma can't hear this.", "when": {"flag": "cay_run", "wd": [4, 6]}}
    ]
   }
  },
@@ -156,7 +156,7 @@
    "id": "marlon_c_yachts",
    "ask": "Ask where he works when the race leaves",
    "st": 1,
-   "line": "The big yachts. Polish the rail, carry bags, smile at men who call me the boy.",
+   "line": "The big yachts. Polish rails, carry bags, smile at men who snap their fingers.",
    "opts": [
     {"t": "Ask how the tips are", "tone": "honest", "fx": {"t": 3}, "r": "\"Good. That's the worst part. Good enough to keep me.\""},
     {"t": "Say he deserves better", "tone": "sweet", "fx": {"b": 3}},
@@ -182,9 +182,9 @@
    "when": {"t": 60},
    "line": "She told them no. If she'd let me, I'd sign for her tomorrow. She won't.",
    "opts": [
-    {"t": "Ask why he'd sign", "tone": "honest", "fx": {"t": 4}, "r": "\"She's sixty-eight and sleeping in a tent to make a point. I'd make it for her.\""},
+    {"t": "Ask why he'd sign", "tone": "honest", "fx": {"t": 4}, "r": "\"She's sixty-eight and fighting a company with a barbecue fork. Let them pay her.\""},
     {"t": "Say Verna knows her own mind", "tone": "honest", "fx": {"t": 2, "b": 1}, "r": "\"That's the problem. Nobody knows it better.\""},
-    {"t": "Keep it between you", "tone": "sweet", "fx": {"t": 5}, "r": "Marlon nods, then checks the drum, very fast, in case she heard."}
+    {"t": "Keep it between you", "tone": "sweet", "fx": {"t": 5}, "r": "Marlon nods, then looks over his shoulder, very fast, in case she heard."}
    ]
   },
   {
@@ -327,7 +327,7 @@
     {
      "bg": "sevenmile",
      "who": [["marlon", "up"]],
-     "shot": "Marlon jogs up the pale sand toward the camera in the afternoon, cap backwards, an old open-face helmet under one arm, practice buoys bobbing offshore.",
+     "shot": "Marlon jogs up the pale sand toward the camera in the afternoon, cap backwards, grey rash guard, a scuffed old helmet under one arm, practice buoys bobbing offshore.",
      "say": [["marlon", "I've timed everybody's laps all week. Ten minutes. Let me time mine."]]
     },
     {
@@ -370,8 +370,8 @@
      "shot": "Marlon kneels among red fuel cans under a white canopy in the morning, cap backwards, doing sums on his fingers, the sea glassy behind him.",
      "say": [["marlon", "One lap of the whole island and no fuel stop. None. So: how thirsty are you?"]],
      "v": [
-      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "I've ridden her. I know what she drinks flat out. Listen to me."]]},
-      {"when": {"flag": "cay_clive_vos"}, "say": [["marlon", "Saw you at the Lee Side with Abernathy. He tips in advice. Anyway. Fuel."]]}
+      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "I've ridden her. Whole island, no fuel stop, and I know what she drinks."]]},
+      {"when": {"flag": "cay_clive_vos"}, "say": [["marlon", "Cousin saw you drinking with Abernathy. Anyway. Whole island, no fuel stop."]]}
      ]
     },
     {
