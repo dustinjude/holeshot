@@ -1287,7 +1287,7 @@
   "rom": 0,
   "dz": "cold",
   "role": "founder of VOS Capital, an invented crypto fund with a chrome logo nobody can read; your flashiest possible sponsor; Boyd's laundromat",
-  "v": "Hype: content, the brand, let's build, aligned. Invented coin talk about the Tide token. Says your plate number like a product: '{mynum}, the brand.' Never finishes a sentence about money. Under pressure, a whine.",
+  "v": "Hype: content, the brand, let's build, aligned. Invented coin talk about the Tide token. Says your plate number as if it's a product. Never finishes a sentence about money. Under pressure, a whine.",
   "know": [
    "He grew up in a trailer in Ohio and changed his name from Steven Voskuil.",
    "The fund is underwater and has been since spring.",
@@ -1315,6 +1315,16 @@
      ],
      "wd": [
       3
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": [
+      "R8"
      ]
     }
    ],
@@ -1358,7 +1368,7 @@
   "rom": 0,
   "dz": "cold",
   "role": "the book: runs a book on the tour from a stilt house on the flats; loans, then freight, then runs, then throws",
-  "v": "Courtly, quiet, Old Florida; nautical metaphors; never threatens directly. Calls you 'Captain', courtly and a little mocking; never your name. Gifts instead of threats.",
+  "v": "Courtly, quiet, Old Florida; nautical metaphors; never threatens directly. Calls you \"Captain\", courtly and a little mocking, never by name. Gifts instead of threats.",
   "know": [
    "He paid Hap's lawyer in 1988, and never once visited.",
    "He started his book in 1979 because a race promoter cheated him out of a purse.",

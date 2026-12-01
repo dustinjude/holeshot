@@ -58,4 +58,4 @@ Writer session on branch `plate-one-mia`. Files: `mia/city.json`, `mia/people.js
   "not with" condition, so a twin would leave the plain choice missing when you've met Reese elsewhere. Kept one choice.
 - **For the speaker check** (kept in `lang.safe` on the head writer's word, to a native speaker before merge two): corazón,
   cariño, mi vida, mi cielo, colada, coladas, cafecito, cortadito, pastelito, pastelitos, croqueta, croquetas, abuela, dale,
-  pana, Noche Buena, Nochebuena, mon cœur, Pez, bodega, guayabera, mojo, lechón, flan, tostada.
+  pana, Noche Buena, Nochebuena, mon cœur, Pez, bodega, guayabera, mojo, lechón, flan, tostada, coño (Nico, open.json).
