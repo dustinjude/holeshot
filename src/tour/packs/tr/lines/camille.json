@@ -38,11 +38,16 @@
   },
   "1": {
    "up": [
-    "The American. You rode almost well yesterday.",
+    {
+     "x": "You rode almost well last round. Almost.",
+     "when": {
+      "rnd": 2
+     }
+    },
     "Come. Look at the swell with me. Say nothing, it's better.",
     "Allez, ask. I'm in a good mood. It won't last.",
     {
-     "x": "Warm water, cold wind. I like it here. Don't tell anyone.",
+     "x": "Warm water, short chop. I like it here. Don't tell anyone.",
      "when": {
       "c": "pat"
      }
@@ -59,14 +64,20 @@
     "What do you want to know? Be precise.",
     "Hm. You changed your trim. Why?",
     {
-     "x": "Hard sand, soft brains. I'm told this is Florida.",
+     "x": "Cars parked on the beach. I'm told this is normal here.",
      "when": {
       "c": "dab"
      }
     },
     {
-     "x": "One drink. Never two. Sit if you want.",
+     "x": "One drink. Never two. Order your own.",
      "at": "@bar"
+    },
+    {
+     "x": "A lake in the desert, for the final. Very American.",
+     "when": {
+      "c": "hav"
+     }
     }
    ],
    "down": [
@@ -83,7 +94,12 @@
   "2": {
    "up": [
     "There you are. I wasn't looking.",
-    "You braked late into three yesterday. Who taught you that? Me.",
+    {
+     "x": "You braked late into three last round. Who taught you that? Me.",
+     "when": {
+      "rnd": 2
+     }
+    },
     "Allez. Walk with me. Slowly, I'm old.",
     {
      "x": "Six o'clock, chop to the knees. Perfect. Get your helmet.",
@@ -97,7 +113,7 @@
     }
    ],
    "flat": [
-    "You.",
+    "Good. Someone who won't ask me about sponsors.",
     "Tell me something true. Short.",
     "Your pump sounds better. Rory, or you?",
     {
@@ -133,8 +149,17 @@
     "You're late. I saved you a coffee. Then I drank it.",
     "There. Now the morning can start.",
     "I was going to say hello. Hello. C'est tout.",
-    "I watched your line through four. Not bad. Don't let it go to your head.",
-    "Come here. No, closer. Good.",
+    "I watched your line through four. Pas mal. I'm stealing it.",
+    {
+     "x": "Come here. No, closer. Good.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
     {
      "x": "Cold water, very deep, very quiet. I could live here.",
      "when": {
@@ -154,13 +179,30 @@
    ],
    "flat": [
     "You.",
+    "You. Sit. The coffee here is a crime.",
     "Sit. I'll tell you about the wind.",
     "I was thinking about you. Your starts. Only the starts.",
     "Hm. You slept. Good.",
-    "Don't look at me like that in the paddock. People have eyes.",
+    {
+     "x": "Don't look at me like that in the paddock. People have eyes.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
     {
      "x": "Northwake is watching. Stand a little further away. There.",
-     "at": "@pits"
+     "at": "@pits",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
     }
    ],
    "down": [
@@ -430,7 +472,7 @@
     "Flirting with a rival. Very unprofessional. Continue."
    ],
    "flat": [
-    "Is this a strategy? It's a bad one. Continue."
+    "Is this a strategy? It's a bad one. I'll allow it."
    ],
    "down": [
     "Not today. Ask me on a better day. There are some."
@@ -439,21 +481,25 @@
  },
  "race": {
   "win": [
-   {
-    "x": "Bien.",
-    "when": {
-     "ahead": "camille"
-    }
-   },
+   "Bien.",
    "In my water. Hm.",
-   "You won. I won't say it twice."
+   {
+    "x": "Bien. That's all. Don't wait for more.",
+    "when": {
+     "respect": {
+      "camille": 40
+     }
+    }
+   }
   ],
   "pod": [
    "Again Sunday.",
    {
     "x": "My water.",
     "when": {
-     "behind": "camille"
+     "rres": {
+      "camille": "win"
+     }
     }
    }
   ],
@@ -462,7 +508,9 @@
    {
     "x": "My water. You're welcome to visit.",
     "when": {
-     "behind": "camille"
+     "rres": {
+      "camille": "win"
+     }
     }
    }
   ],
@@ -471,12 +519,22 @@
    {
     "x": "My water. Not yours. Not yet.",
     "when": {
-     "behind": "camille"
+     "rres": {
+      "camille": "win"
+     }
     }
    }
   ],
   "dnf": [
-   "The sea takes everyone once. Next week, it's someone else."
+   "Next week.",
+   {
+    "x": "The sea takes everyone once. Next week it takes someone else.",
+    "when": {
+     "respect": {
+      "camille": 40
+     }
+    }
+   }
   ],
   "crash": [
    {
@@ -532,7 +590,7 @@
     "pic": "trophy",
     "lines": [
      "Camille takes Plate One and retires on the Havasu podium.",
-     "The speech is four words long."
+     "The speech is seven words. Two of them French."
     ]
    }
   },
@@ -543,7 +601,7 @@
     },
     "flag": "camille_back_helped"
    },
-   "x": "A coach for life. They made it official.",
+   "x": "Northwake, for life. From the other side of the rail.",
    "card": {
     "pic": "contract",
     "lines": [
@@ -871,7 +929,16 @@
      "fx": {
       "sp": 5
      },
-     "r": "\"I came over for the light. Your work was a bonus.\""
+     "r": "\"Someone had to.\" Camille doesn't move the torch."
+    },
+    {
+     "t": "\"Thanks for the light.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "sp": -3
+     },
+     "r": "\"It's a torch. Don't make it a speech.\""
     },
     {
      "t": "Keep working in silence",
@@ -887,32 +954,27 @@
    "fixed": true
   },
   {
-   "id": "camille_camp",
+   "id": "camille_camp_ahead",
    "k": "camille",
-   "title": "The far end of the camp",
+   "title": "Two plates",
    "leg": "R3",
    "wd": 7,
    "slot": "e",
    "in": "cay_res",
+   "when": {
+    "ahead": "camille"
+   },
    "scene": [
     {
      "bg": "@beach",
      "who": [
       [
        "camille",
-       "down"
+       "flat"
       ]
      ],
-     "shot": "Camille sits on an upturned cooler at the far end of a beach camp at dusk, two paper plates beside, a hand on the lower back.",
-     "cap": "Far end of the camp, alone, Camille stretches the back. The face is pure pain.",
-     "v": [
-      {
-       "when": {
-        "ahead": "camille"
-       },
-       "cap": "Camille brings two plates of Verna's food. Sits a little too carefully."
-      }
-     ]
+     "shot": "Camille crosses a beach camp under string lights at dusk with two paper plates of food, walking straight toward the camera.",
+     "cap": "Camille brings two plates of Verna's food. Sits down a little too carefully."
     },
     {
      "bg": "@beach",
@@ -922,38 +984,78 @@
        "cold"
       ]
      ],
-     "shot": "Camille looks up at the camera from an upturned cooler on the sand at dusk, jaw set, a paper plate balanced on one knee.",
+     "shot": "Camille sits on an upturned cooler at a beach camp at dusk, a paper plate on one knee, grey eyes level on the camera.",
      "say": [
       [
        "camille",
-       "You saw nothing. Sit, or go. Don't stand there looking."
+       "In the sea nobody finishes ahead of me. Today you did. Explain."
       ]
-     ],
-     "v": [
-      {
-       "when": {
-        "ahead": "camille"
-       },
-       "say": [
-        [
-         "camille",
-         "In the sea nobody finishes ahead of me. Today you did. Explain."
-        ]
-       ]
-      }
      ]
     }
    ],
    "ch": [
     {
-     "t": "Sit down beside Camille",
+     "t": "Tell Camille about the reef line",
+     "tone": "honest",
+     "fx": {
+      "respect": {
+       "camille": 6
+      },
+      "b": 4
+     },
+     "r": "\"Inside the reef. Brave or stupid.\" Camille eats. \"Both. Bon.\""
+    }
+   ]
+  },
+  {
+   "id": "camille_camp",
+   "k": "camille",
+   "title": "The far end of the camp",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "in": "cay_res",
+   "when": {
+    "behind": "camille"
+   },
+   "fx": {
+    "flag": "camille_saw"
+   },
+   "scene": [
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille alone at the dark far end of a beach camp at dusk, away from the string lights, bent forward, both hands pressed to the lower back.",
+     "cap": "Far end of the camp, past the lights. Camille is stretching the back. Badly."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille straightens on the sand at dusk and looks straight at the camera, jaw set, face drained, the camp's lights far behind.",
+     "say": [
+      [
+       "camille",
+       "You saw nothing. Sit, or go. Don't stand there looking."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Walk over and sit down",
      "tone": "honest",
      "fx": {
       "t": 4,
-      "b": 2,
-      "respect": {
-       "camille": 3
-      },
       "flag": "camille_saw"
      },
      "r": "You don't mention the back. Camille notices that too."
@@ -1085,7 +1187,7 @@
        10
       ]
      },
-     "r": "Quinn says, \"You're sure?\" You're sure. Camille will find out by Sunday."
+     "r": "Quinn asks once: \"You're sure?\" You are. Quinn starts writing."
     }
    ]
   },
@@ -1134,7 +1236,7 @@
        "say": [
         [
          "camille",
-         "This is the American. Rides OK."
+         "Andrea. This one. Rides OK."
         ]
        ]
       }
@@ -1148,7 +1250,11 @@
      "fx": {
       "sp": 5
      },
-     "r": "\"No. Usually I say nothing. Sit down.\""
+     "r": "\"No. Usually I say nothing. Sit down.\"",
+     "need": {
+      "sober": true,
+      "noflag": "camille_back_sold"
+     }
     }
    ]
   },
@@ -1212,7 +1318,7 @@
       ]
      ],
      "shot": "Marisa Kell walks back toward the party lights on a yacht deck at dusk, Camille left alone at the stern rail.",
-     "cap": "Marisa doesn't wait for an answer. Marisa never waits."
+     "cap": "Marisa leaves before you can answer. It wasn't a question."
     },
     {
      "bg": "@party",
@@ -1255,7 +1361,7 @@
      "t": "\"Ask me in October.\"",
      "tone": "cool",
      "fx": {},
-     "r": "\"October. Very American. Never today.\""
+     "r": "\"October,\" Camille repeats, as if you'd said never."
     }
    ]
   },
@@ -1363,7 +1469,7 @@
      "who": [
       [
        "camille",
-       "cold"
+       "flat"
       ]
      ],
      "shot": "Camille backs a step down the dim hotel hallway at night, close now, breathing hard, the anger going out of the face.",
@@ -1375,7 +1481,7 @@
      "who": [
       [
        "camille",
-       "cold"
+       "flat"
       ]
      ],
      "shot": "Camille, very close, in the dim hotel hallway at night, grey eyes steady on the camera, saying nothing at all.",
@@ -1414,7 +1520,10 @@
        ],
        "cap": "Then Camille steps back. \"Not tonight. Not before I ride.\""
       }
-     ]
+     ],
+     "need": {
+      "noflag": "camille_back_sold"
+     }
     },
     {
      "t": "\"Get out of my hallway.\"",
@@ -1490,9 +1599,9 @@
       },
       {
        "kind": "insert",
-       "insert": "teamcap",
+       "insert": "door",
        "night": true,
-       "cap": "A hook by the door, your team cap on it. By morning it will be empty."
+       "cap": "The door to 412 swings half shut. The hallway light goes with it."
       },
       {
        "kind": "black",
@@ -1506,7 +1615,7 @@
          "flat"
         ]
        ],
-       "cap": "Morning. Camille is dressed at the window, your cap in hand. Then gone."
+       "cap": "Morning. Camille is dressed at the window, your team cap in hand. Then gone."
       }
      ]
     },
@@ -1582,7 +1691,7 @@
       ]
      ],
      "shot": "Camille leans back on both elbows on the lawn by the still lake, afternoon, eyes closed, face turned up to the sun.",
-     "cap": "Flat water. The weak round. Camille doesn't say it. Doesn't have to."
+     "cap": "Northwake's tent is across the lawn. Camille stays out here, eyes shut."
     }
    ],
    "ch": [
@@ -1639,15 +1748,7 @@
       ]
      ],
      "shot": "Camille sits on a folding cot in a white med tent in the afternoon, in a silver-and-petrol suit, an ice pack at the lower back.",
-     "cap": "Camille finished moto 1. Then sat down in the pits and didn't get up.",
-     "v": [
-      {
-       "when": {
-        "flag": "camille_back_sold"
-       },
-       "cap": "Camille finished the moto on the back you sold. Then sat down and stayed down."
-      }
-     ]
+     "cap": "Camille finished moto 1. Then sat down in the pits and didn't get up."
     },
     {
      "bg": "medtent",
@@ -1667,17 +1768,6 @@
      "v": [
       {
        "when": {
-        "flag": "camille_back_sold"
-       },
-       "say": [
-        [
-         "camille",
-         "Come to see your work?"
-        ]
-       ]
-      },
-      {
-       "when": {
         "rom": [
          2,
          3,
@@ -1689,34 +1779,6 @@
         [
          "camille",
          "Lumen dropped me Thursday. Your followers. My face. Now this."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "camille_back_kept",
-        "respect": {
-         "camille": 50
-        }
-       },
-       "say": [
-        [
-         "camille",
-         "Moto 2. I can't. You can. Ride it for me."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "flag": "camille_back_helped",
-        "respect": {
-         "camille": 50
-        }
-       },
-       "say": [
-        [
-         "camille",
-         "Moto 2. I can't. You can. Ride it for me."
         ]
        ]
       },
@@ -1734,18 +1796,100 @@
          "Don't look at me like that. Go."
         ]
        ]
+      },
+      {
+       "when": {
+        "flag": "camille_back_kept",
+        "respect": {
+         "camille": 50
+        }
+       },
+       "say": [
+        [
+         "camille",
+         "Tomorrow I ride on tape and pills. You ride clean. Ride it for me."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "camille_back_helped",
+        "respect": {
+         "camille": 50
+        }
+       },
+       "say": [
+        [
+         "camille",
+         "Tomorrow I ride on tape and pills. You ride clean. Ride it for me."
+        ]
+       ]
       }
      ]
     }
    ],
    "ch": [
     {
-     "t": "Stay with Camille",
+     "t": "Stay anyway",
      "tone": "honest",
      "fx": {
-      "t": 4
+      "t": 6
      },
      "r": "You stay. Camille lets you. That is new."
+    }
+   ],
+   "when": {
+    "noflag": "camille_back_sold"
+   }
+  },
+  {
+   "id": "camille_medtent_sold",
+   "k": "camille",
+   "title": "The med tent",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "a",
+   "in": "tob_tear",
+   "when": {
+    "flag": "camille_back_sold"
+   },
+   "scene": [
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille lies on a folding cot in a white med tent in the afternoon, silver-and-petrol suit open at the collar, staring at the canvas roof.",
+     "cap": "Camille finished the moto on the back you sold. Then lay down and stayed down."
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille turns only the head on the med tent cot in the afternoon, grey eyes on the camera, an ice chest beside the cot.",
+     "say": [
+      [
+       "camille",
+       "Come to see your work?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm sorry.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "Camille looks at the tent flap until you leave. The scar stays."
     }
    ]
   },
@@ -1857,7 +2001,7 @@
    "scene": [
     {
      "kind": "card",
-     "cap": "Team radio, race morning. Marisa: \"{mynum}, talk to me. Let Camille through.\""
+     "cap": "Team radio, before moto 4. Marisa: \"{mynum}, talk to me. Let Camille through.\""
     }
    ],
    "ch": [
@@ -2045,7 +2189,7 @@
       ]
      ],
      "shot": "Camille holds out a white race number plate with a blank face toward the camera in the paddock at sunset, expression unreadable.",
-     "cap": "A number plate, held out. No speech. From Camille, that is the speech."
+     "cap": "Camille's plate, held out. For your wall. Not one word comes with it."
     }
    ]
   }
@@ -2055,16 +2199,60 @@
    "id": "camille_t_ride4me",
    "leg": "R7",
    "when": {
-    "seen": [
-     "camille_medtent",
-     "camille_back"
+    "seen": "camille_medtent",
+    "flag": "camille_back_kept",
+    "rom": [
+     0,
+     1,
+     4,
+     6,
+     7,
+     8
     ],
-    "noflag": "camille_back_sold",
     "respect": {
      "camille": 50
     }
    },
-   "text": "Moto 2 in an hour. I meant it. Ride it for me.",
+   "text": "Northwake's doctor saw nothing. Your doing. So: tomorrow, ride it for me?",
+   "opts": [
+    {
+     "t": "\"I will. Promise.\"",
+     "fx": {
+      "flag": "camille_ride4me",
+      "sp": 8,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Ride your own race, Camille.\"",
+     "fx": {
+      "respect": {
+       "camille": 4
+      },
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "camille_t_ride4me_h",
+   "leg": "R7",
+   "when": {
+    "seen": "camille_medtent",
+    "flag": "camille_back_helped",
+    "rom": [
+     0,
+     1,
+     4,
+     6,
+     7,
+     8
+    ],
+    "respect": {
+     "camille": 50
+    }
+   },
+   "text": "Rory's ice, your ramp. Northwake saw nothing. So: tomorrow, ride it for me?",
    "opts": [
     {
      "t": "\"I will. Promise.\"",
@@ -2090,6 +2278,7 @@
    "leg": "R7",
    "when": {
     "seen": "camille_medtent",
+    "noflag": "camille_back_sold",
     "rom": [
      2,
      3,
@@ -2108,7 +2297,7 @@
      }
     },
     {
-     "t": "\"You kissed me in a hallway. Not the other way.\"",
+     "t": "\"You knocked on my door, Camille. Remember that.\"",
      "fx": {
       "sp": 8,
       "b": -8,
@@ -2128,6 +2317,7 @@
    "leg": "R7",
    "when": {
     "seen": "camille_medtent",
+    "noflag": "camille_back_sold",
     "rom": [
      2,
      3,
@@ -2140,37 +2330,15 @@
     {
      "t": "\"Because.\"",
      "fx": {
-      "t": 8,
+      "t": 4,
       "cx": 1
      }
     },
     {
-     "t": "Leave it on read",
+     "t": "\"You're right. I'll go.\"",
      "fx": {
       "rom": 8
      }
-    }
-   ]
-  },
-  {
-   "id": "camille_t_work",
-   "leg": "R7",
-   "when": {
-    "seen": "camille_medtent",
-    "flag": "camille_back_sold"
-   },
-   "text": "The nurse says you asked about me. Don't.",
-   "opts": [
-    {
-     "t": "\"I'm sorry. I mean it.\"",
-     "fx": {
-      "t": 3,
-      "cx": 1
-     }
-    },
-    {
-     "t": "Leave it",
-     "fx": {}
     }
    ]
   }
@@ -2191,7 +2359,7 @@
        ]
       ],
       "shot": "Camille stands in a marble hotel lobby holding a phone screen toward the camera, the lobby bar dim behind.",
-      "cap": "Camille is waiting in the lobby. Camille never waits in lobbies."
+      "cap": "Camille is in the lobby at midnight. Not sitting. Not on the phone. Waiting."
      },
      {
       "bg": "teamhotel",
@@ -2346,25 +2514,45 @@
     ]
    ],
    "shot": "Camille at the end of a wooden dock at night, blazer collar up, two race number plates leaning on a piling, the lake black.",
-   "cap": "Two plates on one wall. I measured.",
+   "say": [
+    [
+     "camille",
+     "Two plates on one wall. I measured."
+    ]
+   ],
    "v": [
     {
      "when": {
       "flag": "camille_defied"
      },
-     "cap": "You didn't let me through. Good. I'd have hated you. Two plates."
+     "say": [
+      [
+       "camille",
+       "You didn't let me through. Good. I'd have hated you. Two plates."
+      ]
+     ]
     },
     {
      "when": {
       "flag": "camille_obeyed"
      },
-     "cap": "You let me through. I'll be angry for years. Come here anyway."
+     "say": [
+      [
+       "camille",
+       "You let me through. I'll be angry for years. Come here anyway."
+      ]
+     ]
     },
     {
      "when": {
       "flag": "mia_chela_camille"
      },
-     "cap": "Chela wants me at Sunday dinner. Two plates. I'm coming."
+     "say": [
+      [
+       "camille",
+       "Chela wants me at Sunday dinner. Two plates. I'm coming."
+      ]
+     ]
     }
    ]
   }
