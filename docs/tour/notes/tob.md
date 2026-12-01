@@ -50,7 +50,7 @@ Branch `plate-one-tob`. Bible 5.7 is the source; this file is the plan every lin
 | `tob_mended` | `tob_res`: ask Ruth to show you how to mend it | epi, Togar |
 | `tob_marga_ok` | `tob_res`: the same, with Ruth's bond 50+ | the card texts |
 | `tob_returned` / `tob_bought` | `tob_res` | Ruth's epi |
-| `tob_togar_freight` | `togar_t_freight` ($1,500) | Togar's epi, the marga card text (louder) |
+| `tob_togar_freight` | `togar_freight` ($1,500) | Togar's epi (he comes to Havasu and shouts the name) |
 | `tob_poltak_told` | `poltak_sorry` | Dian's endings, Poltak's epi |
 | `tob_dian_memory`, `tob_dian_con` | Dian's endings (epi conditions) | epilogue |
 

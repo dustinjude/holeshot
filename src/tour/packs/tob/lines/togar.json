@@ -7,18 +7,18 @@
     {"x": "Plenty of grass in the paddock. Pick a spot. Any spot.", "at": "balige"}
    ],
    "flat": [
-    "Mm. Hello.",
+    "Hello. I'm humming. It's not for you.",
     "I'm tuning. You can listen. Not talk.",
     {"x": "The bench is full. There's room at the far end.", "at": "palmwine"}
    ],
    "down": [
-    "Not today. My voice is tired. So am I.",
+    "No song in me today. Not for you, anyway.",
     "I'll sing for you again some day. Not this one.",
     "Ride safe. The lake doesn't care who's angry with who."
    ],
    "cold": [
     "Hello.",
-    "Yes. Hello. Excuse me.",
+    "Excuse me. I'm being polite now. You know what that means.",
     {"x": "I'm with my cousins tonight. Only cousins.", "at": "palmwine"},
     {"x": "The man with the folder is your friend. Not mine.", "when": {"flag": "tob_bet"}},
     {"x": "Sixth to ninth. I heard the numbers. I wish I hadn't.", "when": {"flag": "tob_band"}}
@@ -27,7 +27,7 @@
   "0": {
    "up": [
     "Horas! New face! Where from? Miami? Horas, Miami!",
-    "Horas! You look lost. Good. Lost people meet the best cousins.",
+    "Horas! You look lost. Good. Stay lost near me. I know everybody.",
     {"x": "Welcome to Balige. The lake is big, the buoys are small. Good luck.", "at": "balige"},
     {"x": "Come in! The stall has one rule. Poltak will explain it. Badly.", "at": "palmwine"}
    ],
@@ -36,7 +36,7 @@
     "You need a translator? I translate everything. Even silence.",
     {"x": "Ride where the canoes are pulled up. The chop is lazy there.", "at": "balige"},
     {"x": "You asked me how. Most foreigners just grab. Ompung noticed.", "when": {"flag": "tob_ulos_asked"}},
-    {"x": "Both hands, head down. Ompung told the whole shore you did it right.", "when": {"flag": "tob_ulos_given"}}
+    {"x": "You took Ompung's ulos like you grew up here. She's told the whole shore.", "when": {"flag": "tob_ulos_given"}}
    ],
    "down": [
     "Bad day on the water. Mine, not yours. Maybe yours too.",
@@ -44,10 +44,10 @@
     "Eh. Give me a minute. Then I'm loud again."
    ],
    "cold": [
-    "Hello.",
-    "Mm. Busy.",
+    "Ah. You. Hello.",
+    "Excuse me, please. Later, maybe.",
     {"x": "I saw who sat with you at the stall. I don't sing about it.", "when": {"flag": "tob_bet"}},
-    {"x": "The man with the folder bought something. I hope it wasn't you.", "when": {"flag": "tob_band"}}
+    {"x": "The man with the folder shook your hand. I've been humming over it since.", "when": {"flag": "tob_band"}}
    ]
   },
   "1": {
@@ -66,12 +66,12 @@
    ],
    "down": [
     "My ski is sulking. I'm sulking with it.",
-    "Bad lap. I tried singing through it. The lake won.",
+    "My uncle and I argued in the boat. The whole lake heard. We both lost.",
     "Eh. My aunt called. Choir business. Don't ask."
    ],
    "cold": [
     "Hello. I'm warming up.",
-    "Mm. Say it.",
+    "I'm listening. I'm not humming.",
     {"x": "You sat with the folder man. I saw. I'm not loud about it.", "when": {"flag": "tob_bet"}},
     {"x": "I know what the folder man wanted. I hope you said no. I think you didn't.", "when": {"flag": "tob_band"}}
    ]
@@ -82,14 +82,14 @@
     "There's the face! Come, the whole shore wants to meet you.",
     {"x": "Grilled fish for two. One for you, one for my voice.", "at": "palmwine"},
     {"x": "You came to church! Tenors on the left. I'm the loud one.", "at": "church"},
-    {"x": "I lost to you in my own wind. Today I've decided it was the wind's fault.", "when": {"flag": "tob_togar_won"}},
+    {"x": "I lost to you. I've decided it was the wind's fault. The wind agrees.", "when": {"flag": "tob_togar_won"}},
     {"x": "Sweet tea at the stall, and a clear head today. Smart. Boring. Smart.", "at": "balige", "when": {"flag": "tob_sober", "wd": 6}},
     {"x": "You sang. The debt is paid. The stall is still talking about it.", "when": {"flag": "tob_togar_lost", "seen": "tob_sing"}},
     {"x": "Ompung showed you the needle? Then you're family. Family carries the guitar.", "when": {"flag": "tob_mended"}}
    ],
    "flat": [
     "Horas. What needs translating? Ompung? The lake? Me?",
-    "Same water, new day. The lake changes its mind more than my aunt.",
+    "Same water, new day. The lake changes its mind faster than Poltak.",
     {"x": "Watch the third buoy. The chop stacks up there when the wind turns.", "at": "balige"},
     {"x": "Head hurts? Mine too. The palm wine always wins. Drink water.", "at": "balige", "when": {"flag": "tob_drank", "wd": 6}}
    ],
@@ -100,7 +100,7 @@
    ],
    "cold": [
     "You're my friend. I'm still angry. Both are true.",
-    "Not now. I'll be loud again tomorrow.",
+    "Not now. Tomorrow I'll have forgotten. Probably.",
     {"x": "I stopped singing that night. You noticed. Good.", "when": {"flag": "tob_bet"}},
     {"x": "Rider or price. I know which one I came to the shore to watch.", "when": {"flag": "tob_band"}}
    ]
@@ -109,7 +109,7 @@
    "up": [
     "Horas! My rider! Half of Samosir knows your name now.",
     "You! Come here. I'm hugging you whether you like it or not.",
-    "If you ever quit the tour, Samosir has a support class. And my aunt has rice.",
+    "If you ever quit the tour, Samosir has a support class. And my uncle has a boat.",
     "I sang about you in the boat. The fish didn't complain.",
     {"x": "Sit next to me. The guitar side. Honour seat.", "at": "palmwine"},
     {"x": "You beat me once. Next year, I'm practising in your wake.", "when": {"flag": "tob_togar_won"}},
@@ -120,8 +120,8 @@
     "My uncle says hello. He says it from his boat, so very loudly.",
     "You ride like you're listening for something. Good. Keep listening.",
     "Next year, come at Christmas. No arguing. My aunt already decided.",
-    "Tell me about your grandmother. Does she sing? Everybody's grandmother sings.",
-    {"x": "The wind comes at two, like a cousin who wants lunch. Be ready.", "at": "balige"},
+    "Bring your grandmother next year. Ompung wants someone her own age to boss.",
+    {"x": "The wind comes at two, like an uncle who wants lunch. Be ready.", "at": "balige"},
     {"x": "Water, then coffee, then ride. The palm wine leaves at noon.", "at": "balige", "when": {"flag": "tob_drank", "wd": 6}}
    ],
    "down": [
@@ -132,7 +132,7 @@
    "cold": [
     "You're family. Family can make me this angry. Congratulations.",
     "I'm not singing for you today. You know why.",
-    "Later. When I'm loud again.",
+    "Later. I need to be angry somewhere else first.",
     {"x": "I sang at that bench my whole life. You did business there.", "when": {"flag": "tob_bet"}},
     {"x": "The worst water of the year, and you sold it. I'll pray for you anyway.", "when": {"flag": "tob_band"}}
    ]
@@ -143,7 +143,7 @@
    "id": "togar_c_work",
    "ask": "Ask about the support class",
    "st": 0,
-   "line": "Support class: older skis, younger cousins, same buoys. We ride it like a final.",
+   "line": "Support class: older skis, louder riders, same buoys. We ride it like a final.",
    "opts": [
     {"t": "Ask what he rides", "tone": "honest", "fx": {"t": 2, "b": 1}, "r": "More welding than paint. He pats the hull like a horse that has never thrown him."},
     {"t": "Offer to look at his ski", "fx": {"b": 3, "en": -5, "xp": {"wrench": 5}}, "r": "Togar translates your diagnosis for the ski. The ski is unconvinced."},
@@ -157,7 +157,7 @@
    "line": "Samosir. The island, there. I come across before the mist lifts. Every day.",
    "opts": [
     {"t": "Ask how he gets across", "tone": "honest", "fx": {"t": 3, "know": 1}, "r": "His uncle's boat, five in the morning. Never late, not once. He tells you twice."},
-    {"t": "Say you'd like to see the island", "tone": "sweet", "fx": {"b": 3}, "r": "He promises you a whole day of it. Next year. With rice. And his aunt."},
+    {"t": "Say you'd like to see the island", "tone": "sweet", "fx": {"b": 3}, "r": "A whole day there next year, he promises. Rice included. The boat, if it starts."},
     {"t": "Look across at it with him", "fx": {"b": 1, "t": 1}}
    ]
   },
@@ -176,7 +176,7 @@
    "id": "togar_c_you",
    "ask": "Let him ask about your season",
    "st": 0,
-   "line": "Seven rounds! You've seen everything. Is any of it louder than Balige?",
+   "line": "Six rounds already! You've seen everything. Is any of it louder than Balige?",
    "opts": [
     {"t": "\"Nothing's louder than you.\"", "tone": "funny", "fx": {"b": 3}, "r": "He takes it as the compliment it is. He tells three people."},
     {"t": "Tell him about your grandmother", "tone": "honest", "fx": {"b": 2, "t": 3}, "r": "He wants to know if Chela sings. Only when she thinks nobody's home, you say. He approves."},
@@ -187,7 +187,7 @@
    "id": "togar_c_lake",
    "ask": "Ask about the cages",
    "st": 1,
-   "line": "My uncle's nets come up lighter each year. Pak Hendra's people need work. Both true.",
+   "line": "My uncle's nets get lighter each year. Pak Hendra's people need work. Both true.",
    "opts": [
     {"t": "Ask what the village wants", "tone": "honest", "fx": {"t": 3}, "r": "\"The lake back. The jobs too. Nobody knows how to ask for both at once.\""},
     {"t": "Say it isn't your fight", "tone": "cool", "fx": {"b": -2}, "r": "He nods. Then he's quiet for a whole minute, which you have never seen."},
@@ -197,7 +197,7 @@
   {
    "id": "togar_c_back",
    "st": -1,
-   "ask": "Bring grilled fish and sit by his ski",
+   "ask": "Bring him grilled fish and sit down",
    "line": "Fish. You know my weakness. Sit. I'm still angry. Pass the rice.",
    "opts": [
     {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 3}},
@@ -213,7 +213,7 @@
     "I'll translate that for the whole stall later. Improved."
    ],
    "flat": [
-    "Mm. Go on. I'm humming, but I'm listening.",
+    "Go on. I'm humming, but the ears work.",
     "Okay. Slower. My English is faster than my ears."
    ],
    "down": [
@@ -227,12 +227,12 @@
     "Again! Louder! Poltak, did you hear that?"
    ],
    "flat": [
-    "That's a Miami joke. I'll laugh when I understand it.",
+    "I'll laugh when Poltak explains it.",
     "Okay. Half a laugh. The other half tomorrow."
    ],
    "down": [
     "Good one. My laugh is in the shop.",
-    "Save it for me. I'll want it later."
+    "Write it down for me. I'll want it next week."
    ]
   }
  },
@@ -242,7 +242,7 @@
    "You won in our wind! I'm singing it in the boat home. The whole crossing."
   ],
   "pod": [
-   "On the step in Toba wind! Tonight your feet don't touch the grass.",
+   "On the podium in this wind! Tonight your feet don't touch the grass.",
    "Podium! Stay up there. I'm coming to make you taller."
   ],
   "pts": [
@@ -266,15 +266,15 @@
     "win": ["You beat Nico in my wind! I'm adding a verse about it."],
     "pod": ["Ahead of Nico! Nico rode like somebody reading a map."],
     "pts": ["Ahead of Nico, in this water. Small thing. I'm shouting it anyway."],
-    "back": ["Behind everybody, ahead of Nico. In Toba we still call that a song."]
+    "back": ["Back of the field, but Nico behind you. I'm counting that. Loudly."]
    }
   },
   "behind": {
    "nico": {
-    "pod": ["Nico was ahead today. Next year we train in my wind. Every day."],
+    "pod": ["Nico on a higher step. Next year we train in my wind. Every morning."],
     "pts": ["Nico had the better day. The lake gives turns. Yours is coming."],
     "back": ["Nico got the good water. You got the honest water. Honest is slower."],
-    "dnf": ["Nico finished, you didn't. Fine. Nico doesn't get a song."]
+    "dnf": ["Nico got a finish. You get the song. I know which one I'd take."]
    }
   },
   "remote": {
@@ -379,6 +379,8 @@
      "shot": "Togar tunes his guitar on the bench under the stall's single bulb at night, grinning toward the camera, a bamboo cup by his sandal.",
      "say": [["togar", "I play, you sing. The lake is listening. No pressure."]],
      "v": [
+      {"when": {"flag": "tob_band"}, "say": [["togar", "I play, you sing. House rule two: at this bench, only honest songs."]]},
+      {"when": {"flag": "tob_bet"}, "say": [["togar", "I play, you sing. The man with the folder doesn't get a verse."]]},
       {"when": {"flag": "tob_togar_lost"}, "say": [["togar", "I won, so you sing. You'd sing anyway. Now it's official."]]},
       {"when": {"flag": "tob_togar_won"}, "say": [["togar", "You beat me, so I sing first. Then you. Nobody escapes this bench."]]}
      ]
@@ -469,15 +471,15 @@
      "bg": "palmwine",
      "light": "night",
      "who": [["teo", "up"]],
-     "shot": "Teo in a pale-blue guayabera, leather folder under one arm, glasses on a cord, sits at the stall's bench under the single bulb at night.",
+     "shot": "Teo, in a pale-blue guayabera, leather document folder under one arm, reading glasses on a cord, sits under the stall's single bulb at night.",
      "cap": "Miami asks by text. Teo brings the price in person, to the end of the bench."
     },
     {
      "bg": "palmwine",
      "light": "night",
      "who": [["teo", "flat"]],
-     "shot": "Teo looks out from the stall at the dark lake at night, reading glasses pushed up, the leather folder flat on the bench beside him.",
-     "say": [["teo", "No cranes. No port. One road in. I keep looking for the containers, my friend."]]
+     "shot": "Teo looks out from the stall at the dark lake at night, reading glasses pushed up, the leather folder under one arm.",
+     "say": [["teo", "No cranes. No port. Only the lake. I keep looking for the containers, my friend."]]
     },
     {
      "bg": "palmwine",
@@ -490,15 +492,15 @@
      "bg": "palmwine",
      "light": "night",
      "who": [["teo", "flat"]],
-     "shot": "Teo leans toward the camera across the stall's bench at night, reading glasses on, one finger resting on the closed leather folder.",
-     "say": [["teo", "Worst water of the year, Sunday. Our friend in Miami backs you for a podium."]]
+     "shot": "Teo leans toward the camera on the stall's bench at night, reading glasses on, the leather folder under one arm.",
+     "say": [["teo", "Worst water of the year, Sunday. Our friend in Miami takes bets on your podium."]]
     },
     {
      "bg": "palmwine",
      "light": "night",
      "who": [["teo", "down"]],
      "tag": ["throw"],
-     "shot": "Teo takes off his reading glasses at the stall at night and folds them slowly, eyes lowered, one hand on the leather folder.",
+     "shot": "Teo takes off his reading glasses at the stall at night and folds them slowly, eyes lowered, the leather folder under his other arm.",
      "say": [["teo", "Or moto 2, sixth to ninth. Nobody wonders why a rider fades out there."]]
     },
     {
@@ -506,7 +508,7 @@
      "light": "night",
      "who": [["teo", "down"]],
      "tag": ["throw"],
-     "shot": "Teo sits back on the bench under the single bulb at night, glasses folded in his hand, looking at the lake instead of the camera.",
+     "shot": "Teo sits back on the bench at night, glasses hanging on their cord, folder under one arm, looking at the dark lake, not the camera.",
      "say": [["teo", "It would cost you Northwake's top three. I regret that already. Truly."]]
     }
    ],
@@ -516,7 +518,7 @@
      "tone": "bold",
      "fx": {"flag": "tob_bet", "bet": {"stake": 5000, "on": "top3"}, "b": 3, "bk": {"togar": -4}},
      "remember": "togar",
-     "r": "Teo writes nothing down. Down the bench, Togar starts a different song."
+     "r": "Teo nods as if you'd ordered dinner. Down the bench, Togar starts another song."
     },
     {
      "t": "Take the moto-2 band",
@@ -529,7 +531,7 @@
      "t": "Tell Teo no",
      "tone": "honest",
      "fx": {"flag": "tob_teo_no", "b": -2, "bk": {"togar": 4}},
-     "r": "Teo smiles as if you'd said yes and orders tea. Togar's next song is very loud."
+     "r": "Teo thanks you for your time, warmly. Togar's next song is very loud."
     }
    ]
   }
@@ -542,8 +544,8 @@
    "when": {"wd": 7, "slot": "n", "t": 60},
    "text": "I never asked anyone this. Havasu. My ski's freight is $1,500. Can you help?",
    "opts": [
-    {"t": "\"Yes. Put your ski on the boat.\"", "cost": 1500, "fx": {"flag": "tob_togar_freight", "b": 8, "t": 5, "know": 3}},
-    {"t": "\"I can't this time. I'm sorry.\"", "fx": {"t": 2, "know": 3}}
+    {"t": "\"Yes. Put your ski on the boat.\"", "cost": 1500, "fx": {"flag": "tob_togar_freight", "b": 8, "t": 5, "know": 3}, "r": "A voice note comes back: the loud hymn, all of it, and the whole bench singing."},
+    {"t": "\"I can't this time. I'm sorry.\"", "fx": {"t": 2, "know": 3}, "r": "\"Okay. Next year. I'll sing louder, so you hear it at Havasu.\""}
    ]
   }
  ],
@@ -561,12 +563,12 @@
   },
   {
    "when": {"flag": "tob_togar_freight"},
-   "x": "Havasu: a red ski in the support class, one voice on the shore: \"Horas, {mynum}!\"",
+   "x": "Havasu: a red ski in support class. On the shore, one voice: \"Horas, {mynum}!\"",
    "card": {
     "pic": "lanyard",
     "lines": [
      "Togar made it to Havasu on your freight money.",
-     "He finished nowhere and sang the whole way back to the trailers."
+     "He finished eleventh and sang the whole way back to the trailers."
     ]
    }
   },
