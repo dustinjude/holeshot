@@ -1,0 +1,254 @@
+[
+ {
+  "id": "doh_st_falcon",
+  "at": "souq",
+  "slot": "e",
+  "title": "The falcon",
+  "scene": [
+   {
+    "bg": "souq",
+    "who": [],
+    "shot": "A hooded falcon on a padded perch in a lantern-lit market lane at dusk, an older falconer in a white thobe holding out a leather glove toward the camera.",
+    "cap": "A falconer in the lanes holds out the glove. The hooded bird turns toward you."
+   },
+   {
+    "bg": "souq",
+    "who": [
+     [
+      "quinn",
+      "up"
+     ]
+    ],
+    "shot": "Quinn half-raises a small camera in the lantern-lit lane at dusk, glancing toward the camera for permission, the falcon blurred in the foreground.",
+    "say": [
+     [
+      "quinn",
+      "Can I? I'll ask him first. I'm learning."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Take the glove",
+    "tone": "bold",
+    "fx": {
+     "pmood": 5
+    },
+    "r": "The falcon weighs less than your helmet and looks at you like a steward."
+   },
+   {
+    "t": "Ask the falconer first, for Quinn",
+    "tone": "honest",
+    "fx": {
+     "pmood": 3,
+     "tk": {
+      "quinn": 3
+     }
+    },
+    "r": "He says yes, and asks to see the picture. He approves."
+   }
+  ]
+ },
+ {
+  "id": "doh_st_photo",
+  "at": "dhows",
+  "slot": "a",
+  "title": "Ask first",
+  "scene": [
+   {
+    "bg": "dhows",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn on the Corniche promenade in hazy afternoon light, camera raised and swinging away from the camera toward the waterfront, dhows moored behind.",
+    "cap": "Quinn swings the camera toward a family picnicking on the Corniche grass."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stop Quinn",
+    "tone": "honest",
+    "fx": {
+     "tk": {
+      "quinn": 4
+     }
+    },
+    "then": [
+     {
+      "bg": "dhows",
+      "who": [
+       [
+        "quinn",
+        "down"
+       ]
+      ],
+      "shot": "Quinn lowers the camera on the Corniche in afternoon haze, nodding toward the camera, a little embarrassed.",
+      "say": [
+       [
+        "quinn",
+        "You're right. Ask first. I know. I knew."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Let it go",
+    "fx": {
+     "bk": {
+      "quinn": -2
+     }
+    },
+    "r": "A man stands, smiles, and asks Quinn very politely to stop. Quinn goes red to the ears."
+   }
+  ]
+ },
+ {
+  "id": "doh_st_gahwa",
+  "at": "yard",
+  "slot": "m",
+  "title": "The coffee keeps coming",
+  "scene": [
+   {
+    "bg": "yard",
+    "who": [
+     [
+      "faisal",
+      "up"
+     ]
+    ],
+    "shot": "Faisal under the yard's shade awning in the morning, pouring pale gahwa from a brass pot into a small cup held out toward the camera.",
+    "cap": "Your fourth cup. Faisal is already tilting the pot for a fifth."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Shake the cup gently",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "faisal": 3
+     }
+    },
+    "r": "Faisal takes the cup with a small, pleased nod. You learn fast, he says."
+   },
+   {
+    "t": "Keep drinking",
+    "tone": "funny",
+    "fx": {
+     "en": 10,
+     "pmood": -2
+    },
+    "r": "Seven cups. You will feel your heartbeat in your ears until lunch."
+   }
+  ]
+ },
+ {
+  "id": "doh_st_prayer",
+  "at": "dhows",
+  "slot": "e",
+  "title": "Dusk",
+  "scene": [
+   {
+    "bg": "dhows",
+    "who": [],
+    "shot": "The dhow harbour at dusk, high wooden sterns against a gold sky, the West Bay towers hazy beyond, the water flat and still.",
+    "cap": "The call to prayer rolls across the harbour. The whole quay goes quiet."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stand quietly",
+    "fx": {
+     "pmood": 3
+    }
+   },
+   {
+    "t": "Sit on a bollard and listen",
+    "fx": {
+     "pmood": 3,
+     "en": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "doh_st_heat",
+  "at": "quay",
+  "slot": "a",
+  "title": "Noon on the quay",
+  "scene": [
+   {
+    "bg": "quay",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory in the shade of a white canopy at midday heat haze, holding out a full one-litre water bottle toward the camera, arms folded.",
+    "say": [
+     [
+      "rory",
+      "All of it. While I watch. Then we talk about your braking."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Drink it",
+    "fx": {
+     "en": 5
+    }
+   },
+   {
+    "t": "Drink half, pour half on your head",
+    "tone": "funny",
+    "fx": {
+     "en": 4,
+     "pmood": 2
+    },
+    "r": "Rory hands you a second bottle without a word."
+   }
+  ]
+ },
+ {
+  "id": "doh_st_karak",
+  "at": "souq",
+  "slot": "n",
+  "title": "Karak at midnight",
+  "scene": [
+   {
+    "bg": "souq",
+    "light": "night",
+    "who": [],
+    "shot": "A small karak tea stall at the edge of the market lanes at night, steam rising from a dented pot, a driver in a checked shirt waiting at the counter.",
+    "cap": "The karak stall's taxi driver is from Kerala. He knows Anil. Of course he does."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Talk with him",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "anil": 2
+     },
+     "pmood": 2
+    },
+    "r": "He tells you Anil once found a gearbox for a bus in one afternoon."
+   },
+   {
+    "t": "Just drink the tea",
+    "fx": {
+     "en": 3
+    }
+   }
+  ]
+ }
+]
