@@ -1183,14 +1183,20 @@
     {
      "t": "Invite Camille",
      "fx": {
-      "flag": "mia_inv_camille"
+      "flag": [
+       "mia_inv_camille",
+       "mia_inv_any"
+      ]
      },
      "r": "Chela writes 'one more plate' and underlines it twice."
     },
     {
      "t": "Invite Nico",
      "fx": {
-      "flag": "mia_inv_nico"
+      "flag": [
+       "mia_inv_nico",
+       "mia_inv_any"
+      ]
      },
      "r": "Chela writes 'Altamar'. Under it, 'apron'."
     },
@@ -1316,7 +1322,11 @@
      },
      "r": "Chela watches the money cross her table. She approves of debts paid."
     }
-   ]
+   ],
+   "fixed": true,
+   "vgate": {
+    "flag": "mia_inv_any"
+   }
   },
   {
    "id": "chela_rival",
@@ -1403,7 +1413,11 @@
      },
      "r": "Both of them catch you in the same second. Both of them laugh."
     }
-   ]
+   ],
+   "fixed": true,
+   "vgate": {
+    "flag": "mia_inv_any"
+   }
   },
   {
    "id": "chela_rival_any",
@@ -1459,7 +1473,11 @@
      },
      "r": "She tells you where every candle goes. Every one."
     }
-   ]
+   ],
+   "fixed": true,
+   "vgate": {
+    "flag": "mia_inv_any"
+   }
   },
   {
    "id": "chela_storm_new",
