@@ -4,7 +4,7 @@
    "up": [
     "Parts are parts. Your money still spends.",
     "I'll sell to you. That's what I'll do.",
-    "Rory can collect the order. Tell him hello from me."
+    "Rory can collect the order. Say hello from me."
    ],
    "flat": [
     "Name the part.",
@@ -110,7 +110,7 @@
     "Shim, two bolts, ten minutes. What else is wrong with it?",
     "You look tired. Racing tired, or the other kind?",
     "I set a grate aside for you. They all fit. Still, it's yours.",
-    "Rory haggles like it's his own blood. I like him.",
+    "Rory haggles like it's blood money. I like that in a crew chief.",
     "I don't do clauses. I do parts. So: parts?",
     {
      "x": "How's my old spare riding? Don't be polite. Be accurate.",
@@ -154,7 +154,7 @@
     "Pull up a stool. Tell me what it does in turn one.",
     "You know what's wrong with it. Say it before I do.",
     "Register can wait. Talk.",
-    "Bring Rory next time. I've got a pump he'll want to argue with.",
+    "Bring Rory next time. I've got a pump that wants an argument.",
     "Ronny was in yesterday. Talked for an hour. Bought one bolt.",
     {
      "x": "My rider. My decal. Sit.",
@@ -385,7 +385,7 @@
      "fx": {
       "t": -2
      },
-     "r": "\"So's this.\" She hands Rory's order to the delivery kid instead."
+     "r": "\"So's this.\" Lourdes hands the order to the delivery driver instead. Rory can wait."
     }
    ]
   }
