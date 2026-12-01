@@ -32,6 +32,7 @@ export type CatSpec = {
   p?: string; from?: string; of?: string; edit?: string; ev?: string;
   n?: string; age?: number; look?: string; wear?: string; cast?: string; imgs?: string[];
   mood?: string; refs?: Ref[]; shot?: string; who?: [string, string | null, string]; doing?: string;
+  dress?: string | Record<string, string>;            // a kit's outfit, or a panel's by person, when not the usual (wear.byLeg)
   moment?: string; ri?: number; gear?: string; ski?: string;
 };
 export type Index = { v?: number; look?: Record<string, string>; worlds?: Record<string, string>; packs?: { c: string; budget?: number | null; count?: number; lazy?: number }[] };
@@ -144,11 +145,12 @@ export function tourArt(src: Source) {
   for (const k of Object.keys(all)) { const w = why(k); if (w) skipped[k] = w; }
   for (const k of Object.keys(skipped)) delete all[k];
   const moodOf = (r: Ref) => r[r.length - 1];
-  // Everyone a picture names is introduced by name, as the one in picture n, dressed as their anchor is (or not, when the
-  // picture says what they wear).
-  const named = (refs: Ref[], key: string, first: number, dress = true) => refs.map((r, i) => {
+  // Everyone a picture names is introduced by name, as the one in picture n, dressed as their anchor is, or as the picture's
+  // own dress says for them (wear.byLeg), or not at all when the picture says what they wear.
+  const named = (refs: Ref[], key: string, first: number, dress = true, by?: Record<string, string>) => refs.map((r, i) => {
     const a = all[anchorOf(r, key)];
-    return `The ${refs.length > 1 ? ORD[i] + " person" : "person"}, ${a.n}, is the one in picture ${first + i}: keep exactly the same face, age, skin and hair${dress && a.wear ? `, wearing ${a.wear}` : ""}; here looking ${FEEL[moodOf(r)] || FEEL.flat}.`;
+    const wear = by?.[r[0]] || a.wear;
+    return `The ${refs.length > 1 ? ORD[i] + " person" : "person"}, ${a.n}, is the one in picture ${first + i}: keep exactly the same face, age, skin and hair${dress && wear ? `, wearing ${wear}` : ""}; here looking ${FEEL[moodOf(r)] || FEEL.flat}.`;
   }).join(" ");
   const world = (s: CatSpec) => s.world && worlds[s.world] ? dot(worlds[s.world]) : "";
   const words = (...xs: (string | undefined | false)[]) => xs.filter(Boolean).map(x => String(x).trim()).filter(Boolean).join(" ");
@@ -170,7 +172,11 @@ export function tourArt(src: Source) {
         return words(look.cut, "A close detail shot with no people in it:", dot(s.p || ""), guard);
       case "anchor": {
         const imgs = s.imgs?.length ? `The ${s.imgs.length === 1 ? "reference picture is a render" : "reference pictures are renders"} of this same invented person, made for this game: keep exactly the face, hair, skin tone and build ${s.imgs.length === 1 ? "it shows" : "they show"}, as a real photograph of a real-looking person, not a render.` : "";
-        return words(look.portrait, `${s.n}, an invented adult, ${s.age} years old: ${s.look}${s.wear ? `; wearing ${s.wear}` : ""}.`, imgs, PORTRAIT_RULES, guard);
+        // Any look reads well after "Name, an invented adult, N years old:". A look written as a whole sentence that
+        // already names the person ("Vale, an invented 29-year-old ...") is used as it stands, with the age still stated.
+        const own = typeof s.look === "string" && s.n && s.look.trim().startsWith(s.n + ",");
+        const who = own ? `${s.look.trim().replace(/\.$/, "")} (an invented adult, ${s.age} years old)` : `${s.n}, an invented adult, ${s.age} years old: ${s.look}`;
+        return words(look.portrait, `${who}${s.wear ? `; wearing ${s.wear}` : ""}.`, imgs, PORTRAIT_RULES, guard);
       }
       case "mood":
         return words(`Edit this portrait. It must stay the same invented person: the same face, age, skin, hair, clothes, background, framing and light. Change only the expression: ${MOODS[s.mood || "up"] || MOODS.up}.`, "Keep it photorealistic, like the next frame from the same camera.", PORTRAIT_RULES, guard);
@@ -192,7 +198,7 @@ export function tourArt(src: Source) {
         if (s.edit) return words(`Edit this photograph. It must stay the same place and the same invented person: the same face, age, skin, hair, clothes, pose, framing and light. Change only the expression: ${MOODS[s.edit] || MOODS.up}.`, "Keep it photorealistic, like the next frame from the same camera.", guard);
         const who = s.who?.[0] || refs[0]?.[0] || "";
         const a = refs[0] ? all[anchorOf(refs[0], key)] : undefined;
-        const wear = s.wear === "race" ? (gearOf[who] || "plain race-day team clothes with blank panels") : a?.wear;
+        const wear = typeof s.dress === "string" ? s.dress : s.wear === "race" ? (gearOf[who] || "plain race-day team clothes with blank panels") : a?.wear;
         return words(look.cut, world(s), `The place is the one in the first picture: keep it the same place, seen from a natural angle, ${s.light === "night" ? "at night" : "by day"}.`,
           refs[0] ? `The person, ${a!.n}, is the one in picture 2: keep exactly the same face, age, skin and hair${wear ? `, wearing ${wear}` : ""}; here looking ${FEEL.flat}.` : "",
           dot(cap1(s.doing || "")), "Seen from the waist up a few steps away.", look.eyes, guard);
@@ -201,7 +207,7 @@ export function tourArt(src: Source) {
         const start = s.of
           ? "Another shot from the same scene as the first picture, a little later: the same place, the same time of day and light, and anyone who is in both wearing the same clothes. Change the camera distance or angle."
           : "The place is the one in the first picture, seen from a natural angle.";
-        return words(look.cut, world(s), start, named(refs, key, 2), look.eyes, `What the picture shows: ${dot(s.shot || "")}`, s.light && LIGHT[s.light], guard);
+        return words(look.cut, world(s), start, named(refs, key, 2, true, typeof s.dress === "object" ? s.dress : undefined), look.eyes, `What the picture shows: ${dot(s.shot || "")}`, s.light && LIGHT[s.light], guard);
       }
     }
     throw new Error(`${key}: no prompt for a picture of kind "${s.t}"`);
@@ -217,6 +223,7 @@ export function tourArt(src: Source) {
     for (const f of ["p", "edit", "look", "wear", "shot", "doing", "gear", "ski"] as const) {
       const v = s[f]; if (typeof v === "string") { const b = ban(v); if (b) throw new Error(`PROMPTBAN: ${k} ${f} says "${b}"`); }
     }
+    for (const v of typeof s.dress === "string" ? [s.dress] : Object.values(s.dress || {})) { const b = ban(String(v)); if (b) throw new Error(`PROMPTBAN: ${k} dress says "${b}"`); }
     if (s.ar !== "3:4" && s.ar !== "1:1") throw new Error(`${k}: shape ${s.ar} is neither 3:4 nor 1:1`);
     if ((s.refs || []).length > 3) throw new Error(`${k}: more than 3 named references`);
     if (s.t === "anchor" && !(typeof s.age === "number" && s.age >= 18 && s.n && s.look)) throw new Error(`${k}: an anchor needs a name, a look and an adult age`);

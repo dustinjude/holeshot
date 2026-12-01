@@ -39,6 +39,8 @@
 11. **Stay places:** town writers add one where the bible has none. Teo at Toba goes to C12, Cayman's `!forecast` to C8, `hav_houseboat` to C5 in `boyd.json`.
 12. **`/t/`'s model copies and the old root service worker:** the 13 MB copy is accepted until merge two. Renaming `/t/`'s caches would not help: the frozen root's worker deletes every cache except its own two on activate, whatever their names. A phone that opens `/` after `/t/` re-downloads `/t/` once, online. Accepted until merge two, when the root's worker is replaced.
 13. **The picture figure** (about $239 made ahead, ceiling about $348) is below the estimate Dustin accepted; treated as approved. The `look` texts in `tour.json` are frozen from here: changing one remakes every picture that uses it.
+14. **Dustin approved both rivals' first scenes** on 1 Dec 2026 (`camille_meet`, `camille_pools`, Nico's dawn duel as `open_dawn`, `nico_t1`): call 10's first item is settled.
+15. **Reference renders: face and three-quarter only** for both Nour and Vale. The body render is cropped above the waist and in shorts, which would pull pictures toward a sexualised look; `wear` dresses them. Tech 2.4 says two refs; bible 3.8 should too (head writer).
 
 ## 2. Open points found in this build
 
@@ -77,3 +79,12 @@
 | **Drug words in crime-free towns** | `ban.crime` also refuses "coke", "stash", "cartel" and "bales" in Doha, Pattaya and Toba, even in innocent senses. | Writers there avoid them. |
 | **Press lines that name where you are** | "Visiting rider" and "hometown win abroad" were wrong at the home round and on US legs, and "{leader} still leads" had no reading when you lead. Press pools are plain lists with no `when`. | Reworded to read at any leg. If pools are ever keyed by leg, D1 and the engine add the shape. |
 | **Numbers added to `rules`** | GDD numbers the engine needs that tech 2.2's example leaves out. | `rules.protest` (Altamar's $1,000 bond; a DQ costs sponsor mood −25; a legal teardown moves Nico's grudge and respect), `rules.banged` (turning −0.01, the $600 physio and a free slot, double chance at Daytona and Toba), plus `money`, `case`, `mood`, `fame`, `spm`, `music`, `rivals`, `edges`. Key names are C0's; the engine packages read them. |
+
+## 3. Settled with the writers, for the engine packages that will build them
+
+| For | What was settled (Dec 1 2026) |
+|---|---|
+| K5 `race.js` | `ev:"pre"` is race morning (tech 2.6): a `pre` beat with `wd:7` plays at the wd7 `morning` seam before moto 2; with `wd:6` (or no `wd`) at the wd6 `pre` seam. Ronny's `ronny_sold` on R8 uses `ev:"pre"`, `wd:7`. |
+| K6 `law.js` | Case reports: `rules.case.reports` (+10 per US leg) is applied by the engine unless `mia_ronny_paid` or `mia_ronny_false` is set (bible 4.7). Ronny's silent R4/R9 beats are dropped. |
+| K6 `money.js` | `mia_ronny_paid` costs $500 per leg (clean money) for as long as the flag holds; the choice that sets it charges the first $500. `debt:{k:"clear"}` zeroes both the dollar debt and any favour owed to k. |
+| K3 / K6 | No romance meter (spark, state, jealousy) moves for a `young` person, from any source, Ronny's thrill stance included. |

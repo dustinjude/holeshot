@@ -215,10 +215,11 @@ ok(where(t) === 'R1 wd3 m' && t.S.bt.lise_feast != null && !U.open() || /morning
 
 // ---------- a host with a part ----------
 // R1 wd5 Morning, the riders' meeting (vela_meet), hosts Noa's part noa_recuse (no condition, no choice). Two synthetic
-// parts are added beside it: one whose condition holds (its panel is spliced in and its one choice joins the host's set)
-// and one whose condition does not (left out).
+// parts are added beside it: one whose condition holds (its panel is spliced in, its own fx apply when it plays, and its
+// choices join the host's set: up to two, a choice whose need fails hidden) and one whose condition does not (left out).
 t.LN.zed.beats.push(
-  {id: 'zz_part', in: 'vela_meet', when: {flag: 'kel_teo_help'}, scene: [{bg: 'meeting', who: [], cap: 'Zed leans in.'}], ch: [{t: 'Zed choice', fx: {}}, {t: 'Never shown', fx: {}}]},
+  {id: 'zz_part', in: 'vela_meet', when: {flag: 'kel_teo_help'}, scene: [{bg: 'meeting', who: [], cap: 'Zed leans in.'}], fx: {flag: 'kel_zz_saw'},
+    ch: [{t: 'Zed choice', fx: {}}, {t: 'Need hidden', need: {flag: 'zz_never'}, fx: {}}, {t: 'Zed second', fx: {}}]},
   {id: 'zz_nopart', in: 'vela_meet', when: {flag: 'zz_never'}, scene: [{bg: 'meeting', who: [], cap: 'Not here.'}], ch: [{t: 'Not shown', fx: {}}]});
 t.packAdd('zz', {people: {}, lines: {zed: t.LN.zed}});
 while (!(where(t) === 'R1 wd5 m' && /riders/.test(U.title()))) {
@@ -229,8 +230,9 @@ while (!(where(t) === 'R1 wd5 m' && /riders/.test(U.title()))) {
 ok(/riders/.test(U.title()), 'R1 wd5 Morning plays the host vela_meet', where(t) + ' ' + U.title());
 const panels = U.toEnd();
 ok(panels === 3 && /Zed leans in/.test(U.body()), 'the live parts\' panels are spliced in after the host\'s, the other left out', `${panels} ${U.body()}`);
-ok(U.labels().join('|') === 'Fourth. And you?|Say nothing|Zed choice', 'a part\'s one choice joins the host\'s set', U.labels().join(' | '));
+ok(U.labels().join('|') === 'Fourth. And you?|Say nothing|Zed choice|Zed second', 'a part\'s choices (two) join the host\'s set, the one whose need fails hidden', U.labels().join(' | '));
 U.choose(/Say nothing/);
+ok(!!t.S.f.kel_zz_saw, 'a part\'s own fx apply when it plays');
 ok(t.S.bt.noa_recuse != null && t.S.bt.zz_part != null && t.S.bt.zz_nopart == null && t.S.bt.vela_meet != null, 'the host and its played parts are marked seen together');
 
 // ---------- the resolution, with a text variant ----------
@@ -268,7 +270,7 @@ const W = ['st', 'stx', 'b', 'bx', 't', 'tx', 'know', 'mood', 'cash', 'pmood', '
   'lodge', 'dirty', 'debt', 'roofp', 'heat', 'heatx', 'bars', 'barsx', 'desc', 'case', 'casex', 'fol', 'mrep', 'shows', 'spm', 'spon', 'nospon',
   'card', 'side', 'keep', 'quinnhold', 'raced', 'res', 'm1', 'rm1', 'rdnf1', 'last', 'lastx', 'ahead', 'behind', 'mahead', 'mbehind', 'contact',
   'holeshot', 'pos', 'posx', 'stand', 'gap', 'gapx', 'lead', 'alive', 'wins', 'pods', 'streak', 'qual', 'rpos', 'rposx', 'rres', 'grudge',
-  'respect', 'h2h', 'throw', 'crown', 'plate', 'champ', 'wear', 'wearx', 'luckk', 'podk'];
+  'respect', 'h2h', 'throw', 'crown', 'plate', 'champ', 'wear', 'wearx', 'luckk', 'podk', 'tk', 'leakd', 'rr'];
 const F = ['b', 't', 'scar', 'bk', 'tk', 'cash', 'mood', 'en', 'pmood', 'flag', 'unflag', 'mem', 'memk', 'gossip', 'xp', 'log', 'news', 'did', 'meet',
   'heat', 'sp', 'jl', 'wo', 'spk', 'jlk', 'wok', 'rom', 'romk', 'excl', 'hid', 'trav', 'secret', 'reveal', 'leak', 'jlall', 'know', 'lie', 'told',
   'fly', 'call', 'text', 'cx', 'promise', 'ult', 'adr', 'pair', 'epi', 'keep', 'slots', 'sleep', 'go', 'cue', 'skip', 'forfeit', 'dirty', 'debt',
@@ -282,7 +284,7 @@ const sample = {since: {zz_fa: 0}, lvl: {ride: 0}, sto: {noa: 0}, stox: {noa: 3}
   h2h: {vela: [0, 0]}, ult: true, debt: true, spon: true, nospon: true, luckk: null, podk: null, leg: 'R1', legx: 'R1', c: 'kel', slot: 'e', mood: 'flat',
   met: 'noa', notmet: 'zz', with: 'noa', seen: 'kel_held', notseen: 'zz', hap: 'x', ph: 'post', at: 'yard', visited: 'kel', style: 'secure', dz: 'proud',
   cast: 'w', lodge: 'home', card: 'x', side: 'x', keep: 'x', throw: 'ok', crown: 'win', plate: 'win', ahead: 'vela', behind: 'vela', mahead: 'vela',
-  mbehind: 'vela', contact: 'vela', rdnf1: 'vela', romany: [2, 3], chance: 0.5, wd: [1, 7], dow: [0, 6]};
+  mbehind: 'vela', contact: 'vela', rdnf1: 'vela', romany: [2, 3], chance: 0.5, wd: [1, 7], dow: [0, 6], tk: {noa: 0}, leakd: 'noa', rr: ['vela', 'you']};
 const bools = new Set(['road', 'home', 'claim', 'excl', 'hid', 'trav', 'taken', 'here', 'saw', 'told', 'ultdue', 'promise', 'adr', 'sober', 'hung', 'desc',
   'quinnhold', 'raced', 'holeshot', 'lead', 'alive', 'champ']);
 const bad = [];
@@ -311,6 +313,51 @@ ok(S.pp.noa.trav === 1 && S.trav === 'noa' && S.pp.noa.st === 2 && S.keeps.inclu
   'effects are recorded in the save (a sample of them)');
 ok(JSON.stringify(S) !== before && t.whenOk('noa', {trav: true, rom: 2, ult: 'u1'}) && t.whenOk(null, {keep: 'A brass compass', card: 'kel_card_x', debt: true}),
   'conditions read what effects wrote');
+// Added 1 Dec 2026: tk (another's trust), leakd (a love secret leaked), rr (one ahead of another this weekend), and
+// debt "clear" (the dollars and the favours owed to that person to zero; numbers still add).
+{
+  const S0 = t.S;
+  S0.pp.noa.t = 40;
+  ok(t.whenOk(null, {tk: {noa: 40}}) && !t.whenOk(null, {tk: {noa: 41}}) && !t.whenOk(null, {tk: {zz: 0}}), 'tk: {person: n} reads that person\'s trust');
+  S0.sec = [{k: 'bram', o: 'noa', w: 10, kind: 'love'}, {k: 'noa', o: 'bram', w: 10, kind: 'crime', via: 'written', out: 1}, {k: 'tavi', o: 'lise', w: 5, kind: 'love', out: 1, conf: 1}];
+  const none = t.whenOk(null, {leakd: false}) && !t.whenOk(null, {leakd: true}) && !t.whenOk(null, {leakd: 'lise'});
+  S0.sec[0].out = 1; S0.sec[0].via = 'gossip';
+  ok(none && t.whenOk(null, {leakd: true}) && t.whenOk(null, {leakd: 'noa'}) && !t.whenOk(null, {leakd: 'bram'}) && !t.whenOk(null, {leakd: false}),
+    'leakd: a leaked love secret (not a crime one, not a confession), to anyone or to that person');
+  const keep = S0.res[S0.leg];
+  S0.res[S0.leg] = {done: 1, p: 4, rv: {vela: 2, cruz: 7}};
+  ok(t.whenOk(null, {rr: ['vela', 'you']}) && t.whenOk(null, {rr: ['you', 'cruz']}) && !t.whenOk(null, {rr: ['you', 'vela']}) && !t.whenOk(null, {rr: ['vela', 'nico']}), 'rr: the first ahead of the second this weekend');
+  S0.res[S0.leg] = {p: 4, rv: {vela: 2}};
+  ok(!t.whenOk(null, {rr: ['vela', 'you']}), 'rr is false before the weekend is raced');
+  S0.res[S0.leg] = keep;
+  S0.debt.boyd = 300; S0.debt.fav = 2; S0.debt.since = 3; S0.debt.vos = 50; S0.fav = {vos: 1};
+  t.fxDo(null, {debt: {boyd: 'clear'}});
+  const b0 = S0.debt.boyd === 0 && S0.debt.fav === 0 && S0.debt.since == null && t.whenOk(null, {debt: false});
+  t.fxDo(null, {debt: {vos: 'clear'}});
+  t.fxDo(null, {debt: {boyd: 120}}); t.fxDo(null, {debt: {boyd: -20}}); t.fxDo(null, {debt: {boyd: 'favour'}});
+  ok(b0 && S0.debt.vos === 0 && !S0.fav.vos && S0.debt.boyd === 100 && S0.debt.fav === 1, 'debt "clear" zeroes the dollars and the favours owed to that person; numbers and "favour" still add');
+}
+// A cue chain (the finale: hav_res cues hav_shore, which cues enddock) plays back to back in the beat's slot, before its
+// ending: no slot passes, and the recap and a call waiting in the queue stay there until the chain is over.
+{
+  while (U.open()) U.choose();
+  t.LN.zed.beats.push(
+    {id: 'zz_c1', title: 'Chain one', fx: {cue: 'zz_c2'}, scene: [{bg: 'yard', who: [], cap: 'One.'}], ch: [{t: 'On', fx: {}}]},
+    {id: 'zz_c2', title: 'Chain two', fx: {cue: 'enddock'}, scene: [{bg: 'yard', who: [], cap: 'Two.'}]},
+    {id: 'zz_c2p', in: 'zz_c2', scene: [{bg: 'yard', who: [], cap: 'A part of two.'}], ch: [{t: 'Part choice', fx: {flag: 'kel_zz_part'}}]});
+  t.packAdd('zz', {people: {}, lines: {zed: t.LN.zed}});
+  const at0 = t.now(), seen = [];
+  let doneAt = null;
+  t.S.pend.push('recap', 'call:marin_call_r1');
+  t.playBeat('zz_c1', {done: () => { doneAt = t.now(); }});
+  let between = true;
+  for (let g = 0; g < 10 && U.open() && doneAt == null; g++) { seen.push(U.title()); between &&= t.now() === at0 && t.S.pend.includes('recap') && t.S.pend.includes('call:marin_call_r1'); U.choose(); }
+  ok(seen.join('|') === 'Chain one|Chain two|The End of the Dock' && doneAt === at0 && !!t.S.f.kel_zz_part,
+    'a cue chain plays back to back in the same slot, its part included, ending on the End of the Dock, then the beat\'s own ending', seen.join(' | ') + ` ${at0} ${doneAt} ${t.now()}`);
+  ok(between && t.S.bt.zz_c2 != null && t.S.bt.enddock != null, 'nothing waiting in the queue played in between');
+  t.S.pend = t.S.pend.filter(e => e !== 'recap' && e !== 'call:marin_call_r1');
+  while (U.open()) U.choose();
+}
 
 // ---------- save and reload ----------
 t.S.pend = [];
@@ -358,6 +405,30 @@ ok(ui(C.R).title() === 'Marin' && C.t.S.bt.marin_arrive == null, 'a fixed beat c
   ok(!/arrive|This story seam/.test(u.title() + u.body()) && where(D.t) === 'L0 wd1 a' && /Bay 7/.test(u.title()),
     'the reload finishes the slot instead of playing the seam card', where(D.t) + ' ' + u.title() + ' ' + u.body());
   ok(D.t.S.owed === null, 'nothing is left owed');
+}
+
+// ---------- postcards ----------
+// A Kelso text on a later leg (noa_t_postcard, leg L2) is carried in epi.json and arrives on L2 with Kelso's pack not loaded,
+// showing Noa's name.
+{
+  const Q = await page();
+  Q.R.getElementById('adult').click(); await settle();
+  const q = Q.t, S = q.S;
+  ok(!q.PK.kel && !q.P.noa, 'a fresh page in Miami: Kelso\'s pack is not loaded');
+  S.pp.noa = Object.assign(JSON.parse(JSON.stringify(q.pp('marin'))), {met: 1});
+  S.f.kel_teo_help = {d: 0};
+  const L2 = q.T().legs.findIndex(g => g.id === 'L2');
+  S.li = L2; S.leg = 'L2'; S.c = 'mia'; S.inbox = [];
+  const before = q.morning(), got = S.inbox.some(m => m.id === 'noa_t_postcard');
+  S.leg = 'L0'; S.li = 0; S.inbox = []; q.morning();
+  const notL0 = !S.inbox.some(m => m.id === 'noa_t_postcard');
+  S.li = L2; S.leg = 'L2';
+  q.showText('noa_t_postcard');
+  const u = ui(Q.R);
+  ok(got && notL0, 'the postcard arrives on its leg (L2), not before', JSON.stringify(S.inbox));
+  ok(/Text from Noa/.test(u.title()) && /postcard from the quay/.test(u.body()) && q.P.noa?.away === 1, 'it shows Noa by name, from the carried record', u.title() + ' ' + u.body());
+  u.choose(/Write back/);
+  ok(S.bt.noa_t_postcard != null && !Q.errors.length, 'answering it marks it seen, with no page errors', Q.errors.join(' | '));
 }
 
 // ---------- tokens are escaped ----------

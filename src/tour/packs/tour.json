@@ -135,7 +135,8 @@
   },
   "crimeTags": ["throw", "throwreview", "run", "desc", "heat", "case", "raid", "pinched"],
   "en": ["holeshot", "holeshots", "motos", "WFO", "hydrolocked", "PWC", "GP", "RPM", "scrutineering", "docuseries", "superyacht", "superyachts",
-         "rashguard", "clickbait", "Sydney", "Australia", "Australian", "DNF", "DNFs", "Quilla"],
+         "rashguard", "clickbait", "Sydney", "Australia", "Australian", "DNF", "DNFs", "Quilla",
+         "shit", "shitty", "bullshit", "fuck", "fucking", "fucked", "asshole", "bastard", "goddamn", "damn", "hell", "piss", "pissed"],
   "ban": {
     "gta": ["Grand Theft Auto", "GTA", "Vice City", "Leonida", "Rockstar", "Liberty City", "San Andreas", "Los Santos", "Miami Vice", "Scarface", "Tony Montana", "Hotline Miami", "Vercetti", "Lance Vance", "Vance", "Lance", "Mercedes", "Avery", "Lucia", "Cal", "Rosenberg", "Forelli", "Diaz", "Umberto", "Mercedes Cortez", "Avery Carrington", "Kent Paul", "Phil Cassidy", "Jason Duval", "Lucia Caminos", "Cal Hampton", "Boobie", "Dre'Quan", "Real Dimez", "Raul Bautista", "Brian Heder", "Vice Point", "Starfish Island", "Grassrivers", "Port Gellhorn", "Malibu Club", "Pole Position", "Jack of Hearts", "Seashark", "Speedophile", "Shitzu", "Sprunk", "Lifeinvader", "Bleeter", "Weazel", "Pay 'n' Spray", "Flash FM", "V-Rock", "Fever 105", "Emotion 98.3", "Wave 103", "VCPR", "WASTED", "BUSTED", "Mission Passed", "Bonnie and Clyde", "Pricedown"],
     "prompt": ["sexy", "sultry", "seductive", "lingerie", "nude", "naked", "topless", "wet", "curves", "curvy", "bikini", "cleavage", "sensual",

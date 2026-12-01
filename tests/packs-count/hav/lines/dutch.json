@@ -352,7 +352,10 @@
      "shot": "Low angle: Dutch on the dock in the gold evening, hat pushed back, almost smiling",
      "cap": "Placeholder: the moment of choice."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
   },
   {
    "id": "hav_res_plate",
@@ -412,7 +415,10 @@
      "shot": "Low angle: Dutch leaning on a dock post in the gold evening, arms folded",
      "cap": "Placeholder: the moment of choice."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
   },
   {
    "id": "hav_res_crown",
@@ -472,7 +478,10 @@
      "shot": "Low angle: Dutch looking out over the lake from the dock, polarised glasses on a cord",
      "cap": "Placeholder: the moment of choice."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
   },
   {
    "id": "hav_res_pod",
@@ -534,7 +543,10 @@
      "shot": "Low angle: Dutch tapping a wristwatch on the dock, the wind on the water behind",
      "cap": "Placeholder: the moment of choice."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
   },
   {
    "id": "hav_res_pts",
@@ -599,7 +611,10 @@
      "shot": "Low angle: Dutch coiling a line on the dock, the lake flat and gold",
      "cap": "Placeholder: the moment of choice."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
   },
   {
    "id": "hav_res_dnf",
@@ -661,7 +676,10 @@
      "shot": "Low angle: Dutch's boat towing a ski in toward the dock at evening, nobody talking",
      "cap": "Placeholder: the moment of choice."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
   },
   {
    "id": "hav_res",
@@ -684,14 +702,16 @@
      "shot": "Wide shot: the long dock in the gold evening, Dutch a small figure at the shore end",
      "cap": "Placeholder: the lake."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
   },
   {
    "id": "hav_shore",
    "leg": "R9",
    "wd": 7,
-   "slot": "a",
-   "ev": "post",
+   "slot": "e",
    "title": "The walk along the shore",
    "scene": [
     {
@@ -716,7 +736,10 @@
      "shot": "Medium shot: The shore path from the podium toward the long dock in late afternoon light, Rory a step behind",
      "cap": "Placeholder: the scene goes on."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "enddock"
+   }
   }
  ]
 }
