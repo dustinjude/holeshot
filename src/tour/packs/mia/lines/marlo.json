@@ -1,0 +1,3651 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Upright. Fine. Noted. Goodbye.",
+    "You get one watch bell. Use it.",
+    "You're on my dock. Say it and go."
+   ],
+   "flat": [
+    "Talk from there.",
+    "Whatever it is, put it in writing.",
+    "Permission to come aboard: denied.",
+    {
+     "x": "Gangway's up. That's on purpose.",
+     "at": "marina"
+    }
+   ],
+   "down": [
+    "Wrong tide for you. Go.",
+    "I'm off watch in an hour. Be gone before then.",
+    "There's no version of this I want to hear."
+   ],
+   "cold": [
+    "Negative.",
+    "We're done. The tide doesn't care, so neither do I.",
+    "Step back. That cleat isn't yours.",
+    {
+     "x": "You let it ring at your grandmother's table. That was the answer.",
+     "when": {
+      "flag": "mia_marlo_buzzed"
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "Look at that. Still racing.",
+    "You. Make it quick, I've got a fuel delivery.",
+    "Weather's good. Don't ruin it."
+   ],
+   "flat": [
+    "Short version. I'm on the clock.",
+    "I'm on duty. Talk while I work.",
+    "Two seasons, and you walk up while I'm fuelling.",
+    {
+     "x": "Don't step on the varnish. It's still curing.",
+     "at": "marina"
+    }
+   ],
+   "down": [
+    "Long watch. Keep it short.",
+    "Not the day for it.",
+    "I'm tired. Say it once."
+   ],
+   "cold": [
+    "You're standing on my lines. Off.",
+    "We said everything already. Badly.",
+    "Goodbye. That's the whole conversation."
+   ]
+  },
+  "1": {
+   "up": [
+    "You found the slip. Took you long enough.",
+    "You're limping less. Left knee still?",
+    "Mind the cleat. You always catch the cleat.",
+    {
+     "x": "Coffee's in the galley. Don't touch the captain's mug.",
+     "at": "marina"
+    },
+    {
+     "x": "Chela sent me home with rice. I'm still deciding how I feel about it.",
+     "when": {
+      "seen": "marlo_sunday"
+     }
+    }
+   ],
+   "flat": [
+    "You again.",
+    "Talk. I'm checking lines.",
+    "Still racing. Still not sleeping, by the look of you.",
+    {
+     "x": "Mind the gangway. It moves when the wakes come through.",
+     "at": "marina"
+    },
+    {
+     "x": "Off duty. Mostly. Sit down before somebody takes the stool.",
+     "at": "tower"
+    },
+    {
+     "x": "Anchored off George Town. Don't make me launch the tender twice.",
+     "at": "cay:lantern"
+    },
+    {
+     "x": "Our chef makes me breakfast now. That's all I'm saying about it.",
+     "when": {
+      "taken": true
+     }
+    }
+   ],
+   "down": [
+    "Bad night aboard. I'll live.",
+    "Don't ask. It's handled.",
+    "Guests were loud. I'm quiet. That's the arrangement."
+   ],
+   "cold": [
+    "Out with it. I've got a manifest.",
+    "I don't do this anymore. Whatever this is.",
+    "Fine. Anything else?",
+    {
+     "x": "You let it ring at Chela's table. Brave of you to come here.",
+     "when": {
+      "flag": "mia_marlo_buzzed"
+     }
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    {
+     "x": "Cortadito's on the rail. Your poison, not mine.",
+     "at": "marina"
+    },
+    "You're early. You were never early.",
+    "I watched the replay. Twice. Don't make a thing of it.",
+    {
+     "x": "Stay a while. Captain's ashore, so I'm the captain.",
+     "at": "marina"
+    },
+    {
+     "x": "First round's mine. I'm off watch and nobody's paging me.",
+     "at": "tower"
+    },
+    {
+     "x": "Stern-to on a Sardinian quay. Don't let it go to your head.",
+     "at": "olb:lantern"
+    },
+    {
+     "x": "You said Olbia. I logged it. Here we both are.",
+     "when": {
+      "flag": "mia_marlo_olbia",
+      "leg": [
+       "R5"
+      ]
+     }
+    }
+   ],
+   "flat": [
+    "Sit. I'm doing the fuel log.",
+    "How's the pump? Don't lie. I heard it in practice.",
+    "You look like you slept in the trailer. Did you?",
+    {
+     "x": "Shoes off on the teak. You know the rule.",
+     "at": "marina"
+    },
+    {
+     "x": "Everything on this street comes orange and loud. I'm on my one drink.",
+     "at": "olb:corso"
+    },
+    {
+     "x": "Chela's saint has two hands again. Marine epoxy. Don't tell the priest.",
+     "when": {
+      "seen": "marlo_sunday"
+     }
+    }
+   ],
+   "down": [
+    "Long day. Stay. Don't talk yet.",
+    "Bad charter. Bad tips. Sit with me.",
+    "I'm fine. Sit anyway."
+   ],
+   "cold": [
+    "I'm angry. Give me ten minutes.",
+    "Don't. Not yet.",
+    "I'm still adding up what you did. Don't help.",
+    {
+     "x": "I heard about a dark hull on the bay. I'm not asking.",
+     "when": {
+      "flag": "mia_run_any"
+     }
+    },
+    {
+     "x": "Clive's envelope crossed my swim platform. I haven't forgotten.",
+     "when": {
+      "flag": "cay_run",
+      "noflag": [
+       "mia_marlo_env",
+       "cay_kept"
+      ]
+     }
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    {
+     "x": "Look who's home. I kept the coffee hot. Badly.",
+     "when": {
+      "home": true
+     }
+    },
+    "You're here. Good. Stay where I can see you.",
+    {
+     "x": "Your knee's better. You took the gangway at a run.",
+     "at": "marina"
+    },
+    "I logged you aboard. Name, time, purpose: none given.",
+    "I saved you the good chair. It's the only chair.",
+    {
+     "x": "Off watch. No radio, no shoes. Come sit.",
+     "at": "marina"
+    },
+    {
+     "x": "The Thirty-Ninth makes it too sweet. Drink mine.",
+     "at": "tower"
+    },
+    {
+     "x": "The whole bridge heard you tell Boyd no. The crew's still talking.",
+     "when": {
+      "flag": "mia_boyd_refused"
+     }
+    },
+    {
+     "x": "The crew still whistles when you walk down the dock. I let them.",
+     "when": {
+      "flag": "mia_marlo_dock"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. Tell me the water.",
+    "I've got twenty minutes and they're yours.",
+    "Captain's in a mood. I'm hiding here with you.",
+    "I know that walk. Bad practice. Sit.",
+    "Charts are done. So: you.",
+    {
+     "x": "Sit on the stern. Feet in the water. Don't tell the captain.",
+     "at": "marina"
+    },
+    {
+     "x": "Chela called me. Not you. Me. Think about that.",
+     "when": {
+      "seen": "marlo_sunday"
+     }
+    },
+    {
+     "x": "Yanet nodded at me at the window. A real nod. I'm framing it.",
+     "when": {
+      "flag": "mia_marlo_steps"
+     }
+    },
+    {
+     "x": "You turned Venturi down from my bridge. I kept that page.",
+     "when": {
+      "flag": "olb_refused"
+     }
+    }
+   ],
+   "down": [
+    "Rough crossing. Hold still a minute.",
+    "I don't want to talk. Stay anyway.",
+    "Sit. That's an order. The only one today."
+   ],
+   "cold": [
+    "Below decks. Now. I'm not doing this in front of the crew.",
+    "Give me the rest of the watch to think. Then we talk.",
+    "Not here. Crew has ears.",
+    {
+     "x": "The log's yours now. I still check my sea bag for it.",
+     "when": {
+      "flag": "mia_marlo_log"
+     }
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "marlo_c_officer",
+   "ask": "Ask what a first officer actually does",
+   "st": 0,
+   "line": "Everything the captain signs. Nothing the guests see. Same as your crew chief.",
+   "opts": [
+    {
+     "t": "\"Rory would hate that comparison.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Rory would be right. I sleep more.\""
+    },
+    {
+     "t": "Ask what the captain signs",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Fuel, crew, guests. Mostly guests.\" Marlo doesn't elaborate."
+    },
+    {
+     "t": "\"So, a butler with a radio.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 2
+     },
+     "r": "\"A butler who docks forty-five metres stern-to. Yes.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_bridge",
+   "ask": "Ask Marlo for a tour of the bridge",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Radar. Plotter. Don't touch. Under the chart table: your old helmet sticker.",
+   "opts": [
+    {
+     "t": "\"You never peeled it off.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "know": 1
+     },
+     "r": "\"It's under varnish. Peeling it would damage the table.\""
+    },
+    {
+     "t": "Crouch down and look at it",
+     "tone": "cool",
+     "fx": {
+      "sp": 3,
+      "know": 1
+     },
+     "r": "Marlo checks the radar the whole time. The radar is fine."
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_why",
+   "ask": "Ask what really happened two seasons back",
+   "st": 1,
+   "when": {
+    "t": 50
+   },
+   "line": "You asked me to sit out the ticket for your season. I said no. Then I packed.",
+   "opts": [
+    {
+     "t": "\"I was going to say it was fine.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "know": 2
+     },
+     "r": "\"I know. You got as far as 'it's'. The bag was zipped by 'fine'.\""
+    },
+    {
+     "t": "\"You were right to say no.\"",
+     "tone": "cool",
+     "fx": {
+      "t": 3,
+      "b": 2,
+      "know": 2
+     },
+     "r": "\"I know. Two seasons of right. It's a narrow bunk.\""
+    },
+    {
+     "t": "Say nothing. Stand at the rail with Marlo.",
+     "tone": "cool",
+     "fx": {
+      "b": 4,
+      "know": 2
+     },
+     "r": "Marlo's hand lands on the rail an inch from yours. Stays there. Doesn't close the inch."
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_late",
+   "ask": "Ask why Marlo stays up after the guests leave",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
+   "line": "I keep a second log. Every name Vos brings aboard. Boyd. A banker. An Italian.",
+   "opts": [
+    {
+     "t": "\"Where is it now?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "know": 3
+     },
+     "r": "\"In my sea bag. I sleep with my hand on it.\""
+    },
+    {
+     "t": "Stay with Marlo till the watch ends",
+     "tone": "cool",
+     "fx": {
+      "b": 5,
+      "know": 3
+     },
+     "r": "Marlo's hands are steady. Marlo keeps them in pockets anyway."
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_season",
+   "ask": "Ask how your riding looks from the bridge",
+   "st": 1,
+   "line": "You ride angry in turn one now. You used to ride hungry. Hungry was faster.",
+   "opts": [
+    {
+     "t": "\"Hungry didn't pay the rent.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 3
+     },
+     "r": "\"Neither does angry. Look at you.\""
+    },
+    {
+     "t": "Ask what hungry looked like",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "\"Like you'd eat the buoy if it got in the way.\""
+    },
+    {
+     "t": "\"So you've been watching.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": -3
+     },
+     "r": "\"Don't.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_vos",
+   "ask": "Ask what Vos is like as a boss",
+   "st": 1,
+   "line": "He tips the crew in tokens. We convert them to rent. Next question.",
+   "opts": [
+    {
+     "t": "\"Is that legal?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"It's a yacht. Everything's legal until it docks.\""
+    },
+    {
+     "t": "\"Why stay?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"The ticket. Sea time is sea time, whoever's paying.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_back",
+   "ask": "Tell Marlo you didn't come to fight",
+   "st": -1,
+   "line": "Then don't stand on my dock like you did. Five minutes. Go.",
+   "opts": [
+    {
+     "t": "\"Five minutes. Then I leave.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "You use four. Marlo notices."
+    },
+    {
+     "t": "Leave Marlo a coffee on the bollard and go",
+     "cost": 4,
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "No sugar. Marlo's order. Marlo drinks it watching you walk away."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Captain let me dock her stern-to. One try. Nobody clapped. Didn't need them to.",
+    "Twelve-foot swell off the Keys and the guests slept through it. All of it."
+   ],
+   "flat": [
+    "Go on. I'm coiling, but I'm listening.",
+    "Mm-hm. Then what?"
+   ],
+   "down": [
+    "Stay. You don't have to say anything back.",
+    "That helped. I won't say how."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Okay. That one I'm stealing for the crew.",
+    "Don't make me laugh on duty. Too late."
+   ],
+   "flat": [
+    "Two out of ten. Deckhand material.",
+    "The deckhands tell that one. Better."
+   ],
+   "down": [
+    "Bank it. I'll collect when I'm off watch.",
+    "Almost. Try again after my watch."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. I remember how this ends.",
+    "Bold. Keep going. Slower."
+   ],
+   "flat": [
+    "Don't.",
+    "Noted. Ignored."
+   ],
+   "down": [
+    "Wrong watch for it.",
+    "On duty. Hold that thought till eight bells."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Good.",
+   "Good. Do it again."
+  ],
+  "pod": [
+   "Closer.",
+   "Closer. Not close."
+  ],
+  "pts": [
+   "Hm.",
+   "Points. Wind's backing south tomorrow."
+  ],
+  "back": [
+   "Tide's at six. Sleep.",
+   "Wind goes round to the south overnight."
+  ],
+  "dnf": [
+   "Saw.",
+   "Saw. You walked off. Good."
+  ],
+  "crash": [
+   "You're standing. I'm on watch. Go.",
+   "Med tent's that way. I'm not coming. Go."
+  ],
+  "remote": {
+   "win": [
+    "Good.",
+    "Good. Sleep."
+   ],
+   "pod": [
+    "Closer.",
+    "Closer. Watch your exits."
+   ],
+   "pts": [
+    "Hm.",
+    "Seen."
+   ],
+   "back": [
+    "Bay's flat here.",
+    "Tide's late tonight."
+   ],
+   "dnf": [
+    "Saw.",
+    "Saw. Call Chela first."
+   ],
+   "crash": [
+    "Are you",
+    "Call when"
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "marlo_lantern",
+   "leg": "L0",
+   "wd": 4,
+   "slot": "e",
+   "at": "marina",
+   "label": "Marlo on the Lantern's aft deck",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo coiling a line on a tall white yacht's lit aft deck at night, back to the camera, the long dock empty behind.",
+     "cap": "The aft deck. Two years. Marlo is coiling a line that's already coiled."
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo in a crisp white officer's shirt turning toward the camera on the lit aft deck at night, aviators hooked in the collar, unsmiling.",
+     "say": [
+      [
+       "marlo",
+       "You look like you're winning. Are you?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_marlo_buzzed"
+       },
+       "say": [
+        [
+         "marlo",
+         "You let me ring out at Chela's table. Now you're on my deck. Winning?"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_marlo_sunday"
+       },
+       "say": [
+        [
+         "marlo",
+         "Chela has me for Sunday dinner. I said yes before I checked the roster. Winning?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo setting a small paper cup of coffee on the teak rail at night without looking at it, eyes on the camera.",
+     "say": [
+      [
+       "marlo",
+       "Cortadito, two sugars. The galley still makes it. I didn't ask them to."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm about to.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 5
+     },
+     "r": "Marlo almost smiles. From Marlo, almost is a lot."
+    },
+    {
+     "t": "\"Ask me in October.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 5
+     },
+     "r": "\"October.\" Marlo says it like a heading to steer by."
+    },
+    {
+     "t": "\"I missed you.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": -3,
+      "t": 2
+     },
+     "r": "\"Don't.\" Marlo goes back to the line. Coils it again."
+    }
+   ]
+  },
+  {
+   "id": "marlo_sunday",
+   "in": "chela_sunday2",
+   "when": {
+    "flag": "mia_marlo_sunday"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo at Chela Ruiz's carport gate in a white officer's shirt holding a plastic tub of flan, Chela squinting at it over her glasses.",
+     "cap": "Marlo came straight from the slip, still in whites, with flan from a store."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet Ruiz at the carport table at night in a plain black dress, arms folded, plate untouched, staring hard at the gate.",
+     "say": [
+      [
+       "yanet",
+       "Two seasons. Not one call. Pass the rice, Marlo."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo seated at the carport table passing a bowl of rice down the line, aviators folded in the shirt pocket, unreadable.",
+     "say": [
+      [
+       "marlo",
+       "Chela, your saint lost a hand. I've got marine epoxy. Tuesday."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Make room for Marlo beside you",
+     "tone": "cool",
+     "fx": {
+      "b": 6,
+      "t": 2,
+      "bk": {
+       "chela": 4
+      }
+     },
+     "r": "Chela nods once. Yanet eats like the rice did something to her."
+    }
+   ]
+  },
+  {
+   "id": "marlo_why",
+   "leg": [
+    "L2",
+    "L4"
+   ],
+   "wd": [
+    2,
+    3,
+    4
+   ],
+   "slot": "e",
+   "at": "marina",
+   "label": "Marlo at the stern rail",
+   "when": {
+    "t": 40,
+    "chats": {
+     "marlo": 2
+    },
+    "rom": [
+     4
+    ]
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo leaning on a white yacht's stern rail at night, white officer's shirt, sailboat masts dark behind, arms folded.",
+     "cap": "Off watch, still in whites. Marlo has held this rail since the guests went in."
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo turning from the stern rail toward the camera at night, aviators in one hand, jaw set.",
+     "say": [
+      [
+       "marlo",
+       "Why now? You lost and I left. You win and I'm back?"
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo close at the stern rail at night, deck lights on the freckles, waiting, very still.",
+     "say": [
+      [
+       "marlo",
+       "I don't like how that looks. Tell me how it looks to you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Because I never stopped.\"",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "rom": 1,
+      "sp": 6,
+      "t": 2
+     },
+     "then": [
+      {
+       "bg": "marina",
+       "light": "night",
+       "who": [
+        [
+         "marlo",
+         "flat"
+        ]
+       ],
+       "shot": "Marlo Jaramillo looking away down the dark dock at night, jaw tight, one hand flat on the rail.",
+       "say": [
+        [
+         "marlo",
+         "Fine. Then we go slow. I set the speed."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"Because you're the only one who tells me no.\"",
+     "heart": true,
+     "tone": "cool",
+     "fx": {
+      "rom": 1,
+      "sp": 6
+     },
+     "r": "\"Negative. Chela tells you no. I'm just louder.\" Marlo's mouth gives a little."
+    },
+    {
+     "t": "\"Maybe it's a bad idea.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Probably. Thanks for saying it first.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_noche_steps",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "n",
+   "at": "casa",
+   "label": "Marlo on the carport steps",
+   "var": "marlo_noche",
+   "pri": 2,
+   "vgate": {
+    "st": 0
+   },
+   "when": {
+    "flag": "mia_marlo_sunday"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo sitting on Chela Ruiz's carport steps at night in a black linen shirt and thin silver chain, shoes beside, string lights behind.",
+     "cap": "Table cleared, cousins arguing dominoes. Marlo is out on the steps."
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo on the carport steps at night, a paper plate of flan balanced on one knee, looking up at the old roof.",
+     "say": [
+      [
+       "marlo",
+       "Chela gave me the good chair. I didn't earn it. So I'm out here."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo on the carport steps at night, tapping the concrete beside, eyes on the camera, string lights behind.",
+     "say": [
+      [
+       "marlo",
+       "I heard the letter. I know a shipwright who does roofs. Slow, but it won't leak."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit on the steps with Marlo",
+     "tone": "cool",
+     "fx": {
+      "sp": 6,
+      "bk": {
+       "yanet": -3
+      },
+      "flag": "mia_marlo_steps"
+     },
+     "r": "Yanet watches through the jalousies, then shuts them hard."
+    },
+    {
+     "t": "Go back inside to Chela",
+     "fx": {
+      "bk": {
+       "chela": 2
+      }
+     },
+     "r": "Marlo nods at the street like it said something."
+    }
+   ]
+  },
+  {
+   "id": "marlo_noche_call",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "bid": true,
+   "title": "Marlo",
+   "var": "marlo_noche",
+   "vgate": {
+    "st": 0
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Christmas charter. Twelve guests, one carol, every one of them flat."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "I'm on the bridge. I'm calling to say the bay's flat. That's the call."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the line open",
+     "tone": "cool",
+     "fx": {
+      "sp": 5,
+      "cx": 1
+     },
+     "r": "Neither of you says much. The line stays open till the charter docks."
+    },
+    {
+     "t": "\"Merry Christmas, Marlo.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": -3,
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Don't.\" A long pause. \"You too.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_party",
+   "in": "vos_party",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo in a white officer's shirt at a tall yacht's lit rail at night, handheld radio at the hip, watching the crowded deck.",
+     "cap": "Marlo is on duty. Marlo is also watching you, which isn't on the roster."
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo passing close along the yacht's lit side deck at night, eyes cutting toward the dark stern, aviators hooked in the collar.",
+     "say": [
+      [
+       "marlo",
+       "Careful who you're photographed with."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vos_signed"
+       },
+       "say": [
+        [
+         "marlo",
+         "Careful who you're photographed with. Your sponsor is counting."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask who the old guest on the stern is",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"A guest.\" Marlo says it like a door closing."
+    },
+    {
+     "t": "\"Jealous, First Officer?\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 3
+     },
+     "r": "\"Don't.\" Marlo keeps walking. Slower."
+    }
+   ]
+  },
+  {
+   "id": "marlo_anchor",
+   "in": "cay_lantern",
+   "var": "marlo_anchor",
+   "pri": 2,
+   "when": {
+    "flag": "cay_run",
+    "noflag": "cay_kept"
+   },
+   "scene": [
+    {
+     "bg": "cay:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo standing on a white yacht's lowered swim platform at night in a white officer's shirt, deck lights above, gusts flattening the dark water.",
+     "say": [
+      [
+       "marlo",
+       "What are you doing on my boat?"
+      ]
+     ]
+    },
+    {
+     "bg": "cay:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo close on the swim platform at night, aviators in one fist, eyes on something below the camera, wind in the shirt.",
+     "say": [
+      [
+       "marlo",
+       "Don't tell me. I can see the envelope. I can count the guests it's for."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Deliver it, and lie to Marlo",
+     "fx": {
+      "dirty": 5000,
+      "en": -30,
+      "lie": 1,
+      "secret": [
+       "marlo",
+       25,
+       "crime"
+      ]
+     },
+     "then": [
+      {
+       "bg": "cay:lantern",
+       "light": "night",
+       "who": [
+        [
+         "clive",
+         "up"
+        ]
+       ],
+       "shot": "Clive Abernathy in a pale linen suit and pink tie at a yacht's lit salon doors at night, tucking a thick plain envelope into his jacket.",
+       "cap": "Clive pockets it without looking. On the platform, Marlo writes something down."
+      }
+     ]
+    },
+    {
+     "t": "Hand Marlo the envelope",
+     "tone": "honest",
+     "fx": {
+      "t": 8,
+      "flag": "mia_marlo_env"
+     },
+     "then": [
+      {
+       "bg": "cay:lantern",
+       "light": "night",
+       "who": [
+        [
+         "marlo",
+         "flat"
+        ]
+       ],
+       "shot": "Marlo Jaramillo on the swim platform at night tucking a thick plain envelope inside the white officer's shirt, already turning toward the stairs.",
+       "say": [
+        [
+         "marlo",
+         "Clive gets it from me. Logged. You get nothing. That's the deal."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marlo_anchor_quiet",
+   "in": "cay_lantern",
+   "var": "marlo_anchor",
+   "scene": [
+    {
+     "bg": "cay:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo on a white yacht's bridge wing at night in a white officer's shirt, watching the party below, the town's lights behind.",
+     "say": [
+      [
+       "marlo",
+       "Nor'wester by two. Enjoy the party. I'll be up here, worrying for both of us."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marlo_talk",
+   "leg": "L7",
+   "wd": [
+    3,
+    4
+   ],
+   "slot": "n",
+   "at": "marina",
+   "label": "Marlo on the transom",
+   "when": {
+    "b": 60,
+    "t": 50,
+    "sp": 40,
+    "rom": [
+     2
+    ],
+    "dates": {
+     "marlo": 3
+    }
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo barefoot on a white yacht's transom at night in a black linen shirt, feet over the black water, masts ringing behind.",
+     "cap": "Off watch. The Lantern sails Friday. Marlo keeps saying so, out loud, to nobody."
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo on the transom at night turning toward the camera, thin silver chain catching the deck light, steady.",
+     "say": [
+      [
+       "marlo",
+       "Are we something, or am I a port?"
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo close on the transom at night, elbows on knees, eyes level on the camera, the marina dark behind.",
+     "say": [
+      [
+       "marlo",
+       "If it's something, my terms. Call me every Sunday. Wherever you are."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_marlo_steps"
+       },
+       "say": [
+        [
+         "marlo",
+         "You sat on the steps with me at Christmas. Every Sunday, then. Wherever you are."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Just you.\"",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "excl": 1,
+      "rom": 3,
+      "promise": "call_sunday",
+      "b": 4
+     },
+     "then": [
+      {
+       "bg": "marina",
+       "light": "night",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "wear": {
+        "marlo": "off"
+       },
+       "shot": "Marlo Jaramillo on the transom at night finally smiling, a real one, head down, looking at the black water.",
+       "cap": "There it is: the smile. Two seasons late, and right on time."
+      }
+     ]
+    },
+    {
+     "t": "\"I can't give you a heading yet.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "sp": -6
+     },
+     "r": "\"Honest. I hate it. Thank you.\""
+    },
+    {
+     "t": "Tell Marlo about a road town",
+     "need": {
+      "secfrom": 1
+     },
+     "tone": "honest",
+     "fx": {
+      "reveal": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "marlo_sail",
+   "leg": "L7",
+   "wd": 5,
+   "slot": "m",
+   "fixed": true,
+   "at": "marina",
+   "title": "The Lantern sails",
+   "limit": "kiss",
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [],
+     "shot": "A tall white motor yacht at the end of a long dock in morning light, lines singled up, crew on deck, a peacock on a bollard.",
+     "cap": "Lines singled up. The Lantern sails for the Mediterranean at nine."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo on the dock in a crisp white officer's shirt and aviators, rigging knife on the belt, a sea bag at the feet, facing the camera.",
+     "say": [
+      [
+       "marlo",
+       "Gibraltar in eleven days. Then Sardinia. I'll watch your race from the bridge."
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo pushing the aviators up on the dock in morning light, crew watching from the rail behind, waiting.",
+     "say": [
+      [
+       "marlo",
+       "This is the part where somebody says something."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Marlo on the dock, in front of the whole crew",
+     "heart": true,
+     "tone": "bold",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "sp": 6,
+      "flag": "mia_marlo_dock"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "cap": "The crew whistles from the rail. Marlo lets them, for once."
+      }
+     ]
+    },
+    {
+     "t": "Wave from the dock",
+     "fx": {
+      "b": 2
+     },
+     "r": "Marlo waves back once, the way you'd signal a boat."
+    },
+    {
+     "t": "\"See you in Olbia.\"",
+     "tone": "cool",
+     "fx": {
+      "t": 4,
+      "flag": "mia_marlo_olbia"
+     },
+     "r": "\"Olbia.\" Marlo says it like a heading and walks up the gangway."
+    }
+   ]
+  },
+  {
+   "id": "marlo_log_love",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "n",
+   "title": "The charter log",
+   "var": "marlo_log",
+   "pri": 2,
+   "vgate": {
+    "st": 0
+   },
+   "arc": "dark",
+   "when": {
+    "rom": [
+     2,
+     3,
+     5
+    ]
+   },
+   "fx": {
+    "flag": "mia_marlo_log"
+   },
+   "scene": [
+    {
+     "bg": "olb:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo alone on a yacht's dark bridge at night in a white officer's shirt, instrument glow on the face, a leather logbook under one hand.",
+     "cap": "After your show, a deckhand finds you. The first officer wants you up top."
+    },
+    {
+     "kind": "insert",
+     "insert": "chartlog",
+     "cap": "A second log. Every guest the charter never wrote down. Boyd. Clive. Venturi."
+    },
+    {
+     "bg": "olb:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo close at a dark chart table at night, instrument glow, jaw set, aviators folded in the shirt pocket.",
+     "say": [
+      [
+       "marlo",
+       "I've watched who you became. From up here. It's a good view."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_throw_r5"
+       },
+       "say": [
+        [
+         "marlo",
+         "Venturi's money rides on your moto. I logged his tender at one a.m."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_throw_r5_dx"
+       },
+       "say": [
+        [
+         "marlo",
+         "You took Venturi's money. Whatever you meant by it, I logged it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "cay_run",
+        "noflag": [
+         "mia_marlo_env",
+         "cay_kept"
+        ]
+       },
+       "say": [
+        [
+         "marlo",
+         "Clive's envelope came aboard in your hands. It's on page nine."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_run_any"
+       },
+       "say": [
+        [
+         "marlo",
+         "Your hull on the bay at night, no lights. I logged it. Then I tore it out."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "olb:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo Jaramillo holding a leather logbook out toward the camera on the dark bridge at night, arm straight, not looking at it.",
+     "say": [
+      [
+       "marlo",
+       "I can't be on your boat and his. Take it. Before I change my mind."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Call Venturi from the bridge. Say no.",
+     "tone": "bold",
+     "need": {
+      "noflag": [
+       "tr_throw_r5",
+       "tr_throw_r5_dx"
+      ]
+     },
+     "fx": {
+      "card": "olb_card_log",
+      "t": 10,
+      "flag": "olb_refused"
+     },
+     "r": "Marlo listens to every word, then logs the call. Time, heading, answer: no."
+    },
+    {
+     "t": "Take the log. Say nothing.",
+     "tone": "cool",
+     "fx": {
+      "card": "olb_card_log",
+      "rom": 8,
+      "b": -4
+     },
+     "r": "Marlo turns back to the instruments. \"Noted. Then we're on a break.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_log",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "n",
+   "title": "The charter log",
+   "var": "marlo_log",
+   "vgate": {
+    "st": 0
+   },
+   "arc": "dark",
+   "fx": {
+    "flag": "mia_marlo_log"
+   },
+   "scene": [
+    {
+     "bg": "olb:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo on a yacht's dark bridge at night in a white officer's shirt, a leather logbook held against the chest, instrument glow below.",
+     "cap": "After your show, a deckhand finds you. The first officer wants you up top."
+    },
+    {
+     "kind": "insert",
+     "insert": "chartlog",
+     "cap": "A second log. Every guest the charter never wrote down. Boyd. Clive. Venturi."
+    },
+    {
+     "bg": "olb:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo Jaramillo leaning on the dark chart table at night, shoulders down, looking at the harbour lamps through the windscreen.",
+     "say": [
+      [
+       "marlo",
+       "You're the only one I know who isn't on Boyd's list. Mostly."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_marlo_env"
+       },
+       "say": [
+        [
+         "marlo",
+         "You handed me Clive's envelope in Cayman. That's why it's you."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "olb:lantern",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo holding a leather logbook out toward the camera on the dark bridge at night, steady, aviators folded in the pocket.",
+     "say": [
+      [
+       "marlo",
+       "Take it. You'll know who to give it to. I won't."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the log",
+     "tone": "honest",
+     "fx": {
+      "card": "olb_card_log",
+      "t": 6
+     },
+     "r": "\"Don't thank me. Just don't lose it.\""
+    },
+    {
+     "t": "\"Come with it. Hand it over yourself.\"",
+     "tone": "bold",
+     "fx": {
+      "card": "olb_card_log",
+      "t": 3,
+      "b": 2
+     },
+     "r": "\"Negative. I sail at dawn. You're the one with a ride home.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_radio",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "at": "marina",
+   "label": "The Lantern's bridge",
+   "arc": "gesture",
+   "when": {
+    "noflag": "mia_boyd_deal",
+    "st": 1
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo at a yacht's helm on a dim bridge at night in a white officer's shirt, the marina's stripped palms dark through the windscreen.",
+     "cap": "The Lantern's back at its slip. Quilla stripped the palms. Marlo has the watch."
+    },
+    {
+     "kind": "insert",
+     "insert": "radio",
+     "cap": "The radio crackles. A courtly old voice: \"Lantern, Lantern. Is my rider aboard?\""
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo holding a radio handset out toward the camera on the dim bridge at night, eyes level, the cord stretched across the helm.",
+     "say": [
+      [
+       "marlo",
+       "Open channel. Half the bay listens at night. Your call."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_sunday_no"
+       },
+       "say": [
+        [
+         "marlo",
+         "You told him no on his porch. He wants it where nobody hears. Your call."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Key the mic: \"No. Not Sunday. Not ever.\"",
+     "tone": "bold",
+     "remember": "boyd",
+     "fx": {
+      "flag": "mia_boyd_refused",
+      "sp": 15,
+      "t": 15
+     },
+     "then": [
+      {
+       "bg": "marina",
+       "light": "night",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "shot": "Marlo Jaramillo hanging the radio handset on its hook at the dim helm at night, laughing once, silently, at the windscreen.",
+       "cap": "Somewhere on the flats, a radio goes quiet. Marlo logs the time."
+      }
+     ]
+    },
+    {
+     "t": "Let Marlo answer: \"Not aboard.\"",
+     "tone": "cool",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Negative. Lantern out.\" Marlo hangs the handset up gently, like it might break."
+    },
+    {
+     "t": "Switch the radio off",
+     "fx": {
+      "sp": -5
+     },
+     "r": "Marlo doesn't argue. Marlo doesn't look at you either."
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "marlo_d_fishhouse",
+   "plan": "fishhouse",
+   "when": {
+    "leg": [
+     "L2",
+     "L4"
+    ],
+    "rom": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo at a fish house table by a river yard gate at night, black linen shirt, silver chain, a freighter loading across the water.",
+     "cap": "The fish house by the river yard gate. Marlo asked for the table by the water."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo pulling out a plastic chair at the fish house table at night, not sitting yet, looking toward the camera.",
+     "say": [
+      [
+       "marlo",
+       "Same table as before."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo across the fish house table at night, pointing a fork at a lit deck crane on a freighter across the river.",
+     "say": [
+      [
+       "marlo",
+       "That crane was broken last time we were here. Third boom. Still broken."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo at the fish house table at night, tapping a blurred plastic menu card twice without reading it.",
+     "say": [
+      [
+       "marlo",
+       "You'll order the snapper and steal my plantains. Just order plantains."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo leaning back at the fish house table at night, river lights behind, aviators folded by the plate, watching the camera.",
+     "say": [
+      [
+       "marlo",
+       "We used to fight at this table. Every time. Go on. Yell at me about something."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Steal one of Marlo's plantains",
+     "heart": true,
+     "tone": "bold",
+     "need": {
+      "sp": 30
+     },
+     "fx": {
+      "sp": 4
+     },
+     "then": [
+      {
+       "bg": "riveryard",
+       "light": "night",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "wear": {
+        "marlo": "off"
+       },
+       "shot": "Marlo Jaramillo at the fish house table at night nudging a plate of plantains an inch toward the camera, eyes on the river.",
+       "cap": "Marlo moves the plate an inch closer. That's an apology, two years late."
+      }
+     ]
+    },
+    {
+     "t": "Pick a fight about the old apartment",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "It's a good fight. Marlo wins it, then pays."
+    }
+   ]
+  },
+  {
+   "id": "marlo_d_sandbar",
+   "plan": "sandbar",
+   "when": {
+    "leg": [
+     "L4"
+    ],
+    "rom": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo at the tiller of a small white yacht tender idling in among anchored boats over pale sand shallows, black linen shirt, aviators.",
+     "cap": "The Haulover sandbar. Marlo borrowed the Lantern's tender. Signed out, properly."
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo lowering a small anchor over the tender's bow into clear turquoise shallows, boats blurred behind.",
+     "say": [
+      [
+       "marlo",
+       "Anchored. Forty feet from the nearest idiot. That's a record out here."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo on the tender's gunwale with bare feet in the water, deadpan, watching a party boat's speaker topple into the shallows.",
+     "say": [
+      [
+       "marlo",
+       "That's the third speaker in the water today. I'm keeping count."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo close in the tender in bright afternoon light, aviators in one hand, freckles, eyes steady on the camera.",
+     "say": [
+      [
+       "marlo",
+       "I'm not going to say anything. I'm going to sit here. That's my move."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Lean in across the tender",
+     "heart": true,
+     "tone": "bold",
+     "need": {
+      "sp": 45
+     },
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "cap": "Marlo meets you halfway. Exactly halfway. Then a little past it."
+      }
+     ]
+    },
+    {
+     "t": "Swim to the next boat over for ice",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "You come back with ice and a stranger's beer. Marlo logs it as salvage."
+    }
+   ]
+  },
+  {
+   "id": "marlo_d_stilts",
+   "plan": "stilts",
+   "when": {
+    "leg": [
+     "L7"
+    ],
+    "rom": [
+     2,
+     3,
+     5
+    ]
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo standing in a small white yacht tender beside a stilt house's pilings at sunset, one bare foot on the gunwale, black linen shirt.",
+     "cap": "Stiltsville. Marlo kills the engine and says \"off duty\" twice, to be sure."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo pointing at one weathered stilt house at sunset, its pilings and ladder dark against an orange sky.",
+     "say": [
+      [
+       "marlo",
+       "That one. We swam to it once. You cut your knee on the ladder. Left one."
+      ]
+     ]
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo stretched along the tender's stern seat at sunset, the thin silver chain catching the light, storm cells flickering far offshore.",
+     "say": [
+      [
+       "marlo",
+       "The Lantern sails soon. Six weeks of sea. You'll be a dot on a screen."
+      ]
+     ]
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "marlo": "off"
+     },
+     "shot": "Marlo Jaramillo leaning forward in the tender at dusk, forearms on knees, eyes steady on the camera, a stilt house ladder black behind.",
+     "say": [
+      [
+       "marlo",
+       "I'm off watch till six. And I don't sleep aboard on a watch night."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"The loft's closer.\"",
+     "heart": true,
+     "tone": "cool",
+     "need": {
+      "sp": 55,
+      "t": 40,
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "cap": "Marlo kisses you with the engine off, and the tender swings on its anchor."
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true,
+       "cap": "The loft above Bay 7. Below, the fluorescent tube ticks and goes out."
+      },
+      {
+       "kind": "black",
+       "cap": "Low water at 1:12. Nobody logs it."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "cap": "Six a.m. Two coffees on the workbench. Marlo, in uniform, reads your tide table."
+      }
+     ]
+    },
+    {
+     "t": "\"Take us in. Slowly.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 2,
+      "t": 3
+     },
+     "r": "Marlo idles in at four knots. The long way round."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "marlo_call_r1",
+   "leg": "R1",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "flag": "mia_marlo_met",
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Not calling. Checking a forecast. Doha has a north wind, steady. Trim down."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Ice the knee. The left one. You won't, but now I said it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You looked up my weather?\"",
+     "tone": "bold",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"I look up everyone's weather. Professional habit.\""
+    },
+    {
+     "t": "\"I'll ice it. Promise.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "t": 2
+     },
+     "r": "\"You won't.\" The line clicks off."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r2",
+   "leg": "R2",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Night watch. Bay's flat. The guests are asleep, finally."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Your first ski had a nine on the hood. Electrical tape. I was thinking about it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You remember that?\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     },
+     "r": "\"I remember everything. It's the job.\""
+    },
+    {
+     "t": "\"Get some sleep, Marlo.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "\"Watch ends at four. Then maybe.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r3",
+   "leg": "R3",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Look at the anchorage. Third white light from the left. That's the Lantern."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "That's me. Go to sleep. The moto's long, and you ride worse tired."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Find the light",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "sp": 4
+     },
+     "r": "Third from the left. It blinks once. The masthead, probably. Probably."
+    },
+    {
+     "t": "\"Come ashore for a drink.\"",
+     "tone": "bold",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "\"On duty all week. Ask me when I'm off the hook.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r4",
+   "leg": "R4",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "The Lantern's on the hard for bottom paint. I'm up a ladder all week."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "That shore break eats noses. Stay off the front of the seat."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Yes, First Officer.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"Don't. You make it sound like a rank.\""
+    },
+    {
+     "t": "Ask how the paint's going",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     },
+     "r": "Marlo talks antifouling for ten minutes. It's the happiest you've heard Marlo all year."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r5",
+   "leg": "R5",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "We're stern-to on the quay. You can see the Lantern from your paddock."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_marlo_olbia"
+       },
+       "say": [
+        [
+         "marlo",
+         "You said Olbia. We're stern-to on the quay. Look up from your paddock."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Don't come aboard on my watch. Off watch is a different conversation."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"When are you off watch?\"",
+     "tone": "bold",
+     "fx": {
+      "cx": 1,
+      "sp": 4
+     },
+     "r": "\"Ask me Friday. There's a party. I'll be working it.\""
+    },
+    {
+     "t": "\"I see it. Big boat.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     },
+     "r": "\"Forty-five metres. Not that you're counting.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r6",
+   "leg": "R6",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "The Lantern's still in Sardinia. It's raining on your quarry. I checked."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "rom": [
+         8
+        ]
+       },
+       "say": [
+        [
+         "marlo",
+         "I'm not calling about us. I'm calling about the rain on your quarry."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Fresh water. Your hull sits lower. Trim up. That's the news."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask how Marlo is",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "t": 3
+     },
+     "r": "\"Logged and accounted for.\" Which means no."
+    },
+    {
+     "t": "Talk weather. Only weather.",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "Twenty minutes of rain and wind direction. Neither of you hangs up first."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r7",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "They raided Vos's tower. The charter company says nothing changes."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "They offered me command. The Lantern, from September. If the log stays quiet."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Take the command. The log stays quiet.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "t": 4,
+      "flag": "mia_marlo_quiet"
+     },
+     "r": "A long breath on the line. \"Copy.\" It sounds like it cost something."
+    },
+    {
+     "t": "\"Don't trade the log for a boat.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "t": -2,
+      "sp": 4
+     },
+     "r": "\"Easy to say from a lake.\" Marlo doesn't hang up, though."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r9",
+   "leg": "R9",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Boyd's on a houseboat out there. Not on my guest list, for once."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_boyd_refused"
+       },
+       "say": [
+        [
+         "marlo",
+         "Boyd hasn't hailed us since the radio. That's not peace. Watch your back."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Desert lake. No tide. You'll hate it. Win anyway."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Watch the race from the bridge?\"",
+     "tone": "bold",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"I've watched every one from a bridge. This one's no different.\""
+    },
+    {
+     "t": "\"I'll keep it upright.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "t": 2,
+      "wo": -5
+     },
+     "r": "\"Upright first. Then fast. In that order.\""
+    }
+   ]
+  },
+  {
+   "id": "marlo_sundays",
+   "leg": [
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "seen": "marlo_talk",
+    "rom": [
+     3,
+     5
+    ]
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Sunday. Bridge. That's the sea behind me, if your screen shows it."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "marlo",
+       "Tell me the race. The real version. Not the one for Chela."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Marlo the real version",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Same time next week.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"Logged.\" Marlo writes it down. You hear the pen."
+    }
+   ]
+  },
+  {
+   "id": "marlo_3am",
+   "leg": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "bid": true,
+   "when": {
+    "res": {
+     "crash": true
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "insert",
+     "insert": "phonebuzz",
+     "cap": "3:04 a.m. Marlo. It stops before you can pick up. One missed call."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Text back: \"I'm okay.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "Read at 3:05. Nothing. Then, at 3:09: \"Copy.\""
+    },
+    {
+     "t": "Call back",
+     "tone": "bold",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "It rings out. A text, a minute later: \"Wrong number. Sleep.\""
+    },
+    {
+     "t": "Let it go",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marlo_3am_home",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "n",
+   "bid": true,
+   "when": {
+    "res": {
+     "crash": true
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "insert",
+     "insert": "phonebuzz",
+     "cap": "3:04 a.m. Marlo, from a slip four miles away. It stops on the second ring."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Text back: \"I'm okay.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "Read at 3:05. Nothing. Then, at 3:09: \"Copy.\""
+    },
+    {
+     "t": "Let it go",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "marlo_call",
+   "leg": "L0",
+   "when": {
+    "flag": "mia_marlo_sunday",
+    "wd": 1,
+    "slot": "n"
+   },
+   "text": "Tell Chela seven is fine. Tell Chela I can't make flan. Never could.",
+   "opts": [
+    {
+     "t": "\"Chela knows. Chela's counting on it.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Bring the store kind. I'll swear you made it.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marlo_coward",
+   "leg": "L0",
+   "when": {
+    "flag": "mia_marlo_buzzed",
+    "wd": 1,
+    "slot": "n"
+   },
+   "text": "Coward.",
+   "opts": [
+    {
+     "t": "\"Yes.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 4
+     }
+    },
+    {
+     "t": "\"Call me tomorrow.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 4
+     }
+    },
+    {
+     "t": "Nothing",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "marlo_home_ideal",
+    "scene": [
+     {
+      "bg": "bay7",
+      "light": "day",
+      "shot": "Bay 7's roll-up door half open at first light, a paper cup of coffee steaming on the red toolbox inside, nobody in sight.",
+      "cap": "Six a.m. A cortadito on your toolbox. Two sugars. Still hot."
+     },
+     {
+      "bg": "bay7",
+      "light": "day",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo Jaramillo sitting on a trailer fender outside the roll-up at first light, white officer's shirt, aviators pushed up, a coffee in hand.",
+      "say": [
+       [
+        "marlo",
+        "Don't. I was passing."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Sit on the fender beside Marlo",
+      "heart": true,
+      "tone": "cool",
+      "need": {
+       "rom": [
+        2,
+        3,
+        5
+       ]
+      },
+      "fx": {
+       "sp": 4,
+       "b": 2,
+       "cx": 1
+      },
+      "then": [
+       {
+        "bg": "bay7",
+        "light": "day",
+        "who": [
+         [
+          "marlo",
+          "up"
+         ]
+        ],
+        "shot": "Marlo Jaramillo on the trailer fender at first light, leaning a little toward the camera, looking straight ahead down the strip.",
+        "cap": "Marlo doesn't move away. From Marlo, that's a parade."
+       }
+      ]
+     },
+     {
+      "t": "\"Hialeah isn't on the way to anywhere.\"",
+      "tone": "funny",
+      "fx": {
+       "sp": 3,
+       "cx": 1
+      },
+      "r": "\"Noted.\" Marlo finishes the coffee and explains nothing."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "marlo_home_strange",
+    "scene": [
+     {
+      "bg": "marina",
+      "light": "day",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo Jaramillo on the long marina dock in a white officer's shirt, clipboard under one arm, stopping short at the sight of the camera.",
+      "say": [
+       [
+        "marlo",
+        "Welcome back. You're thinner. The tan's wrong."
+       ]
+      ]
+     },
+     {
+      "bg": "marina",
+      "light": "day",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo Jaramillo leaning on a dock bollard by the white yacht, aviators down, arms folded, waiting.",
+      "say": [
+       [
+        "marlo",
+        "So. Debrief. Weather, water, injuries. In that order."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Give Marlo the full debrief",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "cx": 1,
+       "sp": 2
+      }
+     },
+     {
+      "t": "\"Nothing to report.\"",
+      "tone": "cool",
+      "fx": {
+       "sp": -2
+      },
+      "r": "\"Nothing.\" Marlo goes back to the lines."
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "marlo_home_doubt",
+    "scene": [
+     {
+      "bg": "marina",
+      "light": "day",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo Jaramillo on a white yacht's aft deck coiling a long line, aviators down, glancing once toward the camera, then away.",
+      "say": [
+       [
+        "marlo",
+        "I heard something from the road. I'm not going to ask."
+       ]
+      ]
+     },
+     {
+      "bg": "marina",
+      "light": "day",
+      "who": [
+       [
+        "marlo",
+        "cold"
+       ]
+      ],
+      "shot": "Marlo Jaramillo close on the aft deck, hands busy with the coil, jaw tight, not looking up.",
+      "say": [
+       [
+        "marlo",
+        "I'm coiling this line. If you want to say it, say it before I finish."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "\"There was someone.\"",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"There's nothing to say.\"",
+      "fx": {
+       "lie": 1
+      },
+      "r": "Marlo finishes the coil. Starts another. Doesn't look up."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "marlo_morning_loft",
+   "when": {
+    "at": "bay7"
+   },
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "First light in the loft. Marlo, already in whites, laces a deck shoe. Slowly."
+    }
+   ]
+  },
+  {
+   "id": "marlo_morning_mess",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Six a.m., the Lantern's crew mess. Off duty till eight. Two coffees, one spoon."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "marlo_leak_confront",
+    "scene": [
+     {
+      "bg": "marina",
+      "light": "night",
+      "who": [
+       [
+        "marlo",
+        "cold"
+       ]
+      ],
+      "shot": "Marlo Jaramillo on a white yacht's aft deck at night coiling a line that is already coiled, aviators down, not looking toward the camera.",
+      "cap": "Marlo heard. Marlo doesn't bring it up. Marlo coils a line instead."
+     },
+     {
+      "bg": "marina",
+      "light": "night",
+      "who": [
+       [
+        "marlo",
+        "cold"
+       ]
+      ],
+      "shot": "Marlo Jaramillo close on the aft deck at night, the coil dropped, eyes level on the camera, deck light hard on the face.",
+      "say": [
+       [
+        "marlo",
+        "I'm not going to fight you. I'm going to stop calling. That's how I fight."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Marlo everything",
+      "tone": "honest",
+      "fx": {
+       "reveal": true,
+       "b": -4
+      }
+     },
+     {
+      "t": "\"Whatever you heard, it's wrong.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -10,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "marina",
+    "light": "night",
+    "who": [
+     [
+      "marlo",
+      "down"
+     ]
+    ],
+    "shot": "Marlo Jaramillo sitting on the yacht's transom at night, looking out at the black water, very still.",
+    "say": [
+     [
+      "marlo",
+      "You told me before anyone else could. Noted. I'm going to need open water."
+     ]
+    ]
+   },
+   {
+    "bg": "marina",
+    "light": "night",
+    "who": [
+     [
+      "marlo",
+      "flat"
+     ]
+    ],
+    "shot": "Marlo Jaramillo standing at the top of the gangway at night, one hand on the rail, already half turned toward the deck.",
+    "cap": "Marlo doesn't call for nine days. Then a weather report arrives. Only that."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo Jaramillo nodding once on the aft deck at night, picking the coil back up.",
+     "say": [
+      [
+       "marlo",
+       "Okay. Logged. We don't talk about it again."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo Jaramillo turning away toward the bridge stairs on the aft deck at night, aviators pushed up, cold.",
+     "say": [
+      [
+       "marlo",
+       "You looked at the water when you said it. You always do."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "marina",
+    "light": "night",
+    "who": [
+     [
+      "marlo",
+      "down"
+     ]
+    ],
+    "shot": "Marlo Jaramillo rubbing the back of the neck on the aft deck at night, a tired breath out, eyes on the deck.",
+    "say": [
+     [
+      "marlo",
+      "I know what the road does to people. Knowing doesn't help."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "bg": "marina",
+    "light": "night",
+    "shot": "A white yacht's empty aft deck at night, a coiled line left on the teak, the deck lights still on.",
+    "cap": "Marlo doesn't follow. Marlo goes below and stays there."
+   }
+  ]
+ },
+ "epi": [
+  {
+   "when": {
+    "flag": [
+     "tr_side_brito",
+     "mia_marlo_log"
+    ]
+   },
+   "x": "The log went to Brito. Marlo left yachting for a dive boat out of Key Largo.",
+   "card": {
+    "pic": "chartlog",
+    "lines": [
+     "Marlo testified in whites with the epaulettes cut off. Didn't blink once.",
+     "Brito calls Marlo the only honest sailor in the Grove. Marlo calls it a low bar."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": [
+     "tr_side_kerr",
+     "mia_marlo_log"
+    ]
+   },
+   "x": "The log went to the task force. Marlo left yachting, and the bay, for a while.",
+   "card": {
+    "pic": "chartlog",
+    "lines": [
+     "The agents called Marlo \"the source\" in every meeting. Marlo hated them all.",
+     "One postcard from somewhere with no marina: \"Water's flat here. Noted.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "rom": [
+     3,
+     5
+    ]
+   },
+   "x": "Marlo got the captain's ticket. Your plate hangs in the wheelhouse.",
+   "card": {
+    "pic": "wheelplate",
+    "lines": [
+     "Every Sunday, wherever you are, the bridge calls. Marlo hasn't missed one.",
+     "Noche Buena, Marlo docks in time for dinner. Chela sets the good chair."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_marlo_quiet"
+   },
+   "x": "Marlo took command of the Lantern. The log stayed quiet, as the company asked.",
+   "card": {
+    "pic": "epaulettes",
+    "lines": [
+     "Postcards from harbours you've never raced. Each says the weather. Only that.",
+     "Under the chart table, your old helmet sticker is still there. Under varnish."
+    ]
+   }
+  },
+  {
+   "when": {
+    "t": 50
+   },
+   "x": "Marlo got a command of Marlo's own. A smaller boat. A better owner.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "From a harbour you can't pronounce: a heading, a wind speed. Nothing else.",
+     "You know what it means. Marlo knows you know."
+    ]
+   }
+  },
+  {
+   "x": "The Lantern's stern light goes out of the bay. Marlo didn't call first.",
+   "card": {
+    "pic": "sternlight",
+    "lines": [
+     "Some years Chela sets an extra fork. Nobody mentions it.",
+     "Under the chart table, the old helmet sticker is still there. Probably."
+    ]
+   }
+  }
+ ]
+}

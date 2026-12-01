@@ -1,0 +1,3525 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Good news today, and none of it from you. Keep walking, mon cœur.",
+    "I'm smiling at the water, not at you. Don't take credit.",
+    "A good day. I'd like it to stay one. Say what you need and go.",
+    {
+     "x": "The vote passed without your name on it. Funny how that works.",
+     "when": {
+      "flag": "mia_vote_pass"
+     }
+    }
+   ],
+   "flat": [
+    "I have two phones and neither of them is for you.",
+    "You want something. Put it in an email. I read those in October.",
+    "The commission asks about you. I change the subject. I'm very good at it.",
+    {
+     "x": "This is a meeting floor. You don't have a meeting.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "Not today. I spent my last patience on the county.",
+    "I bet my kitchen on this water. You bet a weekend. We are not the same.",
+    "Go. I don't have a pitch left for you."
+   ],
+   "cold": [
+    "I took your face out of the deck. The deck looks better.",
+    "Mon cœur is for people who show up.",
+    "I'm polite to the county. I'm polite to bankers. Don't push it.",
+    {
+     "x": "VOS and you. Two bad decisions, one handshake.",
+     "when": {
+      "flag": "mia_vos_signed",
+      "noflag": "mia_vos_cut"
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "The rider from Hialeah! Good. I need you photographed in daylight.",
+    "Look at you. Local, hungry, cheap. Three of my favourite words.",
+    "Come, come. Walk with me. I talk faster walking.",
+    {
+     "x": "This is the old stadium. When I'm done, it's the new one.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "One minute, mon cœur. I'm on with the county. Both phones.",
+    "You ride. I sell. Somebody has to talk while you go fast.",
+    "Tell me your name again. I'll remember it when you podium.",
+    {
+     "x": "I take meetings up here. They give me water and no money.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "The permit office lost my file. Again. Third time is a ritual.",
+    "Sit. Don't tell me good news, I'll only want more.",
+    "Long day. Short budget. Same as the last one."
+   ],
+   "cold": [
+    "Not now. I'm smiling at a banker.",
+    "Whatever you want, it costs more than I have.",
+    "I'm polite to everyone. Don't mistake it for anything."
+   ]
+  },
+  "1": {
+   "up": [
+    "There's my slide! I showed your lap times to an aide. He whistled.",
+    "You came back. People don't come back to the Basin. They come back to me.",
+    "When we win this, I'll name a staircase after you. A small one.",
+    {
+     "x": "Three decades of nobody, and this concrete still stands. Like me.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Permits, barges, portable toilets. The glamour of racing.",
+    "Sit. I need a quote from you. Short, local, a little brave.",
+    "Your results are my deck. Your face is my cover. Don't get a tattoo.",
+    {
+     "x": "Halyard signed you? Good. Commissioners love a family business.",
+     "when": {
+      "flag": "mia_halyard_signed"
+     }
+    },
+    {
+     "x": "Glass, chrome, a sculpture of a wave. And still they pay late.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "The county wants another study. I want a nap. Neither is funded.",
+    "Ari brought a manatee photo to my meeting. Again. I clapped.",
+    "One aide said no, one said maybe, one said lunch. Lunch is the worst."
+   ],
+   "cold": [
+    "You're late. I wasn't waiting. I was pitching, which is better.",
+    "I heard about your weekend. I'm deciding how to spin it.",
+    "Arms down. The blazer is on loan from my sister.",
+    {
+     "x": "Chrome on your hull, chrome in my budget. Neither one is real.",
+     "when": {
+      "flag": "mia_vos_signed",
+      "noflag": "mia_vos_cut"
+     }
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    "My favourite rider! Don't tell the others. There are no others.",
+    "Your podium went in the deck. The aide asked for a copy. A copy!",
+    "Come. I'll show you where the trophy stands. Under that arch.",
+    {
+     "x": "Ronny's mother lives by my cousin. She says you eat like a bird.",
+     "when": {
+      "met": "ronny"
+     }
+    },
+    {
+     "x": "Vale rented the grandstand again. Shoot fees, mon cœur. Rent is rent.",
+     "when": {
+      "met": "vale"
+     },
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Give me three good things. I'll make them four in the pitch.",
+    "I wrote your quote for the paper. You said something brave. Approve it.",
+    "Every commissioner has a cousin. I've had coffee with all the cousins.",
+    {
+     "x": "I sold the Basin to a yacht broker in the next tent. He doesn't know yet.",
+     "at": "marina"
+    },
+    {
+     "x": "You cut VOS loose in public. I'm still angry. I'm also proud. Sit.",
+     "when": {
+      "flag": "mia_vos_cut"
+     }
+    }
+   ],
+   "down": [
+    "My accountant said the word 'exposure'. He meant me.",
+    "Ari and I had lunch. We agreed on the fish. Only the fish.",
+    "Sit with me. Don't pitch me anything. I'm off duty for four minutes."
+   ],
+   "cold": [
+    "You forgot my meeting. The aide didn't. He mentioned it twice.",
+    "When I ask you for one thing, I mean one thing. Not none.",
+    "Put the phone down when I'm talking. I invented talking.",
+    {
+     "x": "The vote failed. You know how many slides I had? Forty.",
+     "when": {
+      "flag": "mia_vote_fail"
+     }
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "Mon cœur! Come here. Bangles first, then the hug.",
+    "Every time you podium, an aide returns my call. I adore you for that alone.",
+    "I wrote next year's budget with your name in it. In ink.",
+    "Look at us. A promoter and a privateer. A whole industry.",
+    "When I'm old I'll tell people I discovered you. Correct me and you're out.",
+    {
+     "x": "The vote passed and I still read the minutes every morning. Still there.",
+     "when": {
+      "flag": "mia_vote_pass"
+     }
+    },
+    {
+     "x": "My sister wants to meet you. She thinks I made you up for the deck.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Coffee? I've had four. I'm having yours too.",
+    "Walk with me. I think better at your pace than mine.",
+    "Your name opens doors now. Small doors. Doors with clipboards.",
+    "The aides call you 'the local'. I call you my best argument.",
+    "I don't need anything from you today. Write it down. It won't happen again.",
+    {
+     "x": "St. Pete, then. A grandstand party anyway. No permit. Bring ice.",
+     "when": {
+      "flag": "mia_vote_fail"
+     }
+    },
+    {
+     "x": "Upstairs it's money. Down there it's water. I prefer the water.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "The bond, the barges, the insurance. Pick one and I'll cry about it.",
+    "Sit here. Don't tell me it'll work out. Tell me when.",
+    "I'm tired, mon cœur. Not of you. Of the county.",
+    {
+     "x": "You lent me money in the worst summer of my life. I keep a list. You're on top.",
+     "when": {
+      "flag": "mia_nadege_loan"
+     }
+    }
+   ],
+   "cold": [
+    "You're my favourite headache. Today you're only the headache. Talk.",
+    "Somebody saw you somewhere you shouldn't be. Tell me first. Always first.",
+    "Don't make me hear it from an aide.",
+    {
+     "x": "Chrome on your hull and a light bar behind it. Pitch that to seat four.",
+     "when": {
+      "flag": "mia_vos_signed",
+      "noflag": "mia_vos_cut",
+      "bars": 1
+     }
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "nadege_c_basin",
+   "ask": "Ask about the Basin",
+   "st": 0,
+   "line": "A vote, a permit, a race. Three doors. I have the key to one.",
+   "opts": [
+    {
+     "t": "\"Which one?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"The race. The other two belong to the county, and the county loses keys.\""
+    },
+    {
+     "t": "\"What do you need from me?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Podiums, photographs, clean hands. All three, every round.\""
+    },
+    {
+     "t": "\"Sounds like a long shot.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -1
+     },
+     "r": "\"Every good thing in Miami was a long shot. Then a condo.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_c_1991",
+   "ask": "Ask how she found the Basin",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Summer of 1991. I was fourteen. I climbed that fence to watch the powerboats.",
+   "opts": [
+    {
+     "t": "\"Did you get caught?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Twice. The second time the guard let me stay. He still works nights here.\""
+    },
+    {
+     "t": "\"Why did it close?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"A storm, then the money, then nobody. Nobody is the one that lasts.\""
+    },
+    {
+     "t": "\"You never left.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 1
+     },
+     "r": "\"I left for thirty years. My heart stayed on the fence.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_c_risk",
+   "ask": "Ask what she's risking",
+   "st": 2,
+   "when": {
+    "t": 50
+   },
+   "line": "The event bond is my house. Twelve years of mortgage, signed to a racetrack.",
+   "opts": [
+    {
+     "t": "\"That's brave.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"Brave is what they call you when it works. When it doesn't, it's 'sad'.\""
+    },
+    {
+     "t": "\"That's crazy.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Yes. Both. Most good ideas are, in the first year.\""
+    },
+    {
+     "t": "\"Does your sister know?\"",
+     "tone": "bold",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"She knows. She's already cleared out her guest room. Out of love. And spite.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_c_backer",
+   "ask": "Ask about her backer",
+   "st": 3,
+   "when": {
+    "t": 70
+   },
+   "line": "VOS money is dirty. I knew in March, took it in April. No clean money came.",
+   "opts": [
+    {
+     "t": "\"Why tell me?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"Because when they fall, you'll be on a podium. Stand where I can see you.\""
+    },
+    {
+     "t": "\"I won't say a word.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Nadège nods once and puts both phones face down on the step."
+    },
+    {
+     "t": "\"Give it back.\"",
+     "tone": "bold",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"With what, mon cœur? My good intentions don't clear at the bank.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_c_deck",
+   "ask": "Ask what your slide says",
+   "st": 0,
+   "line": "Local rider, low budget, high upside. Under it, a photo of you not crashing.",
+   "opts": [
+    {
+     "t": "\"Use a better photo.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"That is the better photo. The others have spray in them.\""
+    },
+    {
+     "t": "\"Low budget is generous.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"I round up for the commission. Everybody rounds up for the commission.\""
+    },
+    {
+     "t": "\"Who sees the deck?\"",
+     "tone": "cool",
+     "fx": {
+      "t": 1
+     },
+     "r": "\"Five commissioners, nine aides, one fund. And my sister, who hates it.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_c_back",
+   "ask": "Ask her for one more meeting",
+   "st": -1,
+   "line": "One meeting. I give those to people who stood me up. Call it charity.",
+   "opts": [
+    {
+     "t": "\"I let you down. I know.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 7
+     },
+     "r": "Nadège takes her glasses off. She looks at you a long time without pitching anything."
+    },
+    {
+     "t": "Buy her a cafecito and wait",
+     "cost": 3,
+     "tone": "sweet",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "She drinks it in one go. \"Bribery. Good. You're learning the business.\""
+    },
+    {
+     "t": "\"You used me first.\"",
+     "tone": "bold",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"I pitched you, mon cœur. There's a difference. Learn it before September.\""
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "And then the aide said yes. Yes! In front of his boss. I nearly kissed the boss.",
+    "You listen like a commissioner who already decided for me. I love it.",
+    "Good. One more thing, then two more, then I let you go."
+   ],
+   "flat": [
+    "You stayed awake through the barge part. Nobody stays awake through barges.",
+    "That's the job. Talk until somebody signs something.",
+    "You're a good audience. I'll try the new pitch on you before the county."
+   ],
+   "down": [
+    "No advice, please. I'm only airing it out, like a blazer.",
+    "Give me a minute. The county doesn't get to see this part.",
+    "Thank you. I can't say this part to my sister. She'll say she told me."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Seat four gets that one. He likes jokes about parking.",
+    "Funny and fast. Stop, you'll make the deck jealous.",
+    "Oh, mon cœur. Awful. I'm using it at the hearing."
+   ],
+   "flat": [
+    "Cute. Put it in your podium speech. Keep it shorter.",
+    "Hm. Half a laugh. I'm saving the other half for September.",
+    "I'll laugh when the permit clears. Remind me."
+   ],
+   "down": [
+    "Not today. Tomorrow I'll find it funny. Maybe.",
+    "Sweet of you. The answer is still the county's, and it's no.",
+    "Save it. I'll need one at the hearing."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "New slide by morning: you, the trophy, a caption I'm still writing.",
+   "I'm making the slide now. 'Local rider wins.' The font is enormous.",
+   "Three aides texted me. One of them spelled your name right. Progress."
+  ],
+  "pod": [
+   "Good. Again.",
+   "Good. Again. Same face, higher step.",
+   "Good. Again, where the commission can see it."
+  ],
+  "pts": [
+   "We'll spin it.",
+   "Points. We'll spin it. 'Consistent.' Commissioners love boring.",
+   "We'll spin it. Top eight is a phrase I can say with a straight face."
+  ],
+  "back": [
+   "Are you all right? The aide asked. I said yes. Are you?",
+   "That one hurt. Not the result. Your face after it.",
+   "I'm not worried. I'm calling four times to show how not worried I am."
+  ],
+  "dnf": [
+   "Are you clean? Tell me you're clean.",
+   "Are you clean? Tell me you're clean. Then tell me you're whole.",
+   "First: are you clean? Second: are you hurt? I know the order is wrong."
+  ],
+  "crash": [
+   "I came straight to the med tent. Don't sit up. I'm doing the talking.",
+   "Your helmet's cracked and you're smiling. I'll put the smile in the deck.",
+   "I told the medic I'm family. I'm family now. Lie still."
+  ],
+  "remote": {
+   "win": [
+    "The slide is done before you land. You're page one. Page one!",
+    "I woke an aide to tell him. He wasn't even angry. That's how good it was."
+   ],
+   "pod": [
+    "Good. Again. From there, from here, I don't care. Again.",
+    "Good. Again. I'm forwarding the photo to seat four with no comment."
+   ],
+   "pts": [
+    "We'll spin it from here. Steady, local, fast. Done.",
+    "Points abroad. We'll spin it into 'consistent'. It's a lovely word."
+   ],
+   "back": [
+    "I watched the stream. Call me. I only want your voice.",
+    "Are you all right? Don't fix the result. Fix your face, then call me."
+   ],
+   "dnf": [
+    "Are you clean? Tell me you're clean. I'll hold on the line.",
+    "Clean first, mon cœur. Then hurt. Then everything else."
+   ],
+   "crash": [
+    "I can't reach a med tent from Miami. Call me from yours.",
+    "Your helmet on a replay. My heart in my mouth. Call me."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "nadege_walk",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "e",
+   "at": "basin",
+   "label": "Nadège at the Basin",
+   "title": "The graffiti walk",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "night",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin in a marigold headwrap and cobalt blazer at the foot of the graffiti grandstand after dark, the lit skyline across the water behind her.",
+     "cap": "Nadège meets you at the fence with two phones and no small talk."
+    },
+    {
+     "bg": "basin",
+     "light": "night",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin climbs the grandstand's concrete steps under the work lights, one hand trailing along a wall of bright abstract graffiti.",
+     "say": [
+      [
+       "nadege",
+       "Thirty-five years, no racing. The county says liability. I say lobby."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "night",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin at the top of the grandstand under the work lights, arms wide toward the dark Basin and the lit skyline across the water, bangles shining.",
+     "say": [
+      [
+       "nadege",
+       "A vote in September. A race on this water. You, on a podium, in every slide."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "night",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin leans on the grandstand rail under the work lights, reading glasses on, one phone at her ear and the other buzzing in her blazer pocket.",
+     "say": [
+      [
+       "nadege",
+       "VOS Capital pays the permits. Your results pay the rest, in photographs."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vos_signed"
+       },
+       "say": [
+        [
+         "nadege",
+         "VOS pays my permits. Now they pay you too. Small world, mon cœur. Chrome world."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Count me in.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 6
+     },
+     "r": "\"Good. Smile more in the photographs. Less in the meetings.\""
+    },
+    {
+     "t": "\"Who's VOS?\"",
+     "tone": "honest",
+     "need": {
+      "noflag": "mia_vos_signed"
+     },
+     "fx": {
+      "t": 3
+     },
+     "r": "\"A fund with a chrome logo nobody can read. They pay on time. Mostly.\""
+    },
+    {
+     "t": "\"What does VOS want from you?\"",
+     "tone": "honest",
+     "need": {
+      "flag": "mia_vos_signed"
+     },
+     "fx": {
+      "t": 3
+     },
+     "r": "\"A clean face on a chrome slide. Mine since April. Yours since yesterday.\""
+    },
+    {
+     "t": "\"Why me?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Because you're cheap and you're from here. Both are rare, mon cœur.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_podium",
+   "leg": "L2",
+   "wd": [
+    2,
+    3,
+    4
+   ],
+   "slot": "e",
+   "at": "basin",
+   "label": "Nadège on the grandstand steps",
+   "title": "One podium",
+   "when": {
+    "notseen": "nadege_podium_call"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "night",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin on the grandstand steps under the work lights, a legal pad of blurred notes on her knee and a pen between her teeth.",
+     "cap": "Nadège has your whole season on a legal pad. One race has three circles."
+    },
+    {
+     "bg": "basin",
+     "light": "night",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin points her pen across the dark Basin toward the lit skyline, the legal pad balanced on her knee.",
+     "say": [
+      [
+       "nadege",
+       "The commissioners walk the site this week. In January they read results."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "night",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin taps her pen on the legal pad and smiles up at the camera from the grandstand step, work lights behind her headwrap.",
+     "say": [
+      [
+       "nadege",
+       "I need a podium in Pattaya, mon cœur. Top three. Then I have a slide."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Top three. Promise.\"",
+     "tone": "bold",
+     "fx": {
+      "promise": "nadege_pat",
+      "flag": "mia_nadege_pat",
+      "b": 3
+     },
+     "r": "\"Good. I'm writing it in pen. Pen is a contract.\""
+    },
+    {
+     "t": "\"I'll ride. No promises.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Fine. I'll promise for you. I'm better at it.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_podium_call",
+   "leg": "L2",
+   "wd": 4,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "title": "One podium",
+   "when": {
+    "notseen": "nadege_podium"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "You didn't come by the Basin, so the Basin calls you. Listen."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "I need a podium in Pattaya. Top three. The commission reads results in January."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Top three. Promise.\"",
+     "tone": "bold",
+     "fx": {
+      "promise": "nadege_pat",
+      "flag": "mia_nadege_pat",
+      "b": 3,
+      "cx": 1
+     },
+     "r": "\"Good. I'm writing it in pen. Pen is a contract.\""
+    },
+    {
+     "t": "\"I'll ride. No promises.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "cx": 1
+     },
+     "r": "\"Fine. I'll promise for you. I'm better at it.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_pat_kept",
+   "leg": "R2",
+   "wd": 7,
+   "ev": "post",
+   "remote": true,
+   "when": {
+    "flag": "mia_nadege_pat",
+    "res": {
+     "band": [
+      "win",
+      "pod"
+     ]
+    }
+   },
+   "title": "Pattaya",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "Slide twelve: you, Pattaya, a trophy. Promise kept. I'm framing the slide."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Told you.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 2,
+      "did": "nadege_pat",
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Send me the slide.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1,
+      "did": "nadege_pat",
+      "cx": 1
+     },
+     "r": "She sends forty. Slide twelve is the good one."
+    }
+   ]
+  },
+  {
+   "id": "nadege_pat_miss",
+   "leg": "R2",
+   "wd": 7,
+   "ev": "post",
+   "remote": true,
+   "when": {
+    "flag": "mia_nadege_pat",
+    "res": {
+     "band": [
+      "pts",
+      "back",
+      "dnf"
+     ]
+    }
+   },
+   "title": "Pattaya",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "No podium in Pattaya. I file it under 'learning'. Commissioners adore learning."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Sorry. I promised.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 1,
+      "cx": 1
+     },
+     "r": "\"You did. Now promise me Miami. I'll hold that one tighter.\""
+    },
+    {
+     "t": "\"Next one.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1,
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nadege_pitch",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "a",
+   "at": "marina",
+   "label": "Nadège at the boat show",
+   "title": "Eleven minutes",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin in a cobalt blazer and marigold headwrap among white boat-show tents on the docks, a rolled poster under one arm, plain glossy hulls behind.",
+     "cap": "Three county aides, one tent, eleven minutes. Nadège wants you beside her."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin leans toward the camera beside a white tent on the docks, speaking low, three aides with blank lanyards waiting behind her.",
+     "say": [
+      [
+       "nadege",
+       "Smile at the one in the bow tie. Ignore the clipboard. He's already ours."
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin unrolls a wordless poster of the Basin's graffiti grandstand for three aides under a white tent, gold bangles flashing.",
+     "say": [
+      [
+       "nadege",
+       "A grandstand, a September, and a rider from Hialeah. Pick your favourite."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stand beside her",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "spm": 2
+     },
+     "r": "The bow tie asks for your autograph. Nadège has a card ready for it."
+    },
+    {
+     "t": "Skip it for the show floor",
+     "tone": "cool",
+     "fx": {
+      "b": -2
+     },
+     "r": "Nadège pitches alone. She has before. She'll mention it."
+    }
+   ]
+  },
+  {
+   "id": "nadege_review",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "var": "nadege_rv",
+   "pri": 1,
+   "when": {
+    "flag": "mia_vos_signed",
+    "spon": "vos"
+   },
+   "title": "Renewal",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "Your review was today. VOS renews my backing on Friday. Same fund."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "They renew me when they love you. They love you clean, cheap and smiling."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "Or you cut them loose in public, and I find a new backer by September."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Keep VOS. Keep your backer.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1
+     },
+     "r": "\"Good. Practical. I hate practical. Thank you.\""
+    },
+    {
+     "t": "Cut ties with VOS in public",
+     "tone": "bold",
+     "need": {
+      "t": 50
+     },
+     "fx": {
+      "flag": "mia_vos_cut",
+      "b": 8,
+      "unspon": "vos",
+      "cx": 1
+     },
+     "then": [
+      {
+       "kind": "phone",
+       "who": [
+        [
+         "nadege",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "nadege",
+         "You crazy, beautiful privateer. Fine. I start calling banks at six."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Cut ties with VOS in public",
+     "tone": "bold",
+     "need": {
+      "tx": 49
+     },
+     "fx": {
+      "flag": "mia_vos_cut",
+      "b": -6,
+      "unspon": "vos",
+      "cx": 1
+     },
+     "then": [
+      {
+       "kind": "phone",
+       "who": [
+        [
+         "nadege",
+         "cold"
+        ]
+       ],
+       "say": [
+        [
+         "nadege",
+         "You cost me my backer. I hope your conscience pays permits."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadege_review_any",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "var": "nadege_rv",
+   "title": "Renewal",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "Sponsor review day. VOS reviewed me too. They asked about you."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "I said fast, local, clean. Two of those are on video. Keep the third true."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"It's true.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Two out of three?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Don't. My blood pressure has a slide of its own.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_bounce",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "title": "Bounced",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "VOS bounced me too. Permits, barges, insurance. Three cheques, one afternoon."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "The bond is due in September. I always find it. I'm tired, mon cœur."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "t": 50
+       },
+       "say": [
+        [
+         "nadege",
+         "The bond is due in September. My kitchen is on that bond, mon cœur."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Wire her $2,000",
+     "cost": 2000,
+     "tone": "sweet",
+     "fx": {
+      "b": 15,
+      "flag": "mia_nadege_loan",
+      "cx": 1
+     },
+     "then": [
+      {
+       "kind": "phone",
+       "who": [
+        [
+         "nadege",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "nadege",
+         "You did. I pay you back when the grandstand pays me. Small interest."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"I'm sorry. It's a bad summer.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"It is. You didn't offer a plan. I could kiss you for that.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_raid_cut",
+   "leg": "R7",
+   "wd": 3,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "var": "nadege_rd",
+   "pri": 2,
+   "when": {
+    "flag": "mia_vos_cut"
+   },
+   "title": "The tower",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "nadege",
+       "The tower's taped off. Blue light on the glass. My old backer is a crime scene."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "nadege",
+       "Tell me you cut ties. I know you did. Tell me again anyway."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I cut them in May. In public.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "cx": 1
+     },
+     "r": "\"In public. Good. Public is the only kind that counts in September.\""
+    },
+    {
+     "t": "\"Are you okay?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     },
+     "r": "\"No. Ask me again after the vote.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_raid_signed",
+   "leg": "R7",
+   "wd": 3,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "var": "nadege_rd",
+   "pri": 1,
+   "when": {
+    "flag": "mia_vos_signed"
+   },
+   "title": "The tower",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "cold"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "nadege",
+       "Federal tape on the lobby doors. My backer, your sponsor, one crime scene."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "nadege",
+       "Tell me you cut ties."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I didn't.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": -4,
+      "cx": 1
+     },
+     "then": [
+      {
+       "kind": "phone",
+       "who": [
+        [
+         "nadege",
+         "flat"
+        ]
+       ],
+       "tag": [
+        "raid"
+       ],
+       "say": [
+        [
+         "nadege",
+         "Okay. Thank you for the truth. Now we make the rest true before September."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"I cut them.\"",
+     "tone": "cool",
+     "fx": {
+      "lie": 1,
+      "secret": [
+       "nadege",
+       15,
+       "crime"
+      ],
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Good. Good.\" She says it twice, like she's writing it down."
+    }
+   ]
+  },
+  {
+   "id": "nadege_raid",
+   "leg": "R7",
+   "wd": 3,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "var": "nadege_rd",
+   "title": "The tower",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "nadege",
+       "They raided the VOS tower. My backer is a crime scene, mon cœur."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "nadege",
+       "Tell me you never touched their money. I need one clean name on my slides."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Never signed. Never touched it.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "cx": 1
+     },
+     "r": "\"Good. You're my cover slide now. Congratulations.\""
+    },
+    {
+     "t": "\"Did you?\"",
+     "tone": "bold",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     },
+     "r": "A long breath on the line. \"Ask me in person. Bring coffee.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_neglect",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "when": {
+    "flag": "mia_vos_signed",
+    "b": 60,
+    "tx": 35,
+    "notseen": [
+     "yanet_neglect",
+     "reese_neglect"
+    ]
+   },
+   "title": "The file",
+   "fx": {
+    "flag": "tr_case_tip",
+    "case": 10,
+    "spm": -10
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nadege",
+       "cold"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "nadege",
+       "The investigators on Vos came to my door. They asked for your sponsor file."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "nadege",
+       "A bond, a house, a rider who stopped calling back. I gave them the file."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Nadège. Why?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Because you weren't there to ask me not to.\""
+    },
+    {
+     "t": "Hang up",
+     "tone": "cool",
+     "fx": {
+      "b": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "nadege_vote_dirty",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_vote",
+   "pri": 9,
+   "when": {
+    "flag": "mia_vos_signed",
+    "noflag": [
+     "mia_vos_clean",
+     "mia_vos_cut"
+    ]
+   },
+   "title": "Item seven",
+   "fx": {
+    "flag": "mia_vote_fail"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "A white commission tent at the Basin's edge, five commissioners at a long table with blank name cards, Nadège Célestin at a lectern in her cobalt blazer.",
+     "cap": "Item seven. Nadège has forty slides and eleven minutes. She gets to slide nine."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "shot": "A grey-suited county attorney reads from a thick binder of blurred pages at the commission table, Nadège Célestin behind him at the lectern, glasses off.",
+     "cap": "The county attorney reads VOS Capital into the record. Then your contract."
+    },
+    {
+     "kind": "insert",
+     "insert": "contract",
+     "tag": [
+      "raid"
+     ],
+     "cap": "Your signature and the fund's, on one page. Seat four reads it twice."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "shot": "Nadège Célestin alone at the lectern in the emptying tent, gathering her papers, bangles still, the green Basin bright behind her.",
+     "say": [
+      [
+       "nadege",
+       "They didn't vote against racing, mon cœur. They voted against a chrome logo."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm sorry.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Sorry is a slide I don't have. Pack the trailer. St. Pete.\""
+    },
+    {
+     "t": "Help her carry the boxes",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "Forty slides fit in one box. She carries the box. You carry her phones."
+    }
+   ]
+  },
+  {
+   "id": "nadege_vote_ari",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_vote",
+   "pri": 5,
+   "when": {
+    "posx": 5,
+    "barsx": 2,
+    "flag": "mia_ari_buffer"
+   },
+   "title": "Item seven",
+   "fx": {
+    "flag": "mia_vote_pass"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "A white commission tent at the Basin's edge, five commissioners at a long table with blank name cards, Nadège Célestin at a lectern with a clicker.",
+     "cap": "Item seven. Nadège opens with your standings. Seat four finally looks up."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ],
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Ari Lozano at the public-comment microphone in the commission tent, field vest, mud on the knees, Nadège Célestin watching from the lectern beyond.",
+     "cap": "Ari takes the public mic, still muddy from the lap, and says yes to the race."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin at the lectern, reading glasses on, watching the commissioners raise their hands one at a time.",
+     "cap": "Ari sits down. Nadège doesn't breathe. The hands go up one at a time."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin laughing with her head back at the lectern, both phones forgotten on the table, the commission tent emptying behind her.",
+     "say": [
+      [
+       "nadege",
+       "Four to one, mon cœur! Seat four voted with the manatees."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hug her",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Bangles first. Then the hug. She's crying into your shoulder and pitching an aide."
+    },
+    {
+     "t": "\"Go thank Ari.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "bk": {
+       "ari": 2
+      }
+     },
+     "r": "\"I'll thank Ari with lunch. Fish. The one thing we agree on.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_vote_room",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_vote",
+   "pri": 3,
+   "when": {
+    "posx": 5,
+    "barsx": 2,
+    "b": 60
+   },
+   "title": "Item seven",
+   "fx": {
+    "flag": "mia_vote_pass"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "A white commission tent at the Basin's edge, five commissioners at a long table with blank name cards, Nadège Célestin at the lectern holding only a clicker.",
+     "cap": "Item seven. No scientist, no film star. Nadège and a clicker."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin at the lectern facing the commission table, one finger raised, then two, then three, gold bangles catching the light.",
+     "say": [
+      [
+       "nadege",
+       "A grandstand. A September. A rider who keeps showing up."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin turns from the lectern toward the camera and points, smiling, the five commissioners watching from their long table.",
+     "say": [
+      [
+       "nadege",
+       "Stand up, mon cœur. Let them see your face. That's slide forty."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin laughing with her head back beside the lectern, both phones forgotten on the table, the tent emptying behind her.",
+     "say": [
+      [
+       "nadege",
+       "Three to two. I didn't need the manatees. Don't tell Ari."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hug her",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Bangles first. Then the hug. She smells of coffee and victory."
+    },
+    {
+     "t": "\"That was all you.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"It was us. I did the talking. You did the standing. Standing is hard.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_vote",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_vote",
+   "title": "Item seven",
+   "fx": {
+    "flag": "mia_vote_fail"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "A white commission tent at the Basin's edge, five commissioners at a long table with blank name cards, Nadège Célestin at the lectern beside a stack of binders.",
+     "cap": "Item seven. Nadège has forty slides. The commission has a parking study."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Nadège Célestin at the lectern listening, reading glasses on, while a commissioner at the long table speaks into a microphone.",
+     "cap": "Seat four asks one question. Nadège answers it. He was asking someone else.",
+     "v": [
+      {
+       "when": {
+        "bars": 3
+       },
+       "cap": "Seat four reads the marine unit's log aloud. Light bars. {mynum}."
+      },
+      {
+       "when": {
+        "pos": 6
+       },
+       "cap": "Seat four reads the standings aloud. Sixth or worse fills no grandstand."
+      },
+      {
+       "when": {
+        "flag": "mia_ari_withdrew",
+        "noflag": "mia_ari_buffer"
+       },
+       "cap": "Seat four reads Ari's letter into the record. It says no, with footnotes."
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "shot": "Nadège Célestin at the lectern with her reading glasses off, pinching the bridge of her nose as the commissioners gather their papers.",
+     "say": [
+      [
+       "nadege",
+       "Two to three. They'll call it a parking decision. It was a parking decision."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin steps out of the white tent toward the camera, a box of binders on her hip, the graffiti grandstand bright behind her.",
+     "say": [
+      [
+       "nadege",
+       "St. Pete, mon cœur. Pack the trailer. I'll find us a party."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Next September.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Next September. Say it to the commission. Say it every day.\""
+    },
+    {
+     "t": "Carry the binders for her",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "Forty slides fit in one box. She lets you carry it. That's new."
+    }
+   ]
+  },
+  {
+   "id": "mia_res_sp_top",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "stpier",
+   "var": "mia_res",
+   "pri": 9,
+   "when": {
+    "flag": "mia_vote_fail",
+    "res": {
+     "band": [
+      "win",
+      "pod"
+     ]
+    }
+   },
+   "title": "The home round, away",
+   "scene": [
+    {
+     "bg": "stpier",
+     "light": "day",
+     "shot": "The St. Pete pier paddock in late golden light, white canopies coming down, a podium step loaded onto a trailer, flat grey-green water beyond.",
+     "cap": "A podium in St. Pete. The trophy's real. The water isn't yours.",
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "cap": "You win the home round four hours from home."
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "shot": "Nadège Célestin alone in the empty graffiti grandstand at the Basin in golden light, her face lit by a phone held low, one hand over her mouth.",
+     "cap": "In Miami, Nadège watches on a phone, alone in the grandstand she meant to fill."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "I watched it in our grandstand. Alone, like a crazy woman. Beautiful."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "nadege",
+         "You won it in the wrong bay. Next September you win it in ours."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "stpier",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela in a floral housedress and cardigan on a folding chair on the St. Pete pier, a cooler by her slippers, waving toward the camera.",
+     "say": [
+      [
+       "chela",
+       "Four hours in Yanet's car for this. Worth it. Don't tell her I said worth it."
+      ]
+     ]
+    },
+    {
+     "bg": "stpier",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, on the St. Pete pier in late golden light, open silk shirt, gold bracelet, an unlit cigar, looking out at the water.",
+     "say": [
+      [
+       "rafael",
+       "St. Pete. A long way to come for somebody else's water."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "You beat my seven on somebody else's pier. Nobody in Miami saw it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "The seven likes this pier. Maybe we move the whole thing here."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Call Nadège again from the trailer",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "cx": 1
+     },
+     "r": "She picks up on the first ring and doesn't pitch you anything for ten minutes."
+    },
+    {
+     "t": "Send her a photo of the trophy",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "She forwards it to all five commissioners. Caption: next September."
+    }
+   ]
+  },
+  {
+   "id": "mia_res_sp",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "stpier",
+   "var": "mia_res",
+   "pri": 8,
+   "when": {
+    "flag": "mia_vote_fail"
+   },
+   "title": "The home round, away",
+   "scene": [
+    {
+     "bg": "stpier",
+     "light": "day",
+     "shot": "The St. Pete pier paddock in late golden light, canopies sagging, crews loading trailers, gulls lined up along the rail.",
+     "cap": "St. Pete. Somebody else's pier, somebody else's gulls. The home round, away."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin in the empty graffiti grandstand at the Basin in golden light, a phone's glow on her face, reading glasses pushed up into her headwrap.",
+     "cap": "In Miami, Nadège watches the stream alone in the grandstand that lost the vote."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "I watched every lap from our grandstand. The Basin was very quiet with me."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "nadege",
+         "I watched you stop. Then I watched the empty water here a while."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "stpier",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela in a floral housedress and cardigan on a folding chair on the St. Pete pier, unwrapping foil from a plate of croquetas in late light.",
+     "say": [
+      [
+       "chela",
+       "St. Pete has no coffee window. Barbarians. Eat something."
+      ]
+     ]
+    },
+    {
+     "bg": "stpier",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, walks the St. Pete pier toward the parking lot in late golden light, silk shirt, cream trousers, unlit cigar.",
+     "say": [
+      [
+       "rafael",
+       "A long drive for a short day."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Ahead of my seven. On a pier. In St. Pete. Write it down nowhere."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_northwake",
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "A factory ski, and still behind the seven. Even on a pier."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Privateers. Even on a pier."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Call Nadège again from the trailer",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     },
+     "r": "\"Next September,\" she says, before hello."
+    },
+    {
+     "t": "Drive home with Chela",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "chela": 3
+      }
+     },
+     "r": "Four hours. Chela narrates every exit. Yanet turns the radio up."
+    }
+   ]
+  },
+  {
+   "id": "mia_res_win",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "Thirty-six years",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, silk shirt, rises from the front row in low golden light, leaving his unlit cigar on the concrete bench.",
+     "say": [
+      [
+       "rafael",
+       "Thirty-six years, and they give it to a privateer. I'll read about it."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_northwake"
+       },
+       "say": [
+        [
+         "rafael",
+         "Thirty-six years, and they give it to Northwake's second rider."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels at the pit fence below the grandstand in golden light, helmet under one arm, nodding once toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Home water, and you took it. Enjoy it. I'm writing it down."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "shot": "Nadège Célestin alone high in the empty graffiti grandstand in low golden light, reading glasses in one hand, wiping her eyes, two phones face down beside her.",
+     "cap": "Rafael left before the podium. Up in the empty grandstand, Nadège cries alone."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela in a floral housedress and cardigan at the foot of the grandstand in golden light, a cooler at her slippers, pointing up the concrete steps.",
+     "say": [
+      [
+       "chela",
+       "Go up to her. Thirty-six years she waited. My knees don't do stairs."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_flood"
+       },
+       "say": [
+        [
+         "chela",
+         "Go up to her. My roof is gone and I'm happy anyway. Go, before I remember."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin laughing through tears high in the grandstand, marigold headwrap bright in the low sun, gold bangles on her wrist, the Basin gold below.",
+     "say": [
+      [
+       "nadege",
+       "Thirty-six years, mon cœur. I was fourteen, three rows up. Don't look at me."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin sits on the warm concrete step with her phones still face down, looking out over the Basin as the canopies come down below.",
+     "say": [
+      [
+       "nadege",
+       "Tomorrow I sell next September. Right now nobody gets pitched. Not even you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with her",
+     "tone": "sweet",
+     "fx": {
+      "b": 5
+     },
+     "r": "Neither of you says anything until the work lights come on."
+    },
+    {
+     "t": "Leave her the grandstand",
+     "fx": {
+      "t": 2
+     },
+     "r": "Halfway down the steps you hear her laugh. Then she starts pitching someone."
+    }
+   ]
+  },
+  {
+   "id": "mia_res_pod_nico",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "pri": 6,
+   "when": {
+    "res": {
+     "band": "pod"
+    },
+    "behind": "nico",
+    "romo": {
+     "nico": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "title": "On the box at home",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin at the Basin's edge among folding canopies in golden light, a phone at each ear, laughing.",
+     "cap": "Nadège is on two calls at once. Both of them are about next September."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin lowers both phones and turns toward the camera at the water's edge in golden light, bangles sliding down her wrists.",
+     "say": [
+      [
+       "nadege",
+       "Behind the Altamar crowd's darling, but on the box. In my water. I'll sell it."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, open silk shirt, lifting Nico Altamar in a crimson-and-chrome race suit onto his shoulders by the podium canopy in golden light.",
+     "cap": "Rafael carries the seven on his shoulders to the canopy. He doesn't look at you."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels on the podium steps in golden light, a trophy in one hand, looking down toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Look up. Higher. That's where the good step is."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela in a floral housedress at the grandstand rail in golden light, the domino elders beside her, fanning herself with a few dollar bills.",
+     "say": [
+      [
+       "chela",
+       "Eleven dollars from the domino table! On you. The elders want a recount."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_flood"
+       },
+       "say": [
+        [
+         "chela",
+         "Eleven dollars from the window. That's one shingle. One. I'll take it."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Put it in the deck.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Slide one. It was always going to be slide one.\""
+    },
+    {
+     "t": "\"Slide one is the crowd.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "She writes it on her wrist in eyeliner. \"Fine. Slide two is you.\""
+    }
+   ]
+  },
+  {
+   "id": "mia_res_pod",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "On the box at home",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin at the Basin's edge among folding canopies in golden light, a phone at each ear, laughing.",
+     "cap": "Nadège is on two calls at once. Both of them are about next September.",
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "cap": "Ahead of Nico, at home. Nadège is on two calls, both about next September."
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin lowers both phones and turns toward the camera at the water's edge in golden light, bangles sliding down her wrists.",
+     "say": [
+      [
+       "nadege",
+       "A podium in my water. It happened. That's the win."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nadege",
+         "Behind the Altamar crowd's darling, but on the box. In my water. I'll sell it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, open silk shirt, holds a hand out toward the camera by the podium canopy, eyes on something past it.",
+     "cap": "Rafael Altamar shakes your hand. His eyes are on the top step.",
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "cap": "Rafael shakes your hand without looking at you. Not once."
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Good ride. The seven was better. Give your grandmother my regards."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels on the podium steps in golden light, a trophy in one hand, looking down toward the camera.",
+     "say": [
+      [
+       "nico",
+       "A box at home. Don't get used to the view."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "You beat me on my water. I'll be hearing about it at dinner."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Look up. Higher. That's where the good step is."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela in a floral housedress at the grandstand rail in golden light, the domino elders beside her, fanning herself with a few dollar bills.",
+     "say": [
+      [
+       "chela",
+       "Eleven dollars from the domino table! On you. The elders want a recount."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_flood"
+       },
+       "say": [
+        [
+         "chela",
+         "Eleven dollars from the window. That's one shingle. One. I'll take it."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Put it in the deck.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Slide one. It was always going to be slide one.\""
+    },
+    {
+     "t": "\"Slide one is the crowd.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "She writes it on her wrist in eyeliner. \"Fine. Slide two is you.\""
+    }
+   ]
+  },
+  {
+   "id": "mia_res_pts",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The crowd stays",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "shot": "The graffiti grandstand in golden light, still half full, people lingering on the warm concrete steps with coolers and paper fans.",
+     "cap": "Nobody leaves. Half the city sits on the old steps with coolers.",
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "cap": "Points, and ahead of Nico. The crowd stays anyway, like the place is theirs."
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Nico's night. The ones who stayed are chanting a seven."
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin on the grandstand steps in golden light, one phone at her ear, the other held up to record the lingering crowd.",
+     "say": [
+      [
+       "nadege",
+       "Look at them. Nobody bought a ticket to leave. That's my opening slide."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, in the grandstand's front row in golden light, unlit cigar, opera playing faintly from a small speaker on the bench beside him.",
+     "say": [
+      [
+       "rafael",
+       "Home water is hard water. Ask anybody who raced it in eighty-five."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_northwake",
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "You beat the seven with Northwake's money. Don't make a habit of it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_northwake",
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "A factory ski. Still behind the seven."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "You beat the seven on a privateer's budget. Don't make a habit of it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Privateers."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels leaning on the grandstand rail in golden light, helmet hanging from two fingers, half a smile toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Points. Everybody gets points. Not everybody gets a crowd."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Ahead of me. Don't say it. I can see you about to say it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Nice ride. From up front it looked very brave."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela in a floral housedress on a folding chair by the grandstand in golden light, lifting the lid of a cooler packed with foil plates.",
+     "say": [
+      [
+       "chela",
+       "Sit. There's rice in here. Rice doesn't care where you finished."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_flood"
+       },
+       "say": [
+        [
+         "chela",
+         "Sit. The cousins cooked. Their rice is dry. Don't tell them."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay with the crowd",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "Nadège takes a photograph of you with a stranger's cooler. Slide two."
+    },
+    {
+     "t": "Help Chela with the cooler",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "chela": 2
+      }
+     },
+     "r": "Chela feeds three rows of strangers. Every stranger gets rice."
+    }
+   ]
+  },
+  {
+   "id": "mia_res_back",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "Next year",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "shot": "Fans filing down the graffiti grandstand's steps in golden light, a few plain crimson flags still waving near the top.",
+     "cap": "The grandstand empties slowly. Somebody up top is still waving crimson.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "The grandstand chants a seven. Nico's number. Not yours."
+      },
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "cap": "At least you beat Nico. Up top, somebody waves crimson anyway."
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "shot": "Nadège Célestin sitting on a cooler at the water's edge in golden light, reading glasses off, pinching the bridge of her nose.",
+     "say": [
+      [
+       "nadege",
+       "Next year. When we're back here next year, you start from the front."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, walks along the grandstand in golden light, silk shirt, cigar unlit, glancing back over his shoulder with a small smile.",
+     "say": [
+      [
+       "rafael",
+       "My seven learned this water at six. Money teaches faster than heart."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Behind everybody, ahead of the seven. The seven and I will talk."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels walking past the pit fence in golden light, helmet under one arm, glancing back toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Rough one. The Basin bites the locals hardest."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Behind everybody but me. Don't. Not one word."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Hear that? My number. You'll get used to it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela in a floral housedress at the foot of the grandstand in golden light, holding a foil-covered plate out toward the camera.",
+     "say": [
+      [
+       "chela",
+       "Eat this now. You can be sad later, on a full stomach."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_flood"
+       },
+       "say": [
+        [
+         "chela",
+         "Eat. My kitchen is wet, the cousins' is dry. Dry kitchen, good croquetas."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with Nadège",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Don't apologise. I'll put the crowd in the deck. Crowds don't check results.\""
+    },
+    {
+     "t": "Go and load the trailer",
+     "tone": "cool",
+     "fx": {
+      "t": 1
+     },
+     "r": "Nadège waves without looking up. She's already drafting next year."
+    }
+   ]
+  },
+  {
+   "id": "mia_res_dnf",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "pri": 5,
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "No finish at home",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin under a half-lowered pit canopy at the Basin's edge in golden light, a clipboard of blurred figures in one hand, both phones silent.",
+     "cap": "No finish at home. The canopy's half down. Nadège stays under it anyway.",
+     "v": [
+      {
+       "when": {
+        "sto": {
+         "reese": 2
+        }
+       },
+       "cap": "No finish at home. Reese beat everyone to the med tent. Nadège waits out here."
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "shot": "Nadège Célestin sitting on an upturned crate under the canopy in golden light, glasses pushed up into her headwrap, looking toward the camera.",
+     "say": [
+      [
+       "nadege",
+       "I promised the commission a finish. I'll give them a story. I'm good at stories."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar passes the canopy in golden light in a silk shirt and cream trousers, unlit cigar, not hiding a small smile.",
+     "say": [
+      [
+       "rafael",
+       "Bad luck. In my experience, luck is a budget."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels pausing by the half-lowered canopy in golden light, helmet in hand, looking toward the camera without a grin.",
+     "say": [
+      [
+       "nico",
+       "Bad luck, {mynum}. I mean it. Mostly."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "I'd stay, but they want me on the box. Rain check."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela in a floral housedress lighting a small candle in a glass jar on a cooler lid under the canopy, golden light.",
+     "say": [
+      [
+       "chela",
+       "One candle for the engine. Don't laugh. The engine needs it more than you."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_flood"
+       },
+       "say": [
+        [
+         "chela",
+         "Last candle from the house. The rest floated. This one is for you."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Tell them the story.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Chapter one: the local rider broke down in front of everybody and came back. Next year.\""
+    },
+    {
+     "t": "\"Leave the engine out of it.\"",
+     "tone": "funny",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"The engine is the hero of chapter two. Trust me.\""
+    }
+   ]
+  },
+  {
+   "id": "nadege_race",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "basin",
+   "var": "mia_res",
+   "title": "It happened here",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Nadège Célestin alone at the Basin's edge in low golden light, looking up at the empty graffiti grandstand, both phones in one hand.",
+     "cap": "The canopies come down. Nadège stands looking up at the grandstand a long time."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nadege",
+       "up"
+      ]
+     ],
+     "shot": "Nadège Célestin turns toward the camera at the water's edge in golden light, smiling, her marigold headwrap bright against the grey concrete.",
+     "say": [
+      [
+       "nadege",
+       "Racing here, people on those steps. Whatever the sheet says, it happened."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela on a folding chair by the grandstand in golden light, a cooler beside her, beckoning toward the camera with both hands.",
+     "say": [
+      [
+       "chela",
+       "Come. Sit. Whatever it was, it's done, and there's pork."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mia_vote_pass"
+   },
+   "x": "Next September is on the calendar. The Basin is a race venue again.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Nadège sells the grandstand twice over and keeps the front row for Chela.",
+     "Her new deck opens on one slide: you, on her water, in September."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_vote_fail",
+    "st": 2
+   },
+   "x": "A party anyway: the grandstand fills with no permit, and nobody stops it.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Coolers, a borrowed speaker, a brass band from somebody's cousin.",
+     "\"Next September,\" Nadège tells the night guard. He believes her. So do you."
+    ]
+   }
+  },
+  {
+   "x": "The bond is called. Nadège moves in with her sister and starts again.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "Her sister's guest room, a folding desk, two phones on the windowsill.",
+     "She's already pitching a harbour festival. Every sentence starts with 'when'."
+    ]
+   }
+  }
+ ]
+}

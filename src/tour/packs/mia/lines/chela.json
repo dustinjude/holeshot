@@ -1,0 +1,3182 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Look who remembers the address!",
+    "Mi vida! You got thin. Sit, sit.",
+    "I was just telling the saint about you. Mostly good things.",
+    {
+     "x": "Back already? The elders will think you miss them.",
+     "at": "window"
+    },
+    {
+     "x": "Your phone rang at my table and you ate. That's how I raised you.",
+     "when": {
+      "flag": "mia_marlo_buzzed",
+      "leg": "L0"
+     }
+    }
+   ],
+   "flat": [
+    "Did you eat today? Don't lie. I can see your face.",
+    "Shoes off. I just did the floor.",
+    "Stand up straight. You look like a question mark.",
+    {
+     "x": "Colada's three dollars. For you, three dollars.",
+     "at": "window"
+    },
+    {
+     "x": "Take the trash out on your way in. Yes, on your way in.",
+     "at": "casa"
+    },
+    {
+     "x": "Marlo's coming to dinner. I'm making the good beans. Not for you.",
+     "when": {
+      "flag": "mia_marlo_sunday",
+      "leg": "L0"
+     }
+    }
+   ],
+   "down": [
+    "Sit. My knees are talking today.",
+    "The house makes noises now. Old houses. Old women.",
+    {
+     "x": "Rain on the roof all night. I counted the drips.",
+     "at": "casa"
+    }
+   ],
+   "cold": [
+    "So you're alive. Nobody told me.",
+    "Two weeks. Not one phone call. I have a phone. It rings.",
+    "Eat first. Then I'll be angry."
+   ]
+  },
+  "1": {
+   "up": [
+    "Corazón! You smell like gasoline. Good. It means work.",
+    "I won six dollars at dominoes. Don't tell the priest.",
+    {
+     "x": "The elders say you're fast. I say you're late. Both true.",
+     "at": "window"
+    },
+    {
+     "x": "Dale, sit. The pot has been waiting longer than me.",
+     "at": "casa"
+    },
+    {
+     "x": "Your phone rang at my table and you ate. That's how I raised you.",
+     "when": {
+      "flag": "mia_marlo_buzzed",
+      "leg": "L0"
+     }
+    }
+   ],
+   "flat": [
+    "Did you eat? That's not an answer. That's a shrug.",
+    "Your hair. What happened. No, don't tell me.",
+    {
+     "x": "One colada. Share it. You're shaking already.",
+     "at": "window"
+    },
+    {
+     "x": "Hold this. Don't drop it. It's older than you.",
+     "at": "casa"
+    },
+    {
+     "x": "Marlo's coming to dinner. I'm making the good beans. Not for you.",
+     "when": {
+      "flag": "mia_marlo_sunday",
+      "leg": "L0"
+     }
+    }
+   ],
+   "down": [
+    "My hands are bad today. Thread the needle for me.",
+    "I had the dream about the water again. Don't ride tonight.",
+    "Sit with me. You don't have to talk."
+   ],
+   "cold": [
+    "You missed my table. The rice didn't miss you.",
+    "I'm not angry. I'm quiet. It's worse.",
+    "Sit there. No, there. Where I can see you."
+   ]
+  },
+  "2": {
+   "up": [
+    "There's my favourite disaster!",
+    "I told the whole street you'd come. Now I owe nobody money.",
+    {
+     "x": "Pastelitos. Guava. Don't count them, I counted them.",
+     "at": "window"
+    },
+    {
+     "x": "Hap left a fish on the step. Come help me hate it.",
+     "at": "casa"
+    },
+    {
+     "x": "You promised me a roof. I'm telling everyone. Everyone.",
+     "when": {
+      "flag": "mia_roof_promise"
+     }
+    },
+    {
+     "x": "I brought croquetas for the whole grandstand. Don't look at me. Race.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Eat. We'll talk after. Or not. Eat.",
+    "Your shirt has a hole. Leave it on the chair.",
+    "You're too thin, Rory's too thin, Yanet's too thin. I'm surrounded.",
+    {
+     "x": "Brito asked about your hull. I said it floats. That's all I know.",
+     "at": "window"
+    }
+   ],
+   "down": [
+    {
+     "x": "The insurance people sent another letter. I used it under the pot.",
+     "when": {
+      "seen": "chela_letter"
+     }
+    },
+    "You look tired. Racers die tired. Sleep.",
+    {
+     "x": "I lit two candles. One for you, one for the roof.",
+     "at": "casa"
+    },
+    {
+     "x": "Every dime on you this week. I'm not superstitious. Shut up.",
+     "at": "window"
+    }
+   ],
+   "cold": [
+    "I heard things at the window. I don't believe them. Tell me not to.",
+    "Sit. Not that chair. That chair is for people who call.",
+    "Your face says you did something. Your mouth better say it too.",
+    {
+     "x": "The billboard man. Every morning on the bus. His teeth.",
+     "when": {
+      "flag": "mia_vos_signed",
+      "leg": [
+       "L7",
+       "R8"
+      ]
+     }
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "Corazón! Turn around. Okay, stop, you're showing off.",
+    "I put your name in at church. Twice. God knows you by now.",
+    "Eat first, then tell me everything, then eat again.",
+    "Sit, sit. I'm so happy I could hit you.",
+    {
+     "x": "The window paid out on you. The elders want a rematch with God.",
+     "at": "window"
+    },
+    {
+     "x": "The mango's heavy this year. Take a bag for Rory.",
+     "at": "casa",
+     "when": {
+      "leg": [
+       "L7",
+       "R8"
+      ]
+     }
+    },
+    {
+     "x": "Dry. Not a drop. When it rains I sit inside just to hear it not leak.",
+     "when": {
+      "flag": "mia_roof_paid"
+     }
+    },
+    {
+     "x": "Your friend in the sunglasses brought the ham bread again. I like that one.",
+     "when": {
+      "flag": "mia_vale_noche"
+     }
+    },
+    {
+     "x": "Croquetas for the grandstand, flan for the pits. Go win something.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Did you eat? Good. Eat again.",
+    "Your posture. Your hair. Your phone. Okay, now hello.",
+    "Armando would have liked you. He liked trouble.",
+    "Take your shoes off, give me your shirt, sit down, tell me nothing.",
+    {
+     "x": "Twelve dimes on you this morning. The elders say I'm sentimental.",
+     "at": "window"
+    },
+    {
+     "x": "Help me with the shutters later. Not now. Later. Eat now.",
+     "at": "casa"
+    },
+    {
+     "x": "Marlo brings flan now. From a store. I forgive it.",
+     "when": {
+      "flag": "mia_marlo_sunday",
+      "leg": [
+       "L4",
+       "L7",
+       "R8"
+      ]
+     }
+    },
+    {
+     "x": "The roof. You promised at my table. I don't forget tables.",
+     "when": {
+      "flag": "mia_roof_promise"
+     }
+    }
+   ],
+   "down": [
+    "The radio says a storm. The radio always says a storm.",
+    "Hold my hand a minute, mi cielo. My hand, not my purse.",
+    {
+     "x": "I keep counting the money in my head. It doesn't get bigger.",
+     "at": "casa"
+    },
+    {
+     "x": "Nobody wants to play today. They all want to talk about you.",
+     "at": "window"
+    },
+    {
+     "x": "Kendall is nice. Everybody says. Kendall is nice.",
+     "when": {
+      "flag": "mia_roof_flood"
+     }
+    }
+   ],
+   "cold": [
+    "I know what you did. I don't know what it is yet. But I know.",
+    "You come here with that face and you think I won't see it?",
+    "Eat. I'm too angry to watch you be hungry.",
+    {
+     "x": "The tin was for your funeral. Don't make me use it early.",
+     "when": {
+      "flag": "mia_chela_tin"
+     }
+    },
+    {
+     "x": "Yanet closed my shutters alone. In the rain. Alone.",
+     "when": {
+      "flag": "mia_duel_rode"
+     }
+    }
+   ]
+  },
+  "-1": {
+   "up": [
+    "You came. Sit. I'm not talking to you, but sit.",
+    "There's rice. I didn't make it for you. Eat it anyway.",
+    "I'm in a good mood today. Don't ruin it.",
+    {
+     "x": "The domino men asked about you. I said you moved away.",
+     "at": "window"
+    },
+    {
+     "x": "The saint asked about you too. I said the same thing.",
+     "at": "casa"
+    }
+   ],
+   "flat": [
+    "Plate's on the stove.",
+    "I have nothing to say to you. The rice has plenty.",
+    "Yanet tells me everything. So I know everything.",
+    {
+     "x": "The window is for paying customers. Three dollars.",
+     "at": "window"
+    }
+   ],
+   "down": [
+    "I lit a candle for you. I didn't say which kind.",
+    "Sit if you want. I'm praying, not talking.",
+    "I raised you. I don't know who raised this.",
+    {
+     "x": "Your old room is a sewing room now. Don't look.",
+     "at": "casa"
+    }
+   ],
+   "cold": [
+    "The door works the same as always. Both ways.",
+    "Eat. Then go.",
+    "You don't get corazón today. You get rice.",
+    {
+     "x": "I put your plate down. That's all you get.",
+     "at": "casa"
+    },
+    {
+     "x": "The whole window has ears. Lower your voice or go.",
+     "at": "window"
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "chela_c_book",
+   "ask": "Ask how the dime book works",
+   "st": 0,
+   "line": "Dimes on your motos. Podium pays three to one. Nobody cheats a widow.",
+   "opts": [
+    {
+     "t": "Who's winning?",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "Chela is winning. Chela is always winning."
+    },
+    {
+     "t": "Is this even legal, Chela?",
+     "tone": "honest",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"It's dimes. The priest plays on Thursday.\""
+    },
+    {
+     "t": "Put me down for ten",
+     "cost": 10,
+     "fx": {
+      "pmood": 3,
+      "b": 1
+     },
+     "r": "She writes it in pencil. In case you lose."
+    }
+   ]
+  },
+  {
+   "id": "chela_c_machine",
+   "ask": "Ask about the sewing machine",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Seventeen. One suitcase, one sewing machine, no English. The machine talked.",
+   "opts": [
+    {
+     "t": "Tell me the rest",
+     "tone": "honest",
+     "fx": {
+      "know": 1,
+      "t": 3
+     },
+     "r": "Forty years of wedding dresses in a back room in Hialeah."
+    },
+    {
+     "t": "Let her get back to work",
+     "fx": {
+      "b": 3
+     },
+     "r": "She hands you a pin cushion. You are now working."
+    }
+   ]
+  },
+  {
+   "id": "chela_c_roof",
+   "ask": "Ask who built the house",
+   "st": 2,
+   "when": {
+    "t": 50
+   },
+   "line": "Armando and his brothers, 1971. The roof was the last thing he touched. Eat.",
+   "opts": [
+    {
+     "t": "Don't change the subject. Tell me.",
+     "tone": "honest",
+     "fx": {
+      "know": 2,
+      "t": 4
+     }
+    },
+    {
+     "t": "Let her change the subject",
+     "fx": {
+      "b": 2
+     },
+     "r": "The subject is now beans. It stays beans."
+    }
+   ]
+  },
+  {
+   "id": "chela_c_season",
+   "ask": "Ask what she thinks of the season",
+   "st": 0,
+   "line": "Nine countries to go round in circles. I go round in circles here for free.",
+   "opts": [
+    {
+     "t": "\"I'm going to win it.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 2
+     },
+     "r": "She crosses herself. Then she crosses you."
+    },
+    {
+     "t": "\"I'm scared, Chela.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "She doesn't answer. She makes you a plate."
+    },
+    {
+     "t": "\"Come to a race.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"The one at home. I don't fly. God didn't ask me to.\""
+    }
+   ]
+  },
+  {
+   "id": "chela_c_hap",
+   "ask": "Ask why she feeds Hap",
+   "st": 1,
+   "line": "A criminal, a liar, the best sailor I ever saw. Take him this plate.",
+   "opts": [
+    {
+     "t": "Take Hap the plate",
+     "fx": {
+      "b": 1,
+      "bk": {
+       "hap": 3
+      }
+     },
+     "r": "Hap eats it standing up, like it's evidence."
+    },
+    {
+     "t": "\"Forty years of this?\"",
+     "tone": "funny",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Forty years. Because nobody else does.\""
+    }
+   ]
+  },
+  {
+   "id": "chela_c_sorry",
+   "ask": "Bring pastelitos and say sorry",
+   "st": -1,
+   "line": "Sorry. In my house we say it with our mouth full. Sit.",
+   "opts": [
+    {
+     "t": "Hand her the box",
+     "cost": 12,
+     "fx": {
+      "t": 6,
+      "b": 2
+     },
+     "r": "She eats one before she forgives you. Then she forgives you."
+    },
+    {
+     "t": "Sit, and say it properly",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "She lets you finish. Then she makes you say it again, slower."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Mm-hm. And then? Eat while you talk.",
+    "You see? I said this. I said this in March."
+   ],
+   "flat": [
+    "I'm listening. I'm also cooking. I can do two things.",
+    "Go on. Faster. The rice."
+   ],
+   "down": [
+    "Tell me slowly. I have nowhere to be but here.",
+    "Okay. Okay. Hold my hand while you say it."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Stop. My heart. Stop. Again.",
+    "Funny. You get that from me. Not the face. The mouth."
+   ],
+   "flat": [
+    "That's funny. Now carry this pot.",
+    "I'll laugh later. I'm busy now."
+   ],
+   "down": [
+    "Don't make me laugh. My back.",
+    "Ay. You're trying. I see you trying."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Seven dollars! Your fault. The elders are furious with me.",
+   "I lit candles to every saint I know. All of them worked. Every one.",
+   "I can't talk. I'm crying. Did you eat? I'm crying."
+  ],
+  "pod": [
+   "I told the whole window. Twice. Some of them three times.",
+   "A podium! I'm making flan. Don't argue with flan."
+  ],
+  "pts": [
+   "Did you eat?",
+   "Points. Good. Points are something. Did you eat?"
+  ],
+  "back": [
+   "Did you eat? Then nothing else matters tonight.",
+   "Did you eat? Eat. Then sleep. Then we'll see."
+  ],
+  "dnf": [
+   "The saint for travellers, for lost things, for engines. I asked them all.",
+   "You're whole? Arms, legs, face? Then the machine can go to hell."
+  ],
+  "crash": [
+   "Talk to me. Your voice, now. Good. Thank God. Now I'm furious.",
+   "I watched you go in the water and I died. I'm dead. Call me back."
+  ],
+  "remote": {
+   "win": [
+    "You won? The window is screaming. I can't hear you. I'm screaming too.",
+    "The elders owe me money and they're paying in dimes. Slowly. Your fault."
+   ],
+   "pod": [
+    "A podium! I told everyone. The rooster knows.",
+    "Third, second, I don't care. A box! You stood on a box!"
+   ],
+   "pts": [
+    "Points. Good. The elders say it's a start. For once they're right.",
+    "Yanet says points are money. Money is food. Eat."
+   ],
+   "back": [
+    "Bad day. I don't care about days. The saint and I will talk.",
+    "The water was rude to you. Forget the water. Come home."
+   ],
+   "dnf": [
+    "Tell me you're not hurt. Don't lie on the phone. I can hear lying.",
+    "Four candles. Four saints. Tell me you're in one piece."
+   ],
+   "crash": [
+    "I saw it on Yanet's phone. Talk. Say anything. Okay. Now I'm angry.",
+    "I'm getting on a plane. I don't fly. I'm getting on a plane."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "chela_book",
+   "leg": "L0",
+   "wd": [
+    3,
+    5
+   ],
+   "slot": "m",
+   "at": "window",
+   "label": "Chela's dime book",
+   "scene": [
+    {
+     "bg": "window",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at a domino table in the shade beside the coffee window, morning, a small spiral notebook open, reading glasses on their beaded chain.",
+     "cap": "The domino table has a new game this week. It's you."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Old men around a domino table on Calle Ocho, morning, dropping dimes into a plain unlabelled tin can while Chela writes in a notebook.",
+     "cap": "Dimes on your Doha weekend. Chela holds the book. Nobody holds Chela."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela leaning across the domino table toward the camera in morning shade, tapping a notebook with her pen, eyebrows up.",
+     "say": [
+      [
+       "chela",
+       "Three to one you make the podium. I put five dollars against you. For luck."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Twenty on yourself",
+     "cost": 20,
+     "fx": {
+      "flag": "mia_chela_dimes",
+      "pmood": 2
+     },
+     "r": "Two hundred dimes. Chela counts every one, out loud."
+    },
+    {
+     "t": "\"Bet on me, Chela. Not against.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "She crosses out the five against you. She writes ten. On you."
+    },
+    {
+     "t": "Laugh",
+     "tone": "funny",
+     "fx": {
+      "pmood": 3
+     },
+     "r": "The elders laugh too. Nobody changes their bet."
+    }
+   ]
+  },
+  {
+   "id": "chela_sunday2",
+   "leg": "L2",
+   "wd": 1,
+   "slot": "e",
+   "fixed": true,
+   "at": "casa",
+   "title": "Sunday at Chela's",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the carport gate at dusk in a cardigan, arms held out wide, a ladle still in one hand.",
+     "say": [
+      [
+       "chela",
+       "Doha. The desert. Show me your arms. No. Inside. Eat."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Hap peeling an orange with a pocketknife at the carport table at dusk, Yanet beside him frowning at a laptop, its glow on her face.",
+     "cap": "Hap peels an orange with a knife older than you. Yanet has your receipts open.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_marlo_sunday"
+       },
+       "cap": "Yanet counts the place settings. One too many. She looks at the gate."
+      }
+     ],
+     "wear": {
+      "yanet": "off"
+     }
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the head of the carport table at dusk, reading glasses on, a small spiral notebook open beside her plate.",
+     "cap": "Chela doesn't ask about the race. She asks if they had rice.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_chela_dimes",
+        "lastx": 3
+       },
+       "cap": "Chela reads the dime book's Doha page out loud, odds and all. Twice."
+      },
+      {
+       "when": {
+        "lastx": 3
+       },
+       "cap": "Chela tells the table about your podium as if she was standing on it."
+      },
+      {
+       "when": {
+        "last": 9
+       },
+       "cap": "Chela doesn't mention Doha. She puts more rice on your plate. Then more."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell them about Doha",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "hap": 1
+      }
+     },
+     "r": "Hap asks about the harbour wall. Chela asks about the food."
+    },
+    {
+     "t": "Eat. Don't talk.",
+     "fx": {
+      "b": 2,
+      "en": 10
+     },
+     "r": "The correct answer. Chela nods at you like a teacher."
+    }
+   ]
+  },
+  {
+   "id": "chela_letter",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "at": "casa",
+   "title": "Noche Buena",
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela under strings of small lights at the long carport table at night, ladle raised, a roasting box smoking in the yard behind.",
+     "cap": "Noche Buena. The roasting box has been smoking since six this morning.",
+     "wear": {
+      "chela": "noche"
+     }
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela steering cousins to their chairs along the lit carport table at night, the cousins soft and out of focus.",
+     "say": [
+      [
+       "chela",
+       "Sit. Not there. There. Next to me, where I can reach your plate."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vale_noche"
+       },
+       "say": [
+        [
+         "chela",
+         "Sit. Next to your guest. I put the good chair there."
+        ]
+       ]
+      }
+     ],
+     "wear": {
+      "chela": "noche"
+     }
+    },
+    {
+     "kind": "insert",
+     "insert": "insurer",
+     "cap": "Between the lechón and the flan, Yanet reads a letter out loud."
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet standing at the lit carport table at night reading a folded letter aloud, Chela beside her not looking up from her plate.",
+     "say": [
+      [
+       "yanet",
+       "They won't renew. They drop the house in January. The roof's too old."
+      ]
+     ],
+     "wear": {
+      "chela": "noche",
+      "yanet": "off"
+     }
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela waving a hand at the air over the lit carport table at night, laughing, a forkful of pork in the other hand.",
+     "say": [
+      [
+       "chela",
+       "It's nothing. A letter. I've had worse letters from better people."
+      ]
+     ],
+     "wear": {
+      "chela": "noche"
+     }
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela looking up at the underside of the carport roof at night, the string lights in her glasses, her hands folded.",
+     "say": [
+      [
+       "chela",
+       "Armando put that roof on with his own hands. I don't leave. They can drop me."
+      ]
+     ],
+     "wear": {
+      "chela": "noche"
+     }
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'll fix the roof.\"",
+     "tone": "bold",
+     "fx": {
+      "flag": "mia_roof_promise",
+      "promise": "roof",
+      "t": 5
+     },
+     "remember": "chela"
+    },
+    {
+     "t": "\"Yanet, what are the options?\"",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "yanet": 4
+      },
+      "mood": "cold"
+     },
+     "r": "Chela clears the plates herself. She doesn't look at you again tonight."
+    },
+    {
+     "t": "Say nothing and hold her hand",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Her hand is small and very strong. She doesn't let go till the flan."
+    }
+   ]
+  },
+  {
+   "id": "chela_quote",
+   "leg": "L4",
+   "wd": 2,
+   "slot": "e",
+   "fixed": true,
+   "at": "casa",
+   "title": "The roof quote",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the carport table at night under the bulb, a single sheet of paper held down by a sugar bowl, reading glasses on.",
+     "cap": "A man came about the roof. He left a paper and a smell of cigarettes."
+    },
+    {
+     "kind": "insert",
+     "insert": "roofquote",
+     "cap": "The roofer wants eighteen thousand by the first of September, before the storms."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela laughing at the carport table at night, waving one hand at the ceiling, the sheet of paper pushed away from her.",
+     "say": [
+      [
+       "chela",
+       "Eighteen thousand. For a hat! Armando built the whole house for less."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela alone at the carport table at night looking up at the underside of the roof, her hands folded on the paper.",
+     "say": [
+      [
+       "chela",
+       "I'll pray on it. God knows a roofer."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "t": 70
+       },
+       "say": [
+        [
+         "chela",
+         "Wait here. Don't move. I have something in the freezer."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Put $2,000 toward it now",
+     "need": {
+      "cash": 2000
+     },
+     "fx": {
+      "roof": 2000,
+      "b": 2
+     },
+     "r": "Chela takes the money like it's hot. It goes in the saint's drawer."
+    },
+    {
+     "t": "Take the tin",
+     "need": {
+      "t": 70
+     },
+     "fx": {
+      "roof": 4000,
+      "t": 5,
+      "flag": "mia_chela_tin"
+     },
+     "then": [
+      {
+       "kind": "insert",
+       "insert": "coffeetin",
+       "cap": "Four thousand dollars, frozen solid. For your funeral, she says. Racers die."
+      },
+      {
+       "bg": "casa",
+       "who": [
+        [
+         "chela",
+         "down"
+        ]
+       ],
+       "shot": "Chela at the carport table at night holding an old plain tin with no label in both hands, wiping one eye fast with her wrist.",
+       "cap": "She cries once. Then she's angry that she cried."
+      }
+     ]
+    },
+    {
+     "t": "Refuse the tin",
+     "need": {
+      "t": 70
+     },
+     "fx": {
+      "b": 5
+     },
+     "then": [
+      {
+       "bg": "casa",
+       "who": [
+        [
+         "chela",
+         "cold"
+        ]
+       ],
+       "shot": "Chela putting an old plain tin with no label back into a chest freezer under the carport at night, lips pressed thin.",
+       "say": [
+        [
+         "chela",
+         "Stubborn. Like him."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"Not tonight. I'll find it.\"",
+     "need": {
+      "tx": 69
+     },
+     "fx": {
+      "t": 1
+     },
+     "r": "She folds the quote into her apron pocket like a recipe."
+    }
+   ]
+  },
+  {
+   "id": "chela_billboard",
+   "leg": "L7",
+   "wd": 1,
+   "slot": "e",
+   "at": "casa",
+   "label": "Chela saw a billboard",
+   "when": {
+    "flag": "mia_vos_signed"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela at the carport table in early evening light squinting at her phone through her reading glasses, its glow on her outraged face.",
+     "say": [
+      [
+       "chela",
+       "Who is this man with all the teeth?"
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela leaning across the carport table in early evening light, one finger jabbing the air toward the camera, the phone face down.",
+     "say": [
+      [
+       "chela",
+       "And why is he touching your shoulder? Over the causeway! Where God can see!"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Explain Vos",
+     "tone": "honest",
+     "fx": {},
+     "then": [
+      {
+       "bg": "casa",
+       "light": "day",
+       "who": [
+        [
+         "chela",
+         "flat"
+        ]
+       ],
+       "shot": "Chela listening at the carport table in early evening light, arms folded, slowly shaking her head.",
+       "say": [
+        [
+         "chela",
+         "So he sells money that isn't money, to people with money. And you smile."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"He pays.\"",
+     "tone": "cool",
+     "fx": {},
+     "then": [
+      {
+       "bg": "casa",
+       "light": "day",
+       "who": [
+        [
+         "chela",
+         "cold"
+        ]
+       ],
+       "shot": "Chela turning back to the stove under the carport in early evening light, her back to the camera, one hand raised.",
+       "say": [
+        [
+         "chela",
+         "So did the Devil. Eat your rice."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chela_invite",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "e",
+   "at": "casa",
+   "label": "Chela's Wednesday table",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the carport table in early evening light writing a shopping list on the back of an envelope, a battery radio beside her.",
+     "say": [
+      [
+       "chela",
+       "Wednesday I cook for the storm. Bring somebody. One of the ones you race."
+      ]
+     ],
+     "light": "day"
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela leaning across the carport table toward the camera in early evening light, pen pointed, eyebrows up over her reading glasses.",
+     "say": [
+      [
+       "chela",
+       "The Altamar one, I knew the grandmother. The French one, I want to see eat."
+      ]
+     ],
+     "light": "day"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Invite Camille",
+     "fx": {
+      "flag": [
+       "mia_inv_camille",
+       "mia_inv_any"
+      ]
+     },
+     "r": "Chela writes 'one more plate' and underlines it twice."
+    },
+    {
+     "t": "Invite Nico",
+     "fx": {
+      "flag": [
+       "mia_inv_nico",
+       "mia_inv_any"
+      ]
+     },
+     "r": "Chela writes 'Altamar'. Under it, 'apron'."
+    },
+    {
+     "t": "\"Nobody. Just us.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Good. More for you.\""
+    }
+   ]
+  },
+  {
+   "id": "chela_rival_nico",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "label": "Nico at Chela's table",
+   "var": "chela_rival",
+   "pri": 2,
+   "when": {
+    "flag": "mia_inv_nico"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Chela looking Nico up and down at the carport gate in early evening light, Nico in a printed silk shirt holding a white bakery box.",
+     "cap": "Nico brought a cake from a bakery. Chela accepts it like evidence.",
+     "light": "day"
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Chela pointing a wooden spoon across the carport table in early evening light, laughing, Nico frozen mid-bite across the table.",
+     "say": [
+      [
+       "chela",
+       "Altamar. I knew your grandmother. Hands of a saint. Mouth of a sailor."
+      ]
+     ],
+     "light": "day"
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the carport sink at night with sleeves rolled, washing a tall stack of plates, an apron over the silk shirt.",
+     "cap": "After dinner Chela hands Nico an apron. Nobody has ever handed Nico an apron.",
+     "light": "night"
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the carport sink at night looking back over one shoulder toward the camera, hands in soapy water, half smiling.",
+     "say": [
+      [
+       "nico",
+       "My father has never washed a plate. I think that's the lesson."
+      ]
+     ],
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Dry while Nico washes",
+     "fx": {
+      "bk": {
+       "nico": 6
+      },
+      "b": 2
+     },
+     "r": "Neither of you says anything for twenty plates. It's the best talk you've had."
+    },
+    {
+     "t": "Leave Nico to Chela",
+     "tone": "funny",
+     "fx": {
+      "bk": {
+       "nico": 3
+      },
+      "b": 3
+     },
+     "r": "Chela teaches Nico to scrub a pot. It takes an hour. Both enjoy it."
+    },
+    {
+     "t": "Pay Nico the two hundred, here",
+     "need": {
+      "flag": "mia_nico_owe200"
+     },
+     "cost": 200,
+     "fx": {
+      "bk": {
+       "nico": 4
+      },
+      "b": 2
+     },
+     "r": "Chela watches the money cross her table. She approves of debts paid."
+    }
+   ],
+   "fixed": true,
+   "vgate": {
+    "flag": "mia_inv_any"
+   }
+  },
+  {
+   "id": "chela_rival",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "label": "Camille at Chela's table",
+   "var": "chela_rival",
+   "pri": 1,
+   "when": {
+    "flag": "mia_inv_camille"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Camille facing each other across the carport table in early evening light, Camille sitting very straight, a plate untouched.",
+     "cap": "Chela interrogates. Camille answers in French. Neither one slows down.",
+     "light": "day"
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Chela laughing at the carport table at night, one hand on Camille's forearm, Camille sitting very straight and listening hard.",
+     "say": [
+      [
+       "chela",
+       "This one doesn't smile. Good. Smiling is for people selling something."
+      ]
+     ],
+     "light": "night"
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille holding out an empty plate toward Chela at the carport table at night for a second helping, back held very straight.",
+     "cap": "Camille asks for seconds. In this house, that is a treaty.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let them talk",
+     "fx": {
+      "bk": {
+       "camille": 4
+      }
+     },
+     "r": "You understand one word in five. They understand all of it."
+    },
+    {
+     "t": "Translate, badly, on purpose",
+     "tone": "funny",
+     "fx": {
+      "bk": {
+       "camille": 3
+      },
+      "b": 3
+     },
+     "r": "Both of them catch you in the same second. Both of them laugh."
+    }
+   ],
+   "fixed": true,
+   "vgate": {
+    "flag": "mia_inv_any"
+   }
+  },
+  {
+   "id": "chela_rival_any",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "label": "Wednesday at Chela's",
+   "var": "chela_rival",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the carport table in early evening light counting candles and plain unlabelled tins of beans into a cardboard box, a battery radio beside her.",
+     "cap": "Quilla's cone turned this afternoon. Chela counts candles like rosary beads.",
+     "light": "day"
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela holding a battery radio up toward the camera under the carport in early evening light, the sky green-grey beyond the mango tree.",
+     "say": [
+      [
+       "chela",
+       "In ninety-two I sat in the bathtub under a mattress. This one, I eat."
+      ]
+     ],
+     "light": "day"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay for dinner",
+     "fx": {
+      "b": 3,
+      "en": 15
+     },
+     "r": "The radio talks about the storm. Chela talks over it."
+    },
+    {
+     "t": "Carry the candles in",
+     "fx": {
+      "b": 2,
+      "wo": -5
+     },
+     "r": "She tells you where every candle goes. Every one."
+    }
+   ],
+   "fixed": true,
+   "vgate": {
+    "flag": "mia_inv_any"
+   }
+  },
+  {
+   "id": "chela_storm_new",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "casa",
+   "title": "Before the storm",
+   "var": "chela_storm",
+   "pri": 1,
+   "when": {
+    "roofp": 18000
+   },
+   "fx": {
+    "flag": "mia_roof_paid"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the front of the pale green house in green-grey afternoon light, its new roof bright, tugging a stuck accordion shutter.",
+     "cap": "Quilla lands tonight. The roof is three weeks old. The shutters are forty."
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela on the carport step in green-grey afternoon light frowning at a ringing phone in her hand, its glow on her face, the mango tree thrashing above.",
+     "say": [
+      [
+       "chela",
+       "Your phone. Rafael's people. They want you at the Basin, for cameras. In this?"
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela standing in the carport in storm light with her arms folded, reading glasses off, looking straight at the camera.",
+     "say": [
+      [
+       "chela",
+       "Go if you want. The roof is new. It's the windows I pray for."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Shutter the house",
+     "fx": {
+      "b": 10,
+      "wo": -10,
+      "flag": "mia_shuttered"
+     },
+     "then": [
+      {
+       "bg": "casa",
+       "light": "day",
+       "who": [
+        [
+         "chela",
+         "up"
+        ]
+       ],
+       "shot": "Chela at the foot of a stepladder in storm light, both hands gripping its rails, looking up toward the camera, rain starting to slant, accordion shutters half closed.",
+       "cap": "You close every shutter. Chela holds the ladder and criticises your technique."
+      }
+     ]
+    },
+    {
+     "t": "Ride the press duel",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "rival": "nico",
+       "site": "basin",
+       "laps": 1
+      },
+      "go": "basin",
+      "b": -3,
+      "flag": "mia_duel_rode"
+     },
+     "win": {
+      "fx": {
+       "cash": 1000,
+       "grudge": {
+        "nico": 6
+       }
+      }
+     },
+     "lose": {
+      "fx": {
+       "cash": 300,
+       "grudge": {
+        "nico": 2
+       }
+      }
+     },
+     "then": [
+      {
+       "bg": "casa",
+       "light": "day",
+       "who": [
+        [
+         "yanet",
+         "cold"
+        ]
+       ],
+       "shot": "Yanet alone on a stepladder at the pale green house, dragging an accordion shutter closed in sheeting rain and green storm light.",
+       "cap": "Yanet leaves the port early. Nine shutters, one ladder, nobody holding it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chela_storm_old",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "casa",
+   "title": "Before the storm",
+   "var": "chela_storm",
+   "fx": {
+    "flag": "mia_roof_flood"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the front of the pale green house in green-grey afternoon light, tugging a stuck accordion shutter, palm fronds blowing past.",
+     "cap": "Quilla lands tonight. Armando's roof got through ninety-two. It's tired now."
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela on the carport step in green-grey afternoon light frowning at a ringing phone in her hand, its glow on her face, the mango tree thrashing above.",
+     "say": [
+      [
+       "chela",
+       "Your phone. Rafael's people. They want you at the Basin, for cameras. In this?"
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela standing in the carport in storm light with her arms folded, reading glasses off, looking straight at the camera.",
+     "say": [
+      [
+       "chela",
+       "Go if you want. I'm eighty-one. I can close a window."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Shutter the house",
+     "fx": {
+      "b": 10,
+      "wo": -10,
+      "flag": "mia_shuttered"
+     },
+     "then": [
+      {
+       "bg": "casa",
+       "light": "day",
+       "who": [
+        [
+         "chela",
+         "up"
+        ]
+       ],
+       "shot": "Chela at the foot of a stepladder in storm light, both hands gripping its rails, looking up toward the camera, rain starting to slant, accordion shutters half closed.",
+       "cap": "You close every shutter. Chela holds the ladder and criticises your technique."
+      }
+     ]
+    },
+    {
+     "t": "Ride the press duel",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "rival": "nico",
+       "site": "basin",
+       "laps": 1
+      },
+      "go": "basin",
+      "b": -3,
+      "flag": "mia_duel_rode"
+     },
+     "win": {
+      "fx": {
+       "cash": 1000,
+       "grudge": {
+        "nico": 6
+       }
+      }
+     },
+     "lose": {
+      "fx": {
+       "cash": 300,
+       "grudge": {
+        "nico": 2
+       }
+      }
+     },
+     "then": [
+      {
+       "bg": "casa",
+       "light": "day",
+       "who": [
+        [
+         "yanet",
+         "cold"
+        ]
+       ],
+       "shot": "Yanet alone on a stepladder at the pale green house, dragging an accordion shutter closed in sheeting rain and green storm light.",
+       "cap": "Yanet leaves the port early. Nine shutters, one ladder, nobody holding it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chela_after_flood",
+   "leg": "R8",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "at": "casa",
+   "title": "The street feast",
+   "var": "chela_after",
+   "when": {
+    "flag": "mia_roof_flood"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela on a folding chair on the lawn of the pale green house, a brown water line on the walls behind, cushions drying in the sun.",
+     "cap": "The roof went in the night. The water line is knee high. The saint is fine.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_shuttered"
+       },
+       "cap": "Your shutters saved every window. The roof went anyway. The saint is fine."
+      }
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Hap and Yanet at a sidewalk grill crowded with meat, neighbours' coolers open around them in late-afternoon sun after a storm.",
+     "cap": "Every freezer on the street is thawing, so the street grills. Hap has the fire.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_duel_rode"
+       },
+       "cap": "The whole street grills its thawing freezers. Yanet won't look at you."
+      },
+      {
+       "when": {
+        "flag": "mia_ledger_boyd"
+       },
+       "cap": "Hap has the fire. He hands the tongs to Yanet, not you."
+      }
+     ],
+     "wear": {
+      "yanet": "off"
+     }
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the carport table tapping a folded letter against her palm, a water-stained wall behind her, late light.",
+     "say": [
+      [
+       "yanet",
+       "Claim denied. They dropped the house in January. Nothing's covered."
+      ]
+     ],
+     "wear": {
+      "yanet": "off"
+     }
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela sitting very upright on a folding chair on the lawn, a paper plate of grilled meat on her knees, looking at the camera.",
+     "say": [
+      [
+       "chela",
+       "My cousin in Kendall has a room. With a television. I'll be fine. Eat."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"After Havasu, I fix it. All of it.\"",
+     "tone": "bold",
+     "fx": {
+      "promise": "roof_havasu",
+      "b": 3
+     },
+     "r": "\"After Havasu.\" She says it to the saint, not to you."
+    },
+    {
+     "t": "Hold her",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "wo": -10
+     },
+     "r": "She lets you. For a long time. Then she sends you for ice."
+    },
+    {
+     "t": "Pay what you have now",
+     "need": {
+      "cash": 3000
+     },
+     "fx": {
+      "roof": 3000,
+      "t": 4
+     },
+     "r": "She takes it. For the roofer, or the cousin, or God. She'll decide."
+    }
+   ]
+  },
+  {
+   "id": "chela_after_paid",
+   "leg": "R8",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "at": "casa",
+   "title": "The street feast",
+   "var": "chela_after",
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela waving neighbours in toward a long carport table piled with grilled meat, late-afternoon sun after a storm, the roof whole above.",
+     "cap": "The roof held. Not a drop. Chela invites the whole street to stand under it."
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ],
+      [
+       "yanet",
+       "up"
+      ]
+     ],
+     "shot": "Hap and Yanet at a sidewalk grill crowded with meat, neighbours' coolers open around them in late-afternoon sun after a storm.",
+     "cap": "Every freezer on the street is thawing. Hap is in charge of fire. A mistake.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_duel_rode"
+       },
+       "cap": "The whole street grills its thawing freezers. Yanet won't look at you."
+      },
+      {
+       "when": {
+        "flag": "mia_ledger_boyd"
+       },
+       "cap": "Hap has the fire. He hands the tongs to Yanet, not you."
+      }
+     ],
+     "wear": {
+      "yanet": "off"
+     }
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela pointing up at the underside of her carport roof in late light, beaming toward the camera, a plate in her other hand.",
+     "say": [
+      [
+       "chela",
+       "Look. Dry. Armando, look. Dry."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Work the grill with Hap",
+     "fx": {
+      "b": 2,
+      "bk": {
+       "hap": 3
+      }
+     },
+     "r": "Hap lets you hold the tongs. It's a promotion.",
+     "need": {
+      "noflag": "mia_ledger_boyd"
+     }
+    },
+    {
+     "t": "Sit with Chela under the roof",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     },
+     "r": "She points out every place it used to leak. Every one."
+    },
+    {
+     "t": "Eat. Everything.",
+     "tone": "funny",
+     "fx": {
+      "en": 15,
+      "pmood": 5
+     },
+     "r": "Chela keeps count. She's proud of the number."
+    }
+   ]
+  },
+  {
+   "id": "chela_dimes_dnf",
+   "leg": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "rep": "leg",
+   "title": "The dime book",
+   "var": "chela_dimes",
+   "pri": 2,
+   "vgate": {
+    "flag": "mia_dimes"
+   },
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Forget the dimes. The book is closed. Are you whole? Then I don't care."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm whole, Chela.\"",
+     "fx": {
+      "unflag": "mia_dimes",
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_dimes_paid",
+   "leg": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "rep": "leg",
+   "title": "The dime book",
+   "var": "chela_dimes",
+   "pri": 1,
+   "vgate": {
+    "flag": "mia_dimes"
+   },
+   "when": {
+    "res": {
+     "px": 3
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Sixty dollars in dimes. The elders paid me in a coffee can. Your fault."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Buy the saint something.\"",
+     "fx": {
+      "cash": 60,
+      "unflag": "mia_dimes",
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_dimes_lost",
+   "leg": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "rep": "leg",
+   "title": "The dime book",
+   "var": "chela_dimes",
+   "vgate": {
+    "flag": "mia_dimes"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "The dimes are gone. The elders bought pastelitos with them. I had two."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Save me one next time.\"",
+     "fx": {
+      "unflag": "mia_dimes",
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "chela_calls",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Did you eat? Do they have food there? Real food, with rice?"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Points. The elders paid me nothing and complained anyway. Now, what did you eat?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You won! The domino men are crying. Me too. Don't tell them I told you."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A podium in the desert! I'm sewing your name on a tea towel. Big letters."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "Sand in the engine, sand in your hair. Come home. I'll fix one of them."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "Where does it hurt? Tell me the truth. I sewed for brides. I know lying."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay on the phone",
+     "fx": {
+      "cx": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "Ask about your dimes",
+     "need": {
+      "flag": "mia_chela_dimes",
+      "res": {
+       "px": 3
+      }
+     },
+     "fx": {
+      "cx": 1,
+      "b": 1,
+      "cash": 80
+     },
+     "r": "The book pays you eighty dollars. Chela will bring it in dimes."
+    },
+    {
+     "t": "Say you have to go",
+     "fx": {
+      "b": -1
+     },
+     "r": "She calls Yanet instead. Yanet texts you: CALL ABUELA."
+    }
+   ]
+  },
+  {
+   "id": "chela_calls_r2",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Did you eat? Yanet says the food there is hot. Drink milk, not water."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Points. Okay. The elders say next time. I say eat now."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You won! The dime book is broke. I'm broke. I've never been so happy."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A podium! I lit the big candle, the one for weddings. Come home and eat."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "The sea there is too warm. It makes people lazy. Not you. The sea."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "The machine stopped. Machines do that. Did you stop? No? Good. Eat."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay on the phone",
+     "fx": {
+      "cx": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "Say you have to go",
+     "fx": {
+      "b": -1
+     },
+     "r": "She calls Yanet instead. She hears all about you from Yanet."
+    }
+   ]
+  },
+  {
+   "id": "chela_calls_r3",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Easter Monday still counts. Did you eat? I lit a candle as big as my arm."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Points on Easter. The saints are busy today. Did you eat?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You won on Easter Monday! The priest will say your name Sunday. The priest!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A podium on Easter. That's a sign. Of what, I'll tell you later."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "All the way round an island. That's enough. Come eat."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You stopped? Where? On the sea? Are you on land now? Say land."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay on the phone",
+     "fx": {
+      "cx": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "Say you have to go",
+     "fx": {
+      "b": -1
+     },
+     "r": "She calls Yanet instead. On Easter. Yanet will mention it."
+    }
+   ]
+  },
+  {
+   "id": "chela_calls_r4",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Did you eat? Daytona's four hours. I could drive. Yanet took my keys."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Points. Good. Hap says points are honest. Hap would know honest from far away."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You won! In Florida! I can say I was nearly there."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A podium! Ronny sent me the video. Forty times. I watched forty times."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "Bad waves. I saw. Come home. I'm making the good beans."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "In Florida, and still the engine quits. I'm sending Hap to yell at it."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay on the phone",
+     "fx": {
+      "cx": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "Say you have to go",
+     "fx": {
+      "b": -1
+     },
+     "r": "She calls Yanet. Yanet calls you. You answer that one."
+    }
+   ]
+  },
+  {
+   "id": "chela_calls_r5",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Did you eat? Italy has a church every ten steps. Go in one. Any one."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Points. Okay. Did you go in a church? Go in a church."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You won in Italy! I'm calling every cousin. Even the ones I don't like."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A podium! You see? You went in a church. Don't lie, I know you did."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "The wind there is a bully. I saw it on the TV. Eat something."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "The saint for engines is not answering me. I'm going over his head."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay on the phone",
+     "fx": {
+      "cx": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "Say you have to go",
+     "fx": {
+      "b": -1
+     },
+     "r": "She calls Yanet, then the priest, then Yanet again."
+    }
+   ]
+  },
+  {
+   "id": "chela_calls_r6",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Did you eat? Yanet says they have soup there with paprika. Have two."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Points. Good. The storm on the TV. Was that yours? Were you in it?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You won! The domino men bought me a colada. They never buy."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A podium in a storm. I prayed so loud the neighbours called."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "Storms. You don't fight a storm. You sit inside and eat soup."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "Lightning? Was it lightning? Tell me it wasn't lightning."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay on the phone",
+     "fx": {
+      "cx": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "Say you have to go",
+     "fx": {
+      "b": -1
+     },
+     "r": "She calls Yanet. Yanet calls Rory. Rory hands you the phone."
+    }
+   ]
+  },
+  {
+   "id": "chela_calls_r7",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Did you eat? The roofer called again. I told him God is a better roofer."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "roofp": 18000
+       },
+       "say": [
+        [
+         "chela",
+         "Did you eat? The roofer comes Tuesday. A new hat for Armando's house."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Points. You're so far the phone is late. I talk, then you hear it."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "You won! On the other side of the world! Come home. Come home now."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A podium! Four weeks and you're home. I'm already cooking."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "A lake, the TV said. You lost to a lake? Come home. Eat."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "I'm on my knees. Not praying. I dropped the phone. Now praying."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay on the phone",
+     "fx": {
+      "cx": 1,
+      "b": 1
+     }
+    },
+    {
+     "t": "Say you have to go",
+     "fx": {
+      "b": -1
+     },
+     "r": "She calls Yanet. Yanet sends you a photo of the roofer's quote."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "chela_t_mango_b",
+   "leg": "R8",
+   "when": {
+    "wd": 4,
+    "slot": "n",
+    "flag": "mia_duel_rode"
+   },
+   "text": "The mango tree went over. Yanet is still awake, mad at it. Was it worth it?",
+   "opts": [
+    {
+     "t": "\"It wasn't. I'm sorry.\"",
+     "fx": {
+      "cx": 1,
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Tell Yanet thank you.\"",
+     "fx": {
+      "cx": 1,
+      "bk": {
+       "yanet": 2
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "pinched": true
+   },
+   "x": "Visiting day on Christmas Eve. Chela brought lechón the guards won't let in.",
+   "card": {
+    "pic": "bailslip",
+    "lines": [
+     "She argued with the guard about the lechón for twenty minutes.",
+     "She lost. She left him the flan anyway."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_chela_tin",
+    "champ": true
+   },
+   "x": "Plate One paid back the tin. Chela bought a new saint with it.",
+   "card": {
+    "pic": "coffeetin",
+    "lines": [
+     "The new saint is taller than she is.",
+     "The old one stays in the garden, so nobody's feelings are hurt."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_roof_paid"
+   },
+   "x": "Noche Buena under a new roof. The cousins came over just to admire it.",
+   "card": {
+    "pic": "plate",
+    "lines": [
+     "Your plate hangs on the carport post.",
+     "She tells everyone you put it there. She put it there."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_roof_flood"
+   },
+   "x": "Noche Buena at the cousin's in Kendall. A smaller table. The same food.",
+   "card": {
+    "pic": "prayercard",
+    "lines": [
+     "The same saint, on a new shelf.",
+     "\"A table is a table. Sit. Eat.\""
+    ]
+   }
+  },
+  {
+   "x": "Noche Buena at Chela's. The same table, the same saint, the same rice.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Chela says grace for eleven minutes.",
+     "Then she says it: Eat."
+    ]
+   }
+  }
+ ]
+}
