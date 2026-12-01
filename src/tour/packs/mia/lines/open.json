@@ -37,7 +37,7 @@
       "run"
      ],
      "shot": "A patrol ski with a blue light bar skimming across black water at night, far behind, its spray lit blue, the city skyline beyond.",
-     "cap": "Blue light off the stern. One patrol ski. It hasn't read your number yet."
+     "cap": "Blue light off the stern. One patrol ski. It hasn't got a good look at you yet."
     },
     {
      "kind": "pov",
@@ -78,7 +78,7 @@
     {
      "bg": "hav:coppercove",
      "light": "dim",
-     "shot": "Race pits on sand at dusk, rows of trailers and white canopies, red desert mountains glowing behind, a small plaque leaning on a parts crate.",
+     "shot": "Race pits on sand at dusk, rows of trailers and white canopies, red desert mountains glowing behind, a small plain silver trophy on a parts crate.",
      "cap": "Lake Havasu. You came as a wildcard and finished fourth in the world."
     },
     {
@@ -435,7 +435,7 @@
      "say": [
       [
        "vos",
-       "This shop? Raw. Authentic. I love it. Fifteen thousand tonight and we go chrome."
+       "This shop? Raw. Fifteen thousand tonight, and the rest is, look. We go chrome."
       ]
      ]
     },
@@ -451,7 +451,7 @@
      "say": [
       [
        "lourdes",
-       "Three grand in parts, podium money, no clauses. I don't do clauses. I do parts."
+       "Three grand in parts and podium money. I don't do clauses. I do parts."
       ]
      ]
     },
@@ -516,7 +516,7 @@
      ]
     },
     {
-     "t": "Lourdes: parts and podium money, no strings",
+     "t": "Lourdes: parts and podium money, but you rent a ski in Doha",
      "tone": "honest",
      "fx": {
       "spon": "halyard",
@@ -628,9 +628,10 @@
      "cap": "Yanet does your books on a napkin. Hap tells Ronny a story that's mostly lies."
     },
     {
-     "kind": "insert",
-     "insert": "phonebuzz",
-     "cap": "Your phone buzzes face down by your plate. Everyone at the table reads the name."
+     "bg": "casa",
+     "light": "night",
+     "shot": "A phone face down among plates of rice and black beans on a carport table at night, its edges lit by a call.",
+     "cap": "Your phone buzzes face down by your plate. The whole table knows that ringtone."
     },
     {
      "bg": "casa",
@@ -782,7 +783,7 @@
      "bg": "bay7",
      "light": "night",
      "shot": "Bay 7's roll-up door lit from inside at night, the rest of the industrial strip dark under one sodium light, moths at the tube.",
-     "cap": "Midnight in the loft above the shop. The ski ticks as it cools. Two texts."
+     "cap": "Midnight in the loft above the shop. The box fan turns. The phone lights up."
     },
     {
      "kind": "phone",
@@ -839,7 +840,7 @@
      }
     },
     {
-     "t": "Text the other number: \"Who is this?\"",
+     "t": "Text Boyd: \"How do you know Hap?\"",
      "tone": "bold",
      "then": [
       {
@@ -853,7 +854,7 @@
        "say": [
         [
          "boyd",
-         "A friend of Hap's, from before you were born. Sleep well."
+         "Since before you were born. Ask Hap. He tells it worse. Sleep well, Captain."
         ]
        ]
       }

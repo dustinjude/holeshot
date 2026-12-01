@@ -1,20 +1,129 @@
 [
- {"id": "mia_r_flash", "kind": "chase", "site": "lagoon", "rev": false, "night": true,
-  "cargo": "Boyd's sealed case", "pay": [2000, 2000], "who": "boyd",
-  "fixed": {"leg": "L0", "wd": 5, "slot": "n"}},
- {"id": "mia_r_inlet", "kind": "drop", "site": "lagoon", "rev": true, "night": true,
-  "cargo": "a sealed case for a boat waiting outside the inlet", "pay": [3000, 12000], "who": "boyd",
-  "fixed": {"leg": "L4", "wd": 4, "slot": "n"}, "when": {"debt": true}},
- {"id": "mia_r_crew", "kind": "drop", "site": "river", "rev": false, "night": true,
-  "cargo": "a sealed case from the river mouth to a boat in the lee of Virginia Key", "pay": [1500, 3000], "who": "boyd",
-  "when": {"flag": "mia_boyd_freight"}},
- {"id": "mia_r_crewdebt", "kind": "drop", "site": "river", "rev": false, "night": true,
-  "cargo": "a sealed case from the river mouth to a boat in the lee of Virginia Key", "pay": [1500, 3000], "who": "boyd",
-  "when": {"debt": true, "noflag": "mia_boyd_freight"}},
- {"id": "mia_r_pickup", "kind": "pickup", "site": "lagoon", "rev": true, "night": true,
-  "cargo": "a sealed case off a sport-fisher anchored past Stiltsville", "pay": [3000, 6000], "who": "boyd",
-  "when": {"debt": true, "legx": "R8"}},
- {"id": "mia_r_hot", "kind": "chase", "site": "river", "rev": true, "night": true,
-  "cargo": "nothing: a decoy run to pull patrols off another boat", "pay": [2500, 5000], "who": "boyd",
-  "when": {"flag": "mia_boyd_freight", "rnd": 4}}
+ {
+  "id": "mia_r_flash",
+  "kind": "chase",
+  "site": "lagoon",
+  "rev": false,
+  "night": true,
+  "cargo": "Boyd's sealed case",
+  "pay": [
+   2000,
+   2000
+  ],
+  "who": "boyd",
+  "fixed": {
+   "leg": "L0",
+   "wd": 5,
+   "slot": "n"
+  }
+ },
+ {
+  "id": "mia_r_flashr",
+  "kind": "chase",
+  "site": "lagoon",
+  "rev": false,
+  "night": true,
+  "cargo": "a sealed case Ronny froze with",
+  "pay": [
+   0,
+   0
+  ],
+  "who": "boyd",
+  "fixed": {
+   "leg": "L0",
+   "wd": 5,
+   "slot": "n"
+  }
+ },
+ {
+  "id": "mia_r_inlet",
+  "kind": "drop",
+  "site": "lagoon",
+  "rev": true,
+  "night": true,
+  "cargo": "a sealed case for a boat waiting outside the inlet",
+  "pay": [
+   3000,
+   12000
+  ],
+  "who": "boyd",
+  "fixed": {
+   "leg": "L4",
+   "wd": 4,
+   "slot": "n"
+  },
+  "when": {
+   "debt": true
+  }
+ },
+ {
+  "id": "mia_r_crew",
+  "kind": "drop",
+  "site": "river",
+  "rev": false,
+  "night": true,
+  "cargo": "a sealed case from the river mouth to a boat in the lee of Virginia Key",
+  "pay": [
+   1500,
+   3000
+  ],
+  "who": "boyd",
+  "when": {
+   "flag": "mia_boyd_freight",
+   "rnd": 1
+  }
+ },
+ {
+  "id": "mia_r_crewdebt",
+  "kind": "drop",
+  "site": "river",
+  "rev": false,
+  "night": true,
+  "cargo": "a sealed case from the river mouth to a boat in the lee of Virginia Key",
+  "pay": [
+   1500,
+   3000
+  ],
+  "who": "boyd",
+  "when": {
+   "debt": true,
+   "noflag": "mia_boyd_freight",
+   "rnd": 1
+  }
+ },
+ {
+  "id": "mia_r_pickup",
+  "kind": "pickup",
+  "site": "lagoon",
+  "rev": true,
+  "night": true,
+  "cargo": "a sealed case off a sport-fisher anchored past Stiltsville",
+  "pay": [
+   3000,
+   6000
+  ],
+  "who": "boyd",
+  "when": {
+   "debt": true,
+   "legx": "L7",
+   "rnd": 1
+  }
+ },
+ {
+  "id": "mia_r_hot",
+  "kind": "chase",
+  "site": "river",
+  "rev": true,
+  "night": true,
+  "cargo": "nothing: a decoy run to pull patrols off another boat",
+  "pay": [
+   2500,
+   5000
+  ],
+  "who": "boyd",
+  "when": {
+   "flag": "mia_boyd_freight",
+   "rnd": 4
+  }
+ }
 ]

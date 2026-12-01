@@ -20,7 +20,12 @@
     "{mynum}.",
     "{mynum}. That's all.",
     "Number noted.",
-    {"x": "{desc}.", "when": {"desc": true}}
+    {
+     "x": "{desc}.",
+     "when": {
+      "desc": true
+     }
+    }
    ]
   },
   "0": {
@@ -28,13 +33,19 @@
     "Clean wake. Most people leave a mess behind them.",
     "{mynum}. You trim early in the turns. Most people trim late.",
     "Nice hull. Somebody looks after it.",
-    {"x": "Colada with your grandmother. Twenty years running. Don't take her chair.", "at": "window"}
+    {
+     "x": "Colada with your grandmother. Twenty years running. Don't take her chair.",
+     "at": "window"
+    }
    ],
    "flat": [
     "{mynum}.",
     "Sergeant Brito. County marine unit. You'll see me around.",
     "Every hull on this bay has a story. Yours hasn't got one yet. Good.",
-    {"x": "Idle speed past the rental line. There are swimmers.", "at": "dock"}
+    {
+     "x": "Idle speed past the rental line. There are swimmers.",
+     "at": "dock"
+    }
    ],
    "down": [
     "Twelve hours on the water. Say it quick.",
@@ -52,15 +63,34 @@
     "{mynum}. You held the inside line in chop. Hap teach you that?",
     "You're getting faster. Try to stay boring otherwise.",
     "Quick hull, clean record. Rarer than you'd think on this bay.",
-    {"x": "Your grandmother says you eat like a pelican. I believe her.", "at": "window"},
-    {"x": "Hap let me on his deck. Shoes off. First time in twenty-odd years.", "when": {"flag": "mia_hap_brito"}}
+    {
+     "x": "Your grandmother says you eat like a pelican. I believe her.",
+     "at": "window"
+    },
+    {
+     "x": "Hap let me on his deck. Shoes off. First time in twenty-odd years.",
+     "when": {
+      "flag": "mia_hap_brito"
+     }
+    }
    ],
    "flat": [
     "{mynum}. Water's flat. People get stupid when it's flat.",
-    {"x": "I'm on patrol. Talk while I idle.", "at": "dock"},
+    {
+     "x": "I'm on patrol. Talk while I idle.",
+     "at": "dock"
+    },
     "Everything all right at Bay 7? I ask everybody. Mostly.",
-    {"x": "Tourist on a rental ran aground twice. Same sandbar. Twice.", "at": "dock"},
-    {"x": "That boat you ran up the coast. Pretty lines. Ugly owner.", "when": {"flag": "mia_delivery_boyd"}}
+    {
+     "x": "Tourist on a rental ran aground twice. Same sandbar. Twice.",
+     "at": "dock"
+    },
+    {
+     "x": "That boat you ran up the coast. Pretty lines. Ugly owner.",
+     "when": {
+      "flag": "mia_delivery_boyd"
+     }
+    }
    ],
    "down": [
     "Pulled a drunk out of the inlet. He thanked me by being sick. Long shift.",
@@ -78,17 +108,43 @@
     "{mynum}. Good to see you dry.",
     "Saw your practice laps from the causeway. Tidy.",
     "Somebody taught you to ride. It shows in the turns.",
-    {"x": "Cafecito? I'm buying, which I never do. Don't tell Chela.", "at": "window"},
-    {"x": "Hap's paper is in a locker with a better lock than his. Thank you.", "when": {"flag": "mia_ledger_brito"}}
+    {
+     "x": "Cafecito? I'm buying, which I never do. Don't tell Chela.",
+     "at": "window"
+    },
+    {
+     "x": "Hap's paper is in a locker with a better lock than his. Thank you.",
+     "when": {
+      "flag": "mia_ledger_brito"
+     }
+    }
    ],
    "flat": [
     "Water's high, wind's wrong, everybody's in a hurry. Normal.",
     "Heard about your weekend. Heard about it twice.",
     "I'm not here about anything. Sometimes I'm not.",
-    {"x": "Ronny ties the rental lines like poetry. Bad poetry.", "at": "dock"},
-    {"x": "Yanet keeps better books than my whole unit. Don't tell my unit.", "when": {"flag": "mia_yanet_brito"}},
-    {"x": "{desc}. The radio says it every hour. So does my lieutenant.", "when": {"desc": true}},
-    {"x": "That delivery up the coast. I know whose boat it was. So do you.", "when": {"flag": "mia_delivery_boyd"}}
+    {
+     "x": "Ronny ties the rental lines like poetry. Bad poetry.",
+     "at": "dock"
+    },
+    {
+     "x": "Yanet keeps better books than my whole unit. Don't tell my unit.",
+     "when": {
+      "flag": "mia_yanet_brito"
+     }
+    },
+    {
+     "x": "{desc}. The radio says it every hour. So does my lieutenant.",
+     "when": {
+      "desc": true
+     }
+    },
+    {
+     "x": "That delivery up the coast. I know whose boat it was. So do you.",
+     "when": {
+      "flag": "mia_delivery_boyd"
+     }
+    }
    ],
    "down": [
     "Bad hours on the water. Everybody lived. That's the whole report.",
@@ -108,7 +164,10 @@
     "You'd have made a decent marine officer. Highest compliment I've got.",
     "My lieutenant asks why I smile on the water. I tell him sunburn.",
     "You and Hap. Two people on this bay I'd lend a boat to.",
-    {"x": "Your grandmother poured me a second colada. That's an adoption.", "at": "window"}
+    {
+     "x": "Your grandmother poured me a second colada. That's an adoption.",
+     "at": "window"
+    }
    ],
    "flat": [
     "{mynum}. Nothing to report. That's how I like you.",
@@ -116,11 +175,31 @@
     "Still clean. I check. It's the nicest thing I do all week.",
     "Everything all right? I mean the real answer.",
     "I'd ask how you are, but I read the paper. Sit anyway.",
-    {"x": "Hurricane season. I count boats in my sleep.", "when": {"leg": ["L7", "R8"]}},
-    {"x": "You said not tonight, in July. I wrote down the date. I still have it.", "when": {"flag": "mia_door1_no"}},
-    {"x": "You told me the truth on race morning. I'm still deciding what that costs.", "when": {"flag": "mia_brito_truth"}},
-    {"x": "My witness. Look both ways. On the water too.", "when": {"side": "tr_side_brito"}},
-    {"x": "My boat's the grey one by turn two. Wave if you like. Don't hit it.", "at": "basin"}
+    {
+     "x": "Hurricane season. I count boats in my sleep.",
+     "when": {
+      "leg": [
+       "L7",
+       "R8"
+      ]
+     }
+    },
+    {
+     "x": "You told me the truth on race morning. I'm still deciding what that costs.",
+     "when": {
+      "flag": "mia_brito_truth"
+     }
+    },
+    {
+     "x": "My witness. Look both ways. On the water too.",
+     "when": {
+      "side": "tr_side_brito"
+     }
+    },
+    {
+     "x": "My boat's the grey one by turn two. Wave if you like. Don't hit it.",
+     "at": "basin"
+    }
    ],
    "down": [
     "Bad one today. Stand here with me. Quiet's fine.",
@@ -135,75 +214,257 @@
   }
  },
  "chats": [
-  {"id": "brito_c_patrol", "ask": "Ask about the patrol", "st": 0,
+  {
+   "id": "brito_c_patrol",
+   "ask": "Ask about the patrol",
+   "st": 0,
    "line": "Forty miles of bay, two boats, every drunk with a rental. I love it. Quietly.",
    "opts": [
-    {"t": "\"Worst thing you've seen?\"", "tone": "honest", "fx": {"t": 2},
-     "r": "\"A man towing his mother-in-law on a door. She was having the best day of her life.\""},
-    {"t": "\"Need a volunteer?\"", "tone": "funny", "fx": {"b": 2},
-     "r": "\"I need a radio that works when it's raining. Volunteers I can't afford.\""},
-    {"t": "Leave her to it", "tone": "cool", "fx": {"b": 1}}]},
-  {"id": "brito_c_river", "ask": "Ask where she learned the water", "st": 1, "when": {"t": 30},
+    {
+     "t": "\"Worst thing you've seen?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"A man towing his mother-in-law on a door. She was having the best day of her life.\""
+    },
+    {
+     "t": "\"Need a volunteer?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"I need a radio that works when it's raining. Volunteers I can't afford.\""
+    },
+    {
+     "t": "Leave her to it",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "brito_c_river",
+   "ask": "Ask where she learned the water",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
    "line": "On the river, before the bay. You learn a lot about people selling them shrimp.",
    "opts": [
-    {"t": "\"Selling who shrimp?\"", "tone": "honest", "fx": {"know": 1, "t": 3},
-     "r": "Her father ran a bait shop on the Miami River. She worked the counter at nine."},
-    {"t": "\"Do you miss it?\"", "tone": "sweet", "fx": {"b": 3},
-     "r": "\"Every day at five in the morning. Never once at noon.\""},
-    {"t": "Let it go", "tone": "cool", "fx": {"b": 1}}]},
-  {"id": "brito_c_hap", "ask": "Ask how she knows Hap", "st": 1, "when": {"t": 50},
+    {
+     "t": "\"Selling who shrimp?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 1,
+      "t": 3
+     },
+     "r": "Her father ran a bait shop on the Miami River. She worked the counter at nine."
+    },
+    {
+     "t": "\"Do you miss it?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Every day at five in the morning. Never once at noon.\""
+    },
+    {
+     "t": "Let it go",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "brito_c_hap",
+   "ask": "Ask how she knows Hap",
+   "st": 1,
+   "when": {
+    "t": 50
+   },
    "line": "Everybody on this bay knows Hap. Some of us owe him. He owes the rest.",
    "opts": [
-    {"t": "\"Which are you?\"", "tone": "honest", "fx": {"know": 2, "t": 4},
-     "r": "2004. A bilge pump, a bad night. She let Hap go. The only rule she's ever broken."},
-    {"t": "\"He calls cops worse things.\"", "tone": "funny", "fx": {"b": 2},
-     "r": "\"He calls me Sergeant. From Hap, that's a hug.\""},
-    {"t": "Let it lie", "tone": "cool", "fx": {"b": 1}}]},
-  {"id": "brito_c_boyd", "ask": "Ask why she wants Boyd", "st": 2, "when": {"t": 65},
+    {
+     "t": "\"Which are you?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 2,
+      "t": 4
+     },
+     "r": "2004. A bilge pump, a bad night. She let Hap go. The only rule she's ever broken."
+    },
+    {
+     "t": "\"He calls cops worse things.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"He calls me Sergeant. From Hap, that's a hug.\""
+    },
+    {
+     "t": "Let it lie",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "brito_c_boyd",
+   "ask": "Ask why she wants Boyd",
+   "st": 2,
+   "when": {
+    "t": 65
+   },
    "line": "Fifteen years. You want the reason, or the one I give my lieutenant?",
    "opts": [
-    {"t": "\"The reason.\"", "tone": "honest", "fx": {"know": 3, "t": 5},
-     "r": "2011. Boyd's people put her partner in the water. He lived. He hasn't worked since."},
-    {"t": "\"The lieutenant's.\"", "tone": "funny", "fx": {"b": 2},
-     "r": "\"Public interest. Ongoing matter. Pass the sugar.\""},
-    {"t": "\"Keep it.\"", "tone": "cool", "fx": {"b": 2},
-     "r": "\"Thanks. I'll keep it a while longer.\""}]},
-  {"id": "brito_c_season", "ask": "Ask what she sees in your season", "st": 0,
+    {
+     "t": "\"The reason.\"",
+     "tone": "honest",
+     "fx": {
+      "know": 3,
+      "t": 5
+     },
+     "r": "2011. Boyd's people put her partner in the water. He lived. He hasn't worked since."
+    },
+    {
+     "t": "\"The lieutenant's.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Public interest. Ongoing matter. Pass the sugar.\""
+    },
+    {
+     "t": "\"Keep it.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Thanks. I'll keep it a while longer.\""
+    }
+   ]
+  },
+  {
+   "id": "brito_c_season",
+   "ask": "Ask what she sees in your season",
+   "st": 0,
    "line": "A fast rookie, a cheap trailer and expensive friends. I've seen it before.",
    "opts": [
-    {"t": "\"How did it end?\"", "tone": "honest", "fx": {"t": 2},
-     "r": "\"Depends who they listened to. Mostly not me.\""},
-    {"t": "\"My friends are my business.\"", "tone": "bold", "fx": {"b": 1, "t": -1},
-     "r": "\"Sure. Until they're mine.\""},
-    {"t": "\"And the fast part?\"", "tone": "funny", "fx": {"b": 2},
-     "r": "\"The fast part is real. That's what worries me.\""}]},
-  {"id": "brito_c_back", "ask": "Ask for another conversation", "st": -1,
+    {
+     "t": "\"How did it end?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Depends who they listened to. Mostly not me.\""
+    },
+    {
+     "t": "\"My friends are my business.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 1,
+      "t": -1
+     },
+     "r": "\"Sure. Until they're mine.\""
+    },
+    {
+     "t": "\"And the fast part?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"The fast part is real. That's what worries me.\""
+    }
+   ]
+  },
+  {
+   "id": "brito_c_back",
+   "ask": "Ask for another conversation",
+   "st": -1,
    "line": "I don't do second chances. I do second conversations. This is one.",
    "opts": [
-    {"t": "\"Then let's have it.\"", "tone": "honest", "fx": {"t": 6},
-     "r": "\"Fine. Start with the truth. I'll know if you skip a part.\""},
-    {"t": "Offer her a bottle of water", "tone": "sweet", "cost": 2, "fx": {"t": 3, "b": 2},
-     "r": "She drinks it. She doesn't thank you. She doesn't leave either."},
-    {"t": "\"I'm not your enemy.\"", "tone": "bold", "fx": {"t": 2},
-     "r": "\"I don't have enemies. I have files. Yours is thin. Keep it thin.\""}]}
+    {
+     "t": "\"Then let's have it.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6
+     },
+     "r": "\"Fine. Start with the truth. I'll know if you skip a part.\""
+    },
+    {
+     "t": "Offer her a bottle of water",
+     "tone": "sweet",
+     "cost": 2,
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "She drinks it. She doesn't thank you. She doesn't leave either."
+    },
+    {
+     "t": "\"I'm not your enemy.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"I don't have enemies. I have files. Yours is thin. Keep it thin.\""
+    }
+   ]
+  }
  ],
  "react": {
   "listen": {
-   "up": ["Go on. I'm idling.", "Say it. I've heard worse on the radio at three a.m.", "Take your time. The tide's slack."],
-   "flat": ["I'm listening. It's most of the job.", "Go ahead. I'll stop you if it turns into a confession.", "Start at the beginning. Most people start at the excuse."],
-   "down": ["Slow and plain. I'll keep up.", "Okay. Breathe. Then tell me.", "I've got time. Not much. Enough."]
+   "up": [
+    "Go on. I'm idling.",
+    "Say it. I've heard worse on the radio at three a.m.",
+    "Take your time. The tide's slack."
+   ],
+   "flat": [
+    "I'm listening. It's most of the job.",
+    "Go ahead. I'll stop you if it turns into a confession.",
+    "Start at the beginning. Most people start at the excuse."
+   ],
+   "down": [
+    "Slow and plain. I'll keep up.",
+    "Okay. Breathe. Then tell me.",
+    "I've got time. Not much. Enough."
+   ]
   },
   "joke": {
-   "up": ["Ha. Don't tell my lieutenant I laughed.", "That's good. I'm using it on the radio.", "Funny. You'd be wasted in uniform."],
-   "flat": ["That was a joke. I'll log it.", "Heard it. From a man I arrested.", "Cute."],
-   "down": ["Save it. I'll want it later.", "Kind of you. Try me after a nap.", "Not on this shift."]
+   "up": [
+    "Ha. Don't tell my lieutenant I laughed.",
+    "That's good. I'm using it on the radio.",
+    "Funny. You'd be wasted in uniform."
+   ],
+   "flat": [
+    "That was a joke. I'll log it.",
+    "Heard it. From a man I arrested.",
+    "Cute."
+   ],
+   "down": [
+    "Save it. I'll want it later.",
+    "Kind of you. Try me after a nap.",
+    "Not on this shift."
+   ]
   }
  },
  "race": {
   "win": [
    "Fast hull. Keep it legal.",
    "First. The whole station watched. Nobody said a word. Then everybody did.",
-   {"x": "Saw your number on the TV. So did everyone. Think about that.", "when": {"desc": true}}
+   {
+    "x": "Saw your number on the TV. So did everyone. Think about that.",
+    "when": {
+     "desc": true
+    }
+   }
   ],
   "pod": [
    "A podium. I'll nod at your grandmother at the window. She'll know what it means.",
@@ -253,225 +514,1075 @@
   }
  },
  "beats": [
-  {"id": "brito_pass", "leg": "L0", "wd": [2, 3], "slot": "a", "at": "dock",
-   "label": "A patrol boat at the rental line", "title": "Keep it legal",
+  {
+   "id": "brito_pass",
+   "leg": "L0",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "a",
+   "at": "dock",
+   "label": "A patrol boat at the rental line",
+   "title": "Keep it legal",
    "scene": [
-    {"bg": "dock", "light": "day", "who": [["brito", "flat"]],
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
      "shot": "Sgt. Dalia Brito in a plain navy polo at the wheel of an unmarked grey patrol boat, idling past the Haulover rental dock, afternoon.",
-     "cap": "A grey patrol boat idles past the rental line. Its officer is reading hulls."},
-    {"bg": "dock", "light": "day", "who": [["brito", "up"]],
+     "cap": "A grey patrol boat idles past the rental line. Its officer is reading hulls."
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "brito",
+       "up"
+      ]
+     ],
      "shot": "Sgt. Dalia Brito leaning on the patrol boat's rail at Haulover in afternoon light, glasses pushed up, a dry half-smile toward the camera.",
-     "say": [["brito", "Nice hull. Keep it legal."]]}],
+     "say": [
+      [
+       "brito",
+       "Nice hull. Keep it legal."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"It is legal.\"", "tone": "bold", "fx": {"t": 2},
-     "r": "\"Then we'll get along fine, {mynum}.\" The boat idles on."},
-    {"t": "Raise a hand", "tone": "cool", "fx": {"b": 2},
-     "r": "She lifts two fingers off the wheel. That's the whole conversation."},
-    {"t": "\"You know my number already?\"", "tone": "funny", "fx": {"b": 1, "t": 1},
-     "r": "\"I know every number on this bay. Yours is new. That's all.\""}]},
-
-  {"id": "brito_bay7", "leg": "L0", "wd": 6, "ev": "am", "when": {"heat": 7, "flag": "mia_run_any"}, "title": "The roll-up",
+    {
+     "t": "\"It is legal.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Then we'll get along fine, {mynum}.\" The boat idles on."
+    },
+    {
+     "t": "Raise a hand",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     },
+     "r": "She lifts two fingers off the wheel. That's the whole conversation."
+    },
+    {
+     "t": "\"You know my number already?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 1,
+      "t": 1
+     },
+     "r": "\"I know every number on this bay. Yours is new. That's all.\""
+    }
+   ]
+  },
+  {
+   "id": "brito_bay7",
+   "leg": "L0",
+   "wd": 6,
+   "ev": "am",
+   "when": {
+    "heat": 7,
+    "flag": "mia_run_any"
+   },
+   "title": "The roll-up",
    "scene": [
-    {"bg": "bay7", "light": "day", "who": [["brito", "flat"]], "tag": ["run", "heat"],
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run",
+      "heat"
+     ],
      "shot": "Sgt. Dalia Brito in a navy polo on Bay 7's concrete apron in early sunlight, a paper coffee cup in hand, looking in under the half-open roll-up.",
-     "cap": "Roll-up half open. Someone from the county is drinking coffee on your apron."},
-    {"bg": "bay7", "light": "day", "who": [["brito", "cold"]], "tag": ["run", "heat"],
+     "cap": "Roll-up half open. Someone from the county is drinking coffee on your apron."
+    },
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "brito",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "run",
+      "heat"
+     ],
      "shot": "Sgt. Dalia Brito close on the sunlit apron outside Bay 7, polarised glasses down, shoulder radio on, eyes level on the camera.",
-     "say": [["brito", "Somebody rode a dark ski under the causeway last night. You wouldn't know."]]}],
+     "say": [
+      [
+       "brito",
+       "Somebody rode a dark ski under the causeway last night. You wouldn't know."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"I wouldn't.\"", "tone": "cool", "fx": {"t": -3},
-     "r": "\"No. You wouldn't.\" She finishes her coffee and takes the cup with her."},
-    {"t": "Say nothing", "tone": "cool", "fx": {"t": 2},
-     "r": "She nods as if you'd answered. Maybe you did."},
-    {"t": "\"Anybody hurt?\"", "tone": "honest", "fx": {"t": 4, "b": 1},
-     "r": "\"Nobody. This time.\" She looks at you a beat longer than she needs to."}]},
-
-  {"id": "brito_pit", "leg": "R8", "ev": "pre", "rep": "leg", "when": {"desc": true}, "title": "Race morning",
+    {
+     "t": "\"I wouldn't.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -3
+     },
+     "r": "\"No. You wouldn't.\" She finishes her coffee and takes the cup with her."
+    },
+    {
+     "t": "Say nothing",
+     "tone": "cool",
+     "fx": {
+      "t": 2
+     },
+     "r": "She nods as if you'd answered. Maybe you did."
+    },
+    {
+     "t": "\"Anybody hurt?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 1
+     },
+     "r": "\"Nobody. This time.\" She looks at you a beat longer than she needs to."
+    }
+   ]
+  },
+  {
+   "id": "brito_pit",
+   "leg": "R8",
+   "ev": "pre",
+   "rep": "leg",
+   "when": {
+    "desc": true
+   },
+   "title": "Race morning",
    "scene": [
-    {"bg": "@pits", "light": "day", "who": [["brito", "flat"]], "tag": ["desc"],
+    {
+     "bg": "@pits",
+     "light": "day",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "desc"
+     ],
      "shot": "Sgt. Dalia Brito standing under a plain white race canopy in the paddock in morning light, arms folded, glasses pushed up, shoulder radio on.",
-     "say": [["brito", "{desc}. That's what the radio says. It's what I'm looking at."]],
-     "v": [{"when": {"flag": "mia_vote_fail"}, "say": [["brito", "Not my water. Drove four hours anyway. {desc}, says the radio."]]}]}],
+     "say": [
+      [
+       "brito",
+       "{desc}. That's what the radio says. It's what I'm looking at."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vote_fail"
+       },
+       "say": [
+        [
+         "brito",
+         "Not my water. Drove four hours anyway. {desc}, says the radio."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "Race the Heron", "tone": "cool", "need": {"flag": "mia_heron_restored"}, "fx": {"t": 3, "bk": {"hap": 2}},
-     "r": "Hap's old hull. Nothing on it matches. Brito almost smiles. \"Clever.\""},
-    {"t": "Show her a respray receipt", "tone": "cool", "need": {"noflag": "mia_heron_restored"}, "dcost": 1800,
-     "fx": {"desc": 0, "heat": -15, "t": -2},
-     "r": "She reads it without taking it. \"Dated yesterday. From a yard that doesn't write receipts.\""},
-    {"t": "Give her Lionel's card", "tone": "bold", "cost": 3000, "fx": {"heat": -20, "t": -2},
-     "r": "\"The billboard guy.\" She pockets the card. \"He's better than his billboards. Race.\""},
-    {"t": "Tell her the truth", "tone": "honest", "remember": "brito", "fx": {"flag": "mia_brito_truth", "t": 10, "case": 5},
-     "r": "She hears all of it. \"Race. Then we talk. You bring the coffee.\""}]},
-
-  {"id": "mia_r8_arrive", "leg": "R8", "wd": 1, "slot": "m", "fixed": true, "at": "riveryard", "title": "Home water",
+    {
+     "t": "Race the Heron",
+     "tone": "cool",
+     "need": {
+      "flag": "mia_heron_restored"
+     },
+     "fx": {
+      "t": 3,
+      "bk": {
+       "hap": 2
+      }
+     },
+     "r": "Hap's old hull. Nothing on it matches. Brito almost smiles. \"Clever.\""
+    },
+    {
+     "t": "Show her a respray receipt",
+     "tone": "cool",
+     "need": {
+      "noflag": "mia_heron_restored"
+     },
+     "dcost": 1800,
+     "fx": {
+      "desc": 0,
+      "heat": -15,
+      "t": -2
+     },
+     "r": "She reads it without taking it. \"Dated yesterday. From a yard that doesn't write receipts.\""
+    },
+    {
+     "t": "Give her Lionel's card",
+     "tone": "bold",
+     "cost": 3000,
+     "fx": {
+      "heat": -20,
+      "t": -2
+     },
+     "r": "\"The billboard guy.\" She pockets the card. \"He's better than his billboards. Race.\""
+    },
+    {
+     "t": "Tell her the truth",
+     "tone": "honest",
+     "remember": "brito",
+     "fx": {
+      "flag": "mia_brito_truth",
+      "t": 10,
+      "case": 5
+     },
+     "r": "She hears all of it. \"Race. Then we talk. You bring the coffee.\""
+    }
+   ]
+  },
+  {
+   "id": "mia_r8_arrive",
+   "leg": "R8",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "riveryard",
+   "title": "Home water",
    "scene": [
-    {"bg": "riveryard", "light": "day",
+    {
+     "bg": "riveryard",
+     "light": "day",
      "shot": "The Miami River in early morning light, a drawbridge rising, an old wooden trawler at the bulkhead, freighters stacked with bicycles across the water.",
-     "cap": "Four weeks since Toba. The river smells of diesel and somebody's coffee."},
-    {"bg": "riveryard", "light": "day", "who": [["hap", "flat"]],
+     "cap": "Four weeks since Toba. The river smells of diesel and somebody's coffee."
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
      "shot": "Hap in his denim work shirt and badgeless captain's cap in the wheelhouse of his old trawler, morning, turning up a marine radio.",
-     "cap": "Hap's radio, the first advisory: a storm called Quilla, far out, just forming."},
-    {"bg": "riveryard", "light": "day", "who": [["hap", "down"]],
+     "cap": "Hap's radio, the first advisory: a storm called Quilla, far out, just forming."
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "hap",
+       "down"
+      ]
+     ],
      "shot": "Hap leaning in the trawler's wheelhouse doorway in morning light, squinting east past the freighters, white beard, arms crossed.",
-     "say": [["hap", "Quilla. They give the mean ones pretty names, kid. Always have."]]},
-    {"bg": "basin", "light": "day", "who": [["brito", "up"]], "tag": ["desc"],
+     "say": [
+      [
+       "hap",
+       "Quilla. They give the mean ones pretty names, kid. Always have."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "brito",
+       "up"
+      ]
+     ],
+     "tag": [
+      "desc"
+     ],
      "shot": "Sgt. Dalia Brito in a navy polo idling an unmarked grey patrol boat past orange race buoys on the Basin's green water, morning, graffiti grandstand behind.",
-     "say": [["brito", "{mynum}. Welcome home. Buoys stay in, you stay out of trouble. Deal?"]],
-     "v": [{"when": {"desc": true}, "say": [["brito", "{desc}. Welcome home anyway. Watch the weather."]]}]}],
+     "say": [
+      [
+       "brito",
+       "{mynum}. Welcome home. Buoys stay in, you stay out of trouble. Deal?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "desc": true
+       },
+       "say": [
+        [
+         "brito",
+         "{desc}. Welcome home anyway. Watch the weather."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "Raise a hand to Brito", "tone": "cool", "fx": {"b": 2}},
-    {"t": "Ask her about Quilla", "tone": "honest", "fx": {"t": 2},
-     "r": "\"Thursday, maybe. Buy your plywood today. By Wednesday it's gold.\""}]},
-
-  {"id": "mia_storm_duel", "leg": "R8", "wd": 4, "slot": "n", "fixed": true, "at": "bay7", "title": "Quilla",
-   "var": "mia_storm", "pri": 4, "when": {"flag": "mia_duel_rode"},
+    {
+     "t": "Raise a hand to Brito",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Ask her about Quilla",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Thursday, maybe. Buy your plywood today. By Wednesday it's gold.\""
+    }
+   ]
+  },
+  {
+   "id": "mia_storm_duel",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "bay7",
+   "title": "Quilla",
+   "var": "mia_storm",
+   "pri": 4,
+   "when": {
+    "flag": "mia_duel_rode"
+   },
    "scene": [
-    {"bg": "bay7", "light": "night", "who": [["ronny", "down"]],
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
      "shot": "Ronny in a rental-dock rash guard on a bucket inside Bay 7 at night, the roll-up shut and bowed by wind, a work lamp swinging.",
-     "cap": "Quilla finds the strip at eleven. The roll-up bows in and out, breathing."},
-    {"bg": "bay7", "light": "night", "who": [["ronny", "flat"]],
+     "cap": "Quilla finds the strip at eleven. The roll-up bows in and out, breathing."
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "ronny",
+       "flat"
+      ]
+     ],
      "shot": "Ronny holding a flashlight inside Bay 7 at night, grinning nervously, a thin sheet of rainwater creeping in under the roll-up door.",
-     "say": [["ronny", "Duel for the cameras, river for the shop. Good trade, {mynum}?"]]},
-    {"kind": "phone", "who": [["brito", "flat"]],
-     "say": [["brito", "{mynum}. Brito. I passed Chela's at eight. Shutters up. Yanet did them alone."]],
-     "v": [{"when": {"side": "tr_side_brito"}, "say": [["brito", "{mynum}. Brito. Chela's shutters are up. My witness had better be indoors."]]}]}],
+     "say": [
+      [
+       "ronny",
+       "Duel for the cameras, river for the shop. Good trade, {mynum}?"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "brito",
+       "{mynum}. Brito. I passed Chela's at eight. Shutters up. Yanet did them alone."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "side": "tr_side_brito"
+       },
+       "say": [
+        [
+         "brito",
+         "{mynum}. Brito. Chela's shutters are up. My witness had better be indoors."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"Thank you, Sergeant.\"", "tone": "sweet", "fx": {"t": 3}},
-    {"t": "\"Need a hand out there?\"", "tone": "bold", "fx": {"t": 5, "b": 2},
-     "r": "\"In this? No. Stay put, keep your phone on.\" She's gone before you answer."},
-    {"t": "Call Yanet next", "tone": "honest", "fx": {"bk": {"yanet": 3}},
-     "r": "Yanet picks up on the first ring. She doesn't call you anything. She stays on till the wind drops."}]},
-
-  {"id": "mia_storm_flood", "leg": "R8", "wd": 4, "slot": "n", "fixed": true, "at": "casa", "title": "Quilla",
-   "var": "mia_storm", "pri": 3, "when": {"flag": "mia_roof_flood"},
+    {
+     "t": "\"Thank you, Sergeant.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Need a hand out there?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "\"In this? No. Stay put, keep your phone on.\" She's gone before you answer."
+    },
+    {
+     "t": "Call Yanet next",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "yanet": 3
+      }
+     },
+     "r": "Yanet picks up on the first ring. She doesn't call you anything. She stays on till the wind drops."
+    }
+   ]
+  },
+  {
+   "id": "mia_storm_flood",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "casa",
+   "title": "Quilla",
+   "var": "mia_storm",
+   "pri": 3,
+   "when": {
+    "flag": "mia_roof_flood"
+   },
    "scene": [
-    {"bg": "casa", "light": "night",
+    {
+     "bg": "casa",
+     "light": "night",
      "shot": "The pale green house at night, every accordion shutter shut, rain driving sideways, palm fronds in the street, one candle's glow in a jalousie slit.",
-     "cap": "Power's out by ten. Chela lights the saint's candle and deals dominoes anyway."},
-    {"bg": "casa", "light": "night", "who": [["chela", "down"], ["yanet", "flat"]], "wear": {"yanet": "off"},
+     "cap": "Power's out by ten. Chela lights the saint's candle and deals dominoes anyway."
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "chela",
+       "down"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "yanet": "off"
+     },
      "shot": "Chela and Yanet under the carport at night after the worst has passed, flashlights on a brown water line on the house wall, rain easing.",
-     "say": [["chela", "Armando's roof. It held from nineteen seventy-one until about one o'clock."]]},
-    {"kind": "phone", "who": [["brito", "down"]],
-     "say": [["brito", "{mynum}. Brito. We go out at first light. Tell me Chela's house is standing."]],
-     "v": [{"when": {"side": "tr_side_brito"}, "say": [["brito", "{mynum}. Brito. Is Chela's house standing? And my witness indoors?"]]}]}],
+     "say": [
+      [
+       "chela",
+       "Armando's roof. It held from nineteen seventy-one until about one o'clock."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "brito",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "brito",
+       "{mynum}. Brito. We go out at first light. Tell me Chela's house is standing."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "side": "tr_side_brito"
+       },
+       "say": [
+        [
+         "brito",
+         "{mynum}. Brito. Is Chela's house standing? And my witness indoors?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"Standing. Not dry. Standing.\"", "tone": "honest", "fx": {"t": 3},
-     "r": "\"Standing's what I asked.\" Behind her, a generator coughs and catches."},
-    {"t": "Hand the phone to Chela", "tone": "sweet", "fx": {"b": 3, "bk": {"chela": 2}},
-     "r": "Chela tells Brito to come for colada on Wednesday, as if she's ever missed one."},
-    {"t": "\"Need a hand out there?\"", "tone": "bold", "fx": {"t": 5, "b": 2},
-     "r": "\"No. You've got a grandmother and a bucket. Use them.\""}]},
-
-  {"id": "mia_storm_dry", "leg": "R8", "wd": 4, "slot": "n", "fixed": true, "at": "casa", "title": "Quilla",
-   "var": "mia_storm", "pri": 2, "when": {"flag": "mia_roof_paid"},
+    {
+     "t": "\"Standing. Not dry. Standing.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Standing's what I asked.\" Behind her, a generator coughs and catches."
+    },
+    {
+     "t": "Hand the phone to Chela",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "chela": 2
+      }
+     },
+     "r": "Chela tells Brito to come for colada on Wednesday, as if she's ever missed one."
+    },
+    {
+     "t": "\"Need a hand out there?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "\"No. You've got a grandmother and a bucket. Use them.\""
+    }
+   ]
+  },
+  {
+   "id": "mia_storm_dry",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "casa",
+   "title": "Quilla",
+   "var": "mia_storm",
+   "pri": 2,
+   "when": {
+    "flag": "mia_roof_paid"
+   },
    "scene": [
-    {"bg": "casa", "light": "night",
+    {
+     "bg": "casa",
+     "light": "night",
      "shot": "The pale green house at night, every accordion shutter shut, rain driving sideways, palm fronds in the street, one candle's glow in a jalousie slit.",
-     "cap": "Power's out by ten. Chela lights the saint's candle and deals dominoes anyway."},
-    {"bg": "casa", "light": "night", "who": [["chela", "up"], ["yanet", "flat"]], "wear": {"yanet": "off"},
+     "cap": "Power's out by ten. Chela lights the saint's candle and deals dominoes anyway."
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "yanet": "off"
+     },
      "shot": "Chela and Yanet under the carport at night after the worst has passed, flashlights pointed up at a dry roof, rain easing off.",
-     "say": [["chela", "Dominoes. The roof doesn't need us standing here watching it."]]},
-    {"kind": "phone", "who": [["brito", "flat"]],
-     "say": [["brito", "{mynum}. Brito. We go out at first light. Tell me Chela's house is standing."]],
-     "v": [{"when": {"side": "tr_side_brito"}, "say": [["brito", "{mynum}. Brito. Is Chela's house standing? And my witness indoors?"]]}]}],
+     "say": [
+      [
+       "chela",
+       "Dominoes. The roof doesn't need us standing here watching it."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "brito",
+       "{mynum}. Brito. We go out at first light. Tell me Chela's house is standing."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "side": "tr_side_brito"
+       },
+       "say": [
+        [
+         "brito",
+         "{mynum}. Brito. Is Chela's house standing? And my witness indoors?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"Standing. Dry, even.\"", "tone": "honest", "fx": {"t": 3},
-     "r": "\"Dry. First good word all night.\" Behind her, somebody's radio calls her unit."},
-    {"t": "Hand the phone to Chela", "tone": "sweet", "fx": {"b": 3, "bk": {"chela": 2}},
-     "r": "Chela tells Brito to come for colada on Wednesday, as if she's ever missed one."},
-    {"t": "\"Need a hand out there?\"", "tone": "bold", "fx": {"t": 5, "b": 2},
-     "r": "\"No. You've got a dry house and a grandmother. Stay in both.\""}]},
-
-  {"id": "mia_storm_any", "leg": "R8", "wd": 4, "slot": "n", "fixed": true, "at": "bay7", "title": "Quilla",
+    {
+     "t": "\"Standing. Dry, even.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Dry. First good word all night.\" Behind her, somebody's radio calls her unit."
+    },
+    {
+     "t": "Hand the phone to Chela",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "chela": 2
+      }
+     },
+     "r": "Chela tells Brito to come for colada on Wednesday, as if she's ever missed one."
+    },
+    {
+     "t": "\"Need a hand out there?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "\"No. You've got a dry house and a grandmother. Stay in both.\""
+    }
+   ]
+  },
+  {
+   "id": "mia_storm_any",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "bay7",
+   "title": "Quilla",
    "var": "mia_storm",
    "scene": [
-    {"bg": "bay7", "light": "night",
+    {
+     "bg": "bay7",
+     "light": "night",
      "shot": "Bay 7's roll-up door shut and bowed by wind at night, rain sheeting across the dark industrial strip, the sodium light out.",
-     "cap": "Quilla hits the strip at eleven. You sit it out with your tools and a dead fan."},
-    {"kind": "phone", "who": [["brito", "flat"]],
-     "say": [["brito", "{mynum}. Brito. Calling everyone I'd hate to fish out tomorrow. Say something."]],
-     "v": [{"when": {"side": "tr_side_brito"}, "say": [["brito", "{mynum}. Brito. Say something. My witness had better be indoors."]]}]}],
-   "ch": [
-    {"t": "\"Indoors. Mostly dry.\"", "tone": "honest", "fx": {"t": 3},
-     "r": "\"Mostly's fine. Charge your phone.\" Behind her, a generator coughs and catches."},
-    {"t": "\"Need a hand out there?\"", "tone": "bold", "fx": {"t": 5, "b": 2},
-     "r": "\"In this? No. Stay put, keep your phone on.\" She's gone before you answer."}]},
-
-  {"id": "brito_havasu", "leg": "R9", "wd": 4, "slot": "e", "at": "hav:channel", "when": {"side": "tr_side_brito"},
-   "label": "Brito at the channel", "title": "The sting",
-   "scene": [
-    {"bg": "hav:channel", "light": "dim", "who": [["brito", "flat"]],
-     "shot": "Sgt. Dalia Brito in a navy polo at a boat slip on a desert channel at dusk beside an officer in plain tan, the old stone bridge behind.",
-     "cap": "Brito's on a slip borrowed from the Arizona lake unit. Desert doesn't suit her."},
-    {"bg": "hav:channel", "light": "dim", "who": [["brito", "flat"]], "tag": ["run"],
-     "shot": "Sgt. Dalia Brito close on the channel slip at dusk, glasses pushed up, shoulder radio on, the stone bridge's lights coming on behind.",
-     "say": [["brito", "Boyd asked you to carry his bag on Friday. Carry it. Like he asked."]]},
-    {"bg": "hav:channel", "light": "dim", "who": [["brito", "cold"]], "tag": ["case"],
-     "shot": "Sgt. Dalia Brito looking out over the darkening channel at dusk, arms folded, the officer in plain tan a few steps back on the slip.",
-     "say": [["brito", "The buyer is Arizona's. Boyd is mine. Fifteen years mine."]],
-     "v": [{"when": {"know": 3}, "say": [["brito", "The buyer is Arizona's. Boyd is mine, and my partner's. Fifteen years."]]}]},
-    {"bg": "hav:channel", "light": "dim", "who": [["brito", "up"]], "tag": ["case"],
-     "shot": "Sgt. Dalia Brito with a rare dry half-smile on the slip at dusk, glasses pushed up, the bridge lit gold behind her.",
-     "say": [["brito", "After, you go home with your name. That was July's deal."]],
+     "cap": "Quilla hits the strip at eleven. You sit it out with your tools and a dead fan."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "brito",
+       "{mynum}. Brito. Calling everyone I'd hate to fish out tomorrow. Say something."
+      ]
+     ],
      "v": [
-      {"when": {"flag": "mia_ledger_brito"}, "say": [["brito", "Hap's paper did half the work. You go home with your name. Don't tell him."]]},
-      {"when": {"flag": "mia_yanet_brito"}, "say": [["brito", "Yanet's shoebox put Teo on the list. You go home with your name."]]},
-      {"when": {"flag": "mia_brito_truth"}, "say": [["brito", "You told me the truth in September. Now I'm returning the favour."]]}]}],
+      {
+       "when": {
+        "side": "tr_side_brito"
+       },
+       "say": [
+        [
+         "brito",
+         "{mynum}. Brito. Say something. My witness had better be indoors."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"I'll carry it.\"", "tone": "honest", "fx": {"t": 5}},
-    {"t": "\"And if it goes wrong?\"", "tone": "cool", "fx": {"b": 2},
-     "r": "\"Then I'm the first boat you see. I'm always the first boat.\""},
-    {"t": "\"Keep Hap out of it.\"", "tone": "sweet", "fx": {"t": 3, "bk": {"hap": 2}},
-     "r": "\"He's out. He was out the night you said yes.\""}]}
- ],
- "calls": [
-  {"id": "brito_door1", "leg": "R6", "wd": 5, "slot": "n", "remote": true, "title": "Door one",
+    {
+     "t": "\"Indoors. Mostly dry.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Mostly's fine. Charge your phone.\" Behind her, a generator coughs and catches."
+    },
+    {
+     "t": "\"Need a hand out there?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "\"In this? No. Stay put, keep your phone on.\" She's gone before you answer."
+    }
+   ]
+  },
+  {
+   "id": "brito_havasu",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "e",
+   "at": "hav:channel",
+   "when": {
+    "side": "tr_side_brito"
+   },
+   "label": "Brito at the channel",
+   "title": "The sting",
    "scene": [
-    {"kind": "ring", "who": [["brito", "flat"]]},
-    {"kind": "phone", "who": [["brito", "down"]],
-     "say": [["brito", "Four in the afternoon here. I've been up since four in the morning. Listen."]]},
-    {"kind": "phone", "who": [["brito", "flat"]], "tag": ["case"],
-     "say": [["brito", "Vos's money just bounced. Everybody's picking a chair tonight. Here's mine."]],
-     "v": [{"when": {"flag": "mia_ledger_brito"}, "say": [["brito", "I've got Hap's paper. Vos's money just bounced. Here's my chair."]]}]},
-    {"kind": "phone", "who": [["brito", "flat"]], "tag": ["case"],
-     "say": [["brito", "Give me whoever's above you. I keep Hap and Yanet out of it. That's the offer."]]}],
+    {
+     "bg": "hav:channel",
+     "light": "dim",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "shot": "Sgt. Dalia Brito in a navy polo at a boat slip on a desert channel at dusk beside an officer in plain tan, the old stone bridge behind.",
+     "cap": "Brito's on a slip borrowed from the Arizona lake unit. Desert doesn't suit her."
+    },
+    {
+     "bg": "hav:channel",
+     "light": "dim",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Sgt. Dalia Brito close on the channel slip at dusk, glasses pushed up, shoulder radio on, the stone bridge's lights coming on behind.",
+     "say": [
+      [
+       "brito",
+       "Boyd asked you to carry his bag on Friday. Carry it. Like he asked."
+      ]
+     ]
+    },
+    {
+     "bg": "hav:channel",
+     "light": "dim",
+     "who": [
+      [
+       "brito",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "shot": "Sgt. Dalia Brito looking out over the darkening channel at dusk, arms folded, the officer in plain tan a few steps back on the slip.",
+     "say": [
+      [
+       "brito",
+       "The buyer is Arizona's. Boyd is mine. Fifteen years mine."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "know": 3
+       },
+       "say": [
+        [
+         "brito",
+         "The buyer is Arizona's. Boyd is mine, and my partner's. Fifteen years."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "hav:channel",
+     "light": "dim",
+     "who": [
+      [
+       "brito",
+       "up"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "shot": "Sgt. Dalia Brito with a rare dry half-smile on the slip at dusk, glasses pushed up, the bridge lit gold behind her.",
+     "say": [
+      [
+       "brito",
+       "After, you go home with your name. That was July's deal."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_ledger_brito"
+       },
+       "say": [
+        [
+         "brito",
+         "Hap's paper did half the work. You go home with your name. Don't tell him."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_yanet_brito"
+       },
+       "say": [
+        [
+         "brito",
+         "Yanet's shoebox put Teo on the list. You go home with your name."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_brito_truth"
+       },
+       "say": [
+        [
+         "brito",
+         "You told me the truth in September. Now I'm returning the favour."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"You've got a witness.\"", "tone": "honest", "fx": {"side": "tr_side_brito", "t": 10, "b": 3},
+    {
+     "t": "\"I'll carry it.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "\"And if it goes wrong?\"",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Then I'm the first boat you see. I'm always the first boat.\""
+    },
+    {
+     "t": "\"Keep Hap out of it.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 3,
+      "bk": {
+       "hap": 2
+      }
+     },
+     "r": "\"He's out. He was out the night you said yes.\""
+    }
+   ]
+  },
+  {
+   "id": "brito_door1",
+   "in": "gyr_storm",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "brito",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "brito",
+       "Four in the afternoon here. I've been up since four in the morning. Listen."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "brito",
+       "Vos's money just bounced. Everybody's picking a chair tonight. Here's mine."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_ledger_brito"
+       },
+       "say": [
+        [
+         "brito",
+         "I've got Hap's paper. Vos's money just bounced. Here's my chair."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "brito",
+       "Give me whoever's above you. I keep Hap and Yanet out of it. That's the offer."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You've got a witness.\"",
+     "tone": "honest",
+     "fx": {
+      "side": "tr_side_brito",
+      "t": 10,
+      "b": 3
+     },
      "then": [
-      {"kind": "phone", "who": [["brito", "up"]], "tag": ["case"],
-       "say": [["brito", "Good. Change nothing. Ride, eat, sleep. I'll call when I need you."]]}]},
-    {"t": "\"Not tonight, Sergeant.\"", "tone": "cool", "fx": {"flag": "mia_door1_no", "t": -3},
-     "then": [
-      {"kind": "phone", "who": [["brito", "flat"]],
-       "say": [["brito", "Okay. The offer stays open. Doors don't, in my experience."]]}]}]}
+      {
+       "kind": "phone",
+       "who": [
+        [
+         "brito",
+         "up"
+        ]
+       ],
+       "tag": [
+        "case"
+       ],
+       "say": [
+        [
+         "brito",
+         "Good. Change nothing. Ride, eat, sleep. I'll call when I need you."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ],
  "texts": [
-  {"id": "brito_r4text", "when": {"leg": ["R4"], "bars": 2},
+  {
+   "id": "brito_r4text",
+   "when": {
+    "leg": [
+     "R4"
+    ],
+    "bars": 2
+   },
    "text": "Brito. Chela gave me this number. Daytona isn't my water. Be boring anyway.",
    "opts": [
-    {"t": "\"Thanks, Sergeant.\"", "fx": {"t": 2}},
-    {"t": "\"Is that advice?\"", "fx": {"b": 1}, "r": "\"It's a text. Advice costs more.\""},
-    {"t": "Leave it on read", "fx": {"t": -1}}]}
+    {
+     "t": "\"Thanks, Sergeant.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Is that advice?\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"It's a text. Advice costs more.\""
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "t": -1
+     }
+    }
+   ]
+  }
  ],
  "epi": [
-  {"when": {"flag": "tr_boyd_fell", "side": "tr_side_brito"},
+  {
+   "when": {
+    "flag": "tr_boyd_fell",
+    "side": "tr_side_brito"
+   },
    "x": "Brito retires in spring. Then a photo: a bait shop on the river, new paint.",
-   "card": {"pic": "riveryard", "lines": [
-    "She bought her father's old counter back. Same scale, same ice chest.",
-    "\"Shrimp's a dollar. Racers pay double.\""]}},
-  {"when": {"flag": "tr_boyd_fell"},
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "She bought her father's old counter back. Same scale, same ice chest.",
+     "\"Shrimp's a dollar. Racers pay double.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "tr_boyd_fell"
+   },
    "x": "The feds took Boyd. Brito read about it at the window, Wednesday, over a colada.",
-   "card": {"pic": "window", "lines": [
-    "Kerr's name is in every story. Hers is in none of them.",
-    "\"Fifteen years. Somebody got him. I'll take somebody.\""]}},
-  {"when": {"case": 60},
+   "card": {
+    "pic": "window",
+    "lines": [
+     "Kerr's name is in every story. Hers is in none of them.",
+     "\"Fifteen years. Somebody got him. I'll take somebody.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "case": 60
+   },
    "x": "Brito reads you your rights outside Bay 7. She never looks away. She hates it.",
-   "card": {"pic": "bailslip", "lines": [
-    "\"You have the right to remain silent, {mynum}. Use it.\"",
-    "She's outside the courthouse anyway, with two coladas."]}},
-  {"x": "Wednesday at the window, same as always: Brito, a colada, the domino table.",
-   "card": {"pic": "window", "lines": [
-    "Boyd's boat still crosses the bay. She still watches it go.",
-    "\"Fifteen years. What's sixteen.\""]}}
+   "card": {
+    "pic": "bailslip",
+    "lines": [
+     "\"You have the right to remain silent, {mynum}. Use it.\"",
+     "She's outside the courthouse anyway, with two coladas."
+    ]
+   }
+  },
+  {
+   "x": "Wednesday at the window, same as always: Brito, a colada, the domino table.",
+   "card": {
+    "pic": "window",
+    "lines": [
+     "Boyd's boat still crosses the bay. She still watches it go.",
+     "\"Fifteen years. What's sixteen.\""
+    ]
+   }
+  }
  ]
 }
