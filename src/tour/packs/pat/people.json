@@ -1,0 +1,349 @@
+{
+ "ton": {
+  "n": "Ton",
+  "full": "Ton Saelim",
+  "age": 26,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "the home hope in the support class, racing his late-career father's rebuilt ski",
+  "v": "Cheerful and competitive; English full of racing words; Thai with Mee; jokes at his own expense; a wai to his elders.",
+  "know": [
+   "His father crashed out of the lead in the 1998 cup final, two buoys from the line, and never won the big cup.",
+   "The ski he races is his father's, rebuilt by Mee three times from the hull up.",
+   "He is afraid to win, because then his father's story ends and his own has to begin."
+  ],
+  "cold": "Still grinning, but the grin stops at his eyes.",
+  "mood": {
+   "up": "A quick, wide grin, cap pushed back.",
+   "flat": "Squinting at the water, measuring the chop.",
+   "down": "Cap pulled low, picking at a glove.",
+   "cold": "Polite and busy with something else."
+  },
+  "look": "a Thai man of 26, slim, light-brown skin, short spiky black hair, a quick grin",
+  "wear": {
+   "usual": "a plain navy team polo with blank panels and a plain cap",
+   "race": "a blue-and-white race suit with blank panels"
+  },
+  "sched": [
+   [
+    "paddock",
+    7,
+    11,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "market",
+    18,
+    22,
+    {
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "paddock",
+    7,
+    18,
+    {}
+   ]
+  ],
+  "ties": {
+   "mee": 3,
+   "tan": 1,
+   "nok": 1
+  },
+  "treat": [
+   "An iced coffee from the stall",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ],
+  "guest": {
+   "name": "TON",
+   "num": 98,
+   "hull": "#1f4fa8",
+   "trim": "#f4f1ea",
+   "launch": 1.0,
+   "corner": 1.04,
+   "chopR": 1.03
+  }
+ },
+ "mee": {
+  "n": "Mee",
+  "full": "Mee Thongdee",
+  "age": 48,
+  "g": "she",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "fear",
+  "role": "Isan mechanic for a local team, who ties a garland to your bow and arranges a blessing for your ski",
+  "v": "Blunt, funny, superstitious and practical in one breath; short, exact English; calls Rory the big one.",
+  "know": [
+   "She learned engines on her father's longtail boats on the Mekong at Nong Khai, before she could reach the tiller.",
+   "Two daughters at university in Bangkok, paid for by other people's skis.",
+   "She believes in the boat's spirit and in good impellers, and sees no difference between them."
+  ],
+  "cold": "She keeps working and answers the engine instead of you.",
+  "mood": {
+   "up": "Laughing, a spanner pointed at you like a finger.",
+   "flat": "Squinting into an engine bay.",
+   "down": "Wiping her hands slowly on a rag, looking at the sea.",
+   "cold": "Back turned, a torch in her teeth."
+  },
+  "look": "a Thai woman of 48, compact, dark-tan skin, short greying hair, laugh lines, grease on her forearms",
+  "wear": {
+   "usual": "a grey work shirt with the sleeves rolled, work trousers, white string bracelets on both wrists"
+  },
+  "sched": [
+   [
+    "spirit",
+    5,
+    9,
+    {
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "paddock",
+    6,
+    18,
+    {}
+   ],
+   [
+    "market",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "ton": 3,
+   "tan": 2,
+   "rory": 2
+  },
+  "treat": [
+   "A bag of ripe mangoes",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "nok": {
+  "n": "Nok",
+  "full": "Nok Chaiyaporn",
+  "age": 31,
+  "rom": 1,
+  "town": "heart",
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "avoidant",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "wild",
+    "funny"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "role": "captain of a small dive boat at the pier, who doesn't wait for anyone",
+  "v": "Easy, teasing, laconic; divers' English; mai pen rai as a philosophy; laughs at danger.",
+  "know": [
+   "Nok bought the boat with a loan from an aunt and paid it back in four seasons, a season early.",
+   "An ex, a foreign diver, left on a morning ferry without a word. That is why Nok doesn't wait.",
+   "The boat carries Nok's grandmother's name, and Nok wants a second boat before forty."
+  ],
+  "cold": "Busy with a regulator, and the boat is leaving soon.",
+  "mood": {
+   "up": "Laughing with the whole face, sunglasses pushed up.",
+   "flat": "Easy and amused, eyes on the horizon.",
+   "down": "Quiet, coiling a line that is already coiled.",
+   "cold": "Sunglasses on, the engine already running."
+  },
+  "look": {
+   "w": "a Thai woman of 31, sun-dark skin, black hair cropped short at the ears, a silver ring in one ear, dark amused eyes",
+   "m": "a Thai man of 31, sun-dark skin, short black hair, a thin moustache, dark amused eyes"
+  },
+  "wear": {
+   "usual": "a navy rash guard, faded board shorts, a sun-faded cap, sunglasses on a cord, a small wave tattoo on one wrist",
+   "off": "a loose white linen shirt with rolled sleeves over board shorts, sandals"
+  },
+  "sched": [
+   [
+    "club",
+    22,
+    24,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "market",
+    19,
+    23,
+    {
+     "wd": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "pier",
+    6,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "ton": 1,
+   "ying": 1
+  },
+  "treat": [
+   "Grilled squid on a stick",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "ying": {
+  "n": "Ying",
+  "full": "Ying Kasem",
+  "age": 38,
+  "g": "she",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "owner of Sabai Deck, a beach club on Jomtien, who books your first show and owes Teo's friends on her land lease",
+  "v": "Smooth and hospitable; never says no; Thai, English and Mandarin in one sentence; very funny about tourists.",
+  "know": [
+   "She started on this beach at nineteen, selling cold drinks from a cooler on a cart she pushed herself.",
+   "The club's land lease ends next year, and Teo's friends offered to help with the renewal.",
+   "She knows exactly what Teo is, and she hates owing him."
+  ],
+  "cold": "Charming to the last syllable, and you are already outside.",
+  "mood": {
+   "up": "Laughing behind her hand, gold watch catching the light.",
+   "flat": "Reading glasses on, reading you.",
+   "down": "Glasses off, rubbing the bridge of her nose.",
+   "cold": "A hostess's smile that has closed the door."
+  },
+  "look": "a Thai woman of 38, a glossy black bob, light skin, red lipstick",
+  "wear": {
+   "usual": "a cream linen blazer over a black silk top, a gold watch, reading glasses she pretends not to need"
+  },
+  "sched": [
+   [
+    "club",
+    11,
+    26,
+    {}
+   ]
+  ],
+  "ties": {
+   "teo": 2,
+   "nok": 1,
+   "quinn": 1
+  },
+  "treat": [
+   "White orchids for the bar",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "tan": {
+  "n": "Tan",
+  "full": "Tan",
+  "age": 23,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "fear",
+  "role": "works his uncle's rental line, races a twenty-year-old ski at local meets, and knows the scratches are old",
+  "v": "Shy and quick; English in fragments he's embarrassed by; brave when it counts.",
+  "know": [
+   "He sleeps in the hammock at the rental line, and has since he was nineteen.",
+   "He rebuilt his twenty-year-old ski from three wrecks, mostly at night.",
+   "The rental man is his uncle, and speaking up for you cost him his bed."
+  ],
+  "cold": "Eyes down, very busy with a rope.",
+  "mood": {
+   "up": "A sudden shy grin, hair in his eyes.",
+   "flat": "Watching the water, hands in his pockets.",
+   "down": "Sitting on a rental ski's seat, looking at his feet.",
+   "cold": "Turned away, untangling a line."
+  },
+  "look": "a Thai man of 23, lanky, brown skin, hair falling in his eyes, a pale scar on one shin",
+  "wear": {
+   "usual": "a faded football jersey with no crest, board shorts, flip-flops"
+  },
+  "sched": [
+   [
+    "paddock",
+    13,
+    18,
+    {
+     "wd": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "rentals",
+    7,
+    20,
+    {}
+   ]
+  ],
+  "ties": {
+   "mee": 2,
+   "ton": 1
+  },
+  "treat": [
+   "Iced tea and a plate of fried rice",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ }
+}
