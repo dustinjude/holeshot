@@ -205,12 +205,14 @@ function reset(){
   if(gmode==='run'){const q=HX.run; wd.laps=q.laps||1; pl=runGrid(wd,sel.r,sel.c,playerMod(),q.cops,q.pace,garageMod(PARTS.map(()=>q.level|0),null,null)); runBegin();}
   else pl=gridUp(wd,sel.r,sel.c,racePace,playerMod(),rivalMod(),order);
   skis=wd.skis; ais=skis.filter(s=>!s.me);
+  // where the start is the player's reaction, the rivals react like people too (see BAND_WIN). Patrol skis are never here.
+  if(reactStart()) for(const s of ais) s.hold+=RIV_REACT+(Math.random()*2-1)*RIV_JIT;
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=wd.laps; set(el.lapN,'/'+LAPS); set(el.posN,'/'+skis.length);
   parts=[]; lapSeen=0; lapStart=0; bestLap=0; rescSeen=0; finT=0; cpSeen=new Set();
   stat={vmax:0,clean:0,turns:0,off:0,rough:0};
-  stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
+  stick=null; ptrs.clear(); ST.id=null; tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h;
   landSeen=0;
   if(G.on) g3Skis(); else dressSkis();
@@ -272,9 +274,12 @@ function stage(){
 }
 
 function hintText(){
-  const air=' Off a wave, land with the bars straight.';
-  if(finePtr) return 'Left and right arrows steer. The throttle is automatic. Down arrow brakes.'+air;
-  return (opt.ctrl==='hold'?'Hold the left or right side of the screen to steer. Hold both sides to brake.'
+  // where the start is the player's, how to start comes first, in place of the line about landings, to keep the banner short
+  const rs=reactStart(), air=rs?'':' Off a wave, land with the bars straight.';
+  if(finePtr) return (rs?'Press the up arrow the moment the band drops. Press it after the 1 card and before the band and you\'re held. ':'')+
+    'Left and right arrows steer. The throttle is automatic. Down arrow brakes.'+air;
+  return (rs?'Tap the moment the band drops. Tap after the 1 card and before the band and you\'re held. ':'')+
+    (opt.ctrl==='hold'?'Hold the left or right side of the screen to steer. Hold both sides to brake.'
     :'Slide your thumb left or right to steer. A second thumb brakes.')+air;
 }
 function startCountdown(){
@@ -282,6 +287,10 @@ function startCountdown(){
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
+  // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
+  const fi=TURNS.findIndex(t=>t.idx>FRONT);
+  Object.assign(ST,{band:reactStart()?1.8+BAND_WIN[0]+Math.random()*(BAND_WIN[1]-BAND_WIN[0]):3,taps1:taps,tapsB:taps,go:false,jump:false,late:false,
+    react:null,turn1:null,at:TURNS.length?(fi>=0?TURNS[fi].idx:N+TURNS[0].idx):0,id:null});
   setLive(true);
   const what=gmode==='tour'?'Round '+(tStop()+1)+' · Moto '+(tour.round%2+1)+' · ':gmode==='items'?'Item race · ':gmode==='crates'?'Crate run · ':'';
   el.banT.textContent=what+site.name+(rev?' reverse':'')+' · '+lapsTxt(LAPS);
@@ -297,9 +306,10 @@ function backToSetup(){
 }
 function pauseGame(){
   if(paused||(mode!=='race'&&mode!=='count')) return;
-  paused=true; stick=null; ptrs.clear(); el.pause.hidden=false; audioFrame();
+  paused=true; stick=null; ptrs.clear(); ST.id=null; el.pause.hidden=false; audioFrame();
 }
-function resumeGame(){paused=false; el.pause.hidden=true;}
+// Touches made while paused are not a jump or a launch: only fresh taps after the resume count.
+function resumeGame(){paused=false; el.pause.hidden=true; ST.taps1=ST.tapsB=taps;}
 
 function place(){
   const me=pl.lap*N+pl.idx; let p=1;
@@ -346,7 +356,9 @@ function finish(){
   if(inTour) tourScore(rows.map(r=>r.ri));
   el.place.textContent=ordinal(p);
   el.resEyebrow.textContent=(inTour?'Round '+stopNo+' · Moto '+(moto+1):'Checkered flag')+' · '+site.name+(rev?' reverse':'');
-  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns],['Rivals',paceName(racePace)]]);
+  // Where the start was the player's, its cell takes the place of the rivals' level, which moves to the summary with turn 1.
+  const rs=reactStart();
+  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns],rs?['Start',startText()]:['Rivals',paceName(racePace)]]);
   board(rows.map((r,i)=>({name:r.name,craft:r.craft,val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:inTour?'+'+PTS[i]+' pts':'',me:r.me})));
   const bk='v12.best.'+site.id+(rev?'.rev':''), best=parseFloat(load(bk)), record=!(best<=finT);
   if(record) store(bk,finT);
@@ -359,6 +371,8 @@ function finish(){
     if(p===1&&margin>4&&riv!=='3') tip=' Winning easily? Pick a tougher rival level, or Auto, under More.';
     else if(p>=6&&riv!=='0') tip=' Tough field? Pick a gentler rival level, or Auto, under More.';
   }
+  if(rs&&!tip&&ST.jump) tip=' Wait for the band: a tap after the 1 card and before it holds you on the line.';
+  else if(rs&&!tip&&ST.late) tip=' Tap the moment the band drops: wait for the ski and it leaves late.';
   if(!tip&&p>1&&stat.clean<stat.turns/2) tip=' Take the turn buoys close on the inside to build flow and carry more speed.';
   // prize money, and what the race took out of the ski
   const gb=build(myCraft()), prize=Math.round(PURSE[p-1]*CLASSES[gar.cls].pay*(.3+.7*racePace)*HX.purse/10)*10;
@@ -366,7 +380,9 @@ function finish(){
   gb.w[0]=Math.max(0,gb.w[0]-(4+.2*stat.rough)); gb.w[1]=Math.max(0,gb.w[1]-(3+1.5*gb.p[3])); gb.w[2]=Math.max(0,gb.w[2]-(3+1.2*stat.off+.1*stat.rough));
   saveGar();
   const tired=Math.min(gb.w[0],gb.w[1],gb.w[2])<60?' Your ski needs work: see the Garage.':'';
-  el.sum.textContent='Your time '+fmt(finT)+'. Prize '+money(prize)+'.'+(record&&best>0?' New personal best here.':'')+tired+tip;
+  const lvl=paceName(racePace)+' rivals', into=!rs?'':ST.turn1===1?' You took the holeshot against '+lvl+'.':
+    ST.turn1!=null?' You were '+ordinal(ST.turn1)+' into turn 1 against '+lvl+'.':' Rivals: '+paceName(racePace)+'.';
+  el.sum.textContent='Your time '+fmt(finT)+'. Prize '+money(prize)+'.'+into+(record&&best>0?' New personal best here.':'')+tired+tip;
   el.podBtn.hidden=inTour;
   if(inTour){el.again.textContent=moto?'Weekend overall':'Weekend standings'; resAction=showWeekend; el.swap.hidden=true;}
   else if(HX.on){el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
@@ -606,16 +622,19 @@ function dragTrimLight(){
 function readInput(dt){
   const kS=(keys.right?1:0)-(keys.left?1:0);
   inp.brk=keys.lift?1:0;
+  // In Slide the touch that launched the ski off the line is not a braking thumb, even with the steering thumb already down,
+  // until it is lifted.
+  const more=ptrs.size-(ST.id!=null&&ptrs.has(ST.id)?1:0);
   if(opt.ctrl==='slide'&&stick){
     // the bars follow the thumb: slide it left or right of where it landed. A second thumb is the brake.
     const dx=stick.x-stick.ox, a=Math.abs(dx)-5;
     inp.steer=a>0?clamp((dx<0?-a:a)/(SLIDE[opt.feel]||SLIDE.mid),-1,1):0; inp.dig=false;
-    if(ptrs.size) inp.brk=1;
+    if(more) inp.brk=1;
     return;
   }
   let L=keys.left, R=keys.right;
   if(opt.ctrl==='hold') for(const x of ptrs.values()){if(x<W/2)L=true;else R=true;}
-  else if(ptrs.size) inp.brk=1;
+  else if(more) inp.brk=1;
   if(L!==padL){padL=L; el.padL.classList.toggle('on',L);}
   if(R!==padR){padR=R; el.padR.classList.toggle('on',R);}
   // A side held turns that way; both sides together is the brake. Thumbs that overlap for a moment while
@@ -638,6 +657,24 @@ function spray(dt){
   }
 }
 
+// ---------- the start ----------
+// In a race or a tour (and so in the city's open races and race weekends) the start is the player's. The band drops at a
+// moment nobody can predict, BAND_WIN seconds after the 1 card, and the ski goes on the first fresh tap or up arrow after
+// it. A fresh tap after the 1 card and before the band jumps it: the ski is then held START_JUMP seconds from the band. With
+// no tap the ski goes by itself START_LATE seconds after the band. Each rival leaves RIV_REACT later than its launch rating
+// alone would say, give or take RIV_JIT each race, which stands for the time a person's eye, thumb and screen take.
+// Every other mode keeps the band at 3 s and the ski's own .1 s launch: in items the up arrow is the item button, crates
+// are solo, the drag strip has its own tree, and runs from the law are tuned to that launch.
+// The window, the jump hold and RIV_REACT are first guesses, for Dustin to set once he has done a few starts on his phone.
+const BAND_WIN=[.8,2.0], START_JUMP=1.0, START_LATE=.5, RIV_REACT=.08, RIV_JIT=.04;
+const reactStart=()=>gmode==='single'||gmode==='tour';
+// The start as it happens. band: when the band drops, on the countT clock. taps1 and tapsB: the tap count at the 1 card and
+// at the band, so that only fresh taps count. go: the ski has been let go. react: seconds from the band to the launching tap.
+// jump, late: how it went otherwise. at: how far along the course (lap*N+idx) the first turn buoy is. turn1: the player's
+// place when the first ski got round it. tap: the pointer of the latest tap (null for a key). id: the launching pointer.
+const ST={band:3,taps1:0,tapsB:0,go:false,jump:false,late:false,react:null,turn1:null,at:0,tap:null,id:null};
+function startText(){return ST.jump?'Jump':ST.late?'Late':ST.react!=null?ST.react.toFixed(3).replace(/^0/,''):'–';}
+
 // ---------- frame ----------
 const CFG={aids:true,rate:3.6,lock:1,help:HELP};
 function update(dt){
@@ -645,19 +682,36 @@ function update(dt){
   clock+=dt; wd.env.t=clock;
   if(flashUntil&&clock>flashUntil){el.flash.className='flash';flashUntil=0;}
   if(resAt&&clock>=resAt){resAt=0; if(mode==='done') el.result.hidden=false;}
+  // The ski waits on the line for a fresh tap after the band, or goes by itself once START_LATE has run out. This comes
+  // before the touches are read, so the launching touch is never taken for a brake, not even for one step.
+  if(mode==='race'&&reactStart()&&!ST.go&&pl.hold>8){
+    if(taps!==ST.tapsB){
+      ST.go=true; ST.react=wd.t; ST.id=ST.tap; pl.hold=0;
+      // Any other touch already down (bar Slide's steering thumb) was resting from before: it is forgotten until it is
+      // lifted, so it can neither brake with the launching touch nor fight it for the bars.
+      for(const id of [...ptrs.keys()]) if(id!==ST.id) ptrs.delete(id);
+      flash(ST.react.toFixed(3),'big',700); blip(1040,.08,'square',.1); buzz(20);
+    }else if(wd.t>=START_LATE){ST.go=ST.late=true; pl.hold=0; flash('Late off the line','bad',900);}
+  }
   readInput(dt);
   if(cele) celeStep(dt);
   if(gmode==='drag'){if(mode!=='idle') dragUpdate(dt);}
   else{
   if(mode==='count'){
-    // three, two, one at a steady beat, then everyone goes
     countT+=dt;
-    // as on a real line: the 2 card, the 1 card, then the band goes
+    // as on a real line: the 2 card, the 1 card, then the band goes, at 3 s or, in a race or a tour, when nobody can predict
     if(card<1&&countT>=.7){card=1; flash('2','big',800); blip(440,.12,'square',.1);}
-    if(card<2&&countT>=1.8){card=2; flash('1','big',800); blip(440,.12,'square',.1);}
-    if(countT>=3){
+    if(card<2&&countT>=1.8){card=2; flash('1','big',800); blip(440,.12,'square',.1); ST.taps1=taps;}
+    // A fresh tap after the 1 card jumps the band. One seen in the step the band falls was made before it could be seen.
+    if(reactStart()&&card===2&&!ST.jump&&taps!==ST.taps1){ST.jump=true; flash('Jumped the band','bad',1400); blip(150,.4,'sawtooth',.12); buzz(40);}
+    if(countT>=ST.band){
       mode='race'; wd.go=true; el.banner.hidden=true;
-      flash('Go','big',650); blip(880,.35,'square',.14); buzz(30);
+      if(reactStart()){
+        // a jumper is held from the band; a ski on autopilot (the test hook) goes as it always has; anyone else waits for a tap
+        pl.hold=ST.jump?START_JUMP:pl.ai?.1:9; ST.tapsB=taps;
+      }
+      if(ST.jump) flash('Jumped the band','bad',START_JUMP*1000); else flash('Go','big now',650);
+      blip(880,.35,'square',.14); buzz(30);
     }
   }
   if(mode==='podium'){if(cer) cer.t+=dt;}
@@ -669,12 +723,23 @@ function update(dt){
     if(isArc()&&mode==='race') arcadeStep(dt);
     if(mode==='race'){
       if(pl.v>stat.vmax) stat.vmax=pl.v;
+      // The holeshot: once the first ski is round the first turn buoy, the player's place then is kept and called out.
+      if(reactStart()&&ST.turn1==null&&ST.at>0){
+        let lead=null;
+        for(const s of skis) if(s.lap*N+s.idx>=ST.at&&(!lead||s.lap*N+s.idx>lead.lap*N+lead.idx)) lead=s;
+        if(lead){
+          ST.turn1=place();
+          if(ST.turn1===1){flash('Holeshot','',1400); blip(990,.25,'square',.12); buzz(25);}
+          else{let o=null; for(const s of ais) if(!o||s.lap*N+s.idx>o.lap*N+o.idx) o=s; flash(o.name+' holeshot','',1400);}
+        }
+      }
       const f=flowStep(pl,wd);
       if(f>0){
         stat.turns++;
         if(f===1){
           stat.clean++; blip(700+pl.flow*90,.07,'sine',.07); buzz(8);
-          if(pl.flow>flowShown) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
+          // the first turn buoy's flash is the holeshot call instead
+          if(pl.flow>flowShown&&!(reactStart()&&stat.turns===1)) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
         }
       }else if(f<0) blip(200,.2,'sawtooth',.1);
       if(pl.out>0){if(pl.out<=dt*1.5) stat.off++; flash('Off course','bad',300);}
@@ -1036,7 +1101,7 @@ function key(e,d){
   else if(k==='ArrowRight'||k==='d'||k==='D'){keys.right=d; if(d) lastSide=1;}
   else if(k==='ArrowDown'||k==='s'||k==='S') keys.lift=d;
   else if(gmode==='items'&&(k==='ArrowUp'||k==='w'||k==='W'||k===' ')){if(d&&!e.repeat&&mode==='race') useItem(pl); if(mode==='race'||mode==='count'){e.preventDefault(); return;}}
-  else if(k==='ArrowUp'||k==='w'||k==='W'||(k===' '&&gmode==='drag'&&(mode==='count'||mode==='race'))){if(d&&!e.repeat&&!keys.gas) taps++; keys.gas=d;}
+  else if(k==='ArrowUp'||k==='w'||k==='W'||(k===' '&&gmode==='drag'&&(mode==='count'||mode==='race'))){if(d&&!e.repeat&&!keys.gas){taps++; ST.tap=null;} keys.gas=d;}
   else if(d&&(k==='p'||k==='P'||k==='Escape')){if(paused) resumeGame(); else pauseGame(); return;}
   else if(d&&(k===' '||k==='Enter')){
     if(e.target&&e.target.tagName==='BUTTON') return;
@@ -1049,12 +1114,12 @@ function key(e,d){
 }
 window.addEventListener('keydown',e=>key(e,true));
 window.addEventListener('keyup',e=>key(e,false));
-window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null;});
+window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden) pauseGame();});
 cv.addEventListener('pointerdown',e=>{
   if(gmode==='items'&&mode==='race'){const b=itemBtn(); if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+10){useItem(pl); e.preventDefault(); return;}}
   if(mode==='race'||mode==='count'){
-    taps++;
+    taps++; ST.tap=e.pointerId;
     if(opt.ctrl==='slide'&&!stick) stick={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX};
     else{ptrs.set(e.pointerId,e.clientX); lastSide=e.clientX<W/2?-1:1;}
   }
@@ -1071,6 +1136,7 @@ cv.addEventListener('pointermove',e=>{
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture']) cv.addEventListener(t,e=>{
   if(stick&&e.pointerId===stick.id) stick=null;
+  if(e.pointerId===ST.id) ST.id=null;
   ptrs.delete(e.pointerId);
 });
 cv.addEventListener('contextmenu',e=>e.preventDefault());

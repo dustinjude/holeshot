@@ -890,7 +890,9 @@ function render3(){
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
     G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
-    const k=mode==='count'?1+.35*(1-Math.min(1,countT/3)):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
+    // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
+    // movement never hints at when the band will drop.
+    const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
     // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
     const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
     px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;

@@ -59,6 +59,8 @@ body.live .sub{display:flex}
 .flash.on{opacity:1}
 .flash.big{font-size:120px}
 .flash.bad{color:var(--yellow)}
+/* the Go flash is what you react to, often with the sound off, so it shows at once instead of fading in */
+.flash.now{transition:none}
 
 .pad{position:fixed;z-index:2;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:76px;height:76px;border-radius:50%;
   border:2px solid rgba(241,251,248,.5);display:none;place-items:center;pointer-events:none;color:var(--foam);

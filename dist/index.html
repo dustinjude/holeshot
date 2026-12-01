@@ -77,6 +77,8 @@ body.live .sub{display:flex}
 .flash.on{opacity:1}
 .flash.big{font-size:120px}
 .flash.bad{color:var(--yellow)}
+/* the Go flash is what you react to, often with the sound off, so it shows at once instead of fading in */
+.flash.now{transition:none}
 
 .pad{position:fixed;z-index:2;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:76px;height:76px;border-radius:50%;
   border:2px solid rgba(241,251,248,.5);display:none;place-items:center;pointer-events:none;color:var(--foam);
@@ -283,7 +285,7 @@ body.city #modes,body.city #restart{display:none}
       <p><b>Drag:</b> two skis, 1,000 feet, a pro tree. Both ride the same craft with the same build, so the race is your reaction. The two stage lights come on, then all three ambers together, and the green four tenths of a second after them. Tap anywhere to go. Then three green trim lights come on down the strip: tap each the instant it lights and the hull trims up and runs faster for the rest of the run. Slow taps give some of that away, a missed one gives it all, and a tap with no light on costs you the next trim. Go before the green and it is a red light: you lose. Leave on the ambers and you can beat the green itself; that is how the final is won. Three rounds, a quicker rival each round. Drag parts in the Garage take a few hundredths each off your run, and the later rivals have them.</p>
       <p><b>Garage:</b> you start with a bare ski and $3,500, and every finish pays prize money. Spend it on parts, three levels of each, and service the engine, supercharger and pump as they wear. Setup is free: each setting trades one strength for another. Each craft has its own build.</p>
       <p class="fine"><b>Classes:</b> Stock counts parts up to level 1, Limited up to level 2, Open all three. The whole field is built to the class limit, so a ski short of it is giving speed away, and parts above it do not count. Bigger classes are faster and pay more.</p>
-      <p><b>The start:</b> the 2 card, the 1 card, then the band drops and everyone goes. The first buoy is a long run away: that run is the holeshot.</p>
+      <p><b>The start:</b> the 2 card, the 1 card, then the band drops, at a moment nobody can predict. Tap the moment the band drops (the up arrow on a keyboard): how long you took shows on screen and on the results. Tap after the 1 card and before the band and you're held for a second; don't tap at all and the ski leaves half a second late. The first buoy is a long run away: lead the field round it and that is the holeshot. In an item race or a crate run the band drops on the beat and the ski goes by itself.</p>
       <p><b>Rough water:</b> swell, chop and wakes throw the ski into the air. Up there nothing drives it and the bars do little. Land with the bars straight: come down with them turned and the landing scrubs speed.</p>
       <p class="fine"><b>Ocean sites:</b> Daytona Beach and Stormhead Rocks run in a big swell. Off the top of a wave the ski flies, and the troughs hide the next buoy until you climb out of them.</p>
       <p class="fine"><b>Rough patches:</b> the pale blobs on the course map are places where the water stands up taller: surf along a beach, wind in a canyon mouth, crossed wakes. Expect air there, and line up straight before you reach one.</p>
