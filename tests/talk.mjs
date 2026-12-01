@@ -16,7 +16,9 @@ console.log('The cast');
 const lib = mkdtempSync(join(tmpdir(), 'talkcast-'));
 let cast;
 try {
-  execFileSync(process.execPath, [join(root, 'tools/packs.mjs'), join(root, 'tests/packs-fixture/good'), '--lib', lib], {stdio: 'pipe'});
+  // The fixture pack has one race leg, so it is checked against a stand-in tour and rival, not the real nine stops.
+  const {compile} = await import(join(root, 'tools/packs.mjs'));
+  compile({dir: join(root, 'tests/packs-fixture/good'), lib, checkOpts: {rivals: [{id: 'vela', ri: 10}], proTour: [{c: 'kel'}]}});
   cast = JSON.parse(readFileSync(join(lib, 'talkcast.json'), 'utf8'));
 } finally { rmSync(lib, {recursive: true, force: true}); }
 check(cast.mia?.marin && cast.tr?.vela && cast.kel?.noa && cast.kel?.tavi?.young === true, 'tools/packs.mjs writes a talkcast with people by pack');
