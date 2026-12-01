@@ -755,16 +755,12 @@
    ],
    "cost": 0,
    "en": -30,
-   "xp": {
-    "flow": 10
-   },
    "when": {
     "flag": "mia_yoyi_first",
     "fol": 50000
    },
    "fx": {
-    "show": "mia_show_lowlight",
-    "mrep": 5
+    "show": "mia_show_lowlight"
    }
   },
   {
@@ -831,5 +827,47 @@
    "coño"
   ],
   "check": true
+ },
+ "shows": {
+  "mia_show_lowlight": {
+   "label": "A set at the Lowlight",
+   "at": "floodgate",
+   "pay": [
+    600,
+    2500
+   ],
+   "wmod": [
+    {
+     "when": {
+      "mrep": 40
+     },
+     "ms": 20
+    }
+   ],
+   "great": {
+    "fol": 8000,
+    "mrep": 5,
+    "xp": {
+     "flow": 10
+    },
+    "pmood": 6
+   },
+   "ok": {
+    "fol": 3000,
+    "mrep": 5,
+    "xp": {
+     "flow": 10
+    },
+    "pmood": 2
+   },
+   "miss": {
+    "fol": 1000,
+    "mrep": 2,
+    "xp": {
+     "flow": 5
+    },
+    "pmood": -3
+   }
+  }
  }
 }
