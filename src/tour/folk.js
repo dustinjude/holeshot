@@ -591,12 +591,21 @@ function playDate(k,d,pl){
 function morning(){
   if(S.inbox.length>=3)return;
   laterGhosts();
-  const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
-    &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)});
+  const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return !slotText(t)&&textLive(id)});
   if(!ids.length)return;
   const id=pick(ids);S.inbox.push({id,d:S.dn});
   if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++;
 }
+// A text that can arrive now: not seen, not already waiting, from someone met, on its leg, its condition holding.
+function textLive(id){const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
+  &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)}
+// A text whose condition names a slot (a Sunday-night card text, a goodnight) is not one of the morning's texts: it
+// arrives at the start of that slot, every such text whose condition holds, past the morning's limit of three waiting.
+const slotText=t=>!!(t&&t.when&&t.when.slot!=null);
+function slotTexts(){
+  for(const id of Object.keys(TEXTS))if(slotText(TEXTS[id])&&textLive(id)){S.inbox.push({id,d:S.dn});if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++}
+}
+slotHook(6,"slottexts",()=>slotTexts());
 function dawn(){
   // kept promises are done; one still to come waits; one whose day has passed is broken
   S.prom=S.prom.filter(p=>{if(p.kept)return false;if(now()<=p.due)return true;
