@@ -1,0 +1,1806 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Glad somebody's having a good day. Keep it legal.",
+    "Smile all you want. Keep moving, {mynum}.",
+    {
+     "x": "Pie's good here. You won't be staying for it.",
+     "at": "diner"
+    }
+   ],
+   "flat": [
+    "{mynum}.",
+    "Help you with something? No? All right, then.",
+    {
+     "x": "Every seat's taken. For you, anyway.",
+     "at": "diner"
+    }
+   ],
+   "down": [
+    "Not a good time. Not for you.",
+    "Long shift. Don't make it longer.",
+    "Go on, now."
+   ],
+   "cold": [
+    "Keep walking, {mynum}.",
+    "I wrote your number down once. Pen still works.",
+    "We're done talking. Have a safe trip.",
+    {
+     "x": "A crate on the sand by the pier. Funny thing to leave lying around.",
+     "when": {
+      "flag": "dab_crate_sand"
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    {
+     "x": "Well. A racer. Sit anywhere, they don't care.",
+     "at": "diner"
+    },
+    "Nice day for it. Whatever it is.",
+    "Coffee's fresh for once. Mark the calendar.",
+    {
+     "x": "Get the key lime. Don't let them sell you the cherry.",
+     "at": "diner"
+    }
+   ],
+   "flat": [
+    "Long way from home.",
+    "Miami's a long drive. You made good time.",
+    "You lost, or just hungry?",
+    {
+     "x": "Booth by the window's mine. The counter's all yours.",
+     "at": "diner"
+    }
+   ],
+   "down": [
+    "Slow one. They're all slow.",
+    "Coffee's burnt. I drink it anyway.",
+    "Don't mind me. Paperwork."
+   ],
+   "cold": [
+    "Something I can do for you?",
+    "Yep.",
+    "You're in my light, {mynum}."
+   ]
+  },
+  "1": {
+   "up": [
+    "{mynum}. Still in one piece. Good.",
+    "Saw you out in the break. Rather you than me.",
+    "Sit a minute. I'm only half working.",
+    {
+     "x": "They do a short stack here that'd stop a truck.",
+     "at": "diner"
+    }
+   ],
+   "flat": [
+    "{mynum}. How's the trailer pulling?",
+    "Nothing to report. That's how I like it.",
+    "Lot of skis on the beach this week. Lot of numbers.",
+    {
+     "x": "We've met. I remember faces. Numbers better.",
+     "when": {
+      "flag": "dab_hollins_met"
+     }
+    }
+   ],
+   "down": [
+    "Knees hurt. Weather's turning.",
+    "Twenty-six years of this. Feels like more.",
+    "Don't take it personal. I'm like this with everybody."
+   ],
+   "cold": [
+    "Long way from home, {mynum}. Act like a guest.",
+    "Keep it moving.",
+    "Something on your mind? No. Didn't think so."
+   ]
+  },
+  "2": {
+   "up": [
+    {
+     "x": "{mynum}! Pull up a stool.",
+     "at": "diner"
+    },
+    "My shortstop hit one over the fence. Over it. At twelve.",
+    "Saw your lap times posted. Fast. Legally fast.",
+    {
+     "x": "Pie's on me. Don't tell the county.",
+     "at": "diner"
+    }
+   ],
+   "flat": [
+    "{mynum}. Sit if you're sitting.",
+    "Quiet so far. I'd like to keep it that way.",
+    "You eat yet? You look like you didn't.",
+    {
+     "x": "Lot of trailers in this paddock. I've read every one.",
+     "at": "paddock"
+    },
+    {
+     "x": "Wrote your trailer's number on a napkin. Lost the napkin. Mostly.",
+     "when": {
+      "flag": "dab_hollins_number"
+     }
+    }
+   ],
+   "down": [
+    "Wreck on I-95 last night. Nobody you know.",
+    "My knees and my sergeant both want me retired.",
+    "Sit. Don't talk. That's the nice part."
+   ],
+   "cold": [
+    "Thought we got along, {mynum}.",
+    "I don't like being lied to. Most folks don't.",
+    "Finish what you came for."
+   ]
+  },
+  "3": {
+   "up": [
+    {
+     "x": "{mynum}. Saved you the booth.",
+     "at": "diner"
+    },
+    "Three years to the pension. Two years, eleven months.",
+    "The boat I'm buying already has a name. Overtime.",
+    "My catcher finally threw somebody out. I nearly cried.",
+    {
+     "x": "Hauler's parked straight. I appreciate a straight park.",
+     "at": "paddock"
+    },
+    {
+     "x": "Appreciate what you told me. Don't make a habit of it.",
+     "when": {
+      "flag": "dab_told_hollins"
+     }
+    }
+   ],
+   "flat": [
+    {
+     "x": "Sit. Coffee's coming whether you want it or not.",
+     "at": "diner"
+    },
+    "Nothing moves on I-95 I don't hear about. Mostly.",
+    "You're all right, {mynum}. Don't spread it around.",
+    "Paper says rain. Paper's always wrong.",
+    "Ten minutes till I'm off. Best ten minutes there is."
+   ],
+   "down": [
+    "Bad week for the county. Don't ask.",
+    "Sat in my car an hour after shift. Just sat.",
+    "Three years off and some days that's forever.",
+    {
+     "x": "Somebody left a crate on the sand by the pier. That's my week.",
+     "when": {
+      "flag": "dab_crate_sand"
+     }
+    }
+   ],
+   "cold": [
+    "I liked you. That's on me.",
+    "Drive careful leaving town, {mynum}. I mean that both ways.",
+    "Don't sit. I'm working."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "hollins_c_numbers",
+   "ask": "Ask why he reads trailer numbers",
+   "st": 0,
+   "line": "Habit. Twenty-six years of trailers. Most of them are just trailers.",
+   "opts": [
+    {
+     "t": "Ask about the rest",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"The rest are interesting.\" He doesn't say more."
+    },
+    {
+     "t": "Say it sounds boring",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"It is. Boring for years, then not for ten minutes.\""
+    },
+    {
+     "t": "Let him eat",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollins_c_team",
+   "ask": "Ask what he does off duty",
+   "st": 1,
+   "line": "I coach a youth ball team. Best shortstop in the county. All nine of them.",
+   "opts": [
+    {
+     "t": "Ask the team's record",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"Two and nine. Moral victories, every one.\""
+    },
+    {
+     "t": "Say they're lucky to have him",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "Ask why he does it",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"A coach yelled at me nicely once. Figured I owed it.\""
+    }
+   ]
+  },
+  {
+   "id": "hollins_c_you",
+   "ask": "Ask what he makes of the race",
+   "st": 1,
+   "line": "Racers come through every spring. Haulers, money, Miami plates. Then they go.",
+   "opts": [
+    {
+     "t": "\"We'll go quietly.\"",
+     "tone": "cool",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"That's all I ever ask, {mynum}.\""
+    },
+    {
+     "t": "Ask what he means by money",
+     "tone": "bold",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"Just money. You've seen it.\""
+    },
+    {
+     "t": "Tell him about the surf",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollins_c_family",
+   "ask": "Ask if he has people in town",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "My {nephew:jordan} works the towers. Jordan calls most nights. Tells me everything.",
+   "opts": [
+    {
+     "t": "Ask what Jordan says",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Who's swimming where. Who's parked where. Family talk.\""
+    },
+    {
+     "t": "Say Jordan's good on the water",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Change the subject",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollins_c_back",
+   "st": -1,
+   "ask": "Bring him key lime pie and apologise",
+   "line": "Pie. You asked around what I like. That's either sweet or a problem.",
+   "opts": [
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 2
+     }
+    },
+    {
+     "t": "Say you were out of line",
+     "fx": {
+      "t": 6
+     }
+    },
+    {
+     "t": "Leave it and go",
+     "tone": "cool",
+     "fx": {
+      "t": 4
+     },
+     "r": "When you look back, the plate's clean. He never looked up."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "I've got till the check comes. Talk.",
+    "Huh. Then what?",
+    "Keep talking. I'm off in twenty."
+   ],
+   "flat": [
+    "Uh-huh.",
+    "I hear everything sooner or later.",
+    "Go on. Slow. I write slow."
+   ],
+   "down": [
+    "Sit with it a minute.",
+    "Yeah. Some weeks are like that.",
+    "I hear you. Eat something."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. That's good. I'll steal it for practice.",
+    "Okay. Okay, that's funny.",
+    "My shortstop would love that one."
+   ],
+   "flat": [
+    "That a joke? All right.",
+    "Mm. I'll laugh later. On my own time.",
+    "Heard that one in '04. Still not bad."
+   ],
+   "down": [
+    "Not on this shift.",
+    "Try me after my coffee.",
+    "I'd laugh, but my knees hurt."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Congratulations. Drive safe.",
+   "First. Good for you. Speed limit's still the speed limit.",
+   "Watched it from the beach road. Not bad, {mynum}."
+  ],
+  "pod": [
+   "Podium. Drive home slow, and keep the trophy belted in.",
+   "Up on the box. My shortstop would want an autograph.",
+   "Nice ride, {mynum}. I mean it."
+  ],
+  "pts": [
+   "Scored some points. That's more than my ball team does.",
+   "Middle of the pack. Safest place there is.",
+   "Not bad, not great. Like most days."
+  ],
+  "back": [
+   "Lot of road for that result.",
+   "Long drive home with that one. Take it slow.",
+   "Back of the field. Somebody has to be."
+  ],
+  "dnf": [
+   "Saw the tow. You walking? Good.",
+   "Engines quit. Cruisers too. You're upright. That counts.",
+   "Tough day. Go get some pie."
+  ],
+  "crash": [
+   "I radioed the medical tent myself. Sit down.",
+   "Saw the hit. You all right? Don't get up.",
+   "Rescue boat had you quick. Good. Stay put a minute."
+  ],
+  "remote": {
+   "win": [
+    "Saw your number at the top of the results. Drive safe."
+   ],
+   "pod": [
+    "A podium. Congratulations from the county."
+   ],
+   "pts": [
+    "Saw the results. Points. Good for you."
+   ],
+   "back": [
+    "Results came through. Long way to go for that."
+   ],
+   "dnf": [
+    "Heard you didn't finish. Hope it was the machine."
+   ],
+   "crash": [
+    "Heard about the crash. You all right?"
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "dab_rig_freight",
+   "leg": "R4",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "diner",
+   "title": "Exit 261",
+   "var": "dab_rig",
+   "pri": 2,
+   "when": {
+    "flag": "mia_boyd_freight",
+    "noflag": "mia_inlet_terms"
+   },
+   "scene": [
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins leans on an unmarked sedan in the diner lot in early morning light, tan shirt without patches, mirrored glasses, toothpick, a paper coffee cup.",
+     "cap": "I-95, two hundred sixty miles. Rory asleep in the cab. Boyd's crate behind."
+    },
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins stands beside a covered race trailer in the diner lot, early morning, head tilted at its rear corner, mirrored glasses, toothpick.",
+     "cap": "Sealed. You didn't ask. The deputy looks at the trailer a long time."
+    },
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Hollins in the diner lot, early morning, turns from the covered trailer and looks straight toward the camera, mirrored glasses, toothpick.",
+     "cap": "Then at you."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Eat, then leave slowly",
+     "tone": "cool",
+     "fx": {},
+     "r": "You finish the eggs. You tip twenty percent. Nobody follows."
+    },
+    {
+     "t": "Leave fast",
+     "tone": "wild",
+     "fx": {
+      "lheat": 10
+     },
+     "r": "Gravel under the tires. In the mirror, the deputy doesn't move."
+    },
+    {
+     "t": "Say good morning to him",
+     "tone": "bold",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "meet": "hollins",
+       "t": 3
+      },
+      "r": "\"Morning. Drive safe, {mynum}.\" He waves you on with two fingers."
+     },
+     "lose": {
+      "fx": {
+       "meet": "hollins",
+       "flag": "dab_hollins_number",
+       "lheat": 5
+      },
+      "r": "He nods. Then he writes the trailer's number on a napkin and folds it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_rig_debt",
+   "leg": "R4",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "diner",
+   "title": "Exit 261",
+   "var": "dab_rig",
+   "pri": 1,
+   "when": {
+    "debt": true,
+    "noflag": "mia_inlet_terms"
+   },
+   "scene": [
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins at the edge of the diner lot in early morning light, tan shirt without patches, mirrored glasses, eating pie off a paper plate on his sedan's hood.",
+     "cap": "You owe Boyd. So Boyd's crate rides in your trailer, and Rory drove all night."
+    },
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins, plastic fork in hand, looks across the diner lot at a covered race trailer, early morning, sun flat on his mirrored glasses.",
+     "cap": "A deputy looks at your trailer too long. Like it owes him money."
+    },
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Hollins sets the paper plate on the sedan's hood and looks toward the camera across the diner lot, early morning, toothpick in place.",
+     "cap": "Then at you."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Eat, then leave slowly",
+     "tone": "cool",
+     "fx": {},
+     "r": "You finish the eggs. You tip twenty percent. Nobody follows."
+    },
+    {
+     "t": "Leave fast",
+     "tone": "wild",
+     "fx": {
+      "lheat": 10
+     },
+     "r": "Gravel under the tires. In the mirror, the deputy doesn't move."
+    },
+    {
+     "t": "Say good morning to him",
+     "tone": "bold",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "meet": "hollins",
+       "t": 3
+      },
+      "r": "\"Morning. Drive safe, {mynum}.\" He waves you on with two fingers."
+     },
+     "lose": {
+      "fx": {
+       "meet": "hollins",
+       "flag": "dab_hollins_number",
+       "lheat": 5
+      },
+      "r": "He nods. Then he writes the trailer's number on a napkin and folds it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_rig",
+   "leg": "R4",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "diner",
+   "title": "Exit 261",
+   "var": "dab_rig",
+   "scene": [
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "shot": "Hollins leans on an unmarked sedan in the diner lot in early morning light, tan shirt without patches, mirrored glasses, toothpick, watching a covered race trailer.",
+     "cap": "I-95, two hundred sixty miles. Rory asleep in the cab. Just your ski behind."
+    },
+    {
+     "bg": "diner",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Hollins in the diner lot, early morning, looks from the covered trailer toward the camera, mirrored glasses, a paper coffee cup halfway to his mouth.",
+     "cap": "A deputy looks at your trailer too long. Then at you. Nothing to find. Still."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Eat, then leave slowly",
+     "tone": "cool",
+     "fx": {},
+     "r": "You finish the eggs. You tip twenty percent. Nobody follows."
+    },
+    {
+     "t": "Leave fast",
+     "tone": "wild",
+     "fx": {
+      "lheat": 5
+     },
+     "r": "Gravel under the tires. In the mirror, the deputy doesn't move."
+    },
+    {
+     "t": "Say good morning to him",
+     "tone": "bold",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "meet": "hollins",
+       "t": 3
+      },
+      "r": "\"Morning. Drive safe, {mynum}.\" He waves you on with two fingers."
+     },
+     "lose": {
+      "fx": {
+       "meet": "hollins",
+       "flag": "dab_hollins_number",
+       "lheat": 5
+      },
+      "r": "He nods. Then he writes the trailer's number on a napkin and folds it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_flashlight_freight",
+   "leg": "R4",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The flashlight",
+   "var": "dab_flashlight",
+   "pri": 2,
+   "when": {
+    "flag": "mia_boyd_freight",
+    "noflag": "mia_inlet_terms"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins walks between dark race haulers on the beach paddock at night, a flashlight beam on a trailer's side, toothpick, tan shirt.",
+     "cap": "Past ten. A flashlight works down the row of haulers, one trailer at a time."
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins stops at the rear corner of a hauler on the dark sand, flashlight held low, head tilted, the surf a white line behind.",
+     "cap": "It stops at yours. Reads the number. Moves on, slowly."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "say": [
+      [
+       "teo",
+       "Change of venue. The pier, tomorrow night. Bring it yourself."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Watch him",
+     "tone": "cool",
+     "fx": {},
+     "r": "The light goes back up the row. Then out."
+    },
+    {
+     "t": "Offer him a coffee",
+     "tone": "sweet",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "lheat": -5
+      },
+      "r": "\"Black. Thank you, {mynum}.\" He drinks it standing, and goes."
+     },
+     "lose": {
+      "fx": {
+       "lheat": 5
+      },
+      "r": "\"No, thank you.\" He writes something down instead."
+     }
+    },
+    {
+     "t": "Move the hauler down the beach",
+     "tone": "bold",
+     "fx": {
+      "lheat": 5,
+      "flag": "dab_hauler_moved"
+     },
+     "r": "Rory drives it with the lights off. It looks exactly like what it is."
+    }
+   ]
+  },
+  {
+   "id": "dab_flashlight_debt",
+   "leg": "R4",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The flashlight",
+   "var": "dab_flashlight",
+   "pri": 1,
+   "when": {
+    "debt": true,
+    "noflag": "mia_inlet_terms"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins walks between dark race haulers on the beach paddock at night, a flashlight beam on a trailer's side, toothpick, tan shirt.",
+     "cap": "Past ten. A flashlight works down the row of haulers, one trailer at a time."
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins stops at the rear corner of a hauler on the dark sand, flashlight held low, head tilted, the surf a white line behind.",
+     "cap": "It stops at yours. Reads the number. Moves on, slowly."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "say": [
+      [
+       "teo",
+       "The pier, tomorrow night. Deliver it and Boyd forgets some of what you owe."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Watch him",
+     "tone": "cool",
+     "fx": {},
+     "r": "The light goes back up the row. Then out."
+    },
+    {
+     "t": "Offer him a coffee",
+     "tone": "sweet",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "lheat": -5
+      },
+      "r": "\"Black. Thank you, {mynum}.\" He drinks it standing, and goes."
+     },
+     "lose": {
+      "fx": {
+       "lheat": 5
+      },
+      "r": "\"No, thank you.\" He writes something down instead."
+     }
+    },
+    {
+     "t": "Move the hauler down the beach",
+     "tone": "bold",
+     "fx": {
+      "lheat": 5,
+      "flag": "dab_hauler_moved"
+     },
+     "r": "Rory drives it with the lights off. It looks exactly like what it is."
+    }
+   ]
+  },
+  {
+   "id": "dab_flashlight",
+   "leg": "R4",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The flashlight",
+   "var": "dab_flashlight",
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "shot": "Hollins walks between dark race haulers on the beach paddock at night, a flashlight beam sweeping trailer sides, toothpick, tan shirt.",
+     "cap": "Past ten. A flashlight works down the row of haulers, one trailer at a time."
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Hollins holds a flashlight steady on a crimson race trailer with blank panels on the dark sand at night, pen in his other hand.",
+     "cap": "It passes yours without slowing. It stops at the Altamar trailer, and stays."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "teo",
+       "The pier, tomorrow night. Not yours this time. So you know where not to be."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Watch him",
+     "tone": "cool",
+     "fx": {},
+     "r": "The light stays on the Altamar trailer a long time. Then out."
+    },
+    {
+     "t": "Offer him a coffee",
+     "tone": "sweet",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "lheat": -5
+      },
+      "r": "\"Black. Thank you, {mynum}.\" He drinks it standing, and goes."
+     },
+     "lose": {
+      "fx": {
+       "lheat": 5
+      },
+      "r": "\"No, thank you.\" He writes something down instead."
+     }
+    },
+    {
+     "t": "Move the hauler down the beach",
+     "tone": "bold",
+     "fx": {
+      "lheat": 5,
+      "flag": "dab_hauler_moved"
+     },
+     "r": "Rory drives it with the lights off. Nothing in it, and it still looks guilty."
+    }
+   ]
+  },
+  {
+   "id": "dab_handoff_freight",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "pier",
+   "title": "Under the pier",
+   "var": "dab_handoff",
+   "pri": 2,
+   "when": {
+    "flag": "mia_boyd_freight",
+    "noflag": "mia_inlet_terms"
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Teo in a pale-blue guayabera, a leather folder under one arm, stands on the sand under the pier lights at night, surf behind him.",
+     "say": [
+      [
+       "teo",
+       "Third piling from the end. The boat won't wait past the tide."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "tag": [
+      "run"
+     ],
+     "shot": "A small dark boat idles between the pier's pilings at night, strung pier lights above, surf breaking white around the posts.",
+     "cap": "Half a mile of black water from the paddock to that boat. No lights."
+    },
+    {
+     "kind": "insert",
+     "insert": "seal",
+     "tag": [
+      "run"
+     ],
+     "cap": "The crate's seal. A bill of lading taped beside it in a plastic sleeve."
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Teo looks south along the dark beach toward the paddock lights at night, folder held tight, pier lights on his reading glasses.",
+     "say": [
+      [
+       "teo",
+       "The deputy walked the beach again. Ride dark, my friend."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Make the run",
+     "tone": "bold",
+     "fx": {
+      "run": "dab_r_pier"
+     }
+    },
+    {
+     "t": "Photograph the bill of lading, then run",
+     "tone": "wild",
+     "fx": {
+      "card": "dab_card_lading",
+      "flag": "dab_card_lading",
+      "run": "dab_r_pier",
+      "lheat": 5
+     },
+     "r": "One photo, no flash. The sleeve crackles. Teo is looking the other way. Maybe."
+    },
+    {
+     "t": "Leave the crate on the sand",
+     "tone": "cool",
+     "fx": {
+      "flag": [
+       "dab_debt_crate",
+       "dab_crate_sand"
+      ],
+      "debt": {
+       "boyd": 15000
+      }
+     },
+     "remember": "boyd",
+     "r": "You walk back up the beach. The crate sits in the pier lights, alone."
+    }
+   ]
+  },
+  {
+   "id": "dab_handoff_debt",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "pier",
+   "title": "Under the pier",
+   "var": "dab_handoff",
+   "pri": 1,
+   "when": {
+    "debt": true,
+    "noflag": "mia_inlet_terms"
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Teo in a pale-blue guayabera, a leather folder open on one forearm, stands under the pier lights at night, writing with a pen.",
+     "say": [
+      [
+       "teo",
+       "Boyd takes this off your number. Not all of it. Some."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "tag": [
+      "run"
+     ],
+     "shot": "A small dark boat idles between the pier's pilings at night, strung pier lights above, surf breaking white around the posts.",
+     "cap": "Half a mile of black water from the paddock to that boat. No lights."
+    },
+    {
+     "kind": "insert",
+     "insert": "seal",
+     "tag": [
+      "run"
+     ],
+     "cap": "The crate's seal. A bill of lading taped beside it in a plastic sleeve."
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Teo closes his leather folder under the pier lights at night and looks south along the dark beach, reading glasses on a cord.",
+     "say": [
+      [
+       "teo",
+       "The deputy walked the beach again. Ride dark, my friend."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Make the run",
+     "tone": "bold",
+     "fx": {
+      "run": "dab_r_pier"
+     }
+    },
+    {
+     "t": "Photograph the bill of lading, then run",
+     "tone": "wild",
+     "fx": {
+      "card": "dab_card_lading",
+      "flag": "dab_card_lading",
+      "run": "dab_r_pier",
+      "lheat": 5
+     },
+     "r": "One photo, no flash. The sleeve crackles. Teo is looking the other way. Maybe."
+    },
+    {
+     "t": "Leave the crate on the sand",
+     "tone": "cool",
+     "fx": {
+      "flag": [
+       "dab_debt_crate",
+       "dab_crate_sand"
+      ],
+      "debt": {
+       "boyd": 15000
+      }
+     },
+     "remember": "boyd",
+     "r": "You walk back up the beach. The crate sits in the pier lights, alone."
+    }
+   ]
+  },
+  {
+   "id": "dab_handoff",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "pier",
+   "title": "Under the pier",
+   "var": "dab_handoff",
+   "scene": [
+    {
+     "bg": "pier",
+     "light": "night",
+     "shot": "Looking down from the boardwalk rail at night onto the sand under the pier, strung lights over black water, a crimson trailer parked below.",
+     "cap": "From the boardwalk you can see the whole thing. Nobody down there looks up."
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Far below on the sand under the pier lights at night, Teo in a pale-blue guayabera watches two men roll a crate off a crimson trailer.",
+     "cap": "A crate comes off the Altamar trailer. Teo signs for it on his folder."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Photograph it from the boardwalk",
+     "tone": "bold",
+     "fx": {
+      "card": "dab_card_lading",
+      "flag": "dab_card_lading"
+     },
+     "r": "A long lens on a phone. The crate, the trailer, the folder. Enough."
+    },
+    {
+     "t": "Tell Hollins",
+     "tone": "honest",
+     "fx": {
+      "flag": "dab_told_hollins",
+      "grudge": {
+       "nico": 25
+      }
+     },
+     "r": "One call. In the morning, the county searches the Altamar trailer. Nico will know who."
+    },
+    {
+     "t": "Walk away",
+     "tone": "cool",
+     "fx": {},
+     "r": "Not your crate. Not your night. You buy a lemonade on the way back."
+    }
+   ]
+  },
+  {
+   "id": "hollins_pit_con",
+   "leg": "R4",
+   "wd": 6,
+   "ev": "pre",
+   "title": "The search",
+   "var": "hollins_pit",
+   "pri": 6,
+   "when": {
+    "flag": "dab_jordan_con"
+   },
+   "fx": {
+    "lheat": 20
+   },
+   "scene": [
+    {
+     "bg": "hauler",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins and a younger deputy, both in plain tan shirts, stand at a race hauler's open door on the beach at sunrise, a folded paper in Hollins's hand.",
+     "cap": "Sunrise. Two deputies at the hauler door, and a paper with a judge's signature.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_hauler_moved"
+       },
+       "cap": "The hauler wasn't where it slept. It took them twenty minutes to find it."
+      }
+     ]
+    },
+    {
+     "bg": "hauler",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins leans in the hauler's doorway at sunrise, mirrored glasses pushed up on his head, toothpick, looking toward the camera.",
+     "say": [
+      [
+       "hollins",
+       "Morning, {mynum}. Judge signed it at six. We'll be quick as we can."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_told_hollins"
+       },
+       "say": [
+        [
+         "hollins",
+         "Obliged for the Altamar tip. Still have to look at yours. Fair's fair."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let them work",
+     "tone": "cool",
+     "fx": {},
+     "r": "They're polite. They're thorough. They take their time."
+    },
+    {
+     "t": "Ask who told him",
+     "tone": "bold",
+     "fx": {
+      "t": -3
+     },
+     "r": "\"Nobody tells me anything. I just listen.\" Somebody told him."
+    }
+   ]
+  },
+  {
+   "id": "hollins_pit_pinched",
+   "leg": "R4",
+   "wd": 6,
+   "ev": "pre",
+   "title": "Race morning",
+   "var": "hollins_pit",
+   "pri": 5,
+   "when": {
+    "flag": "dab_handoff_pinched"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "up"
+      ]
+     ],
+     "tag": [
+      "pinched"
+     ],
+     "shot": "Hollins leans on a canopy pole in the beach paddock at sunrise, a slow half-smile around the toothpick, a paper cup of coffee.",
+     "say": [
+      [
+       "hollins",
+       "Out already? Your lawyer works fast. Credit where it's due."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "pinched"
+     ],
+     "shot": "Hollins looks out past the race canopies at the surf at sunrise, mirrored glasses on, the coffee cup lowered.",
+     "say": [
+      [
+       "hollins",
+       "Go race. Paperwork takes months. I've got nothing but time."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hollins_pit_desc",
+   "leg": "R4",
+   "wd": 6,
+   "ev": "pre",
+   "title": "Race morning",
+   "var": "hollins_pit",
+   "pri": 4,
+   "when": {
+    "desc": true
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "desc"
+     ],
+     "shot": "Hollins stands at a pit canopy on the sand at sunrise, reading a folded sheet of blurred print, mirrored glasses, toothpick.",
+     "cap": "Race morning. The deputy is at your canopy, reading a sheet he printed himself."
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "desc"
+     ],
+     "shot": "Hollins lowers the folded sheet and looks toward the camera at sunrise, race canopies and surf blurred behind him.",
+     "say": [
+      [
+       "hollins",
+       "Miami put out a description. A {desc}. Sound familiar?"
+      ]
+     ]
+    },
+    {
+     "kind": "insert",
+     "insert": "receipt",
+     "tag": [
+      "desc"
+     ],
+     "cap": "An old respray receipt in the truck's door pocket. Rory's spare on the trailer.",
+     "v": [
+      {
+       "when": {
+        "met": "lionel"
+       },
+       "cap": "An old respray receipt in the truck's door pocket. Lionel's card in your wallet."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Show him the respray receipt",
+     "tone": "cool",
+     "odds": {
+      "base": 0.4,
+      "lvl": {
+       "charm": 0.08
+      }
+     },
+     "win": {
+      "fx": {
+       "lheat": -10
+      },
+      "r": "He reads it twice and folds the sheet away. \"Paperwork. My favorite.\""
+     },
+     "lose": {
+      "fx": {
+       "lheat": 10
+      },
+      "r": "He reads the date. Then he writes the date down."
+     }
+    },
+    {
+     "t": "Hand him Lionel's card",
+     "tone": "bold",
+     "fx": {
+      "lheat": -5,
+      "case": 5
+     },
+     "r": "He pockets it. \"I'll let Miami know you've got a lawyer.\"",
+     "need": {
+      "met": "lionel"
+     }
+    },
+    {
+     "t": "Race the spare",
+     "tone": "cool",
+     "need": {
+      "notmet": "lionel"
+     },
+     "fx": {
+      "lheat": -10,
+      "edge": {
+       "turn": -0.01,
+       "until": "R4"
+      }
+     },
+     "r": "Rory rolls out the spare. Older, slower, and nobody's description."
+    },
+    {
+     "t": "Tell him the truth",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "lheat": -10,
+      "case": 10
+     },
+     "r": "He listens to all of it. \"Not my county. I'll pass it on.\" He will."
+    }
+   ]
+  },
+  {
+   "id": "hollins_pit_lost",
+   "leg": "R4",
+   "wd": 6,
+   "ev": "pre",
+   "title": "Race morning",
+   "var": "hollins_pit",
+   "pri": 3,
+   "when": {
+    "flag": "dab_handoff_lost"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Hollins stands at the paddock's edge at sunrise looking north up the beach toward the long pier, coffee cup in hand, toothpick.",
+     "say": [
+      [
+       "hollins",
+       "Saw a ski go under the pier last night. No lights. Fast."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "up"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Hollins turns from the pier toward the camera at sunrise with a slow half-smile around the toothpick.",
+     "say": [
+      [
+       "hollins",
+       "Can't prove it was anybody. Good luck out there, {mynum}."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Wasn't me.\"",
+     "tone": "bold",
+     "fx": {
+      "lheat": 5
+     },
+     "r": "\"Didn't say it was.\""
+    },
+    {
+     "t": "Say nothing",
+     "tone": "cool",
+     "fx": {},
+     "r": "He finishes the coffee and walks on. Slowly."
+    }
+   ]
+  },
+  {
+   "id": "hollins_pit_number",
+   "leg": "R4",
+   "wd": 6,
+   "ev": "pre",
+   "title": "Race morning",
+   "var": "hollins_pit",
+   "pri": 2,
+   "when": {
+    "flag": "dab_hollins_number"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "heat"
+     ],
+     "shot": "Hollins stands by a trailer's hitch in the beach paddock at sunrise, a folded paper napkin in one hand, mirrored glasses, toothpick.",
+     "say": [
+      [
+       "hollins",
+       "Same trailer as the diner. Thought I'd say good luck."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_told_hollins"
+       },
+       "say": [
+        [
+         "hollins",
+         "Same trailer as the diner. Obliged for the call. Good luck."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_handoff_made"
+       },
+       "say": [
+        [
+         "hollins",
+         "Same trailer as the diner. Riding lighter today, looks like."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_crate_sand"
+       },
+       "say": [
+        [
+         "hollins",
+         "Same trailer. Somebody left a crate on the pier sand. Strange town."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Thanks, Deputy.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "Ask if he's following you",
+     "tone": "bold",
+     "fx": {
+      "lheat": 5,
+      "t": -3
+     },
+     "r": "\"Following? I was here first, {mynum}.\""
+    }
+   ]
+  },
+  {
+   "id": "hollins_pit",
+   "leg": "R4",
+   "wd": 6,
+   "ev": "pre",
+   "title": "Race morning",
+   "var": "hollins_pit",
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "hollins",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Hollins walks past the race canopies on the sand at sunrise without stopping, a two-finger nod toward the camera, toothpick.",
+     "cap": "The deputy walks the row. A two-finger nod as he passes.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_told_hollins"
+       },
+       "say": [
+        [
+         "hollins",
+         "Altamar's getting the morning I'd have given you. Appreciated."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_handoff_made"
+       },
+       "cap": "A nod as he passes. His eyes stay on your trailer a second. Then move on."
+      },
+      {
+       "when": {
+        "flag": "dab_crate_sand"
+       },
+       "say": [
+        [
+         "hollins",
+         "Crate on the pier sand last night. Nobody's claimed it. Odd."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_hollins_met"
+       },
+       "say": [
+        [
+         "hollins",
+         "Morning, {mynum}. Race safe."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "dab_told_hollins"
+   },
+   "x": "A clipping from a Florida paper turns up in the mail, no note.",
+   "card": {
+    "pic": "dab:paddock",
+    "lines": [
+     "The county opened a crate from a race trailer in Daytona Beach.",
+     "Deputy Hollins got his crate. He put in his papers the next week."
+    ]
+   }
+  },
+  {
+   "x": "A postcard from Daytona Beach, a fishing boat on the front.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Hollins put in his papers early. He bought the boat. It's called Overtime.",
+     "He sent Brito one too: \"Caught nothing. Loved it.\""
+    ]
+   }
+  }
+ ]
+}

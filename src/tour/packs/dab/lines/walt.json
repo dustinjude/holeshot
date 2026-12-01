@@ -1,0 +1,1469 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Room's still there if you need one. The price went up.",
+    "Look what washed in. Sit if you want. I'm not pouring.",
+    "You came back, chief. Doesn't fix anything. It's a start."
+   ],
+   "flat": [
+    "Lot's open. Beach is public. Help yourself.",
+    "Walt Kimbrough, proprietor. We've met. I remember.",
+    "Something you need, or are you just standing in my sun?"
+   ],
+   "down": [
+    "Not today, chief.",
+    "I've got a wall to look at. Go look at something else.",
+    "Walk on. The ocean's better company than me right now."
+   ],
+   "cold": [
+    "Mm.",
+    "Key's on the board. The joke's not.",
+    "I told you a joke once. Don't expect another."
+   ]
+  },
+  "0": {
+   "up": [
+    "Welcome to the Sandpiper, chief. Pool's empty, ice is free.",
+    "A racer! Come up off the sand. Mind the slabs, they bite.",
+    "Walt Kimbrough. I own this, the bank owns the rest, the ocean took the wall."
+   ],
+   "flat": [
+    "Help you, chief?",
+    "Rooms by the night, the week, or the sob story.",
+    {
+     "x": "Mind the edge. That slab moved an inch last tide.",
+     "at": "seawall"
+    },
+    {
+     "x": "Fish camp's the only bar in Florida that never sent me a bill I didn't earn.",
+     "at": "fishcamp"
+    }
+   ],
+   "down": [
+    "Long week. Pull up a cinder block.",
+    "The insurance people called again. I let it ring. Felt great.",
+    "Sit a minute. The wall's not going anywhere. That's the problem."
+   ],
+   "cold": [
+    "What.",
+    "Office closes when I say. I'm saying.",
+    "You want a room or a reason? I'm out of both."
+   ]
+  },
+  "1": {
+   "up": [
+    "Chief! Back again. Folks'll talk.",
+    "My insurer and a sand crab? Both go sideways when you need 'em, chief.",
+    "Good to see you, chief. The ice machine works today. Celebrate with me.",
+    {
+     "x": "Quinn put the two of us on camera. My good side's the wall.",
+     "when": {
+      "flag": "dab_walt_film"
+     }
+    }
+   ],
+   "flat": [
+    "Coffee's on in the office. It's bad. It's free.",
+    "How's the ski, chief? Still floating? Good. Beats my wall.",
+    "Peg would've liked you. She liked people who showed up.",
+    {
+     "x": "Watch the third slab. It wobbles when the tide comes in.",
+     "at": "seawall"
+    }
+   ],
+   "down": [
+    "Sit. Don't fix anything. Just sit.",
+    "Got a letter from the insurer. Read it twice. Still says no.",
+    "The slabs look worse at low tide. Everything does."
+   ],
+   "cold": [
+    "You again.",
+    "Talk if you've got something. I've got a wall.",
+    "I'm listening, chief. Barely."
+   ]
+  },
+  "2": {
+   "up": [
+    "There's my favorite paying customer. Who doesn't pay.",
+    "Told you the sand crab one? I'm telling it again. Sideways, chief. Sideways.",
+    "Chief! Grab a lounger. Pool's dry, the view's still free.",
+    {
+     "x": "Your key's on the board. Room 6. Peg's favorite.",
+     "when": {
+      "flag": "dab_walt_film"
+     }
+    }
+   ],
+   "flat": [
+    "Pull up a chair, chief. I've got a story you heard already.",
+    "Peg picked the coral. Said it'd look like a sunset that stayed.",
+    "How's the water out there? Mean? Good. Means it's paying attention.",
+    {
+     "x": "The shrimp here beats the motel's coffee. Low bar, chief.",
+     "at": "fishcamp"
+    },
+    {
+     "x": "That slab you propped is holding. Don't let it go to your head.",
+     "when": {
+      "flag": "dab_walt_slab"
+     }
+    }
+   ],
+   "down": [
+    "Bad week for the knee. Worse for the wall.",
+    "Some days I talk to the slabs. They don't answer either.",
+    "Sit with me, chief. I'm not good company, but I'm company."
+   ],
+   "cold": [
+    "Don't read the face, chief. It's looked like this since Carter.",
+    "Say it plain. I've had enough fine print for one life.",
+    "I'll get over it. I got over a wall."
+   ]
+  },
+  "3": {
+   "up": [
+    "Chief! Get over here. You're family now, God help you.",
+    "The sand crab one. Last time, I swear. Sideways, chief.",
+    "Best guest I ever had, and I once had a monkey. Long story.",
+    "Peg would've fed you till you couldn't ride. I'm doing my best.",
+    "Pool's dry, beer's cold, and you're here. That's a good day.",
+    {
+     "x": "Room 6 is yours whenever you're on this coast. No charge, ever.",
+     "when": {
+      "flag": "dab_walt_film"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. Tell me what the ocean did to you.",
+    "You want the joke or the coffee? I'm out of new jokes.",
+    "Peg would say you look thin. I'm saying it for her.",
+    "Got a new letter from the insurer. I'm framing this one.",
+    "Some folks you know forty years. Some, a week. Sit down, chief.",
+    {
+     "x": "At low tide the slabs look like teeth. Old teeth.",
+     "at": "seawall"
+    }
+   ],
+   "down": [
+    "Rough one, chief. Sit with an old man.",
+    "Forty years on this beach. Losing a fight never gets easier.",
+    "Peg's birthday's this month. I'm fine. Sit anyway."
+   ],
+   "cold": [
+    "You hurt me a little, chief. I'll live.",
+    "Family fights. Then family sits down. Sit.",
+    "I'm still mad. Pass me the cane."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "walt_c_motel",
+   "ask": "Ask about the motel",
+   "st": 0,
+   "line": "Twenty-two rooms. Eleven work, four have locks. I rent the honest ones.",
+   "opts": [
+    {
+     "t": "Ask which room is the best",
+     "tone": "honest",
+     "fx": {
+      "b": 3
+     },
+     "r": "Walt points at Room 6 with the cane and doesn't say why."
+    },
+    {
+     "t": "Offer to fix a door",
+     "fx": {
+      "b": 4,
+      "en": -5,
+      "xp": {
+       "wrench": 5
+      }
+     },
+     "r": "One door locks now. Walt calls it a renovation."
+    },
+    {
+     "t": "Ask about the empty pool",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Sunken lounge,\" Walt says. \"Very fancy. Very dry.\""
+    }
+   ]
+  },
+  {
+   "id": "walt_c_built",
+   "ask": "Ask how he came by the motel",
+   "st": 1,
+   "line": "Built it. Me, my wife, a bank loan and a cement mixer. Nineteen eighty-five.",
+   "opts": [
+    {
+     "t": "Ask about his wife",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "\"Peg,\" he says, like it's the answer to something."
+    },
+    {
+     "t": "Ask how you build a motel",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Badly,\" Walt says. \"Then again, better.\""
+    },
+    {
+     "t": "Just listen",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "walt_c_wall",
+   "ask": "Ask about the wall",
+   "st": 2,
+   "line": "Two storms in '22, six weeks apart. The second took the wall. Then, letters.",
+   "opts": [
+    {
+     "t": "Ask if he's fighting it",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "Four years of fighting, Walt says. Mostly on hold, listening to a flute."
+    },
+    {
+     "t": "Say insurers are thieves",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Thieves get caught sometimes,\" Walt says."
+    },
+    {
+     "t": "Let it sit",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "walt_c_roof",
+   "ask": "Tell him about your grandmother's roof",
+   "st": 1,
+   "when": {
+    "flag": "mia_roof_promise"
+   },
+   "line": "Miami roof, letter says no? Chief, your grandmother and I are in a club.",
+   "opts": [
+    {
+     "t": "Ask how he fights them",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Paper,\" Walt says. \"They want you tired. Don't get tired.\""
+    },
+    {
+     "t": "Say she'd like him",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Walt says he'll send her a postcard. About insurers. With pictures."
+    }
+   ]
+  },
+  {
+   "id": "walt_c_you",
+   "ask": "Let him ask about your season",
+   "st": 0,
+   "line": "You race those things on purpose? Who's at home waiting on the phone for you?",
+   "opts": [
+    {
+     "t": "My grandmother, in Miami",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "\"Then call her,\" Walt says. \"Every Sunday. That's an order, chief.\""
+    },
+    {
+     "t": "A ski and a mechanic",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "Walt laughs. Peg used to say the same about him and the cement mixer."
+    }
+   ]
+  },
+  {
+   "id": "walt_c_drawer",
+   "ask": "Ask what happens to the place",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "Developer's offer, top drawer. I sign it end of the month. Unless.",
+   "opts": [
+    {
+     "t": "Ask what would change it",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"A miracle,\" Walt says. \"Or a camera. Miracles don't return calls.\""
+    },
+    {
+     "t": "Tell him not to sign",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "Walt laughs. Then he doesn't. \"Peg said that too. About the bank loan.\""
+    }
+   ]
+  },
+  {
+   "id": "walt_c_back",
+   "ask": "Sit down with Walt and say sorry",
+   "st": -1,
+   "line": "An apology and nothing in your hands. Peg would say take it anyway. Sit.",
+   "opts": [
+    {
+     "t": "Say you were wrong, plainly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 3
+     }
+    },
+    {
+     "t": "Explain yourself",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Just sit with him",
+     "tone": "sweet",
+     "fx": {
+      "t": 6
+     },
+     "r": "Twenty minutes. Then Walt tells the sand crab joke. That's forgiveness."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Ha! Go on, chief.",
+    "Now that's a story. Keep going.",
+    "Peg would've loved that one. Again, slower."
+   ],
+   "flat": [
+    "Mm-hm. I'm listening.",
+    "Go on. I've heard worse from my insurer.",
+    "Take your time, chief. The tide does."
+   ],
+   "down": [
+    "Yeah. I know that one.",
+    "Some weeks the ocean just takes. Sit.",
+    "I hear you, chief. Say the rest when you're ready."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'm stealing that. I'll tell it twice.",
+    "That's good, chief. Almost as good as the sand crab.",
+    "You're funnier than my insurer. Low bar. Still."
+   ],
+   "flat": [
+    "Heh. That's one.",
+    "I laughed. It's in there somewhere.",
+    "Not bad. Peg would've groaned. That's a compliment."
+   ],
+   "down": [
+    "Not today, chief. Save it.",
+    "I'll laugh at that tomorrow. Remind me.",
+    "Good try. The wall didn't laugh either."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Free drinks at the pool tonight, chief. The pool's dry. The drinks aren't.",
+   "I told the fish camp, the diner and a man at a gas pump. You won.",
+   "The whole Sandpiper's yelling, chief. Both guests."
+  ],
+  "pod": [
+   "On the box! I'm telling everybody. Everybody's three people. Still.",
+   "A podium. Peg would've baked a cake. I bought ice.",
+   "Up there with the big money, chief. Proud of you."
+  ],
+  "pts": [
+   "Points. A paycheck's a paycheck. Next round, chief.",
+   "Solid. You came back in one piece. That's the job.",
+   "Points on this beach is honest work. I know honest work."
+  ],
+  "back": [
+   "Rough water, rough day. Pull up a lounger.",
+   "The Atlantic had a mood. Not your fault. Not all of it.",
+   "Back of the pack still beats a desk job. Trust me, chief."
+  ],
+  "dnf": [
+   "You okay? Say yes. Then we talk about the ski.",
+   "Bad luck's a tide, chief. Goes out the way it came in.",
+   "Machines quit. People don't. Sit down."
+  ],
+  "crash": [
+   "I got to the med tent on a bad knee. Don't you dare get up.",
+   "Chief. Look at me. Okay. Okay. Sit right there.",
+   "Saw it from the seawall. Took a year off me. I didn't have it to spare."
+  ],
+  "remote": {
+   "win": [
+    "Saw it on the fish camp TV. Drinks at the Sandpiper are on me, chief."
+   ],
+   "pod": [
+    "A podium! I told the whole fish camp. Twice."
+   ],
+   "pts": [
+    "Points. Proud of you, chief. Now call your grandmother."
+   ],
+   "back": [
+    "Rough one, chief. Come back when the water's kinder."
+   ],
+   "dnf": [
+    "Heard you didn't finish. You hurt? Call an old man back."
+   ],
+   "crash": [
+    "Saw the crash. Call me, chief. I'll sit by the phone. Got nowhere to be."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "walt_shore",
+   "leg": "R4",
+   "wd": 2,
+   "slot": "m",
+   "at": "seawall",
+   "label": "Walt and a tilted slab",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ]
+     ],
+     "shot": "Walt in a faded blue aloha shirt on the sand below the broken seawall at sunrise, leaning on a pry bar wedged under a tilted slab.",
+     "cap": "Sunrise. Walt is already down on the sand with a pry bar and an opinion."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ]
+     ],
+     "shot": "Walt points his cane at a stack of cinder blocks beside a tilted concrete slab on the sand, morning, reading glasses on his forehead.",
+     "say": [
+      [
+       "walt",
+       "Slab's sliding. We prop it, it holds till June. That's the whole plan, chief."
+      ]
+     ]
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Walt sits on a cinder block in the morning sun, mopping his face with a towel, laughing, the propped slab behind him.",
+     "say": [
+      [
+       "walt",
+       "Peg would've had us done by now. She picked the coral and bossed the concrete."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Haul blocks till it holds",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "flag": "dab_walt_slab",
+      "xp": {
+       "fit": 10
+      },
+      "en": -15
+     },
+     "r": "Forty blocks, two hours, one slab that stops sliding. For now."
+    },
+    {
+     "t": "Ask about the coral paint",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "Walt talks about Peg for an hour. The slab waits. It's used to waiting."
+    }
+   ]
+  },
+  {
+   "id": "dab_wall",
+   "leg": "R4",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "seawall",
+   "title": "The seawall",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "down"
+      ]
+     ],
+     "shot": "Walt leans on his cane at the edge of the broken seawall in the afternoon, tilted concrete slabs on the sand below, the coral motel behind him.",
+     "cap": "The slabs still lie where the second storm of '22 left them."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "cold"
+      ]
+     ],
+     "shot": "Walt taps a folded letter against his palm beside the motel's empty pool in the afternoon, reading glasses on his forehead, mouth a straight line.",
+     "say": [
+      [
+       "walt",
+       "Letter says earth movement. I say the ocean. They say not covered."
+      ]
+     ]
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Walt grinning in the afternoon sun, sweeping his cane along the row of coral motel doors, the empty pool in front of him.",
+     "say": [
+      [
+       "walt",
+       "Win, bring a TV crew to film this mess, and your team sleeps here free all week."
+      ]
+     ]
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ],
+      [
+       "walt",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn in an open flannel shirt with a shoulder rig rests a boot on a broken slab in the afternoon, Walt beside, both looking toward the camera.",
+     "say": [
+      [
+       "quinn",
+       "I don't film empty lots. I film people standing in them. You and Walt, today."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "The lot with Quinn and Walt",
+     "tone": "sweet",
+     "fx": {
+      "flag": "dab_walt_film",
+      "b": 10,
+      "bk": {
+       "quinn": 3
+      },
+      "en": 30
+     },
+     "r": "Three hours in the sun. Walt tells Quinn the sand crab joke twice. Quinn keeps both takes."
+    },
+    {
+     "t": "Neither",
+     "tone": "cool",
+     "fx": {},
+     "r": "Walt looks at the slabs like they said something. He doesn't tell the joke."
+    }
+   ]
+  },
+  {
+   "id": "dab_broll",
+   "leg": "R4",
+   "wd": 6,
+   "ev": "am",
+   "when": {
+    "flag": [
+     "dab_handoff_made",
+     "dab_walt_film"
+    ]
+   },
+   "title": "B-roll",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ],
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Quinn hunched over a laptop on a picnic table by the motel's dry pool in the morning, screen turned away, Walt pouring coffee beside.",
+     "cap": "Walt's picnic table is an edit suite. Quinn's crew is logging last night."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Quinn leans back from the laptop on the picnic table in the morning, its glow on Quinn's face, one hand over the mouth, thinking.",
+     "say": [
+      [
+       "quinn",
+       "Pier lights, nine-forty. Pretty. Then, under the pier, a ski with no lights."
+      ]
+     ]
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ]
+     ],
+     "shot": "Walt squints at nothing over his coffee mug at the picnic table in the morning, reading glasses down, the coral motel behind him.",
+     "say": [
+      [
+       "walt",
+       "No lights at night? Jordan would write that fool up. Cut it, it's my episode."
+      ]
+     ]
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "quinn",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Quinn looks up from the laptop straight toward the camera across the picnic table in the morning, expression unreadable, a coffee going cold.",
+     "cap": "Quinn looks up. At you. Then back down, and saves the file."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Quinn to cut it",
+     "tone": "honest",
+     "fx": {
+      "flag": "quinn_holds",
+      "tk": {
+       "quinn": -2
+      }
+     },
+     "r": "\"It's my footage,\" Quinn says. \"I'll think about it.\" The file stays."
+    },
+    {
+     "t": "Say nothing",
+     "tone": "cool",
+     "fx": {
+      "flag": "quinn_holds"
+     },
+     "r": "Quinn copies the file to a second drive. Habit, Quinn says."
+    }
+   ]
+  },
+  {
+   "id": "dab_res_win",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "title": "Sunday at the Sandpiper",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "scene": [
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Walt and Cody whooping by the motel's empty pool at dusk, Cody in his jersey and tire-shop cap standing on a lounger, a plain can raised high.",
+     "cap": "The dry pool is full for once. Of people. Cody's up on a lounger, yelling.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_drag_won"
+       },
+       "cap": "The dry pool is full. Cody tells everyone you beat him on the sand first."
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Walt at the edge of the broken seawall at dusk, cane hooked over one arm, holding out his right hand toward the camera, grinning.",
+     "say": [
+      [
+       "walt",
+       "Hell of a thing, chief. Hell of a thing."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_walt_film"
+       },
+       "say": [
+        [
+         "walt",
+         "Quinn's crew films the lot at first light. Peg's coral, on television, chief."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "dee",
+       "up"
+      ]
+     ],
+     "shot": "Dee in her navy windbreaker and plain cap sits on the motel steps at dusk, headset around her neck, a plain can in hand, laughing.",
+     "say": [
+      [
+       "dee",
+       "Headset's off for the first time since Monday. You won, and I lost nobody."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_break"
+       },
+       "say": [
+        [
+         "dee",
+         "You won it through the break. I aged a year a lap. Worth it. Barely."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_offshore"
+       },
+       "say": [
+        [
+         "dee",
+         "Offshore, clean, nobody in a rip, and you won. Let me sit and enjoy it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "shot": "The coral motel at dusk seen from the sand below the broken seawall, old string lights glowing along the pool fence, small figures at the rail.",
+     "cap": "Somebody plugs in Peg's old string lights. Half of them still work.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_debt_crate"
+       },
+       "cap": "Peg's string lights come on. In Miami, a man is adding up what you owe."
+      },
+      {
+       "when": {
+        "flag": "dab_card_lading"
+       },
+       "cap": "Peg's lights come on. That bill of lading photo sits in your phone like a stone."
+      },
+      {
+       "when": {
+        "flag": "dab_walt_film"
+       },
+       "cap": "Peg's old string lights come on. Quinn films them, and Walt pretends not to see."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sign Walt's guest book",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "keep": "A Sandpiper Court room key"
+     },
+     "r": "You sign under Peg's hand from '85. Walt takes Room 6's key off the board: \"Keep it, chief.\""
+    }
+   ]
+  },
+  {
+   "id": "dab_res_pod",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "title": "Sunday at the Sandpiper",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "scene": [
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Walt at the motel office's open glass door at dusk, a hammer in one hand and a small framed photo of white surf under his arm.",
+     "cap": "Walt has a frame, a nail and a hammer. The lobby wall's been bare since '22.",
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "cap": "Walt hangs your photo in the empty lobby. Straight, first try. He checks twice."
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Walt hangs your photo in the lobby anyway. A podium goes on a wall, he says."
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Walt laughing by the motel's empty pool at dusk, leaning on his cane, a plain can of beer in his other hand.",
+     "say": [
+      [
+       "walt",
+       "A podium, chief! It's going on the sign. If the sign ever lights."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "walt",
+         "The rich kid's got guts after all. Beat you fair, too. Next time, chief."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Cody in his faded jersey and tire-shop cap sits on a cooler by the empty pool at dusk, grinning wide, a plain can in each hand.",
+     "say": [
+      [
+       "cody",
+       "A podium on the beach I learned on. Granddad's spinning, the good way."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_drag_won"
+       },
+       "say": [
+        [
+         "cody",
+         "Beat me on the sand, then made the box. I'm telling folks I taught you."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "shot": "The coral motel at dusk from the broken seawall, the office light on, the lot emptying, two cars pulling out onto the beach road.",
+     "cap": "The lot empties slowly. Walt leaves the office light on.",
+     "v": [
+      {
+       "when": {
+        "flag": "nico_covered"
+       },
+       "cap": "Later, at Gator's Rest, Nico buys the round. {He:nico} doesn't say what for."
+      },
+      {
+       "when": {
+        "flag": "nico_exposed"
+       },
+       "cap": "The lot empties. Word is Nico isn't speaking to you. Walt leaves the light on."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dab_res_pts",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "title": "Sunday at the Sandpiper",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "scene": [
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ]
+     ],
+     "shot": "Walt on a lounger at the edge of the empty pool at dusk, reading glasses on his forehead, a plain can on the tiles beside him.",
+     "cap": "Points. Walt says points pay the rent, then remembers his don't.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_debt_crate"
+       },
+       "cap": "Points. Decent money. Somewhere in Miami, Boyd is counting yours."
+      },
+      {
+       "when": {
+        "flag": "dab_card_lading"
+       },
+       "cap": "Points, a can of Walt's beer, and a bill of lading still on your phone."
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "cody",
+       "up"
+      ],
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Cody leans in the open door of his pickup on the hard sand below the seawall at dusk, Jordan in a red patrol jacket sitting on the tailgate.",
+     "say": [
+      [
+       "cody",
+       "Get in. Hard sand and a sunset. That's Granddad's whole religion."
+      ]
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan in a red patrol jacket over a red rash guard sits on a pickup's tailgate at dusk, zinc on the nose, looking out at the surf.",
+     "say": [
+      [
+       "jordan",
+       "Nobody swam today. That's my whole review."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "jordan",
+         "{He:nico} was crying in the water. Don't tell {him:nico} I told you."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_break"
+       },
+       "say": [
+        [
+         "jordan",
+         "You raced the break and nobody drowned. Don't get used to it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_offshore"
+       },
+       "say": [
+        [
+         "jordan",
+         "Offshore was right. Say it with me. Offshore was right."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ride down the beach with Cody",
+     "tone": "wild",
+     "fx": {
+      "bk": {
+       "cody": 3
+      },
+      "pmood": 3
+     },
+     "r": "Cody drives the sand at the legal ten and swears it's ninety. He honks at every pelican."
+    }
+   ]
+  },
+  {
+   "id": "dab_res_back",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "title": "Sunday at the Sandpiper",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "scene": [
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "down"
+      ]
+     ],
+     "shot": "Walt stands at the broken seawall at dusk, both hands on his cane, looking down at the tilted slabs and the surf beyond.",
+     "say": [
+      [
+       "walt",
+       "The ocean beats everybody, chief. Took my wall. Didn't even say thanks."
+      ]
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ]
+     ],
+     "shot": "Walt sits on a lounger at the bottom of the empty pool at dusk, two plain cans beside him, raising one toward the camera.",
+     "say": [
+      [
+       "walt",
+       "Sit. The pool's empty, the cooler isn't. The other way around is worse."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_promise"
+       },
+       "say": [
+        [
+         "walt",
+         "Your grandmother's roof letter? Bet it reads like mine. They share a typist."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee in her navy windbreaker leans on the pool fence at dusk, headset around her neck, clipboard tucked under her arm, a plain can in hand.",
+     "say": [
+      [
+       "dee",
+       "Off the clock. I'm only here for Walt's beer. Sit before you fall over."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_break"
+       },
+       "say": [
+        [
+         "dee",
+         "We raced the break. The break raced back. That's on all of us, not you."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_offshore"
+       },
+       "say": [
+        [
+         "dee",
+         "Offshore and still rough. The Atlantic doesn't read safety drafts."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dab_res_dnf",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "title": "Sunday at the Sandpiper",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Jordan in a red patrol jacket over a red rash guard swims hard through white surf toward the camera, rescue tube out front, bright afternoon.",
+     "cap": "When the ski stopped, Jordan was in the water before the rescue ski was."
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "down"
+      ]
+     ],
+     "shot": "Walt comes down the motel's outside stairs at dusk, a bag of ice in one hand and his cane in the other, frowning with worry.",
+     "cap": "Walt brings ice. He doesn't ask what broke. He asks if you're okay, twice.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_break"
+       },
+       "cap": "Walt brings ice. He thinks a lot about the break and says none of it."
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ],
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Walt on a lounger by the empty pool at dusk, Jordan in a red patrol jacket perched on the pool's edge beside him, both looking toward the camera.",
+     "say": [
+      [
+       "walt",
+       "Peg used to say a bad day at sea is still a day at sea. Said it to me a lot."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let Walt fuss",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "en": 10
+     },
+     "r": "Ice, a towel, and a lecture on knees from a man with a cane. Walt feels better."
+    }
+   ]
+  },
+  {
+   "id": "dab_res_any",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "at": "seawall",
+   "title": "Sunday at the Sandpiper",
+   "scene": [
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Walt turns from the seawall toward the camera at dusk, a slow grin, reading glasses on his forehead, the coral motel behind.",
+     "cap": "Race over. The wall's still broken. Walt has one joke left in him.",
+     "say": [
+      [
+       "walt",
+       "Sand crab joke? Last time this week, chief. Sideways. When you need 'em."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_promise"
+       },
+       "say": [
+        [
+         "walt",
+         "Tell your grandmother from me: don't get tired. She'll know what I mean."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "light": "dim",
+     "shot": "The coral motel at dusk from the sand below the broken seawall, two windows lit, the empty pool dark behind the fence.",
+     "cap": "Two windows lit. One of them is Room 6.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_debt_crate"
+       },
+       "cap": "Two windows lit. Somewhere south, a man in Miami is adding up a crate."
+      },
+      {
+       "when": {
+        "flag": "dab_card_lading"
+       },
+       "cap": "Two windows lit. The photo of the bill of lading is still in your phone."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": [
+     "dab_walt_film",
+     "mia_roof_paid"
+    ]
+   },
+   "x": "A postcard from Daytona: Room 6 lit up, a new seawall in front of it.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "Walt Kimbrough kept the Sandpiper Court on the Wake Line donations.",
+     "He heard Chela's roof got done. \"One letter each,\" he wrote. \"We both won.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": [
+     "dab_walt_film",
+     "mia_roof_flood"
+    ]
+   },
+   "x": "A postcard from Daytona: Room 6 lit up, a new seawall in front of it.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "Walt Kimbrough kept the Sandpiper Court on the Wake Line donations.",
+     "He heard about Chela's roof. He sent her a card: \"Earth movement, my foot.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "dab_walt_film"
+   },
+   "x": "A postcard from Daytona: Room 6 lit up, a new seawall in front of it.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "Walt Kimbrough kept the Sandpiper Court. The Wake Line money built a new wall.",
+     "Peg's coral got one more coat. Room 6 is yours whenever you're on that coast."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_roof_paid"
+   },
+   "x": "A postcard from Daytona: a crane standing over a coral motel.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Walt Kimbrough sold the Sandpiper Court at the end of the month.",
+     "He heard Chela's roof got done. \"Good,\" he wrote. \"One of us beat them.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_roof_flood"
+   },
+   "x": "A postcard from Daytona: a crane standing over a coral motel.",
+   "card": {
+    "pic": "insurer",
+    "lines": [
+     "Walt Kimbrough sold the Sandpiper Court at the end of the month.",
+     "He heard about Chela's roof. He wrote: \"Same letter, chief. Same typist.\""
+    ]
+   }
+  },
+  {
+   "x": "A postcard from Daytona: a crane standing over a coral motel.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Walt Kimbrough sold the Sandpiper Court at the end of the month.",
+     "There's a crane over the lot now. He kept one key: Room 6, Peg's favorite."
+    ]
+   }
+  }
+ ]
+}

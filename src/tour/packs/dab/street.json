@@ -1,0 +1,64 @@
+[
+ {"id": "dab_st_cars", "at": "paddock", "slot": "a", "title": "Soft sand",
+  "scene": [
+   {"bg": "paddock", "who": [],
+    "shot": "A white rental sedan sunk to its hubcaps in soft dry sand above the tide line by day, a sunburnt couple in sun hats beside it.",
+    "cap": "A rental car, sunk to the hubcaps. The couple argue about whose idea it was."},
+   {"bg": "paddock", "who": [["cody", "up"]],
+    "shot": "Cody grins from the driver's window of a rusty pickup on the hard sand by day, one arm out, a tow strap on the seat.",
+    "say": [["cody", "Hard sand's for driving. Soft sand's for paying me. Grab a corner."]]}],
+  "ch": [
+   {"t": "Push", "tone": "sweet", "fx": {"xp": {"fit": 5}, "pmood": 3, "bk": {"cody": 2}},
+    "r": "Four shoves and Cody's strap. The couple tips Cody twenty. He tries to split it with you."},
+   {"t": "Point out the sign about soft sand", "tone": "funny", "fx": {"pmood": 1},
+    "r": "There is no sign. Cody laughs so hard he has to sit down."}]},
+ {"id": "dab_st_speed", "at": "diner", "slot": "m", "title": "The old races",
+  "scene": [
+   {"bg": "diner", "who": [],
+    "shot": "An old man in a pressed short-sleeved shirt and a plain cap sits in a diner booth by day, both hands around a coffee mug, smiling toward the camera.",
+    "cap": "An old man in the next booth has been watching your trailer through the window."},
+   {"bg": "diner", "who": [],
+    "shot": "The old man in the diner booth holds up an old black-and-white snapshot of a race car on a beach, its edges curled, morning light.",
+    "cap": "He raced cars on that sand once. \"You could hear us in Ormond.\""}],
+  "ch": [
+   {"t": "Listen to the whole story", "tone": "honest", "fx": {"pmood": 5},
+    "r": "Forty minutes, two refills. He crashed twice and married the nurse."},
+   {"t": "Ask how fast", "tone": "bold", "fx": {"pmood": 3},
+    "r": "\"Fast enough the gulls quit following.\" He pays for your eggs."}]},
+ {"id": "dab_st_rip", "at": "pier", "slot": "a", "title": "Rip by the pier",
+  "scene": [
+   {"bg": "pier", "who": [],
+    "shot": "A swimmer's head and one raised arm in a dark channel of water beside the pier pilings by day, the surf white on either side.",
+    "cap": "A swimmer by the pilings, going out fast in the one calm patch. That's the rip."},
+   {"bg": "pier", "who": [["jordan", "cold"]],
+    "shot": "Jordan sprints down the sand toward the surf by day, rescue tube trailing, whistle in the teeth, red jacket flying open.",
+    "cap": "Jordan is already running, whistle in the teeth, the tube trailing on its strap."}],
+  "ch": [
+   {"t": "Run with Jordan", "tone": "bold", "fx": {"bk": {"jordan": 6}, "en": -10},
+    "r": "You take the tube's line on the sand. Jordan swims the swimmer out sideways, then in. Textbook."},
+   {"t": "Film it from the pier", "fx": {"fol": 1500, "bk": {"jordan": -4}},
+    "r": "The clip does numbers. Jordan sees it by dinner and doesn't say a word about it. Yet."}]},
+ {"id": "dab_st_bike", "at": "diner", "slot": "a", "title": "Chrome",
+  "scene": [
+   {"bg": "diner", "who": [],
+    "shot": "A row of big chrome motorcycles parked outside a roadside diner by day, leather vests draped on the seats, a grey-bearded rider polishing a tank.",
+    "cap": "The bikers' week ended a month ago. Nobody told the bikes."},
+   {"bg": "diner", "who": [],
+    "shot": "A grey-bearded rider in a leather vest with no patches nods toward the camera beside his chrome motorcycle outside the diner by day.",
+    "cap": "The grey beard nods at your trailer. \"Water bike. Respect. Mine don't float.\""}],
+  "ch": [
+   {"t": "Admire the chrome", "tone": "sweet", "fx": {"pmood": 2},
+    "r": "He shows you every part he chromed himself. That's all of them."},
+   {"t": "Trade war stories", "tone": "funny", "fx": {"pmood": 3},
+    "r": "His worst crash beats yours. He has the scar to prove it, and shows it."}]},
+ {"id": "dab_st_nest", "at": "paddock", "slot": "m", "title": "Next month's nests",
+  "scene": [
+   {"bg": "paddock", "who": [["jordan", "flat"]],
+    "shot": "Jordan kneels on dry sand near the dunes in early morning light, a coil of orange string and wooden stakes in one hand.",
+    "say": [["jordan", "Turtles start nesting next week. You'll be gone. Lucky turtles."]]}],
+  "ch": [
+   {"t": "Hold the stakes", "tone": "sweet", "fx": {"bk": {"jordan": 3}},
+    "r": "Jordan shows you where the dune ends and the beach starts. It isn't where you thought."},
+   {"t": "Ask why skis are the enemy", "tone": "honest", "fx": {"bk": {"jordan": 1}},
+    "r": "\"Props. Noise. People like you.\" A pause. \"Mostly the people.\""}]}
+]

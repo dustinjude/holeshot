@@ -1,0 +1,2135 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    {
+     "x": "You. Fine. Stay on the sand side of the flags.",
+     "at": "paddock"
+    },
+    {
+     "x": "I'm working. Watch from up the beach.",
+     "at": "paddock"
+    },
+    "Hi. That's all you get.",
+    "Look who it is. Great. Wonderful."
+   ],
+   "flat": [
+    {
+     "x": "Water's busy. So am I.",
+     "at": "paddock"
+    },
+    "Move. You're in my sight line.",
+    "Doesn't matter what you want. No.",
+    {
+     "x": "Find another table. There are nine.",
+     "at": "fishcamp"
+    }
+   ],
+   "down": [
+    "Leave it. I've had a day.",
+    "Not today. Not you.",
+    {
+     "x": "Go on. Somebody else's beach.",
+     "at": "paddock"
+    }
+   ],
+   "cold": [
+    "We're done. I'm watching the water.",
+    "Walk the hell away while it's still your idea.",
+    "I've pulled worse than you out of the surf. Didn't like them either."
+   ]
+  },
+  "0": {
+   "up": [
+    {
+     "x": "Visitor. You're on my beach. Keep it pretty.",
+     "at": "paddock"
+    },
+    "Hey. Surf's big today. So's my mood, weirdly.",
+    "Race folk. You all smell like fuel and sunscreen.",
+    {
+     "x": "Tower's got the best seat on the sand. Not for you. Yet.",
+     "at": "paddock"
+    }
+   ],
+   "flat": [
+    "Help you?",
+    "Something I can do for you? Quick.",
+    {
+     "x": "Stay between the flags. Yes, you too.",
+     "at": "paddock"
+    },
+    {
+     "x": "I'm watching a rip. Talk to me sideways.",
+     "at": "paddock"
+    },
+    {
+     "x": "Fried shrimp's the only thing on the menu worth a damn. Order that.",
+     "at": "fishcamp"
+    }
+   ],
+   "down": [
+    "Ocean's been a bastard all day. Make it quick.",
+    "Pulled a tourist out today. Still mad at the tourist.",
+    "Not chatty. Sorry. Not very sorry."
+   ],
+   "cold": [
+    "Is this about the course? Talk to your director.",
+    "Ski people. Great.",
+    "Not interested. Keep walking.",
+    {
+     "x": "Beach to watch. You're not on it.",
+     "at": "paddock"
+    }
+   ]
+  },
+  "1": {
+   "up": [
+    "There's the visitor. All limbs attached. Good.",
+    "Hey, you. Look at that sky. Somebody paid for that.",
+    "Oh, good. It's you. Don't make it weird.",
+    {
+     "x": "Sit. The river does a thing at sundown. Wait for it.",
+     "at": "fishcamp",
+     "when": {
+      "slot": "e"
+     }
+    },
+    {
+     "x": "You took my side in front of your director. I don't forget that.",
+     "when": {
+      "flag": "dab_rf_jordan"
+     }
+    }
+   ],
+   "flat": [
+    "What's up, visitor?",
+    "Go ahead. I'm mostly listening.",
+    {
+     "x": "Sets are coming in long. Ten seconds apart.",
+     "at": "paddock"
+    },
+    {
+     "x": "Four minutes. Use them.",
+     "at": "paddock"
+    },
+    {
+     "x": "You sat through my whole safety meeting. Nobody sits through my safety meeting.",
+     "when": {
+      "flag": "dab_safety"
+     }
+    },
+    {
+     "x": "Your ski is the enemy. You're on probation.",
+     "at": "paddock"
+    }
+   ],
+   "down": [
+    "Long day. Two pulls, one of them stupid.",
+    "Don't ask. Stand here a minute.",
+    "The ocean won today. I'm sulking."
+   ],
+   "cold": [
+    "Spit it out or let it go.",
+    "Make it short. I'm in a shit mood and you're part of it.",
+    {
+     "x": "On duty. Short answers.",
+     "at": "paddock"
+    },
+    {
+     "x": "Don't. I'm counting heads.",
+     "at": "paddock"
+    },
+    {
+     "x": "My break. Your clip. I haven't decided what you are yet.",
+     "when": {
+      "flag": "dab_rode_break",
+      "noflag": "dab_jordan_owned"
+     }
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    "Finally. I looked for you. Don't let it go to your head.",
+    "You. Good. Everybody else today is an idiot.",
+    "Hey, trouble. Behave for once.",
+    {
+     "x": "I saved you the end of the deck. Nobody sits there but me.",
+     "at": "fishcamp"
+    },
+    {
+     "x": "Still thinking about you on that board. Steady hands. It's annoying.",
+     "when": {
+      "flag": "dab_jordan_rip"
+     }
+    }
+   ],
+   "flat": [
+    "What's the plan, visitor? Tell me it's a dull one.",
+    "Talk. You've got me. Most of me.",
+    {
+     "x": "Talk. My eyes stay on the swimmers. My ears are yours.",
+     "at": "paddock"
+    },
+    {
+     "x": "Wind goes offshore by four. Glass by six.",
+     "at": "paddock"
+    },
+    {
+     "x": "Climb up. Two minutes. Don't touch the radio.",
+     "at": "paddock"
+    },
+    {
+     "x": "You asked me why. Nobody asks me why.",
+     "when": {
+      "flag": "dab_jordan_asked"
+     }
+    }
+   ],
+   "down": [
+    "Bad one today. They all lived. Still bad.",
+    "Sit with me. Don't fix it.",
+    "I'm in a mood. Not at you. Mostly."
+   ],
+   "cold": [
+    "You know what you did. Say it first.",
+    "Not now. I'm pissed off and I'd say something I mean.",
+    {
+     "x": "I'm not mad. I'm on duty. It looks the same.",
+     "at": "paddock"
+    },
+    {
+     "x": "Don't charm me. Not on the clock.",
+     "at": "paddock"
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are. Now the day's worth something.",
+    "You. My favorite enemy.",
+    "Get over here. I've been saving things up to tell you.",
+    "I had a whole speech. Forget it. Hi.",
+    {
+     "x": "I watched you walk all the way down the sand. Not embarrassed. Little bit.",
+     "at": "paddock"
+    },
+    {
+     "x": "Best part of my shift just walked up.",
+     "at": "paddock"
+    },
+    {
+     "x": "Hey, you. Later. I'm in uniform.",
+     "at": "paddock"
+    },
+    {
+     "x": "Two baskets ordered. One's yours if you're nice.",
+     "at": "fishcamp"
+    }
+   ],
+   "flat": [
+    "Talk. I've got all the time the ocean gives me.",
+    "Trade you. One true thing each. You first.",
+    "You're the only visitor I don't count.",
+    {
+     "x": "Flat tide, good light, you. I'll take it.",
+     "at": "paddock"
+    },
+    {
+     "x": "Stand close. I'm watching the rip by the pier.",
+     "at": "paddock"
+    },
+    {
+     "x": "Up the ladder. Mind the third rung. It bites.",
+     "at": "paddock"
+    }
+   ],
+   "down": [
+    "Rough day. Better now.",
+    "Don't say anything. Just stay a minute.",
+    "Almost lost one today. Almost is its own kind of bad."
+   ],
+   "cold": [
+    "Back off a minute. I'm too angry to be fair.",
+    "I trusted you on the water. Don't make me stop.",
+    "Give me an hour. Then grovel."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "jordan_c_work",
+   "ask": "Ask how many people Jordan has pulled out",
+   "st": 0,
+   "line": "Off this beach? Two hundred and some. I remember the ones I was late for.",
+   "opts": [
+    {
+     "t": "\"How many were you late for?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "Jordan holds up three fingers and goes back to watching the water."
+    },
+    {
+     "t": "\"Two hundred. Show-off.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"I'll try not to be two hundred and one.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_enemy",
+   "ask": "Ask what Jordan has against skis",
+   "st": 0,
+   "line": "Props. Noise. People who think a throttle is a personality.",
+   "opts": [
+    {
+     "t": "\"I think mine's a personality.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Fair. Some of us are idiots.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"You just haven't been on a fast one.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": -2
+     },
+     "r": "\"I've cleaned up after fast ones.\" Jordan doesn't explain."
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_you",
+   "ask": "Ask Jordan to rate your riding",
+   "st": 1,
+   "line": "You ride like you've got somewhere to be. Out there, that's how people die.",
+   "opts": [
+    {
+     "t": "\"Then teach me to read it.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 3
+     }
+    },
+    {
+     "t": "\"I do have somewhere to be. The front.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 4
+     }
+    },
+    {
+     "t": "\"Nobody died yet.\"",
+     "tone": "wild",
+     "fx": {
+      "b": -2
+     },
+     "r": "\"Yet,\" Jordan says, and turns back to the water."
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_family",
+   "ask": "Ask about Jordan's family",
+   "st": 1,
+   "when": {
+    "t": 54
+   },
+   "line": "Uncle Ray's all the family I've got. The deputy. I don't keep secrets from Ray.",
+   "opts": [
+    {
+     "t": "\"None at all?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Family,\" Jordan says, like that settles it. For Jordan, it does."
+    },
+    {
+     "t": "\"Must be nice. Somebody to tell.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"A deputy. Noted.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_board",
+   "ask": "Ask about the old surfboard in the tower",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "At nineteen I surfed for money. A ski hit my friend in the line-up. Never again.",
+   "opts": [
+    {
+     "t": "Say nothing. Sit on the step below",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "b": 4
+     },
+     "r": "The board stays in the doorway. Jordan doesn't move it, and you don't ask."
+    },
+    {
+     "t": "\"And you still talk to me.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"That rider was an idiot. I'm not.\"",
+     "tone": "bold",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"That rider thought so too,\" Jordan says."
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_ride",
+   "ask": "Tell Jordan about riding the break",
+   "st": 0,
+   "when": {
+    "flag": "dab_rode_break"
+   },
+   "line": "Go on. I was in the water for the end of it. Tell me the start.",
+   "opts": [
+    {
+     "t": "\"I did it for the clip. It was stupid.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "b": 2,
+      "flag": "dab_jordan_owned"
+     },
+     "r": "Jordan looks at you a long time. \"Okay. That's the first true thing you've said.\""
+    },
+    {
+     "t": "\"Somebody had to test the course.\"",
+     "tone": "bold",
+     "fx": {
+      "t": -3,
+      "sp": -2
+     },
+     "r": "\"Somebody did. Me. Two swimmers, before lunch.\""
+    },
+    {
+     "t": "\"The feed loved it.\"",
+     "tone": "wild",
+     "fx": {
+      "t": -4
+     },
+     "r": "Jordan's already halfway up the tower ladder."
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_pier",
+   "ask": "Ask why Jordan is looking at you like that",
+   "st": 1,
+   "when": {
+    "flag": "dab_handoff_made"
+   },
+   "line": "Friday night. A ski under the pier, running dark. Tell me that wasn't you.",
+   "opts": [
+    {
+     "t": "\"It wasn't me.\"",
+     "fx": {
+      "lie": 1,
+      "sp": 2
+     },
+     "r": "Jordan nods slowly. Jordan is very good at telling."
+    },
+    {
+     "t": "\"It was. Don't ask me why.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": -3
+     },
+     "r": "\"I won't,\" Jordan says. \"You won't do it again on my beach.\""
+    },
+    {
+     "t": "\"Don't ask me that.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_back",
+   "ask": "Own what you did",
+   "st": -1,
+   "line": "Go on. Short version. I've got a beach to watch.",
+   "opts": [
+    {
+     "t": "Say exactly what you did, and that it was stupid",
+     "tone": "honest",
+     "fx": {
+      "t": 8
+     }
+    },
+    {
+     "t": "\"I was showing off. I'm done showing off.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 5,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"You overreacted.\"",
+     "tone": "wild",
+     "fx": {
+      "t": -3
+     },
+     "r": "Jordan puts the whistle in and walks down the sand."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Keep going. I'm watching the water and listening. I can do both.",
+    "Ha. Yeah. That's exactly it."
+   ],
+   "flat": [
+    "Mm. Go on.",
+    "I'm hearing every word. Even when I'm looking at the water."
+   ],
+   "down": [
+    "Sorry. Say it again. My head's still out past the bar.",
+    "I heard half. Tell me the other half later."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Oh, that's bad. That's so bad. Again.",
+    "Okay, that one got me. Don't tell the tower crew."
+   ],
+   "flat": [
+    "I'll laugh when the swimmers are out.",
+    "Funny. Not tower funny. Fish camp funny."
+   ],
+   "down": [
+    "Not today. Save it. Tell me again tomorrow.",
+    "You're trying. I see it. Thanks."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. I rescue people for a living. I know when one's going under.",
+    "Keep that up and I'll blow the whistle on you. Not to stop you.",
+    "You're cute for the enemy."
+   ],
+   "flat": [
+    "Noted. Filed under maybe. Big maybe.",
+    "Huh. Say that again, slower. I want to check something."
+   ],
+   "down": [
+    "Not today. Say it tomorrow. I'll be better at hearing it.",
+    "That was sweet. I'm too tired to be good at it."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You didn't do anything stupid. I watched.",
+   "Clean lines, no hero stuff. I'm telling the whole tower crew."
+  ],
+  "pod": [
+   "A podium, and nobody had to pull you out of anything. I bragged.",
+   "Up on the box and dry. I told everybody at the tower. They don't care. I do."
+  ],
+  "pts": [
+   "Points. Stay off the inside buoy and it's more next time.",
+   "Solid. No heroics. I liked watching that."
+  ],
+  "back": [
+   "Back of the pack and still upright. Next time.",
+   "The ocean beat everybody today. You just took it personally."
+  ],
+  "dnf": [
+   "Sit. Breathe. Look at me. Okay. Now tell me what broke.",
+   "You're out and you're breathing. That's the order I care about."
+  ],
+  "crash": [
+   "Med tent. Now. I'll carry you if I have to.",
+   "I saw you go under. Count my fingers. Good. Again."
+  ],
+  "remote": {
+   "win": [
+    "Watched it on my phone on the tower. You won and nobody got hurt. Proud of you."
+   ],
+   "pod": [
+    "Podium! The whole tower crew heard about it. Twice."
+   ],
+   "pts": [
+    "Points. Clean ride. Keep it that way."
+   ],
+   "back": [
+    "Rough one. You came in under your own steam. That counts with me."
+   ],
+   "dnf": [
+    "Saw you stop. Call me the second you're on the sand."
+   ],
+   "crash": [
+    "I saw the crash. Pick up. Pick up. Call me back now."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "jordan_rip",
+   "in": "nico_rip",
+   "fx": {
+    "flag": "dab_jordan_rip"
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Jordan in a red patrol jacket over a red rash guard crouches by Nico at the waterline by day, one hand on Nico's shoulder, glaring up the beach.",
+     "cap": "Jordan keeps a hand on Nico's shoulder and glares up the beach. The polos slow."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan stands knee-deep in foam by day, pointing out at a dark flat channel between the breaking waves, whistle cord swinging.",
+     "say": [
+      [
+       "jordan",
+       "Rip by your inside buoy. I showed your director. Nobody fucking listens."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_rf_jordan"
+       },
+       "say": [
+        [
+         "jordan",
+         "Rip by your inside buoy. Same one. You listened. Your director didn't."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan coils the rescue tube's strap at the waterline by day, looking straight toward the camera, zinc on the nose, surf white behind.",
+     "say": [
+      [
+       "jordan",
+       "You pulled like you meant it. Tell the reporters what you want. The rip stays."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_rode_break"
+       },
+       "say": [
+        [
+         "jordan",
+         "So you can ride into the break. Turns out you can pull somebody out of it too."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jordan_where",
+   "leg": "R4",
+   "wd": [
+    1,
+    3
+   ],
+   "slot": "e",
+   "at": "fishcamp",
+   "label": "Jordan on the deck at Gator's Rest",
+   "scene": [
+    {
+     "bg": "fishcamp",
+     "light": "dim",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan in a faded denim shirt over a white tee leans on the fish camp's deck rail at sunset, a basket of fried shrimp at one elbow, the river gold.",
+     "cap": "Off duty, Jordan steals your shrimp without asking. A lifeguard's tax, {he:jordan} says."
+    },
+    {
+     "bg": "fishcamp",
+     "light": "dim",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan glances down at a phone held low, its screen turned away, at the fish camp's deck rail at sunset, half smiling.",
+     "say": [
+      [
+       "jordan",
+       "So where's your rig parked? Which end of the paddock?"
+      ]
+     ]
+    },
+    {
+     "bg": "fishcamp",
+     "light": "dim",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan pockets the phone and looks up toward the camera at the fish camp's deck rail at sunset, easy, a shrimp tail in one hand.",
+     "say": [
+      [
+       "jordan",
+       "And you pull out when? Monday? Early?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Jordan: the north end, and Monday at six",
+     "tone": "honest",
+     "fx": {
+      "flag": "dab_jordan_con",
+      "b": 3,
+      "sp": 2
+     },
+     "r": "Jordan nods, eats your last shrimp, and talks about the tide."
+    },
+    {
+     "t": "\"Why?\"",
+     "tone": "bold",
+     "remember": "jordan",
+     "fx": {
+      "flag": "dab_jordan_asked",
+      "t": 6,
+      "sp": 3
+     },
+     "then": [
+      {
+       "bg": "fishcamp",
+       "light": "dim",
+       "wear": {
+        "jordan": "off"
+       },
+       "who": [
+        [
+         "jordan",
+         "down"
+        ]
+       ],
+       "shot": "Jordan sets the phone face down on the fish camp's deck rail at sunset and rubs the back of the neck, caught out, the river behind.",
+       "say": [
+        [
+         "jordan",
+         "Uncle Ray. The deputy. Ray asks, I answer. I never once asked why."
+        ]
+       ]
+      }
+     ],
+     "r": "\"Forget the question,\" Jordan says. \"I'm not doing that to you.\""
+    },
+    {
+     "t": "\"Come find out.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3
+     },
+     "r": "Jordan laughs, throws a shrimp tail at you, and forgets the question. Or lets it go."
+    }
+   ],
+   "when": {
+    "sp": 4
+   }
+  },
+  {
+   "id": "jordan_big",
+   "leg": "R4",
+   "wd": 6,
+   "slot": "n",
+   "at": "pier",
+   "label": "Jordan under the pier lights",
+   "limit": "night",
+   "when": {
+    "sp": 20
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan in a faded denim shirt over a white tee leans on the pier rail at night under strung lights, surf breaking white below the pilings.",
+     "cap": "Nobody needs Jordan at the tower till noon tomorrow. Jordan says so twice.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_jordan_con"
+       },
+       "cap": "Jordan's quiet. Uncle Ray had a long day, {he:jordan} says. Wouldn't say why."
+      }
+     ]
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan looks out along the dark beach from the pier rail at night, toward the distant work lights of the race paddock.",
+     "say": [
+      [
+       "jordan",
+       "Moto one, from the tower. I hated every single lap."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_offshore"
+       },
+       "say": [
+        [
+         "jordan",
+         "Offshore today. Nobody in my break. Best moto I ever watched."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "dab_break"
+       },
+       "say": [
+        [
+         "jordan",
+         "You lot raced the break today. I counted heads every damn lap."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "down"
+      ]
+     ],
+     "shot": "Jordan turns from the rail toward the camera at night, strung pier lights overhead, very blue eyes, not smiling yet.",
+     "say": [
+      [
+       "jordan",
+       "I don't do this. Visitors. You all leave and I'm still here."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan close to the camera at the pier rail at night, half laughing, salt in the hair, strung lights behind and black water below.",
+     "say": [
+      [
+       "jordan",
+       "So. Say something true, or kiss me, or walk me to my truck."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Jordan, and don't stop at the truck",
+     "heart": true,
+     "tone": "bold",
+     "need": {
+      "sp": 55,
+      "sober": true
+     },
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jordan",
+         "up"
+        ]
+       ],
+       "cap": "Jordan kisses the way {he:jordan} argues: first, and all the way."
+      },
+      {
+       "kind": "insert",
+       "insert": "baylights",
+       "night": true,
+       "cap": "Down the beach, the pier lights go out one string at a time."
+      },
+      {
+       "kind": "black",
+       "cap": "The surf keeps time under the pilings until morning."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "jordan",
+         "up"
+        ]
+       ],
+       "cap": "Two coffees on a porch in Ponce Inlet. Jordan's dressed, reading the surf."
+      }
+     ]
+    },
+    {
+     "t": "Say one true thing, then kiss Jordan",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sober": true
+     },
+     "fx": {
+      "sp": 5
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jordan",
+         "up"
+        ]
+       ],
+       "cap": "Jordan hears it out, tastes of salt and zinc, and leans in first."
+      }
+     ],
+     "r": "Jordan walks backward down the pier, grinning. \"Race day. Go sleep.\""
+    },
+    {
+     "t": "Walk Jordan to the truck",
+     "tone": "honest",
+     "fx": {
+      "b": 4
+     },
+     "r": "A pickup with a surfboard rack and no board. Jordan says good night through the window."
+    }
+   ]
+  },
+  {
+   "id": "jordan_last_con",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The tower",
+   "var": "jordan_last",
+   "pri": 5,
+   "when": {
+    "flag": "dab_jordan_con"
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     30,
+     20
+    ]
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Jordan sits alone on the lifeguard tower's top step at night, red patrol jacket zipped, looking down toward the camera, eyes very still.",
+     "say": [
+      [
+       "jordan",
+       "Uncle Ray searched your hauler. Because I told Ray where it sleeps."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "jordan",
+       "down"
+      ]
+     ],
+     "shot": "Jordan sits on the tower's top step at night, elbows on knees, whistle cord twisted around one hand, not looking up.",
+     "say": [
+      [
+       "jordan",
+       "I never asked Ray why. Not once. And you never asked me why I wanted to know."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Jordan turns away up the tower's ladder at night, red jacket dark against the sky, the surf white below.",
+     "say": [
+      [
+       "jordan",
+       "Two people who never asked. Go home. Drive the limit."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm sorry, Jordan.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "Jordan hears it. Jordan doesn't come down."
+    },
+    {
+     "t": "Walk back to the hauler",
+     "tone": "cool",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "jordan_last_lied",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The tower",
+   "var": "jordan_last",
+   "pri": 4,
+   "when": {
+    "lied": 1,
+    "sp": 15
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     30,
+     20
+    ],
+    "flag": "dab_jordan_broke"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [],
+     "shot": "An empty lifeguard tower on the hard sand at night, shutters closed, the paddock's work lights going out behind it.",
+     "cap": "Jordan's truck is gone from the beach. Your phone buzzes once: a voice message.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "jordan",
+       "I asked around. It was you under the pier. You looked right at me and lied."
+      ]
+     ],
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [],
+     "shot": "The lifeguard tower on the hard sand at sunrise, its red flag flying straight out over a flat, glassy sea, nobody on the deck.",
+     "cap": "You call back. It rings out. Monday the flag on the tower is red. The sea isn't."
+    }
+   ]
+  },
+  {
+   "id": "jordan_last_break",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The tower",
+   "var": "jordan_last",
+   "pri": 3,
+   "when": {
+    "flag": "dab_rode_break",
+    "noflag": "dab_jordan_owned",
+    "sp": 15
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     20,
+     10
+    ],
+    "flag": "dab_jordan_broke"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Jordan stands at the foot of the lifeguard tower at night holding a phone low, its glow on a hard face, the surf white behind.",
+     "say": [
+      [
+       "jordan",
+       "Monday you rode my break so somebody could film it. I keep seeing it."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Jordan puts the phone away at the foot of the tower at night and looks straight toward the camera, arms crossed.",
+     "say": [
+      [
+       "jordan",
+       "That's how people die. I pull out the ones it doesn't kill. I'm done."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [],
+     "shot": "The lifeguard tower on the hard sand at sunrise, its red flag flying straight out over a flat, glassy sea, nobody on the deck.",
+     "cap": "Jordan won't take your call. The tower flies red all day Monday, on a flat sea."
+    }
+   ]
+  },
+  {
+   "id": "jordan_last_open",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The tower",
+   "var": "jordan_last",
+   "pri": 1,
+   "when": {
+    "sp": 30
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan in a faded denim shirt sits on the lifeguard tower's steps at night, the race paddock's canopies coming down under work lights behind.",
+     "cap": "The haulers are packing. Jordan's on the tower steps, helping nobody.",
+     "v": [
+      {
+       "when": {
+        "flag": "dab_jordan_asked"
+       },
+       "cap": "The haulers are packing. Jordan doesn't ask when you're leaving. Not this time."
+      }
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "down"
+      ]
+     ],
+     "shot": "Jordan looks down at the sand between bare feet on the tower steps at night, sandals beside them, the surf a white line beyond.",
+     "say": [
+      [
+       "jordan",
+       "So you leave. That's the deal with you people. I knew the deal."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan looks up toward the camera from the tower steps at night, a crooked half smile, very blue eyes in the work lights.",
+     "say": [
+      [
+       "jordan",
+       "Say the thing you're going to say. I'll know if it's true."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Come with me. See Europe from the paddock.\"",
+     "heart": true,
+     "tone": "bold",
+     "need": {
+      "b": 30,
+      "sp": 60
+     },
+     "fx": {
+      "trav": 1,
+      "rom": 2,
+      "flag": "dab_jordan_follow",
+      "sp": 6
+     },
+     "r": "Jordan laughs, head back. \"Eleven weeks of leave I never take. Fine. Yes.\""
+    },
+    {
+     "t": "\"Havasu. October. Promise me.\"",
+     "heart": true,
+     "tone": "honest",
+     "remember": "jordan",
+     "fx": {
+      "flag": "hv_jordan",
+      "rom": 7,
+      "sp": 4
+     },
+     "r": "Jordan holds up one hand like an oath. \"A lake. No surf. I'll hate it. Promise.\""
+    },
+    {
+     "t": "\"Thank you for this week, Jordan.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "dab_jordan_memory",
+      "rom": 0,
+      "keep": "A lifeguard's whistle on a red cord",
+      "b": 3
+     },
+     "then": [
+      {
+       "bg": "paddock",
+       "light": "day",
+       "who": [
+        [
+         "jordan",
+         "up"
+        ]
+       ],
+       "shot": "Jordan on the lifeguard tower's deck at sunrise in a red patrol jacket, holding out a whistle on a red cord toward the camera.",
+       "cap": "Monday, sunrise, before you drive south. Jordan's on the tower already."
+      },
+      {
+       "bg": "paddock",
+       "light": "day",
+       "who": [
+        [
+         "jordan",
+         "up"
+        ]
+       ],
+       "shot": "Jordan leans on the tower rail at sunrise, laughing, the whistle cord gone from the neck, the Atlantic gold behind.",
+       "say": [
+        [
+         "jordan",
+         "For when somebody's showing off out there. Blow it at yourself."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jordan_last",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The tower",
+   "var": "jordan_last",
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "night",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan in a red patrol jacket locks the lifeguard tower's shutter at night, rescue tube on one shoulder, the paddock's work lights behind.",
+     "say": [
+      [
+       "jordan",
+       "Heading out? Drive safe. Stay between the flags, wherever you're going."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_jordan_rip"
+       },
+       "say": [
+        [
+         "jordan",
+         "Heading out? Thanks for holding the board. Nico owes us both. Drive safe."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Thanks for watching the water.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Wave and go",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "jordan_d_fishcamp",
+   "plan": "dab_fishcamp",
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "fishcamp",
+     "light": "dim",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan in a faded denim shirt over a white tee at a picnic table on the fish camp's deck at sunset, two baskets of fried shrimp, the river gold behind.",
+     "cap": "Jordan already ordered for both of you. Here that isn't a question."
+    },
+    {
+     "bg": "fishcamp",
+     "light": "dim",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan laughs across the picnic table at sunset, holding up two fingers like a rule, a bait cooler and tied boats behind.",
+     "say": [
+      [
+       "jordan",
+       "Rule one, no ski talk. Rule two, I break rule one whenever I want."
+      ]
+     ]
+    },
+    {
+     "bg": "fishcamp",
+     "light": "dim",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan points out over the deck rail at the Halifax River at sunset, a pelican on a piling, the sky orange over the far bank.",
+     "say": [
+      [
+       "jordan",
+       "Best sunset in the county, and you watch it from behind a bait cooler."
+      ]
+     ]
+    },
+    {
+     "bg": "fishcamp",
+     "light": "dim",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan leans in on both elbows across the picnic table at dusk, chin on one fist, studying the camera, bare bulbs coming on overhead.",
+     "say": [
+      [
+       "jordan",
+       "Tell me something true. I can always tell. Occupational hazard."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_rode_break"
+       },
+       "say": [
+        [
+         "jordan",
+         "You rode into my break for a clip. Tell me why. The true version."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "fishcamp",
+     "light": "night",
+     "wear": {
+      "jordan": "off"
+     },
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan leans against an old pickup with an empty surfboard rack in the fish camp's gravel lot at night, bare bulbs and the black river behind.",
+     "say": [
+      [
+       "jordan",
+       "My truck. The one with a board rack and no board. Don't ask. Not tonight."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Jordan against the truck",
+     "heart": true,
+     "tone": "bold",
+     "need": {
+      "sober": true
+     },
+     "fx": {
+      "sp": 6,
+      "rom": 2
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jordan",
+         "up"
+        ]
+       ],
+       "cap": "Jordan grabs a fistful of your shirt and gets there first."
+      }
+     ],
+     "r": "Through the truck window: \"Tower at eight. I'm on. Don't drown before then.\""
+    },
+    {
+     "t": "Tell Jordan the true thing: why you race",
+     "tone": "honest",
+     "fx": {
+      "sp": 6,
+      "b": 4,
+      "t": 3,
+      "flag": "dab_jordan_owned"
+     }
+    },
+    {
+     "t": "Steal back your shrimp",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_d_tower",
+   "plan": "dab_tower",
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan in a red patrol jacket sits on the lifeguard tower's deck at sunrise, legs over the edge, two paper cups of coffee steaming on the rail.",
+     "cap": "Jordan's on at eight. Sunrise is free. The coffee is black, no discussion."
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan points from the tower rail at sunrise at a darker, flat gap between breaking waves, binoculars hanging from the other hand.",
+     "say": [
+      [
+       "jordan",
+       "See the flat patch? Dark water, no waves. Looks calm. That's the rip."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan looks toward the camera from the tower rail at sunrise, coffee cup in one hand, the surf pink and white below.",
+     "say": [
+      [
+       "jordan",
+       "It takes you out, not under. Don't fight it. Swim along the beach, then in."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Jordan sits back against the tower's railing at sunrise, laughing, zinc on the nose, a gull standing on the rail beside the cups.",
+     "say": [
+      [
+       "jordan",
+       "You look before you go in. Most of your lot don't. I noticed."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "dab_rode_break"
+       },
+       "say": [
+        [
+         "jordan",
+         "Monday you didn't look before you went in. Today you did. I'm keeping score."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan stands on the tower deck in full morning light and slips the whistle cord over the head, rescue tube on one shoulder, smiling.",
+     "say": [
+      [
+       "jordan",
+       "Eight o'clock. I'm on. Off my tower before I write you up."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Jordan's hand on the rail",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "sp": 6,
+      "rom": 2
+     },
+     "r": "Jordan lets you, all the way to eight o'clock. Then the whistle."
+    },
+    {
+     "t": "Ask Jordan to teach you to read the surf",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 3,
+      "xp": {
+       "ride": 5
+      }
+     }
+    },
+    {
+     "t": "\"Write me up. I dare you.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 4
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "jordan_t_sand",
+   "when": {
+    "flag": "dab_rf_jordan",
+    "leg": "R4",
+    "wd": [
+     1,
+     2
+    ]
+   },
+   "bid": true,
+   "text": "Thanks for backing me on the sand. Your director's still mad. Worth it.",
+   "opts": [
+    {
+     "t": "\"You were right.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_t_rip",
+   "when": {
+    "flag": "dab_jordan_rip",
+    "leg": "R4"
+   },
+   "bid": true,
+   "text": "Nico's fine. Mad, but fine. Tower at sunrise. Coffee's black. Bring nothing.",
+   "opts": [
+    {
+     "t": "\"I'll be there.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Is Nico okay?\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_t_shrimp",
+   "when": {
+    "seen": "jordan_d_fishcamp",
+    "leg": "R4"
+   },
+   "bid": true,
+   "text": "You still owe me four shrimp. I counted. I count everything.",
+   "opts": [
+    {
+     "t": "\"Collect them in person.\"",
+     "tone": "bold",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Three. You ate one off my plate.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_t_nests",
+   "leg": "R5",
+   "when": {
+    "flag": "dab_jordan_memory"
+   },
+   "text": "Forty-one nests on my stretch. First ones hatch in July. Still got the whistle?",
+   "opts": [
+    {
+     "t": "\"Haven't blown it once. Yet.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Forty-one. Good haul, Lieutenant.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_t_leave",
+   "leg": "R7",
+   "when": {
+    "flag": "hv_jordan"
+   },
+   "text": "Put in for leave. Havasu, October. A lake. I already hate it. Save me a spot.",
+   "opts": [
+    {
+     "t": "\"Front row. On the sand.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"No rips. You'll be bored.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    }
+   ]
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Another town. Same enemy. Hi.",
+    "You. Good. I already found the nearest lifeguard. We're friends now.",
+    "I watched your practice. Nothing stupid. I'm almost bored."
+   ],
+   "flat": [
+    "Water's different here. I'm reading it.",
+    "I'm on vacation. That's why I'm counting swimmers.",
+    "What's the plan? Tell me where the rips are and I'll tell you if you're right."
+   ],
+   "down": [
+    "I miss my tower. Strange thing to miss.",
+    "Long day doing nothing. I'm bad at nothing.",
+    "Stay a while. Don't ask about home."
+   ],
+   "cold": [
+    "Not now. I'm too mad to be fair to you.",
+    "You rode like an idiot out there. Give me an hour.",
+    "Later. I've got eyes on the water."
+   ]
+  },
+  "chats": [
+   {
+    "id": "jordan_f_water",
+    "ask": "Ask Jordan what this water's like",
+    "line": "New water. I'll have it read by tomorrow. Your lot never even look.",
+    "opts": [
+     {
+      "t": "\"Show me where.\"",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "t": 2
+      }
+     },
+     {
+      "t": "\"You're on vacation.\"",
+      "tone": "funny",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "jordan_f_home",
+    "ask": "Ask if Jordan misses the beach",
+    "line": "Every morning at six. Then I see you go out, and I'm on a different beach. Fine.",
+    "opts": [
+     {
+      "t": "\"Glad you came.\"",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "sp": 3
+      }
+     },
+     {
+      "t": "\"Your tower's still standing. I checked.\"",
+      "tone": "funny",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "Won, and clean. I've been telling strangers. They're nodding politely."
+   ],
+   "pod": [
+    "Podium. I clapped like a tourist. Don't tell anybody."
+   ],
+   "pts": [
+    "Points. Clean. Next week, more."
+   ],
+   "back": [
+    "Bad water day. Nobody had to fish you out. I'll take it."
+   ],
+   "dnf": [
+    "Different water, same habit. I was out there before the boat."
+   ],
+   "crash": [
+    "I'm riding in with you. Don't argue with a lifeguard."
+   ]
+  },
+  "sched": [
+   [
+    "@beach",
+    7,
+    19,
+    {
+     "leg": [
+      "L7"
+     ]
+    }
+   ],
+   [
+    "@beach",
+    6,
+    9,
+    {
+     "leg": [
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@bar",
+    18,
+    23,
+    {
+     "wd": [
+      1,
+      3,
+      6
+     ],
+     "leg": [
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ]
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "light": "night",
+   "wear": {
+    "jordan": "off"
+   },
+   "who": [
+    [
+     "jordan",
+     "up"
+    ]
+   ],
+   "shot": "Jordan in a faded denim shirt over a white tee at the end of a wooden dock on a desert lake at night, arms crossed, frowning at flat black water.",
+   "say": [
+    [
+     "jordan",
+     "No surf. No rip. Nobody to pull out. I hate it. Hi."
+    ]
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "dab_jordan_con"
+   },
+   "x": "The search in Daytona began with a call from someone who never asked why.",
+   "card": {
+    "pic": "phonebuzz",
+    "lines": [
+     "Jordan Greer still calls Uncle Ray most nights.",
+     "Jordan asks why, now. Every time."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "dab_jordan_broke"
+   },
+   "x": "Your calls to Daytona went unanswered. The tower's flag stayed red.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Jordan Greer worked every shift that summer, and the next.",
+     "Your number never came up again. Jordan made sure."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "dab_jordan_follow"
+   },
+   "x": "Jordan took the summer off and saw Europe from the paddock. Nothing stupid.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Eleven weeks of leave, finally taken.",
+     "Jordan knew every lifeguard on the tour by name by August."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "hv_jordan"
+   },
+   "x": "At Havasu, Jordan stood on the sand, hating the lake, watching every lap.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "A promise made on a tower step, kept in Arizona.",
+     "Two coffees, black. No discussion."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "dab_jordan_memory"
+   },
+   "x": "A whistle on a red cord rode in your kit bag all season. Never blown. Nearly.",
+   "card": {
+    "pic": "whistle",
+    "lines": [
+     "One week, one tower, one sunrise in Daytona.",
+     "Forty-one turtle nests on Jordan's stretch that summer."
+    ]
+   }
+  },
+  {
+   "x": "A lifeguard in Daytona pulled Nico out of a rip. You held the board.",
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Jordan Greer, lieutenant, the beach patrol.",
+     "Two hundred and some rescues, and one Friday practice."
+    ]
+   }
+  }
+ ]
+}
