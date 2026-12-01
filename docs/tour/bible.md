@@ -92,7 +92,7 @@ Everything you need to write the whole lines file is in the entry: who they are,
 | `olb` | Olbia, round 5 | 5 + 1 cameo | 6 |
 | `gyr` | Győr, round 6 | 5 | 6 |
 | `tob` | Lake Toba (Balige), round 7 | 5 | 6 |
-| `hav` | Lake Havasu, round 9 (the World Finals) | 4 + 1 cameo | 6 |
+| `hav` | Lake Havasu, round 9 (the finals) | 4 + 1 cameo | 6 |
 
 `tour.json` is not a pack; it holds the calendar, roles, sets, sponsors and the picture look.
 
@@ -283,7 +283,7 @@ New **rule keys** in schedules: `dow`, `leg` (with the groups `home`, `road`, `a
 
 ### 2.1 The spine
 
-**Every cheque you cash comes from one man's book.** Boyd Kittredge, 67, runs a book on the Nine Waters World Tour from a stilt house on the flats of Biscayne Bay. He wants three things this season: a winner he owns, a clean way to move the money from the biggest night of the year (the Havasu book, $250,000 in a bag on the Friday night of the World Finals), and a successor so he can stop. The season is Boyd recruiting you, one favour at a time, while the law and the people you love decide whether you help bring him down.
+**Every cheque you cash comes from one man's book.** Boyd Kittredge, 67, runs a book on the Nine Waters World Tour from a stilt house on the flats of Biscayne Bay. He wants three things this season: a winner he owns, a clean way to move the money from the biggest night of the year (the Havasu book, $250,000 in a bag on the Friday night of the finals), and a successor so he can stop. The season is Boyd recruiting you, one favour at a time, while the law and the people you love decide whether you help bring him down.
 
 **Who touches Boyd's money** (everyone below is invented; the web is what a writer needs to keep straight):
 
@@ -447,6 +447,8 @@ Bold is fixed. Everything else is offered in free slots; there are always more o
 
 ### 2.7 Pick a side (R6, the storm hold), and what each side does
 
+The `side` values are `brito`, `kerr`, `boyd`, `teo`, `none` and `default`. Picking a side also sets the flag `tr_side_<id>`. If no side is picked by the end of R7, the engine sets `default`.
+
 | Side | Flag | The ask | What it changes |
 |---|---|---|---|
 | **Brito** | `tr_side_brito` | "Give me whoever's above you." | Brito shields Hap and Yanet; the Havasu bag run becomes her sting; evidence cards given to her are a patrol removed and case -15 each; ending **Witness (Brito)**: you keep your name, and Hap's old friend (Boyd) takes the fall |
@@ -454,7 +456,7 @@ Bold is fixed. Everything else is offered in free slots; there are always more o
 | **Boyd** | `tr_side_boyd` | Become his rider | Rich, and owned; ending **Owned / Bought and Paid** |
 | **Teo** | `tr_side_teo` | Sell Boyd out together and take the routes | Evidence cards are leverage (+$25,000 cut each); ending **Freight**: you and Teo hold the routes; the last panel is a rookie who can't afford to ship. Teo may sell you twice (if his trust in you is under 50 at Havasu) |
 | **Nobody** | `tr_side_none` | Take the bag and vanish | Ending **Gone**: a far beach, a postcard and a ticket left for whoever loves you; never framed as a couple on the run |
-| (not chosen by Toba) | `tr_side_default` | Boyd calls in what you owe | Treated as Boyd's terms |
+| (none picked by the end of R7; the engine sets it) | `tr_side_default` | Boyd calls in what you owe | Treated as Boyd's terms |
 
 ### 2.8 The cards for Havasu
 
@@ -471,18 +473,18 @@ Each town leaves **one card** (an ally, a piece of evidence, or a debt). The tow
 
 ### 2.10 Story parts (the only parts in pro mode)
 
-Your ski is the class build all season; parts are story items that sit **inside the one cap** (±0.02 in total per moto). Each part does **one** thing: **+0.005 on one axis**, or **wear 25% slower**. A part stays on the ski for the season unless the ski is impounded or swapped; a second of the same part does nothing. Writers name parts by these ids (`part` effect).
+Your ski is the class build all season; parts are story items that sit **inside the one cap** (±0.02 in total per moto). Each part does **one** thing: **+0.005 on one axis**, or **wear 25% slower**. A part stays on the ski for the season unless the ski is impounded or swapped; a second of the same part does nothing; two parts on one axis add (+0.01, inside the cap). These are GDD 5.8's seven parts at GDD 5.8's prices. Writers name parts by these ids (`part` effect).
 
 | Id | Part | Where you get it | Price | Effect |
 |---|---|---|---|---|
-| `pump` | Pump and impeller, blueprinted | Halyard, Anil, Northwake | $1,200 | launch +0.005 |
-| `grate` | Intake grate, rough-water | Halyard, the paddock | $350 | wear 25% slower |
-| `plate` | Ride plate | Halyard | $600 | turn +0.005 |
-| `sponsons` | Sponsons | Halyard, Northwake | $800 | turn +0.005 (the same axis as the plate: both together still give +0.01, inside the cap) |
-| `ecu` | ECU map | Halyard; Rory writes one free at Wrench 3 | $500 | top +0.005 |
-| `exhaust` | Exhaust | Halyard, Northwake | $900 | top +0.005 |
-| `hullkit` | Hull service (sealed, faired) | Bay 7 | $700 | wear 25% slower |
-| `factory` | Northwake's factory ski (a whole ski, not a part) | Marisa (`tr_northwake`) | — | top +0.01 and wear 25% slower |
+| `pump` | Pump and impeller, blueprinted | Halyard, Anil, Northwake | $2,800 | launch +0.005 |
+| `grate` | Intake grate, rough-water | Halyard, the paddock | $400 | wear 25% slower |
+| `plate` | Ride plate | Halyard | $900 | top +0.005 |
+| `sponsons` | Sponsons | Halyard, Northwake | $1,200 | turn +0.005 |
+| `ecu` | ECU map | Halyard; Rory writes one free at Wrench 3 | $1,500 | launch +0.005 |
+| `exhaust` | Exhaust | Halyard, Northwake | $2,200 | top +0.005 |
+| `engine` | Engine build | Halyard | $7,500 | wear 25% slower |
+| `factory` | Northwake's factory ski (a whole ski, not a part) | Marisa (`tr_northwake`) | — | top +0.01 and wear 30% slower |
 | `illegal` | Boyd's man's parts (river yard, dirty) | `riveryard` at Night | $2,000 dirty | top +0.01; any win invites a protest |
 
 Halyard's $3,000 parts credit is spent on this table at the counter. **Anil's card** is one part from this table, free, delivered anywhere. **Hamad's card** is a fresh pump at Havasu (wear reset before the final), not a part. The Heron is a spare, not a part: it changes nothing on the water.
@@ -656,7 +658,7 @@ In Miami (R8) only the race-day, meeting, hotel and Chela's-table rows apply; Ca
 **Voice.** Practical, dry, Homestead country by way of Miami; Spanish with his mother on the phone. Numbers, parts and weather. Calls you **"boss"** (ironic; you are partners) or `{mynum}` in the pits. Short sentences; teases; talks to the ski ("Easy, sweetheart" to the ski, never to a person). Never says how he feels; says what he did ("I changed your plugs."). Live lines: wrench and water talk; feelings deflected with a joke until spark 40+.
 
 **What you learn as trust grows**
-1. **Trust 30.** He sleeps with the ski (in the hauler on US road trips, in the container abroad, on the loft couch over Bay 7 at home) because his father left a boat unguarded one night in 1999 and lost it, and the family farm stand with it.
+1. **Trust 30.** He sleeps with the ski (in the hauler on US road trips, in the container abroad, on the loft couch over Bay 7 at home) because his father left a boat unguarded one night in 1999 and lost it, and nearly lost the family farm stand with it.
 2. **Trust 50.** The knee at 26: leading a regional on Lake Okeechobee, hit from behind in turn one; the medical debt he is still paying, which is why the 15% matters.
 3. **Trust 70.** Northwake offered him its junior programme at 25 and he turned it down to keep his father's stand open. He doesn't want to choose wrong twice.
 
@@ -736,7 +738,7 @@ In Miami (R8) only the race-day, meeting, hotel and Chela's-table rows apply; Ca
 |---|---|
 | **Pack, age** | `tr`, 31. An invented pop-rap superstar from Hialeah, the tour's party headliner. |
 | **Castings** | Two. **Woman** (designed) and **man**. Tokens. |
-| **Romance** | ♥ **Fame as the third person in the room.** `style` volatile · `dz` thrill · `tones` love bold, wild; hate honest · `sp0` 0 · `wait` R8, spark 40 (then `taken`: a footballer, off screen, on every feed). Overnight `when`: never at a show night. **Rule:** Lux's career offers (the opening slot, the stage, the label call) never depend on romance; refusing romance never costs one. |
+| **Romance** | ♥ **Fame as the third person in the room.** `style` volatile · `dz` thrill · `tones` love bold, wild; hate honest · `sp0` 0 · `wait` R8, spark 40 (then `taken`: a footballer, off screen, on every feed). Overnight: **R8 wd7 Night**, at the tower, after the home race; never a show night. **Rule:** Lux's career offers (the opening slot, the stage, the label call) never depend on romance; refusing romance never costs one. |
 | **Role** | To be adored, and to be left alone. Hears your track, puts you on stage, turns every secret public: Lux's photographers are a leak source (+0.3) while Lux is in town. |
 
 **Schedule.** Lux appears only on these legs (special rows first, 1.11): **L4** `["mia:marina",17,27,{leg:["L4"],wd:[3]}]` (the *Lantern* party, Evening and Night); **R5** `["olb:lantern",17,27,{leg:["R5"],wd:[5],when:{flag:"lux_follow"}}]` (the party, Evening and Night); **R8** `["mia:floodgate",21,28,{leg:["R8"],wd:[6]}]` (the home show at Floodgate, 4.2) and `["mia:tower",13,20,{leg:["R8"],wd:[4,5,6,7]}]` (the penthouse); **R9** `["hav:channel",21,27,{leg:["R9"],wd:[6]}]` and `["niceplace",10,18,{leg:["R9"],wd:[5,6,7]}]`. By phone from `lux_follow`.
@@ -785,7 +787,7 @@ In Miami (R8) only the race-day, meeting, hotel and Chela's-table rows apply; Ca
 | **Trust reveals** | 30: she was a rally co-driver until a crash in Finland; she reads pace notes in her head at every start. 50: two seasons without a title and the board replaces her. 70: she suspects Camille's back and has decided not to ask, because knowing means benching Camille. |
 | **Ties** | Camille 3 · Rory 2 · Quinn 1. |
 | **Race reactions** | Win: "Noted." Podium: a nod from the Northwake tent. Points: nothing. DNF: she checks whether it was the rider or the ski. |
-| **Beats** | **"Last October"** (opening panel 3): the card, "Ride the whole tour. Top five after Daytona, call me." (sits in You). **L7 wd2 Evening** (`marisa_offer`, top 5 after Daytona; the engine sets `tr_marisa_flies` at the end of R4 when you are top 5), at Bay 7 after the sponsor review: the factory ski from Olbia (`factory` in 2.10: top +0.01 and wear 25% slower, inside the cap), $3,000 a round and travel; the price: Camille as teammate, Halyard and Lourdes gone, team orders at Havasu, Rory only if you pay his 15%. Sign (`tr_northwake`) or refuse (`tr_northwake_no`). **R6 wd3 Evening** (**always**, whatever you did with her offer): Camille's crew chief has quit, and she offers Rory the job (Rory's dark moment, 3.3 #8). **R7 wd7** (top 3 by Toba): next season's lead ride, whatever else you did. **R9** team orders (3.1 #12). |
+| **Beats** | **"Last October"** (opening panel 3): the card, "Ride the whole tour. Top five after Daytona, call me." (sits in You). **L7 wd2 Evening** (`marisa_offer`, top 5 after Daytona; the engine sets `tr_marisa_flies` at the end of R4 when you are top 5), at Bay 7 after the sponsor review: the factory ski from Olbia (`factory` in 2.10: top +0.01 and wear 30% slower, inside the cap), $3,000 a round and travel; the price: Camille as teammate, Halyard and Lourdes gone, team orders at Havasu, Rory only if you pay his 15%. Sign (`tr_northwake`) or refuse (`tr_northwake_no`). **R6 wd3 Evening** (**always**, whatever you did with her offer): Camille's crew chief has quit, and she offers Rory the job (Rory's dark moment, 3.3 #8). **R7 wd7** (top 3 by Toba): next season's lead ride, whatever else you did. **R9** team orders (3.1 #12). |
 | **Endings** | Keeps her job (a Northwake title, hers or yours) · Replaced (no title; she sends you her pace notes: "You'll need these.") · Hires you for next season. |
 
 ---
@@ -810,7 +812,7 @@ In Miami (R8) only the race-day, meeting, hotel and Chela's-table rows apply; Ca
 
 ### 3.8 Nour Wassef (`nour`), trackside host ♥
 
-Woman casting made from Dustin's 3D model: reference renders in src/tour/refs/nour-face.jpg, -34.jpg and -body.jpg (anchor portraits use them as references).
+Woman casting made from Dustin's 3D model: reference renders in src/tour/refs/nour-face.jpg and -34.jpg (anchor portraits use these two as references; -body.jpg is kept with them but is not sent).
 
 | | |
 |---|---|
@@ -846,7 +848,7 @@ Woman casting made from Dustin's 3D model: reference renders in src/tour/refs/no
 
 She is not in Miami on L0, L2 or L7 (texts and calls only). Mornings early in a road week she is in the air or asleep. **Kits** (1.10, travellers): one per `@pits` row and travel-set row, by its light: `@pits` by day at each of the nine venues (Doha, Pattaya, Cayman, Daytona, Olbia, Győr, Toba, the Basin, Havasu; the R9 wd1–3 row starts at 12:00 so it takes day light and shares Havasu's day kit), `@pits` by night once, at Győr (the uplink truck: the R6 row's first anchor hour is 18:00), and `teamhotel` by day (Quilla) and by night: 12 kits × flat and up = 24 (+2 if the vote fails and R8's `@pits` resolves to `stpier`). Rows that name a town's place by id (`cay:sevenmile`, `dab:pier`, `olb:corso`, `olb:lantern`, `hav:channel`, `mia:marina`, `mia:tower`) make no kit: there she is a face chip over the place photograph, and her beats there have their own panels.
 
-**Look** (portrait prompt; age 32; the woman's anchor is made with Dustin's three renders as references: `src/tour/refs/nour-face.jpg`, `nour-34.jpg`, `nour-body.jpg`, named in the prompt as "Nour is the person in pictures 1 to 3: keep the face, hair, skin and earrings; the clothes follow the text")
+**Look** (portrait prompt; age 32; the woman's anchor is made with two of Dustin's renders as references, the face and the three-quarter: `src/tour/refs/nour-face.jpg` and `nour-34.jpg`, named in the prompt as "Nour is the person in pictures 1 and 2: keep the face, hair, skin and earrings; the clothes follow the text"; the body render, `nour-body.jpg`, is not sent, and the build is given in words only)
 - Woman (designed): warm olive-tan skin; long dark-brown hair to the middle of the back in big loose waves with a lot of volume and caramel-brown lights through the lengths, worn down from a centre part; strong, groomed dark brows with a high arch; dark-brown eyes with a sharp black winged liner; high cheekbones, a straight nose, a soft defined jaw; full lips in a coral-red lipstick; an athletic, strong build with a dancer's upright posture.
 - Man: warm olive-tan skin; dark-brown hair cut short at the sides and longer on top, swept back, caramel-brown lights through the top; strong dark brows with a high arch; dark-brown eyes; high cheekbones, a straight nose; clean-shaven, a strong jaw; an athletic, strong build, broad in the shoulder, with a dancer's upright posture.
 - Both: Egyptian-Australian. Chunky gold hoop earrings with a yellow enamel inner band (never off, on air or off), two thin gold rings on the left index and middle fingers (none on the ring finger), a quick wide smile she can switch on and off. **On camera** (race weekends, the boat show): the tour broadcast's kit, every panel blank: a fitted black sleeveless zip-front broadcast vest with a stand-up collar, green and yellow side panels with a thin white stripe and gold piping, zipped to the collarbone and tucked into the waistband; high-waisted black tailored trousers with matching green-and-yellow side stripes (at hot venues, tailored black shorts to just above the knee); clean white trainers; a clear coiled earpiece wire at the collar, a belt pack at her hip with a small red tally light, a handheld microphone with a blank black flag. **In Doha and at Toba:** the kit's trousers and its black zip jacket, closed over the vest. **In rain (Győr):** a black rain shell over the kit. **Off camera:** a cream silk shirt with the sleeves rolled, high-waisted wide-leg black trousers, flat gold sandals, a plain black cap pulled low off air; at night, an emerald-green silk shirt open at the collar over the same trousers.
@@ -1088,7 +1090,7 @@ Every business is invented. Neighbourhoods are real. Map (400 wide, roughly): Hi
 | **Role** | Chela's granddaughter. A dispatcher at the port (invented terminal, never named); keeps your books, reads your contracts, pays the bills you forget. Wants law school at night. In Act IV she buries what she knows or takes it to Brito. |
 | **Schedule** | Special rows first (1.11): `["@pits",9,18,{leg:["R8"],wd:[6,7]}]` · `["bay7",18,21,{dow:[5]}]` (the books, Fridays) · `["window",8,10,{dow:[6]}]` · `["casa",17,22,{}]`. Weekdays 06:00–15:00 at the port (no row: phone only). |
 | **Look** | Tall, sharp cheekbones, light-brown skin, black hair in a tight bun, thin gold hoops; a hi-vis vest over a black polo, a lanyard of blank badges, a pen behind the ear; off work, a plain black dress and sneakers. |
-| **Voice** | Rapid, sardonic, bilingual, in lists ("Three things."). Protective by attacking. Texts in capitals when angry. Calls you by your first name only when it's serious; otherwise "racer". |
+| **Voice** | Rapid, sardonic, bilingual, in lists ("Three things."). Protective by attacking. Texts in capitals when angry. Calls you "racer"; when it's serious, she stops calling you anything. |
 | **What you learn** | **30:** she failed the law-school entrance exam once and never told Chela. **50:** she has paid Bay 7's rent twice from her own savings. **70:** copies of Teo's manifests sit in a shoebox under Chela's bed. |
 | **Ties** | Chela 3 · Rory 3 · Brito 2 (Brito texts her) · Vale 2 (she reads Vale's contract like a freight manifest; they become friends who argue) · Hap 1 · Lionel 1 (she despises his billboards and respects his work). |
 | **Race reactions** (fear) | Win: a spreadsheet of what the purse pays off. Podium: "Claim filed?" Points: "Freight's covered. Barely." Back: "We'll talk about money." DNF: "Are you hurt? Then we'll talk about money." **Hard crash:** a call, and she's on the next flight if it's in the US. |
@@ -1202,7 +1204,7 @@ Every business is invented. Neighbourhoods are real. Map (400 wide, roughly): Hi
 | 4 | `nadege_review` | **L7 wd2 Night**, by phone (`remote`), after the sponsor review | VOS's renewal of her backing hinges on your image. | Keep VOS (nothing) · Cut ties publicly (`mia_vos_cut`; bond +8 if her trust 50+, otherwise bond -6: "You cost me my backer.") |
 | 5 | `nadege_bounce` | **R6**, by phone | VOS has bounced her too. The bond is due in September. | Lend her money (bond +15) · Sympathy |
 | 6 | `nadege_raid` | **R7**, by phone | The raid on Vos's tower: her backer is a crime scene. "Tell me you cut ties." | Truth either way (trust moves) |
-| 7 | `nadege_vote` | **R8 wd2 Afternoon** (fixed), `basin` | **The vote.** Passes if you are top 5 in the standings, at 2 light bars or fewer, with Ari's support (`mia_ari_buffer` or Ari bond 60+) or Nadège bond 60+, and either `mia_vos_cut` before Toba or `mia_vos_clean` (set by the engine at R8 wd1, not by any beat: you never signed VOS, or you signed and never used Vos's wash). Otherwise the round moves to St. Pete. | `mia_vote_pass` or `mia_vote_fail` |
+| 7 | `nadege_vote` | **R8 wd2 Afternoon** (fixed), `basin` | **The vote.** Passes if you are top 5 in the standings, at 2 light bars or fewer, with Ari's support (`mia_ari_buffer` only, earned through the bay work; bond doesn't buy it) or Nadège bond 60+, and either `mia_vos_cut` before Toba or `mia_vos_clean` (set by the engine at R8 wd1, not by any beat: you never signed VOS, or you signed and never used Vos's wash). Otherwise the round moves to St. Pete. | `mia_vote_pass` or `mia_vote_fail` |
 | 8 | `nadege_race` | **R8 wd7 Evening** | Win at the Basin: she sits alone in the empty grandstand and cries. Lose: "It happened. That's the win." St. Pete: she watches on a phone. | — |
 
 **If neglected:** she gives Vos's investigators your sponsor file to save her bond (case +10, sponsor mood -10).
@@ -1217,7 +1219,7 @@ Every business is invented. Neighbourhoods are real. Map (400 wide, roughly): Hi
 |---|---|
 | **Age** | 32 |
 | **Castings** | Two. **Man** (designed) and **woman**. Tokens. |
-| **Romance** | ♥ **Enemies to lovers.** `style` secure · `dz` fear · `tones` love honest, funny; hate wild · `sp0` 0 · bond 5, trust 30 at the start · `wait` R5, spark 30 (then `taken`: a visiting colleague from the lab) · overnight `when`: not before the third date; never the night before a survey (Tue and Thu). **Rule:** Ari's support at the vote is earned only through the bay (the buffer zone, the demonstration lap, no night runs), never through romance; Ari says so out loud if you ever imply otherwise. |
+| **Romance** | ♥ **Enemies to lovers.** `style` secure · `dz` fear · `tones` love honest, funny; hate wild · `sp0` 0 · bond 5, trust 30 at the start · `wait` R5, spark 30 (then `taken`: a visiting colleague from the lab) · overnight `when`: not before the third date; never the night before a survey (Tue and Thu). **Rule:** Ari's support at the vote is earned only through the bay (the buffer zone, the demonstration lap, no night runs), never through romance: Ari's half of the vote needs `mia_ari_buffer` and nothing else, and no bond buys it; Ari says so out loud if you ever imply otherwise. |
 | **Ambition** | The buffer-zone ordinance at the September vote; then a post running a seagrass station in Puerto Rico (offered L7, leaving after Havasu). |
 | **Role** | Seagrass and manatee scientist at an invented bay lab on Virginia Key. Opposes skis in the bay. Holds the environmental card at the vote. Texan (Corpus Christi), in Miami for four years. |
 
@@ -1426,10 +1428,10 @@ Every business is invented. Neighbourhoods are real. Map (400 wide, roughly): Hi
 |---|---|
 | **Age, gender** | 38, man. One casting. Not romanceable. `dz` cold. |
 | **Role** | Founder of **VOS Capital**, an invented crypto fund with a chrome logo nobody can read. Your flashiest sponsor (if signed): $15,000 to sign, $2,500 a round, a chrome wrap (the loudest description in Miami), three posts a round, two content days a home leg, **clause 14** (no public scandal at 2+ light bars). Boyd's laundromat. Satire aimed up. |
-| **The terms, exactly** | **The chrome wrap livery:** hull blue-chrome `#b9c3cf`, trim hot pink `#e83e8c`, the VOS mark unreadable; your description becomes "the pink-and-chrome ski" (`{desc}`). It replaces your livery on the water from the first round after signing until a respray or the end of the deal. **Clause 14, breached** when you reach 2 light bars and a press line or a posted clip ties you to it: VOS ends the deal at once, the round money stops, the $15,000 signing fee is clawed back from your next purses (never below $0 a round), sponsor mood -20, and Yanet says "Clause fourteen." The wrap stays on until you pay for a respray. |
+| **The terms, exactly** | **The chrome wrap livery** (GDD 5.7): a mirror-chrome hull `#d4d9df`, black trim `#14171a`, teal slashes `#19c3b1`, your number in black on chrome plates, the VOS mark unreadable; your description becomes "the chrome ski" (`{desc}`). It replaces your livery on the water from the first round after signing until a respray or the end of the deal. **Clause 14** (no public scandal at 2 light bars or more): a breach is a headline, a posted chase clip that shows your hull, an arrest, or a reviewed throw while you are at 2+ bars. **The first breach** stops that round's $2,500 and costs sponsor mood -10, and Yanet says "Clause fourteen." **The second** ends the deal, and VOS claws back the $15,000 signing from clean money (what you can't pay becomes a debt to VOS, which Lionel can fight). The wrap stays on until you pay for a respray. After Győr, when VOS's payments bounce, clause 14 is moot. |
 | **Schedule** | Special rows first (1.11): `["marina",17,27,{leg:["L4"], wd:[3]}]` (his party on the *Lantern*, Evening and Night) · `["tower",21,26,{dow:[5,6]}]` (the rooftop) · `["tower",10,19,{}]` |
 | **Look** | Lean, a gym tan on white skin, too-white teeth, swept-back blond hair, blue eyes that check their reflection; a cream knit polo, white jeans, box-fresh white sneakers with no logos, an unlabelled silver can in his hand at all times. |
-| **Voice** | Hype: "content", "the brand", "let's build", "aligned". Invented coin talk ("the Tide token"). Says your name as if it's a product. Never finishes a sentence about money. Under pressure, a whine. |
+| **Voice** | Hype: "content", "the brand", "let's build", "aligned". Invented coin talk ("the Tide token"). Says your plate number as if it's a product ("{mynum}. The brand."). Never finishes a sentence about money. Under pressure, a whine. |
 | **What you learn** | **30:** he grew up in a trailer in Ohio and changed his name from Steven Voskuil. **50:** the fund is underwater and has been since spring. **70:** Boyd owns him: half the investors are Boyd's fronts. |
 | **Ties** | Boyd 3 · Nadège 2 · Marlo 2 · Lux 1 · Lionel 1 · Ari 1 · Vale 1 (she refused to post his token; he still waves). |
 | **Race reactions** | Win: a post of your face with his can. Podium: "Content!" Back or DNF: "We need to talk about the brand." |
@@ -1446,7 +1448,7 @@ Every business is invented. Neighbourhoods are real. Map (400 wide, roughly): Hi
 | **Role** | The book. Runs a book on the tour from his stilt house; loans, then freight, then runs, then throws, then the season's book on Havasu. Wants a rider, a clean bag, and a successor. Never raises his voice; prefers favours to cash; sends gifts. **His levers** are money, the debt, gifts, favours, sabotage and the people he leans on. He owns nothing of yours: no lease, no property, no paper on Bay 7 (the tone brief's fence rules out "a landlord who is a veteran smuggler"). |
 | **Schedule** | Special rows first (1.11): `["hav:channel",20,26,{leg:["R9"],wd:[2,3,4,5,6]}]` (a rented houseboat off the channel) · `["@pits",11,16,{leg:["R8"],wd:[7]}]` (in the grandstand) · `["marina",13,18,{leg:"home",dow:[2]}]` (Tuesdays, fuel and gossip) · `["stilt",0,24,{leg:"home"}]` |
 | **Look** | Silver hair combed back under a long-billed fishing cap, lean and deeply tanned white skin, pale-blue eyes, a long face; a faded long-sleeved fishing shirt with a vented back and the sleeves buttoned at the wrist, khaki trousers, white rubber deck boots, a steel dive watch older than you. Old Florida: a man who has been on the water every day for sixty years. On the home round's Sunday, the same, pressed, and a straw hat. |
-| **Voice** | Courtly, quiet, Old Florida; nautical metaphors; never threatens directly ("The bay's a small place. Everybody's somebody's neighbour."). Calls you by your first name, never your racing name. Gifts instead of threats: a crate of mangoes at Bay 7, a case of your favourite drink at the hotel. |
+| **Voice** | Courtly, quiet, Old Florida; nautical metaphors; never threatens directly ("The bay's a small place. Everybody's somebody's neighbour."). Calls you "Captain", courtly and a little mocking, never by name. Gifts instead of threats: a crate of mangoes at Bay 7, a case of your favourite drink at the hotel. |
 | **What you learn** (his trust in you) | **30:** he paid Hap's lawyer in 1988 (true) and never visited (also true). **50:** he started his book in 1979 because a race promoter cheated him out of a purse. **70:** he wants to stop, and to hand the book to someone: you, or Teo. |
 | **Ties** | Hap 3 · Teo 3 · Vos 3 · Rafael 2 · Yoyi 2 · Ronny 1 · Brito 2 (she has wanted him for fifteen years) · Nour 1 (he watches every round from the stilt house and sends the broadcast truck flowers; she has never met him). |
 | **Race reactions** | Every result is a price. Win: "Your odds just shortened. So did my patience." Back: "Interesting." |
@@ -1730,7 +1732,7 @@ Cameos appear once, in one panel: they have no trust reveals, arc, race reaction
 | **A clean fling** | You were honest; the recusal held | The last evening: Sacha drives you along the Corniche and holds your hand at a red light, once. A postcard at Olbia: a sketch of a hull. (`doh_sacha_memory`) |
 | **Heartbreak** | Sacha finds a part from Boyd's man at tech, or you lied about something Sacha asked plainly | Sacha recuses from you for the rest of the season. Not a word. |
 | **Follows you** | Bond 50+, spark 60+, you asked | Sacha requests the European rounds: from Olbia, Sacha is in the paddock (`trav`), on every rider's tech but yours |
-| **See you at Havasu** | One of you promised | Sacha will be on the World Finals' tech line (`hv_sacha`) |
+| **See you at Havasu** | One of you promised | Sacha will be on the finals' tech line (`hv_sacha`) |
 | **It was a con** | You told Sacha your ECU map at dinner and never asked why Sacha photographed your setup sheet | Sacha has been selling tech notes to Teo's book (`doh_sacha_con`). You find out in Pattaya when Teo quotes your setup back to you. |
 
 **The card for Havasu:** **Ally Hamad** (`doh_card_hamad`): Hamad lends a fresh pump at Havasu (wear reset before the final). Earned if you finished ahead of Nico **or** won the drag, and Hamad's bond is 40+. **Or ally Anil** (`doh_card_anil`): Anil sources one part anywhere, once, later. Earned with `doh_anil_way` or Anil's bond 40+. If both are earned, you choose on Sunday night.
@@ -1875,7 +1877,7 @@ Cameos appear once, in one panel: they have no trust reveals, arc, race reaction
 | **Story 2** `pat_blessing` | Mee (keeper) | **wd3 Afternoon (fixed)**, `paddock` | Mee has asked a monk to bless your ski at dawn tomorrow, and ties a garland of marigolds and coloured cloth to the bow for Mae Ya Nang, the boat's guardian spirit. **Two obligations:** Ying's only sound check for your Friday show is also at dawn tomorrow. Nico, passing: "Flowers. Very aerodynamic." | The blessing (`pat_blessed`; Mee bond +10, trust +8; your show's tap window -10 ms, unrehearsed) · The sound check (Ying bond +6; tap window +10 ms; Mee bond -4, the garland stays on anyway) · Ask Mee to move the blessing (she can't: "The monk has other boats.") |
 | **Story 3** `pat_pump` | Mee | wd2 or wd3 Night, `paddock` (Mee's gazebo) | A **part** of Camille's `camille_pump` (3.1 #3), which hosts it: Mee lends the torch first, then goes to bed. No choice of its own | Mee bond +2 |
 | **Duel** `pat_ton` | Ton | **wd4 Afternoon (fixed)**, `paddock` | One-lap match race against Ton on his father's rebuilt ski; Mee holds his stern, Rory holds yours. Stake: whoever loses buys the paddock's dinner at the market. | Win: Ton respect, bond +4. Lose: bond +8 |
-| **Twist** `pat_suite` | Written in the `pat` pack by Ying's writer as a beat with **`k:"teo"`** (1.4); Teo's writer supplies Teo's lines | **wd4 Night (fixed)**, `club` (the suite upstairs) | Ying has lent Teo her suite. Teo makes **Boyd's first throw offer**: a moto-2 band, $10,000 to $20,000 dirty. Ying stays in the doorway and doesn't look at you; she offers nothing and takes nothing. | **Take it** (`tr_throw_r2`; the band shows on the HUD) · **Refuse** (`tr_throw_r2_no`; Bay 7 is broken into that week: a photo from Rory of the open toolbox, nothing gone but the prayer card) · **Take it and double-cross** (`tr_throw_r2_dx`; win when paid to lose: followers ×2 for that win; Boyd answers off the water: the debt +$10,000 and a sabotage chance at the next US race morning) |
+| **Twist** `pat_suite` | Written in the `pat` pack by Ying's writer as a beat with **`k:"teo"`** (1.4); Teo's writer supplies Teo's lines | **wd4 Night (fixed)**, `club` (the suite upstairs) | Ying has lent Teo her suite. Teo makes **Boyd's first throw offer**: a moto-2 band, $10,000 to $20,000 dirty. Ying stays in the doorway and doesn't look at you; she offers nothing and takes nothing. | **Take it** (`pat_throw_r2`; the band shows on the HUD) · **Refuse** (`pat_throw_r2_no`; Bay 7 is broken into that week: a photo from Rory of the open toolbox, nothing gone but the prayer card) · **Take it and double-cross** (`pat_throw_r2_dx`; win when paid to lose: followers ×2 for that win; Boyd answers off the water: the debt +$10,000 and a sabotage chance at the next US race morning) |
 | **Set piece** `pat_show` | Ying hosts; Nico's `nico_envelope` and Quinn's `quinn_envelope` are its **parts** (1.11) | **wd5 Night (fixed)**, `club` | **Your first show**: the tap-on-the-beat game on Sabai Deck's stage. From the stage you see, behind the club, Teo hand Nico an envelope, and Quinn's camera light; after the show, Quinn's one line. | Always: pay $800 (more by music rep); followers +3,000; `nico_envelope_seen`. The one choice set is Nico's (3.2 #4), with Quinn's choice in it (3.4 #3) |
 | **Resolution** `pat_res` | Mee writes; Ton, Nok, Ying each a line | **wd7 Evening**, `paddock` | **Did the garland work?** The game never says. Mee's trust does: she unties it from the bow and either hangs it on your mirror (trust 50+) or gives it to Ton. | See the band table |
 
@@ -2017,7 +2019,7 @@ Cameos appear once, in one panel: they have no trust reveals, arc, race reaction
 | 3 Thu | Free | **The story turns: the reef line** (Deroy's scouting trip, or the condo meeting at the camp) | Free | Free |
 | 4 Fri (Good Friday) | Free | **The duel: North Sound sprint vs Nico** (Deroy hosts) | Free | **The twist: Teo's request: carry Clive's envelope on Sunday night** |
 | 5 Sat | **Riders' meeting and tech** | **Practice** (no qualifying: the series standings set the start order) | **Sponsor hospitality** | Free: Saturday night (the broadcast crew's barbecue on Seven Mile, Nour) |
-| 6 Sun (Easter) | **The Easter camp** (Verna's table) | **The forecast turns**: the Nor'wester is coming | Free | **The set piece: the *Lantern* party at anchor**, Clive's envelope, the Nor'wester |
+| 6 Sun (Easter) | **The Easter camp** (Verna's table) | **The forecast turns**: the Nor'wester is coming, "the north coast worst" | Free | **The set piece: the *Lantern* party at anchor**, Clive's envelope, the Nor'wester |
 | 7 Mon (Easter Monday) | **Race morning** (no sleep if you ran the envelope: energy -30) | **The Island Run**: one endurance moto, checkpoints called with times; podium | **The resolution** (at the camp) | Last night; fly out |
 
 **Places**
@@ -2721,13 +2723,13 @@ Camille's lines: flat water, Camille's weak round; the storm call changes that (
 | **Set piece** `tob_sing` | Togar, Poltak | **wd5 Night (fixed)**, `palmwine` | **You can't leave until you sing.** Togar's guitar, the whole stall in harmony, palm wine in bamboo cups. The tap game, for the table: bond, no pay. | Each local bond +4 on a good song; a bad one, bond +6 (they love you for it). Drink with the table (energy -10 on Saturday) or take sweet tea (`tob_sober`) |
 | **The tear** `tob_tear` | Rory's writer hosts; Camille's `camille_medtent` (3.1 #10) is its **part** | **wd6 Afternoon (fixed)**, pits, then `medtent`: the between-motos seam, and Camille is its one visitor (no other visitor plays at Toba) | In moto 1's gust, your canopy collapses and the ulos, folded on the toolbox, tears on the frame. Then the med tent: Camille. | The ulos leads to the resolution. The one choice set is Camille's (3.1 #10) |
 | **Press** `tob_press` | Dian | **wd6 Evening (fixed)** | The question about the cages. | Back the village (`tob_spoke`: Dian's story runs; Hendra's hospitality ends; Ruth trust +10) · Back Hendra (`tob_fee` if not already) · "I'm here to race." |
-| **Resolution** `tob_res` | Ruth writes; Togar, Dian, Poltak, Hendra each a line | **wd7 Evening**, `ruthhouse` | **How you honour the ulos**, and what you said about the cages. | Take it to Ruth and ask her to show you how to mend it (`tob_mended`: the marga card if Ruth's bond is 50+) · Return it with an apology (Ruth trust +5) · Buy a new one at a shop (Ruth trust -20: "This is not a shirt.") |
+| **Resolution** `tob_res` | Ruth writes; Togar, Dian, Poltak, Hendra each a line | **wd7 Evening**, `ruthhouse` | **How you honour the ulos**, and what you said about the cages. | Take it to Ruth and ask her to show you how to mend it (`tob_mended`: the marga card if Ruth's bond is 30+) · Return it with an apology (Ruth trust +5) · Buy a new one at a shop (Ruth trust -20: "This is not a shirt.") |
 
 **Resolution by band** (Nico's rough-water test is the axis)
 
 | Band | You ahead of Nico | Nico ahead of you |
 |---|---|---|
-| Win | Ruth's family sings on the shore; your adopted marga is shouted (with `tob_mended` or `tob_ulos_given` and Ruth bond 50+) | — (with `nico_lesson`, Nico's win here is his first in big water, and he finds you to say so) |
+| Win | Ruth's family sings on the shore; your adopted marga is shouted (with `tob_mended` or `tob_ulos_given` and Ruth bond 30+) | — (with `nico_lesson`, Nico's win here is his first in big water, and he finds you to say so) |
 | Podium | Togar carries you on his shoulders | Nico rode the back of the waves; if `nico_lesson`, he raises his hand toward you from the podium |
 | Points | Poltak: "Your family is proud anyway." | the same |
 | Back | Ruth mends the ulos herself and gives it back: "Next time." | the same |
@@ -2741,11 +2743,11 @@ Camille's lines: the med tent (3.1 #10). Camille in moto 2 (if form -0.02): the 
 |---|---|---|
 | **A clean fling** | Honest | Dawn at the rice terraces on Dian's motorbike; one kiss by the lake on the last night. A print of a photo of the caldera in the mail. (`tob_dian_memory`) |
 | **Heartbreak** | A lie, or you took Hendra's fee | Dian's story runs, and your quote is the one on the wrong side. |
-| **Follows you** | Bond 50+, spark 60+, you asked | Dian's next assignment is the home round in Miami (`trav`) |
+| **Follows you** | Bond 35+, spark 60+, you asked | Dian's next assignment is the home round in Miami (`trav`) |
 | **See you at Havasu** | Promised | `hv_dian` |
 | **It was a con** | You posed at Hendra's hospitality "for balance" and never asked whose assignment it was | Dian was on Hendra's PR budget; the photo runs in his advertisement (`tob_dian_con`); the village sees you endorsing the cages (Ruth trust -20; the marga card is lost) |
 
-**The card for Havasu:** **Evidence** (`tob_card_photos`): Dian's photographs of Teo paying Nico. **Or ally** (`tob_card_marga`): your adopted marga name shouted from the Havasu shore by Togar (who comes, if you help with his freight) and the Batak riders in the field's crews (mood +20 on race morning). Earned with `tob_mended` and Ruth's bond 50+.
+**The card for Havasu:** **Evidence** (`tob_card_photos`): Dian's photographs of Teo paying Nico. **Or ally** (`tob_card_marga`): your adopted marga name shouted from the Havasu shore by Togar (who comes, if you help with his freight) and the Batak riders in the field's crews (mood +20 on race morning). Earned with `tob_mended` and Ruth's bond 30+.
 
 **Street encounters**
 
@@ -2886,7 +2888,7 @@ Camille's lines: the med tent (3.1 #10). Camille in moto 2 (if form -0.02): the 
 | **Arrival** `hav_decon` | Maribel (wire) | wd1 Morning, `decon` | Your trailer through the mussel inspection: clean, drain, dry. Maribel finds a puddle in your hull from the Basin. | The hot-water wash (an hour; Maribel bond +4) · Argue (local heat +5) |
 | **Story 1** `hav_wind` | Dutch (keeper) | wd2 Afternoon, `guideboat` | Dutch tells you the hour the wind comes on Sunday. (With `gyr_card_alex`, Alex's forecast agrees to the minute.) | `hav_wind_known`: setup +0.005 in moto 4 (inside the cap) |
 | **Story 2** `hav_vintage` | Earl (hero) | **wd3 Afternoon (fixed)**, `rvpark` | Earl, 71, wants one lap in the vintage fest on a 1980s stand-up he can't finish rebuilding alone. **Two obligations:** Earl's rebuild, or Tamsin's walk-through of the night show's channel (where the bag run will be). | Earl (`hav_earl_ski`: Wrench XP +20, Earl bond +10) · Tamsin (`hav_walk`: the run's briefing shows the channel's dead spots: one fewer patrol at the bridge) |
-| **Story 3** `hav_houseboat` | Boyd (mia) | wd2 Night, a rented houseboat off `channel` | Boyd lays out Friday night: the bag, the route under the bridge during the freestyle show, the buyer. Your side decides what you do with it. | — |
+| **Story 3** `boyd_houseboat` | Boyd (written in Miami's `boyd.json`) | wd2 Night, a rented houseboat off `channel` | Boyd lays out Friday night: the bag, the route under the bridge during the freestyle show, the buyer. Your side decides what you do with it. | — |
 | **Duel** `hav_earl` | Earl | **wd4 Morning (fixed)**, `coppercove` at dawn | Earl's vintage lap. You ride beside him on glass at half speed while the paddock watches. | With `hav_earl_ski`: he finishes, and cries (bond +10, mood +10). Without: his ski dies at the second buoy and you tow him in (bond +6) |
 | **Twist** `hav_flag` | Maribel | **wd4 Night (fixed)**, `decon` | Maribel flags a rival's rig with a wet hull, the night before the bag run: Camille's if Camille leads the Crown, otherwise Nico's. Somebody hosed it on purpose. She asks what you saw. | Tell the truth (you saw Boyd's man with a hose: evidence, case on Boyd; the rival's respect +10) · Cover for whoever did it · "Nothing." |
 | **Set piece** `hav_bag` | (the season) | **wd5 Night (fixed)**, `channel` | **The bag run** during the night freestyle show under the bridge: a run in run mode, its patrols, launch and route set by your side and your cards (2.7, 2.8). Brito's sting, Kerr's wire, Boyd's delivery, Teo's route, or the bag and the dark. **On the water it is raced on the `havasu` course at night** (the run's night lighting), from the paddock toward the channel mouth; the bridge, the channel and the handoff under it are cutscene panels before and after, so no channel course is needed. **Part:** Nour's `nour_cams` (3.8 #12), an ally tile in the briefing (loyal only: one patrol off). | Result cards: **Made it · Lost them · Cargo gone · Pinched**. The freedom axis is decided here |
@@ -2926,7 +2928,7 @@ Camille's lines: the med tent (3.1 #10). Camille in moto 2 (if form -0.02): the 
 | **Schedule** | `["coppercove",6,9,{wd:[4]}]` · `["rvpark",7,22,{}]` |
 | **Look** | Lean, sun-spotted white skin, a white moustache, a trucker cap with no logo, a pearl-snap western shirt, jeans, white sneakers. |
 | **Voice** | Cheerful, slow, Upper Midwest; tells the same three stories, beautifully. |
-| **What you learn** | 30: he raced the first World Finals on this lake; 50: he sold his house to buy the RV and follow the races; 70: his doctor told him no more riding, and he's doing it anyway. |
+| **What you learn** | 30: he raced the first Desert Crown on this lake; 50: he sold his house to buy the RV and follow the races; 70: his doctor told him no more riding, and he's doing it anyway. |
 | **Ties** | Dutch 2 · Tamsin 1 |
 | **Race reactions** | Win: "Just like '86." Back: "Water was mean today." DNF: holds your stern while Rory looks. |
 | **Beats** | `hav_vintage` · `hav_earl` |
@@ -2975,7 +2977,7 @@ Camille's lines: the med tent (3.1 #10). Camille in moto 2 (if form -0.02): the 
 | **Ties** | Earl 1 · Maribel 1 · Dutch 1 |
 | **Race reactions** | Win: your photo at the gate by morning. DNF: on the radio to the rescue boat before you've surfaced. |
 | **Beats** | `hav_vintage` (the walk-through) · `tamsin_lights` (wd5 Night, at Tamsin's trust 60+: she cuts the bridge lights at the moment you choose: one patrol loses you) |
-| **Endings** | Next year's World Finals at Copper Cove, with your photo at the gate |
+| **Endings** | Next year's finals at Copper Cove, with your photo at the gate |
 
 #### Kip Strand (`kip`), cameo
 
@@ -3122,7 +3124,7 @@ Every writer adds an `epi` card per ending listed in their entry; the head write
 | `mia_roof_promise`, `mia_roof_paid`, `mia_roof_flood` | Chela | Walt (Daytona), the epilogue |
 | `mia_yanet_knows`, `mia_yanet_brito`, `mia_yanet_buried` | Yanet | Brito, the case, the epilogue |
 | `mia_ronny_holder`, `_paid`, `_false`, `_signed` | Ronny | Daytona, Havasu, sabotage |
-| `mia_vos_cut` | Nadège (`nadege_review`) | The vote |
+| `mia_vos_cut` | Nadège (`nadege_review`), or Vos's `vos_review` ("Then tear it up.") | The vote |
 | `mia_vos_clean` | **The engine** (`CODEFLAGS`), at R8 wd1: VOS never signed, or signed and no Vos wash ever used | The vote |
 | `mia_vote_pass`, `mia_vote_fail` | The vote (R8 wd2) | R8 venue, Nadège, the epilogue |
 | `mia_ari_withdrew`, `mia_ari_buffer` | Ari | The vote |
@@ -3130,8 +3132,8 @@ Every writer adds an `epi` card per ending listed in their entry; the head write
 | `mia_label_slack`, `mia_label_indie`, `mia_yoyi_first` | Yoyi | Lux, the music arc |
 | `mia_boyd_refused` | Marlo's radio (R8) | Boyd, race-morning sabotage |
 | `mia_run_any` | Any Miami night run | Ari's dark moment, Reese's |
-| `tr_side_brito`, `_kerr`, `_boyd`, `_teo`, `_none`, `_default` | The storm hold (R6) | Havasu, the epilogue, Yanet, Teo |
-| `tr_throw_r2`, `_r2_no`, `_r2_dx`, `tr_throw_r5`, `_r5_dx` | Pattaya, Olbia | Rory (knows), Quinn, the stewards, Boyd |
+| `tr_side_brito`, `_kerr`, `_boyd`, `_teo`, `_none`, `_default` | The storm hold (R6), or a later pick by the end of R7; `_default` by **the engine** when R7 ends with no side picked | Havasu, the epilogue, Yanet, Teo |
+| `pat_throw_r2`, `pat_throw_r2_no`, `pat_throw_r2_dx`, `tr_throw_r5`, `tr_throw_r5_dx` | Pattaya, Olbia | Rory (knows), Quinn, the stewards, Boyd |
 | `tr_northwake`, `tr_northwake_no` | Marisa (L7) | Rory, Camille, Lourdes, Havasu team orders |
 | `camille_back_kept`, `_helped`, `_sold`, `camille_412`, `camille_public`, `camille_ride4me` | Camille | Quinn, Toba, Havasu, Vale (`vale_render` reads `_sold`) |
 | `nico_envelope_seen`, `nico_leverage`, `nico_covered`, `nico_exposed`, `nico_lesson`, `nico_broke`, `nico_free`, `nico_owned`, `nico_out`, `nico_cut` | Nico | Quinn, Rafael, R8, Havasu |
@@ -3144,12 +3146,15 @@ Every writer adds an `epi` card per ending listed in their entry; the head write
 | `mia_vale_ask`, `_noche`, `_deal`, `_terms`, `_lens`, `_bought`, `_samples`, `_line`, `_dm`, `_took`, `_fight`, `_noface`, `_free`, `_both`, `_out` | Vale (4.16) | Chela's `chela_letter` (the `vale_noche` part, `_noche`), the contract hook and `hid` rule (`_deal`, `_out`), the money axis (`_took`, `_both`, `_line`), the epilogue |
 | `mia_vale_breach` | **The engine** (`CODEFLAGS`): a breach of Lumen's couple deal while `mia_vale_deal` holds (4.16, special rules); it also clears `mia_vale_deal` | Vale's `wait` (`unless`), Sunday's press line, her leak set |
 | `mia_inlet_rode` | Boyd's `boyd_inlet` ride choice (C5), or the engine when `mia_run_inlet` ends | Vale's `vale_lens` var A |
+| `doh_sacha_con` | Doha, at the map choice (`sacha_map`) | Pattaya (Teo's reveal: he quotes your setup back to you) |
 | `doh_card_hamad`, `doh_card_anil`, `pat_card_tan`, `pat_card_envelope`, `cay_card_envelope`, `cay_card_verna`, `dab_card_lading`, `dab_debt_crate`, `olb_card_marta`, `olb_card_log`, `gyr_card_alex`, `gyr_card_slips`, `tob_card_photos`, `tob_card_marga` | Each town | Havasu (the cards) |
+| `hav_bag_left` | Refusing the bag (`hav_bag`, R9 wd5 Night) | The endings, as "free and clean, in debt" |
+| `hav_bag_made`, `hav_bag_lost`, `hav_bag_gone`, `hav_bag_pinched` | `hav_r_bag`'s outcomes (Made it, Lost them, Cargo gone, Pinched) | The endings |
 | `hv_<id>` | A town heart's "see you at Havasu" | The End of the Dock |
 
 ### 7.3 Names to check before shipping
 
-Every invented name must be searched against real people, businesses and trademarks, and **every name below stays marked pending until it has been** (0.4 #4). Known risks: **Danny Ocampo** (the rider who died in Reese's backstory: a dead man's name is checked hardest; change it if it matches anyone real who died on the water), **"World Finals"** (the name of the real Havasu event: if it is protected, every "World Finals" in the game becomes "the Havasu Finals"), **Camille Roux** (a common French name), **Joy Lacsamana**, **Togar Simanjuntak** (a real, common marga with an invented given name), **Nok Chaiyaporn**, **Ton Saelim**, **Jody Halloran**, **Grant Mallory**, **Margaux Fenn**, **Kip Strand**; businesses and brands **VOS Capital**, **Halyard Marine**, **Northwake**, **Lumen Eyewear**, **Fathom Energy**, **Slack Tide Records**, **Altamar Marine**, **Café Sereno**, **Cutline Rentals**, **Tropic Flex Center**, **The Thirty-Ninth**, **Saffron Quay Hotel**, **Sabai Deck**, **The Lee Side**, **Sandpiper Court**, **Exit 261 Diner**, **Gator's Rest**, **Copper Cove**, **Floodgate**; boats ***Lantern***, ***Slack Water***, ***the Heron***; the radio show ***The Morning Tide*** and the docuseries ***Wake Line***; the storm name **Quilla** (must not be on any Atlantic list). Hamad and Faisal have no surnames (C1).
+Every invented name must be searched against real people, businesses and trademarks, and **every name below stays marked pending until it has been** (0.4 #4). Known risks: **Danny Ocampo** (the rider who died in Reese's backstory: a dead man's name is checked hardest; change it if it matches anyone real who died on the water), **"World Finals"** (the name of the real Havasu event: never used; the game says "the finals" or "the Desert Crown", GDD 1.2), **Camille Roux** (a common French name), **Joy Lacsamana**, **Togar Simanjuntak** (a real, common marga with an invented given name), **Nok Chaiyaporn**, **Ton Saelim**, **Jody Halloran**, **Grant Mallory**, **Margaux Fenn**, **Kip Strand**; businesses and brands **VOS Capital**, **Halyard Marine**, **Northwake**, **Lumen Eyewear**, **Fathom Energy**, **Slack Tide Records**, **Altamar Marine**, **Café Sereno**, **Cutline Rentals**, **Tropic Flex Center**, **The Thirty-Ninth**, **Saffron Quay Hotel**, **Sabai Deck**, **The Lee Side**, **Sandpiper Court**, **Exit 261 Diner**, **Gator's Rest**, **Copper Cove**, **Floodgate**; boats ***Lantern***, ***Slack Water***, ***the Heron***; the radio show ***The Morning Tide*** and the docuseries ***Wake Line***; the storm name **Quilla** (must not be on any Atlantic list). Hamad and Faisal have no surnames (C1).
 
 **Added with C27 and C28** (searched 1 Dec 2026; pending like every name): **Nour Wassef** (no notable person of that full name found; Wassef is an Egyptian surname carried by an architect, a writer and a bookseller, none named Nour; the first draft's Tannous was dropped because Manon-Nour Tannous is a real political scientist); **Gav** (first name only, voice only); the tour broadcast deliberately has no title (a title like "Nine Waters Live" sits close to an Australian broadcaster's events company, "Nine Live"); **Vale Sabbagh** (no famous person by that name; "Vale" is also the name of a large Brazilian mining company, a common word that no line uses as a brand); **Delfina** (first name only, off screen); the shortstop is never named. **Lumen Eyewear is now a known risk:** LUMEN OPTICAL is a registered US mark for eyewear and sunglasses (Lumen Optical, LLC), and Le Specs sells a "Lumen" sunglasses model. Vale's arc makes the brand the antagonist, so rename it before it ships: one find-and-replace across GDD 5.7, bible 2.4, 2.5, 3.1, 4.11 and 4.16, with a new name searched first. Dustin's call.
 
