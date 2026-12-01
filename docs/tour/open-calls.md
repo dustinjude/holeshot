@@ -97,3 +97,7 @@
 ### Picture budgets raised (for the totals at the gate)
 
 The coordinator's standing rule (Dec 1): any town may go up to 230 on request. Raised so far: olb 210 → 230, gyr 200 → 220, dab 210 → 230 (tr's Daytona panels and kits counted in).
+
+| For | Settled (Dec 1, Toba writer's ask) |
+|---|---|
+| K5 / K6 | **Hangover from drinking.** A choice with `drink:true` in an Evening or Night scene sets a hangover for the next day: energy −10 at the next morning, and if that day races (a moto, quali or a duel), turning −0.01 inside the one cap and no kiss for luck (GDD 5.1's Saturday-night rule, extended to any night). Writers only mark the choice `drink:true`; no effect key is needed. |
