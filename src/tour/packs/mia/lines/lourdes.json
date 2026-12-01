@@ -1202,7 +1202,7 @@
   {
    "id": "lourdes_demo",
    "when": {
-    "bars": 4,
+    "impound": true,
     "noflag": [
      "mia_heron_restored",
      "mia_spare_bought"

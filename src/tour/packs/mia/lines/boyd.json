@@ -2059,7 +2059,7 @@
    "when": {
     "flag": "mia_boyd_refused"
    },
-   "text": "Heard you on sixteen, Captain. Lovely voice. Check your fuel line in the morning.",
+   "text": "Heard you on sixteen, Captain. Lovely voice. Check your fuel line come morning.",
    "opts": [
     {
      "t": "\"Is that a threat?\"",
