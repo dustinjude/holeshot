@@ -1,29 +1,60 @@
 # C14b, the endings: notes
 
-`src/tour/packs/tr/endings.json`. Branch `plate-one-end`.
+`src/tour/packs/tr/endings.json`. Branch `plate-one-end`. Each frame was reviewed by a separate agent against bible 6,
+GDD 10, lessons 1–47 and the hard lines, and the findings were fixed.
 
-## What the file holds
+## The End of the Dock
 
-- `dock`: the End of the Dock frame, two panels before whoever waits: the walk past the faces on the shore, then the dock
-  and its one lamp. Variants read the titles (`champ`, `crown`), Boyd's fall and the bag left on the bench; the second
-  panel says the bench is empty when nobody has a claim (`romnx: 0`).
-- `wait` (proposed key): one panel after the waiting person's own `dock` panels, looking back at the shore, then three
-  choices: **Walk out to the end** (`walk`), **Turn back to the shore** (`turn`: the next-highest claim with a dock block,
-  whose dock panels then play), **Keep your own company** (`alone`). The engine shows the person's name with the label. No
-  ♥ gate on any of them, and no kiss or night in the dock (lesson 47).
-- `alone` (proposed key): three beats, the first whose `when` holds plays. Rory went to Northwake (`rory_northwake`): one
-  coffee. Rory split from you (`side: "boyd"`, Rory's trust 40 or less, the same gate as Rory's own split card): one coffee,
-  the hauler keys. Otherwise Rory on the tailgate at sunrise with two coffees. Every version: the dock at night, a Monday
-  sunrise lap on glass, a postcard from a town. All set `tr_alone`, which the Noche Buena frames read (two coffees or one).
+- `dock`: two frame panels before whoever waits. The walk past the faces on the shore (variants: both titles, Plate One,
+  the Crown with `crown: "win"`, Boyd fell, the bag left on the bench), then the dock and its lamp (`romnx: 0`: the bench
+  is empty, and that's allowed).
+- `wait`: after the waiting person's own dock panels, a look back at the shore, then three choices: **Walk out to the
+  end** (`walk`), **Turn back to someone on the shore** (`turn`, shown only with a second claim, `need: {romn: 2}`), **Keep
+  your own company** (`alone`). No ♥ gate, no kiss or night (lesson 47).
+- `alone`: three versions, first passing wins: Rory went to Northwake (one coffee); Rory split (`side: boyd`, Rory's trust
+  40 or less, the gate on Rory's own split card); otherwise Rory on the tailgate at sunrise with two coffees. Each: the dock
+  at night (a variant if someone had waited and you walked them back), a Monday sunrise lap, coffee, a postcard. Sets
+  `tr_alone`. The coffee at Havasu is a lake shot of my own, because the `onecoffee` insert shows the bay.
 
-## Open points (for the engine and the head writer)
+## Noche Buena (`noche`), in play order
 
-1. **Shape.** `endings` accepts only `dock`, `noche` and `next` today; `wait` and `alone` are my proposal to the engine
-   (asked Dec 1). The checker does not read unknown keys there, so they were validated by moving them into `noche` in a
-   scratch copy: 0 errors.
-2. **The bag run's outcome.** `hav_r_bag` records no made/lost/gone/pinched, and no condition reads a run's result, so
-   Gone, Pinched and a Freight that worked cannot be told apart. Asked the engine for a `free` condition from epi.js, or
-   code flags at the run's end.
-3. **Side spelling (not mine).** Győr and Havasu set and read `side: "boyd"` etc. Miami's boyd, brito, rafael, vos and
-   yoyi files read `side: "tr_side_boyd"` and the like, which never matches `S.side`. Reported to the head writer.
-4. **Hap's ashes** read `seen: hap_lastride*`, as Hap's own epi cards do.
+The engine plays entries in file order; a `var` group plays its first passing member by `pri`; everyone's `epi` cards come
+after the opening group (recorded by the engine as K7's spec).
+
+1. `tr_noche_open`: Pinched (`hav_bag_pinched`: visiting day, card panels) · Gone (`tr_gone`: a far beach, the ticket and
+   the postcard, never a couple) · Witness through the task force (`side: kerr`: a video call to Chela's table) · Owned
+   (`side: boyd`, Boyd not fallen: the stilt house, a place set) · the cousin's in Kendall (`mia_roof_flood`) · the new
+   roof (`mia_roof_paid`) · Chela's as ever. Lines avoid repeating Chela's and Yanet's own cards (the empty chair is
+   Yanet's).
+2. Everyone's epilogue cards (the engine).
+3. Hap's ashes at dawn: one entry per last-ride beat (`hap_lastride`, `_hand`, `_burn`; a `seen` list needs all of them),
+   not if he was betrayed or you can't be on the boat. Chela on the stern of the old trawler, the Heron alongside.
+4. `tr_noche_plate`: the plate on Bay 7's wall, worded for Pinched, Gone, Kerr, the champion, and who hung it.
+5. `tr_noche_last`: Pinched · Gone · Freight (a rookie at Bay 7 who can't afford to ship) · Kerr · two coffees with
+   someone (`romn: 1`) · two with Rory after Alone · one coffee.
+
+## Next season's first text (`next`, first passing)
+
+Boyd (Owned) · Marisa (`tr_northwake`, not dropped after `camille_defied`) · Lourdes (Halyard still sponsors) · Nadège
+(`mia_vote_pass`) · a number you don't know (a Pinched version, then the catch-all).
+
+## Settled with the engine (Dec 1)
+
+- The `wait` and `alone` shape; no ♥ gates in the dock.
+- `endings` may name people of any pack; flags set in `alone` count for reads in `noche`.
+- `tr_side_default` sets the side to `boyd`, so `side: "boyd"` covers both.
+- The bag run's outcome: Havasu adds `hav_bag_made`, `hav_bag_lost`, `hav_bag_gone`, `hav_bag_pinched` to `hav_r_bag`'s
+  fx (the head writer passes it on).
+
+## Open
+
+1. `tr_gone`, a code flag for Gone (side none, the bag kept), asked of the engine: until it is in, `--complete` reports
+   FLAGREAD on it, and on the `hav_bag_*` flags until Havasu writes them.
+2. **Side spelling (not mine).** Miami's boyd, brito, rafael, vos and yoyi files read `side: "tr_side_boyd"` and the like;
+   `S.side` holds `boyd`, `brito`, `kerr`, `teo` or `none`. Those conditions never match.
+3. **Others' cards that crowd the frame (not mine):** Chela's visiting-day card reads `case: 40` and can play when you're
+   not Pinched; Boyd's Owned card quotes a first text that `tr_next_boyd` now sends; Teo's card has a rookie who can't
+   afford freight, which the bible gives to the last panel.
+4. The money axis (rich, getting by, ruined: the ski sold, Bay 7 gone) has no condition; the plate on Bay 7's wall
+   assumes Bay 7 is still yours.
+5. Hap's ashes would be one picture instead of three if Hap's three last-ride beats set one flag.
