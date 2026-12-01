@@ -1184,7 +1184,8 @@ function newLadder(){
   ladder={round:0,opp:o.slice(0,3)};
 }
 function loadDrag(){
-  wd=makeWorld(DRAG_SITE,false); site=wd.site; rev=false; PATH=wd.path; N=wd.N; TURNS=wd.turns; LAND=wd.land;
+  const strip=HX.on&&vegasEdition?{...DRAG_SITE,name:'Lake Mead Drag Strip'}:DRAG_SITE;
+  wd=makeWorld(strip,false); site=wd.site; rev=false; PATH=wd.path; N=wd.N; TURNS=wd.turns; LAND=wd.land;
   wd.finIdx=FRONT+Math.round(DRAG_D/DS);
   bx0=by0=1e9; bx1=by1=-1e9;
   for(const p of PATH){if(p.x<bx0)bx0=p.x;if(p.x>bx1)bx1=p.x;if(p.y<by0)by0=p.y;if(p.y>by1)by1=p.y;}
@@ -1198,7 +1199,7 @@ function dragReset(){
   // your ski with its drag parts; the rival rides the same build with the drag parts of its round
   const base=playerMod(), rl=ladder.round;
   pl=dragGrid(wd,sel.r,sel.c,ladder.opp[rl],dragMod(base,build(myCraft()).d),dragRT(rl,Math.random),dragMod(base,DRAG_PARTS.map(()=>rl)));
-  if(HX.on) Object.assign(wd.skis[1],MARCUS);
+  if(HX.on) Object.assign(wd.skis[1],cityRival);
   skis=wd.skis; ais=[skis[1]]; racePace=1; wd.round=rl;
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
@@ -1260,7 +1261,7 @@ function dragFinish(){
   else if(pl.fin==null) win=false; else if(o.fin==null) win=true; else win=pl.fin<o.fin;
   const rt=pl.go, et=pl.fin!=null&&rt!=null?pl.fin-Math.max(0,rt):null, mar=pl.fin!=null&&o.fin!=null?Math.abs(o.fin-pl.fin):null;
   el.place.textContent=win?(round===2&&!HX.on?'Winner':'Win'):pf?'Red light':'Loss';
-  el.resEyebrow.textContent=(HX.on?'Grudge run':ROUNDS[round])+' · Havasu Drag Strip';
+  el.resEyebrow.textContent=(HX.on?'Grudge run':ROUNDS[round])+' · '+site.name;
   statCells([['Reaction',rt==null?'–':rt<0?'Red':rt.toFixed(3)],['1,000 ft',et==null?'–':et.toFixed(2)],['Trap',pl.trap?Math.round(pl.trap*MPH)+' mph':'–'],['Margin',mar==null?'–':mar.toFixed(3)]]);
   const tr=s=>s.trims.length?' · trims '+s.trims.map(x=>x==null?'miss':x.toFixed(2).replace(/^0/,'')).join(' '):'';
   const row=(s,me)=>({name:s.full+(me?' (you)':''),craft:'RT '+(s.go==null?'–':s.go<0?'red light':s.go.toFixed(3))+tr(s),val:s.fin!=null?s.fin.toFixed(3):'–',extra:'',me});
@@ -1275,7 +1276,7 @@ function dragFinish(){
   else if(!win&&rt!=null) tip=' Close. A few hundredths sooner off the tree wins it.';
   el.sum.textContent=(win&&round===2?'You won the ladder. ':'')+'Prize '+money(prize)+'.'+tip;
   if(HX.on){
-    el.sum.textContent=(win?'You beat Marcus to the line.':'Marcus takes it.')+tip;
+    el.sum.textContent=(win?'You beat '+cityRival.name+' to the line.':cityRival.name+' takes it.')+tip;
     el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true; el.podBtn.hidden=true; resAt=clock+1.3;
     hsDone({kind:'drag',win,red:pf,dnf:0}); return;
   }
@@ -4363,11 +4364,11 @@ function refreshSetup(){
   const dr=gmode==='drag';
   el.modeS.setAttribute('aria-pressed',String(gmode==='single')); el.modeT.setAttribute('aria-pressed',String(t)); el.modeD.setAttribute('aria-pressed',String(dr)); el.modeI.setAttribute('aria-pressed',String(gmode==='items')); el.modeC.setAttribute('aria-pressed',String(gmode==='crates'));
   el.tabS.textContent=t?'Stops':'Site'; el.tabS.disabled=dr;
-  el.go.textContent=dr&&HX.on?'Line up against Marcus':dr?(ladder.round?'Run the '+ROUNDS[ladder.round].toLowerCase()+' vs '+RACERS[ladder.opp[ladder.round]].name:'Start the ladder'):gmode==='items'?'Start item race':gmode==='crates'?'Start crate run':!t?'Start race':live?(tour.round%2?'Start moto 2':'Start round '+(tStop()+1)):'Start tour';
+  el.go.textContent=dr&&HX.on?'Line up against '+cityRival.name:dr?(ladder.round?'Run the '+ROUNDS[ladder.round].toLowerCase()+' vs '+RACERS[ladder.opp[ladder.round]].name:'Start the ladder'):gmode==='items'?'Start item race':gmode==='crates'?'Start crate run':!t?'Start race':live?(tour.round%2?'Start moto 2':'Start round '+(tStop()+1)):'Start tour';
   el.quit.hidden=!live||dr||HX.on; el.quit.textContent='Abandon tour'; quitArm=false;
   // from the city the plate is the pits for one thing: a weekend, an open race, a drag run, or the garage with nothing to start
   el.go.hidden=HX.on&&HX.kind==='garage';
-  el.startEyebrow.textContent=!HX.on?'Closed course · 10 riders':HX.kind==='garage'?'Tommy\'s Garage · your ski':t?'Race weekend · 10 riders':dr?'Drag strip · you against Marcus':'Open race · 10 riders';
+  el.startEyebrow.textContent=!HX.on?'Closed course · 10 riders':HX.kind==='garage'?'Tommy\'s Garage · your ski':t?'Race weekend · 10 riders':dr?'Drag strip · you against '+cityRival.name:'Open race · 10 riders';
   syncOpts(); summary(); showTab(tab);
 }
 function setMode(m){
@@ -4682,10 +4683,11 @@ function runOverlay(){
 // The city has a garage and a tour of its own, saved apart from free play (PKEY), and one wallet: in the city, gar.cash is the
 // city's money. HX holds what the city asked for when it opened the pits: prices, purse, small rider edges, and where to report.
 const HX={on:false,kind:'',disc:1,svc:1,purse:1,top:1,turn:1,shop:true,done:null,exit:null,won:0,run:null,wget:()=>0,wset:()=>{}};
-const PKEY=k=>HX.on?'city.'+k:k;
+const vegasEdition=!!document.querySelector('#city[data-vegas]');
+const PKEY=k=>HX.on?(vegasEdition?'velvet.':'city.')+k:k;
 const pcost=(p,l)=>Math.round(p.cost[l]*HX.disc/10)*10;
 // Marcus, the city's rival, only ever lines up on the drag strip, so nobody on the real roster gives up a place to him.
-const MARCUS={name:'Marcus',full:'Marcus',num:13,hull:'#b3261e',trim:'#fcfdfb'};
+const cityRival=vegasEdition?{name:'Kit',full:'Kit Navarro',num:77,hull:'#ae4763',trim:'#efcf8e'}:{name:'Marcus',full:'Marcus',num:13,hull:'#b3261e',trim:'#fcfdfb'};
 let free=null;      // what free play had loaded, kept while the city has its own garage and tour in
 
 function cityOn(){

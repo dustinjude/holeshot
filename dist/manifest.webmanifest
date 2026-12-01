@@ -1,7 +1,7 @@
 {
-  "name": "Holeshot",
+  "name": "Holeshot: The Velvet Mile",
   "short_name": "Holeshot",
-  "description": "Jet ski closed-course racing from behind your ski.",
+  "description": "Build a life in Las Vegas and race on the water.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
