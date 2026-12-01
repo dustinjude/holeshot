@@ -1,0 +1,234 @@
+[
+ {
+  "id": "pat_st_anthem",
+  "at": "market",
+  "slot": "e",
+  "title": "Six o'clock",
+  "scene": [
+   {
+    "bg": "market",
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
+    "shot": "Rory at a night-market stall at dusk, mid-bite on a grilled pork skewer, the crowd around suddenly standing still between the smoking grills.",
+    "cap": "Six o'clock. A loudspeaker plays the anthem, and the whole market stops."
+   },
+   {
+    "bg": "market",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory stands very still beside a stall under bare bulbs at dusk, a skewer frozen halfway, eyes sliding sideways toward the camera.",
+    "cap": "Vendors, cooks, a family with a cart. Rory, with a mouthful of pork."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stand still with everyone",
+    "tone": "honest",
+    "fx": {
+     "pmood": 3
+    },
+    "r": "Forty seconds. Then the grills hiss again and the market breathes out."
+   },
+   {
+    "t": "Catch Rory's eye and don't laugh",
+    "tone": "funny",
+    "fx": {
+     "pmood": 3,
+     "bk": {
+      "rory": 2
+     }
+    },
+    "r": "You both make it. Barely. Rory swallows on the last note."
+   }
+  ]
+ },
+ {
+  "id": "pat_st_baht",
+  "at": "spirit",
+  "slot": "a",
+  "title": "The banknote",
+  "scene": [
+   {
+    "bg": "spirit",
+    "who": [
+     [
+      "mee",
+      "flat"
+     ]
+    ],
+    "shot": "Mee on the beach road beside the spirit house in the afternoon, a paper bag of mangoes on her hip, watching the pavement toward the camera.",
+    "cap": "A gust off the beach. A banknote skates along the pavement toward your shoe."
+   },
+   {
+    "bg": "spirit",
+    "who": [
+     [
+      "mee",
+      "flat"
+     ]
+    ],
+    "shot": "Mee by the spirit house in afternoon sun, one eyebrow raised, the marigolds and red soda bottles behind her, cables overhead.",
+    "cap": "Mee has stopped walking. She is watching your foot, not the money."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Crouch and pick it up by hand",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "mee": 2
+     },
+     "pmood": 2
+    },
+    "r": "Mee nods once. \"Good. Never the foot. Not on money.\""
+   },
+   {
+    "t": "Let it blow past to the stall owner",
+    "tone": "cool",
+    "fx": {
+     "pmood": 1
+    },
+    "r": "The stall owner catches it, smooths it flat, and tucks it away."
+   }
+  ]
+ },
+ {
+  "id": "pat_st_songthaew",
+  "at": "pier",
+  "slot": "m",
+  "title": "Knees to knees",
+  "scene": [
+   {
+    "bg": "pier",
+    "who": [],
+    "shot": "Inside the open back of a pickup taxi in morning sun, a family on the facing bench with shopping bags, a grandmother holding a bag of limes.",
+    "cap": "The pickup taxi to the pier, knees to knees with a family and their shopping."
+   },
+   {
+    "bg": "pier",
+    "who": [],
+    "shot": "A grandmother in a pickup taxi's open back in morning light, laughing toward the camera and holding out a small bag of limes.",
+    "cap": "On the bumps, the grandmother hands you her limes. Like family."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Laugh and hold the limes",
+    "tone": "funny",
+    "fx": {
+     "pmood": 5
+    },
+    "r": "You think of Chela, and her bags, and her opinions about bags."
+   },
+   {
+    "t": "Hold on to the rail and smile",
+    "tone": "cool",
+    "fx": {
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "pat_st_soda",
+  "at": "spirit",
+  "slot": "e",
+  "title": "Red soda",
+  "scene": [
+   {
+    "bg": "spirit",
+    "who": [
+     [
+      "rory",
+      "up"
+     ],
+     [
+      "mee",
+      "flat"
+     ]
+    ],
+    "shot": "Rory points at a row of red soda bottles with straws on a small spirit house at dusk, Mee beside, arms folded, marigolds glowing.",
+    "say": [
+     [
+      "rory",
+      "There are like twelve of these. Nobody's drinking them. Can I have one?"
+     ]
+    ]
+   },
+   {
+    "bg": "spirit",
+    "who": [
+     [
+      "mee",
+      "cold"
+     ]
+    ],
+    "shot": "Mee stares sideways at Rory beside the spirit house at dusk, incense smoke curling between them, headlights passing behind.",
+    "cap": "Mee turns to you. It's your crew chief. Your call, apparently."
+   }
+  ],
+  "ch": [
+   {
+    "t": "\"No.\"",
+    "tone": "cool",
+    "fx": {
+     "bk": {
+      "mee": 2
+     }
+    },
+    "r": "\"The big one learns,\" Mee says. Rory buys a red soda at the stall instead."
+   },
+   {
+    "t": "\"It's for the spirit, Rory.\"",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "mee": 1,
+      "rory": 1
+     }
+    },
+    "r": "Rory apologises to the spirit house. Out loud. Mee almost smiles."
+   }
+  ]
+ },
+ {
+  "id": "pat_st_sunset",
+  "at": "paddock",
+  "slot": "e",
+  "title": "Gold at six",
+  "scene": [
+   {
+    "bg": "paddock",
+    "who": [],
+    "shot": "The beach paddock at six, the sun low over the Gulf behind the orange buoys, riders and mechanics standing still on the sand in silhouette.",
+    "cap": "Six o'clock. The sun drops behind the course and every rider on the sand stops."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Post it",
+    "tone": "bold",
+    "fx": {
+     "fol": 1000
+    },
+    "r": "Nine hundred people in Miami ask where that is. You don't tell them."
+   },
+   {
+    "t": "Just watch it go",
+    "tone": "honest",
+    "fx": {
+     "pmood": 4
+    }
+   }
+  ]
+ }
+]
