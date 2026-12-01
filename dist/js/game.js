@@ -765,7 +765,8 @@ const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
   ['aids','Rider aids',[['on','On'],['off','Off']]],
   ['sound','Sound',[['off','Off'],['on','On']]]];
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'off'};
+// Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
+const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
 const calm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1044,7 +1045,7 @@ function startCountdown(){
   if(gmode==='crates') el.banT.textContent=what+site.name;
   if(gmode==='run'){el.banT.textContent=(HX.run.name||'Run')+' · '+site.name; el.banH.textContent=(HX.run.type==='chase'?'Get round the lap without letting them pin you. ':'Get the load round the lap. Every ram and every bad landing costs some of it. ')+'The gauge fills while a patrol ski is on you, fastest when you are slow.';}
   el.banner.hidden=false;
-  audioInit();
+  audioInit(); audioWake();
 }
 function backToSetup(){
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
@@ -1055,7 +1056,8 @@ function pauseGame(){
   paused=true; stick=null; ptrs.clear(); ST.id=null; el.pause.hidden=false; audioFrame();
 }
 // Touches made while paused are not a jump or a launch: only fresh taps after the resume count.
-function resumeGame(){paused=false; el.pause.hidden=true; ST.taps1=ST.tapsB=taps;}
+// Resume is a tap, so it also brings back sound that the phone stopped while the race was paused.
+function resumeGame(){paused=false; el.pause.hidden=true; ST.taps1=ST.tapsB=taps; audioWake();}
 
 function place(){
   const me=pl.lap*N+pl.idx; let p=1;
@@ -1235,7 +1237,7 @@ function startDrag(){
   el.banT.textContent=(HX.on?'Grudge run':ROUNDS[ladder.round])+' · you vs '+ais[0].name;
   el.banH.textContent=(finePtr?'Press the up arrow or space':'Tap anywhere')+' on the green: the ambers come four tenths before it. Then tap each green trim light the instant it comes on.';
   el.banner.hidden=false;
-  audioInit();
+  audioInit(); audioWake();
 }
 function dragUpdate(dt){
   dg.tt+=dt;
@@ -1727,12 +1729,16 @@ function update(dt){
         if(!cpSeen.has(k)&&pl.lap>=0&&(pl.idx-c.idx+N)%N<30){cpSeen.add(k); flash(c.name+' · '+fmt(wd.t),'',1600);}
       }
       // a one-lap race is on its last lap from the start: the white flag comes out once the field is under way
-      if(LAPS===1&&!isArc()&&!cpSeen.has(-1)&&pl.lap===0&&pl.idx>FRONT+40){cpSeen.add(-1); flash('White flag · one lap','',1600);}
+      if(LAPS===1&&!isArc()&&!cpSeen.has(-1)&&pl.lap===0&&pl.idx>FRONT+40){cpSeen.add(-1); flash('White flag · one lap','',1600); whiteFlag();}
       // laps count up only: dropping back behind the line and crossing it again is not a lap
       if(pl.lap>lapSeen){
         const lt=wd.t-lapStart; lapStart=wd.t;
         if(!(bestLap>0)||lt<bestLap) bestLap=lt;
-        if(pl.lap<LAPS) flash((pl.lap===LAPS-1?'White flag · last lap':'Lap '+(pl.lap+1)+' · '+fmt(lt)),'',1600);
+        if(pl.lap<LAPS){
+          flash((pl.lap===LAPS-1?'White flag · last lap':'Lap '+(pl.lap+1)+' · '+fmt(lt)),'',1600);
+          // a note for each lap crossed, and the white flag's double note for the last lap (the finish has its own)
+          if(pl.lap===LAPS-1) whiteFlag(); else blip(660,.12,'square',.09);
+        }
         lapSeen=pl.lap;
       }
       if(pl.bump>.27){shake=Math.max(shake,2.2); blip(90,.12,'sine',.2);}
@@ -4407,9 +4413,12 @@ function syncOpts(){
   document.body.classList.toggle('pads',opt.ctrl==='hold');
 }
 function setOpt(k,v){
-  opt[k]=v; store('o8.'+k,v);
+  opt[k]=v;
+  // In the city the race's Sound is the city's speaker switch, so a change here shows in You, and free play's choice is left alone.
+  if(k==='sound'&&HX.on){try{localStorage.setItem('shc.snd',v==='on'?'1':'0');}catch(e){}}
+  else store('o8.'+k,v);
   if(k==='ctrl'){stick=null; ptrs.clear();}
-  if(k==='sound'&&v==='on'){audioInit(); try{if(snd.ac) snd.ac.resume();}catch(e){}}
+  if(k==='sound'&&v==='on'){audioInit(); audioWake();}
   syncOpts();
 }
 function buildOpts(box,pre){
@@ -4423,7 +4432,10 @@ function buildOpts(box,pre){
       b.addEventListener('click',()=>setOpt(o[0],c[0]));
       seg.appendChild(b);
     });
-    row.append(lab,seg); box.appendChild(row);
+    row.append(lab,seg);
+    // a phone on silent mutes the page's sound whatever this says
+    if(o[0]==='sound'){const n=document.createElement('div'); n.className='fine'; n.textContent='Silent mode on the phone mutes it'; row.appendChild(n);}
+    box.appendChild(row);
   }
 }
 function refreshSetup(){
@@ -4527,6 +4539,8 @@ function showTab(t){
 // ---------- sound ----------
 function audioInit(){
   if(snd.ac||opt.sound!=='on') return;
+  // On an iPhone this states what Web Audio does there anyway: it plays alongside the player's music and the silent switch mutes it.
+  try{if(navigator.audioSession) navigator.audioSession.type='ambient';}catch(e){}
   try{
     const AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
     const master=ac.createGain(); master.gain.value=.5; master.connect(ac.destination);
@@ -4542,14 +4556,37 @@ function audioInit(){
     snd.ac=ac; snd.master=master; snd.o1=o1; snd.o2=o2; snd.lp=lp; snd.eg=eg; snd.wg=wg;
   }catch(e){snd.ac=null;}
 }
+// iOS stops a page's sound for a call, Siri, the app switcher or a lock, and lets it start again only inside a tap. So the race
+// wakes its sound at every start, at Resume, and on any lifted finger or key while the city is not on screen.
+function audioWake(){
+  const ac=snd.ac;
+  if(!ac||opt.sound!=='on'||window.CITYON||ac.state==='running') return;
+  try{const p=ac.resume(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
+}
+// The city has the screen: the race's sound stops there, and the next start wakes it. Results and pause keep it, for the fanfare.
+// The engine and the water are set to nothing first, or a later wake would start with a burst of the last race's engine.
+function audioSleep(){
+  const ac=snd.ac;
+  if(!ac) return;
+  try{const t=ac.currentTime; snd.eg.gain.setValueAtTime(0,t); snd.wg.gain.setValueAtTime(0,t);}catch(e){}
+  if(ac.state!=='running') return;
+  try{const p=ac.suspend(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
+}
+// How slowly (a time constant in seconds) the engine and the water fade once the results plate is up after the flag.
+// At .3 a cruising engine (gain .075) is below .001 about 1.3 s after the plate; the old fade (.06) cut it in a quarter of a second.
+const ROLL_OUT=.3;
 function audioFrame(){
   if(!snd.ac) return;
   try{
-    const t=snd.ac.currentTime, live=opt.sound==='on'&&!paused&&(mode==='race'||mode==='count'), f=pl.rpm/60*1.5;
+    // The ski still runs after the flag (cruising, or the win donut), so the engine plays on until the results plate shows,
+    // then rolls away. A pause, a hidden page or Sound turned off silence it at once.
+    const live=opt.sound==='on'&&!paused&&!document.hidden&&(mode==='race'||mode==='count'||(mode==='done'&&resAt>0));
+    const roll=!live&&mode==='done'&&opt.sound==='on'&&!document.hidden;
+    const t=snd.ac.currentTime, f=pl.rpm/60*1.5;
     snd.o1.frequency.setTargetAtTime(f,t,.04); snd.o2.frequency.setTargetAtTime(f*.5,t,.04);
     snd.lp.frequency.setTargetAtTime(350+pl.rpm*.18,t,.05);
-    snd.eg.gain.setTargetAtTime(live?.05+.07*pl.thr:0,t,.06);
-    snd.wg.gain.setTargetAtTime(live?.06*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,.1);
+    snd.eg.gain.setTargetAtTime(live?.05+.07*pl.thr:0,t,roll?ROLL_OUT:.06);
+    snd.wg.gain.setTargetAtTime(live?.06*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:.1);
   }catch(e){}
 }
 function blip(freq,dur,type,vol){
@@ -4561,6 +4598,8 @@ function blip(freq,dur,type,vol){
     o.connect(g); g.connect(snd.master); o.start(t); o.stop(t+dur+.02);
   }catch(e){}
 }
+// the white flag: two short high notes 150 ms apart
+function whiteFlag(){blip(990,.1,'square',.1); setTimeout(()=>blip(990,.1,'square',.1),150);}
 
 // ---------- loop and listeners ----------
 let last=0;
@@ -4613,7 +4652,10 @@ function key(e,d){
 window.addEventListener('keydown',e=>key(e,true));
 window.addEventListener('keyup',e=>key(e,false));
 window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;});
-document.addEventListener('visibilitychange',()=>{if(document.hidden) pauseGame();});
+// A hidden page stops drawing frames, so the sound is set silent here: the ski after the flag would otherwise keep its engine going.
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseGame(); audioFrame();}});
+// A lifted finger or a key is a tap iOS accepts for starting sound again (a finger going down is not), wherever it lands.
+for(const t of ['pointerup','touchend','keydown']) window.addEventListener(t,audioWake,{capture:true,passive:true});
 cv.addEventListener('pointerdown',e=>{
   if(gmode==='items'&&mode==='race'){const b=itemBtn(); if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+10){useItem(pl); e.preventDefault(); return;}}
   if(mode==='race'||mode==='count'){
@@ -4769,6 +4811,7 @@ function cityOn(){
   // the city's field finds its own level
   riv='auto'; {const a=parseFloat(load(PKEY('o8.pace'))); autoPace=a>=0&&a<=1?a:.5;}
   mode='idle'; paused=false; resAt=0; el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; setLive(false);
+  audioFrame(); audioSleep();
   document.body.classList.add('city'); el.toSetup.textContent='Retire: counts as a DNF';
   window.CITYON=true;
 }
@@ -4779,6 +4822,8 @@ function cityOff(){
   gar=free.gar; tour=free.tour; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder; free=null;
   document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.go.hidden=false;
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false; setLive(false); hudLabels();
+  // free play's own Sound choice again: on unless it was saved as off
+  opt.sound=load('o8.sound')==='off'?'off':'on';
   window.CITYON=false; stage(); refreshSetup(); resize();
 }
 // the city opens the pits: c.mode is 'tour' (a race weekend), 'open' (one race), 'drag' (a run against Marcus), 'garage' (no race)
@@ -4794,6 +4839,8 @@ function hsOpen(c){
   if(gmode==='drag'){const o=(sel.r+1)%RACERS.length; ladder={round:clamp(c.level|0,0,2),opp:[o,o,o]};}
   tab=HX.shop?'g':tab==='g'?'c':tab;
   mode='idle'; paused=false; resAt=0; resAction=startCountdown; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
+  // One sound switch in the city: its speaker in You (shc.snd, on unless set to '0'), read at every visit, since it can change between them.
+  opt.sound=(()=>{try{return localStorage.getItem('shc.snd')!=='0';}catch(e){return true;}})()?'on':'off';
   window.CITYON=false; stage(); refreshSetup(); resize();
   if(gmode==='run') startCountdown();
 }
@@ -4801,7 +4848,7 @@ function hsOpen(c){
 function hsExit(){
   if(!HX.on) return;
   cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
-  mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame();
+  mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
   window.CITYON=true;
   const f=HX.exit; if(f) f();
 }
