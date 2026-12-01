@@ -1073,7 +1073,8 @@
      "fx": {
       "bk": {
        "lourdes": 8
-      }
+      },
+      "flag": "mia_stand_helped"
      },
      "then": [
       {
@@ -2691,12 +2692,7 @@
    "id": "nico_t_garden",
    "when": {
     "seen": "nico_dealer",
-    "tk": {
-     "rafael": 40
-    },
-    "sto": {
-     "rafael": 2
-    }
+    "flag": "mia_rafael_embrace"
    },
    "text": "He fell asleep in my mother's garden chair. Next year I pick the paint.",
    "opts": [
