@@ -633,7 +633,7 @@
        "flat"
       ]
      ],
-     "shot": "Quinn holds a single folded sheet of blurred print out toward the camera under the canopy work lights at night, eyebrows up.",
+     "shot": "Quinn taps a folded sheet of blurred print against one palm under the canopy work lights at night, eyebrows up.",
      "say": [
       [
        "quinn",
@@ -1015,6 +1015,9 @@
        "quinn",
        "The network wants a villain. You gave me the most tape. And I don't trust you."
       ]
+     ],
+     "tag": [
+      "case"
      ]
     },
     {
@@ -1032,6 +1035,9 @@
        "quinn",
        "It airs raw in episode three. Unless you give me a reason. Make it a good one."
       ]
+     ],
+     "tag": [
+      "case"
      ],
      "v": [
       {
@@ -1578,7 +1584,7 @@
        "kind": "insert",
        "insert": "door",
        "night": true,
-       "cap": "A door at the end of a motel walkway. The rig stays outside."
+       "cap": "A door, half shut in lamplight. The rig stays on the other side."
       },
       {
        "kind": "black",
@@ -1673,7 +1679,7 @@
     "wd": 7,
     "slot": "n"
    },
-   "text": "Moto two, turn three. I was on the long lens. It's on a drive now. Night.",
+   "text": "Moto two, last lap. I was on the long lens. You lifted. It's on a drive now.",
    "opts": [
     {
      "t": "\"What do you want for it?\"",
