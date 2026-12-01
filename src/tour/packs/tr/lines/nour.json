@@ -46,7 +46,7 @@
    "up": [
     "Trouble! Come here. Tell me something that isn't about sponsors.",
     "Four minutes and a muffin. You can have one of them.",
-    "You again. Good. The camera likes you. Don't tell it I said so.",
+    "Oh, it's you. The camera likes you. Don't tell it I said so.",
     {
      "x": "Gav still calls you trouble. Gav's right, for once.",
      "when": {
@@ -69,7 +69,7 @@
    ],
    "down": [
     "Yeah, nah. Not a good day. You?",
-    "Script's rubbish, Gav's cranky, I'm fine. Hi.",
+    "Script's shit, Gav's cranky, I'm fine. Hi.",
     "Sit there. Don't ask. Tell me something boring."
    ],
    "cold": [
@@ -80,9 +80,9 @@
   },
   "2": {
    "up": [
-    "Trouble! I saved you a coffee. Well. Half a coffee.",
+    "Trouble! Half a coffee. The other half was Gav's.",
     "Go, go, go. Ten minutes off air and I'm spending them on you.",
-    "You're the only rider who doesn't do a bit for my mic. Thank you.",
+    "Every rider did a bit for my mic today. Give me the real thing.",
     {
      "x": "Watched your onboard on the plane. Twice. Shut up.",
      "when": {
@@ -118,7 +118,7 @@
     }
    ],
    "down": [
-    "Belt pack's off. Sit with me a minute. Don't talk.",
+    "Gav's gone for a smoke. Two minutes of quiet. Share them.",
     "Gav's in my ear all day. Say something that isn't a cue.",
     "I nailed every link this week and I hate all of them.",
     {
@@ -170,7 +170,9 @@
     {
      "x": "They benched me once for you. I'd do it again. Don't tell Gav.",
      "when": {
-      "flag": "nour_benched"
+      "sincer": {
+       "nour_benched": 1
+      }
      }
     },
     {
@@ -185,7 +187,7 @@
     "Rundown's done. I'm all yours till the next cue.",
     "Tell me the water. I'll tell the world something nicer.",
     "Hold my mic. You know how by now.",
-    "You look tired. Eat something. That's an order from the show.",
+    "When did you last eat? Don't answer. Eat.",
     {
      "x": "The red light's off. Say what you like.",
      "when": {
@@ -269,7 +271,8 @@
    "ask": "Ask where Nour learned to talk like that",
    "st": 1,
    "when": {
-    "t": 30
+    "t": 30,
+    "noflag": "nour_booth_told"
    },
    "line": "Dirt track, western Sydney. Tin booth, dead heater. I was seventeen.",
    "opts": [
@@ -379,7 +382,8 @@
      "R6",
      "R8",
      "R9"
-    ]
+    ],
+    "noflag": "nour_freight_told"
    },
    "line": "Two winters back the crew went unpaid. Someone offered free freight. I signed.",
    "opts": [
@@ -404,7 +408,7 @@
      "fx": {
       "b": 2
      },
-     "r": "\"Thirty people got paid. Mostly. Ask me at Havasu.\""
+     "r": "\"Thirty people got paid. Mostly. That's the only sum I do.\""
     }
    ]
   },
@@ -423,7 +427,7 @@
      "fx": {
       "t": 3
      },
-     "r": "\"Nobody. Yours are all in there. Want to hear yourself win?\""
+     "r": "\"Nobody. Yours are all in there. Want to hear how you sound from upstairs?\""
     },
     {
      "t": "\"Play me one.\"",
@@ -545,7 +549,7 @@
     "Careful. The red light's on. It's always on."
    ],
    "down": [
-    "Ask me again when I'm not working. I'm always working."
+    "Wrong day, trouble. Try me when Gav's asleep."
    ]
   }
  },
@@ -899,7 +903,8 @@
      },
      "fx": {
       "t": 4,
-      "know": 1
+      "know": 1,
+      "flag": "nour_booth_told"
      },
      "then": [
       {
@@ -1092,6 +1097,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour in an emerald-green silk shirt on a cable drum on the sand at night, soda in hand, a blurred crew round a grill.",
      "cap": "The crew eats on the sand. Cable drums for chairs. Riggers still coiling cable."
     },
@@ -1104,6 +1112,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour raises a soda can toward the camera on the sand at night, a cooler open at the feet, a radio's dial glowing.",
      "say": [
       [
@@ -1121,6 +1132,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour waves the can toward a blurred ring of crew by a grill on the night sand, grinning, sleeves rolled.",
      "say": [
       [
@@ -1138,6 +1152,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour, quieter, leans toward the camera on the cable drum at night, the grill's glow on one side of the face.",
      "say": [
       [
@@ -1164,7 +1181,8 @@
      },
      "fx": {
       "t": 5,
-      "know": 2
+      "know": 2,
+      "flag": "nour_freight_told"
      },
      "then": [
       {
@@ -1176,6 +1194,9 @@
          "down"
         ]
        ],
+       "wear": {
+        "nour": "night"
+       },
        "shot": "Nour stares into the grill's embers on the night sand, a soda can turning slowly in both hands.",
        "say": [
         [
@@ -1193,6 +1214,9 @@
          "flat"
         ]
        ],
+       "wear": {
+        "nour": "night"
+       },
        "shot": "Nour looks up at the camera on the night sand, canopy lights behind, mouth set.",
        "say": [
         [
@@ -1210,6 +1234,9 @@
          "down"
         ]
        ],
+       "wear": {
+        "nour": "night"
+       },
        "shot": "Nour's hand rests on a coiled cable on the night sand, two thin gold rings catching the canopy light.",
        "cap": "Four seasons, and the show has never once said the word book."
       }
@@ -1919,6 +1946,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour in an emerald-green silk shirt and black cap sits in an airport gate at night, two machine coffees, one held toward the camera.",
      "cap": "1 a.m. Nour sits down one seat away with two machine coffees.",
      "v": [
@@ -1939,6 +1969,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour stares at the dark runway through the gate window at night, cap pulled low, coffee untouched.",
      "say": [
       [
@@ -1956,6 +1989,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour turns a paper coffee cup in both hands at the gate at night, two thin gold rings on the left hand, eyes down.",
      "say": [
       [
@@ -1973,11 +2009,14 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour leans back in a gate seat at night, cap low, looking sideways at the camera, mouth tight.",
      "say": [
       [
        "nour",
-       "Venturi had money on Camille in moto 2. I was the money's mouth."
+       "Venturi had money on Camille in moto 2. I was the money's fucking mouth."
       ]
      ]
     },
@@ -1990,6 +2029,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour, close, at the empty gate at night, cap pushed back, eyes on the camera, no smile at all.",
      "say": [
       [
@@ -2119,6 +2161,9 @@
          "up"
         ]
        ],
+       "wear": {
+        "nour": "night"
+       },
        "shot": "Nour asleep in a gate seat at night, eyes closed, cheek turned toward the camera, cap slipping, a coffee cup on the floor.",
        "cap": "By boarding, Nour's head is on your shoulder."
       }
@@ -2240,7 +2285,7 @@
      "fx": {
       "t": 4
      },
-     "r": "Nour touches the earpiece. \"That's a great question. Ask me at Havasu.\""
+     "r": "\"That's a great question.\" A beat. \"Ask me at Havasu.\""
     }
    ]
   },
@@ -2376,6 +2421,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour in an emerald-green silk shirt at a hotel lobby bar at night, a soda glass, a plain key card turning in one hand.",
      "cap": "The show's wrapped. The crew have gone to the airport hotel. Nour hasn't."
     },
@@ -2388,6 +2436,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour lifts a soda glass toward the camera at the lobby bar at night, half a smile, the bar almost empty.",
      "say": [
       [
@@ -2405,6 +2456,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour's hand turns a plain hotel key card on the dark bar top at night, two thin gold rings catching the light.",
      "cap": "The lift key's in Nour's hand. Nour hasn't decided what it's for."
     },
@@ -2417,6 +2471,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour looks at the camera across the lobby bar at night, chin on one hand, the lifts lit behind.",
      "say": [
       [
@@ -2847,7 +2904,9 @@
      "v": [
       {
        "when": {
-        "flag": "nour_benched"
+        "sincer": {
+         "nour_benched": 1
+        }
        },
        "say": [
         [
@@ -3016,6 +3075,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour in an emerald-green silk shirt at a rooftop bar's edge at night, a soda with lime, the causeway lights over black water behind.",
      "cap": "There's a boat-show reception downstairs. Nour is meant to be at it."
     },
@@ -3028,6 +3090,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour raises a soda with lime toward the camera at the rooftop bar at night, gold hoops catching the light.",
      "say": [
       [
@@ -3045,6 +3110,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour sits on a rooftop ledge at night, flat gold sandals set beside, looking out at the causeway lights.",
      "cap": "Shoes off on the roof's edge. Nour roasts every yacht below, one by one."
     },
@@ -3057,6 +3125,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour glances sideways from the rooftop ledge at night toward the next table, eyebrows up, the city lit behind.",
      "say": [
       [
@@ -3087,6 +3158,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour, close, at the rooftop rail at night, the bay black and the causeway lit behind, not looking away.",
      "say": [
       [
@@ -3162,6 +3236,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour in an emerald-green silk shirt at a small table on a stone street at dusk, string lights overhead, glasses glowing orange.",
      "cap": "Spritz glasses glow orange under string lights. Nour's is a bitter orange soda."
     },
@@ -3174,6 +3251,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour lifts a glass of orange soda toward the camera at the street table at dusk, laughing, string lights behind.",
      "say": [
       [
@@ -3191,6 +3271,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour mid-impression at the street table at dusk, chin up, one hand flicking an invisible chain, grinning.",
      "cap": "Nour does every rider's voice. Nico's is the best. Nico would hate it."
     },
@@ -3203,6 +3286,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour looks down the lit street at dusk toward a granite lane beside a church front, the table cleared.",
      "cap": "The bill's paid. Neither of you gets up."
     },
@@ -3215,6 +3301,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour, close, at the street table at dusk, a light smile that doesn't reach the eyes, string lights blurred.",
      "say": [
       [
@@ -3295,6 +3384,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "off"
+     },
      "shot": "Nour in a cream silk shirt sets a broadcast belt pack down on a dock's boards at sunset, a small boat waiting.",
      "say": [
       [
@@ -3312,6 +3404,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "off"
+     },
      "shot": "Nour sits in the bow of a small boat among stilt houses on the flats at sunset, cap pulled low, the engine off.",
      "cap": "Engines off among the stilt houses. Lightning far out, too far to hear."
     },
@@ -3324,6 +3419,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "off"
+     },
      "shot": "Nour trails one hand over the side of the boat at sunset, a stilt house dark against an orange sky.",
      "say": [
       [
@@ -3341,6 +3439,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "nour": "off"
+     },
      "shot": "Nour, close, in the boat at dusk, cap off, looking straight at the camera, the sky going violet.",
      "say": [
       [
@@ -3358,6 +3459,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "nour": "off"
+     },
      "shot": "Nour leans back against the boat's gunwale at dusk, lightning flickering far out over the sea, half smiling.",
      "cap": "The tide turns the boat slowly. Nour doesn't look away."
     }
@@ -3705,6 +3809,9 @@
         "cold"
        ]
       ],
+      "wear": {
+       "nour": "night"
+      },
       "shot": "Nour in an emerald-green silk shirt at a hotel lobby bar at night, a script and a belt pack on the bar, not looking up.",
       "cap": "Lobby bar, tomorrow's script. Nour doesn't look up when you sit."
      },
@@ -3717,6 +3824,9 @@
         "cold"
        ]
       ],
+      "wear": {
+       "nour": "night"
+      },
       "shot": "Nour turns a page of the script at a hotel lobby bar at night, the bright on-air smile switched on, eyes cold.",
       "say": [
        [
@@ -3734,6 +3844,9 @@
         "cold"
        ]
       ],
+      "wear": {
+       "nour": "night"
+      },
       "shot": "Nour rests one hand on a dark belt pack at a hotel lobby bar at night, a finger beside its switch.",
       "say": [
        [
@@ -3751,6 +3864,9 @@
         "cold"
        ]
       ],
+      "wear": {
+       "nour": "night"
+      },
       "shot": "Nour waits at a hotel lobby bar at night, chin up, perfectly composed, the lifts lit behind.",
       "cap": "The bright voice, in an empty lobby. That's how you know it's bad."
      }
@@ -3760,30 +3876,26 @@
       "t": "Confess",
       "tone": "honest",
       "fx": {
-       "reveal": true,
-       "flag": "nour_benched"
+       "reveal": true
       }
      },
      {
       "t": "Lie",
       "fx": {
-       "lie": 1,
-       "flag": "nour_benched"
+       "lie": 1
       }
      },
      {
       "t": "Blame the moment",
       "fx": {
-       "b": -3,
-       "flag": "nour_benched"
+       "b": -3
       }
      },
      {
       "t": "Walk out",
       "fx": {
        "b": -6,
-       "sp": -4,
-       "flag": "nour_benched"
+       "sp": -4
       }
      }
     ]
@@ -3799,6 +3911,9 @@
       "down"
      ]
     ],
+    "wear": {
+     "nour": "night"
+    },
     "shot": "Nour switches off a belt pack at a hotel lobby bar at night and sets it down, eyes on the camera.",
     "cap": "Nour clicks the belt pack off. \"Thanks for telling me off the record.\""
    }
@@ -3814,6 +3929,9 @@
        "flat"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour looks back down at the script at a hotel lobby bar at night, pen moving, face unreadable.",
      "cap": "Nour studies you for one long second. Then the script again. \"Righto.\""
     }
@@ -3828,6 +3946,9 @@
        "cold"
       ]
      ],
+     "wear": {
+      "nour": "night"
+     },
      "shot": "Nour caps a pen and closes the script at a hotel lobby bar at night, the smile gone completely.",
      "cap": "\"I read faces for a living.\" Nour goes back to the script."
     }
@@ -3843,8 +3964,11 @@
       "down"
      ]
     ],
+    "wear": {
+     "nour": "night"
+    },
     "shot": "Nour rubs one temple at a hotel lobby bar at night, eyes closed, the belt pack dark beside the script.",
-    "cap": "\"A moment. Sure. I've done a hundred live links in a moment.\""
+    "cap": "\"The moment. Lovely. Gav would cut that answer for being lazy.\""
    }
   ],
   "walk": [
@@ -3857,6 +3981,9 @@
       "cold"
      ]
     ],
+    "wear": {
+     "nour": "night"
+    },
     "shot": "Nour alone at a hotel lobby bar at night, watching the lifts, a belt pack and a script on the bar.",
     "cap": "Nour lets you go. Doesn't call after you. Never does."
    }
@@ -3923,7 +4050,9 @@
    {
     "x": "A stand-in does the grid walk. Nour's off the pontoon this round.",
     "when": {
-     "flag": "nour_benched"
+     "sincer": {
+      "nour_benched": 1
+     }
     }
    },
    {
@@ -3954,7 +4083,9 @@
    {
     "x": "A stand-in reads the scrum questions off a card, slowly.",
     "when": {
-     "flag": "nour_benched"
+     "sincer": {
+      "nour_benched": 1
+     }
     }
    },
    {
@@ -4002,7 +4133,7 @@
     "say": [
      [
       "nour",
-      "One rival. Praise or bury. You've got ten seconds."
+      "One rival. Praise or bury. Clock's running."
      ]
     ],
     "ch": [
@@ -4020,7 +4151,7 @@
       "tone": "bold",
       "fx": {
        "grudge": {
-        "nico": 3
+        "nico": 10
        },
        "fol": 800
       }
@@ -4113,7 +4244,7 @@
    "say": [
     [
      "nour",
-     "Ten seconds, {mynum}. For luck?"
+     "{mynum}. Before you go out. For luck?"
     ]
    ],
    "ch": [

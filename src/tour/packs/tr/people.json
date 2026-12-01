@@ -619,7 +619,10 @@
   },
   "wear": {
    "usual": "a sequined copper stage jacket over a black tee, stacked gold rings, gold hoops",
-   "off": "oversized dark sunglasses, a cream tracksuit, white sneakers, the gold rings still on"
+   "off": "oversized dark sunglasses, a cream tracksuit, white sneakers, the gold rings still on",
+   "byLeg": {
+    "R9": "off"
+   }
   },
   "sched": [
    [
@@ -1040,6 +1043,7 @@
    "off": "a cream silk shirt with rolled sleeves, high-waisted wide-leg black trousers, flat gold sandals, a plain black cap",
    "cover": "the broadcast kit's black zip jacket closed to the collar over the vest, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag",
    "rain": "a black rain shell over the broadcast kit, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag",
+   "night": "an emerald-green silk shirt open at the collar, high-waisted wide-leg black trousers, flat gold sandals",
    "byLeg": {
     "R1": "cover",
     "R7": "cover",

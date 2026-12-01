@@ -31,7 +31,7 @@
     "Somebody say something funny that isn't about me. You. Go."
    ],
    "cold": [
-    "Hi, baby! So good to see you! That's the voice. You know the voice.",
+    "Hi, baby! Love you! That's a lyric. It's not about you.",
     "Love that for you. Next.",
     "My people will call your people. You don't have people. Cute."
    ]
@@ -117,7 +117,7 @@
    ],
    "down": [
     "Mira. I'm tired. Don't tell anyone, it's bad for the brand.",
-    "Sit with me and be boring. It's the one thing I can't buy.",
+    "Be boring with me. It's the one thing I can't buy.",
     "Hialeah made me loud. Everything after made me tired."
    ],
    "cold": [
@@ -136,7 +136,7 @@
    "up": [
     "Finally. My whole day was waiting for this part.",
     "Baby. Come here. Everybody else can wait. They're paid to.",
-    "You. Finally. Somebody who knows how I take my coffee.",
+    "Somebody who knows how I take my coffee. Hi.",
     "I wrote a line about you and deleted it. Then I wrote it again.",
     "Oye. Everybody here's holding a phone except you. Stay like that.",
     {
@@ -179,11 +179,11 @@
    "down": [
     "Corazón, I'm tired. That's the truth. Don't fix it.",
     "Stay. I just need somebody who isn't a fan.",
-    "Bad day. Funny how a bad day looks great in every photo."
+    "Funny how a bad day looks great in every photo."
    ],
    "cold": [
     "Forty million people think I'm fine with you. Keep it that way.",
-    "Hi, baby! That was for the cameras. This is for you: no.",
+    "Hi, baby! That's the chorus. You don't get the verse anymore.",
     "See? Calm. It's a performance. Sold out, no refunds."
    ]
   },
@@ -262,7 +262,7 @@
       "t": 5,
       "sp": -2
      },
-     "r": "\"A stranger pulled my cousin out. I watched from the boat. I'm still on it.\""
+     "r": "\"My uncle went in after my cousin. I watched from the boat. I'm still on it.\""
     },
     {
      "t": "\"I'll take you out. Flat water. Slow.\"",
@@ -356,7 +356,7 @@
  "react": {
   "listen": {
    "up": [
-    "You listen like it costs you nothing. It costs everybody else something.",
+    "Most people wait for their turn. You just don't. It's unsettling.",
     "I talked for ten minutes about me. You didn't check your phone once. Weird."
    ],
    "flat": [
@@ -375,7 +375,7 @@
    ],
    "flat": [
     "Funny. Radio funny. Not stadium funny.",
-    "I laughed. Inside. Professionally."
+    "I'd laugh, but my face is booked till nine."
    ],
    "down": [
     "I laughed. A little. It counts.",
@@ -384,15 +384,15 @@
   },
   "flirt": {
    "up": [
-    "Careful, baby. I flirt back for a living.",
+    "Careful, baby. I flirt back, and I'm better at it.",
     "Say that again slower. I want to hear where the hook is."
    ],
    "flat": [
     "Cute. I hear that a lot. You said it better.",
-    "I'll allow it. Don't tell my publicist."
+    "My publicist would hate you. Keep going."
    ],
    "down": [
-    "Not today, baby. Flirt with me when I'm a person again.",
+    "Baby, I've got nothing left to flirt with today. Keep it warm.",
     "Sweet. Put it somewhere safe. I'll want it later."
    ]
   }
@@ -555,7 +555,7 @@
      "say": [
       [
        "lux",
-       "Everybody on this boat wants something from me. Guess what you want. Fast."
+       "Everybody on this boat wants something from me. What's yours? Fast."
       ]
      ]
     },
@@ -717,7 +717,8 @@
        "*",
        30,
        "love"
-      ]
+      ],
+      "rom": 2
      },
      "then": [
       {
@@ -1097,7 +1098,7 @@
      "say": [
       [
        "lux",
-       "This hook. I was seventeen. I didn't write it. Three blocks from my mom's."
+       "This hook. I was seventeen. It was never mine. It came from three blocks over."
       ]
      ]
     },
@@ -1194,6 +1195,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "lux": "usual"
+     },
      "shot": "Lux in a sequined copper stage jacket on a barge stage under a gold-lit stone bridge at night, pointing over a channel full of boats.",
      "cap": "The bridge is lit gold. Mid-song, Lux stops and points into the crowd. At you."
     },
@@ -1206,6 +1210,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "lux": "usual"
+     },
      "shot": "Lux crouches at the barge stage's edge at night, microphone lowered, one ringed hand beckoning toward the camera, boat lights behind.",
      "say": [
       [
@@ -1236,6 +1243,9 @@
        "down"
       ]
      ],
+     "wear": {
+      "lux": "usual"
+     },
      "shot": "Lux at the side of the barge stage at night, a clear in-ear cable trembling in stacked gold rings, eyes on the camera.",
      "cap": "Up close, the in-ear cable is rattling against Lux's rings.",
      "v": [
@@ -1272,6 +1282,9 @@
        "up"
       ]
      ],
+     "wear": {
+      "lux": "usual"
+     },
      "shot": "Lux sings into one microphone at the centre of the barge stage at night, laughing, the whole lit channel singing back.",
      "cap": "One song, two voices. The whole channel sings the hook back.",
      "v": [
@@ -1542,7 +1555,7 @@
     "shows": 1,
     "noflag": "lux_follow"
    },
-   "text": "Lux follows you. Then a voice note: \"Your clip. Insane. Come to a show, baby.\"",
+   "text": "Your clip. Insane. Come to a show, baby.",
    "opts": [
     {
      "t": "\"Which show?\"",
@@ -1574,7 +1587,7 @@
      "R9"
     ]
    },
-   "text": "Lux follows you. Then a voice note: \"Your clip. Insane. Come to a show, baby.\"",
+   "text": "Your clip. Insane. Come to a show, baby.",
    "opts": [
     {
      "t": "\"Which show?\"",
@@ -1742,7 +1755,7 @@
       "lux": "off"
      },
      "shot": "Lux laughs without smiling at the balcony rail, dark sunglasses dangling from one ringed hand.",
-     "cap": "\"Baby, I write fake for a living. That one wouldn't chart.\""
+     "cap": "\"Baby, that one wouldn't chart. Not even in a bad year.\""
     }
    ]
   },
