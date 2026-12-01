@@ -1,0 +1,951 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "hap_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "hap_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "hap_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "hap_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hap_lesson1",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 1 of hap lesson1.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 2 of hap lesson1.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 3 of hap lesson1.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 4 of hap lesson1.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_hap_lesson1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hap_lesson2",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 2,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 1 of hap lesson2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 2 of hap lesson2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 3 of hap lesson2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 4 of hap lesson2.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_hap_lesson2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hap_lesson3",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 2,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 1 of hap lesson3.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 2 of hap lesson3.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 3 of hap lesson3.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the dock, frame 4 of hap lesson3.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_hap_lesson3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hap_heron",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "slot": "e",
+   "at": "riveryard",
+   "when": {
+    "t": 30
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 1 of hap heron.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 2 of hap heron.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 3 of hap heron.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 4 of hap heron.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_heron_seen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hap_dx",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "down"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 1 of hap dx.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "down"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 2 of hap dx.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "down"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 3 of hap dx.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "down"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 4 of hap dx.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "hap_search",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "cold"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 1 of hap search.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "cold"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 2 of hap search.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "cold"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 3 of hap search.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "cold"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 4 of hap search.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_hap_brito"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "hap_restore",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "a",
+   "at": "riveryard",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 1 of hap restore.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 2 of hap restore.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 3 of hap restore.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 4 of hap restore.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "hap_restore2",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "a",
+   "at": "riveryard",
+   "when": {
+    "seen": "hap_restore"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 1 of hap restore2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 2 of hap restore2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 3 of hap restore2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Hap at the riveryard, frame 4 of hap restore2.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_heron_restored",
+       "mia_ledger_found",
+       "mia_ledger_boyd"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_heron_restored",
+       "mia_ledger_found",
+       "mia_ledger_brito"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_heron_restored",
+       "mia_ledger_found",
+       "mia_ledger_kept"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_heron_restored",
+       "mia_ledger_found",
+       "mia_ledger_hap"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hap_lastride",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "m",
+   "at": "basin",
+   "when": {
+    "flag": "mia_heron_restored"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the basin, frame 1 of hap lastride.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the basin, frame 2 of hap lastride.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the basin, frame 3 of hap lastride.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "shot": "Hap at the basin, frame 4 of hap lastride.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_ledger_burned"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hap_call",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "a",
+   "in": "hav_shore",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "hap",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "hap",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "hap_ashes",
+   "k": "hap",
+   "title": "Placeholder title.",
+   "leg": "EPI",
+   "wd": 1,
+   "slot": "m",
+   "at": "dock",
+   "when": {
+    "seen": "hap_lastride"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "shot": "Nobody at the dock, frame 1 of hap ashes.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "shot": "Nobody at the dock, frame 2 of hap ashes.",
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ]
+}

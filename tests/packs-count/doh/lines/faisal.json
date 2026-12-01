@@ -1,0 +1,1115 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "faisal_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "The nose clip on your shelf.",
+   "card": {
+    "pic": "noseclip",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "A voice note at Havasu.",
+   "card": {
+    "pic": "noseclip",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "doh_held",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "quay",
+   "title": "Held at the quay",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Faisal and Teo beside your sealed container on the stone quay, morning haze",
+     "cap": "Placeholder: your container is held on the quay."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Faisal and Teo beside your sealed container on the stone quay, morning haze",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Faisal and Teo beside your sealed container on the stone quay, morning haze",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Faisal and Teo beside your sealed container on the stone quay, morning haze",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Teo's help now",
+     "fx": {
+      "flag": "doh_teo_help"
+     }
+    },
+    {
+     "t": "Take Faisal's offer",
+     "fx": {
+      "flag": "doh_faisal_offer",
+      "b": 5
+     }
+    },
+    {
+     "t": "Wait",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "doh_stamp",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "yard",
+   "title": "The stamp",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "anil",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Faisal sets two small cups on a cushion under the yard's awning, Anil holding a pump impeller",
+     "cap": "Placeholder: Faisal sets two cups between you."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "anil",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Faisal sets two small cups on a cushion under the yard's awning, Anil holding a pump impeller",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Faisal sets two small cups on a cushion under the yard's awning, Anil holding a pump impeller",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "anil",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Faisal sets two small cups on a cushion under the yard's awning, Anil holding a pump impeller",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Faisal's way",
+     "fx": {
+      "flag": "doh_faisal_way",
+      "b": 10,
+      "bk": {
+       "hamad": 4
+      },
+      "slots": 2
+     }
+    },
+    {
+     "t": "Anil's way",
+     "fx": {
+      "flag": "doh_anil_way",
+      "bk": {
+       "anil": 8
+      },
+      "edge": {
+       "turn": -0.01,
+       "until": "R1"
+      }
+     }
+    },
+    {
+     "t": "Teo's way",
+     "fx": {
+      "flag": "doh_teo_help"
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_dhow",
+   "k": "teo",
+   "leg": "R1",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "dhows",
+   "title": "The dhow dinner",
+   "scene": [
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "teo",
+       "up"
+      ],
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Teo at the stern of the lamp-lit dhow, a tea glass in hand, Faisal at the tiller behind",
+     "cap": "Placeholder: Teo makes the offer on the stern."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "teo",
+       "up"
+      ],
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Teo at the stern of the lamp-lit dhow, a tea glass in hand, Faisal at the tiller behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Teo at the stern of the lamp-lit dhow, a tea glass in hand, Faisal at the tiller behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Teo at the stern of the lamp-lit dhow, a tea glass in hand, Faisal at the tiller behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the bet",
+     "fx": {
+      "flag": "doh_bet",
+      "bet": {
+       "stake": 10000,
+       "on": "top3"
+      }
+     }
+    },
+    {
+     "t": "Decline",
+     "fx": {
+      "flag": "doh_declined"
+     }
+    },
+    {
+     "t": "Ask Faisal about Teo",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "doh_res_win",
+   "k": "faisal",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "The town resolves: a win",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Faisal and Hamad cheering in the yard at dusk, the boat crew behind them",
+     "cap": "Placeholder: the yard cheers before you are off the trailer."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Faisal and Hamad cheering in the yard at dusk, the boat crew behind them",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Faisal and Hamad cheering in the yard at dusk, the boat crew behind them",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Faisal and Hamad cheering in the yard at dusk, the boat crew behind them",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Hamad to stand with you at Havasu",
+     "fx": {
+      "card": "doh_card_hamad"
+     },
+     "need": {
+      "flag": "doh_drag_won"
+     }
+    },
+    {
+     "t": "Ask Anil for one part, later",
+     "fx": {
+      "card": "doh_card_anil"
+     },
+     "need": {
+      "flag": "doh_anil_way"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_pod",
+   "k": "faisal",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The town resolves: a podium",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Hamad holding up a turtle-shell nose clip in the yard at dusk, Faisal smiling",
+     "cap": "Placeholder: you beat the one who laughed at me.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: the sea will give you another day."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Hamad holding up a turtle-shell nose clip in the yard at dusk, Faisal smiling",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Hamad holding up a turtle-shell nose clip in the yard at dusk, Faisal smiling",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Hamad holding up a turtle-shell nose clip in the yard at dusk, Faisal smiling",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Hamad to stand with you at Havasu",
+     "fx": {
+      "card": "doh_card_hamad"
+     },
+     "need": {
+      "flag": "doh_drag_won"
+     }
+    },
+    {
+     "t": "Ask Anil for one part, later",
+     "fx": {
+      "card": "doh_card_anil"
+     },
+     "need": {
+      "flag": "doh_anil_way"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_pts",
+   "k": "faisal",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The town resolves: points",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Faisal pouring tea under the awning at dusk, Hamad beside him",
+     "cap": "Placeholder: quiet respect, and tea.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: Hamad keeps your karak bill as a joke."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Faisal pouring tea under the awning at dusk, Hamad beside him",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Faisal pouring tea under the awning at dusk, Hamad beside him",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Faisal pouring tea under the awning at dusk, Hamad beside him",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Hamad to stand with you at Havasu",
+     "fx": {
+      "card": "doh_card_hamad"
+     },
+     "need": {
+      "flag": "doh_drag_won"
+     }
+    },
+    {
+     "t": "Ask Anil for one part, later",
+     "fx": {
+      "card": "doh_card_anil"
+     },
+     "need": {
+      "flag": "doh_anil_way"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_back",
+   "k": "faisal",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "The town resolves: the back",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Faisal on a cushion under the awning at dusk telling a story, hands moving",
+     "cap": "Placeholder: four generations on this water.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: Hamad helps Rory load the trailer."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Faisal on a cushion under the awning at dusk telling a story, hands moving",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Faisal on a cushion under the awning at dusk telling a story, hands moving",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Faisal on a cushion under the awning at dusk telling a story, hands moving",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Hamad to stand with you at Havasu",
+     "fx": {
+      "card": "doh_card_hamad"
+     },
+     "need": {
+      "flag": "doh_drag_won"
+     }
+    },
+    {
+     "t": "Ask Anil for one part, later",
+     "fx": {
+      "card": "doh_card_anil"
+     },
+     "need": {
+      "flag": "doh_anil_way"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_dnf",
+   "k": "faisal",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The town resolves: no finish",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: A box of dates on a tray at the yard at dusk, Faisal folding a note",
+     "cap": "Placeholder: Faisal sends dates to the hotel.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: next time, my water."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: A box of dates on a tray at the yard at dusk, Faisal folding a note",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: A box of dates on a tray at the yard at dusk, Faisal folding a note",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: A box of dates on a tray at the yard at dusk, Faisal folding a note",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Hamad to stand with you at Havasu",
+     "fx": {
+      "card": "doh_card_hamad"
+     },
+     "need": {
+      "flag": "doh_drag_won"
+     }
+    },
+    {
+     "t": "Ask Anil for one part, later",
+     "fx": {
+      "card": "doh_card_anil"
+     },
+     "need": {
+      "flag": "doh_anil_way"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res",
+   "k": "faisal",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "at": "yard",
+   "title": "The town resolves",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Faisal alone at the yard edge at dusk, looking out at the dhows",
+     "cap": "Placeholder: the week is over."
+    }
+   ]
+  },
+  {
+   "id": "doh_tellhamad",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "at": "yard",
+   "label": "Tell Faisal about Hamad's offer",
+   "when": {
+    "t": 50
+   },
+   "title": "Placeholder: I know. Tell him to ask me.",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Faisal alone under the awning at night, prayer beads still, the floodlit hull behind",
+     "cap": "Placeholder: I know. Tell him to ask me."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Faisal alone under the awning at night, prayer beads still, the floodlit hull behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Faisal alone under the awning at night, prayer beads still, the floodlit hull behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Faisal alone under the awning at night, prayer beads still, the floodlit hull behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell him",
+     "fx": {
+      "b": 6
+     }
+    },
+    {
+     "t": "Leave it",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

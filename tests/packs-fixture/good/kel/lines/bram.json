@@ -1,0 +1,691 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "flat": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "down": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "cold": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ]
+  },
+  "1": {
+   "up": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "flat": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "down": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "cold": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "flat": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "down": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "cold": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ]
+  },
+  "3": {
+   "up": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "flat": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ],
+   "down": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "cold": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ]
+  },
+  "-1": {
+   "up": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "flat": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "down": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "cold": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "bram_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bram_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bram_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bram_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "when": {
+    "flag": "kel_bram_way"
+   },
+   "x": "A brass compass on your shelf.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "You took his way once."
+    ]
+   }
+  },
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "kel_held",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "quay",
+   "title": "Your container is held on the quay.",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "bram",
+       "flat"
+      ],
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Bram and Teo on the quay in the morning beside a closed container.",
+     "cap": "Your container is held on the quay."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Bram’s offer",
+     "fx": {
+      "flag": "kel_bram_way",
+      "b": 5
+     },
+     "remember": "bram"
+    },
+    {
+     "t": "Take Teo’s help",
+     "fx": {
+      "flag": "kel_teo_help"
+     }
+    },
+    {
+     "t": "Wait",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "kel_turn",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "yard",
+   "title": "Bram offers to walk you through the port office.",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "bram",
+       "flat"
+      ]
+     ],
+     "shot": "Bram pours coffee under an awning in the boatyard, afternoon.",
+     "cap": "Bram offers to walk you through the port office."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Bram’s way",
+     "fx": {
+      "b": 10,
+      "slots": 2
+     }
+    },
+    {
+     "t": "Omar’s way",
+     "fx": {
+      "bk": {
+       "omar": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kel_dinner",
+   "leg": "R1",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "strand",
+   "title": "Teo makes the offer.",
+   "scene": [
+    {
+     "bg": "strand",
+     "who": [
+      [
+       "teo",
+       "up"
+      ],
+      [
+       "bram",
+       "flat"
+      ]
+     ],
+     "shot": "Teo raises a glass of tea at a long table on the sand at night, Bram watching.",
+     "cap": "Teo makes the offer."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the bet",
+     "dcost": 1000,
+     "fx": {
+      "flag": "kel_bet",
+      "bet": {
+       "stake": 5000,
+       "on": "top3"
+      }
+     }
+    },
+    {
+     "t": "Decline",
+     "fx": {
+      "b": 4
+     }
+    }
+   ],
+   "k": "teo"
+  },
+  {
+   "id": "kel_res_win",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "kel_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "bram",
+       "up"
+      ],
+      [
+       "tavi",
+       "up"
+      ]
+     ],
+     "shot": "Bram and Tavi in the boatyard at dusk, the win result on their faces.",
+     "cap": "The yard cheers.",
+     "v": [
+      {
+       "when": {
+        "ahead": "vela"
+       },
+       "cap": "The yard cheers. Vela is not cheering."
+      },
+      {
+       "when": {
+        "behind": "vela"
+       },
+       "cap": "The yard cheers. Vela waves from the quay."
+      },
+      {
+       "when": {
+        "flag": "kel_drag"
+       },
+       "cap": "The yard cheers. Tavi wants a rematch."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the gift",
+     "fx": {
+      "keep": "A brass compass"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kel_res_pod",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "kel_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "bram",
+       "up"
+      ],
+      [
+       "tavi",
+       "up"
+      ]
+     ],
+     "shot": "Bram and Tavi in the boatyard at dusk, the pod result on their faces.",
+     "cap": "A podium. Bram nods.",
+     "v": [
+      {
+       "when": {
+        "ahead": "vela"
+       },
+       "cap": "A podium. Bram nods. Vela is not cheering."
+      },
+      {
+       "when": {
+        "behind": "vela"
+       },
+       "cap": "A podium. Bram nods. Vela waves from the quay."
+      },
+      {
+       "when": {
+        "flag": "kel_drag"
+       },
+       "cap": "A podium. Bram nods. Tavi wants a rematch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kel_res_pts",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "kel_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "bram",
+       "up"
+      ],
+      [
+       "tavi",
+       "up"
+      ]
+     ],
+     "shot": "Bram and Tavi in the boatyard at dusk, the pts result on their faces.",
+     "cap": "Quiet respect. Tea.",
+     "v": [
+      {
+       "when": {
+        "ahead": "vela"
+       },
+       "cap": "Quiet respect. Tea. Vela is not cheering."
+      },
+      {
+       "when": {
+        "behind": "vela"
+       },
+       "cap": "Quiet respect. Tea. Vela waves from the quay."
+      },
+      {
+       "when": {
+        "flag": "kel_drag"
+       },
+       "cap": "Quiet respect. Tea. Tavi wants a rematch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kel_res_back",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "kel_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "bram",
+       "up"
+      ],
+      [
+       "tavi",
+       "up"
+      ]
+     ],
+     "shot": "Bram and Tavi in the boatyard at dusk, the back result on their faces.",
+     "cap": "The sea humbles everyone.",
+     "v": [
+      {
+       "when": {
+        "ahead": "vela"
+       },
+       "cap": "The sea humbles everyone. Vela is not cheering."
+      },
+      {
+       "when": {
+        "behind": "vela"
+       },
+       "cap": "The sea humbles everyone. Vela waves from the quay."
+      },
+      {
+       "when": {
+        "flag": "kel_drag"
+       },
+       "cap": "The sea humbles everyone. Tavi wants a rematch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kel_res_dnf",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "kel_res",
+   "pri": 5,
+   "at": "yard",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "bram",
+       "up"
+      ],
+      [
+       "tavi",
+       "up"
+      ]
+     ],
+     "shot": "Bram and Tavi in the boatyard at dusk, the dnf result on their faces.",
+     "cap": "Bram sends bread to the hotel.",
+     "v": [
+      {
+       "when": {
+        "ahead": "vela"
+       },
+       "cap": "Bram sends bread to the hotel. Vela is not cheering."
+      },
+      {
+       "when": {
+        "behind": "vela"
+       },
+       "cap": "Bram sends bread to the hotel. Vela waves from the quay."
+      },
+      {
+       "when": {
+        "flag": "kel_drag"
+       },
+       "cap": "Bram sends bread to the hotel. Tavi wants a rematch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kel_res_any",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "kel_res",
+   "at": "yard",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "bram",
+       "flat"
+      ]
+     ],
+     "shot": "Bram alone at the edge of the boatyard at dusk, looking at the water.",
+     "cap": "The sea keeps its own score.",
+     "v": [
+      {
+       "when": {
+        "flag": "kel_bram_way"
+       },
+       "cap": "The sea keeps its own score. You took my way."
+      },
+      {
+       "when": {
+        "flag": "kel_teo_help"
+       },
+       "cap": "Teo paid for the boat."
+      },
+      {
+       "when": {
+        "flag": "kel_bet"
+       },
+       "cap": "You took the bet. I saw."
+      },
+      {
+       "when": {
+        "flag": "kel_lise_log"
+       },
+       "cap": "Lise says you can be trusted."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

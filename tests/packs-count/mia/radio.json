@@ -1,0 +1,71 @@
+[
+ {
+  "when": {
+   "heat": 20
+  },
+  "lines": [
+   "Placeholder radio line about {mynum}.",
+   "Placeholder radio line about the {desc}."
+  ]
+ },
+ {
+  "when": {
+   "heat": 60
+  },
+  "lines": [
+   "Placeholder radio line about {mynum}."
+  ]
+ },
+ {
+  "when": {
+   "desc": true
+  },
+  "lines": [
+   "Placeholder radio line about the {desc}."
+  ]
+ },
+ {
+  "when": {
+   "res": {
+    "band": "win"
+   }
+  },
+  "lines": [
+   "Placeholder radio line about {me}."
+  ]
+ },
+ {
+  "when": {
+   "res": {
+    "band": "pod"
+   }
+  },
+  "lines": [
+   "Placeholder radio line about {me}."
+  ]
+ },
+ {
+  "when": {
+   "res": {
+    "band": "back"
+   }
+  },
+  "lines": [
+   "Placeholder radio line."
+  ]
+ },
+ {
+  "when": {
+   "flag": "mia_vote_pass"
+  },
+  "lines": [
+   "Placeholder radio line."
+  ]
+ },
+ {
+  "lines": [
+   "Placeholder radio line.",
+   "Placeholder radio line."
+  ]
+ }
+]

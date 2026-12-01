@@ -1,0 +1,921 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "bastianu_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A text before Havasu.",
+   "card": {
+    "pic": "piers",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "olb_wind",
+   "leg": "R5",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "quay",
+   "title": "Practice cancelled",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Bastianu on the quay with binoculars, Nico being towed back in through whitecaps",
+     "cap": "Placeholder: at two. Then it drops."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Bastianu on the quay with binoculars, Nico being towed back in through whitecaps",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Bastianu on the quay with binoculars, Nico being towed back in through whitecaps",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Bastianu on the quay with binoculars, Nico being towed back in through whitecaps",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Laugh at Nico",
+     "fx": {
+      "grudge": {
+       "nico": 3
+      }
+     }
+    },
+    {
+     "t": "Help pull Nico's ski up",
+     "fx": {
+      "respect": {
+       "nico": 3
+      }
+     }
+    },
+    {
+     "t": "Ask Bastianu how he knows",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "bastianu_tavolara",
+   "leg": "R5",
+   "wd": 2,
+   "slot": "e",
+   "at": "piers",
+   "label": "The pilot boat at dusk",
+   "title": "Placeholder: the wind is a person here.",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Bastianu at the wheel of the pilot boat heading out, Tavolara ahead in the late light",
+     "cap": "Placeholder: the wind is a person here."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Bastianu at the wheel of the pilot boat heading out, Tavolara ahead in the late light",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Bastianu at the wheel of the pilot boat heading out, Tavolara ahead in the late light",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Bastianu at the wheel of the pilot boat heading out, Tavolara ahead in the late light",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "olb_party",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "at": "lantern",
+   "hub": {
+    "slots": [
+     "e",
+     "n"
+    ],
+    "max": 2
+   },
+   "title": "The party on the Lantern",
+   "scene": [
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: The Lantern's aft deck at sunset, sponsors' drinks, a chef at a grill, the harbour beyond",
+     "cap": "Placeholder: the party opens."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: The Lantern's aft deck at sunset, sponsors' drinks, a chef at a grill, the harbour beyond",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: The Lantern's aft deck at sunset, sponsors' drinks, a chef at a grill, the harbour beyond",
+     "cap": "Placeholder: a short reply."
+    }
+   ]
+  },
+  {
+   "id": "olb_res_win",
+   "k": "bastianu",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "pri": 5,
+   "at": "piers",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "The town resolves: a win",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Bastianu on the pier at dusk with binoculars down, a yacht leaving the gulf far out",
+     "cap": "Placeholder: the wind respects you."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Bastianu on the pier at dusk with binoculars down, a yacht leaving the gulf far out",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Bastianu on the pier at dusk with binoculars down, a yacht leaving the gulf far out",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Bastianu on the pier at dusk with binoculars down, a yacht leaving the gulf far out",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "olb_res_pod",
+   "k": "bastianu",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "pri": 5,
+   "at": "piers",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The town resolves: a podium",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Efisio dropping a sack of mussels on the pier at dusk, grinning",
+     "cap": "Placeholder: a sack of mussels for your container.",
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Placeholder: in my sea. Next time."
+      }
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Efisio dropping a sack of mussels on the pier at dusk, grinning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Efisio dropping a sack of mussels on the pier at dusk, grinning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Efisio dropping a sack of mussels on the pier at dusk, grinning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "olb_res_pts",
+   "k": "bastianu",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "pri": 5,
+   "at": "piers",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The town resolves: points",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Marta leaning on a bollard on the pier at dusk, arms folded",
+     "cap": "Placeholder: respectable. Boring."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Marta leaning on a bollard on the pier at dusk, arms folded",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Marta leaning on a bollard on the pier at dusk, arms folded",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Marta leaning on a bollard on the pier at dusk, arms folded",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "olb_res_back",
+   "k": "bastianu",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "pri": 5,
+   "at": "piers",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "The town resolves: the back",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Bastianu at the wheel of the pilot boat at dusk, Tavolara ahead",
+     "cap": "Placeholder: Tavolara at dusk."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Bastianu at the wheel of the pilot boat at dusk, Tavolara ahead",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Bastianu at the wheel of the pilot boat at dusk, Tavolara ahead",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Bastianu at the wheel of the pilot boat at dusk, Tavolara ahead",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "olb_res_dnf",
+   "k": "bastianu",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "pri": 5,
+   "at": "piers",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The town resolves: no finish",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Efisio coiling a tow line on his work boat at dusk",
+     "cap": "Placeholder: Efisio towed you in."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ],
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Efisio coiling a tow line on his work boat at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Efisio coiling a tow line on his work boat at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Efisio coiling a tow line on his work boat at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "olb_res",
+   "k": "bastianu",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "olb_res",
+   "at": "piers",
+   "title": "The town resolves",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "bastianu",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: the old harbour piers at dusk, mussel floats in rows, the ferry lit",
+     "cap": "Placeholder: the week is over."
+    }
+   ]
+  },
+  {
+   "id": "olb_fine",
+   "ev": "travel",
+   "when": {
+    "flag": "olb_shells"
+   },
+   "title": "The fine",
+   "scene": [
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Rory holding up a small bag of shells at the airport gate, an inspector out of frame",
+     "cap": "Placeholder: shells are fined at the airport."
+    },
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Rory holding up a small bag of shells at the airport gate, an inspector out of frame",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Close-up: Rory holding up a small bag of shells at the airport gate, an inspector out of frame",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Rory holding up a small bag of shells at the airport gate, an inspector out of frame",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pay the fine",
+     "fx": {
+      "cash": -300
+     }
+    }
+   ]
+  }
+ ]
+}

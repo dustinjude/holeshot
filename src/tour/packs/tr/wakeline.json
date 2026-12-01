@@ -1,0 +1,743 @@
+[
+ {
+  "id": "tr_wake_r2",
+  "k": "quinn",
+  "leg": "R2",
+  "ev": "post",
+  "title": "Wake Line, episode one: Envelopes",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "cold"
+     ]
+    ],
+    "shot": "Camille sits for an interview in a team hotel lobby in hard daylight, unsmiling, answering someone just beside the camera.",
+    "say": [
+     [
+      "camille",
+      "Pattaya is easy water. The hard part is the people."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "ahead": "camille"
+      },
+      "say": [
+       [
+        "camille",
+        "They beat me on Sunday. Write it down. It will not happen twice."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "behind": "camille"
+      },
+      "say": [
+       [
+        "camille",
+        "I finished ahead. That is the whole interview."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "up"
+     ]
+    ],
+    "shot": "Nico lounges on a suite balcony over blue water by day, gold aviators in hand, grinning at someone off to one side.",
+    "say": [
+     [
+      "nico",
+      "I race clean. Ask anybody. Ask my father."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "nico_envelope_seen"
+      },
+      "say": [
+       [
+        "nico",
+        "Envelope? What envelope? Turn that thing off."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "ahead": "nico"
+      },
+      "say": [
+       [
+        "nico",
+        "The privateer beat me? Lucky water. Everyone gets one."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory sits on an upturned cooler in the workshop, hands black with grease, a rag over one shoulder, glancing off to one side.",
+    "say": [
+     [
+      "rory",
+      "Two of us, one ski, a budget for twelve people. Write that down too."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "throw": [
+        "obvious",
+        "outside"
+       ]
+      },
+      "say": [
+       [
+        "rory",
+        "Moto two? No comment. Ask the stewards. Actually, don't."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "res": {
+        "band": "win"
+       }
+      },
+      "say": [
+       [
+        "rory",
+        "We won. I'm going to sleep for a week. Back Tuesday."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn sits alone in the empty riders' meeting tent by day, a shoulder camera rig on the next chair, eyes on a monitor.",
+    "say": [
+     [
+      "quinn",
+      "Three riders. One plate. Somebody is lying to my camera."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "throw": [
+        "ok",
+        "obvious",
+        "outside"
+       ]
+      },
+      "say": [
+       [
+        "quinn",
+        "Three riders. One plate. And a moto two that nobody wants to explain."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_r4",
+  "k": "quinn",
+  "leg": "R4",
+  "ev": "post",
+  "title": "Wake Line, episode two: Shore Break",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "flat"
+     ]
+    ],
+    "shot": "Camille sits very straight on a team hotel lobby sofa by day, an ice pack set aside, answering someone just beside the camera.",
+    "say": [
+     [
+      "camille",
+      "My back is fine. Write fine. Spell it right."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "camille_back_sold"
+      },
+      "say": [
+       [
+        "camille",
+        "Someone sold a story about my back. I know who. So do you."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "flat"
+     ]
+    ],
+    "shot": "Nico on a suite balcony over the Atlantic by day, surf breaking below, arms folded, a thin grin aimed off to one side.",
+    "say": [
+     [
+      "nico",
+      "The surf here? Nothing. I've ridden bigger in my bath."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "nico_exposed"
+      },
+      "say": [
+       [
+        "nico",
+        "Everyone has the clip. Fine. I fell. Show the part where I got up."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "flag": "nico_covered"
+      },
+      "say": [
+       [
+        "nico",
+        "The pump failed. Pumps fail. That's all there is to say."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "down"
+     ]
+    ],
+    "shot": "Rory leans on the tool wall inside the race hauler by day, red-eyed, a coffee in hand, looking toward the open ramp.",
+    "say": [
+     [
+      "rory",
+      "A week in the hauler on four hours a night. The ski's happier than we are."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "res": {
+        "band": "dnf"
+       }
+      },
+      "say": [
+       [
+        "rory",
+        "Not our weekend. We fix it, we go again. That's the job."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "res": {
+        "band": [
+         "win",
+         "pod"
+        ]
+       }
+      },
+      "say": [
+       [
+        "rory",
+        "Daytona, a truck, a trailer and a podium. I'll take it."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn in the riders' meeting tent by day, sand on the floor, the shoulder rig on the next chair, one hand raised mid-sentence.",
+    "say": [
+     [
+      "quinn",
+      "Daytona: the surf, the trucks, and a paddock that talks too much."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "dab_walt_film"
+      },
+      "say": [
+       [
+        "quinn",
+        "This week's episode ends at a motel by the beach. Give what you can."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_r7",
+  "k": "quinn",
+  "leg": "R7",
+  "ev": "post",
+  "title": "Wake Line, episode three: The Villain",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "down"
+     ]
+    ],
+    "shot": "Camille in the team hotel lobby by day, lake light through the glass, one hand pressed to the small of the back, looking away.",
+    "say": [
+     [
+      "camille",
+      "Toba hurt. I don't want to talk about Toba."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "camille_back_helped"
+      },
+      "say": [
+       [
+        "camille",
+        "Somebody stayed with me in the med tent. I won't say who. They know."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "behind": "camille"
+      },
+      "say": [
+       [
+        "camille",
+        "I was hurt and I still finished ahead. Put that in your episode."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "cold"
+     ]
+    ],
+    "shot": "Nico on a suite balcony over a green caldera lake by day, no grin at all, staring out at the water.",
+    "say": [
+     [
+      "nico",
+      "Nobody broke. Nobody. Look at the results."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "nico_lesson"
+      },
+      "say": [
+       [
+        "nico",
+        "Someone taught me to ride rough water this week. Don't air that."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "flag": "nico_broke"
+      },
+      "say": [
+       [
+        "nico",
+        "Ask me about my father one more time and this is over."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory sits in the open doorway of the container workshop by day, the lake and pines behind, wiping down a pump with a rag.",
+    "say": [
+     [
+      "rory",
+      "Furthest from home all year. Hardest water too. We're still here."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "res": {
+        "band": "win"
+       }
+      },
+      "say": [
+       [
+        "rory",
+        "We won on the hardest water of the year. I'm not crying. It's the smoke."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "cold"
+     ]
+    ],
+    "shot": "Quinn alone in the riders' meeting tent by day, the camera rig in the lap, eyes fixed on its small screen.",
+    "say": [
+     [
+      "quinn",
+      "The network asked me for a villain. This week, they got one."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "quinn_buried"
+      },
+      "say": [
+       [
+        "quinn",
+        "The network asked me for a villain. I gave them the water instead."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_r8",
+  "k": "quinn",
+  "leg": "R8",
+  "ev": "post",
+  "title": "Wake Line, episode four: Home Water",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "up"
+     ]
+    ],
+    "shot": "Camille in a Miami team hotel lobby by day, palms bent outside after the storm, almost smiling at someone off to one side.",
+    "say": [
+     [
+      "camille",
+      "Miami was loud. The storm, the crowd, all of it. I liked it."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "mia_inv_camille"
+      },
+      "say": [
+       [
+        "camille",
+        "A family fed me in a carport after the storm. I lost the race anyway. Worth it."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "down"
+     ]
+    ],
+    "shot": "Nico on a high balcony over Biscayne Bay by day, turning a heavy gold watch over in one hand, eyes on the water.",
+    "say": [
+     [
+      "nico",
+      "Home round. My father's grandstand. My father's town."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "nico_cut"
+      },
+      "say": [
+       [
+        "nico",
+        "My father cut me off this week. Best thing he ever did for my riding."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "flag": "nico_free"
+      },
+      "say": [
+       [
+        "nico",
+        "I race for me now. It feels lighter. It feels terrible."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
+    "shot": "Rory in Bay 7 by day under fluorescent tubes, the box fan turning, the ski on its stand behind, grinning off to one side.",
+    "say": [
+     [
+      "rory",
+      "Bay 7. The fan still squeaks. We're still here."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "rory_partner"
+      },
+      "say": [
+       [
+        "rory",
+        "Partner. Not crew. Put that in the episode, Quinn."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "up"
+     ]
+    ],
+    "shot": "Quinn in the riders' meeting tent at the home round by day, storm debris outside, laughing at someone off to one side.",
+    "say": [
+     [
+      "quinn",
+      "A home round, a storm and a vote. I couldn't have written it."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "mia_vote_fail"
+      },
+      "say": [
+       [
+        "quinn",
+        "They raced it in St. Petersburg in the end. The Basin will have to wait."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_epi",
+  "k": "quinn",
+  "leg": "EPI",
+  "title": "Wake Line, the finale: The End of the Dock",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "flat"
+     ]
+    ],
+    "shot": "Camille in a quiet hotel lobby in winter daylight, a plain sweater, hair down, answering someone just beside the camera.",
+    "say": [
+     [
+      "camille",
+      "The season is over. The back is not. Next year I want the plate."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "champ": true
+      },
+      "say": [
+       [
+        "camille",
+        "{mynum} has the plate. I will take it back. Enjoy it for one year."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "flat"
+     ]
+    ],
+    "shot": "Nico on a small balcony over grey winter water by day, no gold at all, a plain white tee, looking out at the water.",
+    "say": [
+     [
+      "nico",
+      "Next season I start over. Same number. New money."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "nico_free"
+      },
+      "say": [
+       [
+        "nico",
+        "No father, no money, no envelopes. Just a ski. Turns out I can ride."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "hauler",
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
+    "shot": "Rory sits on the fold-down bench inside the race hauler by day, the ski on its stand behind, two coffees on the bench.",
+    "say": [
+     [
+      "rory",
+      "Twenty-four hundred miles to finish a season. We'd do it again."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "champ": true
+      },
+      "say": [
+       [
+        "rory",
+        "Plate One. On our wall. I keep walking past it to check."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn in the empty riders' meeting tent in winter light, the camera rig switched off on the next chair, looking down at it.",
+    "say": [
+     [
+      "quinn",
+      "Every season ends. The footage doesn't."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "tr_boyd_fell"
+      },
+      "say": [
+       [
+        "quinn",
+        "A man on a stilt house fell this year. That's the next film."
+       ]
+      ]
+     },
+     {
+      "when": {
+       "flag": "quinn_buried"
+      },
+      "say": [
+       [
+        "quinn",
+        "I burned one drive this year. Best thing I never aired."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

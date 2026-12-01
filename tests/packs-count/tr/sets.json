@@ -1,0 +1,70 @@
+{
+ "gate": {
+  "n": "Airport gate",
+  "p": "Floor-to-ceiling glass, a parked jet in hard light, rows of empty seats, one race helmet bag on a seat.",
+  "pn": "Sodium apron lights, the jet wing reflecting, a cleaning cart, the departures board out of focus."
+ },
+ "plane": {
+  "n": "Plane window",
+  "p": "A wing over cloud, the sea far below.",
+  "pn": "A wing light blinking over a city grid of lights."
+ },
+ "crewmotel": {
+  "n": "Crew motel",
+  "p": "Two beds with plain covers seen from the door, a box air conditioner, a wetsuit drying over the shower rail, a gear bag open on the floor.",
+  "pn": "The room lit by the parking lot light through blinds, a phone charging on the nightstand."
+ },
+ "teamhotel": {
+  "n": "Team hotel",
+  "p": "A marble lobby with a revolving door, a race canopy folded by a luggage cart.",
+  "pn": "The lobby bar in amber light, a riders kit bag by the lift."
+ },
+ "niceplace": {
+  "n": "The nice place",
+  "p": "A balcony with two chairs over blue water, linen curtains, a fruit bowl.",
+  "pn": "The balcony at night, black water with distant boat lights, two glasses on the rail."
+ },
+ "hallway": {
+  "n": "Hotel hallway",
+  "p": "Patterned carpet, doors without readable numbers, a room-service tray.",
+  "pn": "The same hallway at one in the morning, a fire-exit glow, one door ajar with warm light."
+ },
+ "hauler": {
+  "n": "Race hauler",
+  "p": "Tool walls, the ski on its stand, a fold-down bench, a coffee maker, a cooler, stickers with no logos.",
+  "pn": "The dome light on, rain streaking the small window.",
+  "v": {
+   "storm": "Water sheeting off the open ramp, lightning over a paddock of canopies."
+  }
+ },
+ "box": {
+  "n": "Container workshop",
+  "p": "A plain steel container with both doors swung wide, a tarp awning, the ski on its stand, a workbench, a folded cot, a cooler, a fan.",
+  "pn": "A work lamp hanging inside, the cot unfolded, moths at the lamp, the paddock dark.",
+  "v": {
+   "storm": "Rain drumming on the steel roof, water sheeting off the awning, lightning over the canopies."
+  }
+ },
+ "truckcab": {
+  "n": "Truck cab",
+  "p": "A dashboard, a long straight highway, palms or desert through the windscreen.",
+  "pn": "The same cab at night, headlights on a white line, a gas-station canopy ahead."
+ },
+ "meeting": {
+  "n": "Riders meeting tent",
+  "p": "A white tent, plastic chairs in rows, a whiteboard with a hand-drawn course, a fan."
+ },
+ "techbay": {
+  "n": "Tech bay",
+  "p": "A covered bay, a ski on a stand with its hood off, a clipboard, a sound meter on a tripod."
+ },
+ "pontoon": {
+  "n": "Start pontoon",
+  "p": "Bare handlebars, gloved hands on the stern below frame, eleven skis along the line, the first buoy far ahead."
+ },
+ "medtent": {
+  "n": "Med tent",
+  "p": "A cot, an ice chest, a pressure cuff on a hook, the race visible through the open flap.",
+  "pn": "Work lights, the paddock quiet behind."
+ }
+}

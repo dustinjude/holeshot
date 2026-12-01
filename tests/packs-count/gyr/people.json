@@ -1,0 +1,279 @@
+{
+ "gergo": {
+  "n": "Gergő",
+  "full": "Szalai Gergő",
+  "age": 28,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "A factory-shift racer who can't get Friday off.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Stocky, pale skin with a sunburnt neck, buzzed fair hair, tired blue eyes",
+  "wear": {
+   "usual": "factory overalls tied at the waist over a grey tee, steel-toed boots",
+   "race": "a race suit with blank panels"
+  },
+  "sched": [
+   [
+    "factory",
+    22,
+    30,
+    {
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "zamoly",
+    7,
+    13,
+    {}
+   ],
+   [
+    "langos",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "erzsi": 2,
+   "lili": 1,
+   "bence": 1
+  },
+  "guest": {
+   "name": "SZALAI",
+   "num": 14,
+   "hull": "#4a6b3a",
+   "trim": "#f4c430",
+   "launch": 1.04,
+   "corner": 1.02,
+   "chopR": 1
+  }
+ },
+ "erzsi": {
+  "n": "Erzsi",
+  "full": "Tóth Erzsi",
+  "age": 60,
+  "g": "she",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "fear",
+  "role": "Runs the lángos stand on the lawn.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Round, rosy pale skin, sharp blue eyes, flour on her forearms",
+  "wear": {
+   "usual": "a flowered headscarf, a striped apron over a cotton dress"
+  },
+  "sched": [
+   [
+    "paddockbar",
+    22,
+    23,
+    {
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "langos",
+    8,
+    25,
+    {}
+   ]
+  ],
+  "ties": {
+   "lili": 2,
+   "gergo": 2,
+   "alex": 1,
+   "bence": 1
+  }
+ },
+ "alex": {
+  "n": "Alex",
+  "full": "Molnár Alex",
+  "age": 32,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "rom": 1,
+  "town": "heart",
+  "dz": "thrill",
+  "style": "avoidant",
+  "tones": {
+   "love": [
+    "wild",
+    "honest"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "role": "A storm-chasing meteorologist who works the race's weather desk.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": {
+   "m": "lean, pale skin with freckles, curly brown hair, a short beard, hazel eyes",
+   "w": "lean, pale skin with freckles, curly brown hair tied up, hazel eyes"
+  },
+  "wear": {
+   "usual": "a rain shell, a lanyard of weather-station keys, a tablet with radar on it"
+  },
+  "sched": [
+   [
+    "oldtown",
+    18,
+    23,
+    {
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "zamoly",
+    8,
+    17,
+    {}
+   ]
+  ],
+  "ties": {
+   "erzsi": 1,
+   "bence": 1
+  }
+ },
+ "bence": {
+  "n": "Kozma",
+  "full": "Kozma Bence",
+  "age": 40,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "Runs the paddock bar.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Broad, pale skin, a shaved head, tattooed forearms",
+  "wear": {
+   "usual": "a black shirt, a bar towel on the shoulder"
+  },
+  "sched": [
+   [
+    "paddockbar",
+    15,
+    27,
+    {}
+   ]
+  ],
+  "ties": {
+   "teo": 2,
+   "alex": 1,
+   "erzsi": 1
+  }
+ },
+ "lili": {
+  "n": "Lili",
+  "full": "Varga Lili",
+  "age": 21,
+  "g": "she",
+  "rom": 0,
+  "town": "helper",
+  "dz": "fear",
+  "shield": [
+   "romance",
+   "nightlife",
+   "betting",
+   "crime"
+  ],
+  "role": "The star of the U23 class, a professional athlete.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "a professional athlete: strong shoulders, fair skin, fair hair in a tight low bun, a steady, determined face",
+  "wear": {
+   "usual": "a team jacket with blank panels over a race top, a race number pinned on"
+  },
+  "sched": [
+   [
+    "langos",
+    12,
+    14,
+    {}
+   ],
+   [
+    "zamoly",
+    7,
+    18,
+    {}
+   ]
+  ],
+  "ties": {
+   "erzsi": 2,
+   "gergo": 1
+  }
+ }
+}

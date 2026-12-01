@@ -1,0 +1,616 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "flat": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "down": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "cold": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ]
+  },
+  "1": {
+   "up": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "flat": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "down": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "cold": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ]
+  },
+  "2": {
+   "up": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "flat": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "down": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "cold": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ]
+  },
+  "3": {
+   "up": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ],
+   "flat": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "down": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "cold": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "flat": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "down": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "cold": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "vela_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "vela_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "vela_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "vela_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   },
+   "when": {
+    "noflag": "tr_boyd_fell"
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "vela_meet",
+   "leg": "R1",
+   "wd": 5,
+   "slot": "m",
+   "fixed": true,
+   "at": "meeting",
+   "title": "The riders’ meeting",
+   "scene": [
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "vela",
+       "cold"
+      ]
+     ],
+     "shot": "Vela stands at the back of a riders’ tent in the morning, arms folded.",
+     "say": [
+      [
+       "vela",
+       "You rode a lake to fourth in the world. Interesting."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Fourth. And you?",
+     "tone": "bold",
+     "fx": {
+      "grudge": {
+       "vela": 2
+      },
+      "respect": {
+       "vela": 2
+      }
+     }
+    },
+    {
+     "t": "Say nothing",
+     "fx": {
+      "respect": {
+       "vela": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vela_pools",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "e",
+   "at": "@pits",
+   "label": "The press scrum",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "vela",
+       "flat"
+      ]
+     ],
+     "shot": "Vela at the paddock rail in the evening, a microphone pushed toward the camera.",
+     "cap": "Vela calls the course a swimming pool."
+    }
+   ],
+   "ch": [
+    {
+     "t": "See you in the deep end",
+     "fx": {
+      "grudge": {
+       "vela": 4
+      },
+      "fol": 500
+     }
+    },
+    {
+     "t": "Ask me after moto 2",
+     "fx": {
+      "respect": {
+       "vela": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vela_dark",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "n",
+   "at": "teamhotel",
+   "arc": "dark",
+   "label": "The hotel bar",
+   "scene": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "vela",
+       "down"
+      ]
+     ],
+     "shot": "Vela alone at a hotel table at night, an ice pack on the lower back.",
+     "cap": "Vela does not look up."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with Vela",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Leave it",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "vela_title",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "at": "teamhotel",
+   "arc": "gesture",
+   "limit": "night",
+   "label": "The hallway",
+   "when": {
+    "romnx": 2,
+    "luckk": [
+     "vela",
+     null
+    ]
+   },
+   "scene": [
+    {
+     "bg": "hallway",
+     "who": [
+      [
+       "vela",
+       "up"
+      ]
+     ],
+     "shot": "Vela leans in a hotel hallway at night, a key card in one hand.",
+     "say": [
+      [
+       "vela",
+       "You rode for the title. Not for me. Good."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Lean in",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 10,
+      "rom": 2
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vela",
+         "up"
+        ]
+       ],
+       "cap": "Close."
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true,
+       "cap": "The door closes."
+      },
+      {
+       "kind": "black",
+       "cap": "Later."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "vela",
+         "flat"
+        ]
+       ],
+       "cap": "Two coffees. Vela is already dressed."
+      }
+     ]
+    },
+    {
+     "t": "Say good night",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "vela_leak_confront",
+    "scene": [
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "vela",
+        "cold"
+       ]
+      ],
+      "shot": "Vela in a hotel lobby, phone held up toward the camera.",
+      "say": [
+       [
+        "vela",
+        "Explain this."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Confess",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "Lie",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -5
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "vela",
+      "down"
+     ]
+    ],
+    "shot": "Vela sits on the arm of a lobby chair, looking away.",
+    "cap": "A long silence."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "vela",
+       "flat"
+      ]
+     ],
+     "shot": "Vela nods once in the lobby, unconvinced.",
+     "cap": "For now."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "vela",
+       "cold"
+      ]
+     ],
+     "shot": "Vela turns away toward the lifts.",
+     "cap": "Vela walks."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "vela",
+      "down"
+     ]
+    ],
+    "shot": "Vela rubs the bridge of the nose in the lobby.",
+    "cap": "A moment. Fine."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "vela",
+      "cold"
+     ]
+    ],
+    "shot": "An empty lobby chair, a cup left on the table.",
+    "cap": "Gone."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "kel:quay",
+   "who": [
+    [
+     "vela",
+     "up"
+    ]
+   ],
+   "shot": "Vela at the end of a stone quay at dusk, smiling.",
+   "cap": "Two plates on one wall."
+  }
+ ],
+ "dates": [
+  {
+   "id": "vela_d_cafe",
+   "plan": "kel_cafe",
+   "when": {
+    "c": "kel"
+   },
+   "scene": [
+    {
+     "bg": "kel:cafe",
+     "who": [
+      [
+       "vela",
+       "up"
+      ]
+     ],
+     "shot": "Vela at a harbour cafe table under lanterns, evening, half a smile.",
+     "cap": "Vela picked the table."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Order for two",
+     "tone": "bold",
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "Talk about the course",
+     "fx": {
+      "respect": {
+       "vela": 1
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

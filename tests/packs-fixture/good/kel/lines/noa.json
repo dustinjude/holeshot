@@ -1,0 +1,582 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "flat": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "down": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ],
+   "cold": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later."
+   ]
+  },
+  "1": {
+   "up": [
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ],
+   "flat": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "down": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "cold": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ]
+  },
+  "2": {
+   "up": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later."
+   ],
+   "flat": [
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ],
+   "down": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "cold": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ]
+  },
+  "3": {
+   "up": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "flat": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "down": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "cold": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "flat": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ],
+   "down": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later."
+   ],
+   "cold": [
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "noa_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "noa_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "noa_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "noa_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  },
+  {
+   "x": "A text at Christmas.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  },
+  {
+   "x": "A photo on the wall.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  },
+  {
+   "x": "A number on a napkin.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  },
+  {
+   "x": "A seat saved at the final.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "noa_meet",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "e",
+   "at": "quay",
+   "label": "The pilot",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "noa",
+       "flat"
+      ]
+     ],
+     "shot": "Noa checks a tide table on the quay in the evening, glasses pushed up.",
+     "cap": "Noa reads the tide like a book."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask about the tide",
+     "tone": "honest",
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "Nod and go",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "noa_recuse",
+   "in": "vela_meet",
+   "scene": [
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "noa",
+       "flat"
+      ]
+     ],
+     "shot": "Noa hands a clipboard to a colleague at the back of the tent.",
+     "cap": "Noa steps away from your tech."
+    }
+   ]
+  },
+  {
+   "id": "noa_night",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "n",
+   "at": "strand",
+   "label": "The strand at night",
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "strand",
+     "who": [
+      [
+       "noa",
+       "up"
+      ]
+     ],
+     "shot": "Noa sits by a dying fire on the sand at night, shoes off.",
+     "say": [
+      [
+       "noa",
+       "Stay. Or don’t. Up to you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "heart": true,
+     "tone": "cool",
+     "fx": {
+      "sp": 8,
+      "flag": "hv_noa"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "noa",
+         "up"
+        ]
+       ],
+       "cap": "Close."
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true,
+       "cap": "The fire goes out."
+      },
+      {
+       "kind": "black",
+       "cap": "Morning."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "noa",
+         "flat"
+        ]
+       ],
+       "cap": "Two coffees on the sand."
+      }
+     ]
+    },
+    {
+     "t": "Walk back to the hotel",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "noa_drive",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "at": "quay",
+   "label": "The last evening",
+   "when": {
+    "flag": "hv_noa"
+   },
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "noa",
+       "up"
+      ]
+     ],
+     "shot": "Noa leans on a bollard at the end of the quay at night.",
+     "cap": "See you at the final."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Promise",
+     "fx": {
+      "sp": 2
+     }
+    },
+    {
+     "t": "Say nothing",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "noa_d_cafe",
+   "plan": "kel_cafe",
+   "scene": [
+    {
+     "bg": "cafe",
+     "who": [
+      [
+       "noa",
+       "up"
+      ]
+     ],
+     "shot": "Noa laughs across a cafe table under lanterns, evening.",
+     "cap": "Dinner by the water."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Talk about hulls",
+     "tone": "honest",
+     "fx": {
+      "sp": 4
+     }
+    },
+    {
+     "t": "Talk about racing",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "noa_t_clean",
+   "text": "Clean ride.",
+   "opts": [
+    {
+     "t": "Thank you",
+     "fx": {
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "dock": [
+  {
+   "bg": "kel:quay",
+   "who": [
+    [
+     "noa",
+     "up"
+    ]
+   ],
+   "shot": "Noa at the end of a stone quay at dusk, a sketchbook under one arm.",
+   "cap": "You came."
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Another town, same water."
+   ],
+   "flat": [
+    "Morning."
+   ],
+   "down": [
+    "Long day."
+   ],
+   "cold": [
+    "Not now."
+   ]
+  },
+  "chats": [
+   {
+    "id": "noa_f_road",
+    "ask": "Ask about the road",
+    "line": "I like hotels more than I thought.",
+    "opts": [
+     {
+      "t": "Laugh",
+      "fx": {
+       "b": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "noa_f_home",
+    "ask": "Ask about home",
+    "line": "The harbour runs without me. Strange.",
+    "opts": [
+     {
+      "t": "Listen",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "You won. Of course."
+   ],
+   "pod": [
+    "Good ride."
+   ],
+   "pts": [
+    "Points."
+   ],
+   "back": [
+    "Bad water."
+   ],
+   "dnf": [
+    "Are you all right?"
+   ],
+   "crash": [
+    "Sit. Breathe."
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {}
+   ],
+   [
+    "teamhotel",
+    18,
+    24,
+    {}
+   ]
+  ]
+ }
+}

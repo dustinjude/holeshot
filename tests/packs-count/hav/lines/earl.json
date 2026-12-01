@@ -1,0 +1,376 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "earl_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "earl_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "earl_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "earl_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "His lap on video at year end.",
+   "card": {
+    "pic": "rvpark",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hav_vintage",
+   "leg": "R9",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "rvpark",
+   "title": "Earl's vintage ski",
+   "scene": [
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "up"
+      ],
+      [
+       "tamsin",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Earl beside a 1980s stand-up ski on its stand under the palo verde, Tamsin with a radio",
+     "cap": "Placeholder: Earl's rebuild, or Tamsin's walk-through."
+    },
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "up"
+      ],
+      [
+       "tamsin",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Earl beside a 1980s stand-up ski on its stand under the palo verde, Tamsin with a radio",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Earl beside a 1980s stand-up ski on its stand under the palo verde, Tamsin with a radio",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Earl beside a 1980s stand-up ski on its stand under the palo verde, Tamsin with a radio",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Earl's rebuild",
+     "fx": {
+      "flag": "hav_earl_ski",
+      "b": 10,
+      "xp": {
+       "wrench": 20
+      }
+     }
+    },
+    {
+     "t": "Tamsin's walk-through",
+     "fx": {
+      "flag": "hav_walk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hav_earl",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "m",
+   "fixed": true,
+   "at": "coppercove",
+   "title": "Earl's lap",
+   "scene": [
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Earl on his vintage stand-up on morning glass, the paddock lined along the sand",
+     "cap": "Placeholder: one lap, at half speed."
+    },
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Earl on his vintage stand-up on morning glass, the paddock lined along the sand",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Earl on his vintage stand-up on morning glass, the paddock lined along the sand",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Earl on his vintage stand-up on morning glass, the paddock lined along the sand",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ride beside him",
+     "fx": {
+      "b": 6,
+      "pmood": 10
+     }
+    }
+   ]
+  }
+ ]
+}

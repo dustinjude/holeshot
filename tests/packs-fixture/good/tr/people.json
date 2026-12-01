@@ -1,0 +1,191 @@
+{
+ "vela": {
+  "n": "Vela",
+  "full": "Vela Duran",
+  "age": 29,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "tour": true,
+  "ri": 10,
+  "style": "volatile",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "wild"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "role": "works team rider and the defending sea champion",
+  "v": "Few words, precise, dry.",
+  "know": [
+   "Learned on a borrowed ski.",
+   "The back is failing.",
+   "Wants a school."
+  ],
+  "cold": "Polite contempt.",
+  "mood": {
+   "up": "Amused.",
+   "flat": "Watchful.",
+   "down": "Tired.",
+   "cold": "Silent."
+  },
+  "look": {
+   "m": "lean, close-cropped fair hair, grey eyes, a thin scar on the chin",
+   "w": "lean, short fair hair, grey eyes, a thin scar on the chin"
+  },
+  "wear": {
+   "usual": "a navy blazer over a plain white tee",
+   "race": "a silver race suit with blank panels"
+  },
+  "gear": "A silver and petrol race suit with blank panels and a white helmet.",
+  "ski": "A silver race ski with petrol trim and the number 11.",
+  "sched": [
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": "road",
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": "road",
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@beach",
+    13,
+    17,
+    {
+     "leg": "road",
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    18,
+    24,
+    {
+     "leg": "road"
+    }
+   ]
+  ]
+ },
+ "cruz": {
+  "n": "Cruz",
+  "full": "Cruz Ortega",
+  "age": 41,
+  "g": "he",
+  "rom": 0,
+  "trav": true,
+  "dz": "proud",
+  "role": "crew chief",
+  "v": "Short, warm, practical.",
+  "know": [
+   "Grew up in a boatyard.",
+   "Owes money.",
+   "Wants a shop."
+  ],
+  "cold": "Quiet.",
+  "mood": {
+   "up": "Grinning.",
+   "flat": "Busy.",
+   "down": "Worried.",
+   "cold": "Flat."
+  },
+  "look": "broad shoulders, brown skin, a grey beard, oil on the hands",
+  "wear": {
+   "usual": "a work shirt and shorts"
+  },
+  "sched": [
+   [
+    "box",
+    7,
+    20,
+    {
+     "leg": "abroad"
+    }
+   ],
+   [
+    "@shop",
+    7,
+    20,
+    {}
+   ],
+   [
+    "crewmotel",
+    20,
+    24,
+    {}
+   ]
+  ]
+ },
+ "teo": {
+  "n": "Teo",
+  "full": "Teo Barros",
+  "age": 50,
+  "g": "he",
+  "rom": 0,
+  "dz": "cold",
+  "role": "freight forwarder",
+  "v": "Warm and sorry and always prepared.",
+  "know": [
+   "Ships everyone.",
+   "Works for the book.",
+   "Keeps a list."
+  ],
+  "cold": "Smiles anyway.",
+  "mood": {
+   "up": "Charming.",
+   "flat": "Polite.",
+   "down": "Patient.",
+   "cold": "Smooth."
+  },
+  "look": "a neat grey beard, olive skin, rimless glasses",
+  "wear": {
+   "usual": "a linen suit with no tie"
+  },
+  "sched": [
+   [
+    "teamhotel",
+    18,
+    24,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": "road"
+    }
+   ]
+  ]
+ }
+}

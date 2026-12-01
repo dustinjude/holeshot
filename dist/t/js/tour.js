@@ -8,7 +8,7 @@ root.appendChild(document.getElementById("tourT").content.cloneNode(true));
 const HS=window.HS;
 const $=id=>root.getElementById(id);
 // The hash of every content pack, filled in by the build, so a changed pack is fetched fresh.
-const PACKV={};
+const PACKV={"tr":"f71cbfb32b","mia":"690c22b866","epi":"d839d2d9ee"};
 
 // Saved settings go through try/catch, because localStorage can throw in a private window or with site data blocked.
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};

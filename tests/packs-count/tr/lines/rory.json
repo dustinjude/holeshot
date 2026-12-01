@@ -1,0 +1,1263 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "rory_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ]
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "rory_sheet",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "a",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 1 of rory sheet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 2 of rory sheet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 3 of rory sheet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 4 of rory sheet.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "rory_heat",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "a",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the paddock, frame 1 of rory heat.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the paddock, frame 2 of rory heat.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the paddock, frame 3 of rory heat.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the paddock, frame 4 of rory heat.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "forfeit": true,
+      "flag": "rory_doha_hosp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_claim",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": 1,
+   "slot": "m",
+   "in": "pat_claim",
+   "scene": [
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the water, frame 1 of rory claim.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the water, frame 2 of rory claim.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "rory_rig",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R4",
+   "ev": "travel",
+   "scene": [
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the truck cab, frame 1 of rory rig.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the truck cab, frame 2 of rory rig.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the truck cab, frame 3 of rory rig.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the truck cab, frame 4 of rory rig.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_offer_you",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "mia:bay7",
+   "when": {
+    "seen": "marisa_offer"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 1 of rory offer you.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 2 of rory offer you.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 3 of rory offer you.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 4 of rory offer you.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_lit",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "ev": "between",
+   "once": true,
+   "scene": [
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the med tent, frame 1 of rory lit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the med tent, frame 2 of rory lit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the med tent, frame 3 of rory lit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the med tent, frame 4 of rory lit.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "rory_storm",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 6,
+   "slot": "n",
+   "at": "box",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 1 of rory storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 2 of rory storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 3 of rory storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 4 of rory storm.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 15,
+      "rom": 1
+     },
+     "then": [
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "bg": "box",
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "shot": "Rory at the container workshop the next morning, changing plugs, not meeting the lens.",
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_offer",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "e",
+   "at": "@shop",
+   "arc": "dark",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "down"
+      ],
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Rory and Marisa at the workshop, frame 1 of rory offer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "down"
+      ],
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Rory and Marisa at the workshop, frame 2 of rory offer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "down"
+      ],
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Rory and Marisa at the workshop, frame 3 of rory offer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "down"
+      ],
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Rory and Marisa at the workshop, frame 4 of rory offer.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "rory_northwake"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_canopy",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "n",
+   "at": "box",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 1 of rory canopy.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 2 of rory canopy.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 3 of rory canopy.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the container workshop, frame 4 of rory canopy.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "sp": 8
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_shutters",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "n",
+   "at": "mia:bay7",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 1 of rory shutters.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 2 of rory shutters.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 3 of rory shutters.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 4 of rory shutters.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 8
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "rory_partner",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "n",
+   "at": "mia:bay7",
+   "arc": "gesture",
+   "limit": "night",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 1 of rory partner.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 2 of rory partner.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 3 of rory partner.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory at the bay7, frame 4 of rory partner.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "rom": 2
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "rory",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "worklamp",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "rory_partner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_sabotage",
+   "k": "rory",
+   "title": "Placeholder title.",
+   "ev": "pre",
+   "when": {
+    "t": 60
+   },
+   "scene": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory at the workshop, frame 1 of rory sabotage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory at the workshop, frame 2 of rory sabotage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory at the workshop, frame 3 of rory sabotage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory at the workshop, frame 4 of rory sabotage.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "rory_leak",
+    "k": "rory",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory at the workshop, frame 1 of rory leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory at the workshop, frame 2 of rory leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory at the workshop, frame 3 of rory leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory at the workshop, frame 4 of rory leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "down"
+     ]
+    ],
+    "shot": "Rory at the workshop, frame 1 of rory leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory at the workshop, frame 1 of rory leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory at the workshop, frame 1 of rory leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "down"
+     ]
+    ],
+    "shot": "Rory at the workshop, frame 1 of rory leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "cold"
+     ]
+    ],
+    "shot": "Rory at the workshop, frame 1 of rory leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "rory",
+     "up"
+    ]
+   ],
+   "shot": "Rory at the enddock, night, frame 1 of rory dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ]
+}

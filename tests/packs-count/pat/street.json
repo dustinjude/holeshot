@@ -1,0 +1,157 @@
+[
+ {
+  "id": "pat_st_anthem",
+  "at": "market",
+  "slot": "e",
+  "scene": [
+   {
+    "bg": "market",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Wide shot: The night market frozen at six, everyone standing still, Rory mid-bite",
+    "cap": "Placeholder: the anthem plays."
+   },
+   {
+    "bg": "market",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Medium shot: The night market frozen at six, everyone standing still, Rory mid-bite",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stand still",
+    "fx": {
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "pat_st_baht",
+  "at": "paddock",
+  "scene": [
+   {
+    "bg": "paddock",
+    "who": [],
+    "shot": "Wide shot: A banknote caught against a sandal on the beach road",
+    "cap": "Placeholder: a banknote blows under your foot."
+   },
+   {
+    "bg": "paddock",
+    "who": [],
+    "shot": "Medium shot: A banknote caught against a sandal on the beach road",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Pick it up without stepping on it",
+    "fx": {
+     "bk": {
+      "mee": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "pat_st_songthaew",
+  "at": "pier",
+  "scene": [
+   {
+    "bg": "pier",
+    "who": [],
+    "shot": "Wide shot: The back of an open pickup taxi on the way to the pier, a family on the benches",
+    "cap": "Placeholder: knees to knees."
+   },
+   {
+    "bg": "pier",
+    "who": [],
+    "shot": "Medium shot: The back of an open pickup taxi on the way to the pier, a family on the benches",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Laugh",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "pat_st_soda",
+  "at": "spirit",
+  "scene": [
+   {
+    "bg": "spirit",
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
+    "shot": "Wide shot: Red soda bottles with straws at the spirit house, Rory eyeing one",
+    "cap": "Placeholder: can {he:rory} drink one?"
+   },
+   {
+    "bg": "spirit",
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
+    "shot": "Medium shot: Red soda bottles with straws at the spirit house, Rory eyeing one",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "No.",
+    "fx": {
+     "bk": {
+      "mee": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "pat_st_sunset",
+  "at": "paddock",
+  "scene": [
+   {
+    "bg": "paddock",
+    "who": [],
+    "shot": "Wide shot: Gold light behind the course buoys at six, riders stopped on the sand",
+    "cap": "Placeholder: every rider stops to look."
+   },
+   {
+    "bg": "paddock",
+    "who": [],
+    "shot": "Medium shot: Gold light behind the course buoys at six, riders stopped on the sand",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Post it",
+    "fx": {
+     "fol": 1000
+    }
+   }
+  ]
+ }
+]

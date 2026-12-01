@@ -1,0 +1,279 @@
+{
+ "deroy": {
+  "n": "Deroy",
+  "full": "Deroy Whitlock",
+  "age": 55,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "Stingray-boat captain who scouts the reef line and hosts the North Sound sprint.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Dark-brown skin, grey stubble, strong forearms, sunglasses pushed up",
+  "wear": {
+   "usual": "a salt-white cap, a faded tee, bare feet on the deck"
+  },
+  "sched": [
+   [
+    "camp",
+    12,
+    20,
+    {
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "gtbar",
+    18,
+    21,
+    {
+     "wd": [
+      1,
+      2,
+      5
+     ]
+    }
+   ],
+   [
+    "sound",
+    7,
+    16,
+    {}
+   ]
+  ],
+  "ties": {
+   "verna": 2,
+   "jody": 2,
+   "marlon": 2,
+   "clive": 1
+  }
+ },
+ "verna": {
+  "n": "Verna",
+  "full": "Verna Tatum",
+  "age": 68,
+  "g": "she",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "Matriarch of a family that has held its Easter spot on this beach for decades.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Dark-brown skin, reading glasses on a cord",
+  "wear": {
+   "usual": "a wide sun hat, a flowered apron over a church dress, a barbecue fork in one hand"
+  },
+  "sched": [
+   [
+    "camp",
+    6,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "marlon": 3,
+   "deroy": 2,
+   "jody": 1,
+   "clive": 1
+  }
+ },
+ "jody": {
+  "n": "Jody",
+  "full": "Jody Halloran",
+  "age": 33,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "rom": 1,
+  "town": "heart",
+  "dz": "thrill",
+  "style": "secure",
+  "tones": {
+   "love": [
+    "bold",
+    "honest"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "role": "A dive instructor who crews the safety boat at the East End checkpoint on race day.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": {
+   "m": "dark-brown skin, short locs, a trimmed beard",
+   "w": "dark-brown skin, a shaved head, small gold studs"
+  },
+  "wear": {
+   "usual": "a red safety-crew vest without logos over a rash guard, a dive watch"
+  },
+  "sched": [
+   [
+    "eastend",
+    6,
+    16,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "gtbar",
+    21,
+    23,
+    {
+     "wd": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "eastend",
+    7,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "deroy": 2,
+   "verna": 1,
+   "marlon": 1
+  }
+ },
+ "clive": {
+  "n": "Clive",
+  "full": "Clive Abernathy",
+  "age": 49,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "A visiting trust-company director; your sponsor’s banker.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Pale English skin pink from the sun, thinning sandy hair, sweat on the upper lip",
+  "wear": {
+   "usual": "a pale linen suit, a pink tie, a panama hat"
+  },
+  "sched": [
+   [
+    "lantern",
+    21,
+    26,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "gtbar",
+    17,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "teo": 2
+  }
+ },
+ "marlon": {
+  "n": "Marlon",
+  "full": "Marlon Tatum",
+  "age": 26,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "Verna's grandson; a fuel runner for the race.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Wiry, dark-brown skin",
+  "wear": {
+   "usual": "a cap on backwards, a rash guard, board shorts, a fuel-stained rag in the back pocket"
+  },
+  "sched": [
+   [
+    "sevenmile",
+    7,
+    17,
+    {}
+   ],
+   [
+    "camp",
+    18,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "verna": 3,
+   "deroy": 2
+  }
+ }
+}

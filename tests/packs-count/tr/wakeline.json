@@ -1,0 +1,306 @@
+[
+ {
+  "id": "tr_wake_r2",
+  "k": "quinn",
+  "leg": "R2",
+  "ev": "post",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "flat"
+     ]
+    ],
+    "shot": "Camille talking to the lens at the team hotel, Wake Line episode after R2, head 1.",
+    "cap": "Placeholder line.",
+    "v": [
+     {
+      "when": {
+       "flag": "nico_envelope_seen"
+      },
+      "cap": "Placeholder line."
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "flat"
+     ]
+    ],
+    "shot": "Nico talking to the lens at the suite balcony, Wake Line episode after R2, head 2.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory talking to the lens at the workshop, Wake Line episode after R2, head 3.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn talking to the lens at the meeting tent, Wake Line episode after R2, head 4.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_r4",
+  "k": "quinn",
+  "leg": "R4",
+  "ev": "post",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "flat"
+     ]
+    ],
+    "shot": "Camille talking to the lens at the team hotel, Wake Line episode after R4, head 1.",
+    "cap": "Placeholder line.",
+    "v": [
+     {
+      "when": {
+       "flag": "camille_back_sold"
+      },
+      "cap": "Placeholder line."
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "flat"
+     ]
+    ],
+    "shot": "Nico talking to the lens at the suite balcony, Wake Line episode after R4, head 2.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory talking to the lens at the workshop, Wake Line episode after R4, head 3.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn talking to the lens at the meeting tent, Wake Line episode after R4, head 4.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_r7",
+  "k": "quinn",
+  "leg": "R7",
+  "ev": "post",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "flat"
+     ]
+    ],
+    "shot": "Camille talking to the lens at the team hotel, Wake Line episode after R7, head 1.",
+    "cap": "Placeholder line.",
+    "v": [
+     {
+      "when": {
+       "flag": "quinn_buried"
+      },
+      "cap": "Placeholder line."
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "flat"
+     ]
+    ],
+    "shot": "Nico talking to the lens at the suite balcony, Wake Line episode after R7, head 2.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory talking to the lens at the workshop, Wake Line episode after R7, head 3.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn talking to the lens at the meeting tent, Wake Line episode after R7, head 4.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_r8",
+  "k": "quinn",
+  "leg": "R8",
+  "ev": "post",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "flat"
+     ]
+    ],
+    "shot": "Camille talking to the lens at the team hotel, Wake Line episode after R8, head 1.",
+    "cap": "Placeholder line.",
+    "v": [
+     {
+      "when": {
+       "flag": "nico_cut"
+      },
+      "cap": "Placeholder line."
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "flat"
+     ]
+    ],
+    "shot": "Nico talking to the lens at the suite balcony, Wake Line episode after R8, head 2.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory talking to the lens at the workshop, Wake Line episode after R8, head 3.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn talking to the lens at the meeting tent, Wake Line episode after R8, head 4.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ {
+  "id": "tr_wake_epi",
+  "k": "quinn",
+  "leg": "EPI",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "flat"
+     ]
+    ],
+    "shot": "Camille talking to the lens at the team hotel, Wake Line episode after EPI, head 1.",
+    "cap": "Placeholder line.",
+    "v": [
+     {
+      "when": {
+       "flag": "quinn_buried"
+      },
+      "cap": "Placeholder line."
+     }
+    ]
+   },
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "nico",
+      "flat"
+     ]
+    ],
+    "shot": "Nico talking to the lens at the suite balcony, Wake Line episode after EPI, head 2.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "hauler",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory talking to the lens at the workshop, Wake Line episode after EPI, head 3.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "meeting",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Quinn talking to the lens at the meeting tent, Wake Line episode after EPI, head 4.",
+    "cap": "Placeholder line."
+   }
+  ]
+ }
+]

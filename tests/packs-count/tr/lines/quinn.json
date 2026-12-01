@@ -1,0 +1,909 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "quinn_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "quinn_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "quinn_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "quinn_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ]
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "lenscap",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "lenscap",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "lenscap",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "lenscap",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "quinn_release",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "e",
+   "at": "@pits",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 1 of quinn release.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 2 of quinn release.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 3 of quinn release.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 4 of quinn release.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "quinn_head",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": [
+    "road",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "a",
+   "ev": "post",
+   "rep": "leg",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 1 of quinn head.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "quinn_envelope",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": 5,
+   "slot": "n",
+   "in": "pat_show",
+   "scene": [
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the party, frame 1 of quinn envelope.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the party, frame 2 of quinn envelope.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "quinn_ep2",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "at": "@bar",
+   "when": {
+    "flag": "camille_back_sold"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "quinn",
+       "cold"
+      ]
+     ],
+     "shot": "Quinn at the bar, frame 1 of quinn ep2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "quinn",
+       "cold"
+      ]
+     ],
+     "shot": "Quinn at the bar, frame 2 of quinn ep2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "quinn",
+       "cold"
+      ]
+     ],
+     "shot": "Quinn at the bar, frame 3 of quinn ep2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "quinn",
+       "cold"
+      ]
+     ],
+     "shot": "Quinn at the bar, frame 4 of quinn ep2.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "quinn_villain",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 3,
+   "slot": "n",
+   "at": "teamhotel",
+   "arc": "dark",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the team hotel, frame 1 of quinn villain.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the team hotel, frame 2 of quinn villain.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the team hotel, frame 3 of quinn villain.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the team hotel, frame 4 of quinn villain.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "quinn_buried"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "quinn_burn",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "e",
+   "at": "@pits",
+   "arc": "gesture",
+   "limit": "night",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 1 of quinn burn.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 2 of quinn burn.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 3 of quinn burn.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 4 of quinn burn.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "flag": "quinn_buried"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "quinn",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "lenscap",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "quinn",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "quinn_buried"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quinn_burn_r7",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "n",
+   "at": "@pits",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 1 of quinn burn r7.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 2 of quinn burn r7.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 3 of quinn burn r7.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "shot": "Quinn at the paddock, frame 4 of quinn burn r7.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "quinn_buried"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quinn_finale",
+   "k": "quinn",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "a",
+   "in": "hav_shore",
+   "scene": [
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the beach, frame 1 of quinn finale.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the beach, frame 2 of quinn finale.",
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "quinn_leak",
+    "k": "quinn",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "quinn",
+        "cold"
+       ]
+      ],
+      "shot": "Quinn at the team hotel, frame 1 of quinn leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "quinn",
+        "cold"
+       ]
+      ],
+      "shot": "Quinn at the team hotel, frame 2 of quinn leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "quinn",
+        "cold"
+       ]
+      ],
+      "shot": "Quinn at the team hotel, frame 3 of quinn leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "quinn",
+        "cold"
+       ]
+      ],
+      "shot": "Quinn at the team hotel, frame 4 of quinn leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "quinn",
+      "down"
+     ]
+    ],
+    "shot": "Quinn at the team hotel, frame 1 of quinn leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Quinn at the team hotel, frame 1 of quinn leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "quinn",
+       "cold"
+      ]
+     ],
+     "shot": "Quinn at the team hotel, frame 1 of quinn leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "quinn",
+      "down"
+     ]
+    ],
+    "shot": "Quinn at the team hotel, frame 1 of quinn leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "quinn",
+      "cold"
+     ]
+    ],
+    "shot": "Quinn at the team hotel, frame 1 of quinn leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "quinn",
+     "up"
+    ]
+   ],
+   "shot": "Quinn at the enddock, night, frame 1 of quinn dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ]
+}

@@ -1,0 +1,722 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "dutch_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A photo of the lake at dawn.",
+   "card": {
+    "pic": "guideboat",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hav_wind",
+   "leg": "R9",
+   "wd": 2,
+   "slot": "a",
+   "at": "guideboat",
+   "label": "The hour the wind comes",
+   "title": "Placeholder: the wind comes at a quarter past two.",
+   "scene": [
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dutch at the tiller of his boat on glass, one finger pointing at the far ridge",
+     "cap": "Placeholder: the wind comes at a quarter past two."
+    },
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dutch at the tiller of his boat on glass, one finger pointing at the far ridge",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dutch at the tiller of his boat on glass, one finger pointing at the far ridge",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dutch at the tiller of his boat on glass, one finger pointing at the far ridge",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Note it",
+     "fx": {
+      "flag": "hav_wind_known",
+      "edge": {
+       "turn": 0.005
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hav_res_both",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "hav_res",
+   "pri": 9,
+   "at": "enddock",
+   "when": {
+    "champ": true,
+    "crown": "win"
+   },
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dutch on the dock in the gold evening, hat pushed back, almost smiling",
+     "cap": "Placeholder: both. Huh. Don't get used to it."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dutch on the dock in the gold evening, hat pushed back, almost smiling",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dutch on the dock in the gold evening, hat pushed back, almost smiling",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dutch on the dock in the gold evening, hat pushed back, almost smiling",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "hav_res_plate",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "hav_res",
+   "pri": 8,
+   "at": "enddock",
+   "when": {
+    "champ": true
+   },
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dutch leaning on a dock post in the gold evening, arms folded",
+     "cap": "Placeholder: one's the year. The other's one day."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dutch leaning on a dock post in the gold evening, arms folded",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dutch leaning on a dock post in the gold evening, arms folded",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dutch leaning on a dock post in the gold evening, arms folded",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "hav_res_crown",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "hav_res",
+   "pri": 7,
+   "at": "enddock",
+   "when": {
+    "crown": "win"
+   },
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dutch looking out over the lake from the dock, polarised glasses on a cord",
+     "cap": "Placeholder: which one counts? Ask me in ten years."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dutch looking out over the lake from the dock, polarised glasses on a cord",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dutch looking out over the lake from the dock, polarised glasses on a cord",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dutch looking out over the lake from the dock, polarised glasses on a cord",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "hav_res_pod",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "hav_res",
+   "pri": 5,
+   "at": "enddock",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dutch tapping a wristwatch on the dock, the wind on the water behind",
+     "cap": "Placeholder: wind came at two-fifteen. You knew."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dutch tapping a wristwatch on the dock, the wind on the water behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dutch tapping a wristwatch on the dock, the wind on the water behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dutch tapping a wristwatch on the dock, the wind on the water behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "hav_res_pts",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "hav_res",
+   "pri": 4,
+   "at": "enddock",
+   "when": {
+    "res": {
+     "band": [
+      "pts",
+      "back"
+     ]
+    }
+   },
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dutch coiling a line on the dock, the lake flat and gold",
+     "cap": "Placeholder: the lake doesn't care."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dutch coiling a line on the dock, the lake flat and gold",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dutch coiling a line on the dock, the lake flat and gold",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dutch coiling a line on the dock, the lake flat and gold",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "hav_res_dnf",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "hav_res",
+   "pri": 3,
+   "at": "enddock",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dutch's boat towing a ski in toward the dock at evening, nobody talking",
+     "cap": "Placeholder: Dutch towed you in."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dutch's boat towing a ski in toward the dock at evening, nobody talking",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dutch's boat towing a ski in toward the dock at evening, nobody talking",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dutch's boat towing a ski in toward the dock at evening, nobody talking",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "hav_res",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "hav_res",
+   "at": "enddock",
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: the long dock in the gold evening, Dutch a small figure at the shore end",
+     "cap": "Placeholder: the lake."
+    }
+   ]
+  },
+  {
+   "id": "hav_shore",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "a",
+   "ev": "post",
+   "title": "The walk along the shore",
+   "scene": [
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: The shore path from the podium toward the long dock in late afternoon light, Rory a step behind",
+     "cap": "Placeholder: you walk toward the dock."
+    },
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: The shore path from the podium toward the long dock in late afternoon light, Rory a step behind",
+     "cap": "Placeholder: the scene goes on."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "ton_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ton_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ton_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ton_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Wins the support cup.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Rides next year.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "At Havasu as a privateer.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "pat_market",
+   "leg": "R2",
+   "wd": 2,
+   "slot": "e",
+   "at": "market",
+   "label": "The night market with Ton",
+   "title": "Placeholder: his father's crash in 1998.",
+   "scene": [
+    {
+     "bg": "market",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Ton on a plastic stool under bare bulbs at the night market, grill smoke behind",
+     "cap": "Placeholder: his father's crash in 1998."
+    },
+    {
+     "bg": "market",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Ton on a plastic stool under bare bulbs at the night market, grill smoke behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "market",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Ton on a plastic stool under bare bulbs at the night market, grill smoke behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "market",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Ton on a plastic stool under bare bulbs at the night market, grill smoke behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask to see the ski",
+     "fx": {
+      "b": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "pat_ton",
+   "leg": "R2",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The match race",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "flat"
+      ],
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Ton astride his father's rebuilt ski in the shallows, Mee holding his stern",
+     "cap": "Placeholder: the loser buys dinner."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "flat"
+      ],
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Ton astride his father's rebuilt ski in the shallows, Mee holding his stern",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Ton astride his father's rebuilt ski in the shallows, Mee holding his stern",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Ton astride his father's rebuilt ski in the shallows, Mee holding his stern",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "vs": "ton"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ton_final",
+   "leg": "R2",
+   "wd": 6,
+   "slot": "m",
+   "at": "paddock",
+   "label": "Ton's final",
+   "title": "Placeholder: hold my stern?",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Ton on the support-class start line at dawn, gloves on, jaw set",
+     "cap": "Placeholder: hold my stern?"
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Ton on the support-class start line at dawn, gloves on, jaw set",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Ton on the support-class start line at dawn, gloves on, jaw set",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Ton on the support-class start line at dawn, gloves on, jaw set",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold his stern",
+     "fx": {
+      "b": 10
+     }
+    },
+    {
+     "t": "Wish him luck",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "flat": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "down": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "cold": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ]
+  },
+  "1": {
+   "up": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "flat": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "down": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "cold": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ]
+  },
+  "2": {
+   "up": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "flat": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "down": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "cold": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ]
+  },
+  "3": {
+   "up": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "flat": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "down": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "cold": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "flat": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "down": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "cold": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "lise_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "lise_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "lise_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lise_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "kel_log",
+   "leg": "R1",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "hotel",
+   "title": "Lise shows you the visitor log.",
+   "scene": [
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "lise",
+       "flat"
+      ]
+     ],
+     "shot": "Lise closes the front desk at night and turns a ledger toward the camera.",
+     "cap": "Lise shows you the visitor log."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank Lise",
+     "fx": {
+      "t": 6,
+      "flag": "kel_lise_log"
+     }
+    },
+    {
+     "t": "Ask for more",
+     "fx": {
+      "t": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "lise_feast",
+   "in": "kel_feast",
+   "scene": [
+    {
+     "bg": "strand",
+     "who": [
+      [
+       "lise",
+       "flat"
+      ]
+     ],
+     "shot": "Lise stands apart from the fires with a cup of tea.",
+     "cap": "Lise is off duty, almost."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep Lise company",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  }
+ ]
+}

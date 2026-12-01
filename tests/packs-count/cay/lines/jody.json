@@ -1,0 +1,887 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "jody_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jody_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jody_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jody_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A clean fling.",
+   "card": {
+    "pic": "eastend",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Heartbreak.",
+   "card": {
+    "pic": "eastend",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Follows you.",
+   "card": {
+    "pic": "eastend",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "See you at Havasu.",
+   "card": {
+    "pic": "eastend",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "It was a con.",
+   "card": {
+    "pic": "eastend",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "dock": [
+  {
+   "bg": "cay:eastend",
+   "who": [
+    [
+     "jody",
+     "up"
+    ]
+   ],
+   "shot": "Medium shot: Jody remembered at eastend at dusk, months later, glad to see you",
+   "cap": "Placeholder: you came."
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Placeholder: another town."
+   ],
+   "flat": [
+    "Placeholder: morning."
+   ],
+   "down": [
+    "Placeholder: long day."
+   ],
+   "cold": [
+    "Placeholder: not now."
+   ]
+  },
+  "chats": [
+   {
+    "id": "jody_f_road",
+    "ask": "Ask about the road",
+    "line": "Placeholder: the road.",
+    "opts": [
+     {
+      "t": "Laugh",
+      "fx": {
+       "b": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "jody_f_home",
+    "ask": "Ask about home",
+    "line": "Placeholder: home.",
+    "opts": [
+     {
+      "t": "Listen",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "Placeholder: you won."
+   ],
+   "pod": [
+    "Placeholder: a podium."
+   ],
+   "pts": [
+    "Placeholder: points."
+   ],
+   "back": [
+    "Placeholder: a bad day."
+   ],
+   "dnf": [
+    "Placeholder: which part?"
+   ],
+   "crash": [
+    "Placeholder: are you hurt?"
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {}
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {}
+   ],
+   [
+    "@bar",
+    21,
+    24,
+    {}
+   ]
+  ]
+ },
+ "texts": [
+  {
+   "id": "jody_t_clean",
+   "text": "Placeholder: clean ride.",
+   "opts": [
+    {
+     "t": "Thank you",
+     "fx": {
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "jody_meet",
+   "leg": "R3",
+   "wd": 1,
+   "slot": "e",
+   "at": "eastend",
+   "label": "The dive shack",
+   "title": "Placeholder: you came all the way to East End?",
+   "scene": [
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Jody rinsing a regulator outside the dive shack on the ironshore, the blowhole behind",
+     "cap": "Placeholder: you came all the way to East End?"
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Jody rinsing a regulator outside the dive shack on the ironshore, the blowhole behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Jody rinsing a regulator outside the dive shack on the ironshore, the blowhole behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Jody rinsing a regulator outside the dive shack on the ironshore, the blowhole behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Be bold",
+     "fx": {
+      "sp": 3
+     },
+     "tone": "bold"
+    },
+    {
+     "t": "Be honest",
+     "fx": {
+      "sp": 3
+     },
+     "tone": "honest"
+    },
+    {
+     "t": "Just say hello",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "jody_bar",
+   "leg": "R3",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "at": "gtbar",
+   "label": "The beach bar again",
+   "title": "Placeholder: this place again.",
+   "scene": [
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Jody choosing a corner table at the bar again, the harbour lit beyond",
+     "cap": "Placeholder: this place again."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Jody choosing a corner table at the bar again, the harbour lit beyond",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Jody choosing a corner table at the bar again, the harbour lit beyond",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Jody choosing a corner table at the bar again, the harbour lit beyond",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Why here again?",
+     "fx": {
+      "flag": "cay_jody_asked"
+     }
+    },
+    {
+     "t": "Order",
+     "fx": {
+      "flag": "cay_jody_con"
+     }
+    }
+   ]
+  },
+  {
+   "id": "jody_big",
+   "leg": "R3",
+   "wd": 5,
+   "slot": "n",
+   "at": "eastend",
+   "label": "The ironshore at night",
+   "limit": "night",
+   "title": "Placeholder: stay?",
+   "scene": [
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Jody sitting on the black ironshore under stars, the safety boat on its mooring",
+     "cap": "Placeholder: stay?"
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Jody sitting on the black ironshore under stars, the safety boat on its mooring",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Jody sitting on the black ironshore under stars, the safety boat on its mooring",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Jody sitting on the black ironshore under stars, the safety boat on its mooring",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "fx": {
+      "sp": 8
+     },
+     "heart": true,
+     "need": {
+      "sp": 55
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jody",
+         "up"
+        ]
+       ]
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder: the night."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "jody",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder: two coffees in the morning."
+      }
+     ]
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "jody_last",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "at": "eastend",
+   "label": "The last night",
+   "title": "Placeholder: the week ends.",
+   "scene": [
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Jody packing dive gear into the shack at night, one light on",
+     "cap": "Placeholder: the week ends."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Jody packing dive gear into the shack at night, one light on",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Jody packing dive gear into the shack at night, one light on",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Jody packing dive gear into the shack at night, one light on",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "A clean goodbye",
+     "fx": {
+      "flag": "cay_jody_memory"
+     }
+    },
+    {
+     "t": "Promise Havasu",
+     "fx": {
+      "flag": "hv_jody"
+     }
+    },
+    {
+     "t": "Ask Jody to follow",
+     "fx": {
+      "trav": 1
+     },
+     "need": {
+      "b": 50,
+      "sp": 60
+     }
+    },
+    {
+     "t": "Walk away",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "jody_d_dive",
+   "plan": "cay_dive",
+   "scene": [
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Jody surfacing beside the dive boat at East End, sunset on the ironshore",
+     "cap": "Placeholder: East End at sunset."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Jody surfacing beside the dive boat at East End, sunset on the ironshore",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Jody surfacing beside the dive boat at East End, sunset on the ironshore",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Jody surfacing beside the dive boat at East End, sunset on the ironshore",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "eastend",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Jody surfacing beside the dive boat at East End, sunset on the ironshore",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Go deeper",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "bold"
+    },
+    {
+     "t": "Stay shallow",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jody_d_camp",
+   "plan": "cay_camp",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "jody",
+       "up"
+      ],
+      [
+       "verna",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Jody at a folding table at the camp, Verna pointing a barbecue fork at Jody",
+     "cap": "Placeholder: Verna asks Jody's intentions."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "jody",
+       "up"
+      ],
+      [
+       "verna",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Jody at a folding table at the camp, Verna pointing a barbecue fork at Jody",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "jody",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Jody at a folding table at the camp, Verna pointing a barbecue fork at Jody",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Jody at a folding table at the camp, Verna pointing a barbecue fork at Jody",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "flat"
+      ]
+     ],
+     "shot": "Side view: Jody at a folding table at the camp, Verna pointing a barbecue fork at Jody",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Answer for both of you",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "honest"
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  }
+ ]
+}

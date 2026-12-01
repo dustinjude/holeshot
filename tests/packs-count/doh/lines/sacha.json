@@ -1,0 +1,734 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "sacha_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sacha_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sacha_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sacha_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A clean fling.",
+   "card": {
+    "pic": "dhows",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Heartbreak.",
+   "card": {
+    "pic": "dhows",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Follows you.",
+   "card": {
+    "pic": "dhows",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "See you at Havasu.",
+   "card": {
+    "pic": "dhows",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "It was a con.",
+   "card": {
+    "pic": "dhows",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "dock": [
+  {
+   "bg": "doh:quay",
+   "who": [
+    [
+     "sacha",
+     "up"
+    ]
+   ],
+   "shot": "Medium shot: Sacha remembered at quay at dusk, months later, glad to see you",
+   "cap": "Placeholder: you came."
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Placeholder: another town."
+   ],
+   "flat": [
+    "Placeholder: morning."
+   ],
+   "down": [
+    "Placeholder: long day."
+   ],
+   "cold": [
+    "Placeholder: not now."
+   ]
+  },
+  "chats": [
+   {
+    "id": "sacha_f_road",
+    "ask": "Ask about the road",
+    "line": "Placeholder: the road.",
+    "opts": [
+     {
+      "t": "Laugh",
+      "fx": {
+       "b": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "sacha_f_home",
+    "ask": "Ask about home",
+    "line": "Placeholder: home.",
+    "opts": [
+     {
+      "t": "Listen",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "Placeholder: you won."
+   ],
+   "pod": [
+    "Placeholder: a podium."
+   ],
+   "pts": [
+    "Placeholder: points."
+   ],
+   "back": [
+    "Placeholder: a bad day."
+   ],
+   "dnf": [
+    "Placeholder: which part?"
+   ],
+   "crash": [
+    "Placeholder: are you hurt?"
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {}
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {}
+   ],
+   [
+    "@bar",
+    21,
+    24,
+    {}
+   ]
+  ]
+ },
+ "texts": [
+  {
+   "id": "sacha_t_clean",
+   "text": "Placeholder: clean ride.",
+   "opts": [
+    {
+     "t": "Thank you",
+     "fx": {
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "sacha_precheck",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "e",
+   "at": "quay",
+   "label": "The pre-check",
+   "title": "Placeholder: your tolerances are acceptable.",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Sacha checking the hull number on your ski twice with a clipboard, work lights coming on",
+     "cap": "Placeholder: your tolerances are acceptable."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Sacha checking the hull number on your ski twice with a clipboard, work lights coming on",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Sacha checking the hull number on your ski twice with a clipboard, work lights coming on",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Sacha checking the hull number on your ski twice with a clipboard, work lights coming on",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Be honest",
+     "fx": {
+      "sp": 3
+     },
+     "tone": "honest"
+    },
+    {
+     "t": "Play it cool",
+     "fx": {
+      "sp": 2
+     },
+     "tone": "cool"
+    },
+    {
+     "t": "Just answer",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "sacha_recuse",
+   "in": "camille_meet",
+   "when": {
+    "sp": 20
+   },
+   "fx": {
+    "flag": "doh_sacha_recused"
+   },
+   "scene": [
+    {
+     "bg": "techbay",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Sacha handing a clipboard to a colleague in the tech bay, looking at you",
+     "cap": "Placeholder: a colleague takes your tech."
+    },
+    {
+     "bg": "techbay",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Sacha handing a clipboard to a colleague in the tech bay, looking at you",
+     "cap": "Placeholder: the scene goes on."
+    }
+   ]
+  },
+  {
+   "id": "sacha_map",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "e",
+   "at": "souq",
+   "label": "Dinner questions",
+   "title": "Placeholder: and your ECU map?",
+   "scene": [
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Sacha across a low table in the market lanes, lanterns, a notebook open",
+     "cap": "Placeholder: and your ECU map?"
+    },
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Sacha across a low table in the market lanes, lanterns, a notebook open",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Sacha across a low table in the market lanes, lanterns, a notebook open",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Sacha across a low table in the market lanes, lanterns, a notebook open",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Why do you want to know?",
+     "fx": {
+      "flag": "doh_sacha_asked"
+     }
+    },
+    {
+     "t": "Tell Sacha",
+     "fx": {
+      "flag": "doh_sacha_con"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sacha_drive",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "at": "dhows",
+   "label": "The Corniche at night",
+   "title": "Placeholder: a red light, once.",
+   "scene": [
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Sacha at the wheel on the Corniche at night, the towers lit, one hand on the gear stick",
+     "cap": "Placeholder: a red light, once."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Sacha at the wheel on the Corniche at night, the towers lit, one hand on the gear stick",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Sacha at the wheel on the Corniche at night, the towers lit, one hand on the gear stick",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Sacha at the wheel on the Corniche at night, the towers lit, one hand on the gear stick",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the hand",
+     "fx": {
+      "sp": 6,
+      "flag": "doh_sacha_memory"
+     },
+     "heart": true
+    },
+    {
+     "t": "Promise Havasu",
+     "fx": {
+      "flag": "hv_sacha"
+     }
+    },
+    {
+     "t": "Ask Sacha to follow",
+     "fx": {
+      "trav": 1
+     },
+     "need": {
+      "b": 50,
+      "sp": 60
+     }
+    },
+    {
+     "t": "Say goodbye",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "sacha_d_souq",
+   "plan": "doh_souq",
+   "scene": [
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Sacha laughing over grilled bread at a lantern-lit table in the market lanes",
+     "cap": "Placeholder: dinner in the lanes."
+    },
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Sacha laughing over grilled bread at a lantern-lit table in the market lanes",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Sacha laughing over grilled bread at a lantern-lit table in the market lanes",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Sacha laughing over grilled bread at a lantern-lit table in the market lanes",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "souq",
+     "who": [
+      [
+       "sacha",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Sacha laughing over grilled bread at a lantern-lit table in the market lanes",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Talk about hulls",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "honest"
+    },
+    {
+     "t": "Talk about racing",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  }
+ ]
+}

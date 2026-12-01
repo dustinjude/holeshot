@@ -1,0 +1,706 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "yanet_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yanet_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yanet_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yanet_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "yanet_clause",
+   "k": "yanet",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "a",
+   "in": "rory_sheet",
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "yanet_invoices",
+   "k": "yanet",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 1 of yanet invoices.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 2 of yanet invoices.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 3 of yanet invoices.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 4 of yanet invoices.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_yanet_knows"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "t": -5
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "yanet_school",
+   "k": "yanet",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "slot": "e",
+   "at": "casa",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "up"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 1 of yanet school.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "up"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 2 of yanet school.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "up"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 3 of yanet school.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "up"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 4 of yanet school.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_yanet_school"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "yanet_confront",
+   "k": "yanet",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": [
+    3,
+    4
+   ],
+   "slot": "e",
+   "at": "bay7",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the bay7, frame 1 of yanet confront.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the bay7, frame 2 of yanet confront.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the bay7, frame 3 of yanet confront.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the bay7, frame 4 of yanet confront.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yanet_storm",
+   "k": "yanet",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "e",
+   "at": "casa",
+   "when": {
+    "flag": "mia_duel"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 1 of yanet storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 2 of yanet storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 3 of yanet storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet at the casa, frame 4 of yanet storm.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "yanet_brito",
+   "k": "yanet",
+   "leg": "R4",
+   "wd": 3,
+   "slot": "e",
+   "remote": true,
+   "when": {
+    "bars": 2
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "yanet",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yanet_shoebox",
+   "k": "yanet",
+   "leg": "R6",
+   "wd": 6,
+   "slot": "m",
+   "remote": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "yanet",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_yanet_buried"
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "yanet_hook",
+   "k": "yanet",
+   "text": "Placeholder text.",
+   "leg": "L0",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yanet_vote",
+   "k": "yanet",
+   "text": "Placeholder text.",
+   "leg": "R8",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yanet_t_neglect",
+   "k": "yanet",
+   "text": "Placeholder text.",
+   "leg": "R8",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

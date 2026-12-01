@@ -1,0 +1,191 @@
+{
+ "site": {
+  "win": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "pod": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "pts": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "back": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "dnf": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "calledout": [
+   "Placeholder headline for {me}."
+  ],
+  "kiss": [
+   "Placeholder headline for {me}."
+  ],
+  "crash": [
+   "Placeholder headline for {me}."
+  ],
+  "throw": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "throwreview": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "run": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "desc": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "heat": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "case": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "raid": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "pinched": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ]
+ },
+ "town": {
+  "win": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "pod": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "pts": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "back": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "dnf": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "calledout": [
+   "Placeholder headline for {me}."
+  ],
+  "kiss": [
+   "Placeholder headline for {me}."
+  ],
+  "crash": [
+   "Placeholder headline for {me}."
+  ],
+  "throw": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "throwreview": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "run": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "desc": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "heat": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "case": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "raid": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "pinched": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ]
+ },
+ "tide": {
+  "win": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "pod": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "pts": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "back": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "dnf": [
+   "Placeholder headline for {me}.",
+   "Placeholder headline."
+  ],
+  "calledout": [
+   "Placeholder headline for {me}."
+  ],
+  "kiss": [
+   "Placeholder headline for {me}."
+  ],
+  "crash": [
+   "Placeholder headline for {me}."
+  ],
+  "throw": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "throwreview": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "run": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "desc": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "heat": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "case": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "raid": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ],
+  "pinched": [
+   "Placeholder headline about {mynum}.",
+   "Placeholder headline about the {desc}."
+  ]
+ }
+}

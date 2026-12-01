@@ -1,0 +1,135 @@
+{
+ "c": "kel",
+ "n": "Kelso Bay",
+ "country": "Portugal",
+ "accent": "#c9c2b6",
+ "trophy": "The Harbour Cup",
+ "world": "A present-day harbour town: a stone quay, fishing boats, white houses up a hill.",
+ "allow": [
+  "Kelso Bay",
+  "the quay"
+ ],
+ "deny": [
+  "Harbour Hotel Group"
+ ],
+ "limit": "normal",
+ "crime": false,
+ "drink": [
+  "bar"
+ ],
+ "places": {
+  "quay": {
+   "n": "the quay paddock",
+   "kind": "pits",
+   "roles": [
+    "pits"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "venue": true,
+   "p": "Ski trailers and white canopies on a stone quay, flat water.",
+   "pn": "Work lights on the canopies, the basin black.",
+   "acts": [
+    "kel_a_practice"
+   ]
+  },
+  "hotel": {
+   "n": "the harbour hotel",
+   "kind": "hotel",
+   "roles": [
+    "stay"
+   ],
+   "lodge": "teamhotel",
+   "p": "A tiled hotel lobby with tall plants.",
+   "pn": "The lobby at midnight, low light."
+  },
+  "cafe": {
+   "n": "the harbour cafe",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "p": "Small tables under an awning by the water.",
+   "pn": "Lanterns over the tables, the water dark."
+  },
+  "bar": {
+   "n": "the hotel bar",
+   "kind": "bar",
+   "roles": [
+    "bar"
+   ],
+   "dim": 1,
+   "pn": "A low-lit lounge with a long bar, nobody in focus."
+  },
+  "strand": {
+   "n": "the strand",
+   "kind": "beach",
+   "roles": [
+    "beach",
+    "water",
+    "party"
+   ],
+   "p": "A long sand beach with boats pulled up.",
+   "pn": "Fires on the sand, the boats dark shapes."
+  },
+  "yard": {
+   "n": "the boatyard",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "p": "A gravel yard with hulls on cradles and a slipway.",
+   "pn": "One floodlight on a half-built hull."
+  }
+ },
+ "ev": {
+  "quay": {
+   "race": "Canopies, flags with no logos, buoys out on the basin."
+  }
+ },
+ "acts": [
+  {
+   "id": "kel_a_practice",
+   "at": "quay",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {
+  "kel_cafe": {
+   "label": "Dinner at the harbour cafe",
+   "at": "cafe",
+   "slot": "e",
+   "cost": 60,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "obrigado"
+  ],
+  "check": true
+ }
+}

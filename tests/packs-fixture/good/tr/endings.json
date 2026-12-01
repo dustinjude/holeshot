@@ -1,0 +1,29 @@
+{
+ "dock": [
+  {
+   "bg": "pontoon",
+   "who": [],
+   "shot": "An empty start pontoon at dusk, the lake calm.",
+   "cap": "The end of the dock."
+  }
+ ],
+ "noche": [
+  {
+   "id": "tr_noche",
+   "scene": [
+    {
+     "bg": "mia:casa",
+     "who": [],
+     "shot": "A long table set for dinner under string lights.",
+     "cap": "Christmas Eve."
+    }
+   ]
+  }
+ ],
+ "next": [
+  {
+   "id": "tr_next_one",
+   "text": "New season. Same plate?"
+  }
+ ]
+}

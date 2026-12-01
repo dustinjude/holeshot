@@ -1,0 +1,168 @@
+{
+ "c": "gyr",
+ "n": "Győr",
+ "country": "Hungary",
+ "accent": "#f4c430",
+ "trophy": "The Rába Cup",
+ "world": "Present-day Győr and Győrzámoly, Hungary: baroque pastel façades with corner balconies, the cathedral hill where the rivers meet, a clear-green quarry lake with lawns, parasols and a lángos stand, poplar windbreaks, sunflower and maize plains, summer thunderheads building over the fields.",
+ "allow": [
+  "Győr",
+  "Győrzámoly",
+  "Hungary",
+  "the Danube",
+  "the Mosoni-Duna",
+  "the Rába",
+  "the Szigetköz"
+ ],
+ "deny": [],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "paddockbar",
+  "langos"
+ ],
+ "places": {
+  "zamoly": {
+   "n": "Zámoly Beach paddock",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach",
+    "stay"
+   ],
+   "o": [
+    6,
+    21
+   ],
+   "venue": true,
+   "p": "Canopies on lawns by clear-green water, parasols, poplars along the far bank, a gravel beach",
+   "pn": "Paddock lights reflected flat in the lake, a thunderhead lit from inside far off",
+   "acts": [
+    "gyr_a_practice"
+   ]
+  },
+  "langos": {
+   "n": "Erzsi's lángos stand",
+   "kind": "eat",
+   "roles": [
+    "eat",
+    "party"
+   ],
+   "o": [
+    9,
+    25
+   ],
+   "p": "A wooden stand with a striped awning, picnic tables, a smell you can see",
+   "pn": "String lights over the lawn, a small stage for the lakeside party"
+  },
+  "oldtown": {
+   "n": "The baroque old town",
+   "kind": "town",
+   "roles": [],
+   "o": [
+    0,
+    24
+   ],
+   "p": "Pastel façades with corner balconies, a cobbled square, the cathedral hill",
+   "pn": "Lamplit cobbles, a church floodlit"
+  },
+  "bridge": {
+   "n": "The confluence by the bridge",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    6,
+    22
+   ],
+   "p": "Where the rivers meet under a steel bridge; stone quays; green water swirling",
+   "pn": "The bridge's lamps on moving water"
+  },
+  "paddockbar": {
+   "n": "Kozma's paddock bar",
+   "kind": "bar",
+   "roles": [
+    "bar"
+   ],
+   "o": [
+    16,
+    26
+   ],
+   "dim": 1,
+   "pn": "A shipping-container bar with a fold-down counter, football on a screen with no readable graphics, beer in plastic cups"
+  },
+  "factory": {
+   "n": "Gergő's factory gate",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A long grey factory wall, a turnstile gate, bicycles chained in rows, a bus shelter",
+   "pn": "Shift-change floodlights, the gate's yellow light"
+  }
+ },
+ "ev": {
+  "zamoly": {
+   "race": "Race day on the lawns, flags with no logos, the buoys on glass.",
+   "storm": "A thunderhead over the lake, the water dark and chopped, canopies straining."
+  }
+ },
+ "acts": [
+  {
+   "id": "gyr_a_practice",
+   "at": "zamoly",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {
+  "gyr_storm": {
+   "label": "Chase a thunderhead across the plains",
+   "at": "zamoly",
+   "slot": "e",
+   "cost": 0,
+   "en": -10
+  },
+  "gyr_oldtown": {
+   "label": "The old town at dusk",
+   "at": "oldtown",
+   "slot": "e",
+   "cost": 30,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "szia",
+   "köszönöm",
+   "egészségedre",
+   "lángos"
+  ],
+  "check": true
+ }
+}

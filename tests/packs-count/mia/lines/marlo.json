@@ -1,0 +1,1923 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "marlo_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "marina",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "marina",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "marina",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "marina",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "id": "marlo_call_r1",
+   "k": "marlo",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r2",
+   "k": "marlo",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r3",
+   "k": "marlo",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r4",
+   "k": "marlo",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r5",
+   "k": "marlo",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r6",
+   "k": "marlo",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r7",
+   "k": "marlo",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_call_r9",
+   "k": "marlo",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "marlo_home_ideal",
+    "k": "marlo",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "up"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 1 of marlo home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "up"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 2 of marlo home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "up"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 3 of marlo home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "up"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 4 of marlo home ideal.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "marlo_home_strangers",
+    "k": "marlo",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 1 of marlo home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 2 of marlo home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 3 of marlo home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 4 of marlo home strangers.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "marlo_home_suspicious",
+    "k": "marlo",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 1 of marlo home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 2 of marlo home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 3 of marlo home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "marlo",
+        "flat"
+       ]
+      ],
+      "shot": "Marlo at an airport gate, frame 4 of marlo home suspicious.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "marlo_morning",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "marlo_leak",
+    "k": "marlo",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "marlo",
+        "cold"
+       ]
+      ],
+      "shot": "Marlo at the bay7, frame 1 of marlo leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "marlo",
+        "cold"
+       ]
+      ],
+      "shot": "Marlo at the bay7, frame 2 of marlo leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "marlo",
+        "cold"
+       ]
+      ],
+      "shot": "Marlo at the bay7, frame 3 of marlo leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "marlo",
+        "cold"
+       ]
+      ],
+      "shot": "Marlo at the bay7, frame 4 of marlo leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "marlo",
+      "down"
+     ]
+    ],
+    "shot": "Marlo at the bay7, frame 1 of marlo leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the bay7, frame 1 of marlo leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo at the bay7, frame 1 of marlo leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "marlo",
+      "down"
+     ]
+    ],
+    "shot": "Marlo at the bay7, frame 1 of marlo leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "marlo",
+      "cold"
+     ]
+    ],
+    "shot": "Marlo at the bay7, frame 1 of marlo leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "marlo",
+     "up"
+    ]
+   ],
+   "shot": "Marlo at the enddock, night, frame 1 of marlo dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ],
+ "beats": [
+  {
+   "id": "marlo_call",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "e",
+   "in": "chela_sunday",
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "marlo_lantern",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 4,
+   "slot": "e",
+   "at": "marina",
+   "fx": {},
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 1 of marlo lantern.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 2 of marlo lantern.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 3 of marlo lantern.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 4 of marlo lantern.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_why",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "slot": "e",
+   "at": "marina",
+   "when": {
+    "t": 40
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 1 of marlo why.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 2 of marlo why.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 3 of marlo why.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 4 of marlo why.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "rom": 1
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_sunday",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 1,
+   "slot": "e",
+   "in": "chela_sunday2",
+   "when": {
+    "flag": "mia_marlo_sunday"
+   },
+   "fx": {},
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Marlo and Chela at the casa, frame 1 of marlo sunday.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Marlo and Chela at the casa, frame 2 of marlo sunday.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "marlo_noche",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "n",
+   "at": "casa",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the casa, frame 1 of marlo noche.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the casa, frame 2 of marlo noche.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the casa, frame 3 of marlo noche.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the casa, frame 4 of marlo noche.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_party",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "e",
+   "in": "vos_party",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 1 of marlo party.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 2 of marlo party.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 3 of marlo party.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 4 of marlo party.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_anchor",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "n",
+   "in": "cay_lantern",
+   "scene": [
+    {
+     "bg": "cay:lantern",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo at the lantern, frame 1 of marlo anchor.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "cay:lantern",
+     "who": [
+      [
+       "marlo",
+       "cold"
+      ]
+     ],
+     "shot": "Marlo at the lantern, frame 2 of marlo anchor.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_talk",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": [
+    3,
+    4
+   ],
+   "slot": "e",
+   "at": "marina",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 1 of marlo talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 2 of marlo talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 3 of marlo talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 4 of marlo talk.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "excl": 1,
+      "rom": 3
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_sail",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 5,
+   "slot": "m",
+   "fixed": true,
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 1 of marlo sail.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 2 of marlo sail.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 3 of marlo sail.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 4 of marlo sail.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_log",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "n",
+   "in": "olb_party",
+   "arc": "dark",
+   "scene": [
+    {
+     "bg": "olb:lantern",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the lantern, frame 1 of marlo log.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "olb:lantern",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the lantern, frame 2 of marlo log.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "olb:lantern",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the lantern, frame 3 of marlo log.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "olb:lantern",
+     "who": [
+      [
+       "marlo",
+       "down"
+      ]
+     ],
+     "shot": "Marlo at the lantern, frame 4 of marlo log.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "olb_card_log"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_radio",
+   "k": "marlo",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "at": "marina",
+   "arc": "gesture",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 1 of marlo radio.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 2 of marlo radio.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 3 of marlo radio.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "marlo",
+       "up"
+      ]
+     ],
+     "shot": "Marlo at the marina, frame 4 of marlo radio.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_boyd_refused"
+     }
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "marlo_d_fishhouse",
+   "plan": "fishhouse",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": [
+     "L2",
+     "L4"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the riveryard, night, frame 1 of marlo d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the riveryard, night, frame 2 of marlo d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the riveryard, night, frame 3 of marlo d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the riveryard, night, frame 4 of marlo d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the riveryard, night, frame 5 of marlo d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_d_sandbar",
+   "plan": "sandbar",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L4"
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the dock, frame 1 of marlo d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the dock, frame 2 of marlo d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the dock, frame 3 of marlo d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the dock, frame 4 of marlo d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the dock, frame 5 of marlo d sandbar.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marlo_d_stilts",
+   "plan": "stilts",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L7"
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the stilts, frame 1 of marlo d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the stilts, frame 2 of marlo d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the stilts, frame 3 of marlo d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the stilts, frame 4 of marlo d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "marlo",
+       "flat"
+      ]
+     ],
+     "shot": "Marlo at the stilts, frame 5 of marlo d stilts.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "marlo",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "epaulettes",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "marlo",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "marlo_coward",
+   "k": "marlo",
+   "text": "Placeholder text.",
+   "leg": "L0",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

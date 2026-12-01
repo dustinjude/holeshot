@@ -1,0 +1,479 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "dee_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dee_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dee_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dee_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Runs next year's race.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Fired for moving the course.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "dab_redflag",
+   "leg": "R4",
+   "wd": 1,
+   "slot": "a",
+   "at": "paddock",
+   "label": "The red flag",
+   "title": "Placeholder: surf over six feet.",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "dee",
+       "cold"
+      ],
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Wide shot: Dee and Jordan arguing on the hard sand, big surf breaking white behind them",
+     "cap": "Placeholder: surf over six feet."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "dee",
+       "cold"
+      ],
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Medium shot: Dee and Jordan arguing on the hard sand, big surf breaking white behind them",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "dee",
+       "cold"
+      ]
+     ],
+     "shot": "Close-up: Dee and Jordan arguing on the hard sand, big surf breaking white behind them",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Low angle: Dee and Jordan arguing on the hard sand, big surf breaking white behind them",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Side with Jordan",
+     "fx": {
+      "bk": {
+       "jordan": 6,
+       "dee": -2
+      }
+     }
+    },
+    {
+     "t": "Side with Dee",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "Ride the course anyway",
+     "fx": {
+      "xp": {
+       "ride": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_safety",
+   "k": "dee",
+   "in": "dab_wall",
+   "title": "Placeholder: the safety meeting.",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Dee with the lifeguards at a folding table by the seawall, a course map between them",
+     "cap": "Placeholder: Dee runs the safety meeting."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Dee with the lifeguards at a folding table by the seawall, a course map between them",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dee with the lifeguards at a folding table by the seawall, a course map between them",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Dee with the lifeguards at a folding table by the seawall, a course map between them",
+     "cap": "Placeholder: the proposal is drafted."
+    }
+   ]
+  },
+  {
+   "id": "dab_vote",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "m",
+   "fixed": true,
+   "at": "meeting",
+   "title": "The vote",
+   "scene": [
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ],
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Dee at the front of the riders' meeting tent with a show of hands, Camille and Nico in the rows",
+     "cap": "Placeholder: move the course offshore?"
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ],
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Dee at the front of the riders' meeting tent with a show of hands, Camille and Nico in the rows",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Dee at the front of the riders' meeting tent with a show of hands, Camille and Nico in the rows",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Dee at the front of the riders' meeting tent with a show of hands, Camille and Nico in the rows",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Move it",
+     "fx": {
+      "flag": "dab_offshore",
+      "respect": {
+       "camille": 4,
+       "nico": 4
+      }
+     }
+    },
+    {
+     "t": "Race the break",
+     "fx": {
+      "flag": "dab_break",
+      "fol": 2000
+     }
+    },
+    {
+     "t": "Abstain",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

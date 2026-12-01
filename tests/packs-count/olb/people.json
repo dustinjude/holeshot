@@ -1,0 +1,332 @@
+{
+ "efisio": {
+  "n": "Efisio",
+  "full": "Efisio Mura",
+  "age": 28,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "Mussel farmer and support-class rider.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Curly dark hair, olive skin weathered by salt, a short beard, hands cut by lines",
+  "wear": {
+   "usual": "a yellow oilskin, rubber boots",
+   "race": "a race suit with blank panels"
+  },
+  "sched": [
+   [
+    "corso",
+    18,
+    23,
+    {
+     "wd": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "quay",
+    13,
+    18,
+    {
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "piers",
+    5,
+    14,
+    {}
+   ]
+  ],
+  "ties": {
+   "bastianu": 2,
+   "marta": 2,
+   "andrea": 1
+  },
+  "guest": {
+   "name": "EFISIO",
+   "num": 33,
+   "hull": "#e0b100",
+   "trim": "#1a1a1a",
+   "launch": 1,
+   "corner": 1.03,
+   "chopR": 1.05
+  }
+ },
+ "bastianu": {
+  "n": "Bastianu",
+  "full": "Bastianu Ledda",
+  "age": 58,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "Harbour pilot who reads the maestrale.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "A white beard, ruddy olive skin, deep-set blue eyes",
+  "wear": {
+   "usual": "a navy wool pilot's jumper with no insignia, a cap, binoculars on his chest"
+  },
+  "sched": [
+   [
+    "quay",
+    13,
+    18,
+    {
+     "wd": [
+      1,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "piers",
+    6,
+    14,
+    {}
+   ],
+   [
+    "corso",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "efisio": 2,
+   "marta": 1,
+   "aurelio": 1
+  }
+ },
+ "andrea": {
+  "n": "Andrea",
+  "full": "Andrea Serra",
+  "age": 30,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "rom": 1,
+  "town": "heart",
+  "dz": "thrill",
+  "style": "anxious",
+  "tones": {
+   "love": [
+    "sweet",
+    "honest"
+   ],
+   "hate": [
+    "bold"
+   ]
+  },
+  "sp0": 5,
+  "role": "A freediving coach at the cove.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": {
+   "m": "cropped dark hair, olive skin, a lean swimmer build, a short beard, calm grey-green eyes",
+   "w": "cropped dark hair, olive skin, a lean swimmer build, small gold studs, calm grey-green eyes"
+  },
+  "wear": {
+   "usual": "a white rash-guard tee over wetsuit trousers, a freediving watch",
+   "off": "a white linen shirt"
+  },
+  "sched": [
+   [
+    "cove",
+    6,
+    12,
+    {}
+   ],
+   [
+    "corso",
+    18,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "camille": 1,
+   "aurelio": 3,
+   "marta": 1
+  }
+ },
+ "aurelio": {
+  "n": "Aurelio",
+  "full": "Aurelio Venturi",
+  "age": 61,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "A visiting shipping heir.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Silver hair swept back, tanned olive skin, a long elegant face, a signet ring with no crest",
+  "wear": {
+   "usual": "a navy cashmere sweater over the shoulders, a white shirt, loafers"
+  },
+  "sched": [
+   [
+    "lantern",
+    17,
+    27,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "tender",
+    12,
+    16,
+    {}
+   ]
+  ],
+  "ties": {
+   "teo": 2,
+   "andrea": 3,
+   "nico": 1
+  }
+ },
+ "marta": {
+  "n": "Marta",
+  "full": "Marta Fois",
+  "age": 27,
+  "g": "she",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "A superyacht stewardess who wants onto your crew.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Dark hair in a high ponytail, olive skin, sharp dark eyes",
+  "wear": {
+   "usual": "a crew polo with no logo, white shorts, deck shoes, a phone in a waterproof case on a lanyard"
+  },
+  "sched": [
+   [
+    "quay",
+    13,
+    17,
+    {
+     "wd": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "when": {
+      "flag": "olb_marta_trial"
+     }
+    }
+   ],
+   [
+    "corso",
+    18,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "efisio": 2,
+   "bastianu": 1
+  }
+ },
+ "margaux": {
+  "n": "Margaux",
+  "full": "Margaux Fenn",
+  "age": 45,
+  "g": "she",
+  "rom": 0,
+  "town": "cameo",
+  "dz": "thrill",
+  "role": "An invented television chef with a yacht-cooking show.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "A silver-blonde crop, light skin, a gold chain",
+  "wear": {
+   "usual": "a white chef's jacket with no logo"
+  },
+  "sched": []
+ }
+}

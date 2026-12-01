@@ -1,0 +1,77 @@
+{
+ "c": "mia",
+ "n": "Miami",
+ "country": "USA",
+ "accent": "#19c3b1",
+ "trophy": "The Basin Cup",
+ "world": "Present-day Miami: the bay, the causeways, low white buildings and palms.",
+ "allow": [
+  "Miami",
+  "Brickell",
+  "Hialeah"
+ ],
+ "deny": [],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "club"
+ ],
+ "places": {
+  "bay7": {
+   "n": "Bay Seven",
+   "kind": "shop",
+   "roles": [
+    "work",
+    "pits"
+   ],
+   "p": "A roll-up door open on a small workshop, a ski on a stand.",
+   "pn": "The workshop at night, one lamp on."
+  },
+  "casa": {
+   "n": "the family house",
+   "kind": "home",
+   "roles": [
+    "stay",
+    "eat"
+   ],
+   "p": "A small pastel house with a porch and a mango tree.",
+   "pn": "The porch light on, the street quiet."
+  },
+  "dock": {
+   "n": "the dock",
+   "kind": "water",
+   "roles": [
+    "water",
+    "beach"
+   ],
+   "p": "A wooden dock over flat green water.",
+   "pn": "The dock under one lamp, the water black."
+  },
+  "club": {
+   "n": "the club",
+   "kind": "club",
+   "roles": [
+    "bar",
+    "party"
+   ],
+   "dim": 1,
+   "pn": "A low room with a long bar and coloured light, nobody in focus."
+  }
+ },
+ "acts": [
+  {
+   "id": "mia_a_wrench",
+   "at": "bay7",
+   "label": "Work on the ski",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "xp": {
+    "wrench": 10
+   }
+  }
+ ]
+}

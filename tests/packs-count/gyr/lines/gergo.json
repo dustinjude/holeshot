@@ -1,0 +1,386 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "gergo_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "gergo_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "gergo_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gergo_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A contract and a sponsor.",
+   "card": {
+    "pic": "factory",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Still on nights.",
+   "card": {
+    "pic": "factory",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "At Havasu as a privateer.",
+   "card": {
+    "pic": "factory",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "gyr_shift",
+   "leg": "R6",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "zamoly",
+   "title": "A day off",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Gergő in factory overalls tied at the waist on the paddock lawn after a night shift, morning",
+     "cap": "Placeholder: how do you get a foreman to give a man a day off?"
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Gergő in factory overalls tied at the waist on the paddock lawn after a night shift, morning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "down"
+      ]
+     ],
+     "shot": "Close-up: Gergő in factory overalls tied at the waist on the paddock lawn after a night shift, morning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Gergő in factory overalls tied at the waist on the paddock lawn after a night shift, morning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Promise to help",
+     "fx": {
+      "flag": "gyr_gergo_help"
+     }
+    },
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "gyr_gergo",
+   "leg": "R6",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "zamoly",
+   "title": "The match race",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Gergő on his ski at the start buoy on glass-flat green water",
+     "cap": "Placeholder: the loser buys lángos."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Gergő on his ski at the start buoy on glass-flat green water",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Gergő on his ski at the start buoy on glass-flat green water",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "gergo",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Gergő on his ski at the start buoy on glass-flat green water",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "vs": "gergo"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

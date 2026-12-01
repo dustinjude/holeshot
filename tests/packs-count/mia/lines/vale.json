@@ -1,0 +1,2918 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "vale_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "clip": [
+       4,
+       "Placeholder caption."
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_ask"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "id": "vale_call_r1",
+   "k": "vale",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r3",
+   "k": "vale",
+   "leg": "R3",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r4",
+   "k": "vale",
+   "leg": "R4",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r5",
+   "k": "vale",
+   "leg": "R5",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r9",
+   "k": "vale",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "vale_home_ideal",
+    "k": "vale",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "up"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 1 of vale home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "up"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 2 of vale home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "up"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 3 of vale home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "up"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 4 of vale home ideal.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "vale_home_strangers",
+    "k": "vale",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 1 of vale home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 2 of vale home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 3 of vale home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 4 of vale home strangers.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "vale_home_suspicious",
+    "k": "vale",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 1 of vale home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 2 of vale home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 3 of vale home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale at an airport gate, frame 4 of vale home suspicious.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "vale_morning",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "vale_leak",
+    "k": "vale",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "shot": "Vale at the bay7, frame 1 of vale leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "shot": "Vale at the bay7, frame 2 of vale leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "shot": "Vale at the bay7, frame 3 of vale leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "shot": "Vale at the bay7, frame 4 of vale leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "vale",
+      "down"
+     ]
+    ],
+    "shot": "Vale at the bay7, frame 1 of vale leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the bay7, frame 1 of vale leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale at the bay7, frame 1 of vale leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "vale",
+      "down"
+     ]
+    ],
+    "shot": "Vale at the bay7, frame 1 of vale leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "vale",
+      "cold"
+     ]
+    ],
+    "shot": "Vale at the bay7, frame 1 of vale leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "vale",
+     "up"
+    ]
+   ],
+   "shot": "Vale at the enddock, night, frame 1 of vale dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ],
+ "beats": [
+  {
+   "id": "vale_jump",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 4,
+   "slot": "a",
+   "at": "basin",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 1 of vale jump.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 2 of vale jump.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 3 of vale jump.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 4 of vale jump.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_window",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "m",
+   "at": "window",
+   "when": {
+    "seen": "vale_jump"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "window",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Vale and Chela at the window, frame 1 of vale window.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Vale and Chela at the window, frame 2 of vale window.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Vale and Chela at the window, frame 3 of vale window.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Vale and Chela at the window, frame 4 of vale window.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_noche"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_noche",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "e",
+   "in": "chela_letter",
+   "when": {
+    "flag": "mia_vale_noche"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Yanet at the casa, frame 1 of vale noche.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Yanet at the casa, frame 2 of vale noche.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "vale_shoot",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "m",
+   "at": "marina",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 1 of vale shoot.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "notmet": "vale"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 2 of vale shoot.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 3 of vale shoot.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 4 of vale shoot.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_deal",
+      "hid": 0,
+      "jlall": 12
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_vale_deal",
+       "mia_vale_terms"
+      ],
+      "hid": 0
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "vale_yacht",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "e",
+   "in": "vos_party",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 1 of vale yacht.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vale_deal"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 2 of vale yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 3 of vale yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the marina, frame 4 of vale yacht.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "wild",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "sober": true
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_lens_a",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 5,
+   "slot": "m",
+   "at": "basin",
+   "var": "vale_lens",
+   "pri": 1,
+   "when": {
+    "flag": [
+     "mia_inlet_rode",
+     "mia_vale_deal"
+    ]
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 1 of vale lens a.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 2 of vale lens a.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 3 of vale lens a.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 4 of vale lens a.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_lens"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "cost": 4000
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_bought"
+     },
+     "remember": "vale"
+    }
+   ]
+  },
+  {
+   "id": "vale_lens",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 5,
+   "slot": "m",
+   "at": "basin",
+   "var": "vale_lens",
+   "limit": "kiss",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 1 of vale lens.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 2 of vale lens.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 3 of vale lens.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 4 of vale lens.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 10,
+      "rom": 1
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_fitting",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "when": {
+    "flag": "mia_vale_noche"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 1 of vale fitting.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 2 of vale fitting.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 3 of vale fitting.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 4 of vale fitting.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_samples",
+      "roof": 1800
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_vale_samples",
+       "mia_vale_line"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_samples"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_fitting_b",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "when": {
+    "b": 30,
+    "noflag": "mia_vale_noche",
+    "notseen": "vale_fitting"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 1 of vale fitting b.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 2 of vale fitting b.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 3 of vale fitting b.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "up"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Chela at the casa, frame 4 of vale fitting b.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_samples",
+      "roof": 1800
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_vale_samples",
+       "mia_vale_line"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_samples"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_talk",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "n",
+   "at": "bay7",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the bay7, frame 1 of vale talk.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vale_bought"
+       },
+       "cap": "Placeholder line."
+      },
+      {
+       "when": {
+        "flag": "mia_vale_lens"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the bay7, frame 2 of vale talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the bay7, frame 3 of vale talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the bay7, frame 4 of vale talk.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "excl": 1,
+      "rom": 3,
+      "promise": "vale_nolies"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_render",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 4,
+   "slot": "e",
+   "at": "olb:cove",
+   "arc": "dark",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "olb:cove",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale at the cove, frame 1 of vale render.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "olb:cove",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale at the cove, frame 2 of vale render.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "olb:cove",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale at the cove, frame 3 of vale render.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "olb:cove",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale at the cove, frame 4 of vale render.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "olb:cove",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale at the cove, frame 5 of vale render.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_vale_dm",
+       "mia_vale_fight"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_vale_dm",
+       "mia_vale_took"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_dm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_render_vc",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "when": {
+    "notseen": "vale_render",
+    "met": "vale"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_vale_dm",
+       "mia_vale_fight"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "mia_vale_dm",
+       "mia_vale_took"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_dm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_clause",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "var": "vale_r6",
+   "pri": 1,
+   "when": {
+    "flag": "mia_vale_dm"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Yanet and Chela at the casa, frame 1 of vale clause.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Yanet and Chela at the casa, frame 2 of vale clause.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Yanet and Chela at the casa, frame 3 of vale clause.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale and Yanet and Chela at the casa, frame 4 of vale clause.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_vale_noface"
+     },
+     "need": {
+      "noflag": "mia_vale_took"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r6",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "var": "vale_r6",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r2",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "var": "vale_call_r2",
+   "pri": 1,
+   "when": {
+    "shows": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r2b",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "var": "vale_call_r2",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r7",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 4,
+   "slot": "e",
+   "ev": "call",
+   "vc": true,
+   "var": "vale_call_r7",
+   "pri": 1,
+   "when": {
+    "flag": "mia_vale_dm",
+    "noflag": "mia_vale_took"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r7b",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 4,
+   "slot": "e",
+   "ev": "call",
+   "vc": true,
+   "var": "vale_call_r7",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_plug",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "n",
+   "at": "tower",
+   "arc": "gesture",
+   "limit": "kiss",
+   "when": {
+    "flag": "mia_vale_fight",
+    "noflag": "mia_vale_took"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 1 of vale plug.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 2 of vale plug.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 3 of vale plug.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 4 of vale plug.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "tone": "wild",
+     "fx": {
+      "flag": "mia_vale_free",
+      "unflag": "mia_vale_deal",
+      "unspon": "lumen"
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "flag": [
+       "mia_vale_free",
+       "mia_vale_out"
+      ],
+      "hid": 0
+     },
+     "need": {
+      "sober": true
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "spon": "lumen"
+     },
+     "fx": {
+      "flag": "mia_vale_both"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "nospon": "lumen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_plug_b",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "n",
+   "at": "tower",
+   "limit": "kiss",
+   "when": {
+    "b": 50,
+    "t": 50,
+    "noflag": [
+     "mia_vale_fight",
+     "mia_vale_took"
+    ]
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 1 of vale plug b.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 2 of vale plug b.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 3 of vale plug b.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the tower, frame 4 of vale plug b.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "tone": "wild",
+     "fx": {
+      "flag": "mia_vale_free",
+      "unflag": "mia_vale_deal",
+      "unspon": "lumen"
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "flag": [
+       "mia_vale_free",
+       "mia_vale_out"
+      ],
+      "hid": 0
+     },
+     "need": {
+      "sober": true
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "spon": "lumen"
+     },
+     "fx": {
+      "flag": "mia_vale_both"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "nospon": "lumen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_plug_x",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "n",
+   "at": "tower",
+   "when": {
+    "flag": "mia_vale_took"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "tower",
+     "shot": "Nobody at the tower, frame 1 of vale plug x.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "vale_wake",
+   "k": "vale",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "a",
+   "at": "basin",
+   "when": {
+    "flag": "mia_vale_samples"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 1 of vale wake.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 2 of vale wake.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 3 of vale wake.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale at the basin, frame 4 of vale wake.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "keep": "Placeholder keepsake."
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "flag": "mia_vale_free"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "vale_d_rooftop",
+   "plan": "rooftop",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the tower, night, frame 1 of vale d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the tower, night, frame 2 of vale d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the tower, night, frame 3 of vale d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the tower, night, frame 4 of vale d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the tower, night, frame 5 of vale d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "wild",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "sober": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_d_sandbar",
+   "plan": "sandbar",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L4",
+    "wd": 4
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the dock, frame 1 of vale d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the dock, frame 2 of vale d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the dock, frame 3 of vale d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the dock, frame 4 of vale d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the dock, frame 5 of vale d sandbar.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "noflag": "mia_vale_deal",
+      "sober": true
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "rollup",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "vale",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "flag": "mia_vale_deal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_d_rockpit",
+   "plan": "rockpit",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the rockpit, frame 1 of vale d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the rockpit, frame 2 of vale d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the rockpit, frame 3 of vale d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the rockpit, frame 4 of vale d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale at the rockpit, frame 5 of vale d rockpit.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "flag": "mia_vale_ask"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "noflag": "mia_vale_ask"
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "vale_t_dms",
+   "k": "vale",
+   "text": "Placeholder text.",
+   "when": {
+    "seen": "vale_jump"
+   },
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_t_valentine",
+   "k": "vale",
+   "text": "Placeholder text.",
+   "leg": "L4",
+   "when": {
+    "noflag": "mia_vale_deal",
+    "sp": 20
+   },
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_t_ghost",
+   "k": "vale",
+   "text": "Placeholder text.",
+   "leg": "L7",
+   "photo": "ghostpost",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_t_paid",
+   "k": "vale",
+   "text": "Placeholder text.",
+   "leg": "R8",
+   "when": {
+    "flag": "mia_vale_deal",
+    "noflag": "mia_vale_free"
+   },
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "vale_t_pass",
+   "k": "vale",
+   "text": "Placeholder text.",
+   "when": {
+    "fol": 1600000
+   },
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

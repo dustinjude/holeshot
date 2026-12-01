@@ -1,0 +1,372 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "maribel_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "maribel_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "maribel_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "maribel_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Testifies.",
+   "card": {
+    "pic": "decon",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hav_decon",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "decon",
+   "title": "Clean, drain, dry",
+   "scene": [
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Maribel at the wash station shining a torch into your hull, trailers lined up in the sun",
+     "cap": "Placeholder: a puddle in your hull from the Basin."
+    },
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Maribel at the wash station shining a torch into your hull, trailers lined up in the sun",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Maribel at the wash station shining a torch into your hull, trailers lined up in the sun",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Maribel at the wash station shining a torch into your hull, trailers lined up in the sun",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "The hot-water wash",
+     "fx": {
+      "b": 4,
+      "slots": 1
+     }
+    },
+    {
+     "t": "Argue",
+     "fx": {
+      "lheat": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "hav_flag",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "decon",
+   "title": "A flagged rig",
+   "scene": [
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "cold"
+      ]
+     ],
+     "shot": "Wide shot: Maribel under the wash bay floodlights beside a rival's flagged trailer, clipboard up",
+     "cap": "Placeholder: somebody hosed it on purpose."
+    },
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "cold"
+      ]
+     ],
+     "shot": "Medium shot: Maribel under the wash bay floodlights beside a rival's flagged trailer, clipboard up",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "cold"
+      ]
+     ],
+     "shot": "Close-up: Maribel under the wash bay floodlights beside a rival's flagged trailer, clipboard up",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "decon",
+     "who": [
+      [
+       "maribel",
+       "cold"
+      ]
+     ],
+     "shot": "Low angle: Maribel under the wash bay floodlights beside a rival's flagged trailer, clipboard up",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell the truth",
+     "fx": {
+      "flag": "hav_told"
+     }
+    },
+    {
+     "t": "Cover for them",
+     "fx": {}
+    },
+    {
+     "t": "Nothing",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

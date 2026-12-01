@@ -1,0 +1,84 @@
+{
+ "marin": {
+  "n": "Marin",
+  "full": "Marin Sol",
+  "age": 30,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "funny"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 0,
+  "role": "boat mechanic at the marina",
+  "v": "Easy, teasing, honest.",
+  "know": [
+   "Grew up on the bay.",
+   "Lost a brother to the water.",
+   "Wants a boat of their own."
+  ],
+  "cold": "Short answers.",
+  "mood": {
+   "up": "Bright.",
+   "flat": "Easy.",
+   "down": "Quiet.",
+   "cold": "Closed."
+  },
+  "look": {
+   "m": "tanned skin, dark curls, a quick smile",
+   "w": "tanned skin, dark curls tied back, a quick smile"
+  },
+  "wear": {
+   "usual": "a faded work shirt and cargo shorts",
+   "off": "a white linen shirt"
+  },
+  "wait": {
+   "leg": "R1",
+   "sp": 30,
+   "taken": "someone from the marina",
+   "unless": {
+    "flag": "mia_marin_deal",
+    "noflag": "mia_vale_breach"
+   }
+  },
+  "refs": [
+   "refs/marin-face.jpg",
+   "refs/marin-34.jpg",
+   "refs/marin-body.jpg"
+  ],
+  "sched": [
+   [
+    "kel:cafe",
+    18,
+    22,
+    {
+     "leg": [
+      "R1"
+     ]
+    }
+   ],
+   [
+    "bay7",
+    8,
+    18,
+    {}
+   ],
+   [
+    "club",
+    18,
+    26,
+    {}
+   ]
+  ]
+ }
+}

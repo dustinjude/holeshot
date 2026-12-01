@@ -1,0 +1,544 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "hamad_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Takes the ride abroad.",
+   "card": {
+    "pic": "quay",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Stays at the yard.",
+   "card": {
+    "pic": "quay",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "At Havasu with a pump.",
+   "card": {
+    "pic": "quay",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "doh_rebound",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "a",
+   "at": "quay",
+   "label": "Hamad on the quay",
+   "title": "Placeholder: Hamad shows you the second turn.",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Hamad pointing at the quay wall where the chop rebounds, Nico passing behind with a grin",
+     "cap": "Placeholder: Hamad shows you the second turn."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Hamad pointing at the quay wall where the chop rebounds, Nico passing behind with a grin",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Hamad pointing at the quay wall where the chop rebounds, Nico passing behind with a grin",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Hamad pointing at the quay wall where the chop rebounds, Nico passing behind with a grin",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank Hamad",
+     "fx": {
+      "b": 6
+     }
+    },
+    {
+     "t": "Answer Nico for Hamad",
+     "fx": {
+      "b": 4,
+      "grudge": {
+       "nico": 3
+      }
+     }
+    },
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_dhowwalk",
+   "leg": "R1",
+   "wd": 2,
+   "slot": "a",
+   "at": "dhows",
+   "label": "Walk the dhows with Hamad",
+   "title": "Placeholder: his family story.",
+   "scene": [
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Hamad walking along rafted dhows on the Corniche, one hand on a carved stern, afternoon",
+     "cap": "Placeholder: his family story."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Hamad walking along rafted dhows on the Corniche, one hand on a carved stern, afternoon",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Hamad walking along rafted dhows on the Corniche, one hand on a carved stern, afternoon",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Hamad walking along rafted dhows on the Corniche, one hand on a carved stern, afternoon",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_drag",
+   "leg": "R1",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "quay",
+   "title": "The quay drag",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ],
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Hamad on his ski at the drag line along the quay, Faisal in a plastic chair watching",
+     "cap": "Placeholder: the loser buys karak for the yard."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ],
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Hamad on his ski at the drag line along the quay, Faisal in a plastic chair watching",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Hamad on his ski at the drag line along the quay, Faisal in a plastic chair watching",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Hamad on his ski at the drag line along the quay, Faisal in a plastic chair watching",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "fx": {
+      "flag": "doh_drag_won",
+      "ride": {
+       "mode": "drag",
+       "vs": "hamad"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_support",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "m",
+   "at": "quay",
+   "label": "Hamad's race",
+   "title": "Placeholder: hold my stern?",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Hamad on the support-class start line at eight, gloves on, staring at the first buoy",
+     "cap": "Placeholder: hold my stern?"
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Hamad on the support-class start line at eight, gloves on, staring at the first buoy",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Hamad on the support-class start line at eight, gloves on, staring at the first buoy",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Hamad on the support-class start line at eight, gloves on, staring at the first buoy",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold his stern",
+     "fx": {
+      "b": 10
+     }
+    },
+    {
+     "t": "Wish him luck",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  }
+ ]
+}

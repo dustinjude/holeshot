@@ -4,9 +4,11 @@
 // copied into dist/ unchanged and then checked byte for byte. Holeshot: Plate One is built into dist/t/.
 // With --test it writes dist-test/ instead, with Plate One at its root and no legacy copy, and with a few test hooks exposed
 // on window.__hs (see tests/smoke.mjs).
-import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync, mkdtempSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join, relative, dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {compile} from './tools/packs.mjs';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -61,9 +63,13 @@ let tour = trim(read(src('tour/tour.js'))) + '\n';
     tour = tour.replace('//@' + k + '\n', () => trim(read(src(`tour/${k}.js`))) + '\n');
   }
 }
-// D1: packs compile() goes here
-// The hash of every content pack, so the story fetches a changed pack fresh. Empty until the packs are compiled.
-const packv = {};
+// The content packs (src/tour/packs) are checked and compiled by tools/packs.mjs: any pack-check error stops the build.
+// The packs are written to a scratch folder now and copied in once the output folder exists; the picture catalog and the
+// live-line cast go to netlify/lib for the server. packv holds each pack's hash, so the story fetches a changed pack fresh.
+const PACKS_TMP = mkdtempSync(join(tmpdir(), 'holeshot-packs-'));
+const {packv} = compile({dir: src('tour/packs'), out: PACKS_TMP, lib: join(ROOT, 'netlify/lib'), log: console.log});
+// The reference renders some people's anchors are made from are inputs for the art function, never served pictures.
+if (existsSync(src('tour/refs'))) cpSync(src('tour/refs'), join(ROOT, 'netlify/lib/refs'), {recursive: true});
 if (tour.split('/*@packv*/null').length !== 2) throw new Error('src/tour/tour.js needs exactly one /*@packv*/null');
 tour = tour.replace('/*@packv*/null', () => JSON.stringify(packv));
 new Function(tour);
@@ -96,6 +102,8 @@ cpSync(join(ROOT, 'vendor/three.min.js'), join(OUT, 'js/three.min.js'));
 cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(OUT, 'js/GLTFLoader.js'));
 cpSync(src('icons'), join(OUT, 'icons'), {recursive: true});
 cpSync(join(ROOT, 'models'), join(OUT, 'models'), {recursive: true});
+if (readdirSync(PACKS_TMP).length) cpSync(PACKS_TMP, join(OUT, 'packs'), {recursive: true});
+rmSync(PACKS_TMP, {recursive: true, force: true});
 
 // The offline cache lists every file Plate One ships and is named from a hash of their contents, so an installed copy
 // picks up a new build by itself.

@@ -1,0 +1,1270 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "chela_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "chela_sunday",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet and Hap at the casa, frame 1 of chela sunday.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet and Hap at the casa, frame 2 of chela sunday.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet and Hap at the casa, frame 3 of chela sunday.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet and Hap at the casa, frame 4 of chela sunday.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "hap",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet and Hap at the casa, frame 5 of chela sunday.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": -2
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_marlo_sunday",
+      "b": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_book",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": [
+    3,
+    5
+   ],
+   "slot": "m",
+   "at": "window",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "window",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the window, frame 1 of chela book.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the window, frame 2 of chela book.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the window, frame 3 of chela book.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the window, frame 4 of chela book.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_sunday2",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 1,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 1 of chela sunday2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 2 of chela sunday2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 3 of chela sunday2.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 4 of chela sunday2.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_letter",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 1 of chela letter.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 2 of chela letter.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 3 of chela letter.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Chela and Yanet at the casa, frame 4 of chela letter.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_roof_promise",
+      "promise": "roof"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_quote",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 2,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 1 of chela quote.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 2 of chela quote.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 3 of chela quote.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 4 of chela quote.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "roof": 1000
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "roof": 4000
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_billboard",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 1,
+   "slot": "e",
+   "at": "casa",
+   "when": {
+    "flag": "mia_vos_signed"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 1 of chela billboard.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 2 of chela billboard.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 3 of chela billboard.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 4 of chela billboard.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_rival",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "when": {
+    "flag": "mia_inv_nico"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Chela and Nico at the casa, frame 1 of chela rival.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Chela and Nico at the casa, frame 2 of chela rival.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Chela and Nico at the casa, frame 3 of chela rival.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Chela and Nico at the casa, frame 4 of chela rival.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_storm",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 1 of chela storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 2 of chela storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 3 of chela storm.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 4 of chela storm.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": 10
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_duel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_stormnight",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 1 of chela stormnight.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 2 of chela stormnight.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 3 of chela stormnight.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 4 of chela stormnight.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "chela_after",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 1 of chela after.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 2 of chela after.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 3 of chela after.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 4 of chela after.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_roof_paid"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_roof_flood"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "chela_noche",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "EPI",
+   "wd": 1,
+   "slot": "e",
+   "at": "casa",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 1 of chela noche.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the casa, frame 2 of chela noche.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "mia_arrive_l2",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "gate",
+     "shot": "Nobody at an airport gate, frame 1 of mia arrive l2.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "mia_arrive_l4",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "gate",
+     "shot": "Nobody at an airport gate, frame 1 of mia arrive l4.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "mia_arrive_l7",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "gate",
+     "shot": "Nobody at an airport gate, frame 1 of mia arrive l7.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "mia_arrive_r8",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "gate",
+     "shot": "Nobody at an airport gate, frame 1 of mia arrive r8.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "mia_depart_r8",
+   "k": "chela",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "n",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "bay7",
+     "shot": "Nobody at the bay7, frame 1 of mia depart r8.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "shot": "Nobody at the bay7, frame 2 of mia depart r8.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "chela_calls",
+   "k": "chela",
+   "leg": "road",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "chela_t_invite",
+   "k": "chela",
+   "text": "Placeholder text.",
+   "leg": "R8",
+   "opts": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_inv_camille"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_inv_nico"
+     }
+    }
+   ]
+  }
+ ]
+}

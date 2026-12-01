@@ -1,0 +1,13 @@
+[
+ {
+  "id": "mia_radio_one",
+  "line": "Good morning from the bay. Flat water today."
+ },
+ {
+  "id": "mia_radio_heat",
+  "when": {
+   "heat": 40
+  },
+  "line": "Marine patrol out early. Number {mynum} was seen near the inlet."
+ }
+]

@@ -1,0 +1,2466 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "nour_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_c_giveback",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "when": {
+    "t": 30,
+    "flag": "nour_lever"
+   },
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "unflag": "nour_lever",
+      "t": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_c_stop",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "when": {
+    "t": 40,
+    "flag": "nour_cards"
+   },
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "unflag": [
+       "nour_cards",
+       "nour_mouth"
+      ],
+      "flag": "nour_nocards"
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ]
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "beltpack",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "beltpack",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "beltpack",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "beltpack",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "beltpack",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "nour_hosp",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R1",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour hosp.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour hosp.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour hosp.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour hosp.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_hosp_wild"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_standup",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": [
+    1,
+    2
+   ],
+   "slot": "e",
+   "at": "@beach",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 1 of nour standup.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 2 of nour standup.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 3 of nour standup.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 4 of nour standup.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "tone": "wild"
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice.",
+     "tone": "honest",
+     "need": {
+      "t": 20
+     },
+     "fx": {
+      "know": 1
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "tone": "honest",
+     "need": {
+      "tx": 19
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_stage",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": [
+    3,
+    4
+   ],
+   "slot": "a",
+   "at": "mia:marina",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the marina, frame 1 of nour stage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the marina, frame 2 of nour stage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the marina, frame 3 of nour stage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the marina, frame 4 of nour stage.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_crew",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R3",
+   "wd": 5,
+   "slot": "n",
+   "at": "@pits",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour crew.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour crew.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour crew.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour crew.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice.",
+     "tone": "honest",
+     "need": {
+      "t": 40
+     },
+     "fx": {
+      "know": 2
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "sober": true,
+      "spx": 44
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "sober": true,
+      "sp": 45,
+      "rom": [
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_pier",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R4",
+   "wd": 3,
+   "slot": "n",
+   "at": "@beach",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 1 of nour pier.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 2 of nour pier.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 3 of nour pier.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the beach, frame 4 of nour pier.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_told_fear"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "romn": 1
+     },
+     "fx": {
+      "flag": "nour_told_love",
+      "told": true
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "debt": true,
+      "romnx": 0
+     },
+     "fx": {
+      "flag": "nour_told_boyd"
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "secret": [
+       "*",
+       25,
+       "love"
+      ],
+      "hid": 1
+     },
+     "need": {
+      "sp": 45,
+      "rom": [
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_buyers",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "e",
+   "in": "olb_party",
+   "scene": [
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the party, frame 1 of nour buyers.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the party, frame 2 of nour buyers.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the party, frame 3 of nour buyers.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the party, frame 4 of nour buyers.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "sober": true,
+      "rom": [
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_riser_a",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "var": "nour_riser",
+   "pri": 3,
+   "when": {
+    "flag": "nour_told_love"
+   },
+   "arc": "dark",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour riser a.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour riser a.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour riser a.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour riser a.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_riser_straight"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_qback"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_riser_walk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_riser_b",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "var": "nour_riser",
+   "pri": 2,
+   "when": {
+    "flag": "nour_told_boyd"
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour riser b.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour riser b.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour riser b.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour riser b.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "nour_riser_straight",
+       "tr_riser_defied"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_qback"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_riser_walk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_riser_c",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "var": "nour_riser",
+   "pri": 1,
+   "when": {
+    "flag": "nour_told_fear"
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour riser c.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour riser c.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour riser c.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour riser c.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_riser_straight"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_qback"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_riser_walk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_riser",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "var": "nour_riser",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour riser.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour riser.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour riser.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour riser.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_riser_straight"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_qback"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_riser_walk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_gate",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "ev": "travel",
+   "scene": [
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "nour",
+       "down"
+      ]
+     ],
+     "shot": "Nour at an airport gate, frame 1 of nour gate.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "nour",
+       "down"
+      ]
+     ],
+     "shot": "Nour at an airport gate, frame 2 of nour gate.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "nour",
+       "down"
+      ]
+     ],
+     "shot": "Nour at an airport gate, frame 3 of nour gate.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "gate",
+     "who": [
+      [
+       "nour",
+       "down"
+      ]
+     ],
+     "shot": "Nour at an airport gate, frame 4 of nour gate.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "tone": "honest"
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_nocards"
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "rom": [
+       0,
+       4,
+       6,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_truck",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 4,
+   "slot": "e",
+   "at": "@pits",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour truck.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "flag": "nour_nocards"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour truck.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour truck.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour truck.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": [
+       "nour_cards",
+       "nour_mouth"
+      ]
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_nocards"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_lever"
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "secret": [
+       "*",
+       25,
+       "love"
+      ],
+      "hid": 1
+     },
+     "need": {
+      "sp": 45,
+      "rom": [
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_wrap",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "at": "teamhotel",
+   "when": {
+    "flag": "nour_nocards"
+   },
+   "limit": "night",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the team hotel, frame 1 of nour wrap.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the team hotel, frame 2 of nour wrap.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the team hotel, frame 3 of nour wrap.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the team hotel, frame 4 of nour wrap.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "hid": 1
+     },
+     "need": {
+      "sober": true,
+      "sp": 55,
+      "t": 40,
+      "rom": [
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nour",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "beltpack",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "nour",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_crown",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "e",
+   "at": "@pits",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour crown.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour crown.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour crown.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour crown.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_cams",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 5,
+   "slot": "n",
+   "in": "hav_bag",
+   "when": {
+    "b": 60,
+    "t": 60,
+    "noflag": "nour_lever"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  {
+   "id": "nour_mic_a",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "var": "nour_mic",
+   "pri": 1,
+   "arc": "gesture",
+   "limit": "kiss",
+   "when": {
+    "seen": "nour_riser",
+    "rom": [
+     1,
+     2,
+     3,
+     8
+    ],
+    "b": 60,
+    "t": 40,
+    "noflag": [
+     "nour_lever",
+     "nour_mouth"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour mic a.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour mic a.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour mic a.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour mic a.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "hid": 0,
+      "flag": [
+       "nour_public",
+       "nour_micd"
+      ],
+      "sp": 12,
+      "fol": 5000
+     },
+     "need": {
+      "sp": 45
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nour",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nour_micd",
+      "b": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "nour_mic",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "var": "nour_mic",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour mic.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour mic.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour mic.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour mic.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "bx": 49
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "b": 50
+     },
+     "fx": {
+      "flag": "nour_micd"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_cold",
+   "k": "nour",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "cold"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 1 of nour cold.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "cold"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 2 of nour cold.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "cold"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 3 of nour cold.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nour",
+       "cold"
+      ]
+     ],
+     "shot": "Nour at the paddock, frame 4 of nour cold.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "leak": true
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "nour_roof",
+   "plan": "rooftop",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L4",
+    "wd": [
+     1,
+     2,
+     4
+    ]
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "mia:tower",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the tower, night, frame 1 of nour roof.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:tower",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the tower, night, frame 2 of nour roof.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:tower",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the tower, night, frame 3 of nour roof.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:tower",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the tower, night, frame 4 of nour roof.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:tower",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the tower, night, frame 5 of nour roof.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "hid": 1,
+      "secret": [
+       "*",
+       20,
+       "love"
+      ]
+     },
+     "need": {
+      "sober": true,
+      "sp": 45
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nour",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_aper",
+   "plan": "olb_aperitivo",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "R5",
+    "wd": 2
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the bar, night, frame 1 of nour aper.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the bar, night, frame 2 of nour aper.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the bar, night, frame 3 of nour aper.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the bar, night, frame 4 of nour aper.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the bar, night, frame 5 of nour aper.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "hid": 1,
+      "secret": [
+       "*",
+       20,
+       "love"
+      ]
+     },
+     "need": {
+      "sober": true,
+      "sp": 45
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nour",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_stilts",
+   "plan": "stilts",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "R8",
+    "wd": [
+     1,
+     2,
+     3
+    ],
+    "seen": "nour_riser"
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "mia:stilts",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the stilts, frame 1 of nour stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:stilts",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the stilts, frame 2 of nour stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:stilts",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the stilts, frame 3 of nour stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:stilts",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the stilts, frame 4 of nour stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:stilts",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the stilts, frame 5 of nour stilts.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "hid": 1
+     },
+     "need": {
+      "leg": "R8",
+      "wd": [
+       1,
+       2,
+       3
+      ],
+      "sp": 55,
+      "t": 40
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nour",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "beltpack",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "nour",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "nour_vc_l7",
+   "k": "nour",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "nour_t_r1",
+   "k": "nour",
+   "text": "Placeholder text.",
+   "leg": "R1",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_t_l2",
+   "k": "nour",
+   "text": "Placeholder text.",
+   "leg": "L2",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_t_r7",
+   "k": "nour",
+   "text": "Placeholder text.",
+   "leg": "R7",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_t_buyers",
+   "k": "nour",
+   "text": "Placeholder text.",
+   "leg": "R5",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nour_crown_vn",
+   "k": "nour",
+   "text": "Placeholder text.",
+   "leg": "R9",
+   "when": {
+    "quinnhold": true
+   },
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "nour_leak",
+    "k": "nour",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nour",
+        "cold"
+       ]
+      ],
+      "shot": "Nour at the team hotel, frame 1 of nour leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nour",
+        "cold"
+       ]
+      ],
+      "shot": "Nour at the team hotel, frame 2 of nour leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nour",
+        "cold"
+       ]
+      ],
+      "shot": "Nour at the team hotel, frame 3 of nour leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nour",
+        "cold"
+       ]
+      ],
+      "shot": "Nour at the team hotel, frame 4 of nour leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "nour",
+      "down"
+     ]
+    ],
+    "shot": "Nour at the team hotel, frame 1 of nour leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Nour at the team hotel, frame 1 of nour leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nour",
+       "cold"
+      ]
+     ],
+     "shot": "Nour at the team hotel, frame 1 of nour leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "nour",
+      "down"
+     ]
+    ],
+    "shot": "Nour at the team hotel, frame 1 of nour leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "nour",
+      "cold"
+     ]
+    ],
+    "shot": "Nour at the team hotel, frame 1 of nour leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "nour",
+     "up"
+    ]
+   ],
+   "shot": "Nour at the enddock, night, frame 1 of nour dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ]
+}

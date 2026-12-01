@@ -1,0 +1,940 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "ruth_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruth_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruth_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruth_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "The mended ulos on your shelf.",
+   "card": {
+    "pic": "ulos",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "A card in Batak script at year end.",
+   "card": {
+    "pic": "ulos",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "tob_ulos",
+   "leg": "R7",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "balige",
+   "title": "The ulos",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Ruth stepping out of the opening crowd holding a woven cloth in both hands, Togar beside her translating",
+     "cap": "Placeholder: it's a blessing. It's hers."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Ruth stepping out of the opening crowd holding a woven cloth in both hands, Togar beside her translating",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Ruth stepping out of the opening crowd holding a woven cloth in both hands, Togar beside her translating",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Ruth stepping out of the opening crowd holding a woven cloth in both hands, Togar beside her translating",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Receive it with both hands",
+     "fx": {
+      "b": 10,
+      "flag": "tob_ulos_given"
+     }
+    },
+    {
+     "t": "Ask Togar what to do",
+     "fx": {
+      "bk": {
+       "togar": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_loom",
+   "leg": "R7",
+   "wd": 2,
+   "slot": "a",
+   "at": "ruthhouse",
+   "label": "Sit with Ruth at the loom",
+   "title": "Placeholder: the pattern of the cloth.",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Ruth at the loom on her porch, Poltak crouched beside her translating",
+     "cap": "Placeholder: the pattern of the cloth."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Ruth at the loom on her porch, Poltak crouched beside her translating",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Ruth at the loom on her porch, Poltak crouched beside her translating",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Ruth at the loom on her porch, Poltak crouched beside her translating",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_tear",
+   "k": "rory",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "a",
+   "fixed": true,
+   "at": "balige",
+   "title": "The tear",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Rory holding up a torn woven cloth beside a collapsed canopy in the gusting paddock",
+     "cap": "Placeholder: the canopy falls; the cloth tears."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Rory holding up a torn woven cloth beside a collapsed canopy in the gusting paddock",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Close-up: Rory holding up a torn woven cloth beside a collapsed canopy in the gusting paddock",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Rory holding up a torn woven cloth beside a collapsed canopy in the gusting paddock",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "tob_res_win",
+   "k": "ruth",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "The town resolves: a win",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Ruth's family singing on the porch of the Batak house at dusk, Togar leading",
+     "cap": "Placeholder: your marga is shouted from the shore."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Ruth's family singing on the porch of the Batak house at dusk, Togar leading",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Ruth's family singing on the porch of the Batak house at dusk, Togar leading",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Ruth's family singing on the porch of the Batak house at dusk, Togar leading",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "fx": {
+      "flag": "tob_mended",
+      "card": "tob_card_marga"
+     }
+    },
+    {
+     "t": "Return it with an apology",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Buy a new one",
+     "fx": {
+      "t": -20
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_res_pod",
+   "k": "ruth",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The town resolves: a podium",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Togar lifting someone onto his shoulders by the house at dusk, laughing",
+     "cap": "Placeholder: Togar carries you on his shoulders.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: Nico rode the back of the waves."
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Togar lifting someone onto his shoulders by the house at dusk, laughing",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Togar lifting someone onto his shoulders by the house at dusk, laughing",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Togar lifting someone onto his shoulders by the house at dusk, laughing",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "fx": {
+      "flag": "tob_mended",
+      "card": "tob_card_marga"
+     }
+    },
+    {
+     "t": "Return it with an apology",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Buy a new one",
+     "fx": {
+      "t": -20
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_res_pts",
+   "k": "ruth",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The town resolves: points",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Poltak raising a bamboo cup by the porch at dusk",
+     "cap": "Placeholder: your family is proud anyway."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Poltak raising a bamboo cup by the porch at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Poltak raising a bamboo cup by the porch at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Poltak raising a bamboo cup by the porch at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "fx": {
+      "flag": "tob_mended",
+      "card": "tob_card_marga"
+     }
+    },
+    {
+     "t": "Return it with an apology",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Buy a new one",
+     "fx": {
+      "t": -20
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_res_back",
+   "k": "ruth",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "The town resolves: the back",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Ruth's hands mending a torn ulos at the loom at dusk",
+     "cap": "Placeholder: next time."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Ruth's hands mending a torn ulos at the loom at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Ruth's hands mending a torn ulos at the loom at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Ruth's hands mending a torn ulos at the loom at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "fx": {
+      "flag": "tob_mended",
+      "card": "tob_card_marga"
+     }
+    },
+    {
+     "t": "Return it with an apology",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Buy a new one",
+     "fx": {
+      "t": -20
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_res_dnf",
+   "k": "ruth",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The town resolves: no finish",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Dian lowering a camera on the shore at dusk, Rory in the distance",
+     "cap": "Placeholder: Dian photographs Rory carrying you up the shore."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Dian lowering a camera on the shore at dusk, Rory in the distance",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Dian lowering a camera on the shore at dusk, Rory in the distance",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Dian lowering a camera on the shore at dusk, Rory in the distance",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "fx": {
+      "flag": "tob_mended",
+      "card": "tob_card_marga"
+     }
+    },
+    {
+     "t": "Return it with an apology",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Buy a new one",
+     "fx": {
+      "t": -20
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_res",
+   "k": "ruth",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "at": "ruthhouse",
+   "title": "The town resolves",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Ruth's porch at dusk, the loom, a folded cloth on the bench",
+     "cap": "Placeholder: the week is over."
+    }
+   ]
+  }
+ ]
+}

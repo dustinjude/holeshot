@@ -1,0 +1,8 @@
+{
+  "stilts": {"label": "Stiltsville at sunset, engines off", "at": "stilts", "slot": "e", "cost": 80, "en": -10},
+  "colada": {"label": "Colada at the window, then a walk down Calle Ocho", "at": "window", "slot": "m", "cost": 12, "en": -5},
+  "sandbar": {"label": "The Sunday sandbar raft-up inside Haulover", "at": "dock", "slot": "a", "cost": 40, "en": -15},
+  "fishhouse": {"label": "Dinner at the fish house by the river yard gate", "at": "riveryard", "slot": "e", "cost": 70, "en": -5},
+  "rooftop": {"label": "A drink on a Brickell rooftop above the bay", "at": "tower", "slot": "n", "cost": 140, "en": -10},
+  "rockpit": {"label": "Dawn laps at the rock pit, two skis", "at": "rockpit", "slot": "m", "cost": 0, "en": -20}
+}
