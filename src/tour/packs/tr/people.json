@@ -9,9 +9,9 @@
    "both": true
   },
   "role": "Rival #11 for the Northwake works team; holds the Open Sea Series world title and came to the tour to take Plate One",
-  "v": "Few words, precise, dry. Careful, correct English; a French word where it lands (Bon. Allez. C'est tout. Pas mal). Calls flat water the swimming pool and Americans pool riders; calls you the American until respect 40, then nothing at all. Never shouts. Answers a question with a question. Insults by understatement, praises by silence. In love, still blunt and a little cruel, then one tender sentence that is never repeated. Will not discuss the back below trust 50.",
+  "v": "Few words, precise, dry. Careful, correct English, never an accent spelled out; a French word where it lands (Bon. Allez. C'est tout. Pas mal). Calls flat water the swimming pool and Americans pool riders; calls you the American until respect 40, then nothing at all. Never shouts. Answers a question with a question. Insults by understatement, praises by silence. In love, still blunt and a little cruel, then one tender sentence that is never repeated. Will not discuss the back below trust 50.",
   "know": [
-   "Learned to ride on a borrowed ski in the calanques east of Marseille in the winter mistral, because the sea does not care who your father is. The mother ran a cafe on the old port; there was no money for anything else.",
+   "Camille learned to ride on a borrowed ski in the calanques east of Marseille in the winter mistral, because the sea does not care who your father is. Camille's mother ran a café on the old port; there was no money for anything else.",
    "The lower back: two cracked vertebrae from a sea-series crash in Portugal two seasons ago. Pills, ice, and a lie to the Northwake doctor every Friday.",
    "The lifetime Northwake contract is the only future there is: no savings, no degree, a mother still working the cafe. What Camille really wants after is a rough-water school for kids from the north of Marseille, the ones nobody lends a ski to."
   ],
@@ -42,7 +42,7 @@
   "tour": true,
   "ri": 10,
   "gear": "a silver-and-petrol race suit with blank panels",
-  "ski": "a silver hull with petrol trim, the number 11 in petrol on silver plates",
+  "ski": "a silver hull with petrol trim and plain silver number plates",
   "look": {
    "w": "lean and long-limbed, sun-bleached blonde hair cropped short at the nape, fair skin tanned and freckled across the nose, grey eyes, sharp cheekbones, a thin pale scar on the chin, a still upright posture",
    "m": "lean and long-limbed, close-cropped sun-bleached hair, fair skin tanned and freckled across the nose, a day of fair stubble, grey eyes, sharp cheekbones, a thin pale scar on the chin, a still upright posture"
@@ -155,7 +155,8 @@
    "quinn": 2,
    "vale": 2,
    "rory": 1,
-   "nour": 1
+   "nour": 1,
+   "andrea": 1
   }
  },
  "nico": {
@@ -167,18 +168,18 @@
    "design": "m",
    "both": true
   },
-  "role": "Rival #7 for Altamar Racing, his father's money; rules the Florida series and sneers at the tour",
-  "v": "Fast and cocky Miami Spanglish (coño, dale, qué pena; mano only to his mechanics). Calls you privateer, later Plate, half insult and half hope. Mocks constantly, flirts as a weapon, brags about the father, then about Nico. When hurt, a joke that stops halfway. Never says sorry; says Anyway. Honest rarely, in very short sentences. Deflects anything serious with a joke below trust 60.",
+  "role": "Rival #7 for Altamar Racing, bankrolled by Rafael's dealership; rules the Florida series and sneers at the tour",
+  "v": "Fast and cocky Miami Spanglish (coño, dale, qué pena; mano only to the Altamar mechanics, never to you). Calls you privateer, later Plate, half insult and half hope. Mocks constantly, flirts as a weapon, brags about Rafael, then about Nico's own riding. When hurt, a joke that stops halfway. Never says sorry; says Anyway. Honest rarely, in very short sentences. Deflects anything serious with a joke below trust 60.",
   "know": [
-   "The father picks everything: the hull, the paint, the team, the number 7, which was Rafael's own offshore number in 1985. Nico has never once chosen a ski.",
-   "At fourteen the father sent Nico through Haulover inlet in a small-craft advisory for the sponsors' camera. Rolled under; a stranger pulled Nico out. The chest has closed in big water ever since.",
-   "The envelopes. Since Pattaya, Nico has thrown the bands Teo hands over to pay down the father's debt to Boyd, so the dealership survives and the father never learns that Nico knows."
+   "Rafael picks everything: the hull, the paint, the team, the number 7, which was Rafael's own offshore number in 1985. Nico has never once chosen a ski.",
+   "At fourteen Rafael sent Nico through Haulover inlet in a small-craft advisory for the sponsors' camera. Nico rolled under; a stranger pulled Nico out. Nico's chest has closed in big water ever since.",
+   "The envelopes. Since Pattaya, Nico has thrown the bands Teo hands over to pay down Rafael's debt to Boyd, so the dealership survives and Rafael never learns that Nico knows."
   ],
   "cold": "Bored mockery with nothing behind it; the grin switched off.",
   "mood": {
    "up": "Grinning, loud, showing off, flirting for an audience.",
-   "flat": "Cocky on autopilot, one eye on his phone.",
-   "down": "Jokes that stop halfway; eyes flat when the father comes up.",
+   "flat": "Cocky on autopilot, one eye on the phone.",
+   "down": "Jokes that stop halfway; eyes go flat when Rafael comes up.",
    "cold": "Sneering and short; calls you privateer like a slap."
   },
   "style": "anxious",
@@ -204,7 +205,7 @@
   "tour": true,
   "ri": 11,
   "gear": "a crimson-and-chrome race suit with blank panels",
-  "ski": "a crimson hull with chrome-white trim, the number 7 on the plates",
+  "ski": "a crimson hull with chrome-white trim and plain number plates",
   "look": {
    "m": "broad-shouldered, dark curly hair, olive skin, heavy brows, two days of stubble, dark eyes, a gap-toothed grin, a diamond stud in one ear",
    "w": "athletic and broad-shouldered, dark curls pulled back in a high ponytail, olive skin, strong brows, dark eyes, a gap-toothed grin, a diamond stud in one ear"
@@ -340,7 +341,8 @@
    "camille": 1,
    "vale": 1,
    "hap": 1,
-   "boyd": 1
+   "boyd": 1,
+   "jordan": 1
   }
  },
  "rory": {
@@ -355,9 +357,9 @@
   "role": "Crew chief and partner on 15% of purses; holder, water reader, the one who sleeps with the ski",
   "v": "Practical and dry, Homestead country by way of Miami; Spanish with the mother on the phone. Numbers, parts and weather. Calls you boss (ironic; you are partners) or by your plate number in the pits. Short sentences, teases, talks to the ski. Never says a feeling; says what got done (I changed your plugs). Deflects feelings with a joke below spark 40.",
   "know": [
-   "Rory sleeps with the ski because in 1999 the father left a boat unguarded one night and lost it, and the family farm stand with it.",
+   "Rory sleeps with the ski because in 1999 Rory's father left a boat unguarded one night and lost it, and nearly the family farm stand with it.",
    "The knee at 26: leading a regional on Lake Okeechobee, hit from behind in turn one. The medical debt is still being paid, which is why the 15% matters.",
-   "Northwake offered its junior programme at 25, and Rory turned it down to keep the father's stand open. Rory does not want to choose wrong twice."
+   "Northwake offered Rory its junior programme at 25, and Rory turned it down to keep the family's farm stand open. Rory does not want to choose wrong twice."
   ],
   "cold": "Works in silence and answers in part numbers.",
   "mood": {
@@ -568,7 +570,8 @@
    "marisa": 1,
    "teo": 1,
    "vale": 1
-  }
+  },
+  "tour": true
  },
  "lux": {
   "n": "Lux",
@@ -713,7 +716,8 @@
    "quinn": 1,
    "nour": 1,
    "vale": 1
-  }
+  },
+  "tour": true
  },
  "marisa": {
   "n": "Marisa",
@@ -721,8 +725,8 @@
   "age": 47,
   "g": "she",
   "rom": 0,
-  "role": "Northwake works team principal; wants titles and riders who obey",
-  "v": "Clipped, exact, never unkind, never warm. Numbers before names. Says we about the team and you about everyone else. Results are the only language she is fluent in. Dutch-born; careful English.",
+  "role": "Dutch-born Northwake works team principal; wants titles and riders who obey",
+  "v": "Clipped, exact, never unkind, never warm. Numbers before names. Says we about the team and you about everyone else. Results are the only language she is fluent in.",
   "know": [
    "She was a rally co-driver until a crash in Finland. She reads pace notes in her head at every start.",
    "Two seasons without a title and the board replaces her.",
@@ -817,7 +821,8 @@
    "camille": 3,
    "rory": 2,
    "quinn": 1
-  }
+  },
+  "tour": true
  },
  "teo": {
   "n": "Teo",
@@ -825,8 +830,8 @@
   "age": 44,
   "g": "he",
   "rom": 0,
-  "role": "Freight forwarder at every port and Boyd's man abroad; carries the offers and pays the envelopes",
-  "v": "Warm, courteous, unhurried; logistics as menace (Your container has a great deal of paperwork. Paperwork is like weather). Never threatens; regrets things in advance. Calls you my friend. Spanish with his daughters on the phone. Born in Valparaíso, Miami for twenty years.",
+  "role": "Valparaíso-born freight forwarder, Miami-based for twenty years; Boyd's man abroad at every port, who carries the offers and pays the envelopes",
+  "v": "Warm, courteous, unhurried; logistics as menace (Your container has a great deal of paperwork. Paperwork is like weather). Never threatens; regrets things in advance. Calls you my friend. Spanish with his daughters on the phone.",
   "know": [
    "Two daughters at university, and the tuition he pays in cash.",
    "Boyd holds the debt on Teo's forwarding licence.",
@@ -966,8 +971,13 @@
    "nico": 2,
    "vos": 2,
    "nour": 2,
-   "quinn": 1
-  }
+   "quinn": 1,
+   "ying": 2,
+   "aurelio": 2,
+   "bence": 2,
+   "clive": 1
+  },
+  "tour": true
  },
  "nour": {
   "n": "Nour",
@@ -979,10 +989,10 @@
    "both": true
   },
   "role": "The trackside host of the tour's live broadcast: the grid walk, the podium, the press conference and Saturday's scrums",
-  "v": "Two voices. On air: bright, warm, quick, built for the cut, never an um, your plate number (talk to me), Back to you upstairs. Off air: western Sydney, flat and fast, short sentences, a swear where it lands, a loud short laugh; Yeah, nah and Righto at most; Go, go, go. Calls you trouble (Gav's word). When hurt, goes on air: the bright voice in a dark car park; That's a great question means you hit something. Touches the earpiece when lying. Will not discuss the book, a rider's injury or another rider's private life; never flirts on air; answers a personal question with the next question in the rundown (Moving on).",
+  "v": "Two voices. On air: bright, warm, quick, built for the cut, never an um, your plate number (talk to me), Back to you upstairs. Off air: western Sydney carried in rhythm, not slang (no mate, no spelled accent): flat and fast, short sentences, a swear where it lands, a loud short laugh; Yeah, nah and Righto at most; Go, go, go. Calls you trouble (Gav's word). When hurt, goes on air: the bright voice in a dark car park; That's a great question means you hit something. Touches the earpiece when lying. Will not discuss the book, a rider's injury or another rider's private life; never flirts on air; answers a personal question with the next question in the rundown (Moving on).",
   "know": [
-   "At seventeen Nour called sprint cars on Saturday nights at a dirt track on the western edge of Sydney, from a tin booth with a broken heater: the youngest race caller in the state. The father drove the 3 a.m. bus and Nour rode along. The first TV crew put Nour on the infield for the hair.",
-   "Two seasons ago the tour stopped paying the crew over the winter. Nour found a forwarder who would ship the flight cases and the uplink for nothing, and signed. Free is the most expensive word in freight. The show has never said the word book.",
+   "At seventeen Nour called sprint cars on Saturday nights at a dirt track on the western edge of Sydney, from a tin booth with a broken heater: the youngest race caller in the state. Nour's father drove the 3 a.m. bus, and Nour rode along, which is how Nour learned to talk to anyone. The first TV crew that heard Nour call a race put Nour on the infield, for the hair. Nour's mother did that hair in the garage for every school photo.",
+   "Two seasons ago the tour stopped paying the crew over the winter. Nour found a forwarder who would ship the flight cases and the uplink for nothing, and signed. Free's the most expensive word in freight. Nour knows whose favour it is. The show has never said the word book.",
    "Every night in the hotel Nour calls the day's motos into a phone from the replay: four seasons of races nobody has heard, yours among them. The channel buying the show has already said it: good on the pontoon, not a caller."
   ],
   "cold": "The on-air voice, flawless and bright, aimed at you like a light.",
@@ -1022,12 +1032,14 @@
    "refs/nour-34.jpg"
   ],
   "look": {
-   "w": "Egyptian-Australian, warm olive-tan skin, long dark-brown hair to the middle of the back in big loose waves with caramel-brown lights from a centre part, strong arched dark brows, dark-brown eyes with a sharp black winged liner, high cheekbones, full lips in coral-red lipstick, an athletic strong build and a dancer's upright posture, chunky gold hoops with a yellow enamel inner band",
-   "m": "Egyptian-Australian, warm olive-tan skin, dark-brown hair short at the sides and swept back on top with caramel-brown lights, strong arched dark brows, dark-brown eyes, high cheekbones, clean-shaven with a strong jaw, an athletic strong build broad in the shoulder, a dancer's upright posture, chunky gold hoops with a yellow enamel inner band"
+   "w": "Egyptian-Australian, warm olive-tan skin, long dark-brown hair to the middle of the back in big loose waves with caramel-brown lights from a centre part, strong arched dark brows, dark-brown eyes with a sharp black winged liner, high cheekbones, full lips in coral-red lipstick, an athletic strong build and a dancer's upright posture, chunky gold hoops with a yellow enamel inner band, two thin gold rings on the left index and middle fingers",
+   "m": "Egyptian-Australian, warm olive-tan skin, dark-brown hair short at the sides and swept back on top with caramel-brown lights, strong arched dark brows, dark-brown eyes, high cheekbones, clean-shaven with a strong jaw, an athletic strong build broad in the shoulder, a dancer's upright posture, chunky gold hoops with a yellow enamel inner band, two thin gold rings on the left index and middle fingers"
   },
   "wear": {
-   "usual": "a fitted black sleeveless zip-front broadcast vest zipped to the collarbone with green and yellow side panels and gold piping, high-waisted black tailored trousers with green-and-yellow side stripes, white trainers, a clear earpiece wire, a belt pack with a small red light, a handheld microphone with a blank flag",
-   "off": "a cream silk shirt with rolled sleeves, high-waisted wide-leg black trousers, flat gold sandals, a plain black cap"
+   "usual": "a fitted black sleeveless zip-front broadcast vest with a stand-up collar, green and yellow side panels with a thin white stripe and gold piping, zipped to the collarbone and tucked into the waistband, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag",
+   "off": "a cream silk shirt with rolled sleeves, high-waisted wide-leg black trousers, flat gold sandals, a plain black cap",
+   "cover": "the broadcast kit's black zip jacket closed to the collar over the vest, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag",
+   "rain": "a black rain shell over the broadcast kit, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag"
   },
   "sched": [
    [

@@ -665,6 +665,59 @@
  ],
  "beats": [
   {
+   "id": "nico_t1_hit",
+   "k": "nico",
+   "in": "camille_pools",
+   "scene": [
+    {
+     "bg": "@pits",
+     "light": "night",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico Altamar shoulders in at the quay press rail at night under the canopy work lights, gold aviators pushed up, grinning at the reporters.",
+     "cap": "Then Nico, who has never waited for a question in {his:nico} life."
+    },
+    {
+     "bg": "@pits",
+     "light": "night",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico Altamar leans on the quay press rail at night under the canopy work lights and grins straight at the camera, a gold chain catching the lights.",
+     "say": [
+      [
+       "nico",
+       "Contact? That's racing, privateer. Look it up."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Call Nico out, on camera",
+     "tone": "bold",
+     "fx": {
+      "grudge": {
+       "nico": 10
+      },
+      "fol": 1000,
+      "flag": "nico_war"
+     }
+    }
+   ],
+   "var": "nico_t1",
+   "when": {
+    "contact": "nico"
+   }
+  },
+  {
    "id": "nico_t1",
    "k": "nico",
    "in": "camille_pools",
@@ -678,7 +731,7 @@
        "up"
       ]
      ],
-     "shot": "Nico Altamar shoulders in at the quay press rail at dusk, gold aviators pushed up, grinning at the reporters' phones.",
+     "shot": "Nico Altamar shoulders in at the quay press rail at night under the canopy work lights, gold aviators pushed up, grinning at the reporters.",
      "cap": "Then Nico, who has never waited for a question in {his:nico} life."
     },
     {
@@ -690,22 +743,33 @@
        "up"
       ]
      ],
-     "shot": "Nico Altamar leans on the quay press rail at dusk and grins straight at the camera, a gold chain catching the lights.",
+     "shot": "Nico Altamar leans on the quay press rail at night under the canopy work lights and grins straight at the camera, a gold chain catching the lights.",
      "say": [
       [
        "nico",
-       "You held your line in turn one, privateer. Annoying. Very annoying."
+       "You held your line in turn one, privateer. Annoying. Don't make it a habit."
       ]
      ],
      "v": [
       {
        "when": {
-        "contact": "nico"
+        "rdnf1": "nico"
        },
        "say": [
         [
          "nico",
-         "Turn one? That's racing, privateer. Look it up."
+         "The ski quit, privateer. Not me. Write that down."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "mbehind": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Saw you in my mirrors, privateer. For about a second."
         ]
        ]
       }
@@ -714,21 +778,17 @@
    ],
    "ch": [
     {
-     "t": "Into the cameras: \"Turn one, tomorrow. Hold yours.\"",
+     "t": "\"See you in turn one, Nico.\"",
      "tone": "bold",
      "fx": {
-      "grudge": {
-       "nico": 6
-      },
       "respect": {
        "nico": 3
       },
-      "sp": 4,
-      "fol": 1000,
-      "flag": "nico_war"
+      "sp": 4
      }
     }
-   ]
+   ],
+   "var": "nico_t1"
   },
   {
    "id": "nico_beach",
