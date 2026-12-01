@@ -56,7 +56,12 @@
    "up": [
     "Szia! One good start this morning. Only one. But it was so good.",
     "You're here! Watch my launch? Don't say anything. Just watch.",
-    "Okay, question. On the light, do you breathe in or out?",
+    {
+     "x": "Okay, question. On the light, do you breathe in or out?",
+     "when": {
+      "noflag": "gyr_lili_tip"
+     }
+    },
     {
      "x": "Erzsi gave me extra tejföl. She says it's for the help.",
      "at": "langos",
@@ -70,9 +75,14 @@
     "Hello. Lake's flat, wind's zero. No excuses.",
     "Szia. I'm watching Camille's launch on my phone. Again.",
     {
-     "x": "You said yes to dawn. I wrote it in my notebook. In pen.",
+     "x": "You said yes to dawn. I've planned forty starts. Bring coffee.",
      "when": {
-      "flag": "gyr_lili_help"
+      "flag": "gyr_lili_help",
+      "noflag": "gyr_gergo_foreman",
+      "wd": [
+       2,
+       3
+      ]
      }
     }
    ],
@@ -99,7 +109,7 @@
      }
     },
     {
-     "x": "Far poplars, not the light. It works. I'm so annoyed it works.",
+     "x": "Breathe out, then wait. It works. I'm so annoyed it works.",
      "at": "zamoly",
      "when": {
       "flag": "gyr_lili_tip"
@@ -109,7 +119,10 @@
    "flat": [
     "Hi. I have a list of questions. Only nine.",
     "Hello. I'm timing the wind on the flags. For no reason. Every reason.",
-    "Szia. Sit. I saved you some gravel.",
+    {
+     "x": "Szia. Sit. I saved you some gravel.",
+     "at": "zamoly"
+    },
     {
      "x": "Erzsi asked if you eat. I said I'd check. Do you eat?",
      "at": "langos"
@@ -132,7 +145,7 @@
     "Szia! I stole your launch. You can't have it back.",
     "Two hundredths faster, every start. My own stopwatch says so.",
     "One day I'll say it in an interview: I learned my start in Győr.",
-    "Hey, teacher. That's a joke. Mostly.",
+    "Hey, coach. That's a joke. Mostly.",
     {
      "x": "Watch the water break at the buoy. I can see it now. I see everything!",
      "at": "zamoly"
@@ -152,7 +165,7 @@
    "down": [
     "Hi. Can I sit here and not talk? Okay. Kösz.",
     "Hard day. Even good riders have them, yes? Say yes.",
-    "My father says I'm wasting the season. Then he hugs me. Confusing."
+    "My father says I'm wasting the season. He says it from the bank, timing me."
    ],
    "cold": [
     "I'm upset with you. I still want to talk about starts. Both.",
@@ -166,15 +179,15 @@
    "id": "lili_c_starts",
    "ask": "Ask where her starts go wrong",
    "st": 0,
-   "line": "Point three behind the top three. Every start. My father has a spreadsheet.",
+   "line": "The light goes, and my thumb waits. A tiny wait. My father has a spreadsheet.",
    "opts": [
     {
-     "t": "Ask where she loses the time",
+     "t": "Ask how long the wait is",
      "tone": "honest",
      "fx": {
       "t": 3
      },
-     "r": "Lili answers with her hands: the light, the thumb, a tiny wait. The wait."
+     "r": "Lili checks her stopwatch, not her memory. \"Three tenths. Always three.\""
     },
     {
      "t": "\"Spreadsheets don't ride.\"",
@@ -488,7 +501,7 @@
       "flag": "gyr_lili_tip",
       "b": 4
      },
-     "r": "Watch the far poplars, not the light. Lili tries it eight times. The eighth flies."
+     "r": "Breathe out, then wait for the light. Lili tries it eight times. The eighth flies."
     }
    ]
   },
@@ -526,7 +539,7 @@
         "flag": "gyr_lili_help",
         "noflag": "gyr_lili_coach"
        },
-       "cap": "You said yes to dawn, and the week said no. Lili asked for your hand anyway."
+       "cap": "You said yes to dawn, and the week said no. Lili still wants you at her stern."
       }
      ]
     },
@@ -725,11 +738,11 @@
        "down"
       ]
      ],
-     "shot": "Lili looks up toward the camera from the gravel beach in late afternoon, the folded letter pressed flat on her knee, jaw set.",
+     "shot": "Lili looks up toward the camera from the gravel beach in late afternoon, the letter folded small in her fist, jaw set.",
      "say": [
       [
        "lili",
-       "A place to study engineering, in the autumn. Should I tell my father?"
+       "I got into engineering for the autumn. They want an answer. Do I tell my father?"
       ]
      ]
     }
@@ -839,7 +852,7 @@
    "card": {
     "pic": "postcard",
     "lines": [
-     "Lili told her father. He drove the borrowed van to her first lecture.",
+     "Lili told her father. He asked which pumps. He reads about pumps now.",
      "She still races at weekends, quick off the line, for the fun of it."
     ]
    }
