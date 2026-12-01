@@ -13,6 +13,11 @@ const AI_BUOY_GAP=66;
 // makes a rival roll off earlier, so it does not arrive hot and wash out wide; it costs the winner about 2.3 s a race.
 // It is the knob to turn toward BRAKE if Pro feels too easy. The player's throttle aid still plans with BRAKE.
 const AI_BRAKE=40;
+// What contact between two skis costs (see collide). A touch closing slower than CONTACT_RUB units a second (about 6 mph)
+// is a rub and costs nothing. A harder one costs the ski that ran into the other CONTACT_TAKE of the speed it carried in,
+// never more than CONTACT_MAX of its speed, once in CONTACT_HOLD seconds. These are first guesses, to be tuned once
+// contact has been felt on a phone.
+const CONTACT_RUB=20, CONTACT_TAKE=.5, CONTACT_MAX=.3, CONTACT_HOLD=.4;
 // the water has height: GRAV pulls a ski that has left it back down, and a hop smaller than HOP is not worth calling one
 const GRAV=150, HOP=24, KICK=10, WAKE_T=1.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -323,7 +328,7 @@ function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
     top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,
     skill:me?1:lv.skill,ease:me?0:lv.ease,push:me?0:lv.push,line:me?0:lv.line,band:0,flow:0,lim:1,
     hold:me?.1:.12+Math.max(0,1.16-r.launch)*.8+Math.max(0,1-lv.skill)*.3,seed:ri*1.7,
-    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,beach:0,tn:0,tl:0,clean:true,
+    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,hc:0,beach:0,tn:0,tl:0,clean:true,
     laneNow:grid,laneT,dodge:0,bobble:0,sec:-1,trail:[],trailT:0};
 }
 
@@ -590,13 +595,23 @@ function glance(s,nx,ny){
 function collide(W,dt){
   const skis=W.skis, drag=Math.exp(-.4*dt);
   for(let i=0;i<skis.length;i++) for(let j=i+1;j<skis.length;j++){
-    // skis rub and part: nobody is stopped by a touch
+    // Two skis closer than 34 units have touched. The ski that ran into the other pays for it: it is the one put back,
+    // so the ski it hit is not towed along, and a hit (not a rub) costs it some of the speed it carried in.
     const a=skis[i], b=skis[j], dx=b.x-a.x, dy=b.y-a.y, d2=dx*dx+dy*dy;
     if(d2<1156&&d2>1e-4){
-      const d=Math.sqrt(d2), u=(34-d)/2/d;
-      a.x-=dx*u; a.y-=dy*u; b.x+=dx*u; b.y+=dy*u;
-      const rv=((b.vx-a.vx)*dx+(b.vy-a.vy)*dy)/d;
-      if(rv<-50&&a.bump<=0&&b.bump<=0) a.bump=b.bump=.25;
+      const d=Math.sqrt(d2), nx=dx/d, ny=dy/d, an=a.vx*nx+a.vy*ny, bn=b.vx*nx+b.vy*ny, rv=bn-an;
+      // ca and cb are the speed each ski carries into the other along the line between them. A patrol ski is shoved
+      // evenly and costs nothing here, as before: the chase has its own ram in chaseStep.
+      const law=a.cop||b.cop, ca=law?0:Math.max(0,an-Math.max(bn,0)), cb=law?0:Math.max(0,Math.min(an,0)-bn), cs=ca+cb;
+      const wa=cs>1?ca/cs:.5, ov=34-d;
+      a.x-=nx*ov*wa; a.y-=ny*ov*wa; b.x+=nx*ov*(1-wa); b.y+=ny*ov*(1-wa);
+      // Once per touch: skis pinned together in a pile-up would otherwise be stripped of speed on every step.
+      if(rv<-CONTACT_RUB&&a.hc<=0&&b.hc<=0){
+        const ja=Math.min(CONTACT_TAKE*ca,CONTACT_MAX*a.v), jb=Math.min(CONTACT_TAKE*cb,CONTACT_MAX*b.v);
+        a.vx-=ja*nx; a.vy-=ja*ny; b.vx+=jb*nx; b.vy+=jb*ny; a.hc=b.hc=CONTACT_HOLD;
+      }
+      // A hard hit shakes the player's camera and thuds, as a buoy or a bank does: shell.js acts on a bump over .27.
+      if(rv<-50&&a.bump<=0&&b.bump<=0) a.bump=b.bump=.3;
     }
   }
   for(const s of skis){
@@ -643,6 +658,7 @@ function collide(W,dt){
       }
     }
     if(s.bump>0) s.bump-=dt;
+    if(s.hc>0) s.hc-=dt;
     if(s.beach>0) s.beach-=dt;
   }
 }
