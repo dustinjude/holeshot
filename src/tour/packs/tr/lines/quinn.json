@@ -1659,7 +1659,7 @@
    "k": "quinn",
    "leg": "R2",
    "when": {
-    "flag": "tr_throw_r2",
+    "flag": "pat_throw_r2",
     "wd": 7,
     "slot": "n"
    },

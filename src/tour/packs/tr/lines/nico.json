@@ -955,17 +955,6 @@
    ],
    "ch": [
     {
-     "t": "After the show, confront Nico",
-     "tone": "honest",
-     "fx": {
-      "grudge": {
-       "nico": 5
-      },
-      "t": -5
-     },
-     "r": "\"An envelope? A tip, privateer. For the band.\" Cold. Then gone."
-    },
-    {
      "t": "Keep what you saw. You might need it",
      "tone": "cool",
      "fx": {
@@ -1620,14 +1609,6 @@
       "b": 4
      },
      "r": "Nico nods too many times. \"Yeah. Happy. Yeah.\""
-    },
-    {
-     "t": "\"Say it again. Proud. I missed it.\"",
-     "tone": "funny",
-     "fx": {
-      "sp": 4
-     },
-     "r": "\"Shut up.\" Nico is grinning at the table. \"Shut up, Plate.\""
     }
    ]
   },
@@ -2262,13 +2243,6 @@
       "t": 4
      },
      "r": "\"Myself.\" Nico says it like a new word. \"Okay. Okay, Plate.\""
-    },
-    {
-     "t": "Walk Nico to the car",
-     "fx": {
-      "b": 4
-     },
-     "r": "Nico drives off. Doesn't say where. Doesn't know yet."
     }
    ],
    "in": "mia_lastnight"

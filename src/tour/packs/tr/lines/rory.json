@@ -510,8 +510,7 @@
   {
    "when": {
     "side": [
-     "boyd",
-     "default"
+     "boyd"
     ],
     "tx": 40
    },

@@ -1545,15 +1545,6 @@
    ],
    "ch": [
     {
-     "t": "Join them",
-     "tone": "sweet",
-     "fx": {
-      "b": 4,
-      "meet": "andrea"
-     },
-     "r": "Andrea pulls out a chair. Camille doesn't object. From Camille, that's a welcome."
-    },
-    {
      "t": "\"Is that what you tell people about me?\"",
      "tone": "bold",
      "fx": {
