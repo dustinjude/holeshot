@@ -1,0 +1,384 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Cousin. Distant cousin. Very distant, today.",
+    "I smile at everyone. It's my job. This is the job smile.",
+    {"x": "The stall is open to everybody. Even you. Sit at the far end.", "at": "palmwine"}
+   ],
+   "flat": [
+    "Yes? I'm on two calls. You're the third.",
+    "I'll translate for you. I won't joke for you.",
+    {"x": "Need a driver? The paddock office has a list. I'm not on it today.", "at": "balige"}
+   ],
+   "down": [
+    "Not today. I'm out of charm. Even the cheap kind.",
+    "Some cousins I don't call back. Sit or don't.",
+    "I'm tired, and you're some of the reason."
+   ],
+   "cold": [
+    "Busy.",
+    "Ask someone else. Everybody here is related to somebody.",
+    {"x": "Pak Hendra's lunch was good? I heard it was very good.", "when": {"flag": "tob_fee"}}
+   ]
+  },
+  "0": {
+   "up": [
+    "A new face! Where from? No, let me guess. Miami. I'm never wrong.",
+    "Welcome, welcome. Poltak. I fix things. Boats, mostly. Sometimes people.",
+    {"x": "Driver, translator, mechanic, cousin? One man. Me. Good rates.", "at": "balige"},
+    {"x": "First time at the stall? Sit near the guitar. Far from the jug.", "at": "palmwine"}
+   ],
+   "flat": [
+    "Poltak. Fixer. Every crew that comes to the lake ends up with my number.",
+    "Two phones. One for work, one for family. They ring the same.",
+    {"x": "Passes, fuel, a tow, lunch. Tell me what's missing. I'll know a cousin.", "at": "balige"},
+    {"x": "No marga? Not yet, I said. I fix things. Give me the week.", "when": {"flag": "tob_marga_none"}}
+   ],
+   "down": [
+    "Sorry, sorry. A crew from Jakarta dropped a lens. In the lake.",
+    "One minute. My cousin's cousin is late with your fuel.",
+    "Bad signal, bad day. Both phones agree."
+   ],
+   "cold": [
+    "Mm. Hello. I'm on the phone.",
+    "I translate. I don't take sides. Today I don't even translate.",
+    {"x": "Hendra's fee, on camera. I've translated worse things. Not many.", "when": {"flag": "tob_fee"}}
+   ]
+  },
+  "1": {
+   "up": [
+    "Cousin! Good. I need somebody who laughs at my jokes.",
+    "There you are! I told three people you'd come by. Right twice.",
+    {"x": "Your place on the map is on my napkin. I added Rory. Rory doesn't know.", "when": {"flag": "tob_marga_map"}},
+    {"x": "You took Ompung's cloth with both hands. The market knew by noon. So did I.", "when": {"flag": "tob_ulos_given"}}
+   ],
+   "flat": [
+    "Need anything? Need nothing? I fix both.",
+    "I'm translating a crew boss and a canoe owner. Neither one is listening.",
+    {"x": "Tie your canopy down twice. The lake gets opinions after lunch.", "at": "balige"},
+    {"x": "Still no marga? Not yet. I'm patient. Ompung is faster.", "when": {"flag": "tob_marga_none"}},
+    {"x": "Microphones, cameras, and you said the cages. Brave. Or new here.", "when": {"flag": "tob_spoke"}}
+   ],
+   "down": [
+    "Both phones dead. I'm free. I hate it.",
+    "A crew cancelled. Thirty cousins just lost a week of work.",
+    "Cap off means a bad day. Don't tell anyone."
+   ],
+   "cold": [
+    "I'm working.",
+    "Ask me tomorrow. Tomorrow I'm nicer.",
+    {"x": "You took the money on camera. Hm. Lots of people take money.", "when": {"flag": "tob_fee"}}
+   ]
+  },
+  "2": {
+   "up": [
+    "Cousin! Sit. I have gossip in three languages. The English one is cleanest.",
+    "There's my favourite foreigner. Don't tell the other foreigners.",
+    {"x": "Grilled fish, sweet tea, a seat by the guitar. I fixed it already.", "at": "palmwine"},
+    {"x": "You said it out loud, to the microphones. Some of us only tell the lake.", "when": {"flag": "tob_spoke"}},
+    {"x": "Your branch on the map gets heavier. Ruth's people keep adding cousins.", "when": {"flag": "tob_marga_map"}}
+   ],
+   "flat": [
+    "What do you need? Don't say nothing. Nobody needs nothing.",
+    "My phones are quiet. Suspicious. Sit with me while it lasts.",
+    {"x": "Rory asked for a spanner. I found a cousin with a spanner. Fixed.", "at": "balige"},
+    {"x": "Not yet, I said. The map has a gap exactly your shape.", "when": {"flag": "tob_marga_none"}}
+   ],
+   "down": [
+    "A crew wants the cages at sunrise. I told them the light is better elsewhere.",
+    "Sit. I'm not funny today. I'll invoice you for tomorrow.",
+    "My aunt is sick. A small thing. Every aunt is a big thing."
+   ],
+   "cold": [
+    "Cousins argue. This is arguing. Sit anyway.",
+    "I'm still your fixer. I'm not still laughing.",
+    {"x": "Hendra's lunch, on camera. I know how easy that money is.", "when": {"flag": "tob_fee"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "Cousin! Real cousin now. No fee. Well. A small fee.",
+    "Here's my family! Everybody, this one is ours.",
+    "I told my wife about you. She says bring you to dinner. She means it.",
+    "Come back next year and I fix everything for free. Except fuel.",
+    "Your face is on half the phones on the shore road. I sent it.",
+    {"x": "The bench by the guitar is yours. I told the whole stall.", "at": "palmwine"},
+    {"x": "Ompung's cloth, your two hands. I tell that story to every crew now.", "when": {"flag": "tob_ulos_given"}},
+    {"x": "I told Dian every word. Now I can breathe. Strange feeling.", "when": {"flag": "tob_poltak_told"}}
+   ],
+   "flat": [
+    "Sit. Tell me who you met today. I'll tell you how you're related.",
+    "Two phones, no calls. A miracle. Sit before it ends.",
+    "Your grandmother. Is she the boss? Grandmothers are always the boss.",
+    "Every crew leaves, and most forget my number. You won't. I'll call you.",
+    "English from the crews, Indonesian from school, jokes from my uncle.",
+    {"x": "The afternoon wind is coming. I moved your canopy pegs. You're welcome.", "at": "balige"},
+    {"x": "The map's finished. You're next to Ompung. Cheeky, but she allowed it.", "when": {"flag": "tob_marga_map"}}
+   ],
+   "down": [
+    "Some weeks the lake is heavy. This is one.",
+    "Cap off. Sit. Don't fix me. I'm the fixer.",
+    "I've been quiet about some things. Quiet gets heavy too."
+   ],
+   "cold": [
+    "Family gets angry with family. This is that.",
+    "Not now, cousin. Later I'll be charming. Not now.",
+    {"x": "Hendra's fee. I know that money. It doesn't come off your hands.", "when": {"flag": "tob_fee"}}
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "poltak_c_work",
+   "ask": "Ask what a fixer does",
+   "st": 0,
+   "line": "Everything nobody else wants to. Boats, permits, lunch. A cousin with a crane.",
+   "opts": [
+    {"t": "Ask who he's fixed for", "tone": "honest", "fx": {"t": 3, "know": 1}, "r": "Every foreign crew at the lake since 2023. He kept every number. Two phones' worth."},
+    {"t": "Ask what he charges", "tone": "funny", "fx": {"b": 2}, "r": "\"For you? Friend price. It's higher. Friends call at night.\""},
+    {"t": "Say you could use a fixer", "fx": {"b": 3}, "r": "He has already fixed two things you didn't know were broken."}
+   ]
+  },
+  {
+   "id": "poltak_c_marga",
+   "ask": "Ask how he knows everyone",
+   "st": 1,
+   "line": "Every Batak carries a marga, a family name. Mine reaches half the lake.",
+   "opts": [
+    {"t": "Ask what a marga means", "tone": "honest", "need": {"t": 55}, "fx": {"t": 3, "know": 2}, "r": "Who is your brother, who is your uncle, who you may marry. So: everyone, somehow."},
+    {"t": "\"So you're related to everyone.\"", "tone": "funny", "fx": {"b": 3}, "r": "\"Not everyone. Only everyone useful.\""},
+    {"t": "Just listen", "fx": {"b": 1, "t": 1}}
+   ]
+  },
+  {
+   "id": "poltak_c_you",
+   "ask": "Let him ask about your season",
+   "st": 0,
+   "line": "Seven rounds, seven fixers. Who was the best? Lie to me. Say me.",
+   "opts": [
+    {"t": "\"You. Easily.\"", "tone": "funny", "fx": {"b": 3}, "r": "He tells both phones."},
+    {"t": "Tell him about your grandmother", "tone": "honest", "fx": {"t": 3, "b": 1}, "r": "\"Chela. Good name. Here she'd be running the stall in a week.\""},
+    {"t": "Tell him the season's been long", "fx": {"t": 2}, "r": "He stops joking for one whole sentence. \"Long is fine. Long means you're still in it.\""}
+   ]
+  },
+  {
+   "id": "poltak_c_cages",
+   "ask": "Ask about the cages",
+   "st": 1,
+   "line": "The cages? Every crew asks. I take them up to the terraces. Better light.",
+   "opts": [
+    {"t": "Ask why not the cages", "tone": "honest", "fx": {"t": 2}, "r": "\"Bad light. Very bad light.\" He is already dialling somebody."},
+    {"t": "Say Dian would shoot them anyway", "fx": {"t": 1}, "r": "\"Dian shoots everything. Dian goes alone.\" Poltak doesn't make it a joke."},
+    {"t": "Let it go", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "poltak_c_back",
+   "ask": "Bring him a coffee and wait out both calls",
+   "st": -1,
+   "line": "You waited through both calls. Nobody waits through both. Fine. Talk.",
+   "opts": [
+    {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 3}},
+    {"t": "Make him laugh first", "tone": "funny", "fx": {"t": 6, "b": 2}, "r": "It takes three tries. The third one is so bad he has to sit down."},
+    {"t": "Explain yourself", "fx": {"t": 5}}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on! I'm already deciding who to tell.",
+    "Wait, which cousin? Start again. Slowly. No, fast."
+   ],
+   "flat": [
+    "Mm. One ear for you, one for the phone. You get the good ear.",
+    "Go on. I'm listening in all three languages."
+   ],
+   "down": [
+    "Tell me. I'm quiet today, so I hear more.",
+    "Slowly. My head is somewhere else. It's coming back."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'm selling that one to the next crew.",
+    "Good! In Batak it's ruder. Don't ask me how."
+   ],
+   "flat": [
+    "Half a laugh now. The other half after my calls.",
+    "That joke only works in English. Lucky for you."
+   ],
+   "down": [
+    "Ha. Good. Today I laugh on the inside.",
+    "Tell me that one again tomorrow. I'll laugh properly."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Your family is proud! Forty cousins called me in one minute. I answered six.",
+   "You won! The whole map is shouting. Even the branches who don't like each other."
+  ],
+  "pod": [
+   "The family is proud! I'm sending the photo up every branch. Twice.",
+   "On the podium! Every cousin on the shore road says they knew you first."
+  ],
+  "pts": [
+   "Points! Your family is proud. Quietly. It's a big family, quiet takes effort.",
+   "Points in that wind. The family approves. I asked them all. Fast."
+  ],
+  "back": [
+   "Your family is proud you finished. In this family, finishing counts.",
+   "Hard water. The family says: eat something, come back next year."
+  ],
+  "dnf": [
+   "Your family is proud you're walking. That's the whole message. From everyone.",
+   "Out? Fine. The map doesn't care about results. It cares about you."
+  ],
+  "crash": [
+   "Sit! Don't stand yet. The family is proud and frightened. Mostly frightened.",
+   "I saw it from the grass. Both phones ringing. Every branch asks if you're whole."
+  ],
+  "remote": {
+   "win": ["Your family at Toba is proud! The whole stall watched on my phone. Twice."],
+   "pod": ["Podium! The family at the lake is proud. I sent it round the map."],
+   "pts": ["Points! Toba is proud of you. Your cousins checked the standings. All of them."],
+   "back": ["A hard one? Your family at the lake says eat, sleep, go again."],
+   "dnf": ["Out? The lake doesn't mind. Your family doesn't mind. Call me if you mind."],
+   "crash": ["I heard you went down. The whole map wants to know. Text me. Now, please."]
+  }
+ },
+ "beats": [
+  {
+   "id": "tob_marga",
+   "leg": "R7",
+   "wd": 1,
+   "slot": "e",
+   "at": "palmwine",
+   "label": "Poltak at the palm-wine stall",
+   "title": "What's your marga?",
+   "scene": [
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "up"]],
+     "shot": "Poltak waves toward the camera from a long bench at the palm-wine stall just after dark, the single bulb newly lit, two phones on the table.",
+     "say": [["poltak", "Sit! In Toba everyone is your cousin. Some are expensive cousins."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "flat"]],
+     "shot": "Poltak sets bamboo cups in a ring on the stall's plank table at night under the single bulb, tapping each one as he places it.",
+     "say": [["poltak", "This cup is Ompung Ruth. These, Togar's family. The riders go here, by the fish."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["togar", "up"], ["poltak", "up"]],
+     "shot": "Togar leans over Poltak's shoulder at the stall at night, laughing, adding two more bamboo cups to the ring on the plank table.",
+     "say": [["togar", "You forgot my aunts. Both of them. They'll know, Poltak. They always know."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "up"]],
+     "shot": "Poltak slides one empty bamboo cup to the edge of the ring toward the camera at night, eyebrows raised, the single bulb above him.",
+     "say": [["poltak", "And this empty one is you. So. What's your marga?"]]
+    }
+   ],
+   "ch": [
+    {"t": "Play along. Find your cup a place.", "tone": "funny", "fx": {"b": 6, "flag": "tob_marga_map"}, "r": "Ten minutes later you have a place in the ring, three cousins and a view on Togar's aunts."},
+    {"t": "\"I don't have one.\"", "tone": "honest", "fx": {"flag": "tob_marga_none", "t": 2}, "r": "Poltak leaves your cup in the ring anyway. \"Not yet.\""}
+   ]
+  },
+  {
+   "id": "poltak_sorry",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "n",
+   "at": "palmwine",
+   "label": "Poltak alone at the stall",
+   "title": "What Poltak steered",
+   "when": {"t": 60},
+   "scene": [
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "down"]],
+     "shot": "Poltak sits alone at the end of the palm-wine stall's bench at night, cap off and turning in his hands, two phones face down beside him.",
+     "cap": "The last night. The benches are emptying. Both of Poltak's phones are face down."
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "down"]],
+     "shot": "Poltak leans forward on the bench under the single bulb at night, elbows on his knees, looking toward the camera, the lake black behind.",
+     "say": [["poltak", "Three years ago Pak Hendra paid me. Not to fix things. To steer them."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "flat"]],
+     "shot": "Poltak points past the stall's tin roof at night toward faint lights out on the dark lake, cap back on, jaw set.",
+     "say": [["poltak", "Every crew that asked about the cages, I drove up to the terraces. Better light."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "down"]],
+     "shot": "Poltak turns a bamboo cup of sweet tea in both hands at the stall at night, not drinking, eyes on the cup.",
+     "say": [["poltak", "Dian came alone last year. I couldn't steer Dian, so I kept everyone else away."]]
+    }
+   ],
+   "ch": [
+    {"t": "\"Call Dian. Now. I'll stay.\"", "tone": "bold", "fx": {"flag": "tob_poltak_told", "t": 6, "b": 4, "know": 3},
+     "r": "Poltak dials before he can change his mind. His hand shakes. His voice doesn't.",
+     "then": [
+      {
+       "kind": "phone",
+       "who": [["dian", "flat"]],
+       "cap": "Dian: \"Don't move. Don't fix anything. I'm bringing the notebook.\""
+      }
+     ]},
+    {"t": "\"It stays between us.\"", "tone": "sweet", "fx": {"t": 3, "b": 2, "know": 3}, "r": "He puts the cap back on. \"Between us and God, then. God is less patient.\""},
+    {"t": "Ask why he's telling you", "tone": "honest", "fx": {"t": 4, "know": 3}, "r": "\"You learned my cousins' names. Pak Hendra never learned one.\""}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": ["tob_poltak_told", "tob_spoke"]},
+   "x": "Quinn's next film was the lake. The fixer told the story on camera himself.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Poltak fixed Quinn's next film: the cages, the village, the stall.",
+     "Pak Hendra's office never called him again. He says the phones feel lighter."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "tob_poltak_told"},
+   "x": "A letter from Hendra's lawyer. Poltak's answer: a photo of the cages.",
+   "card": {
+    "pic": "envelope",
+    "lines": [
+     "Poltak told Dian what Pak Hendra paid him to hide.",
+     "Hendra's people stopped hiring him. Some cousins got expensive. He sleeps fine."
+    ]
+   }
+  },
+  {
+   "x": "Quinn's next film shot a week at Toba. Poltak fixed every day of it.",
+   "card": {
+    "pic": "palmwine",
+    "lines": [
+     "Every foreign crew at the lake still ends up with Poltak's number.",
+     "Quinn's crew got two boats, forty cousins and the best bench at the stall."
+    ]
+   }
+  }
+ ]
+}
