@@ -99,6 +99,8 @@ ok(/Next: Marin/.test(A.R.getElementById('kview').textContent), 'Here names the 
 ok(t.where('marin') === 'club', 'Marin keeps hours: the club in the Evening', t.where('marin'));
 U.tap(/Go to the club/);
 ok(t.S.at === 'club' && where(t) === 'L0 wd1 e', 'moving takes no slot');
+// love.js (K3): flirting needs bond 28+ or spark 15+, and asking out bond 35+ and spark 35+ (tech 4.6 gates).
+Object.assign(t.pp('marin'), {b: 40, sp: 40});
 U.tap(/Talk to Marin/);
 ok(U.title() === 'Marin' && U.body().startsWith('Marin'), 'talking plays the greeting as a panel', U.body());
 const menu = U.labels();
@@ -151,6 +153,8 @@ ok(t.S.dn === d0 + 2, 'the daily hooks ran for every day passed', String(t.S.dn)
 
 // Travel: the depart seam's stand-in ends the leg; the next town's pack is fetched before the leg changes.
 U.choose(/Board/);
+// road.js (K2): the gap panel and "Who did you call most?" come between the flight and the arrival.
+for (let i = 0; i < 6 && t.S.leg === 'L0'; i++) { if (U.open()) U.choose(); await settle(); }
 await settle();
 ok(t.S.leg === 'R1' && t.S.c === 'kel' && t.S.dn === 22 && !!t.PK.kel && t.S.visited.includes('kel'), 'the next leg starts once its pack is in memory', `${t.S.leg} ${t.S.dn}`);
 ok(t.S.at === 'hotel', 'arrival puts you where you stay', t.S.at);

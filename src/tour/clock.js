@@ -161,7 +161,10 @@ const rest=()=>{log("You rest.");next({en:-REST})};
 // texts and calls still wait. It never skips past a promise due in between: it stops on that day and says why.
 function nextFixed(){
   const g=leg();if(!g)return null;
-  const n=SL().length,end=(legEndDn(g)+1)*n;
+  // A departure after the leg's last day (L0's on wd6, L2's on 10 Jan after the gap) is still this leg's: look up to it.
+  // Skipping across the last day runs legCheck, which plays L2's gap on the way (road.js).
+  const dep=seamsOf(g).find(x=>x.v==="depart");
+  const n=SL().length,end=(Math.max(legEndDn(g),dep?legStart(g)+dep.wd-1:-1)+1)*n;
   for(let a=now()+1;a<end;a++){const dn=Math.floor(a/n),sl=a%n,wd=dn-legStart(g)+1,s=slotId(sl);
     if(S.bt[slotKey(g,wd,s)]!=null)continue;
     const b=fixedBeat(g.id,wd,s,true),sm=seamAt(g,wd,s);
