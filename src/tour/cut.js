@@ -48,7 +48,8 @@ function playCut(t,panels,end,o){
     const w=panelWords(pn,k);
     const ch=last?fin.map(c=>[c[0],()=>{S.cut=null;c[1]&&c[1]()},c[2]]):[];
     const po=Object.assign({},pn,{_w:w,_k:k,_cut:{i,n:panels.length,last,next:()=>run(i+1),
-      skip:()=>{if(o.summary)blog(o.summary);run(panels.length-1)}}});
+      // a skipped scene leaves one line in the backlog: its summary, or its title (a greeting, a date, a call)
+      skip:()=>{blog("(Skipped) "+(o.summary||t));run(panels.length-1)}}});
     modal(t,"",ch,i===start&&o.lock,po);
   };
   run(start);
@@ -77,7 +78,7 @@ function panelPic(pn){
       if(pl)return {key:pl,html:HOOK.artImg(pl,"pic"),pend,chips:true}}
   }
   const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"");
-  return {key,html:drawPanel(pn,light),pend,chips:kind==="photo"||kind==="pov"};
+  return {key,html:drawPanel(pn,light),pend,chips:(kind==="photo"||kind==="pov")&&pn.bg!=="black"};
 }
 
 // Draws the sheet for one dialog: a cutscene panel (o is the panel) or a plain dialog (no o), both in the same layout.
@@ -92,7 +93,7 @@ function drawSheet(t,x,ch,o){
   const sp=w&&w.say[0]?w.say[0][0]:kind==="ring"||kind==="vc"||kind==="phone"?who[0]&&who[0][0]:"";
   const spm=(who.find(q=>q[0]===sp)||[])[1]||"flat";
   // the others in frame go on the slate only when the picture does not already carry their chips
-  const others=pic.chips?[]:who.filter(q=>q[0]!==sp);
+  const others=pic.chips||kind==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp);
   const slate=`<div class="slate"><b>${esc(sp?sayName(sp):"")}</b>${sp&&P[sp]?`<i class="mc" style="--mc:${MOODC[spm]||MOODC.flat}" title="${esc(spm)}"></i>`:""}`+
     `<span class="sl-at">${esc(kind==="photo"&&pn.bg&&pn.bg!=="black"?placeName(pn.bg):"")}</span><span class="sl-who">${others.map(q=>faceStub(q[0],q[1],24)).join("")}</span></div>`;
   let words="";
@@ -103,11 +104,11 @@ function drawSheet(t,x,ch,o){
   const inPic=kind==="card"||kind==="black";
   const chips=pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
   const nch=ch.length;
-  m.className=`sheet cine full k-${kind}${nch>3?" many":""}`;
+  m.className=`sheet cine full k-${kind}${nch>3?" more":""}`;
   m.setAttribute("aria-label",t||"");
   m.innerHTML=`<div class="cpic"${pic.pend?` data-pend="${esc(pic.pend)}"`:""}><h3 class="ttl">${esc(t)}</h3>${chips}${inPic?`<div class="words over">${words}</div>`:""}</div>`+
     slate+`<div class="words cband">${inPic?"":words}</div>`+
-    `<div class="chs n${Math.min(nch,9)}">${ch.map((c,i)=>`<button type="button" class="ch${/♥/.test(c[0])?" heart":""}" data-ch="${i}"${c[2]?" disabled":""}>${esc(c[0])}</button>`).join("")}</div>`+
+    `<div class="chs n${Math.min(nch,9)}">${ch.map((c,i)=>chBtn(c,i)).join("")}</div>`+
     `<div class="row"><button type="button" class="lk" data-bl aria-label="Backlog">Backlog</button><span class="dots">${cu&&cu.n>1?`${cu.i+1} / ${cu.n}`:""}</span>`+
     `<button type="button" class="lk" data-skip${cu&&!cu.last?"":" hidden"}>Skip</button><button type="button" class="nx" data-nx${cu&&!cu.last?"":" hidden"}>Next</button></div>`;
   // the inPic words carry the text for card and black panels; the caption band keeps its height, empty
@@ -121,6 +122,22 @@ function drawSheet(t,x,ch,o){
   m.hidden=false;
   if(w&&(w.cap||w.say.length))blog([...(w.cap?[w.cap]:[]),...w.say.map(([k2,l])=>sayName(k2)+": "+l)].join(" "));
   if(kind==="ring")snd("ring");
+  fitWords(m.querySelector(".cband"));
+}
+// A choice button: the words, then the tail that must always show (the ♥, a price), kept apart so a long label can
+// shrink a step and then clamp to two lines without losing them. The button's text is the label exactly as given.
+const TAILRE=/((?: ♥| · -?\$[\d,]+(?: dirty)?)+)$/;
+function chBtn(c,i){
+  const lab=String(c[0]),m=TAILRE.exec(lab),main=m?lab.slice(0,m.index):lab,tail=m?m[1]:"";
+  return `<button type="button" class="ch${/♥/.test(lab)?" heart":""}${lab.length>30?" long":""}" data-ch="${i}"${c[2]?" disabled":""}>`+
+    `<span class="ct">${esc(main)}</span>${tail?`<span class="tl">${esc(tail)}</span>`:""}</button>`;
+}
+// The caption band has a fixed height (two lines at 17 pt). Words that do not fit there take a smaller size, then a
+// smaller one that fits three short lines, and only then are clamped; the backlog keeps every word.
+function fitWords(b){
+  if(!b||!b.textContent.trim())return;
+  for(const c of ["","f1","f2"]){b.className="words cband"+(c?" "+c:"");if(b.scrollHeight<=b.clientHeight+1)return}
+  b.classList.add("clip");
 }
 
 // A picture made while its panel is open dissolves in over the drawing (tech 4.11, picLate).

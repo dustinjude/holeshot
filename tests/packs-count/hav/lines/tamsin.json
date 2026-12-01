@@ -228,62 +228,6 @@
  ],
  "beats": [
   {
-   "id": "hav_houseboat",
-   "k": "boyd",
-   "leg": "R9",
-   "wd": 2,
-   "slot": "n",
-   "at": "channel",
-   "label": "Boyd's houseboat",
-   "title": "Placeholder: Boyd lays out Friday night.",
-   "scene": [
-    {
-     "bg": "channel",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Wide shot: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
-     "cap": "Placeholder: Boyd lays out Friday night."
-    },
-    {
-     "bg": "channel",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Medium shot: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
-     "cap": "Placeholder: the scene goes on."
-    },
-    {
-     "bg": "channel",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Close-up: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
-     "cap": "Placeholder: a short reply."
-    },
-    {
-     "bg": "channel",
-     "who": [
-      [
-       "boyd",
-       "flat"
-      ]
-     ],
-     "shot": "Low angle: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
-     "cap": "Placeholder: your side decides."
-    }
-   ]
-  },
-  {
    "id": "hav_bag",
    "leg": "R9",
    "wd": 5,

@@ -188,6 +188,19 @@ t.S.f.zz_fb = {d: 0, r: 0};
 ok(pickG() === 'zz_b', 'var: highest pri first, ahead of file order', pickG());
 t.S.bt.zz_a = {d: 0, l: 'R1'};
 ok(pickG() === undefined, 'var: once one member has played, the group is done', String(pickG()));
+// A group gate (vgate): read before any member's when; when it fails no member plays (the slot is free), the catch-all
+// included; "Skip to" labels (stat) ignore it.
+t.packAdd('zy', {people: {}, lines: {zed: {beats: [
+  {id: 'zy_a', var: 'zy_g', pri: 1, when: {flag: 'zz_fa'}, vgate: {flag: 'zy_gate'}, scene: [], ch: []},
+  {id: 'zy_c', var: 'zy_g', vgate: {flag: 'zy_gate'}, scene: [], ch: []}]}}});
+const pickY = o => (t.beatPick(Object.values(t.BEAT).filter(b => b.var === 'zy_g'), o)[0] || {}).id;
+ok(pickY({any: 1}) === undefined, 'vgate: a failing gate plays no member, the catch-all included', String(pickY({any: 1})));
+ok(pickY({stat: 1}) === 'zy_a', 'vgate: stat (Skip to labels) ignores the gate as it ignores every condition', String(pickY({stat: 1})));
+t.S.f.zy_gate = {d: 0, r: 0};
+ok(pickY({any: 1}) === 'zy_a', 'vgate: with the gate open, the members pick as before', String(pickY({any: 1})));
+delete t.S.f.zz_fa;
+ok(pickY({any: 1}) === 'zy_c', 'vgate: with the gate open, the catch-all plays when no other member holds', String(pickY({any: 1})));
+t.S.f.zz_fa = {d: 0, r: 0};
 // The town's resolution group, by the weekend's band.
 const res = () => t.beatPick(Object.values(t.BEAT).filter(b => b.var === 'kel_res'), {any: 1})[0].id;
 ok(res() === 'kel_res_any', 'resolution: before the weekend, the catch-all', res());
@@ -270,7 +283,7 @@ const W = ['st', 'stx', 'b', 'bx', 't', 'tx', 'know', 'mood', 'cash', 'pmood', '
   'lodge', 'dirty', 'debt', 'roofp', 'heat', 'heatx', 'bars', 'barsx', 'desc', 'case', 'casex', 'fol', 'mrep', 'shows', 'spm', 'spon', 'nospon',
   'card', 'side', 'keep', 'quinnhold', 'raced', 'res', 'm1', 'rm1', 'rdnf1', 'last', 'lastx', 'ahead', 'behind', 'mahead', 'mbehind', 'contact',
   'holeshot', 'pos', 'posx', 'stand', 'gap', 'gapx', 'lead', 'alive', 'wins', 'pods', 'streak', 'qual', 'rpos', 'rposx', 'rres', 'grudge',
-  'respect', 'h2h', 'throw', 'crown', 'plate', 'champ', 'wear', 'wearx', 'luckk', 'podk', 'tk', 'leakd', 'rr'];
+  'respect', 'h2h', 'throw', 'crown', 'plate', 'champ', 'wear', 'wearx', 'luckk', 'podk', 'tk', 'leakd', 'rr', 'dates'];
 const F = ['b', 't', 'scar', 'bk', 'tk', 'cash', 'mood', 'en', 'pmood', 'flag', 'unflag', 'mem', 'memk', 'gossip', 'xp', 'log', 'news', 'did', 'meet',
   'heat', 'sp', 'jl', 'wo', 'spk', 'jlk', 'wok', 'rom', 'romk', 'excl', 'hid', 'trav', 'secret', 'reveal', 'leak', 'jlall', 'know', 'lie', 'told',
   'fly', 'call', 'text', 'cx', 'promise', 'ult', 'adr', 'pair', 'epi', 'keep', 'slots', 'sleep', 'go', 'cue', 'skip', 'forfeit', 'dirty', 'debt',
@@ -284,7 +297,7 @@ const sample = {since: {zz_fa: 0}, lvl: {ride: 0}, sto: {noa: 0}, stox: {noa: 3}
   h2h: {vela: [0, 0]}, ult: true, debt: true, spon: true, nospon: true, luckk: null, podk: null, leg: 'R1', legx: 'R1', c: 'kel', slot: 'e', mood: 'flat',
   met: 'noa', notmet: 'zz', with: 'noa', seen: 'kel_held', notseen: 'zz', hap: 'x', ph: 'post', at: 'yard', visited: 'kel', style: 'secure', dz: 'proud',
   cast: 'w', lodge: 'home', card: 'x', side: 'x', keep: 'x', throw: 'ok', crown: 'win', plate: 'win', ahead: 'vela', behind: 'vela', mahead: 'vela',
-  mbehind: 'vela', contact: 'vela', rdnf1: 'vela', romany: [2, 3], chance: 0.5, wd: [1, 7], dow: [0, 6], tk: {noa: 0}, leakd: 'noa', rr: ['vela', 'you']};
+  mbehind: 'vela', contact: 'vela', rdnf1: 'vela', romany: [2, 3], chance: 0.5, wd: [1, 7], dow: [0, 6], tk: {noa: 0}, leakd: 'noa', rr: ['vela', 'you'], dates: {noa: 1}};
 const bools = new Set(['road', 'home', 'claim', 'excl', 'hid', 'trav', 'taken', 'here', 'saw', 'told', 'ultdue', 'promise', 'adr', 'sober', 'hung', 'desc',
   'quinnhold', 'raced', 'holeshot', 'lead', 'alive', 'champ']);
 const bad = [];
@@ -429,6 +442,27 @@ ok(ui(C.R).title() === 'Marin' && C.t.S.bt.marin_arrive == null, 'a fixed beat c
   ok(/Text from Noa/.test(u.title()) && /postcard from the quay/.test(u.body()) && q.P.noa?.away === 1, 'it shows Noa by name, from the carried record', u.title() + ' ' + u.body());
   u.choose(/Write back/);
   ok(S.bt.noa_t_postcard != null && !Q.errors.length, 'answering it marks it seen, with no page errors', Q.errors.join(' | '));
+}
+
+// ---------- a date played ----------
+// A played date is marked seen in S.bt (seen:"marin_d_stilts" reads it) and counted (dates:{marin:n}).
+{
+  const D = await page();
+  const u = ui(D.R), T2 = D.t;
+  D.R.getElementById('adult').click(); await settle();
+  D.R.getElementById('begin').click();
+  u.choose(); u.choose();
+  u.tap(/Go to the club/);
+  Object.assign(T2.pp('marin'), {b: 40, sp: 40});
+  ok(!T2.whenOk(null, {dates: {marin: 1}}) && !T2.whenOk(null, {seen: 'marin_d_stilts'}), 'dates and seen are false before any date');
+  u.tap(/Talk to Marin/);
+  u.choose(/Take Marin out: Stilt houses/);
+  u.choose(/Head back/);
+  ok(T2.S.bt.marin_d_stilts != null && T2.whenOk(null, {seen: 'marin_d_stilts'}), 'a played date is marked seen in S.bt', JSON.stringify(T2.S.bt.marin_d_stilts));
+  ok(T2.pp('marin').dc === 1 && T2.whenOk(null, {dates: {marin: 1}}) && !T2.whenOk(null, {dates: {marin: 2}}), 'dates: {marin: 1} after one date, not 2', String(T2.pp('marin').dc));
+  T2.pp('marin').dc = 0; T2.pp('marin').dv = ['marin_d_stilts', 'marin_d_colada'];
+  ok(T2.whenOk(null, {dates: {marin: 2}}) && !T2.whenOk(null, {dates: {nobody: 0}}), 'dates: an older save\'s distinct dates count as a floor; a missing person is false');
+  ok(!D.errors.length, 'no page errors in the date run', D.errors.join(' | '));
 }
 
 // ---------- tokens are escaped ----------
