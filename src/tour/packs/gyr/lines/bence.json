@@ -14,7 +14,7 @@
    "down": [
     "Not tonight. My knee and I are both closed.",
     "Find another bar. There isn't one. So drink quickly.",
-    "Bad night. Don't make it a worse one."
+    "Bad knee, worse match. Keep it short, champion."
    ],
    "cold": [
     "You. Four. Cash.",
@@ -30,12 +30,12 @@
    ],
    "flat": [
     "Beer is four, fröccs is five, advice is free and worth it.",
-    "Plastic cups. Nobody clinks plastic. Good for everybody.",
+    "Plastic cups. Unbreakable. Unlike the home side's defence.",
     "Sit where you can see the screen. Everybody does."
    ],
    "down": [
     "Quiet tonight. The paddock is saving money. Terrible habit.",
-    "My knee says rain. My knee is usually right.",
+    "The knee is aching. Weather's coming. It's never cost me money.",
     "Sit. Drink something. I need the company more than the four."
    ],
    "cold": [
@@ -73,9 +73,33 @@
      }
     },
     {
+     "x": "A man in a grey suit rang. Very polite. Read me my own licence. Yours?",
+     "when": {
+      "flag": "tr_side_kerr"
+     }
+    },
+    {
      "x": "Your odds moved an hour ago. Somebody in Miami is very sure of you.",
      "when": {
       "flag": "tr_side_boyd"
+     }
+    },
+    {
+     "x": "Teo paid his whole tab tonight. First time ever. What did you sell him?",
+     "when": {
+      "flag": "tr_side_teo"
+     }
+    },
+    {
+     "x": "You've got the look of somebody already leaving. Bars see it first.",
+     "when": {
+      "flag": "tr_side_none"
+     }
+    },
+    {
+     "x": "Teo asked me which way you'll jump. I said nobody knows. Not even you.",
+     "when": {
+      "flag": "gyr_side_later"
      }
     }
    ],
@@ -93,7 +117,7 @@
   "2": {
    "up": [
     "Champion! Your stool's been waiting. I charged it rent.",
-    "Basszus, you're popular. Three people asked me where you eat.",
+    "You're popular, champion. Three people asked me where you eat.",
     "Cold beer and a blind referee. A perfect night.",
     "My weather says rain this week. My weather costs money, so it's right."
    ],
@@ -108,9 +132,21 @@
      }
     },
     {
+     "x": "A sergeant from Miami rang the bar. Asked about my paper. Friend of yours?",
+     "when": {
+      "flag": "tr_side_brito"
+     }
+    },
+    {
      "x": "A man in a grey suit rang. Very polite. Read me my own licence. Yours?",
      "when": {
       "flag": "tr_side_kerr"
+     }
+    },
+    {
+     "x": "Your odds moved an hour ago. Somebody in Miami is very sure of you.",
+     "when": {
+      "flag": "tr_side_boyd"
      }
     },
     {
@@ -120,15 +156,15 @@
      }
     },
     {
-     "x": "Still not picked a side? The book hates a draw, champion.",
-     "when": {
-      "flag": "gyr_side_later"
-     }
-    },
-    {
      "x": "You've got the look of somebody already leaving. Bars see it first.",
      "when": {
       "flag": "tr_side_none"
+     }
+    },
+    {
+     "x": "Teo asked me which way you'll jump. I said nobody knows. Not even you.",
+     "when": {
+      "flag": "gyr_side_later"
      }
     }
    ],
@@ -139,14 +175,14 @@
    ],
    "cold": [
     "You've got a tab and a face. Pay one of them.",
-    "I pour. You drink. That's the arrangement now.",
-    "The screen's on."
+    "I pour. You drink. We used to talk.",
+    "The match needs me more than you do."
    ]
   },
   "3": {
    "up": [
     "Champion! Maybe the real kind. Sit, the stool's yours.",
-    "There you are. I told the paddock you'd come. I took bets.",
+    "Look who it is. I told the paddock you'd come. I took bets.",
     "Tonight the beer's on me. Don't tell Teo. He'll invoice me.",
     "A full bar, a good match, a friend at the counter. Rare night.",
     "Szia, szia! Second half's starting. You're my lucky charm."
@@ -157,6 +193,12 @@
     "Football, beer and the lake. Everything else is paperwork.",
     "I don't bet on friends. Mostly.",
     "Kösz for the company. The match is a boring one.",
+    {
+     "x": "Keep that paper somewhere dry, champion. Paper hates a storm.",
+     "when": {
+      "flag": "gyr_slips"
+     }
+    },
     {
      "x": "A sergeant from Miami rang the bar. Asked about my paper. Friend of yours?",
      "when": {
@@ -170,6 +212,12 @@
      }
     },
     {
+     "x": "Your odds moved an hour ago. Somebody in Miami is very sure of you.",
+     "when": {
+      "flag": "tr_side_boyd"
+     }
+    },
+    {
      "x": "Teo paid his whole tab tonight. First time ever. What did you sell him?",
      "when": {
       "flag": "tr_side_teo"
@@ -179,6 +227,12 @@
      "x": "You've got the look of somebody already leaving. Bars see it first.",
      "when": {
       "flag": "tr_side_none"
+     }
+    },
+    {
+     "x": "Teo asked me which way you'll jump. I said nobody knows. Not even you.",
+     "when": {
+      "flag": "gyr_side_later"
      }
     }
    ],
@@ -239,7 +293,7 @@
      "fx": {
       "b": 3
      },
-     "r": "Kozma writes nothing down. \"I like you. I don't bet on liking.\""
+     "r": "Kozma's pencil doesn't move. \"I like you. I don't bet on liking.\""
     },
     {
      "t": "Ask who sets them",
@@ -368,7 +422,7 @@
    "line": "You paid. With interest, even. Sit. The second half is better.",
    "opts": [
     {
-     "t": "Apologise properly",
+     "t": "Say sorry and mean it",
      "tone": "honest",
      "fx": {
       "t": 10,
@@ -383,7 +437,7 @@
       "t": 6,
       "b": 3
      },
-     "r": "The bar cheers. Nobody clinks. Kozma pours you the first one."
+     "r": "The bar cheers. Kozma pours you the first one and doesn't charge it."
     },
     {
      "t": "Just watch the match",
@@ -403,7 +457,7 @@
     "Tell me the rest. I'll pour slowly."
    ],
    "flat": [
-    "Mm. Go on. I'm listening with one ear.",
+    "Mm. Go on. I can pour and listen. Not both well.",
     "Go on. The other ear is on the match.",
     "I hear you. Nobody else does in here. Keep going."
    ],
@@ -415,17 +469,17 @@
   },
   "joke": {
    "up": [
-    "Ha! That one I'm stealing. I'll sell it back to you.",
+    "Ha! That one's worth money. I'll charge the next table for it.",
     "Very good. Worth a free refill. Almost.",
     "Funny! Tell it louder. The paddock needs a laugh."
    ],
    "flat": [
     "Mm. I've heard worse. From referees.",
     "That's a three out of ten. The match is a two.",
-    "I laughed inside. My face is on the tab."
+    "My face doesn't laugh on credit. The rest of me did."
    ],
    "down": [
-    "Not tonight, champion. Tomorrow I laugh twice.",
+    "Save it for a winning night, champion. This isn't one.",
     "Save it. My knee isn't in the mood.",
     "Kind of you. I can't tonight."
    ]
@@ -434,7 +488,7 @@
  "race": {
   "win": [
    "Champion, properly this time. Your odds were good. For me.",
-   "You won. Half the paddock bet against you. Your odds were good, for me.",
+   "You won. Half the paddock bet against you. I didn't. Drink up.",
    "A win! A round for the bar. The bar did very well today."
   ],
   "pod": [
@@ -449,7 +503,7 @@
   ],
   "back": [
    "The back of the field. Your odds were very good. For me.",
-   "A bad day on the water, a good day at the bar. Sorry, champion.",
+   "The lake took your day. The bar took everybody's money. Sorry, champion.",
    "Don't look at the screen. Have a drink. This one's on the house."
   ],
   "dnf": [
@@ -501,7 +555,7 @@
        "flat"
       ]
      ],
-     "shot": "Kozma leans on the container bar's counter at night, face lit blue by a football match on a screen beside him, a bag of ice on his knee.",
+     "shot": "Kozma leans on the container bar's counter at night, a bag of ice on his knee, his face lit blue by a football screen turned away from the camera.",
      "cap": "A friendly on the screen. Kozma watches it like a cup final, ice on his knee."
     },
     {
@@ -544,7 +598,7 @@
      }
     },
     {
-     "t": "Just watch it with him",
+     "t": "Pull up a stool for the second half",
      "tone": "funny",
      "fx": {
       "b": 4
@@ -579,7 +633,7 @@
       ]
      ],
      "shot": "Kozma wipes down the container bar's counter late at night, the stools empty, string bulbs swaying, the football screen's glow on his face.",
-     "cap": "Last orders went an hour ago. Kozma hasn't asked you to go. Your phone buzzes."
+     "cap": "The bar has emptied early. Kozma hasn't asked you to go. Your phone buzzes."
     },
     {
      "kind": "phone",
@@ -616,7 +670,7 @@
        "flat"
       ]
      ],
-     "shot": "Kozma slides a small slip of blurred handwriting across the bar counter toward the camera at night with two fingers, eyes level.",
+     "shot": "Kozma pins a small slip of blurred handwriting to the container bar's counter at night with two fingers, eyes level toward the camera.",
      "say": [
       [
        "bence",
@@ -719,7 +773,7 @@
        "down"
       ]
      ],
-     "shot": "Teo stands in pouring rain at the foot of the container's ramp at night, pale-blue guayabera soaked dark, leather folder held over his head, lightning behind.",
+     "shot": "Teo on the container ramp in night rain, leather document folder over his shaved head, salt-and-pepper beard, reading glasses on a cord, pale-blue guayabera, pressed grey trousers, polished loafers.",
      "say": [
       [
        "teo",
@@ -806,7 +860,7 @@
        "flat"
       ]
      ],
-     "shot": "Teo stands dripping just inside the container at night, pale-blue guayabera soaked dark, leather folder under one arm, wiping his reading glasses, rain behind him.",
+     "shot": "Teo inside the container at night wiping his reading glasses on their cord, shaved head, salt-and-pepper beard, pale-blue guayabera, pressed grey trousers, polished loafers, leather document folder underarm.",
      "cap": "Teo steps in and stands well clear of the ski, so the water won't touch it.",
      "say": [
       [
@@ -824,7 +878,7 @@
        "up"
       ]
      ],
-     "shot": "Teo opens his leather document folder on the container's workbench at night under the work lamp, smiling tiredly toward the camera, rain behind.",
+     "shot": "Teo smiles tiredly toward the camera over his open leather document folder at night: shaved head, salt-and-pepper beard, reading glasses on a cord, pale-blue guayabera, pressed grey trousers, polished loafers.",
      "say": [
       [
        "teo",
@@ -873,7 +927,7 @@
        "flat"
       ]
      ],
-     "shot": "Rory sets a wrench down on the container's workbench at night and looks toward the camera, the hail easing to rain behind the open doors.",
+     "shot": "Rory sits on the cooler inside the container at night, a wrench across the knees, looking toward the camera, hail easing to rain beyond the doors.",
      "cap": "The hail eases off. Rory hasn't moved from the cooler, and won't.",
      "say": [
       [
@@ -959,11 +1013,11 @@
        "down"
       ]
      ],
-     "shot": "Nico Altamar leans forward in a plastic chair in the riders' tent in the morning, crimson-and-chrome race suit, shaking his head at the whiteboard.",
+     "shot": "Nico Altamar leans forward in a plastic chair in the riders' tent in the morning, crimson-and-chrome race suit, scowling at the whiteboard.",
      "say": [
       [
        "nico",
-       "Wait for it to pass. Nobody gives out a trophy for drowning."
+       "Wait it out, privateer. Nobody gives out a trophy for drowning."
       ]
      ]
     }
@@ -1006,7 +1060,7 @@
     "flag": "gyr_slips",
     "noflag": "gyr_cards_asked"
    },
-   "text": "Your slips are in a shoebox behind my fridge. Havasu, or I burn them.",
+   "text": "That envelope weighs nothing, champion. In Havasu it weighs a lot. Keep or burn?",
    "opts": [
     {
      "t": "\"Keep them for Havasu.\"",
@@ -1053,8 +1107,8 @@
    "card": {
     "pic": "paddockbar",
     "lines": [
-     "Kozma still pours in plastic cups. Nobody clinks.",
-     "Your number is on a slip in a box. He'll sell it to whoever asks."
+     "Kozma still pours in plastic cups, still talks to the screen.",
+     "He still keeps paper. Somebody always pays for it."
     ]
    }
   }
