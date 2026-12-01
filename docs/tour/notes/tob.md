@@ -1,0 +1,86 @@
+# Lake Toba (`tob`), round 7: writer's notes (C12)
+
+Branch `plate-one-tob`. Bible 5.7 is the source; this file is the plan every lines file follows, and the list of what was invented or changed.
+
+## Files and owners inside the pack
+
+| File | Holds |
+|---|---|
+| `city.json`, `people.json`, `street.json` | the town, the five locals, five street encounters |
+| `lines/ruth.json` | `tob_ulos` (arrival), `tob_loom`, **`tob_tear`** (between-motos host), the resolution `tob_res` (var group), the card texts |
+| `lines/dian.json` | `dian_meet`, `dian_shoot`, `tob_photos` (twist), `dian_hendra` (part of `tob_hosp`), `tob_press`, `dian_kiss`, two dates, five endings, `follow`, `dock`, `dian_t_prints` |
+| `lines/togar.json` | `tob_togar` (duel), `tob_sing` (set piece), **`tob_teo`** (Teo's book beat, `k:"teo"`), `togar_t_freight` |
+| `lines/hendra.json` | `tob_cages` (the turn), `tob_hosp` (hospitality host), `hendra_after` |
+| `lines/poltak.json` | `tob_marga`, `poltak_sorry` |
+
+## The week as built
+
+| Day | Morning | Afternoon | Evening | Night |
+|---|---|---|---|---|
+| 1 Mon | **`tob_ulos`** (fixed, `balige`) | ride (engine) | `tob_marga` (`palmwine`); `dian_meet` (`shore`) | **`tob_teo`** (`palmwine`, offered, `k:"teo"`); Boyd's last ask arrives by text (Miami's) |
+| 2 Tue | dawn (engine) | `tob_loom` (`ruthhouse`) | free | the raid on Vos's tower (Miami's, by phone) |
+| 3 Wed | free | **`tob_cages`** (fixed, `cages`) | free (Ari's call) | free (Quinn's villain) |
+| 4 Thu | `dian_shoot` (`cages`, if `tob_witness`) | **`tob_togar`** (fixed, `balige`) | free (Vale's call) | **`tob_photos`** (fixed, `shore`) |
+| 5 Fri | meeting (engine) | quali (engine) | **`tob_hosp`** (fixed, `balige`; part `dian_hendra`) | **`tob_sing`** (fixed, `palmwine`) |
+| 6 Sat | pre (engine) | moto 1, then **`tob_tear`** (fixed; part `camille_medtent` / `camille_medtent_sold`) | **`tob_press`** (fixed) | `dian_kiss`, `hendra_after`, `nico_lake`, `rory_canopy` (offered) |
+| 7 Sun | morning (engine) | moto 2 (engine) | **`tob_res`** (fixed var group, `ruthhouse`) | `dian_kiss`, `poltak_sorry`, `hendra_after` (offered); card texts; `togar_t_freight` |
+
+## Flags (pack `tob`)
+
+| Flag | Set by | Read by |
+|---|---|---|
+| `tob_ulos_given` | `tob_ulos`: receive it with both hands | Ruth's greetings, `tob_res` win band (marga shouted), epi |
+| `tob_ulos_asked` | `tob_ulos`: ask Togar what to do | Togar's greetings |
+| `tob_marga_map` | `tob_marga`: play along | Poltak's greetings and race lines, `tob_res` pts band |
+| `tob_marga_none` | `tob_marga`: "I don't have one." | Poltak's greetings ("Not yet.") |
+| `tob_bet` / `tob_band` / `tob_teo_no` | `tob_teo` (Teo's book) | Togar's cold greetings, `tob_res` variants, Dian (photographs) |
+| `tob_fee` | `tob_cages`: Hendra's lunch and the fee; or `tob_press`: back Hendra | Dian (heartbreak ending), Ruth (cold), Hendra, `tob_res` |
+| `tob_witness` | `tob_cages`: Dian's dawn shoot | `dian_shoot`, Dian's greetings |
+| `tob_photos_copy` | `tob_photos`: ask for copies (Dian's trust 55+) | the card texts |
+| `tob_photos_hold` | `tob_photos`: ask Dian to hold them | Dian's greetings, endings |
+| `tob_photos_lie` | `tob_photos`: "It's nothing." (`lie`) | Dian's heartbreak ending |
+| `tob_con` | `tob_hosp`: pose with Hendra "for balance" | Dian's con ending, marga card texts (`noflag`) |
+| `tob_asked` | `dian_hendra` (part) or `dian_c_assign`: "Whose assignment is this?" (also `unflag: tob_con`) | Dian's endings |
+| `tob_drank` / `tob_sober` | `tob_sing` | `dian_kiss` (needs `tob_sober` or not `tob_drank`), Togar |
+| `tob_togar_won` / `tob_togar_lost` | `tob_togar` | `tob_sing`, Togar's greetings |
+| `tob_ulos_folded` | `tob_tear`: fold it yourself | `tob_res` (Ruth sees it folded right) |
+| `tob_spoke` | `tob_press`: back the village | Hendra (`hendra_after`), Dian's endings, `tob_res` |
+| `tob_hendra_side` | `tob_press`: back Hendra | Dian, Ruth, `tob_res` |
+| `tob_kissed` | `dian_kiss` | Dian's clean-fling ending |
+| `tob_mended` | `tob_res`: ask Ruth to show you how to mend it | epi, Togar |
+| `tob_marga_ok` | `tob_res`: the same, with Ruth's bond 50+ | the card texts |
+| `tob_returned` / `tob_bought` | `tob_res` | Ruth's epi |
+| `tob_togar_freight` | `togar_t_freight` ($1,500) | Togar's epi, the marga card text (louder) |
+| `tob_poltak_told` | `poltak_sorry` | Dian's endings, Poltak's epi |
+| `tob_dian_memory`, `tob_dian_con` | Dian's endings (epi conditions) | epilogue |
+
+Read from other packs: `nico_lesson` (tr, `nico_lake`), `camille_back_kept`, `camille_back_helped` (tr), `quinn_buried` (tr). Teo, Camille, Nico, Rory, Quinn, Nour appear only as the bible places them.
+
+## The card for Havasu: one card, chosen once
+
+- `tob_photos` sets `tob_photos_copy` (no card yet).
+- `tob_res`'s mend choice sets `tob_mended`, and with Ruth's bond 50+ also `tob_marga_ok`.
+- Sunday night, after the resolution, one text decides: `ruth_t_cards` (both earned, and not `tob_con`): carry the marga or the photographs; `ruth_t_marga` (marga only); `dian_t_prints` (photographs only, or the marga lost to `tob_con`). Each gives the card with `card`.
+
+## Invented (bible 5.7 is thin here)
+
+- **A place to sleep**: `inn`, the guesthouse on the hill (`stay`, lodge `teamhotel`), as Doha's hotel does.
+- **`terraces`**, the rice terraces above Balige: the bible's date `tob_terraces` had no place to be photographed.
+- **`water` role moved from `cages` to `shore`.** The cages are day-only (05:00–17:00), and `nico_lake` (tr) is written at `@water` on Saturday night, which the bible places on the shore.
+- **Teo's book beat `tob_teo`** (wd1 Night, the palm-wine stall): the night Boyd's last ask arrives by text, Teo is at the stall with the price for Sunday. A bet on yourself for the Caldera Cup, or a moto-2 band in the worst water of the year ("Nobody wonders why a rider fades out there"), which would also cost you the top three that Northwake's lead-ride offer needs. Togar is at the stall and stops singing; no local offers, takes or approves a bet.
+- **`dian_meet`** (wd1 Evening, the shore): the heart's meeting.
+- **`dian_shoot`** (wd4 Morning, `cages`, after `tob_witness`).
+- **`tob_hosp`** (Hendra hosts Friday's hospitality) with Dian's "for balance" request as its part. **The con:** Dian took a day-rate from Hendra's PR people to pay for the real story. Asked, Dian pulls the frame; never asked, your photo runs in his advertisement.
+- **`tob_tear`'s own choices** (two, so Camille's one part makes three): how you carry the torn ulos.
+- **The marga name is never printed.** Bible care note: an honorary marga is given by a family and its name is checked by a Batak reader. Lines say "the name Ruth's family gave you".
+- Togar's guest ski (`#33`, ratings 1.0 / 1.0 / chop 1.05) for the duel: invented, he is an invented local.
+
+## Words
+
+`lang.safe`: Horas, mauliate, terima kasih (the bible's three), Ompung, marga, ulos, Pak (names and institutions the bible itself uses). All need a Batak reader's check before shipping (bible 0.4 #4).
+
+## Open points for the head writer
+
+- Bible 5.7 says Rory's writer hosts `tob_tear`; my brief says it is mine. Built as mine, in `ruth.json` (it is the ulos's scene).
+- The count fixture placed Teo's beat on wd6 Night; built on wd1 Night (Saturday night is already four offered beats).
+- `poltak_sorry` and `togar_freight` sat on wd7 Afternoon in the fixture, which is moto 2. Built as a wd7 Night beat and a text.
