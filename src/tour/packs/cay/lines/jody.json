@@ -1,0 +1,911 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Dive's eighty dollars. The wall's free to look at.",
+    "Welcome to East End. Mind the rocks. They bite.",
+    "Briefing's the same for everybody. Don't touch anything."
+   ],
+   "flat": [
+    "Can I help you with something?",
+    "Tanks are full. Bookings go on the board.",
+    {"x": "One soda, then I'm gone. Don't take the stool.", "at": "gtbar"}
+   ],
+   "down": [
+    "Not today.",
+    "I've said what I had to say.",
+    "The shack's closed to you. The sea isn't. Go on."
+   ],
+   "cold": [
+    "You get the voice I use for people who touch the coral.",
+    "We're done. The sea doesn't hold grudges. I'm not the sea.",
+    "Don't."
+   ]
+  },
+  "0": {
+   "up": [
+    "First time at East End? Look at the water before you look at me.",
+    "Welcome to the wild side. Everything out here is older than the condos.",
+    "You're with the races? Mind the ironshore. It eats knees."
+   ],
+   "flat": [
+    "Need a dive, a tank, or directions?",
+    "Hold on, I'm counting regulators.",
+    {"x": "The blowhole's loud. It's always loud.", "at": "eastend"},
+    "Ask what you came to ask. I'm not going anywhere."
+   ],
+   "down": [
+    "Rough water out by the point. Rough day in general.",
+    "Sorry. Long one. Cruise folk.",
+    "Give me a minute. The sea's not in a hurry, and neither am I."
+   ],
+   "cold": [
+    "Bookings go on the board.",
+    "Yes?",
+    "If it's about the race, ask the marshals."
+   ]
+  },
+  "1": {
+   "up": [
+    "There's the rumour. Come, sit on the cooler.",
+    "You again. Good. I was getting bored of fish.",
+    "Saw a turtle on the wall earlier. I'd have called you if you had gills.",
+    {"x": "I'm on soda. Somebody has to drive the island home.", "at": "gtbar"}
+   ],
+   "flat": [
+    "Tide's turning. Sit, watch it with me.",
+    "Cruise folk asked if the stingrays bite. Only the ones on commission.",
+    "Sit. The tanks can fill themselves for a minute.",
+    {"x": "Hear that? Blowhole. East End's way of saying hello.", "at": "eastend"}
+   ],
+   "down": [
+    "Lost a dive client to a bigger boat with a bar on it.",
+    "Wind's swinging round. I don't like what it's doing.",
+    "Not much to say. Stay anyway."
+   ],
+   "cold": [
+    "Something you want to tell me?",
+    "I'm busy with the tanks.",
+    "Hm. You.",
+    {"x": "Saw you at the Lee Side with Abernathy's crowd. Interesting company.", "when": {"flag": "cay_run"}}
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. I saved you the good shade.",
+    "My favourite visitor. Don't tell the fish.",
+    "You came all the way out to East End. Bold. I like bold.",
+    {"x": "Heard you told Abernathy's friend no. The island noticed.", "when": {"flag": "cay_refused"}}
+   ],
+   "flat": [
+    "Sit. Tell me what the water did to you.",
+    "A yacht came in with a smaller yacht inside it. Visiting money.",
+    "Your grandmother know you ride like that?",
+    {"x": "Lime soda. I'm driving, and you're interesting.", "at": "gtbar"}
+   ],
+   "down": [
+    "Bad dive. A guest touched everything. Sit with me.",
+    "Some days the condo feels closer than it is.",
+    "Quiet one. Stay if you want."
+   ],
+   "cold": [
+    "You know what you did. I'm waiting.",
+    "Say it straight. That's all I ask.",
+    "Not now.",
+    {"x": "Abernathy's envelopes go somewhere. Make sure it's not through you.", "when": {"flag": "cay_run"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "You. Good. Everything else was salt water.",
+    "Come here. The sea can wait. It always does.",
+    "I was hoping that was your truck.",
+    "Best thing to come round East End all year, and I've seen a whale shark.",
+    "I told Deroy about you. Deroy told the whole Sound.",
+    {"x": "One soda for me, one stool for you. Sit close.", "at": "gtbar"}
+   ],
+   "flat": [
+    "Sit. I'll show you where the wall drops.",
+    "Look at the water first. Then tell me everything.",
+    "No hurry. The sea's not in one, and neither am I.",
+    "I kept a tank back for you. Don't tell the paying guests.",
+    "There's one number on the safety sheet I look for first.",
+    {"x": "Blowhole's showing off for you again.", "at": "eastend"}
+   ],
+   "down": [
+    "Rough one. Stay a minute.",
+    "I'm fine. Sit close anyway.",
+    "The wind's coming round. Hold onto something. I'll do."
+   ],
+   "cold": [
+    "I'm hurt. I'll say it slow so it lands.",
+    "Not today. I'll be calm again tomorrow.",
+    "Don't make me use the tourist voice on you."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "jody_c_wall",
+   "ask": "Ask how long Jody has dived here",
+   "st": 0,
+   "when": {"t": 30},
+   "line": "Since I was nine. My uncle dropped me off this rock with a mask and a warning.",
+   "opts": [
+    {"t": "\"What was the warning?\"", "tone": "honest", "fx": {"t": 3, "b": 2}, "r": "\"Don't touch anything, and come back up.\" Jody says it's still the whole job."},
+    {"t": "\"Take me down the wall.\"", "tone": "bold", "fx": {"b": 2}},
+    {"t": "\"Sounds like a small life.\"", "tone": "cool", "fx": {"t": -2}}
+   ]
+  },
+  {
+   "id": "jody_c_shack",
+   "ask": "Ask about the dive shack",
+   "st": 1,
+   "when": {"t": 55},
+   "line": "The shack's mine. The rock isn't. The condo on Seven Mile holds the lease.",
+   "opts": [
+    {"t": "\"Does that keep you up at night?\"", "tone": "honest", "fx": {"t": 4, "flag": "cay_jody_asked"}, "r": "Jody says one phone call and the shack is gone. Then talks about fish."},
+    {"t": "\"Then buy the rock.\"", "tone": "bold", "fx": {"b": 2, "flag": "cay_jody_asked"}, "r": "Jody laughs. \"With what? Fish?\""},
+    {"t": "\"Rich people own rocks now?\"", "tone": "funny", "fx": {"b": 2, "flag": "cay_jody_asked"}}
+   ]
+  },
+  {
+   "id": "jody_c_stay",
+   "ask": "Ask what keeps Jody on the island",
+   "st": 2,
+   "when": {"t": 60},
+   "line": "The wall. Verna's cooking. I'd leave for one person, once. Haven't met them.",
+   "opts": [
+    {"t": "\"Once is plenty.\"", "tone": "honest", "fx": {"t": 3}},
+    {"t": "\"You might have.\"", "tone": "bold", "fx": {"b": 2}},
+    {"t": "\"Nobody's worth an island.\"", "tone": "cool", "fx": {"t": -2}}
+   ]
+  },
+  {
+   "id": "jody_c_racers",
+   "ask": "Ask what Jody makes of racers",
+   "st": 0,
+   "line": "Most racers come in a hurry and leave in one. You keep looking at the water.",
+   "opts": [
+    {"t": "\"It's the best part.\"", "tone": "honest", "fx": {"b": 3}},
+    {"t": "\"I'm looking for buoys.\"", "tone": "funny", "fx": {"b": 2}},
+    {"t": "\"I'm looking for the finish.\"", "tone": "cool", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "jody_c_ivan",
+   "ask": "Ask about the high-water marks round East End",
+   "st": 1,
+   "line": "I was ten for Ivan. Didn't dive for a year after. Then the wall was still there.",
+   "opts": [
+    {"t": "Listen, and don't fill the quiet", "tone": "honest", "fx": {"t": 3, "b": 2}},
+    {"t": "\"The wall waited for you.\"", "tone": "sweet", "fx": {"b": 3}}
+   ]
+  },
+  {
+   "id": "jody_c_back",
+   "ask": "Ask Jody for a straight talk",
+   "st": -1,
+   "line": "Go on. Slow. Say the true thing first, then the rest.",
+   "opts": [
+    {"t": "Tell Jody the truth, all of it", "tone": "honest", "fx": {"t": 8}},
+    {"t": "\"I was wrong. That's the true thing.\"", "fx": {"t": 4}}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. I've got all the time the tide's got.",
+    "Mm. That's the good part. Keep going."
+   ],
+   "flat": [
+    "I'm listening. Divers are good at quiet.",
+    "Say it again, slower. I want to keep it."
+   ],
+   "down": [
+    "Sorry. My head's out at the point. Go on.",
+    "I hear you. I'm just not much company."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Okay. That one gets a free tank.",
+    "You're funnier than the cruise folk. Low bar. Still."
+   ],
+   "flat": [
+    "That's a dive-boat joke. I've heard it from four hundred tourists.",
+    "Hm. Half a laugh. The other half's on credit."
+   ],
+   "down": [
+    "I'll laugh at that later. Promise.",
+    "Kind of you. Not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. I'm a professional. Mostly.",
+    "Bold. Say it again, slower.",
+    "Keep that up and I'll forget the tide tables."
+   ],
+   "flat": [
+    "Noted. Underwater, nobody can hear you say things like that.",
+    "Mm. Ask me again somewhere with less audience."
+   ],
+   "down": [
+    "Sweet. Bad timing. Ask again.",
+    "I heard that. I'm keeping it for a better day."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "First home! Come here. We're celebrating, and I'm driving.",
+   "You went past East End flat out. I forgot I was safety crew."
+  ],
+  "pod": [
+   "A podium! I yelled at a buoy. The buoy took it well.",
+   "Podium. I'm buying the fritters. Don't argue."
+  ],
+  "pts": [
+   "Points. The island's long. You got round it.",
+   "You finished. Out here that's half the race."
+  ],
+  "back": [
+   "Long lap, rough water. You still came round East End.",
+   "The sea had a mood. Not your fault."
+  ],
+  "dnf": [
+   "I had the boat on you before the ski stopped rocking. Sit still.",
+   "You were sitting on the ironshore like a crab. I got to you first."
+  ],
+  "crash": [
+   "You're upright. Good. Now I can breathe, and then I'm yelling.",
+   "I've pulled worse off that rock. Not many. Sit."
+  ],
+  "remote": {
+   "win": ["Heard it on the shack radio. I scared a whole boat of tourists."],
+   "pod": ["Podium! I told the fish. They were very calm about it."],
+   "pts": ["Points. Good. Ride clean, come home whole."],
+   "back": ["Bad water? Tell me where it hurt. I'll tell you about the wall."],
+   "dnf": ["You're okay? Say yes first. Then tell me what broke."],
+   "crash": ["Call me when you can. I'm sitting on the shack step until you do."]
+  }
+ },
+ "beats": [
+  {
+   "id": "jody_meet",
+   "leg": "R3",
+   "wd": 1,
+   "slot": "e",
+   "at": "eastend",
+   "label": "The dive shack at East End",
+   "scene": [
+    {
+     "bg": "eastend",
+     "light": "day",
+     "who": [["jody", "flat"]],
+     "shot": "Jody hoists a scuba tank onto the rack outside the dive shack at East End in low late sun, the checkpoint tent and ironshore behind.",
+     "cap": "The ride came round East End at three. The diver at the shack waved you on."
+    },
+    {
+     "bg": "eastend",
+     "light": "day",
+     "who": [["jody", "up"]],
+     "shot": "Jody turns from the tank rack toward the camera in low late sun, a wide easy smile, a coiled line over one shoulder.",
+     "say": [["jody", "You're the one who came past like a rumour. Jody. I fish people out."]]
+    },
+    {
+     "bg": "eastend",
+     "light": "day",
+     "who": [["jody", "flat"]],
+     "shot": "Jody sits on an upturned crate by the checkpoint tent in low late sun, head tilted, the blowhole throwing spray behind.",
+     "say": [["jody", "Visiting money asks me where the yachts are. What do you ask?"]]
+    }
+   ],
+   "ch": [
+    {"t": "\"Where's the best water on the island?\"", "tone": "bold", "fx": {"b": 4}, "r": "Jody points straight down. \"Under you. Thousands of feet of it.\""},
+    {"t": "\"Who fishes you out?\"", "tone": "honest", "fx": {"b": 3, "t": 2}, "r": "Jody laughs for a long time. \"Nobody's asked me that.\""},
+    {"t": "\"I don't ask. I ride.\"", "tone": "cool", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "jody_big",
+   "leg": "R3",
+   "wd": 5,
+   "slot": "n",
+   "at": "gtbar",
+   "label": "Jody at the Lee Side",
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "gtbar",
+     "wear": {"jody": "off"},
+     "who": [["jody", "up"]],
+     "shot": "Jody leans on the Lee Side's rail over the harbour at night with a plain glass of lime soda, ceiling fans turning, cruise ships lit beyond.",
+     "say": [["jody", "Moon's up over East End. I'm sober and I've got a truck. Come see it."]],
+     "v": [
+      {"when": {"sober": false}, "say": [["jody", "You've had a few. Not tonight. Not like this. Come see the moon anyway."]]}
+     ]
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["jody", "up"]],
+     "shot": "Jody stands on the black ironshore at East End at night, moonlight on the rock, the blowhole throwing silver spray behind.",
+     "cap": "East End after dark: the rock black, the blowhole silver, nobody else for miles."
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["jody", "flat"]],
+     "shot": "Jody close in moonlight on the ironshore at night, dive watch glinting, head tilted toward the camera, the sea loud behind.",
+     "say": [["jody", "The sea's not in a hurry. I'm not either. You?"]]
+    }
+   ],
+   "ch": [
+    {"t": "Kiss Jody on the ironshore", "heart": true, "tone": "bold", "fx": {"sp": 6, "rom": 6},
+     "then": [
+      {"kind": "kiss", "who": [["jody", "up"]], "cap": "The blowhole goes off behind you. Neither of you notices."}
+     ]},
+    {"t": "\"Your place is up this road, isn't it?\"", "heart": true, "tone": "honest", "need": {"sp": 55}, "fx": {"sp": 6, "rom": 6},
+     "then": [
+      {"kind": "kiss", "who": [["jody", "up"]], "cap": "Jody kisses you like there's all the time in the world."},
+      {"kind": "insert", "insert": "door", "night": true, "cap": "A cottage door up the East End road. The porch light goes out."},
+      {"kind": "black", "cap": "The blowhole keeps time all night."},
+      {"kind": "morning", "who": [["jody", "flat"]], "cap": "Two coffees on a porch step. Jody's dressed for Verna's table already."}
+     ]},
+    {"t": "Walk the shore, then say good night", "tone": "sweet", "fx": {"sp": 2, "b": 2}}
+   ]
+  },
+  {
+   "id": "jody_last_con",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "at": "eastend",
+   "label": "East End, after dark",
+   "var": "jody_last",
+   "pri": 5,
+   "when": {"flag": "cay_jody_condo", "noflag": "cay_jody_asked"},
+   "fx": {"flag": "cay_jody_con", "rom": 4, "scar": [15, 10], "bk": {"verna": -10, "marlon": -5}},
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [["marlon", "cold"]],
+     "say": [["marlon", "Condo pool's got your face up. \"The racer who supports the development.\""]]
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "down"]],
+     "shot": "Jody stands by the dive shack's door at night under one bulb, arms folded, not coming closer, the sea loud and dark behind.",
+     "say": [["jody", "They said bring the racer to the bar and smile. The lease got five years."]]
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "cold"]],
+     "shot": "Jody turns toward the dark sea from the dive shack's doorway at night, one hand on the door frame, the bulb behind.",
+     "say": [["jody", "You never asked why that bar. I kept hoping you would."]]
+    }
+   ],
+   "ch": [
+    {"t": "\"Verna fed you, Jody.\"", "tone": "honest", "fx": {"t": -5}, "r": "Jody flinches. It lands, and nobody says anything else."},
+    {"t": "Walk back to the truck", "fx": {}}
+   ]
+  },
+  {
+   "id": "jody_last_lied",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "at": "eastend",
+   "label": "East End, after dark",
+   "var": "jody_last",
+   "pri": 4,
+   "when": {"lied": 1},
+   "fx": {"flag": "cay_jody_hurt", "rom": 4, "scar": [10, 5]},
+   "scene": [
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "down"]],
+     "shot": "A safety boat on its mooring off the East End ironshore at night, Jody sitting alone in the stern, head down, not looking up.",
+     "cap": "Jody crewed the safety boat at your checkpoint today. Never once looked up."
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "cold"]],
+     "shot": "Jody stands at the edge of the ironshore at night, arms folded, face half turned from the camera, the blowhole silver behind.",
+     "say": [["jody", "I asked you one straight thing. You gave me a crooked answer. Fly safe."]]
+    }
+   ],
+   "ch": [
+    {"t": "\"I'm sorry, Jody.\"", "tone": "honest", "fx": {"t": 3}, "r": "Jody nods once. It doesn't change anything, and you both know it."},
+    {"t": "Leave Jody to the water", "fx": {}}
+   ]
+  },
+  {
+   "id": "jody_last_far",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "at": "eastend",
+   "label": "East End, after dark",
+   "var": "jody_last",
+   "pri": 3,
+   "when": {"b": 50, "sp": 60},
+   "scene": [
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "up"]],
+     "shot": "Jody sits on the dive shack's step at night pulling off a pair of fins, two dive lights glowing on the ironshore, the sea calm.",
+     "cap": "One last dive off East End by torchlight, after the race. Jody's idea."
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["jody", "flat"]],
+     "shot": "Jody stands on the ironshore under the shack's one bulb at night, a towel round the neck, looking steadily toward the camera.",
+     "say": [["jody", "Say what you want from this. I'll say the true thing back."]]
+    }
+   ],
+   "ch": [
+    {"t": "\"Come to Daytona. See real surf.\"", "heart": true, "tone": "bold", "fx": {"trav": 1, "rom": 2, "flag": "cay_jody_trav", "sp": 6}, "r": "Jody says yes before you finish asking. Deroy can mind the shack."},
+    {"t": "\"Havasu. Promise me.\"", "heart": true, "tone": "honest", "fx": {"flag": "hv_jody", "rom": 7, "sp": 4}, "r": "Jody holds out a little finger. A diver's promise, apparently."},
+    {"t": "\"Thank you for this week, Jody.\"", "tone": "honest", "fx": {"keep": "A piece of East End ironshore", "flag": "cay_jody_memory", "rom": 0, "b": 3},
+     "then": [
+      {"kind": "insert", "insert": "ironshore", "cap": "Jody gives you a small piece of ironshore. \"So the island remembers you.\""}
+     ]}
+   ]
+  },
+  {
+   "id": "jody_last_fling",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "at": "eastend",
+   "label": "East End, after dark",
+   "var": "jody_last",
+   "pri": 2,
+   "when": {"rom": [1, 2, 6]},
+   "scene": [
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "up"]],
+     "shot": "Jody rinses a dive mask under the shack's outdoor tap at night, two dive lights still glowing on the rock, laughing over one shoulder.",
+     "cap": "One last dive off East End by torchlight, after the race. Jody's idea."
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["jody", "flat"]],
+     "shot": "Jody sits on the dive shack's step at night under one bulb, elbows on knees, looking toward the camera, the sea black beyond.",
+     "say": [["jody", "You fly out, I go back to the wall. Unless one of us says something."]]
+    }
+   ],
+   "ch": [
+    {"t": "\"Havasu. Promise me.\"", "heart": true, "tone": "honest", "fx": {"flag": "hv_jody", "rom": 7, "sp": 4}, "r": "Jody holds out a little finger. A diver's promise, apparently."},
+    {"t": "\"Thank you for this week, Jody.\"", "tone": "honest", "fx": {"keep": "A piece of East End ironshore", "flag": "cay_jody_memory", "rom": 0, "b": 3},
+     "then": [
+      {"kind": "insert", "insert": "ironshore", "cap": "Jody gives you a small piece of ironshore. \"So the island remembers you.\""}
+     ]},
+    {"t": "\"Come with me. Leave the island.\"", "tone": "bold", "fx": {"flag": "cay_jody_hurt", "rom": 4, "scar": [5, 5]},
+     "then": [
+      {"bg": "eastend", "light": "night", "wear": {"jody": "off"}, "who": [["jody", "down"]],
+       "shot": "Jody looks out past the blowhole at night under the shack's bulb, jaw tight, a towel balled in one hand.",
+       "say": [["jody", "I'd leave for one person, once. Not on a week's notice. I'm sorry."]]}
+     ]}
+   ]
+  },
+  {
+   "id": "jody_last",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "at": "eastend",
+   "label": "East End, after dark",
+   "var": "jody_last",
+   "scene": [
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "up"]],
+     "shot": "Jody sits on the dive shack's step at night with a mug of tea, raising it toward the camera, the blowhole silver behind.",
+     "say": [["jody", "Come back next year. The wall will still be here. I probably will too."]]
+    }
+   ],
+   "ch": [
+    {"t": "\"Save me a tank.\"", "tone": "honest", "fx": {"b": 2}},
+    {"t": "Wave, and head for the truck", "fx": {}}
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "jody_d_dive",
+   "plan": "cay_dive",
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "eastend",
+     "light": "day",
+     "who": [["jody", "flat"]],
+     "shot": "Jody racks two scuba tanks outside the dive shack at East End in low golden sun, black ironshore and a calm cobalt sea behind.",
+     "cap": "Jody has the gear laid out before you park. Two of everything, checked twice."
+    },
+    {
+     "bg": "eastend",
+     "light": "day",
+     "who": [["jody", "up"]],
+     "shot": "Jody kneels on the ironshore in golden light checking a regulator, a mask pushed up on the forehead, smiling toward the camera.",
+     "say": [["jody", "Rules. Don't touch anything. Don't chase anything. Come back up with me."]]
+    },
+    {
+     "bg": "eastend",
+     "light": "day",
+     "who": [["jody", "flat"]],
+     "shot": "Jody stands waist-deep in clear cobalt water off the ironshore at sunset, mask in one hand, pointing out to where the reef drops away.",
+     "say": [["jody", "That's the wall. Blue all the way down, thousands of feet. Breathe slow."]]
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "up"]],
+     "shot": "Jody sits on the dive shack's step after dark under one bulb, a towel round the shoulders, laughing, the sea black behind.",
+     "cap": "You come up with salt in your teeth. Jody laughs at your face for a full minute."
+    },
+    {
+     "bg": "eastend",
+     "light": "night",
+     "who": [["jody", "flat"]],
+     "shot": "Jody leans in the dive shack's lit doorway at night, the blowhole's spray silver behind, looking toward the camera, waiting.",
+     "say": [["jody", "My place is ten minutes up the road. Or I drive you home. Your call."]]
+    }
+   ],
+   "ch": [
+    {"t": "Go up the road with Jody", "heart": true, "tone": "honest", "need": {"wd": [1, 2, 3, 4, 5]}, "fx": {"sp": 6, "rom": 6},
+     "then": [
+      {"kind": "kiss", "who": [["jody", "up"]], "cap": "Jody leans in first, slow, like coming up from a deep dive."},
+      {"kind": "insert", "insert": "door", "night": true, "cap": "A screen door on a cottage up the road. The porch light goes off."},
+      {"kind": "black", "cap": "Out past the reef, the wall goes on being deep."},
+      {"kind": "morning", "who": [["jody", "flat"]], "cap": "Two coffees on a porch step. Jody's already in the red vest, late for the shack."}
+     ]},
+    {"t": "\"Drive me home. Ask me again.\"", "tone": "sweet", "fx": {"sp": 3, "b": 2}},
+    {"t": "\"Same time tomorrow. Deeper.\"", "tone": "bold", "fx": {"sp": 4}}
+   ]
+  },
+  {
+   "id": "jody_d_camp",
+   "plan": "cay_camp",
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "camp",
+     "light": "day",
+     "wear": {"jody": "off"},
+     "who": [["verna", "up"], ["jody", "up"]],
+     "shot": "Verna in her wide sun hat and flowered apron waves a barbecue fork toward the camera beside the smoking drum, Jody laughing behind her, late sun.",
+     "cap": "Verna saw you both coming from the road. The good plates are already out."
+    },
+    {
+     "bg": "camp",
+     "light": "day",
+     "who": [["verna", "flat"]],
+     "shot": "Verna lowers her reading glasses at the long folding table in late sun, barbecue fork pointed down the table like a gavel.",
+     "say": [["verna", "Jody Halloran. I fed you when you were six. What are your intentions, darling?"]]
+    },
+    {
+     "bg": "camp",
+     "light": "day",
+     "wear": {"jody": "off"},
+     "who": [["jody", "up"]],
+     "shot": "Jody sits across the folding table in late sun with hands raised in surrender, grinning, a paper plate of fish and rice and beans in front.",
+     "say": [["jody", "Honourable, Miss Verna. And slow. I'm a diver. We don't rush."]]
+    },
+    {
+     "bg": "camp",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["verna", "up"], ["jody", "flat"]],
+     "shot": "Verna points her fork from Jody toward the camera under string lights after dark, the barbecue drum glowing orange behind them.",
+     "say": [["verna", "Slow is good, darling. Walk this one to the water and back. Back, I said."]]
+    },
+    {
+     "bg": "camp",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["jody", "up"]],
+     "shot": "Jody at the waterline beyond the camp's string lights at night, shoes in one hand, a path of moonlight on the dark sea behind.",
+     "say": [["jody", "She asked your intentions too, you know. With her eyes."]]
+    }
+   ],
+   "ch": [
+    {"t": "Kiss Jody at the waterline", "heart": true, "tone": "bold", "fx": {"sp": 5},
+     "then": [
+      {"kind": "kiss", "who": [["jody", "up"]], "cap": "String lights behind, the sea in front. Jody doesn't rush it."}
+     ]},
+    {"t": "Hold Jody's hand back to the table", "tone": "sweet", "fx": {"b": 3, "sp": 2, "bk": {"verna": 2}}, "r": "Verna sees the hands and says nothing, loudly."},
+    {"t": "\"Tell Verna my intentions are fish.\"", "tone": "funny", "fx": {"b": 2, "bk": {"verna": 1}}, "r": "Verna laughs so hard a cousin has to take the fork."}
+   ]
+  },
+  {
+   "id": "jody_bar",
+   "plan": "cay_condo",
+   "scene": [
+    {
+     "bg": "sevenmile",
+     "light": "day",
+     "wear": {"jody": "off"},
+     "who": [["jody", "flat"]],
+     "shot": "Jody at a table under a thatched beach-bar roof at the far end of Seven Mile in late sun, a pale tower of condos behind.",
+     "cap": "Jody's pick: the beach bar where Seven Mile runs into the condo."
+    },
+    {
+     "bg": "sevenmile",
+     "light": "day",
+     "wear": {"jody": "off"},
+     "who": [["jody", "flat"]],
+     "shot": "The condo's manager in a pressed white shirt, seen from behind, lifts a hand to Jody across the bar's deck in late sun, Jody nodding back.",
+     "cap": "A pressed white shirt waves from the deck. \"Usual table, Jody? On the house.\""
+    },
+    {
+     "bg": "sevenmile",
+     "light": "day",
+     "wear": {"jody": "off"},
+     "who": [["jody", "flat"]],
+     "shot": "Jody waves off a waiter's small tray with a tight smile at the beach-bar table at sunset, one plain glass of lime soda in hand.",
+     "cap": "The bill doesn't come. Jody doesn't ask for it, and looks at the sea instead."
+    },
+    {
+     "bg": "sevenmile",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["jody", "down"]],
+     "shot": "Jody turns away from the condo's manager, who holds a phone up at the deck from the bar's rail, deck lights on after dark.",
+     "cap": "The manager takes a photo of the deck. The deck has you on it."
+    },
+    {
+     "bg": "sevenmile",
+     "light": "night",
+     "wear": {"jody": "off"},
+     "who": [["jody", "flat"]],
+     "shot": "Jody leans back from the beach-bar table at night, deck lights warm, holding up an empty glass, half a smile toward the camera.",
+     "say": [["jody", "Another round? They like it when we stay."]],
+     "v": [
+      {"when": {"flag": "cay_jody_asked"}, "say": [["jody", "You know about the lease. They like it when we stay. I don't."]]}
+     ]
+    }
+   ],
+   "ch": [
+    {"t": "\"Why always this bar, Jody?\"", "tone": "honest", "need": {"noflag": "cay_jody_asked"}, "fx": {"flag": "cay_jody_asked", "t": 8, "b": 3},
+     "then": [
+      {"bg": "sevenmile", "light": "night", "wear": {"jody": "off"}, "who": [["jody", "down"]],
+       "shot": "Jody stares into an empty glass at the beach-bar table at night, shoulders down, deck lights blurred behind.",
+       "say": [["jody", "The shack sits on their lease. They asked me to bring the racer. I did."]]},
+      {"bg": "sevenmile", "light": "night", "wear": {"jody": "off"}, "who": [["jody", "up"]],
+       "shot": "Jody stands up from the beach-bar table at night, folded cash left under the glass, nodding toward the dark beach, an embarrassed smile.",
+       "say": [["jody", "Thank you for asking. Nobody asks. Come on, Verna's drum is still lit."]]}
+     ]},
+    {"t": "\"Let's not give them the photo.\"", "tone": "bold", "need": {"flag": "cay_jody_asked"}, "fx": {"t": 3, "b": 2}, "r": "Jody leaves cash under the glass and walks you down the dark beach."},
+    {"t": "\"Same again.\"", "drink": true, "fx": {"flag": "cay_jody_condo", "sp": 2}, "r": "Another round on the house. The manager waves again."}
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "jody_t_dawn",
+   "when": {"leg": "R3", "seen": "jody_meet"},
+   "bid": true,
+   "text": "Nobody booked for the dawn dive. Seat's yours if you're up at five.",
+   "opts": [
+    {"t": "\"I'll be up.\"", "tone": "bold", "fx": {"cx": 1, "sp": 3}},
+    {"t": "Leave it on read", "fx": {"sp": -2}}
+   ]
+  },
+  {
+   "id": "jody_t_coral",
+   "when": {"leg": "R3", "wd": [3, 4], "sp": 30},
+   "bid": true,
+   "text": "A guest touched the coral today. I yelled underwater. Tell me something good.",
+   "opts": [
+    {"t": "Tell Jody about your grandmother's kitchen", "tone": "honest", "fx": {"cx": 1, "b": 3}},
+    {"t": "\"I didn't touch any coral.\"", "tone": "funny", "fx": {"cx": 1, "sp": 2}},
+    {"t": "Leave it on read", "fx": {"sp": -2}}
+   ]
+  },
+  {
+   "id": "jody_t_home",
+   "when": {"leg": "R3", "romany": [3, 5, 7]},
+   "bid": true,
+   "text": "Asking once, and I'll believe the answer. Anybody waiting on you back home?",
+   "opts": [
+    {"t": "\"Yes. There is.\"", "tone": "honest", "fx": {"cx": 1, "t": 6, "sp": -4}},
+    {"t": "\"Nobody.\"", "fx": {"cx": 1, "lie": 1, "sp": 2}}
+   ]
+  },
+  {
+   "id": "jody_t_yacht",
+   "when": {"leg": "R3", "wd": 7, "flag": "cay_run"},
+   "text": "Deroy saw a ski go out to that yacht in the blow. Tell me it wasn't you.",
+   "opts": [
+    {"t": "\"It was me.\"", "tone": "honest", "fx": {"cx": 1, "t": 4, "sp": -3}},
+    {"t": "\"Wasn't me.\"", "fx": {"cx": 1, "lie": 1}}
+   ]
+  },
+  {
+   "id": "jody_t_r4",
+   "leg": "R4",
+   "when": {"flag": "cay_jody_hurt"},
+   "text": "Couldn't sleep. The blowhole's loud tonight. Don't answer this.",
+   "opts": [
+    {"t": "Don't answer", "fx": {}},
+    {"t": "\"I'm sorry, Jody.\"", "fx": {"cx": 1, "t": 2}}
+   ]
+  },
+  {
+   "id": "jody_t_r5",
+   "leg": "R5",
+   "when": {"flag": "cay_jody_memory"},
+   "photo": "postcard",
+   "text": "Dived the wall at dawn, nobody booked. Thought of a racer who came up laughing.",
+   "opts": [
+    {"t": "\"Save me a tank.\"", "fx": {"cx": 1, "b": 2}},
+    {"t": "Put the ironshore where you can see it", "fx": {"pmood": 3}}
+   ]
+  },
+  {
+   "id": "jody_t_r7",
+   "leg": "R7",
+   "when": {"flag": "hv_jody"},
+   "bid": true,
+   "text": "Booked Arizona. A lake. No reef, no wall. Still coming.",
+   "opts": [
+    {"t": "\"Bring the dive watch.\"", "tone": "funny", "fx": {"cx": 1, "sp": 2}},
+    {"t": "\"Counting days.\"", "tone": "honest", "fx": {"cx": 1, "b": 2}}
+   ]
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "New town, new water. You're still the best view.",
+    "Followed you this far. The sea seems fine with it.",
+    "Found the water here. Different temper. I like it."
+   ],
+   "flat": [
+    "Checking the safety boats. Old habit.",
+    "Tell me what the water's like here. I'll tell you if you're wrong.",
+    "Sit. I'm not in a hurry. Never have been."
+   ],
+   "down": [
+    "Missing the wall a little. Sit with me.",
+    "Strange, water I don't know.",
+    "Long day. Stay close."
+   ],
+   "cold": [
+    "Not now. I need the quiet.",
+    "Say it straight or let me be.",
+    "I came a long way for straight answers."
+   ]
+  },
+  "chats": [
+   {
+    "id": "jody_f_water",
+    "ask": "Ask what Jody makes of this water",
+    "line": "Every water's got a temper. Learn it before it learns you.",
+    "opts": [
+     {"t": "\"Teach me this one.\"", "tone": "honest", "fx": {"b": 3}},
+     {"t": "\"I'll learn it at full throttle.\"", "tone": "bold", "fx": {"sp": 3}}
+    ]
+   },
+   {
+    "id": "jody_f_home",
+    "ask": "Ask if Jody misses East End",
+    "line": "Every day. Verna sends photos of the drum. I ration them.",
+    "opts": [
+     {"t": "\"We'll go back at Easter.\"", "tone": "sweet", "fx": {"b": 3, "sp": 2}},
+     {"t": "Sit with Jody and look at the water", "tone": "honest", "fx": {"b": 2, "t": 2}}
+    ]
+   }
+  ],
+  "race": {
+   "win": ["First home! I'm driving. We're celebrating."],
+   "pod": ["Podium. I watched from the safety line. Didn't breathe."],
+   "pts": ["Points. You came back whole. That's my whole job."],
+   "back": ["Rough lap. The water here's got moods too."],
+   "dnf": ["I'd have had a boat on you in a minute flat. Sit."],
+   "crash": ["You're upright. Good. Now I'm yelling, then I'm hugging."]
+  },
+  "sched": [
+   ["@beach", 6, 12, {"wd": [2, 3, 4]}],
+   ["@pits", 7, 19, {}],
+   ["@bar", 21, 23, {"wd": [1, 3, 5]}]
+  ]
+ },
+ "dock": [
+  {
+   "bg": "cay:eastend",
+   "light": "day",
+   "wear": {"jody": "off"},
+   "who": [["jody", "up"]],
+   "shot": "Jody stands on the black ironshore at East End in late sun, a dive watch on one wrist, smiling toward the camera, the sea cobalt behind.",
+   "cap": "The same smile as on the ironshore. \"I promised. Fresh water, though. Honestly.\""
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": "cay_jody_con"},
+   "x": "Your photo still hangs by a condo pool. Jody's shack still has its lease.",
+   "card": {
+    "pic": "ghostpost",
+    "lines": [
+     "Jody Halloran kept the dive shack at East End five more years.",
+     "The condo kept your face by its pool. Verna's family kept their distance."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "cay_jody_hurt"},
+   "x": "East End stayed where it was. So did Jody. You think about both.",
+   "card": {
+    "pic": "onecoffee",
+    "lines": [
+     "Jody Halloran still dives the wall at dawn, alone.",
+     "Ask at the shack about the racer, and Jody changes the subject."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "cay_jody_trav"},
+   "x": "Jody saw real surf at Daytona: brown, cold and wonderful, apparently.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Jody Halloran left the island for one person, once.",
+     "The shack at East End has a new instructor. Deroy vetted them."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "hv_jody"},
+   "x": "A promise made on the ironshore, carried all the way to Arizona.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Jody Halloran flew to a desert lake and called it shallow.",
+     "Fresh water, no wall, no reef. Jody came anyway."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "cay_jody_memory"},
+   "x": "A piece of black ironshore on your shelf. It still smells of salt.",
+   "card": {
+    "pic": "ironshore",
+    "lines": [
+     "A week at East End that never once hurried.",
+     "Jody Halloran still teaches the wall. Nobody touches the coral."
+    ]
+   }
+  },
+  {
+   "x": "A diver at East End, a safety boat on race day, a wave as you passed.",
+   "card": {
+    "pic": "radio",
+    "lines": [
+     "Jody Halloran, dive instructor and safety crew, East End.",
+     "Still out on the safety boat every Easter Monday."
+    ]
+   }
+  }
+ ]
+}
