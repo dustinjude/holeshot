@@ -328,5 +328,38 @@
    "longtail"
   ],
   "check": true
+ },
+ "shows": {
+  "pat_deck": {
+   "label": "Your first show at Sabai Deck",
+   "at": "club",
+   "pay": [
+    800,
+    5000
+   ],
+   "window": 10,
+   "wmod": [
+    {
+     "when": {
+      "flag": "pat_soundcheck"
+     },
+     "ms": 10
+    },
+    {
+     "when": {
+      "flag": "pat_blessed"
+     },
+     "ms": -10
+    }
+   ],
+   "great": {
+    "fol": 2000,
+    "pmood": 5
+   },
+   "ok": {},
+   "miss": {
+    "pmood": -3
+   }
+  }
  }
 }
