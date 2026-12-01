@@ -262,6 +262,8 @@ In `kel/lines/lise.json`:
 
 ("Obrigado" passes because it is on `kel`'s `lang.safe` list. See §5.6.)
 
+**A part inside a part** (one level only). A part or a hub conversation may host parts of its own: `"in": "<that part's id>"`, written in the guest's file, with no `wd` or `slot`. It plays straight after its parent, inside the same scene, and only if the parent plays; never on its own. Its own parts may not host any (`PART`). The cap of 3 choices counts the whole scene: host, parts and nested parts. At Mia's last night (`mia_lastnight`, a hub), `nico_dealer` is a conversation, and Rafael's `rafael_dealer` and `rafael_dealer_out` are `"in": "nico_dealer"`.
+
 ### 2.7 A date, with the cut to black
 
 A date names a `plan` (Miami's from `mia/plans.json`, a town's from its `city.json` `dates`; `first` for a first date). 4 to 6 panels; the choices sit on the last. A ♥ choice (`heart:true`) always has a plain choice beside it. The night goes in the ♥ choice's `then`, in exactly this order: at most one `kiss` panel, the `insert` marked `night:true`, a `black` panel with one line, a `morning` panel. Nothing else between the choice and black. Kiss, insert, black and morning panels take no `shot` (kiss and morning pictures are made once per person and casting). A scene with a kiss or a night declares `limit` (`"kiss"` or `"night"`). In `kel/lines/noa.json`:
@@ -366,12 +368,16 @@ A tour person (`tour:true`; Nour first) may have `seam` in their lines file: tex
 
 ### 4.7 Added 1 Dec 2026: conditions, effects and ids
 
-- `tk: {"rafael": 40}`: that person's trust is at least 40. `leakd: true | false | "nico"`: a love secret about you has leaked (to anyone, to nobody, to Nico); a confession is not a leak. `rr: ["nico", "camille"]`: this weekend's result has Nico ahead of Camille (`"you"` for the player); a result condition, so only where results may be read.
+- `tk: {"rafael": 40}`: that person's trust is at least 40. `leakd: true | false | "camille" | {"to":"marlo"}`: a love secret has leaked (any; none; one involving Camille, whoever it reached; one that reached Marlo); a confession is not a leak. `rr: ["nico", "camille"]`: this weekend's result has Nico ahead of Camille (`"you"` for the player); a result condition, so only where results may be read.
 - `dates: {"ari": 3}`: at least 3 dates played with Ari (repeats count). A date once played is seen, so `seen: "ari_d_colada"` reads it.
+- `chats: {"marlo": 2}`: at least 2 chats had with Marlo (whole numbers from 1).
+- `part: "pump"` (or a list: any of them): you have fitted that part; `nopart: "pump"`: you have not. Ids from `rules.parts`. A shop choice whose `fx` gives a part you already have is hidden for you, so write no `need` for it.
+- `impound: true`: your ski is impounded right now (after a pinch, until the leg ends); `false`: it is not.
 - A throw `band` has `lo` and `hi` as whole places 1–12 (`lo` ≤ `hi`), `moto` a positive whole number, and `vs` (if any) `"camille"` or `"nico"`.
 - `debt: {"boyd": "clear"}` sets the dollars and the favours owed to Boyd to 0; numbers and `"favour"` work as before.
 - `rform: {"camille": {"top": 0.01}}` or `{"camille": {"turn": -0.02}}`: the rival's form for the next race only, one axis per key (`top`, `turn`, `launch`), clamped with the rest at 0.02 summed. Two choices, two `rform`s (helped: +0.01; kept secret: -0.02).
 - An opening beat about one person (`mia/lines/open.json`, `ev:"open"`, `k:"nico"`) may take that person's id (`nico_dawn`, `rory_sheet`) and counts as their bible beat.
+- Shows: a town's `city.json` (and `mia/city.json`) may carry `"shows": {"kel_strand_fire": {"label": "Play by the fires on the strand", "at": "strand", "pay": [200, 900], "window": 180, "wmod": [{"when": {"mrep": 20}, "ms": 40}], "great": {...}, "ok": {...}, "miss": {...}}}`. The id takes your pack's code, `at` is one of your places, `pay` is whole dollars (low, high), `window` and `wmod` are optional, and the three grades are fx (no `heat`, `bet` and the like in a `crime:false` town). The label is a line: 90 characters at most, English or your checked list. `{"show": "kel_strand_fire"}` in any fx plays it.
 - Strong language (decisions 7) is on `tour.json` `en`: shit, fuck, asshole and their forms, bastard, goddamn, damn, hell, piss.
 
 ## 5. The content line

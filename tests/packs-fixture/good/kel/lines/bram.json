@@ -686,6 +686,31 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bram_feast",
+   "in": "tavi_feast",
+   "scene": [
+    {
+     "bg": "strand",
+     "who": [
+      [
+       "bram",
+       "flat"
+      ]
+     ],
+     "shot": "Bram sits down beside the fire on the sand, a mug in hand.",
+     "cap": "Bram has heard about the rematch."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Bram to judge it",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
   }
  ]
 }

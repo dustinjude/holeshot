@@ -131,5 +131,24 @@
    "obrigado"
   ],
   "check": true
+ },
+ "shows": {
+  "kel_strand_fire": {
+   "label": "Play by the fires on the strand",
+   "at": "strand",
+   "pay": [
+    200,
+    900
+   ],
+   "window": 180,
+   "great": {
+    "mrep": 2,
+    "log": "The strand sang along."
+   },
+   "ok": {
+    "mrep": 1
+   },
+   "miss": {}
+  }
  }
 }

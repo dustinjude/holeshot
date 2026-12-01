@@ -37,7 +37,11 @@ function descText(){
 const rivalName=(id,fall)=>id==="me"||id==="you"?"you":P[id]&&P[id].tour?P[id].n:fall;
 
 function tokFill(s,k){
-  return String(s==null?"":s).replace(/\{(\w+)(?::(\w+))?\}/g,(m,a,b)=>{
+  // Trophy names start with "The" (house style). After a "the " already written, the token drops its own article,
+  // so "the {trophy}" never prints "the The ...".
+  s=String(s==null?"":s).replace(/\b(the)\s+\{trophy\}/gi,(m,t)=>t+" {trophy:the}");
+  return s.replace(/\{(\w+)(?::(\w+))?\}/g,(m,a,b)=>{
+    if(a==="trophy"&&b==="the")return String((typeof CITY0!=="undefined"&&CITY0.trophy)||"").replace(/^the\s+/i,"");
     if(b){if(!P[b])return m;const lo=a[0].toLowerCase()+a.slice(1),set=TOKP[pronOf(b)];
       if(set[lo]==null)return m;return a===lo?set[lo]:up1(set[lo])}
     const me=S.me||{};

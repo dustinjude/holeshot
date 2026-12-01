@@ -47,7 +47,8 @@ put('tour.json', {
   rules: {purse: {std: [6000, 4200, 3200, 2400, 1900, 1600, 1300, 1100, 900, 700, 550, 400], motoWin: 500},
     costs: {bay7: 950, living: 200, entry: 450}, start: {cash: 6200, fol: 2400, spm: 50}, edgeCap: 0.02, capMode: 'sum',
     bet: {stake: 10000, odds: {top3: [1.2, 3], win: [2, 12]}, cap: 40000}, band: {fee: [10000, 40000], miss: 1.5},
-    parts: {pump: {launch: 0.005}, grate: {wear: 0.75}}, sponsors: {vos: {sign: 15000, round: 2500}}},
+    parts: {pump: {launch: 0.005}, grate: {wear: 0.75}}, sponsors: {vos: {sign: 15000, round: 2500}},
+    music: {shows: {tr_label_night: {label: 'Play the label night', at: '@bar', pay: [1500, 4000], great: {mrep: 4, fol: 2000}, ok: {mrep: 1}, miss: {mrep: -2}}}}},
   sets: SETS,
   budget: {tr: 900, mia: 950, town: 230, hav: 260},
   look: {place: 'Photograph, natural light, salt haze.', portrait: 'Portrait photograph, soft daylight.', cut: 'Cinematic still, natural light.',
@@ -137,7 +138,9 @@ put('mia/city.json', {c: 'mia', n: 'Miami', country: 'USA', accent: '#19c3b1', t
     casa: {n: 'the family house', kind: 'home', roles: ['stay', 'eat'], p: 'A small pastel house with a porch and a mango tree.', pn: 'The porch light on, the street quiet.'},
     dock: {n: 'the dock', kind: 'water', roles: ['water', 'beach'], p: 'A wooden dock over flat green water.', pn: 'The dock under one lamp, the water black.'},
     club: {n: 'the club', kind: 'club', roles: ['bar', 'party'], dim: 1, pn: 'A low room with a long bar and coloured light, nobody in focus.'}},
-  acts: [{id: 'mia_a_wrench', at: 'bay7', label: 'Work on the ski', slot: ['m', 'a'], cost: 0, en: -10, xp: {wrench: 10}}]});
+  acts: [{id: 'mia_a_wrench', at: 'bay7', label: 'Work on the ski', slot: ['m', 'a'], cost: 0, en: -10, xp: {wrench: 10}}],
+  shows: {mia_club_set: {label: 'Play a set at the club', at: 'club', pay: [500, 2500], window: 200, wmod: [{when: {mrep: 20}, ms: 40}],
+    great: {mrep: 3, cash: 300}, ok: {mrep: 1}, miss: {mrep: -1, heat: 2}}}});
 put('mia/plans.json', {stilts: {label: 'Stilt houses at sunset', at: 'dock', slot: 'e', cost: 80, en: -10},
   colada: {label: 'Coffee and a walk', at: 'casa', slot: 'm', cost: 12, en: -5}, sandbar: {label: 'The sandbar raft-up', at: 'dock', slot: 'a', cost: 40, en: -15}});
 put('mia/radio.json', [{id: 'mia_radio_one', line: 'Good morning from the bay. Flat water today.'},
@@ -210,7 +213,9 @@ put('kel/city.json', {c: 'kel', n: 'Kelso Bay', country: 'Portugal', accent: '#c
   acts: [{id: 'kel_a_practice', at: 'quay', label: 'Practice laps', slot: ['m', 'a'], cost: 0, en: -20, xp: {ride: 10}, ride: {mode: 'practice', laps: 2}}],
   dates: {kel_cafe: {label: 'Dinner at the harbour cafe', at: 'cafe', slot: 'e', cost: 60, en: -5}},
   press: {win: ['{me} takes the {trophy} in {town}.'], pod: ['A podium for {me} in {town}.']},
-  lang: {safe: ['obrigado'], check: true}});
+  lang: {safe: ['obrigado'], check: true},
+  shows: {kel_strand_fire: {label: 'Play by the fires on the strand', at: 'strand', pay: [200, 900], window: 180,
+    great: {mrep: 2, log: 'The strand sang along.'}, ok: {mrep: 1}, miss: {}}}});
 const town = (n, full, age, g, rtown, role, look, sched, extra = {}) => ({n, full, age, g, rom: 0, town: rtown, dz: 'proud', role, v: 'Plain and dry.',
   know: ['A first thing.', 'A second thing.', 'A third thing.'], cold: 'Quiet.', mood: {up: 'Warm.', flat: 'Even.', down: 'Low.', cold: 'Shut.'},
   look, wear: {usual: 'a work shirt and jeans'}, sched, ...extra});
@@ -244,7 +249,10 @@ B.beats = [
   res('pod', 'A podium. Bram nods.'), res('pts', 'Quiet respect. Tea.'), res('back', 'The sea humbles everyone.'), res('dnf', 'Bram sends bread to the hotel.'),
   {id: 'kel_res_any', leg: 'R1', wd: 7, slot: 'e', fixed: true, var: 'kel_res', at: 'yard',
     scene: [P('yard', [['bram', 'flat']], 'Bram alone at the edge of the boatyard at dusk, looking at the water.', {cap: 'The sea keeps its own score.',
-      v: [{when: {flag: 'kel_bram_way'}, cap: 'The sea keeps its own score. You took my way.'}, {when: {flag: 'kel_teo_help'}, cap: 'Teo paid for the boat.'}, {when: {flag: 'kel_bet'}, cap: 'You took the bet. I saw.'}, {when: {flag: 'kel_lise_log'}, cap: 'Lise says you can be trusted.'}]})]}];
+      v: [{when: {flag: 'kel_bram_way'}, cap: 'The sea keeps its own score. You took my way.'}, {when: {flag: 'kel_teo_help'}, cap: 'Teo paid for the boat.'}, {when: {flag: 'kel_bet'}, cap: 'You took the bet. I saw.'}, {when: {flag: 'kel_lise_log'}, cap: 'Lise says you can be trusted.'}]})]},
+  // A nested part: Bram joins Tavi's conversation at the feast (in: a hub conversation), one level of nesting.
+  {id: 'bram_feast', in: 'tavi_feast', scene: [P('strand', [['bram', 'flat']], 'Bram sits down beside the fire on the sand, a mug in hand.', {cap: 'Bram has heard about the rematch.'})],
+    ch: [{t: 'Ask Bram to judge it', fx: {b: 2}}]}];
 // An epilogue card that reads a flag (set on R1 wd1, read at the end).
 B.epi = [{when: {flag: 'kel_bram_way'}, x: 'A brass compass on your shelf.', card: {pic: 'trophy', lines: ['The season ended.', 'You took his way once.']}}, ...epi()];
 put('kel/lines/bram.json', B);
@@ -272,7 +280,7 @@ O.beats = [
     scene: [P('strand', [['omar', 'up']], 'Omar waves you toward fires on the sand at dusk, boats pulled up behind.', {cap: 'The whole harbour is on the sand.'})]},
   {id: 'omar_tea', leg: 'R1', wd: 3, slot: 'e', at: 'cafe', label: 'Tea with Omar',
     scene: [P('cafe', [['omar', 'up']], 'Omar pours two cups of tea at a cafe table, evening.', {cap: 'Omar tells you who ships with whom.'})],
-    ch: [{t: 'Ask about Teo', fx: {t: 4}}, {t: 'Just drink the tea', fx: {}}]}];
+    ch: [{t: 'Ask about Teo', fx: {t: 4}}, {t: 'Just drink the tea', fx: {show: 'kel_strand_fire'}}]}];
 put('kel/lines/omar.json', O);
 const N = base('noa', true);
 N.epi = epi(5);
