@@ -21,7 +21,7 @@
    ],
    "cold": [
     "Nothing.",
-    "Get off my dock.",
+    "Get the hell off my dock.",
     "I got nothing left to teach you.",
     {"x": "Thirty-five years I kept that book. Took you one afternoon.", "when": {"flag": "mia_ledger_boyd"}},
     {"x": "I did five years for Boyd. You did it for free.", "when": {"flag": "mia_ledger_boyd"}}
@@ -100,7 +100,7 @@
     "Stay a while. Don't fix nothing. I'm broke in ways a wrench don't reach."
    ],
    "cold": [
-    "I been lied to by better, kid. Try the truth. It's cheaper.",
+    "I been lied to by better goddamn liars, kid. Try the truth.",
     "I ain't angry. Angry's for people with time.",
     "Water's flat. So's my mood. Go ride.",
     {"x": "Had a cop on my deck on your say-so. Deck ain't forgot. Neither have I.", "when": {"flag": "mia_hap_brito"}}
@@ -258,7 +258,7 @@
    "You fought it the whole way. Water won. Water usually does."
   ],
   "dnf": [
-   "Brought beer. You ain't allowed. Drink it anyway.",
+   "Brought beer. You ain't allowed. Drink the damn thing anyway.",
    "Beer. Don't tell Rory, don't tell Chela, don't tell your liver."
   ],
   "crash": [
@@ -454,7 +454,7 @@
      "cap": "You strip thirty years of paint off the Heron. Hap supervises from a bucket."},
     {"bg": "riveryard", "light": "day", "who": [["hap", "up"]],
      "shot": "Hap leaning in toward the camera from his bucket in the river yard, afternoon, miming a long smooth sanding stroke.",
-     "say": [["hap", "Long strokes. You're fairing a hull, not scrubbing a pot. Chela'd weep."]]},
+     "say": [["hap", "Long strokes, kid. Fairing a hull, not scrubbing shit off a pot."]]},
     {"bg": "riveryard", "light": "day",
      "shot": "Old yellow foam cut open inside a race hull's sponson in the river yard, afternoon, a tarpaper bundle set deep in it.",
      "cap": "Under the left sponson the old foam is wrong. Too neat. Something's set in it."},

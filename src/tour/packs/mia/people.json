@@ -430,7 +430,7 @@
   "know": [
    "Ari knows forty manatees by their prop scars, by name: Biscuit, Admiral, Lupe, Paloma.",
    "Ari's father was a Gulf shrimper who lost the boat to a hurricane and the house to a bank.",
-   "Paloma was killed by a rental ski at night two summers ago. Ari found her."
+   "Paloma was killed by a rental ski at night two summers ago. Ari was the one who found Paloma."
   ],
   "cold": "Clipped facts, no jokes, eyes on the clipboard.",
   "mood": {
@@ -862,11 +862,11 @@
    ]
   },
   "sp0": 0,
-  "role": "a fireboat paramedic for an invented county fire-rescue, Miami-born to Cuban and Puerto Rican parents; pulled a young rider off a rental ski at night near the causeway last spring, and he didn't make it",
+  "role": "a fireboat paramedic for an invented county fire-rescue, Miami-born to Cuban and Puerto Rican parents; last spring Reese pulled a young rider off a rental ski at night near the causeway, and the rider didn't make it",
   "v": "Steady and warm, a medic's calm; asks Are you okay? and means it; the dark humour of first responders; honest to a fault. Calls you hey, you. Hates bravado; sweet makes Reese laugh against Reese's will.",
   "know": [
    "Reese swims a mile at dawn every day before a shift, rain or not.",
-   "The rider who didn't make it was named Danny Ocampo. Reese still visits his mother on Sundays.",
+   "The rider who didn't make it was named Danny Ocampo. Reese still visits Danny's mother on Sundays.",
    "A rescue-swimmer training offer with the county's helicopter crew, six months away. Reese hasn't told anyone, because leaving feels like quitting."
   ],
   "cold": "Professional. Kind. Checking your pupils and nothing else.",
@@ -978,14 +978,14 @@
    ]
   },
   "sp0": 5,
-  "role": "a Miami model and influencer with 1.6 million followers, the eyewear brand's campaign face for seven years; Venezuelan-Lebanese, came from Caracas at nineteen with her mother and two suitcases; rents a Brickell apartment she can barely afford",
-  "v": "On camera she poses and her team's captions speak for her. Off camera she says very little, most of it about light or money, flat and exact. Says dale to agree. Calls you Prop, later pana, and in love mi vida. Hates flattery. Never says I love you; says Look at me. Not at the lens. Hurt: one true sentence, then she leaves. In a fight, fast and loud, then a laugh she can't stop. Never writes your captions, never names a real brand, model, photographer or platform, never poses for a photo.",
+  "role": "a Miami model and influencer with 1.6 million followers, the eyewear brand's campaign face for seven years; Venezuelan-Lebanese, came from Caracas at nineteen with {his:vale} mother and two suitcases; rents a Brickell apartment {he:vale} can barely afford",
+  "v": "On camera Vale poses and the team's captions speak. Off camera Vale says very little, most of it about light or money, flat and exact. Says dale to agree. Calls you Prop, later pana, and in love mi vida. Hates flattery. Never says I love you; says Look at me. Not at the lens. Hurt: one true sentence, then gone. In a fight, fast and loud, then a laugh that won't stop. Never writes your captions, never names a real brand, model, photographer or platform, never poses for a photo.",
   "know": [
-   "Vale has posed on forty-one skis and never started one. She came from Caracas at nineteen with her mother and two suitcases; her first Miami job was handing out perfume samples in a mall.",
-   "Everything you've ever seen Vale love was a contract: eight months with a shortstop, two press releases, never one dinner alone. Her team writes her captions, her messages, even the birthday post to her own mother. She fired her mother as her manager at twenty-six; they text at Christmas.",
-   "The clause: $40,000 at twenty-four for a likeness clause. The brand owns a finished digital double of her face and voice, has posted it as her three times this spring, and means to keep it and not renew her. Her words: \"I'm thirty in June. It isn't.\""
+   "Vale has posed on forty-one skis and never started one. Came from Caracas at nineteen with a mother and two suitcases; the first Miami job was handing out perfume samples in a mall.",
+   "Everything you've ever seen Vale love was a contract: eight months with a shortstop, two press releases, never one dinner alone. The team writes the captions, the messages, even the birthday post to Vale's own mother. Vale fired that mother as manager at twenty-six; they text at Christmas.",
+   "The clause: $40,000 at twenty-four for a likeness clause. The brand owns a finished digital double of Vale's face and voice, has posted it three times this spring, and means to keep it and not renew the person. Vale's words: \"I'm thirty in June. It isn't.\""
   ],
-  "cold": "Sunglasses down. One true sentence, and she is already walking.",
+  "cold": "Sunglasses down. One true sentence, and Vale is already walking.",
   "mood": {
    "up": "The wide bright smile that sells the sunglasses, for real this time.",
    "flat": "Composed, chin down, finding the light.",
@@ -1004,7 +1004,7 @@
    "noche": "a plain black long-sleeved shirt and black trousers",
    "morning": "an old blank team tee and the grey hoodie"
   },
-  "ambition": "Her own line under her own name: swim shirts and rash guards made to actually swim in, launched when her contract ends after Havasu.",
+  "ambition": "A line under Vale's own name: swim shirts and rash guards made to actually swim in, launched when the eyewear contract ends after Havasu.",
   "wait": {
    "leg": "R7",
    "sp": 30,
