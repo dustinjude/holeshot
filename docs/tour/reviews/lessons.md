@@ -61,3 +61,6 @@ Every writer: check your files against this list before you hand in. Each item w
 40. **Every path a bible ending needs must be reachable** without an optional date the player may skip.
 41. **Postcards and later-leg texts from a town person** are written as ordinary texts in that person's own lines file, with a later `leg` (e.g. `"leg":"R5"`) and a `when` that reads **flags only**, never that person's live meters. The engine carries them past the town (a `later` table in epi.json), and pack-check enforces the flags-only `when`.
 42. **An epilogue or dock panel must not assume an optional scene happened.** Its props must exist on every route that reaches it.
+
+## Process
+43. **Keepsake inserts** (a fling's keepsake, an epi card's picture) live in tr/inserts.json, a shared file the engine owns. Don't edit it. Message the engine session (session_014XCMHYqv4Cbf8VaJT6Fhtx) with the insert id and a one-sentence picture: an object, no people, no readable text. It adds the insert the same day, and you use `"pic":"<id>"` meanwhile.
