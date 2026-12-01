@@ -167,7 +167,7 @@
     {"t": "When Rory says you're ready", "tone": "cool", "fx": {"tk": {"rory": 1}},
      "r": "Ronny leaves to find Rory before you finish the sentence."}]},
   {"id": "ronny_c_plane", "ask": "Ask where he'd fly if he could", "st": 1, "when": {"t": 30},
-   "line": "Anywhere. I never been on a plane. Not once. I watch them come in over the inlet.",
+   "line": "Anywhere. I never been on a plane. Not once. I just watch them come in.",
    "opts": [
     {"t": "Never? Not once?", "tone": "honest", "fx": {"know": 1, "t": 3},
      "r": "\"Every one that comes in low, I wave. Somebody waved back once. I think.\""},
@@ -182,14 +182,14 @@
      "r": "\"For what?\" he says. Then: \"Okay. I'll tell her. She'll cry.\""}]},
   {"id": "ronny_c_told", "ask": "Ask what exactly he told them", "st": 2,
    "when": {"t": 65, "seen": "ronny_confess"},
-   "line": "Which hotel. Which lot. Which night Rory slept in the cab. That's all. That's enough.",
+   "line": "Which hotel. Which lot. Which night Rory slept in the cab. That's enough.",
    "opts": [
     {"t": "Thank you for telling me", "tone": "honest", "fx": {"know": 3, "t": 4},
      "r": "He looks at the inlet a long time before he looks back at you."},
     {"t": "Never again, Ronny", "tone": "cool", "fx": {"know": 3, "t": 2, "b": -2}}]},
   {"id": "ronny_c_offer", "ask": "Ask if Boyd's people ever came to him", "st": 2,
    "when": {"t": 65, "flag": "mia_ronny_paid", "notseen": "ronny_confess"},
-   "line": "They came. Five hundred a leg to say where your trailer sleeps. I said I got a job.",
+   "line": "They came. Five hundred a leg to say where your trailer sleeps. I said no.",
    "opts": [
     {"t": "You never told me", "tone": "honest", "fx": {"know": 3, "t": 4},
      "r": "\"You were paying me. Why would I bring you that?\""},
@@ -252,7 +252,7 @@
    "scene": [
     {"bg": "dock", "who": [["ronny", "up"]],
      "shot": "Ronny Pierre on a plain rental ski launching off a standing wave in Haulover inlet at morning ebb, spray flying, condo towers behind.",
-     "cap": "Haulover at ebb. The inlet stands up in rows. One rental ski goes straight at it."},
+     "cap": "Haulover at ebb. The inlet stands up in rows. One rental ski goes right at it."},
     {"bg": "dock", "who": [["ronny", "up"]],
      "shot": "Ronny Pierre carving a rental ski sideways between two breaking waves in the inlet, morning light, arms loose, grinning.",
      "say": [["ronny", "And Pierre takes the inside! Nobody takes the inside! Pierre takes the inside!"]]},
@@ -276,7 +276,7 @@
      "say": [["ronny", "{mynum}. I'm at the river yard. I did something stupid. Please come."]]},
     {"bg": "riveryard", "light": "night", "who": [["ronny", "down"]], "tag": ["run"],
      "shot": "Ronny Pierre sits on a sealed black hard case on the gravel of the river yard at night under sodium light, head in his hands.",
-     "cap": "Ronny took five hundred dollars to ride one case to one boat. The boat never came."},
+     "cap": "Ronny took five hundred dollars to ride one case to one boat. No boat came."},
     {"bg": "riveryard", "light": "night", "who": [["ronny", "down"]], "tag": ["run"],
      "shot": "Ronny Pierre standing at the bulkhead at night beside a plain rental ski, a dark phone in one hand, looking toward the camera.",
      "say": [["ronny", "Their guy stopped answering an hour ago. It's me and this. Just me and this."]]},
@@ -308,7 +308,7 @@
      "cap": "A jet comes in low over Haulover. Ronny waves at it. He always waves."},
     {"bg": "dock", "who": [["ronny", "up"]],
      "shot": "Ronny Pierre in his rental-dock rash guard on the dock, face lit by the glow of a phone in both hands, sunglasses pushed up.",
-     "say": [["ronny", "Pattaya. Thailand. Twenty hours in the air. I looked it up. I looked it up a lot."]]},
+     "say": [["ronny", "Pattaya. Thailand. Twenty hours in the air. I looked it up. A lot."]]},
     {"bg": "dock", "who": [["ronny", "flat"]],
      "shot": "Ronny Pierre on the rental dock with his hands pressed together under his chin, serious for once, the inlet bright behind him.",
      "say": [["ronny", "Holder's ticket. I know it's a lot. I'd hold your stern like it's my mother's."]]}],
@@ -330,7 +330,7 @@
      "cap": "Ronny sweeps the shop for nothing. He says it's practice for being famous."},
     {"bg": "bay7", "light": "night", "who": [["ronny", "flat"]], "tag": ["case"],
      "shot": "Ronny Pierre leaning on his broom by the shop's roll-up door at night, glancing out at the dark strip.",
-     "say": [["ronny", "Guys from the river yard asked where you park on the road trips. Easy money, they said."]]},
+     "say": [["ronny", "Guys from the river yard asked where you park on road trips. Easy money."]]},
     {"bg": "bay7", "light": "night", "who": [["ronny", "down"]], "tag": ["case"],
      "shot": "Ronny Pierre sitting on an upturned bucket in the shop at night, a folded paper bill in his hands, not looking up.",
      "say": [["ronny", "I said I'd think about it. The light bill doesn't think about it. You know?"]]}],
@@ -347,7 +347,7 @@
   {"id": "ronny_reports", "leg": "R4", "ev": "travel", "when": {"noflag": "mia_ronny_paid"}, "fx": {"case": 10},
    "scene": [
     {"kind": "phone", "who": [["ronny", "up"]], "tag": ["case"],
-     "say": [["ronny", "Safe trip, {mynum}! Where are y'all parking the hauler up there? So I can picture it."]]}]},
+     "say": [["ronny", "Safe trip, {mynum}! Where's the hauler parking up there? So I can picture it."]]}]},
 
   {"id": "ronny_reports_r9", "leg": "R9", "ev": "travel", "when": {"noflag": ["mia_ronny_paid", "mia_ronny_false"]}, "fx": {"case": 10},
    "scene": [
@@ -417,11 +417,11 @@
  ],
  "texts": [
   {"id": "ronny_t_window", "leg": "R2", "when": {"flag": "mia_ronny_plane", "wd": 1},
-   "text": "I'm three rows behind you. I'm texting because I can't stop screaming. The clouds!",
+   "text": "I'm three rows behind you, texting, because I can't stop screaming. Clouds!",
    "opts": [{"t": "\"Wave at one for me.\"", "fx": {"cx": 1, "b": 2}},
             {"t": "Send him a photo of the wing", "fx": {"cx": 1, "b": 3}}]},
   {"id": "ronny_holder_r9", "leg": "R9", "when": {"flag": "mia_ronny_holder", "wd": [5, 6]},
-   "text": "Rory's got your stern out there. I got two phones and the whole dock watching. Go, {mynum}!",
+   "text": "Rory's got your stern. I got two phones and the whole dock. Go, {mynum}!",
    "opts": [{"t": "\"Hold it from there.\"", "fx": {"cx": 1, "b": 2}},
             {"t": "Send him a photo of the pontoon", "fx": {"cx": 1, "b": 3}}]}
  ],
