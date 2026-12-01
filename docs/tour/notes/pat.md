@@ -61,3 +61,6 @@ Read from other packs: `doh_sacha_con` (Doha, in `pat_suite`), `nico_envelope_se
 - The rentals place photo has no hammock (two bare posts): after `pat_tan_vouch` Tan has lost his bed, and a place photo
   can't change with a flag.
 - Parts are spliced after the host's panels (src/tour/folk.js), so `pat_pump` is written as the end of Camille's scene.
+- The show (engine, agreed 1 Dec): `city.json` `shows.pat_deck` = {label, at:"club", pay:[800,5000], window:10,
+  wmod:[{when:{flag:"pat_soundcheck"},ms:10},{when:{flag:"pat_blessed"},ms:-10}], great:{fol:2000,pmood:5}, ok:{},
+  miss:{pmood:-3}}; `pat_show` carries fx {show:"pat_deck", fol:3000}. Added once pack-check accepts `shows`.
