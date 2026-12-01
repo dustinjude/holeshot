@@ -2,17 +2,17 @@
  "greet": {
   "-1": {
    "up": [
-    "Dive's eighty dollars. The wall's free to look at.",
-    "Welcome to East End. Mind the rocks. They bite.",
-    "Briefing's the same for everybody. Don't touch anything."
+    {"x": "Dive's eighty dollars. The wall's free to look at.", "at": "eastend"},
+    {"x": "Welcome to East End. Mind the rocks. They bite.", "at": "eastend"},
+    "Polite is free. That's what you're getting."
    ],
    "flat": [
-    "Can I help you with something?",
-    "Tanks are full. Bookings go on the board.",
+    "Something you need from me?",
+    {"x": "Tanks are full. Bookings go on the board.", "at": "eastend"},
     {"x": "One soda, then I'm gone. Don't take the stool.", "at": "gtbar"}
    ],
    "down": [
-    "Not today.",
+    "Tide's out on us. Leave it.",
     "I've said what I had to say.",
     "The shack's closed to you. The sea isn't. Go on."
    ],
@@ -24,63 +24,63 @@
   },
   "0": {
    "up": [
-    "First time at East End? Look at the water before you look at me.",
-    "Welcome to the wild side. Everything out here is older than the condos.",
+    {"x": "First time at East End? Look at the water before you look at me.", "at": "eastend"},
+    {"x": "Welcome to the wild side. Everything out here is older than the condos.", "at": "eastend"},
     "You're with the races? Mind the ironshore. It eats knees."
    ],
    "flat": [
     "Need a dive, a tank, or directions?",
-    "Hold on, I'm counting regulators.",
+    {"x": "Hold on, I'm counting regulators.", "at": "eastend"},
     {"x": "The blowhole's loud. It's always loud.", "at": "eastend"},
     "Ask what you came to ask. I'm not going anywhere."
    ],
    "down": [
     "Rough water out by the point. Rough day in general.",
     "Sorry. Long one. Cruise folk.",
-    "Give me a minute. The sea's not in a hurry, and neither am I."
+    "Give me a minute. The sea's not in a hurry."
    ],
    "cold": [
-    "Bookings go on the board.",
+    {"x": "Bookings go on the board.", "at": "eastend"},
     "Yes?",
     "If it's about the race, ask the marshals."
    ]
   },
   "1": {
    "up": [
-    "There's the rumour. Come, sit on the cooler.",
+    {"x": "The rumour, back again. Come, take the cooler.", "at": "eastend"},
     "You again. Good. I was getting bored of fish.",
     "Saw a turtle on the wall earlier. I'd have called you if you had gills.",
     {"x": "I'm on soda. Somebody has to drive the island home.", "at": "gtbar"}
    ],
    "flat": [
     "Tide's turning. Sit, watch it with me.",
-    "Cruise folk asked if the stingrays bite. Only the ones on commission.",
-    "Sit. The tanks can fill themselves for a minute.",
+    "Cruise folk asked if the stingrays bite. Less than the sunburn will.",
+    {"x": "Sit. The tanks can fill themselves for a minute.", "at": "eastend"},
     {"x": "Hear that? Blowhole. East End's way of saying hello.", "at": "eastend"}
    ],
    "down": [
     "Lost a dive client to a bigger boat with a bar on it.",
     "Wind's swinging round. I don't like what it's doing.",
-    "Not much to say. Stay anyway."
+    "Quiet in my head today. You can stay in it."
    ],
    "cold": [
     "Something you want to tell me?",
-    "I'm busy with the tanks.",
+    {"x": "I'm busy with the tanks.", "at": "eastend"},
     "Hm. You.",
-    {"x": "Saw you at the Lee Side with Abernathy's crowd. Interesting company.", "when": {"flag": "cay_run"}}
+    {"x": "Abernathy bought you a drink, I hear. He buys a lot of people drinks.", "when": {"flag": "cay_run"}}
    ]
   },
   "2": {
    "up": [
-    "There you are. I saved you the good shade.",
-    "My favourite visitor. Don't tell the fish.",
-    "You came all the way out to East End. Bold. I like bold.",
+    {"x": "Shade's yours. I chased a pelican off it.", "at": "eastend"},
+    "Good. I was hoping the next face would be yours.",
+    {"x": "You came all the way out to East End. Bold. I like bold.", "at": "eastend"},
     {"x": "Heard you told Abernathy's friend no. The island noticed.", "when": {"flag": "cay_refused"}}
    ],
    "flat": [
-    "Sit. Tell me what the water did to you.",
+    "How was the water to you? Honest answer.",
     "A yacht came in with a smaller yacht inside it. Visiting money.",
-    "Your grandmother know you ride like that?",
+    "Who taught you to read water? Your grandmother?",
     {"x": "Lime soda. I'm driving, and you're interesting.", "at": "gtbar"}
    ],
    "down": [
@@ -89,7 +89,7 @@
     "Quiet one. Stay if you want."
    ],
    "cold": [
-    "You know what you did. I'm waiting.",
+    "There's a thing between us. Name it, and we'll see.",
     "Say it straight. That's all I ask.",
     "Not now.",
     {"x": "Abernathy's envelopes go somewhere. Make sure it's not through you.", "when": {"flag": "cay_run"}}
@@ -105,9 +105,9 @@
     {"x": "One soda for me, one stool for you. Sit close.", "at": "gtbar"}
    ],
    "flat": [
-    "Sit. I'll show you where the wall drops.",
+    {"x": "Sit. I'll show you where the wall drops.", "at": "eastend"},
     "Look at the water first. Then tell me everything.",
-    "No hurry. The sea's not in one, and neither am I.",
+    "Sit. The tide will tell us when it's time.",
     "I kept a tank back for you. Don't tell the paying guests.",
     "There's one number on the safety sheet I look for first.",
     {"x": "Blowhole's showing off for you again.", "at": "eastend"}
@@ -119,7 +119,7 @@
    ],
    "cold": [
     "I'm hurt. I'll say it slow so it lands.",
-    "Not today. I'll be calm again tomorrow.",
+    "Give me till tomorrow. I'll be calm by then.",
     "Don't make me use the tourist voice on you."
    ]
   }
@@ -218,14 +218,14 @@
     "Hm. Half a laugh. The other half's on credit."
    ],
    "down": [
-    "I'll laugh at that later. Promise.",
-    "Kind of you. Not today."
+    "That one goes in the logbook. For a better week.",
+    "Kind of you. I'll laugh when the wind drops."
    ]
   },
   "flirt": {
    "up": [
     "Careful. I'm a professional. Mostly.",
-    "Bold. Say it again, slower.",
+    "Bold. The fish are blushing for me.",
     "Keep that up and I'll forget the tide tables."
    ],
    "flat": [
@@ -248,7 +248,7 @@
    "Podium. I'm buying the fritters. Don't argue."
   ],
   "pts": [
-   "Points. The island's long. You got round it.",
+   "Points, and you came round East End in one piece. Good.",
    "You finished. Out here that's half the race."
   ],
   "back": [
@@ -266,7 +266,7 @@
   "remote": {
    "win": ["Heard it on the shack radio. I scared a whole boat of tourists."],
    "pod": ["Podium! I told the fish. They were very calm about it."],
-   "pts": ["Points. Good. Ride clean, come home whole."],
+   "pts": ["Points! Now ride clean and come home whole."],
    "back": ["Bad water? Tell me where it hurt. I'll tell you about the wall."],
    "dnf": ["You're okay? Say yes first. Then tell me what broke."],
    "crash": ["Call me when you can. I'm sitting on the shack step until you do."]
@@ -317,6 +317,7 @@
    "at": "gtbar",
    "label": "Jody at the Lee Side",
    "limit": "night",
+   "when": {"rom": [1, 2, 6], "sp": 45},
    "scene": [
     {
      "bg": "gtbar",
@@ -342,7 +343,10 @@
      "wear": {"jody": "off"},
      "who": [["jody", "flat"]],
      "shot": "Jody close in moonlight on the ironshore at night, dive watch glinting, head tilted toward the camera, the sea loud behind.",
-     "say": [["jody", "The sea's not in a hurry. I'm not either. You?"]]
+     "say": [["jody", "The sea's not in a hurry. I'm not either. You?"]],
+     "v": [
+      {"when": {"sober": false}, "say": [["jody", "Just the moon tonight. That's the whole plan, and it's a good one."]]}
+     ]
     }
    ],
    "ch": [
@@ -350,12 +354,12 @@
      "then": [
       {"kind": "kiss", "who": [["jody", "up"]], "cap": "The blowhole goes off behind you. Neither of you notices."}
      ]},
-    {"t": "\"Your place is up this road, isn't it?\"", "heart": true, "tone": "honest", "need": {"sp": 55}, "fx": {"sp": 6, "rom": 6},
+    {"t": "\"Your place is up this road, isn't it?\"", "heart": true, "tone": "honest", "need": {"sp": 55, "rom": [2, 6]}, "fx": {"sp": 6, "rom": 6},
      "then": [
       {"kind": "kiss", "who": [["jody", "up"]], "cap": "Jody kisses you like there's all the time in the world."},
       {"kind": "insert", "insert": "door", "night": true, "cap": "A cottage door up the East End road. The porch light goes out."},
       {"kind": "black", "cap": "The blowhole keeps time all night."},
-      {"kind": "morning", "who": [["jody", "flat"]], "cap": "Two coffees on a porch step. Jody's dressed for Verna's table already."}
+      {"kind": "morning", "who": [["jody", "flat"]], "cap": "Morning on the porch, the sea flat at last. Jody's dressed for Verna's table."}
      ]},
     {"t": "Walk the shore, then say good night", "tone": "sweet", "fx": {"sp": 2, "b": 2}}
    ]
@@ -406,7 +410,7 @@
    "label": "East End, after dark",
    "var": "jody_last",
    "pri": 4,
-   "when": {"lied": 1},
+   "when": {"lied": 1, "rom": [1, 2, 6]},
    "fx": {"flag": "cay_jody_hurt", "rom": 4, "scar": [10, 5]},
    "scene": [
     {
@@ -572,7 +576,7 @@
     }
    ],
    "ch": [
-    {"t": "Go up the road with Jody", "heart": true, "tone": "honest", "need": {"wd": [1, 2, 3, 4, 5]}, "fx": {"sp": 6, "rom": 6},
+    {"t": "Go up the road with Jody", "heart": true, "tone": "honest", "need": {"wd": [1, 2, 3, 4, 5], "sp": 55}, "fx": {"sp": 6, "rom": 6},
      "then": [
       {"kind": "kiss", "who": [["jody", "up"]], "cap": "Jody leans in first, slow, like coming up from a deep dive."},
       {"kind": "insert", "insert": "door", "night": true, "cap": "A screen door on a cottage up the road. The porch light goes off."},
@@ -593,7 +597,7 @@
      "light": "day",
      "wear": {"jody": "off"},
      "who": [["verna", "up"], ["jody", "up"]],
-     "shot": "Verna in her wide sun hat and flowered apron waves a barbecue fork toward the camera beside the smoking drum, Jody laughing behind her, late sun.",
+     "shot": "Verna in a wide sun hat and flowered apron waves a barbecue fork toward the camera beside the smoking drum in late sun, Jody laughing at the table behind.",
      "cap": "Verna saw you both coming from the road. The good plates are already out."
     },
     {
@@ -616,7 +620,7 @@
      "light": "night",
      "wear": {"jody": "off"},
      "who": [["verna", "up"], ["jody", "flat"]],
-     "shot": "Verna points her fork from Jody toward the camera under string lights after dark, the barbecue drum glowing orange behind them.",
+     "shot": "Verna points the barbecue fork from Jody toward the camera under string lights after dark, the drum glowing orange behind them.",
      "say": [["verna", "Slow is good, darling. Walk this one to the water and back. Back, I said."]]
     },
     {
@@ -670,7 +674,7 @@
      "light": "night",
      "wear": {"jody": "off"},
      "who": [["jody", "down"]],
-     "shot": "Jody turns away from the condo's manager, who holds a phone up at the deck from the bar's rail, deck lights on after dark.",
+     "shot": "Jody turns away at the beach-bar table after dark, deck lights on; at the rail behind, a pressed white shirt, face hidden by a raised phone.",
      "cap": "The manager takes a photo of the deck. The deck has you on it."
     },
     {
@@ -724,7 +728,7 @@
   },
   {
    "id": "jody_t_home",
-   "when": {"leg": "R3", "romany": [3, 5, 7]},
+   "when": {"leg": "R3", "romany": [3, 5, 7], "sp": 30},
    "bid": true,
    "text": "Asking once, and I'll believe the answer. Anybody waiting on you back home?",
    "opts": [
@@ -734,7 +738,7 @@
   },
   {
    "id": "jody_t_yacht",
-   "when": {"leg": "R3", "wd": 7, "flag": "cay_run"},
+   "when": {"leg": "R3", "wd": 7, "flag": "cay_run", "noflag": "cay_kept", "seen": "jody_meet"},
    "text": "Deroy saw a ski go out to that yacht in the blow. Tell me it wasn't you.",
    "opts": [
     {"t": "\"It was me.\"", "tone": "honest", "fx": {"cx": 1, "t": 4, "sp": -3}},
