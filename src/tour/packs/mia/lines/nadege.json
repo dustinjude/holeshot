@@ -1602,7 +1602,10 @@
     "flag": "mia_vos_signed",
     "b": 60,
     "tx": 35,
-    "notseen": "yanet_neglect"
+    "notseen": [
+     "yanet_neglect",
+     "reese_neglect"
+    ]
    },
    "title": "The file",
    "fx": {

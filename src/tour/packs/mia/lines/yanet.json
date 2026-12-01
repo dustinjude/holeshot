@@ -1372,7 +1372,10 @@
    "when": {
     "b": 60,
     "tx": 35,
-    "notseen": "nadege_neglect"
+    "notseen": [
+     "nadege_neglect",
+     "reese_neglect"
+    ]
    },
    "title": "The shoebox",
    "fx": {
