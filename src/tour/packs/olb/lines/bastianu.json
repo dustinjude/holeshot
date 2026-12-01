@@ -48,7 +48,7 @@
      }
     },
     {
-     "x": "You told Venturi's tender no. The whole harbour heard.",
+     "x": "You told Venturi no. In this harbour news swims faster than mullet.",
      "when": {
       "flag": "olb_refused"
      }
@@ -82,9 +82,9 @@
   },
   "2": {
    "up": [
-    "There you are. The gulf asked about you. I said nothing.",
+    "Ah. The gulf asked about you. I said nothing.",
     "Ciao, pilot. Yes, you. Almost.",
-    "Wind's backing west. You'll like the water later.",
+    "Wind's easing. Give it an hour and the gulf is yours.",
     {
      "x": "Good.",
      "when": {
@@ -101,7 +101,7 @@
     "Red sky behind Tavolara, glass water at first light. Remember it.",
     "Your grandmother. She knows you ride in the maestrale?",
     {
-     "x": "Watch the ferry smoke. It leans before the flags do.",
+     "x": "Ferry smoke leans before the flags do. Look there first.",
      "at": "quay"
     }
    ],
@@ -115,7 +115,7 @@
     "Sit or don't. The pier doesn't mind.",
     "I'm not angry. I'm watching the sky. It's easier.",
     {
-     "x": "I pilot Venturi's boat. I don't eat at his table. You did.",
+     "x": "I pilot Venturi's yacht. I don't take his money. You did.",
      "when": {
       "flag": "tr_throw_r5"
      }
@@ -124,7 +124,7 @@
   },
   "3": {
    "up": [
-    "Ajò, sit! Efisio, move over. Our rider is here.",
+    "The ferry captains ask about you now. I tell them nothing good. They understand.",
     "You ride this gulf like you were born on the pier.",
     "Thirty years I don't smile at riders. Look at me.",
     "Ciao, friend. The gulf is flat for you. Don't tell anyone.",
@@ -134,11 +134,15 @@
      "when": {
       "flag": "olb_shells_left"
      }
+    },
+    {
+     "x": "Sit, sit. Efisio, move your boots. Our rider is here.",
+     "at": "piers"
     }
    ],
    "flat": [
     "Sit. We'll watch the floats and say nothing important.",
-    "Northwest wind: three days, six, nine. You get a week. Then go.",
+    "The maestrale and I are old enemies. We say hello every June.",
     "Efisio talks about you while he hauls. He drops lines doing it.",
     "Grazie for sitting with an old man.",
     "The sea is kind to you this week. Don't get used to it.",
@@ -175,7 +179,7 @@
     "The gulf is that way. Go and look at it.",
     "I'm reading the water. It talks less than you.",
     {
-     "x": "You ate at Venturi's table. I can still smell the varnish.",
+     "x": "Venturi's money. I can smell the varnish on you from here.",
      "when": {
       "flag": "tr_throw_r5"
      }
@@ -220,7 +224,7 @@
      "fx": {
       "b": 3
      },
-     "r": "\"Ferries don't take passengers on the bridge.\" A pause. \"Ask me again.\""
+     "r": "\"The pilot boat, maybe. The bridge, never.\" A pause. \"Ask me again.\""
     },
     {
      "t": "Whistle",
@@ -427,18 +431,18 @@
  "race": {
   "win": [
    "Good. The gulf saw that. So did I.",
-   "Ajò! Now the whole harbour will be unbearable.",
+   "Now the whole harbour will be unbearable. Me first.",
    "Every pilot on the quay is pretending not to smile. Me too."
   ],
   "pod": [
    "A podium in this water. I'll tell the ferry captains.",
    "Good. The maestrale let you through. It doesn't let many.",
-   "Not the top. Close enough to see it. Next time."
+   "Close enough to the top to see it. Next time, touch it."
   ],
   "pts": [
    "Points. Fine. Next week, more.",
    "The gulf gave you something. Say grazie and come back.",
-   "Not the top, not the bottom. Good water to learn in."
+   "Middle of the field. Good water to learn in."
   ],
   "back": [
    "The wind doesn't care. Neither should you.",
@@ -448,11 +452,11 @@
   "dnf": [
    "Machines break. Sit. Tell me what you felt before it went.",
    "Not your fault. Not the sea's. Nobody's. Sit.",
-   "The water lets go of everyone some days. Breathe."
+   "The water lets go of everyone some days. Sit."
   ],
   "crash": [
    "I came. Sit. Don't stand up for me.",
-   "The water hit you hard. Breathe, then tell me if anything is broken.",
+   "The water hit you hard. Sit still, then tell me if anything is broken.",
    "I saw it from the quay. I ran. I don't run."
   ],
   "ahead": {
@@ -486,7 +490,7 @@
   },
   "remote": {
    "win": [
-    "The gulf heard. Ajò."
+    "The gulf heard. So did the wind. It's sulking."
    ],
    "pod": [
     "A podium. I told the ferry captains."
@@ -513,7 +517,7 @@
    "slot": "m",
    "fixed": true,
    "at": "quay",
-   "title": "Maestrale",
+   "title": "Two o'clock",
    "fx": {
     "flag": "olb_wind_called"
    },
@@ -581,7 +585,7 @@
        "nico": 3
       }
      },
-     "r": "Nico says nothing at all, which from Nico is a speech."
+     "r": "Nico takes the rope without a word. From Nico, that's a thank-you note."
     },
     {
      "t": "Ask Bastianu how he knows",
@@ -589,7 +593,7 @@
      "fx": {
       "b": 4
      },
-     "r": "He points his chin at the gulf. \"It talks. Nobody listens.\""
+     "r": "He points his chin at the gulf. \"It talks all morning. Nobody listens.\""
     }
    ]
   },
@@ -626,7 +630,7 @@
        "flat"
       ]
      ],
-     "shot": "A small pilot boat lying off a pink granite cove at dusk, Bastianu at the rail, the cliff of Tavolara black against a red sky.",
+     "shot": "Bastianu at the rail of a small pilot boat at dusk, engine off, a pink granite cove close by and Tavolara's cliff black against a red sky behind him.",
      "cap": "Engine off where the gulf opens. Tavolara stands out of the sea like a wall."
     },
     {
@@ -647,7 +651,7 @@
      "v": [
       {
        "when": {
-        "t": 60
+        "t": 55
        },
        "say": [
         [
@@ -683,7 +687,7 @@
      "t": "Ask about his brother",
      "tone": "honest",
      "need": {
-      "t": 60
+      "t": 55
      },
      "fx": {
       "b": 6,
@@ -701,7 +705,7 @@
        "ride": 5
       }
      },
-     "r": "Heavy water, light water, the line between. Two hours of it."
+     "r": "On the way back he talks after all: heavy water, light water, the line between."
     }
    ]
   },
@@ -733,8 +737,8 @@
        "up"
       ]
      ],
-     "shot": "Margaux Fenn in a white chef's jacket laughing over a gleaming yacht galley range, flames leaping under a wide pan, evening.",
-     "cap": "A TV chef has taken the galley. Garlic and smoke drift to the quay."
+     "shot": "Margaux Fenn in a white chef's jacket laughing at a cooking station on the yacht's aft deck, flames leaping under a wide pan, evening.",
+     "cap": "A TV chef has a galley on the aft deck. Garlic and smoke drift to the quay."
     },
     {
      "bg": "lantern",
@@ -748,8 +752,8 @@
        "cold"
       ]
      ],
-     "shot": "Aurelio Venturi greets guests at the yacht's rail in evening light; below, Bastianu stands at the helm of a varnished launch at the stone steps.",
-     "cap": "Venturi works the rail. Bastianu runs the tender below and never comes aboard."
+     "shot": "Aurelio Venturi greets guests at the yacht's rail in evening light; below on the stone quay, Bastianu stands apart beside a small pilot boat.",
+     "cap": "Venturi works the rail. Bastianu, asked aboard, stays on the quay with his boat."
     }
    ]
   },
@@ -766,7 +770,7 @@
        "up"
       ]
      ],
-     "shot": "Margaux Fenn in a white chef's jacket holds out a spoon of mussels and bottarga toward the camera in the yacht's bright galley, laughing.",
+     "shot": "Margaux Fenn in a white chef's jacket holds out a spoon of mussels and bottarga toward the camera at her cooking station on the aft deck, laughing, evening.",
      "say": [
       [
        "margaux",
@@ -878,13 +882,19 @@
       ]
      ],
      "shot": "Camille in a navy blazer walks the length of the old harbour pier in low evening sun, jaw set, eyes fixed on the camera.",
-     "cap": "Venturi told the story on his yacht at lunch. Camille heard it by three.",
+     "cap": "Venturi told it over the trophy drinks. Camille heard before the ice melted.",
      "v": [
+      {
+       "when": {
+        "quinnhold": true
+       },
+       "cap": "Quinn had footage. Northwake had it in an hour. Camille watched it twice."
+      },
       {
        "when": {
         "flag": "olb_quinn_clip"
        },
-       "cap": "Quinn's clip went round the Northwake tent in an hour. Camille watched it twice."
+       "cap": "Quinn's footage of the tender at one a.m. went round. Your name went with it."
       }
      ]
     },
@@ -934,17 +944,20 @@
        "marta",
        "Nine years serving men like Venturi. I know that face. Now it's yours."
       ]
-     ]
-    },
-    {
-     "kind": "phone",
-     "who": [
-      [
-       "andrea",
-       "down"
-      ]
      ],
-     "cap": "Andrea texts: \"No class at the cove tomorrow. I need to breathe alone.\""
+     "v": [
+      {
+       "when": {
+        "flag": "olb_marta_trial"
+       },
+       "say": [
+        [
+         "marta",
+         "I held your stern all week. For this. I know that face. Now it's yours."
+        ]
+       ]
+      }
+     ]
     },
     {
      "bg": "piers",
@@ -1019,7 +1032,7 @@
        "when": {
         "flag": "tr_throw_r5"
        },
-       "cap": "You took Venturi's money and won anyway. The piers don't know."
+       "cap": "You took Venturi's money and won anyway. The piers don't know. Yet."
       },
       {
        "when": {
@@ -1052,7 +1065,7 @@
        "say": [
         [
          "efisio",
-         "You beat me Thursday and everyone today. Now I'm second in my own harbour."
+         "Two sacks at your container. You beat me Thursday too. Second in my own harbour."
         ]
        ]
       },
@@ -1063,7 +1076,7 @@
        "say": [
         [
          "efisio",
-         "You hauled my lines at dawn and still won. I'm telling the whole harbour."
+         "You hauled my lines at dawn and still won. Two sacks at your container. Earned."
         ]
        ]
       }
@@ -1099,16 +1112,6 @@
      ]
     },
     {
-     "kind": "phone",
-     "who": [
-      [
-       "andrea",
-       "up"
-      ]
-     ],
-     "cap": "A text from Andrea at the cove: \"Bravo. Now come and rest your lungs.\""
-    },
-    {
      "bg": "piers",
      "who": [
       [
@@ -1131,7 +1134,7 @@
        "say": [
         [
          "bastianu",
-         "Venturi's yacht is leaving before dawn. Someone in Miami will hear why."
+         "You kept his money and your race. His anchor lifts before dawn. Watch Miami."
         ]
        ]
       },
@@ -1142,7 +1145,7 @@
        "say": [
         [
          "bastianu",
-         "His money, your win. His yacht leaves before dawn. The answer comes later."
+         "His money, your win. His yacht leaves before dawn. That weather comes back."
         ]
        ]
       },
@@ -1281,16 +1284,6 @@
      ]
     },
     {
-     "kind": "phone",
-     "who": [
-      [
-       "andrea",
-       "up"
-      ]
-     ],
-     "cap": "Andrea texts: \"On the podium. The sea let you through. It doesn't, often.\""
-    },
-    {
      "bg": "piers",
      "who": [
       [
@@ -1301,13 +1294,6 @@
      "shot": "Bastianu on the pier in low evening sun, binoculars lowered, blue eyes creased in a short laugh.",
      "cap": "Bastianu nods once. Then twice. Efisio says that is practically a parade.",
      "v": [
-      {
-       "when": {
-        "flag": "tr_throw_r5_dx",
-        "behind": "camille"
-       },
-       "cap": "Venturi raises a glass from his tender. He thinks he bought this."
-      },
       {
        "when": {
         "behind": "camille"
@@ -1380,7 +1366,7 @@
        "when": {
         "behind": "camille"
        },
-       "cap": "Points, behind Camille. From the tender, Venturi raises a glass to you."
+       "cap": "Behind Camille. Venturi raises a glass to you: his result, and he paid nothing."
       }
      ]
     },
@@ -1443,16 +1429,6 @@
      ]
     },
     {
-     "kind": "phone",
-     "who": [
-      [
-       "andrea",
-       "flat"
-      ]
-     ],
-     "cap": "Andrea texts: \"You looked calm out there. Were you?\""
-    },
-    {
      "bg": "piers",
      "who": [
       [
@@ -1464,7 +1440,7 @@
      "say": [
       [
        "bastianu",
-       "The gulf gave you a little. Say grazie and come back."
+       "A small wind still fills the sail. Next year, a bigger one."
       ]
      ],
      "v": [
@@ -1475,7 +1451,7 @@
        "say": [
         [
          "bastianu",
-         "The gulf gave you points. Give the island its shells back."
+         "A small wind for you. And the island wants its shells back."
         ]
        ]
       }
@@ -1500,7 +1476,7 @@
       "b": 2,
       "t": 2
      },
-     "r": "\"Turn three. You fought the chop. Ride its back.\""
+     "r": "\"Turn three. You argued with the chop. The chop always wins the argument.\""
     }
    ]
   },
@@ -1579,16 +1555,6 @@
      ]
     },
     {
-     "kind": "phone",
-     "who": [
-      [
-       "andrea",
-       "flat"
-      ]
-     ],
-     "cap": "Andrea texts: \"Come to the cove at dawn. Just float. No numbers.\""
-    },
-    {
      "bg": "piers",
      "who": [
       [
@@ -1612,7 +1578,7 @@
        "down"
       ]
      ],
-     "shot": "A small pilot boat lying off a pink granite cove at dusk, Bastianu at the rail, Tavolara black against a red sky.",
+     "shot": "Bastianu at the rail of a small pilot boat at dusk, engine off, a pink granite cove close by and Tavolara black against a red sky.",
      "cap": "He cuts the engine off the cove. Tavolara goes black against the red.",
      "v": [
       {
@@ -1667,7 +1633,7 @@
        "flat"
       ]
      ],
-     "shot": "Efisio at the tiller of his small work boat coming into the old harbour in evening light, a tow rope running taut out of frame.",
+     "shot": "Efisio on his small work boat at the pier in evening light, coiling a long tow rope over one arm, a sideways grin.",
      "say": [
       [
        "efisio",
@@ -1692,16 +1658,6 @@
      ]
     },
     {
-     "kind": "phone",
-     "who": [
-      [
-       "andrea",
-       "down"
-      ]
-     ],
-     "cap": "Andrea texts: \"The sea spits everyone out some days. Breathe slow.\""
-    },
-    {
      "bg": "piers",
      "who": [
       [
@@ -1713,10 +1669,21 @@
      "say": [
       [
        "bastianu",
-       "Machines break. The sea forgets. Only people keep score."
+       "The sea forgets by morning. Only people keep score. Don't be people tonight."
       ]
      ],
      "v": [
+      {
+       "when": {
+        "flag": "tr_throw_r5"
+       },
+       "say": [
+        [
+         "bastianu",
+         "Venturi got his result. You didn't have to do a thing. Remember how that feels."
+        ]
+       ]
+      },
       {
        "when": {
         "behind": "camille"
@@ -1724,7 +1691,7 @@
        "say": [
         [
          "bastianu",
-         "Camille's trophy. Venturi's bet. By next week the sea forgets both."
+         "Venturi's bet came in. By next week the sea forgets it. So should you."
         ]
        ]
       }
@@ -1788,6 +1755,75 @@
     {
      "t": "Go and pack",
      "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "olb_res_andrea",
+   "k": "andrea",
+   "in": "olb_res",
+   "when": {
+    "met": "andrea",
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "cap": "Andrea texts: \"You looked calm out there. Were you?\"",
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": [
+          "pod",
+          "pts",
+          "back"
+         ]
+        },
+        "behind": "camille",
+        "flag": "tr_throw_r5"
+       },
+       "cap": "Andrea texts: \"No class at the cove tomorrow. I need to breathe alone.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "cap": "Andrea texts: \"Bravo. Now come and rest your lungs.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "cap": "Andrea texts: \"A podium in the maestrale. Sit by the water before you fly.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "cap": "Andrea texts: \"Come to the cove before you fly. Just float. No numbers.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "cap": "Andrea texts: \"Tell me you're in one piece. Then tell me what you want to eat.\""
+      }
+     ]
     }
    ]
   },
@@ -1873,7 +1909,7 @@
    }
   },
   {
-   "x": "A voice note from Olbia: a ferry horn, halyards ringing, and one word. \"Ajò.\"",
+   "x": "A voice note from Olbia: a ferry horn, then Bastianu: \"It drops at two.\"",
    "card": {
     "pic": "piers",
     "lines": [
