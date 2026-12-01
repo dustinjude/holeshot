@@ -202,5 +202,11 @@
  },
  "billboard": {
   "p": "A crane lowering a huge billboard panel beside a causeway at dusk, its face turned away from view, traffic lights below."
+ },
+ "busshelter": {
+  "p": "A glass bus shelter at night, its lit advert panel seen edge-on so its face is turned away from view."
+ },
+ "goldshades": {
+  "p": "Dark sunglasses with gold temples lying on a warm concrete curb at night under a streetlight."
  }
 }
