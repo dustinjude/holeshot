@@ -48,7 +48,7 @@ Branch `plate-one-tob`. Bible 5.7 is the source; this file is the plan every lin
 | `tob_hendra_side` | `tob_press`: back Hendra | Dian, Ruth, `tob_res` |
 | `tob_kissed` | `dian_kiss` | Dian's clean-fling ending |
 | `tob_mended` | `tob_res`: ask Ruth to show you how to mend it | epi, Togar |
-| `tob_marga_ok` | `tob_res`: the same, with Ruth's bond 50+ | the card texts |
+| `tob_marga_ok` | `tob_res`: the same, with Ruth's bond 30+ (head writer, tob-1 #3: a week can't reach 50) | the card texts |
 | `tob_returned` / `tob_bought` | `tob_res` | Ruth's epi |
 | `tob_togar_freight` | `togar_freight` ($1,500) | Togar's epi (he comes to Havasu and shouts the name) |
 | `tob_poltak_told` | `poltak_sorry` | Dian's endings, Poltak's epi |
@@ -59,7 +59,7 @@ Read from other packs: `nico_lesson` (tr, `nico_lake`), `camille_back_kept`, `ca
 ## The card for Havasu: one card, chosen once
 
 - `tob_photos` sets `tob_photos_copy` (no card yet).
-- `tob_res`'s mend choice sets `tob_mended`, and with Ruth's bond 50+ also `tob_marga_ok`.
+- `tob_res`'s mend choice sets `tob_mended`, and with Ruth's bond 30+ also `tob_marga_ok`.
 - Sunday night, after the resolution, one text decides: `ruth_t_cards` (both earned, and not `tob_con`): carry the marga or the photographs; `ruth_t_marga` (marga only); `dian_t_prints` (photographs only, or the marga lost to `tob_con`). Each gives the card with `card`.
 
 ## Invented (bible 5.7 is thin here)
@@ -101,3 +101,9 @@ Read from other packs: `nico_lesson` (tr, `nico_lake`), `camille_back_kept`, `ca
 - Poltak's review added small trust gains (+1 to +3) on some choices so his trust 60 is reachable in a week.
 - Hendra's shots say "dark batik shirt" where people.json says "dark long-sleeved batik shirt".
 - Batak reader: every Batak word, the ulos and marga lines, the Christmas card in Batak script.
+
+## Head writer's review tob-1 (applied)
+
+All 31 findings applied or already fixed, with these calls: `tob_tear` is not `fixed` (ev between, after moto 1); Ruth's marga gate is bond 30; the Sunday-night texts stay as written (the engine now delivers slot-named texts at the start of that slot). Also: Dian's shore row runs to 23:00; Ruth has a `given` outfit for the panels after she lays the ulos on you; one colourway, "red, black and white"; Togar has a `church` outfit; the Sunday-service act is gone (race morning is a seam); Friday's hospitality panels are in day light.
+
+Left for the head writer: bible 5.7 and 2.8 still say Ruth's bond 50; Dian's `follow` choice keeps bond 50 (the bible's own figure for following), which may be hard to reach in one week.

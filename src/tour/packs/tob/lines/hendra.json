@@ -299,7 +299,7 @@
     {
      "bg": "balige",
      "who": [["hendra", "up"]],
-     "shot": "Hendra laughs under a white hospitality canopy on the paddock lawn at dusk, an arm around a guest's shoulders, long tables of food behind.",
+     "light": "day", "shot": "Hendra laughs under a white hospitality canopy on the paddock lawn at dusk, an arm around a guest's shoulders, long tables of food behind.",
      "cap": "Grilled lake fish, rice, sweet tea, and a host who knows every name in the tent.",
      "v": [
       {"when": {"flag": "tob_fee"}, "cap": "Hendra spots you across the lawn and comes the whole way, arms already open."},
@@ -309,7 +309,7 @@
     {
      "bg": "balige",
      "who": [["hendra", "flat"]],
-     "shot": "Hendra holds out a plate of grilled fish and rice toward the camera under the canopy at dusk, lanterns lit, guests out of focus.",
+     "light": "day", "shot": "Hendra holds out a plate of grilled fish and rice toward the camera under the canopy at dusk, lanterns lit, guests out of focus.",
      "say": [["hendra", "Eat. My fish. Tell me it's the best on the lake. Then tell everyone."]],
      "v": [
       {"when": {"flag": "tob_fee"}, "say": [["hendra", "There you are! Eat. Your ten seconds played very well. Very well."]]},
@@ -319,7 +319,7 @@
     {
      "bg": "balige",
      "who": [["hendra", "up"]],
-     "shot": "Hendra waves both arms over the crowd under the canopy at dusk, calling out, riders and guests turning toward him.",
+     "light": "day", "shot": "Hendra waves both arms over the crowd under the canopy at dusk, calling out, riders and guests turning toward him.",
      "say": [["hendra", "Photographs! Every rider with the host. Somebody find a long lens."]]
     }
    ],
