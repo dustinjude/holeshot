@@ -1672,8 +1672,8 @@
   "sched": [
    [
     "tower",
-    8,
-    12,
+    10,
+    14,
     {
      "leg": [
       "R8"
@@ -1714,6 +1714,19 @@
    "usual": "a plain grey suit, no visible badge"
   },
   "sched": [
+   [
+    "stilt",
+    9,
+    20,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
    [
     "bay7",
     17,

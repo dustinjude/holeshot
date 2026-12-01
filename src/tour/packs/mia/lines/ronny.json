@@ -802,7 +802,7 @@
       "flag": "mia_flash_ronny",
       "b": 15,
       "t": 10,
-      "run": "mia_r_flash"
+      "run": "mia_r_flashr"
      },
      "then": [
       {
@@ -835,7 +835,7 @@
       "flag": "mia_flash_ronny",
       "b": 12,
       "t": 14,
-      "run": "mia_r_flash"
+      "run": "mia_r_flashr"
      },
      "then": [
       {
