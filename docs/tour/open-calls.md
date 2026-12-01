@@ -40,6 +40,7 @@
 12. **`/t/`'s model copies and the old root service worker:** the 13 MB copy is accepted until merge two. Renaming `/t/`'s caches would not help: the frozen root's worker deletes every cache except its own two on activate, whatever their names. A phone that opens `/` after `/t/` re-downloads `/t/` once, online. Accepted until merge two, when the root's worker is replaced.
 13. **The picture figure** (about $239 made ahead, ceiling about $348) is below the estimate Dustin accepted; treated as approved. The `look` texts in `tour.json` are frozen from here: changing one remakes every picture that uses it.
 14. **Dustin approved both rivals' first scenes** on 1 Dec 2026 (`camille_meet`, `camille_pools`, Nico's dawn duel as `open_dawn`, `nico_t1`): call 10's first item is settled.
+15. **Reference renders: face and three-quarter only** for both Nour and Vale. The body render is cropped above the waist and in shorts, which would pull pictures toward a sexualised look; `wear` dresses them. Tech 2.4 says two refs; bible 3.8 should too (head writer).
 
 ## 2. Open points found in this build
 
