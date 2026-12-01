@@ -13,7 +13,7 @@
       "up"
      ]
     ],
-    "shot": "Rory at a night-market stall at dusk, mid-bite on a grilled pork skewer, the crowd around suddenly standing still between the smoking grills.",
+    "shot": "Rory at a night-market stall under bare bulbs, mid-bite on a grilled pork skewer, the crowd around suddenly standing still between smoking grills.",
     "cap": "Six o'clock. A loudspeaker plays the anthem, and the whole market stops."
    },
    {
@@ -24,7 +24,7 @@
       "flat"
      ]
     ],
-    "shot": "Rory stands very still beside a stall under bare bulbs at dusk, a skewer frozen halfway, eyes sliding sideways toward the camera.",
+    "shot": "Rory stands very still beside a stall under bare bulbs, a skewer frozen halfway, eyes sliding sideways toward the camera.",
     "cap": "Vendors, cooks, a family with a cart. Rory, with a mouthful of pork."
    }
   ],
@@ -110,14 +110,14 @@
    {
     "bg": "pier",
     "who": [],
-    "shot": "Inside the open back of a pickup taxi in morning sun, a family on the facing bench with shopping bags, a grandmother holding a bag of limes.",
-    "cap": "The pickup taxi to the pier, knees to knees with a family and their shopping."
+    "shot": "A pickup taxi pulls up at the concrete pier in morning sun, a family climbing down from its open back with shopping bags.",
+    "cap": "The pickup taxi to the pier: knees to knees with a family and their shopping."
    },
    {
     "bg": "pier",
     "who": [],
-    "shot": "A grandmother in a pickup taxi's open back in morning light, laughing toward the camera and holding out a small bag of limes.",
-    "cap": "On the bumps, the grandmother hands you her limes. Like family."
+    "shot": "A grandmother on the concrete pier in morning light, laughing toward the camera, a bag of limes on her hip, the dive boats behind.",
+    "cap": "She let you hold her limes on every bump, like family."
    }
   ],
   "ch": [
@@ -156,7 +156,7 @@
       "flat"
      ]
     ],
-    "shot": "Rory points at a row of red soda bottles with straws on a small spirit house at dusk, Mee beside, arms folded, marigolds glowing.",
+    "shot": "Rory points at a row of red soda bottles with straws on a candlelit spirit house after dark, Mee beside, arms folded, marigolds glowing.",
     "say": [
      [
       "rory",
@@ -172,7 +172,7 @@
       "cold"
      ]
     ],
-    "shot": "Mee stares sideways at Rory beside the spirit house at dusk, incense smoke curling between them, headlights passing behind.",
+    "shot": "Mee stares sideways at Rory beside the candlelit spirit house after dark, incense smoke between them, headlights streaking past.",
     "cap": "Mee turns to you. It's your crew chief. Your call, apparently."
    }
   ],
@@ -210,7 +210,8 @@
     "bg": "paddock",
     "who": [],
     "shot": "The beach paddock at six, the sun low over the Gulf behind the orange buoys, riders and mechanics standing still on the sand in silhouette.",
-    "cap": "Six o'clock. The sun drops behind the course and every rider on the sand stops."
+    "cap": "Six o'clock. The sun drops behind the course and every rider on the sand stops.",
+    "light": "day"
    }
   ],
   "ch": [
