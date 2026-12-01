@@ -5,7 +5,7 @@
     "Oh. You. My team will reach out. They won't, but it's nice to say.",
     "Love the energy. Not for us. Not right now. Maybe not ever.",
     "Hey, partner. Former partner. Partner-adjacent.",
-    {"x": "This floor's for aligned people, buddy. You're more of a lobby.", "at": "tower"}
+    {"x": "This building's for aligned people, buddy. You're more of a parking garage.", "at": "tower"}
    ],
    "flat": [
     "Buddy. Hi. I'm on a call.",
@@ -13,7 +13,7 @@
     "I'd say let's build. We built. Then you knocked it over."
    ],
    "down": [
-    "Not today, buddy. Today's a whole thing.",
+    "Bad timing, buddy. Today's a whole thing. Tomorrow's also a thing.",
     "You came to watch? Everybody's watching. Get in line.",
     "My week's bad. Your face makes it worse. No offence. Some offence."
    ],
@@ -26,10 +26,10 @@
   },
   "0": {
    "up": [
-    "Hey! There it is. The face. The face is the product.",
-    "{mynum}. Say it like a product. {mynum}. See? It sells itself.",
+    "{mynum}. The brand. Say it with me. {mynum}. The brand.",
+    "Hey! The face! The face is the product. The rest of you is packaging.",
     "Let's build. I don't know what yet. That's the fun part.",
-    {"x": "Don't touch the wave sculpture. The wave is an asset.", "at": "tower"}
+    {"x": "Don't touch the wave sculpture. The wave is an asset.", "at": "tower", "when": {"slot": ["a", "e"]}}
    ],
    "flat": [
     "Raw. Authentic. Hi. What are we doing?",
@@ -51,7 +51,7 @@
   "1": {
    "up": [
     "My favourite asset! Person. Person who is an asset.",
-    "There it is. The grit. Did you bring the grit?",
+    "{mynum}. The brand. Did you bring the grit? I need the grit by four.",
     "I told my followers about you. All of them. Some of them are real.",
     {"x": "The chrome looks loud out there. Loud is good. Loud is the brand.", "when": {"flag": "mia_vos_signed"}}
    ],
@@ -68,9 +68,9 @@
     "I haven't slept. Sleep is a legacy system."
    ],
    "cold": [
-    "Buddy. We talked about the teeth. Smile with the teeth.",
+    "Buddy. I'm on mute. Emotionally. Leave a message.",
     "Not now, partner. Now's a bad time. All the times are.",
-    "I saw your post. You didn't tag me. Interesting choice."
+    "I saw your post. You didn't tag me. Bold. Not good bold."
    ]
   },
   "2": {
@@ -78,7 +78,7 @@
     "Partner! Come here. Get in the shot. Don't look at the shot.",
     "You and me? Synergy. I said it. I'm not taking it back.",
     "The Tide token moved four percent. Which way is a detail.",
-    {"x": "The blue fund saves the bay grass. Grass is so hot right now.", "when": {"met": "ari"}},
+    "The blue fund saves seagrass. Grass is so hot right now. Impact-wise.",
     {"x": "Grab a can. They're free for you. Free-ish.", "at": "tower"}
    ],
    "flat": [
@@ -91,22 +91,23 @@
    "down": [
     "Can I tell you something? No. Forget it. Content. Let's do content.",
     "My accountant quit. Then his replacement quit. That's not a pattern.",
-    "A guy I know sends mangoes. Every time. Is that normal? Be honest."
+    "I tried meditating. Eleven minutes. I checked the token at minute two."
    ],
    "cold": [
-    "I put you on a billboard, buddy. A billboard.",
+    {"x": "I put you on a billboard, buddy. A billboard.", "when": {"flag": "mia_vos_signed"}},
+    "I comped you a can once. Once. I remember these things.",
     "You're being very not-aligned right now.",
     "My people say you've been talking. To people. About me."
    ]
   },
   "3": {
    "up": [
-    "My guy. Okay. Real talk. You're the only real thing in my portfolio.",
-    "Look at us. Two nobodies from nowhere, thirty-nine floors up.",
+    "Partner. Real talk. You're the only real thing in my portfolio.",
+    "Two nobodies from nowhere, and look. Somebody's filming us. It's me.",
     "I'd say I love you, but legal says no. So: aligned. Very aligned.",
-    "Grit and chrome. That's us. That's the whole deck.",
+    {"x": "Grit and chrome. That's us. That's the whole deck.", "when": {"flag": "mia_vos_signed"}},
     "Stand here. Not for a photo. Just stand here. Okay. Now a photo.",
-    {"x": "The roof's on me tonight. I signed for it. I might own the roof.", "at": "tower"}
+    {"x": "The roof's on me tonight. I signed for it. I might own the roof.", "at": "tower", "when": {"slot": "n"}}
    ],
    "flat": [
     "Partner. Sit. I won't pitch you. I'll pitch you a little.",
@@ -124,7 +125,7 @@
    "cold": [
     "You too? Okay. Wow. Okay.",
     "I thought we were aligned. I thought that meant something.",
-    "Say it to my face, partner. Or to my lawyer. He's a billboard."
+    "Say it to my face, partner. Or to my lawyer. I'm getting a lawyer."
    ]
   }
  },
@@ -137,7 +138,7 @@
     {"t": "\"Can I buy some?\"", "tone": "funny", "fx": {"b": 3},
      "r": "\"For you? A discount. Well, no. But the feeling of a discount.\""},
     {"t": "\"Sounds made up.\"", "tone": "cool", "fx": {"b": -2, "t": 1},
-     "r": "\"Everything's made up, buddy. Money's made up. Ohio's made up.\""}]},
+     "r": "\"Everything's made up, buddy. Money's made up. Brunch is made up.\""}]},
   {"id": "vos_c_brand", "ask": "Ask what he wants from you", "st": 0,
    "line": "Authenticity. Grit. Your face, my can, every podium. Is that so much?",
    "opts": [
@@ -146,7 +147,7 @@
     {"t": "\"My face isn't for sale.\"", "tone": "cool", "fx": {"b": -2, "t": 3},
      "r": "\"Nothing's for sale, buddy. It's for rent. Long-term. Basically owning.\""},
     {"t": "Smile with the teeth", "tone": "funny", "fx": {"b": 3},
-     "r": "\"There it is. That's the shot.\" He frames it with his thumbs."}]},
+     "r": "\"Hold that. That's the shot.\" He frames it with his thumbs."}]},
   {"id": "vos_c_money", "ask": "Ask when the round money lands", "st": 1, "when": {"flag": "mia_vos_signed"},
    "line": "It's in motion. Money's like a ski. It planes, and then it, it lands. Soon.",
    "opts": [
@@ -224,12 +225,12 @@
  "race": {
   "win": [
    "Posted. Your face, my can, four hundred thousand views. We did that.",
-   "Winner! I already made it a hoodie. Don't ask what it, just don't ask.",
+   "Winner! I made it a hoodie. The hoodie sold out. I bought them all.",
    "That's not a win, partner. That's a brand moment."
   ],
   "pod": [
    "Content!",
-   "Podium! Smile with the teeth. Both rows.",
+   "Podium! Hold something shiny up there. Ideally mine.",
    "A box is a stage. A stage is content. Content!"
   ],
   "pts": [
@@ -240,7 +241,7 @@
   "back": [
    "We need to talk about the brand.",
    "Okay. Okay. We'll call it a learning moto.",
-   "Nobody posts ninth, buddy. Nobody."
+   "Nobody posts the back row, buddy. I checked. Nobody."
   ],
   "dnf": [
    "We need to talk about the brand. After you're okay. Are you okay?",
@@ -249,12 +250,12 @@
   ],
   "crash": [
    "I saw it. I put my phone down. I never put my phone down.",
-   "Are you whole? Don't move. Don't post. I'll post.",
+   "Are you okay? Don't move. Don't post. I'll post.",
    "That was scary. Real scary. Not content scary. Real."
   ],
   "remote": {
    "win": [
-    "Posted your face next to my can. Huge numbers. Call me when you land.",
+    "A win abroad! I posted it at 4am. Engagement at 4am is pure. Real people.",
     "A win on the other side of the world! Time zones are just markets."
    ],
    "pod": [
@@ -288,17 +289,17 @@
      "say": [["vos", "Chrome on chrome on chrome. It's not a wrap. It's a statement."]]},
     {"kind": "pov", "bg": "tower", "light": "day", "who": [["vos", "up"]],
      "shot": "Bare handlebars in the foreground of a bright glass lobby, Sterling Vos crouched ahead in white jeans, framing the view with his thumbs.",
-     "cap": "By four the ski is chrome and hot pink. Nobody will mistake it again."},
+     "cap": "By four the ski is mirror chrome, black trim, teal slashes. It hurts to look at."},
     {"bg": "tower", "light": "day", "who": [["vos", "up"]],
      "shot": "Sterling Vos grins and raises an unlabelled silver can toward the camera on a linen sofa, the bay bright through the glass behind him.",
-     "say": [["vos", "{mynum}. Say it like a product. {mynum}. The pink-and-chrome ski. Iconic."]]}],
+     "say": [["vos", "The chrome ski. You won't be a rider anymore. You'll be a reflection."]]}],
    "ch": [
     {"t": "Pose with the can", "tone": "wild", "fx": {"fol": 1500, "spm": 4},
      "r": "Vos posts it before the photographer packs up. Then posts it again."},
     {"t": "\"Can I read the contract again?\"", "tone": "honest", "fx": {"t": 2, "spm": -2},
      "r": "\"Page six is mostly vibes. Legally binding vibes.\""},
-    {"t": "\"It's very pink.\"", "tone": "funny", "fx": {"b": 3},
-     "r": "\"Pink is a growth colour, buddy. Look it up. Don't look it up.\""}]},
+    {"t": "\"I can see myself in it.\"", "tone": "funny", "fx": {"b": 3},
+     "r": "\"That's the point, buddy. Everybody can. That's reach.\""}]},
   {"id": "vos_content", "rep": "leg", "slot": "a", "at": "tower", "label": "A content day for VOS",
    "when": {"flag": "mia_vos_signed", "seen": "vos_wrap"}, "fx": {"fol": 2000, "en": -15},
    "scene": [
@@ -307,14 +308,14 @@
      "say": [["vos", "Okay. Again. More teeth. Less, you know. Thinking."]],
      "v": [
       {"when": {"leg": ["L2"]}, "say": [["vos", "Holiday content. Make the can look festive. Hold it festively."]]},
-      {"when": {"leg": ["L4"]}, "say": [["vos", "Boat show content. Lean on a hull you can't afford. Perfect."]]},
+      {"when": {"leg": ["L4"]}, "say": [["vos", "Boat-show week. Look like you own a yacht. Look like you own two."]]},
       {"when": {"leg": ["L7"]}, "say": [["vos", "Summer content. Look rich. Not rich-rich. Approachable rich."]]},
       {"when": {"leg": ["R8"]}, "say": [["vos", "Home round content. Hometown hero. Make Miami cry. Happy cry."]]}]}]},
   {"id": "vos_party", "leg": "L4", "wd": 3, "slot": "e", "fixed": true, "at": "marina",
    "hub": {"slots": ["e", "n"], "max": 2}, "title": "The Lantern",
    "scene": [
     {"bg": "marina", "light": "night", "who": [["vos", "up"]],
-     "shot": "Sterling Vos in a cream knit polo on a tall white yacht's lit top deck at dusk, silver can raised toward the camera, guests behind him.",
+     "shot": "Sterling Vos in a cream knit polo on a tall white yacht's lit top deck at night, silver can raised toward the camera, guests behind him.",
      "say": [["vos", "Welcome aboard! Phones out. If it isn't posted, did you even float?"]]},
     {"bg": "marina", "light": "night", "who": [["lux", "up"]],
      "shot": "Lux Navarro in a copper sequined stage jacket over a black tee sings on the yacht's top deck at night, gold rings flashing, guests crowding close.",
@@ -326,20 +327,20 @@
    "var": "vos_review", "pri": 5, "when": {"flag": "mia_vos_signed", "bars": 2},
    "scene": [
     {"bg": "tower", "light": "day", "who": [["vos", "down"]],
-     "shot": "Sterling Vos sweating through a cream knit polo at a glass table in a bright tower office, a silver can untouched, the bay behind him.",
-     "cap": "The review is in a glass room. Vos has stopped filming himself.", "tag": ["heat"]},
+     "shot": "Sterling Vos sweating through a cream knit polo at a low glass table in the bright tower lobby, a silver can untouched, the bay behind him.",
+     "cap": "A low glass table in the lobby. Vos has stopped filming himself.", "tag": ["heat"]},
     {"bg": "tower", "light": "day", "who": [["vos", "down"]],
-     "shot": "Sterling Vos rubs his forehead at the glass table, a thin folder open in front of him, blue eyes on the folder, not up.",
+     "shot": "Sterling Vos rubs his forehead at the low glass table in the lobby, a closed thin folder in front of him, eyes down.",
      "say": [["vos", "Two bars. On the radio. And my can was in the clip. My can, buddy."]], "tag": ["heat"]},
     {"bg": "tower", "light": "day", "who": [["vos", "cold"]],
-     "shot": "Sterling Vos sits back from the glass table with his arms crossed, jaw tight, the silver can pushed away across the glass.",
-     "say": [["vos", "Clause fourteen."]], "tag": ["heat"]}],
+     "shot": "Sterling Vos sits back from the low glass table with his arms crossed, jaw tight, the silver can pushed away across the glass.",
+     "say": [["vos", "Clause fourteen. Strike one. There's no strike three. There's barely a two."]], "tag": ["heat"]}],
    "ch": [
     {"t": "\"Then tear it up.\"", "tone": "cool", "fx": {"unspon": "vos", "spm": -20, "b": -4},
      "r": "Vos doesn't tear anything. He has an assistant for that."},
-    {"t": "\"Make it content. Outlaw energy.\"", "tone": "wild", "fx": {"spm": -10, "fol": 3000},
-     "r": "\"Outlaw energy,\" Vos repeats, already typing it."},
-    {"t": "Promise him a quiet summer", "tone": "honest", "fx": {"spm": -5, "t": 2},
+    {"t": "\"Make it content. Outlaw energy.\"", "tone": "wild", "fx": {"spm": -5, "fol": 3000},
+     "r": "\"Outlaw energy,\" Vos repeats, already typing it. Then deleting it."},
+    {"t": "Promise him a quiet summer", "tone": "honest", "fx": {"spm": 3, "t": 2},
      "r": "\"Quiet. Okay. Quiet but on-brand. Can you do quiet on-brand?\""}]},
   {"id": "vos_review_up", "leg": "L7", "wd": 2, "slot": "a", "fixed": true, "at": "tower", "title": "The sponsor review",
    "var": "vos_review", "pri": 4, "when": {"flag": "mia_vos_signed", "spm": 60},
@@ -352,7 +353,7 @@
      "say": [["vos", "One ask. Podium. You hold the can. Label out. Well. No label. Can out."]]}],
    "ch": [
     {"t": "Hold the can", "tone": "funny", "fx": {"spm": 8, "b": 3, "keep": "Vos's silver can"},
-     "r": "He hands you one to practise with. It's heavier than a can should be."},
+     "r": "He demonstrates the pose twice. Chin up, can out, eyes on nothing."},
     {"t": "\"Where's my round money?\"", "tone": "bold", "fx": {"t": 3, "spm": -3},
      "r": "\"In motion. Like you. Love that for us.\""},
     {"t": "\"I'll think about it.\"", "tone": "cool", "fx": {"spm": -2},
@@ -377,8 +378,8 @@
    "var": "vos_review", "pri": 2, "when": {"flag": "mia_halyard_signed"},
    "scene": [
     {"bg": "marina", "light": "day", "who": [["lourdes", "flat"]],
-     "shot": "Lourdes Bain in reading glasses and a plain blue work shirt behind a small parts counter at the marina, one sheet of paper under her hand.",
-     "cap": "Lourdes's sponsor review is one sheet of paper and a coffee she pours for you."},
+     "shot": "Lourdes Bain in reading glasses and a plain blue work shirt behind a small parts counter at the marina, one sheet face down under her hand, afternoon.",
+     "cap": "Lourdes's sponsor review is one sheet of paper and a pot of coffee."},
     {"bg": "marina", "light": "day", "who": [["lourdes", "up"]],
      "shot": "Lourdes Bain takes off her reading glasses and smiles across the parts counter, a tape measure clipped to her shirt pocket, sailboats behind.",
      "say": [["lourdes", "You showed up, you raced clean, my decal's still on. Same again?"]]}],
@@ -391,7 +392,7 @@
    "var": "vos_review",
    "scene": [
     {"bg": "tower", "light": "day", "who": [["vos", "up"]],
-     "shot": "Sterling Vos waves the camera into a glass tower lobby at midday, silver can raised, the chrome wave sculpture behind him.",
+     "shot": "Sterling Vos beckons toward the camera in a glass tower lobby at midday, silver can raised, the chrome wave sculpture behind him.",
      "say": [["vos", "Unsponsored. Raw. Nobody's reviewing you today, so I will. Ten out of ten."]]}],
    "ch": [
     {"t": "Take the chrome card again", "tone": "funny", "fx": {"b": 2},
@@ -403,16 +404,16 @@
     {"bg": "tower", "light": "night", "who": [["vos", "down"]],
      "shot": "Sterling Vos alone at the end of a rooftop bar at night, his cream knit polo creased, the pool's blue glow behind him.",
      "cap": "Out on bail. The roof is full, and nobody sits within three stools of him.", "tag": ["raid"],
-     "v": [{"when": {"flag": "tr_side_kerr"}, "cap": "Out on bail, and already talking. Nobody on the roof sits near him."}]},
+     "v": [{"when": {"side": "tr_side_kerr"}, "cap": "Out on bail, and already talking. Nobody on the roof sits near him."}]},
     {"bg": "tower", "light": "night", "who": [["vos", "down"]],
      "shot": "Sterling Vos turns an unlabelled silver can slowly on the bar top at night, not drinking, the causeway's lights strung out behind him.",
      "say": [["vos", "Investors called. Well. Their lawyers. Well. A man sent mangoes."]], "tag": ["raid"],
-     "v": [{"when": {"flag": "tr_side_kerr"}, "say": [["vos", "A federal guy bought me a sandwich. Turkey. I think I'm a witness now."]]},
-      {"when": {"flag": "mia_vos_lionel"}, "say": [["vos", "Your lawyer says don't talk. Then he talked for an hour. About not talking."]]}]},
+     "v": [{"when": {"side": "tr_side_kerr"}, "say": [["vos", "A federal guy bought me a sandwich. Turkey. I think I'm a witness now."]]},
+      {"when": {"flag": "mia_vos_lionel"}, "say": [["vos", "Lionel says don't talk. Then he talked for an hour. About not talking."]]}]},
     {"bg": "tower", "light": "night", "who": [["vos", "flat"]],
      "shot": "Sterling Vos looks out from the rooftop's edge at night toward the dark bay, one hand on the glass rail, the can left on the bar.",
      "say": [["vos", "I could talk. Tell them everything. Or I could get on a boat. A big boat."]], "tag": ["raid"],
-     "v": [{"when": {"flag": "tr_side_kerr"}, "say": [["vos", "Kerr wants everything. Boyd wants nothing said. I want, honestly, a nap."]]}]}],
+     "v": [{"when": {"side": "tr_side_kerr"}, "say": [["vos", "Kerr wants everything. Boyd wants nothing said. I want, honestly, a nap."]]}]}],
    "ch": [
     {"t": "\"Tell them everything.\"", "tone": "honest", "fx": {"flag": "mia_vos_flipped", "t": 5}, "remember": "vos",
      "r": "Vos nods like it's a pitch he's buying. \"Testimony. That's content, right?\""},
