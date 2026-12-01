@@ -1506,15 +1506,15 @@
      2
     ]
    },
-   "text": "{mynum}! Desert! I never held a stern in a desert. Book me Thursday? I'll sit on the wing.",
+   "text": "{mynum}! Desert! Never held a stern in a desert. Book me Thursday? I'll sit on the wing.",
    "opts": [
     {
      "t": "Book his ticket",
      "fx": {
-      "fly": "now",
       "b": 3,
       "cx": 1
-     }
+     },
+     "cost": 450
     },
     {
      "t": "\"Rory's holding this one.\"",
