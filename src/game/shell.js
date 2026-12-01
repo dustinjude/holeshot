@@ -33,7 +33,7 @@ let tab='r', gmode='single', resAction=null, quitArm=false;
 const RIV=['auto','0','1','2','3'];
 let riv='3', autoPace=.5, racePace=.5;
 let tour={round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:0,c:0};
-let W=0,H=0,DPR=1,hudBottom=84;
+let W=0,H=0,DPR=1,hudBottom=84,safeB=0;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
 let lapSeen=0,lapStart=0,bestLap=0,rescSeen=0,landSeen=0,cpSeen=new Set();
@@ -772,6 +772,8 @@ function resize(){
   W=cv.clientWidth||window.innerWidth||390; H=cv.clientHeight||window.innerHeight||700;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
   const r=el.hud.getBoundingClientRect(); hudBottom=(r&&r.bottom>20?r.bottom:98)-16;
+  // the phone's bottom inset (the home bar), read from where the steering pads sit: 22 px above it, shown or hidden
+  safeB=Math.max(0,(parseFloat(getComputedStyle(el.padL).bottom)||22)-22);
   if(G.on){G.r.setPixelRatio(DPR); G.r.setSize(W,H,false); G.cam.aspect=W/H; G.cam.updateProjectionMatrix(); return;}
   // sunlight and vignette are smooth, so they are painted small and stretched over the frame
   {const w=Math.ceil(W/3), h=Math.ceil(H/3), c=mk(w,h), x=c.getContext('2d');

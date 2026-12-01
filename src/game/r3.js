@@ -1,7 +1,13 @@
 // ---------- the view from behind the rider ----------
 // The race is still run on a flat map. Here its (x, y) become (x, z) with y up, and the camera rides low behind your ski.
 // A ski model points along +x. If the 3D library or WebGL is missing, the overhead view above is used instead.
-const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,cx:0,cz:0,pi:0};
+const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,td:0,cx:0,cz:0,pi:0};
+// How far the race camera may turn its aim toward the turn buoy, in radians, in portrait (half that in landscape and with
+// reduced motion). A guess until Dustin rides it: if the ski sliding toward the outside of the picture through a turn feels
+// like the camera looking away, try .12.
+const CAM_AIM=.2;
+// The least space between two 'rider right behind you' markers at the foot of the screen, in CSS pixels.
+const MARK_GAP=26;
 const PAL3={
   havasu:{zen:'#2a74c6',hor:'#cfe2e8',deep:'#0d4868',shal:'#3aa3b0',sand:'#dcc797',wet:'#b9a06c',top:'#bfa76f',tree:'#7d8c4c',rock:'#a8835c',far:'#a98468',fog:.00024,cloud:.45,sun:[-.5,.5,-.7]},
   pattaya:{zen:'#1a6ad0',hor:'#d5eef2',deep:'#083f78',shal:'#2fb0c6',sand:'#efe1b6',wet:'#cbb886',top:'#4a9150',tree:'#2f7d3f',rock:'#7d8a70',far:'#5f9280',fog:.00022,cloud:.75,sun:[.3,.6,-.74]},
@@ -763,7 +769,7 @@ function g3Skis(){
     }
     G.skiG.add(g); s.g3=g; s.gp=0; s.gr=0; s.gy=0; s.gl=s.lands; s.ge=0; s.skin=null; s.skinMesh=null; s.model=false;
   }
-  G.ch=pl.h; G.sw=0; G.cy=0;
+  G.ch=pl.h; G.sw=0; G.cy=0; G.td=0;
   g3UseModels(); g3UseBases(); g3UseRiders();
 }
 
@@ -847,15 +853,18 @@ function g3Proj(x,y,z){
   const v=G.v.set(x,y,z).applyMatrix4(G.cam.matrixWorldInverse); if(v.z>-8) return null;
   v.applyMatrix4(G.cam.projectionMatrix); return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H];
 }
-function g3Tag(s){
+// a rival's name over their ski; put holds the boxes already drawn this frame, and a name that would touch one is left out
+function g3Tag(s,put){
   const d=Math.hypot(s.x-pl.x,s.y-pl.y); if(d>1000||d<40) return;
   const p=g3Proj(s.x,s.g3.position.y+27,s.y); if(!p||p[0]<24||p[0]>W-24||p[1]<hudBottom+16||p[1]>H*.8) return;
   const tx=s.name.toUpperCase(), big=s===tagA;
   ctx.font="600 "+(big?13:11)+"px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
-  const w=ctx.measureText(tx).width+12, y=p[1]-10;
+  const w=ctx.measureText(tx).width+12, y=p[1]-10, x0=p[0]-w/2;
+  for(const r of put) if(x0<r[0]+r[2]+2&&r[0]<x0+w+2&&y-11<r[1]+9&&r[1]-11<y+9) return;
+  put.push([x0,y,w]);
   ctx.globalAlpha=clamp(1.5-d/700,.35,1);
-  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(p[0]-w/2,y-9,w,18);
-  ctx.fillStyle=s.hull; ctx.fillRect(p[0]-w/2,y+7,w,2);
+  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(x0,y-9,w,18);
+  ctx.fillStyle=s.hull; ctx.fillRect(x0,y+7,w,2);
   ctx.fillStyle=COL.foam; ctx.fillText(tx,p[0],y+.5);
   ctx.globalAlpha=1;
 }
@@ -890,11 +899,26 @@ function render3(){
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
     G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
+    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski
+    let fw=0, fx=0, fz=0;
+    if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
+      const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
+      const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
+      const wa=clamp((280-da)/180,0,1), wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+      if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
+      fw=fw*fw*(3-2*fw);
+    }
     const k=mode==='count'?1+.35*(1-Math.min(1,countT/3)):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
     // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
     const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
     px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
-    tx=cx+Math.cos(G.ch)*ah; tz=cz+Math.sin(G.ch)*ah; ty=13;
+    // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
+    // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
+    // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
+    const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
+    G.td+=(ta-G.td)*Math.min(1,dt*3);
+    const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
+    tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
   }
   G.cx=px; G.cz=pz;
   {const l=Math.hypot(tx-px,tz-pz)||1; G.fx=(tx-px)/l; G.fz=(tz-pz)/l;}
@@ -956,15 +980,29 @@ function render3(){
     ctx.fillStyle=g; ctx.fillRect(0,H*.3,W,H*.45);
   }
   if(racing){
-    // name the four nearest rivals in view, not the whole field
-    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)).slice(0,4);
-    for(const s of near) g3Tag(s);
-    for(const s of ais){
-      if(s.g3.visible) continue;
-      if(s.gs==null||mode!=='race') continue;
-      const x=clamp(W/2+s.gs*3.2,26,W-26), y=H-14, sd=s.gs<0?-1:1;
-      ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+    // name up to four rivals in view, not the whole field: the rider directly ahead first, then the nearest. A name that
+    // would cover one already drawn is left out rather than painted over it.
+    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)), ia=tagA?near.indexOf(tagA):-1;
+    if(ia>0){near.splice(ia,1); near.unshift(tagA);}
+    const put=[]; for(const s of near.slice(0,4)) g3Tag(s,put);
+    // Rivals hidden right behind you get a marker at the foot of the screen, on the side they are on. The row sits above the
+    // phone's home bar (safeB), between the steering pads, and in Items either side of the item button. The markers are
+    // spread MARK_GAP apart so none sits on another; where a stretch is too short for them all, they overlap rather than leave it.
+    const M=[];
+    if(mode==='race') for(const s of ais) if(!s.g3.visible&&s.gs!=null) M.push({s,x:W/2+s.gs*3.2});
+    if(M.length){
+      M.sort((a,b)=>a.x-b.x);
+      const lo=opt.ctrl==='hold'?104:26, hi=W-lo, y=H-safeB-16;
+      const segs=gmode==='items'?[[lo,W/2-58,M.filter(m=>m.x<W/2)],[W/2+58,hi,M.filter(m=>m.x>=W/2)]]:[[lo,hi,M]];
+      for(const [a,b,R] of segs){
+        for(let i=0;i<R.length;i++) R[i].x=Math.max(clamp(R[i].x,a,b),i?R[i-1].x+MARK_GAP:a);
+        for(let i=R.length-1;i>=0;i--) R[i].x=Math.max(a,Math.min(R[i].x,i<R.length-1?R[i+1].x-MARK_GAP:b));
+      }
+      for(const m of M){
+        const s=m.s, x=m.x, sd=s.gs<0?-1:1;
+        ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
+        ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+      }
     }
     if(mode==='race') g3Cue();
   }
