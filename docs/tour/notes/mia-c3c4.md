@@ -59,3 +59,34 @@ Writer session on branch `plate-one-mia`. Files: `mia/city.json`, `mia/people.js
 - **For the speaker check** (kept in `lang.safe` on the head writer's word, to a native speaker before merge two): corazón,
   cariño, mi vida, mi cielo, colada, coladas, cafecito, cortadito, pastelito, pastelitos, croqueta, croquetas, abuela, dale,
   pana, Noche Buena, Nochebuena, mon cœur, Pez, bodega, guayabera, mojo, lechón, flan, tostada, coño (Nico, open.json).
+
+## Slices 2 and 3: the family and the hearts (all written and reviewed)
+
+Every file was drafted by one agent and reviewed by another against the bible, WRITING.md and the head writer's lessons
+(1–47), then checked with pack-check. Reviews mia-1 and mia-3 are applied; the hearts were checked for lesson 47 (love
+gates reachable).
+
+- **Family:** chela, yanet, hap, ronny, nadege. **Hearts:** ari, marlo, yoyi, reese, vale.
+- **Seams hosted here:** `!vote` (var `mia_vote`, Nadège), `!shutters` (`chela_storm`, a var on `roofp` 18000 that sets
+  `mia_roof_paid` or `mia_roof_flood`), `!feast` (`chela_after`), `!resolve` (var `mia_res`, Nadège; each band beat keeps
+  one choice so Nico's `nico_cut` fits). L2 Sunday is `chela_sunday2` (Marlo's part). R8 wd2 Evening `chela_invite` sets
+  `mia_inv_camille`/`mia_inv_nico` (+ `mia_inv_any`); `chela_rival` (R8 wd3 e, fixed, vgate `mia_inv_any`) hosts C1's
+  `camille_table`.
+- **Deliberate changes from the bible (head writer's calls):** Ari's half of the vote is `mia_ari_buffer` only; the three
+  neglect calls (Yanet, Nadège, Reese) exclude each other (`notseen` lists); `chela_sunday` dropped (open.json's
+  `open_chela` plays it); the dime book pays out on Chela's Sunday call (var `chela_dimes`); `hap_call` is a part of
+  `hav_shore` (1 choice); `marlo_log` is a var group cued by Olbia's `olb_show`; Marlo's Cayman parts follow Cayman's spec.
+- **Yoyi's man casting** follows Dustin's 3D model (look.m, shared wear; refs committed in src/tour/refs/).
+- **Havasu cards from Miami:** `mia_card_ledger` (Hap, worth two) and `mia_card_shoebox` (Yanet). No others.
+
+### Waiting on the engine (to apply when it lands)
+- Yoyi's keyed refs `{"m":["refs/yoyi-face.jpg","refs/yoyi-34.jpg"]}` once pack-check takes the keyed form.
+- `fly:"now"` on Ronny's `ronny_t_fly_r9` once `fly` leaves ROMANCE_FX.
+- Chela's visiting-day card on `flag:"tr_pinched_once"` once it exists (now `pinched:true`).
+- Vale's neglect post leaks "any open secret with someone else": needs an engine form (`leak:true` looks for a secret
+  about Vale).
+
+### Errors left in these files (all hosts in other packs)
+`hap.json`: PART `hav_shore` + 4 RESULT on its variants (Havasu). `marlo.json`: PART and SCOPE for `cay_lantern`
+(Cayman). Everything else checks clean, normal and `--complete` against tr, cay, dab, doh, gyr, hav, olb, pat, tob
+(apart from those hosts and flags set by packs not merged yet: `tr_side_*` from Győr).
