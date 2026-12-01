@@ -1815,7 +1815,7 @@
       ]
      ],
      "shot": "Ari Lozano at the public-comment microphone in the commission tent, field vest, mud on the knees, Nadège Célestin watching from the lectern beyond.",
-     "cap": "Ari takes the public mic, still muddy from the lap, and says yes. For the buffer zone."
+     "cap": "Ari takes the public mic, still muddy from the lap, and says yes to the race."
     },
     {
      "bg": "basin",
@@ -2029,14 +2029,6 @@
         "noflag": "mia_ari_buffer"
        },
        "cap": "Seat four reads Ari's letter into the record. It says no, with footnotes."
-      },
-      {
-       "when": {
-        "sto": {
-         "ari": 3
-        }
-       },
-       "cap": "Seat four reads Ari's statement. Against. It names nobody. It doesn't need to."
       }
      ]
     },
@@ -2397,18 +2389,29 @@
      "light": "day",
      "who": [
       [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, heavy, slicked grey hair, silk shirt, rises from the front row in low golden light, leaving his unlit cigar on the concrete bench.",
+     "say": [
+      [
+       "rafael",
+       "Thirty-six years, and they give it to a privateer. I'll read about it."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
        "nadege",
        "down"
       ]
      ],
      "shot": "Nadège Célestin alone high in the empty graffiti grandstand in low golden light, reading glasses in one hand, wiping her eyes, two phones face down beside her.",
-     "cap": "The grandstand empties. Nadège stays up there alone and cries."
-    },
-    {
-     "bg": "basin",
-     "light": "day",
-     "shot": "An empty front-row seat on the concrete grandstand in low golden light, an unlit cigar left lying on the bench.",
-     "cap": "Rafael Altamar left before the podium. He left his cigar."
+     "cap": "Rafael left before the podium. Up in the empty grandstand, Nadège cries alone."
     },
     {
      "bg": "basin",
@@ -2483,14 +2486,6 @@
       "b": 5
      },
      "r": "Neither of you says anything until the work lights come on."
-    },
-    {
-     "t": "\"Sell it now. I'll hold a phone.\"",
-     "tone": "funny",
-     "fx": {
-      "t": 3
-     },
-     "r": "She laughs, wipes her eyes, and picks up both phones."
     }
    ]
   },
@@ -2569,7 +2564,7 @@
        "cold"
       ]
      ],
-     "shot": "Rafael Altamar in an open silk shirt holds a hand out toward the camera by the podium canopy, unlit cigar in the other, his eyes on something past it.",
+     "shot": "Rafael Altamar, heavy, slicked grey hair, open silk shirt, holds a hand out toward the camera by the podium canopy, eyes on something past it.",
      "cap": "Rafael Altamar shakes your hand. His eyes are on the top step.",
      "v": [
       {
@@ -2585,7 +2580,7 @@
        "say": [
         [
          "rafael",
-         "Good ride. Nico was better. Give your grandmother my regards."
+         "Good ride. The seven was better. Give your grandmother my regards."
         ]
        ]
       }
@@ -2665,7 +2660,7 @@
        "when": {
         "behind": "nico"
        },
-       "cap": "Nico's night. The steps are full, and half of them chant a seven."
+       "cap": "Nico's night. The ones who stayed are chanting a seven."
       }
      ]
     },
@@ -2695,7 +2690,7 @@
        "cold"
       ]
      ],
-     "shot": "Rafael Altamar in the grandstand's front row in golden light, unlit cigar, opera playing faintly from a small speaker on the bench beside him.",
+     "shot": "Rafael Altamar, heavy, slicked grey hair, in the grandstand's front row in golden light, unlit cigar, opera playing faintly from a small speaker on the bench beside him.",
      "say": [
       [
        "rafael",
@@ -2710,7 +2705,7 @@
        "say": [
         [
          "rafael",
-         "You beat Nico on a privateer's budget. Enjoy it. Once."
+         "You beat the seven on a privateer's budget. Don't make a habit of it."
         ]
        ]
       },
@@ -2801,7 +2796,7 @@
        "when": {
         "ahead": "nico"
        },
-       "cap": "At least you beat Nico. The crimson flags up top have gone quiet."
+       "cap": "At least you beat Nico. Up top, somebody waves crimson anyway."
       }
      ]
     },
@@ -2831,11 +2826,11 @@
        "cold"
       ]
      ],
-     "shot": "Rafael Altamar walks along the grandstand in golden light, silk shirt, cigar unlit, glancing back over his shoulder with a small smile.",
+     "shot": "Rafael Altamar, heavy, slicked grey hair, walks along the grandstand in golden light, silk shirt, cigar unlit, glancing back over his shoulder with a small smile.",
      "say": [
       [
        "rafael",
-       "Nico learned this water at six. You learned it on a rental."
+       "My seven learned this water at six. Money teaches faster than heart."
       ]
      ],
      "v": [
@@ -2846,7 +2841,7 @@
        "say": [
         [
          "rafael",
-         "Behind everybody, ahead of Nico. We'll discuss it at home."
+         "Behind everybody, ahead of the seven. The seven and I will talk."
         ]
        ]
       }
@@ -2920,7 +2915,17 @@
       ]
      ],
      "shot": "Nadège Célestin under a half-lowered pit canopy at the Basin's edge in golden light, a clipboard of blurred figures in one hand, both phones silent.",
-     "cap": "No finish at home. The canopy's half down. Nadège stays under it anyway."
+     "cap": "No finish at home. The canopy's half down. Nadège stays under it anyway.",
+     "v": [
+      {
+       "when": {
+        "sto": {
+         "reese": 2
+        }
+       },
+       "cap": "No finish at home. Reese beat everyone to the med tent. Nadège waits out here."
+      }
+     ]
     },
     {
      "bg": "basin",
@@ -3067,7 +3072,7 @@
     "pic": "basin",
     "lines": [
      "Nadège sells the grandstand twice over and keeps the front row for Chela.",
-     "Her new deck has one slide at the front. It's you, three rows up from fourteen."
+     "Her new deck opens on one slide: you, on her water, in September."
     ]
    }
   },
@@ -3091,7 +3096,7 @@
     "pic": "keys",
     "lines": [
      "Her sister's guest room, a folding desk, two phones on the windowsill.",
-     "She's already pitching a harbour festival. Every sentence about it starts with 'when'."
+     "She's already pitching a harbour festival. Every sentence starts with 'when'."
     ]
    }
   }
