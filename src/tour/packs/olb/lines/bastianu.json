@@ -1071,7 +1071,7 @@
       },
       {
        "when": {
-        "flag": "olb_duel_lost"
+        "flag": "olb_dawn_haul"
        },
        "say": [
         [

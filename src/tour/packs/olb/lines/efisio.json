@@ -2,40 +2,53 @@
  "greet": {
   "-1": {
    "up": [
-    "Ciao. The water's good today. For some people.",
+    "Mm. The mussels are fat this week. They don't care who you are.",
     "I'm in a good mood. Don't spend it.",
     "The floats are full. You're not why."
    ],
    "flat": [
-    "Say it. The lines are waiting.",
-    "I'm working.",
-    "You know where the pier ends."
+    "Ciao. That's the whole conversation.",
+    "You know where the pier ends.",
+    {
+     "x": "Say it. The lines are waiting.",
+     "at": "piers"
+    },
+    {
+     "x": "Rope's in my hands. Talk to my back.",
+     "at": "piers"
+    }
    ],
    "down": [
-    "Not today.",
+    "Some other time. Some other year.",
     "Leave me the quiet. It's all I've got left.",
     "Go on. I'm fine. Go on."
    ],
    "cold": [
-    "No.",
+    "No. Ask me next summer.",
     "My grandfather had a word for people like you. I won't waste it.",
-    "Keep walking. The pier's long."
+    "Keep walking. The harbour's big enough for both of us."
    ]
   },
   "0": {
    "up": [
-    "Ciao. You're the one with the plate. Mind the ropes.",
+    "Ciao. The rider with the plate. Bastianu mentioned you. Briefly.",
     "The gulf's flat. Enjoy it. It won't last.",
-    "A rider on my pier. The mussels are honoured. I'm deciding.",
+    {
+     "x": "A rider on my pier. The mussels are honoured. I'm deciding.",
+     "at": "piers"
+    },
     {
      "x": "You came to see the floats? Most riders look at the yachts.",
      "at": "piers"
     }
    ],
    "flat": [
-    "Ciao.",
-    "Watch your feet. Those ropes bite.",
+    "Ciao. I'm the mussel man. Everybody says it like that.",
     "Efisio. Mussels. Support class. That's all of me.",
+    {
+     "x": "Watch your feet. Those ropes bite.",
+     "at": "piers"
+    },
     {
      "x": "Hold this a second. No. The other end.",
      "at": "piers"
@@ -43,20 +56,27 @@
    ],
    "down": [
     "Lost two lines to a ferry. Don't ask.",
-    "Sorry. I'm counting floats.",
-    "Quiet one today. It's not you."
+    "Quiet one today. It's not you.",
+    {
+     "x": "Sorry. I'm counting floats.",
+     "at": "piers"
+    }
    ],
    "cold": [
     "Ciao. Busy.",
-    "Mm.",
+    "And?",
     "If you're from a ferry company, I'm not here."
    ]
   },
   "1": {
    "up": [
-    "You again. Good. Grab a rope or grab a coffee.",
     "I'm Sardinian, then Italian, then European, then a rider. Today, Sardinian.",
     "The haul's good. Big shells. I'm almost smiling.",
+    "Ciao. You stayed for the wind. Most riders hide from it.",
+    {
+     "x": "Back on my pier. Grab a rope or grab a coffee.",
+     "at": "piers"
+    },
     {
      "x": "The paddock smells of fuel. My boat smells of honest work.",
      "at": "quay"
@@ -72,21 +92,28 @@
     }
    ],
    "down": [
-    "A ferry came through at full speed. Two lines gone.",
-    "Sit if you want. I won't be funny today.",
+    "Market price dropped. Same mussels, same work, less money.",
+    "I won't be funny today. I'm rarely funny. Today, less.",
     "Small shells this haul. The water's too warm."
    ],
    "cold": [
-    "I heard what you said. I'm hauling.",
     "Say it short.",
-    "Talk to the floats. They're better listeners."
+    "Talk to the floats. They're better listeners.",
+    {
+     "x": "I heard what you said. I'm hauling.",
+     "at": "piers"
+    }
    ]
   },
   "2": {
    "up": [
-    "Ajò! You came. The boat's half loaded. Good timing, for once.",
-    "The gulf's flat and the shells are fat. Don't ruin it.",
+    "Fat shells this week. Even the gulls look impressed.",
     "Bastianu says you look at the sky now. He's never said that about me.",
+    "Ciao. You walk like you live here now. Almost.",
+    {
+     "x": "Ajò. The boat's half loaded. Grab the other end.",
+     "at": "piers"
+    },
     {
      "x": "You beat me round my own floats. I've told nobody. Everybody knows.",
      "when": {
@@ -108,33 +135,44 @@
    ],
    "flat": [
     "Ciao. Floats, lines, sky. All in order.",
-    "Sit on the crate. It's the good crate.",
     "Andrea says I breathe too loud when I haul. I breathe fine.",
+    "I ate lunch standing up again. Marta says it's a cry for help.",
+    {
+     "x": "Sit on the crate. It's the good crate.",
+     "at": "piers"
+    },
     {
      "x": "Nobody on the corso knows a mussel from a pebble. Good. More for us.",
      "at": "corso"
     }
    ],
    "down": [
-    "A wake broke a line again. I'll fix it. I always fix it.",
-    "Not much to say. Sit anyway.",
-    "Small shells. Small day."
+    "I graded four hundred kilos by hand. Talk slowly.",
+    "Bad haul. I'm not good company. Stay if you like bad company.",
+    "Half the rope came up empty. The sea keeps its reasons."
    ],
    "cold": [
-    "You were rude. I'm Sardinian. I'll remember it for fifty years.",
-    "Talk. I'm listening while I work.",
-    "Mm. Ciao."
+    "Whatever that was, I'll forget it in about fifty years.",
+    "You know what you did. I'm still deciding what it costs.",
+    {
+     "x": "Say it to the rope. I'll hear.",
+     "at": "piers"
+    }
    ]
   },
   "3": {
    "up": [
-    "Ajò! The gloves on the crate are yours now. Don't tell Marta.",
     "You're the only rider who ever smelled of my boat. It suits you.",
-    "Sit. I saved you the big ones.",
+    "I put the big ones aside. Don't ask who for.",
     "I'm Sardinian, then Italian, then European, then a rider. Then your friend.",
     "The floats are full and the gulf's behaving. Even the ferries look polite.",
+    "My grandfather liked nobody. He'd have liked you. A bit.",
     {
-     "x": "You hauled at dawn and never complained. My grandfather would have hired you.",
+     "x": "The gloves on the crate are yours now. Don't tell Marta.",
+     "at": "piers"
+    },
+    {
+     "x": "You lost at my floats and made no excuses. My grandfather would've hired you.",
      "when": {
       "flag": "olb_duel_lost"
      }
@@ -145,25 +183,32 @@
     }
    ],
    "flat": [
-    "Ciao. Take the end of that line.",
-    "The sea's quiet. Enjoy it before the next ferry.",
+    "The sea's quiet. I don't trust it, but I like it.",
     "Nothing to say. Here, that's a compliment.",
-    "My grandfather set these floats. I just keep them honest.",
+    "I've got my grandfather's floats and his temper. Only one is useful.",
     "Wind's coming. Bastianu says so. Nobody argues with Bastianu.",
+    "Ciao. You're late. You're always late. I've stopped minding.",
     {
-     "x": "Sit at the end of the table. The corso can't hear us there.",
+     "x": "Ciao. Take the end of that line.",
+     "at": "piers"
+    },
+    {
+     "x": "Marta booked this table. She'll bill one of us. Not me.",
      "at": "corso"
     }
    ],
    "down": [
-    "Bad day. Stay anyway.",
-    "A ferry took three lines. I'm too tired to swear.",
+    "Rough one. Stay. Don't ask.",
+    "My grandfather's knees, my grandfather's back. Everything but his luck.",
     "Sit. I'll talk later. Maybe."
    ],
    "cold": [
     "You let me down. Friends get one. That was it.",
-    "I'm working. You know where I am when you mean it.",
-    "Ciao. Not now."
+    "Ciao. Not now.",
+    {
+     "x": "Rope first. You know where I am when you mean it.",
+     "at": "piers"
+    }
    ]
   }
  },
@@ -178,7 +223,8 @@
      "t": "Ask how it works",
      "tone": "honest",
      "fx": {
-      "t": 3
+      "t": 3,
+      "know": 1
      },
      "r": "Seed in a mesh sock, the sock on a rope, a year in the water. Then you haul and grade."
     },
@@ -218,7 +264,8 @@
      "t": "Ask why he doesn't move the floats",
      "tone": "honest",
      "fx": {
-      "t": 3
+      "t": 3,
+      "know": 2
      },
      "r": "\"The concession is here. The good water is here. The ferries can move.\""
     },
@@ -228,7 +275,8 @@
      "fx": {
       "b": 2,
       "t": 1
-     }
+     },
+     "r": "You take the other end. He coils faster with company and doesn't say so."
     }
    ]
   },
@@ -246,7 +294,8 @@
      "tone": "sweet",
      "fx": {
       "b": 4,
-      "t": 2
+      "t": 2,
+      "know": 3
      },
      "r": "\"I am good. Here.\" He goes back to the rope, but slower."
     },
@@ -254,7 +303,8 @@
      "t": "Ask if he regrets it",
      "tone": "honest",
      "fx": {
-      "t": 5
+      "t": 5,
+      "know": 3
      },
      "r": "\"Every race day. Never at five in the morning.\" He's never said it out loud before."
     }
@@ -290,7 +340,8 @@
      "tone": "sweet",
      "fx": {
       "b": 3
-     }
+     },
+     "r": "He takes you out in the work boat and makes you watch the chop for ten minutes. Just watch."
     }
    ]
   },
@@ -322,36 +373,36 @@
  "react": {
   "listen": {
    "up": [
-    "Good. Go on. I'm hauling, not leaving.",
-    "Ha. Tell it again tonight. Marta should hear that."
+    "Go on. I'm slow with words, not with ears.",
+    "Ha. Tell that one to Marta. She'll pretend she's heard better."
    ],
    "flat": [
     "Mm. Go on.",
-    "I'm listening. The rope's listening too."
+    "I'm listening. I just don't nod much."
    ],
    "down": [
-    "Later. Today my head's in the water.",
-    "Sorry. Say it again tomorrow."
+    "Later. My head's still out at the floats.",
+    "I heard half. The other half is counting lines."
    ]
   },
   "joke": {
    "up": [
-    "Ha. That one I'll steal. I'll say it was mine.",
+    "Ha. That's going on the boat. The boat needs jokes.",
     "Bad. Very bad. Again."
    ],
    "flat": [
-    "I'll laugh when the boat's unloaded.",
+    "Mm. Write it down. I'll read it in winter.",
     "Mm. The mussels didn't laugh either."
    ],
    "down": [
     "Not today. Grazie for trying.",
-    "Save it. I'll need it tomorrow."
+    "Keep it. I'll ask for it in a better week."
    ]
   }
  },
  "race": {
   "win": [
-   "There's a sack at your container. Mussels. Eat them tonight, they don't wait.",
+   "You won in our chop. My uncle cried. He didn't cry at his own wedding.",
    "You beat the maestrale. The maestrale hates that. So do I, a little."
   ],
   "pod": [
@@ -359,12 +410,12 @@
    "Good. Very good. I won't say it again, so remember it."
   ],
   "pts": [
-   "Points in the maestrale. That's real work.",
+   "Points, in a maestrale. Riders with factory money went home with less.",
    "Not the top. Not nothing. A full boat, half price."
   ],
   "back": [
-   "The gulf ate you. It eats me too. Every summer.",
-   "Bad water, bad day. Tomorrow's water is new."
+   "The gulf ate you. Now you know it. Next June it knows you.",
+   "Bad water. The ferries made half of it. Blame them. Everybody does."
   ],
   "dnf": [
    "My boat brought you in. My rope, my fuel. You're welcome.",
@@ -380,10 +431,10 @@
      "Ahead of the champion, in our sea. The whole pier is shouting."
     ],
     "pod": [
-     "Ahead of Camille. In this wind. Ajò."
+     "Ahead of Camille, in this wind. I'll tell everyone. Quietly."
     ],
     "pts": [
-     "Ahead of the champion. Quietly. That's the Sardinian way."
+     "Ahead of the champion, and nobody noticed but me. I noticed."
     ],
     "back": [
      "A bad day, and the champion had a worse one. The sea's fair."
@@ -402,16 +453,16 @@
      "In our sea, the French are hard. Harder than us, today."
     ],
     "dnf": [
-     "Camille had the trophy. You had my rope. Next year, reverse it."
+     "Camille rode it home. You came home on my rope. Next June, swap."
     ]
    }
   },
   "remote": {
    "win": [
-    "Saw the results on the pier. The floats cheered. I did not. Ajò."
+    "Saw the results on the pier. I hauled all morning smiling. Bad for the back."
    ],
    "pod": [
-    "A podium. I told Bastianu. He nodded once. That's a party."
+    "A podium. Bastianu read it out on the pier. Twice. For him that's singing."
    ],
    "pts": [
     "Points. Good. Ride over the short waves, not through."
@@ -518,7 +569,7 @@
      "say": [
       [
        "efisio",
-       "One lap. Out round my floats, back to the pier. The loser hauls lines at dawn."
+       "One lap, round my floats and back. The loser hauls lines at dawn. Ajò."
       ]
      ]
     },
@@ -537,7 +588,7 @@
      "say": [
       [
        "efisio",
-       "Inside the third row the ropes run shallow. I know where. You don't. Fair."
+       "Inside the third row the long-line sits shallow. I know where. You don't. Fair."
       ]
      ]
     }
@@ -579,7 +630,7 @@
         "v": [
          {
           "when": {
-           "t": 60
+           "know": 3
           },
           "say": [
            [
@@ -671,7 +722,8 @@
       "en": -10,
       "xp": {
        "fit": 10
-      }
+      },
+      "flag": "olb_dawn_haul"
      },
      "r": "Five o'clock, glass water, a full deck by seven. Efisio says nothing. He's pleased."
     },
