@@ -480,7 +480,7 @@ Every key a lines file may hold:
 | `ev` | Instead of `at`, the beat comes to you: `am` (morning), `arrive`, `pre` (race morning), `between` (the pits after moto 1), `post` (after the weekend), `travel`, `home` (first day back in Miami), `gap`, `call`. |
 | `var`, `pri` | Alternatives. Within a `var` group, the first by `pri` (descending), then file order, whose `when` holds plays, and the rest are marked seen. The last beat in file order must have no `when`. |
 | `vgate` | **A var group's gate** (a `when`; added 1 Dec 2026): read before any member's `when`. If it fails, no member plays and the slot is free. Every member that carries it carries the same one (VAR); the catch-all keeps no `when` but may carry the `vgate`. "Skip to …" labels ignore it, as they ignore every condition. |
-| `in` | **A part of a host beat** (bible 1.11): `in:"<host id>"` in the guest's own file. A part never plays on its own and is not a fixed item. Its panels are spliced into the host where its `when` holds (as `var` panels), and its choice (at most one) joins the host's **single choice set**. It keeps its id, so it counts toward its person's minimums. Used where two people's scenes share one fixed slot (GDD 4.1): a rival's Sunday-evening scene inside the resolution, Camille and Nico in one press scrum. |
+| `in` | **A part of a host beat** (bible 1.11): `in:"<host id>"` in the guest's own file. A part never plays on its own and is not a fixed item. Its panels are spliced into the host where its `when` holds (as `var` panels), and its choice (at most one) joins the host's **single choice set**. It keeps its id, so it counts toward its person's minimums. Used where two people's scenes share one fixed slot (GDD 4.1): a rival's Sunday-evening scene inside the resolution, Camille and Nico in one press scrum. **One level of nesting** (added 1 Dec 2026): a part or a hub conversation may itself host parts (`in:"<part id>"`); they play straight after their parent part, inside the same scene, never on their own (cue or `beat:` event) and never when the parent did not play. A part of a nested part is refused (`PART`). A nested part takes its leg, day and slot from its parent (no `wd` or `slot` of its own), and the cap of 3 choices at once applies to the whole scene: host, parts and nested parts (a hub conversation with its nested parts). Its panels join the host's picture chain (a hub conversation's chain for a conversation's). First use: Rafael's `rafael_dealer`/`rafael_dealer_out` inside `nico_dealer` at `mia_lastnight`. |
 | `hub` | **A hub** (bible 1.11): `hub:{slots:["e","n"], max:2}` on a fixed beat. Its panels are the opening everyone sees; then a menu of its conversations, which are beats with `in:"<hub id>"` and their own choices. You have at most `max` conversations, one per slot the hub spans; a missed conversation never happens unless its entry sends a text or a single panel instead. The L4 yacht party and the R5 party on the *Lantern* are hubs (Evening and Night, 2), and so is Havasu's bridge party (GDD 4.1); Havasu's post-race hub is the `post` beats after moto 4 (one slot, 3). |
 | `once` | Defaults to true. `rep:"leg"` or `rep:"day"` repeats. |
 | `need`, `cost` | As on choices. |
@@ -561,8 +561,9 @@ Every key a lines file may hold:
 | | `cast` | k's casting. **Engine-only:** refused in lines. |
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
 | | `tk` | `{rafael: n}`: that person's trust is at least n (the condition twin of the `tk` effect; added 1 Dec 2026) |
-| | `leakd` | A love secret about you has leaked: `true` (to anyone), `false` (none), or a person id (it reached that person). A confession is not a leak (added 1 Dec 2026) |
+| | `leakd` | A love secret has leaked: `true` (any), `false` (none), a person id (a secret involving that person leaked, whoever it reached: "a love secret with Camille leaked"), or `{to: id}` (a leak reached that person). A confession is not a leak (added 1 Dec 2026; meaning settled by the head writer) |
 | | `dates` | `{ari: 3}`: at least n dates played with that person (every date played counts, repeats included; added 1 Dec 2026) |
+| | `chats` | `{marlo: 2}`: at least n chats had with that person (each chat plays once; the kernel's `S.pp[k].cs`; added 1 Dec 2026) |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |
 | | `romnx` | At most n people have a claim on you (Nour's `nour_pier`, bible 3.8) |
@@ -573,6 +574,8 @@ Every key a lines file may hold:
 | | `lodge` | The lodging tier is one of these |
 | | `dirty` | Dirty money is at least n |
 | | `debt` | Boyd's debt is at least n dollars, or `true` for any debt or favour owed |
+| | `part` / `nopart` | You have fitted this part (an id from `rules.parts`, or a list: any of them) / none of them (`S.parts`). A shop choice whose `fx.part` gives a part already fitted is hidden (added 1 Dec 2026) |
+| | `impound` | Your ski is impounded right now (`true`/`false`; `S.impound`, set by law.js at a pinch and cleared when the leg ends). On impound you race the spare or a demo ski at top −0.01; **K6 still to do:** law.js does not yet read `mia_spare_bought` or `mia_heron_restored`, which mean the engine races the spare (bought, or the restored Heron) without that −0.01 (added 1 Dec 2026) |
 | | `roofp` | Roof money paid is at least $n |
 | | `heat` / `heatx` | Heat (Miami, or local heat when it applies) is at least / at most n |
 | | `bars` / `barsx` | Light bars are at least / at most n |
@@ -674,7 +677,7 @@ Every key a lines file may hold:
 | | `spon` / `unspon` | Sign or drop a sponsor |
 | | `mrep` | Music rep ± |
 | | `track` | `{subject, q?}` |
-| | `show` | A show id |
+| | `show` | A show id: a key of a town's (or Miami's) `city.json` `shows`, or of `tour.json` `rules.music.shows` (tr's label shows). A show is `{label, at, pay:[lo, hi], window?, wmod?:[{when, ms}], great, ok, miss}`: its id takes the pack's code (`kel_strand_fire`), `at` is a place in that pack (tr: `@role`, a set or `c:place`), `pay` whole dollars with lo ≤ hi, `window` a positive number of ms, `wmod` a condition and a number of ms each, and the three grades are fx (in a `crime:false` pack, held to §2.3). pack-check: SHAPE, ID, DUPID, REF, WHEN, FX, CRIMEFREE, and the label through LEN, LANG and TOKEN |
 | | `press` | A headline id |
 | Racing | `edge` | `{top?, turn?, launch?, until?, unless?}`: queued for the next moto (or until a leg), clamped at application |
 | | `rform` | `{camille: {turn: -0.02}}`: the next race only, clamped |
@@ -686,7 +689,7 @@ Every key a lines file may hold:
 | | `holder` | A person id |
 | | `card` | A Havasu card id |
 | | `side` | Pick a side |
-| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`; `fee` inside `rules.band.fee`; `lo` and `hi` whole places 1–12 with `lo` ≤ `hi`, `moto` a positive whole number, `vs` a rival's id. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
+| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`, or relative: `{moto, behind:"camille", fee, ...}` (landed by finishing behind that rival in the moto; no `lo`, `hi` or `vs`); `fee` inside `rules.band.fee`; `lo` and `hi` whole places 1–12 with `lo` ≤ `hi`, `moto` a positive whole number, `vs` a rival's id. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
 | | `bet` | `{stake, on: "top3" | "win"}` (dirty). The odds are priced from your expected place, the stake is capped, and the payout never exceeds $40,000 (`rules.bet`, §2.2). Only in Teo's beats in `crime:false` packs |
 | | `qualdrop` | Fallback grid |
 | | `rental` | true or false |

@@ -160,6 +160,23 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
     find(f4, 'marin_fish').ch[0].fx.card = 'zq_card_envelope';
     ok(check(writeSet('pending5', f4), OPTS).errors.some(e => e.code === 'ID' && /zq_card/.test(e.msg)), 'a card with no pack\'s code at all is still an ID error');
   }
+  {
+    // A pronoun token naming someone whose pack's people.json is pending ({son:noa} while kel is not written) is waived
+    // under PENDING with the people not written yet, and a TOKEN error under --complete; a name in no pack still errs.
+    const f7 = JSON.parse(JSON.stringify(f));
+    find(f7, 'marin_fish').scene[0].cap = 'Marin asks after {son:noa}.';
+    const d7 = writeSet('pending7', f7), r7 = check(d7, OPTS), r7c = check(d7, {...OPTS, complete: true});
+    ok(!r7.errors.some(e => e.code === 'TOKEN') && r7.warnings.some(w => w.code === 'PENDING' && /\(noa\)/.test(w.msg)), 'a pronoun token naming a pending pack\'s person is waived under PENDING', [...r7.errors.filter(e => e.code === 'TOKEN'), ...r7.warnings].map(e => e.msg).join(' | '));
+    ok(r7c.errors.some(e => e.code === 'TOKEN' && /names nobody/.test(e.msg)), 'and is a TOKEN error under --complete');
+  }
+  {
+    // A show fx naming a pending pack's show is waived into that pack's PENDING tally, and a REF error under --complete.
+    const f6 = JSON.parse(JSON.stringify(f));
+    find(f6, 'marin_fish').ch[0].fx.show = 'kel_strand_fire';
+    const d6 = writeSet('pending6', f6), r6 = check(d6, OPTS), r6c = check(d6, {...OPTS, complete: true});
+    ok(!r6.errors.length, 'a show of a pending pack is waived under PENDING', r6.errors.slice(0, 3).map(e => `${e.code} ${e.msg}`).join(' | '));
+    ok(r6c.errors.some(e => e.code === 'REF' && /kel_strand_fire/.test(e.msg)), 'and is a REF error under --complete');
+  }
   find(f, 'marin_fish').ch[0].fx.teleport = 1;
   find(f, 'marin_fish').scene[0].bg = 'docks';
   const r2 = check(writeSet('pending2', f), OPTS);
