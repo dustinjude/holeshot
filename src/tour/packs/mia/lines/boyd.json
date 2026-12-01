@@ -2057,10 +2057,9 @@
    "id": "boyd_t_radio",
    "leg": "R8",
    "when": {
-    "flag": "mia_boyd_refused",
-    "raced": false
+    "flag": "mia_boyd_refused"
    },
-   "text": "Heard you on channel sixteen, Captain. Lovely voice. Check your fuel line in the morning.",
+   "text": "Heard you on sixteen, Captain. Lovely voice. Check your fuel line in the morning.",
    "opts": [
     {
      "t": "\"Is that a threat?\"",
