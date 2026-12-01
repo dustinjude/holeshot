@@ -491,7 +491,7 @@
      "say": [["hap", "She's your spare. This is yours too, if you want it. Choose careful."]]}],
    "ch": [
     {"t": "Take it to Boyd. Clear the debt.", "tone": "cool", "remember": "hap",
-     "fx": {"flag": "mia_ledger_boyd", "debt": {"boyd": -100000}, "tk": {"boyd": 10}, "t": -40, "scar": [30, 30]},
+     "fx": {"flag": "mia_ledger_boyd", "debt": {"boyd": "clear"}, "tk": {"boyd": 10}, "t": -40, "scar": [30, 30]},
      "then": [
       {"bg": "riveryard", "light": "day", "who": [["hap", "cold"]],
        "shot": "Hap with his back to the camera on the bulkhead, afternoon, looking out at the river, the restored hull below.",
