@@ -14,7 +14,7 @@
    ],
    "down": [
     "I don't have the breath for this.",
-    "Please. Not today.",
+    "Please. I'm one breath from fine. Don't take it.",
     "Let me float. Alone."
    ],
    "cold": [
@@ -28,7 +28,7 @@
     "Ciao. You look like you've held your breath since the airport.",
     "Ciao. Sit. Nobody here is in a hurry except you.",
     "Ah. The rider. You walk like the start is in five seconds.",
-    {"x": "Sit on a rock. They're warm by now.", "at": "cove"}
+    {"x": "Sit on a rock. Any rock but the flat one. That one's mine.", "at": "cove"}
    ],
    "flat": [
     "Ciao.",
@@ -49,8 +49,8 @@
   },
   "1": {
    "up": [
-    "Ciao. You came back. People don't, usually, after the breathing.",
-    "There you are. Shoulders down. Lower. Good.",
+    "Ciao. You came back. Most riders find me much too slow.",
+    "Shoulders down. Lower. Good. Now hello.",
     "You again. Good. I wondered if the wind took you.",
     {"x": "The water's glass until the wind. Come in.", "at": "cove"}
    ],
@@ -75,15 +75,15 @@
    "up": [
     "Shh. Breathe first. Then hello.",
     "There. You stopped bouncing. I like you still.",
-    "You look rested. Or you've learned to lie lying down.",
+    "You slept. I can tell. Your face stopped racing.",
     {"x": "Ciao. I saved you the flat rock.", "at": "cove"},
     {"x": "Your static hold is better than you think. Don't tell anyone.", "when": {"seen": "andrea_d_freedive"}}
    ],
    "flat": [
     "Sit. Tell me one slow thing.",
     "Your shoulders are up by your ears again. Down.",
-    "The wind turns tomorrow. I can smell it in the rocks.",
-    {"x": "Grazie for coming early. The cove is best now.", "at": "cove"},
+    "Twenty metres of visibility this morning. You could watch the urchins think.",
+    {"x": "Grazie for coming early. The cove is best now.", "at": "cove", "when": {"slot": "m"}},
     {"x": "The church bells here are always late. I love them for it.", "at": "corso"}
    ],
    "down": [
@@ -99,7 +99,7 @@
   },
   "3": {
    "up": [
-    "There you are. I've breathed slower since I woke up, waiting.",
+    "Finally. I've breathed slower since I woke up, waiting for you.",
     "Ciao, you. Come here. No, closer. Shh.",
     "You. Good. Now the day has a bottom to it.",
     "I told a student about you. Then I told the sea. It said nothing.",
@@ -112,7 +112,7 @@
     "Talk slowly. I want it to last.",
     "Your pulse is in your neck. I can see it from here.",
     "Dai. Sit. Nothing needs us for a minute.",
-    {"x": "I ordered for you. Don't ask what. Taste it first.", "at": "corso"}
+    {"x": "I ordered you the mussels. You looked ready to argue with a menu.", "at": "corso"}
    ],
    "down": [
     "Hold my hand a minute. Don't fix anything.",
@@ -187,7 +187,7 @@
   "listen": {
    "up": [
     "Go on. Slower. I want all of it.",
-    "Mm. You breathe differently when you talk about your grandmother."
+    "Mm. You breathe differently when it's true. Go on."
    ],
    "flat": [
     "I'm listening. Take your time. There's no clock here.",
@@ -208,7 +208,7 @@
     "Mm. Two out of five. The pause was good."
    ],
    "down": [
-    "Not today. But thank you for trying.",
+    "Thank you for trying. I'm too deep today to laugh.",
     "I'll laugh at that tomorrow. Promise."
    ]
   },
@@ -224,7 +224,7 @@
    ],
    "down": [
     "That was kind. Ask me again when I'm on the surface.",
-    "Not today. I'll remember it, though."
+    "Hold that thought. I'll come up for it later."
    ]
   }
  },
@@ -245,7 +245,7 @@
    {"x": "Behind Camille. Everyone is, in this sea.", "when": {"behind": "camille"}}
   ],
   "back": [
-   "Hm. You held your breath for four laps. I counted.",
+   "Hm. You held your breath for every lap. I counted.",
    {"x": "Camille went by you like water round a rock.", "when": {"behind": "camille"}}
   ],
   "dnf": [
@@ -420,7 +420,7 @@
       {"kind": "kiss", "who": [["andrea", "up"]], "cap": "\"Shh,\" Andrea says against your mouth. \"Breathe first.\""},
       {"kind": "insert", "insert": "baylights", "night": true, "cap": "Across the gulf, the town's lights go out one street at a time."},
       {"kind": "black", "cap": "The maestrale sleeps through all of it."},
-      {"kind": "morning", "who": [["andrea", "up"]], "cap": "Race morning. Andrea is dressed first, counting your breaths from the doorway."}
+      {"kind": "morning", "who": [["andrea", "up"]], "cap": "Race morning. Andrea is up first, counting your breaths from the doorway."}
      ]
     },
     {"t": "Watch Tavolara go dark, then walk Andrea home", "tone": "sweet", "fx": {"b": 3}}
@@ -457,7 +457,8 @@
      "light": "night",
      "who": [["aurelio", "flat"]],
      "shot": "Venturi turns the signet ring on his finger beside the café table at night, watching the camera, courteous and calm.",
-     "say": [["aurelio", "I knew your answer before our lunch. It saved us both a very long meal."]]
+     "say": [["aurelio", "I knew your answer before I asked. It spared us both so much courtesy."]],
+     "v": [{"when": {"flag": "tr_throw_r5"}, "say": [["aurelio", "Andrea said you'd never. I asked anyway. People do surprise me."]]}, {"when": {"flag": "tr_throw_r5_dx"}, "say": [["aurelio", "Andrea said you'd never. I asked anyway. People do surprise me."]]}]
     },
     {
      "bg": "corso",
@@ -575,7 +576,8 @@
       {
        "bg": "cove",
        "who": [["andrea", "up"]],
-       "shot": "Andrea stands knee-deep in clear turquoise water at the granite cove at dawn, holding out a smooth pink stone toward the camera.",
+       "light": "day",
+       "shot": "Andrea stands knee-deep in clear turquoise water at the granite cove in the first sun, holding out a smooth pink stone toward the camera.",
        "cap": "One last dive at dawn. Then a stone from Andrea's garden. \"Legal. I checked.\""
       }
      ]
@@ -611,7 +613,7 @@
      "bg": "cove",
      "who": [["andrea", "up"]],
      "shot": "Andrea surfaces in the clear cove beside the camera's eye line, morning light, water streaming off cropped dark hair, laughing.",
-     "cap": "A minute twenty. Andrea surfaces laughing, as if you did something brave."
+     "cap": "A minute twenty. Andrea ducks under to check your face, then comes up laughing."
     },
     {
      "bg": "cove",
@@ -635,7 +637,7 @@
      "who": [["andrea", "up"]],
      "wear": {"andrea": "off"},
      "shot": "Andrea in a white linen shirt at a café table on the granite-paved main street at dusk, a glass of orange soda, string lights above.",
-     "cap": "Orange soda for Andrea. Divers don't drink, and there's always water tomorrow."
+     "cap": "Orange soda for Andrea. There's a class in the water at six. The sea notices."
     },
     {
      "bg": "corso",
@@ -691,7 +693,7 @@
    "leg": "R5",
    "when": {"wd": 6, "sp": 20},
    "bid": true,
-   "text": "The maestrale comes at noon tomorrow. Don't fight it. Lean in and breathe out.",
+   "text": "Bastianu says wind at noon tomorrow. Don't fight it. Lean in and breathe out.",
    "opts": [
     {"t": "\"Lean in. Breathe out. Got it.\"", "tone": "honest", "fx": {"cx": 1, "sp": 2}},
     {"t": "\"Come and watch.\"", "tone": "sweet", "fx": {"cx": 1, "sp": 3}},
@@ -712,10 +714,10 @@
    "id": "andrea_t_postcard",
    "leg": "R7",
    "when": {"flag": "olb_andrea_memory"},
-   "text": "The cove at six. No wind. I left a stone where yours was. Breathe, rider.",
+   "text": "The cove at six. No wind. A new stone in the garden, where yours was. Breathe.",
    "opts": [
     {"t": "\"Breathing.\"", "fx": {"cx": 1, "b": 2}},
-    {"t": "Put the stone on the box's workbench", "fx": {"b": 1}}
+    {"t": "Turn the stone over on your workbench", "fx": {"b": 1}}
    ]
   }
  ],
@@ -724,7 +726,7 @@
    "up": [
     "Another harbour. Same you. Shoulders down.",
     "Ciao. I found the quietest water in this town already.",
-    "You. Good. Breathe with me before the meeting."
+    "You. Good. Breathe with me first. Then the paddock can have you."
    ],
    "flat": [
     "I'm here. Do your work. I'll be at the water.",
@@ -765,7 +767,7 @@
   "race": {
    "win": ["You breathed. Again. I saw it again.", "I counted every lap. I lost count on the last one. Good."],
    "pod": ["A podium in a sea I don't know. Your shoulders were down."],
-   "pts": ["Points. You fought the water. Next time, lie in it."],
+   "pts": ["Points. You fought this water too. One day you'll let it carry you."],
    "back": ["Hm. You held your breath for the whole moto."],
    "dnf": ["It stopped. You didn't. Come and sit."],
    "crash": ["Look at me. In for four. You're all right. I'm the one shaking."]
@@ -783,13 +785,13 @@
    "who": [["andrea", "up"]],
    "wear": {"andrea": "off"},
    "shot": "Andrea walks along a floating pontoon in the last light, white linen shirt, freediving watch, smiling slowly toward the camera.",
-   "cap": "Andrea taps the dive watch. \"I counted every breath since Olbia. Hello.\""
+   "cap": "Andrea taps the dive watch. \"Slowly. We have the whole dock.\""
   }
  ],
  "epi": [
   {
    "when": {"flag": "olb_andrea_con"},
-   "x": "Venturi knew your answer before lunch. Andrea had asked it for Venturi.",
+   "x": "Venturi had your answer before the offer. Andrea had asked first, at the cove.",
    "card": {
     "pic": "envelope",
     "lines": [
@@ -800,12 +802,12 @@
   },
   {
    "when": {"flag": "olb_andrea_broke"},
-   "x": "On Sunday Andrea taught a stranger at the cove and never once looked up.",
+   "x": "The Sunday after, Andrea taught a stranger at the cove and never once looked up.",
    "card": {
     "pic": "onecoffee",
     "lines": [
      "Andrea Serra chose the sea. It has never lied to Andrea.",
-     "A two a.m. text from Olbia, weeks later. You didn't answer it well."
+     "A text from Olbia at two in the morning, weeks later. Then nothing."
     ]
    }
   },
@@ -815,8 +817,8 @@
    "card": {
     "pic": "onecoffee",
     "lines": [
-     "Andrea Serra taught at the cove on Sunday and didn't look up.",
-     "The sea never tells Andrea there's nobody."
+     "Andrea Serra heard who was waiting from someone on the quay.",
+     "The cove was full the next morning. Andrea didn't look up."
     ]
    }
   },
@@ -846,7 +848,7 @@
    "when": {"flag": "olb_andrea_memory"},
    "x": "One last dive at dawn, and a pink stone from Andrea's garden.",
    "card": {
-    "pic": "olb-granite-stone",
+    "pic": "granite",
     "lines": [
      "Andrea Serra, freediving coach, a granite cove facing Tavolara.",
      "The stone sits on your workbench. Legal. Andrea checked."
