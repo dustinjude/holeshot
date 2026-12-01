@@ -59,5 +59,5 @@ Every writer: check your files against this list before you hand in. Each item w
 38. **Endings carry their full payload.** Heartbreak sets state 4 with a `scar`. A con sets state 4, a scar and a crime flag. A clean fling sets state 0 with a `keep` (keepsake) and a `<k>_memory` flag.
 39. **A con follows from the ignored clue, not from attending a scene.** Set its flag at the choice where the player ignores the clue.
 40. **Every path a bible ending needs must be reachable** without an optional date the player may skip.
-41. **Postcards and later-leg texts from a town person** need the engine's carry-over mechanism, which is being added. Don't rely on a town person's text firing after their town is left until it is confirmed.
+41. **Postcards and later-leg texts from a town person** are written as ordinary texts in that person's own lines file, with a later `leg` (e.g. `"leg":"R5"`) and a `when` that reads **flags only**, never that person's live meters. The engine carries them past the town (a `later` table in epi.json), and pack-check enforces the flags-only `when`.
 42. **An epilogue or dock panel must not assume an optional scene happened.** Its props must exist on every route that reaches it.
