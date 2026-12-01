@@ -1,0 +1,1277 @@
+{
+ "camille": {
+  "n": "Camille",
+  "full": "Camille Roux",
+  "age": 29,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "Rival #11 for the Northwake works team; holds the Open Sea Series world title and came to the tour to take Plate One",
+  "v": "Few words, precise, dry. Careful, correct English; a French word where it lands (Bon. Allez. C'est tout. Pas mal). Calls flat water the swimming pool and Americans pool riders; calls you the American until respect 40, then nothing at all. Never shouts. Answers a question with a question. Insults by understatement, praises by silence. In love, still blunt and a little cruel, then one tender sentence that is never repeated. Will not discuss the back below trust 50.",
+  "know": [
+   "Learned to ride on a borrowed ski in the calanques east of Marseille in the winter mistral, because the sea does not care who your father is. The mother ran a cafe on the old port; there was no money for anything else.",
+   "The lower back: two cracked vertebrae from a sea-series crash in Portugal two seasons ago. Pills, ice, and a lie to the Northwake doctor every Friday.",
+   "The lifetime Northwake contract is the only future there is: no savings, no degree, a mother still working the cafe. What Camille really wants after is a rough-water school for kids from the north of Marseille, the ones nobody lends a ski to."
+  ],
+  "cold": "Polite contempt: one word, or none, and a look past you at the water.",
+  "mood": {
+   "up": "Amused, almost a smile, teasing by understatement.",
+   "flat": "Watchful and still, reading the water or you.",
+   "down": "Tired and careful in the body, short with everyone, hiding pain.",
+   "cold": "Silent contempt; answers with a question or not at all."
+  },
+  "style": "volatile",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "wild"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "wait": {
+   "leg": "R6",
+   "sp": 30,
+   "taken": "a sailmaker in Marseille"
+  },
+  "tour": true,
+  "ri": 10,
+  "gear": "a silver-and-petrol race suit with blank panels",
+  "ski": "a silver hull with petrol trim, the number 11 in petrol on silver plates",
+  "look": {
+   "w": "lean and long-limbed, sun-bleached blonde hair cropped short at the nape, fair skin tanned and freckled across the nose, grey eyes, sharp cheekbones, a thin pale scar on the chin, a still upright posture",
+   "m": "lean and long-limbed, close-cropped sun-bleached hair, fair skin tanned and freckled across the nose, a day of fair stubble, grey eyes, sharp cheekbones, a thin pale scar on the chin, a still upright posture"
+  },
+  "wear": {
+   "usual": "a tailored navy blazer over a plain white tee, dark jeans, worn leather boat shoes, a steel watch on a faded canvas strap",
+   "race": "a silver-and-petrol race suit with blank panels"
+  },
+  "sched": [
+   [
+    "mia:casa",
+    18,
+    22,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ],
+     "when": {
+      "flag": "mia_inv_camille"
+     }
+    }
+   ],
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@water",
+    6,
+    9,
+    {
+     "leg": "road",
+     "wd": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@beach",
+    13,
+    17,
+    {
+     "leg": "road",
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@bar",
+    18,
+    21,
+    {
+     "leg": "road",
+     "wd": [
+      1,
+      3
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    18,
+    24,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "marisa": 3,
+   "nico": 2,
+   "quinn": 2,
+   "vale": 2,
+   "rory": 1,
+   "nour": 1,
+   "lux": 0
+  }
+ },
+ "nico": {
+  "n": "Nico",
+  "full": "Nico Altamar",
+  "age": 27,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "role": "Rival #7 for Altamar Racing, his father's money; rules the Florida series and sneers at the tour",
+  "v": "Fast and cocky Miami Spanglish (coño, dale, qué pena; mano only to his mechanics). Calls you privateer, later Plate, half insult and half hope. Mocks constantly, flirts as a weapon, brags about the father, then about Nico. When hurt, a joke that stops halfway. Never says sorry; says Anyway. Honest rarely, in very short sentences. Deflects anything serious with a joke below trust 60.",
+  "know": [
+   "The father picks everything: the hull, the paint, the team, the number 7, which was Rafael's own offshore number in 1985. Nico has never once chosen a ski.",
+   "At fourteen the father sent Nico through Haulover inlet in a small-craft advisory for the sponsors' camera. Rolled under; a stranger pulled Nico out. The chest has closed in big water ever since.",
+   "The envelopes. Since Pattaya, Nico has thrown the bands Teo hands over to pay down the father's debt to Boyd, so the dealership survives and the father never learns that Nico knows."
+  ],
+  "cold": "Bored mockery with nothing behind it; the grin switched off.",
+  "mood": {
+   "up": "Grinning, loud, showing off, flirting for an audience.",
+   "flat": "Cocky on autopilot, one eye on his phone.",
+   "down": "Jokes that stop halfway; eyes flat when the father comes up.",
+   "cold": "Sneering and short; calls you privateer like a slap."
+  },
+  "style": "anxious",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "funny",
+    "bold"
+   ],
+   "hate": [
+    "honest"
+   ]
+  },
+  "sp0": 10,
+  "wait": {
+   "leg": "R7",
+   "sp": 35,
+   "taken": "a model from out of town"
+  },
+  "lock": {
+   "noflag": "nico_leverage"
+  },
+  "tour": true,
+  "ri": 11,
+  "gear": "a crimson-and-chrome race suit with blank panels",
+  "ski": "a crimson hull with chrome-white trim, the number 7 on the plates",
+  "look": {
+   "m": "broad-shouldered, dark curly hair, olive skin, heavy brows, two days of stubble, dark eyes, a gap-toothed grin, a diamond stud in one ear",
+   "w": "athletic and broad-shouldered, dark curls pulled back in a high ponytail, olive skin, strong brows, dark eyes, a gap-toothed grin, a diamond stud in one ear"
+  },
+  "wear": {
+   "usual": "an open-collar printed silk shirt with crimson palms over a white tee, white linen trousers, a thin gold chain, gold aviators pushed up into the curls, a heavy gold watch",
+   "race": "a crimson-and-chrome race suit with blank panels"
+  },
+  "sched": [
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@water",
+    11,
+    14,
+    {
+     "leg": "road",
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "@party",
+    22,
+    26,
+    {
+     "leg": "road",
+     "wd": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ],
+   [
+    "@bar",
+    18,
+    22,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "teamhotel",
+    2,
+    12,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "mia:dock",
+    13,
+    18,
+    {
+     "leg": [
+      "L0",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      0
+     ]
+    }
+   ],
+   [
+    "mia:tower",
+    22,
+    26,
+    {
+     "leg": [
+      "L0",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "mia:showroom",
+    10,
+    18,
+    {
+     "leg": [
+      "L0",
+      "L4",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "rafael": 3,
+   "teo": 2,
+   "quinn": 2,
+   "lux": 2,
+   "nour": 2,
+   "camille": 1,
+   "vale": 1,
+   "hap": 1,
+   "boyd": 1
+  }
+ },
+ "rory": {
+  "n": "Rory",
+  "full": "Rory Quintero",
+  "age": 34,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "role": "Crew chief and partner on 15% of purses; holder, water reader, the one who sleeps with the ski",
+  "v": "Practical and dry, Homestead country by way of Miami; Spanish with the mother on the phone. Numbers, parts and weather. Calls you boss (ironic; you are partners) or by your plate number in the pits. Short sentences, teases, talks to the ski. Never says a feeling; says what got done (I changed your plugs). Deflects feelings with a joke below spark 40.",
+  "know": [
+   "Rory sleeps with the ski because in 1999 the father left a boat unguarded one night and lost it, and the family farm stand with it.",
+   "The knee at 26: leading a regional on Lake Okeechobee, hit from behind in turn one. The medical debt is still being paid, which is why the 15% matters.",
+   "Northwake offered its junior programme at 25, and Rory turned it down to keep the father's stand open. Rory does not want to choose wrong twice."
+  ],
+  "cold": "Works in silence and answers in part numbers.",
+  "mood": {
+   "up": "Teasing, quick grin, already holding the right tool.",
+   "flat": "Busy, practical, half under the hood.",
+   "down": "Quiet, wiping the same part twice.",
+   "cold": "Polite like a stranger; calls you nothing at all."
+  },
+  "style": "secure",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "funny"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "trav": true,
+  "look": {
+   "m": "compact and strong, close-cropped black hair, black stubble, warm brown skin, dark eyes with laugh lines, forearms scarred by hose clamps and hot exhausts, a long knee-surgery scar below the shorts",
+   "w": "compact and strong, a thick black braid, warm brown skin, dark eyes with laugh lines, forearms scarred by hose clamps and hot exhausts, a long knee-surgery scar below the shorts"
+  },
+  "wear": {
+   "usual": "a blank team tee, cargo shorts, holder's wetsuit bottoms rolled to the knee, a headlamp around the neck, a zip tie on one wrist"
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "box",
+    21,
+    30,
+    {
+     "leg": "abroad"
+    }
+   ],
+   [
+    "hauler",
+    21,
+    30,
+    {
+     "leg": "usroad"
+    }
+   ],
+   [
+    "mia:basin",
+    8,
+    18,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "mia:window",
+    7,
+    9,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "mia:bay7",
+    7,
+    30,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "yanet": 3,
+   "hap": 2,
+   "ronny": 2,
+   "marisa": 2,
+   "camille": 1,
+   "lourdes": 1,
+   "nour": 1,
+   "vale": 1
+  }
+ },
+ "quinn": {
+  "n": "Quinn",
+  "full": "Quinn Adair",
+  "age": 36,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "Producer, director and camera of Wake Line, the invented docuseries that follows Camille, Nico and you",
+  "v": "Direct and wry. Questions phrased as statements (You don't want to talk about lap six). Documentary speak (Say that again, but to the lens). Swears casually. Never lies on camera; lies off camera only to protect a source. Laughs at the right moment, which is how people start talking. Never promises to bury anything in a live line; turns questions back to you.",
+  "know": [
+   "Quinn was a local-news shooter, fired for refusing to air the face of a drowned teenager's mother.",
+   "The streamer owns Quinn: two more seasons, or the advance on the house gets repaid.",
+   "Quinn keeps one drive of everything never aired, labelled by person. Yours is the thickest."
+  ],
+  "cold": "Camera up, mouth shut; lets the silence do the interview.",
+  "mood": {
+   "up": "Laughing behind the viewfinder, already framing the shot.",
+   "flat": "Watching, rolling, saying little.",
+   "down": "Camera on the hip, tired, honest for once.",
+   "cold": "The lens and nothing else."
+  },
+  "style": "secure",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "funny",
+    "wild"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "wait": {
+   "leg": "R9",
+   "sp": 30,
+   "taken": "nobody"
+  },
+  "lock": {
+   "quinnhold": false
+  },
+  "look": {
+   "w": "lean, auburn hair twisted into a knot with a pencil through it, freckles, pale skin with a camera operator's farmer's tan, sharp green eyes",
+   "m": "rangy, auburn hair under a backwards cap, a red-brown beard, freckles, pale skin with a camera operator's farmer's tan, sharp green eyes"
+  },
+  "wear": {
+   "usual": "a shoulder camera rig, cargo trousers, a black tee under an open flannel shirt, a lanyard with a blank press card, tape on two fingers"
+  },
+  "sched": [
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@party",
+    21,
+    25,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "@pits",
+    6,
+    19,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "camille": 2,
+   "nico": 2,
+   "nour": 2,
+   "rory": 1,
+   "lux": 1,
+   "marisa": 1,
+   "teo": 1,
+   "vale": 1
+  }
+ },
+ "lux": {
+  "n": "Lux",
+  "full": "Lux Navarro",
+  "age": 31,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "An invented pop-rap superstar from Hialeah, the tour party headliner",
+  "v": "Quick and playful; speaks in hooks; calls everyone baby; switches to Spanish to say something true. Offstage: tired, quiet, very funny. Hates being told the truth to the face and respects you for it later. Flirts, deflects, and never names other celebrities.",
+  "know": [
+   "Lux has not been in the sea since childhood; a cousin nearly drowned at a sandbar party.",
+   "The hook on Lux's first hit was Yoyi's, made when they were both seventeen, three blocks apart in Hialeah. Nobody ever said so.",
+   "Panic before every show. The only thing that works is someone holding the in-ear cable at the side of the stage."
+  ],
+  "cold": "The star voice, warm and empty, already looking past you for a camera.",
+  "mood": {
+   "up": "Bright, teasing, a hook in every sentence.",
+   "flat": "Sunglasses on, polite, half somewhere else.",
+   "down": "Tired and quiet, funny in a small voice.",
+   "cold": "Performs warmth at you; you can hear it is a performance."
+  },
+  "style": "volatile",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "wild"
+   ],
+   "hate": [
+    "honest"
+   ]
+  },
+  "sp0": 0,
+  "wait": {
+   "leg": "R8",
+   "sp": 40,
+   "taken": "a footballer"
+  },
+  "look": {
+   "w": "glossy dark curls to the shoulder, warm light-brown skin, a beauty mark by the lip, perfectly shaped brows, a star's warm face",
+   "m": "a sharp fade with a part shaved in, warm light-brown skin, a beauty mark by the lip, a trimmed moustache, a star's warm face"
+  },
+  "wear": {
+   "usual": "a sequined copper stage jacket over a black tee, stacked gold rings, gold hoops",
+   "off": "oversized dark sunglasses, a cream tracksuit, white sneakers, the gold rings still on"
+  },
+  "sched": [
+   [
+    "mia:marina",
+    17,
+    27,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "olb:lantern",
+    17,
+    27,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "flag": "lux_follow"
+     }
+    }
+   ],
+   [
+    "mia:floodgate",
+    21,
+    28,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "mia:tower",
+    13,
+    20,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "hav:channel",
+    21,
+    27,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "niceplace",
+    10,
+    18,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "yoyi": 3,
+   "nico": 2,
+   "vos": 1,
+   "quinn": 1,
+   "nour": 1,
+   "vale": 1
+  }
+ },
+ "marisa": {
+  "n": "Marisa",
+  "full": "Marisa Kell",
+  "age": 47,
+  "g": "she",
+  "rom": 0,
+  "role": "Northwake works team principal; wants titles and riders who obey",
+  "v": "Clipped, exact, never unkind, never warm. Numbers before names. Says we about the team and you about everyone else. Results are the only language she is fluent in. Dutch-born; careful English.",
+  "know": [
+   "She was a rally co-driver until a crash in Finland. She reads pace notes in her head at every start.",
+   "Two seasons without a title and the board replaces her.",
+   "She suspects Camille's back and has decided not to ask, because knowing means benching Camille."
+  ],
+  "cold": "Speaks to you through a third person, usually Rory.",
+  "mood": {
+   "up": "A nod and one number more than usual.",
+   "flat": "Exact, brief, looking at a clipboard.",
+   "down": "Tighter; reads the standings twice.",
+   "cold": "Looks through you and talks to the timing screen."
+  },
+  "dz": "cold",
+  "look": "tall, a silver-streaked black bob, pale skin, light-blue eyes, reading glasses pushed up on her head",
+  "wear": {
+   "usual": "a team jacket with blank panels over a white shirt, a headset around her neck, a slim steel watch"
+  },
+  "sched": [
+   [
+    "mia:bay7",
+    17,
+    21,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      2
+     ],
+     "when": {
+      "flag": "tr_marisa_flies"
+     }
+    }
+   ],
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@pits",
+    18,
+    22,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    22,
+    24,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "camille": 3,
+   "rory": 2,
+   "quinn": 1
+  }
+ },
+ "teo": {
+  "n": "Teo",
+  "full": "Teo Barragán",
+  "age": 44,
+  "g": "he",
+  "rom": 0,
+  "role": "Freight forwarder at every port and Boyd's man abroad; carries the offers and pays the envelopes",
+  "v": "Warm, courteous, unhurried; logistics as menace (Your container has a great deal of paperwork. Paperwork is like weather). Never threatens; regrets things in advance. Calls you my friend. Spanish with his daughters on the phone. Born in Valparaíso, Miami for twenty years.",
+  "know": [
+   "Two daughters at university, and the tuition he pays in cash.",
+   "Boyd holds the debt on Teo's forwarding licence.",
+   "When Boyd falls, Teo means to take the routes, and he needs a partner who can ride."
+  ],
+  "cold": "Exquisitely polite, and the polite is the threat.",
+  "mood": {
+   "up": "Charming, a hand on your shoulder, a favour already done.",
+   "flat": "Courteous and busy, the document folder under one arm.",
+   "down": "Tired eyes, a daughter on the phone, apologising in advance.",
+   "cold": "Smiling; reading your container number aloud."
+  },
+  "dz": "cold",
+  "look": "a barrel chest, a shaved head, a close-trimmed salt-and-pepper beard, warm tan skin, kind tired eyes, reading glasses on a cord",
+  "wear": {
+   "usual": "a pale-blue guayabera, pressed grey trousers, polished loafers, a leather document folder under one arm"
+  },
+  "sched": [
+   [
+    "doh:quay",
+    8,
+    18,
+    {
+     "leg": [
+      "R1"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "pat:club",
+    21,
+    26,
+    {
+     "leg": [
+      "R2"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "olb:tender",
+    21,
+    26,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "gyr:paddockbar",
+    18,
+    26,
+    {
+     "leg": [
+      "R6"
+     ]
+    }
+   ],
+   [
+    "dab:diner",
+    6,
+    10,
+    {
+     "leg": [
+      "R4"
+     ],
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "mia:stilt",
+    18,
+    26,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ],
+   [
+    "hav:channel",
+    20,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    14,
+    {
+     "leg": "abroad",
+     "wd": [
+      1,
+      5
+     ]
+    }
+   ],
+   [
+    "@bar",
+    20,
+    24,
+    {
+     "leg": "abroad"
+    }
+   ],
+   [
+    "teamhotel",
+    0,
+    9,
+    {
+     "leg": "abroad"
+    }
+   ]
+  ],
+  "ties": {
+   "boyd": 3,
+   "nico": 2,
+   "vos": 2,
+   "nour": 2,
+   "quinn": 1
+  }
+ },
+ "nour": {
+  "n": "Nour",
+  "full": "Nour Wassef",
+  "age": 32,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "The trackside host of the tour's live broadcast: the grid walk, the podium, the press conference and Saturday's scrums",
+  "v": "Two voices. On air: bright, warm, quick, built for the cut, never an um, your plate number (talk to me), Back to you upstairs. Off air: western Sydney, flat and fast, short sentences, a swear where it lands, a loud short laugh; Yeah, nah and Righto at most; Go, go, go. Calls you trouble (Gav's word). When hurt, goes on air: the bright voice in a dark car park; That's a great question means you hit something. Touches the earpiece when lying. Will not discuss the book, a rider's injury or another rider's private life; never flirts on air; answers a personal question with the next question in the rundown (Moving on).",
+  "know": [
+   "At seventeen Nour called sprint cars on Saturday nights at a dirt track on the western edge of Sydney, from a tin booth with a broken heater: the youngest race caller in the state. The father drove the 3 a.m. bus and Nour rode along. The first TV crew put Nour on the infield for the hair.",
+   "Two seasons ago the tour stopped paying the crew over the winter. Nour found a forwarder who would ship the flight cases and the uplink for nothing, and signed. Free is the most expensive word in freight. The show has never said the word book.",
+   "Every night in the hotel Nour calls the day's motos into a phone from the replay: four seasons of races nobody has heard, yours among them. The channel buying the show has already said it: good on the pontoon, not a caller."
+  ],
+  "cold": "The on-air voice, flawless and bright, aimed at you like a light.",
+  "mood": {
+   "up": "The real laugh, loud and short; off air, quick, teasing.",
+   "flat": "Rundown in hand, half listening to the earpiece.",
+   "down": "Quiet, the belt pack switched off, hands still.",
+   "cold": "The bright on-air smile and nothing behind it."
+  },
+  "style": "avoidant",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "wild"
+   ],
+   "hate": [
+    "funny"
+   ]
+  },
+  "sp0": 0,
+  "wait": {
+   "leg": "R6",
+   "sp": 30,
+   "taken": "a surf-league commentator in Sydney"
+  },
+  "lock": {
+   "noflag": [
+    "nour_lever",
+    "nour_mouth"
+   ]
+  },
+  "tour": true,
+  "ambition": "The booth: to call the races next season.",
+  "refs": [
+   "refs/nour-face.jpg",
+   "refs/nour-34.jpg"
+  ],
+  "look": {
+   "w": "Egyptian-Australian, warm olive-tan skin, long dark-brown hair to the middle of the back in big loose waves with caramel-brown lights from a centre part, strong arched dark brows, dark-brown eyes with a sharp black winged liner, high cheekbones, full lips in coral-red lipstick, an athletic strong build and a dancer's upright posture, chunky gold hoops with a yellow enamel inner band",
+   "m": "Egyptian-Australian, warm olive-tan skin, dark-brown hair short at the sides and swept back on top with caramel-brown lights, strong arched dark brows, dark-brown eyes, high cheekbones, clean-shaven with a strong jaw, an athletic strong build broad in the shoulder, a dancer's upright posture, chunky gold hoops with a yellow enamel inner band"
+  },
+  "wear": {
+   "usual": "a fitted black sleeveless zip-front broadcast vest zipped to the collarbone with green and yellow side panels and gold piping, high-waisted black tailored trousers with green-and-yellow side stripes, white trainers, a clear earpiece wire, a belt pack with a small red light, a handheld microphone with a blank flag",
+   "off": "a cream silk shirt with rolled sleeves, high-waisted wide-leg black trousers, flat gold sandals, a plain black cap"
+  },
+  "sched": [
+   [
+    "teamhotel",
+    8,
+    30,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "olb:lantern",
+    17,
+    26,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "olb:corso",
+    17,
+    23,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "hav:channel",
+    19,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    17,
+    21,
+    {
+     "leg": [
+      "R6"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "cay:sevenmile",
+    20,
+    26,
+    {
+     "leg": [
+      "R3"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "dab:pier",
+    21,
+    25,
+    {
+     "leg": [
+      "R4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "@pits",
+    7,
+    19,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "@pits",
+    7,
+    19,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@pits",
+    9,
+    19,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "mia:marina",
+    10,
+    19,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "mia:tower",
+    21,
+    26,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      1,
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "@pits",
+    12,
+    20,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "@pits",
+    9,
+    15,
+    {
+     "leg": "road",
+     "wd": [
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@beach",
+    16,
+    20,
+    {
+     "leg": [
+      "abroad",
+      "R4"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@bar",
+    21,
+    25,
+    {
+     "leg": "road",
+     "wd": [
+      2,
+      6
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    21,
+    26,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "quinn": 2,
+   "nico": 2,
+   "teo": 2,
+   "camille": 1,
+   "rory": 1,
+   "lux": 1,
+   "boyd": 1
+  }
+ }
+}

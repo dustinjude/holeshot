@@ -1,0 +1,207 @@
+{
+ "beats": [
+  {
+   "id": "nico_dawn",
+   "k": "nico",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "@water",
+   "title": "Dawn, flat water",
+   "scene": [
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico Altamar idles a crimson ski on glassy bay water at dawn, gold aviators on, the city's towers pale and far behind.",
+     "cap": "Dawn on the bay, flat as a plate. A crimson ski is already waiting at your line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico Altamar grins across the water from a crimson ski at dawn, aviators pushed up into the curls, a gap in the grin.",
+     "say": [
+      [
+       "nico",
+       "Privateer! Last October I put you in the buoy."
+      ]
+     ]
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "cold"
+      ]
+     ],
+     "shot": "Nico Altamar points a gloved finger at the camera from a crimson ski on the flat bay at dawn, a buoy beyond.",
+     "say": [
+      [
+       "nico",
+       "Today I put you in the bay. Two hundred says I do. One lap. Dale."
+      ]
+     ]
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico Altamar holds up three gloved fingers on a crimson ski at dawn, engine idling, spray beading on the hood.",
+     "cap": "Nico counts it down on three fingers. Goes on two, of course."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Race. Two hundred on it",
+     "tone": "bold",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "rival": "nico",
+       "site": "lagoon",
+       "laps": 1,
+       "bet": 200
+      }
+     },
+     "win": {
+      "fx": {
+       "grudge": {
+        "nico": 8
+       },
+       "respect": {
+        "nico": 4
+       },
+       "cash": 200,
+       "flag": "mia_nico_dawn_won"
+      },
+      "then": [
+       {
+        "bg": "@water",
+        "who": [
+         [
+          "nico",
+          "cold"
+         ]
+        ],
+        "shot": "Nico Altamar peels bills off a gold money clip on a crimson ski at dawn, scowling, the bay flat behind.",
+        "say": [
+         [
+          "nico",
+          "Lucky water. Take it. Coño, take it before I change my mind."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "grudge": {
+        "nico": 2
+       },
+       "flag": "mia_nico_owe200"
+      },
+      "then": [
+       {
+        "bg": "@water",
+        "who": [
+         [
+          "nico",
+          "up"
+         ]
+        ],
+        "shot": "Nico Altamar laughs from a crimson ski on the flat bay at dawn, both arms up, aviators pushed into the curls.",
+        "say": [
+         [
+          "nico",
+          "In the bay, like I said. Keep the two hundred. I'll remind you all year."
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nico_t1",
+   "k": "nico",
+   "in": "camille_pools",
+   "scene": [
+    {
+     "bg": "@pits",
+     "light": "night",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico Altamar shoulders in at the quay press rail at dusk, gold aviators pushed up, grinning at the reporters' phones.",
+     "cap": "Then Nico, who has never waited for a question in {his:nico} life."
+    },
+    {
+     "bg": "@pits",
+     "light": "night",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico Altamar leans on the quay press rail at dusk and grins straight at the camera, a gold chain catching the lights.",
+     "say": [
+      [
+       "nico",
+       "You held your line in turn one, privateer. Annoying. Very annoying."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "contact": "nico"
+       },
+       "say": [
+        [
+         "nico",
+         "Turn one? That's racing, privateer. Look it up."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Into the cameras: \"Turn one, tomorrow. Hold yours.\"",
+     "tone": "bold",
+     "fx": {
+      "grudge": {
+       "nico": 6
+      },
+      "respect": {
+       "nico": 3
+      },
+      "sp": 4,
+      "fol": 1000,
+      "flag": "nico_war"
+     }
+    }
+   ]
+  }
+ ]
+}
