@@ -16,7 +16,8 @@
     "test:lines": "node tools/pack-check.mjs --stats",
     "test:packcheck": "node tests/packs-fixture/run.mjs",
     "test:art:old": "node tests/art.mjs",
-    "test:talk:old": "node tests/talk.mjs"
+    "test:talk:old": "node tests/talk-old.mjs",
+    "test:cloud": "node tests/cloud.mjs"
   },
   "engines": {
     "node": ">=22"
