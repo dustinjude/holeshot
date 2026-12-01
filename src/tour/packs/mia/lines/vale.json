@@ -16,7 +16,7 @@
     }
    ],
    "down": [
-    "Not today. The hood's up for a reason.",
+    "The hood's up for a reason. Read the hood.",
     "Whatever it is, text Delfina. Delfina answers everything.",
     "I'm tired in a way that doesn't photograph. Go."
    ],
@@ -25,7 +25,7 @@
     "You were a prop. You went back to being one.",
     "Walk past. I'm very good at not seeing people.",
     {
-     "x": "Ten million views and you still lied to me. Impressive.",
+     "x": "You lied to me off camera. The one place I don't.",
      "when": {
       "lied": 1
      }
@@ -34,16 +34,34 @@
   },
   "0": {
    "up": [
-    "Prop! The one who can actually ride.",
-    "You again. Good. You make spray look expensive.",
+    {
+     "x": "Prop! The one who can actually ride.",
+     "when": {
+      "seen": "vale_jump"
+     }
+    },
+    {
+     "x": "You again. Good. You make spray look expensive.",
+     "when": {
+      "seen": "vale_jump"
+     }
+    },
     "Hi. Don't ask for a photo and we'll get along.",
     {
      "x": "Stay off the steps, Prop. They're paid for till eleven.",
-     "at": "basin"
+     "at": "basin",
+     "when": {
+      "seen": "vale_jump"
+     }
     }
    ],
    "flat": [
-    "Mm. Prop.",
+    {
+     "x": "Mm. Prop.",
+     "when": {
+      "seen": "vale_jump"
+     }
+    },
     "Whatever you're selling, my team buys. Not me.",
     "Can't talk long. My face is on a clock.",
     {
@@ -103,7 +121,13 @@
    "cold": [
     "Don't do the smile. I invented the smile.",
     "Say it plainly. I'm out of patience for angles.",
-    "You're a caption today. Not a good one."
+    "You're a caption today. Not a good one.",
+    {
+     "x": "It's fake. Why am I this angry?",
+     "when": {
+      "flag": "mia_vale_breach"
+     }
+    }
    ]
   },
   "2": {
@@ -155,12 +179,18 @@
    "cold": [
     "Not now, pana. Not with this face.",
     "I'm angry and it photographs. Give me a minute.",
-    "One true thing, or nothing. Pick."
+    "One true thing, or nothing. Pick.",
+    {
+     "x": "It's fake. Why am I this angry?",
+     "when": {
+      "flag": "mia_vale_breach"
+     }
+    }
    ]
   },
   "3": {
    "up": [
-    "There you are. I've been not posting about you all day.",
+    "I've been not posting about you all day. It's exhausting.",
     "Pana. You're the only thing I didn't schedule today.",
     "I bought two coladas and pretended one was for my driver.",
     "Ten thousand people looked at me today. I looked for you.",
@@ -214,7 +244,13 @@
    "cold": [
     "I'm angry. Ask me why, or don't come closer.",
     "Tell me the truth before I read the caption.",
-    "Sunglasses down. I'm deciding something."
+    "Sunglasses down. I'm deciding something.",
+    {
+     "x": "It's fake. Why am I this angry?",
+     "when": {
+      "flag": "mia_vale_breach"
+     }
+    }
    ]
   }
  },
@@ -311,7 +347,7 @@
    "ask": "Ask Vale about the clause",
    "st": 2,
    "when": {
-    "t": 60,
+    "t": 70,
     "flag": "mia_vale_dm"
    },
    "line": "Twenty-four. Broke. Forty thousand for my face, forever. I signed in a car park.",
@@ -468,7 +504,7 @@
  "race": {
   "win": [
    "I didn't post it. I showed forty strangers. On my own phone.",
-   "First. I've stopped pretending to be calm. Look at me."
+   "First. I screamed. A stranger filmed me screaming. Let them post it."
   ],
   "pod": [
    "The second after the trophy. That's the frame.",
@@ -476,7 +512,7 @@
   ],
   "pts": [
    "Next week. Look up at the line; the light's better.",
-   "Points. Fine. Smile for them, then come eat."
+   "Points. Fine. Smile for them, then come find me."
   ],
   "back": [
    "Nobody saw that. I did. Come eat.",
@@ -484,11 +520,11 @@
   ],
   "dnf": [
    "Is the face okay? Kidding. Are you okay?",
-   "Sit. I sent my photographer home. It's just me."
+   "Sit. Water first. Then tell me, or don't. I'm not filming."
   ],
   "crash": [
    "I sent my photographer away with one look. Now look at me.",
-   "I ran in loafers. Nobody's ever seen me run. Say something."
+   "I ran. In front of forty lenses. Nobody's ever seen me run. Say something."
   ],
   "ahead": {
    "nico": {
@@ -871,19 +907,7 @@
        "Are you going to post us?"
       ]
      ],
-     "v": [
-      {
-       "when": {
-        "flag": "mia_roof_promise"
-       },
-       "say": [
-        [
-         "yanet",
-         "Post us. Maybe a roofer sees it."
-        ]
-       ]
-      }
-     ]
+     "cap": "Vale puts the phone face down in the fruit bowl. It stays there all night."
     }
    ]
   },
@@ -954,7 +978,7 @@
       ]
      ],
      "shot": "Vale Sabbagh in the wardrobe tent in the morning, staring at the face-down phone on the folding table, sunglasses pushed up, very still.",
-     "cap": "The yacht party, Valentine's, every podium. $5,000 now. Lumen signs you today."
+     "cap": "Tonight's party, Valentine's, every podium. $5,000 now, $5,000 in September."
     },
     {
      "bg": "marina",
@@ -1090,7 +1114,7 @@
       ]
      ],
      "shot": "Vale Sabbagh in the wardrobe tent in the morning, staring at the face-down phone on the folding table, sunglasses pushed up, very still.",
-     "cap": "The yacht party, Valentine's, every podium. $5,000 now. Lumen signs you today."
+     "cap": "Tonight, Valentine's, every podium. $5,000 now, $5,000 later. Sign today."
     },
     {
      "bg": "marina",
@@ -1226,7 +1250,7 @@
       "sp": 6,
       "rom": 1
      },
-     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+     "r": "Ten minutes on the dark foredeck. Vale checks for phones twice, then forgets to."
     },
     {
      "t": "\"Ten minutes. The foredeck. No phones.\"",
@@ -1244,7 +1268,7 @@
      "fx": {
       "sp": 6
      },
-     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+     "r": "Ten minutes on the dark foredeck. Vale checks for phones twice, then forgets to."
     },
     {
      "t": "\"Smile for them. I'll hold your drink.\"",
@@ -1323,7 +1347,7 @@
       "sp": 6,
       "rom": 1
      },
-     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+     "r": "Ten minutes on the dark foredeck. Vale checks for phones twice, then forgets to."
     },
     {
      "t": "\"Ten minutes. The foredeck. No phones.\"",
@@ -1341,7 +1365,7 @@
      "fx": {
       "sp": 6
      },
-     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+     "r": "Ten minutes on the dark foredeck. Vale checks for phones twice, then forgets to."
     },
     {
      "t": "\"Smile for them. I'll hold your drink.\"",
@@ -1649,9 +1673,6 @@
        "up"
       ]
      ],
-     "wear": {
-      "vale": "off"
-     },
      "shot": "Chela Ruiz pinning the sleeve of a turquoise sample swim shirt held against Vale Sabbagh's arm under the carport in evening sun, pins between her lips.",
      "say": [
       [
@@ -1684,10 +1705,7 @@
        "flat"
       ]
      ],
-     "wear": {
-      "vale": "off"
-     },
-     "shot": "Vale Sabbagh at the carport table in evening sun, grey hoodie, sunglasses on top of the head, pushing a stack of sketches toward the camera.",
+     "shot": "Vale Sabbagh at the carport table in evening sun, sunglasses pushed up, pushing a stack of sketches toward the camera.",
      "say": [
       [
        "vale",
@@ -1702,7 +1720,7 @@
        "say": [
         [
          "vale",
-         "Something posted as me at two this morning. I was asleep. That's all, for now."
+         "My name on the collar. No face. Faces post at 2 a.m. without asking."
         ]
        ]
       }
@@ -1727,6 +1745,7 @@
      "tone": "honest",
      "fx": {
       "flag": "mia_vale_samples",
+      "cash": 1800,
       "roof": 1800,
       "bk": {
        "chela": 5
@@ -1799,9 +1818,6 @@
        "up"
       ]
      ],
-     "wear": {
-      "vale": "off"
-     },
      "shot": "Chela Ruiz pinning the sleeve of a turquoise sample swim shirt held against Vale Sabbagh's arm under the carport in evening sun, pins between her lips.",
      "say": [
       [
@@ -1834,10 +1850,7 @@
        "flat"
       ]
      ],
-     "wear": {
-      "vale": "off"
-     },
-     "shot": "Vale Sabbagh at the carport table in evening sun, grey hoodie, sunglasses on top of the head, pushing a stack of sketches toward the camera.",
+     "shot": "Vale Sabbagh at the carport table in evening sun, sunglasses pushed up, pushing a stack of sketches toward the camera.",
      "say": [
       [
        "vale",
@@ -1852,7 +1865,7 @@
        "say": [
         [
          "vale",
-         "Something posted as me at two this morning. I was asleep. That's all, for now."
+         "My name on the collar. No face. Faces post at 2 a.m. without asking."
         ]
        ]
       }
@@ -1877,6 +1890,7 @@
      "tone": "honest",
      "fx": {
       "flag": "mia_vale_samples",
+      "cash": 1800,
       "roof": 1800,
       "bk": {
        "chela": 5
@@ -2102,7 +2116,7 @@
      ]
     },
     {
-     "t": "\"I can't tell you what I'll be in Olbia.\"",
+     "t": "\"I can't promise past the next race.\"",
      "tone": "honest",
      "fx": {
       "t": 6,
@@ -2606,7 +2620,7 @@
       ],
       "rom": 4
      },
-     "r": "\"It is.\" Vale blows out the candle and walks into the dark."
+     "r": "\"It is.\" The call ends. The cake box behind Vale is still taped shut."
     },
     {
      "t": "\"It's a lot of money, Vale.\"",
@@ -2628,10 +2642,10 @@
        10
       ]
      },
-     "r": "\"It is.\" Vale blows out the candle and walks into the dark."
+     "r": "\"It is.\" The call ends. The cake box behind Vale is still taped shut."
     },
     {
-     "t": "Walk away",
+     "t": "Hang up",
      "need": {
       "rom": [
        2,
@@ -2642,7 +2656,7 @@
      "fx": {
       "rom": 8
      },
-     "r": "You walk. Vale doesn't watch you go. The crew does."
+     "r": "You hang up first. Vale lets you."
     }
    ]
   },
@@ -2766,7 +2780,7 @@
       "b": -8,
       "rom": 8
      },
-     "r": "\"Everything's just a picture. Get off my beach.\""
+     "r": "\"Everything's just a picture. Get off my phone.\""
     },
     {
      "t": "\"It's just a picture.\"",
@@ -2783,7 +2797,7 @@
      "fx": {
       "b": -8
      },
-     "r": "\"Everything's just a picture. Get off my beach.\""
+     "r": "\"Everything's just a picture. Get off my phone.\""
     }
    ]
   },
@@ -3219,7 +3233,7 @@
        "wear": {
         "vale": "night"
        },
-       "shot": "A rooftop crowd at night, every phone raised toward the camera, the big screen above gone black, Vale Sabbagh at the front, mouth open.",
+       "shot": "A rooftop crowd at night, phone backs raised to film toward the camera, the big screen above gone black, Vale Sabbagh at the front, mouth open.",
        "say": [
         [
          "you",
@@ -3399,7 +3413,7 @@
        "wear": {
         "vale": "night"
        },
-       "shot": "A rooftop crowd at night, every phone raised toward the camera, the big screen above gone black, Vale Sabbagh at the front, mouth open.",
+       "shot": "A rooftop crowd at night, phone backs raised to film toward the camera, the big screen above gone black, Vale Sabbagh at the front, mouth open.",
        "say": [
         [
          "you",
@@ -3493,7 +3507,7 @@
     {
      "bg": "tower",
      "light": "night",
-     "shot": "A rooftop crowd at night seen from behind, an infinity pool lit blue, a huge screen's glow above them, an empty space at the rail.",
+     "shot": "A rooftop crowd at night seen from behind, faces tipped up into a blue glow from above, an infinity pool lit blue, an empty space at the rail.",
      "cap": "On the screen above the pool you're up there too. Beside {him:vale}."
     },
     {
@@ -3939,7 +3953,7 @@
       "sp": -3,
       "cx": 1
      },
-     "r": "\"That's the problem.\""
+     "r": "\"I know. I've never looked better. I wasn't there.\""
     }
    ]
   },
@@ -4197,7 +4211,7 @@
      "wear": {
       "vale": "water"
      },
-     "shot": "Dozens of boats rafted off a white sandbar in the afternoon, phones raised on every bow toward Vale Sabbagh, standing in a life jacket.",
+     "shot": "Dozens of boats rafted off a white sandbar in the afternoon, phones raised on every bow toward Vale Sabbagh, on the sand in a life jacket.",
      "cap": "The raft-up knows Vale's face. Forty boats. Forty phones."
     },
     {
@@ -4219,7 +4233,7 @@
      "wear": {
       "vale": "water"
      },
-     "shot": "Vale Sabbagh standing waist-deep off the empty side of the sandbar in the afternoon, life jacket open, sunglasses pushed up, laughing.",
+     "shot": "Vale Sabbagh standing knee-deep off the empty side of the sandbar in the afternoon, life jacket on, sunglasses pushed up, laughing.",
      "say": [
       [
        "vale",
@@ -4355,6 +4369,12 @@
     "wd": [
      4,
      5
+    ],
+    "at": [
+     "window",
+     "rockpit",
+     "casa",
+     "bay7"
     ]
    },
    "fx": {
@@ -4951,7 +4971,10 @@
    "id": "vale_t_paid",
    "when": {
     "flag": "mia_vale_deal",
-    "noflag": "mia_vale_free",
+    "noflag": [
+     "mia_vale_free",
+     "mia_vale_both"
+    ],
     "leg": "R8",
     "wd": 7,
     "slot": "n"
@@ -5281,7 +5304,7 @@
       "wear": {
        "vale": "night"
       },
-      "shot": "Vale Sabbagh in the middle of Bay 7 at night, pointing at the camera with the phone, mid-shout, the fluorescent tubes harsh.",
+      "shot": "Vale Sabbagh in the middle of Bay 7 at night, mid-shout, one finger pointed at the camera, the phone lowered, the fluorescent tubes harsh.",
       "say": [
        [
         "vale",
@@ -5319,7 +5342,7 @@
       }
      },
      {
-      "t": "\"It's nobody. It's a rumour.\"",
+      "t": "\"It's a fake. The feeds make things up.\"",
       "fx": {
        "lie": 1
       }
@@ -5350,7 +5373,7 @@
     "wear": {
      "vale": "night"
     },
-    "shot": "Vale Sabbagh sitting on an upturned bucket in Bay 7 at night, elbows on knees, sunglasses down, very still.",
+    "shot": "Vale Sabbagh sitting on an upturned bucket in Bay 7 at night, elbows on knees, sunglasses pushed up, very still.",
     "say": [
      [
       "vale",
@@ -5410,7 +5433,7 @@
      "wear": {
       "vale": "night"
      },
-     "shot": "Vale Sabbagh turning away toward the open roll-up in Bay 7 at night, sunglasses down, cold.",
+     "shot": "Vale Sabbagh turning away toward the open roll-up in Bay 7 at night, sunglasses pushed up, mouth a straight line.",
      "say": [
       [
        "vale",
@@ -5535,7 +5558,7 @@
    "when": {
     "flag": "mia_vale_free"
    },
-   "x": "Lumen's app: \"This likeness is no longer available.\" Vale laughs till it hurts.",
+   "x": "Lumen's app: \"This likeness is no longer available.\" Vale sits down to laugh.",
    "card": {
     "pic": "goldshades",
     "lines": [

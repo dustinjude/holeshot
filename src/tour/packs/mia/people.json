@@ -985,12 +985,12 @@
    "Everything you've ever seen Vale love was a contract: eight months with a shortstop, two press releases, never one dinner alone. The team writes the captions, the messages, even the birthday post to Vale's own mother. Vale fired that mother as manager at twenty-six; they text at Christmas.",
    "The clause: $40,000 at twenty-four for a likeness clause. The brand owns a finished digital double of Vale's face and voice, has posted it three times this spring, and means to keep it and not renew the person. Vale's words: \"I'm thirty in June. It isn't.\""
   ],
-  "cold": "Sunglasses down. One true sentence, and Vale is already walking.",
+  "cold": "One true sentence, and Vale is already walking.",
   "mood": {
    "up": "The wide bright smile that sells the sunglasses, for real this time.",
    "flat": "Composed, chin down, finding the light.",
    "down": "Hood up, no makeup, sunglasses on indoors.",
-   "cold": "Sunglasses down, mouth a straight line."
+   "cold": "Sunglasses pushed up, mouth a straight line, already turning away."
   },
   "look": {
    "w": "Venezuelan-Lebanese American model and influencer, the face of an eyewear campaign, tall with a slim athletic build, warm golden-tan skin, long very dark brown hair in loose glossy waves past the shoulders with a centre parting, thick softly arched dark brows, dark grey-brown almond-shaped eyes with a fine winged liner, a slim straight nose, berry-mauve lipstick, a wide bright smile with very white teeth, medium faceted pale-gold hoop earrings, dark sunglasses with gold temples pushed up on top of the head",
@@ -1019,6 +1019,36 @@
    "refs/vale-34.jpg"
   ],
   "sched": [
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": [
+      "L4",
+      "L7"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "noflag": "mia_vale_deal"
+     }
+    }
+   ],
    [
     "basin",
     6,
