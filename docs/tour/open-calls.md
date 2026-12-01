@@ -88,3 +88,5 @@
 | K6 `law.js` | Case reports: `rules.case.reports` (+10 per US leg) is applied by the engine unless `mia_ronny_paid` or `mia_ronny_false` is set (bible 4.7). Ronny's silent R4/R9 beats are dropped. |
 | K6 `money.js` | `mia_ronny_paid` costs $500 per leg (clean money) for as long as the flag holds; the choice that sets it charges the first $500. `debt:{k:"clear"}` zeroes both the dollar debt and any favour owed to k. |
 | K3 / K6 | No romance meter (spark, state, jealousy) moves for a `young` person, from any source, Ronny's thrill stance included. |
+| K6 `law.js` | A `runs.json` row's `made`, `lost`, `gone` and `pinched` fx are applied when the run ends that way (the Daytona handoff: `gone` sets `dab_debt_crate` and Boyd's $15,000). Cards held (`fx.card`) take one patrol off a `cards:true` run each, or delay its launch. |
+| K5 `race.js` | `crownp` reads `res.R9.crown` (each rival's Desert Crown place), filled after Thursday's two Crown motos. |

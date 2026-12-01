@@ -87,7 +87,7 @@ const KEYS = {
   ult: ['id', 'demand', 'days', 'when', 'scene', 'met', 'missed'],
   epi: ['when', 'x', 'card'],
   street: ['id', 'when', 'at', 'slot', 'gap', 'scene', 'ch', 'leg', 'wd', 'title'],
-  run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards'],
+  run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards', 'made', 'lost', 'gone', 'pinched'],
   panel: ['bg', 'light', 'who', 'shot', 'cap', 'say', 'tag', 'kind', 'insert', 'night', 'v', 'wear'],
   choice: ['t', 'heart', 'tone', 'cost', 'dcost', 'need', 'odds', 'win', 'lose', 'fx', 'r', 'then', 'remember', 'drink'],
   follow: ['greet', 'chats', 'race', 'sched'],
@@ -769,6 +769,11 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     // Runs.
     arr(pk.runs).forEach((r, i) => {
       if (!['pickup', 'drop', 'chase'].includes(r?.kind)) say('SHAPE', `${c}/runs.json`, `[${i}].kind`, 'kind is pickup, drop or chase');
+      // What each result of the run does (the fence's card words, tech S12): an fx applied by law.js when the run ends so.
+      for (const o of ['made', 'lost', 'gone', 'pinched']) if (r?.[o] != null) {
+        if (!isObj(r[o])) say('SHAPE', `${c}/runs.json`, `[${i}].${o}`, `${o} is an fx object: what happens when the run ends "${o}"`);
+        else checkFx(r[o], `${c}/runs.json`, `[${i}].${o}`, {c});
+      }
     });
   }
   // Pack-level shapes for radio, press, plans.
