@@ -23,6 +23,9 @@ const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
 const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
+// The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
+// back, for the same rider, and shows a change of more than GAP_TREND seconds.
+const GAP_HIST=12, GAP_TREND=.2;
 const calm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const finePtr=!!(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches);
 
@@ -38,6 +41,9 @@ let W=0,H=0,DPR=1,hudBottom=84;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
 let lapSeen=0,lapStart=0,bestLap=0,rescSeen=0,landSeen=0,cpSeen=new Set();
+// the race clock at each of the player's lap crossings and named checkpoints, the last lap's time, the course record this race
+// is measured against (none in item races, crates, runs or drag), and the last three seconds of gap readings
+let splits=[],cpT=[],lastLap=0,rec=null,gapH=[];
 let stat={vmax:0,clean:0,turns:0,off:0,rough:0};
 let camX=0,camY=0,camA=0,zoom=.6,shake=0,gapT=0,tagA=null,tagB=null,idleS=0,revShown=-1,flowShown=-1,SK=1;
 let QUAL=2,slowT=0,ftAvg=.016,calmT=1,acc=0,padL=false,padR=false,bothT=0,lastSide=0;
@@ -55,9 +61,11 @@ function set(e,s){if(e._t!==s){e._t=s;e.textContent=s;}}
 function ordinal(p){return p+(p===1?'st':p===2?'nd':p===3?'rd':'th');}
 function lum(hex){const n=parseInt(hex.slice(1),16); return (.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255;}
 function buzz(ms){try{if(navigator.vibrate) navigator.vibrate(ms);}catch(e){}}
-function flash(text,cls,ms){
+function flash(text,cls,ms,sub){
   set(el.flash,text);
   const c='flash on'+(cls?' '+cls:''); if(el.flash.className!==c) el.flash.className=c;
+  // an optional smaller second line, such as how far ahead of or behind the record a lap crossing is
+  if(sub){if(el.flash.dataset.d!==sub) el.flash.dataset.d=sub;}else if('d' in el.flash.dataset) delete el.flash.dataset.d;
   flashUntil=clock+(ms||1400)/1000;
 }
 // The ski sits low on the screen with about three and a half seconds of water in view ahead of it at full speed.
@@ -199,6 +207,8 @@ function loadSite(i,rv){
 }
 function reset(){
   cele=null; conf=[];
+  // the gap readouts lose their trend colour: the drag and run readouts write the same two spans
+  el.gapA.className=el.gapB.className='';
   if(gmode==='drag'){dragReset(); return;}
   // moto 2 of a tour weekend lines up in the order moto 1 finished
   const order=gmode==='tour'&&tour.round%2===1&&Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
@@ -206,12 +216,14 @@ function reset(){
   if(gmode==='run'){const q=HX.run; wd.laps=q.laps||1; pl=runGrid(wd,sel.r,sel.c,playerMod(),q.cops,q.pace,garageMod(PARTS.map(()=>q.level|0),null,null)); runBegin();}
   else pl=gridUp(wd,sel.r,sel.c,racePace,playerMod(),rivalMod(),order);
   skis=wd.skis; ais=skis.filter(s=>!s.me);
+  for(const s of skis) stampInit(s);
   // where the start is the player's reaction, the rivals react like people too (see BAND_WIN). Patrol skis are never here.
   if(reactStart()) for(const s of ais) s.hold+=RIV_REACT+(Math.random()*2-1)*RIV_JIT;
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=wd.laps; set(el.lapN,'/'+LAPS); set(el.posN,'/'+skis.length);
   parts=[]; lapSeen=0; lapStart=0; bestLap=0; rescSeen=0; finT=0; cpSeen=new Set();
+  splits=[]; cpT=[]; lastLap=0; gapH=[]; rec=recKeep()?recLoad(site.id,rev):null;
   stat={vmax:0,clean:0,turns:0,off:0,rough:0};
   stick=null; ptrs.clear(); ST.id=null; tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h;
@@ -319,6 +331,46 @@ function place(){
   return p;
 }
 
+// ---------- timing ----------
+// Every ski keeps the race clock at which it reached each course point on its latest lap (tp), and its finished lap times (lt).
+function stampInit(s){s.tp=new Float32Array(N).fill(-1); s.pg=s.lap*N+s.idx; s.ln=s.lap; s.l0=0; s.lt=[];}
+// After each step of a race. track() can skip several course points in one step, so every point between the furthest one
+// reached before and the one reached now gets this step's time. A ski that has finished keeps its stamps from the race.
+function stampSkis(){
+  const t=wd.t;
+  for(const s of skis){
+    if(!s.tp||s.ln>=LAPS) continue;
+    const g=s.lap*N+s.idx;
+    if(g>s.pg){for(let k=s.pg+1;k<=g;k++) s.tp[((k%N)+N)%N]=t; s.pg=g;}
+    if(s.lap>s.ln){s.lt.push(t-s.l0); s.l0=t; s.ln=s.lap;}
+  }
+}
+// The interval between a rider in front and one behind, d course points apart: how long ago the one in front was where the
+// other is now. Until the one in front has a stamp there (a rider who started ahead on the grid), it is the distance over the
+// player's speed. ok says it came from the stamps. A lap or more apart has no interval: null.
+function interval(front,back,d,sp){
+  if(d>=N) return null;
+  const st=front.tp?front.tp[back.idx]:-1;
+  return st>=0?{v:wd.t-st,ok:true}:{v:Math.max(0,d)*DS/sp,ok:false};
+}
+// The record for a course, a direction and a class, kept as {t, lap, sp, cp, d}: the best race time, the best lap seen in any
+// counted race, the race clock at each lap crossing and named checkpoint of the best race, and when it was set. Only plain races
+// and tour motos count: item races lift top speed, and crates, runs and drag are not races round the course. PKEY keeps the
+// city's records apart from free play's, as it does the garage.
+function recKeep(){return gmode==='single'||gmode==='tour';}
+function recKey(id,r){return PKEY('rec1.'+id+'.'+(r?'r':'f')+'.'+gar.cls);}
+function recLoad(id,r){
+  try{
+    const o=JSON.parse(load(recKey(id,r))), arr=a=>Array.isArray(a)?a.map(Number):[];
+    return o&&o.t>0?{t:+o.t,lap:o.lap>0?+o.lap:0,sp:arr(o.sp),cp:arr(o.cp),d:+o.d||0}:null;
+  }catch(e){return null;}
+}
+// how far ahead (-) or behind (+) of the same split of the record race a crossing is, for the second line of its flash
+function recDelta(arr,i,t){
+  const r=arr&&arr[i]; if(!(r>0)) return {txt:'',cls:''};
+  const d=t-r; return {txt:(d<0?'-':'+')+Math.abs(d).toFixed(1),cls:d<0?'':'bad'};
+}
+
 function board(rows){
   el.board.textContent='';
   rows.forEach((r,i)=>{
@@ -344,7 +396,9 @@ function finish(){
   if(gmode==='run'){runFinish('made'); return;}
   mode='done'; finT=pl.fin; setLive(false);
   pl.ai=true; pl.skill=.8; pl.laneT=0;                        // the rider cruises on round while the results are up
-  flash('Checkered flag','',1000);
+  // the last lap's time, and the finish against the record race's
+  const df=recDelta(rec&&rec.sp,LAPS-1,finT);
+  flash('Checkered flag'+(LAPS>1&&lastLap>0?' · '+fmt(lastLap):''),df.cls,1000,df.txt);
   blip(660,.5,'square',.12);
   const rows=[{ri:pl.ri,name:pl.full+' (you)',craft:pl.craft,t:finT,me:true}];
   for(const a of ais){
@@ -362,8 +416,18 @@ function finish(){
   const rs=reactStart();
   statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns],rs?['Start',startText()]:['Rivals',paceName(racePace)]]);
   board(rows.map((r,i)=>({name:r.name,craft:r.craft,val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:inTour?'+'+PTS[i]+' pts':'',me:r.me})));
-  const bk='v12.best.'+site.id+(rev?'.rev':''), best=parseFloat(load(bk)), record=!(best<=finT);
-  if(record) store(bk,finT);
+  // The record: a faster counted race replaces it with its splits, and the best lap is kept from any counted race.
+  const keep=recKeep(), record=keep&&!(rec&&rec.t<=finT);
+  if(keep){
+    const r3=v=>Math.round(v*1000)/1000, lap=Math.min(rec&&rec.lap>0?rec.lap:Infinity,bestLap>0?bestLap:Infinity), lapK=lap<Infinity?r3(lap):0;
+    if(record) store(recKey(site.id,rev),JSON.stringify({t:r3(finT),lap:lapK,sp:splits.map(r3),cp:cpT.map(r3),d:Date.now()}));
+    else if(lapK&&lapK<rec.lap) store(recKey(site.id,rev),JSON.stringify(Object.assign({},rec,{lap:lapK})));
+  }
+  const recTxt=!keep||!rec?'':record?' New personal best here.':' Best here '+fmt(rec.t)+' (+'+(finT-rec.t).toFixed(1)+').';
+  // every lap of the player's race, and the fastest lap anyone finished; a one-lap race has only the race time
+  let fl=null;
+  for(const s of skis) for(const v of s.lt||[]) if(!fl||v<fl.t) fl={s,t:v};
+  const laps=LAPS>1&&pl.lt&&pl.lt.length?' Laps '+pl.lt.map(fmt).join(' · ')+'.'+(fl?' Fastest lap: '+fl.s.name+(fl.s===pl?' (you)':'')+' '+fmt(fl.t)+'.':''):'';
   let tip='';
   const margin=p===1?rows[1].t-win:win-finT;
   if(riv==='auto'){
@@ -384,7 +448,7 @@ function finish(){
   const tired=Math.min(gb.w[0],gb.w[1],gb.w[2])<60?' Your ski needs work: see the Garage.':'';
   const lvl=paceName(racePace)+' rivals', into=!rs?'':ST.turn1===1?' You took the holeshot against '+lvl+'.':
     ST.turn1!=null?' You were '+ordinal(ST.turn1)+' into turn 1 against '+lvl+'.':' Rivals: '+paceName(racePace)+'.';
-  el.sum.textContent='Your time '+fmt(finT)+'. Prize '+money(prize)+'.'+into+(record&&best>0?' New personal best here.':'')+tired+tip;
+  el.sum.textContent='Your time '+fmt(finT)+'.'+recTxt+laps+' Prize '+money(prize)+'.'+into+tired+tip;
   el.podBtn.hidden=inTour;
   if(inTour){el.again.textContent=moto?'Weekend overall':'Weekend standings'; resAction=showWeekend; el.swap.hidden=true;}
   else if(HX.on){el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
@@ -722,6 +786,7 @@ function update(dt){
     if(mode==='race') playerDrive(pl,wd,dt,inp,CFG);
     else if(mode==='count'){pl.steer=0; pl.thr=0; pl.brk=0;}
     simStep(wd,dt);
+    if(mode==='race') stampSkis();
     if(isArc()&&mode==='race') arcadeStep(dt);
     if(mode==='race'){
       if(pl.v>stat.vmax) stat.vmax=pl.v;
@@ -749,16 +814,21 @@ function update(dt){
       // a named checkpoint passed: its name and the time so far
       if(wd.cps) for(let i=0;i<wd.cps.length;i++){
         const c=wd.cps[i], k=pl.lap*64+i;
-        if(!cpSeen.has(k)&&pl.lap>=0&&(pl.idx-c.idx+N)%N<30){cpSeen.add(k); flash(c.name+' · '+fmt(wd.t),'',1600);}
+        if(!cpSeen.has(k)&&pl.lap>=0&&(pl.idx-c.idx+N)%N<30){
+          cpSeen.add(k); cpT.push(wd.t);
+          const d=recDelta(rec&&rec.cp,cpT.length-1,wd.t); flash(c.name+' · '+fmt(wd.t),d.cls,1600,d.txt);
+        }
       }
       // a one-lap race is on its last lap from the start: the white flag comes out once the field is under way
       if(LAPS===1&&!isArc()&&!cpSeen.has(-1)&&pl.lap===0&&pl.idx>FRONT+40){cpSeen.add(-1); flash('White flag · one lap','',1600); whiteFlag();}
       // laps count up only: dropping back behind the line and crossing it again is not a lap
       if(pl.lap>lapSeen){
-        const lt=wd.t-lapStart; lapStart=wd.t;
+        const lt=wd.t-lapStart; lapStart=wd.t; lastLap=lt; splits.push(wd.t);
         if(!(bestLap>0)||lt<bestLap) bestLap=lt;
         if(pl.lap<LAPS){
-          flash((pl.lap===LAPS-1?'White flag · last lap':'Lap '+(pl.lap+1)+' · '+fmt(lt)),'',1600);
+          // every crossing shows the lap just finished, and how it stands against the same crossing of the record race
+          const d=recDelta(rec&&rec.sp,pl.lap-1,wd.t);
+          flash((pl.lap===LAPS-1?'White flag · ':'Lap '+(pl.lap+1)+' · ')+fmt(lt),d.cls,1600,d.txt);
           // a note for each lap crossed, and the white flag's double note for the last lap (the finish has its own)
           if(pl.lap===LAPS-1) whiteFlag(); else blip(660,.12,'square',.09);
         }
@@ -820,16 +890,30 @@ function hud(dt){
   gapT-=dt;
   if(gapT<=0){
     gapT=.25; tagA=tagB=null;
+    let a='',b='',ca='',cb='';
     if(racing){
+      // the nearest rider ahead and behind; of riders who have finished, the last one in is the nearest ahead
       const me=pl.lap*N+pl.idx, sp=Math.max(110,pl.v); let ad=1e12, bd=1e12;
       for(const s of ais){
-        const d=(s.fin!=null?1e9:s.lap*N+s.idx)-me;
+        const d=s.fin!=null?1e9-s.fin:s.lap*N+s.idx-me;
         if(d>0&&d<ad){ad=d;tagA=s;}
         if(d<=0&&-d<bd){bd=-d;tagB=s;}
       }
-      set(el.gapA,tagA?'▲ '+tagA.name+(ad<1e8?' '+(ad*DS/sp).toFixed(1):''):'▲ Leading');
-      set(el.gapB,tagB?'▼ '+tagB.name+' '+(bd*DS/sp).toFixed(1):'');
-    }else{set(el.gapA,''); set(el.gapB,'');}
+      // Intervals in seconds: how long ago the rider ahead was where you are, and how long ago you were where the rider behind is.
+      // A rider who has finished is as far ahead as where they crossed the line.
+      const ia=tagA?interval(tagA,pl,tagA.fin!=null?tagA.pg-me:ad,sp):null, ib=tagB?interval(pl,tagB,bd,sp):null;
+      a=tagA?'▲ '+tagA.name+' '+(ia?ia.v.toFixed(1):'+1 lap'):'▲ Leading';
+      b=tagB?'▼ '+tagB.name+' '+(ib?ib.v.toFixed(1):'+1 lap'):'';
+      // The trend over the last three seconds, for the same rider read from the stamps both times: green when the rider ahead
+      // comes back to you or the rider behind drops away, red the other way.
+      const o=gapH.length>=GAP_HIST?gapH[0]:null, tr=(x,y)=>x&&y&&x.ok&&y.ok&&Math.abs(x.v-y.v)>GAP_TREND?x.v-y.v:0;
+      if(o&&o.a===tagA){const t=tr(ia,o.ia); ca=t<0?'up':t>0?'dn':'';}
+      if(o&&o.b===tagB){const t=tr(ib,o.ib); cb=t>0?'up':t<0?'dn':'';}
+      gapH.push({a:tagA,ia,b:tagB,ib}); if(gapH.length>GAP_HIST) gapH.shift();
+    }
+    set(el.gapA,a); set(el.gapB,b);
+    if(el.gapA.className!==ca) el.gapA.className=ca;
+    if(el.gapB.className!==cb) el.gapB.className=cb;
   }
 }
 
@@ -989,8 +1073,9 @@ function showTab(t){
       const l=document.createElement('span'); l.textContent=s.name;
       const d=document.createElement('small'); d.textContent=s.sub; l.appendChild(d);
       const n=document.createElement('span'); n.className='laps'; n.textContent=lapsTxt(s.laps);
-      const best=parseFloat(load('v12.best.'+s.id));
-      if(best>0){const sm=document.createElement('small'); sm.textContent='Best '+fmt(best); n.appendChild(sm);}
+      // the record in this class: the best race and, where there is more than one lap, the best lap
+      const r=recLoad(s.id,false);
+      if(r){const sm=document.createElement('small'); sm.textContent='Best '+fmt(r.t)+(r.lap>0&&s.laps>1?' · lap '+fmt(r.lap):''); n.appendChild(sm);}
       b.append(siteIcon(i),l,n);
       b.addEventListener('click',()=>{sel.s=i; store('site',i); press('.opt',i); loadSite(i,false); summary();});
       el.list.appendChild(b);

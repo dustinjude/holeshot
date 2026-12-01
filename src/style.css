@@ -43,8 +43,12 @@ body.live .sub{display:flex}
 .icon{pointer-events:auto;appearance:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(241,251,248,.55);
   background:rgba(var(--ink-rgb),.55);color:var(--foam);display:grid;place-items:center;cursor:pointer;padding:0}
 .icon svg{width:16px;height:16px;display:block}
-.gaps{display:grid;gap:4px;font:600 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--foam);
-  text-shadow:0 1px 0 rgba(var(--ink-rgb),.8);font-variant-numeric:tabular-nums}
+.gaps{display:grid;gap:5px;font:700 17px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--foam);
+  font-variant-numeric:tabular-nums}
+.gaps span{justify-self:start;padding:5px 9px 4px;border-radius:4px;background:rgba(var(--ink-rgb),.62)}
+.gaps span:empty{display:none}
+.gaps .up{color:var(--go)}
+.gaps .dn{color:var(--red)}
 
 .banner{position:fixed;z-index:3;left:0;right:0;top:41%;display:grid;gap:8px;justify-items:center;text-align:center;pointer-events:none;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -59,6 +63,9 @@ body.live .sub{display:flex}
 .flash.on{opacity:1}
 .flash.big{font-size:120px}
 .flash.bad{color:var(--yellow)}
+/* a second, smaller line under a flash: the gap to the record race, green when ahead of it */
+.flash[data-d]::after{content:attr(data-d);display:block;margin-top:6px;font-size:26px;color:var(--go)}
+.flash.bad[data-d]::after{color:inherit}
 /* the Go flash is what you react to, often with the sound off, so it shows at once instead of fading in */
 .flash.now{transition:none}
 
