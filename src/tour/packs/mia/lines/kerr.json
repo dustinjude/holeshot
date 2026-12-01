@@ -253,7 +253,7 @@
      "r": "\"Everybody has a side. Sides are what I trade in.\""},
     {"t": "Turn the boat around", "tone": "cool", "fx": {"b": -2},
      "r": "He doesn't follow. He writes down which way you went."}]},
-  {"id": "kerr_door2", "in": "gyr_storm", "title": "Door two",
+  {"id": "kerr_door2", "in": "gyr_phone", "title": "Door two",
    "scene": [
     {"kind": "ring", "who": [["kerr", "flat"]]},
     {"kind": "phone", "who": [["kerr", "flat"]],
@@ -285,7 +285,7 @@
      "say": [["kerr", "Whatever happens on the water, you were working for me. That's in writing."]]}],
    "ch": [
     {"t": "\"And after?\"", "tone": "honest", "fx": {"t": 4},
-     "r": "\"A year out of the sport. Christmas with a chair empty. I'm sorry about the chair.\""},
+     "r": "\"Twelve months off the water. Christmas with a chair empty. I'm sorry about the chair.\""},
     {"t": "\"Just don't lose me.\"", "tone": "sweet", "fx": {"b": 3},
      "r": "\"I've lost cases. I've never lost a witness. I'm not starting with you.\""}]}
  ],
