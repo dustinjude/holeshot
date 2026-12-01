@@ -1391,7 +1391,7 @@
   },
   {
    "id": "brito_door1",
-   "in": "gyr_storm",
+   "in": "gyr_phone",
    "scene": [
     {
      "kind": "ring",

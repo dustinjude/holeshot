@@ -15,6 +15,13 @@
    "leg": "L0",
    "wd": 5,
    "slot": "n"
+  },
+  "livery": {
+   "hull": "#141518",
+   "trim": "#1c1e21",
+   "slash": "#1c1e21",
+   "plate": "#2a2c30",
+   "blank": true
   }
  },
  {
@@ -33,6 +40,13 @@
    "leg": "L0",
    "wd": 5,
    "slot": "n"
+  },
+  "livery": {
+   "hull": "#141518",
+   "trim": "#1c1e21",
+   "slash": "#1c1e21",
+   "plate": "#2a2c30",
+   "blank": true
   }
  },
  {
@@ -71,7 +85,8 @@
   "when": {
    "flag": "mia_boyd_freight",
    "rnd": 1
-  }
+  },
+  "perleg": 1
  },
  {
   "id": "mia_r_crewdebt",
@@ -89,7 +104,8 @@
    "debt": true,
    "noflag": "mia_boyd_freight",
    "rnd": 1
-  }
+  },
+  "perleg": 1
  },
  {
   "id": "mia_r_pickup",
