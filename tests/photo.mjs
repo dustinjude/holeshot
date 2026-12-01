@@ -10,7 +10,8 @@
 // a time, a pause after a failure, nothing asked while the story is hidden; the Photos/Drawn switch; the wall, with
 // Approve and Reject only once the pin token is typed, and the token sent only as x-pin-token to /api/tour-art-pin; and,
 // with the real service worker, pictures kept offline in tour-art-1 and pruned for a town you have left, keeping a
-// follower's, an hv_ holder's and epi.json's. It never reaches the network, so it says nothing about the real pictures.
+// follower's, an hv_ holder's and epi.json's. Every request off localhost is refused (the page's web fonts are the only
+// ones allowed to have been tried), so it says nothing about the real pictures.
 //   node tests/photo.mjs        (CHROME=/path/to/chrome to choose the browser; PHOTO_PORT=8792 for another port)
 import {chromium} from 'playwright';
 import {execFileSync, execSync} from 'node:child_process';
@@ -49,7 +50,9 @@ const CAT = {};
 for (const f of readdirSync(join(TMP, 'lib', 'catalog'))) if (f !== 'index.json') CAT[f.replace('.json', '')] = JSON.parse(readFileSync(join(TMP, 'lib', 'catalog', f), 'utf8'));
 const ALL = Object.assign({}, ...Object.values(CAT));
 const scope = c => Object.keys(Object.assign({}, CAT[c] || {}, CAT.tr, CAT.mia, CAT.epi));
-const tagFor = k => createHash('sha256').update(k).digest('hex').slice(0, 10);
+// A salt gives a picture a new tag, as a remake would, so a test can show it at addresses the page has never loaded.
+const SALT = {};
+const tagFor = k => createHash('sha256').update(k + (SALT[k] || '')).digest('hex').slice(0, 10);
 const TOKEN = 'pin-token-for-the-test-0123456789';
 const A = {on: true, ready: {}, busy: new Set(), gone: [], hold: new Set(), slow: 700, make: 202, nocdn: false, dead: new Set(), peak: 0,
   held: new Set(), posts: [], lists: [], cdn: [], raw: [], pins: {}, rejects: {}, pinPosts: [], reqs: []};
@@ -118,11 +121,18 @@ await new Promise(ok => server.listen(PORT, ok));
 const busy = () => { try { execSync("pgrep -x 'chrome|chromium|chromium-browse|headless_shell|chrome-headless'", {stdio: 'pipe'}); return true; } catch { return false; } };
 for (let i = 0; busy() && i < 120; i++) { if (!i) log('waiting for another headless Chrome to finish'); await sleep(5000); }
 const exe = process.env.CHROME || (existsSync(chromium.executablePath()) ? undefined : '/opt/pw-browsers/chromium_headless_shell');
+// Nothing off this machine: no proxy, every host but localhost unresolvable, and every request off localhost refused and
+// written down (EXT), so the end can check that only the page's web fonts were tried.
 const browser = await chromium.launch({executablePath: exe,
-  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])]});
+  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost',
+    ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])]});
 const URL0 = `http://localhost:${PORT}/`;
+const EXT = new Set();
+const local = u => { try { return ['localhost', '127.0.0.1'].includes(new URL(u).hostname) || /^(data|blob|about):/.test(u); } catch { return true; } };
 async function newPage(o = {}) {
   const ctx = await browser.newContext({viewport: {width: 440, height: 956}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: o.sw ? 'allow' : 'block'});
+  await ctx.route('**/*', r => { const u = r.request().url(); if (local(u)) return r.continue(); EXT.add(u); return r.abort('blockedbyclient'); });
+  ctx.on('request', r => { if (!local(r.url())) EXT.add(r.url()); });
   await ctx.addInitScript(adult => { window.__tourTest = 1; Math.random = () => 0.42; if (adult) try { localStorage.setItem('tour.adult', '1'); } catch (e) {} }, !!o.adult);
   const page = await ctx.newPage();
   page.setDefaultTimeout(20000);
@@ -149,7 +159,9 @@ const shown = page => Q(page, ({m, open}) => {
   const lay = m.querySelector('.cpic .layer:not(.old)'), img = lay && lay.querySelector('img[data-art]');
   return {key: img ? img.dataset.art : 'drawn', on: !!img && img.classList.contains('on') && img.naturalWidth > 0, src: img ? img.getAttribute('src') : '',
     layer: lay ? lay.dataset.key : '', svg: !!(lay && lay.querySelector('svg.kart')), chips: !!m.querySelector('.cpic .chips'), kchip: !!(lay && lay.querySelector('.kchip')),
-    vc: (() => { const f = m.querySelector('.vcface .face img'); return f ? f.dataset.art : ''; })(), html: lay ? lay.innerHTML.length : 0};
+    vc: (() => { const f = m.querySelector('.vcface .face img'); return f ? f.dataset.art : ''; })(), html: lay ? lay.innerHTML.length : 0,
+    chipWho: [...m.querySelectorAll('.cpic .chips > span > b')].map(b => b.textContent),
+    blur: (() => { const b = lay && lay.querySelector('.blur'); if (!b) return ''; const i = b.querySelector('img[data-art]'); return i ? i.dataset.art : b.querySelector('svg.kart') ? 'drawn' : '?'; })()};
 });
 // Plays one panel in the sheet and waits for its picture to settle.
 async function play(page, pn, wait = 400) {
@@ -205,6 +217,17 @@ try {
   await Q(page, ({t}) => { t.S.sl = 2; t.S.at = 'club'; t.S.cast.marin = 'm'; });
   s = await play(page, {bg: 'club', who: [['marin', 'flat']], say: [['marin', 'Late.']]});
   check(s.key === marinKit(2, 'mia-club-night', 'flat', 'm'), 'at night at the club the night row\'s kit shows', JSON.stringify(s));
+  // a text: the thread over the sender's kit where they are now (marin is at Bay 7 in the morning), drawn until it exists
+  await Q(page, ({t}) => { t.S.sl = 0; t.S.at = 'club'; t.S.cast.marin = 'm'; });
+  const where = await Q(page, ({t}) => t.HOOK.where('marin'));
+  const txt = {kind: 'phone', who: [['marin', 'flat']], say: [['marin', 'You up?']]}, kitK = marinKit(1, 'mia-bay7-day', 'flat', 'm');
+  s = await play(page, txt);
+  check(where === 'bay7' && s.blur === kitK, 'a text is drawn over the sender\'s kit where they are now, blurred (marin, Bay 7)', JSON.stringify([where, s.blur]));
+  unready(kitK); A.hold.add(kitK); await relist(page, 'mia');
+  s = await play(page, txt);
+  check(s.blur === 'drawn', 'with the kit not made yet the thread is over the drawing of that place', JSON.stringify(s.blur));
+  release();
+  check(!!await until(async () => { const v = await shown(page); return v && v.blur === kitK; }), 'and the kit dissolves in behind the thread when it is made', JSON.stringify(await shown(page)));
   // a real greeting goes the same way
   await closeAll(page);
   await Q(page, ({t}) => { t.S.sl = 0; t.S.at = 'bay7'; t.pp('marin').mood = 'flat'; t.talkTo('marin'); });
@@ -238,9 +261,38 @@ try {
   await Q(page, ({t}) => { t.S.cast.noa = 'w'; t.S.cast.vela = 'w'; });
   s = await play(page, b1);
   check(s.key === pic['noa:w,vela:w'], 'the designed casting shows the designed picture', JSON.stringify(s));
+  // a mixed casting whose establishing shot is the place itself: the place photo with the panel's people as face chips
+  const nm = await Q(page, ({t}) => t.P.noa.n);
   await Q(page, ({t}) => { t.S.cast.noa = 'm'; t.S.cast.vela = 'w'; });
+  A.hold.add(pic['noa:m,vela:w']);
   s = await play(page, b1);
-  check(!X.includes(s.key) || s.key === alt['noa:m,vela:w'], 'a mixed casting never shows the designed casting\'s own picture', JSON.stringify(s));
+  check(alt['noa:m,vela:w'] === 'tr-meeting-day' && s.key === 'tr-meeting-day' && s.chips && s.chipWho.join() === nm && !X.includes(s.key),
+    'a mixed casting with no picture of its own shows the place photo with the panel\'s people as face chips, never the designed casting\'s', JSON.stringify(s));
+  release();
+  const own2 = await until(async () => { const v = await shown(page); return v && v.key === pic['noa:m,vela:w'] && v.on ? v : null; }, 20000);
+  check(!!own2 && !own2.chips, 'its own picture dissolves in over the place photo, and the face chips go with the place photo', JSON.stringify(await shown(page)));
+  // a one-casting chain's first panel: its establishing shot is the place (kel-quay-night), so the chips go over it
+  const b0 = await page.evaluate(() => window.CITY.t.PK.kel.lines.noa.beats[0].scene[0]);
+  ready('kel-quay-night'); A.hold.add(b0.pic['noa:m']); await relist(page, 'kel');
+  await Q(page, ({t}) => { t.S.cast.noa = 'm'; });
+  s = await play(page, b0);
+  check(b0.alt['noa:m'] === 'kel-quay-night' && s.key === 'kel-quay-night' && s.chips && s.chipWho.join() === nm,
+    'a panel whose establishing shot is the place photo carries face chips (noa at the quay)', JSON.stringify(s));
+  await closeAll(page); release(); await sleep(1000);
+
+  // the open scene's pictures are asked for first, even after a tap's render re-ranks the everyday ones
+  await until(() => page.evaluate(() => !Object.keys(window.__tourPhoto.ART.fly).length), 30000);
+  const sceneP = await page.evaluate(() => [2, 3].map(i => window.CITY.t.PK.kel.lines.noa.beats[i].scene[0]));
+  const sceneK = new Set(sceneP.flatMap(p => [p.pic['noa:m'], p.alt['noa:m']]).concat(['kel-noa-m-up', 'kel-noa-m-flat']));
+  unready(sceneP.map(p => p.pic['noa:m'])); for (const k of sceneK) A.hold.add(k); await relist(page, 'kel');
+  const n9 = A.posts.length;
+  await page.evaluate(ps => { const ph = window.__tourPhoto, t = window.CITY.t; ph.ART.pause = Date.now() + 1e9;
+    t.cut('Scene', ps, [['Go on', 0]], {src: 'photo-tier'}); t.render(); ph.artFrame(); ph.ART.pause = 0; ph.artFrame(); }, sceneP);
+  await until(() => A.posts.length >= n9 + 2, 5000);
+  const first = A.posts.slice(n9, n9 + 2);
+  check(first.length === 2 && first.every(k => sceneK.has(k)) && first.includes(sceneP[0].pic['noa:m']),
+    'the open scene\'s pictures are asked for before the everyday ones, even after a render', JSON.stringify(first));
+  await closeAll(page); release(); await sleep(1000);
 
   // a call from someone who is not a ♥ role: their anchor in the call's mood
   ready('kel-tavi-down', 'kel-tavi-flat'); await relist(page, 'kel');
@@ -267,7 +319,8 @@ try {
   check(s.key === 'kel-cafe-day' && s.on, 'once the place photo exists it replaces the drawing', JSON.stringify(s));
 
   // fallbacks: the CDN down means the original; a picture that will not load at all means the drawing
-  A.nocdn = true; ready('kel-strand-day'); await relist(page, 'kel');
+  // (at a new tag: the everyday asking may have made and shown it through the CDN already)
+  A.nocdn = true; SALT['kel-strand-day'] = 'raw'; ready('kel-strand-day'); await relist(page, 'kel');
   s = await play(page, {bg: 'strand', who: [], cap: 'Sand.'}, 900);
   check(s.key === 'kel-strand-day' && s.on && s.src === `/api/tour-art/${tagFor('kel-strand-day')}/kel-strand-day` && A.raw.includes('kel-strand-day'), 'with the Image CDN failing, the picture as made is shown', JSON.stringify(s));
   A.nocdn = false; A.dead.add('kel-hotel-day'); ready('kel-hotel-day'); await relist(page, 'kel');
@@ -276,13 +329,22 @@ try {
 
   // asking: two at a time; nothing while the story is hidden; a pause after a failure
   check(A.peak <= 2 && A.posts.length > 0, `pictures are asked for two at a time (most at once: ${A.peak}, asks: ${A.posts.length})`);
+  // a picture being made as the story is hidden: the server is not polled for it until the story is back
+  unready('kel-cafe-night'); A.hold.add('kel-cafe-night');
+  await page.evaluate(() => { window.__tourPhoto.ART.pause = 0; window.CITY.t.HOOK.artMay('kel-cafe-night'); });
+  await until(() => A.posts.includes('kel-cafe-night'), 8000);
   await page.evaluate(() => window.CITY.leave());
-  const n0 = A.posts.length;
+  const lists = () => A.reqs.filter(r => r.method === 'GET' && r.url.startsWith('/api/tour-art?')).length;
+  await sleep(300);
+  const l0 = lists(), n0 = A.posts.length;
   unready('kel-bar-night'); A.hold.add('kel-bar-night');
   await page.evaluate(() => { const ph = window.__tourPhoto; ph.ART.pause = 0; window.CITY.t.HOOK.artMay('kel-bar-night'); });
   await sleep(1200);
   check(A.posts.length === n0, 'nothing is asked for while the story is hidden (free play or a race)', A.posts.slice(n0).join(','));
+  await sleep(5000);
+  check(lists() === l0, 'and the server is not polled for pictures being made while it is hidden', String(lists() - l0));
   await page.evaluate(() => window.CITY.enter());
+  check(!!await until(() => lists() > l0, 10000), 'polling starts again when the story is back');
   await closeAll(page);
   release(); await sleep(1000); await relist(page, 'kel');
   await until(() => page.evaluate(() => !Object.keys(window.__tourPhoto.ART.fly).length), 30000);
@@ -380,6 +442,8 @@ try {
     check(dropK.every(k => !have.includes(k)), 'the rest of the town\'s pictures are pruned from the cache', JSON.stringify(have.filter(k => dropK.includes(k))));
   }
   await p2.context().close();
+  const ext = [...EXT];
+  check(ext.every(u => /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)), `nothing but the page's web fonts was asked for off this machine (${ext.length} refused)`, ext.join(' '));
 } catch (e) {
   check(false, 'the test ran to the end', e.stack || String(e));
 } finally {
