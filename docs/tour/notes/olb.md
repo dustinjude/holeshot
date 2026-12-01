@@ -24,7 +24,7 @@ Drinks are served at `corso`, `lantern`, `tender`. Date plans: `olb_freedive` (c
 | wd4 e | **left free** | — | Vale's `vale_render` at the cove (Miami writer) |
 | wd4 n (fixed, `!twist`) | `olb_oneam` | marta | watch (`olb_watched`, t +6) · tell Quinn (`olb_quinn_clip`) · leave it |
 | wd5 e (fixed hub, slots ["e"], max 1) | `olb_party` hub opening | bastianu | one conversation: Lux `lux_olbia`, Nour `nour_buyers`, Camille `camille_teamorders` (tr), Venturi `aurelio_stern` (aurelio, only if no answer given), the chef `margaux_galley` (bastianu file, k margaux) |
-| wd5 n (fixed, `!set`) | `olb_show` | bastianu | the show, fx `show:"olb_show"`, `cue:"marlo_log"`: Marlo's bridge scene (Miami writer, same slot, not fixed) always follows. Engine's ruling, 1 Dec |
+| wd5 n (fixed, `!set`) | `olb_show` | bastianu | the show, fx `show:"olb_lantern_set"` (defined in city.json `shows`), `cue:"marlo_log"`: Marlo's bridge scene (Miami writer, same slot, not fixed) always follows. Engine's ruling, 1 Dec |
 | wd5 n (text) | `aurelio_t_midnight` | aurelio | if still no answer after the party |
 | wd6 e | **left free** | — | Nour's `nour_riser` (press seam) |
 | wd6 n (offered, cove at dusk) | `andrea_big` | andrea | kiss at the cove; overnight at spark 55+ |

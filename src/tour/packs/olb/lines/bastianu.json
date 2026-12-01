@@ -809,7 +809,7 @@
    "at": "lantern",
    "title": "Your set on the Lantern",
    "fx": {
-    "show": "olb_show",
+    "show": "olb_lantern_set",
     "cue": "marlo_log"
    },
    "scene": [

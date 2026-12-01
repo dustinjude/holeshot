@@ -339,7 +339,7 @@
   "check": true
  },
  "shows": {
-  "olb_show": {
+  "olb_lantern_set": {
    "label": "Your set on the Lantern's aft deck",
    "at": "lantern",
    "pay": [
