@@ -15,8 +15,13 @@
     "test:photo": "node tests/photo.mjs",
     "test:lines": "node tools/pack-check.mjs --stats",
     "test:packcheck": "node tests/packs-fixture/run.mjs",
-    "test:art:old": "node tests/art.mjs",
-    "test:talk:old": "node tests/talk.mjs"
+    "test:kernel": "node tests/kernel.mjs",
+    "test:packs": "node tests/packs.mjs",
+    "test:tour": "node tests/tour.mjs",
+    "test:love": "node tests/love.mjs",
+    "test:art:old": "node tests/art-old.mjs",
+    "test:talk:old": "node tests/talk-old.mjs",
+    "test:cloud": "node tests/cloud.mjs"
   },
   "engines": {
     "node": ">=22"

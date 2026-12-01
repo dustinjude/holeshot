@@ -1,7 +1,16 @@
 // Holeshot: Plate One, the story side. One closure of its own, built to js/tour.js, so its names stay out of the racing
 // game's scope. It reaches the racing only through window.HS (src/game/bridge.js). The page supplies <div id="tour"> and
-// <template id="tourT">. build.mjs joins each part of the story into this file at its own //@name line.
-// For now it is a stub: the adults-only gate, then a title screen with Free play.
+// <template id="tourT">. build.mjs joins each part of the story into this file at its own //@name line, in the order of
+// docs/tour/tech.md 1.3, so every part shares one scope.
+//
+// This file is the kernel's frame: the save S, the content tables the packs fill, the dialog queue (modal and draw),
+// render, the click router, did1, the adults-only gate and the window.CITY contract with the racing page.
+//
+// How later parts plug in. The kernel calls what a later package owns through HOOK (below), the event table EV
+// (events.js), the condition and effect tables WHEN and FX (folk.js), the seam table SEAM and the hook lists DAY_HOOKS and
+// SLOT_HOOKS (clock.js). Each has a working stand-in, so the kernel plays on its own; a package replaces an entry by
+// assigning it (HOOK.cut=playCut, FX.sp=sparkFx, EV.leak=confront, SEAM.moto1=motoOne), never by redefining a kernel
+// function. A later file joins in by turning its placeholder line below into a marker line (drop the note in brackets).
 (()=>{
 const host=document.getElementById("tour"),root=host.attachShadow({mode:"open"});
 root.appendChild(document.getElementById("tourT").content.cloneNode(true));
@@ -10,28 +19,3038 @@ const $=id=>root.getElementById(id);
 // The hash of every content pack, filled in by the build, so a changed pack is fetched fresh.
 const PACKV={"tr":"f71cbfb32b","mia":"690c22b866","epi":"d839d2d9ee"};
 
-// Saved settings go through try/catch, because localStorage can throw in a private window or with site data blocked.
+// Saved settings and the save go through try/catch, because localStorage can throw in a private window or with site data
+// blocked. The game is still playable then; it just forgets.
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const adult=()=>load("tour.adult")==="1";
+const KEY="tour1";
 
-// One screen at a time: the gate until the player has said they are an adult, the title screen after.
-function show(){$("gate").hidden=adult();$("home").hidden=!adult();}
+// Small helpers every part uses.
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),r=()=>Math.random(),pick=a=>a[Math.floor(r()*a.length)];
+const arr=x=>x==null?[]:Array.isArray(x)?x:[x],inr=(v,a)=>Array.isArray(a)?a.includes(v):v===a;
+const $$=n=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+
+// ---------- content ----------
+// T is tour.json. PK holds every loaded pack by code; EPI is packs/epi.json (always loaded). P is everyone loaded, each
+// with c, the pack they belong to; LN their lines. L, ACTS, DATES and STREET are the current town's tables, and SETS the
+// travel sets from tr. folk.js rebuilds its indexes (index()) whenever a pack comes or goes.
+let T=null,EPI=null,CITY0={},L={},ACTS=[],DATES={},STREET=[],SETS={};
+const PK={},P={},LN={};
+let READY=0,BUSY=0;
+
+// What later packages plug in, with the kernel's stand-ins. Each entry says who replaces it.
+const HOOK={
+  cut:(t,panels,end,o)=>cut0(t,panels,end,o),   // K4 cut.js: the cutscene player (tech 4.11)
+  draw:(t,x,ch,o)=>draw0(t,x,ch,o),             // K4: draws one dialog
+  shut:()=>{const m=$("kmodal");if(m)m.hidden=true},
+  isOpen:()=>{const m=$("kmodal");return !!m&&!m.hidden},
+  render:()=>here0(),                           // K4 ui.js: the five tabs and the top bar
+  toast:list=>{TOAST=list;if(S&&S.made&&READY)HOOK.render()},   // K4: the pop-ups after a tap
+  tok:(s,k)=>tok0(s,k),                         // K3 tokens.js: pronoun and player tokens, as plain text (callers escape)
+  castOf:k=>cast0(k),                           // K3 people.js: castings
+  where:k=>where0(k),present:at=>present0(at),inTown:k=>inTown0(k),   // K3 people.js (stand-ins in folk.js)
+  resolve:x=>resolve0(x),                       // K2 road.js: @role, @shop, <c>:<place> and travel sets to a place
+  legCheck:()=>legCheck0(),                     // K2 road.js: departure, gaps, charges, packIn (tech 4.4)
+  packIn:c=>packIn0(c),                         // K2 road.js
+  ride:(spec,done)=>{log("(A ride: "+(spec&&spec.mode||"practice")+". The racing joins the story with race.js.)");done&&done()},   // K5
+  tone:(k,tone)=>tone0(k,tone),                 // K3 love.js: what a tone does to spark
+  heartOk:(k,c)=>heartOk0(k,c),                 // K3 love.js: whether a ♥ choice shows
+  talk:null,                                    // K8 talk.js: "Say something in your own words"
+};
+
+// ---------- the save ----------
+// tech 4.1. pp(k) is made on first use, so people from packs loaded later get a record when they are first touched.
+// The kernel adds: hub (a hub in progress), sst (the last slot whose hooks ran), drunk (drink chosen tonight), hap (today's
+// local happening), owed (a fixed slot whose choice is made but whose scene is not over), d0 (the morning snapshot), hearts (♥ choices made today), aseq (the absolute slot count).
+const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c:"mia",from:"2026-11-01"};return {v:1,seed:Math.floor(r()*1e9),made:0,
+  me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#1b5fd1",trim:"#f5c518",slash:"#ffffff",plate:"#ffffff",gear:["#1b5fd1","#f5c518"]},eye:"everyone"},
+  dn:dnOf(g.from),sl:0,li:0,leg:g.id,c:g.c,wd:1,at:"",lodge:"home",ph:"home",
+  en:80,mood:60,sk:{ride:0,wrench:0,charm:0,fit:0,flow:0},hung:0,banged:0,wear:0,spare:0,rental:0,
+  // credit: what a charge could not take from clean money (road.js, HOOK.pay); money.js (K6) settles it.
+  cash:st.cash!=null?st.cash:6200,credit:0,dirty:0,debt:{boyd:0,fav:0,since:null,vos:0},roof:0,wash:{},claims:[],bay7Due:0,parts:[],c14:0,
+  heat:0,lheat:{},desc:null,case:0,pin:null,impound:0,
+  fol:st.fol!=null?st.fol:2400,clip:null,clips:[],press:[],ep:[],spm:st.spm!=null?st.spm:50,spon:{},mus:{rep:0,tracks:[],label:"",shows:[]},
+  rv:{},res:{},tab:{},seq:0,edge:[],rform:{},fear:{},band:null,bets:[],
+  pp:{},cast:{},f:{},bt:{},se:{},sec:[],ult:[],prom:[],inbox:[],calls:[],keeps:[],cards:[],side:"",
+  adr:0,fly:{},trav:"",hv:[],visited:[],bl:[],log:[],pend:[],cut:null,irq:0,over:0,fin:null,seen1:{},
+  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[]}};
+let S=null;
+function loadSave(){
+  try{const o=JSON.parse(load(KEY));if(o&&o.v===1){const f=fresh();for(const k in o)f[k]=o[k];return f}}catch(e){}
+  return null;
+}
+const save=()=>{if(S)store(KEY,JSON.stringify(S))};
+// A person who starts with history (people.json start:{b,t,hid}, e.g. an ex) starts from those meters instead.
+const st0=k=>(P[k]&&P[k].start)||{};
+const mkp=k=>({b:st0(k).b??5,t:st0(k).t??50,cap:100,met:0,seen:-1,mood:"flat",sp:(P[k]&&P[k].sp0)||0,jl:0,wo:0,st:0,excl:0,hid:st0(k).hid??0,trav:0,taken:0,cx:-1,
+  bid:[0,0],lied:0,told:0,prom:null,ult:null,wait:null,cs:[],dv:[],gl:-1,chat:-1,know:0,mem:[],scar:0,epi:null});
+const pp=k=>S.pp[k]||(S.pp[k]=mkp(k));
+const log=t=>{S.log.unshift({d:S.dn,s:S.sl,x:String(t)});S.log.length=Math.min(S.log.length,60)};
+// The backlog (tech 4.11): what a skipped scene was about, kept to 200 lines.
+const blog=t=>{S.bl.push(String(t));if(S.bl.length>200)S.bl.splice(0,S.bl.length-200)};
+
+// ---------- packs ----------
+// A pack is fetched from packs/<c>.json (the service worker has it offline), with its build hash so a changed pack is never
+// served stale. packAdd registers what it holds; town(c) makes it the current town. K2's packIn builds on these.
+async function getJSON(u){const res=await fetch(u);if(!res.ok)throw new Error(u+" "+res.status);return res.json()}
+async function packGet(c){
+  if(PK[c])return PK[c];
+  const v=PACKV&&PACKV[c];
+  const b=await getJSON("packs/"+c+".json"+(v?"?v="+v:""));
+  packAdd(c,b);return b;
+}
+function packAdd(c,b){
+  PK[c]=b;
+  if(c==="epi")EPI=b;
+  else{for(const [id,p] of Object.entries(b.people||{}))P[id]=Object.assign({},p,{id,c});
+    for(const [id,l] of Object.entries(b.lines||{}))LN[id]=l;
+    if(c==="tr")SETS=b.sets||{}}
+  index();
+}
+// Drops a town's people and lines, keeping their saved records. K2 keeps followers and hv_ holders (tech 4.4).
+function packDrop(c,keep=[]){
+  for(const id in P)if(P[id].c===c&&!keep.includes(id)){delete P[id];delete LN[id]}
+  delete PK[c];index();
+}
+function town(c){
+  const b=PK[c]||{};CITY0=b.city||{};L=CITY0.places||{};ACTS=arr(CITY0.acts);
+  DATES=Object.assign({},c==="mia"&&b.plans||{},CITY0.dates||{});STREET=arr(b.street);
+  if(CITY0.accent)host.style.setProperty("--accent",CITY0.accent);
+  if(!L[S.at])S.at=placeOf("stay")||Object.keys(L)[0]||"";
+  if(!S.visited.includes(c))S.visited.push(c);
+}
+async function packIn0(c){await packGet(c);town(c)}
+
+// ---------- dialogs ----------
+// One dialog at a time; anything asked for while one is open waits in MQ. lock clears the queue (a scene that must play
+// next). o, when given, is a picture panel (tech 4.11). A choice is [label, what it does, disabled].
+let MQ=[],TOAST=[],XA=[],AA=[];
+const open=()=>HOOK.isOpen();
+function modal(t,x,ch,lock,o){
+  if(S&&S.over&&!lock)return;
+  if(lock)MQ=[];else if(open()){MQ.push([t,x,ch,o]);return}
+  draw(t,x,ch,o);
+}
+function draw(t,x,ch,o){modal.cur=[t,x,ch,o];modal.ch=ch||[];HOOK.draw(t,x,modal.ch,o)}
+// The kernel's own dialog, a stand-in until K4's screens: a title, the panel's place and shot as words, the text, buttons.
+function draw0(t,x,ch,o){
+  let m=$("kmodal");
+  if(!m){m=document.createElement("div");m.id="kmodal";m.className="kmodal";m.setAttribute("role","dialog");$("app").appendChild(m)}
+  const pic=o&&o.bg?`<p class="kpic">${esc(o.bg==="black"?"":placeName(o.bg))}${o.kind&&o.kind!=="photo"?" · "+esc(o.kind):""}</p>`:"";
+  m.innerHTML=`<div class="ksheet"><h3>${esc(t)}</h3>${pic}<div class="kbody">${x||""}</div><div class="kacts">${ch.map((c,i)=>`<button type="button" class="alt" data-ch="${i}"${c[2]?" disabled":""}>${esc(c[0])}</button>`).join("")}</div></div>`;
+  m.hidden=false;
+}
+// The words of a panel, its variant chosen (tech 2.5 v), tokens filled, then escaped. HOOK.tok returns plain text, and
+// everything it returns is escaped here afterwards, so a token's expansion (the player's name, a town's name) can never
+// carry markup into the page, whoever writes tok.
+function panelText(pn,k){
+  pn=vary(pn,k);const t=[];
+  if(pn.cap)t.push(`<p class="cap">${esc(HOOK.tok(pn.cap,k))}</p>`);
+  for(const [w,x] of arr(pn.say))t.push(`<p class="say"><b>${esc(w==="you"?"You":P[w]?P[w].n:w)}</b> ${esc(HOOK.tok(x,k))}</p>`);
+  return t.join("");
+}
+function vary(pn,k){
+  for(const v of arr(pn.v))if(whenOk(k,v.when)){const o=Object.assign({},pn);if(v.cap!=null)o.cap=v.cap;if(v.say!=null)o.say=v.say;return o}
+  return pn;
+}
+// Plays panels one dialog each, with Skip and Next; the last carries the choices (end), or a single "Go on". S.cut keeps
+// the scene and panel so K4 can resume it after a reload. Skip writes o.summary to the backlog.
+function cut(t,panels,end,o){return HOOK.cut(t,panels,end,o||{})}
+function cut0(t,panels,end,o){
+  panels=arr(panels).filter(Boolean);
+  const fin=end&&end.length?end:[["Go on",0]];
+  if(!panels.length){modal(t,"",fin,o.lock);return}
+  const run=i=>{const pn=panels[i],last=i===panels.length-1,k=pn._k||o.k||null;
+    S.cut={src:o.src||t,i};
+    const ch=last?fin.map(c=>[c[0],()=>{S.cut=null;c[1]&&c[1]()},c[2]]):[["Skip",()=>{if(o.summary)blog(o.summary);run(panels.length-1)}],["Next",()=>run(i+1)]];
+    modal(t,panelText(pn,k),ch,i===0&&o.lock,pn)};
+  run(0);
+}
+const placeName=x=>{const at=String(x).split(":").pop();return (L[at]&&L[at].n)||(SETS[at]&&SETS[at].n)||at};
+
+// ---------- the screen ----------
+// render runs the pending events while no dialog is open (tech 4.10), saves, and draws. The kernel's stand-in screen is
+// Here only: the clock, the Next line, who is here, what you can do, where you can go, "Skip to …" and Free play.
+let GL=null;
+function render(){
+  if(!READY||!S){show();return}
+  while(!open()&&!S.over&&!BUSY&&S.pend.length)dispatch(S.pend.shift());
+  save();GL=null;if(S.made)HOOK.render();show();
+}
+function here0(){
+  let v=$("kview");
+  if(!v){v=document.createElement("section");v.id="kview";v.className="scr";$("app").appendChild(v)}
+  XA=[];AA=[];
+  const x=fn=>(XA.push(fn),XA.length-1);
+  const g=leg(),nf=nextFixed(),here=HOOK.present(S.at);
+  const b=(lab,attr,dis)=>`<button type="button" class="alt" ${attr}${dis?" disabled":""}>${esc(lab)}</button>`;
+  const h=[`<p class="eyebrow">${esc(clockLine())}</p>`,`<p class="kline">${esc($$(S.cash))} · energy ${Math.round(S.en)}</p>`];
+  if(BUSY){h.push(`<p class="lede">On the way…</p>`);v.innerHTML=h.join("");return}
+  if(nf)h.push(`<p class="kline">Next: ${esc(nf.label)}${g&&g.kind==="race"?" · "+daysToLine()+" days to the line":""}</p>`);
+  if(S.log[0])h.push(`<p class="lede">${esc(S.log[0].x)}</p>`);
+  if(TOAST.length)h.push(`<p class="kline">${esc(TOAST.join(" · "))}</p>`);
+  for(const k of here)h.push(b("Talk to "+P[k].n,`data-who="${k}"`));
+  for(const a of placeActs(S.at)){AA.push(a);h.push(b(a.label+(a.sub?" · "+a.sub:""),`data-a="${AA.length-1}"`,!a.ok))}
+  h.push(b("Rest",`data-x="${x(()=>rest())}"`));
+  for(const m of S.inbox)if(TEXTS[m.id])h.push(b("Text from "+(P[TEXTS[m.id].k]||{n:"?"}).n,`data-x="${x(()=>showText(m.id))}"`));
+  if(nf)h.push(b("Skip to "+nf.label,`data-x="${x(()=>skipTo())}"`));
+  for(const id in L)if(id!==S.at)h.push(b("Go to "+L[id].n,`data-go="${id}"`));
+  h.push(`<button type="button" class="alt" id="free">Free play</button>`);
+  v.innerHTML=h.join("");
+}
+// One screen at a time: the gate until the player has said they are an adult, the title screen until a season is
+// running, the story after.
+function show(){
+  const on=adult(),live=on&&READY&&S&&S.made;
+  $("gate").hidden=on;$("home").hidden=!on||!!live;
+  const v=$("kview");if(v)v.hidden=!live;
+  let go=$("begin");
+  if(on&&!go){go=document.createElement("button");go.type="button";go.id="begin";go.className="go";$("free").before(go)}
+  if(go){go.hidden=!READY;go.textContent=S&&S.made?"Continue the season":"Start the season"}
+}
+// Every tap that does something is wrapped in a before and after snapshot, so what it changed can pop up (HOOK.toast).
+const snap=()=>{const o={cash:S.cash,dirty:S.dirty,en:Math.round(S.en),mood:Math.round(S.mood),heat:S.heat,fol:S.fol,pp:{}};
+  for(const k in S.pp)if(S.pp[k].met&&P[k])o.pp[k]=[Math.round(S.pp[k].b),Math.round(S.pp[k].t)];return o};
+function deltas(a,b){
+  const o=[],d=(n,x,y,f=String)=>{if(Math.round(y-x))o.push(n+" "+(y>x?"+":"")+f(Math.round(y-x)))};
+  d("Cash",a.cash,b.cash);d("Dirty",a.dirty,b.dirty);d("Energy",a.en,b.en);d("Mood",a.mood,b.mood);d("Heat",a.heat,b.heat);d("Followers",a.fol,b.fol);
+  for(const k in b.pp){const x=a.pp[k]||[b.pp[k][0],b.pp[k][1]];d(P[k].n+" bond",x[0],b.pp[k][0]);d(P[k].n+" trust",x[1],b.pp[k][1])}
+  return o;
+}
+const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()))};
+
+// ---------- taps ----------
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="adult"){store("tour.adult","1");return boot()}
+  if(t.id==="racing"||t.id==="free")return CITY.leave();
+  if(t.dataset.ch!=null){const f=modal.ch[+t.dataset.ch];if(!f||f[2])return;HOOK.shut();
+    return did1(()=>{f[1]&&f[1]();if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())})}
+  if(open()||!READY||BUSY)return;
+  if(t.id==="begin")return did1(begin);
+  if(t.dataset.go!=null)return did1(()=>go(t.dataset.go));
+  if(t.dataset.who!=null)return did1(()=>talkTo(t.dataset.who));
+  if(t.dataset.a!=null){const a=AA[+t.dataset.a];if(a&&a.ok)return did1(a.fn)}
+  if(t.dataset.x!=null){const f=XA[+t.dataset.x];if(f)return did1(f)}
+});
+
+// ---------- start ----------
+// The content loads after the gate: tour.json, the always-loaded packs (tr, mia, epi) and the town the save is in. If
+// the packs cannot be fetched, the title screen stays up with Free play.
+async function boot(){
+  show();if(READY||boot.on)return;boot.on=1;
+  try{
+    T=await getJSON("packs/tour.json");
+    for(const c of ["tr","mia","epi"])try{await packGet(c)}catch(e){}
+    S=loadSave()||fresh();
+    await HOOK.packIn(S.c).catch(()=>{});
+    READY=1;
+    if(HS&&HS.wallet)HS.wallet(()=>S.cash,v=>{S.cash=Math.max(0,Math.round(v));save()});
+    if(S.made)resume();
+  }catch(e){READY=0}
+  boot.on=0;render();
+}
+// After a reload: a slot whose fixed scene was cut short after its choice (S.owed) is finished, with any time its choice
+// passed; otherwise the slot starts again, and a fixed scene whose choice was never made plays again. K4 may resume the
+// scene's own panels from S.cut before this.
+function resume(){
+  const o=S.owed;
+  if(!o)return slotStart();
+  S.owed=null;S.cut=null;ADV.n=o.n||0;ADV.sleep=o.sleep||0;
+  log("The scene was cut short. The day goes on.");
+  afterScene(1);
+}
+// A new season starts on the first leg's first morning. K7's opening (open.js) takes over day 1 once it lands.
+function begin(){
+  if(!S.made){S.made=1;S.d0=snap();log("Day one of the season.");save();slotStart()}
+  else slotStart();
+}
 
 // The contract with the racing page (shell.js and bridge.js): while the story is on screen window.CITYON is true and the
 // race neither runs nor draws. leave() hides the story and shows free play's setup; enter() brings the story back, and is
 // what free play's "Back to the tour" button calls.
 const CITY=window.CITY={
-  enter(){HS.city(true);host.hidden=false;show();host.scrollTop=0;},
+  enter(){HS.city(true);host.hidden=false;render();host.scrollTop=0;},
   leave(){host.hidden=true;HS.city(false);}
 };
 
+// The kernel's own few styles, for its stand-in screen and dialog; K4's tour.css replaces them.
+{const st=document.createElement("style");st.textContent=`.kmodal{position:fixed;inset:0;display:grid;align-items:end;background:#000a;z-index:5}.kmodal[hidden]{display:none}
+.ksheet{max-width:560px;margin:0 auto;width:100%;background:var(--bg);border-top:2px solid var(--accent);padding:16px 16px max(16px,env(safe-area-inset-bottom,0px))}
+.ksheet h3{margin:0 0 8px;font:400 20px Bungee,sans-serif}.kpic{color:var(--mute);margin:0 0 8px;font-size:13px}.kline{margin:0 0 10px;color:var(--mute)}
+.kbody p{margin:0 0 10px}`;root.appendChild(st)}
+
+// ---------- the clock ----------
+// Joined into tour.js at //@clock (docs/tour/tech.md 4.2, 4.3). Time is days and slots. dn counts days since tour.json's
+// epoch (1 Nov 2026, a Sunday, so the weekday is dn % 7). A day has four slots, Morning, Afternoon, Evening and Night, at
+// the anchor hours 8, 13, 18 and 22; hours exist only for schedules and the light in photographs (S7).
+//
+// A slot starts (slotStart): its hooks run, then a fixed item plays if the week or a pack puts one there; otherwise it is a
+// free slot and Here offers the choices, with "Skip to …" naming the next fixed item. A slot ends (slotEnd) when what used
+// it is over: energy is charged, the game saves, the clock moves on, and after Night comes sleep and the daily hooks.
+// What uses a slot: talking to someone, a place action, a beat at a place, a date, a ride, resting. What does not: moving,
+// the phone, texts, tabs.
+
+const SL=()=>(T&&T.slots)||[["m","Morning",8],["a","Afternoon",13],["e","Evening",18],["n","Night",22]];
+const slotId=i=>SL()[i][0],slotName=i=>SL()[i][1],slotHour=i=>SL()[i][2];
+const slotIdx=s=>SL().findIndex(x=>x[0]===s);
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const dnOf=iso=>Math.round((Date.parse(iso+"T00:00:00Z")-Date.parse(((T&&T.epoch)||"2026-11-01")+"T00:00:00Z"))/864e5);
+const dow=(dn=S.dn)=>((dn%7)+7)%7;
+// The absolute slot, for comparing times across days.
+const now=()=>S.dn*SL().length+S.sl;
+const legs=()=>(T&&T.legs)||[];
+const leg=()=>legs()[S.li]||null;
+const legStart=g=>dnOf(g.from),legEndDn=g=>legStart(g)+(g.days||1)-1;
+const wdNow=()=>{const g=leg();return g?S.dn-legStart(g)+1:1};
+const hourNow=()=>slotHour(S.sl);
+// Energy a slot spends, and what resting gives back (GDD 5.2: a slot costs 5 to 25).
+const EN_SLOT=10,REST=15;
+
+// The round: a race leg's stop + 1; a Miami leg counts as the round before it (tech 2.7 rnd).
+function rnd(li=S.li){for(let i=li;i>=0;i--){const g=legs()[i];if(g&&g.kind==="race")return (g.stop||0)+1}return 0}
+// The week of a leg as seams {wd, slot, v, story}: the template, with a leg's own depart moving its depart seam.
+function seamsOf(g){
+  const w=((T&&T.weeks)||{})[g.week]||{},out=[];
+  for(const [k,v] of Object.entries(w)){const m=/^(\d+)([a-z])$/.exec(k);if(m&&typeof v==="string")out.push({wd:+m[1],slot:m[2],v,story:v[0]==="!"})}
+  if(g.depart){const d=g.depart,wd=d.wd!=null?d.wd:d.date?dnOf(d.date)-legStart(g)+1:null;
+    if(wd!=null){for(let i=out.length-1;i>=0;i--)if(out[i].v==="depart")out.splice(i,1);out.push({wd,slot:d.slot||"m",v:"depart",story:false})}}
+  return out;
+}
+const seamAt=(g,wd,s)=>seamsOf(g).find(x=>x.wd===wd&&x.slot===s)||null;
+// The first moto's day of a race leg, for the race-day phase and the days to the start line.
+function firstMotoWd(g){let w=null;for(const s of seamsOf(g))if(["moto1","moto3","moto","crown"].includes(s.v)&&(w==null||s.wd<w))w=s.wd;return w}
+function phase(){
+  const g=leg();if(!g)return "home";
+  if(g.kind==="epi")return "epi";
+  if(S.gapping)return "gap";
+  if(g.kind!=="race")return "home";
+  if(S.res[g.id]&&S.res[g.id].done)return "post";
+  const m=firstMotoWd(g);return m!=null&&S.wd>=m?"raceday":"week";
+}
+// Days to the next start line: the first moto of this race leg, or of the next one.
+function daysToLine(){
+  for(let i=S.li;i<legs().length;i++){const g=legs()[i];if(g.kind!=="race")continue;const m=firstMotoWd(g);if(m==null)continue;
+    const d=legStart(g)+m-1-S.dn;if(d>=0)return d}
+  return 0;
+}
+const clockLine=()=>{const g=leg();return DOW[dow()]+" · "+slotName(S.sl)+" · "+(CITY0.n||(g&&g.c)||"")};
+
+// ---------- hooks ----------
+// The daily hooks run in order after sleep (tech 4.3), the slot hooks at the start of every slot, including the slots that
+// "Skip to …" and passing time go through, so no clock is cheated. Each is {n, name, f}: a package adds its own with
+// dayHook(n, name, f), and a name already there is replaced. The kernel's own: heat decay (1, a stand-in K6 replaces),
+// mood drift (10), texts (11), folkDay (12) and the morning recap (13); calls ringing, the adrenaline window and haps.
+const DAY_HOOKS=[],SLOT_HOOKS=[];
+function hookAdd(list,n,name,f){const i=list.findIndex(h=>h.name===name);if(i>=0)list.splice(i,1);list.push({n,name,f});list.sort((a,b)=>a.n-b.n)}
+const dayHook=(n,name,f)=>hookAdd(DAY_HOOKS,n,name,f),slotHook=(n,name,f)=>hookAdd(SLOT_HOOKS,n,name,f);
+function slotHooks(){if(S.sst===now())return;S.sst=now();for(const h of SLOT_HOOKS){h.f();if(S.over)return}}
+function dayHooks(){for(const h of DAY_HOOKS){h.f();if(S.over)return}}
+dayHook(1,"heat",()=>{const R=(T.rules||{}).heat||{},d=R.decay||{},g=leg(),bars=lightBars();
+  S.heat=cl(S.heat-(S.c==="mia"?(bars>=3?d.miami3??1:d.miami??3):d.away??2))});
+dayHook(10,"mood",()=>{
+  S.mood=cl(S.mood+(S.mood<50?2:S.mood>50?-2:0));
+  for(const k in S.pp){const p=S.pp[k],ms=(P[k]&&P[k].moods)||["up","flat","flat","down"];if(p.mood!=="cold"||r()<.3)p.mood=pick(ms)}
+});
+dayHook(11,"texts",()=>{dawn();morning()});
+dayHook(12,"folk",()=>folkDay());
+dayHook(13,"recap",()=>pq("recap"));
+slotHook(1,"calls",()=>callsDue());
+slotHook(2,"adr",()=>{if(S.adr>0)S.adr--});
+slotHook(3,"hap",()=>{});
+
+// ---------- slots ----------
+// SEAM holds the engine seams of the week templates by name (ride, dawn, bay7, meeting, quali, practice, hosp, pre, moto1,
+// between, press, morning, moto2, moto, crown, moto3, moto4, depart): K5's race.js and K2's road.js fill it. A seam is
+// called with {g, wd, slot, v, done}, and calls done() when it is over. A seam with no handler plays a stand-in card.
+const SEAM={};
+const SEAMNAME={ride:"Ride the course",dawn:"The dawn ride",bay7:"Bay 7",meeting:"The riders' meeting",quali:"Qualifying",practice:"Practice",
+  hosp:"Sponsor hospitality",pre:"The pre-race beat",moto1:"Moto 1",between:"The pits",press:"The press scrum",morning:"Race morning",
+  moto2:"Moto 2",moto:"The Island Run",crown:"The Crown motos",moto3:"Moto 3",moto4:"Moto 4",depart:"The flight"};
+const slotKey=(g,wd,s)=>"#"+g.id+"|"+wd+"|"+s;
+let PLAY="";
+// The fixed item at a slot of the current leg: a hub still open, a fixed beat (its var group resolved), or the template's
+// seam. A slot whose fixed item has played is marked in S.bt, so a reload never plays it twice.
+function fixedAt(wd,sl){
+  const g=leg();if(!g)return null;
+  const s=slotId(sl),key=slotKey(g,wd,s);
+  if(S.bt[key]!=null)return null;
+  if(S.hub&&S.hub.dn===S.dn&&wd===wdNow()&&S.hub.slots.includes(s)&&S.hub.n<S.hub.max&&hubLeft().length)return {kind:"hub",key,b:BEAT[S.hub.id]};
+  const b=fixedBeat(g.id,wd,s);if(b)return {kind:b.hub?"hubopen":"beat",key,b};
+  const sm=seamAt(g,wd,s);if(sm)return {kind:"seam",key,v:sm.v,story:sm.story,g,wd,slot:s};
+  return null;
+}
+const fixedNow=()=>{const it=fixedAt(wdNow(),S.sl);return it&&it.key===PLAY?null:it};
+function fixedLabel(it){
+  if(it.kind==="seam")return SEAMNAME[it.v]||(it.story?it.v.slice(1):it.v);
+  return it.b.title||it.b.label||"the next scene";
+}
+function playFixed(it){
+  PLAY=it.key;
+  // The slot is marked filled as soon as a choice is made (playBeat's used), and S.owed says the slot is still to be
+  // spent: a reload in the middle of a choice's then panels finishes the slot (boot) instead of playing the seam again.
+  const done=()=>{S.bt[it.key]={d:S.dn,l:S.leg};S.owed=null;PLAY="";afterScene(1)};
+  if(it.kind==="beat")return playBeat(it.b,{fixed:1,done,key:it.key});
+  if(it.kind==="hubopen")return hubOpen(it.b,done,it.key);
+  if(it.kind==="hub")return hubMenu(done,it.key);
+  const f=SEAM[it.v];
+  if(f)return f({g:it.g,wd:it.wd,slot:it.slot,v:it.v,done});
+  // A seam nobody has built yet, or a story seam the pack has not filled: one card, so the week still runs.
+  const t=fixedLabel(it);
+  cut(t,[{kind:"card",cap:it.story?"(This story seam has no scene written yet.)":"("+t+" joins the story with a later package.)"}],[["Go on",done]],{src:it.key});
+}
+function slotStart(){
+  if(!READY||!S||S.over||BUSY)return false;
+  S.wd=wdNow();S.ph=phase();slotHooks();
+  const it=fixedNow();
+  if(it){playFixed(it);return true}
+  return false;
+}
+// Ends the slot: o.en is the energy it cost (negative gives energy back, as resting does).
+function slotEnd(o={}){
+  S.en=cl(S.en-(o.en!=null?o.en:EN_SLOT));
+  save();
+  S.sl++;
+  if(S.sl>=SL().length){S.sl=0;S.dn++;night()}
+  S.wd=wdNow();
+  HOOK.legCheck();
+  if(!BUSY&&!S.over){S.ph=phase();slotHooks()}
+}
+const next=o=>{slotEnd(o);slotStart()};
+// Sleep: energy back by the lodging tier, a drink last night is a hangover this morning, then the daily hooks.
+function night(){
+  const lo=((T.lodging||{})[S.lodge]||{}).en;S.en=cl(S.en+(lo!=null?lo:50));
+  S.hung=S.drunk?1:0;S.drunk=0;S.hearts={dn:S.dn,n:0};
+  dayHooks();
+}
+// Time passing inside a scene (the slots and sleep effects) waits in ADV until the scene is over, so nothing that happens
+// overnight lands before the rest of the scene. afterScene(used) then spends the scene's own slot (used) and ADV.
+const ADV={n:0,sleep:0};
+function afterScene(used){
+  const n=(used?1:0)+ADV.n,sl=ADV.sleep;ADV.n=0;ADV.sleep=0;
+  if(sl){if(used)slotEnd();sleepNow();return}
+  if(n)pass(n);
+}
+// n slots pass. It stops early at a fixed item, which then plays.
+function pass(n,o){for(let i=0;i<n;i++){slotEnd(o);if(BUSY||S.over||(i<n-1&&fixedNow()))break}slotStart()}
+// To the next morning, stopping at a fixed item on the way.
+function sleepNow(){let g=99;while(S.sl!==0&&g--){slotEnd({en:0});if(BUSY||S.over||fixedNow())break}slotStart()}
+// Resting spends the slot and gives energy back.
+const rest=()=>{log("You rest.");next({en:-REST})};
+
+// ---------- Skip to … ----------
+// The next fixed item in this leg, as {abs, label}. "Skip to …" spends every free slot before it as rest, taking no offers;
+// texts and calls still wait. It never skips past a promise due in between: it stops on that day and says why.
+function nextFixed(){
+  const g=leg();if(!g)return null;
+  // A departure after the leg's last day (L0's on wd6, L2's on 10 Jan after the gap) is still this leg's: look up to it.
+  // Skipping across the last day runs legCheck, which plays L2's gap on the way (road.js).
+  const dep=seamsOf(g).find(x=>x.v==="depart");
+  const n=SL().length,end=(Math.max(legEndDn(g),dep?legStart(g)+dep.wd-1:-1)+1)*n;
+  for(let a=now()+1;a<end;a++){const dn=Math.floor(a/n),sl=a%n,wd=dn-legStart(g)+1,s=slotId(sl);
+    if(S.bt[slotKey(g,wd,s)]!=null)continue;
+    const b=fixedBeat(g.id,wd,s,true),sm=seamAt(g,wd,s);
+    if(b||sm)return {abs:a,dn,sl,label:b?(b.title||b.label||"the next scene"):SEAMNAME[sm.v]||sm.v.replace("!","")}}
+  return null;
+}
+const promiseToday=()=>S.prom.find(p=>!p.kept&&Math.floor(p.due/SL().length)===S.dn&&now()<=p.due);
+function skipTo(){
+  const t=nextFixed();if(!t)return;
+  let g=400;
+  while(now()<t.abs&&!BUSY&&!S.over&&g--){
+    slotEnd({en:-REST});
+    const pr=promiseToday();
+    if(pr&&now()<t.abs){log("Skipping stopped: you promised "+(P[pr.k]?P[pr.k].n:"someone")+" "+(pr.what||"to be somewhere")+" today.");break}
+  }
+  slotStart();
+}
+
+// ---------- legs (stand-in) ----------
+// K2's road.js owns travel (tech 4.4): departure, freight and lodging, the gap, packIn and the arrival. Until it lands, a
+// leg ends when its last day passes or its depart seam has played, and the next leg starts on its first morning once its
+// pack is in memory (travel never completes before that).
+function legCheck0(){
+  const g=leg();if(!g||BUSY)return;
+  if(S.dn>legEndDn(g)||S.left===g.id)legNext();
+}
+function legNext(){
+  const n=legs()[S.li+1];
+  if(!n){S.over=S.over||"season";return}
+  const arrive=late=>{S.li++;S.leg=n.id;S.c=n.c;S.dn=Math.max(S.dn,legStart(n));S.sl=0;S.wd=1;S.left="";S.hub=null;PLAY="";
+    town(n.c);BUSY=0;pq("arrive:"+n.id);S.ph=phase();slotHooks();if(late){slotStart();render()}};
+  if(PK[n.c])return arrive(false);
+  BUSY=1;
+  packGet(n.c).then(()=>arrive(true),()=>{BUSY=0;log("The next town could not be loaded. Try again with a connection.");render()});
+}
+SEAM.depart=o=>cut("The flight",[{kind:"card",cap:"(Who drives you to the airport, freight and lodging join the story with road.js.)"}],
+  [["Board",()=>{S.left=o.g.id;o.done()}]],{src:"depart"});
+
+// The light bars: how many of tour.json's heat bars the heat that applies here has reached.
+const heatNow=()=>{const g=leg();return g&&g.heat==="local"?(S.lheat[S.c]||0):S.heat};
+const lightBars=()=>arr(((T.rules||{}).heat||{}).bars||[20,40,60,80,95]).filter(x=>heatNow()>=x).length;
+
+// ---------- the morning recap ----------
+// Queued last by the daily hooks: yesterday's money and heat, who moved, a radio line in Miami, today's fixed slots. K4
+// draws it as its own card; this is the kernel's version.
+function recap(){
+  const a=S.d0||snap(),b=snap(),d=deltas(a,b);S.d0=b;
+  const g=leg(),today=[];
+  if(g)for(let i=0;i<SL().length;i++){const it=fixedAt(wdNow(),i);if(it&&it.kind!=="hub")today.push(slotName(i)+": "+fixedLabel(it))}
+  const radio=S.c==="mia"?arr(PK.mia&&PK.mia.radio).filter(x=>whenOk(null,x.when)):[];
+  const lines=[d.length?"Yesterday: "+d.join(", ")+".":"A quiet day yesterday."];
+  if(radio.length)lines.push("The radio: "+pick(radio).line);
+  if(today.length)lines.push("Today: "+today.join("; ")+".");
+  cut(DOW[dow()]+" morning",[{kind:"card",cap:lines.join(" ")}],[["Go on",0]],{src:"recap"});
+}
+// ---------- events ----------
+// Joined into tour.js at //@events (docs/tour/tech.md 4.10). Things that must come to the player (a beat that finds you,
+// a text, a call ringing, the morning recap, an arrival) wait in S.pend as strings, "kind" or "kind:arg", split at the first
+// ":" only, so an argument may hold colons itself. render() takes them one at a time, and only while no dialog is open,
+// so nothing interrupts a scene.
+//
+// EV holds what each kind does. The kernel plays beats, texts, calls, the recap, arrivals, and the ev beats of the race
+// seams (between, post) and the travel moments (depart, gap, home). The rest are the later packages' (named beside each):
+// until they land, each stand-in notes what would have happened in the log, so a season still runs.
+
+const EV={};
+const pq=e=>{if(e&&!S.pend.includes(e))S.pend.push(e)};
+function dispatch(e){
+  const i=e.indexOf(":"),k=i<0?e:e.slice(0,i),a=i<0?"":e.slice(i+1);
+  const f=EV[k];
+  if(f)f(a);else log("(An event the story does not know yet: "+e+".)");
+}
+// A stand-in for a package still to come: it says what would happen, once.
+const later=(what,pkg)=>a=>log("("+what+(a?" ("+a+")":"")+": "+pkg+".)");
+
+// A part (in:) plays only inside its host, never on its own through a cue.
+EV.beat=id=>{const b=BEAT[id];if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{free:1})};
+EV.ask=id=>showText(id);
+EV.call=id=>ringCall(id);
+EV.recap=()=>recap();
+// The arrival plays the town's ev:'arrive' beats (the 1m !arrive seam plays at its slot as a fixed beat).
+EV.arrive=()=>evFire("arrive");
+EV.depart=a=>{evFire("travel");later("Departure","road.js, K2")(a)};
+EV.gap=a=>{evFire("gap");later("The gap","road.js, K2")(a)};
+EV.home=k=>{evFire("home");if(k)later("A homecoming","love.js, K3")(k)};
+EV.between=()=>evFire("between");
+EV.post=()=>evFire("post");
+EV.leak=later("A confrontation","love.js, K3");
+EV.ult=later("An ultimatum","love.js, K3");
+EV.nag=later("A nag from someone you have not called","love.js, K3");
+EV.end=later("Someone ends it","love.js, K3");
+EV.surprise=later("\"Look up.\"","love.js, K3");
+EV.pinch=later("Pinched","law.js, K6");
+EV.raid=later("A raid","law.js, K6");
+EV.brito=later("A pit visit from the law","law.js, K6");
+EV.medtent=later("The med tent","race.js, K5");
+// The epilogue's stand-in: every card the people you met would give, one after another.
+EV.epi=()=>{const cards=folkEpi();cut("The season",cards.length?cards.map(c=>({kind:"card",cap:c.x})):[{kind:"card",cap:"The season is over."}],[["The end",0]],{src:"epi"})};
+// ---------- what people say and do ----------
+// Joined into tour.js at //@folk (docs/tour/tech.md 2.5–2.8, 4.11). The packs hold the words: each person's lines file
+// (greetings, chats, reactions, beats, dates, calls, texts, home, morning, leak, ult) and each town's street encounters;
+// epi.json holds every dock, epi and follow block. This file reads them: the condition and effect vocabulary (WHEN, FX),
+// choices, greetings and the talk menu, chats, beats (var groups, hosts with parts, hubs, ev beats), place actions, dates,
+// texts, calls, street encounters, followers and the epilogue cards. tools/pack-check.mjs checks the files before they can
+// reach a phone, so this file trusts their shape and is total on content: a missing person or record is simply false.
+//
+// Systems that later packages own (love K3, road K2, race and rivals K5, money, law, fame, music and sponsors K6) appear
+// here as minimal stand-ins: every key of the vocabulary is accepted and does its documented minimal thing, recorded in S,
+// and the package replaces the entry (FX.sp=..., WHEN.claim=...) with the real rule.
+
+// ---------- indexes ----------
+// Rebuilt whenever a pack comes or goes. BEAT holds every beat by id (k is its person: the beat's own k, else the file's
+// owner); PARTS the parts of each host or hub by host id (a var group's name stands for its first beat); VARS the members
+// of each var group in file order; FIXED the fixed beats by "leg|wd|slot"; CALLS and TEXTS by id; EPIP each person's
+// block from epi.json (dock, epi, follow).
+const BEAT={},PARTS={},VARS={},FIXED={},CALLS={},TEXTS={},EPIP={};
+const clr=o=>{for(const k in o)delete o[k]};
+function index(){
+  for(const o of [BEAT,PARTS,VARS,FIXED,CALLS,TEXTS,EPIP])clr(o);
+  const add=(o,k,v)=>(o[k]||(o[k]=[])).push(v);
+  for(const own in LN){const l=LN[own]||{};
+    for(const b0 of arr(l.beats)){const b=Object.assign({},b0,{k:b0.k||own,own});BEAT[b.id]=b;
+      if(b.in){add(PARTS,b.in,b);continue}
+      if(b.var)add(VARS,b.var,b);
+      if(b.fixed)for(const g of arr(b.leg))for(const wd of arr(b.wd))for(const s of arr(b.slot))add(FIXED,g+"|"+wd+"|"+s,b)}
+    for(const c of arr(l.calls))CALLS[c.id]=Object.assign({},c,{k:c.k||own});
+    for(const t of arr(l.texts))TEXTS[t.id]=Object.assign({},t,{k:t.k||own})}
+  if(EPI)for(const c in EPI.people||{})for(const k in EPI.people[c])EPIP[k]=EPI.people[c][k];
+  // Postcards (packs.mjs later): a town person's texts on a later leg, from epi.json, offered like any text.
+  for(const k in EPIP)for(const t of arr(EPIP[k].later))if(!TEXTS[t.id])TEXTS[t.id]=Object.assign({},t,{k,later:1});
+  laterGhosts();
+}
+// A postcard's sender whose pack is gone is put back in P from the carried record (name, casting, portraits), so the text
+// shows their name and face. Only for someone you met; like a keeper, they are never in town.
+function laterGhosts(){
+  if(!S)return;
+  for(const k in EPIP){const e=EPIP[k];if(!arr(e.later).length||P[k]||!S.pp[k]||!S.pp[k].met)continue;
+    const c=Object.keys((EPI&&EPI.people)||{}).find(c=>EPI.people[c][k]===e);
+    P[k]=Object.assign({},e.who||{},{id:k,c,away:1,art:{people:e.art}})}
+}
+// A follower out of their own town speaks and keeps hours from their follow block (tech 2.5, 4.4).
+const following=k=>!!(S&&S.pp[k]&&S.pp[k].trav&&P[k]&&P[k].c!==S.c&&EPIP[k]&&EPIP[k].follow);
+const linesOf=k=>{if(following(k)){const f=EPIP[k].follow;return Object.assign({},LN[k]||{},{greet:f.greet,chats:f.chats,race:f.race})}return LN[k]||{}};
+
+// ---------- people ----------
+// stage: trust under 20 is -1; otherwise bond under 15 is 0, under 35 is 1, under 60 is 2, and 60 or more is 3 (tech 4.5).
+const stage=k=>{const p=pp(k);return p.t<20?-1:p.b<15?0:p.b<35?1:p.b<60?2:3};
+const bond=(k,n)=>{if(P[k]){const p=pp(k);p.b=cl(p.b+n)}};
+const trust=(k,n)=>{if(P[k]){const p=pp(k);p.t=cl(p.t+n,0,p.cap)}};
+const scar=(k,n,c=10)=>{if(P[k]){const p=pp(k);p.cap=Math.max(40,p.cap-c);p.scar++;trust(k,-n)}};
+const rem=(k,t)=>{const m=pp(k).mem;if(m[0]!==t)m.unshift(t);m.length=Math.min(m.length,4)};
+const flagSet=f=>{S.f[f]={d:S.dn,r:rnd()}};
+const flagOn=f=>S.f[f]!=null;
+// The first time you speak with anyone the engine sets <pack>_<id>_met, and a two-casting person's casting locks (tech 4.5).
+function meet(k){
+  if(!P[k])return;const p=pp(k);
+  if(!p.met){p.met=1;flagSet(P[k].c+"_"+k+"_met");if(P[k].cast&&!S.cast[k])S.cast[k]=HOOK.castOf(k)}
+  p.seen=S.dn;
+}
+const cast0=k=>S.cast[k]||(P[k]&&P[k].cast?(S.me.eye==="men"?"m":S.me.eye==="women"?"w":P[k].cast.design):null);
+// Ties carry gossip between people (people.json ties); a tie to someone out of town counts a tenth (tech 4.5).
+function gossip(k,amt,txt){
+  for(const [o,w] of Object.entries((P[k]&&P[k].ties)||{})){if(!P[o]||!pp(o).met)continue;const d=amt*w*(HOOK.inTown(o)?1:.1);
+    bond(o,d*.5);trust(o,d*.4);if(txt&&Math.abs(d)>=3)rem(o,"Heard "+txt)}
+}
+// Skill levels from experience (tour.json rules.skills.xp).
+const lvl=s=>arr(((T.rules||{}).skills||{}).xp||[30,80,150,250,400]).filter(x=>(S.sk[s]||0)>=x).length;
+const xp=(s,n=1)=>{const a=lvl(s);S.sk[s]=(S.sk[s]||0)+n;if(lvl(s)>a)log("Your "+s+" went up to level "+lvl(s)+".")};
+// The two rivals' records (and any other rival a pack names): grudge, respect and head-to-head.
+const rvOf=k=>S.rv[k]||(S.rv[k]={g:0,r:0,h2h:[0,0]});
+// Who has a claim on you: seeing, together, all in, a fling, far away (states 2, 3, 5, 6, 7). K3 owns the real rule.
+const CLAIM=[2,3,5,6,7];
+const claimOf=k=>!!S.pp[k]&&CLAIM.includes(S.pp[k].st);
+const claims=()=>Object.keys(S.pp).filter(claimOf);
+const STYLEJ={secure:.7,anxious:1.5,avoidant:1,volatile:1.3};
+const jlx=k=>STYLEJ[P[k]&&P[k].style]||1;
+
+// ---------- the calendar in conditions ----------
+const isUS=c=>{const ct=PK[c]&&PK[c].city&&PK[c].city.country;return ct?/^(usa|us|u\.s\.|united states)/i.test(ct):["dab","hav"].includes(c)};
+// A leg rule: leg ids, or the groups home, road, abroad and usroad (bible 1.11).
+function legIn(v,g=leg()){
+  if(!g)return false;
+  return arr(v).some(x=>x===g.id||(x==="home"&&g.c==="mia"&&g.kind!=="epi")||(x==="road"&&g.kind==="race"&&g.c!=="mia")
+    ||(x==="abroad"&&g.kind==="race"&&g.c!=="mia"&&!isUS(g.c))||(x==="usroad"&&g.kind==="race"&&g.c!=="mia"&&isUS(g.c)));
+}
+const legIdx=id=>legs().findIndex(g=>g.id===id);
+const resNow=()=>S.res[S.leg]||{};
+const tab=()=>S.tab||{};
+const has=(list,v)=>arr(v).every(x=>arr(list).includes(x));
+const rng=(n,v)=>Array.isArray(v)?n>=v[0]&&n<=v[1]:n===v;
+
+// ---------- WHEN: the condition vocabulary (tech 2.7) ----------
+// Each entry is (value, k, p) => true or false, where k is the line's owner and p their record (null for nobody). Every key
+// is total: a missing person or record is false. A package replaces an entry to give it its real rule.
+const pk_=(k,f)=>!!P[k]&&f(pp(k));
+const WHEN={
+  // kept from the city
+  st:(v,k)=>!!P[k]&&stage(k)>=v, stx:(v,k)=>!!P[k]&&stage(k)<=v,
+  b:(v,k)=>pk_(k,p=>p.b>=v), bx:(v,k)=>pk_(k,p=>p.b<=v), t:(v,k)=>pk_(k,p=>p.t>=v), tx:(v,k)=>pk_(k,p=>p.t<=v),
+  know:(v,k)=>pk_(k,p=>p.know>=v), mood:(v,k)=>pk_(k,p=>inr(p.mood,v)), cash:v=>S.cash>=v, pmood:v=>S.mood>=v,
+  flag:v=>arr(v).every(flagOn), noflag:v=>!arr(v).some(flagOn),
+  since:v=>Object.entries(v).every(([f,d])=>flagOn(f)&&S.dn-S.f[f].d>=d),
+  met:v=>arr(v).every(x=>!!P[x]&&!!S.pp[x]&&S.pp[x].met), notmet:v=>!arr(v).some(x=>S.pp[x]&&S.pp[x].met),
+  with:v=>arr(v).every(x=>!!P[x]&&HOOK.where(x)===S.at),
+  seen:v=>arr(v).every(x=>S.bt[x]!=null), notseen:v=>!arr(v).some(x=>S.bt[x]!=null),
+  lvl:v=>Object.entries(v).every(([s,n])=>lvl(s)>=n),
+  sto:v=>Object.entries(v).every(([o,n])=>!!P[o]&&!!S.pp[o]&&S.pp[o].met&&stage(o)>=n),
+  stox:v=>Object.entries(v).every(([o,n])=>!S.pp[o]||!S.pp[o].met||stage(o)<=n),
+  romo:v=>Object.entries(v).every(([o,x])=>!!S.pp[o]&&inr(S.pp[o].st,x)),
+  hap:v=>!!S.hap&&S.hap.dn===S.dn&&inr(S.hap.id,v), chance:v=>r()<v,
+  // calendar
+  leg:v=>legIn(v), legx:v=>S.li<=legIdx(v), rnd:v=>rnd()>=v, rndx:v=>rnd()<=v, c:v=>inr(S.c,v),
+  wd:v=>inr(wdNow(),v), slot:v=>inr(slotId(S.sl),v), dow:v=>inr(dow(),v), day:v=>S.dn>=v, dayx:v=>S.dn<=v,
+  at:v=>arr(v).some(x=>x===S.at||HOOK.resolve(x)===S.at), ph:v=>inr(phase(),v),
+  road:v=>legIn("road")===v, home:v=>(S.c==="mia")===v, visited:v=>has(S.visited,v),
+  sincer:v=>Object.entries(v).every(([f,n])=>flagOn(f)&&rnd()-S.f[f].r>=n),
+  // the person (k)
+  sp:(v,k)=>pk_(k,p=>p.sp>=v), spx:(v,k)=>pk_(k,p=>p.sp<=v), jl:(v,k)=>pk_(k,p=>p.jl>=v), jlx:(v,k)=>pk_(k,p=>p.jl<=v),
+  wo:(v,k)=>pk_(k,p=>p.wo>=v), wox:(v,k)=>pk_(k,p=>p.wo<=v), rom:(v,k)=>pk_(k,p=>inr(p.st,v)),
+  claim:(v,k)=>!!P[k]&&claimOf(k)===v, excl:(v,k)=>pk_(k,p=>!!p.excl===v), hid:(v,k)=>pk_(k,p=>!!p.hid===v),
+  trav:(v,k)=>pk_(k,p=>!!p.trav===v), taken:(v,k)=>pk_(k,p=>!!p.taken===v),
+  here:(v,k)=>!!P[k]&&!!HOOK.inTown(k)===v, saw:(v,k)=>!!P[k]&&arr(resNow().saw).includes(k)===v,
+  sec:(v,k)=>S.sec.some(s=>s.k===k&&!s.out&&s.w>=v), secfrom:(v,k)=>S.sec.some(s=>(s.o===k||s.o==="*")&&s.k!==k&&!s.out&&s.w>=v),
+  lied:(v,k)=>pk_(k,p=>p.lied>=v), told:(v,k)=>pk_(k,p=>!!p.told===v),
+  bidr:(v,k)=>pk_(k,p=>(p.bid[0]?p.bid[1]/p.bid[0]:1)>=v), cxa:(v,k)=>pk_(k,p=>p.cx<0||S.dn-p.cx>=v),
+  ult:(v,k)=>S.ult.some(u=>u.k===k&&!u.done&&(v===true||u.id===v))===(v!==false),
+  ultdue:(v,k)=>S.ult.some(u=>u.k===k&&!u.done&&u.due===S.dn)===v,
+  style:(v,k)=>!!P[k]&&inr(P[k].style,v), dz:(v,k)=>!!P[k]&&inr(P[k].dz,v),
+  promise:(v,k)=>pk_(k,p=>!!p.prom&&p.prom.r===rnd()&&p.prom.ok===v),
+  cast:(v,k)=>!!P[k]&&inr(HOOK.castOf(k),v),
+  // other people
+  spo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].sp>=n), jlo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].jl>=n),
+  woo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].wo>=n),
+  // Added 1 Dec 2026 (tech 2.7): another person's trust at least n ({rafael:40}), the condition twin of the tk effect.
+  tk:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].t>=n),
+  // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
+  // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
+  leakd:v=>{const hit=o=>S.sec.some(s=>s.via&&s.kind==="love"&&(o==null||s.o===o||(s.o==="*"&&s.k!==o)));return v===false?!hit():hit(v===true?null:v)},
+  romany:v=>Object.values(S.pp).some(p=>inr(p.st,v)), romn:v=>claims().length>=v, romnx:v=>claims().length<=v,
+  // the player and the world
+  en:v=>S.en>=v, adr:v=>(S.adr>0)===v, sober:v=>!S.drunk===v, hung:v=>!!S.hung===v, lodge:v=>inr(S.lodge,v),
+  dirty:v=>S.dirty>=v, debt:v=>v===true?S.debt.boyd>0||S.debt.fav>0:v===false?!(S.debt.boyd>0||S.debt.fav>0):S.debt.boyd>=v,
+  roofp:v=>S.roof>=v, heat:v=>heatNow()>=v, heatx:v=>heatNow()<=v, bars:v=>lightBars()>=v, barsx:v=>lightBars()<=v,
+  desc:v=>!!S.desc===v, case:v=>S.case>=v, casex:v=>S.case<=v, fol:v=>S.fol>=v, mrep:v=>S.mus.rep>=v, shows:v=>S.mus.shows.length>=v,
+  spm:v=>S.spm>=v, spon:v=>v===true?Object.keys(S.spon).length>0:arr(v).some(x=>!!S.spon[x]),
+  nospon:v=>v===true?!Object.keys(S.spon).length:!arr(v).some(x=>!!S.spon[x]),
+  card:v=>has(S.cards,v), side:v=>inr(S.side,v), keep:v=>has(S.keeps,v), quinnhold:v=>!!S.qhold===v,
+  // racing: from S.res (this leg's weekend record, filled by race.js), S.rv and S.tab (the series, cached from HS)
+  raced:v=>!!resNow().done===v,
+  res:v=>{const x=resNow();if(!x.done)return false;return (v.band==null||inr(x.band,v.band))&&(v.p==null||x.p>=v.p)&&(v.px==null||x.p<=v.px)
+    &&(v.crash==null||!!x.crash===!!v.crash)&&(v.rescue==null||(typeof v.rescue==="number"?(x.rescue||0)>=v.rescue:!!x.rescue===v.rescue))},
+  m1:v=>{const x=resNow().m1;return !!x&&(v.p==null||x.p>=v.p)&&(v.px==null||x.p<=v.px)},
+  rm1:v=>{const x=(resNow().m1||{}).rv||{};return Object.entries(v).every(([o,q])=>x[o]!=null&&rng(x[o],q))},
+  rdnf1:v=>arr(v).every(o=>arr((resNow().m1||{}).rdnf).includes(o)),
+  // ["nico","camille"]: this weekend's result has the first ahead of the second ("you" is the player). race.js (K5) fills
+  // resNow().rv with each rival's weekend place; until then, or with either place missing, it is false.
+  rr:v=>{const x=resNow();if(!x.done||!Array.isArray(v)||v.length!==2)return false;const at=o=>o==="you"?x.p:(x.rv||{})[o];
+    const a=at(v[0]),b=at(v[1]);return a!=null&&b!=null&&a<b},
+  last:v=>tab().last>=v, lastx:v=>tab().last!=null&&tab().last<=v, lastdnf:v=>(tab().lastBand==="dnf")===v,
+  ahead:v=>has(resNow().ahead,v), behind:v=>has(resNow().behind,v), mahead:v=>has(resNow().mahead,v), mbehind:v=>has(resNow().mbehind,v),
+  contact:v=>has(resNow().contact,v), holeshot:v=>!!resNow().holeshot===v,
+  pos:v=>tab().pos>=v, posx:v=>!!tab().pos&&tab().pos<=v, stand:v=>!!tab().pos&&tab().pos<=v,
+  gap:v=>tab().gap>=v, gapx:v=>tab().gap!=null&&tab().gap<=v, lead:v=>!!tab().lead===v, alive:v=>(tab().alive!==false)===v,
+  wins:v=>(tab().wins||0)>=v, pods:v=>(tab().pods||0)>=v, streak:v=>(tab().streak||0)>=v, qual:v=>resNow().qual!=null&&resNow().qual<=v,
+  rpos:v=>Object.entries(v).every(([o,n])=>((tab().rpos||{})[o]||0)>=n), rposx:v=>Object.entries(v).every(([o,n])=>{const x=(tab().rpos||{})[o];return x!=null&&x<=n}),
+  // The Desert Crown's standings at Havasu (two motos on R9 wd4): race.js keeps each rider's Crown place in res.R9.crown.
+  crownp:v=>Object.entries(v).every(([o,n])=>{const x=((S.res&&S.res.R9&&S.res.R9.crown)||{})[o];return x!=null&&x<=n}),
+  rres:v=>Object.entries(v).every(([o,b])=>inr((resNow().rres||{})[o],b)),
+  grudge:v=>Object.entries(v).every(([o,n])=>rvOf(o).g>=n), respect:v=>Object.entries(v).every(([o,n])=>rvOf(o).r>=n),
+  h2h:v=>Object.entries(v).every(([o,q])=>rvOf(o).h2h[0]>=q[0]&&rvOf(o).h2h[1]>=q[1]),
+  throw:v=>!!S.band&&inr(S.band.verdict,v), crown:v=>inr(resNow().crown,v), plate:v=>inr(resNow().plate,v),
+  champ:v=>!!tab().champ===v, wear:v=>S.wear>=v, wearx:v=>S.wear<=v,
+  // an id, a list, or null for nobody: arr(null) is empty, so null is wrapped by hand
+  luckk:v=>(v===null?[null]:arr(v)).includes(resNow().luckk==null?null:resNow().luckk),
+  podk:v=>(v===null?[null]:arr(v)).includes(resNow().podk==null?null:resNow().podk),
+};
+function whenOk(k,w){
+  if(!w)return true;
+  for(const c in w){const f=WHEN[c];if(!f||!f(w[c],k,P[k]?pp(k):null))return false}
+  return true;
+}
+
+// ---------- FX: the effect vocabulary (tech 2.8) ----------
+// Each entry is (value, k, p) => nothing, k the line's owner and p their record (null for nobody). Time passing (slots,
+// sleep) waits until the scene is over (clock.js ADV). The stand-ins for later systems record the effect in S and, where
+// nothing yet plays it, say so in the log in brackets.
+const note=t=>log("("+t+")");
+const each=(v,f)=>{for(const o in v)if(P[o])f(o,v[o],pp(o))};
+const FX={
+  // kept from the city
+  b:(v,k)=>bond(k,v), t:(v,k)=>trust(k,v), scar:(v,k)=>Array.isArray(v)?scar(k,v[0],v[1]):scar(k,v),
+  bk:v=>each(v,(o,n)=>bond(o,n)), tk:v=>each(v,(o,n)=>trust(o,n)),
+  cash:v=>{S.cash=Math.max(0,S.cash+v)},
+  mood:(v,k,p)=>{if(typeof v==="number")S.mood=cl(S.mood+v);else if(p)p.mood=v},
+  pmood:(v,k,p)=>{if(typeof v==="number")S.mood=cl(S.mood+v);else if(p)p.mood=v},
+  en:v=>{S.en=cl(S.en+v)},
+  flag:v=>{for(const f of arr(v))flagSet(f)}, unflag:v=>{for(const f of arr(v))delete S.f[f]},
+  mem:(v,k)=>{if(P[k])rem(k,v)}, memk:v=>each(v,(o,t)=>rem(o,t)),
+  gossip:(v,k)=>{if(P[k])gossip(k,v[0],v[1])},
+  xp:v=>{for(const [s,n] of Object.entries(typeof v==="string"?{[v]:5}:v))xp(s,n)},
+  log:v=>log(v), news:v=>{S.news.push({x:v,dn:S.dn})}, did:v=>promiseKept(v),
+  meet:v=>{for(const x of arr(v))meet(x)},
+  heat:v=>{S.heat=cl(S.heat+v);if(v>0)note("Heat +"+v)},
+  // love (K3 love.js owns the rules: tones, styles, gates, leaks)
+  sp:(v,k,p)=>{if(p)p.sp=cl(p.sp+v*(S.adr>0&&v>0?1.5:1))}, jl:(v,k,p)=>{if(p)p.jl=cl(p.jl+v*(v>0?jlx(k):1))}, wo:(v,k,p)=>{if(p)p.wo=cl(p.wo+v)},
+  spk:v=>each(v,(o,n,q)=>{q.sp=cl(q.sp+n)}), jlk:v=>each(v,(o,n,q)=>{q.jl=cl(q.jl+n*(n>0?jlx(o):1))}), wok:v=>each(v,(o,n,q)=>{q.wo=cl(q.wo+n)}),
+  rom:(v,k,p)=>{if(p)p.st=v}, romk:v=>each(v,(o,s,q)=>{q.st=s}),
+  excl:(v,k,p)=>{if(p)p.excl=v?1:0}, hid:(v,k,p)=>{if(p)p.hid=v?1:0},
+  trav:(v,k,p)=>{if(!p)return;if(v&&S.trav&&S.trav!==k){note(whoName(S.trav)+" already travels with you");return}p.trav=v?1:0;S.trav=v?k:(S.trav===k?"":S.trav)},
+  secret:(v,k)=>{if(v[0]==="told"){const s=S.sec[S.toldi];if(s)s.w+=v[1];return}
+    S.sec.push({k,o:v[0],w:v[1],kind:v[2]||"love",day:S.dn,src:[]})},
+  reveal:(v,k)=>{for(const s of S.sec)if(!s.out&&(s.o===k||s.o==="*"))s.out=1;note("A confession to "+(P[k]?P[k].n:"someone"))},
+  leak:(v,k)=>{const i=v==="told"?S.toldi:S.sec.findIndex(s=>s.k===k&&!s.out);if(i!=null&&i>=0&&S.sec[i]){S.sec[i].out=1;pq("leak:"+i)}},
+  jlall:(v,k)=>{for(const o of claims())if(o!==k)FX.jl(v,o,pp(o))},
+  know:(v,k,p)=>{if(p)p.know=Math.max(p.know,v)},
+  lie:(v,k,p)=>{if(!p)return;p.lied+=typeof v==="number"?v:1;for(const s of S.sec)if(!s.out&&(s.o===k||s.o==="*"))s.w=Math.round(s.w*1.5)},
+  told:(v,k,p)=>{if(!p)return;p.told=1;S.sec.push({k,o:"*",w:0,kind:"love",day:S.dn,src:["told"]});S.toldi=S.sec.length-1},
+  fly:(v,k)=>{if(!P[k])return;const i=v==="now"?S.li:legs().findIndex((g,j)=>j>S.li&&g.kind==="race"),g=legs()[i];
+    if(g){const d=Math.max(S.dn,legStart(g)+3);S.fly[k]={leg:g.id,from:d,to:legEndDn(g)};note(P[k].n+" flies out to you")}},
+  call:(v,k)=>{const c={leg:null,wd:null,slot:null,id:null,vc:false};
+    for(const x of arr(v)){if(typeof x==="boolean")c.vc=x;else if(typeof x==="number")c.wd=x;else if(slotIdx(x)>=0)c.slot=x;else if(legIdx(x)>=0)c.leg=x;else c.id=x}
+    if(c.id)S.calls.push(Object.assign(c,{leg:c.leg||S.leg,k}))},
+  text:v=>{for(const id of arr(v))if(!S.inbox.some(m=>m.id===id))S.inbox.push({id,d:S.dn})},
+  cx:(v,k,p)=>{if(p)p.cx=S.dn},
+  promise:(v,k,p)=>{if(p)p.prom={id:v,r:rnd(),ok:null}},
+  ult:(v,k,p)=>{if(!p)return;S.ult.push({k,id:v[0],due:S.dn+(v[1]||3),done:0});p.ult=v[0]},
+  adr:v=>{S.adr=typeof v==="number"?v:4},
+  pair:v=>{(S.pairs||(S.pairs=[])).push(v)},
+  epi:(v,k,p)=>{if(p)p.epi=v},
+  keep:v=>{for(const x of arr(v))if(!S.keeps.includes(x))S.keeps.push(x)},
+  // time and place
+  slots:v=>{ADV.n+=v}, sleep:v=>{if(v)ADV.sleep=1},
+  go:v=>{const x=HOOK.resolve(v);if(x)S.at=x},
+  cue:v=>{for(const id of arr(v))pq("beat:"+id)},
+  skip:()=>{S.skipr=rnd()+1;note("The next round is given up; race.js books it through the racing")},
+  forfeit:()=>{S.forfeit=S.leg;note("The next moto is given up; race.js books it")},
+  // money (K6 money.js)
+  dirty:v=>{S.dirty=Math.max(0,S.dirty+v)},
+  // {boyd:n} adds n dollars (negative pays down), {boyd:"favour"} a favour owed, {boyd:"clear"} clears the dollars and the
+  // favours owed to that person (Boyd's favours are S.debt.fav; anyone else's S.fav[w]). money.js (K6) keeps the same rule.
+  debt:v=>{for(const [w,n] of Object.entries(v)){
+    if(n==="clear"){if(w==="boyd"){S.debt.boyd=0;S.debt.fav=0;S.debt.since=null}else{S.debt[w]=0;if(S.fav)delete S.fav[w]}continue}
+    if(w==="boyd"){if(n==="favour")S.debt.fav++;else{S.debt.boyd=Math.max(0,S.debt.boyd+n);if(S.debt.since==null&&n>0)S.debt.since=S.dn}}else S.debt[w]=Math.max(0,(S.debt[w]||0)+n)}},
+  roof:v=>{const n=Math.min(S.cash,v);S.cash-=n;S.roof+=n},
+  claim:v=>{S.claims.push(v)},
+  // the law (K6 law.js)
+  lheat:v=>{S.lheat[S.c]=cl((S.lheat[S.c]||0)+v)}, case:v=>{S.case=cl(S.case+v)},
+  desc:v=>{S.desc=v?{hull:S.me.liv.hull,trim:S.me.liv.trim,num:S.me.num,seen:[],dn:S.dn}:null},
+  pinch:()=>pq("pinch"),
+  run:v=>{S.runs.push({id:v,dn:S.dn});note("A run, "+v+": law.js plays it through the racing")},
+  // fame, music, sponsors (K6)
+  fol:v=>{S.fol=Math.max(0,S.fol+v)},
+  clip:v=>{S.clip={q:v[0],cap:v[1],heat:v[2]||0,who:v[3]||null,dn:S.dn};S.clips.push(S.clip)},
+  post:()=>{if(!S.clip)return;S.fol+=Math.round(250*(S.clip.q||1));S.clip.posted=S.dn;S.clip=null},
+  spm:v=>{S.spm=cl(S.spm+v)}, spon:v=>{S.spon[v]={dn:S.dn}}, unspon:v=>{delete S.spon[v]},
+  mrep:v=>{S.mus.rep=cl(S.mus.rep+v)}, track:v=>{S.mus.tracks.push(Object.assign({dn:S.dn},v))},
+  show:v=>{S.mus.shows.push(v)}, press:v=>{S.press.push({id:v,dn:S.dn})},
+  // racing (K5 race.js and rivals.js; edge and rform are clamped when the moto opens)
+  edge:(v,k)=>{S.edge.push(Object.assign({src:k||"",leg:S.leg},v))},
+  rform:v=>{for(const [o,f] of Object.entries(v))S.rform[o]=Object.assign(S.rform[o]||{},f)},
+  fear:v=>{Object.assign(S.fear,v)},
+  grudge:v=>{for(const [o,n] of Object.entries(v)){const x=rvOf(o);x.g=cl(x.g+n)}},
+  respect:v=>{for(const [o,n] of Object.entries(v)){const x=rvOf(o);x.r=cl(x.r+n)}},
+  wear:v=>{S.wear=cl(S.wear+v)}, fix:()=>{S.wear=0},
+  part:v=>{if(!S.parts.includes(v))S.parts.push(v)},
+  holder:v=>{S.holder=v}, card:v=>{for(const x of arr(v))if(!S.cards.includes(x))S.cards.push(x)}, side:v=>{S.side=v},
+  band:v=>{S.band=Object.assign({leg:S.leg,dn:S.dn,verdict:null},v)},
+  bet:v=>{S.bets.push(Object.assign({leg:S.leg,dn:S.dn},v))},
+  qualdrop:()=>{S.qualdrop=S.leg}, rental:v=>{S.rental=v?1:0},
+  ride:v=>HOOK.ride(v),
+};
+function fxDo(k,fx){
+  if(!fx)return;
+  if(P[k])meet(k);
+  for(const c in fx){const f=FX[c];if(f)f(fx[c],k,P[k]?pp(k):null);else note("Unknown effect "+c);if(S.over)return}
+}
+
+// ---------- choices ----------
+// A written choice as a dialog button: [label, what it does, disabled], or null when it is a ♥ choice that cannot be
+// offered now (hidden, never shown disabled). cost is clean money, dcost dirty; need is a condition; odds make it a roll
+// ({base, lvl:{skill: per level}, b, t: per point}) with win and lose branches. A branch is {fx, r, then}. pre runs first,
+// so a scene is marked used only once a choice is made; after runs at the very end, once any then panels are over.
+// A choice that costs nothing never depends on what is in your pocket, so there is always a way out of a scene.
+const needOk=c=>(!c.cost||S.cash>=c.cost)&&(!c.dcost||S.dirty>=c.dcost)&&(typeof c.need!=="object"||whenOk(c._k,c.need));
+const whoName=k=>P[k]?P[k].n:String(k).replace(/^./,x=>x.toUpperCase());
+function heartOk0(k,c){
+  const q=P[k];if(!q||!q.rom||q.young||(q.age!=null&&q.age<25)||arr(q.shield).includes("romance"))return false;
+  if(q.lock&&!whenOk(k,q.lock))return false;
+  return !(S.hearts.dn===S.dn&&S.hearts.n>=3);
+}
+// What a tone does: a loved tone warms spark, a hated one cools it, even while a lock hides the ♥ choices (tech 4.6).
+function tone0(k,tone){const q=P[k];if(!q||!q.tones||!tone)return;
+  if(arr(q.tones.love).includes(tone))FX.sp(5,k,pp(k));else if(arr(q.tones.hate).includes(tone))FX.sp(-3,k,pp(k))}
+function choiceOf(k,c,title,after,pre){
+  c=Object.assign({_k:k},c);
+  if(c.heart&&!HOOK.heartOk(k,c))return null;
+  // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
+  // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
+  if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
+  const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
+  return [lab,()=>{
+    // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
+    if(HOOK.chosen)HOOK.chosen(k,c);
+    if(pre)pre();
+    if(c.cost)S.cash-=c.cost;if(c.dcost)S.dirty-=c.dcost;
+    if(c.drink)S.drunk=1;
+    if(c.heart){if(S.hearts.dn!==S.dn)S.hearts={dn:S.dn,n:0};S.hearts.n++}
+    if(c.tone)HOOK.tone(k,c.tone);
+    let br=c;
+    if(c.odds){const o=c.odds,p=P[k]?pp(k):null;let x=o.base!=null?o.base:.5;
+      for(const [s,v] of Object.entries(o.lvl||{}))x+=v*lvl(s);if(o.b&&p)x+=o.b*p.b;if(o.t&&p)x+=o.t*p.t;
+      br=r()<Math.min(.95,x)?c.win||{}:c.lose||{}}
+    fxDo(k,br.fx);if(S.over)return;
+    if(S.owed){S.owed.n=ADV.n;S.owed.sleep=ADV.sleep;save()}
+    if(br.r)log(br.r);
+    if(c.remember)log(whoName(c.remember)+" will remember that.");
+    if(br.then&&br.then.length)cut(title,br.then,[["Go on",()=>after&&after()]],{k,src:(c.t||"")+":then"});
+    else if(after)after();
+  },!needOk(c)];
+}
+const choices=(k,list,title,after,pre)=>arr(list).map(c=>choiceOf(k,c,title,after,pre)).filter(Boolean);
+
+// ---------- greetings and the talk menu ----------
+// Going up to someone plays their greeting as one panel (a line for where you stand with them and how their day is going,
+// never the same one twice running), then the menu: up to two chats you have not had, listen, joke, flirt (♥), a treat,
+// a date where one can be had, and live lines once K8 lands. Talking uses the slot; leaving at once does not.
+function greetOf(k){
+  const p=pp(k),g=linesOf(k).greet||{},st=stage(k),m=p.mood,
+    pool0=(g[st]||{})[m]||(g[st]||{})[m==="cold"?"down":"flat"]||[],
+    pool=arr(pool0).filter(x=>typeof x==="string"||((!x.at||x.at===S.at||HOOK.resolve(x.at)===S.at)&&whenOk(k,x.when))).map(x=>x.x||x);
+  if(!pool.length)return "…";
+  let i=Math.floor(r()*pool.length);if(pool.length>1&&i===p.gl)i=(i+1)%pool.length;p.gl=i;return pool[i];
+}
+function talkTo(k){
+  if(!P[k])return;
+  meet(k);const p=pp(k);p.cx=S.dn;
+  cut(P[k].n,[{bg:S.at,who:[[k,p.mood]],say:[[k,greetOf(k)]]}],talkMenu(k),{src:"greet:"+k,k});
+}
+function talkMenu(k){
+  const p=pp(k),q=P[k],m=[],re=linesOf(k).react||{};
+  for(const c of chatsFor(k))m.push([HOOK.tok(c.ask,k),()=>runChat(k,c)]);
+  if(re.listen)m.push(["Listen",()=>react(k,"listen",{b:2,t:1})]);
+  if(re.joke)m.push(["Joke",()=>react(k,"joke",{b:1},"funny")]);
+  // gate names the love gate (tech 4.6) that love.js applies: flirt here, ask for a date below.
+  if(re.flirt&&HOOK.heartOk(k,{heart:true,gate:"flirt"}))m.push(["Flirt ♥",()=>react(k,"flirt",{sp:3},"bold",1)]);
+  if(Array.isArray(q.treat)){const [n,c]=q.treat;m.push(["Buy "+n+(c?" · "+$$(c):""),()=>{S.cash-=c||0;fxDo(k,{b:3});log("You buy "+q.n+" "+n+".");afterScene(1)},S.cash<(c||0)])}
+  for(const d of dateOpts(k))m.push(d);
+  if(HOOK.talk)m.push(["Say something in your own words",()=>HOOK.talk(k)]);
+  m.push(["Leave",0]);
+  return m;
+}
+// Conversations for where you stand: one a day per person, st -1 ones only for coming back from "done with you", the ones
+// that something has just made possible first, then the closest.
+function chatsFor(k){
+  const p=pp(k),st=stage(k);
+  if(p.chat===S.dn)return [];
+  return arr(linesOf(k).chats).filter(c=>!p.cs.includes(c.id)&&(c.st===-1?st<0:st>=(c.st||0))&&st<=(c.stx==null?3:c.stx)&&whenOk(k,c.when))
+    .sort((a,b)=>(b.when?1:0)-(a.when?1:0)||(b.st||0)-(a.st||0)).slice(0,2);
+}
+function runChat(k,c){
+  const p=pp(k),t=P[k].n,used=()=>{p.chat=S.dn;if(!p.cs.includes(c.id))p.cs.push(c.id);xp("charm",2)};
+  const scene=c.scene||[{bg:S.at,who:[[k,c.mood||p.mood]],say:[[k,c.line]]}];
+  const ch=choices(k,c.opts,t,()=>afterScene(1),used);
+  cut(t,scene,ch.length?ch:[["Go on",()=>{used();afterScene(1)}]],{src:c.id,k});
+}
+// Listen, joke and flirt: one line from the person's react pools for their mood.
+function react(k,kind,fx,tone,heart){
+  const p=pp(k),pools=(linesOf(k).react||{})[kind]||{},line=pick(arr(pools[p.mood==="cold"?"down":p.mood]||pools.flat||["…"]));
+  cut(P[k].n,[{bg:S.at,who:[[k,p.mood]],say:[[k,line]]}],[["Go on",()=>{
+    if(heart){if(S.hearts.dn!==S.dn)S.hearts={dn:S.dn,n:0};S.hearts.n++}
+    fxDo(k,fx);if(tone)HOOK.tone(k,tone);afterScene(1)}]],{src:kind+":"+k,k});
+}
+
+// ---------- beats ----------
+// A beat plays at its leg, day and slot (fixed: at the start of the slot, filling a seam), waits at a place (at) as an
+// action with its label, or comes to you (ev). once is the default; rep:"day" or rep:"leg" lets it play again.
+function seenB(b){const x=S.bt[b.id];if(x==null||b.once===false)return false;
+  return b.rep==="day"?x.d===S.dn:b.rep==="leg"?x.l===S.leg:true}
+const markB=id=>{S.bt[id]={d:S.dn,l:S.leg}};
+const timeOk=b=>(b.leg==null||legIn(b.leg))&&(b.wd==null||inr(wdNow(),b.wd))&&(b.slot==null||inr(slotId(S.sl),b.slot));
+const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,b.when);
+// A var group plays one member: the first by pri (highest first), then file order, whose when holds. Once one has played
+// the whole group is done.
+function varPick(name,o={}){
+  const ms=VARS[name]||[];
+  if(ms.some(m=>S.bt[m.id]!=null&&seenB(m)))return null;
+  return ms.map((m,i)=>[m,i]).sort((a,b)=>(b[0].pri||0)-(a[0].pri||0)||a[1]-b[1]).map(x=>x[0]).find(m=>o.stat?true:beatLive(m,o))||null;
+}
+// Picks what plays among beats offered together: singles as they are, each var group resolved once.
+function beatPick(list,o={}){
+  const out=[],done=new Set();
+  for(const b of list){
+    if(b.var){if(done.has(b.var))continue;done.add(b.var);const m=varPick(b.var,o);if(m)out.push(m)}
+    else if(o.stat?!seenB(b):beatLive(b,o))out.push(b)}
+  return out;
+}
+// The fixed beat at a slot of a leg, or null. stat (for "Skip to …") ignores conditions, so the label never depends on
+// what may change before then.
+const fixedBeat=(legId,wd,s,stat)=>beatPick(FIXED[legId+"|"+wd+"|"+s]||[],{stat})[0]||null;
+// A host's live parts: their panels are spliced in after the host's and their choices (up to two each) join the host's set.
+const partsOf=b=>[...(PARTS[b.id]||[]),...(b.var&&b.var!==b.id?PARTS[b.var]||[]:[])].filter(x=>!seenB(x)&&whenOk(x.k,x.when));
+// Plays a beat as a cutscene. o.done ends a fixed item; o.free means it uses no slot (a beat that came to you); otherwise
+// it uses the slot it was played in. The beat (its parts, and its var group) is marked seen once a choice is made.
+function playBeat(b,o={}){
+  if(typeof b==="string")b=BEAT[b];if(!b)return;
+  // Cues this beat queues (fx cue) play right after it, back to back in the same slot, before its own ending (the slot
+  // passing, or a fixed item's done): no slot, recap or call comes between (the finale: hav_res cues hav_shore, which cues
+  // enddock). pend0 is what was waiting before, so only this beat's own cues are taken.
+  const pend0=new Set(S.pend);
+  const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=b.hub?[]:partsOf(b);
+  if(k)meet(k);
+  const used=()=>{if(o.key&&S.bt[o.key]==null){S.bt[o.key]={d:S.dn,l:S.leg};S.owed={key:o.key,n:0,sleep:0}}
+    if(S.bt[b.id]!=null&&seenB(b))return;markB(b.id);for(const x of parts)markB(x.id);
+    if(b.var)for(const m of VARS[b.var]||[])if(S.bt[m.id]==null)markB(m.id);
+    if(b.cost)S.cash-=b.cost;if(b.fx)fxDo(k,b.fx);
+    // A part's own cost and fx apply as it plays, as its owner's (camille_camp sets camille_saw on the part).
+    for(const x of parts){if(x.cost)S.cash-=x.cost;if(x.fx)fxDo(P[x.k]?x.k:null,x.fx)}};
+  const fin=()=>{if(o.done)o.done();else afterScene(o.free?0:1)};
+  const after=()=>{const ids=[];S.pend=S.pend.filter(e=>{const m=/^beat:(.+)$/.exec(e);if(m&&!pend0.has(e)){ids.push(m[1]);return false}return true});cueChain(ids,fin)};
+  const scene=[...arr(b.scene).map(pn=>Object.assign({_k:k},pn)),...parts.flatMap(x=>arr(x.scene).map(pn=>Object.assign({_k:x.k},pn)))];
+  const ch=[...choices(k,b.ch,t,after,used),...parts.flatMap(x=>choices(x.k,x.ch,t,after,used).slice(0,2))];
+  cut(t,scene,ch.length?ch:[["Go on",()=>{used();after()}]],{src:b.id,k,summary:t});
+}
+// Plays cued beats one after another, then fin. A part never plays on its own; "enddock" is the End of the Dock.
+function cueChain(ids,fin){
+  if(!ids.length)return fin();
+  const id=ids.shift(),rest=()=>cueChain(ids,fin);
+  if(id==="enddock")return HOOK.enddock(rest);
+  const b=BEAT[id];
+  if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
+}
+// The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
+// from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims).
+HOOK.enddock=HOOK.enddock||(done=>{
+  if(S.bt.enddock!=null)return done();markB("enddock");
+  const ks=claims().filter(k=>dockOf(k).length).sort((a,b)=>{const x=pp(a),y=pp(b);return (y.b+y.t+(y.sp||0))-(x.b+x.t+(x.sp||0))});
+  const panels=[...arr(EPI&&EPI.endings&&EPI.endings.dock),...(ks[0]?dockOf(ks[0]).map(pn=>Object.assign({_k:ks[0]},pn)):[])];
+  cut("The End of the Dock",panels.length?panels:[{kind:"card",cap:"The end of the dock."}],[["Go on",done]],{src:"enddock"});
+});
+// A hub: the opening everyone sees, then a menu of its conversations (parts with in: the hub's id), one per slot it spans,
+// at most max. A missed conversation never happens.
+function hubOpen(b,done,key){
+  S.hub={id:b.id,dn:S.dn,slots:arr(b.hub.slots),max:b.hub.max||2,n:0};markB(b.id);
+  const t=HOOK.tok(b.title||b.label||"",b.k);
+  cut(t,arr(b.scene).map(pn=>Object.assign({_k:b.k},pn)),[["Find someone to talk to",()=>hubMenu(done,key)]],{src:b.id,k:b.k});
+}
+const hubLeft=()=>S.hub?(PARTS[S.hub.id]||[]).filter(x=>!seenB(x)&&whenOk(x.k,x.when)):[];
+function hubMenu(done,key){
+  const h=S.hub,b=BEAT[h.id],left=hubLeft();
+  if(!left.length||h.n>=h.max){S.hub=null;return done()}
+  const t=HOOK.tok(b.title||b.label||"",b.k);
+  modal(t,`<p class="cap">${esc(slotName(S.sl))}: who do you talk to?</p>`,[...left.map(x=>[(P[x.k]?P[x.k].n:"")+(x.label?" · "+x.label:""),()=>{h.n++;playBeat(x,{done,key})}]),
+    ["Leave the party",()=>{S.hub=null;done()}]],0,{bg:S.at});
+}
+// The beats that come to you (ev): am (one a morning, by pri), arrive, pre, between, post, travel, home, gap, call. They
+// are queued as beat: events and play when no dialog is open.
+function evFire(kind,one){
+  const list=beatPick(Object.values(BEAT).filter(b=>b.ev===kind&&!b.in)).sort((a,b)=>(b.pri||0)-(a.pri||0));
+  for(const b of one?list.slice(0,1):list)pq("beat:"+b.id);
+}
+function folkDay(){
+  // a new day: people's chats and promises reset there; the am beat for today
+  if(!Object.values(BEAT).some(b=>b.ev==="am"&&S.pend.includes("beat:"+b.id)))evFire("am",1);
+}
+
+// ---------- places ----------
+// What a place offers in a free slot: its actions from city.json (by slot and condition) and the beats waiting there.
+// Each uses the slot. A place action with nobody in it plays one panel of the place.
+function placeActs(at){
+  const out=[],s=slotId(S.sl);
+  for(const a of ACTS)if(a.at===at&&(!a.slot||inr(s,a.slot))&&whenOk(null,a.when))
+    out.push({label:a.label,sub:a.cost?$$(a.cost):"",ok:needOk(a)&&(a.en==null||S.en+a.en>=0),fn:()=>doAct(a)});
+  const wait=beatPick(Object.values(BEAT).filter(b=>!b.fixed&&!b.ev&&!b.in&&b.at&&(b.at===at||HOOK.resolve(b.at)===at)));
+  for(const b of wait)out.push({label:HOOK.tok(b.label||b.title||"",b.k),sub:P[b.k]?P[b.k].n:"",ok:needOk(b),fn:()=>playBeat(b),hot:b.hot==null?2:b.hot,id:b.id});
+  return out;
+}
+function doAct(a){
+  if(a.cost)S.cash-=a.cost;if(a.en)S.en=cl(S.en+a.en);
+  if(a.xp)FX.xp(a.xp);if(a.fx)fxDo(null,a.fx);
+  const fin=()=>afterScene(1);
+  cut(a.label,[{bg:a.at,who:[],cap:a.label+"."}],[["Go on",()=>a.ride?HOOK.ride(a.ride,fin):fin()]],{src:a.id});
+}
+// Moving takes no slot. A promise to be at this place today is kept by arriving, and the street may stop you on the way.
+function go(x){
+  const to=HOOK.resolve(x)||x;if(!L[to]||to===S.at)return;
+  S.at=to;log("You go to "+L[to].n+".");
+  for(const p of S.prom)if(!p.kept&&p.at&&(p.at===to||HOOK.resolve(p.at)===to)&&Math.floor(p.due/SL().length)===S.dn)promiseKept(p.id);
+  streetRoll();
+}
+
+// ---------- where people are (stand-ins for K3's people.js) ----------
+// A schedule row [place | "@role" | "<c>:<place>" | "<set>", from, to, rule] puts the person there in a slot when its
+// hours cover the slot's anchor hour; a row with a rule (leg, wd, d, dow, when) beats a row without; the first wins (S7).
+function rowOk(k,row,h){
+  const [,from,to,ru]=row;if(!((h>=from&&h<to)||(h+24>=from&&h+24<to)))return false;const x=ru||{};
+  return (x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
+    &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
+}
+const spec=row=>!!row[3]&&Object.keys(row[3]).length>0;
+function schedAt(k){
+  const rows=arr(following(k)?EPIP[k].follow.sched:P[k]&&P[k].sched),h=hourNow();
+  const hit=rows.filter(rw=>spec(rw)&&rowOk(k,rw,h))[0]||rows.filter(rw=>!spec(rw)&&rowOk(k,rw,h))[0];
+  return hit?HOOK.resolve(hit[0]):null;
+}
+function inTown0(k){
+  const q=P[k];if(!q)return false;const p=S.pp[k],g=leg();
+  if(q.c===S.c||(p&&p.trav)||q.trav)return true;
+  if(S.fly[k]&&S.fly[k].leg===S.leg&&S.dn>=S.fly[k].from&&S.dn<=S.fly[k].to)return true;
+  if(g&&arr(g.crew).includes(k))return true;
+  if(S.hv.includes(k)&&g&&g===legs().filter(x=>x.kind==="race").slice(-1)[0])return true;
+  if(q.c==="tr")return !!schedAt(k);
+  return false;
+}
+const where0=k=>HOOK.inTown(k)?schedAt(k):null;
+const present0=at=>Object.keys(P).filter(k=>HOOK.where(k)===at);
+// A place reference to a place in the current town: a place id, "<c>:<place>" in this town, "@role" (@shop is Bay 7 in
+// Miami, the hauler in the US and the box abroad, S17), or a travel set (lodging sets are where you stay; the box, the
+// hauler and the paddock's tents are at the venue). K2 replaces it.
+const placeOf=role=>Object.keys(L).find(id=>arr(L[id].roles).includes(role))||"";
+const venue=()=>Object.keys(L).find(id=>L[id].venue)||placeOf("pits");
+function resolve0(x){
+  if(!x||typeof x!=="string")return null;
+  if(L[x])return x;
+  if(x.includes(":")){const [c,id]=x.split(":");return c===S.c&&L[id]?id:null}
+  if(x[0]==="@"){const role=x.slice(1);if(role==="shop")return S.c==="mia"&&L.bay7?"bay7":venue()||placeOf("work")||null;return placeOf(role)||null}
+  if(["crewmotel","teamhotel","niceplace"].includes(x))return Object.keys(L).find(id=>L[id].lodge===x)||placeOf("stay")||null;
+  if(["hallway"].includes(x))return placeOf("stay")||null;
+  if(["box","hauler","techbay","meeting","pontoon","medtent"].includes(x))return venue()||null;
+  return null;
+}
+
+// ---------- dates ----------
+// Someone you can date is taken out from the talk menu: a plan (Miami's plans.json, or the town's city.json dates) for which
+// they have a date written, at the plan's slot. The scene is theirs; the date uses the slot and moves you to the plan's place.
+function dateOpts(k){
+  const p=pp(k),out=[];if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return out;
+  for(const d of arr(linesOf(k).dates)){const pl=DATES[d.plan];if(!pl||(pl.slot&&!inr(slotId(S.sl),pl.slot))||!whenOk(k,d.when))continue;
+    out.push(["Take "+P[k].n+" out: "+pl.label+(pl.cost?" · "+$$(pl.cost):"")+" ♥",()=>playDate(k,d,pl),S.cash<(pl.cost||0)])}
+  return out;
+}
+function playDate(k,d,pl){
+  const p=pp(k),first=!p.dv.includes(d.id),t=pl.label+" · "+P[k].n;
+  S.cash-=pl.cost||0;if(pl.en)S.en=cl(S.en+pl.en);
+  if(pl.at&&L[pl.at])S.at=pl.at;
+  if(S.hearts.dn!==S.dn)S.hearts={dn:S.dn,n:0};S.hearts.n++;
+  p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id);p.cx=S.dn;
+  fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2)p.st=2;
+  const ch=choices(k,d.ch,t,()=>afterScene(1));
+  cut(t,arr(d.scene).map(pn=>Object.assign({_k:k},pn)),ch.length?ch:[["Walk home",()=>afterScene(1)]],{src:d.id,k});
+}
+
+// ---------- texts ----------
+// Each morning one text may arrive from someone you have met, when its condition holds (no more than three waiting). A text
+// takes no slot. bid:true counts as a bid for attention. A text with need (a place) and due (days) asks you to be there:
+// saying yes is a promise, kept by going there that day, broken at dawn after it.
+function morning(){
+  if(S.inbox.length>=3)return;
+  laterGhosts();
+  const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
+    &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)});
+  if(!ids.length)return;
+  const id=pick(ids);S.inbox.push({id,d:S.dn});
+  if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++;
+}
+function dawn(){
+  // kept promises are done; one still to come waits; one whose day has passed is broken
+  S.prom=S.prom.filter(p=>{if(p.kept)return false;if(now()<=p.due)return true;
+    if(P[p.k]){scar(p.k,8,4);bond(p.k,-5);rem(p.k,"You said you'd be there and you weren't")}log(whoName(p.k)+" waited for you. You never showed.");return false});
+  S.inbox=S.inbox.filter(m=>{const t=TEXTS[m.id];if(!t||t.due==null||S.dn-m.d<=t.due)return true;if(P[t.k]){bond(t.k,-2);rem(t.k,"Left on read")}return false});
+}
+function promiseKept(id){for(const p of S.prom)if(!p.kept&&(p.id===id||p.what===id)){p.kept=1;if(P[p.k]){bond(p.k,3);trust(p.k,3)}log("You kept your word to "+whoName(p.k)+".")}}
+function showText(id){
+  const t=TEXTS[id];if(!t)return;const k=t.k,n=P[k]?P[k].n:"Unknown number";
+  const used=()=>{S.inbox=S.inbox.filter(m=>m.id!==id);markB(id);if(P[k]){meet(k);const p=pp(k);p.cx=S.dn;if(t.bid)p.bid[1]++}};
+  let ch=choices(k,t.opts,"Text from "+n,null,used);
+  if(t.need&&typeof t.need==="string")ch=[["\"I'll be there.\"",()=>{used();S.prom.push({id,k,at:t.need,due:(S.dn+(t.due||0))*SL().length+SL().length-1,what:t.what||""});log("You told "+n+" you'd be there.")}],
+    ["\"Can't, sorry.\"",()=>{used();bond(k,-1)}],...ch];
+  if(!ch.length)ch=[["OK",used]];
+  cut("Text from "+n,[{kind:"phone",who:[[k,"flat"]],say:[[k,t.text]],insert:t.photo}],ch,{src:id,k});
+}
+
+// ---------- calls ----------
+// A call rings at the start of its slot when its leg, day, slot and condition hold, or when a call effect queued it. It
+// waits for the end of any scene. Answering counts as contact and as meeting; Decline and "Can't talk" leave a bid
+// unanswered. A call takes no slot.
+function callsDue(){
+  const s=slotId(S.sl);
+  for(const id in CALLS){const c=CALLS[id];
+    if(S.bt[id]!=null||S.pend.includes("call:"+id)||c.slot==null)continue;
+    if((c.leg==null||legIn(c.leg))&&(c.wd==null||inr(wdNow(),c.wd))&&inr(s,c.slot)&&whenOk(c.k,c.when))pq("call:"+id)}
+  S.calls=S.calls.filter(q=>{if(q.leg===S.leg&&(q.wd==null||q.wd===wdNow())&&(q.slot==null||q.slot===s)){pq("call:"+q.id);return false}return true});
+}
+function ringCall(id){
+  const c=CALLS[id];if(!c||S.bt[id]!=null)return;
+  const k=c.k,n=P[k]?P[k].n:"Unknown number",p=P[k]?pp(k):null;
+  if(p&&c.bid)p.bid[0]++;
+  const ans=()=>{markB(id);if(p){meet(k);p.cx=S.dn;if(c.bid)p.bid[1]++}
+    const sc=arr(c.scene).filter(x=>x.kind!=="ring").map(pn=>Object.assign({_k:k},pn)),ch=choices(k,c.ch,n);
+    cut(n,sc,ch.length?ch:[["Hang up",0]],{src:id,k})};
+  cut("Call from "+n,[{kind:"ring",who:[[k,"flat"]],cap:n+" is calling."}],[["Answer",ans],["Decline",()=>{markB(id);if(p)p.mood=p.mood==="up"?"flat":p.mood}],
+    ["Can't talk",()=>{markB(id);log("You let "+n+" know you can't talk.")}]],{src:id,k});
+}
+
+// ---------- the street ----------
+// On a move, at most once a slot: a written encounter from the town's street.json may stop you, if its place, slot, leg,
+// day, gap (days since it last played, 5 unless set) and condition allow. It takes no slot.
+function streetRoll(){
+  if(S.se1===now()||r()>=.3)return;
+  const s=slotId(S.sl),w=STREET.filter(e=>(S.se[e.id]==null||S.dn-S.se[e.id]>=(e.gap||5))&&(!e.at||e.at===S.at||HOOK.resolve(e.at)===S.at)
+    &&(!e.slot||inr(s,e.slot))&&(e.leg==null||legIn(e.leg))&&(e.wd==null||inr(wdNow(),e.wd))&&whenOk(null,e.when));
+  if(!w.length)return;
+  const e=pick(w);S.se1=now();
+  const used=()=>{S.se[e.id]=S.dn};
+  const ch=choices(null,e.ch,e.title||placeName(S.at),null,used);
+  cut(e.title||placeName(S.at),e.scene,ch.length?ch:[["Go on",used]],{src:e.id});
+}
+
+// ---------- the epilogue ----------
+// Each person you met gives their card: the variant an epi effect picked (an index), else the first whose condition holds.
+// K7's epi.js builds the End of the Dock and Noche Buena from these.
+function folkEpi(){
+  const out=[];
+  for(const k in S.pp){if(!S.pp[k].met)continue;const es=arr((EPIP[k]||{}).epi||(LN[k]||{}).epi);if(!es.length)continue;
+    const v=S.pp[k].epi,e=typeof v==="number"&&es[v]?es[v]:es.find(x=>whenOk(k,x.when));if(e)out.push(Object.assign({k},e))}
+  return out;
+}
+const dockOf=k=>arr((EPIP[k]||{}).dock);
+
+// ---------- tokens (stand-in for K3's tokens.js) ----------
+// Pronoun tokens follow the person's casting ({he:k} and the rest, bible 1.2); player tokens follow the save. Real riders
+// never enter story text: {winner} and {leader} are "the winner" and "the points leader" until race.js knows better.
+const PRON={m:{he:"he",He:"He",him:"him",his:"his",hers:"his",himself:"himself",man:"man",son:"son",brother:"brother",king:"king",mr:"Mr",nephew:"nephew"},
+  w:{he:"she",He:"She",him:"her",his:"her",hers:"hers",himself:"herself",man:"woman",son:"daughter",brother:"sister",king:"queen",mr:"Ms",nephew:"niece"},
+  x:{he:"they",He:"They",him:"them",his:"their",hers:"theirs",himself:"themselves",man:"person",son:"child",brother:"sibling",king:"monarch",mr:"Mx",nephew:"nibling"}};
+const ord=n=>n+(n%100>10&&n%100<14?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th");
+function tok0(s,k){
+  return String(s).replace(/\{(\w+)(?::(\w+))?\}/g,(m,a,b)=>{
+    if(b){const q=P[b],c=HOOK.castOf(b)||(q&&q.g==="he"?"m":q&&q.g==="she"?"w":"x");return (PRON[c]||PRON.x)[a]||m}
+    switch(a){case"me":return S.me.first+" "+S.me.last;case"mylast":return S.me.last;case"mynum":return "Number "+S.me.num;case"desc":return "the ski";
+      case"place":return resNow().p?ord(resNow().p):"";case"pos":return tab().pos?ord(tab().pos):"";case"leader":return "the points leader";
+      case"winner":return "the winner";case"town":return CITY0.n||"";case"trophy":return CITY0.trophy||"";case"days":return String(daysToLine());default:return m}});
+}
+// ---------- tokens ----------
+// Joined into tour.js at //@tokens (docs/tour/tech.md 2.10; WRITING.md 4.1). Fills the text tokens in a line and returns
+// plain text: the kernel escapes whatever comes back (panelText, choiceOf), so a player's name or a town's name can never
+// carry markup into the page. It replaces the kernel's stand-in through HOOK.tok.
+//
+// Pronoun tokens ({he:k} and the rest) follow the person's casting (people.js castOf): a two-casting person's locked or
+// current casting, else a one-casting person's g. The player has no pronouns. Player tokens follow the save; {me} and
+// {mylast} print the racing name (Dustin Charrier by default), and the checker keeps them out of crime and ♥ lines.
+// Real riders never enter story text: {leader} and {winner} name a rival or the player, else "the points leader" and
+// "the winner". An unknown token, or a pronoun token for someone not loaded, is left as written, so a slip shows instead of vanishing.
+
+const TOKP={m:{he:"he",him:"him",his:"his",hers:"his",himself:"himself",man:"man",son:"son",brother:"brother",king:"king",mr:"Mr",nephew:"nephew"},
+  w:{he:"she",him:"her",his:"her",hers:"hers",himself:"herself",man:"woman",son:"daughter",brother:"sister",king:"queen",mr:"Ms",nephew:"niece"},
+  x:{he:"they",him:"them",his:"their",hers:"theirs",himself:"themselves",man:"person",son:"child",brother:"sibling",king:"monarch",mr:"Mx",nephew:"nibling"}};
+const up1=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const ordn=n=>n+(n%100>10&&n%100<14?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th");
+// A person's pronoun set: m, w or x (x for anyone unknown, so a token never prints a wrong gender).
+const pronOf=k=>{const c=HOOK.castOf(k);if(c==="m"||c==="w")return c;const g=P[k]&&P[k].g;return g==="he"?"m":g==="she"?"w":"x"};
+
+// Colour words for the hull description ("the blue-and-yellow ski"), by the nearest of a few plain colours.
+const HUES=[["black",[20,20,20]],["white",[240,240,240]],["grey",[128,128,128]],["silver",[192,192,192]],["red",[200,30,30]],["orange",[240,130,20]],
+  ["yellow",[245,200,30]],["green",[30,150,60]],["teal",[0,128,128]],["blue",[30,90,210]],["navy",[20,30,90]],["purple",[120,50,160]],["pink",[240,120,170]],["gold",[200,160,60]]];
+function hueName(hex){
+  const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||""));if(!m)return "";
+  const n=parseInt(m[1],16),c=[n>>16,(n>>8)&255,n&255];let best="",d0=1e9;
+  for(const [nm,v] of HUES){const d=(c[0]-v[0])**2+(c[1]-v[1])**2+(c[2]-v[2])**2;if(d<d0){d0=d;best=nm}}
+  return best;
+}
+// {desc}: the chrome wrap while VOS sponsors you (it replaces your livery on the water, tech 2.2), else the description
+// the law wrote, else your own livery.
+function descText(){
+  if(S.spon&&S.spon.vos)return "the chrome ski";
+  const d=S.desc||(S.me&&S.me.liv)||{},a=hueName(d.hull),b=hueName(d.trim);
+  return a&&b&&a!==b?"the "+a+"-and-"+b+" ski":a?"the "+a+" ski":"the ski";
+}
+// A rival (a tour person on the water) by name, the player as "you", anyone else as the fallback.
+const rivalName=(id,fall)=>id==="me"||id==="you"?"you":P[id]&&P[id].tour?P[id].n:fall;
+
+function tokFill(s,k){
+  return String(s==null?"":s).replace(/\{(\w+)(?::(\w+))?\}/g,(m,a,b)=>{
+    if(b){if(!P[b])return m;const lo=a[0].toLowerCase()+a.slice(1),set=TOKP[pronOf(b)];
+      if(set[lo]==null)return m;return a===lo?set[lo]:up1(set[lo])}
+    const me=S.me||{};
+    switch(a){
+      case "me":return [me.first,me.last].filter(Boolean).join(" ");
+      case "mylast":return me.last||"";
+      case "mynum":return "Number "+me.num;
+      case "desc":return descText();
+      case "place":{const p=resNow().p;return p?ordn(p):""}
+      case "pos":return tab().pos?ordn(tab().pos):"";
+      case "leader":return rivalName(tab().leaderk||tab().leader,"the points leader");
+      case "winner":return rivalName(resNow().winner,"the winner");
+      case "town":return CITY0.n||"";
+      case "trophy":return CITY0.trophy||"";
+      case "days":return String(daysToLine());
+      default:return m}
+  });
+}
+HOOK.tok=(s,k)=>tokFill(s,k);
+// ---------- people ----------
+// Joined into tour.js at //@people (docs/tour/tech.md 4.5, S7, S10, S16). Castings, who is young or shielded, who is in
+// town, where each person is in a slot and who is at a place. It replaces the kernel's stand-ins through HOOK.castOf,
+// HOOK.inTown, HOOK.where and HOOK.present. The records themselves (pp, stage, bond, trust, scar, meet, gossip) stay the
+// kernel's; love.js adds the romance fields to them as it first needs each one.
+
+// ---------- castings ----------
+// A two-casting role (cast:{design, both}) is cast by the player's eye setting: "men" casts every role as a man, "women"
+// as a woman, "everyone" uses the role's designed casting. S.cast[k] locks at the first meeting (meet in folk.js), and
+// before that the casting follows the current setting, so a change in You still shows the right face. Anyone else has
+// no casting (null) and their own g.
+function castOfK(k){
+  const q=P[k];if(!q||!q.cast)return null;
+  if(S&&S.cast[k])return S.cast[k];
+  const eye=S&&S.me&&S.me.eye,d=q.cast.design==="w"?"w":"m";
+  if(q.cast.both===false)return d;
+  return eye==="men"?"m":eye==="women"?"w":d;
+}
+HOOK.castOf=k=>castOfK(k);
+// A panel's casting key (S10): the sorted castings of the two-casting people in it, "camille:w,nico:m", or "" when nobody
+// in it has two castings. It picks that combination's own picture, establishing shot and chain (photo.js).
+const castKey=who=>[...new Set(arr(who).map(w=>Array.isArray(w)?w[0]:w).filter(k=>P[k]&&P[k].cast))].sort().map(k=>k+":"+castOfK(k)).join(",");
+
+// ---------- the young and the shielded (S16) ----------
+// young is anyone under 25, whether or not the pack says so: never romanceable, never flirted with, in written lines or
+// live ones. shield names the topics a person is kept out of by name (romance, nightlife, betting, crime).
+const youngK=k=>{const q=P[k];return !!q&&(q.young===true||(typeof q.age==="number"&&q.age<25))};
+const shieldK=(k,topic)=>!!P[k]&&arr(P[k].shield).includes(topic);
+// Whether a person can be romanced at all: rom, an adult of 25 or more, and not shielded from romance.
+// It fails closed: a romanceable person with no age is not romanced.
+const romOk=k=>{const q=P[k];return !!q&&!!q.rom&&typeof q.age==="number"&&q.age>=25&&!youngK(k)&&!shieldK(k,"romance")};
+
+// ---------- schedules (S7) ----------
+// A row [place | "@role" | "<c>:<place>" | "<set>", from, to, rule] covers a slot when its hours cover the slot's anchor
+// hour (from inclusive, to exclusive, hours past 24 after midnight). Among the rows that cover it, a row with any rule key
+// (leg, wd, d, dow, when) beats a row with none, and among rows of the same kind the first listed wins. A row whose place
+// does not resolve in this town is passed over, so a follower's @role row falls through to the next one where the town
+// has no such role.
+function rowCovers(k,row,h){
+  const from=row[1],to=row[2],x=row[3]||{};
+  if(!((h>=from&&h<to)||(h+24>=from&&h+24<to)))return false;
+  return rowRule(k,x);
+}
+const rowRule=(k,x)=>(x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
+  &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
+const rowSpec=row=>!!row[3]&&Object.keys(row[3]).length>0;
+const schedRows=k=>arr(following(k)?EPIP[k].follow.sched:P[k]&&P[k].sched);
+function schedOf(k,h=hourNow()){
+  const rows=schedRows(k);
+  for(const spec of [true,false])for(const row of rows)if(rowSpec(row)===spec&&rowCovers(k,row,h)){const at=HOOK.resolve(row[0]);if(at)return at}
+  return null;
+}
+// Whether any row of a person's schedule can place them in this leg at some hour (a tour person "resolves in this leg").
+const schedHere=k=>schedRows(k).some(row=>rowRule(k,row[3]||{})&&!!HOOK.resolve(row[0]));
+
+// ---------- in town, where, present (tech 4.4) ----------
+// In town: their own pack is the current town; a tour person whose schedule resolves in this leg; a follower from the
+// first leg after they joined (or Rory, who always travels); someone holding a "see you at Havasu" promise on the last
+// race leg while both of you are free; a fly-out covering today; this leg's crew.
+function inTownK(k){
+  const q=P[k];if(!q||!S)return false;const p=S.pp[k],g=leg();
+  if(q.c===S.c)return true;
+  if(q.trav)return true;
+  if(p&&p.trav&&(p.travLi==null||S.li>p.travLi))return true;
+  if(S.fly[k]&&S.fly[k].leg===S.leg&&S.dn>=S.fly[k].from&&S.dn<=S.fly[k].to)return true;
+  if(g&&arr(g.crew).includes(k))return true;
+  if(S.hv.includes(k)&&g&&g===legs().filter(x=>x.kind==="race").slice(-1)[0]&&!(p&&p.taken))return true;
+  if(q.tour||q.c==="tr")return schedHere(k);
+  return false;
+}
+// Where someone is this slot, or null (not in town, or on the phone). A person shielded from nightlife is never placed at
+// a bar or a party at Night: a place with the bar or party role, as the checker reads it, or of that kind.
+function whereK(k){
+  if(!HOOK.inTown(k))return null;
+  const at=schedOf(k);
+  if(at&&slotId(S.sl)==="n"&&shieldK(k,"nightlife")&&L[at]&&(arr(L[at].roles).some(x=>x==="bar"||x==="party")||/bar|party|club/.test(L[at].kind||"")))return null;
+  return at;
+}
+HOOK.inTown=k=>inTownK(k);
+HOOK.where=k=>whereK(k);
+HOOK.present=at=>Object.keys(P).filter(k=>HOOK.where(k)===at);
+
+// ---------- a person at a glance (for the People tab, K4) ----------
+const ROMST=["","Flirting","Seeing","Together","Ex","All in","Fling","Far","On a break"];
+function personCard(k){
+  const q=P[k];if(!q)return null;const p=pp(k);
+  return {k,n:q.n,cast:castOfK(k),stage:stage(k),b:Math.round(p.b),t:Math.round(p.t),met:!!p.met,here:HOOK.inTown(k),at:HOOK.where(k),
+    rom:romOk(k),state:ROMST[p.st]||"",tell:typeof sparkTell==="function"?sparkTell(k):"",taken:!!p.taken,hid:!!p.hid,excl:!!p.excl};
+}
+// ---------- love ----------
+// Joined into tour.js at //@love (docs/tour/tech.md 4.6; GDD 5.4; romance brief 2–7; bible 1.13, 4.16). The relationship
+// model: spark, jealousy and worry, the states and their claims, the gates, the town limits, locks, the young and the
+// shielded, the tones table, secrets and leaks, the confrontation, the contact clock, the bid ledger, homecomings,
+// ultimatums, wait clocks, straying by neglect, betrayal candidates, the "Look up." surprise, the morning after, and Vale's
+// contract. Numbers come from tour.json rules.love, with the GDD's values as defaults.
+//
+// It plugs into the kernel by assignment only: HOOK.heartOk and HOOK.tone, the love entries of FX and WHEN, the event
+// kinds leak, conf, nag, end, surprise, home, ult, fight, morn, reveal and stray, and its own day and slot hooks. A ♥
+// choice that cannot be offered is hidden, never shown disabled. A lock hides ♥ choices only: tones still move spark.
+
+const LDEF={gates:{flirt:[28,15],ask:[35,35],kiss:45,night:[55,40],talk:[60,50,40,3],keys:[80,70,2],fling:[45,20],follow:[50,60]},
+  contact:{nag:4,end:10},bids:[0.8,0.5,0.3],bidUp:{b:4,t:2,sp:4},bidDown:{b:-6,jl:10},leakCap:0.4,leakBase:0.05,
+  leakSrc:{tie:0.5,clip:0.8,rival:0.5,fling:0.6,lux:0.3,fame:0.1,teamhotel:0.2},weightFall:2,hearts:3,adr:{hours:6,x:1.5},
+  style:{secure:0.7,anxious:1.5,avoidant:1,volatile:1.3},flirt:{loved:[4,8],hated:-3},apart:{day:1,max:7},stale:{days:3,day:-1},
+  fight:-5,lie:[0.3,0.05,0.004],neglect:{b:60,t:35,days:7},surprise:{b:70,jl:40,chance:0.15},jlx:[30,50,65,85],floor5:25};
+const LR=()=>{const R=(T&&T.rules&&T.rules.love)||{},o=Object.assign({},LDEF,R);o.gates=Object.assign({},LDEF.gates,R.gates||{});
+  o.leakSrc=Object.assign({},LDEF.leakSrc,R.leakSrc||{});return o};
+// Love's own corner of the save: the leg last seen (for arrivals), Vale's deal as last seen, checks done once a leg.
+const LV=()=>S.lv||(S.lv={leg:S.leg,dn:S.dn,vdeal:false,vck:{},surp:{},morn:null});
+const VALE="vale",VDEAL="mia_vale_deal",VBREACH="mia_vale_breach",VOUT="mia_vale_out";
+
+// ---------- states and claims ----------
+// 0 none, 1 flirting, 2 seeing, 3 together, 4 ex, 5 all in, 6 fling, 7 far, 8 on a break (romance brief 2.3). A claim on
+// you: seeing, together, all in, far, and a fling you lied to (6.1). On a break is frozen: no claim and no clock.
+const CLAIMST=[2,3,5,7];
+const claimK=k=>{const p=S.pp[k];return !!p&&(CLAIMST.includes(p.st)||(p.st===6&&p.lied>0))};
+const claimsK=()=>Object.keys(S.pp).filter(claimK);
+const partnerK=k=>{const p=S.pp[k];return !!p&&(claimK(k)||p.st===6||p.st===8)};
+const styleX=k=>(LR().style||{})[P[k]&&P[k].style]||1;
+function setSt(k,s){
+  const p=pp(k),old=p.st;if(old===s)return;
+  p.st=s;p.stDn=S.dn;p.stLi=S.li;
+  if((s===3||s===5)&&old!==3&&old!==5)p.togR=rnd();
+  if(s===5)p.sp=Math.max(p.sp,LR().floor5);
+  if(CLAIMST.includes(s)&&!CLAIMST.includes(old)&&p.cx<0)p.cx=S.dn;
+  if(s===4){p.excl=0;p.nagd=null;p.endq=0;
+    // A fling that ended badly holding a crime secret about you can reach the case (tech 6.1, tr_case_tip).
+    if(P[k]&&P[k].town==="heart"&&S.sec.some(x=>x.k===k&&x.kind==="crime"&&!x.done))flagSet("tr_case_tip")}
+}
+// Flirting starts with spark 20+ and bond 28+, and falls back to none when spark drops under 15 (romance brief 2.3).
+function stateTick(k){
+  const p=S.pp[k];if(!p||!romOk(k))return;
+  if(p.st===0&&p.sp>=20&&p.b>=28&&!limitNow().noNew)setSt(k,1);
+  else if(p.st===1&&p.sp<15)setSt(k,0);
+}
+
+// ---------- the meters ----------
+// Spark: ×1.5 inside the adrenaline window; Rory's gains halved until rory_lit has played; never under 25 when all in; a
+// fall marks "Cooling". Nobody young or shielded from romance has spark at all.
+function spAdd(k,v){
+  const p=S.pp[k];if(!p||!P[k]||!v||youngK(k)||shieldK(k,"romance"))return;
+  const R=LR();let d=v;
+  if(d>0){if(S.adr>0)d*=(R.adr&&R.adr.x)||1.5;if(k==="rory"&&S.bt.rory_lit==null)d*=.5;if(d>=4)p.lastNew=S.dn}
+  else p.cool=S.dn;
+  p.sp=cl(p.sp+d);if(p.st===5)p.sp=Math.max(p.sp,R.floor5);
+  stateTick(k);
+}
+// Jealousy only for someone with a claim on you, or a crush (spark 50+), and scaled by their style.
+function jlAdd(k,v){
+  const p=S.pp[k];if(!p||!P[k]||!v)return;
+  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k)}
+  p.jl=cl(p.jl+v);
+}
+const woAdd=(k,v)=>{const p=S.pp[k];if(p&&P[k])p.wo=cl(p.wo+v)};
+FX.sp=(v,k)=>spAdd(k,v);FX.jl=(v,k)=>jlAdd(k,v);FX.wo=(v,k)=>woAdd(k,v);
+FX.spk=v=>each(v,(o,n)=>spAdd(o,n));FX.jlk=v=>each(v,(o,n)=>jlAdd(o,n));FX.wok=v=>each(v,(o,n)=>woAdd(o,n));
+FX.rom=(v,k)=>{if(!P[k])return;if(v&&v!==4&&!romOk(k)){note(whoName(k)+" is never romanced");return}setSt(k,v)};
+FX.romk=v=>each(v,(o,s)=>FX.rom(s,o));
+FX.jlall=(v,k)=>{for(const o of claimsK())if(o!==k&&P[o])jlAdd(o,v)};
+// A follower is in the paddock from the leg after they joined (people.js inTown).
+{const trav0=FX.trav;FX.trav=(v,k,p)=>{trav0(v,k,p);if(p){if(p.trav&&p.travLi==null)p.travLi=S.li;if(!p.trav)p.travLi=null}}}
+// A standing promise of no lies is kept until a lie breaks it (Vale's vale_nolies). Like every standing promise it is
+// judged per round (tech 2.7 promise): promDay sets it kept again at each new round, so a lie breaks that round only.
+{const prom0=FX.promise;FX.promise=(v,k,p)=>{prom0(v,k,p);if(p&&p.prom&&/nolies/.test(p.prom.id))p.prom.ok=true}}
+// An overnight with a romanced person: the morning after plays from their lines (tech 2.5 morning).
+{const sleep0=FX.sleep;FX.sleep=(v,k,p)=>{sleep0(v,k,p);if(v&&p&&romOk(k)){p.nt=S.dn;if(arr(LN[k]&&LN[k].morning).length)LV().morn=k}}}
+
+// Spark is shown only as tells (GDD 5.4).
+function sparkTell(k){
+  const p=S.pp[k];if(!p)return "";
+  if(p.cool!=null&&S.dn-p.cool<=2&&p.sp<80)return "Cooling";
+  const s=p.sp;return s>=80?"Can't keep it off their face":s>=60?"Texts you after midnight":s>=40?"Looks at you a beat too long":s>=20?"Keeps finding reasons to be near you":"";
+}
+
+// ---------- the tones table ----------
+// A loved tone warms spark by 4 to 8, a hated one cools it by 3, whatever the choice, even while a lock hides the ♥
+// choices (GDD 5.4), so a romance can open late without starting from nothing.
+HOOK.tone=(k,tone)=>{
+  const q=P[k];if(!q||!q.tones||!tone)return;const R=LR();
+  if(arr(q.tones.love).includes(tone)){const [lo,hi]=arr(R.flirt.loved);spAdd(k,lo+Math.round(r()*((hi==null?lo:hi)-lo)))}
+  else if(arr(q.tones.hate).includes(tone))spAdd(k,R.flirt.hated);
+};
+
+// ---------- gates and limits ----------
+// A gate opens an option, never an outcome (GDD 5.4). gateOk names: flirt, ask, kiss, night, talk, keys, fling, follow.
+function gateOk(k,name){
+  const p=pp(k),G=LR().gates,g=x=>arr(x),b=p.b,t=p.t,sp=p.sp,st=p.st;
+  switch(name){
+    case "flirt":return b>=g(G.flirt)[0]||sp>=g(G.flirt)[1];
+    case "ask":return [2,3,5,6,7].includes(st)||(b>=g(G.ask)[0]&&sp>=g(G.ask)[1]);
+    case "kiss":return [1,2,3,5,6].includes(st)&&sp>=g(G.kiss)[0];
+    case "night":return [2,3,5,6].includes(st)&&sp>=g(G.night)[0]&&t>=g(G.night)[1]&&!S.drunk;
+    case "talk":return b>=g(G.talk)[0]&&t>=g(G.talk)[1]&&sp>=g(G.talk)[2]&&p.dv.length>=(g(G.talk)[3]||3);
+    case "keys":return st===3&&b>=g(G.keys)[0]&&t>=g(G.keys)[1]&&p.togR!=null&&rnd()-p.togR>=(g(G.keys)[2]||2)&&(p.homes||0)>=1;
+    case "fling":return legIn("road")&&sp>=g(G.fling)[0]&&b>=g(G.fling)[1];
+    case "follow":return b>=g(G.follow)[0]&&sp>=g(G.follow)[1];
+  }
+  return true;
+}
+// The town's limit (GDD 5.4, WRITING 5.5): restraint (Doha: no kiss and no overnight, with anyone), kissOnly (Toba: a
+// kiss at most), and no new romance at the finale (the leg whose week holds the End of the Dock).
+function limitNow(){
+  const g=leg(),c=CITY0||{};
+  return {restraint:!!g&&g.limit==="restraint"||c.limit==="restraint",kissOnly:!!g&&g.limit==="kissOnly"||c.kissOnly===true||c.limit==="kissOnly",
+    noNew:!!g&&seamsOf(g).some(x=>x.v==="!enddock")};
+}
+// What a ♥ choice leads to, read from its then panels: an overnight (the night insert) or a kiss.
+function choiceKind(c){
+  const ps=[...arr(c.then),...arr(c.win&&c.win.then),...arr(c.lose&&c.lose.then)];
+  return c.limit==="night"||ps.some(x=>x&&x.night===true)?"night":c.limit==="kiss"||ps.some(x=>x&&x.kind==="kiss")?"kiss":"";
+}
+// Whether a ♥ choice shows (tech 4.6 Limits): someone romanceable (rom, 25 or older, not young, not shielded), their lock,
+// three ♥ a day, sober, the town limit, and the gate for what the choice is (c.gate from the talk menu, else its panels).
+function heartOkK(k,c){
+  c=c||{};
+  if(!P[k]||!romOk(k))return false;
+  const q=P[k],p=pp(k),lim=limitNow(),kind=choiceKind(c);
+  if(q.lock&&!whenOk(k,q.lock))return false;
+  if(S.hearts.dn===S.dn&&S.hearts.n>=(LR().hearts||3))return false;
+  if(S.drunk)return false;
+  if(lim.noNew&&!p.st)return false;
+  if(kind==="kiss"&&(lim.restraint||!gateOk(k,"kiss")))return false;
+  if(kind==="night"&&(lim.restraint||lim.kissOnly||!gateOk(k,"night")))return false;
+  if(c.gate&&!gateOk(k,c.gate))return false;
+  return true;
+}
+HOOK.heartOk=(k,c)=>heartOkK(k,c);
+
+// ---------- conditions ----------
+WHEN.claim=(v,k)=>!!P[k]&&claimK(k)===v;
+WHEN.romn=v=>claimsK().length>=v;
+WHEN.romnx=v=>claimsK().length<=v;
+
+// ---------- secrets and leaks ----------
+// A secret is {k, o, w, kind, day, src}: about k, kept from o ("*" is everyone with a claim), weight w, kind love or crime.
+// While Vale's couple deal holds, being seen with her is content: no love secret about her is made (bible 4.16).
+FX.secret=(v,k)=>{
+  v=arr(v);
+  if(v[0]==="told"){const s=S.sec[S.toldi];if(s)s.w+=v[1]||0;return}
+  const kind=v[2]||"love";
+  if(k===VALE&&kind==="love"&&flagOn(VDEAL)){note("With the couple deal, being seen with Vale is content");return}
+  S.sec.push({k,o:v[0],w:v[1]||0,kind,day:S.dn,src:[],c:S.c,night:CHOSEN&&CHOSEN.night?1:0});
+};
+// The choice being made in this tap (folk.js choiceOf calls HOOK.chosen before anything it does), so a secret knows
+// whether it was a night or a kiss: a night is a choice whose then panels hold the night insert. Cleared once the tap's
+// work is over.
+let CHOSEN=null;
+HOOK.chosen=(k,c)=>{CHOSEN={k,night:choiceKind(c||{})==="night"};queueMicrotask(()=>{CHOSEN=null})};
+// A written exposure plays now. It counts as public (a post, a broadcast, a photo) for Vale's contract.
+FX.leak=(v,k)=>{const i=v==="told"?S.toldi:S.sec.findIndex(s=>s.k===k&&!s.out);if(i!=null&&i>=0&&S.sec[i])leakNow(i,"written")};
+function leakNow(i,via){const s=S.sec[i];s.out=1;s.via=via;s.lday=S.dn;pq("leak:"+i);valeLeak(s)}
+// Confessing to k (romance brief 6.5): every open secret kept from k is told, at the confession's price.
+FX.reveal=(v,k)=>{
+  if(!P[k])return;const own=S.sec.filter(s=>!s.done&&s.k!==k&&(s.o===k||s.o==="*"));
+  if(!own.length)return;for(const s of own){s.out=1;s.done=1;s.conf=1}
+  outcome(k,"conf");
+};
+// A lie: one more on k's count, the secrets kept from k grow by half, and a no-lies promise to k is broken.
+FX.lie=(v,k,p)=>{
+  if(!p)return;p.lied+=typeof v==="number"?v:1;
+  for(const s of S.sec)if(!s.out&&(s.o===k||s.o==="*")&&s.k!==k)s.w=Math.round(s.w*1.5);
+  if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
+};
+// know:n marks k's trust reveal n (trust 30, 50, 70) as learned now and plays it after the scene; a bigger number is a
+// trust level as it is.
+FX.know=(v,k,p)=>{
+  if(!p)return;const n=+v,lv=n>=1&&n<=3?[30,50,70][n-1]:n;p.know=Math.max(p.know,lv);
+  if(n>=1&&n<=3&&arr(P[k].know)[n-1])pq("reveal:"+k+":"+n);
+};
+EV.reveal=a=>{const [k,n]=a.split(":");const q=P[k];if(!q)return;
+  cut(q.n,[{bg:S.at,who:[[k,"flat"]],cap:arr(q.know)[+n-1]||""}],[["Go on",0]],{src:"know:"+k,k})};
+
+// The morning roll (tech 4.6 Secrets): chance = w/100 × (0.05 + sources), capped at 0.4. Returns [chance, how it would
+// get out]; a leak through a posted clip is public, one through friends is private.
+const tie1=(a,b)=>!!((P[a]&&P[a].ties&&P[a].ties[b])||(P[b]&&P[b].ties&&P[b].ties[a]));
+function leakChance(s){
+  const R=LR(),src=R.leakSrc;if(s.out||s.done||!s.w||s.k==="quinn")return [0,"none"];
+  let add=0,via="tie";
+  const to=s.o==="*"?claimsK().filter(o=>o!==s.k):[s.o];
+  for(const o of to){if(!P[o])continue;if(tie1(s.k,o))add+=src.tie;
+    for(const x in P)if(x!==o&&x!==s.k&&tie1(x,s.k)&&tie1(x,o))add+=src.tie*(HOOK.inTown(x)?1:.1)}
+  if(!(s.k===VALE&&flagOn(VDEAL))&&S.clips.some(c=>c.who===s.k&&c.posted!=null&&S.dn-c.posted<=3)){add+=src.clip;via="clip"}
+  for(const x of arr(s.src))if(/^rival:/.test(x)){const id=x.slice(6);add+=src.rival*(resNow().done&&arr(resNow().ahead).includes(id)?2:1)}
+  if(arr(s.src).includes("fling")||(P[s.k]&&P[s.k].town==="heart"&&S.pp[s.k]&&S.pp[s.k].st===4))add+=src.fling;
+  if(P.lux&&HOOK.inTown("lux"))add+=src.lux;
+  add+=src.fame*Math.floor((S.fol||0)/1e5);
+  if(S.lodge==="teamhotel")add+=src.teamhotel;
+  let ch=s.w/100*((R.leakBase??0.05)+add);
+  if(S.lodge==="niceplace")ch*=.5;
+  return [Math.min(R.leakCap,ch),via];
+}
+function leakRolls(){
+  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
+  // Weight falls 2 a week once the town is behind you.
+  if(dow()===1)for(const s of S.sec)if(!s.out&&!s.done&&!HOOK.inTown(s.k))s.w=Math.max(0,s.w-LR().weightFall);
+}
+
+// ---------- the confrontation ----------
+// A leak, or jealousy 65 (romance brief 6.5–6.6; bible 1.13). The confronting person's lines (leak.confront) set the scene;
+// the four choices are always Confess, Lie, Blame the moment (a kiss only, never a night) and Walk out, with the written
+// choices' labels where they exist. Each plays the matching panels (leak.confess, leak.lie.ok or .fail, leak.blame,
+// leak.walk). A confrontation comes to you and uses no slot.
+EV.leak=a=>{
+  const i=+a,s=S.sec[i];if(!s)return;
+  const to=(s.o==="*"?claimsK().filter(o=>o!==s.k):[s.o]).filter(o=>P[o]);
+  if(!to.length){log("Word gets out about you and "+whoName(s.k)+".");return}
+  for(const o of to.slice(1))pq("conf:"+i+":"+o);
+  confront(i,to[0]);
+};
+EV.conf=a=>{const j=a.indexOf(":"),i=+a.slice(0,j),o=a.slice(j+1);
+  confront(i>=0?i:S.sec.findIndex(s=>!s.done&&s.k!==o&&(s.o===o||s.o==="*")),o)};
+// A secret about a kiss, not a night, as recorded when it was made.
+const kissOnly=s=>!s.night;
+function confront(i,o){
+  const q=P[o];if(!q)return;const p=pp(o),s=i>=0?S.sec[i]:null,lk=(LN[o]&&LN[o].leak)||{},t=q.n;
+  p.cx=S.dn;p.jlt=0;
+  const b=arr(lk.confront).find(x=>whenOk(o,x.when))||null,wc=arr(b&&b.ch);
+  const scene=b?arr(b.scene).map(pn=>Object.assign({_k:o},pn)):[{bg:S.at,who:[[o,"cold"]],cap:s?t+" knows.":t+" wants to talk. Now."}];
+  const isC=x=>!!(x.fx&&x.fx.reveal),isL=x=>!!(x.fx&&x.fx.lie!=null),isW=x=>!isC(x)&&!isL(x);
+  const lab=(f,d)=>{const x=wc.find(f);return x?HOOK.tok(x.t,o):d};
+  // A written choice's other effects still apply; the engine does the confessing and the lying.
+  const extra=f=>{const x=wc.find(f);if(x&&x.fx){const fx=Object.assign({},x.fx);delete fx.reveal;delete fx.lie;fxDo(o,fx)}};
+  const then=(ps,fn)=>()=>{fn();cut(t,arr(ps).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})};
+  if(!s){
+    // Jealousy with nothing to find: reassurance lands only at trust 50+; below that it reads as lip service.
+    cut(t,scene,[["\"You're the one.\"",()=>jlAdd(o,p.t>=50?-10:5)],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
+    return;
+  }
+  const done=()=>{s.done=1;s.out=1},found=!!s.out,ch=[];
+  ch.push([lab(isC,"Tell the truth"),then(lk.confess,()=>{done();extra(isC);outcome(o,"conf")})]);
+  ch.push([lab(isL,"Lie"),()=>{
+    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,okd=r()<odds;
+    p.lied++;if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
+    if(okd){s.out=0;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
+    else then(lk.lie&&lk.lie.fail,()=>{done();outcome(o,found?"worse":"found")})()}]);
+  if(s.kind==="love"&&kissOnly(s))ch.push(["Blame the moment",then(lk.blame,()=>{done();outcome(o,"blame")})]);
+  ch.push([lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);if(found){done();outcome(o,"found")}else{jlAdd(o,10);bond(o,-5)}})]);
+  cut(t,scene,ch,{src:"conf:"+o,k:o});
+}
+// How bad it is (romance brief 6.6; GDD 5.4), by o's state: confessed, found out, a step worse (a lie that failed), or
+// blamed on the moment. A volatile person who stays adds spark +8 making up.
+function outcome(o,mode){
+  const p=pp(o),st=p.st,sty=P[o]&&P[o].style;
+  if(mode==="conf"){
+    scar(o,10,5);jlAdd(o,30);
+    if(st===3){if(sty!=="secure"||r()>=.5)setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
+  }else if(mode==="blame"){if(sty==="secure"){jlAdd(o,10);bond(o,-3)}else{scar(o,5,5);jlAdd(o,15)}}
+  else{
+    const lv=mode==="worse"?([1,2,7].includes(st)?3:st===3?5:st):st;
+    if(lv===3){scar(o,30,20);setSt(o,sty==="secure"||sty==="anxious"?8:4)}
+    else if(lv===5){scar(o,45,30);setSt(o,4)}
+    else if(lv===6){scar(o,20,10);setSt(o,4)}
+    else{jlAdd(o,20);bond(o,-5);if(p.excl)scar(o,10,5)}
+    if(mode==="worse"&&(st===5||st===6))bond(o,-10);
+  }
+  if(sty==="volatile"&&(mode==="conf"||mode==="blame")&&p.st!==4)spAdd(o,8);
+}
+
+// ---------- jealousy over time ----------
+// It falls 5 a day spent together, 3 a day you were in touch, 1 otherwise; anxious people fade at half speed. Crossing 30
+// brings a pointed text, 50 the "who's that?" call (volatile: a confrontation), 65 a confrontation, 85 they act: an
+// ultimatum if they have one left, else they end it. Avoidant people withdraw instead (bond drops) until 85.
+function jlDay(){
+  const X=LR().jlx;
+  for(const k in S.pp){const p=S.pp[k];if(!P[k])continue;
+    if(p.jl>0){const f=P[k].style==="anxious"?.5:1,c=p.cx>=S.dn-1;p.jl=Math.max(0,p.jl-(c&&HOOK.inTown(k)?5:c?3:1)*f)}
+    if(p.jl<X[0]-5)p.jlt=0;
+    if(!(claimK(k)||p.sp>=50))continue;
+    const at=[...X].reverse().find(x=>p.jl>=x)||0;
+    if(at<=(p.jlt||0))continue;p.jlt=at;
+    if(P[k].style==="avoidant"&&at<X[3]){bond(k,-5);log(P[k].n+" goes quiet on you.");continue}
+    if(at===X[0])pq("nag:"+k+":jl");
+    else if(at===X[1])pq(P[k].style==="volatile"?"conf:-1:"+k:"nag:"+k+":call");
+    else if(at===X[2])pq("conf:-1:"+k);
+    else if(!ultStart(k))pq("end:"+k);
+  }
+}
+
+// ---------- the contact clock ----------
+// cx is the day of last contact (a call, an answered text, being together, a cx effect). A partner nags after 4 days and,
+// from 10, may end it: a roll weighted by style, never certain, always through a scene. Gaps reset it (onLeg).
+const ENDP={secure:.08,anxious:.2,avoidant:.25,volatile:.15};
+function contactDay(){
+  const C=LR().contact;
+  for(const k of claimsK()){const p=S.pp[k];if(!P[k])continue;
+    if(p.cx==null||p.cx===-1)p.cx=p.stDn!=null?p.stDn:S.dn;
+    if(p.nagd!=null&&p.cx>=p.nagd)p.nagd=null;
+    const d=S.dn-p.cx;
+    if(d>=C.nag&&p.nagd==null){p.nagd=S.dn;pq("nag:"+k)}
+    if(d>=C.end&&!p.endq&&r()<Math.min(.5,(ENDP[P[k].style]||.15)+.02*(d-C.end))){p.endq=1;pq("end:"+k)}
+  }
+}
+EV.nag=a=>{
+  const [k,why]=a.split(":"),q=P[k];if(!q)return;const p=pp(k),d=S.dn-p.cx;
+  const say=why==="jl"?"Who were you with last night?":why==="call"?"Who's that in the photo? Call me.":d+" days. Are you alive out there?";
+  cut(q.n,[{kind:why==="call"?"ring":"phone",who:[[k,why?"cold":"down"]],say:[[k,say]]}],
+    [["Call back now",()=>{p.cx=S.dn;bond(k,1);if(why)jlAdd(k,p.t>=50?-10:-3)}],["Later",()=>jlAdd(k,5)]],{src:"nag:"+k,k});
+};
+EV.end=k=>{
+  const q=P[k];if(!q)return;const p=pp(k);p.endq=0;if(!partnerK(k))return;
+  cut(q.n,[{kind:"phone",who:[[k,"cold"]],say:[[k,"I can't keep waiting on a phone that never rings."]]}],
+    [["Ask for one more chance",()=>{p.cx=S.dn;if(p.t>=50){setSt(k,8);log(q.n+" agrees to a break, not an ending.")}else{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}}],
+     ["Let it end",()=>{setSt(k,4);log(q.n+" ends it.")}]],{src:"end:"+k,k});
+};
+
+// ---------- spark over time ----------
+// Apart, with contact: +1 a day on the road, up to +7 a stretch. Together with nothing new for 3 days: -1 a day.
+function sparkDay(){
+  const R=LR();
+  for(const k of claimsK()){const p=S.pp[k];if(!P[k])continue;
+    if(HOOK.inTown(k)){p.apt=0;const n=p.lastNew!=null?p.lastNew:p.stDn!=null?p.stDn:S.dn;if(S.dn-n>R.stale.days)spAdd(k,R.stale.day)}
+    else if(p.cx>=S.dn-1&&(p.apt||0)<R.apart.max){p.apt=(p.apt||0)+1;const l=p.lastNew;spAdd(k,R.apart.day);p.lastNew=l}}
+}
+
+// ---------- the bid ledger ----------
+// Per partner per road leg (romance brief 7): 80%+ answered gives bond +4, trust +2, spark +4; under 50% bond -6 and
+// jealousy +10; under 30% two road legs running is a break (an ending for the avoidant).
+function ledger(k,road){
+  const p=pp(k),R=LR(),[hi,mid,lo]=R.bids,[a,n]=p.bid;p.bid=[0,0];
+  if(!road)return;
+  const x=a?n/a:1;p.bidLast=x;
+  if(x>=hi){bond(k,R.bidUp.b);trust(k,R.bidUp.t);spAdd(k,R.bidUp.sp);p.blow=0;p.blow3=0}
+  else if(x<mid){bond(k,R.bidDown.b);jlAdd(k,R.bidDown.jl);p.blow=(p.blow||0)+1;
+    if(x<lo){p.blow3=(p.blow3||0)+1;if(p.blow3>=2)setSt(k,P[k]&&P[k].style==="avoidant"?4:8)}else p.blow3=0}
+  else{p.blow=0;p.blow3=0}
+}
+
+// ---------- homecomings ----------
+// On every return to Miami, each partner's homecoming (romance brief 7; GDD 5.4; tech 4.6): suspicious at jealousy 50+,
+// idealised at 80%+ of their bids answered, strangers under 50% (with the brief's nag), and 50–80% an ordinary return
+// with no change. On a break resolves here, back together or over. The idealisation gap (spark - bond >= 25) queues a
+// fight on the second morning. A follower meets the partner here (jealousy +10).
+function homeKind(k){const p=pp(k),[hi,mid]=LR().bids,x=p.bidLast;
+  return p.jl>=50?"suspicious":x==null?"plain":x>=hi?"ideal":x<mid?"strangers":"plain"}
+function playHome(k){
+  const q=P[k];if(!q)return;const p=pp(k);
+  if(p.st===8)setSt(k,p.b>=50&&p.t>=40?3:4);
+  if(p.st===4){log(q.n+" doesn't come to arrivals.");return}
+  const kind=homeKind(k);p.homes=(p.homes||0)+1;p.cx=S.dn;p.hk=kind;
+  if(p.sp-p.b>=25)p.gapF=S.dn+1;
+  if(S.trav&&S.trav!==k&&P[S.trav])jlAdd(k,10);
+  if(kind==="strangers")pq("nag:"+k);
+  const b=kind==="plain"?null:arr(((LN[k]||{}).home||{})[kind]).find(x=>!seenB(x)&&whenOk(k,x.when));
+  if(b)return playBeat(Object.assign({k},b),{free:1});
+  cut(q.n,[{bg:S.at,who:[[k,kind==="ideal"?"up":kind==="strangers"||kind==="plain"?"flat":"cold"]],cap:kind==="ideal"?q.n+" is at arrivals.":kind==="plain"?q.n+" picks up where you left off.":kind==="strangers"?"Small talk. It feels like a first date.":q.n+" holds out a hand for your phone."}],[["Go on",0]],{src:"home:"+k,k});
+}
+EV.home=a=>{if(!a){evFire("home");return}playHome(a)};
+EV.fight=k=>{
+  const q=P[k];if(!q)return;spAdd(k,LR().fight);
+  cut(q.n,[{bg:S.at,who:[[k,"down"]],cap:"The second morning home: a fight about nothing. The dishes."}],
+    [["Make up",()=>{if(q.style==="volatile")spAdd(k,8);else bond(k,2)}],["Let it sit",()=>bond(k,-2)]],{src:"fight:"+k,k});
+};
+// The morning after an overnight: the first of their morning beats whose condition holds.
+EV.morn=k=>{const b=arr(LN[k]&&LN[k].morning).find(x=>!seenB(x)&&whenOk(k,x.when))||arr(LN[k]&&LN[k].morning).find(x=>whenOk(k,x.when));
+  if(b)playBeat(Object.assign({k},b),{free:1})};
+
+// ---------- ultimatums ----------
+// At most two per person a season (lines ult: {id, demand, days, when, scene, met, missed}). The demand plays when it is
+// made (its scene, or a panel with the demand). The day after it is due it resolves: met when its when holds (heat under
+// 20, a forfeit flag, the other an ex, All in...), or, for an ult with no when, when the flag named by its id is set;
+// missed otherwise. Without written outcomes, met gives bond and trust +10 and missed is a break.
+FX.ult=(v,k,p)=>{
+  if(!p)return;v=arr(v);
+  if(S.ult.filter(u=>u.k===k).length>=2){note(whoName(k)+" has made two ultimatums already");return}
+  const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===v[0])||{};
+  S.ult.push({k,id:v[0],due:S.dn+(v[1]||rec.days||3),done:0,shown:rec.scene||rec.demand?0:1});p.ult=v[0];
+  if(rec.scene||rec.demand)pq("ult:"+k);
+};
+function ultStart(k){
+  if(S.ult.filter(u=>u.k===k).length>=2)return false;
+  const rec=arr(LN[k]&&LN[k].ult).find(x=>!S.ult.some(u=>u.k===k&&u.id===x.id));
+  if(!rec)return false;FX.ult([rec.id,rec.days],k,pp(k));return true;
+}
+EV.ult=k=>{
+  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||S.dn>x.due));if(!u||!P[k])return;
+  const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===u.id)||{},ps=x=>arr(x).map(pn=>Object.assign({_k:k},pn));
+  if(!u.shown){u.shown=1;cut(P[k].n,rec.scene?ps(rec.scene):[{bg:S.at,who:[[k,"cold"]],cap:rec.demand||"An ultimatum."}],[["Go on",0]],{src:"ult:"+u.id,k});return}
+  const met=rec.when?whenOk(k,rec.when):flagOn(u.id),x=met?rec.met:rec.missed;u.done=1;u.met=met;
+  if(x&&x.fx)fxDo(k,x.fx);else if(met){bond(k,10);trust(k,10)}else if(partnerK(k))setSt(k,8);
+  cut(P[k].n,x&&x.scene?ps(x.scene):[{bg:S.at,who:[[k,met?"up":"cold"]],cap:met?"You did what you said.":"The day came. You didn't."}],[["Go on",0]],{src:"ult:"+u.id,k});
+  // Two can fall due together: the other resolves next.
+  if(S.ult.some(y=>y.k===k&&!y.done&&S.dn>y.due))pq("ult:"+k);
+};
+const ultDay=()=>{for(const u of S.ult)if(!u.done&&S.dn>u.due&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
+
+// ---------- wait clocks ----------
+// wait {leg, sp, taken, unless}: by that leg, if your spark with them is under sp and nobody's claim holds them, they
+// start seeing someone (taken). While unless holds the wait is skipped, and a skipped wait is checked again on arrival
+// at the last race leg (R9): then it stays skipped only if unless still holds (Vale, bible 4.16).
+function waitCheck(final){
+  for(const k in P){const w=P[k].wait;if(!w||!w.leg)continue;const i=legIdx(w.leg);if(i<0||S.li<i)continue;
+    const p=pp(k);if(p.taken||p.wait==="done")continue;
+    if(p.wait==="skip"&&!final)continue;
+    if(claimK(k)||p.sp>=(w.sp||0)){p.wait="done";continue}
+    if(w.unless&&whenOk(k,w.unless)){p.wait="skip";continue}
+    p.taken=1;p.wait="done";log(P[k].n+" is seeing "+(w.taken||"someone")+" now.");
+  }
+}
+
+// ---------- straying by neglect, betrayal candidates ----------
+// A partner strays only out of neglect (romance brief 6.7): under half their bids answered two road legs running, spark
+// under 30, and someone working on them (an ex's third person, or a romanceable friend). You hear it three days later.
+function strayDay(){
+  for(const k of claimsK()){const p=S.pp[k],q=P[k];if(!q)continue;
+    if(!p.stray&&(p.blow||0)>=2&&p.sp<30&&(p.taken||Object.keys(q.ties||{}).some(o=>o!==k&&P[o]&&P[o].rom)))p.stray=S.dn;
+    if(p.stray&&!p.strayq&&S.dn-p.stray>=3){p.strayq=1;pq("stray:"+k)}}
+}
+EV.stray=k=>{
+  const q=P[k];if(!q)return;const p=pp(k),clr=()=>{p.stray=null;p.strayq=0;p.blow=0};
+  cut(q.n,[{bg:S.at,who:[[k,"down"]],cap:"A friend says it quietly: "+q.n+" has been seeing someone."}],
+    [["Forgive it",()=>{clr();bond(k,2);trust(k,-5)}],["End it",()=>{clr();setSt(k,4)}],["Fight for it",()=>{clr();p.cx=S.dn;spAdd(k,5);bond(k,3)}]],{src:"stray:"+k,k});
+};
+// Bond 60+ with trust 35 or less for 7 days makes someone a candidate to act against what you built in home-round week
+// (GDD 5.4). race.js asks for the strongest (betrayers()[0]); the act itself is that person's beat.
+function betrayDay(){const N=LR().neglect;for(const k in S.pp){const p=S.pp[k];if(!P[k])continue;if(p.b>=N.b&&p.t<=N.t){if(p.nb==null)p.nb=S.dn}else p.nb=null}}
+const betrayers=()=>Object.keys(S.pp).filter(k=>S.pp[k].nb!=null&&S.dn-S.pp[k].nb>=LR().neglect.days).sort((a,b)=>S.pp[a].nb-S.pp[b].nb);
+
+// ---------- standing promises ----------
+// A standing promise (promise fx) is kept or broken every round: it rolls over to each new round, a no-lies promise as
+// kept until a lie, a call promise ("call me after every race") kept by contact once the weekend is raced.
+function promDay(){
+  for(const k in S.pp){const p=S.pp[k],pr=p.prom;if(!pr)continue;
+    if(pr.r!==rnd()){pr.r=rnd();pr.ok=/nolies/.test(pr.id)?true:null}
+    if(pr.ok==null&&/call/.test(pr.id)&&resNow().done&&p.cx>=S.dn-1)pr.ok=true}
+}
+
+// ---------- Vale's contract (bible 4.16; tech 6.1 mia_vale_breach) ----------
+// While mia_vale_deal holds, a race-morning kiss with anyone else (luckk), a Champagne pick of anyone else who is
+// Flirting or further or at spark 50+ (podk; family and crew, who are never romanced, don't count), a post with another
+// ♥ in shot, or a love secret with another ♥ leaking publicly breaches it: mia_vale_breach is set, the deal is cleared,
+// and at spark 50+ Vale's jealousy rises 20. Whenever the deal is cleared, by this or any effect, her hid returns to 1
+// unless she is Together or All in, or mia_vale_out is set.
+function valeHid(){const p=S.pp[VALE];if(!p||flagOn(VDEAL)||p.st===3||p.st===5||flagOn(VOUT))return;p.hid=1}
+function breach(why){
+  if(!flagOn(VDEAL))return;flagSet(VBREACH);delete S.f[VDEAL];LV().vdeal=false;log("Lumen ends the couple deal: "+why+".");
+  const p=S.pp[VALE];if(p&&p.sp>=50)jlAdd(VALE,20);valeHid();
+}
+const romWith=k=>!!P[k]&&!!P[k].rom&&!!S.pp[k]&&((S.pp[k].st>=1&&S.pp[k].st!==4)||S.pp[k].sp>=50);
+function valeLeak(s){if(flagOn(VDEAL)&&s.kind==="love"&&s.k!==VALE&&P[s.k]&&P[s.k].rom&&(s.via==="clip"||s.via==="written"))breach("a leak in public")}
+// fame.js calls valePost(who) when it posts, if it replaces FX.post.
+const valePost=who=>{if(who&&who!==VALE&&flagOn(VDEAL)&&romWith(who))breach("a post with someone else")};
+{const post0=FX.post;FX.post=(v,k,p)=>{valePost(S.clip&&S.clip.who);post0(v,k,p)}}
+{const un0=FX.unflag;FX.unflag=(v,k,p)=>{un0(v,k,p);if(arr(v).includes(VDEAL)){LV().vdeal=false;valeHid()}}}
+function valeTick(){
+  const v=LV(),on=flagOn(VDEAL);
+  if(v.vdeal&&!on)valeHid();
+  v.vdeal=on;if(!on)return;
+  const x=resNow(),c=v.vck[S.leg]||0;
+  if(x.luckk&&x.luckk!==VALE&&!(c&1)){v.vck[S.leg]=c|1;breach("a race-morning kiss with someone else");return}
+  if(x.podk&&x.podk!==VALE&&romWith(x.podk)&&!(c&2)){v.vck[S.leg]=c|2;breach("the Champagne pick")}
+}
+
+// ---------- "Look up." ----------
+// On a road leg's Thursday evening, a Miami partner who is not there may surprise you: bond 70+ and either anxious with
+// jealousy 40+, or a 15% roll. Once a leg per partner. They stay through the weekend (S.fly).
+function surpriseRoll(){
+  const g=leg();if(!g||g.kind!=="race"||wdNow()!==4||slotId(S.sl)!=="e")return;
+  const R=LR().surprise,v=LV();
+  for(const k of claimsK()){const p=S.pp[k],q=P[k];if(!q||q.c!=="mia"||HOOK.inTown(k)||v.surp[S.leg+"|"+k])continue;
+    v.surp[S.leg+"|"+k]=1;
+    if(p.b>=R.b&&((q.style==="anxious"&&p.jl>=R.jl)||r()<R.chance)){S.fly[k]={leg:S.leg,from:S.dn,to:legEndDn(g)};pq("surprise:"+k)}}
+}
+EV.surprise=k=>{
+  const q=P[k];if(!q)return;const p=pp(k);
+  cut(q.n,[{kind:"phone",who:[[k,"up"]],say:[[k,"Look up."]]},{bg:S.at,who:[[k,"up"]],cap:q.n+" is here."}],
+    [["Go to "+q.n,()=>{p.cx=S.dn;bond(k,3);spAdd(k,5)}],["Not now",()=>jlAdd(k,10)]],{src:"surprise:"+k,k});
+};
+
+// ---------- legs ----------
+// Seen at the first slot of a new leg: the ledger for the leg left (road legs only: a race leg away from Miami, so the
+// home round R8 is not one), call promises not kept, contact clocks reset after a gap, a homecoming for each partner on
+// every return to Miami (a home leg or the home round, R8), and the skipped wait clocks checked again on arriving at
+// the last race leg.
+const roadOf=g=>!!g&&g.kind==="race"&&g.c!=="mia";
+function onLeg(from,jump){
+  for(const k in S.pp){const p=S.pp[k];if(!P[k]){p.bid=[0,0];continue}
+    ledger(k,roadOf(from)&&partnerK(k));
+    if(p.prom&&p.prom.ok==null&&/call/.test(p.prom.id))p.prom.ok=false;
+    if(jump&&claimK(k)){p.cx=S.dn;p.nagd=null;p.endq=0;p.apt=0}}
+  const g=leg();
+  if(g&&g.c==="mia"&&from&&from.c!=="mia")for(const k in S.pp)if(P[k]&&(claimK(k)||S.pp[k].st===8))pq("home:"+k);
+  if(g&&g===legs().filter(x=>x.kind==="race").slice(-1)[0])waitCheck(true);
+}
+
+// ---------- hooks ----------
+dayHook(2,"contact",contactDay);
+dayHook(2.1,"morn",()=>{const v=LV();if(v.morn){pq("morn:"+v.morn);v.morn=null}
+  for(const k in S.pp)if(S.pp[k].gapF===S.dn&&P[k]){S.pp[k].gapF=null;pq("fight:"+k)}});
+dayHook(2.5,"jealousy",jlDay);
+dayHook(2.6,"spark",sparkDay);
+dayHook(3,"leaks",leakRolls);
+dayHook(4,"wait",()=>waitCheck(false));
+dayHook(4.5,"ult",ultDay);
+dayHook(5,"stray",strayDay);
+dayHook(6,"betray",betrayDay);
+dayHook(6.5,"promises",promDay);
+slotHook(4,"love",()=>{
+  const v=LV();
+  if(v.leg!==S.leg){const from=legs()[legIdx(v.leg)]||null,jump=v.dn!=null&&S.dn-v.dn>1;v.leg=S.leg;v.dn=S.dn;onLeg(from,jump)}else v.dn=S.dn;
+  valeTick();surpriseRoll();
+});
+
+// Test hooks for tests/love.mjs, only when the page asked for them.
+if(window.__tourTest)window.__k3={castOfK,castKey,youngK,shieldK,romOk,schedOf,inTownK,personCard,tokFill,descText,LR,gateOk,limitNow,choiceKind,
+  heartOkK,spAdd,jlAdd,setSt,claimsK,leakChance,leakRolls,confront,outcome,contactDay,jlDay,sparkDay,ledger,playHome,homeKind,waitCheck,ultStart,
+  strayDay,betrayDay,betrayers,promDay,valeTick,breach,valePost,sparkTell,onLeg,surpriseRoll,LV};
+// ---------- the road ----------
+// Joined into tour.js at //@road (docs/tour/tech.md 1.3, 4.4; GDD 4.3, 4.4, 5.4). The calendar comes from tour.json's legs;
+// this file moves the player from one leg to the next and keeps the right packs in memory while it does.
+//
+// A trip (S.trip, saved, so a reload picks it up where it stopped) runs in this order:
+//   who     "Who drives you to the airport?" on a Miami home leg (spark +5 and bond +3 to the one asked, jealousy +5 to
+//           anyone else with a claim on you);
+//   choose  for a road leg, freight or a rental ski (where the leg offers one) and the lodging tier, each with its cost;
+//   bill    freight or rental, lodging for the leg's nights, the entry and Bay 7's rent for the leg, charged once;
+//   fly     the flight (the gate and plane sets), or the road in the truck cab on a US road trip, with the bill on top;
+//   gap     the weeks between legs: one panel (the leg's gap text), then "Who did you call most?" (bond +5, spark +3);
+//           living costs for the weeks, heat decay for the days, the gap hooks; every contact clock restarts on arrival;
+//   in      packOut the town you leave, packIn the next one, commit the leg change, then the arrival.
+// Travel only completes once the next pack is in memory. A Miami leg's depart seam plays who to fly inside its slot;
+// a race leg's trip starts when its last day is over. A home leg whose departure falls weeks after its last day (L2:
+// Noche Buena, then the flight on 10 Jan) plays the gap first, then jumps to the depart slot (GDD 4.3).
+//
+// What stays loaded (tech 4.4): tour.json, tr, mia and epi.json always; the current town; a follower (pp.trav) and anyone
+// holding a "see you at Havasu" promise (hv_<id>) keep their record, lines and pictures all season, wherever their own pack
+// went. At the last race leg and at the epilogue every visited pack is guest-loaded: its people, lines and places, without
+// touching the town tables, so a <c>:<place> backdrop and a heart from an earlier town still work.
+//
+// Hooks this file fills: HOOK.legCheck, HOOK.packIn, HOOK.resolve, HOOK.bg (new: a panel backdrop as a place or a set,
+// with its pictures, for the cutscene player and photo.js), HOOK.pay (new: a charge, for money.js to take over), SEAM.depart,
+// FX.fly, EV.trip, EV.flyin, EV.depart and EV.gap. GAP_HOOKS lets a package advance its own clocks across a gap.
+
+const ALWAYS=["tr","mia","epi"];
+const TRIP=["who","choose","bill","fly","gap","in"];
+const GAP_HOOKS=[];
+// The page reload, kept in a table so the tests can watch it.
+const RD={reload:()=>location.reload()};
+let SEAMDONE=null;
+
+// ---------- the calendar ----------
+const legById=id=>legs().find(g=>g.id===id)||null;
+const nextLeg=(g=leg())=>{const i=legs().indexOf(g);return i>=0?legs()[i+1]||null:null};
+const finale=()=>legs().filter(g=>g.kind==="race").slice(-1)[0]||null;
+const lateLeg=(g=leg())=>!!g&&(g===finale()||g.kind==="epi");
+const roadLeg=g=>!!g&&g.kind==="race"&&g.c!=="mia";
+// The depart seam of a leg, as {dn, slot, key}, or null. A leg's own depart moves it (clock.js seamsOf).
+function departOf(g){
+  const s=seamsOf(g).find(x=>x.v==="depart"||x.v==="!depart");if(!s)return null;
+  return {dn:legStart(g)+s.wd-1,slot:s.slot,key:slotKey(g,s.wd,s.slot)};
+}
+// Days spent off the calendar between two legs (the gap), counted from the day after the last one in town.
+const gapDays=(g,n,from)=>Math.max(0,legStart(n)-(from!=null?from:legEndDn(g)+1));
+const COST=()=>((T&&T.rules)||{}).costs||{};
+const isCarib=c=>c==="cay"||/cayman|bahamas|jamaica|caribbean|barbados|aruba/i.test(((PK[c]&&PK[c].city)||{}).country||"");
+// How you get from one town to the next (GDD 4.4, 5.1): between two US towns (Miami counts) the hauler is driven, so
+// Daytona, the home round and Havasu are reached by truck and Daytona to Miami is too; Olbia to Győr is the ferry and the
+// road. MODES names the pairs that are neither flown nor in the US; everything else is a flight.
+const MODES={"olb>gyr":"ferry"};
+const usC=c=>c==="mia"||isUS(c);
+const modeOf=(g,n)=>!g||!n?"fly":MODES[g.c+">"+n.c]||(g.c!==n.c&&usC(g.c)&&usC(n.c)?"truck":"fly");
+const byRoad=(g,n)=>modeOf(g,n)!=="fly";
+
+// ---------- packs ----------
+// A pack from packs/<c>.json with its build hash. The service worker answers that request offline; if nothing answers, the
+// cache is asked directly (ignoring the ?v=). A pack whose v is not the build's (an old copy served from a stale cache)
+// reloads the page, once per build: the new worker then serves the new files.
+const STAMP=PACKV?Object.values(PACKV).join(""):"";
+function verCheck(c,b){
+  const want=PACKV&&PACKV[c];if(!want||!b||b.v===want)return true;
+  let done=null;try{done=sessionStorage.getItem("tour.reload")}catch(e){}
+  if(done===STAMP)return false;
+  try{sessionStorage.setItem("tour.reload",STAMP)}catch(e){}
+  RD.reload();return false;
+}
+async function fetchPack(c){
+  const v=PACKV&&PACKV[c];let b=null;
+  try{const res=await fetch("packs/"+c+".json"+(v?"?v="+v:""));if(res&&res.ok)b=await res.json()}catch(e){}
+  if(!b&&typeof caches!=="undefined")try{const res=await caches.match("packs/"+c+".json",{ignoreSearch:true});if(res)b=await res.json()}catch(e){}
+  if(!b)throw new Error("pack "+c+" could not be loaded");
+  verCheck(c,b);
+  return b;
+}
+// The current town: its people join P, its tables become the town's (town() in tour.js), S.at goes where you stay.
+// With {guest:true} only its people, lines and places come in, and the town tables stay as they are.
+async function packIn(c,o={}){
+  for(const x of ALWAYS)if(!PK[x])try{packAdd(x,await fetchPack(x))}catch(e){}
+  else verCheck(x,PK[x]);
+  if(!PK[c])packAdd(c,await fetchPack(c));else verCheck(c,PK[c]);
+  if(o.guest){GUEST.add(c);return PK[c]}
+  town(c);
+  await keptIn();
+  if(S&&lateLeg())await guestAll();
+  // After a reload in the middle of a trip, the trip carries on once the story is on screen.
+  if(S&&S.trip&&!READY&&!S.pend.includes("trip"))S.pend.unshift("trip");
+  return PK[c];
+}
+const GUEST=new Set();
+async function guestAll(){
+  for(const c of S.visited)if(c!=="tr"&&c!=="mia"&&!PK[c])try{packAdd(c,await fetchPack(c));GUEST.add(c)}catch(e){}
+}
+// Who a town keeps when you leave it: a follower and anyone holding hv_<id>. S.hv follows the flags, so a heart's beat
+// only has to set the flag.
+function hvSync(){for(const f in S.f){const m=/^hv_(\w+)$/.exec(f);if(m&&!S.hv.includes(m[1]))S.hv.push(m[1])}}
+const keeper=k=>!!S.pp[k]&&(!!S.pp[k].trav||S.hv.includes(k));
+function keepersOf(c){hvSync();return Object.keys(P).filter(k=>P[k].c===c&&keeper(k))}
+// Every picture key a person needs: their portraits and kits from the pack, and every panel of their lines.
+const KEYRE=/^[a-z]{2,3}-[a-z0-9-]{1,21}$/;
+function keysIn(o,out,inArt){
+  if(!o||typeof o!=="object")return out;
+  for(const [k,v] of Object.entries(o)){
+    if(typeof v==="string"){if((inArt||k==="pic"||k==="alt"||k==="key")&&KEYRE.test(v))out.add(v)}
+    else if(v&&typeof v==="object")keysIn(v,out,inArt||k==="art"||k==="kits"||k==="pic"||k==="alt")}
+  return out;
+}
+function keepKeys(ids,c){
+  const out=new Set(),a=(PK[c]&&PK[c].art)||{};
+  for(const k of ids){keysIn({art:[a.people&&a.people[k],a.kits&&a.kits[k],P[k]&&P[k].art]},out);keysIn(LN[k],out)}
+  keysIn(EPI,out);
+  return [...out];
+}
+// Leaving a town: its people go (their saved records stay), except the keepers, who carry their pictures with them in
+// P[k].art. The service worker is told to drop the town's cached pictures except the ones listed (sw.js).
+function packOut(c){
+  if(!c||c==="tr"||c==="mia"||c==="epi"||!PK[c])return [];
+  const keep=keepersOf(c),a=PK[c].art||{},keys=keepKeys(keep,c);
+  for(const k of keep){P[k]=Object.assign({},P[k],{art:{people:a.people&&a.people[k],kits:a.kits&&a.kits[k]}});(S.kept||(S.kept={}))[k]=c}
+  packDrop(c,keep);GUEST.delete(c);
+  prune(c,keys);
+  return keys;
+}
+function prune(c,keep){
+  try{const sw=navigator.serviceWorker;if(sw&&sw.controller)sw.controller.postMessage({prune:c,keep})}catch(e){}
+}
+// After a reload the keepers' own packs are not in memory: each is fetched and only the keeper is taken from it.
+async function keptIn(){
+  if(!S)return;
+  const want={};
+  for(const [k,c] of Object.entries(S.kept||{}))if(keeper(k)&&!P[k]&&!PK[c])(want[c]||(want[c]=[])).push(k);
+  for(const [c,ids] of Object.entries(want))try{
+    const b=await fetchPack(c),a=b.art||{};
+    for(const k of ids)if(b.people&&b.people[k]){P[k]=Object.assign({},b.people[k],{id:k,c,art:{people:a.people&&a.people[k],kits:a.kits&&a.kits[k]}});LN[k]=(b.lines||{})[k]||{}}
+  }catch(e){}
+  index();
+}
+
+// ---------- places ----------
+// A reference to a place in the current town, as a place id (for presence, moving and conditions): a place id,
+// "<c>:<place>" in this town, "@role", "@shop" (Bay 7 in Miami; abroad the box and in the US the hauler, which both stand
+// at the venue, S17), or a travel set (lodging sets are the town's lodging; the paddock's sets are at the venue). The gate,
+// the plane and the truck cab are nowhere in town.
+function resolve(x){
+  if(!x||typeof x!=="string")return null;
+  if(L[x])return x;
+  const m=/^([a-z]{2,3}):(.+)$/.exec(x);
+  if(m)return m[1]===S.c&&L[m[2]]?m[2]:null;
+  if(x==="@shop")return S.c==="mia"&&L.bay7?"bay7":venue()||placeOf("work")||null;
+  if(x[0]==="@"){const role=x.slice(1);return (role==="pits"?venue():placeOf(role))||null}
+  if(["crewmotel","teamhotel","niceplace"].includes(x))return Object.keys(L).find(id=>L[id].lodge===x)||placeOf("stay")||null;
+  if(x==="hallway")return placeOf("stay")||null;
+  if(["box","hauler","techbay","meeting","pontoon","medtent"].includes(x))return venue()||null;
+  return null;
+}
+// What @shop is on this leg (S17): bay7 in Miami, the hauler on a US road leg, the box abroad.
+const shopOf=(g=leg())=>!g||g.c==="mia"?"bay7":isUS(g.c)?"hauler":"box";
+// A panel's backdrop, for drawing it: {kind:"place", c, id, n, pic} with the place's pictures from its pack (a guest pack
+// included), {kind:"set", c:"tr", id, n, pic}, {kind:"black"}, or null.
+function bg(x){
+  if(!x||typeof x!=="string")return null;
+  if(x==="black")return {kind:"black"};
+  const place=(c,id)=>{const b=PK[c],pl=b&&b.city&&b.city.places&&b.city.places[id];
+    return pl?{kind:"place",c,id,n:pl.n||id,pic:((b.art||{}).places||{})[id]||{}}:null};
+  const set=id=>{const s=SETS[id]||((PK.tr||{}).sets||{})[id];
+    return s||arr(T&&T.sets).includes(id)?{kind:"set",c:"tr",id,n:(s&&s.n)||id,pic:(((PK.tr||{}).art||{}).sets||{})[id]||{}}:null};
+  if(x==="@shop"){const s=shopOf();return s==="bay7"?place("mia","bay7"):set(s)}
+  const m=/^([a-z]{2,3}):(.+)$/.exec(x);
+  if(m)return place(m[1],m[2]);
+  if(x[0]==="@"){const id=resolve(x);return id?place(S.c,id):null}
+  if(L[x])return place(S.c,x);
+  return set(x);
+}
+
+// ---------- money ----------
+// A charge in clean money. What cannot be paid goes on credit (Bay 7's rent to bay7Due, the rest to credit), so travel is
+// always possible (GDD 5.1: Rory drives to Havasu on credit if he must). money.js may replace HOOK.pay.
+function pay0(n,what){
+  n=Math.round(n||0);if(n<=0)return 0;
+  const p=Math.min(S.cash,n),rest=n-p;S.cash-=p;
+  if(rest){if(what==="bay7")S.bay7Due=(S.bay7Due||0)+rest;else S.credit=(S.credit||0)+rest;log(what+": "+$$(rest)+" on credit.")}
+  return n;
+}
+HOOK.pay=(n,what)=>pay0(n,what);
+
+// ---------- the trip ----------
+// Up to four people for a question: met, not done with you, in P; those with a claim first, then by bond.
+const asks=pred=>Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&stage(k)>=0&&pred(k))
+  .sort((a,b)=>(claimOf(b)-claimOf(a))||(pp(b).b-pp(a).b)).slice(0,4);
+const stayAt=()=>placeOf("stay")||S.at;
+function stepTo(st){S.trip.st=st;save();trip()}
+function trip(){
+  const t=S.trip;if(!t)return;
+  const g=legById(t.g),n=legById(t.n);
+  if(!g||!n){S.trip=null;return}
+  ({who:tripWho,choose:tripChoose,bill:tripBill,fly:tripFly,gap:tripGap,in:tripIn}[t.st]||tripIn)(g,n,t);
+}
+function tripWho(g,n){
+  const ks=g.kind==="home"&&g.c==="mia"&&!byRoad(g,n)?asks(k=>(P[k].c==="mia"||P[k].c==="tr")&&HOOK.inTown(k)):[];
+  if(!ks.length)return stepTo("choose");
+  const ask=k=>()=>{fxDo(k,{sp:5,b:3});for(const o of claims())if(o!==k&&P[o])fxDo(o,{jl:5});S.trip.drv=k;log(P[k].n+" drives you to the airport.");stepTo("choose")};
+  cut("Who drives you to the airport?",[{bg:stayAt(),who:[],cap:"The bags are by the door."}],
+    [...ks.map(k=>[P[k].n,ask(k)]),["Get a cab",()=>stepTo("choose")]],{src:"road:who"});
+}
+function tripChoose(g,n,t){
+  if(!roadLeg(n)){t.lodge=arr(n.lodge)[0]||"home";return stepTo("bill")}
+  const nights=n.days||7,LO=(T.lodging||{});
+  const lodge=()=>{
+    const tiers=arr(n.lodge).filter(x=>LO[x]);
+    if(tiers.length<2){t.lodge=tiers[0]||arr(n.lodge)[0]||"crewmotel";return stepTo("bill")}
+    const low=Math.min(...tiers.map(x=>LO[x].night||0));
+    cut("Where do you stay?",[{bg:"teamhotel",who:[],cap:nights+" nights in "+(((PK[n.c]||{}).city||{}).n||n.c)+"."}],
+      tiers.map(x=>{const c=(LO[x].night||0)*nights;return [LODGE[x]+" · "+$$(LO[x].night||0)+" a night · "+$$(c),()=>{t.lodge=x;stepTo("bill")},c>S.cash&&(LO[x].night||0)>low]}),{src:"road:lodge"});
+  };
+  if(n.rental&&!t.fr)return cut("Freight or a rental?",[{bg:"@shop",who:[],cap:"Ship your own ski, or rent one there (turning a touch worse until Wrench 3)."}],
+    [["Ship your ski · "+$$(n.freight||0),()=>{t.fr="freight";lodge()}],["Rent a ski there · "+$$(n.rental),()=>{t.fr="rental";lodge()}]],{src:"road:freight"});
+  t.fr=t.fr||"freight";lodge();
+}
+const LODGE={crewmotel:"The crew motel",teamhotel:"The team hotel",niceplace:"The nice place",hauler:"The hauler",home:"Home"};
+// The bill for the next leg, charged once (t.paid) even if the page is reloaded before boarding.
+function billOf(g,n,t){
+  const C=COST(),LO=(T.lodging||{}),out=[];
+  if(n.kind==="race"){const f=t.fr==="rental"?n.rental:n.freight;if(f)out.push([t.fr==="rental"?"Rental ski":"Freight and tickets",f,"freight"])}
+  const lo=LO[t.lodge];if(roadLeg(n)&&lo&&lo.night)out.push([LODGE[t.lodge]+", "+(n.days||7)+" nights",lo.night*(n.days||7),"lodging"]);
+  if(n.kind==="race"&&C.entry)out.push(["Entry",C.entry,"entry"]);
+  if(C.bay7)out.push(["Bay 7 for the leg",C.bay7,"bay7"]);
+  return out;
+}
+function tripBill(g,n,t){
+  const items=billOf(g,n,t);
+  if(!t.paid){for(const [,c,w] of items)HOOK.pay(c,w);t.paid=1}
+  t.bill=items.map(([w,c])=>w+" "+$$(c)).join(" · ");
+  stepTo("fly");
+}
+function tripFly(g,n,t){
+  const mode=modeOf(g,n),road=mode!=="fly",seam=t.seam&&SEAMDONE;
+  const go=()=>{S.trip.st="gap";pq("depart:"+n.id);
+    if(seam){S.left=g.id;const d=SEAMDONE;SEAMDONE=null;save();d()}else{save();trip()}};
+  const panels=[];
+  if(t.bill)panels.push({kind:"card",cap:t.bill+"."});
+  if(mode==="ferry")panels.push({kind:"card",cap:"The night ferry to the mainland, the ski strapped down below."},{bg:"truckcab",who:[],cap:"Then the road north."});
+  else if(road)panels.push({bg:"truckcab",who:[],cap:"The trailer behind you, the road ahead."});
+  else panels.push({bg:"gate",who:[],cap:"The gate."},{bg:"plane",who:[],cap:"Wheels up."});
+  cut(road?"The road":"The flight",panels,[[road?"Drive":"Board",go]],{src:"road:fly"});
+}
+function tripGap(g,n,t){
+  BUSY=1;
+  const days=t.gapd?0:gapDays(g,n);
+  if(!days)return stepTo("in");
+  gapRun(g,days,()=>{t.gapd=1;stepTo("in")},t);
+}
+// The weeks between legs: living costs, heat decay for each day, the packages' gap hooks, one panel, then the call.
+// What it changes happens once (t.gp), even if the page is reloaded on its panel.
+function gapRun(g,days,then,t){
+  if(!t.gp){t.gp=1;const C=COST();
+    // Whole weeks, to the nearest (at least one), so the charge agrees with the gap's words ("Two weeks." for 16 days).
+    if(C.living)HOOK.pay(Math.max(1,Math.round(days/7))*C.living,"living");
+    const heat=DAY_HOOKS.find(h=>h.name==="heat");if(heat)for(let i=0;i<days;i++)heat.f();
+    for(const h of GAP_HOOKS)h(days);
+    pq("gap:"+g.id);save()}
+  const ks=asks(k=>!S.pp[k].trav);
+  const call=k=>()=>{fxDo(k,{b:5,sp:3});pp(k).cx=S.dn;log("You called "+P[k].n+" most.");then()};
+  const txt=g.gap||days+" days.";
+  cut(txt,[{kind:"card",cap:txt},...(ks.length?[{kind:"phone",who:[],cap:"Who did you call most?"}]:[])],
+    ks.length?[...ks.map(k=>[P[k].n,call(k)]),["Nobody, really",then]]:[["Go on",then]],{src:"road:gap"});
+}
+function tripIn(g,n,t){
+  BUSY=1;t.st="in";save();
+  const from=g.c;
+  if(n.c!==from&&n.kind!=="epi")packOut(from);
+  packIn(n.c).then(()=>arrive(g,n,t),()=>{
+    log("The next town could not be loaded.");
+    modal("No connection","<p>The next town could not be loaded. Try again with a connection.</p>",[["Try again",()=>trip()]],1);
+  });
+}
+async function arrive(g,n,t){
+  S.li=legs().indexOf(n);S.leg=n.id;S.c=n.c;S.dn=Math.max(S.dn,legStart(n));S.sl=0;S.wd=1;S.left="";S.hub=null;PLAY="";
+  S.lodge=t.lodge||arr(n.lodge)[0]||"home";S.rental=t.fr==="rental"?1:0;
+  if(lateLeg(n))await guestAll();
+  S.at=placeOf("stay")||S.at;
+  for(const k of claims())pp(k).cx=S.dn;
+  S.trip=null;BUSY=0;
+  if(n.kind==="epi")S.pend=S.pend.filter(e=>e!=="recap");
+  else{pq("arrive:"+n.id);if(n.c==="mia"&&g.c!=="mia")pq("home")}
+  S.ph=phase();slotHooks();slotStart();render();
+}
+
+// ---------- legCheck ----------
+// Runs after every slot (clock.js slotEnd). A trip under way carries on; a leg whose last day is over starts one, unless
+// its depart seam is still to come: then a departure weeks away is reached through the gap first.
+function legCheck(){
+  const g=leg();if(!g||S.over||BUSY)return;
+  const t=S.trip;
+  if(t){if(t.g!==g.id){S.trip=null}else{if(t.pre)preGap(g,nextLeg(g),departOf(g));else if(!(t.seam&&TRIP.indexOf(t.st)<TRIP.indexOf("gap")))trip();return}}
+  const n=nextLeg(g);
+  // The End of the Dock is the season's last scene (GDD 4.5, tech 2.2): once it has played, the story cuts straight to the
+  // epilogue, with no flight, no charges, no gap question, and no slot or day hooks in between.
+  const ed=seamsOf(g).find(x=>x.v==="!enddock");
+  if(ed&&S.bt[slotKey(g,ed.wd,ed.slot)]!=null&&n&&n.kind==="epi"){S.trip={g:g.id,n:n.id,st:"in",epi:1};BUSY=1;return trip()}
+  if(S.dn<=legEndDn(g))return;
+  const d=departOf(g);
+  if(d&&S.bt[d.key]==null&&S.dn<=d.dn){
+    if(S.dn<d.dn&&n){S.trip={g:g.id,n:n.id,st:"who",seam:1,gapd:1,pre:1};preGap(g,n,d)}
+    return;
+  }
+  if(!n){S.over=S.over||"season";return}
+  // The epilogue is a plain cut (its content is epi.js's): no flight, no bill, no gap question.
+  S.trip=n.kind==="epi"?{g:g.id,n:n.id,st:"in",epi:1}:{g:g.id,n:n.id,st:"who"};BUSY=1;trip();
+}
+// L2: the gap comes before the departure; then the clock jumps to the depart slot and the seam plays there.
+function preGap(g,n,d){
+  const t=S.trip;if(!n||!d){t.pre=0;return}
+  BUSY=1;
+  gapRun(g,Math.max(0,d.dn-S.dn),()=>{t.pre=0;BUSY=0;S.dn=Math.max(S.dn,d.dn);S.sl=Math.max(0,slotIdx(d.slot));S.wd=wdNow();
+    S.ph=phase();slotHooks();slotStart();render()},t);
+}
+// The depart seam on a Miami leg: who drives you, the choices, the bill and the flight, all inside its slot; the gap and
+// the arrival follow when the slot ends (legCheck).
+SEAM.depart=o=>{
+  const g=o.g,n=nextLeg(g);
+  if(!n)return o.done();
+  if(!S.trip||S.trip.g!==g.id)S.trip={g:g.id,n:n.id,st:"who",seam:1};
+  S.trip.seam=1;
+  if(TRIP.indexOf(S.trip.st)>=TRIP.indexOf("gap")){S.left=g.id;return o.done()}
+  SEAMDONE=o.done;trip();
+};
+EV.trip=()=>legCheck();
+EV.depart=()=>evFire("travel");
+EV.gap=()=>evFire("gap");
+
+// ---------- fly-outs ----------
+// fly:"now" or "next": k flies out to this race leg or the next one, on a ticket priced by where it is (domestic,
+// Caribbean or far), arriving Thursday evening (wd4, S5). Meeting them at arrivals is a promise for that evening.
+function flyOut(k,v){
+  if(!P[k])return null;
+  // Arrivals are Thursday evening: a booking for this leg after that is for the next race leg instead, and with none left
+  // it is refused, so no promise is ever made that is already overdue.
+  const eve=Math.max(0,slotIdx("e")),n4=SL().length,late=x=>now()>(legStart(x)+3)*n4+eve;
+  let i=v==="now"&&leg()&&leg().kind==="race"&&!late(leg())?S.li:legs().findIndex((x,j)=>j>S.li&&x.kind==="race"&&!late(x));
+  const g=legs()[i];
+  if(!g){log(P[k].n+" can't fly out: there is no race left to fly to.");return null}
+  const C=COST().flyout||{},cls=g.c==="mia"||isUS(g.c)?"dom":isCarib(g.c)?"car":"far";
+  HOOK.pay(C[cls]||0,"ticket");
+  const from=Math.max(S.dn,legStart(g)+3);
+  S.fly[k]={leg:g.id,from,to:legEndDn(g),cls};
+  S.prom=S.prom.filter(p=>p.id!=="fly:"+k);
+  S.prom.push({id:"fly:"+k,k,at:null,due:from*n4+eve,what:"to meet "+P[k].n+" at arrivals"});
+  log(P[k].n+" flies out to "+(((PK[g.c]||{}).city||{}).n||g.c)+".");
+  return S.fly[k];
+}
+FX.fly=(v,k)=>{flyOut(k,v)};
+slotHook(4,"flyin",()=>{for(const [k,f] of Object.entries(S.fly))if(f.leg===S.leg&&S.dn===f.from&&slotId(S.sl)==="e"&&!f.met)pq("flyin:"+k)});
+EV.flyin=k=>{
+  const f=S.fly[k];if(!f||!P[k]||f.met)return;
+  cut("Arrivals",[{bg:"gate",who:[[k,"up"]],cap:P[k].n+" comes through the doors."}],
+    [["Meet "+P[k].n,()=>{f.met=1;promiseKept("fly:"+k);if(S.pp[k])pp(k).cx=S.dn}],["Let them find their own way",()=>{f.met=1}]],{src:"flyin:"+k,k});
+};
+
+HOOK.legCheck=()=>legCheck();
+HOOK.packIn=(c,o)=>packIn(c,o);
+HOOK.resolve=x=>resolve(x);
+HOOK.bg=x=>bg(x);
+
+// Test hooks for tests/packs.mjs, only when the page asked for them.
+if(window.__tourTest)window.__tourRoad={packIn,packOut,guestAll,fetchPack,keepKeys,keepersOf,resolve,bg,shopOf,legCheck,flyOut,billOf,
+  departOf,gapDays,modeOf,RD,GUEST,GAP_HOOKS,trip:()=>trip(),busy:()=>BUSY};
+//@race (K5)
+//@rivals (K5)
+//@money (K6)
+//@law (K6)
+//@fame (K6)
+//@music (K6)
+//@sponsor (K6)
+//@tap (K6)
+// ---------- the cutscene player ----------
+// Joined into tour.js at //@cut (docs/tour/tech.md 4.11; GDD 8.1, 8.3). Every interaction plays here as full-screen panels:
+// a 3:4 picture above, the words below, the choices on the last panel. It replaces the kernel's stand-ins through HOOK.cut,
+// HOOK.draw, HOOK.shut and HOOK.isOpen, and keeps the kernel's queue: a panel is drawn through modal(), so anything asked
+// for while a scene is open waits until it is over, and nothing (a call, an event) interrupts it.
+//
+// The layout is laid out bottom up in tour.css: the Skip and backlog row (44), the choices (up to 3 × 52; on a panel without
+// choices the band keeps its height, empty, and a tap anywhere advances), the caption (52, two lines at 17), the name slate
+// (32), and the picture takes whatever height is left, full width, at most 587 (the whole 3:4 at 440 wide), cropped to
+// cover with the faces in the upper middle. The safe areas come from env(safe-area-inset-*). Nothing scrolls.
+//
+// A tap advances; holding fast-forwards at three panels a second; Skip jumps to the last panel and writes the scene's
+// summary to the backlog (choices are never skipped); there are no timers. S.cut = {src, i} keeps the scene and panel, so
+// the first scene played after a reload starts again on the panel it was on. A picture that arrives while its panel is
+// open dissolves in (HOOK.picLate, called by photo.js).
+//
+// Pictures: photo.js (P3) plugs in HOOK.artHas(key), HOOK.artMay(key), HOOK.artImg(key, cls) and HOOK.want(panel, i);
+// until then every panel shows its drawn stand-in from kinds.js.
+
+HOOK.artHas=HOOK.artHas||(()=>false);
+HOOK.artMay=HOOK.artMay||(()=>false);
+HOOK.artImg=HOOK.artImg||(()=>"");
+let SH=null,CUTBOOT=0,SHUT_T=0;
+const sheetEl=()=>$("sheet");
+HOOK.isOpen=()=>{const m=sheetEl();return !!m&&!m.hidden};
+HOOK.shut=()=>{const m=sheetEl();if(m&&!m.hidden){m.hidden=true;SHUT_T=performance.now()}};
+HOOK.draw=(t,x,ch,o)=>drawSheet(t,x,ch,o);
+HOOK.cut=(t,panels,end,o)=>playCut(t,panels,end,o||{});
+
+// The words of a panel, its variant chosen (tech 2.5 v) and tokens filled, as plain text: {cap, say:[[k, line]]}.
+function panelWords(pn,k){
+  pn=vary(pn,k);
+  return {cap:pn.cap!=null?HOOK.tok(pn.cap,k):"",say:arr(pn.say).map(([w,x])=>[w,HOOK.tok(x,k)])};
+}
+const sayName=w=>w==="you"?"You":whoName(w);
+
+function playCut(t,panels,end,o){
+  panels=arr(panels).filter(Boolean);
+  const fin=end&&end.length?end:[["Go on",0]],src=o.src||t;
+  if(!panels.length){modal(t,"",fin,o.lock);return}
+  // The first scene after a reload resumes on its panel when it is the scene the save was in.
+  let start=0;
+  if(!CUTBOOT){CUTBOOT=1;const c=S.cut;if(c&&c.src===src&&c.i>0&&c.i<panels.length)start=c.i}
+  if(HOOK.want)panels.forEach((p,i)=>HOOK.want(p,i));
+  const run=i=>{
+    const pn=panels[i],last=i===panels.length-1,k=pn._k||o.k||null;
+    S.cut={src,i};
+    const w=panelWords(pn,k);
+    const ch=last?fin.map(c=>[c[0],()=>{S.cut=null;c[1]&&c[1]()},c[2]]):[];
+    const po=Object.assign({},pn,{_w:w,_k:k,_cut:{i,n:panels.length,last,next:()=>run(i+1),
+      skip:()=>{if(o.summary)blog(o.summary);run(panels.length-1)}}});
+    modal(t,"",ch,i===start&&o.lock,po);
+  };
+  run(start);
+}
+
+// The picture of a panel, as {key, html, pend}: key names what is shown (so two panels of the same shot keep the same
+// picture and its push-in), pend the photograph still on its way.
+const pickKey=(v,ck)=>typeof v==="string"?v:v&&typeof v==="object"?v[ck]||null:null;
+function placePic(x,light){
+  const b=typeof HOOK.bg==="function"?HOOK.bg(x):null,p=b&&b.pic;
+  if(!p)return null;
+  if(typeof p==="string")return p;
+  return p[light]||(light==="dim"?p.night:null)||p.day||p.flat||null;
+}
+const DRAWN=new Set(["phone","ring","vc","black","card"]);
+function panelPic(pn){
+  const kind=pn.kind||"photo",light=lightOf(pn),ck=castKey(pn.who);
+  let pend="";
+  const tryKey=key=>{if(!key)return "";if(HOOK.artHas(key))return key;if(!pend&&HOOK.artMay(key))pend=key;return ""};
+  if(!DRAWN.has(kind)){
+    // a photo panel: its own picture for this casting, else this casting's establishing shot, else the place photo with
+    // face chips (S10); an insert, the kiss and the morning have their own keys; else the drawn stand-in
+    const own=tryKey(pickKey(pn.pic,ck))||tryKey(pickKey(pn.alt,ck))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
+    if(own)return {key:own,html:HOOK.artImg(own,"pic"),pend:"",chips:false};
+    if(kind==="photo"&&pn.bg&&pn.bg!=="black"){const pl=tryKey(placePic(pn.bg,light));
+      if(pl)return {key:pl,html:HOOK.artImg(pl,"pic"),pend,chips:true}}
+  }
+  const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"");
+  return {key,html:drawPanel(pn,light),pend,chips:kind==="photo"||kind==="pov"};
+}
+
+// Draws the sheet for one dialog: a cutscene panel (o is the panel) or a plain dialog (no o), both in the same layout.
+function drawSheet(t,x,ch,o){
+  const m=sheetEl();if(!m)return;
+  const pn=o||{bg:S&&S.at,who:[]},cu=pn._cut||null,kind=pn.kind||"photo";
+  const cont=!m.hidden||performance.now()-SHUT_T<120;
+  const pic=panelPic(pn);
+  const old=cont?m.querySelector(".cpic .layer:not(.old)"):null;
+  const who=arr(pn.who).filter(w=>w&&P[w[0]]),w=pn._w;
+  // the slate: the first speaker (or the caller, or whoever is in frame) with their mood, and the others as face chips
+  const sp=w&&w.say[0]?w.say[0][0]:kind==="ring"||kind==="vc"||kind==="phone"?who[0]&&who[0][0]:"";
+  const spm=(who.find(q=>q[0]===sp)||[])[1]||"flat";
+  // the others in frame go on the slate only when the picture does not already carry their chips
+  const others=pic.chips?[]:who.filter(q=>q[0]!==sp);
+  const slate=`<div class="slate"><b>${esc(sp?sayName(sp):"")}</b>${sp&&P[sp]?`<i class="mc" style="--mc:${MOODC[spm]||MOODC.flat}" title="${esc(spm)}"></i>`:""}`+
+    `<span class="sl-at">${esc(kind==="photo"&&pn.bg&&pn.bg!=="black"?placeName(pn.bg):"")}</span><span class="sl-who">${others.map(q=>faceStub(q[0],q[1],24)).join("")}</span></div>`;
+  let words="";
+  if(w){const t2=[];if(w.cap)t2.push(`<p class="cap">${esc(w.cap)}</p>`);
+    w.say.forEach(([k2,line],i)=>t2.push(`<p class="say${k2==="you"?" me":""}">${i&&k2!==sp?`<b>${esc(sayName(k2))}</b> `:""}${esc(line)}</p>`));words=t2.join("")}
+  else words=x||"";
+  if(pn.rows)words+=`<dl class="rows">${arr(pn.rows).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
+  const inPic=kind==="card"||kind==="black";
+  const chips=pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
+  const nch=ch.length;
+  m.className=`sheet cine full k-${kind}${nch>3?" many":""}`;
+  m.setAttribute("aria-label",t||"");
+  m.innerHTML=`<div class="cpic"${pic.pend?` data-pend="${esc(pic.pend)}"`:""}><h3 class="ttl">${esc(t)}</h3>${chips}${inPic?`<div class="words over">${words}</div>`:""}</div>`+
+    slate+`<div class="words cband">${inPic?"":words}</div>`+
+    `<div class="chs n${Math.min(nch,9)}">${ch.map((c,i)=>`<button type="button" class="ch${/♥/.test(c[0])?" heart":""}" data-ch="${i}"${c[2]?" disabled":""}>${esc(c[0])}</button>`).join("")}</div>`+
+    `<div class="row"><button type="button" class="lk" data-bl aria-label="Backlog">Backlog</button><span class="dots">${cu&&cu.n>1?`${cu.i+1} / ${cu.n}`:""}</span>`+
+    `<button type="button" class="lk" data-skip${cu&&!cu.last?"":" hidden"}>Skip</button><button type="button" class="nx" data-nx${cu&&!cu.last?"":" hidden"}>Next</button></div>`;
+  // the inPic words carry the text for card and black panels; the caption band keeps its height, empty
+  if(inPic)m.querySelector(".cband").setAttribute("aria-hidden","true");
+  const box=m.querySelector(".cpic");
+  // The same shot keeps its picture (and its push-in); a new shot dissolves in over the last one for 250 ms.
+  if(old&&old.dataset.key===pic.key)box.prepend(old);
+  else{const lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.dataset.key=pic.key;lay.innerHTML=pic.html;box.prepend(lay);
+    if(old){old.classList.add("old");box.prepend(old);setTimeout(()=>old.remove(),320)}}
+  SH={t,o:pn,cu,nch};
+  m.hidden=false;
+  if(w&&(w.cap||w.say.length))blog([...(w.cap?[w.cap]:[]),...w.say.map(([k2,l])=>sayName(k2)+": "+l)].join(" "));
+  if(kind==="ring")snd("ring");
+}
+
+// A picture made while its panel is open dissolves in over the drawing (tech 4.11, picLate).
+HOOK.picLate=key=>{
+  const m=sheetEl();if(!m||m.hidden)return;const c=m.querySelector(".cpic[data-pend]");
+  if(!c||c.dataset.pend!==key||!HOOK.artHas(key))return;
+  c.removeAttribute("data-pend");
+  const old=c.querySelector(".layer:not(.old)"),lay=document.createElement("div");
+  lay.className="layer in";lay.dataset.key=key;lay.innerHTML=HOOK.artImg(key,"pic");c.prepend(lay);
+  if(old){old.classList.add("old");c.prepend(old);setTimeout(()=>old.remove(),320)}
+};
+
+// ---------- input ----------
+// Advancing never goes through did1: turning a panel changes nothing but S.cut, and the queue must not run between
+// panels of one scene.
+const canNext=()=>!!(SH&&SH.cu&&!SH.cu.last&&HOOK.isOpen());
+function advance(){if(!canNext())return false;const f=SH.cu.next;HOOK.shut();f();save();return true}
+function skipScene(){if(!canNext())return;const f=SH.cu.skip;HOOK.shut();f();save()}
+const HOLD={t:0,iv:0,on:0,ate:0};
+function holdStop(){clearTimeout(HOLD.t);clearInterval(HOLD.iv);HOLD.t=HOLD.iv=0;if(HOLD.on){HOLD.on=0;HOLD.ate=1}}
+function holdStart(){
+  HOLD.on=1;advance();
+  HOLD.iv=setInterval(()=>{if(!advance())holdStop()},333);
+}
+function backlog(){
+  const m=sheetEl();if(!m)return;let b=m.querySelector(".blog");
+  if(b){b.remove();return}
+  b=document.createElement("div");b.className="blog";b.setAttribute("role","log");
+  b.innerHTML=`<p class="eyebrow">Backlog</p>${S.bl.slice(-40).map(l=>`<p>${esc(l)}</p>`).join("")||"<p>Nothing yet.</p>"}`;
+  m.appendChild(b);b.scrollTop=b.scrollHeight;
+}
+root.addEventListener("click",e=>{
+  const m=sheetEl();if(!m||m.hidden||!m.contains(e.target))return;
+  const t=e.target.closest("button");
+  if(t&&t.hasAttribute("data-nx")){advance();return}
+  if(t&&t.hasAttribute("data-skip")){skipScene();return}
+  if(t&&t.hasAttribute("data-bl")){backlog();return}
+  if(t)return;
+  if(m.querySelector(".blog")){m.querySelector(".blog").remove();return}
+  if(HOLD.ate){HOLD.ate=0;return}
+  advance();
+});
+// A sideways swipe on a panel whose only way on is one button (the morning recap's Go on) takes that button.
+let SWX=null;
+root.addEventListener("pointerdown",e=>{
+  const m=sheetEl();if(!m||m.hidden||!m.contains(e.target)||e.target.closest("button"))return;
+  SWX=SH&&SH.nch===1?e.clientX:null;
+  if(!canNext())return;
+  HOLD.ate=0;clearTimeout(HOLD.t);HOLD.t=setTimeout(holdStart,380);
+});
+for(const ev of ["pointerup","pointercancel"])root.addEventListener(ev,e=>{
+  clearTimeout(HOLD.t);HOLD.t=0;if(HOLD.on){clearInterval(HOLD.iv);HOLD.iv=0;HOLD.on=0;HOLD.ate=1}
+  if(ev==="pointerup"&&SWX!=null&&Math.abs(e.clientX-SWX)>70&&HOOK.isOpen()&&SH&&SH.nch===1){const b=sheetEl().querySelector("[data-ch]");if(b&&!b.disabled){HOLD.ate=1;b.click()}}
+  SWX=null;
+});
+window.addEventListener("keydown",e=>{
+  if(!HOOK.isOpen()||host.hidden)return;
+  if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){if(canNext()){e.preventDefault();advance()}}
+});
+// ---------- the screens ----------
+// Joined into tour.js at //@ui (docs/tour/tech.md 4.12; GDD 4.1, 9.1, 9.2). The story's screen: the top bar, five tabs
+// (Here, Map, Tour, People, You), "Skip to …" the next fixed beat, the Next line, the pop-ups after a tap, the morning
+// recap card and quiet sounds. It replaces the kernel's stand-in screen through HOOK.render and HOOK.toast, and the recap
+// through EV.recap. The map and the Tour route are map.js, the phone phone.js, the drawings kinds.js.
+//
+// The top bar shows the clock, cash and the phone from the start. Every other meter appears the first time it matters
+// (energy once the first slot has been spent, mood after the first race, the bag and the light bars when they first
+// fill, the description while the law has one), with one line saying what it is; S.seen1 records which have been
+// introduced, so each line is said once a season.
+//
+// Taps: the kernel's router (tour.js) runs data-x, data-a, data-go and data-who inside did1, so their effects pop up.
+// data-tab, data-app and the settings that change nothing in the story are handled here and only redraw.
+
+let TAB="here",INTRO=[];
+const TABS=[["here","Here"],["map","Map"],["tour","Tour"],["people","People"],["you","You"]];
+HOOK.render=()=>renderStory();
+HOOK.toast=list=>toastShow(list);
+
+// ---------- sounds ----------
+// Quiet synth blips: up and down for pop-ups, a soft ring for a call, a tick for a choice. Off with the switch in You
+// (tour.snd). Nothing plays before the first tap (browsers forbid it), and nothing breaks without Web Audio.
+let ACX=null;
+const sndOn=()=>load("tour.snd")!=="0";
+function snd(kind){
+  if(!sndOn())return;
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    ACX=ACX||new C();if(ACX.state==="suspended")ACX.resume();
+    const t0=ACX.currentTime,notes={up:[[660,0],[880,.08]],down:[[520,0],[392,.09]],tick:[[1200,0]],intro:[[523,0],[659,.08],[784,.16]],
+      ring:[[880,0],[740,.12],[880,.5],[740,.62]]}[kind]||[];
+    for(const [f,d] of notes){const o=ACX.createOscillator(),g=ACX.createGain();o.type=kind==="ring"?"triangle":"sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(kind==="tick"?.02:.05,t0+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);
+      o.connect(g).connect(ACX.destination);o.start(t0+d);o.stop(t0+d+.25)}
+  }catch(e){}
+}
+
+// ---------- pop-ups ----------
+// What a tap changed, as chips under the top bar that fade on their own; the meters' first lines go with them, longer.
+function toastShow(list){
+  const box=$("toasts");if(!box)return;
+  const items=[...INTRO.map(x=>({x,c:"intro"})),...arr(list).map(x=>({x,c:/[-−]\$?\d/.test(x)?"down":"up"}))];INTRO=[];
+  if(!items.length)return;
+  for(const it of items.slice(0,4)){
+    const el=document.createElement("p");el.className="toast "+it.c;el.textContent=it.x;box.appendChild(el);
+    setTimeout(()=>el.remove(),it.c==="intro"?6000:2800);
+  }
+  while(box.children.length>4)box.firstChild.remove();
+  snd(items.some(i=>i.c==="intro")?"intro":items.some(i=>i.c==="up")?"up":"down");
+}
+
+// ---------- the top bar ----------
+// Each meter after the first three: when it is on, the line that introduces it, and whether it stays once seen (energy
+// and mood) or shows only while it holds (the bag, the bars, the description).
+const METERS={
+  en:{on:()=>S.seen1.t0!=null&&now()>S.seen1.t0,keep:1,line:"Energy: every slot you spend costs some. Rest or sleep to get it back."},
+  mood:{on:()=>Object.values(S.res||{}).some(x=>x&&(x.done||x.m1)),keep:1,line:"Mood: how you are carrying the season. Results and people move it."},
+  bag:{on:()=>S.dirty>0,line:"The bag: dirty money. It spends, but it can't go in the bank."},
+  bars:{on:()=>lightBars()>0,line:"Blue light bars: how hard the law is looking for you here."},
+  desc:{on:()=>!!S.desc,line:"The description: the law knows your ski. It fades after a week with no witness."},
+};
+function metersSeen(){
+  if(S.seen1.t0==null)S.seen1.t0=now();
+  const on={};
+  for(const [k,m] of Object.entries(METERS)){const live=m.on();if(live&&S.seen1[k]==null){S.seen1[k]=S.dn;INTRO.push(m.line)}on[k]=S.seen1[k]!=null&&(m.keep||live)}
+  return on;
+}
+const moodWord=v=>v>=80?"Flying":v>=60?"Good":v>=40?"Steady":v>=20?"Low":"Rock bottom";
+function ring(v){const r=11,c=2*Math.PI*r,f=cl(v)/100;
+  return `<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="${r}" fill="none" stroke="#ffffff22" stroke-width="4"/><circle cx="14" cy="14" r="${r}" fill="none" stroke="${v<25?"#ff6b5a":"var(--accent)"}" stroke-width="4" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 14 14)" stroke-linecap="round"/></svg>`}
+function hudHTML(on){
+  const g=leg(),dl=raceAhead()?daysToLine():null,badge=phoneBadge();
+  const row2=[];
+  if(on.en)row2.push(`<span class="mt" id="energy" title="Energy">${ring(S.en)}<b>${Math.round(S.en)}</b></span>`);
+  if(on.mood)row2.push(`<span class="mt" id="mood" title="Mood">${esc(moodWord(S.mood))}</span>`);
+  if(on.bag)row2.push(`<span class="mt bag" id="bag" title="Dirty money">Bag ${esc($$(S.dirty))}</span>`);
+  if(on.bars){const n=lightBars();row2.push(`<span class="mt" id="bars" title="${n} light bar${n>1?"s":""}">${Array.from({length:5},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>`)}
+  if(on.desc)row2.push(`<button type="button" class="mt dsc" id="desc" data-x="${xa(()=>descTell())}">Described</button>`);
+  return `<div class="hr1"><div class="clk" id="clock"><b>${esc(clockLine())}</b>${dl!=null?`<span>${dl===0?"Race day":dl===1?"1 day to the line":dl+" days to the line"}${g&&g.kind!=="race"?" · "+esc(nextTownName()):""}</span>`:""}</div>`+
+    `<span class="cash" id="cash">${esc($$(S.cash))}</span><button type="button" class="phb" id="phone" data-app="" aria-label="Phone${badge?", "+badge+" new":""}">${PHONE_ICON}${badge?`<i class="badge">${badge}</i>`:""}</button></div>`+
+    (row2.length?`<div class="hr2">${row2.join("")}</div>`:"");
+}
+const PHONE_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const raceAhead=()=>legs().slice(S.li).some(g=>g.kind==="race");
+function nextTownName(){const n=legs().slice(S.li+1).find(g=>g.kind==="race");return n?townName(n.c):""}
+function descTell(){const d=S.desc||{};log("The law has a description of "+descText()+(d.by?", from "+d.by:"")+".")}
+
+// The kernel's action table (data-x): each render starts it afresh.
+const xa=fn=>(XA.push(fn),XA.length-1);
+
+// ---------- the Next line ----------
+// goals() is worked out once a render (GL): the single most pressing thing, after the days to the line.
+function goals(){
+  const out=[],add=(p,x,at)=>out.push({p,x,at});
+  for(let i=S.sl;i<SL().length;i++){const it=fixedAt(wdNow(),i);if(it&&it.kind!=="hub"){add(9,(i===S.sl?"Now":slotName(i))+": "+fixedLabel(it));break}}
+  for(const p of S.prom)if(!p.kept){const today=Math.floor(p.due/SL().length)===S.dn;add(today?8.5:6,"You promised "+whoName(p.k)+" "+(p.what||"to be there")+(today?" today":""),p.at&&HOOK.resolve(p.at));}
+  if(S.pend.some(e=>e.startsWith("call:")))add(8,"A call is waiting");
+  if(S.inbox.length){const t=TEXTS[S.inbox[0].id];add(7,"A text from "+whoName(t&&t.k)+" is waiting")}
+  const vm=(S.clog||[]).find(c=>c.vm&&!c.heard);if(vm)add(5,"Voicemail from "+whoName(vm.k));
+  if(S.debt&&S.debt.boyd>0)add(4,"You owe Boyd "+$$(S.debt.boyd));
+  for(const [k,f] of Object.entries(S.fly||{}))if(f&&f.leg===S.leg&&f.from>=S.dn)add(6,whoName(k)+" flies in "+(f.from===S.dn?"today":DOW[dow(f.from)]));
+  for(const id in L)if(id!==S.at){const a=placeActs(id).find(x=>x.id&&x.hot>=2&&x.ok);if(a){add(5,a.label+" at "+L[id].n,id);break}}
+  return out.sort((a,b)=>b.p-a.p);
+}
+const goalsNow=()=>GL||(GL=goals());
+function nextLine(){
+  const g=goalsNow()[0],nf=nextFixed(),dl=raceAhead()?daysToLine():null,parts=[];
+  if(dl!=null)parts.push(dl===0?"Race day":dl+(dl===1?" day":" days")+" to the line");
+  if(g)parts.push(g.x);else if(nf)parts.push("Next: "+nf.label);
+  return parts.join(" · ");
+}
+
+// ---------- the screen ----------
+function renderStory(){
+  const v=$("kview");if(!v||!S)return;
+  XA=[];AA=[];
+  const on=metersSeen();
+  $("hud").innerHTML=hudHTML(on);
+  for(const b of root.querySelectorAll("#tabs [data-tab]")){const cur=b.dataset.tab===TAB;b.classList.toggle("on",cur);if(cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+  v.dataset.tab=TAB;
+  sceneSync(TAB==="here");
+  const tv=$("tabv");
+  tv.innerHTML=TAB==="map"?mapView():TAB==="tour"?tourView():TAB==="people"?peopleView():TAB==="you"?youView():hereView();
+  phoneSync();
+  if(INTRO.length)toastShow([]);
+}
+// The place's picture on Here stays on the page while the rest is rebuilt, so one place dissolves into the next.
+function sceneSync(show){
+  const sc=$("scene");if(!sc)return;sc.hidden=!show;if(!show)return;
+  const light=lightOf({}),key=S.at+":"+light+":"+(placePic(S.at,light)&&HOOK.artHas(placePic(S.at,light))?"p":"d");
+  const here=HOOK.present(S.at);
+  if(sc.dataset.key!==key){
+    const pk=placePic(S.at,light),html=pk&&HOOK.artHas(pk)?HOOK.artImg(pk,"pic"):drawBg(S.at,light);
+    const old=sc.querySelector(".layer"),lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.innerHTML=html;
+    sc.querySelector(".lays").appendChild(lay);if(old){old.classList.add("old");setTimeout(()=>old.remove(),320)}
+    sc.dataset.key=key;
+  }
+  sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p><div class="here-faces">${here.map(k=>
+    `<button type="button" class="fc" data-who="${esc(k)}" aria-label="Talk to ${esc(P[k].n)}">${faceStub(k,pp(k).mood,52)}<b>${esc(P[k].n)}</b></button>`).join("")}</div>`;
+}
+function hereView(){
+  const h=[];
+  if(S.over)return `<p class="lede">The season is over.</p>`;
+  if(BUSY)return `<p class="next" id="next">On the way…</p>`;
+  const nf=nextFixed();
+  h.push(`<p class="next" id="next">${esc(nextLine())}</p>`);
+  h.push(`<div id="log">${S.log[0]?`<p>${esc(S.log[0].x)}</p>`:""}</div>`);
+  const wait=[];
+  for(const m of S.inbox){const tx=TEXTS[m.id];if(!tx)continue;const k=tx.k;
+    wait.push(`<button type="button" class="row-b msg" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(k))}">${P[k]?faceStub(k,"flat",30):""}<span>Text from ${esc(whoName(k))}</span></button>`)}
+  if(wait.length)h.push(`<div class="waits">${wait.join("")}</div>`);
+  const acts=placeActs(S.at);
+  const btn=(lab,attr,sub,dis,cls="")=>`<button type="button" class="act${cls}" ${attr} aria-label="${esc(lab)}"${dis?" disabled":""}><span>${esc(lab)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
+  const list=[];
+  for(const a of acts){AA.push(a);list.push(btn(a.label+(a.sub?" · "+a.sub:""),`data-a="${AA.length-1}"`,"1 slot",!a.ok,a.hot>=2?" hot":""))}
+  list.push(btn("Rest",`data-x="${xa(()=>rest())}"`,"1 slot · energy back"));
+  h.push(`<div class="acts">${list.join("")}</div>`);
+  if(nf)h.push(`<button type="button" class="skipto" id="skipto" data-x="${xa(()=>skipTo())}" aria-label="Skip to ${esc(nf.label)}"><span>Skip to ${esc(nf.label)}</span><small>${esc(skipWhen(nf))}</small></button>`);
+  return h.join("");
+}
+function skipWhen(nf){const d=nf.dn-S.dn;return (d===0?"Today":d===1?"Tomorrow":DOW[dow(nf.dn)])+" "+slotName(nf.sl).toLowerCase()+" · free slots pass as rest"}
+
+// ---------- People ----------
+// Everyone you have met, grouped: in this town, on tour, Miami, earlier stops. Bond and trust as numbers, spark only as
+// a tell, the state, where they are now, and their clock.
+function peopleView(){
+  const ks=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met);
+  if(!ks.length)return `<p class="lede">Nobody yet. Talk to whoever is around.</p>`;
+  const grp={here:[],tour:[],mia:[],away:[]};
+  for(const k of ks){const q=P[k];
+    if(q.c==="tr"||S.pp[k].trav)grp.tour.push(k);else if(q.c===S.c)grp.here.push(k);else if(q.c==="mia")grp.mia.push(k);else grp.away.push(k)}
+  const names={here:"In "+(CITY0.n||"town"),tour:"On tour",mia:"Miami",away:"Earlier stops"};
+  return Object.entries(grp).filter(([,l])=>l.length).map(([g,l])=>`<h2 class="gh">${esc(names[g])}</h2><div class="cards">${l.sort((a,b)=>pp(b).b-pp(a).b).map(personRow).join("")}</div>`).join("");
+}
+function personRow(k){
+  const c=typeof personCard==="function"?personCard(k):{k,n:P[k].n,b:Math.round(pp(k).b),t:Math.round(pp(k).t),at:HOOK.where(k)},p=pp(k);
+  const at=c.at,clock=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2?(S.dn-p.cx)+" days since you talked":"";
+  const talk=at&&at===S.at?`<button type="button" class="mini" data-who="${esc(k)}" aria-label="Talk to ${esc(c.n)}">Talk</button>`:"";
+  return `<div class="pc" data-person="${esc(k)}">${faceStub(k,p.mood,46)}<div class="pc-t"><b>${esc(c.n)}</b>`+
+    `<span>Bond ${c.b} · Trust ${c.t}${c.state?" · "+esc(c.state):""}</span>${c.tell?`<span class="tell">${esc(c.tell)}</span>`:""}`+
+    `<span class="pc-at">${at?esc(placeName(at)):HOOK.inTown(k)?"Around":"Not in town"}${clock?" · "+esc(clock):""}</span></div>${talk}</div>`;
+}
+
+// ---------- You ----------
+const SKN={ride:"Riding",wrench:"Wrenching",charm:"Charm",fit:"Fitness",flow:"Flow"};
+function youView(){
+  const h=[],row=(a,b)=>`<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+  const me=S.me||{};
+  h.push(`<div class="card"><p class="eyebrow">${esc([me.first,me.last].filter(Boolean).join(" "))} · #${esc(me.num)}</p>`);
+  if(S.roof>0)h.push(row("The roof",$$(S.roof)));
+  if(S.debt&&S.debt.boyd>0)h.push(row("Owed to Boyd",$$(S.debt.boyd)));
+  h.push(row("Clean money",$$(S.cash)));
+  if(S.seen1.bag!=null)h.push(row("Dirty money",$$(S.dirty)));
+  const wash=Object.values(S.wash||{}).reduce((a,v)=>a+(+v||0),0);if(wash)h.push(row("Washing",$$(wash)));
+  if(S.credit)h.push(row("On credit",$$(S.credit)));
+  if(S.bay7Due)h.push(row("Bay 7 rent owed",$$(S.bay7Due)));
+  h.push(`</div><div class="card"><p class="eyebrow">Skills</p>`);
+  for(const [s,n] of Object.entries(SKN)){const l=lvl(s);h.push(`<div class="kv"><span>${n}</span><b>${"●".repeat(l)}${"○".repeat(5-l)}</b></div>`)}
+  h.push(`</div>`);
+  const sp=Object.keys(S.spon||{}).filter(k=>S.spon[k]);
+  if(sp.length)h.push(`<div class="card"><p class="eyebrow">Sponsors</p>${sp.map(k=>row(k.toUpperCase(),"Signed")).join("")}</div>`);
+  if(arr(S.cards).length)h.push(`<div class="card"><p class="eyebrow">Cards you hold</p>${arr(S.cards).map(c=>`<p class="li">${esc(String(c).replace(/^[a-z]+_/,"").replace(/_/g," "))}</p>`).join("")}</div>`);
+  const sec=arr(S.sec).filter(s=>!s.done&&!s.out);
+  if(sec.length)h.push(`<div class="card"><p class="eyebrow">Secrets</p>${sec.map(s=>{const tell=Object.keys(P).filter(x=>x!==s.k&&x!==s.o&&P[x]&&((P[x].ties||{})[s.k]||(P[s.k]&&(P[s.k].ties||{})[x]))).slice(0,4);
+    return `<div class="kv"><span>${esc(s.kind==="crime"?"A job":"You and "+whoName(s.k))}</span><span class="sl-who">${tell.map(x=>faceStub(x,"flat",22)).join("")}</span></div>`}).join("")}</div>`);
+  if(arr(S.keeps).length)h.push(`<div class="card"><p class="eyebrow">Keepsakes</p>${arr(S.keeps).map(x=>`<p class="li">${esc(x)}</p>`).join("")}</div>`);
+  if(S.seen1.case!=null&&S.case)h.push(`<div class="card"><p class="eyebrow">The case</p>${row("How far it has got",S.case+" of 100")}</div>`);
+  const photos=load("tour.photo")!=="0",eye=me.eye||"everyone";
+  h.push(`<div class="card"><p class="eyebrow">Settings</p>`+
+    `<div class="kv"><span>Pictures</span><button type="button" class="mini" data-set="photo">${photos?"Photos":"Drawn"}</button></div>`+
+    `<div class="kv"><span>Sound</span><button type="button" class="mini" data-set="snd">${sndOn()?"On":"Off"}</button></div>`+
+    `<div class="kv"><span>Who catches your eye</span></div><div class="seg">${[["men","Men"],["women","Women"],["everyone","Everyone"]].map(([v,l])=>
+      `<button type="button" class="${v===eye?"on":""}" data-eye="${v}" aria-pressed="${v===eye}">${l}</button>`).join("")}</div>`+
+    `<p class="fine">This sets who flirts back. People you have already met stay as they are.</p></div>`);
+  h.push(`<button type="button" class="go" data-free>Free play</button>`);
+  h.push(`<button type="button" class="alt" data-x="${xa(newSeason)}">New season</button>`);
+  return h.join("");
+}
+function newSeason(){
+  modal("New season","<p>Start the season again from day one? This life is gone for good.</p>",[["Start over",()=>{
+    setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()},0)}],["Keep playing",0]],1);
+}
+
+// ---------- the morning recap ----------
+// One card, the place you woke in behind it: yesterday's money and heat, who moved, the radio in Miami, today's fixed
+// slots. A swipe or a tap on Go on puts it away.
+EV.recap=()=>{
+  const a=S.d0||snap(),b=snap(),d=deltas(a,b);S.d0=b;
+  const rows=[],money=d.filter(x=>/^(Cash|Dirty)/.test(x)),heat=d.filter(x=>/^Heat/.test(x)),ppl=d.filter(x=>/ (bond|trust) /.test(x));
+  rows.push(["Money",money.length?money.join(", "):"No change"]);
+  if(heat.length||S.heat)rows.push(["Heat",heat.length?heat.join(", "):"Quiet"]);
+  if(ppl.length)rows.push(["People",ppl.slice(0,3).join(", ")+(ppl.length>3?" and more":"")]);
+  const radio=S.c==="mia"?arr(PK.mia&&PK.mia.radio).filter(x=>whenOk(null,x.when)):[];
+  if(radio.length)rows.push(["The radio",pick(radio).line]);
+  const today=[];
+  for(let i=0;i<SL().length;i++){const it=fixedAt(wdNow(),i);if(it&&it.kind!=="hub")today.push(slotName(i)+": "+fixedLabel(it))}
+  rows.push(["Today",today.length?today.join("; "):"Free. Your call."]);
+  cut(DOW[dow()]+" morning",[{kind:"card",bg:S.at,light:"day",rows}],[["Go on",0]],{src:"recap"});
+};
+
+// ---------- taps that only redraw ----------
+// Tabs, the eye setting, the switches. Capture phase for data-go, so the map hands over to Here before the move redraws.
 root.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  if(t.id==="adult"){store("tour.adult","1");show();}
-  else if(t.id==="racing"||t.id==="free")CITY.leave();
+  if(t.dataset.go!=null&&!HOOK.isOpen())TAB="here";
+},true);
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||HOOK.isOpen()||!S)return;
+  if(t.dataset.tab){TAB=t.dataset.tab;snd("tick");render();$("main").scrollTop=0;return}
+  if(t.hasAttribute("data-free"))return CITY.leave();
+  if(t.dataset.eye){S.me.eye=t.dataset.eye;render();return}
+  if(t.dataset.set==="photo"){store("tour.photo",load("tour.photo")==="0"?"1":"0");if(HOOK.photoSwitch)HOOK.photoSwitch();render();return}
+  if(t.dataset.set==="snd"){store("tour.snd",sndOn()?"0":"1");render();snd("tick");return}
 });
+// ---------- the phone ----------
+// Joined into tour.js at //@phone (docs/tour/tech.md 4.12; GDD 9.3). The phone button in the top bar opens it over the
+// screen: Messages, Calls, Feed, Radio, Bank, and, once they matter, the Burner (after anything from Boyd) and Lionel (at
+// two or more light bars). Using it takes no slot. Reading a text plays it as a phone panel (folk.js showText).
+//
+// Calls ring through the cutscene player. They are queued at the start of a slot (folk.js callsDue) and the queue only
+// runs while no scene is open, so a call never rings in the middle of a scene: it rings at the slot's start, or when the
+// scene there is over. EV.call is replaced here so each call is logged (S.clog): answered, declined, or "Can't talk".
+// A call you did not answer leaves a voicemail when it had something to say, which Calls plays later (words only: no
+// choice, no effect).
+
+let PHAPP=null;
+const clog=()=>S.clog||(S.clog=[]);
+const burnerOn=()=>!!(S.debt&&(S.debt.boyd>0||S.debt.fav))||Object.keys(S.f).some(f=>/^mia_boyd/.test(f))||S.dirty>0;
+const lionelOn=()=>lightBars()>=2;
+const phoneBadge=()=>S.inbox.length+clog().filter(c=>c.vm&&!c.heard).length;
+const APPS=()=>[["messages","Messages",S.inbox.length],["calls","Calls",clog().filter(c=>c.vm&&!c.heard).length],["feed","Feed",0],["radio","Radio",0],["bank","Bank",0],
+  ...(burnerOn()?[["burner","Burner",0]]:[]),...(lionelOn()?[["lionel","Lionel",0]]:[])];
+
+function ringK(id){
+  const c=CALLS[id];if(!c||S.bt[id]!=null)return;
+  const k=c.k,n=P[k]?P[k].n:"Unknown number",p=P[k]?pp(k):null;
+  if(p&&c.bid)p.bid[0]++;
+  const rec=st=>{const said=arr(c.scene).some(x=>x.kind!=="ring"&&(x.say||x.cap));clog().unshift({id,k,d:S.dn,s:S.sl,st,vm:st!=="ans"&&said?1:0,heard:0});S.clog.length=Math.min(S.clog.length,30)};
+  const ans=()=>{rec("ans");markB(id);if(p){meet(k);p.cx=S.dn;if(c.bid)p.bid[1]++}
+    // every call is on video with your camera off: a panel with neither a kind nor a shot of its own is a vc panel
+    const sc=arr(c.scene).filter(x=>x.kind!=="ring").map(pn=>Object.assign({_k:k},pn,pn.kind||pn.shot?{}:{kind:"vc"})),ch=choices(k,c.ch,n);
+    cut(n,sc,ch.length?ch:[["Hang up",0]],{src:id,k})};
+  cut("Call from "+n,[{kind:"ring",who:[[k,"flat"]],cap:n+" is calling."}],[["Answer",ans],
+    ["Decline",()=>{rec("dec");markB(id);if(p)p.mood=p.mood==="up"?"flat":p.mood}],
+    ["Can't talk",()=>{rec("cant");markB(id);log("You let "+n+" know you can't talk.")}]],{src:id,k});
+}
+EV.call=id=>ringK(id);
+function voicemail(i){
+  const r=clog()[i];if(!r)return;const c=CALLS[r.id];r.heard=1;
+  const n=whoName(r.k),sc=arr(c&&c.scene).filter(x=>x.kind!=="ring").map(pn=>Object.assign({_k:r.k},pn,{kind:"vc"}));
+  cut("Voicemail · "+n,sc.length?sc:[{kind:"black",cap:"(No message.)"}],[["Done",0]],{src:"vm:"+r.id,k:r.k});
+}
+
+// The overlay is drawn with the screen (renderStory), so its data-x actions share the screen's action table.
+function phoneSync(){
+  const v=$("phonev");if(!v)return;
+  v.hidden=PHAPP==null;if(PHAPP==null){v.innerHTML="";return}
+  const app=APPS().find(a=>a[0]===PHAPP),head=`<div class="ph-h"><button type="button" class="lk" data-app="${PHAPP?"":"close"}" aria-label="${PHAPP?"Back":"Close the phone"}">${PHAPP?"‹ Back":"Close"}</button>`+
+    `<b>${esc(app?app[1]:slotName(S.sl))}</b><span>${esc(DOW[dow()])}</span></div>`;
+  let body="";
+  if(!PHAPP||!app)body=`<div class="apps">${APPS().map(([id,lab,nb])=>`<button type="button" class="app a-${id}" data-app="${id}"><i>${esc(lab[0])}</i><span>${esc(lab)}</span>${nb?`<em class="badge">${nb}</em>`:""}</button>`).join("")}</div>`;
+  else body=({messages:appMessages,calls:appCalls,feed:appFeed,radio:appRadio,bank:appBank,burner:appBurner,lionel:appLionel}[PHAPP]||(()=>""))();
+  v.innerHTML=`<div class="phone" role="dialog" aria-label="Phone">${head}<div class="ph-b">${body}</div></div>`;
+}
+const li=(a,b,attr="")=>`<div class="pl-r"${attr}><span>${a}</span>${b!=null?`<b>${b}</b>`:""}</div>`;
+function appMessages(){
+  const h=[];
+  for(const m of S.inbox){const t=TEXTS[m.id];if(!t)continue;
+    h.push(`<button type="button" class="row-b msg new" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(t.k))}">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></button>`)}
+  const old=Object.keys(TEXTS).filter(id=>S.bt[id]!=null).sort((a,b)=>(S.bt[b].d||0)-(S.bt[a].d||0)).slice(0,20);
+  for(const id of old){const t=TEXTS[id];h.push(`<div class="row-b msg">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></div>`)}
+  return h.join("")||`<p class="fine">No messages.</p>`;
+}
+function appCalls(){
+  const L2={ans:"Answered",dec:"Declined",cant:"Can't talk"};
+  return clog().map((r,i)=>`<div class="pl-r">${P[r.k]?faceStub(r.k,"flat",30):""}<span><b>${esc(whoName(r.k))}</b>${esc(DOW[dow(r.d)]+" "+slotName(r.s).toLowerCase()+" · "+L2[r.st])}</span>`+
+    (r.vm?`<button type="button" class="mini${r.heard?"":" hot"}" data-x="${xa(()=>voicemail(i))}">Voicemail</button>`:"")+`</div>`).join("")||`<p class="fine">No calls yet.</p>`;
+}
+function appFeed(){
+  const h=[li("Followers",esc(Math.round(S.fol).toLocaleString("en-US")))];
+  for(const c of arr(S.clips).slice(0,10))h.push(li(esc(c.t||c.x||"A clip"),c.v!=null?esc(c.v):null));
+  for(const p of arr(S.press).slice(0,10))h.push(`<p class="li">${esc(typeof p==="string"?p:p.x||p.t||"")}</p>`);
+  return h.join("")+(arr(S.clips).length||arr(S.press).length?"":`<p class="fine">Post a clip after a ride and it lands here.</p>`);
+}
+function appRadio(){
+  const lines=[...arr(S.news).slice(0,6).map(x=>typeof x==="string"?x:x.x||""),...(S.c==="mia"?arr(PK.mia&&PK.mia.radio).filter(x=>whenOk(null,x.when)).slice(0,4).map(x=>x.line):[])].filter(Boolean);
+  return `<p class="eyebrow">The Morning Tide</p>`+(lines.map(x=>`<p class="li">${esc(HOOK.tok(x))}</p>`).join("")||`<p class="fine">Static. The show is on in Miami.</p>`);
+}
+function appBank(){
+  const h=[li("Clean",esc($$(S.cash)))];
+  if(S.credit)h.push(li("On credit",esc($$(S.credit))));
+  if(S.bay7Due)h.push(li("Bay 7 rent owed",esc($$(S.bay7Due))));
+  for(const c of arr(S.claims))h.push(li(esc(c.t||c.id||"A claim"),c.amt!=null?esc($$(c.amt)):"Open"));
+  for(const k of Object.keys(S.spon||{}).filter(k=>S.spon[k]))h.push(li(esc(k.toUpperCase()),"Sponsor"));
+  return h.join("");
+}
+function appBurner(){
+  const h=[];
+  if(S.dirty>0)h.push(li("The bag",esc($$(S.dirty))));
+  if(S.debt&&S.debt.boyd>0)h.push(li("Owed to Boyd",esc($$(S.debt.boyd))));
+  if(S.debt&&S.debt.fav)h.push(li("A favour owed","Boyd"));
+  if(S.band)h.push(li("A band is open",esc((S.band.lo||"?")+"–"+(S.band.hi||"?"))));
+  return h.join("")||`<p class="fine">Nothing on it. Keep it that way.</p>`;
+}
+function appLionel(){
+  return `<p class="li">Lionel. Lawyer. Picks up on the second ring.</p>`+
+    (HOOK.lionel?`<button type="button" class="go" data-x="${xa(()=>HOOK.lionel())}">Call Lionel</button>`:`<p class="fine">He'll call you if it comes to that.</p>`);
+}
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||t.dataset.app==null||!S)return;
+  if(HOOK.isOpen())return;
+  PHAPP=t.dataset.app==="close"?null:t.dataset.app;
+  if(t.id==="phone")PHAPP="";
+  snd("tick");render();
+});
+// ---------- the map and the Tour route ----------
+// Joined into tour.js at //@map (docs/tour/tech.md 4.12; GDD 9.2). The Map tab draws the town from its city.json map spec
+// (400 wide, h tall: water and land shapes, each place at its map:[x, y]), with the faces of who is at each place this
+// slot, a marker where a beat waits, and patrol markers at two or more light bars in Miami and the US towns. A place
+// without map coordinates is laid out on the spec's grid (cols and rows), or on a plain grid when there is no spec.
+// Tapping a place moves you there (the kernel's go, through data-go) and switches to Here.
+// The Tour tab is the season as a vertical route of legs with your results, the standings, the rivals' cards and the next
+// round; race.js and rivals.js (K5) fill in what they own (S.tab, S.rv), and until then the tab says what is still to come.
+
+// Real towns by pack code, for legs whose pack is not loaded yet.
+const TOWNS={mia:"Miami",doh:"Doha",pat:"Pattaya",cay:"Grand Cayman",dab:"Daytona Beach",olb:"Olbia",gyr:"Győr",tob:"Lake Toba",hav:"Lake Havasu"};
+const townName=c=>((PK[c]||{}).city||{}).n||TOWNS[c]||String(c||"").toUpperCase();
+
+function mapSpots(){
+  const M=CITY0.map||{},ids=Object.keys(L),W=400,H=M.h||Math.max(360,Math.ceil(ids.length/3)*140);
+  const cols=arr(M.cols).length>1?M.cols:[0,133,267,400],rows=arr(M.rows).length?M.rows:Array.from({length:Math.ceil(ids.length/3)},(_,i)=>70+i*130);
+  const free=[];for(const y of rows)for(let c=0;c<cols.length-1;c++)free.push([(cols[c]+cols[c+1])/2,y]);
+  const used=new Set(ids.filter(id=>Array.isArray(L[id].map)).map(id=>L[id].map.join(",")));
+  let fi=0;const spot={};
+  for(const id of ids){
+    if(Array.isArray(L[id].map)){spot[id]=L[id].map;continue}
+    while(fi<free.length&&used.has(free[fi].join(",")))fi++;
+    spot[id]=free[fi++]||[60+(fi%3)*140,60+Math.floor(fi/3)*130];
+  }
+  return {W,H,spot,M};
+}
+function mapView(){
+  const {W,H,spot,M}=mapSpots(),n=lightOf({})==="night";
+  const shapes=arr(M.water).map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="10" class="wtr"/>`).join("")+
+    arr(M.land).map(p=>Array.isArray(p[0])?`<polygon points="${p.map(q=>q.join(",")).join(" ")}" class="lnd"/>`:`<rect x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" class="lnd"/>`).join("");
+  // roads: a line from each place to the next, so the town reads as one place
+  const ids=Object.keys(L);
+  const roads=ids.slice(1).map((id,i)=>{const a=spot[ids[i]],b=spot[id];return `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}"/>`}).join("");
+  const patrol=lightBars()>=2&&(S.c==="mia"||isUS(S.c))?patrols(spot):"";
+  const waits=new Set(ids.filter(id=>id!==S.at&&placeActs(id).some(a=>a.id&&a.hot>=2)));
+  const pins=ids.map(id=>{const [x,y]=spot[id],ppl=HOOK.present(id),me=id===S.at;
+    const lab=me?"You are here: "+L[id].n:"Go to "+L[id].n;
+    return `<button type="button" class="pin${me?" me":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(2)}%">`+
+      `<i class="dot"></i><span class="pn">${esc(L[id].n)}</span>${ppl.length?`<span class="pf">${ppl.slice(0,3).map(k=>faceStub(k,pp(k).mood,22)).join("")}${ppl.length>3?`<em>+${ppl.length-3}</em>`:""}</span>`:""}</button>`}).join("");
+  return `<p class="eyebrow">${esc(townName(S.c))} · ${esc(slotName(S.sl))}</p><div class="map${n?" night":""}" id="map" style="aspect-ratio:${W}/${H}">`+
+    `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" class="bgm"/>${shapes}<g class="rd">${roads}</g>${patrol}</svg>${pins}</div>`+
+    `<p class="fine">Moving takes no time. Who is where changes with the hour.</p>`;
+}
+// Patrol markers near two or three places, moved each slot.
+function patrols(spot){
+  const q=krng(S.dn*7+S.sl+1),ids=Object.keys(spot),n=Math.min(ids.length,1+lightBars()-1);
+  let s="";for(let i=0;i<n;i++){const [x,y]=spot[ids[Math.floor(q()*ids.length)]];s+=`<g class="cop" transform="translate(${(x+18+q()*20).toFixed(0)} ${(y-26).toFixed(0)})"><rect x="-10" y="-5" width="20" height="10" rx="3"/><rect x="-6" y="-8" width="5" height="3" class="b1"/><rect x="1" y="-8" width="5" height="3" class="b2"/></g>`}
+  return s;
+}
+
+// ---------- the Tour tab ----------
+const ORD=n=>n+(n%100>10&&n%100<14?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dateOf=dn=>{const d=new Date(Date.parse(((T&&T.epoch)||"2026-11-01")+"T00:00:00Z")+dn*864e5);return MON[d.getUTCMonth()]+" "+d.getUTCDate()};
+function tourView(){
+  const h=[],L0=legs();
+  // the next round
+  const nx=L0.slice(S.li).find(g=>g.kind==="race"&&!(S.res[g.id]&&S.res[g.id].done));
+  if(nx)h.push(`<div class="card"><p class="eyebrow">Next round${nx.stop!=null?" · Round "+(nx.stop+1):""}</p><h2 class="big">${esc(townName(nx.c))}</h2>`+
+    `<p class="li">${esc(daysToLine())} days to the start line${nx.site?" · "+esc(nx.site):""}${nx.cond?" · "+esc(nx.cond):""}</p>`+
+    (S.worth&&S.worth.leg===nx.id?`<p class="li">${esc(S.worth.text||"")}</p>`:"")+`</div>`);
+  // the route
+  h.push(`<div class="route" id="route">${L0.filter(g=>g.kind!=="epi").map((g,i)=>{const idx=L0.indexOf(g),st=idx<S.li?"done":idx===S.li?"now":"next",r=S.res[g.id]||{};
+    const res=r.p?ORD(r.p)+(r.band?" · "+r.band:""):r.done?"Raced":"";
+    return `<div class="leg ${st} ${g.kind}"><i></i><div><b>${esc(g.kind==="race"?"Round "+((g.stop||0)+1)+" · "+townName(g.c):"Home · "+townName(g.c))}</b>`+
+      `<span>${esc(dateOf(dnOf(g.from)))} – ${esc(dateOf(dnOf(g.from)+(g.days||1)-1))}${res?" · "+esc(res):""}${st==="now"?" · You are here":""}</span></div></div>`}).join("")}</div>`);
+  // standings, from race.js (S.tab.rows: [{n, pts, me}]) once a weekend has been raced
+  const rows=arr(S.tab&&S.tab.rows);
+  h.push(`<div class="card"><p class="eyebrow">Standings</p>${rows.length?`<ol class="stand">${rows.slice(0,12).map(rw=>`<li class="${rw.me?"me":""}"><span>${esc(rw.n)}</span><b>${esc(rw.pts)}</b></li>`).join("")}</ol>`:
+    `<p class="li">The table starts after the first weekend.</p>`}</div>`);
+  // the rivals
+  const rv=Object.keys(P).filter(k=>P[k].c==="tr"&&(P[k].rival||P[k].num||S.rv[k]));
+  if(rv.length)h.push(`<div class="cards">${rv.map(k=>{const v=S.rv[k]||{g:0,r:0,h2h:[0,0]};
+    return `<div class="pc">${faceStub(k,pp(k).mood,46)}<div class="pc-t"><b>${esc(P[k].n)}${P[k].num?" #"+esc(P[k].num):""}</b><span>Grudge ${Math.round(v.g||0)} · Respect ${Math.round(v.r||0)}</span>`+
+      `<span>Head to head ${arr(v.h2h)[0]||0}–${arr(v.h2h)[1]||0}</span></div></div>`}).join("")}</div>`);
+  return h.join("");
+}
+// ---------- drawn stand-ins ----------
+// Joined into tour.js at //@kinds (docs/tour/tech.md 1.3, 4.11). Until a photograph exists (photo.js, P3, lays them over
+// these), every picture in the story is drawn here: one 3:4 scene per kind of place (pits, shop, home, hotel, eat, bar,
+// club, beach, water, street...) and per travel set (the gate, the plane, the motel, the hauler...), by day or by night,
+// plus the drawn panels that never get a photograph (a phone, a ring, a video call, black, the handlebars, an insert,
+// the kiss and the morning). Faces are faceStub: initials on the pack's accent, with the mood as the ring's colour.
+// Every drawing is an inline SVG with a 300 by 400 view box, scaled to cover its box, so it crops like a photograph.
+// The accent is the CSS variable --accent (set by the pack), used through the class "ac" so a town recolours itself.
+
+let KSEQ=0;
+// A tiny seeded random, so the same place is drawn the same way every time.
+const krng=s=>{let x=(s|0)||1;return ()=>((x=Math.imul(x^x>>>15,2246822519)^Math.imul(x^x>>>13,3266489917),(x>>>0)%10007)/10007)};
+const khash=s=>{let h=7;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+// The light a panel is drawn in: its own, else the slot's (Evening and Night are night, as the kits are, tech 5.3).
+const lightOf=(pn={})=>pn.light||(S&&S.sl>=2?"night":"day");
+
+// The defs every drawing shares: the sky, the water, two glows and a soft vignette. u keeps the ids unique in the page.
+function kdefs(u,n){
+  const sky=n?["#050a18","#16233d"]:["#7cc6e0","#e8f2ee"],sea=n?["#0b1d30","#03070d"]:["#2a8aa0","#0d3f52"];
+  const rad=(id,c,o)=>`<radialGradient id="${u}${id}"><stop offset="0" stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  return `<defs><linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>`+
+    `<linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sea[0]}"/><stop offset="1" stop-color="${sea[1]}"/></linearGradient>`+
+    rad("y","#ffd27a",.6)+rad("c","#bfe8ff",.5)+rad("a","#fff",.35)+
+    `<radialGradient id="${u}v" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>`;
+}
+// Pieces the scenes are built from.
+const K={
+  sky:(u,h=400)=>`<rect width="300" height="${h}" fill="url(#${u}k)"/>`,
+  sea:(u,y)=>`<rect y="${y}" width="300" height="${400-y}" fill="url(#${u}w)"/><path d="M20 ${y+14}h40M120 ${y+22}h60M220 ${y+12}h50M60 ${y+40}h70M190 ${y+52}h80" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`,
+  stars:(n,seed)=>{if(!n)return "";const q=krng(seed);let t="";for(let i=0;i<26;i++)t+=`<circle cx="${(q()*300).toFixed(0)}" cy="${(q()*120).toFixed(0)}" r="${(.4+q()*.9).toFixed(1)}" fill="#fff" opacity="${(.3+q()*.6).toFixed(2)}"/>`;return t},
+  skyline:(y,c,seed,n)=>{const q=krng(seed);let x=0,t="",w="";while(x<300){const bw=14+q()*30,bh=20+q()*70;t+=`<rect x="${x.toFixed(0)}" y="${(y-bh).toFixed(0)}" width="${bw.toFixed(0)}" height="${bh.toFixed(0)}"/>`;
+      if(n)for(let i=0;i<4;i++)if(q()<.5)w+=`<rect x="${(x+3+q()*(bw-6)).toFixed(0)}" y="${(y-bh+5+q()*(bh-10)).toFixed(0)}" width="2" height="3"/>`;x+=bw+2}
+    return `<g fill="${c}">${t}</g>`+(w?`<g fill="#ffd88a" opacity=".8">${w}</g>`:"")},
+  lamp:(u,x,y,r=40,c="y")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}${c})"/><circle cx="${x}" cy="${y}" r="3" fill="#fff4d6"/>`,
+  palm:(x,y,s=1,c="#14281c")=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-3 0q4-60 10-110h4q-4 50-8 110z"/><path d="M8-110q-40-6-60 18q30-14 60-14zM8-110q40-8 62 14q-30-12-62-10zM8-110q-10-30-40-40q26 16 40 42zM8-110q14-30 42-36q-26 14-40 38z"/></g>`,
+  boat:(x,y,s=1,c="#e9e6dc")=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0h80l-10 12h-62z" fill="${c}"/><path d="M-20 0v-12h26l8 12z" fill="${c}" opacity=".85"/><path d="M-38 12h76" stroke="#000" stroke-opacity=".25"/></g>`,
+  ski:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0q4-14 30-18h70q20 2 26 14l-6 6h-114z" fill="#e8ecef"/><path d="M-40-16h60l-6 8h-52z" class="ac"/><path d="M10-18l10-16h6l-6 16z" fill="#2b3036"/><path d="M-50 8h104" stroke="#2b3036" stroke-width="4"/><path d="M-40 8l-8 30M40 8l8 30" stroke="#55606a" stroke-width="4"/></g>`,
+  canopy:(x,y,w)=>`<g><path d="M${x} ${y}l${w/2} -26l${w/2} 26z" class="ac"/><path d="M${x} ${y}h${w}" stroke="#fff" stroke-opacity=".5"/><path d="M${x+4} ${y}v40M${x+w-4} ${y}v40" stroke="#c9ced3" stroke-width="2"/></g>`,
+  table:(x,y,w=70)=>`<g><ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${w/8}" fill="#e9e3d6"/><path d="M${x} ${y+4}v34" stroke="#3a332c" stroke-width="4"/><path d="M${x-w/2-14} ${y+6}v30M${x+w/2+14} ${y+6}v30" stroke="#4a3f35" stroke-width="5"/></g>`,
+  floor:(y,c)=>`<rect y="${y}" width="300" height="${400-y}" fill="${c}"/>`,
+  window:(u,x,y,w,h,n,seed)=>`<clipPath id="${u}c${x}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${u}c${x})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${u}k)"/>${K.stars(n,seed)}${K.skyline(y+h,n?"#0b1222":"#7d8ea8",seed,n)}</g>`+
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1d2228" stroke-width="6"/><path d="M${x+w/2} ${y}v${h}" stroke="#1d2228" stroke-width="3"/>`,
+  bulbs:(u,y,seed)=>{const q=krng(seed);let t=`<path d="M0 ${y}q75 20 150 0t150 0" stroke="#2a2a2a" fill="none"/>`;for(let i=0;i<16;i++){const x=i*19+6;t+=`<circle cx="${x}" cy="${(y+10*Math.sin(x/300*Math.PI*2)).toFixed(1)}" r="2.6" fill="${q()<.5?"#ffd88a":"#ffe9b8"}"/>`}return t},
+  beams:()=>`<g opacity=".55"><path d="M150 0L60 400h40z" class="ac"/><path d="M150 0L220 400h50z" fill="#8a5cff"/><path d="M150 0L10 260v30z" fill="#ff4fa3"/><path d="M150 0L300 220v40z" class="ac"/></g>`,
+};
+const kwrap=(u,n,body,dim)=>`<svg class="kart" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kdefs(u,n)}${body}`+
+  `${dim?`<rect width="300" height="400" fill="#04060f" opacity="${dim}"/>`:""}<rect width="300" height="400" fill="url(#${u}v)"/></svg>`;
+
+// The place kinds, and the travel sets as the kind they look like. Anything unknown is drawn as the street.
+const KALIAS={venue:"pits",paddock:"pits",garage:"shop",work:"shop",yard:"shop",techbay:"shop",hauler:"hauler",box:"hauler",house:"home",stay:"home",
+  apartment:"home",cafe:"eat",restaurant:"eat",food:"eat",lounge:"bar",party:"club",marina:"water",dock:"water",harbour:"water",harbor:"water",
+  pier:"water",river:"water",lake:"water",market:"street",souq:"street",square:"street",church:"street",office:"office",precinct:"office",
+  teamhotel:"hotel",lobby:"hotel",crewmotel:"motel",niceplace:"balcony",meeting:"tent",medtent:"tent",grandstand:"pits",boat:"water",studio:"club"};
+function kindScene(kind,n,seed){
+  const u="k"+(++KSEQ),k=KALIAS[kind]||kind,q=krng(seed),warm=n?"#2b2118":"#cdb79a";
+  let b="",dim=0;
+  switch(k){
+    case "pits":
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(205,n?"#0d1526":"#93a3b6",seed,n)+K.sea(u,205)+`<rect y="250" width="300" height="150" fill="${n?"#26292e":"#b9b2a4"}"/>`+
+        K.canopy(10,262,90)+K.canopy(110,256,80)+K.canopy(200,262,90)+K.ski(150,350,1.3)+(n?K.lamp(u,60,236,60)+K.lamp(240,240,60):"");break;
+    case "shop":case "hauler":
+      b=`<rect width="300" height="400" fill="${n?"#1c2228":"#59626a"}"/>`+(k==="shop"?K.window(u,40,60,220,170,n,seed)+`<path d="M40 60h220v40H40z" fill="#3b434a"/>${Array.from({length:6},(_,i)=>`<path d="M40 ${64+i*6}h220" stroke="#2a3036"/>`).join("")}`:
+        `<rect x="20" y="40" width="260" height="190" fill="#2f363d"/>${Array.from({length:40},()=>`<rect x="${(30+q()*240).toFixed(0)}" y="${(50+q()*170).toFixed(0)}" width="3" height="${(10+q()*16).toFixed(0)}" fill="#9aa4ad"/>`).join("")}`)+
+        K.floor(250,n?"#30363c":"#8c8f8f")+K.ski(150,320,1.5)+`<path d="M150 0v30" stroke="#111"/><path d="M130 30h40l-6 8h-28z" fill="#e8e3d0"/>`+K.lamp(u,150,40,n?90:50,"c");break;
+    case "home":
+      b=`<rect width="300" height="400" fill="${n?"#2a2420":"#e8dcc6"}"/>`+K.window(u,170,70,100,130,n,seed)+K.stars(0)+K.floor(270,n?"#3a2a1e":"#a77b52")+
+        `<path d="M20 250h150a12 12 0 0 1 12 12v40H8v-40a12 12 0 0 1 12-12z" fill="#b7684a"/><rect x="26" y="232" width="138" height="24" rx="10" fill="#c97b5a"/><rect x="40" y="238" width="26" height="20" rx="6" class="ac"/>`+
+        `<path d="M250 270c0-30 14-40 14-70m0 70c0-24-10-34-16-50" stroke="#3f8f4f" stroke-width="7" fill="none"/><rect x="238" y="268" width="30" height="24" fill="#c46a3a"/>`+K.lamp(u,40,200,n?70:30);dim=n?.15:0;break;
+    case "hotel":
+      b=`<rect width="300" height="400" fill="${n?"#1e1a16":"#efe7da"}"/>`+K.window(u,20,40,260,170,n,seed)+`<path d="M20 40v170M107 40v170M193 40v170M280 40v170" stroke="#2c2620" stroke-width="5"/>`+
+        K.floor(250,n?"#2c2824":"#d6d0c4")+`<path d="M0 300l300-20M0 340l300-30M0 390l300-40" stroke="#00000018"/><rect x="40" y="250" width="120" height="40" fill="#4a3a2c"/><rect x="36" y="244" width="128" height="8" class="ac"/>`+
+        `<rect x="210" y="200" width="20" height="60" rx="8" fill="#2f6b4a"/><rect x="204" y="256" width="32" height="30" fill="#6b5844"/>`+(n?K.lamp(u,100,230,80):"");break;
+    case "motel":
+      b=`<rect width="300" height="400" fill="${n?"#1d1e22":"#cfc6b4"}"/>`+`<rect x="30" y="60" width="120" height="100" fill="${n?"#f2a64a":"url(#"+u+"k)"}" opacity="${n?.55:1}"/>${Array.from({length:9},(_,i)=>`<path d="M30 ${66+i*11}h120" stroke="#2a2a2a" stroke-width="3"/>`).join("")}`+
+        `<rect x="40" y="150" width="60" height="24" fill="#c9c4b6"/>`+K.floor(270,n?"#2a2a30":"#7b6f62")+`<rect x="150" y="220" width="150" height="80" fill="#e6e2d8"/><rect x="150" y="210" width="150" height="16" fill="#b9b1a2"/><rect x="40" y="300" width="70" height="40" rx="6" class="ac"/>`;dim=n?.2:0;break;
+    case "balcony":
+      b=K.sky(u)+K.stars(n,seed)+K.sea(u,190)+`${Array.from({length:4},(_,i)=>K.boat(40+i*70+q()*20,210+q()*30,.3+q()*.2,n?"#1b2433":"#f4f1e8")).join("")}`+
+        `<rect y="290" width="300" height="110" fill="${n?"#2a2420":"#d8cbb4"}"/><path d="M0 260h300" stroke="#e8e4dc" stroke-width="4"/>${Array.from({length:16},(_,i)=>`<path d="M${i*20+6} 260v30" stroke="#e8e4dc" stroke-width="2"/>`).join("")}`+
+        `<path d="M0 0q30 140 10 300H0z" fill="#efe9dd" opacity=".8"/><path d="M60 300v-50h40v50M200 300v-50h40v50" stroke="#a37b4e" stroke-width="5" fill="none"/>`+(n?`<path d="M150 255l-4-16h8z" fill="#e8f1ff" opacity=".7"/>`:"");break;
+    case "hallway":
+      b=`<rect width="300" height="400" fill="${n?"#1b1814":"#cdbfa7"}"/><path d="M0 0l120 150h60L300 0zM0 400l120-150h60l120 150z" fill="${n?"#2a221a":"#a68e6a"}"/><rect x="120" y="150" width="60" height="100" fill="${n?"#0c2a18":"#e8e0cc"}"/>`+
+        `${[30,70].map((x,i)=>`<path d="M${x} ${40+i*50}v${300-i*100}" stroke="#4a3a2a" stroke-width="${10-i*4}"/>`).join("")}`+(n?`<rect x="140" y="160" width="20" height="8" fill="#2bd46a"/>`+K.lamp(u,150,200,40,"c"):"");break;
+    case "eat":
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(200,n?"#0d1526":"#93a3b6",seed,n)+K.sea(u,200)+`<rect y="240" width="300" height="160" fill="${n?"#2a2622":"#c9b89a"}"/>`+
+        `<path d="M0 70h300v40H0z" class="ac"/>${Array.from({length:8},(_,i)=>`<path d="M${i*40} 70h20v40h-20z" fill="#fff" opacity=".7"/>`).join("")}<path d="M0 110q15 14 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" fill="#fff" opacity=".7"/>`+
+        K.table(80,300)+K.table(220,310)+(n?K.bulbs(u,130,seed)+K.lamp(u,80,280,50)+K.lamp(u,220,290,50):"");break;
+    case "bar":
+      b=`<rect width="300" height="400" fill="#1d1410"/><rect y="40" width="300" height="160" fill="#2a1d16"/>${Array.from({length:3},(_,r)=>Array.from({length:12},(_,i)=>`<rect x="${14+i*24}" y="${60+r*44}" width="8" height="${22+q()*8}" rx="2" fill="${["#8a2f3c","#3f6b4a","#c99a3a","#6a7a9a"][(i+r)%4]}"/>`).join("")).join("")}`+
+        `<path d="M0 150h300M0 194h300" stroke="#3a281e" stroke-width="4"/><rect y="250" width="300" height="70" fill="#3b2418"/><rect y="244" width="300" height="10" class="ac"/>`+K.floor(320,"#120c0a")+
+        [60,150,240].map(x=>`<path d="M${x} 0v40" stroke="#222"/>${K.lamp(u,x,44,46)}`).join("");break;
+    case "club":
+      b=`<rect width="300" height="400" fill="#0a0612"/>`+K.beams()+`<g fill="#05030a">${Array.from({length:14},()=>{const x=q()*300,y=300+q()*40;return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="14" ry="${(50+q()*20).toFixed(0)}"/><circle cx="${x.toFixed(0)}" cy="${(y-58).toFixed(0)}" r="11"/>`}).join("")}</g>`+
+        K.lamp(u,150,20,90,"a");break;
+    case "beach":
+      b=K.sky(u)+K.stars(n,seed)+(n?"":`<circle cx="230" cy="90" r="26" fill="#fff6d8" opacity=".9"/>`)+K.sea(u,180)+`<path d="M0 260q150-30 300 0v140H0z" fill="${n?"#3a3428":"#e9d7a8"}"/>`+
+        K.boat(90,268,.7)+K.boat(200,262,.5,"#d8e4ea")+K.palm(40,330,1.1)+K.palm(270,320,.9)+(n?`<g>${K.lamp(u,150,320,40)}<path d="M140 330l10-18 10 18z" fill="#ff9a3a"/></g>`:"");break;
+    case "water":
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(170,n?"#0d1526":"#93a3b6",seed,n)+K.sea(u,170)+K.boat(70,210,.6)+K.boat(240,200,.5,"#d8e4ea")+
+        `<path d="M110 400L140 230h20L190 400z" fill="${n?"#3a2a1d":"#8a6a4a"}"/>${Array.from({length:12},(_,i)=>{const t=i/11,y=230+t*170;return `<path d="M${140-t*30} ${y}h${20+t*60}" stroke="#2c2018" stroke-width="${1+t*2}"/>`}).join("")}`+
+        (n?K.lamp(u,140,226,50):"");break;
+    case "office":
+      b=`<rect width="300" height="400" fill="${n?"#22262a":"#9aa09a"}"/>`+K.window(u,30,50,140,110,n,seed)+`${Array.from({length:10},(_,i)=>`<path d="M30 ${54+i*10}h140" stroke="#c8ccc4" stroke-width="2"/>`).join("")}`+
+        K.floor(270,n?"#2a2e30":"#5a5e58")+`<rect x="40" y="240" width="220" height="14" fill="#6b5a44"/><rect x="40" y="254" width="220" height="60" fill="#5a4a38"/><rect x="200" y="60" width="70" height="170" fill="#6e7468"/>`+K.lamp(u,150,10,80,"c");break;
+    case "gate":
+      b=K.sky(u)+K.stars(n,seed)+`<path d="M0 230h300" stroke="#4a5058"/><g fill="${n?"#cfd6de":"#f4f6f8"}"><path d="M40 220h180l30-12h-200z"/><path d="M120 214l40-40h14l-20 40z"/><path d="M200 212l20-26h10l-10 26z"/></g>`+
+        `<rect y="230" width="300" height="20" fill="${n?"#1e2228":"#9aa0a6"}"/>${[0,75,150,225].map(x=>`<path d="M${x} 0v260" stroke="#2a3038" stroke-width="5"/>`).join("")}<path d="M0 260h300" stroke="#2a3038" stroke-width="6"/>`+
+        K.floor(260,n?"#24282e":"#c2c6ca")+`${Array.from({length:6},(_,i)=>`<rect x="${20+i*46}" y="320" width="38" height="16" rx="4" fill="#3c4650"/><rect x="${20+i*46}" y="300" width="38" height="20" rx="4" fill="#4a5560"/>`).join("")}`;break;
+    case "plane":
+      b=`<rect width="300" height="400" fill="#d9dcdf"/><rect x="50" y="60" width="200" height="270" rx="90" fill="#bfc4c9"/><g><clipPath id="${u}p"><rect x="66" y="78" width="168" height="234" rx="78"/></clipPath>`+
+        `<g clip-path="url(#${u}p)">${K.sky(u)}${K.stars(n,seed)}${n?`<g fill="#ffcf7a">${Array.from({length:40},()=>`<circle cx="${(66+q()*168).toFixed(0)}" cy="${(250+q()*60).toFixed(0)}" r="1"/>`).join("")}</g>`:`<path d="M60 250q60-20 120 0t120 0v80H60z" fill="#fff"/>`}`+
+        `<path d="M66 230l168-40v14l-168 50z" fill="${n?"#3a3f48":"#e9ecef"}"/>${n?`<circle cx="226" cy="196" r="4" fill="#ff3b3b"/>`:""}</g></g>`;dim=n?.1:0;break;
+    case "truckcab":
+      b=K.sky(u)+K.stars(n,seed)+`<path d="M0 230h300v170H0z" fill="${n?"#141820":"#7a7f6a"}"/><path d="M130 230h40l80 170H50z" fill="#2c2f36"/><path d="M150 240v12M150 270v18M150 310v26" stroke="#e8c84a" stroke-width="4"/>`+
+        `<path d="M0 0h300v40q-150-20-300 0zM0 300q150-30 300 0v100H0z" fill="#16181c"/><circle cx="90" cy="350" r="40" fill="none" stroke="#2c2f36" stroke-width="10"/>`+(n?K.lamp(u,150,250,60,"a"):"");break;
+    case "tent":
+      b=`<rect width="300" height="400" fill="${n?"#1e2226":"#e9eef0"}"/><path d="M0 0l150 70L300 0v40L150 110 0 40z" class="ac" opacity=".85"/>`+K.floor(270,n?"#2a2e32":"#bfc3c2")+
+        `${Array.from({length:3},(_,r)=>Array.from({length:6},(_,i)=>`<path d="M${30+i*44} ${300+r*28}h24v-18" stroke="#4a5058" stroke-width="3" fill="none"/>`).join("")).join("")}<rect x="60" y="200" width="180" height="12" fill="#9aa0a6"/>`;break;
+    case "pontoon":
+      b=K.sky(u)+K.stars(n,seed)+K.sea(u,190)+`<g>${[60,140,230].map(x=>`<circle cx="${x}" cy="${215+q()*10}" r="6" class="ac"/>`).join("")}</g><path d="M0 300h300v100H0z" fill="${n?"#2a2e30":"#c9ccc8"}"/>`+
+        `${Array.from({length:8},(_,i)=>`<path d="M${i*40} 300v100" stroke="#00000022"/>`).join("")}`;break;
+    default:
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(260,n?"#141c2e":"#8c96a8",seed,n)+`<path d="M0 260h300v140H0z" fill="${n?"#1e2024":"#9b9488"}"/>`+K.palm(50,300,1)+K.palm(250,290,.8)+
+        (n?K.bulbs(u,180,seed)+K.lamp(u,150,250,60):"")+`<path d="M120 400l20-140h20l20 140z" fill="${warm}" opacity=".35"/>`;
+  }
+  return kwrap(u,n,b,dim);
+}
+// What a backdrop reference is drawn as: its place's kind (looked up in its pack), a travel set by its id, or the street.
+function bgKind(x){
+  const b=typeof HOOK.bg==="function"?HOOK.bg(x):null;
+  if(b&&b.kind==="place"){const pl=(((PK[b.c]||{}).city||{}).places||{})[b.id]||{};return {kind:pl.kind||"street",dim:!!pl.dim,n:b.n,id:b.c+":"+b.id}}
+  if(b&&b.kind==="set")return {kind:b.id,n:b.n,id:"tr:"+b.id};
+  if(b&&b.kind==="black")return {kind:"black"};
+  const at=x&&L[x];return at?{kind:at.kind||"street",dim:!!at.dim,n:at.n,id:x}:{kind:"street",n:"",id:String(x||"")};
+}
+// The drawn picture of a backdrop in a light.
+function drawBg(x,light){
+  const b=bgKind(x);if(b.kind==="black")return `<svg class="kart" viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#000"/></svg>`;
+  return kindScene(b.kind,light==="night"||light==="dim",khash(b.id));
+}
+
+// ---------- faces ----------
+// faceStub: a round chip with the person's initials on the accent, the ring in the colour of their mood. P3's photo.js
+// may lay a portrait over it (HOOK.face). The player has no face.
+const MOODC={up:"#ffd166",flat:"#cfd8dc",down:"#6c8ca8",cold:"#8fb3ff"};
+const initials=k=>{const n=(P[k]&&(P[k].full||P[k].n))||String(k||"?");const w=n.replace(/[^\p{L}\s'-]/gu,"").split(/\s+/).filter(Boolean);
+  return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
+function faceStub(k,mood="flat",size=44){
+  const ph=HOOK.face?HOOK.face(k,mood,size):"";
+  return `<span class="face m-${esc(mood)}" style="--s:${size}px;--mc:${MOODC[mood]||MOODC.flat}" aria-hidden="true"><b>${esc(initials(k))}</b>${ph||""}</span>`;
+}
+
+// ---------- the drawn panels ----------
+// Panels that are always drawn: what each looks like, as the contents of the picture box. who is the panel's [[k, mood]].
+function drawPanel(pn,light){
+  const n=light==="night"||light==="dim",who=arr(pn.who).filter(w=>w&&P[w[0]]),k=who[0]&&who[0][0],m=(who[0]&&who[0][1])||"flat";
+  const u="k"+(++KSEQ);
+  switch(pn.kind){
+    case "phone":{
+      // the thread over the sender's usual place, blurred: the phone in the middle, bubbles without words (the words are
+      // in the caption band below), and the photo a photo text carries as an inset
+      const place=k&&HOOK.where(k)||S.at;
+      return `<div class="blur">${drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
+        `<i class="bub l"></i><i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}<i class="bub l"></i></div>`}
+    case "ring":
+      return `<div class="blur">${drawBg(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
+    case "vc":
+      return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170):""}</div></div><span class="pip">Camera off</span></div>`;
+    case "black":return `<div class="blackf"></div>`;
+    case "pov":
+      return kwrap(u,n,K.sky(u)+K.stars(n,9)+K.sea(u,170)+`<path d="M-20 400q60-140 170-150q110 10 170 150z" fill="#16181c"/><path d="M20 290q130-40 260 0" stroke="#2b3036" stroke-width="14" fill="none" stroke-linecap="round"/>`+
+        `<rect x="10" y="276" width="44" height="26" rx="10" fill="#0c0d10"/><rect x="246" y="276" width="44" height="26" rx="10" fill="#0c0d10"/><rect x="132" y="300" width="36" height="20" rx="4" class="ac"/>`);
+    case "insert":return `<div class="insf">${drawInsert(pn.insert||"")}</div>`;
+    case "kiss":
+      return `<div class="kissf">${k?faceStub(k,m,230):""}</div>`;
+    case "morning":
+      return kwrap(u,0,`<rect width="300" height="400" fill="#efe2cc"/><rect x="170" y="40" width="110" height="150" fill="url(#${u}k)"/><path d="M170 40h110v150H170z" fill="none" stroke="#c9b494" stroke-width="6"/>`+
+        `<path d="M0 260h300v140H0z" fill="#b98a5c"/><g>${[110,180].map(x=>`<path d="M${x-18} 250h36l-4 34h-28z" fill="#f6f2ea"/><path d="M${x+18} 258q14 2 10 14q-4 8-12 6" stroke="#f6f2ea" stroke-width="4" fill="none"/><ellipse cx="${x}" cy="251" rx="18" ry="4" fill="#5a3418"/>`).join("")}</g>`+K.lamp(u,225,110,120,"a"));
+    case "card":return `<div class="cardf">${drawBg(pn.bg||S.at,light)}</div>`;
+  }
+  return drawBg(pn.bg||S.at,light);
+}
+// An insert from the shared library (tr-i-<id>), drawn as one object on a dark surface under a lamp.
+function drawInsert(id){
+  const u="k"+(++KSEQ),s=String(id);let o;
+  if(/phone|burner/.test(s))o=`<rect x="110" y="170" width="80" height="140" rx="12" fill="#111"/><rect x="118" y="182" width="64" height="112" rx="4" fill="#1f3a4a"/>`;
+  else if(/card|contract|receipt|napkin|letter|note/.test(s))o=`<rect x="90" y="200" width="120" height="80" rx="4" fill="#f2efe6" transform="rotate(-8 150 240)"/><path d="M104 226h70M104 240h86M104 254h50" stroke="#b9b2a2" stroke-width="3" transform="rotate(-8 150 240)"/>`;
+  else if(/bag|case|cash|money/.test(s))o=`<rect x="80" y="200" width="140" height="90" rx="8" fill="#2a2a2e"/><rect x="128" y="186" width="44" height="18" rx="6" fill="none" stroke="#2a2a2e" stroke-width="6"/><path d="M80 236h140" stroke="#444"/>`;
+  else if(/trophy|cup|plate/.test(s))o=`<path d="M110 170h80q0 60-40 70q-40-10-40-70z" fill="#d9b44a"/><rect x="140" y="240" width="20" height="30" fill="#c9a43a"/><rect x="120" y="270" width="60" height="16" fill="#3a2a1a"/>`;
+  else if(/coffee|cup|glass|drink/.test(s))o=`<path d="M120 210h60l-6 60h-48z" fill="#f6f2ea"/><ellipse cx="150" cy="211" rx="30" ry="6" fill="#5a3418"/>`;
+  else if(/key/.test(s))o=`<circle cx="130" cy="240" r="22" fill="none" stroke="#c9a43a" stroke-width="8"/><path d="M150 240h60M190 240v14M204 240v10" stroke="#c9a43a" stroke-width="8"/>`;
+  else o=`<rect x="105" y="200" width="90" height="70" rx="10" class="ac"/>`;
+  return kwrap(u,1,`<rect width="300" height="400" fill="#17140f"/><ellipse cx="150" cy="280" rx="140" ry="60" fill="#2a241c"/>`+K.lamp(u,150,230,150,"y")+o);
+}
+//@photo (P3)
+//@create (K7)
+//@open (K7)
+//@epi (K7)
+//@talk (K8)
+//@cloud (K8)
+
+// Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
+if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,
+  boot,begin,render,slotStart,slotEnd,skipTo,nextFixed,fixedNow,talkTo,playBeat,go,rest,whenOk,fxDo,pq,dispatch,showText,morning,
+  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp};
 
 // The app opens in the story.
 CITY.enter();
+if(adult())boot();
 })();

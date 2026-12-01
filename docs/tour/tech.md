@@ -402,7 +402,7 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 | `tour:true` | Shared-pack people only, with `ri` (an index into `RIDERS`) for the two rivals, and `gear` and `ski` prompts. |
 | `trav:true` | Always travels with you (Rory). |
 | `wait` | `{leg, sp, taken, unless}`. `unless` (optional) is a condition: while it holds, `love.js` skips the wait, and a skipped wait is checked again on arrival at R9; the `taken` epilogue card is gated the same way (Vale, bible 4.16). |
-| `refs` | Reference renders for the person's anchor, as paths relative to `src/tour/`: `["refs/<id>-face.jpg", "refs/<id>-34.jpg", "refs/<id>-body.jpg"]`. Only for people whose woman casting is made from Dustin's 3D models (Nour, Vale), and used for the **woman casting's anchor only** (P1, §7). pack-check requires every listed file to exist under `src/tour/refs/`. |
+| `refs` | Reference renders for the person's anchor, as paths relative to `src/tour/`: `["refs/<id>-face.jpg", "refs/<id>-34.jpg"]` (face and three-quarter only: the body render is cropped above the waist and in shorts, which would pull pictures toward a sexualised look, and `wear` dresses her; head writer, Dec 1). Only for people whose woman casting is made from Dustin's 3D models (Nour, Vale), and used for the **woman casting's anchor only** (P1, §7). pack-check requires every listed file to exist under `src/tour/refs/`. |
 | `ambition` | Text. |
 | `lock` | A condition that must hold before any ♥ choice is offered: the leverage rule, Sacha's recusal, Quinn's `quinn_buried`, or holding `nico_leverage`. A lock **hides ♥ choices only**: the person's loved and hated tones still move spark while it holds (GDD 5.4), so a romance can open late without starting from nothing. |
 | `young` | Set automatically for anyone under 25 (S16). Never romanceable, never flirted with, in written lines or live lines. The checker uses it. |
@@ -431,6 +431,7 @@ Every key a lines file may hold:
 | `dock` | `[panels]`. May name a place in its own town as `<c>:<place>` (the memory it carries). Compiled into `epi.json`. | The End of the Dock variant, if waiting |
 | `epi` | `[{when, x, card:{pic, lines:[2]}}]`. May name `<c>:<place>`. Compiled into `epi.json`. | The epilogue panel and card |
 | `follow` | (a town heart only) `{greet, chats:[2], race, sched}`: what a follower says and where they are on the road. `sched` uses **only `@role` rows and travel sets**, never a place id or `<c>:<place>`, so it plays in any later town. Compiled into `epi.json`. | A heart who follows you (`trav`) |
+| `seam` | (tour people only: `tour:true`) `{grid:[{x, when}], scrum:[{x, when}], press:[{id, when, say, ch}], luck:{when, say, ch}}`. `grid` is a caption under the pontoon panel before each moto and `scrum` the Saturday scrum's (first match wins; the last entry has no `when`); `press` is up to 3 questions in the Sunday press conference (may read the weekend result); `luck` is the race-morning kiss for luck. Ordinary choices (♥ gated as usual). Text over the seam's own picture: no pictures of its own. Added 1 Dec 2026 (Nour). | race.js (K5), inside the race seams |
 | `street` | (`street.json` only) `[{id, when, at, slot, gap, scene, ch}]` | Encounters on the move |
 
 **Choice keys:** `t` (label), `heart:true` (♥, gated by `lock`, `limit` and `sober`), `tone` (`bold`, `sweet`, `funny`, `honest`, `cool` or `wild`), `cost`, `dcost` (dirty money), `need`, `odds:{base, lvl:{skill:per level}, b, t}`, `win`/`lose`, `fx`, `r` (a line for the log), `then:[panels]`, `remember:"boyd"` (appends "Boyd will remember that." and the checker requires a later read of a flag this choice sets), `drink:true` (marks the scene and night as drinking).
@@ -557,6 +558,8 @@ Every key a lines file may hold:
 | | `promise` | k's standing promise is `true` (kept) or `false` (broken) this round |
 | | `cast` | k's casting. **Engine-only:** refused in lines. |
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
+| | `tk` | `{rafael: n}`: that person's trust is at least n (the condition twin of the `tk` effect; added 1 Dec 2026) |
+| | `leakd` | A love secret about you has leaked: `true` (to anyone), `false` (none), or a person id (it reached that person). A confession is not a leak (added 1 Dec 2026) |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |
 | | `romnx` | At most n people have a claim on you (Nour's `nour_pier`, bible 3.8) |
@@ -587,6 +590,7 @@ Every key a lines file may hold:
 | | `rm1` | `{nico: [lo, hi]}`: the rival's moto 1 place is in that range |
 | | `rdnf1` | The rival (an id, or a list) did not finish moto 1 |
 | | `last` / `lastx` | The previous round's overall place is at least / at most n |
+| | `lastdnf` | The previous round's weekend ended in the `dnf` band (true or false); race.js keeps it in `S.tab.lastBand` (head writer's call, Dec 1) |
 | | `ahead` / `behind` | You finished ahead of / behind this rival in this weekend's overall |
 | | `mahead` / `mbehind` | The same, in the last moto |
 | | `contact` | Contact was logged with this rival in the last moto |
@@ -598,7 +602,9 @@ Every key a lines file may hold:
 | | `wins`, `pods`, `streak` | Season counts are at least n |
 | | `qual` | The qualifying place is at most n |
 | | `rpos` / `rposx` | `{camille: n}`: the rival's series place |
+| | `crownp` | `{camille: n}`: that rival's Desert Crown place at Havasu is at most n, from Thursday's two Crown motos (R9 wd4 Afternoon) on; race.js keeps it in `res.R9.crown` |
 | | `rres` | `{nico: "dnf"}`: the rival's band this weekend |
+| | `rr` | `["nico", "camille"]`: this weekend's result has the first ahead of the second (`"you"` is the player). A result condition (§6.1); race.js fills `res[leg].rv` with each rival's weekend place (added 1 Dec 2026) |
 | | `grudge` / `respect` | `{camille: n}` |
 | | `h2h` | `{nico: [ahead, behind]}` at least |
 | | `throw` | `ok`, `obvious`, `outside` or `dx` on the open band |
@@ -649,7 +655,7 @@ Every key a lines file may hold:
 | | `forfeit` | Give up the next moto of this weekend without riding it, through `HS.forfeit()` (Rory's hospital in Doha, GDD 4.5) |
 | Money | `cash` | Clean money ± |
 | | `dirty` | Dirty money ± (from runs: refused in `crime:false` packs; from the book: only in Teo's beats, §2.3) |
-| | `debt` | `{boyd: n | "favour" | -n}`, or `{vos: n}` (a clawback VOS could not take) |
+| | `debt` | `{boyd: n | "favour" | -n | "clear"}`, or `{vos: n}` (a clawback VOS could not take). `"clear"` sets the dollars and the favours owed to that person to 0 |
 | | `roof` | Pay $n toward the roof |
 | | `claim` | File or queue a contingency claim |
 | Law | `heat` | ± (positive goes through `crime()`, which applies fame exposure and wakes the bars) |
@@ -1659,7 +1665,7 @@ The audit's plan (`scratchpad/race/pkgs/PLAN.md`, copied to `docs/race-audit/` b
 | **R4** Courses and conditions | [E] | §3.8 | `src/game/courses.js`, `src/game/pro3.js` | E0 (develops ∥ R1; verified after R1 and RA-17) | `sim --pro` all PRO_TOUR courses and variants at §3.8's gate; screenshots of each in 3D and 2D; free play's picker unchanged; `--qref` written |
 | **K1** Kernel | [E] | §4.1–4.3, §4.10, the folk vocabulary §2.7–2.8 (with `in`, `hub` and `follow`) | `src/tour/{tour,clock,events,folk}.js` | E0, D1 (formats) | `tests/packs` fixture plays: sleep, a slot, "Skip to …", a greeting cut, a beat, a `var` group, a host with a part, a hub, a text |
 | **S1** Server: talk and cloud | [E] | §1.6, §4.15 | `netlify/functions/tour-talk.mts`, `netlify/server/index.ts` (the added route), `db/schema.ts`, the new migration, `tests/talk.mjs`, `tests/cloud.mjs`, `tests/talk-old.mjs` (today's, moved) | D1 (`talkcast.json` format) | `test:talk`, `test:talk:old`, `tests/cloud.mjs` |
-| **P1** Picture catalog | [E] | §5.1–5.5. Anchors for people with a refs entry (people.json `"refs": ["refs/<id>-face.jpg", "refs/<id>-34.jpg", "refs/<id>-body.jpg"]`) are made with those renders as reference pictures, for the woman casting only; pack-check requires the files to exist under `src/tour/refs/`. | `netlify/lib/art.mts` (configuration as arguments), `netlify/lib/tourart.mts`, `tests/art.mjs`, `tests/art-old.mjs` (today's, moved) | D1 (catalog format), P0 | `test:art` with the fixture catalog; `test:art:old` unchanged |
+| **P1** Picture catalog | [E] | §5.1–5.5. Anchors for people with a refs entry (people.json `"refs": ["refs/<id>-face.jpg", "refs/<id>-34.jpg"]`) are made with those renders as reference pictures, for the woman casting only; pack-check requires the files to exist under `src/tour/refs/`. | `netlify/lib/art.mts` (configuration as arguments), `netlify/lib/tourart.mts`, `tests/art.mjs`, `tests/art-old.mjs` (today's, moved) | D1 (catalog format), P0 | `test:art` with the fixture catalog; `test:art:old` unchanged |
 | **C0** Shared tables | [C] | `tour.json` (legs, weeks, rules at GDD values, look texts, bans, budgets), `tr/sets.json` (13, with `box`), `tr/inserts.json`, `tr/press.json`, `tr/wakeline.json`, `mia/radio.json`, `mia/plans.json`; R5's `crew:["vale"]` (bible 4.16); the tour broadcast's kit in `look`, and Sydney and Australia in `tr`'s `allow` (Nour, bible 3.8) | those files | D1 | pack-check clean; **Dustin is given the count fixtures' picture count and dollars**, then the look texts are frozen and he is told the tags are fixed |
 
 ### Wave 2

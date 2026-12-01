@@ -1,0 +1,254 @@
+// ---------- the screens ----------
+// Joined into tour.js at //@ui (docs/tour/tech.md 4.12; GDD 4.1, 9.1, 9.2). The story's screen: the top bar, five tabs
+// (Here, Map, Tour, People, You), "Skip to …" the next fixed beat, the Next line, the pop-ups after a tap, the morning
+// recap card and quiet sounds. It replaces the kernel's stand-in screen through HOOK.render and HOOK.toast, and the recap
+// through EV.recap. The map and the Tour route are map.js, the phone phone.js, the drawings kinds.js.
+//
+// The top bar shows the clock, cash and the phone from the start. Every other meter appears the first time it matters
+// (energy once the first slot has been spent, mood after the first race, the bag and the light bars when they first
+// fill, the description while the law has one), with one line saying what it is; S.seen1 records which have been
+// introduced, so each line is said once a season.
+//
+// Taps: the kernel's router (tour.js) runs data-x, data-a, data-go and data-who inside did1, so their effects pop up.
+// data-tab, data-app and the settings that change nothing in the story are handled here and only redraw.
+
+let TAB="here",INTRO=[];
+const TABS=[["here","Here"],["map","Map"],["tour","Tour"],["people","People"],["you","You"]];
+HOOK.render=()=>renderStory();
+HOOK.toast=list=>toastShow(list);
+
+// ---------- sounds ----------
+// Quiet synth blips: up and down for pop-ups, a soft ring for a call, a tick for a choice. Off with the switch in You
+// (tour.snd). Nothing plays before the first tap (browsers forbid it), and nothing breaks without Web Audio.
+let ACX=null;
+const sndOn=()=>load("tour.snd")!=="0";
+function snd(kind){
+  if(!sndOn())return;
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    ACX=ACX||new C();if(ACX.state==="suspended")ACX.resume();
+    const t0=ACX.currentTime,notes={up:[[660,0],[880,.08]],down:[[520,0],[392,.09]],tick:[[1200,0]],intro:[[523,0],[659,.08],[784,.16]],
+      ring:[[880,0],[740,.12],[880,.5],[740,.62]]}[kind]||[];
+    for(const [f,d] of notes){const o=ACX.createOscillator(),g=ACX.createGain();o.type=kind==="ring"?"triangle":"sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(kind==="tick"?.02:.05,t0+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);
+      o.connect(g).connect(ACX.destination);o.start(t0+d);o.stop(t0+d+.25)}
+  }catch(e){}
+}
+
+// ---------- pop-ups ----------
+// What a tap changed, as chips under the top bar that fade on their own; the meters' first lines go with them, longer.
+function toastShow(list){
+  const box=$("toasts");if(!box)return;
+  const items=[...INTRO.map(x=>({x,c:"intro"})),...arr(list).map(x=>({x,c:/[-−]\$?\d/.test(x)?"down":"up"}))];INTRO=[];
+  if(!items.length)return;
+  for(const it of items.slice(0,4)){
+    const el=document.createElement("p");el.className="toast "+it.c;el.textContent=it.x;box.appendChild(el);
+    setTimeout(()=>el.remove(),it.c==="intro"?6000:2800);
+  }
+  while(box.children.length>4)box.firstChild.remove();
+  snd(items.some(i=>i.c==="intro")?"intro":items.some(i=>i.c==="up")?"up":"down");
+}
+
+// ---------- the top bar ----------
+// Each meter after the first three: when it is on, the line that introduces it, and whether it stays once seen (energy
+// and mood) or shows only while it holds (the bag, the bars, the description).
+const METERS={
+  en:{on:()=>S.seen1.t0!=null&&now()>S.seen1.t0,keep:1,line:"Energy: every slot you spend costs some. Rest or sleep to get it back."},
+  mood:{on:()=>Object.values(S.res||{}).some(x=>x&&(x.done||x.m1)),keep:1,line:"Mood: how you are carrying the season. Results and people move it."},
+  bag:{on:()=>S.dirty>0,line:"The bag: dirty money. It spends, but it can't go in the bank."},
+  bars:{on:()=>lightBars()>0,line:"Blue light bars: how hard the law is looking for you here."},
+  desc:{on:()=>!!S.desc,line:"The description: the law knows your ski. It fades after a week with no witness."},
+};
+function metersSeen(){
+  if(S.seen1.t0==null)S.seen1.t0=now();
+  const on={};
+  for(const [k,m] of Object.entries(METERS)){const live=m.on();if(live&&S.seen1[k]==null){S.seen1[k]=S.dn;INTRO.push(m.line)}on[k]=S.seen1[k]!=null&&(m.keep||live)}
+  return on;
+}
+const moodWord=v=>v>=80?"Flying":v>=60?"Good":v>=40?"Steady":v>=20?"Low":"Rock bottom";
+function ring(v){const r=11,c=2*Math.PI*r,f=cl(v)/100;
+  return `<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="${r}" fill="none" stroke="#ffffff22" stroke-width="4"/><circle cx="14" cy="14" r="${r}" fill="none" stroke="${v<25?"#ff6b5a":"var(--accent)"}" stroke-width="4" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 14 14)" stroke-linecap="round"/></svg>`}
+function hudHTML(on){
+  const g=leg(),dl=raceAhead()?daysToLine():null,badge=phoneBadge();
+  const row2=[];
+  if(on.en)row2.push(`<span class="mt" id="energy" title="Energy">${ring(S.en)}<b>${Math.round(S.en)}</b></span>`);
+  if(on.mood)row2.push(`<span class="mt" id="mood" title="Mood">${esc(moodWord(S.mood))}</span>`);
+  if(on.bag)row2.push(`<span class="mt bag" id="bag" title="Dirty money">Bag ${esc($$(S.dirty))}</span>`);
+  if(on.bars){const n=lightBars();row2.push(`<span class="mt" id="bars" title="${n} light bar${n>1?"s":""}">${Array.from({length:5},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>`)}
+  if(on.desc)row2.push(`<button type="button" class="mt dsc" id="desc" data-x="${xa(()=>descTell())}">Described</button>`);
+  return `<div class="hr1"><div class="clk" id="clock"><b>${esc(clockLine())}</b>${dl!=null?`<span>${dl===0?"Race day":dl===1?"1 day to the line":dl+" days to the line"}${g&&g.kind!=="race"?" · "+esc(nextTownName()):""}</span>`:""}</div>`+
+    `<span class="cash" id="cash">${esc($$(S.cash))}</span><button type="button" class="phb" id="phone" data-app="" aria-label="Phone${badge?", "+badge+" new":""}">${PHONE_ICON}${badge?`<i class="badge">${badge}</i>`:""}</button></div>`+
+    (row2.length?`<div class="hr2">${row2.join("")}</div>`:"");
+}
+const PHONE_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const raceAhead=()=>legs().slice(S.li).some(g=>g.kind==="race");
+function nextTownName(){const n=legs().slice(S.li+1).find(g=>g.kind==="race");return n?townName(n.c):""}
+function descTell(){const d=S.desc||{};log("The law has a description of "+descText()+(d.by?", from "+d.by:"")+".")}
+
+// The kernel's action table (data-x): each render starts it afresh.
+const xa=fn=>(XA.push(fn),XA.length-1);
+
+// ---------- the Next line ----------
+// goals() is worked out once a render (GL): the single most pressing thing, after the days to the line.
+function goals(){
+  const out=[],add=(p,x,at)=>out.push({p,x,at});
+  for(let i=S.sl;i<SL().length;i++){const it=fixedAt(wdNow(),i);if(it&&it.kind!=="hub"){add(9,(i===S.sl?"Now":slotName(i))+": "+fixedLabel(it));break}}
+  for(const p of S.prom)if(!p.kept){const today=Math.floor(p.due/SL().length)===S.dn;add(today?8.5:6,"You promised "+whoName(p.k)+" "+(p.what||"to be there")+(today?" today":""),p.at&&HOOK.resolve(p.at));}
+  if(S.pend.some(e=>e.startsWith("call:")))add(8,"A call is waiting");
+  if(S.inbox.length){const t=TEXTS[S.inbox[0].id];add(7,"A text from "+whoName(t&&t.k)+" is waiting")}
+  const vm=(S.clog||[]).find(c=>c.vm&&!c.heard);if(vm)add(5,"Voicemail from "+whoName(vm.k));
+  if(S.debt&&S.debt.boyd>0)add(4,"You owe Boyd "+$$(S.debt.boyd));
+  for(const [k,f] of Object.entries(S.fly||{}))if(f&&f.leg===S.leg&&f.from>=S.dn)add(6,whoName(k)+" flies in "+(f.from===S.dn?"today":DOW[dow(f.from)]));
+  for(const id in L)if(id!==S.at){const a=placeActs(id).find(x=>x.id&&x.hot>=2&&x.ok);if(a){add(5,a.label+" at "+L[id].n,id);break}}
+  return out.sort((a,b)=>b.p-a.p);
+}
+const goalsNow=()=>GL||(GL=goals());
+function nextLine(){
+  const g=goalsNow()[0],nf=nextFixed(),dl=raceAhead()?daysToLine():null,parts=[];
+  if(dl!=null)parts.push(dl===0?"Race day":dl+(dl===1?" day":" days")+" to the line");
+  if(g)parts.push(g.x);else if(nf)parts.push("Next: "+nf.label);
+  return parts.join(" · ");
+}
+
+// ---------- the screen ----------
+function renderStory(){
+  const v=$("kview");if(!v||!S)return;
+  XA=[];AA=[];
+  const on=metersSeen();
+  $("hud").innerHTML=hudHTML(on);
+  for(const b of root.querySelectorAll("#tabs [data-tab]")){const cur=b.dataset.tab===TAB;b.classList.toggle("on",cur);if(cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+  v.dataset.tab=TAB;
+  sceneSync(TAB==="here");
+  const tv=$("tabv");
+  tv.innerHTML=TAB==="map"?mapView():TAB==="tour"?tourView():TAB==="people"?peopleView():TAB==="you"?youView():hereView();
+  phoneSync();
+  if(INTRO.length)toastShow([]);
+}
+// The place's picture on Here stays on the page while the rest is rebuilt, so one place dissolves into the next.
+function sceneSync(show){
+  const sc=$("scene");if(!sc)return;sc.hidden=!show;if(!show)return;
+  const light=lightOf({}),key=S.at+":"+light+":"+(placePic(S.at,light)&&HOOK.artHas(placePic(S.at,light))?"p":"d");
+  const here=HOOK.present(S.at);
+  if(sc.dataset.key!==key){
+    const pk=placePic(S.at,light),html=pk&&HOOK.artHas(pk)?HOOK.artImg(pk,"pic"):drawBg(S.at,light);
+    const old=sc.querySelector(".layer"),lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.innerHTML=html;
+    sc.querySelector(".lays").appendChild(lay);if(old){old.classList.add("old");setTimeout(()=>old.remove(),320)}
+    sc.dataset.key=key;
+  }
+  sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p><div class="here-faces">${here.map(k=>
+    `<button type="button" class="fc" data-who="${esc(k)}" aria-label="Talk to ${esc(P[k].n)}">${faceStub(k,pp(k).mood,52)}<b>${esc(P[k].n)}</b></button>`).join("")}</div>`;
+}
+function hereView(){
+  const h=[];
+  if(S.over)return `<p class="lede">The season is over.</p>`;
+  if(BUSY)return `<p class="next" id="next">On the way…</p>`;
+  const nf=nextFixed();
+  h.push(`<p class="next" id="next">${esc(nextLine())}</p>`);
+  h.push(`<div id="log">${S.log[0]?`<p>${esc(S.log[0].x)}</p>`:""}</div>`);
+  const wait=[];
+  for(const m of S.inbox){const tx=TEXTS[m.id];if(!tx)continue;const k=tx.k;
+    wait.push(`<button type="button" class="row-b msg" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(k))}">${P[k]?faceStub(k,"flat",30):""}<span>Text from ${esc(whoName(k))}</span></button>`)}
+  if(wait.length)h.push(`<div class="waits">${wait.join("")}</div>`);
+  const acts=placeActs(S.at);
+  const btn=(lab,attr,sub,dis,cls="")=>`<button type="button" class="act${cls}" ${attr} aria-label="${esc(lab)}"${dis?" disabled":""}><span>${esc(lab)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
+  const list=[];
+  for(const a of acts){AA.push(a);list.push(btn(a.label+(a.sub?" · "+a.sub:""),`data-a="${AA.length-1}"`,"1 slot",!a.ok,a.hot>=2?" hot":""))}
+  list.push(btn("Rest",`data-x="${xa(()=>rest())}"`,"1 slot · energy back"));
+  h.push(`<div class="acts">${list.join("")}</div>`);
+  if(nf)h.push(`<button type="button" class="skipto" id="skipto" data-x="${xa(()=>skipTo())}" aria-label="Skip to ${esc(nf.label)}"><span>Skip to ${esc(nf.label)}</span><small>${esc(skipWhen(nf))}</small></button>`);
+  return h.join("");
+}
+function skipWhen(nf){const d=nf.dn-S.dn;return (d===0?"Today":d===1?"Tomorrow":DOW[dow(nf.dn)])+" "+slotName(nf.sl).toLowerCase()+" · free slots pass as rest"}
+
+// ---------- People ----------
+// Everyone you have met, grouped: in this town, on tour, Miami, earlier stops. Bond and trust as numbers, spark only as
+// a tell, the state, where they are now, and their clock.
+function peopleView(){
+  const ks=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met);
+  if(!ks.length)return `<p class="lede">Nobody yet. Talk to whoever is around.</p>`;
+  const grp={here:[],tour:[],mia:[],away:[]};
+  for(const k of ks){const q=P[k];
+    if(q.c==="tr"||S.pp[k].trav)grp.tour.push(k);else if(q.c===S.c)grp.here.push(k);else if(q.c==="mia")grp.mia.push(k);else grp.away.push(k)}
+  const names={here:"In "+(CITY0.n||"town"),tour:"On tour",mia:"Miami",away:"Earlier stops"};
+  return Object.entries(grp).filter(([,l])=>l.length).map(([g,l])=>`<h2 class="gh">${esc(names[g])}</h2><div class="cards">${l.sort((a,b)=>pp(b).b-pp(a).b).map(personRow).join("")}</div>`).join("");
+}
+function personRow(k){
+  const c=typeof personCard==="function"?personCard(k):{k,n:P[k].n,b:Math.round(pp(k).b),t:Math.round(pp(k).t),at:HOOK.where(k)},p=pp(k);
+  const at=c.at,clock=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2?(S.dn-p.cx)+" days since you talked":"";
+  const talk=at&&at===S.at?`<button type="button" class="mini" data-who="${esc(k)}" aria-label="Talk to ${esc(c.n)}">Talk</button>`:"";
+  return `<div class="pc" data-person="${esc(k)}">${faceStub(k,p.mood,46)}<div class="pc-t"><b>${esc(c.n)}</b>`+
+    `<span>Bond ${c.b} · Trust ${c.t}${c.state?" · "+esc(c.state):""}</span>${c.tell?`<span class="tell">${esc(c.tell)}</span>`:""}`+
+    `<span class="pc-at">${at?esc(placeName(at)):HOOK.inTown(k)?"Around":"Not in town"}${clock?" · "+esc(clock):""}</span></div>${talk}</div>`;
+}
+
+// ---------- You ----------
+const SKN={ride:"Riding",wrench:"Wrenching",charm:"Charm",fit:"Fitness",flow:"Flow"};
+function youView(){
+  const h=[],row=(a,b)=>`<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+  const me=S.me||{};
+  h.push(`<div class="card"><p class="eyebrow">${esc([me.first,me.last].filter(Boolean).join(" "))} · #${esc(me.num)}</p>`);
+  if(S.roof>0)h.push(row("The roof",$$(S.roof)));
+  if(S.debt&&S.debt.boyd>0)h.push(row("Owed to Boyd",$$(S.debt.boyd)));
+  h.push(row("Clean money",$$(S.cash)));
+  if(S.seen1.bag!=null)h.push(row("Dirty money",$$(S.dirty)));
+  const wash=Object.values(S.wash||{}).reduce((a,v)=>a+(+v||0),0);if(wash)h.push(row("Washing",$$(wash)));
+  if(S.credit)h.push(row("On credit",$$(S.credit)));
+  if(S.bay7Due)h.push(row("Bay 7 rent owed",$$(S.bay7Due)));
+  h.push(`</div><div class="card"><p class="eyebrow">Skills</p>`);
+  for(const [s,n] of Object.entries(SKN)){const l=lvl(s);h.push(`<div class="kv"><span>${n}</span><b>${"●".repeat(l)}${"○".repeat(5-l)}</b></div>`)}
+  h.push(`</div>`);
+  const sp=Object.keys(S.spon||{}).filter(k=>S.spon[k]);
+  if(sp.length)h.push(`<div class="card"><p class="eyebrow">Sponsors</p>${sp.map(k=>row(k.toUpperCase(),"Signed")).join("")}</div>`);
+  if(arr(S.cards).length)h.push(`<div class="card"><p class="eyebrow">Cards you hold</p>${arr(S.cards).map(c=>`<p class="li">${esc(String(c).replace(/^[a-z]+_/,"").replace(/_/g," "))}</p>`).join("")}</div>`);
+  const sec=arr(S.sec).filter(s=>!s.done&&!s.out);
+  if(sec.length)h.push(`<div class="card"><p class="eyebrow">Secrets</p>${sec.map(s=>{const tell=Object.keys(P).filter(x=>x!==s.k&&x!==s.o&&P[x]&&((P[x].ties||{})[s.k]||(P[s.k]&&(P[s.k].ties||{})[x]))).slice(0,4);
+    return `<div class="kv"><span>${esc(s.kind==="crime"?"A job":"You and "+whoName(s.k))}</span><span class="sl-who">${tell.map(x=>faceStub(x,"flat",22)).join("")}</span></div>`}).join("")}</div>`);
+  if(arr(S.keeps).length)h.push(`<div class="card"><p class="eyebrow">Keepsakes</p>${arr(S.keeps).map(x=>`<p class="li">${esc(x)}</p>`).join("")}</div>`);
+  if(S.seen1.case!=null&&S.case)h.push(`<div class="card"><p class="eyebrow">The case</p>${row("How far it has got",S.case+" of 100")}</div>`);
+  const photos=load("tour.photo")!=="0",eye=me.eye||"everyone";
+  h.push(`<div class="card"><p class="eyebrow">Settings</p>`+
+    `<div class="kv"><span>Pictures</span><button type="button" class="mini" data-set="photo">${photos?"Photos":"Drawn"}</button></div>`+
+    `<div class="kv"><span>Sound</span><button type="button" class="mini" data-set="snd">${sndOn()?"On":"Off"}</button></div>`+
+    `<div class="kv"><span>Who catches your eye</span></div><div class="seg">${[["men","Men"],["women","Women"],["everyone","Everyone"]].map(([v,l])=>
+      `<button type="button" class="${v===eye?"on":""}" data-eye="${v}" aria-pressed="${v===eye}">${l}</button>`).join("")}</div>`+
+    `<p class="fine">This sets who flirts back. People you have already met stay as they are.</p></div>`);
+  h.push(`<button type="button" class="go" data-free>Free play</button>`);
+  h.push(`<button type="button" class="alt" data-x="${xa(newSeason)}">New season</button>`);
+  return h.join("");
+}
+function newSeason(){
+  modal("New season","<p>Start the season again from day one? This life is gone for good.</p>",[["Start over",()=>{
+    setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()},0)}],["Keep playing",0]],1);
+}
+
+// ---------- the morning recap ----------
+// One card, the place you woke in behind it: yesterday's money and heat, who moved, the radio in Miami, today's fixed
+// slots. A swipe or a tap on Go on puts it away.
+EV.recap=()=>{
+  const a=S.d0||snap(),b=snap(),d=deltas(a,b);S.d0=b;
+  const rows=[],money=d.filter(x=>/^(Cash|Dirty)/.test(x)),heat=d.filter(x=>/^Heat/.test(x)),ppl=d.filter(x=>/ (bond|trust) /.test(x));
+  rows.push(["Money",money.length?money.join(", "):"No change"]);
+  if(heat.length||S.heat)rows.push(["Heat",heat.length?heat.join(", "):"Quiet"]);
+  if(ppl.length)rows.push(["People",ppl.slice(0,3).join(", ")+(ppl.length>3?" and more":"")]);
+  const radio=S.c==="mia"?arr(PK.mia&&PK.mia.radio).filter(x=>whenOk(null,x.when)):[];
+  if(radio.length)rows.push(["The radio",pick(radio).line]);
+  const today=[];
+  for(let i=0;i<SL().length;i++){const it=fixedAt(wdNow(),i);if(it&&it.kind!=="hub")today.push(slotName(i)+": "+fixedLabel(it))}
+  rows.push(["Today",today.length?today.join("; "):"Free. Your call."]);
+  cut(DOW[dow()]+" morning",[{kind:"card",bg:S.at,light:"day",rows}],[["Go on",0]],{src:"recap"});
+};
+
+// ---------- taps that only redraw ----------
+// Tabs, the eye setting, the switches. Capture phase for data-go, so the map hands over to Here before the move redraws.
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.go!=null&&!HOOK.isOpen())TAB="here";
+},true);
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||HOOK.isOpen()||!S)return;
+  if(t.dataset.tab){TAB=t.dataset.tab;snd("tick");render();$("main").scrollTop=0;return}
+  if(t.hasAttribute("data-free"))return CITY.leave();
+  if(t.dataset.eye){S.me.eye=t.dataset.eye;render();return}
+  if(t.dataset.set==="photo"){store("tour.photo",load("tour.photo")==="0"?"1":"0");if(HOOK.photoSwitch)HOOK.photoSwitch();render();return}
+  if(t.dataset.set==="snd"){store("tour.snd",sndOn()?"0":"1");render();snd("tick");return}
+});

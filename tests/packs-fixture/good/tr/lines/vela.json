@@ -240,6 +240,75 @@
    }
   }
  ],
+ "seam": {
+  "grid": [
+   {
+    "x": "Vela does not look across.",
+    "when": {
+     "grudge": {
+      "vela": 5
+     }
+    }
+   },
+   {
+    "x": "Vela checks the lanyard twice."
+   }
+  ],
+  "scrum": [
+   {
+    "x": "Vela takes the first question."
+   }
+  ],
+  "press": [
+   {
+    "id": "vela_press_1",
+    "say": [
+     [
+      "vela",
+      "Ask me about the water."
+     ]
+    ],
+    "ch": [
+     {
+      "t": "The water was fair",
+      "fx": {
+       "respect": {
+        "vela": 1
+       }
+      }
+     },
+     {
+      "t": "Ask about the last lap",
+      "fx": {}
+     }
+    ]
+   }
+  ],
+  "luck": {
+   "when": {
+    "sp": 40
+   },
+   "say": [
+    [
+     "vela",
+     "For luck?"
+    ]
+   ],
+   "ch": [
+    {
+     "t": "For luck",
+     "heart": true,
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "Not here",
+     "fx": {}
+    }
+   ]
+  }
+ },
  "beats": [
   {
    "id": "vela_meet",

@@ -24,7 +24,7 @@ export const PACK_RE = /^[a-z]{2,3}$/;
 export const MOODS = ['up', 'flat', 'down', 'cold'];
 export const BANDS = ['win', 'pod', 'pts', 'back', 'dnf'];
 // The files a pack folder may hold besides lines/. tr has sets.json instead of city.json.
-export const PACK_FILES = ['city', 'sets', 'people', 'street', 'runs', 'radio', 'plans', 'press', 'wakeline', 'inserts', 'endings'];
+export const PACK_FILES = ['city', 'sets', 'people', 'street', 'runs', 'radio', 'plans', 'press', 'wakeline', 'inserts', 'endings', 'lang'];
 // Panel kinds that are drawn by the interface and never photographed.
 const DRAWN = new Set(['black', 'phone', 'ring', 'card']);
 export const PHOTO_KINDS = new Set(['photo', 'pov']);
@@ -179,7 +179,7 @@ export function model(L) {
 }
 
 // Every scene-like thing in the packs, with where it is and who owns it. The checker and the compiler walk the same list.
-// type: beat, chat, date, call, text, home, morning, leak, leakp, ult, dock, epi, street, run, wake, end, endp, endtext, act
+// type: beat, chat, date, call, text, home, morning, leak, leakp, ult, dock, epi, street, run, wake, end, endp, endtext, act, seam, seamx
 export function items(M) {
   const out = [];
   const push = (o, type, c, file, path, owner, extra = {}) => { if (o && typeof o === 'object') out.push({o, type, c, file, path, owner, ...extra}); };
@@ -203,6 +203,13 @@ export function items(M) {
       if (Array.isArray(L.dock)) push({scene: L.dock}, 'dock', c, file, 'dock', id, {sid: `${id}_dock`, raw: L.dock});
       arr(L.epi).forEach((o, i) => push(o, 'epi', c, file, `epi[${i}]`, id));
       if (L.follow && typeof L.follow === 'object') arr(L.follow.chats).forEach((o, i) => push(o, 'chat', c, file, `follow.chats[${i}]`, id, {follow: true}));
+      // A tour person's race-seam text (race.js plays it over the seam's own picture, so it has no pictures of its own):
+      // press questions and the luck scene are scenes with choices; grid and scrum captions are lines with a when.
+      if (L.seam && typeof L.seam === 'object') {
+        arr(L.seam.press).forEach((o, i) => push(o, 'seam', c, file, `seam.press[${i}]`, id, {seam: 'press'}));
+        if (L.seam.luck && typeof L.seam.luck === 'object' && !Array.isArray(L.seam.luck)) push(L.seam.luck, 'seam', c, file, 'seam.luck', id, {seam: 'luck'});
+        for (const k of ['grid', 'scrum']) arr(L.seam[k]).forEach((o, i) => push(o, 'seamx', c, file, `seam.${k}[${i}]`, id, {seam: k}));
+      }
     }
     arr(pk.street).forEach((o, i) => push(o, 'street', c, `${c}/street.json`, `[${i}]`, null));
     arr(pk.runs).forEach((o, i) => push(o, 'run', c, `${c}/runs.json`, `[${i}]`, null));
@@ -365,6 +372,17 @@ export function plan(L, M = model(L)) {
   const ordOf = (li, wd, slot) => (li || 0) * 100 + (wd || 0) * 10 + (M.slotIdx[slot] ?? 0);
   const firstLeg = c => (M.legsOfPack(c)[0]?.li) ?? 0;
   const byCast = (casts, f) => casts[0] == null ? f(null) : Object.fromEntries(casts.map(k => [k, f(k)]));
+  // Wardrobe by leg (bible 3.8): wear may name extra outfits and map leg ids to them (wear.byLeg). An outfit's words go
+  // into a picture's spec as dress only where they differ from what it would wear anyway, so every other key and tag is
+  // unchanged. A picture shown on several legs is dressed only if they all map to the same outfit.
+  const outfit = (p, name) => p && typeof p.wear === 'object' && p.wear && name !== 'byLeg' && typeof p.wear[name] === 'string' ? p.wear[name] : null;
+  const usualOf = p => typeof p?.wear === 'object' && p.wear ? p.wear.usual : p?.wear;
+  const legOutfit = (p, legIds) => {
+    const by = typeof p?.wear === 'object' && p.wear && p.wear.byLeg && typeof p.wear.byLeg === 'object' ? p.wear.byLeg : null;
+    if (!by || !legIds.length) return null;
+    const names = new Set(legIds.map(g => by[g] ?? null));
+    return names.size === 1 && !names.has(null) ? [...names][0] : null;
+  };
 
   // Places, travel sets, inserts and race moments.
   for (const [c, pk] of Object.entries(M.P)) {
@@ -447,7 +465,7 @@ export function plan(L, M = model(L)) {
       const refs = [];
       if (typeof where !== 'string') return;
       if (where === '@pits') {
-        if (trav) for (const g of legsHere.filter(g => g.kind === 'race')) { const r = M.resolveBg('@pits', g.c, g); if (r) refs.push({r, pre: g.c, li: g.li}); }
+        if (trav) for (const g of legsHere.filter(g => g.kind === 'race')) { const r = M.resolveBg('@pits', g.c, g); if (r) refs.push({r, pre: g.c, li: g.li, g}); }
         else { const r = M.resolveBg('@pits', c, null); if (r) refs.push({r, pre: c, li: firstLeg(c)}); }
       } else if (where === '@shop') {
         for (const g of (trav ? legsHere : M.legsOfPack(c))) { const r = M.resolveBg('@shop', c, g); if (r && (!trav || r.kind === 'set')) refs.push({r, pre: trav ? 'tr' : c, li: g.li}); }
@@ -457,15 +475,23 @@ export function plan(L, M = model(L)) {
         const r = M.resolveBg(where, c === 'tr' ? 'tr' : c, null);
         if (r && (!trav || r.kind === 'set')) refs.push({r, pre: trav ? 'tr' : c, li: firstLeg(c)});
       }
-      for (const {r, pre, li} of refs) {
+      for (const {r, pre, li, g} of refs) {
         const {key: from, light: l} = M.placeKey(r, light);
         const pl = r.kind === 'set' ? M.sets()[r.id] : M.places(r.c)[r.id];
         const wearK = arr(pl?.roles).includes('pits') && p.wear?.race ? 'race' : 'usual';
+        // The legs this kit is shown on: its race leg at the pits, else the row's legs (in the place's own town).
+        const kitLegs = g ? [g] : r.kind === 'set' ? legsHere : legsHere.filter(x => x.c === r.c);
+        const on = legOutfit(p, kitLegs.map(x => x.id));
+        const dress = on && on !== wearK ? outfit(p, on) : null;
         const kit = {};
         for (const mood of ['flat', 'up']) kit[mood] = byCast(casts, k => {
-          const key = `${pre}-g-${h10(JSON.stringify([id, k, from, mood]))}`;
+          // A dressed kit is a picture of its own: the outfit joins its key, so a shared place dressed on one row and not on
+          // another never collides.
+          const hk = [id, k, from, mood]; if (dress) hk.push(dress);
+          const key = `${pre}-g-${h10(JSON.stringify(hk))}`;
           const spec = {t: 'kit', ar: '3:4', world: r.kind === 'set' ? 'tr' : r.c, from: mood === 'flat' ? from : kit.flat && (typeof kit.flat === 'string' ? kit.flat : kit.flat[k]),
-            who: [id, k, mood], refs: [k ? [id, k, 'flat'] : [id, 'flat']], doing: `${p.n || id} at ${pl?.n || r.id}, facing you`, wear: wearK, light: l, ord: ordOf(li, 0, 'm'), _h: JSON.stringify([id, k, from, mood])};
+            who: [id, k, mood], refs: [k ? [id, k, 'flat'] : [id, 'flat']], doing: `${p.n || id} at ${pl?.n || r.id}, facing you`, wear: wearK, light: l, ord: ordOf(li, 0, 'm'), _h: JSON.stringify(hk)};
+          if (dress && mood === 'flat') spec.dress = dress;
           if (mood === 'up') spec.edit = 'up';
           if (k && design && k !== design) spec.lazy = true;
           return add(key, spec, file, `${path}[${i}]`, follow ? 'epi' : undefined);
@@ -543,6 +569,14 @@ export function plan(L, M = model(L)) {
           for (const k of own) (seen[grp] ||= new Set()).add(k);
           const ord = sceneOrd(it);
           const refsOf = cb => who.slice(0, 3).map(([k, m]) => M.twoCast(k) ? [k, cb[k], m] : [k, m]);
+          // Who is dressed other than usual here: the panel's own wear, else the person's wear.byLeg for the scene's leg.
+          let dressed = null;
+          for (const [k] of who.slice(0, 3)) {
+            const q = M.people[k]?.p;
+            const name = (p.wear && typeof p.wear === 'object' && typeof p.wear[k] === 'string' ? p.wear[k] : null) || legOutfit(q, g ? [g.id] : []);
+            const txt = name ? outfit(q, name) : null;
+            if (txt && txt !== usualOf(q)) (dressed ||= {})[k] = txt;
+          }
           const world = r.kind === 'set' ? 'tr' : r.c;
           const keyFor = (cb, y) => {
             const whoN = who.map(([k, m]) => [k, M.twoCast(k) ? cb[k] : null, m]);
@@ -557,6 +591,7 @@ export function plan(L, M = model(L)) {
             const y = casts.length && !designed(cb);
             const {key, h} = keyFor(cb, y);
             const spec = {t: 'panel', ar: '3:4', world, refs: refsOf(cb), shot: p.shot, light, ord, _h: h};
+            if (dressed) spec.dress = dressed;
             let est = null;
             if (!y) est = leadX[grp] || null;
             else {
@@ -632,12 +667,12 @@ const strip = spec => { const o = {...spec}; delete o._h; return o; };
 const writeJSON = (p, v) => { mkdirSync(dirname(p), {recursive: true}); writeFileSync(p, JSON.stringify(v)); };
 
 // Builds everything and, when out or lib is given, writes it. Returns {packv, stats, newTags}.
-export function compile({dir = DEFAULT_DIR, out = null, lib = null, stats = false, log = null, skeleton = false} = {}) {
+export function compile({dir = DEFAULT_DIR, out = null, lib = null, stats = false, log = null, checkOpts = {}, skeleton = false} = {}) {
   const L = loadPacks(dir);
   const empty = !Object.keys(L.packs).length && !(L.tour.legs || []).length;
   const zero = {packv: {}, stats: {perPack: {}, total: 0, dollars: 0}, newTags: 0};
   if (empty && !L.errors.length) return zero;
-  const res = check(dir, {loaded: L, skeleton});
+  const res = check(dir, {...checkOpts, loaded: L, skeleton});
   if (res.errors.length) {
     const e = new Error(`pack-check found ${res.errors.length} error(s):\n` + res.errors.slice(0, 40).map(fmt('ERROR')).join('\n'));
     e.check = res;
@@ -663,9 +698,19 @@ export function compile({dir = DEFAULT_DIR, out = null, lib = null, stats = fals
     packOut[c] = body;
   }
   const epi = {people: {}, endings: P.stamped.tr?.endings || null, art: P.epiArt};
+  // Postcards: a town person's texts on a leg after their town's legs are carried here (later), with who sent them (name
+  // and casting, for the face) and their portraits, so they play once the town's pack is gone (pack-check LATER).
+  const laterOf = (c, Ls) => {
+    if (c === 'tr' || c === 'mia') return null;
+    const own = M.legsOfPack(c).map(g => g.id);
+    const out = (Ls?.texts || []).filter(t => t && t.leg != null && M.legsOf(t.leg).legs.some(g => !own.includes(g.id)));
+    return out.length ? out : null;
+  };
   for (const c of order) for (const [id, Ls] of Object.entries(P.stamped[c]?.lines || {})) {
-    if (!Ls || (!Ls.dock && !Ls.epi && !Ls.follow)) continue;
-    (epi.people[c] ||= {})[id] = {dock: Ls.dock, epi: Ls.epi, follow: Ls.follow, art: P.art[c]?.people?.[id]};
+    const later = laterOf(c, Ls);
+    if (!Ls || (!Ls.dock && !Ls.epi && !Ls.follow && !later)) continue;
+    const e = (epi.people[c] ||= {})[id] = {dock: Ls.dock, epi: Ls.epi, follow: Ls.follow, art: P.art[c]?.people?.[id]};
+    if (later) { const p = M.people[id]?.p || {}; e.later = later; e.who = {n: p.n, full: p.full, g: p.g, cast: p.cast, age: p.age, rom: p.rom || 0}; }
   }
   epi.v = stableHash(epi);
   packv.epi = epi.v;

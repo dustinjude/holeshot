@@ -628,7 +628,7 @@ Tap advances; hold fast-forwards; **Skip** is always visible and jumps to the la
 6. **Black:** one line of text.
 7. **Morning:** two coffees, both people dressed, in a kitchen, on a balcony or a dock.
 
-Open cold, in the middle of the moment. A slow push-in on each still, dissolves between shots, one moving moment per act at most. **The camera is your eyes**: nobody stands where it is, every look in the room is aimed at you, and the player never appears, not even their hands. Kisses show faces and shoulders. Violence is the moment before and the aftermath (a muzzle flash on a wall, a holed hull, blue lights on wet concrete); a weapon is holstered, on a table or half in frame, never pointed at the lens. No text, logos or insignia in any photograph. The grade: salt haze, noon blown white, sodium-amber docks, nav lights on black water, teal and amber.
+Open cold, in the middle of the moment. A slow push-in on each still, dissolves between shots, one moving moment per act at most. **The camera is your eyes**: nobody stands where it is, every look in the room is aimed at you, and the player never appears, not even their hands. Kisses show faces and shoulders. Violence is the moment before and the aftermath (a muzzle flash on a wall, a holed hull, blue lights on rain-dark concrete); a weapon is holstered, on a table or half in frame, never pointed at the lens. No text, logos or insignia in any photograph. The grade: salt haze, noon blown white, sodium-amber docks, nav lights on black water, teal and amber.
 
 ### 8.3 Panel layout on a 440 × 956 phone
 

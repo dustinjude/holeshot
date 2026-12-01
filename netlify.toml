@@ -35,3 +35,17 @@
   for = "/t/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Plate One's picture functions read the compiled catalog and the reference renders from disk when they load
+# (netlify/lib/tourart.mts), so those files are bundled with these four functions only. Today's functions are unchanged.
+[functions."tour-art"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]
+
+[functions."tour-artmake"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]
+
+[functions."tour-art-fill"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]
+
+[functions."tour-art-pin"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]
