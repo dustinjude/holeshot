@@ -560,7 +560,7 @@
        "rory": 1
       }
      },
-     "r": "Rory paces the quay until lunch. Then he paces the shade."
+     "r": "Rory paces the quay until lunch. Then Rory paces the shade."
     }
    ]
   },
@@ -804,7 +804,7 @@
        "when": {
         "flag": "doh_joy_log"
        },
-       "cap": "Teo paid for the boat. Nico sits at his right hand. Of course."
+       "cap": "Teo paid for the boat. Nico sits at Teo's right hand. Of course."
       }
      ]
     },
@@ -1028,7 +1028,8 @@
      "need": {
       "sto": {
        "hamad": 2
-      }
+      },
+      "noflag": "doh_card_hamad"
      }
     },
     {
@@ -1141,7 +1142,8 @@
      "need": {
       "sto": {
        "hamad": 2
-      }
+      },
+      "noflag": "doh_card_hamad"
      }
     },
     {
@@ -1195,7 +1197,7 @@
       ]
      ],
      "shot": "Faisal pours coffee under the yard's awning at dusk while Hamad sets out a plate of dates, warm lamplight on the cushions, an empty cushion waiting.",
-     "cap": "A podium. Faisal pours. On the quay, Nico complains his bottle is fruit juice.",
+     "cap": "A podium. Faisal pours. On the quay, Nico complains the bottle is fruit juice.",
      "v": [
       {
        "when": {
@@ -1388,7 +1390,8 @@
       "sto": {
        "hamad": 2
       },
-      "ahead": "nico"
+      "ahead": "nico",
+      "noflag": "doh_card_hamad"
      }
     },
     {
@@ -1492,7 +1495,8 @@
       "sto": {
        "hamad": 2
       },
-      "ahead": "nico"
+      "ahead": "nico",
+      "noflag": "doh_card_hamad"
      }
     },
     {
@@ -1601,7 +1605,8 @@
       "sto": {
        "hamad": 2
       },
-      "ahead": "nico"
+      "ahead": "nico",
+      "noflag": "doh_card_hamad"
      }
     },
     {

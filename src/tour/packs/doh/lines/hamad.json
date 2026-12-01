@@ -414,18 +414,14 @@
    "id": "hamad_t_card",
    "when": {
     "leg": "R1",
-    "wd": 7,
+    "wd": 6,
     "slot": "n",
     "flag": "doh_drag_won",
     "sto": {
      "hamad": 2
-    },
-    "noflag": [
-     "doh_card_hamad",
-     "doh_card_anil"
-    ]
+    }
    },
-   "text": "You beat me on the quay. At Havasu, my pump is yours. Return it with a podium.",
+   "text": "You beat me on the quay. So: at Havasu, my pump is yours. Return it with a podium.",
    "opts": [
     {
      "t": "\"Deal. Bring it to Havasu.\"",
