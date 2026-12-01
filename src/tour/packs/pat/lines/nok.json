@@ -266,7 +266,8 @@
      },
      "fx": {
       "t": 5,
-      "sp": -3
+      "sp": -3,
+      "flag": "pat_nok_someone"
      },
      "r": "Nok nods once. \"Simple is for fish.\""
     },
@@ -1074,6 +1075,73 @@
    }
   },
   {
+   "id": "nok_last_boat",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "pier",
+   "label": "Nok's boat, last night",
+   "var": "nok_last",
+   "pri": 3,
+   "when": {
+    "flag": "pat_nok_someone"
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     10,
+     5
+    ],
+    "sp": -10
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [],
+     "shot": "The concrete pier at night, a dive boat's stern light far out on black water, one coiled line left on an empty bollard.",
+     "cap": "Nok's boat is already out past the pier lamps. A night charter, the guard says."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "Two a.m. A text from Nok, all in Thai. You run it through a translator."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "\"You told me true. Someone waits. I don't wait, and I don't make anyone wait.\""
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm sorry, Nok.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "pmood": -3
+     }
+    }
+   ],
+   "vgate": {
+    "met": "nok"
+   }
+  },
+  {
    "id": "nok_last_end",
    "leg": "R2",
    "wd": 7,
@@ -1809,6 +1877,19 @@
     "lines": [
      "Nok's boat left the pier early on the last morning.",
      "The translation said the same thing both times."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "pat_nok_someone"
+   },
+   "x": "A stern light going out past the pier at Jomtien, the night you told the truth.",
+   "card": {
+    "pic": "phonebuzz",
+    "lines": [
+     "Nok doesn't wait, and wouldn't make you.",
+     "The text said so. You kept it anyway."
     ]
    }
   },

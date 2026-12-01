@@ -86,3 +86,8 @@ Read from other packs: `doh_sacha_con` (Doha, in `pat_suite`), `nico_envelope_se
   the boat" route is not written.
 - `ying_lease` gated at trust 57 (bible "trust 50").
 - Quinn's part `quinn_envelope` isn't on plate-one-tr yet, so `pat_show` (1 host choice) has not been read with it.
+- Nok's second heartbreak, "Nok chose the boat" (`nok_last_boat`, pri 3): telling Nok the truth that someone is waiting
+  (`nok_c_waiting`, flag `pat_nok_someone`) ends it with no lie: rom 4, a lighter scar, a 2 a.m. text, its own epi card.
+- With tr at e6e7fa9: `pat_show` shows 3 choices (host 1, Nico 1, Quinn's two mutually exclusive by `need`). Tan's card no
+  longer reads `pat_card_envelope`: Quinn's copy is a chat from round 3 (after `tan_bed`) and already needs noflag
+  `pat_card_tan`, so the one-card rule holds from Quinn's side, and Quinn's chat gives the card without setting a flag.
