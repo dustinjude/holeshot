@@ -620,10 +620,8 @@
      "fx": {
       "flag": "tr_throw_r5",
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
@@ -639,10 +637,8 @@
        "tr_throw_r5_dx"
       ],
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
@@ -711,10 +707,8 @@
      "fx": {
       "flag": "tr_throw_r5",
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
@@ -730,10 +724,8 @@
        "tr_throw_r5_dx"
       ],
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
@@ -773,10 +765,8 @@
      "fx": {
       "flag": "tr_throw_r5",
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
@@ -792,10 +782,8 @@
        "tr_throw_r5_dx"
       ],
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
@@ -838,10 +826,8 @@
      "fx": {
       "flag": "tr_throw_r5",
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
@@ -857,10 +843,8 @@
        "tr_throw_r5_dx"
       ],
       "band": {
-       "lo": 1,
-       "hi": 3,
        "moto": 2,
-       "vs": "camille",
+       "behind": "camille",
        "fee": 40000
       }
      },
