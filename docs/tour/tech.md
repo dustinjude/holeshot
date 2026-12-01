@@ -431,6 +431,7 @@ Every key a lines file may hold:
 | `dock` | `[panels]`. May name a place in its own town as `<c>:<place>` (the memory it carries). Compiled into `epi.json`. | The End of the Dock variant, if waiting |
 | `epi` | `[{when, x, card:{pic, lines:[2]}}]`. May name `<c>:<place>`. Compiled into `epi.json`. | The epilogue panel and card |
 | `follow` | (a town heart only) `{greet, chats:[2], race, sched}`: what a follower says and where they are on the road. `sched` uses **only `@role` rows and travel sets**, never a place id or `<c>:<place>`, so it plays in any later town. Compiled into `epi.json`. | A heart who follows you (`trav`) |
+| `seam` | (tour people only: `tour:true`) `{grid:[{x, when}], scrum:[{x, when}], press:[{id, when, say, ch}], luck:{when, say, ch}}`. `grid` is a caption under the pontoon panel before each moto and `scrum` the Saturday scrum's (first match wins; the last entry has no `when`); `press` is up to 3 questions in the Sunday press conference (may read the weekend result); `luck` is the race-morning kiss for luck. Ordinary choices (♥ gated as usual). Text over the seam's own picture: no pictures of its own. Added 1 Dec 2026 (Nour). | race.js (K5), inside the race seams |
 | `street` | (`street.json` only) `[{id, when, at, slot, gap, scene, ch}]` | Encounters on the move |
 
 **Choice keys:** `t` (label), `heart:true` (♥, gated by `lock`, `limit` and `sober`), `tone` (`bold`, `sweet`, `funny`, `honest`, `cool` or `wild`), `cost`, `dcost` (dirty money), `need`, `odds:{base, lvl:{skill:per level}, b, t}`, `win`/`lose`, `fx`, `r` (a line for the log), `then:[panels]`, `remember:"boyd"` (appends "Boyd will remember that." and the checker requires a later read of a flag this choice sets), `drink:true` (marks the scene and night as drinking).
@@ -557,6 +558,8 @@ Every key a lines file may hold:
 | | `promise` | k's standing promise is `true` (kept) or `false` (broken) this round |
 | | `cast` | k's casting. **Engine-only:** refused in lines. |
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
+| | `tk` | `{rafael: n}`: that person's trust is at least n (the condition twin of the `tk` effect; added 1 Dec 2026) |
+| | `leakd` | A love secret about you has leaked: `true` (to anyone), `false` (none), or a person id (it reached that person). A confession is not a leak (added 1 Dec 2026) |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |
 | | `romnx` | At most n people have a claim on you (Nour's `nour_pier`, bible 3.8) |
@@ -600,6 +603,7 @@ Every key a lines file may hold:
 | | `qual` | The qualifying place is at most n |
 | | `rpos` / `rposx` | `{camille: n}`: the rival's series place |
 | | `rres` | `{nico: "dnf"}`: the rival's band this weekend |
+| | `rr` | `["nico", "camille"]`: this weekend's result has the first ahead of the second (`"you"` is the player). A result condition (§6.1); race.js fills `res[leg].rv` with each rival's weekend place (added 1 Dec 2026) |
 | | `grudge` / `respect` | `{camille: n}` |
 | | `h2h` | `{nico: [ahead, behind]}` at least |
 | | `throw` | `ok`, `obvious`, `outside` or `dx` on the open band |
@@ -650,7 +654,7 @@ Every key a lines file may hold:
 | | `forfeit` | Give up the next moto of this weekend without riding it, through `HS.forfeit()` (Rory's hospital in Doha, GDD 4.5) |
 | Money | `cash` | Clean money ± |
 | | `dirty` | Dirty money ± (from runs: refused in `crime:false` packs; from the book: only in Teo's beats, §2.3) |
-| | `debt` | `{boyd: n | "favour" | -n}`, or `{vos: n}` (a clawback VOS could not take) |
+| | `debt` | `{boyd: n | "favour" | -n | "clear"}`, or `{vos: n}` (a clawback VOS could not take). `"clear"` sets the dollars and the favours owed to that person to 0 |
 | | `roof` | Pay $n toward the roof |
 | | `claim` | File or queue a contingency claim |
 | Law | `heat` | ± (positive goes through `crime()`, which applies fame exposure and wakes the bars) |

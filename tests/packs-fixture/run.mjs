@@ -54,7 +54,7 @@ cases.forEach((c, i) => {
 const ALL = ['SHAPE', 'WHEN', 'FX', 'ID', 'DUPID', 'RESERVED', 'REF', 'SCHED', 'SCOPE', 'RIVALRI', 'LEGS', 'DEADROW', 'LEGRULE', 'SEAM', 'ONEFIXED',
   'PART', 'PARTWARN', 'RESOLVE', 'ENDDOCK', 'RESULT', 'FLAGREAD', 'FLAGUNUSED', 'REMEMBER', 'HV', 'VAR', 'MIN', 'GTANAME', 'PROMPTBAN', 'REALAGENCY',
   'DENY', 'JETSKI', 'REALPEOPLE', 'ENDEAR', 'PRONOUN', 'CRIMEME', 'TOKEN', 'AGE', 'YOUNG', 'SHIELD', 'NOHEART', 'BLACK', 'LIMIT', 'DRINK', 'LOCK',
-  'CRIMEFREE', 'LEN', 'LENWARN', 'CAST', 'SHOT', 'SHOTLEN', 'LANG', 'BUDGET', 'COLLIDE', 'REFS'];
+  'CRIMEFREE', 'LEN', 'LENWARN', 'CAST', 'SHOT', 'SHOTLEN', 'LANG', 'BUDGET', 'COLLIDE', 'REFS', 'PRESENCE', 'WEAR', 'LATER'];
 const missing = ALL.filter(c => !seen.has(c));
 ok(!missing.length, 'every rule code has a failing case', missing.join(', '));
 
@@ -171,14 +171,90 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
   ok(codes(r).join() === 'SHAPE' && !r.warnings.some(w => w.code === 'FLAGUNUSED'), '--skeleton relaxes only MIN, LANG and FLAGUNUSED', codes(r).join());
 }
 
+// Parts with two choices, and what is visible at once.
+const pair = (name, mutate) => { const files = JSON.parse(JSON.stringify(base)); mutate(files); const r = check(writeSet('pair' + n, files), OPTS);
+  ok(!r.errors.length, name, r.errors.slice(0, 4).map(e => `${e.code} ${e.file} ${e.path} ${e.msg}`).join(' | ')); };
+{
+  const twoOk = f => { find(f, 'noa_recuse').ch = [{t: 'Thank Noa', need: {b: 50}}, {t: 'Nod', need: {bx: 49}}]; };
+  pair('a part may hold two choices while the scene shows 3 at most (needs that cannot hold together count once)', twoOk);
+  const f = JSON.parse(JSON.stringify(base)); twoOk(f);
+  const r = check(writeSet('pvis', f), OPTS);
+  ok(!r.warnings.some(w => w.code === 'PARTWARN'), 'PARTWARN counts the largest set visible at once', r.warnings.map(w => w.msg).join(' | '));
+  const g = JSON.parse(JSON.stringify(base)); find(g, 'noa_recuse').ch = [{t: 'Thank Noa'}, {t: 'Nod'}];
+  ok(check(writeSet('pvis2', g), OPTS).errors.some(e => e.code === 'PART'), 'a part with two choices that makes 4 visible is refused');
+}
+pair('tk, leakd and rr in their good forms', f => { Object.assign(find(f, 'vela_title').when, {tk: {noa: 20}, leakd: 'noa', rr: ['vela', 'you']}); find(f, 'omar_tea').when = {leakd: true}; find(f, 'omar_tea').ch[0].fx.debt = {bram: 'clear'}; });
+{
+  // An opening beat about one person takes their id and meets their bible beat.
+  const f = JSON.parse(JSON.stringify(base));
+  f['mia/lines/open.json'] = {beats: [{id: 'marin_dawn', k: 'marin', ev: 'open', scene: [{bg: 'kel:quay', who: [], shot: 'An empty pits quay at dawn, trailers and canopies.', cap: 'Dawn.'}]}]};
+  const d = writeSet('openk', f);
+  const r = check(d, OPTS), rm = check(d, {...OPTS, bible: {marin: new Set(['marin_dawn'])}});
+  ok(!r.errors.length && !rm.errors.some(e => e.code === 'MIN' && /marin_dawn/.test(e.msg)), 'an ev:"open" beat with k:"marin" may be marin_dawn, and meets the bible\'s marin_dawn', [...r.errors, ...rm.errors.filter(e => /marin_dawn/.test(e.msg))].slice(0, 3).map(e => `${e.code} ${e.msg}`).join(' | '));
+}
+
+// The finale's cue chain (tech 2.2): the beat that fills !enddock cues a shore walk (not fixed, hosting a part), which cues
+// the End of the Dock. Only the chain's rules are looked at here (the made-up finale trips others: RESOLVE, MIN...).
+{
+  const finale = f => {
+    f['tour.json'].weeks.std['7e'] = '!enddock';
+    for (const b of f['kel/lines/bram.json'].beats) if (b.var === 'kel_res') b.fx = {cue: 'kel_shore'};
+    f['kel/lines/bram.json'].beats.push({id: 'kel_shore', leg: 'R1', wd: 7, slot: 'e', title: 'The shore', fx: {cue: 'enddock'},
+      scene: [{bg: 'strand', who: [['bram', 'flat']], shot: 'Bram walks the strand at dusk, boots in hand.', cap: 'The shore.'}]});
+    f['kel/lines/omar.json'].beats.push({id: 'omar_shore', in: 'kel_shore', leg: 'R1', scene: [{bg: 'strand', who: [['omar', 'flat']], shot: 'Omar waves from the strand at dusk.', cap: 'Omar waves.'}]});
+  };
+  const CH = ['ENDDOCK', 'PART', 'REF', 'ONEFIXED', 'SEAM'];
+  const f = JSON.parse(JSON.stringify(base)); finale(f);
+  const r = check(writeSet('finale2', f), OPTS).errors.filter(e => CH.includes(e.code) && !/fixed or delivered/.test(e.msg));
+  ok(!r.length, 'a finale chain: !enddock\'s beat cues a shore walk hosting a part, which cues enddock', r.slice(0, 3).map(e => `${e.code} ${e.path} ${e.msg}`).join(' | '));
+  const g = JSON.parse(JSON.stringify(base)); finale(g); g['kel/lines/bram.json'].beats.find(b => b.id === 'kel_shore').fx.cue = ['enddock', 'omar_tea'];
+  ok(check(writeSet('finale3', g), OPTS).errors.some(e => e.code === 'ENDDOCK' && /after the End of the Dock/.test(e.msg)), 'ENDDOCK: nothing is cued beside the End of the Dock');
+  const h = JSON.parse(JSON.stringify(base)); finale(h); delete h['kel/lines/bram.json'].beats.find(b => b.id === 'kel_res_any').fx; for (const b of h['kel/lines/bram.json'].beats) if (b.var === 'kel_res') delete b.fx;
+  ok(check(writeSet('finale4', h), OPTS).errors.some(e => e.code === 'PART' && /kel_shore/.test(e.msg)), 'a beat nobody cues from a fixed beat may not host parts');
+}
+
+// Wardrobe by leg: good forms pass.
+{
+  const f = JSON.parse(JSON.stringify(base));
+  Object.assign(people(f, 'tr').vela.wear, {cover: 'a closed black zip jacket over the vest', byLeg: {R1: 'cover'}});
+  find(f, 'vela_meet').scene[0].wear = {vela: 'usual'};
+  const r = check(writeSet('wearok', f), OPTS);
+  ok(!r.errors.length, 'wear.byLeg and a panel\'s wear that name outfits and legs pass', r.errors.slice(0, 3).map(e => `${e.code} ${e.path} ${e.msg}`).join(' | '));
+}
+// Wardrobe by leg changes only the affected pictures (count fixtures): Nour in the cover at R1 and R7, the rain shell at R6.
+{
+  const COUNT = join(HERE, '..', 'packs-count');
+  const catOf = (dir, name) => { const lib = join(TMP, name); compile({dir, lib, skeleton: true}); const c = {};
+    for (const f of readdirSync(join(lib, 'catalog'))) if (f !== 'index.json') Object.assign(c, JSON.parse(readFileSync(join(lib, 'catalog', f), 'utf8'))); return c; };
+  const before = catOf(COUNT, 'wear0');
+  const copy = join(TMP, 'wearc', 'packs'); cpSync(COUNT, copy, {recursive: true});
+  const pf = join(copy, 'tr', 'people.json'), pj = JSON.parse(readFileSync(pf, 'utf8'));
+  Object.assign(pj.nour.wear, {cover: 'the broadcast kit with its black zip jacket closed over the vest', rain: 'a black rain shell over the broadcast kit', byLeg: {R1: 'cover', R7: 'cover', R6: 'rain'}});
+  writeFileSync(pf, JSON.stringify(pj));
+  const after = catOf(copy, 'wear1');
+  const gone = Object.keys(before).filter(k => !(k in after)), added = Object.keys(after).filter(k => !(k in before));
+  const changed = Object.keys(before).filter(k => k in after && JSON.stringify(before[k]) !== JSON.stringify(after[k]));
+  const nourDressed = k => { const s = after[k]; return typeof s.dress === 'string' ? s.who?.[0] === 'nour' : !!s.dress?.nour; };
+  const kitOk = gone.every(k => before[k].t === 'kit' && before[k].who?.[0] === 'nour') && added.every(k => after[k].t === 'kit' && after[k].who?.[0] === 'nour')
+    && added.filter(k => !after[k].edit).every(nourDressed) && gone.length === added.length;
+  const panOk = changed.every(k => after[k].t === 'panel' && nourDressed(k) && JSON.stringify({...after[k], dress: undefined}) === JSON.stringify({...before[k], dress: undefined}));
+  ok(kitOk && panOk && added.length > 0 && changed.length > 0, `wear.byLeg changes only Nour's pictures on R1, R6 and R7 (${added.length / 2} kits re-keyed, ${changed.length} panels re-dressed, ${Object.keys(before).length - gone.length - changed.length} unchanged)`,
+    [...gone.filter(k => !(before[k].t === 'kit' && before[k].who?.[0] === 'nour')), ...changed.filter(k => !(after[k].t === 'panel' && nourDressed(k)))].slice(0, 4).join(' '));
+}
+
 // The compiler.
-const out = join(TMP, 'out'), lib = join(TMP, 'lib');
+const out =join(TMP, 'out'), lib = join(TMP, 'lib');
 let res = null;
 try { res = compile({dir: goodDir, out, lib, checkOpts: OPTS}); ok(true, 'compile() on good/ succeeds'); } catch (e) { ok(false, 'compile() on good/ succeeds', e.message.split('\n').slice(0, 3).join(' | ')); }
 if (res) {
   ok(['tr', 'mia', 'kel', 'epi'].every(c => res.packv[c] && existsSync(join(out, `${c}.json`))), 'writes out/<c>.json and out/epi.json with versions');
   ok(['tr', 'mia', 'kel', 'index'].every(c => existsSync(join(lib, 'catalog', `${c}.json`))) && existsSync(join(lib, 'talkcast.json')), 'writes the catalog, its index and talkcast.json');
   const tc = JSON.parse(readFileSync(join(lib, 'talkcast.json'), 'utf8'));
+  const trOut = JSON.parse(readFileSync(join(out, 'tr.json'), 'utf8'));
+  ok(trOut.lines?.vela?.seam?.press?.[0]?.id === 'vela_press_1' && !JSON.stringify(trOut.lines.vela.seam).includes('"pic"'), 'a tour person\'s seam text is carried in the compiled pack, with no pictures');
+  const epiOut = JSON.parse(readFileSync(join(out, 'epi.json'), 'utf8'));
+  ok(epiOut.people?.kel?.noa?.later?.some(x => x.id === 'noa_t_postcard') && epiOut.people.kel.noa.who?.n === 'Noa' && !epiOut.people.kel.noa.later.some(x => x.id === 'noa_t_clean'),
+    'postcards (a town text on a later leg) are carried into epi.json with their sender, and nothing else is');
   ok(tc.kel?.tavi?.young === true && !('look' in tc.kel.noa) && !('sched' in tc.kel.noa) && tc.kel.noa.cast?.both === true, 'talkcast has castings and young, no photo fields');
   ok(res.stats.total > 0 && res.stats.dollars === +(res.stats.total * 0.068).toFixed(2), `stats: ${res.stats.total} pictures, $${res.stats.dollars}`);
   const kelOut = JSON.parse(readFileSync(join(out, 'kel.json'), 'utf8'));
@@ -200,7 +276,7 @@ for (const f of readdirSync(join(lib, 'catalog'))) if (f !== 'index.json') Objec
 ok(Object.keys(cat).every(k => /^[a-z0-9-]{3,24}$/.test(k)), 'every key matches ^[a-z0-9-]{3,24}$');
 const ys = Object.entries(cat).filter(([k]) => /-y-/.test(k));
 ok(ys.length > 0 && ys.every(([, s]) => !s.of || /-y-/.test(s.of)) && ys.every(([, s]) => s.lazy), `no y panel is made of an x picture (${ys.length} y panels, all lazy)`);
-ok(Array.isArray(cat['mia-marin-w-flat']?.imgs) && cat['mia-marin-w-flat'].imgs.length === 3 && !('imgs' in (cat['mia-marin-m-flat'] || {x: 1})) && !('imgs' in cat['tr-vela-w-flat']),
+ok(Array.isArray(cat['mia-marin-w-flat']?.imgs) && cat['mia-marin-w-flat'].imgs.length === 2 && !('imgs' in (cat['mia-marin-m-flat'] || {x: 1})) && !('imgs' in cat['tr-vela-w-flat']),
   'the refs woman anchor carries imgs; the man anchor and others do not');
 // S10: no player is ever shown a picture whose chain (of and from, back to the root) holds another casting of anyone.
 // A plain key is seen by every player, so its chain may hold no two-casting reference at all.
