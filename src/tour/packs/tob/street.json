@@ -1,0 +1,261 @@
+[
+ {
+  "id": "tob_st_choir",
+  "at": "church",
+  "slot": "e",
+  "title": "Choir practice",
+  "scene": [
+   {
+    "bg": "church",
+    "light": "night",
+    "who": [],
+    "shot": "The open doors of a white hillside church at dusk, warm light spilling down the steps, rows of singers inside seen from the path below.",
+    "cap": "Choir practice spills out of the church doors and down the hill."
+   },
+   {
+    "bg": "church",
+    "light": "night",
+    "who": [
+     [
+      "togar",
+      "up"
+     ]
+    ],
+    "shot": "Togar in the church doorway at dusk with a hymn book in one hand, beckoning toward the camera with the other, choir behind him.",
+    "say": [
+     [
+      "togar",
+      "Sit on the steps. Nobody minds. My aunt minds, but nobody else."
+     ]
+    ],
+    "v": [
+     {
+      "when": {
+       "flag": "tob_drank"
+      },
+      "say": [
+       [
+        "togar",
+        "Sit on the steps. Tonight we sing slower. Some of us are tired."
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Sit on the steps and listen",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 8,
+     "bk": {
+      "togar": 2
+     }
+    },
+    "r": "The tenors come in under the sopranos and the whole hill goes quiet to hear it."
+   },
+   {
+    "t": "Keep walking, slowly",
+    "fx": {
+     "pmood": 4
+    },
+    "r": "You hear it all the way down to the shore road."
+   }
+  ]
+ },
+ {
+  "id": "tob_st_horas",
+  "at": "balige",
+  "slot": "m",
+  "title": "Horas!",
+  "scene": [
+   {
+    "bg": "balige",
+    "who": [],
+    "shot": "Riders and crews on the grassy shore road in morning sun, arms raised and shouting toward the camera, ski trailers and canopies behind.",
+    "cap": "Every crew on the shore road shouts it at your pickup as it rolls in: \"Horas!\""
+   },
+   {
+    "bg": "balige",
+    "who": [
+     [
+      "poltak",
+      "up"
+     ]
+    ],
+    "shot": "Poltak leans in at a pickup window on the shore road in morning sun, grinning, cap pushed back, a phone in each hand.",
+    "say": [
+     [
+      "poltak",
+      "Hello, goodbye, good luck, cheers. One word. Very efficient people."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Shout it back, loud",
+    "tone": "bold",
+    "fx": {
+     "pmood": 5,
+     "bk": {
+      "poltak": 1
+     }
+    },
+    "r": "\"Horas!\" The whole shore road answers, twice, louder."
+   },
+   {
+    "t": "Wave and grin",
+    "fx": {
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "tob_st_tomb",
+  "at": "terraces",
+  "slot": "m",
+  "title": "The tomb in the field",
+  "scene": [
+   {
+    "bg": "terraces",
+    "who": [],
+    "shot": "A family tomb with a small carved Batak roof standing among green rice fields in morning mist, a family clearing grass around its base.",
+    "cap": "A tomb with its own carved roof stands in the rice. A family tends it, slowly."
+   },
+   {
+    "bg": "terraces",
+    "who": [
+     [
+      "poltak",
+      "flat"
+     ]
+    ],
+    "shot": "Poltak on a raised path between rice fields in morning mist, cap in his hand, speaking quietly toward the camera, the roofed tomb behind.",
+    "say": [
+     [
+      "poltak",
+      "The grandparents. The family keeps them close and keeps them beautiful."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Nod to the family and walk on",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 3
+    },
+    "r": "An old man nods back without stopping work."
+   },
+   {
+    "t": "Ask Poltak to tell you more",
+    "tone": "honest",
+    "fx": {
+     "pmood": 2,
+     "bk": {
+      "poltak": 3
+     }
+    },
+    "r": "Poltak talks the whole way down the hill, quietly, which for Poltak is a first."
+   }
+  ]
+ },
+ {
+  "id": "tob_st_mist",
+  "at": "balige",
+  "slot": "m",
+  "title": "Mist",
+  "scene": [
+   {
+    "bg": "balige",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory stands at the edge of the grassy shore at dawn in thick white mist, coffee in hand, the lake and every buoy gone.",
+    "cap": "Mist so thick you can't see the first buoy. Or the lake."
+   },
+   {
+    "bg": "balige",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Rory turns from the misty shore at dawn toward the camera, holding out a second cup of coffee, headlamp around the neck.",
+    "say": [
+     [
+      "rory",
+      "Nope. We wait. The lake'll tell us when."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Wait it out with a coffee",
+    "fx": {
+     "en": 5,
+     "bk": {
+      "rory": 1
+     }
+    },
+    "r": "At nine the mist lifts all at once, like somebody pulled a sheet off the lake."
+   },
+   {
+    "t": "Walk down to the waterline",
+    "fx": {
+     "pmood": 4
+    },
+    "r": "You can hear a canoe out there. You never see it."
+   }
+  ]
+ },
+ {
+  "id": "tob_st_fish",
+  "at": "palmwine",
+  "slot": "e",
+  "title": "Where are you from?",
+  "scene": [
+   {
+    "bg": "palmwine",
+    "light": "night",
+    "who": [],
+    "shot": "A grill of whole lake fish over coals at a roadside stall at dusk, smoke curling under a tin roof, a cook fanning the coals.",
+    "cap": "The cook turns the fish with her fingers and asks where you're from."
+   },
+   {
+    "bg": "palmwine",
+    "light": "night",
+    "who": [],
+    "shot": "A plate of grilled lake fish, rice and green chilli sauce on a wooden bench at dusk, a glass of sweet tea beside it.",
+    "cap": "Miami, you say. She has a cousin in Miami. Of course she does."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Tell her about home",
+    "tone": "honest",
+    "fx": {
+     "pmood": 5
+    },
+    "r": "By the time the rice is gone she knows about Chela, and you know about the cousin."
+   },
+   {
+    "t": "Ask about the fish",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 4
+    },
+    "r": "From the lake, she says, this morning. She says it like a dare."
+   }
+  ]
+ }
+]
