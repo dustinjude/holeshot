@@ -1,0 +1,2448 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Sit, if you came to sit.",
+    "The porch is for anyone. Even you.",
+    "Eat something. Then go."
+   ],
+   "flat": [
+    "Mm.",
+    "The loom is busy. So am I.",
+    "Water finds its way back. Slowly. Sometimes."
+   ],
+   "down": [
+    "Not today. My hands are tired.",
+    "A torn thread doesn't mend by talking about it.",
+    "Go and ride. The lake is waiting for you. I am not."
+   ],
+   "cold": [
+    "No.",
+    "Sit if you must. I am not talking.",
+    "The shuttle doesn't stop for you.",
+    {
+     "x": "You sat at Hendra's table. Sit at his table again.",
+     "when": {
+      "flag": "tob_fee"
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "Horas! Sit, sit. Have you eaten? No? Good. Rice.",
+    "The foreigner with the careful face. Come out of the sun.",
+    "Come up the steps. Mind the chickens. They bite foreigners.",
+    {
+     "x": "So many people. Stay near Togar. He's loud, you'll never lose him.",
+     "at": "balige"
+    }
+   ],
+   "flat": [
+    "Horas. Sit. Rice first.",
+    "You came. The kettle knew before I did.",
+    "One thread, then the next one. Sit.",
+    {
+     "x": "Sit at the back. God hears the back rows too.",
+     "at": "church"
+    }
+   ],
+   "down": [
+    "The wind was hard? Sit. Eat.",
+    "Tired. I see it. Sit by the loom.",
+    "Water is heavy. Put it down a minute."
+   ],
+   "cold": [
+    "Horas.",
+    "You want something. Say it while I work.",
+    "The loom is busy. Talk to the loom."
+   ]
+  },
+  "1": {
+   "up": [
+    "You came back! Good. The rice is still warm.",
+    "Sit. My thread is going well today, so you're lucky.",
+    "Ha. You climb the steps like a fish climbs a tree. Sit.",
+    {
+     "x": "Horas! You remember: both hands. Good.",
+     "when": {
+      "flag": "tob_ulos_given"
+     }
+    },
+    {
+     "x": "Togar says you asked him how. Good. Asking is the first thread.",
+     "when": {
+      "flag": "tob_ulos_asked"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. Watch the shuttle. It calms foreigners.",
+    "Eat first. Then talk.",
+    "One thread over, one thread under. That's the whole secret.",
+    {
+     "x": "You came to church. God and I are both surprised.",
+     "at": "church"
+    }
+   ],
+   "down": [
+    "You look like the lake after wind. Sit.",
+    "Bad water today? The lake has moods. So do I.",
+    "Eat something. Sad on an empty belly is worse."
+   ],
+   "cold": [
+    "Mm. Sit, then.",
+    "I am weaving. Speak if you like.",
+    "The thread is tangled today. Not only the thread.",
+    {
+     "x": "Hendra's lunch was good? I heard. Everyone heard.",
+     "when": {
+      "flag": "tob_fee"
+     }
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. I saved you the fish with no bones.",
+    "Horas! My favourite foreigner. Don't tell the others.",
+    "Sit close. My ears are old. My hands are not.",
+    {
+     "x": "You spoke for the lake. The old women at church are still talking.",
+     "when": {
+      "flag": "tob_spoke"
+     }
+    }
+   ],
+   "flat": [
+    "Thread and water both go where they want. Hold them gently.",
+    "Rice, fish, sweet tea. Then we see.",
+    "The pattern is coming. Like you. Slowly.",
+    {
+     "x": "The steps are slippery when it rains. Hold the rail.",
+     "at": "ruthhouse"
+    }
+   ],
+   "down": [
+    "You carry something heavy. Put it on the porch.",
+    "Sit with me. We don't have to talk.",
+    "Even the lake goes grey some days. Then it's silver again."
+   ],
+   "cold": [
+    "You were short with me. I noticed. Sit anyway.",
+    "Thread pulled too hard goes somewhere else.",
+    "I am not angry. The shuttle is only faster today.",
+    {
+     "x": "The man at the stall with the folder. Togar told me. Sit.",
+     "when": {
+      "flag": "tob_bet"
+     }
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "Sit, eat, sit. Eat more.",
+    "Horas! The whole house knows your step now.",
+    "You came! The chickens like you better than Togar.",
+    "I told the women at church about you. Now they all want to feed you.",
+    "Both hands. Good. You learn faster than my grandson did.",
+    {
+     "x": "You carry my cloth well. I see it in your face.",
+     "when": {
+      "flag": "tob_ulos_given"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. The pattern says you'll stay a while.",
+    "Rice first. Then tell me about your grandmother.",
+    "Water and thread: be patient with both. And with me.",
+    "My hands are slow today. Sit with them.",
+    "The lake is quiet. Ride gently on her.",
+    {
+     "x": "The hymn this morning was for travellers. I chose it.",
+     "at": "church"
+    }
+   ],
+   "down": [
+    "Whatever it is, it is smaller after rice.",
+    "Sit close. Old women know about bad days.",
+    "Every cloth has one crooked thread. It holds the rest up."
+   ],
+   "cold": [
+    "I am not angry. I am weaving. It looks the same.",
+    "You are family now. Family can be fools. Sit.",
+    "Something happened. You will tell me, or the lake will.",
+    {
+     "x": "You spoke for the cages. The lake remembers longer than I do.",
+     "when": {
+      "flag": "tob_hendra_side"
+     }
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "ruth_c_loom",
+   "ask": "Ask how long one ulos takes",
+   "st": 0,
+   "line": "Sixty years at this loom. One cloth, many weeks. I count the threads blind.",
+   "opts": [
+    {
+     "t": "Ask her to count out loud",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "know": 1
+     },
+     "r": "She does, in Batak. You lose count at nine. She doesn't."
+    },
+    {
+     "t": "Hold the thread for her",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "en": -5
+     },
+     "r": "You hold it too tight. She loosens your fingers without looking up."
+    },
+    {
+     "t": "Just watch her hands",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruth_c_lake",
+   "ask": "Ask what the lake was like before",
+   "st": 1,
+   "line": "When I was young we drank it from our hands. Now we boil it twice.",
+   "opts": [
+    {
+     "t": "Ask about the cages",
+     "tone": "honest",
+     "need": {
+      "t": 60
+     },
+     "fx": {
+      "know": 3,
+      "t": 3
+     },
+     "r": "Her nephew works Hendra's cages. She has said nothing. She says it now, to you."
+    },
+    {
+     "t": "Say the bay at home is sick too",
+     "fx": {
+      "b": 3
+     },
+     "r": "She nods. Water is water, she says. Everybody pours into it."
+    },
+    {
+     "t": "Let it be",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruth_c_you",
+   "ask": "Let her ask about your family",
+   "st": 0,
+   "line": "Who raised you? Your hands are careful. Somebody taught them.",
+   "opts": [
+    {
+     "t": "\"My grandmother. Chela.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "She nods hard. A grandmother. Then she knows who to thank, she says."
+    },
+    {
+     "t": "\"I raised myself.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -1
+     },
+     "r": "She clicks her tongue. Nobody raises themselves. Even rice needs a field."
+    },
+    {
+     "t": "Tell her about the season",
+     "fx": {
+      "b": 2
+     },
+     "r": "Nine races. She asks if you sleep. You don't answer. She feeds you."
+    }
+   ]
+  },
+  {
+   "id": "ruth_c_hymn",
+   "ask": "Ask about the hymns",
+   "st": 2,
+   "line": "At church we sing for the living, for the dead, and for the ones far away.",
+   "opts": [
+    {
+     "t": "Ask her to sing one",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Two lines, low and steady. Then she goes back to the loom, finished."
+    },
+    {
+     "t": "Ask who is far away",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "She pats your hand and passes the shuttle. Another day, the shuttle says."
+    },
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruth_c_back",
+   "st": -1,
+   "ask": "Bring oranges and sit on the steps",
+   "line": "Oranges. Hm. Sit. First we eat them. Then you say it.",
+   "opts": [
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 3
+     }
+    },
+    {
+     "t": "Explain yourself",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Peel one for her",
+     "tone": "sweet",
+     "fx": {
+      "t": 6
+     },
+     "r": "She lets you. She inspects your peeling. It passes, just."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. And then?",
+    "Mm! More, more.",
+    "A good story. Like a good thread: long."
+   ],
+   "flat": [
+    "Mm.",
+    "I'm listening. The loom is listening too.",
+    "Slowly. Poltak can't translate fast talk."
+   ],
+   "down": [
+    "Some water is heavy to carry.",
+    "I hear. Sit a while.",
+    "God hears it too. Keep talking."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Say it again, slower. I'll tell it at church.",
+    "Foolish. Good. Again.",
+    "You're funnier than Togar. Don't tell him."
+   ],
+   "flat": [
+    "Mm. A foreign joke.",
+    "Togar laughs at that kind. I laugh later.",
+    "The shuttle laughed. I'm still deciding."
+   ],
+   "down": [
+    "Not now. Tomorrow, maybe.",
+    "Later I'll laugh. Not today.",
+    "Keep it for the shore."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Both hands. Give me both hands. Thank God.",
+   "You came off the water whole. And first. Thank God.",
+   "I couldn't watch. Togar told me every buoy. Both hands, now."
+  ],
+  "pod": [
+   "You're whole. Good. The trophy is nice too.",
+   "I watched through my fingers. You came out the other side.",
+   "Second, third. I only counted you coming back."
+  ],
+  "pts": [
+   "Eat.",
+   "The lake let you go round. Good. Rice.",
+   "You're back. That's the only number I watch."
+  ],
+  "back": [
+   "The lake was rough with you. It's rough with all of us.",
+   "Come and eat. Places are for the newspaper.",
+   "Water doesn't care who's first. Neither do I."
+  ],
+  "dnf": [
+   "You're out of the water. Sit. Let me see your face.",
+   "A broken machine and an unbroken you. A good trade.",
+   "Come to the house. Rice and quiet."
+  ],
+  "crash": [
+   "I went to the church and prayed. Togar is bringing rice. Eat all of it.",
+   "I couldn't watch. I prayed. Now sit still and let Togar feed you.",
+   "Togar is coming with food. Don't argue with Togar. Don't argue with me."
+  ],
+  "remote": {
+   "win": [
+    "Poltak showed me on his phone. Both hands, when you come back."
+   ],
+   "pod": [
+    "Poltak showed me. You came back from the water. Good."
+   ],
+   "pts": [
+    "Poltak says points. I say: are you eating?"
+   ],
+   "back": [
+    "The water was rough there too? Eat, and pray a little."
+   ],
+   "dnf": [
+    "Poltak says you're out, but whole. I went to church anyway."
+   ],
+   "crash": [
+    "I prayed at the church. Call Poltak. Let him hear your voice for me."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "tob_ulos",
+   "leg": "R7",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "balige",
+   "title": "The ulos",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "ruth",
+       "flat"
+      ]
+     ],
+     "shot": "A crowd on the grassy Balige shore at the morning opening, mist on the lake, small Ruth in a kebaya and sarong stepping out toward the camera.",
+     "cap": "Speeches, a choir, a brass band. Then a small woman walks out of the crowd."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Ruth lifts a red-and-black ulos from her own shoulder and spreads it between her hands toward the camera, morning mist behind her.",
+     "cap": "She doesn't ask. She lifts the cloth off her own shoulder."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Ruth reaches up toward the camera to settle a red-and-black ulos, her lined hands close, a gap-toothed smile, soft morning light.",
+     "cap": "She says something in Batak, firm: a blessing or an order. Both, it turns out."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ],
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Togar in a dark rain jacket over a plain race bib grins beside Ruth on the misty shore, morning, one hand on his small wooden cross.",
+     "say": [
+      [
+       "togar",
+       "It's a blessing. It's hers. It means she's taking care of you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take it with both hands and bow your head",
+     "tone": "sweet",
+     "fx": {
+      "b": 10,
+      "flag": "tob_ulos_given"
+     },
+     "remember": "ruth",
+     "r": "Ruth pats your cheek twice. Half the crowd shouts Horas! at once."
+    },
+    {
+     "t": "Ask Togar what to do",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "togar": 4
+      },
+      "b": 6,
+      "flag": "tob_ulos_asked"
+     },
+     "then": [
+      {
+       "bg": "balige",
+       "who": [
+        [
+         "togar",
+         "up"
+        ]
+       ],
+       "shot": "Togar on the misty shore cups both his hands together and bows his head toward the camera, showing how, morning light.",
+       "say": [
+        [
+         "togar",
+         "Both hands. Head down. Say mauliate. Good! Now everybody saw."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tob_loom",
+   "leg": "R7",
+   "wd": 2,
+   "slot": "a",
+   "at": "ruthhouse",
+   "label": "Ruth at the loom",
+   "fx": {
+    "b": 6
+   },
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "flat"
+      ]
+     ],
+     "shot": "Ruth at her loom on the porch of a carved Batak house in the afternoon, shuttle in hand, chickens in the yard below.",
+     "cap": "Ruth is at the loom before you reach the steps. She points at the bench: sit."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ],
+      [
+       "ruth",
+       "flat"
+      ]
+     ],
+     "shot": "Poltak sits on the porch steps beside Ruth's loom in the afternoon, cap pushed back, translating with both hands, two phones beside him.",
+     "say": [
+      [
+       "poltak",
+       "She says sit. Then she says eat. Then she says the rest. I'll go fast."
+      ]
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ]
+     ],
+     "shot": "Ruth holds a half-woven length of red, black and white cloth toward the camera on the porch, afternoon, tracing one band with a finger.",
+     "cap": "Poltak: \"She says this band is the river, this one the family. Yours has both.\""
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "flat"
+      ]
+     ],
+     "shot": "Close on Ruth's strong lined hands passing a wooden shuttle through red and black threads on the loom, afternoon light.",
+     "cap": "Poltak: \"Thread is like water, she says. Pull too hard, it goes somewhere else.\""
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask who your ulos was woven for",
+     "tone": "honest",
+     "need": {
+      "t": 55
+     },
+     "fx": {
+      "know": 2,
+      "t": 3
+     },
+     "then": [
+      {
+       "bg": "ruthhouse",
+       "who": [
+        [
+         "ruth",
+         "down"
+        ]
+       ],
+       "shot": "Ruth stops the shuttle and looks out past the camera at the rice field, afternoon, lips pressed together.",
+       "cap": "Poltak, quieter: \"Her grandson, in Jakarta. He doesn't come home. So: you.\""
+      }
+     ]
+    },
+    {
+     "t": "Try a pass of the shuttle",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Your thread goes somewhere else. Ruth laughs until Poltak gives up translating."
+    },
+    {
+     "t": "Sit and watch her hands",
+     "tone": "sweet",
+     "fx": {
+      "t": 3
+     },
+     "r": "An hour goes by. Nobody talks. Poltak takes four calls in a whisper."
+    }
+   ]
+  },
+  {
+   "id": "tob_tear",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "a",
+   "fixed": true,
+   "at": "balige",
+   "ev": "between",
+   "title": "The tear",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [],
+     "shot": "White canopies buckling and folding in a hard gust on the grassy Balige paddock in the afternoon, whitecaps in rows on the lake behind.",
+     "cap": "Moto 1. The gust comes off the caldera wall and the paddock folds like paper.",
+     "v": [
+      {
+       "when": {
+        "m1": {
+         "px": 5
+        }
+       },
+       "cap": "Moto 1: top five through the gust. You come in to a paddock lying flat."
+      }
+     ]
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory in a blank team tee hauls a bent canopy frame clear across the paddock grass in the afternoon wind, headlamp around the neck.",
+     "say": [
+      [
+       "rory",
+       "Ski's fine. Frame's bent. Your toolbox took the worst of it."
+      ]
+     ]
+    },
+    {
+     "bg": "balige",
+     "who": [],
+     "shot": "A red, black and white handwoven cloth torn along one edge, caught under a bent canopy pole on a toolbox lid, afternoon wind.",
+     "cap": "The ulos was folded on your toolbox. The frame came down across it."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Fold it yourself, the way she folded it",
+     "tone": "sweet",
+     "fx": {
+      "flag": "tob_ulos_folded"
+     },
+     "r": "Corners in, then halves. It takes three tries in the wind. You get it right."
+    }
+   ]
+  },
+  {
+   "id": "tob_res_win",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "title": "The ulos",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "scene": [
+    {
+     "bg": "shore",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Ruth stands among dozens of her relatives singing on the grassy lakeshore at dusk, Togar beside her strumming a guitar, the lake silver behind.",
+     "cap": "Ruth's whole family came down to the shore to sing. Somebody brought drums."
+    },
+    {
+     "bg": "shore",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Togar on the lakeshore at dusk, a guitar slung across his rain jacket, head thrown back, shouting toward the singing crowd.",
+     "say": [
+      [
+       "togar",
+       "Horas! Again! Louder! Samosir didn't hear you!"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_ulos_given",
+        "b": 50
+       },
+       "say": [
+        [
+         "togar",
+         "Now the name her family gave you! All together! Samosir has to hear it!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_band"
+       },
+       "say": [
+        [
+         "togar",
+         "You won anyway. The man at the stall can eat his folder. Sing!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_bet"
+       },
+       "say": [
+        [
+         "togar",
+         "We sing for the rider. Not for the man at the stall. Sing with us."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "nico_lesson",
+        "rres": {
+         "nico": [
+          "pod"
+         ]
+        }
+       },
+       "say": [
+        [
+         "togar",
+         "Did you see Nico on the podium? A hand up, at you. I saw it!"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Ruth reaches both hands toward the camera on her porch at dusk, a torn red-and-black ulos across her lap, Poltak on the steps beside her.",
+     "say": [
+      [
+       "poltak",
+       "She says both hands. She held hers together all moto two. Now yours."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says both hands. Then: the cloth mends. Some money weighs more."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says both hands. Then: what you said for the cages weighs more than cloth."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says both hands. She says you spoke for the lake, and it answered."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_ulos_folded"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says both hands. And you folded it right, torn and all."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Poltak on the porch steps of Ruth's carved house at dusk, a phone at each ear, grinning toward the camera.",
+     "say": [
+      [
+       "poltak",
+       "Your family is proud! I counted. Two hundred cousins, minimum."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_marga_map"
+       },
+       "say": [
+        [
+         "poltak",
+         "Your family is proud! The whole map. Every branch I drew is calling me."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
+     "cap": "Dian: \"One frame of your face on the pontoon. I'm never posting it.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Dian: \"Congratulations.\" One word. Dian never sends one word."
+      },
+      {
+       "when": {
+        "flag": "camille_back_kept",
+        "noflag": "camille_back_helped"
+       },
+       "cap": "Dian: \"Got Camille's last lap. Camille rode the last lap standing up.\""
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Dian: \"Camille's crew packed in four minutes flat. I timed it.\""
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "hendra",
+       "up"
+      ]
+     ],
+     "cap": "Pak Hendra: \"A photo at my tent? Four hundred families want to see you.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "cap": "Nothing from Pak Hendra. From a host like Hendra, that is a whole letter."
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"My champion! A photo at the tent, please. My people are waiting.\""
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "cap": "Pak Hendra: \"You stood with my people, and you won. Come and eat with us.\""
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "b": 50
+     },
+     "fx": {
+      "flag": [
+       "tob_mended",
+       "tob_marga_ok"
+      ],
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. Poltak says the family has decided: the name is yours."
+    },
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "bx": 50
+     },
+     "fx": {
+      "flag": "tob_mended",
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. The seam is crooked. She keeps it that way."
+    },
+    {
+     "t": "Give it back to her, with an apology",
+     "tone": "sweet",
+     "fx": {
+      "t": 5,
+      "flag": "tob_returned"
+     },
+     "r": "Ruth takes it in both hands. Poltak doesn't translate what she says. No need."
+    },
+    {
+     "t": "Offer to buy her a new one in town",
+     "fx": {
+      "t": -20,
+      "flag": "tob_bought"
+     },
+     "r": "Poltak translates, and doesn't soften it: \"This is not a shirt.\""
+    }
+   ]
+  },
+  {
+   "id": "tob_res_pod",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "title": "The ulos",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Togar crouches on the paddock grass at dusk in his rain jacket, arms held out toward the camera, grinning, a cheering crowd behind him.",
+     "say": [
+      [
+       "togar",
+       "Up! Podium riders don't walk in Balige. Up on my shoulders!"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "nico_lesson",
+        "rres": {
+         "nico": [
+          "win"
+         ]
+        }
+       },
+       "say": [
+        [
+         "togar",
+         "Nico won, first time in big water, and came to tell you first. Now up!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "nico_lesson",
+        "rres": {
+         "nico": [
+          "pod"
+         ]
+        }
+       },
+       "say": [
+        [
+         "togar",
+         "Nico raised a hand to you on the podium. I saw. Now up, my turn!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_bet"
+       },
+       "say": [
+        [
+         "togar",
+         "Up! Only no money from that man at the stall rides on my shoulders."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "togar",
+         "Ahead of Nico, in Toba wind! Up, up, everyone has to see!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "togar",
+         "Nico rode the back of the waves. You rode the front. Up!"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "up"
+      ],
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Ruth on her porch at dusk smooths a torn red-and-black ulos across her lap, smiling, Poltak translating from the steps.",
+     "say": [
+      [
+       "poltak",
+       "She says she didn't watch. She also says she watched every lap. Both true."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says thank God you're whole. About the cages, she says nothing. Loudly."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says thank God. Then: you chose the cages' side. Then nothing."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says thank God. And the lake has a friend in the field now."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_ulos_folded"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says you folded it like a Batak. Then she says you rode like one."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Poltak leans on the porch post of Ruth's house at dusk, one phone at his ear, waving the other in the air.",
+     "say": [
+      [
+       "poltak",
+       "On the podium! The aunties are already cooking. Nobody can stop them."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_marga_map"
+       },
+       "say": [
+        [
+         "poltak",
+         "Your family is proud! I sent it up the whole map. Nine aunties replied."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
+     "cap": "Dian: \"Got Togar lifting you. Everyone in the frame is crying. Togar most.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Dian: \"Saw the podium.\" That's all. Dian always writes more."
+      },
+      {
+       "when": {
+        "flag": "camille_back_kept",
+        "noflag": "camille_back_helped"
+       },
+       "cap": "Dian: \"Camille rode the last lap standing up. Never sat once. I got it.\""
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Dian: \"Camille, off the podium, watching yours. I got that too.\""
+      },
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Dian: \"Camille on the step above you, not smiling. Good frame.\""
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "hendra",
+       "up"
+      ]
+     ],
+     "cap": "Pak Hendra: \"A podium! Come to the tent. Coffee from the hills, my treat.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "cap": "Pak Hendra: \"Congratulations.\" One word. Hendra usually needs forty."
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"A podium for our friend! The tent is open all night for you.\""
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "cap": "Pak Hendra: \"A podium! My workers watched from the walkways. They cheered.\""
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "b": 50
+     },
+     "fx": {
+      "flag": [
+       "tob_mended",
+       "tob_marga_ok"
+      ],
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. Poltak says the family has decided: the name is yours."
+    },
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "bx": 50
+     },
+     "fx": {
+      "flag": "tob_mended",
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. Your stitches wander. She lets them."
+    },
+    {
+     "t": "Give it back to her, with an apology",
+     "tone": "sweet",
+     "fx": {
+      "t": 5,
+      "flag": "tob_returned"
+     },
+     "r": "Ruth folds it over her own shoulder again. She pats it twice."
+    },
+    {
+     "t": "Offer to buy her a new one in town",
+     "fx": {
+      "t": -20,
+      "flag": "tob_bought"
+     },
+     "r": "Poltak translates, and doesn't soften it: \"This is not a shirt.\""
+    }
+   ]
+  },
+  {
+   "id": "tob_res_pts",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "title": "The ulos",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Togar climbs the porch steps of Ruth's carved house at dusk with a plate of grilled lake fish, still in his rain jacket, grinning.",
+     "say": [
+      [
+       "togar",
+       "Points in that wind! I finished nowhere. Eat, you're the family hero."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "nico_lesson",
+        "rres": {
+         "nico": [
+          "win"
+         ]
+        }
+       },
+       "say": [
+        [
+         "togar",
+         "Nico won! First time in big water. Came looking for you to say it. Eat!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_bet"
+       },
+       "say": [
+        [
+         "togar",
+         "Since the stall, I don't sing for you. I still bring fish. Eat."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "togar",
+         "Points, and ahead of Nico in Toba wind. My uncle will hear this. Eat!"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "togar",
+         "Nico was ahead today. Tomorrow nobody remembers. Eat, eat."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "flat"
+      ],
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Ruth sits on her porch at dusk with a torn red-and-black ulos folded on her knees, Poltak beside her on the steps.",
+     "say": [
+      [
+       "poltak",
+       "She says the lake let you go round three times. She says that's a gift."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says you came round safe. About Hendra's lunch, she says nothing."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says safe is good. Then: next time, say less about the cages."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says you spoke for the lake, so the lake carried you round. Simple."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_ulos_folded"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says you folded it right. She checked. Twice."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Poltak on the porch steps of Ruth's house at dusk, cap pushed back, a phone in each hand, grinning toward the camera.",
+     "say": [
+      [
+       "poltak",
+       "Your family is proud anyway."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_marga_map"
+       },
+       "say": [
+        [
+         "poltak",
+         "Your family is proud anyway. I told every cousin on the map. Twice."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
+     "cap": "Dian: \"Points. Boring for my editor. Good for you. Eat something.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Dian: \"Saw the result.\" Nothing after it. Dian always has an after."
+      },
+      {
+       "when": {
+        "flag": "camille_back_kept",
+        "noflag": "camille_back_helped"
+       },
+       "cap": "Dian: \"Camille rode the last lap standing up. Who does that?\""
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Dian: \"You beat Camille in the chop. Camille noticed. I have proof.\""
+      },
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Dian: \"Camille finished ahead and still looked furious. I'd frame it.\""
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "hendra",
+       "flat"
+      ]
+     ],
+     "cap": "Pak Hendra: \"Good points. Good for the town. Good for business. Same thing.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "cap": "Pak Hendra: \"You made your points. Both kinds.\""
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"Points! And you stood with my people. We remember both.\""
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "cap": "Pak Hendra: \"Points, and a kind word for my workers. Thank you. Truly.\""
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "b": 50
+     },
+     "fx": {
+      "flag": [
+       "tob_mended",
+       "tob_marga_ok"
+      ],
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. Poltak says the family has decided: the name is yours."
+    },
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "bx": 50
+     },
+     "fx": {
+      "flag": "tob_mended",
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. Slowly, the tear closes."
+    },
+    {
+     "t": "Give it back to her, with an apology",
+     "tone": "sweet",
+     "fx": {
+      "t": 5,
+      "flag": "tob_returned"
+     },
+     "r": "Ruth takes it in both hands and nods once. That settles it."
+    },
+    {
+     "t": "Offer to buy her a new one in town",
+     "fx": {
+      "t": -20,
+      "flag": "tob_bought"
+     },
+     "r": "Poltak translates, and doesn't soften it: \"This is not a shirt.\""
+    }
+   ]
+  },
+  {
+   "id": "tob_res_back",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "title": "The ulos",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "flat"
+      ],
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Ruth at her loom on the porch at dusk, stitching the tear in a red-and-black ulos with a needle, Poltak on the steps below.",
+     "say": [
+      [
+       "poltak",
+       "She says: next time. That's all. From her, that's a speech."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She mends it. She says: next time. And next time, choose the lake."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "say": [
+        [
+         "poltak",
+         "She mends it. She says: next time. And next time, mind what you tell the press."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "say": [
+        [
+         "poltak",
+         "She mends it. She says: next time. And the lake owes you one."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_ulos_folded"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says you folded it right. Then she mends it. Then: next time."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "flat"
+      ]
+     ],
+     "shot": "Togar sits on the porch rail of Ruth's house at dusk, a guitar across his knees, playing softly, the rice field behind.",
+     "say": [
+      [
+       "togar",
+       "Next year we ride it together. I sing the whole lap. You'll go faster."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "nico_lesson",
+        "rres": {
+         "nico": [
+          "win"
+         ]
+        }
+       },
+       "say": [
+        [
+         "togar",
+         "Nico won. First time in big water. Came to find you, said it was yours too."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_band"
+       },
+       "say": [
+        [
+         "togar",
+         "Was it the wind, or the man at the stall? Don't tell me. I'll just play."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_bet"
+       },
+       "say": [
+        [
+         "togar",
+         "That man's money went in the lake today. Good. I'll play anyway."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "togar",
+         "Behind half the field, ahead of Nico. In Toba we call that a song."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "togar",
+         "Nico rode the back of the waves today. Next year, you ride them first."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "down"
+      ]
+     ],
+     "shot": "Poltak sits on the porch steps of Ruth's house at dusk, cap off and turning in his hands, half smiling toward the camera.",
+     "say": [
+      [
+       "poltak",
+       "In Toba, last is just the first one home to dinner."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_marga_map"
+       },
+       "say": [
+        [
+         "poltak",
+         "The whole map says next year. Unanimous. That never happens in this family."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "dian",
+       "down"
+      ]
+     ],
+     "cap": "Dian: \"You fought the lake all moto. Nobody wins that fight here.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Dian: \"Hard race.\" Two words. Dian sends paragraphs to friends."
+      },
+      {
+       "when": {
+        "flag": "camille_back_kept",
+        "noflag": "camille_back_helped"
+       },
+       "cap": "Dian: \"Camille rode the last lap standing up. You both look wrecked.\""
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Dian: \"Rough day. Camille's was worse. Small mercies.\""
+      },
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Dian: \"Camille went past you on the last lap. I didn't take that one.\""
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "hendra",
+       "down"
+      ]
+     ],
+     "cap": "Pak Hendra: \"The lake is difficult.\" Nothing else.",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "cap": "Pak Hendra: \"The lake is difficult. You made it more difficult for me.\""
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"The lake is difficult. Next year my boat shows you the course.\""
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "cap": "Pak Hendra: \"The lake is difficult. For both of us. Thank you for saying so.\""
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask her to show you how she did it",
+     "tone": "honest",
+     "need": {
+      "b": 50
+     },
+     "fx": {
+      "flag": [
+       "tob_mended",
+       "tob_marga_ok"
+      ],
+      "b": 4
+     },
+     "r": "She unpicks one stitch so you can do it. Poltak says the family has decided: the name is yours."
+    },
+    {
+     "t": "Ask her to show you how she did it",
+     "tone": "honest",
+     "need": {
+      "bx": 50
+     },
+     "fx": {
+      "flag": "tob_mended",
+      "b": 4
+     },
+     "r": "She unpicks one stitch so you can do it yourself. You do. Badly. She keeps it."
+    },
+    {
+     "t": "Give it back to her, and say sorry",
+     "tone": "sweet",
+     "fx": {
+      "t": 5,
+      "flag": "tob_returned"
+     },
+     "r": "Ruth folds it back over her shoulder. \"Next time,\" Poltak translates again."
+    },
+    {
+     "t": "Offer to buy her a new one in town",
+     "fx": {
+      "t": -20,
+      "flag": "tob_bought"
+     },
+     "r": "Poltak translates, and doesn't soften it: \"This is not a shirt.\""
+    }
+   ]
+  },
+  {
+   "id": "tob_res_dnf",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "pri": 5,
+   "at": "ruthhouse",
+   "title": "The ulos",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "bg": "shore",
+     "who": [
+      [
+       "dian",
+       "flat"
+      ],
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Dian lowers a long lens on the grassy lakeshore at dusk, Rory in a blank team tee beside Dian, both looking toward the camera.",
+     "cap": "Rory got you up the shore. Dian took one frame, then lowered the lens.",
+     "say": [
+      [
+       "dian",
+       "One frame. Rory helping you up. Say the word and I delete it."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "camille_back_kept",
+        "noflag": "camille_back_helped"
+       },
+       "cap": "Rory got you up the shore. Out there, Camille rode the last lap standing up."
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Rory got you up the shore. Camille didn't finish either. Small comfort."
+      },
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Rory got you up the shore while Camille's crew cheered the finish."
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "down"
+      ],
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Ruth in a white kebaya on her porch at dusk, the torn red-and-black ulos folded in her hands, Poltak beside her on the steps.",
+     "say": [
+      [
+       "poltak",
+       "She went to the church and prayed. Now she wants to watch you eat."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She prayed for you. She says she prays for the lake too. Every day."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "say": [
+        [
+         "poltak",
+         "She prayed. For your body first. For what you told the press, second."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "say": [
+        [
+         "poltak",
+         "She prayed. She says the lake was rough, but it gave you back. It owed you."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_ulos_folded"
+       },
+       "say": [
+        [
+         "poltak",
+         "She prayed. And she says you folded the cloth right, even on a bad day."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "togar",
+       "down"
+      ]
+     ],
+     "shot": "Togar on Ruth's porch at dusk holding a covered pot of rice and fish, humming, his grin small.",
+     "cap": "Ruth sent Togar with food. Togar sings anyway. Slower.",
+     "say": [
+      [
+       "togar",
+       "Ompung says eat. I say eat. The whole of Samosir says eat."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "nico_lesson",
+        "rres": {
+         "nico": [
+          "win"
+         ]
+        }
+       },
+       "say": [
+        [
+         "togar",
+         "Nico won, first time in big water. Asked about you before the trophy. Eat."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_band"
+       },
+       "say": [
+        [
+         "togar",
+         "I don't want to know if the man at the stall planned this. Eat."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_bet"
+       },
+       "say": [
+        [
+         "togar",
+         "The money from the stall is gone. Fine. The rice is still here. Eat."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "say": [
+        [
+         "togar",
+         "Nico finished, you didn't. Next year it's the other way. Eat first."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "flat"
+      ]
+     ],
+     "shot": "Poltak on the porch steps of Ruth's house at dusk, a phone at his ear, frowning gently toward the camera.",
+     "say": [
+      [
+       "poltak",
+       "The family wants to know one thing: your knees. I said fine. Are they?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_marga_map"
+       },
+       "say": [
+        [
+         "poltak",
+         "Every cousin on the map has called about your knees. I said fine. Are they?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "hendra",
+       "down"
+      ]
+     ],
+     "cap": "Pak Hendra: \"My driver is bringing fruit. Don't argue. Rest.\"",
+     "v": [
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "cap": "Pak Hendra: \"I hope you are not hurt.\" He means it. Nothing more."
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"My doctor, my driver, my fruit. All yours. Rest.\""
+      },
+      {
+       "when": {
+        "flag": "tob_hendra_side"
+       },
+       "cap": "Pak Hendra: \"My workers asked about you first thing. Rest well.\""
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "b": 50
+     },
+     "fx": {
+      "flag": [
+       "tob_mended",
+       "tob_marga_ok"
+      ],
+      "b": 4
+     },
+     "r": "Sore hands, slow stitches. Poltak says the family has decided: the name is yours."
+    },
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "bx": 50
+     },
+     "fx": {
+      "flag": "tob_mended",
+      "b": 4
+     },
+     "r": "Sore hands, slow stitches. Ruth doesn't hurry you once."
+    },
+    {
+     "t": "Give it back to her, with an apology",
+     "tone": "sweet",
+     "fx": {
+      "t": 5,
+      "flag": "tob_returned"
+     },
+     "r": "Ruth takes it and holds your face in both hands instead of answering."
+    },
+    {
+     "t": "Offer to buy her a new one in town",
+     "fx": {
+      "t": -20,
+      "flag": "tob_bought"
+     },
+     "r": "Poltak translates, and doesn't soften it: \"This is not a shirt.\""
+    }
+   ]
+  },
+  {
+   "id": "tob_res_any",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "tob_res",
+   "at": "ruthhouse",
+   "title": "The ulos",
+   "scene": [
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "ruth",
+       "flat"
+      ]
+     ],
+     "shot": "Ruth alone on the porch of her carved house at dusk, a torn red-and-black ulos across her knees, looking out at the rice field.",
+     "cap": "Ruth is on the porch with the torn cloth across her knees. She was waiting."
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "flat"
+      ],
+      [
+       "ruth",
+       "flat"
+      ]
+     ],
+     "shot": "Poltak on the steps below Ruth's porch at dusk, translating, Ruth above him running a thumb along a torn edge of cloth.",
+     "say": [
+      [
+       "poltak",
+       "She says thread breaks and water breaks. Hands mend both."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tob_ulos_folded"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says you folded it right. Thread breaks, water breaks. Hands mend both."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "ruthhouse",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Poltak grins on the porch steps of Ruth's house at dusk, a phone in each hand, the lake far below.",
+     "say": [
+      [
+       "poltak",
+       "Your family is proud. Whatever happened out there. I checked."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "b": 50
+     },
+     "fx": {
+      "flag": [
+       "tob_mended",
+       "tob_marga_ok"
+      ],
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. Poltak says the family has decided: the name is yours."
+    },
+    {
+     "t": "Ask Ruth to show you how to mend it",
+     "tone": "honest",
+     "need": {
+      "bx": 50
+     },
+     "fx": {
+      "flag": "tob_mended",
+      "b": 4
+     },
+     "r": "Ruth guides your needle by lamplight. The seam holds."
+    },
+    {
+     "t": "Give it back to her, with an apology",
+     "tone": "sweet",
+     "fx": {
+      "t": 5,
+      "flag": "tob_returned"
+     },
+     "r": "Ruth takes it in both hands. That's the answer."
+    },
+    {
+     "t": "Offer to buy her a new one in town",
+     "fx": {
+      "t": -20,
+      "flag": "tob_bought"
+     },
+     "r": "Poltak translates, and doesn't soften it: \"This is not a shirt.\""
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "ruth_t_cards",
+   "k": "ruth",
+   "leg": "R7",
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "flag": [
+     "tob_photos_copy",
+     "tob_marga_ok"
+    ],
+    "noflag": "tob_con"
+   },
+   "text": "Poltak, for Ompung: the family's name at Havasu, or Dian's pictures. Choose one.",
+   "opts": [
+    {
+     "t": "\"The name. Tell her, the name.\"",
+     "fx": {
+      "card": "tob_card_marga",
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Dian's photographs.\"",
+     "fx": {
+      "card": "tob_card_photos"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruth_t_marga",
+   "k": "ruth",
+   "leg": "R7",
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "flag": "tob_marga_ok",
+    "noflag": [
+     "tob_photos_copy",
+     "tob_con"
+    ]
+   },
+   "text": "Poltak, for Ompung: Togar and the Batak crews shout your name at Havasu. Yes?",
+   "opts": [
+    {
+     "t": "\"Yes. Mauliate. Tell her mauliate.\"",
+     "fx": {
+      "card": "tob_card_marga",
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Tell her I'll carry it quietly.\"",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "tob_mended"
+   },
+   "x": "The mended ulos on your keepsake shelf. You can't find the seam. Ruth could.",
+   "card": {
+    "pic": "ulos",
+    "lines": [
+     "Ruth showed you how to mend it.",
+     "It travels folded, her way, to every start line."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "tob_returned"
+   },
+   "x": "A photo on Poltak's phone: the ulos back over Ruth's shoulder at church, mended.",
+   "card": {
+    "pic": "church",
+    "lines": [
+     "Ruth wears it to church again.",
+     "Poltak says she tells everyone who tore it, and who brought it home."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "tob_bought"
+   },
+   "x": "A parcel from Balige: the shop's new cloth, unopened, sent back. No note.",
+   "card": {
+    "pic": "ruthhouse",
+    "lines": [
+     "Ruth kept the torn one.",
+     "Poltak says she still mends it, a little at a time."
+    ]
+   }
+  },
+  {
+   "x": "A Christmas card in Batak script, with a translation in Poltak's hand.",
+   "card": {
+    "pic": "church",
+    "lines": [
+     "\"Thread and water both come home. So will you.\"",
+     "Signed with a small drawn cross, and Poltak's: \"She means it.\""
+    ]
+   }
+  }
+ ]
+}
