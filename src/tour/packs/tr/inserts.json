@@ -138,7 +138,7 @@
   "p": "An old diver's nose clip carved from turtle shell, resting on a weathered wooden table in bright sun."
  },
  "garland": {
-  "p": "A garland of marigolds and jasmine tied to the bow of a race ski on a sandy beach, the sea bright behind."
+  "p": "A fresh jasmine-and-marigold garland coiled on a weathered wooden spirit-house ledge at dawn."
  },
  "ulos": {
   "p": "A folded handwoven cloth in deep red, black and white resting on a cooler lid by a lake shore."
@@ -175,5 +175,23 @@
  },
  "whistle": {
   "p": "A lifeguard's plain whistle on a red cord coiled on a weathered tower rail at sunrise."
+ },
+ "granite": {
+  "p": "A smooth, rounded pink granite stone resting on a weathered wooden workbench in warm sun."
+ },
+ "ironshore": {
+  "p": "A small jagged piece of black ironshore rock resting on a sun-bleached wooden rail, the sea out of focus behind."
+ },
+ "slate": {
+  "p": "A diver's blank white plastic slate on a short cord with a grease pencil tied to it, lying on a boat's sun-bleached teak deck."
+ },
+ "chartlog": {
+  "p": "A leather-bound log open on a yacht's chart table at night, the pages blurred, the instruments' glow on them."
+ },
+ "wheelplate": {
+  "p": "A white race number plate with a blank face fixed above a yacht's wheel, the sea bright through the windscreen."
+ },
+ "sternlight": {
+  "p": "A yacht's white stern light, small and far out on a dark bay, going away."
  }
 }
