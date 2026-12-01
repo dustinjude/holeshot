@@ -82,7 +82,9 @@ function loadSave(){
   return null;
 }
 const save=()=>{if(S)store(KEY,JSON.stringify(S))};
-const mkp=k=>({b:5,t:50,cap:100,met:0,seen:-1,mood:"flat",sp:(P[k]&&P[k].sp0)||0,jl:0,wo:0,st:0,excl:0,hid:0,trav:0,taken:0,cx:-1,
+// A person who starts with history (people.json start:{b,t,hid}, e.g. an ex) starts from those meters instead.
+const st0=k=>(P[k]&&P[k].start)||{};
+const mkp=k=>({b:st0(k).b??5,t:st0(k).t??50,cap:100,met:0,seen:-1,mood:"flat",sp:(P[k]&&P[k].sp0)||0,jl:0,wo:0,st:0,excl:0,hid:st0(k).hid??0,trav:0,taken:0,cx:-1,
   bid:[0,0],lied:0,told:0,prom:null,ult:null,wait:null,cs:[],dv:[],gl:-1,chat:-1,know:0,mem:[],scar:0,epi:null});
 const pp=k=>S.pp[k]||(S.pp[k]=mkp(k));
 const log=t=>{S.log.unshift({d:S.dn,s:S.sl,x:String(t)});S.log.length=Math.min(S.log.length,60)};
@@ -575,6 +577,17 @@ function index(){
     for(const c of arr(l.calls))CALLS[c.id]=Object.assign({},c,{k:c.k||own});
     for(const t of arr(l.texts))TEXTS[t.id]=Object.assign({},t,{k:t.k||own})}
   if(EPI)for(const c in EPI.people||{})for(const k in EPI.people[c])EPIP[k]=EPI.people[c][k];
+  // Postcards (packs.mjs later): a town person's texts on a later leg, from epi.json, offered like any text.
+  for(const k in EPIP)for(const t of arr(EPIP[k].later))if(!TEXTS[t.id])TEXTS[t.id]=Object.assign({},t,{k,later:1});
+  laterGhosts();
+}
+// A postcard's sender whose pack is gone is put back in P from the carried record (name, casting, portraits), so the text
+// shows their name and face. Only for someone you met; like a keeper, they are never in town.
+function laterGhosts(){
+  if(!S)return;
+  for(const k in EPIP){const e=EPIP[k];if(!arr(e.later).length||P[k]||!S.pp[k]||!S.pp[k].met)continue;
+    const c=Object.keys((EPI&&EPI.people)||{}).find(c=>EPI.people[c][k]===e);
+    P[k]=Object.assign({},e.who||{},{id:k,c,away:1,art:{people:e.art}})}
 }
 // A follower out of their own town speaks and keeps hours from their follow block (tech 2.5, 4.4).
 const following=k=>!!(S&&S.pp[k]&&S.pp[k].trav&&P[k]&&P[k].c!==S.c&&EPIP[k]&&EPIP[k].follow);
@@ -669,6 +682,11 @@ const WHEN={
   // other people
   spo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].sp>=n), jlo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].jl>=n),
   woo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].wo>=n),
+  // Added 1 Dec 2026 (tech 2.7): another person's trust at least n ({rafael:40}), the condition twin of the tk effect.
+  tk:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].t>=n),
+  // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
+  // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
+  leakd:v=>{const hit=o=>S.sec.some(s=>s.via&&s.kind==="love"&&(o==null||s.o===o||(s.o==="*"&&s.k!==o)));return v===false?!hit():hit(v===true?null:v)},
   romany:v=>Object.values(S.pp).some(p=>inr(p.st,v)), romn:v=>claims().length>=v, romnx:v=>claims().length<=v,
   // the player and the world
   en:v=>S.en>=v, adr:v=>(S.adr>0)===v, sober:v=>!S.drunk===v, hung:v=>!!S.hung===v, lodge:v=>inr(S.lodge,v),
@@ -685,6 +703,10 @@ const WHEN={
   m1:v=>{const x=resNow().m1;return !!x&&(v.p==null||x.p>=v.p)&&(v.px==null||x.p<=v.px)},
   rm1:v=>{const x=(resNow().m1||{}).rv||{};return Object.entries(v).every(([o,q])=>x[o]!=null&&rng(x[o],q))},
   rdnf1:v=>arr(v).every(o=>arr((resNow().m1||{}).rdnf).includes(o)),
+  // ["nico","camille"]: this weekend's result has the first ahead of the second ("you" is the player). race.js (K5) fills
+  // resNow().rv with each rival's weekend place; until then, or with either place missing, it is false.
+  rr:v=>{const x=resNow();if(!x.done||!Array.isArray(v)||v.length!==2)return false;const at=o=>o==="you"?x.p:(x.rv||{})[o];
+    const a=at(v[0]),b=at(v[1]);return a!=null&&b!=null&&a<b},
   last:v=>tab().last>=v, lastx:v=>tab().last!=null&&tab().last<=v, lastdnf:v=>(tab().lastBand==="dnf")===v,
   ahead:v=>has(resNow().ahead,v), behind:v=>has(resNow().behind,v), mahead:v=>has(resNow().mahead,v), mbehind:v=>has(resNow().mbehind,v),
   contact:v=>has(resNow().contact,v), holeshot:v=>!!resNow().holeshot===v,
@@ -763,7 +785,11 @@ const FX={
   forfeit:()=>{S.forfeit=S.leg;note("The next moto is given up; race.js books it")},
   // money (K6 money.js)
   dirty:v=>{S.dirty=Math.max(0,S.dirty+v)},
-  debt:v=>{for(const [w,n] of Object.entries(v)){if(w==="boyd"){if(n==="favour")S.debt.fav++;else{S.debt.boyd=Math.max(0,S.debt.boyd+n);if(S.debt.since==null&&n>0)S.debt.since=S.dn}}else S.debt[w]=Math.max(0,(S.debt[w]||0)+n)}},
+  // {boyd:n} adds n dollars (negative pays down), {boyd:"favour"} a favour owed, {boyd:"clear"} clears the dollars and the
+  // favours owed to that person (Boyd's favours are S.debt.fav; anyone else's S.fav[w]). money.js (K6) keeps the same rule.
+  debt:v=>{for(const [w,n] of Object.entries(v)){
+    if(n==="clear"){if(w==="boyd"){S.debt.boyd=0;S.debt.fav=0;S.debt.since=null}else{S.debt[w]=0;if(S.fav)delete S.fav[w]}continue}
+    if(w==="boyd"){if(n==="favour")S.debt.fav++;else{S.debt.boyd=Math.max(0,S.debt.boyd+n);if(S.debt.since==null&&n>0)S.debt.since=S.dn}}else S.debt[w]=Math.max(0,(S.debt[w]||0)+n)}},
   roof:v=>{const n=Math.min(S.cash,v);S.cash-=n;S.roof+=n},
   claim:v=>{S.claims.push(v)},
   // the law (K6 law.js)
@@ -817,6 +843,9 @@ function tone0(k,tone){const q=P[k];if(!q||!q.tones||!tone)return;
 function choiceOf(k,c,title,after,pre){
   c=Object.assign({_k:k},c);
   if(c.heart&&!HOOK.heartOk(k,c))return null;
+  // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
+  // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
+  if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
   const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
   return [lab,()=>{
     // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
@@ -917,23 +946,46 @@ function beatPick(list,o={}){
 // The fixed beat at a slot of a leg, or null. stat (for "Skip to …") ignores conditions, so the label never depends on
 // what may change before then.
 const fixedBeat=(legId,wd,s,stat)=>beatPick(FIXED[legId+"|"+wd+"|"+s]||[],{stat})[0]||null;
-// A host's live parts: their panels are spliced in after the host's and their one choice joins the host's set.
+// A host's live parts: their panels are spliced in after the host's and their choices (up to two each) join the host's set.
 const partsOf=b=>[...(PARTS[b.id]||[]),...(b.var&&b.var!==b.id?PARTS[b.var]||[]:[])].filter(x=>!seenB(x)&&whenOk(x.k,x.when));
 // Plays a beat as a cutscene. o.done ends a fixed item; o.free means it uses no slot (a beat that came to you); otherwise
 // it uses the slot it was played in. The beat (its parts, and its var group) is marked seen once a choice is made.
 function playBeat(b,o={}){
   if(typeof b==="string")b=BEAT[b];if(!b)return;
+  // Cues this beat queues (fx cue) play right after it, back to back in the same slot, before its own ending (the slot
+  // passing, or a fixed item's done): no slot, recap or call comes between (the finale: hav_res cues hav_shore, which cues
+  // enddock). pend0 is what was waiting before, so only this beat's own cues are taken.
+  const pend0=new Set(S.pend);
   const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=b.hub?[]:partsOf(b);
   if(k)meet(k);
   const used=()=>{if(o.key&&S.bt[o.key]==null){S.bt[o.key]={d:S.dn,l:S.leg};S.owed={key:o.key,n:0,sleep:0}}
     if(S.bt[b.id]!=null&&seenB(b))return;markB(b.id);for(const x of parts)markB(x.id);
     if(b.var)for(const m of VARS[b.var]||[])if(S.bt[m.id]==null)markB(m.id);
-    if(b.cost)S.cash-=b.cost;if(b.fx)fxDo(k,b.fx)};
-  const after=()=>{if(o.done)o.done();else afterScene(o.free?0:1)};
+    if(b.cost)S.cash-=b.cost;if(b.fx)fxDo(k,b.fx);
+    // A part's own cost and fx apply as it plays, as its owner's (camille_camp sets camille_saw on the part).
+    for(const x of parts){if(x.cost)S.cash-=x.cost;if(x.fx)fxDo(P[x.k]?x.k:null,x.fx)}};
+  const fin=()=>{if(o.done)o.done();else afterScene(o.free?0:1)};
+  const after=()=>{const ids=[];S.pend=S.pend.filter(e=>{const m=/^beat:(.+)$/.exec(e);if(m&&!pend0.has(e)){ids.push(m[1]);return false}return true});cueChain(ids,fin)};
   const scene=[...arr(b.scene).map(pn=>Object.assign({_k:k},pn)),...parts.flatMap(x=>arr(x.scene).map(pn=>Object.assign({_k:x.k},pn)))];
-  const ch=[...choices(k,b.ch,t,after,used),...parts.flatMap(x=>choices(x.k,arr(x.ch).slice(0,1),t,after,used))];
+  const ch=[...choices(k,b.ch,t,after,used),...parts.flatMap(x=>choices(x.k,x.ch,t,after,used).slice(0,2))];
   cut(t,scene,ch.length?ch:[["Go on",()=>{used();after()}]],{src:b.id,k,summary:t});
 }
+// Plays cued beats one after another, then fin. A part never plays on its own; "enddock" is the End of the Dock.
+function cueChain(ids,fin){
+  if(!ids.length)return fin();
+  const id=ids.shift(),rest=()=>cueChain(ids,fin);
+  if(id==="enddock")return HOOK.enddock(rest);
+  const b=BEAT[id];
+  if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
+}
+// The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
+// from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims).
+HOOK.enddock=HOOK.enddock||(done=>{
+  if(S.bt.enddock!=null)return done();markB("enddock");
+  const ks=claims().filter(k=>dockOf(k).length).sort((a,b)=>{const x=pp(a),y=pp(b);return (y.b+y.t+(y.sp||0))-(x.b+x.t+(x.sp||0))});
+  const panels=[...arr(EPI&&EPI.endings&&EPI.endings.dock),...(ks[0]?dockOf(ks[0]).map(pn=>Object.assign({_k:ks[0]},pn)):[])];
+  cut("The End of the Dock",panels.length?panels:[{kind:"card",cap:"The end of the dock."}],[["Go on",done]],{src:"enddock"});
+});
 // A hub: the opening everyone sees, then a menu of its conversations (parts with in: the hub's id), one per slot it spans,
 // at most max. A missed conversation never happens.
 function hubOpen(b,done,key){
@@ -1052,6 +1104,7 @@ function playDate(k,d,pl){
 // saying yes is a promise, kept by going there that day, broken at dawn after it.
 function morning(){
   if(S.inbox.length>=3)return;
+  laterGhosts();
   const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
     &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)});
   if(!ids.length)return;
@@ -2176,11 +2229,813 @@ if(window.__tourTest)window.__tourRoad={packIn,packOut,guestAll,fetchPack,keepKe
 //@music (K6)
 //@sponsor (K6)
 //@tap (K6)
-//@cut (K4)
-//@ui (K4)
-//@phone (K4)
-//@map (K4)
-//@kinds (K4)
+// ---------- the cutscene player ----------
+// Joined into tour.js at //@cut (docs/tour/tech.md 4.11; GDD 8.1, 8.3). Every interaction plays here as full-screen panels:
+// a 3:4 picture above, the words below, the choices on the last panel. It replaces the kernel's stand-ins through HOOK.cut,
+// HOOK.draw, HOOK.shut and HOOK.isOpen, and keeps the kernel's queue: a panel is drawn through modal(), so anything asked
+// for while a scene is open waits until it is over, and nothing (a call, an event) interrupts it.
+//
+// The layout is laid out bottom up in tour.css: the Skip and backlog row (44), the choices (up to 3 × 52; on a panel without
+// choices the band keeps its height, empty, and a tap anywhere advances), the caption (52, two lines at 17), the name slate
+// (32), and the picture takes whatever height is left, full width, at most 587 (the whole 3:4 at 440 wide), cropped to
+// cover with the faces in the upper middle. The safe areas come from env(safe-area-inset-*). Nothing scrolls.
+//
+// A tap advances; holding fast-forwards at three panels a second; Skip jumps to the last panel and writes the scene's
+// summary to the backlog (choices are never skipped); there are no timers. S.cut = {src, i} keeps the scene and panel, so
+// the first scene played after a reload starts again on the panel it was on. A picture that arrives while its panel is
+// open dissolves in (HOOK.picLate, called by photo.js).
+//
+// Pictures: photo.js (P3) plugs in HOOK.artHas(key), HOOK.artMay(key), HOOK.artImg(key, cls) and HOOK.want(panel, i);
+// until then every panel shows its drawn stand-in from kinds.js.
+
+HOOK.artHas=HOOK.artHas||(()=>false);
+HOOK.artMay=HOOK.artMay||(()=>false);
+HOOK.artImg=HOOK.artImg||(()=>"");
+let SH=null,CUTBOOT=0,SHUT_T=0;
+const sheetEl=()=>$("sheet");
+HOOK.isOpen=()=>{const m=sheetEl();return !!m&&!m.hidden};
+HOOK.shut=()=>{const m=sheetEl();if(m&&!m.hidden){m.hidden=true;SHUT_T=performance.now()}};
+HOOK.draw=(t,x,ch,o)=>drawSheet(t,x,ch,o);
+HOOK.cut=(t,panels,end,o)=>playCut(t,panels,end,o||{});
+
+// The words of a panel, its variant chosen (tech 2.5 v) and tokens filled, as plain text: {cap, say:[[k, line]]}.
+function panelWords(pn,k){
+  pn=vary(pn,k);
+  return {cap:pn.cap!=null?HOOK.tok(pn.cap,k):"",say:arr(pn.say).map(([w,x])=>[w,HOOK.tok(x,k)])};
+}
+const sayName=w=>w==="you"?"You":whoName(w);
+
+function playCut(t,panels,end,o){
+  panels=arr(panels).filter(Boolean);
+  const fin=end&&end.length?end:[["Go on",0]],src=o.src||t;
+  if(!panels.length){modal(t,"",fin,o.lock);return}
+  // The first scene after a reload resumes on its panel when it is the scene the save was in.
+  let start=0;
+  if(!CUTBOOT){CUTBOOT=1;const c=S.cut;if(c&&c.src===src&&c.i>0&&c.i<panels.length)start=c.i}
+  if(HOOK.want)panels.forEach((p,i)=>HOOK.want(p,i));
+  const run=i=>{
+    const pn=panels[i],last=i===panels.length-1,k=pn._k||o.k||null;
+    S.cut={src,i};
+    const w=panelWords(pn,k);
+    const ch=last?fin.map(c=>[c[0],()=>{S.cut=null;c[1]&&c[1]()},c[2]]):[];
+    const po=Object.assign({},pn,{_w:w,_k:k,_cut:{i,n:panels.length,last,next:()=>run(i+1),
+      skip:()=>{if(o.summary)blog(o.summary);run(panels.length-1)}}});
+    modal(t,"",ch,i===start&&o.lock,po);
+  };
+  run(start);
+}
+
+// The picture of a panel, as {key, html, pend}: key names what is shown (so two panels of the same shot keep the same
+// picture and its push-in), pend the photograph still on its way.
+const pickKey=(v,ck)=>typeof v==="string"?v:v&&typeof v==="object"?v[ck]||null:null;
+function placePic(x,light){
+  const b=typeof HOOK.bg==="function"?HOOK.bg(x):null,p=b&&b.pic;
+  if(!p)return null;
+  if(typeof p==="string")return p;
+  return p[light]||(light==="dim"?p.night:null)||p.day||p.flat||null;
+}
+const DRAWN=new Set(["phone","ring","vc","black","card"]);
+function panelPic(pn){
+  const kind=pn.kind||"photo",light=lightOf(pn),ck=castKey(pn.who);
+  let pend="";
+  const tryKey=key=>{if(!key)return "";if(HOOK.artHas(key))return key;if(!pend&&HOOK.artMay(key))pend=key;return ""};
+  if(!DRAWN.has(kind)){
+    // a photo panel: its own picture for this casting, else this casting's establishing shot, else the place photo with
+    // face chips (S10); an insert, the kiss and the morning have their own keys; else the drawn stand-in
+    const own=tryKey(pickKey(pn.pic,ck))||tryKey(pickKey(pn.alt,ck))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
+    if(own)return {key:own,html:HOOK.artImg(own,"pic"),pend:"",chips:false};
+    if(kind==="photo"&&pn.bg&&pn.bg!=="black"){const pl=tryKey(placePic(pn.bg,light));
+      if(pl)return {key:pl,html:HOOK.artImg(pl,"pic"),pend,chips:true}}
+  }
+  const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"");
+  return {key,html:drawPanel(pn,light),pend,chips:kind==="photo"||kind==="pov"};
+}
+
+// Draws the sheet for one dialog: a cutscene panel (o is the panel) or a plain dialog (no o), both in the same layout.
+function drawSheet(t,x,ch,o){
+  const m=sheetEl();if(!m)return;
+  const pn=o||{bg:S&&S.at,who:[]},cu=pn._cut||null,kind=pn.kind||"photo";
+  const cont=!m.hidden||performance.now()-SHUT_T<120;
+  const pic=panelPic(pn);
+  const old=cont?m.querySelector(".cpic .layer:not(.old)"):null;
+  const who=arr(pn.who).filter(w=>w&&P[w[0]]),w=pn._w;
+  // the slate: the first speaker (or the caller, or whoever is in frame) with their mood, and the others as face chips
+  const sp=w&&w.say[0]?w.say[0][0]:kind==="ring"||kind==="vc"||kind==="phone"?who[0]&&who[0][0]:"";
+  const spm=(who.find(q=>q[0]===sp)||[])[1]||"flat";
+  // the others in frame go on the slate only when the picture does not already carry their chips
+  const others=pic.chips?[]:who.filter(q=>q[0]!==sp);
+  const slate=`<div class="slate"><b>${esc(sp?sayName(sp):"")}</b>${sp&&P[sp]?`<i class="mc" style="--mc:${MOODC[spm]||MOODC.flat}" title="${esc(spm)}"></i>`:""}`+
+    `<span class="sl-at">${esc(kind==="photo"&&pn.bg&&pn.bg!=="black"?placeName(pn.bg):"")}</span><span class="sl-who">${others.map(q=>faceStub(q[0],q[1],24)).join("")}</span></div>`;
+  let words="";
+  if(w){const t2=[];if(w.cap)t2.push(`<p class="cap">${esc(w.cap)}</p>`);
+    w.say.forEach(([k2,line],i)=>t2.push(`<p class="say${k2==="you"?" me":""}">${i&&k2!==sp?`<b>${esc(sayName(k2))}</b> `:""}${esc(line)}</p>`));words=t2.join("")}
+  else words=x||"";
+  if(pn.rows)words+=`<dl class="rows">${arr(pn.rows).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
+  const inPic=kind==="card"||kind==="black";
+  const chips=pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
+  const nch=ch.length;
+  m.className=`sheet cine full k-${kind}${nch>3?" many":""}`;
+  m.setAttribute("aria-label",t||"");
+  m.innerHTML=`<div class="cpic"${pic.pend?` data-pend="${esc(pic.pend)}"`:""}><h3 class="ttl">${esc(t)}</h3>${chips}${inPic?`<div class="words over">${words}</div>`:""}</div>`+
+    slate+`<div class="words cband">${inPic?"":words}</div>`+
+    `<div class="chs n${Math.min(nch,9)}">${ch.map((c,i)=>`<button type="button" class="ch${/♥/.test(c[0])?" heart":""}" data-ch="${i}"${c[2]?" disabled":""}>${esc(c[0])}</button>`).join("")}</div>`+
+    `<div class="row"><button type="button" class="lk" data-bl aria-label="Backlog">Backlog</button><span class="dots">${cu&&cu.n>1?`${cu.i+1} / ${cu.n}`:""}</span>`+
+    `<button type="button" class="lk" data-skip${cu&&!cu.last?"":" hidden"}>Skip</button><button type="button" class="nx" data-nx${cu&&!cu.last?"":" hidden"}>Next</button></div>`;
+  // the inPic words carry the text for card and black panels; the caption band keeps its height, empty
+  if(inPic)m.querySelector(".cband").setAttribute("aria-hidden","true");
+  const box=m.querySelector(".cpic");
+  // The same shot keeps its picture (and its push-in); a new shot dissolves in over the last one for 250 ms.
+  if(old&&old.dataset.key===pic.key)box.prepend(old);
+  else{const lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.dataset.key=pic.key;lay.innerHTML=pic.html;box.prepend(lay);
+    if(old){old.classList.add("old");box.prepend(old);setTimeout(()=>old.remove(),320)}}
+  SH={t,o:pn,cu,nch};
+  m.hidden=false;
+  if(w&&(w.cap||w.say.length))blog([...(w.cap?[w.cap]:[]),...w.say.map(([k2,l])=>sayName(k2)+": "+l)].join(" "));
+  if(kind==="ring")snd("ring");
+}
+
+// A picture made while its panel is open dissolves in over the drawing (tech 4.11, picLate).
+HOOK.picLate=key=>{
+  const m=sheetEl();if(!m||m.hidden)return;const c=m.querySelector(".cpic[data-pend]");
+  if(!c||c.dataset.pend!==key||!HOOK.artHas(key))return;
+  c.removeAttribute("data-pend");
+  const old=c.querySelector(".layer:not(.old)"),lay=document.createElement("div");
+  lay.className="layer in";lay.dataset.key=key;lay.innerHTML=HOOK.artImg(key,"pic");c.prepend(lay);
+  if(old){old.classList.add("old");c.prepend(old);setTimeout(()=>old.remove(),320)}
+};
+
+// ---------- input ----------
+// Advancing never goes through did1: turning a panel changes nothing but S.cut, and the queue must not run between
+// panels of one scene.
+const canNext=()=>!!(SH&&SH.cu&&!SH.cu.last&&HOOK.isOpen());
+function advance(){if(!canNext())return false;const f=SH.cu.next;HOOK.shut();f();save();return true}
+function skipScene(){if(!canNext())return;const f=SH.cu.skip;HOOK.shut();f();save()}
+const HOLD={t:0,iv:0,on:0,ate:0};
+function holdStop(){clearTimeout(HOLD.t);clearInterval(HOLD.iv);HOLD.t=HOLD.iv=0;if(HOLD.on){HOLD.on=0;HOLD.ate=1}}
+function holdStart(){
+  HOLD.on=1;advance();
+  HOLD.iv=setInterval(()=>{if(!advance())holdStop()},333);
+}
+function backlog(){
+  const m=sheetEl();if(!m)return;let b=m.querySelector(".blog");
+  if(b){b.remove();return}
+  b=document.createElement("div");b.className="blog";b.setAttribute("role","log");
+  b.innerHTML=`<p class="eyebrow">Backlog</p>${S.bl.slice(-40).map(l=>`<p>${esc(l)}</p>`).join("")||"<p>Nothing yet.</p>"}`;
+  m.appendChild(b);b.scrollTop=b.scrollHeight;
+}
+root.addEventListener("click",e=>{
+  const m=sheetEl();if(!m||m.hidden||!m.contains(e.target))return;
+  const t=e.target.closest("button");
+  if(t&&t.hasAttribute("data-nx")){advance();return}
+  if(t&&t.hasAttribute("data-skip")){skipScene();return}
+  if(t&&t.hasAttribute("data-bl")){backlog();return}
+  if(t)return;
+  if(m.querySelector(".blog")){m.querySelector(".blog").remove();return}
+  if(HOLD.ate){HOLD.ate=0;return}
+  advance();
+});
+// A sideways swipe on a panel whose only way on is one button (the morning recap's Go on) takes that button.
+let SWX=null;
+root.addEventListener("pointerdown",e=>{
+  const m=sheetEl();if(!m||m.hidden||!m.contains(e.target)||e.target.closest("button"))return;
+  SWX=SH&&SH.nch===1?e.clientX:null;
+  if(!canNext())return;
+  HOLD.ate=0;clearTimeout(HOLD.t);HOLD.t=setTimeout(holdStart,380);
+});
+for(const ev of ["pointerup","pointercancel"])root.addEventListener(ev,e=>{
+  clearTimeout(HOLD.t);HOLD.t=0;if(HOLD.on){clearInterval(HOLD.iv);HOLD.iv=0;HOLD.on=0;HOLD.ate=1}
+  if(ev==="pointerup"&&SWX!=null&&Math.abs(e.clientX-SWX)>70&&HOOK.isOpen()&&SH&&SH.nch===1){const b=sheetEl().querySelector("[data-ch]");if(b&&!b.disabled){HOLD.ate=1;b.click()}}
+  SWX=null;
+});
+window.addEventListener("keydown",e=>{
+  if(!HOOK.isOpen()||host.hidden)return;
+  if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){if(canNext()){e.preventDefault();advance()}}
+});
+// ---------- the screens ----------
+// Joined into tour.js at //@ui (docs/tour/tech.md 4.12; GDD 4.1, 9.1, 9.2). The story's screen: the top bar, five tabs
+// (Here, Map, Tour, People, You), "Skip to …" the next fixed beat, the Next line, the pop-ups after a tap, the morning
+// recap card and quiet sounds. It replaces the kernel's stand-in screen through HOOK.render and HOOK.toast, and the recap
+// through EV.recap. The map and the Tour route are map.js, the phone phone.js, the drawings kinds.js.
+//
+// The top bar shows the clock, cash and the phone from the start. Every other meter appears the first time it matters
+// (energy once the first slot has been spent, mood after the first race, the bag and the light bars when they first
+// fill, the description while the law has one), with one line saying what it is; S.seen1 records which have been
+// introduced, so each line is said once a season.
+//
+// Taps: the kernel's router (tour.js) runs data-x, data-a, data-go and data-who inside did1, so their effects pop up.
+// data-tab, data-app and the settings that change nothing in the story are handled here and only redraw.
+
+let TAB="here",INTRO=[];
+const TABS=[["here","Here"],["map","Map"],["tour","Tour"],["people","People"],["you","You"]];
+HOOK.render=()=>renderStory();
+HOOK.toast=list=>toastShow(list);
+
+// ---------- sounds ----------
+// Quiet synth blips: up and down for pop-ups, a soft ring for a call, a tick for a choice. Off with the switch in You
+// (tour.snd). Nothing plays before the first tap (browsers forbid it), and nothing breaks without Web Audio.
+let ACX=null;
+const sndOn=()=>load("tour.snd")!=="0";
+function snd(kind){
+  if(!sndOn())return;
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    ACX=ACX||new C();if(ACX.state==="suspended")ACX.resume();
+    const t0=ACX.currentTime,notes={up:[[660,0],[880,.08]],down:[[520,0],[392,.09]],tick:[[1200,0]],intro:[[523,0],[659,.08],[784,.16]],
+      ring:[[880,0],[740,.12],[880,.5],[740,.62]]}[kind]||[];
+    for(const [f,d] of notes){const o=ACX.createOscillator(),g=ACX.createGain();o.type=kind==="ring"?"triangle":"sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(kind==="tick"?.02:.05,t0+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.22);
+      o.connect(g).connect(ACX.destination);o.start(t0+d);o.stop(t0+d+.25)}
+  }catch(e){}
+}
+
+// ---------- pop-ups ----------
+// What a tap changed, as chips under the top bar that fade on their own; the meters' first lines go with them, longer.
+function toastShow(list){
+  const box=$("toasts");if(!box)return;
+  const items=[...INTRO.map(x=>({x,c:"intro"})),...arr(list).map(x=>({x,c:/[-−]\$?\d/.test(x)?"down":"up"}))];INTRO=[];
+  if(!items.length)return;
+  for(const it of items.slice(0,4)){
+    const el=document.createElement("p");el.className="toast "+it.c;el.textContent=it.x;box.appendChild(el);
+    setTimeout(()=>el.remove(),it.c==="intro"?6000:2800);
+  }
+  while(box.children.length>4)box.firstChild.remove();
+  snd(items.some(i=>i.c==="intro")?"intro":items.some(i=>i.c==="up")?"up":"down");
+}
+
+// ---------- the top bar ----------
+// Each meter after the first three: when it is on, the line that introduces it, and whether it stays once seen (energy
+// and mood) or shows only while it holds (the bag, the bars, the description).
+const METERS={
+  en:{on:()=>S.seen1.t0!=null&&now()>S.seen1.t0,keep:1,line:"Energy: every slot you spend costs some. Rest or sleep to get it back."},
+  mood:{on:()=>Object.values(S.res||{}).some(x=>x&&(x.done||x.m1)),keep:1,line:"Mood: how you are carrying the season. Results and people move it."},
+  bag:{on:()=>S.dirty>0,line:"The bag: dirty money. It spends, but it can't go in the bank."},
+  bars:{on:()=>lightBars()>0,line:"Blue light bars: how hard the law is looking for you here."},
+  desc:{on:()=>!!S.desc,line:"The description: the law knows your ski. It fades after a week with no witness."},
+};
+function metersSeen(){
+  if(S.seen1.t0==null)S.seen1.t0=now();
+  const on={};
+  for(const [k,m] of Object.entries(METERS)){const live=m.on();if(live&&S.seen1[k]==null){S.seen1[k]=S.dn;INTRO.push(m.line)}on[k]=S.seen1[k]!=null&&(m.keep||live)}
+  return on;
+}
+const moodWord=v=>v>=80?"Flying":v>=60?"Good":v>=40?"Steady":v>=20?"Low":"Rock bottom";
+function ring(v){const r=11,c=2*Math.PI*r,f=cl(v)/100;
+  return `<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="${r}" fill="none" stroke="#ffffff22" stroke-width="4"/><circle cx="14" cy="14" r="${r}" fill="none" stroke="${v<25?"#ff6b5a":"var(--accent)"}" stroke-width="4" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 14 14)" stroke-linecap="round"/></svg>`}
+function hudHTML(on){
+  const g=leg(),dl=raceAhead()?daysToLine():null,badge=phoneBadge();
+  const row2=[];
+  if(on.en)row2.push(`<span class="mt" id="energy" title="Energy">${ring(S.en)}<b>${Math.round(S.en)}</b></span>`);
+  if(on.mood)row2.push(`<span class="mt" id="mood" title="Mood">${esc(moodWord(S.mood))}</span>`);
+  if(on.bag)row2.push(`<span class="mt bag" id="bag" title="Dirty money">Bag ${esc($$(S.dirty))}</span>`);
+  if(on.bars){const n=lightBars();row2.push(`<span class="mt" id="bars" title="${n} light bar${n>1?"s":""}">${Array.from({length:5},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>`)}
+  if(on.desc)row2.push(`<button type="button" class="mt dsc" id="desc" data-x="${xa(()=>descTell())}">Described</button>`);
+  return `<div class="hr1"><div class="clk" id="clock"><b>${esc(clockLine())}</b>${dl!=null?`<span>${dl===0?"Race day":dl===1?"1 day to the line":dl+" days to the line"}${g&&g.kind!=="race"?" · "+esc(nextTownName()):""}</span>`:""}</div>`+
+    `<span class="cash" id="cash">${esc($$(S.cash))}</span><button type="button" class="phb" id="phone" data-app="" aria-label="Phone${badge?", "+badge+" new":""}">${PHONE_ICON}${badge?`<i class="badge">${badge}</i>`:""}</button></div>`+
+    (row2.length?`<div class="hr2">${row2.join("")}</div>`:"");
+}
+const PHONE_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const raceAhead=()=>legs().slice(S.li).some(g=>g.kind==="race");
+function nextTownName(){const n=legs().slice(S.li+1).find(g=>g.kind==="race");return n?townName(n.c):""}
+function descTell(){const d=S.desc||{};log("The law has a description of "+descText()+(d.by?", from "+d.by:"")+".")}
+
+// The kernel's action table (data-x): each render starts it afresh.
+const xa=fn=>(XA.push(fn),XA.length-1);
+
+// ---------- the Next line ----------
+// goals() is worked out once a render (GL): the single most pressing thing, after the days to the line.
+function goals(){
+  const out=[],add=(p,x,at)=>out.push({p,x,at});
+  for(let i=S.sl;i<SL().length;i++){const it=fixedAt(wdNow(),i);if(it&&it.kind!=="hub"){add(9,(i===S.sl?"Now":slotName(i))+": "+fixedLabel(it));break}}
+  for(const p of S.prom)if(!p.kept){const today=Math.floor(p.due/SL().length)===S.dn;add(today?8.5:6,"You promised "+whoName(p.k)+" "+(p.what||"to be there")+(today?" today":""),p.at&&HOOK.resolve(p.at));}
+  if(S.pend.some(e=>e.startsWith("call:")))add(8,"A call is waiting");
+  if(S.inbox.length){const t=TEXTS[S.inbox[0].id];add(7,"A text from "+whoName(t&&t.k)+" is waiting")}
+  const vm=(S.clog||[]).find(c=>c.vm&&!c.heard);if(vm)add(5,"Voicemail from "+whoName(vm.k));
+  if(S.debt&&S.debt.boyd>0)add(4,"You owe Boyd "+$$(S.debt.boyd));
+  for(const [k,f] of Object.entries(S.fly||{}))if(f&&f.leg===S.leg&&f.from>=S.dn)add(6,whoName(k)+" flies in "+(f.from===S.dn?"today":DOW[dow(f.from)]));
+  for(const id in L)if(id!==S.at){const a=placeActs(id).find(x=>x.id&&x.hot>=2&&x.ok);if(a){add(5,a.label+" at "+L[id].n,id);break}}
+  return out.sort((a,b)=>b.p-a.p);
+}
+const goalsNow=()=>GL||(GL=goals());
+function nextLine(){
+  const g=goalsNow()[0],nf=nextFixed(),dl=raceAhead()?daysToLine():null,parts=[];
+  if(dl!=null)parts.push(dl===0?"Race day":dl+(dl===1?" day":" days")+" to the line");
+  if(g)parts.push(g.x);else if(nf)parts.push("Next: "+nf.label);
+  return parts.join(" · ");
+}
+
+// ---------- the screen ----------
+function renderStory(){
+  const v=$("kview");if(!v||!S)return;
+  XA=[];AA=[];
+  const on=metersSeen();
+  $("hud").innerHTML=hudHTML(on);
+  for(const b of root.querySelectorAll("#tabs [data-tab]")){const cur=b.dataset.tab===TAB;b.classList.toggle("on",cur);if(cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+  v.dataset.tab=TAB;
+  sceneSync(TAB==="here");
+  const tv=$("tabv");
+  tv.innerHTML=TAB==="map"?mapView():TAB==="tour"?tourView():TAB==="people"?peopleView():TAB==="you"?youView():hereView();
+  phoneSync();
+  if(INTRO.length)toastShow([]);
+}
+// The place's picture on Here stays on the page while the rest is rebuilt, so one place dissolves into the next.
+function sceneSync(show){
+  const sc=$("scene");if(!sc)return;sc.hidden=!show;if(!show)return;
+  const light=lightOf({}),key=S.at+":"+light+":"+(placePic(S.at,light)&&HOOK.artHas(placePic(S.at,light))?"p":"d");
+  const here=HOOK.present(S.at);
+  if(sc.dataset.key!==key){
+    const pk=placePic(S.at,light),html=pk&&HOOK.artHas(pk)?HOOK.artImg(pk,"pic"):drawBg(S.at,light);
+    const old=sc.querySelector(".layer"),lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.innerHTML=html;
+    sc.querySelector(".lays").appendChild(lay);if(old){old.classList.add("old");setTimeout(()=>old.remove(),320)}
+    sc.dataset.key=key;
+  }
+  sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p><div class="here-faces">${here.map(k=>
+    `<button type="button" class="fc" data-who="${esc(k)}" aria-label="Talk to ${esc(P[k].n)}">${faceStub(k,pp(k).mood,52)}<b>${esc(P[k].n)}</b></button>`).join("")}</div>`;
+}
+function hereView(){
+  const h=[];
+  if(S.over)return `<p class="lede">The season is over.</p>`;
+  if(BUSY)return `<p class="next" id="next">On the way…</p>`;
+  const nf=nextFixed();
+  h.push(`<p class="next" id="next">${esc(nextLine())}</p>`);
+  h.push(`<div id="log">${S.log[0]?`<p>${esc(S.log[0].x)}</p>`:""}</div>`);
+  const wait=[];
+  for(const m of S.inbox){const tx=TEXTS[m.id];if(!tx)continue;const k=tx.k;
+    wait.push(`<button type="button" class="row-b msg" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(k))}">${P[k]?faceStub(k,"flat",30):""}<span>Text from ${esc(whoName(k))}</span></button>`)}
+  if(wait.length)h.push(`<div class="waits">${wait.join("")}</div>`);
+  const acts=placeActs(S.at);
+  const btn=(lab,attr,sub,dis,cls="")=>`<button type="button" class="act${cls}" ${attr} aria-label="${esc(lab)}"${dis?" disabled":""}><span>${esc(lab)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
+  const list=[];
+  for(const a of acts){AA.push(a);list.push(btn(a.label+(a.sub?" · "+a.sub:""),`data-a="${AA.length-1}"`,"1 slot",!a.ok,a.hot>=2?" hot":""))}
+  list.push(btn("Rest",`data-x="${xa(()=>rest())}"`,"1 slot · energy back"));
+  h.push(`<div class="acts">${list.join("")}</div>`);
+  if(nf)h.push(`<button type="button" class="skipto" id="skipto" data-x="${xa(()=>skipTo())}" aria-label="Skip to ${esc(nf.label)}"><span>Skip to ${esc(nf.label)}</span><small>${esc(skipWhen(nf))}</small></button>`);
+  return h.join("");
+}
+function skipWhen(nf){const d=nf.dn-S.dn;return (d===0?"Today":d===1?"Tomorrow":DOW[dow(nf.dn)])+" "+slotName(nf.sl).toLowerCase()+" · free slots pass as rest"}
+
+// ---------- People ----------
+// Everyone you have met, grouped: in this town, on tour, Miami, earlier stops. Bond and trust as numbers, spark only as
+// a tell, the state, where they are now, and their clock.
+function peopleView(){
+  const ks=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met);
+  if(!ks.length)return `<p class="lede">Nobody yet. Talk to whoever is around.</p>`;
+  const grp={here:[],tour:[],mia:[],away:[]};
+  for(const k of ks){const q=P[k];
+    if(q.c==="tr"||S.pp[k].trav)grp.tour.push(k);else if(q.c===S.c)grp.here.push(k);else if(q.c==="mia")grp.mia.push(k);else grp.away.push(k)}
+  const names={here:"In "+(CITY0.n||"town"),tour:"On tour",mia:"Miami",away:"Earlier stops"};
+  return Object.entries(grp).filter(([,l])=>l.length).map(([g,l])=>`<h2 class="gh">${esc(names[g])}</h2><div class="cards">${l.sort((a,b)=>pp(b).b-pp(a).b).map(personRow).join("")}</div>`).join("");
+}
+function personRow(k){
+  const c=typeof personCard==="function"?personCard(k):{k,n:P[k].n,b:Math.round(pp(k).b),t:Math.round(pp(k).t),at:HOOK.where(k)},p=pp(k);
+  const at=c.at,clock=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2?(S.dn-p.cx)+" days since you talked":"";
+  const talk=at&&at===S.at?`<button type="button" class="mini" data-who="${esc(k)}" aria-label="Talk to ${esc(c.n)}">Talk</button>`:"";
+  return `<div class="pc" data-person="${esc(k)}">${faceStub(k,p.mood,46)}<div class="pc-t"><b>${esc(c.n)}</b>`+
+    `<span>Bond ${c.b} · Trust ${c.t}${c.state?" · "+esc(c.state):""}</span>${c.tell?`<span class="tell">${esc(c.tell)}</span>`:""}`+
+    `<span class="pc-at">${at?esc(placeName(at)):HOOK.inTown(k)?"Around":"Not in town"}${clock?" · "+esc(clock):""}</span></div>${talk}</div>`;
+}
+
+// ---------- You ----------
+const SKN={ride:"Riding",wrench:"Wrenching",charm:"Charm",fit:"Fitness",flow:"Flow"};
+function youView(){
+  const h=[],row=(a,b)=>`<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+  const me=S.me||{};
+  h.push(`<div class="card"><p class="eyebrow">${esc([me.first,me.last].filter(Boolean).join(" "))} · #${esc(me.num)}</p>`);
+  if(S.roof>0)h.push(row("The roof",$$(S.roof)));
+  if(S.debt&&S.debt.boyd>0)h.push(row("Owed to Boyd",$$(S.debt.boyd)));
+  h.push(row("Clean money",$$(S.cash)));
+  if(S.seen1.bag!=null)h.push(row("Dirty money",$$(S.dirty)));
+  const wash=Object.values(S.wash||{}).reduce((a,v)=>a+(+v||0),0);if(wash)h.push(row("Washing",$$(wash)));
+  if(S.credit)h.push(row("On credit",$$(S.credit)));
+  if(S.bay7Due)h.push(row("Bay 7 rent owed",$$(S.bay7Due)));
+  h.push(`</div><div class="card"><p class="eyebrow">Skills</p>`);
+  for(const [s,n] of Object.entries(SKN)){const l=lvl(s);h.push(`<div class="kv"><span>${n}</span><b>${"●".repeat(l)}${"○".repeat(5-l)}</b></div>`)}
+  h.push(`</div>`);
+  const sp=Object.keys(S.spon||{}).filter(k=>S.spon[k]);
+  if(sp.length)h.push(`<div class="card"><p class="eyebrow">Sponsors</p>${sp.map(k=>row(k.toUpperCase(),"Signed")).join("")}</div>`);
+  if(arr(S.cards).length)h.push(`<div class="card"><p class="eyebrow">Cards you hold</p>${arr(S.cards).map(c=>`<p class="li">${esc(String(c).replace(/^[a-z]+_/,"").replace(/_/g," "))}</p>`).join("")}</div>`);
+  const sec=arr(S.sec).filter(s=>!s.done&&!s.out);
+  if(sec.length)h.push(`<div class="card"><p class="eyebrow">Secrets</p>${sec.map(s=>{const tell=Object.keys(P).filter(x=>x!==s.k&&x!==s.o&&P[x]&&((P[x].ties||{})[s.k]||(P[s.k]&&(P[s.k].ties||{})[x]))).slice(0,4);
+    return `<div class="kv"><span>${esc(s.kind==="crime"?"A job":"You and "+whoName(s.k))}</span><span class="sl-who">${tell.map(x=>faceStub(x,"flat",22)).join("")}</span></div>`}).join("")}</div>`);
+  if(arr(S.keeps).length)h.push(`<div class="card"><p class="eyebrow">Keepsakes</p>${arr(S.keeps).map(x=>`<p class="li">${esc(x)}</p>`).join("")}</div>`);
+  if(S.seen1.case!=null&&S.case)h.push(`<div class="card"><p class="eyebrow">The case</p>${row("How far it has got",S.case+" of 100")}</div>`);
+  const photos=load("tour.photo")!=="0",eye=me.eye||"everyone";
+  h.push(`<div class="card"><p class="eyebrow">Settings</p>`+
+    `<div class="kv"><span>Pictures</span><button type="button" class="mini" data-set="photo">${photos?"Photos":"Drawn"}</button></div>`+
+    `<div class="kv"><span>Sound</span><button type="button" class="mini" data-set="snd">${sndOn()?"On":"Off"}</button></div>`+
+    `<div class="kv"><span>Who catches your eye</span></div><div class="seg">${[["men","Men"],["women","Women"],["everyone","Everyone"]].map(([v,l])=>
+      `<button type="button" class="${v===eye?"on":""}" data-eye="${v}" aria-pressed="${v===eye}">${l}</button>`).join("")}</div>`+
+    `<p class="fine">This sets who flirts back. People you have already met stay as they are.</p></div>`);
+  h.push(`<button type="button" class="go" data-free>Free play</button>`);
+  h.push(`<button type="button" class="alt" data-x="${xa(newSeason)}">New season</button>`);
+  return h.join("");
+}
+function newSeason(){
+  modal("New season","<p>Start the season again from day one? This life is gone for good.</p>",[["Start over",()=>{
+    setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()},0)}],["Keep playing",0]],1);
+}
+
+// ---------- the morning recap ----------
+// One card, the place you woke in behind it: yesterday's money and heat, who moved, the radio in Miami, today's fixed
+// slots. A swipe or a tap on Go on puts it away.
+EV.recap=()=>{
+  const a=S.d0||snap(),b=snap(),d=deltas(a,b);S.d0=b;
+  const rows=[],money=d.filter(x=>/^(Cash|Dirty)/.test(x)),heat=d.filter(x=>/^Heat/.test(x)),ppl=d.filter(x=>/ (bond|trust) /.test(x));
+  rows.push(["Money",money.length?money.join(", "):"No change"]);
+  if(heat.length||S.heat)rows.push(["Heat",heat.length?heat.join(", "):"Quiet"]);
+  if(ppl.length)rows.push(["People",ppl.slice(0,3).join(", ")+(ppl.length>3?" and more":"")]);
+  const radio=S.c==="mia"?arr(PK.mia&&PK.mia.radio).filter(x=>whenOk(null,x.when)):[];
+  if(radio.length)rows.push(["The radio",pick(radio).line]);
+  const today=[];
+  for(let i=0;i<SL().length;i++){const it=fixedAt(wdNow(),i);if(it&&it.kind!=="hub")today.push(slotName(i)+": "+fixedLabel(it))}
+  rows.push(["Today",today.length?today.join("; "):"Free. Your call."]);
+  cut(DOW[dow()]+" morning",[{kind:"card",bg:S.at,light:"day",rows}],[["Go on",0]],{src:"recap"});
+};
+
+// ---------- taps that only redraw ----------
+// Tabs, the eye setting, the switches. Capture phase for data-go, so the map hands over to Here before the move redraws.
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.go!=null&&!HOOK.isOpen())TAB="here";
+},true);
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||HOOK.isOpen()||!S)return;
+  if(t.dataset.tab){TAB=t.dataset.tab;snd("tick");render();$("main").scrollTop=0;return}
+  if(t.hasAttribute("data-free"))return CITY.leave();
+  if(t.dataset.eye){S.me.eye=t.dataset.eye;render();return}
+  if(t.dataset.set==="photo"){store("tour.photo",load("tour.photo")==="0"?"1":"0");if(HOOK.photoSwitch)HOOK.photoSwitch();render();return}
+  if(t.dataset.set==="snd"){store("tour.snd",sndOn()?"0":"1");render();snd("tick");return}
+});
+// ---------- the phone ----------
+// Joined into tour.js at //@phone (docs/tour/tech.md 4.12; GDD 9.3). The phone button in the top bar opens it over the
+// screen: Messages, Calls, Feed, Radio, Bank, and, once they matter, the Burner (after anything from Boyd) and Lionel (at
+// two or more light bars). Using it takes no slot. Reading a text plays it as a phone panel (folk.js showText).
+//
+// Calls ring through the cutscene player. They are queued at the start of a slot (folk.js callsDue) and the queue only
+// runs while no scene is open, so a call never rings in the middle of a scene: it rings at the slot's start, or when the
+// scene there is over. EV.call is replaced here so each call is logged (S.clog): answered, declined, or "Can't talk".
+// A call you did not answer leaves a voicemail when it had something to say, which Calls plays later (words only: no
+// choice, no effect).
+
+let PHAPP=null;
+const clog=()=>S.clog||(S.clog=[]);
+const burnerOn=()=>!!(S.debt&&(S.debt.boyd>0||S.debt.fav))||Object.keys(S.f).some(f=>/^mia_boyd/.test(f))||S.dirty>0;
+const lionelOn=()=>lightBars()>=2;
+const phoneBadge=()=>S.inbox.length+clog().filter(c=>c.vm&&!c.heard).length;
+const APPS=()=>[["messages","Messages",S.inbox.length],["calls","Calls",clog().filter(c=>c.vm&&!c.heard).length],["feed","Feed",0],["radio","Radio",0],["bank","Bank",0],
+  ...(burnerOn()?[["burner","Burner",0]]:[]),...(lionelOn()?[["lionel","Lionel",0]]:[])];
+
+function ringK(id){
+  const c=CALLS[id];if(!c||S.bt[id]!=null)return;
+  const k=c.k,n=P[k]?P[k].n:"Unknown number",p=P[k]?pp(k):null;
+  if(p&&c.bid)p.bid[0]++;
+  const rec=st=>{const said=arr(c.scene).some(x=>x.kind!=="ring"&&(x.say||x.cap));clog().unshift({id,k,d:S.dn,s:S.sl,st,vm:st!=="ans"&&said?1:0,heard:0});S.clog.length=Math.min(S.clog.length,30)};
+  const ans=()=>{rec("ans");markB(id);if(p){meet(k);p.cx=S.dn;if(c.bid)p.bid[1]++}
+    // every call is on video with your camera off: a panel with neither a kind nor a shot of its own is a vc panel
+    const sc=arr(c.scene).filter(x=>x.kind!=="ring").map(pn=>Object.assign({_k:k},pn,pn.kind||pn.shot?{}:{kind:"vc"})),ch=choices(k,c.ch,n);
+    cut(n,sc,ch.length?ch:[["Hang up",0]],{src:id,k})};
+  cut("Call from "+n,[{kind:"ring",who:[[k,"flat"]],cap:n+" is calling."}],[["Answer",ans],
+    ["Decline",()=>{rec("dec");markB(id);if(p)p.mood=p.mood==="up"?"flat":p.mood}],
+    ["Can't talk",()=>{rec("cant");markB(id);log("You let "+n+" know you can't talk.")}]],{src:id,k});
+}
+EV.call=id=>ringK(id);
+function voicemail(i){
+  const r=clog()[i];if(!r)return;const c=CALLS[r.id];r.heard=1;
+  const n=whoName(r.k),sc=arr(c&&c.scene).filter(x=>x.kind!=="ring").map(pn=>Object.assign({_k:r.k},pn,{kind:"vc"}));
+  cut("Voicemail · "+n,sc.length?sc:[{kind:"black",cap:"(No message.)"}],[["Done",0]],{src:"vm:"+r.id,k:r.k});
+}
+
+// The overlay is drawn with the screen (renderStory), so its data-x actions share the screen's action table.
+function phoneSync(){
+  const v=$("phonev");if(!v)return;
+  v.hidden=PHAPP==null;if(PHAPP==null){v.innerHTML="";return}
+  const app=APPS().find(a=>a[0]===PHAPP),head=`<div class="ph-h"><button type="button" class="lk" data-app="${PHAPP?"":"close"}" aria-label="${PHAPP?"Back":"Close the phone"}">${PHAPP?"‹ Back":"Close"}</button>`+
+    `<b>${esc(app?app[1]:slotName(S.sl))}</b><span>${esc(DOW[dow()])}</span></div>`;
+  let body="";
+  if(!PHAPP||!app)body=`<div class="apps">${APPS().map(([id,lab,nb])=>`<button type="button" class="app a-${id}" data-app="${id}"><i>${esc(lab[0])}</i><span>${esc(lab)}</span>${nb?`<em class="badge">${nb}</em>`:""}</button>`).join("")}</div>`;
+  else body=({messages:appMessages,calls:appCalls,feed:appFeed,radio:appRadio,bank:appBank,burner:appBurner,lionel:appLionel}[PHAPP]||(()=>""))();
+  v.innerHTML=`<div class="phone" role="dialog" aria-label="Phone">${head}<div class="ph-b">${body}</div></div>`;
+}
+const li=(a,b,attr="")=>`<div class="pl-r"${attr}><span>${a}</span>${b!=null?`<b>${b}</b>`:""}</div>`;
+function appMessages(){
+  const h=[];
+  for(const m of S.inbox){const t=TEXTS[m.id];if(!t)continue;
+    h.push(`<button type="button" class="row-b msg new" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(t.k))}">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></button>`)}
+  const old=Object.keys(TEXTS).filter(id=>S.bt[id]!=null).sort((a,b)=>(S.bt[b].d||0)-(S.bt[a].d||0)).slice(0,20);
+  for(const id of old){const t=TEXTS[id];h.push(`<div class="row-b msg">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></div>`)}
+  return h.join("")||`<p class="fine">No messages.</p>`;
+}
+function appCalls(){
+  const L2={ans:"Answered",dec:"Declined",cant:"Can't talk"};
+  return clog().map((r,i)=>`<div class="pl-r">${P[r.k]?faceStub(r.k,"flat",30):""}<span><b>${esc(whoName(r.k))}</b>${esc(DOW[dow(r.d)]+" "+slotName(r.s).toLowerCase()+" · "+L2[r.st])}</span>`+
+    (r.vm?`<button type="button" class="mini${r.heard?"":" hot"}" data-x="${xa(()=>voicemail(i))}">Voicemail</button>`:"")+`</div>`).join("")||`<p class="fine">No calls yet.</p>`;
+}
+function appFeed(){
+  const h=[li("Followers",esc(Math.round(S.fol).toLocaleString("en-US")))];
+  for(const c of arr(S.clips).slice(0,10))h.push(li(esc(c.t||c.x||"A clip"),c.v!=null?esc(c.v):null));
+  for(const p of arr(S.press).slice(0,10))h.push(`<p class="li">${esc(typeof p==="string"?p:p.x||p.t||"")}</p>`);
+  return h.join("")+(arr(S.clips).length||arr(S.press).length?"":`<p class="fine">Post a clip after a ride and it lands here.</p>`);
+}
+function appRadio(){
+  const lines=[...arr(S.news).slice(0,6).map(x=>typeof x==="string"?x:x.x||""),...(S.c==="mia"?arr(PK.mia&&PK.mia.radio).filter(x=>whenOk(null,x.when)).slice(0,4).map(x=>x.line):[])].filter(Boolean);
+  return `<p class="eyebrow">The Morning Tide</p>`+(lines.map(x=>`<p class="li">${esc(HOOK.tok(x))}</p>`).join("")||`<p class="fine">Static. The show is on in Miami.</p>`);
+}
+function appBank(){
+  const h=[li("Clean",esc($$(S.cash)))];
+  if(S.credit)h.push(li("On credit",esc($$(S.credit))));
+  if(S.bay7Due)h.push(li("Bay 7 rent owed",esc($$(S.bay7Due))));
+  for(const c of arr(S.claims))h.push(li(esc(c.t||c.id||"A claim"),c.amt!=null?esc($$(c.amt)):"Open"));
+  for(const k of Object.keys(S.spon||{}).filter(k=>S.spon[k]))h.push(li(esc(k.toUpperCase()),"Sponsor"));
+  return h.join("");
+}
+function appBurner(){
+  const h=[];
+  if(S.dirty>0)h.push(li("The bag",esc($$(S.dirty))));
+  if(S.debt&&S.debt.boyd>0)h.push(li("Owed to Boyd",esc($$(S.debt.boyd))));
+  if(S.debt&&S.debt.fav)h.push(li("A favour owed","Boyd"));
+  if(S.band)h.push(li("A band is open",esc((S.band.lo||"?")+"–"+(S.band.hi||"?"))));
+  return h.join("")||`<p class="fine">Nothing on it. Keep it that way.</p>`;
+}
+function appLionel(){
+  return `<p class="li">Lionel. Lawyer. Picks up on the second ring.</p>`+
+    (HOOK.lionel?`<button type="button" class="go" data-x="${xa(()=>HOOK.lionel())}">Call Lionel</button>`:`<p class="fine">He'll call you if it comes to that.</p>`);
+}
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||t.dataset.app==null||!S)return;
+  if(HOOK.isOpen())return;
+  PHAPP=t.dataset.app==="close"?null:t.dataset.app;
+  if(t.id==="phone")PHAPP="";
+  snd("tick");render();
+});
+// ---------- the map and the Tour route ----------
+// Joined into tour.js at //@map (docs/tour/tech.md 4.12; GDD 9.2). The Map tab draws the town from its city.json map spec
+// (400 wide, h tall: water and land shapes, each place at its map:[x, y]), with the faces of who is at each place this
+// slot, a marker where a beat waits, and patrol markers at two or more light bars in Miami and the US towns. A place
+// without map coordinates is laid out on the spec's grid (cols and rows), or on a plain grid when there is no spec.
+// Tapping a place moves you there (the kernel's go, through data-go) and switches to Here.
+// The Tour tab is the season as a vertical route of legs with your results, the standings, the rivals' cards and the next
+// round; race.js and rivals.js (K5) fill in what they own (S.tab, S.rv), and until then the tab says what is still to come.
+
+// Real towns by pack code, for legs whose pack is not loaded yet.
+const TOWNS={mia:"Miami",doh:"Doha",pat:"Pattaya",cay:"Grand Cayman",dab:"Daytona Beach",olb:"Olbia",gyr:"Győr",tob:"Lake Toba",hav:"Lake Havasu"};
+const townName=c=>((PK[c]||{}).city||{}).n||TOWNS[c]||String(c||"").toUpperCase();
+
+function mapSpots(){
+  const M=CITY0.map||{},ids=Object.keys(L),W=400,H=M.h||Math.max(360,Math.ceil(ids.length/3)*140);
+  const cols=arr(M.cols).length>1?M.cols:[0,133,267,400],rows=arr(M.rows).length?M.rows:Array.from({length:Math.ceil(ids.length/3)},(_,i)=>70+i*130);
+  const free=[];for(const y of rows)for(let c=0;c<cols.length-1;c++)free.push([(cols[c]+cols[c+1])/2,y]);
+  const used=new Set(ids.filter(id=>Array.isArray(L[id].map)).map(id=>L[id].map.join(",")));
+  let fi=0;const spot={};
+  for(const id of ids){
+    if(Array.isArray(L[id].map)){spot[id]=L[id].map;continue}
+    while(fi<free.length&&used.has(free[fi].join(",")))fi++;
+    spot[id]=free[fi++]||[60+(fi%3)*140,60+Math.floor(fi/3)*130];
+  }
+  return {W,H,spot,M};
+}
+function mapView(){
+  const {W,H,spot,M}=mapSpots(),n=lightOf({})==="night";
+  const shapes=arr(M.water).map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="10" class="wtr"/>`).join("")+
+    arr(M.land).map(p=>Array.isArray(p[0])?`<polygon points="${p.map(q=>q.join(",")).join(" ")}" class="lnd"/>`:`<rect x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" class="lnd"/>`).join("");
+  // roads: a line from each place to the next, so the town reads as one place
+  const ids=Object.keys(L);
+  const roads=ids.slice(1).map((id,i)=>{const a=spot[ids[i]],b=spot[id];return `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}"/>`}).join("");
+  const patrol=lightBars()>=2&&(S.c==="mia"||isUS(S.c))?patrols(spot):"";
+  const waits=new Set(ids.filter(id=>id!==S.at&&placeActs(id).some(a=>a.id&&a.hot>=2)));
+  const pins=ids.map(id=>{const [x,y]=spot[id],ppl=HOOK.present(id),me=id===S.at;
+    const lab=me?"You are here: "+L[id].n:"Go to "+L[id].n;
+    return `<button type="button" class="pin${me?" me":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(2)}%">`+
+      `<i class="dot"></i><span class="pn">${esc(L[id].n)}</span>${ppl.length?`<span class="pf">${ppl.slice(0,3).map(k=>faceStub(k,pp(k).mood,22)).join("")}${ppl.length>3?`<em>+${ppl.length-3}</em>`:""}</span>`:""}</button>`}).join("");
+  return `<p class="eyebrow">${esc(townName(S.c))} · ${esc(slotName(S.sl))}</p><div class="map${n?" night":""}" id="map" style="aspect-ratio:${W}/${H}">`+
+    `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" class="bgm"/>${shapes}<g class="rd">${roads}</g>${patrol}</svg>${pins}</div>`+
+    `<p class="fine">Moving takes no time. Who is where changes with the hour.</p>`;
+}
+// Patrol markers near two or three places, moved each slot.
+function patrols(spot){
+  const q=krng(S.dn*7+S.sl+1),ids=Object.keys(spot),n=Math.min(ids.length,1+lightBars()-1);
+  let s="";for(let i=0;i<n;i++){const [x,y]=spot[ids[Math.floor(q()*ids.length)]];s+=`<g class="cop" transform="translate(${(x+18+q()*20).toFixed(0)} ${(y-26).toFixed(0)})"><rect x="-10" y="-5" width="20" height="10" rx="3"/><rect x="-6" y="-8" width="5" height="3" class="b1"/><rect x="1" y="-8" width="5" height="3" class="b2"/></g>`}
+  return s;
+}
+
+// ---------- the Tour tab ----------
+const ORD=n=>n+(n%100>10&&n%100<14?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dateOf=dn=>{const d=new Date(Date.parse(((T&&T.epoch)||"2026-11-01")+"T00:00:00Z")+dn*864e5);return MON[d.getUTCMonth()]+" "+d.getUTCDate()};
+function tourView(){
+  const h=[],L0=legs();
+  // the next round
+  const nx=L0.slice(S.li).find(g=>g.kind==="race"&&!(S.res[g.id]&&S.res[g.id].done));
+  if(nx)h.push(`<div class="card"><p class="eyebrow">Next round${nx.stop!=null?" · Round "+(nx.stop+1):""}</p><h2 class="big">${esc(townName(nx.c))}</h2>`+
+    `<p class="li">${esc(daysToLine())} days to the start line${nx.site?" · "+esc(nx.site):""}${nx.cond?" · "+esc(nx.cond):""}</p>`+
+    (S.worth&&S.worth.leg===nx.id?`<p class="li">${esc(S.worth.text||"")}</p>`:"")+`</div>`);
+  // the route
+  h.push(`<div class="route" id="route">${L0.filter(g=>g.kind!=="epi").map((g,i)=>{const idx=L0.indexOf(g),st=idx<S.li?"done":idx===S.li?"now":"next",r=S.res[g.id]||{};
+    const res=r.p?ORD(r.p)+(r.band?" · "+r.band:""):r.done?"Raced":"";
+    return `<div class="leg ${st} ${g.kind}"><i></i><div><b>${esc(g.kind==="race"?"Round "+((g.stop||0)+1)+" · "+townName(g.c):"Home · "+townName(g.c))}</b>`+
+      `<span>${esc(dateOf(dnOf(g.from)))} – ${esc(dateOf(dnOf(g.from)+(g.days||1)-1))}${res?" · "+esc(res):""}${st==="now"?" · You are here":""}</span></div></div>`}).join("")}</div>`);
+  // standings, from race.js (S.tab.rows: [{n, pts, me}]) once a weekend has been raced
+  const rows=arr(S.tab&&S.tab.rows);
+  h.push(`<div class="card"><p class="eyebrow">Standings</p>${rows.length?`<ol class="stand">${rows.slice(0,12).map(rw=>`<li class="${rw.me?"me":""}"><span>${esc(rw.n)}</span><b>${esc(rw.pts)}</b></li>`).join("")}</ol>`:
+    `<p class="li">The table starts after the first weekend.</p>`}</div>`);
+  // the rivals
+  const rv=Object.keys(P).filter(k=>P[k].c==="tr"&&(P[k].rival||P[k].num||S.rv[k]));
+  if(rv.length)h.push(`<div class="cards">${rv.map(k=>{const v=S.rv[k]||{g:0,r:0,h2h:[0,0]};
+    return `<div class="pc">${faceStub(k,pp(k).mood,46)}<div class="pc-t"><b>${esc(P[k].n)}${P[k].num?" #"+esc(P[k].num):""}</b><span>Grudge ${Math.round(v.g||0)} · Respect ${Math.round(v.r||0)}</span>`+
+      `<span>Head to head ${arr(v.h2h)[0]||0}–${arr(v.h2h)[1]||0}</span></div></div>`}).join("")}</div>`);
+  return h.join("");
+}
+// ---------- drawn stand-ins ----------
+// Joined into tour.js at //@kinds (docs/tour/tech.md 1.3, 4.11). Until a photograph exists (photo.js, P3, lays them over
+// these), every picture in the story is drawn here: one 3:4 scene per kind of place (pits, shop, home, hotel, eat, bar,
+// club, beach, water, street...) and per travel set (the gate, the plane, the motel, the hauler...), by day or by night,
+// plus the drawn panels that never get a photograph (a phone, a ring, a video call, black, the handlebars, an insert,
+// the kiss and the morning). Faces are faceStub: initials on the pack's accent, with the mood as the ring's colour.
+// Every drawing is an inline SVG with a 300 by 400 view box, scaled to cover its box, so it crops like a photograph.
+// The accent is the CSS variable --accent (set by the pack), used through the class "ac" so a town recolours itself.
+
+let KSEQ=0;
+// A tiny seeded random, so the same place is drawn the same way every time.
+const krng=s=>{let x=(s|0)||1;return ()=>((x=Math.imul(x^x>>>15,2246822519)^Math.imul(x^x>>>13,3266489917),(x>>>0)%10007)/10007)};
+const khash=s=>{let h=7;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+// The light a panel is drawn in: its own, else the slot's (Evening and Night are night, as the kits are, tech 5.3).
+const lightOf=(pn={})=>pn.light||(S&&S.sl>=2?"night":"day");
+
+// The defs every drawing shares: the sky, the water, two glows and a soft vignette. u keeps the ids unique in the page.
+function kdefs(u,n){
+  const sky=n?["#050a18","#16233d"]:["#7cc6e0","#e8f2ee"],sea=n?["#0b1d30","#03070d"]:["#2a8aa0","#0d3f52"];
+  const rad=(id,c,o)=>`<radialGradient id="${u}${id}"><stop offset="0" stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  return `<defs><linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>`+
+    `<linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sea[0]}"/><stop offset="1" stop-color="${sea[1]}"/></linearGradient>`+
+    rad("y","#ffd27a",.6)+rad("c","#bfe8ff",.5)+rad("a","#fff",.35)+
+    `<radialGradient id="${u}v" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>`;
+}
+// Pieces the scenes are built from.
+const K={
+  sky:(u,h=400)=>`<rect width="300" height="${h}" fill="url(#${u}k)"/>`,
+  sea:(u,y)=>`<rect y="${y}" width="300" height="${400-y}" fill="url(#${u}w)"/><path d="M20 ${y+14}h40M120 ${y+22}h60M220 ${y+12}h50M60 ${y+40}h70M190 ${y+52}h80" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>`,
+  stars:(n,seed)=>{if(!n)return "";const q=krng(seed);let t="";for(let i=0;i<26;i++)t+=`<circle cx="${(q()*300).toFixed(0)}" cy="${(q()*120).toFixed(0)}" r="${(.4+q()*.9).toFixed(1)}" fill="#fff" opacity="${(.3+q()*.6).toFixed(2)}"/>`;return t},
+  skyline:(y,c,seed,n)=>{const q=krng(seed);let x=0,t="",w="";while(x<300){const bw=14+q()*30,bh=20+q()*70;t+=`<rect x="${x.toFixed(0)}" y="${(y-bh).toFixed(0)}" width="${bw.toFixed(0)}" height="${bh.toFixed(0)}"/>`;
+      if(n)for(let i=0;i<4;i++)if(q()<.5)w+=`<rect x="${(x+3+q()*(bw-6)).toFixed(0)}" y="${(y-bh+5+q()*(bh-10)).toFixed(0)}" width="2" height="3"/>`;x+=bw+2}
+    return `<g fill="${c}">${t}</g>`+(w?`<g fill="#ffd88a" opacity=".8">${w}</g>`:"")},
+  lamp:(u,x,y,r=40,c="y")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}${c})"/><circle cx="${x}" cy="${y}" r="3" fill="#fff4d6"/>`,
+  palm:(x,y,s=1,c="#14281c")=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-3 0q4-60 10-110h4q-4 50-8 110z"/><path d="M8-110q-40-6-60 18q30-14 60-14zM8-110q40-8 62 14q-30-12-62-10zM8-110q-10-30-40-40q26 16 40 42zM8-110q14-30 42-36q-26 14-40 38z"/></g>`,
+  boat:(x,y,s=1,c="#e9e6dc")=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0h80l-10 12h-62z" fill="${c}"/><path d="M-20 0v-12h26l8 12z" fill="${c}" opacity=".85"/><path d="M-38 12h76" stroke="#000" stroke-opacity=".25"/></g>`,
+  ski:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0q4-14 30-18h70q20 2 26 14l-6 6h-114z" fill="#e8ecef"/><path d="M-40-16h60l-6 8h-52z" class="ac"/><path d="M10-18l10-16h6l-6 16z" fill="#2b3036"/><path d="M-50 8h104" stroke="#2b3036" stroke-width="4"/><path d="M-40 8l-8 30M40 8l8 30" stroke="#55606a" stroke-width="4"/></g>`,
+  canopy:(x,y,w)=>`<g><path d="M${x} ${y}l${w/2} -26l${w/2} 26z" class="ac"/><path d="M${x} ${y}h${w}" stroke="#fff" stroke-opacity=".5"/><path d="M${x+4} ${y}v40M${x+w-4} ${y}v40" stroke="#c9ced3" stroke-width="2"/></g>`,
+  table:(x,y,w=70)=>`<g><ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${w/8}" fill="#e9e3d6"/><path d="M${x} ${y+4}v34" stroke="#3a332c" stroke-width="4"/><path d="M${x-w/2-14} ${y+6}v30M${x+w/2+14} ${y+6}v30" stroke="#4a3f35" stroke-width="5"/></g>`,
+  floor:(y,c)=>`<rect y="${y}" width="300" height="${400-y}" fill="${c}"/>`,
+  window:(u,x,y,w,h,n,seed)=>`<clipPath id="${u}c${x}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${u}c${x})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${u}k)"/>${K.stars(n,seed)}${K.skyline(y+h,n?"#0b1222":"#7d8ea8",seed,n)}</g>`+
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1d2228" stroke-width="6"/><path d="M${x+w/2} ${y}v${h}" stroke="#1d2228" stroke-width="3"/>`,
+  bulbs:(u,y,seed)=>{const q=krng(seed);let t=`<path d="M0 ${y}q75 20 150 0t150 0" stroke="#2a2a2a" fill="none"/>`;for(let i=0;i<16;i++){const x=i*19+6;t+=`<circle cx="${x}" cy="${(y+10*Math.sin(x/300*Math.PI*2)).toFixed(1)}" r="2.6" fill="${q()<.5?"#ffd88a":"#ffe9b8"}"/>`}return t},
+  beams:()=>`<g opacity=".55"><path d="M150 0L60 400h40z" class="ac"/><path d="M150 0L220 400h50z" fill="#8a5cff"/><path d="M150 0L10 260v30z" fill="#ff4fa3"/><path d="M150 0L300 220v40z" class="ac"/></g>`,
+};
+const kwrap=(u,n,body,dim)=>`<svg class="kart" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kdefs(u,n)}${body}`+
+  `${dim?`<rect width="300" height="400" fill="#04060f" opacity="${dim}"/>`:""}<rect width="300" height="400" fill="url(#${u}v)"/></svg>`;
+
+// The place kinds, and the travel sets as the kind they look like. Anything unknown is drawn as the street.
+const KALIAS={venue:"pits",paddock:"pits",garage:"shop",work:"shop",yard:"shop",techbay:"shop",hauler:"hauler",box:"hauler",house:"home",stay:"home",
+  apartment:"home",cafe:"eat",restaurant:"eat",food:"eat",lounge:"bar",party:"club",marina:"water",dock:"water",harbour:"water",harbor:"water",
+  pier:"water",river:"water",lake:"water",market:"street",souq:"street",square:"street",church:"street",office:"office",precinct:"office",
+  teamhotel:"hotel",lobby:"hotel",crewmotel:"motel",niceplace:"balcony",meeting:"tent",medtent:"tent",grandstand:"pits",boat:"water",studio:"club"};
+function kindScene(kind,n,seed){
+  const u="k"+(++KSEQ),k=KALIAS[kind]||kind,q=krng(seed),warm=n?"#2b2118":"#cdb79a";
+  let b="",dim=0;
+  switch(k){
+    case "pits":
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(205,n?"#0d1526":"#93a3b6",seed,n)+K.sea(u,205)+`<rect y="250" width="300" height="150" fill="${n?"#26292e":"#b9b2a4"}"/>`+
+        K.canopy(10,262,90)+K.canopy(110,256,80)+K.canopy(200,262,90)+K.ski(150,350,1.3)+(n?K.lamp(u,60,236,60)+K.lamp(240,240,60):"");break;
+    case "shop":case "hauler":
+      b=`<rect width="300" height="400" fill="${n?"#1c2228":"#59626a"}"/>`+(k==="shop"?K.window(u,40,60,220,170,n,seed)+`<path d="M40 60h220v40H40z" fill="#3b434a"/>${Array.from({length:6},(_,i)=>`<path d="M40 ${64+i*6}h220" stroke="#2a3036"/>`).join("")}`:
+        `<rect x="20" y="40" width="260" height="190" fill="#2f363d"/>${Array.from({length:40},()=>`<rect x="${(30+q()*240).toFixed(0)}" y="${(50+q()*170).toFixed(0)}" width="3" height="${(10+q()*16).toFixed(0)}" fill="#9aa4ad"/>`).join("")}`)+
+        K.floor(250,n?"#30363c":"#8c8f8f")+K.ski(150,320,1.5)+`<path d="M150 0v30" stroke="#111"/><path d="M130 30h40l-6 8h-28z" fill="#e8e3d0"/>`+K.lamp(u,150,40,n?90:50,"c");break;
+    case "home":
+      b=`<rect width="300" height="400" fill="${n?"#2a2420":"#e8dcc6"}"/>`+K.window(u,170,70,100,130,n,seed)+K.stars(0)+K.floor(270,n?"#3a2a1e":"#a77b52")+
+        `<path d="M20 250h150a12 12 0 0 1 12 12v40H8v-40a12 12 0 0 1 12-12z" fill="#b7684a"/><rect x="26" y="232" width="138" height="24" rx="10" fill="#c97b5a"/><rect x="40" y="238" width="26" height="20" rx="6" class="ac"/>`+
+        `<path d="M250 270c0-30 14-40 14-70m0 70c0-24-10-34-16-50" stroke="#3f8f4f" stroke-width="7" fill="none"/><rect x="238" y="268" width="30" height="24" fill="#c46a3a"/>`+K.lamp(u,40,200,n?70:30);dim=n?.15:0;break;
+    case "hotel":
+      b=`<rect width="300" height="400" fill="${n?"#1e1a16":"#efe7da"}"/>`+K.window(u,20,40,260,170,n,seed)+`<path d="M20 40v170M107 40v170M193 40v170M280 40v170" stroke="#2c2620" stroke-width="5"/>`+
+        K.floor(250,n?"#2c2824":"#d6d0c4")+`<path d="M0 300l300-20M0 340l300-30M0 390l300-40" stroke="#00000018"/><rect x="40" y="250" width="120" height="40" fill="#4a3a2c"/><rect x="36" y="244" width="128" height="8" class="ac"/>`+
+        `<rect x="210" y="200" width="20" height="60" rx="8" fill="#2f6b4a"/><rect x="204" y="256" width="32" height="30" fill="#6b5844"/>`+(n?K.lamp(u,100,230,80):"");break;
+    case "motel":
+      b=`<rect width="300" height="400" fill="${n?"#1d1e22":"#cfc6b4"}"/>`+`<rect x="30" y="60" width="120" height="100" fill="${n?"#f2a64a":"url(#"+u+"k)"}" opacity="${n?.55:1}"/>${Array.from({length:9},(_,i)=>`<path d="M30 ${66+i*11}h120" stroke="#2a2a2a" stroke-width="3"/>`).join("")}`+
+        `<rect x="40" y="150" width="60" height="24" fill="#c9c4b6"/>`+K.floor(270,n?"#2a2a30":"#7b6f62")+`<rect x="150" y="220" width="150" height="80" fill="#e6e2d8"/><rect x="150" y="210" width="150" height="16" fill="#b9b1a2"/><rect x="40" y="300" width="70" height="40" rx="6" class="ac"/>`;dim=n?.2:0;break;
+    case "balcony":
+      b=K.sky(u)+K.stars(n,seed)+K.sea(u,190)+`${Array.from({length:4},(_,i)=>K.boat(40+i*70+q()*20,210+q()*30,.3+q()*.2,n?"#1b2433":"#f4f1e8")).join("")}`+
+        `<rect y="290" width="300" height="110" fill="${n?"#2a2420":"#d8cbb4"}"/><path d="M0 260h300" stroke="#e8e4dc" stroke-width="4"/>${Array.from({length:16},(_,i)=>`<path d="M${i*20+6} 260v30" stroke="#e8e4dc" stroke-width="2"/>`).join("")}`+
+        `<path d="M0 0q30 140 10 300H0z" fill="#efe9dd" opacity=".8"/><path d="M60 300v-50h40v50M200 300v-50h40v50" stroke="#a37b4e" stroke-width="5" fill="none"/>`+(n?`<path d="M150 255l-4-16h8z" fill="#e8f1ff" opacity=".7"/>`:"");break;
+    case "hallway":
+      b=`<rect width="300" height="400" fill="${n?"#1b1814":"#cdbfa7"}"/><path d="M0 0l120 150h60L300 0zM0 400l120-150h60l120 150z" fill="${n?"#2a221a":"#a68e6a"}"/><rect x="120" y="150" width="60" height="100" fill="${n?"#0c2a18":"#e8e0cc"}"/>`+
+        `${[30,70].map((x,i)=>`<path d="M${x} ${40+i*50}v${300-i*100}" stroke="#4a3a2a" stroke-width="${10-i*4}"/>`).join("")}`+(n?`<rect x="140" y="160" width="20" height="8" fill="#2bd46a"/>`+K.lamp(u,150,200,40,"c"):"");break;
+    case "eat":
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(200,n?"#0d1526":"#93a3b6",seed,n)+K.sea(u,200)+`<rect y="240" width="300" height="160" fill="${n?"#2a2622":"#c9b89a"}"/>`+
+        `<path d="M0 70h300v40H0z" class="ac"/>${Array.from({length:8},(_,i)=>`<path d="M${i*40} 70h20v40h-20z" fill="#fff" opacity=".7"/>`).join("")}<path d="M0 110q15 14 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" fill="#fff" opacity=".7"/>`+
+        K.table(80,300)+K.table(220,310)+(n?K.bulbs(u,130,seed)+K.lamp(u,80,280,50)+K.lamp(u,220,290,50):"");break;
+    case "bar":
+      b=`<rect width="300" height="400" fill="#1d1410"/><rect y="40" width="300" height="160" fill="#2a1d16"/>${Array.from({length:3},(_,r)=>Array.from({length:12},(_,i)=>`<rect x="${14+i*24}" y="${60+r*44}" width="8" height="${22+q()*8}" rx="2" fill="${["#8a2f3c","#3f6b4a","#c99a3a","#6a7a9a"][(i+r)%4]}"/>`).join("")).join("")}`+
+        `<path d="M0 150h300M0 194h300" stroke="#3a281e" stroke-width="4"/><rect y="250" width="300" height="70" fill="#3b2418"/><rect y="244" width="300" height="10" class="ac"/>`+K.floor(320,"#120c0a")+
+        [60,150,240].map(x=>`<path d="M${x} 0v40" stroke="#222"/>${K.lamp(u,x,44,46)}`).join("");break;
+    case "club":
+      b=`<rect width="300" height="400" fill="#0a0612"/>`+K.beams()+`<g fill="#05030a">${Array.from({length:14},()=>{const x=q()*300,y=300+q()*40;return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="14" ry="${(50+q()*20).toFixed(0)}"/><circle cx="${x.toFixed(0)}" cy="${(y-58).toFixed(0)}" r="11"/>`}).join("")}</g>`+
+        K.lamp(u,150,20,90,"a");break;
+    case "beach":
+      b=K.sky(u)+K.stars(n,seed)+(n?"":`<circle cx="230" cy="90" r="26" fill="#fff6d8" opacity=".9"/>`)+K.sea(u,180)+`<path d="M0 260q150-30 300 0v140H0z" fill="${n?"#3a3428":"#e9d7a8"}"/>`+
+        K.boat(90,268,.7)+K.boat(200,262,.5,"#d8e4ea")+K.palm(40,330,1.1)+K.palm(270,320,.9)+(n?`<g>${K.lamp(u,150,320,40)}<path d="M140 330l10-18 10 18z" fill="#ff9a3a"/></g>`:"");break;
+    case "water":
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(170,n?"#0d1526":"#93a3b6",seed,n)+K.sea(u,170)+K.boat(70,210,.6)+K.boat(240,200,.5,"#d8e4ea")+
+        `<path d="M110 400L140 230h20L190 400z" fill="${n?"#3a2a1d":"#8a6a4a"}"/>${Array.from({length:12},(_,i)=>{const t=i/11,y=230+t*170;return `<path d="M${140-t*30} ${y}h${20+t*60}" stroke="#2c2018" stroke-width="${1+t*2}"/>`}).join("")}`+
+        (n?K.lamp(u,140,226,50):"");break;
+    case "office":
+      b=`<rect width="300" height="400" fill="${n?"#22262a":"#9aa09a"}"/>`+K.window(u,30,50,140,110,n,seed)+`${Array.from({length:10},(_,i)=>`<path d="M30 ${54+i*10}h140" stroke="#c8ccc4" stroke-width="2"/>`).join("")}`+
+        K.floor(270,n?"#2a2e30":"#5a5e58")+`<rect x="40" y="240" width="220" height="14" fill="#6b5a44"/><rect x="40" y="254" width="220" height="60" fill="#5a4a38"/><rect x="200" y="60" width="70" height="170" fill="#6e7468"/>`+K.lamp(u,150,10,80,"c");break;
+    case "gate":
+      b=K.sky(u)+K.stars(n,seed)+`<path d="M0 230h300" stroke="#4a5058"/><g fill="${n?"#cfd6de":"#f4f6f8"}"><path d="M40 220h180l30-12h-200z"/><path d="M120 214l40-40h14l-20 40z"/><path d="M200 212l20-26h10l-10 26z"/></g>`+
+        `<rect y="230" width="300" height="20" fill="${n?"#1e2228":"#9aa0a6"}"/>${[0,75,150,225].map(x=>`<path d="M${x} 0v260" stroke="#2a3038" stroke-width="5"/>`).join("")}<path d="M0 260h300" stroke="#2a3038" stroke-width="6"/>`+
+        K.floor(260,n?"#24282e":"#c2c6ca")+`${Array.from({length:6},(_,i)=>`<rect x="${20+i*46}" y="320" width="38" height="16" rx="4" fill="#3c4650"/><rect x="${20+i*46}" y="300" width="38" height="20" rx="4" fill="#4a5560"/>`).join("")}`;break;
+    case "plane":
+      b=`<rect width="300" height="400" fill="#d9dcdf"/><rect x="50" y="60" width="200" height="270" rx="90" fill="#bfc4c9"/><g><clipPath id="${u}p"><rect x="66" y="78" width="168" height="234" rx="78"/></clipPath>`+
+        `<g clip-path="url(#${u}p)">${K.sky(u)}${K.stars(n,seed)}${n?`<g fill="#ffcf7a">${Array.from({length:40},()=>`<circle cx="${(66+q()*168).toFixed(0)}" cy="${(250+q()*60).toFixed(0)}" r="1"/>`).join("")}</g>`:`<path d="M60 250q60-20 120 0t120 0v80H60z" fill="#fff"/>`}`+
+        `<path d="M66 230l168-40v14l-168 50z" fill="${n?"#3a3f48":"#e9ecef"}"/>${n?`<circle cx="226" cy="196" r="4" fill="#ff3b3b"/>`:""}</g></g>`;dim=n?.1:0;break;
+    case "truckcab":
+      b=K.sky(u)+K.stars(n,seed)+`<path d="M0 230h300v170H0z" fill="${n?"#141820":"#7a7f6a"}"/><path d="M130 230h40l80 170H50z" fill="#2c2f36"/><path d="M150 240v12M150 270v18M150 310v26" stroke="#e8c84a" stroke-width="4"/>`+
+        `<path d="M0 0h300v40q-150-20-300 0zM0 300q150-30 300 0v100H0z" fill="#16181c"/><circle cx="90" cy="350" r="40" fill="none" stroke="#2c2f36" stroke-width="10"/>`+(n?K.lamp(u,150,250,60,"a"):"");break;
+    case "tent":
+      b=`<rect width="300" height="400" fill="${n?"#1e2226":"#e9eef0"}"/><path d="M0 0l150 70L300 0v40L150 110 0 40z" class="ac" opacity=".85"/>`+K.floor(270,n?"#2a2e32":"#bfc3c2")+
+        `${Array.from({length:3},(_,r)=>Array.from({length:6},(_,i)=>`<path d="M${30+i*44} ${300+r*28}h24v-18" stroke="#4a5058" stroke-width="3" fill="none"/>`).join("")).join("")}<rect x="60" y="200" width="180" height="12" fill="#9aa0a6"/>`;break;
+    case "pontoon":
+      b=K.sky(u)+K.stars(n,seed)+K.sea(u,190)+`<g>${[60,140,230].map(x=>`<circle cx="${x}" cy="${215+q()*10}" r="6" class="ac"/>`).join("")}</g><path d="M0 300h300v100H0z" fill="${n?"#2a2e30":"#c9ccc8"}"/>`+
+        `${Array.from({length:8},(_,i)=>`<path d="M${i*40} 300v100" stroke="#00000022"/>`).join("")}`;break;
+    default:
+      b=K.sky(u)+K.stars(n,seed)+K.skyline(260,n?"#141c2e":"#8c96a8",seed,n)+`<path d="M0 260h300v140H0z" fill="${n?"#1e2024":"#9b9488"}"/>`+K.palm(50,300,1)+K.palm(250,290,.8)+
+        (n?K.bulbs(u,180,seed)+K.lamp(u,150,250,60):"")+`<path d="M120 400l20-140h20l20 140z" fill="${warm}" opacity=".35"/>`;
+  }
+  return kwrap(u,n,b,dim);
+}
+// What a backdrop reference is drawn as: its place's kind (looked up in its pack), a travel set by its id, or the street.
+function bgKind(x){
+  const b=typeof HOOK.bg==="function"?HOOK.bg(x):null;
+  if(b&&b.kind==="place"){const pl=(((PK[b.c]||{}).city||{}).places||{})[b.id]||{};return {kind:pl.kind||"street",dim:!!pl.dim,n:b.n,id:b.c+":"+b.id}}
+  if(b&&b.kind==="set")return {kind:b.id,n:b.n,id:"tr:"+b.id};
+  if(b&&b.kind==="black")return {kind:"black"};
+  const at=x&&L[x];return at?{kind:at.kind||"street",dim:!!at.dim,n:at.n,id:x}:{kind:"street",n:"",id:String(x||"")};
+}
+// The drawn picture of a backdrop in a light.
+function drawBg(x,light){
+  const b=bgKind(x);if(b.kind==="black")return `<svg class="kart" viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#000"/></svg>`;
+  return kindScene(b.kind,light==="night"||light==="dim",khash(b.id));
+}
+
+// ---------- faces ----------
+// faceStub: a round chip with the person's initials on the accent, the ring in the colour of their mood. P3's photo.js
+// may lay a portrait over it (HOOK.face). The player has no face.
+const MOODC={up:"#ffd166",flat:"#cfd8dc",down:"#6c8ca8",cold:"#8fb3ff"};
+const initials=k=>{const n=(P[k]&&(P[k].full||P[k].n))||String(k||"?");const w=n.replace(/[^\p{L}\s'-]/gu,"").split(/\s+/).filter(Boolean);
+  return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
+function faceStub(k,mood="flat",size=44){
+  const ph=HOOK.face?HOOK.face(k,mood,size):"";
+  return `<span class="face m-${esc(mood)}" style="--s:${size}px;--mc:${MOODC[mood]||MOODC.flat}" aria-hidden="true"><b>${esc(initials(k))}</b>${ph||""}</span>`;
+}
+
+// ---------- the drawn panels ----------
+// Panels that are always drawn: what each looks like, as the contents of the picture box. who is the panel's [[k, mood]].
+function drawPanel(pn,light){
+  const n=light==="night"||light==="dim",who=arr(pn.who).filter(w=>w&&P[w[0]]),k=who[0]&&who[0][0],m=(who[0]&&who[0][1])||"flat";
+  const u="k"+(++KSEQ);
+  switch(pn.kind){
+    case "phone":{
+      // the thread over the sender's usual place, blurred: the phone in the middle, bubbles without words (the words are
+      // in the caption band below), and the photo a photo text carries as an inset
+      const place=k&&HOOK.where(k)||S.at;
+      return `<div class="blur">${drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
+        `<i class="bub l"></i><i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}<i class="bub l"></i></div>`}
+    case "ring":
+      return `<div class="blur">${drawBg(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
+    case "vc":
+      return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170):""}</div></div><span class="pip">Camera off</span></div>`;
+    case "black":return `<div class="blackf"></div>`;
+    case "pov":
+      return kwrap(u,n,K.sky(u)+K.stars(n,9)+K.sea(u,170)+`<path d="M-20 400q60-140 170-150q110 10 170 150z" fill="#16181c"/><path d="M20 290q130-40 260 0" stroke="#2b3036" stroke-width="14" fill="none" stroke-linecap="round"/>`+
+        `<rect x="10" y="276" width="44" height="26" rx="10" fill="#0c0d10"/><rect x="246" y="276" width="44" height="26" rx="10" fill="#0c0d10"/><rect x="132" y="300" width="36" height="20" rx="4" class="ac"/>`);
+    case "insert":return `<div class="insf">${drawInsert(pn.insert||"")}</div>`;
+    case "kiss":
+      return `<div class="kissf">${k?faceStub(k,m,230):""}</div>`;
+    case "morning":
+      return kwrap(u,0,`<rect width="300" height="400" fill="#efe2cc"/><rect x="170" y="40" width="110" height="150" fill="url(#${u}k)"/><path d="M170 40h110v150H170z" fill="none" stroke="#c9b494" stroke-width="6"/>`+
+        `<path d="M0 260h300v140H0z" fill="#b98a5c"/><g>${[110,180].map(x=>`<path d="M${x-18} 250h36l-4 34h-28z" fill="#f6f2ea"/><path d="M${x+18} 258q14 2 10 14q-4 8-12 6" stroke="#f6f2ea" stroke-width="4" fill="none"/><ellipse cx="${x}" cy="251" rx="18" ry="4" fill="#5a3418"/>`).join("")}</g>`+K.lamp(u,225,110,120,"a"));
+    case "card":return `<div class="cardf">${drawBg(pn.bg||S.at,light)}</div>`;
+  }
+  return drawBg(pn.bg||S.at,light);
+}
+// An insert from the shared library (tr-i-<id>), drawn as one object on a dark surface under a lamp.
+function drawInsert(id){
+  const u="k"+(++KSEQ),s=String(id);let o;
+  if(/phone|burner/.test(s))o=`<rect x="110" y="170" width="80" height="140" rx="12" fill="#111"/><rect x="118" y="182" width="64" height="112" rx="4" fill="#1f3a4a"/>`;
+  else if(/card|contract|receipt|napkin|letter|note/.test(s))o=`<rect x="90" y="200" width="120" height="80" rx="4" fill="#f2efe6" transform="rotate(-8 150 240)"/><path d="M104 226h70M104 240h86M104 254h50" stroke="#b9b2a2" stroke-width="3" transform="rotate(-8 150 240)"/>`;
+  else if(/bag|case|cash|money/.test(s))o=`<rect x="80" y="200" width="140" height="90" rx="8" fill="#2a2a2e"/><rect x="128" y="186" width="44" height="18" rx="6" fill="none" stroke="#2a2a2e" stroke-width="6"/><path d="M80 236h140" stroke="#444"/>`;
+  else if(/trophy|cup|plate/.test(s))o=`<path d="M110 170h80q0 60-40 70q-40-10-40-70z" fill="#d9b44a"/><rect x="140" y="240" width="20" height="30" fill="#c9a43a"/><rect x="120" y="270" width="60" height="16" fill="#3a2a1a"/>`;
+  else if(/coffee|cup|glass|drink/.test(s))o=`<path d="M120 210h60l-6 60h-48z" fill="#f6f2ea"/><ellipse cx="150" cy="211" rx="30" ry="6" fill="#5a3418"/>`;
+  else if(/key/.test(s))o=`<circle cx="130" cy="240" r="22" fill="none" stroke="#c9a43a" stroke-width="8"/><path d="M150 240h60M190 240v14M204 240v10" stroke="#c9a43a" stroke-width="8"/>`;
+  else o=`<rect x="105" y="200" width="90" height="70" rx="10" class="ac"/>`;
+  return kwrap(u,1,`<rect width="300" height="400" fill="#17140f"/><ellipse cx="150" cy="280" rx="140" ry="60" fill="#2a241c"/>`+K.lamp(u,150,230,150,"y")+o);
+}
 //@photo (P3)
 //@create (K7)
 //@open (K7)
