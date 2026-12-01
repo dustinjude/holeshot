@@ -2172,12 +2172,12 @@
      "default"
     ]
    },
-   "x": "Next season's first text arrives at midnight. Boyd's number. It always will.",
+   "x": "Noche Buena at the stilt house. Boyd has set a place for you. He always will.",
    "card": {
-    "pic": "phonebuzz",
+    "pic": "stilt",
     "lines": [
-     "\"Lovely Christmas. Practice starts in March. I've booked your freight.\"",
-     "You don't remember agreeing to March. You did."
+     "Your freight's paid through next October. You never saw an invoice.",
+     "The plate on Bay 7's wall is yours. The ski under it is his."
     ]
    }
   },
