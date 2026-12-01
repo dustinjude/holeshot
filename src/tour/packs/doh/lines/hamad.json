@@ -2,7 +2,7 @@
  "greet": {
   "-1": {
    "up": [
-    "Good afternoon. I hope your week is going well.",
+    "Hello. I hope your week is going well.",
     "As-salamu alaykum. My grandfather sends his regards. Only his.",
     "The water is good today. For everyone."
    ],
@@ -13,7 +13,7 @@
    ],
    "down": [
     "Not today, please.",
-    "I have nothing to say that would help either of us.",
+    "My grandfather would want me to be kind. I am trying.",
     "Excuse me. The tide will not wait."
    ],
    "cold": [
@@ -26,7 +26,7 @@
    "up": [
     "As-salamu alaykum. You are the one with the container.",
     "Welcome to the old port. Please do not drink the harbour.",
-    "The basin is flat this morning. It is lying.",
+    "My grandfather says calm water is only resting.",
     {
      "x": "Watch the second turn. The wall sends the chop back. Late.",
      "at": "quay"
@@ -49,7 +49,7 @@
     "Bad practice. Mine, I mean. Yours I did not watch."
    ],
    "cold": [
-    "Good afternoon.",
+    "Hello. One moment.",
     "Yes?",
     "I am preparing. Excuse me."
    ]
@@ -87,7 +87,7 @@
       "flag": "doh_bet"
      }
     },
-    "You stood with them on the quay. Never mind."
+    "Fine. Thank you. Fine."
    ]
   },
   "2": {
@@ -111,7 +111,7 @@
    "flat": [
     "Hello. Sit. The coffee is my grandfather's, so it is strong.",
     "I watched your start. Your hands are early. Mine were too.",
-    "Good afternoon. The haze is up. Ride by the cranes.",
+    "The haze is up. My grandfather calls it the sea's curtain.",
     {
      "x": "Line up on the cranes, not the buoys. The buoys move. The cranes do not.",
      "at": "quay"
@@ -159,7 +159,7 @@
     "The wall still bounces. You still ride it well.",
     "Sit with me. Say nothing. It is allowed here.",
     {
-     "x": "The floodlight is mine tonight. My grandfather pretends to sleep.",
+     "x": "My grandfather made this coffee at five. It has opinions now.",
      "at": "yard"
     }
    ],
@@ -369,6 +369,9 @@
    "id": "hamad_t_water",
    "when": {
     "leg": "R1",
+    "res": {
+     "band": "dnf"
+    },
     "wd": 7,
     "slot": "n",
     "behind": "nico"
@@ -421,7 +424,7 @@
      "hamad": 2
     }
    },
-   "text": "You beat me on the quay. So: at Havasu, my pump is yours. Return it with a podium.",
+   "text": "You beat me on the quay. At Havasu, my pump is yours. Return it with a podium.",
    "opts": [
     {
      "t": "\"Deal. Bring it to Havasu.\"",
