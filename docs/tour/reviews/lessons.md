@@ -30,3 +30,34 @@ Every writer: check your files against this list before you hand in. Each item w
 19. **Don't repeat a signature line within the same hour of play** (the race reaction, then the evening scene).
 20. **Captions are prose, not stage directions.** Write "Nobody makes a speech. Faisal pats the empty cushion and pours.", not "Quiet respect. Tea."
 21. **Menace must fit the character.** A formal, courteous man doesn't say "I know where to find you."
+
+## Added after the second round of reviews (Doha's other half and Miami)
+
+### The camera is the player's eyes
+22. **No hand of the player's in frame.** Nothing is handed to the player or taken by them. "Hands a glass across the counter" or "a cup held out" invites the player's hand. Instead, the person "holds out toward the camera" or "raises the pot to pour again".
+23. **Nobody sits where the camera is.** At a table, no "plate between them" and no second place setting. The person sits across with their own plate.
+24. **The player's own ski is never the subject of a shot.** Its livery is the player's choice, so a generated ski would be wrong. It appears only as bare handlebars in a POV panel. Inspect a "ski on a trailer" by showing the inspector, the clipboard and the canopy.
+25. **Paper is never readable.** Setup sheets, forms and menus become "a sheet of blurred figures". Bottles, cups and caps are "plain" or "unlabelled".
+26. **Use "camera" only for the viewpoint.** Name a person's camera by what it is ("the shoulder rig", "a phone").
+
+### The picture must match its place and time
+27. **A panel's `bg` must be where the shot is.** If the place's photo is a lobby interior, a shot "outside the entrance" contradicts it. Change the bg (or use a travel set such as `truckcab` for the road), or move the moment inside.
+28. **`light` and the shot's time words agree.** Don't pair "light: night" with "at dusk". The slot sets the light: Evening is after dark in winter.
+29. **A street encounter with a place in its picture needs `at`.** Otherwise it fires anywhere.
+30. **A shot is one photographable moment.** Nobody "holds out a bottle, arms folded".
+
+### Lines must fit every time they can play
+31. **A greeting fits every hour of that person's schedule.** No "Good evening" from someone on shift from 07:00, and no "tonight" at a 07:00–19:00 place. Gate time-bound lines with `slot`.
+32. **Lines meant only for hotel guests are gated on `lodge`.** Key handovers and pillow notes only make sense if the player sleeps there.
+33. **A catchphrase belongs to one person.** Don't let a second character say it (Anil's "Which part?"). Across a pack, vary how greetings open: no six "There you are"s.
+34. **A choice menu never gives away a reveal.** "Ask what guests ask her to forget" spoils the trust-70 secret.
+35. **A line can't answer a choice the player hasn't made yet.**
+36. **Satire aims up** (GDD 1.3). No joke at the host region's expense.
+37. **Write trade detail a professional would accept.** A wooden one-masted boat has no sponsons. Hotel staffing, freight terms and race procedure should be plausible.
+
+### Romance mechanics (romance brief 4.2)
+38. **Endings carry their full payload.** Heartbreak sets state 4 with a `scar`. A con sets state 4, a scar and a crime flag. A clean fling sets state 0 with a `keep` (keepsake) and a `<k>_memory` flag.
+39. **A con follows from the ignored clue, not from attending a scene.** Set its flag at the choice where the player ignores the clue.
+40. **Every path a bible ending needs must be reachable** without an optional date the player may skip.
+41. **Postcards and later-leg texts from a town person** need the engine's carry-over mechanism, which is being added. Don't rely on a town person's text firing after their town is left until it is confirmed.
+42. **An epilogue or dock panel must not assume an optional scene happened.** Its props must exist on every route that reaches it.
