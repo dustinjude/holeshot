@@ -20,7 +20,7 @@
     "Good day.",
     "There's food. That's all there is.",
     "I fed you once. I'll feed you again. I won't talk.",
-    {"x": "The Englishman's people, at my table. Eat quick.", "when": {"flag": "cay_run"}}
+    {"x": "Clive Abernathy's people, at my table. Eat quick.", "when": {"flag": "cay_run"}}
    ]
   },
   "0": {
@@ -49,7 +49,7 @@
   "1": {
    "up": [
     "There's my racer! Come, I saved you the corner.",
-    "Darling! You look thin. You looked thin yesterday too.",
+    "Darling! You look thin. You looked thin last time too.",
     "Sit. Marlon says you're fast. Marlon says everybody's fast.",
     {"x": "You moved my tarps like you were raised on this beach. Sit.", "when": {"flag": "cay_camp_help"}},
     {"x": "Six cousins sent me your picture. I look good in it, darling.", "when": {"flag": "cay_camp_photo"}}
@@ -69,7 +69,7 @@
     "You're here. There's food.",
     "Eat. I'll talk when I'm ready.",
     "Darling, I've been sharp with better people than you. Sit.",
-    {"x": "Somebody saw you at the Lee Side with the Englishman's crowd. Eat.", "when": {"flag": "cay_run"}}
+    {"x": "Somebody saw you at the Lee Side with that Abernathy crowd. Eat.", "when": {"flag": "cay_run"}}
    ]
   },
   "2": {
@@ -95,7 +95,7 @@
     "You were short with me. I noticed, darling. I notice everything.",
     "Eat first. Then explain.",
     "The plate's the same. Are you?",
-    {"x": "The Englishman's money spends quick. Remember who fed you.", "when": {"flag": "cay_run"}}
+    {"x": "Abernathy money spends quick, darling. Remember who fed you.", "when": {"flag": "cay_run"}}
    ]
   },
   "3": {
@@ -125,7 +125,7 @@
     "You're my family now, and family gets told. Sit.",
     "I'm not angry, darling. I'm disappointed, which lasts longer.",
     "Something happened. You'll tell me over the plate.",
-    {"x": "The Englishman's people, darling? You? Eat, and then we talk.", "when": {"flag": "cay_run"}}
+    {"x": "Clive Abernathy's people, darling? You? Eat, and then we talk.", "when": {"flag": "cay_run"}}
    ]
   }
  },
@@ -189,7 +189,7 @@
   },
   {
    "id": "verna_c_clive",
-   "ask": "Ask about the Englishman at the Lee Side",
+   "ask": "Ask about the man in the panama at the Lee Side",
    "st": 1,
    "line": "Pink one? Panama hat? I know exactly who he is, darling. Eat your food.",
    "opts": [
@@ -542,7 +542,7 @@
     {
      "kind": "phone",
      "who": [["clive", "flat"]],
-     "cap": "A text from Clive: \"A podium. Very forward-looking. Your sponsor will be in touch.\"",
+     "cap": "Clive texts: \"A podium. Very forward-looking. Your sponsor will be in touch.\"",
      "v": [
       {"when": {"flag": "cay_jody_met"}, "cap": "Jody: \"Podium. I watched from the boat. Didn't wave.\" Then Clive, unasked."}
      ]
@@ -639,7 +639,7 @@
      "bg": "camp",
      "who": [["marlon", "flat"], ["verna", "down"]],
      "shot": "Marlon climbs out of a dusty pickup at the camp at dusk with a tow strap over one shoulder, Verna waiting by the drum with a covered plate.",
-     "cap": "Marlon drove Rory all the way to East End for the ski. Verna kept the plate warm.",
+     "cap": "Marlon drove Rory to East End for the ski. Verna kept the plate warm.",
      "v": [
       {"when": {"flag": "cay_jody_met"}, "cap": "Jody got to you first at the checkpoint. Marlon drove Rory out for the ski."}
      ]
@@ -714,25 +714,25 @@
   {
    "id": "verna_t_cards1",
    "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": ["cay_evid", "cay_peace"]},
-   "text": "Marlon has packed for Havasu. And you still have that Englishman's paper. Choose.",
+   "text": "Marlon's packed for Havasu. You still have Abernathy's paper. Choose.",
    "opts": [
     {"t": "\"Bring the family. And Marlon.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
-    {"t": "Keep the Englishman's paper", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}}
+    {"t": "Keep Abernathy's paper", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}}
    ]
   },
   {
    "id": "verna_t_cards2",
    "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": "cay_evid", "noflag": "cay_peace", "b": 50},
-   "text": "Marlon has packed for Havasu. And you still have that Englishman's paper. Choose.",
+   "text": "Marlon's packed for Havasu. You still have Abernathy's paper. Choose.",
    "opts": [
     {"t": "\"Bring the family. And Marlon.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
-    {"t": "Keep the Englishman's paper", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}}
+    {"t": "Keep Abernathy's paper", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}}
    ]
   },
   {
    "id": "verna_t_envelope",
    "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": "cay_evid", "noflag": "cay_peace", "bx": 49},
-   "text": "Marlon says you came off that pink Englishman's boat with his paper. Keep it, or send it?",
+   "text": "Marlon saw Clive Abernathy's paper. I know that man. Keep it, or send it home?",
    "opts": [
     {"t": "Keep it for Havasu", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}},
     {"t": "\"Send it back.\"", "fx": {"t": 2}}
@@ -741,7 +741,7 @@
   {
    "id": "verna_t_ally1",
    "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": "cay_peace", "noflag": "cay_evid"},
-   "text": "Darling. The family wants to fly up for your home race. Marlon wants Havasu. Yes?",
+   "text": "The family wants your home race, darling. Marlon wants Havasu. Yes?",
    "opts": [
     {"t": "\"Yes. All of you.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
     {"t": "\"Not this year.\"", "fx": {"b": -2}}
@@ -750,7 +750,7 @@
   {
    "id": "verna_t_ally2",
    "when": {"leg": "R3", "wd": 7, "slot": "n", "noflag": ["cay_evid", "cay_peace"], "b": 50},
-   "text": "Darling. The family wants to fly up for your home race. Marlon wants Havasu. Yes?",
+   "text": "The family wants your home race, darling. Marlon wants Havasu. Yes?",
    "opts": [
     {"t": "\"Yes. All of you.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
     {"t": "\"Not this year.\"", "fx": {"b": -2}}
@@ -770,7 +770,7 @@
    }
   },
   {
-   "x": "In a card for Noche Buena: Marlon in a graduation gown, Verna beside him in her church hat.",
+   "x": "Christmas Eve: Marlon in a graduation gown, Verna beside him in her church hat.",
    "card": {
     "pic": "postcard",
     "lines": [
