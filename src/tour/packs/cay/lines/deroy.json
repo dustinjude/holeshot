@@ -1,0 +1,1071 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Good day for the water. That's all I'll say to you.",
+    "The rays are friendly today. Somebody ought to be.",
+    "I'm smiling at the weather, child. Not at you."
+   ],
+   "flat": [
+    "You want something, say it plain.",
+    "I'm reading the water. Water never lied to me.",
+    "Captain's courtesy. That's what you get from me today."
+   ],
+   "down": [
+    "Not today. I'm too tired to be polite twice.",
+    "Leave me with the tide a while.",
+    "Some days a man wants no company but the wind."
+   ],
+   "cold": [
+    "Yes?",
+    "Help you with something?",
+    "I'm polite to cruise people all day. I can be polite to you."
+   ]
+  },
+  "0": {
+   "up": [
+    "Captain Deroy. Everybody calls me Captain. You can too, child.",
+    "You're one of the racers. Good. Racers listen to water. Tourists listen to me.",
+    "Welcome, welcome. Everybody's sunburnt the first day. It passes.",
+    {
+     "x": "Shoes off on my deck. The rays don't like shoes, and neither do I.",
+     "at": "sound"
+    },
+    {
+     "x": "Sit, sit. The fans in here are older than you and work harder.",
+     "at": "gtbar"
+    }
+   ],
+   "flat": [
+    "Round the whole island on a ski? Hm. We'll see.",
+    "Everybody comes to look at our water. Few of them read it.",
+    "Grand Cayman, child. Twenty-two miles, and no two of them alike.",
+    {
+     "x": "Verna adopted you too? She adopts anybody who stands still long enough.",
+     "at": "camp"
+    }
+   ],
+   "down": [
+    "Slow day. The ships are in and the rays are full.",
+    "Don't mind me. Old knees and a new engine bill.",
+    "I'm here. Talking is another matter."
+   ],
+   "cold": [
+    "Captain Deroy. What can I do for you.",
+    "Yes, child?",
+    "I'm listening. Make it quick."
+   ]
+  },
+  "1": {
+   "up": [
+    "There's the racer. Come, come, get out of the sun.",
+    "Child! You came back. The water's been asking for you.",
+    "Every time you show up the wind drops. Stay a while.",
+    {
+     "x": "Look down. Three rays under the boat, all hoping you brought squid.",
+     "at": "sound"
+    },
+    {
+     "x": "The bait man heard you beat the crimson ski. Now the whole Sound knows.",
+     "when": {
+      "flag": "cay_sprint_won"
+     }
+    }
+   ],
+   "flat": [
+    "Hm. Sit. I'm thinking about wind.",
+    "Your grandmother knows you ride round islands for a living?",
+    "Watch the colour, child. Green is sand. Dark blue is trouble.",
+    {
+     "x": "Cruise people are in. Count the hats. It passes the time.",
+     "at": "gtbar"
+    }
+   ],
+   "down": [
+    "Long day. Forty tourists, and every one wanted a photo kissing a ray.",
+    "Engine coughed twice coming in. Twice I prayed.",
+    "Quiet today, child. Not you. Me."
+   ],
+   "cold": [
+    "Hm. You again.",
+    "I heard you. I'm not deaf, I'm busy.",
+    "Say it, and let me get back to my work."
+   ]
+  },
+  "2": {
+   "up": [
+    "Child! Come here. I have a story, and it's mostly true.",
+    "There's my racer. Sit, I saved the good shade.",
+    "You're getting island colour. Careful. You'll never leave.",
+    {
+     "x": "You took the inside line. My reef. I'll have to start charging you rent.",
+     "when": {
+      "flag": "cay_reefline"
+     }
+    },
+    {
+     "x": "Beat the crimson ski on my flats. I've told it nine times. It gets better.",
+     "when": {
+      "flag": "cay_sprint_won"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. The wind keeps backing west. I don't like it.",
+    "Clouds over West Bay. Could be nothing. Mostly it's nothing.",
+    "Jody came by asking after you. Asking very casual. Hm.",
+    {
+     "x": "Engine off. Listen. That's the reef out there, breathing.",
+     "at": "sound"
+    },
+    {
+     "x": "Deep water and patience. Somebody raised you right. Your grandmother, I'd say.",
+     "when": {
+      "flag": "cay_deep"
+     }
+    }
+   ],
+   "down": [
+    "Old men get tired, child. Even the handsome ones.",
+    "Marlon wants to race. Verna wants him in college. I'm in the middle.",
+    "Not much to say today. Sit anyway."
+   ],
+   "cold": [
+    "I'm disappointed, child. I'll get over it. Slowly.",
+    "You did what you did. I'm still the captain here.",
+    "Say what you came for. I'll answer politely."
+   ]
+  },
+  "3": {
+   "up": [
+    "Child! The best part of my day just walked in.",
+    "There's my racer. Sit. Tell me everything, and slowly.",
+    "You know what you are now? Island. Sorry, no refunds.",
+    "My sister says next year you eat at her table. That's not a question.",
+    "Look at you. Brown as a sea grape and twice as stubborn.",
+    {
+     "x": "Easter on the sand, child. Eat first. Then we talk about the wind.",
+     "at": "camp"
+    },
+    {
+     "x": "The crimson ski is still looking for its pride on my flats.",
+     "when": {
+      "flag": "cay_sprint_won"
+     }
+    }
+   ],
+   "flat": [
+    "Sit, child. Nothing needs saying. That's allowed here.",
+    "The water's talking today. Listen with me a while.",
+    "Half a century on this Sound, and it still teaches me something every week.",
+    "Tide's turning. Old men and tides, we both take our time.",
+    "A man in a linen suit asked what my boat costs. I laughed for an hour.",
+    {
+     "x": "Ginger beer, child. Rum is for people with nowhere to be at seven.",
+     "at": "gtbar"
+    },
+    {
+     "x": "That reef of ours has been on my mind. Yours too, I hope.",
+     "when": {
+      "flag": "cay_reefline"
+     }
+    }
+   ],
+   "down": [
+    "Bad day on the water. The water always wins the bad days.",
+    "Sit with me. Don't ask. I'll tell you when I'm ready.",
+    "I'm thinking about old storms. Pass me that water."
+   ],
+   "cold": [
+    "Child, I'm vexed with you. Give me a day.",
+    "You know what you did. I know you know.",
+    "I'll be polite. Don't make me be more than that."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "deroy_c_rays",
+   "ask": "Ask about the stingrays",
+   "st": 0,
+   "line": "Forty years I've fed them squid. They know my engine from a mile off.",
+   "opts": [
+    {
+     "t": "Ask if they bite",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "Deroy: \"Only the tourists who deserve it. Which is most of them.\""
+    },
+    {
+     "t": "Ask to feed them yourself",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 1
+     },
+     "r": "A ray slides over your wrist like wet silk. Deroy laughs at your face."
+    },
+    {
+     "t": "Ask what the cruise money's like",
+     "tone": "cool",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"It comes in with the ships, child. And it leaves with them.\""
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_young",
+   "ask": "Ask what he did before the rays",
+   "st": 0,
+   "line": "Raced powerboats round this island, East End to West Bay. Won it twice.",
+   "opts": [
+    {
+     "t": "Ask if he misses it",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "\"Every day the wind is right. Which is most days.\""
+    },
+    {
+     "t": "Ask who'd win, him or you",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Me, then. You, now. Don't tell anybody I said so.\""
+    },
+    {
+     "t": "Ask to see the old helmet",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 1
+     },
+     "r": "Cracked down one side. He keeps it, he says, for humility."
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_boat",
+   "ask": "Ask how an old boat stays so clean",
+   "st": 1,
+   "when": {
+    "t": 55
+   },
+   "line": "Ivan. I took her into the mangroves, tied her to six trees, and stayed with her.",
+   "opts": [
+    {
+     "t": "Ask what it was like",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Loud. Then quiet. The quiet was worse.\" He doesn't say more."
+    },
+    {
+     "t": "Say nothing, and listen",
+     "tone": "cool",
+     "fx": {
+      "t": 5,
+      "b": 1
+     },
+     "r": "Deroy pats the rail of the boat, twice, the way you pat a dog."
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_yachts",
+   "ask": "Ask about the yachts off George Town",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "I ferried a man's guests out to yachts like those. Good money. No questions.",
+   "opts": [
+    {
+     "t": "Ask whose guests",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"A man in linen.\" Deroy starts the engine. That's the end of it."
+    },
+    {
+     "t": "Say everybody needs the money",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "\"Everybody does, child. That's how they get you.\""
+    },
+    {
+     "t": "Let it go",
+     "tone": "cool",
+     "fx": {
+      "t": 2
+     },
+     "r": "Deroy nods. He's still looking at the yachts a long time after."
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_you",
+   "ask": "Ask what he makes of your riding",
+   "st": 0,
+   "line": "You ride like a visitor in a hurry. The island will teach you patience. Or not.",
+   "opts": [
+    {
+     "t": "\"Then teach me.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "\"First lesson, child: stop talking while the water's talking.\""
+    },
+    {
+     "t": "\"Patience is for second place.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 1
+     },
+     "r": "Deroy laughs. \"I said that once. Then I came second.\""
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_back",
+   "ask": "Bring him a cold ginger beer and apologise",
+   "st": -1,
+   "line": "Ginger beer. You asked around, then. Sit, child. I'm listening.",
+   "opts": [
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "cost": 3,
+     "fx": {
+      "t": 10,
+      "b": 2
+     }
+    },
+    {
+     "t": "Explain yourself",
+     "cost": 3,
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Just sit with him",
+     "tone": "sweet",
+     "cost": 3,
+     "fx": {
+      "t": 6
+     },
+     "r": "Neither of you says much. The ginger beer does the talking."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Yes, yes. And then what happened?",
+    "Now that's a story. Tell it again, slower.",
+    "Good. A good story takes its time. Go on."
+   ],
+   "flat": [
+    "I'm listening. The water's listening too.",
+    "Hm. Go on, child.",
+    "Keep talking. I'm reading the sky and you, both at once."
+   ],
+   "down": [
+    "I hear you. Sit a while.",
+    "Some days the sea gives nothing back. This is one.",
+    "Later, child. My ears are tired."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'm stealing that for the tourists.",
+    "That's good. That's a forty-dollar joke on my boat.",
+    "Child, you're wasted on racing."
+   ],
+   "flat": [
+    "I heard it. I'm deciding.",
+    "The rays laughed. I'm still thinking about it.",
+    "Tell it to Marlon. He laughs at anything."
+   ],
+   "down": [
+    "Not today, child. Save it for me.",
+    "I'll laugh tomorrow. I promise.",
+    "Good try. The tide's not funny today either."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Child! I'm telling people I won it. Nobody believes me.",
+   "Round the whole island, first. The rays are going to hear about this.",
+   "All my life on this water, and I never saw it ridden like that."
+  ],
+  "pod": [
+   "A podium round my island. Sit. The ginger beer is on me.",
+   "Podium, child. By tomorrow I'll be telling it bigger than it was.",
+   "Up there on the box. Verna's going to cry. Don't tell her I said."
+  ],
+  "pts": [
+   "Points. Good. The island doesn't give them away.",
+   "Not the top. Next round, then. Islands teach slow.",
+   "You finished. Round all of it. Plenty didn't, child."
+  ],
+  "back": [
+   "The island is long, child. Today it was longer.",
+   "Back of the field. I've been there. The view's terrible.",
+   "Don't hang your head. Come find me before the sun goes."
+  ],
+  "dnf": [
+   "What broke? Never mind. Sit. Drink some water first.",
+   "The island took your ski, not you. That's the right way round.",
+   "Marlon's already gone for the trailer. Breathe, child."
+  ],
+  "crash": [
+   "I came the minute I heard. Lie still, child. Lie still.",
+   "Don't get up. I've seen men get up too fast.",
+   "You frightened an old captain today. Don't do that twice."
+  ],
+  "ahead": {
+   "nico": {
+    "win": [
+     "And the crimson ski somewhere behind you. Good. Good."
+    ],
+    "pod": [
+     "Ahead of that loud crimson ski. I'm counting that as a second trophy."
+    ],
+    "pts": [
+     "Ahead of the crimson ski. That one's worth a ginger beer by itself."
+    ],
+    "back": [
+     "A hard day. The crimson ski had a harder one. Small mercies, child."
+    ]
+   },
+   "camille": {
+    "win": [
+     "Ahead of Camille, on my island. Somebody write that down for me."
+    ],
+    "pod": [
+     "You finished ahead of Camille. That will keep Camille up tonight."
+    ],
+    "pts": [
+     "Ahead of Camille. On a day like this, that's something."
+    ],
+    "back": [
+     "Back of the field, and still ahead of Camille. The sea is strange."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": [
+     "The crimson ski got ahead. Nico can talk. Talking isn't riding."
+    ],
+    "pts": [
+     "Nico beat you today. The island has more days than Nico does."
+    ],
+    "back": [
+     "The crimson ski will brag tonight. Fine. The rays don't listen."
+    ],
+    "dnf": [
+     "Nico will talk. You'll be back on the water before the talking's done."
+    ]
+   },
+   "camille": {
+    "pod": [
+     "Camille was ahead. Camille has ridden open sea for years. You're learning fast."
+    ],
+    "pts": [
+     "Camille rode it better today. Watch how. Then do it better."
+    ],
+    "back": [
+     "Camille was up front. It doesn't matter tonight. Next round it might."
+    ],
+    "dnf": [
+     "Camille finished and you didn't. One race, child. Islands are patient."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "Heard it on the boat radio out in the Sound. I shouted. The rays scattered."
+   ],
+   "pod": [
+    "A podium! I told every tourist on the boat. Two of them clapped."
+   ],
+   "pts": [
+    "Points, I heard. Good. Keep finishing, child. The rest comes."
+   ],
+   "back": [
+    "Back of the field, the radio said. The sea humbles us all. Come back to ours."
+   ],
+   "dnf": [
+    "Heard you didn't finish. You're whole? That's the only thing I'm asking."
+   ],
+   "crash": [
+    "Marlon showed me the clip. Call an old captain, child. Tonight."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "cay_reef",
+   "leg": "R3",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "sound",
+   "title": "The reef line",
+   "scene": [
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Deroy at the wheel of his white open boat over pale sand flats in the afternoon, salt-white cap pushed back, beckoning toward the camera.",
+     "say": [
+      [
+       "deroy",
+       "All afternoon, child. The reef line, end to end. I even packed sandwiches."
+      ]
+     ]
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy reads a phone shaded under the brim of his salt-white cap on the boat in the afternoon, the screen turned toward him, frowning.",
+     "cap": "Deroy's phone buzzes. He reads it twice, and the grin goes somewhere else."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy lowers the phone and looks toward the camera from the boat's wheel in the afternoon, sunglasses pushed up, the reef a dark seam behind.",
+     "say": [
+      [
+       "deroy",
+       "Verna. The condo's man is at her camp. She wants you there. Your call, child."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Go out with Deroy",
+     "tone": "bold",
+     "fx": {
+      "flag": "cay_scout_go",
+      "cue": "cay_scout",
+      "b": 2
+     }
+    },
+    {
+     "t": "Go to Verna's meeting",
+     "tone": "honest",
+     "fx": {
+      "flag": "cay_meet_go",
+      "cue": "cay_meeting",
+      "bk": {
+       "verna": 2
+      }
+     },
+     "r": "Deroy waves you off. \"Go. Verna doesn't ask twice.\""
+    }
+   ]
+  },
+  {
+   "id": "cay_scout",
+   "leg": "R3",
+   "wd": 3,
+   "slot": "a",
+   "when": {
+    "flag": "cay_scout_go"
+   },
+   "title": "Inside or outside",
+   "scene": [
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Deroy steers his white open boat fast across pale sand flats in the afternoon, spray off the bow, stingray shadows gliding below, cap pulled low.",
+     "cap": "Out over the sand flats, the water so clear the boat's shadow runs alongside."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy idles the boat beside the reef line in the afternoon, leaning out and pointing at a dark seam of coral just under the clear surface.",
+     "say": [
+      [
+       "deroy",
+       "The course runs along this reef. Tuck in close and you save the long way round."
+      ]
+     ]
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "down"
+      ]
+     ],
+     "shot": "Deroy leans on the boat's rail in the afternoon, looking northwest past the reef at the open sea, sunglasses pushed up, unsmiling.",
+     "say": [
+      [
+       "deroy",
+       "Calm, she's a gift. In a Nor'wester, this reef bites. Remember I told you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hug the reef",
+     "tone": "bold",
+     "fx": {
+      "flag": "cay_reefline",
+      "edge": {
+       "turn": 0.005,
+       "until": "R3"
+      },
+      "xp": {
+       "ride": 20
+      }
+     },
+     "r": "Deroy shakes his head, smiling. \"Brave. I was brave too. Once.\""
+    },
+    {
+     "t": "Run wide, in deep water",
+     "tone": "honest",
+     "fx": {
+      "flag": "cay_deep",
+      "b": 2,
+      "xp": {
+       "ride": 20
+      }
+     },
+     "r": "\"Patience. Good. The long way round has never sunk anybody.\""
+    }
+   ]
+  },
+  {
+   "id": "cay_sprint",
+   "leg": "R3",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "sound",
+   "title": "North Sound sprint",
+   "scene": [
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Deroy stands on the bow of his white boat anchored over the sand flats in the afternoon, holding a white towel high like a start flag.",
+     "cap": "Good Friday. Deroy's boat is the start line. Half the Sound came to watch."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy points along the sand flats in the afternoon toward a distant channel marker, the reef a dark seam beyond, grinning under his salt-white cap.",
+     "say": [
+      [
+       "deroy",
+       "To the channel marker and back. No buoys, no stewards. Just my towel and God."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "tone": "bold",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "vs": "nico"
+      }
+     },
+     "win": {
+      "fx": {
+       "flag": "cay_sprint_won",
+       "b": 6,
+       "grudge": {
+        "nico": 4
+       },
+       "respect": {
+        "nico": 4
+       }
+      },
+      "then": [
+       {
+        "bg": "sound",
+        "who": [
+         [
+          "deroy",
+          "up"
+         ]
+        ],
+        "shot": "Deroy whoops on the bow of his anchored boat in the afternoon, the white towel swinging over his head, small boats at a distance behind.",
+        "say": [
+         [
+          "deroy",
+          "That's my water you just won on, child. I'm taking half the credit."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 4,
+       "grudge": {
+        "nico": 2
+       }
+      },
+      "then": [
+       {
+        "bg": "sound",
+        "who": [
+         [
+          "deroy",
+          "flat"
+         ]
+        ],
+        "shot": "Deroy sits on the gunwale of his anchored boat in the afternoon, the white towel over one shoulder, smiling kindly toward the camera.",
+        "say": [
+         [
+          "deroy",
+          "Water's water, child. You'll have it Monday."
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_forecast",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "a",
+   "fixed": true,
+   "at": "camp",
+   "title": "The sky turns",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy stands at the edge of Verna's beach camp in the afternoon, cap in his hand, squinting northwest at a dark bank of cloud over the sea.",
+     "cap": "Easter Sunday, after lunch. The sea grape leaves flip pale side up, all at once."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ],
+      [
+       "verna",
+       "down"
+      ],
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy, Verna in her wide sun hat and Marlon with his cap on backwards gather round a radio on a cooler under the tarps, afternoon, the sky darkening.",
+     "cap": "The radio on the cooler says it before anybody will: a Nor'wester, by morning."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy points up the coast in the afternoon, blue tarps snapping behind him, his salt-white cap pulled down hard, the sea turning grey.",
+     "say": [
+      [
+       "deroy",
+       "West and north coasts rough. The north coast worst. That's your race, child."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "cay_reefline"
+       },
+       "say": [
+        [
+         "deroy",
+         "That inside line of yours? Tomorrow it's a different animal. It'll break white."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "cay_deep"
+       },
+       "say": [
+        [
+         "deroy",
+         "You picked deep water. Good. Tomorrow, deep water is the only friend out there."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Help the family tie down the tarps",
+     "tone": "sweet",
+     "fx": {
+      "bk": {
+       "verna": 4
+      },
+      "b": 2
+     },
+     "r": "Marlon shows you the knot. Verna checks it anyway."
+    },
+    {
+     "t": "Ask Deroy where it will bite",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "flag": "cay_forecast_read"
+     },
+     "then": [
+      {
+       "bg": "camp",
+       "who": [
+        [
+         "deroy",
+         "flat"
+        ]
+       ],
+       "shot": "Deroy crouches on the sand at the camp in the afternoon, drawing the island's outline with one finger and tapping its north side, tarps behind.",
+       "say": [
+        [
+         "deroy",
+         "North side, ride the backs of the swells. Never fight them. They're older."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Tell Rory to soften the setup",
+     "tone": "cool",
+     "fx": {
+      "tk": {
+       "rory": 2
+      }
+     },
+     "r": "Rory is already reaching for a wrench before you finish."
+    }
+   ]
+  },
+  {
+   "id": "deroy_sunset",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "sound",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "Where the wall drops",
+   "fx": {
+    "b": 6
+   },
+   "scene": [
+    {
+     "bg": "sound",
+     "light": "day",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy steers his white open boat across North Sound in golden late-afternoon light, the sun low, the water shading from aqua to deep blue.",
+     "cap": "Back of the field. Deroy says nothing about it. He only says: come.",
+     "v": [
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Back of the field, but ahead of Camille. Deroy calls that a story already."
+      },
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "cap": "Back of the field, and still ahead of Nico. Deroy only says: come."
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Nico finished well ahead. Deroy doesn't mention it. He only says: come."
+      }
+     ]
+    },
+    {
+     "bg": "sound",
+     "light": "day",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy cuts the engine at the edge of the reef in golden late-afternoon light, the boat drifting where pale water meets sudden cobalt.",
+     "say": [
+      [
+       "deroy",
+       "Here. Sand, sand, sand. Then the wall drops a mile straight down."
+      ]
+     ]
+    },
+    {
+     "bg": "sound",
+     "light": "day",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Deroy sits on the gunwale in golden late-afternoon light, looking down into the cobalt water, one hand trailing over the side, smiling.",
+     "say": [
+      [
+       "deroy",
+       "Out here nobody is back of the field. Everybody's small. It's a comfort, child."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "cay_reefline"
+       },
+       "say": [
+        [
+         "deroy",
+         "That reef you hugged? From here it's a thin dark line. Big things look small."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "say": [
+        [
+         "deroy",
+         "Camille rode it better today. Out here, everybody's small. It's a comfort."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Deroy walks up the sand toward the camp's string lights at dusk, cap in hand, the barbecue drum glowing orange ahead of him.",
+     "cap": "He waits for the sun to go before he starts the engine. Then he walks you back to camp."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "cay_reefline"
+   },
+   "x": "A photo on your shelf: the reef line from Deroy's boat, the one you hugged.",
+   "card": {
+    "pic": "sound",
+    "lines": [
+     "Deroy sent it with no note.",
+     "He still shows the tourists where the racer went inside."
+    ]
+   }
+  },
+  {
+   "x": "A photo on your shelf: the reef line from Deroy's boat, dark in clear water.",
+   "card": {
+    "pic": "sound",
+    "lines": [
+     "Deroy still feeds the rays every morning.",
+     "He tells the tourists a racer once listened to him."
+    ]
+   }
+  }
+ ]
+}
