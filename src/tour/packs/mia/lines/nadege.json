@@ -1870,104 +1870,6 @@
    ]
   },
   {
-   "id": "nadege_vote_friend",
-   "leg": "R8",
-   "wd": 2,
-   "slot": "a",
-   "fixed": true,
-   "at": "basin",
-   "var": "mia_vote",
-   "pri": 4,
-   "when": {
-    "posx": 5,
-    "barsx": 2,
-    "sto": {
-     "ari": 3
-    },
-    "tk": {
-     "ari": 36
-    },
-    "noflag": "mia_ari_withdrew"
-   },
-   "title": "Item seven",
-   "fx": {
-    "flag": "mia_vote_pass"
-   },
-   "scene": [
-    {
-     "bg": "basin",
-     "light": "day",
-     "who": [
-      [
-       "ari",
-       "flat"
-      ],
-      [
-       "nadege",
-       "flat"
-      ]
-     ],
-     "shot": "Ari Lozano in the second row of folding chairs in the commission tent, field vest, arms folded, Nadège Célestin at the lectern beyond.",
-     "cap": "Ari came to the vote and sits in the second row. Seat four keeps glancing over."
-    },
-    {
-     "bg": "basin",
-     "light": "day",
-     "who": [
-      [
-       "nadege",
-       "flat"
-      ]
-     ],
-     "shot": "Nadège Célestin at the lectern in the commission tent, one hand flat on her notes, the graffiti grandstand framed in the open tent flap behind.",
-     "say": [
-      [
-       "nadege",
-       "A rider from here. Top five in the world. Who rides where the scientists ask."
-      ]
-     ]
-    },
-    {
-     "bg": "basin",
-     "light": "day",
-     "who": [
-      [
-       "nadege",
-       "up"
-      ]
-     ],
-     "shot": "Nadège Célestin laughing at the lectern as the commissioners stand to leave, bangles sliding as she presses both hands to her face.",
-     "say": [
-      [
-       "nadege",
-       "Three to two. Ari nodded at seat four. Seat four nodded back. That's Miami."
-      ]
-     ]
-    }
-   ],
-   "ch": [
-    {
-     "t": "Hug her",
-     "tone": "sweet",
-     "fx": {
-      "b": 4
-     },
-     "r": "Bangles first. Then the hug. She's already texting the barge company."
-    },
-    {
-     "t": "\"Go thank Ari.\"",
-     "tone": "honest",
-     "fx": {
-      "t": 3,
-      "bk": {
-       "ari": 2
-      }
-     },
-     "r": "\"Ari will hate being thanked. I'll do it loudly.\""
-    }
-   ]
-  },
-  {
    "id": "nadege_vote_room",
    "leg": "R8",
    "wd": 2,
@@ -2238,7 +2140,7 @@
       ]
      ],
      "shot": "Nadège Célestin alone in the empty graffiti grandstand at the Basin in golden light, her face lit by a phone held low, one hand over her mouth.",
-     "cap": "Back in Miami, Nadège watches on a phone in the grandstand that lost the vote."
+     "cap": "In Miami, Nadège watches on a phone, alone in the grandstand she meant to fill."
     },
     {
      "kind": "phone",
@@ -2296,7 +2198,7 @@
        "cold"
       ]
      ],
-     "shot": "Rafael Altamar on the St. Pete pier in late golden light, open silk shirt and cream trousers, an unlit cigar, looking out at the flat water.",
+     "shot": "Rafael Altamar, heavy, slicked grey hair, on the St. Pete pier in late golden light, open silk shirt, gold bracelet, an unlit cigar, looking out at the water.",
      "say": [
       [
        "rafael",
@@ -2311,7 +2213,7 @@
        "say": [
         [
          "rafael",
-         "You beat Nico on a pier in St. Pete. Enjoy it. Nobody will remember."
+         "You beat my seven on somebody else's pier. Nobody in Miami saw it."
         ]
        ]
       },
@@ -2322,7 +2224,7 @@
        "say": [
         [
          "rafael",
-         "Nico likes this pier. Maybe we move the whole thing here."
+         "The seven likes this pier. Maybe we move the whole thing here."
         ]
        ]
       }
@@ -2331,7 +2233,7 @@
    ],
    "ch": [
     {
-     "t": "Call Nadège back",
+     "t": "Call Nadège again from the trailer",
      "tone": "sweet",
      "fx": {
       "b": 4,
@@ -2429,7 +2331,7 @@
        "cold"
       ]
      ],
-     "shot": "Rafael Altamar walks the St. Pete pier toward the parking lot in late golden light, unlit cigar, a cream jacket over one shoulder.",
+     "shot": "Rafael Altamar, heavy, slicked grey hair, walks the St. Pete pier toward the parking lot in late golden light, silk shirt, cream trousers, unlit cigar.",
      "say": [
       [
        "rafael",
@@ -2444,7 +2346,7 @@
        "say": [
         [
          "rafael",
-         "Ahead of Nico. On a pier. In St. Pete. Write it down nowhere."
+         "Ahead of my seven. On a pier. In St. Pete. Write it down nowhere."
         ]
        ]
       },
@@ -2464,7 +2366,7 @@
    ],
    "ch": [
     {
-     "t": "Call Nadège back",
+     "t": "Call Nadège again from the trailer",
      "tone": "sweet",
      "fx": {
       "b": 3,
