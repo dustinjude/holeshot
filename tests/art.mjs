@@ -88,7 +88,7 @@ const denyRe = wordRe(deny, 'i'), banRe = wordRe(ban, 'i');
 const hits = K.filter(k => denyRe.test(P(k)) || banRe.test(P(k)));
 check(deny.length > 3 && !hits.length, `no prompt has a deny word (${deny.length}) or a PROMPTBAN word (${ban.length})` + (hits.length ? ': ' + hits.slice(0, 3).map(k => k + ' ' + (P(k).match(denyRe) || P(k).match(banRe))[0]).join(', ') : ''));
 const core = readFileSync(join(ROOT, 'src/game/core.js'), 'utf8');
-const roster = [...core.slice(core.indexOf('const RACERS'), core.indexOf('const CRAFTS')).matchAll(/name:'([^']+)'(?:,full:'([^']+)')?/g)].flatMap(m => [m[1], ...(m[2] || '').split(' ')]).filter(Boolean);
+const roster = [...core.slice(core.indexOf('const RACERS'), core.indexOf('//<R1 riders>')).matchAll(/name:'([^']+)'(?:,full:'([^']+)')?/g)].flatMap(m => [m[1], ...(m[2] || '').split(' ')]).filter(Boolean);
 check(roster.length >= 10 && roster.every(w => REALPEOPLE.includes(w)), 'REALPEOPLE holds every name and surname in RACERS');
 check(!K.some(k => wordRe(REALPEOPLE, '').test(P(k))), 'no prompt names a real rider');
 
