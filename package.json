@@ -15,7 +15,8 @@
     "test:photo": "node tests/photo.mjs",
     "test:lines": "node tools/pack-check.mjs --stats",
     "test:packcheck": "node tests/packs-fixture/run.mjs",
-    "test:art:old": "node tests/art.mjs",
+    "test:kernel": "node tests/kernel.mjs",
+    "test:art:old": "node tests/art-old.mjs",
     "test:talk:old": "node tests/talk-old.mjs",
     "test:cloud": "node tests/cloud.mjs"
   },
