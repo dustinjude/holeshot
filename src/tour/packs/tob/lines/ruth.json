@@ -1942,7 +1942,7 @@
        "down"
       ]
      ],
-     "cap": "Pak Hendra: \"The lake is difficult.\" Nothing else.",
+     "cap": "Pak Hendra: \"Next year, my boat shows you the course. Free.\"",
      "v": [
       {
        "when": {
@@ -1951,25 +1951,25 @@
          "tob_spoke"
         ]
        },
-       "cap": "Pak Hendra: \"The lake is difficult. So are you. My fee, their speech.\""
+       "cap": "Pak Hendra: \"My fee, their speech, the back of the field. A full week.\""
       },
       {
        "when": {
         "flag": "tob_spoke"
        },
-       "cap": "Pak Hendra: \"The lake is difficult. You made it more difficult for me.\""
+       "cap": "Pak Hendra: \"Wind does not care who you spoke for. Rest.\""
       },
       {
        "when": {
         "flag": "tob_hendra_side"
        },
-       "cap": "Pak Hendra: \"The lake is difficult. For both of us. Thank you for saying so.\""
+       "cap": "Pak Hendra: \"My workers watched you to the end. They respect that.\""
       },
       {
        "when": {
         "flag": "tob_fee"
        },
-       "cap": "Pak Hendra: \"The lake is difficult. Next year my boat shows you the course.\""
+       "cap": "Pak Hendra: \"Next year my boat shows you the course. My guest.\""
       }
      ]
     }
