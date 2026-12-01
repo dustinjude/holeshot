@@ -393,7 +393,7 @@
      "who": [["teo", "flat"]],
      "shot": "Teo opens a leather document folder on a small balcony table at night, reading glasses on their cord, lanterns on the sand below.",
      "tag": ["throw"],
-     "say": [["teo", "Your practice times are very good. A friend in Miami noticed. He notices everything."]],
+     "say": [["teo", "Your practice times are very good. A friend in Miami noticed. He notices things."]],
      "v": [
       {"when": {"flag": "doh_sacha_con"}, "say": [["teo", "Your launch map, your trim off the line. Doha sent me the sheet. Very neat."]]}
      ]
