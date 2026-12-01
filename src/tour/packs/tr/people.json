@@ -497,6 +497,12 @@
    "lourdes": 1,
    "nour": 1,
    "vale": 1
+  },
+  "refs": {
+   "m": [
+    "refs/rory-face.jpg",
+    "refs/rory-34.jpg"
+   ]
   }
  },
  "quinn": {
@@ -751,10 +757,12 @@
    "vale": 1
   },
   "tour": true,
-  "refs": [
-   "refs/lux-face.jpg",
-   "refs/lux-34.jpg"
-  ]
+  "refs": {
+   "w": [
+    "refs/lux-face.jpg",
+    "refs/lux-34.jpg"
+   ]
+  }
  },
  "marisa": {
   "n": "Marisa",
