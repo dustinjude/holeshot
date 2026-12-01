@@ -15,8 +15,8 @@
     "The pier's public. The boat isn't.",
     "Say it from there. Don't come aboard.",
     {
-     "x": "Ying's deck is big. Stand at the other end of it.",
-     "at": "club"
+     "x": "I'm eating alone tonight. On purpose. Walk on, racer.",
+     "at": "market"
     }
    ],
    "down": [
@@ -45,12 +45,12 @@
     "Can't talk long. Tanks don't fill themselves.",
     "You're the racer who stares at hulls.",
     {
-     "x": "Ying's music is too loud. I love it. Don't tell Ying.",
-     "at": "club"
+     "x": "Night off. Don't tell my divers how much squid I eat.",
+     "at": "market"
     }
    ],
    "down": [
-    "Bad day on the water. Seasick clients, both ends.",
+    "Bad day on the water. Four seasick clients, one bucket.",
     "The engine coughed twice. I'm not superstitious. I'm listening.",
     "Not much to say. Ask me later."
    ],
@@ -79,8 +79,8 @@
     "Hey. I'm mid-knot. Talk.",
     "Hand me that fin. No, the other one. The other other one.",
     {
-     "x": "A race weekend on Ying's deck. Everybody here lies about lap times.",
-     "at": "club"
+     "x": "Every stall here says it grills the best squid. One of them is right.",
+     "at": "market"
     }
    ],
    "down": [
@@ -96,7 +96,7 @@
   },
   "2": {
    "up": [
-    "There you are! I saved you the shade on the bow.",
+    "Shade on the bow. I saved it. Don't make it a thing.",
     "I told my crew about you. They laughed. The good kind.",
     "Look at you. Sunburnt in all the wrong places.",
     {
@@ -104,7 +104,7 @@
      "at": "market"
     },
     {
-     "x": "You asked who sees my photos. Nobody asks. I liked that.",
+     "x": "You asked who sees my photos. Most people just pose. I liked that.",
      "when": {
       "flag": "pat_nok_asked"
      }
@@ -115,8 +115,8 @@
     "Slack tide at four. Everything goes still. Even me.",
     "You smell like fuel and sunscreen. It works.",
     {
-     "x": "Dance? No. Stand near me while the band plays. Same thing.",
-     "at": "club"
+     "x": "Hold hands? No. Walk the stalls next to me. Same thing.",
+     "at": "market"
     }
    ],
    "down": [
@@ -157,8 +157,8 @@
      "at": "pier"
     },
     {
-     "x": "Ying keeps asking about you. I keep saying nothing. Loudly.",
-     "at": "club"
+     "x": "The squid auntie asked about you. I said nothing. Loudly.",
+     "at": "market"
     }
    ],
    "down": [
@@ -250,14 +250,20 @@
     {
      "t": "\"Nobody. A ski and a grandmother.\"",
      "tone": "funny",
+     "need": {
+      "romnx": 0
+     },
      "fx": {
       "b": 2,
       "sp": 2
      }
     },
     {
-     "t": "\"Someone in Miami. It isn't simple.\"",
+     "t": "\"Someone, yes. It isn't simple.\"",
      "tone": "honest",
+     "need": {
+      "romn": 1
+     },
      "fx": {
       "t": 5,
       "sp": -3
@@ -266,11 +272,25 @@
     },
     {
      "t": "Say nobody, knowing it isn't true",
+     "need": {
+      "romn": 1
+     },
      "fx": {
       "lie": 1,
       "flag": "pat_nok_lied",
       "sp": 3
      }
+    },
+    {
+     "t": "\"Ask me again on the boat.\"",
+     "tone": "cool",
+     "need": {
+      "romnx": 0
+     },
+     "fx": {
+      "sp": 2
+     },
+     "r": "Nok grins. \"On the boat you can't walk away. Deal.\""
     }
    ]
   },
@@ -477,7 +497,7 @@
  "race": {
   "win": [
    "I held up a dive slate all last lap. Two letters, huge: OK. You won!",
-   "You won! The whole boat jumped. One diver fell in. Worth it.",
+   "You won! One of my divers fell in cheering. I left them there a minute.",
    "First! Come out on the boat. We're going fast somewhere. No reason."
   ],
   "pod": [
@@ -503,7 +523,7 @@
   "ahead": {
    "nico": {
     "win": [
-     "You won, and Nico looked at your tail all day. Delicious."
+     "You won, and Nico looked at your stern all day. Delicious."
     ],
     "pod": [
      "Ahead of Nico. The gold sunglasses came off. That's how I knew."
@@ -672,7 +692,7 @@
        "up"
       ]
      ],
-     "shot": "Nok on the dive boat's deck at the pier in bright afternoon sun, holding a phone up at arm's length, its back to the lens, grinning.",
+     "shot": "Nok on the dive boat's deck at the pier in bright afternoon sun, grinning over the back of a raised phone.",
      "cap": "Nok shoots you against the tank rack. Then again. Then a third, for the light."
     },
     {
@@ -852,11 +872,11 @@
        "kind": "insert",
        "insert": "baylights",
        "night": true,
-       "cap": "Along the beach road, the lights go out one block at a time."
+       "cap": "Across the bay, the beach road's lights go out one block at a time."
       },
       {
        "kind": "black",
-       "cap": "The boat rocks. Nobody counts the minutes."
+       "cap": "Somewhere past Koh Larn the tide turns. Nobody checks the table."
       },
       {
        "kind": "morning",
@@ -866,7 +886,7 @@
          "up"
         ]
        ],
-       "cap": "Race day, six o'clock. Nok is already untying the lines."
+       "cap": "Race day, six o'clock. Nok, dressed and capped, is already untying the lines."
       }
      ]
     },
@@ -892,8 +912,8 @@
      ]
     },
     {
-     "t": "\"Race tomorrow. Good night, Captain.\"",
-     "tone": "honest",
+     "t": "\"Race tomorrow. Save me the minute.\"",
+     "tone": "cool",
      "fx": {
       "b": 3
      }
@@ -981,7 +1001,10 @@
       "pmood": -3
      }
     }
-   ]
+   ],
+   "vgate": {
+    "met": "nok"
+   }
   },
   {
    "id": "nok_last_lied",
@@ -1008,7 +1031,7 @@
      "bg": "pier",
      "who": [],
      "shot": "An empty berth at the concrete pier at night, one coiled line left on a bollard, pier lamps on black water.",
-     "cap": "Nok's berth is empty. The boat went out early, the night guard says. Alone."
+     "cap": "Nok's berth is empty. The boat left at dawn, the night guard says. Alone."
     },
     {
      "kind": "phone",
@@ -1045,7 +1068,10 @@
       "pmood": -3
      }
     }
-   ]
+   ],
+   "vgate": {
+    "met": "nok"
+   }
   },
   {
    "id": "nok_last_end",
@@ -1095,7 +1121,7 @@
    ],
    "ch": [
     {
-     "t": "\"Come dive the wall off Grand Cayman. Stay.\"",
+     "t": "\"Grand Cayman has a wall. Come dive it. Then stay.\"",
      "heart": true,
      "tone": "wild",
      "need": {
@@ -1139,7 +1165,8 @@
       "flag": "hv_nok",
       "rom": 7,
       "sp": 4
-     }
+     },
+     "r": "Nok says yes before thinking. Nok never does that."
     },
     {
      "t": "\"Thank you for the week, Nok.\"",
@@ -1169,7 +1196,10 @@
       }
      ]
     }
-   ]
+   ],
+   "vgate": {
+    "met": "nok"
+   }
   },
   {
    "id": "nok_last_any",
@@ -1210,7 +1240,10 @@
       "b": 1
      }
     }
-   ]
+   ],
+   "vgate": {
+    "met": "nok"
+   }
   }
  ],
  "dates": [
@@ -1231,7 +1264,7 @@
        "up"
       ]
      ],
-     "shot": "Nok stows two snorkel masks and fins in a crate on the dive boat's deck at the pier, golden late afternoon, Koh Larn on the horizon.",
+     "shot": "Nok stows two snorkel masks and fins in a crate on the dive boat's deck at the pier, gold light before sunset, Koh Larn beyond.",
      "cap": "Nok has the engine warm. Koh Larn and back before the light goes."
     },
     {
@@ -1243,7 +1276,7 @@
        "up"
       ]
      ],
-     "shot": "Nok at the dive boat's wheel at the pier in golden late afternoon, cap backwards, grinning toward the camera over one shoulder.",
+     "shot": "Nok at the dive boat's wheel at the pier in gold light before sunset, cap backwards, grinning toward the camera over one shoulder.",
      "say": [
       [
        "nok",
@@ -1270,7 +1303,7 @@
        "flat"
       ]
      ],
-     "shot": "Nok eats noodles from a paper cup on the boat's deck bench at night, feet up on a dive tank, pier lamps behind.",
+     "shot": "Nok eats noodles from a paper cup, sitting cross-legged on the boat's deck bench at night, pier lamps behind.",
      "say": [
       [
        "nok",
@@ -1595,7 +1628,7 @@
  "follow": {
   "greet": {
    "up": [
-    "New town, new water. Racer! I found the best reef already.",
+    "New town, new water. Racer! I found the best swim already.",
     "The locals hate me. I dived their spot before breakfast.",
     "There you are. The paddock's loud. I like it."
    ],
@@ -1605,7 +1638,7 @@
     "Sit. Tell me which buoy scares you."
    ],
    "down": [
-    "I miss my boat. Don't tell the boat.",
+    "I miss my boat. It's a boat. I know. Still.",
     "Bad dive. The current here doesn't know me.",
     "Quiet day. Stand by me. That's enough."
    ],
@@ -1619,7 +1652,7 @@
    {
     "id": "nok_f_reef",
     "ask": "Ask what Nok found under the water today",
-    "line": "A wall, a turtle, and a diver who panicked. I calmed one of them.",
+    "line": "A wall, a fish I can't name, and a diver who panicked. I calmed one of them.",
     "opts": [
      {
       "t": "\"Which one?\"",

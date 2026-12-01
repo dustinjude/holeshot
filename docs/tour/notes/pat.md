@@ -68,3 +68,21 @@ Read from other packs: `doh_sacha_con` (Doha, in `pat_suite`), `nico_envelope_se
   schedule has `["pier",20,24,{wd:[6,7]}]` first: the bible's Saturday-night club row is given up for them.
 - Nok follows you with `need:{b:40, sp:60}` (bible bond 50): bond starts at 5, and 50 isn't reachable in a week without a date.
 - Nok's clean fling keeps the dive slate: insert `slate`, added by the engine on plate-one-engine.
+
+## Checker at hand-in
+
+- `node tools/pack-check.mjs src/tour/packs` on this branch: 1 error in pat, `mee.json` `pat_pump` → host `camille_pump`,
+  which is on plate-one-tr.
+- Scratch tree with tr, mia and doh from their branches, `--complete`: the errors in pat are all others' files not yet
+  written or merged: `nok.json` dock `hav:enddock` (Havasu pending), `nok.json` epi `slate` (on plate-one-engine, not yet
+  in plate-one-tr's inserts), `tan.json` `pat_card_envelope` read (set by Quinn's chat on tr, not written yet).
+- Pictures: 213 of 220 with tr present (197 on this branch alone).
+- Every lines file was drafted by one agent and reviewed and fixed by another.
+
+## Open for the head writer
+
+- Throw flags are `pat_throw_r2*` (settled call 1); bible 5.2 and 7.2 still say `tr_throw_r2*`.
+- Nok's heartbreak comes only from a lie (`pat_nok_lied`, a chat that needs another claim on you); the bible's "Nok chose
+  the boat" route is not written.
+- `ying_lease` gated at trust 57 (bible "trust 50").
+- Quinn's part `quinn_envelope` isn't on plate-one-tr yet, so `pat_show` (1 host choice) has not been read with it.
