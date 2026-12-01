@@ -4,7 +4,7 @@
    "up": [
     "Oh. You. I'm mid-bounce, so make it quick.",
     "Huh. Didn't think you remembered the way to the yard.",
-    "I'm in a good mood. Please don't test it."
+    "Good mood today. It's fragile. Handle with care."
    ],
    "flat": [
     "Door's open because it's hot. Not because of you.",
@@ -119,7 +119,7 @@
     }
    ],
    "flat": [
-    "Hey. You're my favourite interruption.",
+    "Hey. You just interrupted a bad take. Thank you.",
     "Listen to this and tell me the truth. Gently.",
     "I cleaned the box. Look. A clean box. For no reason.",
     {
@@ -281,7 +281,7 @@
    "line": "A loan. Boyd's. Thirty grand at friend rates. It's forty-one now. Friends, huh?",
    "opts": [
     {
-     "t": "\"Why didn't you tell me?\"",
+     "t": "\"You never said a word.\"",
      "tone": "honest",
      "fx": {
       "t": 4,
@@ -290,7 +290,7 @@
      "r": "\"Because you'd try to fix it. Like now. Look at your face.\""
     },
     {
-     "t": "Say nothing. Sit on the amp.",
+     "t": "Sit on the amp and listen",
      "tone": "sweet",
      "fx": {
       "b": 4,
@@ -309,7 +309,7 @@
    "line": "Seventeen, my bedroom, a hook. Lux heard it through the window. Then the radio.",
    "opts": [
     {
-     "t": "Stay with Yoyi a while",
+     "t": "Ask Yoyi to play it, just once",
      "tone": "sweet",
      "fx": {
       "b": 5,
@@ -350,7 +350,7 @@
      }
     },
     {
-     "t": "\"Sounds lonely.\"",
+     "t": "\"You should get a hobby.\"",
      "tone": "cool",
      "fx": {
       "b": -2
@@ -405,7 +405,7 @@
     "Stop. I'm wheezing. My glasses fogged up."
    ],
    "flat": [
-    "Six out of ten. The timing's off. Run it back.",
+    "Funny. Late on the punchline, though. Run it back.",
     "I'll laugh at that later. In the booth. Alone."
    ],
    "down": [
@@ -419,7 +419,7 @@
     "Say that again into the mic. For the archive."
    ],
    "flat": [
-    "Is that a line? It's a decent line. I'm sampling it.",
+    "Ooh. Say it slower. I'm sampling that.",
     "In a metal box that smells like solder? Commitment."
    ],
    "down": [
@@ -446,7 +446,7 @@
    "Forget the sheet. The track's better than the race. Come record."
   ],
   "dnf": [
-   "Hey. Come here. Machines are liars. You're fine. Sit.",
+   "Hey. Engines quit. People don't. Sit with me.",
    "Sit with me. We'll make something out of the bad part."
   ],
   "crash": [
@@ -853,7 +853,7 @@
       "sp": 6,
       "flag": "mia_yoyi_flew"
      },
-     "r": "Yoyi books the seat before you finish the sentence."
+     "r": "Yoyi has the seat booked while you're still talking."
     },
     {
      "t": "\"Watch from the side of the stage. On video.\"",
@@ -1026,7 +1026,7 @@
      "say": [
       [
        "yoyi",
-       "Pez. I've had a crush on you since the sixth grade. Tell me to shut up."
+       "Pez. I've had a crush on you longer than I've had this box. Tell me to shut up."
       ]
      ]
     }
@@ -1263,7 +1263,7 @@
    ],
    "ch": [
     {
-     "t": "Pay $5,000 toward it",
+     "t": "Put $5,000 on Yoyi's loan",
      "cost": 5000,
      "tone": "sweet",
      "fx": {
@@ -2080,7 +2080,7 @@
      "say": [
       [
        "yoyi",
-       "Two kids from Hialeah at the sandbar. Look at us, Pez. Look at us."
+       "Two Hialeah rats at the sandbar. Look at us, Pez. Look at us."
       ]
      ]
     },
@@ -3004,6 +3004,9 @@
       "t": "Kiss Yoyi in arrivals",
       "heart": true,
       "tone": "sweet",
+      "need": {
+       "seen": "yoyi_take"
+      },
       "fx": {
        "sp": 4,
        "b": 2
