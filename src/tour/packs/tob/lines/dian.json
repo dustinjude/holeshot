@@ -54,7 +54,7 @@
     "There you are. I need a rider in the foreground. Not you. Fine, you.",
     "My editor wants human interest. You're human. Interest me.",
     "{mynum}. I looked you up. Your results read like an honest person's.",
-    {"x": "Paddock light's flat till three. Then the wind. Then it's beautiful.", "at": "balige"}
+    {"x": "Paddock light's flat. Then the wind comes. Then it's beautiful.", "at": "balige"}
    ],
    "flat": [
     "Coffee's terrible. The lake's worse. How are you?",
@@ -86,7 +86,7 @@
     "Stand there. No, there. The light likes you. Annoying.",
     "Tell me something the lake would want in the paper.",
     "Quinn wants my long lens for a week. Quinn can't have it.",
-    {"x": "Shore at sunset. Everyone gets poetic. Resist.", "at": "shore"}
+    {"x": "The shore at this hour. Everyone gets poetic. Resist.", "at": "shore"}
    ],
    "down": [
     "They cut my caption. Four words. The four that mattered.",
@@ -182,7 +182,7 @@
    "when": {"flag": "tob_con"},
    "line": "Balance. Everyone gets a picture. Why are you looking at me like that?",
    "opts": [
-    {"t": "\"Whose assignment was it?\"", "tone": "bold", "fx": {"flag": "tob_asked", "unflag": "tob_con", "t": 3}, "r": "Dian goes still. Hendra's PR people. A day-rate, for the real story. Dian pulls the frame."},
+    {"t": "\"Whose assignment was it?\"", "tone": "bold", "fx": {"flag": "tob_asked", "unflag": "tob_con", "t": 3}, "r": "Dian goes still. Hendra's press office. A day-rate, for the real story. Dian pulls the frame."},
     {"t": "\"No reason. Nice picture.\"", "tone": "cool", "fx": {"b": 1}}
    ]
   },
@@ -380,7 +380,7 @@
        "bg": "balige",
        "who": [["dian", "down"]],
        "shot": "Dian stands at the edge of the hospitality canopy at dusk, looking at the grass, notebook pressed shut against the vest.",
-       "say": [["dian", "Hendra's PR people. A day-rate. It pays for the real story. I hate this."]]
+       "say": [["dian", "Hendra's press office. A day-rate. It pays for the real story. I hate this."]]
       },
       {
        "bg": "balige",
@@ -585,7 +585,7 @@
    "id": "dian_t_ad",
    "leg": "R7",
    "when": {"wd": 7, "slot": "n", "flag": "tob_con"},
-   "text": "Hendra's ad is printed. Your face, his cages. His PR paid my day-rate. You never asked.",
+   "text": "Hendra's ad is out. Your face, his cages. His office paid me. You never asked.",
    "opts": [
     {"t": "\"You should have told me.\"", "tone": "honest", "fx": {"flag": "tob_dian_con", "rom": 4, "scar": [15, 10], "tk": {"ruth": -20}}},
     {"t": "Leave it on read", "fx": {"flag": "tob_dian_con", "rom": 4, "scar": [15, 10], "tk": {"ruth": -20}, "sp": -4}}
