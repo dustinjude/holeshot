@@ -18,6 +18,13 @@ const AI_BRAKE=40;
 // never more than CONTACT_MAX of its speed, once in CONTACT_HOLD seconds. These are first guesses, to be tuned once
 // contact has been felt on a phone.
 const CONTACT_RUB=20, CONTACT_TAKE=.5, CONTACT_MAX=.3, CONTACT_HOLD=.4;
+// A turn buoy left on the wrong side, with the ski passing between it and the inside of the turn, is a missed buoy (see
+// flowStep). In a race it costs all the flow and holds the engine to MISS_LIM of its power for MISS_HOLD seconds, a little
+// harder than the hold for running off course. It is set so that a cut is slower than going round: with a 1.5 s hold at
+// half power, cutting Daytona's slalom from the rivals' line still gained up to 1.8 s a race; with 2 s at .45 every cut
+// measured loses at least 1 s. IJSBA closed course penalises a missed buoy at the flag instead; which to use, and how
+// hard, is Dustin's call.
+const MISS_HOLD=2, MISS_LIM=.45;
 // the water has height: GRAV pulls a ski that has left it back down, and a hop smaller than HOP is not worth calling one
 const GRAV=150, HOP=24, KICK=10, WAKE_T=1.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -328,7 +335,7 @@ function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
     top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,
     skill:me?1:lv.skill,ease:me?0:lv.ease,push:me?0:lv.push,line:me?0:lv.line,band:0,flow:0,lim:1,
     hold:me?.1:.12+Math.max(0,1.16-r.launch)*.8+Math.max(0,1-lv.skill)*.3,seed:ri*1.7,
-    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,hc:0,beach:0,tn:0,tl:0,clean:true,
+    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,hc:0,beach:0,tn:0,tl:0,clean:true,ta:null,miss:0,
     laneNow:grid,laneT,dodge:0,bobble:0,sec:-1,trail:[],trailT:0};
 }
 
@@ -494,7 +501,7 @@ function track(s,W){
 }
 function rescue(s,W){
   const p=W.path[s.idx];
-  s.x=p.x; s.y=p.y; s.h=p.h; s.vx=p.tx*70; s.vy=p.ty*70; s.v=70; s.steer=0; s.hw=null; s.air=0; s.vz=0; s.kick=0; s.off=0; s.out=0; s.wrong=0; s.stuck=0; s.trail.length=0; s.resc++;
+  s.x=p.x; s.y=p.y; s.h=p.h; s.vx=p.tx*70; s.vy=p.ty*70; s.v=70; s.steer=0; s.hw=null; s.air=0; s.vz=0; s.kick=0; s.off=0; s.out=0; s.wrong=0; s.stuck=0; s.trail.length=0; s.ta=null; s.resc++;
 }
 
 // What the player's thumbs ask for, turned into bars, throttle and brake.
@@ -524,17 +531,31 @@ function playerDrive(s,W,dt,inp,cfg){
 }
 
 // Flow: take a turn buoy on its inside half without having left the lane and the ski carries a little more speed.
-// Five steps, all lost by running off course. Returns 1 for a clean buoy, 2 for one passed wide, -1 when flow is lost.
-function flowStep(s,W){
+// Five steps, all lost by running off course. A buoy is judged where the ski crosses the line through it, square to the
+// course: the inside half of the lane is clean, nearer the outside is wide, and between the buoy and the inside of the turn
+// is a missed buoy, which loses all the flow. In a corner tighter than the lane is wide the buoy stands inside the lane, so
+// the lane alone does not stop a cut there. The crossing is found from one step to the next (s.ta keeps how far past the
+// buoy the ski was), because at a tight apex the ski's place along the course can jump several points in one step. A ski
+// that never crosses the line near the buoy (a rescue, or a line far outside it) is judged as wide once it is 24 points past.
+// miss false (runs from the law and the crate run, where the line is not a racing line) judges a pass on the buoy's
+// inside as wide: no flow for it, and no penalty.
+// Returns 1 for a clean buoy, 2 for one passed wide, -1 when flow is lost off course, -2 for a missed buoy.
+function flowStep(s,W,miss=true){
   const T=W.turns, N=W.N;
   if(!T.length) return 0;
   let lost=0;
   if(s.out>0){s.clean=false; if(s.flow){s.flow=0; lost=-1;}}
-  const t=T[s.tn%T.length];
-  if(s.lap*N+s.idx<s.tl*N+t.idx) return lost;
-  const clean=s.clean&&(t.right?1:-1)*s.off/W.path[t.idx].w>.25;
+  const t=T[s.tn%T.length], p=W.path[t.idx], sg=t.right?1:-1;
+  // along: how far past the buoy the ski is, along the course there; lat: how far across the lane from its centre line
+  const along=(s.x-t.x)*p.tx+(s.y-t.y)*p.ty, lat=-(s.x-p.x)*p.ty+(s.y-p.y)*p.tx;
+  const near=Math.abs(along)<160&&Math.abs(lat)<p.w+60, crossed=near&&s.ta!=null&&s.ta<0&&along>=0;
+  s.ta=near?along:null;
+  if(!crossed&&s.lap*N+s.idx<s.tl*N+t.idx+24) return lost;
+  s.ta=null; s.tn++; if(s.tn%T.length===0) s.tl++;
+  const was=s.clean; s.clean=true;
+  if(crossed&&sg*lat>t.d){if(!miss) return lost||2; s.flow=0; return -2;}
+  const clean=crossed&&was&&sg*lat/p.w>.25;
   if(clean&&s.flow<5) s.flow++;
-  s.clean=true; s.tn++; if(s.tn%T.length===0) s.tl++;
   return lost||(clean?1:2);
 }
 
@@ -703,6 +724,8 @@ function simStep(W,dt){
     // outside the lane the engine is held back until the ski is on course again
     const over=Math.abs(s.off)-W.path[s.idx].w;
     s.lim=over>0?1-.5*Math.min(1,over/50):1;
+    // after a missed buoy the engine is held back the same way for a while (shell.js sets s.miss from flowStep's -2)
+    if(s.miss>0){s.miss-=dt; s.lim=Math.min(s.lim,MISS_LIM);}
     stepSki(s,dt,W.env);
     if(!go) continue;
     if(s.fin==null&&s.lap>=W.laps) s.fin=t;
@@ -830,7 +853,7 @@ let W=0,H=0,DPR=1,hudBottom=84;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
 let lapSeen=0,lapStart=0,bestLap=0,rescSeen=0,landSeen=0,cpSeen=new Set();
-let stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+let stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
 let camX=0,camY=0,camA=0,zoom=.6,shake=0,gapT=0,tagA=null,tagB=null,idleS=0,revShown=-1,flowShown=-1,SK=1;
 let QUAL=2,slowT=0,ftAvg=.016,calmT=1,acc=0,padL=false,padR=false,bothT=0,lastSide=0;
 const V={ox:0,oy:0,c:1,s:0,rot:0};
@@ -1002,7 +1025,7 @@ function reset(){
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=wd.laps; set(el.lapN,'/'+LAPS); set(el.posN,'/'+skis.length);
   parts=[]; lapSeen=0; lapStart=0; bestLap=0; rescSeen=0; finT=0; cpSeen=new Set();
-  stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+  stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
   stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h;
   landSeen=0;
@@ -1112,11 +1135,14 @@ function board(rows){
     li.append(a,b,c); el.board.appendChild(li);
   });
 }
+// each cell is [label, value], with an optional third entry: a short note in red under the value
 function statCells(cells){
   el.stats.textContent=''; el.stats.hidden=!cells.length;
   for(const c of cells){
     const d=document.createElement('div'), s=document.createElement('span'), b=document.createElement('b');
-    s.textContent=c[0]; b.textContent=c[1]; d.append(s,b); el.stats.appendChild(d);
+    s.textContent=c[0]; b.textContent=c[1]; d.append(s,b);
+    if(c[2]){const n=document.createElement('small'); n.textContent=c[2]; d.appendChild(n);}
+    el.stats.appendChild(d);
   }
 }
 
@@ -1139,7 +1165,7 @@ function finish(){
   if(inTour) tourScore(rows.map(r=>r.ri));
   el.place.textContent=ordinal(p);
   el.resEyebrow.textContent=(inTour?'Round '+stopNo+' · Moto '+(moto+1):'Checkered flag')+' · '+site.name+(rev?' reverse':'');
-  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns],['Rivals',paceName(racePace)]]);
+  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns,stat.miss?stat.miss+' missed':''],['Rivals',paceName(racePace)]]);
   board(rows.map((r,i)=>({name:r.name,craft:r.craft,val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:inTour?'+'+PTS[i]+' pts':'',me:r.me})));
   const bk='v12.best.'+site.id+(rev?'.rev':''), best=parseFloat(load(bk)), record=!(best<=finT);
   if(record) store(bk,finT);
@@ -1148,11 +1174,13 @@ function finish(){
   if(riv==='auto'){
     const d=autoAdjust(p,margin);
     tip=d>.001?' The rivals will be quicker next time.':d<-.001?' The rivals will ease off a little next time.':'';
-  }else if(!inTour){
+  }else if(!inTour&&!stat.miss){
+    // after a missed buoy the tip below says why, which matters more than the rival level
     if(p===1&&margin>4&&riv!=='3') tip=' Winning easily? Pick a tougher rival level, or Auto, under More.';
     else if(p>=6&&riv!=='0') tip=' Tough field? Pick a gentler rival level, or Auto, under More.';
   }
-  if(!tip&&p>1&&stat.clean<stat.turns/2) tip=' Take the turn buoys close on the inside to build flow and carry more speed.';
+  if(!tip&&stat.miss) tip=' Go round the outside of every turn buoy, with the buoy on your inside: one left on the wrong side is a missed buoy, and costs your flow and speed.';
+  if(!tip&&p>1&&stat.clean<stat.turns/2) tip=' Take the turn buoys close, keeping each buoy on your inside, to build flow and carry more speed.';
   // prize money, and what the race took out of the ski
   const gb=build(myCraft()), prize=Math.round(PURSE[p-1]*CLASSES[gar.cls].pay*(.3+.7*racePace)*HX.purse/10)*10;
   gar.cash+=prize;
@@ -1251,7 +1279,7 @@ function dragReset(){
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=1; set(el.lapN,'/1'); set(el.posN,'/2');
-  parts=[]; finT=0; stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+  parts=[]; finT=0; stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
   stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h; landSeen=0;
   if(G.on) g3Skis(); else dressSkis();
@@ -1693,15 +1721,18 @@ function update(dt){
     if(isArc()&&mode==='race') arcadeStep(dt);
     if(mode==='race'){
       if(pl.v>stat.vmax) stat.vmax=pl.v;
-      const f=flowStep(pl,wd);
-      if(f>0){
-        stat.turns++;
-        if(f===1){
-          stat.clean++; blip(700+pl.flow*90,.07,'sine',.07); buzz(8);
-          if(pl.flow>flowShown) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
-        }
+      // Runs from the law (a getaway line) and the crate run (crates and mines sit across the lane) do not judge missed buoys.
+      const f=flowStep(pl,wd,!wd.run&&gmode!=='crates');
+      if(f>0||f===-2) stat.turns++;
+      if(f===1){
+        stat.clean++; blip(700+pl.flow*90,.07,'sine',.07); buzz(8);
+        if(pl.flow>flowShown) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
+      }else if(f===-2){
+        // a buoy left on the wrong side: flowStep has taken the flow, and the engine is held back for a while
+        stat.miss++; pl.miss=MISS_HOLD; flash('Missed buoy','bad',1100); blip(130,.35,'sawtooth',.14); buzz(30);
       }else if(f<0) blip(200,.2,'sawtooth',.1);
-      if(pl.out>0){if(pl.out<=dt*1.5) stat.off++; flash('Off course','bad',300);}
+      // off course: the call repeats while it lasts, but not over a missed buoy called in the last 1.1 s
+      if(pl.out>0){if(pl.out<=dt*1.5) stat.off++; if(!(pl.miss>MISS_HOLD-1.1)) flash('Off course','bad',300);}
       if(pl.resc!==rescSeen){rescSeen=pl.resc; flash('Back on course','',1100);}
       // a named checkpoint passed: its name and the time so far
       if(wd.cps) for(let i=0;i<wd.cps.length;i++){
