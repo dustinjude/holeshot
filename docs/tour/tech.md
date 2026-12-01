@@ -587,6 +587,7 @@ Every key a lines file may hold:
 | | `rm1` | `{nico: [lo, hi]}`: the rival's moto 1 place is in that range |
 | | `rdnf1` | The rival (an id, or a list) did not finish moto 1 |
 | | `last` / `lastx` | The previous round's overall place is at least / at most n |
+| | `lastdnf` | The previous round's weekend ended in the `dnf` band (true or false); race.js keeps it in `S.tab.lastBand` (head writer's call, Dec 1) |
 | | `ahead` / `behind` | You finished ahead of / behind this rival in this weekend's overall |
 | | `mahead` / `mbehind` | The same, in the last moto |
 | | `contact` | Contact was logged with this rival in the last moto |

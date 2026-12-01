@@ -24,6 +24,22 @@
 
 ---
 
+### Settled by the head writer (Dec 1 2026)
+
+1. **Teo's Pattaya flags:** `pat_throw_r2`, `pat_throw_r2_no`, `pat_throw_r2_dx` (the town's code, as tech 2.3 says).
+2. **Choices per scene:** 3, parts included (GDD wins). Writers leave no `PARTWARN`; the checker stays as it is.
+3. **`camille_pump`** is fixed at R2 wd2 Night; `pat_pump` stays its part.
+4. **The opening** (`mia/lines/open.json`, `ev:"open"`) may name `hav:` places for its flash-forward, reusing Havasu's place photographs. The checker allows it for opening beats only.
+5. **"wet"** stays banned in prompts. GDD 8.2 now reads "rain-dark concrete".
+6. **R5's three dark moments** (Vale, Marlo, Nour) stay; each needs its own romance live.
+7. **`{mynum}`** prints "Number 40". Writers write "{mynum}, talk to me."
+8. **Parts:** GDD 5.8's seven with `engine`; `hullkit` is dropped. The head writer updates bible 2.10.
+9. **`lastdnf`:** added (engine `WHEN.lastdnf` reading `S.tab.lastBand`, which race.js fills; pack-check accepts it; tech 2.7 lists it).
+10. **Wake Line's finale** on `EPI`: agreed.
+11. **Stay places:** town writers add one where the bible has none. Teo at Toba goes to C12, Cayman's `!forecast` to C8, `hav_houseboat` to C5 in `boyd.json`.
+12. **`/t/`'s model copies and the old root service worker:** the 13 MB copy is accepted until merge two. Renaming `/t/`'s caches would not help: the frozen root's worker deletes every cache except its own two on activate, whatever their names. A phone that opens `/` after `/t/` re-downloads `/t/` once, online. Accepted until merge two, when the root's worker is replaced.
+13. **The picture figure** (about $239 made ahead, ceiling about $348) is below the estimate Dustin accepted; treated as approved. The `look` texts in `tour.json` are frozen from here: changing one remakes every picture that uses it.
+
 ## 2. Open points found in this build
 
 ### Found by D1 (the checker and the count fixtures)
