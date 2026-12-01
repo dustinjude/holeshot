@@ -1,0 +1,883 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Good afternoon. I hope your week is going well.",
+    "As-salamu alaykum. My grandfather sends his regards. Only his.",
+    "The water is good today. For everyone."
+   ],
+   "flat": [
+    "You need something. Please say it.",
+    "I am working. Perhaps later.",
+    "My grandfather says to be courteous. I am being courteous."
+   ],
+   "down": [
+    "Not today, please.",
+    "I have nothing to say that would help either of us.",
+    "Excuse me. The tide will not wait."
+   ],
+   "cold": [
+    "Good day.",
+    "Shukran. That will be all.",
+    "I know where to find you, if I need to."
+   ]
+  },
+  "0": {
+   "up": [
+    "As-salamu alaykum. You are the one with the container.",
+    "Welcome to the old port. Please do not drink the harbour.",
+    "The basin is flat this morning. It is lying.",
+    {
+     "x": "Watch the second turn. The wall sends the chop back. Late.",
+     "at": "quay"
+    }
+   ],
+   "flat": [
+    "Hello. You are standing in my line.",
+    "My grandfather says to offer you coffee. Here. Coffee.",
+    "{mynum}. I watched your laps. I have notes.",
+    {
+     "x": "Teo cleared your papers by noon. Teo is very fast. My grandfather is very slow.",
+     "when": {
+      "flag": "doh_teo_help"
+     }
+    }
+   ],
+   "down": [
+    "Hot day. Drink water before you need it.",
+    "Forgive me. I am thinking about an impeller.",
+    "Bad practice. Mine, I mean. Yours I did not watch."
+   ],
+   "cold": [
+    "Good afternoon.",
+    "Yes?",
+    "I am preparing. Excuse me."
+   ]
+  },
+  "1": {
+   "up": [
+    "You came back. Good. The wall is still there.",
+    "Yalla. The second turn is waiting for you.",
+    "I have been watching the chop. It has a personality. A bad one.",
+    {
+     "x": "My family's boats. Mind the rope. It is older than both of us.",
+     "at": "dhows"
+    }
+   ],
+   "flat": [
+    "Hello again. Did you drink water? Rory asked me to ask.",
+    "Hello. I am fixing the same thing as yesterday. It is a hobby.",
+    "My grandfather says hello. He says it at length.",
+    {
+     "x": "Sit under the awning. The gravel is hotter than it looks.",
+     "at": "yard"
+    }
+   ],
+   "down": [
+    "My father called. We discussed engineering. I lost.",
+    "Forgive me. Bad lap. The wall won.",
+    "I am fine. The ski is not."
+   ],
+   "cold": [
+    "Hello.",
+    "I am busy, but say it.",
+    {
+     "x": "My grandfather steered the boat on Friday. He did not enjoy the passengers.",
+     "when": {
+      "flag": "doh_bet"
+     }
+    },
+    "You stood with them on the quay. Never mind."
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. I saved you the shade.",
+    "Yalla. I have a new line through the second turn. Steal it.",
+    "My grandfather asked about you. Before he asked about me.",
+    {
+     "x": "The yard is drinking karak on my account. They are very happy. I am not.",
+     "when": {
+      "flag": "doh_drag_won"
+     }
+    },
+    {
+     "x": "You walked to the port office with my grandfather. Did he stop talking once?",
+     "when": {
+      "flag": "doh_faisal_way"
+     }
+    }
+   ],
+   "flat": [
+    "Hello. Sit. The coffee is my grandfather's, so it is strong.",
+    "I watched your start. Your hands are early. Mine were too.",
+    "Good afternoon. The haze is up. Ride by the cranes.",
+    {
+     "x": "Line up on the cranes, not the buoys. The buoys move. The cranes do not.",
+     "at": "quay"
+    },
+    {
+     "x": "The light is going. The towers come on one floor at a time. Watch.",
+     "at": "dhows"
+    }
+   ],
+   "down": [
+    "Bad day. A small one. It will pass, inshallah.",
+    "My visor fogged in the first turn. I rode by memory.",
+    "I am quiet today. It is not you."
+   ],
+   "cold": [
+    "I heard what you said. It is fine. It is noted.",
+    "Hello. Short, please. I am working.",
+    "My grandfather likes you. I am still thinking about it."
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are. My grandfather already poured two cups.",
+    "Yalla. Show me that start again. Slowly this time.",
+    "You are almost a local. You still sweat like a visitor.",
+    "I told the support class about you. They are afraid. A little.",
+    "In the videos they say: the form of a lifetime. Be careful. It is you.",
+    {
+     "x": "You held my stern. The yard still talks about it. Mostly about your shoes.",
+     "when": {
+      "flag": "doh_hamad_stern"
+     }
+    },
+    {
+     "x": "I have not asked him yet. I have rehearsed it eleven times.",
+     "when": {
+      "flag": "doh_hamad_told"
+     }
+    }
+   ],
+   "flat": [
+    "As-salamu alaykum, my friend. Sit.",
+    "I kept your karak warm. It is cold now. I tried.",
+    "My grandfather says the sea keeps its own score.",
+    "The wall still bounces. You still ride it well.",
+    "Sit with me. Say nothing. It is allowed here.",
+    {
+     "x": "The floodlight is mine tonight. My grandfather pretends to sleep.",
+     "at": "yard"
+    }
+   ],
+   "down": [
+    "Not my day. You can stay, though.",
+    "I keep thinking about leaving. Then I look at the yard.",
+    "Sit. Do not ask. Shukran."
+   ],
+   "cold": [
+    "You disappointed me. I will survive it. Hello.",
+    "Not now. Tomorrow, perhaps.",
+    "I am being very polite. You know what that means."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "hamad_c_work",
+   "ask": "Ask about the support class",
+   "line": "Smaller field, same water. I win there. Nobody films it.",
+   "opts": [
+    {
+     "t": "Someone should film it",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Then ride up a class",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "t": 1
+     },
+     "r": "Hamad says nothing, which from Hamad is yes."
+    },
+    {
+     "t": "Ask how the wall bounces at dawn",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_c_past",
+   "ask": "Ask who comes to watch him",
+   "st": 1,
+   "when": {
+    "t": 40
+   },
+   "line": "My father calls racing a waste of a good mind. My grandfather comes to watch.",
+   "opts": [
+    {
+     "t": "Your father hasn't seen you ride",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 3
+     }
+    },
+    {
+     "t": "Listen, and let it sit",
+     "tone": "cool",
+     "fx": {
+      "t": 4,
+      "b": 1
+     },
+     "r": "Hamad looks at the water a long time. Then he thanks you."
+    }
+   ]
+  },
+  {
+   "id": "hamad_c_you",
+   "ask": "Ask what he thinks of your riding",
+   "line": "In the videos they say: the door is left wide open. You leave the door open.",
+   "opts": [
+    {
+     "t": "Show me how to close it",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 1
+     }
+    },
+    {
+     "t": "Nobody's come through it yet",
+     "tone": "funny",
+     "fx": {
+      "b": 1
+     },
+     "r": "Hamad: \"Yet.\" He means it kindly. Mostly."
+    }
+   ]
+  },
+  {
+   "id": "hamad_c_back",
+   "st": -1,
+   "ask": "Apologise properly",
+   "line": "You apologise the way my grandfather pours coffee. Slowly. Good. Sit.",
+   "opts": [
+    {
+     "t": "Sit, and mean it",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Bring karak next time",
+     "cost": 3,
+     "fx": {
+      "t": 4,
+      "b": 2
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Yes. Exactly. You understand the water better than you think.",
+    "Good. My grandfather would say the same, but longer."
+   ],
+   "flat": [
+    "Hm. I am listening. Continue.",
+    "I see. Go on, please."
+   ],
+   "down": [
+    "Forgive me. Today I am not good company.",
+    "Later, inshallah. Not now."
+   ]
+  },
+  "joke": {
+   "up": [
+    "That is funny. I will tell it in the yard as my own.",
+    "Ha. Again, but slower. I want to learn it."
+   ],
+   "flat": [
+    "I understood the joke. I am deciding whether to laugh.",
+    "In the videos, that is where the crowd laughs."
+   ],
+   "down": [
+    "Very good. I will laugh tomorrow.",
+    "Not today. Shukran for trying."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Mabrook. You beat the whole field on our water. Today, anyway.",
+   "The yard will want to touch the trophy. Let them. Wash it after."
+  ],
+  "pod": [
+   "A podium in Doha. My grandfather will tell this story wrongly for years."
+  ],
+  "pts": [
+   "Points. My grandfather says the sea keeps its own score. Today it was fair."
+  ],
+  "back": [
+   "This water humbled my great-great-grandfather too. You are in good company."
+  ],
+  "dnf": [
+   "What broke? Tell me. I know a man. He is my grandfather."
+  ],
+  "crash": [
+   "My grandfather's beads. Hold them until the doctor is finished. Do not ask."
+  ],
+  "ahead": {
+   "nico": {
+    "win": [
+     "You won, and Nico was behind you. I am not smiling. Mostly."
+    ],
+    "pod": [
+     "Ahead of Nico. Good. That is all. Good."
+    ],
+    "pts": [
+     "Ahead of Nico. I will say nothing about it. Several times."
+    ],
+    "back": [
+     "A hard day. But Nico had a harder one. Shukran."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": [
+     "Next year."
+    ],
+    "pts": [
+     "Next year."
+    ],
+    "back": [
+     "Next year. I am patient. I am also writing it down."
+    ],
+    "dnf": [
+     "Next year."
+    ]
+   }
+  }
+ },
+ "texts": [
+  {
+   "id": "hamad_t_water",
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "n",
+    "behind": "nico"
+   },
+   "text": "Next time, my water.",
+   "opts": [
+    {
+     "t": "\"Next time.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "hamad_t_tea",
+   "when": {
+    "leg": "R1",
+    "seen": "doh_drag",
+    "noflag": "doh_drag_won"
+   },
+   "text": "The yard drank eleven karak today. On your account. They say shukran.",
+   "opts": [
+    {
+     "t": "\"Worth it.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Rematch next year.\"",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_t_card",
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "n",
+    "flag": "doh_drag_won",
+    "sto": {
+     "hamad": 2
+    },
+    "noflag": [
+     "doh_card_hamad",
+     "doh_card_anil"
+    ]
+   },
+   "text": "You beat me on the quay. At Havasu, my pump is yours. Return it with a podium.",
+   "opts": [
+    {
+     "t": "\"Deal. Bring it to Havasu.\"",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": "doh_card_hamad",
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Keep it. Win with it.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "doh_hamad_told"
+   },
+   "x": "A photo from a paddock abroad: Hamad on a new ski, a grey beard in the crowd.",
+   "card": {
+    "pic": "prayercard",
+    "lines": [
+     "Hamad took the ride abroad.",
+     "He asked first. His grandfather made coffee, then said go."
+    ]
+   }
+  },
+  {
+   "when": {
+    "card": "doh_card_hamad"
+   },
+   "x": "At Havasu, a pump in a maroon case, with a note in very formal English.",
+   "card": {
+    "pic": "pumpcase",
+    "lines": [
+     "Hamad's pump, fresh for the final.",
+     "The note says: Please return it with a podium."
+    ]
+   }
+  },
+  {
+   "x": "A voice note from the yard: gravel, a coffee pot, the support class warming up.",
+   "card": {
+    "pic": "yard",
+    "lines": [
+     "Hamad stayed at the yard.",
+     "He still wins the support class. Nobody films it."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "doh_rebound",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "a",
+   "fixed": true,
+   "at": "quay",
+   "title": "The second turn",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Hamad in a maroon-and-white race suit idles a ski at the quay's edge in the afternoon, pointing across the bright basin at the harbour wall.",
+     "say": [
+      [
+       "hamad",
+       "Second turn. The chop hits the wall and comes back to you. Late, and twice."
+      ]
+     ]
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "nico",
+       "up"
+      ],
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Nico walks past behind Hamad on the stone quay in the afternoon, helmet under one arm, smirking toward the camera.",
+     "say": [
+      [
+       "nico",
+       "Look, the local tour guide."
+      ]
+     ]
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "down"
+      ]
+     ],
+     "shot": "Hamad sits still on his ski at the quay's edge in the afternoon, eyes on the harbour wall, jaw set.",
+     "cap": "Hamad says nothing. He watches the wall. Some waves you let pass."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank Hamad",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     }
+    },
+    {
+     "t": "Answer Nico for Hamad",
+     "tone": "bold",
+     "fx": {
+      "b": 4,
+      "grudge": {
+       "nico": 3
+      }
+     }
+    },
+    {
+     "t": "Laugh",
+     "tone": "funny",
+     "fx": {
+      "b": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_dhowwalk",
+   "leg": "R1",
+   "wd": 2,
+   "slot": "a",
+   "at": "dhows",
+   "label": "Hamad walks you through the dhows",
+   "scene": [
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Hamad in a white thobe walks along a row of rafted wooden dhows in the afternoon haze, one hand on a high carved stern.",
+     "say": [
+      [
+       "hamad",
+       "My great-great-grandfather dove from a boat like this one. With a stone."
+      ]
+     ]
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Hamad crouches on a dhow deck in the afternoon, holding a coil of old rope and a smooth grey stone toward the camera.",
+     "say": [
+      [
+       "hamad",
+       "The stone takes you down. The rope brings you up. No air but your own."
+      ]
+     ]
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Hamad sits on a dhow's rail in the afternoon, the West Bay towers hazy across the water behind him, half smiling.",
+     "say": [
+      [
+       "hamad",
+       "Forty dives a day. And I complain when my visor fogs."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask what they found down there",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 3
+     },
+     "r": "Hamad: \"Mostly oysters. Sometimes a pearl. Always the bottom.\""
+    },
+    {
+     "t": "Tell him about your own family",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "bk": {
+       "faisal": 1
+      }
+     },
+     "r": "Hamad listens like his grandfather: all the way to the end."
+    }
+   ]
+  },
+  {
+   "id": "doh_drag",
+   "leg": "R1",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "quay",
+   "title": "The quay drag",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Hamad straddles a maroon-and-white ski on the quay's drag line in the afternoon, helmet on his knee, the basin bright behind him.",
+     "say": [
+      [
+       "hamad",
+       "The stake. Loser buys karak for the whole yard. For a week."
+      ]
+     ]
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Hamad pulls on his helmet on the drag line in the afternoon, looking toward the camera, a thumb raised.",
+     "say": [
+      [
+       "hamad",
+       "The yard drinks a great deal of karak. I tell you now, as a courtesy."
+      ]
+     ]
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal sits in a white plastic chair at the end of the quay in the afternoon, prayer beads in one hand, watching the line.",
+     "cap": "Faisal has brought his own chair. Nobody on the quay has ever heard him laugh."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "tone": "bold",
+     "fx": {
+      "ride": {
+       "mode": "drag",
+       "vs": "hamad"
+      }
+     },
+     "win": {
+      "fx": {
+       "flag": "doh_drag_won",
+       "b": 6
+      },
+      "then": [
+       {
+        "bg": "quay",
+        "who": [
+         [
+          "hamad",
+          "up"
+         ]
+        ],
+        "shot": "Hamad pulls off his helmet at the end of the quay in the afternoon, nodding slowly toward the camera.",
+        "say": [
+         [
+          "hamad",
+          "Good. A week of karak. I will learn something from it. So will my wallet."
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 8,
+       "bk": {
+        "faisal": 3
+       }
+      },
+      "then": [
+       {
+        "bg": "quay",
+        "who": [
+         [
+          "faisal",
+          "up"
+         ],
+         [
+          "hamad",
+          "up"
+         ]
+        ],
+        "shot": "Faisal laughs in his plastic chair on the quay in the afternoon, head back, while Hamad stares at him in surprise.",
+        "cap": "Faisal laughs, out loud. Hamad stares at him as if the sea had spoken."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_offer",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "e",
+   "at": "dhows",
+   "label": "Hamad alone on the dhows",
+   "when": {
+    "t": 50
+   },
+   "scene": [
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "down"
+      ]
+     ],
+     "shot": "Hamad sits alone on a dhow's high stern at dusk, a phone face down on his knee, the West Bay towers lighting up behind.",
+     "say": [
+      [
+       "hamad",
+       "A team abroad has offered me a ride. A factory ride. With a salary."
+      ]
+     ]
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Hamad looks across the dark water toward one floodlight in a boatyard at dusk, the dhow's warm lights around him.",
+     "say": [
+      [
+       "hamad",
+       "I have not told my grandfather. If I go, the yard is him and the coffee pot."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Ask your grandfather. Tell him.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "doh_hamad_told",
+      "b": 4,
+      "t": 6
+     },
+     "remember": "hamad"
+    },
+    {
+     "t": "\"Take it. Don't ask.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Stay.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1,
+      "t": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_support",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "m",
+   "fixed": true,
+   "at": "quay",
+   "title": "Support class",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Hamad in his maroon-and-white race suit crouches on the quay's start pontoon in the morning, one hand on his ski's stern, looking up toward the camera.",
+     "say": [
+      [
+       "hamad",
+       "We start at eight. Will you hold my stern? My grandfather's knees have retired."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the stern",
+     "tone": "sweet",
+     "fx": {
+      "b": 10,
+      "flag": "doh_hamad_stern"
+     }
+    },
+    {
+     "t": "Wish him luck and go to your ski",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  }
+ ]
+}

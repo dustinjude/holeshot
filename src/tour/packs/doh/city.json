@@ -1,0 +1,97 @@
+{
+ "c": "doh",
+ "n": "Doha",
+ "country": "Qatar",
+ "accent": "#c9c2b6",
+ "trophy": "The Pearl Cup",
+ "world": "Present-day Doha, Qatar: the Corniche's curve, wooden dhows moored against the glass towers of West Bay, the pastel blocks of the old port, lantern-lit market lanes, soft gold winter evenings, heat haze at noon.",
+ "allow": ["Doha", "Qatar", "the Corniche", "Corniche", "West Bay", "the Gulf", "Gulf", "the old port", "Kerala", "Kochi", "Batangas", "Manila", "Singapore", "Mumbai", "Zanzibar", "Mombasa", "Malayalam", "Tagalog", "Filipino", "Indian", "Arabic", "Marseille", "Lyon", "Toulon", "French", "Paris"],
+ "deny": ["Al Thani", "Al Nahyan", "Al Maktoum", "Al Qasimi", "Al Sabah", "Aquabike", "UIM", "Doha Marine Sports Club", "Souq Waqif", "Mina District", "Katara", "Pearl-Qatar", "Old Doha Port"],
+ "limit": "restraint",
+ "crime": false,
+ "drink": ["hotelbar"],
+ "places": {
+  "quay": {
+   "n": "the quay paddock",
+   "kind": "pits",
+   "roles": ["pits"],
+   "o": [6, 20],
+   "venue": true,
+   "p": "Ski trailers and white canopies on a stone quay in front of pastel port blocks, the walled basin flat and bright, cranes far off.",
+   "pn": "Work lights on the canopies, the basin black, the old port's lamps reflected in still water.",
+   "acts": ["doh_a_practice", "doh_a_water"]
+  },
+  "dhows": {
+   "n": "the dhow harbour",
+   "kind": "water",
+   "roles": ["water", "beach", "party"],
+   "o": [0, 24],
+   "p": "Wooden dhows with high sterns rafted together, coiled rope on the decks, the West Bay towers across the water in haze.",
+   "pn": "Dhows strung with warm lights, the towers lit beyond, a dinner table on a deck with no one at it yet.",
+   "acts": ["doh_a_walk"]
+  },
+  "souq": {
+   "n": "the market lanes",
+   "kind": "eat",
+   "roles": ["eat"],
+   "o": [16, 24],
+   "p": "Mud-plaster walls and wooden shutters, spice sacks in doorways, a hooded falcon on a perch in a shaded lane.",
+   "pn": "Lanterns over the lanes, shop doors open, smoke rising from a grill.",
+   "acts": ["doh_a_dinner"]
+  },
+  "yard": {
+   "n": "Faisal's club boatyard",
+   "kind": "work",
+   "roles": ["work"],
+   "o": [5, 19],
+   "p": "A gravel yard with dhow hulls on cradles, a slipway into the harbour, a shade awning over floor cushions and a brass coffee pot.",
+   "pn": "One floodlight on a half-built hull, the slipway glinting, the awning dark.",
+   "acts": ["doh_a_gahwa", "doh_a_borrow", "doh_a_wrench"]
+  },
+  "hotel": {
+   "n": "the Saffron Quay Hotel",
+   "kind": "hotel",
+   "roles": ["stay"],
+   "lodge": "teamhotel",
+   "o": [0, 24],
+   "p": "A marble hotel lobby with a fountain, tall palms in pots, a concierge desk with nothing readable on it.",
+   "pn": "The hotel lobby at midnight: low light, the lifts, a brass luggage cart."
+  },
+  "hotelbar": {
+   "n": "the hotel bar",
+   "kind": "bar",
+   "roles": ["bar"],
+   "o": [18, 25],
+   "dim": 1,
+   "pn": "A low-lit hotel lounge with a long bar, leather chairs, a pianist's empty stool, the Corniche lights through tall glass."
+  }
+ },
+ "ev": {
+  "quay": {
+   "race": "Canopies, flags with no logos, a small grandstand on the quay, the course's buoys out on the walled basin in late gold light."
+  }
+ },
+ "acts": [
+  {"id": "doh_a_practice", "at": "quay", "label": "Practice laps on the basin", "slot": ["m", "a"], "cost": 0, "en": -20, "xp": {"ride": 10}, "ride": {"mode": "practice", "laps": 2}},
+  {"id": "doh_a_water", "at": "quay", "label": "Drink a litre in the shade", "slot": ["a"], "cost": 0, "en": 5},
+  {"id": "doh_a_walk", "at": "dhows", "label": "Walk the dhow harbour", "slot": ["e", "n"], "cost": 0, "en": 5, "fx": {"pmood": 3}},
+  {"id": "doh_a_dinner", "at": "souq", "label": "Dinner in the lanes", "slot": ["e", "n"], "cost": 40, "en": 15},
+  {"id": "doh_a_gahwa", "at": "yard", "label": "Gahwa under the awning", "slot": ["m", "a"], "cost": 0, "en": 5, "fx": {"bk": {"faisal": 3}}},
+  {"id": "doh_a_borrow", "at": "yard", "label": "Take a club ski out", "slot": ["m", "a"], "cost": 0, "en": -15, "xp": {"ride": 6}, "ride": {"mode": "practice", "laps": 2}},
+  {"id": "doh_a_wrench", "at": "yard", "label": "Work on the ski in the yard", "slot": ["m", "a"], "cost": 0, "en": -10, "xp": {"wrench": 15}}
+ ],
+ "dates": {
+  "doh_souq": {"label": "Dinner in the market lanes", "at": "souq", "slot": "e", "cost": 60, "en": -5}
+ },
+ "press": {
+  "win": ["{me} takes the {trophy} in {town}.", "{town}: {me} wins on the walled basin.", "A rookie privateer takes the {trophy}."],
+  "pod": ["A podium for {me} in {town}.", "{me} on the {trophy} podium at the first try.", "{town}: {me} third time lucky? First time, actually."],
+  "pts": ["{me} scores points in {town}.", "{place} in {town} for {me}.", "Steady opener for {me} in {town}."],
+  "back": ["{town} humbles {me}.", "A hard opener for {me} in {town}.", "{me} finishes {place} in {town}."],
+  "dnf": ["{me} out in {town}.", "{town} ends early for {me}.", "No finish for {me} on the walled basin."]
+ },
+ "lang": {
+  "safe": ["as-salamu alaykum", "alaykum", "shukran", "yalla", "inshallah", "mabrook", "gahwa", "karak", "souq", "thobe", "ghutra", "voilà", "voila", "exactement"],
+  "check": true
+ }
+}

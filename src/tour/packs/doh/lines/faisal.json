@@ -1,0 +1,1792 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "As-salamu alaykum. The coffee is there. Pour it yourself.",
+    "You came back. That is something.",
+    "Sit if you want. I am busy with this hull."
+   ],
+   "flat": [
+    "As-salamu alaykum.",
+    "The yard is open to everyone. Even you.",
+    "Hamad is on the quay. If you are looking for him."
+   ],
+   "down": [
+    "Not today.",
+    "I have nothing to say that would help either of us.",
+    "Go and ride. The water is kinder than I am this morning."
+   ],
+   "cold": [
+    "Mm.",
+    "The coffee is for guests.",
+    "My grandson trusted you. Go and see him, not me."
+   ]
+  },
+  "0": {
+   "up": [
+    "As-salamu alaykum! Sit, sit. You have eaten? No? Dates.",
+    "The American with the held box. Come out of the sun.",
+    "Welcome to my yard. Everything here floats, except me."
+   ],
+   "flat": [
+    "As-salamu alaykum. Your family is well? Your mother?",
+    "Coffee first. Then whatever you came for.",
+    {
+     "x": "Mind the slipway. The tide leaves it slick as soap.",
+     "at": "yard"
+    },
+    {
+     "x": "The basin is flat at this hour. It lies. By four it will chop.",
+     "at": "quay"
+    }
+   ],
+   "down": [
+    "It is hot. Drink something before you talk.",
+    "A long morning. Sit with an old man a minute.",
+    "The port office again? Sit. Breathe. Then we will see."
+   ],
+   "cold": [
+    "As-salamu alaykum.",
+    "You want something. Say it.",
+    "I am working. But the coffee is hot."
+   ]
+  },
+  "1": {
+   "up": [
+    "You came back. Good. Hamad said you would.",
+    "As-salamu alaykum. Your mother is well? Tell her an old captain asks.",
+    "Dates. Take three. One is rude and two is greedy.",
+    {
+     "x": "Teo cleared your box in one hour. Remarkable. Sit.",
+     "when": {
+      "flag": "doh_teo_help"
+     }
+    }
+   ],
+   "flat": [
+    "Coffee. Then tell me what the water did to you today.",
+    "My grandson says your ski is very fast and you are very stubborn.",
+    "The yard is quiet. Good. I like it quiet.",
+    {
+     "x": "Watch the dhows by the breakwater. They show you where the wind is going.",
+     "at": "dhows"
+    }
+   ],
+   "down": [
+    "The heat makes everyone stupid. Me first. Sit in the shade.",
+    "You look like the morning went badly.",
+    "Bad laps? Everyone has bad laps. Have coffee."
+   ],
+   "cold": [
+    "Mm. As-salamu alaykum.",
+    "You are busy. I am busy. Coffee anyway.",
+    "Say what you came to say."
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. I kept the good cup for you.",
+    "As-salamu alaykum, captain. Yes, captain. You have earned the word.",
+    "Hamad cleaned your trailer this morning. He will say he did not.",
+    {
+     "x": "Four days with the port office and we are friends. Inshallah, they forget us.",
+     "when": {
+      "flag": "doh_faisal_way"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. The coffee is hot and the gossip is hotter.",
+    "Your family. You call them? Call them tonight.",
+    "The wind will back to the north tomorrow. Remember I told you.",
+    {
+     "x": "Hamad is late. He is always late when he is happy.",
+     "at": "yard"
+    }
+   ],
+   "down": [
+    "You are carrying something. Put it down here a minute.",
+    "The race is not until Saturday. Today you can be tired.",
+    "Come. Watch the hulls dry. Nothing is faster for the nerves."
+   ],
+   "cold": [
+    "As-salamu alaykum. You were short with me. I noticed.",
+    "The coffee is the same. I am the same. Are you?",
+    "Sit. Or don't. The yard does not mind."
+   ]
+  },
+  "3": {
+   "up": [
+    "My friend! Sit. Hamad, more coffee. For our friend.",
+    "As-salamu alaykum. You look like a winner. Or a sunburn.",
+    "I told my wife about you. She says bring you to eat. Friday.",
+    "The good cup, the good dates, the good cushion. All yours.",
+    "You ride this water like you were born under that breakwater.",
+    {
+     "x": "You kept your own money on Friday. Good. Very good.",
+     "when": {
+      "seen": "doh_dhow",
+      "noflag": "doh_bet"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. Tell me about your family. All of them.",
+    "Coffee. Then we look at the sky and say nothing important.",
+    "Hamad talks about you. Too much. Do not tell him I said so.",
+    "The old divers sang to keep their breath. You can hum, if you want.",
+    "Inshallah the sea is gentle with you Saturday.",
+    {
+     "x": "The basin is glass. Go now, before the afternoon remembers itself.",
+     "at": "quay"
+    }
+   ],
+   "down": [
+    "Whatever it is, it will be smaller after coffee.",
+    "Sit with me. We don't have to talk.",
+    "Even my grandfather came up empty some days. He went down again."
+   ],
+   "cold": [
+    "I am not angry. I am disappointed. It is worse. Coffee?",
+    "You are my friend. Friends can be fools. Sit.",
+    "Something happened. You will tell me, or you will not."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "faisal_c_yard",
+   "ask": "Ask about the yard",
+   "st": 0,
+   "line": "I mend boats for men who will never sail them. Still a good day's work.",
+   "opts": [
+    {
+     "t": "Ask which one is his favourite",
+     "tone": "honest",
+     "fx": {
+      "b": 3
+     },
+     "r": "Faisal points at the oldest hull in the yard without looking at it."
+    },
+    {
+     "t": "Offer to sand a hull",
+     "fx": {
+      "b": 4,
+      "en": -5,
+      "xp": {
+       "wrench": 5
+      }
+     }
+    },
+    {
+     "t": "Just drink the coffee",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_pearls",
+   "ask": "Ask about his grandfather",
+   "st": 1,
+   "line": "He went down on a stone, forty times a day. A clip on his nose. And a song.",
+   "opts": [
+    {
+     "t": "Ask him to sing it",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "Faisal hums two lines and stops. The rest is for the boat, he says."
+    },
+    {
+     "t": "Ask how deep they went",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "Say your grandfather fished",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_dhow",
+   "ask": "Ask where he sailed",
+   "st": 2,
+   "line": "Zanzibar. Mombasa. Mumbai. Timber out, spices home. Every day I miss it.",
+   "opts": [
+    {
+     "t": "Ask why he stopped",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "Engines came. Then containers. Then grandsons."
+    },
+    {
+     "t": "Say you'd crew for him",
+     "tone": "sweet",
+     "fx": {
+      "b": 5
+     }
+    },
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_family",
+   "ask": "Let him ask about your family",
+   "st": 0,
+   "line": "Your mother knows you race on the sea in a foreign country? Truly?",
+   "opts": [
+    {
+     "t": "She thinks it's a lake",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "Faisal laughs until he has to put the cup down."
+    },
+    {
+     "t": "Tell him the truth about home",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 4
+     }
+    },
+    {
+     "t": "Change the subject",
+     "fx": {
+      "b": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_teo",
+   "ask": "Ask about Teo",
+   "st": 1,
+   "line": "Teo? He is very generous. Generous men always have a reason.",
+   "opts": [
+    {
+     "t": "Ask what reason",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "Faisal pours more coffee instead of answering."
+    },
+    {
+     "t": "Say Teo helped you",
+     "fx": {
+      "b": -1,
+      "t": 1
+     }
+    },
+    {
+     "t": "Drop it",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "faisal_c_back",
+   "st": -1,
+   "ask": "Bring a box of dates and apologise",
+   "line": "You brought dates to a man with a yard full of palms. Sit. I am listening.",
+   "opts": [
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 3
+     }
+    },
+    {
+     "t": "Explain yourself",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Just sit with him",
+     "tone": "sweet",
+     "fx": {
+      "t": 6
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good, good. And then?",
+    "Ha! Go on.",
+    "Your family will be proud. Go on."
+   ],
+   "flat": [
+    "Mm. Go on.",
+    "I am listening. The beads are listening too.",
+    "Slowly. We have coffee."
+   ],
+   "down": [
+    "Some days the sea takes and gives nothing.",
+    "I hear you. Sit a while.",
+    "Inshallah, tomorrow is lighter."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I will tell my wife that one. She will not laugh.",
+    "Funny. Hamad's jokes are worse.",
+    "You are a funny person for someone so sunburnt."
+   ],
+   "flat": [
+    "Mm. Funny.",
+    "I laughed inside. It is a long way out.",
+    "My grandson would laugh. He is young."
+   ],
+   "down": [
+    "Not today, my friend.",
+    "Later I will laugh. Not now.",
+    "Keep it for Saturday night."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Mabrook. Mabrook! The whole yard is singing.",
+   "Mabrook. Four generations of us watched that.",
+   "Mabrook. My grandfather would have stood up."
+  ],
+  "pod": [
+   "Mabrook. Sit. Coffee. You earned the good cup.",
+   "A podium. Good. Coffee first, then I tell people.",
+   "Third or second, the sea still noticed you."
+  ],
+  "pts": [
+   "Points. A good start. A long season.",
+   "The sea gave you something. Say shukran and come back.",
+   "Not the top, not the bottom. Coffee."
+  ],
+  "back": [
+   "The sea humbles everyone. Even my grandfather.",
+   "It was not your day. The sea has many days.",
+   "Four generations on this water, and it still humbles us all."
+  ],
+  "dnf": [
+   "I sent dates to your hotel. Eat them.",
+   "Which part broke? Anil will know someone.",
+   "The machine failed you. Not the other way."
+  ],
+  "crash": [
+   "I prayed for you. Then I came. Sit, do not stand.",
+   "Hamad was running before you came up. Are you hurt?",
+   "Slowly. The water is not going anywhere."
+  ],
+  "ahead": {
+   "nico": {
+    "win": [
+     "Ahead of the one who laughed at my grandson. Mabrook twice."
+    ],
+    "pod": [
+     "You finished ahead of the loud one. Hamad is unbearable now."
+    ],
+    "pts": [
+     "Ahead of the loud one. That is worth a coffee alone."
+    ],
+    "back": [
+     "Behind many, ahead of him. My grandson counts only that."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "win": [
+     "Mabrook. The loud one can say what he likes now."
+    ],
+    "pod": [
+     "The loud one was ahead of you. The sea will give you another day."
+    ],
+    "pts": [
+     "He beat you today. He will not beat you every day."
+    ],
+    "back": [
+     "The loud one laughed again. Let him. Laughing is not riding."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "Mabrook. The yard watched on Hamad's phone. All of it."
+   ],
+   "pod": [
+    "A podium. I told the whole port office."
+   ],
+   "pts": [
+    "Points. Good. The season is long."
+   ],
+   "back": [
+    "The sea humbles everyone. Call your mother."
+   ],
+   "dnf": [
+    "Hamad says the machine broke. Not you. Good."
+   ],
+   "crash": [
+    "Hamad told me. Call. Tonight. I will be awake."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "doh_held",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "quay",
+   "title": "Held at Customs",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "A plain steel shipping container sealed shut on a stone quay in morning haze, Rory beside it reading a sheaf of papers.",
+     "cap": "Your container made it to Doha. It hasn't made it off the quay."
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory holds one page of shipping papers toward the camera on the quay, morning, one empty box on the form circled in pen.",
+     "say": [
+      [
+       "rory",
+       "One stamp. Temporary import. One missing stamp, and they keep the whole box."
+      ]
+     ]
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Teo in a pale linen suit on the quay in morning sun, phone in hand, smiling apologetically toward the camera.",
+     "say": [
+      [
+       "teo",
+       "Four-four-eight, two-one-three, seven. Yours, yes? I can have it open by noon."
+      ]
+     ]
+    },
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal in a white thobe pauses on the quay holding a brass coffee pot and small cups, Teo beside him, morning haze.",
+     "say": [
+      [
+       "faisal",
+       "As-salamu alaykum. You need coffee. And a boat. I have both."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let Teo clear it",
+     "fx": {
+      "flag": "doh_teo_help",
+      "debt": {
+       "boyd": "favour"
+      },
+      "tk": {
+       "teo": 3
+      }
+     },
+     "remember": "boyd",
+     "r": "The box is open by noon. Nobody says who paid for the stamp."
+    },
+    {
+     "t": "Take Faisal's coffee and his yard",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "rental": true
+     },
+     "r": "Faisal lends you a club ski for the course ride. It turns like a sofa."
+    },
+    {
+     "t": "Wait for the port office",
+     "fx": {
+      "tk": {
+       "rory": 1
+      }
+     },
+     "r": "Rory paces the quay until lunch. Then he paces the shade."
+    }
+   ]
+  },
+  {
+   "id": "doh_stamp",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "yard",
+   "var": "doh_stamp_g",
+   "pri": 2,
+   "when": {
+    "noflag": "doh_teo_help"
+   },
+   "title": "The story turns",
+   "label": "The port office",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal sets two small cups on a cushion under the yard's shade awning, afternoon, a dhow hull on a cradle behind him.",
+     "cap": "Day three. The box is still on the quay. Faisal pours before you ask."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "anil",
+       "up"
+      ]
+     ],
+     "shot": "Anil leans in beside Faisal under the awning, afternoon, holding up a pump impeller in one hand and a phone in the other.",
+     "say": [
+      [
+       "anil",
+       "Forget the box. Your pump in the club hull, by Thursday tech."
+      ]
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal close under the awning in afternoon light, unhurried, one open hand toward the port buildings beyond the yard.",
+     "say": [
+      [
+       "faisal",
+       "Or we walk to the port office together. The afternoon. And the morning."
+      ]
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal's prayer beads still in his hand on his knee under the awning, the coffee pot steaming beside them, afternoon.",
+     "cap": "Teo's card is still in your pocket. Faisal doesn't look at it. He knows."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Faisal's way",
+     "tone": "honest",
+     "fx": {
+      "flag": "doh_faisal_way",
+      "b": 10,
+      "bk": {
+       "hamad": 4
+      },
+      "slots": 2
+     },
+     "remember": "faisal",
+     "r": "The container is yours by Thursday noon. Faisal knows every clerk's father."
+    },
+    {
+     "t": "Anil's way",
+     "fx": {
+      "flag": "doh_anil_way",
+      "bk": {
+       "anil": 8
+      },
+      "edge": {
+       "turn": -0.01,
+       "until": "R1",
+       "unless": {
+        "lvl": {
+         "wrench": 3
+        }
+       }
+      }
+     },
+     "r": "Your pump in a borrowed hull. It turns late. You'll race it anyway."
+    },
+    {
+     "t": "Call Teo",
+     "fx": {
+      "flag": "doh_teo_help",
+      "debt": {
+       "boyd": "favour"
+      },
+      "b": -3
+     },
+     "remember": "boyd"
+    }
+   ]
+  },
+  {
+   "id": "doh_stamp_freed",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "yard",
+   "var": "doh_stamp_g",
+   "title": "The story turns",
+   "label": "The yard",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "anil",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal and Anil under the yard's shade awning in the afternoon, coffee cups between them, glancing up toward the camera.",
+     "cap": "Your box has been open since Monday noon. Anil and Faisal still discuss it."
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "anil",
+       "flat"
+      ]
+     ],
+     "shot": "Anil taps his phone screen under the awning, afternoon, reading glasses down his nose, a half-smile.",
+     "say": [
+      [
+       "anil",
+       "One hour. Nobody clears a box in one hour. I have tried for twenty-two years."
+      ]
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal turns a small coffee cup in his fingers under the awning, afternoon, looking past the camera at the quay.",
+     "say": [
+      [
+       "faisal",
+       "A fast stamp is a gift. Gifts are remembered. By the one who gave it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask who Teo works for",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "tk": {
+       "anil": 2
+      }
+     },
+     "r": "Everyone ships with Teo, Anil says. That's all anyone says."
+    },
+    {
+     "t": "Help Faisal turn a hull",
+     "fx": {
+      "b": 5,
+      "en": -10,
+      "xp": {
+       "wrench": 10
+      }
+     }
+    },
+    {
+     "t": "Say it was only a stamp",
+     "tone": "cool",
+     "fx": {
+      "b": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_dhow",
+   "k": "teo",
+   "leg": "R1",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "dhows",
+   "title": "The dhow dinner",
+   "scene": [
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "teo",
+       "up"
+      ],
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "A restored wooden dhow strung with warm lights at night, a long low table of lamb, rice and dates, Teo at its head, Faisal at the tiller.",
+     "cap": "Teo paid for the boat. Faisal steers it. Nobody pours anything but tea.",
+     "v": [
+      {
+       "when": {
+        "flag": "doh_joy_log"
+       },
+       "cap": "Teo paid for the boat. Nico sits at his right hand. Of course."
+      }
+     ]
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Teo leans back on cushions on the dhow's deck at night, a small glass of sweet tea raised toward the camera, the West Bay towers lit behind.",
+     "say": [
+      [
+       "teo",
+       "Your qualifying lap was beautiful. Beautiful things should be paid for."
+      ]
+     ]
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Teo leans close across the dhow's stern rail at night, voice low, one hand flat on the rail, the harbour lights behind him.",
+     "say": [
+      [
+       "teo",
+       "A friend in Miami wants to back you. On yourself. His credit, your podium."
+      ]
+     ]
+    },
+    {
+     "bg": "dhows",
+     "who": [
+      [
+       "faisal",
+       "cold"
+      ]
+     ],
+     "shot": "Faisal at the dhow's tiller at night, lit from below by deck lanterns, watching Teo across the deck, prayer beads still in one hand.",
+     "cap": "Faisal watches Teo with a captain's face. He takes no part."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Back yourself for the podium",
+     "tone": "bold",
+     "fx": {
+      "flag": "doh_bet",
+      "bet": {
+       "stake": 10000,
+       "on": "top3"
+      },
+      "b": 4,
+      "bk": {
+       "faisal": -3
+      }
+     },
+     "remember": "faisal",
+     "r": "Teo writes nothing down. He doesn't need to."
+    },
+    {
+     "t": "Tell Teo no",
+     "tone": "cool",
+     "fx": {
+      "b": -2,
+      "bk": {
+       "faisal": 4
+      }
+     },
+     "r": "Teo smiles like you said yes. Later, Faisal, passing: \"Good.\""
+    },
+    {
+     "t": "Ask Faisal about Teo",
+     "tone": "honest",
+     "fx": {
+      "tk": {
+       "faisal": 3
+      }
+     },
+     "then": [
+      {
+       "bg": "dhows",
+       "who": [
+        [
+         "faisal",
+         "flat"
+        ]
+       ],
+       "shot": "Faisal at the dhow's tiller at night, half turned toward the camera, the lit towers behind him and the dark water ahead.",
+       "say": [
+        [
+         "faisal",
+         "He pays for the boat. I steer it. Eat. The lamb is good."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doh_res_win",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "title": "The grandfather's story",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Faisal and Hamad laughing under the yard's awning at dusk, the boat crew clapping behind them, a string of lights coming on.",
+     "cap": "The yard cheers before you're off the trailer. Hamad lifts your hand.",
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "The yard cheers. Even Camille's petrol-blue tent has gone quiet."
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "The yard cheers. At the gate, Camille stops: \"Swimming pool. Hm.\""
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Hamad grinning on an upturned crate in the yard at dusk, his phone held up toward the camera showing a race replay.",
+     "say": [
+      [
+       "hamad",
+       "You beat the one who laughed at me. I have watched it eleven times."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "doh_drag_won"
+       },
+       "say": [
+        [
+         "hamad",
+         "First you beat me. Then him. My grandfather says that is the order."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal sits cross-legged on the cushions at dusk, a small turtle-shell nose clip resting on his open palm toward the camera.",
+     "say": [
+      [
+       "faisal",
+       "My grandfather wore this in deep water. Now it is yours. Keep it close."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "doh_faisal_way"
+       },
+       "say": [
+        [
+         "faisal",
+         "Two days at the port office, and now this. My grandfather's. Keep it."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Accept Hamad's pump for Havasu",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": "doh_card_hamad",
+      "bk": {
+       "hamad": 4
+      }
+     },
+     "r": "Hamad shakes your hand like a contract. A pump, at the end of the season.",
+     "need": {
+      "sto": {
+       "hamad": 2
+      }
+     }
+    },
+    {
+     "t": "Ask him to tell the whole story",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "b": 3
+     },
+     "r": "The story takes an hour and three pots of coffee."
+    },
+    {
+     "t": "Hold the clip and say nothing",
+     "tone": "cool",
+     "fx": {
+      "b": 5
+     },
+     "r": "Faisal nods. Hamad looks away so nobody sees his face."
+    }
+   ],
+   "fx": {
+    "flag": "doh_clip",
+    "keep": "A pearl diver's turtle-shell nose clip"
+   }
+  },
+  {
+   "id": "doh_res_podx",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 6,
+   "at": "yard",
+   "title": "The grandfather's story",
+   "when": {
+    "res": {
+     "band": "pod"
+    },
+    "ahead": "nico"
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal pours coffee under the yard's awning at dusk while Hamad sets out a plate of dates, warm lamplight on the cushions.",
+     "cap": "A podium on the first try. Faisal pours the good cup. Hamad watched it twice.",
+     "v": [
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "A podium, ahead of Nico and Camille. Faisal pours the good cup, unasked."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Hamad stands in the yard at dusk with his arms folded and a small proud smile toward the camera, the slipway behind him.",
+     "say": [
+      [
+       "hamad",
+       "You beat the one who laughed at me. That is all I wanted this weekend."
+      ]
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal sits cross-legged on the cushions at dusk, a small turtle-shell nose clip resting on his open palm toward the camera.",
+     "say": [
+      [
+       "faisal",
+       "My grandfather's nose clip. He came up with pearls. You came up with this."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Accept Hamad's pump for Havasu",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": "doh_card_hamad",
+      "bk": {
+       "hamad": 4
+      }
+     },
+     "r": "Hamad shakes your hand like a contract. A pump, at the end of the season.",
+     "need": {
+      "sto": {
+       "hamad": 2
+      }
+     }
+    },
+    {
+     "t": "Ask about his grandfather",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "Faisal tells it slowly, the way it was told to him."
+    },
+    {
+     "t": "Toast with the coffee",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    }
+   ],
+   "fx": {
+    "flag": "doh_clip",
+    "keep": "A pearl diver's turtle-shell nose clip"
+   }
+  },
+  {
+   "id": "doh_res_pod",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "title": "The grandfather's story",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "up"
+      ],
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal pours coffee under the yard's awning at dusk while Hamad sets out a plate of dates, warm lamplight on the cushions, an empty cushion waiting.",
+     "cap": "A podium. Faisal pours. On the quay, Nico complains his bottle is fruit juice.",
+     "v": [
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "A podium, and ahead of Camille. Nico got more. Nico's bottle was juice."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Hamad stands in the yard at dusk with his arms folded, frowning toward the quay, the slipway behind him.",
+     "say": [
+      [
+       "hamad",
+       "He was ahead of you. He will not be ahead of everyone forever."
+      ]
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal sits cross-legged on the cushions at dusk, looking toward the camera, one hand resting on his shirt pocket.",
+     "say": [
+      [
+       "faisal",
+       "The sea will give you another day. Sit. I tell you about my grandfather anyway."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask about his grandfather",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "The clip stays in his pocket. The story doesn't."
+    },
+    {
+     "t": "Toast with the coffee",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Promise Hamad you'll beat Nico",
+     "tone": "bold",
+     "fx": {
+      "bk": {
+       "hamad": 4
+      },
+      "grudge": {
+       "nico": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_pts",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "title": "The grandfather's story",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ],
+      [
+       "hamad",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal and Hamad sit on cushions under the awning at dusk, a coffee pot between them, an empty cushion facing the camera.",
+     "cap": "Points. Quiet respect. Tea. Faisal pats the empty cushion.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Points, Nico ahead. Hamad has kept your karak bill for the week."
+      },
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Points, and ahead of Camille in Camille's chop. Faisal pats the cushion."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "hamad",
+       "up"
+      ]
+     ],
+     "shot": "Hamad holds up a long folded paper receipt in the yard at dusk, mock serious, toward the camera.",
+     "say": [
+      [
+       "hamad",
+       "Fourteen karak, Monday to Saturday. I will keep the bill. For your memoir."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "hamad",
+         "Ahead of him. Quietly. My grandfather says quietly is the best way."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal looks out at the dhows from under the awning at dusk, a small cup in one hand, beads in the other.",
+     "say": [
+      [
+       "faisal",
+       "My grandfather came up empty most days. Then one day, not. The sea counts."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "doh_sacha_recused"
+       },
+       "say": [
+        [
+         "faisal",
+         "Your phone. Someone writes \"Clean ride.\" Only that? A careful person."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Accept Hamad's pump for Havasu",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": "doh_card_hamad",
+      "bk": {
+       "hamad": 4
+      }
+     },
+     "r": "Hamad shakes your hand like a contract. A pump, at the end of the season.",
+     "need": {
+      "sto": {
+       "hamad": 2
+      },
+      "ahead": "nico"
+     }
+    },
+    {
+     "t": "Ask about his grandfather",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 2
+     }
+    },
+    {
+     "t": "Pay the karak bill",
+     "cost": 30,
+     "tone": "funny",
+     "fx": {
+      "bk": {
+       "hamad": 4
+      },
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_back",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "title": "The grandfather's story",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "down"
+      ]
+     ],
+     "shot": "Faisal sits alone under the yard's awning at dusk pouring two cups, the slipway glinting behind him, a hull on a cradle.",
+     "cap": "Faisal pours two cups and doesn't mention the race.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Faisal pours two cups. Across the yard, Hamad helps Rory load. Unasked."
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal looks toward the camera under the awning at dusk, his face creased and kind, one hand open over the coffee pot.",
+     "say": [
+      [
+       "faisal",
+       "Four generations on this water, and it still humbles us all. Today, you."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "faisal",
+         "Behind many. Ahead of the loud one. Hamad says that is the only number."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Accept Hamad's pump for Havasu",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": "doh_card_hamad",
+      "bk": {
+       "hamad": 4
+      }
+     },
+     "r": "Hamad shakes your hand like a contract. A pump, at the end of the season.",
+     "need": {
+      "sto": {
+       "hamad": 2
+      },
+      "ahead": "nico"
+     }
+    },
+    {
+     "t": "Ask about his grandfather",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 3
+     },
+     "r": "The story is better than the race. Faisal says so. He's right."
+    },
+    {
+     "t": "Help Hamad load",
+     "fx": {
+      "bk": {
+       "hamad": 4
+      },
+      "en": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_dnf",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "pri": 5,
+   "at": "yard",
+   "title": "The grandfather's story",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "down"
+      ]
+     ],
+     "shot": "Faisal hands a woven palm-leaf box of dates toward the camera at the yard's gate at dusk, the floodlight coming on behind him.",
+     "cap": "Faisal sent dates to the hotel. Then he came himself, with more dates.",
+     "v": [
+      {
+       "when": {
+        "flag": "rory_doha_hosp"
+       },
+       "cap": "Faisal sent dates to the hospital for Rory. Then more dates. For you."
+      },
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Faisal brought dates. Hamad sent a voice note: \"Next time, my water.\""
+      }
+     ]
+    },
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal sits on the cushions under the awning at dusk, prayer beads moving in one hand, looking at the camera gently.",
+     "say": [
+      [
+       "faisal",
+       "My grandfather lost a whole season to one bad lung. He went back. Eat."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "rory_doha_hosp"
+       },
+       "say": [
+        [
+         "faisal",
+         "You left the race for your friend. My grandfather would have. Eat."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Accept Hamad's pump for Havasu",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": "doh_card_hamad",
+      "bk": {
+       "hamad": 4
+      }
+     },
+     "r": "Hamad shakes your hand like a contract. A pump, at the end of the season.",
+     "need": {
+      "sto": {
+       "hamad": 2
+      },
+      "ahead": "nico"
+     }
+    },
+    {
+     "t": "Eat the dates",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "en": 10
+     }
+    },
+    {
+     "t": "Ask about his grandfather",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_res_any",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "doh_res",
+   "at": "yard",
+   "title": "The grandfather's story",
+   "scene": [
+    {
+     "bg": "yard",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal alone at the edge of the boatyard at dusk, looking out at the dhows, the West Bay towers hazy beyond.",
+     "say": [
+      [
+       "faisal",
+       "The sea keeps its own score. Come. Coffee."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with him",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Ask about his grandfather",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_tellhamad",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "at": "yard",
+   "label": "Faisal, under the floodlight",
+   "when": {
+    "t": 50,
+    "seen": "hamad_offer"
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "light": "night",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal sits alone under the single floodlight in the boatyard at night, sanding a small wooden part by hand, a coffee pot beside him.",
+     "cap": "Your last night. Faisal is sanding something that doesn't need sanding."
+    },
+    {
+     "bg": "yard",
+     "light": "night",
+     "who": [
+      [
+       "faisal",
+       "flat"
+      ]
+     ],
+     "shot": "Faisal looks up from his work toward the camera under the floodlight at night, sandpaper still in his hand, eyes creased.",
+     "say": [
+      [
+       "faisal",
+       "You want to tell me something about my grandson. Tell me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell him about the offer",
+     "tone": "honest",
+     "fx": {
+      "flag": "doh_hamad_told",
+      "b": 6,
+      "t": 4
+     },
+     "remember": "faisal",
+     "then": [
+      {
+       "bg": "yard",
+       "light": "night",
+       "who": [
+        [
+         "faisal",
+         "up"
+        ]
+       ],
+       "shot": "Faisal laughs quietly under the floodlight at night, shaking his head, beads in one hand, the half-built hull behind him.",
+       "say": [
+        [
+         "faisal",
+         "I know. I have known a month. Tell him to ask me. I want to say yes."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Keep Hamad's secret",
+     "tone": "cool",
+     "fx": {
+      "bk": {
+       "hamad": 3
+      }
+     },
+     "r": "Faisal nods as if you'd told him anyway."
+    }
+   ]
+  }
+ ],
+ "texts": [],
+ "epi": [
+  {
+   "when": {
+    "flag": "doh_clip"
+   },
+   "x": "A turtle-shell nose clip on your shelf, between the trophies.",
+   "card": {
+    "pic": "noseclip",
+    "lines": [
+     "Faisal's grandfather wore it in deep water.",
+     "You wear it in the start line's quiet."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "doh_hamad_told"
+   },
+   "x": "A voice note from Doha: the yard, laughing, a coffee pot.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Hamad asked. Faisal said yes.",
+     "The yard has an extra cushion now. Yours."
+    ]
+   }
+  },
+  {
+   "x": "A voice note from Doha: \"The sea keeps its own score.\"",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Faisal still pours two cups at dusk.",
+     "One for whoever comes."
+    ]
+   }
+  }
+ ]
+}
