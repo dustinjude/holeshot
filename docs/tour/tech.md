@@ -361,6 +361,7 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 
 (The sites, cargo and pay above are placeholders for C5 to set; the shape is the contract.)
 
+- A row may carry what each result does, as an fx applied by `law.js` when the run ends that way: `made` (Made it), `lost` (Lost them), `gone` (Cargo gone), `pinched` (Pinched); e.g. `"gone":{"flag":"dab_debt_crate","debt":{"boyd":15000}}`.
 - A row has `id` (pack code first), `kind` (`pickup`, `drop` or `chase`), `site` and `rev` (an existing course; a run never needs a course of its own), `night`, `cargo`, `pay` (`[lo, hi]`, scaled by cargo and light bars), `who` (Boyd's crew or a favour owed), `when`, and `fixed` for a run that is a seam or a fixed beat. `law.js` sends the patrols `lawFor` gives (§3.7), less any card or bought edge.
 - **Miami's repeatable runs** are the rows without `fixed`: from the first time you take anything from Boyd, a Miami Night may offer one, at most `rules.runs.night` a night and `rules.runs.leg` a leg. Refusing costs nothing but Boyd's mood. The flash-forward's payoff (L0 Thursday) and the boat-show inlet run (L4 Saturday) are fixed rows.
 - **Daytona** holds the pier handoff run (the rig run itself is a cutscene sequence, GDD 11.2). **Havasu** holds the bag run, `{"id":"hav_r_bag","kind":"drop","site":"havasu","rev":true,"night":true,"fixed":{"leg":"R9","wd":5,"slot":"n"},"cards":true}`: raced at night on `havasu` reversed, from the bridge end; the bridge and the channel are its pictures, not a separate course (GDD 4.5). `cards:true` lets the Havasu cards remove patrols.
@@ -602,6 +603,7 @@ Every key a lines file may hold:
 | | `wins`, `pods`, `streak` | Season counts are at least n |
 | | `qual` | The qualifying place is at most n |
 | | `rpos` / `rposx` | `{camille: n}`: the rival's series place |
+| | `crownp` | `{camille: n}`: that rival's Desert Crown place at Havasu is at most n, from Thursday's two Crown motos (R9 wd4 Afternoon) on; race.js keeps it in `res.R9.crown` |
 | | `rres` | `{nico: "dnf"}`: the rival's band this weekend |
 | | `rr` | `["nico", "camille"]`: this weekend's result has the first ahead of the second (`"you"` is the player). A result condition (§6.1); race.js fills `res[leg].rv` with each rival's weekend place (added 1 Dec 2026) |
 | | `grudge` / `respect` | `{camille: n}` |
@@ -682,7 +684,7 @@ Every key a lines file may hold:
 | | `holder` | A person id |
 | | `card` | A Havasu card id |
 | | `side` | Pick a side |
-| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee}`; `fee` inside `rules.band.fee`. Only in Teo's beats in `crime:false` packs (§2.3) |
+| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`; `fee` inside `rules.band.fee`. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
 | | `bet` | `{stake, on: "top3" | "win"}` (dirty). The odds are priced from your expected place, the stake is capped, and the payout never exceeds $40,000 (`rules.bet`, §2.2). Only in Teo's beats in `crime:false` packs |
 | | `qualdrop` | Fallback grid |
 | | `rental` | true or false |
