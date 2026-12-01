@@ -101,3 +101,9 @@ The coordinator's standing rule (Dec 1): any town may go up to 230 on request. R
 | For | Settled (Dec 1, Toba writer's ask) |
 |---|---|
 | K5 / K6 | **Hangover from drinking.** A choice with `drink:true` in an Evening or Night scene sets a hangover for the next day: energy −10 at the next morning, and if that day races (a moto, quali or a duel), turning −0.01 inside the one cap and no kiss for luck (GDD 5.1's Saturday-night rule, extended to any night). Writers only mark the choice `drink:true`; no effect key is needed. |
+
+| For | Settled (Dec 1, the Havasu review, docs/tour/reviews/hav-1.md) |
+|---|---|
+| K6 `law.js` (fix round) | **Havasu's cards are bag-run helpers, not town cards** (bible 5.8: Havasu gives none). Cards with the `hav_card_` prefix: `hav_card_walk` and `hav_card_lights` are tiles on `hav_r_bag` only and are not shown on the cards shown before the final; `hav_card_hose` counts only for the Brito and Kerr sting and pays no evidence money on the boyd or teo sides. |
+| K1 / K6 | **Effect order in one choice:** `card` is applied before `run`, whatever order the keys are written in, so a card given by the same choice is in hand when the run's tiles are built (tamsin_lights). |
+| K5 `race.js` | **The Havasu wind:** `hav_wind_known` gives +0.005 for moto 4 on the edge sheet, inside the one cap; `dutch_hour` drops its own edge. The R9 wd7 morning seam (before moto 4) plays beats with `ev:"pre"`, `wd:7`. |
