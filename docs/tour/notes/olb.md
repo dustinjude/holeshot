@@ -48,6 +48,8 @@ Drinks are served at `corso`, `lantern`, `tender`. Date plans: `olb_freedive` (c
 | `olb_andrea_con` | `andrea_ask` (the ignored clue: answering without asking who wants to know) | Andrea's con ending, Venturi's lines |
 | `olb_andrea_asked` | `andrea_ask` ("Who's asking?") | closes the con |
 | `olb_andrea_memory` | Andrea's clean-fling ending | epi |
+| `olb_andrea_sea` | `andrea_last_sea` (spark 24 or less: Andrea chose the sea, no lie) | epi |
+| `olb_andrea_broke`, `olb_andrea_lie`, `olb_andrea_follow` | Andrea's endings | epi, texts |
 | `olb_card_marta` (card) | `marta_join` | Havasu |
 
 ## Open points (for the head writer)
@@ -62,3 +64,13 @@ Drinks are served at `corso`, `lantern`, `tender`. Date plans: `olb_freedive` (c
 4. **Words.** `Maestrale` and `maestrale` are in `allow` (the wind's and the trophy's name). "Aperitivo" is not checked,
    so lines say aperitif or spritz.
 5. **Invented:** the harbour hotel (`hotel`, teamhotel); Efisio's duel ski (#33, yellow and navy); the Tuesday text from Efisio.
+
+## Head writer's answers (1 Dec)
+
+1. Holding the log: Marta joins as holder with no card. No swap.
+2. Throw flags stay `tr_throw_r5` / `tr_throw_r5_dx`.
+3. Efisio's wd3 morning text and Venturi's offer by text: approved.
+4. Use "aperitivo" (on `lang.safe`, speaker-check list).
+5. `marlo_log` is R5 wd5 n, not fixed, cued by `olb_show`.
+6. Andrea: "chose the sea" is its own heartbreak route (`andrea_last_sea`); the con adds a crime secret.
+7. Budget +20 approved (asked of the engine).

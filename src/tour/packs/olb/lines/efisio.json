@@ -1,0 +1,742 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Ciao. The water's good today. For some people.",
+    "I'm in a good mood. Don't spend it.",
+    "The floats are full. You're not why."
+   ],
+   "flat": [
+    "Say it. The lines are waiting.",
+    "I'm working.",
+    "You know where the pier ends."
+   ],
+   "down": [
+    "Not today.",
+    "Leave me the quiet. It's all I've got left.",
+    "Go on. I'm fine. Go on."
+   ],
+   "cold": [
+    "No.",
+    "My grandfather had a word for people like you. I won't waste it.",
+    "Keep walking. The pier's long."
+   ]
+  },
+  "0": {
+   "up": [
+    "Ciao. You're the one with the plate. Mind the ropes.",
+    "The gulf's flat. Enjoy it. It won't last.",
+    "A rider on my pier. The mussels are honoured. I'm deciding.",
+    {
+     "x": "You came to see the floats? Most riders look at the yachts.",
+     "at": "piers"
+    }
+   ],
+   "flat": [
+    "Ciao.",
+    "Watch your feet. Those ropes bite.",
+    "Efisio. Mussels. Support class. That's all of me.",
+    {
+     "x": "Hold this a second. No. The other end.",
+     "at": "piers"
+    }
+   ],
+   "down": [
+    "Lost two lines to a ferry. Don't ask.",
+    "Sorry. I'm counting floats.",
+    "Quiet one today. It's not you."
+   ],
+   "cold": [
+    "Ciao. Busy.",
+    "Mm.",
+    "If you're from a ferry company, I'm not here."
+   ]
+  },
+  "1": {
+   "up": [
+    "You again. Good. Grab a rope or grab a coffee.",
+    "I'm Sardinian, then Italian, then European, then a rider. Today, Sardinian.",
+    "The haul's good. Big shells. I'm almost smiling.",
+    {
+     "x": "The paddock smells of fuel. My boat smells of honest work.",
+     "at": "quay"
+    }
+   ],
+   "flat": [
+    "Ciao. Floats are counted. All there. For now.",
+    "My cousin Marta says you're polite. She says it like a warning.",
+    "Mussels don't care who wins on the water. I like that about them.",
+    {
+     "x": "Step over the crates. The left one's full. Full is heavy.",
+     "at": "piers"
+    }
+   ],
+   "down": [
+    "A ferry came through at full speed. Two lines gone.",
+    "Sit if you want. I won't be funny today.",
+    "Small shells this haul. The water's too warm."
+   ],
+   "cold": [
+    "I heard what you said. I'm hauling.",
+    "Say it short.",
+    "Talk to the floats. They're better listeners."
+   ]
+  },
+  "2": {
+   "up": [
+    "Ajò! You came. The boat's half loaded. Good timing, for once.",
+    "The gulf's flat and the shells are fat. Don't ruin it.",
+    "Bastianu says you look at the sky now. He's never said that about me.",
+    {
+     "x": "You beat me round my own floats. I've told nobody. Everybody knows.",
+     "when": {
+      "flag": "olb_duel_won"
+     }
+    },
+    {
+     "x": "You came to haul before the wind. I don't forget that.",
+     "when": {
+      "flag": "olb_efisio_help"
+     }
+    },
+    {
+     "x": "Marta's holding your stern now. Pray for your stern.",
+     "when": {
+      "flag": "olb_marta_trial"
+     }
+    }
+   ],
+   "flat": [
+    "Ciao. Floats, lines, sky. All in order.",
+    "Sit on the crate. It's the good crate.",
+    "Andrea says I breathe too loud when I haul. I breathe fine.",
+    {
+     "x": "Nobody on the corso knows a mussel from a pebble. Good. More for us.",
+     "at": "corso"
+    }
+   ],
+   "down": [
+    "A wake broke a line again. I'll fix it. I always fix it.",
+    "Not much to say. Sit anyway.",
+    "Small shells. Small day."
+   ],
+   "cold": [
+    "You were rude. I'm Sardinian. I'll remember it for fifty years.",
+    "Talk. I'm listening while I work.",
+    "Mm. Ciao."
+   ]
+  },
+  "3": {
+   "up": [
+    "Ajò! The gloves on the crate are yours now. Don't tell Marta.",
+    "You're the only rider who ever smelled of my boat. It suits you.",
+    "Sit. I saved you the big ones.",
+    "I'm Sardinian, then Italian, then European, then a rider. Then your friend.",
+    "The floats are full and the gulf's behaving. Even the ferries look polite.",
+    {
+     "x": "You hauled at dawn and never complained. My grandfather would have hired you.",
+     "when": {
+      "flag": "olb_duel_lost"
+     }
+    },
+    {
+     "x": "Race day. My hands are shaking and I'm not even in your race.",
+     "at": "quay"
+    }
+   ],
+   "flat": [
+    "Ciao. Take the end of that line.",
+    "The sea's quiet. Enjoy it before the next ferry.",
+    "Nothing to say. Here, that's a compliment.",
+    "My grandfather set these floats. I just keep them honest.",
+    "Wind's coming. Bastianu says so. Nobody argues with Bastianu.",
+    {
+     "x": "Sit at the end of the table. The corso can't hear us there.",
+     "at": "corso"
+    }
+   ],
+   "down": [
+    "Bad day. Stay anyway.",
+    "A ferry took three lines. I'm too tired to swear.",
+    "Sit. I'll talk later. Maybe."
+   ],
+   "cold": [
+    "You let me down. Friends get one. That was it.",
+    "I'm working. You know where I am when you mean it.",
+    "Ciao. Not now."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "efisio_c_farm",
+   "ask": "Ask about the mussel farm",
+   "st": 0,
+   "line": "My grandfather's concession. I've hauled these ropes since I was fifteen.",
+   "opts": [
+    {
+     "t": "Ask how it works",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "Seed in a mesh sock, the sock on a rope, a year in the water. Then you haul and grade."
+    },
+    {
+     "t": "Say it sounds peaceful",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     },
+     "r": "Efisio holds up a hand full of cuts. \"Very peaceful.\""
+    },
+    {
+     "t": "Ask if you can try",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Tomorrow. Early. Bring nothing you like.\""
+    }
+   ]
+  },
+  {
+   "id": "efisio_c_ferries",
+   "ask": "Ask about the ferries",
+   "st": 1,
+   "line": "Wakes snap my lines three times a summer. Nobody pays. I write. They write back.",
+   "opts": [
+    {
+     "t": "Ask what the letters say",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"'We value our neighbours.' I have eleven of them. Different paper, same sentence.\""
+    },
+    {
+     "t": "Ask why he doesn't move the floats",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"The concession is here. The good water is here. The ferries can move.\""
+    },
+    {
+     "t": "Say nothing, and help him coil",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "efisio_c_support",
+   "ask": "Ask why he rides the support class",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "A factory team in the north wanted me. Mussels don't wait a season. I said no.",
+   "opts": [
+    {
+     "t": "\"You'd have been good.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "t": 2
+     },
+     "r": "\"I am good. Here.\" He goes back to the rope, but slower."
+    },
+    {
+     "t": "Ask if he regrets it",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"Every race day. Never at five in the morning.\" He's never said it out loud before."
+    }
+   ]
+  },
+  {
+   "id": "efisio_c_you",
+   "ask": "Ask what he thinks of your riding",
+   "st": 1,
+   "line": "You fight every wave. These waves have been fighting longer. Let some win.",
+   "opts": [
+    {
+     "t": "Ask which ones",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "xp": {
+       "ride": 5
+      }
+     },
+     "r": "The short ones off the second pier. Ride over them, not through. He's right."
+    },
+    {
+     "t": "\"I don't let anything win.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"I know. I watched.\" A quick sideways grin under the beard."
+    },
+    {
+     "t": "Ask him to show you on the water",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "efisio_c_back",
+   "st": -1,
+   "ask": "Turn up at the pier with gloves",
+   "line": "Gloves. You came. Fine. Take the end of that line and don't talk.",
+   "opts": [
+    {
+     "t": "Haul until he says stop",
+     "tone": "honest",
+     "fx": {
+      "t": 8,
+      "en": -10
+     },
+     "r": "He never says stop. After an hour he hands round the coffee. That's stop."
+    },
+    {
+     "t": "Apologise first",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"Good. Now haul.\""
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Go on. I'm hauling, not leaving.",
+    "Ha. Tell it again tonight. Marta should hear that."
+   ],
+   "flat": [
+    "Mm. Go on.",
+    "I'm listening. The rope's listening too."
+   ],
+   "down": [
+    "Later. Today my head's in the water.",
+    "Sorry. Say it again tomorrow."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. That one I'll steal. I'll say it was mine.",
+    "Bad. Very bad. Again."
+   ],
+   "flat": [
+    "I'll laugh when the boat's unloaded.",
+    "Mm. The mussels didn't laugh either."
+   ],
+   "down": [
+    "Not today. Grazie for trying.",
+    "Save it. I'll need it tomorrow."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "There's a sack at your container. Mussels. Eat them tonight, they don't wait.",
+   "You beat the maestrale. The maestrale hates that. So do I, a little."
+  ],
+  "pod": [
+   "A podium in our chop. I've seen locals fall in trying.",
+   "Good. Very good. I won't say it again, so remember it."
+  ],
+  "pts": [
+   "Points in the maestrale. That's real work.",
+   "Not the top. Not nothing. A full boat, half price."
+  ],
+  "back": [
+   "The gulf ate you. It eats me too. Every summer.",
+   "Bad water, bad day. Tomorrow's water is new."
+  ],
+  "dnf": [
+   "My boat brought you in. My rope, my fuel. You're welcome.",
+   "It stopped and you sat out there in the chop. So I came out with the boat."
+  ],
+  "crash": [
+   "I brought the boat round. They let me in. I said I'm family. Sit.",
+   "You went in hard. I saw it from the pier. Don't stand up."
+  ],
+  "ahead": {
+   "camille": {
+    "win": [
+     "Ahead of the champion, in our sea. The whole pier is shouting."
+    ],
+    "pod": [
+     "Ahead of Camille. In this wind. Ajò."
+    ],
+    "pts": [
+     "Ahead of the champion. Quietly. That's the Sardinian way."
+    ],
+    "back": [
+     "A bad day, and the champion had a worse one. The sea's fair."
+    ]
+   }
+  },
+  "behind": {
+   "camille": {
+    "pod": [
+     "In our sea, the French are hard."
+    ],
+    "pts": [
+     "In our sea, the French are hard."
+    ],
+    "back": [
+     "In our sea, the French are hard. Harder than us, today."
+    ],
+    "dnf": [
+     "Camille had the trophy. You had my rope. Next year, reverse it."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "Saw the results on the pier. The floats cheered. I did not. Ajò."
+   ],
+   "pod": [
+    "A podium. I told Bastianu. He nodded once. That's a party."
+   ],
+   "pts": [
+    "Points. Good. Ride over the short waves, not through."
+   ],
+   "back": [
+    "Bad day? The sea has bad days. Come back and haul."
+   ],
+   "dnf": [
+    "Nobody to tow you in over there. Be careful."
+   ],
+   "crash": [
+    "Marta says you went in hard. Text me one word. Any word."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "efisio_lines",
+   "leg": "R5",
+   "wd": 2,
+   "slot": "a",
+   "at": "piers",
+   "label": "Haul lines with Efisio",
+   "title": "The long lines",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "flat"
+      ]
+     ],
+     "shot": "Efisio in a yellow oilskin works a small winch on his work boat at the pier, a heavy rope of mussels rising from green water, afternoon sun.",
+     "say": [
+      [
+       "efisio",
+       "Four metres of mussels on one rope. Lift with your legs. The sea is heavy."
+      ]
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "shot": "Efisio grins sideways as he sorts mussels by size on a steel tray on the work boat's deck, afternoon sun, rows of floats behind.",
+     "say": [
+      [
+       "efisio",
+       "Big ones go to market. Small ones go back on a new rope. Same as riders."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Haul with him till the deck is full",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "en": -15,
+      "xp": {
+       "fit": 10
+      }
+     },
+     "r": "Two hours. Your forearms belong to someone else. Efisio pays in mussels and silence."
+    },
+    {
+     "t": "Ask who set the first floats",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 2
+     },
+     "r": "\"My grandfather. I just never moved them.\" He says it to the rope, not to you."
+    }
+   ]
+  },
+  {
+   "id": "olb_efisio",
+   "leg": "R5",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "piers",
+   "title": "Round the floats",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "up"
+      ]
+     ],
+     "wear": {
+      "efisio": "race"
+     },
+     "shot": "Efisio in a yellow-and-navy race suit sits astride a yellow ski beside the old pier in the afternoon, rows of mussel floats behind him.",
+     "say": [
+      [
+       "efisio",
+       "One lap. Out round my floats, back to the pier. The loser hauls lines at dawn."
+      ]
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "efisio": "race"
+     },
+     "shot": "Efisio points across the harbour at a long row of orange mussel floats in afternoon wind, whitecaps beyond, his helmet under one arm.",
+     "say": [
+      [
+       "efisio",
+       "Inside the third row the ropes run shallow. I know where. You don't. Fair."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "tone": "bold",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "vs": "efisio"
+      }
+     },
+     "win": {
+      "fx": {
+       "b": 4,
+       "flag": "olb_duel_won"
+      },
+      "then": [
+       {
+        "bg": "piers",
+        "who": [
+         [
+          "efisio",
+          "up"
+         ]
+        ],
+        "wear": {
+         "efisio": "race"
+        },
+        "shot": "Efisio pulls off his helmet beside the old pier in the afternoon, shaking his head, a quick sideways grin under his beard.",
+        "say": [
+         [
+          "efisio",
+          "Fine. I haul at dawn. I was going to anyway. Tell nobody."
+         ]
+        ],
+        "v": [
+         {
+          "when": {
+           "t": 60
+          },
+          "say": [
+           [
+            "efisio",
+            "A factory team up north wanted me once. Good thing they didn't see that lap."
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 8,
+       "flag": "olb_duel_lost"
+      },
+      "then": [
+       {
+        "bg": "piers",
+        "who": [
+         [
+          "efisio",
+          "up"
+         ]
+        ],
+        "wear": {
+         "efisio": "race"
+        },
+        "shot": "Efisio grinning on the old pier in afternoon sun, tossing a pair of heavy rubber work gloves onto the boards toward the camera.",
+        "say": [
+         [
+          "efisio",
+          "Five o'clock. Those are the good gloves. I want them back."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "Not today",
+     "tone": "cool",
+     "fx": {
+      "b": -3
+     },
+     "r": "Efisio shrugs, takes his helmet off and goes back to his lines. The pier notices."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "efisio_t_help",
+   "when": {
+    "leg": "R5",
+    "wd": 3,
+    "slot": "m"
+   },
+   "text": "Maestrale coming. I haul at one, before it. I need two more hands. Old pier.",
+   "opts": [
+    {
+     "t": "\"I'll be there.\"",
+     "tone": "sweet",
+     "fx": {
+      "flag": "olb_efisio_help"
+     }
+    },
+    {
+     "t": "\"Can't, I have a lunch.\"",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "efisio_t_dawn",
+   "when": {
+    "leg": "R5",
+    "wd": 4,
+    "slot": "n",
+    "flag": "olb_duel_lost"
+   },
+   "text": "Five o'clock. Old pier. Wear something you can throw away after.",
+   "opts": [
+    {
+     "t": "\"I'll be there. With your gloves.\"",
+     "fx": {
+      "b": 2,
+      "en": -10,
+      "xp": {
+       "fit": 10
+      }
+     },
+     "r": "Five o'clock, glass water, a full deck by seven. Efisio says nothing. He's pleased."
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "b": -4,
+      "t": -4
+     },
+     "r": "Efisio hauls alone at dawn. The whole pier knows by breakfast."
+    }
+   ]
+  },
+  {
+   "id": "efisio_t_gulls",
+   "when": {
+    "leg": "R5",
+    "wd": 4,
+    "slot": "n",
+    "flag": "olb_duel_won"
+   },
+   "text": "Hauling at five. Alone. The gulls already know who won. Sleep well.",
+   "opts": [
+    {
+     "t": "\"Want company anyway?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "en": -10
+     },
+     "r": "You come anyway. He pretends to be annoyed for the whole first rope."
+    },
+    {
+     "t": "\"Say hi to the gulls.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "b": 50
+   },
+   "x": "At Havasu, a yellow ski on the support-class line, number 33. Efisio came.",
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Efisio Mura rode the support class at Havasu. A cousin hauled his lines.",
+     "Every Christmas since, a sack of mussels on ice lands at Bay 7. No note."
+    ]
+   }
+  },
+  {
+   "x": "Every Christmas, a sack of mussels from Olbia lands at Bay 7, on ice, no note.",
+   "card": {
+    "pic": "piers",
+    "lines": [
+     "Efisio Mura still hauls his grandfather's lines.",
+     "The ferries still break them. Nobody pays. He still writes the letters."
+    ]
+   }
+  }
+ ]
+}
