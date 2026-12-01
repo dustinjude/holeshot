@@ -27,8 +27,7 @@ after the opening group (recorded by the engine as K7's spec).
    roof (`mia_roof_paid`) · Chela's as ever. Lines avoid repeating Chela's and Yanet's own cards (the empty chair is
    Yanet's).
 2. Everyone's epilogue cards (the engine).
-3. Hap's ashes at dawn: one entry per last-ride beat (`hap_lastride`, `_hand`, `_burn`; a `seen` list needs all of them),
-   not if he was betrayed or you can't be on the boat. Chela on the stern of the old trawler, the Heron alongside.
+3. Hap's ashes at dawn (`mia_hap_lastride`, set by all three of his last-ride beats), not if he was betrayed or you can't be on the boat. Chela on the stern of the old trawler, the Heron alongside.
 4. `tr_noche_plate`: the plate on Bay 7's wall, worded for Pinched, Gone, Kerr, the champion, and who hung it.
 5. `tr_noche_last`: Pinched · Gone · Freight (a rookie at Bay 7 who can't afford to ship) · Kerr · two coffees with
    someone (`romn: 1`) · two with Rory after Alone · one coffee.
@@ -55,4 +54,4 @@ Boyd (Owned) · Marisa (`tr_northwake`, not dropped after `camille_defied`) · L
    afford freight, which the bible gives to the last panel.
 4. The money axis (rich, getting by, ruined: the ski sold, Bay 7 gone) has no condition; the plate on Bay 7's wall
    assumes Bay 7 is still yours.
-5. Hap's ashes would be one picture instead of three if Hap's three last-ride beats set one flag.
+5. Vale's $40,000 (`mia_vale_took`, `mia_vale_both`) is money in hand; no frame here shows your means, so nothing reads it.
