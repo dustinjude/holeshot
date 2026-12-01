@@ -774,7 +774,7 @@
     },
     {
      "kind": "insert",
-     "insert": "seal",
+     "insert": "caseseal",
      "tag": [
       "run"
      ],
@@ -1492,6 +1492,35 @@
      "fx": {
       "cx": 1,
       "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "ronny_t_fly_r9",
+   "leg": "R9",
+   "when": {
+    "flag": "mia_ronny_holder",
+    "wd": [
+     1,
+     2
+    ]
+   },
+   "text": "{mynum}! Desert! I never held a stern in a desert. Book me Thursday? I'll sit on the wing.",
+   "opts": [
+    {
+     "t": "Book his ticket",
+     "fx": {
+      "fly": "now",
+      "b": 3,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Rory's holding this one.\"",
+     "fx": {
+      "cx": 1,
+      "b": -2
      }
     }
    ]
