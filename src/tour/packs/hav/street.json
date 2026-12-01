@@ -19,7 +19,7 @@
    }
   ],
   "ch": [
-   {"t": "Walk the lighthouses with Rory", "tone": "sweet", "fx": {"pmood": 3, "bk": {"rory": 2}, "en": -5}, "r": "Rory counts six before the heat wins. Rory names the fourth one Gary."},
+   {"t": "Walk the lighthouses with Rory", "tone": "sweet", "fx": {"pmood": 3, "bk": {"rory": 2}, "en": -5}, "r": "Rory counts six before the heat wins. Rory names the fourth one after Hap."},
    {"t": "\"It's a lighthouse in a desert.\"", "tone": "funny", "fx": {"pmood": 3}, "r": "Rory: \"Exactly. Somebody believed in something out here.\""}
   ]
  },
