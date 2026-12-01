@@ -129,7 +129,7 @@
     }
    ],
    "down": [
-    "Buried a fishing guide this week. Sixty years on the flats, then nothing.",
+    "Another fishing guide gone. Sixty years on the flats. They're burying my dock.",
     {
      "x": "Some days the bay looks like a photograph of itself. Today's one.",
      "when": {
@@ -139,7 +139,7 @@
     "Sit with me a minute. Neither of us has to say anything clever."
    ],
    "cold": [
-    "You've a long ride back. I won't keep you.",
+    "You've got a long ride back. I won't keep you.",
     "Good of you to stop, Captain. Mind the shallows going out. They shift.",
     "We're square for today. That's all a man can ask of a day.",
     {
@@ -414,7 +414,7 @@
       "b": 3,
       "t": -1
      },
-     "r": "\"Less than you think, more than you'd like. Ask me again in June.\""
+     "r": "\"Less than you think, more than you'd like. Ask me again when you're winning.\""
     },
     {
      "t": "Ask about Camille instead",
@@ -561,7 +561,7 @@
     "A win, all that way off. I had you at nine to one. Pity, for me."
    ],
    "pod": [
-    "Podium. I'll put the kettle on in your honour.",
+    "Podium. I'll take my tea on the porch in your honour.",
     "A fine afternoon's work. The paddock will want to know your price now."
    ],
    "pts": [
@@ -634,7 +634,7 @@
     },
     {
      "kind": "insert",
-     "insert": "seal",
+     "insert": "caseseal",
      "tag": [
       "run"
      ],
@@ -803,12 +803,52 @@
     {
      "t": "\"I'll ride it. Then the trailer's mine again.\"",
      "tone": "cool",
+     "need": {
+      "flag": "mia_boyd_freight"
+     },
      "fx": {
       "run": "mia_r_inlet",
       "flag": [
        "mia_inlet_rode",
        "mia_inlet_terms"
       ],
+      "t": 3
+     },
+     "then": [
+      {
+       "bg": "riveryard",
+       "light": "night",
+       "who": [
+        [
+         "boyd",
+         "up"
+        ]
+       ],
+       "tag": [
+        "run"
+       ],
+       "shot": "Boyd Kittredge laughing quietly on the river yard bulkhead at night, one hand raised palm out toward the camera, sodium light above.",
+       "say": [
+        [
+         "boyd",
+         "A bargainer. Hap would be proud, and furious. Agreed."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"I'll ride it. Then we're square.\"",
+     "tone": "cool",
+     "need": {
+      "noflag": "mia_boyd_freight"
+     },
+     "fx": {
+      "run": "mia_r_inlet",
+      "flag": "mia_inlet_rode",
+      "debt": {
+       "boyd": "clear"
+      },
       "t": 3
      },
      "then": [
@@ -1187,6 +1227,55 @@
        "boyd",
        "Sit. You've kept your books clean all year. I admire it. I'm about to test it."
       ]
+     ],
+     "v": [
+      {
+       "when": {
+        "side": [
+         "tr_side_boyd",
+         "tr_side_default"
+        ]
+       },
+       "say": [
+        [
+         "boyd",
+         "My rider. Sunday's a small thing to ask a rider."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "pat_throw_r2"
+       },
+       "say": [
+        [
+         "boyd",
+         "You've done me favours all year. One more."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_ledger_boyd"
+       },
+       "say": [
+        [
+         "boyd",
+         "You've done me favours all year. One more."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_run_any"
+       },
+       "say": [
+        [
+         "boyd",
+         "You've done me favours all year. One more."
+        ]
+       ]
+      }
      ]
     },
     {
@@ -1378,7 +1467,10 @@
       },
       {
        "when": {
-        "side": "tr_side_boyd"
+        "side": [
+         "tr_side_boyd",
+         "tr_side_default"
+        ]
        },
        "say": [
         [
@@ -1422,12 +1514,12 @@
       },
       {
        "when": {
-        "flag": "mia_door3_no"
+        "flag": "gyr_side_later"
        },
        "say": [
         [
          "boyd",
-         "You told me to ask again. It's October. I'm asking. Sit."
+         "You said you'd decide later. It's October, Captain. Later's here. Sit."
         ]
        ]
       }
@@ -1561,7 +1653,10 @@
       },
       {
        "when": {
-        "side": "tr_side_boyd"
+        "side": [
+         "tr_side_boyd",
+         "tr_side_default"
+        ]
        },
        "say": [
         [
@@ -1605,12 +1700,12 @@
       },
       {
        "when": {
-        "flag": "mia_door3_no"
+        "flag": "gyr_side_later"
        },
        "say": [
         [
          "boyd",
-         "You told me to ask again. It's October. I'm asking. Sit."
+         "You said you'd decide later. It's October, Captain. Later's here. Sit."
         ]
        ]
       }
@@ -1662,16 +1757,10 @@
      }
     }
    ]
-  }
- ],
- "calls": [
+  },
   {
    "id": "boyd_door3",
-   "leg": "R6",
-   "wd": 5,
-   "slot": "n",
-   "remote": true,
-   "title": "Door three",
+   "in": "gyr_phone",
    "scene": [
     {
      "kind": "ring",
@@ -1693,7 +1782,7 @@
      "say": [
       [
        "boyd",
-       "A storm over there, I'm told. Here it's flat calm. Funny old world."
+       "A storm over there, I'm told. Here it's flat calm. Isn't that something."
       ]
      ]
     },
@@ -1752,32 +1841,7 @@
        "say": [
         [
          "boyd",
-         "Shipmates, then. No papers, Captain. I've excellent hearing and a long memory."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "t": "\"Ask me again, Boyd.\"",
-     "tone": "cool",
-     "fx": {
-      "flag": "mia_door3_no",
-      "b": -2
-     },
-     "then": [
-      {
-       "kind": "phone",
-       "who": [
-        [
-         "boyd",
-         "flat"
-        ]
-       ],
-       "say": [
-        [
-         "boyd",
-         "I will. I'm a patient man, Captain, and you're a young one. Goodnight."
+         "Shipmates, then. No papers, Captain. I have excellent hearing and a long memory."
         ]
        ]
       }
@@ -1899,7 +1963,7 @@
      "R7"
     ]
    },
-   "text": "The finals. Friday night, during the show. One short ride for an old friend.",
+   "text": "Home round. Friday, after the weather, come out to the flats. One last favour.",
    "opts": [
     {
      "t": "\"I'll be there.\"",
@@ -1932,7 +1996,7 @@
     "wd": 7,
     "slot": "n"
    },
-   "text": "Camille lost. Your slate's clean, Captain. I keep my word. It's cheaper.",
+   "text": "Camille lost. What you owed me is gone. I keep my word, Captain. It's cheaper.",
    "opts": [
     {
      "t": "\"We're square.\"",
@@ -2102,7 +2166,10 @@
   },
   {
    "when": {
-    "side": "tr_side_boyd"
+    "side": [
+     "tr_side_boyd",
+     "tr_side_default"
+    ]
    },
    "x": "Next season's first text arrives at midnight. Boyd's number. It always will.",
    "card": {

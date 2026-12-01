@@ -372,9 +372,9 @@
   },
   {
    "id": "vos_c_back",
-   "ask": "Bring him a clip, free",
+   "ask": "Make it up to him",
    "st": -1,
-   "line": "Free? Nothing's free. Okay. Show me. I'm not smiling. I'm smiling a little.",
+   "line": "Make it up? Nothing's free. Okay. Go. I'm not smiling. I'm smiling a little.",
    "opts": [
     {
      "t": "Tag the Tide token in a post",
@@ -794,7 +794,7 @@
      "say": [
       [
        "vos",
-       "One headline and that's clause fourteen. Strike two, legal makes me be sad at you."
+       "One headline, that's clause fourteen. Strike two, legal makes me be sad at you."
       ]
      ],
      "tag": [
@@ -1156,15 +1156,45 @@
      "say": [
       [
        "vos",
-       "No sponsor. Raw. Nobody's reviewing you today, so I will. Ten out of ten."
+       "No sponsor. Raw. I'll review you myself. Ten out of ten. Want the chrome card?"
       ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vos_signed"
+       },
+       "say": [
+        [
+         "vos",
+         "Former partner. Legal says no contact. This isn't contact. Ten out of ten."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "spon": [
+         "lumen",
+         "fathom"
+        ]
+       },
+       "say": [
+        [
+         "vos",
+         "Your sponsors review by email. I do it in person. Ten. Want my chrome card?"
+        ]
+       ]
+      }
      ]
     }
    ],
    "ch": [
     {
-     "t": "Take the chrome card again",
+     "t": "Take the chrome card",
      "tone": "funny",
+     "need": {
+      "noflag": "mia_vos_signed"
+     },
      "fx": {
       "b": 2
      },
@@ -1172,7 +1202,7 @@
       {
        "kind": "insert",
        "insert": "chromecard",
-       "cap": "The same chrome card. The number on it has changed."
+       "cap": "The same chrome card. \"The number's gone up,\" Vos says. There's no number on it."
       }
      ]
     },
@@ -1506,7 +1536,7 @@
    },
    "x": "Indicted with Boyd's book. The billboard over the causeway comes down.",
    "card": {
-    "pic": "tower",
+    "pic": "billboard",
     "lines": [
      "Forty-one counts. He asked his lawyer if that was a lot.",
      "The crane takes the teeth last. Traffic on the causeway slows to watch."
