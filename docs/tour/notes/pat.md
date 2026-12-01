@@ -56,3 +56,8 @@ Read from other packs: `doh_sacha_con` (Doha, in `pat_suite`), `nico_envelope_se
 - `ying_lease` moved from wd7 Evening (the resolution's slot) to wd6 or wd7 Night.
 - The show is `fx.show:"pat_deck"`; nothing defines show ids yet. Engine question.
 - One card per town: only Tan's card is given in pat. Quinn's envelope copy (`pat_card_envelope`) is a Quinn chat on tr.
+- Tan's card (`pat_card_tan`) needs bond 35, not the bible's 40: town people start at bond 5 (tour.js `mkp`), and Tan's
+  week gives about +8 (vouch), +6 (hold) and a chat a day, so 40 is out of reach on most routes.
+- The rentals place photo has no hammock (two bare posts): after `pat_tan_vouch` Tan has lost his bed, and a place photo
+  can't change with a flag.
+- Parts are spliced after the host's panels (src/tour/folk.js), so `pat_pump` is written as the end of Camille's scene.

@@ -56,7 +56,7 @@
    "up": [
     "Hey! You came back. Nobody comes back to the rental line.",
     "I learned a new word for you. Holeshot. I say it right?",
-    "Today I fixed a starter with a spoon. Don't tell my uncle. Or anyone.",
+    "Today I fixed a starter with a spoon. Don't tell the boss. Or anyone.",
     {
      "x": "The orange gazebo's holder lets go too early. Every time. I see everything.",
      "at": "paddock"
@@ -872,7 +872,7 @@
      "v": [
       {
        "when": {
-        "b": 40
+        "b": 35
        },
        "say": [
         [
@@ -889,7 +889,7 @@
      "t": "Ask Tan to hold for you at Havasu",
      "tone": "honest",
      "need": {
-      "b": 40
+      "b": 35
      },
      "fx": {
       "card": "pat_card_tan",
