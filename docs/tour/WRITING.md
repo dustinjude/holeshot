@@ -131,6 +131,8 @@ A `var` group is one beat in several versions. The first whose `when` holds play
 
 `kel_held` (R1 wd1 Morning) is the beat that sets `kel_teo_help` and `kel_bram_way`.
 
+**A gate on the whole group** (`vgate`): when the slot should stay free unless something holds (Ari's date beats only once you have been out with her three times), give the members `"vgate": {"dates": {"ari": 3}}`, the same on every member that has it. The catch-all keeps no `when` but may carry the `vgate`. If the gate fails, no member plays and the slot is free.
+
 ### 2.4 The Sunday resolution (S8)
 
 The town's `!resolve` slot (wd7 Evening) holds one `var` group and nothing else. One beat per band: `win`, `pod`, `pts`, `back`, `dnf`, each with `when:{"res":{"band":...}}`, then a catch-all with no `when`. Rivals change the **words**, not the picture: put `v` variants on the panel, keyed on `ahead` and `behind`. In a real town key them on `camille` and `nico` (the test town has one rival, `vela`). `v` also takes flags, so the town's choices land here. The keeper's writer owns it. In `beats` of `kel/lines/bram.json`:
@@ -188,7 +190,7 @@ Real resolution beats run 3 to 6 panels. A rival's or traveller's Sunday-evening
 
 ### 2.5 A host beat and a part
 
-One slot holds one fixed item and one choice set (GDD 4.1). When two people belong in one fixed scene, one beat is the **host** and the other is a **part**: `in:"<host id>"`, written in the guest's own file. A part has at most two choices, and the host and its parts show 3 at most together, parts included (a part with two that makes 4 is refused, `PART`; otherwise more than 3 is a warning, `PARTWARN`). Choices whose `need`s cannot hold together count once: a choice whose `need` fails is hidden, not greyed. Its panels are spliced in where its `when` holds, and its choices join the host's. A part's own `fx` (beside `scene`) apply when it plays. The host, the twist (R1 wd4 Night), in `kel/lines/lise.json`:
+One slot holds one fixed item and one choice set (GDD 4.1). When two people belong in one fixed scene, one beat is the **host** and the other is a **part**: `in:"<host id>"`, written in the guest's own file. A part has at most two choices, and the host and its parts show 3 at most together, parts included (a part with two that makes 4 is refused, `PART`; otherwise more than 3 is a warning, `PARTWARN`). Choices whose `need`s cannot hold together count once: a choice whose `need` fails is hidden, not greyed. A `need` about the person (`b`, `bx`, `mood`, `rom`…) is read against that choice's own beat's person, so `b` 50 on the host's choice and `bx` 49 on a part about someone else can both show. Its panels are spliced in where its `when` holds, and its choices join the host's. A part's own `fx` (beside `scene`) apply when it plays. The host, the twist (R1 wd4 Night), in `kel/lines/lise.json`:
 
 ```json
 {"id": "kel_log", "leg": "R1", "wd": 4, "slot": "n", "fixed": true, "at": "hotel", "title": "The visitor log",
@@ -360,11 +362,13 @@ A town person's `texts` entry with a `leg` after their town's legs is a **postca
 
 ### 4.6 Race-seam text (`seam`, tour people only)
 
-A tour person (`tour:true`; Nour first) may have `seam` in their lines file: text that race.js plays over the race seams' own pictures, so it has no `shot` and makes no picture. `"seam": {"grid": [{"x": "caption", "when": {…}}, …, {"x": "fallback"}], "scrum": [same], "press": [{"id": "nour_press_1", "when": {…}, "say": [["nour", "…"]], "ch": [choices]}], "luck": {"when": {…}, "say": [["nour", "…"]], "ch": [choices]}}`. `grid` is the caption under the pontoon panel before each moto, `scrum` the Saturday scrum's (give the rounds with `when.leg`); the first that matches wins and the last has no `when`. `press` is up to 3 questions in the Sunday press conference (these may read the weekend result); `luck` is the race-morning kiss for luck. Choices are ordinary choices: ♥ gated as usual, `fx` may set flags (`nour_benched`). Every word rule applies (`LEN`, tokens, `CRIMEME`, `PRONOUN`: a bare pronoun in a caption is about the owner).
+A tour person (`tour:true`; Nour first) may have `seam` in their lines file: text that race.js plays over the race seams' own pictures, so it has no `shot` and makes no picture. `"seam": {"grid": [{"x": "caption", "when": {…}}, …, {"x": "fallback"}], "scrum": [same], "press": [{"id": "nour_press_1", "when": {…}, "say": [["nour", "…"]], "ch": [choices]}], "luck": {"when": {…}, "say": [["nour", "…"]], "ch": [choices]}}`. `grid` is the caption under the pontoon panel before each moto, `scrum` the Saturday scrum's (give the rounds with `when.leg`); the first that matches wins and the last has no `when`. `press` is up to 3 questions in the Sunday press conference (these may read the weekend result); `luck` is the race-morning kiss for luck. Choices are ordinary choices: ♥ gated as usual, `fx` may set flags (`nour_benched`). Every word rule applies (`LEN`, tokens, `CRIMEME`, `PRONOUN`: a bare pronoun in a caption is about the owner). A seam choice has no `then`: there are no pictures for it, so cue a beat (`fx` `cue`) for what follows. A press `id` is unique among all ids (`DUPID`).
 
 ### 4.7 Added 1 Dec 2026: conditions, effects and ids
 
 - `tk: {"rafael": 40}`: that person's trust is at least 40. `leakd: true | false | "nico"`: a love secret about you has leaked (to anyone, to nobody, to Nico); a confession is not a leak. `rr: ["nico", "camille"]`: this weekend's result has Nico ahead of Camille (`"you"` for the player); a result condition, so only where results may be read.
+- `dates: {"ari": 3}`: at least 3 dates played with Ari (repeats count). A date once played is seen, so `seen: "ari_d_colada"` reads it.
+- A throw `band` has `lo` and `hi` as whole places 1–12 (`lo` ≤ `hi`), `moto` a positive whole number, and `vs` (if any) `"camille"` or `"nico"`.
 - `debt: {"boyd": "clear"}` sets the dollars and the favours owed to Boyd to 0; numbers and `"favour"` work as before.
 - `rform: {"camille": {"top": 0.01}}` or `{"camille": {"turn": -0.02}}`: the rival's form for the next race only, one axis per key (`top`, `turn`, `launch`), clamped with the rest at 0.02 summed. Two choices, two `rform`s (helped: +0.01; kept secret: -0.02).
 - An opening beat about one person (`mia/lines/open.json`, `ev:"open"`, `k:"nico"`) may take that person's id (`nico_dawn`, `rory_sheet`) and counts as their bible beat.
@@ -456,6 +460,7 @@ Each line reads `ERROR [CODE] <file> <json path>: <what is wrong>`. The path poi
 
 - A pack the calendar names whose folder (or its `people.json`, or a town's `city.json`) does not exist yet is **pending**. Everything that points into it is summed up in one line, `WARN [PENDING] <pack>/`, not an error each. It is not yours.
 - Once your folder exists, your pack is checked in full: what points from it into a pending pack is waived, nothing else.
+- A card id with a pending pack's code (`pat_card_envelope` before `pat/` exists) is counted there too, like a flag.
 - While any roster is pending, a person id that matches nobody is only counted in a `WARN [PENDING]` line for the file that names it, so a typo'd id (`brmn` for `bram`) slips through as a warning. A capitalised word may slip through `LANG` the same way.
 - `--complete` makes every one of those an error again. The merge gate runs it. Run `node tools/pack-check.mjs <dir> --complete` on a folder holding your packs and the packs they point to when you can, and fix every error that is yours.
 

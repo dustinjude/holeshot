@@ -37,16 +37,38 @@ function snd(kind){
 
 // ---------- pop-ups ----------
 // What a tap changed, as chips under the top bar that fade on their own; the meters' first lines go with them, longer.
+// Nothing pops up over a scene: while the cutscene sheet is open the changes wait in TQ and come out when it closes.
+// Changes to the same thing are merged (two "Energy -10" are "Energy -20"), at most two show at once and the rest
+// follow, and a change to a meter the top bar does not show yet is left out (its first line comes when it is shown).
+let TQ=[],TT=0;
+const TMETER={Energy:"en",Mood:"mood",Dirty:"bag",Heat:"bars"};
+function toastAdd(x,c){
+  const m=/^(.*) ([+-])([\d,]+)$/.exec(x);
+  if(m&&TMETER[m[1]]&&(!S||S.seen1[TMETER[m[1]]]==null))return;
+  if(m){const o=TQ.find(q=>q.k===m[1]);const n=(m[2]==="-"?-1:1)*+m[3].replace(/,/g,"");
+    if(o){o.n+=n;return}TQ.push({k:m[1],n,c});return}
+  if(!TQ.some(q=>q.x===x))TQ.push({x,c});
+}
+const toastText=q=>q.k!=null?q.k+" "+(q.n>=0?"+":"-")+Math.abs(q.n).toLocaleString("en-US"):q.x;
 function toastShow(list){
+  for(const x of INTRO)toastAdd(x,"intro");INTRO=[];
+  for(const x of arr(list))toastAdd(x,/[-−]\$?\d/.test(x)?"down":"up");
+  toastFlush();
+}
+function toastFlush(){
   const box=$("toasts");if(!box)return;
-  const items=[...INTRO.map(x=>({x,c:"intro"})),...arr(list).map(x=>({x,c:/[-−]\$?\d/.test(x)?"down":"up"}))];INTRO=[];
-  if(!items.length)return;
-  for(const it of items.slice(0,4)){
-    const el=document.createElement("p");el.className="toast "+it.c;el.textContent=it.x;box.appendChild(el);
-    setTimeout(()=>el.remove(),it.c==="intro"?6000:2800);
-  }
-  while(box.children.length>4)box.firstChild.remove();
-  snd(items.some(i=>i.c==="intro")?"intro":items.some(i=>i.c==="up")?"up":"down");
+  if(HOOK.isOpen()||TT)return;
+  TQ=TQ.filter(q=>q.k==null||q.n!==0);
+  if(!TQ.length)return;
+  const now2=TQ.splice(0,Math.max(0,2-box.children.length));
+  if(!now2.length)return;
+  let long=0;
+  for(const q of now2){const c=q.c==="intro"?"intro":q.k!=null?(q.n<0?"down":"up"):q.c;
+    const el=document.createElement("p");el.className="toast "+c;el.textContent=toastText(q);box.appendChild(el);
+    const life=c==="intro"?6000:2800;long=Math.max(long,life);setTimeout(()=>{el.remove();},life)}
+  snd(now2.some(q=>q.c==="intro")?"intro":now2.some(q=>q.k!=null?q.n>0:q.c==="up")?"up":"down");
+  // the next two once these have gone
+  if(TQ.length)TT=setTimeout(()=>{TT=0;toastFlush()},long+50);
 }
 
 // ---------- the top bar ----------
@@ -75,7 +97,7 @@ function hudHTML(on){
   if(on.mood)row2.push(`<span class="mt" id="mood" title="Mood">${esc(moodWord(S.mood))}</span>`);
   if(on.bag)row2.push(`<span class="mt bag" id="bag" title="Dirty money">Bag ${esc($$(S.dirty))}</span>`);
   if(on.bars){const n=lightBars();row2.push(`<span class="mt" id="bars" title="${n} light bar${n>1?"s":""}">${Array.from({length:5},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>`)}
-  if(on.desc)row2.push(`<button type="button" class="mt dsc" id="desc" data-x="${xa(()=>descTell())}">Described</button>`);
+  if(on.desc)row2.push(`<button type="button" class="mtb" id="desc" data-x="${xa(()=>descTell())}" aria-label="Described: who saw you"><span class="mt dsc">Described</span></button>`);
   return `<div class="hr1"><div class="clk" id="clock"><b>${esc(clockLine())}</b>${dl!=null?`<span>${dl===0?"Race day":dl===1?"1 day to the line":dl+" days to the line"}${g&&g.kind!=="race"?" · "+esc(nextTownName()):""}</span>`:""}</div>`+
     `<span class="cash" id="cash">${esc($$(S.cash))}</span><button type="button" class="phb" id="phone" data-app="" aria-label="Phone${badge?", "+badge+" new":""}">${PHONE_ICON}${badge?`<i class="badge">${badge}</i>`:""}</button></div>`+
     (row2.length?`<div class="hr2">${row2.join("")}</div>`:"");
@@ -122,7 +144,7 @@ function renderStory(){
   const tv=$("tabv");
   tv.innerHTML=TAB==="map"?mapView():TAB==="tour"?tourView():TAB==="people"?peopleView():TAB==="you"?youView():hereView();
   phoneSync();
-  if(INTRO.length)toastShow([]);
+  toastShow([]);
 }
 // The place's picture on Here stays on the page while the rest is rebuilt, so one place dissolves into the next.
 function sceneSync(show){
