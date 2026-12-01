@@ -189,6 +189,28 @@
     "sign": 15000,
     "round": 2500
    }
+  },
+  "music": {
+   "shows": {
+    "tr_label_night": {
+     "label": "Play the label night",
+     "at": "@bar",
+     "pay": [
+      1500,
+      4000
+     ],
+     "great": {
+      "mrep": 4,
+      "fol": 2000
+     },
+     "ok": {
+      "mrep": 1
+     },
+     "miss": {
+      "mrep": -2
+     }
+    }
+   }
   }
  },
  "sets": [

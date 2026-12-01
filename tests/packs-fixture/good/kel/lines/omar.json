@@ -285,7 +285,9 @@
     },
     {
      "t": "Just drink the tea",
-     "fx": {}
+     "fx": {
+      "show": "kel_strand_fire"
+     }
     }
    ]
   }
