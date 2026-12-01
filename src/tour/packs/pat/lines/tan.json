@@ -4,16 +4,16 @@
    "up": [
     "Oh. Hello. I'm working. Very busy. Look, a rope.",
     "Skis are for tourists. You are not a tourist. So, no ski.",
-    "Sorry. My uncle is watching. Also I don't want to."
+    "Sorry. The boss is watching. Also I don't want to."
    ],
    "flat": [
-    "Hm. You need something?",
+    "You need something? Quick, please.",
     "The line is open. The skis are there. I'm here. That's all.",
     "I said the true thing once. Not again for you."
    ],
    "down": [
     "Not today. Today I'm only a man who pushes skis.",
-    "Please. Go to the paddock. The pros are more fun.",
+    "Please. Go and see the pros. They're more fun.",
     "I'm tired. Not from work."
    ],
    "cold": [
@@ -26,16 +26,16 @@
    "up": [
     "Hello! Sorry. Hello. Sawasdee khrap. Both.",
     "You're the racer? With the number? Okay. Okay. Cool.",
-    "I watched your practice from the sand. Sorry. Is that strange?",
+    "I watch the pros from the sand. Now you also. Sorry. Is that strange?",
     {
      "x": "These skis? Don't rent. Seriously. Even the good one is bad.",
      "at": "rentals"
     }
    ],
    "flat": [
-    "Hello. You want a ski? Joke. Please don't.",
+    "Is Rory still sad about the scratches? Tell Rory: old scratches.",
     "Sawasdee khrap. My English is small. Ask slow.",
-    "Wind from the south. Chop on the swell cut. You know this already.",
+    "Chop on the swell cut after lunch. Every day. You know this already.",
     {
      "x": "I'm not allowed in the paddock. I'm allowed on the sand. Same view.",
      "at": "paddock"
@@ -44,12 +44,12 @@
    "down": [
     "Bad day. A tourist put a ski on the rocks. My fault, somehow.",
     "Sorry. Not much talking today.",
-    "Hello. I'm okay. Mostly okay."
+    "I'm okay. Mostly okay. Seventy percent."
    ],
    "cold": [
     "Hm. Hello.",
     "I'm working.",
-    "You want something?"
+    "The ropes need me. Sorry."
    ]
   },
   "1": {
@@ -58,29 +58,29 @@
     "I learned a new word for you. Holeshot. I say it right?",
     "Today I fixed a starter with a spoon. Don't tell my uncle. Or anyone.",
     {
-     "x": "Look how good you look on that water. From here. Like a postcard.",
+     "x": "The orange gazebo's holder lets go too early. Every time. I see everything.",
      "at": "paddock"
     },
     {
-     "x": "You held your line through the swell cut. I saw. I clapped. Alone.",
+     "x": "I held your stern, you went. I let go exactly right. I think about it a lot.",
      "when": {
       "flag": "pat_tan_held"
      }
     }
    ],
    "flat": [
-    "Hello. What's new? I mean, what's new for you. For me, nothing.",
-    "High tide is good for launching. Bad for my feet. Hot sand.",
-    "Mai pen rai. That's my answer before you ask.",
+    "What's new? For you, I mean. For me, nothing. Same skis.",
+    "Ask me a question. I practised three answers. One is good.",
+    "High tide, short push. Low tide, long push. Today, long push.",
     {
      "x": "Tourists ask: is this ski safe? I say: very. Then I pray.",
      "at": "rentals"
     }
    ],
    "down": [
-    "My uncle's in a bad mood. So I'm in a bad mood. Family.",
+    "The boss is in a bad mood. So I'm in a bad mood. Rental line rules.",
     "A ski sank by the pier. Not ours. Still sad. Skis are like dogs.",
-    "Hello. My English is tired today."
+    "My English is tired today. Talk slow, maybe."
    ],
    "cold": [
     "Hm. You again.",
@@ -94,7 +94,7 @@
     "Guess what. My ski starts first pull now. First pull!",
     "I watch your launch every time. Every time, better.",
     {
-     "x": "Mee says I sweep like a tornado. She means good. I think.",
+     "x": "Mee's cot has a fan. A fan! I'm going to sleep for a week.",
      "when": {
       "flag": "pat_tan_cot"
      }
@@ -105,11 +105,11 @@
     }
    ],
    "flat": [
-    "Hello. You want to see something? A new throttle cable. Beautiful.",
+    "You want to see something? A new throttle cable. Beautiful. Look.",
     "Jai yen yen. Cool heart. My grandmother said. I try.",
     "Chop is mean today. Good for practice. Bad for tourists.",
     {
-     "x": "Mee looked at the scratches for ten seconds. Ten! I still laugh.",
+     "x": "Mee looked at those scratches for ten seconds. Ten. I want to be Mee.",
      "when": {
       "flag": "pat_claim_mee"
      }
@@ -126,25 +126,25 @@
     }
    ],
    "down": [
-    "Sorry. Bad day. A part I saved for is gone. Somebody bought it.",
+    "A part I saved two months for. Gone. Somebody richer bought it.",
     "I'm okay. I'm only thinking too much.",
-    "Hello. Sit if you want. I won't talk much."
+    "Sit if you want. I won't talk much. The sea talks enough."
    ],
    "cold": [
     "I thought you were different. Maybe still. Hello.",
     "Friends can be stupid. Me also. But you more.",
-    "Hm. Okay. What?"
+    "Okay. What?"
    ]
   },
   "3": {
    "up": [
-    "My friend! You came! Mai pen rai, I'm not crying, it's sand.",
+    "My friend! Wait. Sand in my eye. I'm not crying. It's sand.",
     "I told the fishermen I know a racer. They don't believe. I don't care.",
     "Look, look. My ski. New grip tape. Very professional now.",
     "You make Jomtien look like a real race. It is a real race. You know.",
     "Today my English is big. Ask me anything. Not hard things.",
     {
-     "x": "Thank you for the hammock thing. I say it again. I say it every day.",
+     "x": "You stood next to me in front of the boss. I say thank you again. Every day.",
      "when": {
       "flag": "pat_tan_vouch"
      }
@@ -167,8 +167,8 @@
    ],
    "down": [
     "Bad day. But you're here. So, less bad.",
-    "My uncle and me, we don't talk. The skis talk for us.",
-    "Sit with me. I don't need words today."
+    "The boss and me, we don't talk. The skis talk for us.",
+    "Some days the skis are heavy. Today, all of them."
    ],
    "cold": [
     "You hurt me a little. I'm okay. Hello.",
@@ -251,7 +251,7 @@
     "t": 54,
     "noflag": "pat_tan_vouch"
    },
-   "line": "My bedroom. Four years. Ocean view. No rent. Mosquitos are the rent.",
+   "line": "My bedroom. Four years. Ocean view. No rent. Mosquitoes are the rent.",
    "opts": [
     {
      "t": "Ask if he's ever slept indoors here",
@@ -273,13 +273,13 @@
   },
   {
    "id": "tan_c_grandstand",
-   "ask": "Ask where the hammock went",
+   "ask": "Ask where he sleeps now",
    "st": 1,
    "when": {
     "t": 54,
     "flag": "pat_tan_vouch"
    },
-   "line": "It was my bed. Four years. Now I sleep under the grandstand. Big roof.",
+   "line": "The posts belong to the rental line. So, no posts. Now I sleep under the grandstand.",
    "opts": [
     {
      "t": "Offer to pay for a room",
@@ -337,7 +337,7 @@
     "t": 60,
     "noflag": "pat_tan_vouch"
    },
-   "line": "He's my uncle. That's why I said it quiet. Family is... complicated.",
+   "line": "He's my uncle. So I said it quiet. Quiet, I keep my bed. Loud, I don't.",
    "opts": [
     {
      "t": "Ask why he said it at all",
@@ -365,7 +365,7 @@
     "t": 60,
     "flag": "pat_tan_vouch"
    },
-   "line": "My uncle. He gave me the hammock at nineteen. For the scratches, he took it.",
+   "line": "My uncle. At nineteen he gave me two posts for a hammock. For the scratches, he took them.",
    "opts": [
     {
      "t": "Say you're sorry it cost him that",
@@ -374,7 +374,7 @@
       "t": 3,
       "b": 3
      },
-     "r": "\"Don't be sorry. Was a bad hammock. Good uncle, sometimes.\""
+     "r": "\"Don't be sorry. They were crooked posts. Good uncle, sometimes.\""
     },
     {
      "t": "Ask if he'd do it again",
@@ -404,9 +404,8 @@
     {
      "t": "Eat with him and say nothing",
      "tone": "sweet",
-     "cost": 3,
      "fx": {
-      "t": 6
+      "t": 5
      }
     }
    ]
@@ -425,7 +424,7 @@
     "Go on. I'm good at listening. Better than talking."
    ],
    "down": [
-    "Mai pen rai. Not for you. For me. Go on.",
+    "Go on. I don't fix this kind. I only listen.",
     "I hear you. Sit. The sand is free.",
     "Hard. I know a little bit of hard."
    ]
@@ -433,13 +432,13 @@
   "joke": {
    "up": [
     "Ha! Again! No, wait, I want to remember it.",
-    "Ha! I'll tell it to the fishermen. Wrong, probably.",
+    "I'll tell it to the fishermen. Wrong, probably.",
     "Very funny. I laugh like a tourist. Sorry."
    ],
    "flat": [
-    "Ha. I think I get it. Do I get it?",
+    "I think I get it. Do I get it?",
     "Okay. Funny. In Thai it's funnier. Maybe.",
-    "Ha. Small laugh. My English laugh is small."
+    "Small laugh. My English laugh is small."
    ],
    "down": [
     "Later I laugh. Promise.",
@@ -450,9 +449,9 @@
  },
  "race": {
   "win": [
-   "I ran in the water! With my phone! Phone is dead! Mai pen rai!",
-   "You won! I was in the sea to here. My uncle saw. I don't care!",
-   "I ran in to meet you. Then I remembered I can't swim fast. Worth it!"
+   "I ran into the sea to meet you! With my phone! Phone is dead! Worth it!",
+   "You won! On my beach! I'm telling everybody it's my beach.",
+   "You won. I have no words in English. Also none in Thai. Wow."
   ],
   "pod": [
    "Podium! I watched from the sand. I shouted. A dog shouted too.",
@@ -460,19 +459,19 @@
    "Podium on the Jomtien chop. That's not easy. I know. I tried."
   ],
   "pts": [
-   "Points. Good. The chop was mean. You weren't scared of it.",
+   "Points. Good. The chop bit everybody. You, not so much.",
    "Not the podium. Good riding, though. I watched your second turn.",
    "Points is good. Next year, more. I say this to myself also."
   ],
   "back": [
-   "Bad day on the water. Every racer has. Even Ton. Even you.",
+   "Every racer has bad days. Ton has many. He tells me. Today, your turn.",
    "The swell cut was ugly. You stayed up. That's something.",
    "Next time. I watch again next time. Front row. On the sand."
   ],
   "dnf": [
-   "The ski stopped? Which part? I have a spoon. Joke. Sorry.",
+   "The ski stopped? What stopped? I have a spoon. Joke. Sorry.",
    "No finish. I saw the rescue boat. I stopped breathing. You're okay?",
-   "Engines are like uncles. Sometimes they just say no."
+   "Engines are like old men. Sometimes they just say no."
   ],
   "crash": [
    "I saw. I ran. The marshals stopped me. You're okay? Say okay.",
@@ -504,7 +503,7 @@
      "Nico beat you today. From the sand, you looked hungrier."
     ],
     "back": [
-     "Nico was ahead. Mai pen rai. Next race, the water is different."
+     "Nico was ahead. Next race, different water. Different Nico, maybe."
     ],
     "dnf": [
      "Nico finished. You didn't. Doesn't mean anything. Only engines."
@@ -517,13 +516,13 @@
     "You won! The fishermen watched with me. Now they believe I know you."
    ],
    "pod": [
-    "Podium! I watched on my uncle's phone. He watched too. Secretly."
+    "Podium! I watched on the boss's phone. He watched too. Secretly."
    ],
    "pts": [
     "Points! Good. I watched every lap. My phone battery didn't."
    ],
    "back": [
-    "Bad race. I saw. Next one is better. Mai pen rai."
+    "Bad race. I saw. Next one is better. I decided."
    ],
    "dnf": [
     "Your ski stopped. Not you. You're okay, yes? Text me okay."
@@ -810,7 +809,7 @@
       ]
      ],
      "shot": "Tan sits on the seat of his three-coloured ski as gazebos come down around him, late afternoon sun, a rolled hammock on his knees.",
-     "cap": "The gazebos are coming down. Tan has slept under the grandstand all week."
+     "cap": "The gazebos are coming down. Tan has slept under the grandstand most of the week."
     },
     {
      "bg": "paddock",
@@ -846,7 +845,7 @@
        "up"
       ]
      ],
-     "shot": "Tan makes a deep wai to Mee in the paddock, palms together at his chest, head bowed, late afternoon sun, Mee laughing.",
+     "shot": "Tan makes a deep wai to Mee in the paddock, fingertips at his nose, head bowed, late afternoon sun, Mee laughing.",
      "say": [
       [
        "tan",
@@ -934,7 +933,7 @@
    "when": {
     "flag": "pat_card_tan"
    },
-   "x": "At Havasu, Tan in a borrowed wetsuit, waist-deep, holding your stern rope.",
+   "x": "At Havasu, Tan in a borrowed wetsuit, waist-deep, holding a stern rope.",
    "card": {
     "pic": "ticket",
     "lines": [
