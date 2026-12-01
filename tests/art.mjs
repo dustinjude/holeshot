@@ -56,7 +56,7 @@ const put = async (st, t, k) => st.set('img/' + k + '.' + t.tagOf(k), bytes('X '
 const pin = async (st, t, k, tag = t.tagOf(k)) => st.setJSON('pin/' + k, tag);
 
 // Compiles a packs folder into a scratch catalog, the way the build does into netlify/lib.
-const build = (dir, name) => { const lib = join(TMP, name, 'lib'), out = join(TMP, name, 'out'); compile({dir, lib, out, skeleton: true}); return {lib, out, cat: join(lib, 'catalog')}; };
+const build = (dir, name) => { const lib = join(TMP, name, 'lib'), out = join(TMP, name, 'out'); compile({dir, lib, out, skeleton: true, checkOpts: dir === COUNT ? {} : {rivals: [{id: 'vela', ri: 10}], proTour: [{c: 'kel'}]}}); return {lib, out, cat: join(lib, 'catalog')}; };
 const readJSON = p => JSON.parse(readFileSync(p, 'utf8'));
 const walk = (o, f) => { if (Array.isArray(o)) o.forEach(x => walk(x, f)); else if (o && typeof o === 'object') { f(o); for (const v of Object.values(o)) walk(v, f); } };
 const picsOf = p => typeof p === 'string' ? [p] : p && typeof p === 'object' ? Object.values(p) : [];

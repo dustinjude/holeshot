@@ -17,7 +17,7 @@ const TMP = mkdtempSync(join(tmpdir(), 'love-'));
 let fails = 0, n = 0;
 const ok = (pass, name, why = '') => { n++; if (!pass) fails++; console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${why && !pass ? ': ' + why : ''}`); };
 
-const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(TMP, 'packs'), lib: join(TMP, 'lib')});
+const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(TMP, 'packs'), lib: join(TMP, 'lib'), checkOpts: {rivals: [{id: 'vela', ri: 10}], proTour: [{c: 'kel'}]}});
 const read = p => readFileSync(join(ROOT, 'src', p), 'utf8').replace(/\n+$/, '');
 let src = read('tour/tour.js') + '\n';
 for (const k of [...src.matchAll(/^\/\/@([\w-]+)[ \t]*$/gm)].map(m => m[1])) src = src.replace('//@' + k + '\n', () => read(`tour/${k}.js`) + '\n');
@@ -39,13 +39,16 @@ w.Math.random = () => RAND;
 try { w.eval(src); } catch (e) { errors.push(String(e)); }
 const R = w.document.getElementById('tour').shadowRoot;
 const settle = async (k = 6) => { for (let i = 0; i < k; i++) await new Promise(r => setTimeout(r, 0)); };
-const m = () => R.getElementById('kmodal');
+// K4 (cut.js) replaced the kernel's stand-in dialog (#kmodal) with the cutscene sheet (#sheet): see tests/kernel.mjs.
+const m = () => R.getElementById('sheet');
 const U = {
   open: () => !!m() && !m().hidden,
-  body: () => U.open() ? R.querySelector('#kmodal .kbody').textContent : '',
-  btns: () => U.open() ? [...R.querySelectorAll('#kmodal [data-ch]')] : [],
+  title: () => U.open() ? R.querySelector('#sheet .ttl').textContent : '',
+  body: () => U.open() ? [...R.querySelectorAll('#sheet .slate b, #sheet .words')].map(e => e.textContent).join(' ').trim() : '',
+  btns: () => U.open() ? [...R.querySelectorAll('#sheet [data-ch]')] : [],
   labels: () => U.btns().map(b => b.textContent),
-  toEnd() { let g = 60; while (g-- && U.btns().some(b => b.textContent === 'Next')) U.btns().find(b => b.textContent === 'Next').click(); },
+  nx: () => U.open() ? [...R.querySelectorAll('#sheet [data-nx]')].find(b => !b.hidden) : null,
+  toEnd() { let g = 60; while (g-- && U.nx()) U.nx().click(); },
   choose(re) { U.toEnd(); const b = re ? U.btns().find(x => re.test(x.textContent)) : U.btns().find(x => !x.disabled);
     if (!b) throw new Error(`no choice ${re}: ${U.labels().join(' | ')}`); b.click(); },
   close() { let g = 40; while (g-- && U.open()) U.choose(); },

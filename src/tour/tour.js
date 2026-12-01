@@ -82,7 +82,9 @@ function loadSave(){
   return null;
 }
 const save=()=>{if(S)store(KEY,JSON.stringify(S))};
-const mkp=k=>({b:5,t:50,cap:100,met:0,seen:-1,mood:"flat",sp:(P[k]&&P[k].sp0)||0,jl:0,wo:0,st:0,excl:0,hid:0,trav:0,taken:0,cx:-1,
+// A person who starts with history (people.json start:{b,t,hid}, e.g. an ex) starts from those meters instead.
+const st0=k=>(P[k]&&P[k].start)||{};
+const mkp=k=>({b:st0(k).b??5,t:st0(k).t??50,cap:100,met:0,seen:-1,mood:"flat",sp:(P[k]&&P[k].sp0)||0,jl:0,wo:0,st:0,excl:0,hid:st0(k).hid??0,trav:0,taken:0,cx:-1,
   bid:[0,0],lied:0,told:0,prom:null,ult:null,wait:null,cs:[],dv:[],gl:-1,chat:-1,know:0,mem:[],scar:0,epi:null});
 const pp=k=>S.pp[k]||(S.pp[k]=mkp(k));
 const log=t=>{S.log.unshift({d:S.dn,s:S.sl,x:String(t)});S.log.length=Math.min(S.log.length,60)};
