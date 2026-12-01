@@ -1,0 +1,12 @@
+# Daytona notes
+- P1 AquaX USA held Daytona every year from series US debut 2013 to ~2024; course in Atlantic in front of Hard Rock Hotel on A1A; enduro, 30-min motos; rough surf: 2016 pro racing shortened, course moved offshore; 2019 surf >6 ft; 2017 high winds brutal. Spring (Apr) usually opener; one Aug 18-20 edition (10th anniv ~2023).
+- Birthplace of speed: Ormond Beach 1903 Hotel Ormond Challenge Cup; hard-packed sand; Campbell 276.82 mph 1935 last record then Bonneville; Bill France beach-road course -> NASCAR.
+- Beach driving: Volusia, May 1-Oct 31 nesting season 8am-7pm, 10 mph, conservation zone, non-resident $30/day ($150 annual), residents free; traffic-free zone by Main Street Pier; PWC helmets required.
+- Ian (Sep 2022) + Nicole (Nov 2022): seawalls gone, homes collapsed Wilbur-by-the-Sea, Daytona Beach Shores $370M damage; state $37M; seawall debate.
+- Bike Week (March) & Biketoberfest (Oct) on Main Street, boardwalk, Main Street Pier; 2025 Biketoberfest ~100k.
+- Spring break capital 1986-~1993 MTV; crackdown; Mayor Dressler; shift to Panama City Beach.
+- New Smyrna Beach / Ponce Inlet: shark bite capital (ISAF), surfers at inlet jetty.
+- Food: fish camps on Halifax River in Ponce Inlet, East Coast white shrimp, boiled spiced shrimp, cheese grits, slaw; racing-themed bar on old North Turn of beach course.
+- Jackie Robinson Ballpark City Island, 1914, Mar 17 1946 game; Mary McLeod Bethune helped.
+- Economy: tourism/hospitality; Speedway; Embry-Riddle; Daytona State; median HH income ~$36k (Monster, dated).
+- Weather: April driest (55mm), sea 22.5C April, 28.5C Jul-Aug; Aug wet 15 days; rip currents; NWS April 2026 high surf 8-12 ft.

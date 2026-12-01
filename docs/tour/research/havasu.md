@@ -1,0 +1,13 @@
+# Lake Havasu notes
+- London Bridge bought 1968 by Robert P. McCulloch ~$2.46M; rebuilt 1967-71 concrete frame clad in original stone; rededicated Oct 10 1971. Bridgewater Channel cut turned Pittsburgh Point into the Island. Tower Bridge myth denied. City incorporated 1978. (wikipedia London_Bridge_(Lake_Havasu_City), history.com)
+- Pop ~57k (2020), median age ~56, 35% 65+. Manufacturing biggest sector listed (azcommerce profile). Median HH income ~$66-70k.
+- October: highs ~83-90F, lows 62-67F, water ~78F modeled. Mornings glassy, afternoon gusty wind funnels down lake (launch guide); Havasu 300: chop -> waist-high whitecaps.
+- Bridgewater Channel: 5 mph no-wake, no overnight mooring 11pm-5am (towing), no swimming, no boats 36ft+, LHCPD jurisdiction. Copper Canyon on CA shore ~4mi south: spring break ground zero, now no-wake buoys.
+- Desert Storm Poker Run & Shootout (April, 2026 Apr 23-25), street party on McCulloch Blvd; performance boat builders; local residents bought event 2023.
+- 28 replica lighthouses by Lake Havasu Lighthouse Club (since 2000).
+- Ferry from English Village by London Bridge to Havasu Landing Resort & Casino (CA, Chemehuevi) ~15-17 min.
+- CAP intake at the lake (Mark Wilmer pumping plant) -> Phoenix; Colorado River cuts; Arizona biggest cuts.
+- STR ordinance Mar 1 2023, $250 permit, neighbor notice; state preempts bans.
+- World Finals since 1982 every year at Havasu; venue Crazy Horse Campgrounds (now Red Rock Waterside) on the Island just across the bridge; earlier Nautical Inn; free to spectate (aggregator); ~500 invited racers; Oct.
+- Events: Balloon Festival (Jan), Winterfest, Desert Storm (Apr), Boat Parade of Lights (Dec), Relics & Rods Run to the Sun, Havasu Deuces, spring break.
+- Food: >150 places; brewpubs at the foot of the bridge; lakeside patios; breakfast diners.
