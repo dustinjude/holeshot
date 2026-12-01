@@ -2,7 +2,7 @@
  "greet": {
   "-1": {
    "up": [
-    "How nice. Sit or don't. The cushions forgive everyone. I don't.",
+    "How nice. Sit or don't. The cushions forgive everyone. I'm slower.",
     "You again. I'm in too good a mood to mind. Almost.",
     "The rider who costs me money. Have an olive. They're free. Nothing else is."
    ],
@@ -14,18 +14,18 @@
    "down": [
     "Not today. Today I'm adding up what I've lost.",
     "Forgive me. I'm poor company, and you're no better.",
-    "The sea's grey. So is this conversation."
+    "Even the sea looks overpriced today. So does this conversation."
    ],
    "cold": [
     "I'd rather you didn't sit.",
     "I used to enjoy you. It passed, like weather.",
-    "The gangway is short. Do mind it on the way off."
+    "The launch is small, and I'm afraid it's full."
    ]
   },
   "0": {
    "up": [
-    "Ah, the rider. Sit. There's far too much food for one man.",
-    "You look hungry and underpaid. Both can be fixed.",
+    "Ah, the rider. Sit. I'd run out of people to be polite to.",
+    "You look underpaid. It's the most curable thing in the world.",
     "A new face. I collect them, the way other men collect clocks.",
     {
      "x": "Come aboard. Mind the varnish. It's older than you, and better kept.",
@@ -54,7 +54,11 @@
   },
   "1": {
    "up": [
-    "There you are. I ordered too much again, on purpose.",
+    "Ah, you. Good. I was tired of my own opinions.",
+    {
+     "x": "Ah, you. The afternoon improves.",
+     "at": "tender"
+    },
     "The rider with manners. Rarer than a fast ship.",
     "I was just telling the sea about you. It wasn't impressed. I was.",
     {
@@ -62,7 +66,7 @@
      "at": "tender"
     },
     {
-     "x": "We needn't mention our arrangement. Ever. That's what makes it pleasant.",
+     "x": "We needn't mention our little sponsorship. Money spoils the taste of things.",
      "when": {
       "flag": "tr_throw_r5"
      }
@@ -71,20 +75,20 @@
    "flat": [
     "Good to see you. I mean it in the usual way, which is partly.",
     "Sit. Tell me something I can't buy.",
-    "My ships are in four oceans today. I'm in this chair. Fair division.",
+    "My ships are in four oceans today. I'm on this deck. Fair division.",
     {
-     "x": "The rider who said no. I've told everyone. Nobody believes me.",
+     "x": "The rider who said no. I've been dining out on it.",
      "when": {
       "flag": "olb_refused"
      }
     },
     {
-     "x": "Everyone on this deck owes someone. Most of them owe me. Relax.",
+     "x": "Every glass on this deck was paid for by someone. Rarely the drinker.",
      "at": "lantern"
     }
    ],
    "down": [
-    "Sit. I've had news from Genoa. It was about money. It always is.",
+    "Sit. I've had news from the office. It was about money. It always is.",
     "Forgive the face. A ship of mine is late, and I've never even met her.",
     "Quiet today. Even rich men have days with nothing in them."
    ],
@@ -96,8 +100,12 @@
   },
   "2": {
    "up": [
+    "Ah. The one guest I didn't have to invite.",
     "My favourite guest. Don't tell the others. They pay more.",
-    "Sit. I saved you the bottarga. I saved nobody else anything.",
+    {
+     "x": "Sit. I saved you the bottarga. I saved nobody else anything.",
+     "at": "tender"
+    },
     "You make an old man feel he picked the right horse.",
     {
      "x": "The launch gets so few visitors who look at the water and not the bar.",
@@ -126,7 +134,7 @@
    ],
    "cold": [
     "I thought better of you. That's my fault, not yours.",
-    "Sit if you like. Don't expect lunch.",
+    "Sit if you like. I won't pour.",
     "We were getting on so well. Pity about that."
    ]
   },
@@ -136,7 +144,11 @@
     "Sit. Everything here is yours for the hour. The hour is mine.",
     "You're the only person this week who hasn't asked me for anything.",
     "I've backed a thousand horses. You're the first I'd like to have lunch with.",
-    "Ah, good. Now the afternoon has someone in it.",
+    "Ah, good. I was saving the view for someone.",
+    {
+     "x": "Ah, good. Now the afternoon has someone in it.",
+     "at": "tender"
+    },
     {
      "x": "Take the cushion by the rail. The view is the only honest thing aboard.",
      "at": "tender"
@@ -148,9 +160,9 @@
    ],
    "flat": [
     "Sit. Say whatever you like. I'll pretend not to remember it.",
-    "There you are. I was getting bored of being agreed with.",
+    "Good. I was getting bored of being agreed with.",
     "No business today. Just the sea, and whatever we're drinking.",
-    "My father said never like the people at your table. He died with a full table.",
+    "My accountant says never like the people at your table. He eats alone.",
     "You look tired. Good tired, I hope. Sit.",
     {
      "x": "The one who said no. I find I like you better for it. Odd.",
@@ -161,8 +173,14 @@
    ],
    "down": [
     "Stay a minute. I don't need a reason, and neither do you.",
-    "Sit. My {nephew:andrea} didn't call. It's nothing. It's not nothing.",
-    "An old man's afternoon. You're welcome to the end of it."
+    "Sit. Big boats are lonely. Nobody tells you that when you inherit one.",
+    {
+     "x": "Sit. My {nephew:andrea} didn't call. It's nothing. It's not nothing.",
+     "when": {
+      "t": 60
+     }
+    },
+    "Bear with me. I'm counting the things I can't buy back."
    ],
    "cold": [
     "I'd made room for you. I'm taking it back now.",
@@ -184,7 +202,7 @@
      "fx": {
       "t": 3
      },
-     "r": "\"A bulk carrier out of Genoa. Lovely stride in a head sea.\" He says it of a ship."
+     "r": "\"A bulk carrier. Ugly as a barn, and she has never once been late.\""
     },
     {
      "t": "\"Never once?\"",
@@ -228,7 +246,7 @@
       "b": 2,
       "t": 1
      },
-     "r": "\"Hap. A wild man. He went to prison later. The winners often do.\""
+     "r": "\"Hap. A wild man. He drove like he'd stolen the boat. Perhaps he had.\""
     },
     {
      "t": "Say nothing, and let him remember",
@@ -278,16 +296,16 @@
    "when": {
     "t": 60
    },
-   "line": "My {nephew:andrea} calls on Sundays. Nobody else in the family does. I paid for it.",
+   "line": "My {nephew:andrea}, Andrea, calls every Sunday. Nobody else in the family does.",
    "opts": [
     {
-     "t": "Ask about Andrea",
+     "t": "Ask about the one who calls",
      "tone": "sweet",
      "fx": {
       "t": 4,
       "b": 2
      },
-     "r": "\"Andrea breathes for a living. Holds it, lets it go. I never learned either.\""
+     "r": "\"Andrea teaches people to hold their breath. I never learned to let mine go.\""
     },
     {
      "t": "\"You could just call first.\"",
@@ -307,7 +325,7 @@
   },
   {
    "id": "aurelio_c_back",
-   "ask": "Come back to the steps with a bottle",
+   "ask": "Come back with a bottle",
    "st": -1,
    "line": "You've come back with a bottle. How civilised. Sit. Nobody's watching.",
    "opts": [
@@ -348,7 +366,7 @@
   },
   "joke": {
    "up": [
-    "Ha! Oh, that's good. I'll tell it in Genoa as mine.",
+    "Ha! Oh, that's good. I'll steal it. I steal nothing else.",
     "Terrible. I laughed anyway, which is worse."
    ],
    "flat": [
@@ -370,7 +388,7 @@
   "pod": [
    "A podium. A good price, for someone. Not me, I think.",
    "Very fine. My accountant is less moved.",
-   "Third, second. The numbers people kill each other for."
+   "Second, third. Grown men have wept over less."
   ],
   "pts": [
    "A more interesting result than I expected.",
@@ -411,7 +429,7 @@
   "behind": {
    "camille": {
     "pod": [
-     "Camille first, you close behind. A very sensible afternoon."
+     "Camille ahead, you close behind. A very sensible afternoon."
     ],
     "pts": [
      "Camille ahead. The natural order. I sleep well in it."
@@ -420,7 +438,7 @@
      "Camille ahead, as it should be. Lunch on me, any time."
     ],
     "dnf": [
-     "Camille on the podium, you on a tow rope. Rest. You've earned it."
+     "Camille finished. You didn't. Rest. You've earned it."
     ]
    }
   },
@@ -505,7 +523,7 @@
      "r": "The last rope comes in as the first whitecap breaks over the floats. Efisio nods once."
     },
     {
-     "t": "Lift a wet glove back at him",
+     "t": "Raise a gloved hand back at him",
      "tone": "funny",
      "fx": {
       "bk": {
@@ -549,12 +567,12 @@
      "bg": "tender",
      "who": [
       [
-       "teo",
-       "flat"
+       "aurelio",
+       "up"
       ]
      ],
-     "shot": "Teo in a pale-blue guayabera steps off the varnished launch onto worn stone steps at noon, a leather folder closed under one arm.",
-     "cap": "Teo steps off as you step on. A nod, no more. The folder stays shut."
+     "shot": "A white-jacketed steward walks away along the varnished launch at noon with one used coffee cup on a tray, Aurelio Venturi seated beyond, smiling.",
+     "cap": "His last guest has just left. A cup, still warm, goes away on a steward's tray."
     },
     {
      "bg": "tender",
@@ -579,7 +597,7 @@
        "say": [
         [
          "aurelio",
-         "You'd never let anyone win. So I hear. Everyone says never, until lunch."
+         "Never, I'm told. A lovely word. It so rarely survives lunch."
         ]
        ]
       },
@@ -590,7 +608,7 @@
        "say": [
         [
          "aurelio",
-         "You ask who wants to know. A good habit. Keep it. It's the only cheap one."
+         "Who's asking, you said. I am, as it happens. Sit anyway."
         ]
        ]
       }
@@ -608,7 +626,7 @@
      "say": [
       [
        "aurelio",
-       "A sponsorship: forty thousand if Camille finishes ahead of you in moto two."
+       "A sponsorship, let's say. Forty thousand if Camille beats you in moto two."
       ]
      ]
     }
@@ -871,7 +889,7 @@
     "pic": "radio",
     "lines": [
      "Aurelio Venturi fell with Boyd. Forty-one ships, and not one to sail away on.",
-     "Andrea still calls on Sundays. It's the only call Venturi takes."
+     "Andrea still calls every Sunday. It's the only call Venturi takes."
     ]
    }
   },
