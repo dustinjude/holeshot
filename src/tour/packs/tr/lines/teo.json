@@ -24,14 +24,14 @@
   },
   "1": {
    "up": [
-    "My friend! Sit, sit. You rode beautifully. I told everyone so.",
-    "Your spares cleared in record time. Don't ask me how. Paperwork loves me today.",
-    "There's coffee, and it's good, which in a paddock is a miracle."
+    "My friend! Sit, sit. I watched you ride. I said so to everyone.",
+    "Your spares cleared in record time. Paperwork loves me today.",
+    "There's coffee, and it's good, which in my line of work is a miracle."
    ],
    "flat": [
     "My friend. Everything of yours is where it should be. I checked.",
     "Sit. I'm only signing things. It looks important. It isn't.",
-    "I know every container in this paddock by heart. Yours I know best."
+    "I know every container on this tour by heart. Yours I know best."
    ],
    "down": [
     "Forgive the face. A daughter, an exam, a long distance.",
@@ -95,10 +95,10 @@
     "Sit. Eat. I ordered too much on purpose.",
     "You and I understand schedules. That's rare. That's friendship.",
     "Your ski will be first off the ship. I made the ship a promise.",
-    "A beautiful day for freight. A bad one for everything else. Sit with me."
+    "Good weather for freight. Bad for everything else. Sit with me."
    ],
    "flat": [
-    "Sit. I'll tell you which ports are honest. It's a short list.",
+    "Sit. I'll tell you which ports are fast. It's a short list.",
     "I had your container moved into the shade. Small things matter.",
     "There's always a delay somewhere. Today it isn't yours. I saw to it.",
     "Come. My reading glasses and I need someone to talk to.",
@@ -498,7 +498,7 @@
     "pic": "bailslip",
     "lines": [
      "Teo is arrested at the airport, his leather folder in perfect order.",
-     "One polite letter follows. Tell his daughters he was a good forwarder."
+     "A polite letter follows. If his daughters ask, he was a good forwarder."
     ]
    }
   },
@@ -518,6 +518,13 @@
    "id": "teo_t_r1",
    "k": "teo",
    "leg": "R1",
+   "when": {
+    "wd": [
+     1,
+     2,
+     3
+    ]
+   },
    "text": "Welcome to Doha, my friend. The quay office shuts at six. I'm there till then.",
    "opts": [
     {
@@ -544,7 +551,7 @@
      3
     ]
    },
-   "text": "Olbia, my friend. A friend of mine admires your riding. The tender, after nine?",
+   "text": "Olbia, my friend. Someone I know admires your riding. The tender, after nine?",
    "opts": [
     {
      "t": "\"I'll be there.\"",
@@ -557,7 +564,7 @@
      "fx": {
       "t": -1
      },
-     "r": "\"I'll tell my friend. My friend is very patient.\""
+     "r": "\"I'll pass it on. He's a patient man. I'm sorry he has to be.\""
     }
    ]
   }

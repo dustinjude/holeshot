@@ -8,7 +8,7 @@
    ],
    "flat": [
     "Yes?",
-    "Northwake doesn't stop for privateers on race days. I'm making an exception.",
+    "Northwake doesn't stop for privateers. I'm making an exception.",
     "I've read your times. Speak quickly.",
     {
      "x": "The card still stands. Top five. You know the rest.",
@@ -115,7 +115,7 @@
     "Sit. Twelve skis, six buoys, one start. Talk me through it.",
     "We need your read on the water. Mine is twenty years old.",
     "Your numbers are on my desk. Your name's under them. In that order.",
-    "I call your laps in my head, like pace notes. Old habit.",
+    "I call your laps in my head. Every buoy. Old habit.",
     "Rory says the pump's fine. I'd like to hear it from you.",
     {
      "x": "Next season starts in my head before this one ends. You're in it.",
@@ -129,7 +129,7 @@
     "We lost the session. We don't lose sessions.",
     "Not a good day. Stay a minute. Don't try to make it one.",
     {
-     "x": "Camille's back. I could ask. Then I'd have to know. So I don't.",
+     "x": "Camille's back is worse. I could ask. Then I'd bench Camille. So I don't.",
      "when": {
       "t": 70
      }
@@ -165,7 +165,7 @@
    ],
    "cold": [
     "No.",
-    "Talk to our team manager. We don't have one. So: no.",
+    "I have your lap times. That's all of you I need.",
     "We're done, you and I. The team isn't. Go through Rory."
    ]
   }
@@ -329,7 +329,7 @@
   "win": [
    "Noted.",
    {
-    "x": "Noted. Ahead of ours, too. Noted twice.",
+    "x": "Noted. Ahead of Camille, too. Noted twice.",
     "when": {
      "ahead": "camille"
     }
@@ -338,7 +338,7 @@
   "pod": [
    "Top three. Repeat it.",
    {
-    "x": "Top three, ahead of ours. Don't make a habit of that.",
+    "x": "Top three, ahead of Camille. Don't make a habit of that.",
     "when": {
      "ahead": "camille"
     }
@@ -410,8 +410,8 @@
    "card": {
     "pic": "contract",
     "lines": [
-     "No title, but the board gives Marisa one more season. Her plan for it is you.",
-     "Her first call of the winter: next season's lead ride, on Northwake's best ski."
+     "No Northwake title. The board replaces Marisa in November, as it said it would.",
+     "Her last signature in the chair: your contract for next season's lead ride."
     ]
    }
   },
@@ -420,12 +420,12 @@
     "flag": "marisa_lead_yes",
     "noflag": "camille_defied"
    },
-   "x": "Lead rider. Our first pick. Don't make me explain you to the board.",
+   "x": "Lead rider. Signed before the board met. The board can't take it back.",
    "card": {
     "pic": "contract",
     "lines": [
-     "Marisa walks into the board with one signature and walks out with a season.",
-     "Next season Northwake builds its ski around you. Marisa builds the rest."
+     "No Northwake title. Marisa's last act before the board meets: your contract.",
+     "Next season Northwake builds its ski around you. Someone else runs the team."
     ]
    }
   },
@@ -434,7 +434,7 @@
    "card": {
     "pic": "meeting",
     "lines": [
-     "No title. The board replaces Marisa in November. Nobody says why.",
+     "No Northwake title. The board replaces Marisa in November. Nobody says why.",
      "In December, a parcel: her old rally pace notes, and one line on top."
     ]
    }
@@ -525,7 +525,7 @@
      "say": [
       [
        "marisa",
-       "Team orders at Havasu, if the title needs them. And Rory comes at your cost."
+       "Team orders at Havasu, if the title needs them. Rory's fifteen percent, you pay."
       ]
      ]
     },
@@ -565,7 +565,7 @@
       "flag": "tr_northwake_no",
       "t": 2
      },
-     "r": "Marisa caps the pen. \"The card stands. The offer doesn't.\""
+     "r": "Marisa caps the pen. \"Fifty seconds. You didn't need the other ten.\""
     }
    ]
   },
@@ -589,7 +589,7 @@
        "flat"
       ]
      ],
-     "shot": "Marisa Kell walks between race trailers in the lakeside paddock in the afternoon, team jacket with blank panels, headset around her neck.",
+     "shot": "Marisa Kell walks between shipping containers in the lakeside paddock in the afternoon, team jacket with blank panels, headset around her neck.",
      "cap": "The skis aren't loaded yet. Marisa doesn't wait for things to be loaded."
     },
     {
@@ -658,7 +658,7 @@
        "say": [
         [
          "marisa",
-         "You said no in May. I don't hold grudges. I hold standings."
+         "You said no in May. That was May. This is August."
         ]
        ]
       }
