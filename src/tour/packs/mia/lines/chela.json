@@ -1912,6 +1912,169 @@
      "r": "Chela keeps count. She's proud of the number."
     }
    ]
+  },
+  {
+   "id": "chela_dimes_paid",
+   "leg": [
+    "road",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "rep": "leg",
+   "title": "The dime book",
+   "when": {
+    "flag": "mia_dimes",
+    "res": {
+     "px": 3
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Sixty dollars in dimes. The elders paid me in a coffee can. Your fault."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Buy the saint something.\"",
+     "fx": {
+      "cash": 60,
+      "unflag": "mia_dimes",
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_dimes_lost",
+   "leg": [
+    "road",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "rep": "leg",
+   "title": "The dime book",
+   "when": {
+    "flag": "mia_dimes",
+    "res": {
+     "p": 4
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "The dimes are gone. The elders bought pastelitos with them. I had two."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Save me one next time.\"",
+     "fx": {
+      "unflag": "mia_dimes",
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "chela_dimes_dnf",
+   "leg": [
+    "road",
+    "R8"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "rep": "leg",
+   "title": "The dime book",
+   "when": {
+    "flag": "mia_dimes",
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "chela",
+       "Forget the dimes. The book is closed. Are you whole? Then I don't care."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm whole, Chela.\"",
+     "fx": {
+      "unflag": "mia_dimes",
+      "cx": 1
+     }
+    }
+   ]
   }
  ],
  "calls": [
