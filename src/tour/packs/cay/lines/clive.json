@@ -1,0 +1,612 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Ah. You. Well, the gin doesn't discriminate. I do, a little.",
+    {"x": "Do sit, if you must. The fans are communal.", "at": "gtbar"},
+    "Still on the island? How resilient of you."
+   ],
+   "flat": [
+    "Mm. I'm afraid I'm between conversations.",
+    {"x": "The bar's open to all. That's rather its weakness.", "at": "gtbar"},
+    "One nods. One doesn't necessarily chat."
+   ],
+   "down": [
+    "Not now. I'm composing a very long email to Surrey.",
+    "Leave me my drink. It's the only cool thing for a mile.",
+    "I've had a trying day, and you are not helping it end."
+   ],
+   "cold": [
+    "We've nothing to discuss. That's the beauty of it.",
+    "I don't believe we've met. Let's keep it that way.",
+    "My diary is full. It's always full, for you.",
+    {"x": "You kept the post. I've had to explain that to people who hate explanations.", "when": {"flag": "cay_kept"}}
+   ]
+  },
+  "0": {
+   "up": [
+    "Another one in from the water! Sit. The round's on me. It always is.",
+    "You've the look of someone with prize money. Do sit by me.",
+    {"x": "Abernathy. Do take the stool by me. The fan's better at this end.", "at": "gtbar"},
+    {"x": "A yacht and a gin. One could almost forgive the climate.", "at": "lantern"}
+   ],
+   "flat": [
+    "Is it always this hot, or is it personal?",
+    "Sit, sit. I've a handkerchief for every hour.",
+    "One drinks gin here purely for the quinine. Medicinal."
+   ],
+   "down": [
+    "Forgive me. The humidity has defeated another suit.",
+    "Eleven years and I still can't bear the heat. Sit anyway.",
+    {"x": "Don't mind me. I'm watching the cruise ships leave. Lucky things.", "at": "gtbar"}
+   ],
+   "cold": [
+    "Yes? I'm rather busy being discreet.",
+    "If it's about money, my office has a door. Several, in fact.",
+    "Mm. Can I help, or are you merely standing there?"
+   ]
+  },
+  "1": {
+   "up": [
+    "Ah, good. I've ordered you something with ice in it.",
+    "My favourite racer. Don't tell the others. I have several favourites.",
+    "Sit. I've been telling a man from head office all about you.",
+    {"x": "I said rather too much over that gin. Forget it, there's a dear.", "when": {"flag": "cay_clive_vos"}}
+   ],
+   "flat": [
+    {"x": "Sit. The fans are on and the gin is honest. One of us is.", "at": "gtbar"},
+    "I'd offer you shade, but this is as shady as it gets.",
+    "Let's not be vulgar and talk about money. Let's talk about yours.",
+    {"x": "The deck keeps moving. I'm told that's normal. I refuse to believe it.", "at": "lantern"}
+   ],
+   "down": [
+    "Head office rang. Head office always rings just as I've cooled down.",
+    "I've sweated through the good linen. Sit. Commiserate.",
+    "Don't look at me. Look at the harbour. It's lovelier."
+   ],
+   "cold": [
+    "Mm. Yes. Hello.",
+    "I'd buy you a drink, but I'm economising on goodwill.",
+    "You look like an auditor. I find that very upsetting.",
+    {"x": "Teo says you declined. Pity. Everybody likes being useful.", "when": {"flag": "cay_refused"}}
+   ]
+  },
+  "2": {
+   "up": [
+    {"x": "Ah! Sit. I've saved you the stool under the good fan.", "at": "gtbar"},
+    {"x": "You laugh at my jokes. Nobody else on the rail does. Sit.", "at": "gtbar"},
+    "A round for everyone, and a better one for you.",
+    {"x": "Sunday's little errand. Terribly kind. I'll stand you rounds till Christmas.", "when": {"flag": "cay_run", "noflag": "cay_kept", "wd": [4, 6]}}
+   ],
+   "flat": [
+    "Sit. I've given up on the heat and taken up the gin.",
+    "Trusts are like marriages, you know. The paperwork is the romance.",
+    "Money's a dreary subject. Tell me your lap times instead.",
+    "Eleven years here and I've never once been in the sea. One doesn't, in linen."
+   ],
+   "down": [
+    "A client wants to be found. Clients never want to be found.",
+    "Forgive me, I'm watching the door. Habit.",
+    "Sit with me. Say nothing clever. I'm quite worn through.",
+    {"x": "The first officer looked at me very hard on the boat. Do you know why?", "when": {"flag": "cay_told_marlo"}}
+   ],
+   "cold": [
+    "I'm in no mood to be charming. Order your own.",
+    "You've been asking about me. I can always tell. Sit.",
+    "Careful. I'm polite to everyone. It isn't the same as liking them.",
+    {"x": "Marlo stared at me all through dessert. I wonder who told Marlo what.", "when": {"flag": "cay_told_marlo"}},
+    {"x": "Teo tells me you said no to him. I've never once managed that. Teach me.", "when": {"flag": "cay_refused"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "My favourite person on the island. The round's yours. I mean mine.",
+    {"x": "I've told the barman you're family. He looked appalled. Sit.", "at": "gtbar"},
+    "If I adopted anyone, it would be you. Surrey would be thrilled.",
+    "Gin, a fan, and you. Almost civilised.",
+    "You've the only honest face at this bar. Present company included.",
+    {"x": "Last night never happened. Let's drink to it not happening.", "when": {"flag": "cay_run", "noflag": "cay_kept", "wd": 7}},
+    {"x": "Easter on a yacht, and you aboard. One could almost like the tropics.", "at": "lantern"}
+   ],
+   "flat": [
+    "Sit. Let's be quiet and pink together.",
+    "Posted here eleven years. You're the first thing I'd pack.",
+    "Shall I tell you about Surrey? It's grey. It's bliss.",
+    "Enough about money. Let's complain about the weather, like civilised people.",
+    "One more round and I'll tell you what I really do. Never mind. Two.",
+    {"x": "The deck and I have reached an understanding. I hold the rail.", "at": "lantern"}
+   ],
+   "down": [
+    "Sit with me. I'm in one of my Surrey moods.",
+    "Do you ever want to go home and can't? Don't answer.",
+    "There's a flight I keep not booking. Sit."
+   ],
+   "cold": [
+    "Even friends get the thin smile some days. This is one.",
+    "I'm cross, and I'm English, so you'll never know why.",
+    "Sit. I'll forgive you after the second gin.",
+    {"x": "You've kept something that isn't yours. Please. It isn't me they'll ask.", "when": {"flag": "cay_kept"}}
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "clive_c_work",
+   "ask": "Ask what a trust company does",
+   "st": 0,
+   "line": "We hold things for people who'd rather not hold them. Terribly restful.",
+   "opts": [
+    {"t": "Ask what kind of things", "tone": "honest", "fx": {"t": 2}, "r": "\"Things, plural. Let's not be vulgar.\""},
+    {"t": "Say it sounds dull", "tone": "funny", "fx": {"b": 3}, "r": "\"It is! That's the whole selling point.\""},
+    {"t": "Let him get the next one", "drink": true, "fx": {"b": 3, "pmood": 2}}
+   ]
+  },
+  {
+   "id": "clive_c_home",
+   "ask": "Ask where he's from",
+   "st": 0,
+   "line": "Surrey. Drizzle, roses, a cool lawn. I think of it hourly. Pass the napkins.",
+   "opts": [
+    {"t": "Ask why he stays", "tone": "honest", "fx": {"t": 3}, "r": "\"The money likes it here, and I go where the money goes.\""},
+    {"t": "Fan him with the menu", "tone": "funny", "fx": {"b": 3}, "r": "Clive closes his eyes. \"Don't stop. Don't ever stop.\""},
+    {"t": "Tell him about Miami in August", "fx": {"b": 2}}
+   ]
+  },
+  {
+   "id": "clive_c_you",
+   "ask": "Ask what he makes of your season",
+   "st": 1,
+   "line": "You're an emerging asset. Volatile, undervalued, rather fun at parties.",
+   "opts": [
+    {"t": "Ask what you'd fetch", "tone": "funny", "fx": {"b": 3}, "r": "\"Less than your ski. More than my car. I have a very small car.\""},
+    {"t": "Say you're not for sale", "tone": "bold", "fx": {"t": 3}, "r": "\"Everyone says that. Usually at a bar. Usually to me.\""},
+    {"t": "Let it go", "tone": "cool", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "clive_c_clients",
+   "ask": "Ask who his clients are",
+   "st": 1,
+   "when": {"t": 55},
+   "line": "Mr Vos, among others. His accounts sleep in my building. Soundly, I'm told.",
+   "opts": [
+    {"t": "Ask how much", "tone": "honest", "fx": {"t": 3}, "r": "\"Enough that I sweat for reasons besides the weather.\""},
+    {"t": "Say it stays between you", "tone": "sweet", "fx": {"t": 3, "b": 2}},
+    {"t": "Change the subject", "tone": "cool", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "clive_c_door",
+   "ask": "Ask why he watches the door",
+   "st": 2,
+   "when": {"t": 60},
+   "line": "An old man in Florida sends me mangoes. I've never been so frightened of fruit.",
+   "opts": [
+    {"t": "Ask the old man's name", "tone": "honest", "fx": {"t": 3}, "r": "Clive orders another gin instead of answering."},
+    {"t": "Promise it goes no further", "tone": "sweet", "fx": {"b": 4, "t": 3}},
+    {"t": "Tell him to go home to Surrey", "fx": {"b": 3}, "r": "\"One can't. One's a structure now.\""}
+   ]
+  },
+  {
+   "id": "clive_c_back",
+   "ask": "Order him a proper pot of tea",
+   "st": -1,
+   "line": "Warmed pot, milk after. Somebody here was raised properly. Sit, then.",
+   "opts": [
+    {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 2}},
+    {"t": "Pour for him", "tone": "sweet", "fx": {"t": 6}},
+    {"t": "Leave the pot and go", "tone": "cool", "fx": {"t": 4}, "r": "When you look back, he is holding the cup with both hands."}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on, go on. I adore a story with numbers in it.",
+    "Marvellous. And then?",
+    "Do continue. I'm taking notes. Figuratively."
+   ],
+   "flat": [
+    "Mm. I'm listening. It's my one professional skill.",
+    "Yes. Quite. Go on.",
+    "Slowly. The gin's in no hurry, and neither am I."
+   ],
+   "down": [
+    "Ghastly. I do sympathise. From a distance.",
+    "Life's like the climate here. Relentless. Go on.",
+    "I hear you. I'm not sure I can help. I rarely can."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'll steal that for a board meeting.",
+    "Oh, very good. Very, very good. Barman, another.",
+    "Wicked. I'll tell it in Surrey and claim it."
+   ],
+   "flat": [
+    "Mm. Droll.",
+    "I laughed. Internally. It's the English way.",
+    "That would kill at the club. Our club is mostly dead."
+   ],
+   "down": [
+    "Not now, I'm afraid. The heat's eaten my sense of humour.",
+    "Another day. I'll laugh another day.",
+    "Very kind of you to try."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Splendid. Mr Vos will be thrilled. He adores a winner.",
+   "Splendid! I've had the bar ring the bell. They had to find a bell.",
+   "Winners are so much easier to invest in. Well done."
+  ],
+  "pod": [
+   "A podium. Very respectable. Like a good bond.",
+   "Up on the steps. Marketable. Nearly splendid.",
+   "Not the top, but I'm told the view is lovely from there."
+  ],
+  "pts": [
+   "Points. Steady returns. One can live on those.",
+   "Middle of the table. Where the money's safest, mind.",
+   "Mm. Respectable. Like a pension."
+  ],
+  "back": [
+   "Pity about the valuation.",
+   "Dear me. Let's call it a correction.",
+   "One has to write some things down. Not this one."
+  ],
+  "dnf": [
+   "Was the ski insured? Do tell me the ski was insured.",
+   "Insured with whom? I might know them. I know most of them.",
+   "Did not finish. I do hope the paperwork's in order."
+  ],
+  "crash": [
+   "I heard. I don't do hospitals, so I've sent a fruit basket.",
+   "Ghastly. I couldn't look. Are you in one piece?",
+   "I've had the bar send something to the med tent. Something cold."
+  ],
+  "remote": {
+   "win": [
+    "Splendid, from George Town. The whole rail drank to you."
+   ],
+   "pod": [
+    "A podium! I told the bar. They pretended to care. I didn't."
+   ],
+   "pts": [
+    "Points. A sound little earner. Well done."
+   ],
+   "back": [
+    "Back of the pack, I hear. One must diversify."
+   ],
+   "dnf": [
+    "From George Town, with concern: was it insured?"
+   ],
+   "crash": [
+    "I heard. Ghastly. Do send word you're intact. I worry, distantly."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "cay_clive",
+   "leg": "R3",
+   "wd": [1, 2],
+   "slot": "e",
+   "at": "gtbar",
+   "title": "The Lee Side",
+   "label": "A drink with the man in the panama",
+   "scene": [
+    {
+     "bg": "gtbar",
+     "light": "night",
+     "who": [["clive", "up"]],
+     "shot": "Clive in a pale linen suit and panama at the rail of an open-sided harbour bar at night, raising one hand to the barman, cruise ships lit beyond.",
+     "cap": "A pink Englishman in a panama has bought the whole rail a round. You included."
+    },
+    {
+     "bg": "gtbar",
+     "light": "night",
+     "who": [["clive", "flat"]],
+     "shot": "Clive dabs his upper lip with a folded white handkerchief at the bar at night, a glass of gin at his elbow, a ceiling fan turning above.",
+     "say": [["clive", "Clive Abernathy. Trusts, mostly. I'm terribly trustworthy. Ask anyone."]]
+    },
+    {
+     "bg": "gtbar",
+     "light": "night",
+     "who": [["clive", "up"]],
+     "shot": "Clive leans in at the bar at night, pink tie loosened, one finger raised as if making a fine point, the dark harbour behind him.",
+     "say": [["clive", "Mr Vos has such forward-looking structures. Your sponsor, or keen to be."]]
+    }
+   ],
+   "ch": [
+    {"t": "Ask what VOS banks here for", "tone": "bold", "fx": {"t": -3}, "r": "Clive laughs, delighted. \"Banks? Nobody banks. We arrange.\""},
+    {"t": "Let him talk", "fx": {"flag": "cay_clive_vos", "b": 2},
+     "then": [
+      {
+       "bg": "gtbar",
+       "light": "night",
+       "who": [["clive", "down"]],
+       "shot": "Clive slumps at the bar at night, panama off and resting on the counter, staring into an empty glass, the fan above him.",
+       "say": [["clive", "Mr Vos's money winters here. Summers too. It's very fond of my filing cabinet."]]
+      }
+     ]},
+    {"t": "Let him buy the next round", "drink": true, "fx": {"b": 4, "pmood": 2}, "r": "Clive buys it so he can keep talking. He does."}
+   ]
+  },
+  {
+   "id": "cay_envelope",
+   "k": "teo",
+   "leg": "R3",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "gtbar",
+   "title": "The envelope",
+   "scene": [
+    {
+     "bg": "gtbar",
+     "light": "night",
+     "who": [["teo", "flat"], ["clive", "cold"]],
+     "shot": "Teo in a pale-blue guayabera at a corner table of the harbour bar at night, a leather folder under his arm, Clive beside him in linen and panama.",
+     "cap": "Teo has kept a chair for you. Clive has kept his hat on.",
+     "v": [{"when": {"flag": "cay_clive_vos"}, "cap": "Teo has kept a chair for you. After Clive's filing cabinet, you know this table."}]
+    },
+    {
+     "bg": "gtbar",
+     "light": "night",
+     "tag": ["run"],
+     "who": [["teo", "down"]],
+     "shot": "Teo puts on his reading glasses at the bar table at night, apologetic, one hand resting flat on a thick plain envelope.",
+     "say": [["teo", "Sunday there is a party on the Lantern. This should be at it. I'm sorry to ask."]]
+    },
+    {
+     "bg": "gtbar",
+     "light": "night",
+     "tag": ["run"],
+     "who": [["clive", "cold"]],
+     "shot": "Clive at the bar table at night, looking at his wristwatch rather than the envelope, pink tie straight, a folded handkerchief in his breast pocket.",
+     "say": [["clive", "Correspondence. Terribly dull. One simply prefers it not to travel by tender."]]
+    },
+    {
+     "bg": "gtbar",
+     "light": "night",
+     "tag": ["run"],
+     "who": [["teo", "up"]],
+     "shot": "Teo smiling warmly across the bar table at night, palms open, the leather folder under one arm, cruise ships lit in the harbour behind him.",
+     "say": [["teo", "By ski, at the party. Five thousand once it's aboard. Simple freight, my friend."]],
+     "v": [{"when": {"flag": "cay_clive_vos"}, "say": [["teo", "You know whose post it is. Five thousand when it's aboard. Simple freight."]]}]
+    }
+   ],
+   "ch": [
+    {"t": "Take it", "tone": "cool", "fx": {"flag": "cay_run", "b": 3, "bk": {"clive": 3}}, "r": "Clive finishes his gin and leaves without touching the envelope."},
+    {"t": "Refuse", "tone": "honest", "fx": {"flag": "cay_refused", "debt": {"boyd": 2000}, "t": -2, "tk": {"clive": -3}}, "remember": "boyd",
+     "r": "\"Of course.\" Teo smiles. Boyd bills two thousand for the inconvenience."},
+    {"t": "Take it, and open it later", "fx": {"flag": ["cay_run", "cay_opened"], "b": 3, "bk": {"clive": 3}}, "r": "The flap is only glued. You don't say that out loud."}
+   ]
+  },
+  {
+   "id": "cay_env_opened",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "at": "cottages",
+   "var": "cay_env",
+   "pri": 1,
+   "vgate": {"flag": "cay_run"},
+   "when": {"flag": "cay_opened"},
+   "title": "The veranda",
+   "scene": [
+    {
+     "bg": "cottages",
+     "light": "dim",
+     "tag": ["run"],
+     "shot": "A thick plain envelope slit open on a small table on a pastel cottage veranda at dusk, a porch light on, sea grape beyond.",
+     "cap": "You told yourself you'd open it later. Later came. The flap is slit clean."
+    },
+    {
+     "bg": "cottages",
+     "light": "dim",
+     "tag": ["run"],
+     "shot": "A sheaf of printed pages fanned on a cottage veranda table at dusk under a porch light, columns of figures blurred too soft to read.",
+     "cap": "Page after page of transfers: VOS to a trust company and back. Clive's, surely."
+    }
+   ],
+   "ch": [
+    {"t": "Copy the pages, seal it, deliver it", "fx": {"flag": "cay_evid", "en": -5}, "r": "Forty pictures on your phone. The new glue holds. Nobody will know."},
+    {"t": "Keep it", "fx": {"flag": ["cay_kept", "cay_evid"], "tk": {"teo": -20}, "debt": {"boyd": 5000}, "b": -5}, "remember": "boyd",
+     "r": "The envelope goes under the mattress. The Lantern can whistle for it."}
+   ]
+  },
+  {
+   "id": "cay_env",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "at": "cottages",
+   "var": "cay_env",
+   "vgate": {"flag": "cay_run"},
+   "title": "The veranda",
+   "scene": [
+    {
+     "bg": "cottages",
+     "light": "dim",
+     "tag": ["run"],
+     "shot": "A thick sealed plain envelope on a small table on a pastel cottage veranda at dusk, a porch light on, an empty hammock beside it.",
+     "cap": "The envelope has sat on the veranda table since Friday. Still sealed."
+    },
+    {
+     "bg": "cottages",
+     "light": "dim",
+     "shot": "From a cottage veranda at dusk, a white motor yacht lit up at anchor far offshore, past the sea grape, the sea starting to chop.",
+     "cap": "Out past the reef, the Lantern is lighting up. The wind has already turned."
+    }
+   ],
+   "ch": [
+    {"t": "Deliver it as promised", "fx": {"b": 2}, "r": "You zip it inside your vest. It weighs nothing. It weighs a lot."},
+    {"t": "Keep it", "fx": {"flag": ["cay_kept", "cay_evid"], "tk": {"teo": -20}, "debt": {"boyd": 5000}, "b": -5}, "remember": "boyd",
+     "r": "The envelope goes under the mattress. The Lantern can whistle for it."}
+   ]
+  },
+  {
+   "id": "cay_lantern_run",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "n",
+   "fixed": true,
+   "at": "lantern",
+   "var": "cay_lantern",
+   "pri": 2,
+   "when": {"flag": "cay_run", "noflag": "cay_kept"},
+   "title": "The Lantern at anchor",
+   "scene": [
+    {
+     "kind": "pov",
+     "bg": "lantern",
+     "light": "night",
+     "tag": ["run"],
+     "shot": "Point of view over bare handlebars at night, crossing dark chop toward a white motor yacht lit at anchor, music and deck lights ahead.",
+     "cap": "Easter night. The Nor'wester's first gusts. An envelope zipped in your vest."
+    },
+    {
+     "bg": "lantern",
+     "light": "night",
+     "tag": ["run"],
+     "who": [["clive", "up"]],
+     "shot": "Clive in a pale linen suit raises a glass at the lit doors of a yacht's salon at night, guests behind him, wind tugging his panama.",
+     "say": [["clive", "Ah, the post! Do come up. Mind the step, it's teak."]]
+    }
+   ],
+   "ch": [
+    {"t": "Deliver it, and tell Marlo the truth", "tone": "honest",
+     "fx": {"dirty": 5000, "en": -30, "tk": {"marlo": 6}, "wok": {"marlo": 10}, "secret": ["marlo", 20, "crime"], "flag": "cay_told_marlo"},
+     "then": [
+      {
+       "bg": "lantern",
+       "light": "night",
+       "tag": ["run"],
+       "who": [["clive", "flat"]],
+       "shot": "Clive alone in a yacht's lamplit salon at night, tucking a thick plain envelope inside his linen jacket, rain beginning on the dark windows.",
+       "cap": "Clive tucks it away unread. Marlo heard every word. Clive heard none of them."
+      }
+     ]}
+   ]
+  },
+  {
+   "id": "cay_lantern_kept",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "n",
+   "fixed": true,
+   "at": "lantern",
+   "var": "cay_lantern",
+   "pri": 1,
+   "when": {"flag": "cay_kept"},
+   "title": "The Lantern at anchor",
+   "scene": [
+    {
+     "bg": "lantern",
+     "light": "night",
+     "tag": ["run"],
+     "shot": "The lit swim platform of a white motor yacht at night, a guest tender tied alongside, guests climbing aboard, gusts snapping the plain flags.",
+     "cap": "You came out on the guest tender. The envelope stayed ashore, under a mattress."
+    },
+    {
+     "bg": "lantern",
+     "light": "night",
+     "tag": ["run"],
+     "who": [["clive", "flat"]],
+     "shot": "Clive at the lit salon doors of a yacht at night, a glass in his hand, looking past the camera toward the swim platform, waiting.",
+     "say": [["clive", "You've come without the post. How very modern of you."]]
+    },
+    {
+     "bg": "lantern",
+     "light": "night",
+     "tag": ["run"],
+     "who": [["clive", "cold"]],
+     "shot": "Clive alone in a lamplit yacht salon at night, pink and sweating, dabbing his lip with a handkerchief, a phone face down beside his glass.",
+     "say": [["clive", "Teo will be disappointed. I'm told the old gentleman doesn't do disappointed."]]
+    }
+   ]
+  },
+  {
+   "id": "cay_lantern",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "n",
+   "fixed": true,
+   "at": "lantern",
+   "var": "cay_lantern",
+   "title": "The Lantern at anchor",
+   "scene": [
+    {
+     "bg": "lantern",
+     "light": "night",
+     "shot": "A white motor yacht at anchor at night, deck lights and music, guests crowding the top deck, a tender at the swim platform, gusts raising whitecaps.",
+     "cap": "Easter on the Lantern. Vos isn't aboard. His money is, and it's dancing."
+    },
+    {
+     "bg": "lantern",
+     "light": "night",
+     "who": [["clive", "up"]],
+     "shot": "Clive in a pale linen suit shaking hands along a yacht's aft deck at night, panama in his other hand, string lights swinging in the wind.",
+     "say": [["clive", "Money is like a good guest. It never says where it's been."]]
+    },
+    {
+     "bg": "lantern",
+     "light": "night",
+     "who": [["clive", "down"]],
+     "shot": "Clive at a yacht's rail at night, one hand on his panama against the wind, looking up at low cloud over the dark sea.",
+     "say": [["clive", "Is that weather? One was promised a dry Easter. In writing."]]
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": "cay_card_envelope"},
+   "x": "The Lee Side, on the radio: a trust director charged alongside Sterling Vos.",
+   "card": {
+    "pic": "envelope",
+    "lines": [
+     "Clive Abernathy was indicted with Vos. His lawyer blamed the heat.",
+     "He wore the linen to court. It did not help."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "cay_kept"},
+   "x": "A plain envelope at Bay 7, no stamp, no note. Inside, a pressed handkerchief.",
+   "card": {
+    "pic": "envelope",
+    "lines": [
+     "Clive flipped. He told the task force everything, in perfect sentences.",
+     "He was more frightened of the old man than of prison. He chose prison."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "cay_told_marlo"},
+   "x": "A plain envelope at Bay 7, no stamp, no note. Inside, a pressed handkerchief.",
+   "card": {
+    "pic": "envelope",
+    "lines": [
+     "Marlo's log reached Clive first. Clive read the room, and flipped.",
+     "He testified in a linen suit and asked twice for the air conditioning."
+    ]
+   }
+  },
+  {
+   "x": "A postcard from Surrey: a grey sky, a green lawn, one deckchair.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Clive retired to Surrey. It rains every day. He has never been happier.",
+     "He still buys the round at the local. Nobody there knows why."
+    ]
+   }
+  }
+ ]
+}

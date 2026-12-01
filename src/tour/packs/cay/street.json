@@ -1,0 +1,223 @@
+[
+ {
+  "id": "cay_st_rooster",
+  "title": "The rooster",
+  "leg": "R3",
+  "at": "sevenmile",
+  "slot": "m",
+  "scene": [
+   {
+    "bg": "box",
+    "light": "dim",
+    "shot": "A red-and-gold rooster standing on the roof edge of a plain steel container at first grey light, chest out, beak open, canopies dark behind.",
+    "cap": "Four-thirty. A rooster has claimed your container roof, and the island."
+   },
+   {
+    "bg": "box",
+    "light": "dim",
+    "shot": "The same rooster strutting along the container roof against a pale pink sky, the sea grey and flat beyond the casuarinas.",
+    "cap": "Rory, from the cot: \"If that's a local, I'm not making friends.\""
+   }
+  ],
+  "ch": [
+   {
+    "t": "Throw a shoe at it",
+    "tone": "wild",
+    "fx": {
+     "pmood": -2
+    },
+    "r": "You miss. The rooster does not, and crows again, closer."
+   },
+   {
+    "t": "Admire it",
+    "tone": "funny",
+    "fx": {
+     "pmood": 2
+    },
+    "r": "Best alarm on the tour. It doesn't take a snooze button either."
+   }
+  ]
+ },
+ {
+  "id": "cay_st_turtle",
+  "title": "The turtle stew",
+  "leg": "R3",
+  "at": "camp",
+  "slot": "e",
+  "scene": [
+   {
+    "bg": "camp",
+    "who": [
+     [
+      "verna",
+      "up"
+     ]
+    ],
+    "shot": "Verna at a folding table under string lights at a beach camp, a big pot steaming in front of her, ladle raised, cousins arguing either side.",
+    "cap": "Half the table says turtle stew is Easter. Half says ask the turtles."
+   },
+   {
+    "bg": "camp",
+    "who": [
+     [
+      "verna",
+      "flat"
+     ]
+    ],
+    "shot": "Verna leans on the folding table under the string lights, ladle in hand, eyebrows up, looking straight toward the camera.",
+    "say": [
+     [
+      "verna",
+      "Every year the same fight, darling. Every year the pot is empty by nine."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stay out of it",
+    "tone": "funny",
+    "fx": {
+     "bk": {
+      "verna": 1
+     }
+    },
+    "r": "Verna laughs. \"Smart. You'll live long on this beach.\""
+   },
+   {
+    "t": "Try a bowl",
+    "tone": "bold",
+    "fx": {
+     "bk": {
+      "verna": 2
+     },
+     "en": 5
+    },
+    "r": "Rich, peppery, nothing like you guessed. Half the table cheers."
+   },
+   {
+    "t": "Decline politely",
+    "tone": "honest",
+    "fx": {
+     "en": 2
+    },
+    "r": "Nobody minds. Somebody hands you fried fish instead."
+   }
+  ]
+ },
+ {
+  "id": "cay_st_ivan",
+  "title": "The water line",
+  "leg": "R3",
+  "at": "sound",
+  "slot": "a",
+  "scene": [
+   {
+    "bg": "sound",
+    "light": "day",
+    "who": [
+     [
+      "deroy",
+      "flat"
+     ]
+    ],
+    "shot": "Deroy at the wheel of his white open boat on the clear Sound, engine idling, looking toward the dark mangroves along the shore.",
+    "cap": "On the seawall by the Sound, a stain runs higher than a door. Nobody paints it out."
+   },
+   {
+    "bg": "sound",
+    "light": "day",
+    "who": [
+     [
+      "deroy",
+      "down"
+     ]
+    ],
+    "shot": "Deroy close at the wheel in bright afternoon light, cap pushed back, eyes on the shoreline, one hand flat on the throttle.",
+    "say": [
+     [
+      "deroy",
+      "Two thousand and four. We all remember where we slept."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Listen",
+    "tone": "honest",
+    "fx": {
+     "pmood": 3,
+     "bk": {
+      "deroy": 4
+     }
+    },
+    "r": "He doesn't tell the story. He just lets the boat drift a minute."
+   }
+  ]
+ },
+ {
+  "id": "cay_st_cruise",
+  "title": "Four ships in",
+  "leg": "R3",
+  "at": "gtbar",
+  "slot": "e",
+  "scene": [
+   {
+    "bg": "gtbar",
+    "light": "night",
+    "shot": "An open-sided harbour bar packed shoulder to shoulder with sunburnt cruise passengers in matching lanyards, four cruise ships lit up offshore.",
+    "cap": "Four ships in. George Town is shoulder to shoulder, and every shoulder is pink."
+   },
+   {
+    "bg": "gtbar",
+    "light": "night",
+    "shot": "A sunburnt cruise passenger in a straw hat at the crowded bar rail, a frozen drink in hand, leaning toward the camera with a question.",
+    "cap": "A man in a souvenir hat squints at you. \"You with the boat race?\""
+   }
+  ],
+  "ch": [
+   {
+    "t": "\"Skis.\"",
+    "tone": "cool",
+    "fx": {
+     "xp": {
+      "charm": 3
+     }
+    },
+    "r": "\"Skis! Like a lake thing?\" He buys you a drink you don't drink."
+   }
+  ]
+ },
+ {
+  "id": "cay_st_iguana",
+  "title": "The blue iguana",
+  "leg": "R3",
+  "at": "eastend",
+  "slot": "a",
+  "scene": [
+   {
+    "bg": "eastend",
+    "light": "day",
+    "shot": "A large blue iguana sprawled across a sunlit coast road by black ironshore, a pickup truck stopped short in front of it.",
+    "cap": "A blue iguana is sunning itself on the East End road. Traffic stops."
+   },
+   {
+    "bg": "eastend",
+    "light": "day",
+    "shot": "The blue iguana turning its head slowly toward the camera on the warm road, the sea bright behind the ironshore.",
+    "cap": "Nobody honks. Nobody would dare. It moves when it is good and ready."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Wait",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 5
+    },
+    "r": "Four minutes. The best four minutes of the week, maybe."
+   }
+  ]
+ }
+]
