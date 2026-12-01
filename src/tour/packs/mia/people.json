@@ -750,15 +750,15 @@
   "mood": {
    "up": "Grinning, bouncing to a beat only Yoyi can hear.",
    "flat": "Headphones half on, one hand on the pads.",
-   "down": "Glasses pushed up, rubbing tired eyes at 4 a.m.",
+   "down": "Rubbing tired eyes at 4 a.m.",
    "cold": "Headphones on, not turning round."
   },
   "look": {
-   "m": "a man of 31, warm brown skin, short twists, a neat beard, a thin gold chain, round tortoiseshell glasses",
+   "m": "a man of 31, warm deep-brown skin, short dark hair in a tight fade with a crisp line-up, a neat moustache and goatee, dark-brown eyes, a strong jaw, a heavy gold rope chain",
    "w": "a woman of 31, warm brown skin, natural hair in a high puff, gold hoops, round tortoiseshell glasses"
   },
   "wear": {
-   "usual": "big headphones around the neck, rings on every finger, a vintage denim jacket over a vintage football shirt with no crest, very clean white high-tops"
+   "usual": "an open short-sleeved pink-and-teal palm-print shirt over a white ribbed tank, turquoise shorts, white sneakers"
   },
   "ambition": "Credit, a label, a hit with Yoyi's own name on it.",
   "wait": {
