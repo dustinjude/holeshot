@@ -1,7 +1,16 @@
 // Holeshot: Plate One, the story side. One closure of its own, built to js/tour.js, so its names stay out of the racing
 // game's scope. It reaches the racing only through window.HS (src/game/bridge.js). The page supplies <div id="tour"> and
-// <template id="tourT">. build.mjs joins each part of the story into this file at its own //@name line.
-// For now it is a stub: the adults-only gate, then a title screen with Free play.
+// <template id="tourT">. build.mjs joins each part of the story into this file at its own //@name line, in the order of
+// docs/tour/tech.md 1.3, so every part shares one scope.
+//
+// This file is the kernel's frame: the save S, the content tables the packs fill, the dialog queue (modal and draw),
+// render, the click router, did1, the adults-only gate and the window.CITY contract with the racing page.
+//
+// How later parts plug in. The kernel calls what a later package owns through HOOK (below), the event table EV
+// (events.js), the condition and effect tables WHEN and FX (folk.js), the seam table SEAM and the hook lists DAY_HOOKS and
+// SLOT_HOOKS (clock.js). Each has a working stand-in, so the kernel plays on its own; a package replaces an entry by
+// assigning it (HOOK.cut=playCut, FX.sp=sparkFx, EV.leak=confront, SEAM.moto1=motoOne), never by redefining a kernel
+// function. A later file joins in by turning its placeholder line below into a marker line (drop the note in brackets).
 (()=>{
 const host=document.getElementById("tour"),root=host.attachShadow({mode:"open"});
 root.appendChild(document.getElementById("tourT").content.cloneNode(true));
@@ -10,28 +19,299 @@ const $=id=>root.getElementById(id);
 // The hash of every content pack, filled in by the build, so a changed pack is fetched fresh.
 const PACKV=/*@packv*/null;
 
-// Saved settings go through try/catch, because localStorage can throw in a private window or with site data blocked.
+// Saved settings and the save go through try/catch, because localStorage can throw in a private window or with site data
+// blocked. The game is still playable then; it just forgets.
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const adult=()=>load("tour.adult")==="1";
+const KEY="tour1";
 
-// One screen at a time: the gate until the player has said they are an adult, the title screen after.
-function show(){$("gate").hidden=adult();$("home").hidden=!adult();}
+// Small helpers every part uses.
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),r=()=>Math.random(),pick=a=>a[Math.floor(r()*a.length)];
+const arr=x=>x==null?[]:Array.isArray(x)?x:[x],inr=(v,a)=>Array.isArray(a)?a.includes(v):v===a;
+const $$=n=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+
+// ---------- content ----------
+// T is tour.json. PK holds every loaded pack by code; EPI is packs/epi.json (always loaded). P is everyone loaded, each
+// with c, the pack they belong to; LN their lines. L, ACTS, DATES and STREET are the current town's tables, and SETS the
+// travel sets from tr. folk.js rebuilds its indexes (index()) whenever a pack comes or goes.
+let T=null,EPI=null,CITY0={},L={},ACTS=[],DATES={},STREET=[],SETS={};
+const PK={},P={},LN={};
+let READY=0,BUSY=0;
+
+// What later packages plug in, with the kernel's stand-ins. Each entry says who replaces it.
+const HOOK={
+  cut:(t,panels,end,o)=>cut0(t,panels,end,o),   // K4 cut.js: the cutscene player (tech 4.11)
+  draw:(t,x,ch,o)=>draw0(t,x,ch,o),             // K4: draws one dialog
+  shut:()=>{const m=$("kmodal");if(m)m.hidden=true},
+  isOpen:()=>{const m=$("kmodal");return !!m&&!m.hidden},
+  render:()=>here0(),                           // K4 ui.js: the five tabs and the top bar
+  toast:list=>{TOAST=list;if(S&&S.made&&READY)HOOK.render()},   // K4: the pop-ups after a tap
+  tok:(s,k)=>tok0(s,k),                         // K3 tokens.js: pronoun and player tokens, as plain text (callers escape)
+  castOf:k=>cast0(k),                           // K3 people.js: castings
+  where:k=>where0(k),present:at=>present0(at),inTown:k=>inTown0(k),   // K3 people.js (stand-ins in folk.js)
+  resolve:x=>resolve0(x),                       // K2 road.js: @role, @shop, <c>:<place> and travel sets to a place
+  legCheck:()=>legCheck0(),                     // K2 road.js: departure, gaps, charges, packIn (tech 4.4)
+  packIn:c=>packIn0(c),                         // K2 road.js
+  ride:(spec,done)=>{log("(A ride: "+(spec&&spec.mode||"practice")+". The racing joins the story with race.js.)");done&&done()},   // K5
+  tone:(k,tone)=>tone0(k,tone),                 // K3 love.js: what a tone does to spark
+  heartOk:(k,c)=>heartOk0(k,c),                 // K3 love.js: whether a ♥ choice shows
+  talk:null,                                    // K8 talk.js: "Say something in your own words"
+};
+
+// ---------- the save ----------
+// tech 4.1. pp(k) is made on first use, so people from packs loaded later get a record when they are first touched.
+// The kernel adds: hub (a hub in progress), sst (the last slot whose hooks ran), drunk (drink chosen tonight), hap (today's
+// local happening), owed (a fixed slot whose choice is made but whose scene is not over), d0 (the morning snapshot), hearts (♥ choices made today), aseq (the absolute slot count).
+const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c:"mia",from:"2026-11-01"};return {v:1,seed:Math.floor(r()*1e9),made:0,
+  me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#1b5fd1",trim:"#f5c518",slash:"#ffffff",plate:"#ffffff",gear:["#1b5fd1","#f5c518"]},eye:"everyone"},
+  dn:dnOf(g.from),sl:0,li:0,leg:g.id,c:g.c,wd:1,at:"",lodge:"home",ph:"home",
+  en:80,mood:60,sk:{ride:0,wrench:0,charm:0,fit:0,flow:0},hung:0,banged:0,wear:0,spare:0,rental:0,
+  cash:st.cash!=null?st.cash:6200,dirty:0,debt:{boyd:0,fav:0,since:null,vos:0},roof:0,wash:{},claims:[],bay7Due:0,parts:[],c14:0,
+  heat:0,lheat:{},desc:null,case:0,pin:null,impound:0,
+  fol:st.fol!=null?st.fol:2400,clip:null,clips:[],press:[],ep:[],spm:st.spm!=null?st.spm:50,spon:{},mus:{rep:0,tracks:[],label:"",shows:[]},
+  rv:{},res:{},tab:{},seq:0,edge:[],rform:{},fear:{},band:null,bets:[],
+  pp:{},cast:{},f:{},bt:{},se:{},sec:[],ult:[],prom:[],inbox:[],calls:[],keeps:[],cards:[],side:"",
+  adr:0,fly:{},trav:"",hv:[],visited:[],bl:[],log:[],pend:[],cut:null,irq:0,over:0,fin:null,seen1:{},
+  hub:null,owed:null,sst:-1,drunk:0,hap:null,d0:null,hearts:{dn:-1,n:0},holder:"",side1:{},qhold:0,runs:[],shows:0,news:[]}};
+let S=null;
+function loadSave(){
+  try{const o=JSON.parse(load(KEY));if(o&&o.v===1){const f=fresh();for(const k in o)f[k]=o[k];return f}}catch(e){}
+  return null;
+}
+const save=()=>{if(S)store(KEY,JSON.stringify(S))};
+const mkp=k=>({b:5,t:50,cap:100,met:0,seen:-1,mood:"flat",sp:(P[k]&&P[k].sp0)||0,jl:0,wo:0,st:0,excl:0,hid:0,trav:0,taken:0,cx:-1,
+  bid:[0,0],lied:0,told:0,prom:null,ult:null,wait:null,cs:[],dv:[],gl:-1,chat:-1,know:0,mem:[],scar:0,epi:null});
+const pp=k=>S.pp[k]||(S.pp[k]=mkp(k));
+const log=t=>{S.log.unshift({d:S.dn,s:S.sl,x:String(t)});S.log.length=Math.min(S.log.length,60)};
+// The backlog (tech 4.11): what a skipped scene was about, kept to 200 lines.
+const blog=t=>{S.bl.push(String(t));if(S.bl.length>200)S.bl.splice(0,S.bl.length-200)};
+
+// ---------- packs ----------
+// A pack is fetched from packs/<c>.json (the service worker has it offline), with its build hash so a changed pack is never
+// served stale. packAdd registers what it holds; town(c) makes it the current town. K2's packIn builds on these.
+async function getJSON(u){const res=await fetch(u);if(!res.ok)throw new Error(u+" "+res.status);return res.json()}
+async function packGet(c){
+  if(PK[c])return PK[c];
+  const v=PACKV&&PACKV[c];
+  const b=await getJSON("packs/"+c+".json"+(v?"?v="+v:""));
+  packAdd(c,b);return b;
+}
+function packAdd(c,b){
+  PK[c]=b;
+  if(c==="epi")EPI=b;
+  else{for(const [id,p] of Object.entries(b.people||{}))P[id]=Object.assign({},p,{id,c});
+    for(const [id,l] of Object.entries(b.lines||{}))LN[id]=l;
+    if(c==="tr")SETS=b.sets||{}}
+  index();
+}
+// Drops a town's people and lines, keeping their saved records. K2 keeps followers and hv_ holders (tech 4.4).
+function packDrop(c,keep=[]){
+  for(const id in P)if(P[id].c===c&&!keep.includes(id)){delete P[id];delete LN[id]}
+  delete PK[c];index();
+}
+function town(c){
+  const b=PK[c]||{};CITY0=b.city||{};L=CITY0.places||{};ACTS=arr(CITY0.acts);
+  DATES=Object.assign({},c==="mia"&&b.plans||{},CITY0.dates||{});STREET=arr(b.street);
+  if(CITY0.accent)host.style.setProperty("--accent",CITY0.accent);
+  if(!L[S.at])S.at=placeOf("stay")||Object.keys(L)[0]||"";
+  if(!S.visited.includes(c))S.visited.push(c);
+}
+async function packIn0(c){await packGet(c);town(c)}
+
+// ---------- dialogs ----------
+// One dialog at a time; anything asked for while one is open waits in MQ. lock clears the queue (a scene that must play
+// next). o, when given, is a picture panel (tech 4.11). A choice is [label, what it does, disabled].
+let MQ=[],TOAST=[],XA=[],AA=[];
+const open=()=>HOOK.isOpen();
+function modal(t,x,ch,lock,o){
+  if(S&&S.over&&!lock)return;
+  if(lock)MQ=[];else if(open()){MQ.push([t,x,ch,o]);return}
+  draw(t,x,ch,o);
+}
+function draw(t,x,ch,o){modal.cur=[t,x,ch,o];modal.ch=ch||[];HOOK.draw(t,x,modal.ch,o)}
+// The kernel's own dialog, a stand-in until K4's screens: a title, the panel's place and shot as words, the text, buttons.
+function draw0(t,x,ch,o){
+  let m=$("kmodal");
+  if(!m){m=document.createElement("div");m.id="kmodal";m.className="kmodal";m.setAttribute("role","dialog");$("app").appendChild(m)}
+  const pic=o&&o.bg?`<p class="kpic">${esc(o.bg==="black"?"":placeName(o.bg))}${o.kind&&o.kind!=="photo"?" · "+esc(o.kind):""}</p>`:"";
+  m.innerHTML=`<div class="ksheet"><h3>${esc(t)}</h3>${pic}<div class="kbody">${x||""}</div><div class="kacts">${ch.map((c,i)=>`<button type="button" class="alt" data-ch="${i}"${c[2]?" disabled":""}>${esc(c[0])}</button>`).join("")}</div></div>`;
+  m.hidden=false;
+}
+// The words of a panel, its variant chosen (tech 2.5 v), tokens filled, then escaped. HOOK.tok returns plain text, and
+// everything it returns is escaped here afterwards, so a token's expansion (the player's name, a town's name) can never
+// carry markup into the page, whoever writes tok.
+function panelText(pn,k){
+  pn=vary(pn,k);const t=[];
+  if(pn.cap)t.push(`<p class="cap">${esc(HOOK.tok(pn.cap,k))}</p>`);
+  for(const [w,x] of arr(pn.say))t.push(`<p class="say"><b>${esc(w==="you"?"You":P[w]?P[w].n:w)}</b> ${esc(HOOK.tok(x,k))}</p>`);
+  return t.join("");
+}
+function vary(pn,k){
+  for(const v of arr(pn.v))if(whenOk(k,v.when)){const o=Object.assign({},pn);if(v.cap!=null)o.cap=v.cap;if(v.say!=null)o.say=v.say;return o}
+  return pn;
+}
+// Plays panels one dialog each, with Skip and Next; the last carries the choices (end), or a single "Go on". S.cut keeps
+// the scene and panel so K4 can resume it after a reload. Skip writes o.summary to the backlog.
+function cut(t,panels,end,o){return HOOK.cut(t,panels,end,o||{})}
+function cut0(t,panels,end,o){
+  panels=arr(panels).filter(Boolean);
+  const fin=end&&end.length?end:[["Go on",0]];
+  if(!panels.length){modal(t,"",fin,o.lock);return}
+  const run=i=>{const pn=panels[i],last=i===panels.length-1,k=pn._k||o.k||null;
+    S.cut={src:o.src||t,i};
+    const ch=last?fin.map(c=>[c[0],()=>{S.cut=null;c[1]&&c[1]()},c[2]]):[["Skip",()=>{if(o.summary)blog(o.summary);run(panels.length-1)}],["Next",()=>run(i+1)]];
+    modal(t,panelText(pn,k),ch,i===0&&o.lock,pn)};
+  run(0);
+}
+const placeName=x=>{const at=String(x).split(":").pop();return (L[at]&&L[at].n)||(SETS[at]&&SETS[at].n)||at};
+
+// ---------- the screen ----------
+// render runs the pending events while no dialog is open (tech 4.10), saves, and draws. The kernel's stand-in screen is
+// Here only: the clock, the Next line, who is here, what you can do, where you can go, "Skip to …" and Free play.
+let GL=null;
+function render(){
+  if(!READY||!S){show();return}
+  while(!open()&&!S.over&&!BUSY&&S.pend.length)dispatch(S.pend.shift());
+  save();GL=null;if(S.made)HOOK.render();show();
+}
+function here0(){
+  let v=$("kview");
+  if(!v){v=document.createElement("section");v.id="kview";v.className="scr";$("app").appendChild(v)}
+  XA=[];AA=[];
+  const x=fn=>(XA.push(fn),XA.length-1);
+  const g=leg(),nf=nextFixed(),here=HOOK.present(S.at);
+  const b=(lab,attr,dis)=>`<button type="button" class="alt" ${attr}${dis?" disabled":""}>${esc(lab)}</button>`;
+  const h=[`<p class="eyebrow">${esc(clockLine())}</p>`,`<p class="kline">${esc($$(S.cash))} · energy ${Math.round(S.en)}</p>`];
+  if(BUSY){h.push(`<p class="lede">On the way…</p>`);v.innerHTML=h.join("");return}
+  if(nf)h.push(`<p class="kline">Next: ${esc(nf.label)}${g&&g.kind==="race"?" · "+daysToLine()+" days to the line":""}</p>`);
+  if(S.log[0])h.push(`<p class="lede">${esc(S.log[0].x)}</p>`);
+  if(TOAST.length)h.push(`<p class="kline">${esc(TOAST.join(" · "))}</p>`);
+  for(const k of here)h.push(b("Talk to "+P[k].n,`data-who="${k}"`));
+  for(const a of placeActs(S.at)){AA.push(a);h.push(b(a.label+(a.sub?" · "+a.sub:""),`data-a="${AA.length-1}"`,!a.ok))}
+  h.push(b("Rest",`data-x="${x(()=>rest())}"`));
+  for(const m of S.inbox)if(TEXTS[m.id])h.push(b("Text from "+(P[TEXTS[m.id].k]||{n:"?"}).n,`data-x="${x(()=>showText(m.id))}"`));
+  if(nf)h.push(b("Skip to "+nf.label,`data-x="${x(()=>skipTo())}"`));
+  for(const id in L)if(id!==S.at)h.push(b("Go to "+L[id].n,`data-go="${id}"`));
+  h.push(`<button type="button" class="alt" id="free">Free play</button>`);
+  v.innerHTML=h.join("");
+}
+// One screen at a time: the gate until the player has said they are an adult, the title screen until a season is
+// running, the story after.
+function show(){
+  const on=adult(),live=on&&READY&&S&&S.made;
+  $("gate").hidden=on;$("home").hidden=!on||!!live;
+  const v=$("kview");if(v)v.hidden=!live;
+  let go=$("begin");
+  if(on&&!go){go=document.createElement("button");go.type="button";go.id="begin";go.className="go";$("free").before(go)}
+  if(go){go.hidden=!READY;go.textContent=S&&S.made?"Continue the season":"Start the season"}
+}
+// Every tap that does something is wrapped in a before and after snapshot, so what it changed can pop up (HOOK.toast).
+const snap=()=>{const o={cash:S.cash,dirty:S.dirty,en:Math.round(S.en),mood:Math.round(S.mood),heat:S.heat,fol:S.fol,pp:{}};
+  for(const k in S.pp)if(S.pp[k].met&&P[k])o.pp[k]=[Math.round(S.pp[k].b),Math.round(S.pp[k].t)];return o};
+function deltas(a,b){
+  const o=[],d=(n,x,y,f=String)=>{if(Math.round(y-x))o.push(n+" "+(y>x?"+":"")+f(Math.round(y-x)))};
+  d("Cash",a.cash,b.cash);d("Dirty",a.dirty,b.dirty);d("Energy",a.en,b.en);d("Mood",a.mood,b.mood);d("Heat",a.heat,b.heat);d("Followers",a.fol,b.fol);
+  for(const k in b.pp){const x=a.pp[k]||[b.pp[k][0],b.pp[k][1]];d(P[k].n+" bond",x[0],b.pp[k][0]);d(P[k].n+" trust",x[1],b.pp[k][1])}
+  return o;
+}
+const did1=fn=>{const a=snap();fn();render();HOOK.toast(deltas(a,snap()))};
+
+// ---------- taps ----------
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="adult"){store("tour.adult","1");return boot()}
+  if(t.id==="racing"||t.id==="free")return CITY.leave();
+  if(t.dataset.ch!=null){const f=modal.ch[+t.dataset.ch];if(!f||f[2])return;HOOK.shut();
+    return did1(()=>{f[1]&&f[1]();if(!open()&&MQ.length&&!(S&&S.over))draw(...MQ.shift())})}
+  if(open()||!READY||BUSY)return;
+  if(t.id==="begin")return did1(begin);
+  if(t.dataset.go!=null)return did1(()=>go(t.dataset.go));
+  if(t.dataset.who!=null)return did1(()=>talkTo(t.dataset.who));
+  if(t.dataset.a!=null){const a=AA[+t.dataset.a];if(a&&a.ok)return did1(a.fn)}
+  if(t.dataset.x!=null){const f=XA[+t.dataset.x];if(f)return did1(f)}
+});
+
+// ---------- start ----------
+// The content loads after the gate: tour.json, the always-loaded packs (tr, mia, epi) and the town the save is in. If
+// the packs cannot be fetched, the title screen stays up with Free play.
+async function boot(){
+  show();if(READY||boot.on)return;boot.on=1;
+  try{
+    T=await getJSON("packs/tour.json");
+    for(const c of ["tr","mia","epi"])try{await packGet(c)}catch(e){}
+    S=loadSave()||fresh();
+    await HOOK.packIn(S.c).catch(()=>{});
+    READY=1;
+    if(HS&&HS.wallet)HS.wallet(()=>S.cash,v=>{S.cash=Math.max(0,Math.round(v));save()});
+    if(S.made)resume();
+  }catch(e){READY=0}
+  boot.on=0;render();
+}
+// After a reload: a slot whose fixed scene was cut short after its choice (S.owed) is finished, with any time its choice
+// passed; otherwise the slot starts again, and a fixed scene whose choice was never made plays again. K4 may resume the
+// scene's own panels from S.cut before this.
+function resume(){
+  const o=S.owed;
+  if(!o)return slotStart();
+  S.owed=null;S.cut=null;ADV.n=o.n||0;ADV.sleep=o.sleep||0;
+  log("The scene was cut short. The day goes on.");
+  afterScene(1);
+}
+// A new season starts on the first leg's first morning. K7's opening (open.js) takes over day 1 once it lands.
+function begin(){
+  if(!S.made){S.made=1;S.d0=snap();log("Day one of the season.");save();slotStart()}
+  else slotStart();
+}
 
 // The contract with the racing page (shell.js and bridge.js): while the story is on screen window.CITYON is true and the
 // race neither runs nor draws. leave() hides the story and shows free play's setup; enter() brings the story back, and is
 // what free play's "Back to the tour" button calls.
 const CITY=window.CITY={
-  enter(){HS.city(true);host.hidden=false;show();host.scrollTop=0;},
+  enter(){HS.city(true);host.hidden=false;render();host.scrollTop=0;},
   leave(){host.hidden=true;HS.city(false);}
 };
 
-root.addEventListener("click",e=>{
-  const t=e.target.closest("button");if(!t)return;
-  if(t.id==="adult"){store("tour.adult","1");show();}
-  else if(t.id==="racing"||t.id==="free")CITY.leave();
-});
+// The kernel's own few styles, for its stand-in screen and dialog; K4's tour.css replaces them.
+{const st=document.createElement("style");st.textContent=`.kmodal{position:fixed;inset:0;display:grid;align-items:end;background:#000a;z-index:5}.kmodal[hidden]{display:none}
+.ksheet{max-width:560px;margin:0 auto;width:100%;background:var(--bg);border-top:2px solid var(--accent);padding:16px 16px max(16px,env(safe-area-inset-bottom,0px))}
+.ksheet h3{margin:0 0 8px;font:400 20px Bungee,sans-serif}.kpic{color:var(--mute);margin:0 0 8px;font-size:13px}.kline{margin:0 0 10px;color:var(--mute)}
+.kbody p{margin:0 0 10px}`;root.appendChild(st)}
+
+//@clock
+//@events
+//@folk
+//@tokens (K3)
+//@people (K3)
+//@love (K3)
+//@road (K2)
+//@race (K5)
+//@rivals (K5)
+//@money (K6)
+//@law (K6)
+//@fame (K6)
+//@music (K6)
+//@sponsor (K6)
+//@tap (K6)
+//@cut (K4)
+//@ui (K4)
+//@phone (K4)
+//@map (K4)
+//@kinds (K4)
+//@photo (P3)
+//@create (K7)
+//@open (K7)
+//@epi (K7)
+//@talk (K8)
+//@cloud (K8)
+
+// Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
+if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,
+  boot,begin,render,slotStart,slotEnd,skipTo,nextFixed,fixedNow,talkTo,playBeat,go,rest,whenOk,fxDo,pq,dispatch,showText,morning,
+  packAdd,packGet,town,save,loadSave,fresh,leg,now,wdNow,slotId,open,modal,MQ:()=>MQ,cut,beatPick,placeActs,present:at=>HOOK.present(at),where:k=>HOOK.where(k),folkEpi,linesOf,pp};
 
 // The app opens in the story.
 CITY.enter();
+if(adult())boot();
 })();
