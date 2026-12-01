@@ -1428,6 +1428,18 @@ let objs=[], arc=null;
 const isArc=()=>gmode==='items'||gmode==='crates';
 function lanePt(j,o){const p=PATH[((j%N)+N)%N]; return {x:p.x-p.ty*o,y:p.y+p.tx*o,p};}
 function addObj(t,j,o,extra){const q=lanePt(j,o), ob=Object.assign({t,x:q.x,y:q.y,j:((j%N)+N)%N,o,h:0,alive:true,resp:0,rot:hash(j,o|0,5)*TAU},extra||{}); objs.push(ob); return ob;}
+// True where a spot in the lane lies between a turn buoy and the inside of the turn, close to the line through the buoy.
+// A ski could only take something there by passing the buoy on its wrong side, which flowStep calls a missed buoy, so the
+// item race leaves its boxes and coins out of those spots (today that is one box on Daytona's slalom, in both directions).
+function wrongSide(j,o){
+  const q=lanePt(j,o);
+  for(const t of TURNS){
+    // along and lat as in flowStep: past the buoy along the course there, and across the lane from its centre line
+    const p=PATH[t.idx], sg=t.right?1:-1, along=(q.x-t.x)*p.tx+(q.y-t.y)*p.ty, lat=-(q.x-p.x)*p.ty+(q.y-p.y)*p.tx;
+    if(Math.abs(along)<40&&sg*lat>t.d&&sg*lat<p.w+60) return true;
+  }
+  return false;
+}
 // how sharp the course is around index j
 function bendAt(j,n){let k=0; for(let i=0;i<n;i++) k=Math.max(k,Math.abs(PATH[(j+i)%N].k)); return k;}
 // predicted height of a ski launched off a ramp at speed v, dj path steps later
@@ -1480,10 +1492,10 @@ function arcadeSetup(){
   }else{
     // three rows of item boxes and 14 coin groups a lap, or more on a long lap so they come as often as on the others
     const nb=Math.max(3,Math.floor(3*N/750)), ng=Math.max(14,Math.floor(14*N/750));
-    for(let b=0;b<nb;b++){const j=Math.round(N*(nb===3?[.2,.5,.8][b]:(b+.5)/nb)), w=PATH[j].w; for(let i=0;i<5;i++) addObj('box',j,(i-2)*w*.36);}
+    for(let b=0;b<nb;b++){const j=Math.round(N*(nb===3?[.2,.5,.8][b]:(b+.5)/nb)), w=PATH[j].w; for(let i=0;i<5;i++) if(!wrongSide(j,(i-2)*w*.36)) addObj('box',j,(i-2)*w*.36);}
     for(let c=0;c<ng;c++){
       const j=Math.round(FRONT+20+(N-40)*(c+.5)/ng), o=PATH[(j+4)%N].c*PATH[j].w*.4*(hash(c,2,93)<.6?1:-1);
-      for(let i=0;i<3;i++) addObj('coin',j+i*2,o,{h:3});
+      for(let i=0;i<3;i++) if(!wrongSide(j+i*2,o)) addObj('coin',j+i*2,o,{h:3});
     }
   }
   if(G.on) g3Arcade();
