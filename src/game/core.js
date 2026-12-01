@@ -2,6 +2,16 @@
 // Course units: 260 units a second is a flat-out 84 mph.
 const DS=16, VMAX=260, MPH=79.8/VMAX, TAU=6.283185307, FRONT=10, BACK=6;
 const A0=150, TURN_MAX=1.6, GRIP=360, KLAT=12, ALIGN=1.4, IDLE=14, BRAKE=60, BRAKE_A=90, TRAIL_DT=.07, TRAIL_LIFE=2.4;
+// How far outside a turn buoy's centre a rival aims (see aiDrive). It binds where the buoy stands inside the lane or close
+// to its edge: in a corner tighter than the lane is wide (Daytona's slalom, Stormhead, Red Rock, Bayou, Pattaya, Havasu)
+// and lightly at a few corners elsewhere. Chosen on the 264-race sim set: 48 and 60 still left Daytona's rivals touching
+// a slalom buoy 0.8 to 2.8 times a race; 66 keeps every course under 0.5 with the fewest off-course episodes.
+const AI_BUOY_GAP=66;
+// The slowing a rival plans its corners with (see planThr). BRAKE is more than a ski off the throttle sheds before a
+// corner: coasting, a ski loses 27 to 50 units a second each second from 120 to 180 units a second. Planning with 40
+// makes a rival roll off earlier, so it does not arrive hot and wash out wide; it costs the winner about 2.3 s a race.
+// It is the knob to turn toward BRAKE if Pro feels too easy. The player's throttle aid still plans with BRAKE.
+const AI_BRAKE=40;
 // the water has height: GRAV pulls a ski that has left it back down, and a hop smaller than HOP is not worth calling one
 const GRAV=150, HOP=24, KICK=10, WAKE_T=1.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -191,8 +201,9 @@ function buildCourse(site,rev){
     for(let q=-14;q<=14&&peak;q++) if(q&&Math.abs(ks[(j+q+N)%N])>=a&&(Math.abs(ks[(j+q+N)%N])>a||q<0)) peak=false;
     if(!peak) continue;
     const p=path[j], right=ks[j]>0, sg=right?1:-1, d=Math.min(p.w+8,.8/a);
-    turns.push({idx:j,right,k:a,x:p.x-p.ty*sg*d,y:p.y+p.tx*sg*d,wob:0});
-    for(let q=-9;q<=9;q++) path[(j+q+N)%N].c=sg;
+    turns.push({idx:j,right,k:a,d,x:p.x-p.ty*sg*d,y:p.y+p.tx*sg*d,wob:0});
+    // the points round a turn know which way it goes (c) and how far from the centre line its buoy stands (bd)
+    for(let q=-9;q<=9;q++){const r=path[(j+q+N)%N]; r.c=sg; r.bd=d;}
   }
 
   // terrain: every land mass is a cluster of round blobs, and none of it may reach into the lane
@@ -449,15 +460,15 @@ function stepSki(s,dt,env){
   s.rpm+=(rt-s.rpm)*Math.min(1,dt*7);
 }
 
-// throttle a rider can hold now and still make the turns coming up
-function planThr(s,path,N,i0,skill){
+// throttle a rider can hold now and still make the turns coming up, planning to slow at dec before each
+function planThr(s,path,N,i0,skill,dec=BRAKE){
   const aLat=GRIP*s.turn*.7*skill, yaw=TURN_MAX*s.turn*.78, n=Math.min(64,10+Math.floor(s.v/5));
   let allow=1e12;
   for(let k=1;k<=n;k++){
     const kk=Math.abs(path[(i0+k)%N].k);
     if(kk<2e-4) continue;
     // the speed a corner can be taken at is set by grip, and in the tightest ones by how fast the hull can be turned
-    const vy=yaw/kk, a2=Math.min(aLat/kk,vy*vy)+2*BRAKE*k*DS;
+    const vy=yaw/kk, a2=Math.min(aLat/kk,vy*vy)+2*dec*k*DS;
     if(a2<allow) allow=a2;
   }
   return clamp((Math.sqrt(allow)-s.v)/30+.6,0,1);
@@ -537,12 +548,22 @@ function aiDrive(s,W,dt){
   const look=4+Math.floor(s.v/22), t=path[(s.idx+look)%N], lm=Math.min(t.w,path[s.idx].w,path[(s.idx+look+8)%N].w)-62, tc=path[(s.idx+look+10)%N].c*s.line;
   s.laneNow+=(s.laneT*lm/(W.site.lane-62)*(1-.7*Math.abs(tc))+tc*lm*.8-s.laneNow)*Math.min(1,dt*(tc?1.8:.7));
   let ln=clamp(s.laneNow+s.dodge,-lm,lm);
+  // A rival keeps its aim at least AI_BUOY_GAP outside a turn buoy. In a corner tighter than the lane is wide the buoy
+  // stands inside the lane, and an inside line would run through it or round its wrong side. Two points are checked: the
+  // one ahead that sets the line into the turn, and one just ahead of the ski, so the aim stays outside while the ski
+  // passes the buoy (aiming at a point ahead cuts the corner, and that is where rivals were hitting it). Runs from the law
+  // (W.run: the patrol skis, and the player's ski when a test drives it) keep their old lines, so the chase is as tuned.
+  if(!W.run) for(const q of [2,look+10]){
+    const tq=path[(s.idx+q)%N];
+    if(tq.c&&tq.bd!=null){const li=tq.bd-AI_BUOY_GAP; ln=tq.c>0?Math.min(ln,li):Math.max(ln,-li);}
+  }
   // A patrol ski hunts: once it is near the player along the course it comes across the lane to where they are and sits on them.
   const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx):0;
   if(s.hunt&&hg>-6&&hg<14) ln=clamp(W.pl.off,-lm-24,lm+24);
   const want=Math.atan2(t.y+t.tx*ln-s.y,t.x-t.ty*ln-s.x), tg=clamp(angDiff(want,s.h)*2.6,-1,1);
   s.steer+=clamp(tg-s.steer,-9*dt,9*dt);
-  s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)));          // a rival chasing the player corners harder, as well as running a touch faster
+  // a rival chasing the player corners harder, as well as running a touch faster. Runs from the law plan with BRAKE, as before.
+  s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)),W.run?BRAKE:AI_BRAKE);
   // one that has got ahead waits for the player to come to it, and one alongside holds their speed
   if(s.hunt){if(s.cool>0){s.cool-=dt; s.thr=Math.min(s.thr,.3);} else if(hg<-8) s.thr=Math.min(s.thr,.2);}
   // the odd lazy moment
@@ -581,15 +602,25 @@ function collide(W,dt){
     for(const g of W.turns){
       const dx=s.x-g.x, dy=s.y-g.y, d2=dx*dx+dy*dy;
       if(d2<576&&d2>1e-4){
-        // a turn buoy gives way: the ski slips round it, and the speed that was going into it is partly lost
+        g.wob=1;
+        // A ski already against a bank rides over the buoy: held between the two, it would be pushed back and forth
+        // and pumped faster on every step.
+        if(s.beach>0) continue;
+        // A turn buoy gives way: the ski slips round it, never faster than it came in, and it loses more the squarer it hits.
+        // Without the cap, the push along the buoy would add speed on a glancing touch.
         const d=Math.sqrt(d2), nx=dx/d, ny=dy/d, vn=s.vx*nx+s.vy*ny;
-        s.x=g.x+nx*24; s.y=g.y+ny*24; g.wob=1;
+        s.x=g.x+nx*24; s.y=g.y+ny*24;
         if(vn<0){
+          const cap=Math.max(0,Math.hypot(s.vx,s.vy)+.3*vn);
           let tx=-ny, ty=nx;
           if(Math.cos(s.h)*tx+Math.sin(s.h)*ty<0){tx=-tx; ty=-ty;}
           s.vx+=-vn*(nx+.7*tx); s.vy+=-vn*(ny+.7*ty);
+          const v1=Math.hypot(s.vx,s.vy); if(v1>cap&&v1>0){s.vx*=cap/v1; s.vy*=cap/v1;}
           if(vn<-70) s.bump=.3;
         }
+        // As at a bank, the bow is pushed round to run along the buoy instead of into it, so a ski held into one slides off.
+        const ch=Math.cos(s.h), sh=Math.sin(s.h);
+        if(ch*nx+sh*ny<0){let tx=-ny, ty=nx; if(ch*tx+sh*ty<0){tx=-tx; ty=-ty;} s.h+=angDiff(Math.atan2(ty,tx),s.h)*Math.min(1,dt*14);}
       }
     }
     for(const b of W.land){
