@@ -272,6 +272,8 @@ function choiceOf(k,c,title,after,pre){
   if(c.heart&&!HOOK.heartOk(k,c))return null;
   const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
   return [lab,()=>{
+    // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
+    if(HOOK.chosen)HOOK.chosen(k,c);
     if(pre)pre();
     if(c.cost)S.cash-=c.cost;if(c.dcost)S.dirty-=c.dcost;
     if(c.drink)S.drunk=1;

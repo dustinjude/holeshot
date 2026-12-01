@@ -68,7 +68,8 @@ const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c
   me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#1b5fd1",trim:"#f5c518",slash:"#ffffff",plate:"#ffffff",gear:["#1b5fd1","#f5c518"]},eye:"everyone"},
   dn:dnOf(g.from),sl:0,li:0,leg:g.id,c:g.c,wd:1,at:"",lodge:"home",ph:"home",
   en:80,mood:60,sk:{ride:0,wrench:0,charm:0,fit:0,flow:0},hung:0,banged:0,wear:0,spare:0,rental:0,
-  cash:st.cash!=null?st.cash:6200,dirty:0,debt:{boyd:0,fav:0,since:null,vos:0},roof:0,wash:{},claims:[],bay7Due:0,parts:[],c14:0,
+  // credit: what a charge could not take from clean money (road.js, HOOK.pay); money.js (K6) settles it.
+  cash:st.cash!=null?st.cash:6200,credit:0,dirty:0,debt:{boyd:0,fav:0,since:null,vos:0},roof:0,wash:{},claims:[],bay7Due:0,parts:[],c14:0,
   heat:0,lheat:{},desc:null,case:0,pin:null,impound:0,
   fol:st.fol!=null?st.fol:2400,clip:null,clips:[],press:[],ep:[],spm:st.spm!=null?st.spm:50,spon:{},mus:{rep:0,tracks:[],label:"",shows:[]},
   rv:{},res:{},tab:{},seq:0,edge:[],rform:{},fear:{},band:null,bets:[],
@@ -282,10 +283,10 @@ const CITY=window.CITY={
 //@clock
 //@events
 //@folk
-//@tokens (K3)
-//@people (K3)
-//@love (K3)
-//@road (K2)
+//@tokens
+//@people
+//@love
+//@road
 //@race (K5)
 //@rivals (K5)
 //@money (K6)

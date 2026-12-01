@@ -82,7 +82,7 @@ const KEYS = {
   date: ['id', 'plan', 'when', 'fx', 'scene', 'ch', 'limit', 'title', 'arc'],
   call: ['id', 'k', 'leg', 'wd', 'slot', 'remote', 'vc', 'when', 'bid', 'scene', 'ch', 'due', 'arc', 'title'],
   text: ['id', 'k', 'leg', 'when', 'text', 'bid', 'risky', 'opts', 'need', 'what', 'due', 'photo'],
-  ult: ['id', 'demand', 'days', 'scene', 'met', 'missed'],
+  ult: ['id', 'demand', 'days', 'when', 'scene', 'met', 'missed'],
   epi: ['when', 'x', 'card'],
   street: ['id', 'when', 'at', 'slot', 'gap', 'scene', 'ch', 'leg', 'wd', 'title'],
   run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards'],

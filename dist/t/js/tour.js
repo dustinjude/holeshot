@@ -68,7 +68,8 @@ const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c
   me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#1b5fd1",trim:"#f5c518",slash:"#ffffff",plate:"#ffffff",gear:["#1b5fd1","#f5c518"]},eye:"everyone"},
   dn:dnOf(g.from),sl:0,li:0,leg:g.id,c:g.c,wd:1,at:"",lodge:"home",ph:"home",
   en:80,mood:60,sk:{ride:0,wrench:0,charm:0,fit:0,flow:0},hung:0,banged:0,wear:0,spare:0,rental:0,
-  cash:st.cash!=null?st.cash:6200,dirty:0,debt:{boyd:0,fav:0,since:null,vos:0},roof:0,wash:{},claims:[],bay7Due:0,parts:[],c14:0,
+  // credit: what a charge could not take from clean money (road.js, HOOK.pay); money.js (K6) settles it.
+  cash:st.cash!=null?st.cash:6200,credit:0,dirty:0,debt:{boyd:0,fav:0,since:null,vos:0},roof:0,wash:{},claims:[],bay7Due:0,parts:[],c14:0,
   heat:0,lheat:{},desc:null,case:0,pin:null,impound:0,
   fol:st.fol!=null?st.fol:2400,clip:null,clips:[],press:[],ep:[],spm:st.spm!=null?st.spm:50,spon:{},mus:{rep:0,tracks:[],label:"",shows:[]},
   rv:{},res:{},tab:{},seq:0,edge:[],rform:{},fear:{},band:null,bets:[],
@@ -442,7 +443,10 @@ const rest=()=>{log("You rest.");next({en:-REST})};
 // texts and calls still wait. It never skips past a promise due in between: it stops on that day and says why.
 function nextFixed(){
   const g=leg();if(!g)return null;
-  const n=SL().length,end=(legEndDn(g)+1)*n;
+  // A departure after the leg's last day (L0's on wd6, L2's on 10 Jan after the gap) is still this leg's: look up to it.
+  // Skipping across the last day runs legCheck, which plays L2's gap on the way (road.js).
+  const dep=seamsOf(g).find(x=>x.v==="depart");
+  const n=SL().length,end=(Math.max(legEndDn(g),dep?legStart(g)+dep.wd-1:-1)+1)*n;
   for(let a=now()+1;a<end;a++){const dn=Math.floor(a/n),sl=a%n,wd=dn-legStart(g)+1,s=slotId(sl);
     if(S.bt[slotKey(g,wd,s)]!=null)continue;
     const b=fixedBeat(g.id,wd,s,true),sm=seamAt(g,wd,s);
@@ -681,7 +685,7 @@ const WHEN={
   m1:v=>{const x=resNow().m1;return !!x&&(v.p==null||x.p>=v.p)&&(v.px==null||x.p<=v.px)},
   rm1:v=>{const x=(resNow().m1||{}).rv||{};return Object.entries(v).every(([o,q])=>x[o]!=null&&rng(x[o],q))},
   rdnf1:v=>arr(v).every(o=>arr((resNow().m1||{}).rdnf).includes(o)),
-  last:v=>tab().last>=v, lastx:v=>tab().last!=null&&tab().last<=v,
+  last:v=>tab().last>=v, lastx:v=>tab().last!=null&&tab().last<=v, lastdnf:v=>(tab().lastBand==="dnf")===v,
   ahead:v=>has(resNow().ahead,v), behind:v=>has(resNow().behind,v), mahead:v=>has(resNow().mahead,v), mbehind:v=>has(resNow().mbehind,v),
   contact:v=>has(resNow().contact,v), holeshot:v=>!!resNow().holeshot===v,
   pos:v=>tab().pos>=v, posx:v=>!!tab().pos&&tab().pos<=v, stand:v=>!!tab().pos&&tab().pos<=v,
@@ -815,6 +819,8 @@ function choiceOf(k,c,title,after,pre){
   if(c.heart&&!HOOK.heartOk(k,c))return null;
   const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
   return [lab,()=>{
+    // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
+    if(HOOK.chosen)HOOK.chosen(k,c);
     if(pre)pre();
     if(c.cost)S.cash-=c.cost;if(c.dcost)S.dirty-=c.dcost;
     if(c.drink)S.drunk=1;
@@ -855,7 +861,8 @@ function talkMenu(k){
   for(const c of chatsFor(k))m.push([HOOK.tok(c.ask,k),()=>runChat(k,c)]);
   if(re.listen)m.push(["Listen",()=>react(k,"listen",{b:2,t:1})]);
   if(re.joke)m.push(["Joke",()=>react(k,"joke",{b:1},"funny")]);
-  if(re.flirt&&HOOK.heartOk(k,{heart:true}))m.push(["Flirt ♥",()=>react(k,"flirt",{sp:3},"bold",1)]);
+  // gate names the love gate (tech 4.6) that love.js applies: flirt here, ask for a date below.
+  if(re.flirt&&HOOK.heartOk(k,{heart:true,gate:"flirt"}))m.push(["Flirt ♥",()=>react(k,"flirt",{sp:3},"bold",1)]);
   if(Array.isArray(q.treat)){const [n,c]=q.treat;m.push(["Buy "+n+(c?" · "+$$(c):""),()=>{S.cash-=c||0;fxDo(k,{b:3});log("You buy "+q.n+" "+n+".");afterScene(1)},S.cash<(c||0)])}
   for(const d of dateOpts(k))m.push(d);
   if(HOOK.talk)m.push(["Say something in your own words",()=>HOOK.talk(k)]);
@@ -1023,7 +1030,7 @@ function resolve0(x){
 // Someone you can date is taken out from the talk menu: a plan (Miami's plans.json, or the town's city.json dates) for which
 // they have a date written, at the plan's slot. The scene is theirs; the date uses the slot and moves you to the plan's place.
 function dateOpts(k){
-  const p=pp(k),out=[];if(!HOOK.heartOk(k,{heart:true}))return out;
+  const p=pp(k),out=[];if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return out;
   for(const d of arr(linesOf(k).dates)){const pl=DATES[d.plan];if(!pl||(pl.slot&&!inr(slotId(S.sl),pl.slot))||!whenOk(k,d.when))continue;
     out.push(["Take "+P[k].n+" out: "+pl.label+(pl.cost?" · "+$$(pl.cost):"")+" ♥",()=>playDate(k,d,pl),S.cash<(pl.cost||0)])}
   return out;
@@ -1129,10 +1136,1038 @@ function tok0(s,k){
       case"place":return resNow().p?ord(resNow().p):"";case"pos":return tab().pos?ord(tab().pos):"";case"leader":return "the points leader";
       case"winner":return "the winner";case"town":return CITY0.n||"";case"trophy":return CITY0.trophy||"";case"days":return String(daysToLine());default:return m}});
 }
-//@tokens (K3)
-//@people (K3)
-//@love (K3)
-//@road (K2)
+// ---------- tokens ----------
+// Joined into tour.js at //@tokens (docs/tour/tech.md 2.10; WRITING.md 4.1). Fills the text tokens in a line and returns
+// plain text: the kernel escapes whatever comes back (panelText, choiceOf), so a player's name or a town's name can never
+// carry markup into the page. It replaces the kernel's stand-in through HOOK.tok.
+//
+// Pronoun tokens ({he:k} and the rest) follow the person's casting (people.js castOf): a two-casting person's locked or
+// current casting, else a one-casting person's g. The player has no pronouns. Player tokens follow the save; {me} and
+// {mylast} print the racing name (Dustin Charrier by default), and the checker keeps them out of crime and ♥ lines.
+// Real riders never enter story text: {leader} and {winner} name a rival or the player, else "the points leader" and
+// "the winner". An unknown token, or a pronoun token for someone not loaded, is left as written, so a slip shows instead of vanishing.
+
+const TOKP={m:{he:"he",him:"him",his:"his",hers:"his",himself:"himself",man:"man",son:"son",brother:"brother",king:"king",mr:"Mr",nephew:"nephew"},
+  w:{he:"she",him:"her",his:"her",hers:"hers",himself:"herself",man:"woman",son:"daughter",brother:"sister",king:"queen",mr:"Ms",nephew:"niece"},
+  x:{he:"they",him:"them",his:"their",hers:"theirs",himself:"themselves",man:"person",son:"child",brother:"sibling",king:"monarch",mr:"Mx",nephew:"nibling"}};
+const up1=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const ordn=n=>n+(n%100>10&&n%100<14?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th");
+// A person's pronoun set: m, w or x (x for anyone unknown, so a token never prints a wrong gender).
+const pronOf=k=>{const c=HOOK.castOf(k);if(c==="m"||c==="w")return c;const g=P[k]&&P[k].g;return g==="he"?"m":g==="she"?"w":"x"};
+
+// Colour words for the hull description ("the blue-and-yellow ski"), by the nearest of a few plain colours.
+const HUES=[["black",[20,20,20]],["white",[240,240,240]],["grey",[128,128,128]],["silver",[192,192,192]],["red",[200,30,30]],["orange",[240,130,20]],
+  ["yellow",[245,200,30]],["green",[30,150,60]],["teal",[0,128,128]],["blue",[30,90,210]],["navy",[20,30,90]],["purple",[120,50,160]],["pink",[240,120,170]],["gold",[200,160,60]]];
+function hueName(hex){
+  const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||""));if(!m)return "";
+  const n=parseInt(m[1],16),c=[n>>16,(n>>8)&255,n&255];let best="",d0=1e9;
+  for(const [nm,v] of HUES){const d=(c[0]-v[0])**2+(c[1]-v[1])**2+(c[2]-v[2])**2;if(d<d0){d0=d;best=nm}}
+  return best;
+}
+// {desc}: the chrome wrap while VOS sponsors you (it replaces your livery on the water, tech 2.2), else the description
+// the law wrote, else your own livery.
+function descText(){
+  if(S.spon&&S.spon.vos)return "the chrome ski";
+  const d=S.desc||(S.me&&S.me.liv)||{},a=hueName(d.hull),b=hueName(d.trim);
+  return a&&b&&a!==b?"the "+a+"-and-"+b+" ski":a?"the "+a+" ski":"the ski";
+}
+// A rival (a tour person on the water) by name, the player as "you", anyone else as the fallback.
+const rivalName=(id,fall)=>id==="me"||id==="you"?"you":P[id]&&P[id].tour?P[id].n:fall;
+
+function tokFill(s,k){
+  return String(s==null?"":s).replace(/\{(\w+)(?::(\w+))?\}/g,(m,a,b)=>{
+    if(b){if(!P[b])return m;const lo=a[0].toLowerCase()+a.slice(1),set=TOKP[pronOf(b)];
+      if(set[lo]==null)return m;return a===lo?set[lo]:up1(set[lo])}
+    const me=S.me||{};
+    switch(a){
+      case "me":return [me.first,me.last].filter(Boolean).join(" ");
+      case "mylast":return me.last||"";
+      case "mynum":return "Number "+me.num;
+      case "desc":return descText();
+      case "place":{const p=resNow().p;return p?ordn(p):""}
+      case "pos":return tab().pos?ordn(tab().pos):"";
+      case "leader":return rivalName(tab().leaderk||tab().leader,"the points leader");
+      case "winner":return rivalName(resNow().winner,"the winner");
+      case "town":return CITY0.n||"";
+      case "trophy":return CITY0.trophy||"";
+      case "days":return String(daysToLine());
+      default:return m}
+  });
+}
+HOOK.tok=(s,k)=>tokFill(s,k);
+// ---------- people ----------
+// Joined into tour.js at //@people (docs/tour/tech.md 4.5, S7, S10, S16). Castings, who is young or shielded, who is in
+// town, where each person is in a slot and who is at a place. It replaces the kernel's stand-ins through HOOK.castOf,
+// HOOK.inTown, HOOK.where and HOOK.present. The records themselves (pp, stage, bond, trust, scar, meet, gossip) stay the
+// kernel's; love.js adds the romance fields to them as it first needs each one.
+
+// ---------- castings ----------
+// A two-casting role (cast:{design, both}) is cast by the player's eye setting: "men" casts every role as a man, "women"
+// as a woman, "everyone" uses the role's designed casting. S.cast[k] locks at the first meeting (meet in folk.js), and
+// before that the casting follows the current setting, so a change in You still shows the right face. Anyone else has
+// no casting (null) and their own g.
+function castOfK(k){
+  const q=P[k];if(!q||!q.cast)return null;
+  if(S&&S.cast[k])return S.cast[k];
+  const eye=S&&S.me&&S.me.eye,d=q.cast.design==="w"?"w":"m";
+  if(q.cast.both===false)return d;
+  return eye==="men"?"m":eye==="women"?"w":d;
+}
+HOOK.castOf=k=>castOfK(k);
+// A panel's casting key (S10): the sorted castings of the two-casting people in it, "camille:w,nico:m", or "" when nobody
+// in it has two castings. It picks that combination's own picture, establishing shot and chain (photo.js).
+const castKey=who=>[...new Set(arr(who).map(w=>Array.isArray(w)?w[0]:w).filter(k=>P[k]&&P[k].cast))].sort().map(k=>k+":"+castOfK(k)).join(",");
+
+// ---------- the young and the shielded (S16) ----------
+// young is anyone under 25, whether or not the pack says so: never romanceable, never flirted with, in written lines or
+// live ones. shield names the topics a person is kept out of by name (romance, nightlife, betting, crime).
+const youngK=k=>{const q=P[k];return !!q&&(q.young===true||(typeof q.age==="number"&&q.age<25))};
+const shieldK=(k,topic)=>!!P[k]&&arr(P[k].shield).includes(topic);
+// Whether a person can be romanced at all: rom, an adult of 25 or more, and not shielded from romance.
+// It fails closed: a romanceable person with no age is not romanced.
+const romOk=k=>{const q=P[k];return !!q&&!!q.rom&&typeof q.age==="number"&&q.age>=25&&!youngK(k)&&!shieldK(k,"romance")};
+
+// ---------- schedules (S7) ----------
+// A row [place | "@role" | "<c>:<place>" | "<set>", from, to, rule] covers a slot when its hours cover the slot's anchor
+// hour (from inclusive, to exclusive, hours past 24 after midnight). Among the rows that cover it, a row with any rule key
+// (leg, wd, d, dow, when) beats a row with none, and among rows of the same kind the first listed wins. A row whose place
+// does not resolve in this town is passed over, so a follower's @role row falls through to the next one where the town
+// has no such role.
+function rowCovers(k,row,h){
+  const from=row[1],to=row[2],x=row[3]||{};
+  if(!((h>=from&&h<to)||(h+24>=from&&h+24<to)))return false;
+  return rowRule(k,x);
+}
+const rowRule=(k,x)=>(x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
+  &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
+const rowSpec=row=>!!row[3]&&Object.keys(row[3]).length>0;
+const schedRows=k=>arr(following(k)?EPIP[k].follow.sched:P[k]&&P[k].sched);
+function schedOf(k,h=hourNow()){
+  const rows=schedRows(k);
+  for(const spec of [true,false])for(const row of rows)if(rowSpec(row)===spec&&rowCovers(k,row,h)){const at=HOOK.resolve(row[0]);if(at)return at}
+  return null;
+}
+// Whether any row of a person's schedule can place them in this leg at some hour (a tour person "resolves in this leg").
+const schedHere=k=>schedRows(k).some(row=>rowRule(k,row[3]||{})&&!!HOOK.resolve(row[0]));
+
+// ---------- in town, where, present (tech 4.4) ----------
+// In town: their own pack is the current town; a tour person whose schedule resolves in this leg; a follower from the
+// first leg after they joined (or Rory, who always travels); someone holding a "see you at Havasu" promise on the last
+// race leg while both of you are free; a fly-out covering today; this leg's crew.
+function inTownK(k){
+  const q=P[k];if(!q||!S)return false;const p=S.pp[k],g=leg();
+  if(q.c===S.c)return true;
+  if(q.trav)return true;
+  if(p&&p.trav&&(p.travLi==null||S.li>p.travLi))return true;
+  if(S.fly[k]&&S.fly[k].leg===S.leg&&S.dn>=S.fly[k].from&&S.dn<=S.fly[k].to)return true;
+  if(g&&arr(g.crew).includes(k))return true;
+  if(S.hv.includes(k)&&g&&g===legs().filter(x=>x.kind==="race").slice(-1)[0]&&!(p&&p.taken))return true;
+  if(q.tour||q.c==="tr")return schedHere(k);
+  return false;
+}
+// Where someone is this slot, or null (not in town, or on the phone). A person shielded from nightlife is never placed at
+// a bar or a party at Night: a place with the bar or party role, as the checker reads it, or of that kind.
+function whereK(k){
+  if(!HOOK.inTown(k))return null;
+  const at=schedOf(k);
+  if(at&&slotId(S.sl)==="n"&&shieldK(k,"nightlife")&&L[at]&&(arr(L[at].roles).some(x=>x==="bar"||x==="party")||/bar|party|club/.test(L[at].kind||"")))return null;
+  return at;
+}
+HOOK.inTown=k=>inTownK(k);
+HOOK.where=k=>whereK(k);
+HOOK.present=at=>Object.keys(P).filter(k=>HOOK.where(k)===at);
+
+// ---------- a person at a glance (for the People tab, K4) ----------
+const ROMST=["","Flirting","Seeing","Together","Ex","All in","Fling","Far","On a break"];
+function personCard(k){
+  const q=P[k];if(!q)return null;const p=pp(k);
+  return {k,n:q.n,cast:castOfK(k),stage:stage(k),b:Math.round(p.b),t:Math.round(p.t),met:!!p.met,here:HOOK.inTown(k),at:HOOK.where(k),
+    rom:romOk(k),state:ROMST[p.st]||"",tell:typeof sparkTell==="function"?sparkTell(k):"",taken:!!p.taken,hid:!!p.hid,excl:!!p.excl};
+}
+// ---------- love ----------
+// Joined into tour.js at //@love (docs/tour/tech.md 4.6; GDD 5.4; romance brief 2–7; bible 1.13, 4.16). The relationship
+// model: spark, jealousy and worry, the states and their claims, the gates, the town limits, locks, the young and the
+// shielded, the tones table, secrets and leaks, the confrontation, the contact clock, the bid ledger, homecomings,
+// ultimatums, wait clocks, straying by neglect, betrayal candidates, the "Look up." surprise, the morning after, and Vale's
+// contract. Numbers come from tour.json rules.love, with the GDD's values as defaults.
+//
+// It plugs into the kernel by assignment only: HOOK.heartOk and HOOK.tone, the love entries of FX and WHEN, the event
+// kinds leak, conf, nag, end, surprise, home, ult, fight, morn, reveal and stray, and its own day and slot hooks. A ♥
+// choice that cannot be offered is hidden, never shown disabled. A lock hides ♥ choices only: tones still move spark.
+
+const LDEF={gates:{flirt:[28,15],ask:[35,35],kiss:45,night:[55,40],talk:[60,50,40,3],keys:[80,70,2],fling:[45,20],follow:[50,60]},
+  contact:{nag:4,end:10},bids:[0.8,0.5,0.3],bidUp:{b:4,t:2,sp:4},bidDown:{b:-6,jl:10},leakCap:0.4,leakBase:0.05,
+  leakSrc:{tie:0.5,clip:0.8,rival:0.5,fling:0.6,lux:0.3,fame:0.1,teamhotel:0.2},weightFall:2,hearts:3,adr:{hours:6,x:1.5},
+  style:{secure:0.7,anxious:1.5,avoidant:1,volatile:1.3},flirt:{loved:[4,8],hated:-3},apart:{day:1,max:7},stale:{days:3,day:-1},
+  fight:-5,lie:[0.3,0.05,0.004],neglect:{b:60,t:35,days:7},surprise:{b:70,jl:40,chance:0.15},jlx:[30,50,65,85],floor5:25};
+const LR=()=>{const R=(T&&T.rules&&T.rules.love)||{},o=Object.assign({},LDEF,R);o.gates=Object.assign({},LDEF.gates,R.gates||{});
+  o.leakSrc=Object.assign({},LDEF.leakSrc,R.leakSrc||{});return o};
+// Love's own corner of the save: the leg last seen (for arrivals), Vale's deal as last seen, checks done once a leg.
+const LV=()=>S.lv||(S.lv={leg:S.leg,dn:S.dn,vdeal:false,vck:{},surp:{},morn:null});
+const VALE="vale",VDEAL="mia_vale_deal",VBREACH="mia_vale_breach",VOUT="mia_vale_out";
+
+// ---------- states and claims ----------
+// 0 none, 1 flirting, 2 seeing, 3 together, 4 ex, 5 all in, 6 fling, 7 far, 8 on a break (romance brief 2.3). A claim on
+// you: seeing, together, all in, far, and a fling you lied to (6.1). On a break is frozen: no claim and no clock.
+const CLAIMST=[2,3,5,7];
+const claimK=k=>{const p=S.pp[k];return !!p&&(CLAIMST.includes(p.st)||(p.st===6&&p.lied>0))};
+const claimsK=()=>Object.keys(S.pp).filter(claimK);
+const partnerK=k=>{const p=S.pp[k];return !!p&&(claimK(k)||p.st===6||p.st===8)};
+const styleX=k=>(LR().style||{})[P[k]&&P[k].style]||1;
+function setSt(k,s){
+  const p=pp(k),old=p.st;if(old===s)return;
+  p.st=s;p.stDn=S.dn;p.stLi=S.li;
+  if((s===3||s===5)&&old!==3&&old!==5)p.togR=rnd();
+  if(s===5)p.sp=Math.max(p.sp,LR().floor5);
+  if(CLAIMST.includes(s)&&!CLAIMST.includes(old)&&p.cx<0)p.cx=S.dn;
+  if(s===4){p.excl=0;p.nagd=null;p.endq=0;
+    // A fling that ended badly holding a crime secret about you can reach the case (tech 6.1, tr_case_tip).
+    if(P[k]&&P[k].town==="heart"&&S.sec.some(x=>x.k===k&&x.kind==="crime"&&!x.done))flagSet("tr_case_tip")}
+}
+// Flirting starts with spark 20+ and bond 28+, and falls back to none when spark drops under 15 (romance brief 2.3).
+function stateTick(k){
+  const p=S.pp[k];if(!p||!romOk(k))return;
+  if(p.st===0&&p.sp>=20&&p.b>=28&&!limitNow().noNew)setSt(k,1);
+  else if(p.st===1&&p.sp<15)setSt(k,0);
+}
+
+// ---------- the meters ----------
+// Spark: ×1.5 inside the adrenaline window; Rory's gains halved until rory_lit has played; never under 25 when all in; a
+// fall marks "Cooling". Nobody young or shielded from romance has spark at all.
+function spAdd(k,v){
+  const p=S.pp[k];if(!p||!P[k]||!v||youngK(k)||shieldK(k,"romance"))return;
+  const R=LR();let d=v;
+  if(d>0){if(S.adr>0)d*=(R.adr&&R.adr.x)||1.5;if(k==="rory"&&S.bt.rory_lit==null)d*=.5;if(d>=4)p.lastNew=S.dn}
+  else p.cool=S.dn;
+  p.sp=cl(p.sp+d);if(p.st===5)p.sp=Math.max(p.sp,R.floor5);
+  stateTick(k);
+}
+// Jealousy only for someone with a claim on you, or a crush (spark 50+), and scaled by their style.
+function jlAdd(k,v){
+  const p=S.pp[k];if(!p||!P[k]||!v)return;
+  if(v>0){if(!(claimK(k)||p.sp>=50)||youngK(k))return;v*=styleX(k)}
+  p.jl=cl(p.jl+v);
+}
+const woAdd=(k,v)=>{const p=S.pp[k];if(p&&P[k])p.wo=cl(p.wo+v)};
+FX.sp=(v,k)=>spAdd(k,v);FX.jl=(v,k)=>jlAdd(k,v);FX.wo=(v,k)=>woAdd(k,v);
+FX.spk=v=>each(v,(o,n)=>spAdd(o,n));FX.jlk=v=>each(v,(o,n)=>jlAdd(o,n));FX.wok=v=>each(v,(o,n)=>woAdd(o,n));
+FX.rom=(v,k)=>{if(!P[k])return;if(v&&v!==4&&!romOk(k)){note(whoName(k)+" is never romanced");return}setSt(k,v)};
+FX.romk=v=>each(v,(o,s)=>FX.rom(s,o));
+FX.jlall=(v,k)=>{for(const o of claimsK())if(o!==k&&P[o])jlAdd(o,v)};
+// A follower is in the paddock from the leg after they joined (people.js inTown).
+{const trav0=FX.trav;FX.trav=(v,k,p)=>{trav0(v,k,p);if(p){if(p.trav&&p.travLi==null)p.travLi=S.li;if(!p.trav)p.travLi=null}}}
+// A standing promise of no lies is kept until a lie breaks it (Vale's vale_nolies). Like every standing promise it is
+// judged per round (tech 2.7 promise): promDay sets it kept again at each new round, so a lie breaks that round only.
+{const prom0=FX.promise;FX.promise=(v,k,p)=>{prom0(v,k,p);if(p&&p.prom&&/nolies/.test(p.prom.id))p.prom.ok=true}}
+// An overnight with a romanced person: the morning after plays from their lines (tech 2.5 morning).
+{const sleep0=FX.sleep;FX.sleep=(v,k,p)=>{sleep0(v,k,p);if(v&&p&&romOk(k)){p.nt=S.dn;if(arr(LN[k]&&LN[k].morning).length)LV().morn=k}}}
+
+// Spark is shown only as tells (GDD 5.4).
+function sparkTell(k){
+  const p=S.pp[k];if(!p)return "";
+  if(p.cool!=null&&S.dn-p.cool<=2&&p.sp<80)return "Cooling";
+  const s=p.sp;return s>=80?"Can't keep it off their face":s>=60?"Texts you after midnight":s>=40?"Looks at you a beat too long":s>=20?"Keeps finding reasons to be near you":"";
+}
+
+// ---------- the tones table ----------
+// A loved tone warms spark by 4 to 8, a hated one cools it by 3, whatever the choice, even while a lock hides the ♥
+// choices (GDD 5.4), so a romance can open late without starting from nothing.
+HOOK.tone=(k,tone)=>{
+  const q=P[k];if(!q||!q.tones||!tone)return;const R=LR();
+  if(arr(q.tones.love).includes(tone)){const [lo,hi]=arr(R.flirt.loved);spAdd(k,lo+Math.round(r()*((hi==null?lo:hi)-lo)))}
+  else if(arr(q.tones.hate).includes(tone))spAdd(k,R.flirt.hated);
+};
+
+// ---------- gates and limits ----------
+// A gate opens an option, never an outcome (GDD 5.4). gateOk names: flirt, ask, kiss, night, talk, keys, fling, follow.
+function gateOk(k,name){
+  const p=pp(k),G=LR().gates,g=x=>arr(x),b=p.b,t=p.t,sp=p.sp,st=p.st;
+  switch(name){
+    case "flirt":return b>=g(G.flirt)[0]||sp>=g(G.flirt)[1];
+    case "ask":return [2,3,5,6,7].includes(st)||(b>=g(G.ask)[0]&&sp>=g(G.ask)[1]);
+    case "kiss":return [1,2,3,5,6].includes(st)&&sp>=g(G.kiss)[0];
+    case "night":return [2,3,5,6].includes(st)&&sp>=g(G.night)[0]&&t>=g(G.night)[1]&&!S.drunk;
+    case "talk":return b>=g(G.talk)[0]&&t>=g(G.talk)[1]&&sp>=g(G.talk)[2]&&p.dv.length>=(g(G.talk)[3]||3);
+    case "keys":return st===3&&b>=g(G.keys)[0]&&t>=g(G.keys)[1]&&p.togR!=null&&rnd()-p.togR>=(g(G.keys)[2]||2)&&(p.homes||0)>=1;
+    case "fling":return legIn("road")&&sp>=g(G.fling)[0]&&b>=g(G.fling)[1];
+    case "follow":return b>=g(G.follow)[0]&&sp>=g(G.follow)[1];
+  }
+  return true;
+}
+// The town's limit (GDD 5.4, WRITING 5.5): restraint (Doha: no kiss and no overnight, with anyone), kissOnly (Toba: a
+// kiss at most), and no new romance at the finale (the leg whose week holds the End of the Dock).
+function limitNow(){
+  const g=leg(),c=CITY0||{};
+  return {restraint:!!g&&g.limit==="restraint"||c.limit==="restraint",kissOnly:!!g&&g.limit==="kissOnly"||c.kissOnly===true||c.limit==="kissOnly",
+    noNew:!!g&&seamsOf(g).some(x=>x.v==="!enddock")};
+}
+// What a ♥ choice leads to, read from its then panels: an overnight (the night insert) or a kiss.
+function choiceKind(c){
+  const ps=[...arr(c.then),...arr(c.win&&c.win.then),...arr(c.lose&&c.lose.then)];
+  return c.limit==="night"||ps.some(x=>x&&x.night===true)?"night":c.limit==="kiss"||ps.some(x=>x&&x.kind==="kiss")?"kiss":"";
+}
+// Whether a ♥ choice shows (tech 4.6 Limits): someone romanceable (rom, 25 or older, not young, not shielded), their lock,
+// three ♥ a day, sober, the town limit, and the gate for what the choice is (c.gate from the talk menu, else its panels).
+function heartOkK(k,c){
+  c=c||{};
+  if(!P[k]||!romOk(k))return false;
+  const q=P[k],p=pp(k),lim=limitNow(),kind=choiceKind(c);
+  if(q.lock&&!whenOk(k,q.lock))return false;
+  if(S.hearts.dn===S.dn&&S.hearts.n>=(LR().hearts||3))return false;
+  if(S.drunk)return false;
+  if(lim.noNew&&!p.st)return false;
+  if(kind==="kiss"&&(lim.restraint||!gateOk(k,"kiss")))return false;
+  if(kind==="night"&&(lim.restraint||lim.kissOnly||!gateOk(k,"night")))return false;
+  if(c.gate&&!gateOk(k,c.gate))return false;
+  return true;
+}
+HOOK.heartOk=(k,c)=>heartOkK(k,c);
+
+// ---------- conditions ----------
+WHEN.claim=(v,k)=>!!P[k]&&claimK(k)===v;
+WHEN.romn=v=>claimsK().length>=v;
+WHEN.romnx=v=>claimsK().length<=v;
+
+// ---------- secrets and leaks ----------
+// A secret is {k, o, w, kind, day, src}: about k, kept from o ("*" is everyone with a claim), weight w, kind love or crime.
+// While Vale's couple deal holds, being seen with her is content: no love secret about her is made (bible 4.16).
+FX.secret=(v,k)=>{
+  v=arr(v);
+  if(v[0]==="told"){const s=S.sec[S.toldi];if(s)s.w+=v[1]||0;return}
+  const kind=v[2]||"love";
+  if(k===VALE&&kind==="love"&&flagOn(VDEAL)){note("With the couple deal, being seen with Vale is content");return}
+  S.sec.push({k,o:v[0],w:v[1]||0,kind,day:S.dn,src:[],c:S.c,night:CHOSEN&&CHOSEN.night?1:0});
+};
+// The choice being made in this tap (folk.js choiceOf calls HOOK.chosen before anything it does), so a secret knows
+// whether it was a night or a kiss: a night is a choice whose then panels hold the night insert. Cleared once the tap's
+// work is over.
+let CHOSEN=null;
+HOOK.chosen=(k,c)=>{CHOSEN={k,night:choiceKind(c||{})==="night"};queueMicrotask(()=>{CHOSEN=null})};
+// A written exposure plays now. It counts as public (a post, a broadcast, a photo) for Vale's contract.
+FX.leak=(v,k)=>{const i=v==="told"?S.toldi:S.sec.findIndex(s=>s.k===k&&!s.out);if(i!=null&&i>=0&&S.sec[i])leakNow(i,"written")};
+function leakNow(i,via){const s=S.sec[i];s.out=1;s.via=via;s.lday=S.dn;pq("leak:"+i);valeLeak(s)}
+// Confessing to k (romance brief 6.5): every open secret kept from k is told, at the confession's price.
+FX.reveal=(v,k)=>{
+  if(!P[k])return;const own=S.sec.filter(s=>!s.done&&s.k!==k&&(s.o===k||s.o==="*"));
+  if(!own.length)return;for(const s of own){s.out=1;s.done=1;s.conf=1}
+  outcome(k,"conf");
+};
+// A lie: one more on k's count, the secrets kept from k grow by half, and a no-lies promise to k is broken.
+FX.lie=(v,k,p)=>{
+  if(!p)return;p.lied+=typeof v==="number"?v:1;
+  for(const s of S.sec)if(!s.out&&(s.o===k||s.o==="*")&&s.k!==k)s.w=Math.round(s.w*1.5);
+  if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
+};
+// know:n marks k's trust reveal n (trust 30, 50, 70) as learned now and plays it after the scene; a bigger number is a
+// trust level as it is.
+FX.know=(v,k,p)=>{
+  if(!p)return;const n=+v,lv=n>=1&&n<=3?[30,50,70][n-1]:n;p.know=Math.max(p.know,lv);
+  if(n>=1&&n<=3&&arr(P[k].know)[n-1])pq("reveal:"+k+":"+n);
+};
+EV.reveal=a=>{const [k,n]=a.split(":");const q=P[k];if(!q)return;
+  cut(q.n,[{bg:S.at,who:[[k,"flat"]],cap:arr(q.know)[+n-1]||""}],[["Go on",0]],{src:"know:"+k,k})};
+
+// The morning roll (tech 4.6 Secrets): chance = w/100 × (0.05 + sources), capped at 0.4. Returns [chance, how it would
+// get out]; a leak through a posted clip is public, one through friends is private.
+const tie1=(a,b)=>!!((P[a]&&P[a].ties&&P[a].ties[b])||(P[b]&&P[b].ties&&P[b].ties[a]));
+function leakChance(s){
+  const R=LR(),src=R.leakSrc;if(s.out||s.done||!s.w||s.k==="quinn")return [0,"none"];
+  let add=0,via="tie";
+  const to=s.o==="*"?claimsK().filter(o=>o!==s.k):[s.o];
+  for(const o of to){if(!P[o])continue;if(tie1(s.k,o))add+=src.tie;
+    for(const x in P)if(x!==o&&x!==s.k&&tie1(x,s.k)&&tie1(x,o))add+=src.tie*(HOOK.inTown(x)?1:.1)}
+  if(!(s.k===VALE&&flagOn(VDEAL))&&S.clips.some(c=>c.who===s.k&&c.posted!=null&&S.dn-c.posted<=3)){add+=src.clip;via="clip"}
+  for(const x of arr(s.src))if(/^rival:/.test(x)){const id=x.slice(6);add+=src.rival*(resNow().done&&arr(resNow().ahead).includes(id)?2:1)}
+  if(arr(s.src).includes("fling")||(P[s.k]&&P[s.k].town==="heart"&&S.pp[s.k]&&S.pp[s.k].st===4))add+=src.fling;
+  if(P.lux&&HOOK.inTown("lux"))add+=src.lux;
+  add+=src.fame*Math.floor((S.fol||0)/1e5);
+  if(S.lodge==="teamhotel")add+=src.teamhotel;
+  let ch=s.w/100*((R.leakBase??0.05)+add);
+  if(S.lodge==="niceplace")ch*=.5;
+  return [Math.min(R.leakCap,ch),via];
+}
+function leakRolls(){
+  for(let i=0;i<S.sec.length;i++){const s=S.sec[i];if(s.out||s.done)continue;const [ch,via]=leakChance(s);if(ch>0&&r()<ch)leakNow(i,via)}
+  // Weight falls 2 a week once the town is behind you.
+  if(dow()===1)for(const s of S.sec)if(!s.out&&!s.done&&!HOOK.inTown(s.k))s.w=Math.max(0,s.w-LR().weightFall);
+}
+
+// ---------- the confrontation ----------
+// A leak, or jealousy 65 (romance brief 6.5–6.6; bible 1.13). The confronting person's lines (leak.confront) set the scene;
+// the four choices are always Confess, Lie, Blame the moment (a kiss only, never a night) and Walk out, with the written
+// choices' labels where they exist. Each plays the matching panels (leak.confess, leak.lie.ok or .fail, leak.blame,
+// leak.walk). A confrontation comes to you and uses no slot.
+EV.leak=a=>{
+  const i=+a,s=S.sec[i];if(!s)return;
+  const to=(s.o==="*"?claimsK().filter(o=>o!==s.k):[s.o]).filter(o=>P[o]);
+  if(!to.length){log("Word gets out about you and "+whoName(s.k)+".");return}
+  for(const o of to.slice(1))pq("conf:"+i+":"+o);
+  confront(i,to[0]);
+};
+EV.conf=a=>{const j=a.indexOf(":"),i=+a.slice(0,j),o=a.slice(j+1);
+  confront(i>=0?i:S.sec.findIndex(s=>!s.done&&s.k!==o&&(s.o===o||s.o==="*")),o)};
+// A secret about a kiss, not a night, as recorded when it was made.
+const kissOnly=s=>!s.night;
+function confront(i,o){
+  const q=P[o];if(!q)return;const p=pp(o),s=i>=0?S.sec[i]:null,lk=(LN[o]&&LN[o].leak)||{},t=q.n;
+  p.cx=S.dn;p.jlt=0;
+  const b=arr(lk.confront).find(x=>whenOk(o,x.when))||null,wc=arr(b&&b.ch);
+  const scene=b?arr(b.scene).map(pn=>Object.assign({_k:o},pn)):[{bg:S.at,who:[[o,"cold"]],cap:s?t+" knows.":t+" wants to talk. Now."}];
+  const isC=x=>!!(x.fx&&x.fx.reveal),isL=x=>!!(x.fx&&x.fx.lie!=null),isW=x=>!isC(x)&&!isL(x);
+  const lab=(f,d)=>{const x=wc.find(f);return x?HOOK.tok(x.t,o):d};
+  // A written choice's other effects still apply; the engine does the confessing and the lying.
+  const extra=f=>{const x=wc.find(f);if(x&&x.fx){const fx=Object.assign({},x.fx);delete fx.reveal;delete fx.lie;fxDo(o,fx)}};
+  const then=(ps,fn)=>()=>{fn();cut(t,arr(ps).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})};
+  if(!s){
+    // Jealousy with nothing to find: reassurance lands only at trust 50+; below that it reads as lip service.
+    cut(t,scene,[["\"You're the one.\"",()=>jlAdd(o,p.t>=50?-10:5)],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
+    return;
+  }
+  const done=()=>{s.done=1;s.out=1},found=!!s.out,ch=[];
+  ch.push([lab(isC,"Tell the truth"),then(lk.confess,()=>{done();extra(isC);outcome(o,"conf")})]);
+  ch.push([lab(isL,"Lie"),()=>{
+    const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,okd=r()<odds;
+    p.lied++;if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
+    if(okd){s.out=0;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
+    else then(lk.lie&&lk.lie.fail,()=>{done();outcome(o,found?"worse":"found")})()}]);
+  if(s.kind==="love"&&kissOnly(s))ch.push(["Blame the moment",then(lk.blame,()=>{done();outcome(o,"blame")})]);
+  ch.push([lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);if(found){done();outcome(o,"found")}else{jlAdd(o,10);bond(o,-5)}})]);
+  cut(t,scene,ch,{src:"conf:"+o,k:o});
+}
+// How bad it is (romance brief 6.6; GDD 5.4), by o's state: confessed, found out, a step worse (a lie that failed), or
+// blamed on the moment. A volatile person who stays adds spark +8 making up.
+function outcome(o,mode){
+  const p=pp(o),st=p.st,sty=P[o]&&P[o].style;
+  if(mode==="conf"){
+    scar(o,10,5);jlAdd(o,30);
+    if(st===3){if(sty!=="secure"||r()>=.5)setSt(o,8)}else if(st===5){scar(o,10,5);setSt(o,8)}else if(st===6)bond(o,-3);
+  }else if(mode==="blame"){if(sty==="secure"){jlAdd(o,10);bond(o,-3)}else{scar(o,5,5);jlAdd(o,15)}}
+  else{
+    const lv=mode==="worse"?([1,2,7].includes(st)?3:st===3?5:st):st;
+    if(lv===3){scar(o,30,20);setSt(o,sty==="secure"||sty==="anxious"?8:4)}
+    else if(lv===5){scar(o,45,30);setSt(o,4)}
+    else if(lv===6){scar(o,20,10);setSt(o,4)}
+    else{jlAdd(o,20);bond(o,-5);if(p.excl)scar(o,10,5)}
+    if(mode==="worse"&&(st===5||st===6))bond(o,-10);
+  }
+  if(sty==="volatile"&&(mode==="conf"||mode==="blame")&&p.st!==4)spAdd(o,8);
+}
+
+// ---------- jealousy over time ----------
+// It falls 5 a day spent together, 3 a day you were in touch, 1 otherwise; anxious people fade at half speed. Crossing 30
+// brings a pointed text, 50 the "who's that?" call (volatile: a confrontation), 65 a confrontation, 85 they act: an
+// ultimatum if they have one left, else they end it. Avoidant people withdraw instead (bond drops) until 85.
+function jlDay(){
+  const X=LR().jlx;
+  for(const k in S.pp){const p=S.pp[k];if(!P[k])continue;
+    if(p.jl>0){const f=P[k].style==="anxious"?.5:1,c=p.cx>=S.dn-1;p.jl=Math.max(0,p.jl-(c&&HOOK.inTown(k)?5:c?3:1)*f)}
+    if(p.jl<X[0]-5)p.jlt=0;
+    if(!(claimK(k)||p.sp>=50))continue;
+    const at=[...X].reverse().find(x=>p.jl>=x)||0;
+    if(at<=(p.jlt||0))continue;p.jlt=at;
+    if(P[k].style==="avoidant"&&at<X[3]){bond(k,-5);log(P[k].n+" goes quiet on you.");continue}
+    if(at===X[0])pq("nag:"+k+":jl");
+    else if(at===X[1])pq(P[k].style==="volatile"?"conf:-1:"+k:"nag:"+k+":call");
+    else if(at===X[2])pq("conf:-1:"+k);
+    else if(!ultStart(k))pq("end:"+k);
+  }
+}
+
+// ---------- the contact clock ----------
+// cx is the day of last contact (a call, an answered text, being together, a cx effect). A partner nags after 4 days and,
+// from 10, may end it: a roll weighted by style, never certain, always through a scene. Gaps reset it (onLeg).
+const ENDP={secure:.08,anxious:.2,avoidant:.25,volatile:.15};
+function contactDay(){
+  const C=LR().contact;
+  for(const k of claimsK()){const p=S.pp[k];if(!P[k])continue;
+    if(p.cx==null||p.cx===-1)p.cx=p.stDn!=null?p.stDn:S.dn;
+    if(p.nagd!=null&&p.cx>=p.nagd)p.nagd=null;
+    const d=S.dn-p.cx;
+    if(d>=C.nag&&p.nagd==null){p.nagd=S.dn;pq("nag:"+k)}
+    if(d>=C.end&&!p.endq&&r()<Math.min(.5,(ENDP[P[k].style]||.15)+.02*(d-C.end))){p.endq=1;pq("end:"+k)}
+  }
+}
+EV.nag=a=>{
+  const [k,why]=a.split(":"),q=P[k];if(!q)return;const p=pp(k),d=S.dn-p.cx;
+  const say=why==="jl"?"Who were you with last night?":why==="call"?"Who's that in the photo? Call me.":d+" days. Are you alive out there?";
+  cut(q.n,[{kind:why==="call"?"ring":"phone",who:[[k,why?"cold":"down"]],say:[[k,say]]}],
+    [["Call back now",()=>{p.cx=S.dn;bond(k,1);if(why)jlAdd(k,p.t>=50?-10:-3)}],["Later",()=>jlAdd(k,5)]],{src:"nag:"+k,k});
+};
+EV.end=k=>{
+  const q=P[k];if(!q)return;const p=pp(k);p.endq=0;if(!partnerK(k))return;
+  cut(q.n,[{kind:"phone",who:[[k,"cold"]],say:[[k,"I can't keep waiting on a phone that never rings."]]}],
+    [["Ask for one more chance",()=>{p.cx=S.dn;if(p.t>=50){setSt(k,8);log(q.n+" agrees to a break, not an ending.")}else{scar(k,10,5);setSt(k,4);log(q.n+" ends it.")}}],
+     ["Let it end",()=>{setSt(k,4);log(q.n+" ends it.")}]],{src:"end:"+k,k});
+};
+
+// ---------- spark over time ----------
+// Apart, with contact: +1 a day on the road, up to +7 a stretch. Together with nothing new for 3 days: -1 a day.
+function sparkDay(){
+  const R=LR();
+  for(const k of claimsK()){const p=S.pp[k];if(!P[k])continue;
+    if(HOOK.inTown(k)){p.apt=0;const n=p.lastNew!=null?p.lastNew:p.stDn!=null?p.stDn:S.dn;if(S.dn-n>R.stale.days)spAdd(k,R.stale.day)}
+    else if(p.cx>=S.dn-1&&(p.apt||0)<R.apart.max){p.apt=(p.apt||0)+1;const l=p.lastNew;spAdd(k,R.apart.day);p.lastNew=l}}
+}
+
+// ---------- the bid ledger ----------
+// Per partner per road leg (romance brief 7): 80%+ answered gives bond +4, trust +2, spark +4; under 50% bond -6 and
+// jealousy +10; under 30% two road legs running is a break (an ending for the avoidant).
+function ledger(k,road){
+  const p=pp(k),R=LR(),[hi,mid,lo]=R.bids,[a,n]=p.bid;p.bid=[0,0];
+  if(!road)return;
+  const x=a?n/a:1;p.bidLast=x;
+  if(x>=hi){bond(k,R.bidUp.b);trust(k,R.bidUp.t);spAdd(k,R.bidUp.sp);p.blow=0;p.blow3=0}
+  else if(x<mid){bond(k,R.bidDown.b);jlAdd(k,R.bidDown.jl);p.blow=(p.blow||0)+1;
+    if(x<lo){p.blow3=(p.blow3||0)+1;if(p.blow3>=2)setSt(k,P[k]&&P[k].style==="avoidant"?4:8)}else p.blow3=0}
+  else{p.blow=0;p.blow3=0}
+}
+
+// ---------- homecomings ----------
+// On every return to Miami, each partner's homecoming (romance brief 7; GDD 5.4; tech 4.6): suspicious at jealousy 50+,
+// idealised at 80%+ of their bids answered, strangers under 50% (with the brief's nag), and 50–80% an ordinary return
+// with no change. On a break resolves here, back together or over. The idealisation gap (spark - bond >= 25) queues a
+// fight on the second morning. A follower meets the partner here (jealousy +10).
+function homeKind(k){const p=pp(k),[hi,mid]=LR().bids,x=p.bidLast;
+  return p.jl>=50?"suspicious":x==null?"plain":x>=hi?"ideal":x<mid?"strangers":"plain"}
+function playHome(k){
+  const q=P[k];if(!q)return;const p=pp(k);
+  if(p.st===8)setSt(k,p.b>=50&&p.t>=40?3:4);
+  if(p.st===4){log(q.n+" doesn't come to arrivals.");return}
+  const kind=homeKind(k);p.homes=(p.homes||0)+1;p.cx=S.dn;p.hk=kind;
+  if(p.sp-p.b>=25)p.gapF=S.dn+1;
+  if(S.trav&&S.trav!==k&&P[S.trav])jlAdd(k,10);
+  if(kind==="strangers")pq("nag:"+k);
+  const b=kind==="plain"?null:arr(((LN[k]||{}).home||{})[kind]).find(x=>!seenB(x)&&whenOk(k,x.when));
+  if(b)return playBeat(Object.assign({k},b),{free:1});
+  cut(q.n,[{bg:S.at,who:[[k,kind==="ideal"?"up":kind==="strangers"||kind==="plain"?"flat":"cold"]],cap:kind==="ideal"?q.n+" is at arrivals.":kind==="plain"?q.n+" picks up where you left off.":kind==="strangers"?"Small talk. It feels like a first date.":q.n+" holds out a hand for your phone."}],[["Go on",0]],{src:"home:"+k,k});
+}
+EV.home=a=>{if(!a){evFire("home");return}playHome(a)};
+EV.fight=k=>{
+  const q=P[k];if(!q)return;spAdd(k,LR().fight);
+  cut(q.n,[{bg:S.at,who:[[k,"down"]],cap:"The second morning home: a fight about nothing. The dishes."}],
+    [["Make up",()=>{if(q.style==="volatile")spAdd(k,8);else bond(k,2)}],["Let it sit",()=>bond(k,-2)]],{src:"fight:"+k,k});
+};
+// The morning after an overnight: the first of their morning beats whose condition holds.
+EV.morn=k=>{const b=arr(LN[k]&&LN[k].morning).find(x=>!seenB(x)&&whenOk(k,x.when))||arr(LN[k]&&LN[k].morning).find(x=>whenOk(k,x.when));
+  if(b)playBeat(Object.assign({k},b),{free:1})};
+
+// ---------- ultimatums ----------
+// At most two per person a season (lines ult: {id, demand, days, when, scene, met, missed}). The demand plays when it is
+// made (its scene, or a panel with the demand). The day after it is due it resolves: met when its when holds (heat under
+// 20, a forfeit flag, the other an ex, All in...), or, for an ult with no when, when the flag named by its id is set;
+// missed otherwise. Without written outcomes, met gives bond and trust +10 and missed is a break.
+FX.ult=(v,k,p)=>{
+  if(!p)return;v=arr(v);
+  if(S.ult.filter(u=>u.k===k).length>=2){note(whoName(k)+" has made two ultimatums already");return}
+  const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===v[0])||{};
+  S.ult.push({k,id:v[0],due:S.dn+(v[1]||rec.days||3),done:0,shown:rec.scene||rec.demand?0:1});p.ult=v[0];
+  if(rec.scene||rec.demand)pq("ult:"+k);
+};
+function ultStart(k){
+  if(S.ult.filter(u=>u.k===k).length>=2)return false;
+  const rec=arr(LN[k]&&LN[k].ult).find(x=>!S.ult.some(u=>u.k===k&&u.id===x.id));
+  if(!rec)return false;FX.ult([rec.id,rec.days],k,pp(k));return true;
+}
+EV.ult=k=>{
+  const u=S.ult.find(x=>x.k===k&&!x.done&&(!x.shown||S.dn>x.due));if(!u||!P[k])return;
+  const rec=arr(LN[k]&&LN[k].ult).find(x=>x.id===u.id)||{},ps=x=>arr(x).map(pn=>Object.assign({_k:k},pn));
+  if(!u.shown){u.shown=1;cut(P[k].n,rec.scene?ps(rec.scene):[{bg:S.at,who:[[k,"cold"]],cap:rec.demand||"An ultimatum."}],[["Go on",0]],{src:"ult:"+u.id,k});return}
+  const met=rec.when?whenOk(k,rec.when):flagOn(u.id),x=met?rec.met:rec.missed;u.done=1;u.met=met;
+  if(x&&x.fx)fxDo(k,x.fx);else if(met){bond(k,10);trust(k,10)}else if(partnerK(k))setSt(k,8);
+  cut(P[k].n,x&&x.scene?ps(x.scene):[{bg:S.at,who:[[k,met?"up":"cold"]],cap:met?"You did what you said.":"The day came. You didn't."}],[["Go on",0]],{src:"ult:"+u.id,k});
+  // Two can fall due together: the other resolves next.
+  if(S.ult.some(y=>y.k===k&&!y.done&&S.dn>y.due))pq("ult:"+k);
+};
+const ultDay=()=>{for(const u of S.ult)if(!u.done&&S.dn>u.due&&!S.pend.includes("ult:"+u.k))pq("ult:"+u.k)};
+
+// ---------- wait clocks ----------
+// wait {leg, sp, taken, unless}: by that leg, if your spark with them is under sp and nobody's claim holds them, they
+// start seeing someone (taken). While unless holds the wait is skipped, and a skipped wait is checked again on arrival
+// at the last race leg (R9): then it stays skipped only if unless still holds (Vale, bible 4.16).
+function waitCheck(final){
+  for(const k in P){const w=P[k].wait;if(!w||!w.leg)continue;const i=legIdx(w.leg);if(i<0||S.li<i)continue;
+    const p=pp(k);if(p.taken||p.wait==="done")continue;
+    if(p.wait==="skip"&&!final)continue;
+    if(claimK(k)||p.sp>=(w.sp||0)){p.wait="done";continue}
+    if(w.unless&&whenOk(k,w.unless)){p.wait="skip";continue}
+    p.taken=1;p.wait="done";log(P[k].n+" is seeing "+(w.taken||"someone")+" now.");
+  }
+}
+
+// ---------- straying by neglect, betrayal candidates ----------
+// A partner strays only out of neglect (romance brief 6.7): under half their bids answered two road legs running, spark
+// under 30, and someone working on them (an ex's third person, or a romanceable friend). You hear it three days later.
+function strayDay(){
+  for(const k of claimsK()){const p=S.pp[k],q=P[k];if(!q)continue;
+    if(!p.stray&&(p.blow||0)>=2&&p.sp<30&&(p.taken||Object.keys(q.ties||{}).some(o=>o!==k&&P[o]&&P[o].rom)))p.stray=S.dn;
+    if(p.stray&&!p.strayq&&S.dn-p.stray>=3){p.strayq=1;pq("stray:"+k)}}
+}
+EV.stray=k=>{
+  const q=P[k];if(!q)return;const p=pp(k),clr=()=>{p.stray=null;p.strayq=0;p.blow=0};
+  cut(q.n,[{bg:S.at,who:[[k,"down"]],cap:"A friend says it quietly: "+q.n+" has been seeing someone."}],
+    [["Forgive it",()=>{clr();bond(k,2);trust(k,-5)}],["End it",()=>{clr();setSt(k,4)}],["Fight for it",()=>{clr();p.cx=S.dn;spAdd(k,5);bond(k,3)}]],{src:"stray:"+k,k});
+};
+// Bond 60+ with trust 35 or less for 7 days makes someone a candidate to act against what you built in home-round week
+// (GDD 5.4). race.js asks for the strongest (betrayers()[0]); the act itself is that person's beat.
+function betrayDay(){const N=LR().neglect;for(const k in S.pp){const p=S.pp[k];if(!P[k])continue;if(p.b>=N.b&&p.t<=N.t){if(p.nb==null)p.nb=S.dn}else p.nb=null}}
+const betrayers=()=>Object.keys(S.pp).filter(k=>S.pp[k].nb!=null&&S.dn-S.pp[k].nb>=LR().neglect.days).sort((a,b)=>S.pp[a].nb-S.pp[b].nb);
+
+// ---------- standing promises ----------
+// A standing promise (promise fx) is kept or broken every round: it rolls over to each new round, a no-lies promise as
+// kept until a lie, a call promise ("call me after every race") kept by contact once the weekend is raced.
+function promDay(){
+  for(const k in S.pp){const p=S.pp[k],pr=p.prom;if(!pr)continue;
+    if(pr.r!==rnd()){pr.r=rnd();pr.ok=/nolies/.test(pr.id)?true:null}
+    if(pr.ok==null&&/call/.test(pr.id)&&resNow().done&&p.cx>=S.dn-1)pr.ok=true}
+}
+
+// ---------- Vale's contract (bible 4.16; tech 6.1 mia_vale_breach) ----------
+// While mia_vale_deal holds, a race-morning kiss with anyone else (luckk), a Champagne pick of anyone else who is
+// Flirting or further or at spark 50+ (podk; family and crew, who are never romanced, don't count), a post with another
+// ♥ in shot, or a love secret with another ♥ leaking publicly breaches it: mia_vale_breach is set, the deal is cleared,
+// and at spark 50+ Vale's jealousy rises 20. Whenever the deal is cleared, by this or any effect, her hid returns to 1
+// unless she is Together or All in, or mia_vale_out is set.
+function valeHid(){const p=S.pp[VALE];if(!p||flagOn(VDEAL)||p.st===3||p.st===5||flagOn(VOUT))return;p.hid=1}
+function breach(why){
+  if(!flagOn(VDEAL))return;flagSet(VBREACH);delete S.f[VDEAL];LV().vdeal=false;log("Lumen ends the couple deal: "+why+".");
+  const p=S.pp[VALE];if(p&&p.sp>=50)jlAdd(VALE,20);valeHid();
+}
+const romWith=k=>!!P[k]&&!!P[k].rom&&!!S.pp[k]&&((S.pp[k].st>=1&&S.pp[k].st!==4)||S.pp[k].sp>=50);
+function valeLeak(s){if(flagOn(VDEAL)&&s.kind==="love"&&s.k!==VALE&&P[s.k]&&P[s.k].rom&&(s.via==="clip"||s.via==="written"))breach("a leak in public")}
+// fame.js calls valePost(who) when it posts, if it replaces FX.post.
+const valePost=who=>{if(who&&who!==VALE&&flagOn(VDEAL)&&romWith(who))breach("a post with someone else")};
+{const post0=FX.post;FX.post=(v,k,p)=>{valePost(S.clip&&S.clip.who);post0(v,k,p)}}
+{const un0=FX.unflag;FX.unflag=(v,k,p)=>{un0(v,k,p);if(arr(v).includes(VDEAL)){LV().vdeal=false;valeHid()}}}
+function valeTick(){
+  const v=LV(),on=flagOn(VDEAL);
+  if(v.vdeal&&!on)valeHid();
+  v.vdeal=on;if(!on)return;
+  const x=resNow(),c=v.vck[S.leg]||0;
+  if(x.luckk&&x.luckk!==VALE&&!(c&1)){v.vck[S.leg]=c|1;breach("a race-morning kiss with someone else");return}
+  if(x.podk&&x.podk!==VALE&&romWith(x.podk)&&!(c&2)){v.vck[S.leg]=c|2;breach("the Champagne pick")}
+}
+
+// ---------- "Look up." ----------
+// On a road leg's Thursday evening, a Miami partner who is not there may surprise you: bond 70+ and either anxious with
+// jealousy 40+, or a 15% roll. Once a leg per partner. They stay through the weekend (S.fly).
+function surpriseRoll(){
+  const g=leg();if(!g||g.kind!=="race"||wdNow()!==4||slotId(S.sl)!=="e")return;
+  const R=LR().surprise,v=LV();
+  for(const k of claimsK()){const p=S.pp[k],q=P[k];if(!q||q.c!=="mia"||HOOK.inTown(k)||v.surp[S.leg+"|"+k])continue;
+    v.surp[S.leg+"|"+k]=1;
+    if(p.b>=R.b&&((q.style==="anxious"&&p.jl>=R.jl)||r()<R.chance)){S.fly[k]={leg:S.leg,from:S.dn,to:legEndDn(g)};pq("surprise:"+k)}}
+}
+EV.surprise=k=>{
+  const q=P[k];if(!q)return;const p=pp(k);
+  cut(q.n,[{kind:"phone",who:[[k,"up"]],say:[[k,"Look up."]]},{bg:S.at,who:[[k,"up"]],cap:q.n+" is here."}],
+    [["Go to "+q.n,()=>{p.cx=S.dn;bond(k,3);spAdd(k,5)}],["Not now",()=>jlAdd(k,10)]],{src:"surprise:"+k,k});
+};
+
+// ---------- legs ----------
+// Seen at the first slot of a new leg: the ledger for the leg left (road legs only: a race leg away from Miami, so the
+// home round R8 is not one), call promises not kept, contact clocks reset after a gap, a homecoming for each partner on
+// every return to Miami (a home leg or the home round, R8), and the skipped wait clocks checked again on arriving at
+// the last race leg.
+const roadOf=g=>!!g&&g.kind==="race"&&g.c!=="mia";
+function onLeg(from,jump){
+  for(const k in S.pp){const p=S.pp[k];if(!P[k]){p.bid=[0,0];continue}
+    ledger(k,roadOf(from)&&partnerK(k));
+    if(p.prom&&p.prom.ok==null&&/call/.test(p.prom.id))p.prom.ok=false;
+    if(jump&&claimK(k)){p.cx=S.dn;p.nagd=null;p.endq=0;p.apt=0}}
+  const g=leg();
+  if(g&&g.c==="mia"&&from&&from.c!=="mia")for(const k in S.pp)if(P[k]&&(claimK(k)||S.pp[k].st===8))pq("home:"+k);
+  if(g&&g===legs().filter(x=>x.kind==="race").slice(-1)[0])waitCheck(true);
+}
+
+// ---------- hooks ----------
+dayHook(2,"contact",contactDay);
+dayHook(2.1,"morn",()=>{const v=LV();if(v.morn){pq("morn:"+v.morn);v.morn=null}
+  for(const k in S.pp)if(S.pp[k].gapF===S.dn&&P[k]){S.pp[k].gapF=null;pq("fight:"+k)}});
+dayHook(2.5,"jealousy",jlDay);
+dayHook(2.6,"spark",sparkDay);
+dayHook(3,"leaks",leakRolls);
+dayHook(4,"wait",()=>waitCheck(false));
+dayHook(4.5,"ult",ultDay);
+dayHook(5,"stray",strayDay);
+dayHook(6,"betray",betrayDay);
+dayHook(6.5,"promises",promDay);
+slotHook(4,"love",()=>{
+  const v=LV();
+  if(v.leg!==S.leg){const from=legs()[legIdx(v.leg)]||null,jump=v.dn!=null&&S.dn-v.dn>1;v.leg=S.leg;v.dn=S.dn;onLeg(from,jump)}else v.dn=S.dn;
+  valeTick();surpriseRoll();
+});
+
+// Test hooks for tests/love.mjs, only when the page asked for them.
+if(window.__tourTest)window.__k3={castOfK,castKey,youngK,shieldK,romOk,schedOf,inTownK,personCard,tokFill,descText,LR,gateOk,limitNow,choiceKind,
+  heartOkK,spAdd,jlAdd,setSt,claimsK,leakChance,leakRolls,confront,outcome,contactDay,jlDay,sparkDay,ledger,playHome,homeKind,waitCheck,ultStart,
+  strayDay,betrayDay,betrayers,promDay,valeTick,breach,valePost,sparkTell,onLeg,surpriseRoll,LV};
+// ---------- the road ----------
+// Joined into tour.js at //@road (docs/tour/tech.md 1.3, 4.4; GDD 4.3, 4.4, 5.4). The calendar comes from tour.json's legs;
+// this file moves the player from one leg to the next and keeps the right packs in memory while it does.
+//
+// A trip (S.trip, saved, so a reload picks it up where it stopped) runs in this order:
+//   who     "Who drives you to the airport?" on a Miami home leg (spark +5 and bond +3 to the one asked, jealousy +5 to
+//           anyone else with a claim on you);
+//   choose  for a road leg, freight or a rental ski (where the leg offers one) and the lodging tier, each with its cost;
+//   bill    freight or rental, lodging for the leg's nights, the entry and Bay 7's rent for the leg, charged once;
+//   fly     the flight (the gate and plane sets), or the road in the truck cab on a US road trip, with the bill on top;
+//   gap     the weeks between legs: one panel (the leg's gap text), then "Who did you call most?" (bond +5, spark +3);
+//           living costs for the weeks, heat decay for the days, the gap hooks; every contact clock restarts on arrival;
+//   in      packOut the town you leave, packIn the next one, commit the leg change, then the arrival.
+// Travel only completes once the next pack is in memory. A Miami leg's depart seam plays who to fly inside its slot;
+// a race leg's trip starts when its last day is over. A home leg whose departure falls weeks after its last day (L2:
+// Noche Buena, then the flight on 10 Jan) plays the gap first, then jumps to the depart slot (GDD 4.3).
+//
+// What stays loaded (tech 4.4): tour.json, tr, mia and epi.json always; the current town; a follower (pp.trav) and anyone
+// holding a "see you at Havasu" promise (hv_<id>) keep their record, lines and pictures all season, wherever their own pack
+// went. At the last race leg and at the epilogue every visited pack is guest-loaded: its people, lines and places, without
+// touching the town tables, so a <c>:<place> backdrop and a heart from an earlier town still work.
+//
+// Hooks this file fills: HOOK.legCheck, HOOK.packIn, HOOK.resolve, HOOK.bg (new: a panel backdrop as a place or a set,
+// with its pictures, for the cutscene player and photo.js), HOOK.pay (new: a charge, for money.js to take over), SEAM.depart,
+// FX.fly, EV.trip, EV.flyin, EV.depart and EV.gap. GAP_HOOKS lets a package advance its own clocks across a gap.
+
+const ALWAYS=["tr","mia","epi"];
+const TRIP=["who","choose","bill","fly","gap","in"];
+const GAP_HOOKS=[];
+// The page reload, kept in a table so the tests can watch it.
+const RD={reload:()=>location.reload()};
+let SEAMDONE=null;
+
+// ---------- the calendar ----------
+const legById=id=>legs().find(g=>g.id===id)||null;
+const nextLeg=(g=leg())=>{const i=legs().indexOf(g);return i>=0?legs()[i+1]||null:null};
+const finale=()=>legs().filter(g=>g.kind==="race").slice(-1)[0]||null;
+const lateLeg=(g=leg())=>!!g&&(g===finale()||g.kind==="epi");
+const roadLeg=g=>!!g&&g.kind==="race"&&g.c!=="mia";
+// The depart seam of a leg, as {dn, slot, key}, or null. A leg's own depart moves it (clock.js seamsOf).
+function departOf(g){
+  const s=seamsOf(g).find(x=>x.v==="depart"||x.v==="!depart");if(!s)return null;
+  return {dn:legStart(g)+s.wd-1,slot:s.slot,key:slotKey(g,s.wd,s.slot)};
+}
+// Days spent off the calendar between two legs (the gap), counted from the day after the last one in town.
+const gapDays=(g,n,from)=>Math.max(0,legStart(n)-(from!=null?from:legEndDn(g)+1));
+const COST=()=>((T&&T.rules)||{}).costs||{};
+const isCarib=c=>c==="cay"||/cayman|bahamas|jamaica|caribbean|barbados|aruba/i.test(((PK[c]&&PK[c].city)||{}).country||"");
+// How you get from one town to the next (GDD 4.4, 5.1): between two US towns (Miami counts) the hauler is driven, so
+// Daytona, the home round and Havasu are reached by truck and Daytona to Miami is too; Olbia to Győr is the ferry and the
+// road. MODES names the pairs that are neither flown nor in the US; everything else is a flight.
+const MODES={"olb>gyr":"ferry"};
+const usC=c=>c==="mia"||isUS(c);
+const modeOf=(g,n)=>!g||!n?"fly":MODES[g.c+">"+n.c]||(g.c!==n.c&&usC(g.c)&&usC(n.c)?"truck":"fly");
+const byRoad=(g,n)=>modeOf(g,n)!=="fly";
+
+// ---------- packs ----------
+// A pack from packs/<c>.json with its build hash. The service worker answers that request offline; if nothing answers, the
+// cache is asked directly (ignoring the ?v=). A pack whose v is not the build's (an old copy served from a stale cache)
+// reloads the page, once per build: the new worker then serves the new files.
+const STAMP=PACKV?Object.values(PACKV).join(""):"";
+function verCheck(c,b){
+  const want=PACKV&&PACKV[c];if(!want||!b||b.v===want)return true;
+  let done=null;try{done=sessionStorage.getItem("tour.reload")}catch(e){}
+  if(done===STAMP)return false;
+  try{sessionStorage.setItem("tour.reload",STAMP)}catch(e){}
+  RD.reload();return false;
+}
+async function fetchPack(c){
+  const v=PACKV&&PACKV[c];let b=null;
+  try{const res=await fetch("packs/"+c+".json"+(v?"?v="+v:""));if(res&&res.ok)b=await res.json()}catch(e){}
+  if(!b&&typeof caches!=="undefined")try{const res=await caches.match("packs/"+c+".json",{ignoreSearch:true});if(res)b=await res.json()}catch(e){}
+  if(!b)throw new Error("pack "+c+" could not be loaded");
+  verCheck(c,b);
+  return b;
+}
+// The current town: its people join P, its tables become the town's (town() in tour.js), S.at goes where you stay.
+// With {guest:true} only its people, lines and places come in, and the town tables stay as they are.
+async function packIn(c,o={}){
+  for(const x of ALWAYS)if(!PK[x])try{packAdd(x,await fetchPack(x))}catch(e){}
+  else verCheck(x,PK[x]);
+  if(!PK[c])packAdd(c,await fetchPack(c));else verCheck(c,PK[c]);
+  if(o.guest){GUEST.add(c);return PK[c]}
+  town(c);
+  await keptIn();
+  if(S&&lateLeg())await guestAll();
+  // After a reload in the middle of a trip, the trip carries on once the story is on screen.
+  if(S&&S.trip&&!READY&&!S.pend.includes("trip"))S.pend.unshift("trip");
+  return PK[c];
+}
+const GUEST=new Set();
+async function guestAll(){
+  for(const c of S.visited)if(c!=="tr"&&c!=="mia"&&!PK[c])try{packAdd(c,await fetchPack(c));GUEST.add(c)}catch(e){}
+}
+// Who a town keeps when you leave it: a follower and anyone holding hv_<id>. S.hv follows the flags, so a heart's beat
+// only has to set the flag.
+function hvSync(){for(const f in S.f){const m=/^hv_(\w+)$/.exec(f);if(m&&!S.hv.includes(m[1]))S.hv.push(m[1])}}
+const keeper=k=>!!S.pp[k]&&(!!S.pp[k].trav||S.hv.includes(k));
+function keepersOf(c){hvSync();return Object.keys(P).filter(k=>P[k].c===c&&keeper(k))}
+// Every picture key a person needs: their portraits and kits from the pack, and every panel of their lines.
+const KEYRE=/^[a-z]{2,3}-[a-z0-9-]{1,21}$/;
+function keysIn(o,out,inArt){
+  if(!o||typeof o!=="object")return out;
+  for(const [k,v] of Object.entries(o)){
+    if(typeof v==="string"){if((inArt||k==="pic"||k==="alt"||k==="key")&&KEYRE.test(v))out.add(v)}
+    else if(v&&typeof v==="object")keysIn(v,out,inArt||k==="art"||k==="kits"||k==="pic"||k==="alt")}
+  return out;
+}
+function keepKeys(ids,c){
+  const out=new Set(),a=(PK[c]&&PK[c].art)||{};
+  for(const k of ids){keysIn({art:[a.people&&a.people[k],a.kits&&a.kits[k],P[k]&&P[k].art]},out);keysIn(LN[k],out)}
+  keysIn(EPI,out);
+  return [...out];
+}
+// Leaving a town: its people go (their saved records stay), except the keepers, who carry their pictures with them in
+// P[k].art. The service worker is told to drop the town's cached pictures except the ones listed (sw.js).
+function packOut(c){
+  if(!c||c==="tr"||c==="mia"||c==="epi"||!PK[c])return [];
+  const keep=keepersOf(c),a=PK[c].art||{},keys=keepKeys(keep,c);
+  for(const k of keep){P[k]=Object.assign({},P[k],{art:{people:a.people&&a.people[k],kits:a.kits&&a.kits[k]}});(S.kept||(S.kept={}))[k]=c}
+  packDrop(c,keep);GUEST.delete(c);
+  prune(c,keys);
+  return keys;
+}
+function prune(c,keep){
+  try{const sw=navigator.serviceWorker;if(sw&&sw.controller)sw.controller.postMessage({prune:c,keep})}catch(e){}
+}
+// After a reload the keepers' own packs are not in memory: each is fetched and only the keeper is taken from it.
+async function keptIn(){
+  if(!S)return;
+  const want={};
+  for(const [k,c] of Object.entries(S.kept||{}))if(keeper(k)&&!P[k]&&!PK[c])(want[c]||(want[c]=[])).push(k);
+  for(const [c,ids] of Object.entries(want))try{
+    const b=await fetchPack(c),a=b.art||{};
+    for(const k of ids)if(b.people&&b.people[k]){P[k]=Object.assign({},b.people[k],{id:k,c,art:{people:a.people&&a.people[k],kits:a.kits&&a.kits[k]}});LN[k]=(b.lines||{})[k]||{}}
+  }catch(e){}
+  index();
+}
+
+// ---------- places ----------
+// A reference to a place in the current town, as a place id (for presence, moving and conditions): a place id,
+// "<c>:<place>" in this town, "@role", "@shop" (Bay 7 in Miami; abroad the box and in the US the hauler, which both stand
+// at the venue, S17), or a travel set (lodging sets are the town's lodging; the paddock's sets are at the venue). The gate,
+// the plane and the truck cab are nowhere in town.
+function resolve(x){
+  if(!x||typeof x!=="string")return null;
+  if(L[x])return x;
+  const m=/^([a-z]{2,3}):(.+)$/.exec(x);
+  if(m)return m[1]===S.c&&L[m[2]]?m[2]:null;
+  if(x==="@shop")return S.c==="mia"&&L.bay7?"bay7":venue()||placeOf("work")||null;
+  if(x[0]==="@"){const role=x.slice(1);return (role==="pits"?venue():placeOf(role))||null}
+  if(["crewmotel","teamhotel","niceplace"].includes(x))return Object.keys(L).find(id=>L[id].lodge===x)||placeOf("stay")||null;
+  if(x==="hallway")return placeOf("stay")||null;
+  if(["box","hauler","techbay","meeting","pontoon","medtent"].includes(x))return venue()||null;
+  return null;
+}
+// What @shop is on this leg (S17): bay7 in Miami, the hauler on a US road leg, the box abroad.
+const shopOf=(g=leg())=>!g||g.c==="mia"?"bay7":isUS(g.c)?"hauler":"box";
+// A panel's backdrop, for drawing it: {kind:"place", c, id, n, pic} with the place's pictures from its pack (a guest pack
+// included), {kind:"set", c:"tr", id, n, pic}, {kind:"black"}, or null.
+function bg(x){
+  if(!x||typeof x!=="string")return null;
+  if(x==="black")return {kind:"black"};
+  const place=(c,id)=>{const b=PK[c],pl=b&&b.city&&b.city.places&&b.city.places[id];
+    return pl?{kind:"place",c,id,n:pl.n||id,pic:((b.art||{}).places||{})[id]||{}}:null};
+  const set=id=>{const s=SETS[id]||((PK.tr||{}).sets||{})[id];
+    return s||arr(T&&T.sets).includes(id)?{kind:"set",c:"tr",id,n:(s&&s.n)||id,pic:(((PK.tr||{}).art||{}).sets||{})[id]||{}}:null};
+  if(x==="@shop"){const s=shopOf();return s==="bay7"?place("mia","bay7"):set(s)}
+  const m=/^([a-z]{2,3}):(.+)$/.exec(x);
+  if(m)return place(m[1],m[2]);
+  if(x[0]==="@"){const id=resolve(x);return id?place(S.c,id):null}
+  if(L[x])return place(S.c,x);
+  return set(x);
+}
+
+// ---------- money ----------
+// A charge in clean money. What cannot be paid goes on credit (Bay 7's rent to bay7Due, the rest to credit), so travel is
+// always possible (GDD 5.1: Rory drives to Havasu on credit if he must). money.js may replace HOOK.pay.
+function pay0(n,what){
+  n=Math.round(n||0);if(n<=0)return 0;
+  const p=Math.min(S.cash,n),rest=n-p;S.cash-=p;
+  if(rest){if(what==="bay7")S.bay7Due=(S.bay7Due||0)+rest;else S.credit=(S.credit||0)+rest;log(what+": "+$$(rest)+" on credit.")}
+  return n;
+}
+HOOK.pay=(n,what)=>pay0(n,what);
+
+// ---------- the trip ----------
+// Up to four people for a question: met, not done with you, in P; those with a claim first, then by bond.
+const asks=pred=>Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&stage(k)>=0&&pred(k))
+  .sort((a,b)=>(claimOf(b)-claimOf(a))||(pp(b).b-pp(a).b)).slice(0,4);
+const stayAt=()=>placeOf("stay")||S.at;
+function stepTo(st){S.trip.st=st;save();trip()}
+function trip(){
+  const t=S.trip;if(!t)return;
+  const g=legById(t.g),n=legById(t.n);
+  if(!g||!n){S.trip=null;return}
+  ({who:tripWho,choose:tripChoose,bill:tripBill,fly:tripFly,gap:tripGap,in:tripIn}[t.st]||tripIn)(g,n,t);
+}
+function tripWho(g,n){
+  const ks=g.kind==="home"&&g.c==="mia"&&!byRoad(g,n)?asks(k=>(P[k].c==="mia"||P[k].c==="tr")&&HOOK.inTown(k)):[];
+  if(!ks.length)return stepTo("choose");
+  const ask=k=>()=>{fxDo(k,{sp:5,b:3});for(const o of claims())if(o!==k&&P[o])fxDo(o,{jl:5});S.trip.drv=k;log(P[k].n+" drives you to the airport.");stepTo("choose")};
+  cut("Who drives you to the airport?",[{bg:stayAt(),who:[],cap:"The bags are by the door."}],
+    [...ks.map(k=>[P[k].n,ask(k)]),["Get a cab",()=>stepTo("choose")]],{src:"road:who"});
+}
+function tripChoose(g,n,t){
+  if(!roadLeg(n)){t.lodge=arr(n.lodge)[0]||"home";return stepTo("bill")}
+  const nights=n.days||7,LO=(T.lodging||{});
+  const lodge=()=>{
+    const tiers=arr(n.lodge).filter(x=>LO[x]);
+    if(tiers.length<2){t.lodge=tiers[0]||arr(n.lodge)[0]||"crewmotel";return stepTo("bill")}
+    const low=Math.min(...tiers.map(x=>LO[x].night||0));
+    cut("Where do you stay?",[{bg:"teamhotel",who:[],cap:nights+" nights in "+(((PK[n.c]||{}).city||{}).n||n.c)+"."}],
+      tiers.map(x=>{const c=(LO[x].night||0)*nights;return [LODGE[x]+" · "+$$(LO[x].night||0)+" a night · "+$$(c),()=>{t.lodge=x;stepTo("bill")},c>S.cash&&(LO[x].night||0)>low]}),{src:"road:lodge"});
+  };
+  if(n.rental&&!t.fr)return cut("Freight or a rental?",[{bg:"@shop",who:[],cap:"Ship your own ski, or rent one there (turning a touch worse until Wrench 3)."}],
+    [["Ship your ski · "+$$(n.freight||0),()=>{t.fr="freight";lodge()}],["Rent a ski there · "+$$(n.rental),()=>{t.fr="rental";lodge()}]],{src:"road:freight"});
+  t.fr=t.fr||"freight";lodge();
+}
+const LODGE={crewmotel:"The crew motel",teamhotel:"The team hotel",niceplace:"The nice place",hauler:"The hauler",home:"Home"};
+// The bill for the next leg, charged once (t.paid) even if the page is reloaded before boarding.
+function billOf(g,n,t){
+  const C=COST(),LO=(T.lodging||{}),out=[];
+  if(n.kind==="race"){const f=t.fr==="rental"?n.rental:n.freight;if(f)out.push([t.fr==="rental"?"Rental ski":"Freight and tickets",f,"freight"])}
+  const lo=LO[t.lodge];if(roadLeg(n)&&lo&&lo.night)out.push([LODGE[t.lodge]+", "+(n.days||7)+" nights",lo.night*(n.days||7),"lodging"]);
+  if(n.kind==="race"&&C.entry)out.push(["Entry",C.entry,"entry"]);
+  if(C.bay7)out.push(["Bay 7 for the leg",C.bay7,"bay7"]);
+  return out;
+}
+function tripBill(g,n,t){
+  const items=billOf(g,n,t);
+  if(!t.paid){for(const [,c,w] of items)HOOK.pay(c,w);t.paid=1}
+  t.bill=items.map(([w,c])=>w+" "+$$(c)).join(" · ");
+  stepTo("fly");
+}
+function tripFly(g,n,t){
+  const mode=modeOf(g,n),road=mode!=="fly",seam=t.seam&&SEAMDONE;
+  const go=()=>{S.trip.st="gap";pq("depart:"+n.id);
+    if(seam){S.left=g.id;const d=SEAMDONE;SEAMDONE=null;save();d()}else{save();trip()}};
+  const panels=[];
+  if(t.bill)panels.push({kind:"card",cap:t.bill+"."});
+  if(mode==="ferry")panels.push({kind:"card",cap:"The night ferry to the mainland, the ski strapped down below."},{bg:"truckcab",who:[],cap:"Then the road north."});
+  else if(road)panels.push({bg:"truckcab",who:[],cap:"The trailer behind you, the road ahead."});
+  else panels.push({bg:"gate",who:[],cap:"The gate."},{bg:"plane",who:[],cap:"Wheels up."});
+  cut(road?"The road":"The flight",panels,[[road?"Drive":"Board",go]],{src:"road:fly"});
+}
+function tripGap(g,n,t){
+  BUSY=1;
+  const days=t.gapd?0:gapDays(g,n);
+  if(!days)return stepTo("in");
+  gapRun(g,days,()=>{t.gapd=1;stepTo("in")},t);
+}
+// The weeks between legs: living costs, heat decay for each day, the packages' gap hooks, one panel, then the call.
+// What it changes happens once (t.gp), even if the page is reloaded on its panel.
+function gapRun(g,days,then,t){
+  if(!t.gp){t.gp=1;const C=COST();
+    // Whole weeks, to the nearest (at least one), so the charge agrees with the gap's words ("Two weeks." for 16 days).
+    if(C.living)HOOK.pay(Math.max(1,Math.round(days/7))*C.living,"living");
+    const heat=DAY_HOOKS.find(h=>h.name==="heat");if(heat)for(let i=0;i<days;i++)heat.f();
+    for(const h of GAP_HOOKS)h(days);
+    pq("gap:"+g.id);save()}
+  const ks=asks(k=>!S.pp[k].trav);
+  const call=k=>()=>{fxDo(k,{b:5,sp:3});pp(k).cx=S.dn;log("You called "+P[k].n+" most.");then()};
+  const txt=g.gap||days+" days.";
+  cut(txt,[{kind:"card",cap:txt},...(ks.length?[{kind:"phone",who:[],cap:"Who did you call most?"}]:[])],
+    ks.length?[...ks.map(k=>[P[k].n,call(k)]),["Nobody, really",then]]:[["Go on",then]],{src:"road:gap"});
+}
+function tripIn(g,n,t){
+  BUSY=1;t.st="in";save();
+  const from=g.c;
+  if(n.c!==from&&n.kind!=="epi")packOut(from);
+  packIn(n.c).then(()=>arrive(g,n,t),()=>{
+    log("The next town could not be loaded.");
+    modal("No connection","<p>The next town could not be loaded. Try again with a connection.</p>",[["Try again",()=>trip()]],1);
+  });
+}
+async function arrive(g,n,t){
+  S.li=legs().indexOf(n);S.leg=n.id;S.c=n.c;S.dn=Math.max(S.dn,legStart(n));S.sl=0;S.wd=1;S.left="";S.hub=null;PLAY="";
+  S.lodge=t.lodge||arr(n.lodge)[0]||"home";S.rental=t.fr==="rental"?1:0;
+  if(lateLeg(n))await guestAll();
+  S.at=placeOf("stay")||S.at;
+  for(const k of claims())pp(k).cx=S.dn;
+  S.trip=null;BUSY=0;
+  if(n.kind==="epi")S.pend=S.pend.filter(e=>e!=="recap");
+  else{pq("arrive:"+n.id);if(n.c==="mia"&&g.c!=="mia")pq("home")}
+  S.ph=phase();slotHooks();slotStart();render();
+}
+
+// ---------- legCheck ----------
+// Runs after every slot (clock.js slotEnd). A trip under way carries on; a leg whose last day is over starts one, unless
+// its depart seam is still to come: then a departure weeks away is reached through the gap first.
+function legCheck(){
+  const g=leg();if(!g||S.over||BUSY)return;
+  const t=S.trip;
+  if(t){if(t.g!==g.id){S.trip=null}else{if(t.pre)preGap(g,nextLeg(g),departOf(g));else if(!(t.seam&&TRIP.indexOf(t.st)<TRIP.indexOf("gap")))trip();return}}
+  const n=nextLeg(g);
+  // The End of the Dock is the season's last scene (GDD 4.5, tech 2.2): once it has played, the story cuts straight to the
+  // epilogue, with no flight, no charges, no gap question, and no slot or day hooks in between.
+  const ed=seamsOf(g).find(x=>x.v==="!enddock");
+  if(ed&&S.bt[slotKey(g,ed.wd,ed.slot)]!=null&&n&&n.kind==="epi"){S.trip={g:g.id,n:n.id,st:"in",epi:1};BUSY=1;return trip()}
+  if(S.dn<=legEndDn(g))return;
+  const d=departOf(g);
+  if(d&&S.bt[d.key]==null&&S.dn<=d.dn){
+    if(S.dn<d.dn&&n){S.trip={g:g.id,n:n.id,st:"who",seam:1,gapd:1,pre:1};preGap(g,n,d)}
+    return;
+  }
+  if(!n){S.over=S.over||"season";return}
+  // The epilogue is a plain cut (its content is epi.js's): no flight, no bill, no gap question.
+  S.trip=n.kind==="epi"?{g:g.id,n:n.id,st:"in",epi:1}:{g:g.id,n:n.id,st:"who"};BUSY=1;trip();
+}
+// L2: the gap comes before the departure; then the clock jumps to the depart slot and the seam plays there.
+function preGap(g,n,d){
+  const t=S.trip;if(!n||!d){t.pre=0;return}
+  BUSY=1;
+  gapRun(g,Math.max(0,d.dn-S.dn),()=>{t.pre=0;BUSY=0;S.dn=Math.max(S.dn,d.dn);S.sl=Math.max(0,slotIdx(d.slot));S.wd=wdNow();
+    S.ph=phase();slotHooks();slotStart();render()},t);
+}
+// The depart seam on a Miami leg: who drives you, the choices, the bill and the flight, all inside its slot; the gap and
+// the arrival follow when the slot ends (legCheck).
+SEAM.depart=o=>{
+  const g=o.g,n=nextLeg(g);
+  if(!n)return o.done();
+  if(!S.trip||S.trip.g!==g.id)S.trip={g:g.id,n:n.id,st:"who",seam:1};
+  S.trip.seam=1;
+  if(TRIP.indexOf(S.trip.st)>=TRIP.indexOf("gap")){S.left=g.id;return o.done()}
+  SEAMDONE=o.done;trip();
+};
+EV.trip=()=>legCheck();
+EV.depart=()=>evFire("travel");
+EV.gap=()=>evFire("gap");
+
+// ---------- fly-outs ----------
+// fly:"now" or "next": k flies out to this race leg or the next one, on a ticket priced by where it is (domestic,
+// Caribbean or far), arriving Thursday evening (wd4, S5). Meeting them at arrivals is a promise for that evening.
+function flyOut(k,v){
+  if(!P[k])return null;
+  // Arrivals are Thursday evening: a booking for this leg after that is for the next race leg instead, and with none left
+  // it is refused, so no promise is ever made that is already overdue.
+  const eve=Math.max(0,slotIdx("e")),n4=SL().length,late=x=>now()>(legStart(x)+3)*n4+eve;
+  let i=v==="now"&&leg()&&leg().kind==="race"&&!late(leg())?S.li:legs().findIndex((x,j)=>j>S.li&&x.kind==="race"&&!late(x));
+  const g=legs()[i];
+  if(!g){log(P[k].n+" can't fly out: there is no race left to fly to.");return null}
+  const C=COST().flyout||{},cls=g.c==="mia"||isUS(g.c)?"dom":isCarib(g.c)?"car":"far";
+  HOOK.pay(C[cls]||0,"ticket");
+  const from=Math.max(S.dn,legStart(g)+3);
+  S.fly[k]={leg:g.id,from,to:legEndDn(g),cls};
+  S.prom=S.prom.filter(p=>p.id!=="fly:"+k);
+  S.prom.push({id:"fly:"+k,k,at:null,due:from*n4+eve,what:"to meet "+P[k].n+" at arrivals"});
+  log(P[k].n+" flies out to "+(((PK[g.c]||{}).city||{}).n||g.c)+".");
+  return S.fly[k];
+}
+FX.fly=(v,k)=>{flyOut(k,v)};
+slotHook(4,"flyin",()=>{for(const [k,f] of Object.entries(S.fly))if(f.leg===S.leg&&S.dn===f.from&&slotId(S.sl)==="e"&&!f.met)pq("flyin:"+k)});
+EV.flyin=k=>{
+  const f=S.fly[k];if(!f||!P[k]||f.met)return;
+  cut("Arrivals",[{bg:"gate",who:[[k,"up"]],cap:P[k].n+" comes through the doors."}],
+    [["Meet "+P[k].n,()=>{f.met=1;promiseKept("fly:"+k);if(S.pp[k])pp(k).cx=S.dn}],["Let them find their own way",()=>{f.met=1}]],{src:"flyin:"+k,k});
+};
+
+HOOK.legCheck=()=>legCheck();
+HOOK.packIn=(c,o)=>packIn(c,o);
+HOOK.resolve=x=>resolve(x);
+HOOK.bg=x=>bg(x);
+
+// Test hooks for tests/packs.mjs, only when the page asked for them.
+if(window.__tourTest)window.__tourRoad={packIn,packOut,guestAll,fetchPack,keepKeys,keepersOf,resolve,bg,shopOf,legCheck,flyOut,billOf,
+  departOf,gapDays,modeOf,RD,GUEST,GAP_HOOKS,trip:()=>trip(),busy:()=>BUSY};
 //@race (K5)
 //@rivals (K5)
 //@money (K6)
