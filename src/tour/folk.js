@@ -400,7 +400,9 @@ function seenB(b){const x=S.bt[b.id];if(x==null||b.once===false)return false;
   return b.rep==="day"?x.d===S.dn:b.rep==="leg"?x.l===S.leg:true}
 const markB=id=>{S.bt[id]={d:S.dn,l:S.leg}};
 const timeOk=b=>(b.leg==null||legIn(b.leg))&&(b.wd==null||inr(wdNow(),b.wd))&&(b.slot==null||inr(slotId(S.sl),b.slot));
-const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,b.when);
+// o.rolled: the beat was already picked with its when (a chance rolled once there), so chance is not rolled again.
+const noChance=w=>{if(!w||w.chance==null)return w;const x=Object.assign({},w);delete x.chance;return x};
+const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,o.rolled?noChance(b.when):b.when);
 // A var group plays one member: the first by pri (highest first), then file order, whose when holds. Once one has played
 // the whole group is done. A group gate (vgate, the same when on every member that carries one) is read first: when it
 // fails no member plays and the slot is free. stat ignores it, as it ignores every condition.
@@ -458,7 +460,7 @@ function cueChain(ids,fin){
   // A cue may name a var group (its name) or any member: the whole group resolves, and the first passing member by pri plays.
   const g=BEAT[id]&&BEAT[id].var||(VARS[id]?id:null);
   const b=g?varPick(g,{any:1}):BEAT[id];
-  if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
+  if(b&&!b.in&&beatLive(b,{any:1,rolled:!!g}))playBeat(b,{done:rest});else rest();
 }
 // The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
 // from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims).
