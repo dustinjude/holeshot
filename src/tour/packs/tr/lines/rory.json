@@ -1,0 +1,2003 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Morning, boss. Ski's fueled. Coffee's yours if you're quick.",
+    "Look who's up. Plugs, pump, trim: done. You're welcome.",
+    "Wind's down to eight knots. Good day to be you.",
+    {
+     "x": "Drink water. All of it. That's an order from your crew chief.",
+     "when": {
+      "c": "doh"
+     }
+    }
+   ],
+   "flat": [
+    "Boss.",
+    "Pump's out. Don't step on the pump.",
+    "Two minutes. I'm torquing something.",
+    {
+     "x": "Rent on the shop is paid till the fifteenth. Mostly.",
+     "at": "mia:bay7"
+    }
+   ],
+   "down": [
+    "Not a great day for the ski. Not a great one for me either.",
+    "Leave the wrench. I've got it.",
+    "Long night. The pump and I had words."
+   ],
+   "cold": [
+    "Ski's ready.",
+    "Need something?",
+    "Plugs are new. That's all I've got."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey, {mynum}. Ski's breathing easy. So am I.",
+    "Boss! I found the ten-millimeter socket. The lost one. Celebrate with me.",
+    "Glass this morning. Flat as a church floor. Go.",
+    {
+     "x": "Hands are steady. See? You can stop checking.",
+     "when": {
+      "flag": "rory_doha_hosp"
+     }
+    }
+   ],
+   "flat": [
+    "Morning. Trim's two clicks down. Don't touch it.",
+    "Grab the other end of this. No, the other other end.",
+    "Swell's building from the east. We want the nose down.",
+    {
+     "x": "Freight's paid. I'm still not asking.",
+     "when": {
+      "flag": "rory_knows_boyd"
+     }
+    }
+   ],
+   "down": [
+    "Pump's eating impellers. I'm eating crackers. Neither of us is happy.",
+    "Bad water today. Bad sleep last night. Same cause.",
+    "Give me an hour. I'll be funny again in an hour."
+   ],
+   "cold": [
+    "Ski's on the stand. Go look.",
+    "Torque specs are on the clipboard.",
+    "I'm busy. The ski isn't. Talk to the ski."
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. I saved you the good stool.",
+    "{mynum}! Clean lap in practice. I told the ski good job. Out loud.",
+    "Changed your plugs. And your grips. And the thing you didn't notice.",
+    {
+     "x": "Coffee and fuel. Smells like home in here.",
+     "at": "hauler"
+    }
+   ],
+   "flat": [
+    "Boss. Fuel, fluids, practice, food. In that order.",
+    "Wind backs south by noon. Launch early, come in early.",
+    "Hold this. Don't ask what it is. Hold it.",
+    {
+     "x": "Container's cooler than outside. By one degree. Luxury.",
+     "at": "box"
+    }
+   ],
+   "down": [
+    "Rough night. The ski slept fine. I didn't. Coffee?",
+    "Not much to say. Plenty to do. Grab a rag.",
+    "My knee says rain by four. My knee's never wrong."
+   ],
+   "cold": [
+    "Ski's done.",
+    "It's on the clipboard.",
+    "Not now. I'm working."
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are. Coffee's on the cooler. It's even hot.",
+    "Boss. I did your plugs, your pump and your laundry. One was an accident.",
+    "Easy, sweetheart. That's the ski. You, I'd just say good morning.",
+    "Flat glass, no wind. I ordered it special.",
+    "{mynum}. Best-looking ski in the paddock. Rider's fine too.",
+    {
+     "x": "Two coffees from the window. Mine's mine. This one's yours.",
+     "at": "mia:window"
+    },
+    {
+     "x": "Northwake's tent is two rows over. I'm allowed to wave.",
+     "when": {
+      "flag": "rory_northwake"
+     }
+    },
+    {
+     "x": "Two names on the door. I check every morning. Still there.",
+     "when": {
+      "flag": "rory_partner"
+     }
+    }
+   ],
+   "flat": [
+    "Morning. Ski's ready. I'm almost ready. Coffee's ready.",
+    "Hey. Wind's light, water's honest. Your call on the nose.",
+    "Sit. I'll walk you through the setup. Or just sit.",
+    "Fuel's topped. Fluids are good. You look tired. Sit.",
+    "Boss. I need you for one minute. Hold the light.",
+    {
+     "x": "Ramp's down. Mind the ramp. I mean it this time.",
+     "at": "hauler"
+    },
+    {
+     "x": "Freight's paid. I said I wouldn't ask. I'm keeping that.",
+     "when": {
+      "flag": "rory_knows_boyd"
+     }
+    }
+   ],
+   "down": [
+    "Bad day. Not yours. Mine. Hand me that rag.",
+    "Talk later? I'm halfway into a pump and halfway into a mood.",
+    "Sit with me a minute. Don't say anything. Just sit."
+   ],
+   "cold": [
+    "Ski's ready.",
+    "Need a part, or need a fight? I've got one of those.",
+    "Whatever it is, it can wait till after practice."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Ski's fueled. I signed the sheet. You can check it.",
+    "Practice went fine. Lap times are on the board.",
+    "Pump's new. Receipt's in the folder."
+   ],
+   "flat": [
+    "Torque specs are on the clipboard. Read them.",
+    "Fifteen percent. Same as always. Nothing else changed.",
+    "It's ready."
+   ],
+   "down": [
+    "Not today.",
+    "I'll have it done. Don't hover.",
+    "Go. I've got it. I always have it."
+   ],
+   "cold": [
+    "Ski's on the stand.",
+    "Part four-one-seven. On order.",
+    "Your holder meets you on the pontoon."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "rory_c_ski",
+   "ask": "Ask Rory how the ski's running",
+   "st": 0,
+   "line": "Pump's honest. Plugs are new. The hull's got a ding I'm calling a feature.",
+   "opts": [
+    {
+     "t": "\"Is it ready?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Ready since five. I was talking to it.\""
+    },
+    {
+     "t": "\"A feature?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "sp": 1
+     },
+     "r": "\"Makes it faster in your head. That's half of racing.\""
+    },
+    {
+     "t": "\"Just tell me it'll finish.\"",
+     "tone": "cool",
+     "fx": {
+      "t": 1
+     },
+     "r": "Rory hands you the clipboard instead of an answer."
+    }
+   ]
+  },
+  {
+   "id": "rory_c_boyd",
+   "ask": "Ask Rory about Boyd's freight",
+   "st": 0,
+   "when": {
+    "flag": "rory_knows_boyd"
+   },
+   "line": "I said I'm not asking. I'm still not asking. Ask me again in a year.",
+   "opts": [
+    {
+     "t": "\"Thank you.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Maybe you should ask.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": -2
+     },
+     "r": "\"I know what I'd hear. That's why I don't.\""
+    }
+   ]
+  },
+  {
+   "id": "rory_c_sleep",
+   "ask": "Ask why Rory sleeps with the ski",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Somebody has to hear it breathe. Also, the loft couch is worse.",
+   "opts": [
+    {
+     "t": "\"That's not the real reason.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "1999. Rory's father left a boat alone one night. By morning, no boat, no farm stand."
+    },
+    {
+     "t": "\"Does it snore?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Like a freight train. I sleep great.\""
+    },
+    {
+     "t": "Leave it",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "rory_c_knee",
+   "ask": "Ask Rory about the knee",
+   "st": 1,
+   "when": {
+    "t": 50
+   },
+   "line": "A regional on the big lake. Leading into turn one. Somebody's bow found my knee.",
+   "opts": [
+    {
+     "t": "\"Who?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Doesn't matter. The hospital bills know my name, not theirs.\""
+    },
+    {
+     "t": "\"Does it still hurt?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"When it rains. And when you go wide in turn one.\""
+    },
+    {
+     "t": "Let it be",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "rory_c_season",
+   "ask": "Ask what Rory makes of your season",
+   "st": 2,
+   "line": "You're braking later. I'm buying more pads. That's my whole review.",
+   "opts": [
+    {
+     "t": "\"Say something nice.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     },
+     "r": "Rory thinks hard. \"Your pump is lovely.\""
+    },
+    {
+     "t": "\"Grade yourself, then.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "sp": 1
+     },
+     "r": "\"A-minus. The minus is for the coffee.\""
+    },
+    {
+     "t": "\"I'm carrying this team.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -1
+     },
+     "r": "\"Sure. I'll carry the ski, then. Up the ramp. Alone.\""
+    }
+   ]
+  },
+  {
+   "id": "rory_c_factory",
+   "ask": "Ask why Rory never went factory",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
+   "line": "Northwake asked once. I was twenty-five. My father's stand needed hands.",
+   "opts": [
+    {
+     "t": "\"Would you go now?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"I'm not choosing wrong twice. That's all I'll say.\""
+    },
+    {
+     "t": "\"Their loss.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_c_sorry",
+   "ask": "Say you're sorry, and mean it",
+   "st": -1,
+   "line": "Sorry's a word. Bring the ski by at seven and hold the light.",
+   "opts": [
+    {
+     "t": "Be there at seven",
+     "tone": "honest",
+     "fx": {
+      "t": 6
+     },
+     "r": "An hour holding the light. Rory says four words. Two are \"other side\"."
+    },
+    {
+     "t": "\"Can't we just talk?\"",
+     "fx": {
+      "t": 1
+     },
+     "r": "\"We are talking. This is me, talking.\""
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Okay. I'm listening. The wrench is down. That's how you know."
+   ],
+   "flat": [
+    "Go on. I'm under the hood. My ears aren't."
+   ],
+   "down": [
+    "Talk. I'll keep my hands busy, if that's all right."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. Okay. That one goes on the clipboard."
+   ],
+   "flat": [
+    "Funny. Funnier if you held this while you said it."
+   ],
+   "down": [
+    "Tomorrow that's funny. Today it's close."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Keep that up and I'm charging twenty percent."
+   ],
+   "flat": [
+    "Was that a line? Lines go on the hull, boss."
+   ],
+   "down": [
+    "Not today. Ask me when the pump's in."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "I'm getting that framed.",
+   {
+    "x": "Ahead of Camille, on Camille's water. Getting that framed twice.",
+    "when": {
+     "ahead": "camille"
+    }
+   }
+  ],
+  "pod": [
+   "Good. Now the claim.",
+   {
+    "x": "Good. Claim's filed. I did it while you were spraying people.",
+    "when": {
+     "t": 60
+    }
+   }
+  ],
+  "pts": [
+   "Points pay the freight.",
+   {
+    "x": "That last lap was a lie. Want to tell me?",
+    "when": {
+     "throw": [
+      "ok",
+      "obvious",
+      "outside"
+     ]
+    }
+   }
+  ],
+  "back": [
+   "My fault or yours? Let's find out.",
+   {
+    "x": "That last lap was a lie. Want to tell me?",
+    "when": {
+     "throw": [
+      "ok",
+      "obvious",
+      "outside"
+     ]
+    }
+   }
+  ],
+  "dnf": [
+   "Go eat. I've got the ski. We'll find what broke.",
+   {
+    "x": "Shower. Eat. Sleep. I'll have it in pieces by midnight.",
+    "when": {
+     "b": 35
+    }
+   }
+  ],
+  "crash": [
+   "Medic says you're fine. I told the medic I'll decide that.",
+   {
+    "x": "Look at me. Both eyes. Okay. Okay. Sit down.",
+    "when": {
+     "b": 60
+    }
+   }
+  ]
+ },
+ "epi": [
+  {
+   "when": {
+    "side": [
+     "boyd",
+     "default"
+    ],
+    "tx": 40
+   },
+   "x": "Keys are on the seat. Tank's full. I'm flying home.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "Rory drove the hauler to Havasu, handed over the keys and flew home.",
+     "Rory's last invoice is itemised to the cent. There is no note."
+    ]
+   }
+  },
+  {
+   "when": {
+    "rom": [
+     3,
+     5
+    ]
+   },
+   "x": "The loft, the hauler, the container. Same bad coffee.",
+   "card": {
+    "pic": "plugs",
+    "lines": [
+     "Two mugs in the loft over Bay 7 now. The ski still gets the couch.",
+     "Rory changes your plugs every Christmas Eve. A tradition. It's been one year."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "rory_partner"
+   },
+   "x": "Two names on the door. Mine's in marker. For now.",
+   "card": {
+    "pic": "napkin",
+    "lines": [
+     "Both names on Bay 7's door, in marker nobody ever paints over.",
+     "The napkin is framed above the bench. Twenty percent. The coffee ring stays."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "rory_northwake"
+   },
+   "x": "Camille's crew chief. A factory bench. Health cover.",
+   "card": {
+    "pic": "teamcap",
+    "lines": [
+     "Rory runs Camille's ski at Northwake now, salary and all.",
+     "A postcard of a spotless workshop: \"They have a coffee machine. It's worse.\""
+    ]
+   }
+  },
+  {
+   "x": "Sunrise. Two coffees. One of them's yours.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Whatever else the season took, Rory is on the dock at sunrise.",
+     "Two coffees, as always. One of them is yours. It always was."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "rory_heat",
+   "k": "rory",
+   "title": "Eighty-six in the shade",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "a",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory crouched on the stern of a race ski on its trailer in the paddock, hard afternoon glare, headlamp around the neck.",
+     "cap": "Rory hasn't sat down since six. Rory hasn't had a drink of water since nine."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Close on Rory's scarred forearms and shaking hands around a socket wrench on the ski's stern, the paddock white with heat.",
+     "cap": "The wrench keeps missing the bolt. Rory blames the bolt."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory wipes a grey face with the hem of a blank team tee in the paddock, squinting into the glare, unsteady.",
+     "say": [
+      [
+       "rory",
+       "Eighty-six in the shade. There's no shade. Everybody's shaking."
+      ]
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory leans on the ski's trailer in the paddock in the afternoon, one hand flat on the hull, eyes half shut.",
+     "say": [
+      [
+       "rory",
+       "Moto 2's in forty minutes. Get me a local holder. I'll sit for ten."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Race moto 2. Find a local holder",
+     "tone": "honest",
+     "fx": {},
+     "then": [
+      {
+       "bg": "@pits",
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "shot": "Rory sits in the shade of a canopy in the paddock with an ice towel around the neck, giving a thumbs up toward the camera.",
+       "say": [
+        [
+         "rory",
+         "Good. That's what I'd have done. Now go."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Take Rory to the hospital. Forfeit moto 2",
+     "tone": "sweet",
+     "fx": {
+      "forfeit": true,
+      "flag": "rory_doha_hosp",
+      "t": 12,
+      "b": 8
+     },
+     "then": [
+      {
+       "bg": "medtent",
+       "who": [
+        [
+         "rory",
+         "cold"
+        ]
+       ],
+       "shot": "Rory on a cot in a white med tent with a drip in one arm and a cold pack on the neck, glaring at the ceiling.",
+       "say": [
+        [
+         "rory",
+         "A whole moto. You gave away a whole moto for a bag of salt water."
+        ]
+       ]
+      },
+      {
+       "bg": "medtent",
+       "who": [
+        [
+         "rory",
+         "down"
+        ]
+       ],
+       "shot": "Rory on the med tent cot, head turned away from the camera toward the canvas wall, late afternoon light.",
+       "cap": "An hour later, to the canvas wall, very quietly: \"Thanks, boss.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rory_claim",
+   "k": "rory",
+   "title": "Forty minutes",
+   "leg": "R2",
+   "wd": 1,
+   "slot": "m",
+   "in": "pat_claim",
+   "fx": {
+    "b": 3
+   },
+   "scene": [
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory stands on the sand beside a rental ski at the water's edge in the morning, rubbing the back of the neck, sheepish.",
+     "cap": "Rory rented a ski last night. For fun. The first night off in a month."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory points at old scratches along a rental ski's hull on the beach in the morning, face red, the bay bright behind.",
+     "say": [
+      [
+       "rory",
+       "Forty minutes. I looked at the bay. Those scratches are older than the ski."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rory_rig",
+   "k": "rory",
+   "title": "Both hands",
+   "leg": "R4",
+   "ev": "travel",
+   "var": "rory_rig",
+   "pri": 1,
+   "when": {
+    "flag": "rory_knows_boyd"
+   },
+   "scene": [
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory drives a pickup at dawn with both hands on the wheel, an empty interstate ahead, a plain trailer in the side mirror.",
+     "cap": "Five hours north. Rory drives with both hands, ten and two, like a student."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory's eyes on the side mirror of the truck cab in early light, a plain enclosed trailer framed in it.",
+     "cap": "A glance at the mirror every mile. Not for traffic."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory switches off the radio in the truck cab in the morning, jaw set, a gas-station coffee untouched in the cup holder.",
+     "cap": "The radio goes off at the county line. The coffee goes cold."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory glances across the truck cab toward the camera in morning light, both hands still on the wheel.",
+     "say": [
+      [
+       "rory",
+       "I'm driving. I'm still not asking. That's the deal, right?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"It's Boyd's crate. That's all I know.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6
+     },
+     "r": "Rory nods once. Both hands stay on the wheel all the way to Daytona."
+    },
+    {
+     "t": "Say nothing",
+     "fx": {
+      "t": -4
+     },
+     "r": "Ninety miles of nothing. Rory keeps the deal. So do you."
+    }
+   ]
+  },
+  {
+   "id": "rory_rig_road",
+   "k": "rory",
+   "title": "North",
+   "leg": "R4",
+   "ev": "travel",
+   "var": "rory_rig",
+   "scene": [
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory drives a pickup north on an empty interstate at dawn, one wrist on the wheel, grinning, a coffee in the other hand.",
+     "cap": "Five hours north, with nothing in the trailer but your ski and Rory's opinions."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory laughs in the truck cab in morning light, pointing out through the windshield at flat pine country.",
+     "say": [
+      [
+       "rory",
+       "Daytona. Sand you can drive on. Surf that hates you. I love it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the wheel for the last hour",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Make Rory pick the music",
+     "tone": "funny",
+     "fx": {
+      "b": 1,
+      "sp": 1
+     },
+     "r": "Rory picks the same song four times. Says it's a different song."
+    }
+   ]
+  },
+  {
+   "id": "rory_offer_you",
+   "k": "rory",
+   "title": "What column",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "mia:bay7",
+   "when": {
+    "seen": "marisa_offer"
+   },
+   "label": "Rory at the bench",
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory at the workbench of a cinder-block shop in the evening, wiping a clean pump housing with a red rag, not looking up.",
+     "cap": "Rory has wiped that pump housing three times. It was clean the first time."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory glances up at the shop's loft ladder in the evening, rag still moving, a fluorescent tube buzzing overhead.",
+     "say": [
+      [
+       "rory",
+       "I was up in the loft last night. The floor's thin. Marisa talks clear."
+      ]
+     ]
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory counts on oil-stained fingers at the shop bench in the evening, half a smile that doesn't hold.",
+     "say": [
+      [
+       "rory",
+       "Factory ski. Three grand a round. And me, if you pay my fifteen yourself."
+      ]
+     ]
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory sets the rag down on the bench in the evening and finally looks toward the camera, arms folded.",
+     "say": [
+      [
+       "rory",
+       "So. Just tell me what column I'm in, boss."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_northwake"
+       },
+       "say": [
+        [
+         "rory",
+         "You signed. Fine. Now tell me what column I'm in."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_northwake_no"
+       },
+       "say": [
+        [
+         "rory",
+         "You told her no. I heard that too. What column am I in?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You come or I don't go.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 10,
+      "t": 6,
+      "flag": "rory_vouched"
+     }
+    },
+    {
+     "t": "\"It's a business call, Rory.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -6,
+      "flag": "rory_business"
+     }
+    },
+    {
+     "t": "\"Let me think.\"",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "rory_lit",
+   "k": "rory",
+   "title": "The phone",
+   "ev": "between",
+   "once": true,
+   "scene": [
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory argues with a medic in a blank polo inside a white med tent, one hand on the medic's clipboard, light through the canvas.",
+     "cap": "Rory beat the ambulance to the med tent. On that knee. Now Rory is arguing."
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory sits on the edge of a med tent cot holding a phone to one ear, eyes on the camera, jaw tight.",
+     "cap": "Chela on the phone. Then Yanet. Then Hap, who says nothing, loudly."
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory, close, cups a phone in both hands in the med tent, its screen turned away from the camera, listening hard.",
+     "say": [
+      [
+       "rory",
+       "Breathing. Yes. Both eyes. No, Chela, I won't put the medic on."
+      ]
+     ]
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory sits on a folding chair beside the med tent cot, a phone face down on one knee, watching the camera, not blinking.",
+     "cap": "Yanet says it later: {he:rory} held that phone like it was you."
+    }
+   ]
+  },
+  {
+   "id": "rory_storm",
+   "k": "rory",
+   "title": "Rain on the roof",
+   "leg": "R6",
+   "wd": 6,
+   "slot": "n",
+   "at": "box",
+   "label": "Rory in the container",
+   "scene": [
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rain drums on an open steel container at night, Rory on an upturned crate beside the ski, a caged work lamp overhead.",
+     "cap": "Rain on the steel roof like gravel on a tin plate. Moto 2 tomorrow."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory turns a spark plug over in the lamplight inside the container at night, rain sheeting past the open doors.",
+     "say": [
+      [
+       "rory",
+       "Plugs are fine. I checked them twice. I could check them again."
+      ]
+     ]
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory looks at the floor of the container at night, the rag still, the lamp swinging a little in the wind.",
+     "cap": "Six seasons together, and the first time neither of you knows what to say.",
+     "v": [
+      {
+       "when": {
+        "flag": "rory_northwake"
+       },
+       "cap": "Six seasons. One more week, then Northwake. Neither of you says it."
+      }
+     ]
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory looks across the container toward the camera at night, a rag forgotten in one hand, rain bright in the lamplight.",
+     "say": [
+      [
+       "rory",
+       "Say something, boss. Anything. The rain's winning."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Rory.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 30
+     },
+     "fx": {
+      "sp": 15,
+      "rom": 1
+     },
+     "then": [
+      {
+       "kind": "black",
+       "cap": "The lamp clicks off. You sit shoulder to shoulder until the rain gives up."
+      },
+      {
+       "bg": "box",
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "shot": "Rory at the container workshop the next morning, changing plugs, not meeting the lens.",
+       "cap": "Six a.m. Your plugs are changed. Rory won't meet your eye. Rory is grinning."
+      }
+     ]
+    },
+    {
+     "t": "\"Tell me about the one in Tampa.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 6
+     },
+     "r": "Rory laughs until the rain stops. It's a story about a boat. It's always a boat."
+    },
+    {
+     "t": "Go to sleep",
+     "fx": {},
+     "r": "\"Night, boss.\""
+    }
+   ]
+  },
+  {
+   "id": "rory_offer",
+   "k": "rory",
+   "title": "The offer",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "e",
+   "at": "@shop",
+   "arc": "dark",
+   "label": "Marisa at the container",
+   "scene": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "down"
+      ],
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa stands in the open doors of a steel container workshop at evening, headset around her neck, Rory at the bench behind.",
+     "cap": "Marisa doesn't knock on containers. Marisa waits in the door until you look up."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ],
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Marisa, close, reading glasses on her head, speaking past the camera toward the bench in the container at evening.",
+     "say": [
+      [
+       "marisa",
+       "Our crew chief resigned this morning. I won't say why. I need one by Toba."
+      ]
+     ]
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ],
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Marisa holds out a folded sheet of paper toward Rory at the container bench at evening, the ski between them.",
+     "say": [
+      [
+       "marisa",
+       "Salary. Full health cover. A factory budget. You'd start after Győr."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_northwake"
+       },
+       "say": [
+        [
+         "marisa",
+         "You'd be on our payroll, Rory, not your rider's. Start after Győr."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory alone at the container bench at evening, the folded sheet beside the vise, turning a torque wrench over and over.",
+     "say": [
+      [
+       "rory",
+       "She gets her answer after Miami. Unless somebody gives me a reason."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "rory_vouched"
+       },
+       "say": [
+        [
+         "rory",
+         "You told her I come or you don't go. That still true?"
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "rory_business"
+       },
+       "say": [
+        [
+         "rory",
+         "Business call, you said. So I'm making one. After Miami."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Don't go.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 4
+     },
+     "then": [
+      {
+       "bg": "@shop",
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "shot": "Rory, close, at the container bench at evening, not smiling, holding the camera's gaze, torque wrench set down.",
+       "say": [
+        [
+         "rory",
+         "Ask me properly. Not between motos. Properly."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"Take it. You've earned it.\"",
+     "tone": "sweet",
+     "fx": {
+      "flag": "rory_northwake",
+      "b": 5
+     },
+     "r": "Rory nods. Then packs a toolbox that doesn't need packing."
+    },
+    {
+     "t": "Say nothing",
+     "fx": {},
+     "r": "Rory waits. Rory is very good at waiting."
+    }
+   ]
+  },
+  {
+   "id": "rory_canopy",
+   "k": "rory",
+   "title": "The canopy",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "n",
+   "at": "box",
+   "when": {
+    "noflag": "rory_northwake"
+   },
+   "label": "Rory and the canopy",
+   "scene": [
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory rebuilds a collapsed canopy frame by headlamp at the container's mouth at night, the lake black beyond, poles in the grass.",
+     "cap": "The gust flattened the paddock. Rory rebuilds the canopy alone, by headlamp."
+    },
+    {
+     "kind": "insert",
+     "insert": "ulos",
+     "cap": "The torn cloth is folded on the cooler. Rory hasn't touched it."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory pulls the zip tie off one wrist by headlamp at night and threads it through a canopy joint, teeth gritted.",
+     "say": [
+      [
+       "rory",
+       "Two bolts sheared. I had one spare. The other one's a zip tie now."
+      ]
+     ]
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory holds a canopy pole upright at night by headlamp and looks toward the camera, the lake dark behind.",
+     "say": [
+      [
+       "rory",
+       "Marisa wants an answer by Miami. I told her I'm busy holding up a tent."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Stay.\"",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "sp": 8,
+      "b": 4
+     }
+    },
+    {
+     "t": "Hold the frame while Rory bolts it",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 4
+     },
+     "r": "Twenty minutes holding a pole in the dark. Rory says \"good\" twice. Means it both times."
+    },
+    {
+     "t": "\"Do what's right for you.\"",
+     "tone": "cool",
+     "fx": {
+      "t": 4,
+      "b": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_shutters",
+   "k": "rory",
+   "title": "Plywood",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "n",
+   "at": "mia:bay7",
+   "when": {
+    "noflag": "rory_northwake"
+   },
+   "label": "Rory shuttering Bay 7",
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory drives a screw into plywood over a steel roll-up shop door at night under one streetlight, palms thrashing in the wind.",
+     "cap": "The cone turned toward Miami at six. By nine, every drill on the strip is going."
+    },
+    {
+     "kind": "insert",
+     "insert": "plywood",
+     "cap": "Four sheets. Thirty-two screws. Rory counts them out loud, like a start."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory sits on an upturned bucket under the shop's one light at night, a phone held low, screen turned away from the camera.",
+     "cap": "Rory's answer to Marisa is typed on the phone. Not sent."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory looks up from the bucket toward the camera at night, the phone loose in one hand, wind tugging at the plywood.",
+     "say": [
+      [
+       "rory",
+       "It's typed. Sending takes a different tool. I don't own that one."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Read it",
+     "tone": "honest",
+     "fx": {
+      "t": 6
+     },
+     "r": "Two words and a full stop. Rory takes the phone back before you can say which two."
+    },
+    {
+     "t": "Take the phone out of Rory's hand",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 8
+     }
+    },
+    {
+     "t": "\"Send it if you mean it.\"",
+     "fx": {
+      "t": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_partner",
+   "k": "rory",
+   "title": "The napkin",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "n",
+   "at": "mia:bay7",
+   "arc": "gesture",
+   "limit": "night",
+   "label": "Rory at Bay 7",
+   "var": "rory_partner",
+   "pri": 1,
+   "when": {
+    "b": 60,
+    "t": 50,
+    "noflag": "rory_northwake"
+   },
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory sweeps the floor of a cinder-block shop at night, the roll-up door open on a dark street, a work lamp overhead.",
+     "cap": "The last night before Havasu. The shop is swept. Rory never sweeps."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory leans on the broom at night in the shop, a phone in the other hand, screen turned away, looking toward the camera.",
+     "say": [
+      [
+       "rory",
+       "Marisa wants her answer tonight. I've got the phone. I've got the number."
+      ]
+     ]
+    },
+    {
+     "kind": "insert",
+     "insert": "napkin",
+     "cap": "Your handwriting, on a napkin. Twenty percent. Rory's name on the door."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory holds a paper napkin under the work lamp at night, reading it twice, mouth working, laugh lines deep.",
+     "say": [
+      [
+       "you",
+       "Stay. As my partner. Not my crew."
+      ]
+     ]
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory folds a paper napkin into a pocket of the cargo shorts at night and looks up toward the camera, eyes bright.",
+     "say": [
+      [
+       "rory",
+       "Twenty's too much. You were always bad with numbers."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Rory, here in the shop",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "rom": 2,
+      "flag": "rory_partner"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "rory",
+         "up"
+        ]
+       ],
+       "cap": "Rory gets there first. Rory is early to everything."
+      },
+      {
+       "kind": "insert",
+       "insert": "worklamp",
+       "night": true,
+       "cap": "The work lamp swings once and goes out."
+      },
+      {
+       "kind": "black",
+       "cap": "The ski can breathe on its own tonight."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "cap": "Two coffees from the window. Rory's name is already on the door, in marker."
+      }
+     ]
+    },
+    {
+     "t": "Shake on it",
+     "tone": "funny",
+     "fx": {
+      "b": 10,
+      "flag": "rory_partner"
+     },
+     "r": "Rory's handshake lasts a beat too long. Neither of you mentions it."
+    }
+   ]
+  },
+  {
+   "id": "rory_partner_late",
+   "k": "rory",
+   "title": "The good sockets",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "n",
+   "at": "mia:bay7",
+   "label": "Rory at Bay 7",
+   "var": "rory_partner",
+   "fx": {
+    "flag": "rory_northwake"
+   },
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory packs sockets into a red rolling toolbox in a cinder-block shop at night, the roll-up door half down.",
+     "cap": "Rory is packing the red toolbox. The good sockets first.",
+     "v": [
+      {
+       "when": {
+        "flag": "rory_northwake"
+       },
+       "cap": "Rory came by for the last of the good sockets. Northwake's are worse."
+      }
+     ]
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory shuts the lid of the red toolbox at night and looks toward the camera, one hand flat on top.",
+     "say": [
+      [
+       "rory",
+       "Marisa gets her yes tonight. Nobody asked me properly, so."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "rory_northwake"
+       },
+       "say": [
+        [
+         "rory",
+         "Camille's ski is tidy. Too tidy. Yours, I could fix blind."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Carry the toolbox out to the truck",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Let Rory go",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "rory_sabotage",
+   "k": "rory",
+   "title": "Three a.m.",
+   "ev": "pre",
+   "when": {
+    "t": 60
+   },
+   "scene": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory sits on an upturned bucket beside the ski at first light, headlamp still on, a cut length of fuel line in one fist.",
+     "cap": "Race morning. Rory has been up since three. Rory never went to sleep."
+    },
+    {
+     "kind": "insert",
+     "insert": "cutline",
+     "cap": "One clean cut, right where it would let go at full throttle."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory tightens a hose clamp inside the ski's open engine bay at dawn, jaw set, headlamp throwing a hard circle.",
+     "say": [
+      [
+       "rory",
+       "New line's in. Clamped, tested, dry. Don't tell me who you annoyed."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "nico_exposed"
+       },
+       "say": [
+        [
+         "rory",
+         "New line's in. There's crimson paint on my bench. I'm not a detective. Close."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory wipes both hands on a red rag at dawn beside the ski and looks toward the camera, unsmiling.",
+     "say": [
+      [
+       "rory",
+       "Tell me after the moto. I want to hear it sitting down."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the lamp while Rory checks it once more",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "rory_leak",
+    "k": "rory",
+    "title": "Face down",
+    "scene": [
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory at the workbench at night wiping one spark plug with a rag, not looking up, a phone face down beside the vise.",
+      "cap": "Rory's phone is face down on the bench. Rory never puts it face down."
+     },
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory sets the spark plug down on the bench at night, still not looking up, the work lamp low.",
+      "say": [
+       [
+        "rory",
+        "Somebody sent me a picture. I didn't ask for it. I looked anyway."
+       ]
+      ]
+     },
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory turns on the stool at night and looks straight toward the camera, the rag folded in both hands.",
+      "say": [
+       [
+        "rory",
+        "Okay. Then tell me. Plain. Like a parts list."
+       ]
+      ]
+     },
+     {
+      "bg": "@shop",
+      "who": [
+       [
+        "rory",
+        "cold"
+       ]
+      ],
+      "shot": "Rory waits on the stool at the bench at night, the rag still, the phone face down between them and the camera.",
+      "cap": "Rory waits. The rag doesn't move."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Confess",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "Lie",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Blame the moment",
+      "fx": {
+       "b": -3
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -6,
+       "sp": -4
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "down"
+     ]
+    ],
+    "shot": "Rory sits on the stool with elbows on knees at night, looking at the floor, the rag hanging from one hand.",
+    "say": [
+     [
+      "rory",
+      "Okay. That's the truth. I can work with the truth. Give me a day."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory picks up the phone at the bench at night, screen turned away from the camera, thumb moving once.",
+     "cap": "Rory deletes the picture. Rory believes you. That's the worst part."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory stands at the bench at night with both hands flat on it, looking toward the camera, very still.",
+     "say": [
+      [
+       "rory",
+       "I read lap times for a living. You just ran a slow one."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "down"
+     ]
+    ],
+    "shot": "Rory rubs the knee scar with one thumb on the stool at night, looking away from the camera.",
+    "say": [
+     [
+      "rory",
+      "A moment. Sure. Moments happen to me too. I don't kiss them."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "bg": "@shop",
+    "who": [
+     [
+      "rory",
+      "cold"
+     ]
+    ],
+    "shot": "Rory picks the spark plug back up at the bench at night, back half turned to the camera, the lamp low.",
+    "cap": "Rory picks the plug back up. By the door, you hear the bench lamp click off."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "light": "night",
+   "who": [
+    [
+     "rory",
+     "up"
+    ]
+   ],
+   "shot": "Rory at the end of a wooden dock on a desert lake at night, two paper cups of coffee on the rail, headlamp around the neck.",
+   "say": [
+    [
+     "rory",
+     "Two coffees. Bad ones. I drove forty minutes for bad."
+    ]
+   ],
+   "v": [
+    {
+     "when": {
+      "flag": "rory_partner"
+     },
+     "say": [
+      [
+       "rory",
+       "Two coffees. Partner's rate. You're paying."
+      ]
+     ]
+    },
+    {
+     "when": {
+      "flag": "rory_doha_hosp"
+     },
+     "say": [
+      [
+       "rory",
+       "You gave up a moto for me once. Two coffees. Call it the change."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
