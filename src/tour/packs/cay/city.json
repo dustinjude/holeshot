@@ -50,7 +50,8 @@
  "drink": [
   "gtbar",
   "lantern",
-  "sevenmile"
+  "sevenmile",
+  "condobar"
  ],
  "places": {
   "sevenmile": {
@@ -164,6 +165,17 @@
    ],
    "p": "A row of small pastel cottages with zinc roofs and deep verandas behind the beach, hammocks, sea grape and a sandy path to the water.",
    "pn": "Pastel cottages at night, one porch light on each veranda, an empty hammock, tree frogs and the sea beyond the sea grapes."
+  },
+  "condobar": {
+   "n": "the condo's beach bar",
+   "kind": "bar",
+   "roles": [],
+   "o": [
+    11,
+    24
+   ],
+   "p": "A thatched beach bar on a raised wooden deck at the far end of Seven Mile, pale condo towers behind it, sun loungers in neat rows on raked sand.",
+   "pn": "The thatched beach bar's deck at night, warm lights under the thatch, empty loungers in rows on the sand, the condo towers lit behind."
   }
  },
  "ev": {
@@ -315,7 +327,7 @@
   },
   "cay_condo": {
    "label": "Drinks at the condo's beach bar",
-   "at": "sevenmile",
+   "at": "condobar",
    "slot": "e",
    "cost": 60,
    "en": -5

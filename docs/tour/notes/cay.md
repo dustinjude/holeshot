@@ -46,6 +46,9 @@ Branch `plate-one-cay`. Bible 5.3. Files: `src/tour/packs/cay/{city,people,stree
 7. **One card per town:** `cay_evid` (opened or kept) earns the evidence card, `cay_peace` or Verna's bond 50+ the ally card. Both are given only in Verna's wd7 Night texts; if both are earned, one text asks you to pick.
 8. **The con:** Jody's third date plan, `cay_condo` (drinks at the condo's beach bar, at `sevenmile`), is `jody_bar`. Asking "Why here again?" sets `cay_jody_asked`; saying yes again sets `cay_jody_condo`. The con ending needs `cay_jody_condo` without `cay_jody_asked`.
 9. **Quinn aboard the Lantern** (`quinn_holds` on any delivery): left for Quinn's writer, as a part or a flag read; this pack cannot see whether Quinn is aboard.
+11. **The condo's beach bar** (`condobar`, no role, in `drink`): Jody's `jody_bar` date (plan `cay_condo`) plays there, not at the race start. Two place pictures.
+12. **Flags added by the writers:** `cay_jody_hurt` (both heartbreak endings; epi and the R4 postcard), `cay_jody_trav` (the follow ending; its epi card).
+13. **`cay_env`** is a var group (`cay_env_opened` on `cay_opened`, catch-all `cay_env`), both with `vgate: {flag: cay_run}`, so the opened path gets its own picture of the pages.
 10. **Energy:** "no sleep if you ran the envelope" is `en:-30` on the delivery choices.
 
 ## Open items

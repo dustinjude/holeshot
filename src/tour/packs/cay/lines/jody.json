@@ -646,7 +646,7 @@
    "plan": "cay_condo",
    "scene": [
     {
-     "bg": "sevenmile",
+     "bg": "condobar",
      "light": "day",
      "wear": {"jody": "off"},
      "who": [["jody", "flat"]],
@@ -654,7 +654,7 @@
      "cap": "Jody's pick: the beach bar where Seven Mile runs into the condo."
     },
     {
-     "bg": "sevenmile",
+     "bg": "condobar",
      "light": "day",
      "wear": {"jody": "off"},
      "who": [["jody", "flat"]],
@@ -662,7 +662,7 @@
      "cap": "A pressed white shirt waves from the deck. \"Usual table, Jody? On the house.\""
     },
     {
-     "bg": "sevenmile",
+     "bg": "condobar",
      "light": "day",
      "wear": {"jody": "off"},
      "who": [["jody", "flat"]],
@@ -670,7 +670,7 @@
      "cap": "The bill doesn't come. Jody doesn't ask for it, and looks at the sea instead."
     },
     {
-     "bg": "sevenmile",
+     "bg": "condobar",
      "light": "night",
      "wear": {"jody": "off"},
      "who": [["jody", "down"]],
@@ -678,7 +678,7 @@
      "cap": "The manager takes a photo of the deck. The deck has you on it."
     },
     {
-     "bg": "sevenmile",
+     "bg": "condobar",
      "light": "night",
      "wear": {"jody": "off"},
      "who": [["jody", "flat"]],
@@ -692,10 +692,10 @@
    "ch": [
     {"t": "\"Why always this bar, Jody?\"", "tone": "honest", "need": {"noflag": "cay_jody_asked"}, "fx": {"flag": "cay_jody_asked", "t": 8, "b": 3},
      "then": [
-      {"bg": "sevenmile", "light": "night", "wear": {"jody": "off"}, "who": [["jody", "down"]],
+      {"bg": "condobar", "light": "night", "wear": {"jody": "off"}, "who": [["jody", "down"]],
        "shot": "Jody stares into an empty glass at the beach-bar table at night, shoulders down, deck lights blurred behind.",
        "say": [["jody", "The shack sits on their lease. They asked me to bring the racer. I did."]]},
-      {"bg": "sevenmile", "light": "night", "wear": {"jody": "off"}, "who": [["jody", "up"]],
+      {"bg": "condobar", "light": "night", "wear": {"jody": "off"}, "who": [["jody", "up"]],
        "shot": "Jody stands up from the beach-bar table at night, folded cash left under the glass, nodding toward the dark beach, an embarrassed smile.",
        "say": [["jody", "Thank you for asking. Nobody asks. Come on, Verna's drum is still lit."]]}
      ]},
