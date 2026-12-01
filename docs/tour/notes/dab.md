@@ -18,7 +18,7 @@ Round 4, "Red Flag", Mon 19 – Sun 25 Apr 2027 (bible 5.4). Branch `plate-one-d
 
 | Flag | Set by | Read by |
 |---|---|---|
-| `dab_hollins_met` | `dab_rig`: talk to him | Hollins greetings, `hollins_pit` |
+| `dab_hollins_met` | the engine (`meet:"hollins"` in `dab_rig`: talk to him) | Hollins greetings, `hollins_pit` |
 | `dab_hollins_number` | `dab_rig`: talk to him, lost the odds | `hollins_pit` |
 | `dab_rf_jordan`, `dab_rf_dee` | `dab_redflag` | Jordan, Dee greetings |
 | `dab_rode_break` | `dab_redflag`: ride the course anyway (a clip) | Jordan's heartbreak, Dee |
