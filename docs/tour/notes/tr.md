@@ -22,3 +22,23 @@ Branch `plate-one-tr`, from `794b506`.
 ## Errors that are not mine
 
 (none yet beyond the files still being written)
+
+## Since the first slice (Dustin approved the first scenes, 1 Dec)
+
+- `nico_dawn` and `rory_sheet` belong to the opening (`mia/lines/open.json`, C5/C14). The checker's MIN still demands both in
+  tr files; D1 to drop them from the tr minimums.
+- `camille_table` is a part of Chela's `chela_rival` (R8 wd3 Evening), with `leg:"R8"` so its `mia:casa` panels pass SCOPE
+  while the host is unwritten. One choice, shown at Camille's trust 40+ ("Pass Camille the rice", bond +8, sets
+  `mia_chela_camille`); below 40 Camille's line changes and the part adds no choice.
+- `nico_t1` is a var pair of parts (`nico_t1_hit` on `contact:nico`, `nico_t1` catch-all) because a part may hold one choice.
+  `camille_pools` therefore warns PARTWARN 5, counted statically; on screen it is at most 3. D1 to count one member per part
+  var group and the largest need-exclusive set of a host.
+- Parts that lost bible choices (one choice per part): `nico_envelope` (keep it as leverage), `nico_cut` (go after Nico),
+  `nico_proud` (the second beer), `nico_sound` (ride back, spark 30, not ♥), `camille_home` (bold, not ♥: NOHEART refuses a
+  part whose only choice is ♥), `camille_camp` (split into two parts by result), `camille_medtent` (the other choices arrive as
+  R7 texts). Head writer may prefer the hosts carry them.
+- Missing conditions, written around: "a love secret leaked" (jealousy 65 used), "Nico ahead of Camille", "another person's
+  trust" (Rafael's stage used), "Rafael not in town" (the R8 overnight needs Rafael to walk out and fly to Havasu).
+- Engine rules needed: Camille's Toba form (+0.01 helped, -0.02 kept but never helped); Nico's aggression +0.2 at R5 if he takes
+  Venturi's money; a part's own `fx` applied; need-hidden choices hidden, not disabled; `noflag`/`unflag` taking lists.
+- Flags of my own: `camille_obeyed`, `camille_defied` (team-orders card; read by the dock), `nico_war` (read in greetings).
