@@ -339,7 +339,7 @@
           "up"
          ]
         ],
-        "shot": "Nico Altamar shaking his head and laughing on the crimson ski in morning light, one hand pushing the offered money back toward the camera.",
+        "shot": "Nico Altamar shaking his head and laughing on the crimson ski in morning light, one palm raised in refusal, the skyline behind.",
         "say": [
          [
           "nico",
@@ -361,7 +361,7 @@
     {
      "bg": "bay7",
      "light": "day",
-     "shot": "Inside a cinder-block shop under fluorescent tubes, a race ski on a stand, a box fan turning, a red toolbox with a prayer card taped to it.",
+     "shot": "Inside a cinder-block shop under fluorescent tubes, a ski under a fitted grey cover on its stand, a box fan turning, a red toolbox with a prayer card.",
      "cap": "Bay 7, Hialeah. A roll-up, a loft, a ski. Rent's due whether you race or not."
     },
     {
@@ -373,7 +373,7 @@
        "flat"
       ]
      ],
-     "shot": "Rory Quintero leans on the ski stand under fluorescent light, holding up a handwritten budget sheet toward the camera, unimpressed.",
+     "shot": "Rory Quintero leans on the ski stand under fluorescent light, holding up a sheet of blurred handwritten figures toward the camera, unimpressed.",
      "say": [
       [
        "rory",
@@ -530,7 +530,7 @@
          "up"
         ]
        ],
-       "shot": "Rory Quintero pins a parts receipt to the shop's corkboard under fluorescent light, half smiling over one shoulder.",
+       "shot": "Rory Quintero pins a blurred parts receipt to the shop's corkboard under fluorescent light, half smiling over one shoulder.",
        "say": [
         [
          "rory",
@@ -559,14 +559,14 @@
      "then": [
       {
        "bg": "bay7",
-       "light": "dim",
+       "light": "day",
        "who": [
         [
          "rory",
          "cold"
         ]
        ],
-       "shot": "Rory Quintero stands in the open roll-up door at dusk, truck keys in one hand, looking out at the strip, not toward the camera.",
+       "shot": "Rory Quintero stands in the open roll-up door in the afternoon glare, truck keys in one hand, looking out at the strip, not toward the camera.",
        "say": [
         [
          "rory",
@@ -590,14 +590,14 @@
    "scene": [
     {
      "bg": "casa",
-     "light": "dim",
+     "light": "night",
      "who": [
       [
        "chela",
        "up"
       ]
      ],
-     "shot": "Chela Ruiz, tiny in a floral housedress and cardigan, at the head of a carport table under a mango tree at dusk, ladle raised, rice steaming.",
+     "shot": "Chela Ruiz, tiny in a floral housedress and cardigan, at the head of a carport table under a mango tree at night, ladle raised, rice steaming.",
      "say": [
       [
        "chela",
@@ -607,7 +607,7 @@
     },
     {
      "bg": "casa",
-     "light": "dim",
+     "light": "night",
      "who": [
       [
        "yanet",
@@ -622,7 +622,7 @@
        "up"
       ]
      ],
-     "shot": "Yanet, Hap Boykin and Ronny Pierre crowded at a carport table at dusk, plates piled high, Hap mid-story with a fork in the air.",
+     "shot": "Yanet, Hap Boykin and Ronny Pierre crowded at a carport table at night, plates piled high, Hap mid-story with a fork in the air.",
      "cap": "Yanet does your books on a napkin. Hap tells Ronny a story that's mostly lies."
     },
     {
@@ -632,14 +632,14 @@
     },
     {
      "bg": "casa",
-     "light": "dim",
+     "light": "night",
      "who": [
       [
        "chela",
        "cold"
       ]
      ],
-     "shot": "Chela Ruiz at the carport table at dusk, reading glasses on, ladle lowered, staring at a buzzing phone among the plates.",
+     "shot": "Chela Ruiz at the carport table at night, reading glasses on, ladle lowered, staring at a buzzing phone among the plates.",
      "say": [
       [
        "chela",
@@ -649,14 +649,14 @@
     },
     {
      "bg": "casa",
-     "light": "dim",
+     "light": "night",
      "who": [
       [
        "hap",
        "up"
       ]
      ],
-     "shot": "Hap Boykin, white beard cut short, captain's cap with no badge, leans back in a folding chair at dusk, fork raised, grinning across the table.",
+     "shot": "Hap Boykin, white beard cut short, captain's cap with no badge, leans back in a folding chair at night, fork raised, grinning across the table.",
      "say": [
       [
        "hap",
@@ -696,14 +696,14 @@
       },
       {
        "bg": "casa",
-       "light": "dim",
+       "light": "night",
        "who": [
         [
          "chela",
          "cold"
         ]
        ],
-       "shot": "Chela Ruiz sets a ladle down hard on the carport table at dusk, lips pressed thin, not looking toward the camera.",
+       "shot": "Chela Ruiz sets a ladle down hard on the carport table at night, lips pressed thin, not looking toward the camera.",
        "cap": "Chela serves everyone else first. That's a sentence, in this house."
       }
      ]
@@ -720,14 +720,14 @@
      "then": [
       {
        "bg": "casa",
-       "light": "dim",
+       "light": "night",
        "who": [
         [
          "chela",
          "up"
         ]
        ],
-       "shot": "Chela Ruiz heaps a second ladle of rice onto a plate held out toward the camera at dusk, satisfied.",
+       "shot": "Chela Ruiz ladles a second heap of rice onto a serving dish at the carport table under one bulb at night, satisfied.",
        "say": [
         [
          "chela",
@@ -752,14 +752,14 @@
      "then": [
       {
        "bg": "casa",
-       "light": "dim",
+       "light": "night",
        "who": [
         [
          "chela",
          "up"
         ]
        ],
-       "shot": "Chela Ruiz holds a phone to her ear at the carport table at dusk, wagging one finger at the air, the whole table watching her.",
+       "shot": "Chela Ruiz holds a phone to her ear at the carport table at night, wagging one finger at the air, the whole table watching her.",
        "say": [
         [
          "chela",
