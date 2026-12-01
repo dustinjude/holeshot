@@ -6,7 +6,7 @@
     "Two minutes before I'm live. Make them interesting.",
     "Gav's word for you is trouble. I'm still deciding.",
     {
-     "x": "Hospitality's in ten. Juice only. Try to look thrilled.",
+     "x": "Doha. Juice in tall glasses all week. I've never been so hydrated.",
      "when": {
       "c": "doh"
      }
@@ -49,7 +49,7 @@
     "Hang on. Yep. No, Gav, that's a terrible idea. Sorry. Hi.",
     "I've asked eleven riders how the water is. Your turn.",
     {
-     "x": "Grid walk in twenty. If I stop at your ski, give me something.",
+     "x": "If I stop at your ski on the grid walk, give me something.",
      "at": "@pits"
     }
    ],
@@ -84,7 +84,7 @@
    ],
    "flat": [
     "Hey, trouble. Hold my mic, I need both hands for this coffee.",
-    "Gav wants a bit with you Sunday. I said you'd say no. Say no.",
+    "Gav wants a bit with you on air. I said you'd say no. Say no.",
     "What's the water doing? The real answer, not the pontoon one.",
     {
      "x": "Tomorrow's script. Read me Nico's lines. I can't do them straight.",
@@ -169,7 +169,7 @@
      }
     },
     {
-     "x": "Booth's empty tonight. I keep looking at it.",
+     "x": "There's the booth. I keep looking at it.",
      "at": "@pits"
     }
    ],
@@ -518,7 +518,7 @@
  "race": {
   "win": [
    "{mynum}, you just won it. Breathe. Now talk to me.",
-   "Both hands over my mouth for four laps. Don't tell Gav.",
+   "Both hands over my mouth the whole last lap. Don't tell Gav.",
    {
     "x": "The world champion, beaten. {mynum}, say something rude. I dare you.",
     "when": {
@@ -677,7 +677,7 @@
        "up"
       ]
      ],
-     "shot": "Nour on a low riser under the quay's hospitality canopy at night, black zip jacket closed over the broadcast vest, microphone raised, juice glasses on the tables.",
+     "shot": "Nour on a low riser under the quay's hospitality canopy at night, black zip jacket closed over the broadcast vest, microphone raised, juice glasses below.",
      "cap": "Hospitality under the canopy. Juice in tall glasses. Riders called up in turn."
     },
     {
@@ -1059,7 +1059,7 @@
       ]
      ],
      "shot": "Nour in an emerald-green silk shirt on a cable drum on the sand at night, soda in hand, a blurred crew round a grill.",
-     "cap": "The broadcast crew eats on the sand. Coolers, a radio, cable drums for chairs."
+     "cap": "The crew eats on the sand. Cable drums for chairs. Riggers still coiling cable."
     },
     {
      "bg": "@pits",
@@ -1394,7 +1394,7 @@
        "flat"
       ]
      ],
-     "shot": "Nour at a yacht's stern rail at dusk in the broadcast vest, a soda glass in hand, two blurred people in linen beyond, faces turned away.",
+     "shot": "Nour at a yacht's stern rail at dusk in the broadcast vest, soda in hand, two blurred people in linen beyond, faces turned away.",
      "cap": "Two people in linen at the stern rail. Nour keeps them in the corner of one eye."
     },
     {
@@ -1885,7 +1885,7 @@
        "down"
       ]
      ],
-     "shot": "Nour in an emerald-green silk shirt and a black cap sits in an airport gate at night, two machine coffees, one held out toward the camera.",
+     "shot": "Nour in an emerald-green silk shirt and black cap sits in an airport gate at night, two machine coffees, one held toward the camera.",
      "cap": "1 a.m. Nour sits down one seat away with two machine coffees.",
      "v": [
       {
@@ -2230,7 +2230,7 @@
        "flat"
       ]
      ],
-     "shot": "Nour in a black rain shell at a desk inside a broadcast uplink truck in the evening, monitor glow on the face, an empty chair beside.",
+     "shot": "Nour in a black rain shell inside a broadcast uplink truck in the evening, monitor glow on the face, an empty chair beside.",
      "cap": "The uplink truck. Rain starting on the roof. Gav's chair is empty."
     },
     {
@@ -3687,7 +3687,7 @@
       "say": [
        [
         "nour",
-        "Saw the clip. Everyone saw the clip. Gav played it twice."
+        "Heard a thing today. Three people told me. Gav told me twice."
        ]
       ]
      },
@@ -3838,7 +3838,7 @@
      "up"
     ]
    ],
-   "shot": "Nour at the end of a wooden dock at night, a broadcast belt pack in one hand with its red light off, the lake black behind.",
+   "shot": "Nour at the end of a wooden dock at night, a broadcast belt pack in one hand, its red light off, the lake black behind.",
    "say": [
     [
      "nour",

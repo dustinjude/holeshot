@@ -2,7 +2,7 @@
  "greet": {
   "0": {
    "up": [
-    "Morning, boss. Ski's fueled. Coffee's yours if you're quick.",
+    "Boss. Ski's fueled. Coffee's yours if you're quick.",
     "Look who's up. Plugs, pump, trim: done. You're welcome.",
     "Wind's down to eight knots. Good day to be you.",
     {
@@ -36,7 +36,7 @@
    "up": [
     "Hey, {mynum}. Ski's breathing easy. So am I.",
     "Boss! I found the ten-millimeter socket. The lost one. Celebrate with me.",
-    "Glass this morning. Flat as a church floor. Go.",
+    "Water's glass. Flat as a church floor. Go.",
     {
      "x": "Hands are steady. See? You can stop checking.",
      "when": {
@@ -45,13 +45,21 @@
     }
    ],
    "flat": [
-    "Morning. Trim's two clicks down. Don't touch it.",
+    "Trim's two clicks down. Don't touch it.",
     "Grab the other end of this. No, the other other end.",
     "Swell's building from the east. We want the nose down.",
     {
-     "x": "Freight's paid. I'm still not asking.",
+     "x": "Freight's paid. Boyd's paperwork. I didn't read it.",
      "when": {
-      "flag": "rory_knows_boyd"
+      "flag": "rory_knows_boyd",
+      "c": [
+       "mia",
+       "cay",
+       "dab",
+       "olb",
+       "gyr",
+       "hav"
+      ]
      }
     }
    ],
@@ -74,11 +82,17 @@
     {
      "x": "Coffee and fuel. Smells like home in here.",
      "at": "hauler"
+    },
+    {
+     "x": "I kept the medic's pen. Long story. Short medic.",
+     "when": {
+      "flag": "rory_lit"
+     }
     }
    ],
    "flat": [
     "Boss. Fuel, fluids, practice, food. In that order.",
-    "Wind backs south by noon. Launch early, come in early.",
+    "Wind backs south later. Launch early, come in early.",
     "Hold this. Don't ask what it is. Hold it.",
     {
      "x": "Container's cooler than outside. By one degree. Luxury.",
@@ -88,7 +102,7 @@
    "down": [
     "Rough night. The ski slept fine. I didn't. Coffee?",
     "Not much to say. Plenty to do. Grab a rag.",
-    "My knee says rain by four. My knee's never wrong."
+    "My knee says rain. My knee's never wrong."
    ],
    "cold": [
     "Ski's done.",
@@ -100,7 +114,7 @@
    "up": [
     "There you are. Coffee's on the cooler. It's even hot.",
     "Boss. I did your plugs, your pump and your laundry. One was an accident.",
-    "Easy, sweetheart. That's the ski. You, I'd just say good morning.",
+    "Easy, sweetheart. That was the ski. You get \"hey, boss.\"",
     "Flat glass, no wind. I ordered it special.",
     "{mynum}. Best-looking ski in the paddock. Rider's fine too.",
     {
@@ -121,7 +135,7 @@
     }
    ],
    "flat": [
-    "Morning. Ski's ready. I'm almost ready. Coffee's ready.",
+    "Ski's ready. I'm almost ready. Coffee's ready.",
     "Hey. Wind's light, water's honest. Your call on the nose.",
     "Sit. I'll walk you through the setup. Or just sit.",
     "Fuel's topped. Fluids are good. You look tired. Sit.",
@@ -133,7 +147,15 @@
     {
      "x": "Freight's paid. I said I wouldn't ask. I'm keeping that.",
      "when": {
-      "flag": "rory_knows_boyd"
+      "flag": "rory_knows_boyd",
+      "c": [
+       "mia",
+       "cay",
+       "dab",
+       "olb",
+       "gyr",
+       "hav"
+      ]
      }
     }
    ],
@@ -145,7 +167,7 @@
    "cold": [
     "Ski's ready.",
     "Need a part, or need a fight? I've got one of those.",
-    "Whatever it is, it can wait till after practice."
+    "Whatever it is, it can wait till the ski's done."
    ]
   },
   "-1": {
@@ -160,7 +182,7 @@
     "It's ready."
    ],
    "down": [
-    "Not today.",
+    "Spec sheet is taped to the hood. Everything else can wait.",
     "I'll have it done. Don't hover.",
     "Go. I've got it. I always have it."
    ],
@@ -210,9 +232,17 @@
    "ask": "Ask Rory about Boyd's freight",
    "st": 0,
    "when": {
-    "flag": "rory_knows_boyd"
+    "flag": "rory_knows_boyd",
+    "c": [
+     "mia",
+     "cay",
+     "dab",
+     "olb",
+     "gyr",
+     "hav"
+    ]
    },
-   "line": "I said I'm not asking. I'm still not asking. Ask me again in a year.",
+   "line": "Boyd pays the freight. I tighten bolts. That's the whole arrangement.",
    "opts": [
     {
      "t": "\"Thank you.\"",
@@ -247,7 +277,7 @@
      "fx": {
       "t": 4
      },
-     "r": "1999. Rory's father left a boat alone one night. By morning, no boat, no farm stand."
+     "r": "1999. Rory's father left a boat alone one night. No boat by morning. Nearly no farm stand."
     },
     {
      "t": "\"Does it snore?\"",
@@ -402,10 +432,10 @@
   },
   "flirt": {
    "up": [
-    "Keep that up and I'm charging twenty percent."
+    "Keep that up and I'm billing you for the distraction."
    ],
    "flat": [
-    "Was that a line? Lines go on the hull, boss."
+    "Was that a line, boss? Needs two more clicks."
    ],
    "down": [
     "Not today. Ask me when the pump's in."
@@ -416,7 +446,7 @@
   "win": [
    "I'm getting that framed.",
    {
-    "x": "Ahead of Camille, on Camille's water. Getting that framed twice.",
+    "x": "Ahead of Camille, too. Getting that framed twice.",
     "when": {
      "ahead": "camille"
     }
@@ -587,7 +617,7 @@
        "down"
       ]
      ],
-     "shot": "Rory wipes a grey face with the hem of a blank team tee in the paddock, squinting into the glare, unsteady.",
+     "shot": "Rory wipes sweat off a slack face with one forearm in the paddock, squinting into the glare, unsteady.",
      "say": [
       [
        "rory",
@@ -607,7 +637,7 @@
      "say": [
       [
        "rory",
-       "Moto 2's in forty minutes. Get me a local holder. I'll sit for ten."
+       "Moto 2's tomorrow. I'll sit for ten. Line up a local holder, just in case."
       ]
      ]
     }
@@ -630,7 +660,7 @@
        "say": [
         [
          "rory",
-         "Good. That's what I'd have done. Now go."
+         "Good. That's what I'd have done. Now let me sit."
         ]
        ]
       }
@@ -671,7 +701,7 @@
         ]
        ],
        "shot": "Rory on the med tent cot, head turned away from the camera toward the canvas wall, late afternoon light.",
-       "cap": "An hour later, to the canvas wall, very quietly: \"Thanks, boss.\""
+       "cap": "Ambulance in ten. They'll keep Rory overnight. To the canvas wall: \"Thanks, boss.\""
       }
      ]
     }
@@ -681,9 +711,6 @@
    "id": "rory_claim",
    "k": "rory",
    "title": "Forty minutes",
-   "leg": "R2",
-   "wd": 1,
-   "slot": "m",
    "in": "pat_claim",
    "fx": {
     "b": 3
@@ -708,11 +735,11 @@
        "down"
       ]
      ],
-     "shot": "Rory points at old scratches along a rental ski's hull on the beach in the morning, face red, the bay bright behind.",
+     "shot": "Rory stares at scratches along a rental ski's hull on the sand in the morning, sheepish, the bay bright behind.",
      "say": [
       [
        "rory",
-       "Forty minutes. I looked at the bay. Those scratches are older than the ski."
+       "Forty minutes at idle. I didn't touch a buoy. I didn't touch anything."
       ]
      ]
     }
@@ -725,7 +752,7 @@
    "leg": "R4",
    "ev": "travel",
    "var": "rory_rig",
-   "pri": 1,
+   "pri": 2,
    "when": {
     "flag": "rory_knows_boyd"
    },
@@ -739,7 +766,7 @@
       ]
      ],
      "shot": "Rory drives a pickup at dawn with both hands on the wheel, an empty interstate ahead, a plain trailer in the side mirror.",
-     "cap": "Five hours north. Rory drives with both hands, ten and two, like a student."
+     "cap": "Five hours north. Rory drives with both hands, ten and two, like a driving test."
     },
     {
      "bg": "truckcab",
@@ -799,6 +826,62 @@
    ]
   },
   {
+   "id": "rory_rig_crate",
+   "k": "rory",
+   "title": "Heavier",
+   "leg": "R4",
+   "ev": "travel",
+   "var": "rory_rig",
+   "pri": 1,
+   "when": {
+    "debt": true
+   },
+   "scene": [
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory drives a pickup north at dawn with both hands on the wheel, a plain enclosed trailer in the side mirror.",
+     "cap": "Five hours north. Boyd's people loaded the trailer last night. Rory watched them do it."
+    },
+    {
+     "bg": "truckcab",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory glances across the truck cab toward the camera in early light, jaw set, both hands on the wheel.",
+     "say": [
+      [
+       "rory",
+       "Trailer's heavier than your ski, boss. By about one crate."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"It's Boyd's crate. That's all I know.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6
+     },
+     "r": "Rory nods once. Both hands stay on the wheel all the way to Daytona."
+    },
+    {
+     "t": "Say nothing",
+     "fx": {},
+     "r": "Rory turns the radio back on. Doesn't hear a word of it."
+    }
+   ]
+  },
+  {
    "id": "rory_rig_road",
    "k": "rory",
    "title": "North",
@@ -829,7 +912,7 @@
      "say": [
       [
        "rory",
-       "Daytona. Sand you can drive on. Surf that hates you. I love it."
+       "Daytona. Sand you can park on. Surf that hates skis. Four more hours."
       ]
      ]
     }
@@ -978,7 +1061,7 @@
    "id": "rory_lit",
    "k": "rory",
    "title": "The phone",
-   "ev": "between",
+   "ev": "post",
    "once": true,
    "scene": [
     {
@@ -990,7 +1073,7 @@
       ]
      ],
      "shot": "Rory argues with a medic in a blank polo inside a white med tent, one hand on the medic's clipboard, light through the canvas.",
-     "cap": "Rory beat the ambulance to the med tent. On that knee. Now Rory is arguing."
+     "cap": "Rory beat the rescue boat to the med tent. On that knee. Now Rory is arguing."
     },
     {
      "bg": "medtent",
@@ -1015,7 +1098,7 @@
      "say": [
       [
        "rory",
-       "Breathing. Yes. Both eyes. No, Chela, I won't put the medic on."
+       "Breathing. Talking. Complaining. No, Chela, I won't put the medic on."
       ]
      ]
     },
@@ -1030,7 +1113,16 @@
      "shot": "Rory sits on a folding chair beside the med tent cot, a phone face down on one knee, watching the camera, not blinking.",
      "cap": "Yanet says it later: {he:rory} held that phone like it was you."
     }
-   ]
+   ],
+   "when": {
+    "res": {
+     "crash": true
+    }
+   },
+   "fx": {
+    "sp": 15,
+    "flag": "rory_lit"
+   }
   },
   {
    "id": "rory_storm",
@@ -1084,7 +1176,7 @@
        "when": {
         "flag": "rory_northwake"
        },
-       "cap": "Six seasons. One more week, then Northwake. Neither of you says it."
+       "cap": "Six seasons. One more moto, then Northwake. Neither of you says it."
       }
      ]
     },
@@ -1120,7 +1212,7 @@
      "then": [
       {
        "kind": "black",
-       "cap": "The lamp clicks off. You sit shoulder to shoulder until the rain gives up."
+       "cap": "The lamp clicks off. You sit in the dark till the rain quits. Then Rory sends you to bed."
       },
       {
        "bg": "box",
@@ -1131,7 +1223,8 @@
         ]
        ],
        "shot": "Rory at the container workshop the next morning, changing plugs, not meeting the lens.",
-       "cap": "Six a.m. Your plugs are changed. Rory won't meet your eye. Rory is grinning."
+       "cap": "Moto morning. Your plugs are changed. Rory won't meet your eye. Rory is grinning.",
+       "light": "day"
       }
      ]
     },
@@ -1192,7 +1285,7 @@
      "say": [
       [
        "marisa",
-       "Our crew chief resigned this morning. I won't say why. I need one by Toba."
+       "Our crew chief resigned this morning. I won't say why. We need a replacement."
       ]
      ]
     },
@@ -1212,7 +1305,7 @@
      "say": [
       [
        "marisa",
-       "Salary. Full health cover. A factory budget. You'd start after Győr."
+       "Salary. Full health cover. A factory budget. Start after Győr, if you want it."
       ]
      ],
      "v": [
@@ -1241,7 +1334,7 @@
      "say": [
       [
        "rory",
-       "She gets her answer after Miami. Unless somebody gives me a reason."
+       "She gets her answer when Miami's done. Unless somebody gives me a reason."
       ]
      ],
      "v": [
@@ -1290,7 +1383,7 @@
        "say": [
         [
          "rory",
-         "Ask me properly. Not between motos. Properly."
+         "Ask me properly. Not over a torque wrench. Properly."
         ]
        ]
       }
@@ -1310,7 +1403,8 @@
      "fx": {},
      "r": "Rory waits. Rory is very good at waiting."
     }
-   ]
+   ],
+   "fixed": true
   },
   {
    "id": "rory_canopy",
@@ -1467,7 +1561,7 @@
      "fx": {
       "t": 6
      },
-     "r": "Two words and a full stop. Rory takes the phone back before you can say which two."
+     "r": "Two words and a full stop. Rory takes the phone back before you've read them twice."
     },
     {
      "t": "Take the phone out of Rory's hand",
@@ -1632,9 +1726,6 @@
    "at": "mia:bay7",
    "label": "Rory at Bay 7",
    "var": "rory_partner",
-   "fx": {
-    "flag": "rory_northwake"
-   },
    "scene": [
     {
      "bg": "mia:bay7",
@@ -1690,12 +1781,15 @@
      "t": "Carry the toolbox out to the truck",
      "tone": "sweet",
      "fx": {
-      "b": 3
+      "b": 3,
+      "flag": "rory_northwake"
      }
     },
     {
      "t": "Let Rory go",
-     "fx": {}
+     "fx": {
+      "flag": "rory_northwake"
+     }
     }
    ]
   },
@@ -1705,7 +1799,15 @@
    "title": "Three a.m.",
    "ev": "pre",
    "when": {
-    "t": 60
+    "t": 60,
+    "leg": [
+     "R8",
+     "R9"
+    ],
+    "side": [
+     "brito",
+     "kerr"
+    ]
    },
    "scene": [
     {
@@ -1717,12 +1819,12 @@
       ]
      ],
      "shot": "Rory sits on an upturned bucket beside the ski at first light, headlamp still on, a cut length of fuel line in one fist.",
-     "cap": "Race morning. Rory has been up since three. Rory never went to sleep."
+     "cap": "Race morning. Rory found it at three. Rory hasn't sat down since."
     },
     {
      "kind": "insert",
      "insert": "cutline",
-     "cap": "One clean cut, right where it would let go at full throttle."
+     "cap": "One clean cut. Not wear. Not an accident."
     },
     {
      "bg": "@shop",
@@ -1736,7 +1838,7 @@
      "say": [
       [
        "rory",
-       "New line's in. Clamped, tested, dry. Don't tell me who you annoyed."
+       "New line's in. Clamped, tested, dry. Who did you annoy?"
       ]
      ],
      "v": [
@@ -1747,7 +1849,7 @@
        "say": [
         [
          "rory",
-         "New line's in. There's crimson paint on my bench. I'm not a detective. Close."
+         "New line's in. Crimson paint on my bench. I'm no detective. Don't need to be."
         ]
        ]
       }
@@ -1765,7 +1867,7 @@
      "say": [
       [
        "rory",
-       "Tell me after the moto. I want to hear it sitting down."
+       "Don't answer yet. Tell me after the moto. I want to hear it sitting down."
       ]
      ]
     }
