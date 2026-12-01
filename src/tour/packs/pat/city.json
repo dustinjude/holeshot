@@ -1,0 +1,365 @@
+{
+ "c": "pat",
+ "n": "Pattaya",
+ "country": "Thailand",
+ "accent": "#f2a33a",
+ "trophy": "The Jomtien Sea Cup",
+ "world": "Present-day Jomtien Beach, Pattaya, Thailand: a long straight west-facing beach on the upper Gulf of Thailand, condo towers and tangled overhead cables, open-backed pickup taxis, spirit houses with red soda and incense, team gazebos and flags on the sand, gold light at six.",
+ "allow": [
+  "Pattaya",
+  "Jomtien",
+  "Thailand",
+  "Thai",
+  "the Gulf of Thailand",
+  "Gulf of Thailand",
+  "Koh Larn",
+  "Bangkok",
+  "Isan",
+  "the Mekong",
+  "Mekong",
+  "Nong Khai",
+  "Mandarin",
+  "Chinese",
+  "Grand Cayman",
+  "Cayman"
+ ],
+ "deny": [
+  "Pattaya City",
+  "Walking Street",
+  "King",
+  "Queen",
+  "Royal",
+  "Majesty",
+  "Prince",
+  "Princess",
+  "Jomtien Beach Club",
+  "Thai Jet Sports",
+  "Ocean Marina"
+ ],
+ "limit": "normal",
+ "crime": false,
+ "drink": [
+  "club"
+ ],
+ "places": {
+  "paddock": {
+   "n": "the Jomtien beach paddock",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "venue": true,
+   "p": "Team gazebos and plain flags on wide pale sand, grandstand scaffolding, orange course buoys offshore, condo towers behind the beach road.",
+   "pn": "Canopy lights strung along the sand, the sea black beyond, a lone ski under a cover, the towers lit behind.",
+   "acts": [
+    "pat_a_practice",
+    "pat_a_wrench"
+   ]
+  },
+  "club": {
+   "n": "Sabai Deck",
+   "kind": "bar",
+   "roles": [
+    "bar",
+    "party"
+   ],
+   "o": [
+    11,
+    26
+   ],
+   "p": "Teak decking on the sand, white daybeds under umbrellas, a low empty stage, a bar under a palm-thatch roof, no framed pictures anywhere, the sea bright beyond.",
+   "pn": "A low stage lit amber and violet, lanterns along the sand, the thatched bar glowing with no framed pictures, one lit window in the suite above.",
+   "acts": [
+    "pat_a_sunset"
+   ]
+  },
+  "rentals": {
+   "n": "the rental line",
+   "kind": "work",
+   "roles": [
+    "work",
+    "water"
+   ],
+   "o": [
+    8,
+    19
+   ],
+   "p": "A row of battered rental skis on the sand under faded umbrellas, a hand-painted board with nothing readable, two bare wooden posts.",
+   "pn": "The rental skis chained together on dark sand, a single bulb on a pole, the sea black beyond.",
+   "acts": [
+    "pat_a_rentals"
+   ]
+  },
+  "spirit": {
+   "n": "the spirit house on the beach road",
+   "kind": "shrine",
+   "roles": [],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A small ornate spirit house on a pillar by the beach road, red soda bottles with straws, marigold garlands, incense smoke, a power pole and cables behind.",
+   "pn": "Candlelight on a small ornate spirit house by the road, marigolds and red soda bottles, headlights streaking past.",
+   "acts": [
+    "pat_a_offer"
+   ]
+  },
+  "pier": {
+   "n": "Nok's boat at the pier",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    6,
+    24
+   ],
+   "p": "A blue-and-white wooden dive boat moored at a concrete pier, dive tanks racked along its rail, Koh Larn on the horizon.",
+   "pn": "A wooden dive boat at a concrete pier under one deck light, pier lamps on the water, green lights of fishing boats offshore.",
+   "acts": [
+    "pat_a_tanks"
+   ]
+  },
+  "market": {
+   "n": "the night market",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    17,
+    24
+   ],
+   "dim": 1,
+   "pn": "Rows of food stalls under bare bulbs, smoke from charcoal grills, red plastic stools, a canopy of tarps overhead, no framed pictures on the posts.",
+   "acts": [
+    "pat_a_dinner"
+   ]
+  },
+  "condo": {
+   "n": "the Sea Glass condo hotel",
+   "kind": "hotel",
+   "roles": [
+    "stay"
+   ],
+   "lodge": "teamhotel",
+   "o": [
+    0,
+    24
+   ],
+   "p": "A small condo-hotel lobby with a tiled floor, a ceiling fan, potted palms, a front desk with nothing readable, bare walls with no framed pictures, the beach road through glass doors.",
+   "pn": "A condo-hotel lobby at night under one lamp, the ceiling fan turning, a sleeping cat on a rattan chair, bare walls with no framed pictures, the beach road dark beyond."
+  }
+ },
+ "ev": {
+  "paddock": {
+   "race": "Team gazebos and plain flags on the sand, a small grandstand of scaffolding, the course's orange buoys offshore in late gold light, the sun low over the Gulf."
+  }
+ },
+ "acts": [
+  {
+   "id": "pat_a_practice",
+   "at": "paddock",
+   "label": "Practice laps off the beach",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "pat_a_wrench",
+   "at": "paddock",
+   "label": "Work on the ski in Mee's gazebo",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "xp": {
+    "wrench": 15
+   }
+  },
+  {
+   "id": "pat_a_sunset",
+   "at": "club",
+   "label": "Watch the sun go down from the deck",
+   "slot": [
+    "e"
+   ],
+   "cost": 4,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "pat_a_rentals",
+   "at": "rentals",
+   "label": "Help push the rental skis down",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "xp": {
+    "fit": 5
+   }
+  },
+  {
+   "id": "pat_a_offer",
+   "at": "spirit",
+   "label": "Leave an offering at the spirit house",
+   "slot": [
+    "m",
+    "a",
+    "e",
+    "n"
+   ],
+   "cost": 2,
+   "en": 0,
+   "fx": {
+    "pmood": 5,
+    "bk": {
+     "mee": 3
+    }
+   }
+  },
+  {
+   "id": "pat_a_tanks",
+   "at": "pier",
+   "label": "Help load dive tanks",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -15,
+   "xp": {
+    "fit": 10
+   }
+  },
+  {
+   "id": "pat_a_dinner",
+   "at": "market",
+   "label": "Dinner at the night market",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 15,
+   "en": 15
+  }
+ ],
+ "dates": {
+  "pat_dive": {
+   "label": "A sunset snorkel off Koh Larn",
+   "at": "pier",
+   "slot": "e",
+   "cost": 60,
+   "en": -10
+  },
+  "pat_market": {
+   "label": "Dinner at the night market",
+   "at": "market",
+   "slot": "e",
+   "cost": 15,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the Jomtien Sea Cup in {town}.",
+   "{town}: {me} wins as the sun goes down.",
+   "The Jomtien Sea Cup goes to {me}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}.",
+   "{me} on the Jomtien Sea Cup podium.",
+   "{town}: {me} climbs the beach podium."
+  ],
+  "pts": [
+   "{me} scores points in {town}.",
+   "{place} in {town} for {me}.",
+   "{me} banks points on the Jomtien chop."
+  ],
+  "back": [
+   "{town} humbles {me}.",
+   "A hard weekend for {me} in {town}.",
+   "{me} finishes {place} in {town}."
+  ],
+  "dnf": [
+   "{me} out in {town}.",
+   "{town} ends early for {me}.",
+   "No finish for {me} off Jomtien."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "sawasdee",
+   "sawasdee khrap",
+   "sawasdee kha",
+   "khrap",
+   "kha",
+   "khop khun",
+   "khop khun khrap",
+   "khop khun kha",
+   "mai pen rai",
+   "jai yen yen",
+   "wai",
+   "Mae Ya Nang",
+   "songthaew",
+   "baht",
+   "longtail"
+  ],
+  "check": true
+ },
+ "shows": {
+  "pat_deck": {
+   "label": "Your first show at Sabai Deck",
+   "at": "club",
+   "pay": [
+    800,
+    5000
+   ],
+   "window": 10,
+   "wmod": [
+    {
+     "when": {
+      "flag": "pat_soundcheck"
+     },
+     "ms": 10
+    },
+    {
+     "when": {
+      "flag": "pat_blessed"
+     },
+     "ms": -10
+    }
+   ],
+   "great": {
+    "fol": 2000,
+    "pmood": 5
+   },
+   "ok": {},
+   "miss": {
+    "pmood": -3
+   }
+  }
+ }
+}

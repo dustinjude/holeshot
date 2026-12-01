@@ -1,0 +1,969 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Oh. Hello. I'm working. Very busy. Look, a rope.",
+    "Skis are for tourists. You are not a tourist. So, no ski.",
+    "Sorry. The boss is watching. Also I don't want to."
+   ],
+   "flat": [
+    "You need something? Quick, please.",
+    "The line is open. The skis are there. I'm here. That's all.",
+    "I said the true thing once. Not again for you."
+   ],
+   "down": [
+    "Not today. Today I'm only a man who pushes skis.",
+    "Please. Go and see the pros. They're more fun.",
+    "I'm tired. Not from work."
+   ],
+   "cold": [
+    "Not for you.",
+    "Busy.",
+    "Rent a ski, or don't. My English is finished for you."
+   ]
+  },
+  "0": {
+   "up": [
+    "Hello! Sorry. Sawasdee khrap. I practise the English one.",
+    "You're the racer? With the number? Okay. Okay. Cool.",
+    "I watch the pros from the sand. Now you also. Sorry. Is that strange?",
+    {
+     "x": "These skis? Don't rent. Seriously. Even the good one is bad.",
+     "at": "rentals"
+    }
+   ],
+   "flat": [
+    "Is Rory still sad about the scratches? Tell Rory: old scratches.",
+    "Sawasdee khrap. My English is small. Ask slow.",
+    "Chop on the swell cut after lunch. Every day. You know this already.",
+    {
+     "x": "I'm not allowed in the paddock. I'm allowed on the sand. Same view.",
+     "at": "paddock"
+    }
+   ],
+   "down": [
+    "Bad day. A tourist put a ski on the rocks. My fault, somehow.",
+    "Sorry. Not much talking today.",
+    "I'm okay. Mostly okay. Seventy percent."
+   ],
+   "cold": [
+    "Hm. Hello.",
+    "I'm working.",
+    "The ropes need me. Sorry."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey! You came back. Nobody comes back to the rental line.",
+    "I learned a new word for you. Holeshot. I say it right?",
+    "Today I fixed a starter with a spoon. Don't tell the boss. Or anyone.",
+    {
+     "x": "The orange gazebo's holder lets go too early. Every time. I see everything.",
+     "at": "paddock"
+    },
+    {
+     "x": "I held your stern, you went. I let go exactly right. I think about it a lot.",
+     "when": {
+      "flag": "pat_tan_held"
+     }
+    }
+   ],
+   "flat": [
+    "What's new? For you, I mean. For me, nothing. Same skis.",
+    "Ask me a question. I practised three answers. One is good.",
+    "High tide, short push. Low tide, long push. Today, long push.",
+    {
+     "x": "Tourists ask: is this ski safe? I say: very. Then I pray.",
+     "at": "rentals"
+    }
+   ],
+   "down": [
+    "The boss is in a bad mood. So I'm in a bad mood. Rental line rules.",
+    "A ski sank by the pier. Not ours. Still sad. Skis are like dogs.",
+    "My English is tired today. Talk slow, maybe."
+   ],
+   "cold": [
+    "Hm. You again.",
+    "I'm busy with the ropes. They're very tangled. Like me.",
+    "Say it fast. Then I go back to work."
+   ]
+  },
+  "2": {
+   "up": [
+    "Hey! My friend the racer. I say this to everyone now. Sorry.",
+    "My ski starts on the first press now. Three years I waited for that sound.",
+    "I watch your launch every time. Every time, better.",
+    {
+     "x": "Mee's cot has a fan. A fan! I'm going to sleep for a week.",
+     "when": {
+      "flag": "pat_tan_cot"
+     }
+    },
+    {
+     "x": "Sit on the green one. It doesn't go, but it sits very well.",
+     "at": "rentals"
+    }
+   ],
+   "flat": [
+    "You want to see something? A seat cover from a wreck. No rips. Look.",
+    "Twenty skis, one hose, no shade. Today I'm the hose.",
+    "Chop is mean today. Good for practice. Bad for tourists.",
+    {
+     "x": "Mee looked at those scratches for ten seconds. Ten. I want to be Mee.",
+     "when": {
+      "flag": "pat_claim_mee"
+     }
+    },
+    {
+     "x": "Forty thousand baht. I still laugh. Very quietly.",
+     "when": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "x": "From the sand, Nico rides like a commercial. Too pretty. Fast, though.",
+     "at": "paddock"
+    }
+   ],
+   "down": [
+    "A part I saved two months for. Gone. Somebody richer bought it.",
+    "I'm okay. I'm only thinking too much.",
+    "Sit if you want. I won't talk much. The sea talks enough."
+   ],
+   "cold": [
+    "I thought you were different. Maybe still. Hello.",
+    "Friends can be stupid. Me also. But you more.",
+    "Okay. What?"
+   ]
+  },
+  "3": {
+   "up": [
+    "My friend! Wait. Sand in my eye. I'm not crying. It's sand.",
+    "I told the fishermen I know a racer. They don't believe. I don't care.",
+    "Look, look. My ski. New grip tape. Very professional now.",
+    "You make Jomtien look like a real race. It is a real race. You know.",
+    "Today my English is big. Ask me anything. Not hard things.",
+    {
+     "x": "You stood next to me in front of the boss. I say thank you again. Every day.",
+     "when": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "x": "From the sand I can see your line. Next year, from the water.",
+     "at": "paddock"
+    }
+   ],
+   "flat": [
+    "Hello, my friend. Sit. The shade is the umbrella. It's broken. Sit anyway.",
+    "Next year I ride the support class. Maybe. Say maybe with me.",
+    "I watch the pros, then I watch you. You are more interesting.",
+    "You want iced tea? I know the best cart. Best and cheapest.",
+    "Show me your grandmother's photo one day. Ton showed me his father's.",
+    {
+     "x": "Push a ski, fix a ski, talk to my friend. Good job, this job.",
+     "at": "rentals"
+    }
+   ],
+   "down": [
+    "Bad day. But you're here. So, less bad.",
+    "The boss and me, we don't talk. The skis talk for us.",
+    "Some days the skis are heavy. Today, all of them."
+   ],
+   "cold": [
+    "You let me down. I'm okay. Hello.",
+    "Today I'm only polite. Tomorrow, maybe friends again.",
+    "Say why. I listen once. Then it's gone, like a wave."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "tan_c_line",
+   "ask": "Ask what the job is",
+   "st": 0,
+   "line": "Push skis down. Tourists crash. Push skis up. Fix. Again. All day.",
+   "opts": [
+    {
+     "t": "Ask which tourist was the worst",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "A man who tried to tow his wife on an inflatable crocodile. Tan saved the crocodile."
+    },
+    {
+     "t": "Ask what he fixes them with",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "Zip ties, a spoon, and something he calls \"patience glue\". He won't explain."
+    },
+    {
+     "t": "\"Sounds like racing.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     },
+     "r": "Tan laughs, then realises you meant it, and stands a little taller."
+    }
+   ]
+  },
+  {
+   "id": "tan_c_watch",
+   "ask": "Ask what he watches for, from the sand",
+   "st": 0,
+   "line": "Your start. You look at the buoy. Nico looks at the cameras. Both fast.",
+   "opts": [
+    {
+     "t": "Ask what you're doing wrong",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 1
+     },
+     "r": "\"Second turn, you breathe. Don't breathe.\" He's very serious about it."
+    },
+    {
+     "t": "\"Watch Nico less.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Hard. The shirts. You can see them from space.\""
+    },
+    {
+     "t": "\"Watch from the water next year.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Tan looks at the sea for a long time and says nothing. Then: \"Maybe.\""
+    }
+   ]
+  },
+  {
+   "id": "tan_c_hammock",
+   "ask": "Ask about the hammock between the posts",
+   "st": 1,
+   "when": {
+    "t": 54,
+    "noflag": "pat_tan_vouch"
+   },
+   "line": "My bedroom. Four years. Ocean view. No rent. Mosquitoes are the rent.",
+   "opts": [
+    {
+     "t": "Ask if he's ever slept indoors here",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Rainy season, under the umbrella. Very romantic. For the umbrella.\""
+    },
+    {
+     "t": "\"Best room on the beach.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Tan grins. \"Five stars. Two mosquitos.\""
+    }
+   ]
+  },
+  {
+   "id": "tan_c_grandstand",
+   "ask": "Ask where he sleeps now",
+   "st": 1,
+   "when": {
+    "t": 54,
+    "flag": "pat_tan_vouch"
+   },
+   "line": "The posts belong to the rental line. So, no posts. I sleep under the grandstand.",
+   "opts": [
+    {
+     "t": "Offer to pay for a room",
+     "tone": "sweet",
+     "cost": 40,
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "Tan takes it on the third try, and only for two nights. \"Loan,\" he says."
+    },
+    {
+     "t": "\"I owe you one.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"No. You said true thing. I said true thing. Equal.\""
+    }
+   ]
+  },
+  {
+   "id": "tan_c_wrecks",
+   "ask": "Ask about his own ski",
+   "st": 1,
+   "when": {
+    "t": 57
+   },
+   "line": "Three wrecks. Hull from one, engine from one, the seat from a fisherman.",
+   "opts": [
+    {
+     "t": "Ask how long it took",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "Two years of nights, after the rental line closed. A headlamp and a phone video."
+    },
+    {
+     "t": "\"So that's why it's three colours.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"Three colours, one heart.\" He's clearly said it before. He's proud of it."
+    }
+   ]
+  },
+  {
+   "id": "tan_c_uncle",
+   "ask": "Ask about the rental man",
+   "st": 1,
+   "when": {
+    "t": 60,
+    "noflag": "pat_tan_vouch"
+   },
+   "line": "He's my uncle. So I said it quiet. Quiet, I keep my bed. Loud, I don't.",
+   "opts": [
+    {
+     "t": "Ask why he said it at all",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Old scratches are old. If I say nothing, I'm also scratching.\""
+    },
+    {
+     "t": "Let it sit",
+     "tone": "cool",
+     "fx": {
+      "t": 2,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan_c_uncle2",
+   "ask": "Ask about the rental man",
+   "st": 1,
+   "when": {
+    "t": 60,
+    "flag": "pat_tan_vouch"
+   },
+   "line": "My uncle. At nineteen he gave me two posts. For the scratches, he took them.",
+   "opts": [
+    {
+     "t": "Say you're sorry it cost him that",
+     "tone": "sweet",
+     "fx": {
+      "t": 3,
+      "b": 3
+     },
+     "r": "\"Don't be sorry. They were crooked posts. Good uncle, sometimes.\""
+    },
+    {
+     "t": "Ask if he'd do it again",
+     "tone": "bold",
+     "fx": {
+      "t": 4
+     },
+     "r": "Tan thinks about it honestly. \"Yes. Faster.\""
+    }
+   ]
+  },
+  {
+   "id": "tan_c_back",
+   "ask": "Bring iced tea and fried rice, and sit on the sand",
+   "st": -1,
+   "line": "This is a bribe. Good bribe. Okay. Sit on the green ski.",
+   "opts": [
+    {
+     "t": "Apologise, plainly",
+     "tone": "honest",
+     "fx": {
+      "t": 8,
+      "b": 2
+     },
+     "r": "He nods. Then he pushes the plate halfway across the sand to you."
+    },
+    {
+     "t": "Eat with him and say nothing",
+     "tone": "sweet",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Yes? And then? Sorry. Go on.",
+    "Wow. Okay. Wow. Tell me the end.",
+    "I understand maybe half. The good half."
+   ],
+   "flat": [
+    "Mm. Slower, please. My English runs behind.",
+    "Okay. I'm listening. With both ears.",
+    "Go on. I'm good at listening. Better than talking."
+   ],
+   "down": [
+    "Go on. I don't fix this kind. I only listen.",
+    "Go on. I'll hold the rope. You talk.",
+    "The boss says bad days are cheap. They come every day. Go on."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Wait. Once more, slower. I want to keep it.",
+    "I'll tell it to the fishermen. Wrong, probably.",
+    "Very funny. I laugh like a tourist. Sorry."
+   ],
+   "flat": [
+    "I think I get it. Do I get it?",
+    "Okay. Funny. I'll laugh properly when I understand it.",
+    "Small laugh. My English laugh is small."
+   ],
+   "down": [
+    "Save it. I want it for a better day.",
+    "Not today. Today the jokes sink like rentals.",
+    "Hm. Keep it. Tell me tomorrow."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "I ran into the sea to meet you! With my phone! Phone is dead! Worth it!",
+   "You won! On my beach! I'm telling everybody it's my beach.",
+   "You won. I have no words in English. Also none in Thai. Wow."
+  ],
+  "pod": [
+   "Podium! I watched from the sand. I shouted. A dog shouted too.",
+   "Top three! I took a photo. It's blurry. Because I was jumping.",
+   "Podium on the Jomtien chop. That's not easy. I know. I tried."
+  ],
+  "pts": [
+   "Points. Good. The chop bit everybody. You, not so much.",
+   "Not the podium. Good riding, though. I watched your second turn.",
+   "Points is good. Points pays for parts. I know about parts."
+  ],
+  "back": [
+   "Every racer has bad days. Ton has many. He tells me. Today, your turn.",
+   "The swell cut was ugly. You stayed up. That's something.",
+   "Next time. I watch again next time. Front row. On the sand."
+  ],
+  "dnf": [
+   "The ski stopped? What stopped? I have a spoon. Joke. Sorry.",
+   "No finish. I saw the rescue boat. I stopped breathing. You're okay?",
+   "Engines are like old men. Sometimes they just say no."
+  ],
+  "crash": [
+   "I saw. I ran. The marshals stopped me. Show me your hands. Steady?",
+   "Big crash. I was so scared. Are you hurt? Don't lie, I can tell.",
+   "Okay. You're standing. Good. Now I can be scared properly."
+  ],
+  "ahead": {
+   "nico": {
+    "win": [
+     "You won, and Nico was behind you. I watched Nico's face. Very quiet face."
+    ],
+    "pod": [
+     "Ahead of Nico! Ahead of the shirts! Sorry. I'm loud."
+    ],
+    "pts": [
+     "Ahead of Nico. On the sand everyone saw. I made sure."
+    ],
+    "back": [
+     "A hard day. But Nico was behind you. So, a good hard day."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": [
+     "Nico was ahead today. Pretty riding. Your riding is more honest."
+    ],
+    "pts": [
+     "Nico beat you today. From the sand, you looked hungrier."
+    ],
+    "back": [
+     "Nico was ahead. Next race, different water. Different Nico, maybe."
+    ],
+    "dnf": [
+     "Nico finished. You didn't. Doesn't mean anything. Only engines."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "I watched on a phone at the rental line. I ran into the sea anyway.",
+    "You won! The fishermen watched with me. Now they believe I know you."
+   ],
+   "pod": [
+    "Podium! I watched on the boss's phone. He watched too. Secretly."
+   ],
+   "pts": [
+    "Points! Good. I watched every lap. My phone battery didn't."
+   ],
+   "back": [
+    "Bad race. I saw. Next one is better. I decided."
+   ],
+   "dnf": [
+    "Ski stopped? Send me a photo of you standing up. Then I sleep."
+   ],
+   "crash": [
+    "The boss's phone showed the crash. He let me keep it all night. Text me."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "pat_claim",
+   "leg": "R2",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "rentals",
+   "title": "Forty thousand baht",
+   "scene": [
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "A heavyset grey-haired rental man in a faded short-sleeved shirt shows Rory a bill of blurred figures beside a rental ski, morning.",
+     "cap": "Rory took a rental ski out last night. This morning's bill: forty thousand baht."
+    },
+    {
+     "bg": "rentals",
+     "who": [],
+     "shot": "The heavyset grey-haired rental man in a faded short-sleeved shirt taps a scratched rental ski's hull on the sand, morning, unsmiling.",
+     "cap": "Cash by noon, he says. The hull is his living. He has a cousin who is a lawyer."
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "down"
+      ]
+     ],
+     "shot": "Tan at the far end of the row of rental skis, coiling a rope, speaking toward the sand, hair in his eyes, morning.",
+     "say": [
+      [
+       "tan",
+       "Excuse me. Sorry. The scratches... are old. Very old."
+      ]
+     ]
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "flat"
+      ]
+     ],
+     "shot": "Tan glances toward the camera from beside a faded umbrella at the rental line, morning, nodding up the beach toward the paddock.",
+     "say": [
+      [
+       "tan",
+       "Mee, at the paddock. Grey shirt. She knows old scratch from new."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pay the forty thousand",
+     "cost": 1200,
+     "fx": {
+      "flag": "pat_claim_paid"
+     },
+     "r": "The rental man counts it twice. Tan looks at the sand the whole time."
+    },
+    {
+     "t": "Back Tan up, out loud",
+     "tone": "bold",
+     "fx": {
+      "flag": "pat_tan_vouch",
+      "b": 8,
+      "tk": {
+       "rory": 5
+      }
+     },
+     "remember": "tan",
+     "r": "You owe Tan one. He would never say so.",
+     "then": [
+      {
+       "bg": "rentals",
+       "who": [
+        [
+         "tan",
+         "down"
+        ]
+       ],
+       "shot": "The heavyset grey-haired rental man points up the beach while Tan unties a faded hammock from two posts, morning.",
+       "cap": "The rental man tears up the bill, then points at the hammock and up the beach."
+      },
+      {
+       "bg": "rentals",
+       "who": [
+        [
+         "tan",
+         "up"
+        ]
+       ],
+       "shot": "Tan walks along the sand with a rolled hammock under one arm, morning, grinning shyly back toward the camera.",
+       "say": [
+        [
+         "tan",
+         "Never mind. The hammock was old also. Like the scratches."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Bring Mee to look at the scratches",
+     "tone": "honest",
+     "cost": 60,
+     "fx": {
+      "flag": "pat_claim_mee",
+      "bk": {
+       "mee": 4
+      },
+      "tk": {
+       "rory": 5
+      },
+      "b": 2
+     },
+     "r": "Two thousand baht. Mee tells the big one to rent from her cousin next time.",
+     "then": [
+      {
+       "bg": "rentals",
+       "who": [
+        [
+         "mee",
+         "flat"
+        ]
+       ],
+       "shot": "Mee crouches by the scratched rental ski on the sand, morning, running a thumb along the hull, the rental man watching.",
+       "say": [
+        [
+         "mee",
+         "Old. Salt in them. Two thousand baht, for his pride. Not the hull."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tan_hold",
+   "leg": "R2",
+   "wd": 2,
+   "slot": "a",
+   "at": "paddock",
+   "label": "Tan, watching from the sand",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "tan",
+       "flat"
+      ]
+     ],
+     "shot": "Tan sits on the sand at the edge of the paddock tape in the afternoon, knees up, a rolled bundle beside him, watching skis offshore.",
+     "cap": "Tan watches the pros from the sand, as close as the tape lets him."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "tan",
+       "up"
+      ]
+     ],
+     "shot": "Tan stands beside an old patched ski on a hand trailer, its hull in three mismatched colours, afternoon, one hand on the seat.",
+     "say": [
+      [
+       "tan",
+       "My ski. Twenty years old. Please don't laugh. It's faster than it looks."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "tan",
+       "flat"
+      ]
+     ],
+     "shot": "Tan pushes the hair out of his eyes on the bright sand in the afternoon, looking toward the camera, very serious.",
+     "say": [
+      [
+       "tan",
+       "Practice today? I can hold your stern. I hold at local meets. Free."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "pat_claim_paid"
+       },
+       "say": [
+        [
+         "tan",
+         "You paid for old scratches. Sorry. Let me hold your stern today. Free."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let Tan hold",
+     "tone": "sweet",
+     "fx": {
+      "holder": "tan",
+      "flag": "pat_tan_held",
+      "b": 6,
+      "bk": {
+       "rory": -2
+      }
+     },
+     "r": "Rory hands over the stern rope with a look. Tan doesn't notice. He's beaming.",
+     "then": [
+      {
+       "bg": "paddock",
+       "who": [
+        [
+         "tan",
+         "up"
+        ]
+       ],
+       "shot": "Tan stands waist-deep in the afternoon sea off the paddock, gripping a taut stern rope, grinning through his hair.",
+       "say": [
+        [
+         "tan",
+         "I hold. You go. I let go. Simple. I practised it in my head all morning."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Thank him. Rory's holding",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     },
+     "r": "Tan nods fast, like he expected it. He stays on the sand to watch anyway."
+    }
+   ]
+  },
+  {
+   "id": "tan_bed",
+   "leg": "R2",
+   "wd": 7,
+   "ev": "post",
+   "title": "The cot",
+   "when": {
+    "flag": "pat_tan_vouch"
+   },
+   "fx": {
+    "flag": "pat_tan_cot"
+   },
+   "scene": [
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "tan",
+       "down"
+      ]
+     ],
+     "shot": "Tan sits on the seat of his three-coloured ski as gazebos come down around him, late afternoon sun, a rolled hammock on his knees.",
+     "cap": "The gazebos are coming down. Tan slept under the grandstand most of the week."
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ],
+      [
+       "tan",
+       "flat"
+      ]
+     ],
+     "shot": "Mee stands over Tan in the emptying paddock, late afternoon sun, wiping her hands on a rag, nodding toward the beach road.",
+     "say": [
+      [
+       "mee",
+       "The team's shop in town has a cot and a fan. Empty at night. You sweep at six."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "tan",
+       "up"
+      ],
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Tan makes a deep wai to Mee in the paddock, fingertips at his nose, head bowed, late afternoon sun, Mee laughing.",
+     "say": [
+      [
+       "tan",
+       "I sweep very good. Very fast. Khop khun khrap, Auntie Mee. Really."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "light": "day",
+     "who": [
+      [
+       "tan",
+       "up"
+      ]
+     ],
+     "shot": "Tan turns toward the camera in the late afternoon sun, the rolled hammock under one arm, a shy grin, hair in his eyes.",
+     "say": [
+      [
+       "tan",
+       "Next year I hold for real racers. Maybe. First, I practise sweeping."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "b": 35
+       },
+       "say": [
+        [
+         "tan",
+         "The big final, in America. If you need a holder there... I have two hands."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Tan to hold for you at Havasu",
+     "tone": "honest",
+     "need": {
+      "b": 35
+     },
+     "fx": {
+      "card": "pat_card_tan",
+      "flag": "pat_card_tan",
+      "b": 4
+     },
+     "then": [
+      {
+       "bg": "paddock",
+       "light": "day",
+       "who": [
+        [
+         "tan",
+         "up"
+        ]
+       ],
+       "shot": "Tan laughs with both hands on his head in the emptying paddock, late afternoon sun, the hammock dropped on the sand.",
+       "say": [
+        [
+         "tan",
+         "Havasu. Okay. Okay! First I need a passport. Then I need a jacket."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Help carry the cot over",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "en": -5
+     },
+     "r": "The cot weighs nothing. Tan carries it like a trophy anyway."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "pat_card_tan"
+   },
+   "x": "At Havasu, Tan in a borrowed wetsuit, waist-deep, holding a stern rope.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Tan's first passport, first plane, first desert.",
+     "He let go at exactly the right moment. He's still talking about it."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "pat_tan_cot"
+   },
+   "x": "A photo from Jomtien: Tan in Mee's workshop, grease to the elbows, grinning.",
+   "card": {
+    "pic": "impeller",
+    "lines": [
+     "Tan is Mee's apprentice now. He sleeps on the cot. He sweeps at six.",
+     "Mee says he talks to engines. She says it like a compliment."
+    ]
+   }
+  },
+  {
+   "x": "A video from Jomtien: a three-coloured ski crossing a finish line, first.",
+   "card": {
+    "pic": "rentals",
+    "lines": [
+     "Tan won a local meet on the ski he built himself.",
+     "He sent the video three times, in case you missed it."
+    ]
+   }
+  }
+ ]
+}
