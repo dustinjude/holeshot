@@ -2245,7 +2245,10 @@
      },
      "r": "She forwards it to all five commissioners. Caption: next September."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "mia_res_sp",
@@ -2400,7 +2403,10 @@
      },
      "r": "Four hours. Chela narrates every exit. Yanet turns the radio up."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "mia_res_win",
@@ -2558,7 +2564,10 @@
      },
      "r": "Halfway down the steps you hear her laugh. Then she starts pitching someone."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "mia_res_pod_nico",
@@ -2697,7 +2706,10 @@
      },
      "r": "She writes it on her wrist in eyeliner. \"Fine. Slide two is you.\""
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "mia_res_pod",
@@ -2885,7 +2897,10 @@
      },
      "r": "She writes it on her wrist in eyeliner. \"Fine. Slide two is you.\""
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "mia_res_pts",
@@ -3096,7 +3111,10 @@
      },
      "r": "Chela feeds three rows of strangers. Every stranger gets rice."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "mia_res_back",
@@ -3270,7 +3288,10 @@
      },
      "r": "Nadège waves without looking up. She's already drafting next year."
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "mia_res_dnf",
@@ -3422,7 +3443,10 @@
      },
      "r": "\"The engine is the hero of chapter two. Trust me.\""
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   },
   {
    "id": "nadege_race",
@@ -3480,7 +3504,10 @@
       ]
      ]
     }
-   ]
+   ],
+   "fx": {
+    "cue": "nico_cut"
+   }
   }
  ],
  "epi": [

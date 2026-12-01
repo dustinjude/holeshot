@@ -1974,7 +1974,6 @@
    "leg": "R8",
    "wd": 7,
    "slot": "e",
-   "in": "nadege_race",
    "arc": "dark",
    "when": {
     "rom": [
@@ -2058,7 +2057,8 @@
      },
      "r": "Nico walks to the car alone and doesn't look back. Nearly."
     }
-   ]
+   ],
+   "at": "mia:basin"
   },
   {
    "id": "nico_dealer",
