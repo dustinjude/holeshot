@@ -24,7 +24,7 @@ export const PACK_RE = /^[a-z]{2,3}$/;
 export const MOODS = ['up', 'flat', 'down', 'cold'];
 export const BANDS = ['win', 'pod', 'pts', 'back', 'dnf'];
 // The files a pack folder may hold besides lines/. tr has sets.json instead of city.json.
-export const PACK_FILES = ['city', 'sets', 'people', 'street', 'runs', 'radio', 'plans', 'press', 'wakeline', 'inserts', 'endings'];
+export const PACK_FILES = ['city', 'sets', 'people', 'street', 'runs', 'radio', 'plans', 'press', 'wakeline', 'inserts', 'endings', 'lang'];
 // Panel kinds that are drawn by the interface and never photographed.
 const DRAWN = new Set(['black', 'phone', 'ring', 'card']);
 export const PHOTO_KINDS = new Set(['photo', 'pov']);
@@ -632,12 +632,12 @@ const strip = spec => { const o = {...spec}; delete o._h; return o; };
 const writeJSON = (p, v) => { mkdirSync(dirname(p), {recursive: true}); writeFileSync(p, JSON.stringify(v)); };
 
 // Builds everything and, when out or lib is given, writes it. Returns {packv, stats, newTags}.
-export function compile({dir = DEFAULT_DIR, out = null, lib = null, stats = false, log = null, skeleton = false} = {}) {
+export function compile({dir = DEFAULT_DIR, out = null, lib = null, stats = false, log = null, checkOpts = {}, skeleton = false} = {}) {
   const L = loadPacks(dir);
   const empty = !Object.keys(L.packs).length && !(L.tour.legs || []).length;
   const zero = {packv: {}, stats: {perPack: {}, total: 0, dollars: 0}, newTags: 0};
   if (empty && !L.errors.length) return zero;
-  const res = check(dir, {loaded: L, skeleton});
+  const res = check(dir, {...checkOpts, loaded: L, skeleton});
   if (res.errors.length) {
     const e = new Error(`pack-check found ${res.errors.length} error(s):\n` + res.errors.slice(0, 40).map(fmt('ERROR')).join('\n'));
     e.check = res;

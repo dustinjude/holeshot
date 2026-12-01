@@ -74,7 +74,7 @@ const KEYS = {
   act: ['id', 'at', 'label', 'slot', 'cost', 'en', 'xp', 'ride', 'fx', 'when', 'need'],
   plan: ['label', 'at', 'slot', 'cost', 'en'],
   person: ['n', 'full', 'age', 'g', 'rom', 'town', 'dz', 'role', 'v', 'know', 'cold', 'mood', 'look', 'wear', 'sched', 'ties', 'treat', 'moods',
-    'guest', 'cast', 'style', 'tones', 'sp0', 'lock', 'tour', 'ri', 'gear', 'ski', 'trav', 'wait', 'ambition', 'young', 'shield', 'refs'],
+    'guest', 'cast', 'style', 'tones', 'sp0', 'lock', 'tour', 'ri', 'gear', 'ski', 'trav', 'wait', 'ambition', 'young', 'shield', 'refs', 'start'],
   lines: ['greet', 'chats', 'react', 'race', 'beats', 'dates', 'calls', 'texts', 'home', 'morning', 'leak', 'ult', 'dock', 'epi', 'follow'],
   beat: ['id', 'k', 'leg', 'wd', 'slot', 'fixed', 'at', 'ev', 'title', 'label', 'when', 'scene', 'ch', 'var', 'pri', 'in', 'hub', 'once', 'rep',
     'need', 'cost', 'hot', 'limit', 'fx', 'remote', 'vc', 'bid', 'due', 'arc'],
@@ -82,7 +82,7 @@ const KEYS = {
   date: ['id', 'plan', 'when', 'fx', 'scene', 'ch', 'limit', 'title', 'arc'],
   call: ['id', 'k', 'leg', 'wd', 'slot', 'remote', 'vc', 'when', 'bid', 'scene', 'ch', 'due', 'arc', 'title'],
   text: ['id', 'k', 'leg', 'when', 'text', 'bid', 'risky', 'opts', 'need', 'what', 'due', 'photo'],
-  ult: ['id', 'demand', 'days', 'scene', 'met', 'missed'],
+  ult: ['id', 'demand', 'days', 'when', 'scene', 'met', 'missed'],
   epi: ['when', 'x', 'card'],
   street: ['id', 'when', 'at', 'slot', 'gap', 'scene', 'ch', 'leg', 'wd', 'title'],
   run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards'],
@@ -104,7 +104,7 @@ const WHEN = {
   dz: 's', promise: 'b', cast: 'x', spo: 'o', jlo: 'o', woo: 'o', romany: 'x', romn: 'n', en: 'n', adr: 'b', sober: 'b', hung: 'b', lodge: 's',
   dirty: 'n', debt: 'x', roofp: 'n', heat: 'n', heatx: 'n', bars: 'n', barsx: 'n', desc: 'b', case: 'n', casex: 'n', fol: 'n', mrep: 'n',
   shows: 'n', spm: 'n', spon: 'x', nospon: 'x', card: 's', side: 's', keep: 's', quinnhold: 'b', raced: 'b', res: 'o', m1: 'o', rm1: 'o',
-  rdnf1: 's', last: 'n', lastx: 'n', ahead: 's', behind: 's', mahead: 's', mbehind: 's', contact: 's', holeshot: 'b', pos: 'n', posx: 'n',
+  rdnf1: 's', last: 'n', lastx: 'n', lastdnf: 'b', ahead: 's', behind: 's', mahead: 's', mbehind: 's', contact: 's', holeshot: 'b', pos: 'n', posx: 'n',
   stand: 'n', gap: 'n', gapx: 'n', lead: 'b', alive: 'b', wins: 'n', pods: 'n', streak: 'n', qual: 'n', rpos: 'o', rposx: 'o', rres: 'o',
   grudge: 'o', respect: 'o', h2h: 'o', throw: 's', crown: 's', plate: 's', champ: 'b', wear: 'n', wearx: 'n',
   // Added 1 Dec 2026 for Nour and Vale (tech.md 2.1): who was kissed for luck, who came up for Champagne (an id, a list, or
@@ -591,6 +591,12 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         const g = p.guest, s = (g.launch || 0) + (g.corner || 0) + (g.chopR || 0);
         if (s > 3.16 + 1e-9) say('SHAPE', pf, `${id}.guest`, `guest ratings sum to ${s.toFixed(2)}, over 3.16`);
         if (typeof g.name !== 'string' || g.name.length > 8) say('SHAPE', pf, `${id}.guest.name`, 'guest name is 8 letters at most');
+      }
+      // Starting meters for someone with history (an ex, an old friend): {b, t} from 0 to 100, hid 0 or 1.
+      if (p.start != null) {
+        const st = p.start, okN = v => v == null || (Number.isFinite(v) && v >= 0 && v <= 100);
+        if (typeof st !== 'object' || Array.isArray(st) || Object.keys(st).some(x => !['b', 't', 'hid'].includes(x)) || !okN(st.b) || !okN(st.t) || ![undefined, 0, 1].includes(st.hid))
+          say('SHAPE', pf, `${id}.start`, 'start is {b, t, hid}: bond and trust from 0 to 100, hid 0 or 1');
       }
       // References: only for a woman casting, at most three .jpg or .png files that exist.
       if (p.refs != null) {
@@ -1263,8 +1269,10 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       for (const a of arr(cty.allow)) addWords(a);
     }
     for (const s of Object.values(P.tr?.sets || {})) addWords(s?.n);
+    // tr has no city.json: its own allow list (places and names) and checked words live in tr/lang.json.
+    for (const a of arr(P.tr?.lang?.allow)) addWords(a);
     const safeOf = {};
-    for (const c of packCodes) { safeOf[c] = new Set(); for (const w of arr(P[c]?.city?.lang?.safe)) for (const x of String(w).toLowerCase().split(/[^a-zÀ-ɏ]+/)) if (x) safeOf[c].add(x); }
+    for (const c of packCodes) { safeOf[c] = new Set(); for (const w of [...arr(P[c]?.city?.lang?.safe), ...arr(P[c]?.lang?.safe)]) for (const x of String(w).toLowerCase().split(/[^a-zÀ-ɏ]+/)) if (x) safeOf[c].add(x); }
     // PRONOUN (bible 1.2) works on mentions: every person's first name, full name and surname (the words of full after
     // the first, capitalised and three letters or more, titles left out), and every pronoun token {x:k}, each with its
     // position. See pronounCheck below for the heuristic.
@@ -1404,7 +1412,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     // (sent to the image model), info (live-line and prompt notes), or skip.
     function classify(file, k, parent, path) {
       if (parent === 'walk') parent = null;
-      if (['when', 'need', 'lock', 'sched', 'ties', 'refs', 'cast', 'guest', 'map', 'o', 'acts', 'ride', 'odds', 'remember', 'id', 'k', 'leg',
+      if (['when', 'need', 'lock', 'sched', 'ties', 'refs', 'start', 'cast', 'guest', 'map', 'o', 'acts', 'ride', 'odds', 'remember', 'id', 'k', 'leg',
         'slot', 'wd', 'at', 'bg', 'kind', 'insert', 'var', 'in', 'hub', 'plan', 'photo', 'tag', 'ev', 'allow', 'deny', 'lang', 'drink', 'roles',
         'lodge', 'accent', 'c', 'country', 'tones', 'style', 'dz', 'moods', 'shield', 'xp', 'who', 'pic', 'limit', 'arc', 'tone'].includes(k) && !(k === 'ev' && /city\.json$/.test(file) && !path)) return 'skip';
       if (k === 'site' && /runs\.json$/.test(file)) return 'skip';
