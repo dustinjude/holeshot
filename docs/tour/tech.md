@@ -1,6 +1,6 @@
 # Holeshot: Plate One. Technical spec and build plan
 
-*Version 2, 1 December 2026: version 1 with the design review of 1 December 2026 applied, and brought into line with GDD version 2 (its §12 lists what this spec must match) and bible version 1.1. Written by the lead engineer for the engineers, writers and test agents who build the game. Order of authority: **decisions.md, then GDD.md, then bible.md, then this spec, then the briefs and the engine survey.** GDD version 2 has folded the bible's C1–C16 and this spec's S5 back into itself, so the order no longer undoes them. This spec changes nothing in the design. Where it has to settle something the GDD left open, it says so in §0.3; where GDD v2 and bible 1.1 still disagree, it follows the GDD and lists the point in §8.1. Repo read at HEAD `c5ec402` (one commit past the engine survey's `1f1a19f`: the smoke test and `tools/sim.mjs --grids/--contacts/--line`, which look like the racing audit's package P1). Nothing in the repo was edited.*
+*Version 2.1, 1 December 2026: version 1 with the design review of 1 December 2026 applied, and brought into line with GDD version 2 (its §12 lists what this spec must match) and bible version 1.1. Two people added from Dustin's 3D models on 1 Dec 2026. Written by the lead engineer for the engineers, writers and test agents who build the game. Order of authority: **decisions.md, then GDD.md, then bible.md, then this spec, then the briefs and the engine survey.** GDD version 2 has folded the bible's C1–C16 and this spec's S5 back into itself, so the order no longer undoes them. This spec changes nothing in the design. Where it has to settle something the GDD left open, it says so in §0.3; where GDD v2 and bible 1.1 still disagree, it follows the GDD and lists the point in §8.1. Repo read at HEAD `c5ec402` (one commit past the engine survey's `1f1a19f`: the smoke test and `tools/sim.mjs --grids/--contacts/--line`, which look like the racing audit's package P1). Nothing in the repo was edited.*
 
 ---
 
@@ -275,7 +275,7 @@ The calendar, the shape of every week, and every number the systems read. Tuning
                         "...":"halyard, lumen, fathom as GDD 5.7"},
             "runs":{"night":1,"leg":3}},
   "sets": ["gate","plane","crewmotel","teamhotel","niceplace","hallway","hauler","box","truckcab","meeting","techbay","pontoon","medtent"],
-  "budget": {"tr":900,"mia":950,"town":230,"hav":260},
+  "budget": {"tr":1050,"mia":1125,"town":230,"hav":260},
   "look": {"place":"...","portrait":"...","cut":"...","eyes":"...","guard":"..."},
   "crimeTags": ["throw","throwreview","run","desc","heat","case","raid","pinched"],
   "en": ["holeshot","moto","sponsons","..."],
@@ -286,7 +286,7 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 
 **Rules for `tour.json`:**
 
-- **Legs.** Every leg names its pack. A race leg names `stop`, an index into `PRO_TOUR` in courses.js. The checker asserts that `PRO_TOUR[stop].c === leg.c` and that the legs are in date order without overlap. **The dates are the GDD's (§3):** round 1 is Mon 23 – Sun 29 Nov 2026, a week after the real calendar's cancelled 19–21 Nov Doha round, so the gaps read "Seventeen days." after L0 and "Three weeks." after Doha.
+- **Legs.** Every leg names its pack. A race leg names `stop`, an index into `PRO_TOUR` in courses.js. The checker asserts that `PRO_TOUR[stop].c === leg.c` and that the legs are in date order without overlap. A leg may carry **`crew`**: people from another pack who are in that town on that leg (R5: `crew:["vale"]`, bible 4.16; the scope rule is in §6.1). **The dates are the GDD's (§3):** round 1 is Mon 23 – Sun 29 Nov 2026, a week after the real calendar's cancelled 19–21 Nov Doha round, so the gaps read "Seventeen days." after L0 and "Three weeks." after Doha.
 - **Week templates** (GDD 4.5). Each key is `wd`+slot. A value marked `!` is a story seam that must be filled by a fixed beat in the pack (or a `var` group, or a hub). Any other value is an engine seam, run by `race.js` (or `road.js` for `depart`):
 
   | Seam | What it runs |
@@ -401,7 +401,8 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 | `town` | One of `hero`, `keeper`, `heart`, `wire`, `helper`, `cameo`. Only for town people. |
 | `tour:true` | Shared-pack people only, with `ri` (an index into `RIDERS`) for the two rivals, and `gear` and `ski` prompts. |
 | `trav:true` | Always travels with you (Rory). |
-| `wait` | `{leg, sp, taken}`. |
+| `wait` | `{leg, sp, taken, unless}`. `unless` (optional) is a condition: while it holds, `love.js` skips the wait, and a skipped wait is checked again on arrival at R9; the `taken` epilogue card is gated the same way (Vale, bible 4.16). |
+| `refs` | Reference renders for the person's anchor, as paths relative to `src/tour/`: `["refs/<id>-face.jpg", "refs/<id>-34.jpg", "refs/<id>-body.jpg"]`. Only for people whose woman casting is made from Dustin's 3D models (Nour, Vale), and used for the **woman casting's anchor only** (P1, §7). pack-check requires every listed file to exist under `src/tour/refs/`. |
 | `ambition` | Text. |
 | `lock` | A condition that must hold before any ♥ choice is offered: the leverage rule, Sacha's recusal, Quinn's `quinn_buried`, or holding `nico_leverage`. A lock **hides ♥ choices only**: the person's loved and hated tones still move spark while it holds (GDD 5.4), so a romance can open late without starting from nothing. |
 | `young` | Set automatically for anyone under 25 (S16). Never romanceable, never flirted with, in written lines or live lines. The checker uses it. |
@@ -558,6 +559,7 @@ Every key a lines file may hold:
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |
+| | `romnx` | At most n people have a claim on you (Nour's `nour_pier`, bible 3.8) |
 | Player and world | `en` | Energy is at least n |
 | | `adr` | Inside the adrenaline window |
 | | `sober` | You have not chosen `drink` this scene or tonight |
@@ -603,6 +605,8 @@ Every key a lines file may hold:
 | | `crown` / `plate` | Havasu outcomes: `win` or `lose` |
 | | `champ` | You are season champion (true or false) |
 | | `wear` / `wearx` | Story wear is at least / at most n |
+| | `luckk` | The person kissed for luck this weekend is one of these (an id, or `null` for nobody); recorded at race morning (Nour's `nour_press`, bible 3.8) |
+| | `podk` | The person you brought up for Champagne this weekend is one of these (an id, or `null`); recorded at the podium |
 
 ### 2.8 `fx`: the effect vocabulary
 
@@ -621,9 +625,11 @@ Every key a lines file may hold:
 | | `rom` | Set k's state |
 | | `romk` | `{other: state}` |
 | | `excl`, `hid`, `trav` | 1 sets, 0 clears. `trav` is refused while another follower is held. |
-| | `secret` | `[o, w, kind]`. `o` is a person id or `"*"`; `kind` is `love` (the default) or `crime`. |
+| | `secret` | `[o, w, kind]`. `o` is a person id or `"*"`; `kind` is `love` (the default) or `crime`. `secret:["told", n]` adds n to the weight of the love secret that `told` recorded (Nour's riser, bible 3.8). |
 | | `reveal` | Confess (romance brief 6.5 costs) |
-| | `leak` | A written exposure, now |
+| | `leak` | A written exposure, now. `leak:"told"` exposes the love secret that `told` recorded (Nour's riser, bible 3.8) |
+| | `jlall` | Jealousy +n (× style) for everyone else with a claim on you, as the song rule's "everyone with a claim" (GDD 5.6; Vale's `vale_shoot`, bible 4.16) |
+| | `know` | `know:n` marks k's trust reveal n as learned now: its panels play as the choice's `then`, and the reveal chat skips it (Nour, bible 3.8) |
 | | `lie` | Adds one to k's count; the matching secret's weight ×1.5 |
 | | `told` | Marks that you told k about someone else |
 | | `fly` | `"next"` or `"now"`: k flies out (ticket from `rules.costs.flyout`); a promise to meet at wd4 Evening (Thursday) |
@@ -996,7 +1002,7 @@ S = { v:1, seed, made:dn,
 - **`parts`** holds the story part ids on the ski (S2); **`c14`** counts VOS clause-14 breaches; **`hv`** lists the people holding a `hv_<id>` promise and **`visited`** the packs you have been to (§4.4); **`seen1`** records which top-bar meters have been introduced (§4.12).
 - **`res[leg]`** holds the weekend record (§3.6, reduced) plus the bands the story computed.
 - **`pp[k]`** is `mkp()` plus `sp`, `jl`, `wo`, `st` (state 0–8), `excl`, `hid`, `trav`, `taken`, `cx`, `bid:[asked, answered]`, `lied`, `told`, `prom`, `ult`, `wait`, `cs`, `dv`, `gl`, `chat`, `met`, `seen`, `know`, `mood` and `mem`.
-- **Size budget:** under 200 KB. 65 people × about 400 B, the log capped at 60, the backlog at 200 lines.
+- **Size budget:** under 200 KB. 67 people × about 400 B, the log capped at 60, the backlog at 200 lines.
 - **Saves happen** at every `slotEnd`, every seam, and every `did1`.
 - **On load:** `HS.report(S.seq)`, applied in order and each once (§4.9). If `S.cut` is set, the scene resumes on its panel.
 
@@ -1454,21 +1460,21 @@ Version 1 said about 2,310 pictures and $157. That was too low: it assumed about
 
 | | Pictures | Model cost at about $0.068 |
 |---|---|---|
-| Anchors and moods (season-long people, town locals, supporting faces) | about 270 | |
-| Video-call portraits, rival gear and skis | about 42 | |
+| Anchors and moods (season-long people, town locals, supporting faces) | about 286 | |
+| Video-call portraits, rival gear and skis | about 50 | |
 | Places (Miami, the eight towns), travel sets, inserts, race moments | about 270 | |
-| Kits: Miami about 125, travellers about 150, town locals about 315 | about 590 | |
-| Story panels, designed casting: Miami arcs and the home round about 500, Miami runs and set pieces about 40, the opening about 20, touring about 300, towns about 120 each (about 960), endings and the epilogue about 80 | about 1,900 | |
-| Kiss, morning and podium-rail panels (16 ♥ roles × 2 castings × 3) | 96 | |
-| **Pre-made total** | **about 3,170** | |
-| The same, plus 15% for paid failures and prompt fixes | **about 3,640** | **about $250** |
-| The other casting's panels and kits, made on demand the first time a player reaches them (about 40% of panels have a ♥ role in them), with 15% | up to about 1,100 more | up to about $75 |
-| **Ceiling** if every other casting is reached | **about 4,750** | **about $325** |
+| Kits: Miami about 145, travellers about 174, town locals about 315 | about 634 | |
+| Story panels, designed casting: Miami arcs and the home round about 612 (Vale about 112), Miami runs and set pieces about 40, the opening about 20, touring about 385 (Nour about 85), towns about 120 each (about 960), endings and the epilogue about 80 | about 2,100 | |
+| Kiss, morning and podium-rail panels (18 ♥ roles × 2 castings × 3) | 108 | |
+| **Pre-made total** (with Nour, about 127, and Vale, about 150, added 1 Dec 2026) | **about 3,450** | |
+| The same, plus 15% for paid failures and prompt fixes | **about 3,960** | **about $270** |
+| The other casting's panels and kits, made on demand the first time a player reaches them (about 40% of panels have a ♥ role in them), with 15% | up to about 1,350 more | up to about $92 |
+| **Ceiling** if every other casting is reached | **about 5,300** | **about $360** |
 | Before the root switches (merge two): the shared anchors, gear, sets, inserts and travellers' kits; Miami's places, faces and kits; every panel through Doha; Doha's pack | about 1,050 | about $72 |
 
 **Time:** at 2 requests a minute and 10–15 s a picture, the 1,050 that merge two waits for take about 9 hours of filling once Dustin has approved the anchors, and the whole pre-made set about 30 hours, if the gateway does not throttle. A player needs about two weeks of real play to reach round 3.
 
-**What the table rests on:** hand counts, provisional until D1's count fixtures give the real figure (§5.3), **which is what Dustin is told before C0 freezes the tags** (GDD 11.3 #4), with Netlify's unmeasured overhead on top. The price per picture is the GDD's figure and is not verified here. `tools/packs.mjs` prints the real count and dollars at every build, and pack-check fails a pack that is over its budget (`tour.json` `budget`: `tr` 900, `mia` 950, each race town 230, Havasu 260, until the `--stats` count replaces them).
+**What the table rests on:** hand counts, provisional until D1's count fixtures give the real figure (§5.3), **which is what Dustin is told before C0 freezes the tags** (GDD 11.3 #4), with Netlify's unmeasured overhead on top. The price per picture is the GDD's figure and is not verified here. `tools/packs.mjs` prints the real count and dollars at every build, and pack-check fails a pack that is over its budget (`tour.json` `budget`: `tr` 1,050 (with Nour), `mia` 1,125 (with Vale), each race town 230, Havasu 260, until the `--stats` count replaces them).
 
 ---
 
@@ -1486,9 +1492,12 @@ It errors, or warns where marked, on everything below. `--stats` prints sizes, p
 **References:**
 - Every person, place, `@role`, `<c>:<place>`, set, insert, plan, run, beat (`cue`, `seen`, `in`), sponsor, card, part and side named exists.
 - Every schedule row's place resolves in the packs the person appears in.
+- Every `refs` path in a `people.json` entry exists under `src/tour/refs/` (§2.4).
 
 **Scope:**
 - A pack's lines name only its own places and people, plus `tr` people (so Teo's book beats are written in the town's pack). Miami people only through `remote`, `fly` or `crew`.
+- A person on a leg's `crew` list (§2.2) may name `<c>:<place>` of that leg's pack in `at` and `bg`, on that leg only; the beat lookup matches it against `S.at` in that pack (Vale's `olb:cove` and `olb:corso` at R5, bible 4.16).
+- A traveller's date may use a town's own plan while that town's pack is loaded (Nour's `nour_aper` on Olbia's `olb_aperitivo`, bible 3.8).
 - **`dock` and `epi` panels** may also name `<c>:<place>` in any pack (the memory a panel carries); a **`follow` block** names no place at all: its schedule and panels use only `@role` and travel sets.
 - Rivals' `ri` agrees with `RIVALS` in core.js.
 - `tour.json` legs agree with `PRO_TOUR` (`c`, order and count).
@@ -1512,8 +1521,10 @@ It errors, or warns where marked, on everything below. `--stats` prints sizes, p
   |---|---|
   | `<pack>_<id>_met` | You first speak with that person (answering their call counts) |
   | `mia_vos_clean` | At R8 wd1: VOS was never signed, or was signed and no Vos wash was ever used (with `mia_vos_cut`, what the Basin vote reads) |
-  | `tr_case_tip` | A fling that ended badly holds a `crime` secret about you, or a betrayal-by-neglect candidate acts (beats also set it with `fx.flag`, bible 7.2) |
+  | `tr_case_tip` | A fling that ended badly holds a `crime` secret about you, or a betrayal-by-neglect candidate acts, **except `nour_cold`**, which is a love leak (beats also set it with `fx.flag`, bible 7.2) |
   | `mia_run_any` | Any Miami night run ends |
+  | `tr_boyd_fell` | `hav_bag` (R9 wd5 Night) resolves with `tr_side_brito` or `tr_side_kerr` and the sting lands (the outcome that later selects Boyd's ending **Falls**, bible 4.14); set at once, before the End of the Dock, so `nour_dock` and the epilogue read the same value (bible 3.8) |
+  | `mia_vale_breach` | While `mia_vale_deal` holds: a race-morning public kiss with anyone else, a Champagne pick of anyone else at Flirting or further or spark 50+, a `post` with another ♥ in shot, or a love secret with another ♥ leaking through a post, a broadcast or a photo. It clears `mia_vale_deal`; whenever `mia_vale_deal` is cleared, by this or any effect, Vale's `hid` returns to 1 unless her state is Together or All in or `mia_vale_out` is set (bible 4.16) |
   | `tr_side_default` | R7 ends with no side picked |
 
 - Every flag set is read somewhere, or by an `epi`. Warning only.
@@ -1648,8 +1659,8 @@ The audit's plan (`scratchpad/race/pkgs/PLAN.md`, copied to `docs/race-audit/` b
 | **R4** Courses and conditions | [E] | §3.8 | `src/game/courses.js`, `src/game/pro3.js` | E0 (develops ∥ R1; verified after R1 and RA-17) | `sim --pro` all PRO_TOUR courses and variants at §3.8's gate; screenshots of each in 3D and 2D; free play's picker unchanged; `--qref` written |
 | **K1** Kernel | [E] | §4.1–4.3, §4.10, the folk vocabulary §2.7–2.8 (with `in`, `hub` and `follow`) | `src/tour/{tour,clock,events,folk}.js` | E0, D1 (formats) | `tests/packs` fixture plays: sleep, a slot, "Skip to …", a greeting cut, a beat, a `var` group, a host with a part, a hub, a text |
 | **S1** Server: talk and cloud | [E] | §1.6, §4.15 | `netlify/functions/tour-talk.mts`, `netlify/server/index.ts` (the added route), `db/schema.ts`, the new migration, `tests/talk.mjs`, `tests/cloud.mjs`, `tests/talk-old.mjs` (today's, moved) | D1 (`talkcast.json` format) | `test:talk`, `test:talk:old`, `tests/cloud.mjs` |
-| **P1** Picture catalog | [E] | §5.1–5.5 | `netlify/lib/art.mts` (configuration as arguments), `netlify/lib/tourart.mts`, `tests/art.mjs`, `tests/art-old.mjs` (today's, moved) | D1 (catalog format), P0 | `test:art` with the fixture catalog; `test:art:old` unchanged |
-| **C0** Shared tables | [C] | `tour.json` (legs, weeks, rules at GDD values, look texts, bans, budgets), `tr/sets.json` (13, with `box`), `tr/inserts.json`, `tr/press.json`, `tr/wakeline.json`, `mia/radio.json`, `mia/plans.json` | those files | D1 | pack-check clean; **Dustin is given the count fixtures' picture count and dollars**, then the look texts are frozen and he is told the tags are fixed |
+| **P1** Picture catalog | [E] | §5.1–5.5. Anchors for people with a refs entry (people.json `"refs": ["refs/<id>-face.jpg", "refs/<id>-34.jpg", "refs/<id>-body.jpg"]`) are made with those renders as reference pictures, for the woman casting only; pack-check requires the files to exist under `src/tour/refs/`. | `netlify/lib/art.mts` (configuration as arguments), `netlify/lib/tourart.mts`, `tests/art.mjs`, `tests/art-old.mjs` (today's, moved) | D1 (catalog format), P0 | `test:art` with the fixture catalog; `test:art:old` unchanged |
+| **C0** Shared tables | [C] | `tour.json` (legs, weeks, rules at GDD values, look texts, bans, budgets), `tr/sets.json` (13, with `box`), `tr/inserts.json`, `tr/press.json`, `tr/wakeline.json`, `mia/radio.json`, `mia/plans.json`; R5's `crew:["vale"]` (bible 4.16); the tour broadcast's kit in `look`, and Sydney and Australia in `tr`'s `allow` (Nour, bible 3.8) | those files | D1 | pack-check clean; **Dustin is given the count fixtures' picture count and dollars**, then the look texts are frozen and he is told the tags are fixed |
 
 ### Wave 2
 
@@ -1693,19 +1704,28 @@ The audit's plan (`scratchpad/race/pkgs/PLAN.md`, copied to `docs/race-audit/` b
 | WP | Pack and files | From the bible | Notes |
 |---|---|---|---|
 | **C1** The rivals | `tr/people.json` (rival entries), `tr/lines/{camille,nico}.json` | 3.1, 3.2 | **Dustin reads both rivals' first scenes before the rest are written** (GDD 11.3). Proof first. |
-| **C2** Travellers | `tr/lines/{rory,quinn,lux,marisa,teo}.json`, the rest of `tr/people.json` | 3.3–3.7 | Beats through R1 first; the rest after the proof. Teo's book beats in `crime:false` towns are written in the town's pack by its writer (§2.3). |
-| **C3** Miami places and family | `mia/{city,people,street}.json`, `mia/lines/{chela,yanet,hap,ronny,nadege}.json` | 4.1–4.8, 4.18 | Proof first. Eleven places, the club among them (§8.1 on its name); "the marina in Coconut Grove", never its real name. |
-| **C4** Miami ♥ | `mia/lines/{ari,marlo,yoyi,reese}.json` | 4.9–4.12 | Proof first. |
-| **C5** Miami money and law, the home round | `mia/lines/{vos,boyd,brito,lourdes,rafael,lionel,kerr,mallory}.json`, `mia/runs.json`, the R8 beats | 4.13–4.17, 4.19 | Proof first. |
-| **C6** Doha | `doh/**` | 5.1 | Proof first. Restraint week; no crime in the town but Teo's book beat |
+| **C2** Travellers | `tr/lines/{rory,quinn,lux,marisa,teo,nour}.json`, the rest of `tr/people.json` (Nour's entry with `refs`, §2.4) | 3.3–3.8 | Beats through R1 first (Nour's `nour_hosp` among them); the rest after the proof. Teo's book beats in `crime:false` towns are written in the town's pack by its writer (§2.3). |
+| **C3** Miami places and family | `mia/{city,people,street}.json`, `mia/lines/{chela,yanet,hap,ronny,nadege}.json` | 4.1–4.8, 4.19 | Proof first. `mia/people.json` gains `vale` (with `refs`, §2.4; her lines are C4's). Eleven places, the club among them (§8.1 on its name); "the marina in Coconut Grove", never its real name. |
+| **C4** Miami ♥ | `mia/lines/{ari,marlo,yoyi,reese,vale}.json` | 4.9–4.12, 4.16 | Proof first. Vale's R5 beats play in Olbia through R5's `crew` (§6.1). |
+| **C5** Miami money and law, the home round | `mia/lines/{vos,boyd,brito,lourdes,rafael,lionel,kerr,mallory}.json`, `mia/runs.json`, the R8 beats | 4.13–4.15, 4.17, 4.18, 4.20 | Proof first. Told: Vale's two R8 beats (`vale_plug`, `vale_wake`) and her part in `vos_party`; `boyd_inlet`'s ride choice sets `mia_inlet_rode` (or the engine sets it when `mia_run_inlet` ends); Nour's `nour_cold` (R8 wd6 Evening) and `boyd_sunday`'s text variant on `tr_riser_defied`. |
+| **C6** Doha | `doh/**` | 5.1 | Proof first. Restraint week; no crime in the town but Teo's book beat. Nour hosts Friday hospitality (`nour_hosp`, fixed) and is a face chip in `camille_pools` |
 | **C7** Pattaya | `pat/**` | 5.2 | No royal references; Thai checked by a speaker; Teo's book beat here |
-| **C8** Grand Cayman | `cay/**` | 5.3 | The Easter Monday week; no qualifying; one-lap ride |
+| **C8** Grand Cayman | `cay/**` | 5.3 | The Easter Monday week; no qualifying; one-lap ride; `sevenmile` stays open to 24:00 on Easter Saturday (Nour's crew barbecue) |
 | **C9** Daytona Beach | `dab/**`, `dab/runs.json` | 5.4 | Local heat, the rig run, the pier handoff run |
-| **C10** Olbia | `olb/**` | 5.5 | The *Lantern* party is a hub |
+| **C10** Olbia | `olb/**` | 5.5 | The *Lantern* party is a hub. Nour hosts the press scrum (`nour_riser`, fixed) and `nour_buyers` is a conversation in `olb_party`; Vale's two rows and her wd4 Evening beat (`vale_render`) play here through `crew`; the airport fine becomes a beat, `olb_fine`, ordered before `nour_gate` |
 | **C11** Győr | `gyr/**` | 5.6 | Lili's `shield`; the storm hold in the `box` set |
 | **C12** Lake Toba | `tob/**` | 5.7 | A kiss at most; no ferry plot; Batak checked |
-| **C13** Lake Havasu | `hav/**`, `hav/runs.json` | 5.8 | The four motos; the bag run; the post-race hub before the End of the Dock |
+| **C13** Lake Havasu | `hav/**`, `hav/runs.json` | 5.8 | The four motos; the bag run; the post-race hub before the End of the Dock. Nour hosts the press scrum (`nour_mic`, fixed); `nour_cams` is an ally tile in `hav_bag`'s briefing |
 | **C14** Opening and endings | `mia/lines/open.json` (`ev:'open'` beats), `tr/endings.json` (frames, the dock frame, Noche Buena frames, next season's texts) | GDD 2, 10; bible 6 | The opening is proof first. |
+
+**What Nour and Vale need from the engine** (bible 3.8 and 4.16, added from Dustin's 3D models on 1 Dec 2026; each lands in the package that owns the file):
+- **K5** (`race.js`): Nour's grid-walk caption on the pontoon panel; her caption in the unhosted Saturday scrums (R2, R4, R6, R8); her voice in the Sunday press conference, with the **Name her** answer; a stand-in host for one round when `nour_benched` is set (the engine clears it after that round); `luckk` recorded at race morning and `podk` at the Champagne pick. `nour_hosp` (R1 5e), `nour_riser` (R5 6e), `nour_mic` (R9 6e) and `nour_cold` (R8 6e) are fixed beats that replace their seam's default content.
+- **K3** (`love.js`): `romnx`, `know:n`, `leak:"told"`, `secret:["told", n]` and `jlall` (§2.7–2.8); `wait.unless` (§2.4); Vale's contract hook and `hid` rule (`mia_vale_breach`, §6.1); `vale_nolies` is broken by any `lie` whose `k` is `vale`.
+- **K6** (`fame.js`, `money.js`): Nour's airtime (GDD 5.5); `roof` paid from someone else's money (it credits `S.roof` without charging your cash; Vale's `vale_fitting`); the money axis reads `mia_vale_took`, `mia_vale_both` and `mia_vale_line`.
+- **The bag run:** `tr_boyd_fell` (§6.1), and a non-card ally tile in the Havasu briefing (`nour_cams`).
+- **D1** (pack-check): `refs` (§2.4), the `crew` scope rule and a traveller's date on a town's plan (§6.1).
+- **P0 and P1:** the woman castings' anchors are made from `refs` (the P1 row above), so `make()` accepts a committed file as a reference for an anchor, and P0's spike checks a portrait made that way. Vale's entry sends only her two cropped renders (face and three-quarter), not the full-body one (bible 4.16).
+- **C3:** Miami's `lang.safe` gains "pana" once a speaker has checked it (Vale).
 
 **Human checks outside the agents** (GDD 11.1; §6.2):
 - Every non-English word, by a native speaker, before it enters `lang.safe`: Thai, Batak, Indonesian, Arabic, Hungarian, Sardinian, Kreyòl.
@@ -1728,8 +1748,8 @@ The audit's plan (`scratchpad/race/pkgs/PLAN.md`, copied to `docs/race-audit/` b
 
 | Risk or call | Mitigation, or the default until Dustin says otherwise |
 |---|---|
-| Content is the critical path: 65 people, 14 packages | The checker's minimums from day one. C1 is read by Dustin first. Proof first: Miami and Doha written and played before C7–C13 (§7). Fixtures let engine work proceed without content. |
-| Picture spend and credits | About $250 pre-made, up to about $325 if every other casting is reached (§5.7), plus Netlify's unmeasured overhead; the real figure comes from the count fixtures and goes to Dustin before C0 freezes the tags. The catalog bounds the spend, wording fixes never re-bill (S15), and the filler yields to players. Watch the credit balance, because the whole site 503s when credits run out (both games, during merge one). |
+| Content is the critical path: 67 people, 14 packages | The checker's minimums from day one. C1 is read by Dustin first. Proof first: Miami and Doha written and played before C7–C13 (§7). Fixtures let engine work proceed without content. |
+| Picture spend and credits | About $270 pre-made, up to about $360 if every other casting is reached (§5.7, with Nour and Vale), plus Netlify's unmeasured overhead; the real figure comes from the count fixtures and goes to Dustin before C0 freezes the tags. The catalog bounds the spend, wording fixes never re-bill (S15), and the filler yields to players. Watch the credit balance, because the whole site 503s when credits run out (both games, during merge one). |
 | Pictures missing at launch | Two merges (S13): the root switches only once Miami's and Doha's pictures exist and the anchors are pinned. |
 | Two games on one origin during merge one | `/t/` has its own service worker scope and cache names, and its activate never deletes the root's caches; the tour's functions have their own paths (S14); free-play keys keep their shapes (§3.10). |
 | Faces drift; a re-pinned anchor re-bills its panels | Pins before panels. Named references. P0 spike. Remake only on purpose. |
