@@ -313,5 +313,175 @@ console.log('The committed catalog');
   check(!!t && Object.keys(t.CATALOG).length > 0 && t.store === 'tour-art', 'netlify/lib/catalog loads' + (t ? ` (${Object.keys(t.CATALOG).length} pictures, ${Object.keys(t.skipped).length} waiting for people not written yet)` : ': ' + err));
 }
 
+// ---- the four functions (P2), on stand-in stores, with a stand-in image model and a stand-in fetch: nothing leaves the machine
+const fnArt = await import('../netlify/functions/tour-art.mts');
+const fnMake = await import('../netlify/functions/tour-artmake.mts');
+const fnFill = await import('../netlify/functions/tour-art-fill.mts');
+const fnPin = await import('../netlify/functions/tour-art-pin.mts');
+const ENV = (more = {}) => n => ({NETLIFY_AI_GATEWAY_URL: 'https://gw.example', NETLIFY_AI_GATEWAY_KEY: 'k', ...more})[n];
+const art = () => T;
+
+console.log('GET /api/tour-art');
+{
+  const st = new Store(), now = Date.UTC(2026, 11, 2, 12);
+  await put(st, T, 'tr-gate-day');
+  const ask = (c, t = now, env = ENV()) => fnArt.handle(new Request('https://site.example/api/tour-art' + (c == null ? '' : '?c=' + c)), {}, {store: st, art, env, now: t});
+  let r = await ask('doh'), j = await r.json();
+  const scoped = K.filter(k => ['doh', 'tr', 'mia', 'epi'].includes(T.META[k].c));
+  check(r.status === 200 && j.c === 'doh' && j.on === true && j.total === scoped.length && j.ready['tr-gate-day'] === T.tagOf('tr-gate-day') && j.rest.length === scoped.length - 1 && r.headers.get('cache-control') === 'no-store',
+    `?c=doh answers ready and rest for doh, tr, mia and epi only (${j.total})`);
+  const w1 = (await st.get('want/doh', {type: 'json'})).t;
+  await ask('doh', now + 9 * 60_000);
+  const w2 = (await st.get('want/doh', {type: 'json'})).t;
+  await ask('doh', now + 10 * 60_000);
+  const w3 = (await st.get('want/doh', {type: 'json'})).t;
+  check(w1 === now && w2 === now && w3 === now + 10 * 60_000, 'want/<c> is written on the first ask and then at most every 10 minutes');
+  j = await (await ask(null)).json();
+  check(j.c === 'tr' && j.total === K.filter(k => ['tr', 'mia', 'epi'].includes(T.META[k].c)).length, 'without c it answers for tr, mia and epi');
+  const bad = await Promise.all(['xx', '../a', 'DOH', 'dohx'].map(c => ask(c).then(r => r.status)));
+  check(bad.every(s => s === 400) && !st.m.has('want/xx'), 'a c that is not a pack is refused and writes nothing: ' + bad.join(','));
+  j = await (await ask('doh', now, ENV({HS_ART: 'off'}))).json();
+  check(j.on === false && !('today' in j), 'HS_ART=off shows as on:false, and the tour has no daily count unless HS_ART_DAILY is set');
+  const tag = T.tagOf('tr-gate-day');
+  r = await fnArt.handle(new Request('https://site.example/api/tour-art/' + tag + '/tr-gate-day'), {tag, key: 'tr-gate-day'}, {store: st, art, env: ENV(), now});
+  const body = new Uint8Array(await r.arrayBuffer());
+  check(r.status === 200 && r.headers.get('content-type') === 'image/png' && /immutable/.test(r.headers.get('cache-control')) && new TextDecoder().decode(body.slice(0, 11)) === 'X tr-gate-d', 'GET /api/tour-art/<tag>/<key> serves the picture, cached for good');
+  const miss = await Promise.all([['0000000000', 'tr-gate-day'], [tag, 'nope'], [T.tagOf(places[0]), places[0]]].map(([t, k]) => fnArt.handle(new Request('https://site.example/x'), {tag: t, key: k}, {store: st, art, env: ENV(), now}).then(r => r.status)));
+  check(miss.every(s => s === 404), 'a wrong tag, an unknown key or a picture not made yet is 404');
+  check(JSON.stringify(fnArt.config.path) === '["/api/tour-art","/api/tour-art/:tag/:key"]' && fnArt.config.method === 'GET', 'tour-art answers at /api/tour-art and /api/tour-art/:tag/:key');
+}
+
+console.log('POST /api/tour-art-make');
+{
+  const st = new Store(), g = model(), now = Date.UTC(2026, 11, 2, 12);
+  const req = (body, origin = 'https://site.example') => new Request('https://site.example/api/tour-art-make', {method: 'POST', headers: origin ? {origin} : {}, body: typeof body === 'string' ? body : JSON.stringify(body)});
+  const ask = (body, env = ENV(), origin) => fnMake.ask(req(body, origin), {store: () => st, gen: () => g, art, env, now});
+  const place = places[0];
+  const out = [await ask({key: place}), await ask({key: place})];
+  check(out.join() === 'made,there' && g.calls.length === 1 && st.m.has('img/' + place + '.' + T.tagOf(place)), 'it makes a catalog picture once and keeps it in the stand-in store');
+  const refused = [await ask({key: 'mia-nobody-flat'}), await ask({key: '__proto__'}), await ask('{bad'), await ask({key: place}, ENV(), 'https://evil.example'), await ask({key: 'x'.repeat(300)})];
+  check(refused.join() === 'unknown picture,bad json,bad json,forbidden,too long' && g.calls.length === 1, 'a key not in the catalog, bad JSON, another site and a long body are refused: ' + refused.join(', '));
+  const other = places[1];
+  const off = await ask({key: other}, ENV({HS_ART: 'off'}));
+  const noGw = await fnMake.ask(req({key: other}), {store: () => st, gen: () => g, art, env: () => undefined, now});
+  check(off === 'off' && noGw === 'off' && g.calls.length === 1 && (await ask({key: place}, ENV({HS_ART: 'off'}))) === 'there', 'HS_ART=off (or no gateway) makes nothing; what is kept is still there');
+  const x = xs.find(k => T.CATALOG[k].refs?.length && isPlace(T.CATALOG[k].from));
+  await put(st, T, T.CATALOG[x].from); for (const a of T.CATALOG[x].refs) await put(st, T, a);
+  check((await ask({key: x})) === 'pin' && g.calls.length === 1, 'a panel whose anchors are not pinned waits for the pin');
+  check(fnMake.config.background === true && fnMake.config.path === '/api/tour-art-make' && fnMake.config.method === 'POST' && fnMake.config.rateLimit?.windowLimit > 0, 'tour-artmake is a rate-limited background function at /api/tour-art-make');
+}
+
+console.log('The scheduled fill');
+{
+  const now = Date.UTC(2026, 11, 2, 12);
+  const fakeFetch = (status = 202) => { const f = async (url, o) => { f.calls.push({url: String(url), o, key: JSON.parse(o.body).key}); return new Response(null, {status}); }; f.calls = []; return f; };
+  let st = new Store(), f = fakeFetch();
+  let r = await fnFill.tick({store: st, art, env: ENV(), site: 'https://site.example', fetch: f, now});
+  check(r.sent.length === 2 && f.calls.length === 2 && new Set(r.sent).size === 2 && f.calls.every(c => c.url === 'https://site.example/api/tour-art-make' && c.o.method === 'POST' && c.o.headers.origin === 'https://site.example'),
+    'a tick asks /api/tour-art-make for 2 different pictures by default: ' + r.sent.join(', '));
+  check(r.sent.every(k => T.META[k].t === 'anchor' && ['tr', 'mia', 'doh'].includes(T.META[k].c)), 'on an empty store it starts with tier 0, the anchors of tr, mia and doh');
+  f = fakeFetch();
+  r = await fnFill.tick({store: st, art, env: ENV({HS_ART_FILL: '5'}), site: 'https://site.example', fetch: f, now});
+  check(r.sent.length === 5 && new Set(r.sent).size === 5, 'HS_ART_FILL sets how many a tick asks for');
+  // a picture being made counts, and so does a picture this tick asked for: never the same one twice, nor one made from it
+  st = new Store(); f = fakeFetch();
+  const place = places[0], night = K.find(k => kind(k) === 'place' && T.CATALOG[k].from === place);
+  for (const k of K) if (['anchor', 'mood', 'gear', 'ski'].includes(kind(k))) { await put(st, T, k); if (T.cfg.needsPin(k)) await pin(st, T, k); }
+  r = await fnFill.tick({store: st, art, env: ENV({HS_ART_FILL: '20'}), site: 'https://site.example', fetch: f, now});
+  check(r.sent.length === 20 && new Set(r.sent).size === 20 && r.sent.every(k => !r.sent.includes(T.CATALOG[k].from)), 'within a tick nothing is asked for twice, nor anything made from what was just asked for');
+  for (let i = 0; i < 4; i++) await st.setJSON('lock/' + places[i] + '.' + T.tagOf(places[i]), {t: now - 1000});
+  f = fakeFetch();
+  r = await fnFill.tick({store: st, art, env: ENV(), site: 'https://site.example', fetch: f, now});
+  const at4 = r.sent.length;
+  await st.setJSON('lock/' + places[4] + '.' + T.tagOf(places[4]), {t: now - 1000});
+  await st.setJSON('lock/' + places[5] + '.' + T.tagOf(places[5]), {t: now - 10 * 60_000});   // left behind by a crash: does not count
+  f = fakeFetch();
+  const r5 = await fnFill.tick({store: st, art, env: ENV(), site: 'https://site.example', fetch: f, now});
+  const r5b = await fnFill.tick({store: st, art, env: ENV({HS_ART_FILL_BUSY: '9'}), site: 'https://site.example', fetch: fakeFetch(), now});
+  check(at4 === 2 && r5.why === 'busy' && !f.calls.length && r5b.sent.length === 2 && (await fnFill.making(st, now)) === 5, 'with 4 being made it still asks; with 5 (more than HS_ART_FILL_BUSY) it skips the tick; a stale lock does not count');
+  // lazy pictures are never asked for, even with everything else made
+  st = new Store();
+  for (const k of K) if (!T.META[k].lazy) { await put(st, T, k); if (T.cfg.needsPin(k)) await pin(st, T, k); }
+  f = fakeFetch();
+  r = await fnFill.tick({store: st, art, env: ENV({HS_ART_FILL: '20'}), site: 'https://site.example', fetch: f, now});
+  check(!r.sent.length && !f.calls.length && r.why === 'nothing to make', 'lazy pictures are never asked for by the fill');
+  st = new Store(); f = fakeFetch();
+  const offs = [await fnFill.tick({store: st, art, env: ENV({HS_ART: 'off'}), site: 'https://site.example', fetch: f, now}), await fnFill.tick({store: st, art, env: () => undefined, site: 'https://site.example', fetch: f, now}),
+    await fnFill.tick({store: st, art, env: ENV({HS_ART_FILL: '0'}), site: 'https://site.example', fetch: f, now})];
+  check(offs.every(o => !o.sent.length) && !f.calls.length && offs[0].why === 'off', 'HS_ART=off, no gateway or HS_ART_FILL=0: the fill asks for nothing');
+  f = fakeFetch(500);
+  r = await fnFill.tick({store: st, art, env: ENV({HS_ART_FILL: '5'}), site: 'https://site.example', fetch: f, now});
+  check(f.calls.length === 1, 'a request that is not queued stops the tick');
+  check(fnFill.config.schedule === '* * * * *', 'the fill runs every minute');
+}
+
+console.log('POST /api/tour-art-pin');
+{
+  const st = new Store(), now = Date.UTC(2026, 11, 2, 12), TOKEN = 'correct horse battery staple 42';
+  const a = anchors[0], tag = T.tagOf(a);
+  const post = (body, token = TOKEN, env = ENV({HS_PIN_TOKEN: TOKEN})) => fnPin.handle(new Request('https://site.example/api/tour-art-pin', {method: 'POST', headers: token == null ? {} : {'x-pin-token': token}, body: JSON.stringify(body)}), {store: st, art, env, now});
+  const unset = await post({key: a, tag, ok: true}, TOKEN, ENV());
+  const wrong = await Promise.all([null, '', 'wrong', TOKEN + 'x', TOKEN.slice(0, -1)].map(t => post({key: a, tag, ok: true}, t).then(r => r.status)));
+  check(unset.status === 503 && wrong.every(s => s === 403) && ![...st.m.keys()].some(k => /^(pin|reject)\//.test(k)), 'with HS_PIN_TOKEN unset, or a missing or wrong token, nothing is written: ' + [unset.status, ...wrong].join(','));
+  check(fnPin.tokenOk(TOKEN, TOKEN) && !fnPin.tokenOk(TOKEN, undefined) && !fnPin.tokenOk(undefined, TOKEN) && !fnPin.tokenOk('', '') && !fnPin.tokenOk('a'.repeat(5000), TOKEN), 'tokenOk is true only for the token that is set');
+  const srcPin = readFileSync(join(ROOT, 'netlify/functions/tour-art-pin.mts'), 'utf8');
+  const fn = srcPin.slice(srcPin.indexOf('export function tokenOk'), srcPin.indexOf('export type PinDeps'));
+  check(/timingSafeEqual\(a, b\)/.test(fn) && /createHash\("sha256"\)\.update\(String\(given/.test(fn) && /createHash\("sha256"\)\.update\(want/.test(fn) && !/given\s*===|===\s*want|want\s*===|given\.length/.test(fn) && !/["'`]x-pin-token["'`]\)\s*===/.test(srcPin),
+    'the token is compared in constant time: both sides hashed to 32 bytes, then timingSafeEqual, never ===');
+  let r = await post({key: a, tag, ok: true});
+  check(r.status === 409 && !st.m.has('pin/' + a), 'a picture that has not been made at that tag cannot be approved');
+  await put(st, T, a);
+  r = await post({key: a, tag, ok: true});
+  let j = await r.json();
+  check(r.status === 200 && j.pinned && j.current && await T.pinned(st, a), 'the right token pins pin/<key> to the tag, and the machinery reads it as pinned');
+  const bads = await Promise.all([{key: 'nope-flat', tag, ok: true}, {key: a, tag: 'zz', ok: true}, {key: a, tag}, {key: '__proto__', tag, ok: true}].map(b => post(b).then(r => r.status)));
+  check(bads.every(s => s === 400), 'an unknown key, a bad tag or no ok is refused');
+  r = await post({key: a, tag, ok: false, note: '  Too old for the part. ' + 'x'.repeat(400)});
+  const rej = await st.get('reject/' + a, {type: 'json'});
+  check(r.status === 200 && rej.tag === tag && rej.note.startsWith('Too old for the part.') && rej.note.length === 300 && !st.m.has('pin/' + a) && !(await T.pinned(st, a)), 'a reject writes reject/<key> with the note and takes back a pin of that tag');
+  const b = anchors[1]; await put(st, T, b); await post({key: b, tag: T.tagOf(b), ok: true});
+  await st.setJSON('pin/' + anchors[2], '1234567890');
+  j = await (await fnPin.handle(new Request('https://site.example/api/tour-art-pin'), {store: st, art, env: ENV({HS_PIN_TOKEN: TOKEN}), now})).json();
+  check(j.pins[b] === T.tagOf(b) && j.pins[anchors[2]] === '1234567890' && !j.pins[a] && j.rejects[a].tag === tag && j.rejects[a].note === '', 'GET lists pins and rejects without the token, but leaves out the reject notes');
+  j = await (await fnPin.handle(new Request('https://site.example/api/tour-art-pin', {headers: {'x-pin-token': TOKEN}}), {store: st, art, env: ENV({HS_PIN_TOKEN: TOKEN}), now})).json();
+  check(/Too old/.test(j.rejects[a].note), 'with the token, GET includes the reject notes');
+  const short = await fnPin.handle(new Request('https://site.example/api/tour-art-pin', {method: 'POST', headers: {'x-pin-token': 'short'}, body: JSON.stringify({key: b, tag: T.tagOf(b), ok: true})}), {store: st, art, env: ENV({HS_PIN_TOKEN: 'short'}), now});
+  check(short.status === 503, 'a token shorter than 20 characters leaves pinning off');
+  r = await post({key: a, tag, ok: true});
+  check(r.status === 200 && !st.m.has('reject/' + a) && await T.pinned(st, a), 'approving it later clears the reject');
+  const put405 = await fnPin.handle(new Request('https://site.example/api/tour-art-pin', {method: 'DELETE'}), {store: st, art, env: ENV({HS_PIN_TOKEN: TOKEN}), now});
+  check(put405.status === 405 && fnPin.config.path === '/api/tour-art-pin' && fnPin.config.rateLimit?.windowLimit > 0 && fnPin.config.rateLimit.windowLimit <= 60, 'other methods are refused, and the endpoint is rate-limited');
+
+  console.log('tools/pins.mjs');
+  const {createServer} = await import('node:http');
+  const {exportPins} = await import('../tools/pins.mjs');
+  const {spawnSync, execFile} = await import('node:child_process');
+  // a stand-in site on this machine, answering GET /api/tour-art-pin from the pin function and the stand-in store
+  let hits = 0;
+  const srv = createServer(async (q, s) => { hits++; const res = await fnPin.handle(new Request('http://127.0.0.1' + q.url, {method: q.method}), {store: st, art, env: ENV(), now}); s.writeHead(res.status, {'content-type': 'application/json'}); s.end(await res.text()); });
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+  const from = 'http://127.0.0.1:' + srv.address().port, outA = join(TMP, 'pins-a.json'), outB = join(TMP, 'pins-b.json');
+  const got = await exportPins({from, out: outA});
+  const file = readJSON(outA);
+  check(file.pins[a] === tag && file.pins[b] === T.tagOf(b) && Object.keys(file.pins).join() === Object.keys(file.pins).sort().join() && !file.rejects[a] && JSON.stringify(got) === JSON.stringify(file), 'exportPins writes the site\'s pins, sorted, to the file it is given');
+  const cli = await new Promise(ok => execFile(process.execPath, [join(ROOT, 'tools/pins.mjs'), '--from', from, '--out', outB], (e, so, se) => ok({e, so, se})));
+  const none = spawnSync(process.execPath, [join(ROOT, 'tools/pins.mjs'), '--out', join(TMP, 'pins-c.json')], {encoding: 'utf8'});
+  srv.close();
+  check(!cli.e && readFileSync(outB, 'utf8') === readFileSync(outA, 'utf8') && /pinned/.test(cli.so), 'the command line, with --from and --out, writes the same file');
+  check(none.status === 2 && !existsSync(join(TMP, 'pins-c.json')) && /--from/.test(none.stderr) && hits === 2, 'without --from it reaches nothing and writes nothing');
+  check(!/netlify\.app|https:\/\/holeshot/.test(readFileSync(join(ROOT, 'tools/pins.mjs'), 'utf8')), 'tools/pins.mjs names no site of its own');
+  const cat2 = join(TMP, 'cat-pins'); cpSync(cb.cat, cat2, {recursive: true}); cpSync(outA, join(cat2, 'pins.json'));
+  const withPins = loadDir(cat2, {refsRoot: join(ROOT, 'netlify/lib')});
+  check(!('pins' in withPins.files) && Object.keys(tourArt(withPins).CATALOG).length === K.length, 'pins.json beside the catalog is not read as a catalog file');
+}
+
+console.log('netlify.toml');
+{
+  const toml = readFileSync(join(ROOT, 'netlify.toml'), 'utf8');
+  const fns = ['tour-art', 'tour-artmake', 'tour-art-fill', 'tour-art-pin'];
+  check(fns.every(f => new RegExp(`\\[functions\\."${f}"\\]\\s*\\n\\s*included_files = \\["netlify/lib/catalog/\\*\\*", "netlify/lib/refs/\\*\\*"\\]`).test(toml)) && !/^\[functions\]/m.test(toml) && fns.every(f => existsSync(join(ROOT, 'netlify/functions', f + '.mts'))),
+    'the four tour functions, and only they, bundle the catalog and the reference renders');
+}
+
 if (fail.length) { console.log('FAILED\n' + fail.join('\n')); process.exit(1); }
 console.log('OK');
