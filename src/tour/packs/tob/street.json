@@ -21,6 +21,9 @@
       "up"
      ]
     ],
+    "wear": {
+     "togar": "church"
+    },
     "shot": "Togar in the lit church doorway at night with a hymn book in one hand, beckoning toward the camera with the other, choir behind him.",
     "say": [
      [
@@ -229,7 +232,7 @@
     "light": "night",
     "who": [],
     "shot": "A grill of whole lake fish over glowing coals at a roadside stall at night, smoke curling under a tin roof, a cook fanning the coals.",
-    "cap": "The cook turns the fish with her fingers and asks where you're from."
+    "cap": "The cook fans the coals and asks where you're from."
    },
    {
     "bg": "palmwine",

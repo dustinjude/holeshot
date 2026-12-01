@@ -24,7 +24,7 @@
    "down": [
     "I've got nothing left for arguing. Try tomorrow.",
     "Leave it. I'm too tired to be angry properly.",
-    "Sit if you want. I won't talk."
+    "Stay if you like. I'm out of words."
    ],
    "cold": [
     "No comment. You taught me that one.",
@@ -423,7 +423,7 @@
     "Two stars. The timing was good."
    ],
    "down": [
-    "I'll laugh later. I'm saving it.",
+    "Save that one. I'll want it tomorrow.",
     "Thank you. I know you're trying."
    ]
   },
@@ -457,12 +457,12 @@
    "Fine. Honest. The wind was a bastard."
   ],
   "back": [
-   "Back of the field. The lake doesn't care who you are.",
+   "Back of the field. Twelve riders, one wind, and the wind won.",
    "Bad day on the water. I shot it anyway. You looked furious. Good."
   ],
   "dnf": [
-   "You stopped. The ski, or you? The ski. Good.",
-   "I've got the frame where it died. You don't want it."
+   "You stopped. I looked for you before I looked for the ski.",
+   "I've got the frame where it ended. You don't want it."
   ],
   "ahead": {
    "nico": {
@@ -470,20 +470,20 @@
      "First, and ahead of Nico. I watched Teo watch you cross. Good frame."
     ],
     "pod": [
-     "Ahead of Nico. Somebody's envelope bought less than they hoped."
+     "Ahead of Nico. Was Nico slow today, or paid to be? I'll find out."
     ],
     "pts": [
-     "Not the podium. But ahead of Nico, and you did it for free."
+     "Not the podium. But ahead of Nico, whatever Nico was paid."
     ]
    }
   },
   "behind": {
    "nico": {
     "pod": [
-     "Nico got the higher step. I'd love to know what it cost."
+     "Nico on the higher step. So that envelope wasn't for today."
     ],
     "pts": [
-     "Nico ahead of you. I'm shooting the podium. And whoever pays for it."
+     "Nico ahead of you. Whatever Teo paid for, it wasn't this."
     ],
     "back": [
      "Nico finished ahead. I didn't shoot Nico. I shot Teo's face."
@@ -506,6 +506,7 @@
    "scene": [
     {
      "bg": "shore",
+     "light": "day",
      "who": [
       [
        "dian",
@@ -517,6 +518,7 @@
     },
     {
      "bg": "shore",
+     "light": "day",
      "who": [
       [
        "dian",
@@ -533,6 +535,7 @@
     },
     {
      "bg": "shore",
+     "light": "day",
      "who": [
       [
        "dian",
@@ -549,6 +552,7 @@
     },
     {
      "bg": "shore",
+     "light": "day",
      "who": [
       [
        "dian",
@@ -684,7 +688,7 @@
        "flat"
       ]
      ],
-     "shot": "Dian sits on an upturned fishing canoe under the old pier's single lamp at night, a camera body held in both hands.",
+     "shot": "Dian sits on an upturned fishing canoe under the old pier's single lamp at night, the long-lens rig held in both hands.",
      "cap": "Dian's text was one word: shore. Dian is already there, shooting nothing."
     },
     {
@@ -695,8 +699,8 @@
        "down"
       ]
      ],
-     "shot": "Dian, close, under the pier lamp at night, face lit by the glow of a camera body's screen turned away from the camera.",
-     "cap": "The paddock's edge, long lens. Teo's folder. Nico's hand. An envelope.",
+     "shot": "Dian, close, under the pier lamp at night, face lit by the glow of the rig's screen, turned away from the camera.",
+     "cap": "On Dian's long lens: Teo's folder open, an envelope going into Nico's hand.",
      "v": [
       {
        "when": {
@@ -726,7 +730,7 @@
        "cold"
       ]
      ],
-     "shot": "Dian lowers the camera body under the pier lamp at night and looks straight toward the camera, jaw set.",
+     "shot": "Dian lowers the long-lens rig under the pier lamp at night and looks straight toward the camera, jaw set.",
      "say": [
       [
        "dian",
@@ -772,6 +776,7 @@
    "scene": [
     {
      "bg": "balige",
+     "light": "day",
      "who": [
       [
        "dian",
@@ -804,17 +809,19 @@
      "then": [
       {
        "bg": "balige",
+       "light": "day",
        "who": [
         [
          "dian",
          "down"
         ]
        ],
-       "shot": "Dian goes still under the hospitality canopy at dusk, camera body lowered, guests laughing out of focus behind.",
+       "shot": "Dian goes still under the hospitality canopy at dusk, the long-lens rig lowered, guests laughing out of focus behind.",
        "cap": "Dian goes very still. The guests keep laughing. The lens comes down."
       },
       {
        "bg": "balige",
+       "light": "day",
        "who": [
         [
          "dian",
@@ -831,13 +838,14 @@
       },
       {
        "bg": "balige",
+       "light": "day",
        "who": [
         [
          "dian",
          "flat"
         ]
        ],
-       "shot": "Dian thumbs a button on the back of the camera body at dusk, head down, the lake grey and windy beyond the canopy.",
+       "shot": "Dian thumbs a button on the back of the photo rig at dusk, head down, the lake grey and windy beyond the canopy.",
        "cap": "Dian deletes the frame. Then the setup shots. Then the whole day-rate folder."
       }
      ]
@@ -855,6 +863,7 @@
    "scene": [
     {
      "bg": "balige",
+     "light": "day",
      "who": [
       [
        "dian",
@@ -884,6 +893,7 @@
     },
     {
      "bg": "balige",
+     "light": "day",
      "who": [
       [
        "dian",
@@ -900,13 +910,9 @@
     },
     {
      "bg": "balige",
-     "who": [
-      [
-       "nour",
-       "flat"
-      ]
-     ],
-     "shot": "Nour stands at the edge of the press scrum at dusk, black zip jacket closed to the collar, handheld microphone lowered, watching.",
+     "light": "day",
+     "who": [],
+     "shot": "An unmanned broadcast rig on a tripod at the press scrum's edge at dusk, a handheld mic with a blank flag on its stand.",
      "cap": "The broadcast mic waits at the edge. Nobody is asking about the race now.",
      "v": [
       {
@@ -1197,7 +1203,7 @@
        "up"
       ]
      ],
-     "shot": "Dian walks the grassy lakeshore at dusk, sandals in one hand, a camera body slung, fishing canoes pulled up alongside.",
+     "shot": "Dian walks the grassy lakeshore at dusk, sandals in one hand, a photo rig slung, fishing canoes pulled up alongside.",
      "cap": "A scooter on the shore road: \"Horas!\" Dian shouts it back, badly."
     },
     {
@@ -1430,7 +1436,7 @@
     "noflag": "tob_con",
     "sp": 30
    },
-   "text": "The envelope frames run. Under them, your quote: \"It's nothing.\" Word for word.",
+   "text": "Story's filed. Lake only. You said the envelope was nothing. I'm done asking.",
    "opts": [
     {
      "t": "\"I'm sorry.\"",
@@ -1470,7 +1476,7 @@
     "noflag": "tob_con",
     "spx": 29
    },
-   "text": "The envelope frames run. Under them, your quote: \"It's nothing.\" Word for word.",
+   "text": "Story's filed. Lake only. You said the envelope was nothing. I'm done asking.",
    "opts": [
     {
      "t": "\"I'm sorry.\"",
@@ -1851,7 +1857,7 @@
     "Rough one. The water didn't care. I did."
    ],
    "dnf": [
-    "DNF. I watched the ski, not the clock. You're fine? Then fine."
+    "Out early. I looked for you first, the result second. You.re fine? Fine."
    ],
    "crash": [
     "I put the lens down and ran. Don't make me do that again."

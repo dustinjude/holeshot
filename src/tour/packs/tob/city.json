@@ -138,7 +138,6 @@
    "p": "A white church with a tall steeple on a green hill, the lake far below, family tombs with small Batak roofs in the rice fields.",
    "pn": "The white steeple floodlit against the dark hill, warm light through the open church doors.",
    "acts": [
-    "tob_a_service",
     "tob_a_choir"
    ]
   },
@@ -243,24 +242,6 @@
    }
   },
   {
-   "id": "tob_a_service",
-   "at": "church",
-   "label": "Sit at the back for the Sunday service",
-   "slot": [
-    "m"
-   ],
-   "when": {
-    "wd": [
-     7
-    ]
-   },
-   "cost": 0,
-   "en": 5,
-   "fx": {
-    "pmood": 8
-   }
-  },
-  {
    "id": "tob_a_choir",
    "at": "church",
    "label": "Listen to choir practice from the steps",
@@ -292,19 +273,19 @@
  },
  "press": {
   "win": [
-   "{me} takes the {trophy} on {town}.",
+   "{trophy} goes to {me} on {town}.",
    "{town}: {me} wins in the afternoon wind.",
    "Nine hundred metres up, {me} rides on top."
   ],
   "pod": [
    "A podium for {me} at {town}.",
-   "{me} on the {trophy} podium after a rough moto 2.",
+   "{trophy}: {me} on the podium after a rough moto 2.",
    "{town}: {me} survives the wind and finishes on the podium."
   ],
   "pts": [
    "{me} scores points at {town}.",
    "{place} at {town} for {me}.",
-   "{me} brings home points from the caldera."
+   "{me} takes points out of the caldera."
   ],
   "back": [
    "{town}'s wind humbles {me}.",
