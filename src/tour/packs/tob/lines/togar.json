@@ -398,7 +398,7 @@
      "t": "Drink with the table, then sing",
      "tone": "wild",
      "drink": true,
-     "fx": {"flag": "tob_drank", "en": -10},
+     "fx": {"flag": "tob_drank"},
      "odds": {"base": 0.5, "lvl": {"flow": 0.1}},
      "win": {
       "fx": {"b": 4, "bk": {"poltak": 4}},
