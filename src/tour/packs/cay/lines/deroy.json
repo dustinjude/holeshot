@@ -4,7 +4,7 @@
    "up": [
     "Good day for the water. That's all I'll say to you.",
     "The rays are friendly today. Somebody ought to be.",
-    "I'm smiling at the weather, child. Not at you."
+    "I'm smiling at the weather. Not at you."
    ],
    "flat": [
     "You want something, say it plain.",
@@ -37,9 +37,17 @@
     }
    ],
    "flat": [
-    "Round the whole island on a ski? Hm. We'll see.",
+    {
+     "x": "Round the whole island on a ski? Hm. We'll see.",
+     "when": {
+      "wd": [
+       1,
+       6
+      ]
+     }
+    },
     "Everybody comes to look at our water. Few of them read it.",
-    "Grand Cayman, child. Twenty-two miles, and no two of them alike.",
+    "Grand Cayman. Twenty-two miles, and no two of them alike.",
     {
      "x": "Verna adopted you too? She adopts anybody who stands still long enough.",
      "at": "camp"
@@ -75,14 +83,14 @@
    "flat": [
     "Hm. Sit. I'm thinking about wind.",
     "Your grandmother knows you ride round islands for a living?",
-    "Watch the colour, child. Green is sand. Dark blue is trouble.",
+    "Watch the colour. Pale is sand. Brown is coral. Coral always wins.",
     {
      "x": "Cruise people are in. Count the hats. It passes the time.",
      "at": "gtbar"
     }
    ],
    "down": [
-    "Long day. Forty tourists, and every one wanted a photo kissing a ray.",
+    "Forty tourists a boat, and every one wants a photo kissing a ray.",
     "Engine coughed twice coming in. Twice I prayed.",
     "Quiet today, child. Not you. Me."
    ],
@@ -94,7 +102,7 @@
   },
   "2": {
    "up": [
-    "Child! Come here. I have a story, and it's mostly true.",
+    "Come here. I have a story, and it's mostly true.",
     "There's my racer. Sit, I saved the good shade.",
     "You're getting island colour. Careful. You'll never leave.",
     {
@@ -113,7 +121,14 @@
    "flat": [
     "Sit. The wind keeps backing west. I don't like it.",
     "Clouds over West Bay. Could be nothing. Mostly it's nothing.",
-    "Jody came by asking after you. Asking very casual. Hm.",
+    {
+     "x": "Jody came by asking after you. Asking very casual. Hm.",
+     "when": {
+      "spo": {
+       "jody": 15
+      }
+     }
+    },
     {
      "x": "Engine off. Listen. That's the reef out there, breathing.",
      "at": "sound"
@@ -141,10 +156,10 @@
     "Child! The best part of my day just walked in.",
     "There's my racer. Sit. Tell me everything, and slowly.",
     "You know what you are now? Island. Sorry, no refunds.",
-    "My sister says next year you eat at her table. That's not a question.",
-    "Look at you. Brown as a sea grape and twice as stubborn.",
+    "Verna says next year you eat at her table. That's not a question.",
+    "Look at you. Salt in your hair and the island in your walk.",
     {
-     "x": "Easter on the sand, child. Eat first. Then we talk about the wind.",
+     "x": "Easter on the sand. Eat first. Then we talk about the wind.",
      "at": "camp"
     },
     {
@@ -155,7 +170,7 @@
     }
    ],
    "flat": [
-    "Sit, child. Nothing needs saying. That's allowed here.",
+    "Sit. Nothing needs saying. That's allowed here.",
     "The water's talking today. Listen with me a while.",
     "Half a century on this Sound, and it still teaches me something every week.",
     "Tide's turning. Old men and tides, we both take our time.",
@@ -174,7 +189,7 @@
    "down": [
     "Bad day on the water. The water always wins the bad days.",
     "Sit with me. Don't ask. I'll tell you when I'm ready.",
-    "I'm thinking about old storms. Pass me that water."
+    "I'm thinking about old storms. Don't mind me."
    ],
    "cold": [
     "Child, I'm vexed with you. Give me a day.",
@@ -215,7 +230,10 @@
      },
      "r": "\"It comes in with the ships, child. And it leaves with them.\""
     }
-   ]
+   ],
+   "when": {
+    "at": "sound"
+   }
   },
   {
    "id": "deroy_c_young",
@@ -241,7 +259,7 @@
      "r": "\"Me, then. You, now. Don't tell anybody I said so.\""
     },
     {
-     "t": "Ask to see the old helmet",
+     "t": "Ask if he kept anything from it",
      "tone": "sweet",
      "fx": {
       "b": 2,
@@ -253,10 +271,11 @@
   },
   {
    "id": "deroy_c_boat",
-   "ask": "Ask how an old boat stays so clean",
+   "ask": "Ask how an old boat has no scars",
    "st": 1,
    "when": {
-    "t": 55
+    "t": 55,
+    "at": "sound"
    },
    "line": "Ivan. I took her into the mangroves, tied her to six trees, and stayed with her.",
    "opts": [
@@ -286,7 +305,7 @@
    "when": {
     "t": 60
    },
-   "line": "I ferried a man's guests out to yachts like those. Good money. No questions.",
+   "line": "I used to ferry a man's guests out to the big yachts. Good money. No questions.",
    "opts": [
     {
      "t": "Ask whose guests",
@@ -294,7 +313,7 @@
      "fx": {
       "t": 4
      },
-     "r": "\"A man in linen.\" Deroy starts the engine. That's the end of it."
+     "r": "\"A man in linen.\" Deroy looks away. That's the end of it."
     },
     {
      "t": "Say everybody needs the money",
@@ -311,7 +330,7 @@
      "fx": {
       "t": 2
      },
-     "r": "Deroy nods. He's still looking at the yachts a long time after."
+     "r": "Deroy nods. He doesn't say anything else for a long while."
     }
    ]
   },
@@ -328,7 +347,7 @@
       "b": 3,
       "t": 2
      },
-     "r": "\"First lesson, child: stop talking while the water's talking.\""
+     "r": "\"First lesson: stop talking while the water's talking.\""
     },
     {
      "t": "\"Patience is for second place.\"",
@@ -344,7 +363,7 @@
    "id": "deroy_c_back",
    "ask": "Bring him a cold ginger beer and apologise",
    "st": -1,
-   "line": "Ginger beer. You asked around, then. Sit, child. I'm listening.",
+   "line": "Ginger beer. You asked around, then. Sit. I'm listening.",
    "opts": [
     {
      "t": "Apologise properly",
@@ -389,14 +408,14 @@
    "down": [
     "I hear you. Sit a while.",
     "Some days the sea gives nothing back. This is one.",
-    "Later, child. My ears are tired."
+    "Later. My ears are tired."
    ]
   },
   "joke": {
    "up": [
     "Ha! I'm stealing that for the tourists.",
     "That's good. That's a forty-dollar joke on my boat.",
-    "Child, you're wasted on racing."
+    "You're wasted on racing. Come work my boat."
    ],
    "flat": [
     "I heard it. I'm deciding.",
@@ -404,7 +423,7 @@
     "Tell it to Marlon. He laughs at anything."
    ],
    "down": [
-    "Not today, child. Save it for me.",
+    "Not today. Save it for me.",
     "I'll laugh tomorrow. I promise.",
     "Good try. The tide's not funny today either."
    ]
@@ -412,13 +431,13 @@
  },
  "race": {
   "win": [
-   "Child! I'm telling people I won it. Nobody believes me.",
+   "I'm telling people I won it. Nobody believes me.",
    "Round the whole island, first. The rays are going to hear about this.",
    "All my life on this water, and I never saw it ridden like that."
   ],
   "pod": [
    "A podium round my island. Sit. The ginger beer is on me.",
-   "Podium, child. By tomorrow I'll be telling it bigger than it was.",
+   "Podium. By tomorrow I'll be telling it bigger than it was.",
    "Up there on the box. Verna's going to cry. Don't tell her I said."
   ],
   "pts": [
@@ -434,7 +453,7 @@
   "dnf": [
    "What broke? Never mind. Sit. Drink some water first.",
    "The island took your ski, not you. That's the right way round.",
-   "Marlon's already gone for the trailer. Breathe, child."
+   "Marlon's already gone for the trailer. Breathe."
   ],
   "crash": [
    "I came the minute I heard. Lie still, child. Lie still.",
@@ -453,7 +472,7 @@
      "Ahead of the crimson ski. That one's worth a ginger beer by itself."
     ],
     "back": [
-     "A hard day. The crimson ski had a harder one. Small mercies, child."
+     "A hard day. The crimson ski had a harder one. Small mercies."
     ]
    },
    "camille": {
@@ -497,7 +516,7 @@
      "Camille was up front. It doesn't matter tonight. Next round it might."
     ],
     "dnf": [
-     "Camille finished and you didn't. One race, child. Islands are patient."
+     "Camille finished and you didn't. One race. Islands are patient."
     ]
    }
   },
@@ -509,7 +528,7 @@
     "A podium! I told every tourist on the boat. Two of them clapped."
    ],
    "pts": [
-    "Points, I heard. Good. Keep finishing, child. The rest comes."
+    "Points, I heard. Good. Keep finishing. The rest comes."
    ],
    "back": [
     "Back of the field, the radio said. The sea humbles us all. Come back to ours."
@@ -571,7 +590,7 @@
      "say": [
       [
        "deroy",
-       "Verna. The condo's man is at her camp. She wants you there. Your call, child."
+       "Verna. The condo's man is at her camp. She wants you there. Your call."
       ]
      ]
     }
@@ -841,7 +860,7 @@
      "say": [
       [
        "deroy",
-       "West and north coasts rough. The north coast worst. That's your race, child."
+       "West and north coasts rough. The north coast worst. That's your race."
       ]
      ],
      "v": [
@@ -916,7 +935,7 @@
        "rory": 2
       }
      },
-     "r": "Rory is already reaching for a wrench before you finish."
+     "r": "You find Rory at the trailer. He's reaching for a wrench before you finish."
     }
    ]
   },
@@ -949,19 +968,19 @@
       ]
      ],
      "shot": "Deroy steers his white open boat across North Sound in golden late-afternoon light, the sun low, the water shading from aqua to deep blue.",
-     "cap": "Back of the field. Deroy says nothing about it. He only says: come.",
+     "cap": "Deroy doesn't talk about the race. He only says: come.",
      "v": [
       {
        "when": {
         "ahead": "camille"
        },
-       "cap": "Back of the field, but ahead of Camille. Deroy calls that a story already."
+       "cap": "Ahead of Camille, at least. Deroy calls that a story already. Then: come."
       },
       {
        "when": {
         "ahead": "nico"
        },
-       "cap": "Back of the field, and still ahead of Nico. Deroy only says: come."
+       "cap": "Still ahead of Nico. Deroy doesn't mention it. He only says: come."
       },
       {
        "when": {
@@ -1038,7 +1057,7 @@
       ]
      ],
      "shot": "Deroy walks up the sand toward the camp's string lights at dusk, cap in hand, the barbecue drum glowing orange ahead of him.",
-     "cap": "He waits for the sun to go before he starts the engine. Then he walks you back to camp."
+     "cap": "He waits until the sun is gone. Then he takes you back to the camp."
     }
    ]
   }
