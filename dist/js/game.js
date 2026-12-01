@@ -159,7 +159,10 @@ const SITES=[
      [2220,1250],[2420,1600,.9],[2180,1950,.9],[2360,2280],[2120,2540],[1720,2470],[1380,2250],[1040,2470],[760,2520]],
    land:[],zones:[],marks:[{t:'startboat',f:.012}]},
   // An alpine lake: granite islands under pines, a gap between two of them, and snow on the peaks all round. Wind chop off the glacier.
-  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,
+  // Run in reverse, the line moves 5% of a lap on, off the corner at the first control point, so the field runs about 260 m
+  // to the first corner that needs a lift (start, read by buildCourse). Forward keeps its line: no start point gives that
+  // lap a real first turn.
+  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,start:[0,.05],
    ctrl:[[700,3600],[680,2900],[760,2200],[1000,1600,.8],[860,1100,.8],[1100,560],[1700,400],[2200,700],[2350,1250],[2900,1450],[3300,1900],[3150,2500],[2600,2600,.85],[2200,2950,.85],[2500,3450],[2150,3950],[1500,4050],[1000,3900]],
    land:[[1650,1250,170,1],[1530,1420,110,0],[2700,2050,140,1],[1650,2750,190,1],[1480,2900,120,0],[1750,3350,130,1]],
    zones:[[3300,1900,320,.5]],marks:[{t:'startboat',f:.012}]},
@@ -169,7 +172,9 @@ const SITES=[
    land:[[1700,1300,180,1],[1550,1470,120,0],[2750,2450,170,1],[1600,3300,200,1],[1450,3480,130,0]],
    zones:[[3500,2200,300,.35]],marks:[{t:'huts',x:3050,y:3500},{t:'startboat',f:.012}],boats:[[.45,.6,1]]},
   // A city river loop: stone quays and parkland, a skyline on every side, and two steel bridges to run under.
-  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,
+  // In reverse the line moves 5.4% of a lap on, off the corner at the first control point, for about 210 m to the first
+  // corner that needs a lift. Forward stays where it is, because the city's runs on this river go forward.
+  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,start:[0,.054],
    ctrl:[[650,3300],[640,2600],[520,2000],[800,1450],[640,950],[1000,450],[1700,380],[2200,700],[2250,1250,.85],[2700,1550,.85],[3250,1400],[3550,1850],[3300,2400],[2750,2500],[2450,2950],[2700,3450],[2250,3900],[1500,3850],[1050,3650]],
    land:[],marks:[{t:'bridge',f:.36,steel:true},{t:'bridge',f:.83,steel:true}]},
   // After the real Jet Around Cayman: one lap of Grand Cayman, clockwise, from Seven Mile Public Beach heading north. Calm in
@@ -308,15 +313,28 @@ function buildCourse(site,rev){
     for(let y=y0;y<=y1;y+=90){wall(x0-60,y); wall(x1+60,y);}
     site.bowlBox=[x0,y0,x1,y1];
   }
+  // The start line can sit anywhere on the lap: a site's start:[forward, reverse] is a fraction of the lap from the first
+  // control point. The path and its turns are turned round so that index 0 is the line. This comes after all the land is
+  // placed, on the unturned path, so the scenery and the banks stay exactly where they were.
+  const so=((Math.round(((site.start&&site.start[rev?1:0])||0)*N)%N)+N)%N;
+  if(so){
+    const r=path.slice(so).concat(path.slice(0,so)); path.length=0; for(const p of r) path.push(p);
+    for(const t of turns) t.idx=(t.idx-so+N)%N;
+    turns.sort((a,b)=>a.idx-b.idx);                                     // gridUp finds the first buoy ahead of the grid by this order
+  }
   const marks=(site.marks||[]).map(m=>{
     if(m.f==null) return Object.assign({idx:-1,h:0,w:0},m);
-    const idx=((Math.round((rev?1-m.f:m.f)*N)%N)+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
+    // Bridges and arches keep their place on the water. So does the start boat, unless the line has moved: then it goes
+    // beside the new grid. (Left where it was, it would lie far down the lap; moved on a reverse course whose line has not
+    // moved, such as the lagoon's night runs, it would come within a few feet of an island.)
+    const idx=m.t==='startboat'&&so?Math.round(m.f*N)%N:((Math.round((rev?1-m.f:m.f)*N)-so)%N+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
     if(m.t==='bridge'||m.t==='arch') for(const sd of [-1,1]) land.push({x:p.x-p.ty*sd*(p.w+34),y:p.y+p.tx*sd*(p.w+34),r:20,top:0,obj:true});
     return o;
   });
   // checkpoints: the point on the course nearest each named place
   const cps=(site.cps||[]).map(c=>{let bi=0,bd=1e18; for(let j=0;j<N;j++){const d=(path[j].x-c[0])**2+(path[j].y-c[1])**2; if(d<bd){bd=d; bi=j;}} return {idx:bi,name:c[2]};});
   if(rev) cps.reverse();
+  if(so) cps.sort((a,b)=>a.idx-b.idx);                                  // they are met in lap order from the moved line
   return {path,N,L,turns,land,marks,cps,zones:site.zones||[]};
 }
 
@@ -849,8 +867,10 @@ const KEY='holeshot.';
 const RSTAT=[['launch','Launch',.9,1.16],['corner','Corners',.9,1.16],['chopR','Rough',.9,1.18]];
 const CSTAT=[['top','Speed',.94,1.06],['acc','Accel',.8,1.2],['turn','Turn',.8,1.2],['stab','Stable',.75,1.35]];
 // The tour is a season of race weekends, ending at Havasu. Each weekend is two motos on the same course: moto points add up to the
-// weekend overall, and the weekend overall pays series points on the same scale.
-const TOUR=[[6,false],[10,false],[2,false],[9,false],[3,false],[7,false],[4,false],[8,false],[0,false]], PTS=[25,20,16,13,11,9,7,5,3,1], MOTOS=TOUR.length*2;
+// weekend overall, and the weekend overall pays series points on the same scale. Riverfront (round 4) and Glacier Lake
+// (round 6) are run in reverse: forward, both give the field 800 m or more flat out before a corner that needs a lift, and
+// reversed (with the line moved, see start in SITES) they have a real first turn and go round anticlockwise.
+const TOUR=[[6,false],[10,false],[2,false],[9,true],[3,false],[7,true],[4,false],[8,false],[0,false]], PTS=[25,20,16,13,11,9,7,5,3,1], MOTOS=TOUR.length*2;
 const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0b0','#9be23c','#c98a3e'];
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
@@ -1228,19 +1248,19 @@ function craftOf(i){return CRAFTS[i===tour.r?tour.c:(i*2+1)%CRAFTS.length].name;
 // the weekend so far: after moto 1, the points it paid; after moto 2, the overall
 function showWeekend(){
   el.podBtn.hidden=true; statCells([]);
-  const S=SITES[TOUR[tour.last&&tour.round%2===0?tour.last.stop:tStop()][0]];
+  const st=TOUR[tour.last&&tour.round%2===0?tour.last.stop:tStop()], S=SITES[st[0]], rv=st[1]?' reverse':'';
   if(tour.round%2===1){
     const p1=RACERS.map(()=>0); tour.m1.forEach((ri,i)=>{p1[ri]=i+1;});
     const ord=RACERS.map((r,i)=>i).sort((a,b)=>tour.wk[b]-tour.wk[a]||p1[a]-p1[b]), pos=ord.indexOf(tour.r)+1, slot=tour.m1.indexOf(tour.r);
     el.place.textContent=ordinal(pos);
-    el.resEyebrow.textContent='Weekend after moto 1 · '+S.name;
+    el.resEyebrow.textContent='Weekend after moto 1 · '+S.name+rv;
     board(ord.map(i=>({name:RACERS[i].full+(i===tour.r?' (you)':''),craft:'Moto 1 '+ordinal(p1[i]),val:tour.wk[i]+' pts',extra:'',me:i===tour.r})));
     el.sum.textContent='Moto 2 lines up in the order moto 1 finished: you start on the '+(slot<5?'front':'back')+' row. Points from both motos add up to the weekend overall; a tie goes to moto 2.';
     el.again.textContent='Start moto 2'; resAction=startCountdown; el.swap.hidden=true;
   }else{
     const L=tour.last, pos=L.ord.indexOf(tour.r)+1;
     el.place.textContent=pos===1?'Winner':ordinal(pos);
-    el.resEyebrow.textContent='Weekend overall · '+S.name;
+    el.resEyebrow.textContent='Weekend overall · '+S.name+rv;
     board(L.ord.map((i,n)=>({name:RACERS[i].full+(i===tour.r?' (you)':''),craft:'Motos '+L.p1[i]+'\u2011'+L.p2[i],val:L.wk[i]+' pts',extra:'+'+PTS[n]+' series',me:i===tour.r})));
     el.sum.textContent=(pos===1?'You won the weekend.':RACERS[L.ord[0]].full+' won the weekend. You were '+ordinal(pos)+' overall.')+' The top three go up for the award ceremony.';
     el.again.textContent='Award ceremony'; el.swap.hidden=true;
@@ -1262,10 +1282,10 @@ function showStandings(){
       rows:order.slice(0,3).map(i=>({ri:i,name:RACERS[i].full+(i===tour.r?' (you)':''),val:tour.pts[i]+' pts'})),after:HX.on?hsExit:backToSetup});
   }else{
     const st=TOUR[tStop()];
-    el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+', two motos.';
+    el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+(st[1]?' reverse':'')+', two motos.';
     el.again.textContent='Next weekend'; resAction=startCountdown; el.swap.hidden=false;
     // in the city the next weekend is five days off, and a lot can happen in five days
-    if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
+    if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+(st[1]?' reverse':'')+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
   }
 }
 
@@ -4501,7 +4521,7 @@ function showTab(t){
     TOUR.forEach((st,i)=>{
       const s=SITES[st[0]], d=document.createElement('div'); d.className='opt site'+(i===cur?' cur':'');
       const l=document.createElement('span'); l.textContent=s.name;
-      const sm=document.createElement('small'); sm.textContent='Round '+(i+1)+' · two motos · '+lapsTxt(s.laps)+' each'; l.appendChild(sm);
+      const sm=document.createElement('small'); sm.textContent='Round '+(i+1)+(st[1]?' · reverse':'')+' · two motos · '+lapsTxt(s.laps)+' each'; l.appendChild(sm);
       const n=document.createElement('span'); n.className='laps'; n.textContent=i<cur?(tour.hist[i]?ordinal(tour.hist[i])+' overall':'Done'):i===cur?(tour.round%2?'Moto 2 next':'Next'):'';
       d.append(siteIcon(st[0]),l,n); el.list.appendChild(d);
     });

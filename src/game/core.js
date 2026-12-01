@@ -158,7 +158,10 @@ const SITES=[
      [2220,1250],[2420,1600,.9],[2180,1950,.9],[2360,2280],[2120,2540],[1720,2470],[1380,2250],[1040,2470],[760,2520]],
    land:[],zones:[],marks:[{t:'startboat',f:.012}]},
   // An alpine lake: granite islands under pines, a gap between two of them, and snow on the peaks all round. Wind chop off the glacier.
-  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,
+  // Run in reverse, the line moves 5% of a lap on, off the corner at the first control point, so the field runs about 260 m
+  // to the first corner that needs a lift (start, read by buildCourse). Forward keeps its line: no start point gives that
+  // lap a real first turn.
+  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,start:[0,.05],
    ctrl:[[700,3600],[680,2900],[760,2200],[1000,1600,.8],[860,1100,.8],[1100,560],[1700,400],[2200,700],[2350,1250],[2900,1450],[3300,1900],[3150,2500],[2600,2600,.85],[2200,2950,.85],[2500,3450],[2150,3950],[1500,4050],[1000,3900]],
    land:[[1650,1250,170,1],[1530,1420,110,0],[2700,2050,140,1],[1650,2750,190,1],[1480,2900,120,0],[1750,3350,130,1]],
    zones:[[3300,1900,320,.5]],marks:[{t:'startboat',f:.012}]},
@@ -168,7 +171,9 @@ const SITES=[
    land:[[1700,1300,180,1],[1550,1470,120,0],[2750,2450,170,1],[1600,3300,200,1],[1450,3480,130,0]],
    zones:[[3500,2200,300,.35]],marks:[{t:'huts',x:3050,y:3500},{t:'startboat',f:.012}],boats:[[.45,.6,1]]},
   // A city river loop: stone quays and parkland, a skyline on every side, and two steel bridges to run under.
-  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,
+  // In reverse the line moves 5.4% of a lap on, off the corner at the first control point, for about 210 m to the first
+  // corner that needs a lift. Forward stays where it is, because the city's runs on this river go forward.
+  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,start:[0,.054],
    ctrl:[[650,3300],[640,2600],[520,2000],[800,1450],[640,950],[1000,450],[1700,380],[2200,700],[2250,1250,.85],[2700,1550,.85],[3250,1400],[3550,1850],[3300,2400],[2750,2500],[2450,2950],[2700,3450],[2250,3900],[1500,3850],[1050,3650]],
    land:[],marks:[{t:'bridge',f:.36,steel:true},{t:'bridge',f:.83,steel:true}]},
   // After the real Jet Around Cayman: one lap of Grand Cayman, clockwise, from Seven Mile Public Beach heading north. Calm in
@@ -307,15 +312,28 @@ function buildCourse(site,rev){
     for(let y=y0;y<=y1;y+=90){wall(x0-60,y); wall(x1+60,y);}
     site.bowlBox=[x0,y0,x1,y1];
   }
+  // The start line can sit anywhere on the lap: a site's start:[forward, reverse] is a fraction of the lap from the first
+  // control point. The path and its turns are turned round so that index 0 is the line. This comes after all the land is
+  // placed, on the unturned path, so the scenery and the banks stay exactly where they were.
+  const so=((Math.round(((site.start&&site.start[rev?1:0])||0)*N)%N)+N)%N;
+  if(so){
+    const r=path.slice(so).concat(path.slice(0,so)); path.length=0; for(const p of r) path.push(p);
+    for(const t of turns) t.idx=(t.idx-so+N)%N;
+    turns.sort((a,b)=>a.idx-b.idx);                                     // gridUp finds the first buoy ahead of the grid by this order
+  }
   const marks=(site.marks||[]).map(m=>{
     if(m.f==null) return Object.assign({idx:-1,h:0,w:0},m);
-    const idx=((Math.round((rev?1-m.f:m.f)*N)%N)+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
+    // Bridges and arches keep their place on the water. So does the start boat, unless the line has moved: then it goes
+    // beside the new grid. (Left where it was, it would lie far down the lap; moved on a reverse course whose line has not
+    // moved, such as the lagoon's night runs, it would come within a few feet of an island.)
+    const idx=m.t==='startboat'&&so?Math.round(m.f*N)%N:((Math.round((rev?1-m.f:m.f)*N)-so)%N+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
     if(m.t==='bridge'||m.t==='arch') for(const sd of [-1,1]) land.push({x:p.x-p.ty*sd*(p.w+34),y:p.y+p.tx*sd*(p.w+34),r:20,top:0,obj:true});
     return o;
   });
   // checkpoints: the point on the course nearest each named place
   const cps=(site.cps||[]).map(c=>{let bi=0,bd=1e18; for(let j=0;j<N;j++){const d=(path[j].x-c[0])**2+(path[j].y-c[1])**2; if(d<bd){bd=d; bi=j;}} return {idx:bi,name:c[2]};});
   if(rev) cps.reverse();
+  if(so) cps.sort((a,b)=>a.idx-b.idx);                                  // they are met in lap order from the moved line
   return {path,N,L,turns,land,marks,cps,zones:site.zones||[]};
 }
 

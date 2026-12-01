@@ -286,13 +286,16 @@ The city's places and people are photographs where one exists, and the drawings 
 
 These are free play, and what the city's race weekends, open race and drag runs are built on.
 
-- Race: one race, 10 riders, 3 laps (4 at Sundown Stadium, 1 at Jet Around Cayman), on any course in either direction.
+- Race: one race, 10 riders, 3 laps (4 at Sundown Stadium, 1 at Jet Around Cayman), on any course, forward. Reverse is used
+  only by the tour and the city's night runs: on some courses (Sundown Stadium, Red Rock) the reverse grid sits on a corner.
 - Jet Around Cayman (`cayman`): after the real endurance race once round Grand Cayman (Easter Monday, from Seven
   Mile Public Beach, heading north, so clockwise). One lap of a freehand island (`island` outline filled with land in
   `buildCourse`), not to scale: about 2:40 a lap. Rough-water zones off the north coast, East End and Pedro; named
   checkpoints (`cps`) are called out with the time. The real event has a fuel stop and checkpoints with GPS; neither the
   route map nor the distance is published, so the shape is a guess from race reports.
-- Tour: 9 race weekends ending at Lake Havasu (`TOUR`), with Jet Around Cayman as round 2. Each weekend is two motos on one course; moto 2 lines up in
+- Tour: 9 race weekends ending at Lake Havasu (`TOUR`), with Jet Around Cayman as round 2. Riverfront (round 4) and Glacier
+  Lake (round 6) run in reverse, anticlockwise, with the start line moved (`start` in `SITES`, applied in `buildCourse`) so
+  each has a real run to its first turn. Each weekend is two motos on one course; moto 2 lines up in
   moto 1's finishing order. Moto points (`PTS` 25-20-16-13-11-9-7-5-3-1) add up to the weekend overall, a tie going
   to the better moto 2. The weekend overall pays series points on the same scale. Award ceremony after each weekend
   and a championship ceremony at the end. Saved as `tour13`.
