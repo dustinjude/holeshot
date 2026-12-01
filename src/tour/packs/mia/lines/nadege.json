@@ -1601,7 +1601,8 @@
    "when": {
     "flag": "mia_vos_signed",
     "b": 60,
-    "tx": 35
+    "tx": 35,
+    "notseen": "yanet_neglect"
    },
    "title": "The file",
    "fx": {
