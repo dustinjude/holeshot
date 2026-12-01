@@ -138,7 +138,7 @@ const WHEN={
   m1:v=>{const x=resNow().m1;return !!x&&(v.p==null||x.p>=v.p)&&(v.px==null||x.p<=v.px)},
   rm1:v=>{const x=(resNow().m1||{}).rv||{};return Object.entries(v).every(([o,q])=>x[o]!=null&&rng(x[o],q))},
   rdnf1:v=>arr(v).every(o=>arr((resNow().m1||{}).rdnf).includes(o)),
-  last:v=>tab().last>=v, lastx:v=>tab().last!=null&&tab().last<=v,
+  last:v=>tab().last>=v, lastx:v=>tab().last!=null&&tab().last<=v, lastdnf:v=>(tab().lastBand==="dnf")===v,
   ahead:v=>has(resNow().ahead,v), behind:v=>has(resNow().behind,v), mahead:v=>has(resNow().mahead,v), mbehind:v=>has(resNow().mbehind,v),
   contact:v=>has(resNow().contact,v), holeshot:v=>!!resNow().holeshot===v,
   pos:v=>tab().pos>=v, posx:v=>!!tab().pos&&tab().pos<=v, stand:v=>!!tab().pos&&tab().pos<=v,
@@ -312,7 +312,8 @@ function talkMenu(k){
   for(const c of chatsFor(k))m.push([HOOK.tok(c.ask,k),()=>runChat(k,c)]);
   if(re.listen)m.push(["Listen",()=>react(k,"listen",{b:2,t:1})]);
   if(re.joke)m.push(["Joke",()=>react(k,"joke",{b:1},"funny")]);
-  if(re.flirt&&HOOK.heartOk(k,{heart:true}))m.push(["Flirt ♥",()=>react(k,"flirt",{sp:3},"bold",1)]);
+  // gate names the love gate (tech 4.6) that love.js applies: flirt here, ask for a date below.
+  if(re.flirt&&HOOK.heartOk(k,{heart:true,gate:"flirt"}))m.push(["Flirt ♥",()=>react(k,"flirt",{sp:3},"bold",1)]);
   if(Array.isArray(q.treat)){const [n,c]=q.treat;m.push(["Buy "+n+(c?" · "+$$(c):""),()=>{S.cash-=c||0;fxDo(k,{b:3});log("You buy "+q.n+" "+n+".");afterScene(1)},S.cash<(c||0)])}
   for(const d of dateOpts(k))m.push(d);
   if(HOOK.talk)m.push(["Say something in your own words",()=>HOOK.talk(k)]);
@@ -480,7 +481,7 @@ function resolve0(x){
 // Someone you can date is taken out from the talk menu: a plan (Miami's plans.json, or the town's city.json dates) for which
 // they have a date written, at the plan's slot. The scene is theirs; the date uses the slot and moves you to the plan's place.
 function dateOpts(k){
-  const p=pp(k),out=[];if(!HOOK.heartOk(k,{heart:true}))return out;
+  const p=pp(k),out=[];if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return out;
   for(const d of arr(linesOf(k).dates)){const pl=DATES[d.plan];if(!pl||(pl.slot&&!inr(slotId(S.sl),pl.slot))||!whenOk(k,d.when))continue;
     out.push(["Take "+P[k].n+" out: "+pl.label+(pl.cost?" · "+$$(pl.cost):"")+" ♥",()=>playDate(k,d,pl),S.cash<(pl.cost||0)])}
   return out;
