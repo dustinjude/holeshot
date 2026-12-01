@@ -1,6 +1,36 @@
 [
- {"id": "dab_r_pier", "kind": "drop", "site": "daytona", "rev": false, "night": true,
+ {
+  "id": "dab_r_pier",
+  "kind": "drop",
+  "site": "daytona",
+  "rev": false,
+  "night": true,
   "cargo": "Boyd's sealed crate, from the beach paddock to a boat waiting under the pier",
-  "pay": [8000, 8000], "who": "boyd",
-  "fixed": {"leg": "R4", "wd": 5, "slot": "n"}}
+  "pay": [
+   8000,
+   8000
+  ],
+  "who": "boyd",
+  "fixed": {
+   "leg": "R4",
+   "wd": 5,
+   "slot": "n"
+  },
+  "made": {
+   "dirty": 8000,
+   "flag": "dab_handoff_made"
+  },
+  "lost": {
+   "flag": "dab_handoff_lost"
+  },
+  "gone": {
+   "flag": "dab_debt_crate",
+   "debt": {
+    "boyd": 15000
+   }
+  },
+  "pinched": {
+   "flag": "dab_handoff_pinched"
+  }
+ }
 ]
