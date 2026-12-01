@@ -64,3 +64,7 @@ Read from other packs: `doh_sacha_con` (Doha, in `pat_suite`), `nico_envelope_se
 - The show (engine, agreed 1 Dec): `city.json` `shows.pat_deck` = {label, at:"club", pay:[800,5000], window:10,
   wmod:[{when:{flag:"pat_soundcheck"},ms:10},{when:{flag:"pat_blessed"},ms:-10}], great:{fol:2000,pmood:5}, ok:{},
   miss:{pmood:-3}}; `pat_show` carries fx {show:"pat_deck", fol:3000}. Added once pack-check accepts `shows`.
+- Nok's last two scenes (`nok_big` wd6 Night, `nok_last` wd7 Night) are at the pier, so the pier is open 06-24 and Nok's
+  schedule has `["pier",20,24,{wd:[6,7]}]` first: the bible's Saturday-night club row is given up for them.
+- Nok follows you with `need:{b:40, sp:60}` (bible bond 50): bond starts at 5, and 50 isn't reachable in a week without a date.
+- Nok's clean fling keeps the dive slate: insert `slate`, added by the engine on plate-one-engine.
