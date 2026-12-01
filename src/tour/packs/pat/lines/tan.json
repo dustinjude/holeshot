@@ -279,7 +279,7 @@
     "t": 54,
     "flag": "pat_tan_vouch"
    },
-   "line": "The posts belong to the rental line. So, no posts. Now I sleep under the grandstand.",
+   "line": "The posts belong to the rental line. So, no posts. I sleep under the grandstand.",
    "opts": [
     {
      "t": "Offer to pay for a room",
@@ -365,7 +365,7 @@
     "t": 60,
     "flag": "pat_tan_vouch"
    },
-   "line": "My uncle. At nineteen he gave me two posts for a hammock. For the scratches, he took them.",
+   "line": "My uncle. At nineteen he gave me two posts. For the scratches, he took them.",
    "opts": [
     {
      "t": "Say you're sorry it cost him that",
@@ -809,7 +809,7 @@
       ]
      ],
      "shot": "Tan sits on the seat of his three-coloured ski as gazebos come down around him, late afternoon sun, a rolled hammock on his knees.",
-     "cap": "The gazebos are coming down. Tan has slept under the grandstand most of the week."
+     "cap": "The gazebos are coming down. Tan slept under the grandstand most of the week."
     },
     {
      "bg": "paddock",
