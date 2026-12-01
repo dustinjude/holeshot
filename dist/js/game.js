@@ -802,7 +802,8 @@ function store(k,v){try{localStorage.setItem(KEY+k,String(v));}catch(e){}}
 function load(k){try{return localStorage.getItem(KEY+k);}catch(e){return null;}}
 // "1 lap", "3 laps"
 function lapsTxt(n){return n+(n===1?' lap':' laps');}
-function fmt(t){const m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':'')+s.toFixed(1);}
+// a time as m:ss.s, rounded to the tenth first so that 59.96 s reads 1:00.0, not 0:60.0, and 9.96 s reads 0:10.0, not 0:010.0
+function fmt(t){const r=Math.round(t*10)/10, m=Math.floor(r/60), s=r-m*60; return m+':'+(s<10?'0':'')+s.toFixed(1);}
 function set(e,s){if(e._t!==s){e._t=s;e.textContent=s;}}
 function ordinal(p){return p+(p===1?'st':p===2?'nd':p===3?'rd':'th');}
 function lum(hex){const n=parseInt(hex.slice(1),16); return (.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255;}
@@ -1093,11 +1094,12 @@ function stampSkis(){
 }
 // The interval between a rider in front and one behind, d course points apart: how long ago the one in front was where the
 // other is now. Until the one in front has a stamp there (a rider who started ahead on the grid), it is the distance over the
-// player's speed. ok says it came from the stamps. A lap or more apart has no interval: null.
+// player's speed. ok says it came from the stamps. A lap or more apart has no interval: null. A stamp made this very step can
+// round up a hair past the race clock in the Float32Array, so the interval is held at zero or more, never shown as '-0.0'.
 function interval(front,back,d,sp){
   if(d>=N) return null;
   const st=front.tp?front.tp[back.idx]:-1;
-  return st>=0?{v:wd.t-st,ok:true}:{v:Math.max(0,d)*DS/sp,ok:false};
+  return st>=0?{v:Math.max(0,wd.t-st),ok:true}:{v:Math.max(0,d)*DS/sp,ok:false};
 }
 // The record for a course, a direction and a class, kept as {t, lap, sp, cp, d}: the best race time, the best lap seen in any
 // counted race, the race clock at each lap crossing and named checkpoint of the best race, and when it was set. Only plain races
@@ -1111,10 +1113,11 @@ function recLoad(id,r){
     return o&&o.t>0?{t:+o.t,lap:o.lap>0?+o.lap:0,sp:arr(o.sp),cp:arr(o.cp),d:+o.d||0}:null;
   }catch(e){return null;}
 }
-// how far ahead (-) or behind (+) of the same split of the record race a crossing is, for the second line of its flash
+// how far ahead (-) or behind (+) of the same split of the record race a crossing is, for the second line of its flash. It is
+// rounded to the tenth first, so a crossing level with the record reads '0.0' rather than '-0.0' or '+0.0', and is not marked bad.
 function recDelta(arr,i,t){
   const r=arr&&arr[i]; if(!(r>0)) return {txt:'',cls:''};
-  const d=t-r; return {txt:(d<0?'-':'+')+Math.abs(d).toFixed(1),cls:d<0?'':'bad'};
+  const d=Math.round((t-r)*10)/10; return {txt:(d<0?'-':d>0?'+':'')+Math.abs(d).toFixed(1),cls:d>0?'bad':''};
 }
 
 function board(rows){
@@ -1288,6 +1291,9 @@ function dragReset(){
   LAPS=1; set(el.lapN,'/1'); set(el.posN,'/2');
   parts=[]; finT=0; stat={vmax:0,clean:0,turns:0,off:0,rough:0};
   stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
+  // The drag readout is plain. A race retired from the pause plate in the city can leave a trend colour on the shared span,
+  // and a drag run reaches here without going through reset().
+  el.gapA.className=el.gapB.className='';
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h; landSeen=0;
   if(G.on) g3Skis(); else dressSkis();
 }
