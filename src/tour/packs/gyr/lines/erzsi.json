@@ -7,37 +7,49 @@
     "Szia. One lángos. No extras. We'll see how it goes."
    ],
    "flat": [
-    "Szia. What will it be?",
+    "Szia. Order when you're ready. I'm not going anywhere.",
     "Five for a lángos. Same as everyone.",
     "The garlic is there. Help yourself."
    ],
    "down": [
-    "Not now, drágám. Not today.",
+    "Not now, drágám. I've no jokes left today.",
     "Eat, if you're eating. I'm busy.",
     "The tables are free. Sit where you like."
    ],
    "cold": [
-    "Five. Exact change, please.",
+    {
+     "x": "Five. Exact change, please.",
+     "at": "langos"
+    },
     "Next.",
-    "You know what you did. The lángos doesn't."
+    "Don't smile at me. Pay, eat, go."
    ]
   },
   "0": {
    "up": [
-    "Szia! A new face. Garlic or sour cream? Both. Good answer.",
-    "A foreigner! You look hungry. Everyone here looks hungry.",
-    "Welcome to the lawn. Everything here is fried, including me.",
     {
-     "x": "First time at Kozma's? Watch the locals. Copy them. Trust me.",
+     "x": "Szia! A new face. Garlic or sour cream? Both. Good answer.",
+     "at": "langos"
+    },
+    "A foreigner! You look hungry. Everyone here looks hungry.",
+    "Welcome! On this lawn everybody eats. It's the only rule.",
+    {
+     "x": "First night at Kozma's? Have a beer. Enjoy yourself. I'm only watching.",
      "at": "paddockbar"
     }
    ],
    "flat": [
-    "Szia. You're with the skis? Eat first, talk after.",
-    "Lángos is five. Advice is free. Gossip, also free.",
+    {
+     "x": "Szia. You're with the skis? Eat first, talk after.",
+     "at": "langos"
+    },
+    {
+     "x": "Lángos is five. Advice is free. Gossip, also free.",
+     "at": "langos"
+    },
     "You have the face of someone who skipped a meal.",
     {
-     "x": "Sit at the end. The fryer side is warm and the gossip is better.",
+     "x": "The end stool is yours. From there you hear every table.",
      "at": "langos"
     }
    ],
@@ -47,15 +59,27 @@
     "The lake is calm. You could learn from it. Sit."
    ],
    "cold": [
-    "Szia. What can I get you?",
-    "Five, please. The sour cream is extra for you.",
+    {
+     "x": "Szia. What can I get you?",
+     "at": "langos"
+    },
+    {
+     "x": "Five, please. The sour cream is extra for you.",
+     "at": "langos"
+    },
     "I heard about you already. Not all of it was nice."
    ]
   },
   "1": {
    "up": [
-    "You came back! Good. The fryer missed you.",
-    "I saved you the crispy edge. Don't tell Gergő.",
+    {
+     "x": "Back again! The fryer missed you. I didn't. Much.",
+     "at": "langos"
+    },
+    {
+     "x": "The crispy edge is yours. Gergő can fight me for it.",
+     "at": "langos"
+    },
     "Szia, drágám. You've caught the sun. Get a hat.",
     {
      "x": "Lili says you're helping her. Good. She needs someone calm.",
@@ -76,12 +100,15 @@
     }
    ],
    "down": [
-    "Bad laps? Sit. Dough first, feelings after.",
+    "Bad laps? Sit. I fry, you sulk. Then we talk.",
     "You look like a wrung-out tea towel. Sit down.",
-    "Whatever it is, it's smaller with sour cream on it."
+    "Bad news goes down easier with sour cream. Trust me."
    ],
    "cold": [
-    "Szia. The usual?",
+    {
+     "x": "Szia. The usual?",
+     "at": "langos"
+    },
     "I heard something about you. I'm deciding if it's true.",
     "Eat. We'll talk when I'm less cross.",
     {
@@ -94,8 +121,8 @@
   },
   "2": {
    "up": [
-    "There you are! I started frying the second I saw you.",
-    "Sit in the shade, drágám. You're the colour of paprika.",
+    "I saw you from the car park and started frying. Sit.",
+    "Look at you, drágám. The colour of paprika. Wear a hat tomorrow.",
     "Gergő says you ride like you're late for something. Good.",
     {
      "x": "Egészségedre, on my stage! The lawn still talks about it.",
@@ -105,17 +132,17 @@
     }
    ],
    "flat": [
-    "Eat, then the gossip. Lili first. She's my favourite.",
+    "News first: Lili is my favourite. Don't take it hard.",
     "Your grandmother feeds you, yes? Not enough. Sit.",
     "Thunderheads again. They build all day, then they sulk.",
     {
      "x": "Lili's starts are sharper. You did that. I did the lemonade.",
      "when": {
-      "flag": "gyr_lili_coach"
+      "flag": "gyr_lili_drilled"
      }
     },
     {
-     "x": "Gergő came off his shift asking for you. Be kind to him.",
+     "x": "Gergő ate three lángos and asked about you twice. Be kind to him.",
      "when": {
       "flag": "gyr_gergo_foreman"
      }
@@ -129,7 +156,7 @@
    "cold": [
     "You were short with me. I remember everything.",
     "Eat. Then explain yourself.",
-    "I'm cross, drágám. The lángos isn't. Here.",
+    "I'm cross, drágám. Cross people still feed people. Eat.",
     {
      "x": "Kozma likes you now. That worries me more than your laps.",
      "when": {
@@ -153,7 +180,7 @@
     }
    ],
    "flat": [
-    "Sit. Tell me about your grandmother. All of it.",
+    "How is your grandmother? Start with what she cooks.",
     "Eat slowly. Nobody chases you at my stand.",
     "Gergő, Lili, and now you. My summer strays. Don't make a face.",
     "The sky's doing something. Alex will explain. Ignore Alex. Eat.",
@@ -168,7 +195,7 @@
    "down": [
     "Come. Sit by the fryer. It's warm and it doesn't judge.",
     "Whatever happened, you're still my favourite. Eat.",
-    "I've seen a thousand bad days on this lawn. Yours will pass."
+    "I've seen a thousand bad days on this lawn. Yours isn't the worst this week."
    ],
    "cold": [
     "I love you, and I'm furious. Both. Eat.",
@@ -182,7 +209,7 @@
    "id": "erzsi_c_stand",
    "ask": "Ask about the stand",
    "st": 0,
-   "line": "Dough at five, fryer at eight, gossip all day. Garlic or tejföl? Both. Correct.",
+   "line": "Dough at five, fryer at eight, gossip all day. The gossip is the hard part.",
    "opts": [
     {
      "t": "Ask for the secret of the dough",
@@ -225,7 +252,7 @@
       "t": 4,
       "b": 2
      },
-     "r": "No paddock, one rowing club, and a lot of very brave swimmers."
+     "r": "Erzsi remembers no paddock, no parasols, and a lot of very brave swimmers."
     },
     {
      "t": "Say the stand should get a plaque",
@@ -341,7 +368,7 @@
      "r": "Erzsi takes that personally. A second lángos arrives."
     },
     {
-     "t": "Change the subject",
+     "t": "Talk about the weather instead",
      "fx": {
       "b": -1
      }
@@ -384,7 +411,7 @@
    "line": "Sunflowers. From a field, with the dirt still on. Sit. I decide after you eat.",
    "opts": [
     {
-     "t": "Apologise properly",
+     "t": "Say sorry and mean it",
      "tone": "honest",
      "fx": {
       "t": 10,
@@ -392,7 +419,7 @@
      }
     },
     {
-     "t": "Explain yourself",
+     "t": "Tell her your side",
      "fx": {
       "t": 5
      }
@@ -417,9 +444,9 @@
     "I'm telling Lili this one. Go on."
    ],
    "flat": [
-    "Mm-hm. Keep going. I'm frying, not deaf.",
+    "Mm-hm. Don't skip the good part. I'm frying, not deaf.",
     "Go on. The dough is resting anyway.",
-    "I'm listening with both ears and one eye."
+    "I can fry and listen. Ask anyone. Go on."
    ],
    "down": [
     "Oh, drágám. Keep talking. I'm here.",
@@ -429,17 +456,17 @@
   },
   "joke": {
    "up": [
-    "Ha! I'm stealing that for Kozma.",
+    "Ha! Kozma will hate that. I'll tell him twice.",
     "Funny! You can come again.",
     "I laughed into the dough. Now it's a happy batch."
    ],
    "flat": [
     "Mm. Funny. Eat.",
     "I've heard better. From Gergő. Once.",
-    "That was a joke? Good. I'll laugh at it later."
+    "That was a joke? I'll explain it to Gergő. Slowly."
    ],
    "down": [
-    "Not today, drágám. Save it.",
+    "Save it for a sunnier day, drágám.",
     "Later. Today I'm sad and frying.",
     "Keep it for when the sun comes out."
    ]
@@ -449,15 +476,15 @@
   "win": [
    "I couldn't watch. Then I couldn't stop. Come here!",
    "I screamed so loud the fryer stopped. You won! Sit!",
-   "Lángos for life. I decided on the last lap. Don't argue."
+   "Come to the stand tonight. I have an announcement. Bring nothing."
   ],
   "pod": [
-   "Lángos for the week! Seven days, free. Sit.",
+   "A podium! Come by the stand tonight. Bring an empty stomach.",
    "A podium and nobody fell in. I can breathe again.",
    "I watched through my fingers. It looked very fast through them."
   ],
   "pts": [
-   "Points. Fine. Eat.",
+   "Points. I don't follow the rest. Eat.",
    "You're in one piece. The points are a bonus. Sit.",
    "I don't understand the scoring. You're alive. Eat."
   ],
@@ -469,7 +496,7 @@
   "dnf": [
    "Soup. I'm bringing soup to your container. Don't argue.",
    "Out? Are you hurt? No? Then soup. Now.",
-   "The machine broke, not you. The soup is already on."
+   "The ski gave up, not you. The soup is already on."
   ],
   "crash": [
    "I cried. Now I'm shouting at Rory. Then I'm coming over.",
@@ -490,7 +517,7 @@
      "Ahead of Camille. Camille thanks me like a bank manager."
     ],
     "pts": [
-     "Ahead of Camille, on flat water. Camille hates flat water."
+     "Ahead of Camille. I'll give Camille a free lángos. For the pain."
     ]
    }
   },
@@ -511,16 +538,16 @@
   },
   "remote": {
    "win": [
-    "Gergő showed me on his phone. I screamed into the fryer."
+    "Gergő showed me on his phone. I made the whole lawn stand up."
    ],
    "pod": [
-    "A podium! I told the whole lawn. The lawn says well done."
+    "A podium! The lawn wants a photo. I want you to eat."
    ],
    "pts": [
-    "Points. Good. Are you eating?"
+    "Points! The lawn approves. Are you eating?"
    ],
    "back": [
-    "Wherever you are, eat something hot. That's an order."
+    "Wherever you are, eat something hot. I'll know if you don't."
    ],
    "dnf": [
     "Lili told me. Are you hurt? Answer me, drágám."
@@ -591,7 +618,7 @@
       ]
      ],
      "shot": "Erzsi sits close at the container bar's counter at night, one floury finger raised like a schoolteacher, eyes sparkling under the bulbs.",
-     "cap": "She explains it slowly, with relish, like a stove to someone who touched it.",
+     "cap": "She tells it slowly, with relish, as if you'd already touched the stove.",
      "say": [
       [
        "erzsi",
@@ -867,7 +894,7 @@
      "who": [
       [
        "erzsi",
-       "flat"
+       "up"
       ]
      ],
      "shot": "Erzsi lifts a glass of white wine spritzer toward the string lights on the stage at night, grinning, the dark lake behind her.",
@@ -940,8 +967,8 @@
        "up"
       ]
      ],
-     "shot": "Erzsi and Gergő cheering under the lángos stand's striped awning in low evening sun, Erzsi waving a spatula, picnic tables full behind them.",
-     "cap": "The lawn knows before you're off the trailer. Erzsi is frying with both hands.",
+     "shot": "Erzsi and Gergő cheering under the lángos stand's lit awning at night, Erzsi waving a spatula, string lights over full picnic tables.",
+     "cap": "The lawn heard before you were out of your suit. Erzsi fries with both hands.",
      "v": [
       {
        "when": {
@@ -953,7 +980,7 @@
        "when": {
         "flag": "gyr_safe"
        },
-       "cap": "You voted to wait out the cell, then won anyway. Erzsi fries with both hands."
+       "cap": "You waited out the cell and won on calm water. Erzsi fries with both hands."
       }
      ]
     },
@@ -965,7 +992,7 @@
        "up"
       ]
      ],
-     "shot": "Erzsi plants both floury hands on her counter in the evening sun, a fresh lángos steaming in front of her, chin up like a judge.",
+     "shot": "Erzsi plants both floury hands on her counter under the string lights at night, a fresh lángos steaming in front of her, chin up like a judge.",
      "say": [
       [
        "erzsi",
@@ -994,7 +1021,7 @@
        "up"
       ]
      ],
-     "shot": "Gergő at a picnic table in the evening sun raises a plastic cup of beer to eye level, reaching toward nobody, a crooked grin.",
+     "shot": "Gergő at a picnic table under string lights at night raises a plastic cup of beer to eye level, reaching toward nobody, a crooked grin.",
      "say": [
       [
        "gergo",
@@ -1029,14 +1056,14 @@
     {
      "bg": "langos",
      "who": [],
-     "shot": "The lakeside lawn in low evening sun, picnic tables crowded with paddock people, striped parasols, the flat green lake and a far thunderhead beyond.",
-     "cap": "Somewhere on the lawn Lili is telling every table about your start. With hands.",
+     "shot": "The lakeside lawn under string lights at night, picnic tables crowded with paddock people, the dark lake and a far thunderhead flickering beyond.",
+     "cap": "Lili told every table about your start before she went home. With hands.",
      "v": [
       {
        "when": {
         "flag": "gyr_lili_won"
        },
-       "cap": "Lili won hers on Saturday. Tonight she's telling every table about yours."
+       "cap": "Lili won hers on Saturday. She told every table about yours before she left."
       }
      ]
     }
@@ -1092,7 +1119,7 @@
        "up"
       ]
      ],
-     "shot": "Erzsi wraps a stack of lángos in paper at her counter in low evening sun, the striped awning overhead, a queue of paddock people waiting.",
+     "shot": "Erzsi wraps a stack of lángos in paper at her counter under the lit awning at night, a queue of paddock people waiting.",
      "cap": "A podium. Erzsi has wrapped seven lángos in paper and tied them with string.",
      "v": [
       {
@@ -1124,7 +1151,7 @@
        "flat"
       ]
      ],
-     "shot": "Erzsi pats a paper parcel tied with string on her counter in the evening sun, one eyebrow raised toward the camera.",
+     "shot": "Erzsi pats a paper parcel tied with string on her counter under the string lights at night, one eyebrow raised toward the camera.",
      "say": [
       [
        "erzsi",
@@ -1148,7 +1175,7 @@
     {
      "bg": "langos",
      "who": [],
-     "shot": "A white-and-red race helmet lying on a pit cooler beside a picnic table in the evening sun, a silver marker pen balanced on its visor.",
+     "shot": "A white-and-red race helmet lying on a pit cooler beside a picnic table under string lights at night, a silver marker pen balanced on its visor.",
      "cap": "On your cooler: Lili's helmet, a silver marker and a note. \"Please sign. Big.\"",
      "v": [
       {
@@ -1173,7 +1200,7 @@
        "flat"
       ]
      ],
-     "shot": "Gergő eats a lángos standing up beside the stand in the evening sun, overalls tied at the waist, deadpan, looking toward the camera.",
+     "shot": "Gergő eats a lángos standing up beside the stand under string lights at night, overalls tied at the waist, deadpan, looking toward the camera.",
      "say": [
       [
        "gergo",
@@ -1256,7 +1283,7 @@
        "flat"
       ]
      ],
-     "shot": "Erzsi and Gergő side by side on a picnic bench by the stand in the evening sun, both eating lángos, looking out at the flat lake.",
+     "shot": "Erzsi and Gergő side by side on a picnic bench by the stand at night, both eating lángos, string lights above, looking out at the dark lake.",
      "cap": "Points. Erzsi fries one for you without asking. Gergő shifts up the bench.",
      "v": [
       {
@@ -1265,6 +1292,13 @@
         "behind": "camille"
        },
        "cap": "Points. Camille came through in the storm: \"Finally, water.\" Gergő shifts up."
+      },
+      {
+       "when": {
+        "ahead": "camille",
+        "noflag": "gyr_push"
+       },
+       "cap": "Points, and Camille behind you, glaring at a lake with no waves."
       },
       {
        "when": {
@@ -1288,7 +1322,7 @@
        "flat"
       ]
      ],
-     "shot": "Gergő looks toward the camera from the picnic bench in the evening sun, a lángos in one hand, deadpan, overalls tied at the waist.",
+     "shot": "Gergő looks toward the camera from the picnic bench under string lights at night, a lángos in one hand, deadpan, overalls tied at the waist.",
      "say": [
       [
        "gergo",
@@ -1328,7 +1362,7 @@
        "up"
       ]
      ],
-     "shot": "Erzsi wipes her counter in the evening light with one eye on the bench, a smile she is trying to hide.",
+     "shot": "Erzsi wipes her counter under the lit awning at night with one eye on the bench, a smile she is trying to hide.",
      "say": [
       [
        "erzsi",
@@ -1408,7 +1442,7 @@
        "down"
       ]
      ],
-     "shot": "Erzsi leans on her counter in the low evening sun, a tea towel over one shoulder, looking out at the flat green lake.",
+     "shot": "Erzsi leans on her counter under the lit awning at night, a tea towel over one shoulder, looking out at the dark lake.",
      "cap": "Erzsi doesn't ask how it went. Forty people have already told her.",
      "v": [
       {
@@ -1420,7 +1454,8 @@
       },
       {
        "when": {
-        "ahead": "camille"
+        "ahead": "camille",
+        "noflag": "gyr_push"
        },
        "cap": "The back, but Camille was further back on flat water. Erzsi doesn't ask."
       },
@@ -1440,7 +1475,7 @@
        "flat"
       ]
      ],
-     "shot": "Erzsi turns from the lake toward the camera in the evening light, flour on her forearms, her face kind and stern at once.",
+     "shot": "Erzsi turns from the lake toward the camera under the string lights at night, flour on her forearms, her face kind and stern at once.",
      "say": [
       [
        "erzsi",
@@ -1456,7 +1491,7 @@
        "flat"
       ]
      ],
-     "shot": "Gergő sits down at the end of a picnic bench in the evening sun with a lángos on a paper plate, nodding toward the camera.",
+     "shot": "Gergő sits down at the end of a picnic bench under string lights at night with a lángos on a paper plate, nodding toward the camera.",
      "say": [
       [
        "gergo",
@@ -1535,7 +1570,7 @@
        "down"
       ]
      ],
-     "shot": "Erzsi carries a steaming soup pot across the lawn toward her stand in low evening sun, a ladle sticking out, her headscarf askew.",
+     "shot": "Erzsi carries a steaming soup pot across the lawn toward her lit stand at night, a ladle sticking out, her headscarf askew.",
      "cap": "The first pot went to your container at five. This is the second pot.",
      "v": [
       {
@@ -1550,7 +1585,7 @@
        "when": {
         "behind": "nico"
        },
-       "cap": "The first pot went to your container. Nico's music is loud. Here's the second."
+       "cap": "The first pot went to your container. Nico's table is loud. This is the second."
       }
      ]
     },
@@ -1562,7 +1597,7 @@
        "flat"
       ]
      ],
-     "shot": "Erzsi ladles soup into a deep bowl on her counter in the evening light, steam rising, looking up toward the camera with worried eyes.",
+     "shot": "Erzsi ladles soup into a deep bowl on her counter under the string lights at night, steam rising, looking up toward the camera with worried eyes.",
      "say": [
       [
        "erzsi",
@@ -1591,11 +1626,11 @@
        "flat"
       ]
      ],
-     "shot": "Alex stands at the end of the stand's counter in the evening sun, a folded towel over one shoulder, rain shell open, tablet under one arm.",
+     "shot": "Alex stands at the end of the stand's counter under the string lights at night, a folded towel over one shoulder, rain shell open, tablet under one arm.",
      "say": [
       [
        "alex",
-       "The cell came when I said it would. I'd rather have been wrong today."
+       "We waited out the cell and the lake still bit you. I brought a towel anyway."
       ]
      ],
      "v": [
@@ -1653,7 +1688,7 @@
        "flat"
       ]
      ],
-     "shot": "Erzsi alone under the striped awning in the evening light, switching off the fryer, the lake behind her turning gold.",
+     "shot": "Erzsi alone under the lit awning at night, string lights overhead, lowering one last piece of dough into the fryer.",
      "cap": "The lawn empties toward the paddock. Erzsi keeps the fryer on for one more."
     },
     {
@@ -1664,7 +1699,7 @@
        "up"
       ]
      ],
-     "shot": "Erzsi leans across her counter in the evening light, smiling toward the camera, flour on her forearms, one last lángos cooling on the rack.",
+     "shot": "Erzsi leans across her counter at night, smiling toward the camera, flour on her forearms, one last lángos cooling on the rack.",
      "say": [
       [
        "erzsi",
@@ -1675,7 +1710,7 @@
     {
      "bg": "langos",
      "who": [],
-     "shot": "Empty picnic tables on the lakeside lawn in the evening, a thunderhead far off over the poplars, the quarry lake flat and gold.",
+     "shot": "Empty picnic tables under string lights on the lakeside lawn at night, a far thunderhead flickering over the poplars, the quarry lake still.",
      "cap": "Far off over the poplars, another thunderhead. The lake doesn't move."
     }
    ],
@@ -1714,7 +1749,7 @@
      }
     },
     {
-     "t": "Pin it up in the box",
+     "t": "Put it on the fridge at home",
      "fx": {
       "keep": "A postcard of the quarry lake at six in the morning"
      }
@@ -1738,7 +1773,7 @@
      }
     },
     {
-     "t": "Pin it up in the box",
+     "t": "Put it on the fridge at home",
      "fx": {
       "keep": "A postcard of the quarry lake at six in the morning"
      }
