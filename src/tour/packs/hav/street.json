@@ -8,7 +8,7 @@
    {
     "bg": "channel",
     "who": [["rory", "up"]],
-    "shot": "Rory crouches beside a knee-high white-and-red replica lighthouse on the rocky shore by the channel, grinning toward the camera, hard afternoon light.",
+    "shot": "Rory grins toward the camera beside a small white-and-red replica lighthouse, twice Rory's height, on the rocky shore by the channel, hard afternoon light.",
     "say": [["rory", "That's the cutest thing I've ever seen. It's got a little door."]]
    },
    {
@@ -37,7 +37,7 @@
    }
   ],
   "ch": [
-   {"t": "Tell them the story", "tone": "honest", "fx": {"xp": {"charm": 3}, "pmood": 2}, "r": "Bought in London in '68, shipped in numbered stones, rebuilt over dry land. Then they dug the channel."},
+   {"t": "Tell them the story", "tone": "honest", "fx": {"xp": {"charm": 3}, "pmood": 2}, "r": "Bought in '68. Numbered stones, rebuilt on dry land. They dug the channel after."},
    {"t": "\"It's a very good fake.\"", "tone": "funny", "fx": {"pmood": 2}, "r": "They look so let down that you tell them the truth anyway."}
   ]
  },
@@ -57,7 +57,7 @@
     "bg": "channel",
     "who": [],
     "shot": "A man in a captain's hat on a moored boat at the channel's edge fans five playing cards face down toward the camera, grinning, morning.",
-    "cap": "A captain at the dock fans his hand. \"Pair of nines. Forty thousand in fuel.\""
+    "cap": "A captain fans his hand. \"Pair of nines. Three hundred gallons to get them.\""
    }
   ],
   "ch": [
