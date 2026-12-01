@@ -84,3 +84,20 @@ Read from other packs: `nico_lesson` (tr, `nico_lake`), `camille_back_kept`, `ca
 - Bible 5.7 says Rory's writer hosts `tob_tear`; my brief says it is mine. Built as mine, in `ruth.json` (it is the ulos's scene).
 - The count fixture placed Teo's beat on wd6 Night; built on wd1 Night (Saturday night is already four offered beats).
 - `poltak_sorry` and `togar_freight` sat on wd7 Afternoon in the fixture, which is moto 2. Built as a wd7 Night beat and a text.
+
+## Hand-in (all five people written, each reviewed by a second agent)
+
+- `node tools/pack-check.mjs src/tour/packs`: 0 errors. With `--complete` over a scratch tree holding `tr`, `mia` and `doh` from their branches: 0 errors in `tob/`.
+- Pictures: 188 of 220 made ahead (38 lazy, the other casting).
+- Settled by the head writer (1 Dec): the inventions above; endings by Sunday-night texts with full payload; heartbreak and con touch romance only when it was live (spark 30+, else trust and a scar on trust); sober covers Friday night only; Hendra notices fee-and-speech; Dian's win spark +10 sits on `tob_res_win`.
+- `tob_lunch` (local to the pack): set with `tob_fee` at Hendra's lunch, so lines about the lunch don't play for someone who only backed Hendra at the press.
+
+## Still open
+
+- Friday's drink costs energy that night; the bible wants it on Saturday. No effect sets a hangover from a choice (engine?).
+- Race reactions can't read flags, so Hendra's win/podium "photo at my tent" plays even after `tob_spoke`.
+- "Horas!" is said by Ruth, Dian and Poltak as well as Togar: it's the everyday greeting, but the bible makes it Togar's signature.
+- Two faint plants of Poltak's trust-60 reveal remain in his greetings ("Some of us only tell the lake."). Cut if no hint is wanted.
+- Poltak's review added small trust gains (+1 to +3) on some choices so his trust 60 is reachable in a week.
+- Hendra's shots say "dark batik shirt" where people.json says "dark long-sleeved batik shirt".
+- Batak reader: every Batak word, the ulos and marga lines, the Christmas card in Batak script.
