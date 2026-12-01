@@ -156,7 +156,7 @@
    "vale": 2,
    "hap": 1,
    "lionel": 1,
-   "marlo": -1,
+   "marlo": 1,
    "ronny": 1
   },
   "treat": [
@@ -319,7 +319,7 @@
    "vale": 1,
    "nadege": 1,
    "boyd": 1,
-   "ari": -1
+   "ari": 1
   },
   "treat": [
    "a box of patties from the bakery up the street",
@@ -504,7 +504,7 @@
   "ties": {
    "nadege": 2,
    "reese": 1,
-   "ronny": -1,
+   "ronny": 1,
    "vos": 1,
    "brito": 1,
    "chela": 1
@@ -703,7 +703,7 @@
   ],
   "ties": {
    "chela": 1,
-   "yanet": -1,
+   "yanet": 1,
    "vos": 2,
    "lux": 1,
    "teo": 1
@@ -1567,7 +1567,7 @@
   "ties": {
    "rory": 1,
    "ronny": 1,
-   "rafael": -2
+   "rafael": 2
   }
  },
  "rafael": {
@@ -1630,7 +1630,7 @@
    "nico": 3,
    "boyd": 2,
    "hap": 1,
-   "lourdes": -2
+   "lourdes": 2
   }
  },
  "lionel": {
