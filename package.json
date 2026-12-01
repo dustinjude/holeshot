@@ -9,13 +9,14 @@
     "sim": "node tools/sim.mjs",
     "test": "node tests/smoke.mjs",
     "model": "node tools/prep-model.mjs",
-    "test:city": "node tests/city.mjs",
-    "test:vegas": "node tests/vegas.mjs && node tests/vegas-save.mjs",
     "test:season": "node tests/season.mjs",
     "test:talk": "node tests/talk.mjs",
     "test:art": "node tests/art.mjs",
     "test:photo": "node tests/photo.mjs",
-    "test:lines": "node tools/lines-check.mjs --stats"
+    "test:lines": "node tools/pack-check.mjs --stats",
+    "test:packcheck": "node tests/packs-fixture/run.mjs",
+    "test:art:old": "node tests/art.mjs",
+    "test:talk:old": "node tests/talk.mjs"
   },
   "engines": {
     "node": ">=22"

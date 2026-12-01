@@ -600,6 +600,7 @@ function dragTrimLight(){
   }
 }
 
+//@tele
 //@arcade
 
 // ---------- input ----------
@@ -764,6 +765,7 @@ function hud(dt){
 
 //@draw
 //@r3
+//@pro3
 //@party
 
 function resize(){
