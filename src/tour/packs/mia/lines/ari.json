@@ -7,14 +7,14 @@
     "Huh. You. Okay. Short version."
    ],
    "flat": [
-    "I'm working.",
+    "This is a work site. Mine.",
     "If this is about the vote, write to the commission.",
     "Stand over there. You're in my light.",
-    {"x": "You're standing on the sea grass. Again.", "at": "dock"}
+    {"x": "You're standing on the seagrass. Again.", "at": "dock"}
    ],
    "down": [
     "I don't have it in me today. Not with you.",
-    "Not now. Honestly? Maybe not later either.",
+    "Not now. Maybe not later either.",
     "Lupe's got a new scar. I'm not in the mood."
    ],
    "cold": [
@@ -50,13 +50,13 @@
   "1": {
    "up": [
     "Look who learned what a no-wake zone is.",
-    "Honestly? Good to see you. Don't make it weird.",
-    "Pencil's sharp, sun's out. Ask me something.",
-    {"x": "Your face made our newsletter. Sorry. Not sorry.", "when": {"flag": "mia_ari_sign"}}
+    "Good to see you. Don't make it weird.",
+    "Pencil's sharp, tide's right. Ask me something.",
+    {"x": "Your face made our newsletter. Your sponsor called the lab. Twice.", "when": {"flag": "mia_ari_sign"}}
    ],
    "flat": [
     "Rider.",
-    "You're back. The sea grass noticed.",
+    "You're back. The seagrass noticed.",
     "I've got ten minutes. Talk.",
     {"x": "Shoes off if you're coming out. The grass bruises.", "at": "dock"},
     {"x": "Watch the quadrats. Those strings took me an hour.", "at": "basin"}
@@ -70,17 +70,17 @@
     "Say it straight. I'm out of patience for y'all.",
     "Don't. I read the incident reports.",
     "I'm busy being right about something.",
-    {"x": "I saw a clip. A hull, no lights. Tell me it isn't you.", "when": {"flag": "mia_run_any"}}
+    {"x": "Somebody ran my flats with no lights. I'm choosing not to ask who.", "when": {"flag": "mia_run_any"}}
    ]
   },
   "2": {
    "up": [
     "My favourite menace. Come look at this.",
-    "You smell like two-stroke. It's almost charming.",
-    "Honestly? I was hoping you'd come by.",
+    "You smell like race fuel. It's almost charming.",
+    "I was hoping you'd come by. Don't read into it.",
     {"x": "Admiral surfaced right by the stake. You just missed it.", "at": "dock"},
     {"x": "Colada first. Then I yell about the bay.", "at": "window"},
-    {"x": "My name's back on the ordinance. You earned that on the water.", "when": {"flag": "mia_ari_buffer"}}
+    {"x": "My name's on the ordinance. You earned that on the water, not with me.", "when": {"flag": "mia_ari_buffer"}}
    ],
    "flat": [
     "Hey. Grab a clipboard. You're useful now.",
@@ -98,7 +98,7 @@
     "I'm angry. Not at you. Mostly not.",
     "Give me a minute. I'll be civil after.",
     "Don't tell me it's fine. I measure fine.",
-    {"x": "I saw a clip. A hull, no lights. Tell me it isn't you.", "when": {"flag": "mia_run_any"}}
+    {"x": "Marine patrol logged a dark hull on my flats. Don't make me ask.", "when": {"flag": "mia_run_any"}}
    ]
   },
   "3": {
@@ -134,7 +134,7 @@
  },
  "chats": [
   {"id": "ari_c_grass", "ask": "Ask what Ari is counting", "st": 0,
-   "line": "Shoots per square meter. Sea grass. Y'all chew it up at forty miles an hour.",
+   "line": "Shoots per square meter. Seagrass. Y'all chew it up at forty miles an hour.",
    "opts": [
     {"t": "\"How long does it take to grow back?\"", "tone": "honest", "fx": {"b": 2, "t": 2}, "r": "Ten years, Ari says. Some of it, never."},
     {"t": "\"Sounds thrilling.\"", "tone": "funny", "fx": {"b": 1}, "r": "Ari snorts, then looks annoyed about it."},
@@ -147,7 +147,7 @@
   {"id": "ari_c_father", "ask": "Ask where Ari learned the water", "st": 1, "when": {"t": 50},
    "line": "My father shrimped the Gulf. A hurricane took the boat. A bank took the house.",
    "opts": [
-    {"t": "\"And you learned the paperwork.\"", "tone": "honest", "fx": {"t": 4, "know": 2}, "r": "\"The bank taught me paperwork. The water was my father.\""},
+    {"t": "\"And you learned the paperwork.\"", "tone": "honest", "fx": {"t": 4, "know": 2}, "r": "\"The water I got from my father. The paperwork, from the bank.\""},
     {"t": "Say nothing. Stay close.", "tone": "sweet", "fx": {"b": 4, "know": 2}}]},
   {"id": "ari_c_paloma", "ask": "Ask about the blank page in Ari's notebook", "st": 2, "when": {"t": 70},
    "line": "Paloma. A rental ski hit her at night, two summers back. I found her.",
@@ -161,7 +161,7 @@
     {"t": "Tell Ari what the first turn feels like", "tone": "honest", "fx": {"b": 3, "t": 2}},
     {"t": "\"Racing's just faster riding.\"", "tone": "wild", "fx": {"b": -2}}]},
   {"id": "ari_c_vote", "ask": "Ask Ari to put in a word at the vote", "st": 2,
-   "line": "Honestly? No. You earn the bay's vote on the bay. Never through me.",
+   "line": "No. You earn the bay's vote on the bay. Never through me.",
    "opts": [
     {"t": "\"Fair.\"", "tone": "honest", "fx": {"t": 4}},
     {"t": "\"Worth a try.\"", "tone": "funny", "fx": {"t": -2}, "r": "Ari doesn't laugh. That's how you know it was the wrong joke."}]},
@@ -180,24 +180,24 @@
   "joke": {
    "up": ["Ha! No. Stop. I'm not laughing. I am. Dammit.", "That was funny and I resent it."],
    "flat": ["Mm. Seven out of ten. The delivery's weak.", "I'll laugh later, privately, where you can't see."],
-   "down": ["Not today. Save it. I'll want it tomorrow.", "Almost. Try again when the water's cooler."]
+   "down": ["File that one. I'll need it after the next bad count.", "Almost. Try again when the water's cooler."]
   },
   "flirt": {
-   "up": ["Honestly? Keep going. I'm taking notes.", "Careful. I'm a scientist. I repeat experiments."],
+   "up": ["Keep going. I'm taking notes.", "Careful. I'm a scientist. I repeat experiments."],
    "flat": ["That's a line. It's a decent line. I'll allow it.", "You're flirting with someone in mud to the knees. Bold."],
    "down": ["Not right now. Ask me again when I'm dry.", "I can't today. I mean that kindly."]
   }
  },
  "race": {
   "win": ["You won. Okay. I'm breathing again. Was anyone hurt?", "First. Good. Now tell me: was anyone hurt?"],
-  "pod": ["A podium. And you climbed off on your own. That's my favourite part.", "Third, and upright. I'll take upright."],
+  "pod": ["A podium. And you climbed off on your own. That's my favourite part.", "Podium, and upright. I'll take upright."],
   "pts": ["Points. Fine. What was the water like? Clear? Grass on the bottom?", "Never mind the result. Any birds on the buoys?"],
   "back": ["Huh. Okay. You're home. That's the number I track.", "Rough day. You don't have to talk about it."],
   "dnf": ["Come here. The machine broke. You didn't. Sit.", "I don't care about points. Show me your hands. Okay. Good."],
   "crash": ["Are you breathing? Say something.", "Say my name. Okay. Okay. Never do that to me again."],
   "remote": {
-   "win": ["I watched with the sound off. You won? Was anyone hurt?", "First place. I'm not crying, it's the lab freezer. Was anyone hurt?"],
-   "pod": ["Podium. I saw you climb off by yourself. Good.", "Third. Upright. Honestly? That's the whole review."],
+   "win": ["You won? I can't watch the replay yet. Was anyone hurt?", "First place. I'm not crying, it's the lab freezer. Was anyone hurt?"],
+   "pod": ["Podium. I saw you climb off by yourself. Good.", "Podium. You stood up on it. That's all I needed to see."],
    "pts": ["Points. Tell me about the water there. Colour, temperature, anything.", "Fine result. Was the water clear? What lives in it?"],
    "back": ["I saw. Come home and eat something green.", "Bad one. You don't owe me the story. Just call."],
    "dnf": ["I saw the tow boat. Tell me you walked off it.", "The machine quit. Fine. Did you? No? Good."],
@@ -215,7 +215,7 @@
      "say": [["ari", "Hey! Hey. You're in my quadrat."]]},
     {"bg": "dock", "light": "day", "who": [["ari", "cold"]],
      "shot": "Ari Lozano standing in the shallows holding up a snapped survey string, tide watch on the wrist, glaring toward the camera.",
-     "say": [["ari", "A ski at forty scars sea grass for ten years. You've been here four minutes."]]}],
+     "say": [["ari", "A ski at forty scars seagrass for ten years. You've been here four minutes."]]}],
    "ch": [
     {"t": "Apologise, and help restring the line", "tone": "honest", "fx": {"b": 6, "t": 4},
      "then": [{"bg": "dock", "light": "day", "who": [["ari", "flat"]],
@@ -227,19 +227,19 @@
        "say": [["ari", "Don't. Do not make me laugh in my own survey."]]}]},
     {"t": "\"It's a public bay.\"", "tone": "bold", "fx": {"b": -3},
      "then": [{"bg": "dock", "light": "day", "who": [["ari", "cold"]],
-       "shot": "Ari Lozano pointing past the camera toward a no-wake sign on a piling, mouth set, field vest muddy.",
+       "shot": "Ari Lozano pointing past the camera toward a striped marker piling, mouth set, field vest muddy.",
        "say": [["ari", "With a no-wake sign you idled right past. Learn to read, rider."]]}]}]},
   {"id": "ari_count", "leg": "L2", "wd": 3, "slot": "m", "at": "dock", "label": "The dawn count",
    "scene": [
     {"bg": "dock", "light": "day", "who": [["ari", "flat"]],
-     "shot": "Ari Lozano kneeling on a paddleboard on the glassy flats at dawn, a second board tied alongside, holding up a metal tally clicker.",
+     "shot": "Ari Lozano kneeling on a paddleboard on the glassy flats at dawn, holding up a metal tally clicker toward the camera.",
      "cap": "Ari puts you on a paddleboard and gives you a clicker. Sunrise is the deadline."},
     {"bg": "dock", "light": "day", "who": [["ari", "flat"]],
      "shot": "A broad grey manatee back rising beside Ari Lozano's paddleboard on clear green flats at dawn, Ari pointing at it.",
      "say": [["ari", "That's Biscuit. Click once. Don't click twice because you're excited."]]},
     {"bg": "dock", "light": "day", "who": [["ari", "up"]],
      "shot": "Ari Lozano grinning on the paddleboard at dawn, clipboard on one knee, pencil behind the ear, the flats pink behind.",
-     "say": [["ari", "Twelve. Best count all year. You're a decent clicker, rider."]]}],
+     "say": [["ari", "Twelve so far. Best count all year. Sun's up in ten. Keep clicking, rider."]]}],
    "ch": [
     {"t": "Count every one, properly", "tone": "honest", "fx": {"b": 6, "t": 5}},
     {"t": "\"I'd count more slowly if you stayed.\"", "heart": true, "tone": "funny", "need": {"sp": 15}, "fx": {"sp": 5},
@@ -256,20 +256,20 @@
      "say": [["ari", "Two minutes of public comment. Racing and the buffer zone, together. Will you?"]]},
     {"bg": "basin", "light": "night", "who": [["nadege", "up"]],
      "shot": "Nadège Célestin in a marigold headwrap and cobalt blazer at a lectern under work lights, smiling toward the camera, two phones in hand.",
-     "say": [["nadege", "Two minutes, mon cœur. Say Basin three times. When, not if."]]}],
+     "say": [["nadege", "Two minutes, mon cœur. Racing, jobs, the bay. Say it like it already passed."]]}],
    "ch": [
     {"t": "Speak for racing and the buffer zone", "tone": "honest", "fx": {"b": 8, "bk": {"nadege": 4}, "flag": "mia_ari_spoke"},
      "r": "Ari writes something on the comment card and underlines it."},
-    {"t": "Speak for racing only", "fx": {"bk": {"nadege": 6}, "b": -6}},
-    {"t": "Don't speak", "fx": {}}]},
+    {"t": "Speak for racing only", "fx": {"bk": {"nadege": 6}, "b": -6}, "r": "Ari stops writing on the comment card."},
+    {"t": "Don't speak", "fx": {}, "r": "Ari speaks for both. Two minutes, to the second."}]},
   {"id": "ari_protest", "leg": "L4", "wd": 3, "slot": "m", "at": "marina", "label": "Signs outside the boat show",
    "scene": [
     {"bg": "marina", "light": "day", "who": [["ari", "flat"]],
-     "shot": "Ari Lozano outside white boat-show tents at the marina, morning, holding a hand-painted sign turned away from the camera, protesters behind.",
+     "shot": "Ari Lozano outside white boat-show tents at the marina, morning, a hand-painted sign turned away from the camera, the protesters behind holding theirs the same way.",
      "cap": "Outside the boat show: sunscreen, clipboards, and signs about propellers."},
     {"bg": "marina", "light": "day", "who": [["ari", "cold"]],
      "shot": "Ari Lozano close by the tents, sign lowered, field vest, nodding toward the glossy hulls on stands behind the camera.",
-     "say": [["ari", "Honestly? Every hull in that tent is a prop scar with financing."]]}],
+     "say": [["ari", "Every hull in that tent is a prop scar with financing."]]}],
    "ch": [
     {"t": "Stop and talk", "tone": "honest", "fx": {"b": 6}},
     {"t": "Stand with them for a photo", "fx": {"b": 8, "spm": -5, "flag": "mia_ari_sign"},
@@ -285,20 +285,20 @@
      "say": [["ari", "Our grant. The blue fund. It's VOS Capital. The billboard people."]]},
     {"bg": "basin", "light": "day", "who": [["ari", "cold"]],
      "shot": "Ari Lozano close in evening sun, arms folded over the field vest, waiting, very still.",
-     "say": [["ari", "Did you know?"]]}],
+     "say": [["ari", "You've stood next to them all year. Did you know?"]]}],
    "ch": [
-    {"t": "Tell Ari the truth", "tone": "honest", "fx": {"t": 6}, "r": "Whatever the truth was, Ari takes it straight."},
+    {"t": "Tell Ari the truth", "tone": "honest", "fx": {"t": 6}, "r": "Ari hears all of it and writes none of it down."},
     {"t": "\"I had no idea.\"", "fx": {"lie": 1, "secret": ["ari", 20, "crime"]}},
-    {"t": "\"Use their money against them.\"", "tone": "bold", "fx": {"t": -5, "b": -3},
+    {"t": "\"Use their money against them.\"", "tone": "bold", "fx": {"t": -5, "b": -3, "mood": "cold"},
      "r": "Ari goes very quiet. That's worse than yelling."}]},
-  {"id": "ari_pr", "leg": "L7", "wd": 4, "slot": "m", "at": "dock", "label": "Ari on the flats",
+  {"id": "ari_pr", "leg": "L7", "wd": 4, "slot": "m", "at": "dock", "label": "Ari on the flats", "when": {"st": 1},
    "scene": [
     {"bg": "dock", "light": "day", "who": [["ari", "down"]],
      "shot": "Ari Lozano standing knee-deep on the flats in the morning, clipboard lowered, staring out at the water, very still.",
      "cap": "Ari isn't counting. Ari's just standing in the water."},
     {"bg": "dock", "light": "day", "who": [["ari", "flat"]],
      "shot": "Ari Lozano turning toward the camera on the flats, pencil behind the ear, jaw set, waiting.",
-     "say": [["ari", "Puerto Rico offered me a sea grass station. Mine. I'd leave after Havasu."]]},
+     "say": [["ari", "Puerto Rico offered me a seagrass station. Mine. I'd leave after your Havasu."]]},
     {"bg": "dock", "light": "day", "who": [["ari", "flat"]],
      "shot": "Ari Lozano close on the flats, tide watch on the wrist, eyes steady on the camera, morning glare on the water.",
      "say": [["ari", "I'm not asking permission. I'm asking what you think."]]}],
@@ -309,28 +309,28 @@
   {"id": "ari_talk", "leg": "L7", "wd": 4, "slot": "e", "at": "window", "label": "Ari at the window",
    "when": {"b": 60, "t": 50, "sp": 40, "rom": [2]},
    "scene": [
-    {"bg": "window", "light": "day", "who": [["ari", "flat"]],
+    {"bg": "window", "light": "day", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano at the walk-up coffee window in evening light, linen shirt, one thimble cup of colada untouched on the counter.",
      "cap": "They're closing the window. Ari ordered one colada and hasn't touched it."},
-    {"bg": "window", "light": "day", "who": [["ari", "flat"]],
+    {"bg": "window", "light": "day", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano leaning on the counter in evening light, tide watch on, looking toward the camera, steady.",
      "say": [["ari", "Are we a thing, or are you a weather system that passes through?"]],
      "v": [{"when": {"flag": "mia_ari_stay"}, "say": [["ari", "You said stay. So: are we a thing, or a weather system?"]]}]},
-    {"bg": "window", "light": "day", "who": [["ari", "cold"]],
+    {"bg": "window", "light": "day", "who": [["ari", "cold"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano close at the counter in evening light, both hands flat by the cup, jaw set.",
      "say": [["ari", "My terms. No night runs. Not one. Not for money, not for anyone."]]},
-    {"bg": "window", "light": "day", "who": [["ari", "flat"]],
+    {"bg": "window", "light": "day", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano straightening at the coffee window in evening light, pencil behind the ear, half a smile.",
      "say": [["ari", "For the record, none of this buys my vote. The bay does that."]]}],
    "ch": [
     {"t": "\"Just you.\"", "heart": true, "tone": "honest", "fx": {"excl": 1, "rom": 3, "promise": "ari_nonight", "b": 4},
-     "then": [{"bg": "window", "light": "day", "who": [["ari", "up"]],
+     "then": [{"bg": "window", "light": "day", "who": [["ari", "up"]], "wear": {"ari": "off"},
        "shot": "Ari Lozano laughing at the coffee window counter in evening light, head back, then covering the face with one hand.",
        "say": [["ari", "Okay. Okay. Don't look at me, I'm having a feeling."]]}]},
     {"t": "\"I don't know what I'll be in a week.\"", "tone": "honest", "fx": {"t": 6, "sp": -6},
-     "r": "\"Honest. I hate it. Thank you.\""},
+     "r": "\"Most honest bad answer I've heard. I'll take it.\""},
     {"t": "Tell Ari about a road town", "need": {"secfrom": 1}, "tone": "honest", "fx": {"reveal": true}}]},
-  {"id": "ari_clip_run", "leg": "R7", "wd": 3, "slot": "n", "ev": "call", "remote": true, "vc": true, "var": "ari_clip", "pri": 3,
+  {"id": "ari_clip_run", "leg": "R7", "wd": 3, "slot": "e", "ev": "call", "remote": true, "vc": true, "var": "ari_clip", "pri": 3,
    "arc": "dark", "title": "Ari", "when": {"flag": "mia_run_any"}, "fx": {"flag": "mia_ari_withdrew"},
    "scene": [
     {"kind": "ring", "who": [["ari", "cold"]]},
@@ -345,7 +345,7 @@
     {"t": "\"No excuse. It was me.\"", "tone": "honest", "fx": {"t": 4}, "r": "\"Okay. That's one true thing. I'll need more.\""},
     {"t": "\"It's not what it looks like.\"", "fx": {"t": -8}, "r": "\"It looks like a hull at night. I count things.\""},
     {"t": "Hang up", "need": {"rom": [2, 3, 5]}, "fx": {"rom": 8, "b": -5}}]},
-  {"id": "ari_clip_vos", "leg": "R7", "wd": 3, "slot": "n", "ev": "call", "remote": true, "vc": true, "var": "ari_clip", "pri": 2,
+  {"id": "ari_clip_vos", "leg": "R7", "wd": 3, "slot": "e", "ev": "call", "remote": true, "vc": true, "var": "ari_clip", "pri": 2,
    "arc": "dark", "title": "Ari", "when": {"flag": "mia_vos_signed", "noflag": "mia_vos_cut"},
    "scene": [
     {"kind": "ring", "who": [["ari", "cold"]]},
@@ -359,7 +359,7 @@
     {"t": "\"No excuse. I signed it.\"", "tone": "honest", "fx": {"t": 4}, "r": "\"Okay. Now cut ties. I'll wait.\""},
     {"t": "\"Everybody took their money.\"", "fx": {"t": -8}, "r": "\"I didn't know I had. You did.\""},
     {"t": "Hang up", "need": {"rom": [2, 3, 5]}, "fx": {"rom": 8, "b": -5}}]},
-  {"id": "ari_clip_pr", "leg": "R7", "wd": 3, "slot": "n", "ev": "call", "remote": true, "vc": true, "var": "ari_clip",
+  {"id": "ari_clip_pr", "leg": "R7", "wd": 3, "slot": "e", "ev": "call", "remote": true, "vc": true, "var": "ari_clip",
    "arc": "dark", "title": "Ari", "fx": {"flag": "mia_ari_summer"},
    "scene": [
     {"kind": "ring", "who": [["ari", "flat"]]},
@@ -390,12 +390,13 @@
            {"when": {"flag": "mia_ari_spoke"}, "say": [["ari", "You spoke for the buffer zone in December. Now you rode it."]]}]},
     {"bg": "basin", "light": "day", "who": [["ari", "flat"]],
      "shot": "Ari Lozano standing in the shade of the concrete grandstand, a kayak paddle against a pillar, aides with folders far off.",
-     "say": [["ari", "Testify. Say it the way you rode it. Then the vote's the bay's business."]]}],
+     "say": [["ari", "Testify. Say it the way you rode it. Then the vote's the bay's business."]],
+     "v": [{"when": {"rom": [2, 3, 5]}, "say": [["ari", "Don't testify for me. Testify for the grass. I'll know the difference."]]}]}],
    "ch": [
     {"t": "Testify for the buffer zone", "tone": "honest", "need": {"t": 40}, "fx": {"flag": "mia_ari_buffer", "b": 12, "sp": 10},
-     "r": "Ari puts {his:ari} name back on the buffer zone, in pen."},
+     "r": "Ari signs the letter of support in pen. Then initials it. Twice."},
     {"t": "Testify for the buffer zone", "tone": "honest", "need": {"tx": 39}, "fx": {"b": 12, "sp": 10},
-     "r": "Ari listens to every word. Ari's name stays off. Not yet."},
+     "r": "Ari listens to every word, and signs nothing. Not yet."},
     {"t": "Testify, then find Ari in the grandstand's shade", "heart": true, "tone": "honest", "need": {"t": 40, "sp": 45},
      "fx": {"flag": "mia_ari_buffer", "b": 12, "sp": 10},
      "then": [{"kind": "kiss", "who": [["ari", "up"]], "cap": "In the grandstand's shade, Ari kisses you like a finding worth publishing."}]}]}
@@ -403,36 +404,36 @@
  "dates": [
   {"id": "ari_d_colada", "plan": "colada", "when": {"leg": ["L2", "L4"]},
    "scene": [
-    {"bg": "window", "light": "day", "who": [["ari", "flat"]],
+    {"bg": "window", "light": "day", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano at the walk-up coffee window in a clean linen shirt, sleeves rolled, tide watch on, sipping a thimble cup of colada.",
      "cap": "Ari showed up in a clean shirt. That feels like a statement."},
     {"bg": "window", "light": "day", "who": [["chela", "flat"]],
      "shot": "Chela Ruiz at the domino table under the shade tree, tiles in hand, reading glasses down, openly watching the coffee window.",
      "cap": "At the domino table, Chela is not playing dominoes. Chela is listening."},
-    {"bg": "window", "light": "day", "who": [["ari", "up"]],
+    {"bg": "window", "light": "day", "who": [["ari", "up"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano grinning at the coffee window counter, linen sleeves rolled, glancing toward the domino table, then away.",
-     "say": [["ari", "Your grandmother's staring. Should I be scared? Honestly, I'm scared."]]},
-    {"bg": "window", "light": "day", "who": [["ari", "flat"]],
+     "say": [["ari", "Your grandmother hasn't looked at her dominoes once. Should I be scared?"]]},
+    {"bg": "window", "light": "day", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano leaning on the coffee window counter, one hand flat beside the thimble cups, looking down Calle Ocho.",
      "say": [["ari", "Walk with me? I want to see the street before the heat gets stupid."]]}],
    "ch": [
     {"t": "Rest your hand on the counter beside Ari's", "heart": true, "tone": "honest", "need": {"sp": 30}, "fx": {"sp": 4},
-     "then": [{"bg": "window", "light": "day", "who": [["ari", "up"]],
+     "then": [{"bg": "window", "light": "day", "who": [["ari", "up"]], "wear": {"ari": "off"},
        "shot": "Ari Lozano at the coffee window counter, looking down at the counter and not moving, a slow smile, tide watch catching the light.",
        "cap": "Ari doesn't move. At the domino table, a tile hits the board very hard."}]},
-    {"t": "Walk Ari down Calle Ocho", "tone": "funny", "fx": {"b": 3}}]},
+    {"t": "Walk Ari down Calle Ocho", "tone": "sweet", "fx": {"b": 3}}]},
   {"id": "ari_d_rockpit", "plan": "rockpit", "when": {"leg": ["L4", "L7"]}, "fx": {"adr": true}, "limit": "kiss",
    "scene": [
-    {"bg": "rockpit", "who": [["ari", "flat"]],
+    {"bg": "rockpit", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano on the white limestone edge of a flooded quarry at dawn, linen shirt under a life jacket, eyeing a plain white ski.",
-     "cap": "The rock pit at dawn. Private water, two skis, no sea grass, nobody else up."},
-    {"bg": "rockpit", "who": [["ari", "flat"]],
+     "cap": "The rock pit at dawn. Private water, two skis, no seagrass, nobody else up."},
+    {"bg": "rockpit", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano astride a plain white ski at the quarry's edge at dawn, gripping the bars, life jacket buckled, deeply suspicious.",
      "say": [["ari", "There's nothing in here to kill. So. Teach me. Badly."]]},
-    {"bg": "rockpit", "who": [["ari", "up"]],
+    {"bg": "rockpit", "who": [["ari", "up"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano wobbling past on a plain white ski across glassy green quarry water at dawn, spray everywhere, mouth open mid-laugh.",
      "cap": "Ari rides like a dropped clipboard. And laughs, out loud, and doesn't stop."},
-    {"bg": "rockpit", "who": [["ari", "up"]],
+    {"bg": "rockpit", "who": [["ari", "up"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano sitting on the limestone edge at dawn, spray-soaked linen sleeves, life jacket unbuckled, grinning at the water.",
      "say": [["ari", "Okay. Fine. I get it. I hate that I get it."]]}],
    "ch": [
@@ -441,25 +442,25 @@
     {"t": "Another lap. Teach Ari the turn.", "tone": "funny", "fx": {"b": 4}, "r": "Ari falls off twice and demands a third try."}]},
   {"id": "ari_d_stilts", "plan": "stilts", "when": {"leg": ["L7"]}, "limit": "night",
    "scene": [
-    {"bg": "stilts", "who": [["ari", "flat"]],
+    {"bg": "stilts", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano at the tiller of a small plain skiff among old stilt houses at sunset, engine tilted up, linen sleeves rolled.",
      "cap": "Stiltsville. Ari cuts the engine. Nothing left but water against the pilings."},
-    {"bg": "stilts", "who": [["ari", "flat"]],
+    {"bg": "stilts", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano leaning over the skiff's side at sunset, one hand above clear water, green sea grass visible on the bottom.",
      "say": [["ari", "Look down. Turtle grass. Some of it's older than your career."]]},
-    {"bg": "stilts", "who": [["ari", "up"]],
+    {"bg": "stilts", "who": [["ari", "up"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano sitting back in the skiff at sunset, lightning flickering far out over the Atlantic, smiling toward the camera.",
-     "say": [["ari", "Lightning's forty miles out. We've got an hour. I checked."]]},
-    {"bg": "stilts", "who": [["ari", "flat"]],
+     "say": [["ari", "Lightning's thirty miles out. We've got an hour. I checked."]]},
+    {"bg": "stilts", "who": [["ari", "flat"]], "wear": {"ari": "off"},
      "shot": "Ari Lozano close in the skiff at last light, tide watch on the wrist, quiet, eyes on the camera, the stilt houses dark behind.",
      "say": [["ari", "Honestly? I don't want to take you back to the dock."]]}],
    "ch": [
-    {"t": "\"Then don't.\"", "heart": true, "tone": "honest", "need": {"sp": 55, "t": 40, "rom": [2, 3, 5], "dow": [0, 2, 4, 5, 6]}, "fx": {"sp": 6},
+    {"t": "\"Then don't.\"", "heart": true, "tone": "honest", "need": {"sp": 55, "t": 40, "rom": [2, 3, 5], "dow": [0, 2, 4, 5, 6], "seen": ["ari_d_colada", "ari_d_rockpit"]}, "fx": {"sp": 6},
      "then": [
       {"kind": "kiss", "who": [["ari", "up"]], "cap": "Ari kisses you with the engine off and the whole bay listening."},
       {"kind": "insert", "insert": "baylights", "night": true, "cap": "Across the water, the waterfront lights go out a block at a time."},
       {"kind": "black", "cap": "High tide at 11:52. Nobody checks the watch."},
-      {"kind": "morning", "who": [["ari", "up"]], "cap": "Dawn on the lab dock. Ari's in waders already. Both coffees are going cold."}]},
+      {"kind": "morning", "who": [["ari", "up"]], "cap": "Six a.m., the lab dock. Ari is humming at the tide gauge and denies it."}]},
     {"t": "\"Take us in. Ask me again.\"", "tone": "sweet", "fx": {"sp": 2, "t": 3}, "r": "Ari starts the engine, smiling at the water the whole way in."}]}
  ],
  "calls": [
@@ -467,11 +468,11 @@
    "scene": [
     {"kind": "ring", "who": [["ari", "flat"]]},
     {"kind": "vc", "who": [["ari", "flat"]],
-     "say": [["ari", "Honestly? I watched the stream. Sound off. The commentators were all bravado."]]},
+     "say": [["ari", "I watched the stream. Sound off. The commentators were all bravado."]]},
     {"kind": "vc", "who": [["ari", "up"]],
      "say": [["ari", "You finished in one piece. That's my whole review."]],
-     "v": [{"when": {"res": {"band": "win"}}, "say": [["ari", "You won. I yelled at a lab freezer. Was anyone hurt?"]]},
-           {"when": {"res": {"band": "dnf"}}, "say": [["ari", "I saw the tow boat. Tell me you're whole. Then tell me again."]]}]}],
+     "v": [{"when": {"res": {"band": "win"}}, "say": [["ari", "You won. I scared a grad student. Was anyone hurt?"]]},
+           {"when": {"res": {"band": "dnf"}}, "say": [["ari", "I don't care about the result. Tell me you're whole. Then tell me again."]]}]}],
    "ch": [
     {"t": "Tell Ari what the harbour water looked like", "tone": "honest", "fx": {"cx": 1, "b": 2}},
     {"t": "\"You watched?\"", "tone": "funny", "fx": {"cx": 1, "sp": 2}, "r": "\"Somebody had to count the buoys you didn't hit.\""}]},
@@ -489,11 +490,11 @@
    "scene": [
     {"kind": "ring", "who": [["ari", "flat"]]},
     {"kind": "vc", "who": [["ari", "flat"]],
-     "say": [["ari", "Sea turtles. Are they nesting where y'all race? Look before your lap."]]},
+     "say": [["ari", "Green turtles graze the seagrass in the North Sound. They come up to breathe."]]},
     {"kind": "vc", "who": [["ari", "up"]],
-     "say": [["ari", "Tracks look like a small tractor came out of the sea. You can't miss them."]]}],
+     "say": [["ari", "A head the size of a coconut. Y'all are going around the whole island. Look."]]}],
    "ch": [
-    {"t": "\"I'll walk the beach and look.\"", "tone": "honest", "fx": {"cx": 1, "b": 3}},
+    {"t": "\"I'll watch for heads.\"", "tone": "honest", "fx": {"cx": 1, "b": 3}},
     {"t": "\"I'll send you a photo of every one.\"", "tone": "funny", "fx": {"cx": 1, "sp": 3}, "r": "\"Don't threaten me with a good time.\""}]},
   {"id": "ari_call_r4", "leg": "R4", "wd": 3, "slot": "n", "remote": true, "vc": true, "bid": true, "when": {"st": 1},
    "scene": [
@@ -509,7 +510,7 @@
    "scene": [
     {"kind": "ring", "who": [["ari", "flat"]]},
     {"kind": "vc", "who": [["ari", "up"]],
-     "say": [["ari", "The Med has its own sea grass. Big meadows of it. Anchors tear it up."]]},
+     "say": [["ari", "The Med has its own seagrass. Big meadows of it. Anchors tear it up."]]},
     {"kind": "vc", "who": [["ari", "flat"]],
      "say": [["ari", "If you see a yacht drop anchor on green, take a photo. For science. And spite."]]}],
    "ch": [
@@ -519,7 +520,7 @@
    "scene": [
     {"kind": "ring", "who": [["ari", "flat"]]},
     {"kind": "vc", "who": [["ari", "flat"]],
-     "say": [["ari", "A river course. Fresh water's less dense. Your hull will sit lower."]]},
+     "say": [["ari", "A quarry lake. Fresh water's less dense than the bay. Your hull will sit lower."]]},
     {"kind": "vc", "who": [["ari", "up"]],
      "say": [["ari", "Did I just help you race? Ugh. Forget I said anything. Trim up."]]}],
    "ch": [
@@ -529,7 +530,7 @@
    "scene": [
     {"kind": "ring", "who": [["ari", "flat"]]},
     {"kind": "vc", "who": [["ari", "flat"]],
-     "say": [["ari", "Before the final. Honestly? I don't care where you finish."]]},
+     "say": [["ari", "Before the final. I don't care where you finish. I mean that."]]},
     {"kind": "vc", "who": [["ari", "down"]],
      "say": [["ari", "Come home whole. That's it. That's the call."]]}],
    "ch": [
@@ -543,8 +544,8 @@
     {"t": "\"Who's that?\"", "fx": {"b": 4}, "r": "\"Lupe. Healed up fine. This time.\""},
     {"t": "\"Point taken.\"", "fx": {"t": 3}},
     {"t": "Leave it on read", "fx": {}}]},
-  {"id": "ari_t_window", "when": {"seen": "ari_d_colada", "home": true}, "bid": true,
-   "text": "Window, half past five. You're buying. It's a habit now. I don't make rules.",
+  {"id": "ari_t_window", "when": {"seen": "ari_d_colada", "home": true, "dow": [5]}, "bid": true,
+   "text": "Two coladas is a sample size, not a habit. Window, five-thirty. You're buying.",
    "opts": [
     {"t": "\"Two coladas. Done.\"", "fx": {"cx": 1, "sp": 2}},
     {"t": "Leave it on read", "fx": {"sp": -2}}]},
@@ -596,7 +597,7 @@
  "morning": [
   {"id": "ari_morning",
    "scene": [
-    {"kind": "morning", "who": [["ari", "up"]], "cap": "Two coffees on the lab dock at dawn. Ari's in waders already, reading the tide."}]}
+    {"kind": "morning", "who": [["ari", "up"]], "cap": "Two coffees on the lab dock at dawn. Ari's in waders, reading the tide aloud."}]}
  ],
  "leak": {
   "confront": [
@@ -623,7 +624,7 @@
    "ok": [
     {"bg": "window", "light": "dim", "who": [["ari", "flat"]],
      "shot": "Ari Lozano nodding once at the domino table under the bulbs, turning the clipboard back over.",
-     "say": [["ari", "Okay. I believe you. Don't make me sorry I did."]]}],
+     "say": [["ari", "Okay. I believe you. I'm writing that down, so now it's data."]]}],
    "fail": [
     {"bg": "window", "light": "dim", "who": [["ari", "cold"]],
      "shot": "Ari Lozano standing up from the domino table under the bulbs, clipboard under one arm, cold.",
@@ -632,7 +633,7 @@
   "blame": [
    {"bg": "window", "light": "dim", "who": [["ari", "down"]],
     "shot": "Ari Lozano rubbing the bridge of the nose at the domino table under the bulbs, a tired half laugh.",
-    "say": [["ari", "A kiss. After a race. Honestly? I almost buy it. Almost."]]}],
+    "say": [["ari", "A kiss. After a race. I almost buy that. Almost."]]}],
   "walk": [
    {"bg": "window", "light": "dim",
     "shot": "The empty domino table by the shuttered coffee window under a string of bulbs, a clipboard left face down.",
@@ -645,18 +646,18 @@
     "Ari still yells at rental customers. Now you yell with {him:ari}.",
     "Noche Buena, Ari brings a cooler. Chela inspects the croquetas. They pass."]}},
   {"when": {"rom": [3, 5, 7]},
-   "x": "Ari runs a sea grass station in Puerto Rico. You fly down between seasons.",
+   "x": "Ari runs a seagrass station in Puerto Rico. You fly down between seasons.",
    "card": {"pic": "ticket", "lines": [
     "Ari texts the count every Friday. You text back the water temperature.",
-    "Honestly? It works. Ari says so twice, which is a lot for Ari."]}},
+    "It works. Ari says so out loud, twice a year, which for Ari is gushing."]}},
   {"when": {"b": 40},
    "x": "Ari shook your hand at the vote. Firm. Two pumps. Very Texan.",
    "card": {"pic": "basin", "lines": [
     "Ari still counts the plots by the Basin. You still idle past the stakes.",
     "Neither of you mentions it. You both slow down anyway."]}},
-  {"x": "Ari left for Puerto Rico. One postcard: a sea grass bed, and a number.",
+  {"x": "Ari left for Puerto Rico. One postcard: a seagrass bed, and a number.",
    "card": {"pic": "postcard", "lines": [
     "The number is shoots per square meter. It's up.",
-    "Honestly? Nicest thing anyone sent you all year."]}}
+    "It's the nicest thing anyone sent you all year."]}}
  ]
 }
