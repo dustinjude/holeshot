@@ -1,0 +1,174 @@
+{
+ "beats": [
+  {"id": "open_flash", "ev": "open", "title": "Lights off",
+   "scene": [
+    {"kind": "pov", "bg": "basin", "light": "night", "tag": ["run"],
+     "shot": "Point of view low over bare black handlebars racing across dark Biscayne Bay at night, a sealed hard case strapped to the hood, causeway lights ahead.",
+     "cap": "Two in the morning. No lights. No plates. A sealed case you didn't pack."},
+    {"kind": "pov", "bg": "basin", "light": "night", "tag": ["run"],
+     "shot": "Point of view over black handlebars at night, spray glowing faintly in the city light, the skyline ahead and a causeway strung with lamps.",
+     "say": [["rory", "Lights off. Riding this bay after dark is illegal. That's the least of it."]]},
+    {"bg": "basin", "light": "night", "tag": ["run"],
+     "shot": "A patrol ski with a blue light bar skimming across black water at night, far behind, its spray lit blue, the city skyline beyond.",
+     "cap": "Blue light off the stern. One patrol ski. It hasn't read your number yet."},
+    {"kind": "pov", "bg": "basin", "light": "night", "tag": ["run"],
+     "shot": "Point of view over black handlebars at night toward a cluster of moored sailboats, anchor lights swaying, a rolling wake in between.",
+     "say": [["rory", "Don't outrun it. Out-think it. Wave tops, moored boats. Make it spin."]]}]},
+
+  {"id": "open_freeze", "ev": "open",
+   "scene": [
+    {"kind": "card", "cap": "Four days earlier."}]},
+
+  {"id": "open_october", "ev": "open", "title": "Last October",
+   "scene": [
+    {"kind": "card", "cap": "Last October."},
+    {"bg": "hav:coppercove", "light": "dim",
+     "shot": "Race pits on sand at dusk, rows of trailers and white canopies, red desert mountains glowing behind, a small plaque leaning on a parts crate.",
+     "cap": "Lake Havasu. You came as a wildcard and finished fourth in the world."},
+    {"bg": "hav:coppercove", "light": "dim", "who": [["nico", "up"]],
+     "shot": "Nico Altamar raises a champagne flute from the stern of a gleaming crimson tender at dusk, grinning toward the camera, desert mountains behind.",
+     "say": [["nico", "You and that buoy looked good together. Don't take it personally. I didn't."]]},
+    {"bg": "hav:coppercove", "light": "dim", "who": [["marisa", "flat"]],
+     "shot": "Marisa Kell in a team jacket with blank panels holds out a plain white business card toward the camera, the lit pits behind her at dusk.",
+     "say": [["marisa", "Ride the whole tour. Top five after Daytona, call me."]]}],
+   "ch": [
+    {"t": "Take the card", "tone": "cool", "fx": {"keep": "Marisa Kell's card"}},
+    {"t": "\"Save yourself the wait. Top three.\"", "tone": "bold", "fx": {"keep": "Marisa Kell's card", "mood": 3},
+     "then": [
+      {"bg": "hav:coppercove", "light": "dim", "who": [["marisa", "up"]],
+       "shot": "Marisa Kell turning away through the lit pits at dusk, glancing back over one shoulder with the hint of a smile.",
+       "say": [["marisa", "Everyone says top three in October. Call me in May."]]}]}]},
+
+  {"id": "open_dawn", "ev": "open", "title": "Glass",
+   "scene": [
+    {"bg": "basin", "light": "day", "who": [["nico", "up"]],
+     "shot": "Dawn on glassy green Biscayne Bay, Nico Altamar idling a crimson race ski alongside, helmet on the hood, the city skyline pink behind.",
+     "cap": "Sunday, first light. Glass on the bay, and a crimson ski idling up beside you."},
+    {"bg": "basin", "light": "day", "who": [["nico", "up"]],
+     "shot": "Nico Altamar close, astride the crimson ski at dawn, pulling on gloves, grinning toward the camera, the bay flat as a mirror behind.",
+     "say": [["nico", "Last October I put you in the buoy. Today I put you in the bay."]]},
+    {"kind": "pov", "bg": "basin", "light": "day", "who": [["nico", "flat"]],
+     "shot": "Point of view over bare handlebars at dawn, a crimson ski alongside, one orange buoy far ahead on glassy water, the skyline behind.",
+     "say": [["nico", "One lap. Two hundred dollars. You do have two hundred dollars?"]]}],
+   "ch": [
+    {"t": "\"Line up.\"", "tone": "cool", "fx": {"ride": {"mode": "duel", "vs": "nico", "site": "lagoon", "laps": 1, "stake": 200}},
+     "win": {"fx": {"cash": 200, "grudge": {"nico": 8}, "respect": {"nico": 4}, "flag": "mia_nico_dawn_won"},
+      "then": [
+       {"bg": "basin", "light": "day", "who": [["nico", "cold"]],
+        "shot": "Nico Altamar idling on the crimson ski in morning light, helmet off, peeling two bills from a gold clip without looking up.",
+        "say": [["nico", "Glass is for tourists. Wait till there's chop."]]}]},
+     "lose": {"fx": {"grudge": {"nico": 2}, "flag": "mia_nico_owe200"},
+      "then": [
+       {"bg": "basin", "light": "day", "who": [["nico", "up"]],
+        "shot": "Nico Altamar laughing on the crimson ski in morning light, helmet off, waving one hand toward the camera as the ski drifts away.",
+        "say": [["nico", "Keep it. I like being owed. I'll tell everyone."]]}]}},
+    {"t": "\"Bring cash. I don't do IOUs.\"", "tone": "bold", "fx": {"ride": {"mode": "duel", "vs": "nico", "site": "lagoon", "laps": 1, "stake": 200}},
+     "win": {"fx": {"cash": 200, "grudge": {"nico": 10}, "respect": {"nico": 4}, "flag": "mia_nico_dawn_won"},
+      "then": [
+       {"bg": "basin", "light": "day", "who": [["nico", "cold"]],
+        "shot": "Nico Altamar flicking two folded bills across the water toward the camera in morning light, jaw tight, the crimson ski idling.",
+        "say": [["nico", "Cash. Enjoy it. It's the last of mine you'll see."]]}]},
+     "lose": {"fx": {"grudge": {"nico": 2}, "flag": "mia_nico_owe200"},
+      "then": [
+       {"bg": "basin", "light": "day", "who": [["nico", "up"]],
+        "shot": "Nico Altamar holding out an open palm toward the camera from the crimson ski in morning light, laughing, the skyline behind.",
+        "say": [["nico", "No IOUs, you said. I'll take a rain check. Forever."]]}]}}]},
+
+  {"id": "open_bay7", "ev": "open", "title": "Bay 7",
+   "scene": [
+    {"bg": "bay7", "light": "day",
+     "shot": "Inside a cinder-block shop under fluorescent tubes, a race ski on a stand, a box fan turning, a red toolbox with a prayer card taped to it.",
+     "cap": "Bay 7, Hialeah. A roll-up, a loft, a ski. Rent's due whether you race or not."},
+    {"bg": "bay7", "light": "day", "who": [["rory", "flat"]],
+     "shot": "Rory Quintero leans on the ski stand under fluorescent light, holding up a handwritten budget sheet toward the camera, unimpressed.",
+     "say": [["rory", "Full tour, freight, entries, two of us. Fifty-eight grand. We have six."]]},
+    {"kind": "phone", "who": [["yanet", "flat"]],
+     "say": [["yanet", "Racer. I read your three offers. One of them is a trap. Clause fourteen."]]},
+    {"bg": "bay7", "light": "day", "who": [["rory", "down"]],
+     "shot": "Rory Quintero spreads three things on a greasy workbench under fluorescent light: a chrome card, a parts receipt and a folded napkin.",
+     "say": [["rory", "Three ways to get to Doha. None of them is free. Pick who you owe."]]}]},
+
+  {"id": "open_offers", "ev": "open", "title": "Who you owe first",
+   "scene": [
+    {"bg": "bay7", "light": "day", "who": [["vos", "up"]],
+     "shot": "Sterling Vos in a cream knit polo and white jeans in a shop's open roll-up door at noon, filming himself on a phone, a silver can raised.",
+     "say": [["vos", "This shop? Raw. Authentic. I love it. Fifteen thousand tonight and we go chrome."]]},
+    {"kind": "insert", "insert": "receipt", "who": [["lourdes", "flat"]],
+     "say": [["lourdes", "Three grand in parts, podium money, no clauses. I don't do clauses. I do parts."]]},
+    {"kind": "insert", "insert": "napkin", "who": [["boyd", "flat"]],
+     "say": [["boyd", "Freight all season, through Teo. On the US legs, the trailer carries what I say."]]},
+    {"kind": "phone", "who": [["boyd", "up"]],
+     "say": [["boyd", "Pay me when you're famous. I'm a patient man. The bay taught me that."]]}],
+   "ch": [
+    {"t": "Vos: $15,000 tonight, chrome, clause 14", "tone": "wild", "fx": {"spon": "vos", "flag": "mia_vos_signed"},
+     "then": [
+      {"bg": "bay7", "light": "day", "who": [["rory", "flat"]],
+       "shot": "Rory Quintero rubs both eyes under the shop's fluorescent tubes, a chrome business card pinched between two fingers.",
+       "say": [["rory", "Chrome. Great."]]}]},
+    {"t": "Lourdes: parts and podium money, no strings", "tone": "honest", "fx": {"spon": "halyard", "flag": "mia_halyard_signed"},
+     "then": [
+      {"bg": "bay7", "light": "day", "who": [["rory", "up"]],
+       "shot": "Rory Quintero pins a parts receipt to the shop's corkboard under fluorescent light, half smiling over one shoulder.",
+       "say": [["rory", "Honest money's slow money. I can do slow."]]}]},
+    {"t": "Boyd: freight all season, pay later", "tone": "bold", "remember": "boyd",
+     "fx": {"flag": ["mia_boyd_freight", "rory_knows_boyd"], "debt": {"boyd": "favour"}, "tk": {"rory": -5}},
+     "then": [
+      {"bg": "bay7", "light": "dim", "who": [["rory", "cold"]],
+       "shot": "Rory Quintero stands in the open roll-up door at dusk, truck keys in one hand, looking out at the strip, not toward the camera.",
+       "say": [["rory", "I'm driving. I'm not asking."]]}]}]},
+
+  {"id": "open_chela", "ev": "open", "title": "Sunday at Chela's",
+   "fx": {"romk": {"marlo": 4}},
+   "scene": [
+    {"bg": "casa", "light": "dim", "who": [["chela", "up"]],
+     "shot": "A tiny white-haired woman at the head of a long carport table under a mango tree at dusk, a ladle raised, rice and black beans steaming.",
+     "say": [["chela", "Sit. You look like a racer, which is not a compliment."]]},
+    {"bg": "casa", "light": "dim", "who": [["yanet", "flat"], ["hap", "up"], ["ronny", "up"]],
+     "shot": "Yanet, Hap Boykin and Ronny Pierre crowded at a carport table at dusk, plates piled high, Hap mid-story with a fork in the air.",
+     "cap": "Yanet does your books on a napkin. Hap tells Ronny a story that's mostly lies."},
+    {"kind": "insert", "insert": "phonebuzz",
+     "cap": "Your phone buzzes face down by your plate. Everyone at the table reads the name."},
+    {"bg": "casa", "light": "dim", "who": [["chela", "cold"]],
+     "shot": "Chela Ruiz at the carport table at dusk, reading glasses on, ladle lowered, staring at a buzzing phone among the plates.",
+     "say": [["chela", "Marlo. On a Sunday. At my table."]]},
+    {"bg": "casa", "light": "dim", "who": [["hap", "up"]],
+     "shot": "Hap Boykin, white-bearded and sunburnt, leans back in a folding chair at dusk under the mango tree, fork raised, grinning across the table.",
+     "say": [["hap", "Answer it or don't, kid. Either way the rice gets cold."]]}],
+   "ch": [
+    {"t": "Answer it at the table", "tone": "bold", "fx": {"spk": {"marlo": 6}, "bk": {"chela": -2}, "cx": 1},
+     "then": [
+      {"kind": "phone", "who": [["marlo", "flat"]],
+       "say": [["marlo", "You're home. I'm docked in the Grove till spring. Don't make it weird."]]},
+      {"bg": "casa", "light": "dim", "who": [["chela", "cold"]],
+       "shot": "Chela Ruiz sets a ladle down hard on the carport table at dusk, lips pressed thin, not looking toward the camera.",
+       "cap": "Chela serves everyone else first. That's a sentence, in this house."}]},
+    {"t": "Let it buzz", "tone": "cool", "fx": {"bk": {"chela": 3}, "flag": "mia_marlo_buzzed"},
+     "then": [
+      {"bg": "casa", "light": "dim", "who": [["chela", "up"]],
+       "shot": "Chela Ruiz heaps a second ladle of rice onto a plate held out toward the camera at dusk, satisfied.",
+       "say": [["chela", "Good. Eat."]]}]},
+    {"t": "Hand the phone to Chela", "tone": "funny", "fx": {"bk": {"chela": 6}, "spk": {"marlo": 4}, "flag": "mia_marlo_sunday"},
+     "then": [
+      {"bg": "casa", "light": "dim", "who": [["chela", "up"]],
+       "shot": "Chela Ruiz holds a phone to her ear at the carport table at dusk, wagging one finger at the air, the whole table watching her.",
+       "say": [["chela", "Marlo, corazón. Next Sunday, seven o'clock. Bring flan. Not the store kind."]]}]}]},
+
+  {"id": "open_hook", "ev": "open", "title": "Lights off",
+   "scene": [
+    {"bg": "bay7", "light": "night",
+     "shot": "Bay 7's roll-up door lit from inside at night, the rest of the industrial strip dark under one sodium light, moths at the tube.",
+     "cap": "Midnight in the loft above the shop. The ski ticks as it cools. Two texts."},
+    {"kind": "phone", "who": [["yanet", "flat"]],
+     "say": [["yanet", "Abuela says you didn't eat."]]},
+    {"kind": "phone", "who": [["boyd", "flat"]],
+     "say": [["boyd", "Thursday night. The bay. Lights off."]],
+     "v": [{"when": {"noflag": "mia_boyd_freight"}, "say": [["boyd", "No hard feelings about the freight. Keep your phone on Thursday night."]]}]}],
+   "ch": [
+    {"t": "Text Yanet: \"I ate.\"", "tone": "funny", "fx": {"bk": {"yanet": 1}}},
+    {"t": "Text the other number: \"Who is this?\"", "tone": "bold",
+     "then": [
+      {"kind": "phone", "who": [["boyd", "up"]],
+       "say": [["boyd", "A friend of Hap's, from before you were born. Sleep well."]]}]},
+    {"t": "Turn the phone face down", "tone": "cool", "fx": {"en": 10}}]}
+ ]
+}
