@@ -1,0 +1,1828 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Southwest, eight knots. That's the forecast. That's all of it.",
+    "You'll stay dry. That's me being professional.",
+    "Clear for now. It's on the board."
+   ],
+   "flat": [
+    "It's on the board.",
+    "Ask the desk. Not me.",
+    "Pressure's falling. So's my patience.",
+    {
+     "x": "The race office has a forecast too. It's that way.",
+     "at": "zamoly"
+    }
+   ],
+   "down": [
+    "Not now. There's a front coming.",
+    "I'm busy with the sky. It's honest with me.",
+    "Talk to the radar. It's friendlier."
+   ],
+   "cold": [
+    "No.",
+    "The forecast's public. I'm not.",
+    "I'm already leaving."
+   ]
+  },
+  "0": {
+   "up": [
+    "You looked up. Most people look at their phones.",
+    "Look west. Something's building out there. Watch it.",
+    "Szia. Weather desk. That cloud's sulking. Give it an hour.",
+    {
+     "x": "The lake's glass. Enjoy it. It won't last.",
+     "at": "zamoly"
+    }
+   ],
+   "flat": [
+    "Weather desk. What do you need?",
+    "Eight knots, southwest, building. That one's free.",
+    "If it's the start time, the sky decides. Not me."
+   ],
+   "down": [
+    "The cell collapsed. Six hours of driving, for nothing.",
+    "The model's wrong again. I'm taking it personally.",
+    "Bad sky. Flat, grey, nothing to say."
+   ],
+   "cold": [
+    "The forecast's on the board.",
+    "I don't do small talk. I do pressure.",
+    "Ask the race office."
+   ]
+  },
+  "1": {
+   "up": [
+    "You again. Good. Look west.",
+    "Dew point's climbing. Something's going to happen.",
+    "I named a cloud after you. It's loud.",
+    {
+     "x": "Lake's flat as a plate. It's lying. Watch the poplars.",
+     "at": "zamoly"
+    }
+   ],
+   "flat": [
+    "Mm? Sorry. Counting lightning.",
+    "Wind's backing. Your second buoy will feel it.",
+    "Ask fast. There's a cell out there and it's closing.",
+    {
+     "x": "Lángos and a radar loop. Best table on the lawn.",
+     "at": "langos"
+    }
+   ],
+   "down": [
+    "Missed it. Twenty minutes too late, the whole chase.",
+    "The sky's in a mood. So am I.",
+    "Sit. Don't ask about the radar."
+   ],
+   "cold": [
+    "I've got a forecast to file.",
+    "Not now. Maybe after the front.",
+    "Say it straight or don't."
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. The sky's showing off.",
+    "Come here. Look at that anvil. Look at it.",
+    "Pressure's dropping and I'm in a great mood. Related.",
+    {
+     "x": "The square smells like rain. Twenty minutes. Walk with me.",
+     "at": "oldtown"
+    },
+    {
+     "x": "I kept a hailstone from the car. It's in my freezer. For science.",
+     "when": {
+      "seen": "alex_d_storm"
+     }
+    }
+   ],
+   "flat": [
+    "Honest question coming. Brace.",
+    "You look like low pressure. What happened?",
+    "Sit. I'll tell you which cloud is lying.",
+    {
+     "x": "Watch the poplars bend. That's the front saying hello.",
+     "at": "zamoly"
+    }
+   ],
+   "down": [
+    "Bad chase. Good company would fix it.",
+    "Everything collapsed before it got interesting.",
+    "Not my day. Stay anyway. Don't fuss."
+   ],
+   "cold": [
+    "You said one thing. The sky says another.",
+    "I don't like fog. You're being fog.",
+    "Tell me straight, or tell me nothing."
+   ]
+  },
+  "3": {
+   "up": [
+    "You. Good. Everything else is just weather.",
+    "There's a storm coming and you're here. Best forecast all year.",
+    "I checked the radar twice for you. It's a habit now.",
+    "Look at you. Look at that sky. I can't choose.",
+    "Get in the car. I'm joking. Mostly. Get in.",
+    {
+     "x": "Swallows flying low over the square. Rain soon. Stay.",
+     "at": "oldtown"
+    }
+   ],
+   "flat": [
+    "Tell me one true thing. I'll trade you a forecast.",
+    "I don't need a reason to come over. Neither do you.",
+    "Sit. The sky can wait. Briefly.",
+    "You're the only thing I've looked at that isn't up.",
+    "Southwest wind, nothing building, you here. Good day.",
+    {
+     "x": "Lake's glass. Ride it before it remembers what it is.",
+     "at": "zamoly"
+    }
+   ],
+   "down": [
+    "Bad sky. Better now.",
+    "I lost the cell. Don't make me lose anything else.",
+    "Hold still. I want to look at something that stays."
+   ],
+   "cold": [
+    "I can't. Not after that. Give me a day.",
+    "I'm hurt. I'll be precise about it later.",
+    "Don't fuss. Just don't."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "alex_c_desk",
+   "ask": "Ask what the weather desk actually does",
+   "st": 0,
+   "line": "I tell forty riders when the lake will turn. They nod. Then they ask Kozma.",
+   "opts": [
+    {
+     "t": "\"What does Kozma know?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "Alex shrugs. \"Kozma knows who pays. That's a kind of forecast.\""
+    },
+    {
+     "t": "\"I'll ask you. Only you.\"",
+     "tone": "wild",
+     "fx": {
+      "b": 2,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Sounds like a thankless job.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_you",
+   "ask": "Ask Alex what the sky says about race day",
+   "st": 0,
+   "line": "Heat, then a cell from the west. Wear a clear visor and keep a short memory.",
+   "opts": [
+    {
+     "t": "\"A short memory I've got.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Then I want to be out in it.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Thanks. Straight answer.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_chase",
+   "ask": "Ask how Alex got into chasing storms",
+   "st": 1,
+   "when": {
+    "t": 54
+   },
+   "line": "Sixteen. Borrowed car, paper map, a cell over the Szigetköz. Never came home.",
+   "opts": [
+    {
+     "t": "\"Whose car?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "A neighbour's. Alex returned it with hail dents and a full tank."
+    },
+    {
+     "t": "\"Same as me and the water.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Say nothing. Look west with Alex.",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_norway",
+   "ask": "Ask why Alex never left the plains",
+   "st": 1,
+   "when": {
+    "t": 57
+   },
+   "line": "Bergen offered me a desk and a pension. Norway's storms are polite. I said no.",
+   "opts": [
+    {
+     "t": "\"Polite storms. Imagine.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Do you regret it?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Every winter. Never in July.\""
+    },
+    {
+     "t": "\"Good. You'd have been bored.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_father",
+   "ask": "Ask who Alex talks to out on a chase",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "My father. A summer squall took his boat on the Balaton. I keep asking it why.",
+   "opts": [
+    {
+     "t": "Ask what the squall answers",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 3
+     },
+     "r": "\"Nothing yet. Squalls are bad at questions.\""
+    },
+    {
+     "t": "Tell Alex about Chela, who raised you",
+     "tone": "honest",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "\"I'm sorry, Alex.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_back",
+   "ask": "Tell Alex the truth, all of it",
+   "st": -1,
+   "line": "Fine. Short version. I've got a cell at six and no patience.",
+   "opts": [
+    {
+     "t": "Say exactly what you did and why",
+     "tone": "honest",
+     "fx": {
+      "t": 8
+     }
+    },
+    {
+     "t": "\"I panicked. That's all it was.\"",
+     "fx": {
+      "t": 3
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. That's good weather, that is.",
+    "Keep going. I'm listening with both ears."
+   ],
+   "flat": [
+    "Mm. Go on.",
+    "Eyes up there, ears down here. Go on."
+   ],
+   "down": [
+    "Sorry. Say it again. I was watching a cloud die.",
+    "Tomorrow I'll hear all of it. Promise."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Okay. That was a good one.",
+    "Best thing I've heard since thunder."
+   ],
+   "flat": [
+    "I got it. I'm deciding if it's funny.",
+    "Low clouds, low jokes. It tracks."
+   ],
+   "down": [
+    "Not now. Save it for a clear sky.",
+    "I know. Thank you for trying."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. I chase things that look like that.",
+    "That's a dangerous sky you're making.",
+    "Keep that up and I'll start forecasting you."
+   ],
+   "flat": [
+    "Noted. Filed under building.",
+    "Hm. Pressure's dropping. Coincidence."
+   ],
+   "down": [
+    "Not now. Ask me after the front.",
+    "That was nice. I'm too tired to chase it."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "The cell held off for you. You're welcome."
+  ],
+  "pod": [
+   "Podium! The wind backed on lap two. You felt it. I saw you feel it.",
+   "I'm shaking. That's adrenaline. Don't make it a thing. Celebrate with me."
+  ],
+  "pts": [
+   "Points. Fine. Flat ride, flat sky.",
+   "Steady. Not exciting. You know what I like."
+  ],
+  "back": [
+   "Rough. The water had a mood. So did you.",
+   "Next race, pick a sky with an opinion."
+  ],
+  "dnf": [
+   "What stopped? Engine? Okay.",
+   "It happens. Fronts come, fronts go."
+  ],
+  "crash": [
+   "You're standing. Good. My heart's going like a gust front.",
+   "Don't get up yet. Okay, get up. That was the wildest thing I've seen all summer."
+  ],
+  "ahead": {
+   "camille": {
+    "win": [
+     "Flat water, and Camille hated every metre of it. You didn't."
+    ],
+    "pod": [
+     "Ahead of Camille on glass. Camille will blame the sky. I'll allow it."
+    ],
+    "pts": [
+     "Ahead of Camille. The lake was too flat for Camille's taste."
+    ]
+   }
+  },
+  "behind": {
+   "camille": {
+    "pod": [
+     "Camille found the chop first. I told you it'd build."
+    ],
+    "pts": [
+     "Camille rode the rough stuff like it owed money. Next time, you."
+    ],
+    "back": [
+     "Camille loves weather. Today the weather loved Camille back."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "Watched on the tablet from the plains. The cell held. You held. Good."
+   ],
+   "pod": [
+    "Podium! I yelled in the car. A cow looked at me."
+   ],
+   "pts": [
+    "Points. I saw it between two lightning strikes. Fine ride."
+   ],
+   "back": [
+    "Bad day on the water. Good day out here. Swap you."
+   ],
+   "dnf": [
+    "Saw you stop. Engine? Text me one word."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "alex_sky",
+   "leg": "R6",
+   "wd": 1,
+   "slot": "e",
+   "at": "zamoly",
+   "label": "Someone on the beach, measuring the sky",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex stands on the gravel beach at dusk holding a small wind meter overhead, a tablet under one arm, facing a thunderhead beyond the poplars.",
+     "cap": "The paddock is packing up. One person on the beach is reading the sky out loud."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex grins up at a towering thunderhead at dusk, one arm stretched toward it, rain shell open, the quarry lake flat behind.",
+     "say": [
+      [
+       "alex",
+       "Twelve kilometres tall and still climbing. It's showing off."
+      ]
+     ]
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex turns toward the camera on the gravel beach at dusk, wind meter lowered, lanyard of small keys swinging, the cloud glowing behind.",
+     "say": [
+      [
+       "alex",
+       "Alex. Weather desk. You looked up. Nobody here looks up."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Is it coming here?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "sp": 2
+     },
+     "r": "\"Not here. It's going east to ruin someone's wedding.\""
+    },
+    {
+     "t": "\"Let's go and get closer.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 4
+     }
+    },
+    {
+     "t": "\"You should get under a canopy.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     },
+     "r": "Alex laughs at you. Not unkindly. Then stays exactly where Alex is."
+    }
+   ]
+  },
+  {
+   "id": "gyr_oldtown",
+   "k": "alex",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "e",
+   "at": "oldtown",
+   "title": "Clouds over the old town",
+   "label": "Alex in the old town",
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex walks fast across a cobbled baroque square at dusk, pointing up at towering clouds above pastel façades, rain shell open.",
+     "cap": "Alex walks fast, talks faster, and points at the sky like it owes rent.",
+     "v": [
+      {
+       "when": {
+        "notseen": "alex_sky"
+       },
+       "cap": "The weather desk walks fast and points at the sky like it owes rent."
+      }
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex stands under an ornate corner balcony at dusk, head tipped back, one hand shading the eyes, a bright cloud tower above the rooftops.",
+     "say": [
+      [
+       "alex",
+       "That one's a teenager. Big, loud, thinks it's a storm already."
+      ]
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex leans on a sun-warmed church wall at the end of a narrow cobbled street at dusk, looking up at a flat grey cloud.",
+     "say": [
+      [
+       "alex",
+       "The flat grey one's old. Seen everything. Says nothing. My favourite."
+      ]
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex stops in the middle of the cobbled square at dusk and looks straight toward the camera, the cathedral hill behind.",
+     "say": [
+      [
+       "alex",
+       "Straight question, since I only do those. Is someone at home waiting on you?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Yes. In Miami.\"",
+     "tone": "honest",
+     "need": {
+      "romn": 1
+     },
+     "fx": {
+      "told": true,
+      "t": 4,
+      "b": 2
+     },
+     "r": "Alex nods. \"Good. I like knowing the conditions.\""
+    },
+    {
+     "t": "\"Nobody.\"",
+     "need": {
+      "romn": 1
+     },
+     "fx": {
+      "lie": 1,
+      "flag": "gyr_alex_lied",
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Nobody. Just the season.\"",
+     "tone": "honest",
+     "need": {
+      "romnx": 0
+     },
+     "fx": {
+      "sp": 4,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Ask me after the storm.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_rain",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "e",
+   "at": "oldtown",
+   "label": "Alex on the church steps",
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex sits on worn church steps in the old town at dusk, a tablet on both knees, its glow on Alex's face, a pastry going cold beside.",
+     "cap": "Alex has three radar loops open and a pastry going cold."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex looks up from the tablet on the church steps at dusk, grinning, one finger raised toward the clouds over the rooftops.",
+     "say": [
+      [
+       "alex",
+       "Race day's going to be interesting. A big cell, maybe at two. Maybe four."
+      ]
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex leans forward on the church steps at dusk, elbows on knees, looking toward the camera, the tablet face down on the stone.",
+     "say": [
+      [
+       "alex",
+       "If it rains for moto two, what do you run? Pump, trim, all of it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Alex the whole rain setup",
+     "tone": "honest",
+     "fx": {
+      "flag": "gyr_alex_con",
+      "sp": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Who wants to know?\"",
+     "tone": "cool",
+     "remember": "alex",
+     "fx": {
+      "flag": "gyr_alex_asked",
+      "t": 6,
+      "sp": 2
+     },
+     "r": "Alex goes red. \"Kozma. Kozma pays for forecasts. I'll tell Kozma no.\""
+    },
+    {
+     "t": "\"Ask me on race day.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_big",
+   "leg": "R6",
+   "wd": 6,
+   "slot": "n",
+   "at": "langos",
+   "when": {
+    "seen": "gyr_storm"
+   },
+   "limit": "night",
+   "label": "Alex comes in off the plains",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex walks in under the string lights over the lakeside lawn at night, rain streaming off the shell, grinning, a tablet in a plastic bag.",
+     "cap": "Alex comes in off the plains at ten, rain running off the shell, grinning."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex stands in the rain at the edge of the lit lawn at night, face tipped up into it, eyes closed, laughing.",
+     "say": [
+      [
+       "alex",
+       "It came through at nine fifty. Exactly nine fifty. I could kiss someone."
+      ]
+     ]
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex close in the rain at night, looking toward the camera, string lights blurred behind, rain shell hood down.",
+     "say": [
+      [
+       "alex",
+       "That was a joke. Mostly. Your call."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Alex in the rain",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sp": 45
+     },
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "alex",
+         "up"
+        ]
+       ],
+       "cap": "Rain in both your faces. Alex laughs into it, then doesn't."
+      }
+     ]
+    },
+    {
+     "t": "Go home with Alex",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 55,
+      "sober": true,
+      "t": 40
+     },
+     "fx": {
+      "sp": 8,
+      "flag": "gyr_alex_night"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "alex",
+         "up"
+        ]
+       ],
+       "cap": "Alex kisses like a cell arriving: all at once, right on time."
+      },
+      {
+       "kind": "insert",
+       "insert": "phonebuzz",
+       "night": true,
+       "cap": "A phone buzzes face down. Storm alert. For once, Alex lets it ring."
+      },
+      {
+       "kind": "black",
+       "cap": "The storm moves east. Nobody counts the thunder."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "alex",
+         "flat"
+        ]
+       ],
+       "cap": "Two coffees at Alex's kitchen window. Alex is dressed, reading the sky."
+      }
+     ]
+    },
+    {
+     "t": "\"Get under the awning. You'll catch cold.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     },
+     "r": "Alex rolls {his:alex} eyes and stays out in the rain."
+    }
+   ]
+  },
+  {
+   "id": "alex_last_con",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "at": "oldtown",
+   "label": "Alex in the square",
+   "var": "alex_last",
+   "pri": 5,
+   "when": {
+    "flag": "gyr_alex_con"
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     15,
+     10
+    ]
+   },
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "down"
+      ]
+     ],
+     "shot": "Alex sits alone on the church steps in the lamplit square at night, the tablet dark on both knees, not looking up.",
+     "cap": "Alex is on the church steps, the tablet dark for once."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "down"
+      ]
+     ],
+     "shot": "Alex looks up from the church steps at night, toward the camera, lamplight on one side of the face, jaw set.",
+     "say": [
+      [
+       "alex",
+       "Kozma pays for the hour the rain comes. Per race. I sell the sky."
+      ]
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "cold"
+      ]
+     ],
+     "shot": "Alex stands and walks toward a dusty estate car parked at the edge of the lamplit square at night, keys in hand, back half turned.",
+     "say": [
+      [
+       "alex",
+       "And your setup, this time. You told me. You never asked who it was for."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You could have told me.\"",
+     "tone": "honest",
+     "fx": {
+      "b": -4
+     },
+     "r": "\"You could have asked.\" The car door shuts before you can."
+    },
+    {
+     "t": "Let Alex go",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "alex_last_lied",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "at": "oldtown",
+   "label": "Alex in the square",
+   "var": "alex_last",
+   "pri": 4,
+   "when": {
+    "flag": "gyr_alex_lied"
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     15,
+     10
+    ]
+   },
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [],
+     "shot": "An empty café chair at the edge of a lamplit cobbled square at night, a folded printout tucked under its leg, the church floodlit above.",
+     "cap": "The square is empty. Alex's car left at dawn, chasing a cell east."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "alex",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "alex",
+       "Someone posted a photo of you in Miami. That isn't nobody. Ride safe."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alex_last_end",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "at": "oldtown",
+   "label": "Alex in the square",
+   "var": "alex_last",
+   "pri": 2,
+   "when": {
+    "sp": 25
+   },
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex leans on a dusty estate car at the edge of the lamplit square at night, swinging a ring of keys, the church floodlit behind.",
+     "say": [
+      [
+       "alex",
+       "Last night. There's a cell over the plains. Come and say goodbye to it."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "gyr_alex_asked"
+       },
+       "say": [
+        [
+         "alex",
+         "Last night. I told Kozma to buy a barometer. Come and see the plains."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex sits cross-legged on the roof of a dusty estate car in a sunflower field at night, watching a far storm light its clouds from inside.",
+     "cap": "From the car roof the storm is silent, lighting its clouds from inside."
+    },
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex on the car roof at night, a thermos in both hands, face lit pale by a distant flash, sunflowers dark all around.",
+     "say": [
+      [
+       "alex",
+       "Next cell's over the border in two days. I'll be under it."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "gyr_alex_night"
+       },
+       "say": [
+        [
+         "alex",
+         "Next cell's over the border in two days. I'll be under it. Probably."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex turns toward the camera on the car roof at night, knees up, the storm flickering on the horizon behind.",
+     "say": [
+      [
+       "alex",
+       "I don't do goodbyes. I do forecasts. So. What's yours?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Come with me. Chase the season's weather.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "b": 50,
+      "sp": 60
+     },
+     "fx": {
+      "trav": 1,
+      "rom": 2,
+      "flag": "gyr_alex_follow",
+      "sp": 6
+     },
+     "r": "Alex is quiet a long time. Then: \"Which way's Toba from here?\""
+    },
+    {
+     "t": "\"Skip the next one. Stay with me.\"",
+     "heart": true,
+     "tone": "sweet",
+     "need": {
+      "spx": 59
+     },
+     "fx": {
+      "rom": 4,
+      "scar": [
+       10,
+       10
+      ],
+      "flag": "gyr_alex_gone"
+     },
+     "then": [
+      {
+       "bg": "plains",
+       "who": [],
+       "shot": "Red tail lights of an estate car shrinking down a dark farm road through sunflowers at night, toward a flickering storm.",
+       "cap": "Alex doesn't argue. Alex just drives toward the lightning, and keeps going."
+      }
+     ]
+    },
+    {
+     "t": "\"Havasu. The finals. Come and forecast me.\"",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "flag": "hv_alex",
+      "rom": 7,
+      "sp": 4
+     },
+     "remember": "alex"
+    },
+    {
+     "t": "\"Thank you for the storms, Alex.\"",
+     "tone": "honest",
+     "fx": {
+      "rom": 0,
+      "keep": "Alex's printed forecast",
+      "flag": "gyr_alex_memory",
+      "b": 3
+     },
+     "r": "Alex prints the week's last forecast in the car and leaves it on your seat."
+    }
+   ]
+  },
+  {
+   "id": "alex_last_any",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "at": "oldtown",
+   "label": "Alex in the square",
+   "var": "alex_last",
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex unlocks a dusty estate car at the edge of the lamplit square at night, glancing up at clouds over the floodlit church.",
+     "say": [
+      [
+       "alex",
+       "Cell over the plains. I'm off. Ride dry, wherever you go next."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Good luck with the storm.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Watch Alex drive off",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "alex_d_oldtown",
+   "plan": "gyr_oldtown",
+   "when": {
+    "seen": "gyr_oldtown"
+   },
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex at a café table out on the cobbles of a baroque square at dusk, a coffee and a torn pastry, rain shell over the chair back.",
+     "cap": "Alex orders coffee. No drinking before a chase day. Every day is a chase day."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex laughs across the café table at dusk, pointing up at the sky with a piece of pastry, pastel façades behind.",
+     "say": [
+      [
+       "alex",
+       "Pressure's dropping. Feel it in your ears? That's the good stuff."
+      ]
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex leans forward on both elbows across the café table at dusk, chin on one hand, watching the camera closely.",
+     "say": [
+      [
+       "alex",
+       "Your turn. Why race? Honest answer. I'll know if it isn't."
+      ]
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "down"
+      ]
+     ],
+     "shot": "Alex looks away up the narrow street toward the cathedral hill at dusk, coffee cup held in both hands, quiet.",
+     "say": [
+      [
+       "alex",
+       "Storms don't care about you. That's the restful part."
+      ]
+     ]
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex stands under an ornate corner balcony at dusk as the first big raindrops darken the cobbles, laughing up at the sky.",
+     "say": [
+      [
+       "alex",
+       "It's early. It's never early. I love it when it's wrong."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Take me out under one. A real one.\"",
+     "heart": true,
+     "tone": "wild",
+     "fx": {
+      "sp": 6,
+      "b": 2
+     }
+    },
+    {
+     "t": "Tell Alex why you really race",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "t": 3,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Come under the balcony. You're getting soaked.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     },
+     "r": "Alex stays out in it on purpose. Of course."
+    }
+   ]
+  },
+  {
+   "id": "alex_d_storm",
+   "plan": "gyr_storm",
+   "when": {
+    "seen": "gyr_oldtown"
+   },
+   "fx": {
+    "adr": true,
+    "sp": 8
+   },
+   "scene": [
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex in profile at the wheel of a dusty estate car on a straight farm road at dusk, sunflowers either side, a vast thunderhead ahead.",
+     "cap": "Alex drives like the forecast is a dare."
+    },
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex points through the windscreen from the driver's seat at dusk at a low dark shelf cloud rolling over the sunflower fields.",
+     "say": [
+      [
+       "alex",
+       "Shelf cloud. See the shelf? That's the storm breathing out."
+      ]
+     ]
+    },
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex stands on the road shoulder beside the car at dusk, rain shell snapping in the wind, sunflowers bent flat, lightning far off.",
+     "say": [
+      [
+       "alex",
+       "Count with me. Flash, then thunder. Three seconds is a kilometre."
+      ]
+     ]
+    },
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex sits on the roof of the estate car in a sunflower field at dusk, watching lightning fork under a dark cloud base.",
+     "say": [
+      [
+       "alex",
+       "Ten years I've done this alone. You're the first who didn't ask to go home."
+      ]
+     ]
+    },
+    {
+     "bg": "plains",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex back in the driver's seat at dusk, turned toward the camera, rain sheeting down the windscreen, hands still on the wheel.",
+     "say": [
+      [
+       "alex",
+       "Hail in four minutes. We can run for it, or sit here and listen."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with Alex and listen to the hail",
+     "heart": true,
+     "tone": "wild",
+     "fx": {
+      "sp": 6,
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Floor it.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Is this even safe?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"No,\" Alex says, delighted."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "alex_t_cell",
+   "when": {
+    "seen": "alex_sky",
+    "leg": "R6",
+    "wd": [
+     1,
+     2
+    ]
+   },
+   "bid": true,
+   "text": "Cell building over the Rába. You'd like it. It's rude.",
+   "opts": [
+    {
+     "t": "\"Send me the radar.\"",
+     "tone": "wild",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Rude how?\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_t_hail",
+   "when": {
+    "seen": "alex_d_storm",
+    "leg": "R6"
+   },
+   "bid": true,
+   "text": "Found a hailstone in my hood. Size of a cherry. It's in my freezer. For science.",
+   "opts": [
+    {
+     "t": "\"Name it after me.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Again. Soon.\"",
+     "tone": "wild",
+     "fx": {
+      "cx": 1,
+      "sp": 4
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_t_card",
+   "when": {
+    "leg": "R6",
+    "wd": 7,
+    "slot": "e",
+    "b": 40,
+    "noflag": "gyr_alex_con"
+   },
+   "text": "Havasu final. I can give you the hour the wind comes. To the minute. Want it?",
+   "opts": [
+    {
+     "t": "Take the forecast",
+     "fx": {
+      "card": "gyr_card_alex",
+      "flag": [
+       "gyr_card_alex",
+       "gyr_cards_asked"
+      ]
+     }
+    },
+    {
+     "t": "Keep Kozma's slips instead",
+     "need": {
+      "flag": "gyr_slips"
+     },
+     "fx": {
+      "card": "gyr_card_slips",
+      "flag": [
+       "gyr_card_slips",
+       "gyr_cards_asked"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_t_postcard",
+   "leg": "R8",
+   "when": {
+    "flag": "gyr_alex_memory"
+   },
+   "photo": "postcard",
+   "text": "Storm over Győr last night. Watched it from the car roof. Alone. It was fine.",
+   "opts": [
+    {
+     "t": "\"Only fine?\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Pin it up beside the forecast",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_t_havasu",
+   "leg": "R8",
+   "when": {
+    "flag": "hv_alex"
+   },
+   "text": "Havasu, early draft: hot, dry, one rude afternoon wind. Still coming. You?",
+   "opts": [
+    {
+     "t": "\"Still coming.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Bring the rude wind.\"",
+     "tone": "wild",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    }
+   ]
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "New town, new sky, same you. Good.",
+    "The forecast here's boring. You're not.",
+    "I found a cell on the way in. Don't tell anyone."
+   ],
+   "flat": [
+    "Wind's light. Your start's clean. That's the brief.",
+    "I'm reading their sky. It's in a foreign language.",
+    "Forecast's on your phone. I put it there."
+   ],
+   "down": [
+    "Nothing's building here. I'm bored and it's your fault.",
+    "I miss the plains. Don't fuss about it.",
+    "Bad sky. Sit with me."
+   ],
+   "cold": [
+    "Not now. I'm driving off a mood.",
+    "Later.",
+    "Give me an hour and a horizon."
+   ]
+  },
+  "chats": [
+   {
+    "id": "alex_f_sky",
+    "ask": "Ask what the sky's doing here",
+    "line": "Being polite. Sea breeze, small clouds. I'll find something rude by dark.",
+    "opts": [
+     {
+      "t": "\"Take me with you when you do.\"",
+      "tone": "wild",
+      "fx": {
+       "sp": 3
+      }
+     },
+     {
+      "t": "\"Tell me the start wind first.\"",
+      "tone": "honest",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "alex_f_plains",
+    "ask": "Ask if Alex misses the plains",
+    "line": "Every day. Then you race and I forget for twelve minutes.",
+    "opts": [
+     {
+      "t": "\"Only twelve?\"",
+      "tone": "funny",
+      "fx": {
+       "b": 2,
+       "sp": 2
+      }
+     },
+     {
+      "t": "\"We'll go back. After the season.\"",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "t": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "The sky behaved. So did you. We're celebrating. Now."
+   ],
+   "pod": [
+    "Podium. I called the wind shift right. We both did good."
+   ],
+   "pts": [
+    "Points. Flat ride. I've seen you wilder."
+   ],
+   "back": [
+    "Bad water. Wrong sky for you. Next one's better. I checked."
+   ],
+   "dnf": [
+    "Engine? Okay. Fronts come, fronts go."
+   ],
+   "crash": [
+    "You're up. Good. Don't do that to me again. Do it a bit less."
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {
+     "leg": [
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@bar",
+    21,
+    24,
+    {
+     "leg": [
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ]
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "light": "night",
+   "who": [
+    [
+     "alex",
+     "up"
+    ]
+   ],
+   "shot": "Alex at the end of a wooden dock on a desert lake at night, rain shell open, a folded printout in one hand, lightning far over the hills.",
+   "say": [
+    [
+     "alex",
+     "Wind comes at ten past two tomorrow. I printed it. Twice. Don't laugh."
+    ]
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "gyr_alex_con"
+   },
+   "x": "Kozma's book knew the hour the rain came. Alex had sold it, and your setup.",
+   "card": {
+    "pic": "slip",
+    "lines": [
+     "Molnár Alex still runs a weather desk somewhere.",
+     "Kozma still buys the forecast before anyone else."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "gyr_alex_lied"
+   },
+   "x": "Alex left Győr at dawn after a cell, and never answered again.",
+   "card": {
+    "pic": "onecoffee",
+    "lines": [
+     "One storm chased together, one answer that wasn't true.",
+     "The weather desk forecast it before you finished."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "gyr_alex_gone"
+   },
+   "x": "You asked Alex to skip one storm. Alex chose the storm.",
+   "card": {
+    "pic": "radio",
+    "lines": [
+     "Molnár Alex chases the summer cells alone again.",
+     "Every chase is still a conversation. You're in some of them."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "gyr_alex_follow"
+   },
+   "x": "From Toba on, the weather desk had a second customer: you.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Molnár Alex chased the season's weather from your paddock.",
+     "Every forecast came with a hailstone story."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "hv_alex"
+   },
+   "x": "At Havasu, Alex was on the dock with a forecast printed twice.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "A promise made on a car roof in a sunflower field.",
+     "Alex had the wind right to the minute."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "gyr_alex_memory"
+   },
+   "x": "A folded forecast from Győr stayed in your gear bag all season.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "One week, one storm, one car roof in the sunflowers.",
+     "The forecast was right. It usually was."
+    ]
+   }
+  },
+  {
+   "x": "A storm chaser in Győr once read you the sky. You still look up.",
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Molnár Alex, weather desk, round six.",
+     "Twelve kilometres of cloud, still climbing."
+    ]
+   }
+  }
+ ]
+}
