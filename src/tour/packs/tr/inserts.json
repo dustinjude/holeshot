@@ -1,60 +1,185 @@
 {
-  "door": {"p": "Close on a worn wooden door frame in warm lamplight, the door half closed, the room beyond dark."},
-  "burner": {"p": "Close on a cheap black flip phone lying face down on a scarred workbench, its screen glowing at the edges, a coil of fuel line beside it."},
-  "bag": {"p": "A plain black duffel bag zipped shut on the boards of a dock at night, a dock light overhead, black water beyond."},
-  "seal": {"p": "Close on a plastic security seal threaded through the latch of a wooden crate, its stamped digits too small and blurred to read."},
-  "cutline": {"p": "Close on a fuel line cut clean through inside a ski's open engine bay, lit by a single work lamp."},
-  "contract": {"p": "A thick sponsor contract on a glass table, its pages blurred, a heavy pen laid across it, a chrome lighter beside it."},
-  "trophy": {"p": "A small silver race trophy standing on a battered pit cooler, the paddock blurred behind it in late sun."},
-  "twocoffees": {"p": "Two paper cups of coffee steaming on a weathered dock rail at dawn, the bay pale and flat behind them."},
-  "onecoffee": {"p": "One paper cup of coffee steaming on a weathered dock rail at dawn, the space beside it empty, the bay pale behind."},
-  "napkin": {"p": "A folded paper napkin on a diner counter with a line of pen scrawl too blurred to read, a coffee ring beside it."},
-  "chromecard": {"p": "A mirror-chrome business card lying blank face up on dark wood, reflecting a window."},
-  "receipt": {"p": "A long parts receipt curling on a shop counter, its print blurred, an impeller wrapped in brown paper beside it."},
-  "prayercard": {"p": "A small faded prayer card taped to the lid of a red rolling toolbox, its picture worn soft, sockets lined up below."},
-  "ledger": {"p": "An old cloth-bound ledger half freed from a block of cut yellow foam on a workbench, its edges stained, its pages shut."},
-  "envelope": {"p": "A thick plain envelope lying on a bar counter beside a sweating glass, under a low amber light."},
-  "lanyard": {"p": "A coiled red kill-switch lanyard lying in a patch of sun on a dock board, its steel clip bright."},
-  "plywood": {"p": "A raw sheet of plywood leaning against a roll-up door, a box of screws and a drill on the concrete beside it, the sky grey."},
-  "coffeetin": {"p": "An old coffee tin standing open in a frosted chest freezer, packed with rolled banknotes, frozen peas beside it."},
-  "rollup": {"p": "A steel roll-up shop door halfway down under one sodium light, the strip of concrete below it dark."},
-  "beltpack": {"p": "A broadcast belt pack lying on a hotel desk, its small red tally light dark, a coiled earpiece wire beside it."},
-  "ghostpost": {"p": "A phone lying on a café table, its screen showing a bright beach photograph and no readable text."},
-  "manateescar": {"p": "Looking down into clear green water at the broad grey back of a manatee, old pale propeller scars across it."},
-  "teamcap": {"p": "An empty brass hook on a hauler's wall where a cap used to hang, a faint clean outline on the dusty paint behind it."},
-  "goldchain": {"p": "A thin gold chain lying coiled on a car's sun-faded dashboard, a palm tree blurred through the windscreen."},
-  "worklamp": {"p": "A caged work lamp hanging from a hook in a dark workshop, the filament still glowing as it goes out."},
-  "lenscap": {"p": "A camera lens cap resting on the rusty rim of a fire barrel at night, embers glowing below."},
-  "inearcable": {"p": "A clear coiled in-ear monitor cable lying on top of a black stage amplifier, stage lights blurred behind."},
-  "tidewatch": {"p": "A steel tide watch lying on a nightstand beside a glass of water, dawn light coming through blinds."},
-  "epaulettes": {"p": "A folded white officer's shirt on a chair with plain epaulettes and no insignia, a boat's cap on top of it."},
-  "headphones": {"p": "Big studio headphones hanging on a hook beside a mixing desk, its faders lit, the room dim."},
-  "shears": {"p": "A pair of trauma shears lying on a kitchen counter beside a set of keys and a folded fire-rescue jacket."},
-  "roofquote": {"p": "A roofer's quote on a sheet of paper, its numbers blurred, held down by a mango on a carport table."},
-  "insurer": {"p": "An opened insurer's letter lying on a carport table, its print blurred, beside a plate of food going cold."},
-  "invoice": {"p": "A freight invoice on a desk with one blurred line marked in yellow highlighter, the highlighter uncapped beside it."},
-  "manifest": {"p": "A shoebox crammed with folded shipping manifests on a kitchen table, their print blurred, a reading lamp over it."},
-  "scan": {"p": "A large medical scan envelope lying on a boat's galley table beside a mug, the sea bright through the porthole."},
-  "keys": {"p": "A ring of old brass keys hanging on a nail in a weathered wooden wall, one shiny new key among them."},
-  "plate": {"p": "A white race number plate with a blank face hanging on a cinder-block shop wall above a workbench, lit by a fluorescent tube."},
-  "postcard": {"p": "A postcard of a far beach held to a refrigerator door by a magnet, the writing on it turned away."},
-  "ticket": {"p": "A printed airline boarding pass tucked under a coffee mug on a kitchen table, its print blurred."},
-  "fuelcan": {"p": "A red fuel can standing alone on the boards of a dock in hard noon light, its cap off."},
-  "impeller": {"p": "A bright stainless pump impeller lying on a red shop rag on a workbench, a worn one beside it."},
-  "plugs": {"p": "A row of spark plugs laid out on a shop rag, one blackened, under a work lamp."},
-  "radio": {"p": "A marine radio handset hanging on its hook at a boat's helm at night, the dial glowing green."},
-  "slip": {"p": "A handwritten betting slip lying on a bar counter beside a glass of tea, the writing too blurred to read."},
-  "noseclip": {"p": "An old diver's nose clip carved from turtle shell, resting on a weathered wooden table in bright sun."},
-  "garland": {"p": "A garland of marigolds and jasmine tied to the bow of a race ski on a sandy beach, the sea bright behind."},
-  "ulos": {"p": "A folded handwoven cloth in deep red, black and white resting on a cooler lid by a lake shore."},
-  "sample": {"p": "A swim-shirt sample with hand-painted colour swatches on one sleeve, lying across a sewing machine."},
-  "print": {"p": "A black-and-white photo print of a single wake across flat water, lying on a dark wooden table."},
-  "ashes": {"p": "A small plain urn on the seat of a wooden skiff at dawn, the open sea flat and silver beyond the bow."},
-  "phonebuzz": {"p": "A phone lying face down on a nightstand at night, its edges lit by an incoming call, a glass of water beside it."},
-  "baylights": {"p": "A wide view across a dark bay at night as the lights of a waterfront go out one block at a time."},
-  "pumpcase": {"p": "A plain hard case standing open on a container's workbench, a new jet pump nested in grey foam inside."},
-  "bailslip": {"p": "A sheet of carbon-copy paperwork and a plastic property bag on a steel counter, everything blurred and unreadable."},
-  "champagne": {"p": "An empty champagne bottle lying on its side on a race podium's step, spray drying on the boards."},
-  "helmet": {"p": "A race helmet sitting on a pit cooler with its visor up, salt crusted on the shell, late sun behind."},
-  "cash": {"p": "Banded stacks of banknotes in an open plain gym bag on the floor of a truck cab, too blurred to count."}
+ "door": {
+  "p": "Close on a worn wooden door frame in warm lamplight, the door half closed, the room beyond dark."
+ },
+ "burner": {
+  "p": "Close on a cheap black flip phone lying face down on a scarred workbench, its screen glowing at the edges, a coil of fuel line beside it."
+ },
+ "bag": {
+  "p": "A plain black duffel bag zipped shut on the boards of a dock at night, a dock light overhead, black water beyond."
+ },
+ "seal": {
+  "p": "Close on a plastic security seal threaded through the latch of a wooden crate, its stamped digits too small and blurred to read."
+ },
+ "cutline": {
+  "p": "Close on a fuel line cut clean through inside a ski's open engine bay, lit by a single work lamp."
+ },
+ "contract": {
+  "p": "A thick sponsor contract on a glass table, its pages blurred, a heavy pen laid across it, a chrome lighter beside it."
+ },
+ "trophy": {
+  "p": "A small silver race trophy standing on a battered pit cooler, the paddock blurred behind it in late sun."
+ },
+ "twocoffees": {
+  "p": "Two paper cups of coffee steaming on a weathered dock rail at dawn, the bay pale and flat behind them."
+ },
+ "onecoffee": {
+  "p": "One paper cup of coffee steaming on a weathered dock rail at dawn, the space beside it empty, the bay pale behind."
+ },
+ "napkin": {
+  "p": "A folded paper napkin on a diner counter with a line of pen scrawl too blurred to read, a coffee ring beside it."
+ },
+ "chromecard": {
+  "p": "A mirror-chrome business card lying blank face up on dark wood, reflecting a window."
+ },
+ "receipt": {
+  "p": "A long parts receipt curling on a shop counter, its print blurred, an impeller wrapped in brown paper beside it."
+ },
+ "prayercard": {
+  "p": "A small faded prayer card taped to the lid of a red rolling toolbox, its picture worn soft, sockets lined up below."
+ },
+ "ledger": {
+  "p": "An old cloth-bound ledger half freed from a block of cut yellow foam on a workbench, its edges stained, its pages shut."
+ },
+ "envelope": {
+  "p": "A thick plain envelope lying on a bar counter beside a sweating glass, under a low amber light."
+ },
+ "lanyard": {
+  "p": "A coiled red kill-switch lanyard lying in a patch of sun on a dock board, its steel clip bright."
+ },
+ "plywood": {
+  "p": "A raw sheet of plywood leaning against a roll-up door, a box of screws and a drill on the concrete beside it, the sky grey."
+ },
+ "coffeetin": {
+  "p": "An old coffee tin standing open in a frosted chest freezer, packed with rolled banknotes, frozen peas beside it."
+ },
+ "rollup": {
+  "p": "A steel roll-up shop door halfway down under one sodium light, the strip of concrete below it dark."
+ },
+ "beltpack": {
+  "p": "A broadcast belt pack lying on a hotel desk, its small red tally light dark, a coiled earpiece wire beside it."
+ },
+ "ghostpost": {
+  "p": "A phone lying on a café table, its screen showing a bright beach photograph and no readable text."
+ },
+ "manateescar": {
+  "p": "Looking down into clear green water at the broad grey back of a manatee, old pale propeller scars across it."
+ },
+ "teamcap": {
+  "p": "An empty brass hook on a hauler's wall where a cap used to hang, a faint clean outline on the dusty paint behind it."
+ },
+ "goldchain": {
+  "p": "A thin gold chain lying coiled on a car's sun-faded dashboard, a palm tree blurred through the windscreen."
+ },
+ "worklamp": {
+  "p": "A caged work lamp hanging from a hook in a dark workshop, the filament still glowing as it goes out."
+ },
+ "lenscap": {
+  "p": "A camera lens cap resting on the rusty rim of a fire barrel at night, embers glowing below."
+ },
+ "inearcable": {
+  "p": "A clear coiled in-ear monitor cable lying on top of a black stage amplifier, stage lights blurred behind."
+ },
+ "tidewatch": {
+  "p": "A steel tide watch lying on a nightstand beside a glass of water, dawn light coming through blinds."
+ },
+ "epaulettes": {
+  "p": "A folded white officer's shirt on a chair with plain epaulettes and no insignia, a boat's cap on top of it."
+ },
+ "headphones": {
+  "p": "Big studio headphones hanging on a hook beside a mixing desk, its faders lit, the room dim."
+ },
+ "shears": {
+  "p": "A pair of trauma shears lying on a kitchen counter beside a set of keys and a folded fire-rescue jacket."
+ },
+ "roofquote": {
+  "p": "A roofer's quote on a sheet of paper, its numbers blurred, held down by a mango on a carport table."
+ },
+ "insurer": {
+  "p": "An opened insurer's letter lying on a carport table, its print blurred, beside a plate of food going cold."
+ },
+ "invoice": {
+  "p": "A freight invoice on a desk with one blurred line marked in yellow highlighter, the highlighter uncapped beside it."
+ },
+ "manifest": {
+  "p": "A shoebox crammed with folded shipping manifests on a kitchen table, their print blurred, a reading lamp over it."
+ },
+ "scan": {
+  "p": "A large medical scan envelope lying on a boat's galley table beside a mug, the sea bright through the porthole."
+ },
+ "keys": {
+  "p": "A ring of old brass keys hanging on a nail in a weathered wooden wall, one shiny new key among them."
+ },
+ "plate": {
+  "p": "A white race number plate with a blank face hanging on a cinder-block shop wall above a workbench, lit by a fluorescent tube."
+ },
+ "postcard": {
+  "p": "A postcard of a far beach held to a refrigerator door by a magnet, the writing on it turned away."
+ },
+ "ticket": {
+  "p": "A printed airline boarding pass tucked under a coffee mug on a kitchen table, its print blurred."
+ },
+ "fuelcan": {
+  "p": "A red fuel can standing alone on the boards of a dock in hard noon light, its cap off."
+ },
+ "impeller": {
+  "p": "A bright stainless pump impeller lying on a red shop rag on a workbench, a worn one beside it."
+ },
+ "plugs": {
+  "p": "A row of spark plugs laid out on a shop rag, one blackened, under a work lamp."
+ },
+ "radio": {
+  "p": "A marine radio handset hanging on its hook at a boat's helm at night, the dial glowing green."
+ },
+ "slip": {
+  "p": "A handwritten betting slip lying on a bar counter beside a glass of tea, the writing too blurred to read."
+ },
+ "noseclip": {
+  "p": "An old diver's nose clip carved from turtle shell, resting on a weathered wooden table in bright sun."
+ },
+ "garland": {
+  "p": "A fresh jasmine-and-marigold garland coiled on a weathered wooden spirit-house ledge at dawn."
+ },
+ "ulos": {
+  "p": "A folded handwoven cloth in deep red, black and white resting on a cooler lid by a lake shore."
+ },
+ "sample": {
+  "p": "A swim-shirt sample with hand-painted colour swatches on one sleeve, lying across a sewing machine."
+ },
+ "print": {
+  "p": "A black-and-white photo print of a single wake across flat water, lying on a dark wooden table."
+ },
+ "ashes": {
+  "p": "A small plain urn on the seat of a wooden skiff at dawn, the open sea flat and silver beyond the bow."
+ },
+ "phonebuzz": {
+  "p": "A phone lying face down on a nightstand at night, its edges lit by an incoming call, a glass of water beside it."
+ },
+ "baylights": {
+  "p": "A wide view across a dark bay at night as the lights of a waterfront go out one block at a time."
+ },
+ "pumpcase": {
+  "p": "A plain hard case standing open on a container's workbench, a new jet pump nested in grey foam inside."
+ },
+ "bailslip": {
+  "p": "A sheet of carbon-copy paperwork and a plastic property bag on a steel counter, everything blurred and unreadable."
+ },
+ "champagne": {
+  "p": "An empty champagne bottle lying on its side on a race podium's step, spray drying on the boards."
+ },
+ "helmet": {
+  "p": "A race helmet sitting on a pit cooler with its visor up, salt crusted on the shell, late sun behind."
+ },
+ "cash": {
+  "p": "Banded stacks of banknotes in an open plain gym bag on the floor of a truck cab, too blurred to count."
+ },
+ "whistle": {
+  "p": "A lifeguard's plain whistle on a red cord coiled on a weathered tower rail at sunrise."
+ },
+ "granite": {
+  "p": "A smooth, rounded pink granite stone resting on a weathered wooden workbench in warm sun."
+ },
+ "ironshore": {
+  "p": "A small jagged piece of black ironshore rock resting on a sun-bleached wooden rail, the sea out of focus behind."
+ }
 }

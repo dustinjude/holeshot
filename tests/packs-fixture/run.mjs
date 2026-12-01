@@ -87,6 +87,15 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
     delete find(g, 'kel_duel').ch[0].fx.card;
     ok(check(writeSet('nocard', g), OPTS).errors.some(e => e.code === 'MIN' && /card/.test(e.msg)), 'any other town without a card fails MIN');
   }
+  // Added 1 Dec 2026.
+  pair('needs about the same person still clash (host b 50 and bx 49, part with two)', f => { find(f, 'vela_meet').ch[0].need = {b: 50}; find(f, 'vela_meet').ch[1].need = {bx: 49}; find(f, 'noa_recuse').ch = [{t: 'Thank Noa'}, {t: 'Say nothing to Noa'}]; });
+  pair('flag against noflag still clashes across people', f => { find(f, 'vela_meet').ch[0].need = {flag: 'kel_teo_help'}; find(f, 'vela_meet').ch[1].need = {flag: 'kel_teo_help'}; find(f, 'noa_recuse').ch = [{t: 'Thank Noa', need: {noflag: 'kel_teo_help'}}, {t: 'Say nothing to Noa'}]; });
+  pair('a throw band with lo, hi, moto and a rival vs', f => { find(f, 'marin_fish').ch[0].fx.band = {lo: 2, hi: 12, moto: 2, fee: 20000, vs: 'vela'}; });
+  pair('a throw band without vs', f => { find(f, 'marin_fish').ch[0].fx.band = {lo: 4, hi: 4, moto: 1, fee: 20000}; });
+  pair('dates and seen on a date id', f => { find(f, 'omar_tea').when = {dates: {vela: 2}, seen: 'vela_d_cafe'}; });
+  pair('one vgate on every member of a var group, the catch-all included', f => { for (const b of f['kel/lines/bram.json'].beats) if (b.var === 'kel_res') b.vgate = {st: 0}; });
+  pair('a vgate on some members only', f => { for (const b of f['kel/lines/bram.json'].beats) if (b.var === 'kel_res' && b.id !== 'kel_res_win') b.vgate = {st: 0}; });
+  pair('an allowed word with an apostrophe (Nor\'wester) in a line', f => { f['kel/city.json'].allow = [...(f['kel/city.json'].allow || []), 'Nor\'wester']; cap(f, 'omar_tea', 'Omar says the nor’wester is coming.'); });
   pair('days, months, holidays and the tour towns are English', f => { find(f, 'omar_tea').scene[0].cap = 'Monday in December, Miami at nine o\'clock. Hell.'; });
   pair('a ship\'s first officer is not a law officer', f => { people(f, 'kel').noa.role = 'first officer of a charter yacht'; delete people(f, 'kel').noa.lock; });
   pair('refs fall back to src/tour/refs', f => { people(f, 'mia').marin.refs = ['refs/nour-face.jpg']; });
@@ -140,6 +149,16 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
     const r3 = check(writeSet('pending3', f3), OPTS);
     const pp = r3.warnings.filter(w => w.code === 'PENDING' && /to people/.test(w.msg));
     ok(!r3.errors.length && pp.length === 1 && pp[0].file === 'mia/lines/marin.json' && /\(noa\)/.test(pp[0].msg), 'people not written yet are filed under the file that names them', [...r3.errors, ...pp].map(w => `${w.file}: ${w.msg}`).join(' | '));
+  }
+  {
+    // A card id with a pending pack's code is waived into that pack's PENDING tally, and an ID error under --complete.
+    const f4 = JSON.parse(JSON.stringify(f));
+    find(f4, 'marin_fish').ch[0].fx.card = 'kel_card_envelope';
+    const d4 = writeSet('pending4', f4), r4 = check(d4, OPTS), r4c = check(d4, {...OPTS, complete: true});
+    ok(!r4.errors.some(e => e.code === 'ID'), 'a card with a pending pack\'s code is waived under PENDING', r4.errors.filter(e => e.code === 'ID').map(e => e.msg).join(' | '));
+    ok(r4c.errors.some(e => e.code === 'ID' && /kel_card_envelope/.test(e.msg)), 'and is an ID error under --complete');
+    find(f4, 'marin_fish').ch[0].fx.card = 'zq_card_envelope';
+    ok(check(writeSet('pending5', f4), OPTS).errors.some(e => e.code === 'ID' && /zq_card/.test(e.msg)), 'a card with no pack\'s code at all is still an ID error');
   }
   find(f, 'marin_fish').ch[0].fx.teleport = 1;
   find(f, 'marin_fish').scene[0].bg = 'docks';
