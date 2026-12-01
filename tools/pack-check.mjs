@@ -107,7 +107,7 @@ const WHEN = {
   dirty: 'n', debt: 'x', roofp: 'n', heat: 'n', heatx: 'n', bars: 'n', barsx: 'n', desc: 'b', case: 'n', casex: 'n', fol: 'n', mrep: 'n',
   shows: 'n', spm: 'n', spon: 'x', nospon: 'x', card: 's', side: 's', keep: 's', quinnhold: 'b', raced: 'b', res: 'o', m1: 'o', rm1: 'o',
   rdnf1: 's', last: 'n', lastx: 'n', lastdnf: 'b', ahead: 's', behind: 's', mahead: 's', mbehind: 's', contact: 's', holeshot: 'b', pos: 'n', posx: 'n',
-  stand: 'n', gap: 'n', gapx: 'n', lead: 'b', alive: 'b', wins: 'n', pods: 'n', streak: 'n', qual: 'n', rpos: 'o', rposx: 'o', rres: 'o',
+  stand: 'n', gap: 'n', gapx: 'n', lead: 'b', alive: 'b', wins: 'n', pods: 'n', streak: 'n', qual: 'n', rpos: 'o', rposx: 'o', crownp: 'o', rres: 'o',
   grudge: 'o', respect: 'o', h2h: 'o', throw: 's', crown: 's', plate: 's', champ: 'b', wear: 'n', wearx: 'n',
   // Added 1 Dec 2026 for Nour and Vale (tech.md 2.1): who was kissed for luck, who came up for Champagne (an id, a list, or
   // null for nobody), and at most n claims.
@@ -454,7 +454,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         else for (const x of v) if (x !== 'you' && !rivalIds.has(x)) notRival(x, file, p);
       }
       if (['ahead', 'behind', 'mahead', 'mbehind', 'contact', 'rdnf1'].includes(k)) for (const x of arr(v)) if (!rivalIds.has(x)) notRival(x, file, p);
-      if (['rm1', 'rres', 'rpos', 'rposx', 'grudge', 'respect', 'h2h'].includes(k) && isObj(v)) for (const x of Object.keys(v)) if (!rivalIds.has(x)) notRival(x, file, p);
+      if (['rm1', 'rres', 'rpos', 'rposx', 'crownp', 'grudge', 'respect', 'h2h'].includes(k) && isObj(v)) for (const x of Object.keys(v)) if (!rivalIds.has(x)) notRival(x, file, p);
       if (k === 'leg') legRuleCheck(v, file, p);
       if (k === 'legx' && !M.legById[v]) say('REF', file, p, `leg "${v}" does not exist`);
       if ((k === 'c' || k === 'visited')) for (const x of arr(v)) if (!packCodes.has(x)) pendOr(pendPack(x), 'REF', file, p, `pack "${x}" does not exist`);

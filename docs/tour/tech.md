@@ -602,6 +602,7 @@ Every key a lines file may hold:
 | | `wins`, `pods`, `streak` | Season counts are at least n |
 | | `qual` | The qualifying place is at most n |
 | | `rpos` / `rposx` | `{camille: n}`: the rival's series place |
+| | `crownp` | `{camille: n}`: that rival's Desert Crown place at Havasu is at most n, from Thursday's two Crown motos (R9 wd4 Afternoon) on; race.js keeps it in `res.R9.crown` |
 | | `rres` | `{nico: "dnf"}`: the rival's band this weekend |
 | | `rr` | `["nico", "camille"]`: this weekend's result has the first ahead of the second (`"you"` is the player). A result condition (§6.1); race.js fills `res[leg].rv` with each rival's weekend place (added 1 Dec 2026) |
 | | `grudge` / `respect` | `{camille: n}` |

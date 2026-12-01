@@ -714,6 +714,8 @@ const WHEN={
   gap:v=>tab().gap>=v, gapx:v=>tab().gap!=null&&tab().gap<=v, lead:v=>!!tab().lead===v, alive:v=>(tab().alive!==false)===v,
   wins:v=>(tab().wins||0)>=v, pods:v=>(tab().pods||0)>=v, streak:v=>(tab().streak||0)>=v, qual:v=>resNow().qual!=null&&resNow().qual<=v,
   rpos:v=>Object.entries(v).every(([o,n])=>((tab().rpos||{})[o]||0)>=n), rposx:v=>Object.entries(v).every(([o,n])=>{const x=(tab().rpos||{})[o];return x!=null&&x<=n}),
+  // The Desert Crown's standings at Havasu (two motos on R9 wd4): race.js keeps each rider's Crown place in res.R9.crown.
+  crownp:v=>Object.entries(v).every(([o,n])=>{const x=((S.res&&S.res.R9&&S.res.R9.crown)||{})[o];return x!=null&&x<=n}),
   rres:v=>Object.entries(v).every(([o,b])=>inr((resNow().rres||{})[o],b)),
   grudge:v=>Object.entries(v).every(([o,n])=>rvOf(o).g>=n), respect:v=>Object.entries(v).every(([o,n])=>rvOf(o).r>=n),
   h2h:v=>Object.entries(v).every(([o,q])=>rvOf(o).h2h[0]>=q[0]&&rvOf(o).h2h[1]>=q[1]),
