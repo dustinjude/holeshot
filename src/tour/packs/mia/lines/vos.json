@@ -595,11 +595,12 @@
    "id": "vos_content",
    "rep": "leg",
    "slot": "a",
-   "at": "tower",
-   "label": "A content day for VOS",
    "when": {
     "flag": "mia_vos_signed",
-    "seen": "vos_wrap"
+    "spon": "vos",
+    "noflag": "mia_vos_cut",
+    "seen": "vos_wrap",
+    "legx": "L7"
    },
    "fx": {
     "fol": 2000,
@@ -659,19 +660,6 @@
         [
          "vos",
          "Summer content. Look rich. Not rich-rich. Approachable rich."
-        ]
-       ]
-      },
-      {
-       "when": {
-        "leg": [
-         "R8"
-        ]
-       },
-       "say": [
-        [
-         "vos",
-         "Home round content. Hometown hero. Make Miami cry. Happy cry."
         ]
        ]
       }
@@ -754,6 +742,7 @@
    "pri": 5,
    "when": {
     "flag": "mia_vos_signed",
+    "spon": "vos",
     "bars": 2
    },
    "scene": [
@@ -785,7 +774,7 @@
      "say": [
       [
        "vos",
-       "Two bars. On the radio. And my can was in the clip. My can, buddy."
+       "Two bars. On the morning radio. They said 'chrome', buddy. My chrome."
       ]
      ],
      "tag": [
@@ -805,7 +794,7 @@
      "say": [
       [
        "vos",
-       "Clause fourteen. Strike one. There's no strike three. There's barely a two."
+       "One headline and that's clause fourteen. Strike two, legal makes me be sad at you."
       ]
      ],
      "tag": [
@@ -819,6 +808,7 @@
      "tone": "cool",
      "fx": {
       "unspon": "vos",
+      "flag": "mia_vos_cut",
       "spm": -20,
       "b": -4
      },
@@ -856,6 +846,7 @@
    "pri": 4,
    "when": {
     "flag": "mia_vos_signed",
+    "spon": "vos",
     "spm": 60
    },
    "scene": [
@@ -935,7 +926,8 @@
    "var": "vos_review",
    "pri": 3,
    "when": {
-    "flag": "mia_vos_signed"
+    "flag": "mia_vos_signed",
+    "spon": "vos"
    },
    "scene": [
     {
@@ -1013,7 +1005,8 @@
    "var": "vos_review",
    "pri": 2,
    "when": {
-    "flag": "mia_halyard_signed"
+    "flag": "mia_halyard_signed",
+    "spm": 31
    },
    "scene": [
     {
@@ -1041,7 +1034,7 @@
      "say": [
       [
        "lourdes",
-       "You showed up, you raced clean, my decal's still on. Same again?"
+       "You showed up, you paid your counter bill, my decal's still on. Same again?"
       ]
      ]
     }
@@ -1068,6 +1061,75 @@
       }
      },
      "r": "\"Nothing. Maybe your nerve in turn one. That's not a part I sell.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_review_halyard_low",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "marina",
+   "title": "The sponsor review",
+   "var": "vos_review",
+   "pri": 1,
+   "when": {
+    "flag": "mia_halyard_signed"
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain in reading glasses and a plain blue work shirt behind a small parts counter at the marina, one sheet face down under her hand, afternoon.",
+     "cap": "Lourdes's sponsor review is one sheet of paper and a pot of coffee."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "down"
+      ]
+     ],
+     "shot": "Lourdes Bain turns a sheet of blurred figures face up on the marina parts counter in afternoon light, reading glasses low, mouth set flat.",
+     "say": [
+      [
+       "lourdes",
+       "The numbers don't like you. I do. The numbers sign the checks."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask what it would take",
+     "tone": "honest",
+     "fx": {
+      "spm": 5,
+      "tk": {
+       "lourdes": 2
+      }
+     },
+     "r": "\"A clean month and a podium. In that order, if you're asking me.\""
+    },
+    {
+     "t": "Promise her a better summer",
+     "tone": "sweet",
+     "fx": {
+      "spm": 3,
+      "bk": {
+       "lourdes": 2
+      }
+     },
+     "r": "\"Don't promise me. Promise the sheet.\""
     }
    ]
   },
