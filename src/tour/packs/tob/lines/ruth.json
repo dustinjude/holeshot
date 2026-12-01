@@ -886,23 +886,23 @@
      "v": [
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "say": [
-        [
-         "poltak",
-         "She says both hands. Then: the cloth mends. Some money weighs more."
-        ]
-       ]
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "say": [
         [
          "poltak",
          "She says both hands. Then: what you said for the cages weighs more than cloth."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says both hands. Then: the cloth mends. Some money weighs more."
         ]
        ]
       },
@@ -1002,21 +1002,30 @@
      "v": [
       {
        "when": {
+        "flag": [
+         "tob_fee",
+         "tob_spoke"
+        ]
+       },
+       "cap": "Pak Hendra: \"You took my lunch and gave the lake your speech. Very efficient.\""
+      },
+      {
+       "when": {
         "flag": "tob_spoke"
        },
        "cap": "Nothing from Pak Hendra. From a host like Hendra, that is a whole letter."
       },
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "cap": "Pak Hendra: \"My champion! A photo at the tent, please. My people are waiting.\""
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "cap": "Pak Hendra: \"You stood with my people, and you won. Come and eat with us.\""
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"My champion! A photo at the tent, please. My people are waiting.\""
       }
      ]
     }
@@ -1068,7 +1077,12 @@
      },
      "r": "Poltak translates, and doesn't soften it: \"This is not a shirt.\""
     }
-   ]
+   ],
+   "fx": {
+    "spk": {
+     "dian": 10
+    }
+   }
   },
   {
    "id": "tob_res_pod",
@@ -1191,23 +1205,23 @@
      "v": [
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "say": [
-        [
-         "poltak",
-         "She says thank God you're whole. About the cages, she says nothing. Loudly."
-        ]
-       ]
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "say": [
         [
          "poltak",
          "She says thank God. Then: you chose the cages' side. Then nothing."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says thank God you're whole. About the cages, she says nothing. Loudly."
         ]
        ]
       },
@@ -1313,21 +1327,30 @@
      "v": [
       {
        "when": {
+        "flag": [
+         "tob_fee",
+         "tob_spoke"
+        ]
+       },
+       "cap": "Pak Hendra: \"My fee, their speech, your podium. Everybody got something.\""
+      },
+      {
+       "when": {
         "flag": "tob_spoke"
        },
        "cap": "Pak Hendra: \"Congratulations.\" One word. Hendra usually needs forty."
       },
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "cap": "Pak Hendra: \"A podium for our friend! The tent is open all night for you.\""
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "cap": "Pak Hendra: \"A podium! My workers watched from the walkways. They cheered.\""
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"A podium for our friend! The tent is open all night for you.\""
       }
      ]
     }
@@ -1486,23 +1509,23 @@
      "v": [
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "say": [
-        [
-         "poltak",
-         "She says you came round safe. About Hendra's lunch, she says nothing."
-        ]
-       ]
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "say": [
         [
          "poltak",
          "She says safe is good. Then: next time, say less about the cages."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She says you came round safe. About Hendra's lunch, she says nothing."
         ]
        ]
       },
@@ -1608,21 +1631,30 @@
      "v": [
       {
        "when": {
+        "flag": [
+         "tob_fee",
+         "tob_spoke"
+        ]
+       },
+       "cap": "Pak Hendra: \"You ate my lunch and spoke against my cages. Points for nerve.\""
+      },
+      {
+       "when": {
         "flag": "tob_spoke"
        },
        "cap": "Pak Hendra: \"You made your points. Both kinds.\""
       },
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "cap": "Pak Hendra: \"Points! And you stood with my people. We remember both.\""
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "cap": "Pak Hendra: \"Points, and a kind word for my workers. Thank you. Truly.\""
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"Points! And you stood with my people. We remember both.\""
       }
      ]
     }
@@ -1714,23 +1746,23 @@
      "v": [
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "say": [
-        [
-         "poltak",
-         "She mends it. She says: next time. And next time, choose the lake."
-        ]
-       ]
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "say": [
         [
          "poltak",
          "She mends it. She says: next time. And next time, mind what you tell the press."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She mends it. She says: next time. And next time, choose the lake."
         ]
        ]
       },
@@ -1914,21 +1946,30 @@
      "v": [
       {
        "when": {
+        "flag": [
+         "tob_fee",
+         "tob_spoke"
+        ]
+       },
+       "cap": "Pak Hendra: \"The lake is difficult. So are you. My fee, their speech.\""
+      },
+      {
+       "when": {
         "flag": "tob_spoke"
        },
        "cap": "Pak Hendra: \"The lake is difficult. You made it more difficult for me.\""
       },
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "cap": "Pak Hendra: \"The lake is difficult. Next year my boat shows you the course.\""
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "cap": "Pak Hendra: \"The lake is difficult. For both of us. Thank you for saying so.\""
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"The lake is difficult. Next year my boat shows you the course.\""
       }
      ]
     }
@@ -2062,23 +2103,23 @@
      "v": [
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "say": [
-        [
-         "poltak",
-         "She prayed for you. She says she prays for the lake too. Every day."
-        ]
-       ]
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "say": [
         [
          "poltak",
          "She prayed. For your body first. For what you told the press, second."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "say": [
+        [
+         "poltak",
+         "She prayed for you. She says she prays for the lake too. Every day."
         ]
        ]
       },
@@ -2215,21 +2256,30 @@
      "v": [
       {
        "when": {
+        "flag": [
+         "tob_fee",
+         "tob_spoke"
+        ]
+       },
+       "cap": "Pak Hendra: \"Rest. You worked hard this week. Both sides of it.\""
+      },
+      {
+       "when": {
         "flag": "tob_spoke"
        },
        "cap": "Pak Hendra: \"I hope you are not hurt.\" He means it. Nothing more."
       },
       {
        "when": {
-        "flag": "tob_fee"
-       },
-       "cap": "Pak Hendra: \"My doctor, my driver, my fruit. All yours. Rest.\""
-      },
-      {
-       "when": {
         "flag": "tob_hendra_side"
        },
        "cap": "Pak Hendra: \"My workers asked about you first thing. Rest well.\""
+      },
+      {
+       "when": {
+        "flag": "tob_fee"
+       },
+       "cap": "Pak Hendra: \"My doctor, my driver, my fruit. All yours. Rest.\""
       }
      ]
     }
