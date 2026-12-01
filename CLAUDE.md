@@ -304,6 +304,13 @@ These are free play, and what the city's race weekends, open race and drag runs 
   moto 1's finishing order. Moto points (`PTS` 25-20-16-13-11-9-7-5-3-1) add up to the weekend overall, a tie going
   to the better moto 2. The weekend overall pays series points on the same scale. Award ceremony after each weekend
   and a championship ceremony at the end. Saved as `tour13`.
+- The grid (`gridOrder` in shell.js): a race, an item race and every moto 1 (and so the city's open races) draw the rivals'
+  slots; the player keeps the front-row slot they always had. A tour's draw is seeded (`tour.seed`, the round), so a
+  restarted moto lines up the same; a race draws once per start (`gridO`), not at every reset behind the setup plate.
+  Chases, drag and crates pass no order and core.js, the sim and the chase are untouched. Series ties go on countback
+  (`tourOrder`, `tour.fin`: most weekend wins, then 2nds and so on), then the latest weekend; roster order only before
+  any weekend. Saves from before countback have no `fin` and go straight to the latest weekend; `tour13` was not bumped.
+  Even drawn, the title tends to go to the same rival, from the placeholder crafts and lane preferences: ask Dustin.
 - Drag: reaction-time ladder (quarterfinal, semifinal, final) on a Christmas tree, then tapping trim lights during
   the run. Drag parts in the garage. The rival gets the same machine apart from drag parts.
 - Items and Crates: arcade modes in the spirit of Crash Team Racing and Crash Warped, with all-original art and

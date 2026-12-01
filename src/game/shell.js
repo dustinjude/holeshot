@@ -36,7 +36,7 @@ let tab='r', gmode='single', resAction=null, quitArm=false;
 // rivals: 'auto' follows the player's results along the pace scale; '0' to '3' pin it to a named level
 const RIV=['auto','0','1','2','3'];
 let riv='3', autoPace=.5, racePace=.5;
-let tour={round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:0,c:0};
+let tour=freshTour();
 let W=0,H=0,DPR=1,hudBottom=84;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
@@ -206,13 +206,37 @@ function loadSite(i,rv){
   idleS=0; calmT=1;
   reset();
 }
+// The grid. Moto 2 of a tour weekend lines up in the order moto 1 finished. A single race, an item race and moto 1 draw the
+// rivals' slots, as a moto 1 draw does at a real race, so the same four riders don't own the front row: the player keeps the
+// front-row slot they have always started from (gridUp puts the first rider of an order there) and the nine rivals are shuffled
+// into the rest. A tour's draw is seeded by the tour and the round, so restarting a moto lines up the same grid. Chases, the drag
+// strip and the crate run pass no order and line up as they always have.
+let gridO=null;      // the drawn order of a single or item race: kept through resets at the setup plate, drawn again for each race
+function gridDraw(rnd){
+  const o=RACERS.map((r,i)=>i).filter(i=>i!==sel.r);
+  for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1)); [o[i],o[j]]=[o[j],o[i]];}
+  return [sel.r].concat(o);
+}
+// a small seeded generator (mulberry32): the same seed always gives the same numbers
+function seeded(a){return ()=>{a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296;};}
+function gridOrder(){
+  if(gmode==='tour'){
+    if(tour.round%2===1) return Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
+    // a save from before the draw has no seed, and draws from 0
+    return gridDraw(seeded(hash(tour.seed|0,tour.round,41)*4294967296));
+  }
+  if(gmode==='single'||gmode==='items'){
+    if(!gridO||gridO[0]!==sel.r) gridO=gridDraw(Math.random);
+    return gridO;
+  }
+  return null;
+}
 function reset(){
   cele=null; conf=[];
   // the gap readouts lose their trend colour: the drag and run readouts write the same two spans
   el.gapA.className=el.gapB.className='';
   if(gmode==='drag'){dragReset(); return;}
-  // moto 2 of a tour weekend lines up in the order moto 1 finished
-  const order=gmode==='tour'&&tour.round%2===1&&Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
+  const order=gridOrder();
   racePace=pace();
   if(gmode==='run'){const q=HX.run; wd.laps=q.laps||1; pl=runGrid(wd,sel.r,sel.c,playerMod(),q.cops,q.pace,garageMod(PARTS.map(()=>q.level|0),null,null)); runBegin();}
   else pl=gridUp(wd,sel.r,sel.c,racePace,playerMod(),rivalMod(),order);
@@ -249,13 +273,21 @@ function autoAdjust(p,margin){
 // tour.round counts motos: the weekend is round/2, and an odd round means moto 2 is next
 function tourLive(){return tour.round>0&&tour.round<MOTOS;}
 function tStop(){return Math.min(TOUR.length-1,Math.floor(tour.round/2));}
-function freshTour(){return {round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:sel.r,c:sel.c};}
+// seed: draws each moto 1 grid (gridOrder). fin: for countback, how many times each rider has finished a weekend 1st, 2nd and so on.
+function freshTour(){return {round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:sel.r,c:sel.c,
+  seed:(Math.random()*1e9)|0,fin:RACERS.map(()=>PTS.map(()=>0))};}
+const finOk=f=>Array.isArray(f)&&f.length===RACERS.length&&f.every(r=>Array.isArray(r)&&r.length===PTS.length&&r.every(n=>Number.isInteger(n)&&n>=0));
 function saveTour(){store(PKEY('tour13'),JSON.stringify(tour));}
 function loadTour(){
   try{
     const t=JSON.parse(load(PKEY('tour13')));
     if(t&&Array.isArray(t.pts)&&t.pts.length===RACERS.length&&Array.isArray(t.wk)&&t.wk.length===RACERS.length&&Array.isArray(t.hist)&&t.round>=0&&t.round<=MOTOS&&(t.round%2===0||Array.isArray(t.m1))&&
-       t.r>=0&&t.r<RACERS.length&&t.c>=0&&t.c<CRAFTS.length) tour=t;
+       t.r>=0&&t.r<RACERS.length&&t.c>=0&&t.c<CRAFTS.length){
+      // A save from before countback, or one whose counts are the wrong shape, goes without them: the series order then falls to
+      // the latest weekend, which is fairer than counts that miss half a season. Before any weekend is booked a zeroed count is exact.
+      if(!finOk(t.fin)){if(t.round<2) t.fin=RACERS.map(()=>PTS.map(()=>0)); else delete t.fin;}
+      tour=t;
+    }
   }catch(e){}
 }
 // Book one moto. ris: the racers in finishing order. out, if given, is a rider who did not finish and scores nothing.
@@ -270,7 +302,7 @@ function tourScore(ris,out){
     const p1=RACERS.map(()=>0), p2=RACERS.map(()=>0);
     tour.m1.forEach((ri,i)=>{p1[ri]=i+1;}); tour.m2.forEach((ri,i)=>{p2[ri]=i+1;});
     const ord=RACERS.map((r,i)=>i).sort((a,b)=>tour.wk[b]-tour.wk[a]||p2[a]-p2[b]);
-    ord.forEach((ri,i)=>{tour.pts[ri]+=PTS[i];});
+    ord.forEach((ri,i)=>{tour.pts[ri]+=PTS[i]; if(tour.fin&&tour.fin[ri]) tour.fin[ri][i]++;});
     tour.last={stop:tStop(),ord,wk:tour.wk.slice(),p1,p2};
     tour.hist.push(ord.indexOf(tour.r)+1);
   }
@@ -300,6 +332,7 @@ function startCountdown(){
   if(gmode==='drag'){startDrag(); return;}
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
+  gridO=null;          // the race has its grid, so the next one draws its own
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
   // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
   const fi=TURNS.findIndex(t=>t.idx>FRONT);
@@ -466,7 +499,21 @@ function finish(){
   }
 }
 
-function tourOrder(){return RACERS.map((r,i)=>i).sort((a,b)=>tour.pts[b]-tour.pts[a]||a-b);}
+// The series order: points, then countback (most weekend wins, then most 2nds, and so on), then the better place at the latest
+// weekend. Roster order settles it only before any weekend has been run, so the player, last on the roster, no longer loses every tie.
+// A save from before countback has no fin and goes straight from points to the latest weekend.
+function seriesKey(){
+  const L=tour.last&&tour.last.ord;
+  return {F:finOk(tour.fin)?tour.fin:null,L:Array.isArray(L)&&L.length===RACERS.length?L:null};
+}
+// [d, why]: d>0 puts b ahead of a; why is what settled it: 'pts', a countback place (0 for wins), 'last' or 'roster'
+function seriesCmp(a,b,K){
+  const d=tour.pts[b]-tour.pts[a]; if(d) return [d,'pts'];
+  if(K.F) for(let k=0;k<PTS.length;k++) if(K.F[a][k]!==K.F[b][k]) return [K.F[b][k]-K.F[a][k],k];
+  if(K.L) return [K.L.indexOf(a)-K.L.indexOf(b),'last'];
+  return [a-b,'roster'];
+}
+function tourOrder(){const K=seriesKey(); return RACERS.map((r,i)=>i).sort((a,b)=>seriesCmp(a,b,K)[0]);}
 function craftOf(i){return CRAFTS[i===tour.r?tour.c:(i*2+1)%CRAFTS.length].name;}
 // the weekend so far: after moto 1, the points it paid; after moto 2, the overall
 function showWeekend(){
@@ -510,6 +557,16 @@ function showStandings(){
     // in the city the next weekend is five days off, and a lot can happen in five days
     if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
   }
+  el.sum.textContent+=tieLine(order,done);
+}
+// The board shows only points, so when the top two are level, say what puts the leader ahead.
+function tieLine(order,done){
+  const a=order[0], b=order[1];
+  if(b==null||tour.pts[a]!==tour.pts[b]||!tour.pts[a]) return '';
+  const w=seriesCmp(a,b,seriesKey())[1];
+  const by=w===0?'on weekend wins':typeof w==='number'?'on weekend '+ordinal(w+1)+'s':w==='last'?'on the latest weekend\'s result':'';
+  if(!by) return '';
+  return ' Level on points at the top: '+(a===tour.r?'you':RACERS[a].full)+(done?' took the title ':a===tour.r?' are ahead ':' is ahead ')+by+'.';
 }
 
 // ---------- drag racing ----------
