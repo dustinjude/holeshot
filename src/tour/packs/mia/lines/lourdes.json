@@ -974,7 +974,6 @@
   {
    "id": "lourdes_dealer",
    "slot": "a",
-   "at": "marina",
    "leg": "home",
    "when": {
     "spon": "halyard",
@@ -987,7 +986,6 @@
      6
     ]
    },
-   "label": "Dealer day: Lourdes's posters",
    "title": "Dealer day",
    "fx": {
     "spm": 3,
@@ -1041,7 +1039,8 @@
      },
      "r": "\"Good. Mysterious sells. I wouldn't know.\""
     }
-   ]
+   ],
+   "rep": "leg"
   },
   {
    "id": "lourdes_stand",
@@ -1115,7 +1114,10 @@
      },
      "r": "\"No. It's not.\" Lourdes goes back to her clipboard."
     }
-   ]
+   ],
+   "when": {
+    "noflag": "mia_stand_helped"
+   }
   }
  ],
  "texts": [
