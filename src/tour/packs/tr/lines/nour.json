@@ -3,8 +3,18 @@
   "0": {
    "up": [
     "Hey, the rookie! You looked good in the rushes. Don't let it go to your head.",
-    "Two minutes before I'm live. Make them interesting.",
-    "Gav's word for you is trouble. I'm still deciding.",
+    "New face. Good. I'm sick of the old ones.",
+    "Hi. Quick, before someone with a sponsor finds me.",
+    {
+     "x": "Two minutes before I'm live. Make them interesting.",
+     "at": "@pits"
+    },
+    {
+     "x": "Gav's word for you is trouble. I'm still deciding.",
+     "when": {
+      "seen": "nour_hosp"
+     }
+    },
     {
      "x": "Doha. Juice in tall glasses all week. I've never been so hydrated.",
      "when": {
@@ -15,26 +25,26 @@
    "flat": [
     "Hi. Rundown's in my hand, so talk fast.",
     "Sorry, half of me's listening to the truck. Go on.",
-    "Rookie. What do you need? Quick, I'm on in five.",
+    "Rookie. What do you need? Quick, I've got a rundown to learn.",
     {
      "x": "Stand there. No, there. That's my light.",
      "at": "@pits"
     }
    ],
    "down": [
-    "Not now. Long day. Ask me tomorrow.",
+    "Not now. Bad one. Ask me later.",
     "Belt pack's off. So am I. What's up?",
     "I'm fine. That's the on-air answer. It's the only one today."
    ],
    "cold": [
     "{mynum}. I'm busy.",
     "Great to see you. That's what I'd say on air.",
-    "Talk to Gav. I'm on in a minute."
+    "Talk to Gav. Gav loves a rider with opinions."
    ]
   },
   "1": {
    "up": [
-    "Trouble! Come here, I need a face that isn't a sponsor.",
+    "Trouble! Come here. Tell me something that isn't about sponsors.",
     "Four minutes and a muffin. You can have one of them.",
     "You again. Good. The camera likes you. Don't tell it I said so.",
     {
@@ -45,8 +55,12 @@
     }
    ],
    "flat": [
-    "Trouble. Walk with me, I'm late for my own stand-up.",
+    {
+     "x": "Trouble. Walk with me, I'm late for my own stand-up.",
+     "at": "@beach"
+    },
     "Hang on. Yep. No, Gav, that's a terrible idea. Sorry. Hi.",
+    "Trouble. Quick, tell me something I can't use on air.",
     "I've asked eleven riders how the water is. Your turn.",
     {
      "x": "If I stop at your ski on the grid walk, give me something.",
@@ -55,11 +69,11 @@
    ],
    "down": [
     "Yeah, nah. Not a good day. You?",
-    "Script's rubbish, light's going, I'm fine. Hi.",
+    "Script's rubbish, Gav's cranky, I'm fine. Hi.",
     "Sit there. Don't ask. Tell me something boring."
    ],
    "cold": [
-    "That's a great question. Ask someone else.",
+    "Thanks so much for stopping by. That's a wrap.",
     "I've got a rundown. You're not on it.",
     "Smile for the wide shot. Then go away."
    ]
@@ -106,11 +120,16 @@
    "down": [
     "Belt pack's off. Sit with me a minute. Don't talk.",
     "Gav's in my ear all day. Say something that isn't a cue.",
-    "Long one. I nailed every link and I hate all of them.",
+    "I nailed every link this week and I hate all of them.",
     {
      "x": "Teo's card's in my pocket. I'll tell you the question first. Always.",
      "when": {
-      "flag": "nour_cards"
+      "flag": "nour_cards",
+      "leg": [
+       "R6",
+       "R8",
+       "R9"
+      ]
      }
     }
    ],
@@ -121,16 +140,21 @@
     {
      "x": "You've still got Teo's card. I can feel it from here.",
      "when": {
-      "flag": "nour_lever"
+      "flag": "nour_lever",
+      "leg": [
+       "R6",
+       "R8",
+       "R9"
+      ]
      }
     }
    ]
   },
   "3": {
    "up": [
-    "There you are. I nearly went live without my good luck.",
+    "Trouble. Good. Stand there. Best thing I've looked at all week.",
     "Trouble. Come here. Closer. Nobody's filming, for once.",
-    "Ten minutes off air. I'm stealing all of them.",
+    "Phone's off. Gav can shout at the voicemail.",
     "You make my job hard. I keep stopping at your ski.",
     "Go, go, go. Walk with me. I'm late and I don't care.",
     {
@@ -175,7 +199,7 @@
    ],
    "down": [
     "Don't say anything clever. Just stand here.",
-    "I'm fine. I'm on air in an hour. Same thing.",
+    "Don't ask how I am. I'll say fine. I'm very good at fine.",
     "Belt pack's off. Tell me about your day. Make it long."
    ],
    "cold": [
@@ -188,7 +212,7 @@
    "up": [
     "Big smile! I do it for everyone. You're everyone now.",
     "Oh, hi! That's the work voice. You get the work voice.",
-    "Lovely weekend for it. Isn't it. Lovely."
+    "Hi! Lovely! Isn't everything lovely."
    ],
    "flat": [
     "{mynum}. What do you need from the show?",
@@ -201,7 +225,7 @@
     "Not trouble. Not today. Just go."
    ],
    "cold": [
-    "That's a great question. Moving on.",
+    "Super. Love that. Thanks so much for your time.",
     "I'll see you on the riser. You won't like it.",
     "Back to you upstairs. Oh. There's no upstairs."
    ]
@@ -297,7 +321,7 @@
      "fx": {
       "t": 3
      },
-     "r": "\"On air? Lovely things. Off air? Nothing. That's the nice part.\""
+     "r": "\"That's a great question.\" A beat. \"On air? Lovely things. Off air, nothing.\""
     },
     {
      "t": "\"Tell them I'm sponsored by spite.\"",
@@ -386,7 +410,7 @@
   },
   {
    "id": "nour_c_tape",
-   "ask": "Ask what Nour does in the hotel at night",
+   "ask": "Ask what keeps Nour up at the hotel",
    "st": 2,
    "when": {
     "t": 70
@@ -425,7 +449,12 @@
    "st": 1,
    "when": {
     "t": 30,
-    "flag": "nour_lever"
+    "flag": "nour_lever",
+    "leg": [
+     "R6",
+     "R8",
+     "R9"
+    ]
    },
    "line": "You came to give it back. Or to watch me ask for it.",
    "opts": [
@@ -453,7 +482,12 @@
    "st": 1,
    "when": {
     "t": 40,
-    "flag": "nour_cards"
+    "flag": "nour_cards",
+    "leg": [
+     "R6",
+     "R8",
+     "R9"
+    ]
    },
    "line": "Stop reading them? You know what Gav does to hosts who say no?",
    "opts": [
@@ -469,7 +503,7 @@
       "t": 6,
       "b": -2
      },
-     "r": "\"Gav will bury me. Fine.\" Nour rips the next card in half anyway."
+     "r": "\"Gav'll bury me. Fine.\" Nour rips the next card in half anyway."
     },
     {
      "t": "\"Forget I asked.\"",
@@ -596,7 +630,7 @@
    },
    "x": "I'm not allowed to say 'we' on air. I say it anyway.",
    "card": {
-    "pic": "twocoffees",
+    "pic": "inearcable",
     "lines": [
      "Next season, every call has you in it somewhere.",
      "The channel sends a memo about it. Nour frames the memo."
@@ -915,7 +949,7 @@
        "say": [
         [
          "nour",
-         "First TV crew that heard me put me on the infield. For the hair. Mum did it."
+         "First TV crew put me on the infield. For the hair. Mum did that hair."
         ]
        ]
       }
@@ -1045,12 +1079,12 @@
    "leg": "R3",
    "wd": 5,
    "slot": "n",
-   "at": "@pits",
+   "at": "cay:sevenmile",
    "label": "The broadcast crew's barbecue on the sand",
    "limit": "kiss",
    "scene": [
     {
-     "bg": "@pits",
+     "bg": "cay:sevenmile",
      "light": "night",
      "who": [
       [
@@ -1062,7 +1096,7 @@
      "cap": "The crew eats on the sand. Cable drums for chairs. Riggers still coiling cable."
     },
     {
-     "bg": "@pits",
+     "bg": "cay:sevenmile",
      "light": "night",
      "who": [
       [
@@ -1079,7 +1113,7 @@
      ]
     },
     {
-     "bg": "@pits",
+     "bg": "cay:sevenmile",
      "light": "night",
      "who": [
       [
@@ -1096,7 +1130,7 @@
      ]
     },
     {
-     "bg": "@pits",
+     "bg": "cay:sevenmile",
      "light": "night",
      "who": [
       [
@@ -1134,7 +1168,7 @@
      },
      "then": [
       {
-       "bg": "@pits",
+       "bg": "cay:sevenmile",
        "light": "night",
        "who": [
         [
@@ -1151,7 +1185,7 @@
        ]
       },
       {
-       "bg": "@pits",
+       "bg": "cay:sevenmile",
        "light": "night",
        "who": [
         [
@@ -1168,7 +1202,7 @@
        ]
       },
       {
-       "bg": "@pits",
+       "bg": "cay:sevenmile",
        "light": "night",
        "who": [
         [
@@ -1192,7 +1226,7 @@
      "fx": {
       "sp": 6
      },
-     "r": "Two songs on the sand. Nobody films it. Nour checks twice."
+     "r": "Two songs on the sand. The crew turn their backs on purpose."
     },
     {
      "t": "Dance with Nour to the cooler radio",
@@ -1227,7 +1261,7 @@
          "up"
         ]
        ],
-       "cap": "Two songs, then the dark end of the beach. Nobody films it."
+       "cap": "Two songs, then the dark end of the beach, past the last cable drum."
       }
      ]
     }
@@ -2056,7 +2090,7 @@
       "t": 8,
       "b": 4
      },
-     "r": "\"Gav will bury me.\" \"Let Gav try.\""
+     "r": "\"Gav'll bury me.\" \"Let Gav try.\""
     },
     {
      "t": "\"Sit with me. We'll fight on the plane.\"",
@@ -2206,7 +2240,7 @@
      "fx": {
       "t": 4
      },
-     "r": "\"Ask me at Havasu.\""
+     "r": "Nour touches the earpiece. \"That's a great question. Ask me at Havasu.\""
     }
    ]
   },
@@ -2644,7 +2678,7 @@
        "flat"
       ]
      ],
-     "shot": "Nour, close on the riser at dusk, lips parted, looking straight at the camera, the crowd blurred below.",
+     "shot": "Nour, close on the riser at dusk, no microphone, caught without a question, looking straight at the camera, the crowd blurred below.",
      "say": [
       [
        "you",
@@ -2918,7 +2952,7 @@
      "say": [
       [
        "nour",
-       "{mynum}, quick one. Does everyone you're seeing know about each other?"
+       "{mynum}, quick one. Who've you been keeping off camera?"
       ]
      ]
     },
@@ -3372,7 +3406,7 @@
       },
       {
        "kind": "black",
-       "cap": "No mics on the water."
+       "cap": "Out here, nothing goes to air."
       },
       {
        "kind": "morning",
@@ -3877,7 +3911,7 @@
      "say": [
       [
        "nour",
-       "Everyone saw the riser. Now it's just us. Off the record."
+       "Everyone saw. Every screen. Now it's just us. Off the record."
       ]
      ]
     }
