@@ -1,0 +1,5613 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Oh. You. Smile, someone might be filming. Not me.",
+    "Good mood today. You get the leftovers.",
+    "Two minutes. I bill by the minute now."
+   ],
+   "flat": [
+    "Say it. I've got a car waiting.",
+    "We're not doing this on camera. Or off it.",
+    "You were in my shot once. That was the high point.",
+    {
+     "x": "The steps are booked till eleven. You're not on the call sheet.",
+     "at": "basin"
+    }
+   ],
+   "down": [
+    "Not today. The hood's up for a reason.",
+    "Whatever it is, text Delfina. Delfina answers everything.",
+    "I'm tired in a way that doesn't photograph. Go."
+   ],
+   "cold": [
+    "Sunglasses are down. That's the whole conversation.",
+    "You were a prop. You went back to being one.",
+    "Walk past. I'm very good at not seeing people.",
+    {
+     "x": "Ten million views and you still lied to me. Impressive.",
+     "when": {
+      "lied": 1
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "Prop! The one who can actually ride.",
+    "You again. Good. You make spray look expensive.",
+    "Hi. Don't ask for a photo and we'll get along.",
+    {
+     "x": "Stay off the steps, Prop. They're paid for till eleven.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Mm. Prop.",
+    "Whatever you're selling, my team buys. Not me.",
+    "Can't talk long. My face is on a clock.",
+    {
+     "x": "The light up here costs more than your ski. Don't block it.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "Not my best face today. Don't look too long.",
+    "Hood up means off duty. Mostly.",
+    "Long shoot. Talk slowly."
+   ],
+   "cold": [
+    "If this is for a caption, the answer's no.",
+    "You want something. Everybody does. Say what.",
+    "I've got a stranger's face on today. Leave it."
+   ]
+  },
+  "1": {
+   "up": [
+    "Prop. You came to watch me work? It's boring. Stay.",
+    "Look who wandered into frame.",
+    "Nobody's asked me a real question all day. Go.",
+    {
+     "x": "Colada, no photo. That's my whole personality before nine.",
+     "at": "window"
+    },
+    {
+     "x": "The steps again. We have to stop meeting at my office.",
+     "at": "basin"
+    },
+    {
+     "x": "Lumen's couple, live. Smile, Prop. It's billable.",
+     "when": {
+      "flag": "mia_vale_deal"
+     }
+    }
+   ],
+   "flat": [
+    "Prop. What's the water doing?",
+    "I have ten minutes and none of them are on camera.",
+    "Sit on my bad side. I don't have one. Sit anyway.",
+    {
+     "x": "Forty boats, forty phones. Wave or don't.",
+     "at": "dock"
+    },
+    {
+     "x": "Back to the bar. The bartender sells photos.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "Bad light all day. Bad everything.",
+    "My team says I look tired. My team's right. Don't tell them.",
+    "Talk to me about engines. Anything that isn't me."
+   ],
+   "cold": [
+    "Don't do the smile. I invented the smile.",
+    "Say it plainly. I'm out of patience for angles.",
+    "You're a caption today. Not a good one."
+   ]
+  },
+  "2": {
+   "up": [
+    "Pana. Come here, the light's doing something.",
+    "You slept. I can tell. Teach me how.",
+    "I turned down a brunch for this. It had a fountain.",
+    {
+     "x": "Chela fed me again. I'm a stray now. It's official.",
+     "when": {
+      "flag": "mia_vale_noche"
+     }
+    },
+    {
+     "x": "Ronny's mother wants the poster signed again. For Mrs Pierre, properly.",
+     "when": {
+      "met": "ronny"
+     }
+    },
+    {
+     "x": "Sunglasses up at night. It was a brand thing. It's a me thing now.",
+     "at": "tower"
+    }
+   ],
+   "flat": [
+    "Pana. What did the water do today?",
+    "I'm on in twenty. Talk fast. Talk true.",
+    "Tell me something nobody's going to post.",
+    {
+     "x": "Yanet says my contract reads like a ransom note. Yanet's right.",
+     "when": {
+      "flag": "mia_vale_noche"
+     }
+    },
+    {
+     "x": "Drinks on the main street. Nobody here knows me. It's heaven.",
+     "at": "olb:corso"
+    },
+    {
+     "x": "Thirteen hours at the cove. My face hurts from being my face.",
+     "at": "olb:cove"
+    }
+   ],
+   "down": [
+    "Hood up. Sit. Don't fix it.",
+    "My team posted me laughing today. I wasn't laughing.",
+    "Bad day to have a face. Tell me about yours."
+   ],
+   "cold": [
+    "Not now, pana. Not with this face.",
+    "I'm angry and it photographs. Give me a minute.",
+    "One true thing, or nothing. Pick."
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are. I've been not posting about you all day.",
+    "Pana. You're the only thing I didn't schedule today.",
+    "I bought two coladas and pretended one was for my driver.",
+    "Ten thousand people looked at me today. I looked for you.",
+    "Come stand in my light. I'll share it.",
+    {
+     "x": "Mi vida. Hood down for you. Nobody else gets that.",
+     "when": {
+      "rom": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "x": "Ten million views of us. My mother called. First time in years.",
+     "when": {
+      "flag": "mia_vale_out"
+     }
+    },
+    {
+     "x": "The pit's ours at dawn. Bring the plain ski.",
+     "at": "bay7"
+    }
+   ],
+   "flat": [
+    "Pana. Tell me something no one will ever see.",
+    "I cancelled a shoot. Don't make it a thing. It's a thing.",
+    "You're here. Good. The light can do what it wants.",
+    "Sit. Tell me the race, slowly. Skip the podium.",
+    "I've got no makeup on and one hour. Both are yours.",
+    {
+     "x": "Chela's machine is out again. I'm a fitting dummy with opinions.",
+     "at": "casa"
+    },
+    {
+     "x": "Rory says I'm a bad influence on the couch. I'm on the couch.",
+     "at": "bay7"
+    },
+    {
+     "x": "Lumen's app says I'm not available. I've never felt so available.",
+     "when": {
+      "flag": "mia_vale_free"
+     }
+    }
+   ],
+   "down": [
+    "Sit with me. Hood up, both of us.",
+    "A stranger told me I look rested. I didn't sleep.",
+    "Don't go anywhere. Not even for coffee."
+   ],
+   "cold": [
+    "I'm angry. Ask me why, or don't come closer.",
+    "Tell me the truth before I read the caption.",
+    "Sunglasses down. I'm deciding something."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "vale_c_light",
+   "ask": "Ask Vale how to find the light",
+   "st": 0,
+   "line": "Stand where you'd hate to stand. Squint. Now don't squint. That's the light.",
+   "opts": [
+    {
+     "t": "Let Vale film one clip of you",
+     "tone": "honest",
+     "fx": {
+      "clip": [
+       4,
+       "the second after the jump"
+      ],
+      "b": 2
+     },
+     "r": "One take. Vale won't do a second. \"The second take is a lie.\""
+    },
+    {
+     "t": "\"Get on. I'll show you.\"",
+     "tone": "wild",
+     "fx": {
+      "b": 4,
+      "flag": "mia_vale_ask"
+     },
+     "r": "\"Lumen's insurance says I can't touch a throttle. Ask me when nobody's filming.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_c_caracas",
+   "ask": "Ask where Vale learned to pose",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Caracas at nineteen. My mother, two suitcases. Then perfume samples in a mall.",
+   "opts": [
+    {
+     "t": "\"And the skis?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "know": 1
+     },
+     "r": "\"Forty-one. I've posed on forty-one. Never started one.\""
+    },
+    {
+     "t": "Ask which perfume",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "know": 1
+     },
+     "r": "\"Something called Ambition. It smelled like a bus.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_c_captions",
+   "ask": "Ask who writes Vale's captions",
+   "st": 1,
+   "when": {
+    "t": 50
+   },
+   "line": "My team. My messages, my hearts, my mother's birthday post. I approve commas.",
+   "opts": [
+    {
+     "t": "\"When did you last write one yourself?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "know": 2
+     },
+     "r": "\"Twenty-six. I fired my mother as manager. I wrote that one.\""
+    },
+    {
+     "t": "Ask about the shortstop",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "know": 2
+     },
+     "r": "\"Eight months. Two press releases. Never one dinner alone.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_c_clause",
+   "ask": "Ask Vale about the clause",
+   "st": 2,
+   "when": {
+    "t": 60,
+    "flag": "mia_vale_dm"
+   },
+   "line": "Twenty-four. Broke. Forty thousand for my face, forever. I signed in a car park.",
+   "opts": [
+    {
+     "t": "\"How many times has it posted as you?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "know": 3
+     },
+     "r": "\"Three, this spring. People said I looked rested.\""
+    },
+    {
+     "t": "Sit with Vale and say nothing",
+     "tone": "cool",
+     "fx": {
+      "b": 5,
+      "know": 3
+     },
+     "r": "\"I turned thirty in June. It didn't.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_c_you",
+   "ask": "Let Vale ask you something",
+   "st": 1,
+   "line": "Why do you race? Not the caption. The real one.",
+   "opts": [
+    {
+     "t": "Tell Vale about the first turn",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Nobody can retouch a lap time.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 4
+     },
+     "r": "\"Okay. That one I'd post.\""
+    },
+    {
+     "t": "\"For the free sunglasses.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 2
+     },
+     "r": "\"Wrong answer. Right brand.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_c_back",
+   "ask": "Ask Vale for one more minute",
+   "st": -1,
+   "when": {
+    "seen": "vale_window"
+   },
+   "line": "Delete my number? Fine. One thing first. The only photo I didn't post this year.",
+   "opts": [
+    {
+     "t": "Look at it",
+     "fx": {
+      "t": 5
+     },
+     "r": "Chela's hands at the sewing machine. Nothing else in the frame."
+    },
+    {
+     "t": "\"Why show me?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "\"Because you'd know whose hands. Nobody else would.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_c_sorry",
+   "ask": "Apologise to Vale. No caption.",
+   "st": -1,
+   "line": "Go on. No angles. I'll know if there's an angle.",
+   "opts": [
+    {
+     "t": "Say it plainly",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "Vale listens with the sunglasses down. Then pushes them up."
+    },
+    {
+     "t": "Bring a colada from the window, no photo",
+     "cost": 3,
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "Vale checks for a phone. There isn't one. Vale drinks it."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. Nobody tells me the boring part. I love the boring part.",
+    "And then? Don't skip. I skip everything."
+   ],
+   "flat": [
+    "Mm. Keep going. I'm listening with my whole face.",
+    "I'm listening. I'm also finding your light. Both."
+   ],
+   "down": [
+    "Thanks. Talk more. About anything.",
+    "Stay. Don't make it better. Just stay."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. No. Stop. My face isn't insured for that.",
+    "That's funny. I'm annoyed it's funny."
+   ],
+   "flat": [
+    "That's a caption. Delfina would post it.",
+    "Six out of ten. The timing's an eight."
+   ],
+   "down": [
+    "Save it. I'll need it at four in the morning.",
+    "Almost. Try me when I'm a person again."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "That's new. Nobody's said that one. Again.",
+    "Careful. I know exactly what I look like flattered."
+   ],
+   "flat": [
+    "Ten thousand people tried today. You're closer than most.",
+    "Better than a heart from my team. Barely."
+   ],
+   "down": [
+    "Not today. Ask me when I'm a face again.",
+    "I can't right now. Ask again. I mean it."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "I didn't post it. I showed forty strangers. On my own phone.",
+   "First. I've stopped pretending to be calm. Look at me."
+  ],
+  "pod": [
+   "The second after the trophy. That's the frame.",
+   "Podium. Chin down for the cameras. Now up. For me."
+  ],
+  "pts": [
+   "Next week. Look up at the line; the light's better.",
+   "Points. Fine. Smile for them, then come eat."
+  ],
+  "back": [
+   "Nobody saw that. I did. Come eat.",
+   "I've had worse days on set. Not many. Come here."
+  ],
+  "dnf": [
+   "Is the face okay? Kidding. Are you okay?",
+   "Sit. I sent my photographer home. It's just me."
+  ],
+  "crash": [
+   "I sent my photographer away with one look. Now look at me.",
+   "I ran in loafers. Nobody's ever seen me run. Say something."
+  ],
+  "ahead": {
+   "nico": {
+    "pod": [
+     "You passed Nico on my feed. A million people watched {him:nico} hate you."
+    ],
+    "pts": [
+     "Ahead of Nico. {He:nico} won't post today. I checked."
+    ]
+   },
+   "camille": {
+    "pod": [
+     "Lumen loves whoever's winning. Today that's you. Careful."
+    ],
+    "pts": [
+     "Ahead of Camille. Lumen's already rewriting a deck."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pts": [
+     "{He:nico} will be insufferable. Don't answer {his:nico} texts."
+    ],
+    "back": [
+     "Nico's grinning on every feed. Mute {him:nico}. I did."
+    ]
+   },
+   "camille": {
+    "pts": [
+     "Camille doesn't even smile and they love it. Teach me that."
+    ],
+    "pod": [
+     "Camille above you. No smile, all the money. How?"
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "You won. I watched in a hoodie, alone, screaming. Don't tell Delfina.",
+    "First. I took a screenshot of you. My first screenshot ever."
+   ],
+   "pod": [
+    "Podium. The second after the trophy, that's the frame. Did anyone get it?",
+    "Podium. I zoomed in on the broadcast. Good face. Real one."
+   ],
+   "pts": [
+    "Points. Next time, chin up at the finish. I'll be watching.",
+    "Points. Fine. Eat something green. I'm eating cereal."
+   ],
+   "back": [
+    "Nobody saw that one. I did. Call when you've eaten.",
+    "Bad day. The feed already forgot it. I didn't. Call."
+   ],
+   "dnf": [
+    "Is the face okay? Kidding. Tell me you're okay.",
+    "The tow boat was on every feed. Tell me you walked."
+   ],
+   "crash": [
+    "I left a shoot. I've never left a shoot. Talk to me.",
+    "I'm still in set makeup. I don't care. Say something."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "vale_jump",
+   "leg": "L0",
+   "wd": 4,
+   "slot": "a",
+   "at": "basin",
+   "label": "A shoot on the grandstand",
+   "title": "Make it fly",
+   "fx": {
+    "fol": 2000
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh posing on the graffiti grandstand steps at midday, white linen shirt open over a turquoise rash guard, a crew with a silver reflector below.",
+     "cap": "A Lumen shoot on the grandstand. Your permitted laps cut right through it."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale Sabbagh on the grandstand steps at midday pointing straight toward the camera, sunglasses pushed up, grinning, the crew turning to look.",
+     "say": [
+      [
+       "vale",
+       "You! Yes, you. The one who can actually ride. Make it fly."
+      ]
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "basin",
+     "light": "day",
+     "shot": "Point of view over bare handlebars carving hard past the graffiti grandstand at midday, a white fan of spray hanging in the air.",
+     "cap": "You make it fly. The photographer shouts something happy in two languages."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "shot": "The shoot's crew crowded round a monitor under a canopy on the grandstand at midday, its back to the camera, its blue glow on their faces.",
+     "cap": "On the monitor: Vale, and a white fan of spray. You're never in it."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh between takes on the grandstand steps at midday, squinting up at a hard white sky, sunglasses pushed up, unimpressed.",
+     "say": [
+      [
+       "vale",
+       "Noon light. Nobody looks good."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Hold on to something.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 6,
+      "fol": 1000
+     },
+     "r": "The second jump goes in Vale's story too. Vale watches it back four times."
+    },
+    {
+     "t": "\"What's the day rate?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "cash": 300
+     },
+     "r": "\"Finally. A professional.\" Three hundred, cash, from Vale's own wallet."
+    },
+    {
+     "t": "\"You look amazing, by the way.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": -3
+     },
+     "r": "\"Ten thousand people said that today. Try again.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_window",
+   "leg": "L2",
+   "wd": 5,
+   "slot": "m",
+   "at": "window",
+   "label": "A grey hood at the colada window",
+   "title": "Not me",
+   "when": {
+    "seen": "vale_jump"
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh at the walk-up coffee window early in the morning, old grey hoodie, hood up, dark sunglasses on, no makeup, a thimble cup of colada.",
+     "cap": "Seven a.m. A grey hoodie at the window, hood up, sunglasses on. It's Vale."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh turning from the coffee window toward the camera in the morning, hood up, pushing the dark sunglasses onto the hood.",
+     "say": [
+      [
+       "vale",
+       "Those messages weren't me."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh leaning on the coffee window counter in the morning, hood up, no makeup, looking straight at the camera, steady.",
+     "say": [
+      [
+       "vale",
+       "My team writes my hearts. I wanted you to hear it from my face."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela Ruiz at the domino table under the shade tree in the morning, tiles in hand, reading glasses down, squinting at the coffee window.",
+     "say": [
+      [
+       "chela",
+       "Why is the hood up? Are you hiding from God?"
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh at the coffee window in the morning, hood up, turning the thimble cup on the counter, eyes down.",
+     "say": [
+      [
+       "vale",
+       "My mother's in Madrid. Tonight it's me and the bay. It's a view."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela Ruiz standing up from the domino table in the morning, one finger raised toward the coffee window, glasses pushed up, not asking.",
+     "say": [
+      [
+       "chela",
+       "Alone on Noche Buena? No. Tonight. Bring nothing. Bring something."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Then write me one yourself.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "sp": 4
+     },
+     "then": [
+      {
+       "bg": "window",
+       "light": "day",
+       "who": [
+        [
+         "vale",
+         "flat"
+        ]
+       ],
+       "wear": {
+        "vale": "off"
+       },
+       "shot": "Vale Sabbagh typing on a phone at the coffee window counter in the morning, hood up, concentrating, the screen turned away from the camera.",
+       "cap": "Vale types one line into your phone. No emoji. You don't read it till the car."
+      }
+     ]
+    },
+    {
+     "t": "\"The hearts were nice, though.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": -3
+     },
+     "r": "\"That's the problem.\" Vale tells Chela maybe. From Vale, maybe means no."
+    },
+    {
+     "t": "\"Say yes. Chela means it.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "mia_vale_noche",
+      "b": 6,
+      "sp": 4,
+      "bk": {
+       "chela": 2
+      }
+     },
+     "r": "\"Dale.\" Chela goes back to the dominoes like she won them."
+    }
+   ]
+  },
+  {
+   "id": "vale_noche",
+   "in": "chela_letter",
+   "when": {
+    "flag": "mia_vale_noche"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "noche"
+     },
+     "shot": "Vale Sabbagh at the lit carport table at night in a plain black long-sleeved shirt, a long loaf of ham bread held in both hands, smiling at the camera.",
+     "cap": "Vale, in plain black, holds ham bread from Calle Ocho like a trophy."
+    },
+    {
+     "bg": "casa",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "noche"
+     },
+     "shot": "Vale Sabbagh laying a phone face down in a bowl of mangoes on the lit carport table at night, Yanet Ruiz across the table, one eyebrow up.",
+     "say": [
+      [
+       "yanet",
+       "Are you going to post us?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_roof_promise"
+       },
+       "say": [
+        [
+         "yanet",
+         "Post us. Maybe a roofer sees it."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vale_shoot_a",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "m",
+   "at": "marina",
+   "label": "The Lumen shoot at the boat show",
+   "title": "The couple",
+   "var": "vale_shoot_g",
+   "pri": 2,
+   "when": {
+    "spon": "lumen"
+   },
+   "fx": {
+    "cash": 3000,
+    "en": -15,
+    "pmood": 5
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh on the bow of a white show boat at the floating docks in the morning, lights and a silver reflector on stands below.",
+     "cap": "Your Lumen shoot. Vale on the bow. You, just out of frame.",
+     "v": [
+      {
+       "when": {
+        "notmet": "vale"
+       },
+       "cap": "Lumen's face, on the bow. Your shoot is mostly about that face."
+      }
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "shot": "A photographer and two crew at a monitor on the floating dock in the morning, its back to the camera, its glow on their faces, the show boat behind.",
+     "cap": "The crew chat pings: \"boat show, but make it golden.\" Nobody looks up."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh in a white wardrobe tent at the boat show in the morning, on a folding chair, a phone lying face down on the table beside, on speaker.",
+     "cap": "The wardrobe tent. Lumen's brand director, on speaker: \"Summer needs a couple.\""
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh in the wardrobe tent in the morning, staring at the face-down phone on the folding table, sunglasses pushed up, very still.",
+     "cap": "The yacht party, Valentine's, every podium. $5,000 now. Lumen signs you today."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale Sabbagh close in the wardrobe tent in the morning, the phone silent on the table, looking at the camera, no smile at all.",
+     "say": [
+      [
+       "vale",
+       "I did one of these with a shortstop. Eight months. We never had dinner alone."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sign",
+     "fx": {
+      "flag": "mia_vale_deal",
+      "hid": 0,
+      "cash": 5000,
+      "fol": 10000,
+      "jlall": 12,
+      "b": 4
+     },
+     "r": "The first photo posts from the Lantern tonight. Ten thousand followers by midnight."
+    },
+    {
+     "t": "\"Only if we never lie to each other off camera.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": [
+       "mia_vale_deal",
+       "mia_vale_terms"
+      ],
+      "hid": 0,
+      "cash": 5000,
+      "fol": 10000,
+      "jlall": 12,
+      "b": 4,
+      "t": 8,
+      "sp": 4
+     },
+     "r": "\"Dale. Off camera, only true.\" Vale shakes on it like a deal. It is one."
+    },
+    {
+     "t": "\"I don't fake things.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "sp": 4
+     },
+     "r": "\"Good. I do. I'm very good at it.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_shoot",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "m",
+   "at": "marina",
+   "label": "The Lumen shoot at the boat show",
+   "title": "The couple",
+   "var": "vale_shoot_g",
+   "fx": {
+    "cash": 500
+   },
+   "scene": [
+    {
+     "kind": "pov",
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Point of view over bare handlebars idling below a white show boat's bow in the morning, Vale Sabbagh posing on the bow above, lights on stands.",
+     "cap": "Vale's photographer needs a ski in the shot. Vale points at you.",
+     "v": [
+      {
+       "when": {
+        "notmet": "vale"
+       },
+       "cap": "Lumen's face, on the bow. Lumen's face points at you."
+      }
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Point of view over bare handlebars, Vale Sabbagh on the bow above laughing toward the photographer, spray hanging in the morning light.",
+     "say": [
+      [
+       "vale",
+       "Don't look at the lens, Prop. You're the ski. Skis don't look."
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh in a white wardrobe tent at the boat show in the morning, on a folding chair, a phone lying face down on the table beside, on speaker.",
+     "cap": "The wardrobe tent. Lumen's brand director, on speaker: \"Summer needs a couple.\""
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh in the wardrobe tent in the morning, staring at the face-down phone on the folding table, sunglasses pushed up, very still.",
+     "cap": "The yacht party, Valentine's, every podium. $5,000 now. Lumen signs you today."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale Sabbagh close in the wardrobe tent in the morning, the phone silent on the table, looking at the camera, no smile at all.",
+     "say": [
+      [
+       "vale",
+       "I did one of these with a shortstop. Eight months. We never had dinner alone."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sign",
+     "fx": {
+      "flag": "mia_vale_deal",
+      "hid": 0,
+      "cash": 5000,
+      "fol": 10000,
+      "jlall": 12,
+      "b": 4,
+      "spon": "lumen"
+     },
+     "r": "The first photo posts from the Lantern tonight. Ten thousand followers by midnight."
+    },
+    {
+     "t": "\"Only if we never lie to each other off camera.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": [
+       "mia_vale_deal",
+       "mia_vale_terms"
+      ],
+      "hid": 0,
+      "cash": 5000,
+      "fol": 10000,
+      "jlall": 12,
+      "b": 4,
+      "spon": "lumen",
+      "t": 8,
+      "sp": 4
+     },
+     "r": "\"Dale. Off camera, only true.\" Vale shakes on it like a deal. It is one."
+    },
+    {
+     "t": "\"I don't fake things.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "sp": 4
+     },
+     "r": "\"Good. I do. I'm very good at it.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_yacht",
+   "in": "vos_party",
+   "when": {
+    "flag": "mia_vale_deal"
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh in a pale-turquoise linen suit on a lit yacht's passerelle at night, smiling wide, photographers' flashes blurred along the dock.",
+     "say": [
+      [
+       "vale",
+       "Hand on my back. Higher. Perfect. Now look like you've won something."
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh at the yacht's lit rail at night, the smile switched off, breathing out, the photographers' lenses swung away toward the top deck.",
+     "say": [
+      [
+       "vale",
+       "God, I hate this part. I'm amazing at it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Tell me one true thing.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "sp": 3
+     },
+     "r": "\"These shoes are a crime.\""
+    },
+    {
+     "t": "\"Ten minutes. The foredeck. No phones.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sober": true,
+      "rom": [
+       0
+      ]
+     },
+     "fx": {
+      "sp": 6,
+      "rom": 1
+     },
+     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+    },
+    {
+     "t": "\"Ten minutes. The foredeck. No phones.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sober": true,
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "sp": 6
+     },
+     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+    },
+    {
+     "t": "\"Smile for them. I'll hold your drink.\"",
+     "fx": {
+      "b": 4,
+      "fol": 3000
+     },
+     "r": "Vale smiles for forty more photos. You hold a drink nobody touches."
+    }
+   ]
+  },
+  {
+   "id": "vale_yacht_b",
+   "in": "vos_party",
+   "when": {
+    "noflag": "mia_vale_deal"
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh in a pale-turquoise linen suit on a yacht's lit top deck at night, posing for a guest's phone, smile switched on, a queue of guests waiting.",
+     "cap": "Forty photos with forty people. Vale's smile doesn't move a millimetre."
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh reaching the yacht's rail at night between two photos, leaning close toward the camera, smile held, eyes pleading.",
+     "say": [
+      [
+       "vale",
+       "Rescue me. Look like you're telling me something important."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Tell me one true thing.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "sp": 3
+     },
+     "r": "\"These shoes are a crime.\""
+    },
+    {
+     "t": "\"Ten minutes. The foredeck. No phones.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sober": true,
+      "rom": [
+       0
+      ]
+     },
+     "fx": {
+      "sp": 6,
+      "rom": 1
+     },
+     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+    },
+    {
+     "t": "\"Ten minutes. The foredeck. No phones.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sober": true,
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "sp": 6
+     },
+     "r": "Ten minutes on the dark foredeck. Vale checks twice for phones. None."
+    },
+    {
+     "t": "\"Smile for them. I'll hold your drink.\"",
+     "fx": {
+      "b": 4
+     },
+     "r": "Vale smiles for forty more photos. You hold a drink nobody touches."
+    }
+   ]
+  },
+  {
+   "id": "vale_lens_a",
+   "leg": "L4",
+   "wd": 5,
+   "slot": "m",
+   "at": "basin",
+   "label": "Valentine's shoot on the steps",
+   "title": "Where it began",
+   "var": "vale_lens_g",
+   "pri": 2,
+   "vgate": {
+    "flag": "mia_vale_deal"
+   },
+   "when": {
+    "flag": "mia_inlet_rode"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh on the graffiti grandstand steps just after sunrise, white linen shirt over the turquoise rash guard, a photographer setting up below.",
+     "cap": "Valentine's, on the steps where you met. Delfina's caption: \"Where it began.\""
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale Sabbagh on the grandstand steps at sunrise, laughing toward the camera, sunglasses pushed up, pink light on the water behind.",
+     "say": [
+      [
+       "vale",
+       "My name's Vale and it's Valentine's. You have no idea how much money that is."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Vale Sabbagh on the grandstand steps at sunrise, face lit by the glow of a camera screen a photographer holds up, its back to the camera.",
+     "cap": "On the photographer's screen: your ski, a spotlight, {mynum} on the hood."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Vale Sabbagh on the grandstand steps at sunrise, arms folded, sunglasses pushed up, staring past the camera at someone off frame.",
+     "say": [
+      [
+       "vale",
+       "Delfina hired a candids guy. He followed your trailer to Haulover. Midnight."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Vale Sabbagh close on the grandstand steps at sunrise, jaw set, waiting for an answer, the photographer small and blurred behind.",
+     "say": [
+      [
+       "vale",
+       "The photographer offered it to me first. Four thousand. Before the gossip sites."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Let it run.\"",
+     "tone": "wild",
+     "fx": {
+      "flag": "mia_vale_lens",
+      "heat": 8,
+      "case": 5,
+      "fol": 6000,
+      "spm": 3,
+      "t": -4
+     },
+     "r": "It posts by noon. Lumen texts one word: obsessed. Vale doesn't text at all."
+    },
+    {
+     "t": "\"I'll pay the photographer.\"",
+     "cost": 4000,
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "The file is deleted while you watch. The photographer counts the money twice."
+    },
+    {
+     "t": "\"Vale?\"",
+     "fx": {
+      "flag": "mia_vale_bought",
+      "b": 6,
+      "secret": [
+       "*",
+       20,
+       "crime"
+      ]
+     },
+     "remember": "vale",
+     "then": [
+      {
+       "bg": "basin",
+       "light": "day",
+       "who": [
+        [
+         "vale",
+         "cold"
+        ]
+       ],
+       "tag": [
+        "run"
+       ],
+       "shot": "Vale Sabbagh on the grandstand steps at sunrise, deleting something on the photographer's camera, the screen turned away from the camera.",
+       "say": [
+        [
+         "vale",
+         "Four thousand of mine. Deleted. Now I'm in it too."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vale_lens",
+   "leg": "L4",
+   "wd": 5,
+   "slot": "m",
+   "at": "basin",
+   "label": "Valentine's shoot on the steps",
+   "title": "Where it began",
+   "var": "vale_lens_g",
+   "vgate": {
+    "flag": "mia_vale_deal"
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh on the graffiti grandstand steps just after sunrise, white linen shirt over the turquoise rash guard, a photographer setting up below.",
+     "cap": "Valentine's, on the steps where you met. Delfina's caption: \"Where it began.\""
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale Sabbagh on the grandstand steps at sunrise, laughing toward the camera, sunglasses pushed up, pink light on the water behind.",
+     "say": [
+      [
+       "vale",
+       "My name's Vale and it's Valentine's. You have no idea how much money that is."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh very close to the camera on the grandstand steps at sunrise, eyes half closed, a photographer behind counting down on one hand.",
+     "cap": "Forehead to forehead for the lens. The photographer counts down from five."
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Make it real.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sp": 45,
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "fol": 10000,
+      "sp": 10
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "On three, Vale stops posing. The photographer forgets to count. It posts anyway."
+      }
+     ]
+    },
+    {
+     "t": "Hold the pose",
+     "fx": {
+      "b": 3
+     },
+     "r": "Perfect for the lens. Vale says thank you like it costs something."
+    },
+    {
+     "t": "\"Happy Valentine's, Vale.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": -3
+     },
+     "r": "Vale laughs anyway, out loud. The photographer gets that one instead."
+    }
+   ]
+  },
+  {
+   "id": "vale_fitting",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "label": "Vale's fitting under Chela's carport",
+   "title": "Made to swim in",
+   "when": {
+    "flag": "mia_vale_noche"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "day",
+     "shot": "Chela Ruiz's old sewing machine out of its case on the carport table in low evening sun, sketches of swim shirts spread around it, a bulb above.",
+     "cap": "Chela's sewing machine is out of its case. It hasn't been out in years."
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Chela Ruiz pinning the sleeve of a turquoise sample swim shirt held against Vale Sabbagh's arm under the carport in evening sun, pins between her lips.",
+     "say": [
+      [
+       "chela",
+       "Brides are worse."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "tk": {
+         "chela": 60
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "Forty years I sewed for brides. Brides are worse."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh at the carport table in evening sun, grey hoodie, sunglasses on top of the head, pushing a stack of sketches toward the camera.",
+     "say": [
+      [
+       "vale",
+       "Swim shirts you can actually swim in. My name on the collar. Nobody's face."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "t": 50
+       },
+       "say": [
+        [
+         "vale",
+         "Something posted as me at two this morning. I was asleep. That's all, for now."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela Ruiz pushing a thick envelope back along the carport table in evening sun, arms folded, reading glasses down, final.",
+     "cap": "Twelve samples. Vale brought $1,800 in an envelope. Chela won't touch it."
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Take it, Chela. It's for the roof.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "mia_vale_samples",
+      "roof": 1800,
+      "bk": {
+       "chela": 5
+      },
+      "b": 3
+     },
+     "r": "Chela puts the envelope in a jar on the shelf. \"For the roof.\" Vale looks away, pleased."
+    },
+    {
+     "t": "\"Put me down for the first run.\"",
+     "cost": 5000,
+     "tone": "bold",
+     "fx": {
+      "flag": [
+       "mia_vale_samples",
+       "mia_vale_line"
+      ],
+      "bk": {
+       "chela": 3
+      },
+      "b": 8
+     },
+     "r": "\"An investor. I've never had an investor who wasn't buying my face.\""
+    },
+    {
+     "t": "\"Make one with my colours on the sleeve.\"",
+     "tone": "wild",
+     "fx": {
+      "flag": "mia_vale_samples",
+      "bk": {
+       "chela": 3
+      },
+      "sp": 3,
+      "keep": "Vale's first sample, your plate colours on the sleeve"
+     },
+     "r": "Chela pins your colours on before Vale says yes. Vale says yes."
+    }
+   ]
+  },
+  {
+   "id": "vale_fitting_b",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "casa",
+   "label": "Vale's fitting under Chela's carport",
+   "title": "Made to swim in",
+   "when": {
+    "b": 30,
+    "noflag": "mia_vale_noche",
+    "notseen": "vale_fitting"
+   },
+   "scene": [
+    {
+     "bg": "casa",
+     "light": "day",
+     "shot": "Chela Ruiz's old sewing machine out of its case on the carport table in low evening sun, sketches of swim shirts spread around it, a bulb above.",
+     "cap": "Chela's sewing machine is out of its case. It hasn't been out in years."
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ],
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Chela Ruiz pinning the sleeve of a turquoise sample swim shirt held against Vale Sabbagh's arm under the carport in evening sun, pins between her lips.",
+     "say": [
+      [
+       "chela",
+       "Brides are worse."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "tk": {
+         "chela": 60
+        }
+       },
+       "say": [
+        [
+         "chela",
+         "Forty years I sewed for brides. Brides are worse."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh at the carport table in evening sun, grey hoodie, sunglasses on top of the head, pushing a stack of sketches toward the camera.",
+     "say": [
+      [
+       "vale",
+       "Swim shirts you can actually swim in. My name on the collar. Nobody's face."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "t": 50
+       },
+       "say": [
+        [
+         "vale",
+         "Something posted as me at two this morning. I was asleep. That's all, for now."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "chela",
+       "cold"
+      ]
+     ],
+     "shot": "Chela Ruiz pushing a thick envelope back along the carport table in evening sun, arms folded, reading glasses down, final.",
+     "cap": "Twelve samples. Vale brought $1,800 in an envelope. Chela won't touch it."
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Take it, Chela. It's for the roof.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "mia_vale_samples",
+      "roof": 1800,
+      "bk": {
+       "chela": 5
+      },
+      "b": 3
+     },
+     "r": "Chela puts the envelope in a jar on the shelf. \"For the roof.\" Vale looks away, pleased."
+    },
+    {
+     "t": "\"Put me down for the first run.\"",
+     "cost": 5000,
+     "tone": "bold",
+     "fx": {
+      "flag": [
+       "mia_vale_samples",
+       "mia_vale_line"
+      ],
+      "bk": {
+       "chela": 3
+      },
+      "b": 8
+     },
+     "r": "\"An investor. I've never had an investor who wasn't buying my face.\""
+    },
+    {
+     "t": "\"Make one with my colours on the sleeve.\"",
+     "tone": "wild",
+     "fx": {
+      "flag": "mia_vale_samples",
+      "bk": {
+       "chela": 3
+      },
+      "sp": 3,
+      "keep": "Vale's first sample, your plate colours on the sleeve"
+     },
+     "r": "Chela pins your colours on before Vale says yes. Vale says yes."
+    }
+   ]
+  },
+  {
+   "id": "vale_talk",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "n",
+   "at": "bay7",
+   "label": "Vale on the loft stairs",
+   "title": "Contract or us",
+   "when": {
+    "b": 60,
+    "t": 50,
+    "sp": 40,
+    "rom": [
+     1,
+     2
+    ],
+    "dates": {
+     "vale": 3
+    }
+   },
+   "scene": [
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh sitting on the loft stairs inside Bay 7 at night, grey hoodie, hood up, sunglasses on, under one fluorescent tube.",
+     "cap": "Vale on the loft stairs. Hood up. Nobody to perform for."
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory Quintero on a sagging couch in the loft at night, one arm over the eyes, not moving, a box fan turning nearby.",
+     "say": [
+      [
+       "rory",
+       "It's my couch."
+      ]
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh on the loft stairs at night looking up toward the loft, hood up, one eyebrow over the sunglasses.",
+     "say": [
+      [
+       "vale",
+       "Go for a walk, Rory."
+      ]
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh on the loft stairs at night, hood pushed back, sunglasses up, elbows on knees, looking straight at the camera.",
+     "say": [
+      [
+       "vale",
+       "Is this the contract, or is this us? I've done contracts."
+      ]
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "vale": "off"
+     },
+     "shot": "Vale Sabbagh close on the loft stairs at night, hood back, jaw set, the fluorescent tube hard on the face.",
+     "say": [
+      [
+       "vale",
+       "No lies off camera. Not one. That's the only clause I want."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vale_bought"
+       },
+       "say": [
+        [
+         "vale",
+         "I deleted a photo for you. Don't make me sorry. No lies."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_vale_lens"
+       },
+       "say": [
+        [
+         "vale",
+         "You let them run it. Tell me why. Then: no lies. Ever."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Just you.\"",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "excl": 1,
+      "rom": 3,
+      "promise": "vale_nolies",
+      "b": 4
+     },
+     "then": [
+      {
+       "bg": "bay7",
+       "light": "night",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "wear": {
+        "vale": "off"
+       },
+       "shot": "Vale Sabbagh on the loft stairs at night, laughing with the face in both hands, hood fallen back, sunglasses askew.",
+       "say": [
+        [
+         "vale",
+         "Look at me. Not at the lens. Okay. Now say it again."
+        ]
+       ],
+       "v": [
+        {
+         "when": {
+          "flag": "mia_vale_deal"
+         },
+         "say": [
+          [
+           "vale",
+           "Then the contract's the only lie we tell. Say it again."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"I can't tell you what I'll be in Olbia.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "sp": -6
+     },
+     "r": "Vale nods at the floor. \"Dale. True's what I asked for.\""
+    },
+    {
+     "t": "Tell Vale about a road town",
+     "tone": "honest",
+     "need": {
+      "secfrom": 1
+     },
+     "fx": {
+      "reveal": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_render_a",
+   "leg": "R5",
+   "wd": 4,
+   "slot": "e",
+   "at": "olb:cove",
+   "label": "Vale's birthday at the cove",
+   "title": "The double",
+   "arc": "dark",
+   "var": "vale_render_g",
+   "pri": 2,
+   "vgate": {
+    "st": 1
+   },
+   "when": {
+    "flag": "mia_vale_deal"
+   },
+   "fx": {
+    "flag": "mia_vale_dm"
+   },
+   "scene": [
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale Sabbagh on a granite boulder at a Sardinian cove at sunset, a cake with one candle beside, the crew singing, a black island against a red sky.",
+     "cap": "Last shot of the summer. Vale's thirtieth. The crew sings in four languages."
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh's face lit blue by a monitor on a stand at the cove at sunset, the monitor's back to the camera, the crew gone quiet behind.",
+     "cap": "The monitor turns round. Vale's already on it, on a beach that doesn't exist."
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale Sabbagh standing by the monitor at the cove at dusk, arms wrapped round the white linen shirt, staring at the glow.",
+     "say": [
+      [
+       "vale",
+       "Next season. Finished. My face, my voice, saying lines I never said."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "camille_back_sold"
+       },
+       "say": [
+        [
+         "vale",
+         "They dropped Camille this week. I sent flowers. Who sends mine?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh close at the cove at dusk, sunglasses pushed up, no smile, the island black behind.",
+     "say": [
+      [
+       "vale",
+       "They don't need me. They have me."
+      ]
+     ]
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh holding a tablet at the cove at dusk, its back to the camera, its blue light on the face, the island black behind.",
+     "cap": "Page two of the deck is you: \"appearances with the talent likeness\"."
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh lowering the tablet at the cove at dusk, looking straight at the camera, sunglasses pushed up, waiting.",
+     "say": [
+      [
+       "vale",
+       "Did you know?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vale_terms"
+       },
+       "say": [
+        [
+         "vale",
+         "No lies off camera. Your terms. So: did you know?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I didn't read it. I'll tear it up.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "mia_vale_fight",
+      "t": 6
+     },
+     "r": "\"Everyone tears it up in June. Everyone signs in September.\""
+    },
+    {
+     "t": "\"It's a lot of money, Vale.\"",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5,
+       8
+      ]
+     },
+     "fx": {
+      "flag": "mia_vale_took",
+      "fol": 50000,
+      "b": -15,
+      "scar": [
+       20,
+       10
+      ],
+      "rom": 4
+     },
+     "r": "\"It is.\" Vale blows out the candle and walks into the dark."
+    },
+    {
+     "t": "\"It's a lot of money, Vale.\"",
+     "need": {
+      "rom": [
+       0,
+       1,
+       4,
+       6,
+       7
+      ]
+     },
+     "fx": {
+      "flag": "mia_vale_took",
+      "fol": 50000,
+      "b": -15,
+      "scar": [
+       20,
+       10
+      ]
+     },
+     "r": "\"It is.\" Vale blows out the candle and walks into the dark."
+    },
+    {
+     "t": "Walk away",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "rom": 8
+     },
+     "r": "You walk. Vale doesn't watch you go. The crew does."
+    }
+   ]
+  },
+  {
+   "id": "vale_render",
+   "leg": "R5",
+   "wd": 4,
+   "slot": "e",
+   "at": "olb:cove",
+   "label": "Vale's birthday at the cove",
+   "title": "The double",
+   "arc": "dark",
+   "var": "vale_render_g",
+   "vgate": {
+    "st": 1
+   },
+   "fx": {
+    "flag": "mia_vale_dm"
+   },
+   "scene": [
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale Sabbagh on a granite boulder at a Sardinian cove at sunset, a cake with one candle beside, the crew singing, a black island against a red sky.",
+     "cap": "Last shot of the summer. Vale's thirtieth. The crew sings in four languages."
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh's face lit blue by a monitor on a stand at the cove at sunset, the monitor's back to the camera, the crew gone quiet behind.",
+     "cap": "The monitor turns round. Vale's already on it, on a beach that doesn't exist."
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "shot": "Vale Sabbagh standing by the monitor at the cove at dusk, arms wrapped round the white linen shirt, staring at the glow.",
+     "say": [
+      [
+       "vale",
+       "Next season. Finished. My face, my voice, saying lines I never said."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "camille_back_sold"
+       },
+       "say": [
+        [
+         "vale",
+         "They dropped Camille this week. I sent flowers. Who sends mine?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "olb:cove",
+     "light": "dim",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "shot": "Vale Sabbagh close at the cove at dusk, sunglasses pushed up, no smile, the island black behind.",
+     "say": [
+      [
+       "vale",
+       "They don't need me. They have me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Then we take it back.\"",
+     "tone": "bold",
+     "fx": {
+      "flag": "mia_vale_fight",
+      "t": 8
+     },
+     "r": "Vale laughs once, hard. \"With what? Okay. With what. Tell me.\""
+    },
+    {
+     "t": "Walk the cove with {him:vale} until dark, saying nothing",
+     "tone": "cool",
+     "fx": {
+      "b": 6,
+      "sp": 4
+     },
+     "r": "Nobody says anything until it's dark. It helps more than anything would."
+    },
+    {
+     "t": "\"It's just a picture.\"",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "b": -8,
+      "rom": 8
+     },
+     "r": "\"Everything's just a picture. Get off my beach.\""
+    },
+    {
+     "t": "\"It's just a picture.\"",
+     "need": {
+      "rom": [
+       0,
+       1,
+       4,
+       6,
+       7,
+       8
+      ]
+     },
+     "fx": {
+      "b": -8
+     },
+     "r": "\"Everything's just a picture. Get off my beach.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_render_vc_a",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "title": "Vale",
+   "arc": "dark",
+   "var": "vale_render_vg",
+   "pri": 2,
+   "vgate": {
+    "notseen": "vale_render",
+    "met": "vale",
+    "st": 1
+   },
+   "when": {
+    "flag": "mia_vale_deal"
+   },
+   "fx": {
+    "flag": "mia_vale_dm"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "You missed my birthday. So did I. Lumen sent me a version of it."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Next season's campaign. Finished. My face, my voice. Lines I never said."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "camille_back_sold"
+       },
+       "say": [
+        [
+         "vale",
+         "They dropped Camille this week. I sent flowers. Who sends mine?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "They don't need me. They have me."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Page two is you. \"Appearances with the talent likeness.\" Did you know?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I didn't read it. I'll tear it up.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "mia_vale_fight",
+      "t": 6
+     },
+     "r": "\"Everyone tears it up in June. Everyone signs in September.\""
+    },
+    {
+     "t": "\"It's a lot of money, Vale.\"",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5,
+       8
+      ]
+     },
+     "fx": {
+      "flag": "mia_vale_took",
+      "fol": 50000,
+      "b": -15,
+      "scar": [
+       20,
+       10
+      ],
+      "rom": 4
+     },
+     "r": "\"It is.\" Vale blows out the candle and walks into the dark."
+    },
+    {
+     "t": "\"It's a lot of money, Vale.\"",
+     "need": {
+      "rom": [
+       0,
+       1,
+       4,
+       6,
+       7
+      ]
+     },
+     "fx": {
+      "flag": "mia_vale_took",
+      "fol": 50000,
+      "b": -15,
+      "scar": [
+       20,
+       10
+      ]
+     },
+     "r": "\"It is.\" Vale blows out the candle and walks into the dark."
+    },
+    {
+     "t": "Walk away",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "rom": 8
+     },
+     "r": "You walk. Vale doesn't watch you go. The crew does."
+    }
+   ]
+  },
+  {
+   "id": "vale_render_vc",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "title": "Vale",
+   "arc": "dark",
+   "var": "vale_render_vg",
+   "vgate": {
+    "notseen": "vale_render",
+    "met": "vale",
+    "st": 1
+   },
+   "fx": {
+    "flag": "mia_vale_dm"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "You missed my birthday. So did I. Lumen sent me a version of it."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Next season's campaign. Finished. My face, my voice. Lines I never said."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "camille_back_sold"
+       },
+       "say": [
+        [
+         "vale",
+         "They dropped Camille this week. I sent flowers. Who sends mine?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "They don't need me. They have me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Then we take it back.\"",
+     "tone": "bold",
+     "fx": {
+      "flag": "mia_vale_fight",
+      "t": 8
+     },
+     "r": "Vale laughs once, hard. \"With what? Okay. With what. Tell me.\""
+    },
+    {
+     "t": "Stay on the line until it's dark there",
+     "tone": "cool",
+     "fx": {
+      "b": 6,
+      "sp": 4
+     },
+     "r": "Nobody says anything until it's dark. It helps more than anything would."
+    },
+    {
+     "t": "\"It's just a picture.\"",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "b": -8,
+      "rom": 8
+     },
+     "r": "\"Everything's just a picture. Get off my beach.\""
+    },
+    {
+     "t": "\"It's just a picture.\"",
+     "need": {
+      "rom": [
+       0,
+       1,
+       4,
+       6,
+       7,
+       8
+      ]
+     },
+     "fx": {
+      "b": -8
+     },
+     "r": "\"Everything's just a picture. Get off my beach.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_clause_x",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "title": "Clause nine",
+   "var": "vale_r6",
+   "pri": 3,
+   "vgate": {
+    "met": "vale"
+   },
+   "when": {
+    "flag": [
+     "mia_vale_dm",
+     "mia_vale_took"
+    ]
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Yanet Ruiz and Chela Ruiz at the carport table on a hot afternoon, a thick contract between them, one folding chair empty.",
+     "cap": "A video call from Chela's carport, 4 p.m. there. Vale's chair is empty."
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "yanet",
+       "cold"
+      ]
+     ],
+     "shot": "Yanet Ruiz at the carport table on a hot afternoon, highlighter uncapped, one finger on a blurred page, not smiling.",
+     "say": [
+      [
+       "yanet",
+       "{He:vale} asked me to read it anyway. {He:vale} said not to tell you."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet Ruiz tapping a blurred page with the highlighter at the carport table on a hot afternoon, Chela Ruiz at the sewing machine behind.",
+     "say": [
+      [
+       "yanet",
+       "Clause nine. Face and voice. Not the name, not the hands, not the water."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Yanet, can you break it?\"",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "yanet": 4
+      }
+     },
+     "r": "\"Night school starts in September. Ask me in three years.\""
+    },
+    {
+     "t": "\"Tell {him:vale} I'm sorry.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 3
+     },
+     "r": "Yanet writes it in the margin. In highlighter."
+    },
+    {
+     "t": "Hang up on them all",
+     "tone": "cool",
+     "fx": {
+      "bk": {
+       "yanet": -3
+      },
+      "t": -2
+     },
+     "r": "\"Rude. Eat something,\" Chela tells the dead screen."
+    }
+   ]
+  },
+  {
+   "id": "vale_clause",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "title": "Clause nine",
+   "var": "vale_r6",
+   "pri": 2,
+   "vgate": {
+    "met": "vale"
+   },
+   "when": {
+    "flag": "mia_vale_dm"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ],
+      [
+       "yanet",
+       "flat"
+      ],
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh, Yanet Ruiz with a highlighter and Chela Ruiz at a sewing machine round the carport table on a hot afternoon, a thick contract between them.",
+     "cap": "A video call from Chela's carport, 4 p.m. there. Yanet has a highlighter."
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "yanet",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet Ruiz at the carport table on a hot afternoon, highlighter uncapped, one finger on a blurred page, deadly serious.",
+     "say": [
+      [
+       "yanet",
+       "Clause nine. Three things."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "yanet",
+       "up"
+      ],
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Yanet Ruiz holding up three fingers at the carport table on a hot afternoon, Vale Sabbagh beside her, leaning in.",
+     "say": [
+      [
+       "yanet",
+       "They own the face and the voice. Not the name. Not the hands. Not the water."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale Sabbagh at the carport table on a hot afternoon, sunglasses pushed up, looking at the camera, almost smiling.",
+     "say": [
+      [
+       "vale",
+       "Water. I can work with water."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Then shoot the water.\"",
+     "tone": "bold",
+     "fx": {
+      "flag": "mia_vale_noface",
+      "b": 6
+     },
+     "r": "\"Water I can sew,\" Chela says, not looking up from the machine."
+    },
+    {
+     "t": "\"Yanet, can you break it?\"",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "yanet": 4
+      }
+     },
+     "r": "\"Night school starts in September. Ask me in three years.\""
+    },
+    {
+     "t": "\"Put {him:vale} on. Just {him:vale}.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "sp": 5
+     },
+     "r": "The others leave the table. Chela last, and slowest."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r6",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "title": "Vale",
+   "var": "vale_r6",
+   "vgate": {
+    "met": "vale"
+   },
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Yanet's reading my contract with a highlighter. I've never been so scared."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Every few pages Yanet says a word I can't spell and Chela crosses herself."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Let Yanet read. Yanet reads everything.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"What's Yanet found?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2,
+      "cx": 1
+     },
+     "r": "\"Nothing yet. That's the scary part.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_plug",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "n",
+   "at": "tower",
+   "label": "Lumen's launch at The Thirty-Ninth",
+   "title": "Pull the plug",
+   "arc": "gesture",
+   "limit": "kiss",
+   "when": {
+    "flag": "mia_vale_fight",
+    "noflag": "mia_vale_took"
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh in a pale-turquoise linen suit on a rooftop at night by a lit infinity pool, smiling for phones, a huge screen's blue glow over the crowd.",
+     "cap": "Lumen's launch. The double loops on a screen above the pool, laughing."
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh at the rooftop rail at night, smile held for the crowd, speaking sideways toward the camera, the pool's blue light on the face.",
+     "say": [
+      [
+       "vale",
+       "Lumen booked this roof in March. The deposit doesn't come back."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "shot": "The rooftop crowd at night half turning toward the camera under the screen's blue glow, glasses raised, the bay lights behind.",
+     "cap": "You're here as Vale's date. Vale is contracted to smile until Havasu.",
+     "v": [
+      {
+       "when": {
+        "spon": "lumen"
+       },
+       "cap": "The speakers call you up: next season's athlete face, $40,000. Beside \"Vale\"."
+      }
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "shot": "A thick black cable running from the screen's base along the rooftop's tiled edge at night to one floor socket by the pool, blue light on the tiles.",
+     "cap": "Under the screen, one black cable runs to one socket by the pool."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pull the plug",
+     "tone": "wild",
+     "fx": {
+      "flag": "mia_vale_free",
+      "unflag": "mia_vale_deal",
+      "unspon": "lumen",
+      "spm": -10,
+      "fol": 40000,
+      "b": 12,
+      "t": 12,
+      "sp": 12
+     },
+     "then": [
+      {
+       "bg": "tower",
+       "light": "night",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "wear": {
+        "vale": "night"
+       },
+       "shot": "A rooftop crowd at night, every phone raised toward the camera, the big screen above gone black, Vale Sabbagh at the front, mouth open.",
+       "say": [
+        [
+         "you",
+         "{He:vale}'s right here."
+        ]
+       ]
+      }
+     ],
+     "r": "By morning: ten million views. Lumen \"retires its digital programme\"."
+    },
+    {
+     "t": "Pull the plug, then kiss {him:vale} in front of the black screen",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sober": true,
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "flag": [
+       "mia_vale_free",
+       "mia_vale_out"
+      ],
+      "unflag": "mia_vale_deal",
+      "unspon": "lumen",
+      "spm": -10,
+      "fol": 40000,
+      "b": 12,
+      "t": 12,
+      "sp": 12,
+      "hid": 0
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "The screen goes black. Every phone on the roof turns to you. Vale doesn't care."
+      }
+     ]
+    },
+    {
+     "t": "\"I'll sign. With {him:vale}. The real one.\"",
+     "tone": "bold",
+     "need": {
+      "spon": "lumen"
+     },
+     "fx": {
+      "flag": "mia_vale_both",
+      "b": 6,
+      "t": 6
+     },
+     "r": "\"That's a contract.\" \"The true kind.\""
+    },
+    {
+     "t": "Walk out with {him:vale}, quietly",
+     "tone": "cool",
+     "need": {
+      "nospon": "lumen"
+     },
+     "fx": {
+      "b": 8
+     },
+     "r": "Down forty floors in a freight lift. Vale laughs the whole way. Lumen keeps the double."
+    }
+   ]
+  },
+  {
+   "id": "vale_plug_b",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "n",
+   "at": "tower",
+   "label": "Lumen's launch at The Thirty-Ninth",
+   "title": "Pull the plug",
+   "arc": "gesture",
+   "limit": "kiss",
+   "when": {
+    "b": 50,
+    "t": 50,
+    "noflag": [
+     "mia_vale_fight",
+     "mia_vale_took"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh in a pale-turquoise linen suit on a rooftop at night by a lit infinity pool, smiling for phones, a huge screen's blue glow over the crowd.",
+     "cap": "Lumen's launch. The double loops on a screen above the pool, laughing."
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh at the rooftop rail at night, smile held for the crowd, speaking sideways toward the camera, the pool's blue light on the face.",
+     "say": [
+      [
+       "vale",
+       "Lumen booked this roof in March. The deposit doesn't come back."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "shot": "The rooftop crowd at night half turning toward the camera under the screen's blue glow, glasses raised, the bay lights behind.",
+     "cap": "You're here as Vale's date. Vale is contracted to smile until Havasu.",
+     "v": [
+      {
+       "when": {
+        "spon": "lumen"
+       },
+       "cap": "The speakers call you up: next season's athlete face, $40,000. Beside \"Vale\"."
+      }
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "shot": "A thick black cable running from the screen's base along the rooftop's tiled edge at night to one floor socket by the pool, blue light on the tiles.",
+     "cap": "Under the screen, one black cable runs to one socket by the pool."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pull the plug",
+     "tone": "wild",
+     "fx": {
+      "flag": "mia_vale_free",
+      "unflag": "mia_vale_deal",
+      "unspon": "lumen",
+      "spm": -10,
+      "fol": 40000,
+      "b": 12,
+      "t": 12,
+      "sp": 12
+     },
+     "then": [
+      {
+       "bg": "tower",
+       "light": "night",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "wear": {
+        "vale": "night"
+       },
+       "shot": "A rooftop crowd at night, every phone raised toward the camera, the big screen above gone black, Vale Sabbagh at the front, mouth open.",
+       "say": [
+        [
+         "you",
+         "{He:vale}'s right here."
+        ]
+       ]
+      }
+     ],
+     "r": "By morning: ten million views. Lumen \"retires its digital programme\"."
+    },
+    {
+     "t": "Pull the plug, then kiss {him:vale} in front of the black screen",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sober": true,
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "flag": [
+       "mia_vale_free",
+       "mia_vale_out"
+      ],
+      "unflag": "mia_vale_deal",
+      "unspon": "lumen",
+      "spm": -10,
+      "fol": 40000,
+      "b": 12,
+      "t": 12,
+      "sp": 12,
+      "hid": 0
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "The screen goes black. Every phone on the roof turns to you. Vale doesn't care."
+      }
+     ]
+    },
+    {
+     "t": "\"I'll sign. With {him:vale}. The real one.\"",
+     "tone": "bold",
+     "need": {
+      "spon": "lumen"
+     },
+     "fx": {
+      "flag": "mia_vale_both",
+      "b": 6,
+      "t": 6
+     },
+     "r": "\"That's a contract.\" \"The true kind.\""
+    },
+    {
+     "t": "Walk out with {him:vale}, quietly",
+     "tone": "cool",
+     "need": {
+      "nospon": "lumen"
+     },
+     "fx": {
+      "b": 8
+     },
+     "r": "Down forty floors in a freight lift. Vale laughs the whole way. Lumen keeps the double."
+    }
+   ]
+  },
+  {
+   "id": "vale_plug_x",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "n",
+   "at": "tower",
+   "label": "Lumen's launch at The Thirty-Ninth",
+   "title": "Pull the plug",
+   "arc": "gesture",
+   "when": {
+    "flag": "mia_vale_took"
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "shot": "A rooftop crowd at night seen from behind, an infinity pool lit blue, a huge screen's glow above them, an empty space at the rail.",
+     "cap": "On the screen above the pool you're up there too. Beside {him:vale}."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "You look good next to me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Write back: \"So do you.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": -2
+     },
+     "r": "Read. No answer. The double laughs on a loop."
+    },
+    {
+     "t": "Leave the roof",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     },
+     "r": "Forty floors down, the double is still laughing in the lobby."
+    }
+   ]
+  },
+  {
+   "id": "vale_wake",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "a",
+   "at": "basin",
+   "label": "Vale's first shoot, before the storm",
+   "title": "No face",
+   "when": {
+    "flag": "mia_vale_samples"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh at the Basin's edge under green storm light, a camera in both hands aimed at the water, a rail of swim-shirt samples flapping in the grandstand's shade.",
+     "cap": "One hour of light before the sky goes green. No face in any frame.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vale_noface"
+       },
+       "cap": "Chela's samples flap on a rail. Water, hands, sleeves. Clause nine, sewn."
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "shot": "Vale Sabbagh crouched at the water's edge under storm light, camera to the eye, one hand waving toward the camera to go.",
+     "say": [
+      [
+       "vale",
+       "Ride through the frame. Fast. Then get out of it."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "shot": "Vale Sabbagh lowering the camera at the Basin's edge under green storm light, hair blowing, looking at the camera, smiling.",
+     "say": [
+      [
+       "vale",
+       "You were never a prop."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ride through the frame",
+     "tone": "wild",
+     "fx": {
+      "b": 6,
+      "sp": 5,
+      "keep": "The first print: a wake across the Basin"
+     },
+     "then": [
+      {
+       "kind": "pov",
+       "bg": "basin",
+       "light": "day",
+       "shot": "Point of view over bare handlebars racing across the Basin under green storm light, a long white wake behind, the grandstand blurred.",
+       "cap": "The prop again. By choice. The ski is already out of frame when it clicks."
+      }
+     ]
+    },
+    {
+     "t": "\"Put your face in one. It's yours.\"",
+     "tone": "honest",
+     "need": {
+      "flag": "mia_vale_free"
+     },
+     "fx": {
+      "t": 6
+     },
+     "then": [
+      {
+       "bg": "basin",
+       "light": "day",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "shot": "Vale Sabbagh laughing into a camera held at arm's length at the Basin's edge under storm light, hair blowing everywhere.",
+       "cap": "One frame with a face in it. Laughing, hair everywhere. The only one."
+      }
+     ]
+    },
+    {
+     "t": "\"Chela's shutters first.\"",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "chela": 4
+      },
+      "b": 2
+     },
+     "r": "\"Dale. Go.\" The shoot happens without you."
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r2",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "title": "Vale",
+   "var": "vale_r2",
+   "pri": 2,
+   "vgate": {
+    "met": "vale",
+    "st": 0
+   },
+   "when": {
+    "shows": 1
+   },
+   "fx": {
+    "mrep": 2
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "I watched your show. You looked at the floor the whole time."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Pick one face in the crowd and sing to it. Trust me. It's my whole job."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Which face?\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"Mine, ideally. I'm in Miami. Make it work.\""
+    },
+    {
+     "t": "\"Noted. One face.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r2b",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "title": "Vale",
+   "var": "vale_r2",
+   "vgate": {
+    "met": "vale",
+    "st": 0
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "No show? Good. Nobody should hear you sing before I do."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You first, then.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"I don't sing. I mouth the words professionally.\""
+    },
+    {
+     "t": "\"I don't sing.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Everybody sings. Most people just shouldn't.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r7",
+   "leg": "R7",
+   "wd": 4,
+   "slot": "e",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "title": "Vale",
+   "var": "vale_r7",
+   "pri": 2,
+   "vgate": {
+    "met": "vale",
+    "st": 0
+   },
+   "when": {
+    "flag": "mia_vale_dm",
+    "noflag": "mia_vale_took"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Lumen sent next season's deck. Forty pages of me. I wasn't at one shoot."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Page nine, I'm surfing. I can't surf. I look great."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"We'll take it back.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 3,
+      "cx": 1
+     },
+     "r": "\"You keep saying we. Keep saying it.\""
+    },
+    {
+     "t": "Stay on the line, say nothing",
+     "tone": "cool",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r7b",
+   "leg": "R7",
+   "wd": 4,
+   "slot": "e",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "title": "Vale",
+   "var": "vale_r7",
+   "vgate": {
+    "met": "vale",
+    "st": 0
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Lumen's deck is out. I'm on every page. I wasn't there."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"How is that possible?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "cx": 1
+     },
+     "r": "\"Ask me at home. Not on a phone.\""
+    },
+    {
+     "t": "\"You look good on every page.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": -3,
+      "cx": 1
+     },
+     "r": "\"That's the problem.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_neglect_deal",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "title": "The first post",
+   "var": "vale_neglect_g",
+   "pri": 2,
+   "vgate": {
+    "b": 60,
+    "tx": 35,
+    "notseen": [
+     "yanet_neglect",
+     "nadege_neglect",
+     "reese_neglect"
+    ]
+   },
+   "when": {
+    "flag": "mia_vale_deal"
+   },
+   "fx": {
+    "spm": -10,
+    "fol": -5000,
+    "leak": true
+   },
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "cap": "Vale's feed. The first post Vale ever wrote. A photo of the Lumen contract."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "It was fake. So are they."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Call Vale",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "Straight to voicemail. Vale's own voice, for once."
+    },
+    {
+     "t": "Put the phone face down",
+     "tone": "cool",
+     "fx": {
+      "b": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_neglect",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "title": "The empty chair",
+   "var": "vale_neglect_g",
+   "vgate": {
+    "b": 60,
+    "tx": 35,
+    "notseen": [
+     "yanet_neglect",
+     "nadege_neglect",
+     "reese_neglect"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "shot": "An empty white chair at a rooftop table by the glass at night, the bay lights below, nobody at the table.",
+     "cap": "Vale stopped answering. The last thing on Vale's feed is an empty chair."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Call anyway",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "It rings out. Then a text: \"Not tonight.\""
+    },
+    {
+     "t": "Let it go",
+     "tone": "cool",
+     "fx": {
+      "b": -5
+     }
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "vale_d_rooftop",
+   "plan": "rooftop",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh at a table by the glass on a rooftop bar at night, pale-turquoise linen suit, sunglasses pushed up, the bay lights below.",
+     "cap": "The Thirty-Ninth. Vale's table by the glass. Everyone pretends not to look."
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh moving to the chair facing the glass at night, back turned to a bartender lifting a phone behind the bar.",
+     "cap": "The bartender lifts a phone. Vale moves one chair. The lens gets a back."
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh leaning across the rooftop table at night, one finger raised like a director, deadly serious, the pool glowing behind.",
+     "say": [
+      [
+       "vale",
+       "Chin down. Find the light. Now look bored."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh laughing at the rooftop table at night, head back, one hand over the mouth, the bay lights blurred behind.",
+     "say": [
+      [
+       "vale",
+       "Bored. Not dead. You look like a hostage."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Let's go somewhere with no light.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sober": true,
+      "sp": 30
+     },
+     "fx": {
+      "sp": 6
+     },
+     "r": "The fire stairs. One exit sign. Vale says it's the best light in Brickell."
+    },
+    {
+     "t": "\"Teach me the bored look.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4,
+      "fol": 1000
+     },
+     "r": "By midnight you can look bored at a cruise ship. Vale is proud."
+    },
+    {
+     "t": "Order whatever Vale's having",
+     "drink": true,
+     "tone": "wild",
+     "fx": {
+      "b": 2
+     },
+     "r": "Something pale and expensive. Vale makes one last all night. You don't."
+    }
+   ]
+  },
+  {
+   "id": "vale_d_sandbar",
+   "plan": "sandbar",
+   "when": {
+    "leg": "L4",
+    "wd": 4
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "water"
+     },
+     "shot": "Dozens of boats rafted off a white sandbar in the afternoon, phones raised on every bow toward Vale Sabbagh, standing in a life jacket.",
+     "cap": "The raft-up knows Vale's face. Forty boats. Forty phones."
+    },
+    {
+     "kind": "pov",
+     "bg": "dock",
+     "light": "day",
+     "shot": "Point of view over bare handlebars crossing turquoise shallows toward the empty far side of a sandbar in the afternoon, the raft-up small behind.",
+     "cap": "Two-up, life jackets on, across to the empty side. Daylight. Legal. Witnesses."
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "water"
+     },
+     "shot": "Vale Sabbagh standing waist-deep off the empty side of the sandbar in the afternoon, life jacket open, sunglasses pushed up, laughing.",
+     "say": [
+      [
+       "vale",
+       "Nobody over here. I forgot what that sounds like."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "water"
+     },
+     "shot": "Vale Sabbagh close in the turquoise shallows in late afternoon light, life jacket on, looking at the camera, the raft-up far behind.",
+     "say": [
+      [
+       "vale",
+       "My team would kill for this light. My team isn't invited."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Wave at the phones.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "fol": 2000
+     },
+     "r": "Forty phones wave back. Vale waves like a queen. A tired one."
+    },
+    {
+     "t": "\"The loft tonight.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "noflag": "mia_vale_deal",
+      "rom": [
+       2,
+       3,
+       5
+      ],
+      "sp": 55,
+      "t": 40,
+      "sober": true
+     },
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "At Bay 7, Vale kisses you before the door is even down."
+      },
+      {
+       "kind": "insert",
+       "insert": "rollup",
+       "night": true,
+       "cap": "Bay 7's roll-up comes down under the strip's one sodium light."
+      },
+      {
+       "kind": "black",
+       "cap": "No caption. For once, nobody writes one."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "wear": {
+        "vale": "morning"
+       },
+       "cap": "Six a.m. Vale in your old team tee, sunglasses on indoors. Rory is knocking."
+      }
+     ]
+    },
+    {
+     "t": "Kiss {him:vale} where the phones can see",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "flag": "mia_vale_deal",
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "\"It's allowed,\" Vale says. \"It's practically invoiced.\" Then forgets the phones."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vale_d_rockpit",
+   "plan": "rockpit",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ],
+    "wd": [
+     4,
+     5
+    ]
+   },
+   "fx": {
+    "adr": true
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "water"
+     },
+     "shot": "Vale Sabbagh on the white limestone edge of a flooded quarry at dawn, turquoise rash guard and a life jacket, eyeing a plain white ski.",
+     "cap": "Dawn at the rock pit. Vale checks the trees for lenses. Twice."
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "vale": "water"
+     },
+     "shot": "Vale Sabbagh astride a plain white ski at the quarry's edge at dawn, gripping the bars, sunglasses pushed up, fierce.",
+     "say": [
+      [
+       "vale",
+       "Nobody's filming. Promise me."
+      ]
+     ]
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "water"
+     },
+     "shot": "Vale Sabbagh carving a plain white ski across glassy green quarry water at dawn, spray fanning, mouth open, sunglasses pushed up.",
+     "cap": "Vale is good. Vale is furious about how good."
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "water"
+     },
+     "shot": "Vale Sabbagh drifting on the plain ski in the middle of the quarry at dawn, mist on the water, grinning toward the camera.",
+     "say": [
+      [
+       "vale",
+       "Forty-two skis. The first one I ever started. Ten years."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Race {him:vale} across the pit",
+     "tone": "wild",
+     "need": {
+      "flag": "mia_vale_ask"
+     },
+     "fx": {
+      "b": 9
+     },
+     "r": "Vale wins, or says so. \"You asked first. I remembered.\""
+    },
+    {
+     "t": "Race {him:vale} across the pit",
+     "tone": "wild",
+     "need": {
+      "noflag": "mia_vale_ask"
+     },
+     "fx": {
+      "b": 5
+     },
+     "r": "Vale wins. Or says so, loudly, until it's true."
+    },
+    {
+     "t": "Drift alongside {him:vale} in the middle of the pit",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "sp": 4
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "vale",
+         "up"
+        ]
+       ],
+       "cap": "Vale takes the sunglasses off for the first time and drops them in your lap."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "vale_call_r1",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "vale",
+    "st": 0,
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Your line did four hundred thousand. My last post did ninety. I'm so proud."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Hood up, ice cream, your clip on loop. Proud and jealous. Both."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Ninety thousand is a lot.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 2,
+      "cx": 1
+     },
+     "r": "\"Ninety thousand is a Tuesday.\""
+    },
+    {
+     "t": "Ask about Vale's week",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Three shoots. Forty hearts. None of them mine.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r3",
+   "leg": "R3",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "vale",
+    "st": 0
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Easter shoot. They made me hold a rabbit. Tell me about real water."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "The rabbit was more professional than me. Go on. Water."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Describe the North Sound at sunrise",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Did the rabbit get a day rate?\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"Better than mine. Carrots, unlimited.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r4",
+   "leg": "R4",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "vale",
+    "st": 0
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Six-foot surf. Delfina's already screaming. Don't give Delfina content."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "I mean it. Ride boring. Boring photographs badly. Good."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'll ride boring.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "cx": 1
+     },
+     "r": "\"Liar. Ride careful, then.\""
+    },
+    {
+     "t": "\"Scared for me?\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"Worried about my feed. Mostly.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r5",
+   "leg": "R5",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "vale",
+    "st": 0
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "I land tomorrow. Lumen has me at the cove from five."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Don't come. Come."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'll come.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"Good. Bring nothing. Don't be in the shot.\""
+    },
+    {
+     "t": "\"Which one do you mean?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "cx": 1
+     },
+     "r": "\"Both. That's the whole problem with me.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_call_r9",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "vale",
+    "st": 0
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "You're in the desert. Look at the buoy, not the lens."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "vale",
+       "Then look for me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Where will you be?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     },
+     "r": "\"Somewhere with bad light. You'll find me.\""
+    },
+    {
+     "t": "\"Always do.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "vale_t_dms",
+   "when": {
+    "seen": "vale_jump"
+   },
+   "text": "golden hour, golden you. the water misses you already, superstar",
+   "opts": [
+    {
+     "t": "Send a heart back",
+     "fx": {
+      "cx": 1
+     },
+     "r": "Thirty-nine more arrive by Friday. All hearts. All at golden hour."
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "vale_t_valentine",
+   "when": {
+    "leg": "L4",
+    "wd": 5,
+    "noflag": "mia_vale_deal",
+    "sp": 20
+   },
+   "bid": true,
+   "text": "My team wanted me to post a heart. I'm sending you this one. Don't tell them.",
+   "opts": [
+    {
+     "t": "\"Your secret's safe.\"",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     }
+    },
+    {
+     "t": "Send one back. Your own.",
+     "fx": {
+      "sp": 2,
+      "b": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale_t_ghost",
+   "when": {
+    "leg": "L7",
+    "wd": 2,
+    "slot": "n",
+    "st": 1
+   },
+   "photo": "ghostpost",
+   "text": "I was asleep when I posted this.",
+   "opts": [
+    {
+     "t": "\"Who posted it?\"",
+     "fx": {
+      "t": 2,
+      "cx": 1
+     },
+     "r": "\"Nobody.\""
+    },
+    {
+     "t": "\"You look rested.\"",
+     "fx": {
+      "sp": -2,
+      "cx": 1
+     },
+     "r": "Nothing. Then, at four: \"Everyone says that.\""
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "vale_t_paid",
+   "when": {
+    "flag": "mia_vale_deal",
+    "noflag": "mia_vale_free",
+    "leg": "R8",
+    "wd": 7,
+    "slot": "n"
+   },
+   "text": "Lumen paid. We're officially over. Dinner?",
+   "opts": [
+    {
+     "t": "\"Dinner.\"",
+     "fx": {
+      "cash": 5000,
+      "unflag": "mia_vale_deal",
+      "sp": 4,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Congratulations on the breakup.\"",
+     "fx": {
+      "cash": 5000,
+      "unflag": "mia_vale_deal",
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Best one I've had. Dinner anyway.\""
+    }
+   ]
+  },
+  {
+   "id": "vale_t_pass",
+   "when": {
+    "fol": 1600000
+   },
+   "text": "Traitor. ♥ I typed that one myself.",
+   "opts": [
+    {
+     "t": "\"Frame it.\"",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Teach me the bored look again.\"",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "vale_home_ideal",
+    "limit": "kiss",
+    "scene": [
+     {
+      "bg": "gate",
+      "light": "day",
+      "who": [
+       [
+        "vale",
+        "up"
+       ]
+      ],
+      "wear": {
+       "vale": "off"
+      },
+      "shot": "Vale Sabbagh at airport arrivals in an old grey hoodie, hood up, sunglasses on, holding two thimble cups of colada, nobody looking twice.",
+      "cap": "Nobody at arrivals recognises Vale. Vale has never looked so pleased."
+     },
+     {
+      "bg": "gate",
+      "light": "day",
+      "who": [
+       [
+        "vale",
+        "up"
+       ]
+      ],
+      "wear": {
+       "vale": "off"
+      },
+      "shot": "Vale Sabbagh at arrivals holding out a thimble cup of colada toward the camera, hood up, grinning under the sunglasses.",
+      "say": [
+       [
+        "vale",
+        "Two coladas. Nobody asked for a photo. Best day of my year."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Push the hood back and kiss {him:vale}",
+      "heart": true,
+      "tone": "wild",
+      "need": {
+       "rom": [
+        2,
+        3,
+        5
+       ],
+       "sp": 45
+      },
+      "fx": {
+       "sp": 4,
+       "b": 2
+      },
+      "then": [
+       {
+        "kind": "kiss",
+        "who": [
+         [
+          "vale",
+          "up"
+         ]
+        ],
+        "cap": "Still nobody recognises Vale. Vale is thrilled about that too."
+       }
+      ]
+     },
+     {
+      "t": "Drink the colada in one go",
+      "tone": "funny",
+      "fx": {
+       "b": 3,
+       "cx": 1
+      },
+      "r": "\"Barbarian.\" Vale drinks the other one in one go."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "vale_home_strange",
+    "scene": [
+     {
+      "bg": "bay7",
+      "light": "day",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale Sabbagh at Bay 7's roll-up door in daylight, one hand raised toward the camera as if tilting a face to the light, squinting like a photographer.",
+      "say": [
+       [
+        "vale",
+        "You look different. Who retouched you?"
+       ]
+      ]
+     },
+     {
+      "bg": "bay7",
+      "light": "day",
+      "who": [
+       [
+        "vale",
+        "flat"
+       ]
+      ],
+      "shot": "Vale Sabbagh leaning on Bay 7's red toolbox in daylight, arms folded, sunglasses pushed up, waiting.",
+      "say": [
+       [
+        "vale",
+        "Tell me one thing out there nobody filmed."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "\"The road did.\" Tell Vale one unfilmed thing",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "sp": 2,
+       "cx": 1
+      }
+     },
+     {
+      "t": "\"Nobody. Same face.\"",
+      "tone": "cool",
+      "fx": {
+       "sp": -2
+      },
+      "r": "\"Then the road's a better retoucher than mine.\""
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "vale_home_doubt",
+    "scene": [
+     {
+      "bg": "bay7",
+      "light": "day",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "shot": "Vale Sabbagh in Bay 7's doorway, holding up a phone with its screen turned away from the camera, jaw set, sunglasses pushed up.",
+      "cap": "A fan account's photo: you, on the road, with someone. Vale holds it up."
+     },
+     {
+      "bg": "bay7",
+      "light": "day",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "shot": "Vale Sabbagh close in Bay 7's doorway, the phone lowered, eyes level on the camera.",
+      "say": [
+       [
+        "vale",
+        "Explain it. Then I'll explain why I care."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "\"It's real. I'll tell you all of it.\"",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It's a fan. It's nothing.\"",
+      "fx": {
+       "lie": 1
+      },
+      "r": "Vale looks at you like a contact sheet. Picks a frame. Says nothing."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "vale_morning_loft",
+   "when": {
+    "at": "bay7"
+   },
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "morning"
+     },
+     "cap": "Six a.m., the loft. Two coffees on a bucket. Rory bangs on the door. Vale howls."
+    }
+   ]
+  },
+  {
+   "id": "vale_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "vale",
+       "up"
+      ]
+     ],
+     "wear": {
+      "vale": "morning"
+     },
+     "cap": "Two coffees. Vale in your team tee, sunglasses on indoors, whispering for eggs."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "vale_leak_confront",
+    "scene": [
+     {
+      "bg": "bay7",
+      "light": "night",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "wear": {
+       "vale": "night"
+      },
+      "shot": "Vale Sabbagh striding into Bay 7 at night in a pale-turquoise linen suit, a phone in one hand, sunglasses pushed up, furious.",
+      "cap": "Vale doesn't knock. Vale never knocks when it's this.",
+      "v": [
+       {
+        "when": {
+         "flag": "mia_vale_deal"
+        },
+        "cap": "Delfina called Vale first. Half of Miami knew before Vale did."
+       }
+      ]
+     },
+     {
+      "bg": "bay7",
+      "light": "night",
+      "who": [
+       [
+        "vale",
+        "cold"
+       ]
+      ],
+      "wear": {
+       "vale": "night"
+      },
+      "shot": "Vale Sabbagh in the middle of Bay 7 at night, pointing at the camera with the phone, mid-shout, the fluorescent tubes harsh.",
+      "say": [
+       [
+        "vale",
+        "Who? Don't say nobody. Nobody doesn't have a face. I've seen the face."
+       ]
+      ]
+     },
+     {
+      "bg": "bay7",
+      "light": "night",
+      "who": [
+       [
+        "vale",
+        "up"
+       ]
+      ],
+      "wear": {
+       "vale": "night"
+      },
+      "shot": "Vale Sabbagh laughing helplessly against the red toolbox in Bay 7 at night, one hand over the eyes, still furious.",
+      "say": [
+       [
+        "vale",
+        "Why am I laughing? I'm so angry. Stop looking at me."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Vale everything",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It's nobody. It's a rumour.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "bay7",
+    "light": "night",
+    "who": [
+     [
+      "vale",
+      "down"
+     ]
+    ],
+    "wear": {
+     "vale": "night"
+    },
+    "shot": "Vale Sabbagh sitting on an upturned bucket in Bay 7 at night, elbows on knees, sunglasses down, very still.",
+    "say": [
+     [
+      "vale",
+      "Okay. That was true. True I can work with. Give me a week."
+     ]
+    ]
+   },
+   {
+    "bg": "bay7",
+    "light": "night",
+    "who": [
+     [
+      "vale",
+      "flat"
+     ]
+    ],
+    "wear": {
+     "vale": "night"
+    },
+    "shot": "Vale Sabbagh at Bay 7's open roll-up at night, already half turned toward the dark strip, one hand on the door.",
+    "cap": "Vale leaves before you can answer. Nine days later, a colada on your toolbox."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh nodding once in Bay 7 at night, putting the phone away, sunglasses pushed up.",
+     "say": [
+      [
+       "vale",
+       "Fine. I believe you. Don't make me a liar for believing you."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "vale",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "vale": "night"
+     },
+     "shot": "Vale Sabbagh turning away toward the open roll-up in Bay 7 at night, sunglasses down, cold.",
+     "say": [
+      [
+       "vale",
+       "I sell faces for a living. I know when one's lying."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "bay7",
+    "light": "night",
+    "who": [
+     [
+      "vale",
+      "down"
+     ]
+    ],
+    "wear": {
+     "vale": "night"
+    },
+    "shot": "Vale Sabbagh rubbing the bridge of the nose in Bay 7 at night, a tired breath out, eyes on the concrete.",
+    "say": [
+     [
+      "vale",
+      "Adrenaline. One kiss. My team's written that caption. Twice."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "bg": "bay7",
+    "light": "night",
+    "shot": "Bay 7 at night, the roll-up door open on the empty strip, a paper cup of coffee untouched on the red toolbox.",
+    "cap": "Vale doesn't come back for the coffee. Vale doesn't come back."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "@water",
+   "light": "dim",
+   "who": [
+    [
+     "vale",
+     "up"
+    ]
+   ],
+   "wear": {
+    "vale": "morning"
+   },
+   "shot": "Vale Sabbagh barefoot at the end of a long wooden dock on a desert lake at dusk, an old blank team tee, sunglasses pushed up, no phone anywhere.",
+   "cap": "Vale, barefoot, in your old team tee. The phone's back in the truck."
+  },
+  {
+   "bg": "@water",
+   "light": "dim",
+   "who": [
+    [
+     "vale",
+     "flat"
+    ]
+   ],
+   "wear": {
+    "vale": "morning"
+   },
+   "shot": "Vale Sabbagh close at the end of the dock at dusk, hands empty, looking straight at the camera, the lake going dark behind.",
+   "say": [
+    [
+     "vale",
+     "Nobody's photographing me. Just you. Look at me. Not at the lens."
+    ]
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mia_vale_both"
+   },
+   "x": "One season as Lumen's real couple, no double in any frame. Then Vale's own line.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "The campaign's last frame is a rail of swim shirts. No face on it.",
+     "Vale reads every caption before it posts now. Crosses out most of them."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_vale_took"
+   },
+   "x": "Vale's face on a bus shelter, laughing at a beach that doesn't exist.",
+   "card": {
+    "pic": "busshelter",
+    "lines": [
+     "The real Vale cut {his:vale} hair short and left Miami.",
+     "One postcard: \"Don't look at the shelter. Look at me.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "rom": [
+     3,
+     5
+    ]
+   },
+   "x": "Noche Buena under the carport. Vale posts nothing all night.",
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "The one picture Vale takes is of Chela's hands at the sewing machine.",
+     "Vale brings the ham bread. Chela pretends it's a surprise."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_vale_free"
+   },
+   "x": "Lumen's app: \"This likeness is no longer available.\" Vale laughs till it hurts.",
+   "card": {
+    "pic": "goldshades",
+    "lines": [
+     "On a curb outside The Thirty-Ninth, laughing, the phone face down.",
+     "Vale's face is Vale's again. Vale keeps checking."
+    ]
+   }
+  },
+  {
+   "when": {
+    "taken": true
+   },
+   "x": "Lumen's new couple is the old one: Vale and the shortstop, on every feed.",
+   "card": {
+    "pic": "billboard",
+    "lines": [
+     "One text: \"We had dinner. Don't be jealous. Okay. A little.\"",
+     "They look happy. On camera, everyone does. Off camera, who knows."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": [
+     "mia_vale_samples",
+     "mia_vale_line"
+    ]
+   },
+   "x": "Vale's line launched in December. No face in it. Sold out in a day.",
+   "card": {
+    "pic": "print",
+    "lines": [
+     "Chela's initials are stitched inside every collar.",
+     "Your stake came back with interest. Vale paid it in cash, in person."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_vale_samples"
+   },
+   "x": "Vale's line launched in December: water, hands, a wake. No face.",
+   "card": {
+    "pic": "print",
+    "lines": [
+     "It sold out in a day. Chela's initials are inside every collar.",
+     "Vale wrote the launch post alone. It has no hearts in it."
+    ]
+   }
+  },
+  {
+   "when": {
+    "b": 40
+   },
+   "x": "The first swim shirt from the line, your colours on the sleeve, and a note.",
+   "card": {
+    "pic": "sample",
+    "lines": [
+     "The note is in Vale's own handwriting. It says your number. Just that.",
+     "You wear it at the rock pit. Nobody films you. Vale would approve."
+    ]
+   }
+  },
+  {
+   "x": "Vale's face is still on Lumen's campaign. Vale isn't. Nobody seems to notice.",
+   "card": {
+    "pic": "busshelter",
+    "lines": [
+     "The double laughs on every bus shelter in Brickell.",
+     "The real one sends you a text at Christmas. Hood up, you'd guess."
+    ]
+   }
+  }
+ ]
+}
