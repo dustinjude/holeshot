@@ -1240,7 +1240,7 @@
      "v": [
       {
        "when": {
-        "side": "tr_side_kerr"
+        "side": "kerr"
        },
        "cap": "Out on bail, and already talking. Nobody on the roof sits near him."
       }
@@ -1268,7 +1268,7 @@
      "v": [
       {
        "when": {
-        "side": "tr_side_kerr"
+        "side": "kerr"
        },
        "say": [
         [
@@ -1312,7 +1312,7 @@
      "v": [
       {
        "when": {
-        "side": "tr_side_kerr"
+        "side": "kerr"
        },
        "say": [
         [

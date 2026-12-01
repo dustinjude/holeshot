@@ -193,7 +193,7 @@
     {
      "x": "My witness. Look both ways. On the water too.",
      "when": {
-      "side": "tr_side_brito"
+      "side": "brito"
      }
     },
     {
@@ -913,7 +913,7 @@
      "v": [
       {
        "when": {
-        "side": "tr_side_brito"
+        "side": "brito"
        },
        "say": [
         [
@@ -1015,7 +1015,7 @@
      "v": [
       {
        "when": {
-        "side": "tr_side_brito"
+        "side": "brito"
        },
        "say": [
         [
@@ -1119,7 +1119,7 @@
      "v": [
       {
        "when": {
-        "side": "tr_side_brito"
+        "side": "brito"
        },
        "say": [
         [
@@ -1195,7 +1195,7 @@
      "v": [
       {
        "when": {
-        "side": "tr_side_brito"
+        "side": "brito"
        },
        "say": [
         [
@@ -1234,7 +1234,7 @@
    "slot": "e",
    "at": "hav:channel",
    "when": {
-    "side": "tr_side_brito"
+    "side": "brito"
    },
    "label": "Brito at the channel",
    "title": "The sting",
@@ -1472,9 +1472,10 @@
      "t": "\"You've got a witness.\"",
      "tone": "honest",
      "fx": {
-      "side": "tr_side_brito",
+      "side": "brito",
       "t": 10,
-      "b": 3
+      "b": 3,
+      "flag": "tr_side_brito"
      },
      "then": [
       {
@@ -1537,7 +1538,7 @@
   {
    "when": {
     "flag": "tr_boyd_fell",
-    "side": "tr_side_brito"
+    "side": "brito"
    },
    "x": "Brito retires in spring. Then a photo: a bait shop on the river, new paint.",
    "card": {

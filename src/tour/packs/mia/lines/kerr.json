@@ -1,315 +1,1061 @@
 {
  "greet": {
   "-1": {
-   "up": ["You came to me. I've noted that. It's the only thing I've noted in your favour.",
-          "Smiling at me now? That's going in the file as well.",
-          "I don't forgive. I revise. Shall we revise?"],
-   "flat": ["You're a disappointment on paper. Paper can be amended.",
-            "I'm here. You're here. Neither of us is happy about the second part.",
-            "State your business. I'll decide what it's worth."],
-   "down": ["Long day. You were on the agenda. Low on it.",
-            "One cold coffee, no patience. You're about to spend one of them.",
-            "Whatever this is, make it shorter than your file."],
-   "cold": ["We're past conversation. We're into procedure.",
-            "Nothing you say now helps you. Some of it might help me.",
-            "I closed your file once. I can open it in front of you."]
+   "up": [
+    "You came to me. I've noted that. It's the only thing I've noted in your favour.",
+    "Smiling at me now? That's going in the file as well.",
+    "I don't forgive. I revise. Shall we revise?"
+   ],
+   "flat": [
+    "You're a disappointment on paper. Paper can be amended.",
+    "I'm here. You're here. Neither of us is happy about the second part.",
+    "State your business. I'll decide what it's worth."
+   ],
+   "down": [
+    "Long day. You were on the agenda. Low on it.",
+    "One cold coffee, no patience. You're about to spend one of them.",
+    "Whatever this is, make it shorter than your file."
+   ],
+   "cold": [
+    "We're past conversation. We're into procedure.",
+    "Nothing you say now helps you. Some of it might help me.",
+    "I closed your file once. I can open it in front of you."
+   ]
   },
   "0": {
-   "up": ["Kerr. Federal task force. No, the other one. You've never heard of us. Good.",
-          "Don't worry. If I were here for you, there'd be more of us.",
-          "Pleasure. Genuinely. I don't get many of those in this job."],
-   "flat": ["Kerr. I'd show you a badge, but you'd only remember the badge.",
-            "I'm just reading. Don't mind me. Everyone minds me.",
-            "Day or night, I'm on the clock. You may as well talk."],
-   "down": ["Kerr. I'll be brief. I've been awake since a meeting about meetings.",
-            "Sorry. Long drive, short budget. What were you saying?",
-            "I'm told I look tired. I'm told that by my file, mostly."],
-   "cold": ["I know your number. I know your forwarder. I'd like to know you less.",
-            "Walk on, if you like. I'll write down which way.",
-            "No need to be friendly. I'm not counting friendly."]
+   "up": [
+    "Kerr. Federal task force. No, the other one. You've never heard of us. Good.",
+    "Don't worry. If I were here for you, there'd be more of us.",
+    "Pleasure. Genuinely. I don't get many of those in this job."
+   ],
+   "flat": [
+    "Kerr. I'd show you a badge, but you'd only remember the badge.",
+    "I'm just reading. Don't mind me. Everyone minds me.",
+    "Day or night, I'm on the clock. You may as well talk."
+   ],
+   "down": [
+    "Kerr. I'll be brief. I've been awake since a meeting about meetings.",
+    "Sorry. Long drive, short budget. What were you saying?",
+    "I'm told I look tired. I'm told that by my file, mostly."
+   ],
+   "cold": [
+    "I know your number. I know your forwarder. I'd like to know you less.",
+    "Walk on, if you like. I'll write down which way.",
+    "No need to be friendly. I'm not counting friendly."
+   ]
   },
   "1": {
-   "up": ["{mynum}. Your name comes up a lot in my building. Mostly in a good way.",
-          "Good. I was hoping you'd be the interesting part of my day.",
-          "You look well rested. Envy isn't in my job description. It's in my file."],
-   "flat": ["What do you know today that you didn't know yesterday?",
-            "I've got your file open. Don't take it personally. It's always open.",
-            "Talk. I'm the most patient man you'll meet this year."],
-   "down": ["My wife says I bring the job home. I don't. I bring it to you.",
-            "My case went cold this week. My coffee followed it.",
-            "The paperwork beat me this week. It usually does."],
-   "cold": ["Your friends have gone quiet lately. Quiet is very loud on paper.",
-            "Careful. Every friend you keep is a page I have to read.",
-            "Anger's for amateurs. I'm being thorough, which is worse."]
+   "up": [
+    "{mynum}. Your name comes up a lot in my building. Mostly in a good way.",
+    "Good. I was hoping you'd be the interesting part of my day.",
+    "You look well rested. Envy isn't in my job description. It's in my file."
+   ],
+   "flat": [
+    "What do you know today that you didn't know yesterday?",
+    "I've got your file open. Don't take it personally. It's always open.",
+    "Talk. I'm the most patient man you'll meet this year."
+   ],
+   "down": [
+    "My wife says I bring the job home. I don't. I bring it to you.",
+    "My case went cold this week. My coffee followed it.",
+    "The paperwork beat me this week. It usually does."
+   ],
+   "cold": [
+    "Your friends have gone quiet lately. Quiet is very loud on paper.",
+    "Careful. Every friend you keep is a page I have to read.",
+    "Anger's for amateurs. I'm being thorough, which is worse."
+   ]
   },
   "2": {
-   "up": ["Best hour of my month, and it's a conversation. Sad, isn't it?",
-          "You made the news, and not my kind. I was pleased. Quietly.",
-          "There's a version of this season where you come out clean. I like it.",
-          {"x": "Saw a manatee in the canal behind your door. I wrote it down. Habit.", "at": "bay7"}],
-   "flat": ["You're easier to talk to than your file suggests. Files are unkind.",
-            "What's new? I mean that in the professional sense.",
-            "Two minutes. I've a call with people who don't like me either.",
-            {"x": "That house hasn't done a thing since I got here. Neither have I.", "at": "stilt"}],
-   "down": [{"x": "Two years to make this or I'm gone. I'm counting in weeks now.", "when": {"know": 2}},
-            "Budget meeting. They cut my boat. This one I rent by the hour, myself.",
-            {"x": "Grew up on water, work on paper. Neither one ever liked me back.", "when": {"know": 1}},
-            "Somebody upstairs wants results by a date. Dates are my least favourite thing.",
-            "I've had a long talk with my supervisor. I'd rather have one with you."],
-   "cold": ["Disappointing. I'd started to think you'd do the sensible thing.",
-            "I can wait. Waiting's the only skill they ever paid me for.",
-            "I gave you room. You filled it with somebody else's freight."]
+   "up": [
+    "Best hour of my month, and it's a conversation. Sad, isn't it?",
+    "You made the news, and not my kind. I was pleased. Quietly.",
+    "There's a version of this season where you come out clean. I like it.",
+    {
+     "x": "Saw a manatee in the canal behind your door. I wrote it down. Habit.",
+     "at": "bay7"
+    }
+   ],
+   "flat": [
+    "You're easier to talk to than your file suggests. Files are unkind.",
+    "What's new? I mean that in the professional sense.",
+    "Two minutes. I've a call with people who don't like me either.",
+    {
+     "x": "That house hasn't done a thing since I got here. Neither have I.",
+     "at": "stilt"
+    }
+   ],
+   "down": [
+    {
+     "x": "Two years to make this or I'm gone. I'm counting in weeks now.",
+     "when": {
+      "know": 2
+     }
+    },
+    "Budget meeting. They cut my boat. This one I rent by the hour, myself.",
+    {
+     "x": "Grew up on water, work on paper. Neither one ever liked me back.",
+     "when": {
+      "know": 1
+     }
+    },
+    "Somebody upstairs wants results by a date. Dates are my least favourite thing.",
+    "I've had a long talk with my supervisor. I'd rather have one with you."
+   ],
+   "cold": [
+    "Disappointing. I'd started to think you'd do the sensible thing.",
+    "I can wait. Waiting's the only skill they ever paid me for.",
+    "I gave you room. You filled it with somebody else's freight."
+   ]
   },
   "3": {
-   "up": ["My star witness, or my best what-if. Either way, sit.",
-          "You've made my file the only good thing on my desk.",
-          "I've a promotion riding on you. I'll try not to mention it again.",
-          "If you ever want a job with a pension, I know the form. Several forms.",
-          "When this is over, I'll buy you a coffee that isn't evidence.",
-          {"x": "You held up in the storm. I don't say that to many people.", "when": {"side": "tr_side_kerr"}}],
-   "flat": ["Off the page, if you like. There isn't really an off.",
-            "You're the one person in this file I'd want at my table.",
-            "Tell me something true. I've had a week of the other kind.",
-            "We're nearly at the part where it's over. Hold steady.",
-            "I trust you more than my department. Low bar. You cleared it."],
-   "down": ["My wife asked what you're like. I said honest. She laughed.",
-            "If this falls apart, it's on me, not on you. Remember I said that.",
-            {"x": "Some nights I think about the houseboat and sleep fine. Not lately.", "when": {"know": 1}},
-            "I've been in this suit since yesterday. Don't look at it too closely."],
-   "cold": ["I don't raise my voice. I raise the matter with my supervisor.",
-            "I went to bat for you upstairs. Upstairs is asking questions now.",
-            "Don't make me read you your own file. I know it by heart."]
+   "up": [
+    "My star witness, or my best what-if. Either way, sit.",
+    "You've made my file the only good thing on my desk.",
+    "I've a promotion riding on you. I'll try not to mention it again.",
+    "If you ever want a job with a pension, I know the form. Several forms.",
+    "When this is over, I'll buy you a coffee that isn't evidence.",
+    {
+     "x": "You held up in the storm. I don't say that to many people.",
+     "when": {
+      "side": "kerr"
+     }
+    }
+   ],
+   "flat": [
+    "Off the page, if you like. There isn't really an off.",
+    "You're the one person in this file I'd want at my table.",
+    "Tell me something true. I've had a week of the other kind.",
+    "We're nearly at the part where it's over. Hold steady.",
+    "I trust you more than my department. Low bar. You cleared it."
+   ],
+   "down": [
+    "My wife asked what you're like. I said honest. She laughed.",
+    "If this falls apart, it's on me, not on you. Remember I said that.",
+    {
+     "x": "Some nights I think about the houseboat and sleep fine. Not lately.",
+     "when": {
+      "know": 1
+     }
+    },
+    "I've been in this suit since yesterday. Don't look at it too closely."
+   ],
+   "cold": [
+    "I don't raise my voice. I raise the matter with my supervisor.",
+    "I went to bat for you upstairs. Upstairs is asking questions now.",
+    "Don't make me read you your own file. I know it by heart."
+   ]
   }
  },
  "chats": [
-  {"id": "kerr_c_job", "ask": "Ask what a task force does", "st": 0,
+  {
+   "id": "kerr_c_job",
+   "ask": "Ask what a task force does",
+   "st": 0,
    "line": "We count. Boats, money, favours. Then we count who did the counting.",
    "opts": [
-    {"t": "\"And who's counting you?\"", "tone": "funny", "fx": {"b": 2},
-     "r": "\"Everyone above me. It's very motivating. It's terrible.\""},
-    {"t": "\"What are you counting here?\"", "tone": "honest", "fx": {"t": 2},
-     "r": "\"Who owes whom on this bay. The answer's always a man on a dock.\""},
-    {"t": "Leave him to his counting", "tone": "cool", "fx": {"b": 1}}]},
-  {"id": "kerr_c_water", "ask": "Ask where he grew up", "st": 1, "when": {"t": 30},
+    {
+     "t": "\"And who's counting you?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Everyone above me. It's very motivating. It's terrible.\""
+    },
+    {
+     "t": "\"What are you counting here?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Who owes whom on this bay. The answer's always a man on a dock.\""
+    },
+    {
+     "t": "Leave him to his counting",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_water",
+   "ask": "Ask where he grew up",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
    "line": "Near water. On it, technically. You'd laugh. Everyone in my building does.",
    "opts": [
-    {"t": "\"On it how?\"", "tone": "honest", "fx": {"know": 1, "t": 3},
-     "r": "A houseboat, until he was grown. He still sleeps badly on dry land."},
-    {"t": "\"I wouldn't laugh.\"", "tone": "sweet", "fx": {"b": 3},
-     "r": "\"I know. It's in your file, under the good part. It's a short section.\""},
-    {"t": "Let it go", "tone": "cool", "fx": {"b": 1}}]},
-  {"id": "kerr_c_clock", "ask": "Ask why he's in such a hurry", "st": 1, "when": {"t": 50},
+    {
+     "t": "\"On it how?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 1,
+      "t": 3
+     },
+     "r": "A houseboat, until he was grown. He still sleeps badly on dry land."
+    },
+    {
+     "t": "\"I wouldn't laugh.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"I know. It's in your file, under the good part. It's a short section.\""
+    },
+    {
+     "t": "Let it go",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_clock",
+   "ask": "Ask why he's in such a hurry",
+   "st": 1,
+   "when": {
+    "t": 50
+   },
    "line": "I'm not in a hurry. I have a deadline. Different word, worse feeling.",
    "opts": [
-    {"t": "\"How long have you got?\"", "tone": "honest", "fx": {"know": 2, "t": 4},
-     "r": "Two years to make this case. Then a desk in a cold city. He turns his ring."},
-    {"t": "\"Which deadline?\"", "tone": "funny", "fx": {"b": 2},
-     "r": "\"The one they don't put in writing. Those are the real ones.\""},
-    {"t": "Leave it", "tone": "cool", "fx": {"b": 1}}]},
-  {"id": "kerr_c_deal", "ask": "Ask what he wants most", "st": 2, "when": {"t": 70},
+    {
+     "t": "\"How long have you got?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 2,
+      "t": 4
+     },
+     "r": "Two years to make this case. Then a desk in a cold city. He turns his ring."
+    },
+    {
+     "t": "\"Which deadline?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"The one they don't put in writing. Those are the real ones.\""
+    },
+    {
+     "t": "Leave it",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_deal",
+   "ask": "Ask what he wants most",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
    "line": "Somebody bigger than whoever's in front of me. Not personal. Arithmetic.",
    "opts": [
-    {"t": "\"Even me?\"", "tone": "honest", "fx": {"know": 3, "t": 5},
-     "r": "Anyone above you, he says. And you, if you're above someone. No difference."},
-    {"t": "\"Good to know where I stand.\"", "tone": "cool", "fx": {"b": 2},
-     "r": "\"Nobody knows where they stand. That's the whole system.\""}]},
-  {"id": "kerr_c_file", "ask": "Ask what's in your file", "st": 0,
+    {
+     "t": "\"Even me?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 3,
+      "t": 5
+     },
+     "r": "Anyone above you, he says. And you, if you're above someone. No difference."
+    },
+    {
+     "t": "\"Good to know where I stand.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Nobody knows where they stand. That's the whole system.\""
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_file",
+   "ask": "Ask what's in your file",
+   "st": 0,
    "line": "{mynum}. Privateer. Trailer registration renewed late, twice. Shall I go on?",
    "opts": [
-    {"t": "\"Go on.\"", "tone": "bold", "fx": {"t": 2},
-     "r": "\"Page two is where you've been. Page three is who with. I'm still typing.\""},
-    {"t": "\"Does it mention I'm fast?\"", "tone": "funny", "fx": {"b": 2},
-     "r": "\"Page one. Underlined. It's the reason anyone's interested.\""},
-    {"t": "\"That's enough.\"", "tone": "cool", "fx": {"b": 1},
-     "r": "He closes it. Gently. You can still hear it."}]},
-  {"id": "kerr_c_back", "ask": "Ask him to start over", "st": -1,
+    {
+     "t": "\"Go on.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Page two is where you've been. Page three is who with. I'm still typing.\""
+    },
+    {
+     "t": "\"Does it mention I'm fast?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Page one. Underlined. It's the reason anyone's interested.\""
+    },
+    {
+     "t": "\"That's enough.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     },
+     "r": "He closes it. Gently. You can still hear it."
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_back",
+   "ask": "Ask him to start over",
+   "st": -1,
    "line": "I don't start over. I open a new file. Same name on the front.",
    "opts": [
-    {"t": "\"Then open a new one.\"", "tone": "honest", "fx": {"t": 6},
-     "r": "He takes out a fresh folder and writes your number on it. \"Blank. For now.\""},
-    {"t": "Offer him a cold drink", "tone": "sweet", "fx": {"t": 3, "b": 2},
-     "r": "He takes it and doesn't open it. \"A gift to a federal officer. I'll log it. Thanks.\""},
-    {"t": "\"I've been unfair to you.\"", "tone": "sweet", "fx": {"t": 4},
-     "r": "\"Most people are. You're the first to say so. That counts.\""}]}
+    {
+     "t": "\"Then open a new one.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6
+     },
+     "r": "He takes out a fresh folder and writes your number on it. \"Blank. For now.\""
+    },
+    {
+     "t": "Offer him a cold drink",
+     "tone": "sweet",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "He takes it and doesn't open it. \"A gift to a federal officer. I'll log it. Thanks.\""
+    },
+    {
+     "t": "\"I've been unfair to you.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Most people are. You're the first to say so. That counts.\""
+    }
+   ]
+  }
  ],
  "react": {
   "listen": {
-   "up": ["Continue. I'm writing nothing down. Mostly.",
-          "Good. Detail. I love detail. Nobody gives me detail.",
-          "You remember times. Witnesses never remember times."],
-   "flat": ["Mm. Dates, if you have them.",
-            "Start again from where it stopped making sense.",
-            "Listening is the half of the job nobody trains. Proceed."],
-   "down": ["Slowly. Time's the one thing my budget covers.",
-            "Okay. Slowly. Nobody's recording. That I know of.",
-            "I'll hear it all. I won't hold all of it against you."]
+   "up": [
+    "Continue. I'm writing nothing down. Mostly.",
+    "Good. Detail. I love detail. Nobody gives me detail.",
+    "You remember times. Witnesses never remember times."
+   ],
+   "flat": [
+    "Mm. Dates, if you have them.",
+    "Start again from where it stopped making sense.",
+    "Listening is the half of the job nobody trains. Proceed."
+   ],
+   "down": [
+    "Slowly. Time's the one thing my budget covers.",
+    "Okay. Slowly. Nobody's recording. That I know of.",
+    "I'll hear it all. I won't hold all of it against you."
+   ]
   },
   "joke": {
-   "up": ["I'll repeat that upstairs and take the credit. Standard practice.",
-          "That nearly got a laugh. I'm not allowed those on duty.",
-          "Good one. You're wasted on the water. Not by much."],
-   "flat": ["Humour. Noted in the margin.",
-            "I've read funnier transcripts. Not many.",
-            "Was that a joke? I'm checking the manual."],
-   "down": ["Ask me again when this is over. I'll laugh with interest.",
-            "Save it for the debrief. Debriefs are dreadful. They need it.",
-            "I'd laugh, but I'd have to fill out a form."]
+   "up": [
+    "I'll repeat that upstairs and take the credit. Standard practice.",
+    "That nearly got a laugh. I'm not allowed those on duty.",
+    "Good one. You're wasted on the water. Not by much."
+   ],
+   "flat": [
+    "Humour. Noted in the margin.",
+    "I've read funnier transcripts. Not many.",
+    "Was that a joke? I'm checking the manual."
+   ],
+   "down": [
+    "Ask me again when this is over. I'll laugh with interest.",
+    "Save it for the debrief. Debriefs are dreadful. They need it.",
+    "I'd laugh, but I'd have to fill out a form."
+   ]
   }
  },
  "race": {
-  "win": ["Champions make good witnesses.",
-          "A win. Juries like winners. Keep that in mind."],
-  "pod": ["Podium. Your name in the paper, the right section. Keep it there.",
-          "Third or better. Credible. I like credible."],
-  "pts": ["Points. Unremarkable. In my line, unremarkable is a virtue.",
-          "Mid-field. Nobody looks at mid-field. Remember that, it's useful."],
-  "back": ["Back of the field. People with problems ride like that. Do you have problems?",
-           "A bad weekend. Bad weekends make people call me. Just saying."],
-  "dnf": ["No finish. Machines fail and people fail. I'd like to know which.",
-          "A DNF. I'll note it as mechanical unless you tell me otherwise."],
-  "crash": ["You went over hard. I need you healthy. That's not sentiment, it's planning.",
-            "A doctor, today. I can't use a witness in traction."],
+  "win": [
+   "Champions make good witnesses.",
+   "A win. Juries like winners. Keep that in mind."
+  ],
+  "pod": [
+   "Podium. Your name in the paper, the right section. Keep it there.",
+   "Third or better. Credible. I like credible."
+  ],
+  "pts": [
+   "Points. Unremarkable. In my line, unremarkable is a virtue.",
+   "Mid-field. Nobody looks at mid-field. Remember that, it's useful."
+  ],
+  "back": [
+   "Back of the field. People with problems ride like that. Do you have problems?",
+   "A bad weekend. Bad weekends make people call me. Just saying."
+  ],
+  "dnf": [
+   "No finish. Machines fail and people fail. I'd like to know which.",
+   "A DNF. I'll note it as mechanical unless you tell me otherwise."
+  ],
+  "crash": [
+   "You went over hard. I need you healthy. That's not sentiment, it's planning.",
+   "A doctor, today. I can't use a witness in traction."
+  ],
   "remote": {
-   "win": ["Kerr. Champions make good witnesses. Congratulations, sincerely.",
-           "Watched the win at my desk. My supervisor asked about you. I said nothing. Yet."],
-   "pod": ["Kerr. Podium. The jury pool watches sport. That helps.",
-           "Saw the box. A good result looks very good next to a clean record."],
-   "pts": ["Kerr. Points. Quiet weekend. I approve of quiet weekends.",
-           "Steady result. Steady people testify well. I'm only observing."],
-   "back": ["Kerr. Bad result. If anyone offers to fix that for you, call me first.",
-            "Rough weekend. Rough weekends make people say yes to the wrong man."],
-   "dnf": ["Kerr. No finish. Tell me the engine quit on its own.",
-           "Didn't finish. I'll assume mechanical. Don't make me assume anything else."],
-   "crash": ["Kerr. Saw you go over. Have somebody call this number. Today.",
-             "That was ugly. Hospital first. I'll wait. I'm good at it."]
+   "win": [
+    "Kerr. Champions make good witnesses. Congratulations, sincerely.",
+    "Watched the win at my desk. My supervisor asked about you. I said nothing. Yet."
+   ],
+   "pod": [
+    "Kerr. Podium. The jury pool watches sport. That helps.",
+    "Saw the box. A good result looks very good next to a clean record."
+   ],
+   "pts": [
+    "Kerr. Points. Quiet weekend. I approve of quiet weekends.",
+    "Steady result. Steady people testify well. I'm only observing."
+   ],
+   "back": [
+    "Kerr. Bad result. If anyone offers to fix that for you, call me first.",
+    "Rough weekend. Rough weekends make people say yes to the wrong man."
+   ],
+   "dnf": [
+    "Kerr. No finish. Tell me the engine quit on its own.",
+    "Didn't finish. I'll assume mechanical. Don't make me assume anything else."
+   ],
+   "crash": [
+    "Kerr. Saw you go over. Have somebody call this number. Today.",
+    "That was ugly. Hospital first. I'll wait. I'm good at it."
+   ]
   }
  },
  "beats": [
-  {"id": "kerr_meet", "leg": "L7", "wd": 4, "slot": "e", "at": "bay7", "when": {"case": 20},
-   "label": "A grey sedan outside", "title": "A grey sedan",
+  {
+   "id": "kerr_meet",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "e",
+   "at": "bay7",
+   "when": {
+    "case": 20
+   },
+   "label": "A grey sedan outside",
+   "title": "A grey sedan",
    "scene": [
-    {"bg": "bay7", "light": "day", "who": [["kerr", "flat"]],
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
      "shot": "Agent Kerr in a plain grey suit leans on a grey sedan outside a half-open roll-up door, evening sun, a thin folder under his arm.",
-     "cap": "A grey sedan outside the roll-up. Nobody in Hialeah drives a car that grey."},
-    {"bg": "bay7", "light": "day", "who": [["kerr", "flat"]], "tag": ["case"],
+     "cap": "A grey sedan outside the roll-up. Nobody in Hialeah drives a car that grey."
+    },
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
      "shot": "Agent Kerr opens a thin manila folder of blurred pages on the sedan's hood in evening sun, turning his wedding ring with his thumb.",
-     "say": [["kerr", "You drive a lot of freight for a privateer."]]},
-    {"bg": "bay7", "light": "day", "who": [["kerr", "flat"]], "tag": ["case"],
+     "say": [
+      [
+       "kerr",
+       "You drive a lot of freight for a privateer."
+      ]
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
      "shot": "Agent Kerr reads from the open folder on the sedan's hood, pale, receding hairline, tired grey eyes, the shop's roll-up door behind him in evening sun.",
-     "say": [["kerr", "{mynum}. A forwarder named Teo, every round. Paid by whom, I wonder."]]},
-    {"bg": "bay7", "light": "day", "who": [["kerr", "up"]],
+     "say": [
+      [
+       "kerr",
+       "{mynum}. A forwarder named Teo, every round. Paid by whom, I wonder."
+      ]
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "up"
+      ]
+     ],
      "shot": "Agent Kerr closes the folder and offers a thin smile toward the camera beside the grey sedan, evening sun on the concrete apron.",
-     "say": [["kerr", "I'm not arresting anyone. I'm introducing myself early. It's cheaper."]]}],
+     "say": [
+      [
+       "kerr",
+       "I'm not arresting anyone. I'm introducing myself early. It's cheaper."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"Read me the rest.\"", "tone": "bold", "fx": {"t": 4},
-     "r": "\"Page two is blank. Teo's been writing it for you. You could write it yourself.\""},
-    {"t": "\"Talk to my lawyer.\"", "tone": "cool", "need": {"met": "lionel"}, "fx": {"t": -1, "b": 1},
-     "r": "\"Achter.\" He writes it down. \"Good. Smart clients make shorter files.\""},
-    {"t": "Pull the roll-up door down", "tone": "cool", "fx": {"flag": "mia_kerr_rollup", "t": -4, "b": -2},
-     "r": "The door comes down on his smile. The sedan doesn't leave for an hour."}]},
-
-  {"id": "kerr_r8_wire", "leg": "R8", "wd": 3, "slot": "a", "at": "stilt", "var": "kerr_r8", "pri": 2,
-   "when": {"side": "tr_side_kerr"}, "label": "A grey boat off the stilt house", "title": "The briefing",
+    {
+     "t": "\"Read me the rest.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Page two is blank. Teo's been writing it for you. You could write it yourself.\""
+    },
+    {
+     "t": "\"Talk to my lawyer.\"",
+     "tone": "cool",
+     "need": {
+      "met": "lionel"
+     },
+     "fx": {
+      "t": -1,
+      "b": 1
+     },
+     "r": "\"Achter.\" He writes it down. \"Good. Smart clients make shorter files.\""
+    },
+    {
+     "t": "Pull the roll-up door down",
+     "tone": "cool",
+     "fx": {
+      "flag": "mia_kerr_rollup",
+      "t": -4,
+      "b": -2
+     },
+     "r": "The door comes down on his smile. The sedan doesn't leave for an hour."
+    }
+   ]
+  },
+  {
+   "id": "kerr_r8_wire",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "a",
+   "at": "stilt",
+   "var": "kerr_r8",
+   "pri": 2,
+   "when": {
+    "side": "kerr"
+   },
+   "label": "A grey boat off the stilt house",
+   "title": "The briefing",
    "scene": [
-    {"bg": "stilt", "light": "day", "who": [["kerr", "flat"]],
+    {
+     "bg": "stilt",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
      "shot": "Agent Kerr in a plain grey suit sits in a small grey boat off a stilt house over pale green shallows, afternoon, an unbaited rod beside him.",
-     "cap": "Two houses down from Boyd's: a grey boat, a grey suit, a rod nobody has baited."},
-    {"bg": "stilt", "light": "day", "who": [["kerr", "flat"]], "tag": ["case"],
+     "cap": "Two houses down from Boyd's: a grey boat, a grey suit, a rod nobody has baited."
+    },
+    {
+     "bg": "stilt",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
      "shot": "Agent Kerr turns his wedding ring in the stern of the grey boat, the stilt house's long dock behind him, afternoon glare on the water.",
-     "say": [["kerr", "After the storm, Boyd will send for you. When he does, you go, wearing it."]],
-     "v": [{"when": {"flag": "mia_kerr_favour"},
-            "say": [["kerr", "You owe me twice now. After the storm Boyd sends for you. You go, wearing it."]]}]},
-    {"bg": "stilt", "light": "day", "who": [["kerr", "cold"]], "tag": ["case"],
+     "say": [
+      [
+       "kerr",
+       "After the storm, Boyd will send for you. When he does, you go, wearing it."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_kerr_favour"
+       },
+       "say": [
+        [
+         "kerr",
+         "You owe me twice now. After the storm Boyd sends for you. You go, wearing it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "stilt",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
      "shot": "Agent Kerr looks hard toward the camera from the grey boat's stern in afternoon light, his folder shut on his knee.",
-     "say": [["kerr", "He'll ask you for something about Sunday. Let him finish the sentence."]]},
-    {"bg": "stilt", "light": "day", "who": [["kerr", "up"]],
+     "say": [
+      [
+       "kerr",
+       "He'll ask you for something about Sunday. Let him finish the sentence."
+      ]
+     ]
+    },
+    {
+     "bg": "stilt",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "up"
+      ]
+     ],
      "shot": "Agent Kerr gives a thin smile from the grey boat, one hand on the outboard's tiller, the far skyline small behind him in afternoon haze.",
-     "say": [["kerr", "Then you ride Sunday like any Sunday. The rest of it is my job."]]}],
+     "say": [
+      [
+       "kerr",
+       "Then you ride Sunday like any Sunday. The rest of it is my job."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"Yanet stays out of this.\"", "tone": "honest", "fx": {"t": 4, "bk": {"yanet": 2}},
-     "r": "\"Ruiz, Yanet. Port dispatcher. Not in my file. I'd like to keep it that short.\""},
-    {"t": "\"What do I get, exactly?\"", "tone": "bold", "fx": {"t": 2},
-     "r": "\"A year out of the sport. Then a life. Most people near that house don't get one.\""},
-    {"t": "\"Get off Boyd's water.\"", "tone": "cool", "fx": {"t": -3, "b": -2},
-     "r": "\"It's the bay's water. I checked. Federally.\""}]},
-  {"id": "kerr_r8_pitch", "leg": "R8", "wd": 3, "slot": "a", "at": "stilt", "var": "kerr_r8",
-   "label": "A grey boat off the stilt house", "title": "A pitch",
+    {
+     "t": "\"Yanet stays out of this.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "bk": {
+       "yanet": 2
+      }
+     },
+     "r": "\"Ruiz, Yanet. Port dispatcher. Not in my file. I'd like to keep it that short.\""
+    },
+    {
+     "t": "\"What do I get, exactly?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"A year out of the sport. Then a life. Most people near that house don't get one.\""
+    },
+    {
+     "t": "\"Get off Boyd's water.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -3,
+      "b": -2
+     },
+     "r": "\"It's the bay's water. I checked. Federally.\""
+    }
+   ]
+  },
+  {
+   "id": "kerr_r8_pitch",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "a",
+   "at": "stilt",
+   "var": "kerr_r8",
+   "label": "A grey boat off the stilt house",
+   "title": "A pitch",
    "scene": [
-    {"bg": "stilt", "light": "day", "who": [["kerr", "flat"]],
+    {
+     "bg": "stilt",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
      "shot": "Agent Kerr in a plain grey suit waves from a small plain grey boat drifting off a wooden stilt house over pale green shallows, afternoon.",
-     "cap": "A grey boat, two houses down from Boyd's. Its one passenger waves you over."},
-    {"bg": "stilt", "light": "day", "who": [["kerr", "flat"]], "tag": ["case"],
+     "cap": "A grey boat, two houses down from Boyd's. Its one passenger waves you over."
+    },
+    {
+     "bg": "stilt",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
      "shot": "Agent Kerr sits in the grey boat's stern with a closed folder on his knee, turning his wedding ring, the stilt house's dock behind him, afternoon.",
-     "say": [["kerr", "You picked another door in the storm. Or none. Doors reopen. Mine does."]],
-     "v": [{"when": {"flag": "mia_kerr_favour"},
-            "say": [["kerr", "Achter's favour is still on my books. I'd like to collect it with interest."]]}]},
-    {"bg": "stilt", "light": "day", "who": [["kerr", "cold"]], "tag": ["case"],
+     "say": [
+      [
+       "kerr",
+       "You picked another door in the storm. Or none. Doors reopen. Mine does."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_kerr_favour"
+       },
+       "say": [
+        [
+         "kerr",
+         "Achter's favour is still on my books. I'd like to collect it with interest."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "stilt",
+     "light": "day",
+     "who": [
+      [
+       "kerr",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
      "shot": "Agent Kerr looks toward the camera from the grey boat in hard afternoon light, unsmiling, the long wooden dock empty behind him.",
-     "say": [["kerr", "Boyd's going to ask you for something this week. I'd like to be the call after."]]}],
+     "say": [
+      [
+       "kerr",
+       "Boyd's going to ask you for something this week. I'd like to be the call after."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "Take his card", "tone": "cool", "fx": {"t": 2},
-     "r": "Plain white, a number, no name. \"You'll remember the name,\" he says."},
-    {"t": "\"I've already got a side.\"", "tone": "bold", "fx": {"t": -2},
-     "r": "\"Everybody has a side. Sides are what I trade in.\""},
-    {"t": "Turn the boat around", "tone": "cool", "fx": {"b": -2},
-     "r": "He doesn't follow. He writes down which way you went."}]},
-  {"id": "kerr_door2", "in": "gyr_phone", "title": "Door two",
+    {
+     "t": "Take his card",
+     "tone": "cool",
+     "fx": {
+      "t": 2
+     },
+     "r": "Plain white, a number, no name. \"You'll remember the name,\" he says."
+    },
+    {
+     "t": "\"I've already got a side.\"",
+     "tone": "bold",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"Everybody has a side. Sides are what I trade in.\""
+    },
+    {
+     "t": "Turn the boat around",
+     "tone": "cool",
+     "fx": {
+      "b": -2
+     },
+     "r": "He doesn't follow. He writes down which way you went."
+    }
+   ]
+  },
+  {
+   "id": "kerr_door2",
+   "in": "gyr_phone",
+   "title": "Door two",
    "scene": [
-    {"kind": "ring", "who": [["kerr", "flat"]]},
-    {"kind": "phone", "who": [["kerr", "flat"]],
-     "say": [["kerr", "Agent Kerr. You don't know this number. Save it anyway."]],
-     "v": [{"when": {"flag": "mia_kerr_favour"},
-            "say": [["kerr", "Kerr. Achter's favour, the one you owe me. I'm calling it in tonight."]]},
-           {"when": {"flag": "mia_kerr_rollup"},
-            "say": [["kerr", "Kerr. You pulled a door down on me in May. I'm calling about another door."]]}]},
-    {"kind": "phone", "who": [["kerr", "flat"]], "tag": ["case"],
-     "say": [["kerr", "Vos's money just bounced. When money stops, people talk. I'd like you first."]]},
-    {"kind": "phone", "who": [["kerr", "cold"]], "tag": ["case"],
-     "say": [["kerr", "Wear a wire for me. Boyd falls. You sit out a year. Then you get your life back."]]}],
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "kerr",
+       "Agent Kerr. You don't know this number. Save it anyway."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_kerr_favour"
+       },
+       "say": [
+        [
+         "kerr",
+         "Kerr. Achter's favour, the one you owe me. I'm calling it in tonight."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_kerr_rollup"
+       },
+       "say": [
+        [
+         "kerr",
+         "Kerr. You pulled a door down on me in May. I'm calling about another door."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "kerr",
+       "Vos's money just bounced. When money stops, people talk. I'd like you first."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "kerr",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "kerr",
+       "Wear a wire for me. Boyd falls. You sit out a year. Then you get your life back."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"I'll wear it.\"", "tone": "honest", "fx": {"side": "tr_side_kerr", "t": 10, "b": 2},
+    {
+     "t": "\"I'll wear it.\"",
+     "tone": "honest",
+     "fx": {
+      "side": "kerr",
+      "t": 10,
+      "b": 2,
+      "flag": "tr_side_kerr"
+     },
      "then": [
-      {"kind": "phone", "who": [["kerr", "up"]], "tag": ["case"],
-       "say": [["kerr", "Good. Tell no one. Not the sergeant. Especially not the sergeant."]]}]}]}
+      {
+       "kind": "phone",
+       "who": [
+        [
+         "kerr",
+         "up"
+        ]
+       ],
+       "tag": [
+        "case"
+       ],
+       "say": [
+        [
+         "kerr",
+         "Good. Tell no one. Not the sergeant. Especially not the sergeant."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
  ],
  "calls": [
-  {"id": "kerr_havasu", "leg": "R9", "wd": 5, "slot": "e", "remote": true, "when": {"side": "tr_side_kerr"},
+  {
+   "id": "kerr_havasu",
+   "leg": "R9",
+   "wd": 5,
+   "slot": "e",
+   "remote": true,
+   "when": {
+    "side": "kerr"
+   },
    "title": "Before the bag",
    "scene": [
-    {"kind": "ring", "who": [["kerr", "flat"]]},
-    {"kind": "phone", "who": [["kerr", "flat"]],
-     "say": [["kerr", "Kerr. I'm not at the lake. I'm in a room with more screens than windows."]]},
-    {"kind": "phone", "who": [["kerr", "cold"]], "tag": ["case"],
-     "say": [["kerr", "Tonight Boyd hands you his whole year. You carry it where he says. That's all."]]},
-    {"kind": "phone", "who": [["kerr", "down"]], "tag": ["case"],
-     "say": [["kerr", "Whatever happens on the water, you were working for me. That's in writing."]]}],
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "kerr",
+       "Kerr. I'm not at the lake. I'm in a room with more screens than windows."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "kerr",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "kerr",
+       "Tonight Boyd hands you his whole year. You carry it where he says. That's all."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "kerr",
+       "down"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "kerr",
+       "Whatever happens on the water, you were working for me. That's in writing."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "\"And after?\"", "tone": "honest", "fx": {"t": 4},
-     "r": "\"Twelve months off the water. Christmas with a chair empty. I'm sorry about the chair.\""},
-    {"t": "\"Just don't lose me.\"", "tone": "sweet", "fx": {"b": 3},
-     "r": "\"I've lost cases. I've never lost a witness. I'm not starting with you.\""}]}
+    {
+     "t": "\"And after?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Twelve months off the water. Christmas with a chair empty. I'm sorry about the chair.\""
+    },
+    {
+     "t": "\"Just don't lose me.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"I've lost cases. I've never lost a witness. I'm not starting with you.\""
+    }
+   ]
+  }
  ],
  "texts": [
-  {"id": "kerr_t_favour", "when": {"flag": "mia_kerr_favour", "met": "lionel"},
+  {
+   "id": "kerr_t_favour",
+   "when": {
+    "flag": "mia_kerr_favour",
+    "met": "lionel"
+   },
    "text": "Kerr. Achter says you're willing to help. Good. I'll call when I need the help.",
    "opts": [
-    {"t": "\"Understood.\"", "fx": {"t": 2}},
-    {"t": "Delete the number", "fx": {"t": -2}}]}
+    {
+     "t": "\"Understood.\"",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "Delete the number",
+     "fx": {
+      "t": -2
+     }
+    }
+   ]
+  }
  ],
  "epi": [
-  {"when": {"side": "tr_side_kerr", "flag": "tr_boyd_fell"},
+  {
+   "when": {
+    "side": "kerr",
+    "flag": "tr_boyd_fell"
+   },
    "x": "Kerr got Boyd, and a corner office. The empty chair at Noche Buena is yours.",
-   "card": {"pic": "casa", "lines": [
-    "A card with a federal postmark and no signature. Just your number.",
-    "\"Thank the sergeant for nothing,\" it says. \"She'll know what I mean.\""]}},
-  {"when": {"flag": "tr_boyd_fell"},
+   "card": {
+    "pic": "casa",
+    "lines": [
+     "A card with a federal postmark and no signature. Just your number.",
+     "\"Thank the sergeant for nothing,\" it says. \"She'll know what I mean.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "tr_boyd_fell"
+   },
    "x": "Boyd fell to the sergeant's case. Kerr held the press conference anyway.",
-   "card": {"pic": "stilt", "lines": [
-    "His promotion came through in March. He sent the sergeant no flowers.",
-    "He kept your file anyway. Closed, he'd say. Closed and filed."]}},
-  {"x": "Kerr got nothing. His two years ran out. The desk in the cold city was waiting.",
-   "card": {"pic": "invoice", "lines": [
-    "Your file is in a box in a basement, under three other people's.",
-    "He still turns the ring when he reads about the bay. He reads about it a lot."]}}
+   "card": {
+    "pic": "stilt",
+    "lines": [
+     "His promotion came through in March. He sent the sergeant no flowers.",
+     "He kept your file anyway. Closed, he'd say. Closed and filed."
+    ]
+   }
+  },
+  {
+   "x": "Kerr got nothing. His two years ran out. The desk in the cold city was waiting.",
+   "card": {
+    "pic": "invoice",
+    "lines": [
+     "Your file is in a box in a basement, under three other people's.",
+     "He still turns the ring when he reads about the bay. He reads about it a lot."
+    ]
+   }
+  }
  ]
 }
