@@ -515,7 +515,7 @@
      "shot": "Marlon perched on an upturned fuel can at dusk, cap backwards, leaning toward the camera, hands spread, Verna behind him with arms folded over her apron.",
      "say": [["marlon", "Next year I'm on that grid. Don't tell her. She can hear us. Hi, Grandma."]],
      "v": [
-      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "I rode your ski once and now yachts bore me. Next year, me."]]},
+      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "I rode your ski once and now yachts bore me. Put my name down for next year."]]},
       {"when": {"flag": "cay_fuel_lean"}, "say": [["marlon", "Lean fuel, podium. My sums! Next year I do my sums on my own ski."]]},
       {"when": {"flag": "cay_fuel_safe"}, "say": [["marlon", "Heavy fuel and still a podium. Next year I'm the one carrying it."]]},
       {"when": {"flag": "cay_peace"}, "say": [["verna", "The condo left us be, and you made the podium. Some weeks just go right."]]},

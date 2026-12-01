@@ -1,0 +1,421 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Grandma says be nice to you. Look at me. Nice.",
+    "Nice day. I'm enjoying it over here.",
+    "The cans are full and counted. Not for you. Just counted."
+   ],
+   "flat": [
+    "Cans to fill. Talk while I pour, if you have to.",
+    "Need fuel, ask the marshals. I'm busy.",
+    "Sums don't lie. Neither do I. You know what you did."
+   ],
+   "down": [
+    "Not now. My head's full of litres.",
+    "Leave it. I've had a day.",
+    "I'm sitting down. Don't make me get up."
+   ],
+   "cold": [
+    "What.",
+    "Busy. Very busy. Look at all these cans.",
+    "Grandma still feeds you. That's her business, not mine."
+   ]
+  },
+  "0": {
+   "up": [
+    "You're one of the racers! Marlon. Fuel, cans, lap times. Ask me anything.",
+    "Marlon Tatum. Verna's grandson. Yes, that Verna. Sorry in advance.",
+    "Welcome! The sand gets in everything. You stop noticing about day four.",
+    {"x": "Watch the second buoy off the beach. Everybody runs it wide.", "at": "sevenmile"},
+    {"x": "You found the camp! Grab a plate before the cousins do.", "at": "camp"}
+   ],
+   "flat": [
+    "Hold on, I'm counting litres. Okay. Hi.",
+    "Fuel runner. If it burns, I carry it.",
+    "Racers always ask where the shade is. It's there. It's taken.",
+    {"x": "Mind the cans. They're all full and I counted them twice.", "at": "sevenmile"},
+    {"x": "Grandma's watching you from the drum. Don't look. Too late.", "at": "camp"}
+   ],
+   "down": [
+    "Long day carrying cans. Ask me tomorrow. I'm funnier tomorrow.",
+    "Sun's cooking my head. Sit in the shade with me.",
+    "Bad day. Somebody else's bags, somebody else's boat. You don't want it."
+   ],
+   "cold": [
+    "Need something?",
+    "Fuel's over there. Help yourself.",
+    "I'm working. Talk fast."
+   ]
+  },
+  "1": {
+   "up": [
+    "There you are! I clocked your practice lap. Want the number?",
+    "Hey, hey! I did your sums all day. You're welcome.",
+    "Grandma asked if you've eaten. Have you? Lie to her if not.",
+    {"x": "You moved the tarps with us. Grandma noticed. She never notices me.", "when": {"flag": "cay_camp_help"}},
+    {"x": "I rode your ski. I still can't feel my face. Best thing ever.", "when": {"flag": "cay_marlon_rode"}}
+   ],
+   "flat": [
+    "Sums don't lie. Your second lap was faster. Trust the sums.",
+    "Wind's light. Glass off the beach. Lap times are going to drop.",
+    "Hold this can. Other hand. Thanks. Now we're friends.",
+    {"x": "Canopy shade's the only cool thing on Seven Mile. Sit.", "at": "sevenmile"},
+    {"x": "Grandma made too much. She always makes too much. That's the plan.", "at": "camp"}
+   ],
+   "down": [
+    "Spilled fuel on my good shorts. These are my good shorts.",
+    "Long day. Short temper. Medium hungry.",
+    "Don't mind me. I'm sulking at the sea."
+   ],
+   "cold": [
+    "You again. Okay.",
+    "Say it quick. These cans don't carry themselves.",
+    "I'm not mad. I'm counting. Counting's different.",
+    {"x": "Heard you've got business with Abernathy's people. Careful who you carry for.", "when": {"flag": "cay_run"}}
+   ]
+  },
+  "2": {
+   "up": [
+    "My favourite racer. Don't tell the others. I don't know the others.",
+    "Come here, come here. I did your fuel sums twice. Same answer. Beautiful.",
+    "Grandma likes you more than me. I've accepted it. Mostly.",
+    {"x": "Every yacht crew on the island heard about my lap on your ski. Every one.", "when": {"flag": "cay_marlon_rode"}},
+    {"x": "The condo man ate three plates at that meeting. Three! Grandma's still glowing.", "when": {"flag": "cay_peace"}},
+    {"x": "You told the condo off in front of everybody. I've watched it forty times.", "when": {"flag": "cay_loud"}}
+   ],
+   "flat": [
+    "Sit. I'm working out what the north coast does to a tank.",
+    "Sums don't lie. People do. Sums don't.",
+    "You eat yet? Grandma will ask me, and I'll get the blame.",
+    {"x": "Hand me that funnel. No, the clean one. There is a clean one.", "at": "sevenmile"},
+    {"x": "String lights are up. Grandma says that means sit and stop talking.", "at": "camp"},
+    {"x": "Lean fuel, light ski. I'm nervous and excited. Same feeling, different face.", "when": {"flag": "cay_fuel_lean"}},
+    {"x": "We're carrying the heavy fuel. Slow and home. Grandma's kind of plan.", "when": {"flag": "cay_fuel_safe"}}
+   ],
+   "down": [
+    "Grandma's tired. She won't say it. I can tell by how she holds the fork.",
+    "Some days I think I'll still be carrying cans at forty.",
+    "Sit a minute. I don't want to talk. I want company."
+   ],
+   "cold": [
+    "You hurt my feelings. I'll get over it before Grandma does.",
+    "Fuel's done. I'm done. What do you want.",
+    "I'm being polite because Grandma's watching.",
+    {"x": "Abernathy's errand, at night, before the island lap? You'll ride it half asleep.", "when": {"flag": "cay_run"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "There's my racer! I told everybody we're friends. Now we have to be.",
+    "You! Come, sit, I've got numbers for you.",
+    "Grandma says you're family now. Family carries cans. Welcome.",
+    "Seen your splits? Quicker every lap. Sums don't lie.",
+    "Next year I'm on that grid. This year I'm your crew. Both true.",
+    {"x": "You said grace at Grandma's table and nobody laughed. I'd have laughed.", "when": {"flag": "cay_grace"}},
+    {"x": "Grandma's got your picture on the cooler. Next to mine. Above mine.", "when": {"flag": "cay_camp_photo"}},
+    {"x": "Condo left us alone and Grandma's singing at the drum. Singing!", "when": {"flag": "cay_peace"}}
+   ],
+   "flat": [
+    "Sit. Two minutes. I've got litres in my head and nowhere to put them.",
+    "Glass water off the beach. Perfect for being fast. Go be fast.",
+    "Grandma wants to hear about your grandmother. Bring a photo next time.",
+    "I wrote your lap times next to mine. Yours are better. For now.",
+    "Bring Rory next time. Rory laughs at my jokes. Rory's polite.",
+    {"x": "Ski trailers all the way to the casuarinas. Best view on the island.", "at": "sevenmile"},
+    {"x": "Grandma saved you the chair with four legs. That's love, here.", "at": "camp"},
+    {"x": "Lean tank, so ride it smooth on the north side. Smooth is litres.", "when": {"flag": "cay_fuel_lean"}},
+    {"x": "Heavy tank, so don't fight it in the chop. Let it sit down and go.", "when": {"flag": "cay_fuel_safe"}}
+   ],
+   "down": [
+    "Bad day. I'd tell you, but you'd tell Grandma.",
+    "Sit with me. I'm thinking about money. I hate thinking about money.",
+    "Some yacht man tipped me in advice again. Advice!"
+   ],
+   "cold": [
+    "You know what you did. I'm still your crew. Just quieter.",
+    "I'm sore with you. Give me a lap or two.",
+    "Sums don't lie. You did, a bit.",
+    {"x": "Abernathy's errand, then the whole island on no sleep? Grandma can't hear this.", "when": {"flag": "cay_run"}}
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "marlon_c_fuel",
+   "ask": "Ask what a fuel runner does",
+   "st": 0,
+   "line": "Every ski on this beach drinks. I carry it, pour it, write down who had what.",
+   "opts": [
+    {"t": "Ask how much a ski drinks", "tone": "honest", "fx": {"t": 2}, "r": "\"Flat out? More than you'd like. Ask me again when I've got a pencil.\""},
+    {"t": "Offer to carry a can", "tone": "sweet", "fx": {"b": 3, "en": -5}, "r": "The can is heavier than it looks. Marlon pretends it isn't."},
+    {"t": "Ask if he ever gets to ride", "tone": "funny", "fx": {"b": 2}, "r": "\"Ride? I get to watch. I'm very good at watching.\""}
+   ]
+  },
+  {
+   "id": "marlon_c_yachts",
+   "ask": "Ask where he works when the race leaves",
+   "st": 1,
+   "line": "The big yachts. Polish the rail, carry bags, smile at men who call me the boy.",
+   "opts": [
+    {"t": "Ask how the tips are", "tone": "honest", "fx": {"t": 3}, "r": "\"Good. That's the worst part. Good enough to keep me.\""},
+    {"t": "Say he deserves better", "tone": "sweet", "fx": {"b": 3}},
+    {"t": "Make him laugh about it", "tone": "funny", "fx": {"b": 2, "t": 1}, "r": "You do a yacht owner's voice. Marlon does it better, and louder."}
+   ]
+  },
+  {
+   "id": "marlon_c_laps",
+   "ask": "Ask why he times every lap",
+   "st": 1,
+   "when": {"t": 55},
+   "line": "I've got a whole season planned on paper. Every round, every litre. No ski.",
+   "opts": [
+    {"t": "Ask to see the plan", "tone": "honest", "fx": {"t": 4}, "r": "Eleven pages in a folder with a coffee ring. He's costed it down to the plugs."},
+    {"t": "Tell him to start with one race", "tone": "bold", "fx": {"b": 3, "t": 2}, "r": "\"One race. One race. Okay. Say it again so I believe it.\""},
+    {"t": "Say the sums look good", "tone": "sweet", "fx": {"b": 3}}
+   ]
+  },
+  {
+   "id": "marlon_c_grandma",
+   "ask": "Ask what Verna told the condo",
+   "st": 2,
+   "when": {"t": 60},
+   "line": "She told them no. If she'd let me, I'd sign for her tomorrow. She won't.",
+   "opts": [
+    {"t": "Ask why he'd sign", "tone": "honest", "fx": {"t": 4}, "r": "\"She's sixty-eight and sleeping in a tent to make a point. I'd make it for her.\""},
+    {"t": "Say Verna knows her own mind", "tone": "honest", "fx": {"t": 2, "b": 1}, "r": "\"That's the problem. Nobody knows it better.\""},
+    {"t": "Keep it between you", "tone": "sweet", "fx": {"t": 5}, "r": "Marlon nods, then checks the drum, very fast, in case she heard."}
+   ]
+  },
+  {
+   "id": "marlon_c_you",
+   "ask": "Let him quiz you on the lap",
+   "st": 0,
+   "line": "North coast, wind on the nose, chop to your knees. Pinned or feathered? Quick!",
+   "opts": [
+    {"t": "\"Feathered.\"", "tone": "honest", "fx": {"b": 2, "t": 1}, "r": "\"Correct! Sums don't lie. Feathered is litres in the bank.\""},
+    {"t": "\"Pinned.\"", "tone": "bold", "fx": {"b": 3}, "r": "\"Wrong. But I like you. I'd have said pinned too.\""},
+    {"t": "Ask what he'd do", "tone": "sweet", "fx": {"b": 2, "t": 2}, "r": "Ten minutes, both hands, a drawing in the sand. He's thought about it a lot."}
+   ]
+  },
+  {
+   "id": "marlon_c_back",
+   "ask": "Bring him beef patties and say his sums were right",
+   "st": -1,
+   "line": "Gas-station patties. You remembered. Okay. Okay. Sit, they're hot.",
+   "opts": [
+    {"t": "Apologise properly", "tone": "honest", "cost": 3, "fx": {"t": 10, "b": 2}},
+    {"t": "Ask him to check your sums", "cost": 3, "fx": {"t": 6, "b": 1}, "r": "He finds two mistakes. He's delighted. You're forgiven, nearly."},
+    {"t": "Just eat with him", "tone": "sweet", "cost": 3, "fx": {"t": 5}}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Yeah? Then what? Don't skip the good bit.",
+    "Say it again, slower. I'm writing it down in my head.",
+    "Okay, okay, okay. Keep going."
+   ],
+   "flat": [
+    "Mm-hm. I'm pouring, not ignoring.",
+    "I hear you. Hold the funnel while you talk.",
+    "Go on. I can count and listen at once."
+   ],
+   "down": [
+    "Yeah. I know that one.",
+    "Say all of it. I won't tell Grandma.",
+    "Same, honestly. Same."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'm stealing that for the yacht crews. The owners won't get it.",
+    "Stop, I'll spill the fuel. Stop!",
+    "That's good. That's a podium joke."
+   ],
+   "flat": [
+    "Six out of ten. Seven with a plate.",
+    "Grandma would swat you with the fork for that one. I liked it.",
+    "I've heard worse. I've told worse."
+   ],
+   "down": [
+    "Funny. I'll laugh when my back stops hurting.",
+    "Save it. I'll need it later.",
+    "Nice try. Ask me after the cans."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "I ran into the sea in my good shoes! Worth it! Completely worth it!",
+   "First! Round the whole island! I was in the water before you'd stopped.",
+   "Grandma's crying, the cousins are crying. I'm not. Salt in my eyes."
+  ],
+  "pod": [
+   "Podium! I was at the water's edge screaming your splits at you.",
+   "Top three, round the whole island. I timed every checkpoint. Want them?",
+   "Podium, and the tank held. Sums don't lie!"
+  ],
+  "pts": [
+   "Points on a day like that. I'll do the sums later. They're good sums.",
+   "You got round. Half the beach didn't think you would. I did.",
+   "Points. Solid. I'd have taken points. Next year I will."
+  ],
+  "back": [
+   "Next year, me.",
+   "Back of the field, and I'd still swap with you. In a heartbeat.",
+   "The island won today. It wins a lot. We'll win it back."
+  ],
+  "dnf": [
+   "Winch is on the trailer already. Sit. I'll go get it.",
+   "First one to the trailer, that's me. Where did it stop?",
+   "Ski quit? I'm already backing the truck down. Breathe."
+  ],
+  "crash": [
+   "You're up? You're up! That was the wildest thing I've ever seen.",
+   "Don't scare me like that. Okay, it looked amazing. Still don't.",
+   "I ran the length of the beach. You're okay? Okay. My legs aren't."
+  ],
+  "ahead": {
+   "nico": {
+    "win": ["Nico came in after you and didn't even look up. Beautiful."],
+    "pod": ["Ahead of Nico! I timed the gap. Want the gap? It's a good gap."],
+    "pts": ["Ahead of Nico, at least. I'll tell Grandma that part first."],
+    "back": ["Behind most of them, ahead of Nico. I'll take it. You take it too."]
+   },
+   "camille": {
+    "win": ["Camille came in after you. Camille! On open sea! I've got the splits."],
+    "pod": ["You beat Camille on open sea. That's a story for the cousins."],
+    "pts": ["Ahead of Camille. On this water, that's something real."],
+    "back": ["Back of the pack and still ahead of Camille. Write that down."]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": ["Nico beat you. Nico's quick, but Nico drinks fuel like a yacht."],
+    "pts": ["Nico was faster today. I timed it. Not by much. Not by much at all."],
+    "back": ["Nico got round quicker. Next year I'll race Nico myself."],
+    "dnf": ["Nico finished. Doesn't matter. The trailer's here, I'm here."]
+   },
+   "camille": {
+    "pod": ["Camille had the better line on the north side. I saw the splits."],
+    "pts": ["Camille rode it smoother. Smooth is fast round here."],
+    "back": ["Camille was up front. Today. Ask me again next year."],
+    "dnf": ["Camille got round. You'll get round next time. I'll fuel you."]
+   }
+  },
+  "remote": {
+   "win": ["Heard you won! I'm telling every yacht crew I fuelled you once."],
+   "pod": ["Podium! I've added it to your splits page. You have a page."],
+   "pts": ["Points! Good. Sums say keep finishing. Keep finishing."],
+   "back": ["Rough one, huh. Next year, both of us. That's the plan."],
+   "dnf": ["Ski quit? I'd have had the winch there in four minutes. Just saying."],
+   "crash": ["Saw the clip. Call me, okay? Grandma's pretending she isn't worried."]
+  }
+ },
+ "beats": [
+  {
+   "id": "marlon_ride",
+   "leg": "R3",
+   "wd": 2,
+   "slot": "a",
+   "at": "sevenmile",
+   "title": "Ten minutes",
+   "label": "Marlon at the practice buoys",
+   "scene": [
+    {
+     "bg": "sevenmile",
+     "who": [["marlon", "up"]],
+     "shot": "Marlon jogs up the pale sand toward the camera in the afternoon, cap backwards, an old open-face helmet under one arm, practice buoys bobbing offshore.",
+     "say": [["marlon", "I've timed everybody's laps all week. Ten minutes. Let me time mine."]]
+    },
+    {
+     "bg": "sevenmile",
+     "who": [["rory", "cold"], ["marlon", "flat"]],
+     "shot": "Rory stands under a white canopy on the beach in the afternoon, arms folded, blank team tee, headlamp round the neck, Marlon hovering beside with his helmet.",
+     "say": [["rory", "No, boss. Not on the entry, not insured. Bin it and we've got no spare."]]
+    }
+   ],
+   "ch": [
+    {"t": "Let Marlon ride", "tone": "bold", "fx": {"b": 10, "tk": {"rory": -4}, "flag": "cay_marlon_rode"},
+     "r": "Rory doesn't speak to either of you for an hour. Then checks the pump twice.",
+     "then": [
+      {
+       "bg": "sevenmile",
+       "who": [["marlon", "up"]],
+       "shot": "Marlon wades out of the glassy shallows in the afternoon, helmet pushed up, grinning wide, arms raised, the practice buoys behind him.",
+       "say": [["marlon", "Fifty-one seconds a lap! Fifty-one! Somebody write it down before I faint!"]]
+      }
+     ]},
+    {"t": "Let him sit on it on the stand", "tone": "sweet", "fx": {"b": 3},
+     "r": "Twenty minutes of Marlon making engine noises. Rory allows it, barely."},
+    {"t": "Say no, kindly", "tone": "honest", "fx": {"b": -2, "tk": {"rory": 2}},
+     "r": "\"Rory's right. Sums don't lie.\" Marlon says it like it costs him."}
+   ]
+  },
+  {
+   "id": "cay_fuel",
+   "leg": "R3",
+   "wd": [3, 4],
+   "slot": "m",
+   "at": "sevenmile",
+   "hot": 2,
+   "title": "The fuel plan",
+   "label": "Marlon's fuel sums",
+   "scene": [
+    {
+     "bg": "sevenmile",
+     "who": [["marlon", "flat"]],
+     "shot": "Marlon kneels among red fuel cans under a white canopy in the morning, cap backwards, doing sums on his fingers, the sea glassy behind him.",
+     "say": [["marlon", "One lap of the whole island and no fuel stop. None. So: how thirsty are you?"]],
+     "v": [
+      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "I've ridden her. I know what she drinks flat out. Listen to me."]]},
+      {"when": {"flag": "cay_clive_vos"}, "say": [["marlon", "Saw you at the Lee Side with Abernathy. He tips in advice. Anyway. Fuel."]]}
+     ]
+    },
+    {
+     "bg": "sevenmile",
+     "who": [["marlon", "up"]],
+     "shot": "Marlon holds up one finger on each hand under the canopy in the morning, grinning toward the camera, fuel cans lined up on the sand.",
+     "say": [["marlon", "Brim it and carry the weight all the way round. Or run it light, ride smooth."]]
+    },
+    {
+     "bg": "sevenmile",
+     "who": [["marlon", "flat"]],
+     "shot": "Marlon taps the side of a red fuel can with his fuel-stained rag in the morning, serious for once, the start pontoon offshore behind him.",
+     "say": [["marlon", "A litre's three-quarters of a kilo. Twenty spare is fifteen kilos, every buoy."]]
+    }
+   ],
+   "ch": [
+    {"t": "Carry more", "tone": "honest", "fx": {"flag": "cay_fuel_safe", "edge": {"top": -0.005, "until": "R3"}, "b": 2},
+     "r": "Marlon nods. \"Heavy and home. Grandma's kind of plan. Don't tell her I said so.\""},
+    {"t": "Plan lean", "tone": "bold", "fx": {"flag": "cay_fuel_lean", "edge": {"top": 0.005, "until": "R3"}, "b": 3},
+     "r": "Marlon grins. \"Light and fast. Feather it on the north coast. Sums don't lie.\""}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": "cay_card_verna"},
+   "x": "A photo from Havasu: Marlon at your trailer with a fuel can in each hand.",
+   "card": {
+    "pic": "fuelcan",
+    "lines": [
+     "Marlon came to Havasu as pit help and timed every lap you rode.",
+     "He went home with a folder of splits and a plan for his own season."
+    ]
+   }
+  },
+  {
+   "x": "A clip from Seven Mile a year on: Marlon on the start line, on his own ski.",
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Marlon raced the Island Run the next year. He finished.",
+     "He texted you his splits before he'd taken his helmet off."
+    ]
+   }
+  }
+ ]
+}
