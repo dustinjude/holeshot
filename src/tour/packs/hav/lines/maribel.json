@@ -12,19 +12,19 @@
     "You know the rules. I know you know them."
    ],
    "down": [
-    "Not now. I'm working.",
+    "Can't you see I'm elbow-deep in a bilge?",
     "Whatever you're selling, I'm not on shift for it.",
     "Go on. I've got nothing for you today."
    ],
    "cold": [
     "I wrote you down. I write everybody down.",
-    "You lied at my station. People don't do that twice.",
+    "I'm polite to everybody in this line. You're in this line.",
     "Hull. Drain plug. Trailer. Then you're gone."
    ]
   },
   "0": {
    "up": [
-    "Morning, boss! Drain plug out? Good. We'll get along.",
+    "Hey, boss! Drain plug out? Good. We'll get along.",
     "New hull on my lake. Let's see how clean you keep it.",
     "Welcome to Havasu. Everything that floats comes through me."
    ],
@@ -32,7 +32,7 @@
     "Registration, launch history, last water you were on. In that order.",
     "Clean, drain, dry. Say it with me. Nobody ever does.",
     "Hold up, boss. Inspection first, small talk after.",
-    {"x": "Pull up to the cone. No, the other cone. Thank you.", "at": "decon"}
+    {"x": "Pull up to the cone. All the way. Your trailer won't break.", "at": "decon"}
    ],
    "down": [
     "Long line today. Everybody wants to be first.",
@@ -40,7 +40,7 @@
     "Sorry, boss. It's been a day of people who argue."
    ],
    "cold": [
-    "That puddle in your hull is a federal conversation. Let's not.",
+    "That puddle in your hull is a long conversation. Let's not have it.",
     "I don't care who sponsors you. Drain plug.",
     "You can wait in line like the bass boats."
    ]
@@ -64,9 +64,9 @@
     "Rough shift. People think rules are for other people."
    ],
    "cold": [
-    "Still sore from the first day. You argued with my clipboard.",
+    "Clipboard's up, boss. That's not a good sign for you.",
     "I'll talk. Doesn't mean I'm happy to.",
-    "Say what you came to say, boss.",
+    "Talk while I work. I'm not stopping for it.",
     {"x": "You argued with me over a puddle. I remember puddles.", "when": {"flag": "hav_argued"}}
    ]
   },
@@ -74,51 +74,51 @@
    "up": [
     "There's my clean hull! Sit. I've got cold water and opinions.",
     "You're all right, you know. For somebody who drives in circles.",
-    "Hey, you! I saved you the shade under the awning.",
+    "Hey, you! Take the cone in the shade. That's the good cone.",
     {"x": "I watched your practice from the line. You're tidy in the turns.", "at": "decon"}
    ],
    "flat": [
     "Forty thousand boats, and I remember the ones that said thank you.",
     "The lake's my house. I'm just checking boots at the door.",
     "Grab a bucket, sit. My break's eleven minutes. I count those too.",
-    {"x": "You saw that envelope coming, too. I can tell.", "when": {"flag": "hav_reg"}}
+    {"x": "Those Florida numbers came through again. I wrote them down again.", "when": {"flag": "hav_reg"}}
    ],
    "down": [
     "Some days it's a lot of hulls and not a lot of thanks.",
     "My feet hurt. That's the whole report.",
-    "Sit with me. Don't say anything about the river."
+    "Pull up a cone. And don't ask me about the river level."
    ],
    "cold": [
-    "I thought better of you. I'm still deciding.",
+    "I thought better of you. I'm checking my notes.",
     "I don't wave anybody through. Not even people I like.",
     "Be straight with me. It's the only thing I ask of anybody.",
-    {"x": "You looked at that hose and said nothing. I wrote that down too.", "when": {"flag": "hav_hose_cover"}}
+    {"x": "You covered for the man with the hose. I wrote that down too.", "when": {"flag": "hav_hose_cover"}}
    ]
   },
   "3": {
    "up": [
     "There you are! The cleanest hull on the lake, and I'd know.",
-    "You're my favourite part of the week. Don't tell the bass boats.",
+    "You're my favourite part of the week. The mussels come second.",
     "Hey, boss. No. Not boss. You're past boss now.",
     "Come here. I brought tamales. My aunt made too many on purpose.",
     "You made my whole line laugh this morning. They never laugh.",
     {"x": "You told the truth on that wash bay. Nobody makes that easy.", "when": {"flag": "hav_hose_told"}}
    ],
    "flat": [
-    "Sit. My break's eleven minutes and they're yours.",
+    "Sit. My break's yours. It's short, so talk fast.",
     "I grew up on this water. I'm glad you're on it this week.",
     "Next year, come through my line first. I'll pretend I don't know you.",
-    "Every hull's a story. Yours is a good one.",
-    "Forty thousand boats and I'd still pick yours out of the line.",
-    {"x": "The steam's free and so am I, for ten minutes.", "at": "decon"}
+    "Every hull's got a story. Most of them are about a puddle.",
+    "I'd know your trailer from the far end of the line. By the hitch.",
+    {"x": "Stand upwind of the steam. Rookies never do. You're not a rookie.", "at": "decon"}
    ],
    "down": [
     "Bad day, and you're the first good thing in it.",
     "The river's lower again. Sit with me while I hate that.",
-    "I'm tired, friend. Talk to me about anything but boats."
+    "I'm tired. Talk to me about anything but boats."
    ],
    "cold": [
-    "I like you. That's why this one stings.",
+    "You were my clean hull. Don't make me take that back.",
     "I'd have backed you on anything. Remember that.",
     "Don't make me write you down. I'd hate it."
    ]
@@ -142,7 +142,7 @@
    "st": 1,
    "line": "My dad's bait shop below the dam. I could read a current before I could read.",
    "opts": [
-    {"t": "Ask if the shop's still there", "tone": "honest", "fx": {"t": 5, "b": 2}, "r": "\"Gone. The river's lower now than the sign was tall.\""},
+    {"t": "Ask if the shop's still there", "tone": "honest", "fx": {"t": 5, "b": 2}, "r": "\"Gone. It's a phone store now. Dad drives the long way round.\""},
     {"t": "Ask what the river taught her", "tone": "sweet", "fx": {"b": 4}, "r": "\"It doesn't care what you meant. Only what you did. Same as me.\""},
     {"t": "\"Bait shop to badge. Nice.\"", "tone": "cool", "fx": {"b": 1}, "r": "\"There's no badge, boss. Just a hat.\""}
    ]
@@ -178,29 +178,29 @@
     "I'm writing that down. Not really. Maybe."
    ],
    "flat": [
-    "Mm. Go on, boss.",
+    "Go on. The trailer's not going anywhere.",
     "I'm listening. I'm also checking this drain plug.",
-    "Okay. Then what?"
+    "And? Don't stop there, boss."
    ],
    "down": [
     "That's hard. Sit in the shade a minute.",
-    "I hear you. The lake hears you too.",
-    "Ay. Come here. Water first."
+    "That's a lot to haul. Unhitch it here a minute.",
+    "Come here. Water first. Then the rest."
    ]
   },
   "joke": {
    "up": [
-    "Ha! That's going on the break-room whiteboard.",
+    "Good one. That's going in my report, under 'other.'",
     "Okay, you're funny. Don't let it go to your hull.",
-    "Stop. I'm on the clock. Okay, one more."
+    "I'm on the clock. Fine. One more."
    ],
    "flat": [
-    "That's a passing grade. Barely.",
-    "Funny. I'll laugh when the line's shorter.",
-    "Cute, boss."
+    "Mm. I've heard that one from a bass boat.",
+    "The line's too long for that one, boss.",
+    "Cute, boss. Next."
    ],
    "down": [
-    "Not today. Tomorrow I'll laugh twice.",
+    "Ask me again when the floodlights go off.",
     "Save it for when I'm off shift.",
     "Nice try. Thank you for trying."
    ]
@@ -218,23 +218,23 @@
    "The bass boats are jealous. They'll get over it."
   ],
   "pts": [
-   "Solid. You finished, you're dry, you're fine.",
+   "Middle of the pack, top of my list. Different lists.",
    "Good enough for the lake. Better than most.",
    "Points are points. Go eat something."
   ],
   "back": [
-   "Can't talk, boss. Forty hulls in line. Next one's yours.",
+   "Can't talk, boss. Forty trailers in line, and the sun isn't waiting.",
    "Saw it from the line. Didn't stop working. Sorry.",
-   "Back of the pack still comes through my station. Head up."
+   "Head up, boss. I'd wave, but I've got a hull in my hands."
   ],
   "dnf": [
-   "I heard the rescue call from the wash bay. Are you okay?",
-   "Hulls break. People matter. Are you all right?",
-   "I saw the boat go out. I stopped the whole line."
+   "Heard the rescue call from the wash bay. Had my gloves off before I knew it.",
+   "Hulls break. That's a parts problem. You're not a parts problem.",
+   "Your ski comes through my wash like everybody's. You, come sit in the shade."
   ],
   "crash": [
    "I stopped my line when I heard the call. I never stop my line.",
-   "Sit down. You're shaking. That's allowed.",
+   "You're shaking. That's allowed. Sit on my cooler till it stops.",
    "I've pulled people out of this river. Let me look at you."
   ]
  },
@@ -257,18 +257,18 @@
     {
      "bg": "decon",
      "who": [["maribel", "cold"]],
-     "shot": "Maribel crouches at the stern of a race ski on its trailer, two fingers at the open hull drain, a thin trickle of water running onto the asphalt, morning.",
+     "shot": "Maribel crouches by a trailer wheel at the inspection line in morning sun, holding up two fingers glistening with a drip of water, clipboard under her arm.",
      "say": [["maribel", "Clean, drain, dry, boss. You've got a puddle of Miami in here."]]
     },
     {
      "bg": "decon",
      "who": [["maribel", "flat"], ["rory", "flat"]],
-     "shot": "Maribel points a steaming hose wand at the trailer in the hot-water wash bay, morning sun, Rory beside her with arms folded, unconvinced.",
+     "shot": "Maribel holds a steaming hose wand in the hot-water wash bay in morning sun, Rory beside her with arms folded, unconvinced.",
      "say": [["maribel", "Hot-water wash is free. Takes an hour. Or you tell me why it shouldn't."]]
     }
    ],
    "ch": [
-    {"t": "Take the hot-water wash", "tone": "honest", "fx": {"flag": "hav_wash", "b": 4, "en": -5}, "r": "An hour in the steam. Maribel talks mussels the whole time. You learn things."},
+    {"t": "Take the hot-water wash", "tone": "honest", "fx": {"flag": "hav_wash", "b": 4, "en": -5}, "r": "An hour in the steam. By the end you could pick a quagga out of a lineup."},
     {"t": "Argue", "tone": "bold", "fx": {"flag": "hav_argued", "lheat": 5, "t": -4}, "r": "Maribel writes your registration on her clipboard, slowly. Then she washes it anyway."}
    ]
   },
@@ -284,13 +284,13 @@
     {
      "bg": "decon",
      "who": [["maribel", "down"]],
-     "shot": "Maribel sits on an upturned bucket by the empty wash bay at dusk, sun hat in her lap, braid over one shoulder, floodlights just coming on.",
+     "shot": "Maribel sits on an upturned bucket by the empty wash bay at night under the floodlights, sun hat in her lap, braid over one shoulder.",
      "cap": "End of shift. Maribel sits on a bucket and doesn't get up."
     },
     {
      "bg": "decon",
      "who": [["maribel", "flat"]],
-     "shot": "Maribel holds up a small worn pocket notebook toward the camera by the wash bay at dusk, closed, with a dry half-smile.",
+     "shot": "Maribel holds up a small worn pocket notebook toward the camera by the floodlit wash bay at night, closed, with a dry half-smile.",
      "say": [["maribel", "Last year a man offered me an envelope. I wrote down his registration instead."]]
     }
    ],
@@ -309,7 +309,7 @@
    "at": "decon",
    "var": "hav_flag",
    "pri": 1,
-   "when": {"rposx": {"camille": 2}},
+   "when": {"crownp": {"camille": 1}},
    "title": "The hosed hull",
    "scene": [
     {
@@ -317,14 +317,14 @@
      "light": "night",
      "who": [["maribel", "cold"]],
      "shot": "Maribel under floodlights at the wash bay at night beside a silver-and-petrol race ski on its trailer, water pooled under the hull, clipboard raised.",
-     "cap": "Floodlights on the wash bay. Camille's ski on its trailer, water running out."
+     "cap": "Camille's ski, draining. An hour ago you saw Boyd's man at it with a hose."
     },
     {
      "bg": "decon",
      "light": "night",
      "who": [["camille", "cold"]],
      "shot": "Camille in a navy blazer stands under the floodlights at night, arms crossed, staring at the dripping ski on its trailer, jaw tight.",
-     "say": [["camille", "Fail inspection, miss the final. Somebody knew that. Somebody with a hose."]]
+     "say": [["camille", "Dry at six. Now it fails, the night before qualifying. Who had the hose?"]]
     },
     {
      "bg": "decon",
@@ -339,7 +339,7 @@
     }
    ],
    "ch": [
-    {"t": "Tell her: Boyd's man, with a hose", "tone": "honest", "fx": {"flag": "hav_hose_told", "card": "hav_card_hose", "b": 6, "respect": {"camille": 10}}, "r": "Maribel writes it word for word. Behind her, Camille hears every one."},
+    {"t": "Tell her: Boyd's man, with a hose", "tone": "honest", "fx": {"flag": "hav_hose_told", "card": "hav_card_hose", "b": 6, "respect": {"camille": 10}}, "r": "Maribel writes it word for word. Camille, a step behind, hears every one."},
     {"t": "Cover for Boyd's man", "tone": "cool", "fx": {"flag": "hav_hose_cover", "t": -10}, "r": "Maribel looks at you a long time. Then she writes something down anyway."},
     {"t": "\"Nothing.\"", "fx": {"t": -3}}
    ]
@@ -359,14 +359,14 @@
      "light": "night",
      "who": [["maribel", "cold"]],
      "shot": "Maribel under floodlights at the wash bay at night beside a crimson-and-chrome race ski on its trailer, water pooled under the hull, clipboard raised.",
-     "cap": "Floodlights on the wash bay. Nico's ski on its trailer, water running out."
+     "cap": "Nico's ski, draining. An hour ago you saw Boyd's man at it with a hose."
     },
     {
      "bg": "decon",
      "light": "night",
      "who": [["nico", "cold"]],
      "shot": "Nico Altamar in a printed silk shirt stands under the floodlights at night, hands on hips, glaring at the dripping crimson ski, no grin at all.",
-     "say": [["nico", "Somebody watered my ski like a houseplant. Tell me you saw who, Plate."]]
+     "say": [["nico", "Somebody watered my ski like a houseplant. You were right there. Who?"]]
     },
     {
      "bg": "decon",
@@ -381,7 +381,7 @@
     }
    ],
    "ch": [
-    {"t": "Tell her: Boyd's man, with a hose", "tone": "honest", "fx": {"flag": "hav_hose_told", "card": "hav_card_hose", "b": 6, "respect": {"nico": 10}}, "r": "Maribel writes it word for word. Behind her, Nico hears every one."},
+    {"t": "Tell her: Boyd's man, with a hose", "tone": "honest", "fx": {"flag": "hav_hose_told", "card": "hav_card_hose", "b": 6, "respect": {"nico": 10}}, "r": "Maribel writes it word for word. Nico, a step behind, hears every one."},
     {"t": "Cover for Boyd's man", "tone": "cool", "fx": {"flag": "hav_hose_cover", "t": -10}, "r": "Maribel looks at you a long time. Then she writes something down anyway."},
     {"t": "\"Nothing.\"", "fx": {"t": -3}}
    ]

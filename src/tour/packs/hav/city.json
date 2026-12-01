@@ -334,7 +334,9 @@
   ]
  },
  "lang": {
-  "safe": [],
+  "safe": [
+   "ma'am"
+  ],
   "check": true
  }
 }
