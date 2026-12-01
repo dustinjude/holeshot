@@ -138,6 +138,13 @@ const WHEN={
   // Added 1 Dec 2026 (tech 2.7): at least n dates played with each person named ({ari:3}). dc counts every date played;
   // an older save has only dv, the distinct dates seen, which is a floor.
   dates:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&Math.max(p.dc||0,arr(p.dv).length)>=n}),
+  // Added 1 Dec 2026 (tech 2.7): you have fitted a part (an id from rules.parts, or a list: any of them), or none of them;
+  // your ski is impounded right now (law.js sets S.impound at a pinch; it ends with the leg).
+  part:v=>arr(v).some(x=>S.parts.includes(x)), nopart:v=>!arr(v).some(x=>S.parts.includes(x)),
+  impound:v=>!!S.impound===v,
+  // Added 1 Dec 2026 (tech 2.7): at least n chats had with each person named ({marlo:2}); a chat plays once, so p.cs (the
+  // chats had) is the count.
+  chats:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&arr(p.cs).length>=n}),
   // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
   // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
   // leakd: a love secret has leaked. true or false for any; a person id for a secret involving that person (whoever it
@@ -280,8 +287,13 @@ const FX={
 function fxDo(k,fx){
   if(!fx)return;
   if(P[k])meet(k);
-  for(const c in fx){const f=FX[c];if(f)f(fx[c],k,P[k]?pp(k):null);else note("Unknown effect "+c);if(S.over)return}
+  // Effects that give (card, part, keep, flag and the rest) apply before effects that start something (run, ride, show,
+  // cue), whatever order the keys are written in, so what was given is in hand when it starts: tamsin_lights'
+  // card:"hav_card_lights" is held when run:"hav_r_bag" builds its tiles. Otherwise the written order holds.
+  const keys=Object.keys(fx),last=keys.filter(c=>FX_LAST.has(c));
+  for(const c of [...keys.filter(c=>!FX_LAST.has(c)),...last]){const f=FX[c];if(f)f(fx[c],k,P[k]?pp(k):null);else note("Unknown effect "+c);if(S.over)return}
 }
+const FX_LAST=new Set(["run","ride","show","cue"]);
 
 // ---------- choices ----------
 // A written choice as a dialog button: [label, what it does, disabled], or null when it is a ♥ choice that cannot be
@@ -305,6 +317,8 @@ function choiceOf(k,c,title,after,pre){
   // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
   // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
   if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
+  // A shop choice that gives a part you have already fitted (fx.part) is hidden: buying it again would do nothing.
+  if(c.fx&&typeof c.fx.part==="string"&&S.parts.includes(c.fx.part))return null;
   const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
   return [lab,()=>{
     // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
@@ -408,7 +422,12 @@ function beatPick(list,o={}){
 // what may change before then.
 const fixedBeat=(legId,wd,s,stat)=>beatPick(FIXED[legId+"|"+wd+"|"+s]||[],{stat})[0]||null;
 // A host's live parts: their panels are spliced in after the host's and their choices (up to two each) join the host's set.
+// A var group's members share their name's parts.
 const partsOf=b=>[...(PARTS[b.id]||[]),...(b.var&&b.var!==b.id?PARTS[b.var]||[]:[])].filter(x=>!seenB(x)&&whenOk(x.k,x.when));
+// One level of nesting: a part (or a hub conversation) may host parts of its own. A host's scene is each live part followed
+// by that part's live parts; a part played as a hub conversation brings its own. A nested part plays only inside its
+// parent part, so never when the parent did not, and never on its own (cueChain and EV.beat refuse any beat with in).
+const sceneParts=b=>b.hub?[]:partsOf(b).flatMap(x=>b.in?[x]:[x,...partsOf(x)]);
 // Plays a beat as a cutscene. o.done ends a fixed item; o.free means it uses no slot (a beat that came to you); otherwise
 // it uses the slot it was played in. The beat (its parts, and its var group) is marked seen once a choice is made.
 function playBeat(b,o={}){
@@ -417,7 +436,7 @@ function playBeat(b,o={}){
   // passing, or a fixed item's done): no slot, recap or call comes between (the finale: hav_res cues hav_shore, which cues
   // enddock). pend0 is what was waiting before, so only this beat's own cues are taken.
   const pend0=new Set(S.pend);
-  const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=b.hub?[]:partsOf(b);
+  const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=sceneParts(b);
   if(k)meet(k);
   const used=()=>{if(o.key&&S.bt[o.key]==null){S.bt[o.key]={d:S.dn,l:S.leg};S.owed={key:o.key,n:0,sleep:0}}
     if(S.bt[b.id]!=null&&seenB(b))return;markB(b.id);for(const x of parts)markB(x.id);
