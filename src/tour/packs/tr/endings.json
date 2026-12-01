@@ -436,7 +436,10 @@
    "pri": 6,
    "k": "boyd",
    "when": {
-    "side": "boyd",
+    "side": [
+     "boyd",
+     "default"
+    ],
     "noflag": "tr_boyd_fell"
    },
    "title": "Noche Buena",
@@ -1001,7 +1004,10 @@
    "id": "tr_next_boyd",
    "k": "boyd",
    "when": {
-    "side": "boyd",
+    "side": [
+     "boyd",
+     "default"
+    ],
     "noflag": "tr_boyd_fell"
    },
    "text": "Doha's in eleven weeks. Your ski ships Monday. I'm paying. You know why.",

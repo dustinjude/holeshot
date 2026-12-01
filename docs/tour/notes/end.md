@@ -42,16 +42,14 @@ Boyd (Owned) · Marisa (`tr_northwake`, not dropped after `camille_defied`) · L
 
 - The `wait` and `alone` shape; no ♥ gates in the dock.
 - `endings` may name people of any pack; flags set in `alone` count for reads in `noche`.
-- `tr_side_default` sets the side to `boyd`, so `side: "boyd"` covers both.
+- Sides use the short ids (`brito`, `kerr`, `boyd`, `teo`, `none`, `default`); Boyd's terms read `side: ["boyd", "default"]`. `tr_gone` is an engine flag (side none, the bag kept).
 - The bag run's outcome: Havasu adds `hav_bag_made`, `hav_bag_lost`, `hav_bag_gone`, `hav_bag_pinched` to `hav_r_bag`'s
   fx (the head writer passes it on).
 
 ## Open
 
-1. `tr_gone`, a code flag for Gone (side none, the bag kept), asked of the engine: until it is in, `--complete` reports
-   FLAGREAD on it, and on the `hav_bag_*` flags until Havasu writes them.
-2. **Side spelling (not mine).** Miami's boyd, brito, rafael, vos and yoyi files read `side: "tr_side_boyd"` and the like;
-   `S.side` holds `boyd`, `brito`, `kerr`, `teo` or `none`. Those conditions never match.
+1. Until the engine's and Havasu's changes land, `--complete` reports FLAGREAD on `tr_gone` and `hav_bag_*`.
+2. **Side spelling:** settled on the short form; Miami is fixing its reads and sets.
 3. **Others' cards that crowd the frame (not mine):** Chela's visiting-day card reads `case: 40` and can play when you're
    not Pinched; Boyd's Owned card quotes a first text that `tr_next_boyd` now sends; Teo's card has a rookie who can't
    afford freight, which the bible gives to the last panel.
