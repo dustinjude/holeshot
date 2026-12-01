@@ -297,11 +297,11 @@ const CITY=window.CITY={
 //@music (K6)
 //@sponsor (K6)
 //@tap (K6)
-//@cut (K4)
-//@ui (K4)
-//@phone (K4)
-//@map (K4)
-//@kinds (K4)
+//@cut
+//@ui
+//@phone
+//@map
+//@kinds
 //@photo (P3)
 //@create (K7)
 //@open (K7)

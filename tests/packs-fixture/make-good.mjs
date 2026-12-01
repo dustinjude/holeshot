@@ -35,7 +35,9 @@ put('tour.json', {
   legs: [
     {id: 'L0', c: 'mia', from: '2026-11-01', days: 5, kind: 'home', week: 'miami', depart: {wd: 5, slot: 'a'}, next: 'R1', gap: 'Seventeen days.'},
     {id: 'R1', c: 'kel', from: '2026-11-23', days: 7, kind: 'race', stop: 0, week: 'std', heat: 'none', freight: 5200, rental: 3400,
-      lodge: ['crewmotel', 'teamhotel', 'niceplace'], gap: 'Three weeks.', crew: ['marin']}],
+      lodge: ['crewmotel', 'teamhotel', 'niceplace'], gap: 'Three weeks.', crew: ['marin'], next: 'L2'},
+    // Back in Miami after Kelso: a town's postcard text (noa_t_postcard) arrives here, after Kelso's pack is gone.
+    {id: 'L2', c: 'mia', from: '2026-12-21', days: 5, kind: 'home', week: 'miami'}],
   weeks: {
     std: {'1m': '!arrive', '1a': 'ride', '2m': 'dawn', '3a': '!turn', '4a': '!duel', '4n': '!twist', '5m': 'meeting', '5a': 'quali', '5e': 'hosp',
       '5n': '!set', '6m': 'pre', '6a': 'moto1', '6e': 'press', '7m': 'morning', '7a': 'moto2', '7e': '!resolve'},
@@ -83,11 +85,16 @@ put('tr/people.json', {
     know: ['Grew up in a boatyard.', 'Owes money.', 'Wants a shop.'], cold: 'Quiet.', mood: {up: 'Grinning.', flat: 'Busy.', down: 'Worried.', cold: 'Flat.'},
     look: 'broad shoulders, brown skin, a grey beard, oil on the hands', wear: {usual: 'a work shirt and shorts'},
     sched: [['box', 7, 20, {leg: 'abroad'}], ['@shop', 7, 20, {}], ['crewmotel', 20, 24, {}]]},
-  teo: {n: 'Teo', full: 'Teo Barros', age: 50, g: 'he', rom: 0, dz: 'cold', role: 'freight forwarder', v: 'Warm and sorry and always prepared.',
+  teo: {n: 'Teo', full: 'Teo Barros', age: 50, g: 'he', rom: 0, tour: true, dz: 'cold', role: 'freight forwarder', v: 'Warm and sorry and always prepared.',
     know: ['Ships everyone.', 'Works for the book.', 'Keeps a list.'], cold: 'Smiles anyway.', mood: {up: 'Charming.', flat: 'Polite.', down: 'Patient.', cold: 'Smooth.'},
     look: 'a neat grey beard, olive skin, rimless glasses', wear: {usual: 'a linen suit with no tie'},
     sched: [['teamhotel', 18, 24, {leg: 'road'}], ['@pits', 8, 18, {leg: 'road'}]]}});
 const vela = base('vela', true);
+// The race seams' text (race.js plays it over the seam's own picture).
+vela.seam = {grid: [{x: 'Vela does not look across.', when: {grudge: {vela: 5}}}, {x: 'Vela checks the lanyard twice.'}],
+  scrum: [{x: 'Vela takes the first question.'}],
+  press: [{id: 'vela_press_1', say: [['vela', 'Ask me about the water.']], ch: [{t: 'The water was fair', fx: {respect: {vela: 1}}}, {t: 'Ask about the last lap', fx: {}}]}],
+  luck: {when: {sp: 40}, say: [['vela', 'For luck?']], ch: [{t: 'For luck', heart: true, fx: {sp: 3}}, {t: 'Not here', fx: {}}]}};
 const dark = {id: 'vela_dark', leg: 'R1', wd: 6, slot: 'n', at: 'teamhotel', arc: 'dark', label: 'The hotel bar',
   scene: [P('teamhotel', [['vela', 'down']], 'Vela alone at a hotel table at night, an ice pack on the lower back.', {cap: 'Vela does not look up.'})],
   ch: [{t: 'Sit with Vela', fx: {b: 3}}, {t: 'Leave it', fx: {}}]};
@@ -144,7 +151,7 @@ put('mia/people.json', {
     look: {m: 'tanned skin, dark curls, a quick smile', w: 'tanned skin, dark curls tied back, a quick smile'},
     wear: {usual: 'a faded work shirt and cargo shorts', off: 'a white linen shirt'},
     wait: {leg: 'R1', sp: 30, taken: 'someone from the marina', unless: {flag: 'mia_marin_deal', noflag: 'mia_vale_breach'}},
-    refs: ['refs/marin-face.jpg', 'refs/marin-34.jpg', 'refs/marin-body.jpg'],
+    refs: ['refs/marin-face.jpg', 'refs/marin-34.jpg'],
     sched: [['kel:cafe', 18, 22, {leg: ['R1']}], ['bay7', 8, 18, {}], ['club', 18, 26, {}]]}});
 const M = base('marin', true);
 const mb = (id, wd, slot, at, shot, cap, extra = {}) => ({id, leg: 'L0', wd, slot, at, label: 'Marin', scene: [P(at, [['marin', 'flat']], shot, {cap})],
@@ -286,7 +293,9 @@ N.beats = [
     ch: [{t: 'Promise', fx: {sp: 2}}, {t: 'Say nothing', fx: {}}]}];
 N.dates = [{id: 'noa_d_cafe', plan: 'kel_cafe', scene: [P('cafe', [['noa', 'up']], 'Noa laughs across a cafe table under lanterns, evening.', {cap: 'Dinner by the water.'})],
   ch: [{t: 'Talk about hulls', tone: 'honest', fx: {sp: 4}}, {t: 'Talk about racing', fx: {sp: 1}}]}];
-N.texts = [{id: 'noa_t_clean', text: 'Clean ride.', opts: [{t: 'Thank you', fx: {cx: 1}}]}];
+N.texts = [{id: 'noa_t_clean', text: 'Clean ride.', opts: [{t: 'Thank you', fx: {cx: 1}}]},
+  // A postcard: a town text on a later leg, carried into epi.json; its when reads flags only.
+  {id: 'noa_t_postcard', leg: 'L2', when: {flag: 'kel_teo_help'}, text: 'A postcard from the quay. The water misses you.', opts: [{t: 'Write back', fx: {b: 2}}, {t: 'Keep it', fx: {}}]}];
 N.dock = [P('kel:quay', [['noa', 'up']], 'Noa at the end of a stone quay at dusk, a sketchbook under one arm.', {cap: 'You came.'})];
 N.follow = {greet: {up: ['Another town, same water.'], flat: ['Morning.'], down: ['Long day.'], cold: ['Not now.']},
   chats: [{id: 'noa_f_road', ask: 'Ask about the road', line: 'I like hotels more than I thought.', opts: [{t: 'Laugh', fx: {b: 1}}]},

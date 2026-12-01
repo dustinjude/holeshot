@@ -96,6 +96,22 @@ check(!K.some(k => wordRe(REALPEOPLE, '').test(P(k))), 'no prompt names a real r
 const tamper = (f, name) => { const src = loadDir(cb.cat, {refsRoot: join(ROOT, 'netlify/lib')}); const pk = src.files.doh; const k = Object.keys(pk).find(k => pk[k].t === 'panel'); pk[k] = {...pk[k], shot: f(pk[k].shot)}; try { tourArt(src); return null; } catch (e) { return e.message; } };
 const e1 = tamper(s => s + ' A sultry look.'), e2 = tamper(s => s + ' Garrett waves.'), e3 = tamper(s => s + ' A wet-look sheen.');
 check(/PROMPTBAN/.test(e1 || '') && /REALPEOPLE/.test(e2 || '') && /PROMPTBAN/.test(e3 || ''), 'loading a catalog with a PROMPTBAN word or a real rider in a shot throws');
+// wear.byLeg: a kit's dress and a panel's dress (by person) replace the anchor's wear in the prompt, and nothing else's.
+{
+  const src = loadDir(cb.cat, {refsRoot: join(ROOT, 'netlify/lib')});
+  let kk = null, pk = null;
+  for (const [c, specs] of Object.entries(src.files)) for (const [k, s] of Object.entries(specs)) {
+    if (!kk && s.t === 'kit' && !s.edit && s.wear === 'usual' && s.refs?.length) kk = [c, k];
+    if (!pk && s.t === 'panel' && s.refs?.length) pk = [c, k];
+  }
+  src.files[kk[0]][kk[1]] = {...src.files[kk[0]][kk[1]], dress: 'a yellow test raincoat'};
+  const who = src.files[pk[0]][pk[1]].refs[0][0];
+  src.files[pk[0]][pk[1]] = {...src.files[pk[0]][pk[1]], dress: {[who]: 'a green test raincoat'}};
+  const TD = tourArt(src);
+  const diff = Object.keys(T.CATALOG).filter(k => TD.CATALOG[k]?.p !== T.CATALOG[k].p);
+  check(/wearing a yellow test raincoat/.test(TD.CATALOG[kk[1]].p) && /wearing a green test raincoat/.test(TD.CATALOG[pk[1]].p) && diff.sort().join() === [kk[1], pk[1]].sort().join(),
+    'a kit\'s and a panel\'s dress (wear.byLeg) dress them in the prompt, and change no other prompt');
+}
 
 const guard = idx.look.guard;
 const anchors = K.filter(k => kind(k) === 'anchor');
@@ -191,7 +207,7 @@ console.log('Reference renders');
   const [vale, nour, valeM] = g.calls;
   check(vale.refs.length === 2 && ['vale-face.jpg', 'vale-34.jpg'].every((f, i) => Buffer.from(vale.refs[i].data).equals(file(f)) && vale.refs[i].type === 'image/jpeg') && !vale.base,
     'Vale\'s woman anchor is sent her face and three-quarter renders, not the full body');
-  check(nour.refs.length === 3 && ['nour-face.jpg', 'nour-34.jpg', 'nour-body.jpg'].every((f, i) => Buffer.from(nour.refs[i].data).equals(file(f))), 'Nour\'s woman anchor is sent all three renders');
+  check(nour.refs.length === 2 && ['nour-face.jpg', 'nour-34.jpg'].every((f, i) => Buffer.from(nour.refs[i].data).equals(file(f))), 'Nour\'s woman anchor is sent her face and three-quarter renders, not the full body');
   check(!valeM.refs && !valeM.base && /renders of this same invented person/.test(vale.spec.p) && !/render/.test(valeM.spec.p), 'the man casting is made from words alone');
   // the renders are in the tag: a changed render makes a new picture
   const alt = join(TMP, 'refs2'); cpSync(join(ROOT, 'netlify/lib/refs'), join(alt, 'refs'), {recursive: true});
@@ -303,7 +319,7 @@ console.log('Words never change a picture (good fixture)');
   check(!!k0 && k0 === k1, 'changing a panel\'s caption or speaker leaves its key unchanged: ' + k0);
   check(!!k2 && k2 !== k0, 'changing its shot changes the key');
   const G = build(join(a, 'packs'), 'goodcat'), TG = tourArt(loadDir(G.cat, {refsRoot: a}));
-  check(Object.keys(TG.CATALOG).length === Object.values(readJSON(join(G.cat, 'index.json')).packs).reduce((s, p) => s + p.count + p.lazy, 0) && !Object.keys(TG.skipped).length && TG.CATALOG['mia-marin-w-flat']?.imgs?.length === 3,
+  check(Object.keys(TG.CATALOG).length === Object.values(readJSON(join(G.cat, 'index.json')).packs).reduce((s, p) => s + p.count + p.lazy, 0) && !Object.keys(TG.skipped).length && TG.CATALOG['mia-marin-w-flat']?.imgs?.length === 2,
     'the good fixture loads whole, and its two-casting anchor with renders keeps them');
 }
 

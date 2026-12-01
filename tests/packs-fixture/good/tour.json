@@ -57,7 +57,16 @@
    "gap": "Three weeks.",
    "crew": [
     "marin"
-   ]
+   ],
+   "next": "L2"
+  },
+  {
+   "id": "L2",
+   "c": "mia",
+   "from": "2026-12-21",
+   "days": 5,
+   "kind": "home",
+   "week": "miami"
   }
  ],
  "weeks": {
