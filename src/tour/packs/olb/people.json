@@ -1,0 +1,410 @@
+{
+ "efisio": {
+  "n": "Efisio",
+  "full": "Efisio Mura",
+  "age": 28,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "mussel farmer on his grandfather's concession and support-class rider",
+  "v": "Shy, proud, dry; few words and all of them exact; Sardinian first, then Italian, then European, then a rider; says Ajò when it is time to go.",
+  "know": [
+   "The mussel farm is his grandfather's concession in the old harbour. He has worked it since he was fifteen.",
+   "The ferries' wakes break his lines three times a summer, and nobody ever pays for them.",
+   "He turned down a factory ride in the north because the mussels can't wait, and he has never said that out loud."
+  ],
+  "cold": "He keeps working and lets the lines do the talking.",
+  "mood": {
+   "up": "A quick sideways grin under the beard.",
+   "flat": "Hauling, eyes on the water.",
+   "down": "Sitting on the gunwale, hands hanging.",
+   "cold": "Back turned, coiling rope too hard."
+  },
+  "look": "a Sardinian man of 28, curly dark hair, olive skin weathered by salt, a short dark beard, hands nicked by mussel lines",
+  "wear": {
+   "usual": "a yellow oilskin jacket over a grey work shirt and black rubber boots",
+   "race": "a yellow-and-navy race suit with blank panels"
+  },
+  "sched": [
+   [
+    "corso",
+    18,
+    23,
+    {
+     "wd": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "quay",
+    13,
+    18,
+    {
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "piers",
+    5,
+    14,
+    {}
+   ]
+  ],
+  "ties": {
+   "bastianu": 2,
+   "marta": 2,
+   "andrea": 1
+  },
+  "treat": [
+   "A cold beer and a bag of ice for the catch",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ],
+  "guest": {
+   "name": "EFISIO",
+   "num": 33,
+   "hull": "#e8b923",
+   "trim": "#1d2a44",
+   "launch": 1.0,
+   "corner": 1.04,
+   "chopR": 1.1
+  }
+ },
+ "bastianu": {
+  "n": "Bastianu",
+  "full": "Bastianu Ledda",
+  "age": 58,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "harbour pilot who reads the maestrale, the town's memory",
+  "v": "Few words; weather proverbs; Sardinian first; never wrong about the wind; dry kindness that comes out sideways.",
+  "know": [
+   "Thirty-one years piloting ferries into this harbour. He has brought in ships ten times his height in winds that closed the port.",
+   "His brother was lost in a maestrale in 1989, out past Tavolara in a small boat. He still watches that stretch of water.",
+   "He feels the wind turn in his left knee, a day before it turns. It has never once been wrong."
+  ],
+  "cold": "He looks at the sky instead of at you.",
+  "mood": {
+   "up": "Blue eyes creased, a short bark of a laugh.",
+   "flat": "Binoculars up, reading the gulf.",
+   "down": "Looking out past Tavolara, very still.",
+   "cold": "The pilot's face: closed like a hatch."
+  },
+  "look": "a Sardinian man of 58, a full white beard, ruddy olive skin, deep-set blue eyes, a weathered face",
+  "wear": {
+   "usual": "a navy wool pilot's jumper with no insignia, a dark cap, binoculars on a strap across his chest"
+  },
+  "sched": [
+   [
+    "quay",
+    13,
+    18,
+    {
+     "wd": [
+      1,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "piers",
+    6,
+    14,
+    {}
+   ],
+   [
+    "corso",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "efisio": 2,
+   "marta": 1,
+   "aurelio": 1
+  },
+  "treat": [
+   "A paper twist of sea salt from the pans",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "andrea": {
+  "n": "Andrea",
+  "full": "Andrea Serra",
+  "age": 30,
+  "rom": 1,
+  "town": "heart",
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "style": "anxious",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "sweet",
+    "honest"
+   ],
+   "hate": [
+    "bold"
+   ]
+  },
+  "sp0": 5,
+  "role": "freediving coach at the cove, Aurelio Venturi's nephew, an old friend of Camille's from the Mediterranean circuit",
+  "v": "Calm and slow; talks the way a diver breathes; finds bravado exhausting; sweet, with an Italian word where it lands.",
+  "know": [
+   "Andrea holds a national freediving record that nobody remembers, not even the federation's website.",
+   "Andrea's uncle is Aurelio Venturi. He paid for the dive school, the boat and the lease on the cove.",
+   "Andrea blacked out at forty metres once and came up afraid of nothing except owing someone."
+  ],
+  "cold": "Polite and somewhere else, breathing slowly through it.",
+  "mood": {
+   "up": "A slow smile that takes its time arriving.",
+   "flat": "Still and watchful, like the water at dawn.",
+   "down": "Eyes closed, counting breaths.",
+   "cold": "Calm, and a long way down."
+  },
+  "look": {
+   "m": "a Sardinian man of 30, cropped dark hair, olive skin, a lean swimmer's build, a short dark beard, calm grey-green eyes",
+   "w": "a Sardinian woman of 30, cropped dark hair, olive skin, a lean swimmer's build, small gold stud earrings, calm grey-green eyes"
+  },
+  "wear": {
+   "usual": "a white rash-guard tee over black wetsuit trousers, a freediving watch",
+   "off": "a white linen shirt with the sleeves rolled, the freediving watch"
+  },
+  "sched": [
+   [
+    "cove",
+    17,
+    23,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "cove",
+    6,
+    12,
+    {}
+   ],
+   [
+    "corso",
+    18,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "camille": 1,
+   "aurelio": 3,
+   "marta": 1
+  },
+  "treat": [
+   "A slice of warm focaccia from the bakery",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "aurelio": {
+  "n": "Venturi",
+  "full": "Aurelio Venturi",
+  "age": 61,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "visiting shipping heir with a yacht in the gulf; Boyd's European partner; has money on Camille",
+  "v": "Elegant, amused, paternal; talks about ships as if they were racehorses; never says throw, says a more interesting result; never threatens, only regrets.",
+  "know": [
+   "He inherited a fleet of ships he has never once set foot on. He knows them by their tonnage, like horses by their sires.",
+   "He met Boyd at an offshore race in Key West in 1985, the one Hap won and Rafael lost. He backed the loser and liked the man who took his money.",
+   "He is lonely. Andrea is the only family who still calls. Venturi paid for that too."
+  ],
+  "cold": "Charming, and every word of it priced.",
+  "mood": {
+   "up": "Amused, a glass lifted an inch.",
+   "flat": "Courteous, watching you over the rim.",
+   "down": "Turning the signet ring, looking at the sea.",
+   "cold": "A polite smile with nothing behind it."
+  },
+  "look": "an Italian man of 61, silver hair swept back, tanned olive skin, a long elegant face, dark amused eyes",
+  "wear": {
+   "usual": "a white shirt open at the collar, a navy cashmere sweater over the shoulders, loafers, a plain gold signet ring with no crest"
+  },
+  "sched": [
+   [
+    "lantern",
+    17,
+    27,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "tender",
+    12,
+    16,
+    {}
+   ]
+  ],
+  "ties": {
+   "boyd": 3,
+   "teo": 2,
+   "andrea": 3,
+   "vos": 2,
+   "nico": 1
+  },
+  "treat": [
+   "A bottle of old Sardinian red, wrapped in paper",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "marta": {
+  "n": "Marta",
+  "full": "Marta Fois",
+  "age": 27,
+  "g": "she",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "superyacht stewardess, sharp and broke, Efisio's cousin, who wants onto your crew",
+  "v": "Sharp, funny, fast; four languages and no patience for rich people's nonsense; says the quiet part out loud, then grins.",
+  "know": [
+   "She grew up in a flat over the ferry terminal, watching the yachts come in, counting the ones that never left the gulf.",
+   "A charter owes her three months of tips. The owner says the cheque is in the post, from a boat that has no post.",
+   "She keeps a list in her phone of every boat that meets another boat at night. It is a long list."
+  ],
+  "cold": "Professional, quick, and gone before you finish the sentence.",
+  "mood": {
+   "up": "A wicked grin, ponytail swinging.",
+   "flat": "Arms folded, sizing you up.",
+   "down": "Sitting on a bollard, phone dark on its lanyard.",
+   "cold": "Eyebrows up, saying nothing, loudly."
+  },
+  "look": "a Sardinian woman of 27, dark hair in a high ponytail, olive skin, sharp dark eyes, quick hands",
+  "wear": {
+   "usual": "a plain navy crew polo with no logo, white shorts, deck shoes, a phone in a waterproof case on a lanyard"
+  },
+  "sched": [
+   [
+    "quay",
+    13,
+    17,
+    {
+     "wd": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "when": {
+      "flag": "olb_marta_trial"
+     }
+    }
+   ],
+   [
+    "corso",
+    18,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "efisio": 2,
+   "bastianu": 1,
+   "marlo": 1
+  },
+  "treat": [
+   "A gelato from the place by the church",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "margaux": {
+  "n": "Margaux",
+  "full": "Margaux Fenn",
+  "age": 45,
+  "g": "she",
+  "rom": 0,
+  "town": "cameo",
+  "dz": "thrill",
+  "role": "invented television chef with a yacht-cooking show, cooking at the Lantern's party",
+  "v": "Big, warm, commanding; feeds people as an act of war; \"Taste this. No, taste it.\"",
+  "know": [
+   "She cooked on a fishing boat out of Brittany before anyone put her on television.",
+   "The show is filmed on other people's yachts. She has never owned a boat and gets seasick in harbour.",
+   "She names a dish after someone at every party. Most of them never find out."
+  ],
+  "cold": "Busy at the stove, back to you.",
+  "mood": {
+   "up": "Laughing, a spoon held out.",
+   "flat": "Tasting, eyes narrowed.",
+   "down": "Wiping her hands, tired.",
+   "cold": "A chef's glare over the pass."
+  },
+  "look": "an invented woman of 45, a silver-blonde crop, light skin, strong brows, a wide laughing mouth",
+  "wear": {
+   "usual": "a white chef's jacket with no logo, sleeves pushed up, a fine gold chain at the neck"
+  },
+  "sched": [
+   [
+    "lantern",
+    17,
+    23,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ]
+  ],
+  "ties": {},
+  "moods": [
+   "flat",
+   "up"
+  ]
+ }
+}
