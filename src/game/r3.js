@@ -899,12 +899,14 @@ function render3(){
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
     G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
-    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski
+    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski.
+    // pl.tl is the lap the next buoy is on. Past the last lap that buoy lies beyond the flag, so on the run to the line the
+    // camera does not turn toward it, and the ski is in the middle of the picture when the flag drops.
     let fw=0, fx=0, fz=0;
     if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
       const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
       const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
-      const wa=clamp((280-da)/180,0,1), wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+      const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
       if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
       fw=fw*fw*(3-2*fw);
     }
