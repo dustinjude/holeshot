@@ -231,7 +231,7 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vA=aA; vW
 void main(){float n=texture2D(uDet,vW.xz*.023).b*.6+texture2D(uDet,vW.zx*.071).b*.4; float e=smoothstep(1.,.35,abs(vA.y));
   float a=vA.x*e*(.16+.84*smoothstep(.4,.62,n+.12*vA.x)); gl_FragColor=vec4(fogged(vec3(.95,.985,1.),distance(cameraPosition,vW)),a*.7);}`}));
    G.wake.frustumCulled=false; G.wake.renderOrder=-4; G.scene.add(G.wake);}
-  // the way ahead: chevrons lying on the water down the middle of the lane, part of the rider aids
+  // the way ahead: chevrons lying on the water along the racing line (g3Guide), part of the rider aids
   {const g=new T3.BufferGeometry(); G.GN=16;
    G.gp=new Float32Array(G.GN*12*3); G.gc=new Float32Array(G.GN*12*4);
    g.setAttribute('position',new T3.BufferAttribute(G.gp,3).setUsage(T3.DynamicDrawUsage));
@@ -848,13 +848,29 @@ function g3Wakes(){
   const g=G.wake.geometry; g.setDrawRange(0,n); g.attributes.position.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
 
+// The guide's sideways offset at every path point (guideLine in core.js), worked out once per course and direction: PATH
+// is a new array on every load. The 3D chevrons and the flat view's chevrons both read it.
+function guideOffs(){
+  if(G.goffP!==PATH){G.goffP=PATH; G.goff=guideLine(PATH,TURNS,N);}
+  return G.goff;
+}
+// The point on the guide at path point j, and the direction of the bent line there: the chord between its neighbours on
+// the guide, so a chevron in a bend points where the line goes rather than along the lane centre.
+function guidePt(go,j){
+  const p=PATH[j], q0=PATH[(j-1+N)%N], q1=PATH[(j+1)%N], o0=go[(j-1+N)%N], o1=go[(j+1)%N], o=go[j];
+  const ex=q1.x-q1.ty*o1-q0.x+q0.ty*o0, ey=q1.y+q1.tx*o1-q0.y-q0.tx*o0, el=Math.hypot(ex,ey)||1;
+  return {x:p.x-p.ty*o, y:p.y+p.tx*o, tx:ex/el, ty:ey/el};
+}
+// The way-ahead chevrons (rider aids) run along the racing line, bent to the inside of each turn buoy, so a rider who
+// follows them takes the buoys clean.
 function g3Guide(){
   const P=G.gp, C=G.gc, g=G.guide.geometry; let n=0;
   G.guide.visible=mode==='race'&&opt.aids==='on'&&pl.out<=0&&gmode!=='drag';
   if(!G.guide.visible) return;
+  const go=guideOffs();
   for(let k=0;k<G.GN;k++){
-    const j=(pl.idx+5+k*3)%N, p=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p.c>0?[1,.78,.16]:p.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p.w*.2);
-    const T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
+    const j=(pl.idx+5+k*3)%N, p0=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p0.c>0?[1,.78,.16]:p0.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p0.w*.2);
+    const p=guidePt(go,j), T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
     for(const sd of [-1,1]){
       const L=[p.x-p.ty*sd*w-p.tx*12,p.y+p.tx*sd*w-p.ty*12], L1=[L[0]+p.tx*12,L[1]+p.ty*12];
       for(const q of [T,L1,L,T,L,T2]){P[n*3]=q[0]; P[n*3+1]=0; P[n*3+2]=q[1]; C[n*4]=col[0]; C[n*4+1]=col[1]; C[n*4+2]=col[2]; C[n*4+3]=a; n++;}

@@ -743,6 +743,26 @@ function dragStep(W,dt,launch,tap,rnd){
     while(s.trail.length&&W.t-s.trail[2]>TRAIL_LIFE) s.trail.splice(0,3);
   }
 }
+
+// The on-water guide (rider aids) shows a racing line, not the lane centre. A buoy only counts as clean, and builds flow,
+// when it is taken in the inside quarter of the lane (flowStep), so the guide bends to the inside of every turn buoy.
+// guideLine gives the guide's sideways offset at each path point, on the same axis as s.off (positive is the ski's right).
+// Each turn adds a cos-squared bell GUIDE_SPAN path points each side of its buoy, peaking at GUIDE_PEAK of the half-width
+// on the inside but never nearer the buoy than GUIDE_CLEAR. The bells are added, not the larger one kept, so where a left
+// and a right turn come close the line weaves smoothly instead of stepping sideways. The sum is held to GUIDE_MAX of the
+// half-width. The peak stays at half the lane so the line keeps out of the zone where the steering aid starts to push back
+// (playerDrive eases the ski back past half the lane). It is drawn only: no physics or AI reads it, and the sim never calls
+// it. The shape, an inside line with no wide entry, is a first cut for Dustin to judge on his phone.
+const GUIDE_PEAK=.5, GUIDE_CLEAR=30, GUIDE_SPAN=24, GUIDE_MAX=.6;
+function guideLine(path,turns,N){
+  const g=new Float32Array(N);
+  for(const t of turns){
+    const p=path[t.idx], sg=t.right?1:-1, bo=sg*(-(t.x-p.x)*p.ty+(t.y-p.y)*p.tx), pk=Math.max(0,Math.min(GUIDE_PEAK*p.w,bo-GUIDE_CLEAR));
+    for(let q=-GUIDE_SPAN;q<=GUIDE_SPAN;q++){const c=Math.cos(Math.PI/2*q/GUIDE_SPAN); g[(t.idx+q+N)%N]+=sg*pk*c*c;}
+  }
+  for(let j=0;j<N;j++){const m=GUIDE_MAX*path[j].w; g[j]=clamp(g[j],-m,m);}
+  return g;
+}
 //</core>
 
 const $=id=>document.getElementById(id);
@@ -2198,9 +2218,10 @@ function drawClouds(){
 
 // ----- the course -----
 // The lane is the whole rulebook, so it has to read at a glance: a paler strip of water, a float line down each edge,
-// chevrons down the middle pointing the way round, and colour on the inside of every corner.
+// chevrons pointing the way round, and colour on the inside of every corner. With rider aids on, the chevrons follow the
+// same racing line as the 3D guide (guideLine, bent to the inside of each turn buoy); with aids off they run down the middle.
 function drawLaneMarks(R){
-  const lane=site.lane, R2=(R+20)*(R+20);
+  const lane=site.lane, R2=(R+20)*(R+20), go=opt.aids==='on'?guideOffs():null;
   ctx.beginPath();
   for(let j=0;j<N;j+=3){const p=PATH[j]; if(j) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);}
   ctx.closePath(); ctx.lineJoin='round';
@@ -2208,7 +2229,7 @@ function drawLaneMarks(R){
   ctx.lineWidth=lane*2; ctx.strokeStyle='rgba(255,255,255,.085)'; ctx.stroke();
   ctx.beginPath();
   for(let j=0;j<N;j+=5){
-    const p=PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
+    const p=go?guidePt(go,j):PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
     ctx.moveTo(p.x-p.ty*12-p.tx*6,p.y+p.tx*12-p.ty*6); ctx.lineTo(p.x+p.tx*9,p.y+p.ty*9); ctx.lineTo(p.x+p.ty*12-p.tx*6,p.y-p.tx*12-p.ty*6);
   }
   ctx.lineWidth=4.5; ctx.lineJoin='miter'; ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.stroke();
@@ -2262,8 +2283,9 @@ function tag(s,mark){
 function toWorld(){ctx.translate(V.ox,V.oy); ctx.scale(zoom,zoom); ctx.rotate(V.rot); ctx.translate(-camX,-camY); ctx.lineCap='round';}
 
 // The still parts of the scene are painted once into tiles and blitted from then on: open water and the course (a), and anything standing on land (b).
+// The chevrons painted into them follow the rider aids setting (tileAids), so changing it repaints the tiles.
 const TILE=512, TILE_MAX=28, tiles=new Map();
-let TS=1.25, tileStamp=0, tileRush=0;
+let TS=1.25, tileStamp=0, tileRush=0, tileAids=null;
 function paintTile(i,j){
   const sp=TILE/TS, x0=i*sp, y0=j*sp, R=sp*.707+90;
   let t=null;
@@ -2336,6 +2358,7 @@ function render(){
   V.ox=W/2+jx; V.oy=(idle?H*.5:H*.72)+jy;
   SK=clamp(.4/zoom,1,2.6);
   const R=Math.hypot(W/2,H*.75)/zoom+60, R2=R*R;
+  if(tileAids!==opt.aids){tileAids=opt.aids; tiles.clear();}
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=art.deep; ctx.fillRect(0,0,W,H);
   ctx.save();
@@ -2634,7 +2657,7 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vA=aA; vW
 void main(){float n=texture2D(uDet,vW.xz*.023).b*.6+texture2D(uDet,vW.zx*.071).b*.4; float e=smoothstep(1.,.35,abs(vA.y));
   float a=vA.x*e*(.16+.84*smoothstep(.4,.62,n+.12*vA.x)); gl_FragColor=vec4(fogged(vec3(.95,.985,1.),distance(cameraPosition,vW)),a*.7);}`}));
    G.wake.frustumCulled=false; G.wake.renderOrder=-4; G.scene.add(G.wake);}
-  // the way ahead: chevrons lying on the water down the middle of the lane, part of the rider aids
+  // the way ahead: chevrons lying on the water along the racing line (g3Guide), part of the rider aids
   {const g=new T3.BufferGeometry(); G.GN=16;
    G.gp=new Float32Array(G.GN*12*3); G.gc=new Float32Array(G.GN*12*4);
    g.setAttribute('position',new T3.BufferAttribute(G.gp,3).setUsage(T3.DynamicDrawUsage));
@@ -3251,13 +3274,29 @@ function g3Wakes(){
   const g=G.wake.geometry; g.setDrawRange(0,n); g.attributes.position.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
 
+// The guide's sideways offset at every path point (guideLine in core.js), worked out once per course and direction: PATH
+// is a new array on every load. The 3D chevrons and the flat view's chevrons both read it.
+function guideOffs(){
+  if(G.goffP!==PATH){G.goffP=PATH; G.goff=guideLine(PATH,TURNS,N);}
+  return G.goff;
+}
+// The point on the guide at path point j, and the direction of the bent line there: the chord between its neighbours on
+// the guide, so a chevron in a bend points where the line goes rather than along the lane centre.
+function guidePt(go,j){
+  const p=PATH[j], q0=PATH[(j-1+N)%N], q1=PATH[(j+1)%N], o0=go[(j-1+N)%N], o1=go[(j+1)%N], o=go[j];
+  const ex=q1.x-q1.ty*o1-q0.x+q0.ty*o0, ey=q1.y+q1.tx*o1-q0.y-q0.tx*o0, el=Math.hypot(ex,ey)||1;
+  return {x:p.x-p.ty*o, y:p.y+p.tx*o, tx:ex/el, ty:ey/el};
+}
+// The way-ahead chevrons (rider aids) run along the racing line, bent to the inside of each turn buoy, so a rider who
+// follows them takes the buoys clean.
 function g3Guide(){
   const P=G.gp, C=G.gc, g=G.guide.geometry; let n=0;
   G.guide.visible=mode==='race'&&opt.aids==='on'&&pl.out<=0&&gmode!=='drag';
   if(!G.guide.visible) return;
+  const go=guideOffs();
   for(let k=0;k<G.GN;k++){
-    const j=(pl.idx+5+k*3)%N, p=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p.c>0?[1,.78,.16]:p.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p.w*.2);
-    const T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
+    const j=(pl.idx+5+k*3)%N, p0=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p0.c>0?[1,.78,.16]:p0.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p0.w*.2);
+    const p=guidePt(go,j), T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
     for(const sd of [-1,1]){
       const L=[p.x-p.ty*sd*w-p.tx*12,p.y+p.tx*sd*w-p.ty*12], L1=[L[0]+p.tx*12,L[1]+p.ty*12];
       for(const q of [T,L1,L,T,L,T2]){P[n*3]=q[0]; P[n*3+1]=0; P[n*3+2]=q[1]; C[n*4]=col[0]; C[n*4+1]=col[1]; C[n*4+2]=col[2]; C[n*4+3]=a; n++;}
