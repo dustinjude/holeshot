@@ -1690,7 +1690,8 @@
    "when": {
     "flag": "cay_run",
     "wd": 7,
-    "slot": "m"
+    "slot": "m",
+    "noflag": "cay_kept"
    },
    "text": "Last night, a ski at the Lantern's platform, no lights. I had the long lens up.",
    "opts": [
