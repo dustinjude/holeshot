@@ -7,10 +7,10 @@
   "rom": 0,
   "town": "hero",
   "dz": "proud",
-  "role": "the home hope in the support class, racing his father's rebuilt ski",
+  "role": "the home hope in the support class, racing the rebuilt ski his father crashed in the 1998 Sea Cup final",
   "v": "Cheerful and competitive; English full of racing words; Thai with Mee; jokes at his own expense; a wai to his elders.",
   "know": [
-   "His father crashed out of the lead in the 1998 cup final, two buoys from the line, and never won the big cup.",
+   "His father crashed out of the lead in the 1998 Sea Cup final, two buoys from the line, and never won the Sea Cup.",
    "The ski he races is his father's, rebuilt by Mee three times from the hull up.",
    "He is afraid to win, because then his father's story ends and his own has to begin."
   ],
@@ -294,7 +294,7 @@
   "rom": 0,
   "town": "helper",
   "dz": "fear",
-  "role": "works his uncle's rental line, races a twenty-year-old ski at local meets, and knows the scratches are old",
+  "role": "works the rental line on Jomtien, races a twenty-year-old ski at local meets, and knows the scratches are old",
   "v": "Shy and quick; English in fragments he's embarrassed by; brave when it counts.",
   "know": [
    "He sleeps in the hammock at the rental line, and has since he was nineteen.",

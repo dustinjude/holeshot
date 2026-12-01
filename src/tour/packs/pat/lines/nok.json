@@ -1312,6 +1312,143 @@
    "vgate": {
     "met": "nok"
    }
+  },
+  {
+   "id": "nok_res",
+   "k": "nok",
+   "in": "pat_res",
+   "when": {
+    "met": "nok",
+    "noflag": [
+     "pat_nok_lied",
+     "pat_nok_someone",
+     "pat_nok_photo"
+    ]
+   },
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "Nok: \"Watched from the boat. Deck light's on late, if you're walking.\"",
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "cap": "Nok: \"Whole boat yelled. The clients thought we hit a reef.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "cap": "Nok: \"Podium. Second or third? Divers only count air.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pts"
+        }
+       },
+       "cap": "Nok: \"Smart fish hide mid-pack. Smart racers too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "cap": "Nok: \"Rough sea. Mai pen rai. The fish had a bad day too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "cap": "Nok: \"Heard you went in. OK? Answer. Then I stop checking.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nok_res2",
+   "k": "nok",
+   "in": "pat_res",
+   "when": {
+    "met": "nok",
+    "flag": [
+     "pat_nok_photo",
+     "pat_nok_asked"
+    ],
+    "noflag": [
+     "pat_nok_lied",
+     "pat_nok_someone"
+    ]
+   },
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "Nok: \"Watched from the boat. Deck light's on late, if you're walking.\"",
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "cap": "Nok: \"Whole boat yelled. The clients thought we hit a reef.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "cap": "Nok: \"Podium. Second or third? Divers only count air.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pts"
+        }
+       },
+       "cap": "Nok: \"Smart fish hide mid-pack. Smart racers too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "cap": "Nok: \"Rough sea. Mai pen rai. The fish had a bad day too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "cap": "Nok: \"Heard you went in. OK? Answer. Then I stop checking.\""
+      }
+     ]
+    }
+   ]
   }
  ],
  "dates": [

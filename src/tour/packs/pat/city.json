@@ -72,8 +72,8 @@
     11,
     26
    ],
-   "p": "Teak decking on the sand, white daybeds under umbrellas, a low empty stage, a bar under a palm-thatch roof, the sea bright beyond.",
-   "pn": "A low stage lit amber and violet, lanterns along the sand, the thatched bar glowing, one lit window in the suite above.",
+   "p": "Teak decking on the sand, white daybeds under umbrellas, a low empty stage, a bar under a palm-thatch roof, no framed pictures anywhere, the sea bright beyond.",
+   "pn": "A low stage lit amber and violet, lanterns along the sand, the thatched bar glowing with no framed pictures, one lit window in the suite above.",
    "acts": [
     "pat_a_sunset"
    ]
@@ -136,7 +136,7 @@
     24
    ],
    "dim": 1,
-   "pn": "Rows of food stalls under bare bulbs, smoke from charcoal grills, red plastic stools, a canopy of tarps overhead.",
+   "pn": "Rows of food stalls under bare bulbs, smoke from charcoal grills, red plastic stools, a canopy of tarps overhead, no framed pictures on the posts.",
    "acts": [
     "pat_a_dinner"
    ]
@@ -152,8 +152,8 @@
     0,
     24
    ],
-   "p": "A small condo-hotel lobby with a tiled floor, a ceiling fan, potted palms, a front desk with nothing readable, the beach road through glass doors.",
-   "pn": "A condo-hotel lobby at night under one lamp, the ceiling fan turning, a sleeping cat on a rattan chair, the beach road dark beyond."
+   "p": "A small condo-hotel lobby with a tiled floor, a ceiling fan, potted palms, a front desk with nothing readable, bare walls with no framed pictures, the beach road through glass doors.",
+   "pn": "A condo-hotel lobby at night under one lamp, the ceiling fan turning, a sleeping cat on a rattan chair, bare walls with no framed pictures, the beach road dark beyond."
   }
  },
  "ev": {
@@ -284,13 +284,13 @@
  },
  "press": {
   "win": [
-   "{me} takes the {trophy} in {town}.",
+   "{me} takes the Jomtien Sea Cup in {town}.",
    "{town}: {me} wins as the sun goes down.",
-   "The {trophy} goes to {me}."
+   "The Jomtien Sea Cup goes to {me}."
   ],
   "pod": [
    "A podium for {me} in {town}.",
-   "{me} on the {trophy} podium.",
+   "{me} on the Jomtien Sea Cup podium.",
    "{town}: {me} climbs the beach podium."
   ],
   "pts": [

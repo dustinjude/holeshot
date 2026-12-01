@@ -17,7 +17,7 @@
     "I'm tired. Not from work."
    ],
    "cold": [
-    "No.",
+    "Not for you.",
     "Busy.",
     "Rent a ski, or don't. My English is finished for you."
    ]
@@ -91,7 +91,7 @@
   "2": {
    "up": [
     "Hey! My friend the racer. I say this to everyone now. Sorry.",
-    "Guess what. My ski starts first pull now. First pull!",
+    "My ski starts on the first press now. Three years I waited for that sound.",
     "I watch your launch every time. Every time, better.",
     {
      "x": "Mee's cot has a fan. A fan! I'm going to sleep for a week.",
@@ -105,8 +105,8 @@
     }
    ],
    "flat": [
-    "You want to see something? A new throttle cable. Beautiful. Look.",
-    "Jai yen yen. Cool heart. My grandmother said. I try.",
+    "You want to see something? A seat cover from a wreck. No rips. Look.",
+    "Twenty skis, one hose, no shade. Today I'm the hose.",
     "Chop is mean today. Good for practice. Bad for tourists.",
     {
      "x": "Mee looked at those scratches for ten seconds. Ten. I want to be Mee.",
@@ -159,7 +159,7 @@
     "Next year I ride the support class. Maybe. Say maybe with me.",
     "I watch the pros, then I watch you. You are more interesting.",
     "You want iced tea? I know the best cart. Best and cheapest.",
-    "Your grandmother, she watches the races? Tell her hello from Jomtien.",
+    "Show me your grandmother's photo one day. Ton showed me his father's.",
     {
      "x": "Push a ski, fix a ski, talk to my friend. Good job, this job.",
      "at": "rentals"
@@ -171,9 +171,9 @@
     "Some days the skis are heavy. Today, all of them."
    ],
    "cold": [
-    "You hurt me a little. I'm okay. Hello.",
-    "My friend, but today, not so much. Tomorrow maybe.",
-    "Tell me why. Then I forget. Fast. I'm good at forgetting."
+    "You let me down. I'm okay. Hello.",
+    "Today I'm only polite. Tomorrow, maybe friends again.",
+    "Say why. I listen once. Then it's gone, like a wave."
    ]
   }
  },
@@ -390,7 +390,7 @@
    "id": "tan_c_back",
    "ask": "Bring iced tea and fried rice, and sit on the sand",
    "st": -1,
-   "line": "Fried rice. From the good cart. Okay. I'm still angry. A little. Sit.",
+   "line": "This is a bribe. Good bribe. Okay. Sit on the green ski.",
    "opts": [
     {
      "t": "Apologise, plainly",
@@ -399,7 +399,7 @@
       "t": 8,
       "b": 2
      },
-     "r": "\"Okay. Okay. Eat. It gets cold, then I'm angry again.\""
+     "r": "He nods. Then he pushes the plate halfway across the sand to you."
     },
     {
      "t": "Eat with him and say nothing",
@@ -425,24 +425,24 @@
    ],
    "down": [
     "Go on. I don't fix this kind. I only listen.",
-    "I hear you. Sit. The sand is free.",
-    "Hard. I know a little bit of hard."
+    "Go on. I'll hold the rope. You talk.",
+    "The boss says bad days are cheap. They come every day. Go on."
    ]
   },
   "joke": {
    "up": [
-    "Ha! Again! No, wait, I want to remember it.",
+    "Ha! Wait. Once more, slower. I want to keep it.",
     "I'll tell it to the fishermen. Wrong, probably.",
     "Very funny. I laugh like a tourist. Sorry."
    ],
    "flat": [
     "I think I get it. Do I get it?",
-    "Okay. Funny. In Thai it's funnier. Maybe.",
+    "Okay. Funny. I'll laugh properly when I understand it.",
     "Small laugh. My English laugh is small."
    ],
    "down": [
-    "Later I laugh. Promise.",
-    "Not today. But thank you for trying.",
+    "Save it. I want it for a better day.",
+    "Not today. Today the jokes sink like rentals.",
     "Hm. Keep it. Tell me tomorrow."
    ]
   }
@@ -461,7 +461,7 @@
   "pts": [
    "Points. Good. The chop bit everybody. You, not so much.",
    "Not the podium. Good riding, though. I watched your second turn.",
-   "Points is good. Next year, more. I say this to myself also."
+   "Points is good. Points pays for parts. I know about parts."
   ],
   "back": [
    "Every racer has bad days. Ton has many. He tells me. Today, your turn.",
@@ -474,7 +474,7 @@
    "Engines are like old men. Sometimes they just say no."
   ],
   "crash": [
-   "I saw. I ran. The marshals stopped me. You're okay? Say okay.",
+   "I saw. I ran. The marshals stopped me. Show me your hands. Steady?",
    "Big crash. I was so scared. Are you hurt? Don't lie, I can tell.",
    "Okay. You're standing. Good. Now I can be scared properly."
   ],
@@ -525,10 +525,10 @@
     "Bad race. I saw. Next one is better. I decided."
    ],
    "dnf": [
-    "Your ski stopped. Not you. You're okay, yes? Text me okay."
+    "Ski stopped? Send me a photo of you standing up. Then I sleep."
    ],
    "crash": [
-    "I saw the crash on the phone. Please text me. One word is fine."
+    "The boss's phone showed the crash. He let me keep it all night. Text me."
    ]
   }
  },
@@ -551,7 +551,7 @@
       ]
      ],
      "shot": "A heavyset grey-haired rental man in a faded short-sleeved shirt shows Rory a bill of blurred figures beside a rental ski, morning.",
-     "cap": "The owner of the rental line has done the sums. Forty thousand baht."
+     "cap": "Rory took a rental ski out last night. This morning's bill: forty thousand baht."
     },
     {
      "bg": "rentals",
@@ -824,11 +824,11 @@
        "flat"
       ]
      ],
-     "shot": "Mee stands over Tan in the emptying paddock, late afternoon sun, wiping her hands on a rag, nodding toward her workshop gazebo.",
+     "shot": "Mee stands over Tan in the emptying paddock, late afternoon sun, wiping her hands on a rag, nodding toward the beach road.",
      "say": [
       [
        "mee",
-       "My workshop has a cot. And a fan. Nobody uses them. You sweep at six."
+       "The team's shop in town has a cot and a fan. Empty at night. You sweep at six."
       ]
      ]
     },
@@ -849,7 +849,7 @@
      "say": [
       [
        "tan",
-       "I sweep very good. Very fast. Khop khun khrap, Mee. Really."
+       "I sweep very good. Very fast. Khop khun khrap, Auntie Mee. Really."
       ]
      ]
     },

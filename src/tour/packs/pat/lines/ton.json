@@ -7,7 +7,7 @@
     "Hey. Good luck this week. I mean it. Mostly."
    ],
    "flat": [
-    "Hm. Hello.",
+    "Oh. Hello. That's all today.",
     "Ask Mee. Mee is the polite one this week.",
     "The water's open. The beach is open. I'm closed."
    ],
@@ -17,7 +17,7 @@
     {"x": "Go and ride. I'll watch somebody else.", "at": "paddock"}
    ],
    "cold": [
-    "No.",
+    "Nope. Not today.",
     "I liked you. Past tense. Good English, right?",
     "Walk around. It's a wide beach."
    ]
@@ -52,7 +52,7 @@
     "Hey! The privateer! Watch my second turn sometime. Very stylish.",
     "You again! Good. I need somebody to beat.",
     "Look, new gloves. Same hands, sadly.",
-    {"x": "The monk came at dawn anyway. Mee gave him my ski. Sorry. I feel very fast.", "when": {"flag": "pat_soundcheck", "wd": [4, 7]}},
+    {"x": "The monk came at dawn anyway. Mee gave him my ski. Sorry. I feel very fast.", "when": {"flag": "pat_soundcheck", "wd": [4, 5, 6, 7]}},
     {"x": "Third stall has the best pork. Second stall is my cousin. Don't tell.", "at": "market"},
     {"x": "Nico laughed at Mee's flowers. Nico's shirt is a sail. I checked.", "at": "paddock", "when": {"seen": "pat_blessing"}}
    ],
@@ -76,7 +76,7 @@
   "2": {
    "up": [
     "The pro! Sit. Tell me everything. Lap by lap.",
-    {"x": "Nok says racers can't swim. Nok saw me swim once. Nok is right.", "at": "market"},
+    {"x": "Nok asked if racers can swim. I said only when the ski stops. True.", "at": "market"},
     "I beat my own lap time today. Nobody saw. You see? Nobody.",
     "You ride the swell cut like a local now. Almost. Eighty percent.",
     {"x": "You beat my father's ski. He watched the video and laughed for an hour.", "when": {"flag": "pat_ton_won"}},
@@ -168,21 +168,21 @@
     {"t": "\"Your father wants you to win.\"", "tone": "honest", "fx": {"t": 3}, "r": "\"I know. That's the scary part.\""},
     {"t": "Listen, and say nothing", "fx": {"t": 2, "b": 2}}]},
   {"id": "ton_c_back", "ask": "Bring Ton an iced coffee and say sorry", "st": -1,
-   "line": "Iced coffee. Mee told you. Okay. Sit on the trailer. Say the true thing.",
+   "line": "You brought coffee. That means it's a big sorry. Go on, I'm drinking.",
    "opts": [
-    {"t": "Apologise, straight", "tone": "honest", "fx": {"t": 8, "b": 2}, "r": "\"Okay. Good. Now drink, it's melting. My apology money.\""},
+    {"t": "Apologise, straight", "tone": "honest", "fx": {"t": 8, "b": 2}, "r": "\"Okay. Good. The ice is gone, so the sorry is official. We're fine.\""},
     {"t": "Race him down the sand for it", "tone": "funny", "fx": {"t": 5, "en": -10}, "r": "You lose by a mile. He laughs. Something unknots."}]}
  ],
  "react": {
   "listen": {
    "up": ["Yes! And then? Don't skip the good part.", "Ha. Go on. I'm stealing this story.", "Okay, okay. Slower. I'm translating it for Mee in my head."],
-   "flat": ["Mm. Go on.", "I'm listening. Ears on, engine off.", "Okay. Tell me the whole lap."],
-   "down": ["I hear you. Sit. The sand is free.", "Hard. I know a little bit of hard.", "Go on. I won't joke. Today, no jokes."]
+   "flat": ["Go on. I'm counting buoys and listening.", "I'm listening. Ears on, engine off.", "Okay. Tell me the whole lap."],
+   "down": ["Okay. No jokes. I'm a wall. Lean on the wall.", "Bad lap. Next lap is a new lap. Even for me.", "Go on. I won't joke. Today, no jokes."]
   },
   "joke": {
    "up": ["Ha! I'm telling Mee. She'll pretend it's not funny.", "Again! No, wait. I want to steal it properly.", "Funny. Not as funny as my launch, but funny."],
    "flat": ["Okay. That's funny. I'll laugh at the second turn.", "Small laugh. Big inside.", "In Thai it's funnier. Everything is."],
-   "down": ["Later I laugh. Promise.", "Keep it. Tell me after the race.", "Not today. Thank you for trying, though."]
+   "down": ["Save it for the podium.", "Tonight I laugh. Now I'm a serious racer. Very serious.", "Not today. Thank you for trying, though."]
   }
  },
  "race": {
@@ -194,7 +194,7 @@
   "pod": [
    "Podium on the Jomtien chop! The swell cut ate everybody but you.",
    "Top three! I stood on a cooler to see. The cooler didn't make it.",
-   "Podium. Good. Next year I stand there too. Bottom step is fine."
+   "Podium. Save me the bottom step. I'm coming for it."
   ],
   "pts": [
    "Points. The chop was ugly. You stayed pinned. Respect.",
@@ -202,7 +202,7 @@
    "Points! Small, but they count. I know about small."
   ],
   "back": [
-   "Bad weekend. The swell cut is mean to strangers. Next year, friends.",
+   "Bad weekend. The swell cut is mean to strangers. Now it knows your name.",
    "Back of the field. I've been there. Good view of everybody.",
    "The sea won today. The sea wins a lot. Don't take it personal."
   ],
@@ -259,13 +259,13 @@
      "say": [["ton", "Order your own. I don't share pork. I share stories. Sit."]]},
     {"bg": "market", "light": "night", "who": [["ton", "flat"]],
      "shot": "Ton leans over a plastic table under bare bulbs at night, drawing a race course with a fingertip dipped in water, grill smoke behind him.",
-     "say": [["ton", "Nineteen ninety-eight. The cup final, here. My father leads into the last lap."]]},
+     "say": [["ton", "Ninety-eight. The Sea Cup final, here. My father leads into the last lap."]]},
     {"bg": "market", "light": "night", "who": [["ton", "flat"]],
      "shot": "Ton taps two drops of water on a plastic table under bare bulbs at night, his plate pushed aside, very serious.",
      "say": [["ton", "Two buoys from the line. Swell cut. The ski hooks, and he goes over the bars."]]},
     {"bg": "market", "light": "night", "who": [["ton", "down"]],
      "shot": "Ton sits back on his stool under bare bulbs at night, looking off toward the dark beach, his grin gone for a moment.",
-     "say": [["ton", "Collarbone, two ribs. He lived. He never won the big cup. Never raced again."]]},
+     "say": [["ton", "Collarbone, two ribs. He lived. He never won the Sea Cup. Never raced again."]]},
     {"bg": "market", "light": "night", "who": [["ton", "up"]],
      "shot": "Ton grins again at the grill stall at night, lifting a skewer of pork toward the camera like a toast, smoke and bulbs behind.",
      "say": [["ton", "He drives a songthaew now. Says the road is calmer. And I race his ski. Eat!"]]}],
@@ -311,7 +311,7 @@
        {"bg": "paddock", "light": "day", "who": [["ton", "up"]], "wear": {"ton": "race"},
         "shot": "Ton pulls off his helmet in the shallows in the afternoon, laughing and shaking his head toward the camera, spray on his face.",
         "say": [["ton", "Okay! Okay. I buy dinner. Mee orders for twenty. My father hears about this."]]}]},
-     "lose": {"fx": {"b": 8, "cash": -30},
+     "lose": {"fx": {"flag": "pat_ton_lost", "b": 8, "cash": -30},
       "then": [
        {"bg": "paddock", "light": "day", "who": [["ton", "up"], ["mee", "up"]], "wear": {"ton": "race"},
         "shot": "Ton stands on his ski's seat in the shallows in the afternoon, both fists up, Mee laughing waist-deep beside him.",
@@ -329,7 +329,7 @@
     {"t": "Hold his stern", "tone": "sweet", "fx": {"b": 10, "flag": "pat_ton_held", "en": -5},
      "then": [
       {"bg": "paddock", "light": "day", "who": [["ton", "up"]], "wear": {"ton": "race"},
-       "shot": "Ton on his ski at the start line in the morning, looking back over his shoulder toward the camera, a taut stern rope running from the hull.",
+       "shot": "Ton on his ski at the start line in the morning, looking back over his shoulder toward the camera, support-class skis lined up either side.",
        "say": [["ton", "When the light goes, let go. Not before. Not after. Exactly."]]}]},
     {"t": "Wish him luck and go to your own ski", "tone": "cool", "fx": {"b": 1}, "r": "Ton waves you off with a grin. A cousin takes the rope."}]},
 
@@ -365,7 +365,7 @@
    "var": "ton_cup",
    "scene": [
     {"bg": "paddock", "light": "day", "who": [["ton", "flat"]], "wear": {"ton": "race"},
-     "shot": "Ton in his race suit sits on the bow of his faded ski on the sand in the afternoon, helmet in his lap, smiling crookedly toward the camera.",
+     "shot": "Ton in his race suit sits on the seat of his faded ski on the sand in the afternoon, helmet in his lap, smiling crookedly toward the camera.",
      "say": [["ton", "Fourth. The swell cut ate me at the second turn. Your turn now. Bite it back."]],
      "v": [{"when": {"flag": "pat_ton_held"}, "say": [["ton", "Fourth. You let go perfect. I rode less perfect. Your turn. Bite the swell cut."]]}]}],
    "ch": [
@@ -373,11 +373,11 @@
     {"t": "Tell him where he lost it", "tone": "bold", "fx": {"t": 2}, "r": "Ton listens like it's a lap time. \"Yes. There. I knew. I needed somebody to say it.\""}]}
  ],
  "texts": [
-  {"id": "ton_t_dinner", "when": {"leg": "R2", "seen": "pat_ton", "noflag": "pat_ton_won"},
+  {"id": "ton_t_dinner", "when": {"leg": "R2", "flag": "pat_ton_lost"},
    "text": "The paddock ate your dinner money. Mee had three plates. Khop khun khrap!",
    "opts": [{"t": "\"Rematch next year.\"", "fx": {"b": 2}}, {"t": "\"Worth it.\"", "tone": "funny", "fx": {"b": 1}}]},
-  {"id": "ton_t_eve", "when": {"leg": "R2", "wd": 5, "slot": "n"},
-   "text": "Final at eight. I'm cleaning a clean ski. Is that normal? Say normal.",
+  {"id": "ton_t_eve", "when": {"leg": "R2", "wd": 5},
+   "text": "Final tomorrow at eight. I'm cleaning a clean ski. Is that normal? Say normal.",
    "opts": [{"t": "\"Normal. Now sleep.\"", "fx": {"b": 2}}, {"t": "\"Clean it again.\"", "tone": "funny", "fx": {"b": 1}}]},
   {"id": "ton_t_havasu", "leg": "R5", "when": {"flag": "pat_ton_havasu"},
    "text": "Sold my scooter. Havasu, next year. Mee says pack impellers, not shirts.",

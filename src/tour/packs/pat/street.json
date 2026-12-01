@@ -105,24 +105,24 @@
   "id": "pat_st_songthaew",
   "at": "pier",
   "slot": "m",
-  "title": "Knees to knees",
+  "title": "Knee to knee",
   "scene": [
    {
     "bg": "pier",
     "who": [],
     "shot": "A pickup taxi pulls up at the concrete pier in morning sun, a family climbing down from its open back with shopping bags.",
-    "cap": "The pickup taxi to the pier: knees to knees with a family and their shopping."
+    "cap": "Knee to knee in a pickup taxi to the pier, with a family and their shopping."
    },
    {
     "bg": "pier",
     "who": [],
     "shot": "A grandmother on the concrete pier in morning light, laughing toward the camera, a bag of limes on her hip, the dive boats behind.",
-    "cap": "She let you hold her limes on every bump, like family."
+    "cap": "She made you hold her limes on every bump. Now she wants them back."
    }
   ],
   "ch": [
    {
-    "t": "Laugh and hold the limes",
+    "t": "Hand them back, laughing",
     "tone": "funny",
     "fx": {
      "pmood": 5
@@ -130,7 +130,7 @@
     "r": "You think of Chela, and her bags, and her opinions about bags."
    },
    {
-    "t": "Hold on to the rail and smile",
+    "t": "Hand them back with a smile",
     "tone": "cool",
     "fx": {
      "pmood": 3
@@ -172,7 +172,7 @@
       "cold"
      ]
     ],
-    "shot": "Mee stares sideways at Rory beside the candlelit spirit house after dark, incense smoke between them, headlights streaking past.",
+    "shot": "Mee, arms folded, looks toward the camera beside the candlelit spirit house after dark, one eyebrow raised, incense smoke rising, headlights streaking past.",
     "cap": "Mee turns to you. It's your crew chief. Your call, apparently."
    }
   ],

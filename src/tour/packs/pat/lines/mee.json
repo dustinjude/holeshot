@@ -19,7 +19,7 @@
    "cold": [
     "No.",
     "My hands are dirty. My answer is the same.",
-    "Walk around. Not through.",
+    "My spanner is busy. So am I.",
     {"x": "Walk around my gazebo. Not through it.", "at": "paddock"}
    ]
   },
@@ -52,7 +52,7 @@
     "You again! Good. Hold this.",
     "The big one already took my good spanner. You want the bad one?",
     "Mango, then work. Or work, then mango. Same mango.",
-    {"x": "Leave her a red soda. She likes red. Everybody knows.", "at": "spirit"},
+    {"x": "Leave a red soda. The house spirits like red. Everybody knows.", "at": "spirit"},
     {"x": "That rental man still thinks I'm his auntie. Good. He's scared of auntie.", "when": {"flag": "pat_claim_mee"}}
    ],
    "flat": [
@@ -83,7 +83,7 @@
     "Plugs clean, grate fine. Your face, tired. Sleep.",
     "Jai yen yen. You walk like you're late for something.",
     "Tell me what the ski said today.",
-    {"x": "You came to say hello to her? Good manners. She notices.", "at": "spirit"},
+    {"x": "You came to greet the house spirits? Good manners. They notice.", "at": "spirit"},
     {"x": "The garland is still on your bow. Leave it. She decides when.", "when": {"flag": "pat_soundcheck", "notseen": "pat_res_any"}}
    ],
    "down": [
@@ -104,12 +104,12 @@
     "You smell like the sea and two-stroke. Perfect.",
     "Mangoes, ripe, already cut. Don't tell Ton.",
     "You look lucky today. Lucky, and a fresh impeller. Both.",
-    {"x": "She knows your face now. Bow a little. Good.", "at": "spirit", "when": {"flag": "pat_blessed"}}
+    {"x": "They know your face now. Bow a little. Good.", "at": "spirit", "when": {"flag": "pat_blessed"}}
    ],
    "flat": [
     "My knee says rain, the radio says no. We see who wins.",
     "Your grate is fine. I checked twice. Once for me, once for her.",
-    "Rice first, then racing. Always rice first.",
+    "Eat. Hungry riders turn in early.",
     "The wind turns west soon. Your second turn gets ugly. Be patient.",
     "You. Good. Hold the torch.",
     {"x": "My stool, your stool. The noodle lady knows now.", "at": "market"},
@@ -158,7 +158,7 @@
     {"t": "Ask what they study", "tone": "honest", "fx": {"t": 3, "b": 2}, "r": "Engineering and law. One fixes, one argues. Mee, in halves."},
     {"t": "Pay for the week's work, and then some", "cost": 40, "fx": {"b": 4}, "r": "Mee takes the extra without a word. Tuition never argues."},
     {"t": "\"They must be proud of you.\"", "tone": "sweet", "fx": {"b": 2}, "r": "\"They are embarrassed of me. That's how I know.\""}]},
-  {"id": "mee_c_faith", "ask": "Ask why the spirit house gets red soda", "st": 2, "when": {"t": 60},
+  {"id": "mee_c_faith", "ask": "Ask if she really believes in the spirit", "st": 2, "when": {"t": 60},
    "line": "Spirit or impeller, people ask me. Why choose? Both keep you alive.",
    "opts": [
     {"t": "\"Then I'll keep both.\"", "tone": "honest", "fx": {"t": 3, "b": 2}},
@@ -174,13 +174,13 @@
  "react": {
   "listen": {
    "up": ["Good. And then?", "Ha. Go on, go on.", "Good story. The engine liked it too."],
-   "flat": ["Mm. Go on.", "I'm listening. My hands are busy, not my ears.", "Slowly. The glue needs ten minutes anyway."],
+   "flat": ["Mm. Keep talking. I'm torquing.", "I'm listening. My hands are busy, not my ears.", "Slowly. The glue needs ten minutes anyway."],
    "down": ["I hear you. Sit a while.", "Bad days end. Engines taught me that.", "Tell me. Then we eat something."]
   },
   "joke": {
    "up": ["Ha! I tell Ton. Ton will tell it worse.", "Funny. The big one's jokes are worse.", "You're funny for somebody so sunburnt."],
    "flat": ["Mm. Funny.", "I laughed inside. It's a long way out.", "Tell it to the engine. It's had a hard week."],
-   "down": ["Hm. Save it.", "Later I laugh. Not now.", "Keep it. I'll want it after the race."]
+   "down": ["Hm. Save it.", "Not now. My face is busy.", "Keep it. I'll want it after the race."]
   }
  },
  "race": {
@@ -202,7 +202,7 @@
   "back": [
    "Back of the field, but whole. Whole comes first with me.",
    "The sea was in a mood. Not your fault.",
-   "Next year. A spirit learns your face slowly."
+   "A spirit learns your face slowly. Be patient with her."
   ],
   "dnf": [
    "Come here. Sit. The ski can wait. You can't.",
@@ -217,15 +217,15 @@
   "ahead": {
    "nico": {
     "win": ["Flowers, very aerodynamic. Ha. Go and tell the shiny one."],
-    "pod": ["Ahead of the shiny one. The flowers say hello."],
+    "pod": ["Podium, and the shiny one looked at your stern all the way home."],
     "pts": ["Ahead of the one who laughed at my flowers. Good enough."],
     "back": ["Behind many. Ahead of the shiny one. I'll take it."]
    },
    "camille": {
     "win": ["The quiet one watched you go. Good face to beat."],
     "pod": ["Ahead of the quiet one. That one doesn't lose easy."],
-    "pts": ["Ahead of the quiet one. Careful rider, that one."],
-    "back": ["Ahead of the quiet one, even from back there."]
+    "pts": ["Points, and the quiet one never got by. In this chop, that's something."],
+    "back": ["Bad day, but the quiet one saw your back. Remember that."]
    }
   },
   "behind": {
@@ -252,11 +252,10 @@
  "beats": [
   {"id": "pat_blessing", "k": "mee", "leg": "R2", "wd": 3, "slot": "a", "fixed": true, "at": "paddock", "title": "The garland",
    "scene": [
-    {"bg": "paddock", "light": "day", "who": [["mee", "flat"]],
-     "shot": "Mee knots a marigold garland and a strip of coloured cloth at a ski's bow in the paddock, afternoon, the hull cropped and blurred.",
+    {"kind": "insert", "insert": "garland",
      "cap": "Mee is tying marigolds to your bow. She doesn't ask. She has done it already."},
     {"bg": "paddock", "light": "day", "who": [["mee", "up"]],
-     "shot": "Mee turns from the bow of a cropped ski toward the camera in the afternoon paddock, pointing a spanner, laughing.",
+     "shot": "Mee turns toward the camera by her gazebo in the afternoon paddock, pointing a spanner, laughing, marigold petals on her sleeves.",
      "say": [["mee", "Mae Ya Nang lives in the bow. Tomorrow at dawn, a monk blesses it. I asked."]]},
     {"kind": "phone", "who": [["ying", "flat"]],
      "cap": "Ying: \"Sound check, six a.m. tomorrow. Only slot. My engineer sleeps all day.\""},
@@ -264,7 +263,7 @@
      "shot": "Nico in a crimson-palm silk shirt and gold aviators strolls past Mee's gazebo on the sand in the afternoon, grinning toward the camera.",
      "say": [["nico", "Flowers. Very aerodynamic."]]},
     {"bg": "paddock", "light": "day", "who": [["mee", "cold"]],
-     "shot": "Mee wipes her hands on a rag by her gazebo in the afternoon, not looking up, the garland's marigolds bright behind her.",
+     "shot": "Mee wipes her hands on a rag by her gazebo in the afternoon, not looking up, a basket of spare marigolds beside her.",
      "say": [["mee", "Don't ask me to move it. The monk has other boats. Dawn, or no monk."]]}],
    "ch": [
     {"t": "The blessing, at dawn", "tone": "honest", "fx": {"flag": "pat_blessed", "b": 10, "t": 8}, "r": "Mee nods once, hard, as if you had passed a test."},
@@ -274,13 +273,13 @@
    "scene": [
     {"bg": "paddock", "light": "night", "who": [["mee", "flat"]],
      "shot": "Mee steps out of her dark workshop gazebo into a work lamp's light at night, hair flattened from sleep, squinting toward the camera.",
-     "cap": "Mee sleeps in her gazebo on race weeks. Voices at two in the morning wake her."},
-    {"bg": "paddock", "light": "night", "who": [["mee", "flat"], ["camille", "flat"]],
-     "shot": "Mee bends over an open pump housing under a work lamp at night, Camille beside her holding a torch on it, neither speaking.",
-     "say": [["mee", "Wear ring's good. Bolts in a cross, not a circle, or it weeps by Sunday."]]},
+     "cap": "Mee sleeps in her gazebo on race weeks. Your work lamp at two wakes her."},
+    {"bg": "paddock", "light": "night", "who": [["mee", "flat"]],
+     "shot": "Mee tucks a heavy torch under one arm beside a work lamp at night, hair flattened from sleep, nodding at an open pump housing.",
+     "say": [["mee", "Torch is mine. Bolts in a cross, not a circle, or it weeps by Sunday. Bed."]]},
     {"bg": "paddock", "light": "night", "who": [["mee", "up"]],
      "shot": "Mee shuffles back toward her dark gazebo at night, one hand raised over her shoulder without turning, a work lamp glowing behind.",
-     "say": [["mee", "Quiet one, you hold a torch steady. Rare. Now both of you, sleep."]]}]},
+     "say": [["mee", "I was never here. You never woke me. Good night."]]}]},
 
   {"id": "mee_dawn", "k": "mee", "leg": "R2", "wd": 4, "slot": "m", "ev": "am", "when": {"flag": "pat_blessed"}, "title": "The monk",
    "scene": [
@@ -318,13 +317,12 @@
      "v": [{"when": {"flag": "pat_ton_cup"}, "say": [["ton", "I win a cup, and Nico steals our garland. Mee has gone very quiet."]]}]},
     {"kind": "phone", "who": [["ying", "up"]],
      "cap": "Ying: \"Your photo is on my bar. Nico's is in the kitchen. Don't ask.\"",
-     "v": [{"when": {"flag": "pat_throw_r2"}, "cap": "Ying: \"Your photo is on my bar. Teo hasn't seen it yet. Good.\""},
-           {"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Your photo's on my bar.\" And Nok: \"Who's the clown in the flowers?\""}]},
+     "v": [{"when": {"flag": "pat_throw_r2"}, "cap": "Ying: \"Your photo is on my bar. Teo hasn't seen it yet. Good.\""}]},
     {"bg": "paddock", "light": "night", "who": [["mee", "flat"]],
      "shot": "Mee walks back across the sand under canopy lights at night, a marigold garland over one arm, her face giving nothing away.",
-     "cap": "Mee holds out a hand until Nico gives it back. Not a word. Then: your mirror.",
-     "v": [{"when": {"flag": "pat_soundcheck"}, "cap": "Not a word to Nico. To you: \"No monk, but the spirit stayed.\" Onto your mirror."},
-           {"when": {"ahead": "camille"}, "cap": "Not a word to Nico. Behind Nico, ahead of Camille: Mee counts that. Your mirror."}]}],
+     "cap": "Mee holds out a hand until Nico gives it back, then ties it to your mirror.",
+     "v": [{"when": {"flag": "pat_soundcheck"}, "cap": "\"No monk, and Mae Ya Nang stayed anyway,\" Mee says, and ties it to your mirror."},
+           {"when": {"ahead": "camille"}, "cap": "You beat Camille, and Mee counts that. The garland goes on your mirror."}]}],
    "ch": [
     {"t": "Laugh at Nico with Mee", "tone": "funny", "fx": {"t": 5}, "r": "Mee's mouth twitches. From Mee, that's a laugh."},
     {"t": "\"It suited Nico.\"", "tone": "cool", "fx": {"b": -2, "respect": {"nico": 2}}, "r": "Mee looks at you the way she looks at a stripped thread."},
@@ -337,8 +335,7 @@
      "shot": "Nico in gold aviators poses with a marigold garland draped like a scarf by Mee's gazebo at night, Mee watching with folded arms.",
      "cap": "Nico has found the garland and wears it like a feather boa for the phones."},
     {"kind": "phone", "who": [["ying", "up"]],
-     "cap": "Ying: \"Your photo is on my bar. Nico's would need a bigger bar.\"",
-     "v": [{"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Your photo's on my bar.\" And Nok: \"Who's the clown in the flowers?\""}]},
+     "cap": "Ying: \"Your photo is on my bar. Nico's would need a bigger bar.\""},
     {"bg": "paddock", "light": "night", "who": [["mee", "flat"], ["ton", "flat"]],
      "shot": "Mee ties a marigold garland to the bow of Ton's blue-and-white ski under canopy lights at night, Ton watching, cap pushed back.",
      "cap": "Mee holds out a hand until Nico gives it back. Not a word. It goes to Ton.",
@@ -360,16 +357,15 @@
            {"when": {"flag": "pat_ton_won"}, "say": [["ton", "My father's trophy. You beat me on his ski. He'd like you. He'd hate it."]]}]},
     {"kind": "phone", "who": [["ying", "up"]],
      "cap": "Ying: \"Your photo goes on my bar. Second shelf is for heroes.\"",
-     "v": [{"when": {"flag": "pat_soundcheck"}, "cap": "Ying: \"You sang on my stage and stood on the podium. Your photo, top shelf.\""},
-           {"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Your photo goes on my bar.\" Nok: \"Second or third? Divers can't count.\""}]},
+     "v": [{"when": {"flag": "pat_soundcheck"}, "cap": "Ying: \"You sang on my stage and stood on the podium. Your photo, top shelf.\""}]},
     {"kind": "insert", "insert": "garland",
      "cap": "Four days on the bow, salt-stiff. Mee unties it and hangs it on your mirror."},
     {"bg": "paddock", "light": "night", "who": [["mee", "flat"]],
      "shot": "Mee stands with her hands on her hips at her gazebo under canopy lights at night, nodding toward the camera, satisfied.",
      "say": [["mee", "Podium. Mae Ya Nang is careful. She gives a little, then she watches."]],
-     "v": [{"when": {"ahead": "nico"}, "say": [["mee", "Ahead of the shiny one. Go and ask how the flowers rode. Then hang them up."]]},
+     "v": [{"when": {"ahead": "nico"}, "say": [["mee", "Go and ask the shiny one how my flowers rode. Then come back for mango."]]},
            {"when": {"behind": "camille"}, "say": [["mee", "Podium, and the quiet one ahead. Careful rider. Mae Ya Nang likes careful."]]},
-           {"when": {"flag": "pat_tan_vouch"}, "say": [["mee", "You stood up for Tan. Spirits see that. So do I. Keep her."]]}]}],
+           {"when": {"flag": "pat_tan_vouch"}, "say": [["mee", "You stood up for Tan. Spirits see that. So do I. Keep the flowers."]]}]}],
    "ch": [
     {"t": "Make a wai to Mee", "tone": "sweet", "fx": {"b": 3}},
     {"t": "Ask Ton about his father", "tone": "honest", "fx": {"bk": {"ton": 4}}, "r": "Ton talks until the canopy lights buzz. Mee pretends not to listen."},
@@ -383,13 +379,12 @@
      "say": [["ton", "My father's trophy. A small race, long ago. Next year, mine beside it."]],
      "v": [{"when": {"flag": "pat_ton_cup"}, "say": [["ton", "My father's trophy. And since yesterday, mine. Same shelf now. Look!"]]}]},
     {"kind": "phone", "who": [["ying", "up"]],
-     "cap": "Ying: \"Your photo goes on my bar. Second shelf is for heroes.\"",
-     "v": [{"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Your photo goes on my bar.\" Nok: \"Second or third? Divers can't count.\""}]},
+     "cap": "Ying: \"Your photo goes on my bar. Second shelf is for heroes.\""},
     {"bg": "paddock", "light": "night", "who": [["mee", "flat"], ["ton", "up"]],
      "shot": "Mee knots a marigold garland onto the bow of Ton's blue-and-white ski under canopy lights at night, Ton grinning beside it.",
-     "say": [["mee", "Podium. She gives a little, then she watches. Ton needs her more. Today."]],
-     "v": [{"when": {"ahead": "nico"}, "say": [["mee", "Ahead of the shiny one. Go and ask how the flowers rode. Now, Ton."]]},
-           {"when": {"behind": "camille"}, "say": [["mee", "Podium. The quiet one was ahead. Tonight the spirit minds Ton. Ton needs luck."]]}]}],
+     "say": [["mee", "Podium. Mae Ya Nang gives a little, then watches. These go to Ton tonight."]],
+     "v": [{"when": {"ahead": "nico"}, "say": [["mee", "Go and ask the shiny one how my flowers rode. These go to Ton."]]},
+           {"when": {"behind": "camille"}, "say": [["mee", "Podium. The quiet one was ahead. Tonight the flowers go to Ton. He needs luck."]]}]}],
    "ch": [
     {"t": "Make a wai to Mee", "tone": "sweet", "fx": {"b": 3}},
     {"t": "Ask Ton about his father", "tone": "honest", "fx": {"bk": {"ton": 4}}, "r": "Ton talks until the canopy lights buzz. Mee pretends not to listen."},
@@ -406,8 +401,7 @@
            {"when": {"flag": "pat_ton_won"}, "say": [["ton", "I lost to you Thursday, everybody lost to you today. I feel better."]]}]},
     {"kind": "phone", "who": [["ying", "up"]],
      "cap": "Ying: \"Your photo goes over my bar, next to the fire licence. Top honour.\"",
-     "v": [{"when": {"flag": "pat_throw_r2_dx"}, "cap": "Ying: \"Teo paid his bill and left without dessert. Teo never skips dessert.\""},
-           {"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Your photo goes over my bar. Top honour.\" And Nok: \"Whole boat yelled.\""}]},
+     "v": [{"when": {"flag": "pat_throw_r2_dx"}, "cap": "Ying: \"Teo paid his bill and left without dessert. Teo never skips dessert.\""}]},
     {"kind": "insert", "insert": "garland",
      "cap": "Four days on the bow, salt-stiff. Mee unties it and hangs it on your mirror."},
     {"bg": "paddock", "light": "night", "who": [["mee", "up"]],
@@ -430,11 +424,10 @@
            {"when": {"flag": "pat_ton_won"}, "say": [["ton", "I lost to you Thursday, everybody lost to you today. I feel better."]]}]},
     {"kind": "phone", "who": [["ying", "up"]],
      "cap": "Ying: \"Your photo goes over my bar, next to the fire licence. Top honour.\"",
-     "v": [{"when": {"flag": "pat_throw_r2_dx"}, "cap": "Ying: \"Teo paid his bill and left without dessert. Teo never skips dessert.\""},
-           {"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Your photo goes over my bar. Top honour.\" And Nok: \"Whole boat yelled.\""}]},
+     "v": [{"when": {"flag": "pat_throw_r2_dx"}, "cap": "Ying: \"Teo paid his bill and left without dessert. Teo never skips dessert.\""}]},
     {"bg": "paddock", "light": "night", "who": [["mee", "up"], ["ton", "up"]],
      "shot": "Mee knots a marigold garland onto the bow of Ton's blue-and-white ski under canopy lights at night, laughing, Ton bowing his head.",
-     "say": [["mee", "Mae Ya Nang likes you. Or the impeller does. Both. Now she minds Ton."]],
+     "say": [["mee", "Mae Ya Nang likes you. Or the impeller does. Both. Now the flowers go to Ton."]],
      "v": [{"when": {"flag": "pat_soundcheck"}, "say": [["mee", "No monk, and she likes you anyway. Or the impeller does. Now, Ton."]]},
            {"when": {"seen": "camille_pump"}, "say": [["mee", "Mae Ya Nang likes you. The quiet one with the torch came to look. Now, Ton."]]}]}],
    "ch": [
@@ -451,16 +444,15 @@
      "v": [{"when": {"flag": "pat_ton_cup"}, "say": [["ton", "I have a cup and you have points. Tonight we share the cup. Mee says so."]]}]},
     {"kind": "phone", "who": [["ying", "flat"]],
      "cap": "Ying: \"On my deck we drink to points too. Smaller glasses.\"",
-     "v": [{"when": {"flag": "pat_throw_r2"}, "cap": "Ying: \"Teo is very cheerful tonight. I am not. Come and drink something honest.\""},
-           {"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"We toast points too. Smaller glasses.\" Nok: \"Smart fish hide mid-pack.\""}]},
+     "v": [{"when": {"flag": "pat_throw_r2"}, "cap": "Ying: \"Teo is very cheerful tonight. I am not. Come and drink something honest.\""}]},
     {"bg": "paddock", "light": "night", "who": [["mee", "flat"]],
      "shot": "Mee turns a marigold garland over in her hands at her workbench under canopy lights at night, looking toward the camera.",
-     "say": [["mee", "Spirit needs time. Ton keeps her till next year. Then, you."]],
-     "v": [{"when": {"behind": "nico"}, "say": [["mee", "Even spirits have bad days. Ton keeps her. Next year, you."]]},
-           {"when": {"ahead": "camille"}, "say": [["mee", "Ahead of the quiet one. Good. Spirit needs time. Ton keeps her. Next year, you."]]},
-           {"when": {"flag": "pat_blessed"}, "say": [["mee", "Blessed, and points. Spirit needs time. Ton keeps her. Next year, you."]]}]}],
+     "say": [["mee", "Spirit needs time. The flowers go on Ton's bow. Next year, yours."]],
+     "v": [{"when": {"behind": "nico"}, "say": [["mee", "Even spirits have bad days. The flowers go to Ton. Next year, yours."]]},
+           {"when": {"ahead": "camille"}, "say": [["mee", "Ahead of the quiet one. Good. Spirit needs time. Now the flowers go to Ton."]]},
+           {"when": {"flag": "pat_blessed"}, "say": [["mee", "Blessed, and points. Spirit needs time. The flowers go on Ton's bow."]]}]}],
    "ch": [
-    {"t": "\"Next year, then.\"", "tone": "honest", "fx": {"b": 3, "t": 2}},
+    {"t": "\"Keep the flowers warm for me.\"", "tone": "honest", "fx": {"b": 3, "t": 2}},
     {"t": "Help Mee pack the gazebo", "fx": {"b": 4, "en": -10}, "r": "She lets you carry the heavy box. Then the heavier one."}]},
 
   {"id": "pat_res_back", "k": "mee", "leg": "R2", "wd": 7, "slot": "e", "fixed": true, "var": "pat_res", "pri": 5, "at": "paddock", "title": "The garland",
@@ -475,8 +467,7 @@
      "v": [{"when": {"behind": "nico"}, "say": [["ton", "Mee gave me the garland. Let Nico laugh at my ski now. I don't mind."]]},
            {"when": {"flag": "pat_ton_won"}, "say": [["ton", "You beat me Thursday. The sea beat you today. Now we're even. Garland's mine."]]}]},
     {"kind": "phone", "who": [["ying", "flat"]],
-     "cap": "Ying: \"Tourists finish last all week and still order dessert. Come and order.\"",
-     "v": [{"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Last place still gets dessert. Come.\" Nok: \"Rough sea. Mai pen rai.\""}]},
+     "cap": "Ying: \"Tourists finish last all week and still order dessert. Come and order.\""},
     {"bg": "paddock", "light": "night", "who": [["mee", "down"]],
      "shot": "Mee wipes a new impeller slowly with a rag at her workbench under canopy lights at night, looking out at the dark sea.",
      "say": [["mee", "The big one owes me a good impeller now. Next year, I collect. You come too."]],
@@ -491,13 +482,12 @@
    "when": {"res": {"band": "dnf"}},
    "scene": [
     {"bg": "paddock", "light": "night", "who": [["ton", "down"], ["mee", "down"]],
-     "shot": "Mee lifts a marigold garland off a cropped ski's bow under canopy lights at night, Ton standing close with his cap in his hands.",
+     "shot": "Mee holds a marigold garland in both hands under canopy lights at night, Ton standing close with his cap in his hands.",
      "say": [["ton", "Mee says the ski is fine. Mee says sit. I do what Mee says. So do you."]],
      "v": [{"when": {"flag": "pat_ton_cup"}, "say": [["ton", "Keep my cup tonight. I mean it. Mee says you sit first."]]},
            {"when": {"seen": "camille_pump"}, "say": [["ton", "Camille came by to ask if you were hurt. Didn't stay. Mee says sit."]]}]},
     {"kind": "phone", "who": [["ying", "down"]],
-     "cap": "Ying: \"Come up to my deck. Nobody asks questions there. Not even me.\"",
-     "v": [{"when": {"flag": "pat_nok_met"}, "cap": "Ying: \"Come up to my deck. No questions.\" Nok: \"Heard you went in. OK? Answer.\""}]},
+     "cap": "Ying: \"Come up to my deck. Nobody asks questions there. Not even me.\""},
     {"bg": "spirit", "light": "night", "who": [["mee", "flat"]],
      "shot": "Mee hangs a marigold garland on the spirit house by the beach road at night and lights a stick of incense, candlelight on her face.",
      "cap": "Mee hangs the garland on the spirit house and lights one stick. For you.",
