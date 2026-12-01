@@ -156,10 +156,14 @@
     {"t": "\"You never peeled it off.\"", "tone": "honest", "fx": {"t": 4, "know": 1}, "r": "\"It's under varnish. Peeling it would damage the table.\""},
     {"t": "Crouch down and look at it", "tone": "cool", "fx": {"sp": 3, "know": 1}, "r": "Marlo checks the radar the whole time. The radar is fine."}]},
   {"id": "marlo_c_why", "ask": "Ask what really happened two seasons back", "st": 1, "when": {"t": 50},
-   "line": "You asked me to skip the ticket for your season. I said no. Then I ran first.",
+   "line": "You asked me to sit out the ticket for your season. I said no. Then I packed.",
    "opts": [
-    {"t": "\"I was going to say it was fine.\"", "tone": "honest", "fx": {"t": 5, "know": 2}, "r": "\"I know. That's why I ran. Fine was worse.\""},
-    {"t": "Say nothing. Stand at the rail with Marlo.", "tone": "cool", "fx": {"b": 4, "know": 2}}]},
+    {"t": "\"I was going to say it was fine.\"", "tone": "honest", "fx": {"t": 5, "know": 2},
+     "r": "\"I know. You got as far as 'it's'. The bag was zipped by 'fine'.\""},
+    {"t": "\"You were right to say no.\"", "tone": "cool", "fx": {"t": 3, "b": 2, "know": 2},
+     "r": "\"I know. Two seasons of right. It's a narrow bunk.\""},
+    {"t": "Say nothing. Stand at the rail with Marlo.", "tone": "cool", "fx": {"b": 4, "know": 2},
+     "r": "Marlo's hand lands on the rail an inch from yours. Stays there. Doesn't close the inch."}]},
   {"id": "marlo_c_late", "ask": "Ask why Marlo stays up after the guests leave", "st": 2, "when": {"t": 70},
    "line": "I keep a second log. Every name Vos brings aboard. Boyd. A banker. An Italian.",
    "opts": [
@@ -217,7 +221,6 @@
  },
  "beats": [
   {"id": "marlo_lantern", "leg": "L0", "wd": 4, "slot": "e", "at": "marina", "label": "Marlo on the Lantern's aft deck",
-   "fx": {"flag": "mia_marlo_met"},
    "scene": [
     {"bg": "marina", "light": "night", "who": [["marlo", "flat"]],
      "shot": "Marlo Jaramillo coiling a line on a tall white yacht's lit aft deck at night, back to the camera, the long dock empty behind.",
@@ -234,7 +237,7 @@
     {"t": "\"I'm about to.\"", "tone": "bold", "fx": {"sp": 5}, "r": "Marlo almost smiles. From Marlo, almost is a lot."},
     {"t": "\"Ask me in October.\"", "tone": "cool", "fx": {"sp": 5}, "r": "\"October.\" Marlo says it like a heading to steer by."},
     {"t": "\"I missed you.\"", "tone": "sweet", "fx": {"sp": -3, "t": 2}, "r": "\"Don't.\" Marlo goes back to the line. Coils it again."}]},
-  {"id": "marlo_sunday", "in": "chela_sunday2", "when": {"flag": "mia_marlo_sunday"}, "fx": {"flag": "mia_marlo_met"},
+  {"id": "marlo_sunday", "in": "chela_sunday2", "when": {"flag": "mia_marlo_sunday"},
    "scene": [
     {"bg": "casa", "who": [["marlo", "flat"], ["chela", "flat"]],
      "shot": "Marlo Jaramillo at Chela Ruiz's carport gate in a white officer's shirt holding a plastic tub of flan, Chela squinting at it over her glasses.",
@@ -253,7 +256,7 @@
    "scene": [
     {"bg": "marina", "light": "night", "who": [["marlo", "flat"]],
      "shot": "Marlo Jaramillo leaning on a white yacht's stern rail at night, white officer's shirt, sailboat masts dark behind, arms folded.",
-     "cap": "Off watch, still in whites. Marlo has been at this rail since the guests went below."},
+     "cap": "Off watch, still in whites. Marlo has held this rail since the guests went in."},
     {"bg": "marina", "light": "night", "who": [["marlo", "cold"]],
      "shot": "Marlo Jaramillo turning from the stern rail toward the camera at night, aviators in one hand, jaw set.",
      "say": [["marlo", "Why now? You lost and I left. You win and I'm back?"]]},
@@ -313,7 +316,7 @@
      "r": "\"A guest.\" Marlo says it like a door closing."},
     {"t": "\"Jealous, First Officer?\"", "tone": "bold", "fx": {"sp": 3},
      "r": "\"Don't.\" Marlo keeps walking. Slower."}]},
-  {"id": "marlo_anchor", "in": "cay_lantern", "when": {"flag": "cay_run", "noflag": "cay_kept"},
+  {"id": "marlo_anchor", "in": "cay_lantern", "var": "marlo_anchor", "pri": 2, "when": {"flag": "cay_run", "noflag": "cay_kept"},
    "scene": [
     {"bg": "cay:lantern", "light": "night", "who": [["marlo", "cold"]],
      "shot": "Marlo Jaramillo standing on a white yacht's lowered swim platform at night in a white officer's shirt, deck lights above, gusts flattening the dark water.",
@@ -322,13 +325,15 @@
      "shot": "Marlo Jaramillo close on the swim platform at night, aviators in one fist, eyes on something below the camera, wind in the shirt.",
      "say": [["marlo", "Don't tell me. I can see the envelope. I can count the guests it's for."]]}],
    "ch": [
-    {"t": "Deliver it, and lie to Marlo", "fx": {"dirty": 5000, "lie": 1, "secret": ["marlo", 25, "crime"]},
-     "r": "Marlo lets you past. Marlo writes something down after."},
+    {"t": "Deliver it, and lie to Marlo", "fx": {"dirty": 5000, "en": -30, "lie": 1, "secret": ["marlo", 25, "crime"]},
+     "then": [{"bg": "cay:lantern", "light": "night", "who": [["clive", "up"]],
+       "shot": "Clive Abernathy in a pale linen suit and pink tie at a yacht's lit salon doors at night, tucking a thick plain envelope into his jacket.",
+       "cap": "Clive pockets it without looking. On the platform, Marlo writes something down."}]},
     {"t": "Hand Marlo the envelope", "tone": "honest", "fx": {"t": 8, "flag": "mia_marlo_env"},
      "then": [{"bg": "cay:lantern", "light": "night", "who": [["marlo", "flat"]],
        "shot": "Marlo Jaramillo on the swim platform at night tucking a thick plain envelope inside the white officer's shirt, already turning toward the stairs.",
        "say": [["marlo", "Clive gets it from me. Logged. You get nothing. That's the deal."]]}]}]},
-  {"id": "marlo_anchor_quiet", "in": "cay_lantern", "when": {"noflag": "cay_run"},
+  {"id": "marlo_anchor_quiet", "in": "cay_lantern", "var": "marlo_anchor",
    "scene": [
     {"bg": "cay:lantern", "light": "night", "who": [["marlo", "flat"]],
      "shot": "Marlo Jaramillo on a white yacht's bridge wing at night in a white officer's shirt, watching the party below, the town's lights behind.",
@@ -685,7 +690,7 @@
  "morning": [
   {"id": "marlo_morning_loft", "when": {"at": "bay7"},
    "scene": [
-    {"kind": "morning", "who": [["marlo", "up"]], "cap": "First light in the loft. Marlo is already in whites, lacing a deck shoe, not leaving yet."}]},
+    {"kind": "morning", "who": [["marlo", "up"]], "cap": "First light in the loft. Marlo, already in whites, laces a deck shoe. Slowly."}]},
   {"id": "marlo_morning_mess",
    "scene": [
     {"kind": "morning", "who": [["marlo", "up"]], "cap": "Six a.m., the Lantern's crew mess. Off duty till eight. Two coffees, one spoon."}]}
