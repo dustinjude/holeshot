@@ -24,14 +24,14 @@
   },
   "0": {
    "up": [
-    "Hey, boss! Drain plug out? Good. We'll get along.",
-    "New hull on my lake. Let's see how clean you keep it.",
-    "Welcome to Havasu. Everything that floats comes through me."
+    "Hey, skipper! Drain plug out? Good. We'll get along.",
+    "You came through my line last October. Clean. Let's keep the streak.",
+    "Back at Havasu. Everything that floats still comes through me."
    ],
    "flat": [
     "Registration, launch history, last water you were on. In that order.",
     "Clean, drain, dry. Say it with me. Nobody ever does.",
-    "Hold up, boss. Inspection first, small talk after.",
+    "Hold up, skipper. Inspection first, small talk after.",
     {
      "x": "Pull up to the cone. All the way. Your trailer won't break.",
      "at": "decon"
@@ -40,18 +40,18 @@
    "down": [
     "Long line today. Everybody wants to be first.",
     "Hundred degrees on this asphalt. Don't make it a hundred and one.",
-    "Sorry, boss. It's been a day of people who argue."
+    "Sorry. It's been a day of people who argue."
    ],
    "cold": [
-    "That puddle in your hull is a long conversation. Let's not have it.",
+    "I'll inspect you, skipper. I don't have to chat with you.",
     "I don't care who sponsors you. Drain plug.",
     "You can wait in line like the bass boats."
    ]
   },
   "1": {
    "up": [
-    "Look who keeps a dry hull! I could cry.",
-    "My favourite racer this week, and the competition's not great.",
+    "Dry hull again! I could cry.",
+    "My cleanest racer this week, and the competition's not great.",
     "Hey! You came back without a puddle. Growth.",
     {
      "x": "You took the hot water without a fight. I told the whole shift.",
@@ -61,7 +61,7 @@
     }
    ],
    "flat": [
-    "What's up, boss? Make it quick, the line's backing onto the road.",
+    "What's up, skipper? Make it quick, the line's backing onto the road.",
     "Lake's at seventy-eight degrees. I check that too.",
     "You need something, or you just like the steam?",
     {
@@ -71,11 +71,16 @@
    ],
    "down": [
     "Some guy tried to tell me his boat was clean. It had a fish in it.",
-    "Twelve hours in a sun hat. Ask me tomorrow.",
+    {
+     "x": "Twelve hours in a sun hat. Ask me tomorrow.",
+     "when": {
+      "slot": "e"
+     }
+    },
     "Rough shift. People think rules are for other people."
    ],
    "cold": [
-    "Clipboard's up, boss. That's not a good sign for you.",
+    "Clipboard's up, skipper. That's not a good sign for you.",
     "I'll talk. Doesn't mean I'm happy to.",
     "Talk while I work. I'm not stopping for it.",
     {
@@ -88,9 +93,9 @@
   },
   "2": {
    "up": [
-    "There's my clean hull! Sit. I've got cold water and opinions.",
+    "My clean hull! I've got cold water and opinions.",
     "You're all right, you know. For somebody who drives in circles.",
-    "Hey, you! Take the cone in the shade. That's the good cone.",
+    "Hey, you! Your hull's on my good list. It's a short list.",
     {
      "x": "I watched your practice from the line. You're tidy in the turns.",
      "at": "decon"
@@ -126,11 +131,11 @@
   },
   "3": {
    "up": [
-    "There you are! The cleanest hull on the lake, and I'd know.",
-    "You're my favourite part of the week. The mussels come second.",
-    "Hey, boss. No. Not boss. You're past boss now.",
+    "Cleanest hull on the lake just walked up. I'd know.",
+    "You're the only hull I look forward to. The mussels come second.",
+    "Hey, skipper. No. Not skipper. You're past skipper now.",
     "Come here. I brought tamales. My aunt made too many on purpose.",
-    "You made my whole line laugh this morning. They never laugh.",
+    "Last time you came through, my whole line laughed. They never laugh.",
     {
      "x": "You told the truth on that wash bay. Nobody makes that easy.",
      "when": {
@@ -197,16 +202,16 @@
    "id": "maribel_c_river",
    "ask": "Ask where she learned the water",
    "st": 1,
-   "line": "My dad's bait shop below the dam. I could read a current before I could read.",
+   "line": "My dad's fuel dock below the dam. I could read a current before I could read.",
    "opts": [
     {
-     "t": "Ask if the shop's still there",
+     "t": "Ask if the dock's still there",
      "tone": "honest",
      "fx": {
       "t": 5,
       "b": 2
      },
-     "r": "\"Gone. It's a phone store now. Dad drives the long way round.\""
+     "r": "\"Gone. The river's lower now than the pumps were tall.\""
     },
     {
      "t": "Ask what the river taught her",
@@ -217,12 +222,12 @@
      "r": "\"It doesn't care what you meant. Only what you did. Same as me.\""
     },
     {
-     "t": "\"Bait shop to badge. Nice.\"",
+     "t": "\"Fuel dock to badge. Nice.\"",
      "tone": "cool",
      "fx": {
       "b": 1
      },
-     "r": "\"There's no badge, boss. Just a hat.\""
+     "r": "\"There's no badge, skipper. Just a hat.\""
     }
    ]
   },
@@ -298,13 +303,13 @@
     "I'm writing that down. Not really. Maybe."
    ],
    "flat": [
-    "Go on. The trailer's not going anywhere.",
-    "I'm listening. I'm also checking this drain plug.",
-    "And? Don't stop there, boss."
+    "I've got eleven minutes of break. They're yours.",
+    "Keep talking. I can check a drain plug and listen.",
+    "Back up. Who said what?"
    ],
    "down": [
     "That's hard. Sit in the shade a minute.",
-    "That's a lot to haul. Unhitch it here a minute.",
+    "Mm. River taught me to shut up and listen. Go on.",
     "Come here. Water first. Then the rest."
    ]
   },
@@ -316,12 +321,12 @@
    ],
    "flat": [
     "Mm. I've heard that one from a bass boat.",
-    "The line's too long for that one, boss.",
-    "Cute, boss. Next."
+    "That one needs a second inspection.",
+    "Cute, skipper. Next."
    ],
    "down": [
-    "Ask me again when the floodlights go off.",
-    "Save it for when I'm off shift.",
+    "Not on my line, skipper. Lines are for working.",
+    "Mm. I'm logging that as an attempt.",
     "Nice try. Thank you for trying."
    ]
   }
@@ -338,14 +343,14 @@
    "The bass boats are jealous. They'll get over it."
   ],
   "pts": [
-   "Middle of the pack, top of my list. Different lists.",
+   "Dry, upright and in the points. On my lake that's a good day.",
    "Good enough for the lake. Better than most.",
    "Points are points. Go eat something."
   ],
   "back": [
-   "Can't talk, boss. Forty trailers in line, and the sun isn't waiting.",
+   "Can't talk, skipper. Forty trailers in line. Find me at my break.",
    "Saw it from the line. Didn't stop working. Sorry.",
-   "Head up, boss. I'd wave, but I've got a hull in my hands."
+   "Shoulders back. I'd wave, but I've got a hull in my hands."
   ],
   "dnf": [
    "Heard the rescue call from the wash bay. Had my gloves off before I knew it.",
@@ -391,7 +396,7 @@
      "say": [
       [
        "maribel",
-       "Clean, drain, dry, boss. You've got a puddle of Miami in here."
+       "Clean, drain, dry, skipper. You've got a puddle of Florida in here."
       ]
      ]
     },
@@ -562,7 +567,7 @@
      "say": [
       [
        "maribel",
-       "You were parked two rows over, boss. What did you see?"
+       "You were parked two rows over, skipper. What did you see?"
       ]
      ],
      "v": [
@@ -674,7 +679,7 @@
      "say": [
       [
        "maribel",
-       "You were parked two rows over, boss. What did you see?"
+       "You were parked two rows over, skipper. What did you see?"
       ]
      ],
      "v": [

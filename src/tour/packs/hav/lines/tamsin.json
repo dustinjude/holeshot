@@ -24,9 +24,9 @@
   },
   "0": {
    "up": [
-    "New face! Welcome to Copper Cove. Water's free, shade's first come.",
-    "You found us. Sand gets in everything. Make peace with it now.",
-    "Hydrate, rookie. That's not advice. That's venue policy.",
+    "Fourth place, back for more! Water's free, shade's first come.",
+    "You came back. Most wildcards don't. Sand still gets in everything.",
+    "Hydrate. Fourth in the world doesn't impress the sun.",
     {
      "x": "You're in row C. If row C is full, you're in row D. Don't ask me why.",
      "at": "coppercove"
@@ -34,8 +34,8 @@
    ],
    "flat": [
     "Hang on. Yes, base. No, base. Sorry, you were saying?",
-    "Passes on the clipboard, toilets past the generator, gossip everywhere.",
-    "Name and number? Good. You're in my book now. In pen."
+    "Passes on the clipboard, restrooms past the generator, gossip everywhere.",
+    "Name and number? Still in my book from last year. In pen."
    ],
    "down": [
     "Long day. The generators are winning. Give me a minute.",
@@ -51,7 +51,7 @@
   "1": {
    "up": [
     "Look at you, still alive! Want a cold one? Water. I meant water.",
-    "Look, a trailer that isn't double-parked. I could weep.",
+    "Oh good, a rider who parks inside the lines.",
     "Base, hold. I'm talking to someone who actually listens.",
     {
      "x": "Saw your photo with the founder. You smiled like a hostage.",
@@ -62,7 +62,12 @@
    ],
    "flat": [
     "Two radios, one of me. Walk with me.",
-    "Wind's up after lunch. Tie your canopy down twice.",
+    {
+     "x": "Wind's up after lunch. Tie your canopy down twice.",
+     "when": {
+      "slot": "m"
+     }
+    },
     "What do you need? Make it quick or make it funny.",
     {
      "x": "Stage crew's late. Stage crew's always late. I love them anyway.",
@@ -144,7 +149,7 @@
     }
    ],
    "down": [
-    "You're the best part of this week. Don't tell Earl.",
+    "Long week. You're the best part of it, and I'm too tired to lie.",
     "I'm fine. I'm not fine. I'll be fine when the trailers leave.",
     "I love this place. Some weeks it doesn't love me back."
    ],
@@ -264,7 +269,7 @@
       "b": 3,
       "en": -10
      },
-     "r": "Forty cones in the noon sun. She brings you a water at cone thirty."
+     "r": "Forty cones across hot sand. She brings you a water at cone thirty."
     },
     {
      "t": "Bring her a coffee instead",
@@ -287,35 +292,35 @@
  "react": {
   "listen": {
    "up": [
-    "No! And then what? Base, hold.",
+    "No! Shut up. I mean go on. Go on.",
     "Ha! Go on, go on.",
     "I love this. Keep going."
    ],
    "flat": [
-    "Both ears, hon. Go.",
+    "One ear's yours. It's the good one.",
     "Uh-huh. Then?",
-    "Go on, hon. I'm here."
+    "I'm here, hon. All of it."
    ],
    "down": [
     "Oh, hon. Come here.",
-    "That's a lot. Sit down before it sits on you.",
+    "Sit down before it sits on you.",
     "Base can burn. Tell me all of it."
    ]
   },
   "joke": {
    "up": [
-    "I'm putting that out on channel two. Everyone needs it.",
+    "Ha! Base, did you get that? Base didn't get that.",
     "Okay, that's good. I'm stealing it.",
     "Stop, I'm on a hot mic. Probably."
    ],
    "flat": [
-    "Cute. I'll laugh at the debrief.",
+    "Funny. I'll tell it on the PA and take the credit.",
     "That's a three out of five. Generous.",
     "Mild chuckle. Logged. Moving on."
    ],
    "down": [
-    "Hon, I'd laugh, but the tank's empty.",
-    "Hold that thought till the generators shut up.",
+    "Hon, I love you, and no.",
+    "The generators are funnier today, hon. Sorry.",
     "Bless you for trying."
    ]
   }
@@ -337,17 +342,17 @@
    "Not bad for the wind. Not bad at all."
   ],
   "back": [
-   "Rough one. Everybody gets one. Sandwich?",
+   "Not your day. Sandwich?",
    "The lake was cranky today. Not you. The lake.",
    "Hold your head up in my paddock. That's an order."
   ],
   "dnf": [
-   "I was on the radio to the rescue boat before you surfaced. Don't do that again.",
-   "I heard it on channel two. My heart stopped. Are you all right?",
+   "Channel two said \"rider down.\" I've aged a year. Talk to me.",
+   "Whatever quit on you, I've got a trailer and a cold drink. Sit.",
    "The rescue boat had you before I'd finished the sentence. Sit. Breathe."
   ],
   "crash": [
-   "Sit down. Don't argue. I've already called Rory.",
+   "Sit down. Don't argue. I've already called your crew.",
    "Med tent first, pride second. I've got your trailer.",
    "I've seen a lot of crashes on this water. I didn't like that one."
   ]

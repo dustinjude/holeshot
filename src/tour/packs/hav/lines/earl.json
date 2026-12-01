@@ -25,7 +25,7 @@
   "0": {
    "up": [
     "Well, hey there, friend. Pull up a chair. That one doesn't fold on you.",
-    "A racer! Sit down before the sun finds you. Root beer's in the cooler.",
+    "Fourth here last year, weren't you? Sit down before the sun finds you.",
     "Earl Dockery. Duluth, Minnesota, originally. Lately, wherever the races go.",
     {
      "x": "Welcome to the RV. The hubcap on the spare tire is a trophy. That's story one.",
@@ -95,7 +95,7 @@
     }
    ],
    "flat": [
-    "There you are. I put a root beer on ice for you an hour ago. It waited.",
+    "I put a root beer on ice for you an hour ago. It waited.",
     "Friend. Hand me that rag, and tell me something I don't know.",
     "Lake's flat as a dinner plate. Dutch'll say it won't last. Dutch'll be right.",
     {
@@ -112,7 +112,7 @@
    ],
    "cold": [
     "Didn't expect you. Well. Chair's there.",
-    "Pretty sunset coming later. You'll want to catch it from the dock.",
+    "Dock's nice at sundown. You'll want to see it once.",
     "I'm fine. Lake's fine. Everybody's fine."
    ]
   },
@@ -120,7 +120,7 @@
    "up": [
     "My friend! Come sit by me. The tree's got shade enough for two.",
     "Story number two coming up. You'll hear it, and you'll like it.",
-    "There's my favourite racer. Don't tell the others. They never come by anyway.",
+    "My favourite racer. Don't tell the others. They never come by anyway.",
     "Joanie would've liked you. She'd have fed you till you begged for mercy.",
     "Last week of the season and you're still standing. Proud of you, friend.",
     {
@@ -158,7 +158,7 @@
     }
    ],
    "down": [
-    "Come sit. I'm having a think about Joanie, and I'd rather not do it alone.",
+    "Come sit. I'm thinking about Joanie, and I'd rather not do it alone.",
     "Some days I'm seventy-one all the way through. This is one.",
     "Don't fuss over me, friend. I've been fussed over by experts.",
     {
@@ -275,7 +275,7 @@
    "id": "earl_c_season",
    "ask": "Let him ask about your season",
    "st": 0,
-   "line": "Last weekend of the year. How's your grandmother taking all this racing?",
+   "line": "Last weekend of the year. Who's back home pacing the kitchen for you?",
    "opts": [
     {
      "t": "Tell him about your grandmother",
@@ -379,7 +379,7 @@
    "flat": [
     "These ears are seventy-one. They still work. They take the scenic route.",
     "Take your time. I've got nowhere to be but here.",
-    "Go on. I'll stop you if I've heard it."
+    "I'll stop you if I've heard it. I haven't yet."
    ],
    "down": [
     "That's a heavy one, friend. Set it down here a while.",
@@ -399,7 +399,7 @@
     "Dutch would hate that. Go tell him."
    ],
    "down": [
-    "Hang onto that one for me, friend. I'll want it later.",
+    "Joanie had a laugh like a screen door. I'm missing it today.",
     "I'd laugh, but the knee's doing all the talking today.",
     "That's kind of you. I'm just not there yet."
    ]
@@ -419,7 +419,7 @@
   "pts": [
    "Points here come hard. I scored twice in six years and framed both.",
    "Next year you'll know that wind by its first name, friend.",
-   "You finished, you scored, you're smiling. That's three for three."
+   "Scored, smiling, and nobody towed you. That's three for three."
   ],
   "back": [
    "Water was mean today.",
@@ -427,9 +427,9 @@
    "Root beer's cold. Drink it slow. That's all the advice I've got."
   ],
   "dnf": [
-   "I've got the stern, friend. Let Rory look. Nobody's in a hurry.",
+   "I've got the stern, friend. Let your crew look. Nobody's in a hurry.",
    "Machine quit. Happens to the best ones. Happened to mine.",
-   "Come sit on the cooler. Rory'll find it. Rory always finds it."
+   "Come sit on the cooler. Whatever broke, it'll keep."
   ],
   "crash": [
    "I ran. Seventy-one years old and I ran. Don't you do that to me again.",

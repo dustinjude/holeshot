@@ -79,7 +79,7 @@
    }
   ],
   "ch": [
-   {"t": "Drink a litre of water", "fx": {"en": 5}, "r": "Somebody hands you a second one without a word."},
+   {"t": "Down a bottle of water", "fx": {"en": 5}, "r": "Somebody hands you a second one without a word."},
    {"t": "Head back out in it", "tone": "bold", "fx": {"en": -5, "xp": {"ride": 2}}, "r": "The handlebars are too hot to hold for the first lap."}
   ]
  }

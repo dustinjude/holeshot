@@ -9,7 +9,10 @@
    "flat": [
     {
      "x": "Huh. Morning.",
-     "at": "guideboat"
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
     },
     "Not taking passengers.",
     "Lake's open to everybody. I'm not.",
@@ -35,7 +38,12 @@
   },
   "0": {
    "up": [
-    "Glass this morning. You missed it.",
+    {
+     "x": "Glass this morning. You missed it.",
+     "when": {
+      "slot": "a"
+     }
+    },
     "Racer. Huh. You're early for a racer.",
     "Fish are biting. Don't make a thing of it.",
     {
@@ -45,7 +53,7 @@
    ],
    "flat": [
     {
-     "x": "Morning.",
+     "x": "You need the boat or the shade?",
      "at": "guideboat"
     },
     "Net's by your foot. Don't step in it.",
@@ -58,7 +66,10 @@
    "down": [
     {
      "x": "Heat's coming. Find shade by noon.",
-     "at": "guideboat"
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
     },
     "Heat's got everybody short. Me first.",
     "Lake's low on patience. Me too.",
@@ -116,7 +127,7 @@
   },
   "2": {
    "up": [
-    "There's the racer. Lake's flat for you. Don't waste it.",
+    "Lake's flat for you. Don't waste it.",
     "Brought a second cup. Somebody might as well use it.",
     "You ride better than you talk. That's the right way round.",
     {
@@ -136,7 +147,10 @@
     "Lake moved three feet of sand this week. Nobody asked her.",
     {
      "x": "Glass till noon. Then she changes her mind.",
-     "at": "guideboat"
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
     },
     {
      "x": "Your canopy's flapping. Means the wind's on time.",
@@ -171,7 +185,10 @@
     "Earl's telling the '86 story again. You're in it now.",
     {
      "x": "Good morning for it. Most are, if you're out early.",
-     "at": "guideboat"
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
     },
     "You've got a lake face now. Took you long enough.",
     {
@@ -198,7 +215,10 @@
     "Tamsin radioed. Wants you somewhere. I forgot where. On purpose.",
     {
      "x": "Mountains are close today. Means heat by noon.",
-     "at": "guideboat"
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
     },
     {
      "x": "Cast where the shadow ends. That's where they sit.",
@@ -327,7 +347,7 @@
   },
   {
    "id": "dutch_c_you",
-   "ask": "Let him ask about your season",
+   "ask": "Let Dutch ask about the sea",
    "st": 0,
    "line": "Tamsin says you raced on the sea all year. What's it do, under you?",
    "opts": [
@@ -442,7 +462,7 @@
    "down": [
     "Huh. That's a weight.",
     "Lake's heard worse. So have I.",
-    "Sit with it. Nothing's going anywhere."
+    "Sit with it. The boat's in no hurry."
    ]
   },
   "joke": {
@@ -459,7 +479,7 @@
    "down": [
     "Mm. No.",
     "Keep it. Lake's not in the mood.",
-    "Tell it to Earl. He's got the time."
+    "Try that on the heron. He's patient."
    ]
   }
  },
@@ -852,7 +872,7 @@
    "card": {
     "pic": "postcard",
     "lines": [
-     "Dutch drove to the sea again in spring.",
+     "Dutch drove to the sea again in November.",
      "This time he got out of the truck."
     ]
    }
@@ -861,7 +881,7 @@
    "when": {
     "flag": "hav_wind_known"
    },
-   "x": "A text in March: \"Wind came at two-fifteen today. Thought you'd want to know.\"",
+   "x": "A text in November: \"Wind came at two-fifteen. Thought you'd want to know.\"",
    "card": {
     "pic": "guideboat",
     "lines": [
