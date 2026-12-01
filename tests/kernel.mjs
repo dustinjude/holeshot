@@ -18,7 +18,7 @@ let fails = 0, n = 0;
 const ok = (pass, name, why = '') => { n++; if (!pass) fails++; console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${why && !pass ? ': ' + why : ''}`); };
 
 // The fixture, compiled as the build compiles the real packs.
-const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(TMP, 'packs'), lib: join(TMP, 'lib')});
+const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(TMP, 'packs'), lib: join(TMP, 'lib'), checkOpts: {rivals: [{id: 'vela', ri: 10}], proTour: [{c: 'kel'}]}});
 // js/tour.js, assembled as build.mjs assembles it.
 const read = p => readFileSync(join(ROOT, 'src', p), 'utf8').replace(/\n+$/, '');
 let src = read('tour/tour.js') + '\n';
@@ -49,24 +49,36 @@ async function page(saved = {}) {
 const settle = async (k = 6) => { for (let i = 0; i < k; i++) await new Promise(r => setTimeout(r, 0)); };
 
 // Driving the screen the way a player does: buttons in the dialog and on Here.
+// K4 (cut.js, ui.js) replaced the kernel's stand-in dialog (#kmodal) and screen: a scene is now the cutscene sheet (#sheet:
+// the title over the picture, the speaker on the slate, the words, the choices, and Next in the bottom row), and Here's
+// buttons are named by their aria-label (face chips "Talk to …", actions, "Rest", "Skip to …"). Moving is on the Map tab
+// and Free play on You, so a button not on the current tab is looked for on those, and the screen goes back to Here.
 const ui = R => {
-  const m = () => R.getElementById('kmodal');
+  const m = () => R.getElementById('sheet');
+  const lab = b => b.getAttribute('aria-label') || b.textContent;
   const U = {
     open: () => !!m() && !m().hidden,
-    title: () => U.open() ? R.querySelector('#kmodal h3').textContent : '',
-    body: () => U.open() ? R.querySelector('#kmodal .kbody').textContent : '',
-    btns: () => U.open() ? [...R.querySelectorAll('#kmodal [data-ch]')] : [],
+    title: () => U.open() ? R.querySelector('#sheet .ttl').textContent : '',
+    body: () => U.open() ? [...R.querySelectorAll('#sheet .slate b, #sheet .words')].map(e => e.textContent).join(' ').trim() : '',
+    btns: () => U.open() ? [...R.querySelectorAll('#sheet [data-ch]')] : [],
     labels: () => U.btns().map(b => b.textContent),
+    nx: () => U.open() ? [...R.querySelectorAll('#sheet [data-nx]')].find(b => !b.hidden) : null,
     // through the panels to the last one, counting them
-    toEnd() { let p = 1, g = 60; while (g-- && U.btns().some(b => b.textContent === 'Next')) { U.btns().find(b => b.textContent === 'Next').click(); p++; } return p; },
+    toEnd() { let p = 1, g = 60; while (g-- && U.nx()) { U.nx().click(); p++; } return p; },
     choose(re) {
       U.toEnd();
       const b = re ? U.btns().find(x => re.test(x.textContent)) : U.btns().find(x => !x.disabled);
       if (!b) throw new Error(`no choice ${re} in "${U.title()}": ${U.labels().join(' | ')}`);
       b.click();
     },
-    here: re => [...R.querySelectorAll('#kview button')].find(b => re.test(b.textContent)),
-    tap(re) { const b = U.here(re); if (!b) throw new Error(`no button ${re} on Here: ${[...R.querySelectorAll('#kview button')].map(x => x.textContent).join(' | ')}`); b.click(); },
+    here: re => {
+      const find = () => [...R.querySelectorAll('#kview button')].find(b => re.test(lab(b)));
+      let b = find(); if (b || U.open()) return b;
+      for (const tb of ['map', 'you']) { R.querySelector(`#tabs [data-tab="${tb}"]`).click(); b = find(); if (b) return b; }
+      R.querySelector('#tabs [data-tab="here"]').click();
+      return undefined;
+    },
+    tap(re) { const b = U.here(re); if (!b) throw new Error(`no button ${re} on Here: ${[...R.querySelectorAll('#kview button')].map(lab).join(' | ')}`); b.click(); },
   };
   return U;
 };
@@ -356,7 +368,7 @@ ok(ui(C.R).title() === 'Marin' && C.t.S.bt.marin_arrive == null, 'a fixed beat c
   E.t.PK.mia.city.n = '<b id=evil>';
   E.t.town('mia');
   E.t.cut('Tokens', [{bg: 'bay7', who: [], cap: '{me} in {town}, {mylast}, {trophy}.'}], [['Go on', 0]]);
-  const m = E.R.getElementById('kmodal');
+  const m = E.R.getElementById('sheet');
   ok(!m.querySelector('img') && !m.querySelector('#evil') && /&lt;img/.test(m.innerHTML) && /&lt;b id=evil&gt;/.test(m.innerHTML) && !E.w.__pwned,
     'token expansions (the player\'s name, a town\'s name) reach the page escaped', m.innerHTML.slice(0, 200));
 }

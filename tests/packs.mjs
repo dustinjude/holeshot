@@ -20,7 +20,7 @@ let fails = 0, n = 0;
 const ok = (pass, name, why = '') => { n++; if (!pass) fails++; console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${why && !pass ? ': ' + why : ''}`); };
 
 // ---------- the fixture, with a longer calendar ----------
-const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(TMP, 'packs'), lib: join(TMP, 'lib')});
+const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(TMP, 'packs'), lib: join(TMP, 'lib'), checkOpts: {rivals: [{id: 'vela', ri: 10}], proTour: [{c: 'kel'}]}});
 const J = f => JSON.parse(readFileSync(join(TMP, 'packs', f), 'utf8'));
 const W = (f, v) => writeFileSync(join(TMP, 'packs', f), JSON.stringify(v));
 const tour = J('tour.json');
@@ -81,23 +81,26 @@ async function page(saved = {}, o = {}) {
   return {w, R, t: w.CITY.t, rd: w.__tourRoad, errors, msgs, reloads, asked};
 }
 const settle = async (k = 8) => { for (let i = 0; i < k; i++) await new Promise(r => setTimeout(r, 0)); };
+// K4 (cut.js, ui.js) replaced the kernel's stand-in dialog and screen: see the note in tests/kernel.mjs.
 const ui = R => {
-  const m = () => R.getElementById('kmodal');
+  const m = () => R.getElementById('sheet');
+  const lab = b => b.getAttribute('aria-label') || b.textContent;
   const U = {
     open: () => !!m() && !m().hidden,
-    title: () => U.open() ? R.querySelector('#kmodal h3').textContent : '',
-    body: () => U.open() ? R.querySelector('#kmodal .kbody').textContent : '',
-    btns: () => U.open() ? [...R.querySelectorAll('#kmodal [data-ch]')] : [],
+    title: () => U.open() ? R.querySelector('#sheet .ttl').textContent : '',
+    body: () => U.open() ? [...R.querySelectorAll('#sheet .slate b, #sheet .words')].map(e => e.textContent).join(' ').trim() : '',
+    btns: () => U.open() ? [...R.querySelectorAll('#sheet [data-ch]')] : [],
     labels: () => U.btns().map(b => b.textContent),
+    nx: () => U.open() ? [...R.querySelectorAll('#sheet [data-nx]')].find(b => !b.hidden) : null,
     // every panel's words on the way to the last one
-    toEnd() { let txt = U.body(), g = 60; while (g-- && U.btns().some(b => b.textContent === 'Next')) { U.btns().find(b => b.textContent === 'Next').click(); txt += ' | ' + U.body(); } return txt; },
+    toEnd() { let txt = U.body(), g = 60; while (g-- && U.nx()) { U.nx().click(); txt += ' | ' + U.body(); } return txt; },
     choose(re) {
       U.toEnd();
       const b = re ? U.btns().find(x => re.test(x.textContent) && !x.disabled) : U.btns().find(x => !x.disabled);
       if (!b) throw new Error(`no choice ${re} in "${U.title()}": ${U.labels().join(' | ')}`);
       b.click();
     },
-    here: re => [...R.querySelectorAll('#kview button')].find(b => re.test(b.textContent)),
+    here: re => [...R.querySelectorAll('#kview button')].find(b => re.test(lab(b))),
     tap(re) { const b = U.here(re); if (!b) throw new Error(`no button ${re} on Here`); b.click(); },
   };
   return U;

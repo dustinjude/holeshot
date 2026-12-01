@@ -146,7 +146,7 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
   const r2 = check(writeSet('pending2', f), OPTS);
   ok(r2.errors.some(e => e.code === 'FX') && r2.errors.some(e => e.code === 'REF' && /docks/.test(e.msg)), 'packs that exist are still checked in full while another is pending');
   let built = null;
-  try { built = compile({dir}); } catch (e) { built = e; }
+  try { built = compile({dir, checkOpts: OPTS}); } catch (e) { built = e; }
   ok(!(built instanceof Error), 'compile() succeeds with a pending pack', built instanceof Error ? built.message.split('\n')[1] : '');
 }
 // An @role in a Miami person's beat on a road leg is that town's place.
@@ -174,7 +174,7 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
 // The compiler.
 const out = join(TMP, 'out'), lib = join(TMP, 'lib');
 let res = null;
-try { res = compile({dir: goodDir, out, lib}); ok(true, 'compile() on good/ succeeds'); } catch (e) { ok(false, 'compile() on good/ succeeds', e.message.split('\n').slice(0, 3).join(' | ')); }
+try { res = compile({dir: goodDir, out, lib, checkOpts: OPTS}); ok(true, 'compile() on good/ succeeds'); } catch (e) { ok(false, 'compile() on good/ succeeds', e.message.split('\n').slice(0, 3).join(' | ')); }
 if (res) {
   ok(['tr', 'mia', 'kel', 'epi'].every(c => res.packv[c] && existsSync(join(out, `${c}.json`))), 'writes out/<c>.json and out/epi.json with versions');
   ok(['tr', 'mia', 'kel', 'index'].every(c => existsSync(join(lib, 'catalog', `${c}.json`))) && existsSync(join(lib, 'talkcast.json')), 'writes the catalog, its index and talkcast.json');
@@ -187,12 +187,12 @@ if (res) {
   const disagree = idx.packs.filter(e => (res.stats.perPack[e.c]?.pictures ?? 0) !== e.count || (res.stats.perPack[e.c]?.lazy ?? 0) !== e.lazy).map(e => e.c);
   ok(!disagree.length && idx.packs.some(e => e.c === 'epi') && Object.keys(res.stats.perPack).every(c => idx.packs.some(e => e.c === c)), '--stats and index.json agree per pack (endings under epi)', disagree.join());
   // New tags: none on a rebuild; a changed world line or wear counts every picture that uses it.
-  const again = compile({dir: goodDir, lib});
+  const again = compile({dir: goodDir, lib, checkOpts: OPTS});
   const w = JSON.parse(JSON.stringify(base)); w['kel/city.json'].world += ' Gulls.';
-  const ww = compile({dir: writeSet('world', w), lib: join(TMP, 'lib2')});
-  const wl = compile({dir: writeSet('world2', base), lib: join(TMP, 'lib2')});
+  const ww = compile({dir: writeSet('world', w), lib: join(TMP, 'lib2'), checkOpts: OPTS});
+  const wl = compile({dir: writeSet('world2', base), lib: join(TMP, 'lib2'), checkOpts: OPTS});
   const v = JSON.parse(JSON.stringify(base)); v['kel/people.json'].omar.wear.usual = 'a blue fisherman\'s smock';
-  const vv = compile({dir: writeSet('wear', v), lib});
+  const vv = compile({dir: writeSet('wear', v), lib, checkOpts: OPTS});
   ok(again.newTags === 0 && ww.newTags > 0 && wl.newTags > 0 && vv.newTags > 0, `new tags count changed tags (rebuild ${again.newTags}, world line ${wl.newTags}, omar's wear ${vv.newTags})`);
 }
 const cat = {};
@@ -250,7 +250,7 @@ const chainBad = P => {
   mkdirSync(dir, {recursive: true});
   writeFileSync(join(dir, 'tour.json'), '{"v":1}');
   let r = null;
-  try { r = compile({dir, lib: elib}); } catch (e) { r = e; }
+  try { r = compile({dir, lib: elib, checkOpts: OPTS}); } catch (e) { r = e; }
   ok(!(r instanceof Error) && r.stats.total === 0 && !existsSync(elib) && check(dir).errors.length === 0, 'an empty packs folder is a clean no-op');
 }
 rmSync(TMP, {recursive: true, force: true});
