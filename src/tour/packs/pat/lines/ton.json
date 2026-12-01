@@ -39,7 +39,7 @@
    "down": [
     "Bad practice. The ski was perfect. Me, not perfect.",
     "Cap low today. Don't look at the face.",
-    "The engine coughed. My heart also. Both fine now. Mostly."
+    "The engine coughed. My heart also. Fine now. Mostly."
    ],
    "cold": [
     "Hello.",
@@ -49,9 +49,10 @@
   },
   "1": {
    "up": [
-    "Hey! The privateer! Watch my second turn later. Very stylish.",
+    "Hey! The privateer! Watch my second turn sometime. Very stylish.",
     "You again! Good. I need somebody to beat.",
     "Look, new gloves. Same hands, sadly.",
+    {"x": "The monk blessed my ski instead of yours. Sorry. Not sorry. Very blessed now.", "when": {"flag": "pat_soundcheck", "wd": [4, 7]}},
     {"x": "Third stall has the best pork. Second stall is my cousin. Don't tell.", "at": "market"},
     {"x": "Nico calls Mee's flowers aerodynamic. Nico's shirt is a sail. I checked.", "at": "paddock", "when": {"seen": "pat_blessing"}}
    ],
@@ -74,7 +75,8 @@
   },
   "2": {
    "up": [
-    "My friend the pro! Come into the shade. Mee has mangoes.",
+    "My friend the pro! Sit. Tell me everything. Lap by lap.",
+    {"x": "Nok says racers can't swim. I can't. Don't tell Nok.", "at": "market"},
     "I beat my own lap time today. Nobody saw. You see? Nobody.",
     "You ride the swell cut like a local now. Almost. Eighty percent.",
     {"x": "You beat my father's ski. He watched the video and laughed for an hour.", "when": {"flag": "pat_ton_won"}},
@@ -84,6 +86,7 @@
     "Mee says your grate is good. Mee never says good. Celebrate.",
     "Jai yen yen. Cool heart. Mee says it to me ten times a day.",
     "Second turn: wait, wait, then go. You go early. Me also.",
+    {"x": "Mee told me at six: carry the tray. I didn't drop one grain of rice.", "when": {"seen": "mee_dawn"}},
     {"x": "This stall's pork has won more races than me. Order two.", "at": "market"},
     {"x": "The monk blessed your bow. Mee was so happy she fixed my throttle free.", "when": {"flag": "pat_blessed"}}
    ],
@@ -104,12 +107,12 @@
     "You and me on one beach. Jomtien is very lucky this week.",
     "I told my father about you. He wants your autograph. I said mine first.",
     "Ha! There you are. I need a witness. I'm about to be brilliant.",
-    "The swell cut is nice today. Nice like a shark. Come and watch.",
+    {"x": "The swell cut is nice today. Nice like a shark. Come and watch.", "at": "paddock"},
     {"x": "I have a cup! Small cup! Don't touch, it's still warm.", "when": {"flag": "pat_ton_cup"}},
     {"x": "You held my stern. In my head you're still holding it. Lucky rope.", "when": {"flag": "pat_ton_held"}}
    ],
    "flat": [
-    "Sit. Shade, water, then racing. In that order.",
+    "Sit. Water first, then racing. In that order.",
     "Tell me your second turn. I want to steal it.",
     "My father asks about you. 'The Miami one, fast?' I say fast.",
     "Mee says we argue like two engines. Loud, then fine.",
@@ -319,7 +322,7 @@
      "say": [["ton", "Final's at eight. Mee is with her team today. Will you hold my stern?"]]},
     {"bg": "paddock", "light": "day", "who": [],
      "shot": "An older grey-haired man in a fishing cap sits alone at the top of the scaffolding grandstand in the morning sun, hands clasped.",
-     "cap": "High in the grandstand, a fishing cap. Ton's father never comes down to the sand."}],
+     "cap": "High in the grandstand, a fishing cap. Ton's father never comes down here."}],
    "ch": [
     {"t": "Hold his stern", "tone": "sweet", "fx": {"b": 10, "flag": "pat_ton_held", "en": -5},
      "then": [
@@ -376,7 +379,7 @@
    "opts": [{"t": "\"Normal. Now sleep.\"", "fx": {"b": 2}}, {"t": "\"Clean it again.\"", "tone": "funny", "fx": {"b": 1}}]},
   {"id": "ton_t_havasu", "leg": "R5", "when": {"flag": "pat_ton_havasu"},
    "text": "Sold my scooter. Havasu, next year. Mee says pack impellers, not shirts.",
-   "opts": [{"t": "\"See you in the desert.\"", "fx": {"b": 2}}, {"t": "\"Pack both.\"", "tone": "funny", "fx": {"b": 1}}]}
+   "opts": [{"t": "\"See you in the desert.\"", "fx": {"b": 2}}, {"t": "\"Pack the shirts too.\"", "tone": "funny", "fx": {"b": 1}}]}
  ],
  "epi": [
   {"when": {"flag": "pat_ton_havasu"}, "x": "Next season's Havasu entry list: a privateer from Jomtien, number 98.",
