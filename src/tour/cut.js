@@ -14,12 +14,13 @@
 // the first scene played after a reload starts again on the panel it was on. A picture that arrives while its panel is
 // open dissolves in (HOOK.picLate, called by photo.js).
 //
-// Pictures: photo.js (P3) plugs in HOOK.artHas(key), HOOK.artMay(key), HOOK.artImg(key, cls) and HOOK.want(panel, i);
-// until then every panel shows its drawn stand-in from kinds.js.
+// Pictures: photo.js (P3) plugs in HOOK.artHas(key), HOOK.artMay(key), HOOK.artImg(key, cls), HOOK.want(panel, i) and
+// HOOK.kitOf(person, place, light); until then every panel shows its drawn stand-in from kinds.js.
 
 HOOK.artHas=HOOK.artHas||(()=>false);
 HOOK.artMay=HOOK.artMay||(()=>false);
 HOOK.artImg=HOOK.artImg||(()=>"");
+HOOK.kitOf=HOOK.kitOf||(()=>"");
 let SH=null,CUTBOOT=0,SHUT_T=0;
 const sheetEl=()=>$("sheet");
 HOOK.isOpen=()=>{const m=sheetEl();return !!m&&!m.hidden};
@@ -55,9 +56,27 @@ function playCut(t,panels,end,o){
   run(start);
 }
 
-// The picture of a panel, as {key, html, pend}: key names what is shown (so two panels of the same shot keep the same
-// picture and its push-in), pend the photograph still on its way.
-const pickKey=(v,ck)=>typeof v==="string"?v:v&&typeof v==="object"?v[ck]||null:null;
+// The picture of a panel, as {key, html, pend, chips}: key names what is shown (so two panels of the same shot keep the
+// same picture and its push-in), pend the panel's own photograph while it is still on its way (picLate dissolves it in
+// when it comes, even over an establishing shot or a place photo), chips whether the panel's people go over the picture
+// as face chips because they are not in it (a place photo or a drawing).
+//
+// A casting map (pic, alt) is keyed by every two-casting person in the scene's chain, which can include someone seen
+// earlier at the same place and not in this panel, so the entry is the one whose every "person:casting" is the casting in
+// play now. With no such entry there is no picture: another casting's picture is never shown (S10).
+const castHit=m=>String(m).split(",").every(s=>{if(!s)return true;const i=s.indexOf(":");return i>0&&castOfK(s.slice(0,i))===s.slice(i+1)});
+function pickKey(v){
+  if(typeof v==="string")return v;
+  if(!v||typeof v!=="object"||Array.isArray(v))return null;
+  let best=null,n=-1;
+  for(const m of Object.keys(v))if(castHit(m)){const c=m?m.split(",").length:0;if(c>n){n=c;best=v[m]}}
+  return typeof best==="string"?best:null;
+}
+// A backdrop's place photographs, by light, and the one for a light.
+function placePics(x){
+  const b=typeof HOOK.bg==="function"?HOOK.bg(x):null,p=b&&b.pic;
+  return !p?[]:typeof p==="string"?[p]:Object.values(p).filter(v=>typeof v==="string");
+}
 function placePic(x,light){
   const b=typeof HOOK.bg==="function"?HOOK.bg(x):null,p=b&&b.pic;
   if(!p)return null;
@@ -66,20 +85,32 @@ function placePic(x,light){
 }
 const DRAWN=new Set(["phone","ring","vc","black","card"]);
 function panelPic(pn){
-  const kind=pn.kind||"photo",light=lightOf(pn),ck=castKey(pn.who);
+  const kind=pn.kind||"photo",light=lightOf(pn);
   let pend="";
   const tryKey=key=>{if(!key)return "";if(HOOK.artHas(key))return key;if(!pend&&HOOK.artMay(key))pend=key;return ""};
   if(!DRAWN.has(kind)){
-    // a photo panel: its own picture for this casting, else this casting's establishing shot, else the place photo with
-    // face chips (S10); an insert, the kiss and the morning have their own keys; else the drawn stand-in
-    const own=tryKey(pickKey(pn.pic,ck))||tryKey(pickKey(pn.alt,ck))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
+    // a photo panel: its own picture for these castings, else their establishing shot, else the place photo with face
+    // chips (S10); an insert, the kiss and the morning have their own keys; else the drawn stand-in. The own picture is
+    // tried first, so while something else stands in it is the one asked for and kept pending.
+    const own=tryKey(pickKey(pn.pic));
     if(own)return {key:own,html:HOOK.artImg(own,"pic"),pend:"",chips:false};
+    const sh=tryKey(pickKey(pn.alt))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
+    // an establishing shot that is the place itself (the first panel of a chain) has nobody in it: chips go over it
+    if(sh)return {key:sh,html:HOOK.artImg(sh,"pic"),pend,chips:pn.bg!=="black"&&placePics(pn.bg).includes(sh)};
     if(kind==="photo"&&pn.bg&&pn.bg!=="black"){const pl=tryKey(placePic(pn.bg,light));
       if(pl)return {key:pl,html:HOOK.artImg(pl,"pic"),pend,chips:true}}
   }
-  const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"");
-  return {key,html:drawPanel(pn,light),pend,chips:(kind==="photo"||kind==="pov")&&pn.bg!=="black"};
+  // a phone thread is drawn over the sender's kit where they are now, when photo.js has it (tech 4.11)
+  const k0=(arr(pn.who).find(w=>w&&P[w[0]])||[])[0];
+  const kit=kind==="phone"&&k0&&HOOK.kitOf?HOOK.kitOf(k0,HOOK.where(k0)||S.at,light)||"":"";
+  const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"")+(kit?":"+kit:"");
+  return {key,html:drawPanel(pn,light,kit),pend,chips:(kind==="photo"||kind==="pov")&&pn.bg!=="black"};
 }
+// The face chips over the picture, and the others in frame on the slate (only when the picture carries no chips).
+function chipsHtml(pic,who){
+  return pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
+}
+const othersHtml=(pic,pn,who,sp)=>(pic.chips||(pn.kind||"photo")==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp)).map(q=>faceStub(q[0],q[1],24)).join("");
 
 // Draws the sheet for one dialog: a cutscene panel (o is the panel) or a plain dialog (no o), both in the same layout.
 function drawSheet(t,x,ch,o){
@@ -92,17 +123,15 @@ function drawSheet(t,x,ch,o){
   // the slate: the first speaker (or the caller, or whoever is in frame) with their mood, and the others as face chips
   const sp=w&&w.say[0]?w.say[0][0]:kind==="ring"||kind==="vc"||kind==="phone"?who[0]&&who[0][0]:"";
   const spm=(who.find(q=>q[0]===sp)||[])[1]||"flat";
-  // the others in frame go on the slate only when the picture does not already carry their chips
-  const others=pic.chips||kind==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp);
   const slate=`<div class="slate"><b>${esc(sp?sayName(sp):"")}</b>${sp&&P[sp]?`<i class="mc" style="--mc:${MOODC[spm]||MOODC.flat}" title="${esc(spm)}"></i>`:""}`+
-    `<span class="sl-at">${esc(kind==="photo"&&pn.bg&&pn.bg!=="black"?placeName(pn.bg):"")}</span><span class="sl-who">${others.map(q=>faceStub(q[0],q[1],24)).join("")}</span></div>`;
+    `<span class="sl-at">${esc(kind==="photo"&&pn.bg&&pn.bg!=="black"?placeName(pn.bg):"")}</span><span class="sl-who">${othersHtml(pic,pn,who,sp)}</span></div>`;
   let words="";
   if(w){const t2=[];if(w.cap)t2.push(`<p class="cap">${esc(w.cap)}</p>`);
     w.say.forEach(([k2,line],i)=>t2.push(`<p class="say${k2==="you"?" me":""}">${i&&k2!==sp?`<b>${esc(sayName(k2))}</b> `:""}${esc(line)}</p>`));words=t2.join("")}
   else words=x||"";
   if(pn.rows)words+=`<dl class="rows">${arr(pn.rows).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
   const inPic=kind==="card"||kind==="black";
-  const chips=pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
+  const chips=chipsHtml(pic,who);
   const nch=ch.length;
   m.className=`sheet cine full k-${kind}${nch>3?" more":""}`;
   m.setAttribute("aria-label",t||"");
@@ -118,7 +147,7 @@ function drawSheet(t,x,ch,o){
   if(old&&old.dataset.key===pic.key)box.prepend(old);
   else{const lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.dataset.key=pic.key;lay.innerHTML=pic.html;box.prepend(lay);
     if(old){old.classList.add("old");box.prepend(old);setTimeout(()=>old.remove(),320)}}
-  SH={t,o:pn,cu,nch};
+  SH={t,o:pn,cu,nch,sp};
   m.hidden=false;
   if(w&&(w.cap||w.say.length))blog([...(w.cap?[w.cap]:[]),...w.say.map(([k2,l])=>sayName(k2)+": "+l)].join(" "));
   if(kind==="ring")snd("ring");
@@ -140,14 +169,24 @@ function fitWords(b){
   b.classList.add("clip");
 }
 
-// A picture made while its panel is open dissolves in over the drawing (tech 4.11, picLate).
-HOOK.picLate=key=>{
-  const m=sheetEl();if(!m||m.hidden)return;const c=m.querySelector(".cpic[data-pend]");
-  if(!c||c.dataset.pend!==key||!HOOK.artHas(key))return;
-  c.removeAttribute("data-pend");
-  const old=c.querySelector(".layer:not(.old)"),lay=document.createElement("div");
-  lay.className="layer in";lay.dataset.key=key;lay.innerHTML=HOOK.artImg(key,"pic");c.prepend(lay);
+// Pictures arrived while a panel is open (photo.js calls this; tech 4.11, picLate): the panel works its picture out again,
+// and when that has changed (its own picture over its establishing shot or the place photo, a place photo over the
+// drawing, a kit behind a phone thread) the new one dissolves in over the old for 250 ms, and the face chips and the
+// slate follow it. True when the picture changed.
+HOOK.picLate=()=>{
+  const m=sheetEl();if(!m||m.hidden||!SH||!SH.o)return false;
+  const c=m.querySelector(".cpic");if(!c)return false;
+  const pn=SH.o,pic=panelPic(pn),old=c.querySelector(".layer:not(.old)");
+  if(pic.pend)c.dataset.pend=pic.pend;else c.removeAttribute("data-pend");
+  if(old&&old.dataset.key===pic.key)return false;
+  const who=arr(pn.who).filter(w=>w&&P[w[0]]),lay=document.createElement("div");
+  lay.className="layer in";lay.dataset.key=pic.key;lay.innerHTML=pic.html;c.prepend(lay);
   if(old){old.classList.add("old");c.prepend(old);setTimeout(()=>old.remove(),320)}
+  const ch=c.querySelector(".chips"),nc=chipsHtml(pic,who);
+  if(ch)ch.remove();
+  if(nc){const tt=c.querySelector(".ttl");if(tt)tt.insertAdjacentHTML("afterend",nc);else c.insertAdjacentHTML("beforeend",nc)}
+  const sw=m.querySelector(".slate .sl-who");if(sw)sw.innerHTML=othersHtml(pic,pn,who,SH.sp);
+  return true;
 };
 
 // ---------- input ----------
