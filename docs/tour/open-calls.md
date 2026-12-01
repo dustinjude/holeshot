@@ -41,6 +41,7 @@
 13. **The picture figure** (about $239 made ahead, ceiling about $348) is below the estimate Dustin accepted; treated as approved. The `look` texts in `tour.json` are frozen from here: changing one remakes every picture that uses it.
 14. **Dustin approved both rivals' first scenes** on 1 Dec 2026 (`camille_meet`, `camille_pools`, Nico's dawn duel as `open_dawn`, `nico_t1`): call 10's first item is settled.
 15. **Reference renders: face and three-quarter only** for both Nour and Vale. The body render is cropped above the waist and in shorts, which would pull pictures toward a sexualised look; `wear` dresses them. Tech 2.4 says two refs; bible 3.8 should too (head writer).
+16. **Dustin approved the proof-first reads** on 1 Dec 2026, all as written: the opening (`mia/lines/open.json`), both rivals' first scenes, and the End of the Dock frame with Alone (`tr/endings.json`). Still his to do later: pin the anchor portraits on the live site, and the Lumen name.
 
 ## 2. Open points found in this build
 
