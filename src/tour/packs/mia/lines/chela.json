@@ -1127,6 +1127,72 @@
    ]
   },
   {
+   "id": "chela_invite",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "e",
+   "at": "casa",
+   "label": "Chela's Wednesday table",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the carport table at dusk writing a shopping list on the back of an envelope, a battery radio beside her.",
+     "say": [
+      [
+       "chela",
+       "Wednesday I cook for the storm. Bring somebody. One of the ones you race."
+      ]
+     ]
+    },
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela leaning across the carport table toward the camera at dusk, pen pointed, eyebrows up over her reading glasses.",
+     "say": [
+      [
+       "chela",
+       "The Altamar one, I knew the grandmother. The French one, I want to see eat."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Invite Camille",
+     "fx": {
+      "flag": "mia_inv_camille"
+     },
+     "r": "Chela writes 'one more plate' and underlines it twice."
+    },
+    {
+     "t": "Invite Nico",
+     "fx": {
+      "flag": "mia_inv_nico"
+     },
+     "r": "Chela writes 'Altamar'. Under it, 'apron'."
+    },
+    {
+     "t": "\"Nobody. Just us.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Good. More for you.\""
+    }
+   ]
+  },
+  {
    "id": "chela_rival_nico",
    "leg": "R8",
    "wd": 3,
@@ -1241,7 +1307,7 @@
    ]
   },
   {
-   "id": "chela_rival_cam",
+   "id": "chela_rival",
    "leg": "R8",
    "wd": 3,
    "slot": "e",
@@ -1309,7 +1375,7 @@
      "t": "Let them talk",
      "fx": {
       "bk": {
-       "camille": 8
+       "camille": 4
       }
      },
      "r": "You understand one word in five. They understand all of it."
@@ -1319,7 +1385,7 @@
      "tone": "funny",
      "fx": {
       "bk": {
-       "camille": 6
+       "camille": 3
       },
       "b": 3
      },
