@@ -84,7 +84,7 @@
     {"x": "You came to church! Tenors on the left. I'm the loud one.", "at": "church"},
     {"x": "I lost to you in my own wind. Today I've decided it was the wind's fault.", "when": {"flag": "tob_togar_won"}},
     {"x": "Sweet tea at the stall, and a clear head today. Smart. Boring. Smart.", "at": "balige", "when": {"flag": "tob_sober", "wd": 6}},
-    {"x": "You owe me nothing now. You sang. Badly. Perfectly.", "when": {"flag": "tob_togar_lost", "seen": "tob_sing"}},
+    {"x": "You sang. The debt is paid. The stall is still talking about it.", "when": {"flag": "tob_togar_lost", "seen": "tob_sing"}},
     {"x": "Ompung showed you the needle? Then you're family. Family carries the guitar.", "when": {"flag": "tob_mended"}}
    ],
    "flat": [
@@ -102,7 +102,7 @@
     "You're my friend. I'm still angry. Both are true.",
     "Not now. I'll be loud again tomorrow.",
     {"x": "I stopped singing that night. You noticed. Good.", "when": {"flag": "tob_bet"}},
-    {"x": "Sunday I'll watch moto 2. I hope I see a rider and not a price.", "when": {"flag": "tob_band"}}
+    {"x": "Rider or price. I know which one I came to the shore to watch.", "when": {"flag": "tob_band"}}
    ]
   },
   "3": {
@@ -187,7 +187,7 @@
    "id": "togar_c_lake",
    "ask": "Ask about the cages",
    "st": 1,
-   "line": "My uncle's nets come up lighter every year. Hendra's people need work. Both true.",
+   "line": "My uncle's nets come up lighter each year. Pak Hendra's people need work. Both true.",
    "opts": [
     {"t": "Ask what the village wants", "tone": "honest", "fx": {"t": 3}, "r": "\"The lake back. The jobs too. Nobody knows how to ask for both at once.\""},
     {"t": "Say it isn't your fight", "tone": "cool", "fx": {"b": -2}, "r": "He nods. Then he's quiet for a whole minute, which you have never seen."},
@@ -239,7 +239,7 @@
  "race": {
   "win": [
    "Horas! I'm singing! Nobody stop me, I'm already singing!",
-   "You won in our wind! Samosir will hear this song across the water."
+   "You won in our wind! I'm singing it in the boat home. The whole crossing."
   ],
   "pod": [
    "On the step in Toba wind! Tonight your feet don't touch the grass.",
@@ -330,7 +330,7 @@
         "who": [["togar", "up"]],
         "wear": {"togar": "race"},
         "shot": "Togar stands knee-deep in the shallows in the afternoon wind, helmet off, laughing, both arms thrown wide toward the camera.",
-        "say": [["togar", "In my own wind! Fine. Friday I sing for you, loud enough for Samosir."]]
+        "say": [["togar", "In my own wind! Fine. Friday I sing for you. My aunt will hear it in church."]]
        }
       ]
      },
@@ -417,7 +417,7 @@
         "bg": "palmwine",
         "light": "night",
         "who": [["poltak", "up"]],
-        "shot": "Poltak laughs with his head on the stall's table at night, a bamboo cup tipped over, Togar's guitar neck blurred in the corner.",
+        "shot": "Poltak laughs with his head on the stall's table at night, a bamboo cup tipped over, a guitar neck blurred in the corner.",
         "cap": "Every note wrong, every word late. The stall has never loved anyone more."
        }
       ]
@@ -470,7 +470,7 @@
      "light": "night",
      "who": [["teo", "up"]],
      "shot": "Teo in a pale-blue guayabera, leather folder under one arm, glasses on a cord, sits at the stall's bench under the single bulb at night.",
-     "cap": "Miami texted an hour ago. Now Teo is here in person, at the end of the bench."
+     "cap": "Miami asks by text. Teo brings the price in person, to the end of the bench."
     },
     {
      "bg": "palmwine",
