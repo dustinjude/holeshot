@@ -2,14 +2,24 @@
  "greet": {
   "-1": {
    "up": [
-    "You. Fine. Stay on the sand side of the flags.",
-    "I'm working. Watch from up the beach.",
-    "Hi. That's all you get."
+    {
+     "x": "You. Fine. Stay on the sand side of the flags.",
+     "at": "paddock"
+    },
+    {
+     "x": "I'm working. Watch from up the beach.",
+     "at": "paddock"
+    },
+    "Hi. That's all you get.",
+    "Look who it is. Great. Wonderful."
    ],
    "flat": [
-    "Not now. Water's busy.",
+    {
+     "x": "Water's busy. So am I.",
+     "at": "paddock"
+    },
     "Move. You're in my sight line.",
-    "Whatever it is, the answer's no.",
+    "Doesn't matter what you want. No.",
     {
      "x": "Find another table. There are nine.",
      "at": "fishcamp"
@@ -18,17 +28,23 @@
    "down": [
     "Leave it. I've had a day.",
     "Not today. Not you.",
-    "Go on. Somebody else's beach."
+    {
+     "x": "Go on. Somebody else's beach.",
+     "at": "paddock"
+    }
    ],
    "cold": [
     "We're done. I'm watching the water.",
-    "Walk away while it's still your idea.",
+    "Walk the hell away while it's still your idea.",
     "I've pulled worse than you out of the surf. Didn't like them either."
    ]
   },
   "0": {
    "up": [
-    "Visitor. You're on my beach. Keep it pretty.",
+    {
+     "x": "Visitor. You're on my beach. Keep it pretty.",
+     "at": "paddock"
+    },
     "Hey. Surf's big today. So's my mood, weirdly.",
     "Race folk. You all smell like fuel and sunscreen.",
     {
@@ -38,35 +54,49 @@
    ],
    "flat": [
     "Help you?",
-    "Stay between the flags. Yes, you too.",
-    "I'm watching a rip. Talk to me sideways.",
+    "Something I can do for you? Quick.",
     {
-     "x": "Shrimp's good. Beer's cold. Don't make it a whole thing.",
+     "x": "Stay between the flags. Yes, you too.",
+     "at": "paddock"
+    },
+    {
+     "x": "I'm watching a rip. Talk to me sideways.",
+     "at": "paddock"
+    },
+    {
+     "x": "Fried shrimp's the only thing on the menu worth a damn. Order that.",
      "at": "fishcamp"
     }
    ],
    "down": [
-    "Rough water, rough day. Make it quick.",
-    "Pulled a tourist out an hour ago. Still mad at the tourist.",
+    "Ocean's been a bastard all day. Make it quick.",
+    "Pulled a tourist out today. Still mad at the tourist.",
     "Not chatty. Sorry. Not very sorry."
    ],
    "cold": [
     "Is this about the course? Talk to your director.",
     "Ski people. Great.",
-    "I've got a beach to watch. You're not on it."
+    "Not interested. Keep walking.",
+    {
+     "x": "Beach to watch. You're not on it.",
+     "at": "paddock"
+    }
    ]
   },
   "1": {
    "up": [
-    "There's the visitor. Still in one piece. Good.",
+    "There's the visitor. All limbs attached. Good.",
     "Hey, you. Look at that sky. Somebody paid for that.",
-    "You again. I was hoping. Don't make it weird.",
+    "Oh, good. It's you. Don't make it weird.",
     {
      "x": "Sit. The river does a thing at sundown. Wait for it.",
-     "at": "fishcamp"
+     "at": "fishcamp",
+     "when": {
+      "slot": "e"
+     }
     },
     {
-     "x": "You backed me on the sand. I don't forget that.",
+     "x": "You took my side in front of your director. I don't forget that.",
      "when": {
       "flag": "dab_rf_jordan"
      }
@@ -74,8 +104,15 @@
    ],
    "flat": [
     "What's up, visitor?",
-    "Sets are coming in long. Ten seconds apart.",
-    "I've got four minutes. Use them.",
+    "Go ahead. I'm mostly listening.",
+    {
+     "x": "Sets are coming in long. Ten seconds apart.",
+     "at": "paddock"
+    },
+    {
+     "x": "Four minutes. Use them.",
+     "at": "paddock"
+    },
     {
      "x": "You sat through my whole safety meeting. Nobody sits through my safety meeting.",
      "when": {
@@ -93,37 +130,52 @@
     "The ocean won today. I'm sulking."
    ],
    "cold": [
-    "I'm on duty. Short answers.",
-    "Say it straight or don't say it.",
-    "Don't. I'm counting heads.",
+    "Spit it out or let it go.",
+    "Make it short. I'm in a shit mood and you're part of it.",
     {
-     "x": "You rode my break for a clip. I'm still deciding about you.",
+     "x": "On duty. Short answers.",
+     "at": "paddock"
+    },
+    {
+     "x": "Don't. I'm counting heads.",
+     "at": "paddock"
+    },
+    {
+     "x": "My break. Your clip. I haven't decided what you are yet.",
      "when": {
-      "flag": "dab_rode_break"
+      "flag": "dab_rode_break",
+      "noflag": "dab_jordan_owned"
      }
     }
    ]
   },
   "2": {
    "up": [
-    "There you are. I looked for you. Don't let it go to your head.",
-    "You. Good. Everybody else on this beach is an idiot today.",
+    "Finally. I looked for you. Don't let it go to your head.",
+    "You. Good. Everybody else today is an idiot.",
     "Hey, trouble. Behave for once.",
     {
      "x": "I saved you the end of the deck. Nobody sits there but me.",
      "at": "fishcamp"
     },
     {
-     "x": "You held the board like you meant it. I keep thinking about that.",
+     "x": "Still thinking about you on that board. Steady hands. It's annoying.",
      "when": {
       "flag": "dab_jordan_rip"
      }
     }
    ],
    "flat": [
-    "Talk. I'm listening. I'm also counting swimmers.",
-    "Wind goes offshore by four. Glass by six.",
     "What's the plan, visitor? Tell me it's a dull one.",
+    "Talk. You've got me. Most of me.",
+    {
+     "x": "Talk. My eyes stay on the swimmers. My ears are yours.",
+     "at": "paddock"
+    },
+    {
+     "x": "Wind goes offshore by four. Glass by six.",
+     "at": "paddock"
+    },
     {
      "x": "Climb up. Two minutes. Don't touch the radio.",
      "at": "paddock"
@@ -142,17 +194,35 @@
    ],
    "cold": [
     "You know what you did. Say it first.",
-    "I'm not mad. I'm on duty. It looks the same.",
-    "Don't charm me. I'm working."
+    "Not now. I'm pissed off and I'd say something I mean.",
+    {
+     "x": "I'm not mad. I'm on duty. It looks the same.",
+     "at": "paddock"
+    },
+    {
+     "x": "Don't charm me. Not on the clock.",
+     "at": "paddock"
+    }
    ]
   },
   "3": {
    "up": [
     "There you are. Now the day's worth something.",
     "You. My favorite enemy.",
-    "I watched you walk all the way down the sand. Not embarrassed. Little bit.",
-    "Best part of my shift just walked up.",
-    "Hey, you. Later. I'm in uniform.",
+    "Get over here. I've been saving things up to tell you.",
+    "I had a whole speech. Forget it. Hi.",
+    {
+     "x": "I watched you walk all the way down the sand. Not embarrassed. Little bit.",
+     "at": "paddock"
+    },
+    {
+     "x": "Best part of my shift just walked up.",
+     "at": "paddock"
+    },
+    {
+     "x": "Hey, you. Later. I'm in uniform.",
+     "at": "paddock"
+    },
     {
      "x": "Two baskets ordered. One's yours if you're nice.",
      "at": "fishcamp"
@@ -160,10 +230,16 @@
    ],
    "flat": [
     "Talk. I've got all the time the ocean gives me.",
-    "Flat tide, good light, you. I'll take it.",
-    "Stand close. I'm watching the rip by the pier.",
-    "Tell me one true thing. Then I'll tell you one.",
+    "Trade you. One true thing each. You first.",
     "You're the only visitor I don't count.",
+    {
+     "x": "Flat tide, good light, you. I'll take it.",
+     "at": "paddock"
+    },
+    {
+     "x": "Stand close. I'm watching the rip by the pier.",
+     "at": "paddock"
+    },
     {
      "x": "Up the ladder. Mind the third rung. It bites.",
      "at": "paddock"
@@ -171,11 +247,11 @@
    ],
    "down": [
     "Rough day. Better now.",
-    "Don't say anything. Just be on the sand.",
+    "Don't say anything. Just stay a minute.",
     "Almost lost one today. Almost is its own kind of bad."
    ],
    "cold": [
-    "Not now. I'm too angry to be fair.",
+    "Back off a minute. I'm too angry to be fair.",
     "I trusted you on the water. Don't make me stop.",
     "Give me an hour. Then grovel."
    ]
@@ -241,13 +317,13 @@
      "fx": {
       "sp": -2
      },
-     "r": "\"I've been under a fast one.\" Jordan doesn't explain."
+     "r": "\"I've cleaned up after fast ones.\" Jordan doesn't explain."
     }
    ]
   },
   {
    "id": "jordan_c_you",
-   "ask": "Ask what Jordan thinks of your riding",
+   "ask": "Ask Jordan to rate your riding",
    "st": 1,
    "line": "You ride like you've got somewhere to be. Out there, that's how people die.",
    "opts": [
@@ -283,10 +359,10 @@
    "when": {
     "t": 54
    },
-   "line": "Uncle Ray's all I've got. The deputy. I call most nights. Tell Ray everything.",
+   "line": "Uncle Ray's all the family I've got. The deputy. I don't keep secrets from Ray.",
    "opts": [
     {
-     "t": "\"Everything?\"",
+     "t": "\"None at all?\"",
      "tone": "honest",
      "fx": {
       "t": 4
@@ -346,13 +422,51 @@
    ]
   },
   {
+   "id": "jordan_c_ride",
+   "ask": "Tell Jordan about riding the break",
+   "st": 0,
+   "when": {
+    "flag": "dab_rode_break"
+   },
+   "line": "Go on. I was in the water for the end of it. Tell me the start.",
+   "opts": [
+    {
+     "t": "\"I did it for the clip. It was stupid.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "b": 2,
+      "flag": "dab_jordan_owned"
+     },
+     "r": "Jordan looks at you a long time. \"Okay. That's the first true thing you've said.\""
+    },
+    {
+     "t": "\"Somebody had to test the course.\"",
+     "tone": "bold",
+     "fx": {
+      "t": -3,
+      "sp": -2
+     },
+     "r": "\"Somebody did. Me. Two swimmers, before lunch.\""
+    },
+    {
+     "t": "\"The feed loved it.\"",
+     "tone": "wild",
+     "fx": {
+      "t": -4
+     },
+     "r": "Jordan's already halfway up the tower ladder."
+    }
+   ]
+  },
+  {
    "id": "jordan_c_pier",
    "ask": "Ask why Jordan is looking at you like that",
    "st": 1,
    "when": {
     "flag": "dab_handoff_made"
    },
-   "line": "Ski under the pier Friday night, no lights. Tell me that wasn't you.",
+   "line": "Friday night. A ski under the pier, running dark. Tell me that wasn't you.",
    "opts": [
     {
      "t": "\"It wasn't me.\"",
@@ -420,10 +534,10 @@
    ],
    "flat": [
     "Mm. Go on.",
-    "Talk. My eyes are on the rip, not off you."
+    "I'm hearing every word. Even when I'm looking at the water."
    ],
    "down": [
-    "Sorry. Say it again. Somebody went out too far.",
+    "Sorry. Say it again. My head's still out past the bar.",
     "I heard half. Tell me the other half later."
    ]
   },
@@ -437,19 +551,19 @@
     "Funny. Not tower funny. Fish camp funny."
    ],
    "down": [
-    "Not today. I'll laugh at it later. Promise.",
+    "Not today. Save it. Tell me again tomorrow.",
     "You're trying. I see it. Thanks."
    ]
   },
   "flirt": {
    "up": [
     "Careful. I rescue people for a living. I know when one's going under.",
-    "Keep that up and I'll blow the whistle on you.",
+    "Keep that up and I'll blow the whistle on you. Not to stop you.",
     "You're cute for the enemy."
    ],
    "flat": [
-    "Noted. Ask me again off duty.",
-    "Not in uniform. Out of uniform, ask again."
+    "Noted. Filed under maybe. Big maybe.",
+    "Huh. Say that again, slower. I want to check something."
    ],
    "down": [
     "Not today. Say it tomorrow. I'll be better at hearing it.",
@@ -493,7 +607,7 @@
     "Points. Clean ride. Keep it that way."
    ],
    "back": [
-    "Rough one. You're upright. That's the job."
+    "Rough one. You came in under your own steam. That counts with me."
    ],
    "dnf": [
     "Saw you stop. Call me the second you're on the sand."
@@ -523,8 +637,8 @@
        "down"
       ]
      ],
-     "shot": "Jordan in a red patrol jacket over a red rash guard kneels in the shallows by day, one hand flat on Nico's back, rescue tube floating loose.",
-     "cap": "Jordan's hand stays flat on Nico's back until the coughing turns into breathing."
+     "shot": "Jordan in a red patrol jacket over a red rash guard crouches by Nico at the waterline by day, one hand on Nico's shoulder, glaring up the beach.",
+     "cap": "Jordan keeps a hand on Nico's shoulder and glares up the beach. The polos slow."
     },
     {
      "bg": "@pits",
@@ -538,7 +652,7 @@
      "say": [
       [
        "jordan",
-       "Rip by your inside buoy. Same one I showed your director. Nobody listens."
+       "Rip by your inside buoy. I showed your director. Nobody fucking listens."
       ]
      ],
      "v": [
@@ -567,7 +681,7 @@
      "say": [
       [
        "jordan",
-       "You pulled like you meant it. Tell the cameras what you like. The rip stays."
+       "You pulled like you meant it. Tell the reporters what you want. The rip stays."
       ]
      ],
      "v": [
@@ -609,7 +723,7 @@
        "up"
       ]
      ],
-     "shot": "Jordan in a faded denim shirt over a white tee leans on the fish camp's deck rail at sunset, fried shrimp in a basket, the river gold.",
+     "shot": "Jordan in a faded denim shirt over a white tee leans on the fish camp's deck rail at sunset, a basket of fried shrimp at one elbow, the river gold.",
      "cap": "Off duty, Jordan steals your shrimp without asking. A lifeguard's tax, {he:jordan} says."
     },
     {
@@ -690,7 +804,7 @@
        "say": [
         [
          "jordan",
-         "My uncle asks. Ray Hollins. I tell Ray everything. Never once asked why."
+         "Uncle Ray. The deputy. Ray asks, I answer. I never once asked why."
         ]
        ]
       }
@@ -705,7 +819,10 @@
      },
      "r": "Jordan laughs, throws a shrimp tail at you, and forgets the question. Or lets it go."
     }
-   ]
+   ],
+   "when": {
+    "sp": 4
+   }
   },
   {
    "id": "jordan_big",
@@ -732,7 +849,7 @@
       ]
      ],
      "shot": "Jordan in a faded denim shirt over a white tee leans on the pier rail at night under strung lights, surf breaking white below the pilings.",
-     "cap": "Jordan's off tomorrow, and says so twice, like a confession.",
+     "cap": "Nobody needs Jordan at the tower till noon tomorrow. Jordan says so twice.",
      "v": [
       {
        "when": {
@@ -758,7 +875,7 @@
      "say": [
       [
        "jordan",
-       "I watched every lap of moto one from the tower. Hated every lap."
+       "Moto one, from the tower. I hated every single lap."
       ]
      ],
      "v": [
@@ -780,7 +897,7 @@
        "say": [
         [
          "jordan",
-         "You lot raced the break today. I counted heads every single lap."
+         "You lot raced the break today. I counted heads every damn lap."
         ]
        ]
       }
@@ -818,7 +935,7 @@
        "up"
       ]
      ],
-     "shot": "Jordan stands close at the pier rail at night, half laughing, the pier lights behind and the black water below.",
+     "shot": "Jordan close to the camera at the pier rail at night, half laughing, salt in the hair, strung lights behind and black water below.",
      "say": [
       [
        "jordan",
@@ -873,7 +990,7 @@
      ]
     },
     {
-     "t": "Kiss Jordan under the lights",
+     "t": "Say one true thing, then kiss Jordan",
      "heart": true,
      "tone": "honest",
      "need": {
@@ -891,7 +1008,7 @@
          "up"
         ]
        ],
-       "cap": "Jordan leans in first. Of course Jordan does."
+       "cap": "Jordan hears it out, tastes of salt and zinc, and leans in first."
       }
      ],
      "r": "Jordan walks backward down the pier, grinning. \"Race day. Go sleep.\""
@@ -1006,7 +1123,8 @@
    "var": "jordan_last",
    "pri": 4,
    "when": {
-    "lied": 1
+    "lied": 1,
+    "sp": 15
    },
    "fx": {
     "rom": 4,
@@ -1021,8 +1139,11 @@
      "bg": "paddock",
      "light": "night",
      "who": [],
-     "shot": "An empty lifeguard tower on the hard sand at night, a red flag snapping on its pole, the paddock's work lights going out behind it.",
-     "cap": "You call. It rings out. Jordan's truck is gone from the beach."
+     "shot": "An empty lifeguard tower on the hard sand at night, shutters closed, the paddock's work lights going out behind it.",
+     "cap": "Jordan's truck is gone from the beach. Your phone buzzes once: a voice message.",
+     "tag": [
+      "run"
+     ]
     },
     {
      "kind": "phone",
@@ -1037,6 +1158,9 @@
        "jordan",
        "I asked around. It was you under the pier. You looked right at me and lied."
       ]
+     ],
+     "tag": [
+      "run"
      ]
     },
     {
@@ -1044,7 +1168,7 @@
      "light": "day",
      "who": [],
      "shot": "The lifeguard tower on the hard sand at sunrise, its red flag flying straight out over a flat, glassy sea, nobody on the deck.",
-     "cap": "Monday, driving south, you pass the tower. The flag is red. The sea is flat."
+     "cap": "You call back. It rings out. Monday the flag on the tower is red. The sea isn't."
     }
    ]
   },
@@ -1060,6 +1184,7 @@
    "pri": 3,
    "when": {
     "flag": "dab_rode_break",
+    "noflag": "dab_jordan_owned",
     "sp": 15
    },
    "fx": {
@@ -1084,7 +1209,7 @@
      "say": [
       [
        "jordan",
-       "Somebody showed me your clip. Monday. Through my break. Big numbers."
+       "Monday you rode my break so somebody could film it. I keep seeing it."
       ]
      ]
     },
@@ -1110,7 +1235,7 @@
      "light": "day",
      "who": [],
      "shot": "The lifeguard tower on the hard sand at sunrise, its red flag flying straight out over a flat, glassy sea, nobody on the deck.",
-     "cap": "Jordan won't pick up. Monday the tower's flag is red all day, on a flat sea."
+     "cap": "Jordan won't take your call. The tower flies red all day Monday, on a flat sea."
     }
    ]
   },
@@ -1397,7 +1522,7 @@
      "say": [
       [
        "jordan",
-       "Tell me one true thing. I can always tell. Occupational hazard."
+       "Tell me something true. I can always tell. Occupational hazard."
       ]
      ],
      "v": [
@@ -1408,7 +1533,7 @@
        "say": [
         [
          "jordan",
-         "Monday you rode into my break for a clip. Tell me why. The true version."
+         "You rode into my break for a clip. Tell me why. The true version."
         ]
        ]
       }
@@ -1466,7 +1591,8 @@
      "fx": {
       "sp": 6,
       "b": 4,
-      "t": 3
+      "t": 3,
+      "flag": "dab_jordan_owned"
      }
     },
     {
@@ -1644,7 +1770,7 @@
     "leg": "R4"
    },
    "bid": true,
-   "text": "You pulled like you meant it. Tower at sunrise. Coffee's black. Bring nothing.",
+   "text": "Nico's fine. Mad, but fine. Tower at sunrise. Coffee's black. Bring nothing.",
    "opts": [
     {
      "t": "\"I'll be there.\"",
@@ -1720,7 +1846,7 @@
      }
     },
     {
-     "t": "\"Proud of you, Lieutenant.\"",
+     "t": "\"Forty-one. Good haul, Lieutenant.\"",
      "tone": "honest",
      "fx": {
       "cx": 1,
@@ -1759,7 +1885,7 @@
  "follow": {
   "greet": {
    "up": [
-    "Another beach. Same enemy. Hi.",
+    "Another town. Same enemy. Hi.",
     "You. Good. I already found the nearest lifeguard. We're friends now.",
     "I watched your practice. Nothing stupid. I'm almost bored."
    ],
@@ -1771,19 +1897,19 @@
    "down": [
     "I miss my tower. Strange thing to miss.",
     "Long day doing nothing. I'm bad at nothing.",
-    "Sit with me. Don't ask about home."
+    "Stay a while. Don't ask about home."
    ],
    "cold": [
-    "Not now. I'm too angry to be fair.",
+    "Not now. I'm too mad to be fair to you.",
     "You rode like an idiot out there. Give me an hour.",
-    "Later. I'm watching the water."
+    "Later. I've got eyes on the water."
    ]
   },
   "chats": [
    {
     "id": "jordan_f_water",
     "ask": "Ask Jordan what this water's like",
-    "line": "No shore break. Sneaky current off the point. Your lot will love it. Worries me.",
+    "line": "New water. I'll have it read by tomorrow. Your lot never even look.",
     "opts": [
      {
       "t": "\"Show me where.\"",
@@ -1827,22 +1953,22 @@
   ],
   "race": {
    "win": [
-    "You didn't do anything stupid, and you won. I'm telling strangers."
+    "Won, and clean. I've been telling strangers. They're nodding politely."
    ],
    "pod": [
-    "Podium. I told the locals. They nodded politely."
+    "Podium. I clapped like a tourist. Don't tell anybody."
    ],
    "pts": [
     "Points. Clean. Next week, more."
    ],
    "back": [
-    "Rough water. You're upright. That's the job."
+    "Bad water day. Nobody had to fish you out. I'll take it."
    ],
    "dnf": [
-    "I was at the waterline before you stopped. Sit. Breathe."
+    "Different water, same habit. I was out there before the boat."
    ],
    "crash": [
-    "Med tent. I'm coming in with you. Don't argue."
+    "I'm riding in with you. Don't argue with a lifeguard."
    ]
   },
   "sched": [
@@ -1897,8 +2023,8 @@
  },
  "dock": [
   {
-   "bg": "dab:pier",
-   "light": "dim",
+   "bg": "hav:enddock",
+   "light": "night",
    "wear": {
     "jordan": "off"
    },
@@ -1908,8 +2034,13 @@
      "up"
     ]
    ],
-   "shot": "Jordan in a faded denim shirt over a white tee leans on a dock rail at dusk, squinting across flat water, the lights coming on behind.",
-   "cap": "A long way from any ocean, Jordan reads the lake anyway. \"Flat. Hate it. Hi.\""
+   "shot": "Jordan in a faded denim shirt over a white tee at the end of a wooden dock on a desert lake at night, arms crossed, frowning at flat black water.",
+   "say": [
+    [
+     "jordan",
+     "No surf. No rip. Nobody to pull out. I hate it. Hi."
+    ]
+   ]
   }
  ],
  "epi": [
@@ -1930,11 +2061,11 @@
    "when": {
     "flag": "dab_jordan_broke"
    },
-   "x": "Jordan never took the call. The tower's flag was red the day you left.",
+   "x": "Your calls to Daytona went unanswered. The tower's flag stayed red.",
    "card": {
     "pic": "lanyard",
     "lines": [
-     "Jordan Greer made lieutenant's rounds all summer.",
+     "Jordan Greer worked every shift that summer, and the next.",
      "Your number never came up again. Jordan made sure."
     ]
    }
@@ -1948,7 +2079,7 @@
     "pic": "ticket",
     "lines": [
      "Eleven weeks of leave, finally taken.",
-     "Jordan found the lifeguard in every town. They're all friends now."
+     "Jordan knew every lifeguard on the tour by name by August."
     ]
    }
   },
@@ -1969,7 +2100,7 @@
    "when": {
     "flag": "dab_jordan_memory"
    },
-   "x": "A whistle on a red cord hangs in the hauler. Never blown. Nearly, twice.",
+   "x": "A whistle on a red cord rode in your kit bag all season. Never blown. Nearly.",
    "card": {
     "pic": "whistle",
     "lines": [
