@@ -701,7 +701,7 @@
         ]
        ],
        "shot": "Rory on the med tent cot, head turned away from the camera toward the canvas wall, late afternoon light.",
-       "cap": "Ambulance in ten. They'll keep Rory overnight. To the canvas wall: \"Thanks, boss.\""
+       "cap": "Ambulance in ten. Rory tells the canvas wall, very quietly: \"Thanks, boss.\""
       }
      ]
     }
@@ -846,7 +846,7 @@
       ]
      ],
      "shot": "Rory drives a pickup north at dawn with both hands on the wheel, a plain enclosed trailer in the side mirror.",
-     "cap": "Five hours north. Boyd's people loaded the trailer last night. Rory watched them do it."
+     "cap": "Boyd's people loaded the trailer last night. Rory watched them do it."
     },
     {
      "bg": "truckcab",
@@ -1212,7 +1212,7 @@
      "then": [
       {
        "kind": "black",
-       "cap": "The lamp clicks off. You sit in the dark till the rain quits. Then Rory sends you to bed."
+       "cap": "Lamp off. You sit in the dark till the rain quits. Then Rory sends you to bed."
       },
       {
        "bg": "box",
@@ -1223,7 +1223,7 @@
         ]
        ],
        "shot": "Rory at the container workshop the next morning, changing plugs, not meeting the lens.",
-       "cap": "Moto morning. Your plugs are changed. Rory won't meet your eye. Rory is grinning.",
+       "cap": "Moto morning. Plugs changed. Rory won't meet your eye. Rory is grinning.",
        "light": "day"
       }
      ]
