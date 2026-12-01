@@ -1,0 +1,576 @@
+[
+ {
+  "id": "mia_st_iguana",
+  "title": "Red light",
+  "slot": [
+   "m",
+   "a"
+  ],
+  "scene": [
+   {
+    "bg": "bay7",
+    "light": "day",
+    "who": [],
+    "shot": "A large green iguana sprawled across a ski trailer's fender at a red light, palms and traffic behind, seen through a truck's open side window.",
+    "cap": "An iguana drops out of a palm onto your trailer at the light. It looks offended."
+   },
+   {
+    "bg": "bay7",
+    "light": "day",
+    "who": [
+     [
+      "ronny",
+      "up"
+     ]
+    ],
+    "shot": "Ronny leaning out of a truck's passenger window filming on his phone, laughing so hard his sunglasses slip, palms overhead.",
+    "say": [
+     [
+      "ronny",
+      "Don't move! Don't move! {mynum}, it's looking at you. It's racing you."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Post it",
+    "tone": "funny",
+    "fx": {
+     "fol": 800,
+     "bk": {
+      "ronny": 2
+     }
+    }
+   },
+   {
+    "t": "Get out and walk it to the grass",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "mia_st_radio",
+  "title": "The Morning Tide",
+  "at": "window",
+  "slot": "m",
+  "when": {
+   "desc": true
+  },
+  "scene": [
+   {
+    "bg": "window",
+    "who": [],
+    "tag": [
+     "desc"
+    ],
+    "shot": "Old men at a domino table under a shade tree by a coffee window, morning, all turned toward the camera, a small radio on the counter.",
+    "cap": "The radio reads the lookout: a {desc}. The dominoes stop."
+   },
+   {
+    "bg": "window",
+    "who": [],
+    "tag": [
+     "desc"
+    ],
+    "shot": "An old man at the domino table lowers his glasses and looks straight at the camera, a tile held mid-air, morning shade.",
+    "cap": "Nobody says anything. One of them slides a colada your way."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Laugh it off and sit in",
+    "tone": "funny",
+    "fx": {
+     "xp": {
+      "charm": 5
+     },
+     "pmood": 2
+    }
+   },
+   {
+    "t": "Leave the colada and go",
+    "fx": {
+     "heat": 2
+    },
+    "r": "The table noticed you leave."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_condo",
+  "title": "Pre-construction",
+  "at": "tower",
+  "slot": [
+   "m",
+   "a"
+  ],
+  "scene": [
+   {
+    "bg": "tower",
+    "light": "day",
+    "who": [],
+    "shot": "A pop-up sales booth on a Brickell sidewalk, a glossy model of a waterfront condo tower under a white tent, a smiling salesperson waving toward the camera.",
+    "cap": "A condo booth. The model tower has a marina, a spa and no ground floor."
+   },
+   {
+    "bg": "tower",
+    "light": "day",
+    "who": [],
+    "shot": "The salesperson holds up a phone toward the camera beside the condo model, grinning, the bay glittering behind the tent.",
+    "cap": "\"A local athlete! One photo. Three hundred cash. Say waterfront living.\""
+   }
+  ],
+  "ch": [
+   {
+    "t": "Pose with the tower",
+    "fx": {
+     "cash": 300,
+     "spm": -2
+    },
+    "r": "Lourdes will see that photo."
+   },
+   {
+    "t": "Ask to see the flood maps",
+    "tone": "funny",
+    "fx": {
+     "pmood": 4
+    },
+    "r": "The salesperson discovers an urgent call."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_tourist",
+  "title": "Standing waves",
+  "at": "dock",
+  "slot": "a",
+  "scene": [
+   {
+    "bg": "dock",
+    "light": "day",
+    "who": [],
+    "shot": "A tourist in a life jacket clinging to a plain rental ski caught sideways in the inlet's standing waves, white water around, condo towers behind.",
+    "cap": "A rental ski is sideways in the inlet's standing waves. Its rider is losing."
+   },
+   {
+    "bg": "dock",
+    "light": "day",
+    "who": [
+     [
+      "ronny",
+      "flat"
+     ]
+    ],
+    "shot": "Ronny on the rental dock pointing hard at the inlet, whistle in his teeth, another plain ski idling at the dock edge toward the camera.",
+    "say": [
+     [
+      "ronny",
+      "That's one of mine! {mynum}, the spare's running. Go, go, go."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Go in after them",
+    "tone": "bold",
+    "fx": {
+     "bk": {
+      "ronny": 4
+     },
+     "fol": 1500,
+     "en": -10,
+     "xp": {
+      "ride": 5
+     }
+    },
+    "then": [
+     {
+      "bg": "dock",
+      "light": "day",
+      "who": [
+       [
+        "ronny",
+        "up"
+       ]
+      ],
+      "shot": "A shaken tourist sits on the rental dock wrapped in a towel while Ronny claps toward the camera, the inlet calmer behind.",
+      "cap": "You tow them out on the back of the wave. Somebody on the jetty was filming."
+     }
+    ]
+   },
+   {
+    "t": "Call it in and keep Ronny on the dock",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "ronny": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "mia_st_manatee",
+  "title": "The canal",
+  "at": "bay7",
+  "slot": "m",
+  "scene": [
+   {
+    "bg": "bay7",
+    "light": "day",
+    "who": [],
+    "shot": "A manatee's broad grey back rising in a green canal behind a concrete industrial strip, morning light, mangrove roots on the far bank.",
+    "cap": "A manatee in the canal behind the strip, chewing slowly, unimpressed by Hialeah."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Photograph it for Ari",
+    "need": {
+     "met": "ari"
+    },
+    "fx": {
+     "bk": {
+      "ari": 3
+     }
+    },
+    "r": "Ari names it within the minute. Pastelito."
+   },
+   {
+    "t": "Leave it be",
+    "fx": {
+     "pmood": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "mia_st_fan",
+  "title": "A rash guard",
+  "slot": [
+   "a",
+   "e"
+  ],
+  "when": {
+   "fol": 5000
+  },
+  "scene": [
+   {
+    "bg": "basin",
+    "light": "day",
+    "who": [],
+    "shot": "A grown man in a faded team cap holds out a plain blue rash guard and a marker toward the camera at the edge of the Basin, grinning.",
+    "cap": "A grown man holds out a rash guard. \"For my daughter. And me. Mostly me.\""
+   }
+  ],
+  "ch": [
+   {
+    "t": "Sign it",
+    "tone": "sweet",
+    "fx": {
+     "fol": 200,
+     "pmood": 3
+    }
+   },
+   {
+    "t": "Sign it with your number twice",
+    "tone": "funny",
+    "fx": {
+     "fol": 300,
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "mia_st_hello",
+  "title": "A gas pump",
+  "slot": [
+   "a",
+   "e"
+  ],
+  "when": {
+   "debt": true
+  },
+  "scene": [
+   {
+    "bg": "bay7",
+    "light": "day",
+    "who": [],
+    "shot": "An older man in a faded fishing shirt at the next gas pump, cap brim low, nodding once toward the camera, a plain pickup behind him.",
+    "cap": "The man at the next pump hangs up the nozzle. \"Boyd says hello.\" Nothing else."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Say nothing",
+    "fx": {
+     "pmood": -3
+    }
+   },
+   {
+    "t": "\"Tell him I said hello back.\"",
+    "tone": "cool",
+    "fx": {
+     "pmood": -2,
+     "bk": {
+      "boyd": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "mia_st_hellob",
+  "title": "A gas pump",
+  "slot": [
+   "a",
+   "e"
+  ],
+  "when": {
+   "bars": 2
+  },
+  "scene": [
+   {
+    "bg": "bay7",
+    "light": "night",
+    "who": [],
+    "shot": "An older man in a faded fishing shirt at the next gas pump at night under white canopy lights, cap low, nodding once toward the camera.",
+    "cap": "The man at the next pump doesn't look up. \"Boyd says hello. Drive careful.\""
+   }
+  ],
+  "ch": [
+   {
+    "t": "Say nothing",
+    "fx": {
+     "pmood": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "mia_st_vosbros",
+  "title": "The Tide token",
+  "slot": [
+   "a",
+   "e"
+  ],
+  "when": {
+   "flag": "mia_vos_signed",
+   "noflag": "mia_vos_cut"
+  },
+  "scene": [
+   {
+    "bg": "tower",
+    "light": "day",
+    "who": [],
+    "shot": "Three young men in matching grey hoodies with chrome lettering too small to read hold up phones toward the camera outside a Brickell tower.",
+    "cap": "Three matching hoodies. \"Chrome ski! Tide token, baby. To the moon.\""
+   }
+  ],
+  "ch": [
+   {
+    "t": "Selfie for the token",
+    "fx": {
+     "spm": 2,
+     "fol": 300
+    }
+   },
+   {
+    "t": "Keep walking",
+    "tone": "cool",
+    "fx": {
+     "bk": {
+      "vos": -2
+     }
+    },
+    "r": "Vos texts within the hour: \"Bad optics, buddy.\""
+   }
+  ]
+ },
+ {
+  "id": "mia_st_storm",
+  "title": "Three o'clock",
+  "at": "basin",
+  "slot": "a",
+  "when": {
+   "leg": [
+    "L7",
+    "R8"
+   ]
+  },
+  "scene": [
+   {
+    "bg": "basin",
+    "light": "day",
+    "who": [],
+    "shot": "Rain sheeting off the edge of the Basin's concrete grandstand roof in the afternoon, the bay grey and pocked, lightning over the skyline.",
+    "cap": "The three o'clock storm, on time. You run for the grandstand's shade."
+   },
+   {
+    "bg": "basin",
+    "light": "day",
+    "who": [],
+    "shot": "An old night guard in a faded uniform shirt with no badge sits on a folding chair under the grandstand, rain behind him, talking toward the camera.",
+    "cap": "The night guard was here in '91. \"So loud the pelicans left for a week.\""
+   }
+  ],
+  "ch": [
+   {
+    "t": "Listen till the rain stops",
+    "fx": {
+     "pmood": 5
+    }
+   },
+   {
+    "t": "Ask who won",
+    "tone": "funny",
+    "fx": {
+     "pmood": 4
+    },
+    "r": "\"Nobody remembers who won. Everybody remembers the noise.\""
+   }
+  ]
+ },
+ {
+  "id": "mia_st_bridge",
+  "title": "The drawbridge",
+  "at": "riveryard",
+  "slot": [
+   "m",
+   "a"
+  ],
+  "scene": [
+   {
+    "bg": "riveryard",
+    "light": "day",
+    "who": [],
+    "shot": "A drawbridge over the Miami River raised high, an old freighter stacked with bicycles and mattresses sliding through beneath it, crew waving from the rail.",
+    "cap": "The bridge goes up. A freighter for Port-au-Prince slides under, bikes ten high."
+   },
+   {
+    "bg": "riveryard",
+    "light": "day",
+    "who": [],
+    "shot": "A freighter deckhand leans on the rail and waves toward the camera, a stack of mattresses behind him, the bridge's raised span overhead.",
+    "cap": "A deckhand waves at your trailer. Twelve minutes. Nobody hurries."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Wave back",
+    "fx": {
+     "pmood": 3
+    }
+   },
+   {
+    "t": "Lean on the horn",
+    "tone": "wild",
+    "fx": {
+     "pmood": -2
+    },
+    "r": "The bridge does not care."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_kingtide",
+  "title": "King tide",
+  "at": "tower",
+  "leg": "R8",
+  "slot": [
+   "m",
+   "a"
+  ],
+  "scene": [
+   {
+    "bg": "tower",
+    "light": "day",
+    "who": [],
+    "shot": "A Brickell street flooded ankle-deep under a bright clear sky, seawater bubbling up from a storm drain, a doorman in a suit holding his shoes.",
+    "cap": "King tide: blue sky, salt water bubbling out of the drains."
+   },
+   {
+    "bg": "tower",
+    "light": "day",
+    "who": [],
+    "shot": "A doorman in a dark suit stands barefoot in ankle-deep seawater outside a glass tower, shoes in one hand, shrugging toward the camera.",
+    "cap": "The doorman holds his shoes and shrugs. Miami."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Drive through slowly",
+    "fx": {
+     "pmood": -1
+    }
+   },
+   {
+    "t": "Ask the doorman how often",
+    "tone": "funny",
+    "fx": {
+     "pmood": 3
+    },
+    "r": "\"Every month. They sell the penthouse anyway.\""
+   }
+  ]
+ },
+ {
+  "id": "mia_st_coladas",
+  "title": "Twelve coladas",
+  "at": "window",
+  "slot": "m",
+  "when": {
+   "met": "chela"
+  },
+  "scene": [
+   {
+    "bg": "window",
+    "light": "day",
+    "who": [
+     [
+      "chela",
+      "flat"
+     ]
+    ],
+    "shot": "Chela at the coffee window counter in a floral housedress and cardigan, pointing at a cardboard tray of thimble cups, the domino table behind her.",
+    "say": [
+     [
+      "chela",
+      "Twelve coladas for the table. You carry. I am eighty-one, I don't carry."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Carry the tray",
+    "tone": "sweet",
+    "fx": {
+     "bk": {
+      "chela": 2
+     },
+     "pmood": 2
+    }
+   },
+   {
+    "t": "Pay for the round",
+    "cost": 18,
+    "fx": {
+     "bk": {
+      "chela": 3
+     },
+     "xp": {
+      "charm": 5
+     }
+    },
+    "r": "The elders toast you with thimbles."
+   }
+  ]
+ }
+]
