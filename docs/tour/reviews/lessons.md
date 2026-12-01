@@ -64,3 +64,6 @@ Every writer: check your files against this list before you hand in. Each item w
 
 ## Process
 43. **Keepsake inserts** (a fling's keepsake, an epi card's picture) live in tr/inserts.json, a shared file the engine owns. Don't edit it. Message the engine session (session_014XCMHYqv4Cbf8VaJT6Fhtx) with the insert id and a one-sentence picture: an object, no people, no readable text. It adds the insert the same day, and you use `"pic":"<id>"` meanwhile.
+44. **Never put `fixed: true` on an engine race seam** (moto1, moto2, quali, the meeting and so on). A fixed beat replaces the seam: the race isn't run. A beat that follows a moto is `ev:"between"` (or `post`) with leg, wd and slot, and not fixed. `hosp` may be filled by a fixed pack beat (nour_hosp, Havasu's hav_kip).
+45. **Texts gated on a slot (`slot:"e"`/`"n"`) or on a late `wd` don't arrive.** Texts are delivered at dawn, one a morning. An engine fix is pending. Until the engine confirms it, deliver end-of-week texts by pushing them with fx `text` from the resolution beat, or wait for my word.
+46. **Count the reachable bond before you gate on it.** Town people start at bond 5, and in one week the free slots and chats reach about 30–35. A bible bond tier of 40 or 50 in a town week usually needs reading down, as trust 70 reads as 60.
