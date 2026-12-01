@@ -3917,5 +3917,276 @@
     }
    ]
   }
- ]
+ ],
+ "seam": {
+  "grid": [
+   {
+    "x": "A stand-in does the grid walk. Nour's off the pontoon this round.",
+    "when": {
+     "flag": "nour_benched"
+    }
+   },
+   {
+    "x": "Nour does Camille's ski. That laugh carries two skis down.",
+    "when": {
+     "rom": [
+      8
+     ]
+    }
+   },
+   {
+    "x": "Nour does Camille's ski first. Not one look your way.",
+    "when": {
+     "mood": "cold"
+    }
+   },
+   {
+    "x": "Nour crouches at your bars, mic out: \"{mynum}, ten seconds. How's the water?\"",
+    "when": {
+     "b": 40
+    }
+   },
+   {
+    "x": "Nour works the grid from the front. Time's called two skis short of yours."
+   }
+  ],
+  "scrum": [
+   {
+    "x": "A stand-in reads the scrum questions off a card, slowly.",
+    "when": {
+     "flag": "nour_benched"
+    }
+   },
+   {
+    "x": "Nour runs the scrum. Three questions, one breath each. Nobody gets an um past."
+   }
+  ],
+  "press": [
+   {
+    "id": "nour_press_1",
+    "say": [
+     [
+      "nour",
+      "{mynum}, the people who got you here. Go."
+     ]
+    ],
+    "ch": [
+     {
+      "t": "Thank the sponsors, every one",
+      "tone": "cool",
+      "fx": {
+       "spm": 2
+      }
+     },
+     {
+      "t": "Thank Rory first",
+      "tone": "honest",
+      "fx": {
+       "bk": {
+        "rory": 2
+       }
+      }
+     },
+     {
+      "t": "\"Me. I got me here.\"",
+      "tone": "bold",
+      "fx": {
+       "fol": 500,
+       "spm": -1
+      }
+     }
+    ]
+   },
+   {
+    "id": "nour_press_2",
+    "say": [
+     [
+      "nour",
+      "One rival. Praise or bury. You've got ten seconds."
+     ]
+    ],
+    "ch": [
+     {
+      "t": "Praise Camille",
+      "tone": "sweet",
+      "fx": {
+       "respect": {
+        "camille": 2
+       }
+      }
+     },
+     {
+      "t": "Bury Nico",
+      "tone": "bold",
+      "fx": {
+       "grudge": {
+        "nico": 3
+       },
+       "fol": 800
+      }
+     },
+     {
+      "t": "\"The whole field. Every one of them.\"",
+      "tone": "cool",
+      "fx": {
+       "spm": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "nour_press_3",
+    "say": [
+     [
+      "nour",
+      "Last one, {mynum}. The personal one. Who's it for?"
+     ]
+    ],
+    "ch": [
+     {
+      "t": "\"Nour.\" On air",
+      "heart": true,
+      "tone": "wild",
+      "need": {
+       "rom": [
+        2,
+        3,
+        5
+       ],
+       "noflag": "nour_micd"
+      },
+      "fx": {
+       "hid": 0,
+       "flag": [
+        "nour_public",
+        "nour_benched"
+       ],
+       "t": -8,
+       "b": -4,
+       "sp": 6
+      }
+     },
+     {
+      "t": "\"Nour.\" On air",
+      "heart": true,
+      "tone": "wild",
+      "need": {
+       "rom": [
+        2,
+        3,
+        5
+       ],
+       "flag": "nour_micd"
+      },
+      "fx": {
+       "hid": 0,
+       "flag": "nour_public",
+       "sp": 4
+      }
+     },
+     {
+      "t": "Name the one you kissed for luck",
+      "tone": "honest",
+      "need": {
+       "claim": true
+      },
+      "fx": {
+       "jl": 10,
+       "b": -6,
+       "fol": 1500
+      }
+     },
+     {
+      "t": "\"Myself. Next question.\"",
+      "tone": "cool",
+      "fx": {
+       "t": 1
+      }
+     }
+    ]
+   }
+  ],
+  "luck": {
+   "when": {
+    "sp": 30
+   },
+   "say": [
+    [
+     "nour",
+     "Ten seconds, {mynum}. For luck?"
+    ]
+   ],
+   "ch": [
+    {
+     "t": "Take the hand on your shoulder",
+     "tone": "sweet",
+     "need": {
+      "leg": [
+       "R1",
+       "R7"
+      ]
+     },
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Take it behind the riser",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "leg": [
+       "R2",
+       "R3",
+       "R4",
+       "R5",
+       "R6",
+       "R8",
+       "R9"
+      ]
+     },
+     "fx": {
+      "secret": [
+       "*",
+       20,
+       "love"
+      ],
+      "hid": 1,
+      "sp": 4
+     }
+    },
+    {
+     "t": "Wave Nour off. Eyes on the water",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    },
+    {
+     "t": "Kiss Nour in front of everyone",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "leg": [
+       "R2",
+       "R3",
+       "R4",
+       "R5",
+       "R6",
+       "R8",
+       "R9"
+      ]
+     },
+     "fx": {
+      "hid": 0,
+      "flag": [
+       "nour_public",
+       "nour_benched"
+      ],
+      "sp": 6
+     }
+    }
+   ]
+  }
+ }
 }

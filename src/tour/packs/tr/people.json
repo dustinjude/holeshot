@@ -1039,7 +1039,12 @@
    "usual": "a fitted black sleeveless zip-front broadcast vest with a stand-up collar, green and yellow side panels with a thin white stripe and gold piping, zipped to the collarbone and tucked into the waistband, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag",
    "off": "a cream silk shirt with rolled sleeves, high-waisted wide-leg black trousers, flat gold sandals, a plain black cap",
    "cover": "the broadcast kit's black zip jacket closed to the collar over the vest, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag",
-   "rain": "a black rain shell over the broadcast kit, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag"
+   "rain": "a black rain shell over the broadcast kit, high-waisted black tailored trousers with green-and-yellow side stripes, clean white trainers, a clear coiled earpiece wire at the collar, a belt pack at the hip with a small red tally light, and a handheld microphone with a blank black flag",
+   "byLeg": {
+    "R1": "cover",
+    "R7": "cover",
+    "R6": "rain"
+   }
   },
   "sched": [
    [
