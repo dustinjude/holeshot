@@ -1,88 +1,324 @@
 {
  "dock": [
-  {"bg": "hav:enddock", "light": "night",
+  {
+   "bg": "hav:enddock",
+   "light": "night",
    "shot": "A shore path along a black lake at night, small replica lighthouses lit on the rocks, people standing in ones and twos along it, faces lit gold.",
    "cap": "Along the shore stand the people still in your story. Every face turns.",
    "v": [
-    {"when": {"champ": true, "crown": "you"}, "cap": "Both titles. The shore claps as you pass. You hear none of it."},
-    {"when": {"champ": true}, "cap": "Plate One. People along the shore say it as you pass, like a name."},
-    {"when": {"crown": "you"}, "cap": "The Desert Crown. People along the shore lift their cups as you pass."},
-    {"when": {"flag": "tr_boyd_fell"}, "cap": "Boyd's name is in every mouth along the shore. Nobody says it to you."},
-    {"when": {"flag": "hav_bag_left"}, "cap": "You left a bag on a bench and walked. The shore doesn't know. You do."}]},
-  {"bg": "hav:enddock", "light": "night",
+    {
+     "when": {
+      "champ": true,
+      "crown": "win"
+     },
+     "cap": "Both titles. The shore claps you all the way out. It still isn't real."
+    },
+    {
+     "when": {
+      "champ": true
+     },
+     "cap": "Plate One. People along the shore say it as you pass, like a name."
+    },
+    {
+     "when": {
+      "crown": "win"
+     },
+     "cap": "The Desert Crown. People along the shore lift their cups as you pass."
+    },
+    {
+     "when": {
+      "flag": "tr_boyd_fell"
+     },
+     "cap": "Boyd's name is in every mouth along the shore. Nobody says it to you."
+    },
+    {
+     "when": {
+      "flag": "hav_bag_left"
+     },
+     "cap": "You left a bag on a bench and walked. The shore doesn't know. You do."
+    }
+   ]
+  },
+  {
+   "bg": "hav:enddock",
+   "light": "night",
    "shot": "A long wooden dock running out over a black lake at night, one lamp at the far end above a bench, the lit bridge glowing far off.",
    "cap": "The dock runs out into the dark. One lamp at the end, over the bench.",
    "v": [
-    {"when": {"romnx": 0}, "cap": "The bench under the lamp is empty. Nobody's waiting. That's allowed."}]}
+    {
+     "when": {
+      "romnx": 0
+     },
+     "cap": "The bench under the lamp is empty. Nobody's waiting. That's allowed."
+    }
+   ]
+  }
  ],
  "wait": {
   "scene": [
-   {"kind": "pov", "bg": "hav:enddock", "light": "night",
+   {
+    "kind": "pov",
+    "bg": "hav:enddock",
+    "light": "night",
     "shot": "Looking back from the end of a wooden dock at night toward the shore path, small lighthouses lit, figures standing along the water.",
-    "cap": "Halfway out, you look back. The shore is still there. So is your last chance.",
+    "cap": "Before anything else, you look back. The shore is still lit, every face on it.",
     "v": [
-     {"when": {"romn": 2}, "cap": "Halfway out, you look back. Someone on the shore hasn't stopped watching you."}]}],
+     {
+      "when": {
+       "romn": 2
+      },
+      "cap": "You look back. Someone on the shore hasn't stopped watching you."
+     }
+    ]
+   }
+  ],
   "ch": [
-   {"t": "Walk out to the end", "walk": true, "tone": "honest",
+   {
+    "t": "Walk out to the end",
+    "walk": true,
+    "tone": "honest",
     "then": [
-     {"bg": "hav:enddock", "light": "night",
-      "shot": "The far end of a wooden dock at night, the lamp lit over an empty bench, the black lake and the distant gold bridge beyond.",
-      "cap": "The season ends here. Not on a podium. Here, with the right person."}]},
-   {"t": "Turn back to the shore", "turn": true, "tone": "bold"},
-   {"t": "Keep your own company", "alone": true, "tone": "cool"}]
+     {
+      "bg": "hav:enddock",
+      "light": "night",
+      "shot": "The lamp at the far end of a wooden dock at night, its light pooled on the boards, the black lake and the distant gold bridge beyond.",
+      "cap": "The season ends here. Not on a podium. Out here, where someone waited."
+     }
+    ]
+   },
+   {
+    "t": "Turn back to someone on the shore",
+    "turn": true,
+    "tone": "bold",
+    "need": {
+     "romn": 2
+    }
+   },
+   {
+    "t": "Keep your own company",
+    "alone": true,
+    "tone": "cool"
+   }
+  ]
  },
  "alone": [
-  {"id": "tr_end_alone_nw", "k": "rory", "when": {"flag": "rory_northwake"}, "title": "Alone",
-   "fx": {"flag": "tr_alone"},
+  {
+   "id": "tr_end_alone_nw",
+   "k": "rory",
+   "when": {
+    "flag": "rory_northwake"
+   },
+   "title": "Alone",
+   "fx": {
+    "flag": "tr_alone"
+   },
    "scene": [
-    {"bg": "hav:enddock", "light": "night",
+    {
+     "bg": "hav:enddock",
+     "light": "night",
      "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black and still, the bridge glowing far off.",
-     "cap": "You sit at the end of the dock till the generators stop. It's fine."},
-    {"kind": "pov", "bg": "hav:coppercove", "light": "day",
-     "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
-     "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."},
-    {"kind": "insert", "insert": "onecoffee",
-     "cap": "One coffee on the rail. Rory's in Northwake's truck by now."},
-    {"kind": "insert", "insert": "postcard",
-     "cap": "A postcard on the hauler door, from a town months back. Somebody remembered."}],
-   "ch": [
-    {"t": "Drink the coffee slowly", "tone": "honest", "fx": {"mood": 10}},
-    {"t": "Text Rory a picture of the lake", "tone": "sweet", "fx": {"b": 4}}]},
-  {"id": "tr_end_alone_split", "k": "rory", "when": {"side": "boyd", "tx": 40}, "title": "Alone",
-   "fx": {"flag": "tr_alone"},
-   "scene": [
-    {"bg": "hav:enddock", "light": "night",
-     "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black, the paddock's lights going out behind.",
-     "cap": "You sit at the end of the dock. The hauler keys are in your pocket, still warm."},
-    {"kind": "pov", "bg": "hav:coppercove", "light": "day",
-     "shot": "Bare handlebars at sunrise over flat blue water near a sand paddock, trailers parked in a row, red mountains behind.",
-     "cap": "Monday, first light. You launch yourself. Nobody holds the stern."},
-    {"kind": "insert", "insert": "onecoffee",
-     "cap": "One coffee. You bought it. It's bad. Rory would have said so."},
-    {"kind": "insert", "insert": "postcard",
-     "cap": "A postcard on the hauler door, from a town months back. Somebody still writes."}],
-   "ch": [
-    {"t": "Drive the hauler home yourself", "tone": "bold", "fx": {"mood": 6}},
-    {"t": "Call Rory. Leave a message.", "tone": "honest", "fx": {"t": 4}}]},
-  {"id": "tr_end_alone", "k": "rory", "title": "Alone",
-   "fx": {"flag": "tr_alone"},
-   "scene": [
-    {"bg": "hav:enddock", "light": "night",
-     "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black and still, the bridge glowing far off.",
-     "cap": "You sit at the end of the dock till the paddock goes quiet. You and the lake."},
-    {"kind": "pov", "bg": "hav:coppercove", "light": "day",
-     "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
-     "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."},
-    {"bg": "hav:coppercove", "light": "day", "who": [["rory", "up"]],
-     "shot": "Rory sits on the tailgate of a hauler at sunrise on a sand paddock, headlamp round the neck, two paper cups of coffee beside.",
-     "say": [["rory", "Two coffees. Bad ones. Sit down, boss. You looked happy out there."]],
+     "cap": "You sit at the end of the dock till the generators stop. The quiet is yours.",
      "v": [
-      {"when": {"claim": true}, "say": [["rory", "Two coffees. I'm not asking about last night. Sit down, boss."]]},
-      {"when": {"flag": "rory_partner"}, "say": [["rory", "Two coffees, partner. Same bad coffee as always. Sit down."]]}]},
-    {"kind": "insert", "insert": "postcard",
-     "cap": "A postcard on the hauler door, from a town months back. Somebody remembered."}],
+      {
+       "when": {
+        "romn": 1
+       },
+       "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
+      }
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "hav:coppercove",
+     "light": "day",
+     "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
+     "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."
+    },
+    {
+     "bg": "hav:coppercove",
+     "light": "day",
+     "shot": "One paper cup of coffee steaming on the tailgate of a race hauler at sunrise on a sand paddock, the space beside it empty.",
+     "cap": "One coffee on the rail. Rory's in Northwake's truck by now."
+    },
+    {
+     "kind": "insert",
+     "insert": "postcard",
+     "cap": "A postcard on the hauler's fridge, from a town months back. You read it twice."
+    }
+   ],
    "ch": [
-    {"t": "Sit with Rory and drink it", "tone": "honest", "fx": {"b": 4, "mood": 8}},
-    {"t": "\"Same time next year?\"", "tone": "funny", "fx": {"b": 2, "t": 2}}]}
+    {
+     "t": "Drink the coffee slowly",
+     "tone": "honest",
+     "fx": {
+      "mood": 10
+     }
+    },
+    {
+     "t": "Text Rory a picture of the lake",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tr_end_alone_split",
+   "k": "rory",
+   "when": {
+    "side": "boyd",
+    "tx": 40
+   },
+   "title": "Alone",
+   "fx": {
+    "flag": "tr_alone"
+   },
+   "scene": [
+    {
+     "bg": "hav:enddock",
+     "light": "night",
+     "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black, the paddock's lights going out behind.",
+     "cap": "You sit at the end of the dock. The hauler keys are in your pocket, still warm.",
+     "v": [
+      {
+       "when": {
+        "romn": 1
+       },
+       "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
+      }
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "hav:coppercove",
+     "light": "day",
+     "shot": "Bare handlebars at sunrise over flat blue water near a sand paddock, trailers parked in a row, red mountains behind.",
+     "cap": "Monday, first light. You launch yourself. Nobody holds the stern."
+    },
+    {
+     "bg": "hav:coppercove",
+     "light": "day",
+     "shot": "One paper cup of coffee steaming on the tailgate of a race hauler at sunrise on a sand paddock, the space beside it empty.",
+     "cap": "One coffee. You bought it. It's bad. Rory would have said so."
+    },
+    {
+     "kind": "insert",
+     "insert": "postcard",
+     "cap": "A postcard on the hauler's fridge, from a town months back. Someone still writes."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Drive the hauler home yourself",
+     "tone": "bold",
+     "fx": {
+      "mood": 6
+     }
+    },
+    {
+     "t": "Call Rory. Leave a message.",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tr_end_alone",
+   "k": "rory",
+   "title": "Alone",
+   "fx": {
+    "flag": "tr_alone"
+   },
+   "scene": [
+    {
+     "bg": "hav:enddock",
+     "light": "night",
+     "shot": "An empty bench under one lamp at the end of a wooden dock at night, the lake black and still, the bridge glowing far off.",
+     "cap": "You sit at the end of the dock till the paddock goes quiet. You and the lake.",
+     "v": [
+      {
+       "when": {
+        "romn": 1
+       },
+       "cap": "You walk them back up the dock. Then you take the bench. You and the lake."
+      }
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "hav:coppercove",
+     "light": "day",
+     "shot": "Bare handlebars over glassy blue water at sunrise, red desert mountains doubled in the lake, no other boats.",
+     "cap": "Monday, first light. One lap on glass, untimed. The best lap all year."
+    },
+    {
+     "bg": "hav:coppercove",
+     "light": "day",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory sits on the tailgate of a hauler at sunrise on a sand paddock, headlamp round the neck, two paper cups of coffee beside.",
+     "say": [
+      [
+       "rory",
+       "Two coffees. Bad ones. Sit down, boss. You looked happy out there."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "claim": true
+       },
+       "say": [
+        [
+         "rory",
+         "Two coffees. I'm not asking about last night. Sit down, boss."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "rory_partner"
+       },
+       "say": [
+        [
+         "rory",
+         "Two coffees, partner. Same bad coffee as always. Sit down."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "insert",
+     "insert": "postcard",
+     "cap": "A postcard on the hauler's fridge, from a town months back. Somebody remembered."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit with Rory and drink it",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "mood": 8
+     }
+    },
+    {
+     "t": "\"Same time next year?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  }
  ]
 }
