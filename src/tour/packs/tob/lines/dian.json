@@ -10,8 +10,16 @@
     "What.",
     "I've got frames to file. Talk fast.",
     "Press pass says sport. So, sport. Ask.",
-    {"x": "If this is the bit where it was nothing again, don't.", "when": {"flag": "tob_photos_lie"}},
-    {"x": "The cages are right there. You've been told. You know.", "at": "cages"}
+    {
+     "x": "If this is the bit where it was nothing again, don't.",
+     "when": {
+      "flag": "tob_photos_lie"
+     }
+    },
+    {
+     "x": "The cages are right there. You've been told. You know.",
+     "at": "cages"
+    }
    ],
    "down": [
     "I've got nothing left for arguing. Try tomorrow.",
@@ -22,7 +30,12 @@
     "No comment. You taught me that one.",
     "I don't shoot people who lie to me. I shoot past them.",
     "I've said everything I'm going to say to you.",
-    {"x": "Say it to Hendra's press office. They pay for quotes.", "when": {"flag": "tob_hendra_side"}}
+    {
+     "x": "Say it to Hendra's press office. They pay for quotes.",
+     "when": {
+      "flag": "tob_hendra_side"
+     }
+    }
    ]
   },
   "0": {
@@ -30,13 +43,19 @@
     "Hey. Rider. You're blocking a very good piece of lake.",
     "Horas. That's all my Batak. Togar's teaching me the rest, loudly.",
     "Sports desk wants riders smiling. You'll do. Don't smile.",
-    {"x": "Mist like this, you could shoot a ghost. Stand still.", "at": "cages"}
+    {
+     "x": "Mist like this, you could shoot a ghost. Stand still.",
+     "at": "cages"
+    }
    ],
    "flat": [
     "Yes?",
     "I'm on deadline. I'm always on deadline.",
     "If you want your picture taken, the sponsor tent's that way.",
-    {"x": "Smell that? Don't answer. Just remember it.", "at": "cages"}
+    {
+     "x": "Smell that? Don't answer. Just remember it.",
+     "at": "cages"
+    }
    ],
    "down": [
     "Bad light. Bad editor. Bad day.",
@@ -54,14 +73,26 @@
     "Good, a rider. I need one in the foreground. Not you. Fine, you.",
     "My editor wants human interest. You're human. Interest me.",
     "{mynum}. I looked you up. Your results read like an honest person's.",
-    {"x": "Paddock light's flat. Then the wind comes. Then it's beautiful.", "at": "balige", "when": {"slot": "m"}}
+    {
+     "x": "Paddock light's flat. Then the wind comes. Then it's beautiful.",
+     "at": "balige",
+     "when": {
+      "slot": "m"
+     }
+    }
    ],
    "flat": [
     "Coffee's terrible. The lake's worse. How are you?",
     "I'm shooting the start pontoon. Stand anywhere but there.",
     "You again. Good. Hold this lens cap. Don't lose it.",
-    {"x": "Feed boat's late. It's never late. Interesting.", "at": "cages"},
-    {"x": "You came. Good. The light lasts twenty minutes. Talk fast.", "at": "shore"}
+    {
+     "x": "Feed boat's late. It's never late. Interesting.",
+     "at": "cages"
+    },
+    {
+     "x": "You came. Good. The light lasts twenty minutes. Talk fast.",
+     "at": "shore"
+    }
    ],
    "down": [
     "Sports editor wants a smiling winner. I want a lake that's alive.",
@@ -79,14 +110,28 @@
     "You. Good. I saved you a bad coffee.",
     "I almost posted a photo of you. Almost. Professional restraint.",
     "Quinn and I agree on one thing: editors. Now two things. You.",
-    {"x": "My witness. Up before the riders, again. Look at you.", "at": "cages", "when": {"flag": "tob_witness"}},
-    {"x": "You asked whose assignment it was. Nobody asks. Thank you.", "when": {"flag": "tob_asked"}}
+    {
+     "x": "My witness. Up before the riders, again. Look at you.",
+     "at": "cages",
+     "when": {
+      "flag": "tob_witness"
+     }
+    },
+    {
+     "x": "You asked whose assignment it was. Nobody asks. Thank you.",
+     "when": {
+      "flag": "tob_asked"
+     }
+    }
    ],
    "flat": [
     "Stand there. No, there. The light likes you. Annoying.",
     "Tell me something the lake would want in the paper.",
     "Quinn wants my long lens for a week. Quinn can't have it.",
-    {"x": "The shore at this hour. Everyone gets poetic. Resist.", "at": "shore"}
+    {
+     "x": "The shore at this hour. Everyone gets poetic. Resist.",
+     "at": "shore"
+    }
    ],
    "down": [
     "They cut my caption. Four words. The four that mattered.",
@@ -97,7 +142,12 @@
     "I'm angry and you're near. That's all this is.",
     "Don't. Whatever you're about to say, don't.",
     "Not now. Maybe in an hour.",
-    {"x": "I'm holding your photographs. I hate holding things.", "when": {"flag": "tob_photos_hold"}}
+    {
+     "x": "I'm holding your photographs. I hate holding things.",
+     "when": {
+      "flag": "tob_photos_hold"
+     }
+    }
    ]
   },
   "3": {
@@ -106,8 +156,16 @@
     "I've shot forty frames of you this week. I'm keeping all of them.",
     "You. Finally. Everyone else talks like a press release.",
     "Jakarta asked who the rider is on my contact sheet. I said nobody.",
-    {"x": "Same canoe as always. I kept it warm for you.", "at": "shore"},
-    {"x": "One kiss by a lake and now I can't edit straight.", "when": {"flag": "tob_kissed"}}
+    {
+     "x": "Same canoe as always. I kept it warm for you.",
+     "at": "shore"
+    },
+    {
+     "x": "One kiss by a lake and now I can't edit straight.",
+     "when": {
+      "flag": "tob_kissed"
+     }
+    }
    ],
    "flat": [
     "Sit with me. Tell me one true thing.",
@@ -115,8 +173,16 @@
     "Give me your worst opinion about the lake. I'll print it.",
     "Quinn thinks I've gone soft. Quinn's right, a little.",
     "I know your face from across the paddock now. Don't make it weird.",
-    {"x": "Paddock's loud. Come stand behind my lens a minute.", "at": "balige"},
-    {"x": "Hendra's people stopped calling me. Your fault. Thank you.", "when": {"flag": "tob_asked"}}
+    {
+     "x": "Paddock's loud. Come stand behind my lens a minute.",
+     "at": "balige"
+    },
+    {
+     "x": "Hendra's people stopped calling me. Your fault. Thank you.",
+     "when": {
+      "flag": "tob_asked"
+     }
+    }
    ],
    "down": [
     "Bad day. Better now you're here. Don't tell anyone.",
@@ -137,21 +203,61 @@
    "st": 0,
    "line": "Officially the race. Unofficially everything the race is parked on top of.",
    "opts": [
-    {"t": "\"What's under it?\"", "tone": "honest", "fx": {"b": 2, "t": 2}},
-    {"t": "\"Just get my good side.\"", "tone": "funny", "fx": {"b": 2}},
-    {"t": "\"Sounds like trouble for a sports desk.\"", "tone": "cool", "fx": {"b": 1}}
+    {
+     "t": "\"What's under it?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Just get my good side.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Sounds like trouble for a sports desk.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
    "id": "dian_c_past",
    "ask": "Ask if Dian has been to the lake before",
    "st": 1,
-   "when": {"t": 54},
+   "when": {
+    "t": 54
+   },
    "line": "Last year. The fish die-off, two pages. Killed at midnight. Ask me why.",
    "opts": [
-    {"t": "\"Why?\"", "tone": "honest", "fx": {"t": 4}, "r": "Somebody upstairs plays golf with somebody's lender. Dian says it like a weather report."},
-    {"t": "\"Then why come back?\"", "tone": "bold", "fx": {"b": 3, "sp": 2}},
-    {"t": "Let it sit a while", "fx": {"t": 2}}
+    {
+     "t": "\"Why?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "Somebody upstairs plays golf with somebody's lender. Dian says it like a weather report."
+    },
+    {
+     "t": "\"Then why come back?\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Let it sit a while",
+     "fx": {
+      "t": 2
+     }
+    }
    ]
   },
   {
@@ -160,9 +266,28 @@
    "st": 0,
    "line": "Someone scared of the first turn who goes in anyway. It's a good face.",
    "opts": [
-    {"t": "\"Everyone's scared.\"", "tone": "honest", "fx": {"b": 3, "sp": 2}},
-    {"t": "\"Then shoot it tomorrow.\"", "tone": "bold", "fx": {"sp": 3}},
-    {"t": "\"I don't get scared.\"", "tone": "cool", "fx": {"b": 1}}
+    {
+     "t": "\"Everyone's scared.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Then shoot it tomorrow.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"I don't get scared.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
@@ -171,31 +296,84 @@
    "st": 1,
    "line": "Quinn and I swap lenses on two continents. And editor stories. Quinn's win.",
    "opts": [
-    {"t": "Ask for the worst editor story", "tone": "funny", "fx": {"b": 3}},
-    {"t": "\"Do you trust Quinn?\"", "tone": "honest", "fx": {"t": 2, "b": 1}, "r": "With a lens, yes. With a deadline, never."}
+    {
+     "t": "Ask for the worst editor story",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Do you trust Quinn?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "b": 1
+     },
+     "r": "With a lens, yes. With a deadline, never."
+    }
    ]
   },
   {
    "id": "dian_c_assign",
    "ask": "Ask about the photo with Hendra",
    "st": 0,
-   "when": {"flag": "tob_con"},
+   "when": {
+    "flag": "tob_con"
+   },
    "line": "Balance. Everyone gets a picture. Why are you looking at me like that?",
    "opts": [
-    {"t": "\"Whose assignment was it?\"", "tone": "bold", "fx": {"flag": "tob_asked", "unflag": "tob_con", "t": 3}, "r": "Dian goes still. Hendra's press office. A day-rate, for the real story. Dian pulls the frame."},
-    {"t": "\"No reason. Nice picture.\"", "tone": "cool", "fx": {"b": 1}}
+    {
+     "t": "\"Whose assignment was it?\"",
+     "tone": "bold",
+     "fx": {
+      "flag": "tob_asked",
+      "unflag": "tob_con",
+      "t": 3
+     },
+     "r": "Dian goes still. Hendra's press office. A day-rate, for the real story. Dian pulls the frame."
+    },
+    {
+     "t": "\"No reason. Nice picture.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
    "id": "dian_c_after",
    "ask": "Ask what Dian does after Toba",
    "st": 1,
-   "when": {"t": 60},
+   "when": {
+    "t": 60
+   },
    "line": "If this story runs, I quit and go freelance. If they kill it, I quit anyway.",
    "opts": [
-    {"t": "\"Then make sure it runs.\"", "tone": "bold", "fx": {"b": 3, "sp": 2}},
-    {"t": "\"Does your editor know?\"", "tone": "honest", "fx": {"t": 3}, "r": "\"My editor knows I'm difficult. That's all my editor knows.\""},
-    {"t": "\"Freelance. Brave, and broke.\"", "tone": "funny", "fx": {"b": 2}}
+    {
+     "t": "\"Then make sure it runs.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Does your editor know?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"My editor knows I'm difficult. That's all my editor knows.\""
+    },
+    {
+     "t": "\"Freelance. Brave, and broke.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    }
    ]
   },
   {
@@ -204,26 +382,65 @@
    "st": -1,
    "line": "Go on, then. Slowly. I'm writing it down.",
    "opts": [
-    {"t": "Say exactly what you did, and why", "tone": "honest", "fx": {"t": 8}},
-    {"t": "\"I was scared of what it meant.\"", "fx": {"t": 4}}
+    {
+     "t": "Say exactly what you did, and why",
+     "tone": "honest",
+     "fx": {
+      "t": 8
+     }
+    },
+    {
+     "t": "\"I was scared of what it meant.\"",
+     "fx": {
+      "t": 4
+     }
+    }
    ]
   }
  ],
  "react": {
   "listen": {
-   "up": ["Keep going. This is better than my interview list.", "Yes. That. Say it again slower."],
-   "flat": ["Mm. I'm listening. I'm also watching the light.", "Go on. I can do two things at once."],
-   "down": ["Sorry. Say it again. My head's in Jakarta.", "Tell me tomorrow. Today I'd get it wrong."]
+   "up": [
+    "Keep going. This is better than my interview list.",
+    "Yes. That. Say it again slower."
+   ],
+   "flat": [
+    "Mm. I'm listening. I'm also watching the light.",
+    "Go on. I can do two things at once."
+   ],
+   "down": [
+    "Sorry. Say it again. My head's in Jakarta.",
+    "Tell me tomorrow. Today I'd get it wrong."
+   ]
   },
   "joke": {
-   "up": ["Ha. You're funnier than my editor. Low bar. Still.", "I'm stealing that for a caption."],
-   "flat": ["That's a joke. I recognise the shape.", "Two stars. The timing was good."],
-   "down": ["I'll laugh later. I'm saving it.", "Thank you. I know you're trying."]
+   "up": [
+    "Ha. You're funnier than my editor. Low bar. Still.",
+    "I'm stealing that for a caption."
+   ],
+   "flat": [
+    "That's a joke. I recognise the shape.",
+    "Two stars. The timing was good."
+   ],
+   "down": [
+    "I'll laugh later. I'm saving it.",
+    "Thank you. I know you're trying."
+   ]
   },
   "flirt": {
-   "up": ["Careful. I shoot people who look at me like that.", "Say that again. I want it on the record.", "Bold. Good. I like bold."],
-   "flat": ["Noted. Off the record. For now.", "You're in my foreground again. On purpose, I think."],
-   "down": ["Ask me when I'm less angry. It might be a while.", "That was sweet. I'm too tired to be clever back."]
+   "up": [
+    "Careful. I shoot people who look at me like that.",
+    "Say that again. I want it on the record.",
+    "Bold. Good. I like bold."
+   ],
+   "flat": [
+    "Noted. Off the record. For now.",
+    "You're in my foreground again. On purpose, I think."
+   ],
+   "down": [
+    "Ask me when I'm less angry. It might be a while.",
+    "That was sweet. I'm too tired to be clever back."
+   ]
   }
  },
  "race": {
@@ -247,16 +464,32 @@
    "You stopped. The ski, or you? The ski. Good.",
    "I've got the frame where it died. You don't want it."
   ],
-  "ahead": {"nico": {
-   "win": ["First, and ahead of Nico. I watched Teo watch you cross. Good frame."],
-   "pod": ["Ahead of Nico. Somebody's envelope bought less than they hoped."],
-   "pts": ["Not the podium. But ahead of Nico, and you did it for free."]
-  }},
-  "behind": {"nico": {
-   "pod": ["Nico got the higher step. I'd love to know what it cost."],
-   "pts": ["Nico ahead of you. I'm shooting the podium. And whoever pays for it."],
-   "back": ["Nico finished ahead. I didn't shoot Nico. I shot Teo's face."]
-  }},
+  "ahead": {
+   "nico": {
+    "win": [
+     "First, and ahead of Nico. I watched Teo watch you cross. Good frame."
+    ],
+    "pod": [
+     "Ahead of Nico. Somebody's envelope bought less than they hoped."
+    ],
+    "pts": [
+     "Not the podium. But ahead of Nico, and you did it for free."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": [
+     "Nico got the higher step. I'd love to know what it cost."
+    ],
+    "pts": [
+     "Nico ahead of you. I'm shooting the podium. And whoever pays for it."
+    ],
+    "back": [
+     "Nico finished ahead. I didn't shoot Nico. I shot Teo's face."
+    ]
+   }
+  },
   "crash": [
    "You went down hard. You're standing? Then I'm allowed to breathe.",
    "I shot it before I knew you were fine. I hate that I did."
@@ -273,33 +506,88 @@
    "scene": [
     {
      "bg": "shore",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian kneels on the grassy lakeshore at sunset behind a long lens on a monopod, aimed offshore at rows of fish cages.",
      "cap": "The whole shore watches the race buoys. One lens points the other way."
     },
     {
      "bg": "shore",
-     "who": [["dian", "cold"]],
+     "who": [
+      [
+       "dian",
+       "cold"
+      ]
+     ],
      "shot": "Dian looks up from the long lens toward the camera at sunset, one hand waving sideways, fishing canoes pulled up behind.",
-     "say": [["dian", "You're in my foreground. Left. Your other left."]]
+     "say": [
+      [
+       "dian",
+       "You're in my foreground. Left. Your other left."
+      ]
+     ]
     },
     {
      "bg": "shore",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian stands with the long lens on one shoulder at sunset, nodding out at the fish cages, the caldera wall gold behind.",
-     "say": [["dian", "Dian. Jakarta. The sports desk sent me for the race. The race can wait."]]
+     "say": [
+      [
+       "dian",
+       "Dian. Jakarta. The sports desk sent me for the race. The race can wait."
+      ]
+     ]
     },
     {
      "bg": "shore",
-     "who": [["dian", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
      "shot": "Dian grins crookedly toward the camera at sunset, the long lens lowered, the lake orange behind.",
-     "say": [["dian", "So, rider. Is the lake lovely, or are you awake?"]]
+     "say": [
+      [
+       "dian",
+       "So, rider. Is the lake lovely, or are you awake?"
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "\"Show me what you're shooting.\"", "tone": "bold", "fx": {"b": 3, "sp": 3}},
-    {"t": "\"It looks lovely. That's what worries me.\"", "tone": "honest", "fx": {"b": 3, "t": 2}},
-    {"t": "\"I'm here to race. The lake's your beat.\"", "tone": "cool", "fx": {"b": 1}}
+    {
+     "t": "\"Show me what you're shooting.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"It looks lovely. That's what worries me.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"I'm here to race. The lake's your beat.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
@@ -309,31 +597,74 @@
    "slot": "m",
    "at": "cages",
    "label": "Dian's shoot at the cages",
-   "when": {"flag": "tob_witness"},
+   "when": {
+    "flag": "tob_witness"
+   },
    "scene": [
     {
      "bg": "cages",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian crouches on a plank walkway between fish cages in early morning mist, long lens up, plain feed sacks stacked behind.",
      "cap": "Mist on the cages. Dian has been shooting since first light. No hello."
     },
     {
      "bg": "cages",
-     "who": [["dian", "down"]],
+     "who": [
+      [
+       "dian",
+       "down"
+      ]
+     ],
      "shot": "A plain wooden feed boat idles beside a fish cage in morning mist, grey foam along the cage wall, Dian shooting from the walkway.",
      "cap": "A feed boat. Grey foam along the cage wall. A smell you will still have at noon."
     },
     {
      "bg": "cages",
-     "who": [["dian", "cold"]],
+     "who": [
+      [
+       "dian",
+       "cold"
+      ]
+     ],
      "shot": "Dian turns on the misty plank walkway in the morning, notebook in one hand, holding a pen out toward the camera.",
-     "say": [["dian", "Time, place, smell. Write it down. You're my witness. That's the job."]]
+     "say": [
+      [
+       "dian",
+       "Time, place, smell. Write it down. You're my witness. That's the job."
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "Write down the time, the foam, the smell", "tone": "honest", "fx": {"t": 4, "b": 3}},
-    {"t": "Steady the walkway while Dian leans out", "tone": "bold", "fx": {"sp": 4, "b": 2}},
-    {"t": "Ask the feed-boat crew what they think", "fx": {"b": 2, "t": 2}, "r": "A deckhand shrugs: these wages feed six people at home. The foam? The deckhand knows."}
+    {
+     "t": "Write down the time, the foam, the smell",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 3
+     }
+    },
+    {
+     "t": "Steady the walkway while Dian leans out",
+     "tone": "bold",
+     "fx": {
+      "sp": 4,
+      "b": 2
+     }
+    },
+    {
+     "t": "Ask the feed-boat crew what they think",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "A deckhand shrugs: these wages feed six people at home. The foam? The deckhand knows."
+    }
    ]
   },
   {
@@ -347,32 +678,92 @@
    "scene": [
     {
      "bg": "shore",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian sits on an upturned fishing canoe under the old pier's single lamp at night, a camera body held in both hands.",
      "cap": "Dian's text was one word: shore. Dian is already there, shooting nothing."
     },
     {
      "bg": "shore",
-     "who": [["dian", "down"]],
+     "who": [
+      [
+       "dian",
+       "down"
+      ]
+     ],
      "shot": "Dian, close, under the pier lamp at night, face lit by the glow of a camera body's screen turned away from the camera.",
      "cap": "The paddock's edge, long lens. Teo's folder. Nico's hand. An envelope.",
      "v": [
-      {"when": {"flag": "tob_bet"}, "cap": "Teo's folder, Nico's hand, an envelope. You've seen that folder open."},
-      {"when": {"flag": "tob_band"}, "cap": "Teo's folder, Nico's hand, an envelope. Your own deal is in that folder."},
-      {"when": {"flag": "tob_teo_no"}, "cap": "Teo's folder, Nico's hand, an envelope. The deal you refused found a taker."}
+      {
+       "when": {
+        "flag": "tob_bet"
+       },
+       "cap": "Teo's folder, Nico's hand, an envelope. You've seen that folder open."
+      },
+      {
+       "when": {
+        "flag": "tob_band"
+       },
+       "cap": "Teo's folder, Nico's hand, an envelope. Your own deal is in that folder."
+      },
+      {
+       "when": {
+        "flag": "tob_teo_no"
+       },
+       "cap": "Teo's folder, Nico's hand, an envelope. The deal you refused found a taker."
+      }
      ]
     },
     {
      "bg": "shore",
-     "who": [["dian", "cold"]],
+     "who": [
+      [
+       "dian",
+       "cold"
+      ]
+     ],
      "shot": "Dian lowers the camera body under the pier lamp at night and looks straight toward the camera, jaw set.",
-     "say": [["dian", "Is this what I think it is?"]]
+     "say": [
+      [
+       "dian",
+       "Is this what I think it is?"
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "Ask Dian for copies", "tone": "honest", "need": {"t": 55}, "fx": {"flag": "tob_photos_copy", "t": 3}, "r": "Dian copies the frames to a card and holds it out. \"Don't lose it. Don't post it.\""},
-    {"t": "Ask Dian to hold them for now", "fx": {"flag": "tob_photos_hold", "t": -5}, "r": "Dian agrees. Doesn't like it. Agrees."},
-    {"t": "\"It's nothing.\"", "fx": {"flag": "tob_photos_lie", "lie": 1}, "r": "Dian looks at you a long time. \"Okay.\" It isn't okay."}
+    {
+     "t": "Ask Dian for copies",
+     "tone": "honest",
+     "need": {
+      "t": 55
+     },
+     "fx": {
+      "flag": "tob_photos_copy",
+      "t": 3
+     },
+     "r": "Dian copies the frames to a card and holds it out. \"Don't lose it. Don't post it.\""
+    },
+    {
+     "t": "Ask Dian to hold them for now",
+     "fx": {
+      "flag": "tob_photos_hold",
+      "t": -5
+     },
+     "r": "Dian agrees. Doesn't like it. Agrees."
+    },
+    {
+     "t": "\"It's nothing.\"",
+     "fx": {
+      "flag": "tob_photos_lie",
+      "lie": 1
+     },
+     "r": "Dian looks at you a long time. \"Okay.\" It isn't okay."
+    }
    ]
   },
   {
@@ -381,32 +772,71 @@
    "scene": [
     {
      "bg": "balige",
-     "who": [["dian", "up"], ["hendra", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ],
+      [
+       "hendra",
+       "up"
+      ]
+     ],
      "shot": "Dian beside Hendra under a hospitality canopy on the paddock lawn at dusk, waving toward the camera, Hendra smiling in a dark batik shirt.",
-     "say": [["dian", "Come stand with Pak Hendra. One frame. For balance."]]
+     "say": [
+      [
+       "dian",
+       "Come stand with Pak Hendra. One frame. For balance."
+      ]
+     ]
     }
    ],
    "ch": [
     {
      "t": "\"Whose assignment is this?\"",
      "tone": "bold",
-     "fx": {"flag": "tob_asked", "unflag": "tob_con", "t": 4, "sp": 3},
+     "fx": {
+      "flag": "tob_asked",
+      "unflag": "tob_con",
+      "t": 4,
+      "sp": 3
+     },
      "then": [
       {
        "bg": "balige",
-       "who": [["dian", "down"]],
+       "who": [
+        [
+         "dian",
+         "down"
+        ]
+       ],
        "shot": "Dian goes still under the hospitality canopy at dusk, camera body lowered, guests laughing out of focus behind.",
        "cap": "Dian goes very still. The guests keep laughing. The lens comes down."
       },
       {
        "bg": "balige",
-       "who": [["dian", "down"]],
+       "who": [
+        [
+         "dian",
+         "down"
+        ]
+       ],
        "shot": "Dian stands at the edge of the hospitality canopy at dusk, looking at the grass, notebook pressed shut against the vest.",
-       "say": [["dian", "Hendra's press office. A day-rate. It pays for the real story. I hate this."]]
+       "say": [
+        [
+         "dian",
+         "Hendra's press office. A day-rate. It pays for the real story. I hate this."
+        ]
+       ]
       },
       {
        "bg": "balige",
-       "who": [["dian", "flat"]],
+       "who": [
+        [
+         "dian",
+         "flat"
+        ]
+       ],
        "shot": "Dian thumbs a button on the back of the camera body at dusk, head down, the lake grey and windy beyond the canopy.",
        "cap": "Dian deletes the frame. Then the setup shots. Then the whole day-rate folder."
       }
@@ -425,67 +855,186 @@
    "scene": [
     {
      "bg": "balige",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Reporters crowd a rope line on the paddock lawn at dusk, phones and microphones raised, Dian at the front with a notebook.",
      "cap": "The scrum after moto 1. Sports questions. Wind questions. Then Dian.",
      "v": [
-      {"when": {"m1": {"px": 3}}, "cap": "Top three in moto 1, so the scrum is three deep. Dian is at the front."},
-      {"when": {"m1": {"p": 9}}, "cap": "Moto 1 went badly. The scrum is thin. Dian came anyway."}
+      {
+       "when": {
+        "m1": {
+         "px": 3
+        }
+       },
+       "cap": "Top three in moto 1, so the scrum is three deep. Dian is at the front."
+      },
+      {
+       "when": {
+        "m1": {
+         "p": 9
+        }
+       },
+       "cap": "Moto 1 went badly. The scrum is thin. Dian came anyway."
+      }
      ]
     },
     {
      "bg": "balige",
-     "who": [["dian", "cold"]],
+     "who": [
+      [
+       "dian",
+       "cold"
+      ]
+     ],
      "shot": "Dian at the rope line at dusk, notebook raised, looking hard toward the camera, rows of fish cages faint on the lake behind.",
-     "say": [["dian", "The cages off this shore. Should they move, or should the race?"]]
+     "say": [
+      [
+       "dian",
+       "The cages off this shore. Should they move, or should the race?"
+      ]
+     ]
     },
     {
      "bg": "balige",
-     "who": [["nour", "flat"]],
+     "who": [
+      [
+       "nour",
+       "flat"
+      ]
+     ],
      "shot": "Nour stands at the edge of the press scrum at dusk, black zip jacket closed to the collar, handheld microphone lowered, watching.",
      "cap": "The broadcast mic waits at the edge. Nobody is asking about the race now.",
      "v": [
-      {"when": {"mahead": "nico"}, "cap": "You beat Nico in moto 1. The broadcast mic wants this answer more."},
-      {"when": {"mbehind": "nico"}, "cap": "Nico beat you in moto 1. The broadcast mic wants this answer anyway."}
+      {
+       "when": {
+        "mahead": "nico"
+       },
+       "cap": "You beat Nico in moto 1. The broadcast mic wants this answer more."
+      },
+      {
+       "when": {
+        "mbehind": "nico"
+       },
+       "cap": "Nico beat you in moto 1. The broadcast mic wants this answer anyway."
+      }
      ]
     }
    ],
    "ch": [
-    {"t": "\"The village is right. Move the cages.\"", "tone": "bold", "fx": {"flag": "tob_spoke", "tk": {"ruth": 10}, "b": 4, "sp": 4}, "r": "Dian's pen moves fast. By dark, Hendra's hospitality tent is coming down."},
-    {"t": "\"Four hundred people work those cages.\"", "fx": {"flag": ["tob_hendra_side", "tob_fee"], "bk": {"hendra": 4}}, "r": "Dian writes it down word for word. That's worse than arguing."},
-    {"t": "\"I'm here to race.\"", "tone": "cool", "fx": {"t": -2}}
+    {
+     "t": "\"The village is right. Move the cages.\"",
+     "tone": "bold",
+     "fx": {
+      "flag": "tob_spoke",
+      "tk": {
+       "ruth": 10
+      },
+      "b": 4,
+      "sp": 4
+     },
+     "r": "Dian's pen moves fast. By dark, Hendra's hospitality tent is coming down."
+    },
+    {
+     "t": "\"Four hundred people work those cages.\"",
+     "fx": {
+      "flag": [
+       "tob_hendra_side",
+       "tob_fee"
+      ],
+      "bk": {
+       "hendra": 4
+      }
+     },
+     "r": "Dian writes it down word for word. That's worse than arguing."
+    },
+    {
+     "t": "\"I'm here to race.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -2
+     }
+    }
    ]
   },
   {
    "id": "dian_kiss",
    "leg": "R7",
-   "wd": [6, 7],
+   "wd": [
+    6,
+    7
+   ],
    "slot": "n",
    "at": "shore",
    "label": "Dian by the lake",
    "limit": "kiss",
-   "when": {"sp": 25, "noflag": ["tob_photos_lie", "tob_hendra_side", "tob_fee"]},
+   "when": {
+    "sp": 25,
+    "noflag": [
+     "tob_photos_lie",
+     "tob_hendra_side",
+     "tob_fee"
+    ]
+   },
    "scene": [
     {
      "bg": "shore",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian sits on the edge of the old pier under its single lamp at night, sandals off, the lake black and still beyond.",
      "cap": "The pier lamp, the black lake, stars over the rim. Dian's lens is capped."
     },
     {
      "bg": "shore",
-     "who": [["dian", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
      "shot": "Dian laughs on the pier edge at night under the lamp, a lens cap turning in one hand, stars over the caldera.",
-     "say": [["dian", "Jakarta wants a sports story. They'll get one. And the other one."]],
+     "say": [
+      [
+       "dian",
+       "Jakarta wants a sports story. They'll get one. And the other one."
+      ]
+     ],
      "v": [
-      {"when": {"flag": "tob_spoke"}, "say": [["dian", "Your quote's going on page one, next to the lake. Don't let it go to your head."]]}
+      {
+       "when": {
+        "flag": "tob_spoke"
+       },
+       "say": [
+        [
+         "dian",
+         "Your quote's going on page one, next to the lake. Don't let it go to your head."
+        ]
+       ]
+      }
      ]
     },
     {
      "bg": "shore",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian turns toward the camera on the pier edge at night, very close, lamplight on one side of the face.",
-     "say": [["dian", "I'm bad at this part. I talk too much. Stop me."]]
+     "say": [
+      [
+       "dian",
+       "I'm bad at this part. I talk too much. Stop me."
+      ]
+     ]
     }
    ],
    "ch": [
@@ -493,14 +1042,43 @@
      "t": "Stop Dian talking",
      "heart": true,
      "tone": "bold",
-     "need": {"sp": 45, "sober": true},
-     "fx": {"flag": "tob_kissed", "sp": 6},
+     "need": {
+      "sp": 45,
+      "sober": true
+     },
+     "fx": {
+      "flag": "tob_kissed",
+      "sp": 6
+     },
      "then": [
-      {"kind": "kiss", "who": [["dian", "up"]], "cap": "Dian stops talking. The pier lamp hums. A canoe knocks the shore."}
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "dian",
+         "up"
+        ]
+       ],
+       "cap": "Dian stops talking. The pier lamp hums. A canoe knocks the shore."
+      }
      ]
     },
-    {"t": "Let Dian talk till the lamp goes out", "tone": "honest", "fx": {"b": 4, "sp": 2}},
-    {"t": "\"You talk exactly enough.\"", "tone": "funny", "fx": {"b": 3, "sp": 2}}
+    {
+     "t": "Let Dian talk till the lamp goes out",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"You talk exactly enough.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     }
+    }
    ]
   }
  ],
@@ -511,39 +1089,100 @@
    "scene": [
     {
      "bg": "terraces",
-     "who": [["dian", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
      "shot": "Dian sits astride a dusty motorbike at the edge of the rice terraces in early morning mist, holding a spare helmet out toward the camera.",
      "cap": "Dian's motorbike, a spare helmet, and a road up here that was mostly potholes."
     },
     {
      "bg": "terraces",
-     "who": [["dian", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
      "shot": "Rice terraces step down a hillside in early morning mist, Dian walking a narrow terrace wall ahead, arms out for balance.",
-     "say": [["dian", "Don't fall in the rice. The farmers will never forgive me."]]
+     "say": [
+      [
+       "dian",
+       "Don't fall in the rice. The farmers will never forgive me."
+      ]
+     ]
     },
     {
      "bg": "terraces",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian on a terrace wall in early morning light, long lens aimed down at Lake Toba, silver far below.",
-     "say": [["dian", "Every editor wants this frame. Lake, mist, roof. Nobody wants the cages in it."]]
+     "say": [
+      [
+       "dian",
+       "Every editor wants this frame. Lake, mist, roof. Nobody wants the cages in it."
+      ]
+     ]
     },
     {
      "bg": "terraces",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian pours coffee from a plain flask into its own cup lid on the terrace wall, early morning, mist lifting below.",
-     "say": [["dian", "I come up here so I remember what I'm angry for."]]
+     "say": [
+      [
+       "dian",
+       "I come up here so I remember what I'm angry for."
+      ]
+     ]
     },
     {
      "bg": "terraces",
-     "who": [["dian", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
      "shot": "Dian sits on the terrace wall in morning sun, turned toward the camera, a lens cap in one hand, the lake below.",
      "cap": "The mist burns off the valley. Dian doesn't reach for the lens. That's new."
     }
    ],
    "ch": [
-    {"t": "Sit closer on the wall", "heart": true, "tone": "bold", "fx": {"sp": 6, "b": 2}},
-    {"t": "\"What are you angry for?\"", "tone": "honest", "fx": {"b": 3, "t": 3}},
-    {"t": "Race Dian back to the bike", "tone": "funny", "fx": {"b": 3}}
+    {
+     "t": "Sit closer on the wall",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"What are you angry for?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 3
+     }
+    },
+    {
+     "t": "Race Dian back to the bike",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    }
    ]
   },
   {
@@ -552,33 +1191,89 @@
    "scene": [
     {
      "bg": "shore",
-     "who": [["dian", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
      "shot": "Dian walks the grassy lakeshore at dusk, sandals in one hand, a camera body slung, fishing canoes pulled up alongside.",
      "cap": "A scooter on the shore road: \"Horas!\" Dian shouts it back, badly."
     },
     {
      "bg": "shore",
-     "who": [["dian", "up"]],
+     "who": [
+      [
+       "dian",
+       "up"
+      ]
+     ],
      "shot": "Dian sits on an upturned fishing canoe at dusk, laughing, the old pier and its unlit lamp behind.",
-     "say": [["dian", "My editor calls the lake 'colour'. Background. It's dying in full colour."]]
+     "say": [
+      [
+       "dian",
+       "My editor calls the lake 'colour'. Background. It's dying in full colour."
+      ]
+     ]
     },
     {
      "bg": "shore",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian at the water's edge at dusk, long lens up, catching the last light on the far caldera wall.",
-     "say": [["dian", "I don't shoot people I like. It ruins them. I keep making exceptions."]]
+     "say": [
+      [
+       "dian",
+       "I don't shoot people I like. It ruins them. I keep making exceptions."
+      ]
+     ]
     },
     {
      "bg": "shore",
-     "who": [["dian", "flat"]],
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
      "shot": "Dian looks toward the camera from the canoe at dusk, notebook closed on one knee, the pier lamp just lit.",
-     "say": [["dian", "Ask me something real. Not the race. Not the cages."]]
+     "say": [
+      [
+       "dian",
+       "Ask me something real. Not the race. Not the cages."
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "Ask what Dian wants, after this week", "heart": true, "tone": "honest", "fx": {"sp": 6, "b": 3}},
-    {"t": "Ask about the worst editor Dian ever had", "tone": "funny", "fx": {"b": 3}},
-    {"t": "Tell Dian about your grandmother's kitchen", "tone": "honest", "fx": {"b": 3, "t": 2}}
+    {
+     "t": "Ask what Dian wants, after this week",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "sp": 6,
+      "b": 3
+     }
+    },
+    {
+     "t": "Ask about the worst editor Dian ever had",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Tell Dian about your grandmother's kitchen",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
    ]
   }
  ],
@@ -586,93 +1281,490 @@
   {
    "id": "dian_t_prints",
    "leg": "R7",
-   "when": {"wd": 7, "slot": "n", "flag": "tob_photos_copy", "noflag": "tob_marga_ok"},
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "flag": "tob_photos_copy",
+    "noflag": "tob_marga_ok"
+   },
    "text": "Full-size prints, dated, in an envelope. Poltak has it. Carry it carefully.",
    "opts": [
-    {"t": "\"I'll carry them to Havasu.\"", "tone": "bold", "fx": {"card": "tob_card_photos", "b": 2}},
-    {"t": "\"Thank you, Dian.\"", "tone": "honest", "fx": {"card": "tob_card_photos", "t": 2}}
+    {
+     "t": "\"I'll carry them to Havasu.\"",
+     "tone": "bold",
+     "fx": {
+      "card": "tob_card_photos",
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Thank you, Dian.\"",
+     "tone": "honest",
+     "fx": {
+      "card": "tob_card_photos",
+      "t": 2
+     }
+    }
    ]
   },
   {
    "id": "dian_t_prints_con",
    "leg": "R7",
-   "when": {"wd": 7, "slot": "n", "flag": ["tob_photos_copy", "tob_marga_ok", "tob_con"]},
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "flag": [
+     "tob_photos_copy",
+     "tob_marga_ok",
+     "tob_con"
+    ]
+   },
    "text": "Ruth's family saw Hendra's ad proof. The name won't follow you. The prints will.",
    "opts": [
-    {"t": "\"Then I'll carry the prints.\"", "tone": "honest", "fx": {"card": "tob_card_photos"}},
-    {"t": "\"Send them.\"", "fx": {"card": "tob_card_photos"}}
+    {
+     "t": "\"Then I'll carry the prints.\"",
+     "tone": "honest",
+     "fx": {
+      "card": "tob_card_photos"
+     }
+    },
+    {
+     "t": "\"Send them.\"",
+     "fx": {
+      "card": "tob_card_photos"
+     }
+    }
    ]
   },
   {
    "id": "dian_t_ad",
    "leg": "R7",
-   "when": {"wd": 7, "slot": "n", "flag": "tob_con"},
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "flag": "tob_con",
+    "sp": 30
+   },
    "text": "Hendra's ad is out. Your face, his cages. His office paid me. You never asked.",
    "opts": [
-    {"t": "\"You should have told me.\"", "tone": "honest", "fx": {"flag": "tob_dian_con", "rom": 4, "scar": [15, 10], "tk": {"ruth": -20}}},
-    {"t": "Leave it on read", "fx": {"flag": "tob_dian_con", "rom": 4, "scar": [15, 10], "tk": {"ruth": -20}, "sp": -4}}
+    {
+     "t": "\"You should have told me.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_con",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "tk": {
+       "ruth": -20
+      }
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_con",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "tk": {
+       "ruth": -20
+      },
+      "sp": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "dian_t_ad_x",
+   "leg": "R7",
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "flag": "tob_con",
+    "spx": 29
+   },
+   "text": "Hendra's ad is out. Your face, his cages. His office paid me. You never asked.",
+   "opts": [
+    {
+     "t": "\"You should have told me.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_con",
+      "scar": [
+       15,
+       10
+      ],
+      "tk": {
+       "ruth": -20
+      }
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_con",
+      "scar": [
+       15,
+       10
+      ],
+      "tk": {
+       "ruth": -20
+      }
+     }
+    }
    ]
   },
   {
    "id": "dian_t_lie",
    "leg": "R7",
-   "when": {"wd": 7, "slot": "n", "met": "dian", "flag": "tob_photos_lie", "noflag": "tob_con"},
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "met": "dian",
+    "flag": "tob_photos_lie",
+    "noflag": "tob_con",
+    "sp": 30
+   },
    "text": "The envelope frames run. Under them, your quote: \"It's nothing.\" Word for word.",
    "opts": [
-    {"t": "\"I'm sorry.\"", "tone": "honest", "fx": {"flag": "tob_dian_hurt", "rom": 4, "scar": [15, 10], "sp": -10}},
-    {"t": "Leave it on read", "fx": {"flag": "tob_dian_hurt", "rom": 4, "scar": [15, 10], "sp": -12}}
+    {
+     "t": "\"I'm sorry.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "sp": -10
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "sp": -12
+     }
+    }
+   ]
+  },
+  {
+   "id": "dian_t_lie_x",
+   "leg": "R7",
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "met": "dian",
+    "flag": "tob_photos_lie",
+    "noflag": "tob_con",
+    "spx": 29
+   },
+   "text": "The envelope frames run. Under them, your quote: \"It's nothing.\" Word for word.",
+   "opts": [
+    {
+     "t": "\"I'm sorry.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "scar": [
+       15,
+       10
+      ]
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "scar": [
+       15,
+       10
+      ]
+     }
+    }
    ]
   },
   {
    "id": "dian_t_side",
    "leg": "R7",
-   "when": {"wd": 7, "slot": "n", "met": "dian", "flag": "tob_hendra_side", "noflag": ["tob_photos_lie", "tob_con"]},
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "met": "dian",
+    "flag": "tob_hendra_side",
+    "noflag": [
+     "tob_photos_lie",
+     "tob_con"
+    ],
+    "sp": 30
+   },
    "text": "Story's filed. Your quote's in it, the jobs one. On Hendra's side of the page.",
    "opts": [
-    {"t": "\"I said what I believed.\"", "tone": "honest", "fx": {"flag": "tob_dian_hurt", "rom": 4, "scar": [15, 10], "sp": -8}},
-    {"t": "Leave it on read", "fx": {"flag": "tob_dian_hurt", "rom": 4, "scar": [15, 10], "sp": -10}}
+    {
+     "t": "\"I said what I believed.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "sp": -8
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "sp": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "dian_t_side_x",
+   "leg": "R7",
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "met": "dian",
+    "flag": "tob_hendra_side",
+    "noflag": [
+     "tob_photos_lie",
+     "tob_con"
+    ],
+    "spx": 29
+   },
+   "text": "Story's filed. Your quote's in it, the jobs one. On Hendra's side of the page.",
+   "opts": [
+    {
+     "t": "\"I said what I believed.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "scar": [
+       15,
+       10
+      ]
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "scar": [
+       15,
+       10
+      ]
+     }
+    }
    ]
   },
   {
    "id": "dian_t_fee",
    "leg": "R7",
-   "when": {"wd": 7, "slot": "n", "met": "dian", "flag": "tob_fee", "noflag": ["tob_photos_lie", "tob_hendra_side", "tob_con"]},
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "met": "dian",
+    "flag": "tob_fee",
+    "noflag": [
+     "tob_photos_lie",
+     "tob_hendra_side",
+     "tob_con"
+    ],
+    "sp": 30
+   },
    "text": "My story names every rider who took Hendra's fee. You're on the list.",
    "opts": [
-    {"t": "\"I needed the money.\"", "tone": "honest", "fx": {"flag": "tob_dian_hurt", "rom": 4, "scar": [15, 10], "sp": -8}},
-    {"t": "Leave it on read", "fx": {"flag": "tob_dian_hurt", "rom": 4, "scar": [15, 10], "sp": -10}}
+    {
+     "t": "\"I needed the money.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "sp": -8
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "rom": 4,
+      "scar": [
+       15,
+       10
+      ],
+      "sp": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "dian_t_fee_x",
+   "leg": "R7",
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "met": "dian",
+    "flag": "tob_fee",
+    "noflag": [
+     "tob_photos_lie",
+     "tob_hendra_side",
+     "tob_con"
+    ],
+    "spx": 29
+   },
+   "text": "My story names every rider who took Hendra's fee. You're on the list.",
+   "opts": [
+    {
+     "t": "\"I needed the money.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "scar": [
+       15,
+       10
+      ]
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "tob_dian_hurt",
+      "scar": [
+       15,
+       10
+      ]
+     }
+    }
    ]
   },
   {
    "id": "dian_t_last",
    "leg": "R7",
    "bid": true,
-   "when": {"wd": 7, "slot": "n", "met": "dian", "sp": 30, "noflag": ["tob_photos_lie", "tob_hendra_side", "tob_fee", "tob_con"]},
+   "when": {
+    "wd": 7,
+    "slot": "n",
+    "met": "dian",
+    "sp": 30,
+    "noflag": [
+     "tob_photos_lie",
+     "tob_hendra_side",
+     "tob_fee",
+     "tob_con"
+    ]
+   },
    "text": "Car to the airport at six. Say something before I'm in it. Something true.",
    "opts": [
-    {"t": "\"Come to Miami. Shoot the home round.\"", "heart": true, "tone": "bold", "need": {"b": 50, "sp": 60}, "fx": {"flag": "tob_dian_miami", "trav": 1, "rom": 2, "sp": 6}},
-    {"t": "\"Havasu. Promise me.\"", "heart": true, "tone": "honest", "fx": {"flag": "hv_dian", "rom": 7, "sp": 4}},
-    {"t": "\"Thank you for this week, Dian.\"", "tone": "honest", "fx": {"flag": "tob_dian_memory", "rom": 0, "b": 3, "keep": "A lens cap from Dian's vest, left with Poltak"}, "r": "Poltak finds you at the paddock gate with a lens cap. Dian's. No note."}
+    {
+     "t": "\"Come to Miami. Shoot the home round.\"",
+     "heart": true,
+     "tone": "bold",
+     "need": {
+      "b": 50,
+      "sp": 60
+     },
+     "fx": {
+      "flag": "tob_dian_miami",
+      "trav": 1,
+      "rom": 2,
+      "sp": 6
+     }
+    },
+    {
+     "t": "\"Havasu. Promise me.\"",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "flag": "hv_dian",
+      "rom": 7,
+      "sp": 4
+     }
+    },
+    {
+     "t": "\"Thank you for this week, Dian.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "tob_dian_memory",
+      "rom": 0,
+      "b": 3,
+      "keep": "A lens cap from Dian's vest, left with Poltak"
+     },
+     "r": "Poltak finds you at the paddock gate with a lens cap. Dian's. No note."
+    }
    ]
   },
   {
    "id": "dian_t_miami",
    "leg": "R8",
-   "when": {"flag": "tob_dian_miami"},
+   "when": {
+    "flag": "tob_dian_miami"
+   },
    "text": "Landed. New editor wants the home round. I said I know a rider. Prove me right.",
    "opts": [
-    {"t": "\"Come find me in the pits.\"", "tone": "bold", "fx": {"cx": 1, "b": 2}},
-    {"t": "\"Welcome to Miami.\"", "fx": {"cx": 1}}
+    {
+     "t": "\"Come find me in the pits.\"",
+     "tone": "bold",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Welcome to Miami.\"",
+     "fx": {
+      "cx": 1
+     }
+    }
    ]
   },
   {
    "id": "dian_t_print",
    "leg": "R8",
-   "when": {"flag": "tob_dian_memory"},
+   "when": {
+    "flag": "tob_dian_memory"
+   },
    "text": "Mailed you the caldera. Early light, mist, the lake. Hang it somewhere honest.",
    "opts": [
-    {"t": "Hang it over the workbench", "fx": {"cx": 1, "keep": "A print of the caldera, from Dian"}},
-    {"t": "\"It's already up.\"", "tone": "honest", "fx": {"cx": 1, "b": 2, "keep": "A print of the caldera, from Dian"}}
+    {
+     "t": "Hang it over the workbench",
+     "fx": {
+      "cx": 1,
+      "keep": "A print of the caldera, from Dian"
+     }
+    },
+    {
+     "t": "\"It's already up.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 2,
+      "keep": "A print of the caldera, from Dian"
+     }
+    }
    ]
   }
  ],
@@ -705,8 +1797,21 @@
     "ask": "Ask how freelance is going",
     "line": "Three editors, no salary, all my own pictures. Best worst decision I ever made.",
     "opts": [
-     {"t": "\"I'll buy the first print.\"", "tone": "funny", "fx": {"b": 2}},
-     {"t": "\"Proud of you.\"", "tone": "honest", "fx": {"b": 3, "sp": 2}}
+     {
+      "t": "\"I'll buy the first print.\"",
+      "tone": "funny",
+      "fx": {
+       "b": 2
+      }
+     },
+     {
+      "t": "\"Proud of you.\"",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "sp": 2
+      }
+     }
     ]
    },
    {
@@ -714,73 +1819,201 @@
     "ask": "Ask about the lake",
     "line": "Poltak texts me about the cages every week. Some weeks it's even good news.",
     "opts": [
-     {"t": "\"Go back and shoot it.\"", "tone": "bold", "fx": {"sp": 3}},
-     {"t": "Ask to see Poltak's texts", "tone": "honest", "fx": {"b": 3, "t": 2}}
+     {
+      "t": "\"Go back and shoot it.\"",
+      "tone": "bold",
+      "fx": {
+       "sp": 3
+      }
+     },
+     {
+      "t": "Ask to see Poltak's texts",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "t": 2
+      }
+     }
     ]
    }
   ],
   "race": {
-   "win": ["You won. I shot it. I'm keeping it. Same rule as Toba."],
-   "pod": ["Podium. I got the spray off the bow. Framing it."],
-   "pts": ["Points. Honest work. I'd print that."],
-   "back": ["Rough one. The water didn't care. I did."],
-   "dnf": ["DNF. I watched the ski, not the clock. You're fine? Then fine."],
-   "crash": ["I put the lens down and ran. Don't make me do that again."]
+   "win": [
+    "You won. I shot it. I'm keeping it. Same rule as Toba."
+   ],
+   "pod": [
+    "Podium. I got the spray off the bow. Framing it."
+   ],
+   "pts": [
+    "Points. Honest work. I'd print that."
+   ],
+   "back": [
+    "Rough one. The water didn't care. I did."
+   ],
+   "dnf": [
+    "DNF. I watched the ski, not the clock. You're fine? Then fine."
+   ],
+   "crash": [
+    "I put the lens down and ran. Don't make me do that again."
+   ]
   },
   "sched": [
-   ["@pits", 9, 17, {"leg": ["R8", "R9"]}],
-   ["@beach", 17, 21, {"leg": ["R8", "R9"]}],
-   ["@bar", 21, 23, {"leg": ["R8", "R9"]}]
+   [
+    "@pits",
+    9,
+    17,
+    {
+     "leg": [
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@beach",
+    17,
+    21,
+    {
+     "leg": [
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@bar",
+    21,
+    23,
+    {
+     "leg": [
+      "R8",
+      "R9"
+     ]
+    }
+   ]
   ]
  },
  "dock": [
   {
    "bg": "tob:shore",
    "light": "night",
-   "who": [["dian", "up"]],
+   "who": [
+    [
+     "dian",
+     "up"
+    ]
+   ],
    "shot": "Dian leans on a wooden dock rail at night, long lens slung, holding up a small print of a misty caldera, lights on still water behind.",
    "cap": "Dian holds up the caldera, printed. \"Honest light. I kept one for you.\""
   }
  ],
  "epi": [
   {
-   "when": {"flag": "tob_dian_con"},
+   "when": {
+    "flag": "tob_dian_con"
+   },
    "x": "Hendra's ad ran in Medan: you, smiling, beside his cages. The village saw it.",
-   "card": {"pic": "envelope", "lines": ["Dian Pratiwi took one day-rate to pay for one story.", "Your face paid for the rest. Nobody at the loom forgot."]}
+   "card": {
+    "pic": "envelope",
+    "lines": [
+     "Dian Pratiwi took one day-rate to pay for one story.",
+     "Your face paid for the rest. Nobody at the loom forgot."
+    ]
+   }
   },
   {
-   "when": {"flag": ["tob_dian_hurt", "tob_poltak_told"]},
+   "when": {
+    "flag": [
+     "tob_dian_hurt",
+     "tob_poltak_told"
+    ]
+   },
    "x": "Dian's story ran with a fixer's confession. Your quote was on page two.",
-   "card": {"pic": "shore", "lines": ["Poltak told Dian what Hendra paid him to hide.", "Your own words sat under it, on the wrong side."]}
+   "card": {
+    "pic": "shore",
+    "lines": [
+     "Poltak told Dian what Hendra paid him to hide.",
+     "Your own words sat under it, on the wrong side."
+    ]
+   }
   },
   {
-   "when": {"flag": "tob_dian_hurt"},
+   "when": {
+    "flag": "tob_dian_hurt"
+   },
    "x": "Dian's story ran. Your quote was the one on the wrong side of it.",
-   "card": {"pic": "shore", "lines": ["Two pages on Lake Toba, under Dian Pratiwi's name.", "You read your own words twice. They didn't get better."]}
+   "card": {
+    "pic": "shore",
+    "lines": [
+     "Two pages on Lake Toba, under Dian Pratiwi's name.",
+     "You read your own words twice. They didn't get better."
+    ]
+   }
   },
   {
-   "when": {"flag": "tob_dian_miami"},
+   "when": {
+    "flag": "tob_dian_miami"
+   },
    "x": "Dian shot the home round from your pits. The new editor called it colour.",
-   "card": {"pic": "ticket", "lines": ["One ticket, Jakarta to Miami, on a freelancer's card.", "Dian Pratiwi never did shoot the race from the press pen."]}
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "One ticket, Jakarta to Miami, on a freelancer's card.",
+     "Dian Pratiwi never did shoot the race from the press pen."
+    ]
+   }
   },
   {
-   "when": {"flag": "hv_dian"},
+   "when": {
+    "flag": "hv_dian"
+   },
    "x": "At Havasu, a long lens found you on the start pontoon. You knew whose.",
-   "card": {"pic": "lenscap", "lines": ["A promise made by text before a car to the airport.", "Kept in Arizona, at the other end of a long lens."]}
+   "card": {
+    "pic": "lenscap",
+    "lines": [
+     "A promise made by text before a car to the airport.",
+     "Kept in Arizona, at the other end of a long lens."
+    ]
+   }
   },
   {
-   "when": {"flag": ["tob_dian_memory", "tob_kissed"]},
+   "when": {
+    "flag": [
+     "tob_dian_memory",
+     "tob_kissed"
+    ]
+   },
    "x": "A print of the caldera in the mail. One kiss by the lake, filed under nobody.",
-   "card": {"pic": "print", "lines": ["Dian Pratiwi went freelance after Toba.", "The first print sold was the caldera. The best one was never for sale."]}
+   "card": {
+    "pic": "print",
+    "lines": [
+     "Dian Pratiwi went freelance after Toba.",
+     "The first print sold was the caldera. The best one was never for sale."
+    ]
+   }
   },
   {
-   "when": {"flag": "tob_dian_memory"},
+   "when": {
+    "flag": "tob_dian_memory"
+   },
    "x": "A print of the caldera in the mail, and a note: honest light, honest rider.",
-   "card": {"pic": "print", "lines": ["Dian Pratiwi went freelance after Toba.", "The caldera hangs over your workbench. It still looks like early morning."]}
+   "card": {
+    "pic": "print",
+    "lines": [
+     "Dian Pratiwi went freelance after Toba.",
+     "The caldera hangs over your workbench. It still looks like early morning."
+    ]
+   }
   },
   {
    "x": "At Toba, one photographer shot the cages, not the race. You know who was right.",
-   "card": {"pic": "shore", "lines": ["Dian Pratiwi, a photographer from Jakarta, round seven.", "A long lens pointed the other way, every evening at sunset."]}
+   "card": {
+    "pic": "shore",
+    "lines": [
+     "Dian Pratiwi, a photographer from Jakarta, round seven.",
+     "A long lens pointed the other way, every evening at sunset."
+    ]
+   }
   }
  ]
 }
