@@ -756,7 +756,7 @@
    "when": {
     "seen": "gyr_storm"
    },
-   "limit": "night",
+   "limit": "kiss",
    "label": "Alex comes in off the plains",
    "scene": [
     {
@@ -812,7 +812,9 @@
       "sp": 45
      },
      "fx": {
-      "sp": 6
+      "sp": 6,
+      "rom": 2,
+      "cue": "alex_big2"
      },
      "then": [
       {
@@ -828,6 +830,49 @@
      ]
     },
     {
+     "t": "\"Get under the awning. You'll catch cold.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 1
+     },
+     "r": "Alex rolls {his:alex} eyes and stays out in the rain."
+    }
+   ]
+  },
+  {
+   "id": "alex_big2",
+   "leg": "R6",
+   "wd": 6,
+   "slot": "n",
+   "when": {
+    "seen": "alex_big",
+    "rom": [
+     2
+    ]
+   },
+   "limit": "night",
+   "title": "After the rain",
+   "scene": [
+    {
+     "bg": "langos",
+     "light": "night",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Alex stands by a small dark car at the edge of the lakeside lawn at night, keys in hand, rain easing, string lights behind.",
+     "say": [
+      [
+       "alex",
+       "My place is ten minutes. The next cell's at four. Your call. I mean it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
      "t": "Go home with Alex",
      "heart": true,
      "tone": "honest",
@@ -841,16 +886,6 @@
       "flag": "gyr_alex_night"
      },
      "then": [
-      {
-       "kind": "kiss",
-       "who": [
-        [
-         "alex",
-         "up"
-        ]
-       ],
-       "cap": "Alex kisses like a cell arriving: all at once, right on time."
-      },
       {
        "kind": "insert",
        "insert": "phonebuzz",
@@ -874,12 +909,12 @@
      ]
     },
     {
-     "t": "\"Get under the awning. You'll catch cold.\"",
-     "tone": "sweet",
+     "t": "Walk Alex to the car and say good night",
+     "tone": "honest",
      "fx": {
-      "b": 1
+      "b": 2
      },
-     "r": "Alex rolls {his:alex} eyes and stays out in the rain."
+     "r": "Alex drives off slowly, one hand out of the window, catching the last of the rain."
     }
    ]
   },
@@ -1306,7 +1341,8 @@
      "tone": "wild",
      "fx": {
       "sp": 6,
-      "b": 2
+      "b": 2,
+      "rom": 1
      }
     },
     {
@@ -1427,7 +1463,8 @@
      "tone": "wild",
      "fx": {
       "sp": 6,
-      "b": 3
+      "b": 3,
+      "rom": 1
      }
     },
     {

@@ -62,5 +62,7 @@ R6 is Mon 12 – Sun 18 Jul 2027. Week `std`. Seams: 1m `!arrive`, 3a `!turn`, 4
 - **Camille sheltering in the box** is tr's optional no-choice part of `gyr_storm` (head writer, 1 Dec).
 - `gyr_side_later` ("not yet") is read by Boyd's houseboat (C5): keep the id.
 
+- **Love gates (lesson 47):** a date's ♥ choice sets Flirting (rom 1); the kiss in the rain (`alex_big`) sets Seeing (rom 2) and cues `alex_big2`, where the overnight is offered (`when:{seen:"alex_big", rom:[2]}`, spark 55, trust 40, sober). A player who never dated Alex reaches the kiss only through flirting in conversation.
+
 ## Words for a speaker's check
 `lang.safe`: szia, sziasztok (hi), köszönöm, kösz (thank you, thanks), egészségedre (cheers; bible 5.6), lángos, pálinka, fröccs (wine spritzer), tejföl (sour cream), drágám (my dear: Erzsi's word for everyone), néni (auntie, after a name), basszus, francba (Gergő's mild curses; "a francba" is "damn it"), igen, nem. None has had a native speaker's check.
