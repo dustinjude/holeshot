@@ -511,6 +511,12 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (k === 'leak' && !(v === true || v === 'told')) say('FX', file, p, 'leak is true or "told"');
       if ((k === 'jlall' || k === 'know') && typeof v !== 'number') say('FX', file, p, `"${k}" takes a number`);
       if (k === 'know' && typeof v === 'number' && ![30, 50, 70, 1, 2, 3].includes(v)) say('FX', file, p, 'know names a trust reveal (1-3, or 30, 50, 70)');
+      // A throw band may say what each verdict does (GDD 6.5): ok (landed clean), review (too obvious), out (outside the
+      // band) and cross (the double-cross), each an fx the engine applies when the band is judged.
+      if (k === 'band' && isObj(v)) {
+        for (const x of Object.keys(v)) if (!['lo', 'hi', 'moto', 'vs', 'fee', 'ok', 'review', 'out', 'cross'].includes(x)) say('FX', file, `${p}.${x}`, `band takes lo, hi, moto, vs, fee, ok, review, out, cross, not "${x}"`);
+        for (const o of ['ok', 'review', 'out', 'cross']) if (v[o] != null) { if (isObj(v[o])) checkFx(v[o], file, `${p}.${o}`, ctx); else say('FX', file, `${p}.${o}`, `band ${o} is an fx object`); }
+      }
       if (k === 'band' && isObj(v) && Array.isArray(T.rules?.band?.fee) && typeof v.fee === 'number') {
         const [lo, hi] = T.rules.band.fee; if (v.fee < lo || v.fee > hi) say('FX', file, p, `band fee ${v.fee} is outside rules.band.fee`);
       }

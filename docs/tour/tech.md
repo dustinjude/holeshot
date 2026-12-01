@@ -684,7 +684,7 @@ Every key a lines file may hold:
 | | `holder` | A person id |
 | | `card` | A Havasu card id |
 | | `side` | Pick a side |
-| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee}`; `fee` inside `rules.band.fee`. Only in Teo's beats in `crime:false` packs (§2.3) |
+| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`; `fee` inside `rules.band.fee`. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
 | | `bet` | `{stake, on: "top3" | "win"}` (dirty). The odds are priced from your expected place, the stake is capped, and the payout never exceeds $40,000 (`rules.bet`, §2.2). Only in Teo's beats in `crime:false` packs |
 | | `qualdrop` | Fallback grid |
 | | `rental` | true or false |

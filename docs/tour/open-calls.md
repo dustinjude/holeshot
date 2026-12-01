@@ -90,3 +90,5 @@
 | K3 / K6 | No romance meter (spark, state, jealousy) moves for a `young` person, from any source, Ronny's thrill stance included. |
 | K6 `law.js` | A `runs.json` row's `made`, `lost`, `gone` and `pinched` fx are applied when the run ends that way (the Daytona handoff: `gone` sets `dab_debt_crate` and Boyd's $15,000). Cards held (`fx.card`) take one patrol off a `cards:true` run each, or delay its launch. |
 | K5 `race.js` | `crownp` reads `res.R9.crown` (each rival's Desert Crown place), filled after Thursday's two Crown motos. |
+| K6 `money.js` / K5 | A throw band's `vs` makes `lo`–`hi` that rival's place in that moto. Its `ok`, `review`, `out` and `cross` fx are applied when the band is judged (e.g. `ok:{debt:{boyd:"clear"}}` for boyd_sunday). |
+| C5 / head writer | VOS's wrap and clause 14 follow GDD 5.7, which outranks the bible: a mirror-chrome hull with black trim and teal slashes (tour.json), and a first breach withholds the round's $2,500 (mood −10), the second ends the deal. Bible 4.13's pink-and-chrome and "a breach ends the deal" must change; lines say "the chrome ski". |
