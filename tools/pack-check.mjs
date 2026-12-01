@@ -530,12 +530,18 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       // A throw band may say what each verdict does (GDD 6.5): ok (landed clean), review (too obvious), out (outside the
       // band) and cross (the double-cross), each an fx the engine applies when the band is judged.
       if (k === 'band' && isObj(v)) {
-        for (const x of Object.keys(v)) if (!['lo', 'hi', 'moto', 'vs', 'fee', 'ok', 'review', 'out', 'cross'].includes(x)) say('FX', file, `${p}.${x}`, `band takes lo, hi, moto, vs, fee, ok, review, out, cross, not "${x}"`);
+        for (const x of Object.keys(v)) if (!['lo', 'hi', 'moto', 'vs', 'behind', 'fee', 'ok', 'review', 'out', 'cross'].includes(x)) say('FX', file, `${p}.${x}`, `band takes lo, hi, moto, vs, behind, fee, ok, review, out, cross, not "${x}"`);
         for (const o of ['ok', 'review', 'out', 'cross']) if (v[o] != null) { if (isObj(v[o])) checkFx(v[o], file, `${p}.${o}`, ctx); else say('FX', file, `${p}.${o}`, `band ${o} is an fx object`); }
         // The band itself: places lo to hi (whole numbers, 1 to 12, lo no more than hi), in moto (a positive whole number),
         // and vs, when given, one of the rivals (tour people with ri: camille, nico).
+        // Or relative: behind (a rival's id) is landed by finishing behind that rival in the moto (GDD 6.5, "behind Nico in
+        // moto 2"); it takes no lo, hi or vs.
         const place = x => Number.isInteger(x) && x >= 1 && x <= 12;
-        if (!place(v.lo) || !place(v.hi)) say('FX', file, p, 'band lo and hi are whole places from 1 to 12');
+        if (v.behind != null) {
+          if (v.lo != null || v.hi != null || v.vs != null) say('FX', file, p, 'a band with behind takes no lo, hi or vs');
+          if (typeof v.behind !== 'string') say('FX', file, `${p}.behind`, 'band behind is a rival\'s id');
+          else if (!rivalIds.has(v.behind)) pendOr(rivalIds.size ? null : pendPack('tr') || pendPerson(v.behind), 'FX', file, `${p}.behind`, `band behind "${v.behind}" is not a rival (${[...rivalIds].join(' or ') || 'none yet'})`);
+        } else if (!place(v.lo) || !place(v.hi)) say('FX', file, p, 'band lo and hi are whole places from 1 to 12');
         else if (v.lo > v.hi) say('FX', file, p, `band lo ${v.lo} is above hi ${v.hi}`);
         if (v.moto != null && !(Number.isInteger(v.moto) && v.moto >= 1)) say('FX', file, `${p}.moto`, 'band moto is a positive whole number');
         if (v.vs != null) {
