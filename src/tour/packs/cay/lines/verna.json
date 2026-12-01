@@ -1,0 +1,783 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "The plate's on the table. Eat it, darling, and go.",
+    "You came back. The food never left.",
+    "Sit at the far end. The far end is still the table."
+   ],
+   "flat": [
+    "Help yourself. I'm busy.",
+    "The family is eating. You can eat too.",
+    "Marlon's down by the water, if it's Marlon you want."
+   ],
+   "down": [
+    "Not today, darling. Not from you.",
+    "I have prayed on it. I'm still praying.",
+    "Take a plate. Don't take my time."
+   ],
+   "cold": [
+    "Good day.",
+    "There's food. That's all there is.",
+    "I fed you once. I'll feed you again. I won't talk.",
+    {"x": "The Englishman's people, at my table. Eat quick.", "when": {"flag": "cay_run"}}
+   ]
+  },
+  "0": {
+   "up": [
+    "Come out of the sun, darling. Sit. You ate yet?",
+    "Another one with a trailer! Sit. Plates are there.",
+    "You race the skis? Then you're with us. Eat."
+   ],
+   "flat": [
+    "Plates on the left, forks on the right, manners in the middle.",
+    "Sit where you like, darling. Not there. There.",
+    "Everybody eats first. Questions after.",
+    {"x": "Mind the tarp line. Marlon tied it, and I don't trust it.", "at": "camp"}
+   ],
+   "down": [
+    "Hot, isn't it? Sit in the shade before you fall down.",
+    "You look like a day that went wrong. Eat.",
+    "Sit, darling. Nobody is going to make you talk."
+   ],
+   "cold": [
+    "You'll want a plate. Take one.",
+    "Help yourself. I'm watching the drum.",
+    "Say what you came for. The fish won't turn itself."
+   ]
+  },
+  "1": {
+   "up": [
+    "There's my racer! Come, I saved you the corner.",
+    "Darling! You look thin. You looked thin yesterday too.",
+    "Sit. Marlon says you're fast. Marlon says everybody's fast.",
+    {"x": "You moved my tarps like you were raised on this beach. Sit.", "when": {"flag": "cay_camp_help"}},
+    {"x": "Six cousins sent me your picture. I look good in it, darling.", "when": {"flag": "cay_camp_photo"}}
+   ],
+   "flat": [
+    "Plate first. Then tell me what the water did.",
+    "The tide's been chewing at us again. Sit anyway.",
+    "Mind the cooler, darling. That's the good one.",
+    {"x": "Marlon rode your ski. He hasn't stopped talking. I haven't stopped praying.", "when": {"flag": "cay_marlon_rode"}}
+   ],
+   "down": [
+    "Something's heavy on you. Put it down with the plates.",
+    "Sit in the shade. Eat slow.",
+    "The sea's been rough with everybody. Sit."
+   ],
+   "cold": [
+    "You're here. There's food.",
+    "Eat. I'll talk when I'm ready.",
+    "Darling, I've been sharp with better people than you. Sit.",
+    {"x": "Somebody saw you at the Lee Side with the Englishman's crowd. Eat.", "when": {"flag": "cay_run"}}
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are, darling! Your plate's been waiting an hour.",
+    "Sit by me. The cousins can move.",
+    "You eat like family now. That's a compliment and a warning.",
+    {"x": "The condo man smiled at me. Smiled! Your barbecue did that.", "when": {"flag": "cay_peace"}},
+    {"x": "Half the beach saw you shout at that condo man. I'm still laughing.", "when": {"flag": "cay_loud"}}
+   ],
+   "flat": [
+    "Sit, darling. The fish is nearly done.",
+    "My grandson says you ride well. My grandson is not a liar. Usually.",
+    "Wind's coming round. You feel it? Eat before it does.",
+    {"x": "Mind the sea grape roots. They've tripped better people than you.", "at": "camp"}
+   ],
+   "down": [
+    "Come here. Sit. I won't ask. I'll just feed you.",
+    "Bad day? I've had sixty-eight years of them. Sit.",
+    "The tide doesn't know who you are. Don't take it to heart."
+   ],
+   "cold": [
+    "You were short with me. I noticed, darling. I notice everything.",
+    "Eat first. Then explain.",
+    "The plate's the same. Are you?",
+    {"x": "The Englishman's money spends quick. Remember who fed you.", "when": {"flag": "cay_run"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "My darling! Sit, sit. I made the good one for you.",
+    "Here's my extra grandchild. Marlon, move.",
+    "You look rested. Or you look fed. Same thing.",
+    "Come, I'm telling everybody about you, and I need you to nod.",
+    "There's my favourite. Don't tell the cousins.",
+    {"x": "You said grace at my table. The whole family's still talking.", "when": {"flag": "cay_grace"}},
+    {"x": "The condo left us be. The beach is ours another year. Sit, darling.", "when": {"flag": "cay_peace"}}
+   ],
+   "flat": [
+    "Sit, darling. We don't have to talk. We have to eat.",
+    "The drum's hot and the shade's good. What more do you want?",
+    "Your grandmother raised you right. I can tell by how you carry plates.",
+    "Every year the beach is smaller and the family is bigger. Sit close.",
+    "Take two plates. One for you, one for Rory.",
+    {"x": "Mind the tide line. It came up past the second stake again.", "at": "camp"}
+   ],
+   "down": [
+    "Come here, darling. Sit by me and watch the water.",
+    "Whatever it is, it's smaller on a full stomach.",
+    "I've buried a husband and sat out a hurricane. Sit. Tell me."
+   ],
+   "cold": [
+    "You're my family now, and family gets told. Sit.",
+    "I'm not angry, darling. I'm disappointed, which lasts longer.",
+    "Something happened. You'll tell me over the plate.",
+    {"x": "The Englishman's people, darling? You? Eat, and then we talk.", "when": {"flag": "cay_run"}}
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "verna_c_camp",
+   "ask": "Ask how the camp works",
+   "st": 0,
+   "line": "Tarps go up first, the drum gets lit, and everybody is fed till it's over.",
+   "opts": [
+    {"t": "Ask where you can help", "tone": "honest", "fx": {"b": 3}, "r": "Verna hands you a bag of ice and a look that means now."},
+    {"t": "Ask who does the cooking", "tone": "funny", "fx": {"b": 2}, "r": "Verna points the fork at herself, then at heaven, then at herself."},
+    {"t": "Just eat", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "verna_c_1962",
+   "ask": "Ask how long the family has had this spot",
+   "st": 1,
+   "line": "Since 1962, darling. My father cut the first tarp poles with his own hands.",
+   "opts": [
+    {"t": "Ask about her father", "tone": "honest", "fx": {"t": 4}, "r": "He built the drum too. It's older than Marlon's father, and better tempered."},
+    {"t": "Say it shows", "tone": "sweet", "fx": {"b": 4}},
+    {"t": "Ask what has changed", "tone": "honest", "fx": {"t": 3}, "r": "Verna looks at the tide line and doesn't answer for a while."}
+   ]
+  },
+  {
+   "id": "verna_c_tide",
+   "ask": "Ask why the beach keeps shrinking",
+   "st": 2,
+   "when": {"t": 55},
+   "line": "That seawall. The sea hits it and comes looking for us. Nobody says it out loud.",
+   "opts": [
+    {"t": "Ask why nobody says it", "tone": "honest", "fx": {"t": 4}, "r": "Money has a loud voice and a quiet mouth, Verna says."},
+    {"t": "Say you'll say it for her", "tone": "bold", "fx": {"b": 3, "t": 2}, "r": "Verna laughs. Not at the meeting, darling. I'll need you alive."},
+    {"t": "Listen", "fx": {"b": 2, "t": 2}}
+   ]
+  },
+  {
+   "id": "verna_c_marlon",
+   "ask": "Ask what Marlon will do next",
+   "st": 2,
+   "when": {"t": 60},
+   "line": "They offered us money to leave for good. College money. Ski money. I'm tempted.",
+   "opts": [
+    {"t": "Tell her to take it", "tone": "honest", "fx": {"t": 3, "b": -1}, "r": "Verna nods slowly, as if you'd said what she can't."},
+    {"t": "Tell her to hold the spot", "tone": "bold", "fx": {"b": 4}},
+    {"t": "Say Marlon should choose", "tone": "honest", "fx": {"t": 5}, "r": "He'd take it in a minute. That's why I haven't asked him."}
+   ]
+  },
+  {
+   "id": "verna_c_family",
+   "ask": "Let her ask about your family",
+   "st": 0,
+   "line": "Who raised you, darling? They did a good job and forgot to feed you.",
+   "opts": [
+    {"t": "Tell her about your grandmother", "tone": "honest", "fx": {"b": 4, "t": 3}, "r": "Verna wants Chela's recipe for everything. She writes nothing down."},
+    {"t": "Say your grandmother would like her", "tone": "sweet", "fx": {"b": 5}},
+    {"t": "Change the subject", "fx": {"b": -1}}
+   ]
+  },
+  {
+   "id": "verna_c_clive",
+   "ask": "Ask about the Englishman at the Lee Side",
+   "st": 1,
+   "line": "Pink one? Panama hat? I know exactly who he is, darling. Eat your food.",
+   "opts": [
+    {"t": "Ask how she knows him", "tone": "honest", "fx": {"t": 3}, "r": "Forty years a church secretary. Everybody comes to church sooner or later."},
+    {"t": "Say you'll keep clear of him", "fx": {"b": 3}},
+    {"t": "Laugh", "tone": "funny", "fx": {"b": 2}}
+   ]
+  },
+  {
+   "id": "verna_c_back",
+   "ask": "Carry the coolers down without being asked",
+   "st": -1,
+   "line": "Those are the heavy ones. You knew that. All right, darling. Sit.",
+   "opts": [
+    {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 3}},
+    {"t": "Keep carrying", "tone": "sweet", "fx": {"t": 6, "en": -10}},
+    {"t": "Ask what you can fix", "fx": {"t": 5}}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on, darling, I'm listening with both ears.",
+    "And then? Don't stop there.",
+    "Oh, and what did you say back?"
+   ],
+   "flat": [
+    "Go on. I can cook and listen.",
+    "Slower, darling. The fish isn't going anywhere.",
+    "I'm listening. The cousins are listening too, sorry."
+   ],
+   "down": [
+    "Come here. Say it all.",
+    "I know, darling. I know.",
+    "Let it out. The sea doesn't mind and neither do I."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Oh, you're terrible! Sit by me.",
+    "Darling, I'm going to tell that one in church.",
+    "Don't make me laugh with a fork in my hand."
+   ],
+   "flat": [
+    "Funny. Eat.",
+    "I've heard that one. Never from somebody so skinny.",
+    "The pastor tells it better. Barely."
+   ],
+   "down": [
+    "Not today, darling. Another day I'll laugh.",
+    "Save it for after the plates.",
+    "I'll laugh later. Remind me."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "I cooked for thirty-one. Now I cook for thirty-two. Sit!",
+   "The whole camp heard it on the radio. The drum's been lit since.",
+   "First! Darling, take the whole plate. Take two."
+  ],
+  "pod": [
+   "Second or third, it eats the same. Come and eat.",
+   "A podium! I baked the cake for a podium. Lucky guess.",
+   "Sit. You've earned the corner and the good fork."
+  ],
+  "pts": [
+   "You came home in one piece. That's worth a plate.",
+   "Points are points, darling. Food is food. Sit.",
+   "Eat something before you tell me about it."
+  ],
+  "back": [
+   "The back of the pack still gets a plate.",
+   "The island's a long way round, darling. Eat.",
+   "Sit. I don't feed results, I feed people."
+  ],
+  "dnf": [
+   "Marlon's gone for the trailer. You come here and eat.",
+   "The ski stopped. You didn't. Eat.",
+   "I kept your plate warm all afternoon."
+  ],
+  "crash": [
+   "Sit down before you fall down. I mean it.",
+   "Darling. Let me look at you. Then eat.",
+   "I prayed you up out of that water. Now eat."
+  ],
+  "ahead": {
+   "camille": {
+    "win": ["Ahead of the sea rider! Darling, I'm telling the pastor."],
+    "pod": ["You beat the sea rider. Take the bigger piece."],
+    "pts": ["Ahead of the sea rider, and still hungry. Sit."],
+    "back": ["Behind plenty, ahead of the sea rider. That's a plate."]
+   },
+   "nico": {
+    "win": ["Ahead of the one with the gold chain. Send that one a plate."],
+    "pod": ["The gold chain came in behind you. Feed that one too."],
+    "pts": ["Ahead of the gold chain. That one needs a plate more than you."],
+    "back": ["Behind most, ahead of the gold chain. Eat."]
+   }
+  },
+  "behind": {
+   "camille": {
+    "pod": ["The sea rider was ahead. The sea rider didn't get my cake."],
+    "pts": ["That sea rider beat you. Nobody beats you at my table."],
+    "back": ["Let the sea rider have the water. You have the food."]
+   },
+   "nico": {
+    "pod": ["The gold chain beat you. That one eats alone. You eat with us."],
+    "pts": ["The gold chain was faster. Faster isn't fuller. Eat."],
+    "back": ["Let the gold chain have it, darling. Sit."]
+   }
+  },
+  "remote": {
+   "win": ["Marlon held the phone up to the radio. I've lit the drum again."],
+   "pod": ["A podium! I'm saving you cake. It keeps. Barely."],
+   "pts": ["Points, darling. Eat something wherever you are."],
+   "back": ["A long way round. Somebody feed you. Tell me who."],
+   "dnf": ["Marlon says the ski broke. You didn't. Eat, then call me."],
+   "crash": ["Darling. Call me. I'm sitting by the phone with a plate."]
+  }
+ },
+ "beats": [
+  {
+   "id": "cay_camp1",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "camp",
+   "title": "Easter Camp",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [["verna", "cold"]],
+     "shot": "Verna in a wide sun hat and flowered apron glares at a blurred laminated sheet on a wooden stake in the sand, morning, tarps behind her.",
+     "cap": "A notice on a stake: the camp must clear \"the residents' beach\". No name on it."
+    },
+    {
+     "bg": "camp",
+     "who": [["verna", "down"]],
+     "shot": "Verna points her barbecue fork at the tide line in morning sun, a blue tarp sagging into the shallows, sea grape roots bared in eroded sand.",
+     "say": [["verna", "The sea took half our spot. Now the condo wants the other half. Greedy, both."]]
+    },
+    {
+     "bg": "camp",
+     "who": [["verna", "up"], ["rory", "flat"]],
+     "shot": "Verna strides across the sand toward the camera in morning sun, fork raised in welcome, Rory behind her by a trailer, already holding a paper plate.",
+     "say": [["verna", "You! With the trailer! You're ours now, darling. All of you. Eat."]]
+    }
+   ],
+   "ch": [
+    {"t": "Help move the tarps back from the tide", "tone": "sweet", "fx": {"b": 8, "en": -10, "flag": "cay_camp_help"}, "r": "Two hours, four tarps, one stake Verna won't let you touch."},
+    {"t": "Take a photo for the feed", "tone": "funny", "fx": {"fol": 800, "flag": "cay_camp_photo"}, "r": "\"Put me in it, darling.\" Verna takes the middle, fork and all."},
+    {"t": "Stay out of it", "tone": "cool", "fx": {}, "r": "Verna feeds you anyway. She feeds everybody anyway."}
+   ]
+  },
+  {
+   "id": "cay_meeting",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 3,
+   "slot": "a",
+   "when": {"flag": "cay_meet_go"},
+   "title": "The condo meeting",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [["verna", "cold"]],
+     "shot": "Folding chairs in a half circle under the tarps in afternoon sun, Verna in front with arms folded, a man in a pressed white shirt seen from behind.",
+     "cap": "The condo sends one pressed shirt and a folder. The family sends everybody."
+    },
+    {
+     "bg": "camp",
+     "who": [["verna", "flat"]],
+     "shot": "Verna turns from the folding chairs toward the camera in afternoon light, the barbecue drum smoking behind her, one eyebrow up over her reading glasses.",
+     "say": [["verna", "He says residents. I was resident here before his mother was born."]]
+    }
+   ],
+   "ch": [
+    {"t": "Light the drum and feed the room", "tone": "sweet", "fx": {"b": 10, "flag": "cay_peace"}, "r": "By the second plate the shirt is nodding. The camp stays until Easter's done."},
+    {"t": "Stand up and say it loud", "tone": "bold", "fx": {"b": 6, "fol": 1500, "spm": -3, "flag": "cay_loud"}, "r": "Half the beach films you. Your sponsor's office calls before you sit down."}
+   ]
+  },
+  {
+   "id": "verna_easter",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "m",
+   "fixed": true,
+   "at": "camp",
+   "title": "Easter at the camp",
+   "scene": [
+    {
+     "bg": "camp",
+     "wear": {"verna": "church"},
+     "who": [["verna", "up"]],
+     "shot": "Folding tables pushed end to end under the tarps, morning, the whole family seated in church clothes, Verna in a white dress and ribboned hat at the head.",
+     "cap": "Sunrise service is over. The family came straight from church to the long table."
+    },
+    {
+     "bg": "camp",
+     "wear": {"verna": "church"},
+     "who": [["verna", "up"], ["marlon", "up"]],
+     "shot": "Verna lifts the lid off a steaming dish at the head of the table in morning light, swatting Marlon's reaching hand away with the other.",
+     "say": [["verna", "Marlon Tatum. That hand stays in your lap until the Lord is thanked."]]
+    },
+    {
+     "bg": "camp",
+     "wear": {"verna": "church"},
+     "who": [["verna", "flat"]],
+     "shot": "Verna at the head of the long table in morning light, hands folded, looking toward the camera, every head along the table turned the same way.",
+     "say": [["verna", "Our guest says grace this year. Don't look at me like that. You'll be fine."]]
+    }
+   ],
+   "ch": [
+    {"t": "Say grace", "tone": "honest", "fx": {"b": 5, "flag": "cay_grace"}, "r": "You keep it short. Verna says amen like a gavel, and the plates start moving."},
+    {"t": "Ask Verna to say it, and listen", "tone": "sweet", "fx": {"t": 3}, "r": "She thanks the Lord for the food, the family, the beach and the guest. In that order."},
+    {"t": "Help serve instead", "fx": {"b": 2, "bk": {"marlon": 2}, "en": -5}, "r": "You carry plates. Verna allows it, which is its own kind of blessing."}
+   ]
+  },
+  {
+   "id": "cay_res_win",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "title": "The camp's verdict",
+   "when": {"res": {"band": "win"}},
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [["verna", "up"]],
+     "shot": "Verna stands at the head of the camp's long table at dusk under string lights, the family on its feet behind her, paper plates raised like trophies.",
+     "say": [["verna", "Thirty-one plates up for you, darling. Even the sea rider's getting one."]],
+     "v": [
+      {"when": {"flag": "cay_camp_help"}, "say": [["verna", "You moved my tarps on the first day. Now thirty-one plates go up for you."]]},
+      {"when": {"flag": "cay_camp_photo"}, "say": [["verna", "Thirty-one plates up, darling. Take the picture. Put me in it again."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["deroy", "up"]],
+     "shot": "Deroy stands on a cooler at dusk under the string lights, salt-white cap pushed back, a bottle of ginger beer raised toward the camera.",
+     "say": [["deroy", "To the island, child. She let you all the way round her, and fast."]],
+     "v": [
+      {"when": {"flag": "cay_reefline"}, "say": [["deroy", "To the reef line! Inside the coral, child, where only fools and winners go."]]},
+      {"when": {"flag": "cay_deep"}, "say": [["deroy", "To patience, child. You ran wide and you ran right."]]},
+      {"when": {"flag": "cay_sprint_won"}, "say": [["deroy", "You beat Nico in my Sound, and now the whole island. To you, child."]]},
+      {"when": {"flag": "cay_forecast_read"}, "say": [["deroy", "To the one who read the Nor'wester before it read them. Drink, child."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["marlon", "up"], ["verna", "flat"]],
+     "shot": "Marlon at the long table at dusk, cap backwards, talking with both hands, Verna beside him in her reading glasses, unconvinced and smiling.",
+     "say": [["marlon", "Nobody on this beach is sleeping. Nobody. Grandma's already called the pastor."]],
+     "v": [
+      {"when": {"flag": "cay_fuel_lean"}, "say": [["marlon", "Lean fuel and you still came home first. My sums! My fingers did that!"]]},
+      {"when": {"flag": "cay_fuel_safe"}, "say": [["marlon", "We carried the heavy fuel and you won anyway. Imagine you light."]]},
+      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "I rode that ski once. Once! Now it's a winner. I'm telling everybody."]]},
+      {"when": {"flag": "cay_peace"}, "say": [["verna", "The condo man sent a cake. A small cake. I'll allow it."]]},
+      {"when": {"flag": "cay_loud"}, "say": [["verna", "The condo's watching from the terrace. Let them watch us eat."]]},
+      {"when": {"flag": "cay_grace"}, "say": [["verna", "Grace on the Sunday, first on the Monday. I'm not saying. I'm saying."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["nico", "flat"]],
+     "shot": "Nico Altamar alone at the far end of a folding table at dusk, past the string lights, in a crimson-palm shirt, a full paper plate untouched.",
+     "cap": "At the far end, past the lights, Nico eats alone. Quiet all week. Quieter now."
+    },
+    {
+     "kind": "phone",
+     "who": [["clive", "up"]],
+     "cap": "A text from Clive: \"Splendid result. I've taken the liberty of telling Miami.\"",
+     "v": [
+      {"when": {"flag": "cay_jody_met"}, "cap": "Jody: \"Saw you pass East End like a rumour.\" Clive: \"Splendid. I've told Miami.\""}
+     ]
+    }
+   ],
+   "ch": [
+    {"t": "Sit with Nico", "tone": "sweet", "fx": {"bk": {"nico": 4}}, "r": "Nico says nothing. Nico moves the plate over so you can reach it."}
+   ]
+  },
+  {
+   "id": "cay_res_pod",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "title": "The camp's verdict",
+   "when": {"res": {"band": "pod"}},
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [["verna", "up"]],
+     "shot": "The family packed together on the sand under string lights at dusk for a photo, Verna in the middle, a heaped paper plate held out in front.",
+     "say": [["verna", "Your plate goes in the family photo, darling. Front row. Ahead of the sea rider."]],
+     "v": [
+      {"when": {"behind": "camille"}, "say": [["verna", "Second to a sea rider in a Nor'wester is a win, darling. Front row."]]},
+      {"when": {"flag": "cay_camp_photo"}, "say": [["verna", "Your plate in the front row. Now take the picture, and put me in it."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["deroy", "flat"]],
+     "shot": "Deroy leans on a sea grape trunk at the edge of the camp at dusk, cap pushed back, arms folded, nodding slowly toward the camera.",
+     "say": [["deroy", "A podium off one lap of this island. My first time, I came home on a tow."]],
+     "v": [
+      {"when": {"flag": "cay_reefline"}, "say": [["deroy", "You took the reef line and you came home on the podium. Proud, child."]]},
+      {"when": {"flag": "cay_deep"}, "say": [["deroy", "Wide water, and a podium. Patience pays slow, child, but it pays."]]},
+      {"when": {"flag": "cay_sprint_won"}, "say": [["deroy", "You had Nico in the Sound. Next year you have the island too."]]},
+      {"when": {"flag": "cay_forecast_read"}, "say": [["deroy", "You read the weather right, child. The weather's half the race here."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["marlon", "up"], ["verna", "flat"]],
+     "shot": "Marlon perched on an upturned fuel can at dusk, cap backwards, leaning toward the camera, hands spread, Verna behind him with arms folded over her apron.",
+     "say": [["marlon", "Next year I'm on that grid. Don't tell her. She can hear us. Hi, Grandma."]],
+     "v": [
+      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "I rode your ski once and now yachts bore me. Next year, me."]]},
+      {"when": {"flag": "cay_fuel_lean"}, "say": [["marlon", "Lean fuel, podium. My sums! Next year I do my sums on my own ski."]]},
+      {"when": {"flag": "cay_fuel_safe"}, "say": [["marlon", "Heavy fuel and still a podium. Next year I'm the one carrying it."]]},
+      {"when": {"flag": "cay_peace"}, "say": [["verna", "The condo left us be, and you made the podium. Good week, darling."]]},
+      {"when": {"flag": "cay_loud"}, "say": [["verna", "Half the beach is famous from that meeting. Now you're famous too."]]},
+      {"when": {"flag": "cay_grace"}, "say": [["verna", "You said grace and came home in one piece. The Lord was listening."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["nico", "flat"]],
+     "shot": "Nico Altamar sits alone at the dark far end of a folding table at dusk, crimson-palm shirt, elbows on the table, staring at the sea.",
+     "cap": "At the far end, past the lights, Nico eats alone. Behind you, and quiet.",
+     "v": [
+      {"when": {"behind": "nico"}, "cap": "Nico finished ahead of you, and still eats alone at the far end. No grin."}
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [["clive", "flat"]],
+     "cap": "A text from Clive: \"A podium. Very forward-looking. Your sponsor will be in touch.\"",
+     "v": [
+      {"when": {"flag": "cay_jody_met"}, "cap": "Jody: \"Podium. I watched from the boat. Didn't wave.\" Then Clive, unasked."}
+     ]
+    }
+   ],
+   "ch": [
+    {"t": "Sit with Nico", "tone": "sweet", "fx": {"bk": {"nico": 4}}, "r": "Nico shifts down the bench. Neither of you mentions the race."}
+   ]
+  },
+  {
+   "id": "cay_res_pts",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "title": "The camp's verdict",
+   "when": {"res": {"band": "pts"}},
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [["verna", "flat"]],
+     "shot": "Verna at the barbecue drum at dusk under string lights, fork in one hand, holding a heaped paper plate out toward the camera with the other.",
+     "say": [["verna", "Points, darling, and ahead of the sea rider. Here's a plate. Eat it all."]],
+     "v": [
+      {"when": {"behind": "camille"}, "say": [["verna", "The water was hard today. Everybody's water was hard. Eat."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["deroy", "flat"]],
+     "shot": "Deroy sits on a cooler at the camp's edge at dusk, cap in his hands, looking past the camera at the darkening sea.",
+     "say": [["deroy", "The island takes a little off everybody, child. Today it took a little off you."]],
+     "v": [
+      {"when": {"flag": "cay_reefline"}, "say": [["deroy", "The reef line gave you something and took something. That's the reef."]]},
+      {"when": {"flag": "cay_deep"}, "say": [["deroy", "You ran wide and you ran home. Patience, child. It counts later."]]},
+      {"when": {"flag": "cay_sprint_won"}, "say": [["deroy", "You beat Nico in the Sound. Remember that one. Today was long water."]]},
+      {"when": {"flag": "cay_forecast_read"}, "say": [["deroy", "You read the wind right, child. Some days the wind still wins."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["verna", "flat"], ["marlon", "flat"]],
+     "shot": "Verna pats Marlon's arm at the long table at dusk while he does sums on his fingers, a plate of food going cold in front of him.",
+     "say": [["marlon", "Points is points. Grandma says eat. I say do the sums. She wins."]],
+     "v": [
+      {"when": {"flag": "cay_fuel_lean"}, "say": [["marlon", "Lean fuel and you made it home. That's the sum that matters, she says."]]},
+      {"when": {"flag": "cay_fuel_safe"}, "say": [["marlon", "Maybe we carried too much fuel. Maybe. Don't tell Grandma I said maybe."]]},
+      {"when": {"flag": "cay_peace"}, "say": [["verna", "The condo left us our beach. You brought home points. Good week, darling."]]},
+      {"when": {"flag": "cay_loud"}, "say": [["verna", "The whole beach is still talking about that meeting. Eat while they talk."]]},
+      {"when": {"flag": "cay_grace"}, "say": [["verna", "You said grace on Sunday. Today the Lord said: home safe. Eat."]]},
+      {"when": {"flag": "cay_marlon_rode"}, "say": [["marlon", "If I'd been on it... no. Grandma's looking. Never mind."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["nico", "down"]],
+     "shot": "Nico Altamar alone at the far end of a folding table at dusk, crimson-palm shirt, pushing food around a paper plate, the sea dark beyond.",
+     "cap": "At the far end, Nico eats alone. Behind you today, and quiet all week.",
+     "v": [
+      {"when": {"behind": "nico"}, "cap": "Nico beat you today, and eats alone at the far end anyway. Quiet all week."}
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [["clive", "flat"]],
+     "cap": "A text from Clive: \"Solid. Mid-table. The valuation holds, broadly.\"",
+     "v": [
+      {"when": {"flag": "cay_jody_met"}, "cap": "Jody: \"Hard water out there. You rode it.\" Then Clive, about valuations."}
+     ]
+    }
+   ],
+   "ch": [
+    {"t": "Sit with Nico", "tone": "sweet", "fx": {"bk": {"nico": 4}}, "r": "Nico says the water was hard. It's the most Nico has said all week."}
+   ]
+  },
+  {
+   "id": "cay_res_dnf",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "title": "The camp's verdict",
+   "when": {"res": {"band": "dnf"}},
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [["marlon", "flat"], ["verna", "down"]],
+     "shot": "Marlon climbs out of a dusty pickup at the camp at dusk with a tow strap over one shoulder, Verna waiting by the drum with a covered plate.",
+     "cap": "Marlon drove Rory all the way to East End for the ski. Verna kept the plate warm.",
+     "v": [
+      {"when": {"flag": "cay_jody_met"}, "cap": "Jody got to you first at the checkpoint. Marlon drove Rory out for the ski."}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["verna", "flat"]],
+     "shot": "Verna lifts the cover off a plate at the long table at dusk under string lights, steam rising, looking hard toward the camera.",
+     "say": [["verna", "Machines break, darling. People get fed. Sit."]],
+     "v": [
+      {"when": {"behind": "camille"}, "say": [["verna", "The sea rider finished. The sea rider didn't get my cake. Sit."]]},
+      {"when": {"flag": "cay_grace"}, "say": [["verna", "You said grace and the Lord kept you whole. The ski is His problem."]]},
+      {"when": {"flag": "cay_peace"}, "say": [["verna", "The beach is ours another year. The ski will be fixed. Eat."]]},
+      {"when": {"flag": "cay_loud"}, "say": [["verna", "After that meeting the whole beach owes you a plate. Start with mine."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["deroy", "down"]],
+     "shot": "Deroy sits on a cooler at the camp at dusk, salt-white cap in his hands, looking toward the camera, the sea gone dark grey behind him.",
+     "say": [["deroy", "Ironshore takes skis, child. It gives riders back. Eat."]],
+     "v": [
+      {"when": {"flag": "cay_reefline"}, "say": [["deroy", "The reef line bites back some days, child. Next year we go and look again."]]},
+      {"when": {"flag": "cay_deep"}, "say": [["deroy", "Wide water and still it broke. That's machines, child, not choices."]]},
+      {"when": {"flag": "cay_fuel_lean"}, "say": [["deroy", "Lean fuel round this island is a long prayer, child. Next year, pray less."]]},
+      {"when": {"flag": "cay_forecast_read"}, "say": [["deroy", "You read the weather right. The ski didn't listen."]]}
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [["nico", "flat"]],
+     "shot": "Nico Altamar alone at the far end of a folding table at dusk, crimson-palm shirt, a paper plate balanced on one knee, watching the dark water.",
+     "cap": "Nico finished. Eats alone at the far end anyway. No lap of honour.",
+     "v": [
+      {"when": {"rres": {"nico": "dnf"}}, "cap": "Nico didn't finish either. Eats alone at the far end, saying nothing."}
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [["clive", "flat"]],
+     "cap": "A text from Clive: \"Rotten luck. Do let me know the insurer. I may know a man.\"",
+     "v": [
+      {"when": {"flag": "cay_jody_met"}, "cap": "Jody: \"Drink water. Sit still. I'll check on you.\" Clive texts too. Ignore it."}
+     ]
+    }
+   ],
+   "ch": [
+    {"t": "Sit with Nico", "tone": "sweet", "fx": {"bk": {"nico": 4}}, "r": "Nico hands over half a plate of food without a word."}
+   ]
+  },
+  {
+   "id": "cay_res",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "at": "camp",
+   "title": "The camp's verdict",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [["verna", "flat"]],
+     "shot": "Verna alone at the barbecue drum at dusk under string lights, fork in hand, looking out at the sea past the tarps.",
+     "say": [["verna", "Whatever the sea said today, darling, the drum says eat."]]
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "verna_t_cards1",
+   "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": ["cay_evid", "cay_peace"]},
+   "text": "Marlon has packed for Havasu. And you still have that Englishman's paper. Choose.",
+   "opts": [
+    {"t": "\"Bring the family. And Marlon.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
+    {"t": "Keep the Englishman's paper", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}}
+   ]
+  },
+  {
+   "id": "verna_t_cards2",
+   "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": "cay_evid", "noflag": "cay_peace", "b": 50},
+   "text": "Marlon has packed for Havasu. And you still have that Englishman's paper. Choose.",
+   "opts": [
+    {"t": "\"Bring the family. And Marlon.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
+    {"t": "Keep the Englishman's paper", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}}
+   ]
+  },
+  {
+   "id": "verna_t_envelope",
+   "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": "cay_evid", "noflag": "cay_peace", "bx": 49},
+   "text": "Marlon says you came off that pink Englishman's boat with his paper. Keep it, or send it?",
+   "opts": [
+    {"t": "Keep it for Havasu", "fx": {"card": "cay_card_envelope", "flag": "cay_card_envelope"}},
+    {"t": "\"Send it back.\"", "fx": {"t": 2}}
+   ]
+  },
+  {
+   "id": "verna_t_ally1",
+   "when": {"leg": "R3", "wd": 7, "slot": "n", "flag": "cay_peace", "noflag": "cay_evid"},
+   "text": "Darling. The family wants to fly up for your home race. Marlon wants Havasu. Yes?",
+   "opts": [
+    {"t": "\"Yes. All of you.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
+    {"t": "\"Not this year.\"", "fx": {"b": -2}}
+   ]
+  },
+  {
+   "id": "verna_t_ally2",
+   "when": {"leg": "R3", "wd": 7, "slot": "n", "noflag": ["cay_evid", "cay_peace"], "b": 50},
+   "text": "Darling. The family wants to fly up for your home race. Marlon wants Havasu. Yes?",
+   "opts": [
+    {"t": "\"Yes. All of you.\"", "fx": {"card": "cay_card_verna", "flag": "cay_card_verna", "b": 4}},
+    {"t": "\"Not this year.\"", "fx": {"b": -2}}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": "cay_peace"},
+   "x": "A photo from Seven Mile: the tarps, the drum, the same spot as 1962.",
+   "card": {
+    "pic": "camp",
+    "lines": [
+     "The camp held. Verna's family still has its spot on the beach.",
+     "There's a plate kept back for you every Easter."
+    ]
+   }
+  },
+  {
+   "x": "In a card for Noche Buena: Marlon in a graduation gown, Verna beside him in her church hat.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "The family took the condo's money. Marlon went to college.",
+     "Verna writes that she still cooks for thirty-one. Just further from the sea."
+    ]
+   }
+  }
+ ]
+}
