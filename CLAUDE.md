@@ -303,7 +303,11 @@ These are free play, and what the city's race weekends, open race and drag runs 
   the run. Drag parts in the garage. The rival gets the same machine apart from drag parts.
 - Items and Crates: arcade modes in the spirit of Crash Team Racing and Crash Warped, with all-original art and
   no characters from those games.
-- Garage: parts, setup, wear and cash, informed by deanstrong.cc. Classes Stock, Limited, Open.
+- Garage: parts, setup, wear and cash, informed by deanstrong.cc. Classes Stock, Limited, Open. Setup (`TUNE`) is
+  meant to depend on the water: launch pitch pays on the hairpin courses, top-speed pitch on the open ones, and rough-water
+  trim, which also settles the player's hops and landings (`CALM` in core.js), pays in a chop and costs on flat water. Only
+  the player's ski carries a setup (on the drag strip the rival gets the same one), so the rivals and patrols on a course,
+  `tools/sim.mjs` and `tools/chase.mjs` are not touched by it.
 - Difficulty is a pace from 0 to 1; Easy, Medium, Hard and Pro sit on it. Pro is the default and is meant to be hard.
 
 ## Racers

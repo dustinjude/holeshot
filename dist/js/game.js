@@ -69,10 +69,17 @@ const PARTS=[
   {name:'Intake grate',note:'Keeps the pump fed in rough water',fx:[0,0,1,0,4],cost:[400,900,1700]},
   {name:'Handling kit',note:'Sponsons, ride plate and bars',fx:[0,0,0,2.5,2],cost:[600,1400,2600]}];
 // Setup costs nothing and every setting is a trade. Five positions, -2 to 2; fx is what one step toward the right-hand end does.
+// The right setup depends on the water: the launch end of the pitch pays on the hairpin courses and the top-speed end on the
+// open ones; trim toward rough water pays in a chop and costs on flat water.
 const TUNE=[
-  {name:'Impeller pitch',lo:'Launch',hi:'Top speed',fx:[.6,-1,-2.5,0,0]},
+  {name:'Impeller pitch',lo:'Launch',hi:'Top speed',fx:[.4,-2.5,-4,0,0]},
   {name:'Sponson depth',lo:'Top speed',hi:'Turning',fx:[-.4,0,0,1.6,0]},
-  {name:'Trim',lo:'Top speed',hi:'Rough water',fx:[-.4,0,0,0,3.5]}];
+  {name:'Trim',lo:'Top speed',hi:'Rough water',fx:[-.3,0,0,0,6]}];
+// Trim toward rough water also settles the hull. Each step toward that end raises what it takes for a wave top to throw the
+// ski off the water by CALM, and softens the speed lost on landing by the square of that; each step toward top speed does the
+// opposite. Only the player's ski has a setup, so rivals and patrols keep calm 1 and ride as before. CALM is a dial: .015
+// splits the courses about evenly between the two ends, .025 or more makes rough trim win on most of them.
+const CALM=.015;
 const WEAR=['Engine','Supercharger','Pump'], BARE=.95;
 // what a build is worth: a ski with no parts is a little down on today's race pace, a full one well up on it
 function garageMod(levels,setup,wear){
@@ -84,9 +91,9 @@ function garageMod(levels,setup,wear){
     const d=c=>c<60?(60-c)/60*.06:0;
     m[0]*=1-d(wear[0]); m[1]*=1-d(wear[1]); m[2]*=1-1.5*d(wear[2]); m[4]*=1-d(wear[2]);
   }
-  return {top:m[0],acc:m[1],launch:m[2],turn:m[3],stab:m[4]};
+  return {top:m[0],acc:m[1],launch:m[2],turn:m[3],stab:m[4],calm:1+CALM*(setup?setup[2]||0:0)};
 }
-const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1};
+const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1,calm:1};
 
 // Rival pace runs from 0 to 1. The named levels are points on that scale; Auto moves along it after every race.
 const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.78},{name:'Pro',pace:1}];
@@ -366,7 +373,7 @@ function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
   return {name:r.name,full:r.full,num:r.num,craft:c.name,hull:r.hull,trim:r.trim,sh:c.sh,ri,me,ai:!me,
     x:p.x-p.ty*grid,y:p.y+p.tx*grid,h:p.h,vx:0,vy:0,v:0,steer:0,thr:0,brk:0,slip:0,rough:0,lean:0,rpm:1800,
     z:0,vz:0,hw:null,hv0:0,air:0,kick:0,land:0,crook:0,lands:0,soft:0,wakeR:0,wakeCd:0,hops:0,
-    top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,
+    top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,calm:md.calm||1,
     // room: how far the pack effect (band) may lift a rival's top end, so that on a straight it is never faster than the
     // player at full flow on the same machine. At Pro it is 0, and a rival behind catches up only by cornering harder.
     room:me?9:Math.max(0,(1+FLOW_TOP)/lv.top-1),
@@ -471,9 +478,10 @@ function stepSki(s,dt,env){
     if(s.z<=hw){landed=Math.max(0,hv-s.vz); s.z=hw; s.vz=hv; s.air=0; flying=false; s.soft=.3;}
   }else{
     // it leaves the water when a wake kicks it up, or when it is climbing and the water under it falls away faster than it can fall: off the top of a wave
+    // A hull trimmed for rough water (calm over 1) needs a little more of both to leave the water; one trimmed for top speed less.
     const kick=s.kick; s.kick=0;
     if(kick>KICK&&kick>hv){s.z=hw+kick*dt; s.vz=kick; s.air=dt; flying=true; s.hops++;}
-    else if(hv>HOP&&ha<-GRAV){s.z=hw; s.vz=hv; s.air=dt; flying=true; s.hops++;}
+    else if(hv>HOP*s.calm&&ha<-GRAV*s.calm){s.z=hw; s.vz=hv; s.air=dt; flying=true; s.hops++;}
     else{s.z=hw; s.vz=hv;}
   }
   if(s.soft>0) s.soft-=dt;
@@ -495,9 +503,10 @@ function stepSki(s,dt,env){
   }else fwd+=(vt-fwd)*(s.lim<1?.9:.15+.25*fwd/s.top)*dt;
   if(s.brk&&fwd>0&&!flying) fwd=Math.max(0,fwd-BRAKE_A*dt);
   // Coming down costs speed, and more of it if the bars are turned or the hull is crossed up when it lands: land straight.
+  // A hull trimmed for rough water lands softer, one trimmed for top speed harder.
   if(landed>0){
     s.crook=1.4*Math.abs(s.steer)+2*Math.abs(lat)/Math.max(60,sp); s.land=landed; s.lands++;
-    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook));
+    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook)/(s.calm*s.calm));
   }
   // Grip pulls the ski's track round to where it points, but only so hard. Past that it slides, and a slide scrubs speed.
   const cap=flying?0:GRIP*s.turn*(1-.25*r)*(.8+.2*s.thr)*(s.soft>0?.6:1)*dt;
@@ -991,6 +1000,20 @@ function playerMod(){const b=build(myCraft()), cap=CLASSES[gar.cls].cap; const m
 function rivalMod(){const cap=CLASSES[gar.cls].cap; return garageMod(PARTS.map(()=>cap),null,null);}
 function serviceCost(k,b){return Math.round((SERVICE[k]+(k===1?250*b.p[3]:0))*HX.svc/10)*10;}
 function garChanged(){if(mode==='idle') reset(); summary(); buildGarage();}
+// The course the setup is for: the one loaded for the next start, or in the city's garage, where nothing starts, the city's
+// next race weekend while the season has one left.
+function setupSite(){
+  if(HX.on&&HX.kind==='garage') return tour.round<MOTOS?SITES[TOUR[tStop()][0]]:null;
+  return wd?wd.site:null;
+}
+// The water on a course in a few words, from its chop and swell, so the setup can be chosen for it. It says what the water is
+// like, not which setting to run.
+function waterWords(s){
+  const c=s.chop||0, a=s.swell?s.swell.amp||6:0;
+  const chop=c<.25?'':(c<.35?'light':c<.55?'moderate':c<.65?'steady':'heavy')+' chop';
+  const swell=a?(a>=12?'a big':a>=6?'a rolling':'a gentle')+' swell'+(s.swell2&&s.swell2.amp>=5?' and a cross sea':''):'';
+  return chop&&swell?chop+' on '+swell:chop||swell||'flat water';
+}
 function buildGarage(){
   const box=el.garage, b=build(myCraft()), cap=CLASSES[gar.cls].cap;
   const E=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; if(tag==='button') e.type='button'; return e;};
@@ -1023,6 +1046,7 @@ function buildGarage(){
     row.append(left,bt); box.appendChild(row);
   });
   box.appendChild(E('div','eyebrow','Setup'));
+  const ws=setupSite(); if(ws) box.appendChild(E('p','fine',ws.name+': '+waterWords(ws)+'.'));
   TUNE.forEach((t,i)=>{
     const row=E('div','grow'), st=E('div','steps'), ends=E('div','ends');
     row.appendChild(E('b',null,t.name)); row.appendChild(E('span'));

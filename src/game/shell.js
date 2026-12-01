@@ -136,6 +136,20 @@ function playerMod(){const b=build(myCraft()), cap=CLASSES[gar.cls].cap; const m
 function rivalMod(){const cap=CLASSES[gar.cls].cap; return garageMod(PARTS.map(()=>cap),null,null);}
 function serviceCost(k,b){return Math.round((SERVICE[k]+(k===1?250*b.p[3]:0))*HX.svc/10)*10;}
 function garChanged(){if(mode==='idle') reset(); summary(); buildGarage();}
+// The course the setup is for: the one loaded for the next start, or in the city's garage, where nothing starts, the city's
+// next race weekend while the season has one left.
+function setupSite(){
+  if(HX.on&&HX.kind==='garage') return tour.round<MOTOS?SITES[TOUR[tStop()][0]]:null;
+  return wd?wd.site:null;
+}
+// The water on a course in a few words, from its chop and swell, so the setup can be chosen for it. It says what the water is
+// like, not which setting to run.
+function waterWords(s){
+  const c=s.chop||0, a=s.swell?s.swell.amp||6:0;
+  const chop=c<.25?'':(c<.35?'light':c<.55?'moderate':c<.65?'steady':'heavy')+' chop';
+  const swell=a?(a>=12?'a big':a>=6?'a rolling':'a gentle')+' swell'+(s.swell2&&s.swell2.amp>=5?' and a cross sea':''):'';
+  return chop&&swell?chop+' on '+swell:chop||swell||'flat water';
+}
 function buildGarage(){
   const box=el.garage, b=build(myCraft()), cap=CLASSES[gar.cls].cap;
   const E=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; if(tag==='button') e.type='button'; return e;};
@@ -168,6 +182,7 @@ function buildGarage(){
     row.append(left,bt); box.appendChild(row);
   });
   box.appendChild(E('div','eyebrow','Setup'));
+  const ws=setupSite(); if(ws) box.appendChild(E('p','fine',ws.name+': '+waterWords(ws)+'.'));
   TUNE.forEach((t,i)=>{
     const row=E('div','grow'), st=E('div','steps'), ends=E('div','ends');
     row.appendChild(E('b',null,t.name)); row.appendChild(E('span'));
