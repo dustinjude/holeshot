@@ -249,7 +249,10 @@ B.beats = [
   res('pod', 'A podium. Bram nods.'), res('pts', 'Quiet respect. Tea.'), res('back', 'The sea humbles everyone.'), res('dnf', 'Bram sends bread to the hotel.'),
   {id: 'kel_res_any', leg: 'R1', wd: 7, slot: 'e', fixed: true, var: 'kel_res', at: 'yard',
     scene: [P('yard', [['bram', 'flat']], 'Bram alone at the edge of the boatyard at dusk, looking at the water.', {cap: 'The sea keeps its own score.',
-      v: [{when: {flag: 'kel_bram_way'}, cap: 'The sea keeps its own score. You took my way.'}, {when: {flag: 'kel_teo_help'}, cap: 'Teo paid for the boat.'}, {when: {flag: 'kel_bet'}, cap: 'You took the bet. I saw.'}, {when: {flag: 'kel_lise_log'}, cap: 'Lise says you can be trusted.'}]})]}];
+      v: [{when: {flag: 'kel_bram_way'}, cap: 'The sea keeps its own score. You took my way.'}, {when: {flag: 'kel_teo_help'}, cap: 'Teo paid for the boat.'}, {when: {flag: 'kel_bet'}, cap: 'You took the bet. I saw.'}, {when: {flag: 'kel_lise_log'}, cap: 'Lise says you can be trusted.'}]})]},
+  // A nested part: Bram joins Tavi's conversation at the feast (in: a hub conversation), one level of nesting.
+  {id: 'bram_feast', in: 'tavi_feast', scene: [P('strand', [['bram', 'flat']], 'Bram sits down beside the fire on the sand, a mug in hand.', {cap: 'Bram has heard about the rematch.'})],
+    ch: [{t: 'Ask Bram to judge it', fx: {b: 2}}]}];
 // An epilogue card that reads a flag (set on R1 wd1, read at the end).
 B.epi = [{when: {flag: 'kel_bram_way'}, x: 'A brass compass on your shelf.', card: {pic: 'trophy', lines: ['The season ended.', 'You took his way once.']}}, ...epi()];
 put('kel/lines/bram.json', B);

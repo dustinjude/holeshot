@@ -219,7 +219,10 @@ ok(U.title() === 'The beach feast' && U.toEnd() === 1 && /whole harbour/.test(U.
 U.choose(/Find someone/);
 ok(U.labels().some(l => /^Tavi/.test(l)) && U.labels().some(l => /^Lise/.test(l)) && U.labels().includes('Leave the party'), 'the hub offers its conversations', U.labels().join(' | '));
 U.choose(/^Tavi/);
+U.toEnd();
+ok(/Bram has heard/.test(U.body()) && U.labels().join('|') === 'Rematch|Next year|Ask Bram to judge it', 'a hub conversation brings its nested part (bram_feast) after its own panels and choices', `${U.body()} ${U.labels().join(' | ')}`);
 U.choose(/Rematch/);
+ok(t.S.bt.bram_feast != null, 'the nested part is marked seen with its conversation');
 ok(where(t) === 'R1 wd2 n' && t.S.bt.tavi_feast != null, 'a conversation uses the hub\'s first slot', where(t));
 ok(U.labels().some(l => /^Lise/.test(l)) && !U.labels().some(l => /^Tavi/.test(l)), 'the hub\'s second slot offers what is left', U.labels().join(' | '));
 U.choose(/^Lise/);
@@ -283,7 +286,8 @@ const W = ['st', 'stx', 'b', 'bx', 't', 'tx', 'know', 'mood', 'cash', 'pmood', '
   'lodge', 'dirty', 'debt', 'roofp', 'heat', 'heatx', 'bars', 'barsx', 'desc', 'case', 'casex', 'fol', 'mrep', 'shows', 'spm', 'spon', 'nospon',
   'card', 'side', 'keep', 'quinnhold', 'raced', 'res', 'm1', 'rm1', 'rdnf1', 'last', 'lastx', 'ahead', 'behind', 'mahead', 'mbehind', 'contact',
   'holeshot', 'pos', 'posx', 'stand', 'gap', 'gapx', 'lead', 'alive', 'wins', 'pods', 'streak', 'qual', 'rpos', 'rposx', 'rres', 'grudge',
-  'respect', 'h2h', 'throw', 'crown', 'plate', 'champ', 'wear', 'wearx', 'luckk', 'podk', 'tk', 'leakd', 'rr', 'dates'];
+  'respect', 'h2h', 'throw', 'crown', 'plate', 'champ', 'wear', 'wearx', 'luckk', 'podk', 'tk', 'leakd', 'rr', 'dates', 'part',
+  'nopart', 'impound', 'chats'];
 const F = ['b', 't', 'scar', 'bk', 'tk', 'cash', 'mood', 'en', 'pmood', 'flag', 'unflag', 'mem', 'memk', 'gossip', 'xp', 'log', 'news', 'did', 'meet',
   'heat', 'sp', 'jl', 'wo', 'spk', 'jlk', 'wok', 'rom', 'romk', 'excl', 'hid', 'trav', 'secret', 'reveal', 'leak', 'jlall', 'know', 'lie', 'told',
   'fly', 'call', 'text', 'cx', 'promise', 'ult', 'adr', 'pair', 'epi', 'keep', 'slots', 'sleep', 'go', 'cue', 'skip', 'forfeit', 'dirty', 'debt',
@@ -297,9 +301,10 @@ const sample = {since: {zz_fa: 0}, lvl: {ride: 0}, sto: {noa: 0}, stox: {noa: 3}
   h2h: {vela: [0, 0]}, ult: true, debt: true, spon: true, nospon: true, luckk: null, podk: null, leg: 'R1', legx: 'R1', c: 'kel', slot: 'e', mood: 'flat',
   met: 'noa', notmet: 'zz', with: 'noa', seen: 'kel_held', notseen: 'zz', hap: 'x', ph: 'post', at: 'yard', visited: 'kel', style: 'secure', dz: 'proud',
   cast: 'w', lodge: 'home', card: 'x', side: 'x', keep: 'x', throw: 'ok', crown: 'win', plate: 'win', ahead: 'vela', behind: 'vela', mahead: 'vela',
-  mbehind: 'vela', contact: 'vela', rdnf1: 'vela', romany: [2, 3], chance: 0.5, wd: [1, 7], dow: [0, 6], tk: {noa: 0}, leakd: 'noa', rr: ['vela', 'you'], dates: {noa: 1}};
+  mbehind: 'vela', contact: 'vela', rdnf1: 'vela', romany: [2, 3], chance: 0.5, wd: [1, 7], dow: [0, 6], tk: {noa: 0}, leakd: 'noa', rr: ['vela', 'you'], dates: {noa: 1},
+  part: 'pump', nopart: ['pump', 'grate'], chats: {noa: 1}};
 const bools = new Set(['road', 'home', 'claim', 'excl', 'hid', 'trav', 'taken', 'here', 'saw', 'told', 'ultdue', 'promise', 'adr', 'sober', 'hung', 'desc',
-  'quinnhold', 'raced', 'holeshot', 'lead', 'alive', 'champ']);
+  'quinnhold', 'raced', 'holeshot', 'lead', 'alive', 'champ', 'impound']);
 const bad = [];
 for (const k of W) { try { const v = k in sample ? sample[k] : bools.has(k) ? true : 1; const a = t.whenOk('noa', {[k]: v}), b = t.whenOk('nobody', {[k]: v});
   if (typeof a !== 'boolean' || typeof b !== 'boolean') bad.push(k); } catch (e) { bad.push(k + ' threw ' + e.message); } }
@@ -335,8 +340,8 @@ ok(JSON.stringify(S) !== before && t.whenOk('noa', {trav: true, rom: 2, ult: 'u1
   S0.sec = [{k: 'bram', o: 'noa', w: 10, kind: 'love'}, {k: 'noa', o: 'bram', w: 10, kind: 'crime', via: 'written', out: 1}, {k: 'tavi', o: 'lise', w: 5, kind: 'love', out: 1, conf: 1}];
   const none = t.whenOk(null, {leakd: false}) && !t.whenOk(null, {leakd: true}) && !t.whenOk(null, {leakd: 'lise'});
   S0.sec[0].out = 1; S0.sec[0].via = 'gossip';
-  ok(none && t.whenOk(null, {leakd: true}) && t.whenOk(null, {leakd: 'noa'}) && !t.whenOk(null, {leakd: 'bram'}) && !t.whenOk(null, {leakd: false}),
-    'leakd: a leaked love secret (not a crime one, not a confession), to anyone or to that person');
+  ok(none && t.whenOk(null, {leakd: true}) && t.whenOk(null, {leakd: 'bram'}) && !t.whenOk(null, {leakd: 'noa'}) && t.whenOk(null, {leakd: {to: 'noa'}}) && !t.whenOk(null, {leakd: {to: 'bram'}}) && !t.whenOk(null, {leakd: false}),
+    'leakd: a leaked love secret (not a crime one, not a confession): an id is a secret involving that person, {to} one that reached them');
   const keep = S0.res[S0.leg];
   S0.res[S0.leg] = {done: 1, p: 4, rv: {vela: 2, cruz: 7}};
   ok(t.whenOk(null, {rr: ['vela', 'you']}) && t.whenOk(null, {rr: ['you', 'cruz']}) && !t.whenOk(null, {rr: ['you', 'vela']}) && !t.whenOk(null, {rr: ['vela', 'nico']}), 'rr: the first ahead of the second this weekend');
@@ -369,6 +374,43 @@ ok(JSON.stringify(S) !== before && t.whenOk('noa', {trav: true, rom: 2, ult: 'u1
     'a cue chain plays back to back in the same slot, its part included, ending on the End of the Dock, then the beat\'s own ending', seen.join(' | ') + ` ${at0} ${doneAt} ${t.now()}`);
   ok(between && t.S.bt.zz_c2 != null && t.S.bt.enddock != null, 'nothing waiting in the queue played in between');
   t.S.pend = t.S.pend.filter(e => e !== 'recap' && e !== 'call:marin_call_r1');
+  while (U.open()) U.choose();
+}
+// Nested parts (one level): a part's own live parts play straight after it, inside the host's scene; a nested part never
+// plays when its parent part does not, nor on its own through a cue or a beat: event.
+{
+  while (U.open()) U.choose();
+  const pn = cap => [{bg: 'yard', who: [], cap}];
+  t.LN.zed.beats.push(
+    {id: 'zz_n0', title: 'Nest host', scene: pn('Host here.'), ch: [{t: 'Host choice', fx: {}}]},
+    {id: 'zz_n1', in: 'zz_n0', scene: pn('Parent part here.'), ch: [{t: 'Parent choice', fx: {}}]},
+    {id: 'zz_n2', in: 'zz_n1', scene: pn('Nested part here.'), fx: {flag: 'kel_zz_nest'}, ch: [{t: 'Nested choice', fx: {}}]},
+    {id: 'zz_n3', in: 'zz_n0', scene: pn('Sibling part here.')},
+    {id: 'zz_m0', title: 'Nest host two', scene: pn('Host two here.'), ch: [{t: 'Go', fx: {}}]},
+    {id: 'zz_m1', in: 'zz_m0', when: {flag: 'zz_never'}, scene: pn('Hidden parent here.')},
+    {id: 'zz_m2', in: 'zz_m1', scene: pn('Orphan nested here.'), ch: [{t: 'Orphan choice', fx: {}}]},
+    {id: 'zz_q', title: 'Cue nested', fx: {cue: 'zz_m2'}, scene: pn('Cue here.'), ch: [{t: 'On', fx: {}}]});
+  t.packAdd('zz', {people: {}, lines: {zed: t.LN.zed}});
+  const walk = () => { const caps = [U.body()]; let g = 20; while (g-- && U.nx()) { U.nx().click(); caps.push(U.body()); } return caps.map(c => (/(\w+( \w+)*) here\./.exec(c) || [])[1]).join('|'); };
+  let done = 0;
+  t.playBeat('zz_n0', {done: () => done++});
+  const order = walk();
+  ok(order === 'Host|Parent part|Nested part|Sibling part', 'a nested part\'s panels play straight after its parent part\'s, before the next part', order);
+  ok(U.labels().join('|') === 'Host choice|Parent choice|Nested choice', 'a nested part\'s choices join the scene after its parent\'s', U.labels().join(' | '));
+  U.choose(/Host choice/);
+  ok(done === 1 && ['zz_n0', 'zz_n1', 'zz_n2', 'zz_n3'].every(id => t.S.bt[id] != null) && !!t.S.f.kel_zz_nest, 'the host, its parts and the nested part are marked seen together, the nested part\'s fx applied');
+  t.playBeat('zz_m0', {done: () => done++});
+  const order2 = walk();
+  ok(order2 === 'Host two' && U.labels().join('|') === 'Go', 'a nested part does not play when its parent part does not', `${order2} ${U.labels().join(' | ')}`);
+  U.choose(/Go/);
+  ok(done === 2 && t.S.bt.zz_m2 == null, 'the nested part stays unseen');
+  t.playBeat('zz_q', {done: () => done++});
+  const seenQ = [];
+  for (let g = 0; g < 5 && U.open() && done === 2; g++) { seenQ.push(U.title()); U.choose(); }
+  ok(seenQ.join('|') === 'Cue nested' && done === 3 && t.S.bt.zz_m2 == null, 'a nested part never plays through a cue', seenQ.join(' | '));
+  t.pq('beat:zz_m2'); t.render();
+  ok(!U.open() && t.S.bt.zz_m2 == null, 'a nested part never plays on its own through a beat: event');
+  t.S.pend = t.S.pend.filter(e => e !== 'beat:zz_m2');
   while (U.open()) U.choose();
 }
 
@@ -498,6 +540,38 @@ ok(ui(C.R).title() === 'Marin' && C.t.S.bt.marin_arrive == null, 'a fixed beat c
   try { t.fxDo('noa', {trav: 1}); } catch (e) { thrown = e.message; }
   ok(!thrown && t.S.trav === 'gone1', 'trav refuses a second follower even when the first one\'s pack is not loaded', thrown);
   t.S.trav = '';
+  // part / nopart read the fitted parts; a shop choice giving a part already fitted is hidden; impound reads S.impound;
+  // chats counts the chats had with a person.
+  const parts0 = t.S.parts.slice();
+  t.S.parts = ['grate'];
+  ok(t.whenOk(null, {part: 'grate'}) && t.whenOk(null, {part: ['pump', 'grate']}) && !t.whenOk(null, {part: 'pump'}) && t.whenOk(null, {nopart: 'pump'}) && !t.whenOk(null, {nopart: ['pump', 'grate']}),
+    'part: any of them fitted; nopart: none of them');
+  t.LN.zed.beats.push({id: 'zz_shop', title: 'Shop', scene: [{bg: 'yard', who: [], cap: 'Parts.'}],
+    ch: [{t: 'Buy the grate', fx: {part: 'grate'}}, {t: 'Buy the pump', fx: {part: 'pump'}}, {t: 'Leave', fx: {}}]});
+  t.packAdd('zz', {people: {}, lines: {zed: t.LN.zed}});
+  t.playBeat('zz_shop', {done: () => {}});
+  U.toEnd();
+  const shop = U.labels();
+  ok(shop.join('|') === 'Buy the pump|Leave', 'a shop choice giving a part already fitted is hidden', shop.join(' | '));
+  U.choose(/Leave/);
+  t.S.parts = parts0;
+  const imp0 = t.S.impound;
+  t.S.impound = 1; const i1 = t.whenOk(null, {impound: true}) && !t.whenOk(null, {impound: false});
+  t.S.impound = 0; const i0 = !t.whenOk(null, {impound: true}) && t.whenOk(null, {impound: false});
+  t.S.impound = imp0;
+  ok(i1 && i0, 'impound: true while the ski is impounded, false otherwise');
+  const cs0 = t.pp('noa').cs.slice();
+  t.pp('noa').cs = ['noa_c_work', 'noa_c_past'];
+  ok(t.whenOk(null, {chats: {noa: 2}}) && !t.whenOk(null, {chats: {noa: 3}}) && !t.whenOk(null, {chats: {nobody: 1}}), 'chats: {noa: 2} after two chats, not 3; a missing person is false');
+  t.pp('noa').cs = cs0;
+  // fx order: give-type effects apply before effects that start something, whatever order the keys are written in.
+  {
+    const order = [], keep = {};
+    for (const x of ['run', 'ride', 'show', 'cue', 'card', 'part', 'keep', 'flag']) { keep[x] = t.FX[x]; t.FX[x] = v => order.push(x); }
+    t.fxDo(null, {run: 'x', card: 'x', ride: 'x', part: 'x', show: 'x', keep: 'x', cue: 'x', flag: 'x'});
+    Object.assign(t.FX, keep);
+    ok(order.join('|') === 'card|part|keep|flag|run|ride|show|cue', 'fx: card, part, keep and flag apply before run, ride, show and cue, in written order otherwise', order.join(' | '));
+  }
 }
 
 // ---------- the racing page's contract ----------
