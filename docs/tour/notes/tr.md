@@ -42,3 +42,18 @@ Branch `plate-one-tr`, from `794b506`.
 - Engine rules needed: Camille's Toba form (+0.01 helped, -0.02 kept but never helped); Nico's aggression +0.2 at R5 if he takes
   Venturi's money; a part's own `fx` applied; need-hidden choices hidden, not disabled; `noflag`/`unflag` taking lists.
 - Flags of my own: `camille_obeyed`, `camille_defied` (team-orders card; read by the dock), `nico_war` (read in greetings).
+
+## Hand-in (all eight written and independently reviewed)
+
+- Checker on this branch: the only errors in tr files are PART "host does not exist" (hosts in packs not on this branch) and
+  MIN for `nico_dawn` and `rory_sheet` (owned by `mia/lines/open.json`, which needs `k:"nico"` / `k:"rory"` on those beats).
+- `--complete` over a scratch tree of every writer's branch: tr's own remaining errors are `olb_corso` and `chela_rival` not
+  being fixed or cued (their writers'), and the two MIN above. Pictures: tr 693 of 760 (429 lazy).
+- Lux's overnight is `lux_night`, R8 wd7 Night at the tower, a conversation of C5's hub `mia_lastnight` (head writer's call);
+  `rory_partner` and `nico_dealer` are conversations of the same hub; Rory's late Northwake yes is the R9 text `rory_t_late`.
+- Nour's race-seam text is `seam` (grid, scrum, press, luck). Press allows 3 questions, so the personal question is one entry
+  whose answers vary by state; the bible's var 1 ("We'll leave it there") is folded into the plain answer. A public kiss for
+  luck at R9 also sets `nour_benched`, which the engine clears after the round.
+- Choices cut to keep shared scenes at 3: Nico's confront at `pat_show`, one of Nico's two at `gyr_res`, Camille's "Join them"
+  at `olb_corso` (the host has the same plain choice), "Walk Nico to the car" at `nico_dealer`.
+- Checked words in `tr/lang.json`: French (Camille), Spanish (Nico, Lux, Teo's one corazón); allow: names and places.
