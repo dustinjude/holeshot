@@ -576,6 +576,7 @@ Every key a lines file may hold:
 | | `debt` | Boyd's debt is at least n dollars, or `true` for any debt or favour owed |
 | | `part` / `nopart` | You have fitted this part (an id from `rules.parts`, or a list: any of them) / none of them (`S.parts`). A shop choice whose `fx.part` gives a part already fitted is hidden (added 1 Dec 2026) |
 | | `impound` | Your ski is impounded right now (`true`/`false`; `S.impound`, set by law.js at a pinch and cleared when the leg ends). On impound you race the spare or a demo ski at top −0.01; **K6 still to do:** law.js does not yet read `mia_spare_bought` or `mia_heron_restored`, which mean the engine races the spare (bought, or the restored Heron) without that −0.01 (added 1 Dec 2026) |
+| | `pinched` | You are Pinched right now (GDD 5.3: from the arrest until you are out, by Lionel's fee, a favour or the days served); law.js keeps it (added 1 Dec 2026) |
 | | `roofp` | Roof money paid is at least $n |
 | | `heat` / `heatx` | Heat (Miami, or local heat when it applies) is at least / at most n |
 | | `bars` / `barsx` | Light bars are at least / at most n |

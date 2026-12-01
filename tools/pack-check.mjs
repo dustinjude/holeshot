@@ -120,7 +120,7 @@ const WHEN = {
   tk: 'o', leakd: 'x', rr: 'x',
   // Added 1 Dec 2026: you have fitted a part (an id from rules.parts, or a list: any), or none of them; your ski is
   // impounded right now.
-  part: 's', nopart: 's', impound: 'b',
+  part: 's', nopart: 's', impound: 'b', pinched: 'b',
   // Added 1 Dec 2026: at least n chats had with each person named ({marlo: 2}).
   chats: 'o',
   // Added 1 Dec 2026 for the Miami hearts: at least n dates played with each person named ({ari: 3}).
