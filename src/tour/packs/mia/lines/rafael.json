@@ -1,0 +1,1083 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Ah. You. I'm in a good mood. Don't spoil it.",
+    "The privateer. Somebody show the privateer out. Kindly.",
+    {
+     "x": "Look, don't touch. These hulls cost more than your year.",
+     "at": "showroom"
+    }
+   ],
+   "flat": [
+    "We're closed. To you.",
+    "I'm busy. I'll be busy until you leave.",
+    {
+     "x": "Deliveries come in around the back. So can you.",
+     "at": "showroom"
+    }
+   ],
+   "down": [
+    "Not today. Not you.",
+    "Go. I've had enough of people today. You count twice.",
+    "Leave me with the music. The music doesn't talk back."
+   ],
+   "cold": [
+    "Somebody tell this one I'm not here.",
+    "Is someone talking? No. Good.",
+    "Tell the privateer the answer is no. Whatever the question was."
+   ]
+  },
+  "0": {
+   "up": [
+    "Privateer! Come, look. Never touch. Look.",
+    "A privateer at Altamar. The neighbourhood is changing.",
+    {
+     "x": "Hear that? The tenor. Three minutes of dying, and still in tune.",
+     "at": "showroom"
+    }
+   ],
+   "flat": [
+    "Yes? You're shopping, or you're lost?",
+    "A privateer. You rent the ski, or the ski rents you?",
+    {
+     "x": "Every hull in here is crimson. Yours is a rumour.",
+     "at": "showroom"
+    }
+   ],
+   "down": [
+    "Not a good day to sell boats. Maybe a good day to look.",
+    "Look around. I'm not in the mood to stop you.",
+    "Sit if you want. Don't talk if you can help it."
+   ],
+   "cold": [
+    "Can someone help this person find the door?",
+    "Who let the privateer in?",
+    "No."
+   ]
+  },
+  "1": {
+   "up": [
+    "You again! Privateers usually run out of gas by now.",
+    "Come in, come in. Don't drip on the carpet.",
+    {
+     "x": "My {son:nico} says you ride like a mosquito. From the seven, that's love.",
+     "when": {
+      "met": "nico"
+     }
+    }
+   ],
+   "flat": [
+    "What do you want? Everybody wants something. Say it.",
+    "Privateer. You look tired. Ah. That's the budget.",
+    {
+     "x": "The seven wins, the boats sell. What do you sell?",
+     "at": "showroom"
+    }
+   ],
+   "down": [
+    "Boats are a feeling, and lately nobody feels anything.",
+    "Sit. I won't charge you for the chair.",
+    {
+     "x": "My wife called a showroom a church. I sell the candles.",
+     "at": "showroom"
+    }
+   ],
+   "cold": [
+    "Ah. The one who talks to my {son:nico}.",
+    "Yes. You. What.",
+    "I'm with a customer. Imagine one."
+   ]
+  },
+  "2": {
+   "up": [
+    "Privateer! You're almost a regular. Tell nobody.",
+    "Come. Coffee? Real cups. Not your paper things.",
+    {
+     "x": "Listen to this part. Forty years of waiting, four minutes of singing. Opera.",
+     "at": "showroom"
+    }
+   ],
+   "flat": [
+    "You came back. Either you like me or you need a trailer.",
+    "Sit. Tell me something I don't know about the water.",
+    {
+     "x": "Hap still tells it at every bar? Four seconds. He dines out on four seconds.",
+     "when": {
+      "met": "hap"
+     }
+    }
+   ],
+   "down": [
+    "The orchids opened. My wife's. Nobody told them she's gone.",
+    "Some days I sell nothing. Today I sold nothing twice.",
+    {
+     "x": "Stay a minute. The showroom is too big for one man.",
+     "at": "showroom"
+    }
+   ],
+   "cold": [
+    "You've been talking to people about my business.",
+    "I hear things. A showroom is all glass. Everything echoes.",
+    "Careful, privateer. I've been polite for a long time."
+   ]
+  },
+  "3": {
+   "up": [
+    "There! My favourite privateer. Don't let it go to your head.",
+    "Come in! Coffee, a cigar you won't light, an hour I can't spare.",
+    "Privateer! You look almost sponsored. Who's paying?",
+    "You know what you are? A bad habit. My bad habit.",
+    {
+     "x": "The tenor's about to break your heart. Sit. Let him.",
+     "at": "showroom"
+    },
+    {
+     "x": "My {son:nico} asked about you. I said nothing good. {He:nico} smiled anyway.",
+     "when": {
+      "met": "nico"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. You're the only one who doesn't want a discount.",
+    "What's the water saying? Tell me. I'm too old to ask it.",
+    "You again. Good. I was running out of people to argue with.",
+    "You look like you haven't eaten. Nobody in this business eats.",
+    {
+     "x": "Don't touch that one. I mean it. That one is not for sale.",
+     "at": "showroom"
+    },
+    {
+     "x": "Front row, same seat since eighty-five. Sit. Nobody else will.",
+     "at": "basin"
+    }
+   ],
+   "down": [
+    "Her orchids bloomed again. I stood there like an idiot for an hour.",
+    "Sit with me. Don't sell me anything. Everybody sells me something.",
+    "Thirty-five years on this strip. Friends? Count to one. Slowly."
+   ],
+   "cold": [
+    "Even you. Fine. Even you.",
+    "I left the door open for you. Don't make me close it.",
+    "Not now. Some days I hate everyone equally. Today it's your turn."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "rafael_c_crimson",
+   "ask": "Ask why every hull is crimson",
+   "st": 0,
+   "line": "Customers ask for blue. I sell them crimson. Then they thank me.",
+   "opts": [
+    {
+     "t": "\"I'll take a blue one.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"There is no blue one. There's the one you can't afford.\""
+    },
+    {
+     "t": "\"Who chose crimson?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"I did. In eighty-five. Everything here is still eighty-five.\""
+    },
+    {
+     "t": "Admire the paint and say nothing",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     },
+     "r": "He nods. A privateer with taste. He'll tell nobody."
+    }
+   ]
+  },
+  {
+   "id": "rafael_c_seven",
+   "ask": "Ask about the seven on the plates",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Key West, eighty-five, offshore. I was the seven. Hap beat me by four seconds.",
+   "opts": [
+    {
+     "t": "\"Four seconds is nothing.\"",
+     "tone": "sweet",
+     "fx": {
+      "know": 1,
+      "b": 2
+     },
+     "r": "\"Four seconds is a life. Hap spent mine on beer and stories.\""
+    },
+    {
+     "t": "\"So the seven went to Nico.\"",
+     "tone": "honest",
+     "fx": {
+      "know": 1,
+      "t": 3
+     },
+     "r": "\"I gave my {son:nico} everything. The seven was the cheap part.\""
+    },
+    {
+     "t": "\"Hap tells it differently.\"",
+     "tone": "funny",
+     "fx": {
+      "b": -1,
+      "t": 1
+     },
+     "r": "\"Hap tells it wrong at every bar on the river. Every time.\""
+    }
+   ]
+  },
+  {
+   "id": "rafael_c_plan",
+   "ask": "Ask how the showroom stays open",
+   "st": 2,
+   "when": {
+    "t": 50
+   },
+   "line": "Every hull here sits on a floor plan. The plan is Boyd's money. That's my rent.",
+   "opts": [
+    {
+     "t": "\"Does Nico know?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 2,
+      "t": 3
+     },
+     "r": "\"Nico knows boats. Money I keep away from my {son:nico}. Always.\""
+    },
+    {
+     "t": "\"Boyd owns a piece of me too.\"",
+     "tone": "honest",
+     "need": {
+      "debt": true
+     },
+     "fx": {
+      "know": 2,
+      "t": 4,
+      "b": 2
+     },
+     "r": "\"Then we're neighbours. That's what Boyd calls it. Neighbours.\""
+    },
+    {
+     "t": "Keep it to yourself",
+     "tone": "cool",
+     "fx": {
+      "know": 2,
+      "t": 2
+     },
+     "r": "He nods once, the way men nod over a closed deal."
+    }
+   ]
+  },
+  {
+   "id": "rafael_c_better",
+   "ask": "Ask what he's afraid of",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
+   "line": "My {son:nico} is better than I ever was. I knew at fourteen. I've been afraid since.",
+   "opts": [
+    {
+     "t": "\"Tell Nico that.\"",
+     "tone": "honest",
+     "fx": {
+      "know": 3,
+      "t": 3,
+      "b": 3
+     },
+     "r": "\"Tell the seven it's better than me? Then what am I for?\""
+    },
+    {
+     "t": "\"I won't tell anyone.\"",
+     "tone": "sweet",
+     "fx": {
+      "know": 3,
+      "t": 5
+     },
+     "r": "\"Good. I'd deny it in the newspaper. Beautifully.\""
+    },
+    {
+     "t": "\"Afraid of what, exactly?\"",
+     "tone": "bold",
+     "fx": {
+      "know": 3,
+      "b": 2
+     },
+     "r": "\"Of losing by four seconds. Twice in one life.\""
+    }
+   ]
+  },
+  {
+   "id": "rafael_c_privateers",
+   "ask": "Ask what he has against privateers",
+   "st": 0,
+   "line": "Privateers. Rent a garage, borrow a ski, lose a moto, call it character.",
+   "opts": [
+    {
+     "t": "\"Your seven lost to one at dawn.\"",
+     "tone": "bold",
+     "need": {
+      "flag": "mia_nico_dawn_won"
+     },
+     "fx": {
+      "t": 2,
+      "b": -2
+     },
+     "r": "\"In the dark. Before breakfast. Nothing before breakfast counts.\""
+    },
+    {
+     "t": "\"Character's cheaper than crimson.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "He laughs, big and real, and looks annoyed that he did."
+    },
+    {
+     "t": "\"Fair.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"Fair? Nobody says fair to me. I don't know what to do with it.\""
+    }
+   ]
+  },
+  {
+   "id": "rafael_c_garden",
+   "ask": "Ask about the orchids",
+   "st": -1,
+   "line": "My wife tied orchids to the oak in our yard. They still bloom. I don't know why.",
+   "opts": [
+    {
+     "t": "\"Somebody's watering them.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 8,
+      "b": 3
+     },
+     "r": "\"Me. Every morning, before the showroom. Tell nobody.\""
+    },
+    {
+     "t": "\"Show me sometime.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6
+     },
+     "r": "\"No.\" A long look at the window. \"Maybe.\""
+    },
+    {
+     "t": "Just listen",
+     "tone": "cool",
+     "fx": {
+      "t": 5
+     },
+     "r": "He talks about the oak for ten minutes and doesn't sell you a thing."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "You listen like a buyer. That's rare. Buyers talk.",
+    "Good. You let me finish. Nobody in my family lets me finish.",
+    "Ha! You heard all that and you're still here. Brave."
+   ],
+   "flat": [
+    "Thank you. That was more than I tell my accountant.",
+    "Enough about me. No. A little more about me.",
+    "You listen. Privateers usually talk about engines."
+   ],
+   "down": [
+    "I don't know why I told you that. Forget it. Don't forget it.",
+    "Thank you. Nobody asks me anything except the price.",
+    "It's nice. Somebody in the room who isn't buying."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Bad. Very bad. Tell it again at the bar.",
+    "Funny. Not crimson funny. But funny.",
+    "Ha! You'd sell boats. Terrible boats. But you'd sell them."
+   ],
+   "flat": [
+    "Is that a joke? Privateers joke. It's cheaper than parts.",
+    "I heard that one in eighty-five. From a better comedian.",
+    "Mm. Keep the day job. You have one?"
+   ],
+   "down": [
+    "Not today. Today nothing is funny. Tomorrow, maybe.",
+    "You're trying. I see you trying. That's the funny part.",
+    "Ha. Yes. Ha. Leave it with me."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Somebody bring the car around. No, now.",
+   "Turn the music up. Up. I can still hear them.",
+   "Who's taking me to dinner? Anyone. Not the privateer."
+  ],
+  "pod": [
+   "A podium on a rental budget. The sport is broken. I'll write a letter.",
+   "Congratulations. To the sport. It's very generous lately.",
+   "Smile for them. Not for me. I'm busy."
+  ],
+  "pts": [
+   "Points. Privateer points. They spend the same, I hear.",
+   "Middle of the field. Where privateers go to feel brave.",
+   "Fine. Fine is a word for people without a showroom."
+  ],
+  "back": [
+   "The back. The view from there builds character. So I'm told.",
+   "Humility is cheap. You're rich in it today.",
+   "The back of the field. I remember it. Briefly, in seventy-nine."
+  ],
+  "dnf": [
+   "I'm smiling? Forgive me. It's the opera.",
+   "A shame. Truly. I'll light a candle. A small one.",
+   "No finish. My condolences to whoever lent you the ski."
+  ],
+  "crash": [
+   "You're standing. Good. I've seen good riders not stand.",
+   "Get looked at. Don't argue with doctors. I did, once. Look at me.",
+   "That's enough water for one day. For anybody."
+  ],
+  "ahead": {
+   "nico": {
+    "win": [
+     "Where is my driver? The car. Now, please.",
+     "Somebody tell the tenor to stop. Nobody here is celebrating."
+    ],
+    "pod": [
+     "Call the office. I'm not coming in tomorrow. Tell them nothing else."
+    ],
+    "pts": [
+     "Who has a light? I'm smoking this one. First time in years."
+    ],
+    "back": [
+     "Somebody explain the back of the field to my {son:nico}. In small words."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": [
+     "Privateers."
+    ],
+    "pts": [
+     "The seven, then you. As God intended."
+    ],
+    "back": [
+     "Privateers. All the way back there."
+    ],
+    "dnf": [
+     "Privateers. Even the engines."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "Altamar. No reason. I wanted to hear how a privateer sounds after."
+   ],
+   "back": [
+    "Rafael Altamar. I saw. That's all. I saw."
+   ],
+   "dnf": [
+    "Altamar. I heard. I called so you can hear me smiling. Goodbye."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "rafael_floor",
+   "in": "nico_floor",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "lourdes",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar, unlit cigar raised, waves two porters wheeling a small parts stand off a carpeted show dock while Lourdes Bain watches, arms folded, afternoon.",
+     "say": [
+      [
+       "rafael",
+       "Halyard! Lovely people. Put them by the restrooms. People need parts there too."
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ]
+     ],
+     "shot": "Rafael Altamar in an open-collar silk shirt and cream trousers addresses a small crowd beside a glossy crimson hull under white tents, one hand raised, afternoon.",
+     "say": [
+      [
+       "rafael",
+       "Altamar won't touch privateer skis. Not to sell, not to fix. Nothing personal."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rafael_stands",
+   "leg": "R8",
+   "wd": 6,
+   "ev": "between",
+   "title": "The front row",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ]
+     ],
+     "shot": "Rafael Altamar sprawls across three front-row seats of the graffiti grandstand at midday, silk shirt, gold bracelet, unlit cigar, leaning over the rail.",
+     "cap": "Moto 1 is in. Rafael Altamar holds court in the front row, three seats wide."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico Altamar in a crimson-and-chrome race suit with blank panels stands at the pit fence below the grandstand at midday, helmet under one arm, looking up.",
+     "cap": "Nico walks to the fence with {his:nico} helmet under one arm and looks up."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "flat"
+      ]
+     ],
+     "shot": "Rafael Altamar leans over the grandstand rail at midday and points the unlit cigar past the fence, toward the camera, beckoning.",
+     "say": [
+      [
+       "rafael",
+       "Privateer! Come here. Tell me about the water. My {son:nico} never tells me anything."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "rm1": {
+         "nico": [
+          1,
+          1
+         ]
+        }
+       },
+       "say": [
+        [
+         "rafael",
+         "{He:nico} won it. Fine. In eighty-five I led by the first buoy. You, come here."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "mahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "You passed my seven. Come, explain it to me. Slowly. {He:nico} can listen."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "mbehind": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Ahead of a privateer. The bar is on the floor, and the seven cleared it. Bravo."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "cold"
+      ]
+     ],
+     "shot": "Nico Altamar pulls the crimson helmet back on at the pit fence at midday and turns away from the grandstand, shoulders set.",
+     "cap": "Nico puts the helmet back on in the noon heat, and walks off without a word."
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Ask Nico. {He:nico} rode it.\"",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "nico": 4
+      },
+      "b": -3,
+      "t": 2
+     },
+     "r": "Rafael laughs as if you told a joke. At the fence, Nico slows down."
+    },
+    {
+     "t": "Tell Rafael about the water",
+     "tone": "cool",
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "grudge": {
+       "nico": 3
+      }
+     },
+     "r": "Rafael listens to every word. So does Nico, from the far side of the fence."
+    },
+    {
+     "t": "Walk back to your pit",
+     "fx": {
+      "respect": {
+       "nico": 2
+      }
+     },
+     "r": "The front row calls after you once. Then the opera, louder."
+    }
+   ]
+  },
+  {
+   "id": "rafael_dealer",
+   "in": "nico_dealer",
+   "when": {
+    "t": 40
+   },
+   "fx": {
+    "flag": "mia_rafael_embrace"
+   },
+   "scene": [
+    {
+     "bg": "showroom",
+     "light": "night",
+     "who": [
+      [
+       "rafael",
+       "down"
+      ]
+     ],
+     "shot": "Rafael Altamar sits heavily on the edge of a carpeted stand in the closed showroom at night, unlit cigar in his fingers, crimson hulls dim around him.",
+     "say": [
+      [
+       "rafael",
+       "Nico. Envelopes, from Boyd, for my floor plan. Since January. Not one word."
+      ]
+     ]
+    },
+    {
+     "bg": "showroom",
+     "light": "night",
+     "who": [
+      [
+       "rafael",
+       "down"
+      ]
+     ],
+     "shot": "Rafael Altamar close in the dim showroom at night, eyes shut, the cigar still in his fingers, faint showroom light on his face.",
+     "say": [
+      [
+       "rafael",
+       "Nico. The inlet, at fourteen. You were already faster than me. I was afraid."
+      ]
+     ]
+    },
+    {
+     "bg": "showroom",
+     "light": "night",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Rafael Altamar pulls Nico Altamar into a heavy embrace between two crimson hulls in the closed showroom at night, a cigar dropped on the carpet.",
+     "cap": "Rafael gets up, all of him, and holds on. The cigar rolls away under a hull."
+    }
+   ]
+  },
+  {
+   "id": "rafael_dealer_out",
+   "in": "nico_dealer",
+   "when": {
+    "tx": 39
+   },
+   "fx": {
+    "flag": "mia_rafael_out"
+   },
+   "scene": [
+    {
+     "bg": "showroom",
+     "light": "night",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar stands between two crimson hulls in the closed showroom at night, jaw set, fastening the top button of his silk shirt.",
+     "say": [
+      [
+       "rafael",
+       "Nico. Envelopes for my floor plan? That isn't help. That's Boyd's leash."
+      ]
+     ]
+    },
+    {
+     "bg": "showroom",
+     "light": "night",
+     "who": [
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Rafael Altamar walks out through the showroom's open glass door at night onto the empty lot, under the palms, without looking back.",
+     "cap": "Rafael walks out and leaves the door open. The opera plays on to nobody."
+    }
+   ]
+  },
+  {
+   "id": "rafael_res_pod",
+   "in": "mia_res_pod",
+   "when": {
+    "behind": "nico",
+    "noflag": "nico_cut"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Rafael Altamar carries Nico Altamar, in a crimson-and-chrome race suit, on his shoulders along the Basin's edge in golden light, both laughing.",
+     "cap": "Sixty-one, and Rafael carries the seven along the water on his shoulders."
+    }
+   ]
+  },
+  {
+   "id": "rafael_res_back",
+   "in": "mia_res_back",
+   "when": {
+    "behind": "nico"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "rafael",
+       "up"
+      ]
+     ],
+     "shot": "Rafael Altamar on his feet in the grandstand's front row in golden light, arms wide, unlit cigar raised like a baton, the crowd around him chanting.",
+     "cap": "Rafael is on his feet, conducting the chant for the seven like a third act."
+    }
+   ]
+  },
+  {
+   "id": "mia_lastnight",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "n",
+   "fixed": true,
+   "at": "bay7",
+   "hub": {
+    "slots": [
+     "n"
+    ],
+    "max": 1
+   },
+   "title": "The last night in Miami",
+   "scene": [
+    {
+     "bg": "bay7",
+     "light": "night",
+     "shot": "Bay 7's roll-up door open on the dark industrial strip at night, a loaded trailer hitched to a pickup on the apron under one sodium light.",
+     "cap": "The trailer's hitched. 2,400 miles to Havasu. You leave at dawn."
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "shot": "Inside Bay 7 at night under a fluorescent tube, an empty ski stand, the red toolbox strapped shut, the box fan switched off.",
+     "cap": "The stand is empty for the first time since November. Even the fan is packed."
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "shot": "The concrete apron outside Bay 7 at night, the royal palm black against an orange city sky, moths circling the sodium light.",
+     "cap": "Last night in Miami. Somebody will come by. Somebody always does."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "rafael_call",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "title": "Rafael Altamar",
+   "when": {
+    "met": "rafael"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "rafael",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "rafael",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "rafael",
+       "Altamar. I'm calling every privateer who finished behind the seven."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Altamar. Flat water, the seven's water. And you beat my {son:nico} on it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "rafael",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "rafael",
+       "You heard me on {his:nico} speaker, I'm sure. {He:nico} thinks I can't hear a room."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "I haven't called {him:nico}. I'm calling you. Think about why."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "rafael",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "rafael",
+       "Enjoy the rest of the season. Somebody should, from back there."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "ahead": "nico"
+       },
+       "say": [
+        [
+         "rafael",
+         "Privateers. You never know when to lose. Good night."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Call your {son:nico}, Rafael.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": -2
+     },
+     "r": "A long silence on the line. Then the opera, louder, and he's gone."
+    },
+    {
+     "t": "\"Thanks for calling, Rafael.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Manners. From a privateer. I'll tell nobody.\""
+    },
+    {
+     "t": "Hang up",
+     "tone": "cool",
+     "fx": {
+      "b": -1,
+      "t": 1
+     },
+     "r": "He doesn't call back. Rafael Altamar has never called anyone back."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "tr_boyd_fell"
+   },
+   "x": "Boyd's book fell, and the floor plan fell with it. Altamar Marine is Rafael's.",
+   "card": {
+    "pic": "showroom",
+    "lines": [
+     "The bank calls it a write-off. Rafael calls it his best day since eighty-five.",
+     "Opera on the speakers, crimson in the window. He's started lighting the cigars."
+    ]
+   }
+  },
+  {
+   "when": {
+    "side": "tr_side_boyd"
+   },
+   "x": "Boyd collected the floor plan in the spring. Altamar Marine has a new owner.",
+   "card": {
+    "pic": "showroom",
+    "lines": [
+     "The crimson's gone from the window. The new owner likes plain white hulls.",
+     "Rafael sells there on commission now. He keeps the opera on. Nobody stops him."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "nico_owned"
+   },
+   "x": "The floor plan is paid in full. Rafael never asks who paid it.",
+   "card": {
+    "pic": "showroom",
+    "lines": [
+     "He sells crimson all winter and doesn't watch a single race.",
+     "Some nights he sits in the dark showroom with the music off. He knows."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_rafael_embrace"
+   },
+   "x": "Rafael sold Altamar Marine in a week and went to Italy for the opera.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Two boarding passes for November. Nico said yes to the second one.",
+     "Home for Christmas Eve. He says the tenor in Italy was flat. He's lying."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_rafael_out"
+   },
+   "x": "Rafael sold Altamar Marine and went to Italy alone, for the opera.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "He came to Havasu anyway. Back row, no cigar. He left before the flag.",
+     "From Italy, nothing. Then an orchid pressed flat in an envelope. No note."
+    ]
+   }
+  },
+  {
+   "x": "Rafael sold Altamar Marine in a week and went to Italy for the opera.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "One boarding pass under a coffee cup. He told nobody. He told the orchids.",
+     "A juice bar stands where the showroom was. The palms are still there."
+    ]
+   }
+  }
+ ]
+}
