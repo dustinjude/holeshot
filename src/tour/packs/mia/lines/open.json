@@ -281,7 +281,7 @@
      "cost": 200
     },
     {
-     "t": "\"Bring cash. I don't do IOUs.\"",
+     "t": "\"Bring cash. I don't take markers.\"",
      "tone": "bold",
      "fx": {
       "ride": {
@@ -344,7 +344,7 @@
         "say": [
          [
           "nico",
-          "No IOUs, you said. So I'll just owe you the satisfaction. Forever."
+          "No markers, you said. So I'll just owe you the satisfaction. Forever."
          ]
         ]
        }

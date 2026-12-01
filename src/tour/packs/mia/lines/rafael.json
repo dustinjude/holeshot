@@ -796,8 +796,7 @@
    "id": "rafael_res_pod",
    "in": "mia_res_pod",
    "when": {
-    "behind": "nico",
-    "noflag": "nico_cut"
+    "behind": "nico"
    },
    "scene": [
     {
@@ -822,8 +821,7 @@
    "id": "rafael_res_back",
    "in": "mia_res_back",
    "when": {
-    "behind": "nico",
-    "noflag": "nico_cut"
+    "behind": "nico"
    },
    "scene": [
     {
