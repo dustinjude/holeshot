@@ -37,7 +37,7 @@ let W=0,H=0,DPR=1,hudBottom=84;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
 let lapSeen=0,lapStart=0,bestLap=0,rescSeen=0,landSeen=0,cpSeen=new Set();
-let stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+let stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
 let camX=0,camY=0,camA=0,zoom=.6,shake=0,gapT=0,tagA=null,tagB=null,idleS=0,revShown=-1,flowShown=-1,SK=1;
 let QUAL=2,slowT=0,ftAvg=.016,calmT=1,acc=0,padL=false,padR=false,bothT=0,lastSide=0;
 const V={ox:0,oy:0,c:1,s:0,rot:0};
@@ -209,7 +209,7 @@ function reset(){
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=wd.laps; set(el.lapN,'/'+LAPS); set(el.posN,'/'+skis.length);
   parts=[]; lapSeen=0; lapStart=0; bestLap=0; rescSeen=0; finT=0; cpSeen=new Set();
-  stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+  stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
   stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h;
   landSeen=0;
@@ -319,11 +319,14 @@ function board(rows){
     li.append(a,b,c); el.board.appendChild(li);
   });
 }
+// each cell is [label, value], with an optional third entry: a short note in red under the value
 function statCells(cells){
   el.stats.textContent=''; el.stats.hidden=!cells.length;
   for(const c of cells){
     const d=document.createElement('div'), s=document.createElement('span'), b=document.createElement('b');
-    s.textContent=c[0]; b.textContent=c[1]; d.append(s,b); el.stats.appendChild(d);
+    s.textContent=c[0]; b.textContent=c[1]; d.append(s,b);
+    if(c[2]){const n=document.createElement('small'); n.textContent=c[2]; d.appendChild(n);}
+    el.stats.appendChild(d);
   }
 }
 
@@ -346,7 +349,7 @@ function finish(){
   if(inTour) tourScore(rows.map(r=>r.ri));
   el.place.textContent=ordinal(p);
   el.resEyebrow.textContent=(inTour?'Round '+stopNo+' · Moto '+(moto+1):'Checkered flag')+' · '+site.name+(rev?' reverse':'');
-  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns],['Rivals',paceName(racePace)]]);
+  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns,stat.miss?stat.miss+' missed':''],['Rivals',paceName(racePace)]]);
   board(rows.map((r,i)=>({name:r.name,craft:r.craft,val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:inTour?'+'+PTS[i]+' pts':'',me:r.me})));
   const bk='v12.best.'+site.id+(rev?'.rev':''), best=parseFloat(load(bk)), record=!(best<=finT);
   if(record) store(bk,finT);
@@ -355,11 +358,13 @@ function finish(){
   if(riv==='auto'){
     const d=autoAdjust(p,margin);
     tip=d>.001?' The rivals will be quicker next time.':d<-.001?' The rivals will ease off a little next time.':'';
-  }else if(!inTour){
+  }else if(!inTour&&!stat.miss){
+    // after a missed buoy the tip below says why, which matters more than the rival level
     if(p===1&&margin>4&&riv!=='3') tip=' Winning easily? Pick a tougher rival level, or Auto, under More.';
     else if(p>=6&&riv!=='0') tip=' Tough field? Pick a gentler rival level, or Auto, under More.';
   }
-  if(!tip&&p>1&&stat.clean<stat.turns/2) tip=' Take the turn buoys close on the inside to build flow and carry more speed.';
+  if(!tip&&stat.miss) tip=' Go round the outside of every turn buoy, with the buoy on your inside: one left on the wrong side is a missed buoy, and costs your flow and speed.';
+  if(!tip&&p>1&&stat.clean<stat.turns/2) tip=' Take the turn buoys close, keeping each buoy on your inside, to build flow and carry more speed.';
   // prize money, and what the race took out of the ski
   const gb=build(myCraft()), prize=Math.round(PURSE[p-1]*CLASSES[gar.cls].pay*(.3+.7*racePace)*HX.purse/10)*10;
   gar.cash+=prize;
@@ -458,7 +463,7 @@ function dragReset(){
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=1; set(el.lapN,'/1'); set(el.posN,'/2');
-  parts=[]; finT=0; stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+  parts=[]; finT=0; stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
   stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h; landSeen=0;
   if(G.on) g3Skis(); else dressSkis();
@@ -669,15 +674,18 @@ function update(dt){
     if(isArc()&&mode==='race') arcadeStep(dt);
     if(mode==='race'){
       if(pl.v>stat.vmax) stat.vmax=pl.v;
-      const f=flowStep(pl,wd);
-      if(f>0){
-        stat.turns++;
-        if(f===1){
-          stat.clean++; blip(700+pl.flow*90,.07,'sine',.07); buzz(8);
-          if(pl.flow>flowShown) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
-        }
+      // Runs from the law (a getaway line) and the crate run (crates and mines sit across the lane) do not judge missed buoys.
+      const f=flowStep(pl,wd,!wd.run&&gmode!=='crates');
+      if(f>0||f===-2) stat.turns++;
+      if(f===1){
+        stat.clean++; blip(700+pl.flow*90,.07,'sine',.07); buzz(8);
+        if(pl.flow>flowShown) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
+      }else if(f===-2){
+        // a buoy left on the wrong side: flowStep has taken the flow, and the engine is held back for a while
+        stat.miss++; pl.miss=MISS_HOLD; flash('Missed buoy','bad',1100); blip(130,.35,'sawtooth',.14); buzz(30);
       }else if(f<0) blip(200,.2,'sawtooth',.1);
-      if(pl.out>0){if(pl.out<=dt*1.5) stat.off++; flash('Off course','bad',300);}
+      // off course: the call repeats while it lasts, but not over a missed buoy called in the last 1.1 s
+      if(pl.out>0){if(pl.out<=dt*1.5) stat.off++; if(!(pl.miss>MISS_HOLD-1.1)) flash('Off course','bad',300);}
       if(pl.resc!==rescSeen){rescSeen=pl.resc; flash('Back on course','',1100);}
       // a named checkpoint passed: its name and the time so far
       if(wd.cps) for(let i=0;i<wd.cps.length;i++){
