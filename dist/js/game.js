@@ -3,6 +3,28 @@
 // Course units: 260 units a second is a flat-out 84 mph.
 const DS=16, VMAX=260, MPH=79.8/VMAX, TAU=6.283185307, FRONT=10, BACK=6;
 const A0=150, TURN_MAX=1.6, GRIP=360, KLAT=12, ALIGN=1.4, IDLE=14, BRAKE=60, BRAKE_A=90, TRAIL_DT=.07, TRAIL_LIFE=2.4;
+// How far outside a turn buoy's centre a rival aims (see aiDrive). It binds where the buoy stands inside the lane or close
+// to its edge: in a corner tighter than the lane is wide (Daytona's slalom, Stormhead, Red Rock, Bayou, Pattaya, Havasu)
+// and lightly at a few corners elsewhere. Chosen on the 264-race sim set: 48 and 60 still left Daytona's rivals touching
+// a slalom buoy 0.8 to 2.8 times a race; 66 keeps every course under 0.5 with the fewest off-course episodes.
+const AI_BUOY_GAP=66;
+// The slowing a rival plans its corners with (see planThr). BRAKE is more than a ski off the throttle sheds before a
+// corner: coasting, a ski loses 27 to 50 units a second each second from 120 to 180 units a second. Planning with 40
+// makes a rival roll off earlier, so it does not arrive hot and wash out wide; it costs the winner about 2.3 s a race.
+// It is the knob to turn toward BRAKE if Pro feels too easy. The player's throttle aid still plans with BRAKE.
+const AI_BRAKE=40;
+// What contact between two skis costs (see collide). A touch closing slower than CONTACT_RUB units a second (about 6 mph)
+// is a rub and costs nothing. A harder one costs the ski that ran into the other CONTACT_TAKE of the speed it carried in,
+// never more than CONTACT_MAX of its speed, once in CONTACT_HOLD seconds. These are first guesses, to be tuned once
+// contact has been felt on a phone.
+const CONTACT_RUB=20, CONTACT_TAKE=.5, CONTACT_MAX=.3, CONTACT_HOLD=.4;
+// A turn buoy left on the wrong side, with the ski passing between it and the inside of the turn, is a missed buoy (see
+// flowStep). In a race it costs all the flow and holds the engine to MISS_LIM of its power for MISS_HOLD seconds, a little
+// harder than the hold for running off course. It is set so that a cut is slower than going round: with a 1.5 s hold at
+// half power, cutting Daytona's slalom from the rivals' line still gained up to 1.8 s a race; with 2 s at .45 every cut
+// measured loses at least 1 s. IJSBA closed course penalises a missed buoy at the flag instead; which to use, and how
+// hard, is Dustin's call.
+const MISS_HOLD=2, MISS_LIM=.45;
 // the water has height: GRAV pulls a ski that has left it back down, and a hop smaller than HOP is not worth calling one
 const GRAV=150, HOP=24, KICK=10, WAKE_T=1.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -70,10 +92,26 @@ const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1};
 const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.78},{name:'Pro',pace:1}];
 // top: straight-line speed. skill: how hard they corner. line: how far they cut to the inside of a turn.
 // ease: how much a rival well ahead of the player backs off. push: how much one behind is spurred on.
+// A rival never has more engine than the same machine would give the player at full flow. Up to about pace .69 it has
+// less than the bare machine; from there to Hard it has the same; over the last stretch to Pro it gains FLOW_TOP, what
+// five buoys of flow give the player (1.5% each, see stepSki), so a Pro rival rides as if it never dropped its flow. What
+// makes Pro harder than that is cornering: PRO_SKILL (how hard they plan their corners) and PRO_GRIP (how much more grip
+// than you), both reached at Pro. They are first guesses, to be set once Dustin has played a few Pro races on his phone.
+// Measured on Dec 1 2026 with a strong synthetic player at Pro on the same Stock-class machine, 20 races: grip .07 with
+// skill .09 gives 2 wins and 15 podiums; grip .04 with skill .15 gives 5 wins and 16; grip .02 with skill .12 gives 6
+// wins and 16. Both of the others are easier, so a harder Pro needs more of one or both.
+const FLOW_TOP=.075, PRO_SKILL=.09, PRO_GRIP=.07;
 function rivalSpec(p){
   p=clamp(p,0,1);
   const x=Math.max(0,p-.78)/.22;                                  // the last stretch of the scale, up to Pro, climbs more steeply
-  return {top:.9+.144*p+.045*x,skill:.82+.304*p+.09*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+.07*x};   // grip: at the very top of the scale they also find a little more of it than you have
+  return {top:Math.min(1,.9+.144*p)+FLOW_TOP*x,skill:.82+.304*p+PRO_SKILL*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+PRO_GRIP*x};
+}
+// The patrol skis in a run from the law keep the rivals' old scale, which has a little more engine than the player's
+// machine from about pace .69 up. The chase was tuned on it (tools/chase.mjs), so it stays as it was.
+function patrolSpec(p){
+  p=clamp(p,0,1);
+  const x=Math.max(0,p-.78)/.22;
+  return {top:.9+.144*p+.045*x,skill:.82+.304*p+.09*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+.07*x};
 }
 const SITES=[
   // A closed course in the IJSBA mould: a long run to a wide first turn, then hairpins and two buoy slaloms too wide to straight-line.
@@ -192,8 +230,9 @@ function buildCourse(site,rev){
     for(let q=-14;q<=14&&peak;q++) if(q&&Math.abs(ks[(j+q+N)%N])>=a&&(Math.abs(ks[(j+q+N)%N])>a||q<0)) peak=false;
     if(!peak) continue;
     const p=path[j], right=ks[j]>0, sg=right?1:-1, d=Math.min(p.w+8,.8/a);
-    turns.push({idx:j,right,k:a,x:p.x-p.ty*sg*d,y:p.y+p.tx*sg*d,wob:0});
-    for(let q=-9;q<=9;q++) path[(j+q+N)%N].c=sg;
+    turns.push({idx:j,right,k:a,d,x:p.x-p.ty*sg*d,y:p.y+p.tx*sg*d,wob:0});
+    // the points round a turn know which way it goes (c) and how far from the centre line its buoy stands (bd)
+    for(let q=-9;q<=9;q++){const r=path[(j+q+N)%N]; r.c=sg; r.bd=d;}
   }
 
   // terrain: every land mass is a cluster of round blobs, and none of it may reach into the lane
@@ -310,9 +349,12 @@ function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
     x:p.x-p.ty*grid,y:p.y+p.tx*grid,h:p.h,vx:0,vy:0,v:0,steer:0,thr:0,brk:0,slip:0,rough:0,lean:0,rpm:1800,
     z:0,vz:0,hw:null,hv0:0,air:0,kick:0,land:0,crook:0,lands:0,soft:0,wakeR:0,wakeCd:0,hops:0,
     top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,
+    // room: how far the pack effect (band) may lift a rival's top end, so that on a straight it is never faster than the
+    // player at full flow on the same machine. At Pro it is 0, and a rival behind catches up only by cornering harder.
+    room:me?9:Math.max(0,(1+FLOW_TOP)/lv.top-1),
     skill:me?1:lv.skill,ease:me?0:lv.ease,push:me?0:lv.push,line:me?0:lv.line,band:0,flow:0,lim:1,
     hold:me?.1:.12+Math.max(0,1.16-r.launch)*.8+Math.max(0,1-lv.skill)*.3,seed:ri*1.7,
-    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,beach:0,tn:0,tl:0,clean:true,
+    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,hc:0,beach:0,tn:0,tl:0,clean:true,ta:null,miss:0,
     laneNow:grid,laneT,dodge:0,bobble:0,sec:-1,trail:[],trailT:0};
 }
 
@@ -349,12 +391,13 @@ function gridUp(W,pr,pc,pace,pm,rm,order){
 const PATROL={full:'Harbor Patrol',hull:'#16294d',trim:'#fcfdfb'};
 const CHASE_R=100, CHASE_FILL=11, CHASE_DRAIN=6, CHASE_HIT=11, CHASE_CARGO=6, CHASE_LOST=620, CHASE_TOUCH=42, CHASE_KNOCK=.82, CHASE_COOL=2.2, CHASE_BAND=.2;
 function runGrid(W,pr,pc,pm,n,pace,cm){
-  const lv=rivalSpec(pace), k=Math.min(1,(W.path[FRONT].w-38)/147);
+  const lv=patrolSpec(pace), k=Math.min(1,(W.path[FRONT].w-38)/147);
   W.skis=[]; W.t=0; W.go=false;
   W.pl=makeSki(pr,pc,true,W.path[FRONT],0,0,FRONT,lv,pm); W.skis.push(W.pl);
   for(let i=0;i<n;i++){
     const ri=(pr+1+i)%RACERS.length, s=makeSki(ri,(ri*2+1)%CRAFTS.length,false,W.path[BACK],(i%2?56:-56)*k*(1+(i>>1)*.8),0,BACK,lv,cm);
-    Object.assign(s,PATROL,{name:'Patrol '+(i+1),num:i+1,hunt:true,cop:true,hit:0,hold:2.5+3.5*i,cool:0,push:.02+.06*pace,ease:.3,line:.3});
+    // room 9: a patrol ski's pack effect (up to CHASE_BAND) lifts its speed without the rivals' cap
+    Object.assign(s,PATROL,{name:'Patrol '+(i+1),num:i+1,hunt:true,cop:true,room:9,hit:0,hold:2.5+3.5*i,cool:0,push:.02+.06*pace,ease:.3,line:.3});
     W.skis.push(s);
   }
   W.run={bust:0,cargo:100,near:0,dist:1e9,ah:0,sd:0,clear:0,hits:0,lands:W.pl.lands,last:2.5+3.5*Math.max(0,n-1)};
@@ -424,8 +467,9 @@ function stepSki(s,dt,env){
   s.h+=w*dt;
   c=Math.cos(s.h); sn=Math.sin(s.h);
   let fwd=s.vx*c+s.vy*sn; lat=-s.vx*sn+s.vy*c;
-  // flow and the pack effect lift the top end a little; rough water and leaving the lane pull it down
-  const lift=1+.015*s.flow+s.band, top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
+  // flow and the pack effect lift the top end a little, the pack effect only as far as the ski's room; rough water and
+  // leaving the lane pull it down
+  const lift=1+.015*s.flow+Math.min(s.band,s.room), top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
   if(flying) fwd-=fwd*.05*dt;                                   // nothing drives a hull that is out of the water
   else if(fwd<vt){
     const u=fwd/top, a=A0*s.acc*lift*(fwd<s.top*.5?s.launch:1)*s.thr*(1-.25*r)*(1-u*u);
@@ -450,15 +494,15 @@ function stepSki(s,dt,env){
   s.rpm+=(rt-s.rpm)*Math.min(1,dt*7);
 }
 
-// throttle a rider can hold now and still make the turns coming up
-function planThr(s,path,N,i0,skill){
+// throttle a rider can hold now and still make the turns coming up, planning to slow at dec before each
+function planThr(s,path,N,i0,skill,dec=BRAKE){
   const aLat=GRIP*s.turn*.7*skill, yaw=TURN_MAX*s.turn*.78, n=Math.min(64,10+Math.floor(s.v/5));
   let allow=1e12;
   for(let k=1;k<=n;k++){
     const kk=Math.abs(path[(i0+k)%N].k);
     if(kk<2e-4) continue;
     // the speed a corner can be taken at is set by grip, and in the tightest ones by how fast the hull can be turned
-    const vy=yaw/kk, a2=Math.min(aLat/kk,vy*vy)+2*BRAKE*k*DS;
+    const vy=yaw/kk, a2=Math.min(aLat/kk,vy*vy)+2*dec*k*DS;
     if(a2<allow) allow=a2;
   }
   return clamp((Math.sqrt(allow)-s.v)/30+.6,0,1);
@@ -478,7 +522,7 @@ function track(s,W){
 }
 function rescue(s,W){
   const p=W.path[s.idx];
-  s.x=p.x; s.y=p.y; s.h=p.h; s.vx=p.tx*70; s.vy=p.ty*70; s.v=70; s.steer=0; s.hw=null; s.air=0; s.vz=0; s.kick=0; s.off=0; s.out=0; s.wrong=0; s.stuck=0; s.trail.length=0; s.resc++;
+  s.x=p.x; s.y=p.y; s.h=p.h; s.vx=p.tx*70; s.vy=p.ty*70; s.v=70; s.steer=0; s.hw=null; s.air=0; s.vz=0; s.kick=0; s.off=0; s.out=0; s.wrong=0; s.stuck=0; s.trail.length=0; s.ta=null; s.resc++;
 }
 
 // What the player's thumbs ask for, turned into bars, throttle and brake.
@@ -508,17 +552,31 @@ function playerDrive(s,W,dt,inp,cfg){
 }
 
 // Flow: take a turn buoy on its inside half without having left the lane and the ski carries a little more speed.
-// Five steps, all lost by running off course. Returns 1 for a clean buoy, 2 for one passed wide, -1 when flow is lost.
-function flowStep(s,W){
+// Five steps, all lost by running off course. A buoy is judged where the ski crosses the line through it, square to the
+// course: the inside half of the lane is clean, nearer the outside is wide, and between the buoy and the inside of the turn
+// is a missed buoy, which loses all the flow. In a corner tighter than the lane is wide the buoy stands inside the lane, so
+// the lane alone does not stop a cut there. The crossing is found from one step to the next (s.ta keeps how far past the
+// buoy the ski was), because at a tight apex the ski's place along the course can jump several points in one step. A ski
+// that never crosses the line near the buoy (a rescue, or a line far outside it) is judged as wide once it is 24 points past.
+// miss false (runs from the law and the crate run, where the line is not a racing line) judges a pass on the buoy's
+// inside as wide: no flow for it, and no penalty.
+// Returns 1 for a clean buoy, 2 for one passed wide, -1 when flow is lost off course, -2 for a missed buoy.
+function flowStep(s,W,miss=true){
   const T=W.turns, N=W.N;
   if(!T.length) return 0;
   let lost=0;
   if(s.out>0){s.clean=false; if(s.flow){s.flow=0; lost=-1;}}
-  const t=T[s.tn%T.length];
-  if(s.lap*N+s.idx<s.tl*N+t.idx) return lost;
-  const clean=s.clean&&(t.right?1:-1)*s.off/W.path[t.idx].w>.25;
+  const t=T[s.tn%T.length], p=W.path[t.idx], sg=t.right?1:-1;
+  // along: how far past the buoy the ski is, along the course there; lat: how far across the lane from its centre line
+  const along=(s.x-t.x)*p.tx+(s.y-t.y)*p.ty, lat=-(s.x-p.x)*p.ty+(s.y-p.y)*p.tx;
+  const near=Math.abs(along)<160&&Math.abs(lat)<p.w+60, crossed=near&&s.ta!=null&&s.ta<0&&along>=0;
+  s.ta=near?along:null;
+  if(!crossed&&s.lap*N+s.idx<s.tl*N+t.idx+24) return lost;
+  s.ta=null; s.tn++; if(s.tn%T.length===0) s.tl++;
+  const was=s.clean; s.clean=true;
+  if(crossed&&sg*lat>t.d){if(!miss) return lost||2; s.flow=0; return -2;}
+  const clean=crossed&&was&&sg*lat/p.w>.25;
   if(clean&&s.flow<5) s.flow++;
-  s.clean=true; s.tn++; if(s.tn%T.length===0) s.tl++;
   return lost||(clean?1:2);
 }
 
@@ -538,12 +596,22 @@ function aiDrive(s,W,dt){
   const look=4+Math.floor(s.v/22), t=path[(s.idx+look)%N], lm=Math.min(t.w,path[s.idx].w,path[(s.idx+look+8)%N].w)-62, tc=path[(s.idx+look+10)%N].c*s.line;
   s.laneNow+=(s.laneT*lm/(W.site.lane-62)*(1-.7*Math.abs(tc))+tc*lm*.8-s.laneNow)*Math.min(1,dt*(tc?1.8:.7));
   let ln=clamp(s.laneNow+s.dodge,-lm,lm);
+  // A rival keeps its aim at least AI_BUOY_GAP outside a turn buoy. In a corner tighter than the lane is wide the buoy
+  // stands inside the lane, and an inside line would run through it or round its wrong side. Two points are checked: the
+  // one ahead that sets the line into the turn, and one just ahead of the ski, so the aim stays outside while the ski
+  // passes the buoy (aiming at a point ahead cuts the corner, and that is where rivals were hitting it). Runs from the law
+  // (W.run: the patrol skis, and the player's ski when a test drives it) keep their old lines, so the chase is as tuned.
+  if(!W.run) for(const q of [2,look+10]){
+    const tq=path[(s.idx+q)%N];
+    if(tq.c&&tq.bd!=null){const li=tq.bd-AI_BUOY_GAP; ln=tq.c>0?Math.min(ln,li):Math.max(ln,-li);}
+  }
   // A patrol ski hunts: once it is near the player along the course it comes across the lane to where they are and sits on them.
   const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx):0;
   if(s.hunt&&hg>-6&&hg<14) ln=clamp(W.pl.off,-lm-24,lm+24);
   const want=Math.atan2(t.y+t.tx*ln-s.y,t.x-t.ty*ln-s.x), tg=clamp(angDiff(want,s.h)*2.6,-1,1);
   s.steer+=clamp(tg-s.steer,-9*dt,9*dt);
-  s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)));          // a rival chasing the player corners harder, as well as running a touch faster
+  // a rival chasing the player corners harder, as well as running a touch faster. Runs from the law plan with BRAKE, as before.
+  s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)),W.run?BRAKE:AI_BRAKE);
   // one that has got ahead waits for the player to come to it, and one alongside holds their speed
   if(s.hunt){if(s.cool>0){s.cool-=dt; s.thr=Math.min(s.thr,.3);} else if(hg<-8) s.thr=Math.min(s.thr,.2);}
   // the odd lazy moment
@@ -569,28 +637,48 @@ function glance(s,nx,ny){
 function collide(W,dt){
   const skis=W.skis, drag=Math.exp(-.4*dt);
   for(let i=0;i<skis.length;i++) for(let j=i+1;j<skis.length;j++){
-    // skis rub and part: nobody is stopped by a touch
+    // Two skis closer than 34 units have touched. The ski that ran into the other pays for it: it is the one put back,
+    // so the ski it hit is not towed along, and a hit (not a rub) costs it some of the speed it carried in.
     const a=skis[i], b=skis[j], dx=b.x-a.x, dy=b.y-a.y, d2=dx*dx+dy*dy;
     if(d2<1156&&d2>1e-4){
-      const d=Math.sqrt(d2), u=(34-d)/2/d;
-      a.x-=dx*u; a.y-=dy*u; b.x+=dx*u; b.y+=dy*u;
-      const rv=((b.vx-a.vx)*dx+(b.vy-a.vy)*dy)/d;
-      if(rv<-50&&a.bump<=0&&b.bump<=0) a.bump=b.bump=.25;
+      const d=Math.sqrt(d2), nx=dx/d, ny=dy/d, an=a.vx*nx+a.vy*ny, bn=b.vx*nx+b.vy*ny, rv=bn-an;
+      // ca and cb are the speed each ski carries into the other along the line between them. A patrol ski is shoved
+      // evenly and costs nothing here, as before: the chase has its own ram in chaseStep.
+      const law=a.cop||b.cop, ca=law?0:Math.max(0,an-Math.max(bn,0)), cb=law?0:Math.max(0,Math.min(an,0)-bn), cs=ca+cb;
+      const wa=cs>1?ca/cs:.5, ov=34-d;
+      a.x-=nx*ov*wa; a.y-=ny*ov*wa; b.x+=nx*ov*(1-wa); b.y+=ny*ov*(1-wa);
+      // Once per touch: skis pinned together in a pile-up would otherwise be stripped of speed on every step.
+      if(rv<-CONTACT_RUB&&a.hc<=0&&b.hc<=0){
+        const ja=Math.min(CONTACT_TAKE*ca,CONTACT_MAX*a.v), jb=Math.min(CONTACT_TAKE*cb,CONTACT_MAX*b.v);
+        a.vx-=ja*nx; a.vy-=ja*ny; b.vx+=jb*nx; b.vy+=jb*ny; a.hc=b.hc=CONTACT_HOLD;
+      }
+      // A hard hit shakes the player's camera and thuds, as a buoy or a bank does: shell.js acts on a bump over .27.
+      if(rv<-50&&a.bump<=0&&b.bump<=0) a.bump=b.bump=.3;
     }
   }
   for(const s of skis){
     for(const g of W.turns){
       const dx=s.x-g.x, dy=s.y-g.y, d2=dx*dx+dy*dy;
       if(d2<576&&d2>1e-4){
-        // a turn buoy gives way: the ski slips round it, and the speed that was going into it is partly lost
+        g.wob=1;
+        // A ski already against a bank rides over the buoy: held between the two, it would be pushed back and forth
+        // and pumped faster on every step.
+        if(s.beach>0) continue;
+        // A turn buoy gives way: the ski slips round it, never faster than it came in, and it loses more the squarer it hits.
+        // Without the cap, the push along the buoy would add speed on a glancing touch.
         const d=Math.sqrt(d2), nx=dx/d, ny=dy/d, vn=s.vx*nx+s.vy*ny;
-        s.x=g.x+nx*24; s.y=g.y+ny*24; g.wob=1;
+        s.x=g.x+nx*24; s.y=g.y+ny*24;
         if(vn<0){
+          const cap=Math.max(0,Math.hypot(s.vx,s.vy)+.3*vn);
           let tx=-ny, ty=nx;
           if(Math.cos(s.h)*tx+Math.sin(s.h)*ty<0){tx=-tx; ty=-ty;}
           s.vx+=-vn*(nx+.7*tx); s.vy+=-vn*(ny+.7*ty);
+          const v1=Math.hypot(s.vx,s.vy); if(v1>cap&&v1>0){s.vx*=cap/v1; s.vy*=cap/v1;}
           if(vn<-70) s.bump=.3;
         }
+        // As at a bank, the bow is pushed round to run along the buoy instead of into it, so a ski held into one slides off.
+        const ch=Math.cos(s.h), sh=Math.sin(s.h);
+        if(ch*nx+sh*ny<0){let tx=-ny, ty=nx; if(ch*tx+sh*ty<0){tx=-tx; ty=-ty;} s.h+=angDiff(Math.atan2(ty,tx),s.h)*Math.min(1,dt*14);}
       }
     }
     for(const b of W.land){
@@ -612,6 +700,7 @@ function collide(W,dt){
       }
     }
     if(s.bump>0) s.bump-=dt;
+    if(s.hc>0) s.hc-=dt;
     if(s.beach>0) s.beach-=dt;
   }
 }
@@ -656,6 +745,8 @@ function simStep(W,dt){
     // outside the lane the engine is held back until the ski is on course again
     const over=Math.abs(s.off)-W.path[s.idx].w;
     s.lim=over>0?1-.5*Math.min(1,over/50):1;
+    // after a missed buoy the engine is held back the same way for a while (shell.js sets s.miss from flowStep's -2)
+    if(s.miss>0){s.miss-=dt; s.lim=Math.min(s.lim,MISS_LIM);}
     stepSki(s,dt,W.env);
     if(!go) continue;
     if(s.fin==null&&s.lap>=W.laps) s.fin=t;
@@ -743,6 +834,26 @@ function dragStep(W,dt,launch,tap,rnd){
     while(s.trail.length&&W.t-s.trail[2]>TRAIL_LIFE) s.trail.splice(0,3);
   }
 }
+
+// The on-water guide (rider aids) shows a racing line, not the lane centre. A buoy only counts as clean, and builds flow,
+// when it is taken in the inside quarter of the lane (flowStep), so the guide bends to the inside of every turn buoy.
+// guideLine gives the guide's sideways offset at each path point, on the same axis as s.off (positive is the ski's right).
+// Each turn adds a cos-squared bell GUIDE_SPAN path points each side of its buoy, peaking at GUIDE_PEAK of the half-width
+// on the inside but never nearer the buoy than GUIDE_CLEAR. The bells are added, not the larger one kept, so where a left
+// and a right turn come close the line weaves smoothly instead of stepping sideways. The sum is held to GUIDE_MAX of the
+// half-width. The peak stays at half the lane so the line keeps out of the zone where the steering aid starts to push back
+// (playerDrive eases the ski back past half the lane). It is drawn only: no physics or AI reads it, and the sim never calls
+// it. The shape, an inside line with no wide entry, is a first cut for Dustin to judge on his phone.
+const GUIDE_PEAK=.5, GUIDE_CLEAR=30, GUIDE_SPAN=24, GUIDE_MAX=.6;
+function guideLine(path,turns,N){
+  const g=new Float32Array(N);
+  for(const t of turns){
+    const p=path[t.idx], sg=t.right?1:-1, bo=sg*(-(t.x-p.x)*p.ty+(t.y-p.y)*p.tx), pk=Math.max(0,Math.min(GUIDE_PEAK*p.w,bo-GUIDE_CLEAR));
+    for(let q=-GUIDE_SPAN;q<=GUIDE_SPAN;q++){const c=Math.cos(Math.PI/2*q/GUIDE_SPAN); g[(t.idx+q+N)%N]+=sg*pk*c*c;}
+  }
+  for(let j=0;j<N;j++){const m=GUIDE_MAX*path[j].w; g[j]=clamp(g[j],-m,m);}
+  return g;
+}
 //</core>
 
 const $=id=>document.getElementById(id);
@@ -765,9 +876,13 @@ const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
   ['aids','Rider aids',[['on','On'],['off','Off']]],
   ['sound','Sound',[['off','Off'],['on','On']]]];
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'off'};
+// Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
+const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
+// The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
+// back, for the same rider, and shows a change of more than GAP_TREND seconds.
+const GAP_HIST=12, GAP_TREND=.2;
 const calm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const finePtr=!!(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches);
 
@@ -779,11 +894,14 @@ let tab='r', gmode='single', resAction=null, quitArm=false;
 const RIV=['auto','0','1','2','3'];
 let riv='3', autoPace=.5, racePace=.5;
 let tour={round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:0,c:0};
-let W=0,H=0,DPR=1,hudBottom=84;
+let W=0,H=0,DPR=1,hudBottom=84,safeB=0;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
 let lapSeen=0,lapStart=0,bestLap=0,rescSeen=0,landSeen=0,cpSeen=new Set();
-let stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+// the race clock at each of the player's lap crossings and named checkpoints, the last lap's time, the course record this race
+// is measured against (none in item races, crates, runs or drag), and the last three seconds of gap readings
+let splits=[],cpT=[],lastLap=0,rec=null,gapH=[];
+let stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
 let camX=0,camY=0,camA=0,zoom=.6,shake=0,gapT=0,tagA=null,tagB=null,idleS=0,revShown=-1,flowShown=-1,SK=1;
 let QUAL=2,slowT=0,ftAvg=.016,calmT=1,acc=0,padL=false,padR=false,bothT=0,lastSide=0;
 const V={ox:0,oy:0,c:1,s:0,rot:0};
@@ -795,14 +913,17 @@ function store(k,v){try{localStorage.setItem(KEY+k,String(v));}catch(e){}}
 function load(k){try{return localStorage.getItem(KEY+k);}catch(e){return null;}}
 // "1 lap", "3 laps"
 function lapsTxt(n){return n+(n===1?' lap':' laps');}
-function fmt(t){const m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':'')+s.toFixed(1);}
+// a time as m:ss.s, rounded to the tenth first so that 59.96 s reads 1:00.0, not 0:60.0, and 9.96 s reads 0:10.0, not 0:010.0
+function fmt(t){const r=Math.round(t*10)/10, m=Math.floor(r/60), s=r-m*60; return m+':'+(s<10?'0':'')+s.toFixed(1);}
 function set(e,s){if(e._t!==s){e._t=s;e.textContent=s;}}
 function ordinal(p){return p+(p===1?'st':p===2?'nd':p===3?'rd':'th');}
 function lum(hex){const n=parseInt(hex.slice(1),16); return (.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255;}
 function buzz(ms){try{if(navigator.vibrate) navigator.vibrate(ms);}catch(e){}}
-function flash(text,cls,ms){
+function flash(text,cls,ms,sub){
   set(el.flash,text);
   const c='flash on'+(cls?' '+cls:''); if(el.flash.className!==c) el.flash.className=c;
+  // an optional smaller second line, such as how far ahead of or behind the record a lap crossing is
+  if(sub){if(el.flash.dataset.d!==sub) el.flash.dataset.d=sub;}else if('d' in el.flash.dataset) delete el.flash.dataset.d;
   flashUntil=clock+(ms||1400)/1000;
 }
 // The ski sits low on the screen with about three and a half seconds of water in view ahead of it at full speed.
@@ -944,6 +1065,8 @@ function loadSite(i,rv){
 }
 function reset(){
   cele=null; conf=[];
+  // the gap readouts lose their trend colour: the drag and run readouts write the same two spans
+  el.gapA.className=el.gapB.className='';
   if(gmode==='drag'){dragReset(); return;}
   // moto 2 of a tour weekend lines up in the order moto 1 finished
   const order=gmode==='tour'&&tour.round%2===1&&Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
@@ -951,12 +1074,16 @@ function reset(){
   if(gmode==='run'){const q=HX.run; wd.laps=q.laps||1; pl=runGrid(wd,sel.r,sel.c,playerMod(),q.cops,q.pace,garageMod(PARTS.map(()=>q.level|0),null,null)); runBegin();}
   else pl=gridUp(wd,sel.r,sel.c,racePace,playerMod(),rivalMod(),order);
   skis=wd.skis; ais=skis.filter(s=>!s.me);
+  for(const s of skis) stampInit(s);
+  // where the start is the player's reaction, the rivals react like people too (see BAND_WIN). Patrol skis are never here.
+  if(reactStart()) for(const s of ais) s.hold+=RIV_REACT+(Math.random()*2-1)*RIV_JIT;
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=wd.laps; set(el.lapN,'/'+LAPS); set(el.posN,'/'+skis.length);
   parts=[]; lapSeen=0; lapStart=0; bestLap=0; rescSeen=0; finT=0; cpSeen=new Set();
-  stat={vmax:0,clean:0,turns:0,off:0,rough:0};
-  stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
+  splits=[]; cpT=[]; lastLap=0; gapH=[]; rec=recKeep()?recLoad(site.id,rev):null;
+  stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
+  stick=null; ptrs.clear(); ST.id=null; tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h;
   landSeen=0;
   if(G.on) g3Skis(); else dressSkis();
@@ -1018,9 +1145,12 @@ function stage(){
 }
 
 function hintText(){
-  const air=' Off a wave, land with the bars straight.';
-  if(finePtr) return 'Left and right arrows steer. The throttle is automatic. Down arrow brakes.'+air;
-  return (opt.ctrl==='hold'?'Hold the left or right side of the screen to steer. Hold both sides to brake.'
+  // where the start is the player's, how to start comes first, in place of the line about landings, to keep the banner short
+  const rs=reactStart(), air=rs?'':' Off a wave, land with the bars straight.';
+  if(finePtr) return (rs?'Press the up arrow the moment the band drops. Press it after the 1 card and before the band and you\'re held. ':'')+
+    'Left and right arrows steer. The throttle is automatic. Down arrow brakes.'+air;
+  return (rs?'Tap the moment the band drops. Tap after the 1 card and before the band and you\'re held. ':'')+
+    (opt.ctrl==='hold'?'Hold the left or right side of the screen to steer. Hold both sides to brake.'
     :'Slide your thumb left or right to steer. A second thumb brakes.')+air;
 }
 function startCountdown(){
@@ -1028,6 +1158,10 @@ function startCountdown(){
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
+  // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
+  const fi=TURNS.findIndex(t=>t.idx>FRONT);
+  Object.assign(ST,{band:reactStart()?1.8+BAND_WIN[0]+Math.random()*(BAND_WIN[1]-BAND_WIN[0]):3,taps1:taps,tapsB:taps,go:false,jump:false,late:false,
+    react:null,turn1:null,at:TURNS.length?(fi>=0?TURNS[fi].idx:N+TURNS[0].idx):0,id:null});
   setLive(true);
   const what=gmode==='tour'?'Round '+(tStop()+1)+' · Moto '+(tour.round%2+1)+' · ':gmode==='items'?'Item race · ':gmode==='crates'?'Crate run · ':'';
   el.banT.textContent=what+site.name+(rev?' reverse':'')+' · '+lapsTxt(LAPS);
@@ -1035,7 +1169,7 @@ function startCountdown(){
   if(gmode==='crates') el.banT.textContent=what+site.name;
   if(gmode==='run'){el.banT.textContent=(HX.run.name||'Run')+' · '+site.name; el.banH.textContent=(HX.run.type==='chase'?'Get round the lap without letting them pin you. ':'Get the load round the lap. Every ram and every bad landing costs some of it. ')+'The gauge fills while a patrol ski is on you, fastest when you are slow.';}
   el.banner.hidden=false;
-  audioInit();
+  audioInit(); audioWake();
 }
 function backToSetup(){
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
@@ -1043,14 +1177,58 @@ function backToSetup(){
 }
 function pauseGame(){
   if(paused||(mode!=='race'&&mode!=='count')) return;
-  paused=true; stick=null; ptrs.clear(); el.pause.hidden=false; audioFrame();
+  paused=true; stick=null; ptrs.clear(); ST.id=null; el.pause.hidden=false; audioFrame();
 }
-function resumeGame(){paused=false; el.pause.hidden=true;}
+// Touches made while paused are not a jump or a launch: only fresh taps after the resume count.
+// Resume is a tap, so it also brings back sound that the phone stopped while the race was paused.
+function resumeGame(){paused=false; el.pause.hidden=true; ST.taps1=ST.tapsB=taps; audioWake();}
 
 function place(){
   const me=pl.lap*N+pl.idx; let p=1;
   for(const a of ais) if(a.fin!=null?(pl.fin==null||a.fin<pl.fin):(pl.fin==null&&a.lap*N+a.idx>me)) p++;
   return p;
+}
+
+// ---------- timing ----------
+// Every ski keeps the race clock at which it reached each course point on its latest lap (tp), and its finished lap times (lt).
+function stampInit(s){s.tp=new Float32Array(N).fill(-1); s.pg=s.lap*N+s.idx; s.ln=s.lap; s.l0=0; s.lt=[];}
+// After each step of a race. track() can skip several course points in one step, so every point between the furthest one
+// reached before and the one reached now gets this step's time. A ski that has finished keeps its stamps from the race.
+function stampSkis(){
+  const t=wd.t;
+  for(const s of skis){
+    if(!s.tp||s.ln>=LAPS) continue;
+    const g=s.lap*N+s.idx;
+    if(g>s.pg){for(let k=s.pg+1;k<=g;k++) s.tp[((k%N)+N)%N]=t; s.pg=g;}
+    if(s.lap>s.ln){s.lt.push(t-s.l0); s.l0=t; s.ln=s.lap;}
+  }
+}
+// The interval between a rider in front and one behind, d course points apart: how long ago the one in front was where the
+// other is now. Until the one in front has a stamp there (a rider who started ahead on the grid), it is the distance over the
+// player's speed. ok says it came from the stamps. A lap or more apart has no interval: null. A stamp made this very step can
+// round up a hair past the race clock in the Float32Array, so the interval is held at zero or more, never shown as '-0.0'.
+function interval(front,back,d,sp){
+  if(d>=N) return null;
+  const st=front.tp?front.tp[back.idx]:-1;
+  return st>=0?{v:Math.max(0,wd.t-st),ok:true}:{v:Math.max(0,d)*DS/sp,ok:false};
+}
+// The record for a course, a direction and a class, kept as {t, lap, sp, cp, d}: the best race time, the best lap seen in any
+// counted race, the race clock at each lap crossing and named checkpoint of the best race, and when it was set. Only plain races
+// and tour motos count: item races lift top speed, and crates, runs and drag are not races round the course. PKEY keeps the
+// city's records apart from free play's, as it does the garage.
+function recKeep(){return gmode==='single'||gmode==='tour';}
+function recKey(id,r){return PKEY('rec1.'+id+'.'+(r?'r':'f')+'.'+gar.cls);}
+function recLoad(id,r){
+  try{
+    const o=JSON.parse(load(recKey(id,r))), arr=a=>Array.isArray(a)?a.map(Number):[];
+    return o&&o.t>0?{t:+o.t,lap:o.lap>0?+o.lap:0,sp:arr(o.sp),cp:arr(o.cp),d:+o.d||0}:null;
+  }catch(e){return null;}
+}
+// how far ahead (-) or behind (+) of the same split of the record race a crossing is, for the second line of its flash. It is
+// rounded to the tenth first, so a crossing level with the record reads '0.0' rather than '-0.0' or '+0.0', and is not marked bad.
+function recDelta(arr,i,t){
+  const r=arr&&arr[i]; if(!(r>0)) return {txt:'',cls:''};
+  const d=Math.round((t-r)*10)/10; return {txt:(d<0?'-':d>0?'+':'')+Math.abs(d).toFixed(1),cls:d>0?'bad':''};
 }
 
 function board(rows){
@@ -1065,11 +1243,14 @@ function board(rows){
     li.append(a,b,c); el.board.appendChild(li);
   });
 }
+// each cell is [label, value], with an optional third entry: a short note in red under the value
 function statCells(cells){
   el.stats.textContent=''; el.stats.hidden=!cells.length;
   for(const c of cells){
     const d=document.createElement('div'), s=document.createElement('span'), b=document.createElement('b');
-    s.textContent=c[0]; b.textContent=c[1]; d.append(s,b); el.stats.appendChild(d);
+    s.textContent=c[0]; b.textContent=c[1]; d.append(s,b);
+    if(c[2]){const n=document.createElement('small'); n.textContent=c[2]; d.appendChild(n);}
+    el.stats.appendChild(d);
   }
 }
 
@@ -1078,7 +1259,9 @@ function finish(){
   if(gmode==='run'){runFinish('made'); return;}
   mode='done'; finT=pl.fin; setLive(false);
   pl.ai=true; pl.skill=.8; pl.laneT=0;                        // the rider cruises on round while the results are up
-  flash('Checkered flag','',1000);
+  // the last lap's time, and the finish against the record race's
+  const df=recDelta(rec&&rec.sp,LAPS-1,finT);
+  flash('Checkered flag'+(LAPS>1&&lastLap>0?' · '+fmt(lastLap):''),df.cls,1000,df.txt);
   blip(660,.5,'square',.12);
   const rows=[{ri:pl.ri,name:pl.full+' (you)',craft:pl.craft,t:finT,me:true}];
   for(const a of ais){
@@ -1092,27 +1275,45 @@ function finish(){
   if(inTour) tourScore(rows.map(r=>r.ri));
   el.place.textContent=ordinal(p);
   el.resEyebrow.textContent=(inTour?'Round '+stopNo+' · Moto '+(moto+1):'Checkered flag')+' · '+site.name+(rev?' reverse':'');
-  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns],['Rivals',paceName(racePace)]]);
+  // Where the start was the player's, its cell takes the place of the rivals' level, which moves to the summary with turn 1.
+  const rs=reactStart();
+  statCells([['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns,stat.miss?stat.miss+' missed':''],rs?['Start',startText()]:['Rivals',paceName(racePace)]]);
   board(rows.map((r,i)=>({name:r.name,craft:r.craft,val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:inTour?'+'+PTS[i]+' pts':'',me:r.me})));
-  const bk='v12.best.'+site.id+(rev?'.rev':''), best=parseFloat(load(bk)), record=!(best<=finT);
-  if(record) store(bk,finT);
+  // The record: a faster counted race replaces it with its splits, and the best lap is kept from any counted race.
+  const keep=recKeep(), record=keep&&!(rec&&rec.t<=finT);
+  if(keep){
+    const r3=v=>Math.round(v*1000)/1000, lap=Math.min(rec&&rec.lap>0?rec.lap:Infinity,bestLap>0?bestLap:Infinity), lapK=lap<Infinity?r3(lap):0;
+    if(record) store(recKey(site.id,rev),JSON.stringify({t:r3(finT),lap:lapK,sp:splits.map(r3),cp:cpT.map(r3),d:Date.now()}));
+    else if(lapK&&lapK<rec.lap) store(recKey(site.id,rev),JSON.stringify(Object.assign({},rec,{lap:lapK})));
+  }
+  const recTxt=!keep||!rec?'':record?' New personal best here.':' Best here '+fmt(rec.t)+' (+'+(finT-rec.t).toFixed(1)+').';
+  // every lap of the player's race, and the fastest lap anyone finished; a one-lap race has only the race time
+  let fl=null;
+  for(const s of skis) for(const v of s.lt||[]) if(!fl||v<fl.t) fl={s,t:v};
+  const laps=LAPS>1&&pl.lt&&pl.lt.length?' Laps '+pl.lt.map(fmt).join(' · ')+'.'+(fl?' Fastest lap: '+fl.s.name+(fl.s===pl?' (you)':'')+' '+fmt(fl.t)+'.':''):'';
   let tip='';
   const margin=p===1?rows[1].t-win:win-finT;
   if(riv==='auto'){
     const d=autoAdjust(p,margin);
     tip=d>.001?' The rivals will be quicker next time.':d<-.001?' The rivals will ease off a little next time.':'';
-  }else if(!inTour){
+  }else if(!inTour&&!stat.miss){
+    // after a missed buoy the tip below says why, which matters more than the rival level
     if(p===1&&margin>4&&riv!=='3') tip=' Winning easily? Pick a tougher rival level, or Auto, under More.';
     else if(p>=6&&riv!=='0') tip=' Tough field? Pick a gentler rival level, or Auto, under More.';
   }
-  if(!tip&&p>1&&stat.clean<stat.turns/2) tip=' Take the turn buoys close on the inside to build flow and carry more speed.';
+  if(!tip&&stat.miss) tip=' Go round the outside of every turn buoy, with the buoy on your inside: one left on the wrong side is a missed buoy, and costs your flow and speed.';
+  if(rs&&!tip&&ST.jump) tip=' Wait for the band: a tap after the 1 card and before it holds you on the line.';
+  else if(rs&&!tip&&ST.late) tip=' Tap the moment the band drops: wait for the ski and it leaves late.';
+  if(!tip&&p>1&&stat.clean<stat.turns/2) tip=' Take the turn buoys close, keeping each buoy on your inside, to build flow and carry more speed.';
   // prize money, and what the race took out of the ski
   const gb=build(myCraft()), prize=Math.round(PURSE[p-1]*CLASSES[gar.cls].pay*(.3+.7*racePace)*HX.purse/10)*10;
   gar.cash+=prize;
   gb.w[0]=Math.max(0,gb.w[0]-(4+.2*stat.rough)); gb.w[1]=Math.max(0,gb.w[1]-(3+1.5*gb.p[3])); gb.w[2]=Math.max(0,gb.w[2]-(3+1.2*stat.off+.1*stat.rough));
   saveGar();
   const tired=Math.min(gb.w[0],gb.w[1],gb.w[2])<60?' Your ski needs work: see the Garage.':'';
-  el.sum.textContent='Your time '+fmt(finT)+'. Prize '+money(prize)+'.'+(record&&best>0?' New personal best here.':'')+tired+tip;
+  const lvl=paceName(racePace)+' rivals', into=!rs?'':ST.turn1===1?' You took the holeshot against '+lvl+'.':
+    ST.turn1!=null?' You were '+ordinal(ST.turn1)+' into turn 1 against '+lvl+'.':' Rivals: '+paceName(racePace)+'.';
+  el.sum.textContent='Your time '+fmt(finT)+'.'+recTxt+laps+' Prize '+money(prize)+'.'+into+tired+tip;
   el.podBtn.hidden=inTour;
   if(inTour){el.again.textContent=moto?'Weekend overall':'Weekend standings'; resAction=showWeekend; el.swap.hidden=true;}
   else if(HX.on){el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
@@ -1204,8 +1405,11 @@ function dragReset(){
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=1; set(el.lapN,'/1'); set(el.posN,'/2');
-  parts=[]; finT=0; stat={vmax:0,clean:0,turns:0,off:0,rough:0};
+  parts=[]; finT=0; stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
   stick=null; ptrs.clear(); tagA=tagB=null; gapT=0;
+  // The drag readout is plain. A race retired from the pause plate in the city can leave a trend colour on the shared span,
+  // and a drag run reaches here without going through reset().
+  el.gapA.className=el.gapB.className='';
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h; landSeen=0;
   if(G.on) g3Skis(); else dressSkis();
 }
@@ -1219,7 +1423,7 @@ function startDrag(){
   el.banT.textContent=(HX.on?'Grudge run':ROUNDS[ladder.round])+' · you vs '+ais[0].name;
   el.banH.textContent=(finePtr?'Press the up arrow or space':'Tap anywhere')+' on the green: the ambers come four tenths before it. Then tap each green trim light the instant it comes on.';
   el.banner.hidden=false;
-  audioInit();
+  audioInit(); audioWake();
 }
 function dragUpdate(dt){
   dg.tt+=dt;
@@ -1353,6 +1557,18 @@ let objs=[], arc=null;
 const isArc=()=>gmode==='items'||gmode==='crates';
 function lanePt(j,o){const p=PATH[((j%N)+N)%N]; return {x:p.x-p.ty*o,y:p.y+p.tx*o,p};}
 function addObj(t,j,o,extra){const q=lanePt(j,o), ob=Object.assign({t,x:q.x,y:q.y,j:((j%N)+N)%N,o,h:0,alive:true,resp:0,rot:hash(j,o|0,5)*TAU},extra||{}); objs.push(ob); return ob;}
+// True where a spot in the lane lies between a turn buoy and the inside of the turn, close to the line through the buoy.
+// A ski could only take something there by passing the buoy on its wrong side, which flowStep calls a missed buoy, so the
+// item race leaves its boxes and coins out of those spots (today that is one box on Daytona's slalom, in both directions).
+function wrongSide(j,o){
+  const q=lanePt(j,o);
+  for(const t of TURNS){
+    // along and lat as in flowStep: past the buoy along the course there, and across the lane from its centre line
+    const p=PATH[t.idx], sg=t.right?1:-1, along=(q.x-t.x)*p.tx+(q.y-t.y)*p.ty, lat=-(q.x-p.x)*p.ty+(q.y-p.y)*p.tx;
+    if(Math.abs(along)<40&&sg*lat>t.d&&sg*lat<p.w+60) return true;
+  }
+  return false;
+}
 // how sharp the course is around index j
 function bendAt(j,n){let k=0; for(let i=0;i<n;i++) k=Math.max(k,Math.abs(PATH[(j+i)%N].k)); return k;}
 // predicted height of a ski launched off a ramp at speed v, dj path steps later
@@ -1405,10 +1621,10 @@ function arcadeSetup(){
   }else{
     // three rows of item boxes and 14 coin groups a lap, or more on a long lap so they come as often as on the others
     const nb=Math.max(3,Math.floor(3*N/750)), ng=Math.max(14,Math.floor(14*N/750));
-    for(let b=0;b<nb;b++){const j=Math.round(N*(nb===3?[.2,.5,.8][b]:(b+.5)/nb)), w=PATH[j].w; for(let i=0;i<5;i++) addObj('box',j,(i-2)*w*.36);}
+    for(let b=0;b<nb;b++){const j=Math.round(N*(nb===3?[.2,.5,.8][b]:(b+.5)/nb)), w=PATH[j].w; for(let i=0;i<5;i++) if(!wrongSide(j,(i-2)*w*.36)) addObj('box',j,(i-2)*w*.36);}
     for(let c=0;c<ng;c++){
       const j=Math.round(FRONT+20+(N-40)*(c+.5)/ng), o=PATH[(j+4)%N].c*PATH[j].w*.4*(hash(c,2,93)<.6?1:-1);
-      for(let i=0;i<3;i++) addObj('coin',j+i*2,o,{h:3});
+      for(let i=0;i<3;i++) if(!wrongSide(j+i*2,o)) addObj('coin',j+i*2,o,{h:3});
     }
   }
   if(G.on) g3Arcade();
@@ -1583,16 +1799,19 @@ function arcadeOverlay(){
 function readInput(dt){
   const kS=(keys.right?1:0)-(keys.left?1:0);
   inp.brk=keys.lift?1:0;
+  // In Slide the touch that launched the ski off the line is not a braking thumb, even with the steering thumb already down,
+  // until it is lifted.
+  const more=ptrs.size-(ST.id!=null&&ptrs.has(ST.id)?1:0);
   if(opt.ctrl==='slide'&&stick){
     // the bars follow the thumb: slide it left or right of where it landed. A second thumb is the brake.
     const dx=stick.x-stick.ox, a=Math.abs(dx)-5;
     inp.steer=a>0?clamp((dx<0?-a:a)/(SLIDE[opt.feel]||SLIDE.mid),-1,1):0; inp.dig=false;
-    if(ptrs.size) inp.brk=1;
+    if(more) inp.brk=1;
     return;
   }
   let L=keys.left, R=keys.right;
   if(opt.ctrl==='hold') for(const x of ptrs.values()){if(x<W/2)L=true;else R=true;}
-  else if(ptrs.size) inp.brk=1;
+  else if(more) inp.brk=1;
   if(L!==padL){padL=L; el.padL.classList.toggle('on',L);}
   if(R!==padR){padR=R; el.padR.classList.toggle('on',R);}
   // A side held turns that way; both sides together is the brake. Thumbs that overlap for a moment while
@@ -1615,6 +1834,24 @@ function spray(dt){
   }
 }
 
+// ---------- the start ----------
+// In a race or a tour (and so in the city's open races and race weekends) the start is the player's. The band drops at a
+// moment nobody can predict, BAND_WIN seconds after the 1 card, and the ski goes on the first fresh tap or up arrow after
+// it. A fresh tap after the 1 card and before the band jumps it: the ski is then held START_JUMP seconds from the band. With
+// no tap the ski goes by itself START_LATE seconds after the band. Each rival leaves RIV_REACT later than its launch rating
+// alone would say, give or take RIV_JIT each race, which stands for the time a person's eye, thumb and screen take.
+// Every other mode keeps the band at 3 s and the ski's own .1 s launch: in items the up arrow is the item button, crates
+// are solo, the drag strip has its own tree, and runs from the law are tuned to that launch.
+// The window, the jump hold and RIV_REACT are first guesses, for Dustin to set once he has done a few starts on his phone.
+const BAND_WIN=[.8,2.0], START_JUMP=1.0, START_LATE=.5, RIV_REACT=.08, RIV_JIT=.04;
+const reactStart=()=>gmode==='single'||gmode==='tour';
+// The start as it happens. band: when the band drops, on the countT clock. taps1 and tapsB: the tap count at the 1 card and
+// at the band, so that only fresh taps count. go: the ski has been let go. react: seconds from the band to the launching tap.
+// jump, late: how it went otherwise. at: how far along the course (lap*N+idx) the first turn buoy is. turn1: the player's
+// place when the first ski got round it. tap: the pointer of the latest tap (null for a key). id: the launching pointer.
+const ST={band:3,taps1:0,tapsB:0,go:false,jump:false,late:false,react:null,turn1:null,at:0,tap:null,id:null};
+function startText(){return ST.jump?'Jump':ST.late?'Late':ST.react!=null?ST.react.toFixed(3).replace(/^0/,''):'–';}
+
 // ---------- frame ----------
 const CFG={aids:true,rate:3.6,lock:1,help:HELP};
 function update(dt){
@@ -1622,19 +1859,36 @@ function update(dt){
   clock+=dt; wd.env.t=clock;
   if(flashUntil&&clock>flashUntil){el.flash.className='flash';flashUntil=0;}
   if(resAt&&clock>=resAt){resAt=0; if(mode==='done') el.result.hidden=false;}
+  // The ski waits on the line for a fresh tap after the band, or goes by itself once START_LATE has run out. This comes
+  // before the touches are read, so the launching touch is never taken for a brake, not even for one step.
+  if(mode==='race'&&reactStart()&&!ST.go&&pl.hold>8){
+    if(taps!==ST.tapsB){
+      ST.go=true; ST.react=wd.t; ST.id=ST.tap; pl.hold=0;
+      // Any other touch already down (bar Slide's steering thumb) was resting from before: it is forgotten until it is
+      // lifted, so it can neither brake with the launching touch nor fight it for the bars.
+      for(const id of [...ptrs.keys()]) if(id!==ST.id) ptrs.delete(id);
+      flash(ST.react.toFixed(3),'big',700); blip(1040,.08,'square',.1); buzz(20);
+    }else if(wd.t>=START_LATE){ST.go=ST.late=true; pl.hold=0; flash('Late off the line','bad',900);}
+  }
   readInput(dt);
   if(cele) celeStep(dt);
   if(gmode==='drag'){if(mode!=='idle') dragUpdate(dt);}
   else{
   if(mode==='count'){
-    // three, two, one at a steady beat, then everyone goes
     countT+=dt;
-    // as on a real line: the 2 card, the 1 card, then the band goes
+    // as on a real line: the 2 card, the 1 card, then the band goes, at 3 s or, in a race or a tour, when nobody can predict
     if(card<1&&countT>=.7){card=1; flash('2','big',800); blip(440,.12,'square',.1);}
-    if(card<2&&countT>=1.8){card=2; flash('1','big',800); blip(440,.12,'square',.1);}
-    if(countT>=3){
+    if(card<2&&countT>=1.8){card=2; flash('1','big',800); blip(440,.12,'square',.1); ST.taps1=taps;}
+    // A fresh tap after the 1 card jumps the band. One seen in the step the band falls was made before it could be seen.
+    if(reactStart()&&card===2&&!ST.jump&&taps!==ST.taps1){ST.jump=true; flash('Jumped the band','bad',1400); blip(150,.4,'sawtooth',.12); buzz(40);}
+    if(countT>=ST.band){
       mode='race'; wd.go=true; el.banner.hidden=true;
-      flash('Go','big',650); blip(880,.35,'square',.14); buzz(30);
+      if(reactStart()){
+        // a jumper is held from the band; a ski on autopilot (the test hook) goes as it always has; anyone else waits for a tap
+        pl.hold=ST.jump?START_JUMP:pl.ai?.1:9; ST.tapsB=taps;
+      }
+      if(ST.jump) flash('Jumped the band','bad',START_JUMP*1000); else flash('Go','big now',650);
+      blip(880,.35,'square',.14); buzz(30);
     }
   }
   if(mode==='podium'){if(cer) cer.t+=dt;}
@@ -1643,31 +1897,55 @@ function update(dt){
     if(mode==='race') playerDrive(pl,wd,dt,inp,CFG);
     else if(mode==='count'){pl.steer=0; pl.thr=0; pl.brk=0;}
     simStep(wd,dt);
+    if(mode==='race') stampSkis();
     if(isArc()&&mode==='race') arcadeStep(dt);
     if(mode==='race'){
       if(pl.v>stat.vmax) stat.vmax=pl.v;
-      const f=flowStep(pl,wd);
-      if(f>0){
-        stat.turns++;
-        if(f===1){
-          stat.clean++; blip(700+pl.flow*90,.07,'sine',.07); buzz(8);
-          if(pl.flow>flowShown) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
+      // The holeshot: once the first ski is round the first turn buoy, the player's place then is kept and called out.
+      if(reactStart()&&ST.turn1==null&&ST.at>0){
+        let lead=null;
+        for(const s of skis) if(s.lap*N+s.idx>=ST.at&&(!lead||s.lap*N+s.idx>lead.lap*N+lead.idx)) lead=s;
+        if(lead){
+          ST.turn1=place();
+          if(ST.turn1===1){flash('Holeshot','',1400); blip(990,.25,'square',.12); buzz(25);}
+          else{let o=null; for(const s of ais) if(!o||s.lap*N+s.idx>o.lap*N+o.idx) o=s; flash(o.name+' holeshot','',1400);}
         }
+      }
+      // Runs from the law (a getaway line) and the crate run (crates and mines sit across the lane) do not judge missed buoys.
+      const f=flowStep(pl,wd,!wd.run&&gmode!=='crates');
+      if(f>0||f===-2) stat.turns++;
+      if(f===1){
+        stat.clean++; blip(700+pl.flow*90,.07,'sine',.07); buzz(8);
+        // the first turn buoy's flash is the holeshot call instead
+        if(pl.flow>flowShown&&!(reactStart()&&stat.turns===1)) flash(pl.flow===5?'Full flow':'Flow '+pl.flow,'',pl.flow===5?900:550);
+      }else if(f===-2){
+        // a buoy left on the wrong side: flowStep has taken the flow, and the engine is held back for a while
+        stat.miss++; pl.miss=MISS_HOLD; flash('Missed buoy','bad',1100); blip(130,.35,'sawtooth',.14); buzz(30);
       }else if(f<0) blip(200,.2,'sawtooth',.1);
-      if(pl.out>0){if(pl.out<=dt*1.5) stat.off++; flash('Off course','bad',300);}
+      // off course: the call repeats while it lasts, but not over a missed buoy called in the last 1.1 s
+      if(pl.out>0){if(pl.out<=dt*1.5) stat.off++; if(!(pl.miss>MISS_HOLD-1.1)) flash('Off course','bad',300);}
       if(pl.resc!==rescSeen){rescSeen=pl.resc; flash('Back on course','',1100);}
       // a named checkpoint passed: its name and the time so far
       if(wd.cps) for(let i=0;i<wd.cps.length;i++){
         const c=wd.cps[i], k=pl.lap*64+i;
-        if(!cpSeen.has(k)&&pl.lap>=0&&(pl.idx-c.idx+N)%N<30){cpSeen.add(k); flash(c.name+' · '+fmt(wd.t),'',1600);}
+        if(!cpSeen.has(k)&&pl.lap>=0&&(pl.idx-c.idx+N)%N<30){
+          cpSeen.add(k); cpT.push(wd.t);
+          const d=recDelta(rec&&rec.cp,cpT.length-1,wd.t); flash(c.name+' · '+fmt(wd.t),d.cls,1600,d.txt);
+        }
       }
       // a one-lap race is on its last lap from the start: the white flag comes out once the field is under way
-      if(LAPS===1&&!isArc()&&!cpSeen.has(-1)&&pl.lap===0&&pl.idx>FRONT+40){cpSeen.add(-1); flash('White flag · one lap','',1600);}
+      if(LAPS===1&&!isArc()&&!cpSeen.has(-1)&&pl.lap===0&&pl.idx>FRONT+40){cpSeen.add(-1); flash('White flag · one lap','',1600); whiteFlag();}
       // laps count up only: dropping back behind the line and crossing it again is not a lap
       if(pl.lap>lapSeen){
-        const lt=wd.t-lapStart; lapStart=wd.t;
+        const lt=wd.t-lapStart; lapStart=wd.t; lastLap=lt; splits.push(wd.t);
         if(!(bestLap>0)||lt<bestLap) bestLap=lt;
-        if(pl.lap<LAPS) flash((pl.lap===LAPS-1?'White flag · last lap':'Lap '+(pl.lap+1)+' · '+fmt(lt)),'',1600);
+        if(pl.lap<LAPS){
+          // every crossing shows the lap just finished, and how it stands against the same crossing of the record race
+          const d=recDelta(rec&&rec.sp,pl.lap-1,wd.t);
+          flash((pl.lap===LAPS-1?'White flag · ':'Lap '+(pl.lap+1)+' · ')+fmt(lt),d.cls,1600,d.txt);
+          // a note for each lap crossed, and the white flag's double note for the last lap (the finish has its own)
+          if(pl.lap===LAPS-1) whiteFlag(); else blip(660,.12,'square',.09);
+        }
         lapSeen=pl.lap;
       }
       if(pl.bump>.27){shake=Math.max(shake,2.2); blip(90,.12,'sine',.2);}
@@ -1726,16 +2004,30 @@ function hud(dt){
   gapT-=dt;
   if(gapT<=0){
     gapT=.25; tagA=tagB=null;
+    let a='',b='',ca='',cb='';
     if(racing){
+      // the nearest rider ahead and behind; of riders who have finished, the last one in is the nearest ahead
       const me=pl.lap*N+pl.idx, sp=Math.max(110,pl.v); let ad=1e12, bd=1e12;
       for(const s of ais){
-        const d=(s.fin!=null?1e9:s.lap*N+s.idx)-me;
+        const d=s.fin!=null?1e9-s.fin:s.lap*N+s.idx-me;
         if(d>0&&d<ad){ad=d;tagA=s;}
         if(d<=0&&-d<bd){bd=-d;tagB=s;}
       }
-      set(el.gapA,tagA?'▲ '+tagA.name+(ad<1e8?' '+(ad*DS/sp).toFixed(1):''):'▲ Leading');
-      set(el.gapB,tagB?'▼ '+tagB.name+' '+(bd*DS/sp).toFixed(1):'');
-    }else{set(el.gapA,''); set(el.gapB,'');}
+      // Intervals in seconds: how long ago the rider ahead was where you are, and how long ago you were where the rider behind is.
+      // A rider who has finished is as far ahead as where they crossed the line.
+      const ia=tagA?interval(tagA,pl,tagA.fin!=null?tagA.pg-me:ad,sp):null, ib=tagB?interval(pl,tagB,bd,sp):null;
+      a=tagA?'▲ '+tagA.name+' '+(ia?ia.v.toFixed(1):'+1 lap'):'▲ Leading';
+      b=tagB?'▼ '+tagB.name+' '+(ib?ib.v.toFixed(1):'+1 lap'):'';
+      // The trend over the last three seconds, for the same rider read from the stamps both times: green when the rider ahead
+      // comes back to you or the rider behind drops away, red the other way.
+      const o=gapH.length>=GAP_HIST?gapH[0]:null, tr=(x,y)=>x&&y&&x.ok&&y.ok&&Math.abs(x.v-y.v)>GAP_TREND?x.v-y.v:0;
+      if(o&&o.a===tagA){const t=tr(ia,o.ia); ca=t<0?'up':t>0?'dn':'';}
+      if(o&&o.b===tagB){const t=tr(ib,o.ib); cb=t>0?'up':t<0?'dn':'';}
+      gapH.push({a:tagA,ia,b:tagB,ib}); if(gapH.length>GAP_HIST) gapH.shift();
+    }
+    set(el.gapA,a); set(el.gapB,b);
+    if(el.gapA.className!==ca) el.gapA.className=ca;
+    if(el.gapB.className!==cb) el.gapB.className=cb;
   }
 }
 
@@ -2198,9 +2490,10 @@ function drawClouds(){
 
 // ----- the course -----
 // The lane is the whole rulebook, so it has to read at a glance: a paler strip of water, a float line down each edge,
-// chevrons down the middle pointing the way round, and colour on the inside of every corner.
+// chevrons pointing the way round, and colour on the inside of every corner. With rider aids on, the chevrons follow the
+// same racing line as the 3D guide (guideLine, bent to the inside of each turn buoy); with aids off they run down the middle.
 function drawLaneMarks(R){
-  const lane=site.lane, R2=(R+20)*(R+20);
+  const lane=site.lane, R2=(R+20)*(R+20), go=opt.aids==='on'?guideOffs():null;
   ctx.beginPath();
   for(let j=0;j<N;j+=3){const p=PATH[j]; if(j) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);}
   ctx.closePath(); ctx.lineJoin='round';
@@ -2208,7 +2501,7 @@ function drawLaneMarks(R){
   ctx.lineWidth=lane*2; ctx.strokeStyle='rgba(255,255,255,.085)'; ctx.stroke();
   ctx.beginPath();
   for(let j=0;j<N;j+=5){
-    const p=PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
+    const p=go?guidePt(go,j):PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
     ctx.moveTo(p.x-p.ty*12-p.tx*6,p.y+p.tx*12-p.ty*6); ctx.lineTo(p.x+p.tx*9,p.y+p.ty*9); ctx.lineTo(p.x+p.ty*12-p.tx*6,p.y-p.tx*12-p.ty*6);
   }
   ctx.lineWidth=4.5; ctx.lineJoin='miter'; ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.stroke();
@@ -2262,8 +2555,9 @@ function tag(s,mark){
 function toWorld(){ctx.translate(V.ox,V.oy); ctx.scale(zoom,zoom); ctx.rotate(V.rot); ctx.translate(-camX,-camY); ctx.lineCap='round';}
 
 // The still parts of the scene are painted once into tiles and blitted from then on: open water and the course (a), and anything standing on land (b).
+// The chevrons painted into them follow the rider aids setting (tileAids), so changing it repaints the tiles.
 const TILE=512, TILE_MAX=28, tiles=new Map();
-let TS=1.25, tileStamp=0, tileRush=0;
+let TS=1.25, tileStamp=0, tileRush=0, tileAids=null;
 function paintTile(i,j){
   const sp=TILE/TS, x0=i*sp, y0=j*sp, R=sp*.707+90;
   let t=null;
@@ -2336,6 +2630,7 @@ function render(){
   V.ox=W/2+jx; V.oy=(idle?H*.5:H*.72)+jy;
   SK=clamp(.4/zoom,1,2.6);
   const R=Math.hypot(W/2,H*.75)/zoom+60, R2=R*R;
+  if(tileAids!==opt.aids){tileAids=opt.aids; tiles.clear();}
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=art.deep; ctx.fillRect(0,0,W,H);
   ctx.save();
@@ -2404,7 +2699,13 @@ function hudOverlay(idle,racing){
 // ---------- the view from behind the rider ----------
 // The race is still run on a flat map. Here its (x, y) become (x, z) with y up, and the camera rides low behind your ski.
 // A ski model points along +x. If the 3D library or WebGL is missing, the overhead view above is used instead.
-const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,cx:0,cz:0,pi:0};
+const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,td:0,cx:0,cz:0,pi:0};
+// How far the race camera may turn its aim toward the turn buoy, in radians, in portrait (half that in landscape and with
+// reduced motion). A guess until Dustin rides it: if the ski sliding toward the outside of the picture through a turn feels
+// like the camera looking away, try .12.
+const CAM_AIM=.2;
+// The least space between two 'rider right behind you' markers at the foot of the screen, in CSS pixels.
+const MARK_GAP=26;
 const PAL3={
   havasu:{zen:'#2a74c6',hor:'#cfe2e8',deep:'#0d4868',shal:'#3aa3b0',sand:'#dcc797',wet:'#b9a06c',top:'#bfa76f',tree:'#7d8c4c',rock:'#a8835c',far:'#a98468',fog:.00024,cloud:.45,sun:[-.5,.5,-.7]},
   pattaya:{zen:'#1a6ad0',hor:'#d5eef2',deep:'#083f78',shal:'#2fb0c6',sand:'#efe1b6',wet:'#cbb886',top:'#4a9150',tree:'#2f7d3f',rock:'#7d8a70',far:'#5f9280',fog:.00022,cloud:.75,sun:[.3,.6,-.74]},
@@ -2628,7 +2929,7 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vA=aA; vW
 void main(){float n=texture2D(uDet,vW.xz*.023).b*.6+texture2D(uDet,vW.zx*.071).b*.4; float e=smoothstep(1.,.35,abs(vA.y));
   float a=vA.x*e*(.16+.84*smoothstep(.4,.62,n+.12*vA.x)); gl_FragColor=vec4(fogged(vec3(.95,.985,1.),distance(cameraPosition,vW)),a*.7);}`}));
    G.wake.frustumCulled=false; G.wake.renderOrder=-4; G.scene.add(G.wake);}
-  // the way ahead: chevrons lying on the water down the middle of the lane, part of the rider aids
+  // the way ahead: chevrons lying on the water along the racing line (g3Guide), part of the rider aids
   {const g=new T3.BufferGeometry(); G.GN=16;
    G.gp=new Float32Array(G.GN*12*3); G.gc=new Float32Array(G.GN*12*4);
    g.setAttribute('position',new T3.BufferAttribute(G.gp,3).setUsage(T3.DynamicDrawUsage));
@@ -2647,8 +2948,9 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.4; vC=aC; gl_
    g.setAttribute('aS',new T3.BufferAttribute(G.ps,1).setUsage(T3.DynamicDrawUsage));
    g.setAttribute('aA',new T3.BufferAttribute(G.pa,1).setUsage(T3.DynamicDrawUsage));
    G.spray=new T3.Points(g,new T3.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,
+     // spray close to the camera thins out and is capped in size, so it can't white out the screen
      vertexShader:`attribute float aS,aA; uniform float uPx; varying float vA;
-void main(){vec4 mv=viewMatrix*vec4(position,1.); vA=aA; gl_PointSize=aS*uPx/max(1.,-mv.z); gl_Position=projectionMatrix*mv;}`,
+void main(){vec4 mv=viewMatrix*vec4(position,1.); float d=max(1.,-mv.z), ps=aS*uPx/d; vA=aA*clamp(.093*d/aS,.25,1.); gl_PointSize=min(ps,uPx*.22); gl_Position=projectionMatrix*mv;}`,
      fragmentShader:`varying float vA; void main(){float r=length(gl_PointCoord-.5); gl_FragColor=vec4(.96,.985,1.,vA*smoothstep(.5,.12,r));}`}));
    G.spray.frustumCulled=false; G.spray.renderOrder=3; G.scene.add(G.spray);}
   // the finish banner's checkers
@@ -3074,6 +3376,15 @@ function g3SkiGeo(s){
 // The rider is a jointed figure. Hips ride the seat, boots stay in the footwells and gloves stay on the grips;
 // knees and elbows are worked out from those each frame, so the body can stand, lean and steer.
 const RIG={hip:[-4,9.9],sh:[4.4,5.1,2.95],neck:[4.95,6.05],hj:[0,-.35,1.45],ua:3.2,fa:3,th:5.3,sn:4.7};
+// How a ski heels over in a turn, all drawing only (the physics never sees it).
+// BANK is how far the hull rolls, in radians, per unit of lean: the one knob for how laid over a turn looks (.5 to .8).
+// BANK_MAX is the most the hull may roll from lean and waves together, in radians (.6 is about 34 degrees).
+// BANK_LIFT raises the hull by that share of its beam times the sine of its roll, so the inside rail sits on the water
+// instead of sinking through it and showing as loose pieces of hull beside the ski.
+// LEAN_IN is the rider's own roll relative to the hull; the banked hull already carries most of the lean, and more than
+// this pulls the outside glove off its grip.
+// HIP_IN is how far the hips slide to the inside of a turn; more than about 1.6 also pulls the outside glove off its grip.
+const BANK=.6, BANK_MAX=.6, BANK_LIFT=.3, LEAN_IN=.2, HIP_IN=1.6;
 function g3RiderGeo(s){
   const jersey=C3(s.hull), vest=C3(s.trim), lid=lum(s.trim)<.25?C3('#f2f5f3'):vest, blk=C3('#0b1013'), dk=C3('#1b2227'), pants=C3('#20282e'), skin=C3('#2a3238');
   // torso: ovals strung along the spine, fuller in the chest, under a vest with dark side panels
@@ -3109,8 +3420,8 @@ function g3Pose(s,sq,near){
   // hips come up off the seat in the air and in rough water, and slide to the inside of a turn; the body leans with them
   // a winner stands up tall to celebrate
   const ch=s.cheer>0?Math.min(1,s.cheer*2,(4-s.cheer)*3):0;
-  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*1.6);
-  R.torso.rotation.set(lean*.36*(1-ch),0,.1*st-.07*sq+.4*ch);
+  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*HIP_IN);
+  R.torso.rotation.set(lean*LEAN_IN*(1-ch),0,.1*st-.07*sq+.4*ch);
   R.head.rotation.set(-lean*.22,-s.steer*.3-lean*.25,.06-.05*st);
   R.bar.rotation.y=s.skinMesh?0:-s.steer*.42;     // a painted model's bars are part of the hull and do not turn
   // under a rigged rider the built body is hidden, but its joints are still worked out, near or far, to pose the rig
@@ -3166,7 +3477,7 @@ function g3Skis(){
     }
     G.skiG.add(g); s.g3=g; s.gp=0; s.gr=0; s.gy=0; s.gl=s.lands; s.ge=0; s.skin=null; s.skinMesh=null; s.model=false;
   }
-  G.ch=pl.h; G.sw=0; G.cy=0;
+  G.ch=pl.h; G.sw=0; G.cy=0; G.td=0;
   g3UseModels(); g3UseBases(); g3UseRiders();
 }
 
@@ -3194,9 +3505,9 @@ function g3Spray(dt){
       for(;s.ge>.014;s.ge-=.014){const sd=rnd()<.5?1:-1, o=26+rnd()*30, f=(rnd()-.5)*10;
         g3Emit(s.x-c*(4+f)-sn*sd*B,y+.5,s.y-sn*(4+f)+c*sd*B,s.vx*.8-sn*sd*o,8+rnd()*18*q,s.vy*.8+c*sd*o,2.2,6.5,.28+rnd()*.2,.3*q);}
     }else{
-      // a rival's rooster tail
+      // a rival's rooster tail, kept low and thin so the skis behind it in the pack stay readable
       for(;s.ge>.016;s.ge-=.016){const o=(rnd()-.5)*26;
-        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(44+rnd()*56)*q,s.vy*.5+c*o,5.5,21,.7+rnd()*.5,.6*q);}
+        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(26+rnd()*30)*q,s.vy*.5+c*o,4.5,14,.6+rnd()*.4,.55*q);}
     }
     const hard=Math.abs(s.lean)>.5||Math.abs(s.slip)>34;
     if(hard) for(let i=0;i<4;i++){
@@ -3216,6 +3527,10 @@ function g3Spray(dt){
   }
   const g=G.spray.geometry; g.attributes.position.needsUpdate=true; g.attributes.aS.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
+// The drawn wake behind each ski: its foam spreads WAKE_SPREAD units to each side beyond the first 4 over the trail's life,
+// and its alpha falls as (1-age)^WAKE_FADE. At 20 and 1.9 ten wakes don't lay a white sheet over the water, and the foam
+// still covers most of the band where core.js makes a wake felt (22 units each side for WAKE_T). 14 and 2.2 give less foam.
+const WAKE_SPREAD=20, WAKE_FADE=1.9;
 function g3Wakes(){
   const L=TRAIL_LIFE, t=wd.t, P=G.wp, A=G.wa; let n=0;
   for(const s of skis){
@@ -3223,7 +3538,7 @@ function g3Wakes(){
     wakeGeom(s,t);
     const X=s.wx, Y=s.wy, T=s.wa, NX=s.wnx, NY=s.wny;
     for(let i=0;i<s.wm-1&&n<G.WMAX-12;i++){
-      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+30*Math.pow(u0,.6), w1=4+30*Math.pow(u1,.6), a0=Math.pow(1-u0,1.4), a1=Math.pow(1-u1,1.4);
+      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+WAKE_SPREAD*Math.pow(u0,.6), w1=4+WAKE_SPREAD*Math.pow(u1,.6), a0=Math.pow(1-u0,WAKE_FADE), a1=Math.pow(1-u1,WAKE_FADE);
       const q=[[X[i]+NX[i]*w0,Y[i]+NY[i]*w0,a0,1],[X[i]-NX[i]*w0,Y[i]-NY[i]*w0,a0,-1],[X[i+1]+NX[i+1]*w1,Y[i+1]+NY[i+1]*w1,a1,1],[X[i+1]-NX[i+1]*w1,Y[i+1]-NY[i+1]*w1,a1,-1],[X[i],Y[i],a0,0],[X[i+1],Y[i+1],a1,0]];
       for(const k of [0,4,2,2,4,5,4,1,5,5,1,3]){P[n*3]=q[k][0]; P[n*3+1]=0; P[n*3+2]=q[k][1]; A[n*2]=q[k][2]; A[n*2+1]=q[k][3]; n++;}
     }
@@ -3231,13 +3546,29 @@ function g3Wakes(){
   const g=G.wake.geometry; g.setDrawRange(0,n); g.attributes.position.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
 
+// The guide's sideways offset at every path point (guideLine in core.js), worked out once per course and direction: PATH
+// is a new array on every load. The 3D chevrons and the flat view's chevrons both read it.
+function guideOffs(){
+  if(G.goffP!==PATH){G.goffP=PATH; G.goff=guideLine(PATH,TURNS,N);}
+  return G.goff;
+}
+// The point on the guide at path point j, and the direction of the bent line there: the chord between its neighbours on
+// the guide, so a chevron in a bend points where the line goes rather than along the lane centre.
+function guidePt(go,j){
+  const p=PATH[j], q0=PATH[(j-1+N)%N], q1=PATH[(j+1)%N], o0=go[(j-1+N)%N], o1=go[(j+1)%N], o=go[j];
+  const ex=q1.x-q1.ty*o1-q0.x+q0.ty*o0, ey=q1.y+q1.tx*o1-q0.y-q0.tx*o0, el=Math.hypot(ex,ey)||1;
+  return {x:p.x-p.ty*o, y:p.y+p.tx*o, tx:ex/el, ty:ey/el};
+}
+// The way-ahead chevrons (rider aids) run along the racing line, bent to the inside of each turn buoy, so a rider who
+// follows them takes the buoys clean.
 function g3Guide(){
   const P=G.gp, C=G.gc, g=G.guide.geometry; let n=0;
   G.guide.visible=mode==='race'&&opt.aids==='on'&&pl.out<=0&&gmode!=='drag';
   if(!G.guide.visible) return;
+  const go=guideOffs();
   for(let k=0;k<G.GN;k++){
-    const j=(pl.idx+5+k*3)%N, p=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p.c>0?[1,.78,.16]:p.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p.w*.2);
-    const T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
+    const j=(pl.idx+5+k*3)%N, p0=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p0.c>0?[1,.78,.16]:p0.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p0.w*.2);
+    const p=guidePt(go,j), T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
     for(const sd of [-1,1]){
       const L=[p.x-p.ty*sd*w-p.tx*12,p.y+p.tx*sd*w-p.ty*12], L1=[L[0]+p.tx*12,L[1]+p.ty*12];
       for(const q of [T,L1,L,T,L,T2]){P[n*3]=q[0]; P[n*3+1]=0; P[n*3+2]=q[1]; C[n*4]=col[0]; C[n*4+1]=col[1]; C[n*4+2]=col[2]; C[n*4+3]=a; n++;}
@@ -3250,15 +3581,18 @@ function g3Proj(x,y,z){
   const v=G.v.set(x,y,z).applyMatrix4(G.cam.matrixWorldInverse); if(v.z>-8) return null;
   v.applyMatrix4(G.cam.projectionMatrix); return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H];
 }
-function g3Tag(s){
+// a rival's name over their ski; put holds the boxes already drawn this frame, and a name that would touch one is left out
+function g3Tag(s,put){
   const d=Math.hypot(s.x-pl.x,s.y-pl.y); if(d>1000||d<40) return;
   const p=g3Proj(s.x,s.g3.position.y+27,s.y); if(!p||p[0]<24||p[0]>W-24||p[1]<hudBottom+16||p[1]>H*.8) return;
   const tx=s.name.toUpperCase(), big=s===tagA;
   ctx.font="600 "+(big?13:11)+"px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
-  const w=ctx.measureText(tx).width+12, y=p[1]-10;
+  const w=ctx.measureText(tx).width+12, y=p[1]-10, x0=p[0]-w/2;
+  for(const r of put) if(x0<r[0]+r[2]+2&&r[0]<x0+w+2&&y-11<r[1]+9&&r[1]-11<y+9) return;
+  put.push([x0,y,w]);
   ctx.globalAlpha=clamp(1.5-d/700,.35,1);
-  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(p[0]-w/2,y-9,w,18);
-  ctx.fillStyle=s.hull; ctx.fillRect(p[0]-w/2,y+7,w,2);
+  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(x0,y-9,w,18);
+  ctx.fillStyle=s.hull; ctx.fillRect(x0,y+7,w,2);
   ctx.fillStyle=COL.foam; ctx.fillText(tx,p[0],y+.5);
   ctx.globalAlpha=1;
 }
@@ -3293,11 +3627,30 @@ function render3(){
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
     G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
-    const k=mode==='count'?1+.35*(1-Math.min(1,countT/3)):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
+    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski.
+    // pl.tl is the lap the next buoy is on. Past the last lap that buoy lies beyond the flag, so on the run to the line the
+    // camera does not turn toward it, and the ski is in the middle of the picture when the flag drops.
+    let fw=0, fx=0, fz=0;
+    if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
+      const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
+      const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
+      const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+      if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
+      fw=fw*fw*(3-2*fw);
+    }
+    // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
+    // movement never hints at when the band will drop.
+    const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
     // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
     const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
     px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
-    tx=cx+Math.cos(G.ch)*ah; tz=cz+Math.sin(G.ch)*ah; ty=13;
+    // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
+    // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
+    // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
+    const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
+    G.td+=(ta-G.td)*Math.min(1,dt*3);
+    const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
+    tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
   }
   G.cx=px; G.cz=pz;
   {const l=Math.hypot(tx-px,tz-pz)||1; G.fx=(tx-px)/l; G.fz=(tz-pz)/l;}
@@ -3319,9 +3672,10 @@ function render3(){
     const hop=s.air>0?Math.max(0,s.z-s.hw):0, up=2.2*hop/(1+hop/30);
     let pt=Math.atan2(hf-hb,26)*.9+.03+.05*sq*s.thr;
     if(s.air>0) pt+=.07+clamp(s.vz*.005,-.1,.16);
-    const rl=s.lean*.36-Math.atan2(hr-hl,16)*.8;
+    // the hull heels over into the turn and with the swell across it, and rises as it banks so its inside rail stays on the water
+    const rl=clamp(s.lean*BANK-Math.atan2(hr-hl,16)*.8,-BANK_MAX,BANK_MAX);
     s.gp+=(pt-s.gp)*Math.min(1,dt*10); s.gr+=(rl-s.gr)*Math.min(1,dt*10);
-    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5,s.y);
+    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5+Math.abs(Math.sin(s.gr))*s.sh.B*BANK_LIFT,s.y);
     if(!s.me){
       // a rival that comes between the camera and your ski would fill the screen: it is left out, and a marker at the foot of the screen stands in for it
       const dx=s.x-px, dz=s.y-pz, fw=dx*G.fx+dz*G.fz;
@@ -3359,15 +3713,29 @@ function render3(){
     ctx.fillStyle=g; ctx.fillRect(0,H*.3,W,H*.45);
   }
   if(racing){
-    // name the four nearest rivals in view, not the whole field
-    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)).slice(0,4);
-    for(const s of near) g3Tag(s);
-    for(const s of ais){
-      if(s.g3.visible) continue;
-      if(s.gs==null||mode!=='race') continue;
-      const x=clamp(W/2+s.gs*3.2,26,W-26), y=H-14, sd=s.gs<0?-1:1;
-      ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+    // name up to four rivals in view, not the whole field: the rider directly ahead first, then the nearest. A name that
+    // would cover one already drawn is left out rather than painted over it.
+    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)), ia=tagA?near.indexOf(tagA):-1;
+    if(ia>0){near.splice(ia,1); near.unshift(tagA);}
+    const put=[]; for(const s of near.slice(0,4)) g3Tag(s,put);
+    // Rivals hidden right behind you get a marker at the foot of the screen, on the side they are on. The row sits above the
+    // phone's home bar (safeB), between the steering pads, and in Items either side of the item button. The markers are
+    // spread MARK_GAP apart so none sits on another; where a stretch is too short for them all, they overlap rather than leave it.
+    const M=[];
+    if(mode==='race') for(const s of ais) if(!s.g3.visible&&s.gs!=null) M.push({s,x:W/2+s.gs*3.2});
+    if(M.length){
+      M.sort((a,b)=>a.x-b.x);
+      const lo=opt.ctrl==='hold'?104:26, hi=W-lo, y=H-safeB-16;
+      const segs=gmode==='items'?[[lo,W/2-58,M.filter(m=>m.x<W/2)],[W/2+58,hi,M.filter(m=>m.x>=W/2)]]:[[lo,hi,M]];
+      for(const [a,b,R] of segs){
+        for(let i=0;i<R.length;i++) R[i].x=Math.max(clamp(R[i].x,a,b),i?R[i-1].x+MARK_GAP:a);
+        for(let i=R.length-1;i>=0;i--) R[i].x=Math.max(a,Math.min(R[i].x,i<R.length-1?R[i+1].x-MARK_GAP:b));
+      }
+      for(const m of M){
+        const s=m.s, x=m.x, sd=s.gs<0?-1:1;
+        ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
+        ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+      }
     }
     if(mode==='race') g3Cue();
   }
@@ -4268,6 +4636,8 @@ function resize(){
   W=cv.clientWidth||window.innerWidth||390; H=cv.clientHeight||window.innerHeight||700;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
   const r=el.hud.getBoundingClientRect(); hudBottom=(r&&r.bottom>20?r.bottom:98)-16;
+  // the phone's bottom inset (the home bar), read from where the steering pads sit: 22 px above it, shown or hidden
+  safeB=Math.max(0,(parseFloat(getComputedStyle(el.padL).bottom)||22)-22);
   if(G.on){G.r.setPixelRatio(DPR); G.r.setSize(W,H,false); G.cam.aspect=W/H; G.cam.updateProjectionMatrix(); return;}
   // sunlight and vignette are smooth, so they are painted small and stretched over the frame
   {const w=Math.ceil(W/3), h=Math.ceil(H/3), c=mk(w,h), x=c.getContext('2d');
@@ -4340,9 +4710,12 @@ function syncOpts(){
   document.body.classList.toggle('pads',opt.ctrl==='hold');
 }
 function setOpt(k,v){
-  opt[k]=v; store('o8.'+k,v);
+  opt[k]=v;
+  // In the city the race's Sound is the city's speaker switch, so a change here shows in You, and free play's choice is left alone.
+  if(k==='sound'&&HX.on){try{localStorage.setItem('shc.snd',v==='on'?'1':'0');}catch(e){}}
+  else store('o8.'+k,v);
   if(k==='ctrl'){stick=null; ptrs.clear();}
-  if(k==='sound'&&v==='on'){audioInit(); try{if(snd.ac) snd.ac.resume();}catch(e){}}
+  if(k==='sound'&&v==='on'){audioInit(); audioWake();}
   syncOpts();
 }
 function buildOpts(box,pre){
@@ -4356,7 +4729,10 @@ function buildOpts(box,pre){
       b.addEventListener('click',()=>setOpt(o[0],c[0]));
       seg.appendChild(b);
     });
-    row.append(lab,seg); box.appendChild(row);
+    row.append(lab,seg);
+    // a phone on silent mutes the page's sound whatever this says
+    if(o[0]==='sound'){const n=document.createElement('div'); n.className='fine'; n.textContent='Silent mode on the phone mutes it'; row.appendChild(n);}
+    box.appendChild(row);
   }
 }
 function refreshSetup(){
@@ -4408,8 +4784,9 @@ function showTab(t){
       const l=document.createElement('span'); l.textContent=s.name;
       const d=document.createElement('small'); d.textContent=s.sub; l.appendChild(d);
       const n=document.createElement('span'); n.className='laps'; n.textContent=lapsTxt(s.laps);
-      const best=parseFloat(load('v12.best.'+s.id));
-      if(best>0){const sm=document.createElement('small'); sm.textContent='Best '+fmt(best); n.appendChild(sm);}
+      // the record in this class: the best race and, where there is more than one lap, the best lap
+      const r=recLoad(s.id,false);
+      if(r){const sm=document.createElement('small'); sm.textContent='Best '+fmt(r.t)+(r.lap>0&&s.laps>1?' · lap '+fmt(r.lap):''); n.appendChild(sm);}
       b.append(siteIcon(i),l,n);
       b.addEventListener('click',()=>{sel.s=i; store('site',i); press('.opt',i); loadSite(i,false); summary();});
       el.list.appendChild(b);
@@ -4460,6 +4837,8 @@ function showTab(t){
 // ---------- sound ----------
 function audioInit(){
   if(snd.ac||opt.sound!=='on') return;
+  // On an iPhone this states what Web Audio does there anyway: it plays alongside the player's music and the silent switch mutes it.
+  try{if(navigator.audioSession) navigator.audioSession.type='ambient';}catch(e){}
   try{
     const AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
     const master=ac.createGain(); master.gain.value=.5; master.connect(ac.destination);
@@ -4475,14 +4854,40 @@ function audioInit(){
     snd.ac=ac; snd.master=master; snd.o1=o1; snd.o2=o2; snd.lp=lp; snd.eg=eg; snd.wg=wg;
   }catch(e){snd.ac=null;}
 }
+// iOS stops a page's sound for a call, Siri, the app switcher or a lock, and lets it start again only inside a tap. So the race
+// wakes its sound at every start, at Resume, and on any lifted finger or key while the city is not on screen.
+function audioWake(){
+  const ac=snd.ac;
+  if(!ac||opt.sound!=='on'||window.CITYON||ac.state==='running') return;
+  try{const p=ac.resume(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
+}
+// The city has the screen: the race's sound stops there, and the next start wakes it. Results and pause keep it, for the fanfare.
+// The engine and the water are set to nothing first, or a later wake would start with a burst of the last race's engine.
+function audioSleep(){
+  const ac=snd.ac;
+  if(!ac) return;
+  try{const t=ac.currentTime; snd.eg.gain.setValueAtTime(0,t); snd.wg.gain.setValueAtTime(0,t);}catch(e){}
+  // It is suspended whatever state it reports. The tap that brings the city back has already asked for a resume on its lifted
+  // finger, and that resume is still on its way, so the context reads 'suspended' here and would start running under the city.
+  // On an iPhone an interrupted context would also start again by itself once the interruption ends.
+  if(ac.state==='closed') return;
+  try{const p=ac.suspend(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
+}
+// How slowly (a time constant in seconds) the engine and the water fade once the results plate is up after the flag.
+// At .3 a cruising engine (gain .075) is below .001 about 1.3 s after the plate; the old fade (.06) cut it in a quarter of a second.
+const ROLL_OUT=.3;
 function audioFrame(){
   if(!snd.ac) return;
   try{
-    const t=snd.ac.currentTime, live=opt.sound==='on'&&!paused&&(mode==='race'||mode==='count'), f=pl.rpm/60*1.5;
+    // The ski still runs after the flag (cruising, or the win donut), so the engine plays on until the results plate shows,
+    // then rolls away. A pause, a hidden page or Sound turned off silence it at once.
+    const live=opt.sound==='on'&&!paused&&!document.hidden&&(mode==='race'||mode==='count'||(mode==='done'&&resAt>0));
+    const roll=!live&&mode==='done'&&opt.sound==='on'&&!document.hidden;
+    const t=snd.ac.currentTime, f=pl.rpm/60*1.5;
     snd.o1.frequency.setTargetAtTime(f,t,.04); snd.o2.frequency.setTargetAtTime(f*.5,t,.04);
     snd.lp.frequency.setTargetAtTime(350+pl.rpm*.18,t,.05);
-    snd.eg.gain.setTargetAtTime(live?.05+.07*pl.thr:0,t,.06);
-    snd.wg.gain.setTargetAtTime(live?.06*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,.1);
+    snd.eg.gain.setTargetAtTime(live?.05+.07*pl.thr:0,t,roll?ROLL_OUT:.06);
+    snd.wg.gain.setTargetAtTime(live?.06*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:.1);
   }catch(e){}
 }
 function blip(freq,dur,type,vol){
@@ -4494,6 +4899,8 @@ function blip(freq,dur,type,vol){
     o.connect(g); g.connect(snd.master); o.start(t); o.stop(t+dur+.02);
   }catch(e){}
 }
+// the white flag: two short high notes 150 ms apart
+function whiteFlag(){blip(990,.1,'square',.1); setTimeout(()=>blip(990,.1,'square',.1),150);}
 
 // ---------- loop and listeners ----------
 let last=0;
@@ -4532,7 +4939,7 @@ function key(e,d){
   else if(k==='ArrowRight'||k==='d'||k==='D'){keys.right=d; if(d) lastSide=1;}
   else if(k==='ArrowDown'||k==='s'||k==='S') keys.lift=d;
   else if(gmode==='items'&&(k==='ArrowUp'||k==='w'||k==='W'||k===' ')){if(d&&!e.repeat&&mode==='race') useItem(pl); if(mode==='race'||mode==='count'){e.preventDefault(); return;}}
-  else if(k==='ArrowUp'||k==='w'||k==='W'||(k===' '&&gmode==='drag'&&(mode==='count'||mode==='race'))){if(d&&!e.repeat&&!keys.gas) taps++; keys.gas=d;}
+  else if(k==='ArrowUp'||k==='w'||k==='W'||(k===' '&&gmode==='drag'&&(mode==='count'||mode==='race'))){if(d&&!e.repeat&&!keys.gas){taps++; ST.tap=null;} keys.gas=d;}
   else if(d&&(k==='p'||k==='P'||k==='Escape')){if(paused) resumeGame(); else pauseGame(); return;}
   else if(d&&(k===' '||k==='Enter')){
     if(e.target&&e.target.tagName==='BUTTON') return;
@@ -4545,12 +4952,15 @@ function key(e,d){
 }
 window.addEventListener('keydown',e=>key(e,true));
 window.addEventListener('keyup',e=>key(e,false));
-window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null;});
-document.addEventListener('visibilitychange',()=>{if(document.hidden) pauseGame();});
+window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;});
+// A hidden page stops drawing frames, so the sound is set silent here: the ski after the flag would otherwise keep its engine going.
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseGame(); audioFrame();}});
+// A lifted finger or a key is a tap iOS accepts for starting sound again (a finger going down is not), wherever it lands.
+for(const t of ['pointerup','touchend','keydown']) window.addEventListener(t,audioWake,{capture:true,passive:true});
 cv.addEventListener('pointerdown',e=>{
   if(gmode==='items'&&mode==='race'){const b=itemBtn(); if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+10){useItem(pl); e.preventDefault(); return;}}
   if(mode==='race'||mode==='count'){
-    taps++;
+    taps++; ST.tap=e.pointerId;
     if(opt.ctrl==='slide'&&!stick) stick={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX};
     else{ptrs.set(e.pointerId,e.clientX); lastSide=e.clientX<W/2?-1:1;}
   }
@@ -4567,6 +4977,7 @@ cv.addEventListener('pointermove',e=>{
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture']) cv.addEventListener(t,e=>{
   if(stick&&e.pointerId===stick.id) stick=null;
+  if(e.pointerId===ST.id) ST.id=null;
   ptrs.delete(e.pointerId);
 });
 cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -4701,6 +5112,7 @@ function cityOn(){
   // the city's field finds its own level
   riv='auto'; {const a=parseFloat(load(PKEY('o8.pace'))); autoPace=a>=0&&a<=1?a:.5;}
   mode='idle'; paused=false; resAt=0; el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; setLive(false);
+  audioFrame(); audioSleep();
   document.body.classList.add('city'); el.toSetup.textContent='Retire: counts as a DNF';
   window.CITYON=true;
 }
@@ -4711,6 +5123,8 @@ function cityOff(){
   gar=free.gar; tour=free.tour; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder; free=null;
   document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.go.hidden=false;
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false; setLive(false); hudLabels();
+  // free play's own Sound choice again: on unless it was saved as off
+  opt.sound=load('o8.sound')==='off'?'off':'on';
   window.CITYON=false; stage(); refreshSetup(); resize();
 }
 // the city opens the pits: c.mode is 'tour' (a race weekend), 'open' (one race), 'drag' (a run against Marcus), 'garage' (no race)
@@ -4726,6 +5140,8 @@ function hsOpen(c){
   if(gmode==='drag'){const o=(sel.r+1)%RACERS.length; ladder={round:clamp(c.level|0,0,2),opp:[o,o,o]};}
   tab=HX.shop?'g':tab==='g'?'c':tab;
   mode='idle'; paused=false; resAt=0; resAction=startCountdown; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
+  // One sound switch in the city: its speaker in You (shc.snd, on unless set to '0'), read at every visit, since it can change between them.
+  opt.sound=(()=>{try{return localStorage.getItem('shc.snd')!=='0';}catch(e){return true;}})()?'on':'off';
   window.CITYON=false; stage(); refreshSetup(); resize();
   if(gmode==='run') startCountdown();
 }
@@ -4733,7 +5149,7 @@ function hsOpen(c){
 function hsExit(){
   if(!HX.on) return;
   cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
-  mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame();
+  mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
   window.CITYON=true;
   const f=HX.exit; if(f) f();
 }
