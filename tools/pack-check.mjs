@@ -75,7 +75,9 @@ const KEYS = {
   plan: ['label', 'at', 'slot', 'cost', 'en'],
   person: ['n', 'full', 'age', 'g', 'rom', 'town', 'dz', 'role', 'v', 'know', 'cold', 'mood', 'look', 'wear', 'sched', 'ties', 'treat', 'moods',
     'guest', 'cast', 'style', 'tones', 'sp0', 'lock', 'tour', 'ri', 'gear', 'ski', 'trav', 'wait', 'ambition', 'young', 'shield', 'refs', 'start'],
-  lines: ['greet', 'chats', 'react', 'race', 'beats', 'dates', 'calls', 'texts', 'home', 'morning', 'leak', 'ult', 'dock', 'epi', 'follow'],
+  lines: ['greet', 'chats', 'react', 'race', 'beats', 'dates', 'calls', 'texts', 'home', 'morning', 'leak', 'ult', 'dock', 'epi', 'follow', 'seam'],
+  seam: ['id', 'when', 'say', 'ch'],
+  seamx: ['x', 'when'],
   beat: ['id', 'k', 'leg', 'wd', 'slot', 'fixed', 'at', 'ev', 'title', 'label', 'when', 'scene', 'ch', 'var', 'pri', 'in', 'hub', 'once', 'rep',
     'need', 'cost', 'hot', 'limit', 'fx', 'remote', 'vc', 'bid', 'due', 'arc'],
   chat: ['id', 'ask', 'st', 'stx', 'when', 'mood', 'line', 'scene', 'opts'],
@@ -86,7 +88,7 @@ const KEYS = {
   epi: ['when', 'x', 'card'],
   street: ['id', 'when', 'at', 'slot', 'gap', 'scene', 'ch', 'leg', 'wd', 'title'],
   run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards'],
-  panel: ['bg', 'light', 'who', 'shot', 'cap', 'say', 'tag', 'kind', 'insert', 'night', 'v'],
+  panel: ['bg', 'light', 'who', 'shot', 'cap', 'say', 'tag', 'kind', 'insert', 'night', 'v', 'wear'],
   choice: ['t', 'heart', 'tone', 'cost', 'dcost', 'need', 'odds', 'win', 'lose', 'fx', 'r', 'then', 'remember', 'drink'],
   follow: ['greet', 'chats', 'race', 'sched'],
   endings: ['dock', 'noche', 'next'],
@@ -110,8 +112,12 @@ const WHEN = {
   // Added 1 Dec 2026 for Nour and Vale (tech.md 2.1): who was kissed for luck, who came up for Champagne (an id, a list, or
   // null for nobody), and at most n claims.
   luckk: 'k', podk: 'k', romnx: 'n',
+  // Added 1 Dec 2026 for the writers: another person's trust at least n ({rafael: 40}); a love secret about you has leaked
+  // (true, false, or a person id: leaked to that person); this weekend's result has the first ahead of the second
+  // (["nico", "camille"], "you" for the player), a result condition.
+  tk: 'o', leakd: 'x', rr: 'x',
 };
-const RESULT_KEYS = ['res', 'ahead', 'behind', 'rres', 'raced'];
+const RESULT_KEYS = ['res', 'ahead', 'behind', 'rres', 'raced', 'rr'];
 const MOTO1_KEYS = ['m1', 'contact', 'mahead', 'mbehind', 'rm1', 'rdnf1'];
 // The effect vocabulary (§2.8).
 const FX = new Set(['b', 't', 'scar', 'bk', 'tk', 'cash', 'mood', 'en', 'pmood', 'flag', 'unflag', 'mem', 'memk', 'gossip', 'xp', 'log', 'news',
@@ -228,6 +234,41 @@ function bibleBeats() {
   return out;
 }
 
+// Whether two choices' needs can never hold at once: a flag against its noflag, seen against notseen, met against notmet,
+// the same true-or-false key with different values, lists (rom, mood, slot...) with nothing in common, or a floor above a
+// ceiling (b 50 against bx 49).
+function needsClash(a, b) {
+  if (!isObj(a) || !isObj(b)) return false;
+  const inter = (x, y) => arr(x).some(v => arr(y).includes(v));
+  for (const [p, q] of [['flag', 'noflag'], ['seen', 'notseen'], ['met', 'notmet']]) if (inter(a[p], b[q]) || inter(b[p], a[q])) return true;
+  for (const k of Object.keys(a)) {
+    if (!(k in b)) continue;
+    const x = a[k], y = b[k];
+    if (typeof x === 'boolean' && typeof y === 'boolean' && x !== y) return true;
+    if (['rom', 'mood', 'slot', 'wd', 'dow', 'leg', 'c', 'hap', 'lodge', 'side', 'style', 'dz', 'throw', 'crown', 'plate'].includes(k) && !inter(x, y)) return true;
+    if (['luckk', 'podk'].includes(k) && !(x === null ? [null] : arr(x)).some(v => (y === null ? [null] : arr(y)).includes(v))) return true;
+  }
+  for (const k of Object.keys(WHEN)) if (WHEN[k] === 'n' && WHEN[k + 'x'] === 'n') {
+    if (typeof a[k] === 'number' && typeof b[k + 'x'] === 'number' && a[k] > b[k + 'x']) return true;
+    if (typeof b[k] === 'number' && typeof a[k + 'x'] === 'number' && b[k] > a[k + 'x']) return true;
+  }
+  return false;
+}
+// The most choices shown together: the largest set in which no two clash (two members of one var group never both play,
+// and needs that cannot hold together are never both shown). Small sets, so every subset is tried.
+function maxVisible(opts) {
+  const n = opts.length;
+  if (n > 16) return n;
+  const clash = (x, y) => (x.g === y.g && x.m !== y.m) || needsClash(x.need, y.need);
+  let best = 0;
+  for (let mask = 1; mask < (1 << n); mask++) {
+    const pick = opts.filter((_, i) => mask & (1 << i));
+    if (pick.length <= best) continue;
+    if (pick.every((x, i) => pick.slice(i + 1).every(y => !clash(x, y)))) best = pick.length;
+  }
+  return best;
+}
+
 export function check(dir = DEFAULT_DIR, opts = {}) {
   const L = opts.loaded || loadPacks(dir);
   const errors = [], warnings = [];
@@ -328,6 +369,8 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
   for (const r of racers) for (const w of [r.name, ...(r.full || '').split(/\s+/)]) if (w) rosterWords.add(w);
   const rosterRe = rosterWords.size ? new RegExp(`(?<![A-Za-z0-9])(${[...rosterWords].map(esc).join('|')})(?![A-Za-z0-9])`) : null;
   const rivals = opts.rivals !== undefined ? opts.rivals : readConst(join(ROOT, 'src/game/core.js'), 'RIVALS');
+  // The bible's tables (MIN) and its cameos (MIN, PRESENCE).
+  const bib = opts.bible === false ? {} : opts.bible || bibleBeats();
 
   // ---------- people ----------
   const people = M.people;
@@ -403,7 +446,13 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (['flag', 'noflag'].includes(k)) for (const f of arr(v)) flagReads.push({f, file, path: p, ctx});
       if (['since', 'sincer'].includes(k) && isObj(v)) for (const f of Object.keys(v)) flagReads.push({f, file, path: p, ctx});
       if (['met', 'notmet', 'with'].includes(k)) for (const x of arr(v)) personRef(x, file, p);
-      if (['spo', 'jlo', 'woo', 'sto', 'stox'].includes(k) && isObj(v)) for (const x of Object.keys(v)) personRef(x, file, p);
+      if (['spo', 'jlo', 'woo', 'sto', 'stox', 'tk'].includes(k) && isObj(v)) for (const x of Object.keys(v)) personRef(x, file, p);
+      if (k === 'tk' && isObj(v) && !Object.values(v).every(n => typeof n === 'number')) say('WHEN', file, p, 'tk is {person: trust at least n}');
+      if (k === 'leakd') { if (typeof v === 'string') personRef(v, file, p); else if (typeof v !== 'boolean') say('WHEN', file, p, 'leakd takes true, false or a person id'); }
+      if (k === 'rr') {
+        if (!Array.isArray(v) || v.length !== 2 || v[0] === v[1]) say('WHEN', file, p, 'rr is [first, second]: two rivals (or "you"), the first ahead of the second');
+        else for (const x of v) if (x !== 'you' && !rivalIds.has(x)) notRival(x, file, p);
+      }
       if (['ahead', 'behind', 'mahead', 'mbehind', 'contact', 'rdnf1'].includes(k)) for (const x of arr(v)) if (!rivalIds.has(x)) notRival(x, file, p);
       if (['rm1', 'rres', 'rpos', 'rposx', 'grudge', 'respect', 'h2h'].includes(k) && isObj(v)) for (const x of Object.keys(v)) if (!rivalIds.has(x)) notRival(x, file, p);
       if (k === 'leg') legRuleCheck(v, file, p);
@@ -466,6 +515,11 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         const [lo, hi] = T.rules.band.fee; if (v.fee < lo || v.fee > hi) say('FX', file, p, `band fee ${v.fee} is outside rules.band.fee`);
       }
       if (k === 'bet' && isObj(v) && !['top3', 'win'].includes(v.on)) say('FX', file, p, 'bet.on must be top3 or win');
+      // debt: {who: dollars (negative pays down) | "favour" (one more owed) | "clear" (dollars and favours to zero)}.
+      if (k === 'debt') { if (!isObj(v)) say('FX', file, p, 'debt is {who: n | "favour" | "clear"}'); else for (const [w, n] of Object.entries(v)) {
+        if (!(typeof n === 'number' || n === 'favour' || n === 'clear')) say('FX', file, p, `debt.${w} is a number, "favour" or "clear"`);
+        if (w !== 'boyd' && w !== 'vos' && !people[w]) personRef(w, file, p);
+      } }
       if (k === 'trav' || k === 'epi' || k === 'excl' || k === 'hid') {/* values are checked by the engine */}
     }
   }
@@ -546,6 +600,21 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (M.youngOf(id) && p.rom === 1) say('YOUNG', pf, `${id}.rom`, 'a young person is never romanceable');
       if (p.town != null && (!TOWN.includes(p.town) || c === 'tr' || c === 'mia')) say('SHAPE', pf, `${id}.town`, `town is one of ${TOWN.join(', ')}, only for town people`);
       if (p.tour != null && c !== 'tr') say('SHAPE', pf, `${id}.tour`, 'tour:true is for shared-pack people only');
+      // A tr person is in a town only through tour:true (their schedule resolves there) or trav:true (always with you), so
+      // one with neither is never anywhere (tech.md 2.4, 4.4). A bible cameo is exempt.
+      if (c === 'tr' && p.tour !== true && p.trav !== true && !bib.cameo?.has(id)) say('PRESENCE', pf, id, `${id} has neither tour:true nor trav:true, so is never in any town: add tour:true (on the circuit, placed by sched) or trav:true (always with you)`);
+      // Wardrobe (bible 3.8): wear is one string, or outfits by name ({usual, race, off, cover, rain...}) plus byLeg, a map
+      // of leg id to an outfit name: on those legs the person's kits and panels are dressed from that outfit.
+      if (isObj(p.wear)) {
+        for (const [k, v] of Object.entries(p.wear)) if (k !== 'byLeg' && typeof v !== 'string') say('WEAR', pf, `${id}.wear.${k}`, 'an outfit is a string');
+        if (p.wear.byLeg != null) {
+          if (!isObj(p.wear.byLeg)) say('WEAR', pf, `${id}.wear.byLeg`, 'byLeg is {<leg id>: <outfit name>}');
+          else for (const [g, o] of Object.entries(p.wear.byLeg)) {
+            if (!M.legById[g]) say('WEAR', pf, `${id}.wear.byLeg.${g}`, `"${g}" is not a leg id in tour.json`);
+            if (typeof o !== 'string' || o === 'byLeg' || typeof p.wear[o] !== 'string') say('WEAR', pf, `${id}.wear.byLeg.${g}`, `"${o}" is not an outfit in ${id}'s wear`);
+          }
+        }
+      } else if (p.wear != null && typeof p.wear !== 'string') say('WEAR', pf, `${id}.wear`, 'wear is a string or an object of outfits');
       if (p.dz != null && !DZ.includes(p.dz)) say('SHAPE', pf, `${id}.dz`, `dz is one of ${DZ.join(', ')}`);
       if (p.style != null && !STYLES.includes(p.style)) say('SHAPE', pf, `${id}.style`, `style is one of ${STYLES.join(', ')}`);
       if (p.moods != null && !(Array.isArray(p.moods) && p.moods.every(m => MOODS.includes(m)))) say('SHAPE', pf, `${id}.moods`, 'moods lists up, flat, down, cold');
@@ -598,13 +667,15 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         if (typeof st !== 'object' || Array.isArray(st) || Object.keys(st).some(x => !['b', 't', 'hid'].includes(x)) || !okN(st.b) || !okN(st.t) || ![undefined, 0, 1].includes(st.hid))
           say('SHAPE', pf, `${id}.start`, 'start is {b, t, hid}: bond and trust from 0 to 100, hid 0 or 1');
       }
-      // References: only for a woman casting, at most three .jpg or .png files that exist.
+      // References: only for a woman casting, at most three .jpg or .png files that exist, and never a body render: the
+      // model-based castings send their face and three-quarter renders only (tech.md 2.4; wear dresses them).
       if (p.refs != null) {
         const woman = p.cast?.both || (!p.cast && p.g === 'she');
         if (!woman) say('REFS', pf, `${id}.refs`, 'refs are only for a woman casting (two castings, or one casting with g "she")');
         if (!Array.isArray(p.refs) || p.refs.length > 3) say('REFS', pf, `${id}.refs`, 'refs is a list of at most 3 paths');
         for (const r of arr(p.refs)) {
           if (typeof r !== 'string' || !['.jpg', '.png'].includes(extname(r).toLowerCase())) say('REFS', pf, `${id}.refs`, `"${r}" must be a .jpg or .png`);
+          else if (/-body\./i.test(r)) say('REFS', pf, `${id}.refs`, `"${r}" is a body render: send the face and three-quarter renders only`);
           else if (!r.startsWith('refs/')) say('REFS', pf, `${id}.refs`, `"${r}" must be under refs/ (src/tour/refs/)`);
           // Looked up beside the packs folder first (src/tour/ for the real packs), then in src/tour/, so fixture packs
           // outside src/tour/packs can name the real renders.
@@ -613,6 +684,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       }
     }
     // lines files name a person of the pack.
+    const pressIds = new Set();
     for (const [id, Ls] of Object.entries(pk.lines || {})) {
       const lf = `${c}/lines/${id}.json`;
       const np = NONPERSON[`${c}/${id}`];
@@ -622,6 +694,33 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (np) arr(Ls.beats).forEach((b, i) => { if (b?.ev !== 'open') say('SHAPE', lf, `beats[${i}].ev`, 'the opening\'s beats are ev:"open"'); });
       const p = people[id]?.p || {};
       if (Ls.react?.flirt) { if (M.youngOf(id)) say('YOUNG', lf, 'react.flirt', 'a young person is never flirted with'); else if (p.rom !== 1) say('SHAPE', lf, 'react.flirt', 'flirt is only for a romanceable person'); }
+      // seam (race.js, K5): a tour person's text inside the race seams. grid and scrum are captions [{x, when}] whose last
+      // entry has no when; press is up to 3 questions {id, when, say, ch}; luck is one {when, say, ch}.
+      if (Ls.seam != null) {
+        if (p.tour !== true) say('SHAPE', lf, 'seam', 'seam is only for tour people (tour:true)');
+        if (!isObj(Ls.seam)) say('SHAPE', lf, 'seam', 'seam is {grid, scrum, press, luck}');
+        else {
+          for (const k of Object.keys(Ls.seam)) if (!['grid', 'scrum', 'press', 'luck'].includes(k)) say('SHAPE', lf, `seam.${k}`, `unknown key "${k}"`);
+          for (const k of ['grid', 'scrum']) if (Ls.seam[k] != null) {
+            const L2 = Ls.seam[k];
+            if (!Array.isArray(L2) || !L2.length || !L2.every(e => isObj(e) && typeof e.x === 'string')) say('SHAPE', lf, `seam.${k}`, `${k} is a list of {x, when}`);
+            else if (L2[L2.length - 1].when && Object.keys(L2[L2.length - 1].when).length) say('SHAPE', lf, `seam.${k}[${L2.length - 1}]`, `the last ${k} caption has no when: first match wins, and it is the fallback`);
+          }
+          if (Ls.seam.press != null) {
+            if (!Array.isArray(Ls.seam.press) || Ls.seam.press.length > 3) say('SHAPE', lf, 'seam.press', 'press is a list of at most 3 questions');
+            arr(Ls.seam.press).forEach((q, i) => {
+              if (!isObj(q) || typeof q.id !== 'string' || !LINE_ID.test(q.id) || !q.id.startsWith(id + '_')) say('ID', lf, `seam.press[${i}].id`, `a press question has an id starting with ${id}_`);
+              else if (pressIds.has(q.id)) say('DUPID', lf, `seam.press[${i}].id`, `id "${q.id}" twice`); else pressIds.add(q.id);
+            });
+          }
+          for (const [k, q] of [...arr(Ls.seam.press).map((q, i) => [`press[${i}]`, q]), ...(Ls.seam.luck != null ? [['luck', Ls.seam.luck]] : [])]) {
+            if (!isObj(q)) { say('SHAPE', lf, `seam.${k}`, 'a seam scene is {when, say, ch}'); continue; }
+            if (!Array.isArray(q.say) || !q.say.every(x => Array.isArray(x) && x.length === 2 && typeof x[1] === 'string')) say('SHAPE', lf, `seam.${k}.say`, 'say is [[k | "you", text]]');
+            else for (const [w] of q.say) if (w !== 'you') personRef(w, lf, `seam.${k}.say`, 'speaker');
+            if (!Array.isArray(q.ch) || !q.ch.length) say('SHAPE', lf, `seam.${k}.ch`, 'a seam scene has choices');
+          }
+        }
+      }
       if (Ls.follow) {
         for (const k of Object.keys(Ls.follow)) if (!KEYS.follow.includes(k)) say('SHAPE', lf, `follow.${k}`, `unknown key "${k}"`);
         if (p.town !== 'heart') say('SHAPE', lf, 'follow', 'a follow block is only for a town heart');
@@ -718,7 +817,9 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       const id = o.id;
       if (typeof id !== 'string' || !LINE_ID.test(id)) say('ID', f, `${base}.id`, `id "${id}" must match ^[a-z0-9_]+$`);
       else {
-        const pre = [it.owner, it.c].filter(Boolean).map(x => x + '_');
+        // An opening beat (mia/lines/open.json) about one person may take that person's id (nico_dawn, rory_sheet): it meets
+        // their bible beat for MIN.
+        const pre = [it.owner, it.c, NONPERSON[`${it.c}/${it.owner}`] && typeof o.k === 'string' && people[o.k] ? o.k : null].filter(Boolean).map(x => x + '_');
         if (!pre.some(x => id.startsWith(x))) say('ID', f, `${base}.id`, `id "${id}" must start with ${pre.join(' or ')}`);
         if (ids[id]) say('DUPID', f, `${base}.id`, `id "${id}" is already used in ${ids[id]}`);
         else ids[id] = f;
@@ -815,6 +916,15 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         for (const k of sp) if (k !== 'you') personRef(k, f, `${path}.say`, 'speaker');
       }
     }
+    // A panel's own wear ({<person in who>: <outfit name>}) dresses that person here, over wear.byLeg and the usual outfit.
+    if (p.wear != null) {
+      if (!isObj(p.wear)) say('WEAR', f, `${path}.wear`, 'a panel\'s wear is {<person in who>: <outfit name>}');
+      else for (const [k, o] of Object.entries(p.wear)) {
+        const pw = people[k]?.p.wear;
+        if (!arr(p.who).some(w => Array.isArray(w) && w[0] === k)) say('WEAR', f, `${path}.wear.${k}`, `${k} is not in this panel's who`);
+        else if (people[k] && !(isObj(pw) && o !== 'byLeg' && typeof pw[o] === 'string')) say('WEAR', f, `${path}.wear.${k}`, `"${o}" is not an outfit in ${k}'s wear`);
+      }
+    }
     if (p.bg != null && !placeOK(p.bg, it.c) && p.bg !== 'black') say('REF', f, `${path}.bg`, `place or set "${p.bg}" does not exist`);
     if (kind === 'insert' && !(P.tr?.inserts || {})[p.insert]) say('REF', f, `${path}.insert`, `insert "${p.insert}" does not exist`);
     if (PHOTO_KINDS.has(kind) && p.bg !== 'black' && (typeof p.shot !== 'string' || !p.shot.trim())) say('SHOT', f, `${path}.shot`, 'every photo panel needs a shot');
@@ -822,7 +932,45 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     for (const tg of arr(p.tag)) if (!crimeTags.has(tg) && !['calledout', 'kiss', 'crash'].includes(tg)) say('SHAPE', f, `${path}.tag`, `tag "${tg}" is not a conduct tag`);
     arr(p.v).forEach((v, j) => { for (const k of Object.keys(v || {})) if (!['when', 'cap', 'say'].includes(k)) say('SHAPE', f, `${path}.v[${j}].${k}`, `unknown key "${k}"`); });
   }
-  for (const r of cueRefs) for (const x of arr(r.x)) if (!byId[x]) pendOr(pendId(x), 'REF', r.file, r.path, `beat "${x}" does not exist`);
+  // Postcards: a town person's text whose leg is after their town's legs is carried into epi.json and plays when their
+  // pack is gone, so its when reads only flags and the calendar and the season (LATER), never the person's meters.
+  const LATER_OK = new Set(['flag', 'noflag', 'since', 'sincer', 'seen', 'notseen', 'leg', 'legx', 'rnd', 'rndx', 'c', 'wd', 'slot', 'dow', 'day', 'dayx',
+    'ph', 'road', 'home', 'visited', 'card', 'side', 'keep', 'chance', 'pos', 'posx', 'stand', 'wins', 'pods', 'champ', 'lead', 'alive', 'cash', 'fol']);
+  for (const it of list) {
+    if (it.type !== 'text' || it.c === 'tr' || it.c === 'mia' || it.o.leg == null) continue;
+    const own = M.legsOfPack(it.c), lastLi = own.length ? own[own.length - 1].li : -1;
+    const legs = M.legsOf(it.o.leg).legs, later = legs.filter(g => g.c !== it.c);
+    if (!later.length) continue;
+    if (later.some(g => g.li < lastLi)) say('LATER', it.file, `${it.path}.leg`, `a town text on another pack's leg is a postcard: it is sent after ${it.c}'s legs, never before`);
+    for (const k of Object.keys(it.o.when || {})) if (!LATER_OK.has(k)) say('LATER', it.file, `${it.path}.when.${k}`, `a postcard (a text after ${it.c}'s legs) is read without ${it.c}'s pack: its when reads flags, the calendar and the season, not "${k}"`);
+    if (typeof it.o.need === 'string') say('LATER', it.file, `${it.path}.need`, 'a postcard cannot ask you to be somewhere in a town you have left');
+  }
+  // "enddock" is the End of the Dock (tr/endings.json dock) as a cue target: the finale's chain ends on it (tech 2.2).
+  const dockOK = Array.isArray(P.tr?.endings?.dock) || pendingPacks.has('tr');
+  for (const r of cueRefs) for (const x of arr(r.x)) if (x === 'enddock' ? !dockOK : !byId[x]) pendOr(pendId(x), 'REF', r.file, r.path, x === 'enddock' ? 'the End of the Dock (tr/endings.json dock) does not exist' : `beat "${x}" does not exist`);
+  // Cue chains: a beat cued by a fixed beat (or by a beat so cued) plays in that beat's slot, straight after it, so it may
+  // host parts like a fixed beat (hav_res cues hav_shore, whose parts are Yoyi's, Hap's and Quinn's; hav_shore cues
+  // enddock). The End of the Dock ends every chain: only the chain from the beat that fills !enddock may cue it, and a
+  // beat that cues it cues nothing after it.
+  const cuesOf = it => { const out = []; for (const {fx, path} of fxOf(it)) if (isObj(fx)) for (const x of arr(fx.cue)) out.push({x, path: `${path}.cue`}); return out; };
+  const chained = new Map();
+  {
+    const queue = list.filter(it => it.type === 'beat' && it.o.fixed).map(it => [it, it]);
+    while (queue.length) {
+      const [it, root] = queue.shift();
+      for (const {x} of cuesOf(it)) { const b = byId[x]; if (b && !b.o.fixed && !chained.has(b)) { chained.set(b, root); queue.push([b, root]); } }
+    }
+  }
+  const endRoots = new Set();
+  for (const g of M.legs) { const s = M.seams(g).find(s => s.v === '!enddock'); if (s) for (const it of list) if (it.type === 'beat' && it.o.fixed && posOf(it).legs.includes(g) && itemTime(M, it, byId).wd === s.wd && itemTime(M, it, byId).slot === s.slot) endRoots.add(it); }
+  for (const it of list) {
+    const cs = cuesOf(it);
+    const i = cs.findIndex(c => c.x === 'enddock');
+    if (i < 0) continue;
+    const root = it.o.fixed ? it : chained.get(it);
+    if (!root || !endRoots.has(root)) say('ENDDOCK', it.file, cs[i].path, 'only the beat that fills !enddock (or a beat it cues) may cue the End of the Dock');
+    for (const c of cs) if (c.x !== 'enddock') say('ENDDOCK', it.file, c.path, `nothing plays after the End of the Dock: "${c.x}" is cued beside it`);
+  }
   for (const r of seenRefs) if (!byId[r.x]) pendOr(pendId(r.x), 'REF', r.file, r.path, `beat "${r.x}" does not exist`);
   for (const r of runRefs) if (!arr(P[r.c]?.runs).some(x => x?.id === r.x)) say('REF', r.file, r.path, `run "${r.x}" is not in ${r.c}/runs.json`);
   for (const r of cardReads) if (!cardSets.has(r.x)) pendOr(pendId(r.x) || (rosterPending ? 'people' : null), 'REF', r.file, r.path, `card "${r.x}" is never given`);
@@ -895,17 +1043,24 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (!h) { say('PART', p.file, `${p.path}.in`, `host "${host}" does not exist`); continue; }
       const hl = posOf(h).legs.map(g => g.id).join(), pl = p.o.leg != null ? M.legsOf(p.o.leg).legs.map(g => g.id).join() : hl;
       const seamEv = ['between', 'post', 'pre'].includes(h.o.ev);
-      if (!h.o.fixed && !seamEv) say('PART', p.file, `${p.path}.in`, `host "${host}" must be a fixed beat or play in a seam`);
+      if (!h.o.fixed && !seamEv && !chained.has(h)) say('PART', p.file, `${p.path}.in`, `host "${host}" must be a fixed beat, play in a seam, or be cued by a fixed beat`);
       if (pl !== hl) say('PART', p.file, `${p.path}.leg`, `a part plays in its host's leg (${hl})`);
       const nch = seqsOf(p).choices.length;
-      if (!h.o.hub && nch > 1) say('PART', p.file, `${p.path}.ch`, 'a part has at most one choice');
+      if (!h.o.hub && nch > 2) say('PART', p.file, `${p.path}.ch`, 'a part has at most two choices');
       if (p.o.fixed) {/* reported above */}
     }
     if (h && !h.o.hub) {
-      // A var group host offers the choices of whichever member plays: count the largest.
+      // What the player sees at once: the host's choices (one member of its var group plays), and each part's (one member
+      // of a part's var group plays), less choices whose needs cannot hold together. A part with two choices must keep the
+      // scene to 3 (PART); otherwise more than 3 is a warning (the band holds 3, and the host's own come first).
       const hosts = h.o.var === host ? (varGroups[`${h.c}|${host}`] || [h]) : [h];
-      const total = Math.max(...hosts.map(x => seqsOf(x).choices.length)) + ps.reduce((a, p) => a + seqsOf(p).choices.length, 0);
-      if (total > 3) warn('PARTWARN', h.file, h.path, `host ${host} and its parts offer ${total} choices; the band holds 3, and the host's own come first`);
+      const opts = [];
+      hosts.forEach(x => seqsOf(x).choices.forEach(({ch}) => opts.push({g: 'host', m: x, need: ch?.need})));
+      for (const p of ps) seqsOf(p).choices.forEach(({ch}) => opts.push({g: typeof p.o.var === 'string' ? 'var:' + p.o.var : 'part:' + p.o.id, m: p, need: ch?.need}));
+      const total = maxVisible(opts);
+      const two = ps.find(p => seqsOf(p).choices.length === 2);
+      if (total > 3 && two) say('PART', two.file, `${two.path}.ch`, `host ${host} and its parts can show ${total} choices at once: a part may hold two only while the scene shows 3 at most`);
+      else if (total > 3) warn('PARTWARN', h.file, h.path, `host ${host} and its parts can show ${total} choices at once; the band holds 3, and the host's own come first`);
     }
     if (h?.o.hub && ps.length < 1) say('PART', h.file, h.path, 'a hub has conversations');
   }
@@ -942,6 +1097,9 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     return t.wds.every(wd => t.slots.every(sl => (wd === s1.wd && sl === 'n') || (wd === s1.wd + 1 && sl === 'm')));
   };
   const allowedRes = it => {
+    // The Sunday press conference comes after the motos; the grid, the Saturday scrum and race morning come before.
+    if (it.type === 'seam' && it.seam === 'press') return {res: true, m1: true};
+    if (it.type === 'seam' || it.type === 'seamx') return {res: false, m1: false};
     if (['home'].includes(it.type) || ['post', 'travel', 'home', 'gap'].includes(it.o.ev)) return {res: true, m1: true};
     if (['epi', 'dock', 'end', 'endp', 'endtext', 'wake'].includes(it.type)) return {res: true, m1: true};
     const host = it.o.in && byId[it.o.in];
@@ -1021,6 +1179,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     const k = o.k || it.owner;
     if (k) inFrame.add(k);
     for (const x of panels) for (const s of arr(x.p.say)) if (s?.[0] && s[0] !== 'you') inFrame.add(s[0]);
+    if (it.type === 'seam') for (const s of arr(o.say)) if (Array.isArray(s) && typeof s[0] === 'string' && s[0] !== 'you') inFrame.add(s[0]);
     // Scope: a pack names its own people and places, and tr people. Miami people only through a remote call, a phone
     // panel or a fly-out; dock and epi panels may name <c>:<place> anywhere.
     const legsHere = posOf(it).legs;
@@ -1316,7 +1475,8 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
         for (const m of last.matchAll(/\{[A-Za-z]+:([a-z0-9]+)\}/g)) prevNames.push(m[1]);
         if (nameRe) for (const m of last.replace(/\{[^}]*\}/g, ' ').matchAll(nameRe)) prevNames.push(...nameIdx[m[1]]);
       }
-      return {speaker, speakers, who: x.who, prevNames};
+      // A seam caption (grid, scrum) is about the race over its owner's own seam: the owner is in frame.
+      return {speaker, speakers, who: x.who || (owner && /^seam\./.test(path) ? [owner] : undefined), prevNames};
     }
     function pronounCheck(file, path, s, x) {
       const mentions = [];
@@ -1501,10 +1661,23 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       const top = /people\.json$/.test(rel) ? 'info' : /(press|radio)\.json$/.test(rel) ? 'press' : /(sets|inserts)\.json$/.test(rel) ? null : null;
       visit(rel, c, v, '', top);
     }
+    // The people.json fields that go to the live-lines model through talkcast.json (role, v, each mood, each know, cold,
+    // ambition) are read for pronouns too. In a person's own entry the person is the one in frame: a bare "his" with no
+    // nearer one-casting antecedent is about them, so it is an error for a two-casting person.
+    for (const [rel, v] of Object.entries(L.files)) {
+      if (!/^[a-z]{2,3}\/people\.json$/.test(rel) || !isObj(v)) continue;
+      for (const [id, p] of Object.entries(v)) {
+        if (!isObj(p)) continue;
+        const ctx = {speaker: null, speakers: [], who: [id], prevNames: []};
+        const one = (s, path) => { if (typeof s === 'string') pronounCheck(rel, `${id}.${path}`, s, ctx); };
+        for (const k of ['role', 'v', 'cold', 'ambition']) one(p[k], k);
+        if (isObj(p.mood)) for (const [m, s] of Object.entries(p.mood)) one(s, `mood.${m}`);
+        arr(p.know).forEach((s, i) => one(s, `know[${i}]`));
+      }
+    }
   }
 
   // ---------- minimums (bible 0.2) ----------
-  const bib = opts.bible === false ? {} : opts.bible || bibleBeats();
   // A bible id is met only by a real scene: a beat (a part or a hub conversation included), a date, a call, a text, a
   // street encounter, an ultimatum or a home or morning beat with that id, or a var group of that name (doh_res). Ids
   // the bible names that are not scenes (flags, cards, plans) are left out of its tables by bibleBeats.

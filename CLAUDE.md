@@ -330,6 +330,10 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   match with `g3Aim`, using the rig's own bone lengths. Each racer gets a copy of the skeleton (`g3RiderCopy`) and their
   hull colour on the gear (the model's orange is swapped). Bone names must be the Mixamo-style set in `RIG3`. The
   podium and award ceremony still use built riders, and the back number plate is gone with the built body.
+- The Miami ski (`models/ski-miami/`, from `models-source/ski-miami.glb`): Dustin's black ski with pink and cyan stripes,
+  chosen on Dec 1 2026 as the player's ski in Plate One, keeping its own look with the player's number on the plates (still
+  repaintable). The made-up brand names, the 77 and their raised letters were taken out of the paint and normal map, and the
+  stray skin Meshy put on it was removed. 10,346 triangles, 1.9 MB. Nothing loads it yet.
 - Budget per ski with rider: 40,000 triangles or fewer, 1024 px textures, about 2 MB after `npm run model`.
 - Why `model.json` plus JPEGs instead of `.glb`: the old claude.ai host wouldn't serve `.glb`. Any normal host would,
   but the folder form works everywhere, so it stays.

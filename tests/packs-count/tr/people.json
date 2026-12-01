@@ -472,6 +472,7 @@
   "n": "Quinn",
   "full": "Quinn Adair",
   "age": 36,
+  "tour": true,
   "rom": 1,
   "cast": {
    "design": "w",
@@ -575,6 +576,7 @@
   "n": "Lux",
   "full": "Lux Navarro",
   "age": 31,
+  "tour": true,
   "rom": 1,
   "cast": {
    "design": "w",
@@ -720,6 +722,7 @@
   "n": "Marisa",
   "full": "Marisa Kell",
   "age": 47,
+  "tour": true,
   "g": "she",
   "rom": 0,
   "role": "Northwake team principal",
@@ -824,6 +827,7 @@
   "n": "Teo",
   "full": "Teo Barragán",
   "age": 44,
+  "tour": true,
   "g": "he",
   "rom": 0,
   "role": "Boyd's freight forwarder at every port",
@@ -1020,8 +1024,7 @@
   "ambition": "The booth: to call the races next season.",
   "refs": [
    "refs/nour-face.jpg",
-   "refs/nour-34.jpg",
-   "refs/nour-body.jpg"
+   "refs/nour-34.jpg"
   ],
   "look": {
    "w": "warm olive-tan skin, long dark-brown hair in big loose waves with caramel lights from a centre part, arched dark brows, winged liner, coral-red lipstick, an athletic build",

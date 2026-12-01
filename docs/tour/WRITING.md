@@ -188,7 +188,7 @@ Real resolution beats run 3 to 6 panels. A rival's or traveller's Sunday-evening
 
 ### 2.5 A host beat and a part
 
-One slot holds one fixed item and one choice set (GDD 4.1). When two people belong in one fixed scene, one beat is the **host** and the other is a **part**: `in:"<host id>"`, written in the guest's own file. A part has at most one choice. Its panels are spliced in where its `when` holds, and its choice joins the host's. Host plus parts: 3 choices at most. The host, the twist (R1 wd4 Night), in `kel/lines/lise.json`:
+One slot holds one fixed item and one choice set (GDD 4.1). When two people belong in one fixed scene, one beat is the **host** and the other is a **part**: `in:"<host id>"`, written in the guest's own file. A part has at most two choices, and the host and its parts show 3 at most together, parts included (a part with two that makes 4 is refused, `PART`; otherwise more than 3 is a warning, `PARTWARN`). Choices whose `need`s cannot hold together count once: a choice whose `need` fails is hidden, not greyed. Its panels are spliced in where its `when` holds, and its choices join the host's. A part's own `fx` (beside `scene`) apply when it plays. The host, the twist (R1 wd4 Night), in `kel/lines/lise.json`:
 
 ```json
 {"id": "kel_log", "leg": "R1", "wd": 4, "slot": "n", "fixed": true, "at": "hotel", "title": "The visitor log",
@@ -215,6 +215,8 @@ The part, in `beats` of `kel/lines/omar.json`:
 ```
 
 A part needs no `leg`, `wd` or `slot`: it plays in its host's. It is never `fixed`. It counts toward its owner's minimums.
+
+**Cue chains.** A beat's `fx` `cue` plays the named beat straight after it, in the same slot, before the slot passes: no recap, call or text comes between. A beat cued by a fixed beat (or by a beat so cued) may host parts like a fixed one. The season finale on R9 wd7 Evening is one chain: `hav_res` (the Havasu writer's fixed var group filling `!enddock`; parts `camille_gesture`, `nico_duel`) has `"fx": {"cue": "hav_shore"}` on every member; `hav_shore` (not fixed: `leg:"R9"`, `wd:7`, `slot:"e"`, no `ev`; parts `yoyi_credit`, `hap_call`, `quinn_finale`, each with `"in": "hav_shore"`) has `"fx": {"cue": "enddock"}`; `enddock` is the End of the Dock (`tr/endings.json` `dock` and the waiting person's `dock`). Only that chain may cue `enddock`, and nothing is cued beside it (`ENDDOCK`).
 
 ### 2.6 A hub
 
@@ -344,9 +346,29 @@ Every ♥ role has two castings, a man and a woman, with one name, one history a
 
 ### 4.3 `refs` (Nour and Vale only)
 
-Two woman castings are made from Dustin's 3D models. Their `people.json` entries carry `refs`: paths relative to `src/tour/`, used for the **woman casting's anchor portrait only**. Every file must exist under `src/tour/refs/` (`REFS`). Nour (C2): `"refs": ["refs/nour-face.jpg", "refs/nour-34.jpg", "refs/nour-body.jpg"]`. Vale (C3): only the two cropped renders are sent, face and three-quarter; the full-body render stays in the folder unsent (bible 4.16, tech §7). Nobody else has `refs`. Their man castings are made from text.
+Two woman castings are made from Dustin's 3D models. Their `people.json` entries carry `refs`: paths relative to `src/tour/`, used for the **woman casting's anchor portrait only**. Every file must exist under `src/tour/refs/` (`REFS`). Both list the face and three-quarter renders only: Nour (C2) `"refs": ["refs/nour-face.jpg", "refs/nour-34.jpg"]`, Vale (C3) `"refs": ["refs/vale-face.jpg", "refs/vale-34.jpg"]`. The full-body render stays in the folder unsent (tech §2.4); a `-body.` render in `refs` is refused (`REFS`). `wear` dresses them. Nobody else has `refs`. Their man castings are made from text.
 
 ---
+
+### 4.4 Wardrobe by leg (`wear.byLeg`)
+
+`wear` is one string, or outfits by name: `usual` (the portrait and every picture by default), `race` (kits in the pits for a rival), `off`, and any others you need. `byLeg` maps leg ids to an outfit name; on those legs the person's kits and panels are dressed from that outfit. Nour (bible 3.8): `"wear": {"usual": "…", "off": "…", "cover": "the kit's trousers and its black zip jacket, closed over the vest", "rain": "a black rain shell over the kit", "byLeg": {"R1": "cover", "R7": "cover", "R6": "rain"}}`. A panel may dress someone itself: `"wear": {"nour": "off"}` on the panel (the person must be in its `who`); that wins over `byLeg`. Keys must be leg ids and values outfits in that person's `wear` (`WEAR`). Only the pictures dressed differently change; a kit shown on several legs (a travel set) is dressed only when every one of its legs names the same outfit.
+
+### 4.5 Postcards (a town person's text on a later leg)
+
+A town person's `texts` entry with a `leg` after their town's legs is a **postcard**: the build carries it into `epi.json` with the sender's name, casting and portraits, and it arrives on that leg like any text, after their pack has gone (a fling's card from Olbia two rounds later: `{"id": "sacha_t_olbia", "leg": "R5", "when": {"flag": "doh_sacha_fling"}, "text": "…", "opts": [...]}` in `doh/lines/sacha.json`). Its `when` reads only flags, the calendar and the season (`flag`, `noflag`, `since`, `seen`, `leg`, `wd`, `slot`, `c`, `visited`, `card`, `pos`, `wins`, `champ`…), never the person's meters (`b`, `t`, `sp`, `st`…), and it takes no `need` (`LATER`). It is never on a leg before its town. Its choices' `fx` name only its own pack's people and places.
+
+### 4.6 Race-seam text (`seam`, tour people only)
+
+A tour person (`tour:true`; Nour first) may have `seam` in their lines file: text that race.js plays over the race seams' own pictures, so it has no `shot` and makes no picture. `"seam": {"grid": [{"x": "caption", "when": {…}}, …, {"x": "fallback"}], "scrum": [same], "press": [{"id": "nour_press_1", "when": {…}, "say": [["nour", "…"]], "ch": [choices]}], "luck": {"when": {…}, "say": [["nour", "…"]], "ch": [choices]}}`. `grid` is the caption under the pontoon panel before each moto, `scrum` the Saturday scrum's (give the rounds with `when.leg`); the first that matches wins and the last has no `when`. `press` is up to 3 questions in the Sunday press conference (these may read the weekend result); `luck` is the race-morning kiss for luck. Choices are ordinary choices: ♥ gated as usual, `fx` may set flags (`nour_benched`). Every word rule applies (`LEN`, tokens, `CRIMEME`, `PRONOUN`: a bare pronoun in a caption is about the owner).
+
+### 4.7 Added 1 Dec 2026: conditions, effects and ids
+
+- `tk: {"rafael": 40}`: that person's trust is at least 40. `leakd: true | false | "nico"`: a love secret about you has leaked (to anyone, to nobody, to Nico); a confession is not a leak. `rr: ["nico", "camille"]`: this weekend's result has Nico ahead of Camille (`"you"` for the player); a result condition, so only where results may be read.
+- `debt: {"boyd": "clear"}` sets the dollars and the favours owed to Boyd to 0; numbers and `"favour"` work as before.
+- `rform: {"camille": {"top": 0.01}}` or `{"camille": {"turn": -0.02}}`: the rival's form for the next race only, one axis per key (`top`, `turn`, `launch`), clamped with the rest at 0.02 summed. Two choices, two `rform`s (helped: +0.01; kept secret: -0.02).
+- An opening beat about one person (`mia/lines/open.json`, `ev:"open"`, `k:"nico"`) may take that person's id (`nico_dawn`, `rory_sheet`) and counts as their bible beat.
+- Strong language (decisions 7) is on `tour.json` `en`: shit, fuck, asshole and their forms, bastard, goddamn, damn, hell, piss.
 
 ## 5. The content line
 
@@ -399,6 +421,8 @@ A beat about the envelopes that offers you nothing (Dian's photographs at Toba) 
 - **Everyone is an adult.** `age` is required for everyone. Anyone with `rom:1` is 25 or older (`AGE`).
 - **`young`** is anyone under 25 (Ronny 22, Tan 23, Hamad 24, Lili 21). Never romanceable, never flirted with, never in a scene with a ♥ choice, a kiss or a romance effect (`YOUNG`). No "kid", "girl" or "boy" for them; nothing reads young.
 - **`shield`** keeps a person out of topics by name. Varga Lili has `["romance","nightlife","betting","crime"]`: no ♥ choice, no drinking scene, no Night scene at a bar or party, no beat with `bet`, `band`, `dcost`, `dirty`, `run` or `heat` (`SHIELD`).
+- **Who is in town (`PRESENCE`).** A `tr` person is somewhere only through `tour:true` (on the circuit: their `sched` places them) or `trav:true` (always with you, Rory). One with neither is never in any town and is refused, unless the bible makes them a cameo.
+- **Pronouns in `people.json`.** `role`, `v`, each `mood`, each `know`, `cold` and `ambition` go to the live-lines model, so `PRONOUN` reads them too: in a two-casting person's own entry a bare "his" or "her" is about them. Name them again ("Vale's own line") or leave the pronoun out.
 - **Town limits (`LIMIT`).** Doha is `restraint`: no kiss and no overnight, with anyone, a partner who flew in included: talk, dinner, a hand held in a car. Toba: a kiss by the lake at most, no overnight. Havasu: no new romance; the season's last choice is among people you already love.
 - **Every scene with a ♥ choice has a choice without one** (`NOHEART`). At most three ♥ choices are offered in a day.
 
@@ -483,7 +507,13 @@ Each line below is the checker's real output on a copy of the examples above, br
 |---|---|
 | `ERROR [VAR] kel/lines/omar.json beats[4]: var group omar_ledger must end in a catch-all with no when` | End every `var` group with a beat that has no `when`. |
 | `ERROR [RESOLVE] kel/lines/bram.json beats[3]: resolution kel_res has no beat for band dnf` | The resolution has a beat for each of `win`, `pod`, `pts`, `back`, `dnf`, and a catch-all. |
-| `ERROR [PART] kel/lines/omar.json beats[5].ch: a part has at most one choice` | Give a part one choice. Put the rest in the host, or drop them. |
+| `ERROR [PART] kel/lines/omar.json beats[5].ch: a part has at most two choices` | Two at most. Put the rest in the host, or drop them. |
+| `ERROR [PART] kel/lines/omar.json beats[5].ch: host kel_log and its parts can show 4 choices at once: a part may hold two only while the scene shows 3 at most` | Cut a choice, or give twins opposite `need`s (`{"b": 50}` and `{"bx": 49}`) so only one shows. |
+| `ERROR [PRESENCE] tr/people.json quinn: quinn has neither tour:true nor trav:true, so is never in any town` | Add `"tour": true` (on the circuit, placed by `sched`) or `"trav": true` (always with you). |
+| `ERROR [WEAR] tr/people.json nour.wear.byLeg.R6: "rain" is not an outfit in nour's wear` | Add the outfit (`"rain": "…"`) to `wear`, or fix the name or the leg id. |
+| `ERROR [REFS] tr/people.json nour.refs: "refs/nour-body.jpg" is a body render` | List the face and three-quarter renders only. |
+| `ERROR [LATER] kel/lines/noa.json texts[1].when.b: a postcard … its when reads flags, the calendar and the season, not "b"` | Gate the postcard on a flag your town's beats set (`kel_noa_fling`). |
+| `ERROR [ENDDOCK] hav/lines/x.json beats[2].fx.cue: only the beat that fills !enddock (or a beat it cues) may cue the End of the Dock` | Cue `enddock` only at the end of the finale chain. |
 | `WARN [PARTWARN] kel/lines/lise.json beats[0]: host kel_log and its parts offer 4 choices; the band holds 3, and the host's own come first` | Agree with the host's writer on 3 choices in all. |
 | `ERROR [ONEFIXED] kel/lines/tavi.json beats[1]: R1 4 a holds 2 fixed items (beat kel_duel, beat tavi_rebound): one per leg, day and slot` | Make one a part of the other (`in`), or take `fixed` off it and give it a free slot. |
 | `ERROR [FLAGREAD] kel/lines/omar.json beats[2].when.flag: flag "kel_teo_helps" is read but never set` | Usually a typo. Read a flag that is set, at or before this leg. |
