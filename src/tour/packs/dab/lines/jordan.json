@@ -1323,7 +1323,7 @@
      "heart": true,
      "tone": "bold",
      "need": {
-      "b": 50,
+      "b": 30,
       "sp": 60
      },
      "fx": {
@@ -1569,7 +1569,8 @@
       "sober": true
      },
      "fx": {
-      "sp": 6
+      "sp": 6,
+      "rom": 2
      },
      "then": [
       {
@@ -1708,7 +1709,8 @@
      "heart": true,
      "tone": "honest",
      "fx": {
-      "sp": 6
+      "sp": 6,
+      "rom": 2
      },
      "r": "Jordan lets you, all the way to eight o'clock. Then the whistle."
     },
