@@ -9,7 +9,7 @@
     "bg": "church",
     "light": "night",
     "who": [],
-    "shot": "The open doors of a white hillside church at dusk, warm light spilling down the steps, rows of singers inside seen from the path below.",
+    "shot": "The open doors of a white hillside church at night, warm light spilling down the steps, rows of singers inside seen from the path below.",
     "cap": "Choir practice spills out of the church doors and down the hill."
    },
    {
@@ -21,7 +21,7 @@
       "up"
      ]
     ],
-    "shot": "Togar in the church doorway at dusk with a hymn book in one hand, beckoning toward the camera with the other, choir behind him.",
+    "shot": "Togar in the lit church doorway at night with a hymn book in one hand, beckoning toward the camera with the other, choir behind him.",
     "say": [
      [
       "togar",
@@ -228,14 +228,14 @@
     "bg": "palmwine",
     "light": "night",
     "who": [],
-    "shot": "A grill of whole lake fish over coals at a roadside stall at dusk, smoke curling under a tin roof, a cook fanning the coals.",
+    "shot": "A grill of whole lake fish over glowing coals at a roadside stall at night, smoke curling under a tin roof, a cook fanning the coals.",
     "cap": "The cook turns the fish with her fingers and asks where you're from."
    },
    {
     "bg": "palmwine",
     "light": "night",
     "who": [],
-    "shot": "A plate of grilled lake fish, rice and green chilli sauce on a wooden bench at dusk, a glass of sweet tea beside it.",
+    "shot": "Grilled lake fish lined up on banana leaves on the stall counter at night under a single bulb, bowls of rice and green chilli sauce beside them.",
     "cap": "Miami, you say. She has a cousin in Miami. Of course she does."
    }
   ],
