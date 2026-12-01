@@ -260,6 +260,8 @@ export function fxOf(it) {
 export function whensOf(it) {
   const o = it.o, out = [];
   if (o.when && typeof o.when === 'object') out.push({w: o.when, path: `${it.path}.when`, own: true});
+  // A var group member's group gate is a when like its own.
+  if (o.vgate && typeof o.vgate === 'object') out.push({w: o.vgate, path: `${it.path}.vgate`, own: true});
   if (o.need && typeof o.need === 'object') out.push({w: o.need, path: `${it.path}.need`});
   const {seqs, choices} = seqsOf(it);
   for (const {ch, path} of choices) if (ch.need && typeof ch.need === 'object') out.push({w: ch.need, path: `${path}.need`});

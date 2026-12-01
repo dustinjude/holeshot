@@ -135,6 +135,9 @@ const WHEN={
   woo:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].wo>=n),
   // Added 1 Dec 2026 (tech 2.7): another person's trust at least n ({rafael:40}), the condition twin of the tk effect.
   tk:v=>Object.entries(v).every(([o,n])=>!!S.pp[o]&&S.pp[o].t>=n),
+  // Added 1 Dec 2026 (tech 2.7): at least n dates played with each person named ({ari:3}). dc counts every date played;
+  // an older save has only dv, the distinct dates seen, which is a floor.
+  dates:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&Math.max(p.dc||0,arr(p.dv).length)>=n}),
   // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
   // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
   leakd:v=>{const hit=o=>S.sec.some(s=>s.via&&s.kind==="love"&&(o==null||s.o===o||(s.o==="*"&&s.k!==o)));return v===false?!hit():hit(v===true?null:v)},
@@ -382,10 +385,12 @@ const markB=id=>{S.bt[id]={d:S.dn,l:S.leg}};
 const timeOk=b=>(b.leg==null||legIn(b.leg))&&(b.wd==null||inr(wdNow(),b.wd))&&(b.slot==null||inr(slotId(S.sl),b.slot));
 const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,b.when);
 // A var group plays one member: the first by pri (highest first), then file order, whose when holds. Once one has played
-// the whole group is done.
+// the whole group is done. A group gate (vgate, the same when on every member that carries one) is read first: when it
+// fails no member plays and the slot is free. stat ignores it, as it ignores every condition.
 function varPick(name,o={}){
   const ms=VARS[name]||[];
   if(ms.some(m=>S.bt[m.id]!=null&&seenB(m)))return null;
+  const gm=ms.find(m=>m.vgate);if(gm&&!o.stat&&!whenOk(gm.k,gm.vgate))return null;
   return ms.map((m,i)=>[m,i]).sort((a,b)=>(b[0].pri||0)-(a[0].pri||0)||a[1]-b[1]).map(x=>x[0]).find(m=>o.stat?true:beatLive(m,o))||null;
 }
 // Picks what plays among beats offered together: singles as they are, each var group resolved once.
@@ -545,7 +550,9 @@ function playDate(k,d,pl){
   S.cash-=pl.cost||0;if(pl.en)S.en=cl(S.en+pl.en);
   if(pl.at&&L[pl.at])S.at=pl.at;
   if(S.hearts.dn!==S.dn)S.hearts={dn:S.dn,n:0};S.hearts.n++;
-  p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id);p.cx=S.dn;
+  p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id);p.cx=S.dn;p.dc=(p.dc||0)+1;
+  // A played date is seen like a beat, so seen:"ari_d_colada" reads it.
+  markB(d.id);
   fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2)p.st=2;
   const ch=choices(k,d.ch,t,()=>afterScene(1));
   cut(t,arr(d.scene).map(pn=>Object.assign({_k:k},pn)),ch.length?ch:[["Walk home",()=>afterScene(1)]],{src:d.id,k});

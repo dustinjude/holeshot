@@ -195,4 +195,20 @@ export const cases = [
   {name: 'a panel\'s wear names someone not in who', code: 'WEAR', mutate: f => { Object.assign(people(f, 'tr').vela.wear, {cover: 'a closed black jacket'}); find(f, 'omar_tea').scene[0].wear = {vela: 'cover'}; }},
   {name: 'refs on a man', code: 'REFS', mutate: f => { people(f, 'kel').bram.refs = ['refs/marin-face.jpg']; }},
   {name: 'refs outside refs/', code: 'REFS', mutate: f => { people(f, 'mia').marin.refs = ['good/tour.json.jpg']; }},
+  // Added 1 Dec 2026: needs about different people do not clash; the throw band's own fields; seam press ids and then;
+  // dates and vgate; a word with an apostrophe.
+  {name: 'host b 50 and a part\'s bx 49 about someone else both show (4 choices)', code: 'PART', mutate: f => { find(f, 'vela_meet').ch[0].need = {b: 50}; find(f, 'noa_recuse').ch = [{t: 'Thank Noa', need: {bx: 49}}, {t: 'Say nothing to Noa'}]; }},
+  {name: 'band vs a person who is not a rival', code: 'FX', mutate: f => { find(f, 'marin_fish').ch[0].fx.band = {lo: 2, hi: 5, moto: 2, fee: 20000, vs: 'noa'}; }},
+  {name: 'band lo above hi', code: 'FX', mutate: f => { find(f, 'marin_fish').ch[0].fx.band = {lo: 6, hi: 5, moto: 2, fee: 20000}; }},
+  {name: 'band hi past 12', code: 'FX', mutate: f => { find(f, 'marin_fish').ch[0].fx.band = {lo: 2, hi: 13, moto: 2, fee: 20000}; }},
+  {name: 'band lo not a whole number', code: 'FX', mutate: f => { find(f, 'marin_fish').ch[0].fx.band = {lo: 1.5, hi: 5, moto: 2, fee: 20000}; }},
+  {name: 'band moto 0', code: 'FX', mutate: f => { find(f, 'marin_fish').ch[0].fx.band = {lo: 2, hi: 5, moto: 0, fee: 20000}; }},
+  {name: 'a press id that is a beat\'s id', code: 'DUPID', mutate: f => { f['tr/lines/vela.json'].seam.press[0].id = 'vela_meet'; }},
+  {name: 'then on a press choice', code: 'SHAPE', mutate: f => { f['tr/lines/vela.json'].seam.press[0].ch[0].then = [{kind: 'black', cap: 'Later.'}]; }},
+  {name: 'then on a luck choice\'s win', code: 'SHAPE', mutate: f => { f['tr/lines/vela.json'].seam.luck.ch[1].win = {then: [{kind: 'black', cap: 'Later.'}]}; }},
+  {name: 'dates takes whole numbers by person', code: 'WHEN', mutate: f => { find(f, 'omar_tea').when = {dates: {noa: 'many'}}; }},
+  {name: 'vgate on a beat with no var group', code: 'VAR', mutate: f => { find(f, 'omar_tea').vgate = {st: 0}; }},
+  {name: 'two vgates in one var group', code: 'VAR', mutate: f => { for (const b of f['kel/lines/bram.json'].beats) if (b.var === 'kel_res') b.vgate = {st: b.id === 'kel_res_any' ? 1 : 0}; }},
+  {name: 'an unknown condition in a vgate', code: 'WHEN', mutate: f => { for (const b of f['kel/lines/bram.json'].beats) if (b.var === 'kel_res') b.vgate = {moonphase: 1}; }},
+  {name: 'a word with an apostrophe no list carries', code: 'LANG', mutate: f => cap(f, 'omar_tea', 'Omar says the nor\'wester is coming.')},
 ];
