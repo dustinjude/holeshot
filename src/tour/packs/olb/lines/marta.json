@@ -1,0 +1,532 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Good mood. Not for you. Keep walking.",
+    "I'm off shift and happy. You're about to change one of those.",
+    "The smile's for the waiter. Sorry."
+   ],
+   "flat": [
+    "What.",
+    "Owners have wasted less of my time. Not many.",
+    "Say it fast. I bill like a captain now."
+   ],
+   "down": [
+    "Not today. I've got nothing left to be polite with.",
+    "Long day. Longer with you in it.",
+    "Leave me alone a minute. It's all I'm asking for."
+   ],
+   "cold": [
+    "No.",
+    "I've served better people a worse breakfast. Go.",
+    "You know what my face is saying. I'll let it finish."
+   ]
+  },
+  "0": {
+   "up": [
+    "You're the rider. Efisio's rider. I'm the cousin with the manners.",
+    "Marta. Stewardess. Four languages, all of them sarcastic.",
+    "Off a superyacht and on dry land. Look at me, a person again.",
+    {"x": "Sit. A spritz here costs less than one ice cube on my boat.", "at": "corso"}
+   ],
+   "flat": [
+    "Marta. Efisio's cousin. Don't believe a word he said about me.",
+    "You look like someone who's never read a guest preference sheet. Lucky.",
+    "Hello. I'm off duty, which means I'm allowed to judge you.",
+    {"x": "Somebody has to watch your knots. Today it's me.", "at": "quay"}
+   ],
+   "down": [
+    "Eighteen-hour day. My face is still smiling at someone who isn't here.",
+    "Sorry. I'm still folding towels in my head.",
+    "Not much left in me. The owner had guests."
+   ],
+   "cold": [
+    "No autographs. I mean mine.",
+    "I'm off duty. That includes you.",
+    "Mm. Next."
+   ]
+  },
+  "1": {
+   "up": [
+    "You again. Good. I was running out of people to be rude about.",
+    "The owner flew home. Two days of nobody ringing a bell at me.",
+    "Efisio says you're stubborn. He means it nicely, which worries me.",
+    {"x": "Order the mussels. They're Efisio's. Say I sent you, he'll hate it.", "at": "corso"},
+    {"x": "The stern is yours. The attitude is mine.", "at": "quay", "when": {"flag": "olb_marta_trial"}}
+   ],
+   "flat": [
+    "Hey. Sit or walk, but decide. I decide things for a living.",
+    "Same polo. Different boat. Same owner, basically.",
+    "I've worked out your crew. It's you. That's the problem.",
+    {"x": "Every table here acts like it owns a yacht. None would last a day in the mess.", "at": "corso"}
+   ],
+   "down": [
+    "A guest complained about the colour of the sea. To me. Personally.",
+    "My feet are finished. My mouth isn't. Give it a minute.",
+    "No tips this week. Just compliments. You can't eat compliments."
+   ],
+   "cold": [
+    "Say it. I'll decide how much I heard.",
+    "I've had nicer from men who whistle for me.",
+    "Busy. With nothing. Still busy."
+   ]
+  },
+  "2": {
+   "up": [
+    "Hey, you. I told the crew mess about you. They're jealous.",
+    "Twelve hours off. I'm spending one on you. Be worth it.",
+    "I know which yacht owes which yacht. Ask me anything. Not that.",
+    {"x": "You came at one. People always say they will, and then they're asleep.", "when": {"flag": "olb_watched"}},
+    {"x": "Your stern is in good hands. Mine. Go on, say thank you.", "when": {"flag": "olb_marta_trial"}},
+    {"x": "Sit. I ordered for both of us. You were going to order wrong.", "at": "corso"}
+   ],
+   "flat": [
+    "Hey. You look like you slept. Teach me.",
+    "The gulf is full of boats that never move. Professionally, I find that rude.",
+    "Efisio's floats, Bastianu's wind, my opinions. The town's complete.",
+    {"x": "Quinn's clip is going round the crew phones. Nobody's saying whose idea.", "when": {"flag": "olb_quinn_clip"}}
+   ],
+   "down": [
+    "Someone's caviar was the wrong temperature. My fault, apparently.",
+    "I'm tired in four languages.",
+    "Sit. I'll be funny again in a minute."
+   ],
+   "cold": [
+    "You were careless with me. I've served people who did that. Once.",
+    "Say it. Then I'll see.",
+    "Don't worry. I'm only taking notes."
+   ]
+  },
+  "3": {
+   "up": [
+    "Dai, sit. I saved you the chair that faces the water.",
+    "My favourite rider. Also my only rider. Still counts.",
+    "I told a captain I'm busy with a racing team. He laughed. I didn't.",
+    "You make this town feel like the night before a charter. The good part.",
+    "I've stopped being polite to you. That's how you know.",
+    {"x": "I've got the stern, you've got the throttle. Nobody else touches either.", "at": "quay", "when": {"flag": "olb_marta_trial"}},
+    {"x": "Order anything. It's on my last owner. Long story, mostly legal.", "at": "corso"}
+   ],
+   "flat": [
+    "Hey. Sit. Don't talk yet, I'm people-watching.",
+    "Ferry in, ferry out. Somebody's whole holiday, every hour.",
+    "Four languages and still no word for how you ride. Yet.",
+    "Nothing to report. Which on this coast means something's happening.",
+    "My aunt asks about you. I tell her you eat properly. Lie to her too.",
+    {"x": "Your launch looked good. I'd say better, but then you'd relax.", "at": "quay"}
+   ],
+   "down": [
+    "Rotten shift. Sit anyway. You're cheaper than a drink.",
+    "The yachts are going out without me. Good. Mostly good.",
+    "Sit with me. I'm out of jokes until the wind turns."
+   ],
+   "cold": [
+    "You let me down. Crew remember that longer than owners do.",
+    "I'm still here. That's not the same as fine.",
+    "Talk if you have to. I'm counting to ten in Italian."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "marta_c_job",
+   "ask": "Ask what a stewardess does all day",
+   "st": 0,
+   "line": "Eighteen hours. Cabins, bar, laundry. His preference sheet says: agree with him.",
+   "opts": [
+    {"t": "Ask about the worst guest", "tone": "funny", "fx": {"b": 3}, "r": "\"Wanted every ice cube the same size. I used a ruler. He checked.\""},
+    {"t": "Ask what it pays", "tone": "honest", "fx": {"t": 3}, "r": "\"The wage is small. The tips are the job. When they come.\""},
+    {"t": "Say it sounds glamorous", "fx": {"b": 1}, "r": "Marta laughs so loud a waiter comes over to check on her."}
+   ]
+  },
+  {
+   "id": "marta_c_home",
+   "ask": "Ask where she grew up",
+   "st": 1,
+   "when": {"t": 30},
+   "line": "A flat over the ferry terminal. I watched the yachts. Counted who never left.",
+   "opts": [
+    {"t": "Ask why she counted", "tone": "honest", "fx": {"t": 4}, "r": "\"Practice. I wanted to know which ones were hiring.\""},
+    {"t": "Ask if she ever got away", "tone": "sweet", "fx": {"b": 3}, "r": "\"Nine years on boats. I've been everywhere. I always end up in this gulf.\""},
+    {"t": "Say it sounds like a good view", "fx": {"b": 1}, "r": "\"It was. Diesel and money, every morning.\""}
+   ]
+  },
+  {
+   "id": "marta_c_tips",
+   "ask": "Ask about her last charter",
+   "st": 1,
+   "when": {"t": 50},
+   "line": "Three months of tips owed. Cheque's in the post, he says. He lives on a yacht.",
+   "opts": [
+    {"t": "\"Want me to go and ask him?\"", "tone": "bold", "fx": {"b": 3}, "r": "\"You, on his deck? I'd sell tickets.\""},
+    {"t": "Buy her dinner", "cost": 45, "fx": {"b": 4}, "r": "She orders the dearest thing on the menu and eats half. \"For the principle.\""},
+    {"t": "Ask why she doesn't quit", "tone": "honest", "fx": {"t": 4}, "r": "\"I am quitting. What do you think this is? I'm interviewing you.\""}
+   ]
+  },
+  {
+   "id": "marta_c_list",
+   "ask": "Ask why she never seems to sleep",
+   "st": 2,
+   "when": {"t": 60},
+   "line": "I keep a list. Every boat that meets another at night. The hour. Who crossed.",
+   "opts": [
+    {"t": "Ask who's on it", "tone": "honest", "fx": {"t": 5}, "r": "\"Half the people you've had lunch with this week.\" She doesn't grin."},
+    {"t": "Ask why she keeps it", "tone": "sweet", "fx": {"b": 3, "t": 2}, "r": "\"One day somebody will ask. I want the answer ready.\""},
+    {"t": "Tell her to be careful", "fx": {"b": 2}, "r": "\"Careful is for guests. Crew are invisible. That's the whole trick.\""}
+   ]
+  },
+  {
+   "id": "marta_c_crew",
+   "ask": "Ask what she thinks of your crew",
+   "st": 1,
+   "line": "What crew? You have a ski, a face and a plan. One of those is working.",
+   "opts": [
+    {"t": "Ask which one", "tone": "funny", "fx": {"b": 3}, "r": "\"Not the plan.\""},
+    {"t": "Ask what you're missing", "tone": "honest", "fx": {"t": 3}, "r": "\"Somebody who tells you no. Owners never hear it. Look how they turn out.\""},
+    {"t": "\"Got a better plan?\"", "tone": "bold", "fx": {"b": 2}, "r": "\"Always. Nobody ever asks the stewardess.\""}
+   ]
+  },
+  {
+   "id": "marta_c_marlo",
+   "ask": "Ask about the crew on the Lantern",
+   "st": 1,
+   "line": "Marlo runs that bridge like a monastery. Best first officer in the Med. Shh.",
+   "opts": [
+    {"t": "Ask how she knows Marlo", "tone": "honest", "fx": {"t": 2}, "r": "\"Crews know crews. Same marinas, same bars, same terrible owners.\""},
+    {"t": "Say Marlo's from your town", "fx": {"b": 2}, "r": "\"I know. Marlo talks about Miami like it's a person who owes money.\""}
+   ]
+  },
+  {
+   "id": "marta_c_back",
+   "st": -1,
+   "ask": "Bring her a pistachio gelato",
+   "line": "Pistachio. You asked Efisio. That's cheating. It's also right. Talk.",
+   "opts": [
+    {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 2}, "r": "Marta eats the gelato while you talk. She leaves you the last spoonful."},
+    {"t": "Just sit with her", "tone": "sweet", "fx": {"t": 6}, "r": "Ten minutes of nothing. Then she steals your napkin. Forgiven, mostly."}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. I've heard an owner talk for an hour about napkins. This is better.",
+    "Ha. Again, slower. I'm saving it for the crew mess."
+   ],
+   "flat": [
+    "Mm. Go on. I'm listening and judging, both.",
+    "Keep going. I'll tell you if it gets boring."
+   ],
+   "down": [
+    "Sorry. My head's still on deck.",
+    "Tell me later. I'll be a person again by then."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! That one goes in the crew mess. With my name on it.",
+    "Terrible. I love it. Never say it on a yacht."
+   ],
+   "flat": [
+    "Mm. Owners laugh at worse. They pay for it, though.",
+    "I'll laugh after my shift. Which ended an hour ago."
+   ],
+   "down": [
+    "Keep that one. I'm too tired to do it justice.",
+    "Ha. Small ha. It's all I've got."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "There's a bottle on ice that belongs to a man who'll never count them. Find me.",
+   "You won in a maestrale. Every crew mess on this coast just went quiet."
+  ],
+  "pod": [
+   "A podium! I screamed. A guest asked if I was ill. I said yes, gloriously.",
+   "A podium in this wind. I've seen owners cry over less, on bigger boats."
+  ],
+  "pts": [
+   "Points. Nobody on a yacht will mention it. On this coast that's a compliment.",
+   "Not a podium, not a disaster. What owners call a quiet season."
+  ],
+  "back": [
+   "Back of the field. My last owner finished worse at everything. Tips nobody.",
+   "Bad day. The gulf does that to everyone. Even boats that cost more."
+  ],
+  "dnf": [
+   "There's a cooler of ice on the quay with your name on it. I wrote the name.",
+   "It stopped out there? I've got ice and towels. Sympathy when you're dry."
+  ],
+  "crash": [
+   "You went in like a dropped tray of glasses. Whole? Then that was magnificent.",
+   "I saw you go in from the quay. Don't stand up. I'm in charge now."
+  ],
+  "ahead": {
+   "camille": {
+    "win": ["Ahead of Camille in Camille's own sea. The crew phones are melting."],
+    "pod": ["Ahead of the champion. I'm telling every deckhand from here to Genoa."],
+    "pts": ["Ahead of Camille. Quietly. I'll be loud about it for you."]
+   }
+  },
+  "behind": {
+   "camille": {
+    "pod": ["Camille ahead. Fine. Owners love a champion. They tip worse."],
+    "pts": ["Camille ahead, you in the points. The yachts only clap for one of you."]
+   }
+  },
+  "remote": {
+   "win": ["Every crew mess in the Med is watching your clip. One of them is mine."],
+   "pod": ["Podium! The chief stew let me scream for ten whole seconds."],
+   "pts": ["Points. Good. Next time, make the yachts look up."],
+   "back": ["Bad weekend? Mine was worse. A guest wanted the sea warmer."],
+   "dnf": ["Tell me you're fine. I'm on watch and I can't come and fetch you."],
+   "crash": ["I saw it on a deckhand's phone. Call me before I swim over."]
+  }
+ },
+ "beats": [
+  {
+   "id": "olb_marta",
+   "leg": "R5",
+   "wd": 2,
+   "slot": "e",
+   "at": "corso",
+   "label": "Marta wants a word",
+   "title": "Off duty",
+   "scene": [
+    {
+     "bg": "corso",
+     "who": [["marta", "up"]],
+     "shot": "Marta drops into a café chair under string lights at dusk, still in her navy crew polo, an orange spritz in one hand, grinning.",
+     "cap": "Marta comes off a superyacht at six and sits at your table like it's hers."
+    },
+    {
+     "bg": "corso",
+     "who": [["marta", "flat"]],
+     "shot": "Marta leans on the café table under string lights at dusk, counting on her fingers, ponytail high, a lit church front far behind.",
+     "say": [["marta", "Eighteen hours a day. Towel swans. The owner calls me 'the blonde one'."]]
+    },
+    {
+     "bg": "corso",
+     "who": [["marta", "up"]],
+     "shot": "Marta points a breadstick across the café table at dusk like a pen, sharp dark eyes on the camera, string lights above.",
+     "say": [["marta", "I've held a forty-metre stern in a crosswind. Your ski's a toy. Two days."]]
+    }
+   ],
+   "ch": [
+    {"t": "Take her on trial", "tone": "bold", "fx": {"flag": "olb_marta_trial", "b": 3, "edge": {"launch": 0.01, "until": "R5"}}, "r": "\"Quay, one o'clock. Bring the ski. I'll bring the standards.\""},
+    {"t": "\"Next season.\"", "fx": {"b": 2}, "r": "Marta laughs. \"Next season. Where owners keep the tips they owe.\""}
+   ]
+  },
+  {
+   "id": "olb_oneam",
+   "leg": "R5",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "quay",
+   "title": "One in the morning",
+   "scene": [
+    {
+     "bg": "quay",
+     "light": "night",
+     "who": [["marta", "flat"]],
+     "shot": "Marta sits on a stone bollard on the quay at night under a lamp, still in her crew polo, a ferry's lit decks towering behind.",
+     "cap": "Marta is on the quay after a fourteen-hour shift, wide awake, waiting for you."
+    },
+    {
+     "bg": "quay",
+     "light": "night",
+     "who": [["marta", "flat"]],
+     "shot": "Marta points across the black harbour toward a varnished launch tied at the stone steps, its deck lights low, at night.",
+     "say": [["marta", "Every night at one, Venturi's tender runs out to the Lantern. Teo aboard."]]
+    },
+    {
+     "bg": "quay",
+     "light": "night",
+     "who": [["marta", "cold"]],
+     "shot": "Marta close under a quay lamp at night, her phone dark in its waterproof case on the lanyard, eyebrows raised, not smiling.",
+     "say": [["marta", "Out at one, back at two. Teo keeps his folder. The tender comes back lighter."]]
+    },
+    {
+     "bg": "quay",
+     "light": "night",
+     "who": [["marta", "up"]],
+     "shot": "Marta grins under a quay lamp at night, arms folded, a tall white yacht's deck lights glowing along the quay beyond her.",
+     "say": [["marta", "Your sponsor's boat and Mr Venturi's boat are very good friends at one in the morning."]]
+    }
+   ],
+   "ch": [
+    {"t": "Watch from the quay at one", "tone": "bold", "fx": {"flag": "olb_watched", "t": 6, "en": -10}, "r": "At one the launch slips out dark. At two it's back, riding high. Marta notes the time."},
+    {"t": "Tell Quinn", "tone": "honest", "fx": {"flag": "olb_quinn_clip"}, "r": "Quinn is on the quay by half past twelve with a long lens and no questions."},
+    {"t": "Leave it", "tone": "cool", "fx": {"t": -2}, "r": "\"Fine. Sleep, then.\" Marta stays on the bollard, watching the steps."}
+   ]
+  },
+  {
+   "id": "marta_join_log",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "corso",
+   "label": "Marta on the corso",
+   "title": "Marta's offer",
+   "var": "marta_join",
+   "pri": 2,
+   "vgate": {"met": "marta"},
+   "when": {"flag": "olb_marta_trial", "b": 40, "card": "olb_card_log"},
+   "scene": [
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [["marta", "up"]],
+     "shot": "Marta stands at the end of the lit main street at night, a packed crew duffel over one shoulder, arms folded, eyebrows raised, waiting.",
+     "say": [["marta", "I quit my boat. Hire me. No contract, no fuss, my hands on your stern. Deal?"]]
+    }
+   ],
+   "ch": [
+    {"t": "Sign her on", "tone": "bold", "fx": {"holder": "marta", "flag": "olb_marta_crew", "b": 4}, "r": "Marta shakes on it like she's closing a charter. \"Good. Now feed me.\""},
+    {"t": "Write her a reference instead", "tone": "honest", "fx": {"flag": "olb_marta_ref", "b": -2}, "r": "\"Fair. Make it a good one. Lie a little.\""}
+   ]
+  },
+  {
+   "id": "marta_join",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "corso",
+   "label": "Marta on the corso",
+   "title": "Marta's offer",
+   "var": "marta_join",
+   "pri": 1,
+   "vgate": {"met": "marta"},
+   "when": {"flag": "olb_marta_trial", "b": 40},
+   "scene": [
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [["marta", "up"]],
+     "shot": "Marta at a café table under string lights at night, a packed crew duffel at her feet, ponytail high, grinning toward the camera.",
+     "say": [["marta", "Quit my boat. Told the chief stew in four languages. She understood all of them."]]
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [["marta", "flat"]],
+     "shot": "Marta leans forward over the café table at night, elbows down, sharp dark eyes on the camera, string lights blurred behind her.",
+     "say": [["marta", "Hire me properly. I hold your stern to the last race of the season. Deal?"]]
+    }
+   ],
+   "ch": [
+    {"t": "Sign her on", "tone": "bold", "fx": {"card": "olb_card_marta", "holder": "marta", "flag": "olb_marta_crew", "b": 4}, "r": "Marta shakes on it like she's closing a charter. \"Good. Now buy me dinner.\""},
+    {"t": "Write her a reference instead", "tone": "honest", "fx": {"flag": "olb_marta_ref", "b": -2}, "r": "\"Fair. Make it a good one. Lie a little.\""}
+   ]
+  },
+  {
+   "id": "marta_join_bye",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "corso",
+   "label": "Marta on the corso",
+   "title": "Back on the boats",
+   "var": "marta_join",
+   "vgate": {"met": "marta"},
+   "scene": [
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [["marta", "flat"]],
+     "shot": "Marta sits sideways on a café chair under string lights at night, a packed crew duffel at her feet, looking down the empty street.",
+     "cap": "Marta has a duffel at her feet and a boat to Corsica at six.",
+     "v": [{"when": {"flag": "olb_marta_trial"}, "cap": "The trial's done. Marta has a duffel at her feet and a boat to Corsica at six."}]
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [["marta", "up"]],
+     "shot": "Marta laughs at the café table under string lights at night, one deck shoe up on the duffel, a gelato cup in her hand.",
+     "say": [["marta", "Ninety metres, four chefs, one owner, no friends. I'll be the friend. For tips."]]
+    }
+   ],
+   "ch": [
+    {"t": "Write her a reference", "tone": "sweet", "fx": {"flag": "olb_marta_ref", "b": 3}, "r": "You write it on hotel paper. Marta reads it twice and pretends she didn't."},
+    {"t": "\"Next season. Hold me to it.\"", "fx": {"b": 1}, "r": "\"I will. Crew remember everything.\""}
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "marta_t_trial",
+   "when": {"leg": "R5", "wd": 2, "slot": "n", "flag": "olb_marta_trial"},
+   "text": "Quay, one o'clock tomorrow. I'll be holding your stern and judging your knots.",
+   "opts": [
+    {"t": "\"My knots are fine.\"", "tone": "funny", "fx": {"b": 2}, "r": "\"They're not. Bring rope.\""},
+    {"t": "\"See you at one.\"", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "marta_t_times",
+   "when": {"leg": "R5", "wd": 5, "slot": "m", "flag": "olb_watched"},
+   "text": "Wrote it down. Out 01:04, back 02:11. Nobody else on that quay owns a watch.",
+   "opts": [
+    {"t": "\"Keep writing.\"", "tone": "bold", "fx": {"t": 3}},
+    {"t": "\"Delete it. Please.\"", "tone": "sweet", "fx": {"b": 1}, "r": "\"Deleted.\" You both know it isn't."}
+   ]
+  },
+  {
+   "id": "marta_t_corsica",
+   "leg": "R6",
+   "when": {"flag": "olb_marta_ref"},
+   "text": "Corsica. Ninety metres. The captain read your reference to the crew. Twice.",
+   "opts": [
+    {"t": "\"What did I say?\"", "tone": "funny", "fx": {}, "r": "\"Lies. Lovely ones. I'm chief stew by August.\""},
+    {"t": "\"Told you.\"", "fx": {}}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"card": "olb_card_marta"},
+   "x": "Marta Fois held your stern at every start to the end of the season.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Marta held your stern from Olbia to the last start line.",
+     "She swore at every start in a different language. Never the same one twice."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "olb_marta_crew"},
+   "x": "Marta Fois held your stern with no contract, and never once asked for one.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Marta held your stern for the rest of the season on a handshake.",
+     "She still says the yachts were easier. She never goes back."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "olb_marta_ref"},
+   "x": "Marta Fois is chief stewardess on a ninety-metre yacht. Your reference did that.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Marta runs a crew of nine on a yacht that never leaves the Mediterranean.",
+     "Your reference is pinned up in the crew mess. The owner has never seen it."
+    ]
+   }
+  },
+  {
+   "x": "Marta Fois went back to the yachts: the gulf, the towels, the swans.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Marta went back to the yachts and the eighteen-hour days.",
+     "Now and then a photo of Tavolara arrives. No words. Just the time."
+    ]
+   }
+  }
+ ]
+}
