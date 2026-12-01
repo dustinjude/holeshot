@@ -12,7 +12,7 @@ Drinks are served at `corso`, `lantern`, `tender`. Date plans: `olb_freedive` (c
 |---|---|---|---|
 | wd1 m (fixed, `!arrive`) | `olb_wind` | bastianu | Nico towed in by the harbour patrol. Choices: laugh (grudge nico +3) · help (respect nico +3) · ask Bastianu (b +4) |
 | wd1 a | `ride` seam | (engine) | Bastianu said two o'clock; it drops |
-| wd1 e (offered, `at:corso`) | `olb_corso`, host | andrea | Camille's `camille_home` is its part (1 choice). Host keeps 2 choices: Join them (`meet:andrea`, Camille bk +4) · Leave them to it |
+| wd1 e (fixed, corso) | `olb_corso`, host | andrea | Camille's `camille_home` is its part (1 choice). Host keeps 2 choices: Join them (`meet:andrea`, Camille bk +4) · Leave them to it |
 | wd2 m (`dawn` seam) | — | (engine) | |
 | wd2 a (offered, piers) | `efisio_lines` | efisio | haul lines, bond +6 |
 | wd2 e (offered, corso) | `olb_marta` | marta | trial (`olb_marta_trial`, edge launch +0.01 until R5) · "Next season." (b +2) |

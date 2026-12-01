@@ -490,7 +490,8 @@
      "t": "Leave them to it",
      "fx": {}
     }
-   ]
+   ],
+   "fixed": true
   },
   {
    "id": "andrea_ask",
