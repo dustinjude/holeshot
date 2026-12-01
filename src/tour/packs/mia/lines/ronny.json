@@ -5,7 +5,7 @@
     "Hey. Rentals are forty an hour. Vests are on the rack.",
     "Good water today. For customers.",
     "Didn't think you'd come down here again.",
-    {"x": "Rory's still welcome on this dock. Tell him that. Just him.", "at": "dock"}
+    {"x": "Rory's still welcome on this dock. Tell Rory that. Just Rory.", "at": "dock"}
    ],
    "flat": [
     "You need a rental? No? Then I got customers.",
@@ -14,7 +14,7 @@
     {"x": "Rory asked me to drop off a part. I dropped it. I'm going.", "at": "bay7"}
    ],
    "down": [
-    "Not today.",
+    "Not this morning. Come back when the inlet's calm. Or I am.",
     "Whatever you came to say, I already heard it.",
     "My mother still asks about you. I tell her you're busy."
    ],
@@ -60,7 +60,7 @@
    "flat": [
     "What's good, {mynum}?",
     "Rory's teaching me the hold. My arms are crying.",
-    "I ate at Miss Chela's once. I'm still full. That was a while ago.",
+    "Miss Chela sent me home with rice for my whole building. I'm a delivery guy now.",
     {"x": "Shop night. I bring the patties, Rory brings the attitude.", "at": "bay7"}
    ],
    "down": [
@@ -105,11 +105,11 @@
   },
   "3": {
    "up": [
-    "{mynum}! My favorite number! My favorite everything!",
-    "You and me, the inlet, sunrise. Say yes before you think.",
+    "{mynum}! There it is! Best number on the water. I don't make the rules!",
+    "Inlet at sunrise. Two rentals. Loser buys patties. Say yes before you think.",
     "Pierre on the wave, Pierre in the air, Pierre is still in the air!",
-    "I told my mother about your season. She lit a candle. A big one.",
-    "Every holder in the paddock wishes they had your stern. I got it.",
+    "My mother put your picture on the fridge, under the saint. That's a promotion.",
+    {"x": "Every holder in the paddock wants my job. They can't have it. It's mine.", "when": {"flag": "mia_ronny_holder"}},
     {"x": "I found you a new line through the inlet. Ugly. Beautiful.", "at": "dock"},
     {"x": "Shop night! I got patties, I got stories, I got stories about patties.", "at": "bay7"},
     {"x": "That night at the river yard. I still dream it. You always win.", "when": {"flag": "mia_flash_ronny"}},
@@ -120,23 +120,23 @@
     "Rory says I talk too much. Rory's right. Anyway.",
     "Water's glass this morning. Rare. Like a good customer.",
     "I watch your motos back with the sound off. Your hands talk.",
-    "My mother wants to meet you. She's going to fix your posture. Warning.",
+    "Rory gave me a whole wrench. To keep. I named it. I'm not saying the name.",
     {"x": "Grate's clean, plugs gapped. I didn't touch the pump. Rory would kill me.", "at": "bay7"},
     {"x": "Boss wants me full-time. I told him I got a racer.", "at": "dock"},
     {"x": "Five hundred a leg, on time, every time. I put it all on the light bill.", "when": {"flag": "mia_ronny_paid"}},
-    {"x": "They still think I'm theirs. I'm not. I'm yours. Quiet, though.", "when": {"flag": "mia_ronny_false"}}
+    {"x": "Gave them another wrong hotel. They tipped me. They tipped me!", "when": {"flag": "mia_ronny_false"}}
    ],
    "down": [
     "Hey. I'm here. Just not loud today.",
     "My mother's back hurts. She won't stop working. I can't make her.",
     "Stay a minute? I'll watch the inlet, you watch the inlet. Easy.",
-    {"x": "Nights in that tower. Every night. I hate that building.", "when": {"t": 50}}
+    {"x": "Nights in that tower. Every night. I hate that building.", "when": {"t": 58}}
    ],
    "cold": [
     "Not mad. Just figuring something out. Give me a minute.",
     "You want something, {mynum}? Ask it straight.",
     "Okay. Say it. I can take it.",
-    {"x": "I told you the truth on this dock. Don't make me sorry I did.", "at": "dock"}
+    {"x": "I told you the truth on this dock. Don't make me sorry I did.", "at": "dock", "when": {"seen": "ronny_confess"}}
    ]
   }
  },
@@ -163,17 +163,17 @@
    "line": "For real? Hands on your stern on the pontoon? I'll be the best one there.",
    "opts": [
     {"t": "For real. Two hundred a race.", "tone": "honest", "fx": {"holder": "ronny", "flag": "mia_ronny_holder", "b": 5},
-     "r": "He tells the whole dock. Then the booth. Then a pelican."},
+     "r": "He tells the whole dock. Then the booth. Then a customer who speaks no English."},
     {"t": "When Rory says you're ready", "tone": "cool", "fx": {"tk": {"rory": 1}},
      "r": "Ronny leaves to find Rory before you finish the sentence."}]},
-  {"id": "ronny_c_plane", "ask": "Ask where he'd fly if he could", "st": 1, "when": {"t": 30},
+  {"id": "ronny_c_plane", "ask": "Ask where he'd fly if he could", "st": 1, "when": {"t": 55},
    "line": "Anywhere. I never been on a plane. Not once. I just watch them come in.",
    "opts": [
     {"t": "Never? Not once?", "tone": "honest", "fx": {"know": 1, "t": 3},
      "r": "\"Every one that comes in low, I wave. Somebody waved back once. I think.\""},
     {"t": "The first one's on me someday", "tone": "sweet", "fx": {"b": 4},
      "r": "He makes you say it again in front of a customer, as a witness."}]},
-  {"id": "ronny_c_mother", "ask": "Ask about his mother", "st": 2, "when": {"t": 50},
+  {"id": "ronny_c_mother", "ask": "Ask about his mother", "st": 2, "when": {"t": 58},
    "line": "She cleans offices. Nights. Brickell, Vos's tower, top floor down. Every night.",
    "opts": [
     {"t": "Does anyone up there know her name?", "tone": "honest", "fx": {"know": 2, "t": 3},
@@ -198,7 +198,7 @@
   {"id": "ronny_c_back", "ask": "Bring a box of patties and an apology", "st": -1,
    "line": "Beef or chicken? Okay. Okay. Sit down. Don't make it weird.",
    "opts": [
-    {"t": "I was out of line, Ronny.", "tone": "honest", "fx": {"t": 6, "b": 2},
+    {"t": "I was out of line, Ronny.", "tone": "honest", "cost": 12, "fx": {"t": 6, "b": 2},
      "r": "He eats two patties before he says anything. Then: \"Okay.\""},
     {"t": "Just eat, Ronny", "tone": "funny", "cost": 12, "fx": {"t": 4, "b": 3},
      "r": "He eats. He talks with his mouth full. It's almost normal."}]}
@@ -206,7 +206,7 @@
  "react": {
   "listen": {
    "up": ["Okay so then, right, so then... wait, you're listening? Nobody listens!",
-          "You're good at this. You'd be a good holder."],
+          "You listen like a holder. Eyes up, hands still. Respect."],
    "flat": ["Keep going. I'm watching the inlet, I'm listening. I can do both.",
             "Yeah. Yeah. That's real."],
    "down": ["Thanks. I don't say stuff out loud much. Except all the time.",
@@ -219,10 +219,10 @@
   }
  },
  "race": {
-  "win": ["{mynum}! {mynum}! I lost my voice on the pontoon! I have no voice!",
+  "win": ["{mynum}! {mynum}! I screamed it all out! I have no voice! Listen! Nothing!",
           "Ask the marshal how I took it. Actually don't. He has notes.",
-          "You won! I'm shaking! Look at my hands! Holder's hands, shaking!"],
-  "pod": ["I filmed everything. The start, the box, the spray, a pelican.",
+          "You won! Look at my hands! They won't stop! Somebody hold my hands!"],
+  "pod": ["I filmed everything. The start, the box, Rory crying. Rory says it was spray.",
           "Podium! I got it from six angles. Two of them are my thumb."],
   "pts": ["Next one, {mynum}! Next one!",
           "Points! Points is money. The next one's the box."],
@@ -235,7 +235,7 @@
   "remote": {
    "win": ["{mynum}! I watched on two phones! The whole dock was screaming!",
            "We won! I mean you won! I'm saying we! Let me say we!"],
-   "pod": ["Podium! I clipped it already. All forty clips. Check your phone.",
+   "pod": ["Podium! I clipped it already. Twelve clips. Check your phone. All twelve.",
            "I showed my mother the box. She said who's that. I said that's family."],
    "pts": ["Next one, {mynum}! I felt that one from here.",
            "Points! Good. The next one's the box. I can feel it in my hands."],
@@ -276,10 +276,10 @@
      "say": [["ronny", "{mynum}. I'm at the river yard. I did something stupid. Please come."]]},
     {"bg": "riveryard", "light": "night", "who": [["ronny", "down"]], "tag": ["run"],
      "shot": "Ronny Pierre sits on a sealed black hard case on the gravel of the river yard at night under sodium light, head in his hands.",
-     "cap": "Ronny took five hundred dollars to ride one case to one boat. No boat came."},
+     "cap": "Ronny took five hundred dollars to run one case out to a boat. Then he froze."},
     {"bg": "riveryard", "light": "night", "who": [["ronny", "down"]], "tag": ["run"],
      "shot": "Ronny Pierre standing at the bulkhead at night beside a plain rental ski, a dark phone in one hand, looking toward the camera.",
-     "say": [["ronny", "Their guy stopped answering an hour ago. It's me and this. Just me and this."]]},
+     "say": [["ronny", "The boat's waiting off the causeway. They keep calling. My hands won't work."]]},
     {"bg": "riveryard", "light": "night", "who": [["ronny", "down"]], "tag": ["run"],
      "shot": "Ronny Pierre close under sodium light at night, jaw tight, a small gold cross in his fist, a trawler's cabin lamp behind him.",
      "say": [["ronny", "The light bill was five hundred. My mother works all night. I thought, one ride."]]},
@@ -311,7 +311,7 @@
      "say": [["ronny", "Pattaya. Thailand. Twenty hours in the air. I looked it up. A lot."]]},
     {"bg": "dock", "who": [["ronny", "flat"]],
      "shot": "Ronny Pierre on the rental dock with his hands pressed together under his chin, serious for once, the inlet bright behind him.",
-     "say": [["ronny", "Holder's ticket. I know it's a lot. I'd hold your stern like it's my mother's."]]}],
+     "say": [["ronny", "Holder's ticket. I know it's a lot. I'll hold that stern like it owes me money."]]}],
    "ch": [
     {"t": "Book it. $1,600. Window seat.", "tone": "sweet", "cost": 1600,
      "fx": {"b": 10, "flag": "mia_ronny_plane", "edge": {"launch": 0.01, "until": "R2"}},
@@ -330,7 +330,9 @@
      "cap": "Ronny sweeps the shop for nothing. He says it's practice for being famous."},
     {"bg": "bay7", "light": "night", "who": [["ronny", "flat"]], "tag": ["case"],
      "shot": "Ronny Pierre leaning on his broom by the shop's roll-up door at night, glancing out at the dark strip.",
-     "say": [["ronny", "Guys from the river yard asked where you park on road trips. Easy money."]]},
+     "say": [["ronny", "Some guys from the river yard keep asking about you. Friendly guys. Easy money."]],
+     "v": [{"when": {"flag": "mia_flash_ronny"},
+            "say": [["ronny", "Those guys from the yard found me again. Friendly now. Too friendly."]]}]},
     {"bg": "bay7", "light": "night", "who": [["ronny", "down"]], "tag": ["case"],
      "shot": "Ronny Pierre sitting on an upturned bucket in the shop at night, a folded paper bill in his hands, not looking up.",
      "say": [["ronny", "I said I'd think about it. The light bill doesn't think about it. You know?"]]}],
@@ -340,21 +342,11 @@
      "then": [
       {"bg": "bay7", "light": "night", "who": [["ronny", "up"]],
        "shot": "Ronny Pierre grinning under the shop's fluorescent tubes at night, broom raised over his head like a trophy.",
-       "say": [["ronny", "From you? Okay. Okay. I'm telling them no with my whole chest."]]}]},
+       "say": [["ronny", "Five hundred? That's... okay. Okay. I'm telling them no with my whole chest."]]}]},
     {"t": "\"Stay away from those guys.\"", "tone": "cool", "fx": {"t": 2},
      "r": "He nods. He doesn't say yes."}]},
 
-  {"id": "ronny_reports", "leg": "R4", "ev": "travel", "when": {"noflag": "mia_ronny_paid"}, "fx": {"case": 10},
-   "scene": [
-    {"kind": "phone", "who": [["ronny", "up"]], "tag": ["case"],
-     "say": [["ronny", "Safe trip, {mynum}! Where's the hauler parking up there? So I can picture it."]]}]},
-
-  {"id": "ronny_reports_r9", "leg": "R9", "ev": "travel", "when": {"noflag": ["mia_ronny_paid", "mia_ronny_false"]}, "fx": {"case": 10},
-   "scene": [
-    {"kind": "phone", "who": [["ronny", "flat"]], "tag": ["case"],
-     "say": [["ronny", "Desert! Send me a picture of where the hauler sleeps. The lake and everything."]]}]},
-
-  {"id": "ronny_confess", "leg": "L7", "at": "dock", "label": "Ronny needs to talk", "title": "Five hundred a leg",
+  {"id": "ronny_confess", "leg": "L7", "at": "dock", "label": "Ronny needs to talk", "title": "Not whistling",
    "when": {"t": 60, "noflag": "mia_ronny_paid"},
    "scene": [
     {"bg": "dock", "who": [["ronny", "down"]],
@@ -367,19 +359,19 @@
      "shot": "Ronny Pierre close on the rental dock in the morning, holding his little gold cross between two fingers, eyes on the planks.",
      "say": [["ronny", "I told them. Every night. I took the money and I told them."]],
      "v": [{"when": {"flag": "mia_flash_ronny"},
-            "say": [["ronny", "You walked me out of the river yard. And I still told them. Every night."]]}]},
+            "say": [["ronny", "You rode that case so I could go home. And I still told them. Every night."]]}]},
     {"bg": "dock", "who": [["ronny", "cold"]], "tag": ["case"],
      "shot": "Ronny Pierre standing on the rental dock in the morning, arms at his sides, facing the camera square, a whistle hanging silent.",
      "say": [["ronny", "Fire me. Or don't. But I'm not lying to your face anymore."]]}],
    "ch": [
     {"t": "Keep taking their money. Feed them wrong hotels.", "tone": "wild", "fx": {"flag": "mia_ronny_false", "t": 5, "b": 4},
      "r": "Ronny grins for the first time all morning. It isn't a nice grin."},
-    {"t": "\"You're done. I'll find another holder.\"", "tone": "cool", "fx": {"b": -20, "unflag": "mia_ronny_holder"},
+    {"t": "\"We're done, Ronny.\"", "tone": "cool", "fx": {"b": -20, "unflag": "mia_ronny_holder"},
      "r": "He nods, once. He goes back to the rentals and doesn't look up again."},
     {"t": "Forgive him. Pay him yourself, $500 a leg.", "tone": "honest", "cost": 500, "fx": {"flag": "mia_ronny_paid", "b": 10},
      "r": "He tries to say thank you three times and gets about halfway."}]},
 
-  {"id": "ronny_signed", "leg": ["L7", "R8"], "slot": "a", "at": "marina", "label": "Lourdes wants Ronny", "title": "His own number",
+  {"id": "ronny_signed", "leg": ["L4", "L7", "R8"], "slot": "a", "at": "marina", "label": "Lourdes wants Ronny", "title": "His own number",
    "when": {"pods": 3},
    "scene": [
     {"bg": "marina", "who": [["lourdes", "flat"], ["ronny", "flat"]],
@@ -387,7 +379,7 @@
      "cap": "Three podiums. Lourdes has been counting. Lourdes counts everything."},
     {"bg": "marina", "who": [["lourdes", "up"]],
      "shot": "Lourdes Bain over her reading glasses at the parts counter in the afternoon, a pen held out, the moored sailboats behind her.",
-     "say": [["lourdes", "Support class. My hull, your number. Two seasons. I don't do clauses."]]},
+     "say": [["lourdes", "Support class. My hull, your number. Two seasons. One page. Read it."]]},
     {"bg": "marina", "who": [["ronny", "up"], ["lourdes", "up"]],
      "shot": "Ronny Pierre with both hands on his head at the parts counter in the afternoon, laughing in disbelief, Lourdes Bain smiling beside him.",
      "say": [["ronny", "Miss Lourdes. Miss Lourdes. Can I call my mother from your phone? Mine's dead."]]},
@@ -402,15 +394,18 @@
   {"id": "ronny_holder", "leg": "R8", "wd": 6, "ev": "pre", "when": {"flag": "mia_ronny_holder"},
    "scene": [
     {"bg": "pontoon", "who": [["ronny", "up"]],
-     "shot": "Ronny Pierre crouched on the start pontoon at the Basin in morning light, both hands reaching toward the camera, grinning, the graffiti grandstand behind.",
-     "say": [["ronny", "Home water, {mynum}. Hands on. I got you. I got you. Go."]]}]},
+     "shot": "Ronny Pierre in a plain black rash guard with blank panels, crouched on the start pontoon in morning light, both hands reaching toward the camera, grinning.",
+     "say": [["ronny", "Hands on, {mynum}. I got you. I got you. Breathe. Okay. Go."]]}]},
 
-  {"id": "ronny_sold", "leg": "R8", "wd": 7, "ev": "pre",
+  {"id": "ronny_sold", "leg": "R8", "wd": 7, "ev": "am",
    "when": {"noflag": ["mia_ronny_paid", "mia_ronny_false"], "tx": 35, "cxa": 7},
    "scene": [
-    {"bg": "bay7", "light": "day", "who": [["rory", "cold"]],
+    {"bg": "bay7", "light": "day", "who": [["rory", "cold"]], "tag": ["case"],
      "shot": "Rory Quintero kneeling at the race ski on its stand in the shop at dawn, the engine cover off, jaw tight, a work lamp on the floor.",
-     "cap": "Someone knew where the ski slept last night. Ronny's phone is off."}],
+     "cap": "Someone knew where the ski slept last night. Ronny's phone is off."},
+    {"bg": "bay7", "light": "day", "who": [["rory", "cold"]], "tag": ["case"],
+     "shot": "Rory Quintero standing in the shop's open roll-up door at dawn, wiping both hands on a rag, looking out at the empty strip.",
+     "say": [["rory", "Somebody was in my shop. Six hundred and two hours, or race it like this."]]}],
    "ch": [
     {"t": "Pay Rory's fix ($600)", "tone": "cool", "cost": 600, "fx": {}},
     {"t": "Race it as it is", "tone": "bold", "fx": {"edge": {"top": -0.01, "until": "R8"}}}]}
@@ -420,6 +415,10 @@
    "text": "I'm three rows behind you, texting, because I can't stop screaming. Clouds!",
    "opts": [{"t": "\"Wave at one for me.\"", "fx": {"cx": 1, "b": 2}},
             {"t": "Send him a photo of the wing", "fx": {"cx": 1, "b": 3}}]},
+  {"id": "ronny_t_hauler", "leg": "R4", "when": {"noflag": "mia_ronny_paid", "wd": 1},
+   "text": "Safe trip, {mynum}! Where's the hauler parking up there? So I can picture it.",
+   "opts": [{"t": "Send him a photo of the hauler", "fx": {"cx": 1, "b": 2}},
+            {"t": "\"Somewhere with bad coffee.\"", "fx": {"cx": 1, "b": 1}}]},
   {"id": "ronny_holder_r9", "leg": "R9", "when": {"flag": "mia_ronny_holder", "wd": [5, 6]},
    "text": "Rory's got your stern. I got two phones and the whole dock. Go, {mynum}!",
    "opts": [{"t": "\"Hold it from there.\"", "fx": {"cx": 1, "b": 2}},
@@ -429,7 +428,7 @@
   {"when": {"flag": "mia_ronny_signed"},
    "x": "Ronny's own number on a Halyard hull. He still calls you {mynum}.",
    "card": {"pic": "helmet", "lines": ["He asked if he could keep calling you {mynum}. You said yes.",
-                                       "His mother flew out to watch him. Her first plane. His fourth."]}},
+                                       "His mother flew out to see him race. Her first plane. They both clapped."]}},
   {"when": {"noflag": ["mia_ronny_paid", "mia_ronny_false"]},
    "x": "A night dock on the river. Ronny, a phone, and a boat that isn't his.",
    "card": {"pic": "burner", "lines": ["Boyd's crew pays on time. That's the worst thing about it.",
