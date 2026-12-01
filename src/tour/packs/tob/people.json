@@ -24,7 +24,8 @@
   "look": "a Batak Indonesian man of 27, broad and strong, brown skin, short black hair, a wide grin, a small wooden cross on a cord",
   "wear": {
    "usual": "a dark rain jacket over a plain race bib with no number, board shorts, sandals",
-   "race": "a red-and-black race suit with blank panels"
+   "race": "a red-and-black race suit with blank panels",
+   "church": "a white long-sleeved shirt buttoned to the collar, dark trousers, the small wooden cross on its cord"
   },
   "sched": [
    [
@@ -99,8 +100,9 @@
   },
   "look": "a Batak Indonesian woman of 74, small, brown skin deeply lined, white hair in a bun, a wide gap-toothed smile, strong weaver's hands",
   "wear": {
-   "usual": "a plain kebaya blouse and a dark sarong, a red-and-black ulos folded over one shoulder",
-   "church": "a white kebaya blouse and a dark sarong, a red-and-black ulos over one shoulder"
+   "usual": "a plain kebaya blouse and a dark sarong, a red, black and white ulos folded over one shoulder",
+   "church": "a white kebaya blouse and a dark sarong, a red, black and white ulos over one shoulder",
+   "given": "a plain kebaya blouse and a dark sarong"
   },
   "sched": [
    [
@@ -205,7 +207,7 @@
    [
     "shore",
     18,
-    21,
+    23,
     {}
    ]
   ],
