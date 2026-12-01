@@ -92,10 +92,25 @@ const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1};
 const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.78},{name:'Pro',pace:1}];
 // top: straight-line speed. skill: how hard they corner. line: how far they cut to the inside of a turn.
 // ease: how much a rival well ahead of the player backs off. push: how much one behind is spurred on.
+// A rival never has more engine than the player's own machine. Up to about pace .69 it has less; from there to Hard it
+// has the same; over the last stretch to Pro it gains FLOW_TOP, what five buoys of flow give the player (1.5% each, see
+// stepSki), so a Pro rival rides as if it never dropped its flow. What makes Pro harder than that is cornering:
+// PRO_SKILL (how hard they plan their corners) and PRO_GRIP (how much more grip than you), both reached at Pro. They are
+// first guesses, to be set once Dustin has played a few Pro races on his phone. Measured with a strong synthetic player
+// at Pro on the same machine: grip .07 gives no wins in 20 and 11 podiums; grip .04 with skill .15 gives 1 win and 12;
+// grip .02 with skill .12 gives 2 wins and 13.
+const FLOW_TOP=.075, PRO_SKILL=.09, PRO_GRIP=.07;
 function rivalSpec(p){
   p=clamp(p,0,1);
   const x=Math.max(0,p-.78)/.22;                                  // the last stretch of the scale, up to Pro, climbs more steeply
-  return {top:.9+.144*p+.045*x,skill:.82+.304*p+.09*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+.07*x};   // grip: at the very top of the scale they also find a little more of it than you have
+  return {top:Math.min(1,.9+.144*p)+FLOW_TOP*x,skill:.82+.304*p+PRO_SKILL*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+PRO_GRIP*x};
+}
+// The patrol skis in a run from the law keep the rivals' old scale, which has a little more engine than the player's
+// machine from about pace .69 up. The chase was tuned on it (tools/chase.mjs), so it stays as it was.
+function patrolSpec(p){
+  p=clamp(p,0,1);
+  const x=Math.max(0,p-.78)/.22;
+  return {top:.9+.144*p+.045*x,skill:.82+.304*p+.09*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+.07*x};
 }
 const SITES=[
   // A closed course in the IJSBA mould: a long run to a wide first turn, then hairpins and two buoy slaloms too wide to straight-line.
@@ -333,6 +348,9 @@ function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
     x:p.x-p.ty*grid,y:p.y+p.tx*grid,h:p.h,vx:0,vy:0,v:0,steer:0,thr:0,brk:0,slip:0,rough:0,lean:0,rpm:1800,
     z:0,vz:0,hw:null,hv0:0,air:0,kick:0,land:0,crook:0,lands:0,soft:0,wakeR:0,wakeCd:0,hops:0,
     top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,
+    // room: how far the pack effect (band) may lift a rival's top end, so that on a straight it is never faster than the
+    // player at full flow on the same machine. At Pro it is 0, and a rival behind catches up only by cornering harder.
+    room:me?9:Math.max(0,(1+FLOW_TOP)/lv.top-1),
     skill:me?1:lv.skill,ease:me?0:lv.ease,push:me?0:lv.push,line:me?0:lv.line,band:0,flow:0,lim:1,
     hold:me?.1:.12+Math.max(0,1.16-r.launch)*.8+Math.max(0,1-lv.skill)*.3,seed:ri*1.7,
     idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,hc:0,beach:0,tn:0,tl:0,clean:true,ta:null,miss:0,
@@ -372,12 +390,13 @@ function gridUp(W,pr,pc,pace,pm,rm,order){
 const PATROL={full:'Harbor Patrol',hull:'#16294d',trim:'#fcfdfb'};
 const CHASE_R=100, CHASE_FILL=11, CHASE_DRAIN=6, CHASE_HIT=11, CHASE_CARGO=6, CHASE_LOST=620, CHASE_TOUCH=42, CHASE_KNOCK=.82, CHASE_COOL=2.2, CHASE_BAND=.2;
 function runGrid(W,pr,pc,pm,n,pace,cm){
-  const lv=rivalSpec(pace), k=Math.min(1,(W.path[FRONT].w-38)/147);
+  const lv=patrolSpec(pace), k=Math.min(1,(W.path[FRONT].w-38)/147);
   W.skis=[]; W.t=0; W.go=false;
   W.pl=makeSki(pr,pc,true,W.path[FRONT],0,0,FRONT,lv,pm); W.skis.push(W.pl);
   for(let i=0;i<n;i++){
     const ri=(pr+1+i)%RACERS.length, s=makeSki(ri,(ri*2+1)%CRAFTS.length,false,W.path[BACK],(i%2?56:-56)*k*(1+(i>>1)*.8),0,BACK,lv,cm);
-    Object.assign(s,PATROL,{name:'Patrol '+(i+1),num:i+1,hunt:true,cop:true,hit:0,hold:2.5+3.5*i,cool:0,push:.02+.06*pace,ease:.3,line:.3});
+    // room 9: a patrol ski's pack effect (up to CHASE_BAND) lifts its speed without the rivals' cap
+    Object.assign(s,PATROL,{name:'Patrol '+(i+1),num:i+1,hunt:true,cop:true,room:9,hit:0,hold:2.5+3.5*i,cool:0,push:.02+.06*pace,ease:.3,line:.3});
     W.skis.push(s);
   }
   W.run={bust:0,cargo:100,near:0,dist:1e9,ah:0,sd:0,clear:0,hits:0,lands:W.pl.lands,last:2.5+3.5*Math.max(0,n-1)};
@@ -447,8 +466,9 @@ function stepSki(s,dt,env){
   s.h+=w*dt;
   c=Math.cos(s.h); sn=Math.sin(s.h);
   let fwd=s.vx*c+s.vy*sn; lat=-s.vx*sn+s.vy*c;
-  // flow and the pack effect lift the top end a little; rough water and leaving the lane pull it down
-  const lift=1+.015*s.flow+s.band, top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
+  // flow and the pack effect lift the top end a little, the pack effect only as far as the ski's room; rough water and
+  // leaving the lane pull it down
+  const lift=1+.015*s.flow+Math.min(s.band,s.room), top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
   if(flying) fwd-=fwd*.05*dt;                                   // nothing drives a hull that is out of the water
   else if(fwd<vt){
     const u=fwd/top, a=A0*s.acc*lift*(fwd<s.top*.5?s.launch:1)*s.thr*(1-.25*r)*(1-u*u);
