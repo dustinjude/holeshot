@@ -27,7 +27,10 @@
     "New face! Welcome to Copper Cove. Water's free, shade's first come.",
     "You found us. Sand gets in everything. Make peace with it now.",
     "Hydrate, rookie. That's not advice. That's venue policy.",
-    {"x": "You're in row C. If row C is full, you're in row D. Don't ask me why.", "at": "coppercove"}
+    {
+     "x": "You're in row C. If row C is full, you're in row D. Don't ask me why.",
+     "at": "coppercove"
+    }
    ],
    "flat": [
     "Hang on. Yes, base. No, base. Sorry, you were saying?",
@@ -50,13 +53,21 @@
     "Look at you, still alive! Want a cold one? Water. I meant water.",
     "Look, a trailer that isn't double-parked. I could weep.",
     "Base, hold. I'm talking to someone who actually listens.",
-    {"x": "Saw your photo with the founder. You smiled like a hostage.", "when": {"flag": "hav_kip_photo"}}
+    {
+     "x": "Saw your photo with the founder. You smiled like a hostage.",
+     "when": {
+      "flag": "hav_kip_photo"
+     }
+    }
    ],
    "flat": [
     "Two radios, one of me. Walk with me.",
     "Wind's up after lunch. Tie your canopy down twice.",
     "What do you need? Make it quick or make it funny.",
-    {"x": "Stage crew's late. Stage crew's always late. I love them anyway.", "at": "channel"}
+    {
+     "x": "Stage crew's late. Stage crew's always late. I love them anyway.",
+     "at": "channel"
+    }
    ],
    "down": [
     "Somebody backed a trailer into my light pole. Again.",
@@ -74,14 +85,27 @@
     "Hon. Sit. You look fried.",
     "My favourite problem! Come sit. You've got sunburn on your sunburn.",
     "Base, I'm going dark for five. I said five. Hi, you.",
-    {"x": "You walked that channel with me like you were taking notes. I liked that.", "when": {"flag": "hav_walk"}}
+    {
+     "x": "You walked that channel with me like you were taking notes. I liked that.",
+     "when": {
+      "flag": "hav_walk"
+     }
+    }
    ],
    "flat": [
     "Coffee's burnt. Drink it anyway. It builds character.",
     "Did you eat? You didn't. Cooler by the office, sandwiches. Go.",
     "Eleven years on this sand and it still surprises me weekly.",
-    {"x": "Heard you walked off from something under that bridge. Good. Don't tell me.", "when": {"flag": "hav_bag_left"}},
-    {"x": "Don't park in the shade by the haulers. That's Earl's nap spot.", "at": "coppercove"}
+    {
+     "x": "Heard you walked off from something under that bridge. Good. Don't tell me.",
+     "when": {
+      "flag": "hav_bag_left"
+     }
+    },
+    {
+     "x": "Don't park in the shade by the haulers. That's Earl's nap spot.",
+     "at": "coppercove"
+    }
    ],
    "down": [
     "Tired. Happy-tired. Mostly.",
@@ -101,7 +125,12 @@
     "Base, you're on your own. I've got a racer to feed.",
     "You make this whole circus feel like a good idea.",
     "Hon! Come here. I've got news and none of it's bad.",
-    {"x": "I'd do it again. Slower, maybe. But I'd do it again.", "when": {"flag": "hav_lights"}}
+    {
+     "x": "I'd do it again. Slower, maybe. But I'd do it again.",
+     "when": {
+      "flag": "hav_lights"
+     }
+    }
    ],
    "flat": [
     "Eat something first. Then tell me everything.",
@@ -109,7 +138,10 @@
     "Next year you're on the poster. I'm not asking.",
     "Generator three's in a mood. So am I. We'll both get over it.",
     "Base can wait. Base always waits.",
-    {"x": "From the barge I can see everything, including you waving. Stop waving.", "at": "channel"}
+    {
+     "x": "From the barge I can see everything, including you waving. Stop waving.",
+     "at": "channel"
+    }
    ],
    "down": [
     "You're the best part of this week. Don't tell Earl.",
@@ -130,9 +162,30 @@
    "st": 0,
    "line": "Left's the venue, right's the show. Both go off, I take the louder disaster.",
    "opts": [
-    {"t": "Ask which one's louder today", "tone": "funny", "fx": {"b": 3}, "r": "Tamsin holds up the right one. It is, on cue, screaming about a forklift."},
-    {"t": "Offer to carry one", "tone": "sweet", "fx": {"b": 4, "en": -5}, "r": "She hands you the left. Within a minute you've promised away a parking space."},
-    {"t": "Leave her to it", "tone": "cool", "fx": {"b": 1}}
+    {
+     "t": "Ask which one's louder today",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Tamsin holds up the right one. It is, on cue, screaming about a forklift."
+    },
+    {
+     "t": "Offer to carry one",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "en": -5
+     },
+     "r": "She hands you the left. Within a minute you've promised away a parking space."
+    },
+    {
+     "t": "Leave her to it",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
@@ -141,9 +194,30 @@
    "st": 1,
    "line": "Rental shack on this beach. A cash box, six skis, a dog called Bilge. Then this.",
    "opts": [
-    {"t": "\"What happened to Bilge?\"", "tone": "funny", "fx": {"b": 4, "t": 2}, "r": "Bilge retired to a couch upriver. Lives like a king. Never writes."},
-    {"t": "Ask what made her stay", "tone": "honest", "fx": {"t": 4}, "r": "\"Every October the whole world comes to my beach. How do I leave that?\""},
-    {"t": "\"Six skis. Rich lady.\"", "tone": "funny", "fx": {"b": 2}}
+    {
+     "t": "\"What happened to Bilge?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4,
+      "t": 2
+     },
+     "r": "Bilge retired to a couch upriver. Lives like a king. Never writes."
+    },
+    {
+     "t": "Ask what made her stay",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Every October the whole world comes to my beach. How do I leave that?\""
+    },
+    {
+     "t": "\"Six skis. Rich lady.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    }
    ]
   },
   {
@@ -152,9 +226,28 @@
    "st": 1,
    "line": "You got here. Half the field's broke by June. Getting here's the whole job, hon.",
    "opts": [
-    {"t": "Tell her what it cost", "tone": "honest", "fx": {"t": 4, "b": 2}, "r": "Tamsin lets a radio squawk itself out. Somebody's trailer can wait."},
-    {"t": "\"I'm not done yet.\"", "tone": "bold", "fx": {"b": 3}, "r": "\"Good. Done people don't bring me any fun.\""},
-    {"t": "Change the subject", "tone": "cool", "fx": {}}
+    {
+     "t": "Tell her what it cost",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "Tamsin lets a radio squawk itself out. Somebody's trailer can wait."
+    },
+    {
+     "t": "\"I'm not done yet.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Good. Done people don't bring me any fun.\""
+    },
+    {
+     "t": "Change the subject",
+     "tone": "cool",
+     "fx": {}
+    }
    ]
   },
   {
@@ -163,9 +256,31 @@
    "st": -1,
    "line": "Sorry's a start. Haul cones to the fire lane with me and we'll see.",
    "opts": [
-    {"t": "Haul the cones", "tone": "honest", "fx": {"t": 12, "b": 3, "en": -10}, "r": "Forty cones in the noon sun. She brings you a water at cone thirty."},
-    {"t": "Bring her a coffee instead", "cost": 5, "fx": {"t": 7}, "r": "\"Bribery. Fine. I'm cheap. Don't do it again.\""},
-    {"t": "\"I was right, though.\"", "tone": "bold", "fx": {"t": -4}}
+    {
+     "t": "Haul the cones",
+     "tone": "honest",
+     "fx": {
+      "t": 12,
+      "b": 3,
+      "en": -10
+     },
+     "r": "Forty cones in the noon sun. She brings you a water at cone thirty."
+    },
+    {
+     "t": "Bring her a coffee instead",
+     "cost": 5,
+     "fx": {
+      "t": 7
+     },
+     "r": "\"Bribery. Fine. I'm cheap. Don't do it again.\""
+    },
+    {
+     "t": "\"I was right, though.\"",
+     "tone": "bold",
+     "fx": {
+      "t": -4
+     }
+    }
    ]
   }
  ],
@@ -241,7 +356,11 @@
   {
    "id": "tamsin_slip",
    "leg": "R9",
-   "wd": [1, 2, 3],
+   "wd": [
+    1,
+    2,
+    3
+   ],
    "slot": "e",
    "at": "coppercove",
    "label": "Tamsin, both radios quiet",
@@ -249,21 +368,58 @@
    "scene": [
     {
      "bg": "coppercove",
-     "who": [["tamsin", "down"]],
+     "who": [
+      [
+       "tamsin",
+       "down"
+      ]
+     ],
      "shot": "Tamsin sits alone on a stack of pallets at the edge of the sand paddock after dark, both radios silent on her knee, frowning north toward the bridge.",
      "cap": "Both of Tamsin's radios are off. Nobody in the paddock has seen that before."
     },
     {
      "bg": "coppercove",
-     "who": [["tamsin", "cold"]],
+     "who": [
+      [
+       "tamsin",
+       "cold"
+      ]
+     ],
      "shot": "Tamsin looks up toward the camera from the pallets under a work light at night, a blank-faced clipboard in her lap, mouth set.",
-     "say": [["tamsin", "Slip by the show barge. Cash, a month early. Asked where my light board sits."]]
+     "say": [
+      [
+       "tamsin",
+       "Slip by the show barge. Cash, a month early. Asked where my light board sits."
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "Ask who rented it", "tone": "honest", "fx": {"flag": "hav_slip", "t": 5, "b": 2}, "r": "No name. Just: a fishing shirt, an old dive watch, very polite."},
-    {"t": "Tell her to keep her head down", "tone": "sweet", "fx": {"b": 4}, "r": "\"Hon, I run a racetrack on sand. My head's never been down.\""},
-    {"t": "\"People rent slips.\"", "tone": "cool", "fx": {"t": -3}}
+    {
+     "t": "Ask who rented it",
+     "tone": "honest",
+     "fx": {
+      "flag": "hav_slip",
+      "t": 5,
+      "b": 2
+     },
+     "r": "No name. Just: a fishing shirt, an old dive watch, very polite."
+    },
+    {
+     "t": "Tell her to keep her head down",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"Hon, I run a racetrack on sand. My head's never been down.\""
+    },
+    {
+     "t": "\"People rent slips.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -3
+     }
+    }
    ]
   },
   {
@@ -277,21 +433,61 @@
    "scene": [
     {
      "bg": "coppercove",
-     "who": [["tamsin", "up"]],
+     "who": [
+      [
+       "tamsin",
+       "up"
+      ]
+     ],
      "shot": "Tamsin waves a pair of grill tongs at a crowd of racers and guests under string lights between the canopies at night, laughing, radios on her belt.",
      "cap": "Tamsin's party: string lights, brisket, sponsors pretending to like each other."
     },
     {
      "bg": "coppercove",
-     "who": [["kip", "up"]],
+     "who": [
+      [
+       "kip",
+       "up"
+      ]
+     ],
      "shot": "Kip Strand in a grey fleece vest over a black hoodie talks fast toward the camera between canopies under string lights at night, both hands framing an invisible idea.",
-     "say": [["kip", "What if racing, but on-chain? Every buoy's a token. Every lap's a drop."]]
+     "say": [
+      [
+       "kip",
+       "What if racing, but on-chain? Every buoy's a token. Every lap's a drop."
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "Take the photo with Kip", "tone": "wild", "fx": {"fol": 5000, "flag": "hav_kip_photo"}, "r": "The photo does numbers. Kip follows you twice, from two accounts."},
-    {"t": "Mention Sterling Vos", "tone": "cool", "fx": {"pmood": 4, "bk": {"tamsin": 2}}, "r": "Kip remembers a call he has to take. In his car. In Phoenix."},
-    {"t": "\"What's a drop?\"", "tone": "funny", "fx": {"pmood": 2}, "r": "Nine minutes later you still don't know. You suspect Kip doesn't either."}
+    {
+     "t": "Take the photo with Kip",
+     "tone": "wild",
+     "fx": {
+      "fol": 5000,
+      "flag": "hav_kip_photo"
+     },
+     "r": "The photo does numbers. Kip follows you twice, from two accounts."
+    },
+    {
+     "t": "Mention Sterling Vos",
+     "tone": "cool",
+     "fx": {
+      "pmood": 4,
+      "bk": {
+       "tamsin": 2
+      }
+     },
+     "r": "Kip remembers a call he has to take. In his car. In Phoenix."
+    },
+    {
+     "t": "\"What's a drop?\"",
+     "tone": "funny",
+     "fx": {
+      "pmood": 2
+     },
+     "r": "Nine minutes later you still don't know. You suspect Kip doesn't either."
+    }
    ]
   },
   {
@@ -306,19 +502,45 @@
     {
      "bg": "channel",
      "light": "night",
-     "who": [["tamsin", "flat"]],
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ]
+     ],
      "shot": "Tamsin at a glowing light board on a stage barge under the floodlit stone bridge at night, headset on, boats packed in the channel behind.",
      "cap": "The freestyle show starts at nine. The channel's packed rail to rail.",
-     "tag": ["run"],
-     "v": [{"when": {"flag": "hav_walk"}, "cap": "Show starts at nine. You know the channel's dead spots now. Tamsin made sure."}]
+     "tag": [
+      "run"
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "hav_walk"
+       },
+       "cap": "Show starts at nine. You know the channel's dead spots now. Tamsin made sure."
+      }
+     ]
     },
     {
      "bg": "channel",
      "light": "night",
-     "who": [["boyd", "flat"]],
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
      "shot": "Boyd in a long-billed fishing cap and faded fishing shirt sits on a houseboat's back deck at night, a dark duffel on the bench, the lit bridge behind.",
-     "say": [["boyd", "Under the bridge, out the mouth, home by the encore. Fair water tonight."]],
-     "tag": ["run"]
+     "say": [
+      [
+       "boyd",
+       "Under the bridge, out the mouth, home by the encore. Fair water tonight."
+      ]
+     ],
+     "tag": [
+      "run"
+     ]
     },
     {
      "kind": "pov",
@@ -327,38 +549,116 @@
      "who": [],
      "shot": "Bare handlebars in the dark at the channel's edge, the lit stone bridge and the show barge ahead, boat lights on black water.",
      "cap": "You owe Boyd. Tonight you pay him back in water.",
-     "tag": ["run"],
+     "tag": [
+      "run"
+     ],
      "v": [
-      {"when": {"side": "brito"}, "cap": "Brito, in your ear: \"He takes the bag, we take him. Just ride, {mynum}.\""},
-      {"when": {"side": "kerr"}, "cap": "The wire's taped under your suit. Kerr wants the handoff on tape, word for word."},
-      {"when": {"side": "boyd"}, "cap": "Boyd's bag, Boyd's route, Boyd's rider. Somebody had to be."},
-      {"when": {"side": "teo"}, "cap": "Teo's buyer is waiting at the mouth, not Boyd's. Boyd finds out tomorrow."},
-      {"when": {"side": "none"}, "cap": "No badge, no buyer, no Boyd. The bag and the dark, and then nobody finds you."}
+      {
+       "when": {
+        "side": "brito"
+       },
+       "cap": "Brito, in your ear: \"He takes the bag, we take him. Just ride, {mynum}.\""
+      },
+      {
+       "when": {
+        "side": "kerr"
+       },
+       "cap": "The wire's taped under your suit. Kerr wants the handoff on tape, word for word."
+      },
+      {
+       "when": {
+        "side": "boyd"
+       },
+       "cap": "Boyd's bag, Boyd's route, Boyd's rider. Somebody had to be."
+      },
+      {
+       "when": {
+        "side": "teo"
+       },
+       "cap": "Teo's buyer is waiting at the mouth, not Boyd's. Boyd finds out tomorrow."
+      },
+      {
+       "when": {
+        "side": "none"
+       },
+       "cap": "No badge, no buyer, no Boyd. The bag and the dark, and then nobody finds you."
+      }
      ]
     }
    ],
    "ch": [
-    {"t": "Ride", "tone": "bold", "fx": {"run": "hav_r_bag"}},
-    {"t": "Leave the bag on the bench", "tone": "honest", "fx": {"flag": "hav_bag_left", "debt": {"boyd": 20000}}, "r": "You step off the ski and walk. Behind you, nobody says a word. That's worse."}
+    {
+     "t": "Ride",
+     "tone": "bold",
+     "fx": {
+      "run": "hav_r_bag"
+     }
+    },
+    {
+     "t": "Leave the bag on the bench",
+     "tone": "honest",
+     "fx": {
+      "flag": "hav_bag_left",
+      "debt": {
+       "boyd": 20000
+      }
+     },
+     "r": "You step off the ski and walk. Behind you, nobody says a word. That's worse."
+    }
    ]
   },
   {
    "id": "tamsin_lights",
    "in": "hav_bag",
-   "when": {"t": 60},
+   "when": {
+    "t": 60
+   },
    "scene": [
     {
      "bg": "channel",
      "light": "night",
-     "who": [["tamsin", "flat"]],
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ]
+     ],
      "shot": "Tamsin looks toward the camera from the stage barge at night, one hand flat on the light board's master slider, the bridge glowing gold above.",
-     "say": [["tamsin", "Say when. I can kill every light on that bridge for nine seconds."]],
-     "tag": ["run"],
-     "v": [{"when": {"flag": "hav_slip"}, "say": [["tamsin", "Their slip's right under my board. Say when, and the bridge goes dark."]]}]
+     "say": [
+      [
+       "tamsin",
+       "Say when. I can kill every light on that bridge for nine seconds."
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "hav_slip"
+       },
+       "say": [
+        [
+         "tamsin",
+         "Their slip's right under my board. Say when, and the bridge goes dark."
+        ]
+       ]
+      }
+     ]
     }
    ],
    "ch": [
-    {"t": "\"When the boat turns.\"", "tone": "bold", "fx": {"flag": "hav_lights", "card": "hav_card_lights", "b": 4}, "r": "Tamsin nods once and puts both radios face down on the board."}
+    {
+     "t": "\"When the boat turns.\"",
+     "tone": "bold",
+     "fx": {
+      "flag": "hav_lights",
+      "card": "hav_card_lights",
+      "b": 4
+     },
+     "r": "Tamsin nods once and puts both radios face down on the board."
+    }
    ]
   },
   {
@@ -369,13 +669,27 @@
    "ev": "between",
    "var": "hav_between",
    "pri": 1,
-   "when": {"m1": {"px": 3}},
+   "when": {
+    "m1": {
+     "px": 3
+    }
+   },
    "scene": [
     {
      "bg": "coppercove",
-     "who": [["earl", "up"]],
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
      "shot": "Earl in a pearl-snap shirt and trucker cap holds out a glass bottle of root beer under a white canopy at midday, grinning under his white moustache.",
-     "say": [["earl", "On the glass, friend! That's how we rode it when the pits were dirt."]]
+     "say": [
+      [
+       "earl",
+       "On the glass, friend! That's how we rode it when the pits were dirt."
+      ]
+     ]
     }
    ]
   },
@@ -389,22 +703,142 @@
    "scene": [
     {
      "bg": "coppercove",
-     "who": [["tamsin", "flat"]],
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ]
+     ],
      "shot": "Tamsin holds out a cold water bottle toward the camera under a white canopy at midday, the wind starting to lift the canopy's edge.",
-     "say": [["tamsin", "Drink. Wind's coming. Everybody hides from two till dark."]]
+     "say": [
+      [
+       "tamsin",
+       "Drink. Wind's coming. Everybody hides from two till dark."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hav_ally_hamad",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "card": "doh_card_hamad"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "A crate from Doha at the hauler by dawn: a fresh pump. Hamad's note: \"Go fast.\""
+    }
+   ]
+  },
+  {
+   "id": "hav_ally_tan",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "card": "pat_card_tan"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "Tan's at your stern on the pontoon, grinning like it's still Pattaya."
+    }
+   ]
+  },
+  {
+   "id": "hav_ally_marlon",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "card": "cay_card_verna"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "Marlon's here, flown up from Cayman on Verna's orders, yelling your number."
+    }
+   ]
+  },
+  {
+   "id": "hav_ally_marta",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "card": "olb_card_marta"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "Marta takes your stern one last time this season. \"Make it count.\""
+    }
+   ]
+  },
+  {
+   "id": "hav_ally_togar",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "card": "tob_card_marga"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "From the shore, Togar sings out the name Ruth gave you. Twenty voices answer."
+    }
+   ]
+  },
+  {
+   "id": "hav_ally_alex",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "card": "gyr_card_alex"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "A text from Győr: Alex's forecast. \"Wind at two-fifteen. Give or take nothing.\""
     }
    ]
   }
  ],
  "epi": [
   {
-   "when": {"flag": "hav_lights"},
+   "when": {
+    "flag": "hav_lights"
+   },
    "x": "A text from Tamsin: \"Nine seconds of dark. Best show I ever ran.\"",
-   "card": {"pic": "radio", "lines": ["Tamsin still runs Copper Cove.", "She has never told anyone who said when."]}
+   "card": {
+    "pic": "radio",
+    "lines": [
+     "Tamsin still runs Copper Cove.",
+     "She has never told anyone who said when."
+    ]
+   }
   },
   {
    "x": "Next October at Copper Cove: your photo on the gate, laminated, crooked.",
-   "card": {"pic": "coppercove", "lines": ["Tamsin hung it herself.", "Two radios, one ladder, no help."]}
+   "card": {
+    "pic": "coppercove",
+    "lines": [
+     "Tamsin hung it herself.",
+     "Two radios, one ladder, no help."
+    ]
+   }
   }
  ]
 }
