@@ -300,7 +300,7 @@
      "shot": "Mee stands on the sand in early morning sun, laughing quietly toward the camera, dusting sand from her knees, the monk walking away behind her.",
      "say": [["mee", "Now she knows you. Also, I checked your impeller at four. Both matter."]]}],
    "ch": [
-    {"t": "Make a wai to Mee", "tone": "sweet", "fx": {"b": 3}, "r": "Mee makes one back, lower, and then laughs at herself for it."},
+    {"t": "Make a wai to Mee", "tone": "sweet", "fx": {"b": 3}, "r": "Mee answers with a small one, as elders do, and then laughs at herself."},
     {"t": "Ask Mee what it means", "tone": "honest", "fx": {"t": 4},
      "then": [
       {"bg": "paddock", "light": "day", "who": [["mee", "flat"]],

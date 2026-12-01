@@ -4,7 +4,7 @@
    "up": [
     "Hey. Okay. You're here. I'm going there.",
     "Mee says be nice. I'm being nice. This is my nice.",
-    "Busy day. Every day is a busy day, for you."
+    "Hey. Good luck this week. I mean it. Mostly."
    ],
    "flat": [
     "Hm. Hello.",
@@ -14,7 +14,7 @@
    "down": [
     "Not now.",
     "My grin is off today. Especially for you.",
-    "Go and ride. I'll watch somebody else."
+    {"x": "Go and ride. I'll watch somebody else.", "at": "paddock"}
    ],
    "cold": [
     "No.",
@@ -43,8 +43,8 @@
    ],
    "cold": [
     "Hello.",
-    "I'm doing a throttle cable. Long story. Boring story.",
-    "Yes? Quick. The ski is waiting."
+    {"x": "I'm doing a throttle cable. Long story. Boring story.", "at": "paddock"},
+    "Yes? Quick. I'm in a mood. A small one."
    ]
   },
   "1": {
@@ -52,9 +52,9 @@
     "Hey! The privateer! Watch my second turn sometime. Very stylish.",
     "You again! Good. I need somebody to beat.",
     "Look, new gloves. Same hands, sadly.",
-    {"x": "The monk blessed my ski instead of yours. Sorry. Not sorry. Very blessed now.", "when": {"flag": "pat_soundcheck", "wd": [4, 7]}},
+    {"x": "The monk came at dawn anyway. Mee gave him my ski. Sorry. I feel very fast.", "when": {"flag": "pat_soundcheck", "wd": [4, 7]}},
     {"x": "Third stall has the best pork. Second stall is my cousin. Don't tell.", "at": "market"},
-    {"x": "Nico calls Mee's flowers aerodynamic. Nico's shirt is a sail. I checked.", "at": "paddock", "when": {"seen": "pat_blessing"}}
+    {"x": "Nico laughed at Mee's flowers. Nico's shirt is a sail. I checked.", "at": "paddock", "when": {"seen": "pat_blessing"}}
    ],
    "flat": [
     "What did the chop do to you today? It did worse to me.",
@@ -75,12 +75,12 @@
   },
   "2": {
    "up": [
-    "My friend the pro! Sit. Tell me everything. Lap by lap.",
-    {"x": "Nok says racers can't swim. I can't. Don't tell Nok.", "at": "market"},
+    "The pro! Sit. Tell me everything. Lap by lap.",
+    {"x": "Nok says racers can't swim. Nok saw me swim once. Nok is right.", "at": "market"},
     "I beat my own lap time today. Nobody saw. You see? Nobody.",
     "You ride the swell cut like a local now. Almost. Eighty percent.",
     {"x": "You beat my father's ski. He watched the video and laughed for an hour.", "when": {"flag": "pat_ton_won"}},
-    {"x": "You stood up for Tan with his uncle. The whole beach knows. Respect.", "when": {"flag": "pat_tan_vouch"}}
+    {"x": "You stood up for Tan with the rental man. The whole beach knows. Respect.", "when": {"flag": "pat_tan_vouch"}}
    ],
    "flat": [
     "Mee says your grate is good. Mee never says good. Celebrate.",
@@ -88,7 +88,7 @@
     "Second turn: wait, wait, then go. You go early. Me also.",
     {"x": "Mee told me at six: carry the tray. I didn't drop one grain of rice.", "when": {"seen": "mee_dawn"}},
     {"x": "This stall's pork has won more races than me. Order two.", "at": "market"},
-    {"x": "The monk blessed your bow. Mee was so happy she fixed my throttle free.", "when": {"flag": "pat_blessed"}}
+    {"x": "The monk blessed your bow. Mee was so happy she did my plugs for free.", "when": {"seen": "mee_dawn"}}
    ],
    "down": [
     "Bad day. The ski was perfect. I wasn't. Again.",
@@ -98,15 +98,15 @@
    "cold": [
     "Mm. Okay. What?",
     "I'm smiling. It's just the face. It's not for you.",
-    "Ask quick. I have a ski to finish."
+    {"x": "Ask quick. I have a ski to finish.", "at": "paddock"}
    ]
   },
   "3": {
    "up": [
-    "My friend! Look, a new throttle cable. Blue, like my father's.",
+    "Hey! Look, new grips. Blue, like my father's.",
     "You and me on one beach. Jomtien is very lucky this week.",
     "I told my father about you. He wants your autograph. I said mine first.",
-    "Ha! There you are. I need a witness. I'm about to be brilliant.",
+    {"x": "Good, a witness. Stand there. I'm about to be brilliant.", "at": "paddock"},
     {"x": "The swell cut is nice today. Nice like a shark. Come and watch.", "at": "paddock"},
     {"x": "I have a cup! Small cup! Don't touch, it's still warm.", "when": {"flag": "pat_ton_cup"}},
     {"x": "You held my stern. In my head you're still holding it. Lucky rope.", "when": {"flag": "pat_ton_held"}}
@@ -117,16 +117,16 @@
     "My father asks about you. 'The Miami one, fast?' I say fast.",
     "Mee says we argue like two engines. Loud, then fine.",
     "Your grandmother watches on the phone? Tell her the Jomtien one says hello.",
-    {"x": "Sand in the pump, sand in the rice, sand in my soul. Good day.", "at": "paddock"},
+    {"x": "Flat water at seven, chop by ten. Ride early, complain later.", "at": "paddock"},
     {"x": "Third stall. Two skewers each. Don't argue, I'm local.", "at": "market"}
    ],
    "down": [
     "Bad day. Sit with me. Don't fix it.",
     "Mee shouted at me in Thai. I deserved it. Twice.",
-    "My father didn't call. He always calls. Fishing, probably. Probably."
+    "My father didn't call. He always calls. Busy route, probably. Probably."
    ],
    "cold": [
-    "My friend. But today, a little less.",
+    "Hello, Miami. Today, a little less hello.",
     "Still grinning. Look closer. It's not real today.",
     "Tell me why. Then we race it out. Better than talking."
    ]
@@ -138,7 +138,7 @@
    "opts": [
     {"t": "Ask who he has to beat", "tone": "honest", "fx": {"t": 2}, "r": "\"A fisherman with a ski older than me. He never lifts. Never.\""},
     {"t": "\"Which three?\"", "tone": "funny", "fx": {"b": 3}, "r": "\"Old ski, fast ski, crazy rider. Mee says only the first is true.\""},
-    {"t": "Watch his practice start with him", "fx": {"b": 2, "en": -5}, "r": "Ton holeshots a fisherman and celebrates for the whole lap."}]},
+    {"t": "Ask him to show you his start", "fx": {"b": 2}, "r": "Ton does the whole start with his hands, holeshots an invisible fisherman, and bows."}]},
   {"id": "ton_c_you", "ask": "Let Ton ask about you", "st": 0,
    "line": "Who taught you to ride? Somebody did. Nobody rides like that alone.",
    "opts": [
@@ -146,25 +146,25 @@
     {"t": "\"Nobody. Bad habits, self-taught.\"", "tone": "funny", "fx": {"b": 2}, "r": "\"Me too! We start a club. Very bad club. Fast, though.\""},
     {"t": "Turn it back on him", "tone": "cool", "fx": {"b": -1}, "r": "Ton grins and lets it go. He notices, though."}]},
   {"id": "ton_c_nico", "ask": "Ask Ton about Nico", "st": 0, "when": {"seen": "pat_blessing"},
-   "line": "Nico says Mee's flowers are aerodynamic. Nobody laughs at Mee. Only Mee.",
+   "line": "Nico laughed at Mee's flowers. Nobody laughs at Mee. Only Mee.",
    "opts": [
     {"t": "\"Then beat Nico for Mee.\"", "tone": "bold", "fx": {"b": 3}, "r": "\"Nico is not in my class. Lucky Nico.\""},
     {"t": "Say Nico is fast, at least", "tone": "honest", "fx": {"t": 2}, "r": "\"Fast, yes. Funny, no. Fast is free. Funny you learn.\""},
     {"t": "\"Nico's shirt is the drag.\"", "tone": "funny", "fx": {"b": 3}, "r": "Ton laughs so hard he has to sit on a cooler."}]},
-  {"id": "ton_c_tape", "ask": "Ask if he ever saw his father race", "st": 1, "when": {"t": 54},
+  {"id": "ton_c_tape", "ask": "Ask if he ever saw his father race", "st": 1, "when": {"t": 54, "seen": "pat_market"},
    "line": "Never live. I was born after. One videotape. I wore out the last lap.",
    "opts": [
     {"t": "Ask what's on the tape", "tone": "honest", "fx": {"t": 3, "b": 2}, "r": "Forty seconds of chop, one wave, a ski in the air. Then the tape goes blue."},
     {"t": "Let it sit", "tone": "cool", "fx": {"t": 2, "b": 2}, "r": "Ton watches the water a while. Then he thanks you for not asking more."}]},
-  {"id": "ton_c_ski", "ask": "Ask how old his ski really is", "st": 1, "when": {"t": 57},
+  {"id": "ton_c_ski", "ask": "Ask how old his ski really is", "st": 1, "when": {"t": 57, "seen": "pat_market"},
    "line": "From ninety-eight. Mee rebuilt it three times. The seat is his. And the dent.",
    "opts": [
     {"t": "Ask why he keeps the dent", "tone": "honest", "fx": {"t": 3, "b": 2}, "r": "\"Mee wants to fill it. I say no. It's the only part that was there.\""},
     {"t": "\"So it's Mee's ski.\"", "tone": "funny", "fx": {"b": 3}, "r": "\"Don't say it near Mee. She'll want half the cup.\""}]},
-  {"id": "ton_c_after", "ask": "Ask what he wants after this season", "st": 1, "when": {"t": 60},
+  {"id": "ton_c_after", "ask": "Ask what he wants after this season", "st": 1, "when": {"t": 60, "seen": "pat_market"},
    "line": "If I win, my father's story is finished. Then it's mine. Mine could be bad.",
    "opts": [
-    {"t": "\"Then make yours good. Come to Havasu.\"", "tone": "bold", "fx": {"flag": "pat_ton_havasu", "t": 3, "b": 2}, "r": "Ton laughs, then stops laughing, then asks how much the freight is."},
+    {"t": "\"Then make yours good. Race Havasu next year.\"", "tone": "bold", "fx": {"flag": "pat_ton_havasu", "t": 3, "b": 2}, "r": "Ton laughs, then stops laughing, then asks how much the freight is."},
     {"t": "\"Your father wants you to win.\"", "tone": "honest", "fx": {"t": 3}, "r": "\"I know. That's the scary part.\""},
     {"t": "Listen, and say nothing", "fx": {"t": 2, "b": 2}}]},
   {"id": "ton_c_back", "ask": "Bring Ton an iced coffee and say sorry", "st": -1,
@@ -233,7 +233,7 @@
   "behind": {
    "nico": {
     "pod": ["Flowers are very aerodynamic, says Nico. Hm."],
-    "pts": ["Nico ahead. Mee is lighting incense against the shirt."],
+    "pts": ["Nico ahead. Mee is saying things to the shirt in Thai."],
     "back": ["Nico ahead. Okay. Shirts dry fast. So do bad races."]
    },
    "camille": {
@@ -244,7 +244,7 @@
   },
   "remote": {
    "win": ["I watched on my phone in the gazebo. I scared the whole team. You won!"],
-   "pod": ["Podium! My father watched with me. He said good line. He never says good."],
+   "pod": ["Podium! My father watched with me. He said good line. From him, a speech."],
    "pts": ["Points. Clean race. I watched every lap. Mee watched every buoy."],
    "back": ["Hard one. The sea does that. Next round it owes you."],
    "dnf": ["Your ski stopped? You're okay? Text me okay. Then I stop worrying."],
@@ -270,24 +270,26 @@
      "shot": "Ton grins again at the grill stall at night, lifting a skewer of pork toward the camera like a toast, smoke and bulbs behind.",
      "say": [["ton", "He drives a songthaew now. Says the road is calmer. And I race his ski. Eat!"]]}],
    "ch": [
-    {"t": "Ask to see his father's ski", "tone": "honest", "fx": {"flag": "pat_ton_ski", "b": 6}, "r": "\"Early, at Mee's gazebo. Bring Mee a coffee or she bites.\""},
+    {"t": "Ask to see his father's ski", "tone": "honest", "fx": {"flag": "pat_ton_ski", "b": 6}, "r": "\"Morning, at Mee's gazebo. I'm there at seven. Don't touch anything.\""},
     {"t": "Trade him your worst crash", "tone": "funny", "fx": {"b": 6}, "r": "You tell it badly on purpose. Ton laughs until the stall owner checks on him."},
     {"t": "Pay for the next round of skewers", "cost": 5, "fx": {"b": 6}, "r": "Ton lets you. Then he buys the mango, so it's even."}]},
 
   {"id": "ton_ski", "k": "ton", "leg": "R2", "wd": [3, 4], "slot": "m", "at": "paddock", "label": "Ton at Mee's gazebo", "title": "His father's ski",
    "when": {"flag": "pat_ton_ski"},
    "scene": [
-    {"bg": "paddock", "light": "day", "who": [["ton", "up"], ["mee", "flat"]],
-     "shot": "A faded blue-and-white ski on a stand in Mee's workshop gazebo in the morning, Ton crouched at its bow, Mee bent over the engine bay.",
-     "say": [["ton", "Here she is. My father's ski. Older than me. Faster than me."]]},
+    {"bg": "paddock", "light": "day", "who": [["ton", "up"]],
+     "shot": "Ton lifts a canvas cover off a faded blue-and-white ski on a stand in an empty workshop gazebo, morning, tools hung neatly behind.",
+     "say": [["ton", "Mee went for ice. Quick, before she catches us touching anything."]],
+     "v": [{"when": {"wd": 4, "flag": "pat_blessed"}, "say": [["ton", "Mee is still at the spirit house, saying thank you. Quick, before she's back."]]},
+           {"when": {"wd": 4, "flag": "pat_soundcheck"}, "say": [["ton", "The monk came at dawn anyway. Mee gave him this one. She's still out there."]]}]},
     {"bg": "paddock", "light": "day", "who": [["ton", "flat"]],
      "shot": "Ton rests one hand flat on the faded hood of the old ski in the gazebo's morning shade, looking toward the camera.",
-     "say": [["ton", "Ninety-eight on my plates, for his year. People think it's lucky. It's not."]]},
-    {"bg": "paddock", "light": "day", "who": [["mee", "up"], ["ton", "up"]],
-     "shot": "Mee points a spanner at Ton without looking up from the engine bay in the morning gazebo, Ton laughing with both hands raised.",
-     "cap": "Mee says something in Thai. Ton answers in Thai. Both laugh. You get none of it."}],
+     "say": [["ton", "My father's ski. Older than me. Faster than me. Better looking, he says."]]},
+    {"bg": "paddock", "light": "day", "who": [["ton", "flat"]],
+     "shot": "Ton taps a blank white number plate on the old ski's side with a knuckle in the morning gazebo, his grin lopsided.",
+     "say": [["ton", "Ninety-eight on my plates, for his year. People think it's lucky. It's not."]]}],
    "ch": [
-    {"t": "Help Mee with the engine", "fx": {"bk": {"mee": 3}, "xp": {"wrench": 5}, "en": -10}, "r": "Mee lets you hold the torch. Ton narrates every bolt like a final lap."},
+    {"t": "Help him change the plugs", "fx": {"xp": {"wrench": 5}, "b": 2, "en": -10}, "r": "Ton narrates every plug like a final lap. Mee comes back and checks them all again."},
     {"t": "Ask what his father says about the ski", "tone": "honest", "fx": {"t": 3}, "r": "\"Bad ski, good engine. He says the same about me.\""},
     {"t": "\"It looks slow.\"", "tone": "funny", "fx": {"b": 3}, "r": "\"Everybody says. Then they see the back of it.\""}]},
 
@@ -313,7 +315,7 @@
       "then": [
        {"bg": "paddock", "light": "day", "who": [["ton", "up"], ["mee", "up"]], "wear": {"ton": "race"},
         "shot": "Ton stands on his ski's seat in the shallows in the afternoon, both fists up, Mee laughing waist-deep beside him.",
-        "say": [["ton", "My father's ski beat a pro! Dinner is yours. Mee orders first. Mee orders a lot."]]}]}}]},
+        "say": [["ton", "My father's ski beat a pro! Tonight you pay, and I eat very slowly."]]}]}}]},
 
   {"id": "ton_final", "k": "ton", "leg": "R2", "wd": 6, "slot": "m", "fixed": true, "at": "paddock", "title": "Support class",
    "scene": [
@@ -322,7 +324,7 @@
      "say": [["ton", "Final's at eight. Mee is with her team today. Will you hold my stern?"]]},
     {"bg": "paddock", "light": "day", "who": [],
      "shot": "An older grey-haired man in a fishing cap sits alone at the top of the scaffolding grandstand in the morning sun, hands clasped.",
-     "cap": "High in the grandstand, a fishing cap. Ton's father never comes down here."}],
+     "cap": "High in the grandstand, a fishing cap. Ton's father. He never comes down."}],
    "ch": [
     {"t": "Hold his stern", "tone": "sweet", "fx": {"b": 10, "flag": "pat_ton_held", "en": -5},
      "then": [
@@ -332,18 +334,18 @@
     {"t": "Wish him luck and go to your own ski", "tone": "cool", "fx": {"b": 1}, "r": "Ton waves you off with a grin. A cousin takes the rope."}]},
 
   {"id": "ton_cup_held", "k": "ton", "leg": "R2", "wd": 6, "slot": "a", "ev": "between", "title": "The support final",
-   "var": "ton_cup", "pri": 2, "when": {"flag": "pat_ton_held", "chance": 0.6},
+   "var": "ton_cup", "pri": 2, "when": {"flag": "pat_ton_held", "chance": 0.5},
    "fx": {"flag": "pat_ton_cup", "keep": "A photo of Ton and his father with the support cup"},
    "scene": [
     {"bg": "paddock", "light": "day", "who": [["ton", "up"]], "wear": {"ton": "race"},
      "shot": "Ton in his race suit runs up the sand between gazebos in the afternoon, a small silver cup held over his head, shouting.",
-     "say": [["ton", "You let go exactly on green! Exactly! First! I won the final!"]]},
+     "say": [["ton", "They gave me the cup at lunch! First! You let go exactly on the light. Exactly!"]]},
     {"bg": "paddock", "light": "day", "who": [["ton", "up"], ["mee", "up"]], "wear": {"ton": "race"},
      "shot": "Ton and an older grey-haired man in a fishing cap hold a small silver cup together on the sand in the afternoon, Mee photographing them.",
      "cap": "His father came down to the sand. First time since ninety-eight."}],
    "ch": [
-    {"t": "Make a wai to his father", "tone": "sweet", "fx": {"b": 3}, "r": "Ton's father makes one back, lower. Mee sends you the photo before moto 2."},
-    {"t": "\"Havasu takes privateers. Think about it.\"", "tone": "bold", "fx": {"flag": "pat_ton_havasu", "b": 2, "t": 2}, "r": "Ton looks at the cup, then at his father, then asks how much the freight is."}]},
+    {"t": "Make a wai to his father", "tone": "sweet", "fx": {"b": 3}, "r": "His father nods and answers with a small one, as elders do. Mee sends you the photo."},
+    {"t": "\"Havasu takes privateers. Think about it.\"", "tone": "bold", "fx": {"flag": "pat_ton_havasu", "b": 2, "t": 2}, "r": "His father answers before Ton can. Ton translates, red to the ears: \"Sell the scooter.\""}]},
 
   {"id": "ton_cup_luck", "k": "ton", "leg": "R2", "wd": 6, "slot": "a", "ev": "between", "title": "The support final",
    "var": "ton_cup", "pri": 1, "when": {"noflag": "pat_ton_held", "chance": 0.4},
@@ -354,10 +356,10 @@
      "say": [["ton", "First! My cousin let go late and I won anyway. Mee is crying. Don't tell Mee."]]},
     {"bg": "paddock", "light": "day", "who": [["ton", "up"]], "wear": {"ton": "race"},
      "shot": "An older grey-haired man in a fishing cap holds a small silver cup on the sand in the afternoon, Ton laughing beside him, an arm around his shoulders.",
-     "cap": "His father came down to the sand. First time in years. Mee takes a photo."}],
+     "cap": "His father came down to the sand. First time since ninety-eight."}],
    "ch": [
-    {"t": "Make a wai to his father", "tone": "sweet", "fx": {"b": 3}, "r": "Ton's father makes one back, lower, and shakes the cup at you like a rattle."},
-    {"t": "\"Havasu takes privateers. Think about it.\"", "tone": "bold", "fx": {"flag": "pat_ton_havasu", "b": 2, "t": 2}, "r": "Ton looks at the cup, then at his father, then asks how much the freight is."}]},
+    {"t": "Make a wai to his father", "tone": "sweet", "fx": {"b": 3}, "r": "His father nods and answers with a small one, then shakes the cup at you like a rattle."},
+    {"t": "\"Havasu takes privateers. Think about it.\"", "tone": "bold", "fx": {"flag": "pat_ton_havasu", "b": 2, "t": 2}, "r": "His father answers before Ton can. Ton translates, red to the ears: \"Sell the scooter.\""}]},
 
   {"id": "ton_cup_any", "k": "ton", "leg": "R2", "wd": 6, "slot": "a", "ev": "between", "title": "The support final",
    "var": "ton_cup",
@@ -383,7 +385,7 @@
  ],
  "epi": [
   {"when": {"flag": "pat_ton_havasu"}, "x": "Next season's Havasu entry list: a privateer from Jomtien, number 98.",
-   "card": {"pic": "ticket", "lines": ["Ton sold his scooter for the freight to the desert.", "His father's ski, one more rebuild. Mee holds the stern."]}},
+   "card": {"pic": "ticket", "lines": ["Ton sold his scooter for the freight to the desert.", "His father watches the stream on a phone, parked in his songthaew."]}},
   {"when": {"flag": "pat_ton_cup"}, "x": "On your shelf: Ton and his father on the sand at Jomtien, one small cup.",
    "card": {"pic": "trophy", "lines": ["Ton won the support cup on his father's ski.", "His father came down from the grandstand to hold it."]}},
   {"x": "A video from Jomtien: a faded blue-and-white ski on the start line, a year on.",
