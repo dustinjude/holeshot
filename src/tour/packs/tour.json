@@ -124,7 +124,7 @@
              "prologueCap": 90}
   },
   "sets": ["gate", "plane", "crewmotel", "teamhotel", "niceplace", "hallway", "hauler", "box", "truckcab", "meeting", "techbay", "pontoon", "medtent"],
-  "budget": {"tr": 760, "mia": 1040, "doh": 230, "pat": 220, "cay": 210, "dab": 210, "olb": 210, "gyr": 200, "tob": 220, "hav": 150, "epi": 130, "town": 230},
+  "budget": {"tr": 760, "mia": 1040, "doh": 230, "pat": 220, "cay": 210, "dab": 230, "olb": 230, "gyr": 220, "tob": 220, "hav": 150, "epi": 130, "town": 230},
   "look": {
     "place": "Photoreal location still for a sports and crime drama shot on real locations: natural light only, salt haze in the air, noon light blown white, sodium-amber lamps and red and green navigation lights on black water at night, a teal and amber grade, deep focus, a 35 mm lens at eye height. The place is the subject: nobody in focus, any people small, far off and turned away. No text, logos or insignia anywhere: signs, hulls, boats, vehicles and uniforms are plain and unbranded, and nothing is readable.",
     "portrait": "Photoreal editorial portrait for a glamorous sports drama: one person, head and shoulders, facing the lens with a strong, confident expression, soft daylight from one side with a warm rim light, a plain softly blurred background, real skin texture, natural make-up, good styling, sharp eyes, a teal and amber grade, an 85 mm lens.",
@@ -136,7 +136,8 @@
   "crimeTags": ["throw", "throwreview", "run", "desc", "heat", "case", "raid", "pinched"],
   "en": ["holeshot", "holeshots", "motos", "WFO", "hydrolocked", "PWC", "GP", "RPM", "scrutineering", "docuseries", "superyacht", "superyachts",
          "rashguard", "clickbait", "Sydney", "Australia", "Australian", "DNF", "DNFs", "Quilla",
-         "shit", "shitty", "bullshit", "fuck", "fucking", "fucked", "asshole", "bastard", "goddamn", "damn", "hell", "piss", "pissed"],
+         "shit", "shitty", "bullshit", "fuck", "fucking", "fucked", "asshole", "bastard", "goddamn", "damn", "hell", "piss", "pissed",
+         "Englishman", "Englishmen", "Noche", "Buena"],
   "ban": {
     "gta": ["Grand Theft Auto", "GTA", "Vice City", "Leonida", "Rockstar", "Liberty City", "San Andreas", "Los Santos", "Miami Vice", "Scarface", "Tony Montana", "Hotline Miami", "Vercetti", "Lance Vance", "Vance", "Lance", "Mercedes", "Avery", "Lucia", "Cal", "Rosenberg", "Forelli", "Diaz", "Umberto", "Mercedes Cortez", "Avery Carrington", "Kent Paul", "Phil Cassidy", "Jason Duval", "Lucia Caminos", "Cal Hampton", "Boobie", "Dre'Quan", "Real Dimez", "Raul Bautista", "Brian Heder", "Vice Point", "Starfish Island", "Grassrivers", "Port Gellhorn", "Malibu Club", "Pole Position", "Jack of Hearts", "Seashark", "Speedophile", "Shitzu", "Sprunk", "Lifeinvader", "Bleeter", "Weazel", "Pay 'n' Spray", "Flash FM", "V-Rock", "Fever 105", "Emotion 98.3", "Wave 103", "VCPR", "WASTED", "BUSTED", "Mission Passed", "Bonnie and Clyde", "Pricedown"],
     "prompt": ["sexy", "sultry", "seductive", "lingerie", "nude", "naked", "topless", "wet", "curves", "curvy", "bikini", "cleavage", "sensual",
