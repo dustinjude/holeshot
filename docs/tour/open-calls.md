@@ -42,6 +42,7 @@
 14. **Dustin approved both rivals' first scenes** on 1 Dec 2026 (`camille_meet`, `camille_pools`, Nico's dawn duel as `open_dawn`, `nico_t1`): call 10's first item is settled.
 15. **Reference renders: face and three-quarter only** for both Nour and Vale. The body render is cropped above the waist and in shorts, which would pull pictures toward a sexualised look; `wear` dresses them. Tech 2.4 says two refs; bible 3.8 should too (head writer).
 16. **Dustin approved the proof-first reads** on 1 Dec 2026, all as written: the opening (`mia/lines/open.json`), both rivals' first scenes, and the End of the Dock frame with Alone (`tr/endings.json`). Still his to do later: pin the anchor portraits on the live site, and the Lumen name.
+17. **Camille rides craft 0**, not tech 3.1's 350: on the 350 she averaged 4.07 at pace 1 and missed the top four (coordinator: keep it; she has to be a top-four threat). **Daytona's turn 1 with twelve riders** (493 off-course steps over 5 episodes at the surf break in `sim --pro`) goes into RA part 2 as its own item, and **havasu:pm** (78 steps in 1 episode) is accepted for now and revisited with RA part 2; neither blocks.
 
 ## 2. Open points found in this build
 
