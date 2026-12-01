@@ -8,6 +8,13 @@
     {
      "x": "Back already? The elders will think you miss them.",
      "at": "window"
+    },
+    {
+     "x": "Your phone rang at my table and you ate. That's how I raised you.",
+     "when": {
+      "flag": "mia_marlo_buzzed",
+      "leg": "L0"
+     }
     }
    ],
    "flat": [
@@ -21,6 +28,13 @@
     {
      "x": "Take the trash out on your way in. Yes, on your way in.",
      "at": "casa"
+    },
+    {
+     "x": "Marlo's coming to dinner. I'm making the good beans. Not for you.",
+     "when": {
+      "flag": "mia_marlo_sunday",
+      "leg": "L0"
+     }
     }
    ],
    "down": [
@@ -48,6 +62,13 @@
     {
      "x": "Sit. The pot has been waiting longer than me.",
      "at": "casa"
+    },
+    {
+     "x": "Your phone rang at my table and you ate. That's how I raised you.",
+     "when": {
+      "flag": "mia_marlo_buzzed",
+      "leg": "L0"
+     }
     }
    ],
    "flat": [
@@ -60,6 +81,13 @@
     {
      "x": "Hold this. Don't drop it. It's older than you.",
      "at": "casa"
+    },
+    {
+     "x": "Marlo's coming to dinner. I'm making the good beans. Not for you.",
+     "when": {
+      "flag": "mia_marlo_sunday",
+      "leg": "L0"
+     }
     }
    ],
    "down": [
@@ -68,9 +96,9 @@
     "Sit with me. You don't have to talk."
    ],
    "cold": [
-    "You missed Sunday. The rice didn't miss you.",
+    "You missed my table. The rice didn't miss you.",
     "I'm not angry. I'm quiet. It's worse.",
-    "The racer. Sit there, where I can see you."
+    "Sit there. No, there. Where I can see you."
    ]
   },
   "2": {
@@ -94,13 +122,6 @@
     {
      "x": "I brought croquetas for the whole grandstand. Don't look at me. Race.",
      "at": "basin"
-    },
-    {
-     "x": "Your phone rang at my table and you ate. That's how I raised you.",
-     "when": {
-      "flag": "mia_marlo_buzzed",
-      "leg": "L0"
-     }
     }
    ],
    "flat": [
@@ -110,17 +131,15 @@
     {
      "x": "Brito asked about your hull. I said it floats. That's all I know.",
      "at": "window"
-    },
-    {
-     "x": "Marlo comes Sunday. I'm making the good beans. Not for you.",
-     "when": {
-      "flag": "mia_marlo_sunday",
-      "leg": "L0"
-     }
     }
    ],
    "down": [
-    "The insurance people sent another letter. I used it under the pot.",
+    {
+     "x": "The insurance people sent another letter. I used it under the pot.",
+     "when": {
+      "seen": "chela_letter"
+     }
+    },
     "You look tired. Racers die tired. Sleep.",
     {
      "x": "I lit two candles. One for you, one for the roof.",
@@ -176,13 +195,6 @@
     {
      "x": "Croquetas for the grandstand, flan for the pits. Go win something.",
      "at": "basin"
-    },
-    {
-     "x": "Your phone rang at my table and you ate. That's how I raised you.",
-     "when": {
-      "flag": "mia_marlo_buzzed",
-      "leg": "L0"
-     }
     }
    ],
    "flat": [
@@ -293,7 +305,7 @@
      "at": "casa"
     },
     {
-     "x": "Not here. The whole window has ears.",
+     "x": "The whole window has ears. Lower your voice or go.",
      "at": "window"
     }
    ]
@@ -544,7 +556,7 @@
     "The water was rude to you. Forget the water. Did you eat?"
    ],
    "dnf": [
-    "Are you hurt? Don't lie on the phone. I can hear lying.",
+    "Tell me you're not hurt. Don't lie on the phone. I can hear lying.",
     "Four candles. Four saints. Tell me you're in one piece."
    ],
    "crash": [
@@ -573,7 +585,7 @@
        "up"
       ]
      ],
-     "shot": "Chela at a domino table in the shade beside the coffee window, morning, a small spiral notebook open, a pen behind her ear.",
+     "shot": "Chela at a domino table in the shade beside the coffee window, morning, a small spiral notebook open, reading glasses on their beaded chain.",
      "cap": "The domino table has a new game this week. It's you."
     },
     {
@@ -669,7 +681,7 @@
        "flat"
       ]
      ],
-     "shot": "Hap peeling a mango with a pocketknife at the carport table at dusk, Yanet beside him with a laptop open.",
+     "shot": "Hap peeling a mango with a pocketknife at the carport table at dusk, Yanet beside him frowning at a laptop, its glow on her face.",
      "cap": "Hap peels a mango with a knife older than you. Yanet has your receipts open.",
      "v": [
       {
@@ -696,7 +708,7 @@
         "flag": "mia_chela_dimes",
         "lastx": 3
        },
-       "cap": "Chela reads the dime book's Doha page out loud. The elders demand a recount."
+       "cap": "Chela reads the dime book's Doha page out loud, odds and all. Twice."
       },
       {
        "when": {
@@ -901,7 +913,7 @@
     {
      "kind": "insert",
      "insert": "roofquote",
-     "cap": "Eighteen thousand dollars. Due the first of September, before the storms."
+     "cap": "The roofer wants eighteen thousand by the first of September, before the storms."
     },
     {
      "bg": "casa",
@@ -1049,7 +1061,7 @@
        "cold"
       ]
      ],
-     "shot": "Chela at the carport table in early evening light holding her phone up toward the camera, screen turned away, glasses pushed up.",
+     "shot": "Chela at the carport table in early evening light squinting at her phone through her reading glasses, its glow on her outraged face.",
      "say": [
       [
        "chela",
@@ -1346,7 +1358,7 @@
        "up"
       ]
      ],
-     "shot": "Chela laughing at the carport table at night, one hand on Camille's forearm, Camille almost smiling.",
+     "shot": "Chela laughing at the carport table at night, one hand on Camille's forearm, Camille sitting very straight and listening hard.",
      "say": [
       [
        "chela",
@@ -1476,7 +1488,7 @@
       ]
      ],
      "shot": "Chela at the front of the pale green house in green-grey afternoon light, its new roof bright, tugging a stuck accordion shutter.",
-     "cap": "Quilla by dark. The roof is three weeks old. The shutters are forty."
+     "cap": "Quilla lands tonight. The roof is three weeks old. The shutters are forty."
     },
     {
      "bg": "casa",
@@ -1487,7 +1499,7 @@
        "down"
       ]
      ],
-     "shot": "Chela on the carport step in green-grey afternoon light holding a phone out toward the camera, the mango tree thrashing above.",
+     "shot": "Chela on the carport step in green-grey afternoon light frowning at a ringing phone in her hand, its glow on her face, the mango tree thrashing above.",
      "say": [
       [
        "chela",
@@ -1591,7 +1603,7 @@
       ]
      ],
      "shot": "Chela at the front of the pale green house in green-grey afternoon light, tugging a stuck accordion shutter, palm fronds blowing past.",
-     "cap": "Quilla by dark. Armando's roof got through ninety-two. It's tired now."
+     "cap": "Quilla lands tonight. Armando's roof got through ninety-two. It's tired now."
     },
     {
      "bg": "casa",
@@ -1602,7 +1614,7 @@
        "down"
       ]
      ],
-     "shot": "Chela on the carport step in green-grey afternoon light holding a phone out toward the camera, the mango tree thrashing above.",
+     "shot": "Chela on the carport step in green-grey afternoon light frowning at a ringing phone in her hand, its glow on her face, the mango tree thrashing above.",
      "say": [
       [
        "chela",
@@ -1749,7 +1761,7 @@
        "cold"
       ]
      ],
-     "shot": "Yanet at the carport table holding a folded letter toward the camera, a water-stained wall behind her, late light.",
+     "shot": "Yanet at the carport table tapping a folded letter against her palm, a water-stained wall behind her, late light.",
      "say": [
       [
        "yanet",
@@ -1948,7 +1960,7 @@
      "say": [
       [
        "chela",
-       "Points. Good. Points are something. Now tell me what you ate."
+       "Points. The elders paid me nothing and complained anyway. Now, what did you eat?"
       ]
      ],
      "v": [
@@ -1961,7 +1973,7 @@
        "say": [
         [
          "chela",
-         "You won? The window is screaming. I can't hear you. I'm screaming too."
+         "You won! The domino men are crying. Me too. Don't tell them I told you."
         ]
        ]
       },
@@ -1974,7 +1986,7 @@
        "say": [
         [
          "chela",
-         "A podium in the desert! I told the rooster. The rooster told everyone."
+         "A podium in the desert! I'm sewing your name on a tea towel. Big letters."
         ]
        ]
       },
@@ -1987,7 +1999,7 @@
        "say": [
         [
          "chela",
-         "Bad day. I don't care about days. Did they feed you?"
+         "Sand in the engine, sand in your hair. Come home. I'll fix one of them."
         ]
        ]
       },
@@ -2000,7 +2012,7 @@
        "say": [
         [
          "chela",
-         "Are you hurt? Don't lie on the phone. I can hear lying."
+         "Where does it hurt? Tell me the truth. I sewed for brides. I know lying."
         ]
        ]
       }
@@ -2110,7 +2122,7 @@
        "say": [
         [
          "chela",
-         "A podium! I'm making flan. Get home before it goes."
+         "A podium! I lit the big candle, the one for weddings. Come home and eat."
         ]
        ]
       },
@@ -2123,7 +2135,7 @@
        "say": [
         [
          "chela",
-         "The water was rude to you. Forget the water. Did you sleep?"
+         "The sea there is too warm. It makes people lazy. Not you. The sea."
         ]
        ]
       },
@@ -2136,7 +2148,7 @@
        "say": [
         [
          "chela",
-         "Four candles. Four saints. Tell me you're in one piece."
+         "The machine stopped. Machines do that. Did you stop? No? Good. Eat."
         ]
        ]
       }
@@ -2311,7 +2323,7 @@
      "say": [
       [
        "chela",
-       "Did you eat? Daytona's six hours. I could drive. Yanet took my keys."
+       "Did you eat? Daytona's four hours. I could drive. Yanet took my keys."
       ]
      ]
     },
@@ -2365,7 +2377,7 @@
        "say": [
         [
          "chela",
-         "Bad waves. I saw. Come home Tuesday. I'm making the good beans."
+         "Bad waves. I saw. Come home. I'm making the good beans."
         ]
        ]
       },
@@ -2378,7 +2390,7 @@
        "say": [
         [
          "chela",
-         "You're whole? Then the machine can go to hell. Don't tell the priest."
+         "In Florida, and still the engine quits. I'm sending Hap to yell at it."
         ]
        ]
       }
@@ -2519,7 +2531,7 @@
      "fx": {
       "b": -1
      },
-     "r": "She calls Yanet. It's four a.m. in Miami for nobody but Chela."
+     "r": "She calls Yanet, then the priest, then Yanet again."
     }
    ]
   },

@@ -5,13 +5,13 @@
     "Abuela's inside. I'm not here for you.",
     "You look fine. Good. That's all I needed to know.",
     "I paid her light bill. Not yours. Hers.",
-    {"x": "Take a plate if you want. I'm not serving it.", "at": "casa"}
+    {"x": "Abuela set you a plate. That was her idea, not mine.", "at": "casa"}
    ],
    "flat": [
     "Say it fast. I have a shift at six.",
     "I'm not doing your books anymore. Rory has the folder.",
     "Racer. Hi. Bye.",
-    {"x": "The window's for regulars. Order and go.", "at": "window"}
+    {"x": "This is my one colada of the week. Don't ruin it.", "at": "window"}
    ],
    "down": [
     "Not tonight. Not you, not tonight.",
@@ -27,16 +27,17 @@
   },
   "0": {
    "up": [
-    "Oh. You remembered where Abuela lives.",
-    "Look who's hungry.",
+    "Oh. The racer found a free hour.",
+    "Somebody's hungry. I can tell from here.",
     "Racer. Sit. Don't touch the flan, it's counted.",
-    {"x": "Shoes off. Abuela mopped. She'll know.", "at": "casa"}
+    {"x": "Go in and get looked at. Abuela's been waiting since noon.", "at": "casa"}
    ],
    "flat": [
     "Three things, and you won't like two of them.",
     "You owe me receipts. Plural. With dates on them.",
     "Hi. Your boat insurance lapsed. Hi.",
-    {"x": "Saturday colada. My one free hour. You're in it, so behave.", "at": "window"}
+    {"x": "Marlo at Abuela's table. I'll be civil. Watch me be civil.", "when": {"flag": "mia_marlo_sunday", "leg": ["L0", "L2"]}},
+    {"x": "Colada hour. My one free hour. You're in it, so behave.", "at": "window"}
    ],
    "down": [
     "Long shift. Talk slow.",
@@ -60,26 +61,27 @@
     "Pen, laptop, cortadito. Three things. Go.",
     "You're late. Abuela started without you, so she started twice.",
     "Freight, rent, the trailer tag. I'll do the trailer tag.",
+    {"x": "Marlo at Abuela's table. I'll be civil. Watch me be civil.", "when": {"flag": "mia_marlo_sunday", "leg": ["L0", "L2"]}},
     {"x": "Abuela saved you a plate. Under foil. Under guard.", "at": "casa"}
    ],
    "down": [
     "Don't. I've had a day.",
-    "Sit with me. Don't talk. Just sit.",
+    "Nine hours of truckers. Say something that isn't a load number.",
     "A trucker called me sweetheart. His load is taking the long way now."
    ],
    "cold": [
     "Mm. Hi.",
     "I'm doing your books. Don't help.",
-    "You know what you did. I'm letting you guess which one."
+    "Mm. You're on a list. Not the good one."
    ]
   },
   "2": {
    "up": [
-    "There's my racer. Eat first, then I yell.",
+    "There's my racer. Sit. The yelling is after dessert.",
     "Good news, bad news, worse news. Pick an order.",
     "The radio said your name wrong. I called in and fixed it.",
     {"x": "I looked again last night. The invoices didn't get better.", "when": {"flag": "mia_yanet_knows"}},
-    {"x": "I bought my casebook used. Somebody highlighted all the wrong parts.", "when": {"flag": "mia_yanet_school"}}
+    {"x": "I bought my casebook used. Somebody highlighted all the wrong parts.", "when": {"flag": "mia_yanet_school", "leg": ["R8"]}}
    ],
    "flat": [
     "Three things. Freight's late, you're late, and I'm not surprised.",
@@ -91,8 +93,7 @@
    "down": [
     "Abuela's roof made a noise today. I'm pretending I didn't hear it.",
     "I'm fine. I'm doing the thing where I'm fine.",
-    "Two jobs, one of them is you. Both pay the same.",
-    {"x": "Marlo's at the table Sunday. I'll be civil. Watch me be civil.", "when": {"flag": "mia_marlo_sunday", "leg": ["L0", "L2"]}}
+    "Two jobs, one of them is you. Both pay the same."
    ],
    "cold": [
     "Don't hug me. I'm still adding things up.",
@@ -104,8 +105,8 @@
   },
   "3": {
    "up": [
-    "Racer! Come here. You're thinner. Abuela's going to call a priest.",
-    "I paid everything. Everything. Look at this zero. Isn't it beautiful?",
+    "Racer! Come here. Abuela's going to weigh you. Consider this your warning.",
+    "I paid everything. Everything. The balance is zero. I want it framed.",
     "You did good. Don't let it go to your head, there's no room.",
     "I told the whole dispatch floor about your last moto. They clapped. Ironically.",
     "Sit. I bought pastelitos. Two are mine. All of them are mine.",
@@ -118,18 +119,18 @@
     "Your books balance. I checked twice. Then I checked you.",
     "The port's a zoo. You're a nicer zoo.",
     "Rory sent me a photo of your hull. I zoomed in on the invoice behind it.",
-    "Here. Coffee. You look like a racer, which Abuela says isn't a compliment.",
+    "Here. Coffee. You look like the port at shift change.",
     {"x": "I read Vale's contract with a highlighter. The highlighter quit first.", "when": {"flag": "mia_vale_deal"}},
     {"x": "Clause fourteen. I say it daily now, like a prayer.", "when": {"flag": "mia_vos_signed", "noflag": "mia_vos_cut"}},
     {"x": "Hurricane list has nine things on it. You're number six.", "when": {"leg": "R8"}},
-    {"x": "Friday books. Bring every receipt. A napkin is not a receipt.", "at": "bay7"}
+    {"x": "Books night. Bring every receipt. A napkin is not a receipt.", "at": "bay7"}
    ],
    "down": [
     "Sit here. Closer. I don't want Abuela to hear this.",
     "I counted what we owe twice. The number didn't get smaller.",
     "Some nights I miss when all we owed anybody was Abuela's dishes.",
     {"x": "I keep a box of copies under Abuela's bed. Don't ask yet.", "when": {"t": 70, "leg": ["L4", "L7"]}},
-    {"x": "Brito calls me every Wednesday. Abuela thinks we're friends. We're something.", "when": {"flag": "mia_yanet_brito"}}
+    {"x": "Brito calls me every week. Abuela thinks we're friends. We're something.", "when": {"flag": "mia_yanet_brito"}}
    ],
    "cold": [
     "I love you. I'm also furious. Both are on the invoice.",
@@ -225,7 +226,7 @@
    "down": [
     "Not tonight, racer.",
     "I know what you're doing. Thank you. Still no.",
-    "Save it for Sunday. I'll need it Sunday."
+    "Save it for Abuela's table. I'll need it there."
    ]
   }
  },
@@ -238,7 +239,7 @@
   "pod": [
    "Podium. Claim filed? Tell me the claim's filed.",
    "Good. That covers freight and half of what you broke getting there.",
-   "Abuela told the whole window. Claim filed, yes or no?"
+   "Abuela's at the rail crying into the croquetas. Claim filed, yes or no?"
   ],
   "pts": [
    "Points. Freight's covered. Barely.",
@@ -258,7 +259,7 @@
   "crash": [
    "You scared me. Don't ever do that again. I'm adding it to your bill.",
    "I saw it from the fence. I made promises to saints I don't even like.",
-   "Let me look at you. Okay. Okay. We'll talk about the hull tomorrow."
+   "Let me look at you. Fine. You're fine. We'll talk about the hull tomorrow."
   ],
   "remote": {
    "win": [
@@ -309,7 +310,7 @@
     {"t": "\"Show me.\"", "tone": "honest", "fx": {"flag": "mia_yanet_knows", "t": 5},
      "then": [
       {"bg": "casa", "who": [["yanet", "up"]],
-       "shot": "Yanet drags a second folding chair to the carport table and pats it, laptop turned halfway toward the camera.",
+       "shot": "Yanet drags a second folding chair to the carport table and pats it, the laptop's glow on her face.",
        "say": [["yanet", "Good. Pull up a chair. Bring the flan. This takes a while."]]}]},
     {"t": "\"Stop looking.\"", "tone": "cool", "fx": {"t": -5},
      "then": [
@@ -329,7 +330,7 @@
      "shot": "Yanet at the carport table at night under one bulb, a folded brochure face down beside plates under foil.",
      "cap": "Yanet keeps turning a brochure face down. Then face up. Then down."},
     {"bg": "casa", "who": [["yanet", "up"]],
-     "shot": "Yanet holds a glossy brochure, its cover blurred, beside her face at the carport table at night, half grinning, daring the camera.",
+     "shot": "Yanet at the carport table at night tapping a rolled-up brochure against her palm, half grinning, daring the camera.",
      "say": [["yanet", "Night school. Law. Four nights a week from September. Don't make a face."]]},
     {"bg": "casa", "who": [["yanet", "down"]],
      "shot": "Yanet counts bills from an envelope onto the carport table at night, a short stack, a calculator beside it.",
@@ -344,11 +345,11 @@
      "fx": {"flag": "mia_yanet_school", "t": 4, "bk": {"lionel": 2}},
      "then": [
       {"bg": "casa", "who": [["yanet", "flat"]],
-       "shot": "Yanet reads a one-page letter, its type too small to see, at the carport table at night, one eyebrow climbing, pen behind her ear.",
+       "shot": "Yanet reads a one-page letter held close to her face at the carport table at night, one eyebrow climbing, pen behind her ear.",
        "say": [["yanet", "The billboard man wrote this in an hour. Nobody's said nicer things about me."]]},
       {"bg": "casa", "who": [["yanet", "up"]],
        "shot": "Yanet folds the letter into the brochure on the carport table at night and taps it twice, smiling.",
-       "cap": "The school waives the deposit for 'exceptional applicants'. She frames it."}]},
+       "cap": "The school waives the deposit for 'exceptional applicants'. She'll frame it."}]},
     {"t": "\"Do it yourself.\"", "tone": "honest", "fx": {"t": 2, "flag": "mia_yanet_school"},
      "then": [
       {"bg": "casa", "who": [["yanet", "cold"]],
@@ -362,7 +363,7 @@
      "shot": "Yanet stands at the workbench in Bay 7 at night under fluorescent tubes, papers laid out in rows, the roll-up door half open.",
      "cap": "The books are every Friday. It isn't Friday. Yanet is at your workbench anyway."},
     {"kind": "insert", "insert": "invoice", "tag": ["run"],
-     "cap": "Teo's invoices beside your trailer's nights. Same dates, in yellow highlighter."},
+     "cap": "Teo's invoices lie beside your trailer's log, every matching date in yellow."},
     {"bg": "bay7", "who": [["yanet", "cold"]], "tag": ["run"],
      "shot": "Yanet taps one highlighted line on the workbench in Bay 7 at night, looking up at the camera, a box fan turning behind her.",
      "say": [["yanet", "The night you said you went to bed early, the radio had a dark hull on the bay."]]},
@@ -473,7 +474,7 @@
    "scene": [
     {"kind": "ring", "who": [["yanet", "down"]]},
     {"kind": "phone", "who": [["yanet", "down"]],
-     "say": [["yanet", "Are you hurt? Don't say fine. Say a number out of ten."]]},
+     "say": [["yanet", "Don't say fine. Give me a number out of ten. Ten is bad."]]},
     {"kind": "phone", "who": [["yanet", "flat"]],
      "say": [["yanet", "I can't get there. I checked. I checked four airlines. Call Rory back. Now."]]}],
    "ch": [
@@ -495,7 +496,7 @@
  ],
  "texts": [
   {"id": "yanet_clause", "leg": "L0", "when": {"wd": 1, "slot": "a"},
-   "text": "Clause fourteen, page six. Read it before you sign anything shiny.",
+   "text": "Page six, three lines down. Read it before you sign anything shiny.",
    "opts": [
     {"t": "Read clause fourteen", "fx": {"t": 2},
      "then": [
@@ -505,10 +506,10 @@
      "r": "\"Then read it twice. Slowly. Out loud, so God hears.\""},
     {"t": "Leave it on read", "fx": {"t": -1}}]},
   {"id": "yanet_t_rice", "leg": "L0", "when": {"wd": 2, "slot": "m"},
-   "text": "Abuela says you dealt your rice like cards. Croquetas on your bench. Eat.",
+   "text": "Croquetas on your bench, from Abuela. She saw you push the rice around.",
    "opts": [
-    {"t": "\"I ate.\"", "fx": {"b": 1},
-     "r": "\"You ate one. She counted. She always counts.\""},
+    {"t": "\"I'll eat them.\"", "fx": {"b": 1},
+     "r": "\"All of them. She counts the foil.\""},
     {"t": "Send a photo of an empty plate", "fx": {"b": 1, "cx": 1},
      "r": "\"That's Ronny's plate. I can see his whistle in the corner.\""}]},
   {"id": "yanet_t_fourteen", "when": {"home": true, "bars": 2, "flag": "mia_vos_signed", "noflag": "mia_vos_cut"},
