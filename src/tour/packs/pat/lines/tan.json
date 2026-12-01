@@ -872,7 +872,8 @@
      "v": [
       {
        "when": {
-        "b": 35
+        "b": 35,
+        "noflag": "pat_card_envelope"
        },
        "say": [
         [
@@ -889,7 +890,8 @@
      "t": "Ask Tan to hold for you at Havasu",
      "tone": "honest",
      "need": {
-      "b": 35
+      "b": 35,
+      "noflag": "pat_card_envelope"
      },
      "fx": {
       "card": "pat_card_tan",
