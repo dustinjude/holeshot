@@ -23,7 +23,7 @@ R6 is Mon 12 – Sun 18 Jul 2027. Week `std`. Seams: 1m `!arrive`, 3a `!turn`, 4
 | 4e | (Nour's `nour_truck`, tr) | — | leave free |
 | 4n fixed | `gyr_bounce` | bence | At `paddockbar`. Phone panel: VOS bounced (when `spon:"vos"` or via a `v`), Nadège's message. Kozma slides a slip with your number on it. Choices: Buy the slips (`dcost` 2000, need `dirty:2000`, flag `gyr_slips`) · Ask as a friend (need `t:57`, flag `gyr_slips`) · Leave. |
 | 5n fixed | `gyr_storm` | bence | The storm hold in `box` (storm). Hail, Rory on the cooler, the phone ringing (Brito, Kerr, Boyd), Teo at the ramp soaked, Rory: "What do you actually want?" 3 choices, each with `cue`: Answer the phone → `gyr_phone` · Open the door to Teo → `gyr_door` · Answer Rory → `gyr_want`. A cued beat plays straight after its cuer in the same slot (engine, 1 Dec). |
-| 5n cued | `gyr_phone` | bence | Brito (`side:"brito"`, flag `tr_side_brito`) · Kerr (`side:"kerr"`, `tr_side_kerr`) · Boyd (`side:"boyd"`, `tr_side_boyd`). Phone panels. |
+| 5n cued | `gyr_phone` | bence | A host with no choices of its own: one framing panel. The three doors are parts written by C5 in `mia` (`brito_door1`, `kerr_door2`, `boyd_door3`, `in:"gyr_phone"`, one choice each: `tr_side_brito`, `tr_side_kerr`, `tr_side_boyd`). Head writer, 1 Dec. |
 | 5n cued | `gyr_door` | bence | Teo in, dripping, pale-blue guayabera, folder. Teo (`side:"teo"`, `tr_side_teo`) · Shut the door ("Not tonight", flag `gyr_side_later`). |
 | 5n cued | `gyr_want` | bence | Rory. "Nobody. Just the bag." (`side:"none"`, `tr_side_none`) · "I don't know yet." (flag `gyr_side_later`, Rory b+). |
 | 6m fixed | `lili_race` | lili | Her U23 race. Your hand on her stern. Odds choice, two versions with `need`: with `gyr_lili_coach` (or `gyr_lili_drilled`) base .65; without, .45. Win: flag `gyr_lili_won`. |
@@ -57,6 +57,10 @@ R6 is Mon 12 – Sun 18 Jul 2027. Week `std`. Seams: 1m `!arrive`, 3a `!turn`, 4
 - **`lili_after`** is `ev:"post"`: the bible's wd7 Afternoon is moto 2.
 - **The storm hold** is one fixed beat and three cued follow-ups, to keep 3 choices a scene.
 - **`gyr_call`, `gyr_storm`** live in `bence.json` (the book's file); they have no local owner in the bible.
+
+- **Bond gates read down** (lessons 46): Alex's card text at bond 30 (bible 40), following you at bond 35 (bible 50). Spark gates stay as the engine's `rules.love.gates`.
+- **Camille sheltering in the box** is tr's optional no-choice part of `gyr_storm` (head writer, 1 Dec).
+- `gyr_side_later` ("not yet") is read by Boyd's houseboat (C5): keep the id.
 
 ## Words for a speaker's check
 `lang.safe`: szia, sziasztok (hi), köszönöm, kösz (thank you, thanks), egészségedre (cheers; bible 5.6), lángos, pálinka, fröccs (wine spritzer), tejföl (sour cream), drágám (my dear: Erzsi's word for everyone), néni (auntie, after a name), basszus, francba (Gergő's mild curses; "a francba" is "damn it"), igen, nem. None has had a native speaker's check.

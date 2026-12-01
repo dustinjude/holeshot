@@ -1,0 +1,858 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Good session today. Not because of anyone. Just good.",
+    "Practice is going well. I'm busy, sorry.",
+    "Hello. I have laps. Maybe later."
+   ],
+   "flat": [
+    "Hello. I'm counting starts. Please don't make me lose count.",
+    "Yes? Quickly. My session is soon.",
+    "I don't need help with starts any more. Kösz."
+   ],
+   "down": [
+    "Not a good day. Not a good day to talk, either.",
+    "I'm fine. I'll be fine. Let me be fine alone.",
+    "Sorry. Not now."
+   ],
+   "cold": [
+    "Visor down. That means no.",
+    "I said what I said. You said what you said.",
+    "Hello. Goodbye. I have a start to practise."
+   ]
+  },
+  "0": {
+   "up": [
+    "Szia! {mynum}! I watched your starts on video. A normal amount.",
+    "Hello! Lili. U23 class. I'm the one bouncing.",
+    "Hi! Is it true you never look at the light? Sorry. Hi first. Hi.",
+    {
+     "x": "The lake is glass today. Glass is good for starts. Bad for excuses.",
+     "at": "zamoly"
+    },
+    {
+     "x": "Erzsi's lángos is my fuel. Don't tell my nutrition plan.",
+     "at": "langos"
+    }
+   ],
+   "flat": [
+    "Varga Lili. Lili. U23 class. Sorry, I'm counting something.",
+    "Hi. Do you have one minute? Maybe two. About starts.",
+    "Hello. Reaction drills. Ignore my hand, it twitches."
+   ],
+   "down": [
+    "Slow off the line again. Always point three.",
+    "Hi. Sorry. I'm not good company right now.",
+    "Bad practice. I'll survive. Probably."
+   ],
+   "cold": [
+    "Hello.",
+    "Helmet's on. Sorry. Practice.",
+    "Later, maybe. I'm busy."
+   ]
+  },
+  "1": {
+   "up": [
+    "Szia! One good start this morning. Only one. But it was so good.",
+    "You're here! Watch my launch? Don't say anything. Just watch.",
+    "Okay, question. On the light, do you breathe in or out?",
+    {
+     "x": "Erzsi gave me extra tejföl. She says it's for the help.",
+     "at": "langos",
+     "when": {
+      "flag": "gyr_lili_help"
+     }
+    }
+   ],
+   "flat": [
+    "Hi. Can I ask an exact question? It's about thumbs.",
+    "Hello. Lake's flat, wind's zero. No excuses.",
+    "Szia. I'm watching Camille's launch on my phone. Again.",
+    {
+     "x": "You said yes to dawn. I wrote it in my notebook. In pen.",
+     "when": {
+      "flag": "gyr_lili_help"
+     }
+    }
+   ],
+   "down": [
+    "My father called. My starts are \"still slow\". His words.",
+    "Hi. Bad session. Don't ask. I'll tell you anyway.",
+    "I jumped the light twice. In practice. Who jumps in practice?"
+   ],
+   "cold": [
+    "Hello. I have laps.",
+    "Not now, please. Visor's coming down.",
+    "Fine. One question. Then I go."
+   ]
+  },
+  "2": {
+   "up": [
+    "Two hundredths off my reaction time! Celebrate with me. Quietly.",
+    "My starts are getting mean. In a good way.",
+    "Szia! Watch, watch: the new launch. Like yours. But mine.",
+    {
+     "x": "Dawn on the lake, only us and the poplars. Best session ever.",
+     "when": {
+      "flag": "gyr_lili_drilled"
+     }
+    },
+    {
+     "x": "Far poplars, not the light. It works. I'm so annoyed it works.",
+     "at": "zamoly",
+     "when": {
+      "flag": "gyr_lili_tip"
+     }
+    }
+   ],
+   "flat": [
+    "Hi. I have a list of questions. Only nine.",
+    "Hello. I'm timing the wind on the flags. For no reason. Every reason.",
+    "Szia. Sit. I saved you some gravel.",
+    {
+     "x": "Erzsi asked if you eat. I said I'd check. Do you eat?",
+     "at": "langos"
+    }
+   ],
+   "down": [
+    "My father watched practice from the bank. With the stopwatch.",
+    "Hi. The ski hates me today. I hate it back.",
+    "Sorry. Too many numbers in my head today."
+   ],
+   "cold": [
+    "I'm angry. I'll be polite about it.",
+    "Hello. Don't. Not today.",
+    "I'm fine. The visor's down for a reason."
+   ]
+  },
+  "3": {
+   "up": [
+    "You! Okay. News. Good news. Sit, it's long.",
+    "Szia! I stole your launch. You can't have it back.",
+    "Two hundredths faster, every start. My own stopwatch says so.",
+    "One day I'll say it in an interview: I learned my start in Győr.",
+    "Hey, teacher. That's a joke. Mostly.",
+    {
+     "x": "Watch the water break at the buoy. I can see it now. I see everything!",
+     "at": "zamoly"
+    }
+   ],
+   "flat": [
+    "Hi. Sit. Explain trim to me again. Slowly, with hands.",
+    "Hello. My father asked who's helping me. I said: a professional.",
+    "Szia. The lake's flat. My head's flat. Good day.",
+    "I drew your start on one page. Want to see? It's ugly.",
+    "Hi. Quick question. Twenty quick questions.",
+    {
+     "x": "Erzsi says I talk about starts too much. That isn't possible.",
+     "at": "langos"
+    }
+   ],
+   "down": [
+    "Hi. Can I sit here and not talk? Okay. Kösz.",
+    "Hard day. Even good riders have them, yes? Say yes.",
+    "My father says I'm wasting the season. Then he hugs me. Confusing."
+   ],
+   "cold": [
+    "I'm upset with you. I still want to talk about starts. Both.",
+    "Not now. I'll forgive you later. Probably.",
+    "Hello. I'm angry. I'm also busy."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "lili_c_starts",
+   "ask": "Ask where her starts go wrong",
+   "st": 0,
+   "line": "Point three behind the top three. Every start. My father has a spreadsheet.",
+   "opts": [
+    {
+     "t": "Ask where she loses the time",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "Lili answers with her hands: the light, the thumb, a tiny wait. The wait."
+    },
+    {
+     "t": "\"Spreadsheets don't ride.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Lili laughs, then writes it down in case her father needs to hear it."
+    },
+    {
+     "t": "\"Stop counting. Just go.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -1
+     },
+     "r": "Lili nods politely. She is still counting."
+    }
+   ]
+  },
+  {
+   "id": "lili_c_you",
+   "ask": "Ask what she sees in your start",
+   "st": 0,
+   "line": "You lean before the light. Like you're asking it a question. I want that.",
+   "opts": [
+    {
+     "t": "Show her the lean",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "Lili copies it on the gravel, on an imaginary ski. Too far. Then right."
+    },
+    {
+     "t": "\"It's mostly fear.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Me too!\" Lili looks delighted. \"Okay. Fear is a technique.\""
+    }
+   ]
+  },
+  {
+   "id": "lili_c_nine",
+   "ask": "Ask how she started racing",
+   "st": 1,
+   "when": {
+    "t": 54
+   },
+   "line": "At nine. A lake much colder than this one. I cried before every start.",
+   "opts": [
+    {
+     "t": "Ask what stopped the crying",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "\"Winning. Once. Then I wanted it again more than I wanted to cry.\""
+    },
+    {
+     "t": "\"I still want to, some days.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Lili stares at you, then grins. That's apparently the best news all week."
+    }
+   ]
+  },
+  {
+   "id": "lili_c_van",
+   "ask": "Ask who pays for all this",
+   "st": 1,
+   "when": {
+    "t": 57
+   },
+   "line": "My father sold his car for my first ski. Now he drives a borrowed van.",
+   "opts": [
+    {
+     "t": "\"He believes in you.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"I know. That's the heavy part.\" Lili says it lightly. It isn't."
+    },
+    {
+     "t": "Ask what it costs her",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "Lili thinks for a long time. \"Every slow start costs a car. In my head.\""
+    }
+   ]
+  },
+  {
+   "id": "lili_c_autumn",
+   "ask": "Ask what comes after this season",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "A place to study engineering, in the autumn. My father doesn't know.",
+   "opts": [
+    {
+     "t": "Ask what she'd build",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "Pumps, Lili says. Better pumps. Then she talks for twenty minutes, glowing."
+    },
+    {
+     "t": "\"You could do both.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Could I?\" Lili asks the lake, not you. The lake doesn't know either."
+    }
+   ]
+  },
+  {
+   "id": "lili_c_back",
+   "ask": "Bring her a lemonade from Erzsi's and say sorry",
+   "st": -1,
+   "line": "Erzsi's lemonade. She told you to, yes? Okay. Sit. Say it fast. I have laps.",
+   "opts": [
+    {
+     "t": "Say sorry. Plainly.",
+     "tone": "honest",
+     "fx": {
+      "t": 8,
+      "b": 2
+     },
+     "r": "Lili listens all the way through, then hands you her stopwatch. Truce."
+    },
+    {
+     "t": "Offer to hold her stern in practice",
+     "tone": "sweet",
+     "fx": {
+      "t": 6,
+      "b": 3
+     },
+     "r": "Twelve starts. Your arm aches. Lili forgives you somewhere around nine."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Wait, wait. Say it again, slower. I'm writing it down.",
+    "Okay! And then? And then?",
+    "That's like a racing video, but real."
+   ],
+   "flat": [
+    "Mm-hm. I'm listening. I'm also stretching. Both.",
+    "Okay. Go on. Exact numbers, please, if you have them.",
+    "Interesting. Go back one step. Slower."
+   ],
+   "down": [
+    "Thanks. I needed someone else's problems for a minute.",
+    "Mm. Keep talking. It helps.",
+    "I'm listening. Even if my face isn't."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Okay, that's good. I'm stealing that too.",
+    "Stop, I'll fall off the bench.",
+    "Ha! Like the crash compilations. The funny ones, not the bad ones."
+   ],
+   "flat": [
+    "Ha. Okay. Seven out of ten.",
+    "I'll laugh after practice. I'm saving energy.",
+    "That was a joke? Okay. Ha. Now explain it."
+   ],
+   "down": [
+    "Funny. I can't laugh today. Tomorrow, maybe.",
+    "Try it again later. Right now nothing is funny.",
+    "Ha. Okay. A little bit. A very little."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won! Okay. Sign my helmet. Big. Across the top. Please, please.",
+   "A win! Here: my helmet and a marker. Don't say no.",
+   "I screamed so loud. Sign my helmet, so I remember why."
+  ],
+  "pod": [
+   "Podium! I'm copying your start tomorrow. Exactly. Even the shoulders.",
+   "I filmed your start from the bank. Watch, I'm doing it now. Look!",
+   "Top three. I'll practise your launch until it's mine. Is that allowed?"
+  ],
+  "pts": [
+   "Points is good. Points is a season. That's what the videos say.",
+   "Your start was clean. The rest, the lake decided.",
+   "Points! Next time a podium. I'll help. Somehow."
+  ],
+  "back": [
+   "I watched your start. It was good. Then everything else happened.",
+   "Bad day. Even the riders in my videos have bad days.",
+   "The back is where I started too. I got out. You will."
+  ],
+  "dnf": [
+   "Your ski stopped. Not you. I watched you try.",
+   "A DNF. Okay. Breathe. That's what I do. Breathe, then lángos.",
+   "I hate DNFs. I'm so sorry. I brought you Erzsi's lemonade."
+  ],
+  "crash": [
+   "I asked Rory if you're all right. Twice. Are you? Say it yourself.",
+   "I couldn't look. Then I asked Rory twice. You're all right? Really?",
+   "I was so scared. I asked Rory twice, and Rory said yes twice. Are you?"
+  ],
+  "remote": {
+   "win": [
+    "You won! I watched on my phone. I need your autograph by post."
+   ],
+   "pod": [
+    "Podium! I copied your start this morning. It almost worked."
+   ],
+   "pts": [
+    "Points! I watched your start three times. So clean."
+   ],
+   "back": [
+    "A bad weekend. My father says even the best have them. He's right, once."
+   ],
+   "dnf": [
+    "Your ski stopped? I hope it's only the ski. Write to me."
+   ],
+   "crash": [
+    "I saw the crash on my phone. I asked Rory twice. Please answer me."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "gyr_lili",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "a",
+   "at": "zamoly",
+   "title": "Point three",
+   "label": "Lili with a stopwatch at the water's edge",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "lili",
+       "flat"
+      ]
+     ],
+     "shot": "Lili in her team jacket kneels at the edge of the gravel beach in the afternoon, a stopwatch raised, eyes on the clear-green lake.",
+     "cap": "Lili has timed every start on the lake since noon. Including other people's."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "lili",
+       "down"
+      ]
+     ],
+     "shot": "Lili sits on an upturned crate under a white canopy in the afternoon, elbows on her knees, a stopwatch hanging from her fingers.",
+     "say": [
+      [
+       "lili",
+       "Point three behind, off the line. Slow, my father calls it. Every morning."
+      ]
+     ]
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "lili",
+       "up"
+      ]
+     ],
+     "shot": "Lili stands beside a white-and-red ski on its trolley at the water's edge in the afternoon, facing the camera, chin up, determined.",
+     "say": [
+      [
+       "lili",
+       "You have the best start in this paddock. Teach me. I learn fast. Fast-ish."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Thursday at dawn. On the lake.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "gyr_lili_help",
+      "b": 3
+     },
+     "r": "Lili writes it on her hand in pen. Then on the other hand, in case."
+    },
+    {
+     "t": "Give her a tip, right now",
+     "tone": "bold",
+     "fx": {
+      "flag": "gyr_lili_tip",
+      "b": 4
+     },
+     "r": "Watch the far poplars, not the light. Lili tries it eight times. The eighth flies."
+    }
+   ]
+  },
+  {
+   "id": "lili_race",
+   "leg": "R6",
+   "wd": 6,
+   "slot": "m",
+   "fixed": true,
+   "at": "zamoly",
+   "title": "Lili's race",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "lili",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "lili": "race"
+     },
+     "shot": "Lili in a white-and-red race suit astride her ski in the morning shallows, visor up, looking back over her shoulder toward the camera.",
+     "cap": "U23 start in ten minutes. Lili asked for one thing: your hand on her stern.",
+     "v": [
+      {
+       "when": {
+        "flag": "gyr_lili_drilled"
+       },
+       "cap": "Ten minutes. The dawn drill still in Lili's shoulders. Your hand on her stern."
+      },
+      {
+       "when": {
+        "flag": "gyr_lili_help",
+        "noflag": "gyr_lili_coach"
+       },
+       "cap": "You said yes to dawn, and the week said no. Lili asked for your hand anyway."
+      }
+     ]
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "lili",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "lili": "race"
+     },
+     "shot": "Lili grips the handlebars in the morning shallows, white-and-red helmet on, eyes fixed on the start buoys, the green lake flat ahead.",
+     "say": [
+      [
+       "lili",
+       "Okay okay okay. Don't let go until the light. Then let go. Obviously."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold Lili's stern through the light",
+     "tone": "sweet",
+     "need": {
+      "flag": "gyr_lili_drilled"
+     },
+     "odds": {
+      "base": 0.65
+     },
+     "win": {
+      "fx": {
+       "flag": "gyr_lili_won",
+       "b": 6
+      },
+      "then": [
+       {
+        "bg": "zamoly",
+        "who": [
+         [
+          "lili",
+          "up"
+         ]
+        ],
+        "wear": {
+         "lili": "race"
+        },
+        "shot": "Lili on the gravel beach in the morning in her white-and-red race suit, helmet in one hand, both arms up, shouting at the sky.",
+        "say": [
+         [
+          "lili",
+          "The dawn drill! First off the line, first at the flag! You saw? You saw!"
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 4
+      },
+      "then": [
+       {
+        "bg": "zamoly",
+        "who": [
+         [
+          "lili",
+          "down"
+         ]
+        ],
+        "wear": {
+         "lili": "race"
+        },
+        "shot": "Lili sits on the gravel beach in the morning in her white-and-red race suit, helmet in her lap, staring out at the lake.",
+        "say": [
+         [
+          "lili",
+          "Not first. But the start was perfect. Perfect. The rest I can fix."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "Hold Lili's stern through the light",
+     "tone": "sweet",
+     "need": {
+      "noflag": "gyr_lili_drilled"
+     },
+     "odds": {
+      "base": 0.45
+     },
+     "win": {
+      "fx": {
+       "flag": "gyr_lili_won",
+       "b": 6
+      },
+      "then": [
+       {
+        "bg": "zamoly",
+        "who": [
+         [
+          "lili",
+          "up"
+         ]
+        ],
+        "wear": {
+         "lili": "race"
+        },
+        "shot": "Lili jumps on the gravel beach in the morning in her white-and-red race suit, helmet held high in both hands, mouth open in a shout.",
+        "say": [
+         [
+          "lili",
+          "First! I won! Did you feel the start? I felt it in my teeth!"
+         ]
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {
+       "b": 4
+      },
+      "then": [
+       {
+        "bg": "zamoly",
+        "who": [
+         [
+          "lili",
+          "down"
+         ]
+        ],
+        "wear": {
+         "lili": "race"
+        },
+        "shot": "Lili walks out of the morning shallows in her white-and-red race suit, helmet under one arm, head down, the lake flat behind her.",
+        "say": [
+         [
+          "lili",
+          "Not first. The start was better, though. Better is something, yes?"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "Wish Lili luck and go to your own ski",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     },
+     "r": "A marshal holds Lili's stern. You hear her start from under your canopy."
+    }
+   ]
+  },
+  {
+   "id": "lili_after",
+   "leg": "R6",
+   "ev": "post",
+   "when": {
+    "st": 1
+   },
+   "title": "Should I tell him?",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "light": "day",
+     "who": [
+      [
+       "lili",
+       "flat"
+      ]
+     ],
+     "shot": "Lili sits on the gravel beach in late afternoon in her team jacket, turning a folded letter over in her hands, canopies coming down behind her.",
+     "cap": "Lili finds you as the canopies come down. She keeps folding the same letter.",
+     "v": [
+      {
+       "when": {
+        "flag": "gyr_lili_won"
+       },
+       "cap": "Lili won on Saturday and still looks scared. She keeps folding the same letter."
+      }
+     ]
+    },
+    {
+     "bg": "zamoly",
+     "light": "day",
+     "who": [
+      [
+       "lili",
+       "down"
+      ]
+     ],
+     "shot": "Lili looks up toward the camera from the gravel beach in late afternoon, the folded letter pressed flat on her knee, jaw set.",
+     "say": [
+      [
+       "lili",
+       "A place to study engineering, in the autumn. Should I tell my father?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Tell him. Today.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "gyr_lili_told",
+      "b": 6
+     },
+     "r": "Lili walks toward the borrowed van with the letter. She doesn't look back."
+    },
+    {
+     "t": "\"Wait until the season's done.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     },
+     "r": "Lili folds the letter small enough to disappear. She nearly laughs."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "lili_t_table",
+   "leg": "R7",
+   "when": {
+    "flag": "gyr_lili_won"
+   },
+   "text": "U23 table: Varga, first. I start like you now. Even the shoulders.",
+   "opts": [
+    {
+     "t": "\"Told you. Keep going.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Send her a photo of the lake at Toba",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lili_t_told",
+   "leg": "R8",
+   "when": {
+    "flag": "gyr_lili_told"
+   },
+   "text": "I told him. He was quiet for a day. Then he asked what I'll build first.",
+   "opts": [
+    {
+     "t": "\"What will you build first?\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Proud of you.\"",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": [
+     "gyr_lili_won",
+     "gyr_lili_told"
+    ]
+   },
+   "x": "On your shelf, from Győr: Lili with the U23 title, a letter in her pocket.",
+   "card": {
+    "pic": "print",
+    "lines": [
+     "Varga Lili won the U23 title, then went to study engineering.",
+     "On the back of the photo: \"Your start. My title. My pumps next.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "gyr_lili_won"
+   },
+   "x": "On your shelf, a photo from Győr: Lili on the top step, the U23 title won.",
+   "card": {
+    "pic": "print",
+    "lines": [
+     "Varga Lili took the U23 title that season.",
+     "On the back of the photo: \"Your start. My title.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "gyr_lili_told"
+   },
+   "x": "A postcard from a university town. Lili races on weekends now, for fun.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Lili told her father. He drove the borrowed van to her first lecture.",
+     "She still races at weekends, quick off the line, for the fun of it."
+    ]
+   }
+  },
+  {
+   "x": "A clip from Győr: Lili's start, a little quicker than it was in July.",
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Lili still races the U23 class.",
+     "Point three became point one. She sent a photo of the stopwatch."
+    ]
+   }
+  }
+ ]
+}

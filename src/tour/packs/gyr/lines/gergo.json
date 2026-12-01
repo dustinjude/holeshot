@@ -1,0 +1,585 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Good day. Not because of you.",
+    "I'm fine. You can go.",
+    "Lake's nice. Enjoy it from over there."
+   ],
+   "flat": [
+    "What.",
+    "Busy.",
+    "Say it and go."
+   ],
+   "down": [
+    "Not now.",
+    "Bad day. Don't add to it.",
+    "Leave it."
+   ],
+   "cold": [
+    "No.",
+    "I heard you the first time.",
+    "Find another one to help.",
+    {"x": "Go on. Laugh again. I'm used to it.", "when": {"flag": "gyr_gergo_laughed"}}
+   ]
+  },
+  "0": {
+   "up": [
+    "Szia. You're the one with the container.",
+    "Flat as a table out there. Don't trust it.",
+    "Gergő. Seventy-seven. The green one.",
+    {"x": "See the poplars? When they lean, the chop's coming.", "at": "zamoly"},
+    {"x": "Erzsi's garlic. You'll smell it on yourself for days.", "at": "langos"}
+   ],
+   "flat": [
+    "You want something? I'm listening. Barely.",
+    "Gergő. Hi. That's most of what I say.",
+    "Don't take the bench by the fryer. It's mine.",
+    {"x": "Shift starts in ten. Talk fast.", "at": "factory"},
+    {"x": "You said you'd help. I'm holding you to it.", "when": {"flag": "gyr_gergo_help"}}
+   ],
+   "down": [
+    "Long shift. Don't take it personally.",
+    "Pump's cavitating. Or I am.",
+    "I'm awake. Mostly."
+   ],
+   "cold": [
+    "Yes?",
+    "Busy.",
+    "I'm working."
+   ]
+  },
+  "1": {
+   "up": [
+    "You again. Good. Hold this. No, the other end.",
+    "Szia. Your start's better. Still late.",
+    "Slept four hours. I feel like a king.",
+    {"x": "Watch the far buoy. The wind comes over the poplars there.", "at": "zamoly"}
+   ],
+   "flat": [
+    "You eat yet? No? Erzsi will find out.",
+    "My ski's older than my car. My car's dead.",
+    "Foremen don't care about lap times. I checked.",
+    {"x": "Turnstile in two minutes. Walk me to it.", "at": "factory"},
+    {"x": "Lángos number two. Don't count. Erzsi counts.", "at": "langos"}
+   ],
+   "down": [
+    "Foreman's in a mood. So I'm in a mood.",
+    "Basszus. Impeller again.",
+    "Sit. Don't talk. Just sit."
+   ],
+   "cold": [
+    "Fine. What.",
+    "Not much time. Say it.",
+    "I'm busy with the ski.",
+    {"x": "You laughed. I remember. Hi.", "when": {"flag": "gyr_gergo_laughed"}}
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are. I kept you the good bench.",
+    "Szia. I watched your second lap. That one, again.",
+    "I'm in a good mood. Don't tell the foreman.",
+    {"x": "You beat me on glass. I'm still annoyed. Hi.", "when": {"flag": "gyr_duel_won"}},
+    {"x": "The foreman gave me the day. I still don't believe it.", "when": {"flag": "gyr_foreman_ok"}}
+   ],
+   "flat": [
+    "Sit. I'll eat. You talk.",
+    "Lake's glass. Somewhere a storm is getting ready.",
+    "My hands smell like the line. Sorry.",
+    {"x": "Bus home is the last one. I live on that bus.", "at": "factory"},
+    {"x": "You paid my shift. I'm still working out how to say thanks.", "when": {"flag": "gyr_foreman_paid"}}
+   ],
+   "down": [
+    "Francba. Bad lap, bad pump, bad everything.",
+    "I'm tired in a way sleep doesn't fix.",
+    "Sit if you want. I'm not talking much."
+   ],
+   "cold": [
+    "I heard what you did. Fine.",
+    "Short version. I'm on a clock.",
+    "Not today. Tomorrow, maybe."
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are. I told Erzsi you'd come. She fried two.",
+    "Szia, szia. Look. Same ski, new impeller. I'm rich.",
+    "Ride with me. Two laps. I'll pretend I'm not trying.",
+    "The paddock says I talk more since you came. Lies.",
+    "Sit. I saved you the crispy edge. Erzsi fought me for it.",
+    {"x": "You beat me on glass. Next year I beat you on anything.", "when": {"flag": "gyr_duel_won"}},
+    {"x": "Slept a whole night. Twice. I could ride to Vienna.", "when": {"flag": "gyr_foreman_ok"}}
+   ],
+   "flat": [
+    "Sit. Eat. Talk later. Or never. Both fine.",
+    "Kösz for coming. Most people don't twice.",
+    "I was thinking about your start. Then I fell asleep.",
+    "Lake's flat. Head's flat. Good.",
+    "My ski, your ski, same lake. Different wallets.",
+    {"x": "You came to the gate. Nobody comes to the gate.", "at": "factory"},
+    {"x": "You paid my shift. I haven't forgotten. I won't.", "when": {"flag": "gyr_foreman_paid"}}
+   ],
+   "down": [
+    "Bad shift. Sit anyway.",
+    "Don't ask. Just stay a minute.",
+    "I'm fine. I'm lying. Sit."
+   ],
+   "cold": [
+    "I thought you were different. Hi.",
+    "Not now. Later I'll be fair about it.",
+    "You know what you did. I'm working."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "gergo_c_work",
+   "ask": "Ask what they make at the factory",
+   "st": 0,
+   "line": "Parts for things other people drive. I've never seen one finished.",
+   "opts": [
+    {"t": "\"Same with races. You never see the end.\"", "tone": "funny", "fx": {"b": 2}, "r": "Gergő almost smiles. \"Different. Races end. Shifts don't.\""},
+    {"t": "Ask what the line is like at four", "tone": "honest", "fx": {"t": 3}, "r": "\"Loud. Then quiet in your head. Then loud.\""},
+    {"t": "\"Sounds like honest work.\"", "tone": "sweet", "fx": {"b": 1}, "r": "\"Honest, yes. Work, very.\""}
+   ]
+  },
+  {
+   "id": "gergo_c_ski",
+   "ask": "Ask about the green-and-white ski",
+   "st": 0,
+   "line": "Third-hand. Two owners crashed it. I'm the one who fixed it.",
+   "opts": [
+    {"t": "Ask what he'd change first", "tone": "honest", "fx": {"t": 2, "b": 1}, "r": "\"Everything. Then the money. Then everything again.\""},
+    {"t": "\"Why seventy-seven?\"", "tone": "funny", "fx": {"b": 3}, "r": "\"Seven was taken. So I took two.\""},
+    {"t": "Offer to look at the pump", "tone": "bold", "fx": {"b": 2}, "r": "Gergő hands you the wrong wrench on purpose. You pass."}
+   ]
+  },
+  {
+   "id": "gergo_c_you",
+   "ask": "Ask what he thinks of your riding",
+   "st": 1,
+   "line": "You ride like nobody's waiting for you at six. Must be nice.",
+   "opts": [
+    {"t": "\"Somebody's always waiting.\"", "tone": "honest", "fx": {"t": 3}, "r": "Gergő looks at you a long time. \"Okay. Then ride like it.\""},
+    {"t": "\"It is nice.\"", "tone": "bold", "fx": {"b": 2}, "r": "\"Good. Somebody should have it.\""},
+    {"t": "Tell him about your grandmother", "tone": "sweet", "fx": {"b": 3, "t": 1}, "r": "Gergő listens all the way through. \"She'd like the lake.\""}
+   ]
+  },
+  {
+   "id": "gergo_c_nights",
+   "ask": "Ask why he works nights",
+   "st": 1,
+   "when": {"t": 54},
+   "line": "Nights pay a third more. A third more is a pump. Every lap was a shift first.",
+   "opts": [
+    {"t": "\"Then every lap counts double.\"", "tone": "sweet", "fx": {"b": 3}, "r": "\"Triple. I did the maths on the bus.\""},
+    {"t": "Ask when he sleeps", "tone": "honest", "fx": {"t": 4}, "r": "\"Afternoons. Buses. Once, standing up.\""}
+   ]
+  },
+  {
+   "id": "gergo_c_foreman",
+   "ask": "Ask about the foreman",
+   "st": 1,
+   "when": {"t": 57},
+   "line": "Two warnings. The third one isn't a warning. One more missed shift, I'm out.",
+   "opts": [
+    {"t": "\"Then don't miss one for this.\"", "tone": "honest", "fx": {"t": 4}, "r": "\"For this I'd miss ten.\" Gergő doesn't sound like he's joking."},
+    {"t": "\"We'll find a way.\"", "tone": "bold", "fx": {"b": 3, "t": 2}, "r": "\"We.\" He says it like he's testing a bad weld."},
+    {"t": "Say nothing, and sit with him", "tone": "cool", "fx": {"b": 2}}
+   ]
+  },
+  {
+   "id": "gergo_c_line",
+   "ask": "Ask who taught him to work",
+   "st": 2,
+   "when": {"t": 60},
+   "line": "My father, thirty years on that line. I promised my mother I'd leave it.",
+   "opts": [
+    {"t": "\"You're leaving. One lap at a time.\"", "tone": "sweet", "fx": {"b": 4, "t": 2}, "r": "Gergő looks at the lake. \"Slow way to leave.\" He doesn't argue."},
+    {"t": "Ask if his father ever watched him race", "tone": "honest", "fx": {"t": 4}, "r": "\"Once. He said it looked like the line, but wet.\" Then: \"He clapped.\""}
+   ]
+  },
+  {
+   "id": "gergo_c_back",
+   "st": -1,
+   "ask": "Say you were wrong",
+   "line": "Fine. Wrong is free. Coffee isn't. You're buying.",
+   "opts": [
+    {"t": "Buy him a coffee and mean it", "cost": 3, "fx": {"t": 8, "b": 2}, "r": "Gergő drinks it in two swallows. \"Okay. We're okay.\""},
+    {"t": "Help him strip the pump", "tone": "honest", "fx": {"t": 6, "b": 3, "en": -5}, "r": "An hour, two skinned knuckles, no talking. It works better than talking."},
+    {"t": "Just sit with him", "tone": "cool", "fx": {"t": 4}}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Keep going. I am awake for this. Rare.",
+    "Yes. Exactly that. Go on.",
+    "Good story. Longer than mine. Go on."
+   ],
+   "flat": [
+    "I'm listening. My eyes are just closed.",
+    "Go on. I'll nod.",
+    "Okay. And then?"
+   ],
+   "down": [
+    "Sorry. I'm not here today. Tell me later.",
+    "I hear you. I can't do much with it today.",
+    "Keep talking. It helps. Not you. Me."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. Okay. That one I'm telling on the line.",
+    "That's good. Don't tell Erzsi. She'll use it.",
+    "Again. Slower. I'm tired, not deaf."
+   ],
+   "flat": [
+    "That was a joke. I'll laugh at the bus stop.",
+    "Funny. In Hungarian it would be funnier.",
+    "I'm smiling. Inside. Deep inside."
+   ],
+   "down": [
+    "Not today. Kösz for trying.",
+    "Save it. Tomorrow I'll laugh.",
+    "I'll pay you back for that one later."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Gergő nods once, slowly, and holds out a lángos. Garlic. Still hot.",
+   "A nod. A lángos, wrapped in paper. From Gergő, that's a speech.",
+   "Gergő nods at you, then at the trophy, then hands over a lángos."
+  ],
+  "pod": [
+   "Podium. Good. Now you know how high the steps are.",
+   "Up there. Don't get used to the air. I'm joking. Get used to it.",
+   "A podium. I'd frame the paper cup."
+  ],
+  "pts": [
+   "Points. Points pay the pump. Good.",
+   "Middle of the field. Quiet, honest work.",
+   "Points. Better than a shift. Usually."
+  ],
+  "back": [
+   "The back. I know it. I've got a season ticket.",
+   "Welcome to my end of the field. I keep it tidy.",
+   "The back's where I live. Rent's cheap. View's terrible."
+  ],
+  "dnf": [
+   "Gergő says nothing. Gergő takes the stern and helps Rory load.",
+   "Not a word from Gergő. Just a shoulder under the hull, and the trailer strap.",
+   "Gergő rolls up his sleeves, takes the strap from Rory and pulls it tight."
+  ],
+  "crash": [
+   "Gergő in the med tent doorway: \"Sit. I'm not leaving till they say.\"",
+   "Gergő, at the med tent: \"Med tent coffee. Worse than the factory's. Drink it.\"",
+   "Gergő sits outside the med tent on an upturned crate and doesn't move."
+  ],
+  "remote": {
+   "win": ["Gergő, by text: a photo of one lángos. Then: \"For you. I ate it. Sorry.\""],
+   "pod": ["Gergő, by text: \"Podium. Watched on the bus. The bus cheered. Me.\""],
+   "pts": ["Gergő, by text: \"Points. Good. Pump money.\""],
+   "back": ["Gergő, by text: \"The back. Season ticket holders, both of us now.\""],
+   "dnf": ["Gergő, by text: \"Bad luck. Tell Rory I'd have helped load.\""],
+   "crash": ["Gergő, by text, at four in the morning: \"Saw it on the break. You okay? Answer.\""]
+  },
+  "ahead": {
+   "nico": {
+    "win": ["Nico talked about glass all week. You won on it. I'm smiling. Look."],
+    "pod": ["Ahead of Nico, on Nico's own flat water. I'd frame that too."],
+    "pts": ["Ahead of Nico. On glass. Tell nobody I was cheering."],
+    "back": ["The back, but Nico was further back. On glass. Nice."]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": ["Nico had the glass this week. Next year it's lumpy."],
+    "pts": ["Nico beat you on flat water. Flat water is cheap. Forget it."],
+    "back": ["Nico had a good week. You had a week. Different thing."],
+    "dnf": ["Nico finished. You didn't. The lake doesn't care. Neither do I."]
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "gyr_shift",
+   "leg": "R6",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "zamoly",
+   "title": "Friday off",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [["gergo", "flat"]],
+     "shot": "Gergő walks across the paddock lawn in early sun, grey overalls tied at the waist over a grey tee, a lunchbox in one hand, eyes red.",
+     "cap": "First morning at the lake. A man walks off a night shift into the paddock."
+    },
+    {
+     "bg": "zamoly",
+     "who": [["gergo", "flat"]],
+     "shot": "Gergő stands between white canopies on the lawn in the morning, steel-toed boots in the grass, one hand raised to the riders around him.",
+     "say": [["gergo", "Question. Anybody here know how to make a foreman give a man Friday off?"]]
+    },
+    {
+     "bg": "zamoly",
+     "who": [["gergo", "down"]],
+     "shot": "Gergő sits on an upturned crate beside a green-and-white ski on the lawn in the morning, elbows on his knees, the flat lake behind.",
+     "say": [["gergo", "I asked nicely. I asked rudely. Next I try a priest."]]
+    }
+   ],
+   "ch": [
+    {"t": "Promise to help", "tone": "honest", "fx": {"flag": "gyr_gergo_help", "b": 4}, "remember": "gergo", "r": "Gergő looks at you as if you'd offered him a kidney. \"Okay. Okay.\""},
+    {"t": "Laugh", "tone": "funny", "fx": {"flag": "gyr_gergo_laughed", "b": -2}, "remember": "gergo", "r": "Gergő nods, as if he expected it, and goes to sleep under a canopy."}
+   ]
+  },
+  {
+   "id": "gyr_foreman",
+   "leg": "R6",
+   "wd": 4,
+   "slot": "m",
+   "fixed": true,
+   "var": "gyr_thu",
+   "pri": 2,
+   "at": "factory",
+   "title": "The foreman",
+   "when": {"flag": "gyr_gergo_foreman"},
+   "scene": [
+    {
+     "bg": "factory",
+     "who": [["gergo", "flat"]],
+     "shot": "Gergő stands by the factory turnstile in early morning light, grey overalls tied at the waist, as the night shift streams out past him.",
+     "cap": "Six o'clock. The night shift pours out. Gergő turns straight back around.",
+     "say": [["gergo", "He's in the hut. Talk like you're from a sponsor. Don't say please."]],
+     "v": [
+      {"when": {"flag": "gyr_gergo_laughed"}, "say": [["gergo", "You laughed. You came anyway. Talk like a sponsor. Don't say please."]]}
+     ]
+    },
+    {
+     "bg": "factory",
+     "who": [],
+     "shot": "A grey-haired foreman in a plain high-visibility vest stands in a gatehouse doorway in early morning light, clipboard under one arm, eyebrows raised toward the camera.",
+     "cap": "The foreman has heard every reason for a Friday. He hasn't heard yours yet."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Argue for his Friday",
+     "tone": "bold",
+     "odds": {"base": 0.45, "lvl": {"charm": 0.05}},
+     "win": {"fx": {"flag": "gyr_foreman_ok", "b": 10}, "r": "Tonight off, and Friday. Paid. Go home, sleep. Gergő doesn't smile till the bus."},
+     "lose": {"fx": {"flag": "gyr_foreman_paid", "cash": -300, "b": 6}, "r": "Friday off, unpaid, and not a strike. You pay the shift before Gergő can say no."}
+    },
+    {"t": "Let Gergő do the talking", "tone": "cool", "fx": {"b": 2, "t": 2}, "r": "Gergő says four words. The foreman says two. Gergő goes back on nights."}
+   ]
+  },
+  {
+   "id": "gyr_lilidawn",
+   "k": "lili",
+   "leg": "R6",
+   "wd": 4,
+   "slot": "m",
+   "fixed": true,
+   "var": "gyr_thu",
+   "pri": 1,
+   "at": "zamoly",
+   "title": "Six o'clock starts",
+   "when": {"flag": "gyr_lili_coach"},
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [["lili", "up"]],
+     "shot": "Lili in a team jacket with blank panels, fair hair in a tight low bun, waits by a white-and-red ski at the misty lake's edge, early sun.",
+     "cap": "Six o'clock. Mist on the glass. Lili has been here since half past five.",
+     "say": [["lili", "You came! Good. I have a list. It is a long list. Starts only."]]
+    },
+    {
+     "bg": "zamoly",
+     "who": [["lili", "flat"]],
+     "shot": "Lili sits astride her white-and-red ski in the shallows in early morning sun, hands on the bars, eyes fixed on a buoy across the misty lake.",
+     "say": [["lili", "My father says I'm slow off the line. Show me where. Exactly where."]]
+    }
+   ],
+   "ch": [
+    {"t": "Count her starts from the shore", "tone": "honest", "fx": {"flag": "gyr_lili_drilled", "bk": {"lili": 4}}, "r": "Forty starts. On the thirty-first, Lili stops watching the buoy and just goes."},
+    {"t": "Line up beside her and race the starts", "tone": "bold", "fx": {"flag": "gyr_lili_drilled", "bk": {"lili": 3}, "xp": {"ride": 5}}, "r": "She beats you on the ninth start, and screams across the whole lake."}
+   ]
+  },
+  {
+   "id": "gyr_thu_any",
+   "leg": "R6",
+   "wd": 4,
+   "slot": "m",
+   "fixed": true,
+   "var": "gyr_thu",
+   "at": "zamoly",
+   "title": "A quiet morning",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [],
+     "shot": "A lone swimmer far out on a flat, misty quarry lake in early morning sun, seen from an empty gravel beach, poplars along the far bank.",
+     "cap": "Six o'clock, and nobody needs you. Far out on the glass, somebody is swimming."
+    }
+   ],
+   "ch": [
+    {"t": "Swim off the gravel beach", "tone": "wild", "fx": {"pmood": 3, "en": 5}, "r": "The water is cold for ten strokes, then perfect. The swimmer is gone."},
+    {"t": "Walk up to Erzsi's for breakfast", "tone": "sweet", "fx": {"bk": {"erzsi": 2}}, "r": "Erzsi is already frying. She asks if you slept. You ask if she did."}
+   ]
+  },
+  {
+   "id": "gyr_gergo",
+   "leg": "R6",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "zamoly",
+   "title": "One lap on glass",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [["gergo", "up"]],
+     "wear": {"gergo": "race"},
+     "shot": "Gergő sits on his green-and-white ski at the gravel beach in the afternoon, helmet on one knee, the quarry lake like glass behind him.",
+     "say": [["gergo", "One lap. Loser buys lángos for the paddock. The paddock eats a lot."]],
+     "v": [
+      {"when": {"flag": ["gyr_foreman_ok", "gyr_gergo_laughed"]}, "say": [["gergo", "I slept. You laughed. Both forgiven if you lose. One lap."]]},
+      {"when": {"flag": "gyr_foreman_ok"}, "say": [["gergo", "I slept six hours. First time this week. Now it's fair. One lap."]]},
+      {"when": {"flag": "gyr_gergo_laughed"}, "say": [["gergo", "Off the line at six. No sleep. You laughed. One lap, so laugh after."]]},
+      {"when": {"flag": "gyr_foreman_paid"}, "say": [["gergo", "Off the line at six. Your money in my pocket. One lap. No favours."]]}
+     ]
+    },
+    {
+     "bg": "zamoly",
+     "who": [["erzsi", "flat"]],
+     "shot": "Erzsi stands among paddock people along the gravel beach in the afternoon, arms folded over her apron, a thunderhead building far beyond the poplars.",
+     "cap": "Half the paddock is down on the gravel. Erzsi has lit the fryer, either way.",
+     "v": [
+      {"when": {"flag": "gyr_gergo_laughed"}, "cap": "The paddock heard you laughed on Monday. The gravel is on Gergő's side."},
+      {"when": {"flag": "gyr_foreman_ok"}, "cap": "Word is Gergő slept. The gravel has money on a fair fight, and lángos."}
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "tone": "bold",
+     "fx": {"ride": {"mode": "duel", "vs": "gergo"}},
+     "win": {
+      "fx": {"flag": "gyr_duel_won", "b": 4},
+      "then": [
+       {
+        "bg": "zamoly",
+        "who": [["gergo", "down"]],
+        "wear": {"gergo": "race"},
+        "shot": "Gergő pulls off his helmet at the water's edge in the afternoon, buzzed fair hair flattened, shaking his head slowly toward the camera.",
+        "say": [["gergo", "Basszus. Fine. Lángos for everybody. On my nights."]],
+        "v": [
+         {"when": {"flag": "gyr_foreman_ok"}, "say": [["gergo", "Rested, fair, beaten. Basszus. Good. Lángos for everybody."]]},
+         {"when": {"flag": "gyr_foreman_paid"}, "say": [["gergo", "You paid my shift and took my lap. Basszus. I'm buying anyway."]]}
+        ]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {"b": 8, "cash": -40},
+      "then": [
+       {
+        "bg": "zamoly",
+        "who": [["gergo", "up"]],
+        "wear": {"gergo": "race"},
+        "shot": "Gergő grins on his ski in the shallows in the afternoon, helmet pushed back, one fist raised to the cheering gravel beach.",
+        "say": [["gergo", "Seventy-seven lángos. Joking. Forty. You're buying."]],
+        "v": [
+         {"when": {"flag": "gyr_foreman_ok"}, "say": [["gergo", "A fair fight. I won it. Forty lángos. Kösz, sponsor."]]},
+         {"when": {"flag": "gyr_gergo_laughed"}, "say": [["gergo", "No sleep and still. Now you can laugh. Forty lángos."]]}
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "gergo_t_slept",
+   "when": {"leg": "R6", "flag": "gyr_foreman_ok", "seen": "gyr_gergo"},
+   "text": "Slept nine hours. Forgot how. Kösz.",
+   "opts": [
+    {"t": "\"Ride like it.\"", "fx": {"b": 2}},
+    {"t": "\"Do it again tonight.\"", "fx": {"b": 1, "t": 1}}
+   ]
+  },
+  {
+   "id": "gergo_t_langos",
+   "when": {"leg": "R6", "seen": "gyr_gergo", "noflag": "gyr_duel_won"},
+   "text": "Erzsi counted forty-one lángos on your bill. She says you tipped. Kösz.",
+   "opts": [
+    {"t": "\"Rematch next year.\"", "fx": {"b": 2}},
+    {"t": "\"Worth every one.\"", "fx": {"b": 1}}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": "gyr_foreman_ok"},
+   "x": "A text from Győr: a green-and-white ski with a new decal panel, still blank.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Gergő went part-time on days. A bike shop in Győr put him on the hull.",
+     "He sleeps nights now. He says it's strange. He says it's good."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "gyr_foreman_paid"},
+   "x": "A text from Győr: three hundred, folded small, and a photo of a signed contract.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Gergő paid you back, every coin. Then he signed a part-time contract.",
+     "A local sponsor covers the pump now. Nights are over."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "gyr_gergo_help"},
+   "x": "A text from Győr: a factory gate in daylight, Gergő's thumb up in front of it.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Gergő talked his own way to part-time days. He says you started it.",
+     "A sponsor from the lake paid for the pump. He rides Friday practice now."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "gyr_duel_won"},
+   "x": "A text from Győr: a plane ticket on a picnic table, a lángos holding it down.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Gergő saved two seasons of night shifts and booked Havasu as a privateer.",
+     "\"You beat me on glass. Next, I beat you in a desert.\""
+    ]
+   }
+  },
+  {
+   "x": "A text from Győr: the factory gate under floodlights, a green bicycle.",
+   "card": {
+    "pic": "factory",
+    "lines": [
+     "Gergő is still on nights. The green-and-white ski still races on weekends.",
+     "\"Every lap was a shift first,\" he writes. \"Still worth it.\""
+    ]
+   }
+  }
+ ]
+}

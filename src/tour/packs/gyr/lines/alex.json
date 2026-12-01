@@ -1100,7 +1100,7 @@
      "heart": true,
      "tone": "wild",
      "need": {
-      "b": 50,
+      "b": 35,
       "sp": 60
      },
      "fx": {
@@ -1506,7 +1506,7 @@
     "leg": "R6",
     "wd": 7,
     "slot": "e",
-    "b": 40,
+    "b": 30,
     "noflag": "gyr_alex_con"
    },
    "text": "Havasu final. I can give you the hour the wind comes. To the minute. Want it?",
