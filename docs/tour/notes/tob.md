@@ -34,7 +34,7 @@ Branch `plate-one-tob`. Bible 5.7 is the source; this file is the plan every lin
 | `tob_marga_map` | `tob_marga`: play along | Poltak's greetings and race lines, `tob_res` pts band |
 | `tob_marga_none` | `tob_marga`: "I don't have one." | Poltak's greetings ("Not yet.") |
 | `tob_bet` / `tob_band` / `tob_teo_no` | `tob_teo` (Teo's book) | Togar's cold greetings, `tob_res` variants, Dian (photographs) |
-| `tob_fee` | `tob_cages`: Hendra's lunch and the fee; or `tob_press`: back Hendra | Dian (heartbreak ending), Ruth (cold), Hendra, `tob_res` |
+| `tob_fee` | `tob_cages`: Hendra's lunch and the fee (with `tob_lunch`); or `tob_press`: back Hendra (with `tob_hendra_side`) | Dian (heartbreak ending), Ruth (cold), Hendra, `tob_res` |
 | `tob_witness` | `tob_cages`: Dian's dawn shoot | `dian_shoot`, Dian's greetings |
 | `tob_photos_copy` | `tob_photos`: ask for copies (Dian's trust 55+) | the card texts |
 | `tob_photos_hold` | `tob_photos`: ask Dian to hold them | Dian's greetings, endings |

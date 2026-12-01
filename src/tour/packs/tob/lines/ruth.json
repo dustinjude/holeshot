@@ -32,7 +32,7 @@
     {
      "x": "You sat at Hendra's table. Sit at his table again.",
      "when": {
-      "flag": "tob_fee"
+      "flag": "tob_lunch"
      }
     }
    ]
@@ -138,7 +138,7 @@
     {
      "x": "Hendra's lunch was good? I heard. Everyone heard.",
      "when": {
-      "flag": "tob_fee"
+      "flag": "tob_lunch"
      }
     }
    ]
@@ -1525,7 +1525,7 @@
        "say": [
         [
          "poltak",
-         "She says you came round safe. About Hendra's lunch, she says nothing."
+         "She says you came round safe. About Hendra's money, she says nothing."
         ]
        ]
       },
