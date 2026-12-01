@@ -4,12 +4,18 @@
    "up": [
     "Glad somebody's having a good day. Keep it legal.",
     "Smile all you want. Keep moving, {mynum}.",
-    "Pie's good here. You won't be staying for it."
+    {
+     "x": "Pie's good here. You won't be staying for it.",
+     "at": "diner"
+    }
    ],
    "flat": [
     "{mynum}.",
     "Help you with something? No? All right, then.",
-    "Every seat's taken. For you, anyway."
+    {
+     "x": "Every seat's taken. For you, anyway.",
+     "at": "diner"
+    }
    ],
    "down": [
     "Not a good time. Not for you.",
@@ -21,16 +27,19 @@
     "I wrote your number down once. Pen still works.",
     "We're done talking. Have a safe trip.",
     {
-     "x": "A crate on the sand at the pier. Funny thing to leave lying around.",
+     "x": "A crate on the sand by the pier. Funny thing to leave lying around.",
      "when": {
-      "flag": "dab_debt_crate"
+      "flag": "dab_crate_sand"
      }
     }
    ]
   },
   "0": {
    "up": [
-    "Well. A racer. Sit anywhere, they don't care.",
+    {
+     "x": "Well. A racer. Sit anywhere, they don't care.",
+     "at": "diner"
+    },
     "Nice day for it. Whatever it is.",
     "Coffee's fresh for once. Mark the calendar.",
     {
@@ -41,7 +50,7 @@
    "flat": [
     "Long way from home.",
     "Miami's a long drive. You made good time.",
-    "Help you?",
+    "You lost, or just hungry?",
     {
      "x": "Booth by the window's mine. The counter's all yours.",
      "at": "diner"
@@ -54,7 +63,7 @@
    ],
    "cold": [
     "Something I can do for you?",
-    "Mm.",
+    "Yep.",
     "You're in my light, {mynum}."
    ]
   },
@@ -62,7 +71,7 @@
    "up": [
     "{mynum}. Still in one piece. Good.",
     "Saw you out in the break. Rather you than me.",
-    "Sit a minute. I only bite on duty.",
+    "Sit a minute. I'm only half working.",
     {
      "x": "They do a short stack here that'd stop a truck.",
      "at": "diner"
@@ -73,7 +82,7 @@
     "Nothing to report. That's how I like it.",
     "Lot of skis on the beach this week. Lot of numbers.",
     {
-     "x": "We talked at the diner. I remember faces. Numbers, too.",
+     "x": "We've met. I remember faces. Numbers better.",
      "when": {
       "flag": "dab_hollins_met"
      }
@@ -92,7 +101,10 @@
   },
   "2": {
    "up": [
-    "{mynum}! Pull up a stool.",
+    {
+     "x": "{mynum}! Pull up a stool.",
+     "at": "diner"
+    },
     "My shortstop hit one over the fence. Over it. At twelve.",
     "Saw your lap times posted. Fast. Legally fast.",
     {
@@ -128,7 +140,10 @@
   },
   "3": {
    "up": [
-    "{mynum}. Saved you the booth.",
+    {
+     "x": "{mynum}. Saved you the booth.",
+     "at": "diner"
+    },
     "Three years to the pension. Two years, eleven months.",
     "The boat I'm buying already has a name. Overtime.",
     "My catcher finally threw somebody out. I nearly cried.",
@@ -144,7 +159,10 @@
     }
    ],
    "flat": [
-    "Sit. Coffee's coming whether you want it or not.",
+    {
+     "x": "Sit. Coffee's coming whether you want it or not.",
+     "at": "diner"
+    },
     "Nothing moves on I-95 I don't hear about. Mostly.",
     "You're all right, {mynum}. Don't spread it around.",
     "Paper says rain. Paper's always wrong.",
@@ -157,7 +175,7 @@
     {
      "x": "Somebody left a crate on the sand by the pier. That's my week.",
      "when": {
-      "flag": "dab_debt_crate"
+      "flag": "dab_crate_sand"
      }
     }
    ],
@@ -189,7 +207,7 @@
      "fx": {
       "b": 3
      },
-     "r": "\"It is. That's the job. Boring, then not.\""
+     "r": "\"It is. Boring for years, then not for ten minutes.\""
     },
     {
      "t": "Let him eat",
@@ -317,12 +335,12 @@
      }
     },
     {
-     "t": "Leave it on the counter and go",
+     "t": "Leave it and go",
      "tone": "cool",
      "fx": {
       "t": 4
      },
-     "r": "The plate's clean when you look back. He doesn't look up."
+     "r": "When you look back, the plate's clean. He never looked up."
     }
    ]
   }
@@ -330,13 +348,13 @@
  "react": {
   "listen": {
    "up": [
-    "Go on. I've got till the check comes.",
+    "I've got till the check comes. Talk.",
     "Huh. Then what?",
-    "Keep going. Listening's the job."
+    "Keep talking. I'm off in twenty."
    ],
    "flat": [
-    "Mm-hm.",
-    "I'm listening. I'm always listening.",
+    "Uh-huh.",
+    "I hear everything sooner or later.",
     "Go on. Slow. I write slow."
    ],
    "down": [
@@ -357,8 +375,8 @@
     "Heard that one in '04. Still not bad."
    ],
    "down": [
-    "Not today.",
-    "Save it for a better shift.",
+    "Not on this shift.",
+    "Try me after my coffee.",
     "I'd laugh, but my knees hurt."
    ]
   }
@@ -370,28 +388,28 @@
    "Watched it from the beach road. Not bad, {mynum}."
   ],
   "pod": [
-   "Podium. Congratulations. Drive safe going home.",
+   "Podium. Drive home slow, and keep the trophy belted in.",
    "Up on the box. My shortstop would want an autograph.",
    "Nice ride, {mynum}. I mean it."
   ],
   "pts": [
-   "Points. That's a living, I guess.",
+   "Scored some points. That's more than my ball team does.",
    "Middle of the pack. Safest place there is.",
    "Not bad, not great. Like most days."
   ],
   "back": [
    "Lot of road for that result.",
-   "The ocean does that. Drive home slow.",
+   "Long drive home with that one. Take it slow.",
    "Back of the field. Somebody has to be."
   ],
   "dnf": [
    "Saw the tow. You walking? Good.",
-   "Machines quit. Cruisers too.",
+   "Engines quit. Cruisers too. You're upright. That counts.",
    "Tough day. Go get some pie."
   ],
   "crash": [
    "I radioed the medical tent myself. Sit down.",
-   "Saw the hit from the beach road. You all right? Don't get up.",
+   "Saw the hit. You all right? Don't get up.",
    "Rescue boat had you quick. Good. Stay put a minute."
   ],
   "remote": {
@@ -443,8 +461,8 @@
      "tag": [
       "heat"
      ],
-     "shot": "Hollins sits alone in a diner window booth at dawn, tan shirt without patches, mirrored glasses, a toothpick, his coffee untouched.",
-     "cap": "Four hundred miles of I-95. Rory sleeps in the cab. Boyd's crate rides behind."
+     "shot": "Hollins leans on an unmarked sedan in the diner lot in early morning light, tan shirt without patches, mirrored glasses, toothpick, a paper coffee cup.",
+     "cap": "I-95, two hundred sixty miles. Rory asleep in the cab. Boyd's crate behind."
     },
     {
      "bg": "diner",
@@ -458,7 +476,7 @@
      "tag": [
       "heat"
      ],
-     "shot": "Hollins turns his head slowly toward a covered trailer in the diner lot, morning sun flat on his mirrored glasses.",
+     "shot": "Hollins stands beside a covered race trailer in the diner lot, early morning, head tilted at its rear corner, mirrored glasses, toothpick.",
      "cap": "Sealed. You didn't ask. The deputy looks at the trailer a long time."
     },
     {
@@ -470,7 +488,7 @@
        "cold"
       ]
      ],
-     "shot": "Hollins looks straight toward the camera across the diner, mirrored glasses, the toothpick moving once, a coffee cup in his hand.",
+     "shot": "Hollins in the diner lot, early morning, turns from the covered trailer and looks straight toward the camera, mirrored glasses, toothpick.",
      "cap": "Then at you."
     }
    ],
@@ -543,7 +561,7 @@
      "tag": [
       "heat"
      ],
-     "shot": "Hollins at a diner counter at dawn in a tan shirt without patches, mirrored glasses, a toothpick, a slice of pie in front of him.",
+     "shot": "Hollins at the edge of the diner lot in early morning light, tan shirt without patches, mirrored glasses, eating pie off a paper plate on his sedan's hood.",
      "cap": "You owe Boyd. So Boyd's crate rides in your trailer, and Rory drove all night."
     },
     {
@@ -558,7 +576,7 @@
      "tag": [
       "heat"
      ],
-     "shot": "Hollins swivels on a diner stool toward the window and the covered trailer in the lot beyond it, morning light, fork still in hand.",
+     "shot": "Hollins, plastic fork in hand, looks across the diner lot at a covered race trailer, early morning, sun flat on his mirrored glasses.",
      "cap": "A deputy looks at your trailer too long. Like it owes him money."
     },
     {
@@ -570,7 +588,7 @@
        "cold"
       ]
      ],
-     "shot": "Hollins turns back on the stool and looks toward the camera at dawn, mirrored glasses, the toothpick still.",
+     "shot": "Hollins sets the paper plate on the sedan's hood and looks toward the camera across the diner lot, early morning, toothpick in place.",
      "cap": "Then at you."
     }
    ],
@@ -635,8 +653,8 @@
        "flat"
       ]
      ],
-     "shot": "Hollins sits alone in a diner window booth at dawn, tan shirt without patches, mirrored glasses, a toothpick, looking out at the lot.",
-     "cap": "Four hundred miles of I-95. Rory sleeps in the cab. The trailer is empty."
+     "shot": "Hollins leans on an unmarked sedan in the diner lot in early morning light, tan shirt without patches, mirrored glasses, toothpick, watching a covered race trailer.",
+     "cap": "I-95, two hundred sixty miles. Rory asleep in the cab. Just your ski behind."
     },
     {
      "bg": "diner",
@@ -647,8 +665,8 @@
        "cold"
       ]
      ],
-     "shot": "Hollins looks from the window toward the camera across the diner at dawn, mirrored glasses, coffee cup halfway to his mouth.",
-     "cap": "A deputy looks at your trailer too long. Then at you. Nothing in it. Still."
+     "shot": "Hollins in the diner lot, early morning, looks from the covered trailer toward the camera, mirrored glasses, a paper coffee cup halfway to his mouth.",
+     "cap": "A deputy looks at your trailer too long. Then at you. Nothing to find. Still."
     }
    ],
    "ch": [
@@ -1059,7 +1077,7 @@
      "say": [
       [
        "teo",
-       "The deputy walked the beach again. Ride dark, {mynum}."
+       "The deputy walked the beach again. Ride dark, my friend."
       ]
      ]
     }
@@ -1087,7 +1105,10 @@
      "t": "Leave the crate on the sand",
      "tone": "cool",
      "fx": {
-      "flag": "dab_debt_crate",
+      "flag": [
+       "dab_debt_crate",
+       "dab_crate_sand"
+      ],
       "debt": {
        "boyd": 15000
       }
@@ -1165,7 +1186,7 @@
      "say": [
       [
        "teo",
-       "The deputy walked the beach again. Ride dark, {mynum}."
+       "The deputy walked the beach again. Ride dark, my friend."
       ]
      ]
     }
@@ -1193,7 +1214,10 @@
      "t": "Leave the crate on the sand",
      "tone": "cool",
      "fx": {
-      "flag": "dab_debt_crate",
+      "flag": [
+       "dab_debt_crate",
+       "dab_crate_sand"
+      ],
       "debt": {
        "boyd": 15000
       }
@@ -1295,7 +1319,7 @@
        "when": {
         "flag": "dab_hauler_moved"
        },
-       "cap": "The spot where the hauler slept is empty. They find it in twenty minutes."
+       "cap": "The hauler wasn't where it slept. It took them twenty minutes to find it."
       }
      ]
     },
@@ -1315,7 +1339,7 @@
      "say": [
       [
        "hollins",
-       "Knew right where to look, {mynum}. Funny how that works."
+       "Morning, {mynum}. Judge signed it at six. We'll be quick as we can."
       ]
      ],
      "v": [
@@ -1457,7 +1481,15 @@
      "tag": [
       "desc"
      ],
-     "cap": "An old respray receipt in the truck's door pocket. Lionel's card in your wallet."
+     "cap": "An old respray receipt in the truck's door pocket. Rory's spare on the trailer.",
+     "v": [
+      {
+       "when": {
+        "met": "lionel"
+       },
+       "cap": "An old respray receipt in the truck's door pocket. Lionel's card in your wallet."
+      }
+     ]
     }
    ],
    "ch": [
@@ -1474,7 +1506,7 @@
       "fx": {
        "lheat": -10
       },
-      "r": "He reads it twice. \"Paint's newer than the paper, then.\" He folds the sheet away."
+      "r": "He reads it twice and folds the sheet away. \"Paperwork. My favorite.\""
      },
      "lose": {
       "fx": {
@@ -1490,7 +1522,25 @@
       "lheat": -5,
       "case": 5
      },
-     "r": "He pockets it. \"I'll let Miami know you've got a lawyer.\""
+     "r": "He pockets it. \"I'll let Miami know you've got a lawyer.\"",
+     "need": {
+      "met": "lionel"
+     }
+    },
+    {
+     "t": "Race the spare",
+     "tone": "cool",
+     "need": {
+      "notmet": "lionel"
+     },
+     "fx": {
+      "lheat": -10,
+      "edge": {
+       "turn": -0.01,
+       "until": "R4"
+      }
+     },
+     "r": "Rory rolls out the spare. Older, slower, and nobody's description."
     },
     {
      "t": "Tell him the truth",
@@ -1630,7 +1680,7 @@
       },
       {
        "when": {
-        "flag": "dab_debt_crate"
+        "flag": "dab_crate_sand"
        },
        "say": [
         [
@@ -1703,7 +1753,7 @@
       },
       {
        "when": {
-        "flag": "dab_debt_crate"
+        "flag": "dab_crate_sand"
        },
        "say": [
         [
@@ -1738,7 +1788,7 @@
     "pic": "dab:paddock",
     "lines": [
      "The county opened a crate from a race trailer in Daytona Beach.",
-     "Deputy Hollins got his crate. He retired a week early."
+     "Deputy Hollins got his crate. He put in his papers the next week."
     ]
    }
   },
@@ -1747,7 +1797,7 @@
    "card": {
     "pic": "postcard",
     "lines": [
-     "Hollins retired. He bought the boat. It's called Overtime.",
+     "Hollins put in his papers early. He bought the boat. It's called Overtime.",
      "He sent Brito one too: \"Caught nothing. Loved it.\""
     ]
    }
