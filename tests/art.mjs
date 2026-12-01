@@ -199,7 +199,8 @@ console.log('Reference renders');
 {
   const st = new Store(), g = model();
   const withImgs = anchors.filter(k => T.CATALOG[k].imgs);
-  check(withImgs.sort().join() === 'mia-vale-w-flat,tr-nour-w-flat', 'only the woman castings of Vale and Nour are made from renders: ' + withImgs.join(', '));
+  check(withImgs.sort().join() === 'mia-vale-w-flat,tr-nour-w-flat,tr-rory-m-flat', 'the castings given renders are made from them (Vale and Nour as women, Rory as a man, by casting): ' + withImgs.join(', '));
+  check(T.CATALOG['tr-rory-m-flat'].imgs.join() === 'refs/rory-face.jpg,refs/rory-34.jpg' && !T.CATALOG['tr-rory-w-flat'].imgs, 'refs keyed {m} go to the man casting only');
   await T.make('mia-vale-w-flat', {store: st, gen: g, on: true});
   await T.make('tr-nour-w-flat', {store: st, gen: g, on: true});
   await T.make('mia-vale-m-flat', {store: st, gen: g, on: true});

@@ -70,9 +70,17 @@ put('tr/press.json', {site: {win: ['{me} takes the {trophy}.'], pod: ['{me} on t
 put('tr/wakeline.json', [{id: 'tr_wake_r1', leg: 'R1', ev: 'post', scene: [P('crewmotel', [['cruz', 'flat']], 'Cruz talks to a small camera in a motel room at night.', {cap: 'Cruz looks into the camera and shrugs.'})]}]);
 put('tr/endings.json', {dock: [P('pontoon', [], 'An empty start pontoon at dusk, the lake calm.', {cap: 'The end of the dock.'})],
   noche: [{id: 'tr_noche', scene: [P('casa', [], 'A long table set for dinner under string lights.', {cap: 'Christmas Eve.'})]}],
-  next: [{id: 'tr_next_one', text: 'New season. Same plate?'}]});
+  next: [{id: 'tr_next_one', text: 'New season. Same plate?'}],
+  // After the waiting person's dock panels: walk out to them, turn back to the next claim, or keep your own company.
+  wait: {scene: [P('pontoon', [], 'The far end of the start pontoon at dusk, one figure waiting.', {cap: 'Someone is waiting at the end.'})],
+    ch: [{t: 'Walk out to them', walk: true}, {t: 'Turn back', turn: true}, {t: 'Keep your own company', alone: true}]},
+  // Nobody waiting, or the alone choice: the first whose when holds, the last with none.
+  alone: [{id: 'tr_alone_champ', when: {champ: true}, scene: [P('pontoon', [], 'A trophy on the empty pontoon at dusk.', {cap: 'The trophy keeps you company.'})]},
+    {id: 'tr_alone_any', scene: [P('pontoon', [], 'An empty pontoon at dusk, the lake calm.', {cap: 'Just the lake.'})], fx: {flag: 'tr_alone'}}]});
 // the endings panel names casa, a Miami place: give it as mia:casa
 files['tr/endings.json'].noche[0].scene[0].bg = 'mia:casa';
+// noche reads the alone ending's flag (set in endings.alone, which plays first).
+files['tr/endings.json'].noche[0].scene[0].v = [{when: {flag: 'tr_alone'}, cap: 'Christmas Eve, a seat kept for you.'}];
 put('tr/people.json', {
   vela: {n: 'Vela', full: 'Vela Duran', age: 29, rom: 1, cast: {design: 'w', both: true}, tour: true, ri: 10,
     style: 'volatile', dz: 'thrill', tones: {love: ['bold', 'wild'], hate: ['sweet']}, sp0: 5,
@@ -154,7 +162,8 @@ put('mia/people.json', {
     look: {m: 'tanned skin, dark curls, a quick smile', w: 'tanned skin, dark curls tied back, a quick smile'},
     wear: {usual: 'a faded work shirt and cargo shorts', off: 'a white linen shirt'},
     wait: {leg: 'R1', sp: 30, taken: 'someone from the marina', unless: {flag: 'mia_marin_deal', noflag: 'mia_vale_breach'}},
-    refs: ['refs/marin-face.jpg', 'refs/marin-34.jpg'],
+    // Renders by casting: the woman casting's (Marin's design is a man).
+    refs: {w: ['refs/marin-face.jpg', 'refs/marin-34.jpg']},
     sched: [['kel:cafe', 18, 22, {leg: ['R1']}], ['bay7', 8, 18, {}], ['club', 18, 26, {}]]}});
 const M = base('marin', true);
 const mb = (id, wd, slot, at, shot, cap, extra = {}) => ({id, leg: 'L0', wd, slot, at, label: 'Marin', scene: [P(at, [['marin', 'flat']], shot, {cap})],

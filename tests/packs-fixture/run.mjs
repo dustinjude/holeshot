@@ -6,7 +6,7 @@ import {join, dirname, relative} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {check} from '../../tools/pack-check.mjs';
-import {compile, loadPacks, plan} from '../../tools/packs.mjs';
+import {compile, loadPacks, plan, refsFor} from '../../tools/packs.mjs';
 import {cases, find} from './bad.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -73,6 +73,34 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
   pair('a fixed run in a fixed beat\'s slot is not a second fixed item', f => { runAt(f, {leg: 'L0', wd: 2, slot: 'm'}); find(f, 'marin_hap').ch = [{t: 'Ride', fx: {run: 'mia_r_flash'}}, {t: 'Stay', fx: {}}]; });
   pair('a part may name a var group (the resolution) as its host', f => { f['tr/lines/vela.json'].beats.push({id: 'vela_sunday', in: 'kel_res',
     scene: [{bg: 'kel:yard', who: [['vela', 'flat']], shot: 'Vela watches the yard from the trailer steps at dusk.', cap: 'Vela watches from the trailer.'}]}); });
+  // Added 1 Dec 2026 (fix round): refs by casting; a part's in may name any member of a var group.
+  pair('five written choices whose needs let at most 3 show at once', f => { find(f, 'omar_tea').ch = [{t: 'A', need: {flag: 'kel_teo_help'}, fx: {}}, {t: 'B', need: {noflag: 'kel_teo_help'}, fx: {}},
+    {t: 'C', need: {flag: 'kel_teo_help'}, fx: {}}, {t: 'D', need: {noflag: 'kel_teo_help'}, fx: {}}, {t: 'E', fx: {}}]; });
+  pair('endings noche and alone may name any pack\'s people', f => { f['tr/endings.json'].noche[0].scene[0].who = [['noa', 'up']]; f['tr/endings.json'].alone[0].scene[0].who = [['marin', 'flat']]; });
+  pair('leak:"heaviest", side and its flag, sold and ruined', f => { find(f, 'marin_told').ch[1].fx.leak = 'heaviest'; find(f, 'omar_tea').ch[0].fx.side = 'kerr'; find(f, 'omar_tea').ch[1] = {...find(f, 'omar_tea').ch[1], fx: {sold: 'ski'}};
+    find(f, 'noa_meet').when = {...(find(f, 'noa_meet').when || {}), ruined: false}; });
+  pair('a schedule row dressed in one of the person\'s outfits', f => { people(f, 'mia').marin.sched[1][3] = {wear: 'off'}; });
+  pair('a press question with text variants', f => { f['tr/lines/vela.json'].seam = {press: [{id: 'vela_q1', say: [['vela', 'Ready?']], ch: [{t: 'Yes', fx: {}}], v: [{when: {b: 30}, say: [['vela', 'Ready now?']]}]}]}; });
+  pair('a one-casting man may have refs (a plain list is his casting\'s)', f => { people(f, 'kel').bram.refs = ['refs/marin-face.jpg']; });
+  pair('refs for a man casting by key (Rory\'s {m})', f => { people(f, 'mia').marin.refs = {m: ['refs/marin-face.jpg'], w: ['refs/marin-34.jpg']}; });
+  {
+    const two = {cast: {design: 'm', both: true}}, one = {g: 'he'};
+    const r1 = refsFor({...two, refs: ['a.jpg']}, 'm'), r2 = refsFor({...two, refs: ['a.jpg']}, 'w'), r3 = refsFor({...two, refs: {w: ['b.jpg']}}, 'w'),
+      r4 = refsFor({...one, refs: ['c.jpg']}, null), r5 = refsFor({...two, refs: {w: ['b.jpg']}}, 'm');
+    ok(r1.join() === 'a.jpg' && !r2.length && r3.join() === 'b.jpg' && r4.join() === 'c.jpg' && !r5.length,
+      'refsFor: a plain list is the designed (or only) casting\'s; a keyed object gives each casting its own', JSON.stringify([r1, r2, r3, r4, r5]));
+  }
+  pair('a part may name a member of a var group (not the catch-all) as its host', f => { f['tr/lines/vela.json'].beats.push({id: 'vela_sunday', in: 'kel_res_win',
+    scene: [{bg: 'kel:yard', who: [['vela', 'flat']], shot: 'Vela watches the yard from the trailer steps at dusk.', cap: 'Vela watches from the trailer.'}]}); });
+  {
+    const f = JSON.parse(JSON.stringify(base));
+    for (const b of f['kel/lines/bram.json'].beats) if (b.var === 'kel_res') b.ch = [{t: 'Stay', fx: {}}, {t: 'Go', fx: {}}, {t: 'Wait', fx: {}}];
+    f['tr/lines/vela.json'].beats.push({id: 'vela_sunday', in: 'kel_res_any',
+      scene: [{bg: 'kel:yard', who: [['vela', 'flat']], shot: 'Vela watches the yard from the trailer steps at dusk.', cap: 'Vela watches from the trailer.'}]});
+    const r = check(writeSet('varpart', f), OPTS);
+    ok(!r.errors.length && !r.warnings.some(w => w.code === 'PARTWARN'), 'a var host whose members have 3 choices each and a part with none shows 3 (no PARTWARN)',
+      [...r.errors, ...r.warnings].slice(0, 4).map(e => `${e.code} ${e.msg}`).join(' | '));
+  }
   {
     // The finale town (its week has !enddock) needs no heart and no card; MIN must not ask for them (other rules may object
     // to the rest of this made-up finale, so only MIN is looked at).
@@ -305,6 +333,14 @@ if (res) {
   const wl = compile({dir: writeSet('world2', base), lib: join(TMP, 'lib2'), checkOpts: OPTS});
   const v = JSON.parse(JSON.stringify(base)); v['kel/people.json'].omar.wear.usual = 'a blue fisherman\'s smock';
   const vv = compile({dir: writeSet('wear', v), lib, checkOpts: OPTS});
+  // A schedule row's wear dresses that row's kit only: exactly its pictures (flat and up, in both of Marin's castings) are new.
+  const catOf = d => { const o = {}; for (const f of readdirSync(join(d, 'catalog'))) if (f !== 'index.json') Object.assign(o, JSON.parse(readFileSync(join(d, 'catalog', f), 'utf8'))); return o; };
+  const sw = JSON.parse(JSON.stringify(base)); sw['mia/people.json'].marin.sched[1][3] = {wear: 'off'};
+  compile({dir: writeSet('schedwear0', base), lib: join(TMP, 'libsw0'), checkOpts: OPTS}); compile({dir: writeSet('schedwear', sw), lib: join(TMP, 'libsw'), checkOpts: OPTS});
+  const c0 = catOf(join(TMP, 'libsw0')), c1 = catOf(join(TMP, 'libsw'));
+  const gone = Object.keys(c0).filter(k => !c1[k]), added = Object.keys(c1).filter(k => !c0[k]);
+  ok(gone.length === 4 && added.length === 4 && added.every(k => c1[k].t === 'kit') && added.some(k => c1[k].dress === 'a white linen shirt'),
+    'a schedule row\'s wear dresses only that row\'s kit', JSON.stringify({gone, added}));
   ok(again.newTags === 0 && ww.newTags > 0 && wl.newTags > 0 && vv.newTags > 0, `new tags count changed tags (rebuild ${again.newTags}, world line ${wl.newTags}, omar's wear ${vv.newTags})`);
 }
 const cat = {};

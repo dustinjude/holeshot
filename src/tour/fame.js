@@ -21,7 +21,8 @@ function tierReached(t){
 
 // ---------- clips ----------
 // clip: [q, caption, heat?, who?]. q is 1–5; heat, when given, means the clip shows your hull; who is in shot.
-FX.clip=v=>{v=arr(v);S.clip={q:cl(+v[0]||1,1,5),cap:v[1]||"A clip",t:v[1]||"A clip",heat:v[2]||0,who:v[3]||null,dn:S.dn};
+// A clip made while an event is being booked (a run's chase) carries its key, so posting it is that event for clause 14.
+FX.clip=v=>{v=arr(v);S.clip={q:cl(+v[0]||1,1,5),cap:v[1]||"A clip",t:v[1]||"A clip",heat:v[2]||0,who:v[3]||null,dn:S.dn,ev:K6().evNow||null};
   S.clips.unshift(S.clip);S.clips.length=Math.min(S.clips.length,30)};
 // Posting the held clip: followers by its quality (or its own gain), ×10 if it goes viral (5% × quality, +10% in a week
 // you won). A clip that shows the hull adds heat and is a clause-14 breach at 2+ bars; whoever is in shot becomes a leak
@@ -32,7 +33,7 @@ function post(){
   const F=RK("fame"),won=resNow().band==="win",viral=r()<F.viral.per*c.q+(won?F.viral.won:0);
   let gain=c.g||F.clip*c.q;if(viral){gain*=F.viral.x;c.viral=1;log("The clip goes viral.");sponsorEvent("viral")}
   folAdd(gain);c.v=Math.round(gain).toLocaleString("en-US")+" followers";c.posted=S.dn;S.clip=null;
-  if(c.heat){crime(c.heat);descWrite("the feed");conduct("desc");if(c.chase)sponsorBreach("chase")}
+  if(c.heat)asEvent(c.ev||"clip:"+S.dn,()=>{crime(c.heat);descWrite("the feed");conduct("desc");if(c.chase)sponsorBreach("chase")});
   return gain;
 }
 FX.post=()=>{post()};
@@ -47,12 +48,13 @@ function pressPool(src,tag){
   if(src==="town")pool=pool.concat(arr((CITY0.press||{})[tag]));
   return CRIME().includes(tag)?pool.filter(x=>!meRe.test(x)):pool;
 }
-// One headline: tokens filled, recorded in S.press, a clause-14 breach when it is about crime at 2+ bars.
+// One headline: tokens filled, recorded in S.press, a clause-14 breach when it is about crime at 2+ bars. The breach is
+// the event the tag came from (K6().cev), else one per tag a leg, so three papers on one event are one breach.
 function headline(src,tag){
   const pool=pressPool(src,tag);if(!pool.length)return null;
   const crimeT=CRIME().includes(tag),x=HOOK.tok(pick(pool));
   const h={x,src,tag,leg:S.leg,dn:S.dn,crime:crimeT?1:0};S.press.unshift(h);S.press.length=Math.min(S.press.length,40);
-  if(crimeT)sponsorBreach("headline");
+  if(crimeT)sponsorBreach("headline",((K6().cev||{})[S.leg]||{})[tag]||"press:"+S.leg+":"+tag);
   return h;
 }
 // Three a weekend, one per source: each takes the first conduct tag (crime first) its pool has and no other source used,
@@ -67,19 +69,27 @@ function pressWeekend(res){
   return out;
 }
 HOOK.press=res=>pressWeekend(res||resNow());
-// press: a conduct tag or band (one headline from the first source that has it), or a line as written.
+// press: a conduct tag or band (one headline from the first source that has it), or a line as written. A tag or band no
+// pool has falls back to this weekend's band pool.
+const PTAGS=["calledout","kiss","crash","win","pod","pts","back","dnf"];
 FX.press=v=>{for(const src of ["site","town","tide"])if(pressPool(src,v).length)return void headline(src,v);
+  if(CRIME().includes(v)||PTAGS.includes(v)){const b=resNow().band||"pts";for(const src of ["site","town","tide"])if(pressPool(src,b).length)return void headline(src,b)}
   S.press.unshift({x:HOOK.tok(String(v)),id:v,leg:S.leg,dn:S.dn})};
 
 // ---------- the weekend ----------
 // Booked once, the first slot after this leg's weekend is done (race.js fills S.res): the purse if race.js left it, the
-// book, followers, sponsor mood, the sponsors' money and claims, Nour's airtime, and the three headlines.
+// book, followers (res.mpass: passes on marked rivals, rules.fame.pass each; a crash clip), sponsor mood, the sponsors' money and claims, Nour's airtime, and the three headlines.
 slotHook(5.3,"weekend",()=>{const x=S.res[S.leg];if(x&&x.done&&!K6().wk[S.leg]){K6().wk[S.leg]=S.dn;weekend6(x)}});
 function weekend6(res){
   const F=RK("fame"),M=RK("spm"),b=res.band||"pts";
   if(res.purse&&!res.paid){purse(res.purse,"purse");res.paid=1}
   if(res.p)betJudge(res.p);
-  folAdd((F[b]||0)+(res.holeshot?F.holeshot:0)+(res.podk?F.kiss:0));
+  const base=F[b]||0,k=K6();
+  folAdd(base+(res.holeshot?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);
+  // The double-cross doubles that win's followers (money.js bandMoney leaves k.dx when it is judged first).
+  (k.wkFol||(k.wkFol={}))[S.leg]=base;if(k.dx===S.leg){k.dx=null;folAdd(base)}
+  // A crash makes a clip worth rules.fame.crash when posted (GDD 5.5), unless one is already held.
+  if(res.crash&&!S.clip){FX.clip([3,"A crash, from the grandstand"]);S.clip.g=F.crash}
   FX.spm(Array.isArray(M[b])?M[b][res.p&&res.p<=5?1:0]:M[b]||0);
   sponsorWeekend(res);
   // Nour's airtime (GDD 5.5): bond 40+ and not benched, followers +500; bond 60+, sponsor mood +2; done with you, −1.

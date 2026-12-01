@@ -219,10 +219,25 @@ export function items(M) {
     if (E && typeof E === 'object') {
       if (Array.isArray(E.dock)) push({scene: E.dock}, 'endp', c, `${c}/endings.json`, 'dock', null, {sid: `${c}_end_dock`, raw: E.dock});
       arr(E.noche).forEach((o, i) => push(o, 'end', c, `${c}/endings.json`, `noche[${i}]`, null));
+      // wait: one beat-shaped scene after the waiting person's dock panels (walk, turn or alone on its choices); alone: the
+      // beats for nobody waiting (first passing when wins, the last has none). Both are scenes with pictures like noche's.
+      if (E.wait && typeof E.wait === 'object' && !Array.isArray(E.wait)) push(E.wait, 'end', c, `${c}/endings.json`, 'wait', null, {endw: true});
+      arr(E.alone).forEach((o, i) => push(o, 'end', c, `${c}/endings.json`, `alone[${i}]`, null, {alone: true}));
       arr(E.next).forEach((o, i) => push(o, 'endtext', c, `${c}/endings.json`, `next[${i}]`, null));
     }
   }
   return out;
+}
+
+// A person's castings: both, or the one (the designed one, else by g).
+export const castingsOf = p => p?.cast?.both ? ['m', 'w'] : [p?.cast?.design || (p?.g === 'she' ? 'w' : 'm')];
+// The reference renders for one casting's anchor (k null for a one-casting person): a plain refs list is the designed (or
+// only) casting's; {m: [...], w: [...]} gives each casting its own.
+export function refsFor(p, k) {
+  const r = p?.refs, cs = castingsOf(p), key = k || cs[0], design = p?.cast?.design || cs[0];
+  if (Array.isArray(r)) return key === design ? r.slice() : [];
+  if (r && typeof r === 'object' && Array.isArray(r[key])) return r[key].slice();
+  return [];
 }
 
 // The panel lists and choice lists inside one item, with their JSON paths.
@@ -266,6 +281,8 @@ export function whensOf(it) {
   const {seqs, choices} = seqsOf(it);
   for (const {ch, path} of choices) if (ch.need && typeof ch.need === 'object') out.push({w: ch.need, path: `${path}.need`});
   for (const s of seqs) s.panels.forEach((p, i) => arr(p?.v).forEach((v, j) => { if (v?.when) out.push({w: v.when, path: `${s.path}[${i}].v[${j}].when`, variant: true}); }));
+  // A seam scene's text variants ([{when, say}], seam.press and seam.luck).
+  if (it.type === 'seam') arr(o.v).forEach((v, j) => { if (v?.when && typeof v.when === 'object') out.push({w: v.when, path: `${it.path}.v[${j}].when`, variant: true}); });
   if (it.type === 'epi' && o.when) {/* already counted */}
   return out;
 }
@@ -323,10 +340,12 @@ export function rowCovers(M, row) {
   M.anchorH.forEach((h, i) => { if ((h >= from && h < to) || (h + 24 >= from && h + 24 < to)) out.push(i); });
   return out;
 }
-const isSpecific = row => row && row[3] && typeof row[3] === 'object' && Object.keys(row[3]).length > 0;
+// A rule's wear (the outfit that row's kit is dressed in) says nothing about when the row applies.
+const isSpecific = row => row && row[3] && typeof row[3] === 'object' && Object.keys(row[3]).filter(k => k !== 'wear').length > 0;
 // True when rule a applies whenever rule b applies, so a row with a above a row with b always wins first.
 function broader(a, b) {
   for (const [k, v] of Object.entries(a || {})) {
+    if (k === 'wear') continue;
     if (!(k in (b || {}))) return false;
     const bv = b[k];
     if (['wd', 'dow', 'leg'].includes(k)) {
@@ -435,7 +454,8 @@ export function plan(L, M = model(L)) {
         const spec = {t: 'anchor', ar: '1:1', n: p.full || p.n, age: p.age, look: typeof p.look === 'object' && p.look ? p.look[k] : p.look,
           wear: typeof p.wear === 'object' && p.wear ? p.wear.usual : p.wear, ord};
         if (k) spec.cast = k;
-        if (Array.isArray(p.refs) && p.refs.length && woman(k)) spec.imgs = p.refs.slice();
+        const imgs = refsFor(p, k);
+        if (imgs.length) spec.imgs = imgs;
         return add(`${base(k)}-flat`, spec, file, id);
       }
       return add(`${base(k)}-${m}`, {t: 'mood', ar: '1:1', of: `${base(k)}-flat`, mood: m, ord}, file, id);
@@ -485,7 +505,8 @@ export function plan(L, M = model(L)) {
         const wearK = arr(pl?.roles).includes('pits') && p.wear?.race ? 'race' : 'usual';
         // The legs this kit is shown on: its race leg at the pits, else the row's legs (in the place's own town).
         const kitLegs = g ? [g] : r.kind === 'set' ? legsHere : legsHere.filter(x => x.c === r.c);
-        const on = legOutfit(p, kitLegs.map(x => x.id));
+        // A row's own wear ("wear":"night", an outfit of the person's) dresses this row's kit, over wear.byLeg.
+        const on = typeof rule.wear === 'string' ? rule.wear : legOutfit(p, kitLegs.map(x => x.id));
         const dress = on && on !== wearK ? outfit(p, on) : null;
         const kit = {};
         for (const mood of ['flat', 'up']) kit[mood] = byCast(casts, k => {

@@ -7,7 +7,10 @@
 // 70 or more; contingency claims are filed by Rory at his trust 60+, or by you on the night.
 //
 // VOS clause 14 (rules.sponsors.vos.c14): a crime-tagged headline, a posted chase clip that shows the hull, an arrest or
-// a reviewed throw while you are at 2+ bars is a breach. The first withholds the next round's $2,500 and costs sponsor
+// a reviewed throw while you are at 2+ bars is a breach. Clause 14 counts events, not headlines: everything one event does
+// (a run seen, an arrest, a reviewed throw, a chase clip posted, the papers about any of them) carries the event's key
+// (money.js asEvent, conduct), and a key already counted is never a second breach. The first breach withholds that round's
+// $2,500 (taken back from clean money if the round has already been paid, the shortfall on credit) and costs sponsor
 // mood −10; the second ends the deal and claws back the $15,000 signing from clean money, the shortfall becoming
 // debt.vos. From R6, when VOS's payments bounce, it is moot. While VOS sponsors you the chrome wrap is your livery on the
 // water and your hull description (HOOK.livery, law.js livNow, tokens.js descText).
@@ -32,19 +35,24 @@ const vosMoot=()=>{const i=legIdx(SP("vos").moot);return i>=0&&S.li>=i};
 HOOK.livery=()=>S.spon&&S.spon.vos?Object.assign({},SP("vos").wrap):null;
 
 // ---------- clause 14 ----------
-// why: "headline", "chase", "arrest" or "review". One breach per call, only at 2+ bars, never once moot.
-function sponsorBreach(why){
-  const v=SP("vos"),c=v.c14||{};
+// why: "headline", "chase", "arrest" or "review"; ev: the event's key (the one being booked, if none is given). One breach
+// per event, only at 2+ bars, never once moot.
+function sponsorBreach(why,ev){
+  const v=SP("vos"),c=v.c14||{},k=K6();ev=ev||k.evNow||why+":"+S.leg+":"+S.dn;
   if(!S.spon.vos||vosMoot()||lightBars()<(c.bars||2))return false;
+  const seen=k.c14ev||(k.c14ev={});if(seen[ev])return false;seen[ev]=1;
   S.c14=(S.c14||0)+1;
-  if(S.c14===1){K6().withhold=1;FX.spm((c.first||{}).spm??-10);log("VOS invokes clause fourteen ("+why+"). This round's money is withheld.")}
+  if(S.c14===1){FX.spm((c.first||{}).spm??-10);
+    const paid=(k.vosPaid||{})[S.leg];
+    if(paid){k.vosPaid[S.leg]=0;pay(paid,"VOS clause 14");if(S.spon.vos)S.spon.vos.paid-=paid;log("VOS invokes clause fourteen ("+why+") and takes back this round's "+$$(paid)+".")}
+    else{k.withhold=1;log("VOS invokes clause fourteen ("+why+"). This round's money is withheld.")}}
   else{const claw=(c.second||{}).claw??v.sign,take=Math.min(S.cash,claw);S.cash-=take;S.debt.vos=(S.debt.vos||0)+(claw-take);
     delete S.spon.vos;flagSet("tr_vos_out");log("VOS ends the deal under clause fourteen and claws back "+$$(claw)+(claw>take?"; you owe them "+$$(claw-take):"")+".")}
   return true;
 }
 // Other events sponsors hear about: an arrest (clause 14; Fathom walks), a viral clip (Fathom pays).
 function sponsorEvent(e){
-  if(e==="arrest"){sponsorBreach("arrest");drop("fathom","an arrest")}
+  if(e==="arrest"){sponsorBreach("arrest",K6().evNow);drop("fathom","an arrest")}
   if(e==="viral"&&S.spon.fathom){earnSp("fathom",SP("fathom").viral);K6().viral=rnd()}
 }
 
@@ -57,7 +65,8 @@ EV.offer=k=>{if(S.spon[k])return;
 // ---------- the weekend's money ----------
 function sponsorWeekend(res){
   const b=res.band,podium=b==="win"||b==="pod";
-  if(S.spon.vos&&!vosMoot()){if(K6().withhold){K6().withhold=0;log("VOS withholds the round's payment.")}else earnSp("vos",SP("vos").round)}
+  if(S.spon.vos&&!vosMoot()){if(K6().withhold){K6().withhold=0;log("VOS withholds the round's payment.")}
+    else{const n=earnSp("vos",SP("vos").round),k=K6();(k.vosPaid||(k.vosPaid={}))[S.leg]=n}}
   if(S.spon.fathom)earnSp("fathom",SP("fathom").round);
   if(S.spon.northwake)earnSp("northwake",SP("northwake").round);
   if(b==="win"&&!S.spon.fathom&&SP("fathom").orWin)sponsorOffer("fathom");

@@ -19,7 +19,7 @@ function tapWin(o={}){
 }
 const tapGrade=p=>p>=.8?"great":p>=.5?"ok":"miss";
 // The roll when the game is skipped: it leans on Flow and on the window, as playing would.
-const tapRoll=o=>cl(.2+.1*lvl("flow")+(tapWin(o)-105)/250+r()*.45,0,1);
+const tapRoll=o=>cl(.2+.1*lvl("flow")+(tapWin(o)-RK("music").window)/250+r()*.45,0,1);
 // o: {title, at, sub, window, wmod, n, bpm, skip}. done(score, played).
 function tapPlay(o,done){
   const id="tap"+(++TAPN);let fin=0,stop=()=>{};
@@ -72,4 +72,4 @@ function tapStage(box,o,fin){
 if(window.__tourTest)window.__k6={RK,K6,HSX,pay,settle,earn,purse,spendDirty,seize,expPlace,betOdds,betJudge,throwVerdict,bandJudge,wash,roofInfo,
   claimFile,bank,heatAdd,crime,caseAdd,caseFind,descWrite,descMatch,respray,lawFor,runRow,runStart,runEnd,runRoll,folAdd,post,pressPool,headline,
   pressWeekend,weekend6,radioDay,radioNow,sign,drop,sponsorBreach,sponsorEvent,sponsorWeekend,sponsorReview,SHOWS,playShow,showPay,recordTrack,
-  release,streamWeek,tapWin,tapGrade,tapRoll,tapPlay,LEG6};
+  release,streamWeek,tapWin,tapGrade,tapRoll,tapPlay,LEG6,runCards,asEvent,serve,ruinJudge,ruined,offerRows};

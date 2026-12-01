@@ -51,10 +51,12 @@
     "noflag": "mia_vale_breach"
    }
   },
-  "refs": [
-   "refs/marin-face.jpg",
-   "refs/marin-34.jpg"
-  ],
+  "refs": {
+   "w": [
+    "refs/marin-face.jpg",
+    "refs/marin-34.jpg"
+   ]
+  },
   "sched": [
    [
     "kel:cafe",

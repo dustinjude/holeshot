@@ -15,7 +15,15 @@
      "bg": "mia:casa",
      "who": [],
      "shot": "A long table set for dinner under string lights.",
-     "cap": "Christmas Eve."
+     "cap": "Christmas Eve.",
+     "v": [
+      {
+       "when": {
+        "flag": "tr_alone"
+       },
+       "cap": "Christmas Eve, a seat kept for you."
+      }
+     ]
     }
    ]
   }
@@ -24,6 +32,60 @@
   {
    "id": "tr_next_one",
    "text": "New season. Same plate?"
+  }
+ ],
+ "wait": {
+  "scene": [
+   {
+    "bg": "pontoon",
+    "who": [],
+    "shot": "The far end of the start pontoon at dusk, one figure waiting.",
+    "cap": "Someone is waiting at the end."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Walk out to them",
+    "walk": true
+   },
+   {
+    "t": "Turn back",
+    "turn": true
+   },
+   {
+    "t": "Keep your own company",
+    "alone": true
+   }
+  ]
+ },
+ "alone": [
+  {
+   "id": "tr_alone_champ",
+   "when": {
+    "champ": true
+   },
+   "scene": [
+    {
+     "bg": "pontoon",
+     "who": [],
+     "shot": "A trophy on the empty pontoon at dusk.",
+     "cap": "The trophy keeps you company."
+    }
+   ]
+  },
+  {
+   "id": "tr_alone_any",
+   "scene": [
+    {
+     "bg": "pontoon",
+     "who": [],
+     "shot": "An empty pontoon at dusk, the lake calm.",
+     "cap": "Just the lake."
+    }
+   ],
+   "fx": {
+    "flag": "tr_alone"
+   }
   }
  ]
 }

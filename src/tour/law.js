@@ -37,13 +37,18 @@ function barsWake(a,b){
 }
 // The daily decay (−3 a day in Miami, −1 at 3+ bars, −2 away), the description fading after a week with no witness,
 // and mood −5 a day at 3+ bars (GDD 5.2).
+// Away is anywhere but Miami, and the days of a gap between legs (road.js runs this hook once a day there while S.c is
+// still the town left behind).
 dayHook(1,"heat",()=>{
-  const d=RK("heat").decay,g=leg(),bars=lightBars();
+  const d=RK("heat").decay,g=leg(),bars=lightBars(),away=S.c!=="mia"||!!(S.trip&&S.trip.st==="gap");
   if(bars>=3)S.mood=cl(S.mood-5);
-  S.heat=cl(S.heat-(S.c==="mia"?(bars>=3?d.miami3??1:d.miami??3):d.away??2));
+  S.heat=cl(S.heat-(!away?(bars>=3?d.miami3??1:d.miami??3):d.away??2));
   if(g&&g.heat==="local"&&S.lheat[S.c])S.lheat[S.c]=cl(S.lheat[S.c]-(d.away??2));
   if(S.desc&&S.dn-(S.desc.dn||0)>=RK("heat").descDays){S.desc=null;log("Nobody has seen the ski in a week. The description goes cold.")}
 });
+// R7 ends with no side picked: the side is "default" and tr_side_default is set (bible 2.7; picking a side sets S.side and
+// tr_side_<id>, folk.js FX.side).
+LEG6.push(from=>{if(from&&from.id==="R7"&&!S.side){S.side="default";flagSet("tr_side_default")}});
 // Local heat resets on leaving; the case's reports land on each US road leg; the impound ends; a warrant is served on
 // landing in Miami.
 LEG6.push((from,g)=>{
@@ -81,6 +86,17 @@ function respray(){
 }
 
 // ---------- the patrols ----------
+// Which held cards count on a run (open calls, the Havasu review): the hav_card_ cards only on hav_r_bag, and hav_card_hose
+// only for the Brito or Kerr sting (on the boyd or teo sides it does nothing, and so pays nothing); any other pack's cards
+// only on that pack's own cards:true runs, told apart by the id's prefix.
+const pre=id=>String(id).split("_")[0];
+function runCards(row){
+  if(!row||!row.cards)return 0;
+  return arr(S.cards).filter(c=>{
+    if(/^hav_card_/.test(c)){if(row.id!=="hav_r_bag")return false;return c!=="hav_card_hose"||flagOn("tr_side_brito")||flagOn("tr_side_kerr")}
+    return pre(c)===pre(row.id);
+  }).length;
+}
 // tech 3.7: 1 bar (or none), one patrol ski; 2, two with a cut-off; 3 and up, two and the boat. 4–5 add consequences, not
 // hunters: the inlet is closed, so a run ends at the nearest marina. Each card held takes one patrol off a cards:true run;
 // a card with no patrol left to take delays the first launch instead.
@@ -102,12 +118,15 @@ EV.run=id=>runStart(id);
 // report comes back to runEnd; until R5, HSX rolls one from the bars and your Ride skill.
 function runStart(id){
   const row=runRow(id);if(!row){note("No run "+id);return}
-  const cards=row.cards?S.cards.length:0,w=lawFor(lightBars(),cards),night=row.night!==false;
+  const cards=runCards(row),w=lawFor(lightBars(),cards),night=row.night!==false;
   S.en=cl(S.en-RK("energy").run);
   const spec={type:row.kind==="chase"?"chase":"drop",name:row.name||row.cargo||"The run",site:row.site,rev:!!row.rev,laps:row.laps||1,
-    cops:w.cops,level:w.level,pace:w.pace,night,cap:row.cap||(row.fixed&&row.fixed.leg==="L0"?RK("runs").prologueCap:undefined),shake:true,cutoff:w.cutoff,boat:w.boat,hold:w.hold};
-  K6().run={id,dn:S.dn};
-  HSX.open({mode:"run",run:spec,night,livery:S.spon&&S.spon.vos?RK("sponsors").vos.wrap:undefined,done:rep=>runEnd(row,rep)},runRoll);
+    cops:w.cops,level:w.level,pace:w.pace,night,cap:row.cap||(row.fixed&&row.fixed.leg==="L0"?RK("runs").prologueCap:undefined),shake:true,cutoff:w.cutoff,boat:w.boat,hold:w.hold,
+    inlet:w.inlet};
+  K6().run={id,dn:S.dn};const k=K6(),rr=k.rr||(k.rr={}),rk=S.leg+"|"+id;rr[rk]=(rr[rk]||0)+1;
+  // The row's own livery (the prologue's matte black) for this ride, else the chrome wrap while VOS sponsors you.
+  const liv=row.livery||(S.spon&&S.spon.vos?RK("sponsors").vos.wrap:undefined);
+  HSX.open({mode:"run",run:Object.assign(spec,liv?{livery:liv}:{}),night,livery:liv,done:rep=>runEnd(row,rep)},runRoll);
 }
 // The stand-in roll: Made it more likely with Ride and fewer patrols; a chase can only be Lost them or Pinched, and a
 // capped run (the prologue) is never Pinched.
@@ -120,7 +139,9 @@ function runRoll(c){
 // The old run results (Delivered, Got away, Busted, Quit) read as the fence's four (S12).
 const HOWS={made:"made",lost:"lost",gone:"gone",pinched:"pinched",bust:"pinched",quit:"gone"};
 const RUNCARD={made:"Made it",lost:"Lost them",gone:"Cargo gone",pinched:"Pinched"};
-function runEnd(row,rep){
+// Everything a run does is one event for clause 14 (heat, the description, the headlines, a clip, an arrest from it).
+function runEnd(row,rep){const key="run:"+row.id+":"+S.dn;K6().lastEv=key;return asEvent(key,()=>runEnd1(row,rep))}
+function runEnd1(row,rep){
   rep=rep||{};let how=HOWS[rep.how]||(rep.ok?"made":"pinched");
   if(row.kind==="chase"&&how==="made")how="lost";
   K6().run=null;const H=RK("heat"),R=RK("runs"),night=row.night!==false,shakes=rep.shakes||0;
@@ -130,8 +151,11 @@ function runEnd(row,rep){
   if(how==="made"){const pr=arr(row.pay).length?row.pay:R.pay,base=pr[0]+(pr[1]-pr[0])*(rep.cargo!=null?rep.cargo/100:.7);
     paid=Math.round(base*(1+.1*lightBars())/10)*10;if(pr[1]>0){S.dirty+=paid;mled("run",paid)}}
   if(shakes){FX.clip([Math.min(5,2+shakes),"A chase on the water, lights behind you",H.clip,null]);S.clip.chase=1;S.clip.g=RK("fame").chase}
-  if(row.c==="mia")flagSet("mia_run_any");
+  // mia_run_any: a Miami run the player chose; the L0 prologue's flash runs do not count.
+  if(row.c==="mia"&&row.id!=="mia_r_flash"&&row.id!=="mia_r_flashr")flagSet("mia_run_any");
   (K6().rl[S.leg]=(K6().rl[S.leg]||0)+1);
+  // tr_gone: the Havasu bag run made or lost with no side taken (you kept the bag).
+  if(row.id==="hav_r_bag"&&(how==="made"||how==="lost")&&S.side==="none")flagSet("tr_gone");
   const fx=row[how];
   cut(RUNCARD[how],[{kind:"card",cap:RUNCARD[how]+(paid?". "+$$(paid)+" in the bag.":".")}],[["Go on",()=>{fxDo(row.who&&P[row.who]?row.who:null,fx);if(how==="pinched")pq("pinch")}]],{src:"run:"+row.id});
 }
@@ -144,7 +168,8 @@ slotHook(5.1,"runs",()=>{
   const k=K6(),R=RK("runs"),took=S.debt.boyd>0||S.debt.fav>0||S.debt.since!=null;
   if(S.c==="mia"&&slotId(S.sl)==="n"&&took&&k.rn!==S.dn&&(k.rl[S.leg]||0)<R.leg&&offerRows().length){k.rn=S.dn;pq("runoffer")}
 });
-const offerRows=()=>arr(PK.mia&&PK.mia.runs).filter(x=>!x.fixed&&whenOk(x.who||null,x.when));
+// A row with perleg is offered at most that many times a leg (inside rules.runs.leg).
+const offerRows=()=>arr(PK.mia&&PK.mia.runs).filter(x=>!x.fixed&&whenOk(x.who||null,x.when)&&!(x.perleg!=null&&((K6().rr||{})[S.leg+"|"+x.id]||0)>=x.perleg));
 EV.runoffer=()=>{
   const rows=offerRows();if(!rows.length)return;const row=pick(rows);
   cut("The burner",[{kind:"phone",who:[],cap:"Tonight. "+(row.cargo?row.cargo[0].toUpperCase()+row.cargo.slice(1)+". ":"")+"Lights off."}],
@@ -152,22 +177,29 @@ EV.runoffer=()=>{
 };
 
 // ---------- Pinched ----------
-// A chapter, not a reload (GDD 5.3): the search (the bag over $20,000 is seized), the impound (you race the spare or a
-// demo ski, top −0.01, until the next leg), the one call, then the way out: Lionel, a favour for the task force, or the
-// time. A bust never ends the season.
+// A chapter, not a reload (GDD 5.3): the search (the bag over $20,000 is seized), the impound (you race the spare, or a
+// demo ski at top −0.01 if there is no spare (mia_spare_bought or mia_heron_restored), until the next leg), the one call,
+// then the way out: Lionel, a favour for the task force, or the time. A bust never ends the season. S.pinched holds from
+// the arrest until you are out (the pinched condition). An arrest after a run is that run's event for clause 14.
+WHEN.pinched=v=>!!S.pinched===!!v;
+const unpinch=()=>{S.pinched=0};
+// The time served: each day's decay and clocks (the heat hook) and the packages' gap clocks for the days skipped.
+function serve(days){const h=DAY_HOOKS.find(x=>x.name==="heat");for(let i=0;i<days;i++){S.dn++;if(h)h.f()}for(const f of GAP_HOOKS)f(days)}
 function pinchedOne(){
   const ks=Object.keys(S.pp).filter(k=>P[k]&&S.pp[k].met&&!P[k].young).sort((a,b)=>S.pp[b].t-S.pp[a].t);
   return ks[0]||null;
 }
 EV.pinch=()=>{
-  const air=K6().airport;K6().airport=0;conduct("pinched");flagSet("tr_pinched");
-  seize();caseFind();S.impound=1;S.edge.push({src:"impound",leg:S.leg,top:-0.01});
-  sponsorEvent("arrest");
+  const air=K6().airport,ev=air||!K6().lastEv?"pinch:"+S.dn:K6().lastEv;K6().airport=0;K6().lastEv=null;S.pinched=1;
+  if(!flagOn("tr_pinched_once"))flagSet("tr_pinched_once");
+  asEvent(ev,()=>{conduct("pinched");flagSet("tr_pinched");
+    seize();caseFind();S.impound=1;if(!flagOn("mia_spare_bought")&&!flagOn("mia_heron_restored"))S.edge.push({src:"impound",leg:S.leg,top:-0.01});
+    sponsorEvent("arrest")});
   const one=pinchedOne(),fee=Math.round(RK("costs").lawyer[0]+(RK("costs").lawyer[1]-RK("costs").lawyer[0])*S.case/100);
   const out=[
-    ["Lionel · "+$$(fee),()=>{pay(fee,"lawyer");log("Lionel Achter gets you out by morning.")},S.cash<fee],
-    ["A favour for the task force",()=>{flagSet("tr_informant");heatAdd(RK("heat").inform);log("You make a deal. You'll be hearing from them.")}],
-    ["Do the time",()=>{const days=3,g=leg();S.dn+=days;log(days+" days in county.");
+    ["Lionel · "+$$(fee),()=>{unpinch();pay(fee,"lawyer");log("Lionel Achter gets you out by morning.")},S.cash<fee],
+    ["A favour for the task force",()=>{unpinch();flagSet("tr_informant");heatAdd(RK("heat").inform);log("You make a deal. You'll be hearing from them.")}],
+    ["Do the time",()=>{const days=3,g=leg();serve(days);unpinch();log(days+" days in county.");
       const next=legs().slice(S.li+1).find(x=>x.kind==="race");if(next&&S.dn>=legStart(next)){FX.skip(true);HSX.skip()}else if(g&&g.kind==="race"&&!(S.res[g.id]&&S.res[g.id].done)&&S.dn>legEndDn(g)-2){FX.skip(true);HSX.skip()}}],
   ];
   cut("Pinched",[{kind:"card",cap:air?"The airport. Two officers at the jet bridge, and your plate number on a printout.":"Lights, a swim deck, cuffs."},

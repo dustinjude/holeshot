@@ -278,7 +278,7 @@ const FX={
   respect:v=>{for(const [o,n] of Object.entries(v)){const x=rvOf(o);x.r=cl(x.r+n)}},
   wear:v=>{S.wear=cl(S.wear+v)}, fix:()=>{S.wear=0},
   part:v=>{if(!S.parts.includes(v))S.parts.push(v)},
-  holder:v=>{S.holder=v}, card:v=>{for(const x of arr(v))if(!S.cards.includes(x))S.cards.push(x)}, side:v=>{S.side=v},
+  holder:v=>{S.holder=v}, card:v=>{for(const x of arr(v))if(!S.cards.includes(x))S.cards.push(x)}, side:v=>{S.side=v;flagSet("tr_side_"+v)},
   band:v=>{S.band=Object.assign({leg:S.leg,dn:S.dn,verdict:null},v)},
   bet:v=>{S.bets.push(Object.assign({leg:S.leg,dn:S.dn},v))},
   qualdrop:()=>{S.qualdrop=S.leg}, rental:v=>{S.rental=v?1:0},
@@ -425,7 +425,9 @@ function beatPick(list,o={}){
 const fixedBeat=(legId,wd,s,stat)=>beatPick(FIXED[legId+"|"+wd+"|"+s]||[],{stat})[0]||null;
 // A host's live parts: their panels are spliced in after the host's and their choices (up to two each) join the host's set.
 // A var group's members share their name's parts.
-const partsOf=b=>[...(PARTS[b.id]||[]),...(b.var&&b.var!==b.id?PARTS[b.var]||[]:[])].filter(x=>!seenB(x)&&whenOk(x.k,x.when));
+// A part's in may name its var group's id or any member: it joins whichever member plays.
+const partsOf=b=>{const ids=b.var?[b.var,...(VARS[b.var]||[]).map(m=>m.id)]:[b.id];
+  return [...new Set(ids.flatMap(i=>PARTS[i]||[]))].filter(x=>!seenB(x)&&whenOk(x.k,x.when))};
 // One level of nesting: a part (or a hub conversation) may host parts of its own. A host's scene is each live part followed
 // by that part's live parts; a part played as a hub conversation brings its own. A nested part plays only inside its
 // parent part, so never when the parent did not, and never on its own (cueChain and EV.beat refuse any beat with in).
@@ -463,11 +465,21 @@ function cueChain(ids,fin){
   if(b&&!b.in&&beatLive(b,{any:1,rolled:!!g}))playBeat(b,{done:rest});else rest();
 }
 // The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
-// from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims).
+// from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims),
+// then endings.wait; with no claim, endings.alone.
 HOOK.enddock=HOOK.enddock||(done=>{
   if(S.bt.enddock!=null)return done();markB("enddock");
   const ks=claims().filter(k=>dockOf(k).length).sort((a,b)=>{const x=pp(a),y=pp(b);return (y.b+y.t+(y.sp||0))-(x.b+x.t+(x.sp||0))});
-  const panels=[...arr(EPI&&EPI.endings&&EPI.endings.dock),...(ks[0]?dockOf(ks[0]).map(pn=>Object.assign({_k:ks[0]},pn)):[])];
+  const E=(EPI&&EPI.endings)||{},panels=[...arr(E.dock),...(ks[0]?dockOf(ks[0]).map(pn=>Object.assign({_k:ks[0]},pn)):[])];
+  // Nobody waiting: the first alone beat whose when holds (the last has none).
+  const alone=()=>{const al=arr(E.alone),b=al.find(x=>!x.when||whenOk(null,x.when))||al[al.length-1];
+    if(!b)return done();cut("The End of the Dock",arr(b.scene),[["Go on",()=>{if(b.fx)fxDo(null,b.fx);done()}]],{src:"enddock:alone"})};
+  // Someone waiting: their dock panels, then wait's scene. Until epi.js, every wait choice is played as walk (turn and alone
+  // are K7's: the next claim's dock panels, or the alone beats).
+  const w=E.wait;
+  if(!ks[0])return panels.length?cut("The End of the Dock",panels,[["Go on",alone]],{src:"enddock"}):alone();
+  if(w&&arr(w.ch).length)return cut("The End of the Dock",[...panels,...arr(w.scene).map(pn=>Object.assign({_k:ks[0]},pn))],
+    arr(w.ch).map(c=>[c.t,()=>{if(c.fx)fxDo(ks[0],c.fx);done()}]),{src:"enddock",k:ks[0]});
   cut("The End of the Dock",panels.length?panels:[{kind:"card",cap:"The end of the dock."}],[["Go on",done]],{src:"enddock"});
 });
 // A hub: the opening everyone sees, then a menu of its conversations (parts with in: the hub's id), one per slot it spans,

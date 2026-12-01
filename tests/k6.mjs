@@ -135,7 +135,7 @@ ok(S().c === 'mia', 'the season starts in Miami (fixture L0)', S().c);
   PK.mia.runs = [...(PK.mia.runs || []).filter(x => !/^k6/.test(x.id)),
     {id: 'k6_drop', kind: 'drop', site: 'lagoon', night: true, cargo: 'a sealed case', pay: [3000, 6000], made: {flag: 'k6_made'}},
     {id: 'k6_gone', kind: 'drop', site: 'lagoon', night: true, pay: [3000, 6000], gone: {flag: 'k6_crate', debt: {boyd: 15000}}, pinched: {flag: 'k6_pinched'}},
-    {id: 'k6_bag', kind: 'drop', site: 'havasu', rev: true, night: true, pay: [0, 0], cards: true}];
+    {id: 'hav_r_bag', kind: 'drop', site: 'havasu', rev: true, night: true, pay: [0, 0], cards: true}];
   let opened = null;
   w.HS.report = () => [];
   w.HS.open = cfg => { opened = cfg; cfg.done({kind: 'run', ok: true, how: 'made', cargo: 100, hits: 0, shakes: 1, seen: 0}); };
@@ -163,8 +163,8 @@ ok(S().c === 'mia', 'the season starts in Miami (fixture L0)', S().c);
   U.choose(/Lionel/);
   ok(s.impound === 1 && t.whenOk(null, {flag: 'tr_pinched'}) && s.edge.some(e => e.src === 'impound'), 'the Pinched chapter: the impound (top −0.01 until the next leg), Lionel\'s way out');
   // The cards on a cards:true run.
-  quiet(); s.heat = 65; s.cards = ['hav_card_a', 'hav_card_b'];
-  t.fxDo(null, {run: 'k6_bag'}); t.render();
+  quiet(); s.heat = 65; s.cards = ['hav_card_walk', 'hav_card_lights'];
+  t.fxDo(null, {run: 'hav_r_bag'}); t.render();
   ok(opened.run.cops === 1 && !opened.run.boat, 'each Havasu card takes a patrol off a cards:true run (3 bars: two and the boat, less two)', JSON.stringify(opened.run));
   U.close();
   // Without the new bridge the adapter rolls the result itself.
@@ -288,6 +288,124 @@ ok(S().c === 'mia', 'the season starts in Miami (fixture L0)', S().c);
   t.fxDo(null, {track: {subject: 'the water', q: 3}});
   k6.release(0); const p1 = k6.streamWeek(), p2 = k6.streamWeek();
   ok(p1 === 900 && p2 === 675 && s.cash === 1575, 'a released track streams $100 × q² a week, falling over four weeks', `${p1} ${p2}`);
+}
+
+// ---------- the K6 fix round ----------
+{
+  quiet(); const s = S(), PK = t.PK, K = k6.K6();
+  // 1. Relative bands and the vs-band tests.
+  const rel = {behind: 'camille', moto: 2, fee: 10000};
+  const r1 = k6.throwVerdict({p: 6, rv: {camille: 4}, last: 61, avg: 60, lost: 1}, rel), r2 = k6.throwVerdict({p: 3, rv: {camille: 4}}, rel),
+    r3 = k6.throwVerdict({p: 6, rv: {camille: 4}, last: 70, avg: 60}, rel), r4 = k6.throwVerdict({p: 7, rv: {camille: 2}, lost: 3}, rel),
+    r5 = k6.throwVerdict({p: 1, rv: {camille: 2}}, rel);
+  ok(r1 === 'ok' && r2 === 'outside' && r3 === 'obvious' && r4 === 'obvious' && r5 === 'dx',
+    'a relative band lands only behind that rival, with the last-lap and places-lost tests; a win is the double-cross', [r1, r2, r3, r4, r5].join());
+  const vs = {lo: 2, hi: 12, moto: 2, vs: 'camille', fee: 10000};
+  const v1 = k6.throwVerdict({p: 4, rv: {camille: 5}, last: 61, avg: 60}, vs), v2 = k6.throwVerdict({p: 4, rv: {camille: 5}, last: 70, avg: 60}, vs),
+    v3 = k6.throwVerdict({p: 9, rv: {camille: 5}, lost: 4}, vs), v4 = k6.throwVerdict({p: 4, rv: {camille: 1}}, vs);
+  ok(v1 === 'ok' && v2 === 'obvious' && v3 === 'obvious' && v4 === 'outside', 'a vs band also runs the last-lap and places-lost tests', [v1, v2, v3, v4].join());
+  // The double-cross doubles that win's followers.
+  K.wkFol = {[s.leg]: 12000}; s.band = null; K.offers = 0; t.fxDo(null, {band: {lo: 5, hi: 8, moto: 2, fee: 10000}}); s.fol = 0;
+  k6.bandJudge('dx');
+  ok(s.fol === 12000, "the double-cross adds that win's followers again", String(s.fol));
+  s.band = null; K.offers = 0;
+
+  // 2. Clause 14 counts events.
+  quiet(); s.spon = {}; s.c14 = 0; s.spm = 50; s.debt.vos = 0; K.vosSigned = 0; K.withhold = 0; K.boost = 1; K.c14ev = {}; K.cev = {}; K.cond = {};
+  t.fxDo(null, {spon: 'vos'}); s.heat = 45; s.cash = 20000; s.credit = 0; s.clip = null;
+  k6.sponsorWeekend({band: 'pts', p: 6});
+  const paidC = s.cash;
+  w.HS.report = () => []; w.HS.open = cfg => cfg.done({kind: 'run', ok: true, how: 'made', cargo: 50, hits: 0, shakes: 1, seen: 0});
+  k6.runEnd(k6.runRow('k6_drop'), {how: 'made', cargo: 50, shakes: 1}); U.choose();
+  ok(s.clip && s.clip.ev && /^run:/.test(s.clip.ev), "a run's chase clip carries the run's event", JSON.stringify(s.clip));
+  s.clip.chase = 1; RAND = 0.99; k6.post(); RAND = 0.42;
+  const hs = k6.pressWeekend({done: 1, band: 'pts', p: 6});
+  ok(s.c14 === 1 && s.spm === 40 && s.spon.vos && s.cash === paidC - 2500 && hs.filter(h => h.crime).length >= 2,
+    'one night run at 2 bars (its heat, description, chase clip and every paper about it) is one breach: $2,500 taken back after the payment, mood −10',
+    `${s.c14} ${s.spm} ${paidC} ${s.cash} ${JSON.stringify(hs.map(h => h.tag))}`);
+  k6.pressWeekend({done: 1, band: 'pts', p: 6});
+  ok(s.c14 === 1, 'more papers on the same event are not another breach', String(s.c14));
+  s.cash = 5000;
+  s.heat = 45; s.spm = 60;
+  K.offers = 0; s.band = null; t.fxDo(null, {band: {lo: 5, hi: 8, moto: 2, fee: 10000}}); k6.bandJudge('obvious');
+  ok(s.c14 === 2 && !s.spon.vos && s.debt.vos === 15000 - (5000 - 2000) && t.whenOk(null, {flag: 'tr_vos_out'}),
+    'a second event (a reviewed throw) ends the deal and claws back the signing into debt.vos', `${s.c14} ${s.cash} ${s.debt.vos}`);
+  s.debt.vos = 0; s.band = null; s.heat = 0; s.qhold = 0; quiet();
+
+  // 3. The cards.
+  const bag = k6.runRow('hav_r_bag');
+  s.cards = ['hav_card_walk', 'hav_card_hose', 'mia_card_x', 'dab_card_y'];
+  const c0 = k6.runCards(bag), c1 = k6.runCards({id: 'mia_r_x', cards: true}), c2 = k6.runCards({id: 'pat_r_x', cards: true}), c3 = k6.runCards({id: 'mia_r_y'});
+  t.fxDo(null, {side: 'brito'}); const c4 = k6.runCards(bag);
+  ok(c0 === 1 && c1 === 1 && c2 === 0 && c3 === 0 && c4 === 2 && t.whenOk(null, {flag: 'tr_side_brito', side: 'brito'}),
+    'hav_card_ cards only on hav_r_bag, hose only with the Brito or Kerr sting; other cards only on their own pack\'s cards:true runs', [c0, c1, c2, c3, c4].join());
+  s.cards = [];
+  // 19. tr_gone: the bag run made with no side.
+  s.side = 'none'; delete s.f.tr_gone;
+  k6.runEnd(bag, {how: 'made', cargo: 100}); U.choose(); quiet();
+  const gone1 = t.whenOk(null, {flag: 'tr_gone'});
+  s.side = 'boyd'; delete s.f.tr_gone; k6.runEnd(bag, {how: 'lost'}); U.choose(); quiet();
+  ok(gone1 && !t.whenOk(null, {flag: 'tr_gone'}), 'tr_gone: hav_r_bag made or lost with side none, not with a side');
+  // 18. Side default at the end of R7.
+  s.side = null; delete s.f.tr_side_default;
+  for (const f of k6.LEG6) f({id: 'R7', c: 'tob'}, {id: 'R8', c: 'mia', kind: 'race'});
+  ok(s.side === 'default' && t.whenOk(null, {flag: 'tr_side_default', side: 'default'}) && !t.whenOk(null, {side: 'boyd'}),
+    'R7 ends with no side: side "default" and tr_side_default (not boyd)', String(s.side));
+  s.side = null; quiet(); s.heat = 0; s.case = 0;
+
+  // 4, 5, 23. Pinched: the spare, the pinched condition, tr_pinched_once.
+  delete s.f.tr_pinched_once; s.edge = []; t.fxDo(null, {flag: 'mia_spare_bought'}); s.cash = 50000;
+  s.pend.push('pinch'); t.render();
+  ok(/Pinched/.test(U.title()) && t.whenOk(null, {pinched: true, flag: 'tr_pinched_once'}) && !s.edge.some(e => e.src === 'impound'),
+    'Pinched: pinched holds, tr_pinched_once set, and with the spare no −0.01', JSON.stringify(s.edge));
+  U.choose(/Lionel/);
+  ok(t.whenOk(null, {pinched: false, flag: 'tr_pinched_once'}), 'out with Lionel: pinched clears, tr_pinched_once stays');
+  quiet(); t.fxDo(null, {unflag: 'mia_spare_bought'}); s.impound = 0; s.edge = [];
+  // "Do the time" runs the day's decay for each day served.
+  s.heat = 30; const dn0 = s.dn; s.pend.push('pinch'); t.render(); U.choose(/Do the time/);
+  ok(s.dn === dn0 + 3 && s.heat === 21 && !s.pinched, 'doing the time: three days, each with its heat decay', `${s.dn - dn0} ${s.heat}`);
+  quiet(); s.impound = 0; s.edge = []; s.heat = 0;
+  // Away decay during a gap.
+  s.heat = 30; s.trip = {st: 'gap'}; k6.serve(1); const hg = s.heat; s.trip = null; s.heat = 30; k6.serve(1);
+  ok(hg === 28 && s.heat === 27, 'heat decays at the away rate during a gap, the Miami rate at home', `${hg} ${s.heat}`);
+  s.heat = 0;
+
+  // 6. The prologue flash runs do not set mia_run_any.
+  PK.mia.runs.push({id: 'mia_r_flash', kind: 'drop', site: 'lagoon', night: true, pay: [0, 0]}, {id: 'mia_r_flashr', kind: 'chase', site: 'lagoon', night: true});
+  delete s.f.mia_run_any;
+  k6.runEnd(k6.runRow('mia_r_flash'), {how: 'made'}); U.choose(); quiet(); k6.runEnd(k6.runRow('mia_r_flashr'), {how: 'lost'}); U.choose(); quiet();
+  ok(!t.whenOk(null, {flag: 'mia_run_any'}), 'the L0 flash runs leave mia_run_any unset');
+  // 7. livery, perleg, the inlet.
+  PK.mia.runs.push({id: 'k6_liv', kind: 'drop', site: 'lagoon', night: true, pay: [1000, 1000], perleg: 1, livery: {hull: '#141518', trim: '#1c1e21', blank: true}});
+  let got = null; w.HS.open = cfg => { got = cfg; cfg.done({kind: 'run', ok: true, how: 'made', cargo: 50}); };
+  s.debt.boyd = 100; K.rl = {}; K.rr = {};
+  const before = k6.offerRows().some(x => x.id === 'k6_liv');
+  s.heat = 85; k6.runStart('k6_liv'); quiet();
+  const after = k6.offerRows().some(x => x.id === 'k6_liv');
+  ok(got && got.livery && got.livery.hull === '#141518' && got.run.livery.hull === '#141518' && got.run.inlet === 'closed' && before && !after,
+    "a row's livery reaches HS.open; perleg caps the row a leg; the inlet closed at 4+ bars is passed to the run", JSON.stringify(got && got.run) + ` ${before} ${after}`);
+  quiet(); s.heat = 0; s.debt.boyd = 0; delete w.HS.report;
+
+  // Minor: a negative cash effect goes on credit; FX.press falls back to the band pool; crash clip and marked passes.
+  s.cash = 100; s.credit = 0; t.fxDo(null, {cash: -300});
+  ok(s.cash === 0 && s.credit === 200, 'a negative cash effect puts the shortfall on credit', `${s.cash} ${s.credit}`);
+  s.res[s.leg] = {band: 'win'}; s.press = []; t.fxDo(null, {press: 'raid'});
+  ok(s.press[0] && s.press[0].tag === 'win', 'press with a tag no pool has falls back to the band pool', JSON.stringify(s.press[0]));
+  delete s.res[s.leg];
+  s.clip = null; s.fol = 0; k6.weekend6({done: 1, band: 'dnf', crash: 1, mpass: 2});
+  ok(s.clip && s.clip.g === 2000 && s.fol === 2000, 'a crash makes a +2,000 clip; each marked-rival pass +1,500', `${JSON.stringify(s.clip)} ${s.fol}`);
+  s.clip = null; quiet();
+  const wn = t.T().rules.music.window; t.T().rules.music.window = 50; s.sk.flow = 0; s.mood = 60;
+  const tw = k6.tapWin({}); t.T().rules.music.window = wn;
+  ok(tw === 50, 'the tap window reads rules.music.window', String(tw));
+
+  // 22. ruined.
+  s.cash = 1000; s.dirty = 0; s.credit = 0; s.bay7Due = 0; s.debt.boyd = 0; s.debt.vos = 0; s.skiSold = 0; s.bay7Lost = 0; K.ruinDone = 0;
+  k6.ruinJudge(); const r0 = t.whenOk(null, {ruined: false});
+  K.ruinDone = 0; s.cash = 0; s.bay7Due = 30000;
+  k6.ruinJudge();
+  ok(r0 && s.skiSold && s.bay7Lost && t.whenOk(null, {ruined: true}), 'ruined: the ski sold and, with Bay 7 still owed, Bay 7 lost; not when solvent', `${s.skiSold} ${s.bay7Lost} ${s.bay7Due}`);
+  s.skiSold = 0; s.bay7Lost = 0; s.bay7Due = 0; s.cash = 0;
 }
 
 ok(!errors.length, 'no page errors', errors.join(' | '));

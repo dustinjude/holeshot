@@ -252,6 +252,9 @@ ok(!!t.S.f.kel_zz_saw, 'a part\'s own fx apply when it plays');
 ok(t.S.bt.noa_recuse != null && t.S.bt.zz_part != null && t.S.bt.zz_nopart == null && t.S.bt.vela_meet != null, 'the host and its played parts are marked seen together');
 
 // ---------- the resolution, with a text variant ----------
+// A part whose in names the catch-all (kel_res_any) joins whichever member plays (here kel_res_pod).
+t.LN.zed.beats.push({id: 'zz_respart', in: 'kel_res_any', scene: [{bg: 'yard', who: [], cap: 'Zed watches the result.'}]});
+t.packAdd('zz', {people: {}, lines: {zed: t.LN.zed}});
 t.S.res.R1 = {done: 1, band: 'pod', p: 3, ahead: ['vela'], behind: []};
 while (!(where(t) === 'R1 wd7 e' && U.open() && /podium/i.test(U.body()))) {
   if (process.env.KDEBUG) console.log('step', where(t), U.title(), U.labels().join('|'));
@@ -259,6 +262,8 @@ while (!(where(t) === 'R1 wd7 e' && U.open() && /podium/i.test(U.body()))) {
   if (t.S.dn > 30 || ++guard > 400) { console.log('loop stopped at', where(t), U.title(), U.labels().join('|')); break; }
 }
 ok(t.S.bt.kel_res_pod == null && /Vela is not cheering/.test(U.body()), 'R1 wd7 Evening plays kel_res_pod with its "ahead of Vela" variant', where(t) + ' ' + U.body());
+U.toEnd();
+ok(/Zed watches the result/.test(U.body()), 'a part whose in names the catch-all plays inside the member that plays', U.body());
 U.choose();
 ok(t.S.bt.kel_res_pod != null && t.S.bt.kel_res_any != null, 'the rest of the group is marked seen');
 
@@ -374,6 +379,23 @@ ok(JSON.stringify(S) !== before && t.whenOk('noa', {trav: true, rom: 2, ult: 'u1
     'a cue chain plays back to back in the same slot, its part included, ending on the End of the Dock, then the beat\'s own ending', seen.join(' | ') + ` ${at0} ${doneAt} ${t.now()}`);
   ok(between && t.S.bt.zz_c2 != null && t.S.bt.enddock != null, 'nothing waiting in the queue played in between');
   t.S.pend = t.S.pend.filter(e => e !== 'recap' && e !== 'call:marin_call_r1');
+  while (U.open()) U.choose();
+}
+// The End of the Dock stand-in (until epi.js): with nobody waiting, the first alone beat whose when holds plays, and its fx.
+{
+  while (U.open()) U.choose();
+  const epi0 = t.PK.epi;
+  t.packAdd('epi', {people: (epi0 && epi0.people) || {}, endings: {dock: [{bg: 'yard', who: [], cap: 'The dock.'}],
+    wait: {scene: [{bg: 'yard', who: [], cap: 'Someone waits.'}], ch: [{t: 'Walk out', walk: true}, {t: 'Turn back', turn: true}]},
+    alone: [{id: 'zz_al1', when: {flag: 'zz_never'}, scene: [{bg: 'yard', who: [], cap: 'Never.'}]}, {id: 'zz_al2', scene: [{bg: 'yard', who: [], cap: 'Just the lake.'}], fx: {flag: 'kel_zz_alone'}}]}});
+  delete t.S.bt.enddock;
+  for (const k in t.S.pp) if (t.S.pp[k].st) t.S.pp[k].st = 0;
+  let fin = 0; t.HOOK.enddock(() => { fin = 1; });
+  const caps = [];
+  for (let g = 0; g < 6 && U.open(); g++) { U.toEnd(); caps.push(U.body()); U.choose(); }
+  ok(fin && caps.some(c => /Just the lake/.test(c)) && !caps.some(c => /Never|Someone waits/.test(c)) && !!t.S.f.kel_zz_alone,
+    'the End of the Dock with nobody waiting: the dock frame, then the alone beat whose when holds (the last), and its fx', caps.join(' | '));
+  if (epi0) t.packAdd('epi', epi0); else delete t.PK.epi;
   while (U.open()) U.choose();
 }
 // Nested parts (one level): a part's own live parts play straight after it, inside the host's scene; a nested part never

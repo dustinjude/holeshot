@@ -516,6 +516,33 @@ quiet(() => { t.fxDo('marin', {secret: ['*', 20, 'love']}); t.fxDo('marin', {lea
 ok(t.whenOk(null, {flag: 'mia_vale_breach'}), 'so is a love secret with another ♥ leaking in public');
 S().pend = [];
 
+// ---------- the fix round: rory_lit, leak:"heaviest", nour_benched, the follow gate ----------
+{
+  const s = S(), clone = o => JSON.parse(JSON.stringify(o));
+  for (const k of ['rory', 'nour']) { P[k] = Object.assign({}, P.marin, {n: k}); s.pp[k] = clone(s.pp.marin); }
+  s.adr = 0; s.pp.rory.sp = 0; s.pp.rory.st = 0; delete s.f.rory_lit;
+  t.fxDo('rory', {sp: 10}); const half = s.pp.rory.sp;
+  t.fxDo(null, {flag: 'rory_lit'}); t.fxDo('rory', {sp: 10});
+  ok(half === 5 && s.pp.rory.sp === 15, "Rory's spark is halved until the flag rory_lit (set without the beat playing)", `${half} ${s.pp.rory.sp}`);
+  quiet(() => {
+    s.sec = [{k: 'marin', o: '*', w: 10, kind: 'love', src: []}, {k: 'vela', o: '*', w: 30, kind: 'love', src: []}, {k: 'cruz', o: '*', w: 90, kind: 'crime', src: []}];
+    t.fxDo(null, {leak: 'heaviest'});
+  });
+  ok(s.sec[1].out && !s.sec[0].out && !s.sec[2].out, 'leak:"heaviest" exposes the heaviest open love secret about anyone', JSON.stringify(s.sec.map(x => x.out || 0)));
+  const nx = t.T().legs.findIndex((g, j) => j > s.li && g.kind === 'race');
+  quiet(() => { delete s.f.nour_benched; s.sec = [{k: 'nour', o: '*', w: 10, kind: 'love', src: []}]; t.fxDo('nour', {leak: true}); });
+  const set = t.whenOk(null, {flag: 'nour_benched'}), hook = t.SLOT_HOOKS.find(h => h.name === 'nbench');
+  const li0 = s.li; s.li = nx; hook.f(); const kept = t.whenOk(null, {flag: 'nour_benched'}); s.li = nx + 1; hook.f(); s.li = li0;
+  ok(nx > 0 && set && kept && !t.whenOk(null, {flag: 'nour_benched'}), 'a love secret with Nour leaking sets nour_benched, held through the following round, cleared after it', `${nx} ${set} ${kept}`);
+  const leg0 = s.leg; s.leg = 'R9';
+  quiet(() => { s.sec = [{k: 'nour', o: '*', w: 10, kind: 'love', src: []}]; t.fxDo('nour', {leak: true}); });
+  s.leg = leg0;
+  ok(!t.whenOk(null, {flag: 'nour_benched'}), 'nour_benched is never set at R9');
+  s.sec = []; s.pp.marin.b = 0; s.pp.marin.sp = 0;
+  ok(k3.gateOk('marin', 'follow'), 'the follow gate has no engine threshold (the choice\'s need and when decide)');
+  delete P.rory; delete P.nour; delete s.pp.rory; delete s.pp.nour; S().pend = [];
+}
+
 // ---------- the people card ----------
 const card = k3.personCard('marin');
 ok(card && card.n === 'Marin' && card.cast === 'm' && typeof card.tell === 'string' && card.rom === true, 'a person at a glance for the People tab', JSON.stringify(card));

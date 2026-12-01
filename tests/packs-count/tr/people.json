@@ -345,6 +345,7 @@
   }
  },
  "rory": {
+  "refs": {"m": ["refs/rory-face.jpg", "refs/rory-34.jpg"]},
   "n": "Rory",
   "full": "Rory Quintero",
   "age": 34,

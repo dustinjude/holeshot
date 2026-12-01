@@ -18,7 +18,7 @@ const K6DEF={
   costs:{bay7:950,living:200,entry:450,share:0.15,respray:1800,lawyer:[3000,12000],bail:[10000,50000],studio:250},
   money:{seize:20000,spendHeat:10,debt:{interest:0.1,from:"R2"},ronny:500,
     wash:{cap:10000,yoyi:{cut:0.2,bond:50,k:"yoyi"},bay7:{cut:0.25,heat:3,case:2,k:"yanet"},vos:{cut:0.1,caseOnFall:5,k:"vos",fall:"R7"}},
-    roof:{cost:18000,due:"2027-09-01",quote:"L4"}},
+    roof:{cost:18000,due:"2027-09-01",quote:"L4"},ruin:{sale:0.6}},
   bet:{stake:10000,odds:{top3:[1.2,3],win:[2,12]},cap:40000},
   band:{fee:[10000,40000],miss:1.5,lap:0.06,places:2,fine:2000,spm:-15,max:4},
   heat:{bars:[20,40,60,80,95],decay:{miami:3,miami3:1,away:2},night:10,day:20,shake:4,clip:12,review:15,spend:10,fight:5,lawyer:-20,
@@ -44,8 +44,13 @@ const RK=k=>merge(K6DEF[k],((T&&T.rules)||{})[k]);
 // share, warrants, raids, run counts, the weekends already booked, sponsor state, streams and the feed.
 const K6=()=>S.k6||(S.k6={leg:S.leg,offers:0,wash:{},rory:0,vosW:0,warrant:0,raided:{},rl:{},rn:-1,wk:{},cond:{},led:[],
   tiers:{},wd:{},boost:1,withhold:"",brito:{},streams:[]});
-// Something every K6 file wants to note on the current leg's record of conduct (the press reads it).
-const conduct=tag=>{const c=K6().cond,a=c[S.leg]||(c[S.leg]=[]);if(!a.includes(tag))a.push(tag)};
+// Something every K6 file wants to note on the current leg's record of conduct (the press reads it). Each tag remembers
+// the event that earned it (K6().evNow while one is being booked: a run, an arrest, a reviewed throw), so a headline about
+// it is the same scandal for clause 14, not a new one.
+const conduct=tag=>{const k=K6(),c=k.cond,a=c[S.leg]||(c[S.leg]=[]);if(!a.includes(tag))a.push(tag);
+  if(k.evNow){const e=k.cev||(k.cev={}),x=e[S.leg]||(e[S.leg]={});x[tag]=k.evNow}};
+// Books one event: everything it does (heat, tags, the description) carries its key.
+function asEvent(key,fn){const k=K6(),o=k.evNow;k.evNow=key;try{return fn()}finally{k.evNow=o}}
 const mled=(what,n)=>{const l=K6().led;l.unshift({d:S.dn,w:what,n:Math.round(n)});l.length=Math.min(l.length,30)};
 
 // ---------- the leg change ----------
@@ -92,7 +97,7 @@ function purse(n,what){
   earn(n-share,what||"purse");return n-share;
 }
 HOOK.purse=(n,what)=>purse(n,what);
-FX.cash=v=>{if(v>0)earn(v,"cash");else S.cash=Math.max(0,S.cash+v)};
+FX.cash=v=>{if(v>0)earn(v,"cash");else pay(-v,"cash")};
 
 // ---------- dirty money ----------
 FX.dirty=v=>{S.dirty=Math.max(0,Math.round(S.dirty+v));if(v>0)mled("dirty",v)};
@@ -107,6 +112,8 @@ function spendDirty(n,seen){
 function seize(){const cap=RK("money").seize,x=Math.max(0,S.dirty-cap);if(x){S.dirty-=x;log("They count the bag and keep "+$$(x)+".")}return x}
 
 // ---------- the book ----------
+// The payout is stake × odds, the stake included (what the book hands back on a win, tech 2.2: "the payout (stake × odds,
+// dirty) never exceeds cap"), so 3 to 1 on $10,000 returns $30,000.
 // Where the book expects you to finish: the mean of your last three weekend overall places, else your standings place,
 // else mid-field. The odds run linearly from odds[on][0] at 1st to odds[on][1] at 12th.
 function expPlace(){
@@ -140,28 +147,34 @@ FX.band=v=>{
   S.band=Object.assign({},v,{fee:cl(Math.round((v&&v.fee)||F[0]),F[0],F[1]),leg:S.leg,dn:S.dn,verdict:null});
 };
 // The verdict on a band from the moto (GDD 6.5). m: {p, rv:{camille:n}, last, avg, lost, inc}: your place, the rivals'
-// places, your last lap and average lap, places lost on the last lap, and whether an incident was logged. Clean if the
-// place (yours, or the rival's with vs) is in the band, the last lap within 6% of the average and no more than two places
-// lost on the last lap without an incident; too obvious otherwise; outside if it missed; the double-cross if you won when
-// paid to lose.
+// places, your last lap and average lap, places lost on the last lap, and whether an incident was logged. A band is
+// landed when the place is in it: yours ({lo, hi}), the rival's ({vs, lo, hi}), or, for a relative band ({behind:
+// "camille"}), yours behind that rival's. Landed, it is clean only if the last lap is within rules.band.lap (6%) of the
+// average and no more than rules.band.places (2) were lost on the last lap without an incident, else too obvious, for
+// every kind of band. Missed, it is outside; a win when you were paid to finish lower (or behind) is the double-cross.
 function throwVerdict(m,b=S.band){
   if(!b||!m)return null;const R=RK("band");
-  const at=b.vs?(m.rv||{})[b.vs]:m.p;
-  if(!b.vs&&m.p===1&&b.lo>1)return "dx";
-  if(at==null||at<b.lo||at>b.hi)return "outside";
-  if(b.vs)return "ok";
+  if(!b.vs&&m.p===1&&(b.behind||b.lo>1))return "dx";
+  let landed;
+  if(b.behind){const x=(m.rv||{})[b.behind];landed=x!=null&&m.p!=null&&m.p>x}
+  else{const at=b.vs?(m.rv||{})[b.vs]:m.p;landed=at!=null&&at>=b.lo&&at<=b.hi}
+  if(!landed)return "outside";
   const slow=m.last&&m.avg&&m.last>m.avg*(1+R.lap),dropped=(m.lost||0)>R.places&&!m.inc;
   return slow||dropped?"obvious":"ok";
 }
 // Judging the open band: the money, the consequences, then the band's own fx for that verdict.
 function bandJudge(verdict){
   const b=S.band;if(!b||b.verdict)return;b.verdict=verdict;const R=RK("band");
+  asEvent("band:"+b.leg+":"+b.dn,()=>bandMoney(b,verdict,R));
+  fxDo(null,b[{ok:"ok",obvious:"review",outside:"out",dx:"cross"}[verdict]]);
+}
+function bandMoney(b,verdict,R){
   if(verdict==="ok"||verdict==="obvious"){S.dirty+=b.fee;log("Boyd's envelope: "+$$(b.fee)+".");conduct("throw")}
   if(verdict==="obvious"){pay(R.fine,"stewards' fine");FX.spm(R.spm);caseAdd(RK("case").review);crime(RK("heat").review);S.qhold=1;
-    conduct("throwreview");sponsorBreach("review")}
+    conduct("throwreview");sponsorBreach("review",K6().evNow)}
   if(verdict==="outside"){FX.debt({boyd:Math.round(b.fee*R.miss)});log("Outside the band. Boyd wants "+$$(b.fee*R.miss)+".")}
-  if(verdict==="dx"){FX.fol(RK("fame").win);flagSet("tr_boyd_cross");log("You won when you were paid to lose. Boyd will answer, off the water.")}
-  fxDo(null,b[{ok:"ok",obvious:"review",outside:"out",dx:"cross"}[verdict]]);
+  // The double-cross doubles that win's followers: added now if the weekend is booked, else when it is.
+  if(verdict==="dx"){const g=K6().wkFol&&K6().wkFol[b.leg];if(g!=null)FX.fol(g);else K6().dx=b.leg;flagSet("tr_boyd_cross");log("You won when you were paid to lose. Boyd will answer, off the water.")}
 }
 HOOK.bandJudge=v=>bandJudge(v);HOOK.throwVerdict=(m,b)=>throwVerdict(m,b);
 
@@ -197,6 +210,23 @@ LEG6.push((from,g)=>{
   if(g&&S.debt.boyd>0&&legIdx(g.id)>=legIdx(D.from)&&legIdx(D.from)>=0){const i=Math.round(S.debt.boyd*D.interest);S.debt.boyd+=i;log("Boyd's interest: "+$$(i)+".")}
   if(flagOn("mia_ronny_paid"))pay(RK("money").ronny,"ronny");
 });
+
+// ---------- ruin ----------
+// GDD 10's money ending: ruined is the ski sold or Bay 7 lost. Judged once, when the epilogue leg arrives: if everything
+// owed is more than clean money and the bag, the ski is sold (rules.money.ruin.sale × the ski's value, to what is owed),
+// and if Bay 7's rent or the credit is still unpaid after that, Bay 7 goes. S.skiSold and S.bay7Lost hold the day; the
+// ruined condition reads them, so a beat can also set them (sold:"ski" or sold:"bay7").
+function ruinJudge(){
+  const k=K6();if(k.ruinDone)return;k.ruinDone=S.dn;
+  if(bank().net>=0)return;
+  const v=Math.round(((RK("start")||{}).ski||38000)*RK("money").ruin.sale);
+  S.skiSold=S.dn;earn(v,"the ski, sold");log("The ski is sold for "+$$(v)+".");
+  if((S.bay7Due||0)>0||(S.credit||0)>0){S.bay7Lost=S.dn;log("Bay 7 goes.")}
+}
+LEG6.push((from,g)=>{if(g&&g.kind==="epi")ruinJudge()});
+const ruined=()=>!!(S.skiSold||S.bay7Lost);
+WHEN.ruined=v=>ruined()===!!v;
+FX.sold=v=>{if(v==="ski")S.skiSold=S.skiSold||S.dn;else if(v==="bay7")S.bay7Lost=S.bay7Lost||S.dn};
 
 // ---------- the roof ----------
 // $n toward Chela's roof from clean money, or {n, from}: someone else's money, credited without touching yours (Vale's

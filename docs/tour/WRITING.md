@@ -348,9 +348,9 @@ Every ♥ role has two castings, a man and a woman, with one name, one history a
 - One-casting people use ordinary pronouns and have `g` in `people.json`. A pronoun token on them is refused.
 - Endearments for the player never gender them: no mijo, mija, papi, mami, chico, chica, bro, sis. Use corazón, mi vida, cariño, "kid" (Hap and Chela only), "boss", the plate number.
 
-### 4.3 `refs` (Nour and Vale only)
+### 4.3 `refs` (renders from Dustin's 3D models)
 
-Two woman castings are made from Dustin's 3D models. Their `people.json` entries carry `refs`: paths relative to `src/tour/`, used for the **woman casting's anchor portrait only**. Every file must exist under `src/tour/refs/` (`REFS`). Both list the face and three-quarter renders only: Nour (C2) `"refs": ["refs/nour-face.jpg", "refs/nour-34.jpg"]`, Vale (C3) `"refs": ["refs/vale-face.jpg", "refs/vale-34.jpg"]`. The full-body render stays in the folder unsent (tech §2.4); a `-body.` render in `refs` is refused (`REFS`). `wear` dresses them. Nobody else has `refs`. Their man castings are made from text.
+Two woman castings are made from Dustin's 3D models. Their `people.json` entries carry `refs`: paths relative to `src/tour/`, used for the **woman casting's anchor portrait only**. Every file must exist under `src/tour/refs/` (`REFS`). Both list the face and three-quarter renders only: Nour (C2) `"refs": ["refs/nour-face.jpg", "refs/nour-34.jpg"]`, Vale (C3) `"refs": ["refs/vale-face.jpg", "refs/vale-34.jpg"]`. The full-body render stays in the folder unsent (tech §2.4); a `-body.` render in `refs` is refused (`REFS`). `wear` dresses them. Their man castings are made from text. Added 1 Dec 2026: a plain list is the **designed** casting's (or the only casting's); key it by casting to say which: `"refs": {"m": ["refs/rory-face.jpg", "refs/rory-34.jpg"]}` (Rory, Yoyi), `{"w": [...]}` (Lux, even though her design is a man). Keys are only `m` or `w`, only for castings the person has, at most 3 files each.
 
 ---
 
@@ -378,6 +378,12 @@ A tour person (`tour:true`; Nour first) may have `seam` in their lines file: tex
 - `rform: {"camille": {"top": 0.01}}` or `{"camille": {"turn": -0.02}}`: the rival's form for the next race only, one axis per key (`top`, `turn`, `launch`), clamped with the rest at 0.02 summed. Two choices, two `rform`s (helped: +0.01; kept secret: -0.02).
 - An opening beat about one person (`mia/lines/open.json`, `ev:"open"`, `k:"nico"`) may take that person's id (`nico_dawn`, `rory_sheet`) and counts as their bible beat.
 - Shows: a town's `city.json` (and `mia/city.json`) may carry `"shows": {"kel_strand_fire": {"label": "Play by the fires on the strand", "at": "strand", "pay": [200, 900], "window": 180, "wmod": [{"when": {"mrep": 20}, "ms": 40}], "great": {...}, "ok": {...}, "miss": {...}}}`. The id takes your pack's code, `at` is one of your places, `pay` is whole dollars (low, high), `window` and `wmod` are optional, and the three grades are fx (no `heat`, `bet` and the like in a `crime:false` town). The label is a line: 90 characters at most, English or your checked list. `{"show": "kel_strand_fire"}` in any fx plays it.
+- Added 1 Dec 2026 (the fix round): `leak: "heaviest"` exposes the heaviest open love secret about anyone. `ruined: true` reads the money ending (ski sold or Bay 7 lost); `sold: "ski" | "bay7"` sets it. `side` takes the short ids `brito`, `kerr`, `boyd`, `teo`, `none` (and, as a condition, `default`: R7 ended with none picked); picking one also sets `tr_side_<id>`; `tr_gone`, `tr_pinched_once` and `tr_side_default` are engine flags you read, never set. A throw band may be relative: `{"moto": 2, "behind": "camille", "fee": 20000}`.
+- More than 4 written choices are allowed (up to 8) when their `need`s mean at most 3 can show together (e.g. pairs on `flag`/`noflag`).
+- A seam `press` question may carry `"v": [{"when": {...}, "say": [["nour", "…"]]}]`: the first whose `when` holds replaces `say`.
+- A schedule row's rule may carry `"wear": "night"` (an outfit in that person's `wear`): only that row's kit is dressed in it.
+- `tr/endings.json` `wait` (`{scene, ch}`, each choice exactly one of `"walk": true`, `"turn": true`, `"alone": true`) and `alone` (beats, first passing `when` wins, the last has none): no ♥, kiss or night there. `noche`, `next`, `wait` and `alone` may name anyone.
+- Tour shows for the tr writer: `{"show": "tr_lux_show"}` (opening for Lux) and `{"show": "tr_lux_stage"}` (Lux's stage) are in `tour.json` `rules.music.shows`.
 - Strong language (decisions 7) is on `tour.json` `en`: shit, fuck, asshole and their forms, bastard, goddamn, damn, hell, piss.
 
 ## 5. The content line

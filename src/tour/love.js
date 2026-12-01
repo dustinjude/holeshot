@@ -46,12 +46,13 @@ function stateTick(k){
 }
 
 // ---------- the meters ----------
-// Spark: ×1.5 inside the adrenaline window; Rory's gains halved until rory_lit has played; never under 25 when all in; a
+// Spark: ×1.5 inside the adrenaline window; Rory's gains halved until the flag rory_lit is set (the beat sets it, and so
+// does rory_hold without playing it); never under 25 when all in; a
 // fall marks "Cooling". Nobody young or shielded from romance has spark at all.
 function spAdd(k,v){
   const p=S.pp[k];if(!p||!P[k]||!v||youngK(k)||shieldK(k,"romance"))return;
   const R=LR();let d=v;
-  if(d>0){if(S.adr>0)d*=(R.adr&&R.adr.x)||1.5;if(k==="rory"&&S.bt.rory_lit==null)d*=.5;if(d>=4)p.lastNew=S.dn}
+  if(d>0){if(S.adr>0)d*=(R.adr&&R.adr.x)||1.5;if(k==="rory"&&!flagOn("rory_lit"))d*=.5;if(d>=4)p.lastNew=S.dn}
   else p.cool=S.dn;
   p.sp=cl(p.sp+d);if(p.st===5)p.sp=Math.max(p.sp,R.floor5);
   stateTick(k);
@@ -104,7 +105,9 @@ function gateOk(k,name){
     case "talk":return b>=g(G.talk)[0]&&t>=g(G.talk)[1]&&sp>=g(G.talk)[2]&&p.dv.length>=(g(G.talk)[3]||3);
     case "keys":return st===3&&b>=g(G.keys)[0]&&t>=g(G.keys)[1]&&p.togR!=null&&rnd()-p.togR>=(g(G.keys)[2]||2)&&(p.homes||0)>=1;
     case "fling":return legIn("road")&&sp>=g(G.fling)[0]&&b>=g(G.fling)[1];
-    case "follow":return b>=g(G.follow)[0]&&sp>=g(G.follow)[1];
+    // Following you on the road has no engine threshold: a town week cannot reach bond 50, so the choice's own need and
+    // when decide (heartOkK still refuses the young and the town's limits).
+    case "follow":return true;
   }
   return true;
 }
@@ -157,9 +160,21 @@ FX.secret=(v,k)=>{
 // work is over.
 let CHOSEN=null;
 HOOK.chosen=(k,c)=>{CHOSEN={k,night:choiceKind(c||{})==="night"};queueMicrotask(()=>{CHOSEN=null})};
-// A written exposure plays now. It counts as public (a post, a broadcast, a photo) for Vale's contract.
-FX.leak=(v,k)=>{const i=v==="told"?S.toldi:S.sec.findIndex(s=>s.k===k&&!s.out);if(i!=null&&i>=0&&S.sec[i])leakNow(i,"written")};
-function leakNow(i,via){const s=S.sec[i];s.out=1;s.via=via;s.lday=S.dn;pq("leak:"+i);valeLeak(s)}
+// A written exposure plays now. It counts as public (a post, a broadcast, a photo) for Vale's contract. leak:"told" is the
+// secret told recorded; leak:"heaviest" the heaviest open love secret about anyone; anything else, the scene person's.
+function heaviestI(){let i=-1;S.sec.forEach((s,j)=>{if(s.kind==="love"&&!s.out&&!s.done&&(i<0||s.w>S.sec[i].w))i=j});return i}
+FX.leak=(v,k)=>{const i=v==="told"?S.toldi:v==="heaviest"?heaviestI():S.sec.findIndex(s=>s.k===k&&!s.out);if(i!=null&&i>=0&&S.sec[i])leakNow(i,"written")};
+function leakNow(i,via){const s=S.sec[i];s.out=1;s.via=via;s.lday=S.dn;pq("leak:"+i);valeLeak(s);nourBench(s)}
+// nour_benched: a love secret involving Nour gets out, so the broadcast stands her down for the following round (a stand-in
+// host, K5). Set at any leg but R9, it is cleared on reaching the leg after the next race leg; S.nbench is where it was set.
+function nourBench(s){
+  if(s.kind!=="love"||s.k!=="nour"||S.leg==="R9")return;
+  S.nbench=S.li;flagSet("nour_benched");
+}
+slotHook(5.05,"nbench",()=>{
+  if(S.nbench==null)return;const nx=legs().findIndex((g,j)=>j>S.nbench&&g.kind==="race");
+  if(nx<0||S.li>nx){S.nbench=null;delete S.f.nour_benched}
+});
 // Confessing to k (romance brief 6.5): every open secret kept from k is told, at the confession's price.
 FX.reveal=(v,k)=>{
   if(!P[k])return;const own=S.sec.filter(s=>!s.done&&s.k!==k&&(s.o===k||s.o==="*"));
