@@ -2653,8 +2653,9 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.4; vC=aC; gl_
    g.setAttribute('aS',new T3.BufferAttribute(G.ps,1).setUsage(T3.DynamicDrawUsage));
    g.setAttribute('aA',new T3.BufferAttribute(G.pa,1).setUsage(T3.DynamicDrawUsage));
    G.spray=new T3.Points(g,new T3.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,
+     // spray close to the camera thins out and is capped in size, so it can't white out the screen
      vertexShader:`attribute float aS,aA; uniform float uPx; varying float vA;
-void main(){vec4 mv=viewMatrix*vec4(position,1.); vA=aA; gl_PointSize=aS*uPx/max(1.,-mv.z); gl_Position=projectionMatrix*mv;}`,
+void main(){vec4 mv=viewMatrix*vec4(position,1.); float d=max(1.,-mv.z), ps=aS*uPx/d; vA=aA*clamp(.093*d/aS,.25,1.); gl_PointSize=min(ps,uPx*.22); gl_Position=projectionMatrix*mv;}`,
      fragmentShader:`varying float vA; void main(){float r=length(gl_PointCoord-.5); gl_FragColor=vec4(.96,.985,1.,vA*smoothstep(.5,.12,r));}`}));
    G.spray.frustumCulled=false; G.spray.renderOrder=3; G.scene.add(G.spray);}
   // the finish banner's checkers
@@ -3080,6 +3081,15 @@ function g3SkiGeo(s){
 // The rider is a jointed figure. Hips ride the seat, boots stay in the footwells and gloves stay on the grips;
 // knees and elbows are worked out from those each frame, so the body can stand, lean and steer.
 const RIG={hip:[-4,9.9],sh:[4.4,5.1,2.95],neck:[4.95,6.05],hj:[0,-.35,1.45],ua:3.2,fa:3,th:5.3,sn:4.7};
+// How a ski heels over in a turn, all drawing only (the physics never sees it).
+// BANK is how far the hull rolls, in radians, per unit of lean: the one knob for how laid over a turn looks (.5 to .8).
+// BANK_MAX is the most the hull may roll from lean and waves together, in radians (.6 is about 34 degrees).
+// BANK_LIFT raises the hull by that share of its beam times the sine of its roll, so the inside rail sits on the water
+// instead of sinking through it and showing as loose pieces of hull beside the ski.
+// LEAN_IN is the rider's own roll relative to the hull; the banked hull already carries most of the lean, and more than
+// this pulls the outside glove off its grip.
+// HIP_IN is how far the hips slide to the inside of a turn; more than about 1.6 also pulls the outside glove off its grip.
+const BANK=.6, BANK_MAX=.6, BANK_LIFT=.3, LEAN_IN=.2, HIP_IN=1.6;
 function g3RiderGeo(s){
   const jersey=C3(s.hull), vest=C3(s.trim), lid=lum(s.trim)<.25?C3('#f2f5f3'):vest, blk=C3('#0b1013'), dk=C3('#1b2227'), pants=C3('#20282e'), skin=C3('#2a3238');
   // torso: ovals strung along the spine, fuller in the chest, under a vest with dark side panels
@@ -3115,8 +3125,8 @@ function g3Pose(s,sq,near){
   // hips come up off the seat in the air and in rough water, and slide to the inside of a turn; the body leans with them
   // a winner stands up tall to celebrate
   const ch=s.cheer>0?Math.min(1,s.cheer*2,(4-s.cheer)*3):0;
-  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*1.6);
-  R.torso.rotation.set(lean*.36*(1-ch),0,.1*st-.07*sq+.4*ch);
+  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*HIP_IN);
+  R.torso.rotation.set(lean*LEAN_IN*(1-ch),0,.1*st-.07*sq+.4*ch);
   R.head.rotation.set(-lean*.22,-s.steer*.3-lean*.25,.06-.05*st);
   R.bar.rotation.y=s.skinMesh?0:-s.steer*.42;     // a painted model's bars are part of the hull and do not turn
   // under a rigged rider the built body is hidden, but its joints are still worked out, near or far, to pose the rig
@@ -3200,9 +3210,9 @@ function g3Spray(dt){
       for(;s.ge>.014;s.ge-=.014){const sd=rnd()<.5?1:-1, o=26+rnd()*30, f=(rnd()-.5)*10;
         g3Emit(s.x-c*(4+f)-sn*sd*B,y+.5,s.y-sn*(4+f)+c*sd*B,s.vx*.8-sn*sd*o,8+rnd()*18*q,s.vy*.8+c*sd*o,2.2,6.5,.28+rnd()*.2,.3*q);}
     }else{
-      // a rival's rooster tail
+      // a rival's rooster tail, kept low and thin so the skis behind it in the pack stay readable
       for(;s.ge>.016;s.ge-=.016){const o=(rnd()-.5)*26;
-        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(44+rnd()*56)*q,s.vy*.5+c*o,5.5,21,.7+rnd()*.5,.6*q);}
+        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(26+rnd()*30)*q,s.vy*.5+c*o,4.5,14,.6+rnd()*.4,.55*q);}
     }
     const hard=Math.abs(s.lean)>.5||Math.abs(s.slip)>34;
     if(hard) for(let i=0;i<4;i++){
@@ -3222,6 +3232,10 @@ function g3Spray(dt){
   }
   const g=G.spray.geometry; g.attributes.position.needsUpdate=true; g.attributes.aS.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
+// The drawn wake behind each ski: its foam spreads WAKE_SPREAD units to each side beyond the first 4 over the trail's life,
+// and its alpha falls as (1-age)^WAKE_FADE. At 20 and 1.9 ten wakes don't lay a white sheet over the water, and the foam
+// still covers most of the band where core.js makes a wake felt (22 units each side for WAKE_T). 14 and 2.2 give less foam.
+const WAKE_SPREAD=20, WAKE_FADE=1.9;
 function g3Wakes(){
   const L=TRAIL_LIFE, t=wd.t, P=G.wp, A=G.wa; let n=0;
   for(const s of skis){
@@ -3229,7 +3243,7 @@ function g3Wakes(){
     wakeGeom(s,t);
     const X=s.wx, Y=s.wy, T=s.wa, NX=s.wnx, NY=s.wny;
     for(let i=0;i<s.wm-1&&n<G.WMAX-12;i++){
-      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+30*Math.pow(u0,.6), w1=4+30*Math.pow(u1,.6), a0=Math.pow(1-u0,1.4), a1=Math.pow(1-u1,1.4);
+      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+WAKE_SPREAD*Math.pow(u0,.6), w1=4+WAKE_SPREAD*Math.pow(u1,.6), a0=Math.pow(1-u0,WAKE_FADE), a1=Math.pow(1-u1,WAKE_FADE);
       const q=[[X[i]+NX[i]*w0,Y[i]+NY[i]*w0,a0,1],[X[i]-NX[i]*w0,Y[i]-NY[i]*w0,a0,-1],[X[i+1]+NX[i+1]*w1,Y[i+1]+NY[i+1]*w1,a1,1],[X[i+1]-NX[i+1]*w1,Y[i+1]-NY[i+1]*w1,a1,-1],[X[i],Y[i],a0,0],[X[i+1],Y[i+1],a1,0]];
       for(const k of [0,4,2,2,4,5,4,1,5,5,1,3]){P[n*3]=q[k][0]; P[n*3+1]=0; P[n*3+2]=q[k][1]; A[n*2]=q[k][2]; A[n*2+1]=q[k][3]; n++;}
     }
@@ -3345,9 +3359,10 @@ function render3(){
     const hop=s.air>0?Math.max(0,s.z-s.hw):0, up=2.2*hop/(1+hop/30);
     let pt=Math.atan2(hf-hb,26)*.9+.03+.05*sq*s.thr;
     if(s.air>0) pt+=.07+clamp(s.vz*.005,-.1,.16);
-    const rl=s.lean*.36-Math.atan2(hr-hl,16)*.8;
+    // the hull heels over into the turn and with the swell across it, and rises as it banks so its inside rail stays on the water
+    const rl=clamp(s.lean*BANK-Math.atan2(hr-hl,16)*.8,-BANK_MAX,BANK_MAX);
     s.gp+=(pt-s.gp)*Math.min(1,dt*10); s.gr+=(rl-s.gr)*Math.min(1,dt*10);
-    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5,s.y);
+    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5+Math.abs(Math.sin(s.gr))*s.sh.B*BANK_LIFT,s.y);
     if(!s.me){
       // a rival that comes between the camera and your ski would fill the screen: it is left out, and a marker at the foot of the screen stands in for it
       const dx=s.x-px, dz=s.y-pz, fw=dx*G.fx+dz*G.fz;
