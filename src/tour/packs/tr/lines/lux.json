@@ -111,7 +111,7 @@
     "I'm smiling. Can you tell it's fake? Good. That one's for you.",
     "Baby, I'm busy. Busy is a word. Look it up.",
     {
-     "x": "You said no to Floodgate. Nobody says no to me. I keep checking.",
+     "x": "You said no to Floodgate. I keep checking if that really happened.",
      "when": {
       "flag": "lux_open_no"
      }
@@ -188,7 +188,7 @@
    ],
    "cold": [
     "Wow! Hi! No.",
-    "Who let you in? Find out. Then fire them.",
+    "Who let you in? I'm finding out. Then I'm firing them.",
     "Keep the distance, baby. It's the nicest thing you can give me."
    ]
   }
@@ -220,7 +220,7 @@
     },
     {
      "t": "\"Where do your photographers stand?\"",
-     "tone": "funny",
+     "tone": "cool",
      "fx": {
       "t": 2,
       "b": 1
@@ -270,7 +270,7 @@
    "id": "lux_c_3",
    "ask": "Ask what Lux sees in you",
    "st": 2,
-   "line": "You go fast in a circle for money nobody's paying you. That's a hook, baby.",
+   "line": "You ride circles for prize money that won't cover freight. That's a hook, baby.",
    "opts": [
     {
      "t": "\"Write it, then.\"",
@@ -563,7 +563,7 @@
      "fx": {
       "sp": 6
      },
-     "r": "\"Baby. Take a number.\" Lux writes one on your wrist with a lip pencil: 1."
+     "r": "\"Baby. Take a number.\" Lux writes one on your wrist in marker: 1."
     },
     {
      "t": "\"That hook was Yoyi's. You know it was.\"",
@@ -1372,7 +1372,7 @@
       "flag": "lux_open_no"
      },
      "remember": "lux",
-     "r": "\"Wow. Okay. Nobody says no to me, baby. Okay.\" The screen goes dark."
+     "r": "\"Wow. Okay.\" A long pause. \"Okay, baby.\" The screen goes dark."
     },
     {
      "t": "\"Ask me after the race.\"",
