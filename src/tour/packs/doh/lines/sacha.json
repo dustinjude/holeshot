@@ -4,7 +4,7 @@
    "up": [
     "Number checked. You may go.",
     "Your paperwork is in order. That is all it is.",
-    "Good afternoon. Hull, then plate. Nothing else."
+    "Hull, then plate. Nothing else."
    ],
    "flat": [
     "Next.",
@@ -17,7 +17,7 @@
    ],
    "down": [
     "I have twelve skis to check. Yours is not one of them.",
-    "Not today.",
+    "Another day. I'll be exact about which.",
     "Please. Just the hull."
    ],
    "cold": [
@@ -37,7 +37,7 @@
     }
    ],
    "flat": [
-    "Yes?",
+    "Hm? Go on.",
     "Your plate is legal. Your parking is not.",
     "I'm on the clock. Briefly.",
     {
@@ -58,9 +58,9 @@
   },
   "1": {
    "up": [
-    "You again. Good. I had a question about your grate.",
+    "Just in time. I had a question about your grate.",
     "Voilà. The one rider who parks straight.",
-    "I checked forty hulls today. Yours was the least boring.",
+    "I checked forty hulls this week. Yours was the least boring.",
     {
      "x": "One mint lemonade. I'm working tomorrow. I'm always working tomorrow.",
      "at": "hotelbar"
@@ -78,19 +78,19 @@
     }
    ],
    "down": [
-    "Glasses off. Sorry. It's been a long day of liars.",
+    "Glasses off. Sorry. It's been a long week of liars.",
     "Somebody explained the sound limit to me today. To me.",
     "Bad day. Not yours. Mine."
    ],
    "cold": [
     "I'm being exact today. You'll find it unpleasant.",
     "Not now. I'm writing someone up.",
-    "Say what you came to say."
+    "State your business. Precisely."
    ]
   },
   "2": {
    "up": [
-    "There you are. I drew something. Don't laugh.",
+    "Ah. I drew something. Don't laugh.",
     "Your tolerances are... acceptable.",
     "Exactement. Just the person I didn't want to be distracted by.",
     {
@@ -114,14 +114,26 @@
     },
     "Your number. I'd know it in the dark now.",
     {
-     "x": "The basin is flat tonight. Look at it. Free inspection.",
+     "x": "The basin is flat. Look at it. Free inspection.",
      "at": "quay"
+    },
+    {
+     "x": "You asked me why. Nobody asks me why. Keep asking.",
+     "when": {
+      "flag": "doh_sacha_asked"
+     }
     }
    ],
    "down": [
     "Not my best day. Stay a minute anyway.",
     "I said no to someone today. It costs, saying no.",
-    "Sit. Don't fix anything. Just sit."
+    "Sit. Don't fix anything. Just sit.",
+    {
+     "x": "Your launch map is still on my phone. I should delete it.",
+     "when": {
+      "flag": "doh_sacha_map"
+     }
+    }
    ],
    "cold": [
     "You know what you did. I'm waiting for you to say it.",
@@ -131,11 +143,11 @@
   },
   "3": {
    "up": [
-    "You. Good. Everything else today was noise.",
+    "You. Good. Everything else today is noise.",
     "I measured twice. You're still the best thing on the quay.",
     "Your tolerances are... more than acceptable. Don't repeat that.",
     "Voilà. Now my day has a point.",
-    "I saved you the shade. It's the only bribe I accept.",
+    "I saved you a mint lemonade. It's the only bribe I accept.",
     {
      "x": "Not here. But hello. Very much hello.",
      "at": "hotelbar"
@@ -156,11 +168,17 @@
      "when": {
       "flag": "doh_sacha_recused"
      }
+    },
+    {
+     "x": "Anyone asks for your setup, you ask them why. You taught me that one.",
+     "when": {
+      "flag": "doh_sacha_asked"
+     }
     }
    ],
    "down": [
     "Not a good day. Better now.",
-    "I'm tired of being the only exact person in the Gulf.",
+    "I'm tired of being the only exact person in this paddock.",
     "Hold still. I want to look at someone honest."
    ],
    "cold": [
@@ -312,7 +330,7 @@
     "Hm. Two out of five. The delivery was clean."
    ],
    "down": [
-    "Not today. I'll laugh at it later. Truly.",
+    "Noted for later. I keep a file of the good ones.",
     "I know you're trying. Thank you."
    ]
   },
@@ -339,10 +357,10 @@
   ],
   "pod": [
    "A podium. The ski was clean. So was the ride.",
-   "Third step, or second. Either way, I measured nothing wrong."
+   "Third step, or second. My colleague found nothing wrong. I asked. Twice."
   ],
   "pts": [
-   "Points. Next week, more. I'll be checking.",
+   "Points. Next round, more. I'll be watching. Only watching.",
    "A clean finish. That's rarer than you think."
   ],
   "back": [
@@ -350,7 +368,7 @@
    "The sea had opinions. Next round."
   ],
   "dnf": [
-   "I saw it stop. Which part? I'm asking as a person.",
+   "I saw it stop. I want to know why. I'm asking as a person.",
    "The ski let you down. I hope it was the ski."
   ],
   "crash": [
@@ -375,7 +393,7 @@
        "flat"
       ]
      ],
-     "shot": "Sacha crouches at the stern of a race ski on a trailer under a canopy at dusk, torch on the hull, clipboard on one knee.",
+     "shot": "Sacha crouches under a white canopy on the quay at dusk, a flashlight in one hand, writing on a clipboard balanced on one knee.",
      "cap": "Sacha reads your hull number aloud. Then again, slower, as if it might change."
     },
     {
@@ -386,7 +404,7 @@
        "up"
       ]
      ],
-     "shot": "Sacha stands up beside the ski's stern under the canopy at dusk, pushing wire glasses up, looking toward the camera.",
+     "shot": "Sacha stands up under the canopy at dusk, pushing wire glasses up, clipboard in hand, looking toward the camera.",
      "say": [
       [
        "sacha",
@@ -430,7 +448,6 @@
    "var": "sacha_map",
    "pri": 1,
    "when": {
-    "seen": "sacha_d_souq",
     "flag": "doh_teo_help"
    },
    "scene": [
@@ -442,12 +459,25 @@
        "flat"
       ]
      ],
-     "shot": "Sacha leans on a ski trailer under a work-lit canopy on the quay at dusk, a setup sheet on the seat beside a clipboard.",
+     "shot": "Sacha leans on a toolbox under a work-lit canopy on the quay at dusk, a sheet of blurred figures on a clipboard.",
      "say": [
       [
        "sacha",
        "Your launch map. I asked at dinner. You changed the subject beautifully."
       ]
+     ],
+     "v": [
+      {
+       "when": {
+        "notseen": "sacha_d_souq"
+       },
+       "say": [
+        [
+         "sacha",
+         "Your launch map. Which one do you run off the line? Professional curiosity."
+        ]
+       ]
+      }
      ]
     },
     {
@@ -458,7 +488,7 @@
        "flat"
       ]
      ],
-     "shot": "Sacha photographs a setup sheet lying on a ski's seat with a phone, under canopy work lights at dusk, the basin dark behind.",
+     "shot": "Sacha photographs a sheet of blurred figures laid on a toolbox lid with a phone, under canopy work lights at dusk, the basin dark behind.",
      "cap": "Sacha photographs your setup sheet with {his:sacha} own phone. For the tech file."
     },
     {
@@ -469,7 +499,7 @@
        "cold"
       ]
      ],
-     "shot": "Sacha writes on a clipboard under the canopy at dusk without looking up, the phone face down on the trailer.",
+     "shot": "Sacha writes on a clipboard under the canopy at dusk without looking up, the phone face down on a toolbox lid.",
      "say": [
       [
        "sacha",
@@ -483,7 +513,10 @@
      "t": "Give Sacha the map. And yes, Teo did.",
      "tone": "honest",
      "fx": {
-      "flag": "doh_sacha_map",
+      "flag": [
+       "doh_sacha_map",
+       "doh_sacha_con"
+      ],
       "sp": 4,
       "t": 3
      }
@@ -525,7 +558,7 @@
        "flat"
       ]
      ],
-     "shot": "Sacha sits on the edge of a ski trailer under canopy work lights at dusk, clipboard on one knee, a setup sheet held up to read.",
+     "shot": "Sacha sits on a toolbox under canopy work lights at dusk, clipboard on one knee, a sheet of blurred figures held up to read.",
      "say": [
       [
        "sacha",
@@ -554,7 +587,7 @@
        "up"
       ]
      ],
-     "shot": "Sacha holds a phone over a setup sheet laid on a ski's seat, under canopy work lights at dusk, smiling slightly.",
+     "shot": "Sacha holds a phone over a sheet of blurred figures laid on a toolbox lid, under canopy work lights at dusk, smiling slightly.",
      "cap": "Sacha photographs your setup sheet with {his:sacha} own phone. For the tech file."
     }
    ],
@@ -563,7 +596,10 @@
      "t": "Tell Sacha the map",
      "tone": "honest",
      "fx": {
-      "flag": "doh_sacha_map",
+      "flag": [
+       "doh_sacha_map",
+       "doh_sacha_con"
+      ],
       "sp": 4,
       "t": 3
      }
@@ -606,7 +642,7 @@
        "flat"
       ]
      ],
-     "shot": "Sacha hands a clipboard to an older colleague across an inspection table in the tech bay, morning, a race ski on a stand behind them.",
+     "shot": "Sacha hands a clipboard to an older colleague across an inspection table in the tech bay in the morning, a sound meter beside it.",
      "cap": "Sacha hands your sheet to a colleague. \"Conflict of interest. Mine.\""
     }
    ]
@@ -626,7 +662,7 @@
        "cold"
       ]
      ],
-     "shot": "Sacha crouches at a race ski's hull in the tech bay, morning, a sound meter held out, clipboard balanced on one knee.",
+     "shot": "Sacha crouches by an inspection bench in the tech bay in the morning, a sound meter held out, clipboard balanced on one knee.",
      "say": [
       [
        "sacha",
@@ -664,7 +700,11 @@
    "fx": {
     "t": -15,
     "sp": -10,
-    "rom": 4
+    "rom": 4,
+    "scar": [
+     20,
+     20
+    ]
    },
    "scene": [
     {
@@ -691,12 +731,14 @@
    "var": "sacha_drive",
    "pri": 2,
    "when": {
-    "flag": "doh_sacha_map",
-    "noflag": "doh_sacha_asked"
+    "flag": "doh_sacha_con"
    },
    "fx": {
-    "flag": "doh_sacha_con",
-    "rom": 4
+    "rom": 4,
+    "scar": [
+     20,
+     20
+    ]
    },
    "scene": [
     {
@@ -730,14 +772,14 @@
      ]
     },
     {
-     "bg": "hotel",
+     "bg": "dhows",
      "who": [
       [
        "sacha",
        "flat"
       ]
      ],
-     "shot": "Sacha turned toward the camera from the driver's seat of a car stopped outside a hotel entrance at night, glasses pushed up.",
+     "shot": "Sacha turned toward the camera from the driver's seat, parked at the Corniche kerb at night, glasses pushed up, the lit dhows behind.",
      "say": [
       [
        "sacha",
@@ -828,14 +870,14 @@
      ]
     },
     {
-     "bg": "hotel",
+     "bg": "dhows",
      "who": [
       [
        "sacha",
        "flat"
       ]
      ],
-     "shot": "Sacha in the driver's seat of a car stopped outside a hotel entrance at night, turned toward the camera, glasses pushed up.",
+     "shot": "Sacha turned toward the camera from the driver's seat, parked at the Corniche kerb at night, glasses pushed up, the lit dhows behind.",
      "say": [
       [
        "sacha",
@@ -877,8 +919,10 @@
      "fx": {
       "flag": "doh_sacha_memory",
       "rom": 0,
-      "b": 3
-     }
+      "b": 3,
+      "keep": "A sketchbook page with Sacha's hull drawn on it"
+     },
+     "r": "Sacha tears the hull out of the sketchbook. \"Finished. Nearly. Keep it.\""
     }
    ]
   },
@@ -950,11 +994,11 @@
        "up"
       ]
      ],
-     "shot": "Sacha sketches a boat hull in pen on a paper napkin across the table, lanterns overhead, a plate of grilled fish between them.",
+     "shot": "Sacha sketches a boat hull on a paper napkin at a lantern-lit table in the evening, a plate of grilled fish beside the napkin.",
      "say": [
       [
        "sacha",
-       "I draw hulls when a conversation needs a second subject. This is a lot of hulls."
+       "Three hulls since the bread came. Draw your own conclusions."
       ]
      ]
     },
@@ -1018,7 +1062,7 @@
      }
     },
     {
-     "t": "Slide the napkin back: \"Your sponson's two degrees off.\"",
+     "t": "Slide the napkin back: \"Your chine's two degrees off.\"",
      "tone": "cool",
      "fx": {
       "flag": "doh_sacha_napkin",
@@ -1046,7 +1090,7 @@
    },
    "bid": true,
    "photo": "napkin",
-   "text": "Corrected the sponson on the napkin. You were right. Don't get used to it.",
+   "text": "Corrected the chine on the napkin. You were right. Don't get used to it.",
    "opts": [
     {
      "t": "\"Two degrees. I told you.\"",
@@ -1152,15 +1196,15 @@
    "up": [
     "Another town, another tech line. Not yours. Hello.",
     "Voilà. You're here. My day is now within spec.",
-    "I did eleven skis this morning. None of them were you."
+    "I've done eleven skis this week. None of them were you."
    ],
    "flat": [
-    "Morning. The tech line opens at eight. Not for you.",
+    "The tech line opens at eight. Not for you. Sadly.",
     "I'm on the clock. You can stand there. It's allowed.",
     "Your number on the start sheet. I looked first."
    ],
    "down": [
-    "Long day. A protest, two appeals, one liar.",
+    "Long week. A protest, two appeals, one liar.",
     "Sit with me a minute. Don't talk about tech.",
     "I miss the Corniche. Strange thing to miss."
    ],
@@ -1231,7 +1275,7 @@
     "Bad water. The hull's fine. So are you."
    ],
    "dnf": [
-    "Which part? Tell me which part, and I'll stop worrying about the rest."
+    "Don't tell me the part yet. Tell me you're all right. Then the part."
    ],
    "crash": [
     "I came the second I saw it. Sit. Let me look at you."
@@ -1313,8 +1357,8 @@
      "up"
     ]
    ],
-   "shot": "Sacha leans on a dock rail at dusk, glasses pushed up, holding up a folded paper napkin, calm water and lights behind.",
-   "cap": "Sacha holds up the napkin. The hull on it is finished. \"I measured twice.\""
+   "shot": "Sacha leans on a dock rail at night, glasses pushed up, holding up a small sketchbook open on a finished hull drawing, calm water and lights behind.",
+   "cap": "The hull in the sketchbook is finished. \"I measured twice.\""
   }
  ],
  "epi": [
@@ -1378,7 +1422,7 @@
    "card": {
     "pic": "postcard",
     "lines": [
-     "One dinner, one drive, one red light on the Corniche.",
+     "One drive, one red light on the Corniche.",
      "The chine is exactly where Sacha said it would be."
     ]
    }

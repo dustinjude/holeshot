@@ -12,7 +12,7 @@
     "My grandfather says to be courteous. I am being courteous."
    ],
    "down": [
-    "Not today, please.",
+    "Forgive me. Another time.",
     "My grandfather would want me to be kind. I am trying.",
     "Excuse me. The tide will not wait."
    ],
@@ -50,7 +50,7 @@
    ],
    "cold": [
     "Hello. One moment.",
-    "Yes?",
+    "You wished to say something?",
     "I am preparing. Excuse me."
    ]
   },
@@ -82,7 +82,7 @@
     "Hello.",
     "I am busy, but say it.",
     {
-     "x": "My grandfather steered the boat on Friday. He did not enjoy the passengers.",
+     "x": "My grandfather steered for Teo's dinner. He did not enjoy the passengers.",
      "when": {
       "flag": "doh_bet"
      }
@@ -92,7 +92,7 @@
   },
   "2": {
    "up": [
-    "There you are. I saved you the shade.",
+    "Good. You came. I kept you a seat. It is a crate. A good crate.",
     "Yalla. I have a new line through the second turn. Steal it.",
     "My grandfather asked about you. Before he asked about me.",
     {
@@ -117,7 +117,7 @@
      "at": "quay"
     },
     {
-     "x": "The light is going. The towers come on one floor at a time. Watch.",
+     "x": "The towers across the water. My grandfather sailed before most of them.",
      "at": "dhows"
     }
    ],
@@ -320,7 +320,7 @@
    "A podium in Doha. My grandfather will tell this story wrongly for years."
   ],
   "pts": [
-   "Points. My grandfather says the sea keeps its own score. Today it was fair."
+   "Points. The sea was fair to you today. My grandfather will say so at length."
   ],
   "back": [
    "This water humbled my great-great-grandfather too. You are in good company."

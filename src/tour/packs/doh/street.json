@@ -19,11 +19,11 @@
       "up"
      ]
     ],
-    "shot": "Quinn half-raises a small camera in the lantern-lit lane at dusk, glancing toward the camera for permission, the falcon blurred in the foreground.",
+    "shot": "Quinn half-lifts the shoulder rig in the lantern-lit lane at dusk, glancing toward the camera for permission, the falcon blurred in the foreground.",
     "say": [
      [
       "quinn",
-      "Can I? I'll ask him first. I'm learning."
+      "Can I? He won't mind. Right?"
      ]
     ]
    }
@@ -64,8 +64,8 @@
       "flat"
      ]
     ],
-    "shot": "Quinn on the Corniche promenade in hazy afternoon light, camera raised and swinging away from the camera toward the waterfront, dhows moored behind.",
-    "cap": "Quinn swings the camera toward a family picnicking on the Corniche grass."
+    "shot": "Quinn on the Corniche promenade in hazy afternoon light, the shoulder rig raised and aimed sideways at the waterfront, dhows moored behind.",
+    "cap": "Quinn swings the shoulder rig toward a family picnicking on the Corniche grass."
    }
   ],
   "ch": [
@@ -86,7 +86,7 @@
         "down"
        ]
       ],
-      "shot": "Quinn lowers the camera on the Corniche in afternoon haze, nodding toward the camera, a little embarrassed.",
+      "shot": "Quinn lowers the shoulder rig on the Corniche in afternoon haze, nodding toward the camera, a little embarrassed.",
       "say": [
        [
         "quinn",
@@ -103,7 +103,7 @@
       "quinn": -2
      }
     },
-    "r": "Someone stands and asks, very politely: no pictures. Quinn lowers the camera, mortified."
+    "r": "Someone stands and asks politely: no pictures. Quinn lowers the rig, mortified."
    }
   ]
  },
@@ -121,7 +121,7 @@
       "up"
      ]
     ],
-    "shot": "Faisal under the yard's shade awning in the morning, pouring pale gahwa from a brass pot into a small cup held out toward the camera.",
+    "shot": "Faisal under the yard's shade awning in the morning, raising a brass coffee pot toward the camera to pour again, smiling.",
     "cap": "Fourth cup, right hand, as you were shown. Faisal is already tilting the pot."
    }
   ],
@@ -190,7 +190,7 @@
       "flat"
      ]
     ],
-    "shot": "Rory in the shade of a white canopy at midday heat haze, holding out a full one-litre water bottle toward the camera, arms folded.",
+    "shot": "Rory in the shade of a white canopy in midday heat haze, holding out a plain unlabelled one-litre water bottle toward the camera, unsmiling.",
     "say": [
      [
       "rory",

@@ -14,7 +14,7 @@
    "down": [
     "Not today.",
     "My grandfather said: check a frayed rope every time. Go and ride.",
-    "Go and ride. The water is kinder than I am this morning."
+    "Go and ride. The water is kinder than I am today."
    ],
    "cold": [
     "Mm.",
@@ -25,7 +25,7 @@
   "0": {
    "up": [
     "As-salamu alaykum! Sit, sit. You have eaten? No? Dates.",
-    "The American with the held box. Come out of the sun.",
+    "The American with the held box. Come, sit.",
     "Welcome to my yard. Everything here floats, except me."
    ],
    "flat": [
@@ -42,7 +42,7 @@
    ],
    "down": [
     "It is hot. Drink something before you talk.",
-    "A long morning. Sit with an old man a minute.",
+    "A long day. Sit with an old man a minute.",
     "The port office again? Sit. Breathe. Then we will see."
    ],
    "cold": [
@@ -73,8 +73,8 @@
     }
    ],
    "down": [
-    "The heat makes everyone stupid. Me first. Sit in the shade.",
-    "You look like the morning went badly.",
+    "The heat makes everyone stupid. Me first. Sit.",
+    "You look like the day went badly.",
     "Bad laps? Everyone has bad laps. Have coffee."
    ],
    "cold": [
@@ -103,7 +103,7 @@
    ],
    "flat": [
     "Sit. The coffee is hot and the gossip is hotter.",
-    "Your family. You call them? Call them tonight.",
+    "Your grandmother. You call her? Call her tonight.",
     "The wind will back to the north tomorrow. Remember I told you.",
     {
      "x": "Hamad is late. He is always late when he is happy.",
@@ -135,7 +135,7 @@
     "The good cup, the good dates, the good cushion. All yours.",
     "You ride this water like you were born under that breakwater.",
     {
-     "x": "You kept your own money on Friday. Good. Very good.",
+     "x": "You kept your own money at Teo's table. Good. Very good.",
      "when": {
       "seen": "doh_dhow",
       "noflag": "doh_bet"
@@ -149,7 +149,7 @@
     "The old divers sang to keep their breath. You can hum, if you want.",
     "Inshallah the sea is gentle with you this weekend.",
     {
-     "x": "The basin is glass. Go now, before the afternoon remembers itself.",
+     "x": "The basin is glass. Go now, before the wind remembers itself.",
      "at": "quay"
     }
    ],
@@ -503,7 +503,7 @@
        "down"
       ]
      ],
-     "shot": "Rory holds one page of shipping papers toward the camera on the quay, morning, one empty box on the form circled in pen.",
+     "shot": "Rory holds up a sheet of blurred figures toward the camera on the quay in the morning, one box on it circled in pen.",
      "say": [
       [
        "rory",
@@ -736,7 +736,7 @@
        "flat"
       ]
      ],
-     "shot": "Anil taps his phone screen under the awning, afternoon, reading glasses down his nose, a half-smile.",
+     "shot": "Anil reads his phone under the awning in the afternoon, reading glasses down his nose, a half-smile.",
      "say": [
       [
        "anil",
@@ -1111,13 +1111,13 @@
        "flat"
       ]
      ],
-     "cap": "A note on your pillow, in Joy's hand: \"Room service is on the house. All of it.\"",
+     "cap": "A text from Joy: \"The kitchen is cooking for you tonight. All of it.\"",
      "v": [
       {
        "when": {
         "flag": "doh_sacha_recused"
        },
-       "cap": "Joy's note on your pillow. And a text from Sacha you have read three times."
+       "cap": "A text from Joy. And a text from Sacha you have read three times."
       }
      ]
     }
@@ -1255,13 +1255,13 @@
        "flat"
       ]
      ],
-     "cap": "A note on your pillow, in Joy's hand: \"Room service is on the house.\"",
+     "cap": "A text from Joy: \"Dinner at the hotel is on the house. Come.\"",
      "v": [
       {
        "when": {
         "flag": "doh_sacha_recused"
        },
-       "cap": "Joy's note on your pillow. And a text from Sacha you have read three times."
+       "cap": "A text from Joy. And a text from Sacha you have read three times."
       }
      ]
     }
@@ -1375,13 +1375,13 @@
        "flat"
       ]
      ],
-     "cap": "A note on your pillow, in Joy's hand: \"Room service is on the house.\"",
+     "cap": "A text from Joy: \"Dinner at the hotel is on the house. Come.\"",
      "v": [
       {
        "when": {
         "flag": "doh_sacha_recused"
        },
-       "cap": "Joy's note on your pillow. And a text from Sacha you have read three times."
+       "cap": "A text from Joy. And a text from Sacha you have read three times."
       }
      ]
     }
@@ -1471,7 +1471,7 @@
        "up"
       ]
      ],
-     "shot": "Hamad holds up a long folded paper receipt in the yard at dusk, mock serious, toward the camera.",
+     "shot": "Hamad holds up a long folded receipt of blurred figures in the yard at dusk, mock serious, toward the camera.",
      "say": [
       [
        "hamad",
@@ -1540,13 +1540,13 @@
        "flat"
       ]
      ],
-     "cap": "A note on your pillow, in Joy's hand: \"Points. The pastry chef saved you two.\"",
+     "cap": "A text from Joy: \"Points. The pastry chef saved you two.\"",
      "v": [
       {
        "when": {
         "flag": "doh_sacha_recused"
        },
-       "cap": "Joy's note on your pillow. And two words from Sacha, read twice."
+       "cap": "A text from Joy. And two words from Sacha, read twice."
       }
      ]
     }
@@ -1610,7 +1610,7 @@
        "flat"
       ]
      ],
-     "shot": "Faisal under the yard's awning at dusk pouring two cups, Hamad and Rory loading a ski trailer in the background, the slipway glinting.",
+     "shot": "Faisal under the yard's awning at dusk pouring two cups, Hamad and Rory stacking gear crates in the background, the slipway glinting.",
      "cap": "Faisal pours two cups and doesn't mention the race.",
      "v": [
       {
@@ -1670,13 +1670,13 @@
        "flat"
       ]
      ],
-     "cap": "A note on your pillow: \"The pool opens at six. Nobody will be in it.\"",
+     "cap": "A text from Joy: \"The hotel pool opens at six. Nobody will be in it.\"",
      "v": [
       {
        "when": {
         "flag": "doh_sacha_recused"
        },
-       "cap": "Joy's note on your pillow. And two words from Sacha, read twice."
+       "cap": "A text from Joy. And two words from Sacha, read twice."
       }
      ]
     }
@@ -1736,7 +1736,7 @@
        "down"
       ]
      ],
-     "shot": "Faisal hands a woven palm-leaf box of dates toward the camera at the yard's gate at dusk, the floodlight coming on behind him.",
+     "shot": "Faisal holds out a woven palm-leaf box of dates toward the camera at the yard's gate at dusk, the floodlight coming on behind him.",
      "cap": "Faisal sent dates to the hotel. Then he came himself, with more dates.",
      "v": [
       {
@@ -1802,13 +1802,13 @@
        "flat"
       ]
      ],
-     "cap": "A note on your pillow: \"The hotel doctor is on call. So am I.\"",
+     "cap": "A text from Joy: \"The hotel doctor is on call. So am I.\"",
      "v": [
       {
        "when": {
         "flag": "doh_sacha_recused"
        },
-       "cap": "Joy's note on the pillow. A text from Sacha: \"Are you hurt? Answer, please.\""
+       "cap": "A text from Joy. And one from Sacha: \"Are you hurt? Answer, please.\""
       }
      ]
     }

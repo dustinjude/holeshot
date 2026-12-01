@@ -2,42 +2,103 @@
  "greet": {
   "-1": {
    "up": [
-    "Good evening. Is there anything the hotel can do for you?",
-    "Your key works. Your room is clean. That is the arrangement.",
-    "The bar opens at six. I will not be in it."
+    "Is there anything the hotel can do for you?",
+    {
+     "x": "Your key works. Your room is clean. That is the arrangement.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "The bar opens at six. I will not be in it.",
+    "The desk is open. It is always open. That is the job."
    ],
    "flat": [
-    "Good evening.",
+    {
+     "x": "Good evening.",
+     "when": {
+      "slot": [
+       "e",
+       "n"
+      ]
+     }
+    },
     "Front desk. How may I help?",
-    "Your messages are in your pigeonhole. All of them."
+    {
+     "x": "Your messages are in your pigeonhole. All of them.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "One moment, please. The desk is busy.",
+    "Mm. Is there something you need?"
    ],
    "down": [
-    "It has been a long shift. Please be brief.",
-    "Not tonight. The desk is busy.",
+    "It is a long shift. Please be brief.",
+    "Not now. The desk is busy.",
     "The concierge can help you. I am occupied."
    ],
    "cold": [
     "Yes?",
-    "The hotel thanks you for your stay.",
-    "Your key. Good night.",
+    {
+     "x": "The hotel thanks you for your stay.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    {
+     "x": "Your key. Good night.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ],
+      "slot": [
+       "e",
+       "n"
+      ]
+     }
+    },
     {
      "x": "You sent a camera into my lobby. We are finished.",
      "when": {
       "flag": "doh_joy_quinn"
      }
-    }
+    },
+    "Please. The desk has a queue.",
+    "One moment. One long moment."
    ]
   },
   "0": {
    "up": [
-    "Welcome back! Housekeeping made your room up twice. They like you.",
-    "Good evening. The fountain is working today. Make a wish.",
-    "Ah, the racer. You are sunburnt. There is aloe at the desk."
+    {
+     "x": "Welcome back! Housekeeping made your room up twice. They like you.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "The fountain is working today. Make a wish.",
+    "Ah, the racer. You are sunburnt. There is aloe at the desk.",
+    "Welcome. The lobby is cool and the water is free."
    ],
    "flat": [
-    "Good evening. Your key, your messages, your water.",
+    {
+     "x": "Your key, your messages, your water.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
     "Front desk. What do you need?",
     "The lifts are slow. It is not personal.",
+    "The lobby is cooler than the quay. Stay a minute.",
     {
      "x": "Collared shirts in the bar after six. I am watching the collars.",
      "at": "hotelbar"
@@ -48,21 +109,57 @@
     }
    ],
    "down": [
-    "Long day? The quiet lift is on the left.",
+    {
+     "x": "Hard day? The quiet lift is on the left.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
     "Water. Drink it. You look like the quay.",
-    "The kitchen is open until eleven. Eat something."
+    "The kitchen is open until eleven. Eat something.",
+    "Sit by the palms. Nobody will bother you there."
    ],
    "cold": [
-    "Good evening.",
-    "Your key.",
-    "The concierge will help you."
+    {
+     "x": "Good evening.",
+     "when": {
+      "slot": [
+       "e",
+       "n"
+      ]
+     }
+    },
+    {
+     "x": "Your key.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "The concierge will help you.",
+    "Front desk. Yes?",
+    "I have a queue. One moment."
    ]
   },
   "1": {
    "up": [
-    "There you are. My night porter has a question about your ski.",
-    "Good evening! You remembered my name. Most guests read the badge.",
-    "In before midnight. Very professional.",
+    "My night porter has a question about your ski. He has been rehearsing.",
+    "You remembered my name! Most guests read the badge.",
+    {
+     "x": "In before midnight. Very professional.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ],
+      "slot": [
+       "n"
+      ]
+     }
+    },
+    "Ah! The racer who says thank you. Rare in this lobby.",
     {
      "x": "Your container was open before lunch. Mr Teo was very pleased with himself.",
      "when": {
@@ -71,9 +168,25 @@
     }
    ],
    "flat": [
-    "Good evening. Anything for the desk?",
-    "Breakfast ends at ten. Racers always ask at ten past.",
-    "The towels are for the room, not the quay. I count them.",
+    "Anything for the desk?",
+    {
+     "x": "Breakfast ends at ten. Racers always ask at ten past.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    {
+     "x": "The towels are for the room, not the quay. I count them.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "Racers in my lobby all week. The marble is coping.",
+    "The porter has learned the word 'holeshot'. He uses it wrongly.",
     {
      "x": "Last orders at half past twelve. I will be polite about it.",
      "at": "hotelbar"
@@ -82,21 +195,45 @@
    "down": [
     "Sit in the lobby a minute. The fountain is good for nerves.",
     "The pastry chef saved you something. Do not tell the others.",
-    "You look tired. I will hold your calls."
+    {
+     "x": "You look tired. I will hold your calls.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "Water first. Then whatever it is."
    ],
    "cold": [
-    "Good evening. Your key.",
+    {
+     "x": "Your key, as requested.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
     "The hotel is at your service.",
-    "Yes? I am in the middle of something."
+    "Yes? I am in the middle of something.",
+    "The concierge is free. I am not."
    ]
   },
   "2": {
    "up": [
-    "You again! The night porter wants your autograph. I said no.",
-    "Good evening. I upgraded your towels. Do not ask how.",
-    "My daughter looked up your race. She has opinions.",
+    "The night porter wants your autograph. I said no.",
     {
-     "x": "The book stays closed tonight. Sleep well.",
+     "x": "I upgraded your towels. Do not ask how.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "My daughter looked up your race. She has opinions.",
+    "You are in the porter's prayers. He is very specific.",
+    {
+     "x": "The book stays closed. Thank you for not asking.",
      "when": {
       "flag": "doh_joy_log"
      }
@@ -104,8 +241,16 @@
    ],
    "flat": [
     "Sit if you want. The desk is quiet after eleven.",
-    "Your messages. One from Rory. Four from Rory.",
+    {
+     "x": "Your messages. One from Rory. Four from Rory.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
     "Mr Teo's suite ordered dinner for six. He eats alone.",
+    "The fountain has a new coin in it. Yours, I think.",
     {
      "x": "The bar is quiet tonight. Even the pianist went home.",
      "at": "hotelbar"
@@ -118,14 +263,26 @@
     }
    ],
    "down": [
-    "Long day for both of us. Water?",
-    "I have nine more hours. Talk to me about anything else.",
+    "Long week for both of us. Water?",
+    "Hours left on this shift. Talk to me about anything else.",
     "The fountain ate my last coin. Bad luck, or a sign."
    ],
    "cold": [
-    "Good evening. The desk is very busy tonight.",
+    "The desk is very busy today.",
     "I am fine. The hotel is fine. Was there something?",
-    "Your key. Good night.",
+    {
+     "x": "Your key. Sleep well.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ],
+      "slot": [
+       "e",
+       "n"
+      ]
+     }
+    },
+    "Yes. I am listening. Briefly.",
     {
      "x": "A camera in my lobby. I thought we understood each other.",
      "when": {
@@ -136,13 +293,30 @@
   },
   "3": {
    "up": [
-    "There you are! I saved you the quiet room on the high floor.",
-    "Good evening! The kitchen sends a cake. I sent the kitchen.",
+    {
+     "x": "I saved you the quiet room on the high floor. I moved a golfer.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ]
+     }
+    },
+    "The kitchen sends a cake. I sent the kitchen.",
     "My daughter says hello. She says win, please.",
     "The night porter put your photo up in the staff room. I did not authorise it.",
-    "In before midnight again. I am almost proud.",
     {
-     "x": "Mr Teo asked if you went to bed early on Friday. I said I do not know you.",
+     "x": "In before midnight again. I am almost proud.",
+     "when": {
+      "lodge": [
+       "teamhotel"
+      ],
+      "slot": [
+       "n"
+      ]
+     }
+    },
+    {
+     "x": "Mr Teo asked if you slept early after his dinner. I said I do not know you.",
      "when": {
       "seen": "doh_dhow"
      }
@@ -151,7 +325,7 @@
    "flat": [
     "Sit. The lobby is empty and I am allowed five minutes.",
     "Tea from the kitchen. Not the good tea. The very good tea.",
-    "My daughter calls at nine. Until then, I am yours.",
+    "My daughter calls at nine. I keep one eye on the clock.",
     "The fountain, the lifts, the pianist. All working. A miracle.",
     "Mr Teo's lift goes up more than anyone's. I notice lifts.",
     {
@@ -161,7 +335,7 @@
      }
     },
     {
-     "x": "The book is closed. You never saw it. Good evening.",
+     "x": "The book is closed. You never saw it. We are fine.",
      "when": {
       "flag": "doh_joy_log"
      },
@@ -169,8 +343,8 @@
     }
    ],
    "down": [
-    "Bad night. Sit. I will pretend you are a complaint.",
-    "The quay was hard today? The lobby is soft. Sit.",
+    "Bad day? Sit. I will pretend you are a complaint.",
+    "The quay was hard? The lobby is soft. Sit.",
     "I have a daughter who worries. I know the face.",
     {
      "x": "Mr Teo said your name at the desk with a smile. I did not like the smile.",
@@ -181,8 +355,8 @@
    ],
    "cold": [
     "I trusted you. The desk remembers.",
-    "Good evening. That is all for tonight.",
-    "I am the manager tonight. Only the manager."
+    "That is all for today.",
+    "I am the manager today. Only the manager."
    ]
   }
  },
@@ -191,7 +365,7 @@
    "id": "joy_c_work",
    "ask": "Ask how the hotel runs",
    "st": 0,
-   "line": "Four hundred rooms, ninety staff, one fountain that eats coins. I run all of it.",
+   "line": "Four hundred rooms, five hundred staff, one greedy fountain. On my shift, mine.",
    "opts": [
     {
      "t": "Ask what she'd change",
@@ -220,7 +394,7 @@
   },
   {
    "id": "joy_c_home",
-   "ask": "Ask who she calls at nine",
+   "ask": "Ask who she keeps checking the clock for",
    "st": 1,
    "line": "My daughter. Batangas, with my mother. Top of her class. She reminds me.",
    "opts": [
@@ -283,7 +457,7 @@
   },
   {
    "id": "joy_c_ledger",
-   "ask": "Ask what guests ask her to forget",
+   "ask": "Ask what a duty manager never writes down",
    "st": 2,
    "when": {
     "t": 60
@@ -354,7 +528,7 @@
     "Tell me more. The desk is quiet."
    ],
    "flat": [
-    "Mm. Go on.",
+    "Mm. And?",
     "I am listening. The tablet is not.",
     "Go on. Slowly. The lobby echoes."
    ],
@@ -376,7 +550,7 @@
     "Hotel humour. I have heard worse. Once."
    ],
    "down": [
-    "Not tonight. Tomorrow I laugh.",
+    "Write it down for me. I will read it on my break.",
     "Save it. I will want it later.",
     "Very kind. I cannot smile any more today."
    ]
@@ -384,34 +558,34 @@
  },
  "race": {
   "win": [
-   "A note on your pillow: \"First! I breathed again. Room service is on the house.\"",
-   "A note on your pillow: \"You won. The night porter cried. Room service is on us.\"",
-   "A note on your pillow: \"Thank God. Room service is on the house. All of it.\""
+   "A text from Joy: \"First! I breathed again. Dinner at the hotel is on the house.\"",
+   "A message at the front desk: \"You won. The night porter cried.\"",
+   "Thank God. The kitchen is cooking for you tonight. All of it."
   ],
   "pod": [
-   "A note on your pillow: \"A podium! I can breathe. Room service is on the house.\"",
-   "A note on your pillow: \"Mabrook, says the yard. Room service is on the house.\"",
-   "A note on your pillow, underlined twice: \"Room service is on the house.\""
+   "A podium! I can breathe. The kitchen is cooking for you. On the house.",
+   "A text from Joy: \"Mabrook, says the porter. He learned it for you.\"",
+   "A message at the front desk, underlined twice: \"Dinner is on the house.\""
   ],
   "pts": [
-   "A note on your pillow: \"Points. You came back in one piece. Good.\"",
-   "A note on your pillow: your place, and \"Breakfast until ten.\"",
-   "A note on your pillow: \"Points. Sleep. Checkout is at noon.\""
+   "A text from Joy: \"Points. You came back in one piece. Good.\"",
+   "A message at the front desk: your place, and \"Eat something.\"",
+   "Points. Sleep, wherever you sleep. That is an order from the desk."
   ],
   "back": [
-   "A note on your pillow: \"Safe. That is the main thing. Breakfast until ten.\"",
-   "A note on your pillow: \"There is always a next race. Sleep first.\"",
-   "A note on your pillow, short: \"You are in one piece. Good.\""
+   "A text from Joy: \"Safe. That is the main thing.\"",
+   "There is always a next race. Sleep first.",
+   "A message at the front desk, short: \"You are in one piece. Good.\""
   ],
   "dnf": [
-   "A note on your pillow: \"The kitchen sends soup. Do not argue with the soup.\"",
-   "A note on your pillow: \"Machines break. You did not. Call down for anything.\"",
-   "A note on your pillow: \"The porter will carry your bag. Rest.\""
+   "The kitchen sends soup. Do not argue with the soup.",
+   "A text from Joy: \"Machines break. You did not. Call the desk for anything.\"",
+   "The porter will carry your bags to the car. Rest."
   ],
   "crash": [
    "I called the medical tent four times. They know my voice now. Are you all right?",
-   "A note on your pillow, and three missed calls: \"Call the desk. Any hour.\"",
-   "I moved you to a low floor. No stairs. Do not argue with me tonight."
+   "Three missed calls, then a text: \"Call the desk. Any hour.\"",
+   "Sit in my lobby. No stairs, no queue. Do not argue with me tonight."
   ]
  },
  "beats": [
@@ -421,7 +595,7 @@
    "wd": 1,
    "slot": "e",
    "at": "hotel",
-   "label": "Check in with the duty manager",
+   "label": "Meet the duty manager",
    "scene": [
     {
      "bg": "hotel",
@@ -431,12 +605,28 @@
        "flat"
       ]
      ],
-     "shot": "Joy behind the marble front desk of the hotel lobby in the evening, tablet held to her chest, sliding a key card toward the camera.",
+     "shot": "Joy behind the marble front desk of the hotel lobby in the evening, tablet held to her chest, looking up toward the camera with a professional smile.",
      "say": [
       [
        "joy",
        "Welcome. Your key. The bar on the left is licensed. Nowhere else here pours."
       ]
+     ],
+     "v": [
+      {
+       "when": {
+        "lodge": [
+         "crewmotel",
+         "niceplace"
+        ]
+       },
+       "say": [
+        [
+         "joy",
+         "Not staying with us? The bar on the left is still the only one that pours."
+        ]
+       ]
+      }
      ]
     },
     {
@@ -594,7 +784,7 @@
          "cold"
         ]
        ],
-       "shot": "A small red camera light glows beside a potted palm in the dark hotel lobby at night, Joy at the front desk staring straight at it.",
+       "shot": "A red recording light glows on a shoulder rig half-hidden by a potted palm in the dark hotel lobby, Joy at the desk staring at it.",
        "cap": "An hour later, a red light by the palms. Quinn, filming the lobby. Joy sees it."
       }
      ]
@@ -679,7 +869,10 @@
     "slot": "n",
     "res": {
      "band": "pod"
-    }
+    },
+    "lodge": [
+     "teamhotel"
+    ]
    },
    "text": "The kitchen asked what a podium eats for breakfast. I said everything.",
    "opts": [

@@ -48,7 +48,7 @@
     }
    ],
    "down": [
-    "Bad morning. A shipment sitting in Mumbai, enjoying the view.",
+    "Bad week. A shipment sitting in Mumbai, enjoying the view.",
     "Hot. Even my phones are sweating.",
     "Customs. Always customs. Sit, the shade is free."
    ],
@@ -62,7 +62,7 @@
    "up": [
     "You came back! Repeat customers, my friend. That's the whole game.",
     "Straight bat today? Good. Nothing fancy. Just runs.",
-    "Three deals going this morning. One is for you. Guess which.",
+    "Three deals going today. One is for you. Guess which.",
     {
      "x": "Best karak in the lanes. I tested every stall. For science.",
      "at": "souq"
@@ -150,7 +150,7 @@
     }
    ],
    "down": [
-    "Results day in Kochi on Friday. I can't sell a single washer.",
+    "Results day in Kochi this week. I can't sell a single washer.",
     "Sit with me. No deals today.",
     "Hard week. I'll find a way. I always find a way."
    ],
@@ -323,9 +323,9 @@
     "My brother tells it better. Then he explains it. Terrible."
    ],
    "down": [
-    "Later I'll laugh. I promise. Later.",
-    "Not today, my friend. Today, no runs.",
-    "Keep it for the weekend."
+    "My laugh is in a container. Held at customs.",
+    "Today, no runs. Bad pitch, my friend.",
+    "Save it for after the race. I'll need it."
    ]
   }
  },
@@ -356,7 +356,7 @@
    "Which part failed? Name it. I'm already dialling."
   ],
   "crash": [
-   "You're okay? Okay. Good. Then: which part? No. You first. Then the part.",
+   "You're okay? Okay. Good. Which part? No. Sorry. You first, always.",
    "I saw. I dropped both phones. You're standing? Good. Very good.",
    "Big crash. You're fine, the doctor says. I'll take the hull."
   ]
@@ -394,7 +394,7 @@
        "flat"
       ]
      ],
-     "shot": "Anil scrolls photos of shelves of boxed parts on his phone in the canopy's shade, afternoon, reading glasses on his nose, half smiling.",
+     "shot": "Anil scrolls through his phone in the canopy's shade in the afternoon, reading glasses on his nose, half smiling at what he sees.",
      "say": [
       [
        "anil",
@@ -449,7 +449,7 @@
        "up"
       ]
      ],
-     "shot": "Anil hands a small glass of karak tea across a lantern-lit stall counter in the market lanes at dusk, a phone tucked against his shoulder.",
+     "shot": "Anil holds out a small glass of karak tea toward the camera across a lantern-lit stall counter at dusk, a phone tucked against his shoulder.",
      "say": [
       [
        "anil",
