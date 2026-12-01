@@ -89,7 +89,7 @@ const KEYS = {
   ult: ['id', 'demand', 'days', 'when', 'scene', 'met', 'missed'],
   epi: ['when', 'x', 'card'],
   street: ['id', 'when', 'at', 'slot', 'gap', 'scene', 'ch', 'leg', 'wd', 'title'],
-  run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards', 'made', 'lost', 'gone', 'pinched'],
+  run: ['id', 'kind', 'site', 'rev', 'night', 'cargo', 'pay', 'who', 'when', 'fixed', 'cards', 'made', 'lost', 'gone', 'pinched', 'livery', 'perleg'],
   panel: ['bg', 'light', 'who', 'shot', 'cap', 'say', 'tag', 'kind', 'insert', 'night', 'v', 'wear'],
   choice: ['t', 'heart', 'tone', 'cost', 'dcost', 'need', 'odds', 'win', 'lose', 'fx', 'r', 'then', 'remember', 'drink'],
   follow: ['greet', 'chats', 'race', 'sched'],
@@ -120,7 +120,7 @@ const WHEN = {
   tk: 'o', leakd: 'x', rr: 'x',
   // Added 1 Dec 2026: you have fitted a part (an id from rules.parts, or a list: any), or none of them; your ski is
   // impounded right now.
-  part: 's', nopart: 's', impound: 'b',
+  part: 's', nopart: 's', impound: 'b', pinched: 'b',
   // Added 1 Dec 2026: at least n chats had with each person named ({marlo: 2}).
   chats: 'o',
   // Added 1 Dec 2026 for the Miami hearts: at least n dates played with each person named ({ari: 3}).
@@ -820,6 +820,14 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     arr(pk.runs).forEach((r, i) => {
       if (!['pickup', 'drop', 'chase'].includes(r?.kind)) say('SHAPE', `${c}/runs.json`, `[${i}].kind`, 'kind is pickup, drop or chase');
       // What each result of the run does (the fence's card words, tech S12): an fx applied by law.js when the run ends so.
+      // livery: the ski this run is ridden on (the prologue's matte black), {hull, trim, slash, plate} colours and blank.
+      if (r?.livery != null) {
+        const L = r.livery, hex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+        if (!isObj(L) || Object.keys(L).some(x => !['hull', 'trim', 'slash', 'plate', 'num', 'blank'].includes(x)) || ['hull', 'trim', 'slash', 'plate', 'num'].some(x => L[x] != null && !hex(L[x])) || (L.blank != null && typeof L.blank !== 'boolean'))
+          say('SHAPE', `${c}/runs.json`, `[${i}].livery`, 'livery is {hull, trim, slash, plate, num} as #rrggbb colours, and blank true or false');
+      }
+      // perleg: at most this many of this row a leg (the crew run once a home leg), inside rules.runs.leg.
+      if (r?.perleg != null && !(Number.isInteger(r.perleg) && r.perleg >= 1)) say('SHAPE', `${c}/runs.json`, `[${i}].perleg`, 'perleg is a whole number from 1');
       for (const o of ['made', 'lost', 'gone', 'pinched']) if (r?.[o] != null) {
         if (!isObj(r[o])) say('SHAPE', `${c}/runs.json`, `[${i}].${o}`, `${o} is an fx object: what happens when the run ends "${o}"`);
         else checkFx(r[o], `${c}/runs.json`, `[${i}].${o}`, {c});
