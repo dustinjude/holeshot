@@ -14,7 +14,7 @@
     {"x": "The cages are right there. You've been told. You know.", "at": "cages"}
    ],
    "down": [
-    "Not today. I've got nothing left for arguing.",
+    "I've got nothing left for arguing. Try tomorrow.",
     "Leave it. I'm too tired to be angry properly.",
     "Sit if you want. I won't talk."
    ],
@@ -51,10 +51,10 @@
   },
   "1": {
    "up": [
-    "There you are. I need a rider in the foreground. Not you. Fine, you.",
+    "Good, a rider. I need one in the foreground. Not you. Fine, you.",
     "My editor wants human interest. You're human. Interest me.",
     "{mynum}. I looked you up. Your results read like an honest person's.",
-    {"x": "Paddock light's flat. Then the wind comes. Then it's beautiful.", "at": "balige"}
+    {"x": "Paddock light's flat. Then the wind comes. Then it's beautiful.", "at": "balige", "when": {"slot": "m"}}
    ],
    "flat": [
     "Coffee's terrible. The lake's worse. How are you?",
@@ -114,7 +114,7 @@
     "I'm not working. That's a lie. I'm working near you.",
     "Give me your worst opinion about the lake. I'll print it.",
     "Quinn thinks I've gone soft. Quinn's right, a little.",
-    "I know your face from forty metres now. Don't make it weird.",
+    "I know your face from across the paddock now. Don't make it weird.",
     {"x": "Paddock's loud. Come stand behind my lens a minute.", "at": "balige"},
     {"x": "Hendra's people stopped calling me. Your fault. Thank you.", "when": {"flag": "tob_asked"}}
    ],
@@ -147,7 +147,7 @@
    "ask": "Ask if Dian has been to the lake before",
    "st": 1,
    "when": {"t": 54},
-   "line": "Last year. Two pages, on these cages. Killed at midnight. Ask me why.",
+   "line": "Last year. The fish die-off, two pages. Killed at midnight. Ask me why.",
    "opts": [
     {"t": "\"Why?\"", "tone": "honest", "fx": {"t": 4}, "r": "Somebody upstairs plays golf with somebody's lender. Dian says it like a weather report."},
     {"t": "\"Then why come back?\"", "tone": "bold", "fx": {"b": 3, "sp": 2}},
@@ -178,12 +178,24 @@
   {
    "id": "dian_c_assign",
    "ask": "Ask about the photo with Hendra",
-   "st": 1,
+   "st": 0,
    "when": {"flag": "tob_con"},
    "line": "Balance. Everyone gets a picture. Why are you looking at me like that?",
    "opts": [
     {"t": "\"Whose assignment was it?\"", "tone": "bold", "fx": {"flag": "tob_asked", "unflag": "tob_con", "t": 3}, "r": "Dian goes still. Hendra's press office. A day-rate, for the real story. Dian pulls the frame."},
     {"t": "\"No reason. Nice picture.\"", "tone": "cool", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "dian_c_after",
+   "ask": "Ask what Dian does after Toba",
+   "st": 1,
+   "when": {"t": 60},
+   "line": "If this story runs, I quit and go freelance. If they kill it, I quit anyway.",
+   "opts": [
+    {"t": "\"Then make sure it runs.\"", "tone": "bold", "fx": {"b": 3, "sp": 2}},
+    {"t": "\"Does your editor know?\"", "tone": "honest", "fx": {"t": 3}, "r": "\"My editor knows I'm difficult. That's all my editor knows.\""},
+    {"t": "\"Freelance. Brave, and broke.\"", "tone": "funny", "fx": {"b": 2}}
    ]
   },
   {
@@ -211,7 +223,7 @@
   "flirt": {
    "up": ["Careful. I shoot people who look at me like that.", "Say that again. I want it on the record.", "Bold. Good. I like bold."],
    "flat": ["Noted. Off the record. For now.", "You're in my foreground again. On purpose, I think."],
-   "down": ["Not today. Ask me when I'm less angry.", "That was sweet. I'm too tired to be clever back."]
+   "down": ["Ask me when I'm less angry. It might be a while.", "That was sweet. I'm too tired to be clever back."]
   }
  },
  "race": {
@@ -235,6 +247,16 @@
    "You stopped. The ski, or you? The ski. Good.",
    "I've got the frame where it died. You don't want it."
   ],
+  "ahead": {"nico": {
+   "win": ["First, and ahead of Nico. I watched Teo watch you cross. Good frame."],
+   "pod": ["Ahead of Nico. Somebody's envelope bought less than they hoped."],
+   "pts": ["Not the podium. But ahead of Nico, and you did it for free."]
+  }},
+  "behind": {"nico": {
+   "pod": ["Nico got the higher step. I'd love to know what it cost."],
+   "pts": ["Nico ahead of you. I'm shooting the podium. And whoever pays for it."],
+   "back": ["Nico finished ahead. I didn't shoot Nico. I shot Teo's face."]
+  }},
   "crash": [
    "You went down hard. You're standing? Then I'm allowed to breathe.",
    "I shot it before I knew you were fine. I hate that I did."
@@ -265,7 +287,7 @@
      "bg": "shore",
      "who": [["dian", "flat"]],
      "shot": "Dian stands with the long lens on one shoulder at sunset, nodding out at the fish cages, the caldera wall gold behind.",
-     "say": [["dian", "Dian. Jakarta. Sports desk sent me for the race. I shoot what it's parked on."]]
+     "say": [["dian", "Dian. Jakarta. The sports desk sent me for the race. The race can wait."]]
     },
     {
      "bg": "shore",
@@ -304,14 +326,14 @@
     {
      "bg": "cages",
      "who": [["dian", "cold"]],
-     "shot": "Dian turns on the misty plank walkway in the morning, notebook open, holding a pen out toward the camera.",
+     "shot": "Dian turns on the misty plank walkway in the morning, notebook in one hand, holding a pen out toward the camera.",
      "say": [["dian", "Time, place, smell. Write it down. You're my witness. That's the job."]]
     }
    ],
    "ch": [
     {"t": "Write down the time, the foam, the smell", "tone": "honest", "fx": {"t": 4, "b": 3}},
     {"t": "Steady the walkway while Dian leans out", "tone": "bold", "fx": {"sp": 4, "b": 2}},
-    {"t": "Ask the feed-boat crew what they think", "fx": {"b": 2, "t": 2}, "r": "A deckhand shrugs: four hundred families eat from these cages. The deckhand knows what the foam is too."}
+    {"t": "Ask the feed-boat crew what they think", "fx": {"b": 2, "t": 2}, "r": "A deckhand shrugs: these wages feed six people at home. The foam? The deckhand knows."}
    ]
   },
   {
@@ -420,7 +442,7 @@
     {
      "bg": "balige",
      "who": [["nour", "flat"]],
-     "shot": "Nour stands at the edge of the press scrum at dusk in a black broadcast vest with green-and-yellow panels, handheld microphone lowered, watching.",
+     "shot": "Nour stands at the edge of the press scrum at dusk, black zip jacket closed to the collar, handheld microphone lowered, watching.",
      "cap": "The broadcast mic waits at the edge. Nobody is asking about the race now.",
      "v": [
       {"when": {"mahead": "nico"}, "cap": "You beat Nico in moto 1. The broadcast mic wants this answer more."},
@@ -430,7 +452,7 @@
    ],
    "ch": [
     {"t": "\"The village is right. Move the cages.\"", "tone": "bold", "fx": {"flag": "tob_spoke", "tk": {"ruth": 10}, "b": 4, "sp": 4}, "r": "Dian's pen moves fast. By dark, Hendra's hospitality tent is coming down."},
-    {"t": "\"Four hundred people work those cages.\"", "fx": {"flag": "tob_hendra_side", "bk": {"hendra": 4}}, "r": "Dian writes it down word for word. That's worse than arguing."},
+    {"t": "\"Four hundred people work those cages.\"", "fx": {"flag": ["tob_hendra_side", "tob_fee"], "bk": {"hendra": 4}}, "r": "Dian writes it down word for word. That's worse than arguing."},
     {"t": "\"I'm here to race.\"", "tone": "cool", "fx": {"t": -2}}
    ]
   },
@@ -471,7 +493,7 @@
      "t": "Stop Dian talking",
      "heart": true,
      "tone": "bold",
-     "need": {"sp": 35, "sober": true},
+     "need": {"sp": 45, "sober": true},
      "fx": {"flag": "tob_kissed", "sp": 6},
      "then": [
       {"kind": "kiss", "who": [["dian", "up"]], "cap": "Dian stops talking. The pier lamp hums. A canoe knocks the shore."}
@@ -490,8 +512,8 @@
     {
      "bg": "terraces",
      "who": [["dian", "up"]],
-     "shot": "Dian sits astride a small dusty motorbike on a hill road in early morning mist, holding a spare helmet out toward the camera.",
-     "cap": "Dian's motorbike, a spare helmet, and a road that is mostly potholes. Get on."
+     "shot": "Dian sits astride a dusty motorbike at the edge of the rice terraces in early morning mist, holding a spare helmet out toward the camera.",
+     "cap": "Dian's motorbike, a spare helmet, and a road up here that was mostly potholes."
     },
     {
      "bg": "terraces",
@@ -538,7 +560,7 @@
      "bg": "shore",
      "who": [["dian", "up"]],
      "shot": "Dian sits on an upturned fishing canoe at dusk, laughing, the old pier and its unlit lamp behind.",
-     "say": [["dian", "My editor calls the lake colour. As in, add some. It's dying in colour."]]
+     "say": [["dian", "My editor calls the lake 'colour'. Background. It's dying in full colour."]]
     },
     {
      "bg": "shore",
@@ -555,7 +577,7 @@
    ],
    "ch": [
     {"t": "Ask what Dian wants, after this week", "heart": true, "tone": "honest", "fx": {"sp": 6, "b": 3}},
-    {"t": "Ask for the worst editor story", "tone": "funny", "fx": {"b": 3}},
+    {"t": "Ask about the worst editor Dian ever had", "tone": "funny", "fx": {"b": 3}},
     {"t": "Tell Dian about your grandmother's kitchen", "tone": "honest", "fx": {"b": 3, "t": 2}}
    ]
   }
@@ -630,7 +652,7 @@
    "opts": [
     {"t": "\"Come to Miami. Shoot the home round.\"", "heart": true, "tone": "bold", "need": {"b": 50, "sp": 60}, "fx": {"flag": "tob_dian_miami", "trav": 1, "rom": 2, "sp": 6}},
     {"t": "\"Havasu. Promise me.\"", "heart": true, "tone": "honest", "fx": {"flag": "hv_dian", "rom": 7, "sp": 4}},
-    {"t": "\"Thank you for this week, Dian.\"", "tone": "honest", "fx": {"flag": "tob_dian_memory", "rom": 0, "b": 3}}
+    {"t": "\"Thank you for this week, Dian.\"", "tone": "honest", "fx": {"flag": "tob_dian_memory", "rom": 0, "b": 3, "keep": "A lens cap from Dian's vest, left with Poltak"}, "r": "Poltak finds you at the paddock gate with a lens cap. Dian's. No note."}
    ]
   },
   {
@@ -657,7 +679,7 @@
  "follow": {
   "greet": {
    "up": [
-    "Another paddock, another lake nobody's looking at. Hello.",
+    "Another paddock. Nobody's looking at the water but me. Hello.",
     "My editor thinks I'm here for sport. I'm here for you. And sport.",
     "I shot your start from the pontoon. Don't ask to see it."
    ],
@@ -674,7 +696,7 @@
    "cold": [
     "Not now. I'm angry at someone who owes me money.",
     "Give me an hour. I'm mid-argument with Jakarta.",
-    "If you're going to say it's complicated, say it later."
+    "Later. I'm cropping someone out of a picture. Not you. Yet."
    ]
   },
   "chats": [
@@ -702,7 +724,7 @@
    "pod": ["Podium. I got the spray off the bow. Framing it."],
    "pts": ["Points. Honest work. I'd print that."],
    "back": ["Rough one. The water didn't care. I did."],
-   "dnf": ["You stopped. Ski? Ski. Good. I can breathe."],
+   "dnf": ["DNF. I watched the ski, not the clock. You're fine? Then fine."],
    "crash": ["I put the lens down and ran. Don't make me do that again."]
   },
   "sched": [
@@ -749,12 +771,12 @@
   {
    "when": {"flag": ["tob_dian_memory", "tob_kissed"]},
    "x": "A print of the caldera in the mail. One kiss by the lake, filed under nobody.",
-   "card": {"pic": "postcard", "lines": ["Dian Pratiwi went freelance after Toba.", "The first print sold was the caldera. The best one was never for sale."]}
+   "card": {"pic": "print", "lines": ["Dian Pratiwi went freelance after Toba.", "The first print sold was the caldera. The best one was never for sale."]}
   },
   {
    "when": {"flag": "tob_dian_memory"},
    "x": "A print of the caldera in the mail, and a note: honest light, honest rider.",
-   "card": {"pic": "postcard", "lines": ["Dian Pratiwi went freelance after Toba.", "The caldera hangs over your workbench. It still looks like early morning."]}
+   "card": {"pic": "print", "lines": ["Dian Pratiwi went freelance after Toba.", "The caldera hangs over your workbench. It still looks like early morning."]}
   },
   {
    "x": "At Toba, one photographer shot the cages, not the race. You know who was right.",
