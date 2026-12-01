@@ -1,0 +1,340 @@
+{
+ "c": "olb",
+ "n": "Olbia",
+ "country": "Italy",
+ "accent": "#c98a7a",
+ "trophy": "The Maestrale Trophy",
+ "world": "Present-day Olbia, Sardinia, Italy: the old harbour between two long piers, pink-grey Gallura granite, the sheer island of Tavolara at the gulf's mouth, white ferries the size of apartment blocks, rows of mussel floats, aperitif on the pedestrian main street, superyachts at anchor, whitecaps when the maestrale blows.",
+ "allow": [
+  "Olbia",
+  "Sardinia",
+  "Sardinian",
+  "Sardinians",
+  "Gallura",
+  "Italy",
+  "Italian",
+  "Tavolara",
+  "the Gulf of Olbia",
+  "the Mediterranean",
+  "Mediterranean",
+  "Molo Brin",
+  "Maestrale",
+  "maestrale",
+  "Corsica",
+  "Genoa",
+  "Key West",
+  "French"
+ ],
+ "deny": [
+  "Aquabike",
+  "UIM",
+  "Costa Smeralda",
+  "Porto Cervo",
+  "Yacht Club Costa Smeralda",
+  "Tirrenia",
+  "Moby",
+  "Grimaldi",
+  "Corsica Ferries",
+  "GNV",
+  "Grand Prix of Sardinia",
+  "Sardegna Grand Prix"
+ ],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "corso",
+  "lantern",
+  "tender"
+ ],
+ "places": {
+  "quay": {
+   "n": "the Molo Brin quay paddock",
+   "kind": "pits",
+   "roles": [
+    "pits"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "venue": true,
+   "p": "Canopies and ski trailers along a long stone quay, the green harbour between two piers, a white ferry towering beyond, pink granite hills behind the town.",
+   "pn": "Quay lamps shining on dark stone, a ferry's lit decks towering over the harbour, the water black and slapping at the steps.",
+   "acts": [
+    "olb_a_practice",
+    "olb_a_wrench"
+   ]
+  },
+  "piers": {
+   "n": "the old harbour piers",
+   "kind": "work",
+   "roles": [
+    "work",
+    "water"
+   ],
+   "o": [
+    5,
+    20
+   ],
+   "p": "Weathered wooden piers in the old harbour, a small work boat heaped with mussel lines, rows of floats across green water, Tavolara grey on the horizon.",
+   "pn": "The old harbour piers at dusk, mussel floats in dark rows, a red sky behind Tavolara, a pilot boat's mast light coming on.",
+   "acts": [
+    "olb_a_mussels",
+    "olb_a_swim"
+   ]
+  },
+  "corso": {
+   "n": "the main street at aperitif",
+   "kind": "bar",
+   "roles": [
+    "eat",
+    "bar"
+   ],
+   "o": [
+    17,
+    25
+   ],
+   "dim": 1,
+   "pn": "A granite-paved pedestrian street at dusk, café tables under string lights, orange spritz glasses glowing, a lit church front at the far end.",
+   "acts": [
+    "olb_a_aperitif",
+    "olb_a_dinner"
+   ]
+  },
+  "tender": {
+   "n": "Venturi's tender at the quay steps",
+   "kind": "water",
+   "roles": [],
+   "o": [
+    12,
+    26
+   ],
+   "p": "A long varnished launch with cream cushions tied at worn stone steps in the old harbour, a lunch table laid under a white awning, noon glare on the water.",
+   "pn": "A varnished launch at the quay steps at night, its deck lights low, a large yacht's lights far out on the black gulf."
+  },
+  "lantern": {
+   "n": "the Lantern",
+   "kind": "party",
+   "roles": [
+    "party"
+   ],
+   "o": [
+    10,
+    26
+   ],
+   "p": "A tall white motor yacht moored stern-to on a stone quay, its gangway down, teak decks scrubbed pale, the harbour bright behind.",
+   "pn": "A tall white yacht's aft deck at night, warm deck lights, a small stage built over the teak, the harbour lamps beyond the rail.",
+   "acts": [
+    "olb_a_lantern"
+   ]
+  },
+  "cove": {
+   "n": "a granite cove facing Tavolara",
+   "kind": "beach",
+   "roles": [
+    "beach",
+    "water"
+   ],
+   "o": [
+    6,
+    21
+   ],
+   "p": "Rounded pink granite boulders around a small cove, clear turquoise water over pale sand, the sheer cliff of Tavolara across the gulf.",
+   "pn": "A granite cove at dusk, Tavolara black against a red sky, the water gone glassy and dark between the boulders.",
+   "acts": [
+    "olb_a_cove"
+   ]
+  },
+  "hotel": {
+   "n": "the harbour hotel",
+   "kind": "hotel",
+   "roles": [
+    "stay"
+   ],
+   "lodge": "teamhotel",
+   "o": [
+    0,
+    24
+   ],
+   "p": "A small hotel lobby of pale granite and white plaster, a ceiling fan, green shutters open on the harbour, a front desk with nothing readable on it.",
+   "pn": "The hotel lobby at midnight, one lamp on the empty front desk, the shutters closed, the harbour lights through the slats."
+  }
+ },
+ "ev": {
+  "quay": {
+   "race": "Canopies and flags with no logos along the stone quay, a small grandstand, the course's buoys between the two piers, Tavolara on the horizon, whitecaps out on the gulf."
+  }
+ },
+ "acts": [
+  {
+   "id": "olb_a_practice",
+   "at": "quay",
+   "label": "Practice laps between the piers",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "olb_a_wrench",
+   "at": "quay",
+   "label": "Work on the ski at the container",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "xp": {
+    "wrench": 15
+   }
+  },
+  {
+   "id": "olb_a_mussels",
+   "at": "piers",
+   "label": "Haul mussel lines with Efisio",
+   "slot": [
+    "m"
+   ],
+   "cost": 0,
+   "en": -15,
+   "xp": {
+    "fit": 15
+   },
+   "fx": {
+    "cash": 60,
+    "bk": {
+     "efisio": 2
+    }
+   }
+  },
+  {
+   "id": "olb_a_swim",
+   "at": "piers",
+   "label": "Swim off the end of the pier",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "olb_a_aperitif",
+   "at": "corso",
+   "label": "A spritz on the main street",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 20,
+   "en": 5,
+   "fx": {
+    "pmood": 4
+   }
+  },
+  {
+   "id": "olb_a_dinner",
+   "at": "corso",
+   "label": "Dinner off the main street",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 45,
+   "en": 15
+  },
+  {
+   "id": "olb_a_lantern",
+   "at": "lantern",
+   "label": "Rehearse your set on the Lantern's stage",
+   "slot": [
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "fx": {
+    "mrep": 1
+   }
+  },
+  {
+   "id": "olb_a_cove",
+   "at": "cove",
+   "label": "Swim the cove",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": 10,
+   "fx": {
+    "pmood": 5
+   }
+  }
+ ],
+ "dates": {
+  "olb_freedive": {
+   "label": "A breath-hold lesson at the cove",
+   "at": "cove",
+   "slot": "m",
+   "cost": 50,
+   "en": -20
+  },
+  "olb_aperitivo": {
+   "label": "Aperitif on the main street",
+   "at": "corso",
+   "slot": "e",
+   "cost": 30,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}.",
+   "{town}: {me} wins between the piers.",
+   "{me} wins in the {town} chop."
+  ],
+  "pod": [
+   "A podium for {me} in {town}.",
+   "{me} on the {trophy} podium.",
+   "{town}: {me} rides the wind onto the podium."
+  ],
+  "pts": [
+   "{me} scores points in {town}.",
+   "{place} in {town} for {me}.",
+   "{me} takes points home from the {town} chop."
+  ],
+  "back": [
+   "{town} humbles {me}.",
+   "A hard weekend for {me} in {town}.",
+   "{me} finishes {place} in {town}."
+  ],
+  "dnf": [
+   "{me} out in {town}.",
+   "{town} ends early for {me}.",
+   "No finish for {me} between the piers."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "ciao",
+   "grazie",
+   "dai",
+   "ajò",
+   "Ajò"
+  ],
+  "check": true
+ }
+}
