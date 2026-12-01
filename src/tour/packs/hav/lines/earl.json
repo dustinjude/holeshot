@@ -27,13 +27,19 @@
     "Well, hey there, friend. Pull up a chair. That one doesn't fold on you.",
     "A racer! Sit down before the sun finds you. Root beer's in the cooler.",
     "Earl Dockery. Duluth, Minnesota, originally. Lately, wherever the races go.",
-    {"x": "Welcome to the RV. The hubcap on the spare tire is a trophy. That's story one.", "at": "rvpark"}
+    {
+     "x": "Welcome to the RV. The hubcap on the spare tire is a trophy. That's story one.",
+     "at": "rvpark"
+    }
    ],
    "flat": [
     "Sit a minute, friend. I've got three stories and all the time in the world.",
     "Grab some shade. The tree doesn't charge, and neither do I.",
     "You're one of the young ones in the paddock. They're all young ones now.",
-    {"x": "Gravel's hot. Keep your shoes on, friend. I learned that one twice.", "at": "rvpark"}
+    {
+     "x": "Gravel's hot. Keep your shoes on, friend. I learned that one twice.",
+     "at": "rvpark"
+    }
    ],
    "down": [
     "Oh, don't mind me. Just a slow day for an old knee.",
@@ -51,13 +57,19 @@
     "There's my friend! I saved you the good chair. The one with four legs.",
     "You want story one, two or three? I'll tell you which is best. It's two.",
     "Look who it is. Sit down, I just got the coffee perking.",
-    {"x": "Grab me that nine-sixteenths, would you, friend? The socket, not the wrench.", "at": "rvpark"}
+    {
+     "x": "Grab me that nine-sixteenths, would you, friend? The socket, not the wrench.",
+     "at": "rvpark"
+    }
    ],
    "flat": [
     "Friend. Sit. The lake's not going anywhere, and neither am I.",
     "Dutch came by. Said four words. I'm still thinking about two of them.",
     "Glass early, wind late. Forty-five years this lake's kept that schedule.",
-    {"x": "Sand's cold this early. Best thing about the desert, and nobody knows it.", "at": "coppercove"}
+    {
+     "x": "Sand's cold this early. Best thing about the desert, and nobody knows it.",
+     "at": "coppercove"
+    }
    ],
    "down": [
     "Bad night's sleep. The RV settles and I think somebody's at the door.",
@@ -75,13 +87,23 @@
     "Friend! You eat yet? Don't fib to me, I can count your ribs from here.",
     "I was telling the fella next door about you. He's from Phoenix. He didn't care.",
     "Sit, sit. I'll tell you about '86, and you pretend it's the first time.",
-    {"x": "We put that engine in, you and me. I keep walking out to look at it.", "when": {"flag": "hav_earl_ski"}}
+    {
+     "x": "We put that engine in, you and me. I keep walking out to look at it.",
+     "when": {
+      "flag": "hav_earl_ski"
+     }
+    }
    ],
    "flat": [
     "There you are. I put a root beer on ice for you an hour ago. It waited.",
     "Friend. Hand me that rag, and tell me something I don't know.",
     "Lake's flat as a dinner plate. Dutch'll say it won't last. Dutch'll be right.",
-    {"x": "Tamsin says you walked the whole channel with her. Good. She needed that.", "when": {"flag": "hav_walk"}}
+    {
+     "x": "Tamsin says you walked the whole channel with her. Good. She needed that.",
+     "when": {
+      "flag": "hav_walk"
+     }
+    }
    ],
    "down": [
     "Oh, I'm all right. One of those days where everybody's somewhere else.",
@@ -101,8 +123,16 @@
     "There's my favourite racer. Don't tell the others. They never come by anyway.",
     "Joanie would've liked you. She'd have fed you till you begged for mercy.",
     "Last week of the season and you're still standing. Proud of you, friend.",
-    {"x": "Forty-one years, and I finished it. And you were right there beside me.", "when": {"flag": "hav_earl_lap"}},
-    {"x": "Take the good chair. I had it re-webbed in Needles for company like you.", "at": "rvpark"}
+    {
+     "x": "Forty-one years, and I finished it. And you were right there beside me.",
+     "when": {
+      "flag": "hav_earl_lap"
+     }
+    },
+    {
+     "x": "Take the good chair. I had it re-webbed in Needles for company like you.",
+     "at": "rvpark"
+    }
    ],
    "flat": [
     "Sit down, friend. The ice is fresh, and the stories are not.",
@@ -110,15 +140,34 @@
     "You know what I like about you? You hear story three like it's brand new.",
     "Socket set's open, friend. You know where the deep ones live by now.",
     "Counted trailers from the bridge. Lost count at the ninth row. Good year.",
-    {"x": "You held that engine steadier than I ever did. Don't tell the machinists.", "when": {"flag": "hav_earl_ski"}},
-    {"x": "Somebody filmed my lap. I've watched it four times. Dutch says three too many.", "when": {"flag": "hav_earl_lap"}},
-    {"x": "Paddock's waking up. Smell that? Two-stroke and coffee. Best smell there is.", "at": "coppercove"}
+    {
+     "x": "You held that engine steadier than I ever did. Don't tell the machinists.",
+     "when": {
+      "flag": "hav_earl_ski"
+     }
+    },
+    {
+     "x": "Somebody filmed my lap. I've watched it four times. Dutch says three too many.",
+     "when": {
+      "flag": "hav_earl_lap"
+     }
+    },
+    {
+     "x": "Paddock's waking up. Smell that? Two-stroke and coffee. Best smell there is.",
+     "at": "coppercove"
+    }
    ],
    "down": [
     "Come sit. I'm having a think about Joanie, and I'd rather not do it alone.",
     "Some days I'm seventy-one all the way through. This is one.",
     "Don't fuss over me, friend. I've been fussed over by experts.",
-    {"x": "The ski quit on me. Wasn't your fault. Wasn't the ski's, really, either.", "when": {"seen": "hav_earl_tow", "noflag": "hav_earl_lap"}}
+    {
+     "x": "The ski quit on me. Wasn't your fault. Wasn't the ski's, really, either.",
+     "when": {
+      "seen": "hav_earl_tow",
+      "noflag": "hav_earl_lap"
+     }
+    }
    ],
    "cold": [
     "Hear it's going to be a windy one.",
@@ -128,42 +177,197 @@
   }
  },
  "chats": [
-  {"id": "earl_c_ski", "ask": "Ask about the old stand-up", "st": 0,
+  {
+   "id": "earl_c_ski",
+   "ask": "Ask about the old stand-up",
+   "st": 0,
    "line": "Won on it in '86. Wore 86 since. Hull's fine. It's the rest of us that rattle.",
    "opts": [
-    {"t": "Ask what it needs", "tone": "honest", "fx": {"t": 3}, "r": "\"Two more hands and an afternoon,\" Earl says. \"I've got the afternoon.\""},
-    {"t": "Run a hand along the hull", "tone": "sweet", "fx": {"b": 4}, "r": "Earl watches your hand the whole length of the hull, like you're petting his dog."},
-    {"t": "Say it looks fast", "tone": "funny", "fx": {"b": 2}, "r": "\"It was,\" Earl says. \"For about eleven minutes in 1986.\""}]},
-  {"id": "earl_c_pits", "ask": "Ask about the first finals here", "st": 1,
+    {
+     "t": "Ask what it needs",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Two more hands and an afternoon,\" Earl says. \"I've got the afternoon.\""
+    },
+    {
+     "t": "Run a hand along the hull",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Earl watches your hand the whole length of the hull, like you're petting his dog."
+    },
+    {
+     "t": "Say it looks fast",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"It was,\" Earl says. \"For about eleven minutes in 1986.\""
+    }
+   ]
+  },
+  {
+   "id": "earl_c_pits",
+   "ask": "Ask about the first finals here",
+   "st": 1,
    "line": "'82. Pits in a dirt lot, one generator. The trophy was a hubcap on a board.",
    "opts": [
-    {"t": "Ask where the hubcap is", "tone": "funny", "fx": {"b": 3}, "r": "Bolted over the RV's spare tire. Earl says it's load-bearing now."},
-    {"t": "Ask how he finished", "tone": "honest", "fx": {"t": 4}, "r": "\"Ninth of eleven. Two fellas sank. I count it as a podium.\""},
-    {"t": "Say you'd have loved it", "fx": {"b": 2, "t": 1}}]},
-  {"id": "earl_c_garage", "ask": "Ask about the winter in the garage", "st": 2,
+    {
+     "t": "Ask where the hubcap is",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Bolted over the RV's spare tire. Earl says it's load-bearing now."
+    },
+    {
+     "t": "Ask how he finished",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Ninth of eleven. Two fellas sank. I count it as a podium.\""
+    },
+    {
+     "t": "Say you'd have loved it",
+     "fx": {
+      "b": 2,
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "earl_c_garage",
+   "ask": "Ask about the winter in the garage",
+   "st": 2,
    "line": "Winter after Joanie. Took the '86 ski to the last bolt. Couldn't put it back.",
    "opts": [
-    {"t": "Ask why he couldn't", "tone": "honest", "fx": {"t": 5}, "r": "\"Took two of us to build it in '86,\" Earl says. \"One of us was left.\""},
-    {"t": "Offer him your hands", "tone": "sweet", "fx": {"b": 5}, "r": "Earl studies your hands like a used truck. \"They'll do, friend.\""},
-    {"t": "Sit with him a while", "fx": {"b": 2, "t": 2}}]},
-  {"id": "earl_c_season", "ask": "Let him ask about your season", "st": 0,
+    {
+     "t": "Ask why he couldn't",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"Took two of us to build it in '86,\" Earl says. \"One of us was left.\""
+    },
+    {
+     "t": "Offer him your hands",
+     "tone": "sweet",
+     "fx": {
+      "b": 5
+     },
+     "r": "Earl studies your hands like a used truck. \"They'll do, friend.\""
+    },
+    {
+     "t": "Sit with him a while",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "earl_c_season",
+   "ask": "Let him ask about your season",
+   "st": 0,
    "line": "Last weekend of the year. How's your grandmother taking all this racing?",
    "opts": [
-    {"t": "Tell him about your grandmother", "tone": "honest", "fx": {"b": 3, "t": 3}, "r": "Earl listens to all of it and asks you to tell her he said hello."},
-    {"t": "Ask him for advice on the finale", "tone": "honest", "fx": {"t": 3}, "r": "\"Ride the glass like it owes you. Ride the wind like you owe it.\""},
-    {"t": "Say she's praying in shifts", "tone": "funny", "fx": {"b": 3}, "r": "\"Tell her to put me on the list,\" Earl says. \"Joanie did doubles.\""}]},
-  {"id": "earl_c_dutch", "ask": "Ask about Dutch", "st": 1,
+    {
+     "t": "Tell him about your grandmother",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 3
+     },
+     "r": "Earl listens to all of it and asks you to tell her he said hello."
+    },
+    {
+     "t": "Ask him for advice on the finale",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Ride the glass like it owes you. Ride the wind like you owe it.\""
+    },
+    {
+     "t": "Say she's praying in shifts",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Tell her to put me on the list,\" Earl says. \"Joanie did doubles.\""
+    }
+   ]
+  },
+  {
+   "id": "earl_c_dutch",
+   "ask": "Ask about Dutch",
+   "st": 1,
    "line": "Forty-some years of Dutch. Maybe nine hundred words out of him. All good ones.",
    "opts": [
-    {"t": "Ask what Dutch said about him", "tone": "funny", "fx": {"b": 3}, "r": "\"He said, 'Earl.' Then he handed me a fish. That's a speech.\""},
-    {"t": "Ask how they met", "tone": "honest", "fx": {"t": 3, "bk": {"dutch": 1}}, "r": "Dutch towed Earl in, in '83. Neither of them has mentioned it since."},
-    {"t": "Say Dutch talks to you", "tone": "bold", "fx": {"b": 1}, "r": "Earl whistles low. \"Forty years, he's never said six words to me in a row.\""}]},
-  {"id": "earl_c_back", "ask": "Bring a cold root beer and apologize", "st": -1,
+    {
+     "t": "Ask what Dutch said about him",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"He said, 'Earl.' Then he handed me a fish. That's a speech.\""
+    },
+    {
+     "t": "Ask how they met",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "bk": {
+       "dutch": 1
+      }
+     },
+     "r": "Dutch towed Earl in, in '83. Neither of them has mentioned it since."
+    },
+    {
+     "t": "Say Dutch talks to you",
+     "tone": "bold",
+     "fx": {
+      "b": 1
+     },
+     "r": "Earl whistles low. \"Forty years, he's never said six words to me in a row.\""
+    }
+   ]
+  },
+  {
+   "id": "earl_c_back",
+   "ask": "Bring a cold root beer and apologize",
+   "st": -1,
    "line": "Glass bottle, too. Somebody raised you right. Sit down, friend. Let's hear it.",
    "opts": [
-    {"t": "Apologize properly", "tone": "honest", "fx": {"t": 10, "b": 3}},
-    {"t": "Explain yourself", "fx": {"t": 5}},
-    {"t": "Just sit with him", "tone": "sweet", "fx": {"t": 6}}]}
+    {
+     "t": "Apologize properly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 3
+     }
+    },
+    {
+     "t": "Explain yourself",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Just sit with him",
+     "tone": "sweet",
+     "fx": {
+      "t": 6
+     }
+    }
+   ]
+  }
  ],
  "react": {
   "listen": {
@@ -234,100 +438,452 @@
   ]
  },
  "beats": [
-  {"id": "earl_joanie", "leg": "R9", "wd": [1, 2], "slot": "e", "at": "rvpark", "label": "Earl's potluck table",
+  {
+   "id": "earl_joanie",
+   "leg": "R9",
+   "wd": [
+    1,
+    2
+   ],
+   "slot": "e",
+   "at": "rvpark",
+   "label": "Earl's potluck table",
    "scene": [
-    {"bg": "rvpark", "who": [["earl", "flat"]],
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "flat"
+      ]
+     ],
      "shot": "Earl in a faded trucker cap and pearl-snap shirt sets a casserole dish on a folding table crowded with covered dishes, warm bulbs along the RV awning, after dark.",
-     "cap": "Earl sets four places at the table. Nobody asks who the fourth one is for."},
-    {"bg": "rvpark", "who": [["earl", "up"]],
+     "cap": "Earl sets four places at the table. Nobody asks who the fourth one is for."
+    },
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
      "shot": "Earl under the RV awning's warm bulbs at night, smiling down at a small framed snapshot of a laughing woman in a parka on a frozen shore.",
-     "say": [["earl", "Joanie. Lake Superior froze to the lighthouse. She hated every minute."]]}],
+     "say": [
+      [
+       "earl",
+       "Joanie. Lake Superior froze to the lighthouse. She hated every minute."
+      ]
+     ]
+    }
+   ],
    "ch": [
-    {"t": "Ask why he sold the house", "tone": "honest", "fx": {"t": 5}, "r": "\"Every room kept asking where she went,\" Earl says. \"I had no answer.\""},
-    {"t": "Ask what Joanie thought of racing", "tone": "sweet", "fx": {"b": 4, "flag": "hav_earl_joanie"}, "r": "\"Hated it. Came to every one. Held the stopwatch like it owed her money.\""},
-    {"t": "Take seconds", "tone": "funny", "fx": {"b": 3, "en": 5}, "r": "Earl beams. Where he's from, seconds is a compliment and thirds is a promise."}]},
-  {"id": "hav_vintage", "leg": "R9", "wd": 3, "slot": "a", "fixed": true, "at": "rvpark", "title": "The story turns",
+    {
+     "t": "Ask why he sold the house",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"Every room kept asking where she went,\" Earl says. \"I had no answer.\""
+    },
+    {
+     "t": "Ask what Joanie thought of racing",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "flag": "hav_earl_joanie"
+     },
+     "r": "\"Hated it. Came to every one. Held the stopwatch like it owed her money.\""
+    },
+    {
+     "t": "Take seconds",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "en": 5
+     },
+     "r": "Earl beams. Where he's from, seconds is a compliment and thirds is a promise."
+    }
+   ]
+  },
+  {
+   "id": "hav_vintage",
+   "leg": "R9",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "rvpark",
+   "title": "The story turns",
    "scene": [
-    {"bg": "rvpark", "who": [["earl", "flat"]],
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "flat"
+      ]
+     ],
      "shot": "Earl kneels in gravel beside an old cream-and-copper stand-up ski in pieces on a stand under a desert tree, afternoon, its engine on a blanket.",
-     "cap": "Earl's '86 ski, in four hundred pieces. He knows every one by name."},
-    {"bg": "rvpark", "who": [["tamsin", "flat"], ["earl", "flat"]],
+     "cap": "Earl's '86 ski, in four hundred pieces. He knows every one by name."
+    },
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ],
+      [
+       "earl",
+       "flat"
+      ]
+     ],
      "shot": "Tamsin in a white linen shirt and frayed straw hat strides up to the RV's folding table in the afternoon, a radio to her mouth, Earl looking up.",
-     "say": [["tamsin", "Earl, I'm borrowing your racer. The channel, now, before the boats fill it."]]},
-    {"bg": "rvpark", "who": [["earl", "flat"]],
+     "say": [
+      [
+       "tamsin",
+       "Earl, I'm borrowing your racer. The channel, now, before the boats fill it."
+      ]
+     ]
+    },
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "flat"
+      ]
+     ],
      "shot": "Earl with a white walrus moustache wipes his hands on a red rag beside the half-built stand-up, afternoon, an easy smile toward the camera.",
-     "say": [["earl", "Engine mount's a four-hand job, friend. I've had two since Joanie."]],
-     "v": [{"when": {"flag": "hav_earl_joanie"}, "say": [["earl", "Joanie used to hold the engine while I bolted. Four hands. I've got two."]]}]},
-    {"kind": "card", "cap": "Earl's lap is at dawn tomorrow. Tamsin's channel is now. One afternoon."}],
+     "say": [
+      [
+       "earl",
+       "Engine mount's a four-hand job, friend. I've had two since Joanie."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "hav_earl_joanie"
+       },
+       "say": [
+        [
+         "earl",
+         "Joanie used to hold the engine while I bolted. Four hands. I've got two."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "card",
+     "cap": "Earl's lap is at dawn tomorrow. Tamsin's channel is now. One afternoon."
+    }
+   ],
    "ch": [
-    {"t": "Hold the engine for Earl", "tone": "sweet", "fx": {"flag": "hav_earl_ski", "b": 10, "t": 5, "xp": {"wrench": 20}, "en": -15},
-     "r": "By dark the engine's in. Earl tightens the last bolt twice, to be sure."},
-    {"t": "Walk the channel with Tamsin", "tone": "honest", "fx": {"flag": "hav_walk", "card": "hav_card_walk", "tk": {"tamsin": 6}, "bk": {"tamsin": 4}, "b": -3},
-     "r": "\"Go on,\" Earl says. \"This ski's waited since Joanie. It's good at waiting.\""}]},
-  {"id": "hav_earl_done", "leg": "R9", "wd": 4, "slot": "m", "fixed": true, "at": "coppercove", "title": "Earl's lap",
-   "var": "hav_earl", "pri": 1, "when": {"flag": "hav_earl_ski"},
+    {
+     "t": "Hold the engine for Earl",
+     "tone": "sweet",
+     "fx": {
+      "flag": "hav_earl_ski",
+      "b": 10,
+      "t": 5,
+      "xp": {
+       "wrench": 20
+      },
+      "en": -15
+     },
+     "r": "By dark the engine's in. Earl tightens the last bolt twice, to be sure."
+    },
+    {
+     "t": "Walk the channel with Tamsin",
+     "tone": "honest",
+     "fx": {
+      "flag": "hav_walk",
+      "card": "hav_card_walk",
+      "tk": {
+       "tamsin": 6
+      },
+      "bk": {
+       "tamsin": 4
+      },
+      "b": -3
+     },
+     "r": "\"Go on,\" Earl says. \"This ski's waited since Joanie. It's good at waiting.\""
+    }
+   ]
+  },
+  {
+   "id": "hav_earl_done",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "m",
+   "fixed": true,
+   "at": "coppercove",
+   "title": "Earl's lap",
+   "var": "hav_earl",
+   "pri": 1,
+   "when": {
+    "flag": "hav_earl_ski"
+   },
    "scene": [
-    {"kind": "pov", "bg": "coppercove", "who": [["earl", "flat"]],
+    {
+     "kind": "pov",
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "flat"
+      ]
+     ],
      "shot": "Bare handlebars at dawn on glassy blue water, Earl alongside on an old cream-and-copper stand-up in a white open-face helmet, red mountains mirrored behind.",
-     "cap": "Half throttle, side by side. The old engine coughs, catches, holds your pace."},
-    {"bg": "coppercove", "who": [["earl", "up"], ["dutch", "flat"]],
+     "cap": "Half throttle, side by side. The old engine coughs, catches, holds your pace."
+    },
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "up"
+      ],
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
      "shot": "Earl leans an old stand-up ski around an orange buoy on glassy water at dawn, the paddock lined along the sand, Dutch in a wide-brim hat at the waterline.",
-     "cap": "Last buoy. The whole paddock is standing on the sand, and nobody is working."},
-    {"bg": "coppercove", "who": [["earl", "up"]],
+     "cap": "Last buoy. The whole paddock is standing on the sand, and nobody is working."
+    },
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
      "shot": "Earl sits on the sand beside his stand-up at dawn, white helmet in his lap, crying openly under the white walrus moustache, the lake glassy behind.",
-     "say": [["earl", "Don't mind me, friend. Forty-one years. They all came out at once."]],
-     "v": [{"when": {"flag": "hav_earl_joanie"}, "say": [["earl", "Joanie said I'd bawl. I said I wouldn't. Forty-one years, she's still right."]]}]}],
+     "say": [
+      [
+       "earl",
+       "Don't mind me, friend. Forty-one years. They all came out at once."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "hav_earl_joanie"
+       },
+       "say": [
+        [
+         "earl",
+         "Joanie said I'd bawl. I said I wouldn't. Forty-one years, she's still right."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "Let him have the moment", "tone": "sweet", "fx": {"b": 10, "mood": 10, "flag": "hav_earl_lap"},
-     "r": "Nobody in the paddock says a word until Earl does. He says, \"Well.\""}]},
-  {"id": "hav_earl_tow", "leg": "R9", "wd": 4, "slot": "m", "fixed": true, "at": "coppercove", "title": "Earl's lap",
+    {
+     "t": "Let him have the moment",
+     "tone": "sweet",
+     "fx": {
+      "b": 10,
+      "mood": 10,
+      "flag": "hav_earl_lap"
+     },
+     "r": "Nobody in the paddock says a word until Earl does. He says, \"Well.\""
+    }
+   ]
+  },
+  {
+   "id": "hav_earl_tow",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "m",
+   "fixed": true,
+   "at": "coppercove",
+   "title": "Earl's lap",
    "var": "hav_earl",
    "scene": [
-    {"bg": "coppercove", "who": [["earl", "flat"]],
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "flat"
+      ]
+     ],
      "shot": "Earl in a white open-face helmet sits still on an old cream-and-copper stand-up beside an orange buoy on glassy water at dawn, the engine silent.",
-     "cap": "Second buoy. The engine quits. For one second you think it's Earl. It's the ski."},
-    {"bg": "coppercove", "who": [["earl", "up"]],
+     "cap": "Second buoy. The engine quits. For one second you think it's Earl. It's the ski."
+    },
+    {
+     "bg": "coppercove",
+     "who": [
+      [
+       "earl",
+       "up"
+      ]
+     ],
      "shot": "Earl grins toward the camera from his dead stand-up at the end of a tow rope on glassy water at dawn, waving at the paddock on the sand.",
-     "say": [["earl", "Best seat on the lake, friend. Don't you dare go fast."]],
-     "v": [{"when": {"flag": "hav_walk"}, "say": [["earl", "Don't look like that. You had a job. So did the ski. Only one of you quit."]]}]}],
+     "say": [
+      [
+       "earl",
+       "Best seat on the lake, friend. Don't you dare go fast."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "hav_walk"
+       },
+       "say": [
+        [
+         "earl",
+         "Don't look like that. You had a job. So did the ski. Only one of you quit."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "Tow him in slow", "tone": "sweet", "fx": {"b": 6},
-     "r": "The paddock claps Earl in like he won. He bows from the dead ski."}]},
-  {"id": "earl_letter", "leg": "R9", "wd": [4, 5], "slot": "e", "at": "rvpark", "label": "Earl, glove box open",
-   "when": {"t": 60},
+    {
+     "t": "Tow him in slow",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     },
+     "r": "The paddock claps Earl in like he won. He bows from the dead ski."
+    }
+   ]
+  },
+  {
+   "id": "earl_letter",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "e",
+   "at": "rvpark",
+   "label": "Earl, glove box open",
+   "when": {
+    "t": 60
+   },
    "scene": [
-    {"bg": "rvpark", "who": [["earl", "down"]],
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "down"
+      ]
+     ],
      "shot": "Earl sits sideways in the RV's open driver's door at night under the dome light, the glove box open, a folded letter in its envelope on his knee, cap off.",
-     "cap": "The glove box is open. Earl isn't looking for a map."},
-    {"bg": "rvpark", "who": [["earl", "flat"]],
+     "cap": "The glove box is open. Earl isn't looking for a map."
+    },
+    {
+     "bg": "rvpark",
+     "who": [
+      [
+       "earl",
+       "flat"
+      ]
+     ],
      "shot": "Earl holds up a folded letter at night in the RV's lit open door, its print turned away, his faded trucker cap on his knee, looking toward the camera.",
-     "say": [["earl", "Cardiologist. Nice young fella. Says no more riding. Says it twice."]],
-     "v": [{"when": {"flag": "hav_earl_lap"}, "say": [["earl", "Says no more riding. I read it again tonight. Still says it. I still rode."]]}]}],
+     "say": [
+      [
+       "earl",
+       "Cardiologist. Nice young fella. Says no more riding. Says it twice."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "hav_earl_lap"
+       },
+       "say": [
+        [
+         "earl",
+         "Says no more riding. I read it again tonight. Still says it. I still rode."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
    "ch": [
-    {"t": "Tell him you're glad he rode", "tone": "sweet", "fx": {"b": 5},
-     "r": "\"So am I,\" Earl says. He puts the letter back like it's made of glass."},
-    {"t": "Make him promise to call the doctor", "tone": "honest", "fx": {"flag": "hav_earl_promise", "t": 4},
-     "r": "Earl promises. He writes it on the envelope, so the letter knows too."}]}
+    {
+     "t": "Tell him you're glad he rode",
+     "tone": "sweet",
+     "fx": {
+      "b": 5
+     },
+     "r": "\"So am I,\" Earl says. He puts the letter back like it's made of glass."
+    },
+    {
+     "t": "Make him promise to call the doctor",
+     "tone": "honest",
+     "fx": {
+      "flag": "hav_earl_promise",
+      "t": 4
+     },
+     "r": "Earl promises. He writes it on the envelope, so the letter knows too."
+    }
+   ]
+  }
  ],
  "epi": [
-  {"when": {"flag": ["hav_earl_lap", "hav_earl_promise"]},
+  {
+   "when": {
+    "flag": [
+     "hav_earl_lap",
+     "hav_earl_promise"
+    ]
+   },
    "x": "A video from Earl at Christmas: dawn, glass, an old stand-up, an old man on it.",
-   "card": {"pic": "helmet", "lines": [
-    "Earl's lap, forty-one years late. He sent it with a doctor's appointment card.",
-    "He kept the appointment. The ski stays on its stand now, polished."]}},
-  {"when": {"flag": "hav_earl_lap"},
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Earl's lap, forty-one years late. He sent it with a doctor's appointment card.",
+     "He kept the appointment. The ski stays on its stand now, polished."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "hav_earl_lap"
+   },
    "x": "A video from Earl at Christmas: dawn, glass, an old stand-up, an old man on it.",
-   "card": {"pic": "helmet", "lines": [
-    "Earl watches his lap every night before bed.",
-    "He says you can hear Joanie laughing in it. You can't. He can."]}},
-  {"when": {"flag": "hav_earl_promise"},
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Earl watches his lap every night before bed.",
+     "He says you can hear Joanie laughing in it. You can't. He can."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "hav_earl_promise"
+   },
    "x": "A postcard from an RV park near Yuma: \"Called the doctor. Told you I would.\"",
-   "card": {"pic": "postcard", "lines": [
-    "Earl kept his promise, and the doctor is keeping him.",
-    "The ski is back in pieces. He says that's how he likes it."]}},
-  {"x": "A postcard from an RV park near Yuma, in square machinist's capitals.",
-   "card": {"pic": "postcard", "lines": [
-    "Earl winters in Yuma. The hubcap rides on the spare tire.",
-    "He signs every card the same way: Your friend, Earl."]}}
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Earl kept his promise, and the doctor is keeping him.",
+     "The ski is back in pieces. He says that's how he likes it."
+    ]
+   }
+  },
+  {
+   "x": "A postcard from an RV park near Yuma, in square machinist's capitals.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Earl winters in Yuma. The hubcap rides on the spare tire.",
+     "He signs every card the same way: Your friend, Earl."
+    ]
+   }
+  }
  ]
 }

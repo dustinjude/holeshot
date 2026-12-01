@@ -428,7 +428,6 @@
    "wd": 5,
    "slot": "e",
    "at": "coppercove",
-   "label": "Tamsin's party: the founder",
    "title": "Tamsin's party",
    "scene": [
     {
@@ -488,7 +487,8 @@
      },
      "r": "Nine minutes later you still don't know. You suspect Kip doesn't either."
     }
-   ]
+   ],
+   "fixed": true
   },
   {
    "id": "hav_bag",
@@ -518,7 +518,7 @@
        "when": {
         "flag": "hav_walk"
        },
-       "cap": "Show starts at nine. You know the channel's dead spots now. Tamsin made sure."
+       "cap": "Show at nine. You walked this channel with Tamsin. You know where it's dark."
       }
      ]
     },
@@ -548,7 +548,7 @@
      "light": "night",
      "who": [],
      "shot": "Bare handlebars in the dark at the channel's edge, the lit stone bridge and the show barge ahead, boat lights on black water.",
-     "cap": "You owe Boyd. Tonight you pay him back in water.",
+     "cap": "You owe Boyd. Tonight he collects, and you do the riding.",
      "tag": [
       "run"
      ],
@@ -557,7 +557,7 @@
        "when": {
         "side": "brito"
        },
-       "cap": "Brito, in your ear: \"He takes the bag, we take him. Just ride, {mynum}.\""
+       "cap": "Brito, in your ear: \"He takes the bag, we take him. Just ride.\""
       },
       {
        "when": {
@@ -603,7 +603,14 @@
        "boyd": 20000
       }
      },
-     "r": "You step off the ski and walk. Behind you, nobody says a word. That's worse."
+     "r": "You idle away empty. Behind you, nobody says a word. That's worse.",
+     "need": {
+      "side": [
+       "boyd",
+       "teo",
+       "default"
+      ]
+     }
     }
    ]
   },
@@ -650,12 +657,13 @@
    ],
    "ch": [
     {
-     "t": "\"When the boat turns.\"",
+     "t": "Ride. \"Kill them when the boat turns.\"",
      "tone": "bold",
      "fx": {
       "flag": "hav_lights",
       "card": "hav_card_lights",
-      "b": 4
+      "b": 4,
+      "run": "hav_r_bag"
      },
      "r": "Tamsin nods once and puts both radios face down on the board."
     }
@@ -667,8 +675,6 @@
    "wd": 6,
    "slot": "a",
    "ev": "between",
-   "var": "hav_between",
-   "pri": 1,
    "when": {
     "m1": {
      "px": 3
@@ -688,32 +694,6 @@
       [
        "earl",
        "On the glass, friend! That's how we rode it when the pits were dirt."
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "hav_between_any",
-   "leg": "R9",
-   "wd": 6,
-   "slot": "a",
-   "ev": "between",
-   "var": "hav_between",
-   "scene": [
-    {
-     "bg": "coppercove",
-     "who": [
-      [
-       "tamsin",
-       "flat"
-      ]
-     ],
-     "shot": "Tamsin holds out a cold water bottle toward the camera under a white canopy at midday, the wind starting to lift the canopy's edge.",
-     "say": [
-      [
-       "tamsin",
-       "Drink. Wind's coming. Everybody hides from two till dark."
       ]
      ]
     }

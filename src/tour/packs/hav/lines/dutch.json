@@ -574,24 +574,7 @@
    "scene": [
     {
      "kind": "card",
-     "cap": "Dead glass this morning. Dutch said two-fifteen. Moto 4 runs into it."
-    }
-   ],
-   "ch": [
-    {
-     "t": "Set up for the wind",
-     "tone": "bold",
-     "fx": {
-      "edge": {
-       "turn": 0.005
-      }
-     },
-     "r": "Rory pulls the trim for chop. The glass outside doesn't believe it."
-    },
-    {
-     "t": "Keep the glass setup",
-     "tone": "cool",
-     "fx": {}
+     "cap": "Dead glass this morning. Dutch said two-fifteen. Moto 4 runs straight into it."
     }
    ]
   },
@@ -656,7 +639,7 @@
      "t": "Ask if he'd ever leave the lake",
      "tone": "honest",
      "need": {
-      "t": 60
+      "t": 55
      },
      "fx": {
       "flag": "hav_dutch_sea",

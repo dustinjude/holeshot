@@ -314,9 +314,9 @@
  },
  "press": {
   "win": [
-   "{me} wins at {town}. The season ends on top.",
+   "{me} wins the last weekend of the year at {town}.",
    "{town}: {me} takes the last weekend of the year.",
-   "A privateer wins the finale at {town}."
+   "{town}: {me} has the last word of the season."
   ],
   "pod": [
    "A podium for {me} at {town} to close the year.",
