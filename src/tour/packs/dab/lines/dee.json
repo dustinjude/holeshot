@@ -12,7 +12,7 @@
     "Talk to the clipboard. The clipboard's nicer."
    ],
    "down": [
-    "Not now. The ocean's winning.",
+    "Not now. The goddamn ocean's winning.",
     "Whatever it is, the answer's later.",
     "Go ride. I've got nothing for you."
    ],
@@ -39,7 +39,7 @@
     "You need a wristband, a tech slot or a miracle?",
     "Riders' meeting is mandatory. I take attendance. Personally.",
     {
-     "x": "Mind the tide line. The sand goes soft past the flags.",
+     "x": "Park above the tide line. The Atlantic tows for free and keeps the car.",
      "at": "paddock"
     }
    ],
@@ -68,7 +68,7 @@
    ],
    "flat": [
     "What've you got? Talk while I walk.",
-    "Lunch is in my car. It's been in my car since nine.",
+    "Lunch is in my car. It's been in my car since yesterday.",
     "Hold on. Copy, tower, I see it. Okay. You.",
     {
      "x": "Sided with the lifeguards, huh. Fair. Don't tell them I said fair.",
@@ -90,7 +90,7 @@
   },
   "2": {
    "up": [
-    "There's my favorite problem. Kidding. Mostly.",
+    "There's my problem child. Kidding. Mostly.",
     "You. Good. Somebody sane on this beach.",
     "Grab a water out of my cooler. Not the sandwich. That's mine, in theory.",
     {
@@ -111,7 +111,7 @@
      }
     },
     {
-     "x": "We race the break. I begged every rescue ski on the coast for standby.",
+     "x": "Break course. I've begged every rescue ski on the coast to stand by.",
      "when": {
       "flag": "dab_break"
      }
@@ -130,7 +130,7 @@
   },
   "3": {
    "up": [
-    "Get over here. I saved you half a sandwich. On this beach, that's love.",
+    "Get over here. I saved you half a sandwich. On this beach, that's a medal.",
     "My favorite rider. Don't spread it around, the others will riot.",
     "Copy, copy. Everybody hush, my rider's here.",
     "Watching you come through the break is the only part of this job I like.",
@@ -143,18 +143,18 @@
     }
    ],
    "flat": [
-    "Sit. Tell me something that isn't about surf.",
+    "Talk to me about anything but surf. I'm begging.",
     "You're the only one who asks how I'm doing. It's weird. Keep doing it.",
     "Twenty years running races. You're top five people. Top ten. Top five.",
     "Radio's on. Ignore it unless it screams.",
-    "Pull up a cooler. Best seat on the beach, and it's free.",
+    "That cooler's the best seat on the beach. It's yours.",
     {
-     "x": "Sand's hard as a road past the flags. Don't get cocky on it.",
+     "x": "Sand's hard as a road down by the water. Don't get cocky on it.",
      "at": "paddock"
     }
    ],
    "down": [
-    "One of those days. Stay a minute.",
+    "One of those days. The ocean's been a bastard since six.",
     "I'd quit if I knew how to do anything else.",
     "The promoter wants miracles. I've got a clipboard."
    ],
@@ -218,7 +218,7 @@
      "r": "\"Fourth. Bleeding. Nobody red-flagged it. That's why I'm careful.\""
     },
     {
-     "t": "Say the scar looks good on her",
+     "t": "Ask if the buoy's okay",
      "tone": "funny",
      "fx": {
       "b": 3
@@ -282,7 +282,7 @@
        "ride": 3
       }
      },
-     "r": "Count seven. Go on the seventh. Pray on the eighth, Dee says."
+     "r": "Let the set roll through. Count it. Go behind the last one, Dee says."
     },
     {
      "t": "Say heroes win races",
@@ -375,7 +375,7 @@
    "down": [
     "Yeah. I know that feeling.",
     "Sit. The ocean'll still be there.",
-    "Rough. Take my water. I've got four."
+    "Damn. Take my water. I've got four."
    ]
   },
   "joke": {
@@ -400,20 +400,22 @@
   "win": [
    "You won through that? I told the whole tower. Twice.",
    "I read your number on the PA and my voice cracked. Don't repeat that.",
-   "The promoter wants your picture. Tell him it costs a lunch. Mine."
+   "The promoter wants your picture. Tell him it costs a lunch. Mine.",
+   "Clean race. Thank you."
   ],
   "pod": [
    "Podium. Clean lines, no stupid. That's my favorite kind.",
    "I watched every lap from the tower. You earned that step.",
-   "Good ride. I'm telling everybody on the radio, so get used to it."
+   "Good ride. I'm telling everybody on the radio, so get used to it.",
+   "Clean race. Thank you."
   ],
   "pts": [
    "Clean race. Thank you.",
    "Points in that surf is a real day's work.",
-   "Nothing broke, nobody swam. I'll take that every weekend."
+   "Nothing broke, no rescue ski launched. I'll take that every weekend."
   ],
   "back": [
-   "Rough day. The ocean takes it out on everybody.",
+   "Clean race. Thank you.",
    "Back of the pack, still on the ski. Count it.",
    "Next round. Bring a smaller ocean."
   ],
@@ -438,7 +440,7 @@
     "Points. Solid. I'll take solid every week."
    ],
    "back": [
-    "Rough one. The ocean's a jerk. Next time."
+    "Saw the sheet. The Atlantic owes you one. Next time."
    ],
    "dnf": [
     "Heard you didn't finish. You okay? Text me. Then tell me what broke."
@@ -466,7 +468,7 @@
        "flat"
       ]
      ],
-     "shot": "Dee at the water's edge on hard sand in the afternoon, navy windbreaker and plain cap, headset on, clipboard up, big white surf breaking behind her.",
+     "shot": "Dee at the water's edge on hard sand, afternoon, navy windbreaker and plain cap, headset on, clipboard up, big white surf breaking behind.",
      "cap": "Six-foot sets, and building. The course buoys are somewhere out in that."
     },
     {
@@ -493,7 +495,7 @@
        "down"
       ]
      ],
-     "shot": "Dee pulls her headset down around her neck on the sand, afternoon, rubbing her eyes under the cap, a row of race canopies behind her.",
+     "shot": "Dee on the sand in the afternoon, navy windbreaker, headset pulled down around her neck, rubbing her eyes under her cap, race canopies behind her.",
      "say": [
       [
        "dee",
@@ -509,7 +511,7 @@
        "flat"
       ]
      ],
-     "shot": "Jordan in a red patrol jacket over a red rash guard, arms crossed, looking past the breakers toward the open swell, afternoon, whistle on a cord.",
+     "shot": "Jordan in a red patrol jacket without insignia over a red rash guard, arms crossed, looking past the breakers at the open swell, afternoon.",
      "say": [
       [
        "jordan",
@@ -529,7 +531,7 @@
        "cold"
       ]
      ],
-     "shot": "Dee with her clipboard and Jordan in a red patrol jacket stand apart on the hard sand, both turning toward the camera, surf white behind, afternoon.",
+     "shot": "Dee with her clipboard and Jordan in a red patrol jacket without insignia stand apart on hard sand, both turning toward the camera, afternoon.",
      "cap": "They both turn and look at you, like you're the tiebreaker. You are."
     }
    ],
@@ -587,7 +589,7 @@
          "cold"
         ]
        ],
-       "shot": "Jordan in a red patrol jacket over a red rash guard stands knee-deep in foam, rescue tube in one hand, staring hard toward the camera, afternoon.",
+       "shot": "Jordan in a red patrol jacket without insignia, knee-deep in foam, rescue tube in one hand, staring hard toward the camera, afternoon.",
        "say": [
         [
          "jordan",
@@ -611,7 +613,7 @@
        "flat"
       ]
      ],
-     "shot": "Dee strides across the motel's cracked lot in the afternoon, headset on, windbreaker flapping, car keys in one hand and clipboard under her arm.",
+     "shot": "Dee strides across the motel's cracked lot in the afternoon, navy windbreaker flapping, headset around her neck, clipboard under her arm.",
      "cap": "Dee's car is parked across two spaces. She didn't bother with the lines."
     },
     {
@@ -622,11 +624,15 @@
        "flat"
       ]
      ],
-     "shot": "Dee stops at the edge of the broken seawall slabs in the afternoon, one hand on her headset, looking straight toward the camera.",
+     "shot": "Dee stops at the edge of the broken seawall slabs, afternoon, navy windbreaker, headset around her neck, looking straight toward the camera.",
      "say": [
       [
        "dee",
-       "Safety meeting, lifeguards' shack, now. That's where they write the course move."
+       "Sorry, Walt. I'm stealing a rider."
+      ],
+      [
+       "dee",
+       "Lifeguard shack, now. We draft the course move today. I need a rider on it."
       ]
      ]
     }
@@ -642,7 +648,7 @@
        "jordan": 6
       }
      },
-     "r": "Three hours on folding chairs. Your name goes on the draft, under the lieutenant's."
+     "r": "Three hours on folding chairs. Your name goes on the draft under Jordan's."
     }
    ]
   },
@@ -668,7 +674,7 @@
        "flat"
       ]
      ],
-     "shot": "Dee at the front of a crowded white riders' meeting tent in the morning, headset around her neck, clipboard raised, rows of folding chairs facing her.",
+     "shot": "Dee at the front of a crowded white riders' meeting tent, morning, headset around her neck, clipboard raised, rows of chairs facing her.",
      "cap": "Riders' meeting. Forty riders, one coffee urn, nobody sitting where they should."
     },
     {
@@ -679,7 +685,7 @@
        "flat"
       ]
      ],
-     "shot": "Dee holds a stapled safety draft up in one hand at the front of the riders' meeting tent, morning, reading glasses on, pen in her teeth.",
+     "shot": "Dee holds up a stapled draft of blurred pages at the front of the riders' meeting tent, morning, reading glasses on, pen in her teeth.",
      "say": [
       [
        "dee",
@@ -699,7 +705,7 @@
      "say": [
       [
        "camille",
-       "Surf is for surfers. I came here to race."
+       "Surf is for surfers, no? Past the bar is the sea."
       ]
      ]
     },
@@ -711,11 +717,11 @@
        "down"
       ]
      ],
-     "shot": "Nico Altamar in a crimson team polo sits at the end of a row of folding chairs in the meeting tent, morning, looking down at clasped hands.",
+     "shot": "Nico Altamar in a printed silk shirt with crimson palms over a white tee sits at a row's end, morning, eyes on clasped hands.",
      "say": [
       [
        "nico",
-       "Whatever. I ride anything."
+       "Surf, flat, whatever. Dale. I ride anything."
       ]
      ]
     },
@@ -728,7 +734,7 @@
       ]
      ],
      "shot": "Dee looks straight toward the camera from the front of the riders' meeting tent, morning, a short smile, clipboard against her chest.",
-     "cap": "The room looks at the safety plan, then at you. Your hand will carry it."
+     "cap": "Forty riders look at the draft, then at you. Where your hand goes, theirs go."
     }
    ],
    "ch": [
@@ -784,7 +790,7 @@
        "flat"
       ]
      ],
-     "shot": "Dee at the front of a crowded white riders' meeting tent in the morning, headset around her neck, clipboard raised, rows of folding chairs facing her.",
+     "shot": "Dee at the front of a crowded white riders' meeting tent, morning, headset around her neck, clipboard raised, rows of chairs facing her.",
      "cap": "Riders' meeting. Forty riders, one coffee urn, nobody sitting where they should."
     },
     {
@@ -815,7 +821,7 @@
      "say": [
       [
        "camille",
-       "Surf is for surfers. I came here to race."
+       "Surf is for surfers, no? Past the bar is the sea."
       ]
      ]
     },
@@ -827,11 +833,11 @@
        "down"
       ]
      ],
-     "shot": "Nico Altamar in a crimson team polo sits at the end of a row of folding chairs in the meeting tent, morning, looking down at clasped hands.",
+     "shot": "Nico Altamar in a printed silk shirt with crimson palms over a white tee sits at a row's end, morning, eyes on clasped hands.",
      "say": [
       [
        "nico",
-       "Whatever. I ride anything."
+       "Surf, flat, whatever. Dale. I ride anything."
       ]
      ]
     },
@@ -843,8 +849,8 @@
        "flat"
       ]
      ],
-     "shot": "Dee counts raised hands from the front of the riders' meeting tent, morning, pen moving down the clipboard, headset crackling at her neck.",
-     "cap": "It's close. Dee counts twice. Your hand is one of forty."
+     "shot": "Dee at the front of the riders' meeting tent, morning, pen raised over the clipboard, headset around her neck, looking toward the camera.",
+     "cap": "Nobody moves first. Your hand is one of forty, and it's the one she's watching."
     }
    ],
    "ch": [
@@ -923,7 +929,7 @@
    "card": {
     "pic": "lanyard",
     "lines": [
-     "Dee Castellano ran the next race on the sand, past the bar.",
+     "Dee Castellano ran the next Daytona round, with the course past the bar.",
      "The safety draft is laminated and taped inside the race office door."
     ]
    }
