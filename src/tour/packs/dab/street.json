@@ -3,7 +3,7 @@
   "scene": [
    {"bg": "paddock", "who": [],
     "shot": "A white rental sedan sunk to its hubcaps in soft dry sand above the tide line by day, a sunburnt couple in sun hats beside it.",
-    "cap": "A rental car, sunk to the hubcaps in soft sand. The couple argue about whose idea it was."},
+    "cap": "A rental car, sunk to the hubcaps. The couple argue about whose idea it was."},
    {"bg": "paddock", "who": [["cody", "up"]],
     "shot": "Cody grins from the driver's window of a rusty pickup on the hard sand by day, one arm out, a tow strap on the seat.",
     "say": [["cody", "Hard sand's for driving. Soft sand's for paying me. Grab a corner."]]}],
@@ -19,7 +19,7 @@
     "cap": "An old man in the next booth has been watching your trailer through the window."},
    {"bg": "diner", "who": [],
     "shot": "The old man in the diner booth holds up an old black-and-white snapshot of a race car on a beach, its edges curled, morning light.",
-    "cap": "He raced cars on that sand, back then. \"You could hear us all the way to Ormond.\""}],
+    "cap": "He raced cars on that sand once. \"You could hear us in Ormond.\""}],
   "ch": [
    {"t": "Listen to the whole story", "tone": "honest", "fx": {"pmood": 5},
     "r": "Forty minutes, two refills. He crashed twice and married the nurse."},
@@ -29,7 +29,7 @@
   "scene": [
    {"bg": "pier", "who": [],
     "shot": "A swimmer's head and one raised arm in a dark channel of water beside the pier pilings by day, the surf white on either side.",
-    "cap": "A swimmer by the pilings, going out fast in the one calm patch of water. That's the rip."},
+    "cap": "A swimmer by the pilings, going out fast in the one calm patch. That's the rip."},
    {"bg": "pier", "who": [["jordan", "cold"]],
     "shot": "Jordan sprints down the sand toward the surf by day, rescue tube trailing, whistle in the teeth, red jacket flying open.",
     "cap": "Jordan is already running, whistle in the teeth, the tube trailing on its strap."}],

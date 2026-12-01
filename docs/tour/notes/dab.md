@@ -52,6 +52,21 @@ Cross-pack flags this pack **reads**: `mia_boyd_freight`, `mia_roof_promise`, `m
 - Dee raced runabouts out of Tampa; the scar on her chin is from a buoy in '97.
 - The diner's name is the Exit 261 Diner (the bible's); the fish camp is Gator's Rest (the bible's).
 
+## Flags added while writing
+
+`dab_crate_sand` (Hollins: you left the crate on the sand), `dab_handoff_made`, `_lost`, `_pinched` (runs.json outcomes), `dab_walt_slab` (Walt), `dab_jordan_rip`, `dab_jordan_broke`, `dab_jordan_follow`, `dab_jordan_owned` (Jordan): each set and read inside the pack. `dab_hollins_met` is the engine's (`meet:"hollins"`).
+
+## Checker at hand-in
+
+- This branch alone: 1 error, `jordan_rip`'s host `nico_rip`, which is on plate-one-tr.
+- With plate-one-tr and plate-one-mia: 0 errors and 0 warnings in dab. Pictures 216 of 230.
+- `--complete` on the same: one dab error, `jordan.dock[0].bg` names `hav:enddock`, which waits for Havasu's pack (C13): the place id must match theirs.
+
 ## Open points
 
-See the end of this file; updated as the pack is written.
+1. `hav:enddock` in Jordan's dock panel: C13 to confirm the id of the dock place.
+2. The engine's follow gate is bond 50 (`LDEF.gates.follow`); a town week reaches about 30-35 (lesson 46). Jordan's choice reads bond 30, but the engine's gate may still hide it.
+3. Saturday's ♥ count: the pier night (2 ♥) plus a tower date that morning could make 4; the race-morning seam likely blocks the date. Engine to confirm.
+4. A follower Jordan has no Miami schedule before Olbia (L7).
+5. "Tell Hollins" does not grow Rafael's debt to Boyd (no effect exists).
+6. Bible race reactions with conditions (Hollins writing something down when a description is active) can't be written: race lines take no `when`.
