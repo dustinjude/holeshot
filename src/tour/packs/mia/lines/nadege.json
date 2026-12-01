@@ -75,7 +75,7 @@
     "You came back. People don't come back to the Basin. They come back to me.",
     "When we win this, I'll name a staircase after you. A small one.",
     {
-     "x": "Thirty-five years of nobody, and this concrete still stands. Like me.",
+     "x": "Three decades of nobody, and this concrete still stands. Like me.",
      "at": "basin"
     }
    ],
@@ -134,7 +134,7 @@
    "flat": [
     "Give me three good things. I'll make them four in the pitch.",
     "I wrote your quote for the paper. You said something brave. Approve it.",
-    "The commission meets in September. Until then, everything is September.",
+    "Every commissioner has a cousin. I've had coffee with all the cousins.",
     {
      "x": "I sold the Basin to a yacht broker in the next tent. He doesn't know yet.",
      "at": "marina"
@@ -171,7 +171,7 @@
     "Look at us. A promoter and a privateer. A whole industry.",
     "When I'm old I'll tell people I discovered you. Correct me and you're out.",
     {
-     "x": "Racing in my water, and next September on the calendar. In ink.",
+     "x": "The vote passed and I still read the minutes every morning. Still there.",
      "when": {
       "flag": "mia_vote_pass"
      }
@@ -543,7 +543,7 @@
        "up"
       ]
      ],
-     "shot": "Nadège Célestin in a marigold headwrap and cobalt blazer at the foot of the graffiti grandstand after sunset, a last red line of sky behind the skyline.",
+     "shot": "Nadège Célestin in a marigold headwrap and cobalt blazer at the foot of the graffiti grandstand after dark, the lit skyline across the water behind her.",
      "cap": "Nadège meets you at the fence with two phones and no small talk."
     },
     {
@@ -623,10 +623,24 @@
     {
      "t": "\"Who's VOS?\"",
      "tone": "honest",
+     "need": {
+      "noflag": "mia_vos_signed"
+     },
      "fx": {
       "t": 3
      },
      "r": "\"A fund with a chrome logo nobody can read. They pay on time. Mostly.\""
+    },
+    {
+     "t": "\"What does VOS want from you?\"",
+     "tone": "honest",
+     "need": {
+      "flag": "mia_vos_signed"
+     },
+     "fx": {
+      "t": 3
+     },
+     "r": "\"A clean face on a chrome slide. Mine since April. Yours since yesterday.\""
     },
     {
      "t": "\"Why me?\"",
@@ -1074,6 +1088,9 @@
     {
      "t": "\"Keep VOS. Keep your backer.\"",
      "tone": "cool",
+     "fx": {
+      "cx": 1
+     },
      "r": "\"Good. Practical. I hate practical. Thank you.\""
     },
     {
@@ -1085,7 +1102,8 @@
      "fx": {
       "flag": "mia_vos_cut",
       "b": 8,
-      "unspon": "vos"
+      "unspon": "vos",
+      "cx": 1
      },
      "then": [
       {
@@ -1114,7 +1132,8 @@
      "fx": {
       "flag": "mia_vos_cut",
       "b": -6,
-      "unspon": "vos"
+      "unspon": "vos",
+      "cx": 1
      },
      "then": [
       {
@@ -1575,14 +1594,14 @@
   {
    "id": "nadege_neglect",
    "leg": "R8",
-   "wd": 1,
+   "wd": 6,
    "slot": "n",
    "ev": "call",
    "remote": true,
    "when": {
     "flag": "mia_vos_signed",
-    "tx": 35,
-    "cxa": 7
+    "b": 60,
+    "tx": 35
    },
    "title": "The file",
    "fx": {
@@ -1632,7 +1651,7 @@
      "say": [
       [
        "nadege",
-       "I gave it. My house is on a bond. You stopped calling. I chose my house."
+       "A bond, a house, a rider who stopped calling back. I gave them the file."
       ]
      ]
     }
@@ -1787,12 +1806,16 @@
      "light": "day",
      "who": [
       [
+       "ari",
+       "flat"
+      ],
+      [
        "nadege",
        "flat"
       ]
      ],
-     "shot": "Nadège Célestin steps aside from the lectern toward the public-comment microphone, reading glasses in her hand, the commissioners turning to look.",
-     "cap": "Ari takes the public mic, mud on the knees, and says yes. For the buffer. For you."
+     "shot": "Ari Lozano at the public-comment microphone in the commission tent, field vest, mud on the knees, Nadège Célestin watching from the lectern beyond.",
+     "cap": "Ari takes the public mic, still muddy from the lap, and says yes. For the buffer zone."
     },
     {
      "bg": "basin",
@@ -1803,8 +1826,8 @@
        "flat"
       ]
      ],
-     "shot": "Nadège Célestin at the lectern, reading glasses on, watching the five commissioners raise their hands one at a time.",
-     "cap": "Ari sits down. Nadège doesn't breathe. Five hands, one at a time."
+     "shot": "Nadège Célestin at the lectern, reading glasses on, watching the commissioners raise their hands one at a time.",
+     "cap": "Ari sits down. Nadège doesn't breathe. The hands go up one at a time."
     },
     {
      "bg": "basin",
@@ -1861,6 +1884,9 @@
     "sto": {
      "ari": 3
     },
+    "tk": {
+     "ari": 36
+    },
     "noflag": "mia_ari_withdrew"
    },
    "title": "Item seven",
@@ -1873,11 +1899,15 @@
      "light": "day",
      "who": [
       [
+       "ari",
+       "flat"
+      ],
+      [
        "nadege",
        "flat"
       ]
      ],
-     "shot": "Nadège Célestin at the lectern of the white commission tent glancing toward the second row of folding chairs, one hand flat on her notes.",
+     "shot": "Ari Lozano in the second row of folding chairs in the commission tent, field vest, arms folded, Nadège Célestin at the lectern beyond.",
      "cap": "Ari came to the vote and sits in the second row. Seat four keeps glancing over."
     },
     {
@@ -2096,7 +2126,15 @@
         "flag": "mia_ari_withdrew",
         "noflag": "mia_ari_buffer"
        },
-       "cap": "Ari speaks at public comment. Against. Seat four writes it down."
+       "cap": "Seat four reads Ari's letter into the record. It says no, with footnotes."
+      },
+      {
+       "when": {
+        "sto": {
+         "ari": 3
+        }
+       },
+       "cap": "Seat four reads Ari's statement. Against. It names nobody. It doesn't need to."
       }
      ]
     },
@@ -2200,7 +2238,7 @@
       ]
      ],
      "shot": "Nadège Célestin alone in the empty graffiti grandstand at the Basin in golden light, her face lit by a phone held low, one hand over her mouth.",
-     "cap": "In Miami, Nadège watches on her phone, alone in the grandstand it should've filled."
+     "cap": "Back in Miami, Nadège watches on a phone in the grandstand that lost the vote."
     },
     {
      "kind": "phone",
