@@ -21,7 +21,26 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'hs-model-'));
 const gt = (...a) => execFileSync('npx', ['-y', '@gltf-transform/cli@4.1.1', ...a], {stdio: ['ignore', 'pipe', 'inherit']}).toString();
 
-gt('resize', input, join(tmp, 'a.glb'), '--width', '1024', '--height', '1024');
+// A rider rigged by Meshy with Mixamo bone names ("mixamorig:Spine" and so on) gets the names the game's rider uses
+// (rider-fly's: Spine02 at the bottom of the back, then Spine01, Spine, neck), and its animations are dropped, since the
+// game poses the rider itself.
+function riderNames(file) {
+  const b = readFileSync(file), jl = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + jl).toString());
+  if (!(j.nodes || []).some(n => (n.name || '').startsWith('mixamorig:'))) return file;
+  const M = {Spine: 'Spine02', Spine1: 'Spine01', Spine2: 'Spine', Neck: 'neck', HeadTop_End: 'head_end'};
+  for (const n of j.nodes) if ((n.name || '').startsWith('mixamorig:')) { const k = n.name.slice(10); n.name = M[k] || k; }
+  delete j.animations;
+  let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const rest = b.subarray(20 + jl), head = Buffer.alloc(20);
+  head.writeUInt32LE(0x46546C67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(20 + js.length + rest.length, 8);
+  head.writeUInt32LE(js.length, 12); head.writeUInt32LE(0x4E4F534A, 16);
+  writeFileSync(join(tmp, 'r.glb'), Buffer.concat([head, js, rest]));
+  gt('prune', join(tmp, 'r.glb'), join(tmp, 'r2.glb'));
+  console.log('Mixamo bone names changed to the rider\'s, animations dropped.');
+  return join(tmp, 'r2.glb');
+}
+
+gt('resize', riderNames(input), join(tmp, 'a.glb'), '--width', '1024', '--height', '1024');
 gt('jpeg', join(tmp, 'a.glb'), join(tmp, 'b.glb'), '--quality', '85');
 gt('quantize', join(tmp, 'b.glb'), join(tmp, 'c.glb'));
 mkdirSync(join(tmp, 'out'));
