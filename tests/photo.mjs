@@ -1,278 +1,391 @@
-// Plays Side Hustle City with photographs, in a phone-sized headless Chrome, against a stand-in for the server: a list of
-// which pictures exist, a maker that takes a moment, and a labelled placeholder for every picture. It checks that the right
-// picture is asked for and shown for each place, hour and mood, that the drawing stands in for anything missing or broken,
-// that the player can switch photographs off, and that the offline cache keeps pictures apart. It never reaches the network,
-// so it says nothing about what the real pictures look like.   npm run test:photo
+// Plate One's photographs in the client (docs/tour/tech.md 4.14, §6.2 tests/photo.mjs, §7 P3), in a phone-sized headless
+// Chrome against a stand-in for the server: /api/tour-art (which pictures exist, scoped by ?c=), a maker that takes a
+// moment (/api/tour-art-make), the pictures as labelled placeholders (/api/tour-art/<tag>/<key> and the Image CDN's
+// /.netlify/images), and the pin endpoint (/api/tour-art-pin), all on localhost. It builds the test copy, serves it with
+// the checker's fixture packs (tests/packs-fixture/good) the way tests/tour.mjs does, and checks: nothing is asked for
+// before the 18+ answer; ?c= names the town; the right kit for a person, place, light, mood and casting; a two-casting
+// panel never shows another casting's picture (its own, else its own casting's establishing shot, else the place photo
+// with face chips); a picture made while its panel is open dissolves in; a non-♥ call shows the anchor in the call's mood;
+// the drawn stand-in by place kind; the 3:4 and 1:1 sizes and the fallbacks (the original, then the drawing); two asks at
+// a time, a pause after a failure, nothing asked while the story is hidden; the Photos/Drawn switch; the wall, with
+// Approve and Reject only once the pin token is typed, and the token sent only as x-pin-token to /api/tour-art-pin; and,
+// with the real service worker, pictures kept offline in tour-art-1 and pruned for a town you have left, keeping a
+// follower's, an hv_ holder's and epi.json's. It never reaches the network, so it says nothing about the real pictures.
+//   node tests/photo.mjs        (CHROME=/path/to/chrome to choose the browser; PHOTO_PORT=8792 for another port)
 import {chromium} from 'playwright';
-import {execFileSync} from 'node:child_process';
-import {mkdirSync, readFileSync} from 'node:fs';
-import {join, dirname} from 'node:path';
+import {execFileSync, execSync} from 'node:child_process';
+import {readFileSync, readdirSync, mkdirSync, mkdtempSync, rmSync, existsSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {createHash} from 'node:crypto';
+import {join, dirname, extname, normalize} from 'node:path';
+import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {serve} from '../serve.mjs';
-import {CATALOG} from '../netlify/lib/art.mts';
+import {compile} from '../tools/packs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'tests', 'out');
+const PORT = Number(process.env.PHOTO_PORT) || 8792;
+const TMP = mkdtempSync(join(tmpdir(), 'tour-photo-'));
 mkdirSync(OUT, {recursive: true});
-execFileSync(process.execPath, [join(ROOT, 'build.mjs'), '--test'], {stdio: 'inherit'});
-const server = await serve('dist-test', 8767);
-const browser = await chromium.launch({
-  executablePath: process.env.CHROME || undefined,
-  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])],
-});
-const fail = [];
-const check = (ok, what) => { if (!ok) fail.push(what); console.log((ok ? '  ok   ' : '  FAIL ') + what); };
+const T0 = Date.now(), fail = [];
+const log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(1).padStart(6) + 's', ...a);
+const check = (ok, msg, why = '') => { log(ok ? 'ok  ' : 'FAIL', msg + (ok || !why ? '' : ': ' + why)); if (!ok) fail.push(msg); return ok; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// ---- the stand-in server ----
-const ALL = Object.keys(CATALOG);
-const tagFor = k => 'ab' + [...k].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(16).padStart(8, '0');
-const everything = () => Object.fromEntries(ALL.map(k => [k, tagFor(k)]));
-// ready: what exists. dead: pictures whose files will not load. hold: pictures the maker never finishes. nocdn: the resizing
-// service is down. slow: how long making takes. broken: the maker takes every request and makes nothing.
-const art = {on: true, ready: {}, busy: new Set(), gone: [], posts: [], peak: 0, lists: 0, dead: new Set(), hold: new Set(), nocdn: false, slow: 1200, cdn: 0, raw: 0, broken: false, note: null};
-const isPlace = k => CATALOG[k]?.ar === '16:9';
+// ---------- the build and the fixture ----------
+execFileSync(process.execPath, [join(ROOT, 'build.mjs'), '--test'], {stdio: 'inherit'});
+const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(TMP, 'packs'), lib: join(TMP, 'lib'),
+  checkOpts: {rivals: [{id: 'vela', ri: 10}], proTour: [{c: 'kel'}]}});
+const read = p => readFileSync(join(ROOT, 'src', p), 'utf8').replace(/\n+$/, '');
+let tourJs = read('tour/tour.js') + '\n';
+for (const k of [...tourJs.matchAll(/^\/\/@([\w-]+)[ \t]*$/gm)].map(m => m[1])) tourJs = tourJs.replace('//@' + k + '\n', () => read(`tour/${k}.js`) + '\n');
+tourJs = tourJs.replace('/*@packv*/null', () => JSON.stringify(packv));
+const PK = c => JSON.parse(readFileSync(join(TMP, 'packs', c + '.json'), 'utf8'));
+const KEL = PK('kel');
+
+// ---------- the stand-in server ----------
+// The catalog the compiler wrote, by catalog file; ?c= answers for that town plus tr, mia and epi, as tour-art.mts does.
+const CAT = {};
+for (const f of readdirSync(join(TMP, 'lib', 'catalog'))) if (f !== 'index.json') CAT[f.replace('.json', '')] = JSON.parse(readFileSync(join(TMP, 'lib', 'catalog', f), 'utf8'));
+const ALL = Object.assign({}, ...Object.values(CAT));
+const scope = c => Object.keys(Object.assign({}, CAT[c] || {}, CAT.tr, CAT.mia, CAT.epi));
+const tagFor = k => createHash('sha256').update(k).digest('hex').slice(0, 10);
+const TOKEN = 'pin-token-for-the-test-0123456789';
+const A = {on: true, ready: {}, busy: new Set(), gone: [], hold: new Set(), slow: 700, make: 202, nocdn: false, dead: new Set(), peak: 0,
+  held: new Set(), posts: [], lists: [], cdn: [], raw: [], pins: {}, rejects: {}, pinPosts: [], reqs: []};
+const ready = (...ks) => { for (const k of ks.flat()) A.ready[k] = tagFor(k); };
+const unready = (...ks) => { for (const k of ks.flat()) delete A.ready[k]; };
+// Pictures on hold are taken and shown as being made, but finished only when released.
+const release = () => { for (const k of A.held) setTimeout(() => { A.busy.delete(k); if (ALL[k]) ready(k); }, A.slow); A.held.clear(); A.hold.clear(); };
+// A placeholder picture: the key written on a colour of its own, at the catalog's shape.
 const hue = k => [...k].reduce((a, ch) => (a * 17 + ch.charCodeAt(0)) % 360, 0);
-const picture = k => isPlace(k)
-  ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue(k)},55%,${/night|fight/.test(k) ? 14 : 62}%)"/><stop offset="1" stop-color="hsl(${(hue(k) + 40) % 360},45%,${/night|fight/.test(k) ? 6 : 34}%)"/></linearGradient></defs><rect width="1200" height="675" fill="url(#g)"/><rect y="470" width="1200" height="205" fill="#0006"/><text x="600" y="350" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="88" fill="#fff">${k}</text></svg>`
-  : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="hsl(${hue(k)},40%,30%)"/><circle cx="96" cy="80" r="44" fill="hsl(${hue(k.split('-')[0])},45%,62%)"/><rect x="30" y="132" width="132" height="70" rx="34" fill="hsl(${hue(k.split('-')[0])},45%,45%)"/><text x="96" y="186" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="22" fill="#fff">${k.split('-')[1]}</text></svg>`;
-async function mock(page) {
-  await page.route(u => u.pathname === '/api/art', r => { art.lists++; r.fulfill({json: {on: art.on, total: ALL.length, ready: art.ready, rest: ALL.filter(k => !art.ready[k]), busy: [...art.busy], gone: art.gone, ...(art.today ? {today: art.today} : {}), ...(art.note ? {note: art.note} : {})}}); });
-  await page.route(u => u.pathname === '/api/art-make', r => {
-    const k = JSON.parse(r.request().postData()).key;
-    art.posts.push(k); if (art.broken) return r.fulfill({status: 202, body: ''});
-    art.busy.add(k); art.peak = Math.max(art.peak, art.busy.size);
-    if (!art.hold.has(k)) setTimeout(() => { art.busy.delete(k); if (ALL.includes(k) && !art.gone.includes(k)) { const from = CATALOG[k].from; if (from && !art.ready[from]) art.ready[from] = tagFor(from); art.ready[k] = tagFor(k); } }, art.slow);
-    r.fulfill({status: 202, body: ''});
-  });
-  await page.route(u => u.pathname === '/.netlify/images', r => {
-    const k = new URL(r.request().url()).searchParams.get('url').split('/').pop(); art.cdn++;
-    if (art.nocdn || art.dead.has(k) || !art.ready[k]) return r.fulfill({status: 404, body: 'no'});
-    r.fulfill({contentType: 'image/svg+xml', body: picture(k)});
-  });
-  await page.route(u => /^\/api\/art\/[a-f0-9]+\/[a-z0-9-]+$/.test(u.pathname), r => {
-    const k = new URL(r.request().url()).pathname.split('/').pop(); art.raw++;
-    if (art.dead.has(k) || !art.ready[k]) return r.fulfill({status: 404, body: 'no'});
-    r.fulfill({contentType: 'image/svg+xml', body: picture(k)});
-  });
+const picture = k => { const sq = ALL[k]?.ar === '1:1', w = sq ? 256 : 300, h = sq ? 256 : 400;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="hsl(${hue(k)},45%,35%)"/><text x="${w / 2}" y="${h / 2}" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#fff">${k}</text></svg>`; };
+const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.css': 'text/css',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json'};
+const DIST = join(ROOT, 'dist-test');
+const json = (res, o, st = 200) => res.writeHead(st, {'content-type': 'application/json', 'cache-control': 'no-store'}).end(JSON.stringify(o));
+const svg = (res, k) => res.writeHead(200, {'content-type': 'image/svg+xml', 'cache-control': 'no-store'}).end(picture(k));
+const server = createServer(async (req, res) => {
+  const u = new URL(req.url, 'http://x'), p = decodeURIComponent(u.pathname);
+  let body = '';
+  for await (const ch of req) body += ch;
+  A.reqs.push({method: req.method, url: req.url, headers: req.headers, body});
+  if (p === '/api/tour-art') {
+    const c = u.searchParams.get('c') || 'tr', ks = scope(c), rd = {};
+    A.lists.push(c);
+    for (const k of ks) if (A.ready[k]) rd[k] = A.ready[k];
+    return json(res, {on: A.on, total: ks.length, ready: rd, rest: ks.filter(k => !A.ready[k]), busy: [...A.busy], gone: A.gone, c});
+  }
+  if (p === '/api/tour-art-make' && req.method === 'POST') {
+    const k = JSON.parse(body).key;
+    A.posts.push(k);
+    if (A.make !== 202) return res.writeHead(A.make).end('no');
+    A.busy.add(k); A.peak = Math.max(A.peak, A.busy.size);
+    if (!A.hold.has(k)) setTimeout(() => { A.busy.delete(k); if (ALL[k]) ready(k); }, A.slow);
+    else A.held.add(k);
+    return res.writeHead(202).end('');
+  }
+  let m = /^\/api\/tour-art\/([a-f0-9]+)\/([a-z0-9-]+)$/.exec(p);
+  if (m) { A.raw.push(m[2]); return A.ready[m[2]] === m[1] && !A.dead.has(m[2]) ? svg(res, m[2]) : res.writeHead(404).end('no'); }
+  if (p === '/.netlify/images') {
+    const src = u.searchParams.get('url') || '', mm = /^\/api\/tour-art\/([a-f0-9]+)\/([a-z0-9-]+)$/.exec(src);
+    A.cdn.push({k: mm && mm[2], w: u.searchParams.get('w'), h: u.searchParams.get('h')});
+    return mm && !A.nocdn && !A.dead.has(mm[2]) && A.ready[mm[2]] === mm[1] ? svg(res, mm[2]) : res.writeHead(404).end('no');
+  }
+  if (p === '/api/tour-art-pin') {
+    const good = req.headers['x-pin-token'] === TOKEN;
+    if (req.method === 'GET') return json(res, {pins: A.pins, rejects: good ? A.rejects : Object.fromEntries(Object.entries(A.rejects).map(([k, v]) => [k, {...v, note: ''}]))});
+    A.pinPosts.push({good, body: JSON.parse(body || '{}')});
+    if (!good) return json(res, {error: 'bad token'}, 403);
+    const b = JSON.parse(body);
+    if (b.ok) { A.pins[b.key] = b.tag; delete A.rejects[b.key]; } else { A.rejects[b.key] = {tag: b.tag, note: b.note || '', t: Date.now()}; if (A.pins[b.key] === b.tag) delete A.pins[b.key]; }
+    return json(res, {ok: true, key: b.key, tag: b.tag, pinned: b.ok});
+  }
+  if (p.startsWith('/api/')) return res.writeHead(404).end('no');
+  let file = p.endsWith('/') ? p + 'index.html' : p, out = null;
+  if (file === '/js/tour.js') out = tourJs;
+  else {
+    const f = file.startsWith('/packs/') ? normalize(join(TMP, file)) : normalize(join(DIST, file));
+    if ((f.startsWith(TMP) || f.startsWith(DIST)) && existsSync(f)) out = readFileSync(f);
+  }
+  if (out == null) return res.writeHead(404).end('not found');
+  res.writeHead(200, {'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store'}).end(out);
+});
+await new Promise(ok => server.listen(PORT, ok));
+
+// ---------- one headless Chrome at a time on this machine ----------
+const busy = () => { try { execSync("pgrep -x 'chrome|chromium|chromium-browse|headless_shell|chrome-headless'", {stdio: 'pipe'}); return true; } catch { return false; } };
+for (let i = 0; busy() && i < 120; i++) { if (!i) log('waiting for another headless Chrome to finish'); await sleep(5000); }
+const exe = process.env.CHROME || (existsSync(chromium.executablePath()) ? undefined : '/opt/pw-browsers/chromium_headless_shell');
+const browser = await chromium.launch({executablePath: exe,
+  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])]});
+const URL0 = `http://localhost:${PORT}/`;
+async function newPage(o = {}) {
+  const ctx = await browser.newContext({viewport: {width: 440, height: 956}, deviceScaleFactor: 3, hasTouch: true, isMobile: true, serviceWorkers: o.sw ? 'allow' : 'block'});
+  await ctx.addInitScript(adult => { window.__tourTest = 1; Math.random = () => 0.42; if (adult) try { localStorage.setItem('tour.adult', '1'); } catch (e) {} }, !!o.adult);
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(20000);
+  page.on('pageerror', e => check(false, 'page error: ' + e.message));
+  return page;
 }
+const Q = (page, fn, arg) => page.evaluate(([src, arg]) => {
+  const R = document.getElementById('tour').shadowRoot, t = window.CITY && window.CITY.t, ph = window.__tourPhoto;
+  const m = R.getElementById('sheet'), open = !!m && !m.hidden;
+  return (0, eval)('(' + src + ')')({R, t, m, open, ph}, arg);
+}, [fn.toString(), arg]);
+const sheetOpen = page => Q(page, ({open}) => open);
+async function closeAll(page) {
+  for (let i = 0; i < 20 && await sheetOpen(page); i++) {
+    await Q(page, ({R}) => { for (let g = 0; g < 30; g++) { const n = R.querySelector('#sheet [data-nx]:not([hidden])'); if (!n) break; n.click(); }
+      const b = R.querySelector('#sheet [data-ch]:not([disabled])'); if (b) b.click(); });
+    await sleep(60);
+  }
+}
+// What the open panel shows: the picture's key (or "drawn"), whether it has loaded, the face chips over a place photo,
+// the drawing's layer key, and the mood chip on a kit.
+const shown = page => Q(page, ({m, open}) => {
+  if (!open) return null;
+  const lay = m.querySelector('.cpic .layer:not(.old)'), img = lay && lay.querySelector('img[data-art]');
+  return {key: img ? img.dataset.art : 'drawn', on: !!img && img.classList.contains('on') && img.naturalWidth > 0, src: img ? img.getAttribute('src') : '',
+    layer: lay ? lay.dataset.key : '', svg: !!(lay && lay.querySelector('svg.kart')), chips: !!m.querySelector('.cpic .chips'), kchip: !!(lay && lay.querySelector('.kchip')),
+    vc: (() => { const f = m.querySelector('.vcface .face img'); return f ? f.dataset.art : ''; })(), html: lay ? lay.innerHTML.length : 0};
+});
+// Plays one panel in the sheet and waits for its picture to settle.
+async function play(page, pn, wait = 400) {
+  await closeAll(page);
+  await sleep(150);   // past cut.js's 120 ms, so this is a new sheet and not the same shot carried on
+  await page.evaluate(pn => { window.CITY.t.cut('Test', [pn], [['Go on', 0]], {src: 'photo-test'}); }, pn);
+  await sleep(wait);
+  return shown(page);
+}
+const relist = (page, c) => page.evaluate(c => window.__tourPhoto.artList(c || window.CITY.t.S.c), c);
+const until = async (f, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { const v = await f(); if (v) return v; await sleep(250); } return null; };
+
+// Keys from the fixture's compiled pack tables.
+const MIA = PK('mia'), TR = PK('tr'), EPI = PK('epi');
+const mk = MIA.art.kits.marin, tk = KEL.art.kits.tavi;
+const marinKit = (row, from, mood, cast) => mk[row][from][mood][cast];
+const noaB1 = KEL.lines.noa.beats[1].scene[0];
+const anchors = [...Object.entries(MIA.art.people), ...Object.entries(KEL.art.people), ...Object.entries(TR.art.people)]
+  .flatMap(([, t]) => ['flat', 'up', 'down', 'cold'].flatMap(m => t[m] == null ? [] : typeof t[m] === 'string' ? [t[m]] : Object.values(t[m])));
 
 try {
-  const page = await browser.newPage({viewport: {width: 440, height: 956}, deviceScaleFactor: 2, hasTouch: true, isMobile: true});
-  page.on('pageerror', e => fail.push('page error: ' + e.message));
-  await page.addInitScript(() => { try { localStorage.setItem('shc.adult', '1'); } catch (e) {} });
-  await mock(page);
-  // what the city is showing
-  const view = () => page.evaluate(() => {
-    const h = document.getElementById('city'), r = h.shadowRoot, sc = r.querySelector('.scene'), pic = [...sc.querySelectorAll('img.scene-pic')].pop(), b = sc.getBoundingClientRect(), act = r.querySelector('[data-a]');
-    const faces = sel => [...r.querySelectorAll(sel)].map(f => { const i = [...f.querySelectorAll('img')].pop(); return i ? (i.dataset.cast || i.dataset.art) + (i.classList.contains('on') && i.naturalWidth ? '' : ' (not shown)') : 'drawn'; });
-    return {scene: pic ? pic.dataset.art : null, shown: !!pic && pic.classList.contains('on') && pic.naturalWidth > 0, src: pic ? pic.getAttribute('src') : '', cls: sc.className + (pic ? ' / ' + pic.className : ''),
-      drawn: !!sc.querySelector('svg.scene-art') && !pic, layers: sc.querySelectorAll('#lay > *').length, making: !!sc.querySelector('.making'), ratio: +(b.width / b.height).toFixed(2), tint: (sc.querySelector('.tint') || {}).className || '', shut: !!sc.querySelector('.shuttag'),
-      chips: faces('.whohere .fc'), people: faces('.pane-people .fc'), fold: act ? act.getBoundingClientRect().bottom < innerHeight - 70 : null,
-      wide: h.scrollWidth > h.clientWidth, modal: r.getElementById('modal').classList.contains('show') ? r.querySelector('#sheet h3').textContent : null};
-  });
-  const press = text => page.evaluate(t => { const r = document.getElementById('city').shadowRoot, b = [...r.querySelectorAll('button')].find(x => x.textContent.includes(t) && !x.disabled); if (b) b.click(); return !!b; }, text);
-  const closeModals = async () => { for (let i = 0; i < 6 && (await view()).modal; i++) await page.evaluate(() => { const b = [...document.getElementById('city').shadowRoot.querySelectorAll('[data-ch]:not([disabled])')]; b[b.length - 1].click(); }); };
-  const tabTo = k => page.evaluate(k => document.getElementById('city').shadowRoot.querySelector(`#tabs [data-tab="${k}"]`).click(), k);
-  // change the saved game, load it, and wait for the pictures on screen to settle
-  const setUp = async (top, pp) => {
-    await page.evaluate(([top, pp]) => { const s = JSON.parse(localStorage.getItem('shc')); Object.assign(s, top); for (const k in pp || {}) Object.assign(s.pp[k], pp[k]); if (top.z) s.z = Object.assign(JSON.parse(localStorage.getItem('shc')).z, top.z); if (top.home) s.home = top.home; localStorage.setItem('shc', JSON.stringify(s)); }, [top, pp]);
-    await page.reload(); await page.waitForFunction(() => window.__hs && window.CITY); await closeModals(); await sleep(450);
-  };
-  const met = {met: 1, b: 40, t: 60, seen: 9, mood: 'flat'};
-  const at0 = async (top, pp) => { await setUp(top, pp); };
+  // ---------- the gate, ?c= and the kits (Miami) ----------
+  const page = await newPage();
+  await page.goto(URL0);
+  await page.waitForFunction(() => window.CITY && window.CITY.t && window.__tourPhoto);
+  await sleep(1200);
+  check(!A.reqs.some(r => r.url.startsWith('/api/tour-art')), 'nothing is asked of the picture server before the 18+ answer');
+  // every portrait is made and approved, so nothing waits on a pin in what follows
+  ready(anchors); for (const k of anchors) A.pins[k] = tagFor(k);
+  await page.locator('#tour #adult').click();
+  await page.waitForFunction(() => { const b = document.getElementById('tour').shadowRoot.getElementById('begin'); return b && !b.hidden; });
+  await page.locator('#tour #begin').click();
+  await sleep(300);
+  await closeAll(page);
+  check(!!await until(() => A.lists.includes('mia')), '?c= asks for the current town (mia)', A.lists.join(','));
+  check(A.reqs.some(r => r.url === '/api/tour-art?c=mia'), 'the manifest is GET /api/tour-art?c=mia');
 
-  console.log('A city with no photographs yet');
-  await page.goto('http://localhost:8767/classic.html');
-  await page.waitForFunction(() => window.__hs && window.CITY);
-  await closeModals(); await press('Champion'); await closeModals(); await sleep(400);
-  let v = await view();
-  check(v.drawn && !v.scene && Math.abs(v.ratio - 16 / 9) < .03 && v.making, 'before its photograph exists a place is drawn, in the box the photograph will fill (' + v.ratio + '), with a note that it is coming');
-  check(v.fold === true, 'the first thing to do is still on screen without scrolling');
-  await page.screenshot({path: join(OUT, 'photo-first.png')});
-  await sleep(1000);
-  check(art.posts[0] === 'home0-day' && art.posts.length === 2 && art.peak <= 2, 'the place on screen is asked for first, and two pictures at a time: ' + art.posts.join(', '));
-  await page.waitForFunction(() => { const i = document.getElementById('city').shadowRoot.querySelector('img.scene-pic'); return i && i.classList.contains('on'); }, null, {timeout: 15000});
-  await sleep(900); v = await view();
-  check(v.layers === 1, 'the drawing underneath is taken away once the photograph has faded in');
-  check(v.scene === 'home0-day' && v.shown && !v.drawn && !v.making && /\/\.netlify\/images\?url=%2Fapi%2Fart%2F[a-f0-9]+%2Fhome0-day&w=1200&h=675&fit=cover&fm=webp/.test(v.src), 'once made it replaces the drawing, fetched through the Image CDN: ' + v.src.slice(0, 70));
-  check(art.lists >= 2, 'the city found out by asking the server what exists');
-  await sleep(9000);
-  const wanted = new Set(art.posts);
-  check(art.peak <= 2 && ['home0-night', 'diner-day', 'diner-night', 'lake-day', 'docks-night', 'bar-day', 'rosa-flat', 'vance-flat'].some(k => wanted.has(k)) && ![...wanted].some(k => /-(up|down|cold)$|party|fight|race|boat|home1|home2|home0f/.test(k)), 'then the everyday pictures are asked for quietly, never more than two at once, and none that are not needed yet: ' + art.posts.length + ' so far');
-  check(art.posts.length === wanted.size, 'nothing is asked for twice');
-  check(await page.evaluate(() => { const m = JSON.parse(localStorage.getItem('shc.art') || '{}'); return !!m['home0-day']; }), 'the list is kept for the next visit');
+  // marin at Bay 7 in the morning (row 1 of his schedule) and at the club at night (row 2), in each casting and mood
+  ready(Object.values(mk).flatMap(e => Object.values(e).flatMap(k => [k.flat.m, k.flat.w, k.up.m, k.up.w])), 'mia-bay7-day', 'mia-club-night');
+  await relist(page, 'mia');
+  await Q(page, ({t}) => { t.S.sl = 0; t.S.at = 'bay7'; t.S.cast.marin = 'm'; });
+  const greet = m => ({bg: 'bay7', who: [['marin', m]], say: [['marin', 'Morning.']]});
+  let s = await play(page, greet('flat'));
+  check(s.key === marinKit(1, 'mia-bay7-day', 'flat', 'm') && s.on && !s.chips, 'a greeting shows the kit for the person, place and casting (marin, Bay 7, flat, m)', JSON.stringify(s));
+  check(/w=960&h=1280/.test(s.src) && s.src.startsWith('/.netlify/images?url=%2Fapi%2Ftour-art%2F'), 'a panel picture is 3:4 at 960 × 1280 through the Image CDN', s.src);
+  s = await play(page, greet('up'));
+  check(s.key === marinKit(1, 'mia-bay7-day', 'up', 'm') && !s.kchip, 'the up mood shows the up kit', JSON.stringify(s));
+  s = await play(page, greet('down'));
+  check(s.key === marinKit(1, 'mia-bay7-day', 'flat', 'm') && s.kchip, 'a mood with no kit (down) shows the flat kit with the mood\'s face chip', JSON.stringify(s));
+  await Q(page, ({t}) => { t.S.cast.marin = 'w'; });
+  s = await play(page, greet('flat'));
+  check(s.key === marinKit(1, 'mia-bay7-day', 'flat', 'w'), 'the other casting shows its own kit (w)', JSON.stringify(s));
+  await Q(page, ({t}) => { t.S.sl = 2; t.S.at = 'club'; t.S.cast.marin = 'm'; });
+  s = await play(page, {bg: 'club', who: [['marin', 'flat']], say: [['marin', 'Late.']]});
+  check(s.key === marinKit(2, 'mia-club-night', 'flat', 'm'), 'at night at the club the night row\'s kit shows', JSON.stringify(s));
+  // a real greeting goes the same way
+  await closeAll(page);
+  await Q(page, ({t}) => { t.S.sl = 0; t.S.at = 'bay7'; t.pp('marin').mood = 'flat'; t.talkTo('marin'); });
+  await sleep(400);
+  s = await shown(page);
+  check(s && s.key === marinKit(1, 'mia-bay7-day', 'flat', 'm'), 'talking to someone (talkTo) shows their kit', JSON.stringify(s));
+  await closeAll(page);
 
-  console.log('A city with every photograph');
-  art.ready = everything(); art.posts = [];
-  await setUp({day: 9, h: 9, at: 'diner', en: 80}, {rosa: {...met, mood: 'up'}, kow: {...met, mood: 'down'}});
-  v = await view();
-  check(v.scene === 'diner-day' && v.shown && !v.tint && !v.shut, 'the diner at nine in the morning: ' + v.scene);
-  check(v.chips.join() === 'rosa,kow', 'the people there have their bundled cast portraits: ' + v.chips.join(', '));
-  check(v.people.length === 34 && v.people.every(p => p !== 'drawn' && !/not shown/.test(p)), 'every face in People is a photograph: ' + v.people.join(' '));
-  check(v.fold === true && !v.wide, 'the first thing to do is on screen, and nothing scrolls sideways');
-  await page.screenshot({path: join(OUT, 'photo-here.png')});
-  check(art.posts.length === 0, 'with everything made, nothing is asked for');
-  await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(300);
-  check(await page.evaluate(() => !!document.getElementById('city').shadowRoot.querySelector('#sheet img[data-cast="rosa"]')?.naturalWidth), 'a conversation shows her bundled photograph');
-  await sleep(500);
-  const cpic = () => page.evaluate(() => { const c = document.getElementById('city').shadowRoot.querySelector('#sheet .cpic'); if (!c) return null; return {arts: [...c.querySelectorAll('img.scn')].map(x => x.dataset.art + (x.classList.contains('on') ? '' : ' (not shown)')).join(), pend: c.dataset.pend || ''}; });
-  const late = k => page.waitForFunction(k => { const i = document.getElementById('city').shadowRoot.querySelector(`#sheet .cpic img.scn[data-art="${k}"]`); return i && i.classList.contains('on'); }, k, {timeout: 20000}).then(() => true, () => false);
-  let c = await cpic();
-  check(c && !c.arts && !c.pend, 'the legacy conversation still does not cover the new portrait');
-  await page.screenshot({path: join(OUT, 'photo-talk.png')});
-  await closeModals();
+  // ---------- Kelso Bay: castings, calls, drawn stand-ins ----------
+  await page.evaluate(async () => { await window.__tourRoad.packIn('kel'); const t = window.CITY.t; t.S.li = 1; t.S.leg = 'R1'; t.S.c = 'kel'; t.S.dn += 22; t.S.sl = 0; t.S.at = 'quay'; t.render(); });
+  check(!!await until(() => A.lists.includes('kel')), '?c= follows the town: kel is asked for after arriving', A.lists.join(','));
 
-  console.log('Conversations and story panels');
-  art.posts = [];
-  await at0({day: 9, h: 21, at: 'diner', en: 80}, {rosa: met});
-  await page.evaluate(() => document.getElementById('city').shadowRoot.querySelector('[data-who="rosa"]').click()); await sleep(600);
-  c = await cpic();
-  check(c && !c.arts && !c.pend && !art.posts.some(key => key.startsWith('t-rosa-')), 'the same portrait is used after dark without asking for a conversation still');
-  await closeModals();
-  // a story beat: every panel has its own photograph, with an illustration until that photo arrives
-  const LNs = JSON.parse(readFileSync(join(ROOT, 'dist-test', 'js', 'city.js'), 'utf8').match(/const LN=(\{.*?\});\n/s)[1]);
-  const beat = LNs.fitz.beats.find(b => b.id === 'fitz_shill'), [p1, p2] = beat.scene.map(p => p.pic);
-  check(p1 && p2 && p1 !== p2 && beat.scene[1].alt === p1 && CATALOG[p2].from === p1, 'the build gives each panel of a beat its own picture, the second made from the first');
-  delete art.ready[p2]; art.posts = [];
-  await at0({day: 9, h: 12, at: 'court', en: 80}, {fitz: met});
-  check(await press(beat.label), 'the beat is there to play: ' + beat.label);
-  await sleep(700); c = await cpic();
-  check(c && c.arts === p1, 'its first panel shows the scene\'s photograph');
-  check(art.posts.includes(p2), 'and the next panel\'s photograph is asked for as the scene opens');
-  await press('Next'); await sleep(300); c = await cpic();
-  check(c && (!c.arts && c.pend === p2 || c.arts === p2), 'the second panel uses its own shot or illustration, not the first shot');
-  check(await late(p2), 'and then its own');
-  await page.screenshot({path: join(OUT, 'photo-panel.png')});
-  await closeModals();
-  art.ready = everything(); art.posts = [];
-  await at0({day: 9, h: 9, at: 'diner', en: 80}, {rosa: {...met, mood: 'up'}, kow: {...met, mood: 'down'}});
-  // walking somewhere: the same scene box stays on the page and the new place's picture comes in over the old one
-  await page.evaluate(() => { document.getElementById('city').shadowRoot.getElementById('scene').dataset.mark = 'kept'; });
-  // (no street event on the way: the city rolls for one with Math.random)
-  await page.evaluate(() => { const real = Math.random; Math.random = () => .99; document.getElementById('city').shadowRoot.querySelector('[data-go="court"]').dispatchEvent(new MouseEvent('click', {bubbles: true})); Math.random = real; });
-  const mid = await page.evaluate(() => { const r = document.getElementById('city').shadowRoot, sc = r.getElementById('scene'); return {kept: sc.dataset.mark === 'kept', arts: [...sc.querySelectorAll('img.scene-pic')].map(i => i.dataset.art)}; });
-  await closeModals(); await sleep(1100); v = await view();
-  check(mid.kept && mid.arts.join() === 'diner-day,court-day' && v.scene === 'court-day' && v.shown && v.layers === 1, 'walking to the court, the court\'s picture comes in over the diner\'s and then stands alone: ' + mid.arts.join(' over '));
-  await tabTo('people'); await sleep(200); await page.screenshot({path: join(OUT, 'photo-people.png')});
-  await tabTo('map'); await sleep(200);
-  check(await page.evaluate(() => [...document.getElementById('city').shadowRoot.querySelectorAll('.mapover .fc')].every(f => f.querySelector('img'))), 'the faces on the map are photographs');
-  await page.screenshot({path: join(OUT, 'photo-map.png')});
-  const at = async (top, pp) => { await setUp({day: 9, en: 80, ...top}, pp); return view(); };
-  v = await at({h: 23, at: 'pawn'});
-  check(v.scene === 'pawn-night' && v.shut && /shut/.test(v.cls), 'the pawn shop at eleven at night is its night picture, marked closed');
-  await page.screenshot({path: join(OUT, 'photo-closed.png')});
-  v = await at({h: 19, at: 'lake'}); check(v.scene === 'lake-day' && /dusk/.test(v.tint), 'the lake at seven in the evening is the day picture in dusk light');
-  v = await at({h: 6, at: 'court'}); check(v.scene === 'court-day' && /dawn/.test(v.tint), 'the court at six in the morning has dawn light');
-  v = await at({h: 12, at: 'bar'}); check(v.scene === 'bar-day' && v.shut, 'the bar at noon is the shut bar');
-  v = await at({h: 19, at: 'bar'}); check(v.scene === 'bar-night' && !v.shut && !v.tint, 'the bar once it opens is the bar at night, with no evening tint on a room without windows');
-  v = await at({h: 22, at: 'gym'}); check(v.scene === 'gym-fight', 'the gym after nine is fight night');
-  v = await at({h: 18, at: 'court', hap: {id: 'party', day: 9}}); check(v.scene === 'court-party' && !v.tint, 'a block party has its own picture');
-  v = await at({h: 12, at: 'lake', hap: {id: 'boat', day: 9}}); check(v.scene === 'lake-boat', 'so does the boat show');
-  v = await at({h: 21, at: 'docks', hap: null}); check(v.scene === 'docks-night', 'the docks at night');
-  v = await at({h: 14, at: 'home'}); check(v.scene === 'home0-day', 'home with nothing in it is the bare studio');
-  v = await at({h: 14, at: 'home', home: {bed: 1, tv: 1, fridge: 0, safe: 0}}); check(v.scene === 'home0f-day', 'with a bed and a television it is the furnished studio');
-  v = await at({h: 22, at: 'home', z: {pad: 1}}); check(v.scene === 'home1-night', 'the one-bedroom at night');
-  v = await at({h: 14, at: 'home', z: {pad: 2}}); check(v.scene === 'home2-day', 'the house on the lake');
-  await page.screenshot({path: join(OUT, 'photo-home.png')});
-  v = await at({h: 10, at: 'diner', z: {pad: 0}, home: {bed: 0, tv: 0, fridge: 0, safe: 0}}, {rosa: {...met, t: 5}});
-  check(v.chips[0] === 'rosa', 'someone who is done with you still has their cast portrait: ' + v.chips[0]);
+  // S10: noa's second beat, whose map is keyed by noa and vela (vela was seen earlier at the meeting in that chain)
+  const pic = noaB1.pic, alt = noaB1.alt, X = Object.values(pic).filter(k => /-x-/.test(k)).concat(Object.values(alt).filter(k => /-x-/.test(k)));
+  ready(X, 'tr-meeting-day', 'tr-meeting-night');
+  await relist(page, 'kel');
+  await Q(page, ({t}) => { t.S.cast.noa = 'm'; t.S.cast.vela = 'm'; t.S.sl = 0; });
+  const b1 = await page.evaluate(() => window.CITY.t.PK.kel.lines.noa.beats[1].scene[0]);
+  A.hold.add(pic['noa:m,vela:m']); A.hold.add(alt['noa:m,vela:m']);
+  s = await play(page, b1);
+  check(s.key === 'tr-meeting-day' && s.chips && !X.includes(s.key), 'a two-casting panel with nothing of its own casting shows the place photo with face chips, not the designed casting\'s', JSON.stringify(s));
+  ready(alt['noa:m,vela:m']); await relist(page, 'kel');
+  s = await play(page, b1);
+  check(s.key === alt['noa:m,vela:m'] && !s.chips, 'then its own casting\'s establishing shot', JSON.stringify(s));
+  // its own picture is asked for while it shows, and dissolves in when it is made
+  release();
+  const late = await until(async () => { const v = await shown(page); return v && v.key === pic['noa:m,vela:m'] && v.on ? v : null; }, 20000);
+  check(!!late, 'its own picture, asked for while its establishing shot shows, dissolves in when it is made', JSON.stringify(await shown(page)));
+  s = await play(page, b1);
+  check(s.key === pic['noa:m,vela:m'], 'then its own picture', JSON.stringify(s));
+  await Q(page, ({t}) => { t.S.cast.noa = 'w'; t.S.cast.vela = 'w'; });
+  s = await play(page, b1);
+  check(s.key === pic['noa:w,vela:w'], 'the designed casting shows the designed picture', JSON.stringify(s));
+  await Q(page, ({t}) => { t.S.cast.noa = 'm'; t.S.cast.vela = 'w'; });
+  s = await play(page, b1);
+  check(!X.includes(s.key) || s.key === alt['noa:m,vela:w'], 'a mixed casting never shows the designed casting\'s own picture', JSON.stringify(s));
 
-  console.log('When a picture is missing or will not load');
-  delete art.ready['rosa-up']; delete art.ready['court-night']; art.posts = []; art.hold = new Set(['court-night']);
-  v = await at({h: 10, at: 'diner'}, {rosa: {...met, mood: 'up'}});
-  check(v.chips[0] === 'rosa' && !art.posts.includes('rosa-up'), 'a portrait does not depend on an available mood photograph');
-  v = await at({h: 22, at: 'court'});
-  check(v.scene === 'court-day' && /asnight/.test(v.cls) && /night/.test(v.tint) && v.making && art.posts.includes('court-night'), 'a night not made yet shows the day picture darkened, and asks for the night');
-  art.hold = new Set(); art.busy.delete('court-night'); art.ready['court-night'] = tagFor('court-night');
-  await page.waitForFunction(() => { const i = [...document.getElementById('city').shadowRoot.querySelectorAll('img.scene-pic')].pop(); return i && i.dataset.art === 'court-night' && i.classList.contains('on'); }, null, {timeout: 15000});
-  await sleep(900); v = await view();
-  check(v.scene === 'court-night' && v.layers === 1 && !/asnight/.test(v.cls) && !v.tint && !v.making, 'and dissolves to the night picture when it arrives, leaving one picture in the box');
-  art.ready = everything(); art.busy.clear(); art.dead = new Set(['diner-day', 'kow-flat']);
-  v = await at({h: 9, at: 'diner'}, {rosa: {...met, mood: 'flat'}, kow: {...met, mood: 'flat'}});
-  await sleep(600); v = await view();
-  check(v.drawn && !v.scene && v.chips.join() === 'rosa,kow', 'a missing scene falls back to the drawing but does not affect bundled portraits: ' + v.chips.join(', '));
-  art.dead = new Set(); art.nocdn = true; art.raw = 0;
-  v = await at({h: 10, at: 'diner'}); await sleep(700); v = await view();
-  check(v.scene === 'diner-day' && v.shown && art.raw > 0 && /^\/api\/art\/[a-f0-9]+\/diner-day$/.test(v.src), 'with the Image CDN down the picture is shown as it was made: ' + v.src);
-  art.nocdn = false;
-  art.gone = ['gym-day', 'gym-night', 'gym-fight']; for (const k of art.gone) delete art.ready[k]; art.posts = [];
-  v = await at({h: 10, at: 'gym'}); await sleep(6000); v = await view();
-  check(v.drawn && !art.posts.some(k => /^gym/.test(k)) && !v.making, 'a picture the server has given up on is left drawn and never asked for');
-  art.gone = []; art.ready = {}; art.posts = []; art.broken = true; art.note = {key: 'diner-day', why: 'gateway 400 from gemini-3.1-flash-image: <b>bad</b>', ago: 5};
-  v = await at({h: 10, at: 'diner'}); await sleep(26000);
-  const tried = art.posts.length;
-  check(tried >= 2 && tried <= 4 && (await view()).drawn, 'a maker that takes requests and makes nothing is asked a few times: ' + art.posts.join(', '));
-  await sleep(52000);
-  check(art.posts.length >= 4 && art.posts.length <= 6, 'and after four tries in a row came to nothing, asking stops for a while (' + art.posts.length + ' asks in 80 seconds)');
-  const after = art.posts.length; await sleep(12000);
-  check(art.posts.length === after, 'no more asks while it waits');
-  await tabTo('you'); await sleep(200);
-  check(await page.evaluate(() => { const p = [...document.getElementById('city').shadowRoot.querySelectorAll('.pane-you p.note')].find(x => /didn't come through/.test(x.textContent)); return !!p && /\(gateway 400 from gemini-3\.1-flash-image: <b>bad<\/b>\)/.test(p.textContent) && !p.querySelector('b'); }), 'You says why, with the server\'s words shown as text');
-  await tabTo('here');
-  art.broken = false; art.note = null; art.ready = everything(); art.posts = [];
+  // a call from someone who is not a ♥ role: their anchor in the call's mood
+  ready('kel-tavi-down', 'kel-tavi-flat'); await relist(page, 'kel');
+  s = await play(page, {kind: 'vc', who: [['tavi', 'down']], say: [['tavi', 'You there?']]});
+  check(s.vc === 'kel-tavi-down', 'a non-♥ call shows the anchor in the call\'s mood (tavi, down)', JSON.stringify(s));
+  check(A.cdn.some(c => c.k === 'kel-tavi-down' && c.w === '256' && c.h === '256'), 'a face is 1:1 at 256 through the Image CDN');
+  unready('kel-tavi-down'); A.hold.add('kel-tavi-down'); await relist(page, 'kel');
+  s = await play(page, {kind: 'vc', who: [['tavi', 'down']], say: [['tavi', 'You there?']]});
+  check(s.vc === 'kel-tavi-flat', 'until the mood\'s portrait exists the flat one stands in', JSON.stringify(s));
+  ready('kel-noa-m-vc'); await relist(page, 'kel');
+  await Q(page, ({t}) => { t.S.cast.noa = 'm'; });
+  s = await play(page, {kind: 'vc', who: [['noa', 'flat']], say: [['noa', 'Hi.']]});
+  check(s.vc === 'kel-noa-m-vc', 'a ♥ role\'s call shows their video-call portrait in their casting', JSON.stringify(s));
 
-  console.log('The player\'s switch');
-  v = await at({h: 10, at: 'diner'}, {rosa: met});
-  await tabTo('you'); await sleep(150);
-  check(await page.evaluate(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length), 'You says how many photographs exist');
-  await press('See all'); await sleep(500);
-  check(await page.evaluate(async n => { const r = document.getElementById('city').shadowRoot, imgs = [...r.querySelectorAll('#sheet .wall:not(.faces) img')], last = imgs[imgs.length - 1];
-    if (r.querySelectorAll('#sheet .wall figure').length !== n || !imgs.slice(0, 4).every(i => i.naturalWidth > 0)) return false;
-    last.scrollIntoView(); for (let t = 0; t < 50 && !(last.naturalWidth > 0); t++) await new Promise(f => setTimeout(f, 100));
-    return last.naturalWidth > 0; }, ALL.length), 'and shows all of them on one sheet, fetching each as it is scrolled to');
-  await page.screenshot({path: join(OUT, 'photo-wall.png')});
-  await closeModals(); art.posts = []; delete art.ready['sal-up'];
-  await press('Drawn'); await sleep(300); await tabTo('here'); v = await view();
-  check(v.drawn && !v.scene && Math.abs(v.ratio - 400 / 150) < .05 && v.chips.every(c => c === 'drawn') && v.people.every(c => c === 'drawn'), 'Drawn puts the whole city back to drawings, in the old shape');
-  check(await page.evaluate(() => localStorage.getItem('shc.photo')) === '0', 'and the choice is kept');
-  await setUp({h: 10, at: 'pawn'}, {sal: {...met, mood: 'up'}}); await sleep(5000);
-  check(art.posts.length === 0 && (await view()).drawn, 'with drawings chosen nothing is asked for, even after a reload');
-  await tabTo('you'); await press('Photos'); await sleep(400); await tabTo('here'); v = await view();
-  check(v.scene === 'pawn-day' && v.chips[0] === 'sal', 'Photos brings them back');
+  // the drawn stand-in by place kind: no photograph of the cafe or the yard yet
+  unready('kel-cafe-day', 'kel-yard-day'); A.hold.add('kel-cafe-day'); A.hold.add('kel-yard-day'); await relist(page, 'kel');
+  const sc = await play(page, {bg: 'cafe', who: [], cap: 'Coffee.'}), sy = await play(page, {bg: 'yard', who: [], cap: 'Engines.'});
+  const drawnHtml = async () => Q(page, ({m}) => m.querySelector('.cpic .layer:not(.old)').innerHTML.replace(/k\d+/g, ''));
+  const hy = await drawnHtml(); await play(page, {bg: 'cafe', who: [], cap: 'Coffee.'}); const hc = await drawnHtml();
+  check(sc.key === 'drawn' && sc.svg && sy.svg && /^d:photo:cafe/.test(sc.layer) && /^d:photo:yard/.test(sy.layer) && hc !== hy,
+    'with no photograph a panel shows the drawn stand-in for its place\'s kind (the cafe and the yard differ)', JSON.stringify([sc.layer, sy.layer]));
+  release(); ready('kel-cafe-day'); await sleep(1000); await relist(page, 'kel');
+  s = await play(page, {bg: 'cafe', who: [], cap: 'Coffee.'});
+  check(s.key === 'kel-cafe-day' && s.on, 'once the place photo exists it replaces the drawing', JSON.stringify(s));
+
+  // fallbacks: the CDN down means the original; a picture that will not load at all means the drawing
+  A.nocdn = true; ready('kel-strand-day'); await relist(page, 'kel');
+  s = await play(page, {bg: 'strand', who: [], cap: 'Sand.'}, 900);
+  check(s.key === 'kel-strand-day' && s.on && s.src === `/api/tour-art/${tagFor('kel-strand-day')}/kel-strand-day` && A.raw.includes('kel-strand-day'), 'with the Image CDN failing, the picture as made is shown', JSON.stringify(s));
+  A.nocdn = false; A.dead.add('kel-hotel-day'); ready('kel-hotel-day'); await relist(page, 'kel');
+  s = await play(page, {bg: 'hotel', who: [], cap: 'Lobby.'}, 900);
+  check(s.key === 'drawn' && s.svg, 'a picture that will not load at all falls back to the drawing', JSON.stringify(s));
+
+  // asking: two at a time; nothing while the story is hidden; a pause after a failure
+  check(A.peak <= 2 && A.posts.length > 0, `pictures are asked for two at a time (most at once: ${A.peak}, asks: ${A.posts.length})`);
+  await page.evaluate(() => window.CITY.leave());
+  const n0 = A.posts.length;
+  unready('kel-bar-night'); A.hold.add('kel-bar-night');
+  await page.evaluate(() => { const ph = window.__tourPhoto; ph.ART.pause = 0; window.CITY.t.HOOK.artMay('kel-bar-night'); });
+  await sleep(1200);
+  check(A.posts.length === n0, 'nothing is asked for while the story is hidden (free play or a race)', A.posts.slice(n0).join(','));
+  await page.evaluate(() => window.CITY.enter());
+  await closeAll(page);
+  release(); await sleep(1000); await relist(page, 'kel');
+  await until(() => page.evaluate(() => !Object.keys(window.__tourPhoto.ART.fly).length), 30000);
+  A.make = 500;
+  const n1 = A.posts.length;
+  for (const k of ['kel-strand-night', 'kel-yard-night', 'kel-hotel-night']) { unready(k); }
+  await relist(page, 'kel');
+  await page.evaluate(() => { const ph = window.__tourPhoto, h = window.CITY.t.HOOK; ph.ART.pause = 0; ph.ART.q = []; for (const k of ['kel-strand-night', 'kel-yard-night', 'kel-hotel-night']) h.artMay(k); });
   await sleep(1500);
-  check(!art.posts.includes('sal-up'), 'without asking for a remote mood portrait');
-  art.on = false; art.ready = {'diner-day': tagFor('diner-day'), 'rosa-flat': tagFor('rosa-flat')}; art.posts = [];
-  v = await at({h: 9, at: 'diner'}, {rosa: met, kow: met}); await sleep(5000); v = await view();
-  check(v.scene === 'diner-day' && v.chips.join() === 'rosa,kow' && art.posts.length === 0, 'with making switched off, bundled faces and existing scenes show without asking for new photos');
-  // the day's limit on new pictures has been reached: nothing is asked for, and You says why
-  art.on = true; art.today = {n: 150, max: 150}; art.ready = {'diner-day': tagFor('diner-day')}; art.posts = [];
-  v = await at({h: 9, at: 'diner'}, {rosa: met}); await sleep(4000); await tabTo('you'); await sleep(250);
-  check(art.posts.length === 0 && await page.evaluate(() => /Today's limit of 150 new photos/.test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent)) && !(await press('Queue missing photos')), "with the day's limit reached nothing is asked for, You says so, and there is no button to make the rest");
-  art.today = null;
-  // all but a sample of every kind already exist, so this takes a minute and not twenty
-  const sample = ALL.filter((k, i) => i % 9 === 0);
-  art.on = true; art.ready = Object.fromEntries(ALL.filter(k => !sample.includes(k)).map(k => [k, tagFor(k)])); art.posts = []; art.peak = 0; art.slow = 150;
-  v = await at({h: 10, at: 'diner'}, {rosa: met, kow: met}); await tabTo('you'); await sleep(300);
-  check(await press('Queue missing photos'), 'You offers to queue the missing photographs');
-  await page.waitForFunction(n => new RegExp('All ' + n + ' photos are made').test(document.getElementById('city').shadowRoot.querySelector('.pane-you').textContent), ALL.length, {timeout: Math.max(240000, sample.length * 2600)});
-  check(Object.keys(art.ready).length === ALL.length && art.peak <= 4 && art.peak > 2 && new Set(art.posts).size === art.posts.length && art.posts.length <= sample.length, 'and it makes the ' + sample.length + ' that were missing of ' + ALL.length + ', four at a time, each asked for once (' + art.posts.length + ' asks)');
-  art.slow = 1200; art.ready = everything();
+  check(A.posts.length - n1 >= 1 && A.posts.length - n1 <= 2, `after a refused ask it waits (asks in 1.5 s: ${A.posts.length - n1})`);
+  A.make = 202;
+  await page.evaluate(() => { window.__tourPhoto.ART.pause = 0; });
 
-  console.log('A smaller phone');
-  await page.setViewportSize({width: 390, height: 780});
-  v = await at({h: 10, at: 'diner'}, {rosa: {...met, mood: 'up'}, kow: met});
-  check(v.scene === 'diner-day' && !v.wide && v.fold === true, 'at 390 by 780 the photograph fits, nothing scrolls sideways, and the first thing to do is on screen');
-  await page.screenshot({path: join(OUT, 'photo-390.png')});
+  // ---------- the Photos/Drawn switch ----------
+  await closeAll(page);
+  await page.locator('#tour #tabs [data-tab="you"]').click();
+  await page.locator('#tour [data-set="photo"]').click();
+  check(await Q(page, ({R}) => R.querySelector('[data-set="photo"]').textContent === 'Drawn'), 'You\'s Pictures switch turns to Drawn');
+  const n2 = A.posts.length;
+  s = await play(page, {bg: 'cafe', who: [['tavi', 'flat']], cap: 'Coffee.'});
+  check(s.key === 'drawn' && s.svg && !await Q(page, ({m}) => !!m.querySelector('img')), 'with Drawn chosen every picture is drawn, faces included', JSON.stringify(s));
+  await sleep(800);
+  check(A.posts.length === n2, 'with Drawn chosen nothing is asked for');
+  await closeAll(page);
+  await page.locator('#tour #tabs [data-tab="you"]').click();
+  await page.locator('#tour [data-set="photo"]').click();
+  s = await play(page, {bg: 'cafe', who: [], cap: 'Coffee.'});
+  check(s.key === 'kel-cafe-day', 'switched back to Photos, the photograph shows again', JSON.stringify(s));
+  await closeAll(page);
 
-  console.log('The offline cache');
-  // sw.js run with stand-ins for the browser's caches and network: two pictures share the Image CDN's path and must not be mixed up
-  const store = new Map(), hits = [];
-  const cache = {match: async q => store.get(q.url), put: async (q, r) => { store.set(q.url, r); }};
-  const self2 = {listeners: {}, addEventListener(n, f) { this.listeners[n] = f; }, skipWaiting() {}, clients: {claim() {}}};
-  const caches2 = {open: async () => cache, match: async () => undefined, keys: async () => [], delete: async () => true};
-  const fetch2 = async q => { hits.push(q.url); return {ok: !/missing/.test(q.url), url: q.url, clone() { return this; }}; };
-  new Function('self', 'caches', 'fetch', 'location', readFileSync(join(ROOT, 'dist-test', 'sw.js'), 'utf8'))(self2, caches2, fetch2, {origin: 'https://x.test'});
-  const get = async url => { let out = 'untouched'; self2.listeners.fetch({request: {method: 'GET', url}, respondWith(p) { out = p; }}); return out === 'untouched' ? out : (await out).url; };
-  const A = 'https://x.test/.netlify/images?url=%2Fapi%2Fart%2Fab12%2Fdiner-day&w=1200', B = 'https://x.test/.netlify/images?url=%2Fapi%2Fart%2Fcd34%2Frosa-up&w=192';
-  const got = [await get(A), await get(B), await get(A), await get(B)];
-  check(got[0] === A && got[1] === B && got[2] === A && got[3] === B && hits.length === 2, 'two pictures at the same path are kept apart, and the second look comes from the cache');
-  check(await get('https://x.test/api/art') === 'untouched' && await get('https://x.test/api/art/ab12/diner-day') !== 'untouched', 'the list of pictures is never cached; a picture itself is');
-  await get('https://x.test/.netlify/images?url=missing'); await get('https://x.test/.netlify/images?url=missing');
-  check(hits.filter(h => /missing/.test(h)).length === 2, 'a picture that failed to load is not kept');
+  // ---------- the wall, approving and rejecting ----------
+  await page.locator('#tour #tabs [data-tab="you"]').click();
+  check(await Q(page, ({R}) => !!R.getElementById('pcard') && !!R.querySelector('[data-pw="wall"]')), 'You has a Photographs card with "See all"');
+  await page.locator('#tour [data-pw="wall"]').click();
+  let w = await Q(page, ({R}) => ({open: !R.getElementById('pwall').hidden, n: R.querySelectorAll('#pwall figure').length, ok: R.querySelectorAll('#pwall [data-pw="ok"]').length}));
+  check(w.open && w.n > 0 && w.ok === 0, `the wall shows every picture made, a pack at a time (${w.n} for kel), with no Approve or Reject before the token is typed`, JSON.stringify(w));
+  await page.locator('#tour [data-pw="close"]').click();
+  await page.locator('#tour #pwtok').fill(TOKEN);
+  await page.locator('#tour [data-pw="key"]').click();
+  check(await page.evaluate(t => localStorage.getItem('tour.pintoken') === t, TOKEN), 'the token is kept in localStorage as tour.pintoken');
+  unready('kel-tavi-up'); for (const k of ['kel-tavi-flat', 'kel-bram-flat', 'kel-omar-flat', 'kel-lise-flat']) delete A.pins[k];
+  await page.locator('#tour [data-pw="wall"]').click();
+  await until(() => Q(page, ({R}) => R.querySelectorAll('#pwall [data-pw="ok"]').length > 0));
+  w = await Q(page, ({R}) => ({ok: R.querySelectorAll('#pwall [data-pw="ok"]').length, st: (R.getElementById('pwst') || {}).textContent || ''}));
+  check(w.ok > 0 && /\d+ portraits? waiting for approval/.test(w.st), 'with the token, each picture has Approve and Reject and the wall counts portraits waiting', JSON.stringify(w));
+  await page.locator('#tour #pwall figure[data-key="kel-tavi-flat"] [data-pw="ok"]').click();
+  await until(() => A.pinPosts.length >= 1);
+  await page.locator('#tour #pwall figure[data-key="kel-bram-flat"] [data-pw="no"]').click();
+  await until(() => A.pinPosts.length >= 2);
+  check(A.pinPosts[0].good && A.pinPosts[0].body.key === 'kel-tavi-flat' && A.pinPosts[0].body.ok === true && A.pinPosts[0].body.tag === tagFor('kel-tavi-flat'), 'Approve posts {key, tag, ok: true} with the token', JSON.stringify(A.pinPosts[0]));
+  check(A.pinPosts[1].good && A.pinPosts[1].body.key === 'kel-bram-flat' && A.pinPosts[1].body.ok === false, 'Reject posts {key, tag, ok: false} with the token', JSON.stringify(A.pinPosts[1]));
+  const p0 = A.pinPosts.length;
+  await page.locator('#tour [data-pw="all"]').click();
+  await until(() => Q(page, ({R}) => / approved\./.test((R.getElementById('pwst') || {}).textContent || '')));
+  check(A.pinPosts.length - p0 >= 2 && A.pinPosts.slice(p0).every(x => x.good && x.body.ok), `"Approve all shown" approves the shown portraits still waiting (${A.pinPosts.length - p0})`);
+  await page.locator('#tour [data-pw="close"]').click();
+  const leak = A.reqs.filter(r => (r.url + r.body).includes(TOKEN) || Object.entries(r.headers).some(([h, v]) => String(v).includes(TOKEN) && !(h === 'x-pin-token' && r.url.split('?')[0] === '/api/tour-art-pin')));
+  const sent = A.reqs.filter(r => r.headers['x-pin-token']);
+  check(!leak.length && sent.length > 0 && sent.every(r => r.url.split('?')[0] === '/api/tour-art-pin'), 'the token goes only to /api/tour-art-pin, only as x-pin-token', JSON.stringify(leak.map(r => r.url)));
+  await page.screenshot({path: join(OUT, 'photo-you.png')});
+  await page.context().close();
+
+  // ---------- offline: the service worker's picture cache, pruned for a town you have left ----------
+  const p2 = await newPage({sw: true, adult: true});
+  await p2.goto(URL0);
+  await p2.waitForFunction(() => window.CITY && window.CITY.t);
+  await p2.evaluate(async () => { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; });
+  const ctl = await until(() => p2.evaluate(() => !!navigator.serviceWorker.controller), 15000);
+  check(!!ctl, 'the service worker installs and takes the page (all of FILES cached)');
+  if (ctl) {
+    await p2.locator('#tour #begin').click(); await sleep(300); await closeAll(p2);
+    await p2.evaluate(async () => { await window.__tourRoad.packIn('kel'); const t = window.CITY.t; t.S.li = 1; t.S.leg = 'R1'; t.S.c = 'kel'; t.S.dn += 22; t.render(); });
+    // a follower (noa), an hv_ holder (tavi), and someone the town keeps (bram)
+    await Q(p2, ({t}) => { t.pp('noa').met = 1; t.pp('noa').trav = 1; t.pp('tavi').met = 1; t.S.f.hv_tavi = t.S.dn; t.pp('bram').met = 1; t.S.cast.noa = 'w'; });
+    const epiKeys = []; JSON.stringify(EPI, (k, v) => { if (typeof v === 'string' && /^kel-[a-z0-9-]+$/.test(v) && (k === 'pic' || k === 'alt' || /^[a-z]+:[mw]/.test(k))) epiKeys.push(v); return v; });
+    const keepK = ['kel-noa-w-flat', 'kel-tavi-flat', ...epiKeys.slice(0, 2)], dropK = ['kel-yard-day', 'kel-hotel-night', 'kel-bar-night'], otherK = ['mia-bay7-day', 'tr-gate-day'];
+    ready(keepK, dropK, otherK);
+    await relist(p2, 'kel');
+    // shown once each, through the page (and so through the worker)
+    await p2.evaluate(ks => Promise.all(ks.map(k => new Promise(ok => { const t = window.__tourPhoto.ART.ready[k]; const i = new Image(); i.onload = i.onerror = ok;
+      i.src = '/.netlify/images?url=' + encodeURIComponent('/api/tour-art/' + t + '/' + k) + '&w=960&h=1280&fit=cover&fm=webp&q=72'; }))), [...keepK, ...dropK, ...otherK]);
+    const cached = () => p2.evaluate(async () => { const c = await caches.open('tour-art-1'); return (await c.keys()).map(r => { const u = new URL(r.url), x = u.searchParams.get('url') || u.pathname; return x.split('/').pop(); }); });
+    let have = await cached();
+    check([...keepK, ...dropK, ...otherK].every(k => have.includes(k)), 'pictures shown are kept offline in the cache tour-art-1', JSON.stringify(have));
+    s = await play(p2, {bg: 'quay', who: [], cap: 'Water.'});
+    have = await cached();
+    check(s.on && have.includes(s.key), 'a panel\'s photograph goes into the offline cache as it is shown', JSON.stringify([s.key, have]));
+    await closeAll(p2);
+    const keys = await p2.evaluate(() => window.__tourRoad.packOut('kel'));
+    await sleep(800);
+    check(dropK.every(k => !keys.includes(k)), 'the prune message does not keep the town\'s other places', JSON.stringify(dropK.filter(k => keys.includes(k))));
+    have = await cached();
+    check(keepK.every(k => keys.includes(k)), 'leaving town keeps the follower\'s, the hv_ holder\'s and epi.json\'s pictures in the prune message', JSON.stringify(keys.filter(k => keepK.includes(k))));
+    check(keepK.every(k => have.includes(k)) && otherK.every(k => have.includes(k)), 'after the prune the follower\'s, the hv_ holder\'s, epi.json\'s, Miami\'s and the shared pictures are still cached', JSON.stringify(have));
+    check(dropK.every(k => !have.includes(k)), 'the rest of the town\'s pictures are pruned from the cache', JSON.stringify(have.filter(k => dropK.includes(k))));
+  }
+  await p2.context().close();
+} catch (e) {
+  check(false, 'the test ran to the end', e.stack || String(e));
 } finally {
   await browser.close();
   server.close();
+  rmSync(TMP, {recursive: true, force: true});
 }
-if (fail.length) { console.error('FAILED\n- ' + fail.join('\n- ')); process.exit(1); }
-console.log('OK. Screenshots in tests/out/');
+log(fail.length ? `${fail.length} failed` : 'all passed');
+process.exit(fail.length ? 1 : 0);

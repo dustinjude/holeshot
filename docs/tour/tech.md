@@ -361,6 +361,7 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 
 (The sites, cargo and pay above are placeholders for C5 to set; the shape is the contract.)
 
+- A row may carry `livery` (the ski the run is ridden on, e.g. the prologue's matte black `{"hull":"#141518","trim":"#1c1e21","slash":"#1c1e21","plate":"#2a2c30","blank":true}`, passed to `HS.open` as that open's livery) and `perleg` (at most this many of this row a leg, inside `rules.runs.leg`).
 - A row may carry what each result does, as an fx applied by `law.js` when the run ends that way: `made` (Made it), `lost` (Lost them), `gone` (Cargo gone), `pinched` (Pinched); e.g. `"gone":{"flag":"dab_debt_crate","debt":{"boyd":15000}}`.
 - A row has `id` (pack code first), `kind` (`pickup`, `drop` or `chase`), `site` and `rev` (an existing course; a run never needs a course of its own), `night`, `cargo`, `pay` (`[lo, hi]`, scaled by cargo and light bars), `who` (Boyd's crew or a favour owed), `when`, and `fixed` for a run that is a seam or a fixed beat. `law.js` sends the patrols `lawFor` gives (§3.7), less any card or bought edge.
 - **Miami's repeatable runs** are the rows without `fixed`: from the first time you take anything from Boyd, a Miami Night may offer one, at most `rules.runs.night` a night and `rules.runs.leg` a leg. Refusing costs nothing but Boyd's mood. The flash-forward's payoff (L0 Thursday) and the boat-show inlet run (L4 Saturday) are fixed rows.
@@ -576,6 +577,7 @@ Every key a lines file may hold:
 | | `debt` | Boyd's debt is at least n dollars, or `true` for any debt or favour owed |
 | | `part` / `nopart` | You have fitted this part (an id from `rules.parts`, or a list: any of them) / none of them (`S.parts`). A shop choice whose `fx.part` gives a part already fitted is hidden (added 1 Dec 2026) |
 | | `impound` | Your ski is impounded right now (`true`/`false`; `S.impound`, set by law.js at a pinch and cleared when the leg ends). On impound you race the spare or a demo ski at top −0.01; **K6 still to do:** law.js does not yet read `mia_spare_bought` or `mia_heron_restored`, which mean the engine races the spare (bought, or the restored Heron) without that −0.01 (added 1 Dec 2026) |
+| | `pinched` | You are Pinched right now (GDD 5.3: from the arrest until you are out, by Lionel's fee, a favour or the days served); law.js keeps it (added 1 Dec 2026) |
 | | `roofp` | Roof money paid is at least $n |
 | | `heat` / `heatx` | Heat (Miami, or local heat when it applies) is at least / at most n |
 | | `bars` / `barsx` | Light bars are at least / at most n |

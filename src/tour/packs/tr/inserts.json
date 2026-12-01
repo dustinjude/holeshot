@@ -193,5 +193,14 @@
  },
  "sternlight": {
   "p": "A yacht's white stern light, small and far out on a dark bay, going away."
+ },
+ "phoneplate": {
+  "p": "A phone lying face down beside a plate of rice and black beans on a carport table at night, its edges lit by an incoming call."
+ },
+ "caseseal": {
+  "p": "Close on a plastic security seal threaded through the latch of a black hard case on a wooden bulkhead at night, its stamped digits too small and blurred to read."
+ },
+ "billboard": {
+  "p": "A crane lowering a huge billboard panel beside a causeway at dusk, its face turned away from view, traffic lights below."
  }
 }
