@@ -2775,6 +2775,50 @@
      "cap": "Camille's plate, held out. For your wall. Not one word comes with it."
     }
    ]
+  },
+  {
+   "id": "camille_storm",
+   "k": "camille",
+   "in": "gyr_storm",
+   "leg": "R6",
+   "when": {
+    "rom": [
+     2,
+     3,
+     5
+    ]
+   },
+   "scene": [
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille sits on an upturned cooler inside a steel container at night, rain sheeting off the open doors, a towel round the neck.",
+     "cap": "In out of the rain without asking. Northwake has no idea where Camille is."
+    },
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille, close, in a container lit by one work lamp at night, rain behind, almost smiling at the camera.",
+     "say": [
+      [
+       "camille",
+       "Your roof is louder than ours. I like it. Don't tell anyone."
+      ]
+     ]
+    }
+   ]
   }
  ],
  "leak": {

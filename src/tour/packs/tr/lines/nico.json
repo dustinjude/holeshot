@@ -2082,12 +2082,8 @@
    "k": "nico",
    "title": "The dealership",
    "leg": "R8",
-   "wd": 7,
-   "slot": "n",
-   "at": "mia:showroom",
    "arc": "gesture",
    "limit": "night",
-   "label": "The showroom, the three of you",
    "when": {
     "rom": [
      2,
@@ -2274,7 +2270,8 @@
      },
      "r": "Nico drives off. Doesn't say where. Doesn't know yet."
     }
-   ]
+   ],
+   "in": "mia_lastnight"
   },
   {
    "id": "nico_duel",
