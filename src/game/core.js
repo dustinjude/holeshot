@@ -833,4 +833,24 @@ function dragStep(W,dt,launch,tap,rnd){
     while(s.trail.length&&W.t-s.trail[2]>TRAIL_LIFE) s.trail.splice(0,3);
   }
 }
+
+// The on-water guide (rider aids) shows a racing line, not the lane centre. A buoy only counts as clean, and builds flow,
+// when it is taken in the inside quarter of the lane (flowStep), so the guide bends to the inside of every turn buoy.
+// guideLine gives the guide's sideways offset at each path point, on the same axis as s.off (positive is the ski's right).
+// Each turn adds a cos-squared bell GUIDE_SPAN path points each side of its buoy, peaking at GUIDE_PEAK of the half-width
+// on the inside but never nearer the buoy than GUIDE_CLEAR. The bells are added, not the larger one kept, so where a left
+// and a right turn come close the line weaves smoothly instead of stepping sideways. The sum is held to GUIDE_MAX of the
+// half-width. The peak stays at half the lane so the line keeps out of the zone where the steering aid starts to push back
+// (playerDrive eases the ski back past half the lane). It is drawn only: no physics or AI reads it, and the sim never calls
+// it. The shape, an inside line with no wide entry, is a first cut for Dustin to judge on his phone.
+const GUIDE_PEAK=.5, GUIDE_CLEAR=30, GUIDE_SPAN=24, GUIDE_MAX=.6;
+function guideLine(path,turns,N){
+  const g=new Float32Array(N);
+  for(const t of turns){
+    const p=path[t.idx], sg=t.right?1:-1, bo=sg*(-(t.x-p.x)*p.ty+(t.y-p.y)*p.tx), pk=Math.max(0,Math.min(GUIDE_PEAK*p.w,bo-GUIDE_CLEAR));
+    for(let q=-GUIDE_SPAN;q<=GUIDE_SPAN;q++){const c=Math.cos(Math.PI/2*q/GUIDE_SPAN); g[(t.idx+q+N)%N]+=sg*pk*c*c;}
+  }
+  for(let j=0;j<N;j++){const m=GUIDE_MAX*path[j].w; g[j]=clamp(g[j],-m,m);}
+  return g;
+}
 //</core>

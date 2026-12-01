@@ -1,7 +1,13 @@
 // ---------- the view from behind the rider ----------
 // The race is still run on a flat map. Here its (x, y) become (x, z) with y up, and the camera rides low behind your ski.
 // A ski model points along +x. If the 3D library or WebGL is missing, the overhead view above is used instead.
-const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,cx:0,cz:0,pi:0};
+const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,td:0,cx:0,cz:0,pi:0};
+// How far the race camera may turn its aim toward the turn buoy, in radians, in portrait (half that in landscape and with
+// reduced motion). A guess until Dustin rides it: if the ski sliding toward the outside of the picture through a turn feels
+// like the camera looking away, try .12.
+const CAM_AIM=.2;
+// The least space between two 'rider right behind you' markers at the foot of the screen, in CSS pixels.
+const MARK_GAP=26;
 const PAL3={
   havasu:{zen:'#2a74c6',hor:'#cfe2e8',deep:'#0d4868',shal:'#3aa3b0',sand:'#dcc797',wet:'#b9a06c',top:'#bfa76f',tree:'#7d8c4c',rock:'#a8835c',far:'#a98468',fog:.00024,cloud:.45,sun:[-.5,.5,-.7]},
   pattaya:{zen:'#1a6ad0',hor:'#d5eef2',deep:'#083f78',shal:'#2fb0c6',sand:'#efe1b6',wet:'#cbb886',top:'#4a9150',tree:'#2f7d3f',rock:'#7d8a70',far:'#5f9280',fog:.00022,cloud:.75,sun:[.3,.6,-.74]},
@@ -225,7 +231,7 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vA=aA; vW
 void main(){float n=texture2D(uDet,vW.xz*.023).b*.6+texture2D(uDet,vW.zx*.071).b*.4; float e=smoothstep(1.,.35,abs(vA.y));
   float a=vA.x*e*(.16+.84*smoothstep(.4,.62,n+.12*vA.x)); gl_FragColor=vec4(fogged(vec3(.95,.985,1.),distance(cameraPosition,vW)),a*.7);}`}));
    G.wake.frustumCulled=false; G.wake.renderOrder=-4; G.scene.add(G.wake);}
-  // the way ahead: chevrons lying on the water down the middle of the lane, part of the rider aids
+  // the way ahead: chevrons lying on the water along the racing line (g3Guide), part of the rider aids
   {const g=new T3.BufferGeometry(); G.GN=16;
    G.gp=new Float32Array(G.GN*12*3); G.gc=new Float32Array(G.GN*12*4);
    g.setAttribute('position',new T3.BufferAttribute(G.gp,3).setUsage(T3.DynamicDrawUsage));
@@ -244,8 +250,9 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.4; vC=aC; gl_
    g.setAttribute('aS',new T3.BufferAttribute(G.ps,1).setUsage(T3.DynamicDrawUsage));
    g.setAttribute('aA',new T3.BufferAttribute(G.pa,1).setUsage(T3.DynamicDrawUsage));
    G.spray=new T3.Points(g,new T3.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,
+     // spray close to the camera thins out and is capped in size, so it can't white out the screen
      vertexShader:`attribute float aS,aA; uniform float uPx; varying float vA;
-void main(){vec4 mv=viewMatrix*vec4(position,1.); vA=aA; gl_PointSize=aS*uPx/max(1.,-mv.z); gl_Position=projectionMatrix*mv;}`,
+void main(){vec4 mv=viewMatrix*vec4(position,1.); float d=max(1.,-mv.z), ps=aS*uPx/d; vA=aA*clamp(.093*d/aS,.25,1.); gl_PointSize=min(ps,uPx*.22); gl_Position=projectionMatrix*mv;}`,
      fragmentShader:`varying float vA; void main(){float r=length(gl_PointCoord-.5); gl_FragColor=vec4(.96,.985,1.,vA*smoothstep(.5,.12,r));}`}));
    G.spray.frustumCulled=false; G.spray.renderOrder=3; G.scene.add(G.spray);}
   // the finish banner's checkers
@@ -671,6 +678,15 @@ function g3SkiGeo(s){
 // The rider is a jointed figure. Hips ride the seat, boots stay in the footwells and gloves stay on the grips;
 // knees and elbows are worked out from those each frame, so the body can stand, lean and steer.
 const RIG={hip:[-4,9.9],sh:[4.4,5.1,2.95],neck:[4.95,6.05],hj:[0,-.35,1.45],ua:3.2,fa:3,th:5.3,sn:4.7};
+// How a ski heels over in a turn, all drawing only (the physics never sees it).
+// BANK is how far the hull rolls, in radians, per unit of lean: the one knob for how laid over a turn looks (.5 to .8).
+// BANK_MAX is the most the hull may roll from lean and waves together, in radians (.6 is about 34 degrees).
+// BANK_LIFT raises the hull by that share of its beam times the sine of its roll, so the inside rail sits on the water
+// instead of sinking through it and showing as loose pieces of hull beside the ski.
+// LEAN_IN is the rider's own roll relative to the hull; the banked hull already carries most of the lean, and more than
+// this pulls the outside glove off its grip.
+// HIP_IN is how far the hips slide to the inside of a turn; more than about 1.6 also pulls the outside glove off its grip.
+const BANK=.6, BANK_MAX=.6, BANK_LIFT=.3, LEAN_IN=.2, HIP_IN=1.6;
 function g3RiderGeo(s){
   const jersey=C3(s.hull), vest=C3(s.trim), lid=lum(s.trim)<.25?C3('#f2f5f3'):vest, blk=C3('#0b1013'), dk=C3('#1b2227'), pants=C3('#20282e'), skin=C3('#2a3238');
   // torso: ovals strung along the spine, fuller in the chest, under a vest with dark side panels
@@ -706,8 +722,8 @@ function g3Pose(s,sq,near){
   // hips come up off the seat in the air and in rough water, and slide to the inside of a turn; the body leans with them
   // a winner stands up tall to celebrate
   const ch=s.cheer>0?Math.min(1,s.cheer*2,(4-s.cheer)*3):0;
-  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*1.6);
-  R.torso.rotation.set(lean*.36*(1-ch),0,.1*st-.07*sq+.4*ch);
+  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*HIP_IN);
+  R.torso.rotation.set(lean*LEAN_IN*(1-ch),0,.1*st-.07*sq+.4*ch);
   R.head.rotation.set(-lean*.22,-s.steer*.3-lean*.25,.06-.05*st);
   R.bar.rotation.y=s.skinMesh?0:-s.steer*.42;     // a painted model's bars are part of the hull and do not turn
   // under a rigged rider the built body is hidden, but its joints are still worked out, near or far, to pose the rig
@@ -763,7 +779,7 @@ function g3Skis(){
     }
     G.skiG.add(g); s.g3=g; s.gp=0; s.gr=0; s.gy=0; s.gl=s.lands; s.ge=0; s.skin=null; s.skinMesh=null; s.model=false;
   }
-  G.ch=pl.h; G.sw=0; G.cy=0;
+  G.ch=pl.h; G.sw=0; G.cy=0; G.td=0;
   g3UseModels(); g3UseBases(); g3UseRiders();
 }
 
@@ -791,9 +807,9 @@ function g3Spray(dt){
       for(;s.ge>.014;s.ge-=.014){const sd=rnd()<.5?1:-1, o=26+rnd()*30, f=(rnd()-.5)*10;
         g3Emit(s.x-c*(4+f)-sn*sd*B,y+.5,s.y-sn*(4+f)+c*sd*B,s.vx*.8-sn*sd*o,8+rnd()*18*q,s.vy*.8+c*sd*o,2.2,6.5,.28+rnd()*.2,.3*q);}
     }else{
-      // a rival's rooster tail
+      // a rival's rooster tail, kept low and thin so the skis behind it in the pack stay readable
       for(;s.ge>.016;s.ge-=.016){const o=(rnd()-.5)*26;
-        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(44+rnd()*56)*q,s.vy*.5+c*o,5.5,21,.7+rnd()*.5,.6*q);}
+        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(26+rnd()*30)*q,s.vy*.5+c*o,4.5,14,.6+rnd()*.4,.55*q);}
     }
     const hard=Math.abs(s.lean)>.5||Math.abs(s.slip)>34;
     if(hard) for(let i=0;i<4;i++){
@@ -813,6 +829,10 @@ function g3Spray(dt){
   }
   const g=G.spray.geometry; g.attributes.position.needsUpdate=true; g.attributes.aS.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
+// The drawn wake behind each ski: its foam spreads WAKE_SPREAD units to each side beyond the first 4 over the trail's life,
+// and its alpha falls as (1-age)^WAKE_FADE. At 20 and 1.9 ten wakes don't lay a white sheet over the water, and the foam
+// still covers most of the band where core.js makes a wake felt (22 units each side for WAKE_T). 14 and 2.2 give less foam.
+const WAKE_SPREAD=20, WAKE_FADE=1.9;
 function g3Wakes(){
   const L=TRAIL_LIFE, t=wd.t, P=G.wp, A=G.wa; let n=0;
   for(const s of skis){
@@ -820,7 +840,7 @@ function g3Wakes(){
     wakeGeom(s,t);
     const X=s.wx, Y=s.wy, T=s.wa, NX=s.wnx, NY=s.wny;
     for(let i=0;i<s.wm-1&&n<G.WMAX-12;i++){
-      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+30*Math.pow(u0,.6), w1=4+30*Math.pow(u1,.6), a0=Math.pow(1-u0,1.4), a1=Math.pow(1-u1,1.4);
+      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+WAKE_SPREAD*Math.pow(u0,.6), w1=4+WAKE_SPREAD*Math.pow(u1,.6), a0=Math.pow(1-u0,WAKE_FADE), a1=Math.pow(1-u1,WAKE_FADE);
       const q=[[X[i]+NX[i]*w0,Y[i]+NY[i]*w0,a0,1],[X[i]-NX[i]*w0,Y[i]-NY[i]*w0,a0,-1],[X[i+1]+NX[i+1]*w1,Y[i+1]+NY[i+1]*w1,a1,1],[X[i+1]-NX[i+1]*w1,Y[i+1]-NY[i+1]*w1,a1,-1],[X[i],Y[i],a0,0],[X[i+1],Y[i+1],a1,0]];
       for(const k of [0,4,2,2,4,5,4,1,5,5,1,3]){P[n*3]=q[k][0]; P[n*3+1]=0; P[n*3+2]=q[k][1]; A[n*2]=q[k][2]; A[n*2+1]=q[k][3]; n++;}
     }
@@ -828,13 +848,29 @@ function g3Wakes(){
   const g=G.wake.geometry; g.setDrawRange(0,n); g.attributes.position.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
 
+// The guide's sideways offset at every path point (guideLine in core.js), worked out once per course and direction: PATH
+// is a new array on every load. The 3D chevrons and the flat view's chevrons both read it.
+function guideOffs(){
+  if(G.goffP!==PATH){G.goffP=PATH; G.goff=guideLine(PATH,TURNS,N);}
+  return G.goff;
+}
+// The point on the guide at path point j, and the direction of the bent line there: the chord between its neighbours on
+// the guide, so a chevron in a bend points where the line goes rather than along the lane centre.
+function guidePt(go,j){
+  const p=PATH[j], q0=PATH[(j-1+N)%N], q1=PATH[(j+1)%N], o0=go[(j-1+N)%N], o1=go[(j+1)%N], o=go[j];
+  const ex=q1.x-q1.ty*o1-q0.x+q0.ty*o0, ey=q1.y+q1.tx*o1-q0.y-q0.tx*o0, el=Math.hypot(ex,ey)||1;
+  return {x:p.x-p.ty*o, y:p.y+p.tx*o, tx:ex/el, ty:ey/el};
+}
+// The way-ahead chevrons (rider aids) run along the racing line, bent to the inside of each turn buoy, so a rider who
+// follows them takes the buoys clean.
 function g3Guide(){
   const P=G.gp, C=G.gc, g=G.guide.geometry; let n=0;
   G.guide.visible=mode==='race'&&opt.aids==='on'&&pl.out<=0&&gmode!=='drag';
   if(!G.guide.visible) return;
+  const go=guideOffs();
   for(let k=0;k<G.GN;k++){
-    const j=(pl.idx+5+k*3)%N, p=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p.c>0?[1,.78,.16]:p.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p.w*.2);
-    const T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
+    const j=(pl.idx+5+k*3)%N, p0=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p0.c>0?[1,.78,.16]:p0.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p0.w*.2);
+    const p=guidePt(go,j), T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
     for(const sd of [-1,1]){
       const L=[p.x-p.ty*sd*w-p.tx*12,p.y+p.tx*sd*w-p.ty*12], L1=[L[0]+p.tx*12,L[1]+p.ty*12];
       for(const q of [T,L1,L,T,L,T2]){P[n*3]=q[0]; P[n*3+1]=0; P[n*3+2]=q[1]; C[n*4]=col[0]; C[n*4+1]=col[1]; C[n*4+2]=col[2]; C[n*4+3]=a; n++;}
@@ -847,15 +883,18 @@ function g3Proj(x,y,z){
   const v=G.v.set(x,y,z).applyMatrix4(G.cam.matrixWorldInverse); if(v.z>-8) return null;
   v.applyMatrix4(G.cam.projectionMatrix); return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H];
 }
-function g3Tag(s){
+// a rival's name over their ski; put holds the boxes already drawn this frame, and a name that would touch one is left out
+function g3Tag(s,put){
   const d=Math.hypot(s.x-pl.x,s.y-pl.y); if(d>1000||d<40) return;
   const p=g3Proj(s.x,s.g3.position.y+27,s.y); if(!p||p[0]<24||p[0]>W-24||p[1]<hudBottom+16||p[1]>H*.8) return;
   const tx=s.name.toUpperCase(), big=s===tagA;
   ctx.font="600 "+(big?13:11)+"px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
-  const w=ctx.measureText(tx).width+12, y=p[1]-10;
+  const w=ctx.measureText(tx).width+12, y=p[1]-10, x0=p[0]-w/2;
+  for(const r of put) if(x0<r[0]+r[2]+2&&r[0]<x0+w+2&&y-11<r[1]+9&&r[1]-11<y+9) return;
+  put.push([x0,y,w]);
   ctx.globalAlpha=clamp(1.5-d/700,.35,1);
-  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(p[0]-w/2,y-9,w,18);
-  ctx.fillStyle=s.hull; ctx.fillRect(p[0]-w/2,y+7,w,2);
+  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(x0,y-9,w,18);
+  ctx.fillStyle=s.hull; ctx.fillRect(x0,y+7,w,2);
   ctx.fillStyle=COL.foam; ctx.fillText(tx,p[0],y+.5);
   ctx.globalAlpha=1;
 }
@@ -890,13 +929,30 @@ function render3(){
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
     G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
+    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski.
+    // pl.tl is the lap the next buoy is on. Past the last lap that buoy lies beyond the flag, so on the run to the line the
+    // camera does not turn toward it, and the ski is in the middle of the picture when the flag drops.
+    let fw=0, fx=0, fz=0;
+    if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
+      const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
+      const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
+      const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+      if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
+      fw=fw*fw*(3-2*fw);
+    }
     // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
     // movement never hints at when the band will drop.
     const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
     // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
     const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
     px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
-    tx=cx+Math.cos(G.ch)*ah; tz=cz+Math.sin(G.ch)*ah; ty=13;
+    // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
+    // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
+    // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
+    const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
+    G.td+=(ta-G.td)*Math.min(1,dt*3);
+    const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
+    tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
   }
   G.cx=px; G.cz=pz;
   {const l=Math.hypot(tx-px,tz-pz)||1; G.fx=(tx-px)/l; G.fz=(tz-pz)/l;}
@@ -918,9 +974,10 @@ function render3(){
     const hop=s.air>0?Math.max(0,s.z-s.hw):0, up=2.2*hop/(1+hop/30);
     let pt=Math.atan2(hf-hb,26)*.9+.03+.05*sq*s.thr;
     if(s.air>0) pt+=.07+clamp(s.vz*.005,-.1,.16);
-    const rl=s.lean*.36-Math.atan2(hr-hl,16)*.8;
+    // the hull heels over into the turn and with the swell across it, and rises as it banks so its inside rail stays on the water
+    const rl=clamp(s.lean*BANK-Math.atan2(hr-hl,16)*.8,-BANK_MAX,BANK_MAX);
     s.gp+=(pt-s.gp)*Math.min(1,dt*10); s.gr+=(rl-s.gr)*Math.min(1,dt*10);
-    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5,s.y);
+    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5+Math.abs(Math.sin(s.gr))*s.sh.B*BANK_LIFT,s.y);
     if(!s.me){
       // a rival that comes between the camera and your ski would fill the screen: it is left out, and a marker at the foot of the screen stands in for it
       const dx=s.x-px, dz=s.y-pz, fw=dx*G.fx+dz*G.fz;
@@ -958,15 +1015,29 @@ function render3(){
     ctx.fillStyle=g; ctx.fillRect(0,H*.3,W,H*.45);
   }
   if(racing){
-    // name the four nearest rivals in view, not the whole field
-    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)).slice(0,4);
-    for(const s of near) g3Tag(s);
-    for(const s of ais){
-      if(s.g3.visible) continue;
-      if(s.gs==null||mode!=='race') continue;
-      const x=clamp(W/2+s.gs*3.2,26,W-26), y=H-14, sd=s.gs<0?-1:1;
-      ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+    // name up to four rivals in view, not the whole field: the rider directly ahead first, then the nearest. A name that
+    // would cover one already drawn is left out rather than painted over it.
+    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)), ia=tagA?near.indexOf(tagA):-1;
+    if(ia>0){near.splice(ia,1); near.unshift(tagA);}
+    const put=[]; for(const s of near.slice(0,4)) g3Tag(s,put);
+    // Rivals hidden right behind you get a marker at the foot of the screen, on the side they are on. The row sits above the
+    // phone's home bar (safeB), between the steering pads, and in Items either side of the item button. The markers are
+    // spread MARK_GAP apart so none sits on another; where a stretch is too short for them all, they overlap rather than leave it.
+    const M=[];
+    if(mode==='race') for(const s of ais) if(!s.g3.visible&&s.gs!=null) M.push({s,x:W/2+s.gs*3.2});
+    if(M.length){
+      M.sort((a,b)=>a.x-b.x);
+      const lo=opt.ctrl==='hold'?104:26, hi=W-lo, y=H-safeB-16;
+      const segs=gmode==='items'?[[lo,W/2-58,M.filter(m=>m.x<W/2)],[W/2+58,hi,M.filter(m=>m.x>=W/2)]]:[[lo,hi,M]];
+      for(const [a,b,R] of segs){
+        for(let i=0;i<R.length;i++) R[i].x=Math.max(clamp(R[i].x,a,b),i?R[i-1].x+MARK_GAP:a);
+        for(let i=R.length-1;i>=0;i--) R[i].x=Math.max(a,Math.min(R[i].x,i<R.length-1?R[i+1].x-MARK_GAP:b));
+      }
+      for(const m of M){
+        const s=m.s, x=m.x, sd=s.gs<0?-1:1;
+        ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
+        ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+      }
     }
     if(mode==='race') g3Cue();
   }
