@@ -1787,7 +1787,8 @@
      },
      "fx": {
       "flag": "nico_broke",
-      "sp": 6
+      "sp": 6,
+      "rom": 2
      },
      "then": [
       {
