@@ -132,7 +132,7 @@
   },
   "3": {
    "up": [
-    "There you are. The good light and you, same time. Suspicious.",
+    "The good light and you, at the same time. Suspicious.",
     "Rig's down. That's for you. Don't make it weird.",
     "I keep cutting you into scenes you weren't in. Professional problem.",
     "Say something. I want it on the record that you made me laugh.",
@@ -332,6 +332,8 @@
    "when": {
     "t": 60,
     "flag": "nico_envelope_seen",
+    "noflag": "pat_card_tan",
+    "rnd": 3,
     "rndx": 7
    },
    "line": "Teo, Nico, an envelope, a kitchen door. Twelve seconds. Clean as a confession.",
@@ -363,7 +365,8 @@
     "rnd": 8,
     "t": 70,
     "b": 40,
-    "noflag": "quinn_bury_yes"
+    "noflag": "quinn_bury_yes",
+    "seen": "quinn_villain"
    },
    "line": "You want it gone. Say it plainly. I like plain.",
    "opts": [
@@ -794,9 +797,6 @@
    "wd": 5,
    "slot": "n",
    "in": "pat_show",
-   "when": {
-    "t": 40
-   },
    "scene": [
     {
      "bg": "@party",
@@ -832,48 +832,21 @@
     {
      "t": "Ask Quinn to bury it",
      "tone": "honest",
+     "need": {
+      "t": 40
+     },
      "fx": {
       "flag": "quinn_env_buried",
       "b": 3
      },
      "r": "Quinn taps the rig twice. \"Buried. Not deleted.\""
-    }
-   ]
-  },
-  {
-   "id": "quinn_envelope_cold",
-   "k": "quinn",
-   "title": "Behind the club",
-   "leg": "R2",
-   "wd": 5,
-   "slot": "n",
-   "in": "pat_show",
-   "when": {
-    "tx": 39
-   },
-   "scene": [
-    {
-     "bg": "@party",
-     "light": "night",
-     "who": [
-      [
-       "quinn",
-       "cold"
-      ]
-     ],
-     "shot": "Quinn leans against a beach club's back wall at night, unsmiling, the shoulder rig on the hip, stage light spilling from a doorway.",
-     "say": [
-      [
-       "quinn",
-       "You didn't see anything. Neither did I. Yet."
-      ]
-     ]
-    }
-   ],
-   "ch": [
+    },
     {
      "t": "Ask Quinn to bury it",
      "tone": "honest",
+     "need": {
+      "tx": 39
+     },
      "fx": {
       "flag": "quinn_env_buried"
      },
@@ -1140,7 +1113,7 @@
        "flat"
       ]
      ],
-     "shot": "Quinn rests one taped hand on three small hard drives on the lobby table at night, looking straight at the camera.",
+     "shot": "Quinn rests taped fingers on three small hard drives on the lobby table at night, looking straight at the camera.",
      "say": [
       [
        "quinn",
@@ -1293,14 +1266,14 @@
    "slot": "e",
    "at": "@pits",
    "arc": "gesture",
-   "limit": "night",
    "label": "Quinn by the fire barrel",
    "when": {
     "quinnhold": true,
     "flag": "quinn_bury_yes"
    },
    "fx": {
-    "flag": "quinn_buried"
+    "flag": "quinn_buried",
+    "cue": "quinn_burn_kiss"
    },
    "scene": [
     {
@@ -1343,7 +1316,22 @@
      ],
      "shot": "Quinn drops a small hard drive into the fire barrel at dusk, sparks lifting, the lake going dark beyond the canopies.",
      "cap": "It goes in without a sound. For once, Quinn doesn't film it."
-    },
+    }
+   ]
+  },
+  {
+   "id": "quinn_burn_kiss",
+   "k": "quinn",
+   "title": "The fire barrel",
+   "leg": "R9",
+   "wd": 4,
+   "slot": "e",
+   "at": "@pits",
+   "limit": "night",
+   "when": {
+    "seen": "quinn_burn"
+   },
+   "scene": [
     {
      "bg": "@pits",
      "light": "dim",
@@ -1368,7 +1356,6 @@
      "heart": true,
      "tone": "wild",
      "fx": {
-      "flag": "quinn_buried",
       "sp": 10,
       "rom": 2
      },
@@ -1409,7 +1396,6 @@
      "t": "Watch it burn out, then walk back",
      "tone": "honest",
      "fx": {
-      "flag": "quinn_buried",
       "b": 4,
       "t": 4
      },
@@ -1440,7 +1426,7 @@
        "flat"
       ]
      ],
-     "shot": "Quinn waits beside a rusty fire barrel at the paddock's edge at night, pines dark behind, a small hard drive in one taped hand.",
+     "shot": "Quinn waits beside a rusty fire barrel at the paddock's edge at night, pines dark behind, a small hard drive between taped fingers.",
      "cap": "Late, and the paddock is packing up. Quinn has lit a barrel."
     },
     {
@@ -1617,8 +1603,6 @@
    "k": "quinn",
    "title": "The last interview",
    "leg": "R9",
-   "wd": 7,
-   "slot": "a",
    "in": "hav_shore",
    "fx": {
     "flag": "quinn_lastword"
@@ -1626,26 +1610,26 @@
    "scene": [
     {
      "bg": "@beach",
-     "light": "day",
+     "light": "dim",
      "who": [
       [
        "quinn",
        "flat"
       ]
      ],
-     "shot": "Quinn sits on a lakeside bench in late afternoon light, the shoulder rig beside on the bench, red light on, aimed at the camera.",
+     "shot": "Quinn sits on a lakeside bench at dusk, the shoulder rig beside on the bench, red light on, aimed at the camera.",
      "cap": "Quinn's last interview of the season. The rig sits on the bench, rolling."
     },
     {
      "bg": "@beach",
-     "light": "day",
+     "light": "dim",
      "who": [
       [
        "quinn",
        "up"
       ]
      ],
-     "shot": "Quinn leans forward on the shore bench in late afternoon light, elbows on knees, looking at the camera, not the rig.",
+     "shot": "Quinn leans forward on the shore bench at dusk, elbows on knees, looking at the camera, not the rig.",
      "say": [
       [
        "quinn",
@@ -1692,6 +1676,36 @@
     },
     {
      "t": "\"Okay.\"",
+     "fx": {
+      "flag": "quinn_holds",
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "quinn_t_lantern",
+   "k": "quinn",
+   "leg": "R3",
+   "when": {
+    "flag": "cay_run",
+    "wd": 7,
+    "slot": "m"
+   },
+   "text": "Last night, a ski at the Lantern's platform, no lights. I had the long lens up.",
+   "opts": [
+    {
+     "t": "\"Whose ski?\"",
+     "tone": "cool",
+     "fx": {
+      "flag": "quinn_holds",
+      "t": -2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Keep it off the air.\"",
+     "tone": "honest",
      "fx": {
       "flag": "quinn_holds",
       "cx": 1
