@@ -22,7 +22,7 @@
     }
    ],
    "down": [
-    "Not a great day for the ski. Not a great one for me either.",
+    "Not a great day for the ski. I've had the pump out twice.",
     "Leave the wrench. I've got it.",
     "Long night. The pump and I had words."
    ],
@@ -76,7 +76,7 @@
   },
   "2": {
    "up": [
-    "There you are. I saved you the good stool.",
+    "Good stool's free. I kept it free. Sit.",
     "{mynum}! Clean lap in practice. I told the ski good job. Out loud.",
     "Changed your plugs. And your grips. And the thing you didn't notice.",
     {
@@ -112,7 +112,7 @@
   },
   "3": {
    "up": [
-    "There you are. Coffee's on the cooler. It's even hot.",
+    "Coffee's on the cooler. It's even hot. Don't get used to it.",
     "Boss. I did your plugs, your pump and your laundry. One was an accident.",
     "Easy, sweetheart. That was the ski. You get \"hey, boss.\"",
     "Flat glass, no wind. I ordered it special.",
@@ -161,7 +161,7 @@
    ],
    "down": [
     "Bad day. Not yours. Mine. Hand me that rag.",
-    "Talk later? I'm halfway into a pump and halfway into a mood.",
+    "Talk later? I'm halfway into a pump. Dropped the same washer three times.",
     "Sit with me a minute. Don't say anything. Just sit."
    ],
    "cold": [
@@ -384,6 +384,68 @@
    ]
   },
   {
+   "id": "rory_c_band2",
+   "ask": "Tell Rory about the band",
+   "st": 0,
+   "when": {
+    "flag": "pat_throw_r2",
+    "leg": "R2",
+    "noflag": "rory_told_throw"
+   },
+   "line": "Behind who, and by how much. I'll want to know which lap to stop watching.",
+   "opts": [
+    {
+     "t": "\"I'm sorry.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "flag": "rory_told_throw"
+     },
+     "r": "\"Don't be sorry. Be careful. The stewards read lap times too.\""
+    },
+    {
+     "t": "\"It's one moto.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -2,
+      "flag": "rory_told_throw"
+     },
+     "r": "\"It's always one moto, boss.\""
+    }
+   ]
+  },
+  {
+   "id": "rory_c_band5",
+   "ask": "Tell Rory about the band",
+   "st": 0,
+   "when": {
+    "flag": "tr_throw_r5",
+    "leg": "R5",
+    "noflag": "rory_told_throw"
+   },
+   "line": "Behind who, and by how much. I'll want to know which lap to stop watching.",
+   "opts": [
+    {
+     "t": "\"I'm sorry.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "flag": "rory_told_throw"
+     },
+     "r": "\"Don't be sorry. Be careful. The stewards read lap times too.\""
+    },
+    {
+     "t": "\"It's one moto.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -2,
+      "flag": "rory_told_throw"
+     },
+     "r": "\"It's always one moto, boss.\""
+    }
+   ]
+  },
+  {
    "id": "rory_c_sorry",
    "ask": "Say you're sorry, and mean it",
    "st": -1,
@@ -438,7 +500,7 @@
     "Was that a line, boss? Needs two more clicks."
    ],
    "down": [
-    "Not today. Ask me when the pump's in."
+    "Put it on the clipboard. I'll get to it after the pump."
    ]
   }
  },
@@ -584,7 +646,7 @@
    "leg": "R1",
    "wd": 6,
    "slot": "a",
-   "fixed": true,
+   "ev": "between",
    "scene": [
     {
      "bg": "@pits",
@@ -594,7 +656,7 @@
        "down"
       ]
      ],
-     "shot": "Rory crouched on the stern of a race ski on its trailer in the paddock, hard afternoon glare, headlamp around the neck.",
+     "shot": "Rory crouches over an open toolbox in the paddock in hard afternoon glare, headlamp around the neck, sweat through the tee.",
      "cap": "Rory hasn't sat down since six. Rory hasn't had a drink of water since nine."
     },
     {
@@ -605,7 +667,7 @@
        "down"
       ]
      ],
-     "shot": "Close on Rory's scarred forearms and shaking hands around a socket wrench on the ski's stern, the paddock white with heat.",
+     "shot": "Close on Rory's scarred forearms and shaking hands around a socket wrench, paddock white with heat.",
      "cap": "The wrench keeps missing the bolt. Rory blames the bolt."
     },
     {
@@ -632,7 +694,7 @@
        "down"
       ]
      ],
-     "shot": "Rory leans on the ski's trailer in the paddock in the afternoon, one hand flat on the hull, eyes half shut.",
+     "shot": "Rory leans against a stack of tyres in the paddock in the afternoon, one hand pressed to the brow, eyes half shut.",
      "say": [
       [
        "rory",
@@ -1141,7 +1203,7 @@
        "flat"
       ]
      ],
-     "shot": "Rain drums on an open steel container at night, Rory on an upturned crate beside the ski, a caged work lamp overhead.",
+     "shot": "Rain drums on an open steel container at night, Rory on an upturned crate with a rag, a caged work lamp overhead.",
      "cap": "Rain on the steel roof like gravel on a tin plate. Moto 2 tomorrow."
     },
     {
@@ -1300,7 +1362,7 @@
        "down"
       ]
      ],
-     "shot": "Marisa holds out a folded sheet of paper toward Rory at the container bench at evening, the ski between them.",
+     "shot": "Marisa holds out a folded sheet toward Rory at the container bench at evening.",
      "say": [
       [
        "marisa",
@@ -1392,7 +1454,10 @@
      "t": "\"Take it. You've earned it.\"",
      "tone": "sweet",
      "fx": {
-      "flag": "rory_northwake",
+      "flag": [
+       "rory_northwake",
+       "rory_left"
+      ],
       "b": 5
      },
      "r": "Rory nods. Then packs a toolbox that doesn't need packing."
@@ -1584,7 +1649,7 @@
    "title": "The napkin",
    "leg": "R8",
    "arc": "gesture",
-   "limit": "night",
+   "limit": "kiss",
    "when": {
     "b": 60,
     "t": 50,
@@ -1675,26 +1740,6 @@
         ]
        ],
        "cap": "Rory gets there first. Rory is early to everything."
-      },
-      {
-       "kind": "insert",
-       "insert": "worklamp",
-       "night": true,
-       "cap": "The work lamp swings once and goes out."
-      },
-      {
-       "kind": "black",
-       "cap": "The ski can breathe on its own tonight."
-      },
-      {
-       "kind": "morning",
-       "who": [
-        [
-         "rory",
-         "flat"
-        ]
-       ],
-       "cap": "Two coffees from the window. Rory's name is already on the door, in marker."
       }
      ]
     },
@@ -1711,6 +1756,124 @@
    "in": "mia_lastnight"
   },
   {
+   "id": "rory_hauler",
+   "k": "rory",
+   "title": "Partner's rate",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "n",
+   "at": "hauler",
+   "limit": "night",
+   "label": "Rory in the hauler",
+   "when": {
+    "rom": [
+     2,
+     3,
+     5
+    ],
+    "flag": "rory_partner"
+   },
+   "scene": [
+    {
+     "bg": "hauler",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Inside a race hauler at night, Rory sits on the fold-down bench under the dome light, two mugs on the cooler, the ramp up.",
+     "cap": "First night at Havasu. The hauler's swept. Rory never sweeps. That's twice now."
+    },
+    {
+     "bg": "hauler",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory turns a coffee mug in both hands on the hauler's bench at night, the dome light low, looking toward the camera.",
+     "say": [
+      [
+       "rory",
+       "First night on the road as partners. I checked the straps. Twice."
+      ]
+     ]
+    },
+    {
+     "bg": "hauler",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory sets the mug down on the cooler inside the hauler at night and leaves one hand open on the bench, laugh lines deep.",
+     "say": [
+      [
+       "rory",
+       "Ramp's up. Tanks are full. Nothing left on my list, boss."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay in the hauler tonight",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "sp": 5,
+      "b": 3
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "rory",
+         "up"
+        ]
+       ],
+       "cap": "No speech. For once, Rory stops checking things."
+      },
+      {
+       "kind": "insert",
+       "insert": "worklamp",
+       "night": true,
+       "cap": "The work lamp on its hook swings once and goes out."
+      },
+      {
+       "kind": "black",
+       "cap": "The ski can breathe on its own tonight."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "rory",
+         "flat"
+        ]
+       ],
+       "cap": "Dawn on the ramp. Two coffees. Your plugs are changed. Rory is grinning at them."
+      }
+     ]
+    },
+    {
+     "t": "\"Night, partner.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Rory salutes with the mug. \"Night, boss. Partner. Whichever.\""
+    }
+   ]
+  },
+  {
    "id": "rory_sabotage",
    "k": "rory",
    "title": "Three a.m.",
@@ -1721,10 +1884,8 @@
      "R8",
      "R9"
     ],
-    "side": [
-     "brito",
-     "kerr"
-    ]
+    "flag": "mia_boyd_refused",
+    "noflag": "rory_left"
    },
    "scene": [
     {
@@ -1735,7 +1896,7 @@
        "cold"
       ]
      ],
-     "shot": "Rory sits on an upturned bucket beside the ski at first light, headlamp still on, a cut length of fuel line in one fist.",
+     "shot": "Rory sits on an upturned bucket at first light, headlamp still on, a cut length of fuel line in one fist.",
      "cap": "Race morning. Rory found it at three. Rory hasn't sat down since."
     },
     {
@@ -1751,25 +1912,12 @@
        "cold"
       ]
      ],
-     "shot": "Rory tightens a hose clamp inside the ski's open engine bay at dawn, jaw set, headlamp throwing a hard circle.",
+     "shot": "Rory tightens a hose clamp by headlamp at dawn, jaw set, a red rag over one shoulder.",
      "say": [
       [
        "rory",
-       "New line's in. Clamped, tested, dry. Who did you annoy?"
+       "New line's in. Clamped, tested, dry. Boyd says hello, I'd guess."
       ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "nico_exposed"
-       },
-       "say": [
-        [
-         "rory",
-         "New line's in. Crimson paint on my bench. I'm no detective. Don't need to be."
-        ]
-       ]
-      }
      ]
     },
     {
@@ -1780,7 +1928,7 @@
        "cold"
       ]
      ],
-     "shot": "Rory wipes both hands on a red rag at dawn beside the ski and looks toward the camera, unsmiling.",
+     "shot": "Rory wipes both hands on a red rag at dawn and looks toward the camera, unsmiling, headlamp still lit.",
      "say": [
       [
        "rory",
@@ -1797,6 +1945,368 @@
       "b": 2,
       "t": 2
      }
+    }
+   ]
+  },
+  {
+   "id": "rory_sabotage_side",
+   "k": "rory",
+   "title": "The intake",
+   "ev": "pre",
+   "when": {
+    "t": 60,
+    "leg": "R9",
+    "side": [
+     "brito",
+     "kerr",
+     "teo",
+     "none"
+    ],
+    "noflag": [
+     "mia_boyd_refused",
+     "rory_left"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory sits on a hauler's ramp at first light, headlamp still on, holding up a greasy wad of red rag in one fist.",
+     "cap": "Last race morning of the season. Somebody stuffed a rag in your intake."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory drops the wad of rag into a bucket at dawn, headlamp throwing a hard circle, jaw set.",
+     "say": [
+      [
+       "rory",
+       "Rag's out. Grate's clean. Pump turned over first try. Who's mad at you?"
+      ]
+     ]
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory leans in the hauler's doorway at dawn, arms folded, the desert pale behind, looking toward the camera.",
+     "say": [
+      [
+       "rory",
+       "Tell me after the moto. Sitting down. I'll have the coffee on."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the lamp while Rory checks the grate again",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_sabotage_dx",
+   "k": "rory",
+   "title": "Daytona, three a.m.",
+   "ev": "pre",
+   "when": {
+    "t": 60,
+    "leg": "R4",
+    "flag": "pat_throw_r2_dx"
+   },
+   "scene": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory crouches in the paddock sand at first light, headlamp on, a cut length of fuel line held up to the beam.",
+     "cap": "Daytona, race morning. Rory checked the lines at three. One was cut."
+    },
+    {
+     "kind": "insert",
+     "insert": "cutline",
+     "cap": "Cut through. A neat job. Somebody remembers Pattaya."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory wipes both hands on a red rag at dawn in the paddock, headlamp still lit, looking toward the camera.",
+     "say": [
+      [
+       "rory",
+       "Fixed. Tested. Dry. You want to tell me who, or should I guess?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "nico_exposed"
+       },
+       "say": [
+        [
+         "rory",
+         "Fixed. Crimson paint on my bench. I'm no detective. Don't need to be."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the lamp while Rory checks the lines once more",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_sabotage_nico",
+   "k": "rory",
+   "title": "Crimson paint",
+   "ev": "pre",
+   "when": {
+    "t": 60,
+    "leg": "R4",
+    "flag": "nico_exposed",
+    "noflag": "pat_throw_r2_dx"
+   },
+   "scene": [
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory sits on an upturned cooler at first light, headlamp still on, scraping a smear of crimson paint off a bench with a thumbnail.",
+     "cap": "Race morning. Rory has been up since three with a headlamp and a grudge."
+    },
+    {
+     "kind": "insert",
+     "insert": "cutline",
+     "cap": "A clean cut through the fuel line. Somebody practised."
+    },
+    {
+     "bg": "@shop",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory tightens a hose clamp by headlamp at dawn, jaw set, a red rag over one shoulder.",
+     "say": [
+      [
+       "rory",
+       "New line's in. Crimson paint on my bench. I'm no detective. Don't need to be."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the lamp while Rory tests the new line",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "rory_hold",
+   "k": "rory",
+   "in": "gyr_storm",
+   "leg": "R6",
+   "when": {
+    "noflag": "rory_lit"
+   },
+   "fx": {
+    "sp": 15,
+    "flag": "rory_lit"
+   },
+   "scene": [
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory braces both arms against the container's swinging door at night, hail bouncing off the steel, the work lamp lurching overhead.",
+     "cap": "The door tears loose in the first gust. Rory catches it. Holds it for an hour."
+    },
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory, close, grins toward the camera inside the container at night, hailstones caught in the hair, one shoulder braced on the door.",
+     "say": [
+      [
+       "rory",
+       "Hail the size of washers. I'm putting it on the invoice."
+      ]
+     ]
+    },
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "shot": "Rory laughs in the lamplight of the container at night, the door finally latched, hail still drumming on the roof.",
+     "cap": "Somewhere in that hour you stop seeing your crew chief. You see Rory."
+    }
+   ]
+  },
+  {
+   "id": "rory_throw",
+   "k": "rory",
+   "title": "Circled twice",
+   "ev": "post",
+   "when": {
+    "throw": [
+     "ok",
+     "obvious"
+    ],
+    "noflag": [
+     "rory_told_throw",
+     "rory_read_throw"
+    ]
+   },
+   "fx": {
+    "t": -15,
+    "flag": "rory_read_throw"
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory sits on an upturned crate in the paddock in the afternoon, a clipboard of blurred figures on one knee, pen capped.",
+     "cap": "Rory has your lap times on the clipboard. One lap is circled. Twice."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory looks up from the clipboard toward the camera in the paddock in the afternoon, jaw set, very still.",
+     "say": [
+      [
+       "rory",
+       "Six seasons I've read your laps. You never lifted there. Not once. Till today."
+      ]
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory stands and tucks the clipboard under one arm in the paddock, half turned away toward the canopy.",
+     "cap": "Rory doesn't ask who paid. Rory doesn't ask anything. That's worse."
+    }
+   ]
+  },
+  {
+   "id": "rory_throw_told",
+   "k": "rory",
+   "title": "The slow lap",
+   "ev": "post",
+   "when": {
+    "throw": [
+     "ok",
+     "obvious"
+    ],
+    "flag": "rory_told_throw",
+    "noflag": "rory_read_throw"
+   },
+   "fx": {
+    "t": -5,
+    "flag": "rory_read_throw"
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory sits on an upturned crate in the paddock in the afternoon, a clipboard of blurred figures face down on one knee.",
+     "cap": "Rory has your lap times on the clipboard. The slow one isn't circled."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Rory rubs the knee scar with one thumb in the paddock in the afternoon, looking past the camera at the water.",
+     "say": [
+      [
+       "rory",
+       "You told me. So I knew which lap to stop watching. Didn't make it a good lap."
+      ]
+     ]
     }
    ]
   }
@@ -1938,7 +2448,7 @@
      "say": [
       [
        "rory",
-       "I read lap times for a living. You just ran a slow one."
+       "Six seasons, boss. That one didn't even idle right."
       ]
      ]
     }
@@ -1957,7 +2467,7 @@
     "say": [
      [
       "rory",
-      "A moment. Sure. Moments happen to me too. I don't kiss them."
+      "Blame the moment. Like blaming the bolt. It's never the bolt, boss."
      ]
     ]
    }

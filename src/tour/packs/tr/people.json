@@ -390,6 +390,36 @@
   },
   "sched": [
    [
+    "teamhotel",
+    21,
+    31,
+    {
+     "leg": [
+      "R7",
+      "R8",
+      "R9"
+     ],
+     "when": {
+      "flag": "rory_left"
+     }
+    }
+   ],
+   [
+    "@pits",
+    7,
+    21,
+    {
+     "leg": [
+      "R7",
+      "R8",
+      "R9"
+     ],
+     "when": {
+      "flag": "rory_left"
+     }
+    }
+   ],
+   [
     "@pits",
     8,
     18,
