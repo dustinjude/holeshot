@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "NotebookEdit",
+      "Agent",
+      "Workflow",
+      "Skill",
+      "WebFetch",
+      "WebSearch",
+      "Monitor",
+      "TaskCreate",
+      "TaskUpdate",
+      "TaskList",
+      "TaskGet",
+      "TaskStop",
+      "SendMessage",
+      "ReadNotifications",
+      "mcp__claude-code-remote",
+      "mcp__memory"
+    ]
+  }
+}
