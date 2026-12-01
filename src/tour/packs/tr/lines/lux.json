@@ -16,12 +16,19 @@
    "flat": [
     "Hey, baby. One second. I'm being famous at somebody.",
     "Hi. The sunglasses stay on. It's not you. It's everyone.",
-    "Photo or conversation? Pick fast. I get tired."
+    "Photo or conversation? Pick fast. I get tired.",
+    {
+     "x": "You were on the yacht and never came to the rail. Nobody skips me. Bold.",
+     "when": {
+      "seen": "vos_party",
+      "notseen": "lux_yacht"
+     }
+    }
    ],
    "down": [
     "Hi, baby. Low battery. Talk slow.",
     "Don't tell anyone you saw me sitting down.",
-    "Somebody tell me a joke that isn't about me. You. Go."
+    "Somebody say something funny that isn't about me. You. Go."
    ],
    "cold": [
     "Hi, baby! So good to see you! That's the voice. You know the voice.",
@@ -31,7 +38,7 @@
   },
   "1": {
    "up": [
-    "There you are. I told my driver to look for the ski face.",
+    "Baby! I told my driver to look for the ski face. Found it.",
     "Baby! Come here. Tell me something nobody's posted yet.",
     "You again. Good. Everybody else wants a favour.",
     {
@@ -52,7 +59,14 @@
    "flat": [
     "Hey, baby. I'm here. Mostly.",
     "Left side, baby. My photographers shoot the right.",
-    "Four interviews already. Say something that isn't a question."
+    "Four interviews already. Ask me one more question and I scream.",
+    {
+     "x": "The yacht. You talked to everybody but me. I noticed. I notice everything.",
+     "when": {
+      "seen": "vos_party",
+      "notseen": "lux_yacht"
+     }
+    }
    ],
    "down": [
     "Hi. I'm doing the tired thing. Stay anyway.",
@@ -78,7 +92,7 @@
      }
     },
     {
-     "x": "Saw Nico. Same Nico since we were sixteen. Same chain. Bigger.",
+     "x": "Saw Nico. Same Nico I've known forever. Same chain. Bigger.",
      "when": {
       "met": "nico"
      }
@@ -86,8 +100,8 @@
    ],
    "flat": [
     "Hey you. Sit close. I'm hiding from my own life for five minutes.",
-    "Talk to me about anything that isn't me. Please.",
-    "You know what's restful? You. Don't let it go to your head.",
+    "Tell me anything that isn't about me. Please.",
+    "You know what's restful? You. That's not a compliment. Okay, it is.",
     {
      "x": "You told me the truth once. I still hate you for it. Sit.",
      "when": {
@@ -107,7 +121,7 @@
     "Hialeah made me loud. Everything after made me tired."
    ],
    "cold": [
-    "Oh, now you want to talk. Interesting. Very interesting.",
+    "Oh, now you want to talk. Interesting. Get in line.",
     "I'm smiling. Can you tell it's fake? Good. That one's for you.",
     "Baby, I'm busy. Busy is a word. Look it up.",
     {
@@ -120,7 +134,7 @@
   },
   "3": {
    "up": [
-    "There you are. My whole day was waiting for this part.",
+    "Finally. My whole day was waiting for this part.",
     "Baby. Come here. Everybody else can wait. They're paid to.",
     "You. Finally. Somebody who knows how I take my coffee.",
     "I wrote a line about you and deleted it. Then I wrote it again.",
@@ -128,7 +142,10 @@
     {
      "x": "My opener! Four hours' sleep and you still rode. I'm obsessed.",
      "when": {
-      "seen": "lux_show"
+      "seen": "lux_show",
+      "leg": "R8",
+      "wd": 7,
+      "slot": "e"
      }
     },
     {
@@ -153,7 +170,7 @@
      }
     },
     {
-     "x": "Vale's here. I call Vale 'the sunglasses'. Yes, I know. Shut up.",
+     "x": "I call Vale 'the sunglasses'. I know. Don't look at mine.",
      "when": {
       "met": "vale"
      }
@@ -167,12 +184,12 @@
    "cold": [
     "Forty million people think I'm fine with you. Keep it that way.",
     "Hi, baby! That was for the cameras. This is for you: no.",
-    "I'm not angry. I'm performing calm. It's a whole show."
+    "See? Calm. It's a performance. Sold out, no refunds."
    ]
   },
   "-1": {
    "up": [
-    "Oh. You. I'm in a good mood, so: hi. That's all.",
+    "Oh. You. I'm having a nice day, so: hi. That's all.",
     "Baby, I'm happy right now. Don't touch it.",
     "You get one smile. That was it."
    ],
@@ -183,7 +200,7 @@
    ],
    "down": [
     "Today's bad already, baby. You'd turn it into a concept album.",
-    "I'm too tired to be angry. Come back when I'm not.",
+    "Being mad at you takes energy. I spent mine on stage.",
     "Please don't. I'll cry, and somebody will post it."
    ],
    "cold": [
@@ -239,7 +256,7 @@
    "line": "Never. Not since I was nine. My cousin went under at a sandbar party.",
    "opts": [
     {
-     "t": "\"What happened?\"",
+     "t": "\"Is your cousin okay?\"",
      "tone": "honest",
      "fx": {
       "t": 5,
@@ -257,7 +274,7 @@
      "r": "\"Baby. No.\" Then, quieter: \"Flat. Slow. Maybe.\""
     },
     {
-     "t": "Say nothing. Stay",
+     "t": "Don't ask. Just stay",
      "tone": "sweet",
      "fx": {
       "b": 3
@@ -288,7 +305,7 @@
       "t": 4,
       "sp": -2
      },
-     "r": "Lux hates that. Says nothing for a whole song. Then: \"Fair.\""
+     "r": "Lux goes quiet for a whole song. Then: \"Fair.\""
     },
     {
      "t": "\"I see a tired person in a nice jacket.\"",
@@ -305,7 +322,7 @@
    "id": "lux_c_4",
    "ask": "Make it up to Lux",
    "st": -1,
-   "line": "Baby, forty million people think I'm perfect. Why would I need you?",
+   "line": "Baby, a whole stadium thinks I'm perfect. Why would I need you?",
    "opts": [
     {
      "t": "\"Because I don't.\"",
@@ -331,7 +348,7 @@
       "t": 4,
       "b": 2
      },
-     "r": "\"Milk, no sugar. Don't tell anyone I drink coffee like a person.\""
+     "r": "\"Milk, no sugar. If this gets out, my image is over.\""
     }
    ]
   }
@@ -344,7 +361,7 @@
    ],
    "flat": [
     "Okay. Your turn. Kidding. Keep listening.",
-    "You're good at this. Don't go into the music business."
+    "Don't go into the music business. They'd eat you. You listen too well."
    ],
    "down": [
     "Thanks. Don't repeat any of it. Not even to me.",
@@ -371,11 +388,11 @@
     "Say that again slower. I want to hear where the hook is."
    ],
    "flat": [
-    "Cute. Forty million people say that. You said it better.",
+    "Cute. I hear that a lot. You said it better.",
     "I'll allow it. Don't tell my publicist."
    ],
    "down": [
-    "Not today, baby. Ask me when I'm a person again.",
+    "Not today, baby. Flirt with me when I'm a person again.",
     "Sweet. Put it somewhere safe. I'll want it later."
    ]
   }
@@ -400,7 +417,7 @@
    "I didn't watch. I'm kidding. I didn't watch."
   ],
   "dnf": [
-   "Your ski broke? Mine never breaks. I don't have one."
+   "Didn't finish? Baby, I've walked off stages. Own it."
   ],
   "crash": [
    "Baby, I saw it. Call me back. Please. Call me back.",
@@ -552,7 +569,7 @@
       ]
      ],
      "shot": "Lux looks out over the dark bay from the yacht rail at night, humming, the copper jacket hanging open over a black tee.",
-     "cap": "Lux hums the first hit's hook to the bay, like it belongs to somebody else."
+     "cap": "Lux hums the first hit's hook to the dark bay. Slower than the record. Sadder."
     }
    ],
    "ch": [
@@ -566,14 +583,14 @@
      "r": "\"Baby. Take a number.\" Lux writes one on your wrist in marker: 1."
     },
     {
-     "t": "\"That hook was Yoyi's. You know it was.\"",
+     "t": "\"I heard that hook before it was a hit.\"",
      "tone": "honest",
      "fx": {
       "sp": -3,
       "t": 5,
       "flag": "lux_hook"
      },
-     "r": "Lux stops humming. Looks at you for a long time. Says nothing at all."
+     "r": "Lux stops humming. Looks at you a long time. Says nothing at all."
     },
     {
      "t": "Ask for a photo together",
@@ -609,7 +626,7 @@
      "wear": {
       "lux": "off"
      },
-     "shot": "Lux in oversized dark sunglasses and a cream tracksuit sits alone in a yacht's tender tied at the stern, low evening sun on the water.",
+     "shot": "Lux in oversized dark sunglasses and a cream tracksuit sits alone in a yacht's tender tied at the stern, warm evening sun on the water.",
      "cap": "The tender's tied at the stern. Lux is already in it. Early. Lux is never early."
     },
     {
@@ -624,7 +641,7 @@
      "wear": {
       "lux": "off"
      },
-     "shot": "Lux in the tender pats the empty bench across from the camera, grinning, gold rings bright in the low evening sun.",
+     "shot": "Lux in the tender pats the empty bench beside Lux, grinning, gold rings bright in the warm evening sun.",
      "say": [
       [
        "lux",
@@ -644,11 +661,11 @@
      "wear": {
       "lux": "off"
      },
-     "shot": "Lux grips the tender's side with both ringed hands, looking down into clear green water in low evening sun, sunglasses pushed up.",
+     "shot": "Lux grips the tender's side with both ringed hands, looking down into clear green water in warm evening sun, sunglasses pushed up.",
      "say": [
       [
        "lux",
-       "Boats, I like. Water, I tolerate. Don't tell anyone."
+       "Boats, I like. Water, I tolerate. That stays on the boat."
       ]
      ],
      "v": [
@@ -659,7 +676,7 @@
        "say": [
         [
          "lux",
-         "Twenty years since I was this close to the sea. Don't make it a thing."
+         "Twenty-two years since I was this close to the sea. Talk. Distract me."
         ]
        ]
       }
@@ -677,7 +694,7 @@
      "wear": {
       "lux": "off"
      },
-     "shot": "Lux nods toward the stone quay from the tender in low evening sun, a distant photographer with a long lens small on the quay.",
+     "shot": "Lux nods toward the stone quay from the tender in warm evening sun, a distant photographer with a long lens small on the quay.",
      "say": [
       [
        "lux",
@@ -711,7 +728,7 @@
          "up"
         ]
        ],
-       "cap": "Lux kisses like it's the last chorus. On the quay, a shutter goes. Then ten."
+       "cap": "The kiss lasts a whole chorus. On the quay, a shutter goes. Then ten."
       }
      ]
     },
@@ -815,16 +832,7 @@
       ]
      ],
      "shot": "Lux steps out into white stage light at night, copper jacket blazing, arms up, the crowd a sea of raised hands.",
-     "cap": "Then the lights hit, and Lux is the person on the posters again.",
-     "v": [
-      {
-       "when": {
-        "flag": "lux_hook",
-        "t": 60
-       },
-       "cap": "Before the first song, Lux says a name into the mic. Yoyi Lazo. Nobody gets it."
-      }
-     ]
+     "cap": "Then the lights hit, and Lux is the person on the posters again."
     }
    ],
    "ch": [
@@ -842,7 +850,7 @@
      "r": "On the second count, the cable stops rattling. Then Lux is gone into the light."
     },
     {
-     "t": "Find Yoyi in the crowd",
+     "t": "\"Say Yoyi's name out there.\"",
      "need": {
       "flag": "lux_hook",
       "t": 60
@@ -853,7 +861,8 @@
        "yoyi": 20
       }
      },
-     "r": "Yoyi grins so hard it looks like pain. You stand together for the whole song."
+     "r": "Lux hates you for a second. Then walks out and says it first: Yoyi Lazo.",
+     "tone": "honest"
     },
     {
      "t": "Watch from the wing",
@@ -1088,7 +1097,7 @@
      "say": [
       [
        "lux",
-       "This hook. I was seventeen. It was never mine. Three blocks from my mom's."
+       "This hook. I was seventeen. I didn't write it. Three blocks from my mom's."
       ]
      ]
     },
@@ -1133,15 +1142,30 @@
    "ch": [
     {
      "t": "Find Yoyi in the crowd",
+     "tone": "sweet",
      "fx": {
-      "flag": "lux_credit_yoyi",
       "bk": {
-       "yoyi": 20
+       "yoyi": 4
       }
      },
      "r": "Yoyi grabs your sleeve and doesn't let go until the last chorus."
+    },
+    {
+     "t": "Catch Lux's eye from the back",
+     "tone": "bold",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "Lux finds you at the back of the room and doesn't look away for a whole verse."
     }
-   ]
+   ],
+   "fx": {
+    "flag": "lux_credit_yoyi",
+    "bk": {
+     "yoyi": 20
+    }
+   }
   },
   {
    "id": "lux_stage",
@@ -1289,7 +1313,7 @@
          "up"
         ]
        ],
-       "cap": "In front of everyone. The bridge, the boats, every phone on the water."
+       "cap": "The whole channel sees it. The bridge, the boats, every phone on the water."
       }
      ]
     },
@@ -1298,7 +1322,132 @@
      "fx": {
       "b": 10
      },
-     "r": "\"My opener, everybody!\" Lux shouts after you. It isn't true. It sounds true."
+     "r": "\"{mynum}, everybody!\" Lux shouts after you. The whole channel shouts it back."
+    }
+   ]
+  },
+  {
+   "id": "lux_night",
+   "k": "lux",
+   "in": "mia_lastnight",
+   "leg": "R8",
+   "title": "The penthouse",
+   "label": "Lux at the tower",
+   "limit": "night",
+   "when": {
+    "rom": [
+     2,
+     3,
+     5
+    ],
+    "seen": "lux_post",
+    "flag": "lux_follow"
+   },
+   "scene": [
+    {
+     "bg": "mia:tower",
+     "light": "night",
+     "who": [
+      [
+       "lux",
+       "down"
+      ]
+     ],
+     "wear": {
+      "lux": "off"
+     },
+     "shot": "Lux barefoot by a penthouse window at night in a cream tracksuit, the bay's lights below, a phone face down on the sill.",
+     "cap": "The home round's done. The phone's face down. For once, nobody's filming."
+    },
+    {
+     "bg": "mia:tower",
+     "light": "night",
+     "who": [
+      [
+       "lux",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "lux": "off"
+     },
+     "shot": "Lux sits on the arm of a white sofa in a penthouse at night, gold rings off and lined up on the glass table.",
+     "say": [
+      [
+       "lux",
+       "No show. No hook. No forty million. Just this room and you."
+      ]
+     ]
+    },
+    {
+     "bg": "mia:tower",
+     "light": "night",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "wear": {
+      "lux": "off"
+     },
+     "shot": "Lux laughs quietly at the penthouse window at night, forehead nearly against the glass, the causeway lights blurred beyond.",
+     "say": [
+      [
+       "lux",
+       "Havasu's in two weeks. Tonight I'm not anybody's headliner, baby."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 8,
+      "hid": 1
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "lux",
+         "up"
+        ]
+       ],
+       "cap": "Lux turns off the last lamp first."
+      },
+      {
+       "kind": "insert",
+       "insert": "baylights",
+       "night": true,
+       "cap": "The bay goes dark, one boat at a time."
+      },
+      {
+       "kind": "black",
+       "cap": "Nobody posts anything."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "lux",
+         "flat"
+        ]
+       ],
+       "cap": "Morning on the balcony. Lux in sunglasses, rings back on, humming something new."
+      }
+     ]
+    },
+    {
+     "t": "\"Not tonight. Havasu first.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3
+     }
     }
    ]
   }
@@ -1336,7 +1485,7 @@
      "say": [
       [
        "lux",
-       "Baby. Floodgate, on the river. Where I started. A secret show, your Saturday."
+       "Baby. Floodgate, on the river, where I started. Secret show, your home race."
       ]
      ]
     },
@@ -1375,7 +1524,7 @@
      "r": "\"Wow. Okay.\" A long pause. \"Okay, baby.\" The screen goes dark."
     },
     {
-     "t": "\"Ask me after the race.\"",
+     "t": "\"Ask me after this race.\"",
      "fx": {},
      "r": "\"I don't do maybe, baby. Fine. Win something, then.\""
     }
@@ -1415,7 +1564,15 @@
    "k": "lux",
    "when": {
     "fol": 50000,
-    "noflag": "lux_follow"
+    "noflag": "lux_follow",
+    "leg": [
+     "L7",
+     "R5",
+     "R6",
+     "R7",
+     "R8",
+     "R9"
+    ]
    },
    "text": "Lux follows you. Then a voice note: \"Your clip. Insane. Come to a show, baby.\"",
    "opts": [
@@ -1454,7 +1611,7 @@
        "lux": "off"
       },
       "shot": "Lux in oversized dark sunglasses and a cream tracksuit on a suite balcony, a phone's glow on the face, not looking up.",
-      "cap": "Lux is on the balcony, scrolling. Doesn't look up when you step out."
+      "cap": "Lux is on the balcony, scrolling. Keeps scrolling when you step out."
      },
      {
       "bg": "niceplace",
@@ -1569,7 +1726,7 @@
       "lux": "off"
      },
      "shot": "Lux puts the dark sunglasses back on at the balcony rail, a small nod, mouth unreadable.",
-     "cap": "Lux looks at you for a long time. \"Okay, baby. Okay.\" The sunglasses go back on."
+     "cap": "Lux studies you. \"Okay, baby. Okay.\" The sunglasses go back on."
     }
    ],
    "fail": [
