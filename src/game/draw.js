@@ -457,9 +457,10 @@ function drawClouds(){
 
 // ----- the course -----
 // The lane is the whole rulebook, so it has to read at a glance: a paler strip of water, a float line down each edge,
-// chevrons down the middle pointing the way round, and colour on the inside of every corner.
+// chevrons pointing the way round, and colour on the inside of every corner. With rider aids on, the chevrons follow the
+// same racing line as the 3D guide (guideLine, bent to the inside of each turn buoy); with aids off they run down the middle.
 function drawLaneMarks(R){
-  const lane=site.lane, R2=(R+20)*(R+20);
+  const lane=site.lane, R2=(R+20)*(R+20), go=opt.aids==='on'?guideOffs():null;
   ctx.beginPath();
   for(let j=0;j<N;j+=3){const p=PATH[j]; if(j) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);}
   ctx.closePath(); ctx.lineJoin='round';
@@ -467,7 +468,7 @@ function drawLaneMarks(R){
   ctx.lineWidth=lane*2; ctx.strokeStyle='rgba(255,255,255,.085)'; ctx.stroke();
   ctx.beginPath();
   for(let j=0;j<N;j+=5){
-    const p=PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
+    const p=go?guidePt(go,j):PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
     ctx.moveTo(p.x-p.ty*12-p.tx*6,p.y+p.tx*12-p.ty*6); ctx.lineTo(p.x+p.tx*9,p.y+p.ty*9); ctx.lineTo(p.x+p.ty*12-p.tx*6,p.y-p.tx*12-p.ty*6);
   }
   ctx.lineWidth=4.5; ctx.lineJoin='miter'; ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.stroke();
@@ -521,8 +522,9 @@ function tag(s,mark){
 function toWorld(){ctx.translate(V.ox,V.oy); ctx.scale(zoom,zoom); ctx.rotate(V.rot); ctx.translate(-camX,-camY); ctx.lineCap='round';}
 
 // The still parts of the scene are painted once into tiles and blitted from then on: open water and the course (a), and anything standing on land (b).
+// The chevrons painted into them follow the rider aids setting (tileAids), so changing it repaints the tiles.
 const TILE=512, TILE_MAX=28, tiles=new Map();
-let TS=1.25, tileStamp=0, tileRush=0;
+let TS=1.25, tileStamp=0, tileRush=0, tileAids=null;
 function paintTile(i,j){
   const sp=TILE/TS, x0=i*sp, y0=j*sp, R=sp*.707+90;
   let t=null;
@@ -595,6 +597,7 @@ function render(){
   V.ox=W/2+jx; V.oy=(idle?H*.5:H*.72)+jy;
   SK=clamp(.4/zoom,1,2.6);
   const R=Math.hypot(W/2,H*.75)/zoom+60, R2=R*R;
+  if(tileAids!==opt.aids){tileAids=opt.aids; tiles.clear();}
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=art.deep; ctx.fillRect(0,0,W,H);
   ctx.save();

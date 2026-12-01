@@ -287,6 +287,14 @@ The city's places and people are photographs where one exists, and the drawings 
 These are free play, and what the city's race weekends, open race and drag runs are built on.
 
 - Race: one race, 10 riders, 3 laps (4 at Sundown Stadium, 1 at Jet Around Cayman), on any course in either direction.
+- The start (shell.js, "the start", state in `ST`): in a race or a tour, and so in the city's open races and weekends, the
+  band drops at a random moment 0.8 to 2.0 s after the 1 card (`BAND_WIN`, never later than 3.8 s from Start, because tests
+  use `run(4)`), and the ski goes on the first fresh tap or up arrow. A tap after the 1 card is a jump (held `START_JUMP`
+  from the band); no tap leaves at `START_LATE`. Rivals get `RIV_REACT` ± `RIV_JIT` on their holds, shell-side only, so
+  core.js, the sim and the chase are untouched. The first ski round the first turn buoy is called ('Holeshot'), and the
+  results show Start and the place into turn 1. Items, crates, drag and runs keep the 3 s band and the .1 s launch.
+  `__hs.auto()` launches a ski still waiting on the line. The window, the jump hold and `RIV_REACT` are guesses until
+  Dustin has done starts on his phone.
 - Jet Around Cayman (`cayman`): after the real endurance race once round Grand Cayman (Easter Monday, from Seven
   Mile Public Beach, heading north, so clockwise). One lap of a freehand island (`island` outline filled with land in
   `buildCourse`), not to scale: about 2:40 a lap. Rough-water zones off the north coast, East End and Pedro; named

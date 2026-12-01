@@ -22,6 +22,7 @@ function cityOn(){
   // the city's field finds its own level
   riv='auto'; {const a=parseFloat(load(PKEY('o8.pace'))); autoPace=a>=0&&a<=1?a:.5;}
   mode='idle'; paused=false; resAt=0; el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; setLive(false);
+  audioFrame(); audioSleep();
   document.body.classList.add('city'); el.toSetup.textContent='Retire: counts as a DNF';
   window.CITYON=true;
 }
@@ -32,6 +33,8 @@ function cityOff(){
   gar=free.gar; tour=free.tour; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder; free=null;
   document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.go.hidden=false;
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false; setLive(false); hudLabels();
+  // free play's own Sound choice again: on unless it was saved as off
+  opt.sound=load('o8.sound')==='off'?'off':'on';
   window.CITYON=false; stage(); refreshSetup(); resize();
 }
 // the city opens the pits: c.mode is 'tour' (a race weekend), 'open' (one race), 'drag' (a run against Marcus), 'garage' (no race)
@@ -47,6 +50,8 @@ function hsOpen(c){
   if(gmode==='drag'){const o=(sel.r+1)%RACERS.length; ladder={round:clamp(c.level|0,0,2),opp:[o,o,o]};}
   tab=HX.shop?'g':tab==='g'?'c':tab;
   mode='idle'; paused=false; resAt=0; resAction=startCountdown; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
+  // One sound switch in the city: its speaker in You (shc.snd, on unless set to '0'), read at every visit, since it can change between them.
+  opt.sound=(()=>{try{return localStorage.getItem('shc.snd')!=='0';}catch(e){return true;}})()?'on':'off';
   window.CITYON=false; stage(); refreshSetup(); resize();
   if(gmode==='run') startCountdown();
 }
@@ -54,7 +59,7 @@ function hsOpen(c){
 function hsExit(){
   if(!HX.on) return;
   cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
-  mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame();
+  mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
   window.CITYON=true;
   const f=HX.exit; if(f) f();
 }
