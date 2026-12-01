@@ -80,8 +80,9 @@
    "flat": [
     "Sit. I saved the corner table. It sees everything.",
     "A tour group asked where the real Thailand is. I pointed at my kitchen.",
-    "A couple asked me to make the sea quieter for their video. Of course. Yes. Later.",
-    {"x": "Teo is upstairs. I am downstairs. That's the arrangement.", "when": {"seen": "pat_suite"}}
+    "A couple asked me to make the sea quieter for their video. Of course. Later.",
+    {"x": "Teo is upstairs. I am downstairs. That's the arrangement.", "when": {"seen": "pat_suite"}},
+    {"x": "Teo left early. He didn't finish his tea. I poured it out myself. Slowly.", "when": {"flag": "pat_throw_r2_no"}}
    ],
    "down": [
     "Glasses off. Long day. Talk to me about anything but money.",
@@ -130,7 +131,7 @@
    "id": "ying_c_deck",
    "ask": "Ask how the deck runs",
    "st": 0,
-   "line": "Forty tables, one stage, a hundred tourists who want the sunset to wait for them.",
+   "line": "Forty tables, one stage, a hundred tourists who want the sunset to wait.",
    "opts": [
     {"t": "Ask which tourists are the worst", "tone": "funny", "fx": {"b": 3}, "r": "\"The ones who bargain at the bar. The beer has a price. It's on the wall.\""},
     {"t": "Ask what she'd change", "tone": "honest", "fx": {"t": 2}, "r": "\"The sun. Six is too early. At seven, I'd sell more.\""},
@@ -340,7 +341,7 @@
      "light": "day",
      "who": [["ying", "flat"]],
      "shot": "Ying stands alone on the empty stage of the beach club at dawn, blazer over one arm, pale sea and swept teak behind her.",
-     "cap": "Six in the morning. The deck smells of floor polish and last night. Ying is already here."
+     "cap": "Six a.m. The deck smells of floor polish and last night. Ying is already here."
     },
     {
      "bg": "club",
@@ -394,7 +395,7 @@
      "tag": ["throw"],
      "say": [["teo", "Your practice times are very good. A friend in Miami noticed. He notices everything."]],
      "v": [
-      {"when": {"flag": "doh_sacha_con"}, "say": [["teo", "Your launch map, off the line. Your trim. Doha sent me the sheet. Very neat."]]}
+      {"when": {"flag": "doh_sacha_con"}, "say": [["teo", "Your launch map, your trim off the line. Doha sent me the sheet. Very neat."]]}
      ]
     },
     {
@@ -461,8 +462,8 @@
      "shot": "Point of view from a low stage at night: a packed crowd on the sand under amber and violet lights, arms raised, lanterns beyond.",
      "cap": "The first beat lands. After that there's nothing but the beat.",
      "v": [
-      {"when": {"flag": "pat_soundcheck"}, "cap": "The monitors sound exactly as they did at dawn. Ying's engineer was awake after all."},
-      {"when": {"flag": "pat_blessed"}, "cap": "No sound check. The first chord comes back from the monitors louder than you expected."}
+      {"when": {"flag": "pat_soundcheck"}, "cap": "The monitors sound just as they did at dawn. Ying's engineer stayed awake."},
+      {"when": {"flag": "pat_blessed"}, "cap": "No sound check. The first chord comes back from the monitors too loud."}
      ]
     },
     {
@@ -473,7 +474,7 @@
      "shot": "Point of view from the stage at night: a spotlight sweeps over the crowd and dark sand toward the back of the beach club.",
      "cap": "Between songs the lights swing wide, over the crowd, all the way to the back.",
      "v": [
-      {"when": {"seen": "pat_ton"}, "cap": "Between songs the support class chants {mynum}. The lights swing wide, to the back."}
+      {"when": {"seen": "pat_ton"}, "cap": "The support class chants {mynum}. The lights swing wide, to the back."}
      ]
     }
    ],
@@ -538,7 +539,7 @@
    "id": "ying_t_lionel",
    "leg": "R5",
    "when": {"flag": "pat_ying_lawyer"},
-   "text": "Your lawyer called me a fine client, then sent a bill. Very Miami. Khop khun kha.",
+   "text": "Your lawyer called me a fine client, then sent a bill. So Miami. Khop khun kha.",
    "opts": [
     {"t": "\"Is the lease safe?\"", "fx": {"b": 1}},
     {"t": "\"Lionel bills everyone.\"", "tone": "funny", "fx": {"b": 2}}
