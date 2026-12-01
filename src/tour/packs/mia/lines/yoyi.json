@@ -64,7 +64,7 @@
     "There you are. I made something. You're hearing it.",
     "Sit, sit. Don't touch the dials. Fine. Touch one dial.",
     {
-     "x": "Our track has nine streams. Seven are me. It's a movement.",
+     "x": "I played our track for Hap. Hap said \"loud.\" I'm framing it.",
      "when": {
       "flag": "mia_yoyi_first"
      }
@@ -74,6 +74,7 @@
     "Hey. Feet off the rug, it's vintage. It's from the curb.",
     "You look like a long moto. The bad kind.",
     "Two minutes to bounce this, then I'm all yours. Figure of speech.",
+    "How's Chela? Still feeding the whole block?",
     {
      "x": "Hap asked what the thumping is. I told him art.",
      "at": "riveryard"
@@ -89,7 +90,7 @@
     "Don't. I saw what you posted. Or didn't post.",
     "The headphones are on for a reason, Pez.",
     {
-     "x": "Somebody ran the river dark last night. I heard it. Don't tell me who.",
+     "x": "Somebody runs the river dark some nights. I hear it from the box. Don't say who.",
      "when": {
       "flag": "mia_run_any"
      }
@@ -106,7 +107,8 @@
      }
     },
     "You came! Okay. Act normal. I'm acting extremely normal.",
-    "Grab the mic. I don't care what you say. Say something.",
+    "Grab the mic. Read me your grocery list. I need a voice.",
+    "Ronny came by to borrow the wifi. Four hours later he's sampling. Help.",
     {
      "x": "I ordered yours already. Three sugars. Some things don't change.",
      "at": "window"
@@ -122,6 +124,7 @@
     "Hey. You just interrupted a bad take. Thank you.",
     "Listen to this and tell me the truth. Gently.",
     "I cleaned the box. Look. A clean box. For no reason.",
+    "My aunt called from Hialeah. Asked if you're eating. I said no, obviously.",
     {
      "x": "Freighter's loading. Every forklift is a snare. Listen.",
      "at": "riveryard"
@@ -130,6 +133,12 @@
      "x": "Our label has one artist and one fan. Both in this room.",
      "when": {
       "flag": "mia_label_indie"
+     }
+    },
+    {
+     "x": "If you see Vale, I have a video idea. Mention it casually. Very casually.",
+     "when": {
+      "met": "vale"
      }
     }
    ],
@@ -158,7 +167,7 @@
     "My whole day had a hole in it. A you-shaped hole. Hi.",
     "Sit on the amp. That's your seat now. I decided.",
     {
-     "x": "You, me, the window, three sugars. Twenty years running.",
+     "x": "Same stools. Same order. You still steal my pastelito. Sit.",
      "at": "window",
      "when": {
       "dow": [
@@ -178,7 +187,7 @@
     "Run me through your day. Slow. Like a breakdown.",
     "You smell like the bay. I'm putting that in a track.",
     "Talk to me. I'll loop the good parts.",
-    "I saved your seat. Nobody else is allowed on the amp.",
+    "Tell me something true. I'll put a bassline under it.",
     {
      "x": "Box is cold, coffee's hot. Stay a while.",
      "at": "riveryard"
@@ -306,7 +315,7 @@
    "when": {
     "t": 70
    },
-   "line": "Seventeen, my bedroom, a hook. Lux heard it through the window. Then the radio.",
+   "line": "Seventeen, my bedroom, a hook. I played it for one person. Then the radio.",
    "opts": [
     {
      "t": "Ask Yoyi to play it, just once",
@@ -423,7 +432,7 @@
     "In a metal box that smells like solder? Commitment."
    ],
    "down": [
-    "Not today, Pez. Ask me when I can hear it.",
+    "Pez. Ask me on a day I can hear it.",
     "I can't. Not because of you. Because of today."
    ]
   }
@@ -443,7 +452,7 @@
   ],
   "back": [
    "The track's better than the race. Come record.",
-   "Forget the sheet. The track's better than the race. Come record."
+   "Forget the sheet. Come to the box. I'll put a beat under the whole mess."
   ],
   "dnf": [
    "Hey. Engines quit. People don't. Sit with me.",
@@ -455,7 +464,7 @@
   ],
   "remote": {
    "win": [
-    "Voice note, three a.m.: the announcer's call, chopped. Listen. That's you.",
+    "You WON. I'm on the container roof yelling. A freighter honked back.",
     "You won! I'm making the call into a beat. You'll have it by breakfast."
    ],
    "pod": [
@@ -636,7 +645,7 @@
      "say": [
       [
        "yoyi",
-       "It's at forty thousand plays. Ignore that. Forty-one."
+       "Thirty-eight thousand plays. I checked. I'm checking again."
       ]
      ]
     }
@@ -717,14 +726,24 @@
       ]
      ],
      "shot": "Yoyi Lazo holding a studio microphone out toward the camera inside the container, afternoon, rings on every finger, nervous grin.",
-     "cap": "Water, money, the city. Or a person, if there's one worth the trouble.",
      "v": [
       {
        "when": {
         "sp": 50
        },
-       "cap": "Water, the city. Or a person. Yoyi doesn't look at you, saying that."
+       "say": [
+        [
+         "yoyi",
+         "Water, the city. Or a person, if there's one worth it. Don't look at me."
+        ]
+       ]
       }
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Water, money, the city. Pick one. I'll make it loud."
+      ]
      ]
     },
     {
@@ -755,7 +774,7 @@
       },
       "flag": "mia_yoyi_first"
      },
-     "r": "Yoyi builds it on the inlet at ebb. You do the tap take in one."
+     "r": "Yoyi builds it on the river slapping the container wall. It sounds like home."
     },
     {
      "t": "The city",
@@ -900,19 +919,6 @@
        "yoyi",
        "I'm fine. It's a good song. Everybody knows the hook. Everybody."
       ]
-     ],
-     "v": [
-      {
-       "when": {
-        "t": 50
-       },
-       "say": [
-        [
-         "yoyi",
-         "Everybody knows that hook. Nobody knows I made it. At seventeen."
-        ]
-       ]
-      }
      ]
     }
    ],
@@ -941,7 +947,7 @@
        "say": [
         [
          "yoyi",
-         "My bedroom window. Lux was three blocks over. Then it was on the radio."
+         "Seventeen. I played it once, for Lux, three blocks over. Then it was the radio."
         ]
        ]
       }
@@ -1026,21 +1032,28 @@
      "say": [
       [
        "yoyi",
-       "Pez. I've had a crush on you longer than I've had this box. Tell me to shut up."
+       "That take's about somebody. Has been for years. Don't make me say who."
       ]
      ]
     }
    ],
    "ch": [
     {
-     "t": "Don't tell Yoyi to shut up",
+     "t": "Don't make Yoyi say it",
      "heart": true,
      "tone": "sweet",
      "need": {
-      "sp": 45
+      "sp": 45,
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ]
      },
      "fx": {
-      "sp": 6
+      "sp": 6,
+      "flag": "mia_yoyi_kiss"
      },
      "then": [
       {
@@ -1065,7 +1078,7 @@
      "r": "Yoyi plays it four times. You don't answer. Yoyi doesn't push."
     },
     {
-     "t": "\"Shut up.\" Gently.",
+     "t": "\"Then don't. Not tonight.\"",
      "tone": "honest",
      "fx": {
       "t": 4,
@@ -1090,7 +1103,7 @@
    "at": "riveryard",
    "label": "Stay for the last take",
    "when": {
-    "seen": "yoyi_take",
+    "flag": "mia_yoyi_kiss",
     "rom": [
      2,
      3,
@@ -1152,7 +1165,8 @@
      "heart": true,
      "tone": "honest",
      "need": {
-      "sp": 55
+      "sp": 55,
+      "t": 40
      },
      "fx": {
       "sp": 6
@@ -1186,7 +1200,7 @@
          "up"
         ]
        ],
-       "cap": "Noon. Yoyi is asleep on the desk, glasses on, a beat still running."
+       "cap": "Noon. Yoyi's up first, humming last night's hook into a coffee."
       }
      ]
     },
@@ -1256,8 +1270,21 @@
      "say": [
       [
        "yoyi",
-       "Thirty grand for the box, at friend rates. It's forty-one now. Friend rates."
+       "Thirty for the box at Boyd's friend rates. It's forty-one. Every month, more."
       ]
+     ],
+     "v": [
+      {
+       "when": {
+        "know": 2
+       },
+       "say": [
+        [
+         "yoyi",
+         "Every month I pay, it gets bigger. That's not a loan, Pez. That's a pet."
+        ]
+       ]
+      }
      ]
     }
    ],
@@ -1284,13 +1311,17 @@
      "remember": "boyd"
     },
     {
-     "t": "\"Run it through your royalties.\"",
+     "t": "\"Run my money through your royalties.\"",
+     "need": {
+      "b": 50
+     },
+     "dcost": 5000,
      "tone": "wild",
      "fx": {
       "b": 4,
       "flag": "mia_yoyi_wash",
       "secret": [
-       "*",
+       "yoyi",
        15,
        "crime"
       ]
@@ -1348,11 +1379,11 @@
        "flat"
       ]
      ],
-     "shot": "Yoyi Lazo leaning on the container wall in the afternoon, rings tapping a paper coffee cup, looking past the camera toward the downtown towers.",
+     "shot": "Yoyi Lazo leaning on the container wall in the afternoon, rings tapping a plain paper coffee cup, looking past the camera toward the downtown towers.",
      "say": [
       [
        "yoyi",
-       "Or our own label. A distributor in Hialeah puts up five grand. Clean. Slow."
+       "Or our own label. A distributor in Hialeah puts up five grand. Small. Ours."
       ]
      ]
     },
@@ -1392,7 +1423,7 @@
       "b": 15,
       "flag": "mia_label_indie"
      },
-     "r": "Yoyi paints a logo on the container door. No words. Just a fish."
+     "r": "Yoyi paints a fish on the container door. No name under it. Everyone knows."
     }
    ]
   },
@@ -1404,6 +1435,7 @@
    "label": "Yoyi, on the container roof",
    "when": {
     "b": 60,
+    "t": 50,
     "sp": 40,
     "rom": [
      1,
@@ -1462,12 +1494,12 @@
      "v": [
       {
        "when": {
-        "seen": "yoyi_d_sandbar"
+        "flag": "mia_yoyi_ours"
        },
        "say": [
         [
          "yoyi",
-         "I posted us at the sandbar. Next time, my terms: tell me before the internet."
+         "You kept the sandbar for us. That. Always. Tell me before the internet."
         ]
        ]
       }
@@ -1532,8 +1564,7 @@
    "wd": [
     1,
     2,
-    3,
-    5
+    3
    ],
    "slot": "n",
    "at": "riveryard",
@@ -1591,7 +1622,7 @@
    ],
    "ch": [
     {
-     "t": "Two sessions. Tonight and the next night.",
+     "t": "Two sessions, back to back. Lose the morning.",
      "tone": "honest",
      "fx": {
       "en": -30,
@@ -1599,9 +1630,10 @@
        "flow": 15
       },
       "b": 6,
-      "flag": "mia_yoyi_kept"
+      "flag": "mia_yoyi_kept",
+      "slots": 1
      },
-     "r": "Both tracks in by Friday. Yoyi's name stays on them."
+     "r": "Both tracks in by sunrise. Yoyi's name stays on them."
     },
     {
      "t": "\"I can't this week.\"",
@@ -1759,7 +1791,7 @@
      "say": [
       [
        "yoyi",
-       "I posted us. You and me on the container roof. I didn't ask. It's everywhere."
+       "I posted us. You on the amp, laughing at my mix. I didn't ask. It's everywhere."
       ]
      ]
     },
@@ -1962,7 +1994,7 @@
        "up"
       ]
      ],
-     "shot": "Yoyi Lazo at a pastel walk-up coffee window in the morning, two thimble cups of colada on the counter, rings clinking a cup.",
+     "shot": "Yoyi Lazo at a pastel walk-up coffee window in the morning, pouring colada into a row of thimble cups, rings clinking.",
      "say": [
       [
        "yoyi",
@@ -2028,7 +2060,7 @@
      "fx": {
       "sp": 4
      },
-     "r": "Yoyi says nothing for a whole block. For Yoyi, that's an album."
+     "r": "Yoyi says nothing for a whole block. Yoyi has never said nothing for a block."
     },
     {
      "t": "Race Yoyi to the corner",
@@ -2036,7 +2068,7 @@
      "fx": {
       "b": 4
      },
-     "r": "You win. Yoyi claims a false start. Twenty years running."
+     "r": "You win. Yoyi claims a false start and demands a rematch next week."
     }
    ]
   },
@@ -2076,7 +2108,7 @@
        "up"
       ]
      ],
-     "shot": "Yoyi Lazo sitting on a boat's bow at the sandbar in late gold afternoon light, glasses pushed up, a plain can in hand, grinning at the camera.",
+     "shot": "Yoyi Lazo sitting on a boat's bow at the sandbar in late gold afternoon light, glasses pushed up, a plain can of soda in hand, grinning at the camera.",
      "say": [
       [
        "yoyi",
@@ -2152,7 +2184,8 @@
      "t": "\"Keep it for us.\"",
      "tone": "honest",
      "fx": {
-      "t": 4
+      "t": 4,
+      "flag": "mia_yoyi_ours"
      },
      "r": "Yoyi locks the phone like a diary. \"For us. Fine. For us.\""
     }
@@ -2226,7 +2259,7 @@
      "say": [
       [
        "yoyi",
-       "That's the billboard guy. Why does the billboard guy know your name?"
+       "That's the crypto guy from the bus benches. Why does he know your name?"
       ]
      ],
      "v": [
@@ -2343,7 +2376,7 @@
       "cx": 1,
       "sp": 2
      },
-     "r": "Yoyi sends four back. The fourth says ignore the first three."
+     "r": "Yoyi sends your voice note back with a kick drum under it. You sound great."
     }
    ]
   },
@@ -2542,7 +2575,7 @@
      "say": [
       [
        "yoyi",
-       "I texted you six times. Ignore five. Read the one with the beat in it."
+       "I texted you six times. The long one was a mistake. Read the one with the beat."
       ]
      ]
     }
@@ -2831,7 +2864,7 @@
     ]
    },
    "bid": true,
-   "text": "You up? It's six hours later there. Earlier? Later. Ignore that. Call me.",
+   "text": "You up? It's six hours later there. Or earlier. Math is fake. Call me.",
    "opts": [
     {
      "t": "\"Later. Go to sleep, Yoyi.\"",
@@ -2912,7 +2945,7 @@
     ]
    },
    "bid": true,
-   "text": "They raided the tower with the wave. Slack Tide's in it. So was our advance.",
+   "text": "The tower on the news, with the chrome wave in the lobby? That's Slack Tide's.",
    "opts": [
     {
      "t": "\"We'll figure it out. Together.\"",
@@ -2938,11 +2971,14 @@
      "mia_label_slack",
      "mia_label_indie"
     ],
-    "leg": [
-     "R7",
-     "R8"
-    ],
-    "cxa": 10
+    "leg": "R8",
+    "wd": 6,
+    "b": 60,
+    "tx": 35,
+    "notseen": [
+     "yanet_neglect",
+     "nadege_neglect"
+    ]
    },
    "text": "Slack Tide bought our track. My name on it. You weren't picking up. Sorry.",
    "opts": [
@@ -3005,7 +3041,13 @@
       "heart": true,
       "tone": "sweet",
       "need": {
-       "seen": "yoyi_take"
+       "flag": "mia_yoyi_kiss",
+       "rom": [
+        1,
+        2,
+        3,
+        5
+       ]
       },
       "fx": {
        "sp": 4,
@@ -3279,7 +3321,7 @@
       "down"
      ]
     ],
-    "shot": "Yoyi Lazo at the mixing desk at night, headphones on, back to the camera, one loop on the screen's glow.",
+    "shot": "Yoyi Lazo at the mixing desk at night, headphones on, back to the camera, shoulders hunched, the room dark but for the lit faders.",
     "cap": "Yoyi plays the same four bars until two. Then lets you sit on the amp."
    }
   ],
@@ -3298,7 +3340,7 @@
      "say": [
       [
        "yoyi",
-       "Fine. I believe you. I'm deleting the clip. Ignore the forty views."
+       "Fine. I believe you. I'm deleting the clip. Slowly. Okay. It's deleted."
       ]
      ]
     }
@@ -3361,12 +3403,15 @@
      "up"
     ]
    ],
-   "shot": "Yoyi Lazo at the end of a long wooden dock on a desert lake at dusk, headphones still around the neck, glasses pushed up, waiting.",
+   "shot": "Yoyi Lazo at the end of a long wooden dock on a desert lake at dusk, headphones still around the neck, glasses pushed up, eyes bright, waiting.",
    "cap": "Yoyi, at the end of the dock. Headphones still on the neck. No music playing.",
    "v": [
     {
      "when": {
-      "flag": "lux_credit_yoyi"
+      "flag": [
+       "lux_credit_yoyi",
+       "mia_yoyi_credited"
+      ]
      },
      "cap": "Yoyi, at the end of the dock, crying, not hiding it. Two credits in one season."
     }
@@ -3387,7 +3432,7 @@
     "pic": "headphones",
     "lines": [
      "Yoyi plays it at Noche Buena. Chela makes the cousins dance.",
-     "Your plate hangs in the container. Yoyi calls it the good luck charm."
+     "Your engine at idle is the kick drum on track one. Yoyi calls it a feature."
     ]
    }
   },
@@ -3411,7 +3456,7 @@
    "when": {
     "side": "tr_side_boyd"
    },
-   "x": "Boyd took the box. Yoyi makes beats in a garage in Hialeah now.",
+   "x": "Boyd collected. The box went too. Yoyi makes beats in a Hialeah garage now.",
    "card": {
     "pic": "keys",
     "lines": [
@@ -3423,6 +3468,7 @@
   {
    "when": {
     "flag": "mia_yoyi_terms",
+    "debt": true,
     "noflag": "tr_boyd_fell"
    },
    "x": "Boyd's terms came due. The container has a new lock. It isn't Yoyi's.",
@@ -3469,7 +3515,7 @@
    "card": {
     "pic": "window",
     "lines": [
-     "Three sugars. Twenty years. Yoyi calls it a lifetime contract.",
+     "Same stools since you were twelve. Yoyi calls it a lifetime contract.",
      "Neither of you brings up the summer. You both remember it."
     ]
    }
