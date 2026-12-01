@@ -63,7 +63,9 @@ const server = createServer((req, res) => {
 await new Promise(ok => server.listen(PORT, ok));
 
 // ---------- one headless Chrome at a time on this machine ----------
-const busy = () => { try { execSync("pgrep -f '[c]hrom'", {stdio: 'pipe'}); return true; } catch { return false; } };
+// Only the browser's own processes count (matched by process name, never by command line, so the shell that started
+// this test never matches): Chrome, Chromium and the headless shell.
+const busy = () => { try { execSync("pgrep -x 'chrome|chromium|chromium-browse|headless_shell|chrome-headless'", {stdio: 'pipe'}); return true; } catch { return false; } };
 for (let i = 0; busy() && i < 120; i++) { if (!i) log('waiting for another headless Chrome to finish'); await new Promise(r => setTimeout(r, 5000)); }
 const exe = process.env.CHROME || (existsSync(chromium.executablePath()) ? undefined : '/opt/pw-browsers/chromium_headless_shell');
 const browser = await chromium.launch({executablePath: exe,
@@ -118,6 +120,43 @@ const noSideways = (page, what) => Q(page, ({R}) => {
   const w = innerWidth, over = [...R.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1) && !e.closest('.cpic,.scene,.lays'); });
   return {doc: document.documentElement.scrollWidth, w, main: R.getElementById('main').scrollWidth, mainW: R.getElementById('main').clientWidth, over: over.slice(0, 3).map(e => e.className || e.tagName)};
 }).then(r => check(r.doc <= r.w && r.main <= r.mainW && !r.over.length, `nothing scrolls sideways: ${what}`, JSON.stringify(r)));
+// Every visible button is a tap target of at least 44 × 44.
+const targets = (page, what) => Q(page, ({R, lab}) => [...R.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect();
+  return r.width && r.height && !b.closest('[hidden]') && getComputedStyle(b).visibility !== 'hidden'; })
+  .map(b => { const r = b.getBoundingClientRect(); return [lab(b).trim().slice(0, 24), Math.round(r.width), Math.round(r.height)]; }).filter(([, w, h]) => w < 44 || h < 44))
+  .then(bad => check(!bad.length, `every button is at least 44 × 44: ${what}`, JSON.stringify(bad)));
+// Scenes made up on the spot, to push the bands: a 90-character caption, 90 wide characters, a caption and a line, seven
+// long choices with ♥ and prices, a black panel with someone in it, and Skip on an untitled two-panel call.
+const LONG = 'The rain comes in sideways off the bay and you tell yourself you will be fine, again, tonight.';
+const WIDE = 'WWWWWWW MMMMMMM WWWWWWW MMMMMMM WWWWWWW MMMMMMM WWWWWWW MMMMMMM WWWWWWW MMMMMMM WWWWWWW MMMWW.';
+async function bands(page, name) {
+  const cutNow = (panels, ch, o) => page.evaluate(([panels, ch, o]) => { window.CITY.t.cut('Test', panels, ch.map(c => [c, 0]), o); }, [panels, ch, o]);
+  for (const [k, pn] of [['a 90-character caption', {cap: LONG}], ['90 wide characters', {cap: WIDE}], ['a caption and a spoken line', {cap: LONG, say: [['marin', LONG]]}]]) {
+    await cutNow([{bg: 'bay7', who: [['marin', 'flat']], ...pn}], ['Go on'], {});
+    const r = await layout(page, `${name}, ${k}`);
+    check(await Q(page, ({m}) => { const b = m.querySelector('.cband'); return b.scrollHeight <= b.clientHeight + 1 || b.classList.contains('clip'); }), `${name}, ${k}: the words fit the band`);
+    await closeAll(page);
+  }
+  const many = ['Ask about the long night at the marina and the boat', 'Listen', 'Take Marin out: Stilt houses at sunset past the old pier · $80 ♥',
+    'Flirt ♥', 'Buy a cafecito for the road and one for later · $4', 'Say something in your own words, carefully', 'Leave'];
+  await cutNow([{bg: 'bay7', who: [['marin', 'up']], say: [['marin', 'Well?']]}], many, {});
+  await layout(page, `${name}, seven long choices`);
+  const ch = await Q(page, ({m}) => { const band = m.querySelector('.chs').getBoundingClientRect();
+    return {scroll: m.querySelector('.chs').scrollHeight > m.querySelector('.chs').clientHeight, labels: [...m.querySelectorAll('[data-ch]')].map(b => b.textContent),
+      bad: [...m.querySelectorAll('.ch')].map(b => { const r = b.getBoundingClientRect(), tl = b.querySelector('.tl'), t = tl && tl.getBoundingClientRect(), ct = b.querySelector('.ct');
+        return {h: r.height, tail: !t || (t.right <= r.right + 0.5 && t.left >= r.left - 0.5 && t.width > 0), lines: Math.round(ct.getBoundingClientRect().height / parseFloat(getComputedStyle(ct).lineHeight)), label: b.textContent}; })
+        .filter(x => x.h > 46.5 || !x.tail || x.lines > 2)}; });
+  check(!ch.bad.length && ch.scroll && ch.labels.join('|') === many.join('|'), `${name}: past three choices the band scrolls; no label past two lines, every ♥ and price in view`, JSON.stringify(ch));
+  await shot(page, `choices-${name}`);
+  await closeAll(page);
+  await cutNow([{bg: 'black', kind: 'black', who: [['marin', 'flat']], cap: 'Later.'}], ['Go on'], {});
+  check(await Q(page, ({m}) => !m.querySelector('.face')), `${name}: a black panel shows no face`);
+  await closeAll(page);
+  await page.evaluate(() => window.CITY.t.cut('Call from Zed', [{kind: 'vc', who: [['marin', 'flat']], cap: 'One.'}, {kind: 'vc', who: [['marin', 'flat']], cap: 'Two.'}], [['Hang up', 0]], {src: 'zz'}));
+  await tap(page, '#sheet [data-skip]');
+  check(await Q(page, ({t}) => t.S.bl.includes('(Skipped) Call from Zed')), `${name}: Skip leaves a line in the backlog for a scene with no summary`);
+  await closeAll(page);
+}
 const shot = (page, name) => page.screenshot({path: join(OUT, `tour-${name}.png`)});
 // The cut layout (tech 4.11): the bands at their heights, the picture the height that is left, at most 587 and 3:4 of the width.
 async function layout(page, name) {
@@ -145,6 +184,11 @@ try {
   await page.waitForFunction(() => { const b = document.getElementById('tour').shadowRoot.getElementById('begin'); return b && !b.hidden; });
   await tap(page, '#begin');
   await page.waitForFunction(() => !document.getElementById('tour').shadowRoot.getElementById('sheet').hidden);
+  // every pop-up as it appears: its words, whether a scene was open, how many showed, and which meters the bar had
+  const watchToasts = () => page.evaluate(() => { const R = document.getElementById('tour').shadowRoot, box = R.getElementById('toasts'); window.__toasts = [];
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) window.__toasts.push({x: n.textContent, open: !R.getElementById('sheet').hidden,
+      n: box.children.length, ids: [...R.querySelectorAll('#hud [id]')].map(e => e.id), at: performance.now()}); }).observe(box, {childList: true}); });
+  await watchToasts();
 
   // the first session's top bar: only the clock, cash and the phone
   const hud = await Q(page, ({R}) => ({ids: [...R.querySelectorAll('#hud [id]')].map(e => e.id), text: R.getElementById('hud').textContent}));
@@ -156,6 +200,7 @@ try {
   check(s && /sheet cine full/.test(s.cls) && s.title === 'Marin' && s.dots === '1 / 4' && s.next && !s.labels.length, 'L0\'s first beat plays in the cutscene sheet, panel 1 of 4, no choices yet', JSON.stringify(s));
   await shot(page, 'cut-440x956');
   await layout(page, '440x956 (installed)');
+  await targets(page, 'a panel with Backlog, Skip and Next');
   await page.locator('#sheet .cpic').click();
   s = await sheet(page);
   check(s.dots === '2 / 4' && /second panel/.test(s.body), 'a tap on the picture advances', s.dots + ' ' + s.body);
@@ -163,6 +208,7 @@ try {
   // a reload resumes the scene on its panel (S.cut)
   await page.reload();
   await page.waitForFunction(() => { const R = document.getElementById('tour').shadowRoot; return R.getElementById('sheet') && !R.getElementById('sheet').hidden; });
+  await watchToasts();
   s = await sheet(page);
   check(s && s.title === 'Marin' && s.dots === '2 / 4', 'a reload resumes the scene on the panel it was on', JSON.stringify(s));
 
@@ -197,12 +243,15 @@ try {
   check(here.scene && /days to the line/.test(here.next) && /^Skip to /.test(here.skip) && here.rest, 'Here: the place, the Next line with the days to the line, Rest and "Skip to …"', JSON.stringify(here));
   await shot(page, 'here');
   await noSideways(page, 'Here at 440');
+  await targets(page, 'Here');
+  await bands(page, '440x956');
   for (const id of ['map', 'tour', 'people', 'you']) {
     await tab(page, id);
     const ok = await Q(page, ({R}, id) => R.getElementById('kview').dataset.tab === id && R.querySelector(`#tabs [data-tab="${id}"]`).classList.contains('on'), id);
     check(ok, `the ${id} tab opens`);
     await shot(page, id);
     await noSideways(page, `${id} at 440`);
+    await targets(page, `the ${id} tab`);
   }
   await tab(page, 'map');
   check(await Q(page, ({R}) => [...R.querySelectorAll('#map [data-go]')].some(b => b.getAttribute('aria-label') === 'Go to the club') && !!R.querySelector('#map .pin.me')),
@@ -217,8 +266,9 @@ try {
   const art = await Q(page, ({m}) => { const r = m.querySelector('.cpic').getBoundingClientRect(), a = m.querySelector('.cpic .layer svg'); return {w: r.width, h: r.height, vb: a && a.getAttribute('viewBox'), par: a && a.getAttribute('preserveAspectRatio')}; });
   check(s && /^sheet cine full/.test(s.cls) && s.title === 'Marin' && /^Marin/.test(s.body), 'a greeting plays as .sheet.cine.full', JSON.stringify(s));
   check(art.vb === '0 0 300 400' && /slice/.test(art.par) && Math.abs(art.h / art.w - 4 / 3) < 0.01, 'its picture is 3:4, full width (440 × 587), cropped to cover', JSON.stringify(art));
-  check(s.labels.some(l => /Ask about the work/.test(l)) && s.labels.includes('Listen') && s.labels.includes('Leave') && /many/.test(s.cls),
-    'the greeting carries the talk menu (in two columns when it holds more than three)', s.labels.join(' | '));
+  check(s.labels.some(l => /Ask about the work/.test(l)) && s.labels.includes('Listen') && s.labels.includes('Leave') && /\bmore\b/.test(s.cls),
+    'the greeting carries the talk menu (past three choices, the rest scroll inside the band)', s.labels.join(' | '));
+  await targets(page, 'the greeting\'s choices');
   await shot(page, 'greet');
   // a chat
   await choose(page, /Ask about the work/);
@@ -273,13 +323,16 @@ try {
   check(['messages', 'calls', 'feed', 'radio', 'bank'].every(a => apps.includes(a)) && !apps.includes('burner') && !apps.includes('lionel'),
     'the phone: Messages, Calls, Feed, Radio, Bank (no Burner, no Lionel yet)', apps.join(','));
   await shot(page, 'phone');
+  await targets(page, 'the phone (Close)');
   await tap(page, '#phonev [data-app="calls"]');
   check(await Q(page, ({R}) => /Declined/.test(R.getElementById('phonev').textContent)), 'Calls lists the declined call');
+  await targets(page, 'the phone\'s Calls (Back, Voicemail)');
   await tap(page, '#phonev [data-app=""]');
   await tap(page, '#phonev [data-app="messages"]');
   await hit(page, /^Text from Marin$/);
   s = await sheet(page);
   check(s && /k-phone/.test(s.cls) && /quiet without you/.test(s.body), 'a text plays as a phone panel', JSON.stringify(s));
+  check(await Q(page, ({m}) => /quiet without you/.test(m.querySelector('.phonef .bub.txt')?.textContent || '')), 'the drawn thread shows the message in its bubble');
   await shot(page, 'text');
   await choose(page, /Same here/);
   check(await Q(page, ({t}) => !t.S.inbox.length && t.S.bt.marin_t_miss != null), 'answering it clears it, and takes no slot');
@@ -327,8 +380,9 @@ try {
   await page.waitForFunction(() => { const t = window.CITY.t; return !t.S.trip && t.S.leg === 'R1'; });
   await closeAll(page);
   if (process.env.TOUR_DEBUG) log(await where(page), JSON.stringify(await sheet(page)), await Q(page, ({R, t}) => [R.getElementById('kview').hidden, t.S.pend, !!t.S.trip, JSON.stringify(t.S.trip), (() => { const b = R.querySelector('#tabs [data-tab="here"]'); const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height, getComputedStyle(R.getElementById('kview')).display, document.elementFromPoint(r.x + 5, r.y + 5)?.id]; })()]));
-  for (const id of ['here', 'map', 'tour', 'people', 'you']) { await tab(page, id); await noSideways(page, `${id} at 390`); }
+  for (const id of ['here', 'map', 'tour', 'people', 'you']) { await tab(page, id); await noSideways(page, `${id} at 390`); await targets(page, `the ${id} tab at 390`); }
   await tab(page, 'here');
+  await bands(page, '390x780');
   await shot(page, 'here-390');
 
   // ---------- Free play and back ----------
@@ -341,6 +395,14 @@ try {
   await page.locator('#toCity').click();
   const back = await page.evaluate(() => ({host: document.getElementById('tour').hidden, on: window.CITYON}));
   check(!back.host && back.on === true && await Q(page, ({R}) => !R.getElementById('kview').hidden), '"Back to the tour" brings the story back', JSON.stringify(back));
+  // the pop-ups, all run long
+  const ts = await page.evaluate(() => window.__toasts);
+  const meter = {Energy: 'energy', Mood: 'mood', Dirty: 'bag', Heat: 'bars'};
+  check(ts.length > 0 && !ts.some(x => x.open), 'no pop-up appears while a scene is open', JSON.stringify(ts.filter(x => x.open).slice(0, 3)));
+  check(!ts.some(x => x.n > 2), 'at most two pop-ups show at once', JSON.stringify(ts.filter(x => x.n > 2).slice(0, 3)));
+  check(!ts.some(x => { const k = x.x.split(' ')[0]; return meter[k] && /[+-]\d/.test(x.x) && !x.ids.includes(meter[k]); }), 'no pop-up for a meter the top bar does not show yet',
+    JSON.stringify(ts.filter(x => meter[x.x.split(' ')[0]] && !x.ids.includes(meter[x.x.split(' ')[0]])).slice(0, 3)));
+  check(!ts.some((x, i) => ts.some((y, j) => j > i && y.x === x.x && y.at - x.at < 5)), 'changes to the same thing are merged into one pop-up');
 } catch (e) {
   check(false, 'the run: ' + String(e.stack || e).split('\n').slice(0, process.env.TOUR_DEBUG ? 30 : 3).join(' '));
 } finally {

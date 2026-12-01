@@ -361,6 +361,7 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 
 (The sites, cargo and pay above are placeholders for C5 to set; the shape is the contract.)
 
+- A row may carry what each result does, as an fx applied by `law.js` when the run ends that way: `made` (Made it), `lost` (Lost them), `gone` (Cargo gone), `pinched` (Pinched); e.g. `"gone":{"flag":"dab_debt_crate","debt":{"boyd":15000}}`.
 - A row has `id` (pack code first), `kind` (`pickup`, `drop` or `chase`), `site` and `rev` (an existing course; a run never needs a course of its own), `night`, `cargo`, `pay` (`[lo, hi]`, scaled by cargo and light bars), `who` (Boyd's crew or a favour owed), `when`, and `fixed` for a run that is a seam or a fixed beat. `law.js` sends the patrols `lawFor` gives (§3.7), less any card or bought edge.
 - **Miami's repeatable runs** are the rows without `fixed`: from the first time you take anything from Boyd, a Miami Night may offer one, at most `rules.runs.night` a night and `rules.runs.leg` a leg. Refusing costs nothing but Boyd's mood. The flash-forward's payoff (L0 Thursday) and the boat-show inlet run (L4 Saturday) are fixed rows.
 - **Daytona** holds the pier handoff run (the rig run itself is a cutscene sequence, GDD 11.2). **Havasu** holds the bag run, `{"id":"hav_r_bag","kind":"drop","site":"havasu","rev":true,"night":true,"fixed":{"leg":"R9","wd":5,"slot":"n"},"cards":true}`: raced at night on `havasu` reversed, from the bridge end; the bridge and the channel are its pictures, not a separate course (GDD 4.5). `cards:true` lets the Havasu cards remove patrols.
@@ -431,7 +432,7 @@ Every key a lines file may hold:
 | `dock` | `[panels]`. May name a place in its own town as `<c>:<place>` (the memory it carries). Compiled into `epi.json`. | The End of the Dock variant, if waiting |
 | `epi` | `[{when, x, card:{pic, lines:[2]}}]`. May name `<c>:<place>`. Compiled into `epi.json`. | The epilogue panel and card |
 | `follow` | (a town heart only) `{greet, chats:[2], race, sched}`: what a follower says and where they are on the road. `sched` uses **only `@role` rows and travel sets**, never a place id or `<c>:<place>`, so it plays in any later town. Compiled into `epi.json`. | A heart who follows you (`trav`) |
-| `seam` | (tour people only: `tour:true`) `{grid:[{x, when}], scrum:[{x, when}], press:[{id, when, say, ch}], luck:{when, say, ch}}`. `grid` is a caption under the pontoon panel before each moto and `scrum` the Saturday scrum's (first match wins; the last entry has no `when`); `press` is up to 3 questions in the Sunday press conference (may read the weekend result); `luck` is the race-morning kiss for luck. Ordinary choices (♥ gated as usual). Text over the seam's own picture: no pictures of its own. Added 1 Dec 2026 (Nour). | race.js (K5), inside the race seams |
+| `seam` | (tour people only: `tour:true`) `{grid:[{x, when}], scrum:[{x, when}], press:[{id, when, say, ch}], luck:{when, say, ch}}`. `grid` is a caption under the pontoon panel before each moto and `scrum` the Saturday scrum's (first match wins; the last entry has no `when`); `press` is up to 3 questions in the Sunday press conference (may read the weekend result); `luck` is the race-morning kiss for luck. Ordinary choices (♥ gated as usual). Text over the seam's own picture: no pictures of its own, so a seam choice has no `then` (nor `win.then`, `lose.then`): cue a beat for what follows. Press ids are unique against every other id (DUPID). Added 1 Dec 2026 (Nour). | race.js (K5), inside the race seams |
 | `street` | (`street.json` only) `[{id, when, at, slot, gap, scene, ch}]` | Encounters on the move |
 
 **Choice keys:** `t` (label), `heart:true` (♥, gated by `lock`, `limit` and `sober`), `tone` (`bold`, `sweet`, `funny`, `honest`, `cool` or `wild`), `cost`, `dcost` (dirty money), `need`, `odds:{base, lvl:{skill:per level}, b, t}`, `win`/`lose`, `fx`, `r` (a line for the log), `then:[panels]`, `remember:"boyd"` (appends "Boyd will remember that." and the checker requires a later read of a flag this choice sets), `drink:true` (marks the scene and night as drinking).
@@ -478,6 +479,7 @@ Every key a lines file may hold:
 | `at` | Without `fixed`, the beat waits at that place, shown as an action with `label`, and it uses the slot. |
 | `ev` | Instead of `at`, the beat comes to you: `am` (morning), `arrive`, `pre` (race morning), `between` (the pits after moto 1), `post` (after the weekend), `travel`, `home` (first day back in Miami), `gap`, `call`. |
 | `var`, `pri` | Alternatives. Within a `var` group, the first by `pri` (descending), then file order, whose `when` holds plays, and the rest are marked seen. The last beat in file order must have no `when`. |
+| `vgate` | **A var group's gate** (a `when`; added 1 Dec 2026): read before any member's `when`. If it fails, no member plays and the slot is free. Every member that carries it carries the same one (VAR); the catch-all keeps no `when` but may carry the `vgate`. "Skip to …" labels ignore it, as they ignore every condition. |
 | `in` | **A part of a host beat** (bible 1.11): `in:"<host id>"` in the guest's own file. A part never plays on its own and is not a fixed item. Its panels are spliced into the host where its `when` holds (as `var` panels), and its choice (at most one) joins the host's **single choice set**. It keeps its id, so it counts toward its person's minimums. Used where two people's scenes share one fixed slot (GDD 4.1): a rival's Sunday-evening scene inside the resolution, Camille and Nico in one press scrum. |
 | `hub` | **A hub** (bible 1.11): `hub:{slots:["e","n"], max:2}` on a fixed beat. Its panels are the opening everyone sees; then a menu of its conversations, which are beats with `in:"<hub id>"` and their own choices. You have at most `max` conversations, one per slot the hub spans; a missed conversation never happens unless its entry sends a text or a single panel instead. The L4 yacht party and the R5 party on the *Lantern* are hubs (Evening and Night, 2), and so is Havasu's bridge party (GDD 4.1); Havasu's post-race hub is the `post` beats after moto 4 (one slot, 3). |
 | `once` | Defaults to true. `rep:"leg"` or `rep:"day"` repeats. |
@@ -560,6 +562,7 @@ Every key a lines file may hold:
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
 | | `tk` | `{rafael: n}`: that person's trust is at least n (the condition twin of the `tk` effect; added 1 Dec 2026) |
 | | `leakd` | A love secret about you has leaked: `true` (to anyone), `false` (none), or a person id (it reached that person). A confession is not a leak (added 1 Dec 2026) |
+| | `dates` | `{ari: 3}`: at least n dates played with that person (every date played counts, repeats included; added 1 Dec 2026) |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |
 | | `romnx` | At most n people have a claim on you (Nour's `nour_pier`, bible 3.8) |
@@ -602,6 +605,7 @@ Every key a lines file may hold:
 | | `wins`, `pods`, `streak` | Season counts are at least n |
 | | `qual` | The qualifying place is at most n |
 | | `rpos` / `rposx` | `{camille: n}`: the rival's series place |
+| | `crownp` | `{camille: n}`: that rival's Desert Crown place at Havasu is at most n, from Thursday's two Crown motos (R9 wd4 Afternoon) on; race.js keeps it in `res.R9.crown` |
 | | `rres` | `{nico: "dnf"}`: the rival's band this weekend |
 | | `rr` | `["nico", "camille"]`: this weekend's result has the first ahead of the second (`"you"` is the player). A result condition (§6.1); race.js fills `res[leg].rv` with each rival's weekend place (added 1 Dec 2026) |
 | | `grudge` / `respect` | `{camille: n}` |
@@ -682,7 +686,7 @@ Every key a lines file may hold:
 | | `holder` | A person id |
 | | `card` | A Havasu card id |
 | | `side` | Pick a side |
-| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee}`; `fee` inside `rules.band.fee`. Only in Teo's beats in `crime:false` packs (§2.3) |
+| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`; `fee` inside `rules.band.fee`; `lo` and `hi` whole places 1–12 with `lo` ≤ `hi`, `moto` a positive whole number, `vs` a rival's id. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
 | | `bet` | `{stake, on: "top3" | "win"}` (dirty). The odds are priced from your expected place, the stake is capped, and the payout never exceeds $40,000 (`rules.bet`, §2.2). Only in Teo's beats in `crime:false` packs |
 | | `qualdrop` | Fallback grid |
 | | `rental` | true or false |

@@ -610,6 +610,62 @@
      "t": "Placeholder choice."
     }
    ]
+  },
+  {
+   "id": "boyd_houseboat",
+   "k": "boyd",
+   "leg": "R9",
+   "wd": 2,
+   "slot": "n",
+   "at": "hav:channel",
+   "label": "Boyd's houseboat",
+   "title": "Placeholder: Boyd lays out Friday night.",
+   "scene": [
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: Boyd lays out Friday night."
+    },
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: your side decides."
+    }
+   ]
   }
  ],
  "texts": [
