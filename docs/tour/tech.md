@@ -932,7 +932,7 @@ The story decides what the throw verdict costs.
 
 **Results:** the run result reports `how:'made'|'lost'|'gone'|'pinched'` with the cards **Made it**, **Lost them**, **Cargo gone** and **Pinched** (S12), plus `shakes`, `seen` (seconds inside the cone) and `cargo`.
 
-**Where runs come from:** a row in `<c>/runs.json` (§2.3), started by a `run` effect or by Miami's night offer. The Havasu bag run is the row `hav_r_bag`: `havasu` reversed, at night, from the bridge end, with the Havasu cards able to take patrols off. `law.js` sets `mia_run_any` the first time any Miami night run ends (CODEFLAGS, §6.1).
+**Where runs come from:** a row in `<c>/runs.json` (§2.3), started by a `run` effect or by Miami's night offer. The Havasu bag run is the row `hav_r_bag`: `havasu` reversed, at night, from the bridge end, with the Havasu cards able to take patrols off. `law.js` sets `mia_run_any` the first time a Miami night run the player chose ends (not the L0 prologue flash runs) (CODEFLAGS, §6.1).
 
 **`lawFor(bars, cards)`** lives in `law.js` (K6):
 
@@ -1536,7 +1536,7 @@ It errors, or warns where marked, on everything below. `--stats` prints sizes, p
   | `<pack>_<id>_met` | You first speak with that person (answering their call counts) |
   | `mia_vos_clean` | At R8 wd1: VOS was never signed, or was signed and no Vos wash was ever used (with `mia_vos_cut`, what the Basin vote reads) |
   | `tr_case_tip` | A fling that ended badly holds a `crime` secret about you, or a betrayal-by-neglect candidate acts, **except `nour_cold`**, which is a love leak (beats also set it with `fx.flag`, bible 7.2) |
-  | `mia_run_any` | Any Miami night run ends |
+  | `mia_run_any` | A Miami night run the player chose ends (the L0 prologue flash runs, `mia_r_flash` and `mia_r_flashr`, do not count) |
   | `tr_boyd_fell` | `hav_bag` (R9 wd5 Night) resolves with `tr_side_brito` or `tr_side_kerr` and the sting lands (the outcome that later selects Boyd's ending **Falls**, bible 4.14); set at once, before the End of the Dock, so `nour_dock` and the epilogue read the same value (bible 3.8) |
   | `mia_vale_breach` | While `mia_vale_deal` holds: a race-morning public kiss with anyone else, a Champagne pick of anyone else at Flirting or further or spark 50+, a `post` with another ♥ in shot, or a love secret with another ♥ leaking through a post, a broadcast or a photo. It clears `mia_vale_deal`; whenever `mia_vale_deal` is cleared, by this or any effect, Vale's `hid` returns to 1 unless her state is Together or All in or `mia_vale_out` is set (bible 4.16) |
   | `tr_side_default` | R7 ends with no side picked |
