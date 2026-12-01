@@ -1,0 +1,183 @@
+[
+ {
+  "id": "gyr_st_sunflower",
+  "at": "plains",
+  "slot": "a",
+  "title": "The field",
+  "scene": [
+   {
+    "bg": "plains",
+    "who": [],
+    "shot": "A field of sunflowers all turned the same way along a farm road in the afternoon, a dark thunderhead towering behind them.",
+    "cap": "A whole field of sunflowers, every head turned one way, like a crowd at a start."
+   },
+   {
+    "bg": "plains",
+    "who": [],
+    "shot": "Close on sunflower heads in a row by the roadside in the afternoon, the sky behind them going bruise-purple.",
+    "cap": "Behind them the sky is building something enormous. The field doesn't care."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stop and look",
+    "tone": "honest",
+    "fx": {
+     "pmood": 5
+    },
+    "r": "You stand there until the first drop lands. Worth it."
+   },
+   {
+    "t": "Post it",
+    "tone": "bold",
+    "fx": {
+     "fol": 800
+    },
+    "r": "Sunflowers and a storm. The internet loses its mind a little."
+   }
+  ]
+ },
+ {
+  "id": "gyr_st_bike",
+  "at": "factory",
+  "slot": "m",
+  "title": "The bike racks",
+  "scene": [
+   {
+    "bg": "factory",
+    "who": [],
+    "shot": "Rows of bicycles chained to racks outside a grey factory gate in early morning light, one old green bike with a small wave-shaped sticker on its frame.",
+    "cap": "Three hundred bicycles at the factory gate. One has a ski sticker on the frame."
+   },
+   {
+    "bg": "factory",
+    "who": [],
+    "shot": "Close on a worn green bicycle frame at a factory rack in morning light, a peeling wave-shaped sticker beside a rusty bell.",
+    "cap": "The sticker is peeling. Somebody has kept pressing the corner back down."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Press the corner down",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 2,
+     "bk": {
+      "gergo": 1
+     }
+    },
+    "r": "It holds. For now."
+   },
+   {
+    "t": "Walk on",
+    "fx": {
+     "pmood": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "gyr_st_bath",
+  "at": "langos",
+  "slot": "a",
+  "title": "Doctor's orders",
+  "scene": [
+   {
+    "bg": "langos",
+    "who": [
+     [
+      "erzsi",
+      "up"
+     ]
+    ],
+    "shot": "Erzsi leans out of her lángos stand under the striped awning in the afternoon, holding a folded paper ticket toward the camera.",
+    "say": [
+     [
+      "erzsi",
+      "A day pass for the thermal baths in town. Your shoulders are up by your ears."
+     ]
+    ]
+   },
+   {
+    "bg": "langos",
+    "who": [
+     [
+      "erzsi",
+      "flat"
+     ]
+    ],
+    "shot": "Erzsi stands with her arms folded under the striped awning in the afternoon, flour on her forearms, waiting.",
+    "say": [
+     [
+      "erzsi",
+      "Hot water, old men playing chess in it, one hour. Doctor's orders. I'm the doctor."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Go",
+    "tone": "honest",
+    "cost": 12,
+    "fx": {
+     "en": 20,
+     "xp": {
+      "fit": 5
+     },
+     "bk": {
+      "erzsi": 2
+     }
+    },
+    "r": "An hour in hot water with old men playing chess. You lose twice and sleep like a stone."
+   },
+   {
+    "t": "Not today",
+    "tone": "cool",
+    "fx": {},
+    "r": "Erzsi puts the ticket in her apron. \"It keeps. Your shoulders won't.\""
+   }
+  ]
+ },
+ {
+  "id": "gyr_st_bridge",
+  "at": "bridge",
+  "slot": "a",
+  "title": "Under the bridge",
+  "scene": [
+   {
+    "bg": "bridge",
+    "who": [],
+    "shot": "A freestyle rider in a plain black wetsuit flips a stand-up ski backward over the green water under a steel bridge in the afternoon.",
+    "cap": "Under the bridge a rider goes over backward and lands it like stepping off a bus."
+   },
+   {
+    "bg": "bridge",
+    "who": [],
+    "shot": "Two freestyle riders in plain wetsuits sit on the stone quay steps at the confluence in the afternoon, one waving toward the camera.",
+    "cap": "The rider waves you down to the steps. The spare ski is right there."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Watch",
+    "tone": "cool",
+    "fx": {
+     "pmood": 5
+    },
+    "r": "Ten flips, two dunks, one round of applause from the bridge."
+   },
+   {
+    "t": "Try one",
+    "tone": "wild",
+    "fx": {
+     "xp": {
+      "ride": 5
+     },
+     "pmood": 3
+    },
+    "r": "Halfway round, then the river. The quay applauds the dunk louder than the flips."
+   }
+  ]
+ }
+]

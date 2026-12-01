@@ -1,0 +1,384 @@
+{
+ "gergo": {
+  "n": "Gergő",
+  "full": "Szalai Gergő",
+  "age": 28,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "support-class racer who works night shifts on a factory line to pay for his ski",
+  "v": "Tired, stubborn, deadpan, few words; says the thing and stops; swears in Hungarian when the ski misbehaves; never asks for help, then asks anyway.",
+  "know": [
+   "He works nights on the line to pay for the ski. Every lap he rides was a shift first.",
+   "One more missed shift and he's out. The foreman has told him so twice.",
+   "His father worked the same line for thirty years. Gergő promised his mother he would be the one who got out."
+  ],
+  "cold": "A nod, and his back turned to work on the ski.",
+  "mood": {
+   "up": "A slow, crooked grin he doesn't bother to hide.",
+   "flat": "Half-asleep eyes, arms folded, listening.",
+   "down": "Staring at the lake, jaw working.",
+   "cold": "Back turned, a wrench going."
+  },
+  "look": "a Hungarian man of 28, stocky, pale skin with a sunburnt neck, buzzed fair hair, tired blue eyes",
+  "wear": {
+   "usual": "grey factory overalls tied at the waist over a plain grey tee, steel-toed boots",
+   "race": "a green-and-white race suit with blank panels"
+  },
+  "sched": [
+   [
+    "factory",
+    22,
+    30,
+    {
+     "wd": [
+      4
+     ],
+     "when": {
+      "noflag": "gyr_foreman_ok"
+     }
+    }
+   ],
+   [
+    "factory",
+    22,
+    30,
+    {
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "zamoly",
+    7,
+    13,
+    {}
+   ],
+   [
+    "langos",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "erzsi": 2,
+   "lili": 1,
+   "bence": 1
+  },
+  "treat": [
+   "A lángos with garlic",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ],
+  "guest": {
+   "name": "SZALAI",
+   "num": 77,
+   "hull": "#2f6b3a",
+   "trim": "#f2f2ec",
+   "launch": 1.05,
+   "corner": 1.03,
+   "chopR": 1.0
+  }
+ },
+ "erzsi": {
+  "n": "Erzsi",
+  "full": "Tóth Erzsi",
+  "age": 60,
+  "g": "she",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "fear",
+  "role": "runs the lángos stand on the lakeside lawn; feeds the paddock and knows everyone's business",
+  "v": "Maternal, nosy, funny; feeds you before you answer; calls everyone drágám; tells the 1849 story with relish; worries out loud and then scolds.",
+  "know": [
+   "She has run the stand on the lawn since 1991. Three owners of the lake came and went; the stand stayed.",
+   "Her son works in Germany and calls on Sundays. She keeps the phone in her apron pocket all day, just in case.",
+   "She was a junior swimming champion in 1980, and she still swims the lake at six every morning, before anyone is up to see."
+  ],
+  "cold": "She serves you like a stranger: the right change, no extra, no questions.",
+  "mood": {
+   "up": "Laughing, a spatula raised like a baton.",
+   "flat": "Busy at the fryer, one eye on you.",
+   "down": "Wiping a clean counter again.",
+   "cold": "Lips pressed thin, counting change."
+  },
+  "look": "a Hungarian woman of 60, round, rosy pale skin, sharp blue eyes, flour on her forearms",
+  "wear": {
+   "usual": "a flowered headscarf, a striped apron over a cotton print dress"
+  },
+  "sched": [
+   [
+    "paddockbar",
+    22,
+    23,
+    {
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "langos",
+    8,
+    25,
+    {}
+   ]
+  ],
+  "ties": {
+   "lili": 2,
+   "gergo": 2,
+   "alex": 1,
+   "bence": 1
+  },
+  "treat": [
+   "A jar of her own apricot jam",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "alex": {
+  "n": "Alex",
+  "full": "Molnár Alex",
+  "age": 32,
+  "rom": 1,
+  "town": "heart",
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "style": "avoidant",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "wild",
+    "honest"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "role": "storm-chasing meteorologist who runs the race's weather desk",
+  "v": "Fast, nerdy, thrilled by weather; talks about clouds as if they were people with moods; honest to a fault; hates fuss and being looked after; goes quiet and drives off when things get close.",
+  "know": [
+   "Alex has chased storms across the plains since sixteen, in a borrowed car with a paper map.",
+   "Alex was offered a research post in Norway and turned it down to stay near the summer storms.",
+   "Alex's father was a sailor lost to a summer squall on the Balaton. Every chase is a conversation with that sailor."
+  ],
+  "cold": "Eyes on the sky, answers in forecasts: short, accurate, nothing personal.",
+  "mood": {
+   "up": "Grinning at the sky, talking with both hands.",
+   "flat": "Squinting at the clouds, half listening.",
+   "down": "Looking at the horizon as if it owes Alex something.",
+   "cold": "Already walking toward the car."
+  },
+  "look": {
+   "m": "a Hungarian man of 32, lean, pale skin with freckles, curly brown hair, a short brown beard, hazel eyes",
+   "w": "a Hungarian woman of 32, lean, pale skin with freckles, curly brown hair tied up, hazel eyes"
+  },
+  "wear": {
+   "usual": "a dark-green rain shell over a plain grey tee, a lanyard of small weather-station keys, a tablet in a rugged case under one arm"
+  },
+  "sched": [
+   [
+    "zamoly",
+    17,
+    21,
+    {
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "langos",
+    20,
+    25,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "oldtown",
+    21,
+    25,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "oldtown",
+    18,
+    23,
+    {
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "zamoly",
+    8,
+    17,
+    {}
+   ]
+  ],
+  "ties": {
+   "erzsi": 1,
+   "bence": 1
+  },
+  "treat": [
+   "A thermos of strong coffee for the car",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "bence": {
+  "n": "Kozma",
+  "full": "Kozma Bence",
+  "age": 40,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "runs the paddock bar in a shipping container and takes bets for Teo",
+  "v": "Genial, cynical, football-obsessed; called by his surname like a footballer; prices everything out loud; calls you champion whether you are one or not.",
+  "know": [
+   "He was a semi-pro footballer, a centre-half, until his knee went in a tackle at twenty-six.",
+   "He owes Teo for the bar's fit-out. The bets are the interest.",
+   "He keeps every slip he ever wrote, to sell to whoever pays most."
+  ],
+  "cold": "Pours your beer, takes your money, turns up the football.",
+  "mood": {
+   "up": "Arms wide behind the counter, laughing.",
+   "flat": "Towel on the shoulder, half watching the match.",
+   "down": "Rubbing his bad knee, quiet.",
+   "cold": "Eyes on the screen, not on you."
+  },
+  "look": "a Hungarian man of 40, broad, pale skin, a shaved head, tattooed forearms, a heavy jaw",
+  "wear": {
+   "usual": "a plain black shirt with the sleeves rolled, a white bar towel over one shoulder, a knee brace under his jeans"
+  },
+  "sched": [
+   [
+    "paddockbar",
+    15,
+    27,
+    {}
+   ]
+  ],
+  "ties": {
+   "teo": 2,
+   "alex": 1,
+   "erzsi": 1
+  },
+  "treat": [
+   "A round for the bar",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "lili": {
+  "n": "Lili",
+  "full": "Varga Lili",
+  "age": 21,
+  "g": "she",
+  "rom": 0,
+  "town": "helper",
+  "dz": "fear",
+  "young": true,
+  "shield": [
+   "romance",
+   "nightlife",
+   "betting",
+   "crime"
+  ],
+  "role": "the star of the U23 class, racing on her family's money with her father as her team manager",
+  "v": "Earnest, fierce, funny, nervous; English learned from racing videos, sometimes in their phrases; says \"okay okay okay\" before a start; asks very exact questions about starts.",
+  "know": [
+   "She started racing at nine, on a lake much colder than this one.",
+   "Her father sold his car to buy her first ski. He drives a borrowed van now.",
+   "She has a place to study engineering in the autumn, and she hasn't told her father she might stop racing."
+  ],
+  "cold": "Polite and brief, helmet already on.",
+  "mood": {
+   "up": "A wide grin, bouncing on her toes.",
+   "flat": "Focused, chewing her lip, counting something.",
+   "down": "Arms around her knees on the gravel.",
+   "cold": "Visor down."
+  },
+  "look": "a Hungarian woman of 21, a professional athlete with strong shoulders, fair skin, fair hair in a tight low bun, an adult competitor's steady, determined face",
+  "wear": {
+   "usual": "a team jacket with blank panels over a race top, a race number pinned on",
+   "race": "a white-and-red race suit with blank panels"
+  },
+  "sched": [
+   [
+    "zamoly",
+    12,
+    17,
+    {
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "langos",
+    12,
+    14,
+    {}
+   ],
+   [
+    "zamoly",
+    7,
+    18,
+    {}
+   ]
+  ],
+  "ties": {
+   "erzsi": 2,
+   "gergo": 1
+  },
+  "treat": [
+   "A cold lemonade from Erzsi's",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ }
+}
