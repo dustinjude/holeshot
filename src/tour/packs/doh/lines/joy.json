@@ -20,7 +20,12 @@
     "Yes?",
     "The hotel thanks you for your stay.",
     "Your key. Good night.",
-    {"x": "You sent a camera into my lobby. We are finished.", "when": {"flag": "doh_joy_quinn"}}
+    {
+     "x": "You sent a camera into my lobby. We are finished.",
+     "when": {
+      "flag": "doh_joy_quinn"
+     }
+    }
    ]
   },
   "0": {
@@ -33,8 +38,14 @@
     "Good evening. Your key, your messages, your water.",
     "Front desk. What do you need?",
     "The lifts are slow. It is not personal.",
-    {"x": "Collared shirts in the bar after six. I am watching the collars.", "at": "hotelbar"},
-    {"x": "The lobby is marble. Please do not run in race boots.", "at": "hotel"}
+    {
+     "x": "Collared shirts in the bar after six. I am watching the collars.",
+     "at": "hotelbar"
+    },
+    {
+     "x": "The lobby is marble. Please do not run in race boots.",
+     "at": "hotel"
+    }
    ],
    "down": [
     "Long day? The quiet lift is on the left.",
@@ -52,13 +63,21 @@
     "There you are. My night porter has a question about your ski.",
     "Good evening! You remembered my name. Most guests read the badge.",
     "In before midnight. Very professional.",
-    {"x": "Your container was open before lunch. Mr Teo was very pleased with himself.", "when": {"flag": "doh_teo_help"}}
+    {
+     "x": "Your container was open before lunch. Mr Teo was very pleased with himself.",
+     "when": {
+      "flag": "doh_teo_help"
+     }
+    }
    ],
    "flat": [
     "Good evening. Anything for the desk?",
     "Breakfast ends at ten. Racers always ask at ten past.",
     "The towels are for the room, not the quay. I count them.",
-    {"x": "Last orders at half past twelve. I will be polite about it.", "at": "hotelbar"}
+    {
+     "x": "Last orders at half past twelve. I will be polite about it.",
+     "at": "hotelbar"
+    }
    ],
    "down": [
     "Sit in the lobby a minute. The fountain is good for nerves.",
@@ -76,14 +95,27 @@
     "You again! The night porter wants your autograph. I said no.",
     "Good evening. I upgraded your towels. Do not ask how.",
     "My daughter looked up your race. She has opinions.",
-    {"x": "The book stays closed tonight. Sleep well.", "when": {"flag": "doh_joy_log"}}
+    {
+     "x": "The book stays closed tonight. Sleep well.",
+     "when": {
+      "flag": "doh_joy_log"
+     }
+    }
    ],
    "flat": [
     "Sit if you want. The desk is quiet after eleven.",
     "Your messages. One from Rory. Four from Rory.",
     "Mr Teo's suite ordered dinner for six. He eats alone.",
-    {"x": "The bar is quiet tonight. Even the pianist went home.", "at": "hotelbar"},
-    {"x": "Mr Teo asks after you at the desk. Every morning. Very kind.", "when": {"flag": "doh_teo_help"}}
+    {
+     "x": "The bar is quiet tonight. Even the pianist went home.",
+     "at": "hotelbar"
+    },
+    {
+     "x": "Mr Teo asks after you at the desk. Every morning. Very kind.",
+     "when": {
+      "flag": "doh_teo_help"
+     }
+    }
    ],
    "down": [
     "Long day for both of us. Water?",
@@ -94,7 +126,12 @@
     "Good evening. The desk is very busy tonight.",
     "I am fine. The hotel is fine. Was there something?",
     "Your key. Good night.",
-    {"x": "A camera in my lobby. I thought we understood each other.", "when": {"flag": "doh_joy_quinn"}}
+    {
+     "x": "A camera in my lobby. I thought we understood each other.",
+     "when": {
+      "flag": "doh_joy_quinn"
+     }
+    }
    ]
   },
   "3": {
@@ -104,7 +141,12 @@
     "My daughter says hello. She says win, please.",
     "The night porter put your photo up in the staff room. I did not authorise it.",
     "In before midnight again. I am almost proud.",
-    {"x": "Mr Teo asked if you went to bed early on Friday. I said I do not know you.", "when": {"seen": "doh_dhow"}}
+    {
+     "x": "Mr Teo asked if you went to bed early on Friday. I said I do not know you.",
+     "when": {
+      "seen": "doh_dhow"
+     }
+    }
    ],
    "flat": [
     "Sit. The lobby is empty and I am allowed five minutes.",
@@ -112,14 +154,30 @@
     "My daughter calls at nine. Until then, I am yours.",
     "The fountain, the lifts, the pianist. All working. A miracle.",
     "Mr Teo's lift goes up more than anyone's. I notice lifts.",
-    {"x": "I wrote to Singapore. Do not tell the fountain.", "when": {"flag": "doh_joy_go"}},
-    {"x": "The book is closed. You never saw it. Good evening.", "when": {"flag": "doh_joy_log"}, "at": "hotel"}
+    {
+     "x": "I wrote to Singapore. Do not tell the fountain.",
+     "when": {
+      "flag": "doh_joy_go"
+     }
+    },
+    {
+     "x": "The book is closed. You never saw it. Good evening.",
+     "when": {
+      "flag": "doh_joy_log"
+     },
+     "at": "hotel"
+    }
    ],
    "down": [
     "Bad night. Sit. I will pretend you are a complaint.",
     "The quay was hard today? The lobby is soft. Sit.",
     "I have a daughter who worries. I know the face.",
-    {"x": "Mr Teo said your name at the desk with a smile. I did not like the smile.", "when": {"flag": "doh_bet"}}
+    {
+     "x": "Mr Teo said your name at the desk with a smile. I did not like the smile.",
+     "when": {
+      "flag": "doh_bet"
+     }
+    }
    ],
    "cold": [
     "I trusted you. The desk remembers.",
@@ -135,9 +193,29 @@
    "st": 0,
    "line": "Four hundred rooms, ninety staff, one fountain that eats coins. I run all of it.",
    "opts": [
-    {"t": "Ask what she'd change", "tone": "honest", "fx": {"t": 3}, "r": "\"The fountain. And two guests. I will not say which.\""},
-    {"t": "Ask about the night porter", "tone": "funny", "fx": {"b": 3}, "r": "She says something in Tagalog to the night porter. He salutes."},
-    {"t": "Let her get back to it", "tone": "cool", "fx": {"b": 1}}
+    {
+     "t": "Ask what she'd change",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"The fountain. And two guests. I will not say which.\""
+    },
+    {
+     "t": "Ask about the night porter",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "She says something in Tagalog to the night porter. He salutes."
+    },
+    {
+     "t": "Let her get back to it",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
@@ -146,9 +224,29 @@
    "st": 1,
    "line": "My daughter. Batangas, with my mother. Top of her class. She reminds me.",
    "opts": [
-    {"t": "Ask what she wants to be", "tone": "sweet", "fx": {"b": 4, "t": 3}, "r": "\"A hotel inspector. She wants to fire me.\""},
-    {"t": "Ask why Doha", "tone": "honest", "fx": {"t": 5}, "r": "\"Because Doha pays, and I am very good. In that order, then not.\""},
-    {"t": "Show her a photo of home", "fx": {"b": 3}}
+    {
+     "t": "Ask what she wants to be",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "\"A hotel inspector. She wants to fire me.\""
+    },
+    {
+     "t": "Ask why Doha",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"Because Doha pays, and I am very good. In that order, then not.\""
+    },
+    {
+     "t": "Show her a photo of home",
+     "fx": {
+      "b": 3
+     }
+    }
    ]
   },
   {
@@ -157,21 +255,64 @@
    "st": 1,
    "line": "You are the one with the held container. The lobby knows. Mr Teo told them.",
    "opts": [
-    {"t": "Ask why Teo would tell them", "tone": "honest", "fx": {"t": 4}, "r": "\"Mr Teo tips very well. That is my concern, not my compliment.\""},
-    {"t": "Say it's good publicity", "tone": "funny", "fx": {"b": 3}, "r": "\"Bad publicity is also publicity. I would know. I work nights.\""},
-    {"t": "Tip the night porter properly", "cost": 20, "fx": {"b": 2, "t": 2}}
+    {
+     "t": "Ask why Teo would tell them",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Mr Teo tips very well. That is my concern, not my compliment.\""
+    },
+    {
+     "t": "Say it's good publicity",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Bad publicity is also publicity. I would know. I work nights.\""
+    },
+    {
+     "t": "Tip the night porter properly",
+     "cost": 20,
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
    ]
   },
   {
    "id": "joy_c_ledger",
    "ask": "Ask what guests ask her to forget",
    "st": 2,
-   "when": {"t": 70},
+   "when": {
+    "t": 60
+   },
    "line": "I write down what guests ask me to forget. Mr Teo asked me to forget Nico.",
    "opts": [
-    {"t": "Ask why she keeps it", "tone": "honest", "fx": {"t": 4}, "r": "\"Because one day someone will ask me to remember.\""},
-    {"t": "Promise it stays with you", "tone": "sweet", "fx": {"t": 5, "b": 2}},
-    {"t": "Say you didn't hear it", "tone": "cool", "fx": {"b": 1}}
+    {
+     "t": "Ask why she keeps it",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Because one day someone will ask me to remember.\""
+    },
+    {
+     "t": "Promise it stays with you",
+     "tone": "sweet",
+     "fx": {
+      "t": 5,
+      "b": 2
+     }
+    },
+    {
+     "t": "Say you didn't hear it",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
@@ -180,9 +321,28 @@
    "ask": "Bring pastries from the souq and apologise",
    "line": "Pastries. From the good shop. You have been asking my staff.",
    "opts": [
-    {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 2}},
-    {"t": "Say you were out of line", "fx": {"t": 6}},
-    {"t": "Leave them on the desk and go", "tone": "cool", "fx": {"t": 4}, "r": "The box is gone by morning. So is half the chill."}
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 2
+     }
+    },
+    {
+     "t": "Say you were out of line",
+     "fx": {
+      "t": 6
+     }
+    },
+    {
+     "t": "Leave them on the desk and go",
+     "tone": "cool",
+     "fx": {
+      "t": 4
+     },
+     "r": "The box is gone by morning. So is half the chill."
+    }
    ]
   }
  ],
@@ -265,21 +425,63 @@
    "scene": [
     {
      "bg": "hotel",
-     "who": [["joy", "flat"]],
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
      "shot": "Joy behind the marble front desk of the hotel lobby in the evening, tablet held to her chest, sliding a key card toward the camera.",
-     "say": [["joy", "Welcome. Your key. The bar on the left is licensed. Nowhere else here pours."]]
+     "say": [
+      [
+       "joy",
+       "Welcome. Your key. The bar on the left is licensed. Nowhere else here pours."
+      ]
+     ]
     },
     {
      "bg": "hotel",
-     "who": [["joy", "up"]],
+     "who": [
+      [
+       "joy",
+       "up"
+      ]
+     ],
      "shot": "Joy counts on her fingers at the front desk in the evening, a dry half-smile, the low-lit bar doorway behind her.",
-     "say": [["joy", "Collars after six. No glass leaves the bar. Not one. I will know."]]
+     "say": [
+      [
+       "joy",
+       "Collars after six. No glass leaves the bar. Not one. I will know."
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "Ask how she'll know", "tone": "funny", "fx": {"b": 3}, "r": "\"I am the duty manager.\" It seems to explain everything."},
-    {"t": "Ask for somewhere quieter for karak", "tone": "honest", "fx": {"b": 2, "t": 2}, "r": "Joy names a stall by her church. \"Tell them Joy sent you.\""},
-    {"t": "Ask if the rules apply to Mr Teo", "tone": "bold", "fx": {"t": 3}, "r": "\"Mr Teo's suite has many visitors. He is very popular. Like a dentist.\""}
+    {
+     "t": "Ask how she'll know",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"I am the duty manager.\" It seems to explain everything."
+    },
+    {
+     "t": "Ask for somewhere quieter for karak",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "Joy names a stall by her church. \"Tell them Joy sent you.\""
+    },
+    {
+     "t": "Ask if the rules apply to Mr Teo",
+     "tone": "bold",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Mr Teo's suite has many visitors. He is very popular. Like a dentist.\""
+    }
    ]
   },
   {
@@ -293,43 +495,105 @@
    "scene": [
     {
      "bg": "hotel",
-     "who": [["joy", "flat"]],
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
      "shot": "Joy closes the hotel's front desk at midnight, one lamp on, the marble lobby empty behind her, a leather visitor log under her hand.",
      "cap": "Joy sends the night porter for coffee he doesn't want. The lobby empties."
     },
     {
      "bg": "hotel",
-     "who": [["joy", "cold"]],
+     "who": [
+      [
+       "joy",
+       "cold"
+      ]
+     ],
      "shot": "An open leather visitor log on the marble desk under a lamp at midnight, rows of small illegible handwriting, Joy's fingertip resting beside one row.",
      "cap": "Joy turns the book around. One line: Nico, Mr Teo's suite, four past midnight."
     },
     {
      "bg": "hotel",
-     "who": [["joy", "flat"]],
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
      "shot": "Joy lays a printed sheet of blurred columns beside the open log on the front desk at midnight, one small pen mark in the margin.",
      "cap": "Then the officials' rota, printed at this desk. Sacha's name, beside {mynum}."
     },
     {
      "bg": "hotel",
-     "who": [["joy", "flat"]],
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
      "shot": "Joy closes the visitor log and tucks the printed sheet under it at the front desk, midnight, looking toward the camera, face unreadable.",
-     "say": [["joy", "I print forty copies of the rota a day. Nobody reads them. Good night."]],
+     "say": [
+      [
+       "joy",
+       "I print forty copies of the rota a day. Nobody reads them. Good night."
+      ]
+     ],
      "v": [
-      {"when": {"flag": "doh_teo_help"}, "say": [["joy", "Mr Teo was very quick with your container. Very quick. Good night."]]}
+      {
+       "when": {
+        "flag": "doh_teo_help"
+       },
+       "say": [
+        [
+         "joy",
+         "Mr Teo was very quick with your container. Very quick. Good night."
+        ]
+       ]
+      }
      ]
     }
    ],
    "ch": [
-    {"t": "Ask Joy to keep watching", "tone": "bold", "fx": {"t": -3}, "r": "\"I am the manager, not a camera.\""},
-    {"t": "Thank her and say nothing", "tone": "sweet", "fx": {"t": 6, "flag": "doh_joy_log"}, "remember": "joy", "r": "Joy nods once and puts the book away."},
+    {
+     "t": "Ask Joy to keep watching",
+     "tone": "bold",
+     "fx": {
+      "t": -3
+     },
+     "r": "\"I am the manager, not a camera.\""
+    },
+    {
+     "t": "Thank her and say nothing",
+     "tone": "sweet",
+     "fx": {
+      "t": 6,
+      "flag": "doh_joy_log"
+     },
+     "remember": "joy",
+     "r": "Joy nods once and puts the book away."
+    },
     {
      "t": "Tell Quinn",
      "tone": "honest",
-     "fx": {"bk": {"quinn": 4}, "t": -10, "flag": "doh_joy_quinn"},
+     "fx": {
+      "bk": {
+       "quinn": 4
+      },
+      "t": -10,
+      "flag": "doh_joy_quinn"
+     },
      "then": [
       {
        "bg": "hotel",
-       "who": [["joy", "cold"]],
+       "who": [
+        [
+         "joy",
+         "cold"
+        ]
+       ],
        "shot": "A small red camera light glows beside a potted palm in the dark hotel lobby at night, Joy at the front desk staring straight at it.",
        "cap": "An hour later, a red light by the palms. Quinn, filming the lobby. Joy sees it."
       }
@@ -344,51 +608,127 @@
    "slot": "n",
    "at": "hotelbar",
    "label": "Joy, closing the bar",
-   "when": {"t": 50},
+   "when": {
+    "t": 57
+   },
    "scene": [
     {
      "bg": "hotelbar",
-     "who": [["joy", "flat"]],
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
      "shot": "Joy stacks leather menus at the end of a long hotel bar at night, the pianist's stool empty, Corniche lights through tall glass.",
      "cap": "Last orders were ten minutes ago. Joy is closing the bar herself."
     },
     {
      "bg": "hotelbar",
-     "who": [["joy", "down"]],
+     "who": [
+      [
+       "joy",
+       "down"
+      ]
+     ],
      "shot": "Joy sits on a bar stool at night, blazer open, a folded letter in both hands and a glass of water beside her, looking toward the camera.",
-     "say": [["joy", "Singapore. General manager. An answer by Monday. Tell me something useful."]]
+     "say": [
+      [
+       "joy",
+       "Singapore. General manager. An answer by Monday. Tell me something useful."
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "\"Take it.\"", "tone": "honest", "fx": {"t": 5, "flag": "doh_joy_go"}, "r": "Joy folds the letter once more and puts it in her blazer. Decided."},
-    {"t": "\"Whatever you pick, they're lucky.\"", "tone": "sweet", "fx": {"b": 3}, "r": "\"Lucky. Yes. I will tell them that.\" She is smiling, a little."},
-    {"t": "Ask what her daughter says", "tone": "funny", "fx": {"b": 2, "t": 2}, "r": "\"Take it. She said it in a very bossy way. She gets that from me.\""}
+    {
+     "t": "\"Take it.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "flag": "doh_joy_go"
+     },
+     "r": "Joy folds the letter once more and puts it in her blazer. Decided."
+    },
+    {
+     "t": "\"Whatever you pick, they're lucky.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Lucky. Yes. I will tell them that.\" She is smiling, a little."
+    },
+    {
+     "t": "Ask what her daughter says",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "\"Take it. She said it in a very bossy way. She gets that from me.\""
+    }
    ]
   }
  ],
  "texts": [
   {
    "id": "joy_t_room",
-   "when": {"leg": "R1", "wd": 7, "slot": "n", "res": {"band": "pod"}},
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "n",
+    "res": {
+     "band": "pod"
+    }
+   },
    "text": "The kitchen asked what a podium eats for breakfast. I said everything.",
    "opts": [
-    {"t": "\"Shukran, Joy.\"", "fx": {"b": 2}},
-    {"t": "Order the lobster", "tone": "funny", "fx": {"b": 1}}
+    {
+     "t": "\"Shukran, Joy.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Order the lobster",
+     "tone": "funny",
+     "fx": {
+      "b": 1
+     }
+    }
    ]
   },
   {
    "id": "joy_t_yes",
-   "when": {"leg": "R1", "wd": 7, "slot": "n", "flag": "doh_joy_go"},
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "n",
+    "flag": "doh_joy_go"
+   },
    "text": "I wrote to Singapore. My daughter screamed. So did the porter. Safe flight.",
    "opts": [
-    {"t": "\"Proud of you.\"", "fx": {"b": 3}},
-    {"t": "\"Take the fountain with you.\"", "tone": "funny", "fx": {"b": 2}}
+    {
+     "t": "\"Proud of you.\"",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Take the fountain with you.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    }
    ]
   }
  ],
  "epi": [
   {
-   "when": {"flag": "doh_joy_go"},
+   "when": {
+    "flag": "doh_joy_go"
+   },
    "x": "A Christmas card at Bay 7, from a hotel in Singapore.",
    "card": {
     "pic": "envelope",

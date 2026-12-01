@@ -19,7 +19,7 @@
    "cold": [
     "Good day.",
     "Shukran. That will be all.",
-    "I know where to find you, if I need to."
+    "Good day. I have a race to prepare. So do you."
    ]
   },
   "0": {
@@ -211,7 +211,7 @@
    "ask": "Ask who comes to watch him",
    "st": 1,
    "when": {
-    "t": 40
+    "t": 57
    },
    "line": "My father calls racing a waste of a good mind. My grandfather comes to watch.",
    "opts": [
@@ -414,17 +414,218 @@
    ]
   },
   {
+   "id": "hamad_t_cards1",
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "e",
+    "b": 40,
+    "flag": [
+     "doh_drag_won",
+     "doh_anil_way"
+    ]
+   },
+   "text": "Anil says he owes you one part, anywhere. I say my pump, at Havasu. Choose one.",
+   "opts": [
+    {
+     "t": "\"Your pump, Hamad.\"",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": [
+       "doh_card_hamad",
+       "doh_cards_asked"
+      ],
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Anil's part.\"",
+     "fx": {
+      "card": "doh_card_anil",
+      "flag": [
+       "doh_card_anil",
+       "doh_cards_asked"
+      ],
+      "bk": {
+       "anil": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_t_cards2",
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "e",
+    "b": 40,
+    "flag": "doh_drag_won",
+    "noflag": "doh_anil_way",
+    "sto": {
+     "anil": 2
+    }
+   },
+   "text": "Anil says he owes you one part, anywhere. I say my pump, at Havasu. Choose one.",
+   "opts": [
+    {
+     "t": "\"Your pump, Hamad.\"",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": [
+       "doh_card_hamad",
+       "doh_cards_asked"
+      ],
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Anil's part.\"",
+     "fx": {
+      "card": "doh_card_anil",
+      "flag": [
+       "doh_card_anil",
+       "doh_cards_asked"
+      ],
+      "bk": {
+       "anil": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_t_cards3",
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "e",
+    "b": 40,
+    "noflag": "doh_drag_won",
+    "ahead": "nico",
+    "flag": "doh_anil_way"
+   },
+   "text": "Anil says he owes you one part, anywhere. I say my pump, at Havasu. Choose one.",
+   "opts": [
+    {
+     "t": "\"Your pump, Hamad.\"",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": [
+       "doh_card_hamad",
+       "doh_cards_asked"
+      ],
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Anil's part.\"",
+     "fx": {
+      "card": "doh_card_anil",
+      "flag": [
+       "doh_card_anil",
+       "doh_cards_asked"
+      ],
+      "bk": {
+       "anil": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_t_cards4",
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "e",
+    "b": 40,
+    "noflag": [
+     "doh_drag_won",
+     "doh_anil_way"
+    ],
+    "ahead": "nico",
+    "sto": {
+     "anil": 2
+    }
+   },
+   "text": "Anil says he owes you one part, anywhere. I say my pump, at Havasu. Choose one.",
+   "opts": [
+    {
+     "t": "\"Your pump, Hamad.\"",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": [
+       "doh_card_hamad",
+       "doh_cards_asked"
+      ],
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Anil's part.\"",
+     "fx": {
+      "card": "doh_card_anil",
+      "flag": [
+       "doh_card_anil",
+       "doh_cards_asked"
+      ],
+      "bk": {
+       "anil": 3
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "hamad_t_card",
    "when": {
     "leg": "R1",
-    "wd": 6,
-    "slot": "n",
+    "wd": 7,
+    "slot": "e",
+    "b": 40,
     "flag": "doh_drag_won",
-    "sto": {
-     "hamad": 2
+    "noflag": "doh_anil_way",
+    "stox": {
+     "anil": 1
     }
    },
    "text": "You beat me on the quay. At Havasu, my pump is yours. Return it with a podium.",
+   "opts": [
+    {
+     "t": "\"Deal. Bring it to Havasu.\"",
+     "fx": {
+      "card": "doh_card_hamad",
+      "flag": "doh_card_hamad",
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Keep it. Win with it.\"",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hamad_t_card2",
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "e",
+    "b": 40,
+    "noflag": [
+     "doh_drag_won",
+     "doh_anil_way"
+    ],
+    "ahead": "nico",
+    "stox": {
+     "anil": 1
+    }
+   },
+   "text": "You beat the one who laughed at me. At Havasu, my pump is yours. If you want it.",
    "opts": [
     {
      "t": "\"Deal. Bring it to Havasu.\"",
@@ -451,7 +652,7 @@
    },
    "x": "A photo from a paddock abroad: Hamad on a new ski, a grey beard in the crowd.",
    "card": {
-    "pic": "prayercard",
+    "pic": "helmet",
     "lines": [
      "Hamad took the ride abroad.",
      "He asked first. His grandfather made coffee, then said go."
@@ -697,7 +898,7 @@
       ]
      ],
      "shot": "Faisal sits in a white plastic chair at the end of the quay in the afternoon, prayer beads in one hand, watching the line.",
-     "cap": "Faisal has brought his own chair. Nobody on the quay has ever heard him laugh."
+     "cap": "Faisal has brought his own chair. Hamad has never heard him laugh at a race."
     }
    ],
    "ch": [
@@ -765,12 +966,15 @@
   {
    "id": "hamad_offer",
    "leg": "R1",
-   "wd": 3,
+   "wd": [
+    3,
+    4
+   ],
    "slot": "e",
    "at": "dhows",
    "label": "Hamad alone on the dhows",
    "when": {
-    "t": 50
+    "t": 60
    },
    "scene": [
     {

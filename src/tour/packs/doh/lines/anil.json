@@ -27,14 +27,25 @@
     "Hello, hello! New face. What are you missing? Everyone is missing something.",
     "Welcome to Doha. Rule one: drink water. Rule two: call Anil.",
     "The held container! Famous already. Very good for business.",
-    {"x": "Which trailer is yours? I want to see the pump before anyone else does.", "at": "quay"}
+    {
+     "x": "Which trailer is yours? I want to see the pump before anyone else does.",
+     "at": "quay"
+    }
    ],
    "flat": [
-    "Anil Menon. Parts. Anything, by Thursday tech.",
+    "Anil Menon. Parts. Anything, by tech day.",
     "Tell me what the ski needs. Not what you want. What it needs.",
     "One minute. My brother. Yes, yes. Okay. Now you.",
-    {"x": "Faisal's coffee first. Otherwise he's offended. Then business.", "at": "yard"},
-    {"x": "Your box is out already? Then you need nothing from me. Sad day.", "when": {"flag": "doh_teo_help"}}
+    {
+     "x": "Faisal's coffee first. Otherwise he's offended. Then business.",
+     "at": "yard"
+    },
+    {
+     "x": "Your box is out already? Then you need nothing from me. Sad day.",
+     "when": {
+      "flag": "doh_teo_help"
+     }
+    }
    ],
    "down": [
     "Bad morning. A shipment sitting in Mumbai, enjoying the view.",
@@ -52,16 +63,24 @@
     "You came back! Repeat customers, my friend. That's the whole game.",
     "Straight bat today? Good. Nothing fancy. Just runs.",
     "Three deals going this morning. One is for you. Guess which.",
-    {"x": "Best karak in the lanes. I tested every stall. For science.", "at": "souq"}
+    {
+     "x": "Best karak in the lanes. I tested every stall. For science.",
+     "at": "souq"
+    }
    ],
    "flat": [
     "Hello, hello. What broke?",
     "Twenty-two years here, and the noon heat still surprises me.",
     "Sorry, both phones. Supplier on one, brother on the other. Brother wins.",
-    {"x": "Two days of port office with Faisal? Character building. Ha!", "when": {"flag": "doh_faisal_way"}}
+    {
+     "x": "Two days of port office with Faisal? Character building. Ha!",
+     "when": {
+      "flag": "doh_faisal_way"
+     }
+    }
    ],
    "down": [
-    "My Thursday container is late. Somebody's Thursday is ruined.",
+    "My container is late. Somebody's week is ruined.",
     "I lost a deal by the price of one karak. One!",
     "Bad over. Lots of wides. Tomorrow I bowl straight."
    ],
@@ -76,14 +95,25 @@
     "There's my best customer! Don't tell the others.",
     "I found a pump nobody knows exists. Not yours yet. Maybe.",
     "You ride, I find. Good partnership. Fifty-fifty on the glory.",
-    {"x": "Your pump, Faisal's hull, my deal. Beautiful. We are a team!", "when": {"flag": "doh_anil_way"}},
-    {"x": "Second turn, show me your line. I watched from the canopy. Exciting!", "at": "quay"}
+    {
+     "x": "Your pump, Faisal's hull, my deal. Beautiful. We are a team!",
+     "when": {
+      "flag": "doh_anil_way"
+     }
+    },
+    {
+     "x": "Second turn, show me your line. I watched from the canopy. Exciting!",
+     "at": "quay"
+    }
    ],
    "flat": [
     "Sit. The other phone can wait. Really. Okay, one minute.",
     "My brother says hello. He doesn't know you. He says it anyway.",
     "Straight bat, my friend. Play the ball you get.",
-    {"x": "Faisal says I talk too much. Faisal tells one story for an hour.", "at": "yard"}
+    {
+     "x": "Faisal says I talk too much. Faisal tells one story for an hour.",
+     "at": "yard"
+    }
    ],
    "down": [
     "A supplier let me down. Twenty years, first time. It hurts.",
@@ -103,7 +133,10 @@
     "Anything you need, anywhere in the world. You know this, yes?",
     "Three deals closed before breakfast. Celebrate with me.",
     "You're the century of my week, my friend. Not out.",
-    {"x": "My stall, my bench, my karak man. You belong here now.", "at": "souq"}
+    {
+     "x": "My stall, my bench, my karak man. You belong here now.",
+     "at": "souq"
+    }
    ],
    "flat": [
     "Hello, hello. How's the machine? How are you? Machine first.",
@@ -111,7 +144,10 @@
     "My brother asks about you now. Your name, in the middle of Malayalam.",
     "Sit. Let them ring.",
     "One day: a glass storefront, your photo in the window. Watch.",
-    {"x": "Your trailer is the tidiest on the quay. I'm proud. Is that strange?", "at": "quay"}
+    {
+     "x": "Your trailer is the tidiest on the quay. I'm proud. Is that strange?",
+     "at": "quay"
+    }
    ],
    "down": [
     "Results day in Kochi on Friday. I can't sell a single washer.",
@@ -132,21 +168,66 @@
    "st": 0,
    "line": "One suitcase of spark plugs, twenty-two years ago. Now? A whole container.",
    "opts": [
-    {"t": "Ask how he finds anything in three days", "tone": "honest", "fx": {"t": 3}, "r": "Anil taps his head, then his phone, then his head again."},
-    {"t": "\"A container is still a shop.\"", "tone": "funny", "fx": {"b": 3}, "r": "Anil: \"Exactly! Nobody understands. You understand.\""},
-    {"t": "Ask for a discount", "tone": "bold", "fx": {"b": 1}, "r": "Anil laughs for a long time. That's a no. A friendly no."}
+    {
+     "t": "Ask how he finds anything in three days",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "Anil taps his head, then his phone, then his head again."
+    },
+    {
+     "t": "\"A container is still a shop.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Anil: \"Exactly! Nobody understands. You understand.\""
+    },
+    {
+     "t": "Ask for a discount",
+     "tone": "bold",
+     "fx": {
+      "b": 1
+     },
+     "r": "Anil laughs for a long time. That's a no. A friendly no."
+    }
    ]
   },
   {
    "id": "anil_c_son",
    "ask": "Ask who's on the other phone",
    "st": 1,
-   "when": {"t": 40},
+   "when": {
+    "t": 57
+   },
    "line": "My son, in Kochi. Marine engineering, third year. He'll design better hulls.",
    "opts": [
-    {"t": "Ask what he's saving for", "tone": "honest", "fx": {"t": 4, "b": 2}, "r": "A storefront with glass, before the graduation. He says it like a vow."},
-    {"t": "\"Tell him to design my next hull.\"", "tone": "sweet", "fx": {"b": 4}, "r": "Anil sends it to Kochi as a voice note before you finish."},
-    {"t": "Ask why Doha and not Kochi", "tone": "honest", "fx": {"t": 3}, "r": "\"In Kochi I sell parts. Here, I am the parts man.\""}
+    {
+     "t": "Ask what he's saving for",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "A storefront with glass, before the graduation. He says it like a vow."
+    },
+    {
+     "t": "\"Tell him to design my next hull.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Anil sends it to Kochi as a voice note before you finish."
+    },
+    {
+     "t": "Ask why Doha and not Kochi",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"In Kochi I sell parts. Here, I am the parts man.\""
+    }
    ]
   },
   {
@@ -155,9 +236,29 @@
    "st": 0,
    "line": "Your grate is tired. Your plate is fine. You, I wouldn't change. Much.",
    "opts": [
-    {"t": "Ask what \"much\" means", "tone": "funny", "fx": {"b": 2}, "r": "\"You brake before the second turn. Like a tourist. Lovingly.\""},
-    {"t": "Ask him to price the grate", "tone": "honest", "fx": {"t": 2}, "r": "\"For you, a price that makes my brother shout. Come to my canopy.\""},
-    {"t": "\"I'll keep the tired one.\"", "tone": "cool", "fx": {"b": -1}}
+    {
+     "t": "Ask what \"much\" means",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"You brake before the second turn. Like a tourist. Lovingly.\""
+    },
+    {
+     "t": "Ask him to price the grate",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"For you, a price that makes my brother shout. Come to my canopy.\""
+    },
+    {
+     "t": "\"I'll keep the tired one.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -1
+     }
+    }
    ]
   },
   {
@@ -166,9 +267,29 @@
    "ask": "Bring him karak from his stall and listen",
    "line": "Karak from my stall. You did research. Okay. Sit. Explain.",
    "opts": [
-    {"t": "Apologise. No excuses.", "tone": "honest", "fx": {"t": 8, "b": 2}, "r": "\"Straight bat. Good. We start again.\""},
-    {"t": "Settle what you owe him", "cost": 40, "fx": {"t": 6}},
-    {"t": "Drink the karak with him", "tone": "sweet", "fx": {"t": 5}}
+    {
+     "t": "Apologise. No excuses.",
+     "tone": "honest",
+     "fx": {
+      "t": 8,
+      "b": 2
+     },
+     "r": "\"Straight bat. Good. We start again.\""
+    },
+    {
+     "t": "Settle what you owe him",
+     "cost": 40,
+     "fx": {
+      "t": 6
+     }
+    },
+    {
+     "t": "Drink the karak with him",
+     "tone": "sweet",
+     "fx": {
+      "t": 5
+     }
+    }
    ]
   }
  ],
@@ -204,7 +325,7 @@
    "down": [
     "Later I'll laugh. I promise. Later.",
     "Not today, my friend. Today, no runs.",
-    "Keep it for Saturday."
+    "Keep it for the weekend."
    ]
   }
  },
@@ -231,7 +352,7 @@
   ],
   "dnf": [
    "Which part? Tell me which part.",
-   "Which part? Tell me which part. I'll have it by Thursday.",
+   "Which part? Tell me which part. I'll have it before the next round.",
    "Which part failed? Name it. I'm already dialling."
   ],
   "crash": [
@@ -251,27 +372,70 @@
    "scene": [
     {
      "bg": "quay",
-     "who": [["anil", "up"]],
-     "shot": "Anil under a white canopy on the quay in the afternoon, holding one phone toward the camera showing a photo, a second phone buzzing in his other hand.",
-     "say": [["anil", "My shop. A container in an industrial yard. Best-stocked shop in the Gulf."]]
+     "who": [
+      [
+       "anil",
+       "up"
+      ]
+     ],
+     "shot": "Anil under a white canopy on the quay in the afternoon, grinning down at a photo on one phone, a second phone buzzing in his other hand.",
+     "say": [
+      [
+       "anil",
+       "My shop. A container in an industrial yard. Best-stocked shop in the Gulf."
+      ]
+     ]
     },
     {
      "bg": "quay",
-     "who": [["anil", "flat"]],
+     "who": [
+      [
+       "anil",
+       "flat"
+      ]
+     ],
      "shot": "Anil scrolls photos of shelves of boxed parts on his phone in the canopy's shade, afternoon, reading glasses on his nose, half smiling.",
-     "say": [["anil", "Rough-water grate. Four hundred, at cost. Don't tell people I'm sentimental."]]
+     "say": [
+      [
+       "anil",
+       "Rough-water grate. Four hundred, at cost. Don't tell people I'm sentimental."
+      ]
+     ]
     }
    ],
    "ch": [
-    {"t": "Buy the grate", "cost": 400, "fx": {"part": "grate", "b": 3}, "r": "Anil shakes with his right hand, still talking Malayalam into the left."},
-    {"t": "Ask to see the real shop one day", "tone": "sweet", "fx": {"b": 2, "t": 2}, "r": "\"After the storefront. With glass. You'll be in the window.\""},
-    {"t": "Not today", "tone": "cool", "fx": {}}
+    {
+     "t": "Buy the grate",
+     "cost": 400,
+     "fx": {
+      "part": "grate",
+      "b": 3
+     },
+     "r": "Anil shakes with his right hand, still talking Malayalam into the left."
+    },
+    {
+     "t": "Ask to see the real shop one day",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "\"After the storefront. With glass. You'll be in the window.\""
+    },
+    {
+     "t": "Not today",
+     "tone": "cool",
+     "fx": {}
+    }
    ]
   },
   {
    "id": "doh_karak",
    "leg": "R1",
-   "wd": [2, 3],
+   "wd": [
+    2,
+    3
+   ],
    "slot": "e",
    "at": "souq",
    "title": "Karak",
@@ -279,44 +443,110 @@
    "scene": [
     {
      "bg": "souq",
-     "who": [["anil", "up"]],
+     "who": [
+      [
+       "anil",
+       "up"
+      ]
+     ],
      "shot": "Anil hands a small glass of karak tea across a lantern-lit stall counter in the market lanes at dusk, a phone tucked against his shoulder.",
-     "say": [["anil", "Drink. Best karak in the lanes. Now I tell you what this paddock costs."]],
-     "v": [{"when": {"flag": "doh_anil_way"}, "say": [["anil", "Drink. Your pump lands Thursday. Now I tell you what this paddock costs."]]}]
+     "say": [
+      [
+       "anil",
+       "Drink. Best karak in the lanes. Now I tell you what this paddock costs."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "doh_anil_way"
+       },
+       "say": [
+        [
+         "anil",
+         "Drink. Your pump lands Thursday. Now I tell you what this paddock costs."
+        ]
+       ]
+      }
+     ]
     },
     {
      "bg": "souq",
-     "who": [["anil", "flat"]],
+     "who": [
+      [
+       "anil",
+       "flat"
+      ]
+     ],
      "shot": "Anil leans on the stall counter under lanterns at dusk, counting on his fingers, reading glasses pushed up on his head.",
-     "say": [["anil", "The factory teams ship with Teo. The privateers ship with Teo. I ship with Teo."]]
+     "say": [
+      [
+       "anil",
+       "The factory teams ship with Teo. The privateers ship with Teo. I ship with Teo."
+      ]
+     ]
     }
    ],
    "ch": [
     {
      "t": "Ask about Teo",
      "tone": "honest",
-     "fx": {"t": 4},
+     "fx": {
+      "t": 4
+     },
      "then": [
       {
        "bg": "souq",
-       "who": [["anil", "flat"]],
+       "who": [
+        [
+         "anil",
+         "flat"
+        ]
+       ],
        "shot": "Anil stirs his karak slowly at the stall counter at dusk, eyes on the glass, both phones face down beside it.",
-       "say": [["anil", "Teo pays on time. That is what everyone says about him. Only that."]]
+       "say": [
+        [
+         "anil",
+         "Teo pays on time. That is what everyone says about him. Only that."
+        ]
+       ]
       }
      ]
     },
-    {"t": "Pay for the next karak", "cost": 2, "tone": "sweet", "fx": {"b": 3}, "r": "Anil lets you. He's keeping score, and he's delighted."},
-    {"t": "Ask him to explain cricket", "tone": "funny", "fx": {"b": 4}, "r": "Forty minutes, three glasses. You still don't understand. He's thrilled."}
+    {
+     "t": "Pay for the next karak",
+     "cost": 2,
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "Anil lets you. He's keeping score, and he's delighted."
+    },
+    {
+     "t": "Ask him to explain cricket",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "Forty minutes, three glasses. You still don't understand. He's thrilled."
+    }
    ]
   },
   {
    "id": "anil_tech",
    "in": "camille_meet",
-   "when": {"flag": "doh_anil_way"},
+   "when": {
+    "flag": "doh_anil_way"
+   },
    "scene": [
     {
      "bg": "techbay",
-     "who": [["anil", "up"]],
+     "who": [
+      [
+       "anil",
+       "up"
+      ]
+     ],
      "shot": "Anil crouches by a scrutineering bench in the tech bay in the morning, holding a new impeller up toward the camera from an open canvas bag.",
      "cap": "Worn impeller. Tech says no. Anil was already unzipping the bag."
     }
@@ -326,35 +556,95 @@
  "texts": [
   {
    "id": "anil_t_pump",
-   "when": {"leg": "R1", "wd": 4, "slot": "m", "flag": "doh_anil_way"},
+   "when": {
+    "leg": "R1",
+    "wd": 4,
+    "slot": "m",
+    "flag": "doh_anil_way"
+   },
    "text": "Your pump has been in the club hull since six. You're batting now, my friend.",
    "opts": [
-    {"t": "\"You're a legend.\"", "fx": {"b": 2}},
-    {"t": "\"What do I owe you?\"", "fx": {"t": 2}}
+    {
+     "t": "\"You're a legend.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"What do I owe you?\"",
+     "fx": {
+      "t": 2
+     }
+    }
    ]
   },
   {
    "id": "anil_t_card",
-   "when": {"leg": "R1", "wd": 7, "slot": "n", "flag": "doh_anil_way", "noflag": ["doh_card_hamad"]},
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "n",
+    "flag": "doh_anil_way",
+    "noflag": [
+     "doh_card_hamad",
+     "doh_cards_asked"
+    ]
+   },
    "text": "One part, anywhere in the world, once. Later, when you need it. You call. Deal?",
    "opts": [
-    {"t": "\"Deal.\"", "fx": {"card": "doh_card_anil", "flag": "doh_card_anil", "b": 2}},
-    {"t": "\"Keep it for someone who needs it.\"", "fx": {"t": 2}}
+    {
+     "t": "\"Deal.\"",
+     "fx": {
+      "card": "doh_card_anil",
+      "flag": "doh_card_anil",
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Keep it for someone who needs it.\"",
+     "fx": {
+      "t": 2
+     }
+    }
    ]
   },
   {
    "id": "anil_t_card2",
-   "when": {"leg": "R1", "wd": 7, "slot": "n", "sto": {"anil": 2}, "noflag": ["doh_anil_way", "doh_card_hamad"]},
+   "when": {
+    "leg": "R1",
+    "wd": 7,
+    "slot": "n",
+    "b": 40,
+    "noflag": [
+     "doh_anil_way",
+     "doh_card_hamad",
+     "doh_cards_asked"
+    ]
+   },
    "text": "Before you fly: one part, anywhere, once. Whenever you need it. Deal?",
    "opts": [
-    {"t": "\"Deal.\"", "fx": {"card": "doh_card_anil", "flag": "doh_card_anil", "b": 2}},
-    {"t": "\"Keep it for someone who needs it.\"", "fx": {"t": 2}}
+    {
+     "t": "\"Deal.\"",
+     "fx": {
+      "card": "doh_card_anil",
+      "flag": "doh_card_anil",
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Keep it for someone who needs it.\"",
+     "fx": {
+      "t": 2
+     }
+    }
    ]
   }
  ],
  "epi": [
   {
-   "when": {"flag": "doh_card_anil"},
+   "when": {
+    "flag": "doh_card_anil"
+   },
    "x": "A box with no return address, and inside it exactly the part you needed.",
    "card": {
     "pic": "impeller",

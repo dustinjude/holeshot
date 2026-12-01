@@ -48,3 +48,11 @@ Branch `plate-one-doh`, from `794b506`. Files: `src/tour/packs/doh/{city,people,
 - With `tr` from plate-one-tr in a scratch tree: 0 errors, 0 warnings in doh; 194 of 230 pictures.
 - Sacha: the ending drive needs `doh_sacha_recused`; a plain friendly goodbye (`sacha_drive_plain`) is the catch-all. Heartbreak and the con set state ex (`rom 4`). The follow block's rows are limited to R5–R9 ("from Olbia"); if `trav` should place Sacha from R2, drop those `leg` rules (engine question). Heartbreak comes only from the lie (`doh_sacha_lied`): no Doha file plants a part from Boyd's man, which would sit too close to Doha's crime-free rule.
 - Open for the head writer: `hamad_offer` and `joy_singapore` are gated at trust 50 (bible: Hamad's reveal is 70). If trust starts at 50, they are open at once; raising Hamad's to 70 makes Faisal's `doh_tellhamad` near unreachable in one week. New flag `doh_sacha_napkin` (inside sacha.json).
+
+## Head writer's review doh-1 (applied)
+
+- Cards now come only by text: Hamad's at wd7 Evening (both earned: one text from Hamad offering his pump or Anil's part; Hamad only: his pump), Anil's at wd7 Night unless a card was taken or offered (`doh_cards_asked`). Hamad's bond is read as `b:40`; Anil's inside Hamad's text as `sto:{anil:2}` (no other-person bond test), in Anil's own texts as `b:40`.
+- `rental` dropped; `slots:2` dropped, and `doh_portoffice` (R1 wd4 Morning, fixed, on `doh_faisal_way`) takes Thursday morning.
+- Reveal gates moved above the starting trust of 50: tier 1 → 54, tier 2 → 57, tier 3 (bible 70) → 60. `hamad_offer` t 60 on wd [3,4]; `doh_tellhamad` t 57.
+- Every resolution band ends on a phone panel: Joy's pillow note, with Sacha's text as the variant once recused.
+- The player's family is the grandmother; Faisal asks after her. Bombay added to `allow`.
