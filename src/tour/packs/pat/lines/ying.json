@@ -3,7 +3,7 @@
   "-1": {
    "up": [
     "Welcome to Sabai Deck. The bar will take good care of you.",
-    "Of course you can sit. Anywhere the staff points.",
+    "Sit anywhere the staff points. They point beautifully.",
     "Enjoy the sea. It's free. Everything else, ask the bar."
    ],
    "flat": [
@@ -41,7 +41,7 @@
    ],
    "cold": [
     "Welcome. The bar is open.",
-    "Of course. Anything. From the bar.",
+    "Anything you like. From the bar.",
     "Sit, if you like. I'm with a guest."
    ]
   },
@@ -49,7 +49,7 @@
    "up": [
     "You came back! Most tourists only come back for their sunglasses.",
     "Sawasdee kha. My bartender asked if you're famous. I said yes, a little.",
-    "There you are. The good table is free. I freed it.",
+    "The good table is free. I freed it. Don't ask how.",
     {"x": "There's my singer. Or my racer. One of those.", "when": {"seen": "ying_book"}},
     {"x": "My engineer is still talking about your sound check. He never talks.", "when": {"seen": "ying_check"}}
    ],
@@ -65,7 +65,7 @@
     "Water. Lime. No umbrella. You're not a tourist."
    ],
    "cold": [
-    "Of course. Your table's ready. Over there.",
+    "Your table's ready. Over there. A little further.",
     "Yes, yes. Later. I'm very busy being polite.",
     "Welcome back. The bar remembers you. So do I."
    ]
@@ -81,8 +81,8 @@
     "Sit. I saved the corner table. It sees everything.",
     "A tour group asked where the real Thailand is. I pointed at my kitchen.",
     "A couple asked me to make the sea quieter for their video. Of course. Later.",
-    {"x": "Teo is upstairs. I am downstairs. That's the arrangement.", "when": {"seen": "pat_suite"}},
-    {"x": "Teo left early. He didn't finish his tea. I poured it out myself. Slowly.", "when": {"flag": "pat_throw_r2_no"}}
+    {"x": "Upstairs is lent. Downstairs is mine. That's the arrangement.", "when": {"seen": "pat_suite"}},
+    {"x": "Teo left early. He didn't finish his tea. I poured it out myself. Slowly.", "when": {"flag": "pat_throw_r2_no", "t": 57}}
    ],
    "down": [
     "Glasses off. Long day. Talk to me about anything but money.",
@@ -93,13 +93,13 @@
     "Your table. Your drink. Anything else, ask someone else.",
     "Yes. Fine. Wonderful. Was there something?",
     "Of course you're welcome. Everyone is welcome. That's the problem.",
-    {"x": "You heard Teo out on my balcony. I stood in the doorway. Remember that.", "when": {"flag": "pat_throw_r2"}}
+    {"x": "Teo's friends are always welcome here. Apparently, so are you.", "when": {"flag": "pat_throw_r2"}}
    ]
   },
   "3": {
    "up": [
     "My favourite guest! Don't tell the honeymoons.",
-    "Sawasdee kha! The corner table, the good ice, the quiet bartender. For you.",
+    "The corner table, the good ice, the quiet bartender. All for you.",
     "A tourist asked me for your autograph. I signed it. He was very happy.",
     "There's my racer! The whole deck is pretending not to look.",
     "I wrote your number on the drinks board. Nobody can read my writing. Good.",
@@ -114,7 +114,7 @@
     {"x": "Lunch is quiet. The tourists are asleep, or burnt. Sit with me.", "when": {"slot": "a"}}
    ],
    "down": [
-    "Glasses off. Sit. I'm not working for five minutes.",
+    "Sit. For five minutes I don't own anything.",
     "Some nights this deck is too big for one owner.",
     "Sit. Tell me something that isn't a complaint.",
     {"x": "Teo's friends called about the lease again. Of course, I said. Of course.", "when": {"t": 60}}
@@ -122,7 +122,7 @@
    "cold": [
     "I trusted you with my deck. Now it's just a deck.",
     "Your table is ready. I'm not.",
-    "Of course. Yes. Later. Much later."
+    "Welcome to Sabai Deck. I said that to you once and meant it."
    ]
   }
  },
@@ -240,7 +240,7 @@
    "First. The frame shop opens at ten. Gold frame. Don't argue."
   ],
   "pod": [
-   "A podium. I already called the printer. Glossy, not matte.",
+   "A podium. Your photo goes over the bar tonight. Glossy, not matte.",
    "Top three! The deck will drink to you. They'll pay, of course.",
    "Podium. Good. I'll tell people I discovered you."
   ],
@@ -261,7 +261,7 @@
   ],
   "crash": [
    "I don't go to medical tents. I sent my driver and some soup.",
-   "I heard. I didn't come. I sent ice and a driver. Here, that's love.",
+   "I heard. Ice is on its way. Ice is how I say things.",
    "My bartender watched. I couldn't. Text me one word."
   ],
   "ahead": {
@@ -338,24 +338,24 @@
    "scene": [
     {
      "bg": "club",
-     "light": "day",
+     "light": "dim",
      "who": [["ying", "flat"]],
-     "shot": "Ying stands alone on the empty stage of the beach club at dawn, blazer over one arm, pale sea and swept teak behind her.",
+     "shot": "Ying stands alone on the empty stage of the beach club in grey first light, blazer over one arm, pale sea and swept teak behind.",
      "cap": "Six a.m. The deck smells of floor polish and last night. Ying is already here."
     },
     {
      "bg": "club",
-     "light": "day",
+     "light": "dim",
      "who": [["ying", "up"]],
-     "shot": "Ying taps a microphone on its stand at dawn, laughing, cables coiled on the bare stage, the beach empty behind.",
+     "shot": "Ying taps a microphone on its stand in grey first light, laughing, cables coiled on the bare stage, the beach empty behind.",
      "say": [["ying", "My engineer is awake. A miracle. Two songs, once each. He charges by the yawn."]]
     },
     {
      "bg": "club",
-     "light": "day",
+     "light": "dim",
      "who": [["ying", "flat"]],
-     "shot": "Ying sits on the edge of the stage at dawn with reading glasses on, a paper cup of coffee in both hands, watching toward the camera.",
-     "say": [["ying", "Monks are up at four. Musicians, never. Racers, somewhere in between."]]
+     "shot": "Ying sits on the edge of the stage in grey first light, reading glasses on, a paper cup of coffee in both hands, watching toward the camera.",
+     "say": [["ying", "He hasn't seen six in the morning since his wedding. Sing him one he likes."]]
     }
    ],
    "ch": [
@@ -377,32 +377,32 @@
      "bg": "club",
      "light": "night",
      "who": [["ying", "cold"]],
-     "shot": "Ying at the foot of a wooden outside stair beside the thatched bar at night, eyes on a receipt book, one hand gesturing upward.",
-     "cap": "Ying doesn't look up from the receipts. One hand toward the stairs. Upstairs."
+     "shot": "Ying behind the thatched bar at night, eyes down on a receipt book, a wooden outside stair lit all the way up behind her.",
+     "cap": "Ying keeps her eyes on the receipts. Behind her, the stairs are lit to the top."
     },
     {
      "bg": "club",
      "light": "night",
      "who": [["teo", "up"]],
-     "shot": "Teo on a small balcony above the beach club at night, pale-blue guayabera, raising a glass of iced tea toward the camera, the lit stage below.",
+     "shot": "Teo on the suite's balcony above the beach club at night, pale-blue guayabera, raising a glass of iced tea toward the camera, the lit stage below.",
      "say": [["teo", "My friend. Sit, please. Ying's balcony has the best view of her own stage."]]
     },
     {
      "bg": "club",
      "light": "night",
      "who": [["teo", "flat"]],
-     "shot": "Teo opens a leather document folder on a small balcony table at night, reading glasses on their cord, lanterns on the sand below.",
+     "shot": "Teo opens a leather document folder on the balcony table above the deck at night, reading glasses on their cord, lanterns on the sand below.",
      "tag": ["throw"],
      "say": [["teo", "Your practice times are very good. A friend in Miami noticed. He notices things."]],
      "v": [
-      {"when": {"flag": "doh_sacha_con"}, "say": [["teo", "Your launch map, your trim off the line. Doha sent me the sheet. Very neat."]]}
+      {"when": {"flag": "doh_sacha_con"}, "say": [["teo", "The launch map you run off the line. You told an official in Doha. They share."]]}
      ]
     },
     {
      "bg": "club",
      "light": "night",
      "who": [["teo", "flat"]],
-     "shot": "Teo leans back in a cane chair on the balcony at night, reading glasses folded in one hand, looking toward the camera, kind and tired.",
+     "shot": "Teo leans back in a cane chair on the balcony above the deck at night, reading glasses folded in one hand, looking toward the camera, kind and tired.",
      "tag": ["throw"],
      "say": [["teo", "Moto two. Finish fifth to eighth. Fifteen thousand. Nobody is hurt, my friend."]]
     },
@@ -412,7 +412,7 @@
      "who": [["teo", "down"]],
      "shot": "Teo closes the leather folder on the balcony table at night, both hands resting on it, eyes lowered, the sea black beyond the rail.",
      "tag": ["throw"],
-     "say": [["teo", "Your Bay 7 is so far away. Nobody watching it. I worry for it already."]]
+     "say": [["teo", "Bay 7 is so far from here, and empty all week. Empty places worry me."]]
     },
     {
      "bg": "club",
@@ -425,8 +425,8 @@
    ],
    "ch": [
     {"t": "Take the fifteen thousand", "tone": "cool", "fx": {"flag": "pat_throw_r2", "band": {"lo": 5, "hi": 8, "moto": 2, "fee": 15000}, "b": 4, "tk": {"ying": -3}}, "remember": "boyd", "r": "Teo closes the folder gently, as if it might wake. The doorway is empty."},
-    {"t": "Tell Teo no", "tone": "honest", "fx": {"flag": "pat_throw_r2_no", "b": -3, "tk": {"ying": 4}}, "r": "\"Of course. I'm sorry already.\" Teo means it, which is worse."},
-    {"t": "Take it, and win anyway", "tone": "bold", "fx": {"flag": "pat_throw_r2_dx", "band": {"lo": 5, "hi": 8, "moto": 2, "fee": 15000}, "b": 4, "tk": {"ying": -3}}, "r": "You shake Teo's hand. Downstairs, the stage lights go off one by one."}
+    {"t": "Tell Teo no", "tone": "honest", "fx": {"flag": "pat_throw_r2_no", "b": -3, "tk": {"ying": 4}}, "r": "\"I understand. I'm sorry for the week you'll have.\" Teo means it, which is worse."},
+    {"t": "Take the money, then win anyway", "tone": "bold", "fx": {"flag": "pat_throw_r2_dx", "band": {"lo": 5, "hi": 8, "moto": 2, "fee": 15000}, "b": 4, "tk": {"ying": -3}}, "r": "You shake Teo's hand. Downstairs, the stage lights go off one by one."}
    ]
   },
   {
@@ -459,10 +459,10 @@
      "bg": "club",
      "light": "night",
      "who": [],
-     "shot": "Point of view from a low stage at night: a packed crowd on the sand under amber and violet lights, arms raised, lanterns beyond.",
+     "shot": "Point of view from a low stage at night, its bare edge in the foreground: a packed crowd on the sand under amber and violet lights, lanterns beyond.",
      "cap": "The first beat lands. After that there's nothing but the beat.",
      "v": [
-      {"when": {"flag": "pat_soundcheck"}, "cap": "The monitors sound just as they did at dawn. Ying's engineer stayed awake."},
+      {"when": {"flag": "pat_soundcheck"}, "cap": "The monitors sound just as they did at yesterday's check. Every level holds."},
       {"when": {"flag": "pat_blessed"}, "cap": "No sound check. The first chord comes back from the monitors too loud."}
      ]
     },
@@ -480,7 +480,7 @@
    ],
    "ch": [
     {
-     "t": "Find Nico after the show",
+     "t": "Find Nico by the kitchen door",
      "tone": "bold",
      "fx": {"grudge": {"nico": 5}, "tk": {"nico": -5}},
      "then": [
@@ -488,7 +488,7 @@
        "bg": "club",
        "light": "night",
        "who": [["nico", "cold"]],
-       "shot": "Nico Altamar leans on the wall by the beach club's kitchen door at night, palm-print silk shirt, gold aviators pushed up, unsmiling.",
+       "shot": "Nico Altamar leans on the wall by the beach club's kitchen door at night, crimson-palm silk shirt, gold aviators pushed up, unsmiling.",
        "say": [["nico", "What envelope, privateer? Fan mail. I get a lot. Anyway."]]
       }
      ]
@@ -530,7 +530,7 @@
    "ch": [
     {"t": "Give her Lionel's number", "tone": "honest", "fx": {"flag": "pat_ying_lawyer", "t": 6}, "r": "Ying sends Lionel one long text in three languages before you stand up."},
     {"t": "Ask why not Teo's friends", "tone": "bold", "fx": {"t": 2}, "r": "\"Teo's friends are very helpful. That's the trouble with them.\""},
-    {"t": "Say you don't know anyone", "tone": "cool", "fx": {}, "r": "\"Of course. Mai pen rai. Yes. Later.\""}
+    {"t": "Say you don't know anyone", "tone": "cool", "fx": {}, "r": "\"Of course. Yes. Later.\" Ying turns the papers back over."}
    ]
   }
  ],
@@ -553,29 +553,18 @@
    "card": {
     "pic": "contract",
     "lines": [
-     "Ying kept the deck. Teo's friends fell, and their kind offer with them.",
+     "Lionel found a clause. Ying kept the deck. Teo's friends kept their offer.",
      "She still says yes to everyone. Except one table."
     ]
    }
   },
   {
-   "when": {"flag": "pat_throw_r2"},
    "x": "A photo from Jomtien: a new owner's blank sign over the teak, the lanterns gone.",
    "card": {
     "pic": "club",
     "lines": [
      "Teo's friends helped with the lease. Sabai Deck has a new owner.",
-     "Ying sells cold drinks from a cooler down the beach. Of course. Yes. Later."
-    ]
-   }
-  },
-  {
-   "x": "A voice note from Jomtien: music, the sea, Ying laughing at someone's sunburn.",
-   "card": {
-    "pic": "club",
-    "lines": [
-     "Ying's lease is still in court. The deck is still open.",
-     "Your corner table stays empty on race weekends."
+     "Ying sells cold drinks from a cart down the beach. She pushes it herself."
     ]
    }
   }
