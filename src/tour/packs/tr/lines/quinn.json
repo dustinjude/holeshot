@@ -535,7 +535,7 @@
  "epi": [
   {
    "when": {
-    "case": 60
+    "pinched": true
    },
    "x": "The finale's an interview room. I shot it from the corridor.",
    "card": {
