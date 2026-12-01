@@ -2,8 +2,8 @@
  "greet": {
   "-1": {
    "up": [
-    "Morning. That's all you get.",
-    "Sun's up. Wasn't your doing.",
+    "Nice weather. Shame about the company.",
+    "Pretty water today. Wasn't your doing.",
     "Fine day. Don't go spoiling it.",
     {"x": "Glass at the bar. Go ride it. Somewhere else.", "at": "dock"}
    ],
@@ -29,7 +29,7 @@
   },
   "0": {
    "up": [
-    "Morning. Coffee's in the thermos. Cup's your problem.",
+    {"x": "Morning. Coffee's in the thermos. Cup's your problem.", "at": "dock"},
     "You're the one Chela feeds. Sit, then.",
     "Tide's making. Good day to be young and stupid on it.",
     {"x": "Watch the inlet, not me. I ain't going anywhere.", "at": "dock"}
@@ -43,7 +43,7 @@
    "down": [
     "Not today, kid.",
     "Bad night. Old bones and a south wind.",
-    "Sit if you want. Talking's extra."
+    "Stay if you want. Conversation's extra."
    ],
    "cold": [
     "I know who you are. Don't make me know more.",
@@ -81,8 +81,8 @@
   },
   "2": {
    "up": [
-    "Kid! Smell that? Rain by four. Bet you a dinner.",
-    "Rode clean last time out. Don't let it go to your head. Let it go to your hands.",
+    "Kid! Smell that? Rain inside the hour. Bet you a dinner.",
+    "Tide's right, coffee's hot, and you showed up. Three for three.",
     "Sit. I got a story, and most of it's true.",
     {"x": "Where's the wind going? Don't point. Good. You're learning.", "at": "dock"},
     {"x": "Wind against tide still scare you? Good. Keep it.", "when": {"flag": "mia_hap_lesson2"}}
@@ -97,13 +97,13 @@
    "down": [
     "Rough night. The kind where the boat talks back.",
     "Don't ask how I am. I'm seventy-six. That's how I am.",
-    "Sit a while. Don't fix nothing. Just sit."
+    "Stay a while. Don't fix nothing. I'm broke in ways a wrench don't reach."
    ],
    "cold": [
     "I been lied to by better, kid. Try the truth. It's cheaper.",
     "I ain't angry. Angry's for people with time.",
     "Water's flat. So's my mood. Go ride.",
-    {"x": "Called the law on my boat. I don't call cops, kid. Ever.", "when": {"flag": "mia_hap_brito"}}
+    {"x": "Had a cop on my deck on your say-so. Deck ain't forgot. Neither have I.", "when": {"flag": "mia_hap_brito"}}
    ]
   },
   "3": {
@@ -116,20 +116,20 @@
     {"x": "Look at her floating there. The Heron's prettier than both of us.", "when": {"flag": "mia_heron_restored"}},
     {"x": "Glass, kid. Go make a mess of it. I'll watch.", "at": "dock"},
     {"x": "Water this flat is a sin to waste. Go on, sin.", "at": "basin"},
-    {"x": "Don't fight it, you said to me in my sleep. Damn parrot.", "when": {"flag": "mia_hap_lesson3"}}
+    {"x": "Heard you tell Ronny to ride the back of it. Sounded better from me.", "when": {"flag": "mia_hap_lesson3"}}
    ],
    "flat": [
     "Kid.",
     "Coffee's hot. Cup's yours now. Don't tell Chela.",
     "Tide turns at ten. You got till then to bore me.",
     "Rory came by. Still holds a wrench like a hymnal.",
-    "Sit. Don't talk. Listen to the river a minute.",
+    "Hush a minute. River's saying something.",
     {"x": "She's dry, she's sound, and she's yours when I go. Don't argue.", "when": {"flag": "mia_heron_restored"}},
-    {"x": "The old girl's under the tarp. Some days I just look at her.", "when": {"flag": "mia_heron_seen"}},
-    {"x": "Kept that book in my shirt all week. Itches like a conscience.", "when": {"flag": "mia_ledger_hap"}}
+    {"x": "The old girl's under the tarp. Some days I just look at her.", "when": {"flag": "mia_heron_seen", "noflag": "mia_heron_restored"}},
+    {"x": "Kept that book in my shirt all week. Itches like a conscience.", "when": {"flag": "mia_ledger_hap", "noflag": ["mia_ledger_burned", "mia_ledger_kept"]}}
    ],
    "down": [
-    "Bad day, kid. Sit with me and don't say nothing smart.",
+    "Bad day, kid. Stay if you like. Don't say nothing smart.",
     "Hands shaking. Rope don't care. Rope's patient.",
     {"x": "Still smell that coffee can on my hands. Good smell.", "when": {"flag": "mia_ledger_burned"}},
     "Some mornings the river's the only one talking sense.",
@@ -138,14 +138,14 @@
    "cold": [
     "I'd drown for you, kid. Today I'd rather not talk to you.",
     "Not today. Come back when you're you again.",
-    "You know what you did. River knows too.",
+    "River don't hold a grudge. I ain't the river.",
     {"x": "Gave my book to Brito. Hope she was worth it, kid.", "when": {"flag": "mia_ledger_brito"}},
     {"x": "You're carrying that ledger like a sandwich. It ain't one.", "when": {"flag": "mia_ledger_kept"}}
    ]
   }
  },
  "chats": [
-  {"id": "hap_c_water", "ask": "Ask him how to read the water", "st": 0,
+  {"id": "hap_c_water", "ask": "Ask what he sees out there", "st": 0,
    "line": "Where's the wind coming from? Don't point. Feel your neck. There. Now you know.",
    "opts": [
     {"t": "\"Again. Teach me.\"", "tone": "honest", "fx": {"b": 2, "xp": {"ride": 5}},
@@ -157,8 +157,8 @@
   {"id": "hap_c_squall", "ask": "Ask how he knew it would rain", "st": 1, "when": {"t": 30},
    "line": "Smelled it. A squall smells like pennies and a cellar. Comes before the cloud.",
    "opts": [
-    {"t": "\"Teach me to smell it.\"", "tone": "honest", "fx": {"know": 1, "t": 3},
-     "r": "Got him home through two blown radios in '84. The nose don't need batteries."},
+    {"t": "\"Show me. Next squall.\"", "tone": "honest", "fx": {"know": 1, "t": 3},
+     "r": "\"Nose got me home through two dead radios in '84. Don't need batteries.\""},
     {"t": "\"That's not a real thing.\"", "tone": "funny", "fx": {"b": 2},
      "r": "\"Sure. Stand right there and find out in an hour.\" You get soaked in fifty minutes."}]},
   {"id": "hap_c_five", "ask": "Ask about the five years", "st": 2, "when": {"t": 50},
@@ -176,7 +176,7 @@
      "r": "Boyd's book from '87, sealed in the foam. Names, dates, amounts. His insurance."},
     {"t": "\"Just a boat, then.\"", "tone": "sweet", "fx": {"b": 2},
      "r": "\"Just a boat. Sure.\" He doesn't look at the tarp. He looks hard at not looking."}]},
-  {"id": "hap_c_season", "ask": "Ask what he thinks of your chances", "st": 0,
+  {"id": "hap_c_season", "ask": "Ask if you can win this year", "st": 0,
    "line": "Chances are for people who don't practise. Which turn scares you?",
    "opts": [
     {"t": "\"Turn one. Always turn one.\"", "tone": "honest", "fx": {"t": 3},
@@ -193,13 +193,13 @@
     {"t": "\"Why does she bother?\"", "tone": "honest", "fx": {"t": 2, "bk": {"chela": 1}},
      "r": "\"'Cause she's stubborner than me. By about a hair. Don't tell her I said.\""}]},
   {"id": "hap_c_boyd", "ask": "Ask about Boyd", "st": 1, "when": {"flag": "mia_boyd_freight"},
-   "line": "Boyd? Prettiest liar on the bay. Pays on time. That's the hook, kid.",
+   "line": "Boyd? Prettiest liar on the bay. Sends mangoes after. Always mangoes.",
    "opts": [
     {"t": "\"How do you know him?\"", "tone": "honest", "fx": {"t": 2},
      "r": "\"We ran together. Long time back. Ask me twice, sometime.\""},
     {"t": "\"He seems fine to me.\"", "tone": "cool", "fx": {"t": -2},
      "r": "\"Sure. So does the bay at noon, right before it takes your hat.\""}]},
-  {"id": "hap_c_back", "ask": "Bring a thermos at dawn and wait", "st": -1,
+  {"id": "hap_c_back", "ask": "Bring him a thermos and wait", "st": -1,
    "line": "Coffee's a bribe. I know bribes better than you. Sit anyhow.",
    "opts": [
     {"t": "Say sorry, and mean it", "tone": "honest", "fx": {"t": 6},
@@ -262,7 +262,7 @@
    "Beer. Don't tell Rory, don't tell Chela, don't tell your liver."
   ],
   "crash": [
-   "He's at the dock when you come in. He ties your boat off. He says nothing.",
+   "Line, kid. Toss it here.",
    "Throw me the line. Sit. Don't talk. I got it."
   ],
   "ahead": {
@@ -283,14 +283,14 @@
    ],
    "pod": [
     "Read the water over there, didn't you. Water's water.",
-    "Saw it on Yoyi's phone. Read the water. Good."
+    "Read the water. Yoyi held the phone up so the whole yard saw."
    ],
    "pts": [
     "Saw it on Yoyi's phone. Next time look up.",
     "Points. Fine. Look up next time. The water ain't on your hands."
    ],
    "back": [
-    "You fought it. I watched you fight it. That's all I called to say.",
+    "You fought it. I watched you fight it the whole way.",
     "Water won. Water's undefeated. You fought it, though."
    ],
    "dnf": [
@@ -298,7 +298,7 @@
     "You in one piece? Then there's a beer at the yard you ain't allowed."
    ],
    "crash": [
-    "Kid? Say something. Good. That's all. Get off the phone and lie down.",
+    "Kid? You talking? Good. That's all I needed. Go lie down.",
     "Saw you go in. I'll be at the dock when you get home. Don't argue."
    ]
   }
@@ -308,7 +308,7 @@
    "scene": [
     {"bg": "dock", "light": "day", "who": [["hap", "flat"]],
      "shot": "Hap Boykin in a faded denim work shirt and badgeless captain's cap on the Haulover rental dock at dawn, thermos in hand, the inlet glassy behind.",
-     "cap": "First light. An old man on the rental dock, holding a thermos like a grudge."},
+     "cap": "First light. Hap is on the rental dock, holding a thermos like a grudge."},
     {"bg": "dock", "light": "day", "who": [["hap", "flat"]],
      "shot": "Hap pours coffee into a tin cup on the Haulover dock at dawn, eyes on the water, not on the camera.",
      "say": [["hap", "Don't look at me, kid. Look at the water. What's it doing?"]]},
@@ -327,7 +327,7 @@
      "then": [
       {"bg": "dock", "light": "day", "who": [["hap", "up"]],
        "shot": "Hap shaking his head on the dock at dawn, waving the camera toward the water with his tin cup, half a grin.",
-       "say": [["hap", "I quit the water in '94. Now I watch. Go on. Get it wrong."]]}]}]},
+       "say": [["hap", "What'd you learn watching an old man? Nothing. Go on. Get it wrong."]]}]}]},
 
   {"id": "hap_lesson2", "leg": "L2", "wd": 2, "slot": "m", "fixed": true, "at": "dock", "title": "Wind against tide",
    "scene": [
@@ -395,7 +395,7 @@
    "ch": [
     {"t": "\"Can we fix her?\"", "tone": "honest", "fx": {"flag": "mia_heron_seen", "b": 4},
      "r": "\"We?\" He looks at you a long time. \"Maybe. If I live.\""},
-    {"t": "\"Why'd you quit?\"", "tone": "cool", "fx": {"t": 2},
+    {"t": "\"Why'd you quit?\"", "tone": "cool", "fx": {"flag": "mia_heron_seen", "t": 2},
      "r": "\"Ask me twice, kid.\" He pulls the tarp back over her, gentle as a sheet."}]},
 
   {"id": "hap_dx", "leg": "L7", "wd": 2, "slot": "m", "fixed": true, "at": "riveryard", "title": "Months",
@@ -434,7 +434,7 @@
      "cap": "The Heron's tarp hasn't moved. Not one knot loosened."},
     {"bg": "riveryard", "light": "day", "who": [["hap", "flat"]],
      "shot": "Hap looks out of the trawler's cabin window at dawn toward the tarp-covered hull, a slow thought behind his eyes.",
-     "say": [["hap", "Turned out my socks and never lifted a tarp. Boyd hires dumber than he used to."]]}],
+     "say": [["hap", "Turned out my socks, the sorry bastards, and never once lifted a tarp."]]}],
    "ch": [
     {"t": "Call Brito", "tone": "honest", "fx": {"flag": "mia_hap_brito", "t": -5, "tk": {"brito": 3}},
      "then": [
@@ -460,7 +460,7 @@
      "cap": "Under the left sponson the old foam is wrong. Too neat. Something's set in it."},
     {"bg": "riveryard", "light": "day", "who": [["hap", "flat"]],
      "shot": "Hap lifts a tarpaper bundle out of the hull's foam in the river yard, afternoon, holding it like a fish he didn't want.",
-     "say": [["hap", "Boyd's book. Names, dates, amounts. Don't ask me the rest yet."]]},
+     "say": [["hap", "Boyd's book. Eighty-seven. Don't ask me the rest. Not yet."]]},
     {"bg": "riveryard", "light": "day", "who": [["hap", "flat"]],
      "shot": "Hap sits on the bucket beside the stripped hull, afternoon, the tarpaper bundle on his knees, looking straight at the camera.",
      "say": [["hap", "Insurance, kid. Thirty-five years paid up. Now what?"]]}],
@@ -521,7 +521,7 @@
     {"t": "Take her round the yard", "tone": "bold", "fx": {"b": 4, "xp": {"ride": 5}},
      "r": "Two slow laps past the freighters. She's heavy in the turns, and steady as a pew."},
     {"t": "Let Hap take her first", "tone": "sweet", "fx": {"b": 6},
-     "r": "He takes her twenty yards and back at idle. His eyes are red. You don't mention it."}]},
+     "r": "\"Not in this ditch. I got a place in mind.\" His eyes are red. You don't mention it."}]},
 
   {"id": "hap_lastride", "leg": "R8", "wd": 3, "slot": "m", "at": "basin",
    "when": {"flag": "mia_heron_restored", "seen": "hap_restore2"},
@@ -595,20 +595,16 @@
    "when": {"noflag": "mia_ledger_boyd"},
    "scene": [
     {"kind": "ring", "who": [["hap", "flat"]]},
-    {"kind": "phone", "who": [["hap", "flat"]],
-     "say": [["hap", "Watched it on Yoyi's phone. Damn screen's smaller than a matchbook."]]},
     {"kind": "phone", "who": [["hap", "up"]],
-     "say": [["hap", "You fought it. Whole way. I saw."]],
+     "say": [["hap", "Didn't quit on it. I saw. That's the part I watch for."]],
      "v": [
       {"when": {"res": {"band": "win"}}, "say": [["hap", "Whole yard was hollering. Even the pelicans. I kept quiet. Mostly."]]},
       {"when": {"res": {"band": "pod"}}, "say": [["hap", "Desert water, and you read it like home. Good."]]},
-      {"when": {"res": {"band": "pts"}}, "say": [["hap", "Next time look up. There's a next time. Mind you take it."]]},
-      {"when": {"res": {"band": "dnf"}}, "say": [["hap", "You in one piece? Then there's a beer at the yard you ain't allowed."]]}]},
-    {"kind": "phone", "who": [["hap", "flat"]],
-     "say": [["hap", "Go on. Somebody's at the end of that dock. Don't keep them on my account."]]}],
+      {"when": {"res": {"band": "pts"}}, "say": [["hap", "Strange water, and you brought it home in one piece. That's a living."]]},
+      {"when": {"res": {"band": "dnf"}}, "say": [["hap", "You walking? Good. Water keeps the score. You keep the legs."]]}]}],
    "ch": [
     {"t": "\"Thank you, Hap.\"", "tone": "sweet", "fx": {"b": 4, "cx": 1},
-     "r": "\"For what? You did the riding.\" He hangs up before you can argue."},
+     "r": "\"For what? You did the riding. Go on, get off the phone.\" He hangs up first."},
     {"t": "\"Come out next year.\"", "tone": "honest", "fx": {"b": 2, "cx": 1},
      "r": "\"Kid. I'll be somewhere next year.\""}]}
  ],
@@ -653,6 +649,11 @@
    "card": {"pic": "riveryard", "lines": [
     "The Heron races for somebody else now. You see her at the yard sometimes.",
     "He asked for you, Chela says. She says it once, and passes the rice."]}},
+  {"when": {"flag": "mia_heron_restored"},
+   "x": "Chela tells you at the table: Hap died in the first cold snap of December.",
+   "card": {"pic": "riveryard", "lines": [
+    "The Heron's still tied up beside the Slack Water. He never took the last ride.",
+    "He waited on you a while, Chela says. Then she fills your plate twice."]}},
   {"x": "Chela tells you at the table: Hap died the first cold week of December.",
    "card": {"pic": "riveryard", "lines": [
     "He never rode again. The tarp's still on whatever was under it.",
