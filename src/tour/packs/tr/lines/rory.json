@@ -725,7 +725,7 @@
       ]
      ],
      "shot": "Rory stands on the sand beside a rental ski at the water's edge in the morning, rubbing the back of the neck, sheepish.",
-     "cap": "Rory rented a ski last night. For fun. The first night off in a month."
+     "cap": "Rory rented a ski yesterday evening. For fun. The first evening off in a month."
     },
     {
      "bg": "@water",
@@ -1584,14 +1584,8 @@
    "k": "rory",
    "title": "The napkin",
    "leg": "R8",
-   "wd": 7,
-   "slot": "n",
-   "at": "mia:bay7",
    "arc": "gesture",
    "limit": "night",
-   "label": "Rory at Bay 7",
-   "var": "rory_partner",
-   "pri": 1,
    "when": {
     "b": 60,
     "t": 50,
@@ -1714,84 +1708,8 @@
      },
      "r": "Rory's handshake lasts a beat too long. Neither of you mentions it."
     }
-   ]
-  },
-  {
-   "id": "rory_partner_late",
-   "k": "rory",
-   "title": "The good sockets",
-   "leg": "R8",
-   "wd": 7,
-   "slot": "n",
-   "at": "mia:bay7",
-   "label": "Rory at Bay 7",
-   "var": "rory_partner",
-   "scene": [
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "rory",
-       "down"
-      ]
-     ],
-     "shot": "Rory packs sockets into a red rolling toolbox in a cinder-block shop at night, the roll-up door half down.",
-     "cap": "Rory is packing the red toolbox. The good sockets first.",
-     "v": [
-      {
-       "when": {
-        "flag": "rory_northwake"
-       },
-       "cap": "Rory came by for the last of the good sockets. Northwake's are worse."
-      }
-     ]
-    },
-    {
-     "bg": "mia:bay7",
-     "who": [
-      [
-       "rory",
-       "down"
-      ]
-     ],
-     "shot": "Rory shuts the lid of the red toolbox at night and looks toward the camera, one hand flat on top.",
-     "say": [
-      [
-       "rory",
-       "Marisa gets her yes tonight. Nobody asked me properly, so."
-      ]
-     ],
-     "v": [
-      {
-       "when": {
-        "flag": "rory_northwake"
-       },
-       "say": [
-        [
-         "rory",
-         "Camille's ski is tidy. Too tidy. Yours, I could fix blind."
-        ]
-       ]
-      }
-     ]
-    }
    ],
-   "ch": [
-    {
-     "t": "Carry the toolbox out to the truck",
-     "tone": "sweet",
-     "fx": {
-      "b": 3,
-      "flag": "rory_northwake"
-     }
-    },
-    {
-     "t": "Let Rory go",
-     "fx": {
-      "flag": "rory_northwake"
-     }
-    }
-   ]
+   "in": "mia_lastnight"
   },
   {
    "id": "rory_sabotage",
@@ -2098,6 +2016,35 @@
        "You gave up a moto for me once. Two coffees. Call it the change."
       ]
      ]
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "rory_t_late",
+   "leg": "R9",
+   "when": {
+    "noflag": [
+     "rory_partner",
+     "rory_northwake"
+    ]
+   },
+   "text": "Told Marisa yes last night. Nobody asked me properly, so. Hauler's fueled.",
+   "opts": [
+    {
+     "t": "\"Then we make Havasu count.\"",
+     "fx": {
+      "flag": "rory_northwake",
+      "b": 2
+     }
+    },
+    {
+     "t": "\"You should've let me ask.\"",
+     "fx": {
+      "flag": "rory_northwake",
+      "t": 2
+     }
     }
    ]
   }
