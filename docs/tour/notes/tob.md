@@ -106,4 +106,4 @@ Read from other packs: `nico_lesson` (tr, `nico_lake`), `camille_back_kept`, `ca
 
 All 31 findings applied or already fixed, with these calls: `tob_tear` is not `fixed` (ev between, after moto 1); Ruth's marga gate is bond 30; the Sunday-night texts stay as written (the engine now delivers slot-named texts at the start of that slot). Also: Dian's shore row runs to 23:00; Ruth has a `given` outfit for the panels after she lays the ulos on you; one colourway, "red, black and white"; Togar has a `church` outfit; the Sunday-service act is gone (race morning is a seam); Friday's hospitality panels are in day light.
 
-Left for the head writer: bible 5.7 and 2.8 still say Ruth's bond 50; Dian's `follow` choice keeps bond 50 (the bible's own figure for following), which may be hard to reach in one week.
+Left for the head writer: bible 5.7 and 2.8 still say Ruth's bond 50; Dian's follow choice is bond 35 and spark 60 (head writer, lesson #46).

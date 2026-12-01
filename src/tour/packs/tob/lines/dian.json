@@ -1690,7 +1690,7 @@
      "heart": true,
      "tone": "bold",
      "need": {
-      "b": 50,
+      "b": 35,
       "sp": 60
      },
      "fx": {
