@@ -1998,7 +1998,8 @@
      "heart": true,
      "tone": "honest",
      "need": {
-      "sp": 50,
+      "sp": 55,
+      "t": 40,
       "rom": [
        2,
        3,
