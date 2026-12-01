@@ -92,3 +92,4 @@
 | K5 `race.js` | `crownp` reads `res.R9.crown` (each rival's Desert Crown place), filled after Thursday's two Crown motos. |
 | K6 `money.js` / K5 | A throw band's `vs` makes `lo`–`hi` that rival's place in that moto. Its `ok`, `review`, `out` and `cross` fx are applied when the band is judged (e.g. `ok:{debt:{boyd:"clear"}}` for boyd_sunday). |
 | C5 / head writer | VOS's wrap and clause 14 follow GDD 5.7, which outranks the bible: a mirror-chrome hull with black trim and teal slashes (tour.json), and a first breach withholds the round's $2,500 (mood −10), the second ends the deal. Bible 4.13's pink-and-chrome and "a breach ends the deal" must change; lines say "the chrome ski". |
+| K5 / K6 | A relative throw band `{moto, behind: "camille", fee}` is landed by finishing behind that rival in that moto (the lap and places tests as usual). |

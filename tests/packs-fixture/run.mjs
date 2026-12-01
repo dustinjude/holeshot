@@ -160,6 +160,14 @@ const cap = (files, id, text) => { find(files, id).scene[0].cap = text; };
     find(f4, 'marin_fish').ch[0].fx.card = 'zq_card_envelope';
     ok(check(writeSet('pending5', f4), OPTS).errors.some(e => e.code === 'ID' && /zq_card/.test(e.msg)), 'a card with no pack\'s code at all is still an ID error');
   }
+  {
+    // A show fx naming a pending pack's show is waived into that pack's PENDING tally, and a REF error under --complete.
+    const f6 = JSON.parse(JSON.stringify(f));
+    find(f6, 'marin_fish').ch[0].fx.show = 'kel_strand_fire';
+    const d6 = writeSet('pending6', f6), r6 = check(d6, OPTS), r6c = check(d6, {...OPTS, complete: true});
+    ok(!r6.errors.length, 'a show of a pending pack is waived under PENDING', r6.errors.slice(0, 3).map(e => `${e.code} ${e.msg}`).join(' | '));
+    ok(r6c.errors.some(e => e.code === 'REF' && /kel_strand_fire/.test(e.msg)), 'and is a REF error under --complete');
+  }
   find(f, 'marin_fish').ch[0].fx.teleport = 1;
   find(f, 'marin_fish').scene[0].bg = 'docks';
   const r2 = check(writeSet('pending2', f), OPTS);

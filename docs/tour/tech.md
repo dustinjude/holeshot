@@ -561,7 +561,7 @@ Every key a lines file may hold:
 | | `cast` | k's casting. **Engine-only:** refused in lines. |
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
 | | `tk` | `{rafael: n}`: that person's trust is at least n (the condition twin of the `tk` effect; added 1 Dec 2026) |
-| | `leakd` | A love secret about you has leaked: `true` (to anyone), `false` (none), or a person id (it reached that person). A confession is not a leak (added 1 Dec 2026) |
+| | `leakd` | A love secret has leaked: `true` (any), `false` (none), a person id (a secret involving that person leaked, whoever it reached: "a love secret with Camille leaked"), or `{to: id}` (a leak reached that person). A confession is not a leak (added 1 Dec 2026; meaning settled by the head writer) |
 | | `dates` | `{ari: 3}`: at least n dates played with that person (every date played counts, repeats included; added 1 Dec 2026) |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |
@@ -674,7 +674,7 @@ Every key a lines file may hold:
 | | `spon` / `unspon` | Sign or drop a sponsor |
 | | `mrep` | Music rep ± |
 | | `track` | `{subject, q?}` |
-| | `show` | A show id |
+| | `show` | A show id: a key of a town's (or Miami's) `city.json` `shows`, or of `tour.json` `rules.music.shows` (tr's label shows). A show is `{label, at, pay:[lo, hi], window?, wmod?:[{when, ms}], great, ok, miss}`: its id takes the pack's code (`kel_strand_fire`), `at` is a place in that pack (tr: `@role`, a set or `c:place`), `pay` whole dollars with lo ≤ hi, `window` a positive number of ms, `wmod` a condition and a number of ms each, and the three grades are fx (in a `crime:false` pack, held to §2.3). pack-check: SHAPE, ID, DUPID, REF, WHEN, FX, CRIMEFREE, and the label through LEN, LANG and TOKEN |
 | | `press` | A headline id |
 | Racing | `edge` | `{top?, turn?, launch?, until?, unless?}`: queued for the next moto (or until a leg), clamped at application |
 | | `rform` | `{camille: {turn: -0.02}}`: the next race only, clamped |
@@ -686,7 +686,7 @@ Every key a lines file may hold:
 | | `holder` | A person id |
 | | `card` | A Havasu card id |
 | | `side` | Pick a side |
-| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`; `fee` inside `rules.band.fee`; `lo` and `hi` whole places 1–12 with `lo` ≤ `hi`, `moto` a positive whole number, `vs` a rival's id. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
+| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`, or relative: `{moto, behind:"camille", fee, ...}` (landed by finishing behind that rival in the moto; no `lo`, `hi` or `vs`); `fee` inside `rules.band.fee`; `lo` and `hi` whole places 1–12 with `lo` ≤ `hi`, `moto` a positive whole number, `vs` a rival's id. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
 | | `bet` | `{stake, on: "top3" | "win"}` (dirty). The odds are priced from your expected place, the stake is capped, and the payout never exceeds $40,000 (`rules.bet`, §2.2). Only in Teo's beats in `crime:false` packs |
 | | `qualdrop` | Fallback grid |
 | | `rental` | true or false |

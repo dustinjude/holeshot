@@ -140,7 +140,10 @@ const WHEN={
   dates:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&Math.max(p.dc||0,arr(p.dv).length)>=n}),
   // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
   // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
-  leakd:v=>{const hit=o=>S.sec.some(s=>s.via&&s.kind==="love"&&(o==null||s.o===o||(s.o==="*"&&s.k!==o)));return v===false?!hit():hit(v===true?null:v)},
+  // leakd: a love secret has leaked. true or false for any; a person id for a secret involving that person (whoever it
+  // reached); {to:id} for one that reached that person (head writer, Dec 1).
+  leakd:v=>{const L=S.sec.filter(s=>s.via&&s.kind==="love");if(v===false)return !L.length;if(v===true)return L.length>0;
+    if(v&&typeof v==="object"){const o=v.to;return L.some(s=>s.o===o||(s.o==="*"&&s.k!==o))}return L.some(s=>s.k===v)},
   romany:v=>Object.values(S.pp).some(p=>inr(p.st,v)), romn:v=>claims().length>=v, romnx:v=>claims().length<=v,
   // the player and the world
   en:v=>S.en>=v, adr:v=>(S.adr>0)===v, sober:v=>!S.drunk===v, hung:v=>!!S.hung===v, lodge:v=>inr(S.lodge,v),
@@ -433,7 +436,9 @@ function cueChain(ids,fin){
   if(!ids.length)return fin();
   const id=ids.shift(),rest=()=>cueChain(ids,fin);
   if(id==="enddock")return HOOK.enddock(rest);
-  const b=BEAT[id];
+  // A cue may name a var group (its name) or any member: the whole group resolves, and the first passing member by pri plays.
+  const g=BEAT[id]&&BEAT[id].var||(VARS[id]?id:null);
+  const b=g?varPick(g,{any:1}):BEAT[id];
   if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
 }
 // The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame

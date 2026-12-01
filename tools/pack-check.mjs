@@ -69,7 +69,9 @@ const KEYS = {
   tour: ['v', 'epoch', 'slots', 'legs', 'weeks', 'roles', 'lodging', 'rules', 'sets', 'budget', 'look', 'crimeTags', 'en', 'ban'],
   leg: ['id', 'c', 'from', 'days', 'kind', 'week', 'depart', 'next', 'gap', 'stop', 'heat', 'freight', 'rental', 'lodge', 'limit', 'crew'],
   city: ['c', 'n', 'country', 'accent', 'trophy', 'world', 'allow', 'deny', 'limit', 'kissOnly', 'crime', 'drink', 'places', 'ev', 'map', 'acts',
-    'dates', 'haps', 'press', 'lang'],
+    'dates', 'haps', 'press', 'lang', 'shows'],
+  // A show (music.js, K6): in a town's city.json shows, or tour.json rules.music.shows for tr's label shows.
+  show: ['label', 'at', 'pay', 'window', 'wmod', 'great', 'ok', 'miss'],
   place: ['n', 'kind', 'roles', 'o', 'venue', 'p', 'pn', 'acts', 'map', 'dim', 'lodge'],
   act: ['id', 'at', 'label', 'slot', 'cost', 'en', 'xp', 'ride', 'fx', 'when', 'need'],
   plan: ['label', 'at', 'slot', 'cost', 'en'],
@@ -459,7 +461,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (['spo', 'jlo', 'woo', 'sto', 'stox', 'tk'].includes(k) && isObj(v)) for (const x of Object.keys(v)) personRef(x, file, p);
       if (k === 'tk' && isObj(v) && !Object.values(v).every(n => typeof n === 'number')) say('WHEN', file, p, 'tk is {person: trust at least n}');
       if (k === 'dates' && isObj(v)) for (const [x, n] of Object.entries(v)) { personRef(x, file, p); if (!(Number.isInteger(n) && n >= 1)) say('WHEN', file, p, 'dates is {person: at least n dates played}, n a whole number from 1'); }
-      if (k === 'leakd') { if (typeof v === 'string') personRef(v, file, p); else if (typeof v !== 'boolean') say('WHEN', file, p, 'leakd takes true, false or a person id'); }
+      if (k === 'leakd') { if (typeof v === 'string') personRef(v, file, p); else if (isObj(v) && Object.keys(v).length === 1 && typeof v.to === 'string') personRef(v.to, file, p); else if (typeof v !== 'boolean') say('WHEN', file, p, 'leakd takes true, false, a person id (a secret involving them) or {to: id} (one that reached them)'); }
       if (k === 'rr') {
         if (!Array.isArray(v) || v.length !== 2 || v[0] === v[1]) say('WHEN', file, p, 'rr is [first, second]: two rivals (or "you"), the first ahead of the second');
         else for (const x of v) if (x !== 'you' && !rivalIds.has(x)) notRival(x, file, p);
@@ -483,7 +485,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (k === 'keep') for (const x of arr(v)) keepReads.push({x, file, path: p});
     }
   }
-  const seenRefs = [], cueRefs = [], runRefs = [];
+  const seenRefs = [], cueRefs = [], runRefs = [], showRefs = [];
   function checkFx(fx, file, path, ctx = {}) {
     if (!isObj(fx)) { say('FX', file, path, 'an effect must be an object'); return; }
     for (const [k, v] of Object.entries(fx)) {
@@ -500,6 +502,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (k === 'holder' || k === 'meet') personRef(v, file, p);
       if (k === 'cue') for (const x of arr(v)) cueRefs.push({x, file, path: p});
       if (k === 'run') runRefs.push({x: v, file, path: p, c: ctx.c, it: ctx.it});
+      if (k === 'show') { if (typeof v !== 'string') say('FX', file, p, 'show is a show id'); else showRefs.push({x: v, file, path: p}); }
       if (k === 'part' && !(v === 'illegal' || v === 'factory' || (T.rules?.parts && v in T.rules.parts && v !== '...'))) say('REF', file, p, `part "${v}" is not in rules.parts`);
       if ((k === 'spon' || k === 'unspon') && typeof v === 'string' && !(T.rules?.sponsors && v in T.rules.sponsors)) say('REF', file, p, `sponsor "${v}" is not in rules.sponsors`);
       if (k === 'card') for (const x of arr(v)) {
@@ -527,12 +530,18 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       // A throw band may say what each verdict does (GDD 6.5): ok (landed clean), review (too obvious), out (outside the
       // band) and cross (the double-cross), each an fx the engine applies when the band is judged.
       if (k === 'band' && isObj(v)) {
-        for (const x of Object.keys(v)) if (!['lo', 'hi', 'moto', 'vs', 'fee', 'ok', 'review', 'out', 'cross'].includes(x)) say('FX', file, `${p}.${x}`, `band takes lo, hi, moto, vs, fee, ok, review, out, cross, not "${x}"`);
+        for (const x of Object.keys(v)) if (!['lo', 'hi', 'moto', 'vs', 'behind', 'fee', 'ok', 'review', 'out', 'cross'].includes(x)) say('FX', file, `${p}.${x}`, `band takes lo, hi, moto, vs, behind, fee, ok, review, out, cross, not "${x}"`);
         for (const o of ['ok', 'review', 'out', 'cross']) if (v[o] != null) { if (isObj(v[o])) checkFx(v[o], file, `${p}.${o}`, ctx); else say('FX', file, `${p}.${o}`, `band ${o} is an fx object`); }
         // The band itself: places lo to hi (whole numbers, 1 to 12, lo no more than hi), in moto (a positive whole number),
         // and vs, when given, one of the rivals (tour people with ri: camille, nico).
+        // Or relative: behind (a rival's id) is landed by finishing behind that rival in the moto (GDD 6.5, "behind Nico in
+        // moto 2"); it takes no lo, hi or vs.
         const place = x => Number.isInteger(x) && x >= 1 && x <= 12;
-        if (!place(v.lo) || !place(v.hi)) say('FX', file, p, 'band lo and hi are whole places from 1 to 12');
+        if (v.behind != null) {
+          if (v.lo != null || v.hi != null || v.vs != null) say('FX', file, p, 'a band with behind takes no lo, hi or vs');
+          if (typeof v.behind !== 'string') say('FX', file, `${p}.behind`, 'band behind is a rival\'s id');
+          else if (!rivalIds.has(v.behind)) pendOr(rivalIds.size ? null : pendPack('tr') || pendPerson(v.behind), 'FX', file, `${p}.behind`, `band behind "${v.behind}" is not a rival (${[...rivalIds].join(' or ') || 'none yet'})`);
+        } else if (!place(v.lo) || !place(v.hi)) say('FX', file, p, 'band lo and hi are whole places from 1 to 12');
         else if (v.lo > v.hi) say('FX', file, p, `band lo ${v.lo} is above hi ${v.hi}`);
         if (v.moto != null && !(Number.isInteger(v.moto) && v.moto >= 1)) say('FX', file, `${p}.moto`, 'band moto is a positive whole number');
         if (v.vs != null) {
@@ -833,6 +842,48 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
 
   // ---------- items ----------
   const list = items(M);
+  // ---------- shows ----------
+  // A town's (and Miami's) city.json shows, and tour.json rules.music.shows (tr's label shows), each
+  // {"<pack>_<id>": {label, at, pay:[lo, hi], window?, wmod?:[{when, ms}], great, ok, miss}}. The grades are fx; in a
+  // crime:false pack they obey CRIMEFREE as any fx there does. fx.show must name one of them.
+  const showDefs = new Map();
+  const showsOf = (c, shows, file, base) => {
+    if (shows == null) return;
+    if (!isObj(shows)) { say('SHAPE', file, base, 'shows is {"<pack>_<id>": show}'); return; }
+    for (const [id, s] of Object.entries(shows)) {
+      const sp = `${base}.${id}`;
+      if (!LINE_ID.test(id) || !id.startsWith(c + '_')) say('ID', file, sp, `show id "${id}" must start with ${c}_`);
+      if (showDefs.has(id)) say('DUPID', file, sp, `show "${id}" is already in ${showDefs.get(id).file}`); else showDefs.set(id, {file, path: sp});
+      if (!isObj(s)) { say('SHAPE', file, sp, 'a show must be an object'); continue; }
+      for (const k of Object.keys(s)) if (!KEYS.show.includes(k)) say('SHAPE', file, `${sp}.${k}`, `unknown key "${k}"`);
+      if (typeof s.label !== 'string' || !s.label.trim()) say('SHAPE', file, `${sp}.label`, 'a show needs a label');
+      if (typeof s.at !== 'string') say('SHAPE', file, `${sp}.at`, 'a show needs at, a place');
+      else if (c === 'tr' ? !placeOK(s.at, c) : !allPlaceIds[c]?.has(s.at)) say('REF', file, `${sp}.at`, `place "${s.at}" does not exist in ${c}`);
+      const whole = x => Number.isInteger(x) && x >= 0;
+      if (!Array.isArray(s.pay) || s.pay.length !== 2 || !whole(s.pay[0]) || !whole(s.pay[1])) say('SHAPE', file, `${sp}.pay`, 'pay is [lo, hi] in whole dollars');
+      else if (s.pay[0] > s.pay[1]) say('SHAPE', file, `${sp}.pay`, `pay lo ${s.pay[0]} is above hi ${s.pay[1]}`);
+      if (s.window != null && !(typeof s.window === 'number' && Number.isFinite(s.window) && s.window > 0)) say('SHAPE', file, `${sp}.window`, 'window is a positive number of ms');
+      if (s.wmod != null) {
+        if (!Array.isArray(s.wmod)) say('SHAPE', file, `${sp}.wmod`, 'wmod is a list of {when, ms}');
+        else s.wmod.forEach((m, i) => {
+          const mp = `${sp}.wmod[${i}]`;
+          if (!isObj(m)) { say('SHAPE', file, mp, 'a wmod entry is {when, ms}'); return; }
+          for (const k of Object.keys(m)) if (!['when', 'ms'].includes(k)) say('SHAPE', file, `${mp}.${k}`, `unknown key "${k}"`);
+          checkWhen(m.when, file, `${mp}.when`, {c});
+          if (typeof m.ms !== 'number' || !Number.isFinite(m.ms)) say('SHAPE', file, `${mp}.ms`, 'ms is a number');
+        });
+      }
+      for (const g of ['great', 'ok', 'miss']) {
+        const gp = `${sp}.${g}`;
+        if (s[g] == null) { say('SHAPE', file, gp, `a show needs ${g}, an fx object`); continue; }
+        checkFx(s[g], file, gp, {c});
+        if (isObj(s[g]) && P[c]?.city?.crime === false) for (const kk of [...CRIME_FX, ...BOOK_FX]) if (kk in s[g]) say('CRIMEFREE', file, `${gp}.${kk}`, `"${kk}" is refused in a crime:false pack`);
+      }
+    }
+  };
+  showsOf('tr', T.rules?.music?.shows, tf, 'rules.music.shows');
+  for (const c of packCodes) if (c !== 'tr') showsOf(c, P[c]?.city?.shows, `${c}/city.json`, 'shows');
+
   const byId = indexItems(list);
   const ids = {};
   const fixedAt = {}; // "leg|wd|slot" -> [{it, what}]
@@ -1010,8 +1061,10 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     if (!root || !endRoots.has(root)) say('ENDDOCK', it.file, cs[i].path, 'only the beat that fills !enddock (or a beat it cues) may cue the End of the Dock');
     for (const c of cs) if (c.x !== 'enddock') say('ENDDOCK', it.file, c.path, `nothing plays after the End of the Dock: "${c.x}" is cued beside it`);
   }
+  for (const [id, d] of showDefs) if (ids[id]) say('DUPID', d.file, d.path, `show id "${id}" is already used in ${ids[id]}`);
   for (const [id, where] of pressAll) if (ids[id]) say('DUPID', where.split(' ')[0], where.split(' ')[1], `id "${id}" is already used in ${ids[id]}`);
   for (const r of seenRefs) if (!byId[r.x]) pendOr(pendId(r.x), 'REF', r.file, r.path, `beat "${r.x}" does not exist`);
+  for (const r of showRefs) if (!showDefs.has(r.x)) pendOr(pendPack(r.x.split('_')[0]), 'REF', r.file, r.path, `show "${r.x}" is not defined in any city.json shows or rules.music.shows`);
   for (const r of runRefs) if (!arr(P[r.c]?.runs).some(x => x?.id === r.x)) say('REF', r.file, r.path, `run "${r.x}" is not in ${r.c}/runs.json`);
   for (const r of cardReads) if (!cardSets.has(r.x)) pendOr(pendId(r.x) || (rosterPending ? 'people' : null), 'REF', r.file, r.path, `card "${r.x}" is never given`);
   for (const r of sideReads) if (!sideSets.has(r.x)) pendOr(pendId(r.x) || (rosterPending ? 'people' : null), 'REF', r.file, r.path, `side "${r.x}" is never picked`);
@@ -1621,6 +1674,11 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
     // (sent to the image model), info (live-line and prompt notes), or skip.
     function classify(file, k, parent, path) {
       if (parent === 'walk') parent = null;
+      // A show's label is held to the caption length; its grades are fx.
+      if (/(^|\.)shows\.[a-z0-9_]+$/.test(path || '') && (/city\.json$/.test(file) || file === 'tour.json')) {
+        if (k === 'label') return 'len';
+        if (['great', 'ok', 'miss'].includes(k)) return 'fx';
+      }
       if (['when', 'need', 'lock', 'sched', 'ties', 'refs', 'start', 'cast', 'guest', 'map', 'o', 'acts', 'ride', 'odds', 'remember', 'id', 'k', 'leg',
         'slot', 'wd', 'at', 'bg', 'kind', 'insert', 'var', 'in', 'hub', 'plan', 'photo', 'tag', 'ev', 'allow', 'deny', 'lang', 'drink', 'roles',
         'lodge', 'accent', 'c', 'country', 'tones', 'style', 'dz', 'moods', 'shield', 'xp', 'who', 'pic', 'limit', 'arc', 'tone'].includes(k) && !(k === 'ev' && /city\.json$/.test(file) && !path)) return 'skip';
@@ -1705,7 +1763,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (bad.length) pendOr(names ? 'names' : null, 'LANG', file, path, `not English or not on ${c}'s checked list: ${[...new Set(bad)].join(', ')}`);
     }
     for (const [rel, v] of Object.entries(L.files)) {
-      if (rel === 'tour.json') { visit(rel, null, v.look, 'look', 'prompt'); continue; }
+      if (rel === 'tour.json') { visit(rel, null, v.look, 'look', 'prompt'); if (v.rules?.music?.shows) visit(rel, 'tr', v.rules.music.shows, 'rules.music.shows', null); continue; }
       const c = rel.split('/')[0];
       const top = /people\.json$/.test(rel) ? 'info' : /(press|radio)\.json$/.test(rel) ? 'press' : /(sets|inserts)\.json$/.test(rel) ? null : null;
       visit(rel, c, v, '', top);
