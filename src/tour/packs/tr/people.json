@@ -382,11 +382,11 @@
   "sp0": 5,
   "trav": true,
   "look": {
-   "m": "compact and strong, close-cropped black hair, black stubble, warm brown skin, dark eyes with laugh lines, forearms scarred by hose clamps and hot exhausts, a long knee-surgery scar below the shorts",
+   "m": "compact and strong, lightly tanned olive skin, short dark-brown hair under a backwards black cap with blue mirrored sunglasses pushed up on it, a short dark beard and stubble, hazel-brown eyes with laugh lines, tattooed forearms with palm-leaf and botanical sleeves, a long knee-surgery scar below the shorts",
    "w": "compact and strong, a thick black braid, warm brown skin, dark eyes with laugh lines, forearms scarred by hose clamps and hot exhausts, a long knee-surgery scar below the shorts"
   },
   "wear": {
-   "usual": "a blank team tee, cargo shorts, holder's wetsuit bottoms rolled to the knee, a headlamp around the neck, a zip tie on one wrist"
+   "usual": "a black work vest over a grey tank, a tool belt, dark work shorts, black work boots, fingerless work gloves, a headlamp around the neck, a zip tie on one wrist; no text or patches"
   },
   "sched": [
    [
@@ -644,11 +644,11 @@
    "taken": "a footballer"
   },
   "look": {
-   "w": "glossy dark curls to the shoulder, warm light-brown skin, a beauty mark by the lip, perfectly shaped brows, a star's warm face",
+   "w": "warm light-olive skin, very dark hair slicked back from a centre parting into a low ponytail with a few loose strands at the face, strong dark arched brows, dark-brown eyes with smoky liner, high cheekbones, full lips in a soft mauve-rose, a beauty mark by the lip, a star's warm face",
    "m": "a sharp fade with a part shaved in, warm light-brown skin, a beauty mark by the lip, a trimmed moustache, a star's warm face"
   },
   "wear": {
-   "usual": "a sequined copper stage jacket over a black tee, stacked gold rings, gold hoops",
+   "usual": "a silver sequinned stage jacket over a fitted silver top, high-waisted black leather trousers, black heeled boots, stacked gold rings, gold hoops",
    "off": "oversized dark sunglasses, a cream tracksuit, white sneakers, the gold rings still on",
    "byLeg": {
     "R9": "off"
@@ -750,7 +750,11 @@
    "nour": 1,
    "vale": 1
   },
-  "tour": true
+  "tour": true,
+  "refs": [
+   "refs/lux-face.jpg",
+   "refs/lux-34.jpg"
+  ]
  },
  "marisa": {
   "n": "Marisa",
