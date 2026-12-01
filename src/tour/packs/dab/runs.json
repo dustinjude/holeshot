@@ -1,0 +1,6 @@
+[
+ {"id": "dab_r_pier", "kind": "drop", "site": "daytona", "rev": false, "night": true,
+  "cargo": "Boyd's sealed crate, from the beach paddock to a boat waiting under the pier",
+  "pay": [8000, 8000], "who": "boyd",
+  "fixed": {"leg": "R4", "wd": 5, "slot": "n"}}
+]
