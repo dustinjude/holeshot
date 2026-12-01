@@ -366,7 +366,7 @@ A tour person (`tour:true`; Nour first) may have `seam` in their lines file: tex
 
 ### 4.7 Added 1 Dec 2026: conditions, effects and ids
 
-- `tk: {"rafael": 40}`: that person's trust is at least 40. `leakd: true | false | "nico"`: a love secret about you has leaked (to anyone, to nobody, to Nico); a confession is not a leak. `rr: ["nico", "camille"]`: this weekend's result has Nico ahead of Camille (`"you"` for the player); a result condition, so only where results may be read.
+- `tk: {"rafael": 40}`: that person's trust is at least 40. `leakd: true | false | "camille" | {"to":"marlo"}`: a love secret has leaked (any; none; one involving Camille, whoever it reached; one that reached Marlo); a confession is not a leak. `rr: ["nico", "camille"]`: this weekend's result has Nico ahead of Camille (`"you"` for the player); a result condition, so only where results may be read.
 - `dates: {"ari": 3}`: at least 3 dates played with Ari (repeats count). A date once played is seen, so `seen: "ari_d_colada"` reads it.
 - A throw `band` has `lo` and `hi` as whole places 1–12 (`lo` ≤ `hi`), `moto` a positive whole number, and `vs` (if any) `"camille"` or `"nico"`.
 - `debt: {"boyd": "clear"}` sets the dollars and the favours owed to Boyd to 0; numbers and `"favour"` work as before.

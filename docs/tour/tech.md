@@ -561,7 +561,7 @@ Every key a lines file may hold:
 | | `cast` | k's casting. **Engine-only:** refused in lines. |
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
 | | `tk` | `{rafael: n}`: that person's trust is at least n (the condition twin of the `tk` effect; added 1 Dec 2026) |
-| | `leakd` | A love secret about you has leaked: `true` (to anyone), `false` (none), or a person id (it reached that person). A confession is not a leak (added 1 Dec 2026) |
+| | `leakd` | A love secret has leaked: `true` (any), `false` (none), a person id (a secret involving that person leaked, whoever it reached: "a love secret with Camille leaked"), or `{to: id}` (a leak reached that person). A confession is not a leak (added 1 Dec 2026; meaning settled by the head writer) |
 | | `dates` | `{ari: 3}`: at least n dates played with that person (every date played counts, repeats included; added 1 Dec 2026) |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |

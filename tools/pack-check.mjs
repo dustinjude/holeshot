@@ -461,7 +461,7 @@ export function check(dir = DEFAULT_DIR, opts = {}) {
       if (['spo', 'jlo', 'woo', 'sto', 'stox', 'tk'].includes(k) && isObj(v)) for (const x of Object.keys(v)) personRef(x, file, p);
       if (k === 'tk' && isObj(v) && !Object.values(v).every(n => typeof n === 'number')) say('WHEN', file, p, 'tk is {person: trust at least n}');
       if (k === 'dates' && isObj(v)) for (const [x, n] of Object.entries(v)) { personRef(x, file, p); if (!(Number.isInteger(n) && n >= 1)) say('WHEN', file, p, 'dates is {person: at least n dates played}, n a whole number from 1'); }
-      if (k === 'leakd') { if (typeof v === 'string') personRef(v, file, p); else if (typeof v !== 'boolean') say('WHEN', file, p, 'leakd takes true, false or a person id'); }
+      if (k === 'leakd') { if (typeof v === 'string') personRef(v, file, p); else if (isObj(v) && Object.keys(v).length === 1 && typeof v.to === 'string') personRef(v.to, file, p); else if (typeof v !== 'boolean') say('WHEN', file, p, 'leakd takes true, false, a person id (a secret involving them) or {to: id} (one that reached them)'); }
       if (k === 'rr') {
         if (!Array.isArray(v) || v.length !== 2 || v[0] === v[1]) say('WHEN', file, p, 'rr is [first, second]: two rivals (or "you"), the first ahead of the second');
         else for (const x of v) if (x !== 'you' && !rivalIds.has(x)) notRival(x, file, p);
