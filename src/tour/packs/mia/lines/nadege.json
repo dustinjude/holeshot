@@ -410,7 +410,7 @@
      "r": "Nadège takes her glasses off. She looks at you a long time without pitching anything."
     },
     {
-     "t": "Bring her a colada",
+     "t": "Buy her a cafecito and wait",
      "cost": 3,
      "tone": "sweet",
      "fx": {
@@ -438,12 +438,12 @@
     "Good. One more thing, then two more, then I let you go."
    ],
    "flat": [
-    "Thank you. Most people's eyes go dead at 'permit'.",
+    "You stayed awake through the barge part. Nobody stays awake through barges.",
     "That's the job. Talk until somebody signs something.",
     "You're a good audience. I'll try the new pitch on you before the county."
    ],
    "down": [
-    "Don't fix it. Just let me say it out loud once.",
+    "No advice, please. I'm only airing it out, like a blazer.",
     "I'm not crying. It's the humidity. It's always the humidity.",
     "Thank you. I can't say this part to my sister. She'll say she told me."
    ]
@@ -452,7 +452,7 @@
    "up": [
     "Ha! I'm stealing that for seat four. He likes jokes about parking.",
     "Funny and fast. Stop, you'll make the deck jealous.",
-    "Oh, mon cœur. That's terrible. Say it again slower."
+    "Oh, mon cœur. Awful. I'm using it at the hearing."
    ],
    "flat": [
     "Cute. Put it in your podium speech. Keep it shorter.",
@@ -461,7 +461,7 @@
    ],
    "down": [
     "Not today. Tomorrow I'll find it funny. Maybe.",
-    "I know what you're doing. Thank you. Still no.",
+    "Sweet of you. The answer is still the county's, and it's no.",
     "Save it. I'll need one at the hearing."
    ]
   }
@@ -1303,7 +1303,7 @@
       "b": 2,
       "cx": 1
      },
-     "r": "\"It is. Thank you for saying so instead of fixing it.\""
+     "r": "\"It is. You didn't offer a plan. I could kiss you for that.\""
     }
    ]
   },
@@ -1792,7 +1792,7 @@
       ]
      ],
      "shot": "Nadège Célestin steps aside from the lectern toward the public-comment microphone, reading glasses in her hand, the commissioners turning to look.",
-     "cap": "Ari takes the public mic, mud on the knees, and says yes. For the buffer, and for you."
+     "cap": "Ari takes the public mic, mud on the knees, and says yes. For the buffer. For you."
     },
     {
      "bg": "basin",
@@ -2200,7 +2200,7 @@
       ]
      ],
      "shot": "Nadège Célestin alone in the empty graffiti grandstand at the Basin in golden light, her face lit by a phone held low, one hand over her mouth.",
-     "cap": "In Miami, Nadège watches on her phone, alone in the grandstand it should have filled."
+     "cap": "In Miami, Nadège watches on her phone, alone in the grandstand it should've filled."
     },
     {
      "kind": "phone",
@@ -2273,7 +2273,7 @@
        "say": [
         [
          "rafael",
-         "You beat my {son:nico} on a pier in St. Pete. Enjoy it. Nobody will remember."
+         "You beat Nico on a pier in St. Pete. Enjoy it. Nobody will remember."
         ]
        ]
       },
@@ -2284,7 +2284,7 @@
        "say": [
         [
          "rafael",
-         "My {son:nico} likes this pier. Maybe we move the whole thing here."
+         "Nico likes this pier. Maybe we move the whole thing here."
         ]
        ]
       }
@@ -2406,7 +2406,7 @@
        "say": [
         [
          "rafael",
-         "Ahead of my {son:nico}. On a pier. In St. Pete. Write it down nowhere."
+         "Ahead of Nico. On a pier. In St. Pete. Write it down nowhere."
         ]
        ]
       },
@@ -2462,7 +2462,7 @@
       ]
      ],
      "shot": "Nadège Célestin alone high in the empty graffiti grandstand in low golden light, reading glasses in one hand, wiping her eyes, two phones face down beside her.",
-     "cap": "The grandstand empties. Nadège stays up there alone, crying like nobody's watching."
+     "cap": "The grandstand empties. Nadège stays up there alone and cries."
     },
     {
      "bg": "basin",
@@ -2645,7 +2645,7 @@
        "say": [
         [
          "rafael",
-         "Good ride. My {son:nico} was better. Give your grandmother my regards."
+         "Good ride. Nico was better. Give your grandmother my regards."
         ]
        ]
       }
@@ -2664,7 +2664,7 @@
      "say": [
       [
        "chela",
-       "The window paid three to one. Eleven dollars. The elders want a recount."
+       "Eleven dollars from the domino table! For once I bet on you. Never again."
       ]
      ],
      "v": [
@@ -2770,7 +2770,7 @@
        "say": [
         [
          "rafael",
-         "You beat my {son:nico} on a privateer's budget. Enjoy it. Once."
+         "You beat Nico on a privateer's budget. Enjoy it. Once."
         ]
        ]
       },
@@ -2895,7 +2895,7 @@
      "say": [
       [
        "rafael",
-       "My {son:nico} learned this water at six. You learned it on a rental."
+       "Nico learned this water at six. You learned it on a rental."
       ]
      ],
      "v": [
@@ -2906,7 +2906,7 @@
        "say": [
         [
          "rafael",
-         "Behind everybody, ahead of my {son:nico}. We'll discuss it at home."
+         "Behind everybody, ahead of Nico. We'll discuss it at home."
         ]
        ]
       }
@@ -3093,7 +3093,7 @@
      "say": [
       [
        "nadege",
-       "Racing in this water, people on those steps. Whatever the sheet says, it happened."
+       "Racing here, people on those steps. Whatever the sheet says, it happened."
       ]
      ]
     },
@@ -3151,7 +3151,7 @@
     "pic": "keys",
     "lines": [
      "Her sister's guest room, a folding desk, two phones on the windowsill.",
-     "She's already pitching a harbour festival. She calls it 'when', not 'if'."
+     "She's already pitching a harbour festival. Every sentence about it starts with 'when'."
     ]
    }
   }
