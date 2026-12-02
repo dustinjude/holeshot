@@ -1,5 +1,5 @@
 //<core>
-// Course units: 260 units a second is a flat-out 84 mph.
+// Course units: 260 units a second (VMAX) reads 79.8 mph, the Sea-Doo 325 flat out with no parts on it.
 const DS=16, VMAX=260, MPH=79.8/VMAX, TAU=6.283185307, FRONT=10, BACK=6;
 const A0=150, TURN_MAX=1.6, GRIP=360, KLAT=12, ALIGN=1.4, IDLE=14, BRAKE=60, BRAKE_A=90, TRAIL_DT=.07, TRAIL_LIFE=2.4;
 // How far outside a turn buoy's centre a rival aims (see aiDrive). It binds where the buoy stands inside the lane or close

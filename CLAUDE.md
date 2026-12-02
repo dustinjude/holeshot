@@ -30,6 +30,8 @@ checked and what you couldn't check.
 - `npm run test:photo`: plays the city with photographs in headless Chrome against a stand-in server with placeholder
   pictures: which picture each place, hour and mood shows, the fallbacks, the Photos/Drawn switch, the offline cache.
 - `node tools/chase.mjs [site]`: runs from the law in Node, for tuning the `CHASE_` constants in core.js.
+- `node tools/auto.mjs`: plays city seasons over real sim races to measure Auto difficulty (`AUTO_AIM` in shell.js): wins,
+  blowouts and where the pace settles, against the rule it replaced. `--table tests/scratch/auto-table.json` keeps the slow part.
 - `npm run model -- <file.glb> <name>`: shrink a 3D model into `models/<name>/` (see Models).
 
 ## Layout
@@ -324,6 +326,9 @@ These are free play, and what the city's race weekends, open race and drag runs 
   the player's ski carries a setup (on the drag strip the rival gets the same one), so the rivals and patrols on a course,
   `tools/sim.mjs` and `tools/chase.mjs` are not touched by it.
 - Difficulty is a pace from 0 to 1; Easy, Medium, Hard and Pro sit on it. Pro is the default and is meant to be hard.
+  Auto, which the city always races on, moves after every race by the gap to the winner in seconds (`autoAdjust`), aiming for
+  `AUTO_AIM` (1.2 s) behind on average, with half steps above Hard. In the model of tools/auto.mjs it wins about half its races
+  and halves the 8 s defeats of the old place-based rule; the number is a guess until Dustin has raced on it.
 
 ## Racers
 
@@ -415,7 +420,8 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
 - Saved data goes through `store`/`load` (try/catch around localStorage). When a saved shape changes, change its key
   (`tour12` to `tour13`, `o17.q` to `o18.q`) rather than migrating.
 - Speeds are game units; `MPH` converts for display. Top speeds were brought down 5% earlier because 91 mph looked
-  unrealistic: keep them believable.
+  unrealistic: keep them believable. Dustin's number (Dec 2 2026): Stock class skis go up to 85 mph. The game reads 77 to 82 for a
+  full Stock-class build flat out and 83 to 88 at full flow, so the readout was left alone (docs/race-audit/P16.md).
 - Built skis, riders and liveries are original designs. Real liveries come only from models Dustin supplies.
 - Write comments as plain sentences about what the code does and why.
 
