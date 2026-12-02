@@ -296,8 +296,8 @@ const CITY=window.CITY={
 //@people
 //@love
 //@road
-//@race (K5)
-//@rivals (K5)
+//@race
+//@rivals
 //@money
 //@law
 //@fame

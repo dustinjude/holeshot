@@ -113,7 +113,10 @@ async function choose(page, re) {
   if (i < 0) throw new Error(`no choice ${re} in "${s.title}": ${s.labels.join(' | ')}`);
   await tap(page, `#sheet [data-ch="${i}"]`);
 }
-async function closeAll(page, max = 12) { for (let i = 0; i < max && await sheet(page); i++) await choose(page); }
+// Closing scenes takes the first choice, except an optional ride (race.js's ride, dawn and practice seams), which would
+// hand the page to the racing: the skip beside it is taken instead.
+const NORIDE = /^(?!Ride it$|Ride the dawn lap$|Ride a lap$)/;
+async function closeAll(page, max = 12) { for (let i = 0; i < max && await sheet(page); i++) await choose(page, NORIDE); }
 // A button on the story's screen by its name (aria-label or text).
 async function hit(page, re) {
   // marked first, then clicked as a person would, so the click lands on exactly the button found

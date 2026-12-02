@@ -112,3 +112,23 @@ The coordinator's standing rule (Dec 1): any town may go up to 230 on request. R
 | K5 `race.js` | **A ride's win/lose branches** (Pattaya review): a choice with `fx.ride` and `win`/`lose` (no `odds`) takes its branch, `then` panels included, from the ride's report: a duel's `win`. A quit or forfeited duel takes the lose branch. Today FX.ride calls HOOK.ride with no callback, so K5 must supply it. |
 | K6 `law.js` / R2 | A `runs.json` row's `livery` is passed to `HS.open` as that run's livery (the flash-forward payoff on the matte-black prologue ski); `perleg` caps that row per leg inside `rules.runs.leg`. |
 | K7 `epi.js` | **Noche Buena plays as written by C14b:** `endings.noche` entries in file order; a `var` group plays its first passing member by `pri` (the last has no `when`); an entry without `var` plays if its `when` holds; everyone's epi cards come after the opening group `tr_noche_open` and before Hap's ashes, plate and last panel. `endings.next`: the first text whose `when` holds is sent. `endings.wait` choices walk/turn/alone and `endings.alone` as agreed (WRITING.md). When `tr_side_default` is set the engine sets the side to `boyd`. |
+
+## 4. Defaults the K5 builder chose (Dec 2 2026), until Dustin or the writers say otherwise
+
+1. A queued story edge with no `until` lasts one moto; an impound lasts the leg.
+2. Edge axes: tiredness on top speed; the holder on the launch; hangover, banged up, a rental, a matched setup, a dawn ride, rough-water skill and the Havasu wind on turning.
+3. Rough water is judged by the condition's name (break, maestrale, storm, norwester, pm, surf), otherwise by the course's own chop.
+4. The DNF band means out of the last points moto (retired or crashed) or never started. A forfeited moto 2 is scored by place.
+5. Purse: nothing for a DNF; Cayman's island table for a top three; $500 for each moto won; the season and Desert Crown prizes are added at R9.
+6. The kiss for luck is from the person in town with the highest spark who passes the kiss gate. `luckk` is recorded only on a ♥ choice. In a restraint town (Doha) it is a hand on the shoulder and records nothing.
+7. Champagne is offered to up to two people (someone with a claim, or spark 30 or more; never a rival or anyone under 25). Everyone else with a claim gets jealousy +8.
+8. The press scrum's built-in choices: keep it about racing, call out a rival (grudge +10, followers +800), or walk.
+9. Rival aggression: +0.2 at grudge 60, none at respect 60. Starting records are the GDD's.
+10. Conditions: `dab_offshore` makes R4's moto 1 offshore; `gyr_push` makes R6's moto 2 the storm; `mia_vote_fail` moves R8 to St. Pete. Pattaya's surf and Cayman's norwester are not wired: no pack sets a flag for them.
+11. After a hard crash the med tent plays at the end of Sunday afternoon, and the evening resolution slot is left free.
+12. Post beats: one plays at once on a standard weekend and the rest are queued; Havasu plays up to three, all before the End of the Dock.
+13. Ride, dawn and Cayman practice laps are optional, with "ride" as the first button.
+14. `WHEN.crown` now reads `res.crownw`; `res.R9.crown` is the Crown table that `crownp` reads.
+
+Not built in K5: the Sunday-night call round for remote race lines, protests and tech teardowns, Northwake team orders.
+K7's builder was cut off by the usage limit before reporting its defaults; they are still to be read out of create.js, open.js and epi.js.
