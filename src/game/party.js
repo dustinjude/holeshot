@@ -27,7 +27,8 @@ function celeStep(dt){
 
 // the ceremony: the top three on a podium, trophies, champagne and confetti, then on to whatever comes next
 function startCeremony(o){
-  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null;
+  // building the podium compiles shaders and loads meshes, which is not a fair sample for the quality governor
+  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null; calmT=1;
   el.result.hidden=true; el.start.hidden=true; el.pause.hidden=true;
   el.cerEyebrow.textContent=o.eyebrow; el.cerTitle.textContent=o.title; el.cerList.textContent='';
   o.rows.forEach((r,i)=>{

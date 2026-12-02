@@ -764,9 +764,11 @@ const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
   ['aids','Rider aids',[['on','On'],['off','Off']]],
-  ['sound','Sound',[['off','Off'],['on','On']]]];
+  ['sound','Sound',[['off','Off'],['on','On']]],
+  ['pic','Picture',[['auto','Auto'],['sharp','Sharp']]]];
 // Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on'};
+// Picture on Auto lets the quality governor (govern) lower the resolution on a device that cannot keep up; Sharp keeps the top level.
+const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on',pic:'auto'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
 // The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
@@ -793,6 +795,12 @@ let splits=[],cpT=[],lastLap=0,rec=null,gapH=[];
 let stat={vmax:0,clean:0,turns:0,off:0,rough:0};
 let camX=0,camY=0,camA=0,zoom=.6,shake=0,gapT=0,tagA=null,tagB=null,idleS=0,revShown=-1,flowShown=-1,SK=1;
 let QUAL=2,slowT=0,ftAvg=.016,calmT=1,acc=0,padL=false,padR=false,bothT=0,lastSide=0;
+// The quality governor (govern) tries each step down as an experiment. It compares the median of Q_N frame intervals before the
+// step with the median of Q_N after it, and keeps the step only if frames came at least 10% faster (after <= Q_GAIN of before).
+// A step that did not help means the limit is a frame cap (iOS Low Power Mode, heat throttling) or the processor, not pixels, so
+// the level goes back up and no step down is tried for Q_HOLD seconds. qRing holds the recent intervals and qProbe the step on trial.
+const Q_N=60, Q_GAIN=.9, Q_HOLD=60;
+let qRing=[],qProbe=null,qHold=0;
 const V={ox:0,oy:0,c:1,s:0,rot:0};
 const keys={left:false,right:false,lift:false}, ptrs=new Map(), inp={steer:0,dig:true,brk:0};
 let stick=null;
@@ -4419,7 +4427,8 @@ function celeStep(dt){
 
 // the ceremony: the top three on a podium, trophies, champagne and confetti, then on to whatever comes next
 function startCeremony(o){
-  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null;
+  // building the podium compiles shaders and loads meshes, which is not a fair sample for the quality governor
+  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null; calmT=1;
   el.result.hidden=true; el.start.hidden=true; el.pause.hidden=true;
   el.cerEyebrow.textContent=o.eyebrow; el.cerTitle.textContent=o.title; el.cerList.textContent='';
   o.rows.forEach((r,i)=>{
@@ -4485,6 +4494,7 @@ function podium2D(){
 function resize(){
   // level 3 draws at the screen's full pixel density (3 on recent iPhones); a device that cannot hold the frame rate steps down
   DPR=Math.min(QUAL>2?3:QUAL>1?2:QUAL?1.5:G.on?1:1.1,window.devicePixelRatio||1);
+  {const q=document.querySelectorAll('.qnow'), s='Drawing at '+(Math.round(DPR*10)/10)+'x now'; for(let i=0;i<q.length;i++) set(q[i],s);}
   W=cv.clientWidth||window.innerWidth||390; H=cv.clientHeight||window.innerHeight||700;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
   const r=el.hud.getBoundingClientRect(); hudBottom=(r&&r.bottom>20?r.bottom:98)-16;
@@ -4566,6 +4576,8 @@ function setOpt(k,v){
   else store('o8.'+k,v);
   if(k==='ctrl'){stick=null; ptrs.clear();}
   if(k==='sound'&&v==='on'){audioInit(); audioWake();}
+  // Sharp goes to the top level at once; back on Auto, the level found today (or the top one) is tried again from a fresh start.
+  if(k==='pic'){qReset(); QUAL=qLoad(); resize();}
   syncOpts();
 }
 function buildOpts(box,pre){
@@ -4582,6 +4594,8 @@ function buildOpts(box,pre){
     row.append(lab,seg);
     // a phone on silent mutes the page's sound whatever this says
     if(o[0]==='sound'){const n=document.createElement('div'); n.className='fine'; n.textContent='Silent mode on the phone mutes it'; row.appendChild(n);}
+    // the pixel density the race is drawn at now, kept up to date by resize()
+    if(o[0]==='pic'){const n=document.createElement('div'); n.className='fine qnow'; row.appendChild(n);}
     box.appendChild(row);
   }
 }
@@ -4752,23 +4766,54 @@ function blip(freq,dur,type,vol){
 // the white flag: two short high notes 150 ms apart
 function whiteFlag(){blip(990,.1,'square',.1); setTimeout(()=>blip(990,.1,'square',.1),150);}
 
+// ---------- the picture quality governor ----------
+// The local day number, so a level the governor settled on is used only on the day it was found.
+function qDay(){const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);}
+function qMed(a){const b=a.slice().sort((x,y)=>x-y); return b[b.length>>1];}
+// The top level is 3 in 3D (the screen's full pixel density) and 2 on the flat view.
+function qTop(){return G.on?3:2;}
+// A level the governor kept is saved with its day (o18.q in 3D, o18.q2 on the flat view), so one slow day, or a phone stuck by an
+// older version (o17.q, o8.q), does not keep the picture soft for good. On Sharp, or with nothing saved today, it is the top level.
+function qLoad(){
+  const top=qTop(), v=String(load(G.on?'o18.q':'o18.q2')||'').split(','), q=parseInt(v[0],10);
+  return opt.pic!=='sharp'&&+v[1]===qDay()&&q>=0&&q<=top?q:top;
+}
+function qSave(){store(G.on?'o18.q':'o18.q2',QUAL+','+qDay());}
+// forgets any step on trial and the frames seen so far, and waits a moment before sampling again
+function qReset(){qRing=[]; qProbe=null; qHold=0; slowT=0; ftAvg=.016; calmT=Math.max(calmT,.7);}
+// Called once a frame with raw, the frame's time as the race uses it (at most .1 s), and gap, the time since the last frame (at
+// most 5 s), which the trial compares: raw would hide whether a step down helped a device slower than ten frames a second, and
+// one long gap, such as a page coming back from the background, cannot move a median. It never steps up on its own, in a race
+// or out of one: a level is only raised to undo its own step down that did not help.
+function govern(raw,gap){
+  // No samples while skis are being painted: handing a finished ski to the screen can cost a frame, which says nothing about the device.
+  if(G.skinBusy) calmT=Math.max(calmT,.5);
+  if(paused||opt.pic==='sharp') return;
+  if(qHold>0) qHold-=raw;
+  if(calmT>0){calmT-=raw; return;}               // a course that has just loaded is still painting its tiles: not a fair sample
+  qRing.push(gap); if(qRing.length>Q_N) qRing.shift();
+  if(qProbe){
+    // a step on trial is judged once Q_N frames have been seen at the lower level
+    if(qRing.length<Q_N) return;
+    if(qMed(qRing)>qProbe.med*Q_GAIN){QUAL=qProbe.from; qHold=Q_HOLD; calmT=.7; resize();}
+    else qSave();
+    qProbe=null; qRing=[]; slowT=0; ftAvg=.016;
+    return;
+  }
+  ftAvg+=(raw-ftAvg)*.05;
+  if(QUAL<1||qHold>0){slowT=0; return;}
+  slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
+  if(slowT>1.1){qProbe={from:QUAL,med:qMed(qRing)}; qRing=[]; QUAL--; slowT=0; ftAvg=.016; calmT=.7; resize();}
+}
+
 // ---------- loop and listeners ----------
 let last=0;
 function frame(ts){
   if(window.CITYON){last=ts; requestAnimationFrame(frame); return;}          // nothing runs or draws while the city is on screen
-  const raw=Math.min(.1,(ts-last)/1000||.016); last=ts;
-  // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time. This is watched
-  // from the setup screen on, so the picture has usually settled before the first race, and the answer is remembered.
-  // Nor while skis are being painted: handing a finished ski to the screen can cost a frame, which says nothing about the device.
-  if(G.skinBusy) calmT=Math.max(calmT,.5);
-  if(QUAL>0&&!paused){
-    if(calmT>0) calmT-=raw;                      // a course that has just loaded is still painting its tiles: not a fair sample
-    else{
-      ftAvg+=(raw-ftAvg)*.05;
-      slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
-      if(slowT>1.1){QUAL--; slowT=0; ftAvg=.016; calmT=.7; store(G.on?'o17.q':'o8.q',QUAL); resize();}
-    }
-  }
+  const dt=(ts-last)/1000, raw=Math.min(.1,dt||.016); last=ts;
+  // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time, if a step helps.
+  // This is watched from the setup screen on, so the picture has usually settled before the first race.
+  govern(raw,Math.min(5,dt||.016));
   if(!paused){
     // the race always advances in the same small steps, so the ski handles the same at any frame rate
     acc+=raw; let n=0;
@@ -5069,7 +5114,7 @@ document.body.classList.toggle('drag',gmode==='drag'); newLadder();
 if(gmode==='tour'&&tourLive()){sel.r=tour.r; sel.c=tour.c;}
 buildOpts(el.optsMore,'m'); buildOpts(el.optsPause,'p');
 resAction=startCountdown;
-G.on=g3Init(); gcv.hidden=!G.on; if(G.on) g3Models(); QUAL=G.on?pick('o17.q',4,3):pick('o8.q',3,2);
+G.on=g3Init(); gcv.hidden=!G.on; if(G.on) g3Models(); QUAL=qLoad();
 if(!G.on) buildSprites();
 resize(); stage(); refreshSetup(); resize();
 requestAnimationFrame(frame);

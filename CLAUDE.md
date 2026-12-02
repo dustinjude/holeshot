@@ -336,7 +336,7 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   the model. The player's ski paints at 1024 px, rivals at 512, one job at a time through `g3Work`. The heavy work
   (`skinPrep`, `skinPaint`, `skinRecolour`) runs in a Web Worker built from those same functions (`SKIN_SRC`,
   `skinCall`), so they must stay self-contained: no `mk`, `T3`, `G` or DOM inside them. Without workers it runs inline.
-  The frame-rate governor in `frame()` doesn't sample while `G.skinBusy`, so painting can't lower the saved quality.
+  The quality governor (`govern`, called from `frame()`) doesn't sample while `G.skinBusy`, so painting can't lower the saved quality.
 - `MODELS` (fused ski-and-rider models, no skeleton, rider can't move) is empty now. `models/vanjae-116/` (his real
   #116 ski) and `models/green-black/` are kept and still ship; `{0:'models/vanjae-116/',2:'models/green-black/'}`
   brings them back.
@@ -375,9 +375,14 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   while someone else is serving that folder. For more, build with `node build.mjs --test`, which exposes `window.__hs`
   (`state()`, `auto()`, `run(seconds)`).
 - Headless Chrome renders with software WebGL. Its frame rate says nothing about a phone, and the auto quality
-  drops to its lowest there. For performance, ask Dustin for a screen recording from his phone. His last one held
+  drops there. For performance, ask Dustin for a screen recording from his phone. His last one held
   60 frames a second, the most a screen recording captures, at the old 2x pixel cap; the 3x top level
-  (`QUAL` 3, saved as `o17.q`) is not yet confirmed on his phone.
+  (`QUAL` 3) is not yet confirmed on his phone. The Picture row (More, Pause) shows the pixel density the race is drawn at.
+- The quality governor (`govern` in shell.js) treats each step down as a trial: it keeps the step only if the median of 60
+  frame intervals after it is at least 10% faster than before (`Q_N`, `Q_GAIN`), and otherwise goes back up and tries no
+  step down for 60 s (`Q_HOLD`), since the limit is then a frame cap (iOS Low Power Mode, heat) or the processor, not pixels.
+  It never steps up on its own. A kept level is saved as `level,day` (`o18.q` in 3D, `o18.q2` on the flat view) and used
+  only on that day, so each device settles again once a day. Picture: Sharp (`o8.pic`) pins the top level.
 - Check phone sizes: 440x956 at 3x (his phone) and 390x780. Nothing may scroll sideways.
 - For screenshots of the city with its real fonts in a sandbox without Google Fonts, `tests/scratch/` (git-ignored) has
   scripts that serve Bungee and Archivo from local copies.
@@ -396,7 +401,7 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
 ## Conventions
 
 - Saved data goes through `store`/`load` (try/catch around localStorage). When a saved shape changes, change its key
-  (`tour12` to `tour13`, `o9.q` to `o17.q`) rather than migrating.
+  (`tour12` to `tour13`, `o17.q` to `o18.q`) rather than migrating.
 - Speeds are game units; `MPH` converts for display. Top speeds were brought down 5% earlier because 91 mph looked
   unrealistic: keep them believable.
 - Built skis, riders and liveries are original designs. Real liveries come only from models Dustin supplies.
