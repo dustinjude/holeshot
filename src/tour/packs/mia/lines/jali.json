@@ -3,7 +3,7 @@
   "-1": {
    "up": [
     "Oh. You. I'm working. That's all.",
-    "Good set tonight. Not for you, though.",
+    "Good set last night. Not for you, though.",
     "I'm in a good mood. Don't spend it."
    ],
    "flat": [
@@ -17,9 +17,19 @@
     "Please just let me pack the decks."
    ],
    "cold": [
-    "You sold the engine. I heard it in a lobby.",
+    {
+     "x": "You sold the engine. I heard it in a lobby.",
+     "when": {
+      "flag": "mia_jali_release"
+     }
+    },
     "I don't owe you a conversation.",
-    "Walk on. The track's not yours anymore."
+    {
+     "x": "Walk on. You signed your part away.",
+     "when": {
+      "flag": "mia_jali_release"
+     }
+    }
    ]
   },
   "0": {
@@ -34,7 +44,12 @@
    "flat": [
     "Listen. No, really. Hear that? Somebody's pump is going.",
     "Hi. I'm recording. Talk quietly or talk interesting.",
-    "Good morning. It's sunset, I know. Good morning."
+    {
+     "x": "Good morning. It's sunset, I know. Good morning.",
+     "when": {
+      "slot": "e"
+     }
+    }
    ],
    "down": [
     "Long night. My ears are ringing. Say it slow.",
@@ -61,7 +76,10 @@
     "You again. Good. I need ears that don't flatter me.",
     {
      "x": "The roof's quiet till eight. Sit on the decks with me.",
-     "at": "tower"
+     "at": "tower",
+     "when": {
+      "slot": "e"
+     }
     }
    ],
    "down": [
@@ -78,7 +96,12 @@
   "2": {
    "up": [
     "You! Listen. I fixed the drop. I fixed it at four a.m.",
-    "Hey, you. Breakfast? It's eight at night. Breakfast.",
+    {
+     "x": "Hey, you. Breakfast? It's evening. Breakfast.",
+     "when": {
+      "slot": "e"
+     }
+    },
     "There's my favourite noise.",
     {
      "x": "You came to the roof. Stand by the decks. Best sound up here.",
@@ -107,7 +130,16 @@
   },
   "3": {
    "up": [
-    "There you are. The best sound I know is you walking in.",
+    {
+     "x": "There you are. The best sound I know is you walking in.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
     "Hey, engine. Hey, you. Same thing, really.",
     "You! I wrote eight bars about your laugh. Don't ask.",
     "Morning. Sunset. Whatever. Hi, you.",
@@ -118,7 +150,17 @@
    ],
    "flat": [
     "Hey. Come here. Listen with me.",
-    "Sit close. The roof's too loud for anything but close.",
+    {
+     "x": "Sit close. The roof's too loud for anything but close.",
+     "at": "tower",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
     "You look tired. Good tired?",
     "I kept the good headphones for you.",
     {
@@ -127,7 +169,16 @@
     }
    ],
    "down": [
-    "Hold the other ear. I don't want to hear this alone.",
+    {
+     "x": "Hold the other ear. I don't want to hear this alone.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
     "Bad day. Play me anything but my own stuff.",
     "Stay. Just the hum of the bay. That's enough."
    ],
@@ -375,7 +426,7 @@
     "Next time. Call me. I'm awake. Obviously."
    ],
    "dnf": [
-    "I heard the stream go quiet. Text me one word.",
+    "I heard the stream go quiet. Say something. Anything.",
     "Tell me you're okay. I'm not playing anything till you do."
    ],
    "crash": [
@@ -516,7 +567,7 @@
        "flat"
       ]
      ],
-     "shot": "Jali Ramdeen crouched beside a ski on its stand in Bay 7 at night, headphones on, holding the recorder close to the engine bay.",
+     "shot": "Jali Ramdeen close in Bay 7 at night, eyes shut, headphones on, the recorder held low toward an idling engine out of frame.",
      "say": [
       [
        "jali",
@@ -1091,7 +1142,10 @@
      },
      "r": "Jali points at you from the decks. Two hundred people turn to look."
     }
-   ]
+   ],
+   "vgate": {
+    "seen": "jali_offer"
+   }
   },
   {
    "id": "jali_lights",
@@ -1123,6 +1177,12 @@
         "noflag": "mia_jali_sold"
        },
        "cap": "Jali's last set of the season. Second Buoy still isn't out anywhere."
+      },
+      {
+       "when": {
+        "flag": "mia_jali_backed"
+       },
+       "cap": "The tower's ad plays in the lifts. Jali's track, a stranger's engine, another name."
       }
      ]
     },
@@ -1178,7 +1238,10 @@
      },
      "r": "\"Bring the engine.\""
     }
-   ]
+   ],
+   "vgate": {
+    "seen": "jali_offer"
+   }
   }
  ],
  "dates": [
@@ -1268,9 +1331,8 @@
    "plan": "fishhouse",
    "when": {
     "leg": [
-     "L4",
-     "L7",
-     "R8"
+     "L2",
+     "L4"
     ]
    },
    "limit": "kiss",
@@ -1285,7 +1347,7 @@
       ]
      ],
      "shot": "Jali Ramdeen at an outdoor table by a river yard gate at night, iridescent jacket, a plate of fried fish, freighters lit across the water.",
-     "cap": "Dinner at six. Jali's on the roof at nine. This is lunch, Jali says."
+     "cap": "Dinner at six, already dark. Jali's on the roof at nine. This is lunch, Jali says."
     },
     {
      "bg": "riveryard",
@@ -1317,7 +1379,7 @@
      "say": [
       [
        "jali",
-       "I've never had dinner with someone at dinnertime. This is very strange. I like it."
+       "I never eat at dinnertime. I'm asleep or on a roof. This is strange. I like it."
       ]
      ]
     }
@@ -1606,7 +1668,7 @@
      "say": [
       [
        "jali",
-       "It's four here and I'm wide awake. Perfect timing, for once. Talk."
+       "It's afternoon here, so I'm barely awake. Perfect timing. Talk."
       ]
      ]
     }
@@ -1736,7 +1798,7 @@
     "slot": "n"
    },
    "bid": true,
-   "text": "4:12 a.m. Can't sleep. The bay's doing that hum. Are you up?",
+   "text": "Can't sleep. Well, I never sleep. The bay's doing that hum. Are you up?",
    "opts": [
     {
      "t": "\"I am now.\"",
@@ -1781,7 +1843,10 @@
   {
    "id": "jali_t_release",
    "when": {
-    "flag": "mia_jali_release"
+    "flag": [
+     "mia_jali_release",
+     "mia_jali_sold"
+    ]
    },
    "text": "Heard your engine in the tower lift today. Somebody else's name on it. Okay.",
    "opts": [
@@ -2098,7 +2163,7 @@
     "say": [
      [
       "jali",
-      "One kiss, adrenaline. Fine. I've heard that song. Don't play it twice."
+      "A moment. Fine. One bad bar doesn't ruin a song. Two would."
      ]
     ]
    }
@@ -2152,7 +2217,7 @@
    "when": {
     "flag": "mia_jali_kept"
    },
-   "x": "Second Buoy came out under Jali's own name. Then a second. A label called. Jali said no.",
+   "x": "Second Buoy came out under Jali's own name. Then a second record, same name on it.",
    "card": {
     "pic": "headphones",
     "lines": [
@@ -2192,7 +2257,10 @@
   },
   {
    "when": {
-    "flag": "mia_jali_release"
+    "flag": [
+     "mia_jali_release",
+     "mia_jali_sold"
+    ]
    },
    "x": "Jali still plays the roof at The Thirty-Ninth. Never that track. Never to you.",
    "card": {

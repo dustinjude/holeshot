@@ -25,7 +25,7 @@
   "0": {
    "up": [
     "Hi! You're the one landing on the left shoulder. Every time.",
-    "Morning. Good lap. Bad landing.",
+    "Hi. Good lap. Bad landing.",
     {
      "x": "Racer. Sit if you're hurting. Stand if you're lying about it.",
      "at": "basin"
@@ -37,7 +37,7 @@
     "I'm Renata. I fix people. Mostly racers. Sometimes tourists."
    ],
    "down": [
-    "Long day at the resort. Talk slowly.",
+    "Long week at the resort. Talk slowly.",
     "I've had four sunburns and a sprain since breakfast. Hi.",
     "Hey. I'm a bit flat. It'll pass."
    ],
@@ -88,7 +88,10 @@
     "You look tired in the good way. Ride well?",
     {
      "x": "Morning. I saved you the stool by the window.",
-     "at": "window"
+     "at": "window",
+     "when": {
+      "slot": "m"
+     }
     }
    ],
    "down": [
@@ -105,7 +108,7 @@
   "3": {
    "up": [
     "There you are. Come here. All in one piece?",
-    "Hey, you. I've been watching the gate all morning.",
+    "Hey, you. I've been watching the gate all day.",
     "You! Look at you. Good. Good.",
     "Hi. I like your face when it's not hurting.",
     {
@@ -115,7 +118,16 @@
    ],
    "flat": [
     "Hey. Sit with me. Nothing's wrong. I just want you here.",
-    "Hi. Let me look at you. Not as a physio.",
+    {
+     "x": "Hi. Let me look at you. Not as a physio.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
     "Breathe. Good. Again. Now tell me your week.",
     "There you are. Tell me your day. All of it.",
     {
@@ -124,7 +136,16 @@
     }
    ],
    "down": [
-    "Hold my hand a minute. That's all.",
+    {
+     "x": "Hold my hand a minute. That's all.",
+     "when": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
     "Rough day. Stay till I've packed up.",
     "I'm tired. You're the only easy thing."
    ],
@@ -588,7 +609,7 @@
    "wd": 3,
    "slot": "a",
    "at": "dock",
-   "label": "Renata at Haulover after a shift",
+   "label": "Renata at Haulover on a day off",
    "title": "Why I left",
    "when": {
     "seen": "dalia_more",
@@ -703,7 +724,7 @@
    "scene": [
     {
      "bg": "window",
-     "light": "night",
+     "light": "day",
      "who": [
       [
        "dalia",
@@ -713,12 +734,12 @@
      "wear": {
       "dalia": "night"
      },
-     "shot": "Renata Serrano at the shuttered coffee window in the evening, rust linen shirt, a folded letter of blurred print in one hand, one colada left.",
+     "shot": "Renata Serrano at the coffee window in early evening sun, rust linen shirt, a folded letter of blurred print in one hand, one colada left.",
      "cap": "A road team wants Renata. Head of performance. October. Ten months a year away."
     },
     {
      "bg": "window",
-     "light": "night",
+     "light": "day",
      "who": [
       [
        "dalia",
@@ -728,7 +749,7 @@
      "wear": {
       "dalia": "night"
      },
-     "shot": "Renata Serrano laughing at the domino table in the evening, shaking the letter at the sky, half delighted, half scared.",
+     "shot": "Renata Serrano laughing at the domino table in the early evening, shaking the letter at the sky, half delighted, half scared.",
      "say": [
       [
        "dalia",
@@ -738,7 +759,7 @@
     },
     {
      "bg": "window",
-     "light": "night",
+     "light": "day",
      "who": [
       [
        "dalia",
@@ -748,7 +769,7 @@
      "wear": {
       "dalia": "night"
      },
-     "shot": "Renata Serrano sitting at the domino table in the evening, the letter face down under one hand, looking at the camera, steady.",
+     "shot": "Renata Serrano sitting at the domino table in the early evening, the letter face down under one hand, looking at the camera, steady.",
      "say": [
       [
        "dalia",
@@ -872,7 +893,7 @@
      "say": [
       [
        "dalia",
-       "I'm taking the Basin's medical room in the spring. If the vote lets us have spring."
+       "I'm taking the Basin's medical room. Whatever the vote did, racers need one."
       ]
      ]
     }
@@ -919,7 +940,10 @@
      },
      "r": "Renata hugs you hard enough to check your ribs. Habit."
     }
-   ]
+   ],
+   "vgate": {
+    "seen": "dalia_offer"
+   }
   },
   {
    "id": "dalia_answer_h",
@@ -948,7 +972,7 @@
      "say": [
       [
        "dalia",
-       "I asked them for both. One season, not ten. Home every August. They said yes."
+       "I asked them for both. One year, not ten. Home every August. They said yes."
       ]
      ]
     },
@@ -989,7 +1013,10 @@
       "flag": "mia_dalia_both"
      }
     }
-   ]
+   ],
+   "vgate": {
+    "seen": "dalia_offer"
+   }
   },
   {
    "id": "dalia_answer",
@@ -1010,8 +1037,8 @@
        "flat"
       ]
      ],
-     "shot": "Renata Serrano taping a wrist on the treatment table under the grandstand in the morning, green storm light over the basin, the cooler packed.",
-     "cap": "Renata tapes your wrist one more time. October is in three weeks."
+     "shot": "Renata Serrano winding a roll of white tape back onto one wrist under the grandstand in the morning, green storm light over the basin, cooler packed.",
+     "cap": "Renata packs the tape for the last time here. October is in three weeks."
     },
     {
      "bg": "basin",
@@ -1022,7 +1049,7 @@
        "up"
       ]
      ],
-     "shot": "Renata Serrano patting the tape smooth and looking up toward the camera in the morning, a wide brave smile, wind lifting the hair.",
+     "shot": "Renata Serrano by the folded table in the morning, looking up toward the camera with a wide brave smile, wind lifting the hair.",
      "say": [
       [
        "dalia",
@@ -1049,7 +1076,10 @@
      },
      "r": "\"Bring the left shoulder. I miss it already.\""
     }
-   ]
+   ],
+   "vgate": {
+    "seen": "dalia_offer"
+   }
   },
   {
    "id": "dalia_ice",
@@ -1162,7 +1192,7 @@
      "say": [
       [
        "dalia",
-       "That man had a new hip in the spring. Look at him go. I could cry."
+       "That man had a new hip in the spring. Look at that stride. That's my whole job."
       ]
      ]
     },
@@ -1178,7 +1208,7 @@
      "wear": {
       "dalia": "off"
      },
-     "shot": "Renata Serrano under a shade tree on the pavement in the morning, sunlight through leaves, looking straight at the camera with a soft smile.",
+     "shot": "Renata Serrano sitting on a low coral-rock wall in the morning, a colada in hand, looking straight at the camera with a soft smile.",
      "say": [
       [
        "dalia",
@@ -1261,7 +1291,7 @@
      "say": [
       [
        "dalia",
-       "Both hands! Look at you! You landed square! I'm going to cry on a ski."
+       "Both hands! Look at you! You landed square! I'm so proud I could fall off."
       ]
      ]
     }
@@ -1327,7 +1357,7 @@
    "scene": [
     {
      "bg": "riveryard",
-     "light": "night",
+     "light": "day",
      "who": [
       [
        "dalia",
@@ -1337,12 +1367,12 @@
      "wear": {
       "dalia": "night"
      },
-     "shot": "Renata Serrano at an outdoor table by a river yard gate at night, rust linen shirt, gold leaf earrings, freighters loading across the water.",
-     "cap": "The fish house. Renata ordered for both of you before you sat down. Correctly."
+     "shot": "Renata Serrano at an outdoor table by a river yard gate in the early evening, rust linen shirt, gold leaf earrings, freighters loading across the water.",
+     "cap": "The fish house, the sun still up. Renata ordered for both of you. Correctly."
     },
     {
      "bg": "riveryard",
-     "light": "night",
+     "light": "day",
      "who": [
       [
        "dalia",
@@ -1352,17 +1382,17 @@
      "wear": {
       "dalia": "night"
      },
-     "shot": "Renata Serrano watching a crane swing over a freighter across the river at night, chin on one hand, thoughtful, the table lamp warm.",
+     "shot": "Renata Serrano watching a crane swing over a freighter across the river in the early evening, chin on one hand, thoughtful, the table lamp warm.",
      "say": [
       [
        "dalia",
-       "Six years on buses across Europe. I never once ate at dinnertime. Look at us."
+       "Six years on buses across Europe. Dinner was rice cakes in a car park. Look at us."
       ]
      ]
     },
     {
      "bg": "riveryard",
-     "light": "night",
+     "light": "day",
      "who": [
       [
        "dalia",
@@ -1372,7 +1402,7 @@
      "wear": {
       "dalia": "night"
      },
-     "shot": "Renata Serrano close across the outdoor table at night, both hands flat on the table, steady eyes on the camera, a small smile.",
+     "shot": "Renata Serrano close across the outdoor table in the early evening, both hands flat on the table, steady eyes on the camera, a small smile.",
      "say": [
       [
        "dalia",
@@ -1382,7 +1412,7 @@
     },
     {
      "bg": "riveryard",
-     "light": "night",
+     "light": "day",
      "who": [
       [
        "dalia",
@@ -1392,7 +1422,7 @@
      "wear": {
       "dalia": "night"
      },
-     "shot": "Renata Serrano standing at the river yard gate at night, car keys in one hand, laughing, waiting for an answer.",
+     "shot": "Renata Serrano standing at the river yard gate in the early evening, car keys in one hand, laughing, waiting for an answer.",
      "say": [
       [
        "dalia",
@@ -1635,7 +1665,7 @@
      "say": [
       [
        "dalia",
-       "You landed square all weekend. I watched every one. I'm very proud."
+       "I watched every lap. How's the body? Tell me the true version."
       ]
      ],
      "v": [
@@ -1646,7 +1676,7 @@
        "say": [
         [
          "dalia",
-         "I signed with the road team today. You landed square all weekend. Both good."
+         "I signed with the road team today. Now: how's the body? Honestly."
         ]
        ]
       }
@@ -1655,7 +1685,7 @@
    ],
    "ch": [
     {
-     "t": "\"You taught me.\"",
+     "t": "\"Body's good. You taught me.\"",
      "tone": "honest",
      "fx": {
       "b": 3,
@@ -1702,7 +1732,7 @@
     "slot": "n"
    },
    "bid": true,
-   "text": "It's eleven. You told me bed by eleven. I'm in bed. Are you?",
+   "text": "Bed by eleven. I said it, you nodded. I'll ask tomorrow. Goodnight.",
    "opts": [
     {
      "t": "\"Lights out. Night, Renata.\"",
@@ -2032,7 +2062,7 @@
     "say": [
      [
       "dalia",
-      "One kiss. Adrenaline. I've seen adrenaline do worse. Once. Okay."
+      "One kiss, in the heat of it. I've seen worse calls on my table. Once."
      ]
     ]
    }

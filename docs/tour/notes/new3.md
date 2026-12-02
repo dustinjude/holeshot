@@ -13,7 +13,7 @@ existing flag is set or cleared, no new places, sets, inserts or vocabulary. For
 |---|---|
 | **Pack, age** | `mia`, **28** |
 | **Castings** | Two. Woman (designed, from Dustin's model; refs `sunny-face.jpg`, `sunny-34.jpg`) and man. Tokens always. |
-| **Romance** | For the cameras first (the club owner's Valentine's photo), then real; Sunny is the one who notices it stopped being an act (`sunny_dawn`). `style` avoidant · `dz` thrill · tones love bold, honest; hate cool · `sp0` 5 · start bond 0, trust 20 · `wait` R7, spark 30, taken: a regular from table one. Seeing (`rom:2`) is set only by the ♥ choice in `sunny_dawn`; the night is the rooftop date, which needs it. |
+| **Romance** | For the cameras first (the club owner's boat-show photo), then real; Sunny is the one who notices it stopped being an act (`sunny_dawn`). `style` avoidant · `dz` thrill · tones love bold, honest; hate cool · `sp0` 5 · start bond 0, trust 20 · `wait` R7, spark 30, taken: a regular from table one. Seeing (`rom:2`) is set only by the ♥ choice in `sunny_dawn`; the night is the rooftop date, which needs it. |
 | **Role** | VIP host who runs the rope and the table list at an unnamed South Beach club; the Lowlight lets Sunny run its line once a week. The club is talked about, never visited: Sunny is shown at the Lowlight's rope (`floodgate`), The Thirty-Ninth's roof (`tower`), the coffee window at the end of the night, and the sandbar. The joke is always on the people who buy the tables. |
 | **Secret** | The contract makes the guest list the owner's property: on paper Sunny is a list the owner rents back. Six years saved for Sunny's own night in September. |
 | **Ambition** | A night under Sunny's own name at the Lowlight, with a list nobody else owns. |
@@ -25,7 +25,7 @@ existing flag is set or cleared, no new places, sets, inserts or vocabulary. For
 |---|---|---|---|---|
 | 1 | `sunny_rope` | L0 wd3 Night, floodgate | The rope. "Come back with ten thousand people behind you." | |
 | 2 | `sunny_table` | L2 wd2 Night, tower | Booked as "the racer" at a fourteen-bottle holiday table. Play it for $600, or sit with the door staff | `mia_sunny_played`, `_straight` |
-| 3 | `sunny_photo` | L4 wd1 Night, tower | The owner's Valentine's photo of Sunny and the racer. The list belongs to the owner | `mia_sunny_photo` |
+| 3 | `sunny_photo` | L4 wd1 Night, tower | The owner's boat-show-week photo of Sunny and the racer (not Valentine's: Vale has that week's staged shoot). The list belongs to the owner | `mia_sunny_photo` |
 | 4 | `sunny_owner` (dark) | L7 wd3 Night, floodgate | After close: Sunny's September night is found out; the owner will sue and offers you $5,000 to play the club that night. Take it, back Sunny (followers −1,500), or stay out | `mia_sunny_sold`, `_backed`, `_out` |
 | 5 | `sunny_dawn` | L7 wd4 Morning, window | 7 a.m., no makeup: "You stopped looking for the photographer." ♥ sets Seeing | `mia_sunny_real` |
 | 6 | `sunny_room_b` / `_s` / `sunny_room` (gesture) | R8 wd3 Night, floodgate | Sunny's own night. Backed: the line to the river, table one sent to the back, the kiss on the wrong side of the rope. Sold: "Under plus one." Otherwise: opened anyway | `mia_sunny_room` |
@@ -33,7 +33,7 @@ existing flag is set or cleared, no new places, sets, inserts or vocabulary. For
 Dates: `sandbar`, `colada` (kiss), `rooftop` (night, insert `keys`; `mia_sunny_night`). Calls on R1–R3, R4–R6, R7/R9.
 Texts: the list, the photo, the lawyer (backed), the sparklers (sold).
 
-**Schedule**: floodgate 22–29 L7/R8 wd3; window 7–10 every home day; dock 12–17 Sundays L0–L7; floodgate 22–29 Tue, Fri, Sat; tower 21–26 Mon, Wed, Thu. **Wear**: usual (black trouser suit, pink silk shirt, earpiece, closed folio), night (pale-pink suit), day (linen shirt over a pink rash guard), off and morning (grey sweatshirt). **Ties**: Vale 1, Lux 1, Vos 1.
+**Schedule**: floodgate 22–29 L7/R8 wd3; window 7–10 every home day; dock 12–17 Sundays L0–L7; floodgate 22–29 Tue, Fri, Sat; tower 21–26 Mon, Wed, Thu. **Wear**: usual (black trouser suit, pink silk shirt, earpiece, closed folio), night (pale-pink suit), day (linen shirt over a pink tee, white linen trousers), off and morning (grey sweatshirt). **Ties**: Vale 1, Lux 1, Vos 1.
 
 **Epilogue cards**: backed and opened; sold; Seeing and a night; out of it; the default.
 
@@ -61,7 +61,7 @@ Texts: the list, the photo, the lawyer (backed), the sparklers (sold).
 | 6 | `jali_choose` (dark) | L7 wd2 Night, bay7 | Midnight deadline. Take the money, keep the name with your $3,000 stake, or keep the name | `mia_jali_sold`, `_kept` |
 | 7 | `jali_lights_k` / `jali_lights` (gesture) | R8 wd1 Night, tower | Kept: "I'm Jali Ramdeen. I made it. With Number 40." The kiss on the drop. Otherwise: your engine in the tower's ad, someone else's name | |
 
-Dates: `rockpit`, `fishhouse` (kiss), `stilts` (night; `mia_jali_night`). Calls on R1–R3, R4–R6, R7/R9. Texts: the third lap, 4:12 a.m., "difficult" (backed), the lift (release).
+Dates: `rockpit`, `fishhouse` (kiss; L2 and L4 only, so its night shots are after dark), `stilts` (night; `mia_jali_night`). Calls on R1–R3, R4–R6, R7/R9. Texts: the third lap, 4:12 a.m., "difficult" (backed), the lift (release).
 
 **Schedule**: bay7 21–25 L2 wd3 and L7 wd2; basin 12–17 L0 wd5; tower 12–17 L4 wd4; tower 17–26 R8 wd1; window 6–10 Sun, Thu; tower 17–26 Sun, Thu–Sat; basin 12–17 Mon–Wed. **Ties**: Yoyi 1, Lux 1, Ronny 1.
 
@@ -117,3 +117,5 @@ engine's `met`; conditions read `lastdnf`.
 4. **Season-wide minimums.** As Miami ♥ leads they carry home, morning and leak sets and road calls, which the checker requires.
    Their leak sets are short (one panel each besides the confrontation).
 5. **Jali and Yoyi** are both music people. Jali's story is a buyout by an ad agency, never a label, and Jali never meets Yoyi.
+
+6. **After review.** The R8 scenes (Sunny's night, Jali's set, Renata's answer) are gated on having seen that person's L7 or L4 turning point (`vgate`), so nobody reaches an ending for a story they never started.
