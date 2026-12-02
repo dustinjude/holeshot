@@ -1,0 +1,174 @@
+[
+ {
+  "id": "cay_st_rooster",
+  "at": "sevenmile",
+  "slot": "m",
+  "scene": [
+   {
+    "bg": "sevenmile",
+    "who": [],
+    "shot": "Wide shot: A rooster on the roof of a shipping container at first light",
+    "cap": "Placeholder: a rooster at half past four."
+   },
+   {
+    "bg": "sevenmile",
+    "who": [],
+    "shot": "Medium shot: A rooster on the roof of a shipping container at first light",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Throw a shoe",
+    "fx": {
+     "pmood": -2
+    }
+   },
+   {
+    "t": "Admire it",
+    "fx": {
+     "pmood": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "cay_st_turtle",
+  "at": "camp",
+  "scene": [
+   {
+    "bg": "camp",
+    "who": [
+     [
+      "verna",
+      "up"
+     ]
+    ],
+    "shot": "Wide shot: Two pots on a camp table, family members arguing across it, Verna laughing",
+    "cap": "Placeholder: the turtle-stew argument."
+   },
+   {
+    "bg": "camp",
+    "who": [
+     [
+      "verna",
+      "up"
+     ]
+    ],
+    "shot": "Medium shot: Two pots on a camp table, family members arguing across it, Verna laughing",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stay out of it",
+    "fx": {}
+   },
+   {
+    "t": "Try it",
+    "fx": {
+     "bk": {
+      "verna": 2
+     }
+    }
+   },
+   {
+    "t": "Decline politely",
+    "fx": {}
+   }
+  ]
+ },
+ {
+  "id": "cay_st_ivan",
+  "at": "camp",
+  "scene": [
+   {
+    "bg": "camp",
+    "who": [
+     [
+      "deroy",
+      "flat"
+     ]
+    ],
+    "shot": "Wide shot: Deroy pointing at an old water line high on a white church wall",
+    "cap": "Placeholder: we all remember where we slept."
+   },
+   {
+    "bg": "camp",
+    "who": [
+     [
+      "deroy",
+      "flat"
+     ]
+    ],
+    "shot": "Medium shot: Deroy pointing at an old water line high on a white church wall",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Listen",
+    "fx": {
+     "pmood": 3,
+     "bk": {
+      "deroy": 4
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cay_st_cruise",
+  "at": "gtbar",
+  "scene": [
+   {
+    "bg": "gtbar",
+    "who": [],
+    "shot": "Wide shot: George Town waterfront crowded shoulder to shoulder, four cruise ships beyond",
+    "cap": "Placeholder: with the boat race?"
+   },
+   {
+    "bg": "gtbar",
+    "who": [],
+    "shot": "Medium shot: George Town waterfront crowded shoulder to shoulder, four cruise ships beyond",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Skis.",
+    "fx": {
+     "xp": {
+      "charm": 3
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cay_st_iguana",
+  "at": "eastend",
+  "scene": [
+   {
+    "bg": "eastend",
+    "who": [],
+    "shot": "Wide shot: A blue iguana on the road at East End, cars stopped",
+    "cap": "Placeholder: everybody stops."
+   },
+   {
+    "bg": "eastend",
+    "who": [],
+    "shot": "Medium shot: A blue iguana on the road at East End, cars stopped",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Wait",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ }
+]

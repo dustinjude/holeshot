@@ -1,0 +1,133 @@
+[
+ {
+  "id": "gyr_st_sunflower",
+  "at": "zamoly",
+  "scene": [
+   {
+    "bg": "zamoly",
+    "who": [],
+    "shot": "Wide shot: A field of sunflowers all facing one way, a storm behind them",
+    "cap": "Placeholder: sunflowers and a storm."
+   },
+   {
+    "bg": "zamoly",
+    "who": [],
+    "shot": "Medium shot: A field of sunflowers all facing one way, a storm behind them",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stop and look",
+    "fx": {
+     "pmood": 5
+    }
+   },
+   {
+    "t": "Post it",
+    "fx": {
+     "fol": 800
+    }
+   }
+  ]
+ },
+ {
+  "id": "gyr_st_bike",
+  "at": "factory",
+  "scene": [
+   {
+    "bg": "factory",
+    "who": [],
+    "shot": "Wide shot: Rows of bicycles at the factory gate, one with a ski sticker",
+    "cap": "Placeholder: Gergő's bike."
+   },
+   {
+    "bg": "factory",
+    "who": [],
+    "shot": "Medium shot: Rows of bicycles at the factory gate, one with a ski sticker",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Smile",
+    "fx": {
+     "pmood": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "gyr_st_bath",
+  "at": "oldtown",
+  "scene": [
+   {
+    "bg": "oldtown",
+    "who": [
+     [
+      "erzsi",
+      "up"
+     ]
+    ],
+    "shot": "Wide shot: Steam over a thermal pool in town, Erzsi pointing the way",
+    "cap": "Placeholder: try the baths."
+   },
+   {
+    "bg": "oldtown",
+    "who": [
+     [
+      "erzsi",
+      "up"
+     ]
+    ],
+    "shot": "Medium shot: Steam over a thermal pool in town, Erzsi pointing the way",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Go",
+    "fx": {
+     "en": 20,
+     "xp": {
+      "fit": 5
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "gyr_st_bridge",
+  "at": "bridge",
+  "scene": [
+   {
+    "bg": "bridge",
+    "who": [],
+    "shot": "Wide shot: A freestyle rider mid-flip under the steel bridge at the confluence",
+    "cap": "Placeholder: flips under the bridge."
+   },
+   {
+    "bg": "bridge",
+    "who": [],
+    "shot": "Medium shot: A freestyle rider mid-flip under the steel bridge at the confluence",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Watch",
+    "fx": {
+     "pmood": 5
+    }
+   },
+   {
+    "t": "Try one",
+    "fx": {
+     "xp": {
+      "ride": 5
+     }
+    }
+   }
+  ]
+ }
+]

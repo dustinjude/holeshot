@@ -1,0 +1,240 @@
+{
+ "earl": {
+  "n": "Earl",
+  "full": "Earl Dockery",
+  "age": 71,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "A snowbird who raced stand-ups in the eighties and wants one vintage lap.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Lean, sun-spotted white skin, a white moustache",
+  "wear": {
+   "usual": "a trucker cap with no logo, a pearl-snap western shirt, jeans, white sneakers"
+  },
+  "sched": [
+   [
+    "coppercove",
+    6,
+    9,
+    {
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "rvpark",
+    7,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "dutch": 2,
+   "tamsin": 1
+  },
+  "guest": {
+   "name": "EARL",
+   "num": 86,
+   "hull": "#e8e2d0",
+   "trim": "#c56a2d",
+   "launch": 0.98,
+   "corner": 1,
+   "chopR": 1
+  }
+ },
+ "dutch": {
+  "n": "Dutch",
+  "full": "Dutch Halvorsen",
+  "age": 66,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "cold",
+  "role": "A fishing guide who knows the hour the wind comes.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Weathered white skin, a grey beard",
+  "wear": {
+   "usual": "a wide-brim hat, sun sleeves, polarised glasses on a cord"
+  },
+  "sched": [
+   [
+    "coppercove",
+    13,
+    18,
+    {
+     "wd": [
+      4,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "guideboat",
+    5,
+    14,
+    {}
+   ]
+  ],
+  "ties": {
+   "earl": 2,
+   "maribel": 1,
+   "tamsin": 1
+  }
+ },
+ "maribel": {
+  "n": "Maribel",
+  "full": "Maribel Ochoa",
+  "age": 39,
+  "g": "she",
+  "rom": 0,
+  "town": "wire",
+  "dz": "proud",
+  "role": "A decontamination inspector at the mussel line.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Light-brown skin, black hair in a braid",
+  "wear": {
+   "usual": "a plain polo with no insignia, a sun hat, a clipboard, a hose wrench on her belt"
+  },
+  "sched": [
+   [
+    "decon",
+    20,
+    24,
+    {
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "decon",
+    6,
+    20,
+    {}
+   ]
+  ],
+  "ties": {
+   "tamsin": 1,
+   "dutch": 1
+  }
+ },
+ "tamsin": {
+  "n": "Tamsin",
+  "full": "Tamsin Whitley",
+  "age": 48,
+  "g": "she",
+  "rom": 0,
+  "town": "helper",
+  "dz": "proud",
+  "role": "Runs the invented Copper Cove venue.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Tall, tanned white skin, a silver-blonde ponytail",
+  "wear": {
+   "usual": "a linen shirt, two radios on her belt, a straw hat"
+  },
+  "sched": [
+   [
+    "channel",
+    20,
+    26,
+    {
+     "wd": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "coppercove",
+    6,
+    20,
+    {}
+   ]
+  ],
+  "ties": {
+   "earl": 1,
+   "maribel": 1,
+   "dutch": 1
+  }
+ },
+ "kip": {
+  "n": "Kip",
+  "full": "Kip Strand",
+  "age": 34,
+  "g": "he",
+  "rom": 0,
+  "town": "cameo",
+  "dz": "thrill",
+  "role": "An invented tech founder.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Pale skin, expensive sneakers, a smartwatch",
+  "wear": {
+   "usual": "a fleece vest over a hoodie"
+  },
+  "sched": []
+ }
+}

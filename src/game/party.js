@@ -25,6 +25,17 @@ function celeStep(dt){
   if(cele.t>4.6){pl.nores=false; cele=null;}
 }
 
+//<R6 names and colours for any of the twelve>
+// Who stands on the podium: the short name over the figure and the colours they wear. The field is twelve (RIDERS), and in
+// the pro season the player's slot shows the racer they made (the shell's whoShort and ME), never the roster's name for
+// that slot. name0 is the row's own name, used when the slot is not a rider at all.
+function cerLook(ri,name0){
+  const r=RIDERS[ri], pro=typeof whoShort==='function'&&HX.pro;
+  if(pro&&ri===HX.me) return {name:whoShort(ri),full:who(ri),hull:(pl&&pl.me&&pl.hull)||ME.hull,trim:(pl&&pl.me&&pl.trim)||ME.trim};
+  if(!r) return {name:String(name0||'').replace(' (you)',''),full:String(name0||''),hull:RIDERS[0].hull,trim:RIDERS[0].trim};
+  return {name:r.name,full:pro?who(ri):r.full,hull:r.hull,trim:r.trim};
+}
+//</R6>
 // the ceremony: the top three on a podium, trophies, champagne and confetti, then on to whatever comes next
 function startCeremony(o){
   // building the podium compiles shaders and loads meshes, which is not a fair sample for the quality governor
@@ -85,7 +96,7 @@ function podium2D(){
     ctx.fillStyle='#fcfdfb'; ctx.fillRect(x-bw/2+3,base-h,bw-6,h);
     ctx.fillStyle=MEDAL[i]; ctx.fillRect(x-bw/2+3,base-h,bw-6,8);
     ctx.fillStyle='#06202a'; ctx.font="italic 800 38px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.fillText(String(i+1),x,base-h/2+4);
-    const col=(RACERS[r.ri]||RACERS[0]).hull;
+    const col=cerLook(r.ri).hull;   //<R6/>
     ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,base-h-26,16,0,TAU); ctx.fill(); ctx.strokeStyle='#fcfdfb'; ctx.lineWidth=3; ctx.stroke();
     ctx.fillStyle='#f1fbf8'; ctx.font="700 15px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.fillText(r.name.replace(' (you)','').toUpperCase(),x,base-h-56);
   }

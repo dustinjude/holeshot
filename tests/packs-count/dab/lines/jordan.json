@@ -1,0 +1,840 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "jordan_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A clean fling.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Heartbreak.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Follows you.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "See you at Havasu.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "It was a con.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "dock": [
+  {
+   "bg": "dab:paddock",
+   "who": [
+    [
+     "jordan",
+     "up"
+    ]
+   ],
+   "shot": "Medium shot: Jordan remembered at paddock at dusk, months later, glad to see you",
+   "cap": "Placeholder: you came."
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Placeholder: another town."
+   ],
+   "flat": [
+    "Placeholder: morning."
+   ],
+   "down": [
+    "Placeholder: long day."
+   ],
+   "cold": [
+    "Placeholder: not now."
+   ]
+  },
+  "chats": [
+   {
+    "id": "jordan_f_road",
+    "ask": "Ask about the road",
+    "line": "Placeholder: the road.",
+    "opts": [
+     {
+      "t": "Laugh",
+      "fx": {
+       "b": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "jordan_f_home",
+    "ask": "Ask about home",
+    "line": "Placeholder: home.",
+    "opts": [
+     {
+      "t": "Listen",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "Placeholder: you won."
+   ],
+   "pod": [
+    "Placeholder: a podium."
+   ],
+   "pts": [
+    "Placeholder: points."
+   ],
+   "back": [
+    "Placeholder: a bad day."
+   ],
+   "dnf": [
+    "Placeholder: which part?"
+   ],
+   "crash": [
+    "Placeholder: are you hurt?"
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {}
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {}
+   ],
+   [
+    "@bar",
+    21,
+    24,
+    {}
+   ]
+  ]
+ },
+ "texts": [
+  {
+   "id": "jordan_t_clean",
+   "text": "Placeholder: clean ride.",
+   "opts": [
+    {
+     "t": "Thank you",
+     "fx": {
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "jordan_rip",
+   "in": "nico_rip",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Jordan hauling Nico onto a rescue board in the shore break",
+     "cap": "Placeholder: Jordan pulls Nico from the rip."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ],
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Close-up: Jordan hauling Nico onto a rescue board in the shore break",
+     "cap": "Placeholder: the scene goes on."
+    }
+   ]
+  },
+  {
+   "id": "jordan_where",
+   "leg": "R4",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "e",
+   "at": "fishcamp",
+   "label": "Where does the hauler sleep?",
+   "title": "Placeholder: where does the hauler sleep?",
+   "scene": [
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Jordan on the fish camp deck under bare bulbs, leaning in with a question",
+     "cap": "Placeholder: where does the hauler sleep?"
+    },
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Jordan on the fish camp deck under bare bulbs, leaning in with a question",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Jordan on the fish camp deck under bare bulbs, leaning in with a question",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Jordan on the fish camp deck under bare bulbs, leaning in with a question",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Why?",
+     "fx": {
+      "flag": "dab_jordan_asked"
+     }
+    },
+    {
+     "t": "Tell Jordan",
+     "fx": {
+      "flag": "dab_jordan_con"
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_big",
+   "leg": "R4",
+   "wd": 6,
+   "slot": "n",
+   "at": "pier",
+   "label": "Under the pier",
+   "limit": "night",
+   "title": "Placeholder: stay?",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Jordan under the pier lights at night, surf under the pilings",
+     "cap": "Placeholder: stay?"
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Jordan under the pier lights at night, surf under the pilings",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Jordan under the pier lights at night, surf under the pilings",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Jordan under the pier lights at night, surf under the pilings",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "fx": {
+      "sp": 8
+     },
+     "heart": true,
+     "need": {
+      "sp": 55
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jordan",
+         "up"
+        ]
+       ]
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder: the night."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "jordan",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder: two coffees in the morning."
+      }
+     ]
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "jordan_last",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "at": "paddock",
+   "label": "The last night",
+   "title": "Placeholder: the week ends.",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Jordan at the foot of the lifeguard tower at night, the whistle turning in one hand",
+     "cap": "Placeholder: the week ends."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Jordan at the foot of the lifeguard tower at night, the whistle turning in one hand",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Jordan at the foot of the lifeguard tower at night, the whistle turning in one hand",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Jordan at the foot of the lifeguard tower at night, the whistle turning in one hand",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "A clean goodbye",
+     "fx": {
+      "flag": "dab_jordan_memory"
+     }
+    },
+    {
+     "t": "Promise Havasu",
+     "fx": {
+      "flag": "hv_jordan"
+     }
+    },
+    {
+     "t": "Ask Jordan to follow",
+     "fx": {
+      "trav": 1
+     },
+     "need": {
+      "b": 50,
+      "sp": 60
+     }
+    },
+    {
+     "t": "Walk away",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "jordan_d_fishcamp",
+   "plan": "dab_fishcamp",
+   "scene": [
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Jordan laughing over a basket of fried shrimp on the fish camp deck",
+     "cap": "Placeholder: shrimp at the fish camp."
+    },
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Jordan laughing over a basket of fried shrimp on the fish camp deck",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Jordan laughing over a basket of fried shrimp on the fish camp deck",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Jordan laughing over a basket of fried shrimp on the fish camp deck",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "fishcamp",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Jordan laughing over a basket of fried shrimp on the fish camp deck",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell the truth",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "honest"
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jordan_d_tower",
+   "plan": "dab_tower",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Jordan on the lifeguard tower deck at sunrise, coffee in hand, surf below",
+     "cap": "Placeholder: sunrise on the tower."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Jordan on the lifeguard tower deck at sunrise, coffee in hand, surf below",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Jordan on the lifeguard tower deck at sunrise, coffee in hand, surf below",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Jordan on the lifeguard tower deck at sunrise, coffee in hand, surf below",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Jordan on the lifeguard tower deck at sunrise, coffee in hand, surf below",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Say something bold",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "bold"
+    },
+    {
+     "t": "Watch the sun",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  }
+ ]
+}

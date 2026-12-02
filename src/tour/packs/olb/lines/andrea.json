@@ -1,0 +1,1875 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Ciao. The water's open to everyone. Even you.",
+    "Good. You're breathing. Do it somewhere else.",
+    "Hello. That's all I have for you today."
+   ],
+   "flat": [
+    "Hm.",
+    "I'm working. Watch from the rocks if you have to.",
+    "Not now.",
+    {
+     "x": "The class is full. It will stay full for you.",
+     "at": "cove"
+    }
+   ],
+   "down": [
+    "I don't have the breath for this.",
+    "Please. I'm one breath from fine. Don't take it.",
+    "Let me float. Alone."
+   ],
+   "cold": [
+    "No.",
+    "You know why.",
+    "Go and be loud somewhere else."
+   ]
+  },
+  "0": {
+   "up": [
+    "Ciao. You look like you've held your breath since the airport.",
+    "Ciao. Sit. Nobody here is in a hurry except you.",
+    "Ah. The rider. You walk like the start is in five seconds.",
+    {
+     "x": "Sit on a rock. Any rock but the flat one. That one's mine.",
+     "at": "cove"
+    }
+   ],
+   "flat": [
+    "Ciao.",
+    "Yes? Slowly. I hear better slowly.",
+    "You're the rider Camille warned me about.",
+    {
+     "x": "Mind the urchins. Left of the big rock.",
+     "at": "cove"
+    }
+   ],
+   "down": [
+    "Forgive me. A student panicked today. It stays with me.",
+    "Not much to say. The wind's still in my ears.",
+    "Sit if you want. I'm not talking much."
+   ],
+   "cold": [
+    "I'm working.",
+    "Another time.",
+    "You're very loud. Did anyone ever tell you?"
+   ]
+  },
+  "1": {
+   "up": [
+    "Ciao. You came back. Most riders find me much too slow.",
+    "Shoulders down. Lower. Good. Now hello.",
+    "You again. Good. I wondered if the wind took you.",
+    {
+     "x": "The water's glass until the wind. Come in.",
+     "at": "cove"
+    }
+   ],
+   "flat": [
+    "Breathe in for four. Then talk.",
+    "You again. Fine. Sit.",
+    "The maestrale is sleeping. It wakes up angry around noon.",
+    {
+     "x": "Orange soda for me. I dive at six. Order what you like.",
+     "at": "corso"
+    }
+   ],
+   "down": [
+    "A student came up crying. Happy crying. It still wrecks me.",
+    "I'm tired in the bones. Sit anyway.",
+    "Not my best day. Talk to me about something slow."
+   ],
+   "cold": [
+    "I'm counting to ten. You're at four.",
+    "Say what you came to say.",
+    "Not like this. Calmer, or not at all."
+   ]
+  },
+  "2": {
+   "up": [
+    "Shh. Breathe first. Then hello.",
+    "There. You stopped bouncing. I like you still.",
+    "You slept. I can tell. Your face stopped racing.",
+    {
+     "x": "Ciao. I saved you the flat rock.",
+     "at": "cove"
+    },
+    {
+     "x": "Your static hold is better than you think. Don't tell anyone.",
+     "when": {
+      "seen": "andrea_d_freedive"
+     }
+    }
+   ],
+   "flat": [
+    "Sit. Tell me one slow thing.",
+    "Your shoulders are up by your ears again. Down.",
+    "Twenty metres of visibility this morning. You could watch the urchins think.",
+    {
+     "x": "Grazie for coming early. The cove is best now.",
+     "at": "cove",
+     "when": {
+      "slot": "m"
+     }
+    },
+    {
+     "x": "The church bells here are always late. I love them for it.",
+     "at": "corso"
+    }
+   ],
+   "down": [
+    "I had a bad dive. Not dangerous. Just ugly.",
+    "Stay a minute. Say nothing. It helps.",
+    "Family called. I let it ring out."
+   ],
+   "cold": [
+    "You were careless with me. I'm deciding how much.",
+    "I'm calm. Don't mistake it for fine.",
+    "Not today. I need the water more than I need you."
+   ]
+  },
+  "3": {
+   "up": [
+    "Finally. I've breathed slower since I woke up, waiting for you.",
+    "Ciao, you. Come here. No, closer. Shh.",
+    "You. Good. Now the day has a bottom to it.",
+    "I told a student about you. Then I told the sea. It said nothing.",
+    {
+     "x": "Sit on my rock. It's warm where I was.",
+     "at": "cove"
+    },
+    {
+     "x": "\"Who's asking?\" Still the best thing anyone's said to me here.",
+     "when": {
+      "flag": "olb_andrea_asked"
+     }
+    }
+   ],
+   "flat": [
+    "Breathe in with me. Four. Hold. Good. Hello.",
+    "I like you best like this. Not performing.",
+    "Talk slowly. I want it to last.",
+    "Your pulse is in your neck. I can see it from here.",
+    "Dai. Sit. Nothing needs us for a minute.",
+    {
+     "x": "I ordered you the mussels. You looked ready to argue with a menu.",
+     "at": "corso"
+    }
+   ],
+   "down": [
+    "Hold my hand a minute. Don't fix anything.",
+    "Bad day. Better now. Slightly.",
+    "I'm frightened for you on race day. Is that stupid?"
+   ],
+   "cold": [
+    "I'm hurt. I'll be calm about it later.",
+    "Don't. Not yet. Let me breathe.",
+    "I trusted you deep. Don't make me come up fast."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "andrea_c_work",
+   "ask": "Ask what a freediving coach actually teaches",
+   "st": 0,
+   "line": "Mostly to stop. People arrive fighting the water. I teach them to lose.",
+   "opts": [
+    {
+     "t": "\"I don't know how to lose.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     },
+     "r": "\"I know. I watched you park.\""
+    },
+    {
+     "t": "Ask to watch a class",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Sounds like a racing tip.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_c_past",
+   "ask": "Ask how Andrea started diving",
+   "st": 1,
+   "when": {
+    "t": 54
+   },
+   "line": "My grandmother dove for urchins off Tavolara. I followed her down at six.",
+   "opts": [
+    {
+     "t": "\"Mine raised me. Chela. You two would get on.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 3
+     },
+     "r": "Andrea says the name twice, slowly, to keep it."
+    },
+    {
+     "t": "\"Does your grandmother still dive?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "\"Every morning, in spirit. The knees stay home.\""
+    },
+    {
+     "t": "Say nothing. Listen to the water.",
+     "tone": "cool",
+     "fx": {
+      "t": 2,
+      "sp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_c_you",
+   "ask": "Ask what Andrea sees when you ride",
+   "st": 0,
+   "line": "You hold your breath through every turn. Your body thinks it's drowning.",
+   "opts": [
+    {
+     "t": "\"Maybe it is.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "sp": 3
+     },
+     "r": "\"It isn't. Breathe out at the buoy. Try it.\""
+    },
+    {
+     "t": "\"You watched me ride?\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"I'm the fastest thing in this harbour.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 1
+     },
+     "r": "Andrea closes both eyes. \"Shh.\""
+    }
+   ]
+  },
+  {
+   "id": "andrea_c_camille",
+   "ask": "Ask how Andrea knows Camille",
+   "st": 1,
+   "line": "The Mediterranean circuit. Camille dove before the skis. First in, last up.",
+   "opts": [
+    {
+     "t": "\"That sounds right.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Ten years. Camille has never once surfaced early.\""
+    },
+    {
+     "t": "Ask why Camille stopped diving",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"The water was too quiet. Camille needed an engine.\""
+    },
+    {
+     "t": "Let it go",
+     "tone": "cool",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "andrea_c_back",
+   "ask": "Ask Andrea for one slow minute",
+   "st": -1,
+   "line": "One minute. Breathe with me first. Then say it, and say it true.",
+   "opts": [
+    {
+     "t": "Breathe. Then say exactly what you did",
+     "tone": "honest",
+     "fx": {
+      "t": 8
+     }
+    },
+    {
+     "t": "\"I got scared. That's all it was.\"",
+     "tone": "sweet",
+     "fx": {
+      "t": 4
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. Slower. I want all of it.",
+    "Mm. You breathe differently when it's true. Go on."
+   ],
+   "flat": [
+    "I'm listening. Take your time. There's no clock here.",
+    "Hm. And under that?"
+   ],
+   "down": [
+    "Sorry. Say it again. I was somewhere deep.",
+    "Tell me tomorrow. Today I'll only half hear it."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. You made me lose my count. Nobody does that.",
+    "That was terrible. Again, slower."
+   ],
+   "flat": [
+    "I'll laugh later. I'm saving my air.",
+    "Mm. Two out of five. The pause was good."
+   ],
+   "down": [
+    "Thank you for trying. I'm too deep today to laugh.",
+    "I'll laugh at that tomorrow. Promise."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. My pulse went up. That's very rare.",
+    "Shh. Say that again, slower.",
+    "You're bad for my breath-hold. Keep going."
+   ],
+   "flat": [
+    "Mm. Noted. Somewhere deep.",
+    "Is that how you talk to everyone in a harbour?"
+   ],
+   "down": [
+    "That was kind. Ask me again when I'm on the surface.",
+    "Hold that thought. I'll come up for it later."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You breathed. I saw.",
+   "Last turn, you breathed out. I watched you do it. Bravo.",
+   {
+    "x": "You beat Camille in Camille's own sea. I won't say it twice.",
+    "when": {
+     "ahead": "camille"
+    }
+   }
+  ],
+  "pod": [
+   "A podium. Your shoulders were down the whole last lap.",
+   {
+    "x": "Ahead of Camille. Camille will be impossible at dinner.",
+    "when": {
+     "ahead": "camille"
+    }
+   },
+   {
+    "x": "Camille took more today. Camille has had ten years of this water.",
+    "when": {
+     "behind": "camille"
+    }
+   }
+  ],
+  "pts": [
+   "Points. Fine. You fought the chop. Next time, lie down in it.",
+   {
+    "x": "Ahead of Camille. Quietly. That's the best way.",
+    "when": {
+     "ahead": "camille"
+    }
+   },
+   {
+    "x": "Behind Camille. Everyone is, in this sea.",
+    "when": {
+     "behind": "camille"
+    }
+   }
+  ],
+  "back": [
+   "Hm. You held your breath for every lap. I counted.",
+   {
+    "x": "Camille went by you like water round a rock.",
+    "when": {
+     "behind": "camille"
+    }
+   }
+  ],
+  "dnf": [
+   "The sea took this one. It does that. Dinner?",
+   "It stopped. You didn't. That's what I watched."
+  ],
+  "crash": [
+   "Look at me. Breathe. In for four. You're all right.",
+   "I saw you go in. I counted until you came up. Don't make me count again."
+  ]
+ },
+ "beats": [
+  {
+   "id": "olb_corso",
+   "leg": "R5",
+   "wd": 1,
+   "slot": "e",
+   "at": "corso",
+   "title": "Aperitif",
+   "label": "Aperitif on the main street",
+   "scene": [
+    {
+     "bg": "corso",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ],
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea and Camille laughing at a small café table on a granite-paved street at dusk, string lights above, two orange spritzes.",
+     "cap": "The wind has dropped. Two old friends at one table, laughing like it never came."
+    },
+    {
+     "bg": "corso",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea in a white linen shirt turns in a café chair at dusk and looks up toward the camera, calm, string lights overhead.",
+     "say": [
+      [
+       "andrea",
+       "Sit, if you like. Slowly. Nobody at this table is late for anything."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pull up a chair",
+     "tone": "sweet",
+     "fx": {
+      "meet": "andrea",
+      "bk": {
+       "camille": 4
+      }
+     }
+    },
+    {
+     "t": "Leave them to it",
+     "fx": {}
+    }
+   ],
+   "fixed": true
+  },
+  {
+   "id": "andrea_ask",
+   "leg": "R5",
+   "wd": 3,
+   "slot": "m",
+   "at": "cove",
+   "label": "Andrea after the morning class",
+   "when": {
+    "met": "andrea"
+   },
+   "scene": [
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea coils a white dive line on a pink granite boulder in morning sun, a large white yacht at anchor far out in the gulf.",
+     "cap": "Class is over. Andrea coils the line hand over hand, never looking at the yacht."
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "shot": "Andrea sits on the boulder with the coiled line on one shoulder, smiling slowly toward the camera, turquoise water behind.",
+     "say": [
+      [
+       "andrea",
+       "Camille says you're the one to watch this year. How is Camille riding? Truly."
+      ]
+     ]
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea looks out across the gulf from the granite boulder, morning light on the water, hands resting on the coiled line.",
+     "say": [
+      [
+       "andrea",
+       "And would you ever let someone win? For enough. People do."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Camille's quick in chop. And no. Never.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "olb_andrea_con",
+      "b": 3,
+      "sp": 3
+     },
+     "r": "A slow smile. \"Good. That's what I thought you'd say.\""
+    },
+    {
+     "t": "\"Who's asking?\"",
+     "tone": "cool",
+     "remember": "andrea",
+     "fx": {
+      "flag": "olb_andrea_asked",
+      "t": 6,
+      "sp": 2
+     },
+     "r": "A long breath out. \"Good question. Keep asking it.\""
+    },
+    {
+     "t": "\"Teach me the breathing first.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "sp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_big_claim",
+   "leg": "R5",
+   "wd": 6,
+   "slot": "n",
+   "at": "cove",
+   "label": "The cove after sunset",
+   "var": "andrea_big",
+   "pri": 1,
+   "limit": "kiss",
+   "when": {
+    "romn": 1,
+    "claim": false,
+    "sp": 30
+   },
+   "scene": [
+    {
+     "bg": "cove",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea sits barefoot on a pink granite boulder after sunset, Tavolara black against a red sky, the cove water glassy.",
+     "cap": "The last class has gone home. Andrea has kept the cove for you."
+    },
+    {
+     "bg": "cove",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "down"
+      ]
+     ],
+     "shot": "Andrea, close, on the granite boulder after sunset, red sky behind, looking straight at the camera, very still.",
+     "say": [
+      [
+       "andrea",
+       "Before anything. Is someone waiting for you? Somewhere else?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"No. Nobody.\"",
+     "heart": true,
+     "tone": "sweet",
+     "fx": {
+      "lie": 1,
+      "flag": "olb_andrea_lie",
+      "sp": 8,
+      "rom": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "andrea",
+         "up"
+        ]
+       ],
+       "cap": "Andrea believes you. That's the worst of it. The kiss is slow."
+      }
+     ]
+    },
+    {
+     "t": "\"Yes. There is.\"",
+     "tone": "honest",
+     "fx": {
+      "told": 1,
+      "t": 8,
+      "sp": -4
+     },
+     "r": "Andrea nods, slowly. \"Then tonight we just watch the water.\""
+    }
+   ]
+  },
+  {
+   "id": "andrea_big",
+   "leg": "R5",
+   "wd": 6,
+   "slot": "n",
+   "at": "cove",
+   "label": "The cove after sunset",
+   "var": "andrea_big",
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "cove",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "shot": "Andrea sits barefoot on a pink granite boulder after sunset, Tavolara black against a red sky, the cove water glassy.",
+     "cap": "The last class has gone home. Andrea has kept the cove for you."
+    },
+    {
+     "bg": "cove",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea pats the warm granite beside the boulder's edge after sunset, looking toward the camera, the red sky fading behind.",
+     "say": [
+      [
+       "andrea",
+       "Hard day? Shh. Breathe first. Then tell me."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "m1": {
+         "px": 3
+        }
+       },
+       "say": [
+        [
+         "andrea",
+         "Moto one. I watched from the rocks. You breathed on the last lap."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "cove",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea, close, on the granite boulder after sunset, the sky gone dark red behind, calm grey-green eyes on the camera.",
+     "say": [
+      [
+       "andrea",
+       "I never kiss anyone the night before they race. I'm about to break a rule."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Andrea",
+     "heart": true,
+     "tone": "sweet",
+     "need": {
+      "sp": 30,
+      "spx": 54
+     },
+     "fx": {
+      "sp": 8,
+      "rom": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "andrea",
+         "up"
+        ]
+       ],
+       "cap": "Andrea kisses like a diver surfacing: slowly, eyes open."
+      }
+     ]
+    },
+    {
+     "t": "\"Don't go home tonight.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 55
+     },
+     "fx": {
+      "sp": 10,
+      "rom": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "andrea",
+         "up"
+        ]
+       ],
+       "cap": "\"Shh,\" Andrea says against your mouth. \"Breathe first.\""
+      },
+      {
+       "kind": "insert",
+       "insert": "baylights",
+       "night": true,
+       "cap": "Across the gulf, the town's lights go out one street at a time."
+      },
+      {
+       "kind": "black",
+       "cap": "The maestrale sleeps through all of it."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "andrea",
+         "up"
+        ]
+       ],
+       "cap": "Race morning. Andrea is up first, counting your breaths from the doorway."
+      }
+     ]
+    },
+    {
+     "t": "Watch Tavolara go dark, then walk Andrea home",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_last_con",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "corso",
+   "label": "Andrea's table, last night",
+   "var": "andrea_last",
+   "pri": 3,
+   "when": {
+    "flag": "olb_andrea_con"
+   },
+   "scene": [
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "down"
+      ],
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea sits at a café table on the main street at night, Venturi standing beside the chair with one hand on Andrea's shoulder, smiling.",
+     "cap": "Andrea isn't alone. Venturi rests a hand on Andrea's shoulder like a signature."
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Venturi raises a glass of red wine an inch toward the camera on the lit main street at night, amused, string lights above.",
+     "say": [
+      [
+       "aurelio",
+       "My {nephew:andrea}. Such a gift for listening. You'd never let anyone win."
+      ]
+     ]
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "aurelio",
+       "flat"
+      ]
+     ],
+     "shot": "Venturi turns the signet ring on his finger beside the café table at night, watching the camera, courteous and calm.",
+     "say": [
+      [
+       "aurelio",
+       "I knew your answer before I asked. It spared us both so much courtesy."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_throw_r5"
+       },
+       "say": [
+        [
+         "aurelio",
+         "Andrea said you'd never. I asked anyway. People do surprise me."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_throw_r5_dx"
+       },
+       "say": [
+        [
+         "aurelio",
+         "Andrea said you'd never. I asked anyway. People do surprise me."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "down"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea alone at the café table at night, eyes closed, both hands flat on the table, the street emptying behind.",
+     "say": [
+      [
+       "andrea",
+       "The school, the boat, the cove. My uncle paid for all of it. One favour."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Walk away down the corso",
+     "tone": "cool",
+     "fx": {
+      "rom": 4,
+      "scar": [
+       30,
+       20
+      ],
+      "b": -10,
+      "secret": [
+       "*",
+       20,
+       "crime"
+      ]
+     }
+    },
+    {
+     "t": "\"Was any of it true?\"",
+     "tone": "honest",
+     "fx": {
+      "rom": 4,
+      "scar": [
+       20,
+       15
+      ],
+      "secret": [
+       "*",
+       20,
+       "crime"
+      ]
+     },
+     "r": "\"The breathing,\" Andrea says. \"The breathing was true.\""
+    }
+   ]
+  },
+  {
+   "id": "andrea_last_lie",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "corso",
+   "label": "Andrea's table, last night",
+   "var": "andrea_last",
+   "pri": 2,
+   "when": {
+    "lied": 1
+   },
+   "scene": [
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea sits alone at a café table on the main street at night, turning a glass of orange soda, not looking up.",
+     "cap": "Andrea sees you coming and goes on turning the glass."
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea looks up from the café table toward the camera at night, calm and very far away, string lights overhead.",
+     "say": [
+      [
+       "andrea",
+       "You said nobody was waiting. Bodies don't lie. I watched yours all week."
+      ]
+     ]
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "down"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea stands and pushes the café chair in at night, looking down the empty granite street toward the dark harbour.",
+     "say": [
+      [
+       "andrea",
+       "So I chose the sea. It has never once told me there was nobody."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm sorry, Andrea.\"",
+     "tone": "honest",
+     "fx": {
+      "rom": 4,
+      "scar": [
+       20,
+       10
+      ],
+      "flag": "olb_andrea_broke",
+      "t": 3
+     }
+    },
+    {
+     "t": "Leave without a word",
+     "tone": "cool",
+     "fx": {
+      "rom": 4,
+      "scar": [
+       30,
+       20
+      ],
+      "flag": "olb_andrea_broke"
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_last_sea",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "corso",
+   "label": "Andrea's table, last night",
+   "var": "andrea_last",
+   "pri": 1,
+   "when": {
+    "spx": 24
+   },
+   "scene": [
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea sits at a café table on the main street at night, a folded letter under one hand, looking out toward the dark harbour.",
+     "cap": "Andrea has a letter under one hand and doesn't hide it."
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea smiles toward the camera at a café table at night under string lights, calm, one hand flat on a folded letter.",
+     "say": [
+      [
+       "andrea",
+       "Six weeks of deep water off Sicily, for the record. I said yes before I met you."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "sp": 15
+       },
+       "say": [
+        [
+         "andrea",
+         "Six weeks of deep water off Sicily. I said yes this morning. I'm sorry. Almost."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Go break it. Send me the depth.\"",
+     "tone": "sweet",
+     "fx": {
+      "rom": 4,
+      "scar": [
+       10,
+       5
+      ],
+      "flag": "olb_andrea_sea",
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Stay one more week.\"",
+     "tone": "honest",
+     "fx": {
+      "rom": 4,
+      "scar": [
+       20,
+       10
+      ],
+      "flag": "olb_andrea_sea"
+     },
+     "r": "Andrea laughs, softly. The sea doesn't wait a week. Neither does Andrea."
+    }
+   ]
+  },
+  {
+   "id": "andrea_last",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "corso",
+   "label": "Andrea's table, last night",
+   "var": "andrea_last",
+   "scene": [
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea in a white linen shirt at the last café table on the main street at night, waiters stacking chairs behind.",
+     "cap": "Last night. The waiters stack chairs around Andrea, very politely."
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea leans back in the café chair at night, smiling slowly toward the camera, string lights going off one by one overhead.",
+     "say": [
+      [
+       "andrea",
+       "Tomorrow you fly. I hate airports. Everyone breathes wrong in them."
+      ]
+     ]
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea leans forward on both elbows across the café table at night, chin on one hand, listening, the street empty behind.",
+     "say": [
+      [
+       "andrea",
+       "So. Tell me how this ends. I'd like to hear you decide."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_andrea_asked"
+       },
+       "say": [
+        [
+         "andrea",
+         "You asked who was asking. Nobody's been that honest with me in years. Decide."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Come with me. Next round, and the one after.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "b": 50,
+      "sp": 60
+     },
+     "fx": {
+      "trav": 1,
+      "rom": 2,
+      "flag": "olb_andrea_follow",
+      "sp": 6
+     },
+     "r": "Andrea breathes in for four. Out for four. \"Yes.\""
+    },
+    {
+     "t": "\"Meet me at Havasu. Promise me.\"",
+     "heart": true,
+     "tone": "sweet",
+     "need": {
+      "sp": 30
+     },
+     "remember": "andrea",
+     "fx": {
+      "flag": "hv_andrea",
+      "rom": 7,
+      "sp": 4
+     },
+     "r": "\"Promised. I'll count the days in breaths.\""
+    },
+    {
+     "t": "\"Thank you for teaching me to breathe.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "olb_andrea_memory",
+      "rom": 0,
+      "b": 3,
+      "keep": "A smooth pink granite stone from Andrea's garden"
+     },
+     "then": [
+      {
+       "bg": "cove",
+       "who": [
+        [
+         "andrea",
+         "up"
+        ]
+       ],
+       "light": "day",
+       "shot": "Andrea stands knee-deep in clear turquoise water at the granite cove in the first sun, holding out a smooth pink stone toward the camera.",
+       "cap": "One last dive at dawn. Then a stone from Andrea's garden. \"Legal. I checked.\""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "andrea_d_freedive",
+   "plan": "olb_freedive",
+   "fx": {
+    "pmood": 8
+   },
+   "scene": [
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea in a white rash-guard tee floats on clear turquoise water in the granite cove, morning, arms loose, eyes closed.",
+     "cap": "Andrea floats on the glass like it's a mattress. The lesson has already started."
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "shot": "Andrea treads water in the cove, morning sun, smiling slowly toward the camera, pink granite boulders behind.",
+     "say": [
+      [
+       "andrea",
+       "Lie back. Do nothing. That's the whole lesson. You'll hate it."
+      ]
+     ]
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea holds up a freediving watch above the water in the cove, morning, counting, calm grey-green eyes on the camera.",
+     "say": [
+      [
+       "andrea",
+       "In for four. Hold. Out for eight. Your heart will slow. Let it."
+      ]
+     ]
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "shot": "Andrea surfaces in the clear cove beside the camera's eye line, morning light, water streaming off cropped dark hair, laughing.",
+     "cap": "A minute twenty. Andrea ducks under to check your face, then comes up laughing."
+    },
+    {
+     "bg": "cove",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "shot": "Andrea sits on a sunlit pink granite boulder above the cove, morning, a towel around the shoulders, looking at the camera.",
+     "say": [
+      [
+       "andrea",
+       "You stopped fighting for eleven seconds. I counted. That was you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Count me down again. Stay close.\"",
+     "heart": true,
+     "tone": "sweet",
+     "fx": {
+      "sp": 6,
+      "b": 2
+     }
+    },
+    {
+     "t": "Ask how deep Andrea goes",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "\"Deeper than is sensible. Less than I'd like.\""
+    },
+    {
+     "t": "\"Eleven seconds is a personal best.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_d_aperitivo",
+   "plan": "olb_aperitivo",
+   "scene": [
+    {
+     "bg": "corso",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea in a white linen shirt at a café table on the granite-paved main street at dusk, a glass of orange soda, string lights above.",
+     "cap": "Orange soda for Andrea. There's a class in the water at six. The sea notices."
+    },
+    {
+     "bg": "corso",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea breaks a piece of warm focaccia over a small plate at the café table at dusk, offering it toward the camera.",
+     "say": [
+      [
+       "andrea",
+       "Focaccia. Then bottarga. Don't ask what it is. Taste it, then ask."
+      ]
+     ]
+    },
+    {
+     "bg": "corso",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea leans back in a café chair at dusk, listening with eyes half closed, the lit church front at the end of the street.",
+     "cap": "You talk about racing. Andrea counts your breaths and doesn't hide it."
+    },
+    {
+     "bg": "corso",
+     "who": [
+      [
+       "andrea",
+       "up"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea laughs at the café table at dusk, one hand over the mouth, string lights reflected in the glass of orange soda.",
+     "say": [
+      [
+       "andrea",
+       "You held your breath for the whole story about the first turn. Every time."
+      ]
+     ]
+    },
+    {
+     "bg": "corso",
+     "light": "night",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "andrea": "off"
+     },
+     "shot": "Andrea stops at a quiet corner off the main street at night, hands in pockets, smiling slowly toward the camera under a lamp.",
+     "say": [
+      [
+       "andrea",
+       "I'm not kissing you on a street corner. I want the cove for that."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Andrea's hand for the walk back",
+     "heart": true,
+     "tone": "sweet",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Tell Andrea about Chela",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "t": 2
+     },
+     "r": "\"Your grandmother sounds like the sea. Frightening, and right.\""
+    },
+    {
+     "t": "Fight Andrea for the bill",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "andrea_t_glass",
+   "leg": "R5",
+   "when": {
+    "seen": "andrea_d_freedive"
+   },
+   "bid": true,
+   "text": "Glass at six tomorrow. The cove is yours if you want it. Bring nothing.",
+   "opts": [
+    {
+     "t": "\"I'll bring my breath.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_t_wind",
+   "leg": "R5",
+   "when": {
+    "wd": 6,
+    "sp": 20
+   },
+   "bid": true,
+   "text": "Bastianu says wind at noon tomorrow. Don't fight it. Lean in and breathe out.",
+   "opts": [
+    {
+     "t": "\"Lean in. Breathe out. Got it.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Come and watch.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "andrea_t_late",
+   "leg": "R6",
+   "when": {
+    "flag": "olb_andrea_broke"
+   },
+   "text": "Two in the morning. I taught all week and never looked up. I'm good at it now.",
+   "opts": [
+    {
+     "t": "\"I'm sorry.\"",
+     "fx": {
+      "cx": 1
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "andrea_t_postcard",
+   "leg": "R7",
+   "when": {
+    "flag": "olb_andrea_memory"
+   },
+   "text": "The cove at six. No wind. A new stone in the garden, where yours was. Breathe.",
+   "opts": [
+    {
+     "t": "\"Breathing.\"",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Turn the stone over on your workbench",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Another harbour. Same you. Shoulders down.",
+    "Ciao. I found the quietest water in this town already.",
+    "You. Good. Breathe with me first. Then the paddock can have you."
+   ],
+   "flat": [
+    "I'm here. Do your work. I'll be at the water.",
+    "New town, same wind in your head. Shh.",
+    "I watched practice. You're holding your breath again."
+   ],
+   "down": [
+    "I miss the cove. Strange, missing rocks.",
+    "Sit a minute. Don't talk about lap times.",
+    "Long day of strangers. Let me look at someone I know."
+   ],
+   "cold": [
+    "Not now. I'm breathing through something.",
+    "Later. Calmer.",
+    "You were careless. I came a long way to be treated carefully."
+   ]
+  },
+  "chats": [
+   {
+    "id": "andrea_f_water",
+    "ask": "Ask what Andrea thinks of this water",
+    "line": "Too cold, too warm, too loud. Nothing is the cove. I'm learning that's fine.",
+    "opts": [
+     {
+      "t": "\"We'll find you a cove.\"",
+      "tone": "sweet",
+      "fx": {
+       "b": 3,
+       "sp": 2
+      }
+     },
+     {
+      "t": "\"You chose this.\"",
+      "tone": "honest",
+      "fx": {
+       "t": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "andrea_f_paddock",
+    "ask": "Ask how Andrea likes the paddock",
+    "line": "Everyone shouts. Nobody breathes. I started a class behind the hauler. Two came.",
+    "opts": [
+     {
+      "t": "\"Who came?\"",
+      "tone": "funny",
+      "fx": {
+       "b": 2
+      }
+     },
+     {
+      "t": "\"Save me a spot.\"",
+      "tone": "sweet",
+      "fx": {
+       "sp": 3
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "You breathed. Again. I saw it again.",
+    "I counted every lap. I lost count on the last one. Good."
+   ],
+   "pod": [
+    "A podium in a sea I don't know. Your shoulders were down."
+   ],
+   "pts": [
+    "Points. You fought this water too. One day you'll let it carry you."
+   ],
+   "back": [
+    "Hm. You held your breath for the whole moto."
+   ],
+   "dnf": [
+    "It stopped. You didn't. Come and sit."
+   ],
+   "crash": [
+    "Look at me. In for four. You're all right. I'm the one shaking."
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    13,
+    17,
+    {
+     "leg": [
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@water",
+    6,
+    12,
+    {
+     "leg": [
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@bar",
+    18,
+    22,
+    {
+     "leg": [
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ]
+  ]
+ },
+ "dock": [
+  {
+   "bg": "pontoon",
+   "light": "dim",
+   "who": [
+    [
+     "andrea",
+     "up"
+    ]
+   ],
+   "wear": {
+    "andrea": "off"
+   },
+   "shot": "Andrea walks along a floating pontoon in the last light, white linen shirt, freediving watch, smiling slowly toward the camera.",
+   "cap": "Andrea taps the dive watch. \"Slowly. We have the whole dock.\""
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "olb_andrea_con"
+   },
+   "x": "Venturi had your answer before the offer. Andrea had asked first, at the cove.",
+   "card": {
+    "pic": "envelope",
+    "lines": [
+     "Andrea Serra still coaches at the cove. Venturi still pays the lease.",
+     "One question, asked kindly. You never asked who wanted to know."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "olb_andrea_broke"
+   },
+   "x": "The Sunday after, Andrea taught a stranger at the cove and never once looked up.",
+   "card": {
+    "pic": "onecoffee",
+    "lines": [
+     "Andrea Serra chose the sea. It has never lied to Andrea.",
+     "A text from Olbia at two in the morning, weeks later. Then nothing."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "olb_andrea_sea"
+   },
+   "x": "Andrea dove off Sicily all summer. The record still has nobody's name on it.",
+   "card": {
+    "pic": "onecoffee",
+    "lines": [
+     "Andrea Serra chose the sea, and told you so first.",
+     "One text in August: a number, and a pink heart."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "olb_andrea_lie"
+   },
+   "x": "\"Nobody's waiting,\" you said at the cove. Andrea found out who was.",
+   "card": {
+    "pic": "onecoffee",
+    "lines": [
+     "Andrea Serra heard who was waiting from someone on the quay.",
+     "The cove was full the next morning. Andrea didn't look up."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "olb_andrea_follow"
+   },
+   "x": "From Győr on, Andrea found the quietest water in every town.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Andrea Serra left the cove for a season of loud harbours.",
+     "Breath class behind the hauler, every round. Two came. Then ten."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "hv_andrea"
+   },
+   "x": "At Havasu, Andrea was at the end of the dock, counting breaths.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "A promise made on the last night in Olbia, kept in the desert.",
+     "Two coffees on the dock rail. Andrea had counted the days in breaths."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "olb_andrea_memory"
+   },
+   "x": "One last dive at dawn, and a pink stone from Andrea's garden.",
+   "card": {
+    "pic": "granite",
+    "lines": [
+     "Andrea Serra, freediving coach, a granite cove facing Tavolara.",
+     "The stone sits on your workbench. Legal. Andrea checked."
+    ]
+   }
+  },
+  {
+   "x": "A freediving coach in Olbia counted your breaths once. You still count them.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Andrea Serra, freediving coach, Olbia.",
+     "In for four. Hold. Out for eight."
+    ]
+   }
+  }
+ ]
+}

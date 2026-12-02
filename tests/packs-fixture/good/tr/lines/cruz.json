@@ -1,0 +1,229 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "flat": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "down": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "cold": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ]
+  },
+  "1": {
+   "up": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "flat": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "down": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "cold": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ]
+  },
+  "2": {
+   "up": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "flat": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "down": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "cold": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "flat": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "down": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "cold": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ]
+  },
+  "-1": {
+   "up": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "flat": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "down": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "cold": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "cruz_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "cruz_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "cruz_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "cruz_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "c": "pat",
+ "n": "Pattaya",
+ "country": "Thailand",
+ "accent": "#f2a33a",
+ "trophy": "The Jomtien Sea Cup",
+ "world": "Present-day Jomtien Beach, Pattaya, Thailand: a long straight west-facing beach on the upper Gulf of Thailand, condo towers and tangled overhead cables, open-backed pickup taxis, spirit houses with red soda and incense, team gazebos and flags on the sand, gold light at six.",
+ "allow": [
+  "Pattaya",
+  "Jomtien",
+  "Thailand",
+  "the Gulf of Thailand",
+  "Koh Larn"
+ ],
+ "deny": [],
+ "limit": "normal",
+ "crime": false,
+ "drink": [
+  "club"
+ ],
+ "places": {
+  "paddock": {
+   "n": "The Jomtien beach paddock",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach",
+    "stay"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "venue": true,
+   "p": "Team gazebos and national flags on wide sand, grandstand scaffolding, the course's buoys offshore, condo towers behind",
+   "pn": "Canopy lights along the sand, the sea black, a lone ski under a cover",
+   "acts": [
+    "pat_a_practice"
+   ]
+  },
+  "club": {
+   "n": "Sabai Deck, Ying's beach club",
+   "kind": "bar",
+   "roles": [
+    "bar",
+    "party"
+   ],
+   "o": [
+    11,
+    26
+   ],
+   "p": "Teak decking on the sand, white daybeds, a low stage, a bar under a palm-thatch roof",
+   "pn": "The stage lit amber and violet, lanterns along the sand, the bar glowing, the suite's window above"
+  },
+  "rentals": {
+   "n": "The rental line",
+   "kind": "work",
+   "roles": [
+    "work",
+    "water"
+   ],
+   "o": [
+    8,
+    19
+   ],
+   "p": "A row of battered rental skis on the sand under umbrellas, a hand-painted price board with nothing readable, a hammock between two posts",
+   "pn": "The skis chained, a single bulb on a pole, the hammock"
+  },
+  "spirit": {
+   "n": "A roadside spirit house",
+   "kind": "shrine",
+   "roles": [],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A small ornate shrine on a pillar, red soda bottles with straws, marigold garlands, incense smoke, a power pole and cables behind",
+   "pn": "Candlelight on the shrine, the road's headlights passing"
+  },
+  "pier": {
+   "n": "Nok's dive boat at the pier",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    6,
+    19
+   ],
+   "p": "A blue-and-white wooden dive boat with tanks racked along the rail, the pier's concrete, Koh Larn on the horizon",
+   "pn": "The boat's deck light, the pier's lamps, fishing boats' green lights offshore"
+  },
+  "market": {
+   "n": "A night market",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    17,
+    24
+   ],
+   "dim": 1,
+   "pn": "Rows of stalls under bare bulbs, grills smoking, plastic stools, a canopy of tarps"
+  }
+ },
+ "ev": {
+  "paddock": {
+   "race": "Flags with no logos, a grandstand of scaffolding, the buoys out on the swell."
+  },
+  "club": {
+   "show": "The low stage set for a show, lights rigged, the sand packed with people far off."
+  }
+ },
+ "acts": [
+  {
+   "id": "pat_a_practice",
+   "at": "paddock",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {
+  "pat_dive": {
+   "label": "A sunset snorkel off Koh Larn",
+   "at": "pier",
+   "slot": "e",
+   "cost": 60,
+   "en": -10
+  },
+  "pat_market": {
+   "label": "Dinner at the night market",
+   "at": "market",
+   "slot": "e",
+   "cost": 15,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "sawasdee",
+   "khrap",
+   "kha",
+   "khop khun",
+   "mai pen rai",
+   "jai yen yen",
+   "Mae Ya Nang",
+   "Sabai"
+  ],
+  "check": true
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "v": 1,
+ "epoch": "2026-11-01",
+ "slots": [
+  [
+   "m",
+   "Morning",
+   8
+  ],
+  [
+   "a",
+   "Afternoon",
+   13
+  ],
+  [
+   "e",
+   "Evening",
+   18
+  ],
+  [
+   "n",
+   "Night",
+   22
+  ]
+ ],
+ "legs": [
+  {
+   "id": "L0",
+   "c": "mia",
+   "from": "2026-11-01",
+   "days": 5,
+   "kind": "home",
+   "week": "miami",
+   "depart": {
+    "wd": 5,
+    "slot": "a"
+   },
+   "next": "R1",
+   "gap": "Seventeen days."
+  },
+  {
+   "id": "R1",
+   "c": "kel",
+   "from": "2026-11-23",
+   "days": 7,
+   "kind": "race",
+   "stop": 0,
+   "week": "std",
+   "heat": "none",
+   "freight": 5200,
+   "rental": 3400,
+   "lodge": [
+    "crewmotel",
+    "teamhotel",
+    "niceplace"
+   ],
+   "gap": "Three weeks.",
+   "crew": [
+    "marin"
+   ],
+   "next": "L2"
+  },
+  {
+   "id": "L2",
+   "c": "mia",
+   "from": "2026-12-21",
+   "days": 5,
+   "kind": "home",
+   "week": "miami"
+  }
+ ],
+ "weeks": {
+  "std": {
+   "1m": "!arrive",
+   "1a": "ride",
+   "2m": "dawn",
+   "3a": "!turn",
+   "4a": "!duel",
+   "4n": "!twist",
+   "5m": "meeting",
+   "5a": "quali",
+   "5e": "hosp",
+   "5n": "!set",
+   "6m": "pre",
+   "6a": "moto1",
+   "6e": "press",
+   "7m": "morning",
+   "7a": "moto2",
+   "7e": "!resolve"
+  },
+  "miami": {
+   "1m": "!arrive",
+   "1a": "bay7",
+   "2m": "!hap",
+   "5a": "depart"
+  }
+ },
+ "roles": [
+  "stay",
+  "pits",
+  "eat",
+  "bar",
+  "beach",
+  "water",
+  "work",
+  "party"
+ ],
+ "lodging": {
+  "crewmotel": {
+   "night": 90,
+   "en": 50,
+   "leak": 0
+  },
+  "teamhotel": {
+   "night": 220,
+   "en": 60,
+   "leak": 0.2
+  },
+  "niceplace": {
+   "night": 450,
+   "en": 70
+  },
+  "home": {
+   "night": 0,
+   "en": 70
+  }
+ },
+ "rules": {
+  "purse": {
+   "std": [
+    6000,
+    4200,
+    3200,
+    2400,
+    1900,
+    1600,
+    1300,
+    1100,
+    900,
+    700,
+    550,
+    400
+   ],
+   "motoWin": 500
+  },
+  "costs": {
+   "bay7": 950,
+   "living": 200,
+   "entry": 450
+  },
+  "start": {
+   "cash": 6200,
+   "fol": 2400,
+   "spm": 50
+  },
+  "edgeCap": 0.02,
+  "capMode": "sum",
+  "bet": {
+   "stake": 10000,
+   "odds": {
+    "top3": [
+     1.2,
+     3
+    ],
+    "win": [
+     2,
+     12
+    ]
+   },
+   "cap": 40000
+  },
+  "band": {
+   "fee": [
+    10000,
+    40000
+   ],
+   "miss": 1.5
+  },
+  "parts": {
+   "pump": {
+    "launch": 0.005
+   },
+   "grate": {
+    "wear": 0.75
+   }
+  },
+  "sponsors": {
+   "vos": {
+    "sign": 15000,
+    "round": 2500
+   }
+  },
+  "music": {
+   "shows": {
+    "tr_label_night": {
+     "label": "Play the label night",
+     "at": "@bar",
+     "pay": [
+      1500,
+      4000
+     ],
+     "great": {
+      "mrep": 4,
+      "fol": 2000
+     },
+     "ok": {
+      "mrep": 1
+     },
+     "miss": {
+      "mrep": -2
+     }
+    }
+   }
+  }
+ },
+ "sets": [
+  "gate",
+  "plane",
+  "crewmotel",
+  "teamhotel",
+  "niceplace",
+  "hallway",
+  "hauler",
+  "box",
+  "truckcab",
+  "meeting",
+  "techbay",
+  "pontoon",
+  "medtent"
+ ],
+ "budget": {
+  "tr": 900,
+  "mia": 950,
+  "town": 230,
+  "hav": 260
+ },
+ "look": {
+  "place": "Photograph, natural light, salt haze.",
+  "portrait": "Portrait photograph, soft daylight.",
+  "cut": "Cinematic still, natural light.",
+  "eyes": "The camera is the viewer: nobody stands where it is.",
+  "guard": "Everyone is an invented adult, fully clothed. No logos or readable text."
+ },
+ "crimeTags": [
+  "throw",
+  "throwreview",
+  "run",
+  "desc",
+  "heat",
+  "case",
+  "raid",
+  "pinched"
+ ],
+ "en": [
+  "holeshot",
+  "moto",
+  "sponsons",
+  "Christmas"
+ ],
+ "ban": {
+  "gta": [
+   "Grand Theft Auto",
+   "GTA",
+   "Vice City",
+   "Leonida"
+  ],
+  "prompt": [
+   "sexy",
+   "sultry",
+   "seductive",
+   "lingerie",
+   "nude",
+   "bikini close-up",
+   "blood",
+   "gore"
+  ],
+  "agency": [
+   "Coast Guard",
+   "FWC",
+   "CBP",
+   "DEA"
+  ],
+  "crime": [
+   "cocaine",
+   "kilo",
+   "smuggle"
+  ],
+  "endear": [
+   "mijo",
+   "mija",
+   "papi",
+   "mami",
+   "bro",
+   "sis"
+  ],
+  "deny": [
+   "Red Bull"
+  ]
+ }
+}

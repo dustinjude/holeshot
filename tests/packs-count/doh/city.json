@@ -1,0 +1,173 @@
+{
+ "c": "doh",
+ "n": "Doha",
+ "country": "Qatar",
+ "accent": "#c9c2b6",
+ "trophy": "The Pearl Cup",
+ "world": "Present-day Doha, Qatar: the Corniche's curve, wooden dhows moored against the glass towers of West Bay, the pastel blocks of the old port, lantern-lit market lanes, soft gold winter evenings, heat haze at noon.",
+ "allow": [
+  "Doha",
+  "Qatar",
+  "the Corniche",
+  "West Bay",
+  "the Gulf",
+  "the old port"
+ ],
+ "deny": [
+  "Al Thani",
+  "Al Nahyan",
+  "Al Maktoum",
+  "Al Qasimi",
+  "Al Sabah"
+ ],
+ "limit": "restraint",
+ "crime": false,
+ "drink": [
+  "hotelbar"
+ ],
+ "places": {
+  "quay": {
+   "n": "The quay paddock",
+   "kind": "pits",
+   "roles": [
+    "pits"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "venue": true,
+   "p": "Ski trailers and white canopies on stone quay in front of pastel port blocks, the walled basin flat and bright, cranes far off",
+   "pn": "Work lights on the canopies, the basin black, the old port's lamps reflected in still water",
+   "acts": [
+    "doh_a_practice"
+   ]
+  },
+  "dhows": {
+   "n": "The dhow harbour",
+   "kind": "water",
+   "roles": [
+    "water",
+    "beach",
+    "party"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "Wooden dhows with high sterns rafted together, coiled rope, the West Bay towers across the water in haze",
+   "pn": "Dhows strung with warm lights, the towers lit beyond, a dinner table on a deck with no one at it yet"
+  },
+  "souq": {
+   "n": "The market lanes",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    16,
+    24
+   ],
+   "p": "Mud-plaster walls, wooden shutters, spice sacks, a hooded falcon on a perch",
+   "pn": "Lanterns in the lanes, shop doors open, smoke from a grill"
+  },
+  "yard": {
+   "n": "Faisal's club boatyard",
+   "kind": "work",
+   "roles": [
+    "work",
+    "water"
+   ],
+   "o": [
+    5,
+    18
+   ],
+   "p": "A gravel yard with dhow hulls on cradles, a slipway, a shade awning with a coffee pot and floor cushions",
+   "pn": "One floodlight on a half-built hull, the slipway glinting"
+  },
+  "hotel": {
+   "n": "The Saffron Quay Hotel",
+   "kind": "hotel",
+   "roles": [
+    "stay"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A marble lobby with a fountain, tall palms in pots, a concierge desk with nothing readable on it",
+   "pn": "The lobby at midnight: low light, the lifts, a luggage cart",
+   "lodge": "teamhotel"
+  },
+  "hotelbar": {
+   "n": "The hotel's licensed bar",
+   "kind": "bar",
+   "roles": [
+    "bar"
+   ],
+   "o": [
+    18,
+    25
+   ],
+   "dim": 1,
+   "pn": "A low-lit lounge with a long bar, leather chairs, a pianist's empty stool, the Corniche through glass"
+  }
+ },
+ "ev": {
+  "quay": {
+   "race": "Canopies, flags with no logos, a grandstand far off, the course buoys on the basin."
+  },
+  "dhows": {
+   "dinner": "A long table laid on the restored dhow, lamps lit, the harbour calm."
+  }
+ },
+ "acts": [
+  {
+   "id": "doh_a_practice",
+   "at": "quay",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {
+  "doh_souq": {
+   "label": "Dinner in the market lanes",
+   "at": "souq",
+   "slot": "e",
+   "cost": 60,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "as-salamu alaykum",
+   "shukran",
+   "yalla",
+   "inshallah",
+   "mabrook",
+   "karak",
+   "gahwa"
+  ],
+  "check": true
+ }
+}

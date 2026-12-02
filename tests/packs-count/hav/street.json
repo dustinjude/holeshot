@@ -1,0 +1,118 @@
+[
+ {
+  "id": "hav_st_lighthouse",
+  "at": "coppercove",
+  "scene": [
+   {
+    "bg": "coppercove",
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
+    "shot": "Wide shot: A tiny replica lighthouse on the shore, Rory crouched beside it delighted",
+    "cap": "Placeholder: the cutest thing ever."
+   },
+   {
+    "bg": "coppercove",
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
+    "shot": "Medium shot: A tiny replica lighthouse on the shore, Rory crouched beside it delighted",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Smile",
+    "fx": {
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "hav_st_bridge",
+  "at": "channel",
+  "scene": [
+   {
+    "bg": "channel",
+    "who": [],
+    "shot": "Wide shot: Tourists photographing the old stone bridge from the channel walk",
+    "cap": "Placeholder: they can't believe it's real."
+   },
+   {
+    "bg": "channel",
+    "who": [],
+    "shot": "Medium shot: Tourists photographing the old stone bridge from the channel walk",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Tell them the story",
+    "fx": {
+     "xp": {
+      "charm": 3
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "hav_st_poker",
+  "at": "channel",
+  "scene": [
+   {
+    "bg": "channel",
+    "who": [],
+    "shot": "Wide shot: Boats roaring through the channel on a poker run, crowds on the banks",
+    "cap": "Placeholder: the poker run."
+   },
+   {
+    "bg": "channel",
+    "who": [],
+    "shot": "Medium shot: Boats roaring through the channel on a poker run, crowds on the banks",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Watch",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "hav_st_heat",
+  "at": "coppercove",
+  "scene": [
+   {
+    "bg": "coppercove",
+    "who": [],
+    "shot": "Wide shot: The paddock at noon, everyone under canopies, heat shimmer on the sand",
+    "cap": "Placeholder: hot at noon, even now."
+   },
+   {
+    "bg": "coppercove",
+    "who": [],
+    "shot": "Medium shot: The paddock at noon, everyone under canopies, heat shimmer on the sand",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Drink water",
+    "fx": {
+     "en": 5
+    }
+   }
+  ]
+ }
+]

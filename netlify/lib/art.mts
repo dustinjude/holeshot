@@ -14,8 +14,10 @@
 // - HS_ART=off stops all making; pictures already kept are still served
 // - no more than HS_ART_DAILY new pictures a day (150 unless set; 0 for no limit)
 //
-// Both functions (art.mts serves, artmake.mts makes) and the test (tests/art.mjs) use this file. The store and the image
-// model are passed in, so the logic runs in the test without Netlify or the network.
+// Both functions (art.mts serves, artmake.mts makes) and the test (tests/art-old.mjs) use this file. The store and the image
+// model are passed in, so the logic runs in the test without Netlify or the network. The machinery (artMachine, below) takes
+// its configuration as an argument, so the tour (tourart.mts) runs the same locks, strikes and daily count on its own
+// catalog and store.
 import { createHash } from "node:crypto";
 import { GoogleGenAI, Modality, type GenerateContentParameters, type GenerateContentResponse } from "@google/genai";
 // The story scenes, one picture each, written out by build.mjs from src/city/lines/*.json (see SCENES below).
@@ -23,8 +25,10 @@ import SCENES from "./scenes.json" with { type: "json" };
 import {vegasText} from '../../src/vegas/edition.mjs';
 
 // from: the picture this one is made from (an edit of it). refs: more pictures given to the model alongside it, so a scene
-// can show the people of the city as they look in their own portraits.
-export type Spec = { ar: "16:9" | "1:1"; p: string; from?: string; refs?: string[] };
+// can show the people of the city as they look in their own portraits. The rest is the tour's (tourart.mts): 3:4, imgs
+// (reference renders read from files, for an anchor), lazy (made only when a player asks, never by the fill) and the
+// catalog file the picture belongs to (c).
+export type Spec = { ar: "16:9" | "1:1" | "3:4"; p: string; from?: string; refs?: string[]; imgs?: string[]; lazy?: boolean; c?: string };
 
 // ---- how every picture should look ----
 const LOOK = "A photorealistic documentary photograph that could pass for a real photo taken on location: full-frame camera, 28mm lens, eye level, natural available light, true-to-life color, deep shadows, fine film grain. Not a render and not an illustration.";
@@ -269,24 +273,35 @@ for (const [key, sc] of Object.entries(SC).sort((a, b) => +!!a[1].of - +!!b[1].o
       p: `${CUTLOOK} Make another shot from the same scene as the first picture, a little later: the same place, the same time of day and light, and anyone who appears in both wearing the same clothes. Change camera distance or angle from the first picture. ${coverage} ${people} ${EYES} Anyone else the words mention is drawn as they describe. Someone who is in the first picture but not in these words has left. What is happening now: ${sc.what} ${SRULES}` };
 }
 
-// Tags follow the individual picture's prompt and references. Preserve existing tags across the global scene suffix change
-// so already paid-for photos still load. VER changes every tag at once.
-const VER = "2";
-for(const spec of Object.values(CATALOG))spec.p=vegasText(spec.p);
-const TAGS: Record<string, string> = {};
-export function tagOf(key: string): string {
-  if (!Object.hasOwn(CATALOG, key)) throw new Error("no such picture: " + key);
-  if (TAGS[key]) return TAGS[key];
-  const s = CATALOG[key];
-  const taggedPrompt = (key.startsWith("t-") || Object.hasOwn(SC, key)) && s.p.endsWith(SRULES)
-    ? s.p.slice(0, -SRULES.length) + LEGACY_SCENE_SUFFIX : s.p;
-  return (TAGS[key] = createHash("sha256").update([VER, s.ar, taggedPrompt, s.from ? tagOf(s.from) : "", ...(s.refs || []).map(tagOf)].join("|")).digest("hex").slice(0, 10));
-}
-const idOf = (key: string) => key + "." + tagOf(key);
-
-// ---- the image model ----
+// ---- the machinery, given its configuration ----
+// Everything below works on a configuration: the catalog, the version that goes into every tag, the daily cap's default and
+// the name of the Blobs store the functions open. Today's game uses OLD (further down) and its functions call the same
+// exports as before. The tour (tourart.mts) builds its own configuration from the compiled catalog and adds what only it
+// needs: reference pictures read from files, pins, lazy pictures and its own fill order.
 export type Img = { type: string; data: Uint8Array; model?: string };
 export type Gen = (spec: Spec, base?: Img, refs?: Img[]) => Promise<Img>;
+type Env = (k: string) => string | undefined;
+type Out = { status: number; body: Record<string, unknown> };
+// What manifest() reports, and what a fill order is given.
+export type Status = { on: boolean; total: number; ready: Record<string, string>; rest: string[]; busy: string[]; gone: string[]; today?: { n: number; max: number }; note?: { key: string; why: string; ago: number } };
+export type ArtConfig = {
+  store: string;                       // the Blobs store the functions open
+  ver: string;                         // goes into every tag, so changing it remakes everything
+  catalog: Record<string, Spec>;
+  dailyDefault: number;                // the daily cap when HS_ART_DAILY is not set; 0 is no limit
+  // The prompt a tag hashes, when it is not the prompt itself (today's scenes keep the tags of an older suffix).
+  tagText?: (key: string, spec: Spec) => string;
+  // More things a tag hashes, after the prompt and the tags of what it is made from (the tour's reference files).
+  tagExtra?: (key: string, spec: Spec) => string[];
+  // Pictures sent with a spec that are not in the store: the tour's reference renders for an anchor, read from files.
+  files?: (key: string, spec: Spec) => Promise<Img[]>;
+  // True for a picture that may only be used by others once it is pinned (the tour's anchors and their mood edits).
+  needsPin?: (key: string) => boolean;
+  // The order the scheduled fill considers pictures in. Without it: first, then whatever is left in catalog order.
+  first?: string[];
+  order?: (status: Status, store: any, now: number) => Promise<string[]>;
+};
+
 // Thrown by a Gen. soft means the attempt cost nothing and says nothing about the prompt (the gateway was busy, away, or
 // refused the request outright), so it is not counted against the picture. What is counted is an answer that was paid for
 // and had no picture in it.
@@ -296,11 +311,11 @@ export class GenError extends Error {
 }
 
 const IMAGE_MODEL = "gemini-3.1-flash-image";
-type Env = (k: string) => string | undefined;
 export const gateway = (env: Env) => !!(env("NETLIFY_AI_GATEWAY_URL") && env("NETLIFY_AI_GATEWAY_KEY"));
 export const enabled = (env: Env) => gateway(env) && (env("HS_ART") || "").toLowerCase() !== "off";
-// A day's limit shared by queued photos and direct player requests. HS_ART_DAILY sets it; 0 means no limit. The day is UTC.
-export const dailyCap = (env: Env) => { const n = parseInt(env("HS_ART_DAILY") || "", 10); return Number.isFinite(n) && n >= 0 ? n : 150; };
+// A day's limit shared by queued photos and direct player requests. HS_ART_DAILY sets it; 0 means no limit; otherwise the
+// configuration's default. The day is UTC.
+export const capOf = (env: Env, dflt: number) => { const n = parseInt(env("HS_ART_DAILY") || "", 10); return Number.isFinite(n) && n >= 0 ? n : dflt; };
 const dayKey = (now: number) => "day/" + new Date(now).toISOString().slice(0, 10);
 const spent = async (store: any, now: number): Promise<number> => +((await store.get(dayKey(now), { type: "json" }))?.n || 0);
 async function changeSpent(store: any, now: number, delta: 1 | -1, cap = 0) {
@@ -350,128 +365,183 @@ export function imageGenerator(env: Env, generate?: (params: GenerateContentPara
 
 // ---- keeping them ----
 // store is a Netlify Blobs store (or the test's stand-in). Pictures are kept under img/, locks under lock/, and a note of
-// failed attempts under fail/, each named by picture and tag.
+// failed attempts under fail/, each named by picture and tag. A pin (the tour's only) is pin/<picture>, holding the tag
+// that was approved.
 const LOCK_MS = 150_000;         // longer than one picture is allowed to take, so a lock left by a crash clears itself
 const STRIKES = 3, REST_MS = 7 * 864e5;
-type Out = { status: number; body: Record<string, unknown> };
 const out = (status: number, body: Record<string, unknown>): Out => ({ status, body });
+type MakeOpts = { store: any; gen: Gen; on: boolean; now?: number; cap?: number };
 
-// Where things stand: ready is every picture that exists, as {picture: tag}; rest is every one that does not; busy is those
-// being made right now (a picture counts as busy while the one it is edited from is being made); gone is those that have
-// failed too often, and anything edited from them; note is the latest failure. The city asks for this as it opens, and
-// every few seconds while it is waiting for a picture.
-export async function manifest(store: any, on: boolean, now = Date.now(), cap = 0): Promise<Record<string, unknown>> {
-  const ready: Record<string, string> = {}, locked: string[] = [], failed: string[] = [];
-  const { blobs } = await store.list();   // pictures, locks and failure notes together: a few hundred short names at most
-  for (const b of blobs) {
-    const name = String(b.key), slash = name.indexOf("/"), dot = name.lastIndexOf("."), key = name.slice(slash + 1, dot);
-    if (slash < 0 || dot < slash || !Object.hasOwn(CATALOG, key) || tagOf(key) !== name.slice(dot + 1)) continue;
-    const kind = name.slice(0, slash);
-    if (kind === "img") ready[key] = tagOf(key); else if (kind === "lock") locked.push(key); else if (kind === "fail") failed.push(key);
+export function artMachine(cfg: ArtConfig) {
+  const CAT = cfg.catalog, TAGS: Record<string, string> = {};
+  function tagOf(key: string): string {
+    if (!Object.hasOwn(CAT, key)) throw new Error("no such picture: " + key);
+    if (TAGS[key]) return TAGS[key];
+    const s = CAT[key];
+    const text = cfg.tagText ? cfg.tagText(key, s) : s.p;
+    return (TAGS[key] = createHash("sha256").update([cfg.ver, s.ar, text, s.from ? tagOf(s.from) : "", ...(s.refs || []).map(tagOf), ...(cfg.tagExtra ? cfg.tagExtra(key, s) : [])].join("|")).digest("hex").slice(0, 10));
   }
-  const live = new Set<string>(), dead = new Set<string>();
-  for (const key of locked) { const l = await store.get("lock/" + idOf(key), { type: "json" }); if (l && now - (l.t || 0) < LOCK_MS) live.add(key); }
-  for (const key of failed) { const f = await store.get("fail/" + idOf(key), { type: "json" }); if (f && f.n >= STRIKES && now - f.t < REST_MS) dead.add(key); }
-  const deps = (key: string) => [CATALOG[key].from, ...(CATALOG[key].refs || [])].filter(Boolean) as string[];
-  const up = (key: string, set: Set<string>): boolean => set.has(key) || deps(key).some(k => up(k, set));
-  const rest = Object.keys(CATALOG).filter(k => !ready[k]);
-  const note = await store.get("note", { type: "json" });   // the latest failure, if it is from the last hour
-  // rest is every picture not made yet, in the order they should be made (a picture after the one it is edited from)
-  // today: how many pictures have been made today against the day's limit, when there is one
-  const today = cap ? { n: await spent(store, now), max: cap } : undefined;
-  return { on, total: Object.keys(CATALOG).length, ready, rest, ...(today ? { today } : {}), busy: rest.filter(k => up(k, live)), gone: rest.filter(k => up(k, dead)),
-    ...(note && now - note.t < 36e5 ? { note: { key: String(note.key), why: String(note.why), ago: Math.round((now - note.t) / 1000) } } : {}) };
-}
+  const idOf = (key: string) => key + "." + tagOf(key);
+  const deps = (key: string) => [CAT[key].from, ...(CAT[key].refs || [])].filter(Boolean) as string[];
+  const dailyCap = (env: Env) => capOf(env, cfg.dailyDefault);
 
-export async function nextPhoto(store: any, now: number, cap: number) {
-  if (cap && await spent(store, now) >= cap) return;
-  const note = await store.get("note", { type: "json" });
-  if (note?.retryAt > now) return;
-  const status = await manifest(store, true, now) as { ready: Record<string, string>; rest: string[]; busy: string[]; gone: string[] };
-  const pending = new Set(status.rest), unavailable = new Set([...status.busy, ...status.gone]);
-  const first = ["vesper-night", "jules-flat", "stage-blue", "stage-amber", "stage-bow", "lydia-flat", "silas-flat"];
-  return [...first, ...status.rest].find(key => {
-    if (!pending.has(key) || unavailable.has(key)) return false;
-    if (note?.key === key && now - note.t < 5 * 60_000) return false;
-    const spec = CATALOG[key];
-    return (!spec.from || status.ready[spec.from]) && (spec.refs || []).every(ref => status.ready[ref]);
-  });
-}
+  // A picture is pinned when pin/<picture> holds its current tag. P2's pin function writes it, as the tag itself or as
+  // {tag}; both are read.
+  async function pinned(store: any, key: string): Promise<boolean> {
+    if (!Object.hasOwn(CAT, key)) return false;
+    const v = await store.get("pin/" + key);
+    if (v == null) return false;
+    let tag: unknown = v;
+    if (typeof v === "string") { try { tag = JSON.parse(v); } catch { tag = v; } }
+    if (tag && typeof tag === "object") tag = (tag as { tag?: unknown }).tag;
+    return tag === tagOf(key);
+  }
 
-// One picture, for the address /api/art/<tag>/<picture>. Null if there is no such picture or it has not been made.
-export async function fetchImg(store: any, tag: string, key: string): Promise<{ data: ReadableStream; type: string } | null> {
-  if (!Object.hasOwn(CATALOG, key) || tagOf(key) !== tag) return null;
-  const hit = await store.getWithMetadata("img/" + idOf(key), { type: "stream" });
-  return hit ? { data: hit.data, type: String(hit.metadata?.type || "image/png") } : null;
-}
-
-// Makes one picture if it has not been made. What it answers:
-//   {ok:true, key, tag}            it exists now (made is true if this call made it)
-//   {ok:false, again:true, ...}    the picture it is edited from had to be made first and now exists (key and tag are that one's)
-//   {ok:false, wait:seconds}       someone else is making it, or the gateway is busy
-//   {error:"gone"}                 it has failed too often; leave it alone
-//   {error:"off"}                  making is switched off
-// makeAll below is what the function calls: it keeps going until the picture asked for exists or cannot be made.
-export async function make(key: string, d: { store: any; gen: Gen; on: boolean; now?: number; cap?: number }): Promise<Out> {
-  if (typeof key !== "string" || !Object.hasOwn(CATALOG, key)) return out(400, { error: "unknown picture" });
-  const { store } = d, now = d.now ?? Date.now(), spec = CATALOG[key], tag = tagOf(key), id = idOf(key);
-  if (await store.getMetadata("img/" + id)) return out(200, { ok: true, key, tag });
-  if (!d.on) return out(503, { error: "off" });
-  // what it is made from, and its references: any that do not exist yet are made first, one per call, and the city asks again
-  const need: Img[] = [];
-  for (const dep of [spec.from, ...(spec.refs || [])].filter(Boolean) as string[]) {
-    const got = await store.getWithMetadata("img/" + idOf(dep), { type: "arrayBuffer" });
-    if (!got) {
-      const r = await make(dep, d);
-      return r.body.ok ? out(200, { ok: false, again: true, key: r.body.key, tag: r.body.tag }) : r;
+  // Where things stand: ready is every picture that exists, as {picture: tag}; rest is every one that does not; busy is those
+  // being made right now (a picture counts as busy while the one it is edited from is being made); gone is those that have
+  // failed too often, and anything edited from them; note is the latest failure. only, when given, limits the answer to the
+  // pictures it says yes to (the tour's answer for one town).
+  async function manifest(store: any, on: boolean, now = Date.now(), cap = 0, only?: (key: string) => boolean): Promise<Status> {
+    const ready: Record<string, string> = {}, locked: string[] = [], failed: string[] = [];
+    const { blobs } = await store.list();   // pictures, locks and failure notes together
+    for (const b of blobs) {
+      const name = String(b.key), slash = name.indexOf("/"), dot = name.lastIndexOf("."), key = name.slice(slash + 1, dot);
+      if (slash < 0 || dot < slash || !Object.hasOwn(CAT, key) || tagOf(key) !== name.slice(dot + 1)) continue;
+      const kind = name.slice(0, slash);
+      if (kind === "img") ready[key] = tagOf(key); else if (kind === "lock") locked.push(key); else if (kind === "fail") failed.push(key);
     }
-    need.push({ type: String(got.metadata?.type || "image/png"), data: new Uint8Array(got.data) });
+    const live = new Set<string>(), dead = new Set<string>();
+    for (const key of locked) { const l = await store.get("lock/" + idOf(key), { type: "json" }); if (l && now - (l.t || 0) < LOCK_MS) live.add(key); }
+    for (const key of failed) { const f = await store.get("fail/" + idOf(key), { type: "json" }); if (f && f.n >= STRIKES && now - f.t < REST_MS) dead.add(key); }
+    const up = (key: string, set: Set<string>): boolean => set.has(key) || deps(key).some(k => up(k, set));
+    const keys = only ? Object.keys(CAT).filter(only) : Object.keys(CAT);
+    if (only) for (const k of Object.keys(ready)) if (!only(k)) delete ready[k];
+    const rest = keys.filter(k => !ready[k]);
+    const note = await store.get("note", { type: "json" });   // the latest failure, if it is from the last hour
+    // today: how many pictures have been made today against the day's limit, when there is one
+    const today = cap ? { n: await spent(store, now), max: cap } : undefined;
+    return { on, total: keys.length, ready, rest, ...(today ? { today } : {}), busy: rest.filter(k => up(k, live)), gone: rest.filter(k => up(k, dead)),
+      ...(note && now - note.t < 36e5 ? { note: { key: String(note.key), why: String(note.why), ago: Math.round((now - note.t) / 1000) } } : {}) };
   }
-  const base = spec.from ? need.shift() : undefined;
-  const fail = await store.get("fail/" + id, { type: "json" });
-  if (fail && fail.n >= STRIKES && now - fail.t < REST_MS) return out(410, { error: "gone" });
-  // one maker at a time: the lock is taken only if nobody holds it, or if the holder is long past the time a function may run
-  const mine = { t: now };
-  let took = (await store.setJSON("lock/" + id, mine, { onlyIfNew: true })).modified;
-  if (!took) {
-    const cur = await store.getWithMetadata("lock/" + id, { type: "json" });
-    if (cur && now - (cur.data?.t || 0) < LOCK_MS) return out(200, { ok: false, wait: 8 });
-    took = cur ? (await store.setJSON("lock/" + id, mine, { onlyIfMatch: cur.etag })).modified : (await store.setJSON("lock/" + id, mine, { onlyIfNew: true })).modified;
-    if (!took) return out(200, { ok: false, wait: 8 });
+
+  // The next picture the scheduled fill should ask for: the first, in the configuration's order, that is still to make, is
+  // not lazy, busy or given up on, was not the last failure in the past five minutes, and has everything it is made from,
+  // with every pinned-only picture among those pinned.
+  async function nextPhoto(store: any, now: number, cap: number): Promise<string | undefined> {
+    if (cap && await spent(store, now) >= cap) return;
+    const note = await store.get("note", { type: "json" });
+    if (note?.retryAt > now) return;
+    const status = await manifest(store, true, now);
+    const pending = new Set(status.rest), unavailable = new Set([...status.busy, ...status.gone]);
+    const order = cfg.order ? await cfg.order(status, store, now) : [...(cfg.first || []), ...status.rest];
+    const pins: Record<string, Promise<boolean>> = {};
+    const pinOk = (k: string) => !cfg.needsPin?.(k) ? Promise.resolve(true) : (pins[k] ||= pinned(store, k));
+    for (const key of order) {
+      if (!pending.has(key) || unavailable.has(key)) continue;
+      if (note?.key === key && now - note.t < 5 * 60_000) continue;
+      const spec = CAT[key];
+      if (spec.lazy) continue;
+      if (!((!spec.from || status.ready[spec.from]) && (spec.refs || []).every(ref => status.ready[ref]))) continue;
+      let ok = true;
+      for (const d of deps(key)) if (!(await pinOk(d))) { ok = false; break; }
+      if (ok) return key;
+    }
   }
-  let reserved = false;
-  try {
+
+  // One picture, for the address /api/art/<tag>/<picture>. Null if there is no such picture or it has not been made.
+  async function fetchImg(store: any, tag: string, key: string): Promise<{ data: ReadableStream; type: string } | null> {
+    if (!Object.hasOwn(CAT, key) || tagOf(key) !== tag) return null;
+    const hit = await store.getWithMetadata("img/" + idOf(key), { type: "stream" });
+    return hit ? { data: hit.data, type: String(hit.metadata?.type || "image/png") } : null;
+  }
+
+  // Makes one picture if it has not been made. What it answers:
+  //   {ok:true, key, tag}            it exists now (made is true if this call made it)
+  //   {ok:false, again:true, ...}    the picture it is edited from had to be made first and now exists (key and tag are that one's)
+  //   {ok:false, wait:seconds}       someone else is making it, or the gateway is busy
+  //   {ok:false, wait:3600, pin:true} it is made from a picture that has not been pinned yet (the tour only)
+  //   {error:"gone"}                 it has failed too often; leave it alone
+  //   {error:"off"}                  making is switched off
+  // makeAll below is what the function calls: it keeps going until the picture asked for exists or cannot be made.
+  async function make(key: string, d: MakeOpts): Promise<Out> {
+    if (typeof key !== "string" || !Object.hasOwn(CAT, key)) return out(400, { error: "unknown picture" });
+    const { store } = d, now = d.now ?? Date.now(), spec = CAT[key], tag = tagOf(key), id = idOf(key);
     if (await store.getMetadata("img/" + id)) return out(200, { ok: true, key, tag });
-    const reservation = await changeSpent(store, now, 1, d.cap);
-    if (reservation !== "ok") return reservation === "capped"
-      ? out(200, { ok: false, wait: 3600, capped: true }) : out(200, { ok: false, wait: 8 });
-    reserved = true;
-    const img = await d.gen(spec, base, need.length ? need : undefined);
-    const bytes = img.data.buffer.slice(img.data.byteOffset, img.data.byteOffset + img.data.byteLength) as ArrayBuffer;   // Blobs takes an ArrayBuffer
-    await store.set("img/" + id, bytes, { metadata: { type: img.type, model: img.model || "", at: new Date(now).toISOString() }, onlyIfNew: true });
-    return out(200, { ok: true, key, tag, made: true });
-  } catch (e: any) {
-    if (!reserved) throw e;
-    const soft = e instanceof GenError && e.soft;
-    console.error("art: " + key + " failed:", e?.message || e);
-    // the latest failure is kept where the list of pictures can show it, so a fault can be read without the function logs
-    await store.setJSON("note", { t: now, key, why: String(e?.message || e).slice(0, 200), ...(soft ? { retryAt: now + (e.wait || 60) * 1000 } : {}) }).catch(() => {});
-    if (soft) {
-      await changeSpent(store, now, -1).catch(() => {});
-      return out(200, { ok: false, wait: e.wait || 60 });
+    if (!d.on) return out(503, { error: "off" });
+    // what it is made from, and its references: any that do not exist yet are made first, one per call, and the city asks again
+    const need: Img[] = [];
+    for (const dep of deps(key)) {
+      const got = await store.getWithMetadata("img/" + idOf(dep), { type: "arrayBuffer" });
+      if (!got) {
+        const r = await make(dep, d);
+        return r.body.ok ? out(200, { ok: false, again: true, key: r.body.key, tag: r.body.tag }) : r;
+      }
+      if (cfg.needsPin?.(dep) && !(await pinned(store, dep))) return out(200, { ok: false, wait: 3600, pin: true });
+      need.push({ type: String(got.metadata?.type || "image/png"), data: new Uint8Array(got.data) });
     }
-    const n = fail && now - fail.t < REST_MS ? fail.n + 1 : 1;
-    await store.setJSON("fail/" + id, { n, t: now, why: String(e?.message || e).slice(0, 200) });
-    return n >= STRIKES ? out(410, { error: "gone" }) : out(200, { ok: false, wait: 20 * n });
-  } finally {
-    await store.delete("lock/" + id).catch(() => {});
+    const base = spec.from ? need.shift() : undefined;
+    if (cfg.files) need.push(...await cfg.files(key, spec));
+    const fail = await store.get("fail/" + id, { type: "json" });
+    if (fail && fail.n >= STRIKES && now - fail.t < REST_MS) return out(410, { error: "gone" });
+    // one maker at a time: the lock is taken only if nobody holds it, or if the holder is long past the time a function may run
+    const mine = { t: now };
+    let took = (await store.setJSON("lock/" + id, mine, { onlyIfNew: true })).modified;
+    if (!took) {
+      const cur = await store.getWithMetadata("lock/" + id, { type: "json" });
+      if (cur && now - (cur.data?.t || 0) < LOCK_MS) return out(200, { ok: false, wait: 8 });
+      took = cur ? (await store.setJSON("lock/" + id, mine, { onlyIfMatch: cur.etag })).modified : (await store.setJSON("lock/" + id, mine, { onlyIfNew: true })).modified;
+      if (!took) return out(200, { ok: false, wait: 8 });
+    }
+    let reserved = false;
+    try {
+      if (await store.getMetadata("img/" + id)) return out(200, { ok: true, key, tag });
+      const reservation = await changeSpent(store, now, 1, d.cap);
+      if (reservation !== "ok") return reservation === "capped"
+        ? out(200, { ok: false, wait: 3600, capped: true }) : out(200, { ok: false, wait: 8 });
+      reserved = true;
+      const img = await d.gen(spec, base, need.length ? need : undefined);
+      const bytes = img.data.buffer.slice(img.data.byteOffset, img.data.byteOffset + img.data.byteLength) as ArrayBuffer;   // Blobs takes an ArrayBuffer
+      await store.set("img/" + id, bytes, { metadata: { type: img.type, model: img.model || "", at: new Date(now).toISOString() }, onlyIfNew: true });
+      return out(200, { ok: true, key, tag, made: true });
+    } catch (e: any) {
+      if (!reserved) throw e;
+      const soft = e instanceof GenError && e.soft;
+      console.error("art: " + key + " failed:", e?.message || e);
+      // the latest failure is kept where the list of pictures can show it, so a fault can be read without the function logs
+      await store.setJSON("note", { t: now, key, why: String(e?.message || e).slice(0, 200), ...(soft ? { retryAt: now + (e.wait || 60) * 1000 } : {}) }).catch(() => {});
+      if (soft) {
+        await changeSpent(store, now, -1).catch(() => {});
+        return out(200, { ok: false, wait: e.wait || 60 });
+      }
+      const n = fail && now - fail.t < REST_MS ? fail.n + 1 : 1;
+      await store.setJSON("fail/" + id, { n, t: now, why: String(e?.message || e).slice(0, 200) });
+      return n >= STRIKES ? out(410, { error: "gone" }) : out(200, { ok: false, wait: 20 * n });
+    } finally {
+      await store.delete("lock/" + id).catch(() => {});
+    }
   }
+
+  // Makes a picture and, first, whatever it is made from: a scene needs its place and up to three portraits, each of which may be
+  // an edit itself, so it keeps going for up to eight pictures in one call.
+  async function makeAll(key: string, d: MakeOpts): Promise<Out> {
+    let r = await make(key, d);
+    for (let i = 0; i < 8 && r.body.again; i++) r = await make(key, d);
+    return r;
+  }
+
+  return { cfg, store: cfg.store, catalog: CAT, tagOf, idOf, deps, dailyCap, pinned, manifest, nextPhoto, fetchImg, make, makeAll };
 }
 
-// Makes a picture and, first, whatever it is made from: a scene needs its place and up to three portraits, each of which may be
-// an edit itself, so it keeps going for up to eight pictures in one call.
-export async function makeAll(key: string, d: { store: any; gen: Gen; on: boolean; now?: number; cap?: number }): Promise<Out> {
-  let r = await make(key, d);
-  for (let i = 0; i < 8 && r.body.again; i++) r = await make(key, d);
-  return r;
-}
+// ---- today's configuration ----
+// Tags follow the individual picture's prompt and references. Preserve existing tags across the global scene suffix change
+// so already paid-for photos still load. VER changes every tag at once.
+const VER = "2";
+for(const spec of Object.values(CATALOG))spec.p=vegasText(spec.p);
+export const OLD = artMachine({
+  store: "art", ver: VER, catalog: CATALOG, dailyDefault: 150,
+  tagText: (key, s) => (key.startsWith("t-") || Object.hasOwn(SC, key)) && s.p.endsWith(SRULES) ? s.p.slice(0, -SRULES.length) + LEGACY_SCENE_SUFFIX : s.p,
+  first: ["vesper-night", "jules-flat", "stage-blue", "stage-amber", "stage-bow", "lydia-flat", "silas-flat"],
+});
+// Today's functions (art.mts, artmake.mts, art-fill.mts) and tests/art-old.mjs call these, exactly as before the machinery
+// took its configuration.
+export const { tagOf, manifest, nextPhoto, fetchImg, make, makeAll, dailyCap } = OLD;

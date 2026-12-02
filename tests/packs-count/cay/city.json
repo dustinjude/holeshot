@@ -1,0 +1,178 @@
+{
+ "c": "cay",
+ "n": "Grand Cayman",
+ "country": "Cayman Islands",
+ "accent": "#2ec4b6",
+ "trophy": "The Island Run",
+ "world": "Present-day Grand Cayman: water from glassy aqua to cobalt where the wall drops, black ironshore at East End, pastel cottages with zinc roofs, sea grape and casuarinas, families' Easter camps of tents, tarps and barbecue drums along the beach, cruise tenders off George Town.",
+ "allow": [
+  "Grand Cayman",
+  "the Cayman Islands",
+  "Seven Mile Beach",
+  "George Town",
+  "East End",
+  "North Sound",
+  "Stingray City",
+  "the Caribbean Sea"
+ ],
+ "deny": [
+  "McLean",
+  "Ramgeet",
+  "Watler",
+  "Ebanks",
+  "Elliott",
+  "Rankin"
+ ],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "gtbar",
+  "lantern"
+ ],
+ "places": {
+  "sevenmile": {
+   "n": "The start at Seven Mile Beach",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach",
+    "stay"
+   ],
+   "o": [
+    6,
+    19
+   ],
+   "venue": true,
+   "p": "Pale sand curving away for miles, glassy aqua water, canopies and ski trailers under casuarinas",
+   "pn": "Canopy lights, the anchor lights of boats offshore",
+   "acts": [
+    "cay_a_practice"
+   ]
+  },
+  "camp": {
+   "n": "Verna's Easter camp",
+   "kind": "eat",
+   "roles": [
+    "eat",
+    "beach"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "Tarps strung between sea grapes, folding tables, coolers, a barbecue drum smoking, a ski on its trailer beside the camp",
+   "pn": "String lights over the tarps, the drum's glow, a radio on a cooler"
+  },
+  "sound": {
+   "n": "Deroy's stingray boat in North Sound",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    7,
+    18
+   ],
+   "dim": 1,
+   "p": "A white open boat over sand flats in impossibly clear water, the reef line a dark seam beyond"
+  },
+  "eastend": {
+   "n": "East End ironshore",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    7,
+    19
+   ],
+   "dim": 1,
+   "p": "Black jagged ironshore, a blowhole spraying, a checkpoint tent, a dive shack with tanks, a safety boat on a mooring"
+  },
+  "lantern": {
+   "n": "The Lantern at anchor",
+   "kind": "party",
+   "roles": [
+    "party"
+   ],
+   "o": [
+    10,
+    26
+   ],
+   "p": "A tall white motor yacht at anchor in cobalt water, its swim platform down",
+   "pn": "Deck lights, music, a tender at the platform, the town's lights behind"
+  },
+  "gtbar": {
+   "n": "The Lee Side",
+   "kind": "bar",
+   "roles": [
+    "bar"
+   ],
+   "o": [
+    16,
+    25
+   ],
+   "dim": 1,
+   "pn": "An open-sided bar over the harbour, fans turning, cruise ships lit beyond"
+  }
+ },
+ "ev": {
+  "sevenmile": {
+   "race": "The start line on the sand, flags with no logos, the field lined up in the shallows."
+  },
+  "camp": {
+   "norwester": "The tarps snapping in a hard north-west wind, grey sea behind."
+  }
+ },
+ "acts": [
+  {
+   "id": "cay_a_practice",
+   "at": "sevenmile",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {
+  "cay_dive": {
+   "label": "East End at sunset",
+   "at": "eastend",
+   "slot": "e",
+   "cost": 80,
+   "en": -10
+  },
+  "cay_camp": {
+   "label": "Supper at Verna's camp",
+   "at": "camp",
+   "slot": "e",
+   "cost": 0,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "darling",
+   "child"
+  ],
+  "check": true
+ }
+}

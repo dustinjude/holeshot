@@ -1,0 +1,1657 @@
+{
+ "chela": {
+  "n": "Chela",
+  "full": "Chela Ruiz",
+  "age": 81,
+  "g": "she",
+  "rom": 0,
+  "role": "The grandmother who raised you; retired seamstress; runs a dime book at the domino tables",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "fear",
+  "look": "tiny, light-brown skin with deep laugh lines, sharp dark eyes behind reading glasses on a beaded chain, white hair set every Saturday",
+  "wear": {
+   "usual": "a floral housedress, a cardigan, a small gold cross, house slippers"
+  },
+  "sched": [
+   [
+    "@pits",
+    10,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      7
+     ],
+     "when": {
+      "noflag": "mia_roof_flood"
+     }
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "dow": [
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ],
+   [
+    "casa",
+    6,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "yanet": 3,
+   "hap": 2,
+   "brito": 2,
+   "rory": 2,
+   "vale": 2,
+   "nadege": 1,
+   "ronny": 1
+  }
+ },
+ "yanet": {
+  "n": "Yanet",
+  "full": "Yanet Ruiz",
+  "age": 34,
+  "g": "she",
+  "rom": 0,
+  "role": "Port dispatcher who keeps your books",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "fear",
+  "look": "tall, sharp cheekbones, light-brown skin, black hair in a tight bun, thin gold hoops",
+  "wear": {
+   "usual": "a hi-vis vest over a black polo, a lanyard of blank badges, a pen behind the ear"
+  },
+  "sched": [
+   [
+    "@pits",
+    9,
+    18,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "bay7",
+    18,
+    21,
+    {
+     "dow": [
+      5
+     ]
+    }
+   ],
+   [
+    "window",
+    8,
+    10,
+    {
+     "dow": [
+      6
+     ]
+    }
+   ],
+   [
+    "casa",
+    17,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "chela": 3,
+   "rory": 3,
+   "brito": 2,
+   "vale": 2,
+   "hap": 1,
+   "lionel": 1
+  }
+ },
+ "hap": {
+  "n": "Hap",
+  "full": "Hap Boykin",
+  "age": 76,
+  "g": "he",
+  "rom": 0,
+  "role": "Keys-born offshore racer from the eighties; teaches Ride at dawn",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "proud",
+  "look": "lean and leathered, deeply tanned white skin, a short white beard, pale-blue eyes in deep creases, a rope-burn scar on one forearm",
+  "wear": {
+   "usual": "a faded denim work shirt with rolled sleeves, khakis, deck shoes, a captain cap with no badge"
+  },
+  "sched": [
+   [
+    "dock",
+    6,
+    9,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "basin",
+    6,
+    9,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ],
+     "when": {
+      "flag": "mia_heron_restored"
+     }
+    }
+   ],
+   [
+    "riveryard",
+    5,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "boyd": 3,
+   "chela": 2,
+   "rory": 2,
+   "brito": 2,
+   "rafael": 1,
+   "yoyi": 1,
+   "nico": 1
+  }
+ },
+ "ronny": {
+  "n": "Ronny",
+  "full": "Ronny Pierre",
+  "age": 22,
+  "g": "he",
+  "rom": 0,
+  "role": "Haulover rental-dock prodigy, your best holder",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "thrill",
+  "look": "lanky, very dark skin, a close fade, a gap-toothed grin, a little gold cross",
+  "wear": {
+   "usual": "a plain rental-dock rash guard, board shorts, a whistle on a cord, cheap sunglasses pushed up"
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ],
+     "when": {
+      "flag": "mia_ronny_holder"
+     }
+    }
+   ],
+   [
+    "bay7",
+    18,
+    21,
+    {
+     "leg": "home",
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "dock",
+    8,
+    18,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "rory": 2,
+   "hap": 2,
+   "reese": 1,
+   "chela": 2,
+   "lourdes": 1,
+   "vale": 1
+  }
+ },
+ "nadege": {
+  "n": "Nadège",
+  "full": "Nadège Célestin",
+  "age": 50,
+  "g": "she",
+  "rom": 0,
+  "role": "Promoter reviving racing at the Basin",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "proud",
+  "look": "tall, dark-brown skin, a bright marigold headwrap, reading glasses",
+  "wear": {
+   "usual": "a tailored cobalt blazer over a white tee, wide trousers, gold bangles, two phones"
+  },
+  "sched": [
+   [
+    "basin",
+    6,
+    22,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ],
+   [
+    "marina",
+    12,
+    17,
+    {
+     "leg": [
+      "L4"
+     ]
+    }
+   ],
+   [
+    "tower",
+    8,
+    12,
+    {
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    15,
+    20,
+    {}
+   ]
+  ],
+  "ties": {
+   "vos": 2,
+   "ari": 2,
+   "chela": 1,
+   "lionel": 1,
+   "ronny": 1,
+   "vale": 1
+  }
+ },
+ "ari": {
+  "n": "Ari",
+  "full": "Ari Lozano",
+  "age": 32,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "role": "Seagrass and manatee scientist at an invented bay lab",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "secure",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "funny"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "wait": {
+   "leg": "R5",
+   "sp": 30,
+   "taken": "a visiting colleague from the lab"
+  },
+  "ambition": "The buffer-zone ordinance at the September vote; then a seagrass station in Puerto Rico.",
+  "look": {
+   "m": "lean, light-brown skin, curly dark hair, a sunburnt nose, a few days of stubble, quick dark eyes",
+   "w": "wiry, sun-freckled light-brown skin, a long dark braid under a cap, quick dark eyes"
+  },
+  "wear": {
+   "usual": "a field vest over a long-sleeved sun shirt, quick-dry trousers with mud on the knees, a tide watch"
+  },
+  "sched": [
+   [
+    "basin",
+    8,
+    18,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "dock",
+    7,
+    10,
+    {
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    13,
+    17,
+    {
+     "dow": [
+      1,
+      3
+     ]
+    }
+   ],
+   [
+    "window",
+    17,
+    19,
+    {
+     "dow": [
+      5
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "nadege": 2,
+   "reese": 1,
+   "ronny": 1,
+   "vos": 1,
+   "brito": 1
+  }
+ },
+ "marlo": {
+  "n": "Marlo",
+  "full": "Marlo Jaramillo",
+  "age": 31,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "Your ex; first officer of the Lantern, a motor yacht Vos charters",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "avoidant",
+  "dz": "cold",
+  "tones": {
+   "love": [
+    "cool",
+    "bold"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 35,
+  "wait": {
+   "leg": "R5",
+   "sp": 35,
+   "taken": "the Lantern's chef"
+  },
+  "ambition": "A captain's ticket and command of a yacht.",
+  "look": {
+   "w": "tall, a sun-streaked brown ponytail, freckles on golden-tan skin, hazel eyes",
+   "m": "tall, short sun-bleached brown hair, freckles on golden-tan skin, hazel eyes, clean-shaven"
+  },
+  "wear": {
+   "usual": "a crisp white uniform shirt with plain epaulettes, navy shorts, deck shoes, aviators",
+   "off": "a black linen shirt and a thin silver chain"
+  },
+  "sched": [
+   [
+    "cay:lantern",
+    8,
+    24,
+    {
+     "leg": [
+      "R3"
+     ]
+    }
+   ],
+   [
+    "olb:corso",
+    18,
+    21,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      1,
+      2
+     ]
+    }
+   ],
+   [
+    "olb:lantern",
+    8,
+    24,
+    {
+     "leg": [
+      "R5"
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    12,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "marina",
+    19,
+    23,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    19,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "tower",
+    22,
+    25,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      5,
+      6
+     ],
+     "when": {
+      "flag": "mia_marlo_met"
+     }
+    }
+   ],
+   [
+    "marina",
+    19,
+    23,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    19,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "chela": 2,
+   "yanet": 1,
+   "vos": 2,
+   "lux": 1,
+   "teo": 1
+  }
+ },
+ "yoyi": {
+  "n": "Yoyi",
+  "full": "Yoyi Lazo",
+  "age": 31,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "role": "Childhood friend and beatmaker in a container studio at the river yard",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "anxious",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "funny",
+    "sweet"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 15,
+  "wait": {
+   "leg": "R6",
+   "sp": 30,
+   "taken": "a DJ"
+  },
+  "ambition": "Credit, a label, a hit under their own name.",
+  "look": {
+   "m": "warm brown skin, short twists, a neat beard, a thin gold chain, round tortoiseshell glasses",
+   "w": "warm brown skin, natural hair in a high puff, gold hoops, round tortoiseshell glasses"
+  },
+  "wear": {
+   "usual": "big headphones around the neck, rings on every finger, a vintage denim jacket over a crestless football shirt, clean white high-tops"
+  },
+  "sched": [
+   [
+    "floodgate",
+    21,
+    28,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6
+     ],
+     "when": {
+      "flag": "lux_open_yes"
+     }
+    }
+   ],
+   [
+    "riveryard",
+    13,
+    28,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "window",
+    8,
+    12,
+    {
+     "dow": [
+      0
+     ]
+    }
+   ],
+   [
+    "riveryard",
+    13,
+    28,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "lux": 3,
+   "hap": 1,
+   "ronny": 2,
+   "chela": 2,
+   "boyd": 2,
+   "vos": 1,
+   "vale": 1
+  }
+ },
+ "reese": {
+  "n": "Reese",
+  "full": "Reese Amador",
+  "age": 31,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "Fireboat paramedic for an invented county fire-rescue",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "secure",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "sweet"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a fellow medic"
+  },
+  "ambition": "Rescue-swimmer training for the county's helicopter crew.",
+  "look": {
+   "w": "strong shoulders, dark curls in a low bun, warm olive-brown skin, brown eyes, a small scar through one eyebrow",
+   "m": "broad, a buzz cut, warm olive-brown skin, brown eyes, clean-shaven, a small scar through one eyebrow"
+  },
+  "wear": {
+   "usual": "a navy work tee with no insignia, navy cargo trousers, trauma shears on the belt, a waterproof watch",
+   "off": "a white tee, jeans, a sun-faded cap"
+  },
+  "sched": [
+   [
+    "@pits",
+    9,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "fireboat",
+    7,
+    31,
+    {
+     "d": [
+      3,
+      0
+     ]
+    }
+   ],
+   [
+    "rockpit",
+    6,
+    9,
+    {
+     "dow": [
+      1,
+      3
+     ]
+    }
+   ],
+   [
+    "dock",
+    12,
+    18,
+    {
+     "dow": [
+      0,
+      6
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    9,
+    {}
+   ]
+  ],
+  "ties": {
+   "ronny": 1,
+   "ari": 1,
+   "chela": 1,
+   "brito": 2
+  }
+ },
+ "vos": {
+  "n": "Sterling",
+  "full": "Sterling Vos",
+  "age": 38,
+  "g": "he",
+  "rom": 0,
+  "role": "Founder of VOS Capital, an invented crypto fund",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "cold",
+  "look": "lean, a gym tan on white skin, too-white teeth, swept-back blond hair, blue eyes",
+  "wear": {
+   "usual": "a cream knit polo, white jeans, box-fresh white sneakers, an unlabelled silver can"
+  },
+  "sched": [
+   [
+    "marina",
+    17,
+    27,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "dow": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "tower",
+    10,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "boyd": 3,
+   "nadege": 2,
+   "marlo": 2,
+   "lux": 1,
+   "lionel": 1,
+   "ari": 1,
+   "vale": 1
+  }
+ },
+ "boyd": {
+  "n": "Boyd",
+  "full": "Boyd Kittredge",
+  "age": 67,
+  "g": "he",
+  "rom": 0,
+  "role": "The book; runs a book on the tour from a stilt house",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "cold",
+  "look": "silver hair combed back, lean deeply tanned white skin, pale-blue eyes, a long face",
+  "wear": {
+   "usual": "a faded long-sleeved fishing shirt, khaki trousers, white rubber deck boots, a long-billed fishing cap"
+  },
+  "sched": [
+   [
+    "hav:channel",
+    20,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "@pits",
+    11,
+    16,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "marina",
+    13,
+    18,
+    {
+     "leg": "home",
+     "dow": [
+      2
+     ]
+    }
+   ],
+   [
+    "stilt",
+    0,
+    24,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "hap": 3,
+   "teo": 3,
+   "vos": 3,
+   "rafael": 2,
+   "yoyi": 2,
+   "ronny": 1,
+   "brito": 2,
+   "nour": 1
+  }
+ },
+ "brito": {
+  "n": "Dalia",
+  "full": "Dalia Brito",
+  "age": 45,
+  "g": "she",
+  "rom": 0,
+  "role": "Sergeant in an invented county marine unit",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "cold",
+  "look": "compact, light-brown skin, cropped greying hair, a sunburnt neck, tired brown eyes",
+  "wear": {
+   "usual": "a plain navy polo with no insignia, khaki cargo trousers, polarised glasses pushed up"
+  },
+  "sched": [
+   [
+    "hav:channel",
+    18,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      4,
+      5
+     ],
+     "when": {
+      "flag": "tr_side_brito"
+     }
+    }
+   ],
+   [
+    "basin",
+    8,
+    12,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    9,
+    {
+     "dow": [
+      3
+     ]
+    }
+   ],
+   [
+    "dock",
+    13,
+    19,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "chela": 2,
+   "hap": 2,
+   "yanet": 2,
+   "reese": 2,
+   "boyd": 2
+  }
+ },
+ "vale": {
+  "n": "Vale",
+  "full": "Vale Sabbagh",
+  "age": 29,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "A swimwear model and influencer, the campaign face of Lumen Eyewear",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "volatile",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "wild",
+    "honest"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "the shortstop again",
+   "unless": {
+    "flag": "mia_vale_deal",
+    "noflag": "mia_vale_breach"
+   }
+  },
+  "ambition": "A line of Vale's own, under Vale's own name.",
+  "refs": [
+   "refs/vale-face.jpg",
+   "refs/vale-34.jpg"
+  ],
+  "look": {
+   "w": "tall, a slim athletic build, warm golden-tan skin, long very dark brown hair in loose glossy waves, dark grey-brown almond eyes, berry-mauve lipstick, dark sunglasses pushed up",
+   "m": "tall, a lean swimmer build, warm golden-tan skin, thick very dark brown hair to the jaw pushed back, a short neat dark beard, dark sunglasses pushed up"
+  },
+  "wear": {
+   "usual": "a loose white linen shirt open over a fitted turquoise-and-white rash guard, white shorts with turquoise side panels, white canvas sneakers",
+   "night": "a pale-turquoise linen suit over a white tee, white loafers"
+  },
+  "sched": [
+   [
+    "basin",
+    6,
+    11,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "flag": "mia_vale_deal"
+     }
+    }
+   ],
+   [
+    "casa",
+    17,
+    24,
+    {
+     "leg": [
+      "L2"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "flag": "mia_vale_noche"
+     }
+    }
+   ],
+   [
+    "bay7",
+    21,
+    24,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      4
+     ],
+     "when": {
+      "b": 60,
+      "t": 50
+     }
+    }
+   ],
+   [
+    "olb:cove",
+    6,
+    21,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "olb:corso",
+    21,
+    24,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "basin",
+    12,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "@pits",
+    7,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "marina",
+    17,
+    27,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    17,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "basin",
+    11,
+    16,
+    {
+     "leg": [
+      "L0"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": [
+      "L2"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "casa",
+    17,
+    21,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "basin",
+    6,
+    11,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ],
+     "dow": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "dock",
+    12,
+    17,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4"
+     ],
+     "dow": [
+      0,
+      6
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ],
+     "dow": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "chela": 2,
+   "yanet": 2,
+   "camille": 2,
+   "nadege": 1,
+   "nico": 1,
+   "lux": 1,
+   "quinn": 1,
+   "ronny": 1,
+   "yoyi": 1,
+   "rory": 1,
+   "vos": 1
+  }
+ },
+ "lourdes": {
+  "n": "Lourdes",
+  "full": "Lourdes Bain",
+  "age": 52,
+  "g": "she",
+  "rom": 0,
+  "role": "The honest Halyard Marine dealer",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "proud",
+  "look": "a silver pixie cut, light skin with sun spots, reading glasses",
+  "wear": {
+   "usual": "a plain blue work shirt, a tape measure clipped to the pocket"
+  },
+  "sched": [
+   [
+    "marina",
+    8,
+    17,
+    {
+     "dow": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "rory": 1,
+   "ronny": 1,
+   "rafael": 2
+  }
+ },
+ "rafael": {
+  "n": "Rafael",
+  "full": "Rafael Altamar",
+  "age": 61,
+  "g": "he",
+  "rom": 0,
+  "role": "Nico's father; Altamar Marine on the old speedboat strip",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "cold",
+  "look": "heavy, light olive skin, slicked grey hair, a gold bracelet",
+  "wear": {
+   "usual": "an open-collar silk shirt, cream trousers, an unlit cigar"
+  },
+  "sched": [
+   [
+    "@pits",
+    11,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "showroom",
+    9,
+    19,
+    {
+     "dow": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "nico": 3,
+   "boyd": 2,
+   "lourdes": 2,
+   "hap": 1
+  }
+ },
+ "lionel": {
+  "n": "Lionel",
+  "full": "Lionel Achter",
+  "age": 64,
+  "g": "he",
+  "rom": 0,
+  "role": "The billboard lawyer",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "thrill",
+  "look": "a wide grin, a spray tan, silver hair with a careful wave",
+  "wear": {
+   "usual": "a pinstripe suit, a lapel pin of a gavel"
+  },
+  "sched": [
+   [
+    "tower",
+    8,
+    12,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "yanet": 1,
+   "vos": 1,
+   "hap": 1
+  }
+ },
+ "kerr": {
+  "n": "Kerr",
+  "full": "Agent Kerr",
+  "age": 41,
+  "g": "he",
+  "rom": 0,
+  "role": "An agent of an invented federal task force",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "cold",
+  "look": "pale skin, a receding hairline, tired grey eyes, a wedding ring he turns",
+  "wear": {
+   "usual": "a plain grey suit, no visible badge"
+  },
+  "sched": [
+   [
+    "stilt",
+    9,
+    17,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "brito": 1
+  }
+ },
+ "mallory": {
+  "n": "Grant",
+  "full": "Grant Mallory",
+  "age": 52,
+  "g": "he",
+  "rom": 0,
+  "role": "An invented action-film star at the boat show (cameo)",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "look": "a square jaw, silver temples, tanned white skin",
+  "wear": {
+   "usual": "a navy linen suit, tinted glasses"
+  }
+ }
+}

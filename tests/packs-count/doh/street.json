@@ -1,0 +1,205 @@
+[
+ {
+  "id": "doh_st_falcon",
+  "at": "souq",
+  "scene": [
+   {
+    "bg": "souq",
+    "who": [],
+    "shot": "Wide shot: A hooded falcon on a falconer glove in the market lanes, evening",
+    "cap": "Placeholder: the falconer offers the glove."
+   },
+   {
+    "bg": "souq",
+    "who": [],
+    "shot": "Medium shot: A hooded falcon on a falconer glove in the market lanes, evening",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Hold it",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "doh_st_photo",
+  "at": "dhows",
+  "scene": [
+   {
+    "bg": "dhows",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Wide shot: Quinn lowering a camera on the Corniche, a family out of focus far behind",
+    "cap": "Placeholder: Quinn swings the camera."
+   },
+   {
+    "bg": "dhows",
+    "who": [
+     [
+      "quinn",
+      "flat"
+     ]
+    ],
+    "shot": "Medium shot: Quinn lowering a camera on the Corniche, a family out of focus far behind",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stop {him:quinn}",
+    "fx": {
+     "tk": {
+      "quinn": 4
+     }
+    }
+   },
+   {
+    "t": "Don't",
+    "fx": {}
+   }
+  ]
+ },
+ {
+  "id": "doh_st_gahwa",
+  "at": "yard",
+  "scene": [
+   {
+    "bg": "yard",
+    "who": [
+     [
+      "faisal",
+      "up"
+     ]
+    ],
+    "shot": "Wide shot: A small coffee cup held out under the yard awning, Faisal pouring again",
+    "cap": "Placeholder: the coffee keeps coming."
+   },
+   {
+    "bg": "yard",
+    "who": [
+     [
+      "faisal",
+      "up"
+     ]
+    ],
+    "shot": "Medium shot: A small coffee cup held out under the yard awning, Faisal pouring again",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Shake the cup gently",
+    "fx": {
+     "bk": {
+      "faisal": 3
+     }
+    }
+   },
+   {
+    "t": "Keep drinking",
+    "fx": {
+     "en": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "doh_st_prayer",
+  "at": "dhows",
+  "scene": [
+   {
+    "bg": "dhows",
+    "who": [],
+    "shot": "Wide shot: The harbour at dusk, dhows still, the paddock lights not yet on",
+    "cap": "Placeholder: the paddock goes quiet."
+   },
+   {
+    "bg": "dhows",
+    "who": [],
+    "shot": "Medium shot: The harbour at dusk, dhows still, the paddock lights not yet on",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stand quietly",
+    "fx": {
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "doh_st_heat",
+  "at": "quay",
+  "scene": [
+   {
+    "bg": "quay",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Wide shot: Rory holding out a litre bottle of water on the bright quay at noon",
+    "cap": "Placeholder: drink it all."
+   },
+   {
+    "bg": "quay",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Medium shot: Rory holding out a litre bottle of water on the bright quay at noon",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Drink it",
+    "fx": {
+     "en": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "doh_st_karak",
+  "at": "souq",
+  "slot": "n",
+  "scene": [
+   {
+    "bg": "souq",
+    "who": [],
+    "shot": "Wide shot: A karak stall at midnight in the lanes, a driver leaning on the counter",
+    "cap": "Placeholder: the driver knows Anil."
+   },
+   {
+    "bg": "souq",
+    "who": [],
+    "shot": "Medium shot: A karak stall at midnight in the lanes, a driver leaning on the counter",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Talk",
+    "fx": {
+     "bk": {
+      "anil": 2
+     }
+    }
+   }
+  ]
+ }
+]

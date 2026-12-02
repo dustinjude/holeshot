@@ -1,0 +1,12 @@
+river
+  my parts 0 skill 0.85 | 1xL0: lap 50s pk46 near28s h0 c100 | 2xL1: lap 50s pk48 near26s h4 c76 | 3xL2: lap 50s pk88 near29s h8 c52 | 4xL3: BUST 38s pk100 near23s h8 c52 |
+  my parts 1 skill 0.85 | 1xL0: lap 48s pk2 near4s h0 c100 | 2xL1: lap 48s pk41 near22s h1 c94 | 3xL2: lap 48s pk50 near25s h5 c70 | 4xL3: BUST 47s pk100 near28s h8 c52 |
+  my parts 3 skill 0.85 | 1xL0: lap 45s pk0 near0s h0 c100 | 2xL1: lap 45s pk0 near0s h0 c100 | 3xL2: lap 45s pk36 near17s h1 c94 | 4xL3: lap 45s pk26 near20s h4 c76 |
+bayou
+  my parts 0 skill 0.85 | 1xL0: lap 53s pk9 near5s h0 c100 | 2xL1: lap 53s pk20 near12s h2 c88 | 3xL2: lap 54s pk55 near27s h5 c70 | 4xL3: BUST 48s pk100 near27s h8 c52 |
+  my parts 1 skill 0.85 | 1xL0: lap 52s pk0 near0s h0 c100 | 2xL1: lap 52s pk10 near8s h0 c100 | 3xL2: lap 52s pk18 near12s h2 c88 | 4xL3: lap 52s pk73 near29s h5 c70 |
+  my parts 3 skill 0.85 | 1xL0: lap 49s pk0 near0s h0 c100 | 2xL1: lap 49s pk0 near0s h0 c100 | 3xL2: lap 49s pk4 near2s h0 c100 | 4xL3: lap 49s pk28 near10s h1 c94 |
+stormhead
+  my parts 0 skill 0.85 | 1xL0: lap 55s pk2 near1s h0 c95 | 2xL1: lap 55s pk51 near21s h2 c83 | 3xL2: lap 56s pk35 near26s h5 c65 | 4xL3: lap 55s pk91 near31s h7 c53 |
+  my parts 1 skill 0.85 | 1xL0: lap 54s pk0 near0s h0 c90 | 2xL1: lap 54s pk35 near17s h0 c90 | 3xL2: lap 54s pk54 near31s h3 c72 | 4xL3: BUST 53s pk100 near30s h6 c54 |
+  my parts 3 skill 0.85 | 1xL0: lap 51s pk0 near0s h0 c75 | 2xL1: lap 51s pk0 near0s h0 c75 | 3xL2: lap 51s pk38 near15s h0 c75 | 4xL3: lap 51s pk42 near23s h1 c69 |

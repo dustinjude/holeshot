@@ -1,0 +1,98 @@
+{
+ "beats": [
+  {
+   "id": "mallory_yacht",
+   "in": "vos_party",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "mallory",
+       "up"
+      ]
+     ],
+     "shot": "Grant Mallory in a navy linen suit and tinted glasses on a yacht's lit deck at night, grinning, one hand on the rail, the marina's masts behind.",
+     "say": [
+      [
+       "mallory",
+       "I do my own stunts. Teach me that turn thing. I'll buy whatever you're riding."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the photo, book the lesson",
+     "tone": "funny",
+     "fx": {
+      "fol": 5000,
+      "flag": "mia_mallory_lesson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mallory_lesson",
+   "leg": "L4",
+   "wd": 4,
+   "slot": "a",
+   "at": "rockpit",
+   "label": "Teach the film star",
+   "when": {
+    "flag": "mia_mallory_lesson"
+   },
+   "scene": [
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "mallory",
+       "down"
+      ]
+     ],
+     "shot": "Grant Mallory in navy linen trousers rolled up and a life jacket over his shirt, knee-deep at a white limestone edge in hard afternoon sun, looking uncertain.",
+     "cap": "The film star who does his own stunts wades in to the knee and stops."
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "mallory",
+       "up"
+      ]
+     ],
+     "shot": "Grant Mallory laughing and dripping beside a plain rental ski at the rock pit's edge in afternoon sun, tinted glasses crooked, an assistant's umbrella behind.",
+     "say": [
+      [
+       "mallory",
+       "Nobody films this part. We'll film me after, looking like I did it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Film it anyway",
+     "tone": "wild",
+     "fx": {
+      "fol": 10000,
+      "spm": 3
+     }
+    },
+    {
+     "t": "Keep his secret",
+     "tone": "sweet",
+     "fx": {
+      "fol": 4000,
+      "spm": 3,
+      "mood": 5
+     }
+    }
+   ]
+  }
+ ]
+}

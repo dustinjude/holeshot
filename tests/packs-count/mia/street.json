@@ -1,0 +1,261 @@
+[
+ {
+  "id": "mia_st_iguana",
+  "slot": "a",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "ronny",
+      "up"
+     ]
+    ],
+    "shot": "Ronny at the bay7, frame 1 of mia st iguana.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "ronny",
+      "up"
+     ]
+    ],
+    "shot": "Ronny at the bay7, frame 2 of mia st iguana.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   },
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_radio",
+  "at": "window",
+  "slot": "m",
+  "when": {
+   "desc": true
+  },
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "window",
+    "shot": "Nobody at the window, frame 1 of mia st radio.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "window",
+    "shot": "Nobody at the window, frame 2 of mia st radio.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   },
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_condo",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "tower",
+    "shot": "Nobody at the tower, frame 1 of mia st condo.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "tower",
+    "shot": "Nobody at the tower, frame 2 of mia st condo.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   },
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_tourist",
+  "at": "dock",
+  "slot": "a",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "dock",
+    "who": [
+     [
+      "ronny",
+      "flat"
+     ]
+    ],
+    "shot": "Ronny at the dock, frame 1 of mia st tourist.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "dock",
+    "who": [
+     [
+      "ronny",
+      "flat"
+     ]
+    ],
+    "shot": "Ronny at the dock, frame 2 of mia st tourist.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   },
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_manatee",
+  "at": "bay7",
+  "slot": "m",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "bay7",
+    "shot": "Nobody at the bay7, frame 1 of mia st manatee.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "bay7",
+    "shot": "Nobody at the bay7, frame 2 of mia st manatee.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   },
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_fan",
+  "at": "basin",
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "basin",
+    "shot": "Nobody at the basin, frame 1 of mia st fan.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "basin",
+    "shot": "Nobody at the basin, frame 2 of mia st fan.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   },
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_hello",
+  "when": {
+   "debt": true
+  },
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "riveryard",
+    "shot": "Nobody at the riveryard, frame 1 of mia st hello.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "riveryard",
+    "shot": "Nobody at the riveryard, frame 2 of mia st hello.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_vosbros",
+  "when": {
+   "flag": "mia_vos_signed"
+  },
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "tower",
+    "shot": "Nobody at the tower, frame 1 of mia st vosbros.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "tower",
+    "shot": "Nobody at the tower, frame 2 of mia st vosbros.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   },
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_storm",
+  "at": "basin",
+  "slot": "a",
+  "when": {
+   "leg": [
+    "L7",
+    "R8"
+   ]
+  },
+  "title": "Placeholder title.",
+  "scene": [
+   {
+    "bg": "basin",
+    "shot": "Nobody at the basin, frame 1 of mia st storm.",
+    "cap": "Placeholder line."
+   },
+   {
+    "bg": "basin",
+    "shot": "Nobody at the basin, frame 2 of mia st storm.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Placeholder choice."
+   }
+  ]
+ }
+]

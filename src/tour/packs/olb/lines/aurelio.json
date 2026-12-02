@@ -1,0 +1,920 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "How nice. Sit or don't. The cushions forgive everyone. I'm slower.",
+    "You again. I'm in too good a mood to mind. Almost.",
+    "The rider who costs me money. Have an olive. They're free. Nothing else is."
+   ],
+   "flat": [
+    "Yes?",
+    "I have five minutes. You know what my minutes cost.",
+    "We've said what we had to say, I think. Beautifully, on your side."
+   ],
+   "down": [
+    "Not today. Today I'm adding up what I've lost.",
+    "Forgive me. I'm poor company, and you're no better.",
+    "Even the sea looks overpriced today. So does this conversation."
+   ],
+   "cold": [
+    "I'd rather you didn't sit.",
+    "I used to enjoy you. It passed, like weather.",
+    "The launch is small, and I'm afraid it's full."
+   ]
+  },
+  "0": {
+   "up": [
+    "Ah, the rider. Sit. I'd run out of people to be polite to.",
+    "You look underpaid. It's the most curable thing in the world.",
+    "A new face. I collect them, the way other men collect clocks.",
+    {
+     "x": "Come aboard. Mind the varnish. It's older than you, and better kept.",
+     "at": "tender"
+    }
+   ],
+   "flat": [
+    "Venturi. Aurelio, if we become friends. We'll see.",
+    "Sit, or stand. Standing makes people say more than they meant.",
+    "{mynum}. I've been reading your lap times like a menu.",
+    {
+     "x": "Someone else's yacht. My favourite kind. Someone else pays the crew.",
+     "at": "lantern"
+    }
+   ],
+   "down": [
+    "A dull day. I had hoped you'd be the interesting part.",
+    "Sit. I'm not in the mood to be charming, so you'll have the truth.",
+    "The wind ruins everything here. Lunch, hair, plans."
+   ],
+   "cold": [
+    "Good of you to come. Was it?",
+    "I don't believe we've been properly introduced. Let's keep it so.",
+    "You have the look of someone who's been warned about me. Good."
+   ]
+  },
+  "1": {
+   "up": [
+    "Ah, you. Good. I was tired of my own opinions.",
+    {
+     "x": "Ah, you. The afternoon improves.",
+     "at": "tender"
+    },
+    "The rider with manners. Rarer than a fast ship.",
+    "I was just telling the sea about you. It wasn't impressed. I was.",
+    {
+     "x": "Sit in the shade. The sun here bills by the hour.",
+     "at": "tender"
+    },
+    {
+     "x": "We needn't mention our little sponsorship. Money spoils the taste of things.",
+     "when": {
+      "flag": "tr_throw_r5"
+     }
+    }
+   ],
+   "flat": [
+    "Good to see you. I mean it in the usual way, which is partly.",
+    "Sit. Tell me something I can't buy.",
+    "My ships are in four oceans today. I'm on this deck. Fair division.",
+    {
+     "x": "The rider who said no. I've been dining out on it.",
+     "when": {
+      "flag": "olb_refused"
+     }
+    },
+    {
+     "x": "Every glass on this deck was paid for by someone. Rarely the drinker.",
+     "at": "lantern"
+    }
+   ],
+   "down": [
+    "Sit. I've had news from the office. It was about money. It always is.",
+    "Forgive the face. A ship of mine is late, and I've never even met her.",
+    "Quiet today. Even rich men have days with nothing in them."
+   ],
+   "cold": [
+    "Mm. You've come to say something. Say it well.",
+    "I'm listening. I always listen. That's the expensive part.",
+    "Courtesy costs nothing. Let's both pretend that's true."
+   ]
+  },
+  "2": {
+   "up": [
+    "Ah. The one guest I didn't have to invite.",
+    "My favourite guest. Don't tell the others. They pay more.",
+    {
+     "x": "Sit. I saved you the bottarga. I saved nobody else anything.",
+     "at": "tender"
+    },
+    "You make an old man feel he picked the right horse.",
+    {
+     "x": "The launch gets so few visitors who look at the water and not the bar.",
+     "at": "tender"
+    },
+    {
+     "x": "Look at them, dancing on someone else's credit. Lovely. Stay by me.",
+     "at": "lantern"
+    }
+   ],
+   "flat": [
+    "Ah. Good. Sit where I can see you.",
+    "I trust you a little. Don't let it go to your head. It's gone to mine.",
+    "Tell me about the water. I only ever see it from above.",
+    {
+     "x": "I respect a no. I just don't hear many. Sit, sit.",
+     "when": {
+      "flag": "olb_refused"
+     }
+    }
+   ],
+   "down": [
+    "Sit with me. I'm in a mood for company and not conversation.",
+    "Bad news, small and expensive. The usual kind.",
+    "I'm told the wind is turning. I'm the last to know about anything real."
+   ],
+   "cold": [
+    "I thought better of you. That's my fault, not yours.",
+    "Sit if you like. I won't pour.",
+    "We were getting on so well. Pity about that."
+   ]
+  },
+  "3": {
+   "up": [
+    "My friend. Yes, I said friend. I'll deny it in Genoa.",
+    "Sit. Everything here is yours for the hour. The hour is mine.",
+    "You're the only person this week who hasn't asked me for anything.",
+    "I've backed a thousand horses. You're the first I'd like to have lunch with.",
+    "Ah, good. I was saving the view for someone.",
+    {
+     "x": "Ah, good. Now the afternoon has someone in it.",
+     "at": "tender"
+    },
+    {
+     "x": "Take the cushion by the rail. The view is the only honest thing aboard.",
+     "at": "tender"
+    },
+    {
+     "x": "Stand by me at the rail. Let them wonder what we're saying.",
+     "at": "lantern"
+    }
+   ],
+   "flat": [
+    "Sit. Say whatever you like. I'll pretend not to remember it.",
+    "Good. I was getting bored of being agreed with.",
+    "No business today. Just the sea, and whatever we're drinking.",
+    "My accountant says never like the people at your table. He eats alone.",
+    "You look tired. Good tired, I hope. Sit.",
+    {
+     "x": "The one who said no. I find I like you better for it. Odd.",
+     "when": {
+      "flag": "olb_refused"
+     }
+    }
+   ],
+   "down": [
+    "Stay a minute. I don't need a reason, and neither do you.",
+    "Sit. Big boats are lonely. Nobody tells you that when you inherit one.",
+    {
+     "x": "Sit. My {nephew:andrea} didn't call. It's nothing. It's not nothing.",
+     "when": {
+      "t": 60
+     }
+    },
+    "Bear with me. I'm counting the things I can't buy back."
+   ],
+   "cold": [
+    "I'd made room for you. I'm taking it back now.",
+    "Disappointment is expensive at my age. Sit, then. Briefly.",
+    "We were nearly friends. Nearly is a very good word for us."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "aurelio_c_ships",
+   "ask": "Ask about his ships",
+   "st": 0,
+   "line": "Forty-one ships. I know them like horses, by their sires. I've boarded none.",
+   "opts": [
+    {
+     "t": "Ask which one is his favourite",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"A bulk carrier. Ugly as a barn, and she has never once been late.\""
+    },
+    {
+     "t": "\"Never once?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"I get seasick on this launch. Why ruin a ship by standing on it?\""
+    },
+    {
+     "t": "Ask what they carry",
+     "tone": "cool",
+     "fx": {
+      "t": -1
+     },
+     "r": "\"Whatever pays. Like everyone at this table.\" He refills your glass anyway."
+    }
+   ]
+  },
+  {
+   "id": "aurelio_c_keywest",
+   "ask": "Ask how he got into racing",
+   "st": 1,
+   "when": {
+    "t": 54
+   },
+   "line": "Key West, 1985. I backed the loser and liked the man who took my money.",
+   "opts": [
+    {
+     "t": "Ask who took it",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Boyd. Who else? We've been partners ever since. He takes money so gracefully.\""
+    },
+    {
+     "t": "Ask who won",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "t": 1
+     },
+     "r": "\"Hap. A wild man. He drove like he'd stolen the boat. Perhaps he had.\""
+    },
+    {
+     "t": "Say nothing, and let him remember",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "For a minute he's forty years younger, on a dock in the Keys, and losing happily."
+    }
+   ]
+  },
+  {
+   "id": "aurelio_c_you",
+   "ask": "Ask what he makes of your riding",
+   "st": 0,
+   "line": "You ride like a horse nobody has told it's expensive. I mean it as praise.",
+   "opts": [
+    {
+     "t": "\"I'm not expensive.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Not yet. That's what makes you interesting.\""
+    },
+    {
+     "t": "Ask who he'd back",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"The French champion. Always the favourite. I'm a sentimental man, not a brave one.\""
+    },
+    {
+     "t": "Thank him and change the subject",
+     "tone": "cool",
+     "fx": {
+      "t": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "aurelio_c_calls",
+   "ask": "Ask who he has, at home",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "My {nephew:andrea}, Andrea, calls every Sunday. Nobody else in the family does.",
+   "opts": [
+    {
+     "t": "Ask about the one who calls",
+     "tone": "sweet",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "\"Andrea teaches people to hold their breath. I never learned to let mine go.\""
+    },
+    {
+     "t": "\"You could just call first.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 4
+     },
+     "r": "He laughs, short and surprised. For once nothing in it has a price."
+    },
+    {
+     "t": "Let him look at the sea",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "aurelio_c_back",
+   "ask": "Come back with a bottle",
+   "st": -1,
+   "line": "You've come back with a bottle. How civilised. Sit. Nobody's watching.",
+   "opts": [
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "fx": {
+      "t": 7
+     },
+     "r": "\"Accepted. I'm too old to keep enemies. They need so much attention.\""
+    },
+    {
+     "t": "Talk about ships until he smiles",
+     "tone": "funny",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "It takes three ships and a tanker. Then the smile, small and real."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. You tell it better than my lawyers.",
+    "Wonderful. Again, slower. I want to keep it."
+   ],
+   "flat": [
+    "I'm listening. It's what I do instead of working.",
+    "Mm. And what did it cost you?"
+   ],
+   "down": [
+    "Forgive me. My mind is in another harbour.",
+    "Tell me later. Today I'd only put a price on it."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Oh, that's good. I'll steal it. I steal nothing else.",
+    "Terrible. I laughed anyway, which is worse."
+   ],
+   "flat": [
+    "Very good. I'll laugh at dinner, when I understand it.",
+    "Amusing. I've paid more for less."
+   ],
+   "down": [
+    "Kind of you. Not today.",
+    "Save it. I'll need cheering up when the bills come."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Ah.",
+   "Congratulations. Excuse me. I have a yacht to move.",
+   "I find I have nothing to say. That's rare. Enjoy it."
+  ],
+  "pod": [
+   "A podium. A good price, for someone. Not me, I think.",
+   "Very fine. My accountant is less moved.",
+   "Second, third. Grown men have wept over less."
+  ],
+  "pts": [
+   "A more interesting result than I expected.",
+   "Points. Respectable. I've lost money on respectable before.",
+   "Neither here nor there. My favourite place to stand."
+  ],
+  "back": [
+   "The sea had other ideas. It so often does, for so little.",
+   "A poor afternoon. Cheap, though. Cheap afternoons have their uses.",
+   "Never mind. Bad days are how the odds get good."
+  ],
+  "dnf": [
+   "Out before the end. Somewhere, someone is very pleased.",
+   "A shame. Retirements are so hard to price.",
+   "Unlucky. Machines are like horses. They choose their day."
+  ],
+  "crash": [
+   "I'm told they pulled you from the water. I sent a bottle. Drink it later.",
+   "A hard fall. I don't visit tents. I sent the good wine instead.",
+   "They say you'll mend. I hope so. You're worth more upright."
+  ],
+  "ahead": {
+   "camille": {
+    "win": [
+     "Nothing more to say. The gulf is lovely at four in the morning."
+    ],
+    "pod": [
+     "Ahead of Camille. Brave. Expensive, for somebody."
+    ],
+    "pts": [
+     "Ahead of the champion. I hadn't priced that in."
+    ],
+    "back": [
+     "Camille behind you, of all things. The sea has a sense of humour."
+    ]
+   }
+  },
+  "behind": {
+   "camille": {
+    "pod": [
+     "Camille ahead, you close behind. A very sensible afternoon."
+    ],
+    "pts": [
+     "Camille ahead. The natural order. I sleep well in it."
+    ],
+    "back": [
+     "Camille ahead, as it should be. Lunch on me, any time."
+    ],
+    "dnf": [
+     "Camille finished. You didn't. Rest. You've earned it."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "I saw the result. I'm speechless, which my family would pay to see."
+   ],
+   "pod": [
+    "A podium. Someone, somewhere, is richer. I hope it's you."
+   ],
+   "pts": [
+    "Points. Every result is a price. Yours was fair today."
+   ],
+   "back": [
+    "A quiet weekend. Quiet weekends are when the odds are made."
+   ],
+   "dnf": [
+    "A retirement. Unlucky. Ships break too, and nobody blames the sea."
+   ],
+   "crash": [
+    "I heard. I sent flowers to the wrong hotel. Get well regardless."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "olb_tender_lines",
+   "leg": "R5",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "var": "olb_tender",
+   "pri": 1,
+   "when": {
+    "flag": "olb_efisio_help"
+   },
+   "at": "piers",
+   "title": "Before the wind",
+   "label": "The tender, or the lines",
+   "scene": [
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "efisio",
+       "flat"
+      ]
+     ],
+     "shot": "Efisio in a yellow oilskin heaves a heavy rope of mussels over his work boat's gunwale at the pier, afternoon, whitecaps building beyond.",
+     "say": [
+      [
+       "efisio",
+       "Faster. When the floats start dancing, it's too late. Pull."
+      ]
+     ]
+    },
+    {
+     "bg": "piers",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "A long varnished launch slides past the mussel floats in afternoon wind, Aurelio Venturi on its cream cushions lifting a glass of white toward the camera.",
+     "cap": "Venturi's launch slides past toward the steps. He lifts a glass to you, amused."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Haul on",
+     "tone": "honest",
+     "fx": {
+      "bk": {
+       "efisio": 10
+      },
+      "en": -15,
+      "xp": {
+       "fit": 10
+      }
+     },
+     "r": "The last rope comes in as the first whitecap breaks over the floats. Efisio nods once."
+    },
+    {
+     "t": "Raise a gloved hand back at him",
+     "tone": "funny",
+     "fx": {
+      "bk": {
+       "efisio": 8
+      },
+      "b": 2,
+      "en": -15
+     },
+     "r": "Venturi laughs across the water. Efisio doesn't. \"Rope,\" he says. \"Now.\""
+    }
+   ]
+  },
+  {
+   "id": "olb_tender",
+   "leg": "R5",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "var": "olb_tender",
+   "at": "tender",
+   "title": "Lunch on the tender",
+   "label": "The tender, or the lines",
+   "scene": [
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Aurelio Venturi rises from his seat at a lunch table under a white awning on a varnished launch at the quay steps, noon, glass raised.",
+     "say": [
+      [
+       "aurelio",
+       "Sit, please. I ordered for you. The clams are from this gulf. So is the wine."
+      ]
+     ]
+    },
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "A white-jacketed steward walks away along the varnished launch at noon with one used coffee cup on a tray, Aurelio Venturi seated beyond, smiling.",
+     "cap": "His last guest has just left. A cup, still warm, goes away on a steward's tray."
+    },
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "flat"
+      ]
+     ],
+     "shot": "Aurelio Venturi grates bottarga over his own plate of pasta on the launch at noon, cream cushions, cashmere over his shoulders, harbour glare behind.",
+     "say": [
+      [
+       "aurelio",
+       "I own ships the way my father owned horses. From a chair, with money on them."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "olb_andrea_con"
+       },
+       "say": [
+        [
+         "aurelio",
+         "Never, I'm told. A lovely word. It so rarely survives lunch."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "olb_andrea_asked"
+       },
+       "say": [
+        [
+         "aurelio",
+         "Who's asking, you said. I am, as it happens. Sit anyway."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "flat"
+      ]
+     ],
+     "shot": "Aurelio Venturi leans back on cream cushions at noon, turning the signet ring on his finger, watching the camera with dark amused eyes.",
+     "say": [
+      [
+       "aurelio",
+       "A sponsorship, let's say. Forty thousand if Camille beats you in moto two."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the sponsorship",
+     "tone": "cool",
+     "fx": {
+      "flag": "tr_throw_r5",
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "Venturi touches his glass to the air in front of you. \"To a more interesting result.\""
+    },
+    {
+     "t": "Take it, and ride to win anyway",
+     "tone": "bold",
+     "remember": "boyd",
+     "fx": {
+      "flag": [
+       "tr_throw_r5",
+       "tr_throw_r5_dx"
+      ],
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "You shake on it. His hand is warm and dry. He has no idea. Boyd will remember that."
+    },
+    {
+     "t": "Refuse, politely",
+     "tone": "honest",
+     "fx": {
+      "flag": "olb_refused",
+      "t": 4
+     },
+     "r": "\"A pity. I like you.\" He pours you more wine anyway, as if nothing was asked."
+    }
+   ]
+  },
+  {
+   "id": "aurelio_stern",
+   "in": "olb_party",
+   "label": "Venturi on the stern",
+   "when": {
+    "noflag": [
+     "tr_throw_r5",
+     "tr_throw_r5_dx",
+     "olb_refused"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "aurelio",
+       "flat"
+      ]
+     ],
+     "shot": "Aurelio Venturi alone at the white yacht's stern rail in warm evening light, a glass of red in hand, the harbour and a ferry behind.",
+     "say": [
+      [
+       "aurelio",
+       "Two days and no answer. I admire anyone who makes me wait. Up to a point."
+      ]
+     ]
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "aurelio",
+       "cold"
+      ]
+     ],
+     "shot": "Aurelio Venturi at the stern rail in evening light, polite smile, setting his glass down on the varnished rail, music lights starting behind him.",
+     "say": [
+      [
+       "aurelio",
+       "Forty thousand, Camille ahead of you on Sunday. Tell me before the music starts."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Yes.\"",
+     "tone": "cool",
+     "fx": {
+      "flag": "tr_throw_r5",
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "\"Good. Now we can both enjoy the party.\" He goes back to the rail, satisfied."
+    },
+    {
+     "t": "\"Yes.\" Then ride to win anyway",
+     "tone": "bold",
+     "remember": "boyd",
+     "fx": {
+      "flag": [
+       "tr_throw_r5",
+       "tr_throw_r5_dx"
+      ],
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "He raises his glass to you. You raise yours back. Boyd will remember that."
+    },
+    {
+     "t": "\"No.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "olb_refused",
+      "t": 3
+     },
+     "r": "\"A pity. I like you.\" Then he turns to the harbour and lets the music have you."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "aurelio_t_offer",
+   "when": {
+    "flag": "olb_efisio_help",
+    "noflag": [
+     "tr_throw_r5",
+     "tr_throw_r5_dx",
+     "olb_refused"
+    ],
+    "leg": "R5",
+    "wd": 3,
+    "slot": "n"
+   },
+   "text": "Mussels over lunch. Noted. Forty thousand if Camille beats you in moto two.",
+   "opts": [
+    {
+     "t": "\"Deal.\"",
+     "tone": "cool",
+     "fx": {
+      "flag": "tr_throw_r5",
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "One word back, a minute later: \"Splendid.\""
+    },
+    {
+     "t": "\"Deal.\" Then ride to win anyway",
+     "tone": "bold",
+     "remember": "boyd",
+     "fx": {
+      "flag": [
+       "tr_throw_r5",
+       "tr_throw_r5_dx"
+      ],
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "\"Splendid,\" he sends. He believes it. Boyd will remember that."
+    },
+    {
+     "t": "\"No.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "olb_refused"
+     },
+     "r": "\"A pity.\" Nothing after it. No \"I like you\" this time."
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "b": -2
+     },
+     "r": "Read, and left. Out in the gulf, his yacht's lights burn until two."
+    }
+   ]
+  },
+  {
+   "id": "aurelio_t_midnight",
+   "when": {
+    "noflag": [
+     "tr_throw_r5",
+     "tr_throw_r5_dx",
+     "olb_refused"
+    ],
+    "leg": "R5",
+    "wd": 5,
+    "slot": "n"
+   },
+   "text": "Midnight. I'm sentimental. Last time: forty thousand, Camille ahead in moto two.",
+   "opts": [
+    {
+     "t": "\"Yes.\"",
+     "tone": "cool",
+     "fx": {
+      "flag": "tr_throw_r5",
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "\"Sleep well. Sunday will be very interesting.\""
+    },
+    {
+     "t": "\"Yes.\" Then ride to win anyway",
+     "tone": "bold",
+     "remember": "boyd",
+     "fx": {
+      "flag": [
+       "tr_throw_r5",
+       "tr_throw_r5_dx"
+      ],
+      "band": {
+       "moto": 2,
+       "behind": "camille",
+       "fee": 40000
+      }
+     },
+     "r": "\"Sleep well,\" he sends. You won't. Boyd will remember that."
+    },
+    {
+     "t": "\"No.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "olb_refused"
+     },
+     "r": "\"Then good night.\" The yacht's lights go out one deck at a time."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "tr_boyd_fell"
+   },
+   "x": "Radio from Genoa: a shipping heir questioned over a Florida bookmaker's books.",
+   "card": {
+    "pic": "radio",
+    "lines": [
+     "Aurelio Venturi fell with Boyd. Forty-one ships, and not one to sail away on.",
+     "Andrea still calls every Sunday. It's the only call Venturi takes."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "olb_refused"
+   },
+   "x": "A white yacht leaves the Gulf of Olbia before dawn. You said no to it once.",
+   "card": {
+    "pic": "tender",
+    "lines": [
+     "Aurelio Venturi still backs the favourite, from a chair, with money on it.",
+     "He tells the story of the rider who said no. Nobody believes him."
+    ]
+   }
+  },
+  {
+   "x": "A white yacht leaves the Gulf of Olbia before dawn. Nobody on the quay waves.",
+   "card": {
+    "pic": "tender",
+    "lines": [
+     "Aurelio Venturi was never touched. Men with forty-one ships rarely are.",
+     "Somewhere in four oceans, his ships sail on without him, as always."
+    ]
+   }
+  }
+ ]
+}

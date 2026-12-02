@@ -1,0 +1,1282 @@
+{
+ "camille": {
+  "n": "Camille",
+  "full": "Camille Roux",
+  "age": 29,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "Rival #11, Northwake works team; holds the Open Sea Series title",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "volatile",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "wild"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "wait": {
+   "leg": "R6",
+   "sp": 30,
+   "taken": "a sailmaker in Marseille"
+  },
+  "tour": true,
+  "ri": 10,
+  "gear": "a silver-and-petrol race suit with blank panels",
+  "ski": "a silver hull with petrol trim, the number 11 in petrol on silver plates",
+  "look": {
+   "w": "lean and long-limbed, sun-bleached blonde hair cropped short, fair tanned freckled skin, grey eyes, a thin pale scar on the chin",
+   "m": "lean and long-limbed, close-cropped sun-bleached hair, fair tanned freckled skin, a day of fair stubble, grey eyes, a thin pale scar on the chin"
+  },
+  "wear": {
+   "usual": "a tailored navy blazer over a plain white tee, dark jeans, worn leather boat shoes",
+   "race": "a silver-and-petrol race suit with blank panels"
+  },
+  "sched": [
+   [
+    "mia:casa",
+    18,
+    22,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ],
+     "when": {
+      "flag": "mia_inv_camille"
+     }
+    }
+   ],
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@water",
+    6,
+    9,
+    {
+     "leg": "road",
+     "wd": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@beach",
+    13,
+    17,
+    {
+     "leg": "road",
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@bar",
+    18,
+    21,
+    {
+     "leg": "road",
+     "wd": [
+      1,
+      3
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    18,
+    24,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "marisa": 3,
+   "nico": 2,
+   "quinn": 2,
+   "vale": 2,
+   "rory": 1,
+   "nour": 1,
+   "lux": 0
+  }
+ },
+ "nico": {
+  "n": "Nico",
+  "full": "Nico Altamar",
+  "age": 27,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "role": "Rival #7, Altamar Racing, his father's money",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "anxious",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "funny",
+    "bold"
+   ],
+   "hate": [
+    "honest"
+   ]
+  },
+  "sp0": 10,
+  "wait": {
+   "leg": "R7",
+   "sp": 35,
+   "taken": "a model from out of town"
+  },
+  "lock": {
+   "noflag": "nico_leverage"
+  },
+  "tour": true,
+  "ri": 11,
+  "gear": "a crimson-and-chrome race suit with blank panels",
+  "ski": "a crimson hull with chrome-white trim, the number 7 on the plates",
+  "look": {
+   "m": "broad-shouldered, dark curly hair, olive skin, heavy brows, two days of stubble, a gap-toothed grin, a diamond stud in one ear",
+   "w": "athletic and broad-shouldered, dark curls in a high ponytail, olive skin, strong brows, a gap-toothed grin, a diamond stud in one ear"
+  },
+  "wear": {
+   "usual": "an open-collar printed silk shirt over a white tee, white linen trousers, a thin gold chain, gold aviators",
+   "race": "a crimson-and-chrome race suit with blank panels"
+  },
+  "sched": [
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@water",
+    11,
+    14,
+    {
+     "leg": "road",
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "@party",
+    22,
+    26,
+    {
+     "leg": "road",
+     "wd": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ],
+   [
+    "@bar",
+    18,
+    22,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "teamhotel",
+    2,
+    12,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "mia:dock",
+    13,
+    18,
+    {
+     "leg": [
+      "L0",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      0
+     ]
+    }
+   ],
+   [
+    "mia:tower",
+    22,
+    26,
+    {
+     "leg": [
+      "L0",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "mia:showroom",
+    10,
+    18,
+    {
+     "leg": [
+      "L0",
+      "L4",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "rafael": 3,
+   "teo": 2,
+   "quinn": 2,
+   "lux": 2,
+   "nour": 2,
+   "camille": 1,
+   "vale": 1,
+   "hap": 1,
+   "boyd": 1
+  }
+ },
+ "rory": {
+  "refs": {"m": ["refs/rory-face.jpg", "refs/rory-34.jpg"]},
+  "n": "Rory",
+  "full": "Rory Quintero",
+  "age": 34,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "role": "Crew chief and partner on 15% of purses",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "secure",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "funny"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "trav": true,
+  "look": {
+   "m": "compact and strong, black stubble, close-cropped black hair, warm brown skin, dark eyes with laugh lines, a long knee-surgery scar",
+   "w": "compact and strong, a thick black braid, warm brown skin, dark eyes with laugh lines, a long knee-surgery scar"
+  },
+  "wear": {
+   "usual": "a blank team tee, cargo shorts, holder's wetsuit bottoms rolled to the knee, a headlamp around the neck"
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {
+     "leg": "road"
+    }
+   ],
+   [
+    "box",
+    21,
+    30,
+    {
+     "leg": "abroad"
+    }
+   ],
+   [
+    "hauler",
+    21,
+    30,
+    {
+     "leg": "usroad"
+    }
+   ],
+   [
+    "mia:basin",
+    8,
+    18,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "mia:window",
+    7,
+    9,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "mia:bay7",
+    7,
+    30,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "yanet": 3,
+   "hap": 2,
+   "ronny": 2,
+   "marisa": 2,
+   "camille": 1,
+   "lourdes": 1,
+   "nour": 1,
+   "vale": 1
+  }
+ },
+ "quinn": {
+  "n": "Quinn",
+  "full": "Quinn Adair",
+  "age": 36,
+  "tour": true,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "Producer, director and camera of the docuseries Wake Line",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "secure",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "funny",
+    "wild"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "wait": {
+   "leg": "R9",
+   "sp": 30,
+   "taken": "nobody"
+  },
+  "lock": {
+   "quinnhold": false
+  },
+  "look": {
+   "w": "lean, auburn hair twisted into a knot with a pencil through it, freckles, pale skin with a farmer tan, sharp green eyes",
+   "m": "rangy, auburn hair under a backwards cap, a red-brown beard, freckles, pale skin with a farmer tan, sharp green eyes"
+  },
+  "wear": {
+   "usual": "a shoulder camera rig, cargo trousers, a black tee, a lanyard with a blank press card"
+  },
+  "sched": [
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@party",
+    21,
+    25,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "@pits",
+    6,
+    19,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "camille": 2,
+   "nico": 2,
+   "nour": 2,
+   "rory": 1,
+   "lux": 1,
+   "marisa": 1,
+   "teo": 1,
+   "vale": 1
+  }
+ },
+ "lux": {
+  "n": "Lux",
+  "full": "Lux Navarro",
+  "age": 31,
+  "tour": true,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "An invented pop-rap superstar from Hialeah, the tour party headliner",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "volatile",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "wild"
+   ],
+   "hate": [
+    "honest"
+   ]
+  },
+  "sp0": 0,
+  "wait": {
+   "leg": "R8",
+   "sp": 40,
+   "taken": "a footballer"
+  },
+  "look": {
+   "w": "glossy dark curls to the shoulder, warm light-brown skin, a beauty mark by the lip, shaped brows",
+   "m": "a sharp fade with a part shaved in, warm light-brown skin, a beauty mark by the lip, a trimmed moustache"
+  },
+  "wear": {
+   "usual": "a sequined copper stage jacket over a black tee, stacked gold rings, gold hoops",
+   "off": "a cream tracksuit, white sneakers, dark sunglasses"
+  },
+  "sched": [
+   [
+    "mia:marina",
+    17,
+    27,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "olb:lantern",
+    17,
+    27,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "flag": "lux_follow"
+     }
+    }
+   ],
+   [
+    "mia:floodgate",
+    21,
+    28,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "mia:tower",
+    13,
+    20,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "hav:channel",
+    21,
+    27,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "niceplace",
+    10,
+    18,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "yoyi": 3,
+   "nico": 2,
+   "vos": 1,
+   "quinn": 1,
+   "nour": 1,
+   "vale": 1
+  }
+ },
+ "marisa": {
+  "n": "Marisa",
+  "full": "Marisa Kell",
+  "age": 47,
+  "tour": true,
+  "g": "she",
+  "rom": 0,
+  "role": "Northwake team principal",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "cold",
+  "look": "tall, a silver-streaked black bob, pale skin, light-blue eyes, reading glasses on her head",
+  "wear": {
+   "usual": "a team jacket with blank panels over a white shirt, a headset around her neck, a slim steel watch"
+  },
+  "sched": [
+   [
+    "mia:bay7",
+    17,
+    21,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      2
+     ],
+     "when": {
+      "flag": "tr_marisa_flies"
+     }
+    }
+   ],
+   [
+    "meeting",
+    8,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@pits",
+    18,
+    22,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    22,
+    24,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "camille": 3,
+   "rory": 2,
+   "quinn": 1
+  }
+ },
+ "teo": {
+  "n": "Teo",
+  "full": "Teo Barragán",
+  "age": 44,
+  "tour": true,
+  "g": "he",
+  "rom": 0,
+  "role": "Boyd's freight forwarder at every port",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "dz": "cold",
+  "look": "barrel chest, shaved head, a close salt-and-pepper beard, warm tan skin, kind tired eyes",
+  "wear": {
+   "usual": "a pale-blue guayabera, pressed grey trousers, polished loafers, a leather document folder under one arm"
+  },
+  "sched": [
+   [
+    "doh:quay",
+    8,
+    18,
+    {
+     "leg": [
+      "R1"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "pat:club",
+    21,
+    26,
+    {
+     "leg": [
+      "R2"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "olb:tender",
+    21,
+    26,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "gyr:paddockbar",
+    18,
+    26,
+    {
+     "leg": [
+      "R6"
+     ]
+    }
+   ],
+   [
+    "dab:diner",
+    6,
+    10,
+    {
+     "leg": [
+      "R4"
+     ],
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "mia:stilt",
+    18,
+    26,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ],
+   [
+    "hav:channel",
+    20,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    8,
+    14,
+    {
+     "leg": "abroad",
+     "wd": [
+      1,
+      5
+     ]
+    }
+   ],
+   [
+    "@bar",
+    20,
+    24,
+    {
+     "leg": "abroad"
+    }
+   ],
+   [
+    "teamhotel",
+    0,
+    9,
+    {
+     "leg": "abroad"
+    }
+   ]
+  ],
+  "ties": {
+   "boyd": 3,
+   "nico": 2,
+   "vos": 2,
+   "nour": 2,
+   "quinn": 1
+  }
+ },
+ "nour": {
+  "n": "Nour",
+  "full": "Nour Wassef",
+  "age": 32,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "The trackside host of the tour live broadcast",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder.",
+   "Placeholder.",
+   "Placeholder."
+  ],
+  "cold": "Placeholder.",
+  "mood": {
+   "up": "Placeholder.",
+   "flat": "Placeholder.",
+   "down": "Placeholder.",
+   "cold": "Placeholder."
+  },
+  "style": "avoidant",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "wild"
+   ],
+   "hate": [
+    "funny"
+   ]
+  },
+  "sp0": 0,
+  "wait": {
+   "leg": "R6",
+   "sp": 30,
+   "taken": "a surf-league commentator in Sydney"
+  },
+  "lock": {
+   "noflag": [
+    "nour_lever",
+    "nour_mouth"
+   ]
+  },
+  "tour": true,
+  "ambition": "The booth: to call the races next season.",
+  "refs": [
+   "refs/nour-face.jpg",
+   "refs/nour-34.jpg"
+  ],
+  "look": {
+   "w": "warm olive-tan skin, long dark-brown hair in big loose waves with caramel lights from a centre part, arched dark brows, winged liner, coral-red lipstick, an athletic build",
+   "m": "warm olive-tan skin, dark-brown hair short at the sides and swept back on top with caramel lights, arched dark brows, clean-shaven, an athletic build"
+  },
+  "wear": {
+   "usual": "a fitted black sleeveless zip-front broadcast vest with green and yellow side panels and gold piping, black tailored trousers, white trainers, a handheld microphone with a blank flag",
+   "off": "a cream silk shirt with rolled sleeves, wide-leg black trousers, flat gold sandals"
+  },
+  "sched": [
+   [
+    "teamhotel",
+    8,
+    30,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "olb:lantern",
+    17,
+    26,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "olb:corso",
+    17,
+    23,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "hav:channel",
+    19,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "@pits",
+    17,
+    21,
+    {
+     "leg": [
+      "R6"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "cay:sevenmile",
+    20,
+    26,
+    {
+     "leg": [
+      "R3"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "dab:pier",
+    21,
+    25,
+    {
+     "leg": [
+      "R4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "@pits",
+    7,
+    19,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "@pits",
+    7,
+    19,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "@pits",
+    9,
+    19,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "mia:marina",
+    10,
+    19,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "mia:tower",
+    21,
+    26,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      1,
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "@pits",
+    12,
+    20,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "@pits",
+    9,
+    15,
+    {
+     "leg": "road",
+     "wd": [
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@beach",
+    16,
+    20,
+    {
+     "leg": [
+      "abroad",
+      "R4"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "@bar",
+    21,
+    25,
+    {
+     "leg": "road",
+     "wd": [
+      2,
+      6
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    21,
+    26,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "quinn": 2,
+   "nico": 2,
+   "teo": 2,
+   "camille": 1,
+   "rory": 1,
+   "lux": 1,
+   "boyd": 1
+  }
+ }
+}

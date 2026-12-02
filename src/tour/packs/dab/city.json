@@ -1,0 +1,396 @@
+{
+ "c": "dab",
+ "n": "Daytona Beach",
+ "country": "the United States",
+ "accent": "#d7263d",
+ "trophy": "The Surf Bowl",
+ "world": "Present-day Daytona Beach, Florida: wide hard-packed sand that cars drive on, sunrise over the Atlantic surf, a long pier and boardwalk, sunset over the Halifax River, the tall red lighthouse at Ponce Inlet, old-Florida fish camps, seawalls still broken from old storms.",
+ "allow": [
+  "Daytona Beach",
+  "Daytona",
+  "Ormond Beach",
+  "Ormond",
+  "Ponce Inlet",
+  "Ponce",
+  "the Halifax River",
+  "Halifax",
+  "the Halifax",
+  "the Atlantic",
+  "Atlantic",
+  "I-95",
+  "Florida",
+  "Florida's",
+  "Jacksonville",
+  "Georgia",
+  "Orlando"
+ ],
+ "deny": [
+  "Daytona International Speedway",
+  "Daytona 500",
+  "Speedweeks",
+  "Bike Week",
+  "Biketoberfest",
+  "NASCAR",
+  "Volusia",
+  "Volusia County",
+  "Beach Safety",
+  "Main Street Pier",
+  "Sunglow Pier",
+  "Hilton",
+  "Plaza Resort",
+  "Hard Rock",
+  "Boardwalk Amusement",
+  "Ponce de Leon Inlet Lighthouse",
+  "Sea Doo",
+  "Yamaha",
+  "Kawasaki",
+  "Ian",
+  "Nicole"
+ ],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "fishcamp",
+  "pier"
+ ],
+ "places": {
+  "paddock": {
+   "n": "the beach paddock",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach",
+    "stay"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "venue": true,
+   "lodge": "hauler",
+   "p": "Race haulers and white canopies on wide hard-packed sand, surf breaking white beyond, cars parked on the beach, plain hotel towers behind, a red lifeguard tower.",
+   "pn": "Work lights on canopies across the dark sand, the surf's white lines in the dark, the pier's lights strung far to the north.",
+   "acts": [
+    "dab_a_practice",
+    "dab_a_wrench",
+    "dab_a_tower"
+   ]
+  },
+  "seawall": {
+   "n": "the Sandpiper Court",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A two-storey 1980s motel painted coral, an empty pool with a cracked bottom, the seawall in tilted concrete slabs on the sand below.",
+   "pn": "A two-storey coral motel at night, its sign unlit, two windows glowing, broken seawall slabs pale in moonlight.",
+   "acts": [
+    "dab_a_wall",
+    "dab_a_pool"
+   ]
+  },
+  "pier": {
+   "n": "the pier and boardwalk",
+   "kind": "party",
+   "roles": [
+    "party",
+    "beach"
+   ],
+   "o": [
+    7,
+    26
+   ],
+   "p": "A long concrete pier on pilings over the surf, a boardwalk of arcades and shuttered stands, gulls on the rail, nothing readable anywhere.",
+   "pn": "Pier lights strung over black water, boardwalk neon with no readable signs, surf breaking white under the pilings.",
+   "acts": [
+    "dab_a_boardwalk",
+    "dab_a_pierbar"
+   ]
+  },
+  "inlet": {
+   "n": "Ponce Inlet",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "p": "A tall red-brick lighthouse over grassy dunes, a rock jetty running out into the inlet, standing waves breaking on the bar.",
+   "pn": "The lighthouse beam turning over a dark inlet, the jetty's rocks pale, the surf a faint white line.",
+   "acts": [
+    "dab_a_inlet",
+    "dab_a_jetty"
+   ]
+  },
+  "diner": {
+   "n": "the Exit 261 Diner",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    5,
+    23
+   ],
+   "p": "A chrome-and-vinyl roadside diner under a tall highway sign with nothing readable on it, pickup trucks and a big rig in the lot.",
+   "pn": "A roadside diner glowing at night, booths visible through bright windows, one unmarked sedan parked alone at the edge of the lot.",
+   "acts": [
+    "dab_a_breakfast"
+   ]
+  },
+  "fishcamp": {
+   "n": "Gator's Rest",
+   "kind": "bar",
+   "roles": [
+    "bar",
+    "eat"
+   ],
+   "o": [
+    11,
+    25
+   ],
+   "p": "A tin-roofed fish camp shack on stilts over the Halifax River, small boats tied to the deck, a bait cooler, picnic tables, cypress and palms.",
+   "pn": "Bare bulbs strung over a fish camp deck at night, the river black and still, a jukebox glowing inside the shack.",
+   "acts": [
+    "dab_a_shrimp",
+    "dab_a_round"
+   ]
+  }
+ },
+ "ev": {
+  "paddock": {
+   "race": "Race canopies and flags with no logos on hard-packed sand, a crowd along the beach, the course's buoys out past the breaking surf in bright morning light."
+  }
+ },
+ "acts": [
+  {
+   "id": "dab_a_practice",
+   "at": "paddock",
+   "label": "Practice laps through the break",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "dab_a_wrench",
+   "at": "paddock",
+   "label": "Rinse the salt out of the ski",
+   "slot": [
+    "a",
+    "e"
+   ],
+   "cost": 0,
+   "en": -10,
+   "xp": {
+    "wrench": 12
+   }
+  },
+  {
+   "id": "dab_a_tower",
+   "at": "paddock",
+   "label": "Read the surf from the lifeguard tower",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 2
+   }
+  },
+  {
+   "id": "dab_a_wall",
+   "at": "seawall",
+   "label": "Help Walt shore up the wall",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -15,
+   "xp": {
+    "fit": 15
+   },
+   "fx": {
+    "bk": {
+     "walt": 6
+    }
+   }
+  },
+  {
+   "id": "dab_a_pool",
+   "at": "seawall",
+   "label": "Sit in a lounger in the dry pool",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 0,
+   "en": 10,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "dab_a_boardwalk",
+   "at": "pier",
+   "label": "Walk the boardwalk",
+   "slot": [
+    "a",
+    "e",
+    "n"
+   ],
+   "cost": 10,
+   "en": 5,
+   "fx": {
+    "pmood": 4
+   }
+  },
+  {
+   "id": "dab_a_pierbar",
+   "at": "pier",
+   "label": "A beer at the boardwalk bar",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 8,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "dab_a_inlet",
+   "at": "inlet",
+   "label": "Ride the inlet bar at dawn",
+   "slot": [
+    "m"
+   ],
+   "cost": 0,
+   "en": -25,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 1
+   }
+  },
+  {
+   "id": "dab_a_jetty",
+   "at": "inlet",
+   "label": "Watch the sets from the jetty",
+   "slot": [
+    "a",
+    "e"
+   ],
+   "cost": 0,
+   "en": 10,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "dab_a_breakfast",
+   "at": "diner",
+   "label": "Breakfast in a booth",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 14,
+   "en": 15
+  },
+  {
+   "id": "dab_a_shrimp",
+   "at": "fishcamp",
+   "label": "Fried shrimp on the deck",
+   "slot": [
+    "a",
+    "e",
+    "n"
+   ],
+   "cost": 18,
+   "en": 15
+  },
+  {
+   "id": "dab_a_round",
+   "at": "fishcamp",
+   "label": "A cold one on the deck",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 6,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  }
+ ],
+ "dates": {
+  "dab_fishcamp": {
+   "label": "Shrimp and the river at Gator's Rest",
+   "at": "fishcamp",
+   "slot": "e",
+   "cost": 40,
+   "en": -5
+  },
+  "dab_tower": {
+   "label": "Sunrise on the lifeguard tower",
+   "at": "paddock",
+   "slot": "m",
+   "cost": 0,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}.",
+   "{town}: {me} wins through the surf.",
+   "The Atlantic gives {me} the {trophy}."
+  ],
+  "pod": [
+   "A podium for {me} on the sand at {town}.",
+   "{me} on the {trophy} podium after a day in the surf.",
+   "{town}: {me} survives the break and makes the podium."
+  ],
+  "pts": [
+   "{me} scores points in {town}.",
+   "{place} in {town} for {me}.",
+   "{me} takes points home from the {town} surf."
+  ],
+  "back": [
+   "The {town} surf humbles {me}.",
+   "A long day in the break for {me}.",
+   "{me} finishes {place} in {town}."
+  ],
+  "dnf": [
+   "{me} out in {town}.",
+   "The shore break ends {me}'s weekend.",
+   "No finish for {me} in the {town} surf."
+  ]
+ },
+ "lang": {
+  "safe": [],
+  "check": true
+ }
+}

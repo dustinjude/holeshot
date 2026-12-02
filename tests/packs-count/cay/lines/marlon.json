@@ -1,0 +1,396 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "marlon_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "marlon_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "marlon_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marlon_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Races next year.",
+   "card": {
+    "pic": "sevenmile",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "At Havasu as pit help.",
+   "card": {
+    "pic": "sevenmile",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "cay_fuel",
+   "leg": "R3",
+   "wd": [
+    3,
+    5
+   ],
+   "slot": "m",
+   "at": "sevenmile",
+   "label": "The fuel plan",
+   "title": "Placeholder: carry more, or plan lean.",
+   "scene": [
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Marlon kneeling by fuel cans under the casuarinas, a fuel-stained rag in hand",
+     "cap": "Placeholder: carry more, or plan lean."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Marlon kneeling by fuel cans under the casuarinas, a fuel-stained rag in hand",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Marlon kneeling by fuel cans under the casuarinas, a fuel-stained rag in hand",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Marlon kneeling by fuel cans under the casuarinas, a fuel-stained rag in hand",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "More",
+     "fx": {
+      "flag": "cay_fuel_safe",
+      "edge": {
+       "top": -0.005,
+       "until": "R3"
+      }
+     }
+    },
+    {
+     "t": "Lean",
+     "fx": {
+      "flag": "cay_fuel_lean",
+      "edge": {
+       "top": 0.005,
+       "until": "R3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "marlon_ride",
+   "leg": "R3",
+   "wd": 2,
+   "slot": "a",
+   "at": "sevenmile",
+   "label": "Let Marlon ride",
+   "title": "Placeholder: let him ride?",
+   "scene": [
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "up"
+      ],
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Wide shot: Marlon grinning astride your ski in the shallows, Rory furious on the sand",
+     "cap": "Placeholder: let him ride?"
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "up"
+      ],
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Medium shot: Marlon grinning astride your ski in the shallows, Rory furious on the sand",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Marlon grinning astride your ski in the shallows, Rory furious on the sand",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Low angle: Marlon grinning astride your ski in the shallows, Rory furious on the sand",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let him",
+     "fx": {
+      "b": 10
+     }
+    },
+    {
+     "t": "Not today",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

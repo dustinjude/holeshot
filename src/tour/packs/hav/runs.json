@@ -1,0 +1,33 @@
+[
+ {
+  "id": "hav_r_bag",
+  "kind": "drop",
+  "site": "havasu",
+  "rev": true,
+  "night": true,
+  "cargo": "the bag",
+  "pay": [
+   0,
+   0
+  ],
+  "who": "boyd",
+  "fixed": {
+   "leg": "R9",
+   "wd": 5,
+   "slot": "n"
+  },
+  "cards": true,
+  "made": {
+   "flag": "hav_bag_made"
+  },
+  "lost": {
+   "flag": "hav_bag_lost"
+  },
+  "gone": {
+   "flag": "hav_bag_gone"
+  },
+  "pinched": {
+   "flag": "hav_bag_pinched"
+  }
+ }
+]

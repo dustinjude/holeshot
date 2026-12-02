@@ -1,0 +1,716 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "boyd_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "boyd_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "boyd_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "boyd_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "stilt",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "stilt",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "stilt",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "stilt",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "boyd_offer",
+   "k": "boyd",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "a",
+   "in": "rory_sheet",
+   "scene": [
+    {
+     "kind": "insert",
+     "insert": "napkin",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_boyd_freight",
+      "debt": {
+       "boyd": "favour"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "boyd_run",
+   "k": "boyd",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 5,
+   "slot": "n",
+   "at": "riveryard",
+   "when": {
+    "flag": "mia_boyd_freight"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the riveryard, frame 1 of boyd run.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the riveryard, frame 2 of boyd run.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the riveryard, frame 3 of boyd run.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the riveryard, frame 4 of boyd run.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "run": "mia_run_l0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "boyd_inlet",
+   "k": "boyd",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 4,
+   "slot": "n",
+   "at": "dock",
+   "when": {
+    "debt": true
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the dock, frame 1 of boyd inlet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the dock, frame 2 of boyd inlet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the dock, frame 3 of boyd inlet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the dock, frame 4 of boyd inlet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "run"
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "run": "mia_run_inlet",
+      "flag": "mia_inlet_rode"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "boyd_hap",
+   "k": "boyd",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "stilt",
+   "when": {
+    "seen": "hap_search"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 1 of boyd hap.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 2 of boyd hap.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 3 of boyd hap.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 4 of boyd hap.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "boyd_sunday",
+   "k": "boyd",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "cold"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 1 of boyd sunday.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "flag": "tr_riser_defied"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "cold"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 2 of boyd sunday.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "cold"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 3 of boyd sunday.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilt",
+     "who": [
+      [
+       "boyd",
+       "cold"
+      ]
+     ],
+     "shot": "Boyd at the stilt, frame 4 of boyd sunday.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "boyd_houseboat",
+   "k": "boyd",
+   "leg": "R9",
+   "wd": 2,
+   "slot": "n",
+   "at": "hav:channel",
+   "label": "Boyd's houseboat",
+   "title": "Placeholder: Boyd lays out Friday night.",
+   "scene": [
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: Boyd lays out Friday night."
+    },
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "hav:channel",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Boyd on a rented houseboat off the lit channel at night, a chart on the table",
+     "cap": "Placeholder: your side decides."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "boyd_t_hook",
+   "k": "boyd",
+   "text": "Placeholder text.",
+   "leg": "L0",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "boyd_t_breakin",
+   "k": "boyd",
+   "text": "Placeholder text.",
+   "leg": "R2",
+   "photo": "prayercard",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "boyd_t_ask",
+   "k": "boyd",
+   "text": "Placeholder text.",
+   "leg": "R7",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

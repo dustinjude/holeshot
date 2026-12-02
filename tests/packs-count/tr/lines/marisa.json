@@ -1,0 +1,389 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "marisa_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marisa_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marisa_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "marisa_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ]
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "marisa_offer",
+   "k": "marisa",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the bay7, frame 1 of marisa offer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the bay7, frame 2 of marisa offer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the bay7, frame 3 of marisa offer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:bay7",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the bay7, frame 4 of marisa offer.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "tr_northwake"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "tr_northwake_no"
+     }
+    }
+   ]
+  },
+  {
+   "id": "marisa_lead",
+   "k": "marisa",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "a",
+   "ev": "post",
+   "when": {
+    "posx": 3
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the paddock, frame 1 of marisa lead.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the paddock, frame 2 of marisa lead.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the paddock, frame 3 of marisa lead.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the paddock, frame 4 of marisa lead.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

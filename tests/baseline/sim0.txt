@@ -1,0 +1,77 @@
+havasu: lap 12448 units, 17 turns, 94 land blobs, tightest radius 76
+  fwd pace 0 | bot P1 175.7 | field 175.7..199.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 275 | hops 552 airShare 7.0% highest 7.6 hardestLanding 65 | DNF 0
+  fwd pace 0.5 | bot P1 175.7 | field 175.7..188.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 330 | hops 737 airShare 10.5% highest 8.9 hardestLanding 78 | DNF 0
+  fwd pace 1 | bot P10 179.2 | field 160.7..179.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 506 | hops 805 airShare 12.3% highest 9.9 hardestLanding 84 | DNF 0
+  rev pace 0 | bot P1 174.7 | field 174.7..196.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 66 | hops 405 airShare 4.1% highest 4.8 hardestLanding 53 | DNF 0
+  rev pace 0.5 | bot P1 174.7 | field 174.7..187.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 286 | hops 515 airShare 5.7% highest 5.6 hardestLanding 57 | DNF 0
+  rev pace 1 | bot P10 177.1 | field 160.0..177.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 484 | hops 430 airShare 5.6% highest 6.4 hardestLanding 56 | DNF 0
+pattaya: lap 12669 units, 21 turns, 99 land blobs, tightest radius 122
+  fwd pace 0 | bot P1 162.7 | field 162.7..184.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 464 airShare 7.2% highest 8.9 hardestLanding 76 | DNF 0
+  fwd pace 0.5 | bot P2 162.4 | field 158.5..169.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 646 airShare 11.0% highest 9.0 hardestLanding 75 | DNF 0
+  fwd pace 1 | bot P10 163.4 | field 141.1..163.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 396 | hops 721 airShare 13.0% highest 9.6 hardestLanding 79 | DNF 0
+  rev pace 0 | bot P1 162.6 | field 162.6..180.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 427 airShare 6.9% highest 6.2 hardestLanding 62 | DNF 0
+  rev pace 0.5 | bot P1 161.9 | field 161.9..166.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 308 | hops 608 airShare 10.7% highest 8.9 hardestLanding 73 | DNF 0
+  rev pace 1 | bot P10 165.0 | field 144.5..165.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 418 | hops 662 airShare 11.8% highest 10.7 hardestLanding 76 | DNF 0
+bayou: lap 12012 units, 17 turns, 329 land blobs, tightest radius 76
+  fwd pace 0 | bot P1 157.3 | field 157.3..177.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 309 airShare 2.9% highest 1.8 hardestLanding 25 | DNF 0
+  fwd pace 0.5 | bot P2 156.9 | field 156.0..166.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 252 airShare 2.6% highest 1.8 hardestLanding 24 | DNF 0
+  fwd pace 1 | bot P10 159.5 | field 141.0..159.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 328 airShare 3.5% highest 1.7 hardestLanding 23 | DNF 0
+  rev pace 0 | bot P1 157.4 | field 157.4..174.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 44 | hops 213 airShare 2.1% highest 2.2 hardestLanding 26 | DNF 0
+  rev pace 0.5 | bot P1 157.4 | field 157.4..165.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 306 airShare 3.1% highest 1.9 hardestLanding 24 | DNF 0
+  rev pace 1 | bot P10 158.6 | field 142.4..158.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 353 airShare 3.8% highest 1.5 hardestLanding 23 | DNF 0
+redrock: lap 11609 units, 19 turns, 100 land blobs, tightest radius 74
+  fwd pace 0 | bot P1 167.7 | field 167.7..190.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 429 airShare 5.9% highest 6.8 hardestLanding 70 | DNF 0
+  fwd pace 0.5 | bot P1 167.7 | field 167.7..181.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 165 | hops 577 airShare 8.3% highest 7.3 hardestLanding 72 | DNF 0
+  fwd pace 1 | bot P10 171.3 | field 151.8..171.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 220 | hops 669 airShare 10.5% highest 7.7 hardestLanding 75 | DNF 0
+  rev pace 0 | bot P1 169.3 | field 169.3..188.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 264 | hops 449 airShare 6.1% highest 8.4 hardestLanding 83 | DNF 0
+  rev pace 0.5 | bot P1 169.3 | field 169.3..178.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 385 | hops 609 airShare 8.2% highest 9.2 hardestLanding 85 | DNF 0
+  rev pace 1 | bot P8 168.9 | field 155.1..170.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 480 | hops 750 airShare 11.5% highest 10.3 hardestLanding 81 | DNF 0
+daytona: lap 11588 units, 17 turns, 96 land blobs, tightest radius 72
+  fwd pace 0 | bot P1 160.1 | field 160.1..185.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 496 airShare 8.6% highest 15.9 hardestLanding 106 | DNF 0
+  fwd pace 0.5 | bot P2 160.0 | field 157.7..172.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 572 airShare 11.0% highest 22.3 hardestLanding 109 | DNF 0
+  fwd pace 1 | bot P10 163.9 | field 141.8..163.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 550 | hops 685 airShare 14.2% highest 24.4 hardestLanding 126 | DNF 0
+  rev pace 0 | bot P1 159.8 | field 159.8..180.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 418 | hops 495 airShare 8.1% highest 12.6 hardestLanding 96 | DNF 0
+  rev pace 0.5 | bot P2 160.2 | field 158.4..166.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 286 | hops 525 airShare 9.9% highest 14.2 hardestLanding 93 | DNF 0
+  rev pace 1 | bot P10 162.0 | field 145.3..162.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 264 | hops 574 airShare 10.9% highest 19.1 hardestLanding 111 | DNF 0
+stormhead: lap 12308 units, 13 turns, 61 land blobs, tightest radius 73
+  fwd pace 0 | bot P1 163.8 | field 163.8..185.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 242 | hops 598 airShare 10.2% highest 12.5 hardestLanding 74 | DNF 0
+  fwd pace 0.5 | bot P2 163.7 | field 161.0..174.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 651 airShare 12.4% highest 14.7 hardestLanding 76 | DNF 0
+  fwd pace 1 | bot P10 165.9 | field 148.4..165.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 396 | hops 750 airShare 15.2% highest 17.7 hardestLanding 102 | DNF 0
+  rev pace 0 | bot P1 163.6 | field 163.6..181.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 286 | hops 562 airShare 9.4% highest 10.5 hardestLanding 82 | DNF 0
+  rev pace 0.5 | bot P2 163.6 | field 161.6..168.2 | offCourseSteps 21 rescues 0 bankSteps 0 bumpSteps 330 | hops 687 airShare 12.6% highest 13.9 hardestLanding 89 | DNF 0
+  rev pace 1 | bot P10 166.1 | field 149.1..166.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 572 | hops 803 airShare 15.4% highest 15.6 hardestLanding 98 | DNF 0
+arena: lap 8835 units, 15 turns, 112 land blobs, tightest radius 84
+  fwd pace 0 | bot P1 161.6 | field 161.6..184.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 238 airShare 2.2% highest 2.4 hardestLanding 37 | DNF 0
+  fwd pace 0.5 | bot P1 161.6 | field 161.6..174.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 341 airShare 3.2% highest 2.4 hardestLanding 34 | DNF 0
+  fwd pace 1 | bot P10 164.7 | field 145.4..164.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 455 airShare 4.7% highest 2.7 hardestLanding 39 | DNF 0
+  rev pace 0 | bot P1 162.2 | field 162.2..180.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 369 airShare 3.5% highest 2.5 hardestLanding 32 | DNF 0
+  rev pace 0.5 | bot P1 162.2 | field 162.2..173.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 364 airShare 3.4% highest 2.4 hardestLanding 37 | DNF 0
+  rev pace 1 | bot P9 164.2 | field 148.2..165.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 379 airShare 3.8% highest 2.6 hardestLanding 35 | DNF 0
+glacier: lap 10815 units, 13 turns, 77 land blobs, tightest radius 112
+  fwd pace 0 | bot P1 138.7 | field 138.7..156.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 242 airShare 4.0% highest 4.9 hardestLanding 62 | DNF 0
+  fwd pace 0.5 | bot P2 138.2 | field 138.0..144.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 372 airShare 7.2% highest 5.5 hardestLanding 65 | DNF 0
+  fwd pace 1 | bot P10 140.4 | field 124.6..140.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 480 airShare 10.1% highest 5.9 hardestLanding 70 | DNF 0
+  rev pace 0 | bot P1 138.6 | field 138.6..155.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 374 | hops 250 airShare 4.0% highest 8.2 hardestLanding 84 | DNF 0
+  rev pace 0.5 | bot P6 140.6 | field 138.2..144.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 418 | hops 357 airShare 5.9% highest 11.4 hardestLanding 88 | DNF 0
+  rev pace 1 | bot P10 140.0 | field 124.7..140.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 330 | hops 405 airShare 7.5% highest 11.6 hardestLanding 85 | DNF 0
+lagoon: lap 11772 units, 16 turns, 72 land blobs, tightest radius 117
+  fwd pace 0 | bot P1 149.1 | field 149.1..167.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 173 airShare 2.0% highest 3.4 hardestLanding 45 | DNF 0
+  fwd pace 0.5 | bot P2 148.7 | field 146.2..155.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 259 airShare 3.5% highest 4.8 hardestLanding 53 | DNF 0
+  fwd pace 1 | bot P10 150.5 | field 131.1..150.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 286 | hops 293 airShare 4.3% highest 4.2 hardestLanding 52 | DNF 0
+  rev pace 0 | bot P1 148.9 | field 148.9..165.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 220 | hops 220 airShare 2.7% highest 4.9 hardestLanding 55 | DNF 0
+  rev pace 0.5 | bot P3 148.3 | field 146.9..151.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 264 | hops 329 airShare 4.6% highest 7.1 hardestLanding 56 | DNF 0
+  rev pace 1 | bot P10 149.8 | field 132.5..149.8 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 374 | hops 295 airShare 4.3% highest 6.9 hardestLanding 68 | DNF 0
+river: lap 11468 units, 15 turns, 356 land blobs, tightest radius 133
+  fwd pace 0 | bot P1 143.4 | field 143.4..162.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 220 | hops 200 airShare 2.1% highest 2.2 hardestLanding 37 | DNF 0
+  fwd pace 0.5 | bot P2 143.2 | field 143.2..149.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 286 | hops 325 airShare 3.6% highest 2.2 hardestLanding 34 | DNF 0
+  fwd pace 1 | bot P10 144.8 | field 128.5..144.8 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 263 airShare 3.1% highest 2.8 hardestLanding 42 | DNF 0
+  rev pace 0 | bot P1 143.4 | field 143.4..158.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 66 | hops 202 airShare 2.1% highest 2.2 hardestLanding 30 | DNF 0
+  rev pace 0.5 | bot P2 143.3 | field 143.1..147.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 283 airShare 3.2% highest 2.1 hardestLanding 32 | DNF 0
+  rev pace 1 | bot P10 144.7 | field 128.6..144.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 330 | hops 298 airShare 3.4% highest 3.1 hardestLanding 38 | DNF 0
+cayman: lap 40809 units, 6 turns, 662 land blobs, tightest radius 530
+  fwd pace 0 | bot P1 160.1 | field 160.1..179.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 189 airShare 2.6% highest 7.1 hardestLanding 56 | DNF 0
+  fwd pace 0.5 | bot P1 160.1 | field 160.1..165.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 236 airShare 3.7% highest 5.1 hardestLanding 55 | DNF 0
+  fwd pace 1 | bot P10 160.8 | field 145.8..160.8 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 339 airShare 6.2% highest 7.3 hardestLanding 63 | DNF 0
+  rev pace 0 | bot P1 161.7 | field 161.7..178.8 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 328 airShare 5.8% highest 13.9 hardestLanding 94 | DNF 0
+  rev pace 0.5 | bot P4 162.5 | field 161.2..166.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 220 | hops 426 airShare 8.3% highest 14.6 hardestLanding 96 | DNF 0
+  rev pace 1 | bot P10 161.9 | field 146.0..161.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 461 airShare 9.6% highest 16.3 hardestLanding 107 | DNF 0

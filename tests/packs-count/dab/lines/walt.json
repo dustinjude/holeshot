@@ -1,0 +1,876 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "walt_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "walt_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "walt_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "walt_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Keeps the motel.",
+   "card": {
+    "pic": "seawall",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Sells.",
+   "card": {
+    "pic": "seawall",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "dab_wall",
+   "leg": "R4",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "seawall",
+   "title": "Walt's seawall",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ],
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Walt pointing his cane at the tilted seawall slabs, Quinn shouldering a camera nearby",
+     "cap": "Placeholder: free rooms if a TV crew films my lot."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ],
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Walt pointing his cane at the tilted seawall slabs, Quinn shouldering a camera nearby",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Walt pointing his cane at the tilted seawall slabs, Quinn shouldering a camera nearby",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Walt pointing his cane at the tilted seawall slabs, Quinn shouldering a camera nearby",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "The lot with Quinn and Walt",
+     "fx": {
+      "flag": "dab_walt_film",
+      "b": 10,
+      "tk": {
+       "quinn": 3
+      }
+     }
+    },
+    {
+     "t": "The safety meeting",
+     "fx": {
+      "flag": "dab_safety",
+      "bk": {
+       "jordan": 6,
+       "dee": 6
+      }
+     }
+    },
+    {
+     "t": "Neither",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "walt_shore",
+   "leg": "R4",
+   "wd": 2,
+   "slot": "m",
+   "at": "seawall",
+   "label": "Shore up a slab",
+   "title": "Placeholder: help me shore this up.",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Walt steadying a jack under a fallen seawall slab at dawn, gulls overhead",
+     "cap": "Placeholder: help me shore this up."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Walt steadying a jack under a fallen seawall slab at dawn, gulls overhead",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Walt steadying a jack under a fallen seawall slab at dawn, gulls overhead",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Walt steadying a jack under a fallen seawall slab at dawn, gulls overhead",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Help",
+     "fx": {
+      "b": 6,
+      "xp": {
+       "fit": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_res_win",
+   "k": "walt",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "The town resolves: a win",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Walt shaking a hand across the motel's dry pool at dusk, Cody whooping behind",
+     "cap": "Placeholder: what a thing."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Walt shaking a hand across the motel's dry pool at dusk, Cody whooping behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Walt shaking a hand across the motel's dry pool at dusk, Cody whooping behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Walt shaking a hand across the motel's dry pool at dusk, Cody whooping behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the bill of lading",
+     "fx": {
+      "card": "dab_card_lading"
+     },
+     "need": {
+      "flag": "dab_lading"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_res_pod",
+   "k": "walt",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The town resolves: a podium",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Walt hanging a framed photo in the empty motel lobby at dusk",
+     "cap": "Placeholder: your photo in the lobby.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: the rich kid's got guts after all."
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Walt hanging a framed photo in the empty motel lobby at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Walt hanging a framed photo in the empty motel lobby at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Walt hanging a framed photo in the empty motel lobby at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the bill of lading",
+     "fx": {
+      "card": "dab_card_lading"
+     },
+     "need": {
+      "flag": "dab_lading"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_res_pts",
+   "k": "walt",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The town resolves: points",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Cody's truck on the hard sand at sunset, the tailgate down",
+     "cap": "Placeholder: a drive down the beach at sunset.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: he was crying in the water. Don't tell."
+      }
+     ]
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Cody's truck on the hard sand at sunset, the tailgate down",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Cody's truck on the hard sand at sunset, the tailgate down",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Cody's truck on the hard sand at sunset, the tailgate down",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the bill of lading",
+     "fx": {
+      "card": "dab_card_lading"
+     },
+     "need": {
+      "flag": "dab_lading"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_res_back",
+   "k": "walt",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "The town resolves: the back",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Walt leaning on his cane by the tilted seawall slabs at dusk",
+     "cap": "Placeholder: the ocean beats everybody."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Walt leaning on his cane by the tilted seawall slabs at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Walt leaning on his cane by the tilted seawall slabs at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Walt leaning on his cane by the tilted seawall slabs at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the bill of lading",
+     "fx": {
+      "card": "dab_card_lading"
+     },
+     "need": {
+      "flag": "dab_lading"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_res_dnf",
+   "k": "walt",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "pri": 5,
+   "at": "seawall",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The town resolves: no finish",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: The lifeguard tower at dusk, a rescue board on the sand below",
+     "cap": "Placeholder: Jordan reaches you first in the water."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ],
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: The lifeguard tower at dusk, a rescue board on the sand below",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: The lifeguard tower at dusk, a rescue board on the sand below",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: The lifeguard tower at dusk, a rescue board on the sand below",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Keep the bill of lading",
+     "fx": {
+      "card": "dab_card_lading"
+     },
+     "need": {
+      "flag": "dab_lading"
+     }
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_res",
+   "k": "walt",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "dab_res",
+   "at": "seawall",
+   "title": "The town resolves",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "walt",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: the broken seawall at dusk, the motel sign unlit, surf beyond",
+     "cap": "Placeholder: the week is over."
+    }
+   ]
+  }
+ ]
+}

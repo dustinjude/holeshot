@@ -1,0 +1,586 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Horas. Quietly, for once.",
+    "Good luck on the water. I mean it. That's all I've got.",
+    {"x": "Plenty of grass in the paddock. Pick a spot. Any spot.", "at": "balige"}
+   ],
+   "flat": [
+    "Hello. I'm humming. It's not for you.",
+    "I'm tuning. You can listen. Not talk.",
+    {"x": "The bench is full. There's room at the far end.", "at": "palmwine"}
+   ],
+   "down": [
+    "No song in me today. Not for you, anyway.",
+    "I'll sing for you again some day. Not this one.",
+    "Ride safe. Angry riders hit buoys. Ask me how I know."
+   ],
+   "cold": [
+    "Hello.",
+    "Excuse me. I'm being polite now. You know what that means.",
+    {"x": "I'm with my cousins tonight. Only cousins.", "at": "palmwine"},
+    {"x": "The man with the folder is your friend. Not mine.", "when": {"flag": "tob_bet"}},
+    {"x": "Sixth to ninth. I heard the numbers. I wish I hadn't.", "when": {"flag": "tob_band"}}
+   ]
+  },
+  "0": {
+   "up": [
+    "Horas! New face! Where from? Miami? Horas, Miami!",
+    "Horas! You look lost. Good. Stay lost near me. I know everybody.",
+    {"x": "Welcome to Balige. The lake is big, the buoys are small. Good luck.", "at": "balige"},
+    {"x": "Come in! The stall has one rule. Poltak will explain it. Badly.", "at": "palmwine"}
+   ],
+   "flat": [
+    "Horas. I'm Togar. Support class. Loud class.",
+    "You need a translator? I translate everything. Even silence.",
+    {"x": "Ride where the canoes are pulled up. The chop is lazy there.", "at": "balige"},
+    {"x": "You asked me how. Most foreigners just grab. Ompung noticed.", "when": {"flag": "tob_ulos_asked"}},
+    {"x": "You took Ompung's ulos like you grew up here. She's told the whole shore.", "when": {"flag": "tob_ulos_given"}}
+   ],
+   "down": [
+    "Bad day on the water. Mine, not yours. Maybe yours too.",
+    "My ski coughed the whole lap. I sang to it. Didn't help.",
+    "Eh. Give me a minute. Then I'm loud again."
+   ],
+   "cold": [
+    "Ah. You. Hello.",
+    "Excuse me, please. Later, maybe.",
+    {"x": "I saw who sat with you at the stall. I don't sing about it.", "when": {"flag": "tob_bet"}},
+    {"x": "The man with the folder shook your hand. I've been humming over it since.", "when": {"flag": "tob_band"}}
+   ]
+  },
+  "1": {
+   "up": [
+    "Horas! There's my rider! Everyone, this one's mine.",
+    "You again! Good. I've been saving a joke. It's bad.",
+    {"x": "The wind here has a temper. Follow my line, not my mouth.", "at": "balige"},
+    {"x": "You beat me in my own wind. My uncle still doesn't believe me.", "when": {"flag": "tob_togar_won"}},
+    {"x": "I beat you! I'm still telling people. I'll stop next year.", "when": {"flag": "tob_togar_lost"}}
+   ],
+   "flat": [
+    "Horas. I've translated three arguments today. Two were mine.",
+    "Tell me something. I'll translate it into something better.",
+    {"x": "The bench is free. The guitar isn't. Sit.", "at": "palmwine"},
+    {"x": "My head is still at the stall. Yours too? Water first. Then ride.", "at": "balige", "when": {"flag": "tob_drank", "wd": 6}}
+   ],
+   "down": [
+    "My ski is sulking. I'm sulking with it.",
+    "My uncle and I argued in the boat. The whole lake heard. We both lost.",
+    "Eh. My aunt called. Choir business. Don't ask."
+   ],
+   "cold": [
+    "Hello. I'm warming up.",
+    "I'm listening. I'm not humming.",
+    {"x": "You sat with the folder man. I saw. I'm not loud about it.", "when": {"flag": "tob_bet"}},
+    {"x": "I know what the folder man wanted. I hope you said no. I think you didn't.", "when": {"flag": "tob_band"}}
+   ]
+  },
+  "2": {
+   "up": [
+    "Horas, rider! I wrote you a verse. It rhymes with Miami. Badly.",
+    "There's the face! Come, the whole shore wants to meet you.",
+    {"x": "Grilled fish for two. One for you, one for my voice.", "at": "palmwine"},
+    {"x": "You came to church! Tenors on the left. I'm the loud one.", "at": "church"},
+    {"x": "I lost to you. I've decided it was the wind's fault. The wind agrees.", "when": {"flag": "tob_togar_won"}},
+    {"x": "Sweet tea at the stall, and a clear head today. Smart. Boring. Smart.", "at": "balige", "when": {"flag": "tob_sober", "wd": 6}},
+    {"x": "You sang. The debt is paid. The stall is still talking about it.", "when": {"flag": "tob_togar_lost", "seen": "tob_sing"}},
+    {"x": "Ompung showed you the needle? Then you're family. Family carries the guitar.", "when": {"flag": "tob_mended"}}
+   ],
+   "flat": [
+    "Horas. What needs translating? Ompung? The lake? Me?",
+    "Same water, new day. The lake changes its mind faster than Poltak.",
+    {"x": "Watch the third buoy. The chop stacks up there when the wind turns.", "at": "balige"},
+    {"x": "Head hurts? Mine too. The palm wine always wins. Drink water.", "at": "balige", "when": {"flag": "tob_drank", "wd": 6}}
+   ],
+   "down": [
+    "Today I can't find the song. It'll come back.",
+    "Sit with me. I'll be quiet. Look, I'm practising.",
+    "My uncle's boat needs a part. Everything needs a part."
+   ],
+   "cold": [
+    "You're my friend. I'm still angry. Both are true.",
+    "Not now. Tomorrow I'll have forgotten. Probably.",
+    {"x": "I stopped singing that night. You noticed. Good.", "when": {"flag": "tob_bet"}},
+    {"x": "Rider or price. I know which one I came to the shore to watch.", "when": {"flag": "tob_band"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "Horas! My rider! Half of Samosir knows your name now.",
+    "You! Come here. I'm hugging you whether you like it or not.",
+    "If you ever quit the tour, Samosir has a support class. And my uncle has a boat.",
+    "I sang about you in the boat. The fish didn't complain.",
+    {"x": "Sit next to me. The guitar side. Honour seat.", "at": "palmwine"},
+    {"x": "You beat me once. Next year, I'm practising in your wake.", "when": {"flag": "tob_togar_won"}},
+    {"x": "Ompung's needle and your hands. Now you can never leave. Sorry.", "when": {"flag": "tob_mended"}}
+   ],
+   "flat": [
+    "Horas. Talk to me. I'm translating the lake today.",
+    "My uncle says hello. He says it from his boat, so very loudly.",
+    "You ride like you're listening for something. Good. Keep listening.",
+    "Next year, come at Christmas. No arguing. My aunt already decided.",
+    "Bring your grandmother next year. Ompung wants someone her own age to boss.",
+    {"x": "The wind comes at two, like an uncle who wants lunch. Be ready.", "at": "balige"},
+    {"x": "Water, then coffee, then ride. The palm wine leaves at noon.", "at": "balige", "when": {"flag": "tob_drank", "wd": 6}}
+   ],
+   "down": [
+    "Even I don't sing every day. Today I hum.",
+    "Some days the lake is heavy. Sit a bit.",
+    "Ompung says a quiet voice is resting. I'm resting it. Badly."
+   ],
+   "cold": [
+    "You're family. Family can make me this angry. Congratulations.",
+    "I'm not singing for you today. You know why.",
+    "Later. I need to be angry somewhere else first.",
+    {"x": "I sang at that bench my whole life. You did business there.", "when": {"flag": "tob_bet"}},
+    {"x": "The worst water of the year, and you sold it. I'll pray for you anyway.", "when": {"flag": "tob_band"}}
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "togar_c_work",
+   "ask": "Ask about the support class",
+   "st": 0,
+   "line": "Support class: older skis, louder riders, same buoys. We ride it like a final.",
+   "opts": [
+    {"t": "Ask what he rides", "tone": "honest", "fx": {"t": 2, "b": 1}, "r": "More welding than paint. He pats the hull like a horse that has never thrown him."},
+    {"t": "Offer to look at his ski", "fx": {"b": 3, "en": -5, "xp": {"wrench": 5}}, "r": "Togar translates your diagnosis for the ski. The ski is unconvinced."},
+    {"t": "Tell him he'd hold his own in the pro field", "tone": "bold", "fx": {"b": 3}, "r": "He laughs, too loud. Then he asks you to say it again, slower."}
+   ]
+  },
+  {
+   "id": "togar_c_cross",
+   "ask": "Ask where he lives",
+   "st": 0,
+   "line": "Samosir. The island, there. I come across before the mist lifts. Every day.",
+   "opts": [
+    {"t": "Ask how he gets across", "tone": "honest", "fx": {"t": 3, "know": 1}, "r": "His uncle's boat, five in the morning. Never late, not once. He tells you twice."},
+    {"t": "Say you'd like to see the island", "tone": "sweet", "fx": {"b": 3}, "r": "A whole day there next year, he promises. Rice included. The boat, if it starts."},
+    {"t": "Look across at it with him", "fx": {"b": 1, "t": 1}}
+   ]
+  },
+  {
+   "id": "togar_c_choir",
+   "ask": "Ask where he learned to sing",
+   "st": 1,
+   "line": "Church. My aunt says I sang before I talked. My mother says before I breathed.",
+   "opts": [
+    {"t": "Ask who he sings for", "tone": "honest", "need": {"t": 55}, "fx": {"t": 3, "know": 2}, "r": "The family choir. At Christmas the solo is his, and every year his mother cries."},
+    {"t": "Ask him to sing something", "tone": "sweet", "fx": {"b": 4}, "r": "Two lines of a hymn, full voice. The canopy next door applauds."},
+    {"t": "Admit you can't sing", "tone": "funny", "fx": {"b": 2}, "r": "\"Everybody sings. Some people just haven't been asked loudly enough.\""}
+   ]
+  },
+  {
+   "id": "togar_c_you",
+   "ask": "Let him ask about your season",
+   "st": 0,
+   "line": "Six rounds already! You've seen everything. Is any of it louder than Balige?",
+   "opts": [
+    {"t": "\"Nothing's louder than you.\"", "tone": "funny", "fx": {"b": 3}, "r": "He takes it as the compliment it is. He tells three people."},
+    {"t": "Tell him about your grandmother", "tone": "honest", "fx": {"b": 2, "t": 3}, "r": "He wants to know if Chela sings. Only when she thinks nobody's home, you say. He approves."},
+    {"t": "Tell him the season's been hard", "fx": {"t": 2, "b": 1}, "r": "The grin goes, for one second. Then he says next week will be lighter, like a promise."}
+   ]
+  },
+  {
+   "id": "togar_c_lake",
+   "ask": "Ask about the cages",
+   "st": 1,
+   "line": "My uncle's nets get lighter each year. Pak Hendra's people need work. Both true.",
+   "opts": [
+    {"t": "Ask what the village wants", "tone": "honest", "fx": {"t": 3}, "r": "\"The lake back. The jobs too. Nobody knows how to ask for both at once.\""},
+    {"t": "Say it isn't your fight", "tone": "cool", "fx": {"b": -2}, "r": "He nods. Then he's quiet for a whole minute, which you have never seen."},
+    {"t": "Just listen", "fx": {"b": 1, "t": 1}}
+   ]
+  },
+  {
+   "id": "togar_c_back",
+   "st": -1,
+   "ask": "Bring him grilled fish and sit down",
+   "line": "Fish. You know my weakness. Sit. I'm still angry. Pass the rice.",
+   "opts": [
+    {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 3}},
+    {"t": "Sing him something, badly", "tone": "funny", "fx": {"t": 6, "b": 2}, "r": "Awful. He laughs so hard he forgets to be angry, then remembers, then laughs again."},
+    {"t": "Explain yourself", "fx": {"t": 5}}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Yes! And then? Don't skip the good part.",
+    "I'll translate that for the whole stall later. Improved."
+   ],
+   "flat": [
+    "Go on. I'm humming, but the ears work.",
+    "Okay. Slower. My English is faster than my ears."
+   ],
+   "down": [
+    "I hear you. I'm just quiet today. It happens twice a year.",
+    "Tell me tomorrow. Today my head is still in the boat."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'm stealing that. In Batak it'll be funnier.",
+    "Again! Louder! Poltak, did you hear that?"
+   ],
+   "flat": [
+    "I'll laugh when Poltak explains it.",
+    "Okay. Half a laugh. The other half tomorrow."
+   ],
+   "down": [
+    "Good one. My laugh is in the shop.",
+    "Write it down for me. I'll want it next week."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Horas! I'm singing! Nobody stop me, I'm already singing!",
+   "You won in our wind! I'm singing it in the boat home. The whole crossing."
+  ],
+  "pod": [
+   "On the podium in this wind! Tonight your feet don't touch the grass.",
+   "Podium! Stay up there. I'm coming to make you taller."
+  ],
+  "pts": [
+   "Points. Good. Respectable. I'll sing something medium.",
+   "Points in that chop. My uncle calls that a full net."
+  ],
+  "back": [
+   "The lake ate everybody's lunch today. Yours too.",
+   "Back of the field. I know it well. The view is honest."
+  ],
+  "dnf": [
+   "The ski quit. The song didn't. Here, the long verse, the sad one.",
+   "Out? Okay. I sing it anyway, at walking pace. It ends well, I promise."
+  ],
+  "crash": [
+   "You're standing! Then that was the loudest thing on the lake all year. Sit!",
+   "I saw it from the grass. Don't do that again. Do everything else again."
+  ],
+  "ahead": {
+   "nico": {
+    "win": ["You beat Nico in my wind! I'm adding a verse about it."],
+    "pod": ["Ahead of Nico! Nico rode like somebody reading a map."],
+    "pts": ["Ahead of Nico, in this water. Small thing. I'm shouting it anyway."],
+    "back": ["Back of the field, but Nico behind you. I'm counting that. Loudly."]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": ["Nico on a higher step. Next year we train in my wind. Every morning."],
+    "pts": ["Nico had the better day. The lake gives turns. Yours is coming."],
+    "back": ["Nico got the good water. You got the honest water. Honest is slower."],
+    "dnf": ["Nico got a finish. You get the song. I know which one I'd take."]
+   }
+  },
+  "remote": {
+   "win": ["Horas! Poltak played it at the stall. We sang until the bulb gave up."],
+   "pod": ["Podium! The whole stall stood on the benches. Ompung told them to sit."],
+   "pts": ["Points! My uncle approves. He told me from the boat."],
+   "back": ["Hard day? Send me the bad lap. I'll sing it better."],
+   "dnf": ["Out of the race, not out of the song. Call me. I'll sing you one."],
+   "crash": ["Poltak says you went down. Text me you're standing. Now, please."]
+  }
+ },
+ "beats": [
+  {
+   "id": "tob_togar",
+   "leg": "R7",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "balige",
+   "title": "One lap in the wind",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [["togar", "up"]],
+     "wear": {"togar": "race"},
+     "shot": "Togar in a red-and-black race suit sits astride his red ski at the shoreline in the afternoon wind, grinning toward the camera, whitecaps behind.",
+     "say": [["togar", "One lap, in my wind. Loser sings at the stall on Friday. Horas!"]]
+    },
+    {
+     "bg": "balige",
+     "who": [["togar", "flat"]],
+     "wear": {"togar": "race"},
+     "shot": "Togar pulls on his helmet beside his red ski on the grassy shore in the afternoon, canopies straining on their ropes behind him.",
+     "say": [["togar", "You'll sing anyway. Everybody sings at the stall. This way you know why."]]
+    },
+    {
+     "kind": "pov",
+     "bg": "balige",
+     "shot": "Bare handlebars pointed down the lake in the afternoon wind, whitecaps in rows, a red ski alongside, the first buoy far ahead.",
+     "cap": "Whitecaps in rows. Inside his helmet, Togar is singing. You can see it."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "tone": "bold",
+     "fx": {"ride": {"mode": "duel", "vs": "togar", "laps": 1}},
+     "win": {
+      "fx": {"flag": "tob_togar_won", "b": 4},
+      "then": [
+       {
+        "bg": "balige",
+        "who": [["togar", "up"]],
+        "wear": {"togar": "race"},
+        "shot": "Togar stands knee-deep in the shallows in the afternoon wind, helmet off, laughing, both arms thrown wide toward the camera.",
+        "say": [["togar", "In my own wind! Fine. Friday I sing for you. My aunt will hear it in church."]]
+       }
+      ]
+     },
+     "lose": {
+      "fx": {"flag": "tob_togar_lost", "b": 8},
+      "then": [
+       {
+        "bg": "balige",
+        "who": [["togar", "up"]],
+        "wear": {"togar": "race"},
+        "shot": "Togar stands on his red ski's seat at the shoreline in the afternoon wind, helmet held high over his head, shouting toward the paddock.",
+        "say": [["togar", "Horas! Friday you sing! Don't worry. Nobody at the stall is good. We're loud."]]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_sing",
+   "leg": "R7",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "palmwine",
+   "title": "You can't leave until you sing",
+   "scene": [
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["togar", "up"], ["poltak", "up"]],
+     "shot": "Togar plays guitar on a long bench under the stall's single bulb at night, Poltak beside him, a row of locals singing, bamboo cups raised.",
+     "cap": "The whole stall sings in three parts. Nobody rehearsed. Nobody needed to."
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "up"]],
+     "shot": "Poltak stands on the bench at the palm-wine stall at night, one hand raised for quiet, grinning toward the camera under the single bulb.",
+     "say": [["poltak", "House rule. I translate it free of charge: nobody leaves until they sing."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["togar", "up"]],
+     "shot": "Togar tunes his guitar on the bench under the stall's single bulb at night, grinning toward the camera, a bamboo cup by his sandal.",
+     "say": [["togar", "I play, you sing. The lake is listening. No pressure."]],
+     "v": [
+      {"when": {"flag": "tob_band"}, "say": [["togar", "I play, you sing. House rule two: at this bench, only honest songs."]]},
+      {"when": {"flag": "tob_bet"}, "say": [["togar", "I play, you sing. The man with the folder doesn't get a verse."]]},
+      {"when": {"flag": "tob_togar_lost"}, "say": [["togar", "I won, so you sing. You'd sing anyway. Now it's official."]]},
+      {"when": {"flag": "tob_togar_won"}, "say": [["togar", "You beat me, so I sing first. Then you. Nobody escapes this bench."]]}
+     ]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["poltak", "flat"]],
+     "shot": "Poltak pours palm wine from a plain clay jug into bamboo cups at night, a pot of sweet tea steaming beside it under the bulb.",
+     "cap": "Palm wine in bamboo, or sweet tea from the pot. Both come with the same smile."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Drink with the table, then sing",
+     "tone": "wild",
+     "drink": true,
+     "fx": {"flag": "tob_drank"},
+     "odds": {"base": 0.5, "lvl": {"flow": 0.1}},
+     "win": {
+      "fx": {"b": 4, "bk": {"poltak": 4}},
+      "then": [
+       {
+        "bg": "palmwine",
+        "light": "night",
+        "who": [["togar", "up"]],
+        "shot": "Togar on his feet on the bench at night, guitar held high, bamboo cups raised all along the table under the single bulb.",
+        "cap": "You find the note. The table finds the harmony under it and holds you up."
+       }
+      ]
+     },
+     "lose": {
+      "fx": {"b": 6, "bk": {"poltak": 6}},
+      "then": [
+       {
+        "bg": "palmwine",
+        "light": "night",
+        "who": [["poltak", "up"]],
+        "shot": "Poltak laughs with his head on the stall's table at night, a bamboo cup tipped over, a guitar neck blurred in the corner.",
+        "cap": "Every note wrong, every word late. The stall has never loved anyone more."
+       }
+      ]
+     }
+    },
+    {
+     "t": "Take the sweet tea, then sing",
+     "tone": "sweet",
+     "fx": {"flag": "tob_sober"},
+     "odds": {"base": 0.5, "lvl": {"flow": 0.1}},
+     "win": {
+      "fx": {"b": 4, "bk": {"poltak": 4}},
+      "then": [
+       {
+        "bg": "palmwine",
+        "light": "night",
+        "who": [["togar", "up"]],
+        "shot": "Togar stops playing on the bench at night and stares toward the camera, mouth open, the guitar silent on his knee.",
+        "cap": "Togar stops playing to listen. Then he starts again, under you, very quietly."
+       }
+      ]
+     },
+     "lose": {
+      "fx": {"b": 6, "bk": {"poltak": 6}},
+      "then": [
+       {
+        "bg": "palmwine",
+        "light": "night",
+        "who": [["togar", "up"], ["poltak", "up"]],
+        "shot": "Togar and Poltak sing at full voice on the bench at night, arms over each other's shoulders, a teapot and cups before them.",
+        "cap": "You lose the tune by the second line. Togar and Poltak carry it home for you."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_teo",
+   "k": "teo",
+   "leg": "R7",
+   "wd": 1,
+   "slot": "n",
+   "at": "palmwine",
+   "label": "Teo at the palm-wine stall",
+   "title": "The price for Sunday",
+   "scene": [
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["teo", "up"]],
+     "shot": "Teo, in a pale-blue guayabera, leather document folder under one arm, reading glasses on a cord, sits under the stall's single bulb at night.",
+     "cap": "Miami asks by text. Teo brings the price in person, to the end of the bench."
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["teo", "flat"]],
+     "shot": "Teo looks out from the stall at the dark lake at night, reading glasses pushed up, the leather folder under one arm.",
+     "say": [["teo", "No cranes. No port. Only the lake. I keep looking for the containers, my friend."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["togar", "cold"]],
+     "shot": "Togar on the stall's bench at night, his guitar silent across his knees, arms folded over it, looking down the bench, not smiling.",
+     "cap": "Togar stops in the middle of a verse. He says nothing at all. Nobody misses it."
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["teo", "flat"]],
+     "shot": "Teo leans toward the camera on the stall's bench at night, reading glasses on, the leather folder under one arm.",
+     "say": [["teo", "Worst water of the year, Sunday. Our friend in Miami takes bets on your podium."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["teo", "down"]],
+     "tag": ["throw"],
+     "shot": "Teo takes off his reading glasses at the stall at night and folds them slowly, eyes lowered, the leather folder under his other arm.",
+     "say": [["teo", "Or moto 2, sixth to ninth. Nobody wonders why a rider fades out there."]]
+    },
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [["teo", "down"]],
+     "tag": ["throw"],
+     "shot": "Teo sits back on the bench at night, glasses hanging on their cord, folder under one arm, looking at the dark lake, not the camera.",
+     "say": [["teo", "It would cost you Northwake's top three. I regret that already. Truly."]]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Back yourself for the podium",
+     "tone": "bold",
+     "fx": {"flag": "tob_bet", "bet": {"stake": 5000, "on": "top3"}, "b": 3, "bk": {"togar": -4}},
+     "remember": "togar",
+     "r": "Teo nods as if you'd ordered dinner. Down the bench, Togar starts another song."
+    },
+    {
+     "t": "Take the moto-2 band",
+     "tone": "cool",
+     "fx": {"flag": "tob_band", "band": {"lo": 6, "hi": 9, "moto": 2, "fee": 15000}, "b": 4, "bk": {"togar": -6}},
+     "remember": "togar",
+     "r": "Teo shakes your hand like a man sorry for you both. Togar puts his guitar away."
+    },
+    {
+     "t": "Tell Teo no",
+     "tone": "honest",
+     "fx": {"flag": "tob_teo_no", "b": -2, "bk": {"togar": 4}},
+     "r": "Teo thanks you for your time, warmly. Togar's next song is very loud."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "togar_freight",
+   "k": "togar",
+   "leg": "R7",
+   "when": {"wd": 7, "slot": "n", "t": 60},
+   "text": "I never asked anyone this. Havasu. My ski's freight is $1,500. Can you help?",
+   "opts": [
+    {"t": "\"Yes. Put your ski on the boat.\"", "cost": 1500, "fx": {"flag": "tob_togar_freight", "b": 8, "t": 5, "know": 3}, "r": "A voice note comes back: the loud hymn, all of it, and the whole bench singing."},
+    {"t": "\"I can't this time. I'm sorry.\"", "fx": {"t": 2, "know": 3}, "r": "\"Okay. Next year. I'll sing louder, so you hear it at Havasu.\""}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": "tob_togar_freight", "card": "tob_card_marga"},
+   "x": "Havasu, race morning: the name Ruth's family gave you, in Togar's voice.",
+   "card": {
+    "pic": "helmet",
+    "lines": [
+     "Togar raced the support class at Havasu.",
+     "He shouted it before every moto. The Batak crews took it up, then the shore."
+    ]
+   }
+  },
+  {
+   "when": {"flag": "tob_togar_freight"},
+   "x": "Havasu: a red ski in support class. On the shore, one voice: \"Horas, {mynum}!\"",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Togar made it to Havasu on your freight money.",
+     "He finished eleventh and sang the whole way back to the trailers."
+    ]
+   }
+  },
+  {
+   "x": "A video at Christmas: a white church on a hill, one tenor over the whole choir.",
+   "card": {
+    "pic": "church",
+    "lines": [
+     "Togar sang the solo at Christmas, as he does every year.",
+     "His mother cried, as she does every year. This year, he says, so did he."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "kerr_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "kerr_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "stilt",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "stilt",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "kerr_meet",
+   "k": "kerr",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "a",
+   "at": "bay7",
+   "when": {
+    "case": 20
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "shot": "Kerr at the bay7, frame 1 of kerr meet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "shot": "Kerr at the bay7, frame 2 of kerr meet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "shot": "Kerr at the bay7, frame 3 of kerr meet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "kerr",
+       "flat"
+      ]
+     ],
+     "shot": "Kerr at the bay7, frame 4 of kerr meet.",
+     "cap": "Placeholder line.",
+     "tag": [
+      "case"
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

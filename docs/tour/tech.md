@@ -220,7 +220,7 @@ src/tour/packs/
 - **Ids:** follow bible 1.1. Person ids are unique across all packs. Reserved ids are refused: the roster's names and surnames, and `you`, `me`, `player`.
 - **Flags:** a pack code or a `tr` person's id, then `_` (bible 1.1). Two engine forms are also allowed: `<pack>_<id>_met` (set by the engine the first time you speak with someone) and `hv_<id>` (a town heart's "see you at Havasu", set by that heart's beats).
 - **Place ids** are unique within their pack, and never a travel-set id or a person id.
-- **`tr/endings.json`** (C14) holds the shared ending frames: the dock frame, the Noche Buena frames and next season's texts. The compiled `packs/epi.json` is built from it and from every person's `dock`, `epi` and `follow` blocks; writers never edit `epi.json`.
+- **`tr/endings.json`** (C14) holds the shared ending frames: the dock frame, the Noche Buena frames and next season's texts, plus `wait` (one `{scene, ch}` played after the waiting person's dock panels; each choice carries exactly one of `walk:true`, `turn:true` (the next-highest claim with a dock block, whose dock panels then play) or `alone:true`, keys valid only there) and `alone` (beats for nobody waiting, or the alone choice: the first whose `when` holds plays, the last has none). No ♥ choice and no kiss or night panel in `dock`, `wait` or `alone` (LIMIT, BLACK). `noche`, `next`, `wait` and `alone` may name the people of any pack, and flags set in `alone` count as set for `noche` (added 1 Dec 2026). The kernel's stand-in plays `wait` and treats every choice as walk until epi.js (K7). The compiled `packs/epi.json` is built from it and from every person's `dock`, `epi` and `follow` blocks; writers never edit `epi.json`.
 
 ### 2.2 `tour.json`
 
@@ -361,6 +361,8 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 
 (The sites, cargo and pay above are placeholders for C5 to set; the shape is the contract.)
 
+- A row may carry `livery` (the ski the run is ridden on, e.g. the prologue's matte black `{"hull":"#141518","trim":"#1c1e21","slash":"#1c1e21","plate":"#2a2c30","blank":true}`, passed to `HS.open` as that open's livery) and `perleg` (at most this many of this row a leg, inside `rules.runs.leg`).
+- A row may carry what each result does, as an fx applied by `law.js` when the run ends that way: `made` (Made it), `lost` (Lost them), `gone` (Cargo gone), `pinched` (Pinched); e.g. `"gone":{"flag":"dab_debt_crate","debt":{"boyd":15000}}`.
 - A row has `id` (pack code first), `kind` (`pickup`, `drop` or `chase`), `site` and `rev` (an existing course; a run never needs a course of its own), `night`, `cargo`, `pay` (`[lo, hi]`, scaled by cargo and light bars), `who` (Boyd's crew or a favour owed), `when`, and `fixed` for a run that is a seam or a fixed beat. `law.js` sends the patrols `lawFor` gives (§3.7), less any card or bought edge.
 - **Miami's repeatable runs** are the rows without `fixed`: from the first time you take anything from Boyd, a Miami Night may offer one, at most `rules.runs.night` a night and `rules.runs.leg` a leg. Refusing costs nothing but Boyd's mood. The flash-forward's payoff (L0 Thursday) and the boat-show inlet run (L4 Saturday) are fixed rows.
 - **Daytona** holds the pier handoff run (the rig run itself is a cutscene sequence, GDD 11.2). **Havasu** holds the bag run, `{"id":"hav_r_bag","kind":"drop","site":"havasu","rev":true,"night":true,"fixed":{"leg":"R9","wd":5,"slot":"n"},"cards":true}`: raced at night on `havasu` reversed, from the bridge end; the bridge and the channel are its pictures, not a separate course (GDD 4.5). `cards:true` lets the Havasu cards remove patrols.
@@ -402,13 +404,13 @@ The calendar, the shape of every week, and every number the systems read. Tuning
 | `tour:true` | Shared-pack people only, with `ri` (an index into `RIDERS`) for the two rivals, and `gear` and `ski` prompts. |
 | `trav:true` | Always travels with you (Rory). |
 | `wait` | `{leg, sp, taken, unless}`. `unless` (optional) is a condition: while it holds, `love.js` skips the wait, and a skipped wait is checked again on arrival at R9; the `taken` epilogue card is gated the same way (Vale, bible 4.16). |
-| `refs` | Reference renders for the person's anchor, as paths relative to `src/tour/`: `["refs/<id>-face.jpg", "refs/<id>-34.jpg", "refs/<id>-body.jpg"]`. Only for people whose woman casting is made from Dustin's 3D models (Nour, Vale), and used for the **woman casting's anchor only** (P1, §7). pack-check requires every listed file to exist under `src/tour/refs/`. |
+| `refs` | Reference renders for the person's anchor, as paths relative to `src/tour/`: `["refs/<id>-face.jpg", "refs/<id>-34.jpg"]` (face and three-quarter only: the body render is cropped above the waist and in shorts, which would pull pictures toward a sexualised look, and `wear` dresses them; head writer, Dec 1). A plain list is the designed casting's (or the only casting's); `{"m": [...], "w": [...]}` gives each casting its own (Rory `{"m"}`, Yoyi `{"m"}`, Lux `{"w"}`), keys only for castings the person has (1 Dec 2026). That casting's anchor (`<c>-<id>-<m|w>-flat`, or `<c>-<id>-flat`) is made from them (P1, §7). pack-check: files exist under `src/tour/refs/`, at most 3 per casting, .jpg or .png, no `-body` render. |
 | `ambition` | Text. |
 | `lock` | A condition that must hold before any ♥ choice is offered: the leverage rule, Sacha's recusal, Quinn's `quinn_buried`, or holding `nico_leverage`. A lock **hides ♥ choices only**: the person's loved and hated tones still move spark while it holds (GDD 5.4), so a romance can open late without starting from nothing. |
 | `young` | Set automatically for anyone under 25 (S16). Never romanceable, never flirted with, in written lines or live lines. The checker uses it. |
 | `shield` | Topics a person is kept out of by name, from `romance`, `nightlife`, `betting` and `crime` (Varga Lili: all four, bible 1.4). The checker refuses a ♥ choice with them, a `drink` scene or a Night scene at a `bar` or `party` place with them, and any `bet`, `band`, `dcost`, `dirty`, `run` or `heat` in a beat they are in; live lines refuse the same topics (§4.15). |
 | `guest` | Racing numbers for a town hero's duel ski (§3.4). Ratings sum to 3.16 or less. `name` is the tail name, 8 letters at most. |
-| `sched` | Rows `[place | "@role" | "<c>:<place>" | "<set>", from, to, rule]`. A rule takes `wd`, `d:[mod,rem]` (counted from arrival), `dow` (0 = Sunday), `leg` (leg ids, or the groups `home`, `road`, `abroad` and `usroad`, bible 1.11) and `when`. Rows are matched by anchor hour, specific rows first (S7). |
+| `sched` | Rows `[place | "@role" | "<c>:<place>" | "<set>", from, to, rule]`. A rule takes `wd`, `d:[mod,rem]` (counted from arrival), `dow` (0 = Sunday), `leg` (leg ids, or the groups `home`, `road`, `abroad` and `usroad`, bible 1.11) and `when`. Rows are matched by anchor hour, specific rows first (S7). A rule may also carry `wear` (an outfit name from the person's `wear`): that row's kit is dressed in it, and only that kit's tag changes; `wear` alone does not make a row specific (added 1 Dec 2026). |
 
 ### 2.5 Lines files: `lines/<id>.json`
 
@@ -431,6 +433,7 @@ Every key a lines file may hold:
 | `dock` | `[panels]`. May name a place in its own town as `<c>:<place>` (the memory it carries). Compiled into `epi.json`. | The End of the Dock variant, if waiting |
 | `epi` | `[{when, x, card:{pic, lines:[2]}}]`. May name `<c>:<place>`. Compiled into `epi.json`. | The epilogue panel and card |
 | `follow` | (a town heart only) `{greet, chats:[2], race, sched}`: what a follower says and where they are on the road. `sched` uses **only `@role` rows and travel sets**, never a place id or `<c>:<place>`, so it plays in any later town. Compiled into `epi.json`. | A heart who follows you (`trav`) |
+| `seam` | (tour people only: `tour:true`) `{grid:[{x, when}], scrum:[{x, when}], press:[{id, when, say, ch}], luck:{when, say, ch}}`. `grid` is a caption under the pontoon panel before each moto and `scrum` the Saturday scrum's (first match wins; the last entry has no `when`); `press` is up to 3 questions in the Sunday press conference (may read the weekend result); a question may carry `v`, text variants `[{when, say}]` (the first whose `when` holds replaces `say`, as a panel's `v`; added 1 Dec 2026); `luck` is the race-morning kiss for luck. Ordinary choices (♥ gated as usual). Text over the seam's own picture: no pictures of its own, so a seam choice has no `then` (nor `win.then`, `lose.then`): cue a beat for what follows. Press ids are unique against every other id (DUPID). Added 1 Dec 2026 (Nour). | race.js (K5), inside the race seams |
 | `street` | (`street.json` only) `[{id, when, at, slot, gap, scene, ch}]` | Encounters on the move |
 
 **Choice keys:** `t` (label), `heart:true` (♥, gated by `lock`, `limit` and `sober`), `tone` (`bold`, `sweet`, `funny`, `honest`, `cool` or `wild`), `cost`, `dcost` (dirty money), `need`, `odds:{base, lvl:{skill:per level}, b, t}`, `win`/`lose`, `fx`, `r` (a line for the log), `then:[panels]`, `remember:"boyd"` (appends "Boyd will remember that." and the checker requires a later read of a flag this choice sets), `drink:true` (marks the scene and night as drinking).
@@ -477,7 +480,8 @@ Every key a lines file may hold:
 | `at` | Without `fixed`, the beat waits at that place, shown as an action with `label`, and it uses the slot. |
 | `ev` | Instead of `at`, the beat comes to you: `am` (morning), `arrive`, `pre` (race morning), `between` (the pits after moto 1), `post` (after the weekend), `travel`, `home` (first day back in Miami), `gap`, `call`. |
 | `var`, `pri` | Alternatives. Within a `var` group, the first by `pri` (descending), then file order, whose `when` holds plays, and the rest are marked seen. The last beat in file order must have no `when`. |
-| `in` | **A part of a host beat** (bible 1.11): `in:"<host id>"` in the guest's own file. A part never plays on its own and is not a fixed item. Its panels are spliced into the host where its `when` holds (as `var` panels), and its choice (at most one) joins the host's **single choice set**. It keeps its id, so it counts toward its person's minimums. Used where two people's scenes share one fixed slot (GDD 4.1): a rival's Sunday-evening scene inside the resolution, Camille and Nico in one press scrum. |
+| `vgate` | **A var group's gate** (a `when`; added 1 Dec 2026): read before any member's `when`. If it fails, no member plays and the slot is free. Every member that carries it carries the same one (VAR); the catch-all keeps no `when` but may carry the `vgate`. "Skip to …" labels ignore it, as they ignore every condition. |
+| `in` | **A part of a host beat** (bible 1.11): `in:"<host id>"` in the guest's own file (the host may be a var group's id or any of its members: the part joins whichever member plays, and the checker counts the group's largest member's choices plus the parts'; 1 Dec 2026). A part never plays on its own and is not a fixed item. Its panels are spliced into the host where its `when` holds (as `var` panels), and its choice (at most one) joins the host's **single choice set**. It keeps its id, so it counts toward its person's minimums. Used where two people's scenes share one fixed slot (GDD 4.1): a rival's Sunday-evening scene inside the resolution, Camille and Nico in one press scrum. **One level of nesting** (added 1 Dec 2026): a part or a hub conversation may itself host parts (`in:"<part id>"`); they play straight after their parent part, inside the same scene, never on their own (cue or `beat:` event) and never when the parent did not play. A part of a nested part is refused (`PART`). A nested part takes its leg, day and slot from its parent (no `wd` or `slot` of its own), and the cap of 3 choices at once applies to the whole scene: host, parts and nested parts (a hub conversation with its nested parts). Its panels join the host's picture chain (a hub conversation's chain for a conversation's). First use: Rafael's `rafael_dealer`/`rafael_dealer_out` inside `nico_dealer` at `mia_lastnight`. |
 | `hub` | **A hub** (bible 1.11): `hub:{slots:["e","n"], max:2}` on a fixed beat. Its panels are the opening everyone sees; then a menu of its conversations, which are beats with `in:"<hub id>"` and their own choices. You have at most `max` conversations, one per slot the hub spans; a missed conversation never happens unless its entry sends a text or a single panel instead. The L4 yacht party and the R5 party on the *Lantern* are hubs (Evening and Night, 2), and so is Havasu's bridge party (GDD 4.1); Havasu's post-race hub is the `post` beats after moto 4 (one slot, 3). |
 | `once` | Defaults to true. `rep:"leg"` or `rep:"day"` repeats. |
 | `need`, `cost` | As on choices. |
@@ -557,6 +561,10 @@ Every key a lines file may hold:
 | | `promise` | k's standing promise is `true` (kept) or `false` (broken) this round |
 | | `cast` | k's casting. **Engine-only:** refused in lines. |
 | Other people | `spo`, `jlo`, `woo` | `{other: n}` |
+| | `tk` | `{rafael: n}`: that person's trust is at least n (the condition twin of the `tk` effect; added 1 Dec 2026) |
+| | `leakd` | A love secret has leaked: `true` (any), `false` (none), a person id (a secret involving that person leaked, whoever it reached: "a love secret with Camille leaked"), or `{to: id}` (a leak reached that person). A confession is not a leak (added 1 Dec 2026; meaning settled by the head writer) |
+| | `dates` | `{ari: 3}`: at least n dates played with that person (every date played counts, repeats included; added 1 Dec 2026) |
+| | `chats` | `{marlo: 2}`: at least n chats had with that person (each chat plays once; the kernel's `S.pp[k].cs`; added 1 Dec 2026) |
 | | `romany` | Anyone is in these states |
 | | `romn` | At least n people have a claim on you |
 | | `romnx` | At most n people have a claim on you (Nour's `nour_pier`, bible 3.8) |
@@ -567,6 +575,10 @@ Every key a lines file may hold:
 | | `lodge` | The lodging tier is one of these |
 | | `dirty` | Dirty money is at least n |
 | | `debt` | Boyd's debt is at least n dollars, or `true` for any debt or favour owed |
+| | `part` / `nopart` | You have fitted this part (an id from `rules.parts`, or a list: any of them) / none of them (`S.parts`). A shop choice whose `fx.part` gives a part already fitted is hidden (added 1 Dec 2026) |
+| | `impound` | Your ski is impounded right now (`true`/`false`; `S.impound`, set by law.js at a pinch and cleared when the leg ends). On impound you race the spare or a demo ski at top −0.01; **K6 still to do:** law.js does not yet read `mia_spare_bought` or `mia_heron_restored`, which mean the engine races the spare (bought, or the restored Heron) without that −0.01 (added 1 Dec 2026) |
+| | `pinched` | You are Pinched right now (GDD 5.3: from the arrest until you are out, by Lionel's fee, a favour or the days served); law.js keeps it (added 1 Dec 2026) |
+| | `ruined` | You are ruined (GDD 10: the ski sold or Bay 7 lost; money.js judges it when the epilogue leg arrives: owing more than clean money and the bag sells the ski, and rent or credit still unpaid after that loses Bay 7), true or false (added 1 Dec 2026) |
 | | `roofp` | Roof money paid is at least $n |
 | | `heat` / `heatx` | Heat (Miami, or local heat when it applies) is at least / at most n |
 | | `bars` / `barsx` | Light bars are at least / at most n |
@@ -578,7 +590,7 @@ Every key a lines file may hold:
 | | `spm` | Sponsor mood is at least n |
 | | `spon` / `nospon` | A sponsor is or is not signed |
 | | `card` | You hold this Havasu card |
-| | `side` | The pick-a-side id is one of these |
+| | `side` | The pick-a-side id is one of these: `brito`, `kerr`, `boyd`, `teo`, `none`, `default` (bible 2.7; `default` is the engine's when R7 ends with no side) |
 | | `keep` | You hold this keepsake |
 | | `quinnhold` | Quinn holds unburied footage of you |
 | Racing (from `S.res`, `S.rv` and cached `HS.info`; **never live racing state**) | `raced` | This leg's weekend is complete |
@@ -587,6 +599,7 @@ Every key a lines file may hold:
 | | `rm1` | `{nico: [lo, hi]}`: the rival's moto 1 place is in that range |
 | | `rdnf1` | The rival (an id, or a list) did not finish moto 1 |
 | | `last` / `lastx` | The previous round's overall place is at least / at most n |
+| | `lastdnf` | The previous round's weekend ended in the `dnf` band (true or false); race.js keeps it in `S.tab.lastBand` (head writer's call, Dec 1) |
 | | `ahead` / `behind` | You finished ahead of / behind this rival in this weekend's overall |
 | | `mahead` / `mbehind` | The same, in the last moto |
 | | `contact` | Contact was logged with this rival in the last moto |
@@ -598,7 +611,9 @@ Every key a lines file may hold:
 | | `wins`, `pods`, `streak` | Season counts are at least n |
 | | `qual` | The qualifying place is at most n |
 | | `rpos` / `rposx` | `{camille: n}`: the rival's series place |
+| | `crownp` | `{camille: n}`: that rival's Desert Crown place at Havasu is at most n, from Thursday's two Crown motos (R9 wd4 Afternoon) on; race.js keeps it in `res.R9.crown` |
 | | `rres` | `{nico: "dnf"}`: the rival's band this weekend |
+| | `rr` | `["nico", "camille"]`: this weekend's result has the first ahead of the second (`"you"` is the player). A result condition (§6.1); race.js fills `res[leg].rv` with each rival's weekend place (added 1 Dec 2026) |
 | | `grudge` / `respect` | `{camille: n}` |
 | | `h2h` | `{nico: [ahead, behind]}` at least |
 | | `throw` | `ok`, `obvious`, `outside` or `dx` on the open band |
@@ -627,7 +642,7 @@ Every key a lines file may hold:
 | | `excl`, `hid`, `trav` | 1 sets, 0 clears. `trav` is refused while another follower is held. |
 | | `secret` | `[o, w, kind]`. `o` is a person id or `"*"`; `kind` is `love` (the default) or `crime`. `secret:["told", n]` adds n to the weight of the love secret that `told` recorded (Nour's riser, bible 3.8). |
 | | `reveal` | Confess (romance brief 6.5 costs) |
-| | `leak` | A written exposure, now. `leak:"told"` exposes the love secret that `told` recorded (Nour's riser, bible 3.8) |
+| | `leak` | A written exposure, now. `leak:"told"` exposes the love secret that `told` recorded (Nour's riser, bible 3.8); `leak:"heaviest"` the heaviest open love secret about anyone (added 1 Dec 2026). A love secret involving Nour getting out sets `nour_benched` (not at R9), cleared after the round that follows |
 | | `jlall` | Jealousy +n (× style) for everyone else with a claim on you, as the song rule's "everyone with a claim" (GDD 5.6; Vale's `vale_shoot`, bible 4.16) |
 | | `know` | `know:n` marks k's trust reveal n as learned now: its panels play as the choice's `then`, and the reveal chat skips it (Nour, bible 3.8) |
 | | `lie` | Adds one to k's count; the matching secret's weight ×1.5 |
@@ -649,7 +664,7 @@ Every key a lines file may hold:
 | | `forfeit` | Give up the next moto of this weekend without riding it, through `HS.forfeit()` (Rory's hospital in Doha, GDD 4.5) |
 | Money | `cash` | Clean money ± |
 | | `dirty` | Dirty money ± (from runs: refused in `crime:false` packs; from the book: only in Teo's beats, §2.3) |
-| | `debt` | `{boyd: n | "favour" | -n}`, or `{vos: n}` (a clawback VOS could not take) |
+| | `debt` | `{boyd: n | "favour" | -n | "clear"}`, or `{vos: n}` (a clawback VOS could not take). `"clear"` sets the dollars and the favours owed to that person to 0 |
 | | `roof` | Pay $n toward the roof |
 | | `claim` | File or queue a contingency claim |
 | Law | `heat` | ± (positive goes through `crime()`, which applies fame exposure and wakes the bars) |
@@ -665,7 +680,7 @@ Every key a lines file may hold:
 | | `spon` / `unspon` | Sign or drop a sponsor |
 | | `mrep` | Music rep ± |
 | | `track` | `{subject, q?}` |
-| | `show` | A show id |
+| | `show` | A show id: a key of a town's (or Miami's) `city.json` `shows`, or of `tour.json` `rules.music.shows` (tr's label shows). A show is `{label, at, pay:[lo, hi], window?, wmod?:[{when, ms}], great, ok, miss}`: its id takes the pack's code (`kel_strand_fire`), `at` is a place in that pack (tr: `@role`, a set or `c:place`), `pay` whole dollars with lo ≤ hi, `window` a positive number of ms, `wmod` a condition and a number of ms each, and the three grades are fx (in a `crime:false` pack, held to §2.3). pack-check: SHAPE, ID, DUPID, REF, WHEN, FX, CRIMEFREE, and the label through LEN, LANG and TOKEN |
 | | `press` | A headline id |
 | Racing | `edge` | `{top?, turn?, launch?, until?, unless?}`: queued for the next moto (or until a leg), clamped at application |
 | | `rform` | `{camille: {turn: -0.02}}`: the next race only, clamped |
@@ -676,8 +691,9 @@ Every key a lines file may hold:
 | | `part` | A part id from `rules.parts` (S2), or `illegal` or `factory`. A second of the same part does nothing; impound or a swapped ski removes them |
 | | `holder` | A person id |
 | | `card` | A Havasu card id |
-| | `side` | Pick a side |
-| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee}`; `fee` inside `rules.band.fee`. Only in Teo's beats in `crime:false` packs (§2.3) |
+| | `side` | Pick a side: `brito`, `kerr`, `boyd`, `teo` or `none` (sets `S.side` and the flag `tr_side_<id>`; write the short id, never `tr_side_boyd`) |
+| | `sold` | `"ski"` or `"bay7"`: the ski sold or Bay 7 lost now (the `ruined` condition reads them; added 1 Dec 2026) |
+| | `band` | Open a throw band: `{lo, hi, moto, vs?, fee, ok?, review?, out?, cross?}`, or relative: `{moto, behind:"camille", fee, ...}` (landed by finishing behind that rival in the moto; no `lo`, `hi` or `vs`); `fee` inside `rules.band.fee`; `lo` and `hi` whole places 1–12 with `lo` ≤ `hi`, `moto` a positive whole number, `vs` a rival's id. `lo`–`hi` is your place in that moto, or, with `vs` (`camille` or `nico`), that rival's place ("make sure Camille loses": `{lo:2, hi:12, moto:2, vs:"camille"}`). `ok`, `review`, `out` and `cross` are fx applied when the band is judged (GDD 6.5), e.g. `ok:{debt:{boyd:"clear"}}`. In `crime:false` packs only in Teo's beats (§2.3) |
 | | `bet` | `{stake, on: "top3" | "win"}` (dirty). The odds are priced from your expected place, the stake is capped, and the payout never exceeds $40,000 (`rules.bet`, §2.2). Only in Teo's beats in `crime:false` packs |
 | | `qualdrop` | Fallback grid |
 | | `rental` | true or false |
@@ -839,8 +855,8 @@ HS.standings()   // [{pos,ri,id,full,num,real,me,pts,wins,pods,last,gap}]
 HS.weekends()    // hist, compact
 HS.report(since) // reports with seq > since, oldest first (kept: the last 8)
 HS.open(c)       // §3.4 modes; keys below
-HS.forfeit()     // gives up the next moto of this stop without riding it (§3.3); returns its report(s)
-HS.skip()        // returns the booked record
+HS.forfeit()     // gives up the next moto of this stop without riding it (§3.3); returns its report(s); calls no callback
+HS.skip()        // returns the booked record; calls no callback
 HS.newSeason({champ})                     // after the epilogue: new ptour1; the champion's plate is 1
 HS.resetAll()    // a new season from creation
 ```
@@ -849,7 +865,7 @@ HS.resetAll()    // a new season from creation
 
 | Key | Meaning |
 |---|---|
-| `done(rep)`, `exit()`, `moto(rep)` | Callbacks, each wrapped in try/catch |
+| `done(rep)`, `exit()`, `moto(rep)` | Callbacks, each wrapped in try/catch; the contract is below the table |
 | `edge:{top,turn,launch}` | Clamped by `clampEdge` to ±0.02 summed across the three axes (§0.2); becomes `HX.top`, `HX.turn`, `HX.launch` |
 | `form:{id:{top,turn,launch}}` | Rivals, clamped the same way, with the rival's fear counted inside (§3.1) |
 | `fear:{id:false}` | Cancels a rival's fear, and adds nothing else |
@@ -865,6 +881,8 @@ HS.resetAll()    // a new season from creation
 | `guest`, `rival`, `bet`, `level` | Duel and drag |
 | `run:{...}` | §3.7 |
 | `nopts` | The Crown motos |
+
+**The callbacks' contract.** `done(rep)` is data at the flag, once: the result plate is still on screen, so the story books the result and must not take the screen back (no `HS.city(true)`, nothing shown). `moto(rep)` is data: a moto's report as it is booked, which with a whole weekend in one open is moto 1's (the weekend's result follows through `done`). `exit()` means the screen is the story's: the player left the plate or the pits, or retired. All three are forgotten at exit, so `HS.forfeit()`, `HS.skip()` and later opens never call a stale one; forfeit and skip only return their reports. The story's adapter (`HSX.open` in money.js) holds the result until `exit`, then shows the story and calls its caller's `done` with it. `HS.open` returns false when it opens nothing, and the adapter then never hides the story. The keys do nothing while `HS.preview` is on, and a key typed into a field is never the racing's. An unknown `run.site`, `site` or `grid` id is logged with `console.warn`.
 
 **`HX` gains:**
 
@@ -911,14 +929,20 @@ The story decides what the throw verdict costs.
 
 | Mechanic | Rule |
 |---|---|
-| `cap` | The bust gauge stops at `cap` (90 in the prologue) |
+| `cap` | The bust gauge stops at `cap` (90 in the prologue). A cap of 100 or more is no cap. |
 | `shake` | A `hunt` ski that hops off a wave at more than `HOP*1.4`, clips a turn buoy, or hits land at more than 0.4 goes into `s.spin=3` seconds: throttle 0 and a yaw drift. The bust gauge drains by 25. A clip `{kind:'shake'}` goes into the run result's `shakes`. Gated on `W.run.shake`, so ordinary races cannot reach it. |
 | `cutoff` | With 2 patrols, the second targets the player's line 8–14 path points ahead (a cut-off) instead of sitting on the player |
 | `boat` | The patrol boat: a `hunt` hull with top ×0.85, turn ×0.6 and a wider collision radius, drawn by `g3BoatGeo2` (in run.js). Its spotlight is a cone in `runOverlay` toward the player; inside the cone the bust fill is ×1.3. |
 
-**Results:** the run result reports `how:'made'|'lost'|'gone'|'pinched'` with the cards **Made it**, **Lost them**, **Cargo gone** and **Pinched** (S12), plus `shakes`, `seen` (seconds inside the cone) and `cargo`.
+**Kept departures from the table (R5, as built and tuned):** a shaken patrol stays out for the rest of the run after its 3-second spin, it does not rejoin; in the boat's spotlight the gauge's drain in clear water is slowed to ×0.7, as well as the fill being ×1.3; and a hop only shakes a patrol that is within 260 units of the player with its bars turned (more than 0.25), so a patrol far behind does not throw itself off.
 
-**Where runs come from:** a row in `<c>/runs.json` (§2.3), started by a `run` effect or by Miami's night offer. The Havasu bag run is the row `hav_r_bag`: `havasu` reversed, at night, from the bridge end, with the Havasu cards able to take patrols off. `law.js` sets `mia_run_any` the first time any Miami night run ends (CODEFLAGS, §6.1).
+**Nobody loses them by stopping.** The chase's "clear" timer (six seconds with no patrol in sight ends a chase as Lost them) only counts while the player rides at 55% of their top speed or better. A player below 45% of it for a second is sitting: a patrol that has gone past turns and comes back down the course, and any patrol close by steers straight at them and stops on them, where the gauge fills fastest. This applies to every run; `tools/chase.mjs` without flags is unchanged by it.
+
+**Broken water (`RUN_CHOP`, `runSite` in core.js).** On the two flat courses a story run (one that asks for `cap`, `shake`, `cutoff`, `boat` or `hold`) adds rough-water zones at a bend, where a hunting patrol can be thrown off a wave top: two on `lagoon`, one on `river`. They are ordinary zones on the site as loaded, so the water and the map show them; ordinary races and old runs never have them.
+
+**Results:** the run result reports `how:'made'|'lost'|'gone'|'pinched'` with the cards **Made it**, **Lost them**, **Cargo gone** and **Pinched** (S12), plus `shakes`, `seen` (seconds inside the cone) and `cargo`. `site` is the course's id and `siteName` its name.
+
+**Where runs come from:** a row in `<c>/runs.json` (§2.3), started by a `run` effect or by Miami's night offer. The Havasu bag run is the row `hav_r_bag`: `havasu` reversed, at night, from the bridge end, with the Havasu cards able to take patrols off. `law.js` sets `mia_run_any` the first time a Miami night run the player chose ends (not the L0 prologue flash runs) (CODEFLAGS, §6.1).
 
 **`lawFor(bars, cards)`** lives in `law.js` (K6):
 
@@ -931,7 +955,7 @@ The story decides what the throw verdict costs.
 
 Ally cards and bought edges remove patrols or delay their launch (`hold`).
 
-**`tools/chase.mjs`:** with no flags its output is unchanged. `--pro` runs `shake`, `cutoff` and `boat` on lagoon (night), river, havasu and daytona at levels 1–3. **Target:** a bare ski copes with 1–2 bars, 3 bars wants shakes, and skill beats numbers.
+**`tools/chase.mjs`:** with no flags its output is unchanged. `--pro` runs `shake`, `cutoff` and `boat` on lagoon (night), river, havasu and daytona at levels 1–3, and ends with the sitting duck (a rider who brakes after 1, 4 or 8 seconds and stays stopped, in a chase and on a drop), which must be made 0% of the time. **Target:** a bare ski copes with 1–2 bars, 3 bars wants shakes, and skill beats numbers.
 
 ### 3.8 New courses and conditions (R4)
 
@@ -1149,6 +1173,7 @@ All numbers come from `tour.json` `rules`.
 
 - Four sponsors, with one sponsor mood.
 - The review is L7 wd2: at 30 or under, the weakest deal drops; at 70+, every deal pays +25%.
+- Clause 14 counts **events, not headlines** (1 Dec 2026): a run seen, an arrest (one from a run is that run's event), a reviewed throw, a posted chase clip, and the papers about any of them carry the event's key, so one event is one breach at 2+ bars, however many papers print it. A first breach booked after the round's $2,500 was paid takes it back. Engine numbers read from `tour.json` rules with defaults in money.js `K6DEF`: `music.window`/`good`/`narrow`/`min` (105/95/20/4 ms), `spm.review.wd`, `heat.descDays`, `case.found`, `fame.clip`, `fame.crash` (a crash clip), `fame.pass` (each marked-rival pass, `res.mpass`), `money.ruin.sale`. Havasu cards (`hav_card_`) count only on `hav_r_bag`, `hav_card_hose` only with the Brito or Kerr side; other packs' cards only on their own pack's `cards:true` runs. With the spare (`mia_spare_bought` or `mia_heron_restored`) an impound costs no top speed. The follow gate has no engine threshold (`gates.follow` is unused): the choice's own `need` and `when` decide.
 - Clauses are checked on events. **VOS clause 14** (`rules.sponsors.vos.c14`): a crime-tagged headline, a posted chase clip that shows your hull, an arrest or a reviewed throw while you are at 2+ bars is a breach; the first withholds that round's $2,500 and costs sponsor mood −10; the second ends the deal and claws back the $15,000 signing (any shortfall becomes `debt.vos`); moot from R6, when VOS's payments bounce. While VOS sponsors you, race.js and law.js open every ride with `livery` set to the chrome wrap, which is also your hull description.
 - Contingency claims are a Sunday-night choice unless Rory's trust is 60+.
 - The Northwake offer is made if you are top 5 after R4. **Marisa's offer to Rory** fires for every player at R6 wd3 (GDD 5.7), whatever you did.
@@ -1486,6 +1511,8 @@ It errors, or warns where marked, on everything below. `--stats` prints sizes, p
 
 **Shape:**
 - Every key is from §2; unknown keys are refused, and so are `when` and `fx` keys outside §2.7–2.8.
+- A scene has at most 4 written choices, or up to 8 when their `need`s let at most 3 show together (1 Dec 2026).
+- MIN: `nico_dawn` and `rory_sheet` are met by `open_dawn` and `open_bay7` (renamed in `mia/lines/open.json`); Quinn is excused from the morning-panels minimum (no overnight in the season, head writer).
 - Every id matches its rule (bible 1.1). Ids are unique, and person ids are unique across packs.
 - Reserved and real-rider ids are refused.
 
@@ -1522,10 +1549,12 @@ It errors, or warns where marked, on everything below. `--stats` prints sizes, p
   | `<pack>_<id>_met` | You first speak with that person (answering their call counts) |
   | `mia_vos_clean` | At R8 wd1: VOS was never signed, or was signed and no Vos wash was ever used (with `mia_vos_cut`, what the Basin vote reads) |
   | `tr_case_tip` | A fling that ended badly holds a `crime` secret about you, or a betrayal-by-neglect candidate acts, **except `nour_cold`**, which is a love leak (beats also set it with `fx.flag`, bible 7.2) |
-  | `mia_run_any` | Any Miami night run ends |
+  | `mia_run_any` | A Miami night run the player chose ends (the L0 prologue flash runs, `mia_r_flash` and `mia_r_flashr`, do not count) |
   | `tr_boyd_fell` | `hav_bag` (R9 wd5 Night) resolves with `tr_side_brito` or `tr_side_kerr` and the sting lands (the outcome that later selects Boyd's ending **Falls**, bible 4.14); set at once, before the End of the Dock, so `nour_dock` and the epilogue read the same value (bible 3.8) |
   | `mia_vale_breach` | While `mia_vale_deal` holds: a race-morning public kiss with anyone else, a Champagne pick of anyone else at Flirting or further or spark 50+, a `post` with another ♥ in shot, or a love secret with another ♥ leaking through a post, a broadcast or a photo. It clears `mia_vale_deal`; whenever `mia_vale_deal` is cleared, by this or any effect, Vale's `hid` returns to 1 unless her state is Together or All in or `mia_vale_out` is set (bible 4.16) |
-  | `tr_side_default` | R7 ends with no side picked |
+  | `tr_side_default` | R7 ends with no side picked (the engine also sets `S.side` to `default`; picking a side sets `tr_side_<id>`) |
+  | `tr_gone` | `hav_r_bag` ends Made it or Lost them while the side is `none` (you kept the bag) |
+  | `tr_pinched_once` | The first time you are Pinched (never cleared) |
 
 - Every flag set is read somewhere, or by an `epi`. Warning only.
 - Every `remember` choice sets a flag that is read later.
@@ -1659,7 +1688,7 @@ The audit's plan (`scratchpad/race/pkgs/PLAN.md`, copied to `docs/race-audit/` b
 | **R4** Courses and conditions | [E] | §3.8 | `src/game/courses.js`, `src/game/pro3.js` | E0 (develops ∥ R1; verified after R1 and RA-17) | `sim --pro` all PRO_TOUR courses and variants at §3.8's gate; screenshots of each in 3D and 2D; free play's picker unchanged; `--qref` written |
 | **K1** Kernel | [E] | §4.1–4.3, §4.10, the folk vocabulary §2.7–2.8 (with `in`, `hub` and `follow`) | `src/tour/{tour,clock,events,folk}.js` | E0, D1 (formats) | `tests/packs` fixture plays: sleep, a slot, "Skip to …", a greeting cut, a beat, a `var` group, a host with a part, a hub, a text |
 | **S1** Server: talk and cloud | [E] | §1.6, §4.15 | `netlify/functions/tour-talk.mts`, `netlify/server/index.ts` (the added route), `db/schema.ts`, the new migration, `tests/talk.mjs`, `tests/cloud.mjs`, `tests/talk-old.mjs` (today's, moved) | D1 (`talkcast.json` format) | `test:talk`, `test:talk:old`, `tests/cloud.mjs` |
-| **P1** Picture catalog | [E] | §5.1–5.5. Anchors for people with a refs entry (people.json `"refs": ["refs/<id>-face.jpg", "refs/<id>-34.jpg", "refs/<id>-body.jpg"]`) are made with those renders as reference pictures, for the woman casting only; pack-check requires the files to exist under `src/tour/refs/`. | `netlify/lib/art.mts` (configuration as arguments), `netlify/lib/tourart.mts`, `tests/art.mjs`, `tests/art-old.mjs` (today's, moved) | D1 (catalog format), P0 | `test:art` with the fixture catalog; `test:art:old` unchanged |
+| **P1** Picture catalog | [E] | §5.1–5.5. Anchors for people with a refs entry (people.json `"refs": ["refs/<id>-face.jpg", "refs/<id>-34.jpg"]`, or `{"m": [...], "w": [...]}` by casting) are made with those renders as reference pictures, for the casting they belong to (a plain list: the designed or only casting); pack-check requires the files to exist under `src/tour/refs/`. | `netlify/lib/art.mts` (configuration as arguments), `netlify/lib/tourart.mts`, `tests/art.mjs`, `tests/art-old.mjs` (today's, moved) | D1 (catalog format), P0 | `test:art` with the fixture catalog; `test:art:old` unchanged |
 | **C0** Shared tables | [C] | `tour.json` (legs, weeks, rules at GDD values, look texts, bans, budgets), `tr/sets.json` (13, with `box`), `tr/inserts.json`, `tr/press.json`, `tr/wakeline.json`, `mia/radio.json`, `mia/plans.json`; R5's `crew:["vale"]` (bible 4.16); the tour broadcast's kit in `look`, and Sydney and Australia in `tr`'s `allow` (Nour, bible 3.8) | those files | D1 | pack-check clean; **Dustin is given the count fixtures' picture count and dollars**, then the look texts are frozen and he is told the tags are fixed |
 
 ### Wave 2

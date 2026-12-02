@@ -16,8 +16,36 @@
   to = "/"
   status = 301
 
+# Until merge two Plate One is previewed at /t/ while the root keeps today's game. /?tour=1 is the address the design
+# names for it, so it is sent there.
+[[redirects]]
+  from = "/"
+  to = "/t/"
+  status = 302
+  force = true
+  query = {tour = "1"}
+
 # The service worker must always be fetched fresh so new versions reach phones.
 [[headers]]
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/t/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Plate One's picture functions read the compiled catalog and the reference renders from disk when they load
+# (netlify/lib/tourart.mts), so those files are bundled with these four functions only. Today's functions are unchanged.
+[functions."tour-art"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]
+
+[functions."tour-artmake"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]
+
+[functions."tour-art-fill"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]
+
+[functions."tour-art-pin"]
+  included_files = ["netlify/lib/catalog/**", "netlify/lib/refs/**"]

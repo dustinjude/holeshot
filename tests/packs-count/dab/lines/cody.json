@@ -1,0 +1,390 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "cody_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "cody_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "cody_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "cody_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Said no to the crew.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "In a ski catalogue next year.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Pinched with a crate.",
+   "card": {
+    "pic": "paddock",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "dab_cody",
+   "leg": "R4",
+   "wd": 2,
+   "slot": "a",
+   "at": "paddock",
+   "label": "Cody on the hard sand",
+   "title": "Placeholder: the sand is fast at dawn.",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Cody crouched on the hard sand at low tide, pressing a palm flat on it",
+     "cap": "Placeholder: the sand is fast at dawn."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Cody crouched on the hard sand at low tide, pressing a palm flat on it",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Cody crouched on the hard sand at low tide, pressing a palm flat on it",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Cody crouched on the hard sand at low tide, pressing a palm flat on it",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 6
+     }
+    },
+    {
+     "t": "Warn him about the crate",
+     "fx": {
+      "b": 10,
+      "flag": "dab_cody_crate"
+     },
+     "need": {
+      "t": 50
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_drag",
+   "leg": "R4",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The sand drag",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Cody on his stock ski at the drag line on the hard sand at low tide",
+     "cap": "Placeholder: the loser buys the fish camp a round."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Cody on his stock ski at the drag line on the hard sand at low tide",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Cody on his stock ski at the drag line on the hard sand at low tide",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "cody",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Cody on his stock ski at the drag line on the hard sand at low tide",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "fx": {
+      "ride": {
+       "mode": "drag",
+       "vs": "cody"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

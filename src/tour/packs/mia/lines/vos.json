@@ -1,0 +1,1570 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Oh. You. My team will reach out. They won't, but it's nice to say.",
+    "Love the energy. Not for us. Not right now. Maybe not ever.",
+    "Hey, partner. Former partner. Partner-adjacent.",
+    {
+     "x": "This building's for aligned people, buddy. You're more of a parking garage.",
+     "at": "tower"
+    }
+   ],
+   "flat": [
+    "Buddy. Hi. I'm on a call.",
+    "We're pivoting away from you. It's not personal. It's a pivot.",
+    "I'd say let's build. We built. Then you knocked it over."
+   ],
+   "down": [
+    "Bad timing, buddy. Today's a whole thing. Tomorrow's also a thing.",
+    "You came to watch? Everybody's watching. Get in line.",
+    "My week's bad. Your face makes it worse. No offence. Some offence."
+   ],
+   "cold": [
+    "Buddy.",
+    "Nope.",
+    "Talk to my people. I'm letting my people go, so. Talk to the wall.",
+    {
+     "x": "The doorman's very aligned with me. Just so you know.",
+     "at": "tower"
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "{mynum}. The brand. Say it with me. {mynum}. The brand.",
+    "Hey! The face! The face is the product. The rest of you is packaging.",
+    "Let's build. I don't know what yet. That's the fun part.",
+    {
+     "x": "Don't touch the wave sculpture. The wave is an asset.",
+     "at": "tower",
+     "when": {
+      "slot": [
+       "a",
+       "e"
+      ]
+     }
+    }
+   ],
+   "flat": [
+    "Raw. Authentic. Hi. What are we doing?",
+    "I've got eleven minutes. That's a lot of minutes for me.",
+    "Oh, the ski one. Right. Love the ski. Love it.",
+    {
+     "x": "The chrome card's still good, by the way. Offers are a mindset.",
+     "when": {
+      "noflag": "mia_vos_signed"
+     }
+    }
+   ],
+   "down": [
+    "Bad day in the market. Not a bad day. A learning day.",
+    "Hey. Don't film me right now. Film me later.",
+    "The token's down. Down is just up, waiting."
+   ],
+   "cold": [
+    "Mm. Yeah. Totally.",
+    "Love that for you. Anyway.",
+    "You're blocking my light, buddy."
+   ]
+  },
+  "1": {
+   "up": [
+    "My favourite asset! Person. Person who is an asset.",
+    "{mynum}. The brand. Did you bring the grit? I need the grit by four.",
+    "I told my followers about you. All of them. Some of them are real.",
+    {
+     "x": "The chrome looks loud out there. Loud is good. Loud is the brand.",
+     "when": {
+      "flag": "mia_vos_signed"
+     }
+    }
+   ],
+   "flat": [
+    "Hey, partner. Walk with me. I'm not going anywhere. Walk anyway.",
+    "We should do a thing. A drop. A team-up. A, you know. A thing.",
+    "I'm between calls. I'm always between calls. That's leadership.",
+    {
+     "x": "Vale won't post my token. I respect it. I still wave. Every time.",
+     "when": {
+      "met": "vale"
+     }
+    },
+    {
+     "x": "From up here the bay looks fake. That's a compliment.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "Rough week. The market's emotional. I'm emotional. We're aligned.",
+    "Somebody stopped following me. A big somebody. I'm fine.",
+    "I haven't slept. Sleep is a legacy system."
+   ],
+   "cold": [
+    "Buddy. I'm on mute. Emotionally. Leave a message.",
+    "Not now, partner. Now's a bad time. All the times are.",
+    "I saw your post. You didn't tag me. Bold. Not good bold."
+   ]
+  },
+  "2": {
+   "up": [
+    "Partner! Come here. Get in the shot. Don't look at the shot.",
+    "You and me? Synergy. I said it. I'm not taking it back.",
+    "The Tide token moved four percent. Which way is a detail.",
+    "The blue fund saves seagrass. Grass is so hot right now. Impact-wise.",
+    {
+     "x": "Grab a can. They're free for you. Free-ish.",
+     "at": "tower"
+    }
+   ],
+   "flat": [
+    "Sit. Not there. That sofa's on loan from a, it's an arrangement.",
+    "I'm doing a podcast. About grit. I need your grit.",
+    "What's the word on the water? Give me a word. One word.",
+    {
+     "x": "Nadège calls me a backer. I call Nadège my impact story.",
+     "when": {
+      "met": "nadege"
+     }
+    },
+    {
+     "x": "Marlo runs my boat like Marlo owns my boat. Love that. Hate that.",
+     "at": "marina"
+    }
+   ],
+   "down": [
+    "Can I tell you something? No. Forget it. Content. Let's do content.",
+    "My accountant quit. Then his replacement quit. That's not a pattern.",
+    "I tried meditating. Eleven minutes. I checked the token at minute two."
+   ],
+   "cold": [
+    {
+     "x": "I put you on a billboard, buddy. A billboard.",
+     "when": {
+      "flag": "mia_vos_signed"
+     }
+    },
+    "I comped you a can once. Once. I remember these things.",
+    "You're being very not-aligned right now.",
+    "My people say you've been talking. To people. About me."
+   ]
+  },
+  "3": {
+   "up": [
+    "Partner. Real talk. You're the only real thing in my portfolio.",
+    "Two nobodies from nowhere, and look. Somebody's filming us. It's me.",
+    "I'd say I love you, but legal says no. So: aligned. Very aligned.",
+    {
+     "x": "Grit and chrome. That's us. That's the whole deck.",
+     "when": {
+      "flag": "mia_vos_signed"
+     }
+    },
+    "Stand here. Not for a photo. Just stand here. Okay. Now a photo.",
+    {
+     "x": "The roof's on me tonight. I signed for it. I might own the roof.",
+     "at": "tower",
+     "when": {
+      "slot": "n"
+     }
+    }
+   ],
+   "flat": [
+    "Partner. Sit. I won't pitch you. I'll pitch you a little.",
+    "You're the only one who doesn't want anything from me. Wait. Do you?",
+    "Phone off. Mine too. Okay, mine back on.",
+    "If this all goes sideways, know this: the chrome was real. Mostly.",
+    "Tell me about the water. Not the numbers. The water.",
+    {
+     "x": "Lionel's billboard is right outside my window. He waves. I think.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "Don't ask about the fund. Ask about my shoes. They're new.",
+    "The algorithm hates me today. Chrome is heavy. Who knew.",
+    "Everybody wants a piece. You're the only one who just wants a ride."
+   ],
+   "cold": [
+    "You too? Okay. Wow. Okay.",
+    "I thought we were aligned. I thought that meant something.",
+    "Say it to my face, partner. Or to my lawyer. I'm getting a lawyer."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "vos_c_token",
+   "ask": "Ask about the Tide token",
+   "st": 0,
+   "line": "It's not a coin. It's a community. Backed by, well. Conviction. And the, um.",
+   "opts": [
+    {
+     "t": "\"Backed by what, exactly?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Exactly is a strong word. Backed by momentum.\""
+    },
+    {
+     "t": "\"Can I buy some?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"For you? A discount. Well, no. But the feeling of a discount.\""
+    },
+    {
+     "t": "\"Sounds made up.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -2,
+      "t": 1
+     },
+     "r": "\"Everything's made up, buddy. Money's made up. Brunch is made up.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_c_brand",
+   "ask": "Ask what he wants from you",
+   "st": 0,
+   "line": "Authenticity. Grit. Your face, my can, every podium. Is that so much?",
+   "opts": [
+    {
+     "t": "\"What do I get?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Exposure. And money. Money and exposure. It's a package. The package is, look.\""
+    },
+    {
+     "t": "\"My face isn't for sale.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -2,
+      "t": 3
+     },
+     "r": "\"Nothing's for sale, buddy. It's for rent. Long-term. Basically owning.\""
+    },
+    {
+     "t": "Smile with the teeth",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Hold that. That's the shot.\" He frames it with his thumbs."
+    }
+   ]
+  },
+  {
+   "id": "vos_c_money",
+   "ask": "Ask when the round money lands",
+   "st": 1,
+   "when": {
+    "flag": "mia_vos_signed"
+   },
+   "line": "It's in motion. Money's like a ski. It planes, and then it, it lands. Soon.",
+   "opts": [
+    {
+     "t": "\"Soon when?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Soon is a window, partner. Windows are flexible.\""
+    },
+    {
+     "t": "\"I'll take it in cans.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Don't joke. Legal looked into it.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_c_ohio",
+   "ask": "Ask where he grew up",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Everywhere. Nowhere. A lot of places, all at once. Next question.",
+   "opts": [
+    {
+     "t": "Ask again, gently",
+     "tone": "honest",
+     "fx": {
+      "know": 1,
+      "t": 3
+     },
+     "r": "A trailer in Ohio. Born Steven Voskuil. Sterling came later, with the teeth."
+    },
+    {
+     "t": "Let it go",
+     "tone": "sweet",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"See? You get it. Nobody's from anywhere anymore.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_c_fund",
+   "ask": "Ask how the fund is really doing",
+   "st": 2,
+   "when": {
+    "t": 50
+   },
+   "line": "Up. Up and to the right. Up in a, it's long-horizon, look. Let's build.",
+   "opts": [
+    {
+     "t": "\"Vos. How far underwater?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 2,
+      "t": 4
+     },
+     "r": "Since spring. He tells the can, not you. \"Don't tell the brand.\""
+    },
+    {
+     "t": "\"Up and to the right. Got it.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Exactly. Nobody gets it. You get it.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_c_cap",
+   "ask": "Ask who his investors are",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
+   "line": "Visionaries. Family offices. A man with a boat who, you know. Sends fruit.",
+   "opts": [
+    {
+     "t": "\"Boyd.\"",
+     "tone": "honest",
+     "fx": {
+      "know": 3,
+      "t": 5
+     },
+     "r": "Half the fund is Boyd under other names. Vos stops smiling. He looks his age."
+    },
+    {
+     "t": "\"I don't want to know.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"Smart. That's what I tell myself. Every morning. Out loud.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_c_back",
+   "ask": "Make it up to him",
+   "st": -1,
+   "line": "Make it up? Nothing's free. Okay. Go. I'm not smiling. I'm smiling a little.",
+   "opts": [
+    {
+     "t": "Tag the Tide token in a post",
+     "tone": "wild",
+     "fx": {
+      "t": 7,
+      "fol": -200
+     },
+     "r": "Two hundred followers walk. Vos calls it the bravest thing he's ever seen."
+    },
+    {
+     "t": "\"I was wrong about you.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "\"You weren't. But thanks. I'll take it. I'll take anything right now.\""
+    },
+    {
+     "t": "Hand him a can of his own drink",
+     "tone": "sweet",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "He looks at the can like it's a mirror."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "You actually listened. Wow. Can I quote you on listening?",
+    "Thanks, partner. That was a lot of me. I'm a lot.",
+    "Okay. I feel heard. I'm putting that in the deck."
+   ],
+   "flat": [
+    "Anyway. That's the vision. The vision is big. You saw it.",
+    "Most people check their phones. I check mine. You didn't.",
+    "Cool. Good talk. My talk. Good."
+   ],
+   "down": [
+    "Thanks. Nobody listens. They just invest. Or they don't.",
+    "Can I sit here and not be the brand for a minute?",
+    "You're a good listener. I'd pay for that. I mean, I'd say I'd pay."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Okay. That's a clip. Say it again for the clip.",
+    "Funny and fast? Stop. Save some for the brand.",
+    "I'm laughing. Real laugh. This is my real laugh. I think."
+   ],
+   "flat": [
+    "Ha. Yeah. I get it. Explain it anyway.",
+    "Is that a crypto joke? Crypto isn't funny. Crypto's the future.",
+    "Ha. Okay. We'll workshop it."
+   ],
+   "down": [
+    "Not today, partner. The market's not laughing.",
+    "Ha. Ha. I'll laugh tomorrow. Put it on my calendar.",
+    "Funny. Everybody's funny today. My lawyer's hilarious."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Posted. Your face, my can, four hundred thousand views. We did that.",
+   "Winner! I made it a hoodie. The hoodie sold out. I bought them all.",
+   "That's not a win, partner. That's a brand moment."
+  ],
+  "pod": [
+   "Content!",
+   "Podium! Hold something shiny up there. Ideally mine.",
+   "A box is a stage. A stage is content. Content!"
+  ],
+  "pts": [
+   "Points. Points are data. We love data. Quietly.",
+   "Middle of the pack. Relatable. We can work with relatable.",
+   "Fine. Fine is a starting point."
+  ],
+  "back": [
+   "We need to talk about the brand.",
+   "Okay. Okay. We'll call it a learning moto.",
+   "Nobody posts the back row, buddy. I checked. Nobody."
+  ],
+  "dnf": [
+   "We need to talk about the brand. After you're okay. Are you okay?",
+   "Did Not Finish? Did Not Fold. That's how we post it.",
+   "Was the can in the shot when it broke? Please say no."
+  ],
+  "crash": [
+   "I saw it. I put my phone down. I never put my phone down.",
+   "Are you okay? Don't move. Don't post. I'll post.",
+   "That was scary. Real scary. Not content scary. Real."
+  ],
+  "remote": {
+   "win": [
+    "A win abroad! I posted it at 4am. Engagement at 4am is pure. Real people.",
+    "A win on the other side of the world! Time zones are just markets."
+   ],
+   "pod": [
+    "Content! From here! I'm screaming in a glass room.",
+    "Podium. Love it. Get the can in the shot next time."
+   ],
+   "pts": [
+    "Points from far away. I watched on mute. Mute is a choice.",
+    "Okay. Solid. Solid is a vibe."
+   ],
+   "back": [
+    "We need to talk about the brand. Not now. When you're home.",
+    "I'm not mad. I'm reframing."
+   ],
+   "dnf": [
+    "Saw the DNF. Are you hurt? Is the ski hurt? You first. Then the ski.",
+    "Did Not Finish is a narrative. We'll own the narrative."
+   ],
+   "crash": [
+    "Buddy. Pick up. I don't care about the clip. Pick up.",
+    "I watched it four times. Not for content. Call me back."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "vos_wrap",
+   "leg": "L0",
+   "wd": 3,
+   "slot": "a",
+   "at": "tower",
+   "label": "The chrome wrap shoot",
+   "when": {
+    "flag": "mia_vos_signed"
+   },
+   "fx": {
+    "en": -15
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos in a cream knit polo directs a photographer and a ring light beside a chrome wave sculpture in a glass tower lobby, midday.",
+     "say": [
+      [
+       "vos",
+       "Chrome on chrome on chrome. It's not a wrap. It's a statement."
+      ]
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Bare handlebars in the foreground of a bright glass lobby, Sterling Vos crouched ahead in white jeans, framing the view with his thumbs.",
+     "cap": "By four the ski is mirror chrome, black trim, teal slashes. It hurts to look at."
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos grins and raises an unlabelled silver can toward the camera on a linen sofa, the bay bright through the glass behind him.",
+     "say": [
+      [
+       "vos",
+       "The chrome ski. You won't be a rider anymore. You'll be a reflection."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pose with the can",
+     "tone": "wild",
+     "fx": {
+      "fol": 1500,
+      "spm": 4
+     },
+     "r": "Vos posts it before the photographer packs up. Then posts it again."
+    },
+    {
+     "t": "\"Can I read the contract again?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "spm": -2
+     },
+     "r": "\"Page six is mostly vibes. Legally binding vibes.\""
+    },
+    {
+     "t": "\"I can see myself in it.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"That's the point, buddy. Everybody can. That's reach.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_content",
+   "rep": "leg",
+   "slot": "a",
+   "when": {
+    "flag": "mia_vos_signed",
+    "spon": "vos",
+    "noflag": "mia_vos_cut",
+    "seen": "vos_wrap",
+    "legx": "L7"
+   },
+   "fx": {
+    "fol": 2000,
+    "en": -15
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos holds a silver can out at arm's length in the bright glass lobby while an assistant steadies a ring light beside him.",
+     "say": [
+      [
+       "vos",
+       "Okay. Again. More teeth. Less, you know. Thinking."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "leg": [
+         "L2"
+        ]
+       },
+       "say": [
+        [
+         "vos",
+         "Holiday content. Make the can look festive. Hold it festively."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "leg": [
+         "L4"
+        ]
+       },
+       "say": [
+        [
+         "vos",
+         "Boat-show week. Look like you own a yacht. Look like you own two."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "leg": [
+         "L7"
+        ]
+       },
+       "say": [
+        [
+         "vos",
+         "Summer content. Look rich. Not rich-rich. Approachable rich."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vos_party",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "e",
+   "fixed": true,
+   "at": "marina",
+   "hub": {
+    "slots": [
+     "e",
+     "n"
+    ],
+    "max": 2
+   },
+   "title": "The Lantern",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos in a cream knit polo on a tall white yacht's lit top deck at night, silver can raised toward the camera, guests behind him.",
+     "say": [
+      [
+       "vos",
+       "Welcome aboard! Phones out. If it isn't posted, did you even float?"
+      ]
+     ]
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux Navarro in a copper sequined stage jacket over a black tee sings on the yacht's top deck at night, gold rings flashing, guests crowding close.",
+     "cap": "Lux sings two songs. The second is the first hit. The whole deck knows the hook."
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ],
+      [
+       "rafael",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd Kittredge in a faded fishing shirt and long-billed cap talks quietly with Rafael Altamar in an open-collar silk shirt at the yacht's dark stern.",
+     "cap": "On the stern, Boyd and Rafael Altamar talk like men settling a bill."
+    }
+   ]
+  },
+  {
+   "id": "vos_review_c14",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "tower",
+   "title": "The sponsor review",
+   "var": "vos_review",
+   "pri": 5,
+   "when": {
+    "flag": "mia_vos_signed",
+    "spon": "vos",
+    "bars": 2
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "down"
+      ]
+     ],
+     "shot": "Sterling Vos sweating through a cream knit polo at a low glass table in the bright tower lobby, a silver can untouched, the bay behind him.",
+     "cap": "A low glass table in the lobby. Vos has stopped filming himself.",
+     "tag": [
+      "heat"
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "down"
+      ]
+     ],
+     "shot": "Sterling Vos rubs his forehead at the low glass table in the lobby, a closed thin folder in front of him, eyes down.",
+     "say": [
+      [
+       "vos",
+       "Two bars. On the morning radio. They said 'chrome', buddy. My chrome."
+      ]
+     ],
+     "tag": [
+      "heat"
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "cold"
+      ]
+     ],
+     "shot": "Sterling Vos sits back from the low glass table with his arms crossed, jaw tight, the silver can pushed away across the glass.",
+     "say": [
+      [
+       "vos",
+       "One headline, that's clause fourteen. Strike two, legal makes me be sad at you."
+      ]
+     ],
+     "tag": [
+      "heat"
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Then tear it up.\"",
+     "tone": "cool",
+     "fx": {
+      "unspon": "vos",
+      "flag": "mia_vos_cut",
+      "spm": -20,
+      "b": -4
+     },
+     "r": "Vos doesn't tear anything. He has an assistant for that."
+    },
+    {
+     "t": "\"Make it content. Outlaw energy.\"",
+     "tone": "wild",
+     "fx": {
+      "spm": -5,
+      "fol": 3000
+     },
+     "r": "\"Outlaw energy,\" Vos repeats, already typing it. Then deleting it."
+    },
+    {
+     "t": "Promise him a quiet summer",
+     "tone": "honest",
+     "fx": {
+      "spm": 3,
+      "t": 2
+     },
+     "r": "\"Quiet. Okay. Quiet but on-brand. Can you do quiet on-brand?\""
+    }
+   ]
+  },
+  {
+   "id": "vos_review_up",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "tower",
+   "title": "The sponsor review",
+   "var": "vos_review",
+   "pri": 4,
+   "when": {
+    "flag": "mia_vos_signed",
+    "spon": "vos",
+    "spm": 60
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos grinning beside a chrome wave sculpture in a glass tower lobby, a silver can raised, the bay bright behind him.",
+     "say": [
+      [
+       "vos",
+       "The numbers are, I don't want to say the numbers. The numbers are a feeling."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos leans across a linen sofa and holds an unlabelled silver can out toward the camera, both eyebrows up.",
+     "say": [
+      [
+       "vos",
+       "One ask. Podium. You hold the can. Label out. Well. No label. Can out."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the can",
+     "tone": "funny",
+     "fx": {
+      "spm": 8,
+      "b": 3,
+      "keep": "Vos's silver can"
+     },
+     "r": "He demonstrates the pose twice. Chin up, can out, eyes on nothing."
+    },
+    {
+     "t": "\"Where's my round money?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 3,
+      "spm": -3
+     },
+     "r": "\"In motion. Like you. Love that for us.\""
+    },
+    {
+     "t": "\"I'll think about it.\"",
+     "tone": "cool",
+     "fx": {
+      "spm": -2
+     },
+     "r": "\"Think fast. Thinking is how brands die.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_review_flat",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "tower",
+   "title": "The sponsor review",
+   "var": "vos_review",
+   "pri": 3,
+   "when": {
+    "flag": "mia_vos_signed",
+    "spon": "vos"
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "flat"
+      ]
+     ],
+     "shot": "Sterling Vos leans on a chrome railing in a glass tower lobby, scrolling his phone, a silver can in his other hand, not quite looking up.",
+     "say": [
+      [
+       "vos",
+       "We need to talk about the brand. Not the bad way. The other bad way."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "flat"
+      ]
+     ],
+     "shot": "Sterling Vos taps a silver can against the chrome railing in the bright lobby, half turned toward the camera, mid-sentence.",
+     "say": [
+      [
+       "vos",
+       "Podium, my can in your hand. Two more content days. And smile with the teeth."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the can",
+     "tone": "sweet",
+     "fx": {
+      "spm": 5,
+      "keep": "Vos's silver can"
+     },
+     "r": "\"Great. Great. That's a yes. I'm hearing yes.\""
+    },
+    {
+     "t": "\"Smile with which teeth?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"All of them, buddy. That's the whole point of teeth.\""
+    },
+    {
+     "t": "\"Pay me first.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2,
+      "spm": -5
+     },
+     "r": "\"Wow. Okay. Transactional. I respect it. I don't like it.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_review_halyard",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "marina",
+   "title": "The sponsor review",
+   "var": "vos_review",
+   "pri": 2,
+   "when": {
+    "flag": "mia_halyard_signed",
+    "spm": 31
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain in reading glasses and a plain blue work shirt behind a small parts counter at the marina, one sheet face down under her hand, afternoon.",
+     "cap": "Lourdes's sponsor review is one sheet of paper and a pot of coffee."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Lourdes Bain takes off her reading glasses and smiles across the parts counter, a tape measure clipped to her shirt pocket, sailboats behind.",
+     "say": [
+      [
+       "lourdes",
+       "You showed up, you paid your counter bill, my decal's still on. Same again?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Shake on it",
+     "tone": "honest",
+     "fx": {
+      "spm": 5,
+      "bk": {
+       "lourdes": 3
+      }
+     },
+     "r": "Her handshake is the whole contract. It always was."
+    },
+    {
+     "t": "Ask what she'd change",
+     "tone": "funny",
+     "fx": {
+      "spm": 2,
+      "tk": {
+       "lourdes": 2
+      }
+     },
+     "r": "\"Nothing. Maybe your nerve in turn one. That's not a part I sell.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_review_halyard_low",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "marina",
+   "title": "The sponsor review",
+   "var": "vos_review",
+   "pri": 1,
+   "when": {
+    "flag": "mia_halyard_signed"
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain in reading glasses and a plain blue work shirt behind a small parts counter at the marina, one sheet face down under her hand, afternoon.",
+     "cap": "Lourdes's sponsor review is one sheet of paper and a pot of coffee."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "down"
+      ]
+     ],
+     "shot": "Lourdes Bain turns a sheet of blurred figures face up on the marina parts counter in afternoon light, reading glasses low, mouth set flat.",
+     "say": [
+      [
+       "lourdes",
+       "The numbers don't like you. I do. The numbers sign the checks."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask what it would take",
+     "tone": "honest",
+     "fx": {
+      "spm": 5,
+      "tk": {
+       "lourdes": 2
+      }
+     },
+     "r": "\"A clean month and a podium. In that order, if you're asking me.\""
+    },
+    {
+     "t": "Promise her a better summer",
+     "tone": "sweet",
+     "fx": {
+      "spm": 3,
+      "bk": {
+       "lourdes": 2
+      }
+     },
+     "r": "\"Don't promise me. Promise the sheet.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_review_any",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "at": "tower",
+   "title": "The sponsor review",
+   "var": "vos_review",
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos beckons toward the camera in a glass tower lobby at midday, silver can raised, the chrome wave sculpture behind him.",
+     "say": [
+      [
+       "vos",
+       "No sponsor. Raw. I'll review you myself. Ten out of ten. Want the chrome card?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vos_signed"
+       },
+       "say": [
+        [
+         "vos",
+         "Former partner. Legal says no contact. This isn't contact. Ten out of ten."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "spon": [
+         "lumen",
+         "fathom"
+        ]
+       },
+       "say": [
+        [
+         "vos",
+         "Your sponsors review by email. I do it in person. Ten. Want my chrome card?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the chrome card",
+     "tone": "funny",
+     "need": {
+      "noflag": "mia_vos_signed"
+     },
+     "fx": {
+      "b": 2
+     },
+     "then": [
+      {
+       "kind": "insert",
+       "insert": "chromecard",
+       "cap": "The same chrome card. \"The number's gone up,\" Vos says. There's no number on it."
+      }
+     ]
+    },
+    {
+     "t": "Walk back out into the heat",
+     "tone": "cool",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "vos_bail",
+   "leg": "R8",
+   "slot": "n",
+   "at": "tower",
+   "label": "Vos at the rooftop bar",
+   "when": {
+    "flag": "mia_vos_signed"
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vos",
+       "down"
+      ]
+     ],
+     "shot": "Sterling Vos alone at the end of a rooftop bar at night, his cream knit polo creased, the pool's blue glow behind him.",
+     "cap": "Out on bail. The roof is full, and nobody sits within three stools of him.",
+     "tag": [
+      "raid"
+     ],
+     "v": [
+      {
+       "when": {
+        "side": "kerr"
+       },
+       "cap": "Out on bail, and already talking. Nobody on the roof sits near him."
+      }
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vos",
+       "down"
+      ]
+     ],
+     "shot": "Sterling Vos turns an unlabelled silver can slowly on the bar top at night, not drinking, the causeway's lights strung out behind him.",
+     "say": [
+      [
+       "vos",
+       "Investors called. Well. Their lawyers. Well. A man sent mangoes."
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "v": [
+      {
+       "when": {
+        "side": "kerr"
+       },
+       "say": [
+        [
+         "vos",
+         "A federal guy bought me a sandwich. Turkey. I think I'm a witness now."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "mia_vos_lionel"
+       },
+       "say": [
+        [
+         "vos",
+         "Lionel says don't talk. Then he talked for an hour. About not talking."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vos",
+       "flat"
+      ]
+     ],
+     "shot": "Sterling Vos looks out from the rooftop's edge at night toward the dark bay, one hand on the glass rail, the can left on the bar.",
+     "say": [
+      [
+       "vos",
+       "I could talk. Tell them everything. Or I could get on a boat. A big boat."
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "v": [
+      {
+       "when": {
+        "side": "kerr"
+       },
+       "say": [
+        [
+         "vos",
+         "Kerr wants everything. Boyd wants nothing said. I want, honestly, a nap."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Tell them everything.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "mia_vos_flipped",
+      "t": 5
+     },
+     "remember": "vos",
+     "r": "Vos nods like it's a pitch he's buying. \"Testimony. That's content, right?\""
+    },
+    {
+     "t": "Buy him a drink and sit",
+     "tone": "sweet",
+     "cost": 20,
+     "drink": true,
+     "fx": {
+      "b": 4
+     },
+     "r": "Two stools closer than anyone else has come since spring."
+    },
+    {
+     "t": "Leave him to the view",
+     "tone": "cool",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "vos_raid",
+   "leg": "R7",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "title": "Vos",
+   "when": {
+    "flag": "mia_vos_signed"
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "vos",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "vos",
+       "down"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "vos",
+       "They're in the lobby. They're boxing up the sofas. The linen ones, buddy."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "vos",
+       "down"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "vos",
+       "Do you know a lawyer? Not the billboard guy. Okay. The billboard guy."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "vos",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "raid"
+     ],
+     "say": [
+      [
+       "vos",
+       "They took the label's hard drives too. Slack Tide. Why do they want music?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Send him Lionel's number",
+     "tone": "sweet",
+     "fx": {
+      "flag": "mia_vos_lionel",
+      "b": 3
+     },
+     "r": "Vos writes it on his hand. You can hear the pen shake."
+    },
+    {
+     "t": "\"What else did they take?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Everything with a plug. And the cans. All the cans. Evidence of what?\""
+    },
+    {
+     "t": "Hang up",
+     "tone": "cool",
+     "fx": {
+      "b": -4
+     },
+     "r": "He calls back twice. Then a text: \"aligned?\""
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "vos_bounce",
+   "leg": "R6",
+   "when": {
+    "flag": "mia_vos_signed",
+    "spon": "vos"
+   },
+   "text": "Cash flow is a mindset.",
+   "opts": [
+    {
+     "t": "\"Where's my round money?\"",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"In motion. Everything's in motion. That's what motion is.\""
+    },
+    {
+     "t": "\"Mindset received.\"",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"See? Aligned. You're the only one who's aligned.\""
+    }
+   ]
+  },
+  {
+   "id": "vos_t_ariprotest",
+   "when": {
+    "flag": [
+     "mia_ari_sign",
+     "mia_vos_signed"
+    ],
+    "leg": [
+     "L4"
+    ]
+   },
+   "text": "Saw the protest pic. You, a sign, the ocean. Raw. Brave. Who approved this?",
+   "opts": [
+    {
+     "t": "\"Nobody. That's the point.\"",
+     "fx": {
+      "t": 2,
+      "spm": -2
+     },
+     "r": "\"Love that. Hate that. I'm calling it grassroots. Seagrass-roots. Okay.\""
+    },
+    {
+     "t": "\"Call it content.\"",
+     "fx": {
+      "b": 2,
+      "spm": 2
+     },
+     "r": "\"Activist era. Yes. I'll get a sign made. A chrome one. Don't tell legal.\""
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mia_vos_flipped"
+   },
+   "x": "Vos testified for four days. The task force called him a natural.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Your sponsor file is an exhibit. Clause fourteen, highlighted in yellow.",
+     "He texts from a new name now. He still signs off \"aligned?\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "tr_boyd_fell"
+   },
+   "x": "Indicted with Boyd's book. The billboard over the causeway comes down.",
+   "card": {
+    "pic": "billboard",
+    "lines": [
+     "Forty-one counts. He asked his lawyer if that was a lot.",
+     "The crane takes the teeth last. Traffic on the causeway slows to watch."
+    ]
+   }
+  },
+  {
+   "when": {
+    "keep": "Vos's silver can"
+   },
+   "x": "A tall white yacht left the marina one night. Somewhere without extradition.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "A postcard, no return address: \"Building. Aligned. Don't call.\"",
+     "His can is on your shelf. Still unopened. Nobody knows what's in it."
+    ]
+   }
+  },
+  {
+   "x": "Vos skipped bail on a big white boat. The billboard stays up a whole year.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "A postcard, no return address: \"Building. Aligned. Don't call.\"",
+     "Nobody pays to take the billboard down. The teeth fade slowest."
+    ]
+   }
+  }
+ ]
+}

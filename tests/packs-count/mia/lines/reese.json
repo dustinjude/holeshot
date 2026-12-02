@@ -1,0 +1,1905 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "reese_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "fireboat",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "fireboat",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "fireboat",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "fireboat",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "id": "reese_call_r1",
+   "k": "reese",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r2",
+   "k": "reese",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r3",
+   "k": "reese",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r4",
+   "k": "reese",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r5",
+   "k": "reese",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r6",
+   "k": "reese",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r7",
+   "k": "reese",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r9",
+   "k": "reese",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "reese_home_ideal",
+    "k": "reese",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 1 of reese home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 2 of reese home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 3 of reese home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 4 of reese home ideal.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "reese_home_strangers",
+    "k": "reese",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 1 of reese home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 2 of reese home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 3 of reese home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 4 of reese home strangers.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "reese_home_suspicious",
+    "k": "reese",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 1 of reese home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 2 of reese home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 3 of reese home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese at an airport gate, frame 4 of reese home suspicious.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "reese_morning",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "reese_leak",
+    "k": "reese",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "reese",
+        "cold"
+       ]
+      ],
+      "shot": "Reese at the bay7, frame 1 of reese leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "reese",
+        "cold"
+       ]
+      ],
+      "shot": "Reese at the bay7, frame 2 of reese leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "reese",
+        "cold"
+       ]
+      ],
+      "shot": "Reese at the bay7, frame 3 of reese leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "reese",
+        "cold"
+       ]
+      ],
+      "shot": "Reese at the bay7, frame 4 of reese leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "reese",
+      "down"
+     ]
+    ],
+    "shot": "Reese at the bay7, frame 1 of reese leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the bay7, frame 1 of reese leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "shot": "Reese at the bay7, frame 1 of reese leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "reese",
+      "down"
+     ]
+    ],
+    "shot": "Reese at the bay7, frame 1 of reese leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "reese",
+      "cold"
+     ]
+    ],
+    "shot": "Reese at the bay7, frame 1 of reese leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "reese",
+     "up"
+    ]
+   ],
+   "shot": "Reese at the enddock, night, frame 1 of reese dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ],
+ "beats": [
+  {
+   "id": "reese_meet",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "a",
+   "at": "fireboat",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 1 of reese meet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 2 of reese meet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 3 of reese meet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 4 of reese meet.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_sandbar",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": [
+    "L0",
+    "L2"
+   ],
+   "slot": "a",
+   "at": "dock",
+   "when": {
+    "dow": [
+     0,
+     6
+    ]
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the dock, frame 1 of reese sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the dock, frame 2 of reese sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the dock, frame 3 of reese sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the dock, frame 4 of reese sandbar.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_toys",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 4,
+   "slot": "a",
+   "at": "fireboat",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 1 of reese toys.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 2 of reese toys.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 3 of reese toys.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 4 of reese toys.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_flyout",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": "R4",
+   "wd": 4,
+   "slot": "e",
+   "ev": "arrive",
+   "scene": [
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the beach, frame 1 of reese flyout.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the beach, frame 2 of reese flyout.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the beach, frame 3 of reese flyout.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the beach, frame 4 of reese flyout.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "fly": "now"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "reese_talk",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "a",
+   "at": "fireboat",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 1 of reese talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 2 of reese talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 3 of reese talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 4 of reese talk.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "excl": 1,
+      "rom": 3
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_danny",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "m",
+   "at": "window",
+   "when": {
+    "t": 50
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the window, frame 1 of reese danny.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the window, frame 2 of reese danny.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the window, frame 3 of reese danny.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the window, frame 4 of reese danny.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_dark",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "e",
+   "at": "fireboat",
+   "arc": "dark",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 1 of reese dark.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_run_any"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 2 of reese dark.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 3 of reese dark.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 4 of reese dark.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_lanyard",
+   "k": "reese",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 1,
+   "slot": "e",
+   "at": "stilts",
+   "arc": "gesture",
+   "limit": "kiss",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the stilts, frame 1 of reese lanyard.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the stilts, frame 2 of reese lanyard.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the stilts, frame 3 of reese lanyard.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese at the stilts, frame 4 of reese lanyard.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "flag": "mia_reese_lanyard"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_reese_lanyard"
+     }
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "reese_d_colada",
+   "plan": "colada",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L2"
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the window, frame 1 of reese d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the window, frame 2 of reese d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the window, frame 3 of reese d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the window, frame 4 of reese d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the window, frame 5 of reese d colada.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_d_rockpit",
+   "plan": "rockpit",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L4"
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the rockpit, frame 1 of reese d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the rockpit, frame 2 of reese d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the rockpit, frame 3 of reese d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the rockpit, frame 4 of reese d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the rockpit, frame 5 of reese d rockpit.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_d_fishhouse",
+   "plan": "fishhouse",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the riveryard, night, frame 1 of reese d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the riveryard, night, frame 2 of reese d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the riveryard, night, frame 3 of reese d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the riveryard, night, frame 4 of reese d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the riveryard, night, frame 5 of reese d fishhouse.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "shears",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "reese",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "reese_call",
+   "k": "reese",
+   "text": "Placeholder text.",
+   "leg": "L4",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "reese_storm",
+   "k": "reese",
+   "text": "Placeholder text.",
+   "leg": "R8",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "ult": [
+  {
+   "id": "reese_ult",
+   "demand": "Placeholder demand.",
+   "days": 14,
+   "scene": [
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 1 of reese ult.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "fireboat",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese at the fireboat, frame 2 of reese ult.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "met": {
+    "fx": {
+     "b": 6
+    },
+    "scene": [
+     {
+      "bg": "fireboat",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "shot": "Reese at the fireboat, frame 1 of reese ult met.",
+      "cap": "Placeholder line."
+     }
+    ]
+   },
+   "missed": {
+    "fx": {
+     "rom": 8
+    },
+    "scene": [
+     {
+      "bg": "fireboat",
+      "who": [
+       [
+        "reese",
+        "down"
+       ]
+      ],
+      "shot": "Reese at the fireboat, frame 1 of reese ult missed.",
+      "cap": "Placeholder line."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "id": "dab_r_handoff",
+  "kind": "drop",
+  "site": "daytona",
+  "rev": false,
+  "night": true,
+  "cargo": "a sealed crate",
+  "pay": [
+   6000,
+   10000
+  ],
+  "when": {
+   "debt": true,
+   "leg": "R4"
+  }
+ }
+]

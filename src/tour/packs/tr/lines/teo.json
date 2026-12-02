@@ -1,0 +1,572 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Teo Barragán. Freight. Everybody's freight, more or less. A pleasure, my friend.",
+    "You look like a rider who reads the paperwork. I like that. Very rare.",
+    "Ah, the independent. Your ski arrived well? Good. I worry about skis."
+   ],
+   "flat": [
+    "Good to see you. Forgive me, I'm between two customs offices.",
+    "My friend. One moment. A container in another port is having feelings.",
+    "Teo. Freight. If something of yours is late, it isn't me. Usually."
+   ],
+   "down": [
+    "Forgive me. A long day of stamps. Sit, if you like.",
+    "Everything is late today. Even me. Especially me.",
+    "I'm sorry. I'm poor company with a phone this full."
+   ],
+   "cold": [
+    "Of course. How can I help you, my friend? Precisely.",
+    "I'm very busy. I say that with great respect.",
+    "You have something to say. I'll listen very politely."
+   ]
+  },
+  "1": {
+   "up": [
+    "My friend! Sit, sit. I watched you ride. I said so to everyone.",
+    "Your spares cleared in record time. Paperwork loves me today.",
+    "There's coffee, and it's good, which in my line of work is a miracle."
+   ],
+   "flat": [
+    "My friend. Everything of yours is where it should be. I checked.",
+    "Sit. I'm only signing things. It looks important. It isn't.",
+    "I know every container on this tour by heart. Yours I know best."
+   ],
+   "down": [
+    "Forgive the face. A daughter, an exam, a long distance.",
+    "A ship is three days late. I'll be three days tired.",
+    "I apologise in advance. I'm not myself today."
+   ],
+   "cold": [
+    "My friend. You look at me like I'm a customs form.",
+    "I always have time for you. Even now. Especially now.",
+    "Whatever you've heard about me, I'm sure it was said kindly."
+   ]
+  },
+  "2": {
+   "up": [
+    "Here's my favourite rider. Don't tell the others. They all ship with me.",
+    "Sit. I ordered two. I always order two, in case of you.",
+    "You've made my week. My week was paperwork. You're better."
+   ],
+   "flat": [
+    "Everything of yours is cleared, stamped and sleeping. Like a baby.",
+    "I only sit down with friends and harbour masters. Sit.",
+    "Wind's turning. Somewhere a manifest is turning with it. Not yours.",
+    {
+     "x": "Boyd asks after you. I tell him good things. Mostly true.",
+     "when": {
+      "leg": [
+       "R3",
+       "R4",
+       "R5",
+       "R6",
+       "R8",
+       "R9"
+      ]
+     }
+    },
+    {
+     "x": "Boyd is out on the deck. Let him call you over. He enjoys it.",
+     "at": "mia:stilt"
+    }
+   ],
+   "down": [
+    "I'm sorry. I'm thinking about money. A bad habit of my profession.",
+    "Forgive me. I'm tired in a way coffee can't reach.",
+    "Stay a minute. Tell me something that isn't a schedule.",
+    {
+     "x": "Yes, corazón, it's sent. Tell your sister. Forgive me. My eldest.",
+     "when": {
+      "t": 30
+     }
+    }
+   ],
+   "cold": [
+    "I hope we're still friends. I'd be sorry otherwise. Truly.",
+    "I'm here. I'm always here. It's my job to be here.",
+    "You've been talking about me. That's fine. Everybody does."
+   ]
+  },
+  "3": {
+   "up": [
+    "My friend! I was telling my daughters about you. They want an autograph.",
+    "Sit. Eat. I ordered too much on purpose.",
+    "You and I understand schedules. That's rare. That's friendship.",
+    "Your ski will be first off the ship. I made the ship a promise.",
+    "Good weather for freight. Bad for everything else. Sit with me."
+   ],
+   "flat": [
+    "Sit. I'll tell you which ports are fast. It's a short list.",
+    "I had your container moved into the shade. Small things matter.",
+    "There's always a delay somewhere. Today it isn't yours. I saw to it.",
+    "Come. My reading glasses and I need someone to talk to.",
+    "Every port has a man like me. I'm the one who likes you.",
+    {
+     "x": "When this is over, my friend, there will be routes. And riders.",
+     "when": {
+      "t": 70,
+      "leg": [
+       "R3",
+       "R4",
+       "R5",
+       "R6",
+       "R8",
+       "R9"
+      ]
+     }
+    }
+   ],
+   "down": [
+    "I'm sorry. I knew this week would be hard. I didn't plan for it to be mine.",
+    "Sit. Don't ask about my phone. My phone has opinions.",
+    "Forgive me. I'm doing sums I don't like."
+   ],
+   "cold": [
+    "I'm still your friend. I just keep better records now.",
+    "I'm sorry for whatever comes next. I wanted you to hear that first.",
+    "You've chosen your friends. I respect it. I've made a note."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Still my friend? I'm optimistic by profession.",
+    "You rode well. I wished you well. I still do.",
+    "I don't keep grudges. They don't ship."
+   ],
+   "flat": [
+    "Your containers are fine. I want you to know I made sure.",
+    "We should talk one day. Not today, I think.",
+    "I'm sorry it's like this between us. I always am."
+   ],
+   "down": [
+    "Forgive me. I'd rather not, today.",
+    "I have nothing for you, and I'm sorry about that.",
+    "Go well. Mind the paperwork."
+   ],
+   "cold": [
+    "Of course. Whatever you need. Through the proper channels.",
+    "Everything of yours will be processed correctly. Exactly correctly.",
+    "I'm sorry. I was hoping you'd turn out to be someone else."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "teo_c_1",
+   "ask": "Ask Teo what a freight forwarder does",
+   "st": 0,
+   "line": "Heavy things, arriving. Paperwork is like weather, my friend. I watch the sky.",
+   "opts": [
+    {
+     "t": "\"And when it storms?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Then I'm the only one with an umbrella. People remember the umbrella.\""
+    },
+    {
+     "t": "\"Sounds dull.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"Dull is the goal. Exciting freight is a disaster.\""
+    },
+    {
+     "t": "\"Who do you work for?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 1
+     },
+     "r": "\"Everyone, my friend. That's what keeps me neutral.\""
+    }
+   ]
+  },
+  {
+   "id": "teo_c_2",
+   "ask": "Ask who keeps calling Teo",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "My daughters. Two, both at university, both certain I'm made of money.",
+   "opts": [
+    {
+     "t": "\"What are they studying?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Medicine and law. Between them they'll save me or sue me.\""
+    },
+    {
+     "t": "\"University's expensive.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"I pay every term in person. In cash. I like to see the bursar's face.\""
+    },
+    {
+     "t": "\"Do they know what you do?\"",
+     "tone": "cool",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"They think I move furniture. In a sense, I do.\""
+    }
+   ]
+  },
+  {
+   "id": "teo_c_3",
+   "ask": "Ask Teo why he works for Boyd",
+   "st": 2,
+   "when": {
+    "t": 50,
+    "leg": [
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R8",
+     "R9"
+    ]
+   },
+   "line": "Boyd holds the paper on my licence. No licence, no fees. No fees, no tuition.",
+   "opts": [
+    {
+     "t": "\"So walk away.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"From the paper? My friend, the paper walks with me.\""
+    },
+    {
+     "t": "\"I could help.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "Teo smiles like a man regretting something in advance. \"One day, maybe.\""
+    },
+    {
+     "t": "\"Everyone owes Boyd.\"",
+     "tone": "cool",
+     "fx": {
+      "t": 1
+     },
+     "r": "\"Yes. The trick is to owe him less than he owes you.\""
+    }
+   ]
+  },
+  {
+   "id": "teo_c_4",
+   "ask": "Ask Teo to start again",
+   "st": -1,
+   "line": "Start again? My friend, nothing in freight starts again. It gets re-routed.",
+   "opts": [
+    {
+     "t": "\"Then re-route us.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "b": 2
+     },
+     "r": "\"Very well. A new manifest. The same old cargo, I'm afraid.\""
+    },
+    {
+     "t": "\"Coffee's on me.\"",
+     "tone": "sweet",
+     "cost": 6,
+     "fx": {
+      "t": 4,
+      "b": 3
+     },
+     "r": "Teo accepts, then pays anyway, then apologises for it."
+    }
+   ]
+  },
+  {
+   "id": "teo_c_5",
+   "ask": "Ask Teo what comes after Boyd",
+   "st": 2,
+   "when": {
+    "t": 70,
+    "leg": [
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R8",
+     "R9"
+    ]
+   },
+   "line": "Someone takes the routes. I'd rather it was me. With a partner who can ride.",
+   "opts": [
+    {
+     "t": "\"Are you asking?\"",
+     "tone": "bold",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"I'm forwarding the question. I'll wait for a reply.\""
+    },
+    {
+     "t": "\"I'm not your partner.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -1
+     },
+     "r": "\"Not yet. Forgive me for the yet.\""
+    },
+    {
+     "t": "\"Why me?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "b": 1
+     },
+     "r": "\"Because you read the paperwork. And because you're fast.\""
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. I'm a very good listener. It's most of the job."
+   ],
+   "flat": [
+    "I'm writing nothing down. You see? Nothing."
+   ],
+   "down": [
+    "Thank you. People only ever talk to me about boxes."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Very good. I'll tell my daughters. They'll say it's old."
+   ],
+   "flat": [
+    "Funny. In my business, funny is a delay with a good excuse."
+   ],
+   "down": [
+    "I'll laugh tomorrow. Tomorrow I'm a better audience."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   {
+    "x": "Your odds just moved. Short, now, my friend. Everyone is paying attention.",
+    "when": {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9"
+     ]
+    }
+   },
+   "Magnificent. I'll ship that ski home like glassware."
+  ],
+  "pod": [
+   {
+    "x": "Your odds just moved. Short odds make people very polite.",
+    "when": {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9"
+     ]
+    }
+   },
+   "A podium! I'll find your container a better spot on the ship."
+  ],
+  "pts": [
+   {
+    "x": "Your odds just moved. Not far. Odds are patient. So am I.",
+    "when": {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9"
+     ]
+    }
+   },
+   "Points. Steady freight. I like steady freight."
+  ],
+  "back": [
+   {
+    "x": "Your odds just moved. Long, now. Some people like long.",
+    "when": {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9"
+     ]
+    }
+   },
+   "A bad week happens. Ships arrive anyway. So will you."
+  ],
+  "dnf": [
+   {
+    "x": "Your odds just moved. Off the board, for a week. I'm sorry.",
+    "when": {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9"
+     ]
+    }
+   },
+   "Broken things travel too, my friend. I'll see it home."
+  ],
+  "crash": [
+   {
+    "x": "Are you whole? Good. Forgive me. Your odds just moved.",
+    "when": {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9"
+     ]
+    }
+   },
+   "Are you whole? Good. Everything else can be shipped."
+  ]
+ },
+ "epi": [
+  {
+   "when": {
+    "side": "teo",
+    "tx": 49
+   },
+   "x": "I told you I'd be sorry. I am. Very.",
+   "card": {
+    "pic": "cash",
+    "lines": [
+     "Teo sold Boyd, then sold you. The bag run at Havasu was his trap.",
+     "Pinched at the ramp. Teo's daughters graduate in June. No photographs come."
+    ]
+   }
+  },
+  {
+   "when": {
+    "side": "teo"
+   },
+   "x": "Two partners, one book of routes. My daughters say hello.",
+   "card": {
+    "pic": "manifest",
+    "lines": [
+     "You and Teo hold the routes. Half the paddock ships through you now.",
+     "June: two graduation photos, both framed in the office you share."
+    ]
+   }
+  },
+  {
+   "when": {
+    "side": [
+     "brito",
+     "kerr"
+    ]
+   },
+   "x": "Paperwork is like weather, my friend. This time it rained on me.",
+   "card": {
+    "pic": "bailslip",
+    "lines": [
+     "Teo is arrested at the airport, his leather folder in perfect order.",
+     "A polite letter follows. If his daughters ask, he was a good forwarder."
+    ]
+   }
+  },
+  {
+   "x": "The cranes still work. So do I, a little.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Teo goes home to Valparaíso and the container cranes he grew up under.",
+     "A postcard of the bay, signed T. \"The freight here is honest. Very boring.\""
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "id": "teo_t_r1",
+   "k": "teo",
+   "leg": "R1",
+   "when": {
+    "wd": [
+     1,
+     2,
+     3
+    ]
+   },
+   "text": "Welcome to Doha, my friend. The quay office shuts at six. I'm there till then.",
+   "opts": [
+    {
+     "t": "\"Thanks. We're fine.\"",
+     "fx": {
+      "t": 1
+     }
+    },
+    {
+     "t": "\"How did you get this number?\"",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Freight is mostly phone numbers, my friend.\""
+    }
+   ]
+  },
+  {
+   "id": "teo_t_r5",
+   "k": "teo",
+   "leg": "R5",
+   "when": {
+    "wd": [
+     3
+    ]
+   },
+   "text": "Olbia, my friend. Someone I know admires your riding. The tender, after nine?",
+   "opts": [
+    {
+     "t": "\"I'll be there.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Tell your friend I'm busy.\"",
+     "fx": {
+      "t": -1
+     },
+     "r": "\"I'll pass it on. He's a patient man. I'm sorry he has to be.\""
+    }
+   ]
+  }
+ ]
+}

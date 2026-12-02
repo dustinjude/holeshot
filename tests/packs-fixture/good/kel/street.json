@@ -1,0 +1,68 @@
+[
+ {
+  "id": "kel_st_net",
+  "at": "quay",
+  "scene": [
+   {
+    "bg": "quay",
+    "who": [],
+    "shot": "A fisherman mending a net on the quay, morning.",
+    "cap": "A fisherman hands you one end of a net."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Hold it",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "kel_st_bar",
+  "at": "bar",
+  "slot": "n",
+  "scene": [
+   {
+    "bg": "bar",
+    "who": [],
+    "shot": "A barman sets out two glasses on a long bar, nobody else in focus.",
+    "cap": "Last round."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Have one",
+    "drink": true,
+    "fx": {
+     "en": -5
+    }
+   },
+   {
+    "t": "Water",
+    "fx": {}
+   }
+  ]
+ },
+ {
+  "id": "kel_st_bells",
+  "at": "strand",
+  "scene": [
+   {
+    "bg": "strand",
+    "who": [],
+    "shot": "Church bells over the beach at dusk, boats dark on the sand.",
+    "cap": "The bells ring and the beach goes quiet."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stand still",
+    "fx": {
+     "pmood": 3
+    }
+   }
+  ]
+ }
+]

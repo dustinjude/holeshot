@@ -1,0 +1,430 @@
+{
+ "hamad": {
+  "n": "Hamad",
+  "full": "Hamad",
+  "age": 24,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "support-class rider from an old pearling family, Faisal's grandson",
+  "v": "Polite, formal English learned from racing videos; competitive; deadpan; quotes his grandfather; doesn't drink.",
+  "know": [
+   "His great-great-grandfather dove for pearls off this coast with a stone, a rope and a nose clip.",
+   "His father, an engineer, thinks racing is a waste of a good mind. Only his grandfather comes to watch.",
+   "A Gulf team abroad has offered him a ride. He hasn't told his grandfather, because it means leaving him alone at the yard."
+  ],
+  "cold": "Formal and very polite, which from Hamad is a closed door.",
+  "mood": {
+   "up": "A quick, surprised grin he tries to put away.",
+   "flat": "Watchful, chin up, listening.",
+   "down": "Eyes on the water, jaw set.",
+   "cold": "Perfectly courteous and completely shut."
+  },
+  "look": "a Qatari man of 24, slim and quick, light-brown skin, a neat short black beard, dark watchful eyes",
+  "wear": {
+   "usual": "a white thobe and a white ghutra",
+   "race": "a maroon-and-white race suit with blank panels"
+  },
+  "sched": [
+   [
+    "quay",
+    7,
+    10,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "dhows",
+    13,
+    17,
+    {
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "yard",
+    6,
+    11,
+    {}
+   ],
+   [
+    "quay",
+    13,
+    18,
+    {}
+   ],
+   [
+    "dhows",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "faisal": 3,
+   "anil": 1,
+   "nico": 1
+  },
+  "treat": [
+   "Karak tea",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ],
+  "guest": {
+   "name": "HAMAD",
+   "num": 21,
+   "hull": "#7a1e2e",
+   "trim": "#f4f1ea",
+   "launch": 1.02,
+   "corner": 1.0,
+   "chopR": 1.04
+  }
+ },
+ "faisal": {
+  "n": "Faisal",
+  "full": "Faisal",
+  "age": 64,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "retired dhow captain who runs the club boatyard, Hamad's grandfather",
+  "v": "Slow, courteous, in stories; asks after your family, your grandmother, before anything else; offers gahwa and dates; never says anything about Teo directly.",
+  "know": [
+   "His grandfather's diving: the stone that took him down, the rope, the turtle-shell nose clip, the songs on the boat at dusk.",
+   "In the eighties he captained a trading dhow to East Africa and India: dates out, mangrove timber and spices home. He misses open water every day.",
+   "He knows Hamad wants to leave. He wants him to go. He has never said so."
+  ],
+  "cold": "He pours the coffee and says nothing, and the nothing is long.",
+  "mood": {
+   "up": "Eyes creased almost shut with laughing.",
+   "flat": "Calm, prayer beads moving in one hand.",
+   "down": "Looking past you at the water.",
+   "cold": "A captain's face: patient and unreadable."
+  },
+  "look": "a Qatari man of 64, a full grey beard, deeply tanned and creased skin, eyes narrowed by forty years of glare",
+  "wear": {
+   "usual": "a white thobe and a white ghutra, prayer beads in one hand"
+  },
+  "sched": [
+   [
+    "quay",
+    13,
+    18,
+    {
+     "wd": [
+      4,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "dhows",
+    18,
+    23,
+    {
+     "wd": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   [
+    "yard",
+    19,
+    23,
+    {
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "yard",
+    5,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "hamad": 3,
+   "anil": 1,
+   "teo": 1
+  },
+  "treat": [
+   "A box of dates",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "sacha": {
+  "n": "Sacha",
+  "full": "Sacha Marchand",
+  "age": 29,
+  "rom": 1,
+  "town": "heart",
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "cool"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "lock": {
+   "flag": "doh_sacha_recused"
+  },
+  "role": "French scrutineer travelling with the tour's technical officials",
+  "v": "Exact, rule-bound, dry; flirts in technical vocabulary; a French word where it lands; never raises the voice.",
+  "know": [
+   "Sacha was a sea team's engineer until filing a protest against that same team, and nobody in that paddock has spoken to Sacha since.",
+   "Teo's people once offered Sacha consulting money: a few hundred a round for notes on setups.",
+   "A sketchbook of one hull, drawn over and over for six years, the boat Sacha wants to build one day."
+  ],
+  "cold": "Strictly professional: your number, your hull, nothing else.",
+  "mood": {
+   "up": "A small, exact smile that reaches the eyes late.",
+   "flat": "Reading you like a spec sheet.",
+   "down": "Glasses off, pinching the bridge of the nose.",
+   "cold": "The scrutineer's face: polite, final."
+  },
+  "look": {
+   "m": "a French man of 29, fair skin, dark curls, wire-rimmed glasses, a day's stubble, grey-green eyes",
+   "w": "a French woman of 29, fair skin, a dark chin-length bob, wire-rimmed glasses, grey-green eyes"
+  },
+  "wear": {
+   "usual": "a plain navy scrutineer's polo with blank panels, a lanyard with a blank card, a sound meter clipped to the belt, ink on one finger",
+   "off": "a white linen shirt with rolled sleeves and stone chinos"
+  },
+  "sched": [
+   [
+    "techbay",
+    8,
+    12,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "souq",
+    18,
+    21,
+    {
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "hotelbar",
+    21,
+    23,
+    {
+     "wd": [
+      1,
+      4,
+      6
+     ]
+    }
+   ],
+   [
+    "dhows",
+    21,
+    24,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "quay",
+    7,
+    19,
+    {
+     "wd": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "camille": 1,
+   "teo": 1,
+   "joy": 1
+  },
+  "treat": [
+   "A mint lemonade",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "joy": {
+  "n": "Joy",
+  "full": "Joy Lacsamana",
+  "age": 33,
+  "g": "she",
+  "rom": 0,
+  "town": "wire",
+  "dz": "fear",
+  "role": "duty manager at the Saffron Quay Hotel",
+  "v": "Crisp, warm, professional; very dry about guests; Tagalog with her staff, never with you.",
+  "know": [
+   "Her daughter lives with Joy's mother in Batangas and is top of her class. They talk every night at nine, Doha time.",
+   "A hotel in Singapore has offered her a general manager's job. She has had the letter in her blazer for three weeks.",
+   "She keeps a private ledger of everything guests have asked her to forget. Teo asked her to forget Nico."
+  ],
+  "cold": "Every courtesy the hotel offers, and not one more.",
+  "mood": {
+   "up": "A quick laugh behind the tablet.",
+   "flat": "Professional, tablet held to the chest.",
+   "down": "Tired eyes over a perfect smile.",
+   "cold": "The duty manager's smile, switched on and empty."
+  },
+  "look": "a Filipina woman of 33, light-brown skin, a neat black bun, small pearl stud earrings, dark eyes",
+  "wear": {
+   "usual": "a navy blazer with a blank name badge, a white blouse, low heels, a tablet held to her chest"
+  },
+  "sched": [
+   [
+    "hotelbar",
+    22,
+    25,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "hotel",
+    7,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "teo": 2,
+   "anil": 1,
+   "quinn": 1
+  },
+  "treat": [
+   "A box of pastries from the souq",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "anil": {
+  "n": "Anil",
+  "full": "Anil Menon",
+  "age": 46,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "Kerala-born parts dealer, twenty-two years in Doha",
+  "v": "Fast, cheerful, a deal-maker who loves the deal more than the money; cricket metaphors; Malayalam with his brother on the phone.",
+  "know": [
+   "His shop is a shipping container in an industrial yard, and it is the best-stocked shop in the Gulf.",
+   "His son studies marine engineering in Kochi. Anil wants a proper storefront, with glass, before the boy graduates.",
+   "He knows every port's warehouse foreman by name and birthday. That is why he can find anything in seventy-two hours."
+  ],
+  "cold": "Polite, busy, both phones ringing.",
+  "mood": {
+   "up": "A huge grin, one phone in each hand.",
+   "flat": "Reading glasses down, doing sums.",
+   "down": "Rubbing his temples, glasses pushed up.",
+   "cold": "Looking at his phone instead of you."
+  },
+  "look": "an Indian man of 46 from Kerala, brown skin, a neat black moustache, greying temples, reading glasses",
+  "wear": {
+   "usual": "a pressed short-sleeved checked shirt and dark trousers, two phones, a pen in the shirt pocket"
+  },
+  "sched": [
+   [
+    "souq",
+    18,
+    23,
+    {
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "yard",
+    8,
+    13,
+    {}
+   ],
+   [
+    "quay",
+    13,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "faisal": 1,
+   "joy": 1,
+   "teo": 1
+  },
+  "treat": [
+   "Karak tea",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ }
+}

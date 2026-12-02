@@ -1,0 +1,1271 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Parts are parts. Your money still spends.",
+    "I'll sell to you. That's what I'll do.",
+    "Rory can collect the order. Say hello from me."
+   ],
+   "flat": [
+    "Name the part.",
+    "The tags are honest. Start there.",
+    "Pay at the register. Receipt's in the bag."
+   ],
+   "down": [
+    "Not today. I haven't got it in me.",
+    "You know what you did. I know what it cost me.",
+    "Buy something or don't. I'm too tired to be angry."
+   ],
+   "cold": [
+    "Counter's closed to you.",
+    "Have Rory call in the order.",
+    "Don't."
+   ]
+  },
+  "0": {
+   "up": [
+    "Come look. Looking's free. Touching's free. Buying's the rest.",
+    "You're the privateer out of Hialeah. Rory's rider. Come in.",
+    "Grate, plate, pump. Ask me anything with a price on it.",
+    {
+     "x": "Halyard's new rider, at my counter. Coffee's on the hot plate.",
+     "when": {
+      "flag": "mia_halyard_signed"
+     }
+    }
+   ],
+   "flat": [
+    "Help you find something?",
+    "Prices are on the tags. I write them myself.",
+    "What's it doing? Tell me that before you tell me what you want.",
+    {
+     "x": "Halyard's book has your name in it now. Spend it on something smart.",
+     "when": {
+      "flag": "mia_halyard_signed"
+     }
+    }
+   ],
+   "down": [
+    "Slow week. Don't mind me.",
+    "The boats are fine. It's the payments on them.",
+    "Pick what you need. I'll ring it up."
+   ],
+   "cold": [
+    "Cash or card.",
+    "We close at five.",
+    "Tags are on the parts."
+   ]
+  },
+  "1": {
+   "up": [
+    "There's the hull I've been watching on TV. Get out of the sun.",
+    "Saw your lap times. Somebody's sleeping.",
+    "Pull up a stool. A box of sponsons came in and nobody to brag to.",
+    {
+     "x": "Your podium money cleared. I checked twice. I always check twice.",
+     "when": {
+      "flag": "mia_halyard_signed",
+      "pods": 1
+     }
+    }
+   ],
+   "flat": [
+    "What broke?",
+    "Pumps are back in stock. Thought you'd want to know first.",
+    "Rory called ahead. Rory always calls ahead.",
+    "Grate's the cheapest thing on the board, and the most ignored."
+   ],
+   "down": [
+    "Peacock's my only customer so far. Pays about the same as most.",
+    "Quiet counter. I'll live.",
+    "Altamar's running a sale again. Half off. Half of what, nobody asks."
+   ],
+   "cold": [
+    "You bought the last one across the strip. Fine. Free country.",
+    "Part number, or describe it. I'll find it.",
+    "I'll ring it up. That's all I've got today."
+   ]
+  },
+  "2": {
+   "up": [
+    "There's my favorite privateer. Coffee's terrible and free.",
+    "Your number's on the board by the register. Don't let it go to your head.",
+    "I printed you a tide chart. Don't ask why I still print them.",
+    {
+     "x": "A man asked who Halyard sponsors. I pointed at the TV.",
+     "when": {
+      "flag": "mia_halyard_signed"
+     }
+    },
+    {
+     "x": "Demo's back on my trailer. Cleaner than it left. Rory's doing?",
+     "when": {
+      "since": {
+       "mia_lourdes_demo": 7
+      }
+     }
+    }
+   ],
+   "flat": [
+    "Shim, two bolts, ten minutes. What else is wrong with it?",
+    "You look tired. Racing tired, or the other kind?",
+    "I set a grate aside for you. They all fit. Still, it's yours.",
+    "Rory haggles like it's blood money. I like that in a crew chief.",
+    "I don't do clauses. I do parts. So: parts?",
+    {
+     "x": "How's my old spare riding? Don't be polite. Be accurate.",
+     "when": {
+      "flag": "mia_spare_bought"
+     }
+    }
+   ],
+   "down": [
+    "Long week of short sales.",
+    "I'm fine. The register's not. Sit anyway.",
+    "Don't look at the books. I'm not.",
+    {
+     "x": "Northwake has its own counter. Mine's still here.",
+     "when": {
+      "flag": "tr_northwake"
+     }
+    }
+   ],
+   "cold": [
+    "You said you'd come by. You didn't.",
+    "Your order's in the back. Rory can collect it.",
+    "I'm counting stock. Talk while I count."
+   ]
+  },
+  "3": {
+   "up": [
+    "My best customer and my worst haggler. Same person. Come in.",
+    "I told the peacock about your last moto. It didn't care. I did.",
+    "Good coffee today. I hid the can from the delivery crew.",
+    "Every box I open, I think: would that help you? It's a sickness.",
+    "Feet up. The counter can wait ten minutes. It's waited twenty-five years.",
+    {
+     "x": "Halyard's best advertising, at my counter. Want a hat? No? Smart.",
+     "when": {
+      "flag": "mia_halyard_signed"
+     }
+    }
+   ],
+   "flat": [
+    "Pull up a stool. Tell me what it does in turn one.",
+    "You know what's wrong with it. Say it before I do.",
+    "Register can wait. Talk.",
+    "Bring Rory next time. I've got a pump that wants an argument.",
+    "Ronny was in yesterday. Talked for an hour. Bought one bolt.",
+    {
+     "x": "My rider. My decal. Sit.",
+     "when": {
+      "flag": "mia_halyard_signed"
+     }
+    }
+   ],
+   "down": [
+    "Sit with me a minute. Don't sell me anything.",
+    "Bad day. Not your problem. Stay anyway.",
+    "The bank called. The bank always calls. Hand me that tape.",
+    {
+     "x": "You went factory. Good. I'd have done it at your age. Still stings.",
+     "when": {
+      "flag": "tr_northwake"
+     }
+    }
+   ],
+   "cold": [
+    "I'm angry with you. I'll still sell you a pump.",
+    "Come back when you mean it.",
+    "Ring it up and go. We'll talk when I'm ready."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "lourdes_c_counter",
+   "ask": "Ask how the counter does",
+   "st": 0,
+   "line": "Forty parts a week, and I know who bought every one. That's the business.",
+   "opts": [
+    {
+     "t": "\"Who buys the most?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Rich men who crash. Thank God for rich men who crash.\""
+    },
+    {
+     "t": "\"Sounds like a small town.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Smaller. A town has two stores.\""
+    },
+    {
+     "t": "Buy a box of zip ties anyway",
+     "cost": 6,
+     "fx": {
+      "b": 2
+     },
+     "r": "She bags them like they're a pump. Every sale gets the bag."
+    }
+   ]
+  },
+  {
+   "id": "lourdes_c_photo",
+   "ask": "Ask about the race photo by the register",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "That's me, 1998, on a ski I loved more than most people. Sold it in 2001.",
+   "opts": [
+    {
+     "t": "\"Sold it for what?\"",
+     "tone": "honest",
+     "fx": {
+      "know": 1,
+      "t": 3
+     },
+     "r": "\"For this counter. The first month's lease and a wall of pegboard.\""
+    },
+    {
+     "t": "\"Still ride?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Every morning at eight, in my head. Then the phone rings.\""
+    },
+    {
+     "t": "Look at the photo and say nothing",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lourdes_c_rafael",
+   "ask": "Ask what's between her and Rafael Altamar",
+   "st": 2,
+   "when": {
+    "t": 50
+   },
+   "line": "Rafael and I go back to when he had hair. He wants my counter. He can't have it.",
+   "opts": [
+    {
+     "t": "\"Has he tried?\"",
+     "tone": "bold",
+     "fx": {
+      "know": 2,
+      "t": 4
+     },
+     "r": "\"Three times. Each offer bigger, each one rounder. I keep them in a drawer.\""
+    },
+    {
+     "t": "\"He's not much of a rival.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Don't say that to him. He's fragile. Like glass. Crimson glass.\""
+    },
+    {
+     "t": "Let it go",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lourdes_c_dollar",
+   "ask": "Ask what happens to Halyard when she's done",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
+   "line": "I've thought about it. I'd sell it to you for a dollar. If you'd run it.",
+   "opts": [
+    {
+     "t": "Shake on it",
+     "tone": "honest",
+     "fx": {
+      "know": 3,
+      "t": 5,
+      "b": 4,
+      "flag": "mia_halyard_dollar"
+     },
+     "remember": "lourdes",
+     "r": "A dry, hard handshake. She writes \"$1\" on a sticky note and puts it in the register."
+    },
+    {
+     "t": "\"I race. I don't run counters.\"",
+     "tone": "cool",
+     "fx": {
+      "know": 3,
+      "t": 2
+     },
+     "r": "\"Neither did I. Then I did.\""
+    },
+    {
+     "t": "\"Ask me after Havasu.\"",
+     "tone": "sweet",
+     "fx": {
+      "know": 3,
+      "b": 2
+     },
+     "r": "\"After Havasu, then. I'll still be here. I'm always here.\""
+    }
+   ]
+  },
+  {
+   "id": "lourdes_c_season",
+   "ask": "Ask what she thinks of your season",
+   "st": 0,
+   "line": "You're racing factory money on a privateer's tab. Everyone does, the first year.",
+   "opts": [
+    {
+     "t": "\"And the second year?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"The second year you've learned which parts matter. Most don't.\""
+    },
+    {
+     "t": "\"I'm going to win something.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"Good. Win it cheap. That's the trick nobody teaches.\""
+    },
+    {
+     "t": "\"Which parts matter?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "t": 1
+     },
+     "r": "\"The pump and the nerve. I only sell one of those.\""
+    }
+   ]
+  },
+  {
+   "id": "lourdes_c_back",
+   "ask": "Ask her for a minute at the counter",
+   "st": -1,
+   "line": "You've got until I finish this invoice. I write slow when I want to.",
+   "opts": [
+    {
+     "t": "\"I let you down. I'm sorry.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 7
+     },
+     "r": "She finishes the invoice. Then she starts another one, slower."
+    },
+    {
+     "t": "Sweep the floor behind the counter",
+     "tone": "sweet",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "She doesn't thank you. She does move the bucket for you."
+    },
+    {
+     "t": "\"It was business.\"",
+     "tone": "cool",
+     "fx": {
+      "t": -2
+     },
+     "r": "\"So's this.\" Lourdes hands the order to the delivery driver instead. Rory can wait."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Best week since the boat show. A man bought two pumps and asked for a hug.",
+    "You actually listen. Most people wait for the price.",
+    "And then the peacock walked in and stood on the register. Paid nothing."
+   ],
+   "flat": [
+    "Anyway. That's a counter. Same twelve questions, forty ways.",
+    "Thanks. Rory's the only other one who asks.",
+    "You'd make decent counter help. That's a compliment. From me."
+   ],
+   "down": [
+    "Don't fix it. I just wanted to say it out loud.",
+    "Thank you. I don't say this stuff at the counter. Too many ears.",
+    "That's the whole of it. Some months the numbers just sit there."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha. That one's going on the board by the register.",
+    "Stop. I laugh, I lose count, I sell a pump for the price of a plate.",
+    "Okay, that was good. You get the good coffee next time."
+   ],
+   "flat": [
+    "That's a mechanic's joke. I've heard it from forty mechanics.",
+    "Half a point. The delivery was the cheap half.",
+    "Mm. Write it down. I'll laugh at it on a slower day."
+   ],
+   "down": [
+    "Not today. Thank you, though.",
+    "I see what you're doing. Keep doing it. Just not yet.",
+    "Save it. Rafael's coming by later and I'll need it."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   {
+    "x": "That's my decal on that hull.",
+    "when": {
+     "flag": "mia_halyard_signed"
+    }
+   },
+   "First place. I put it on the board by the register. In pen.",
+   "I'd like to say I knew. I didn't know. I hoped, which costs less.",
+   "Altamar's showroom is very quiet today. I drove past to check."
+  ],
+  "pod": [
+   "Podium. I put it on the board by the register, in pen, with the date.",
+   {
+    "x": "Claim's filed. I filed it myself. Don't argue, it's done.",
+    "when": {
+     "spon": "halyard"
+    }
+   },
+   {
+    "x": "Podium. I called Halyard's claim in before you were off the water.",
+    "when": {
+     "spon": "halyard"
+    }
+   },
+   "Good ride. I watched it with the sound off. My heart doesn't need the sound."
+  ],
+  "pts": [
+   "Parts are on the counter when you need them.",
+   "Points. Points pay for grates. Grates win races. In that order.",
+   "Clean ride. Bring it in this week and we'll see what it's hiding."
+  ],
+  "back": [
+   "Parts are on the counter when you need them.",
+   "Back of the pack teaches more than the front. It just charges more.",
+   "Bad day. One. Everybody's got a drawer full."
+  ],
+  "dnf": [
+   "Bring it in. No charge for looking.",
+   "Are you all right? Then the ski's my problem. Bring it in.",
+   "Drop it at the counter. I'll open early."
+  ],
+  "crash": [
+   "I left the counter. I'm at the med tent. Sit still.",
+   "Don't stand up yet. I watched it. Sit, and drink this water.",
+   "Hulls I can fix. You, I can't. Let them look at you."
+  ],
+  "ahead": {
+   "nico": {
+    "pod": [
+     "Ahead of the Altamar ski on a privateer's tab. Rafael will hear about it.",
+     "Podium, and the crimson ski behind you. Good day to sell parts."
+    ],
+    "pts": [
+     "Points, and ahead of the Altamar ski. I'll take that.",
+     "Not the front. But not behind crimson. That's worth a coffee."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pts": [
+     "Nico was quick today. Credit where it's due. Then parts.",
+     "Crimson ahead of you. Rafael will call me. I won't pick up."
+    ],
+    "back": [
+     "Altamar's in the paper again. Let them have one.",
+     "Nico had the day. Your day's coming. I sell the parts for it."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    {
+     "x": "That's my decal on that hull. I'm saying it to everyone. Twice.",
+     "when": {
+      "flag": "mia_halyard_signed"
+     }
+    },
+    "Saw it on the counter TV. The peacock and I both stood up.",
+    "Won. On a privateer's tab. Come home and let me buy lunch."
+   ],
+   "pod": [
+    {
+     "x": "Podium. Claim's filed. I called it in myself. Go to sleep.",
+     "when": {
+      "spon": "halyard"
+     }
+    },
+    {
+     "x": "I filed the claim before the champagne was open. Habit.",
+     "when": {
+      "spon": "halyard"
+     }
+    },
+    "Podium. I woke up the peacock to tell it. It didn't care. I did."
+   ],
+   "pts": [
+    "Parts are on the counter when you get home.",
+    "Solid points. Bring it in when you land. Coffee's on me."
+   ],
+   "back": [
+    "Rough one. Parts are on the counter when you need them.",
+    "Come home, rest, then come see me. In that order."
+   ],
+   "dnf": [
+    "Bring it in when you land. No charge for looking.",
+    "Ship it back on the trailer. I'll be at the counter early."
+   ],
+   "crash": [
+    "Call me when they've looked at you. Not before. Then call me.",
+    "I saw it. Are you all right? Text me one word."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "lourdes_counter",
+   "rep": "day",
+   "title": "Halyard's counter",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain in reading glasses and a plain blue work shirt behind her small parts counter at the marina, pegboard behind her, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "What's it doing? Tell me, and I'll tell you what it needs."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_halyard_credit"
+       },
+       "say": [
+        [
+         "lourdes",
+         "Three grand on my books with your name on it. Let's spend it right."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "flag": "tr_northwake"
+       },
+       "say": [
+        [
+         "lourdes",
+         "Factory rider at a privateer's counter. Still sell to you. What do you need?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Top speed: ride plate or exhaust",
+     "fx": {
+      "cue": "lourdes_parts_top"
+     }
+    },
+    {
+     "t": "Launch: pump or ECU map",
+     "fx": {
+      "cue": "lourdes_parts_go"
+     }
+    },
+    {
+     "t": "Turn and wear: sponsons or grate",
+     "need": {
+      "noflag": "mia_halyard_credit"
+     },
+     "fx": {
+      "cue": "lourdes_parts_turn"
+     }
+    },
+    {
+     "t": "Spend Halyard's parts credit",
+     "need": {
+      "flag": "mia_halyard_credit",
+      "spon": "halyard"
+     },
+     "fx": {
+      "cue": "lourdes_credit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lourdes_parts_top",
+   "rep": "day",
+   "title": "Halyard's counter",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain holds a ride plate up to the light at her parts counter at the marina, a coiled exhaust on the counter, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "Plate's nine hundred of top speed. Exhaust is more of the same, louder."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ride plate",
+     "cost": 900,
+     "fx": {
+      "part": "plate",
+      "b": 1
+     },
+     "r": "She wraps it in yesterday's paper. \"Torque it twice. Rory knows.\""
+    },
+    {
+     "t": "Exhaust",
+     "cost": 2200,
+     "fx": {
+      "part": "exhaust",
+      "b": 1
+     },
+     "r": "\"Louder, too. Your neighbors will love you.\""
+    },
+    {
+     "t": "Just looking",
+     "fx": {},
+     "r": "\"Looking's free. Enjoy it. Nothing else here is.\""
+    }
+   ]
+  },
+  {
+   "id": "lourdes_parts_go",
+   "rep": "day",
+   "title": "Halyard's counter",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain turns a polished pump impeller in her hands at the parts counter at the marina, a plain boxed engine module beside her, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "Pump bites the water. The map tells the engine to mean it. Both are the start."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pump and impeller, blueprinted",
+     "cost": 2800,
+     "fx": {
+      "part": "pump",
+      "b": 1
+     },
+     "r": "\"Prettiest thing I sell. Treat it that way.\""
+    },
+    {
+     "t": "ECU map",
+     "cost": 1500,
+     "fx": {
+      "part": "ecu",
+      "b": 1
+     },
+     "r": "\"Rory loads it. You don't touch it. I mean it.\""
+    },
+    {
+     "t": "Just looking",
+     "fx": {},
+     "r": "\"Looking's free. Enjoy it. Nothing else here is.\""
+    }
+   ]
+  },
+  {
+   "id": "lourdes_parts_turn",
+   "rep": "day",
+   "title": "Halyard's counter",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Lourdes Bain, laughing, sets new sponsons beside a plain intake grate on her parts counter at the marina, tape measure in hand, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "Sponsons hold the turn. The grate keeps the pump alive. Guess which one sells."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sponsons",
+     "cost": 1200,
+     "fx": {
+      "part": "sponsons",
+      "b": 1
+     },
+     "r": "\"Sponsons. You'll feel them in the first buoy turn.\""
+    },
+    {
+     "t": "Rough-water intake grate",
+     "cost": 400,
+     "fx": {
+      "part": "grate",
+      "b": 1
+     },
+     "r": "\"The grate. Look at you.\" She almost smiles."
+    },
+    {
+     "t": "Just looking",
+     "fx": {},
+     "r": "\"Looking's free. Enjoy it. Nothing else here is.\""
+    }
+   ]
+  },
+  {
+   "id": "lourdes_credit",
+   "rep": "day",
+   "title": "Halyard's parts credit",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain runs one finger down a ledger of blurred figures open on her parts counter at the marina, reading glasses low, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "Three grand, one kit, spent in one go. Halyard doesn't give change."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Plate and sponsons",
+     "fx": {
+      "part": "plate",
+      "unflag": "mia_halyard_credit",
+      "cue": "lourdes_kit_turn"
+     }
+    },
+    {
+     "t": "The blueprinted pump",
+     "fx": {
+      "part": "pump",
+      "unflag": "mia_halyard_credit",
+      "b": 2
+     },
+     "r": "\"Twenty-eight hundred. The other two hundred buys my good opinion.\""
+    },
+    {
+     "t": "ECU map and grate",
+     "fx": {
+      "part": "ecu",
+      "unflag": "mia_halyard_credit",
+      "cue": "lourdes_kit_go"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lourdes_kit_turn",
+   "title": "Halyard's parts credit",
+   "fx": {
+    "part": "sponsons"
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Lourdes Bain, laughing, tapes shut a box of new sponsons on the workbench behind her counter at the marina, tape measure clipped to her pocket, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "Plate and sponsons, twenty-one hundred. The other nine buys a lecture on torque."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'll take the lecture.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "She gives it. All of it. Rory, later, gives it again."
+    }
+   ]
+  },
+  {
+   "id": "lourdes_kit_go",
+   "title": "Halyard's parts credit",
+   "fx": {
+    "part": "grate"
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Lourdes Bain tapes shut a small parts box beside a plain intake grate on the workbench behind her counter at the marina, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "ECU map and a grate. Nineteen hundred, and the grate's the smart half."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Shake on it",
+     "tone": "honest",
+     "fx": {
+      "b": 2
+     },
+     "r": "A dry, hard handshake. She crosses a line out of the book. \"Spent well. That's rare.\""
+    }
+   ]
+  },
+  {
+   "id": "lourdes_spare",
+   "slot": "a",
+   "at": "marina",
+   "rep": "leg",
+   "when": {
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "label": "Lourdes's used spare",
+   "title": "The spare",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain rests one hand on a plain white used race ski on a stand beside her parts counter at the marina, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "Two seasons old, one owner, never sunk. Fourteen thousand. I won't come down."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_spare_bought"
+       },
+       "say": [
+        [
+         "lourdes",
+         "The spare's yours already. Engine builds, though. Those I've always got."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Buy the used spare",
+     "cost": 14000,
+     "need": {
+      "noflag": "mia_spare_bought"
+     },
+     "fx": {
+      "flag": "mia_spare_bought",
+      "b": 3
+     },
+     "r": "She writes the bill of sale by hand. Then she shakes on it, which is the real one."
+    },
+    {
+     "t": "An engine build",
+     "cost": 7500,
+     "fx": {
+      "part": "engine",
+      "b": 2
+     },
+     "r": "\"Built it over the winter on my own bench. You'll feel it in the wear.\""
+    },
+    {
+     "t": "Not this time",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "lourdes_dealer",
+   "slot": "a",
+   "leg": "home",
+   "when": {
+    "spon": "halyard",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "title": "Dealer day",
+   "fx": {
+    "spm": 3,
+    "en": -10
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Lourdes Bain stacks blank posters and a marker on her parts counter at the marina, a short line of customers beyond, afternoon.",
+     "cap": "Dealer day. Lourdes's idea of marketing is a stack of posters and a marker."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "flat"
+      ]
+     ],
+     "shot": "Lourdes Bain rings up a sale at her register at the marina, reading glasses on, tipping her head toward the camera, afternoon.",
+     "say": [
+      [
+       "lourdes",
+       "Sign, smile, tell them the grate matters. It does. Nobody believes me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell every buyer about the grate",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "Three grates sold. Lourdes puts a tally on the pegboard."
+    },
+    {
+     "t": "Sign everything, say little",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"Good. Mysterious sells. I wouldn't know.\""
+    }
+   ],
+   "rep": "leg"
+  },
+  {
+   "id": "lourdes_stand",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "m",
+   "at": "marina",
+   "label": "Lourdes's stand, behind the restrooms",
+   "title": "Behind the restrooms",
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "down"
+      ]
+     ],
+     "shot": "Lourdes Bain stands beside a small parts stand wedged behind a block of restrooms at the boat show, white tents beyond, hands on hips, morning.",
+     "cap": "The stand spent the night behind the restrooms. Lourdes is pricing parts anyway."
+    },
+    {
+     "bg": "marina",
+     "light": "day",
+     "who": [
+      [
+       "lourdes",
+       "cold"
+      ]
+     ],
+     "shot": "Lourdes Bain looks up from a clipboard toward the camera behind the restrooms at the boat show, jaw set, reading glasses pushed up, morning.",
+     "say": [
+      [
+       "lourdes",
+       "Altamar paid a man to move it. I'll pay a man to move it back. If I find one."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Grab a corner and lift",
+     "tone": "sweet",
+     "fx": {
+      "b": 8,
+      "en": -15,
+      "bk": {
+       "rafael": -2
+      }
+     },
+     "r": "The stand goes back by the main dock. Lourdes says nothing. She brings you water twice."
+    },
+    {
+     "t": "Call Ronny and the trailer",
+     "tone": "funny",
+     "fx": {
+      "b": 6,
+      "bk": {
+       "ronny": 2
+      },
+      "en": -5
+     },
+     "r": "Ronny arrives in nine minutes and talks the whole way back to the dock."
+    },
+    {
+     "t": "\"Not my fight.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -8
+     },
+     "r": "\"No. It's not.\" Lourdes goes back to her clipboard."
+    }
+   ],
+   "when": {
+    "noflag": "mia_stand_helped"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "id": "lourdes_t_credit",
+   "leg": "L0",
+   "when": {
+    "flag": "mia_halyard_signed"
+   },
+   "text": "Halyard account's open. Three thousand on the pegboard with your name on it.",
+   "opts": [
+    {
+     "t": "\"On my way.\"",
+     "fx": {
+      "flag": "mia_halyard_credit",
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Hold it for me.\"",
+     "fx": {
+      "flag": "mia_halyard_credit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lourdes_northwake",
+   "leg": "L7",
+   "when": {
+    "flag": "tr_northwake"
+   },
+   "text": "Good luck. I mean it.",
+   "opts": [
+    {
+     "t": "\"Thank you, Lourdes. For all of it.\"",
+     "fx": {
+      "unflag": "mia_halyard_credit",
+      "unspon": "halyard",
+      "b": 3
+     }
+    },
+    {
+     "t": "\"It's just business.\"",
+     "fx": {
+      "unflag": "mia_halyard_credit",
+      "unspon": "halyard",
+      "b": -3
+     },
+     "r": "She doesn't answer. She does leave the counter light on."
+    }
+   ]
+  },
+  {
+   "id": "lourdes_ronny",
+   "when": {
+    "seen": "ronny_signed"
+   },
+   "text": "Ronny was at the counter at seven. Before me. Nobody's before me.",
+   "opts": [
+    {
+     "t": "\"Told you he'd outwork us.\"",
+     "fx": {
+      "b": 2,
+      "bk": {
+       "ronny": 3
+      }
+     }
+    },
+    {
+     "t": "\"Don't let him talk you into a raise.\"",
+     "fx": {
+      "b": 1,
+      "bk": {
+       "ronny": 2
+      }
+     },
+     "r": "\"Too late. He talked me into two.\""
+    }
+   ]
+  },
+  {
+   "id": "lourdes_demo",
+   "when": {
+    "impound": true,
+    "noflag": [
+     "mia_heron_restored",
+     "mia_spare_bought"
+    ]
+   },
+   "text": "Heard they're holding your ski. My demo's on the trailer. Slow, but it floats.",
+   "opts": [
+    {
+     "t": "\"I'll take the demo.\"",
+     "fx": {
+      "flag": "mia_lourdes_demo",
+      "edge": {
+       "top": -0.01
+      },
+      "b": 3
+     },
+     "r": "It's on the trailer at Bay 7 by dark. No bill. Lourdes doesn't mention it again."
+    },
+    {
+     "t": "\"I'll figure something out.\"",
+     "fx": {
+      "t": 1
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mia_halyard_dollar"
+   },
+   "x": "A dollar bill in a frame by the register. Lourdes still opens at eight.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "She sold you Halyard for a dollar. She still works the counter. Calls it a loan.",
+     "Your name's on the lease. Hers is still on every tag."
+    ]
+   }
+  },
+  {
+   "when": {
+    "bx": 10
+   },
+   "x": "Crimson hulls where the pegboard was. Rafael bought her out in the spring.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Fourth offer. She signed it at his glass table and kept his pen.",
+     "She sells bait in the Keys now. Says the fish argue less."
+    ]
+   }
+  },
+  {
+   "x": "Halyard's counter, same pegboard, same coffee. Your photo by the register.",
+   "card": {
+    "pic": "marina",
+    "lines": [
+     "Rafael made a fourth offer. She framed it next to the other three.",
+     "She still checks your times every Sunday. With a pen."
+    ]
+   }
+  }
+ ]
+}

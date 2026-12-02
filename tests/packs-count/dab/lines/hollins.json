@@ -1,0 +1,548 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "hollins_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollins_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollins_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollins_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Gets his crate.",
+   "card": {
+    "pic": "diner",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Retires.",
+   "card": {
+    "pic": "diner",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "dab_rig",
+   "leg": "R4",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "diner",
+   "title": "The rig run",
+   "scene": [
+    {
+     "bg": "diner",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Wide shot: A deputy in mirrored glasses at the diner counter, looking out at your trailer in the lot, morning",
+     "cap": "Placeholder: he looks at your trailer too long."
+    },
+    {
+     "bg": "diner",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Medium shot: A deputy in mirrored glasses at the diner counter, looking out at your trailer in the lot, morning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "diner",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Close-up: A deputy in mirrored glasses at the diner counter, looking out at your trailer in the lot, morning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "diner",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Low angle: A deputy in mirrored glasses at the diner counter, looking out at your trailer in the lot, morning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Eat and leave slowly",
+     "fx": {}
+    },
+    {
+     "t": "Leave fast",
+     "fx": {
+      "lheat": 10
+     }
+    },
+    {
+     "t": "Talk to him",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "dab_flashlight",
+   "leg": "R4",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The flashlight",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Wide shot: A flashlight beam moving along trailer numbers in the dark paddock, a deputy behind it",
+     "cap": "Placeholder: Hollins walks the paddock."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Medium shot: A flashlight beam moving along trailer numbers in the dark paddock, a deputy behind it",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Close-up: A flashlight beam moving along trailer numbers in the dark paddock, a deputy behind it",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Low angle: A flashlight beam moving along trailer numbers in the dark paddock, a deputy behind it",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Watch him",
+     "fx": {}
+    },
+    {
+     "t": "Offer him coffee",
+     "fx": {
+      "lheat": -5
+     }
+    },
+    {
+     "t": "Move the hauler",
+     "fx": {
+      "lheat": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "dab_handoff",
+   "k": "teo",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "pier",
+   "title": "The handoff",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Teo on the boardwalk rail under the pier lights, a boat waiting below the pilings",
+     "cap": "Placeholder: the handoff under the pier."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Teo on the boardwalk rail under the pier lights, a boat waiting below the pilings",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Teo on the boardwalk rail under the pier lights, a boat waiting below the pilings",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Teo on the boardwalk rail under the pier lights, a boat waiting below the pilings",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Run it",
+     "fx": {
+      "run": "dab_r_handoff"
+     },
+     "need": {
+      "debt": true
+     }
+    },
+    {
+     "t": "Photograph the bill of lading",
+     "fx": {
+      "flag": "dab_lading"
+     }
+    },
+    {
+     "t": "Tell Hollins",
+     "fx": {
+      "grudge": {
+       "nico": 25
+      }
+     }
+    },
+    {
+     "t": "Walk away",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "hollins_pit",
+   "leg": "R4",
+   "wd": 6,
+   "slot": "m",
+   "at": "paddock",
+   "label": "Hollins at your pit",
+   "when": {
+    "desc": true
+   },
+   "title": "Placeholder: long way from home.",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Wide shot: Hollins at your canopy at dawn, notebook open, looking at your hull",
+     "cap": "Placeholder: long way from home."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Medium shot: Hollins at your canopy at dawn, notebook open, looking at your hull",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Close-up: Hollins at your canopy at dawn, notebook open, looking at your hull",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "hollins",
+       "cold"
+      ]
+     ],
+     "shot": "Low angle: Hollins at your canopy at dawn, notebook open, looking at your hull",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Show the respray receipt",
+     "fx": {}
+    },
+    {
+     "t": "Show Lionel's card",
+     "fx": {}
+    },
+    {
+     "t": "Show the spare",
+     "fx": {}
+    },
+    {
+     "t": "Tell the truth",
+     "fx": {
+      "lheat": -5
+     }
+    }
+   ]
+  }
+ ]
+}

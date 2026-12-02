@@ -1,0 +1,212 @@
+{
+ "site": {
+  "win": [
+   "{me} wins the weekend in {town}, and the paddock takes note",
+   "One weekend, one winner: {me} owns {town}",
+   "{me} wins the weekend in {town} and sits {pos} in the series",
+   "Top of the box: {me} wins in {town}",
+   "{me} wins in {town}, and the rest of the field has homework"
+  ],
+  "pod": [
+   "{me} on the box in {town}: {place} overall",
+   "Podium for {me} at {town}",
+   "{me} {place} in {town}, now {pos} in the standings",
+   "Steady and fast: a podium for {me}"
+  ],
+  "pts": [
+   "{me} banks points with {place} in {town}",
+   "A quiet {place} for {me} in {town}",
+   "{me} rides to {place} and sits {pos} in the series"
+  ],
+  "back": [
+   "{me} finishes {place} in {town}: a weekend to forget",
+   "Hard weekend, hard result: {me} {place} at {town}",
+   "{me} back in {place} at {town}"
+  ],
+  "dnf": [
+   "{me} out in {town}: no finish, no points",
+   "A DNF for {me} in {town}",
+   "{me} fails to finish in {town}"
+  ],
+  "calledout": [
+   "{me} calls out a rival in front of the press in {town}",
+   "Gloves off: {me} names names after {town}"
+  ],
+  "kiss": [
+   "{me} gets a kiss for luck on the pontoon, and the paddock talks",
+   "A kiss for luck for {me}, and the paddock is guessing who"
+  ],
+  "crash": [
+   "Hard crash for {me} in {town}; checked over in the med tent",
+   "{me} goes down hard in {town}"
+  ],
+  "throw": [
+   "{mynum} fades late. Bad luck, or something else?",
+   "Questions in the paddock about the pace of {mynum}",
+   "Slow when it counted: {mynum} in {town}"
+  ],
+  "throwreview": [
+   "Stewards review the last lap of {mynum}: a fine",
+   "{mynum} sat up on the last lap, the stewards say",
+   "Fine for {mynum} after a last-lap review in {town}"
+  ],
+  "run": [
+   "Night run on the water: witnesses describe a {desc}",
+   "Marine patrol chased a ski with no lights: a {desc}"
+  ],
+  "desc": [
+   "Marine patrol is looking for a {desc}",
+   "Seen after dark on the water: a {desc}"
+  ],
+  "heat": [
+   "Patrol boats keep turning up where {mynum} parks the trailer",
+   "Marine patrol asks again about a {desc}"
+  ],
+  "case": [
+   "Sources say investigators are building a file on {mynum}",
+   "Investigators are said to be asking about a {desc}"
+  ],
+  "raid": [
+   "Officers search the race shop of {mynum}",
+   "Raid at a race shop; marine patrol has asked about a {desc}"
+  ],
+  "pinched": [
+   "{mynum} arrested; the paddock waits for news",
+   "A tour rider is in custody. The plate: {mynum}"
+  ]
+ },
+ "town": {
+  "win": [
+   "{me} wins on our water, and the shore goes wild",
+   "{me} wins as {town} packs the shore",
+   "{town} cheers a winner: {me}"
+  ],
+  "pod": [
+   "{me} on the podium as the tour comes to {town}",
+   "{place} for {me} in front of a big {town} crowd"
+  ],
+  "pts": [
+   "{me} {place} in front of the {town} crowd",
+   "Tour week ends in {town}; {me} finishes {place}"
+  ],
+  "back": [
+   "A hard weekend for {me} on our water: {place}",
+   "{town} is tough on {me}, who finishes {place}"
+  ],
+  "dnf": [
+   "No finish for {me} on our water",
+   "{me} fails to finish the {town} race"
+  ],
+  "calledout": [
+   "Words fly in front of the press in {town}",
+   "{me} picks a fight in front of the press, and {town} loves it"
+  ],
+  "kiss": [
+   "A kiss on the start pontoon gets {town} talking",
+   "Love on the pontoon? {me} keeps {town} guessing"
+  ],
+  "crash": [
+   "A hard crash for {me} in the {town} race",
+   "A scare for {me} in {town}, and a visit to the med tent"
+  ],
+  "throw": [
+   "Fans boo a late fade by {mynum}",
+   "A strange last lap from {mynum} leaves the shore asking why"
+  ],
+  "throwreview": [
+   "Stewards fine a tour rider, {mynum}",
+   "Tour stewards review a last lap by {mynum}"
+  ],
+  "run": [
+   "Night ski chase on the water; witnesses saw no lights",
+   "Witnesses report a ski running with no lights: a {desc}"
+  ],
+  "desc": [
+   "Residents asked to report a {desc}",
+   "Police want to hear about a {desc}"
+  ],
+  "heat": [
+   "Patrols out after a night ski was reported on the water",
+   "Extra patrols on the water this week; police mention a {desc}"
+  ],
+  "case": [
+   "Word is investigators are asking about a tour rider, {mynum}",
+   "Questions about {mynum} reach the tour paddock"
+  ],
+  "raid": [
+   "Officers search the race shop of a tour rider, {mynum}",
+   "Search at a race shop; police have asked about a {desc}"
+  ],
+  "pinched": [
+   "Tour rider {mynum} taken into custody",
+   "Tour rider {mynum} arrested; no comment from the tour"
+  ]
+ },
+ "tide": {
+  "win": [
+   "{me} wins in {town}. Every sponsor says they always believed.",
+   "{me} takes the trophy. A downtown tower is already selling the view.",
+   "A win for {me} in {town}. The group chat is unimpressed."
+  ],
+  "pod": [
+   "{me} {place} in {town}. Somewhere an energy drink calls it content.",
+   "Podium for {me}. The influencers are already on the dock."
+  ],
+  "pts": [
+   "{me} {place} in {town}. Solid. Not viral. We still love you.",
+   "{place} for {me}. Not a headline, but we needed one, so here it is."
+  ],
+  "back": [
+   "{me} {place} in {town}. The comment section has thoughts.",
+   "A rough one for {me}. The water did not read the press release."
+  ],
+  "dnf": [
+   "{me} out in {town}. Chin up, and stop reading the comments.",
+   "No finish for {me}. Our crypto sponsor also had a bad weekend."
+  ],
+  "calledout": [
+   "{me} calls out a rival. Finally, a sport with a script.",
+   "{me} said what we were all thinking, live, on purpose."
+  ],
+  "kiss": [
+   "Pontoon kiss! {me} gets one for luck and breaks the internet.",
+   "{me} gets a kiss for luck. Half of Miami asks: who?"
+  ],
+  "crash": [
+   "{me} crashes hard. Thoughts, prayers and a sponsored ice pack.",
+   "A big crash for {me}. Our sponsor's stock dipped in sympathy."
+  ],
+  "throw": [
+   "Sources say {mynum} eased off. The book, as ever, says nothing.",
+   "{mynum} slowed down. Traffic on the causeway, maybe."
+  ],
+  "throwreview": [
+   "Stewards review {mynum}. We review the stewards. Nobody reviews the book.",
+   "A fine for {mynum}. Somewhere a man on a stilt house pours a drink."
+  ],
+  "run": [
+   "A {desc} ran the water with no lights. Bold. Illegal.",
+   "Night riding is illegal. Somebody on a {desc} forgot."
+  ],
+  "desc": [
+   "Look out for a {desc}. Marine patrol is.",
+   "Today's word is description. Today's description: a {desc}."
+  ],
+  "heat": [
+   "Blue lights on the water again, and again near {mynum}.",
+   "Marine patrol had a busy night. Number of the night: {mynum}."
+  ],
+  "case": [
+   "Word is a file in a county office has a number on it: {mynum}.",
+   "Paper is piling up on {mynum}. Paper never forgets."
+  ],
+  "raid": [
+   "Raid on a Miami race shop. Somewhere a crypto fund deletes a post.",
+   "They searched the shop of {mynum}. The coffee survived."
+  ],
+  "pinched": [
+   "{mynum} got arrested. Visiting day is Saturday. We checked.",
+   "Arrested: {mynum}. The comment section is already a jury."
+  ]
+ }
+}

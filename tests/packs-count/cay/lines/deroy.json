@@ -1,0 +1,533 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "deroy_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "deroy_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A photo of the reef line on your shelf.",
+   "card": {
+    "pic": "sound",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "cay_reef",
+   "leg": "R3",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "sound",
+   "title": "The reef line",
+   "scene": [
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Deroy at the console of his boat over the sand flats, pointing at the dark reef seam",
+     "cap": "Placeholder: the reef, or the condo meeting."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Deroy at the console of his boat over the sand flats, pointing at the dark reef seam",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Deroy at the console of his boat over the sand flats, pointing at the dark reef seam",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Deroy at the console of his boat over the sand flats, pointing at the dark reef seam",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Scout: hug the reef",
+     "fx": {
+      "flag": "cay_reefline",
+      "edge": {
+       "turn": 0.005,
+       "until": "R3"
+      }
+     }
+    },
+    {
+     "t": "Scout: run wide",
+     "fx": {
+      "flag": "cay_deep"
+     }
+    },
+    {
+     "t": "The meeting: broker the peace",
+     "fx": {
+      "flag": "cay_peace",
+      "bk": {
+       "verna": 10
+      }
+     }
+    },
+    {
+     "t": "The meeting: side with the family",
+     "fx": {
+      "bk": {
+       "verna": 6
+      },
+      "fol": 1500,
+      "spm": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_sprint",
+   "leg": "R3",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "sound",
+   "title": "North Sound sprint",
+   "scene": [
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ],
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Deroy's boat as the start line over the flats, Nico on his ski alongside, Good Friday afternoon",
+     "cap": "Placeholder: a sprint against Nico."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ],
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Deroy's boat as the start line over the flats, Nico on his ski alongside, Good Friday afternoon",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Deroy's boat as the start line over the flats, Nico on his ski alongside, Good Friday afternoon",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Deroy's boat as the start line over the flats, Nico on his ski alongside, Good Friday afternoon",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "vs": "nico"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_forecast",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "a",
+   "fixed": true,
+   "at": "sevenmile",
+   "title": "The forecast turns",
+   "scene": [
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "deroy",
+       "down"
+      ],
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Deroy squinting north-west from the beach at a dark line of cloud, Marlon beside him",
+     "cap": "Placeholder: the storm is coming."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "deroy",
+       "down"
+      ],
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Deroy squinting north-west from the beach at a dark line of cloud, Marlon beside him",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "deroy",
+       "down"
+      ]
+     ],
+     "shot": "Close-up: Deroy squinting north-west from the beach at a dark line of cloud, Marlon beside him",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "sevenmile",
+     "who": [
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Deroy squinting north-west from the beach at a dark line of cloud, Marlon beside him",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Change the setup",
+     "fx": {}
+    },
+    {
+     "t": "Trust the plan",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "deroy_sunset",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "at": "sound",
+   "label": "The wall at sunset",
+   "title": "Placeholder: where the wall drops.",
+   "scene": [
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Deroy cutting the engine over the drop-off, the water going from aqua to cobalt below",
+     "cap": "Placeholder: where the wall drops."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Deroy cutting the engine over the drop-off, the water going from aqua to cobalt below",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Deroy cutting the engine over the drop-off, the water going from aqua to cobalt below",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "sound",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Deroy cutting the engine over the drop-off, the water going from aqua to cobalt below",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Look",
+     "fx": {
+      "b": 6
+     }
+    }
+   ]
+  }
+ ]
+}

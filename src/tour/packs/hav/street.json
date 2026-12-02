@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hav_st_lighthouse",
+  "at": "channel",
+  "slot": "a",
+  "title": "The lighthouse",
+  "scene": [
+   {
+    "bg": "channel",
+    "who": [["rory", "up"]],
+    "shot": "Rory grins toward the camera beside a small white-and-red replica lighthouse, twice Rory's height, on the rocky shore by the channel, hard afternoon light.",
+    "say": [["rory", "That's the cutest thing I've ever seen. It's got a little door."]]
+   },
+   {
+    "bg": "channel",
+    "who": [["rory", "up"]],
+    "shot": "Rory points down the shoreline at a second small replica lighthouse on the rocks, palms and the stone bridge beyond, afternoon.",
+    "cap": "There's another one down the shore. And another. Rory wants to see them all."
+   }
+  ],
+  "ch": [
+   {"t": "Walk the lighthouses with Rory", "tone": "sweet", "fx": {"pmood": 3, "bk": {"rory": 2}, "en": -5}, "r": "Rory counts six before the heat wins. Rory names the fourth one after Hap."},
+   {"t": "\"It's a lighthouse in a desert.\"", "tone": "funny", "fx": {"pmood": 3}, "r": "Rory: \"Built to scale, too. Somebody measured twice.\""}
+  ]
+ },
+ {
+  "id": "hav_st_bridge",
+  "at": "channel",
+  "slot": ["a", "e"],
+  "title": "Is it real?",
+  "scene": [
+   {
+    "bg": "channel",
+    "who": [],
+    "shot": "A retired couple in matching sun visors photographing the old stone bridge from the channel path, one pointing up at the arches, late afternoon.",
+    "cap": "A couple from somewhere cold is photographing the bridge. \"Is it real?\""
+   }
+  ],
+  "ch": [
+   {"t": "Tell them the story", "tone": "honest", "fx": {"xp": {"charm": 3}, "pmood": 2}, "r": "Bought in '68. Numbered stones, rebuilt on dry land. They dug the channel after."},
+   {"t": "\"It's a very good fake.\"", "tone": "funny", "fx": {"pmood": 2}, "r": "They look so let down that you tell them the truth anyway."}
+  ]
+ },
+ {
+  "id": "hav_st_poker",
+  "at": "channel",
+  "slot": ["m", "a"],
+  "title": "The poker run",
+  "scene": [
+   {
+    "bg": "channel",
+    "who": [],
+    "shot": "Three long unmarked performance boats thunder in a line past the mouth of the channel, spray high, desert mountains behind, bright morning.",
+    "cap": "A poker run: big boats roaring between checkpoints to collect a card at each."
+   },
+   {
+    "bg": "channel",
+    "who": [],
+    "shot": "A man in a captain's hat on a moored boat at the channel's edge fans five playing cards face down toward the camera, grinning, morning.",
+    "cap": "A captain fans his hand. \"Pair of nines. Three hundred gallons to get them.\""
+   }
+  ],
+  "ch": [
+   {"t": "Watch them go", "fx": {"pmood": 5}, "r": "The water shakes against the rocks for a full minute after they pass."},
+   {"t": "\"Fold.\"", "tone": "funny", "fx": {"pmood": 4}, "r": "He laughs, and doesn't."}
+  ]
+ },
+ {
+  "id": "hav_st_heat",
+  "at": "coppercove",
+  "slot": "a",
+  "title": "Noon",
+  "scene": [
+   {
+    "bg": "coppercove",
+    "who": [],
+    "shot": "Racers and crews crowded into the shade of white canopies on the sand paddock at noon, coolers open, the lake glaring white behind.",
+    "cap": "Ninety degrees at noon, in October. The whole paddock lives under four canopies."
+   }
+  ],
+  "ch": [
+   {"t": "Down a bottle of water", "fx": {"en": 5}, "r": "Somebody hands you a second one without a word."},
+   {"t": "Head back out in it", "tone": "bold", "fx": {"en": -5, "xp": {"ride": 2}}, "r": "The handlebars are too hot to hold for the first lap."}
+  ]
+ }
+]

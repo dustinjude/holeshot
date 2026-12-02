@@ -1,0 +1,1045 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "flat": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "down": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "cold": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ]
+  },
+  "1": {
+   "up": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "flat": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "down": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "cold": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ]
+  },
+  "2": {
+   "up": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "flat": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ],
+   "down": [
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk."
+   ],
+   "cold": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ]
+  },
+  "3": {
+   "up": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "flat": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "down": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "cold": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ]
+  },
+  "-1": {
+   "up": [
+    "The buoys moved again.",
+    "Good to see you.",
+    "Say it plainly."
+   ],
+   "flat": [
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "down": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "cold": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "marin_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "marin_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "marin_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "marin_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "marin_arrive",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "m",
+   "at": "bay7",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin wipes grease off a ski hood in the workshop doorway, morning.",
+     "cap": "Marin is already at the shop."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay a while",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Not now",
+     "fx": {}
+    }
+   ],
+   "fixed": true
+  },
+  {
+   "id": "marin_hap",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "m",
+   "at": "dock",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin sits on the dock edge with two coffees, morning.",
+     "cap": "Coffee on the dock."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay a while",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Not now",
+     "fx": {}
+    }
+   ],
+   "fixed": true
+  },
+  {
+   "id": "marin_tools",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "a",
+   "at": "bay7",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin holds up a worn impeller in the workshop, afternoon light.",
+     "cap": "Marin shows you a worn part."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask how it broke",
+     "fx": {
+      "know": 30,
+      "t": 2
+     }
+    },
+    {
+     "t": "Shrug",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marin_deal",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "e",
+   "at": "club",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "club",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin at the end of a long bar under coloured light, a contract on the counter.",
+     "cap": "A couple deal on paper."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sign it",
+     "fx": {
+      "flag": "mia_marin_deal",
+      "hid": 0
+     }
+    },
+    {
+     "t": "Not yet",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marin_told",
+   "leg": "L0",
+   "wd": 3,
+   "slot": "m",
+   "at": "casa",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin on the porch of a pastel house, morning, frowning at a phone.",
+     "cap": "Marin heard about someone else."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell the truth",
+     "fx": {
+      "told": true,
+      "secret": [
+       "told",
+       5
+      ]
+     }
+    },
+    {
+     "t": "Say nothing",
+     "fx": {
+      "leak": "told",
+      "jlall": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "marin_dark",
+   "leg": "L0",
+   "wd": 3,
+   "slot": "a",
+   "at": "bay7",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin sits on an upturned bucket in the workshop, head down, afternoon.",
+     "cap": "The worst day of the season."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "fx": {
+      "b": 5,
+      "flag": "mia_marin_stayed"
+     },
+     "remember": "marin"
+    },
+    {
+     "t": "Go",
+     "fx": {
+      "b": -2
+     }
+    }
+   ],
+   "arc": "dark"
+  },
+  {
+   "id": "marin_fish",
+   "leg": "L0",
+   "wd": 3,
+   "slot": "e",
+   "at": "dock",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin casts a line off the dock at dusk.",
+     "cap": "Nothing biting."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay a while",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Not now",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marin_gesture",
+   "leg": "L0",
+   "wd": 4,
+   "slot": "a",
+   "at": "dock",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin waits at the dock with a restored old ski, afternoon.",
+     "cap": "Marin rebuilt the old ski for you."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay a while",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Not now",
+     "fx": {}
+    }
+   ],
+   "arc": "gesture"
+  },
+  {
+   "id": "marin_night",
+   "leg": "L0",
+   "wd": 4,
+   "slot": "n",
+   "at": "club",
+   "limit": "night",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "club",
+     "who": [
+      [
+       "marin",
+       "up"
+      ]
+     ],
+     "shot": "Marin laughing at a corner table in a low club at night.",
+     "cap": "Last song."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Walk Marin home",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "marin",
+         "up"
+        ]
+       ],
+       "cap": "Close."
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true,
+       "cap": "The door."
+      },
+      {
+       "kind": "black",
+       "cap": "Morning comes."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "marin",
+         "flat"
+        ]
+       ],
+       "cap": "Two coffees on the porch."
+      }
+     ]
+    },
+    {
+     "t": "Call it a night",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marin_bye",
+   "leg": "L0",
+   "wd": 5,
+   "slot": "m",
+   "at": "casa",
+   "label": "Marin",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin hands over a paper bag of pastries on the porch, morning.",
+     "cap": "For the plane.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_marin_stayed"
+       },
+       "cap": "For the plane. And for staying."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay a while",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Not now",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marin_visit",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "e",
+   "at": "kel:cafe",
+   "label": "Marin flew in",
+   "scene": [
+    {
+     "bg": "kel:cafe",
+     "who": [
+      [
+       "marin",
+       "up"
+      ]
+     ],
+     "shot": "Marin at a harbour cafe table in the evening, a bag at the feet.",
+     "cap": "Marin flew in."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Dinner",
+     "fx": {
+      "sp": 2
+     }
+    },
+    {
+     "t": "Early night",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "marin_d_stilts",
+   "plan": "stilts",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marin",
+       "up"
+      ]
+     ],
+     "shot": "Marin steers a small boat toward stilt houses at sunset.",
+     "cap": "Engines off."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay out late",
+     "fx": {
+      "sp": 4
+     }
+    },
+    {
+     "t": "Head back",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marin_d_colada",
+   "plan": "colada",
+   "scene": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marin",
+       "up"
+      ]
+     ],
+     "shot": "Marin holds two small coffees on a porch, morning.",
+     "cap": "Coffee first."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Walk",
+     "fx": {
+      "sp": 2
+     }
+    },
+    {
+     "t": "Sit",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "marin_d_sandbar",
+   "plan": "sandbar",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "marin",
+       "up"
+      ]
+     ],
+     "shot": "Marin waves from a raft of boats on a sandbar, afternoon.",
+     "cap": "The whole bay is here."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Swim",
+     "fx": {
+      "sp": 3
+     }
+    },
+    {
+     "t": "Watch",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "marin_call_r1",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "when": {
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "marin",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "marin",
+       "Tell me everything about the race."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell it all",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Call you tomorrow",
+     "fx": {
+      "promise": "call_after"
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "marin_t_miss",
+   "text": "The shop is quiet without you.",
+   "opts": [
+    {
+     "t": "Same here",
+     "fx": {
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "marin_home_ideal",
+    "scene": [
+     {
+      "bg": "casa",
+      "who": [
+       [
+        "marin",
+        "up"
+       ]
+      ],
+      "shot": "Marin on the porch at dusk, arms open.",
+      "cap": "Home."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Hug",
+      "fx": {
+       "b": 2
+      }
+     },
+     {
+      "t": "Wave",
+      "fx": {}
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "marin_home_strange",
+    "scene": [
+     {
+      "bg": "casa",
+      "who": [
+       [
+        "marin",
+        "up"
+       ]
+      ],
+      "shot": "Marin on the porch at dusk, arms open.",
+      "cap": "Home."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Hug",
+      "fx": {
+       "b": 2
+      }
+     },
+     {
+      "t": "Wave",
+      "fx": {}
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "marin_home_doubt",
+    "scene": [
+     {
+      "bg": "casa",
+      "who": [
+       [
+        "marin",
+        "up"
+       ]
+      ],
+      "shot": "Marin on the porch at dusk, arms open.",
+      "cap": "Home."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Hug",
+      "fx": {
+       "b": 2
+      }
+     },
+     {
+      "t": "Wave",
+      "fx": {}
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "marin_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "marin",
+       "up"
+      ]
+     ],
+     "cap": "Two coffees. The bay is flat."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "marin_leak_confront",
+    "scene": [
+     {
+      "bg": "casa",
+      "who": [
+       [
+        "marin",
+        "cold"
+       ]
+      ],
+      "shot": "Marin in a hotel lobby, phone held up toward the camera.",
+      "say": [
+       [
+        "marin",
+        "Explain this."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Confess",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "Lie",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -5
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "casa",
+    "who": [
+     [
+      "marin",
+      "down"
+     ]
+    ],
+    "shot": "Marin sits on the arm of a lobby chair, looking away.",
+    "cap": "A long silence."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marin",
+       "flat"
+      ]
+     ],
+     "shot": "Marin nods once in the lobby, unconvinced.",
+     "cap": "For now."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "casa",
+     "who": [
+      [
+       "marin",
+       "cold"
+      ]
+     ],
+     "shot": "Marin turns away toward the lifts.",
+     "cap": "Marin walks."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "casa",
+    "who": [
+     [
+      "marin",
+      "down"
+     ]
+    ],
+    "shot": "Marin rubs the bridge of the nose in the lobby.",
+    "cap": "A moment. Fine."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "casa",
+    "who": [
+     [
+      "marin",
+      "cold"
+     ]
+    ],
+    "shot": "An empty lobby chair, a cup left on the table.",
+    "cap": "Gone."
+   }
+  ]
+ },
+ "ult": []
+}

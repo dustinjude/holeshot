@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Holeshot</title>
-<meta name="description" content="Jet ski closed-course racing from behind your ski.">
+<title>Holeshot: Plate One</title>
+<meta name="description" content="One racer's season on a world tour of ski racing: race weeks in real towns, home in Miami, and closed-course racing from behind your ski.">
 <meta name="theme-color" content="#06202a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -106,7 +106,7 @@
   <p class="fine" id="setup">Dustin &middot; Sea-Doo 325 &middot; Lake Havasu</p>
   <button class="go" id="go" type="button">Start race</button>
   <button class="alt" id="quit" type="button" hidden>Abandon tour</button>
-  <button class="alt" id="toCity" type="button">Back to the city</button>
+  <button class="alt" id="toCity" type="button">Back to the tour</button>
 </section>
 
 <section class="plate" id="result" hidden>
@@ -136,19 +136,19 @@
   <button class="alt" id="toSetup" type="button">Back to setup</button>
 </section>
 
-<!-- Side Hustle City, the main game. It sits over the race in a shadow root, so its styles and the race's cannot meet. -->
-<div id="city" hidden></div>
-<template id="cityT"><style>
-/*@citycss*/
+<!-- Plate One, the story. It sits over the race in a shadow root, so its styles and the race's cannot meet. -->
+<div id="tour" hidden></div>
+<template id="tourT"><style>
+/*@tourcss*/
 </style>
-<!--@city-->
+<!--@tour-->
 </template>
 
 <!-- three.js r128 and its glTF loader are kept in js/ so the installed app works with no connection -->
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/game.js"></script>
-<script src="js/city.js"></script>
+<script src="js/tour.js"></script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:') window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>

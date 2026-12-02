@@ -1,0 +1,294 @@
+{
+ "cody": {
+  "n": "Cody",
+  "full": "Cody Pruett",
+  "age": 30,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "thrill",
+  "role": "A local stock-class beach racer with no sponsor.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Sun-bleached mullet, freckled sunburnt white skin, a big grin",
+  "wear": {
+   "usual": "a sponsor-free jersey with homemade numbers, cut-off shorts, a tire-shop cap with no logo"
+  },
+  "sched": [
+   [
+    "paddock",
+    6,
+    9,
+    {}
+   ],
+   [
+    "paddock",
+    13,
+    18,
+    {}
+   ],
+   [
+    "fishcamp",
+    18,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "walt": 2,
+   "jordan": 1,
+   "dee": 1
+  },
+  "guest": {
+   "name": "CODY",
+   "num": 77,
+   "hull": "#d7263d",
+   "trim": "#f4f1ea",
+   "launch": 1.05,
+   "corner": 1,
+   "chopR": 1
+  }
+ },
+ "walt": {
+  "n": "Walt",
+  "full": "Walt Kimbrough",
+  "age": 64,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "Owns the Sandpiper Court; its seawall fell in old storms.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Heavy, deeply tanned white skin, a white crew cut, reading glasses on his forehead",
+  "wear": {
+   "usual": "a faded aloha shirt, khaki shorts, a cane with a rubber foot"
+  },
+  "sched": [
+   [
+    "fishcamp",
+    17,
+    19,
+    {
+     "wd": [
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "seawall",
+    6,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "cody": 2,
+   "jordan": 1,
+   "quinn": 2
+  }
+ },
+ "jordan": {
+  "n": "Jordan",
+  "full": "Jordan Greer",
+  "age": 33,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "rom": 1,
+  "town": "heart",
+  "dz": "proud",
+  "style": "volatile",
+  "tones": {
+   "love": [
+    "honest",
+    "bold"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "role": "A lieutenant of the invented beach patrol.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": {
+   "w": "deeply tanned skin, sun-bleached hair in a knot, zinc on the nose, very blue eyes",
+   "m": "deeply tanned skin, sun-bleached hair cropped short, zinc on the nose, very blue eyes"
+  },
+  "wear": {
+   "usual": "a red patrol jacket without insignia over a red rash guard and board shorts, a whistle on a cord, a rescue tube over the shoulder"
+  },
+  "sched": [
+   [
+    "fishcamp",
+    18,
+    23,
+    {
+     "wd": [
+      1,
+      3,
+      6
+     ]
+    }
+   ],
+   [
+    "paddock",
+    8,
+    18,
+    {}
+   ]
+  ],
+  "ties": {
+   "hollins": 3,
+   "cody": 1,
+   "walt": 1,
+   "nico": 1
+  }
+ },
+ "hollins": {
+  "n": "Hollins",
+  "full": "Ray Hollins",
+  "age": 52,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "An invented county deputy who eats at the I-95 diner and reads trailer numbers.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Heavy-set, sunburnt white skin, a grey crew cut, a toothpick",
+  "wear": {
+   "usual": "a tan uniform shirt without patches, mirrored sunglasses"
+  },
+  "sched": [
+   [
+    "paddock",
+    7,
+    9,
+    {
+     "wd": [
+      6
+     ],
+     "when": {
+      "bars": 1
+     }
+    }
+   ],
+   [
+    "paddock",
+    21,
+    23,
+    {
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "diner",
+    6,
+    9,
+    {}
+   ]
+  ],
+  "ties": {
+   "jordan": 3
+  }
+ },
+ "dee": {
+  "n": "Dee",
+  "full": "Dee Castellano",
+  "age": 50,
+  "g": "she",
+  "rom": 0,
+  "town": "helper",
+  "dz": "proud",
+  "role": "The race director.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Wiry, olive skin, grey-streaked black hair under a cap, reading glasses on a cord",
+  "wear": {
+   "usual": "a headset around the neck, a windbreaker with blank panels, a clipboard"
+  },
+  "sched": [
+   [
+    "meeting",
+    8,
+    9,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "paddock",
+    6,
+    20,
+    {}
+   ]
+  ],
+  "ties": {
+   "jordan": 2,
+   "cody": 1
+  }
+ }
+}

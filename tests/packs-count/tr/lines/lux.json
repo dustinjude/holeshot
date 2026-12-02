@@ -1,0 +1,979 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "lux_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lux_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lux_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lux_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ]
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "inearcable",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "inearcable",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "inearcable",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "inearcable",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "lux_yacht",
+   "k": "lux",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "e",
+   "in": "vos_party",
+   "scene": [
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the marina, frame 1 of lux yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the marina, frame 2 of lux yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the marina, frame 3 of lux yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the marina, frame 4 of lux yacht.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "lux_hook"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "fol": 2000
+     }
+    }
+   ]
+  },
+  {
+   "id": "lux_olbia",
+   "k": "lux",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "e",
+   "in": "olb_party",
+   "when": {
+    "flag": "lux_follow"
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 1 of lux olbia.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 2 of lux olbia.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 3 of lux olbia.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 4 of lux olbia.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "secret": [
+       "*",
+       30,
+       "love"
+      ]
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "lux",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "flag": "lux_hook"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lux_show",
+   "k": "lux",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "at": "mia:floodgate",
+   "when": {
+    "flag": "lux_open_yes"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the floodgate, frame 1 of lux show.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the floodgate, frame 2 of lux show.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the floodgate, frame 3 of lux show.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the floodgate, frame 4 of lux show.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lux_post",
+   "k": "lux",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "m",
+   "ev": "am",
+   "arc": "dark",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "lux",
+       "cold"
+      ]
+     ],
+     "shot": "Lux at the paddock, frame 1 of lux post.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "lux",
+       "cold"
+      ]
+     ],
+     "shot": "Lux at the paddock, frame 2 of lux post.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "lux",
+       "cold"
+      ]
+     ],
+     "shot": "Lux at the paddock, frame 3 of lux post.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "lux",
+       "cold"
+      ]
+     ],
+     "shot": "Lux at the paddock, frame 4 of lux post.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lux_credit",
+   "k": "lux",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "at": "mia:floodgate",
+   "when": {
+    "flag": "lux_hook"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ],
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Lux and Yoyi at the floodgate, frame 1 of lux credit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ],
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Lux and Yoyi at the floodgate, frame 2 of lux credit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ],
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Lux and Yoyi at the floodgate, frame 3 of lux credit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:floodgate",
+     "who": [
+      [
+       "lux",
+       "up"
+      ],
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Lux and Yoyi at the floodgate, frame 4 of lux credit.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "lux_credit_yoyi"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lux_stage",
+   "k": "lux",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 6,
+   "slot": "n",
+   "at": "@party",
+   "arc": "gesture",
+   "limit": "night",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 1 of lux stage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 2 of lux stage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 3 of lux stage.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Lux at the party, frame 4 of lux stage.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 10
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "lux",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "inearcable",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "lux",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "lux_slot",
+   "k": "lux",
+   "leg": "R7",
+   "wd": 2,
+   "slot": "e",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "lux",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "lux_open_yes"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "lux_open_no"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "lux_follow",
+   "k": "lux",
+   "text": "Placeholder text.",
+   "leg": "L7",
+   "opts": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "lux_follow"
+     }
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "lux_leak",
+    "k": "lux",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "niceplace",
+      "who": [
+       [
+        "lux",
+        "cold"
+       ]
+      ],
+      "shot": "Lux at the suite balcony, frame 1 of lux leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "niceplace",
+      "who": [
+       [
+        "lux",
+        "cold"
+       ]
+      ],
+      "shot": "Lux at the suite balcony, frame 2 of lux leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "niceplace",
+      "who": [
+       [
+        "lux",
+        "cold"
+       ]
+      ],
+      "shot": "Lux at the suite balcony, frame 3 of lux leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "niceplace",
+      "who": [
+       [
+        "lux",
+        "cold"
+       ]
+      ],
+      "shot": "Lux at the suite balcony, frame 4 of lux leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "lux",
+      "down"
+     ]
+    ],
+    "shot": "Lux at the suite balcony, frame 1 of lux leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "niceplace",
+     "who": [
+      [
+       "lux",
+       "flat"
+      ]
+     ],
+     "shot": "Lux at the suite balcony, frame 1 of lux leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "niceplace",
+     "who": [
+      [
+       "lux",
+       "cold"
+      ]
+     ],
+     "shot": "Lux at the suite balcony, frame 1 of lux leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "lux",
+      "down"
+     ]
+    ],
+    "shot": "Lux at the suite balcony, frame 1 of lux leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "niceplace",
+    "who": [
+     [
+      "lux",
+      "cold"
+     ]
+    ],
+    "shot": "Lux at the suite balcony, frame 1 of lux leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "lux",
+     "up"
+    ]
+   ],
+   "shot": "Lux at the enddock, night, frame 1 of lux dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ]
+}

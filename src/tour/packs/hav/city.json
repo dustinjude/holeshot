@@ -1,0 +1,348 @@
+{
+ "c": "hav",
+ "n": "Lake Havasu",
+ "country": "USA",
+ "accent": "#c56a2d",
+ "trophy": "The Desert Crown",
+ "world": "Present-day Lake Havasu City, Arizona: deep-blue water between brown and red desert mountains, an old stone bridge brought from London and rebuilt over a channel, small replica lighthouses along the shore, a hard white noon, long gold evenings, pits packed with trailers and canopies, a mussel-inspection line of trailers in the sun.",
+ "allow": [
+  "Lake Havasu City",
+  "Lake Havasu",
+  "Havasu",
+  "Arizona",
+  "the Colorado River",
+  "Colorado",
+  "the London Bridge",
+  "London Bridge",
+  "London",
+  "the Bridgewater Channel",
+  "Bridgewater",
+  "the Island",
+  "Phoenix",
+  "Tucson",
+  "California",
+  "Nevada",
+  "Mexico",
+  "Minnesota",
+  "Duluth",
+  "Lake Superior",
+  "Parker",
+  "Needles",
+  "Yuma",
+  "Norway",
+  "Norwegian",
+  "Joanie",
+  "Doha",
+  "Pattaya",
+  "Cayman",
+  "Olbia",
+  "Győr",
+  "Toba"
+ ],
+ "deny": [
+  "Crazy Horse",
+  "Red Rock Waterside",
+  "Nautical Inn",
+  "IJSBA",
+  "Havasu Landing",
+  "Desert Storm",
+  "Copper Canyon",
+  "English Village",
+  "McCulloch",
+  "Lighthouse Club"
+ ],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "channel"
+ ],
+ "places": {
+  "coppercove": {
+   "n": "Copper Cove",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach",
+    "stay"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "venue": true,
+   "lodge": "hauler",
+   "p": "Rows of race trailers and white canopies on pale sand, the course's orange buoys on deep-blue water, red desert mountains behind under a hard sky.",
+   "pn": "Canopy work lights strung across the sand paddock, generators glowing, the old stone bridge lit gold far to the north over black water.",
+   "acts": [
+    "hav_a_practice",
+    "hav_a_shade"
+   ]
+  },
+  "channel": {
+   "n": "the bridge and the channel",
+   "kind": "party",
+   "roles": [
+    "party",
+    "bar"
+   ],
+   "o": [
+    10,
+    27
+   ],
+   "p": "An old grey stone bridge of five arches over a narrow channel lined with palms, small boats idling under it, desert light on the water.",
+   "pn": "The stone bridge floodlit gold over the channel, a lit stage on a barge beneath it, boats packed rail to rail with their lights on.",
+   "acts": [
+    "hav_a_channel",
+    "hav_a_patio"
+   ]
+  },
+  "decon": {
+   "n": "the decon line",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "p": "A long line of boat trailers waiting in white sun on asphalt, a steaming hot-water wash bay under a steel awning, orange cones, a mountain behind.",
+   "pn": "Floodlights over an empty wash bay on asphalt at night, a coiled hose steaming, one trailer parked under the lights.",
+   "acts": [
+    "hav_a_wash"
+   ]
+  },
+  "rvpark": {
+   "n": "Earl's RV",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    7,
+    22
+   ],
+   "p": "A cream-and-copper vintage RV under a palo verde tree in a gravel park, a folding table and chairs, an old stand-up ski on a stand.",
+   "pn": "A string of warm bulbs along an RV awning in a gravel park at night, a folding table set for four, a small radio on the step.",
+   "acts": [
+    "hav_a_potluck",
+    "hav_a_tinker"
+   ]
+  },
+  "guideboat": {
+   "n": "Dutch's boat",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    5,
+    14
+   ],
+   "dim": 1,
+   "p": "A dented aluminium fishing boat drifting on glassy blue water at dawn, rods racked upright, red mountains mirrored perfectly in the lake.",
+   "acts": [
+    "hav_a_fish"
+   ]
+  },
+  "enddock": {
+   "n": "the end of the dock",
+   "kind": "beach",
+   "roles": [
+    "beach"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A long weathered wooden dock running far out into deep-blue water, a single bench at the very end, desert mountains across the lake.",
+   "pn": "A long wooden dock under one lamp at its far end, the lake black around it, a gold glow from the distant bridge.",
+   "acts": [
+    "hav_a_bench"
+   ]
+  }
+ },
+ "ev": {
+  "coppercove": {
+   "race": "Finals weekend: flags with no logos snapping over the paddock, a packed grandstand of canopies, the course on wind-ruffled blue water."
+  },
+  "channel": {
+   "show": "The freestyle stage lit on its barge under the bridge, the channel packed with boats, coloured light on the water."
+  }
+ },
+ "acts": [
+  {
+   "id": "hav_a_practice",
+   "at": "coppercove",
+   "label": "Practice laps on the lake",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "hav_a_shade",
+   "at": "coppercove",
+   "label": "Sit out the noon under the canopy",
+   "slot": [
+    "a"
+   ],
+   "cost": 0,
+   "en": 8
+  },
+  {
+   "id": "hav_a_channel",
+   "at": "channel",
+   "label": "Walk the channel under the bridge",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "hav_a_patio",
+   "at": "channel",
+   "label": "Fish tacos on a patio by the bridge",
+   "slot": [
+    "e"
+   ],
+   "cost": 35,
+   "en": 15
+  },
+  {
+   "id": "hav_a_wash",
+   "at": "decon",
+   "label": "Run the ski through the hot-water bay",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -5,
+   "fx": {
+    "bk": {
+     "maribel": 2
+    }
+   }
+  },
+  {
+   "id": "hav_a_potluck",
+   "at": "rvpark",
+   "label": "The RV park potluck",
+   "slot": [
+    "e"
+   ],
+   "cost": 10,
+   "en": 15,
+   "fx": {
+    "bk": {
+     "earl": 2
+    }
+   }
+  },
+  {
+   "id": "hav_a_tinker",
+   "at": "rvpark",
+   "label": "Hand Earl wrenches for an hour",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -10,
+   "xp": {
+    "wrench": 8
+   },
+   "fx": {
+    "bk": {
+     "earl": 3
+    }
+   }
+  },
+  {
+   "id": "hav_a_fish",
+   "at": "guideboat",
+   "label": "Fish the glass with Dutch",
+   "slot": [
+    "m"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "bk": {
+     "dutch": 3
+    }
+   }
+  },
+  {
+   "id": "hav_a_bench",
+   "at": "enddock",
+   "label": "Sit on the bench at the end of the dock",
+   "slot": [
+    "a",
+    "e"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 4
+   }
+  }
+ ],
+ "dates": {
+  "hav_lights": {
+   "label": "Dusk along the lighthouses, dinner by the bridge",
+   "at": "channel",
+   "slot": "e",
+   "cost": 70,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} wins the last weekend of the year at {town}.",
+   "{town}: {me} takes the last weekend of the year.",
+   "{town}: {me} has the last word of the season."
+  ],
+  "pod": [
+   "A podium for {me} at {town} to close the year.",
+   "{me} on the box at {town}.",
+   "{town}: {me} ends the season on the podium."
+  ],
+  "pts": [
+   "{me} scores at {town}.",
+   "{place} at {town} for {me}.",
+   "{me} closes the season with points at {town}."
+  ],
+  "back": [
+   "{town} is hard on {me}.",
+   "A long last weekend for {me} at {town}.",
+   "{me} finishes {place} at {town}."
+  ],
+  "dnf": [
+   "{me} out at {town}.",
+   "The season ends early for {me} at {town}.",
+   "No finish for {me} on the last weekend."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "ma'am"
+  ],
+  "check": true
+ }
+}

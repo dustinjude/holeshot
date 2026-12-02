@@ -1,0 +1,20 @@
+[
+ {
+  "id": "tr_wake_r1",
+  "leg": "R1",
+  "ev": "post",
+  "scene": [
+   {
+    "bg": "crewmotel",
+    "who": [
+     [
+      "cruz",
+      "flat"
+     ]
+    ],
+    "shot": "Cruz talks to a small camera in a motel room at night.",
+    "cap": "Cruz looks into the camera and shrugs."
+   }
+  ]
+ }
+]

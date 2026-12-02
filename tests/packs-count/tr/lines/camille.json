@@ -1,0 +1,1439 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "camille_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ]
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "camille_meet",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R1",
+   "wd": 5,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the meeting tent, frame 1 of camille meet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the meeting tent, frame 2 of camille meet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the meeting tent, frame 3 of camille meet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the meeting tent, frame 4 of camille meet.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "sp": 4
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "sp": -3
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "respect": {
+       "camille": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "camille_pools",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "e",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ],
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Camille and Nour at the paddock, frame 1 of camille pools.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ],
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Camille and Nour at the paddock, frame 2 of camille pools.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ],
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Camille and Nour at the paddock, frame 3 of camille pools.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ],
+      [
+       "nour",
+       "flat"
+      ]
+     ],
+     "shot": "Camille and Nour at the paddock, frame 4 of camille pools.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "grudge": {
+       "camille": 4
+      }
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "spm": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "camille_pump",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": 2,
+   "slot": "n",
+   "at": "@pits",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 1 of camille pump.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 2 of camille pump.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 3 of camille pump.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 4 of camille pump.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ],
+   "fixed": true
+  },
+  {
+   "id": "camille_camp",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "in": "cay_res",
+   "scene": [
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the beach, frame 1 of camille camp.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "ahead": "camille"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the beach, frame 2 of camille camp.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "respect": {
+       "camille": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "camille_back",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R4",
+   "wd": 3,
+   "slot": "m",
+   "ev": "am",
+   "scene": [
+    {
+     "bg": "hauler",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the hauler, frame 1 of camille back.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "hauler",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the hauler, frame 2 of camille back.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "hauler",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the hauler, frame 3 of camille back.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "hauler",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the hauler, frame 4 of camille back.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "camille_back_kept"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "camille_back_helped"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "camille_back_sold"
+     }
+    }
+   ]
+  },
+  {
+   "id": "camille_home",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 1,
+   "slot": "e",
+   "in": "olb_corso",
+   "scene": [
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the bar, frame 1 of camille home.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@bar",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the bar, frame 2 of camille home.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_teamorders",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 5,
+   "slot": "e",
+   "in": "olb_party",
+   "when": {
+    "flag": "tr_northwake"
+   },
+   "scene": [
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "marisa",
+       "cold"
+      ]
+     ],
+     "shot": "Camille and Marisa at the party, frame 1 of camille teamorders.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "marisa",
+       "cold"
+      ]
+     ],
+     "shot": "Camille and Marisa at the party, frame 2 of camille teamorders.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "marisa",
+       "cold"
+      ]
+     ],
+     "shot": "Camille and Marisa at the party, frame 3 of camille teamorders.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "marisa",
+       "cold"
+      ]
+     ],
+     "shot": "Camille and Marisa at the party, frame 4 of camille teamorders.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_412",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 6,
+   "slot": "n",
+   "at": "hallway",
+   "limit": "kiss",
+   "when": {
+    "adr": true
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "hallway",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille at the hotel hallway, frame 1 of camille 412.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "hallway",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille at the hotel hallway, frame 2 of camille 412.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "hallway",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille at the hotel hallway, frame 3 of camille 412.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "hallway",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille at the hotel hallway, frame 4 of camille 412.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 20,
+      "flag": "camille_412",
+      "hid": 1,
+      "secret": [
+       "*",
+       35,
+       "love"
+      ]
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "camille",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_412b",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "at": "hallway",
+   "limit": "night",
+   "when": {
+    "flag": "camille_412"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "hallway",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the hotel hallway, frame 1 of camille 412b.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "camille",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "teamcap",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "camille",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_flat",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "a",
+   "at": "@eat",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@eat",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the food stall, frame 1 of camille flat.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@eat",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the food stall, frame 2 of camille flat.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@eat",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the food stall, frame 3 of camille flat.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@eat",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the food stall, frame 4 of camille flat.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_medtent",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "a",
+   "in": "tob_tear",
+   "arc": "dark",
+   "scene": [
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the med tent, frame 1 of camille medtent.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "flag": "camille_back_sold"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "medtent",
+     "who": [
+      [
+       "camille",
+       "down"
+      ]
+     ],
+     "shot": "Camille at the med tent, frame 2 of camille medtent.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_table",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 3,
+   "slot": "e",
+   "at": "mia:casa",
+   "when": {
+    "flag": "mia_inv_camille"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Camille and Chela at the casa, frame 1 of camille table.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Camille and Chela at the casa, frame 2 of camille table.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Camille and Chela at the casa, frame 3 of camille table.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Camille and Chela at the casa, frame 4 of camille table.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": 8,
+      "flag": "mia_chela_camille"
+     }
+    }
+   ]
+  },
+  {
+   "id": "camille_orders",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "flag": "tr_northwake"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_title",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 6,
+   "slot": "n",
+   "at": "@pits",
+   "arc": "gesture",
+   "limit": "kiss",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 1 of camille title.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 2 of camille title.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 3 of camille title.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 4 of camille title.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "flag": "camille_public",
+      "fol": 5000
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "camille",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "camille_gesture",
+   "k": "camille",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "in": "hav_res",
+   "when": {
+    "respect": {
+     "camille": 60
+    }
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 1 of camille gesture.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "camille",
+       "up"
+      ]
+     ],
+     "shot": "Camille at the paddock, frame 2 of camille gesture.",
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "camille_leak",
+    "k": "camille",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "camille",
+        "cold"
+       ]
+      ],
+      "shot": "Camille at the team hotel, frame 1 of camille leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "camille",
+        "cold"
+       ]
+      ],
+      "shot": "Camille at the team hotel, frame 2 of camille leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "camille",
+        "cold"
+       ]
+      ],
+      "shot": "Camille at the team hotel, frame 3 of camille leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "camille",
+        "cold"
+       ]
+      ],
+      "shot": "Camille at the team hotel, frame 4 of camille leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "down"
+     ]
+    ],
+    "shot": "Camille at the team hotel, frame 1 of camille leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille at the team hotel, frame 1 of camille leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "camille",
+       "cold"
+      ]
+     ],
+     "shot": "Camille at the team hotel, frame 1 of camille leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "down"
+     ]
+    ],
+    "shot": "Camille at the team hotel, frame 1 of camille leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "camille",
+      "cold"
+     ]
+    ],
+    "shot": "Camille at the team hotel, frame 1 of camille leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "camille",
+     "up"
+    ]
+   ],
+   "shot": "Camille at the enddock, night, frame 1 of camille dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ]
+}

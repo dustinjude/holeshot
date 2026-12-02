@@ -1,0 +1,136 @@
+[
+ {
+  "id": "olb_st_shells",
+  "at": "cove",
+  "scene": [
+   {
+    "bg": "cove",
+    "who": [],
+    "shot": "Wide shot: Perfect shells in the clear shallows of the granite cove",
+    "cap": "Placeholder: perfect shells."
+   },
+   {
+    "bg": "cove",
+    "who": [],
+    "shot": "Medium shot: Perfect shells in the clear shallows of the granite cove",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Take some",
+    "fx": {
+     "flag": "olb_shells"
+    }
+   },
+   {
+    "t": "Leave them",
+    "fx": {}
+   }
+  ]
+ },
+ {
+  "id": "olb_st_ferry",
+  "at": "piers",
+  "scene": [
+   {
+    "bg": "piers",
+    "who": [
+     [
+      "efisio",
+      "cold"
+     ]
+    ],
+    "shot": "Wide shot: A ferry's wake rolling through the mussel floats, Efisio shouting at it",
+    "cap": "Placeholder: a full minute of swearing."
+   },
+   {
+    "bg": "piers",
+    "who": [
+     [
+      "efisio",
+      "cold"
+     ]
+    ],
+    "shot": "Medium shot: A ferry's wake rolling through the mussel floats, Efisio shouting at it",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Help re-tie the lines",
+    "fx": {
+     "bk": {
+      "efisio": 3
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "olb_st_cork",
+  "at": "corso",
+  "scene": [
+   {
+    "bg": "corso",
+    "who": [
+     [
+      "marta",
+      "up"
+     ]
+    ],
+    "shot": "Wide shot: Marta at a long lunch table under cork oaks, an aunt serving",
+    "cap": "Placeholder: lunch at her aunt's."
+   },
+   {
+    "bg": "corso",
+    "who": [
+     [
+      "marta",
+      "up"
+     ]
+    ],
+    "shot": "Medium shot: Marta at a long lunch table under cork oaks, an aunt serving",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Go",
+    "fx": {
+     "bk": {
+      "marta": 4
+     },
+     "en": 15
+    }
+   }
+  ]
+ },
+ {
+  "id": "olb_st_wind",
+  "at": "quay",
+  "slot": "n",
+  "scene": [
+   {
+    "bg": "quay",
+    "who": [],
+    "shot": "Wide shot: Shutters rattling on a dark street at three in the morning",
+    "cap": "Placeholder: the maestrale at 3 a.m."
+   },
+   {
+    "bg": "quay",
+    "who": [],
+    "shot": "Medium shot: Shutters rattling on a dark street at three in the morning",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Sleep anyway",
+    "fx": {
+     "en": -5
+    }
+   }
+  ]
+ }
+]

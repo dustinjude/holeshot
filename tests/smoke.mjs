@@ -1,7 +1,8 @@
 // Plays the racing in a phone-sized headless Chrome and checks that it works: a whole race (every lap counted, the place
 // on the result plate, ten rows on the board, no rescue), pausing when the page is hidden and resuming, a drag run, a tour
-// weekend of two motos, that every ski is painted and every rider rigged, and that nothing scrolls sideways. Any page error
-// fails it. Races are driven with the test hooks (window.__hs.run), so slow software-rendered frames cannot decide the
+// weekend of two motos, that free play's course picker shows no pro course, a pro moto through window.HS (twelve rows on the
+// board, /12 in the timing strip), that every ski is painted and every rider rigged, and that nothing scrolls sideways. Any
+// page error fails it. Free play is reached as the tour's "Free play" button reaches it (CITY.leave). Races are driven with the test hooks (window.__hs.run), so slow software-rendered frames cannot decide the
 // result; only the pause check waits for real frames. Screenshots go to tests/out/.
 //   npm install && npx playwright install chromium   (once)
 //   npm test
@@ -76,6 +77,14 @@ try {
     check(s.mode === 'idle', 'the setup screen is not up: mode ' + s.mode);
     await page.screenshot({path: join(OUT, 'setup.png')});
     check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'the setup screen scrolls sideways');
+    // free play's course picker: the eleven courses it always had, and none of the pro tour's
+    await click('tabS');
+    const pick = await page.evaluate(() => [...document.querySelectorAll('#list .opt.site')].map(b => b.firstChild.nextSibling.firstChild.textContent));
+    log('courses', pick.length, pick.join(', '));
+    check(pick.length === 11, 'free play\'s picker shows ' + pick.length + ' courses, not 11');
+    check(!pick.some(n => /Doha|Olbia|Győr|Jomtien|Toba|The Basin|St\. Petersburg/.test(n)), 'free play\'s picker shows a pro course: ' + pick.join(', '));
+    await page.screenshot({path: join(OUT, 'picker.png')});
+    await click('tabR');
   });
 
   await step('race', async () => {
@@ -165,16 +174,52 @@ try {
     await page.screenshot({path: join(OUT, 'weekend.png')});
   });
 
+  // A pro moto, opened as the story opens it: the field of twelve at the season's first stop, the result plate left up.
+  await step('pro moto', async () => {
+    await page.evaluate(() => {
+      const t = document.getElementById('tour'); if (t) t.hidden = true;
+      window.__pro = {motos: 0, exits: 0};
+      window.HS.city(true, {pro: true, prefix: 'pro.', me: 9, back: 'Back to the tour'});
+      window.HS.resetAll();
+      window.HS.open({mode: 'tour', mark: ['camille', 'nico'], moto: () => { window.__pro.motos++; }, exit: () => { window.__pro.exits++; }});
+    });
+    let s = await st();
+    check(s.city && !s.cityOn && s.gmode === 'pro' && s.mode === 'idle', 'the pro pits did not open: ' + JSON.stringify({city: s.city, cityOn: s.cityOn, gmode: s.gmode, mode: s.mode}));
+    await page.screenshot({path: join(OUT, 'pro-pits.png')});
+    check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'the pro pits scroll sideways');
+    await click('go');
+    s = await runTo('race', 1, 12);
+    if (!check(s.mode === 'race', 'the pro moto did not start: mode ' + s.mode)) return;
+    const posN = await page.evaluate(() => document.getElementById('posN').textContent);
+    check(posN === '/12', '#posN shows ' + posN + ', not /12');
+    await page.evaluate(() => window.__hs.auto());
+    s = await run(12);
+    await page.screenshot({path: join(OUT, 'pro-race.png')});
+    s = await runTo('done');
+    log('pro moto', JSON.stringify({mode: s.mode, lap: s.lap, laps: s.laps, place: s.place, site: s.site, resc: s.resc}));
+    if (!check(s.mode === 'done', 'the pro moto did not finish: mode ' + s.mode)) return;
+    check(s.lap === s.laps, 'the pro moto finished on lap ' + s.lap + ' of ' + s.laps);
+    check(s.place >= 1 && s.place <= 12, 'place ' + s.place);
+    await run(5);
+    const r = await dom(), n = await page.evaluate(() => window.__pro);
+    log('pro result plate', JSON.stringify(r));
+    check(r.result && r.rows === 12, 'the pro board has ' + r.rows + ' rows, not 12');
+    check(r.place === ord(s.place), 'the pro plate says ' + r.place + ' but the place is ' + s.place);
+    check(r.again === 'To the pits', 'the pro plate\'s button is ' + JSON.stringify(r.again));
+    check(n.motos === 1, 'the story heard about the moto ' + n.motos + ' times');
+    await page.screenshot({path: join(OUT, 'pro-results.png')});
+  });
+
   // Last, so the races above overlap the painting. How long painting takes depends on how busy the machine is, so only
-  // no painting at all fails; fewer than ten painted skis is a warning.
+  // no painting at all fails; fewer than twelve painted skis is a warning.
   await step('paint', async () => {
-    await page.waitForFunction(() => { const s = window.__hs.state(); return s.skins >= 10 && s.riders >= 10; }, null, {timeout: 120000, polling: 2000}).catch(() => {});
+    await page.waitForFunction(() => { const s = window.__hs.state(); return s.skins >= 12 && s.riders >= 12; }, null, {timeout: 150000, polling: 2000}).catch(() => {});
     const s = await st();
     log('painted skis', s.skins, 'rigged riders', s.riders);
-    check(s.riders >= 10, 'only ' + s.riders + ' of 10 riders are rigged');
+    check(s.riders >= 12, 'only ' + s.riders + ' of 12 riders are rigged');
     check(s.skins > 0, 'no ski was painted');
-    if (s.skins > 0 && s.skins < 10) { warn.push('only ' + s.skins + ' of 10 skis were painted within 120 s'); log('WARN', warn.at(-1)); }
-  }, 150000);
+    if (s.skins > 0 && s.skins < 12) { warn.push('only ' + s.skins + ' of 12 skis were painted within 150 s'); log('WARN', warn.at(-1)); }
+  }, 180000);
 
   await step('no sideways scroll', async () => {
     for (const [w, h] of [[440, 956], [390, 780]]) {
@@ -182,7 +227,14 @@ try {
       await page.waitForTimeout(500);
       const sw = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       check(sw[0] <= sw[1], 'the page scrolls sideways at ' + w + 'x' + h + ': ' + sw[0] + ' wide in ' + sw[1]);
+      // the twelve-row plate: it may scroll inside itself, never sideways, and its button stays in reach
+      const pl = await page.evaluate(() => { const p = document.getElementById('result'), r = p.getBoundingClientRect(); return {w: p.scrollWidth, cw: p.clientWidth, l: r.left, r: r.right, t: r.top, b: r.bottom, iw: innerWidth, ih: innerHeight, rows: document.getElementById('board').children.length}; });
+      check(pl.rows === 12 && pl.w <= pl.cw && pl.l >= 0 && pl.r <= pl.iw && pl.t >= 0 && pl.b <= pl.ih, 'the twelve-row plate does not fit at ' + w + 'x' + h + ': ' + JSON.stringify(pl));
+      await page.screenshot({path: join(OUT, 'pro-results-' + w + '.png')});
     }
+    await click('again');
+    const s = await st(), n = await page.evaluate(() => window.__pro);
+    check(s.cityOn && n.exits === 1, '"To the pits" did not hand the screen back to the story');
   });
 } finally {
   await browser.close();

@@ -1,0 +1,572 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Welcome to Sabai Deck. The bar will take good care of you.",
+    "Sit anywhere the staff points. They point beautifully.",
+    "Enjoy the sea. It's free. Everything else, ask the bar."
+   ],
+   "flat": [
+    "Yes? The bar is that way.",
+    "A table for one. Of course.",
+    "I'm busy, but my staff are wonderful."
+   ],
+   "down": [
+    "Not now. Later. Maybe much later.",
+    "The deck is open. I'm not.",
+    "My staff will look after you. I've stopped."
+   ],
+   "cold": [
+    "Welcome to Sabai Deck. Enjoy your stay. It's short.",
+    "Of course. The exit is beautiful at this hour.",
+    "We're full. We're always full, for you."
+   ]
+  },
+  "0": {
+   "up": [
+    "Sawasdee kha! A racer. You have the sunburn of a racer.",
+    "Welcome! Sit anywhere. Not the white daybeds. Those are for people who order.",
+    "Ah, the paddock. Your people tip in stickers."
+   ],
+   "flat": [
+    "Welcome to Sabai Deck. Shoes off on the teak, please.",
+    "A table? Of course. Yes. Soon.",
+    {"x": "Lunch is noodles. Tourists ask for less spicy, then cry anyway.", "when": {"slot": "a"}},
+    {"x": "The lanterns are lit. Watch: the tourists photograph them in four, three...", "when": {"slot": ["e", "n"]}}
+   ],
+   "down": [
+    "Long day? Sit in the shade. The shade is free, for now.",
+    "Water first. Then complain.",
+    "You look like the swell cut ate you."
+   ],
+   "cold": [
+    "Welcome. The bar is open.",
+    "Anything you like. From the bar.",
+    "Sit, if you like. I'm with a guest."
+   ]
+  },
+  "1": {
+   "up": [
+    "You came back! Most tourists only come back for their sunglasses.",
+    "Sawasdee kha. My bartender asked if you're famous. I said yes, a little.",
+    "The good table is free. I freed it. Don't ask how.",
+    {"x": "There's my singer. Or my racer. One of those.", "when": {"seen": "ying_book"}},
+    {"x": "My engineer is still talking about your sound check. He never talks.", "when": {"seen": "ying_check"}}
+   ],
+   "flat": [
+    "Sit. The good table, not the photo table.",
+    "A man asked me if the sea is heated. I said yes. Extra charge.",
+    "Table six ordered the sunset. I'm working on it.",
+    {"x": "Lunch crowd: three honeymoons and a man in socks with sandals.", "when": {"slot": "a"}}
+   ],
+   "down": [
+    "Sit with me. I've been smiling since eleven.",
+    "Bad day? The deck has seen worse. I've seen worse on the deck.",
+    "Water. Lime. No umbrella. You're not a tourist."
+   ],
+   "cold": [
+    "Your table's ready. Over there. A little further.",
+    "Yes, yes. Later. I'm very busy being polite.",
+    "Welcome back. The bar remembers you. So do I."
+   ]
+  },
+  "2": {
+   "up": [
+    "There you are! I told table four you're a champion. Don't correct me.",
+    "Sawasdee kha! The bartender made you a drink with no name. Be careful.",
+    "The paddock comes here because you come here. I'm counting.",
+    {"x": "You sang on my stage. Now every tourist wants to sing. Thank you so much.", "when": {"seen": "pat_show"}}
+   ],
+   "flat": [
+    "Sit. I saved the corner table. It sees everything.",
+    "A tour group asked where the real Thailand is. I pointed at my kitchen.",
+    "A couple asked me to make the sea quieter for their video. Of course. Later.",
+    {"x": "Upstairs is lent. Downstairs is mine. That's the arrangement.", "when": {"seen": "pat_suite"}},
+    {"x": "Teo left early. He didn't finish his tea. I poured it out myself. Slowly.", "when": {"flag": "pat_throw_r2_no", "t": 57}}
+   ],
+   "down": [
+    "Glasses off. Long day. Talk to me about anything but money.",
+    "Some days I count the tables. Some days the tables count me.",
+    "Sit. I need a face that isn't a customer."
+   ],
+   "cold": [
+    "Your table. Your drink. Anything else, ask someone else.",
+    "Yes. Fine. Wonderful. Was there something?",
+    "Of course you're welcome. Everyone is welcome. That's the problem.",
+    {"x": "Teo's friends are always welcome here. Apparently, so are you.", "when": {"flag": "pat_throw_r2"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "My favourite guest! Don't tell the honeymoons.",
+    "The corner table, the good ice, the quiet bartender. All for you.",
+    "A tourist asked me for your autograph. I signed it. He was very happy.",
+    "There's my racer! The whole deck is pretending not to look.",
+    "I wrote your number on the drinks board. Nobody can read my writing. Good.",
+    {"x": "Lionel called. He talks like a billboard. I like him already.", "when": {"flag": "pat_ying_lawyer"}}
+   ],
+   "flat": [
+    "Sit. I'll bring the good tea, not the tourist tea.",
+    "I've seen every kind of tourist. Today, a new kind. He brought his own sand.",
+    "Corner table's yours. If someone's in it, I'll move them. Gently.",
+    "My bartender speaks four languages. I speak three and a half. Sit.",
+    "Of course. Yes. Later. I say it to everyone but you.",
+    {"x": "Lunch is quiet. The tourists are asleep, or burnt. Sit with me.", "when": {"slot": "a"}}
+   ],
+   "down": [
+    "Sit. For five minutes I don't own anything.",
+    "Some nights this deck is too big for one owner.",
+    "Sit. Tell me something that isn't a complaint.",
+    {"x": "Teo's friends called about the lease again. Of course, I said. Of course.", "when": {"t": 60}}
+   ],
+   "cold": [
+    "I trusted you with my deck. Now it's just a deck.",
+    "Your table is ready. I'm not.",
+    "Welcome to Sabai Deck. I said that to you once and meant it."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "ying_c_deck",
+   "ask": "Ask how the deck runs",
+   "st": 0,
+   "line": "Forty tables, one stage, a hundred tourists who want the sunset to wait.",
+   "opts": [
+    {"t": "Ask which tourists are the worst", "tone": "funny", "fx": {"b": 3}, "r": "\"The ones who bargain at the bar. The beer has a price. It's on the wall.\""},
+    {"t": "Ask what she'd change", "tone": "honest", "fx": {"t": 2}, "r": "\"The sun. Six is too early. At seven, I'd sell more.\""},
+    {"t": "Let her work", "tone": "cool", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "ying_c_you",
+   "ask": "Ask why she books racers",
+   "st": 0,
+   "line": "Racers bring the paddock. The paddock brings the tourists. Everybody tips badly.",
+   "opts": [
+    {"t": "Tip the bar properly", "cost": 10, "fx": {"b": 3}, "r": "Ying watches you do it and says something in Mandarin to the bartender. He laughs."},
+    {"t": "Ask what a good night looks like", "tone": "honest", "fx": {"t": 2}, "r": "\"Nobody falls off the deck. Everybody pays. One person cries, happy.\""},
+    {"t": "\"I'll bring the whole paddock.\"", "tone": "bold", "fx": {"b": 2}, "r": "\"Bring the ones with credit cards.\""}
+   ]
+  },
+  {
+   "id": "ying_c_start",
+   "ask": "Ask how long she's had the deck",
+   "st": 0,
+   "when": {"t": 54},
+   "line": "I started on this beach at nineteen. A cooler on a cart. I pushed it myself.",
+   "opts": [
+    {"t": "Ask what she sold", "tone": "honest", "fx": {"t": 3}, "r": "\"Cold drinks and ice. Tourists paid triple. They still do.\""},
+    {"t": "\"All this, from one cooler?\"", "tone": "sweet", "fx": {"b": 3, "t": 1}, "r": "\"From one cooler, and from saying yes to everybody.\""},
+    {"t": "Ask where the cart is now", "tone": "funny", "fx": {"b": 2}, "r": "\"Behind the bar. It holds the good ice. Nobody else opens it.\""}
+   ]
+  },
+  {
+   "id": "ying_c_lease",
+   "ask": "Ask about next season",
+   "st": 1,
+   "when": {"t": 57},
+   "line": "The land lease ends next year. Teo's friends have offered to help me renew it.",
+   "opts": [
+    {"t": "Ask what kind of help", "tone": "honest", "fx": {"t": 3}, "r": "\"The kind you pay for later. Of course. Yes.\""},
+    {"t": "\"Sounds generous.\"", "tone": "cool", "fx": {"t": -2}, "r": "Ying smiles with her mouth only."},
+    {"t": "Ask what she'll do", "tone": "sweet", "fx": {"b": 3}, "r": "\"Fight. Politely. In three languages.\""}
+   ]
+  },
+  {
+   "id": "ying_c_teo",
+   "ask": "Ask about the guest upstairs",
+   "st": 1,
+   "when": {"t": 60, "seen": "pat_suite"},
+   "line": "I know exactly what Teo is. I pour his tea myself. I hate every cup.",
+   "opts": [
+    {"t": "\"Then why lend him the suite?\"", "tone": "honest", "fx": {"t": 3}, "r": "\"His friends hold my lease. And I say yes. It's my worst habit.\""},
+    {"t": "Promise it stays with you", "tone": "sweet", "fx": {"t": 4, "b": 2}},
+    {"t": "Say nothing", "tone": "cool", "fx": {"b": 1}, "r": "Ying puts her glasses back on. The conversation is over, politely."}
+   ]
+  },
+  {
+   "id": "ying_c_back",
+   "ask": "Bring white orchids for the bar and apologise",
+   "st": -1,
+   "line": "White orchids. Somebody told you. My bartender talks too much.",
+   "opts": [
+    {"t": "Apologise properly", "tone": "honest", "fx": {"t": 10, "b": 2}},
+    {"t": "\"I was out of line.\"", "fx": {"t": 6}},
+    {"t": "Leave them on the bar and go", "tone": "cool", "fx": {"t": 4}, "r": "By evening the orchids are on the stage. Ying put them there herself."}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. I'm listening with both ears. Rare.",
+    "And then? Don't stop there. Tourists stop there.",
+    "Ha. Tell it again, slower, for the bartender."
+   ],
+   "flat": [
+    "Mm. Go on.",
+    "I hear you. The sea is louder, but I hear you.",
+    "Yes. Of course. And?"
+   ],
+   "down": [
+    "Sit. Say all of it. I won't try to fix it.",
+    "I know that one. Too well.",
+    "Mm. Water first. Then the rest."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'm stealing that for the tourists.",
+    "Terrible. I'll tell it at the bar later.",
+    "That's funny in three languages. I checked."
+   ],
+   "flat": [
+    "Funny. Not deck funny. Paddock funny.",
+    "I laughed inside. Professionally.",
+    "Mm. Tell it to table six. They laugh at anything."
+   ],
+   "down": [
+    "Keep it. I'll want it after closing.",
+    "Not today. Save it for my birthday.",
+    "Kind of you. My face is tired."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "First! My racer, on my beach. I'm charging the tourists to look at you.",
+   "You won. I told everyone you would. Now I'm right in public.",
+   "First. The frame shop opens at ten. Gold frame. Don't argue."
+  ],
+  "pod": [
+   "A podium. Your photo goes over the bar tonight. Glossy, not matte.",
+   "Top three! The deck will drink to you. They'll pay, of course.",
+   "Podium. Good. I'll tell people I discovered you."
+  ],
+  "pts": [
+   "Points. Hm. I booked a winner and got points.",
+   "Points. Fine. The tourists won't know the difference. I will.",
+   "Middle of the pack. I expected more. I always do."
+  ],
+  "back": [
+   "That was not the racer I booked.",
+   "Back of the field. The tourists clapped anyway. They clap at boats.",
+   "Hm. Your photo stays in the drawer for now."
+  ],
+  "dnf": [
+   "No finish. The bar sends a cold towel. That's all I do.",
+   "Engines. I hate engines. Sit where I can't see your face.",
+   "Out early. Hm. Next time finish first, then fall apart."
+  ],
+  "crash": [
+   "I don't go to medical tents. I sent my driver and some soup.",
+   "I heard. Ice is on its way. Ice is how I say things.",
+   "My bartender watched. I couldn't. Text me one word."
+  ],
+  "ahead": {
+   "nico": {
+    "win": ["First, and Nico behind you. Nico sits by the kitchen from now on."],
+    "pod": ["Ahead of Nico. Nico's photo goes behind the ice machine."],
+    "pts": ["Points, and ahead of Nico. Small wins taste better."],
+    "back": ["Behind everyone, ahead of Nico. I'll take it. I'll frame it."]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": ["Nico was ahead of you. Nico tips worse. I'm not impressed."],
+    "pts": ["Nico ahead of you. Hm. Nico's shirt is louder, not faster."],
+    "back": ["Nico finished ahead. Nico doesn't deserve my good ice."]
+   }
+  },
+  "remote": {
+   "win": ["Your photo is over my bar in Jomtien. Tourists think you're my cousin."],
+   "pod": ["A podium? The deck drank to you. I charged them for it."],
+   "pts": ["Points. Fine. Come back and do better on my stage."],
+   "back": ["Bad week? The deck is still here. So am I."],
+   "dnf": ["No finish. I sent nothing. I'm thinking of you, which is worse."],
+   "crash": ["I heard about the crash. Text one word. I'll read it twice."]
+  }
+ },
+ "beats": [
+  {
+   "id": "ying_book",
+   "k": "ying",
+   "leg": "R2",
+   "wd": 1,
+   "slot": "e",
+   "at": "club",
+   "label": "Ying at Sabai Deck",
+   "scene": [
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "flat"]],
+     "shot": "Ying behind the thatched bar of the beach club at night, reading glasses on, looking over them toward the camera, lanterns along the sand.",
+     "cap": "Lanterns on the sand, a low stage, and the woman behind the bar who owns it all."
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "up"]],
+     "shot": "Ying laughs behind one hand at the bar at night, gold watch catching the lantern light, the empty stage glowing violet behind her.",
+     "say": [["ying", "A racer who sings? Rory told me. Rory tells everybody everything."]]
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "flat"]],
+     "shot": "Ying points across the teak deck toward the low lit stage at night, glasses pushed up into her black bob.",
+     "say": [["ying", "Friday night, my stage. Tourists clap for anything. The paddock, harder."]]
+    }
+   ],
+   "ch": [
+    {"t": "Shake on it", "tone": "honest", "fx": {"b": 3, "t": 2}, "r": "Ying writes your name on a napkin in three scripts. \"Now it's a contract.\""},
+    {"t": "Seal it with a drink", "drink": true, "cost": 8, "fx": {"b": 4}, "r": "Something pink with an umbrella. \"For tourists. You'll learn to hate it.\""},
+    {"t": "Ask what the tourists clap for", "tone": "funny", "fx": {"b": 2, "t": 1}, "r": "\"The sunset. Every night they clap. It goes down anyway.\""}
+   ]
+  },
+  {
+   "id": "ying_check",
+   "k": "ying",
+   "leg": "R2",
+   "wd": 4,
+   "slot": "m",
+   "ev": "am",
+   "when": {"flag": "pat_soundcheck"},
+   "title": "The sound check",
+   "scene": [
+    {
+     "bg": "club",
+     "light": "dim",
+     "who": [["ying", "flat"]],
+     "shot": "Ying stands alone on the empty stage of the beach club in grey first light, blazer over one arm, pale sea and swept teak behind.",
+     "cap": "Six a.m. The deck smells of floor polish and last night. Ying is already here."
+    },
+    {
+     "bg": "club",
+     "light": "dim",
+     "who": [["ying", "up"]],
+     "shot": "Ying taps a microphone on its stand in grey first light, laughing, cables coiled on the bare stage, the beach empty behind.",
+     "say": [["ying", "My engineer is awake. A miracle. Two songs, once each. He charges by the yawn."]]
+    },
+    {
+     "bg": "club",
+     "light": "dim",
+     "who": [["ying", "flat"]],
+     "shot": "Ying sits on the edge of the stage in grey first light, reading glasses on, a paper cup of coffee in both hands, watching toward the camera.",
+     "say": [["ying", "He hasn't seen six in the morning since his wedding. Sing him one he likes."]]
+    }
+   ],
+   "ch": [
+    {"t": "Run it twice, properly", "tone": "honest", "fx": {"en": -10, "mrep": 2, "t": 3}, "r": "The second time through, Ying stops talking and listens."},
+    {"t": "Once through. Keep it loose", "tone": "cool", "fx": {"b": 3, "pmood": 3}, "r": "\"Loose. Good. The tourists like loose. So do I.\""}
+   ]
+  },
+  {
+   "id": "pat_suite",
+   "k": "teo",
+   "leg": "R2",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "club",
+   "title": "The suite upstairs",
+   "scene": [
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "cold"]],
+     "shot": "Ying behind the thatched bar at night, eyes down on a receipt book, a wooden outside stair lit all the way up behind her.",
+     "cap": "Ying keeps her eyes on the receipts. Behind her, the stairs are lit to the top."
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["teo", "up"]],
+     "shot": "Teo on the suite's balcony above the beach club at night, pale-blue guayabera, raising a glass of iced tea toward the camera, the lit stage below.",
+     "say": [["teo", "My friend. Sit, please. Ying's balcony has the best view of her own stage."]]
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["teo", "flat"]],
+     "shot": "Teo opens a leather document folder on the balcony table above the deck at night, reading glasses on their cord, lanterns on the sand below.",
+     "tag": ["throw"],
+     "say": [["teo", "Your practice times are very good. A friend in Miami noticed. He notices things."]],
+     "v": [
+      {"when": {"flag": "doh_sacha_con"}, "say": [["teo", "The launch map you run off the line. You told an official in Doha. They share."]]}
+     ]
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["teo", "flat"]],
+     "shot": "Teo leans back in a cane chair on the balcony above the deck at night, reading glasses folded in one hand, looking toward the camera, kind and tired.",
+     "tag": ["throw"],
+     "say": [["teo", "Moto two. Finish fifth to eighth. Fifteen thousand. Nobody is hurt, my friend."]]
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["teo", "down"]],
+     "shot": "Teo closes the leather folder on the balcony table at night, both hands resting on it, eyes lowered, the sea black beyond the rail.",
+     "tag": ["throw"],
+     "say": [["teo", "Bay 7 is so far from here, and empty all week. Empty places worry me."]]
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "cold"]],
+     "shot": "Ying stands in the lit balcony doorway at night, arms folded, looking out at the dark sea and not at the table.",
+     "tag": ["throw"],
+     "cap": "Ying stays in the doorway, looking at the sea. She hasn't looked at you once."
+    }
+   ],
+   "ch": [
+    {"t": "Take the fifteen thousand", "tone": "cool", "fx": {"flag": "pat_throw_r2", "band": {"lo": 5, "hi": 8, "moto": 2, "fee": 15000}, "b": 4, "tk": {"ying": -3}}, "remember": "boyd", "r": "Teo closes the folder gently, as if it might wake. The doorway is empty."},
+    {"t": "Tell Teo no", "tone": "honest", "fx": {"flag": "pat_throw_r2_no", "b": -3, "tk": {"ying": 4}}, "r": "\"I understand. I'm sorry for the week you'll have.\" Teo means it, which is worse."},
+    {"t": "Take the money, then win anyway", "tone": "bold", "fx": {"flag": "pat_throw_r2_dx", "band": {"lo": 5, "hi": 8, "moto": 2, "fee": 15000}, "b": 4, "tk": {"ying": -3}}, "r": "You shake Teo's hand. Downstairs, the stage lights go off one by one."}
+   ]
+  },
+  {
+   "id": "pat_show",
+   "k": "ying",
+   "leg": "R2",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "club",
+   "title": "Your first show",
+   "fx": {"show": "pat_deck", "fol": 3000},
+   "scene": [
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "up"]],
+     "shot": "Ying at the edge of the low stage at night with a microphone, amber and violet lights on her, a crowd on the sand below.",
+     "cap": "Ying works the crowd in Thai, English and Mandarin, switching mid-sentence."
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "up"]],
+     "shot": "Ying turns from the crowd toward the camera at night, microphone held out, laughing, stage lights flaring behind her.",
+     "say": [["ying", "Tonight, a racer who sings. If it's bad, blame the ski! Sawasdee kha, {mynum}!"]]
+    },
+    {
+     "kind": "pov",
+     "bg": "club",
+     "light": "night",
+     "who": [],
+     "shot": "Point of view from a low stage at night, its bare edge in the foreground: a packed crowd on the sand under amber and violet lights, lanterns beyond.",
+     "cap": "The first beat lands. After that there's nothing but the beat.",
+     "v": [
+      {"when": {"flag": "pat_soundcheck"}, "cap": "The monitors sound just as they did at yesterday's check. Every level holds."},
+      {"when": {"flag": "pat_blessed"}, "cap": "No sound check. The first chord comes back from the monitors too loud."}
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "club",
+     "light": "night",
+     "who": [],
+     "shot": "Point of view from the stage at night: a spotlight sweeps over the crowd and dark sand toward the back of the beach club.",
+     "cap": "Between songs the lights swing wide, over the crowd, all the way to the back.",
+     "v": [
+      {"when": {"seen": "pat_ton"}, "cap": "The support class chants {mynum}. The lights swing wide, to the back."}
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Find Nico by the kitchen door",
+     "tone": "bold",
+     "fx": {"grudge": {"nico": 5}, "tk": {"nico": -5}},
+     "then": [
+      {
+       "bg": "club",
+       "light": "night",
+       "who": [["nico", "cold"]],
+       "shot": "Nico Altamar leans on the wall by the beach club's kitchen door at night, crimson-palm silk shirt, gold aviators pushed up, unsmiling.",
+       "say": [["nico", "What envelope, privateer? Fan mail. I get a lot. Anyway."]]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ying_lease",
+   "k": "ying",
+   "leg": "R2",
+   "wd": [6, 7],
+   "slot": "n",
+   "at": "club",
+   "label": "Ying, after closing",
+   "when": {"t": 57},
+   "scene": [
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "down"]],
+     "shot": "Ying at a bar table after closing at night, glasses off, a stack of papers face down beside a calculator, lanterns burning low.",
+     "cap": "Ying has the club's papers out. She turns them face down when you sit."
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "flat"]],
+     "shot": "Ying rubs the bridge of her nose at the bar table at night, then looks up toward the camera, the deck empty behind her.",
+     "say": [["ying", "The land under my deck. The lease ends next year. Do you know a lawyer in Miami?"]]
+    },
+    {
+     "bg": "club",
+     "light": "night",
+     "who": [["ying", "flat"]],
+     "shot": "Ying puts her reading glasses back on at the empty bar at night, a phone glowing on her face, waiting.",
+     "say": [["ying", "Not a nice one. A good one. The nice ones are costing me the deck."]]
+    }
+   ],
+   "ch": [
+    {"t": "Give her Lionel's number", "tone": "honest", "fx": {"flag": "pat_ying_lawyer", "t": 6}, "r": "Ying sends Lionel one long text in three languages before you stand up."},
+    {"t": "Ask why not Teo's friends", "tone": "bold", "fx": {"t": 2}, "r": "\"Teo's friends are very helpful. That's the trouble with them.\""},
+    {"t": "Say you don't know anyone", "tone": "cool", "fx": {}, "r": "\"Of course. Yes. Later.\" Ying turns the papers back over."}
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "ying_t_lionel",
+   "leg": "R5",
+   "when": {"flag": "pat_ying_lawyer"},
+   "text": "Your lawyer called me a fine client, then sent a bill. So Miami. Khop khun kha.",
+   "opts": [
+    {"t": "\"Is the lease safe?\"", "fx": {"b": 1}},
+    {"t": "\"Lionel bills everyone.\"", "tone": "funny", "fx": {"b": 2}}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": "pat_ying_lawyer"},
+   "x": "A photo from Jomtien: Sabai Deck at sunset, a new lease framed over the bar.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "Lionel found a clause. Ying kept the deck. Teo's friends kept their offer.",
+     "She still says yes to everyone. Except one table."
+    ]
+   }
+  },
+  {
+   "x": "A photo from Jomtien: a new owner's blank sign over the teak, the lanterns gone.",
+   "card": {
+    "pic": "club",
+    "lines": [
+     "Teo's friends helped with the lease. Sabai Deck has a new owner.",
+     "Ying sells cold drinks from a cart down the beach. She pushes it herself."
+    ]
+   }
+  }
+ ]
+}

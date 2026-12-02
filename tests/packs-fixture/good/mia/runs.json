@@ -1,0 +1,13 @@
+[
+ {
+  "id": "mia_r_flash",
+  "kind": "chase",
+  "site": "lagoon",
+  "rev": false,
+  "night": true,
+  "pay": [
+   0,
+   0
+  ]
+ }
+]

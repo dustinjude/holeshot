@@ -1,0 +1,351 @@
+{
+ "c": "gyr",
+ "n": "Győr",
+ "country": "Hungary",
+ "accent": "#f4c430",
+ "trophy": "The Rába Cup",
+ "world": "Present-day Győr and Győrzámoly, Hungary: baroque pastel façades with corner balconies, the cathedral hill where the rivers meet, a clear-green quarry lake with lawns, parasols and a lángos stand, poplar windbreaks, sunflower and maize plains, summer thunderheads building over the fields.",
+ "allow": [
+  "Győr",
+  "Győrzámoly",
+  "Zámoly",
+  "Hungary",
+  "Hungarian",
+  "Hungarians",
+  "the Danube",
+  "Danube",
+  "the Mosoni-Duna",
+  "Mosoni-Duna",
+  "the Rába",
+  "Rába",
+  "the Szigetköz",
+  "Szigetköz",
+  "Balaton",
+  "Budapest",
+  "Vienna",
+  "Austrian",
+  "Austrians",
+  "Arad",
+  "Germany",
+  "German",
+  "Stuttgart",
+  "Norway",
+  "Norwegian",
+  "Bergen"
+ ],
+ "deny": [
+  "Audi",
+  "ETO",
+  "Győri ETO",
+  "Rába Quelle",
+  "Aquabike",
+  "UIM",
+  "Bős",
+  "Nagymaros",
+  "Gabčíkovo"
+ ],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "paddockbar",
+  "langos",
+  "oldtown"
+ ],
+ "places": {
+  "zamoly": {
+   "n": "Zámoly Beach paddock",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach"
+   ],
+   "o": [
+    6,
+    21
+   ],
+   "venue": true,
+   "p": "White canopies on mown lawns beside a clear-green quarry lake, striped parasols, a gravel beach, tall poplars along the far bank, flat water bright in summer sun.",
+   "pn": "Paddock floodlights reflected flat in a dark quarry lake, canopies closed for the night, a thunderhead lit from inside far off over the poplars.",
+   "acts": [
+    "gyr_a_practice",
+    "gyr_a_swim"
+   ]
+  },
+  "langos": {
+   "n": "Erzsi's lángos stand",
+   "kind": "eat",
+   "roles": [
+    "eat",
+    "party"
+   ],
+   "o": [
+    9,
+    25
+   ],
+   "p": "A wooden food stand with a red-and-white striped awning on a lakeside lawn, picnic tables and benches in the grass, steam rising from a fryer, the lake behind.",
+   "pn": "String lights over a lakeside lawn at night, picnic tables, a wooden food stand with its awning lit, a small low stage at the lawn's edge.",
+   "acts": [
+    "gyr_a_langos",
+    "gyr_a_bench"
+   ]
+  },
+  "oldtown": {
+   "n": "the baroque old town",
+   "kind": "eat",
+   "roles": [],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A cobbled baroque square of pastel façades with ornate corner balconies, café chairs out, the cathedral hill rising at the end of a narrow street.",
+   "pn": "Lamplit cobbles in a baroque square, pastel façades in warm light, a floodlit church tower above the rooftops, café tables still out.",
+   "acts": [
+    "gyr_a_walk"
+   ]
+  },
+  "bridge": {
+   "n": "the confluence by the bridge",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    6,
+    22
+   ],
+   "p": "Two green rivers meeting under a steel bridge, stone quays and steps down to the water, the current swirling where they join, trees on the far bank.",
+   "pn": "A steel bridge's lamps reflected on dark moving water where two rivers meet, empty stone quays below.",
+   "acts": [
+    "gyr_a_freestyle"
+   ]
+  },
+  "paddockbar": {
+   "n": "Kozma's paddock bar",
+   "kind": "bar",
+   "roles": [
+    "bar"
+   ],
+   "o": [
+    16,
+    26
+   ],
+   "dim": 1,
+   "pn": "A shipping container turned into a bar on a dark lawn, its side folded down into a counter, string bulbs, beer in plastic cups, a wall screen glowing with a football match too blurred to read.",
+   "acts": [
+    "gyr_a_beer"
+   ]
+  },
+  "factory": {
+   "n": "Gergő's factory gate",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A long grey factory wall with no signs, a turnstile gate, rows of bicycles chained to racks, a bus shelter with a bench, flat plains beyond.",
+   "pn": "A grey factory wall under shift-change floodlights, the turnstile gate lit yellow, bicycles in rows, workers' shadows at the gate."
+  },
+  "plains": {
+   "n": "the plains road",
+   "kind": "water",
+   "roles": [],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A straight farm road through a sunflower field to the horizon, a line of poplars, a towering summer thunderhead building over the flat plain.",
+   "pn": "A dark farm road through sunflower fields at night, a far thunderstorm flickering inside its clouds on the horizon."
+  },
+  "guesthouse": {
+   "n": "the guesthouse in Győrzámoly",
+   "kind": "hotel",
+   "roles": [
+    "stay"
+   ],
+   "lodge": "crewmotel",
+   "o": [
+    0,
+    24
+   ],
+   "p": "A whitewashed village guesthouse with green shutters and geraniums in window boxes, a gravel yard with a walnut tree and a picnic table, a gate onto a quiet lane.",
+   "pn": "A village guesthouse yard at night, one porch lamp, the walnut tree dark, green shutters closed, crickets in the grass."
+  }
+ },
+ "ev": {
+  "zamoly": {
+   "race": "Canopies and flags with no logos on the lawns, a small grandstand by the gravel beach, yellow course buoys on a clear-green quarry lake, poplars beyond."
+  }
+ },
+ "acts": [
+  {
+   "id": "gyr_a_practice",
+   "at": "zamoly",
+   "label": "Practice laps on the quarry lake",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "gyr_a_swim",
+   "at": "zamoly",
+   "label": "Swim off the gravel beach",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "gyr_a_langos",
+   "at": "langos",
+   "label": "Lángos at Erzsi's",
+   "slot": [
+    "m",
+    "a",
+    "e"
+   ],
+   "cost": 5,
+   "en": 15
+  },
+  {
+   "id": "gyr_a_bench",
+   "at": "langos",
+   "label": "Sit with the paddock at the picnic tables",
+   "slot": [
+    "a",
+    "e"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "bk": {
+     "erzsi": 2
+    }
+   }
+  },
+  {
+   "id": "gyr_a_walk",
+   "at": "oldtown",
+   "label": "Walk the old town",
+   "slot": [
+    "a",
+    "e",
+    "n"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 3
+   }
+  },
+  {
+   "id": "gyr_a_freestyle",
+   "at": "bridge",
+   "label": "Watch the freestyle riders at the confluence",
+   "slot": [
+    "m",
+    "a",
+    "e"
+   ],
+   "cost": 0,
+   "en": 0,
+   "fx": {
+    "pmood": 5
+   }
+  },
+  {
+   "id": "gyr_a_beer",
+   "at": "paddockbar",
+   "label": "A beer at Kozma's (no clinking)",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 4,
+   "en": 0,
+   "fx": {
+    "pmood": 3
+   }
+  }
+ ],
+ "dates": {
+  "gyr_oldtown": {
+   "label": "The old town at dusk",
+   "at": "oldtown",
+   "slot": "e",
+   "cost": 30,
+   "en": -5
+  },
+  "gyr_storm": {
+   "label": "Chase a thunderhead in Alex's car",
+   "at": "plains",
+   "slot": "e",
+   "cost": 0,
+   "en": -15
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}.",
+   "{town}: {me} wins on the quarry lake.",
+   "{me} beats the weather and the field in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}.",
+   "{me} on the {trophy} podium.",
+   "{town}: {me} finds the podium under the thunderheads."
+  ],
+  "pts": [
+   "{me} scores points in {town}.",
+   "{place} in {town} for {me}.",
+   "{me} banks points on the quarry lake."
+  ],
+  "back": [
+   "{town} is a hard weekend for {me}.",
+   "{me} finishes {place} in {town}.",
+   "Flat water, rough result: {me} in {town}."
+  ],
+  "dnf": [
+   "{me} out in {town}.",
+   "No finish for {me} on the quarry lake.",
+   "{town} ends early for {me}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "szia",
+   "sziasztok",
+   "köszönöm",
+   "kösz",
+   "egészségedre",
+   "lángos",
+   "pálinka",
+   "fröccs",
+   "tejföl",
+   "drágám",
+   "néni",
+   "basszus",
+   "francba",
+   "igen",
+   "nem"
+  ],
+  "check": true
+ }
+}

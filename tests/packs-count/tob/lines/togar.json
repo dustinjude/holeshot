@@ -1,0 +1,532 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "togar_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "togar_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "togar_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "togar_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "At Havasu, shouting your marga.",
+   "card": {
+    "pic": "balige",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Singing the solo at year end.",
+   "card": {
+    "pic": "balige",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "tob_togar",
+   "leg": "R7",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "balige",
+   "title": "The match race",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Togar on his ski at the start in the afternoon wind, whitecaps behind",
+     "cap": "Placeholder: the loser sings at the stall."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Togar on his ski at the start in the afternoon wind, whitecaps behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Togar on his ski at the start in the afternoon wind, whitecaps behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Togar on his ski at the start in the afternoon wind, whitecaps behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Line up",
+     "fx": {
+      "ride": {
+       "mode": "duel",
+       "vs": "togar"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tob_sing",
+   "leg": "R7",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "palmwine",
+   "title": "You sing",
+   "scene": [
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "togar",
+       "up"
+      ],
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Togar playing the guitar at the palm-wine stall, the whole table singing, bamboo cups raised",
+     "cap": "Placeholder: you can't leave until you sing."
+    },
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "togar",
+       "up"
+      ],
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Togar playing the guitar at the palm-wine stall, the whole table singing, bamboo cups raised",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Togar playing the guitar at the palm-wine stall, the whole table singing, bamboo cups raised",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Togar playing the guitar at the palm-wine stall, the whole table singing, bamboo cups raised",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take sweet tea",
+     "fx": {
+      "flag": "tob_sober"
+     }
+    },
+    {
+     "t": "Drink with the table",
+     "fx": {
+      "en": -10
+     },
+     "drink": true
+    }
+   ]
+  },
+  {
+   "id": "togar_freight",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "a",
+   "at": "balige",
+   "label": "Togar's freight",
+   "when": {
+    "t": 70
+   },
+   "title": "Placeholder: help me get to Havasu?",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Togar on the paddock grass holding a freight quote, hopeful",
+     "cap": "Placeholder: help me get to Havasu?"
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Togar on the paddock grass holding a freight quote, hopeful",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Togar on the paddock grass holding a freight quote, hopeful",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "togar",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Togar on the paddock grass holding a freight quote, hopeful",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pay the freight",
+     "fx": {
+      "b": 6
+     },
+     "cost": 1500
+    },
+    {
+     "t": "Not this year",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "tob_book",
+   "k": "teo",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "n",
+   "at": "shore",
+   "label": "Teo by the water",
+   "title": "Placeholder: moto 2, a band.",
+   "scene": [
+    {
+     "bg": "shore",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Teo on the dark shore under the pier lamp, a leather folder under one arm",
+     "cap": "Placeholder: moto 2, a band."
+    },
+    {
+     "bg": "shore",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Teo on the dark shore under the pier lamp, a leather folder under one arm",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "shore",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Teo on the dark shore under the pier lamp, a leather folder under one arm",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "shore",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Teo on the dark shore under the pier lamp, a leather folder under one arm",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take the band",
+     "fx": {
+      "flag": "tob_band",
+      "band": {
+       "lo": 4,
+       "hi": 8,
+       "moto": 2,
+       "fee": 20000
+      }
+     }
+    },
+    {
+     "t": "Refuse",
+     "fx": {
+      "flag": "tob_band_no"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1116 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Champion. Beer's four. Everything else is closed.",
+    "Smile all you like. The tab is still the tab.",
+    "I'm in a good mood. It's not about you."
+   ],
+   "flat": [
+    "Four for a beer. Cash. No conversation.",
+    "The screen is more interesting than you tonight.",
+    "Drink, pay, go. Simple business."
+   ],
+   "down": [
+    "Not tonight. My knee and I are both closed.",
+    "Find another bar. There isn't one. So drink quickly.",
+    "Bad knee, worse match. Keep it short, champion."
+   ],
+   "cold": [
+    "You. Four. Cash.",
+    "The bar is open. I'm not.",
+    "I serve everybody. Even you."
+   ]
+  },
+  "0": {
+   "up": [
+    "Welcome, champion! Everybody's a champion here until they pay.",
+    "A new face! New faces are good for business.",
+    "Sit, sit. The match is just starting. It's always just starting."
+   ],
+   "flat": [
+    "Beer is four, fröccs is five, advice is free and worth it.",
+    "Plastic cups. Unbreakable. Unlike the home side's defence.",
+    "Sit where you can see the screen. Everybody does."
+   ],
+   "down": [
+    "Quiet tonight. The paddock is saving money. Terrible habit.",
+    "The knee is aching. Weather's coming. It's never cost me money.",
+    "Sit. Drink something. I need the company more than the four."
+   ],
+   "cold": [
+    "Four. Cash.",
+    "Yes?",
+    "The screen's on. Watch that."
+   ]
+  },
+  "1": {
+   "up": [
+    "Champion! Your practice times are on everybody's lips. And my notepad.",
+    "Szia! Sit. The good stool is free. Three of its legs work.",
+    "The screen, the beer, the company. Which first?",
+    {
+     "x": "You beat Gergő on glass. The paddock lost money. Gergő lost lángos.",
+     "when": {
+      "flag": "gyr_duel_won"
+     }
+    }
+   ],
+   "flat": [
+    "Beer? Fröccs? Pálinka is for winners and the heartbroken.",
+    "Half the paddock was in here asking about you. I sold them nothing.",
+    "The match is a draw. Draws are bad for business.",
+    {
+     "x": "Erzsi told you the whole story? Then you know more than my customers.",
+     "when": {
+      "flag": "gyr_clink_story"
+     }
+    },
+    {
+     "x": "A sergeant from Miami rang the bar. Asked about my paper. Friend of yours?",
+     "when": {
+      "flag": "tr_side_brito"
+     }
+    },
+    {
+     "x": "A man in a grey suit rang. Very polite. Read me my own licence. Yours?",
+     "when": {
+      "flag": "tr_side_kerr"
+     }
+    },
+    {
+     "x": "Your odds moved an hour ago. Somebody in Miami is very sure of you.",
+     "when": {
+      "flag": "tr_side_boyd"
+     }
+    },
+    {
+     "x": "Teo paid his whole tab tonight. First time ever. What did you sell him?",
+     "when": {
+      "flag": "tr_side_teo"
+     }
+    },
+    {
+     "x": "You've got the look of somebody already leaving. Bars see it first.",
+     "when": {
+      "flag": "tr_side_none"
+     }
+    },
+    {
+     "x": "Teo asked me which way you'll jump. I said nobody knows. Not even you.",
+     "when": {
+      "flag": "gyr_side_later"
+     }
+    }
+   ],
+   "down": [
+    "A slow night. Sit, you'll make it look busy.",
+    "My knee, the weather, the score. All bad.",
+    "Have one with me. I won't put it on the tab."
+   ],
+   "cold": [
+    "Four. You know the price.",
+    "Busy. The match.",
+    "Are you on my screen tonight? No. So I'm watching the screen."
+   ]
+  },
+  "2": {
+   "up": [
+    "Champion! Your stool's been waiting. I charged it rent.",
+    "You're popular, champion. Three people asked me where you eat.",
+    "Cold beer and a blind referee. A perfect night.",
+    "My weather says rain this week. My weather costs money, so it's right."
+   ],
+   "flat": [
+    "Sit. I'll tell you who's betting on what. No, I won't.",
+    "Your odds this week? Ask me after the second half.",
+    "Kösz for coming. The paddock drinks where the riders drink.",
+    {
+     "x": "Keep that paper somewhere dry, champion. Paper hates a storm.",
+     "when": {
+      "flag": "gyr_slips"
+     }
+    },
+    {
+     "x": "A sergeant from Miami rang the bar. Asked about my paper. Friend of yours?",
+     "when": {
+      "flag": "tr_side_brito"
+     }
+    },
+    {
+     "x": "A man in a grey suit rang. Very polite. Read me my own licence. Yours?",
+     "when": {
+      "flag": "tr_side_kerr"
+     }
+    },
+    {
+     "x": "Your odds moved an hour ago. Somebody in Miami is very sure of you.",
+     "when": {
+      "flag": "tr_side_boyd"
+     }
+    },
+    {
+     "x": "Teo paid his whole tab tonight. First time ever. What did you sell him?",
+     "when": {
+      "flag": "tr_side_teo"
+     }
+    },
+    {
+     "x": "You've got the look of somebody already leaving. Bars see it first.",
+     "when": {
+      "flag": "tr_side_none"
+     }
+    },
+    {
+     "x": "Teo asked me which way you'll jump. I said nobody knows. Not even you.",
+     "when": {
+      "flag": "gyr_side_later"
+     }
+    }
+   ],
+   "down": [
+    "Bad knee, bad match, bad night. Good to see you, though.",
+    "Teo's in town. Teo is always in town.",
+    "Sit. I've talked to the screen all night. It never answers."
+   ],
+   "cold": [
+    "You've got a tab and a face. Pay one of them.",
+    "I pour. You drink. We used to talk.",
+    "The match needs me more than you do."
+   ]
+  },
+  "3": {
+   "up": [
+    "Champion! Maybe the real kind. Sit, the stool's yours.",
+    "Look who it is. I told the paddock you'd come. I took bets.",
+    "Tonight the beer's on me. Don't tell Teo. He'll invoice me.",
+    "A full bar, a good match, a friend at the counter. Rare night.",
+    "Szia, szia! Second half's starting. You're my lucky charm."
+   ],
+   "flat": [
+    "Sit. Your cup is the one without the crack.",
+    "The usual? You've been here a week. That makes a usual.",
+    "Football, beer and the lake. Everything else is paperwork.",
+    "I don't bet on friends. Mostly.",
+    "Kösz for the company. The match is a boring one.",
+    {
+     "x": "Keep that paper somewhere dry, champion. Paper hates a storm.",
+     "when": {
+      "flag": "gyr_slips"
+     }
+    },
+    {
+     "x": "A sergeant from Miami rang the bar. Asked about my paper. Friend of yours?",
+     "when": {
+      "flag": "tr_side_brito"
+     }
+    },
+    {
+     "x": "A man in a grey suit rang. Very polite. Read me my own licence. Yours?",
+     "when": {
+      "flag": "tr_side_kerr"
+     }
+    },
+    {
+     "x": "Your odds moved an hour ago. Somebody in Miami is very sure of you.",
+     "when": {
+      "flag": "tr_side_boyd"
+     }
+    },
+    {
+     "x": "Teo paid his whole tab tonight. First time ever. What did you sell him?",
+     "when": {
+      "flag": "tr_side_teo"
+     }
+    },
+    {
+     "x": "You've got the look of somebody already leaving. Bars see it first.",
+     "when": {
+      "flag": "tr_side_none"
+     }
+    },
+    {
+     "x": "Teo asked me which way you'll jump. I said nobody knows. Not even you.",
+     "when": {
+      "flag": "gyr_side_later"
+     }
+    }
+   ],
+   "down": [
+    "Sit close. My knee and I are telling old stories tonight.",
+    "A bad night to own a bar. A good night to have a friend at it.",
+    "Drink. Don't ask. Maybe I'll tell you later."
+   ],
+   "cold": [
+    "Friends pay too. Four.",
+    "I thought better of you. The price just went up.",
+    "Pour, pay, go. Like the first night."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "bence_c_bar",
+   "ask": "Ask how a container becomes a bar",
+   "st": 0,
+   "line": "Fold the side down: a counter. Fridge, screen, me. Plastic cups. No clinking.",
+   "opts": [
+    {
+     "t": "\"Good business.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     },
+     "r": "\"The best. Riders are thirsty and bad at maths.\""
+    },
+    {
+     "t": "Ask what the screen is for",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"Football. Also so nobody looks at me while I write.\""
+    },
+    {
+     "t": "Ask who drinks here",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Riders, crews, Erzsi once a year, and a man with a folder.\""
+    }
+   ]
+  },
+  {
+   "id": "bence_c_you",
+   "ask": "Ask what your odds are",
+   "st": 0,
+   "line": "Better than the weather, worse than Camille. Don't take it personally. I don't.",
+   "opts": [
+    {
+     "t": "\"Put me down for the win.\"",
+     "tone": "bold",
+     "fx": {
+      "b": 3
+     },
+     "r": "Kozma's pencil doesn't move. \"I like you. I don't bet on liking.\""
+    },
+    {
+     "t": "Ask who sets them",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"The market, champion.\" He looks at the door when he says it."
+    },
+    {
+     "t": "Let it go",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bence_c_knee",
+   "ask": "Ask about the knee brace",
+   "st": 1,
+   "when": {
+    "t": 54
+   },
+   "line": "Centre-half. Semi-pro. One bad tackle at twenty-six, and now I pour.",
+   "opts": [
+    {
+     "t": "\"Were you any good?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Good enough to be angry about it.\" He laughs. It almost works."
+    },
+    {
+     "t": "Show him your own scars",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Kozma compares. He wins. He's delighted."
+    },
+    {
+     "t": "Change the subject to the match",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bence_c_fitout",
+   "ask": "Ask how he paid for the bar",
+   "st": 1,
+   "when": {
+    "t": 57
+   },
+   "line": "Counter, fridge, screen, lights: Teo's money. The bets are the interest.",
+   "opts": [
+    {
+     "t": "Ask how much is left",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"With Teo, champion, there is never a number. Only a next time.\""
+    },
+    {
+     "t": "\"You could walk away.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 2,
+      "b": -1
+     },
+     "r": "\"On this knee?\" He taps it. \"Walking is the problem.\""
+    },
+    {
+     "t": "Say nothing and finish your beer",
+     "tone": "cool",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bence_c_paper",
+   "ask": "Ask why he writes everything down",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "Every slip I ever wrote, I kept. Boxes of them. Paper is a pension.",
+   "opts": [
+    {
+     "t": "Ask who'd pay most",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Depends who's falling, champion. And who's catching.\""
+    },
+    {
+     "t": "\"Burn them. Sleep better.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"I sleep fine. It's the people in the boxes who don't.\""
+    },
+    {
+     "t": "Promise to forget he said it",
+     "tone": "cool",
+     "fx": {
+      "t": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "bence_c_back",
+   "st": -1,
+   "ask": "Pay off your tab and stay for the match",
+   "line": "You paid. With interest, even. Sit. The second half is better.",
+   "opts": [
+    {
+     "t": "Say sorry and mean it",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 2
+     },
+     "r": "Kozma nods at the screen. \"Accepted. Watch. This striker can't shoot.\""
+    },
+    {
+     "t": "Buy a round for the bar",
+     "cost": 30,
+     "fx": {
+      "t": 6,
+      "b": 3
+     },
+     "r": "The bar cheers. Kozma pours you the first one and doesn't charge it."
+    },
+    {
+     "t": "Just watch the match",
+     "tone": "cool",
+     "fx": {
+      "t": 4
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. The match is boring and you're not.",
+    "Ha! And then?",
+    "Tell me the rest. I'll pour slowly."
+   ],
+   "flat": [
+    "Mm. Go on. I can pour and listen. Not both well.",
+    "Go on. The other ear is on the match.",
+    "I hear you. Nobody else does in here. Keep going."
+   ],
+   "down": [
+    "That's a heavy one. Sit, I'll hold the bar.",
+    "Bad week? Mine too. Tell me yours first.",
+    "I listen better than I pour. Go on."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! That one's worth money. I'll charge the next table for it.",
+    "Very good. Worth a free refill. Almost.",
+    "Funny! Tell it louder. The paddock needs a laugh."
+   ],
+   "flat": [
+    "Mm. I've heard worse. From referees.",
+    "That's a three out of ten. The match is a two.",
+    "My face doesn't laugh on credit. The rest of me did."
+   ],
+   "down": [
+    "Save it for a winning night, champion. This isn't one.",
+    "Save it. My knee isn't in the mood.",
+    "Kind of you. I can't tonight."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Champion, properly this time. Your odds were good. For me.",
+   "You won. Half the paddock bet against you. I didn't. Drink up.",
+   "A win! A round for the bar. The bar did very well today."
+  ],
+  "pod": [
+   "A podium. Your odds were good. For me.",
+   "Second or third, it all pays somebody. Tonight it paid me.",
+   "Podium, champion. I priced it on Thursday. Kösz."
+  ],
+  "pts": [
+   "Points. Your odds were good. For me. Everyone else is grumbling.",
+   "The middle of the field. The book loves the middle.",
+   "Points. Nobody lost much. Nobody won much. Except me."
+  ],
+  "back": [
+   "The back of the field. Your odds were very good. For me.",
+   "The lake took your day. The bar took everybody's money. Sorry, champion.",
+   "Don't look at the screen. Have a drink. This one's on the house."
+  ],
+  "dnf": [
+   "No finish. Your odds were excellent. For me. Sorry.",
+   "You didn't finish. Somebody's slip did. Drink?",
+   "The ski quit? Then sit. The bar doesn't quit."
+  ],
+  "crash": [
+   "You walked off it. Good. The odds can wait. Sit down.",
+   "I watched it on the screen. Knee and all, I stood up. Are you all right?",
+   "Big crash. No jokes tonight. Here, ice. I know about ice."
+  ],
+  "remote": {
+   "win": [
+    "Kozma, on the phone: \"Your odds were good. For me. Come and drink it.\""
+   ],
+   "pod": [
+    "Kozma, on the phone: \"Podium! The bar paid for itself today.\""
+   ],
+   "pts": [
+    "Kozma, on the phone: \"Points. The book's happy. Are you?\""
+   ],
+   "back": [
+    "Kozma, on the phone: \"Bad day? Your odds were great. For me. Sorry.\""
+   ],
+   "dnf": [
+    "Kozma, on the phone: \"No finish. I'm keeping your stool warm anyway.\""
+   ],
+   "crash": [
+    "Kozma, on the phone, no jokes: \"I saw it. Call me back. Any hour.\""
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "bence_match",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "n",
+   "at": "paddockbar",
+   "title": "Next goal",
+   "label": "Kozma's football night",
+   "scene": [
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "bence",
+       "flat"
+      ]
+     ],
+     "shot": "Kozma leans on the container bar's counter at night, a bag of ice on his knee, his face lit blue by a football screen turned away from the camera.",
+     "cap": "A friendly on the screen. Kozma watches it like a cup final, ice on his knee."
+    },
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "bence",
+       "up"
+      ]
+     ],
+     "shot": "Kozma holds up a pencil and a small notepad behind the container bar at night, grinning toward the camera, string bulbs overhead.",
+     "say": [
+      [
+       "bence",
+       "Next goal, champion. Home side pays two to one. Twenty buys you a chance."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Twenty on the home side",
+     "tone": "wild",
+     "cost": 20,
+     "odds": {
+      "base": 0.33
+     },
+     "win": {
+      "fx": {
+       "cash": 60,
+       "b": 3
+      },
+      "r": "A header in the ninetieth minute. Kozma pays you, delighted to be robbed."
+     },
+     "lose": {
+      "fx": {
+       "b": 2
+      },
+      "r": "The away side scores. Kozma pockets your twenty. \"Lesson one. Kösz.\""
+     }
+    },
+    {
+     "t": "Pull up a stool for the second half",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "He explains offside twice and gets it wrong the second time."
+    },
+    {
+     "t": "Ask why he never bets himself",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"The house doesn't bet, champion. The house is the weather.\""
+    }
+   ]
+  },
+  {
+   "id": "gyr_bounce",
+   "leg": "R6",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "paddockbar",
+   "title": "The bounce",
+   "scene": [
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "bence",
+       "flat"
+      ]
+     ],
+     "shot": "Kozma wipes down the container bar's counter late at night, the stools empty, string bulbs swaying, the football screen's glow on his face.",
+     "cap": "The bar has emptied early. Kozma hasn't asked you to go. Your phone buzzes."
+    },
+    {
+     "kind": "phone",
+     "cap": "Paddock chat, all night: VOS is bouncing payments. Riders, caterers, hotels.",
+     "v": [
+      {
+       "when": {
+        "spon": "vos"
+       },
+       "cap": "Your bank: the VOS round payment, returned. The paddock chat says it's everyone."
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nadege",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "nadege",
+       "VOS backs the Basin. My house is on the event bond. If they fall, I lose it."
+      ]
+     ]
+    },
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "bence",
+       "flat"
+      ]
+     ],
+     "shot": "Kozma pins a small slip of blurred handwriting to the container bar's counter at night with two fingers, eyes level toward the camera.",
+     "say": [
+      [
+       "bence",
+       "Teo's book. My bar. {mynum} on every slip. Before you'd ridden a lap."
+      ]
+     ]
+    },
+    {
+     "kind": "insert",
+     "insert": "slip",
+     "cap": "Your number, a place, a stake. Somebody in Miami knows how your week ends."
+    },
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "bence",
+       "up"
+      ]
+     ],
+     "shot": "Kozma leans on both elbows across the container bar at night, bar towel on his shoulder, a slow smile toward the camera.",
+     "say": [
+      [
+       "bence",
+       "I keep them all. You want them? Everything has a price."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Buy the slips",
+     "tone": "cool",
+     "dcost": 2000,
+     "need": {
+      "dirty": 2000
+     },
+     "fx": {
+      "flag": "gyr_slips",
+      "t": 3
+     },
+     "r": "Kozma counts it twice and smiles once. The slips go in an envelope."
+    },
+    {
+     "t": "Ask as a friend",
+     "tone": "honest",
+     "need": {
+      "t": 57
+     },
+     "fx": {
+      "flag": "gyr_slips",
+      "b": 4
+     },
+     "r": "\"Friends are bad business.\" He gives you the slips anyway."
+    },
+    {
+     "t": "Leave them on the counter",
+     "tone": "cool",
+     "r": "Kozma folds the slip back into his pocket. \"Another night, champion.\""
+    }
+   ]
+  },
+  {
+   "id": "gyr_storm",
+   "leg": "R6",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "box",
+   "title": "The storm hold",
+   "scene": [
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Hail bounces off the open steel container at night, Rory sitting on a cooler under the swinging work lamp, water sheeting off the tarp.",
+     "cap": "Hail on the steel roof, loud as a drum line. The paddock is shut till it passes."
+    },
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "brito",
+       "flat"
+      ]
+     ],
+     "cap": "Your phone, ringing. Brito. It stops. Kerr. It stops. A Miami number: Boyd."
+    },
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "down"
+      ]
+     ],
+     "shot": "Teo on the container ramp in night rain, leather document folder over his shaved head, salt-and-pepper beard, reading glasses on a cord, pale-blue guayabera, pressed grey trousers, polished loafers.",
+     "say": [
+      [
+       "teo",
+       "My friend. Forgive the hour. May I come in out of the weather?"
+      ]
+     ]
+    },
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "cold"
+      ]
+     ],
+     "shot": "Rory looks straight toward the camera from the cooler inside the container at night, rain roaring on the roof, lightning over the paddock canopies.",
+     "say": [
+      [
+       "rory",
+       "Phone's ringing. Teo's on my ramp. So, boss. What do you actually want?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Answer the phone",
+     "tone": "cool",
+     "fx": {
+      "cue": "gyr_phone"
+     }
+    },
+    {
+     "t": "Open the door to Teo",
+     "tone": "bold",
+     "fx": {
+      "cue": "gyr_door"
+     }
+    },
+    {
+     "t": "Answer Rory",
+     "tone": "honest",
+     "fx": {
+      "cue": "gyr_want"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gyr_phone",
+   "leg": "R6",
+   "wd": 5,
+   "slot": "n",
+   "when": {
+    "seen": "gyr_storm"
+   },
+   "title": "Three calls",
+   "scene": [
+    {
+     "bg": "box",
+     "light": "night",
+     "shot": "A phone lies face down buzzing on the container's workbench at night, rain sheeting past the open doors, lightning over the paddock canopies.",
+     "cap": "You pick up. The calls come in one after another, like weather."
+    }
+   ]
+  },
+  {
+   "id": "gyr_door",
+   "leg": "R6",
+   "wd": 5,
+   "slot": "n",
+   "when": {
+    "seen": "gyr_storm"
+   },
+   "title": "Teo at the door",
+   "scene": [
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Teo inside the container at night wiping his reading glasses on their cord, shaved head, salt-and-pepper beard, pale-blue guayabera, pressed grey trousers, polished loafers, leather document folder underarm.",
+     "cap": "Teo steps in and stands well clear of the ski, so the water won't touch it.",
+     "say": [
+      [
+       "teo",
+       "Boyd is tired, my friend. When he stops, the routes go to whoever is standing."
+      ]
+     ]
+    },
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Teo smiles tiredly toward the camera over his open leather document folder at night: shaved head, salt-and-pepper beard, reading glasses on a cord, pale-blue guayabera, pressed grey trousers, polished loafers.",
+     "say": [
+      [
+       "teo",
+       "Together we'd hold the routes. I have the paper. You have the ride."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Shake Teo's hand",
+     "tone": "bold",
+     "fx": {
+      "side": "teo",
+      "flag": "tr_side_teo"
+     },
+     "remember": "teo",
+     "r": "Teo takes your hand in both of his. \"Then we are freight, you and I.\""
+    },
+    {
+     "t": "\"Not tonight.\" Shut the door",
+     "tone": "cool",
+     "fx": {
+      "flag": "gyr_side_later"
+     },
+     "r": "Teo steps back into the rain without complaint. \"Freight is patient, my friend.\""
+    }
+   ]
+  },
+  {
+   "id": "gyr_want",
+   "leg": "R6",
+   "wd": 5,
+   "slot": "n",
+   "when": {
+    "seen": "gyr_storm"
+   },
+   "title": "What you want",
+   "scene": [
+    {
+     "bg": "box",
+     "light": "night",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Rory sits on the cooler inside the container at night, a wrench across the knees, looking toward the camera, hail easing to rain beyond the doors.",
+     "cap": "The hail eases off. Rory hasn't moved from the cooler, and won't.",
+     "say": [
+      [
+       "rory",
+       "I've rebuilt that pump four times this season. I'd like to know what for."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Nobody. Just the bag.\"",
+     "tone": "cool",
+     "fx": {
+      "side": "none",
+      "flag": "tr_side_none"
+     },
+     "r": "Rory nods slowly. \"Then the ski runs right till Havasu. After that it's yours.\""
+    },
+    {
+     "t": "\"I don't know yet.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "gyr_side_later",
+      "bk": {
+       "rory": 3
+      }
+     },
+     "r": "\"Good. Neither do I.\" Rory picks the wrench back up. The rain keeps time."
+    }
+   ]
+  },
+  {
+   "id": "gyr_call",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "m",
+   "fixed": true,
+   "at": "meeting",
+   "title": "The storm call",
+   "scene": [
+    {
+     "bg": "meeting",
+     "light": "day",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Alex sketches a towering storm cell in blue marker on a whiteboard in the riders' tent in the morning, the sky darkening beyond the open side.",
+     "cap": "Race morning. The riders vote: run moto 2 into the storm, or wait it out.",
+     "say": [
+      [
+       "alex",
+       "Big cell over the plains. On the lake by moto 2. Forty angry minutes. Then gone."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "light": "day",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille sits very straight in a plastic chair in the riders' tent in the morning, arms folded, silver-and-petrol race suit, watching the darkening sky.",
+     "say": [
+      [
+       "camille",
+       "Let it come. I've had a week of swimming pool."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "light": "day",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico Altamar leans forward in a plastic chair in the riders' tent in the morning, crimson-and-chrome race suit, scowling at the whiteboard.",
+     "say": [
+      [
+       "nico",
+       "Wait it out, privateer. Nobody gives out a trophy for drowning."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Vote to race into it",
+     "tone": "wild",
+     "fx": {
+      "flag": "gyr_push",
+      "spm": 3
+     },
+     "r": "The hands go up, just enough. Moto 2 runs on time, into the cell."
+    },
+    {
+     "t": "Vote to wait for the cell",
+     "tone": "honest",
+     "fx": {
+      "flag": "gyr_safe",
+      "respect": {
+       "camille": 2,
+       "nico": 2
+      },
+      "bk": {
+       "rory": 4
+      }
+     },
+     "r": "The vote carries. Moto 2 waits for the cell. Rory exhales for the first time today."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "bence_t_slips",
+   "when": {
+    "leg": "R6",
+    "wd": 7,
+    "slot": "n",
+    "flag": "gyr_slips",
+    "noflag": "gyr_cards_asked"
+   },
+   "text": "That envelope weighs nothing, champion. In Havasu it weighs a lot. Keep or burn?",
+   "opts": [
+    {
+     "t": "\"Keep them for Havasu.\"",
+     "fx": {
+      "card": "gyr_card_slips",
+      "flag": "gyr_card_slips"
+     }
+    },
+    {
+     "t": "\"Burn them.\""
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "side": "brito"
+   },
+   "x": "A text from Győr: the paddock bar, a new padlock on the fridge.",
+   "card": {
+    "pic": "slip",
+    "lines": [
+     "Kozma sold every slip he ever kept to a sergeant from Miami.",
+     "He owns the fridge now. Teo's name is off the counter."
+    ]
+   }
+  },
+  {
+   "when": {
+    "side": "kerr"
+   },
+   "x": "A text from Győr: a photo of an empty shoebox.",
+   "card": {
+    "pic": "slip",
+    "lines": [
+     "Kozma sold his paper to a man in a grey suit.",
+     "\"He paid on time. Nobody in football ever did.\""
+    ]
+   }
+  },
+  {
+   "x": "A text from Győr: the lake at night, the container bar lit up on the lawn.",
+   "card": {
+    "pic": "paddockbar",
+    "lines": [
+     "Kozma still pours in plastic cups, still talks to the screen.",
+     "He still keeps paper. Somebody always pays for it."
+    ]
+   }
+  }
+ ]
+}

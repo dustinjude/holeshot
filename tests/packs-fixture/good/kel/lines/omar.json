@@ -1,0 +1,295 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "flat": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "down": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "cold": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ]
+  },
+  "1": {
+   "up": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "flat": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "down": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "cold": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ]
+  },
+  "2": {
+   "up": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "flat": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ],
+   "down": [
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "cold": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ]
+  },
+  "3": {
+   "up": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "flat": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later."
+   ],
+   "down": [
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ],
+   "cold": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today."
+   ],
+   "flat": [
+    "You again. Good.",
+    "Sit down a minute.",
+    "The wind is up. Careful out there."
+   ],
+   "down": [
+    "I saw your laps. Not bad.",
+    "Coffee is on the table.",
+    "Busy day. Make it quick."
+   ],
+   "cold": [
+    "There you are.",
+    "Long week, this one.",
+    "Back already?"
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "omar_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "omar_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "omar_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "omar_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "kel_feast",
+   "leg": "R1",
+   "wd": 2,
+   "slot": "e",
+   "fixed": true,
+   "at": "strand",
+   "hub": {
+    "slots": [
+     "e",
+     "n"
+    ],
+    "max": 2
+   },
+   "title": "The beach feast",
+   "scene": [
+    {
+     "bg": "strand",
+     "who": [
+      [
+       "omar",
+       "up"
+      ]
+     ],
+     "shot": "Omar waves you toward fires on the sand at dusk, boats pulled up behind.",
+     "cap": "The whole harbour is on the sand."
+    }
+   ]
+  },
+  {
+   "id": "omar_tea",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "e",
+   "at": "cafe",
+   "label": "Tea with Omar",
+   "scene": [
+    {
+     "bg": "cafe",
+     "who": [
+      [
+       "omar",
+       "up"
+      ]
+     ],
+     "shot": "Omar pours two cups of tea at a cafe table, evening.",
+     "cap": "Omar tells you who ships with whom."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask about Teo",
+     "fx": {
+      "t": 4
+     }
+    },
+    {
+     "t": "Just drink the tea",
+     "fx": {
+      "show": "kel_strand_fire"
+     }
+    }
+   ]
+  }
+ ]
+}

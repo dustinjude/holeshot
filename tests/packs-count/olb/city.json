@@ -1,0 +1,174 @@
+{
+ "c": "olb",
+ "n": "Olbia",
+ "country": "Italy",
+ "accent": "#c98a7a",
+ "trophy": "The Maestrale Trophy",
+ "world": "Present-day Olbia, Sardinia, Italy: the old harbour between two long piers, pink-grey Gallura granite, the sheer island of Tavolara at the gulf mouth, white ferries the size of apartment blocks, rows of mussel floats, aperitivo on the pedestrian main street, superyachts at anchor, whitecaps when the maestrale blows.",
+ "allow": [
+  "Olbia",
+  "Sardinia",
+  "Gallura",
+  "Italy",
+  "Tavolara",
+  "the Gulf of Olbia",
+  "the Mediterranean",
+  "Molo Brin"
+ ],
+ "deny": [],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "corso",
+  "lantern",
+  "tender"
+ ],
+ "places": {
+  "quay": {
+   "n": "The Molo Brin quay paddock",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "stay"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "venue": true,
+   "p": "Canopies and trailers along a stone quay, the harbour between two piers, a white ferry towering beyond",
+   "pn": "Quay lamps, the ferry's lit decks, the harbour black and slapping",
+   "acts": [
+    "olb_a_practice"
+   ]
+  },
+  "piers": {
+   "n": "The old harbour piers and Efisio's mussel boat",
+   "kind": "work",
+   "roles": [
+    "work",
+    "water"
+   ],
+   "o": [
+    5,
+    19
+   ],
+   "dim": 1,
+   "p": "Weathered piers, a small work boat heaped with mussel lines, floats in rows across green water"
+  },
+  "corso": {
+   "n": "The main street at aperitivo",
+   "kind": "eat",
+   "roles": [
+    "eat",
+    "bar"
+   ],
+   "o": [
+    17,
+    25
+   ],
+   "dim": 1,
+   "pn": "Granite paving, café tables under string lights, orange spritz glasses glowing, a church front lit"
+  },
+  "tender": {
+   "n": "Venturi's tender",
+   "kind": "yacht",
+   "roles": [],
+   "o": [
+    12,
+    26
+   ],
+   "p": "A long varnished launch with cream cushions at the stone steps",
+   "pn": "The launch's deck lights, a yacht's lights far out"
+  },
+  "lantern": {
+   "n": "The Lantern in port",
+   "kind": "party",
+   "roles": [
+    "party"
+   ],
+   "o": [
+    10,
+    26
+   ],
+   "p": "The tall white yacht stern-to on the quay, its passerelle down",
+   "pn": "Deck lights and music, a stage built on the aft deck, the harbour's lamps beyond"
+  },
+  "cove": {
+   "n": "A granite cove facing Tavolara",
+   "kind": "beach",
+   "roles": [
+    "beach",
+    "water"
+   ],
+   "o": [
+    6,
+    21
+   ],
+   "p": "Pink granite boulders, clear turquoise water, Tavolara's cliff across the gulf",
+   "pn": "Tavolara black against a red dusk sky, the cove still"
+  }
+ },
+ "ev": {
+  "quay": {
+   "race": "Race day on the quay, flags with no logos, the buoys between the piers.",
+   "maestrale": "Whitecaps across the harbour, canopies lashed down, spray over the quay edge."
+  }
+ },
+ "acts": [
+  {
+   "id": "olb_a_practice",
+   "at": "quay",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {
+  "olb_freedive": {
+   "label": "A breath-hold lesson at the cove",
+   "at": "cove",
+   "slot": "m",
+   "cost": 50,
+   "en": -20
+  },
+  "olb_aperitivo": {
+   "label": "Aperitivo on the main street",
+   "at": "corso",
+   "slot": "e",
+   "cost": 30,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "ciao",
+   "grazie",
+   "dai",
+   "Ajò",
+   "aperitivo",
+   "spritz",
+   "maestrale"
+  ],
+  "check": true
+ }
+}

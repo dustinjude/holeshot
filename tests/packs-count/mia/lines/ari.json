@@ -1,0 +1,1890 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "ari_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "id": "ari_call_r1",
+   "k": "ari",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_call_r2",
+   "k": "ari",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_call_r3",
+   "k": "ari",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_call_r4",
+   "k": "ari",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_call_r5",
+   "k": "ari",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_call_r6",
+   "k": "ari",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_call_r7",
+   "k": "ari",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_call_r9",
+   "k": "ari",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "ari_home_ideal",
+    "k": "ari",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "up"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 1 of ari home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "up"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 2 of ari home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "up"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 3 of ari home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "up"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 4 of ari home ideal.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "ari_home_strangers",
+    "k": "ari",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 1 of ari home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 2 of ari home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 3 of ari home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 4 of ari home strangers.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "ari_home_suspicious",
+    "k": "ari",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 1 of ari home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 2 of ari home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 3 of ari home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "ari",
+        "flat"
+       ]
+      ],
+      "shot": "Ari at an airport gate, frame 4 of ari home suspicious.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "ari_morning",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "ari_leak",
+    "k": "ari",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "ari",
+        "cold"
+       ]
+      ],
+      "shot": "Ari at the bay7, frame 1 of ari leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "ari",
+        "cold"
+       ]
+      ],
+      "shot": "Ari at the bay7, frame 2 of ari leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "ari",
+        "cold"
+       ]
+      ],
+      "shot": "Ari at the bay7, frame 3 of ari leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "ari",
+        "cold"
+       ]
+      ],
+      "shot": "Ari at the bay7, frame 4 of ari leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "ari",
+      "down"
+     ]
+    ],
+    "shot": "Ari at the bay7, frame 1 of ari leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the bay7, frame 1 of ari leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the bay7, frame 1 of ari leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "ari",
+      "down"
+     ]
+    ],
+    "shot": "Ari at the bay7, frame 1 of ari leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "ari",
+      "cold"
+     ]
+    ],
+    "shot": "Ari at the bay7, frame 1 of ari leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "ari",
+     "up"
+    ]
+   ],
+   "shot": "Ari at the enddock, night, frame 1 of ari dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ],
+ "beats": [
+  {
+   "id": "ari_transect",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 3,
+   "slot": "m",
+   "at": "dock",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 1 of ari transect.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 2 of ari transect.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 3 of ari transect.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 4 of ari transect.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_count",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 3,
+   "slot": "m",
+   "at": "dock",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 1 of ari count.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 2 of ari count.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 3 of ari count.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 4 of ari count.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "funny",
+     "fx": {
+      "sp": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "ari_hearing",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 4,
+   "slot": "e",
+   "at": "basin",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ],
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Ari and Nadege at the basin, frame 1 of ari hearing.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ],
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Ari and Nadege at the basin, frame 2 of ari hearing.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ],
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Ari and Nadege at the basin, frame 3 of ari hearing.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ],
+      [
+       "nadege",
+       "flat"
+      ]
+     ],
+     "shot": "Ari and Nadege at the basin, frame 4 of ari hearing.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_protest",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "m",
+   "at": "marina",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the marina, frame 1 of ari protest.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the marina, frame 2 of ari protest.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the marina, frame 3 of ari protest.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "shot": "Ari at the marina, frame 4 of ari protest.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_grant",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "basin",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "down"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 1 of ari grant.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "down"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 2 of ari grant.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "down"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 3 of ari grant.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "down"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 4 of ari grant.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_pr",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "m",
+   "at": "dock",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 1 of ari pr.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 2 of ari pr.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 3 of ari pr.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 4 of ari pr.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_talk",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "a",
+   "at": "dock",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 1 of ari talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 2 of ari talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 3 of ari talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the dock, frame 4 of ari talk.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "excl": 1,
+      "rom": 3
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_clip",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 5,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "arc": "dark",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "ari",
+       "cold"
+      ]
+     ],
+     "cap": "Placeholder line."
+    },
+    {
+     "kind": "insert",
+     "insert": "manateescar",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_idle",
+   "k": "ari",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 2,
+   "slot": "m",
+   "at": "basin",
+   "arc": "gesture",
+   "limit": "kiss",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 1 of ari idle.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 2 of ari idle.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 3 of ari idle.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "basin",
+     "who": [
+      [
+       "ari",
+       "up"
+      ]
+     ],
+     "shot": "Ari at the basin, frame 4 of ari idle.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "flag": "mia_ari_buffer"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "ari",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_ari_buffer"
+     }
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "ari_d_colada",
+   "plan": "colada",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": [
+     "L2",
+     "L4"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the window, frame 1 of ari d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the window, frame 2 of ari d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the window, frame 3 of ari d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the window, frame 4 of ari d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the window, frame 5 of ari d colada.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_d_rockpit",
+   "plan": "rockpit",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the rockpit, frame 1 of ari d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the rockpit, frame 2 of ari d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the rockpit, frame 3 of ari d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the rockpit, frame 4 of ari d rockpit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "rockpit",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the rockpit, frame 5 of ari d rockpit.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "ari",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ari_d_stilts",
+   "plan": "stilts",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L7"
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the stilts, frame 1 of ari d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the stilts, frame 2 of ari d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the stilts, frame 3 of ari d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the stilts, frame 4 of ari d stilts.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "stilts",
+     "who": [
+      [
+       "ari",
+       "flat"
+      ]
+     ],
+     "shot": "Ari at the stilts, frame 5 of ari d stilts.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "ari",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "tidewatch",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "ari",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "ari_scar",
+   "k": "ari",
+   "text": "Placeholder text.",
+   "leg": "L0",
+   "photo": "manateescar",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,403 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "aurelio_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "aurelio_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "aurelio_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "aurelio_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Falls.",
+   "card": {
+    "pic": "tender",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Untouched.",
+   "card": {
+    "pic": "tender",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "olb_tender",
+   "leg": "R5",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "tender",
+   "title": "Venturi's tender",
+   "scene": [
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Aurelio on the cream cushions of the varnished launch at the quay steps, lunch laid out",
+     "cap": "Placeholder: a more interesting result."
+    },
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Aurelio on the cream cushions of the varnished launch at the quay steps, lunch laid out",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Aurelio on the cream cushions of the varnished launch at the quay steps, lunch laid out",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "tender",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Aurelio on the cream cushions of the varnished launch at the quay steps, lunch laid out",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take it",
+     "fx": {
+      "flag": "tr_throw_r5",
+      "band": {
+       "lo": 1,
+       "hi": 12,
+       "moto": 2,
+       "vs": "camille",
+       "fee": 40000
+      }
+     }
+    },
+    {
+     "t": "Refuse",
+     "fx": {
+      "flag": "olb_refused"
+     }
+    },
+    {
+     "t": "Take it and double-cross",
+     "fx": {
+      "flag": "tr_throw_r5_dx",
+      "band": {
+       "lo": 1,
+       "hi": 12,
+       "moto": 2,
+       "vs": "camille",
+       "fee": 40000
+      }
+     }
+    },
+    {
+     "t": "Help Efisio instead",
+     "fx": {
+      "bk": {
+       "efisio": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "aurelio_stern",
+   "in": "olb_party",
+   "title": "Venturi on the stern",
+   "scene": [
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Aurelio at the Lantern's stern rail at sunset, a glass in hand, the harbour behind",
+     "cap": "Placeholder: and your answer?"
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Aurelio at the Lantern's stern rail at sunset, a glass in hand, the harbour behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Aurelio at the Lantern's stern rail at sunset, a glass in hand, the harbour behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "aurelio",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Aurelio at the Lantern's stern rail at sunset, a glass in hand, the harbour behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Yes",
+     "fx": {
+      "flag": "tr_throw_r5"
+     }
+    },
+    {
+     "t": "No",
+     "fx": {
+      "flag": "olb_refused"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,909 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "mee_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "mee_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "mee_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "mee_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A garland on your mirror all season.",
+   "card": {
+    "pic": "garland",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "A photo of a new impeller before Havasu.",
+   "card": {
+    "pic": "garland",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "pat_blessing",
+   "leg": "R2",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "paddock",
+   "title": "The garland",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Mee tying a marigold garland and coloured cloth to the bow of your ski, Nico passing behind",
+     "cap": "Placeholder: a monk at dawn, or the sound check."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Mee tying a marigold garland and coloured cloth to the bow of your ski, Nico passing behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Mee tying a marigold garland and coloured cloth to the bow of your ski, Nico passing behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Mee tying a marigold garland and coloured cloth to the bow of your ski, Nico passing behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "The blessing",
+     "fx": {
+      "flag": "pat_blessed",
+      "b": 10,
+      "t": 8
+     }
+    },
+    {
+     "t": "The sound check",
+     "fx": {
+      "bk": {
+       "ying": 6
+      },
+      "b": -4
+     }
+    },
+    {
+     "t": "Ask Mee to move it",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "pat_pump",
+   "in": "camille_pump",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Mee handing over a torch in her gazebo at two in the morning, yawning",
+     "cap": "Placeholder: Mee lends the torch, then goes to bed."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Mee handing over a torch in her gazebo at two in the morning, yawning",
+     "cap": "Placeholder: the scene goes on."
+    }
+   ]
+  },
+  {
+   "id": "mee_dawn",
+   "leg": "R2",
+   "wd": 4,
+   "slot": "m",
+   "at": "spirit",
+   "label": "The blessing",
+   "when": {
+    "flag": "pat_blessed"
+   },
+   "title": "Placeholder: the monk, the water, the chant.",
+   "scene": [
+    {
+     "bg": "spirit",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Mee kneeling at the spirit house at dawn with an offering bowl, incense rising",
+     "cap": "Placeholder: the monk, the water, the chant."
+    },
+    {
+     "bg": "spirit",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Mee kneeling at the spirit house at dawn with an offering bowl, incense rising",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "spirit",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Mee kneeling at the spirit house at dawn with an offering bowl, incense rising",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "spirit",
+     "who": [
+      [
+       "mee",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Mee kneeling at the spirit house at dawn with an offering bowl, incense rising",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kneel",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "pat_res_win",
+   "k": "mee",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "pat_res",
+   "pri": 5,
+   "at": "paddock",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "The town resolves: a win",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Mee hanging a marigold garland on your ski mirror at dusk, Ton laughing behind",
+     "cap": "Placeholder: Mae Ya Nang likes you. Or the impeller does."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Mee hanging a marigold garland on your ski mirror at dusk, Ton laughing behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Mee hanging a marigold garland on your ski mirror at dusk, Ton laughing behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Mee hanging a marigold garland on your ski mirror at dusk, Ton laughing behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Tan to hold your stern at Havasu",
+     "fx": {
+      "card": "pat_card_tan"
+     },
+     "need": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "t": "Thank Mee",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "pat_res_pod",
+   "k": "mee",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "pat_res",
+   "pri": 5,
+   "at": "paddock",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The town resolves: a podium",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Ton holding out an old trophy photo at dusk on the sand, Mee beside him",
+     "cap": "Placeholder: Ton brings his father's trophy photo.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: Nico wears the garland as a joke."
+      }
+     ]
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Ton holding out an old trophy photo at dusk on the sand, Mee beside him",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Ton holding out an old trophy photo at dusk on the sand, Mee beside him",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Ton holding out an old trophy photo at dusk on the sand, Mee beside him",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Tan to hold your stern at Havasu",
+     "fx": {
+      "card": "pat_card_tan"
+     },
+     "need": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "t": "Thank Mee",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "pat_res_pts",
+   "k": "mee",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "pat_res",
+   "pri": 5,
+   "at": "paddock",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The town resolves: points",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Mee untying the garland from the bow at dusk, the paddock emptying",
+     "cap": "Placeholder: spirit needs time.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: even spirits have bad days."
+      }
+     ]
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Mee untying the garland from the bow at dusk, the paddock emptying",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Mee untying the garland from the bow at dusk, the paddock emptying",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Mee untying the garland from the bow at dusk, the paddock emptying",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Tan to hold your stern at Havasu",
+     "fx": {
+      "card": "pat_card_tan"
+     },
+     "need": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "t": "Thank Mee",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "pat_res_back",
+   "k": "mee",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "pat_res",
+   "pri": 5,
+   "at": "paddock",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "The town resolves: the back",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Mee and Rory trading impellers across a gazebo table at dusk",
+     "cap": "Placeholder: a promise for next year.",
+     "v": [
+      {
+       "when": {
+        "behind": "nico"
+       },
+       "cap": "Placeholder: the garland goes to Ton."
+      }
+     ]
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Mee and Rory trading impellers across a gazebo table at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Mee and Rory trading impellers across a gazebo table at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Mee and Rory trading impellers across a gazebo table at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Tan to hold your stern at Havasu",
+     "fx": {
+      "card": "pat_card_tan"
+     },
+     "need": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "t": "Thank Mee",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "pat_res_dnf",
+   "k": "mee",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "pat_res",
+   "pri": 5,
+   "at": "paddock",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The town resolves: no finish",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Mee lighting a stick of incense at a spirit house at dusk",
+     "cap": "Placeholder: incense at the spirit house for you."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ],
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Mee lighting a stick of incense at a spirit house at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Mee lighting a stick of incense at a spirit house at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "ton",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Mee lighting a stick of incense at a spirit house at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Tan to hold your stern at Havasu",
+     "fx": {
+      "card": "pat_card_tan"
+     },
+     "need": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "t": "Thank Mee",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "pat_res",
+   "k": "mee",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "pat_res",
+   "at": "paddock",
+   "title": "The town resolves",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: the paddock at dusk, the garland on a gazebo post, the sea gold",
+     "cap": "Placeholder: the week is over."
+    }
+   ]
+  }
+ ]
+}

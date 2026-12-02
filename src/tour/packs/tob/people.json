@@ -1,0 +1,361 @@
+{
+ "togar": {
+  "n": "Togar",
+  "full": "Togar Simanjuntak",
+  "age": 27,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "thrill",
+  "role": "support-class rider who crosses from Samosir every morning in his uncle's boat; a tenor in his family's church choir",
+  "v": "Loud, joyful, a born singer; shouts Horas! at everyone; translates for everyone and editorialises while he does it; teases foreigners kindly; never sits still.",
+  "know": [
+   "He crosses the lake from Samosir at five every morning in his uncle's boat, and he is never late.",
+   "The choir is his family's pride. At Christmas he sings the solo, and his mother cries every year.",
+   "He wants to race Havasu, and he can't afford the freight. He has never said it out loud to anyone."
+  ],
+  "cold": "Polite and quiet, which from Togar is louder than shouting.",
+  "mood": {
+   "up": "A huge grin, arms already open.",
+   "flat": "Humming, one eye on the water.",
+   "down": "The grin gone, rubbing the back of his neck.",
+   "cold": "Arms folded, not humming."
+  },
+  "look": "a Batak Indonesian man of 27, broad and strong, brown skin, short black hair, a wide grin, a small wooden cross on a cord",
+  "wear": {
+   "usual": "a dark rain jacket over a plain race bib with no number, board shorts, sandals",
+   "race": "a red-and-black race suit with blank panels",
+   "church": "a white long-sleeved shirt buttoned to the collar, dark trousers, the small wooden cross on its cord"
+  },
+  "sched": [
+   [
+    "church",
+    8,
+    11,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "balige",
+    7,
+    18,
+    {}
+   ],
+   [
+    "palmwine",
+    18,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "ruth": 2,
+   "poltak": 2,
+   "dian": 1
+  },
+  "treat": [
+   "A plate of grilled lake fish",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ],
+  "guest": {
+   "name": "TOGAR",
+   "num": 33,
+   "hull": "#8b1e2d",
+   "trim": "#f2efe8",
+   "launch": 1.0,
+   "corner": 1.0,
+   "chopR": 1.05
+  }
+ },
+ "ruth": {
+  "n": "Ruth",
+  "full": "Ompung Ruth",
+  "age": 74,
+  "g": "she",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "fear",
+  "role": "a weaver of ulos for sixty years, who gives you her own at the opening; Ompung means grandparent",
+  "v": "Speaks Batak Toba and Indonesian, never English, so her words reach you through Togar or Poltak; gentle authority; laughs at foreigners kindly; speaks in proverbs about thread and water; feeds people before she talks to them.",
+  "know": [
+   "Sixty years at the loom. One ulos takes her weeks, and she counts the threads without looking.",
+   "The ulos she gave you was woven for her grandson in Jakarta. He doesn't come home any more.",
+   "She knows the cages are killing the lake. Her nephew works for Pak Hendra, and she has said nothing."
+  ],
+  "cold": "She keeps weaving and does not look up.",
+  "mood": {
+   "up": "A wide, gap-toothed smile, both hands reaching for yours.",
+   "flat": "Calm, the shuttle moving under her hands.",
+   "down": "Looking out at the lake, lips pressed together.",
+   "cold": "Eyes on the loom, the shuttle never stopping."
+  },
+  "look": "a Batak Indonesian woman of 74, small, brown skin deeply lined, white hair in a bun, a wide gap-toothed smile, strong weaver's hands",
+  "wear": {
+   "usual": "a plain kebaya blouse and a dark sarong, a red, black and white ulos folded over one shoulder",
+   "church": "a white kebaya blouse and a dark sarong, a red, black and white ulos over one shoulder",
+   "given": "a plain kebaya blouse and a dark sarong"
+  },
+  "sched": [
+   [
+    "church",
+    8,
+    11,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "balige",
+    8,
+    11,
+    {
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "ruthhouse",
+    7,
+    18,
+    {}
+   ]
+  ],
+  "ties": {
+   "togar": 2,
+   "poltak": 2,
+   "hendra": 1
+  },
+  "treat": [
+   "A bag of oranges from the market",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "dian": {
+  "n": "Dian",
+  "full": "Dian Pratiwi",
+  "age": 28,
+  "rom": 1,
+  "town": "heart",
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "volatile",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "honest"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "role": "Jakarta photojournalist sent to shoot the race, who came for a different story: the lake",
+  "v": "Quick, angry at the right things, funny about editors; Indonesian and English; hates people who act cool about the lake; says what Dian means and then says it again sharper.",
+  "know": [
+   "Last year Dian photographed a fish die-off at the cages, and the story was killed before it ran.",
+   "The editor wants a sports story from Toba, not this one. Dian is shooting both.",
+   "If this story runs, Dian quits the paper and goes freelance. If it doesn't, Dian quits anyway."
+  ],
+  "cold": "Camera up between you, shooting anything else.",
+  "mood": {
+   "up": "A fast, crooked grin, camera lowered for once.",
+   "flat": "Watching through narrowed eyes, thumb on the shutter.",
+   "down": "Sitting on the grass, scrolling through frames, jaw tight.",
+   "cold": "Camera raised, pointed anywhere but at you."
+  },
+  "look": {
+   "w": "an Indonesian woman of 28 from Jakarta, light-brown skin, short black hair, a silver ear cuff, sharp dark eyes",
+   "m": "an Indonesian man of 28 from Jakarta, light-brown skin, short black hair, a neat short beard, sharp dark eyes"
+  },
+  "wear": {
+   "usual": "a field vest full of lens caps over a plain T-shirt, cargo trousers, sandals, a camera on a worn strap, a notebook in a back pocket"
+  },
+  "sched": [
+   [
+    "cages",
+    5,
+    9,
+    {}
+   ],
+   [
+    "balige",
+    9,
+    17,
+    {}
+   ],
+   [
+    "shore",
+    18,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "togar": 1,
+   "poltak": 1,
+   "hendra": 2,
+   "quinn": 1
+  },
+  "treat": [
+   "An iced coffee from the paddock cart",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "hendra": {
+  "n": "Hendra",
+  "full": "Pak Hendra",
+  "age": 55,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "owner of an invented fish-farm company with cages off the Balige shore; hosts the race's sponsor hospitality; wants the course moved away from his cages",
+  "v": "Hearty, proud, defensive; talks about jobs and families, never about water; Four hundred people eat because of these cages. Not a villain: a businessman afraid of his debts.",
+  "know": [
+   "Four hundred people work his cages, and he knows most of their children's names.",
+   "The company owes a feed supplier who ships through Teo, and the debt grows every month.",
+   "He knows the cages hurt the lake. He is afraid to stop."
+  ],
+  "cold": "A big smile that stays on his mouth and nowhere else.",
+  "mood": {
+   "up": "Laughing, an arm around somebody's shoulders.",
+   "flat": "Hearty and busy, checking his watch.",
+   "down": "Heavy in his chair, rubbing his gold ring.",
+   "cold": "The host's smile, eyes already on the next guest."
+  },
+  "look": "a Batak Indonesian man of 55, heavy-set, brown skin, a neat moustache, greying hair combed back",
+  "wear": {
+   "usual": "a dark long-sleeved batik shirt, pressed trousers, a gold ring, a heavy steel watch"
+  },
+  "sched": [
+   [
+    "balige",
+    17,
+    21,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "balige",
+    11,
+    17,
+    {
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "cages",
+    6,
+    14,
+    {}
+   ]
+  ],
+  "ties": {
+   "dian": 2,
+   "ruth": 1,
+   "poltak": 2,
+   "teo": 1
+  },
+  "treat": [
+   "A box of good coffee beans from the hills",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "poltak": {
+  "n": "Poltak",
+  "full": "Poltak",
+  "age": 40,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "the fixer every foreign crew hires at Toba: translates, drives, finds anything, and is related to everyone",
+  "v": "Charming, fast, jokes in three languages; In Toba everyone is your cousin. Some are expensive cousins. Maps everyone he meets into somebody's family before he finishes shaking hands.",
+  "know": [
+   "He has fixed for every foreign crew that came to the lake since 2023, and he still has all their phone numbers.",
+   "Marga, the family name every Batak carries, is why he is related to everyone: it tells you who is your brother, who is your uncle and who you may marry.",
+   "He took Pak Hendra's money to keep the press away from the cages, and he regrets it every day."
+  ],
+  "cold": "Busy on one phone, then the other, never on you.",
+  "mood": {
+   "up": "A quick, delighted grin, both phones forgotten.",
+   "flat": "One phone at his ear, waving you over anyway.",
+   "down": "Cap off, turning it in his hands.",
+   "cold": "Both phones out, eyes on the screens."
+  },
+  "look": "a Batak Indonesian man of 40, wiry, brown skin, a thin moustache, a quick smile",
+  "wear": {
+   "usual": "a plain cap with no logo, a short-sleeved shirt, jeans, two phones, a lanyard of press passes with blank cards"
+  },
+  "sched": [
+   [
+    "balige",
+    8,
+    18,
+    {}
+   ],
+   [
+    "palmwine",
+    18,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "togar": 2,
+   "ruth": 2,
+   "hendra": 2,
+   "dian": 1
+  },
+  "treat": [
+   "Two cigarettes and a coffee",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ }
+}

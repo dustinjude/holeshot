@@ -1,0 +1,163 @@
+[
+ {
+  "id": "tob_st_choir",
+  "at": "church",
+  "slot": "e",
+  "scene": [
+   {
+    "bg": "church",
+    "who": [],
+    "shot": "Wide shot: Choir practice spilling out of the open doors of the hillside church at dusk",
+    "cap": "Placeholder: choir practice."
+   },
+   {
+    "bg": "church",
+    "who": [],
+    "shot": "Medium shot: Choir practice spilling out of the open doors of the hillside church at dusk",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stop and listen",
+    "fx": {
+     "pmood": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "tob_st_horas",
+  "at": "balige",
+  "slot": "m",
+  "scene": [
+   {
+    "bg": "balige",
+    "who": [],
+    "shot": "Wide shot: Riders on the shore road waving and shouting from scooters, morning",
+    "cap": "Placeholder: Horas!"
+   },
+   {
+    "bg": "balige",
+    "who": [],
+    "shot": "Medium shot: Riders on the shore road waving and shouting from scooters, morning",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Shout it back",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "tob_st_tomb",
+  "at": "church",
+  "scene": [
+   {
+    "bg": "church",
+    "who": [
+     [
+      "poltak",
+      "flat"
+     ]
+    ],
+    "shot": "Wide shot: A family tomb with a carved Batak roof in a rice field, a family tending it",
+    "cap": "Placeholder: a family tomb."
+   },
+   {
+    "bg": "church",
+    "who": [
+     [
+      "poltak",
+      "flat"
+     ]
+    ],
+    "shot": "Medium shot: A family tomb with a carved Batak roof in a rice field, a family tending it",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Nod and pass",
+    "fx": {
+     "pmood": 3
+    }
+   },
+   {
+    "t": "Ask Poltak",
+    "fx": {
+     "bk": {
+      "poltak": 3
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "tob_st_mist",
+  "at": "balige",
+  "slot": "m",
+  "scene": [
+   {
+    "bg": "balige",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Wide shot: Thick mist over the lake at dawn, the first buoy invisible, Rory shaking his head",
+    "cap": "Placeholder: nope."
+   },
+   {
+    "bg": "balige",
+    "who": [
+     [
+      "rory",
+      "flat"
+     ]
+    ],
+    "shot": "Medium shot: Thick mist over the lake at dawn, the first buoy invisible, Rory shaking his head",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Wait",
+    "fx": {
+     "en": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "tob_st_fish",
+  "at": "palmwine",
+  "scene": [
+   {
+    "bg": "palmwine",
+    "who": [],
+    "shot": "Wide shot: Grilled lake fish on a roadside stall grill, the cook looking up",
+    "cap": "Placeholder: where are you from?"
+   },
+   {
+    "bg": "palmwine",
+    "who": [],
+    "shot": "Medium shot: Grilled lake fish on a roadside stall grill, the cook looking up",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Talk",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ }
+]

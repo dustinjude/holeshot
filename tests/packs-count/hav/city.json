@@ -1,0 +1,151 @@
+{
+ "c": "hav",
+ "n": "Lake Havasu",
+ "country": "USA",
+ "accent": "#c56a2d",
+ "trophy": "The Desert Crown",
+ "world": "Present-day Lake Havasu City, Arizona: deep-blue water between brown and red desert mountains, an old stone bridge brought from London and rebuilt over a channel, small replica lighthouses along the shore, a hard white noon, long gold evenings, pits packed with trailers and canopies, a mussel-inspection line of trailers in the sun.",
+ "allow": [
+  "Lake Havasu City",
+  "Lake Havasu",
+  "Arizona",
+  "the Colorado River",
+  "the London Bridge",
+  "the Bridgewater Channel",
+  "the Island"
+ ],
+ "deny": [],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "channel"
+ ],
+ "places": {
+  "coppercove": {
+   "n": "Copper Cove",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach",
+    "stay"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "venue": true,
+   "p": "Rows of trailers and canopies on sand, the course buoys on blue water, red mountains behind",
+   "pn": "Canopy lights, the bridge lit to the north, generators humming",
+   "acts": [
+    "hav_a_practice"
+   ]
+  },
+  "channel": {
+   "n": "The bridge and the channel",
+   "kind": "party",
+   "roles": [
+    "party",
+    "bar"
+   ],
+   "o": [
+    10,
+    27
+   ],
+   "p": "The old stone bridge over a narrow channel lined with palms and boats",
+   "pn": "The bridge lit gold, a freestyle stage on a barge, the channel crowded with boats and lights"
+  },
+  "decon": {
+   "n": "The decon line",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "p": "A line of trailers in the sun, a hot-water wash station, inspectors with clipboards",
+   "pn": "Floodlights on the wash bay"
+  },
+  "rvpark": {
+   "n": "Earl's RV",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    7,
+    22
+   ],
+   "p": "A vintage RV under a palo verde, a folding table, a 1980s stand-up ski on a stand",
+   "pn": "A string of lights on the awning, a radio playing"
+  },
+  "guideboat": {
+   "n": "Dutch's fishing boat",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    5,
+    12
+   ],
+   "dim": 1,
+   "p": "An aluminium boat at dawn on glass, rods racked, the mountains doubled in the water"
+  },
+  "enddock": {
+   "n": "The end of the dock",
+   "kind": "beach",
+   "roles": [
+    "beach"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A long wooden dock running out into blue water, a bench at the end",
+   "pn": "The dock's single light at the far end, the lake black, the bridge's glow"
+  }
+ },
+ "ev": {
+  "coppercove": {
+   "race": "Finals day, flags with no logos, the course on blue water, the paddock packed."
+  },
+  "channel": {
+   "show": "The freestyle stage lit on its barge, the channel packed with boats, the bridge gold."
+  }
+ },
+ "acts": [
+  {
+   "id": "hav_a_practice",
+   "at": "coppercove",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {},
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [],
+  "check": true
+ }
+}

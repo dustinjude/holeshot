@@ -1,0 +1,57 @@
+[
+ {
+  "id": "mia_run_l0",
+  "kind": "pickup",
+  "site": "lagoon",
+  "rev": false,
+  "night": true,
+  "cargo": "a sealed case",
+  "pay": [
+   2000,
+   2000
+  ],
+  "who": "boyd",
+  "fixed": {
+   "leg": "L0",
+   "wd": 5,
+   "slot": "n"
+  }
+ },
+ {
+  "id": "mia_run_inlet",
+  "kind": "drop",
+  "site": "lagoon",
+  "rev": true,
+  "night": true,
+  "cargo": "a sealed case",
+  "pay": [
+   3000,
+   12000
+  ],
+  "who": "boyd",
+  "when": {
+   "debt": true
+  },
+  "fixed": {
+   "leg": "L4",
+   "wd": 4,
+   "slot": "n"
+  }
+ },
+ {
+  "id": "mia_run_crew",
+  "kind": "drop",
+  "site": "lagoon",
+  "rev": false,
+  "night": true,
+  "cargo": "a sealed case",
+  "pay": [
+   1500,
+   3000
+  ],
+  "who": "boyd",
+  "when": {
+   "debt": true
+  }
+ }
+]

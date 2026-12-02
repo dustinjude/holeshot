@@ -1,0 +1,1825 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "yoyi_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "id": "yoyi_call_r1",
+   "k": "yoyi",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r2",
+   "k": "yoyi",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r3",
+   "k": "yoyi",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r4",
+   "k": "yoyi",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r5",
+   "k": "yoyi",
+   "leg": "R5",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r6",
+   "k": "yoyi",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r7",
+   "k": "yoyi",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r9",
+   "k": "yoyi",
+   "leg": "R9",
+   "wd": 1,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "yoyi_home_ideal",
+    "k": "yoyi",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "up"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 1 of yoyi home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "up"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 2 of yoyi home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "up"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 3 of yoyi home ideal.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "up"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 4 of yoyi home ideal.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "yoyi_home_strangers",
+    "k": "yoyi",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 1 of yoyi home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 2 of yoyi home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 3 of yoyi home strangers.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 4 of yoyi home strangers.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "yoyi_home_suspicious",
+    "k": "yoyi",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 1 of yoyi home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 2 of yoyi home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 3 of yoyi home suspicious.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "gate",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi at an airport gate, frame 4 of yoyi home suspicious.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "yoyi_morning",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "yoyi_leak",
+    "k": "yoyi",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi at the bay7, frame 1 of yoyi leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi at the bay7, frame 2 of yoyi leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi at the bay7, frame 3 of yoyi leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "bay7",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi at the bay7, frame 4 of yoyi leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "yoyi",
+      "down"
+     ]
+    ],
+    "shot": "Yoyi at the bay7, frame 1 of yoyi leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the bay7, frame 1 of yoyi leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "yoyi",
+       "cold"
+      ]
+     ],
+     "shot": "Yoyi at the bay7, frame 1 of yoyi leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "yoyi",
+      "down"
+     ]
+    ],
+    "shot": "Yoyi at the bay7, frame 1 of yoyi leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "bay7",
+    "who": [
+     [
+      "yoyi",
+      "cold"
+     ]
+    ],
+    "shot": "Yoyi at the bay7, frame 1 of yoyi leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "yoyi",
+     "up"
+    ]
+   ],
+   "shot": "Yoyi at the enddock, night, frame 1 of yoyi dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ],
+ "beats": [
+  {
+   "id": "yoyi_studio",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "n",
+   "at": "riveryard",
+   "fx": {},
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 1 of yoyi studio.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 2 of yoyi studio.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 3 of yoyi studio.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 4 of yoyi studio.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_first",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "wd": 3,
+   "slot": "a",
+   "at": "riveryard",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 1 of yoyi first.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 2 of yoyi first.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 3 of yoyi first.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 4 of yoyi first.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_yoyi_first"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_yoyi_first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_lux",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "e",
+   "in": "vos_party",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the marina, frame 1 of yoyi lux.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the marina, frame 2 of yoyi lux.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the marina, frame 3 of yoyi lux.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the marina, frame 4 of yoyi lux.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_debt",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": [
+    "L4",
+    "L7"
+   ],
+   "at": "riveryard",
+   "when": {
+    "t": 50
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 1 of yoyi debt.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 2 of yoyi debt.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 3 of yoyi debt.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 4 of yoyi debt.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_label",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "at": "riveryard",
+   "when": {
+    "mrep": 50,
+    "flag": "lux_follow"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 1 of yoyi label.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 2 of yoyi label.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 3 of yoyi label.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 4 of yoyi label.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_label_slack"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_label_indie"
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_talk",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "slot": "n",
+   "at": "riveryard",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 1 of yoyi talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 2 of yoyi talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 3 of yoyi talk.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 4 of yoyi talk.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "excl": 1,
+      "rom": 3
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_deadline",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 5,
+   "slot": "a",
+   "at": "riveryard",
+   "when": {
+    "flag": "mia_label_slack"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 1 of yoyi deadline.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 2 of yoyi deadline.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 3 of yoyi deadline.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the riveryard, frame 4 of yoyi deadline.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_post",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "n",
+   "ev": "call",
+   "vc": true,
+   "arc": "dark",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_credit",
+   "k": "yoyi",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "in": "hav_shore",
+   "arc": "gesture",
+   "scene": [
+    {
+     "bg": "hav:coppercove",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the coppercove, frame 1 of yoyi credit.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "hav:coppercove",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi at the coppercove, frame 2 of yoyi credit.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "yoyi_d_colada",
+   "plan": "colada",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L2"
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the window, frame 1 of yoyi d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the window, frame 2 of yoyi d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the window, frame 3 of yoyi d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the window, frame 4 of yoyi d colada.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "window",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the window, frame 5 of yoyi d colada.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_d_sandbar",
+   "plan": "sandbar",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L4"
+   },
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the dock, frame 1 of yoyi d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the dock, frame 2 of yoyi d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the dock, frame 3 of yoyi d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the dock, frame 4 of yoyi d sandbar.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the dock, frame 5 of yoyi d sandbar.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_d_rooftop",
+   "plan": "rooftop",
+   "title": "Placeholder title.",
+   "when": {
+    "leg": "L7"
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the tower, night, frame 1 of yoyi d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the tower, night, frame 2 of yoyi d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the tower, night, frame 3 of yoyi d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the tower, night, frame 4 of yoyi d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "tower",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi at the tower, night, frame 5 of yoyi d rooftop.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "need": {
+      "sober": true
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "yoyi",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "headphones",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "yoyi",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "yoyi_viral",
+   "k": "yoyi",
+   "text": "Placeholder text.",
+   "leg": "R1",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_pattaya",
+   "k": "yoyi",
+   "text": "Placeholder text.",
+   "leg": "L2",
+   "opts": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "fly": "next"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

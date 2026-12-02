@@ -1,0 +1,2083 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Tanks are full. Dives are booked. We're fine.",
+    "Hi. Bye. The boat's busy.",
+    "Wave, I'll wave back. That's the deal now.",
+    {
+     "x": "The squid's good. Go and eat it at another table.",
+     "at": "market"
+    }
+   ],
+   "flat": [
+    "Busy.",
+    "The pier's public. The boat isn't.",
+    "Say it from there. Don't come aboard.",
+    {
+     "x": "I'm eating alone tonight. On purpose. Walk on, racer.",
+     "at": "market"
+    }
+   ],
+   "down": [
+    "Not today. Not you.",
+    "I'm coiling rope. It's going better than us.",
+    "Leave it. I leave soon anyway."
+   ],
+   "cold": [
+    "No.",
+    "Sunglasses on means the shop is shut.",
+    "Engine's running. Step back from the line."
+   ]
+  },
+  "0": {
+   "up": [
+    "A racer on my pier! Mind the hose.",
+    "You look lost. Lost people book dives.",
+    "Twelve metres of visibility off Koh Larn today. I love everybody.",
+    {
+     "x": "Grilled squid is the correct answer here. Trust a captain.",
+     "at": "market"
+    }
+   ],
+   "flat": [
+    "Hi. Diving, or just looking at boats?",
+    "Can't talk long. Tanks don't fill themselves.",
+    "You're the racer who stares at hulls.",
+    {
+     "x": "Night off. Don't tell my divers how much squid I eat.",
+     "at": "market"
+    }
+   ],
+   "down": [
+    "Bad day on the water. Four seasick clients, one bucket.",
+    "The engine coughed twice. I'm not superstitious. I'm listening.",
+    "Not much to say. Ask me later."
+   ],
+   "cold": [
+    "Booking? No? Then I'm busy.",
+    "Racers think the sea is a track. It isn't.",
+    "I'm working."
+   ]
+  },
+  "1": {
+   "up": [
+    "There's the racer. Can you swim yet?",
+    "You again. The boat likes you. The boat has bad taste.",
+    "Big swell coming. You'll hate it. I'll love it.",
+    {
+     "x": "Hold still. One more for the page.",
+     "at": "pier",
+     "when": {
+      "flag": "pat_nok_photo",
+      "noflag": "pat_nok_asked"
+     }
+    }
+   ],
+   "flat": [
+    "Mai pen rai. Whatever it is.",
+    "Hey. I'm mid-knot. Talk.",
+    "Hand me that fin. No, the other one. The other other one.",
+    {
+     "x": "Every stall here says it grills the best squid. One of them is right.",
+     "at": "market"
+    }
+   ],
+   "down": [
+    "The current turned on us at the north reef. We're fine. I'm annoyed.",
+    "Somebody dropped a weight belt. Twelve hundred baht, on the bottom.",
+    "Quiet day. Sit if you want. Don't help."
+   ],
+   "cold": [
+    "Not in the mood for racers.",
+    "You know what you did. I don't need to say it.",
+    "Talk later. Or not."
+   ]
+  },
+  "2": {
+   "up": [
+    "Shade on the bow. I saved it. Don't make it a thing.",
+    "I told my crew about you. They laughed. The good kind.",
+    "Look at you. Sunburnt in all the wrong places.",
+    {
+     "x": "I ordered you squid. Don't get used to it.",
+     "at": "market"
+    },
+    {
+     "x": "You asked who sees my photos. Most people just pose. I liked that.",
+     "when": {
+      "flag": "pat_nok_asked"
+     }
+    }
+   ],
+   "flat": [
+    "Sit on the rail. Not that rail. That one's mine.",
+    "Slack tide at four. Everything goes still. Even me.",
+    "You smell like fuel and sunscreen. It works.",
+    {
+     "x": "Hold hands? No. Walk the stalls next to me. Same thing.",
+     "at": "market"
+    }
+   ],
+   "down": [
+    "Rough water all day. I'm fine. I'm always fine.",
+    "Don't ask. Sit. Look at the island with me.",
+    "Bad dive. Nobody hurt. Just bad."
+   ],
+   "cold": [
+    "You're doing the thing where you pretend. Don't.",
+    "I'm busy on purpose. Notice that.",
+    "Come back when you've got something true."
+   ]
+  },
+  "3": {
+   "up": [
+    "You! Good. I was about to be bored.",
+    "The whole crew asked about you. I said nothing. They know anyway.",
+    "Look who swam all the way over.",
+    "The sea's flat and you're here. Suspicious.",
+    "Best part of the day just walked up. Don't let it go to your head.",
+    {
+     "x": "Get on the boat. Don't ask where. You'll love it.",
+     "at": "pier"
+    },
+    {
+     "x": "Two sticks of squid, both mine. Okay. One is yours.",
+     "at": "market"
+    }
+   ],
+   "flat": [
+    "Hey, racer. Sit close. The rail's big enough.",
+    "I don't wait for people. I'm standing here by accident.",
+    "Tell me one thing that scared you today.",
+    "Mai pen rai. Unless it's about you. Then I care a little.",
+    "I like you better than the boat. Don't tell the boat.",
+    {
+     "x": "Engine's off. That means stay a while.",
+     "at": "pier"
+    },
+    {
+     "x": "The squid auntie asked about you. I said nothing. Loudly.",
+     "at": "market"
+    }
+   ],
+   "down": [
+    "Bad day. You make it a bit less bad. Annoying.",
+    "Sit by me. No talking for one minute. Then talking.",
+    "The engine's sulking. So am I. Hi."
+   ],
+   "cold": [
+    "I'm hurt. I don't do hurt well. Give me room.",
+    "Don't. I need the sea for a day.",
+    "You made me wait. I don't wait. Remember?"
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "nok_c_boat",
+   "ask": "Ask about the dive boat",
+   "st": 0,
+   "line": "Twelve divers, two crew, an engine older than me. We leave at seven. Always.",
+   "opts": [
+    {
+     "t": "\"What if somebody's late?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "sp": 2
+     },
+     "r": "Nok waves at the sea. The sea is the answer."
+    },
+    {
+     "t": "Offer to load tanks in the morning",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Take me out past the island.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3,
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_race",
+   "ask": "Ask if Nok watches the racing",
+   "st": 0,
+   "line": "From the bow. Your sport is loud, short and a bit stupid. I love it.",
+   "opts": [
+    {
+     "t": "\"A bit?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 2,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Watch moto 2 from the beach.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Diving's stupider.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_waiting",
+   "ask": "Sit on the rail with Nok",
+   "st": 1,
+   "when": {
+    "sp": 15
+   },
+   "line": "Plain question. Is someone waiting for you somewhere? I don't do puzzles.",
+   "opts": [
+    {
+     "t": "\"Nobody. A ski and a grandmother.\"",
+     "tone": "funny",
+     "need": {
+      "romnx": 0
+     },
+     "fx": {
+      "b": 2,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Someone, yes. It isn't simple.\"",
+     "tone": "honest",
+     "need": {
+      "romn": 1
+     },
+     "fx": {
+      "t": 5,
+      "sp": -3,
+      "flag": "pat_nok_someone"
+     },
+     "r": "Nok nods once. \"Simple is for fish.\""
+    },
+    {
+     "t": "Say nobody, knowing it isn't true",
+     "need": {
+      "romn": 1
+     },
+     "fx": {
+      "lie": 1,
+      "flag": "pat_nok_lied",
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Ask me again on the boat.\"",
+     "tone": "cool",
+     "need": {
+      "romnx": 0
+     },
+     "fx": {
+      "sp": 2
+     },
+     "r": "Nok grins. \"On the boat you can't walk away. Deal.\""
+    }
+   ]
+  },
+  {
+   "id": "nok_c_page",
+   "ask": "Ask about the boat's page",
+   "st": 0,
+   "when": {
+    "flag": "pat_nok_photo",
+    "noflag": "pat_nok_asked"
+   },
+   "line": "The page? Faces sell dives. Yours is a good face. Why?",
+   "opts": [
+    {
+     "t": "\"Who sees my photos, Nok?\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "pat_nok_asked",
+      "t": 3,
+      "sp": 2
+     },
+     "r": "Nok deletes them while you watch. \"Nobody, now. Happy?\""
+    },
+    {
+     "t": "\"Just curious.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_loan",
+   "ask": "Ask how a captain gets a boat",
+   "st": 1,
+   "when": {
+    "t": 54
+   },
+   "line": "My aunt lent me the money. I paid it back in four seasons. A season early.",
+   "opts": [
+    {
+     "t": "\"Your aunt must be proud.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "Nok says the aunt still checks the books. For fun."
+    },
+    {
+     "t": "\"Does your aunt dive free now?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "sp": 1
+     }
+    },
+    {
+     "t": "Nod, and say nothing",
+     "tone": "cool",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_ferry",
+   "ask": "Ask why Nok always leaves first",
+   "st": 1,
+   "when": {
+    "t": 57
+   },
+   "line": "A diver I loved took the morning ferry home. No goodbye. Now I always go first.",
+   "opts": [
+    {
+     "t": "\"I'd say goodbye.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Sit on the rail beside Nok, quiet",
+     "fx": {
+      "t": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Then go first. I'll keep up.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_name",
+   "ask": "Ask what Nok wants next",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "The boat has my grandmother's name. I want a second before forty. Same name.",
+   "opts": [
+    {
+     "t": "\"My grandmother raised me.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 3
+     },
+     "r": "Nok wants to know everything about Chela. Everything."
+    },
+    {
+     "t": "\"Name the second one after me.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3,
+      "b": 1
+     }
+    },
+    {
+     "t": "\"Why forty?\"",
+     "tone": "cool",
+     "fx": {
+      "t": 2,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_back",
+   "ask": "Tell Nok you're sorry, plainly",
+   "st": -1,
+   "line": "Say it fast. The lines come off in ten minutes.",
+   "opts": [
+    {
+     "t": "Say exactly what you did",
+     "tone": "honest",
+     "fx": {
+      "t": 8
+     }
+    },
+    {
+     "t": "\"I got scared. That's all.\"",
+     "fx": {
+      "t": 3
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. I'm floating on it.",
+    "Ha. And then? Don't stop at the good bit."
+   ],
+   "flat": [
+    "Mm. Go on. I'm checking a regulator, not ignoring you.",
+    "Keep talking. The knot needs a minute."
+   ],
+   "down": [
+    "Okay. Say all of it. I'll hold the line.",
+    "I'm listening. I'm bad at saying so."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! I'm stealing that for the boat.",
+    "That's terrible. Tell it again."
+   ],
+   "flat": [
+    "Divers laugh at worse. Barely.",
+    "One point out of ten. Sea rules."
+   ],
+   "down": [
+    "Funny. I'll laugh tomorrow, promise.",
+    "Not today. Save it. I want it later."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. I've got a boat and no plans.",
+    "Say that again, slower. I'm writing it on a slate.",
+    "You're trouble. Good trouble. Mostly."
+   ],
+   "flat": [
+    "Hm. Nice try. Try again later.",
+    "I heard that. I'm pretending I didn't. For now."
+   ],
+   "down": [
+    "Not today. Ask again when the sea's flat.",
+    "That was sweet. I hate sweet. Today, less."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "I held up a dive slate all last lap. Two letters, huge: OK. You won!",
+   "You won! One of my divers fell in cheering. I left them there a minute.",
+   "First! Come out on the boat. We're going fast somewhere. No reason."
+  ],
+  "pod": [
+   "Podium! I yelled so hard the gulls left.",
+   "Top three on our chop. Come celebrate. Fast boat, slow sunset."
+  ],
+  "pts": [
+   "Points. Fine. Next time stop braking in the swell cut.",
+   "Middle of the pack. Boring. You're not boring. Ride like it."
+  ],
+  "back": [
+   "Back of the field. The sea does that. Shake it off.",
+   "Bad water. Come out on the boat. The sea's nicer to passengers."
+  ],
+  "dnf": [
+   "It stopped? Engines quit. Divers don't. Come sit on the bow.",
+   "No finish. Tomorrow there's water too. There's always water."
+  ],
+  "crash": [
+   "You flew over the bars. Are you whole? Good. Then, wow.",
+   "That was a big one. You're standing? Then it was amazing. Sorry."
+  ],
+  "ahead": {
+   "nico": {
+    "win": [
+     "You won, and Nico looked at your stern all day. Delicious."
+    ],
+    "pod": [
+     "Ahead of Nico. The gold sunglasses came off. That's how I knew."
+    ],
+    "pts": [
+     "Ahead of Nico. Small fish beat the loud fish. Classic reef."
+    ],
+    "back": [
+     "Back of the field, but Nico was further back. The sea's funny."
+    ]
+   },
+   "camille": {
+    "win": [
+     "Camille never smiles. Today Camille didn't smile even harder."
+    ],
+    "pod": [
+     "Ahead of Camille. Camille reads water like a diver. You read it better."
+    ],
+    "pts": [
+     "Ahead of Camille on our chop. That's not nothing."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pod": [
+     "Nico was ahead. Loud fish, fast fish. Today."
+    ],
+    "pts": [
+     "Nico ahead. Don't look at the gold sunglasses. Look at the water."
+    ],
+    "back": [
+     "Nico beat you. Mai pen rai. Next sea, next fight."
+    ]
+   },
+   "camille": {
+    "pod": [
+     "Camille was ahead. Calm rider. Calm is fast out there."
+    ],
+    "pts": [
+     "Camille took the swell cut cleaner. Watch Camille's line. Steal it."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "Watched it on a phone on the bow. The whole crew yelled. You won!"
+   ],
+   "pod": [
+    "Podium! The divers made me replay it six times. Seven."
+   ],
+   "pts": [
+    "Points. Okay. Next time, no braking in the chop. I saw that."
+   ],
+   "back": [
+    "Bad race. Bad sea. Go swim in something warm. It helps."
+   ],
+   "dnf": [
+    "Your ski quit. You didn't. Text me one word."
+   ],
+   "crash": [
+    "I saw you fly. Send me one word. Any word. Now."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "nok_meet",
+   "leg": "R2",
+   "wd": 1,
+   "slot": "e",
+   "at": "pier",
+   "label": "A dive boat at the pier",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok hoses down dive tanks on the deck of a wooden dive boat at the pier at night, the deck light on, cap backwards.",
+     "cap": "The last dive boat in. Its captain hoses tanks and sings, badly, at the sea."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok turns the hose aside on the dive boat's deck at night, sunglasses hanging on the cord, grinning toward the camera.",
+     "say": [
+      [
+       "nok",
+       "A racer. I can tell. You walk like the pier owes you money."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok leans on the boat's rail above the concrete pier at night, the hose dripping, eyebrows raised toward the camera.",
+     "say": [
+      [
+       "nok",
+       "Question. Can racers swim? Or do you just sit on top of the sea?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Throw me in and find out.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": 5,
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Better than you sing.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4,
+      "b": 4
+     }
+    },
+    {
+     "t": "\"Beautiful boat.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "sp": 1
+     },
+     "r": "Everybody says the boat. Nok has heard it."
+    }
+   ]
+  },
+  {
+   "id": "nok_photo",
+   "leg": "R2",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "a",
+   "at": "pier",
+   "label": "Nok's boat at the pier",
+   "when": {
+    "met": "nok"
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok on the dive boat's deck at the pier in bright afternoon sun, grinning over the back of a raised phone.",
+     "cap": "Nok shoots you against the tank rack. Then again. Then a third, for the light."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok thumbs through a phone on the deck in afternoon sun, sunglasses pushed up, eyebrows raised, the tank rack behind.",
+     "say": [
+      [
+       "nok",
+       "For the boat's page. A racer on my deck. The divers' mothers will book."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Who sees these?\"",
+     "tone": "honest",
+     "remember": "nok",
+     "fx": {
+      "flag": "pat_nok_asked",
+      "t": 4,
+      "sp": 2,
+      "b": 2
+     },
+     "then": [
+      {
+       "bg": "pier",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "shot": "Nok turns a phone face down on a dive tank on the deck in afternoon sun, shrugging, half a smile.",
+       "cap": "Nok shrugs and deletes all three while you watch.",
+       "say": [
+        [
+         "nok",
+         "Nobody, now. The page is real: tanks, fish, sunburnt clients. Ask Ying."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"Get my good side.\"",
+     "tone": "cool",
+     "fx": {
+      "flag": "pat_nok_photo",
+      "sp": 3,
+      "b": 2
+     }
+    },
+    {
+     "t": "Hoist a tank like a trophy",
+     "tone": "funny",
+     "fx": {
+      "flag": "pat_nok_photo",
+      "sp": 4,
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_big",
+   "leg": "R2",
+   "wd": 6,
+   "slot": "n",
+   "at": "pier",
+   "label": "The deck light on Nok's boat",
+   "limit": "night",
+   "when": {
+    "met": "nok",
+    "sp": 25
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok sits on the dive boat's bow at the pier at night under the deck light, cap off, a phone's glow on Nok's face.",
+     "cap": "The deck light is on. Nok is reading the tide table and pretending not to wait.",
+     "v": [
+      {
+       "when": {
+        "flag": "pat_nok_photo",
+        "noflag": "pat_nok_asked"
+       },
+       "cap": "Nok snaps one more of you against the pier lamps. For the page, apparently."
+      }
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok points out green lights of squid boats offshore from the dive boat's rail at night, grinning toward the camera.",
+     "say": [
+      [
+       "nok",
+       "Squid boats. Green lights pull them up from the deep. Works on racers too."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok sits on a dive tank on the boat's deck at night, elbows on knees, laughing, the deck light warm overhead.",
+     "say": [
+      [
+       "nok",
+       "Race tomorrow. Early night, good racer. I'm a terrible influence."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok stands close at the dive boat's rail at night, cap off, looking straight toward the camera, pier lamps soft behind.",
+     "say": [
+      [
+       "nok",
+       "I don't do slow. You've got about one minute. I'm counting."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay aboard tonight",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "sp": 55
+     },
+     "fx": {
+      "sp": 8,
+      "b": 5
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "cap": "Nok kisses you first. Of course Nok does."
+      },
+      {
+       "kind": "insert",
+       "insert": "baylights",
+       "night": true,
+       "cap": "Across the bay, the beach road's lights go out one block at a time."
+      },
+      {
+       "kind": "black",
+       "cap": "Somewhere past Koh Larn the tide turns. Nobody checks the table."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "cap": "Race day, six o'clock. Nok, dressed and capped, is already untying the lines."
+      }
+     ]
+    },
+    {
+     "t": "Kiss Nok, then go and sleep",
+     "heart": true,
+     "tone": "funny",
+     "fx": {
+      "sp": 5,
+      "b": 4
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "cap": "One kiss, hard. Then Nok points up the pier. \"Go sleep. Win.\""
+      }
+     ]
+    },
+    {
+     "t": "\"Race tomorrow. Save me the minute.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_last_con",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "pier",
+   "label": "Nok's boat, last night",
+   "var": "nok_last",
+   "pri": 5,
+   "when": {
+    "flag": "pat_nok_photo",
+    "noflag": "pat_nok_asked"
+   },
+   "fx": {
+    "flag": "pat_nok_con",
+    "rom": 4,
+    "scar": [
+     15,
+     10
+    ]
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "cold"
+      ]
+     ],
+     "shot": "Nok coils a bow line on the dive boat's deck at the pier at night, sunglasses on despite the dark, not looking up.",
+     "cap": "Ying found it first: a gossip page. You, on Nok's deck, against the tanks."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "cold"
+      ]
+     ],
+     "shot": "Nok straightens on the deck at night under the deck light, arms folded, facing the camera, sunglasses still on.",
+     "say": [
+      [
+       "nok",
+       "A page in Bangkok paid more than a week of dives. It's a photo. Mai pen rai."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "down"
+      ]
+     ],
+     "shot": "Nok steps from the pier onto the dive boat's bow at night, the engine running, half turned away from the camera.",
+     "say": [
+      [
+       "nok",
+       "Everybody asks who sees them. You never asked."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Was any of it real?\"",
+     "tone": "honest",
+     "fx": {
+      "b": -5
+     },
+     "r": "Nok doesn't answer. The boat backs out past the pier lamps."
+    },
+    {
+     "t": "Walk back up the pier",
+     "fx": {
+      "pmood": -3
+     }
+    }
+   ],
+   "vgate": {
+    "met": "nok"
+   }
+  },
+  {
+   "id": "nok_last_lied",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "pier",
+   "label": "Nok's boat, last night",
+   "var": "nok_last",
+   "pri": 4,
+   "when": {
+    "flag": "pat_nok_lied"
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     20,
+     10
+    ],
+    "sp": -15
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [],
+     "shot": "An empty berth at the concrete pier at night, one coiled line left on a bollard, pier lamps on black water.",
+     "cap": "Nok's berth is empty. The boat left at dawn, the night guard says. Alone."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "down"
+      ]
+     ],
+     "cap": "Two a.m. A text from Nok, all in Thai. You run it through a translator."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "down"
+      ]
+     ],
+     "cap": "\"Someone waits for you. You said nobody. I don't wait. Good race, racer.\""
+    }
+   ],
+   "ch": [
+    {
+     "t": "Write back the truth, too late",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "pmood": -3
+     }
+    }
+   ],
+   "vgate": {
+    "met": "nok"
+   }
+  },
+  {
+   "id": "nok_last_boat",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "pier",
+   "label": "Nok's boat, last night",
+   "var": "nok_last",
+   "pri": 3,
+   "when": {
+    "flag": "pat_nok_someone"
+   },
+   "fx": {
+    "rom": 4,
+    "scar": [
+     10,
+     5
+    ],
+    "sp": -10
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [],
+     "shot": "The concrete pier at night, a dive boat's stern light far out on black water, one coiled line left on an empty bollard.",
+     "cap": "Nok's boat is already out past the pier lamps. A night charter, the guard says."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "Two a.m. A text from Nok, all in Thai. You run it through a translator."
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "\"You told me true. Someone waits. I don't wait, and I don't make anyone wait.\""
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'm sorry, Nok.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "pmood": -3
+     }
+    }
+   ],
+   "vgate": {
+    "met": "nok"
+   }
+  },
+  {
+   "id": "nok_last_end",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "pier",
+   "label": "Nok's boat, last night",
+   "var": "nok_last",
+   "pri": 2,
+   "when": {
+    "sp": 25
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok sits on the dive boat's bow at the pier at night, cap in both hands, deck light on, the dark sea beyond.",
+     "say": [
+      [
+       "nok",
+       "You fly at seven. I dive at seven. Same hour. Funny."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok stands at the boat's rail at night, close, looking straight toward the camera, sunglasses hanging on the cord.",
+     "say": [
+      [
+       "nok",
+       "I don't wait for anyone. So if you've got something to say, now."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Grand Cayman has a wall. Come dive it. Then stay.\"",
+     "heart": true,
+     "tone": "wild",
+     "need": {
+      "b": 40,
+      "sp": 60
+     },
+     "fx": {
+      "trav": 1,
+      "rom": 2,
+      "flag": "pat_nok_follow",
+      "sp": 6
+     },
+     "then": [
+      {
+       "bg": "pier",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "shot": "Nok laughs on the dive boat's bow at night, tossing the cap up and catching it, pier lamps behind.",
+       "say": [
+        [
+         "nok",
+         "Cayman. Fine. My cousin takes the boat. I'm bringing my own fins."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"Havasu. You've never seen a desert.\"",
+     "heart": true,
+     "tone": "funny",
+     "remember": "nok",
+     "need": {
+      "sp": 35
+     },
+     "fx": {
+      "flag": "hv_nok",
+      "rom": 7,
+      "sp": 4
+     },
+     "r": "Nok says yes before thinking. Nok never does that."
+    },
+    {
+     "t": "\"Thank you for the week, Nok.\"",
+     "tone": "honest",
+     "fx": {
+      "flag": "pat_nok_memory",
+      "rom": 0,
+      "keep": "Nok's dive slate with the tide times",
+      "b": 3
+     },
+     "then": [
+      {
+       "bg": "pier",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "shot": "Nok holds a white dive slate up toward the camera on the deck at night, pencilled tide times too small to read, half a smile.",
+       "say": [
+        [
+         "nok",
+         "Tide times for the week. So you know when to come back."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "vgate": {
+    "met": "nok"
+   }
+  },
+  {
+   "id": "nok_last_any",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "pier",
+   "label": "Nok's boat, last night",
+   "var": "nok_last",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok coils the last line on the dive boat's deck at the pier at night, deck light on, raising one hand toward the camera.",
+     "say": [
+      [
+       "nok",
+       "Fly safe, racer. Come back when the sea's flat. It's flat in April."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Next year, Captain.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "Wave from the end of the pier",
+     "fx": {
+      "b": 1
+     }
+    }
+   ],
+   "vgate": {
+    "met": "nok"
+   }
+  },
+  {
+   "id": "nok_res",
+   "k": "nok",
+   "in": "pat_res",
+   "when": {
+    "met": "nok",
+    "noflag": [
+     "pat_nok_lied",
+     "pat_nok_someone",
+     "pat_nok_photo"
+    ]
+   },
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "Nok: \"Watched from the boat. Deck light's on late, if you're walking.\"",
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "cap": "Nok: \"Whole boat yelled. The clients thought we hit a reef.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "cap": "Nok: \"Podium. Second or third? Divers only count air.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pts"
+        }
+       },
+       "cap": "Nok: \"Smart fish hide mid-pack. Smart racers too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "cap": "Nok: \"Rough sea. Mai pen rai. The fish had a bad day too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "cap": "Nok: \"Heard you went in. OK? Answer. Then I stop checking.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nok_res2",
+   "k": "nok",
+   "in": "pat_res",
+   "when": {
+    "met": "nok",
+    "flag": [
+     "pat_nok_photo",
+     "pat_nok_asked"
+    ],
+    "noflag": [
+     "pat_nok_lied",
+     "pat_nok_someone"
+    ]
+   },
+   "scene": [
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "cap": "Nok: \"Watched from the boat. Deck light's on late, if you're walking.\"",
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "cap": "Nok: \"Whole boat yelled. The clients thought we hit a reef.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "cap": "Nok: \"Podium. Second or third? Divers only count air.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pts"
+        }
+       },
+       "cap": "Nok: \"Smart fish hide mid-pack. Smart racers too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "back"
+        }
+       },
+       "cap": "Nok: \"Rough sea. Mai pen rai. The fish had a bad day too.\""
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "cap": "Nok: \"Heard you went in. OK? Answer. Then I stop checking.\""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "nok_d_dive",
+   "plan": "pat_dive",
+   "limit": "kiss",
+   "when": {
+    "met": "nok"
+   },
+   "scene": [
+    {
+     "bg": "pier",
+     "light": "day",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok stows two snorkel masks and fins in a crate on the dive boat's deck at the pier, gold light before sunset, Koh Larn beyond.",
+     "cap": "Nok has the engine warm. Koh Larn and back before the light goes."
+    },
+    {
+     "bg": "pier",
+     "light": "day",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok at the dive boat's wheel at the pier in gold light before sunset, cap backwards, grinning toward the camera over one shoulder.",
+     "say": [
+      [
+       "nok",
+       "Rule one: stay where I can see your fins. There's no rule two."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok sits on the dive boat's rail at the pier at night under the deck light, a towel round the neck, hair slicked back, laughing.",
+     "cap": "Koh Larn at sundown: a reef, a parrotfish on your heels, Nok laughing."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok eats noodles from a paper cup, sitting cross-legged on the boat's deck bench at night, pier lamps behind.",
+     "say": [
+      [
+       "nok",
+       "One question each. True answers only. Divers' rules."
+      ]
+     ]
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok leans forward on the deck bench at night, cup set down, looking straight toward the camera, sunglasses hanging on the cord.",
+     "say": [
+      [
+       "nok",
+       "Mine first. What scares you? Not the sea. I watched you in the sea."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Nok instead of answering",
+     "heart": true,
+     "tone": "wild",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "cap": "Salt, noodles, and Nok laughing halfway through it."
+      }
+     ]
+    },
+    {
+     "t": "\"The first turn. Every single time.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "t": 2,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Parrotfish.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4,
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_d_market",
+   "plan": "pat_market",
+   "limit": "kiss",
+   "when": {
+    "met": "nok"
+   },
+   "scene": [
+    {
+     "bg": "market",
+     "wear": {
+      "nok": "off"
+     },
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok in a loose white linen shirt on a red plastic stool at a squid stall under bare bulbs at night, own plate in front, waving toward the camera.",
+     "cap": "Nok has two stools and one plate of squid, and the plate is not negotiable."
+    },
+    {
+     "bg": "market",
+     "wear": {
+      "nok": "off"
+     },
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok laughs across a plastic table under bare bulbs at night, pointing a skewer at an old cook fanning a charcoal grill.",
+     "say": [
+      [
+       "nok",
+       "That auntie feeds every captain on the pier. She knows liars by how they eat."
+      ]
+     ]
+    },
+    {
+     "bg": "market",
+     "wear": {
+      "nok": "off"
+     },
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Nok walks between food stalls under bare bulbs at night, eating mango from a stick, glancing back toward the camera.",
+     "say": [
+      [
+       "nok",
+       "Walk. Markets are for walking. Sitting is for tourists and me."
+      ]
+     ]
+    },
+    {
+     "bg": "market",
+     "wear": {
+      "nok": "off"
+     },
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Nok stops at the market's edge at night where the bulbs end, the dark beach road beyond, sunglasses hanging on the cord.",
+     "say": [
+      [
+       "nok",
+       "The boat leaves at seven. I don't walk people home. I might walk you halfway."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Walk halfway, then kiss Nok",
+     "heart": true,
+     "tone": "wild",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ],
+       "cap": "Halfway turns out to be a lamppost. Nok decides it counts."
+      }
+     ]
+    },
+    {
+     "t": "\"Halfway it is. Good night, Captain.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Race Nok to the lamppost",
+     "tone": "wild",
+     "fx": {
+      "sp": 4,
+      "b": 3
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "nok_t_tanks",
+   "when": {
+    "seen": "nok_meet",
+    "leg": "R2"
+   },
+   "bid": true,
+   "text": "Tanks are clean. You still owe me a swim test, racer.",
+   "opts": [
+    {
+     "t": "\"Name the day.\"",
+     "tone": "wild",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_t_reef",
+   "when": {
+    "seen": "nok_d_dive",
+    "leg": "R2"
+   },
+   "bid": true,
+   "text": "The parrotfish came back looking for you. I said you have a race.",
+   "opts": [
+    {
+     "t": "\"Tell it I'll call.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_t_moto",
+   "when": {
+    "leg": "R2",
+    "wd": 6,
+    "slot": "e",
+    "met": "nok"
+   },
+   "bid": true,
+   "text": "Watched moto 1 from the bow. You brake in the swell cut. Stop that.",
+   "opts": [
+    {
+     "t": "\"Yes, Captain.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Come and show me.\"",
+     "tone": "wild",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_t_radio",
+   "when": {
+    "seen": "nok_big",
+    "leg": "R2"
+   },
+   "bid": true,
+   "photo": "radio",
+   "text": "Channel nine, if you ever need a captain. Joke. Mostly not a joke.",
+   "opts": [
+    {
+     "t": "\"Over and out, Captain.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_t_cayman",
+   "leg": "R3",
+   "when": {
+    "flag": "pat_nok_memory"
+   },
+   "photo": "postcard",
+   "text": "Heard you're at Cayman. Best wall in the world, they say. Second best is mine.",
+   "opts": [
+    {
+     "t": "\"Yours is better.\"",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Pin it up in the box",
+     "fx": {
+      "keep": "A postcard of Koh Larn from Nok"
+     }
+    }
+   ]
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "New town, new water. Racer! I found the best swim already.",
+    "The locals hate me. I dived their spot before breakfast.",
+    "There you are. The paddock's loud. I like it."
+   ],
+   "flat": [
+    "I'm here. I don't wait. I'm just here.",
+    "The water here is the wrong colour. I'm adjusting.",
+    "Sit. Tell me which buoy scares you."
+   ],
+   "down": [
+    "I miss my boat. It's a boat. I know. Still.",
+    "Bad dive. The current here doesn't know me.",
+    "Quiet day. Stand by me. That's enough."
+   ],
+   "cold": [
+    "Not now. I'm thinking about home.",
+    "I came a long way. Don't make it longer.",
+    "Later. I need some water that isn't yours."
+   ]
+  },
+  "chats": [
+   {
+    "id": "nok_f_reef",
+    "ask": "Ask what Nok found under the water today",
+    "line": "A wall, a fish I can't name, and a diver who panicked. I calmed one of them.",
+    "opts": [
+     {
+      "t": "\"Which one?\"",
+      "tone": "funny",
+      "fx": {
+       "b": 2,
+       "sp": 2
+      }
+     },
+     {
+      "t": "\"Take me down tomorrow.\"",
+      "tone": "wild",
+      "fx": {
+       "sp": 3
+      }
+     }
+    ]
+   },
+   {
+    "id": "nok_f_boat",
+    "ask": "Ask about the boat back home",
+    "line": "My cousin runs it. Badly. The boat sends me angry photos.",
+    "opts": [
+     {
+      "t": "\"Go back if you need to.\"",
+      "tone": "honest",
+      "fx": {
+       "t": 3,
+       "b": 2
+      }
+     },
+     {
+      "t": "\"The boat will survive.\"",
+      "tone": "funny",
+      "fx": {
+       "b": 2,
+       "sp": 1
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "I held up the slate again. OK, huge letters. Every diver here knows you now."
+   ],
+   "pod": [
+    "Podium! I yelled. The locals yelled because I yelled."
+   ],
+   "pts": [
+    "Points. Fine. Stop braking in the chop. I'll keep saying it."
+   ],
+   "back": [
+    "Bad water. Come swim. The sea's nicer when it isn't racing."
+   ],
+   "dnf": [
+    "Engines quit. You didn't. Come sit by me."
+   ],
+   "crash": [
+    "I ran the whole beach. Are you whole? Say it. Then, wow."
+   ]
+  },
+  "sched": [
+   [
+    "@water",
+    6,
+    12,
+    {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@pits",
+    12,
+    20,
+    {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   [
+    "@bar",
+    20,
+    24,
+    {
+     "leg": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ]
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "light": "night",
+   "who": [
+    [
+     "nok",
+     "up"
+    ]
+   ],
+   "shot": "Nok at the end of a wooden dock on a desert lake at night, cap off, making the divers' OK sign toward the camera, laughing.",
+   "say": [
+    [
+     "nok",
+     "So this is a desert. It's a beach that forgot the sea."
+    ]
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "pat_nok_con"
+   },
+   "x": "Your face on a gossip page, Nok's tanks behind you. Nok never wrote back.",
+   "card": {
+    "pic": "ghostpost",
+    "lines": [
+     "One photo from a dive boat at Jomtien, sold to a page in Bangkok.",
+     "You never did ask who sees them."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "pat_nok_lied"
+   },
+   "x": "A text from Jomtien at two in the morning. You had it translated twice.",
+   "card": {
+    "pic": "phonebuzz",
+    "lines": [
+     "Nok's boat left the pier early on the last morning.",
+     "The translation said the same thing both times."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "pat_nok_someone"
+   },
+   "x": "A stern light going out past the pier at Jomtien, the night you told the truth.",
+   "card": {
+    "pic": "phonebuzz",
+    "lines": [
+     "Nok doesn't wait, and wouldn't make you.",
+     "The text said so. You kept it anyway."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "pat_nok_follow"
+   },
+   "x": "From Cayman on, Nok dived every morning and watched every moto from the sand.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "Nok Chaiyaporn left the boat with a cousin and came to see the wall.",
+     "Nok stayed for the paddock, and for you."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "hv_nok"
+   },
+   "x": "A promise made on a dive boat at Jomtien: Havasu, and a desert.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Nok had never seen a desert.",
+     "That was the whole point of the promise."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "pat_nok_memory"
+   },
+   "x": "A dive slate in your bag all season, the tide times for one week at Jomtien.",
+   "card": {
+    "pic": "slate",
+    "lines": [
+     "One boat, one pier, one week at Jomtien.",
+     "Nok wrote the tide times so you'd know when to come back."
+    ]
+   }
+  },
+  {
+   "x": "A dive boat at Jomtien that left at seven, always seven. You still look for it.",
+   "card": {
+    "pic": "pier",
+    "lines": [
+     "Nok Chaiyaporn, captain of a small dive boat at the pier.",
+     "Leaves at seven. Always seven. Doesn't wait."
+    ]
+   }
+  }
+ ]
+}
