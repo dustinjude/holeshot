@@ -1,0 +1,490 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "clive_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "clive_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "clive_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "clive_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Indicted.",
+   "card": {
+    "pic": "gtbar",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Retires to Surrey.",
+   "card": {
+    "pic": "gtbar",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Flips.",
+   "card": {
+    "pic": "gtbar",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "cay_clive",
+   "leg": "R3",
+   "wd": [
+    1,
+    2
+   ],
+   "slot": "e",
+   "at": "gtbar",
+   "label": "A round from Clive",
+   "title": "Placeholder: forward-looking structures.",
+   "scene": [
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Clive at the open-sided bar raising a glass, fans turning, cruise ships lit beyond",
+     "cap": "Placeholder: forward-looking structures."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Clive at the open-sided bar raising a glass, fans turning, cruise ships lit beyond",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Clive at the open-sided bar raising a glass, fans turning, cruise ships lit beyond",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Clive at the open-sided bar raising a glass, fans turning, cruise ships lit beyond",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask what your sponsor banks here for",
+     "fx": {
+      "t": -3
+     }
+    },
+    {
+     "t": "Let him talk",
+     "fx": {
+      "flag": "cay_clive_vos"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_envelope",
+   "k": "teo",
+   "leg": "R3",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "gtbar",
+   "title": "The envelope",
+   "scene": [
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "teo",
+       "up"
+      ],
+      [
+       "clive",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Teo sliding a sealed envelope along the bar, Clive pretending not to watch",
+     "cap": "Placeholder: carry it to the Lantern at the party."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "teo",
+       "up"
+      ],
+      [
+       "clive",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Teo sliding a sealed envelope along the bar, Clive pretending not to watch",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "teo",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Teo sliding a sealed envelope along the bar, Clive pretending not to watch",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "gtbar",
+     "who": [
+      [
+       "clive",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Teo sliding a sealed envelope along the bar, Clive pretending not to watch",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take it",
+     "fx": {
+      "flag": "cay_run"
+     }
+    },
+    {
+     "t": "Refuse",
+     "fx": {
+      "debt": {
+       "boyd": 2000
+      }
+     }
+    },
+    {
+     "t": "Take it and open it later",
+     "fx": {
+      "flag": [
+       "cay_run",
+       "cay_opened"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_lantern",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "n",
+   "fixed": true,
+   "at": "lantern",
+   "title": "The party at anchor",
+   "scene": [
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: The Lantern's aft deck at night, lights and music, the first gusts lifting the awning",
+     "cap": "Placeholder: the Easter party at anchor."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: The Lantern's aft deck at night, lights and music, the first gusts lifting the awning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: The Lantern's aft deck at night, lights and music, the first gusts lifting the awning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "lantern",
+     "who": [
+      [
+       "clive",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: The Lantern's aft deck at night, lights and music, the first gusts lifting the awning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Deliver it",
+     "fx": {
+      "dirty": 5000
+     },
+     "need": {
+      "flag": "cay_run"
+     }
+    },
+    {
+     "t": "Keep it",
+     "fx": {
+      "card": "cay_card_envelope",
+      "debt": {
+       "boyd": 5000
+      }
+     },
+     "need": {
+      "flag": "cay_run"
+     }
+    }
+   ]
+  }
+ ]
+}

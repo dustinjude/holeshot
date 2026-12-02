@@ -1,7 +1,13 @@
 // ---------- the view from behind the rider ----------
 // The race is still run on a flat map. Here its (x, y) become (x, z) with y up, and the camera rides low behind your ski.
 // A ski model points along +x. If the 3D library or WebGL is missing, the overhead view above is used instead.
-const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,cx:0,cz:0,pi:0};
+const T3=window.THREE||null, G={on:false,lastT:0,ch:0,cy:0,sw:0,td:0,cx:0,cz:0,pi:0};
+// How far the race camera may turn its aim toward the turn buoy, in radians, in portrait (half that in landscape and with
+// reduced motion). A guess until Dustin rides it: if the ski sliding toward the outside of the picture through a turn feels
+// like the camera looking away, try .12.
+const CAM_AIM=.2;
+// The least space between two 'rider right behind you' markers at the foot of the screen, in CSS pixels.
+const MARK_GAP=26;
 const PAL3={
   havasu:{zen:'#2a74c6',hor:'#cfe2e8',deep:'#0d4868',shal:'#3aa3b0',sand:'#dcc797',wet:'#b9a06c',top:'#bfa76f',tree:'#7d8c4c',rock:'#a8835c',far:'#a98468',fog:.00024,cloud:.45,sun:[-.5,.5,-.7]},
   pattaya:{zen:'#1a6ad0',hor:'#d5eef2',deep:'#083f78',shal:'#2fb0c6',sand:'#efe1b6',wet:'#cbb886',top:'#4a9150',tree:'#2f7d3f',rock:'#7d8a70',far:'#5f9280',fog:.00022,cloud:.75,sun:[.3,.6,-.74]},
@@ -225,7 +231,7 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.45; vA=aA; vW
 void main(){float n=texture2D(uDet,vW.xz*.023).b*.6+texture2D(uDet,vW.zx*.071).b*.4; float e=smoothstep(1.,.35,abs(vA.y));
   float a=vA.x*e*(.16+.84*smoothstep(.4,.62,n+.12*vA.x)); gl_FragColor=vec4(fogged(vec3(.95,.985,1.),distance(cameraPosition,vW)),a*.7);}`}));
    G.wake.frustumCulled=false; G.wake.renderOrder=-4; G.scene.add(G.wake);}
-  // the way ahead: chevrons lying on the water down the middle of the lane, part of the rider aids
+  // the way ahead: chevrons lying on the water along the racing line (g3Guide), part of the rider aids
   {const g=new T3.BufferGeometry(); G.GN=16;
    G.gp=new Float32Array(G.GN*12*3); G.gc=new Float32Array(G.GN*12*4);
    g.setAttribute('position',new T3.BufferAttribute(G.gp,3).setUsage(T3.DynamicDrawUsage));
@@ -244,8 +250,9 @@ void main(){vec4 w=vec4(position,1.); w.y=waveY(w.xz)*waveF(w.xz)+.4; vC=aC; gl_
    g.setAttribute('aS',new T3.BufferAttribute(G.ps,1).setUsage(T3.DynamicDrawUsage));
    g.setAttribute('aA',new T3.BufferAttribute(G.pa,1).setUsage(T3.DynamicDrawUsage));
    G.spray=new T3.Points(g,new T3.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,
+     // spray close to the camera thins out and is capped in size, so it can't white out the screen
      vertexShader:`attribute float aS,aA; uniform float uPx; varying float vA;
-void main(){vec4 mv=viewMatrix*vec4(position,1.); vA=aA; gl_PointSize=aS*uPx/max(1.,-mv.z); gl_Position=projectionMatrix*mv;}`,
+void main(){vec4 mv=viewMatrix*vec4(position,1.); float d=max(1.,-mv.z), ps=aS*uPx/d; vA=aA*clamp(.093*d/aS,.25,1.); gl_PointSize=min(ps,uPx*.22); gl_Position=projectionMatrix*mv;}`,
      fragmentShader:`varying float vA; void main(){float r=length(gl_PointCoord-.5); gl_FragColor=vec4(.96,.985,1.,vA*smoothstep(.5,.12,r));}`}));
    G.spray.frustumCulled=false; G.spray.renderOrder=3; G.scene.add(G.spray);}
   // the finish banner's checkers
@@ -562,7 +569,8 @@ function g3Site(){
     m.material.userData.own=true; m.rotation.x=-Math.PI/2; m.position.set(site.shore.x-5100,14,(by0+by1)/2); S.add(m);
   }
   // things standing on it
-  const kind=site.id==='pattaya'||site.id==='lagoon'||site.id==='cayman'?'palm':site.id==='glacier'?'pine':site.banks?'canopy':'scrub', tr=[], te=[], um=[], ca=[];
+  // a course can name its own trees (site.flora); without it the trees are picked as they always were
+  const kind=site.flora||(site.id==='pattaya'||site.id==='lagoon'||site.id==='cayman'?'palm':site.id==='glacier'?'pine':site.banks?'canopy':'scrub'), tr=[], te=[], um=[], ca=[];
   PROPS.forEach((p,i)=>{
     const y=Math.max(0,g3Ground(p.x,p.y))-.3;
     if(p.t===2) tr.push({x:p.x,y,z:p.y,a:hash(i,1,73)*TAU,sx:p.s*(kind==='canopy'?1.05:kind==='palm'?1.25:kind==='pine'?1.45:1.1)});
@@ -597,6 +605,7 @@ function g3Site(){
    const g=new T3.PlaneGeometry(w*2,18), uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*w*2/18,uv.getY(i));
    const m=new T3.Mesh(g,G.matChk); m.position.set(f.x,55,f.y); m.rotation.y=-Math.atan2(f.tx,-f.ty); S.add(m);}
   g3Scenery(S,P);
+  if(typeof g3Extra==='function') g3Extra(S,P);   // the new courses' own scenery (pro3.js), when it is built in
   g3Backdrop(S,P,(bx0+bx1)/2,(by0+by1)/2,Math.hypot(bx1-bx0,by1-by0)/2+(site.banks?1500:4600));
   G.pa.fill(0); G.ps.fill(0); G.pl.fill(0);
 }
@@ -671,6 +680,15 @@ function g3SkiGeo(s){
 // The rider is a jointed figure. Hips ride the seat, boots stay in the footwells and gloves stay on the grips;
 // knees and elbows are worked out from those each frame, so the body can stand, lean and steer.
 const RIG={hip:[-4,9.9],sh:[4.4,5.1,2.95],neck:[4.95,6.05],hj:[0,-.35,1.45],ua:3.2,fa:3,th:5.3,sn:4.7};
+// How a ski heels over in a turn, all drawing only (the physics never sees it).
+// BANK is how far the hull rolls, in radians, per unit of lean: the one knob for how laid over a turn looks (.5 to .8).
+// BANK_MAX is the most the hull may roll from lean and waves together, in radians (.6 is about 34 degrees).
+// BANK_LIFT raises the hull by that share of its beam times the sine of its roll, so the inside rail sits on the water
+// instead of sinking through it and showing as loose pieces of hull beside the ski.
+// LEAN_IN is the rider's own roll relative to the hull; the banked hull already carries most of the lean, and more than
+// this pulls the outside glove off its grip.
+// HIP_IN is how far the hips slide to the inside of a turn; more than about 1.6 also pulls the outside glove off its grip.
+const BANK=.6, BANK_MAX=.6, BANK_LIFT=.3, LEAN_IN=.2, HIP_IN=1.6;
 function g3RiderGeo(s){
   const jersey=C3(s.hull), vest=C3(s.trim), lid=lum(s.trim)<.25?C3('#f2f5f3'):vest, blk=C3('#0b1013'), dk=C3('#1b2227'), pants=C3('#20282e'), skin=C3('#2a3238');
   // torso: ovals strung along the spine, fuller in the chest, under a vest with dark side panels
@@ -702,12 +720,15 @@ function g3IK(a,b,l1,l2,px,py,pz,up,lo){
 }
 function g3Pose(s,sq,near){
   if(s.model) return;                          // a model's rider is part of the model
+  //<R6 boats: nobody is drawn aboard; only the wheel turns with the helm>
+  if(s.boat){s.rig.bar.rotation.y=-s.steer*.42; return;}
+  //</R6>
   const R=s.rig, st=s.gy, lean=s.lean;
   // hips come up off the seat in the air and in rough water, and slide to the inside of a turn; the body leans with them
   // a winner stands up tall to celebrate
   const ch=s.cheer>0?Math.min(1,s.cheer*2,(4-s.cheer)*3):0;
-  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*1.6);
-  R.torso.rotation.set(lean*.36*(1-ch),0,.1*st-.07*sq+.4*ch);
+  R.torso.position.set(R.hx+.9*st+.6*ch,R.hy+1.6*st+.3*s.rough*sq+1.8*ch,lean*HIP_IN);
+  R.torso.rotation.set(lean*LEAN_IN*(1-ch),0,.1*st-.07*sq+.4*ch);
   R.head.rotation.set(-lean*.22,-s.steer*.3-lean*.25,.06-.05*st);
   R.bar.rotation.y=s.skinMesh?0:-s.steer*.42;     // a painted model's bars are part of the hull and do not turn
   // under a rigged rider the built body is hidden, but its joints are still worked out, near or far, to pose the rig
@@ -726,11 +747,14 @@ function g3Pose(s,sq,near){
   }
   if(R.k3){g3RigPose(s); if(R.bkM) R.bk.matrix.multiplyMatrices(R.torso.matrix,R.bkM);}
 }
-function g3Plate(n){
+//<R6 plate colour: bg is the player's own plate colour (s.plate); without it the plate is white with dark numbers as before>
+function g3Dark(hex){const v=parseInt(String(hex).slice(1),16)||0; return ((v>>16&255)*.3+(v>>8&255)*.59+(v&255)*.11)/255<.45;}
+//</R6>
+function g3Plate(n,bg){
   const c=mk(96,60), x=c.getContext('2d');
-  x.fillStyle='#fdfdf8'; x.beginPath(); x.moveTo(10,2); x.arcTo(94,2,94,58,10); x.arcTo(94,58,2,58,10); x.arcTo(2,58,2,2,10); x.arcTo(2,2,94,2,10); x.closePath(); x.fill();
+  x.fillStyle=bg||'#fdfdf8'; x.beginPath(); x.moveTo(10,2); x.arcTo(94,2,94,58,10); x.arcTo(94,58,2,58,10); x.arcTo(2,58,2,2,10); x.arcTo(2,2,94,2,10); x.closePath(); x.fill();
   // three-digit numbers are squeezed to fit the plate rather than shrunk
-  x.fillStyle='#0b1013'; x.font="italic 800 50px 'Barlow Condensed','Arial Narrow',Arial,sans-serif"; x.textAlign='center'; x.textBaseline='middle';
+  x.fillStyle=bg&&g3Dark(bg)?'#fafaf6':'#0b1013'; x.font="italic 800 50px 'Barlow Condensed','Arial Narrow',Arial,sans-serif"; x.textAlign='center'; x.textBaseline='middle';
   const tw=x.measureText(String(n)).width, k=Math.min(1,80/Math.max(1,tw));
   x.save(); x.translate(48,33); x.scale(k,1); x.fillText(String(n),0,0); x.restore();
   const t=new T3.CanvasTexture(c); t.generateMipmaps=false; t.minFilter=T3.LinearFilter; return t;
@@ -742,8 +766,9 @@ function g3Skis(){
   if(!G.plGeo){G.plGeo=new T3.PlaneGeometry(1,1); G.backM=new T3.Matrix4().makeBasis(new T3.Vector3(0,0,1),new T3.Vector3(.647,.762,0),new T3.Vector3(-.762,.647,0));}
   for(const s of skis){
     s.g3s=new T3.Mesh(G.shGeo,G.shMat); s.g3s.renderOrder=-3; s.g3s.scale.set(s.sh.L+s.sh.S+8,s.sh.B*2+6,1); G.shG.add(s.g3s);
-    const g=new T3.Group(), geo=g3SkiGeo(s), rg=g3RiderGeo(s), bar=g3Bar(s.sh), M=x=>new T3.Mesh(x,G.mat);
-    const pm=new T3.MeshBasicMaterial({map:g3Plate(s.num)}); pm.userData.own=true;
+    // a boat (s.boat) gets its own hull from g3BoatGeo2 once that is built in; everything else is a ski as before
+    const g=new T3.Group(), geo=s.boat&&typeof g3BoatGeo2==='function'?g3BoatGeo2(s):g3SkiGeo(s), rg=g3RiderGeo(s), bar=g3Bar(s.sh), M=x=>new T3.Mesh(x,G.mat);
+    const pm=new T3.MeshBasicMaterial({map:g3Plate(s.num,s.plate/*<R6/>*/)}); pm.userData.own=true;
     // hx, hy: where the hips sit; fx, fy, fz: where the feet go; gz: how far out the grips are. A painted ski model moves them to fit its own shape.
     const R=s.rig={torso:M(rg.torso),head:M(rg.head),bar:M(geo.bar),ua:[M(rg.ua),M(rg.ua)],fa:[M(rg.fa),M(rg.fa)],th:[M(rg.th),M(rg.th)],sn:[M(rg.sn),M(rg.sn)],
       fz:geo.fz,hx:RIG.hip[0],hy:RIG.hip[1],fx:-.6,fy:6.3,gz:4.15};
@@ -753,17 +778,23 @@ function g3Skis(){
     g.add(body,fit,R.bar,R.torso); for(const q of R.limbs) g.add(q);
     s.hull3=[body,fit,R.bar];                    // the built ski, hidden when a painted ski model takes its place
     for(const sd of [-1,1]){const pl8=new T3.Mesh(G.plGeo,pm); pl8.scale.set(4.6,2.9,1); pl8.position.set(geo.plate[0],geo.plate[1],sd*geo.plate[2]); pl8.rotation.set(sd*-.2,sd<0?Math.PI:0,0); g.add(pl8); s.hull3.push(pl8);}
-    {const bk=new T3.Mesh(G.plGeo,pm); bk.scale.set(3.5,2.5,1); bk.setRotationFromMatrix(G.backM); bk.position.set(1.95-2.2*.762,2.65+2.2*.647,0); R.torso.add(bk); R.bk=bk;}
+    {const bk=new T3.Mesh(G.plGeo,pm); bk.scale.set(3.5,2.5,1); bk.setRotationFromMatrix(G.backM); bk.position.set(1.95-2.2*.762,2.65+2.2*.647,0); R.torso.add(bk); R.bk=bk;
+     bk.visible=!s.blank;   //<R6/> a ski with blank plates has no number on the rider's back either
+    }
     s.parts=g.children.slice(); s.hullBox=new T3.Box3().setFromBufferAttribute(geo.body.attributes.position);
     // a patrol ski carries a light bar ahead of the bars: a red lamp and a blue one, lit turn about (render3)
     s.lights=null;
     if(s.cop){
       const lamp=(c,z)=>{const m=new T3.Mesh(new T3.BoxGeometry(1.3,.9,2.1),new T3.MeshBasicMaterial({color:c})); m.material.userData.own=true; m.position.set(bar[0]+2.4,bar[1]+1.3,z); g.add(m); return m;};
       s.lights=[lamp(0xff2a2a,-1.1),lamp(0x2a6bff,1.1)];
+      //<R6 boat lamps: a boat's are bigger and sit along the top of its console's windscreen (g3BoatGeo2 in run.js: the
+      // console's top is at bar[1]+.85 and the screen stands 2.6 over it, 4.4 to 6.1 ahead of the wheel)>
+      if(s.boat) s.lights.forEach((m,i)=>{m.scale.set(1.25,1.25,1.5); m.position.set(bar[0]+5.2,bar[1]+.85+2.6+.55,(i?1:-1)*1.75);});
+      //</R6>
     }
     G.skiG.add(g); s.g3=g; s.gp=0; s.gr=0; s.gy=0; s.gl=s.lands; s.ge=0; s.skin=null; s.skinMesh=null; s.model=false;
   }
-  G.ch=pl.h; G.sw=0; G.cy=0;
+  G.ch=pl.h; G.sw=0; G.cy=0; G.td=0;
   g3UseModels(); g3UseBases(); g3UseRiders();
 }
 
@@ -791,9 +822,9 @@ function g3Spray(dt){
       for(;s.ge>.014;s.ge-=.014){const sd=rnd()<.5?1:-1, o=26+rnd()*30, f=(rnd()-.5)*10;
         g3Emit(s.x-c*(4+f)-sn*sd*B,y+.5,s.y-sn*(4+f)+c*sd*B,s.vx*.8-sn*sd*o,8+rnd()*18*q,s.vy*.8+c*sd*o,2.2,6.5,.28+rnd()*.2,.3*q);}
     }else{
-      // a rival's rooster tail
+      // a rival's rooster tail, kept low and thin so the skis behind it in the pack stay readable
       for(;s.ge>.016;s.ge-=.016){const o=(rnd()-.5)*26;
-        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(44+rnd()*56)*q,s.vy*.5+c*o,5.5,21,.7+rnd()*.5,.6*q);}
+        g3Emit(s.x-c*S,y+2,s.y-sn*S,s.vx*.5-sn*o,(26+rnd()*30)*q,s.vy*.5+c*o,4.5,14,.6+rnd()*.4,.55*q);}
     }
     const hard=Math.abs(s.lean)>.5||Math.abs(s.slip)>34;
     if(hard) for(let i=0;i<4;i++){
@@ -813,6 +844,10 @@ function g3Spray(dt){
   }
   const g=G.spray.geometry; g.attributes.position.needsUpdate=true; g.attributes.aS.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
+// The drawn wake behind each ski: its foam spreads WAKE_SPREAD units to each side beyond the first 4 over the trail's life,
+// and its alpha falls as (1-age)^WAKE_FADE. At 20 and 1.9 ten wakes don't lay a white sheet over the water, and the foam
+// still covers most of the band where core.js makes a wake felt (22 units each side for WAKE_T). 14 and 2.2 give less foam.
+const WAKE_SPREAD=20, WAKE_FADE=1.9;
 function g3Wakes(){
   const L=TRAIL_LIFE, t=wd.t, P=G.wp, A=G.wa; let n=0;
   for(const s of skis){
@@ -820,7 +855,7 @@ function g3Wakes(){
     wakeGeom(s,t);
     const X=s.wx, Y=s.wy, T=s.wa, NX=s.wnx, NY=s.wny;
     for(let i=0;i<s.wm-1&&n<G.WMAX-12;i++){
-      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+30*Math.pow(u0,.6), w1=4+30*Math.pow(u1,.6), a0=Math.pow(1-u0,1.4), a1=Math.pow(1-u1,1.4);
+      const u0=clamp(T[i]/L,0,1), u1=clamp(T[i+1]/L,0,1), w0=4+WAKE_SPREAD*Math.pow(u0,.6), w1=4+WAKE_SPREAD*Math.pow(u1,.6), a0=Math.pow(1-u0,WAKE_FADE), a1=Math.pow(1-u1,WAKE_FADE);
       const q=[[X[i]+NX[i]*w0,Y[i]+NY[i]*w0,a0,1],[X[i]-NX[i]*w0,Y[i]-NY[i]*w0,a0,-1],[X[i+1]+NX[i+1]*w1,Y[i+1]+NY[i+1]*w1,a1,1],[X[i+1]-NX[i+1]*w1,Y[i+1]-NY[i+1]*w1,a1,-1],[X[i],Y[i],a0,0],[X[i+1],Y[i+1],a1,0]];
       for(const k of [0,4,2,2,4,5,4,1,5,5,1,3]){P[n*3]=q[k][0]; P[n*3+1]=0; P[n*3+2]=q[k][1]; A[n*2]=q[k][2]; A[n*2+1]=q[k][3]; n++;}
     }
@@ -828,13 +863,29 @@ function g3Wakes(){
   const g=G.wake.geometry; g.setDrawRange(0,n); g.attributes.position.needsUpdate=true; g.attributes.aA.needsUpdate=true;
 }
 
+// The guide's sideways offset at every path point (guideLine in core.js), worked out once per course and direction: PATH
+// is a new array on every load. The 3D chevrons and the flat view's chevrons both read it.
+function guideOffs(){
+  if(G.goffP!==PATH){G.goffP=PATH; G.goff=guideLine(PATH,TURNS,N);}
+  return G.goff;
+}
+// The point on the guide at path point j, and the direction of the bent line there: the chord between its neighbours on
+// the guide, so a chevron in a bend points where the line goes rather than along the lane centre.
+function guidePt(go,j){
+  const p=PATH[j], q0=PATH[(j-1+N)%N], q1=PATH[(j+1)%N], o0=go[(j-1+N)%N], o1=go[(j+1)%N], o=go[j];
+  const ex=q1.x-q1.ty*o1-q0.x+q0.ty*o0, ey=q1.y+q1.tx*o1-q0.y-q0.tx*o0, el=Math.hypot(ex,ey)||1;
+  return {x:p.x-p.ty*o, y:p.y+p.tx*o, tx:ex/el, ty:ey/el};
+}
+// The way-ahead chevrons (rider aids) run along the racing line, bent to the inside of each turn buoy, so a rider who
+// follows them takes the buoys clean.
 function g3Guide(){
   const P=G.gp, C=G.gc, g=G.guide.geometry; let n=0;
   G.guide.visible=mode==='race'&&opt.aids==='on'&&pl.out<=0&&gmode!=='drag';
   if(!G.guide.visible) return;
+  const go=guideOffs();
   for(let k=0;k<G.GN;k++){
-    const j=(pl.idx+5+k*3)%N, p=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p.c>0?[1,.78,.16]:p.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p.w*.2);
-    const T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
+    const j=(pl.idx+5+k*3)%N, p0=PATH[j], a=.5*Math.min(1,k/2)*Math.min(1,(G.GN-k)/5), col=p0.c>0?[1,.78,.16]:p0.c<0?[.95,.25,.2]:[1,1,1], w=Math.min(30,p0.w*.2);
+    const p=guidePt(go,j), T=[p.x+p.tx*16,p.y+p.ty*16], T2=[p.x+p.tx*4,p.y+p.ty*4];
     for(const sd of [-1,1]){
       const L=[p.x-p.ty*sd*w-p.tx*12,p.y+p.tx*sd*w-p.ty*12], L1=[L[0]+p.tx*12,L[1]+p.ty*12];
       for(const q of [T,L1,L,T,L,T2]){P[n*3]=q[0]; P[n*3+1]=0; P[n*3+2]=q[1]; C[n*4]=col[0]; C[n*4+1]=col[1]; C[n*4+2]=col[2]; C[n*4+3]=a; n++;}
@@ -847,15 +898,18 @@ function g3Proj(x,y,z){
   const v=G.v.set(x,y,z).applyMatrix4(G.cam.matrixWorldInverse); if(v.z>-8) return null;
   v.applyMatrix4(G.cam.projectionMatrix); return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H];
 }
-function g3Tag(s){
+// a rival's name over their ski; put holds the boxes already drawn this frame, and a name that would touch one is left out
+function g3Tag(s,put){
   const d=Math.hypot(s.x-pl.x,s.y-pl.y); if(d>1000||d<40) return;
   const p=g3Proj(s.x,s.g3.position.y+27,s.y); if(!p||p[0]<24||p[0]>W-24||p[1]<hudBottom+16||p[1]>H*.8) return;
   const tx=s.name.toUpperCase(), big=s===tagA;
   ctx.font="600 "+(big?13:11)+"px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
-  const w=ctx.measureText(tx).width+12, y=p[1]-10;
+  const w=ctx.measureText(tx).width+12, y=p[1]-10, x0=p[0]-w/2;
+  for(const r of put) if(x0<r[0]+r[2]+2&&r[0]<x0+w+2&&y-11<r[1]+9&&r[1]-11<y+9) return;
+  put.push([x0,y,w]);
   ctx.globalAlpha=clamp(1.5-d/700,.35,1);
-  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(p[0]-w/2,y-9,w,18);
-  ctx.fillStyle=s.hull; ctx.fillRect(p[0]-w/2,y+7,w,2);
+  ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(x0,y-9,w,18);
+  ctx.fillStyle=s.hull; ctx.fillRect(x0,y+7,w,2);
   ctx.fillStyle=COL.foam; ctx.fillText(tx,p[0],y+.5);
   ctx.globalAlpha=1;
 }
@@ -884,17 +938,40 @@ function render3(){
   if(G.cer){
     // the ceremony: a slow drift from side to side in front of the podium
     const c=G.cer, a=c.a0+Math.sin(clock*.28)*.3, d=W<H?86:112; px=c.x+Math.cos(a)*d; pz=c.z+Math.sin(a)*d; py=W<H?17:22; tx=c.x; tz=c.z; ty=W<H?9:17; G.ch=pl.h;
+  //<R6 preview: the turntable's own camera>
+  }else if(G.tt&&idle){
+    const o=g3PreviewCam(); px=o[0]; py=o[1]; pz=o[2]; tx=pl.x; ty=o[3]; tz=pl.y; G.ch=pl.h;
+  //</R6>
   }else if(idle){
     const a=clock*.2+1; px=pl.x+Math.cos(a)*170; pz=pl.y+Math.sin(a)*170; py=64; tx=pl.x; ty=9; tz=pl.y; G.ch=pl.h;
   }else{
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
     G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
-    const k=mode==='count'?1+.35*(1-Math.min(1,countT/3)):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
+    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski.
+    // pl.tl is the lap the next buoy is on. Past the last lap that buoy lies beyond the flag, so on the run to the line the
+    // camera does not turn toward it, and the ski is in the middle of the picture when the flag drops.
+    let fw=0, fx=0, fz=0;
+    if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
+      const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
+      const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
+      const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+      if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
+      fw=fw*fw*(3-2*fw);
+    }
+    // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
+    // movement never hints at when the band will drop.
+    const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
     // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
     const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
     px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
-    tx=cx+Math.cos(G.ch)*ah; tz=cz+Math.sin(G.ch)*ah; ty=13;
+    // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
+    // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
+    // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
+    const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
+    G.td+=(ta-G.td)*Math.min(1,dt*3);
+    const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
+    tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
   }
   G.cx=px; G.cz=pz;
   {const l=Math.hypot(tx-px,tz-pz)||1; G.fx=(tx-px)/l; G.fz=(tz-pz)/l;}
@@ -902,7 +979,8 @@ function render3(){
   const jy=shake?Math.sin(clock*53)*shake*.5:0;
   cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*.5,tz);
   if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*.045+(shake?Math.sin(clock*47)*shake*.004:0));
-  const fov=G.cer?(W<H?66:48):(W<H?80:54)+(idle?0:6*q);
+  let fov=G.cer?(W<H?66:48):(W<H?80:54)+(idle?0:6*q);
+  if(G.tt&&idle) fov=34;   //<R6/> the turntable is seen through a longer lens
   if(Math.abs(fov-cam.fov)>.05){cam.fov=fov; cam.updateProjectionMatrix();}
   cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
   G.sky.position.copy(cam.position); G.water.position.set(px,0,pz);
@@ -916,9 +994,10 @@ function render3(){
     const hop=s.air>0?Math.max(0,s.z-s.hw):0, up=2.2*hop/(1+hop/30);
     let pt=Math.atan2(hf-hb,26)*.9+.03+.05*sq*s.thr;
     if(s.air>0) pt+=.07+clamp(s.vz*.005,-.1,.16);
-    const rl=s.lean*.36-Math.atan2(hr-hl,16)*.8;
+    // the hull heels over into the turn and with the swell across it, and rises as it banks so its inside rail stays on the water
+    const rl=clamp(s.lean*BANK-Math.atan2(hr-hl,16)*.8,-BANK_MAX,BANK_MAX);
     s.gp+=(pt-s.gp)*Math.min(1,dt*10); s.gr+=(rl-s.gr)*Math.min(1,dt*10);
-    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5,s.y);
+    s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5+Math.abs(Math.sin(s.gr))*s.sh.B*BANK_LIFT,s.y);
     if(!s.me){
       // a rival that comes between the camera and your ski would fill the screen: it is left out, and a marker at the foot of the screen stands in for it
       const dx=s.x-px, dz=s.y-pz, fw=dx*G.fx+dz*G.fz;
@@ -930,6 +1009,9 @@ function render3(){
     s.gy+=((s.air>0||s.soft>0?1:Math.min(.6,s.rough*sq*1.2))-s.gy)*Math.min(1,dt*(s.air>0?12:5));
     g3Pose(s,sq,idle||(s.x-px)*(s.x-px)+(s.y-pz)*(s.y-pz)<520*520);
   }
+  //<R6 preview: only the player's ski is on the turntable>
+  if(G.tt){for(const s of skis) if(!s.me&&s.g3){s.g3.visible=false; s.g3s.visible=false;}}
+  //</R6>
   // floats and buoys bob on it
   {const m=G.tmp, fl=G.fl, e=m.elements;
    for(let i=0;i<fl.length;i++){const f=fl[i]; m.makeScale(f.s,f.s,f.s); e[12]=f.x; e[13]=g3H(f.x,f.z)+f.s*.25; e[14]=f.z; G.flM.setMatrixAt(i,m);}
@@ -939,6 +1021,7 @@ function render3(){
     if(wd.go) G.bandT+=dt; else G.bandT=0;
     G.band.visible=G.bandT<.5; G.band.position.y=5-G.bandT*G.bandT*220; G.band.rotation.z=G.bandT*1.5;
   }
+  if(G.tt&&G.band) G.band.visible=false;   //<R6/> no start band across the turntable
   TURNS.forEach((g,i)=>{const m=G.tb[i]; m.position.y=g3H(g.x,g.y)-1.5; m.rotation.z=g.wob*.45*Math.sin(clock*13); m.rotation.x=g.wob*.3*Math.cos(clock*11);});
   if(G.cer) g3CerFrame(dt);
   if(dt>0){g3Spray(dt); g3Wakes(); g3FwFrame(dt);}
@@ -956,15 +1039,32 @@ function render3(){
     ctx.fillStyle=g; ctx.fillRect(0,H*.3,W,H*.45);
   }
   if(racing){
-    // name the four nearest rivals in view, not the whole field
-    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)).slice(0,4);
-    for(const s of near) g3Tag(s);
-    for(const s of ais){
-      if(s.g3.visible) continue;
-      if(s.gs==null||mode!=='race') continue;
-      const x=clamp(W/2+s.gs*3.2,26,W-26), y=H-14, sd=s.gs<0?-1:1;
-      ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+    // name up to four rivals in view, not the whole field: the rider directly ahead first, then the nearest. A name that
+    // would cover one already drawn is left out rather than painted over it.
+    //<R6 marked rivals: their tags are drawn by hudOverlay (proTags in draw.js); the other names keep off them>
+    const mb=proBoxes();
+    const near=ais.filter(s=>s.g3.visible&&!mb.some(r=>r[3]===s)).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)), ia=tagA?near.indexOf(tagA):-1;
+    if(ia>0){near.splice(ia,1); near.unshift(tagA);}
+    const put=mb.map(r=>[r[0],r[1],r[2]]); for(const s of near.slice(0,4)) g3Tag(s,put);
+    //</R6>
+    // Rivals hidden right behind you get a marker at the foot of the screen, on the side they are on. The row sits above the
+    // phone's home bar (safeB), between the steering pads, and in Items either side of the item button. The markers are
+    // spread MARK_GAP apart so none sits on another; where a stretch is too short for them all, they overlap rather than leave it.
+    const M=[];
+    if(mode==='race') for(const s of ais) if(!s.g3.visible&&s.gs!=null) M.push({s,x:W/2+s.gs*3.2});
+    if(M.length){
+      M.sort((a,b)=>a.x-b.x);
+      const lo=opt.ctrl==='hold'?104:26, hi=W-lo, y=H-safeB-16;
+      const segs=gmode==='items'?[[lo,W/2-58,M.filter(m=>m.x<W/2)],[W/2+58,hi,M.filter(m=>m.x>=W/2)]]:[[lo,hi,M]];
+      for(const [a,b,R] of segs){
+        for(let i=0;i<R.length;i++) R[i].x=Math.max(clamp(R[i].x,a,b),i?R[i-1].x+MARK_GAP:a);
+        for(let i=R.length-1;i>=0;i--) R[i].x=Math.max(a,Math.min(R[i].x,i<R.length-1?R[i+1].x-MARK_GAP:b));
+      }
+      for(const m of M){
+        const s=m.s, x=m.x, sd=s.gs<0?-1:1;
+        ctx.fillStyle='rgba(6,32,42,.7)'; ctx.beginPath(); ctx.moveTo(x-15,y+6); ctx.lineTo(x+15,y+6); ctx.lineTo(x+sd*3,y-13); ctx.closePath(); ctx.fill();
+        ctx.fillStyle=s.hull; ctx.beginPath(); ctx.moveTo(x-10,y+3); ctx.lineTo(x+10,y+3); ctx.lineTo(x+sd*2,y-8); ctx.closePath(); ctx.fill();
+      }
     }
     if(mode==='race') g3Cue();
   }
@@ -1139,7 +1239,7 @@ function g3Bottle(){
   return new T3.Mesh(b.done(),G.matSki);
 }
 function g3Figure(ri){
-  const r=RACERS[ri]||RACERS[0], rg=g3RiderGeo({hull:r.hull,trim:r.trim}), M=x=>new T3.Mesh(x,G.mat), F=new T3.Group();
+  const r=cerLook(ri)/*<R6/>*/, rg=g3RiderGeo({hull:r.hull,trim:r.trim}), M=x=>new T3.Mesh(x,G.mat), F=new T3.Group();
   const R={torso:M(rg.torso),head:M(rg.head),ua:[M(rg.ua),M(rg.ua)],fa:[M(rg.fa),M(rg.fa)],th:[M(rg.th),M(rg.th)],sn:[M(rg.sn),M(rg.sn)]};
   R.head.position.set(RIG.neck[0],RIG.neck[1],0); R.torso.add(R.head); F.add(R.torso);
   for(const q of R.ua.concat(R.fa,R.th,R.sn)) F.add(q);
@@ -1272,7 +1372,7 @@ function g3CerLabels(){
     const r=cer.rows[f.i]; if(!r) continue;
     G.v.set(0,c.D+c.H[f.i]+(f.i?23:30),c.Zs[f.i]).applyMatrix4(c.g.matrixWorld);
     const q=g3Proj(G.v.x,G.v.y,G.v.z); if(!q) continue;
-    const s=(RACERS[r.ri]||{name:r.name}).name.toUpperCase();
+    const s=cerLook(r.ri,r.name).name.toUpperCase();   //<R6/>
     ctx.font="700 15px 'Barlow Condensed','Arial Narrow',sans-serif"; const tw=ctx.measureText(s).width+14;
     ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(q[0]-tw/2,q[1]-11,tw,22);
     ctx.fillStyle=MEDAL[f.i]; ctx.fillRect(q[0]-tw/2,q[1]+9,tw,3);
@@ -1348,11 +1448,30 @@ function g3UseModels(){
 // every pixel of the picture is traced back to the spot on the hull it covers, and the new colour is chosen from where that
 // spot is. The built rider rides on top and moves as before. Which model a racer gets goes by their craft.
 const BASES=['models/ski-blue/','models/ski-116/','models/ski-105/'];
+//<R6 miami: a fourth base>
+// Dustin's own ski, models/ski-miami/. No craft maps to it: a ski rides it only when it asks for it by name (s.base), which
+// the pro player's does. With s.stamp it keeps its own paint, and only the number plates and the name are stamped on; without,
+// it is repainted like the other three. It is not fetched until a ski asks, so free play never downloads it. BASE_OWN: from
+// this index on a base keeps its own picture (for stamping), its normal map and its roughness map.
+BASES.push('models/ski-miami/');
+const BASE_OWN=3;
+function g3BaseOf(s){const i=s.base?BASES.indexOf(s.base):-1; return i>=0?i:BASE_OF[s.sh.mark]||0;}
+function g3BaseAsk(i){
+  if(!G.baseAsk) G.baseAsk={};
+  if(G.baseAsk[i]) return; G.baseAsk[i]=1;
+  g3Load(BASES[i]).then(gl=>{
+    let mesh=null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o=>{if(o.isMesh&&!mesh) mesh=o;});
+    if(mesh&&mesh.material.map) g3Work({bi:i,mesh},true);
+  }).catch(()=>{});
+}
+// what the paint depends on beyond the hull, the trim, the number and the name; nothing for a ski with none of it set
+function g3SkinMore(s){return s.slash||s.plate||s.blank||s.stamp?'|'+(s.slash||'')+','+(s.plate||'')+','+(s.blank?1:0)+(s.stamp?1:0):'';}
+//</R6>
 const BASE_OF=[0,1,1,2,2];                     // by craft mark: GP1800, Sea-Doo 325, Sea-Doo 350, FX SVHO, Ultra
 const SKIN_N=1024;
 function g3Bases(){
   G.bases=[]; G.skinTex={}; G.skinQ=[];
-  BASES.forEach((dir,i)=>g3Load(dir).then(gl=>{
+  BASES.forEach((dir,i)=>i>=BASE_OWN/*<R6/> fetched when asked for*/?null:g3Load(dir).then(gl=>{
     let mesh=null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o=>{if(o.isMesh&&!mesh) mesh=o;});
     if(mesh&&mesh.material.map) g3Work({bi:i,mesh},false);
   }).catch(()=>{}));
@@ -1381,24 +1500,30 @@ function g3Base(j){
   else{const t=new T3.BufferGeometry(); t.setAttribute('position',new T3.BufferAttribute(pos,3)); if(idx) t.setIndex(new T3.BufferAttribute(idx,1)); t.computeVertexNormals(); nrm=t.attributes.normal.array;}
   const N=SKIN_N, c=mk(N,N), x=c.getContext('2d'); x.drawImage(mesh.material.map.image,0,0,N,N);
   const src=x.getImageData(0,0,N,N).data; c.width=c.height=1;
-  return skinCall({type:'prep',bi:j.bi,src,pos,nrm,uv,idx,N}).then(F=>{
+  //<R6 miami: its own surface is kept>
+  const own=j.bi>=BASE_OWN?{normalMap:mesh.material.normalMap||null,roughnessMap:mesh.material.roughnessMap||null}:null;
+  //</R6>
+  return skinCall({type:'prep',bi:j.bi,src,pos,nrm,uv,idx,N,keep:!!own}).then(F=>{
     // the shape in the ski's own frame: bow along +x, keel at y=0, rider's right along +z, one unit long
     const geo=new T3.BufferGeometry();
     geo.setAttribute('position',new T3.BufferAttribute(F.P,3)); geo.setAttribute('normal',new T3.BufferAttribute(F.Q,3)); geo.setAttribute('uv',new T3.BufferAttribute(uv,2));
     if(idx) geo.setIndex(new T3.BufferAttribute(idx,1));
     geo.computeBoundingSphere();
     mesh.geometry.dispose(); mesh.material.map.dispose(); mesh.material.dispose();
-    G.bases[j.bi]={geo,F,mesh:[]}; g3UseBases();
+    G.bases[j.bi]={geo,F,mesh:[],own/*<R6/>*/}; g3UseBases();
   });
 }
 // What the paint depends on. The player's ski is painted at full size; rivals, seen from further off, at half.
-function g3SkinKey(s,bi){return bi+'|'+s.hull+'|'+s.trim+'|'+s.num+'|'+s.name+'|'+(s.me?1:0);}
+function g3SkinKey(s,bi){return bi+'|'+s.hull+'|'+s.trim+'|'+s.num+'|'+s.name+'|'+(s.me?1:0)+g3SkinMore(s)/*<R6/>*/;}
 function g3UseBases(){
   if(!G.bases) return;
   const want={};
   for(const s of skis){
     if(!s.hull3||!s.g3||s.model) continue;
-    const bi=BASE_OF[s.sh.mark]||0, B=G.bases[bi]; if(!B) continue;
+    //<R6 boats keep their own hull; a ski may ask for a base by name>
+    if(s.boat) continue;
+    const bi=g3BaseOf(s), B=G.bases[bi]; if(!B){if(bi>=BASE_OWN) g3BaseAsk(bi); continue;}
+    //</R6>
     const key=g3SkinKey(s,bi); want[key]=1;
     if(s.skin===key) continue;
     const tex=G.skinTex[key];
@@ -1416,11 +1541,17 @@ function g3SkinNext(){
   Promise.resolve(p).catch(()=>{}).then(()=>{if(G.skinQ.length) setTimeout(g3SkinNext,16); else G.skinBusy=false;});
 }
 function g3PaintJob(j){
-  const B=G.bases[j.bi], s=j.s, racer={hull:s.hull,trim:s.trim,num:s.num,name:s.name}, gl=skinGlyphs(racer);
+  const B=G.bases[j.bi], s=j.s, racer={hull:s.hull,trim:s.trim,num:s.num,name:s.name};
+  //<R6 the player's own slash and plate colours, blank plates, and paint kept under a stamp>
+  if(s.slash) racer.slash=s.slash; if(s.plate) racer.plate=s.plate;
+  if(s.blank){racer.blank=true; racer.name='';}
+  if(s.stamp&&B.own) racer.stamp=true;
+  //</R6>
+  const gl=skinGlyphs(racer);
   return skinCall({type:'paint',bi:j.bi,racer,half:!s.me,plate:gl.plate,name:gl.name}).then(r=>{
     const t=new T3.CanvasTexture(skinFinish(r)); t.flipY=false; t.encoding=T3.LinearEncoding; t.anisotropy=Math.min(4,G.r.capabilities.getMaxAnisotropy());
     G.skinTex[j.key]=t;
-    for(const o of skis) if(o.hull3&&!o.model&&o.skin!==j.key&&g3SkinKey(o,j.bi)===j.key&&(BASE_OF[o.sh.mark]||0)===j.bi) g3PutBase(o,B,t,j.key);
+    for(const o of skis) if(o.hull3&&!o.model&&!o.boat&&o.skin!==j.key&&g3SkinKey(o,j.bi)===j.key&&g3BaseOf(o)===j.bi/*<R6/>*/) g3PutBase(o,B,t,j.key);
   });
 }
 // The heavy part of the work runs in a worker thread, so the game keeps drawing while a model is read or a ski is painted.
@@ -1443,15 +1574,19 @@ function skinCall(m){
 }
 // What the worker does with a message. A worker keeps each model's prep, so painting only needs the racer's details.
 function skinDo(m,P){
-  if(m.type==='prep'){const p=skinPrep(m.src,m.pos,m.nrm,m.uv,m.idx,m.N); P[m.bi]=p; return p.F;}
+  if(m.type==='prep'){const p=skinPrep(m.src,m.pos,m.nrm,m.uv,m.idx,m.N); if(m.keep) p.src=m.src; /*<R6/> the picture itself, for stamping*/ P[m.bi]=p; return p.F;}
   if(m.type==='paint') return skinPaint(P[m.bi],m.racer,m.half,m.plate,m.name);
-  if(m.type==='rider') return skinRecolour(m.px,m.to);
+  if(m.type==='rider') return skinRecolour(m.px,m.to,m.to2/*<R6/>*/);
   return null;
 }
 function g3PutBase(s,B,tex,key){
   if(s.skinMesh&&s.skinMesh.parent) s.skinMesh.parent.remove(s.skinMesh);
   const b=s.hullBox, len=b.max.x-b.min.x, cx=(b.max.x+b.min.x)/2, y0=b.min.y+.4;
   const mat=new T3.MeshStandardMaterial({map:tex,roughness:.42,metalness:0,envMap:G.env||null,envMapIntensity:.6,side:T3.DoubleSide}); mat.userData.own=true; mat.userData.cached=true;
+  //<R6 miami: the model's own relief, and under a stamp its own gloss>
+  if(B.own&&B.own.normalMap) mat.normalMap=B.own.normalMap;
+  if(B.own&&B.own.roughnessMap&&s.stamp){mat.roughnessMap=B.own.roughnessMap; mat.roughness=1;}
+  //</R6>
   const m=new T3.Mesh(B.geo,mat); m.scale.setScalar(len); m.position.set(cx,y0,0);
   s.g3.add(m); B.mesh.push(m); s.skinMesh=m; s.skin=key;
   for(const q of s.hull3) q.visible=false;
@@ -1619,12 +1754,18 @@ function skinPaint(prep,racer,half,plate,name){
   const N=prep.N, pm=prep.pm, nm=prep.nm, kind=prep.kind, sh=prep.sh, lit=prep.lit, high=prep.high, zmax=prep.zmax;
   const st=half?2:1, W=N/st, d=new Uint8ClampedArray(W*W*4);
   const hull=skinRgb(racer.hull), trim=skinRgb(racer.trim), lumH=(hull[0]*.3+hull[1]*.59+hull[2]*.11)/255;
-  const tail=hull.map(v=>v*(lumH>.75?.8:.62)), ink=[11,16,19], paper=[253,253,248], PW=256, PH=128, NW=512, NH=64;
+  const tail=hull.map(v=>v*(lumH>.75?.8:.62)), PW=256, PH=128, NW=512, NH=64;
+  //<R6 the racer's own slash and plate colours; stamp keeps the model's own paint (prep.src) under the plates and the name>
+  const slash=racer.slash?skinRgb(racer.slash):trim, paper=racer.plate?skinRgb(racer.plate):[253,253,248];
+  const ink=(paper[0]*.3+paper[1]*.59+paper[2]*.11)/255<.45?[250,250,246]:[11,16,19], stamp=racer.stamp&&prep.src?prep.src:null;
+  //</R6>
   // a rounded plate: u and v run 0..1 across it; -1 outside, else how much ink the number puts there
   const onPlate=(u,v)=>{if(u<0||u>1||v<0||v>1) return -1; const ex=Math.max(0,Math.abs(u-.5)*2-.82)/.18, ey=Math.max(0,Math.abs(v-.5)*2-.64)/.36; if(ex*ex+ey*ey>1) return -1;
     return 1-plate[(Math.min(PH-1,v*PH|0)*PW+Math.min(PW-1,u*PW|0))*4]/255;};
   for(let yy=0;yy<W;yy++) for(let xx=0;xx<W;xx++){
-    const k=yy*st*N+xx*st, o=(yy*W+xx)*4, kd=kind[k]; if(!kd) continue;
+    const k=yy*st*N+xx*st, o=(yy*W+xx)*4, kd=kind[k];
+    if(stamp){d[o]=stamp[k*4]; d[o+1]=stamp[k*4+1]; d[o+2]=stamp[k*4+2]; d[o+3]=255;}   //<R6/> the model's own paint first
+    if(!kd) continue;
     const X=pm[k*3]/30000, Y=pm[k*3+1]/30000, Z=pm[k*3+2]/30000, nx=nm[k*3], ny=nm[k*3+1], nz=nm[k*3+2], nl=Math.hypot(nx,ny,nz)||1;
     const top=ny/nl, side=nz/nl, l=lit[k]/255; let c=null, s=sh[k]/200;
     // number plates go over paint and fittings alike, so they are always whole; side plates only on the outer skin,
@@ -1634,6 +1775,14 @@ function skinPaint(prep,racer,half,plate,name){
     if(Math.abs(side)>.35&&side*Z>0&&outer) ink0=onPlate(((X-.12)/.062*(side>0?1:-1)+1)/2,1-((Y-high*.36)/(high*.088)+1)/2);
     if(ink0<0&&top>.5&&kd!==5) ink0=onPlate((Z/.062+1)/2,1-((X-.24)/.034+1)/2);
     if(ink0>=0){c=paper.map((v,j)=>v+(ink[j]-v)*ink0); s=.85+.15*Math.min(1,s);}
+    //<R6 stamp: off the plates only the name is added, in the plate's colour>
+    else if(stamp){
+      if(!(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16)) continue;
+      const u=((X+.30)/.14*(side>0?1:-1)+1)/2, v=1-(Y-.095)/.035;
+      if(!(u>=0&&u<=1&&name[(Math.min(NH-1,v*NH|0)*NW+Math.min(NW-1,u*NW|0))*4]>110)) continue;
+      c=paper; s=1;
+    }
+    //</R6>
     else if(kd===1||kd===5){
       // fittings keep their light and dark but lose any colour, so no old logo or trim colour is left on them
       const g=kd===5?20+l*90:14+l*140; d[o]=g; d[o+1]=g*1.04; d[o+2]=g*1.1; d[o+3]=255; continue;}
@@ -1641,7 +1790,7 @@ function skinPaint(prep,racer,half,plate,name){
     else{
       // the slashes rake forward as they rise; ahead of them the hull colour, behind them its darker tone
       const q=X-(Y-.14)*1.15+.06;
-      c=q>.1?hull:q>.075?trim:q>.055?hull:q>-.03?trim:tail;
+      c=q>.1?hull:q>.075?slash:q>.055?hull:q>-.03?slash:tail;   //<R6/> slash is the trim colour unless the racer has their own
       if(top>.6&&Math.abs(Z)<.016&&X>-.02) c=trim;                                             // crown stripe along the hood
       if(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16){                                   // name along the tail
         const u=((X+.30)/.14*(side>0?1:-1)+1)/2, v=1-(Y-.095)/.035;
@@ -1687,11 +1836,12 @@ function g3RiderCopy(src){
   root.scale.setScalar(src.k);
   return {root,mesh,bones,rest};
 }
-function g3RiderKey(s){return s.hull+'|'+s.trim;}
+function g3RiderKey(s){return s.gear?'g|'+s.gear[0]+'|'+s.gear[1]:s.hull+'|'+s.trim;}   //<R6/> gear: the player's own two colours
 function g3UseRiders(){
   const src=G.rider; if(!src) return;
   for(const s of skis){
     const R=s.rig; if(!R||!s.g3||s.model) continue;
+    if(s.boat) continue;   //<R6/> nobody is drawn aboard a boat
     if(!R.k3){
       const K=g3RiderCopy(src); R.k3=K; src.used.push(K);
       K.mesh.material=src.mesh.material.clone(); K.mesh.material.skinning=true;
@@ -1703,25 +1853,28 @@ function g3UseRiders(){
     }
     const key=g3RiderKey(s), t=src.tex[key];
     if(t){if(R.k3.mesh.material.map!==t){R.k3.mesh.material.map=t; R.k3.mesh.material.needsUpdate=true;}}
-    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.hull,trim:s.trim},s.me);
+    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:null/*<R6/>*/},s.me);
   }
 }
 // The racer's colours on the gear.
 function g3RiderPaint(j){
   const src=G.rider, o=src.mesh.material.map, img=o.image;
   if(!src.px){const N=Math.min(1024,img.width||1024), c=mk(N,N), x=c.getContext('2d'); x.drawImage(img,0,0,N,N); src.px=x.getImageData(0,0,N,N).data; src.N=N; c.width=c.height=1;}
-  return skinCall({type:'rider',px:src.px,to:skinRgb(j.hull)}).then(p=>{
+  return skinCall({type:'rider',px:src.px,to:skinRgb(j.hull),to2:j.to2?skinRgb(j.to2):null/*<R6/>*/}).then(p=>{
     const N=src.N, c=mk(N,N), x=c.getContext('2d'), im=x.createImageData(N,N); im.data.set(p); x.putImageData(im,0,0);
     const t=new T3.CanvasTexture(c); t.flipY=o.flipY; t.encoding=T3.LinearEncoding; t.wrapS=o.wrapS; t.wrapT=o.wrapT;
     src.tex[j.key]=t; g3UseRiders();
   });
 }
 // The model's own bright orange becomes the racer's hull colour, keeping its light and dark.
-function skinRecolour(px,to){
+function skinRecolour(px,to,to2){
   const p=new Uint8ClampedArray(px);
   for(let i=0;i<p.length;i+=4){
     const hsl=skinHsl(p[i],p[i+1],p[i+2]), h=hsl[0], s=hsl[1], l=hsl[2];
     if(h>14&&h<48&&s>.55&&l>.25){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to[q]*f);}
+    //<R6 gear: with a second colour, the suit's yellow and red accents take it>
+    else if(to2&&(h>=48&&h<70||h<=8||h>=345)&&s>.6&&l>.22&&l<.8){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to2[q]*f);}
+    //</R6>
   }
   return p;
 }
@@ -1767,3 +1920,43 @@ function g3RigPose(s){
     g3Aim(K,B[side+'UpLeg'],N.clone().sub(J),g); g3Aim(K,B[side+'Leg'],A.clone().sub(N),g);
   }
 }
+
+//<R6 preview: the creation turntable>
+// g3Preview(true, me) shows the player's ski and rider alone, in an even light, with the camera going slowly round them and
+// no race running: the shell has loaded the home water with the ski dressed as `me` and left the mode idle. `at` is optional,
+// {x, y, size}: where on the screen the ski sits (fractions of the width and height) and how much of the width its length
+// takes. Without `at`: on a wide screen the ski sits in the right-hand 40%, clear of a form laid over the left; on an upright
+// phone it sits across the top quarter, clear of a form laid over the rest. g3Preview(false) puts the light, the lens and
+// the camera's centre back as they were. Loading a course while the preview is on puts that
+// course's light back, so every g3Preview(true) sets the even light again.
+function g3Preview(on,me,at){
+  if(!G.on) return false;
+  const t0=G.tt?G.tt.t0:clock;                 // a ski redressed mid-turn carries on turning from where it was
+  if(G.tt){
+    // undo: the course's own light (the same lines g3Site sets it with), and the picture centred again
+    const P=G.P;
+    if(P){G.sunL.position.copy(G.u.uSun.value); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.color.set(0xffffff); G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);}
+    if(G.night&&typeof g3Night==='function') g3Night(true);
+    G.cam.clearViewOffset(); G.cam.updateProjectionMatrix();
+    G.tt=null;
+  }
+  if(!on) return true;
+  const a=at||{}, land=W>=H;
+  G.tt={x:a.x!=null?+a.x:land?.8:.5,y:a.y!=null?+a.y:land?.56:.25,size:a.size>0?+a.size:land?.3:.6,w:0,h:0,t0};
+  // even light from above and a soft key from over the camera's shoulder (render3 keeps it there), white, so the colours
+  // on the form are the colours on the ski
+  G.hemi.color.set(0xffffff); G.hemi.groundColor.set(0xb8c4c8); G.hemi.intensity=.82; G.sunL.color.set(0xffffff); G.sunL.intensity=.5;
+  return true;
+}
+// where the turntable's camera stands this frame: [x, y, z, the height it looks at]
+function g3PreviewCam(){
+  const v=G.tt, cam=G.cam, len=pl.sh.L+pl.sh.S;
+  // the ski is put at its place on the screen by sliding the whole picture, which leaves its shape undistorted
+  if(v.w!==W||v.h!==H){v.w=W; v.h=H; cam.setViewOffset(W,H,(.5-v.x)*W,(.5-v.y)*H,W,H);}
+  // far enough back that the ski's length takes `size` of the width through the 34 degree lens
+  const d=len/(2*Math.tan(17*Math.PI/180)*(W/H)*v.size), a=(clock-v.t0)*.42+pl.h+2.3, el=.26;
+  const px=pl.x+Math.cos(a)*d*Math.cos(el), pz=pl.y+Math.sin(a)*d*Math.cos(el);
+  G.sunL.position.set(px-pl.x+Math.sin(a)*d*.5,d*.9,pz-pl.y-Math.cos(a)*d*.5).normalize();
+  return [px,d*Math.sin(el)+7,pz,7];
+}
+//</R6>

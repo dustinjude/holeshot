@@ -1,0 +1,875 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "nok_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A clean fling.",
+   "card": {
+    "pic": "pier",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Heartbreak.",
+   "card": {
+    "pic": "pier",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Follows you.",
+   "card": {
+    "pic": "pier",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "See you at Havasu.",
+   "card": {
+    "pic": "pier",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "It was a con.",
+   "card": {
+    "pic": "pier",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "dock": [
+  {
+   "bg": "pat:pier",
+   "who": [
+    [
+     "nok",
+     "up"
+    ]
+   ],
+   "shot": "Medium shot: Nok remembered at pier at dusk, months later, glad to see you",
+   "cap": "Placeholder: you came."
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Placeholder: another town."
+   ],
+   "flat": [
+    "Placeholder: morning."
+   ],
+   "down": [
+    "Placeholder: long day."
+   ],
+   "cold": [
+    "Placeholder: not now."
+   ]
+  },
+  "chats": [
+   {
+    "id": "nok_f_road",
+    "ask": "Ask about the road",
+    "line": "Placeholder: the road.",
+    "opts": [
+     {
+      "t": "Laugh",
+      "fx": {
+       "b": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "nok_f_home",
+    "ask": "Ask about home",
+    "line": "Placeholder: home.",
+    "opts": [
+     {
+      "t": "Listen",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "Placeholder: you won."
+   ],
+   "pod": [
+    "Placeholder: a podium."
+   ],
+   "pts": [
+    "Placeholder: points."
+   ],
+   "back": [
+    "Placeholder: a bad day."
+   ],
+   "dnf": [
+    "Placeholder: which part?"
+   ],
+   "crash": [
+    "Placeholder: are you hurt?"
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {}
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {}
+   ],
+   [
+    "@bar",
+    21,
+    24,
+    {}
+   ]
+  ]
+ },
+ "texts": [
+  {
+   "id": "nok_t_clean",
+   "text": "Placeholder: clean ride.",
+   "opts": [
+    {
+     "t": "Thank you",
+     "fx": {
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "nok_meet",
+   "leg": "R2",
+   "wd": 1,
+   "slot": "e",
+   "at": "pier",
+   "label": "The dive boat",
+   "title": "Placeholder: can racers swim?",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Nok hosing down dive tanks on the boat deck at the pier, sunset behind",
+     "cap": "Placeholder: can racers swim?"
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Nok hosing down dive tanks on the boat deck at the pier, sunset behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Nok hosing down dive tanks on the boat deck at the pier, sunset behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Nok hosing down dive tanks on the boat deck at the pier, sunset behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Show off",
+     "fx": {
+      "sp": 3
+     },
+     "tone": "wild"
+    },
+    {
+     "t": "Answer plainly",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "nok_photo",
+   "leg": "R2",
+   "wd": [
+    3,
+    4
+   ],
+   "slot": "a",
+   "at": "pier",
+   "label": "For the boat page",
+   "title": "Placeholder: it's for the boat's page.",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Nok raising a phone to take your picture on the boat deck, grinning",
+     "cap": "Placeholder: it's for the boat's page."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Nok raising a phone to take your picture on the boat deck, grinning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Nok raising a phone to take your picture on the boat deck, grinning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Nok raising a phone to take your picture on the boat deck, grinning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Who sees these?",
+     "fx": {
+      "flag": "pat_nok_asked"
+     }
+    },
+    {
+     "t": "Pose",
+     "fx": {
+      "flag": "pat_nok_con"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_big",
+   "leg": "R2",
+   "wd": [
+    5,
+    6
+   ],
+   "slot": "n",
+   "at": "pier",
+   "label": "The boat at night",
+   "limit": "night",
+   "title": "Placeholder: stay?",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Nok on the boat's deck under the single deck light, the pier lamps behind",
+     "cap": "Placeholder: stay?"
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Nok on the boat's deck under the single deck light, the pier lamps behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Nok on the boat's deck under the single deck light, the pier lamps behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Nok on the boat's deck under the single deck light, the pier lamps behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "fx": {
+      "sp": 8
+     },
+     "heart": true,
+     "need": {
+      "sp": 55
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nok",
+         "up"
+        ]
+       ]
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder: the night."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "nok",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder: two coffees in the morning."
+      }
+     ]
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "nok_last",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "pier",
+   "label": "The last night",
+   "title": "Placeholder: the week ends.",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Nok coiling a line on the boat deck at night, not quite looking at you",
+     "cap": "Placeholder: the week ends."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Nok coiling a line on the boat deck at night, not quite looking at you",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Nok coiling a line on the boat deck at night, not quite looking at you",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Nok coiling a line on the boat deck at night, not quite looking at you",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "A clean goodbye",
+     "fx": {
+      "flag": "pat_nok_memory"
+     }
+    },
+    {
+     "t": "Promise Havasu",
+     "fx": {
+      "flag": "hv_nok"
+     }
+    },
+    {
+     "t": "Ask Nok to follow",
+     "fx": {
+      "trav": 1
+     },
+     "need": {
+      "b": 50,
+      "sp": 60
+     }
+    },
+    {
+     "t": "Walk away",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "nok_d_dive",
+   "plan": "pat_dive",
+   "scene": [
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Nok in a mask at the swim ladder off Koh Larn, sunset on the water",
+     "cap": "Placeholder: a sunset snorkel."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Nok in a mask at the swim ladder off Koh Larn, sunset on the water",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Nok in a mask at the swim ladder off Koh Larn, sunset on the water",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Nok in a mask at the swim ladder off Koh Larn, sunset on the water",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "pier",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Nok in a mask at the swim ladder off Koh Larn, sunset on the water",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Dive deeper",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "wild"
+    },
+    {
+     "t": "Float",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "nok_d_market",
+   "plan": "pat_market",
+   "scene": [
+    {
+     "bg": "market",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Nok laughing over grilled skewers at a night market stall",
+     "cap": "Placeholder: dinner at the market."
+    },
+    {
+     "bg": "market",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Nok laughing over grilled skewers at a night market stall",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "market",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Nok laughing over grilled skewers at a night market stall",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "market",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Nok laughing over grilled skewers at a night market stall",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "market",
+     "who": [
+      [
+       "nok",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Nok laughing over grilled skewers at a night market stall",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Make a joke",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "funny"
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  }
+ ]
+}

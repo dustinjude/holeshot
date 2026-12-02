@@ -1,0 +1,313 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "lionel_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lionel_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lionel_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "lionel_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "tower",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "tower",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "tower",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "calls": [
+  {
+   "id": "lionel_call",
+   "k": "lionel",
+   "leg": "home",
+   "wd": 2,
+   "slot": "a",
+   "when": {
+    "bars": 2
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "lionel",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "lionel",
+       "up"
+      ]
+     ],
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ]
+}

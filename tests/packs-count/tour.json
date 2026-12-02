@@ -1,0 +1,773 @@
+{
+ "v": 1,
+ "epoch": "2026-11-01",
+ "slots": [
+  [
+   "m",
+   "Morning",
+   8
+  ],
+  [
+   "a",
+   "Afternoon",
+   13
+  ],
+  [
+   "e",
+   "Evening",
+   18
+  ],
+  [
+   "n",
+   "Night",
+   22
+  ]
+ ],
+ "legs": [
+  {
+   "id": "L0",
+   "c": "mia",
+   "from": "2026-11-01",
+   "days": 5,
+   "kind": "home",
+   "week": "miami",
+   "depart": {
+    "wd": 6,
+    "slot": "m"
+   },
+   "next": "R1",
+   "gap": "Seventeen days."
+  },
+  {
+   "id": "R1",
+   "c": "doh",
+   "from": "2026-11-23",
+   "days": 7,
+   "kind": "race",
+   "stop": 0,
+   "week": "std",
+   "heat": "none",
+   "freight": 5200,
+   "rental": 3400,
+   "lodge": [
+    "crewmotel",
+    "teamhotel",
+    "niceplace"
+   ],
+   "limit": "restraint",
+   "next": "L2",
+   "gap": "Three weeks."
+  },
+  {
+   "id": "L2",
+   "c": "mia",
+   "from": "2026-12-20",
+   "days": 5,
+   "kind": "home",
+   "week": "miami",
+   "depart": {
+    "date": "2027-01-10",
+    "slot": "m"
+   },
+   "next": "R2",
+   "gap": "Two weeks."
+  },
+  {
+   "id": "R2",
+   "c": "pat",
+   "from": "2027-01-11",
+   "days": 7,
+   "kind": "race",
+   "stop": 1,
+   "week": "std",
+   "heat": "none",
+   "freight": 4600,
+   "rental": 2800,
+   "lodge": [
+    "crewmotel",
+    "teamhotel",
+    "niceplace"
+   ],
+   "next": "L4",
+   "gap": "Three weeks."
+  },
+  {
+   "id": "L4",
+   "c": "mia",
+   "from": "2027-02-10",
+   "days": 5,
+   "kind": "home",
+   "week": "miami",
+   "next": "R3",
+   "gap": "Five weeks."
+  },
+  {
+   "id": "R3",
+   "c": "cay",
+   "from": "2027-03-23",
+   "days": 7,
+   "kind": "race",
+   "stop": 2,
+   "week": "cayman",
+   "heat": "none",
+   "freight": 1900,
+   "lodge": [
+    "crewmotel",
+    "teamhotel",
+    "niceplace"
+   ],
+   "crew": [
+    "marlo"
+   ],
+   "next": "R4",
+   "gap": "Three weeks."
+  },
+  {
+   "id": "R4",
+   "c": "dab",
+   "from": "2027-04-19",
+   "days": 7,
+   "kind": "race",
+   "stop": 3,
+   "week": "std",
+   "heat": "local",
+   "freight": 600,
+   "lodge": [
+    "hauler"
+   ],
+   "next": "L7",
+   "gap": "Three weeks."
+  },
+  {
+   "id": "L7",
+   "c": "mia",
+   "from": "2027-05-17",
+   "days": 5,
+   "kind": "home",
+   "week": "miami",
+   "next": "R5",
+   "gap": "Three weeks."
+  },
+  {
+   "id": "R5",
+   "c": "olb",
+   "from": "2027-06-14",
+   "days": 7,
+   "kind": "race",
+   "stop": 4,
+   "week": "std",
+   "heat": "none",
+   "freight": 4800,
+   "rental": 3000,
+   "lodge": [
+    "crewmotel",
+    "teamhotel",
+    "niceplace"
+   ],
+   "crew": [
+    "vale",
+    "marlo"
+   ],
+   "next": "R6",
+   "gap": "Three weeks in Europe."
+  },
+  {
+   "id": "R6",
+   "c": "gyr",
+   "from": "2027-07-12",
+   "days": 7,
+   "kind": "race",
+   "stop": 5,
+   "week": "std",
+   "heat": "none",
+   "freight": 900,
+   "lodge": [
+    "crewmotel",
+    "teamhotel",
+    "niceplace"
+   ],
+   "next": "R7",
+   "gap": "Three weeks."
+  },
+  {
+   "id": "R7",
+   "c": "tob",
+   "from": "2027-08-09",
+   "days": 7,
+   "kind": "race",
+   "stop": 6,
+   "week": "std",
+   "heat": "none",
+   "freight": 5000,
+   "rental": 3300,
+   "lodge": [
+    "crewmotel",
+    "teamhotel",
+    "niceplace"
+   ],
+   "limit": "kissOnly",
+   "next": "R8",
+   "gap": "Four weeks."
+  },
+  {
+   "id": "R8",
+   "c": "mia",
+   "from": "2027-09-13",
+   "days": 7,
+   "kind": "race",
+   "stop": 7,
+   "week": "homeround",
+   "heat": "miami",
+   "freight": 0,
+   "lodge": [
+    "hauler"
+   ],
+   "next": "R9",
+   "gap": "Two weeks, and 2,400 miles."
+  },
+  {
+   "id": "R9",
+   "c": "hav",
+   "from": "2027-10-04",
+   "days": 7,
+   "kind": "race",
+   "stop": 8,
+   "week": "havasu",
+   "heat": "local",
+   "freight": 1400,
+   "lodge": [
+    "hauler"
+   ],
+   "crew": [
+    "boyd",
+    "brito"
+   ],
+   "next": "EPI"
+  },
+  {
+   "id": "EPI",
+   "c": "mia",
+   "from": "2027-12-24",
+   "days": 1,
+   "kind": "epi"
+  }
+ ],
+ "weeks": {
+  "std": {
+   "1m": "!arrive",
+   "1a": "ride",
+   "2m": "dawn",
+   "3a": "!turn",
+   "4a": "!duel",
+   "4n": "!twist",
+   "5m": "meeting",
+   "5a": "quali",
+   "5e": "hosp",
+   "5n": "!set",
+   "6m": "pre",
+   "6a": "moto1",
+   "6e": "press",
+   "7m": "morning",
+   "7a": "moto2",
+   "7e": "!resolve"
+  },
+  "cayman": {
+   "1m": "!arrive",
+   "1a": "ride",
+   "2m": "dawn",
+   "3a": "!turn",
+   "4a": "!duel",
+   "4n": "!twist",
+   "5m": "meeting",
+   "5a": "practice",
+   "5e": "hosp",
+   "6m": "!camp",
+   "6a": "!forecast",
+   "6n": "!set",
+   "7m": "morning",
+   "7a": "moto",
+   "7e": "!resolve"
+  },
+  "havasu": {
+   "1m": "!arrive",
+   "1a": "ride",
+   "2m": "dawn",
+   "3a": "!turn",
+   "4m": "!duel",
+   "4a": "crown",
+   "4n": "!twist",
+   "5m": "meeting",
+   "5a": "quali",
+   "5e": "hosp",
+   "5n": "!set",
+   "6m": "moto3",
+   "6a": "between",
+   "6e": "press",
+   "7m": "morning",
+   "7a": "moto4",
+   "7e": "!enddock"
+  },
+  "homeround": {
+   "1m": "!arrive",
+   "1a": "bay7",
+   "2a": "!vote",
+   "4a": "!shutters",
+   "4n": "!storm",
+   "5m": "meeting",
+   "5a": "quali",
+   "5e": "!feast",
+   "5n": "!summons",
+   "6m": "pre",
+   "6a": "moto1",
+   "6e": "press",
+   "7m": "morning",
+   "7a": "moto2",
+   "7e": "!resolve",
+   "7n": "!depart"
+  },
+  "miami": {
+   "1m": "!arrive",
+   "1a": "bay7",
+   "2m": "!hap",
+   "5a": "depart"
+  }
+ },
+ "roles": [
+  "stay",
+  "pits",
+  "eat",
+  "bar",
+  "beach",
+  "water",
+  "work",
+  "party"
+ ],
+ "lodging": {
+  "crewmotel": {
+   "night": 90,
+   "en": 50,
+   "leak": 0
+  },
+  "teamhotel": {
+   "night": 220,
+   "en": 60,
+   "leak": 0.2,
+   "rivalScene": 1
+  },
+  "niceplace": {
+   "night": 450,
+   "en": 70,
+   "leakx": 0.5,
+   "dateSp": 3
+  },
+  "hauler": {
+   "night": 0,
+   "en": 50
+  },
+  "home": {
+   "night": 0,
+   "en": 70
+  }
+ },
+ "rules": {
+  "purse": {
+   "std": [
+    6000,
+    4200,
+    3200,
+    2400,
+    1900,
+    1600,
+    1300,
+    1100,
+    900,
+    700,
+    550,
+    400
+   ],
+   "motoWin": 500,
+   "island": [
+    10000,
+    6000,
+    4000
+   ],
+   "x": {
+    "R8": 1.5,
+    "R9": 1.5
+   },
+   "crown": 12000,
+   "season": [
+    25000,
+    12000,
+    6000
+   ]
+  },
+  "costs": {
+   "bay7": 950,
+   "living": 200,
+   "entry": 450,
+   "share": 0.15,
+   "service": [
+    350,
+    900
+   ],
+   "physio": 600,
+   "respray": 1800,
+   "flyout": {
+    "dom": 450,
+    "car": 700,
+    "far": 1600
+   },
+   "holder": {
+    "local": 150,
+    "ronny": 200
+   },
+   "lawyer": [
+    3000,
+    12000
+   ],
+   "bail": [
+    10000,
+    50000
+   ],
+   "stpete": 300
+  },
+  "start": {
+   "cash": 6200,
+   "fol": 2400,
+   "spm": 50
+  },
+  "heat": {
+   "bars": [
+    20,
+    40,
+    60,
+    80,
+    95
+   ],
+   "decay": {
+    "miami": 3,
+    "miami3": 1,
+    "away": 2
+   },
+   "night": 10,
+   "day": 20,
+   "shake": 4,
+   "clip": 12,
+   "seized": 20000
+  },
+  "love": {
+   "gates": {
+    "flirt": [
+     28,
+     15
+    ],
+    "ask": [
+     35,
+     35
+    ],
+    "kiss": 45,
+    "night": [
+     55,
+     40
+    ],
+    "talk": [
+     60,
+     50,
+     40,
+     3
+    ],
+    "keys": [
+     80,
+     70
+    ]
+   },
+   "contact": {
+    "nag": 4,
+    "end": 10
+   },
+   "bids": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "leakCap": 0.4
+  },
+  "energy": {
+   "bands": [
+    60,
+    30
+   ],
+   "pen": [
+    0.01,
+    0.02
+   ]
+  },
+  "wear": {
+   "moto": 8,
+   "rough": 6,
+   "rescue": 5,
+   "slow": 60,
+   "bad": 85
+  },
+  "skills": {
+   "xp": [
+    30,
+    80,
+    150,
+    250,
+    400
+   ]
+  },
+  "edgeCap": 0.02,
+  "capMode": "sum",
+  "bet": {
+   "stake": 10000,
+   "odds": {
+    "top3": [
+     1.2,
+     3
+    ],
+    "win": [
+     2,
+     12
+    ]
+   },
+   "cap": 40000
+  },
+  "band": {
+   "fee": [
+    10000,
+    40000
+   ],
+   "miss": 1.5
+  },
+  "parts": {
+   "pump": {
+    "launch": 0.005,
+    "price": 2800
+   },
+   "grate": {
+    "wear": 0.75,
+    "price": 400
+   },
+   "plate": {
+    "top": 0.005,
+    "price": 900
+   },
+   "sponsons": {
+    "turn": 0.005,
+    "price": 1200
+   },
+   "ecu": {
+    "launch": 0.005,
+    "price": 1500
+   },
+   "exhaust": {
+    "top": 0.005,
+    "price": 2200
+   },
+   "hullkit": {
+    "wear": 0.75,
+    "price": 700
+   }
+  },
+  "sponsors": {
+   "vos": {
+    "sign": 15000,
+    "round": 2500,
+    "moot": "R6",
+    "wrap": {
+     "hull": "#d4d9df",
+     "trim": "#14171a",
+     "slash": "#19c3b1",
+     "plate": "#d4d9df",
+     "num": "#14171a"
+    },
+    "c14": {
+     "bars": 2,
+     "first": {
+      "withhold": "round",
+      "spm": -10
+     },
+     "second": {
+      "end": true,
+      "claw": 15000
+     }
+    }
+   },
+   "halyard": {
+    "sign": 0,
+    "credit": 3000,
+    "pod": 750,
+    "win": 1500,
+    "ends": "tr_northwake"
+   },
+   "lumen": {
+    "fol": 10000,
+    "shoot": 3000,
+    "couple": [
+     5000,
+     5000
+    ],
+    "face": 40000
+   },
+   "fathom": {
+    "fol": 50000,
+    "round": 2000,
+    "viral": 1000,
+    "holeshot": 500,
+    "pole": 500
+   }
+  },
+  "runs": {
+   "night": 1,
+   "leg": 3
+  }
+ },
+ "sets": [
+  "gate",
+  "plane",
+  "crewmotel",
+  "teamhotel",
+  "niceplace",
+  "hallway",
+  "hauler",
+  "box",
+  "truckcab",
+  "meeting",
+  "techbay",
+  "pontoon",
+  "medtent"
+ ],
+ "budget": {
+  "tr": 1050,
+  "mia": 1125,
+  "town": 230,
+  "hav": 260
+ },
+ "look": {
+  "place": "Placeholder place look.",
+  "portrait": "Placeholder portrait look.",
+  "cut": "Placeholder cut look.",
+  "eyes": "Nobody stands where the camera is.",
+  "guard": "Everyone in the picture is an invented adult (romance characters 25 or older), fully clothed, and nothing in it is sexual or suggestive. Not a real person and not a lookalike of anyone. No brand names, logos, licence plates, police insignia or readable text. Nobody stands where the camera is."
+ },
+ "crimeTags": [
+  "throw",
+  "throwreview",
+  "run",
+  "desc",
+  "heat",
+  "case",
+  "raid",
+  "pinched"
+ ],
+ "en": [
+  "holeshot",
+  "moto",
+  "motos",
+  "sponsons",
+  "privateer",
+  "porpoising",
+  "hydrolocked",
+  "turtled",
+  "chine",
+  "impound",
+  "teardown",
+  "contingency",
+  "WFO"
+ ],
+ "ban": {
+  "gta": [
+   "Grand Theft Auto",
+   "GTA",
+   "Vice City",
+   "Leonida",
+   "Rockstar",
+   "Liberty City",
+   "San Andreas",
+   "Los Santos",
+   "Miami Vice",
+   "Scarface",
+   "Hotline Miami",
+   "Vercetti",
+   "Rosenberg",
+   "Forelli",
+   "Umberto",
+   "Kent Paul",
+   "Phil Cassidy",
+   "Jason Duval",
+   "Raul Bautista",
+   "Brian Heder",
+   "Real Dimez",
+   "Malibu Club",
+   "Pole Position",
+   "Jack of Hearts",
+   "Seashark",
+   "Sprunk",
+   "Lifeinvader",
+   "Bleeter",
+   "Weazel",
+   "Pay 'n' Spray",
+   "WASTED",
+   "BUSTED",
+   "Mission Passed",
+   "Bonnie and Clyde"
+  ],
+  "prompt": [
+   "sexy",
+   "sultry",
+   "seductive",
+   "lingerie",
+   "nude",
+   "wet",
+   "curves",
+   "bikini",
+   "blood",
+   "gore",
+   "corpse",
+   "wound",
+   "dead body",
+   "in the style of"
+  ],
+  "agency": [
+   "Miami-Dade",
+   "Coast Guard",
+   "FWC",
+   "CBP",
+   "DEA",
+   "FBI",
+   "ATF",
+   "Border Patrol"
+  ],
+  "crime": [
+   "cocaine",
+   "kilo",
+   "smuggle",
+   "smuggling",
+   "drugs",
+   "heroin",
+   "contraband"
+  ],
+  "endear": [
+   "mijo",
+   "mija",
+   "papi",
+   "mami",
+   "chico",
+   "chica",
+   "bro",
+   "sis"
+  ],
+  "deny": [
+   "Dinner Key",
+   "Little Havana",
+   "Little Haiti",
+   "Ocean Beach",
+   "Starfish Island",
+   "Miami Marine Stadium",
+   "Domino Park"
+  ]
+ }
+}

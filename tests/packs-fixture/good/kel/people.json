@@ -1,0 +1,264 @@
+{
+ "tavi": {
+  "n": "Tavi",
+  "full": "Tavi",
+  "age": 24,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "support-class rider",
+  "v": "Plain and dry.",
+  "know": [
+   "A first thing.",
+   "A second thing.",
+   "A third thing."
+  ],
+  "cold": "Quiet.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "slim, brown skin, short black hair",
+  "wear": {
+   "usual": "a plain tee and jeans",
+   "race": "a maroon race suit with blank panels"
+  },
+  "sched": [
+   [
+    "quay",
+    7,
+    10,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "yard",
+    6,
+    11,
+    {}
+   ],
+   [
+    "quay",
+    13,
+    18,
+    {}
+   ],
+   [
+    "strand",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "guest": {
+   "name": "TAVI",
+   "num": 21,
+   "hull": "#7a1e2e",
+   "trim": "#f4f1ea",
+   "launch": 1.02,
+   "corner": 1,
+   "chopR": 1.04
+  }
+ },
+ "bram": {
+  "n": "Bram",
+  "full": "Bram",
+  "age": 66,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "retired harbour pilot who runs the boatyard",
+  "v": "Plain and dry.",
+  "know": [
+   "A first thing.",
+   "A second thing.",
+   "A third thing."
+  ],
+  "cold": "Quiet.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "a grey beard, creased tanned skin",
+  "wear": {
+   "usual": "a work shirt and jeans"
+  },
+  "sched": [
+   [
+    "yard",
+    5,
+    19,
+    {}
+   ],
+   [
+    "strand",
+    19,
+    23,
+    {}
+   ]
+  ]
+ },
+ "lise": {
+  "n": "Lise",
+  "full": "Lise Moura",
+  "age": 35,
+  "g": "she",
+  "rom": 0,
+  "town": "wire",
+  "dz": "proud",
+  "role": "hotel duty manager",
+  "v": "Plain and dry.",
+  "know": [
+   "A first thing.",
+   "A second thing.",
+   "A third thing."
+  ],
+  "cold": "Quiet.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "a neat dark bun, olive skin",
+  "wear": {
+   "usual": "a work shirt and jeans"
+  },
+  "sched": [
+   [
+    "hotel",
+    7,
+    23,
+    {}
+   ]
+  ]
+ },
+ "omar": {
+  "n": "Omar",
+  "full": "Omar Haddad",
+  "age": 45,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "proud",
+  "role": "parts dealer",
+  "v": "Plain and dry.",
+  "know": [
+   "A first thing.",
+   "A second thing.",
+   "A third thing."
+  ],
+  "cold": "Quiet.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "a neat moustache, reading glasses",
+  "wear": {
+   "usual": "a work shirt and jeans"
+  },
+  "sched": [
+   [
+    "yard",
+    8,
+    13,
+    {}
+   ],
+   [
+    "quay",
+    13,
+    19,
+    {}
+   ],
+   [
+    "cafe",
+    19,
+    23,
+    {}
+   ]
+  ]
+ },
+ "noa": {
+  "n": "Noa",
+  "full": "Noa Reis",
+  "age": 28,
+  "rom": 1,
+  "town": "heart",
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "cool"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "role": "harbour pilot",
+  "v": "Exact, calm, funny late at night.",
+  "know": [
+   "Pilots the big ships in.",
+   "Wanted to race once.",
+   "Draws hulls."
+  ],
+  "cold": "Polite distance.",
+  "mood": {
+   "up": "Glad.",
+   "flat": "Even.",
+   "down": "Tired.",
+   "cold": "Distant."
+  },
+  "look": {
+   "m": "fair skin, dark curls, wire glasses",
+   "w": "fair skin, a dark bob, wire glasses"
+  },
+  "wear": {
+   "usual": "a pilot’s jacket over a white shirt"
+  },
+  "sched": [
+   [
+    "quay",
+    7,
+    19,
+    {
+     "wd": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   [
+    "cafe",
+    18,
+    21,
+    {}
+   ],
+   [
+    "bar",
+    21,
+    24,
+    {}
+   ]
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "gate": {
+  "n": "the gate",
+  "p": "An empty gate in daylight, nobody in focus.",
+  "pn": "The same gate at night under work lights."
+ },
+ "plane": {
+  "n": "the plane",
+  "p": "An empty plane in daylight, nobody in focus.",
+  "pn": "The same plane at night under work lights."
+ },
+ "crewmotel": {
+  "n": "the crewmotel",
+  "p": "An empty crewmotel in daylight, nobody in focus.",
+  "pn": "The same crewmotel at night under work lights."
+ },
+ "teamhotel": {
+  "n": "the teamhotel",
+  "p": "An empty teamhotel in daylight, nobody in focus.",
+  "pn": "The same teamhotel at night under work lights."
+ },
+ "niceplace": {
+  "n": "the niceplace",
+  "p": "An empty niceplace in daylight, nobody in focus.",
+  "pn": "The same niceplace at night under work lights."
+ },
+ "hallway": {
+  "n": "the hallway",
+  "p": "An empty hallway in daylight, nobody in focus.",
+  "pn": "The same hallway at night under work lights."
+ },
+ "hauler": {
+  "n": "the hauler",
+  "p": "An empty hauler in daylight, nobody in focus.",
+  "pn": "The same hauler at night under work lights."
+ },
+ "box": {
+  "n": "the box",
+  "p": "An empty box in daylight, nobody in focus.",
+  "pn": "The same box at night under work lights.",
+  "v": {
+   "storm": "The box with rain blowing across the doors."
+  }
+ },
+ "truckcab": {
+  "n": "the truckcab",
+  "p": "An empty truckcab in daylight, nobody in focus.",
+  "pn": "The same truckcab at night under work lights."
+ },
+ "meeting": {
+  "n": "the meeting",
+  "p": "An empty meeting in daylight, nobody in focus.",
+  "pn": "The same meeting at night under work lights."
+ },
+ "techbay": {
+  "n": "the techbay",
+  "p": "An empty techbay in daylight, nobody in focus.",
+  "pn": "The same techbay at night under work lights."
+ },
+ "pontoon": {
+  "n": "the pontoon",
+  "p": "An empty pontoon in daylight, nobody in focus.",
+  "pn": "The same pontoon at night under work lights."
+ },
+ "medtent": {
+  "n": "the medtent",
+  "p": "An empty medtent in daylight, nobody in focus.",
+  "pn": "The same medtent at night under work lights."
+ }
+}

@@ -457,9 +457,10 @@ function drawClouds(){
 
 // ----- the course -----
 // The lane is the whole rulebook, so it has to read at a glance: a paler strip of water, a float line down each edge,
-// chevrons down the middle pointing the way round, and colour on the inside of every corner.
+// chevrons pointing the way round, and colour on the inside of every corner. With rider aids on, the chevrons follow the
+// same racing line as the 3D guide (guideLine, bent to the inside of each turn buoy); with aids off they run down the middle.
 function drawLaneMarks(R){
-  const lane=site.lane, R2=(R+20)*(R+20);
+  const lane=site.lane, R2=(R+20)*(R+20), go=opt.aids==='on'?guideOffs():null;
   ctx.beginPath();
   for(let j=0;j<N;j+=3){const p=PATH[j]; if(j) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);}
   ctx.closePath(); ctx.lineJoin='round';
@@ -467,7 +468,7 @@ function drawLaneMarks(R){
   ctx.lineWidth=lane*2; ctx.strokeStyle='rgba(255,255,255,.085)'; ctx.stroke();
   ctx.beginPath();
   for(let j=0;j<N;j+=5){
-    const p=PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
+    const p=go?guidePt(go,j):PATH[j], dx=p.x-camX, dy=p.y-camY; if(dx*dx+dy*dy>R2) continue;
     ctx.moveTo(p.x-p.ty*12-p.tx*6,p.y+p.tx*12-p.ty*6); ctx.lineTo(p.x+p.tx*9,p.y+p.ty*9); ctx.lineTo(p.x+p.ty*12-p.tx*6,p.y-p.tx*12-p.ty*6);
   }
   ctx.lineWidth=4.5; ctx.lineJoin='miter'; ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.stroke();
@@ -509,6 +510,9 @@ function drawTurnBuoy(g,R2){
 function w2s(x,y){const dx=x-camX, dy=y-camY; return [V.ox+zoom*(dx*V.c-dy*V.s),V.oy+zoom*(dx*V.s+dy*V.c)];}
 function tag(s,mark){
   if(!s||wd.t<3) return;
+  //<R6 marked rivals: theirs is drawn by proTags>
+  if(proMarked(s)) return;
+  //</R6>
   const p=w2s(s.x,s.y), q=w2s(pl.x,pl.y), tx=mark+' '+s.name.toUpperCase();
   if(Math.hypot(p[0]-q[0],p[1]-q[1])<76) return;
   if(p[0]<10||p[0]>W-10||p[1]<hudBottom+20||p[1]>H-10) return;
@@ -521,8 +525,9 @@ function tag(s,mark){
 function toWorld(){ctx.translate(V.ox,V.oy); ctx.scale(zoom,zoom); ctx.rotate(V.rot); ctx.translate(-camX,-camY); ctx.lineCap='round';}
 
 // The still parts of the scene are painted once into tiles and blitted from then on: open water and the course (a), and anything standing on land (b).
+// The chevrons painted into them follow the rider aids setting (tileAids), so changing it repaints the tiles.
 const TILE=512, TILE_MAX=28, tiles=new Map();
-let TS=1.25, tileStamp=0, tileRush=0;
+let TS=1.25, tileStamp=0, tileRush=0, tileAids=null;
 function paintTile(i,j){
   const sp=TILE/TS, x0=i*sp, y0=j*sp, R=sp*.707+90;
   let t=null;
@@ -595,6 +600,7 @@ function render(){
   V.ox=W/2+jx; V.oy=(idle?H*.5:H*.72)+jy;
   SK=clamp(.4/zoom,1,2.6);
   const R=Math.hypot(W/2,H*.75)/zoom+60, R2=R*R;
+  if(tileAids!==opt.aids){tileAids=opt.aids; tiles.clear();}
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=art.deep; ctx.fillRect(0,0,W,H);
   ctx.save();
@@ -654,9 +660,82 @@ function hudOverlay(idle,racing){
     ctx.fillStyle='rgba(255,255,255,.9)';
     ctx.beginPath(); ctx.arc(kx,stick.oy,20,0,TAU); ctx.fill();
   }
+  //<R6 pro HUD>
+  if(racing){proTags(); proChip();}
+  //</R6>
   if(mode==='race'&&!paused&&inp.brk){
     ctx.font="italic 800 20px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillStyle=COL.red; ctx.fillRect(W/2-44,H*.86-15,88,30);
     ctx.fillStyle='#fff'; ctx.fillText('BRAKE',W/2,H*.86+1);
   }
 }
+
+//<R6 pro HUD: marked rivals and the throw chip>
+// In a pro race tele.js follows the marked rivals (the story's list, or the two invented riders) and any band the player
+// has agreed to finish in. teleHud() is asked five times a second, not every frame. Free play has no telemetry, so nothing
+// here draws there.
+let proHudC=null, proHudT=-9, proBoxC=null, proBoxT=-9, proChipY=0;
+function proHud(){
+  if(!HX.pro||typeof teleHud!=='function'||!TELE||TELE.W!==wd) return null;
+  if(proHudC&&proHudC.w===wd&&Math.abs(clock-proHudT)<.2) return proHudC.h;
+  let h=null; try{h=teleHud();}catch(e){h=null;}
+  proHudC={w:wd,h}; proHudT=clock;
+  // where the chip goes: under the pause button and the two gap lines, which the page lays out
+  if(h&&h.band){const e=$('sub'), r=e&&e.getBoundingClientRect(); proChipY=r&&r.bottom>20?r.bottom+8:hudBottom+120;}
+  return h;
+}
+function proMarked(s){const h=proHud(); return !!(h&&s&&!s.me&&h.marks.some(m=>m.ri===s.ri));}
+// Where each marked rival's tag goes this frame: [left, middle y, width, ski, words]. Worked out once a frame, because the
+// 3D view asks first, to keep the other riders' names off them, and hudOverlay draws them afterwards. A marked rival is
+// named whenever they are on screen, however far off; two that would touch are stacked.
+function proBoxes(){
+  if(proBoxC&&proBoxT===clock&&proBoxC.w===wd) return proBoxC.b;
+  const h=proHud(), b=[];
+  if(h&&h.marks.length&&(G.on||wd.t>=3)){
+    ctx.font="700 13px 'Barlow Condensed','Arial Narrow',sans-serif";
+    for(const m of h.marks){
+      const s=skis.find(k=>k.ri===m.ri&&!k.me); if(!s||s.gone) continue;
+      const d=Math.hypot(s.x-pl.x,s.y-pl.y); let x, y;
+      if(G.on){
+        if(d<40||d>3200||!s.g3||!s.g3.visible) continue;
+        const p=g3Proj(s.x,s.g3.position.y+27,s.y); if(!p||p[0]<24||p[0]>W-24||p[1]<hudBottom+16||p[1]>H*.8) continue;
+        x=p[0]; y=p[1]-10;
+      }else{
+        const p=w2s(s.x,s.y), q=w2s(pl.x,pl.y);
+        if(Math.hypot(p[0]-q[0],p[1]-q[1])<76||p[0]<10||p[0]>W-10||p[1]<hudBottom+20||p[1]>H-10) continue;
+        x=p[0]; y=p[1]-40*zoom*SK-14;
+      }
+      const tx=s.name.toUpperCase()+(m.place>0?'  P'+m.place:''), w=ctx.measureText(tx).width+14;
+      for(const r of b) if(x-w/2<r[0]+r[2]+2&&r[0]<x+w/2+2&&Math.abs(y-r[1])<21) y=r[1]-21;
+      b.push([x-w/2,y,w,s,tx,G.on?clamp(1.7-d/1200,.6,1):1]);
+    }
+  }
+  proBoxC={w:wd,b}; proBoxT=clock;
+  return b;
+}
+// a marked rival's tag: a plate in their hull colour with their trim under it, their name and their place
+function proTags(){
+  const b=proBoxes(); if(!b.length) return;
+  ctx.font="700 13px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(const r of b){
+    const s=r[3], v=parseInt(String(s.hull).slice(1),16)||0, lum=((v>>16&255)*.3+(v>>8&255)*.59+(v&255)*.11)/255;
+    ctx.globalAlpha=r[5];
+    ctx.fillStyle='rgba(6,32,42,.8)'; ctx.fillRect(r[0]-1.5,r[1]-11.5,r[2]+3,23);
+    ctx.fillStyle=s.hull; ctx.fillRect(r[0],r[1]-10,r[2],20);
+    ctx.fillStyle=s.trim; ctx.fillRect(r[0],r[1]+7,r[2],3);
+    ctx.fillStyle=lum>.58?'#06202a':'#f8fcfa'; ctx.fillText(r[4],r[0]+r[2]/2,r[1]-.5);
+  }
+  ctx.globalAlpha=1;
+}
+// The throw chip, under the position and the gap lines: the band the player agreed to finish in ("Band 5–8", "Behind Nico"), amber. It is
+// filled while the race stands inside the band and an outline while it does not.
+function proChip(){
+  const h=proHud(), bd=h&&h.band; if(!bd||!bd.text) return;
+  const tx=bd.text.toUpperCase(), x=16, y=proChipY||hudBottom+120, AMB='#ffb020';
+  ctx.font="700 13px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='left'; ctx.textBaseline='middle';
+  const w=ctx.measureText(tx).width+18;
+  ctx.fillStyle=bd.inBand?AMB:'rgba(6,32,42,.78)'; ctx.fillRect(x,y,w,22);
+  ctx.strokeStyle=AMB; ctx.lineWidth=1.5; ctx.strokeRect(x+.75,y+.75,w-1.5,20.5);
+  ctx.fillStyle=bd.inBand?'#06202a':AMB; ctx.fillText(tx,x+9,y+11.5);
+}
+//</R6>

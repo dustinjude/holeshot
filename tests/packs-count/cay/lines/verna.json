@@ -1,0 +1,879 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "verna_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "verna_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "verna_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "verna_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "The camp holds.",
+   "card": {
+    "pic": "camp",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "The family takes the money.",
+   "card": {
+    "pic": "camp",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "cay_camp1",
+   "leg": "R3",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "camp",
+   "title": "The notice",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "flat"
+      ],
+      [
+       "marlon",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Verna reading a notice pinned to a sea grape trunk, the tide line close to the tarps, morning",
+     "cap": "Placeholder: the condo wants the camp gone."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "flat"
+      ],
+      [
+       "marlon",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Verna reading a notice pinned to a sea grape trunk, the tide line close to the tarps, morning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Verna reading a notice pinned to a sea grape trunk, the tide line close to the tarps, morning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "marlon",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Verna reading a notice pinned to a sea grape trunk, the tide line close to the tarps, morning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Help move the tarps",
+     "fx": {
+      "b": 8
+     }
+    },
+    {
+     "t": "Take a photo for the feed",
+     "fx": {
+      "fol": 800
+     }
+    },
+    {
+     "t": "Stay out of it",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "verna_easter",
+   "leg": "R3",
+   "wd": 6,
+   "slot": "m",
+   "fixed": true,
+   "at": "camp",
+   "title": "Easter at the camp",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Verna at the head of a long Easter breakfast table under the tarps, hands folded, morning light",
+     "cap": "Placeholder: grace before breakfast."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Verna at the head of a long Easter breakfast table under the tarps, hands folded, morning light",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Verna at the head of a long Easter breakfast table under the tarps, hands folded, morning light",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "marlon",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Verna at the head of a long Easter breakfast table under the tarps, hands folded, morning light",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Say grace",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_res_win",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "The town resolves: a win",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Verna raising a barbecue fork over a long camp table at dusk, Deroy toasting",
+     "cap": "Placeholder: the camp eats in your honour."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Verna raising a barbecue fork over a long camp table at dusk, Deroy toasting",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Verna raising a barbecue fork over a long camp table at dusk, Deroy toasting",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Verna raising a barbecue fork over a long camp table at dusk, Deroy toasting",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Verna's family to the home round",
+     "fx": {
+      "card": "cay_card_verna"
+     },
+     "need": {
+      "flag": "cay_peace"
+     }
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "en": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_res_pod",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The town resolves: a podium",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Verna setting your plate beside the family photo frame at dusk, Marlon grinning",
+     "cap": "Placeholder: your plate in the family's photo.",
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Placeholder: second to a sea rider is a win, darling."
+      }
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Verna setting your plate beside the family photo frame at dusk, Marlon grinning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Verna setting your plate beside the family photo frame at dusk, Marlon grinning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Verna setting your plate beside the family photo frame at dusk, Marlon grinning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Verna's family to the home round",
+     "fx": {
+      "card": "cay_card_verna"
+     },
+     "need": {
+      "flag": "cay_peace"
+     }
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "en": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_res_pts",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The town resolves: points",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Verna handing a loaded plate across the folding table at dusk",
+     "cap": "Placeholder: a plate of food and a pat on the arm.",
+     "v": [
+      {
+       "when": {
+        "behind": "camille"
+       },
+       "cap": "Placeholder: everybody's water was hard."
+      }
+     ]
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Verna handing a loaded plate across the folding table at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Verna handing a loaded plate across the folding table at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Verna handing a loaded plate across the folding table at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Verna's family to the home round",
+     "fx": {
+      "card": "cay_card_verna"
+     },
+     "need": {
+      "flag": "cay_peace"
+     }
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "en": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_res_back",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "The town resolves: the back",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Deroy at the tiller of his boat at sunset, the wall dropping into cobalt below",
+     "cap": "Placeholder: Deroy shows you where the wall drops."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Deroy at the tiller of his boat at sunset, the wall dropping into cobalt below",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Deroy at the tiller of his boat at sunset, the wall dropping into cobalt below",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Deroy at the tiller of his boat at sunset, the wall dropping into cobalt below",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Verna's family to the home round",
+     "fx": {
+      "card": "cay_card_verna"
+     },
+     "need": {
+      "flag": "cay_peace"
+     }
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "en": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_res_dnf",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "pri": 5,
+   "at": "camp",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The town resolves: no finish",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Verna and Marlon hitching a trailer to a pickup at the camp at dusk",
+     "cap": "Placeholder: Verna's family drives Rory to fetch the ski."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ],
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Verna and Marlon hitching a trailer to a pickup at the camp at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Verna and Marlon hitching a trailer to a pickup at the camp at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "deroy",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Verna and Marlon hitching a trailer to a pickup at the camp at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Verna's family to the home round",
+     "fx": {
+      "card": "cay_card_verna"
+     },
+     "need": {
+      "flag": "cay_peace"
+     }
+    },
+    {
+     "t": "Eat",
+     "fx": {
+      "en": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "cay_res",
+   "k": "verna",
+   "leg": "R3",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "cay_res",
+   "at": "camp",
+   "title": "The town resolves",
+   "scene": [
+    {
+     "bg": "camp",
+     "who": [
+      [
+       "verna",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: the Easter camp at dusk, string lights over empty tables, the sea calm",
+     "cap": "Placeholder: the week is over."
+    }
+   ]
+  }
+ ]
+}

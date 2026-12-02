@@ -1,0 +1,367 @@
+{
+ "hamad": {
+  "n": "Hamad",
+  "age": 24,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "Support-class rider from an old pearling family; Faisal's grandson.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Slim and quick, light-brown skin, a neat short beard, dark watchful eyes",
+  "wear": {
+   "usual": "a white thobe and a white ghutra",
+   "race": "a maroon-and-white race suit with blank panels"
+  },
+  "sched": [
+   [
+    "quay",
+    7,
+    10,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "dhows",
+    13,
+    17,
+    {
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "yard",
+    6,
+    11,
+    {}
+   ],
+   [
+    "quay",
+    13,
+    18,
+    {}
+   ],
+   [
+    "dhows",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "faisal": 3,
+   "anil": 1,
+   "nico": -1
+  },
+  "guest": {
+   "name": "HAMAD",
+   "num": 21,
+   "hull": "#7a1e2e",
+   "trim": "#f4f1ea",
+   "launch": 1.02,
+   "corner": 1,
+   "chopR": 1.04
+  }
+ },
+ "faisal": {
+  "n": "Faisal",
+  "age": 64,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "proud",
+  "role": "Retired dhow captain who runs the club boatyard; Hamad's grandfather.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "A grey beard, deeply tanned and creased skin, eyes narrowed by forty years of glare",
+  "wear": {
+   "usual": "a white thobe, a white ghutra, prayer beads in one hand"
+  },
+  "sched": [
+   [
+    "quay",
+    13,
+    18,
+    {
+     "wd": [
+      4,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "dhows",
+    18,
+    23,
+    {
+     "wd": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   [
+    "yard",
+    19,
+    23,
+    {
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "yard",
+    5,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "hamad": 3,
+   "anil": 1,
+   "teo": 1
+  }
+ },
+ "sacha": {
+  "n": "Sacha",
+  "full": "Sacha Marchand",
+  "age": 29,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "rom": 1,
+  "town": "heart",
+  "dz": "proud",
+  "style": "secure",
+  "tones": {
+   "love": [
+    "honest",
+    "cool"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "lock": {
+   "flag": "doh_sacha_recused"
+  },
+  "role": "A French scrutineer travelling with the tour's technical officials.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": {
+   "m": "fair skin, dark curls, wire glasses, a day of stubble",
+   "w": "fair skin, a dark bob, wire glasses"
+  },
+  "wear": {
+   "usual": "a polo with blank panels, a clipboard, a sound meter clipped to the belt, a lanyard with a blank card",
+   "off": "a white linen shirt and chinos"
+  },
+  "sched": [
+   [
+    "techbay",
+    8,
+    12,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "souq",
+    18,
+    21,
+    {
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "hotelbar",
+    21,
+    23,
+    {
+     "wd": [
+      1,
+      4,
+      6
+     ]
+    }
+   ],
+   [
+    "quay",
+    7,
+    19,
+    {
+     "wd": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "camille": 1,
+   "teo": 1
+  }
+ },
+ "joy": {
+  "n": "Joy",
+  "full": "Joy Lacsamana",
+  "age": 33,
+  "g": "she",
+  "rom": 0,
+  "town": "wire",
+  "dz": "fear",
+  "role": "Duty manager at the Saffron Quay Hotel.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Neat black bun, light-brown skin, small pearl studs",
+  "wear": {
+   "usual": "a navy blazer, a name badge with nothing readable on it, low heels, a tablet held to her chest"
+  },
+  "sched": [
+   [
+    "hotelbar",
+    22,
+    25,
+    {
+     "wd": [
+      6
+     ]
+    }
+   ],
+   [
+    "hotel",
+    7,
+    23,
+    {}
+   ]
+  ],
+  "ties": {
+   "teo": 2,
+   "anil": 1,
+   "quinn": 1
+  }
+ },
+ "anil": {
+  "n": "Anil",
+  "full": "Anil Menon",
+  "age": 46,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "Kerala-born parts dealer who can find anything by Thursday tech.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Brown skin, a neat moustache, greying temples, reading glasses",
+  "wear": {
+   "usual": "a pressed short-sleeved checked shirt, two phones, a pen in the pocket"
+  },
+  "sched": [
+   [
+    "souq",
+    18,
+    23,
+    {
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "yard",
+    8,
+    13,
+    {}
+   ],
+   [
+    "quay",
+    13,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "faisal": 1,
+   "joy": 1,
+   "teo": 1
+  }
+ }
+}

@@ -1,0 +1,3665 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "You're upright. That's all I needed to check.",
+    "Hey. Short version. I'm working.",
+    "Glad you're okay. That's not the same as glad you're here."
+   ],
+   "flat": [
+    "Can I help you with something medical?",
+    "I'm working. You've got thirty seconds. Go.",
+    "Go ahead. Plain words. I'm listening.",
+    {
+     "x": "This dock is for crew. The bench is by the gate.",
+     "at": "fireboat"
+    }
+   ],
+   "down": [
+    "Long shift. I've got nothing left for this.",
+    "I can't do this and my job. I'm picking my job.",
+    "Go home. Drink water. That's all the advice I've got."
+   ],
+   "cold": [
+    "Pupils equal. Breathing fine. We're done.",
+    "I treat everybody. That doesn't make you somebody.",
+    "No.",
+    {
+     "x": "Somebody ran the bay dark again. I'm not asking. I'm done asking.",
+     "when": {
+      "flag": "mia_run_any"
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "Racer. Still got all your fingers?",
+    "Oh, the racer. Walking like the bay owes you money.",
+    "Nobody's bleeding. Good start."
+   ],
+   "flat": [
+    "Need something? I've got gauze and ten minutes.",
+    "Racer. What's hurt?",
+    "You look fine. Looking for a reason not to be?",
+    {
+     "x": "Mind the hose. Everybody trips on the hose.",
+     "at": "fireboat"
+    },
+    {
+     "x": "Colada first. Conversation second.",
+     "at": "window"
+    }
+   ],
+   "down": [
+    {
+     "x": "Twenty hours in. Use short words.",
+     "at": "fireboat"
+    },
+    "Rough call earlier. I'm here, mostly.",
+    "I'll be friendlier after I sleep. Promise."
+   ],
+   "cold": [
+    "You're the racer. I've read about you.",
+    "Professional courtesy. That's what you get today.",
+    "Unless you're bleeding, keep moving."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey, you. All your parts still attached?",
+    "Look at that. You came by without an injury.",
+    "You again. My favourite person who isn't a patient.",
+    {
+     "x": "Sit on the bollard. You're blocking the boat.",
+     "at": "fireboat"
+    }
+   ],
+   "flat": [
+    "What's the damage today?",
+    "Talk. I'm restocking. I can do both.",
+    "You eat anything today that didn't come from a gas station?",
+    {
+     "x": "Coolers everywhere and nobody's drinking water. Stand where I can see you.",
+     "at": "dock"
+    },
+    {
+     "x": "Cold water first, then coffee. Don't talk to me in between.",
+     "at": "rockpit"
+    },
+    {
+     "x": "Night boat. The coffee's terrible. Want some?",
+     "at": "fireboat",
+     "when": {
+      "slot": "n"
+     }
+    }
+   ],
+   "down": [
+    "Bad call. Nobody you know. Sit a minute?",
+    "I'm fine. That's medic for not fine.",
+    "Stand here a minute. Words optional."
+   ],
+   "cold": [
+    "I watched the replay. We should talk about how you ride.",
+    "Don't do the grin. Not today.",
+    "I'm annoyed at you. I'll tell you why when I can say it nicely.",
+    {
+     "x": "Brito asked if I know you. I said yes. That's all I said.",
+     "when": {
+      "flag": "mia_run_any"
+     }
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    "Hey, you. Come here, let me look at you.",
+    "There you are. I saved you half a pastelito. The bigger half.",
+    "You make my shifts shorter. I don't know how. Stop it.",
+    {
+     "x": "It's been quiet. Don't say it back. Don't you dare.",
+     "at": "fireboat"
+    },
+    {
+     "x": "You came to the sandbar sober. Best thing I've seen all day.",
+     "at": "dock"
+    },
+    {
+     "x": "You boarded up Chela's windows before the storm. I heard.",
+     "when": {
+      "flag": "mia_shuttered"
+     }
+    }
+   ],
+   "flat": [
+    "Hey. Sit. Tell me one boring thing. I need boring.",
+    "How's the body? Not the ski. You.",
+    "Talk to me. My radio's on, so talk fast.",
+    {
+     "x": "Already swam. Ask me anything except to do it again.",
+     "at": "rockpit"
+    },
+    {
+     "x": "Second colada's yours. Don't argue with a tired person.",
+     "at": "window"
+    },
+    {
+     "x": "Day boat's out. I'm minding the dock. Come aboard.",
+     "at": "fireboat",
+     "when": {
+      "slot": [
+       "m",
+       "a"
+      ]
+     }
+    }
+   ],
+   "down": [
+    "Long call. Everybody lived. My hands are still shaking a little.",
+    "Sit here. Don't try to fix my face. It fixes itself.",
+    "I'm tired in a way coffee doesn't reach."
+   ],
+   "cold": [
+    "I'm angry. I'm going to be calm about it. Give me a second.",
+    "Don't tell me you're fine. I'll check for myself.",
+    "You and I are having a conversation about risk. Later. Soon.",
+    {
+     "x": "Someone ran the bay dark. Look me in the eye and say it wasn't you.",
+     "when": {
+      "flag": "mia_run_any"
+     }
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "Hey, you. Come here. No, closer. Okay. Hi.",
+    "You're here and nothing's broken. Best part of my shift.",
+    "I told the crew about you. They want to meet you. I said no.",
+    "Hi. I'm smiling. Don't make it a whole thing.",
+    "You smell like race fuel and sunscreen. I've had worse days.",
+    {
+     "x": "Hoses coiled, engines warm, and you showed up. Perfect shift.",
+     "at": "fireboat"
+    },
+    {
+     "x": "Your lanyard's on my keys. I touch it every time I start the boat.",
+     "when": {
+      "flag": "mia_reese_lanyard"
+     }
+    }
+   ],
+   "flat": [
+    "Hey. Sit with me till the radio wants me.",
+    "Tell me about your day. The real version, with the bruises.",
+    "Eat? Sleep? Water? I'm asking as your person, not your medic.",
+    "Come here. I just want to stand next to you a minute.",
+    "How's the shoulder? Don't lie. I'll know.",
+    {
+     "x": "Two coladas. One's yours. The rooster had designs on it.",
+     "at": "window"
+    },
+    {
+     "x": "Last length. Wait for me on the rock.",
+     "at": "rockpit"
+    }
+   ],
+   "down": [
+    "Bad shift. Can I lean on you? Just lean.",
+    "Don't say anything. Just be warm.",
+    "I'm okay. I'll be more okay in a minute. Stay."
+   ],
+   "cold": [
+    "I care about you and I'm furious. Both are true. Sit.",
+    "Hands to yourself for a minute. Words first.",
+    "I need you to tell me what you're doing. All of it.",
+    {
+     "x": "I heard the radio traffic. Tell me that hull wasn't yours.",
+     "when": {
+      "flag": "mia_run_any"
+     }
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "reese_c_work",
+   "ask": "Ask what a day on the fireboat looks like",
+   "st": 0,
+   "line": "Boat fires, heart attacks on yachts, and people who think the bay is a highway.",
+   "opts": [
+    {
+     "t": "\"Which one's worst?\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "\"The highway ones. They always think they're fine.\""
+    },
+    {
+     "t": "\"An ambulance that floats.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"With a hose and a pension. Show some respect.\""
+    },
+    {
+     "t": "Pick up the end of the hose and help",
+     "fx": {
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_c_scar",
+   "ask": "Ask about the scar through Reese's eyebrow",
+   "st": 1,
+   "line": "A galley, heavy seas, a flying jar of hot sauce. I won't elaborate.",
+   "opts": [
+    {
+     "t": "\"Did the hot sauce make it?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     },
+     "r": "\"It did. I didn't press charges.\""
+    },
+    {
+     "t": "\"It suits you.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": 3
+     },
+     "r": "Reese tries very hard not to laugh, and loses."
+    }
+   ]
+  },
+  {
+   "id": "reese_c_swim",
+   "ask": "Ask why Reese is always up before you",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "A mile at dawn before every shift. Rain or not. My head goes quiet after.",
+   "opts": [
+    {
+     "t": "\"Every shift? Even in a storm?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "know": 1
+     },
+     "r": "\"Especially then. The bay's honest in a storm.\""
+    },
+    {
+     "t": "\"Can I come next time?\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "know": 1
+     },
+     "r": "\"You can watch. Nobody keeps up.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_c_danny",
+   "ask": "Ask where Reese goes on Sunday mornings",
+   "st": 1,
+   "when": {
+    "t": 50
+   },
+   "line": "To see Danny Ocampo's mother. Danny was twenty-six. I got to him too late.",
+   "opts": [
+    {
+     "t": "Stay quiet and let Reese go on",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "know": 2
+     },
+     "r": "\"A rental ski, at night, by the causeway. Sundays I mostly just listen.\""
+    },
+    {
+     "t": "\"Was there anything you could have done?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "know": 2
+     },
+     "r": "\"No. I know that. I go anyway.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_c_offer",
+   "ask": "Ask what Reese hasn't told anyone",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
+   "line": "The county wants me on the helicopter crew. Rescue swimmer. Six months away.",
+   "opts": [
+    {
+     "t": "\"Take it.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "know": 3
+     },
+     "r": "\"Leaving feels like quitting. Saying it out loud helps. A little.\""
+    },
+    {
+     "t": "Ask what scares Reese about it",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "know": 3
+     },
+     "r": "\"That I'll love it. That I won't come back to the boat.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_c_you",
+   "ask": "Ask if Reese has ever watched you race",
+   "st": 1,
+   "line": "Once. Through my fingers. I counted rescue boats instead of laps.",
+   "opts": [
+    {
+     "t": "\"How many were there?\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3
+     },
+     "r": "\"Not enough. There's never enough.\""
+    },
+    {
+     "t": "Tell Reese what scares you out there",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 3
+     }
+    },
+    {
+     "t": "\"Fear's for people who lose.\"",
+     "tone": "wild",
+     "fx": {
+      "b": -3,
+      "t": -2
+     },
+     "r": "\"Fear's for people who live. Write that down.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_c_back",
+   "ask": "Tell Reese you'd like to start over",
+   "st": -1,
+   "line": "Start over how? Don't tell me. Show me. A month of being careful.",
+   "opts": [
+    {
+     "t": "\"Give me the month.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Bring Reese breakfast after a night shift",
+     "cost": 12,
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "Reese eats it standing up, and doesn't send you away."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "And the guy's fine! Bleeding everywhere, totally fine. Best kind of call.",
+    "Okay, so there's this pelican. Hear me out."
+   ],
+   "flat": [
+    "Mm-hm. Keep going. I'm listening with my whole face.",
+    "And? Don't stop there."
+   ],
+   "down": [
+    "Thanks. Sometimes I just need a witness.",
+    "Don't fix it. Just hear it. Yeah. Like that."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Stop. I'm on duty. Okay, one more.",
+    "That's terrible. Say it again, slower."
+   ],
+   "flat": [
+    "That's a five. The crew would give it a three.",
+    "Medic humour's darker. But sure."
+   ],
+   "down": [
+    "I'll laugh at that tomorrow. Save it for me.",
+    "Close. That one lands after a nap."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. I know where all your pulse points are.",
+    "Keep talking like that and I'll have to check your heart rate."
+   ],
+   "flat": [
+    "Was that a line? It was. It was a sweet line.",
+    "Hey, you. Behave. Or don't. I haven't decided."
+   ],
+   "down": [
+    "Save that one. I'm too tired to enjoy it properly.",
+    "That's kind. I can't take it in right now."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You're in one piece. Good.",
+   "You won and you're walking. That's the order I care about."
+  ],
+  "pod": [
+   "Podium. You walked up those steps by yourself. I watched your knees.",
+   "Podium, whole body, no limp. I'll take it."
+  ],
+  "pts": [
+   "Points. Okay. Drink some water.",
+   "Fine. You're fine. Go eat."
+  ],
+  "back": [
+   "Rough one. Sit down. Eat something.",
+   "Didn't go your way. You're dry and walking. That's enough for me."
+  ],
+  "dnf": [
+   "Hey, you. Hands, eyes, neck. All good. The rest is just a race.",
+   "Let me see you. Okay. Breathe with me."
+  ],
+  "crash": [
+   "Look at me. Follow my finger. Good. Again.",
+   "Don't sit up yet. I mean it. Stay right there."
+  ],
+  "remote": {
+   "win": [
+    "You won. I watched with my hands over my face. You okay?",
+    "First. And you walked off the pontoon. I checked twice."
+   ],
+   "pod": [
+    "Podium. I saw you stand up straight. That's the part I watch for.",
+    "Podium. You looked whole on the stream. Look whole in person too."
+   ],
+   "pts": [
+    "Points. You good? Okay. Go sleep.",
+    "I saw. Fine race. Drink water."
+   ],
+   "back": [
+    "Bad day. You're okay, though. That's what I checked.",
+    "I'm not talking about the result. Tell me about you."
+   ],
+   "dnf": [
+    "They towed the ski. Who towed you? Nobody? Good. Say it.",
+    "DNF is a word for machines. Are you okay? Full sentences."
+   ],
+   "crash": [
+    "I'm calling. Pick up. Pick up.",
+    "I saw it. Don't move your neck. Call me."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "reese_meet",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "a",
+   "at": "fireboat",
+   "label": "Drive a rental customer's cut hand to the fireboat",
+   "fx": {
+    "meet": "reese"
+   },
+   "scene": [
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador kneeling on the fireboat dock in the afternoon with an open trauma kit, a sunburnt tourist on a cooler holding out a towel-wrapped hand.",
+     "cap": "Ronny's rental customer, a cleat, a lot of towel. You drove. Reese kneels."
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador taping a neat dressing on the tourist's hand on the fireboat dock, afternoon, the unmarked red-and-white fireboat behind.",
+     "say": [
+      [
+       "reese",
+       "My day off. Lucky him. Six stitches, no tendon. You held pressure right. Racer?"
+      ]
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador snapping off blue gloves on the fireboat dock, afternoon, glancing up toward the camera, one scarred eyebrow raised.",
+     "say": [
+      [
+       "you",
+       "You can tell?"
+      ]
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese Amador standing on the fireboat dock in the afternoon, trauma shears on the belt, arms folded, half a smile toward the camera.",
+     "say": [
+      [
+       "reese",
+       "You all walk like you're owed something."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Fair. I'm working on it.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "\"Good answer. Rare answer.\""
+    },
+    {
+     "t": "\"You were gentle with that hand.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": 4
+     },
+     "r": "The scarred eyebrow goes up. It's nearly a smile."
+    },
+    {
+     "t": "\"We are owed something. Ask the buoys.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": -3
+     },
+     "r": "\"Ask the one with six stitches.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_toys",
+   "leg": "L2",
+   "wd": 4,
+   "slot": "a",
+   "at": "fireboat",
+   "label": "The station's toy drive",
+   "scene": [
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador in a red Santa hat and navy work tee on the fireboat dock, afternoon, beside a folding table piled with wrapped toys, mortified.",
+     "cap": "The station's toy drive. Someone put Reese in a bobble-topped Christmas hat."
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "shot": "Reese Amador in the Santa hat pointing a warning finger toward the camera on the fireboat dock, afternoon, face flushed.",
+     "say": [
+      [
+       "reese",
+       "Lost a bet with the captain. One word and you're on a stretcher."
+      ]
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese Amador holding up a small wooden toy boat on the fireboat dock, afternoon, Santa hat crooked, fighting a smile.",
+     "say": [
+      [
+       "reese",
+       "Everybody brings for little ones. Nobody brings for teenagers. Fix that."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Bring something for the teenager pile",
+     "tone": "sweet",
+     "cost": 30,
+     "fx": {
+      "b": 5
+     },
+     "r": "A football and three gift cards. Reese sorts them like evidence."
+    },
+    {
+     "t": "Take a photo for your followers",
+     "fx": {
+      "fol": 500
+     },
+     "r": "\"Delete that.\" Reese says it twice. You don't."
+    }
+   ]
+  },
+  {
+   "id": "reese_sandbar",
+   "leg": "L4",
+   "wd": 4,
+   "slot": "a",
+   "at": "dock",
+   "label": "The sandbar raft-up",
+   "scene": [
+    {
+     "bg": "dock",
+     "light": "day",
+     "shot": "Dozens of boats rafted together on a bright sandbar inside Haulover, afternoon, coolers and music, an unmarked red-and-white fireboat anchored at the edge.",
+     "cap": "The sandbar raft-up. Forty boats, thirty coolers, one fireboat on standby."
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador on the fireboat's bow at the sandbar, afternoon, navy work tee, arms folded, scanning the packed boats.",
+     "say": [
+      [
+       "reese",
+       "Somebody goes in the water today. I just don't know who yet."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "shot": "A narrow gap of churned green water between two rafted cruisers swinging together at the sandbar, afternoon, a cooler lid floating in it.",
+     "cap": "A boater in a loud shirt slips between two hulls. The hulls are swinging shut."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Get there first and hold the hulls apart",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 4
+     },
+     "then": [
+      {
+       "bg": "dock",
+       "light": "day",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "shot": "Reese Amador waist-deep at the sandbar in the afternoon, hauling a dazed boater onto a swim platform, looking up toward the camera.",
+       "say": [
+        [
+         "reese",
+         "You held the gap without being asked. Where'd you learn that?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Shout for Reese and point",
+     "fx": {
+      "t": 2
+     },
+     "r": "Reese is in the water before you finish pointing."
+    }
+   ]
+  },
+  {
+   "id": "reese_flyout",
+   "leg": "R4",
+   "wd": 6,
+   "slot": "n",
+   "at": "@beach",
+   "label": "Reese on the sand",
+   "when": {
+    "here": true
+   },
+   "fx": {
+    "sp": 6,
+    "wo": 10
+   },
+   "scene": [
+    {
+     "bg": "@beach",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador sitting on dark sand at the foot of a lifeguard tower at night, white tee and sun-faded cap, arms around the knees.",
+     "cap": "Reese watched from the sand. Six-foot sets. You went out through them."
+    },
+    {
+     "bg": "@beach",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador close on the dark beach at night, cap pushed back, the surf white behind, looking toward the camera.",
+     "say": [
+      [
+       "reese",
+       "You went out through that. On purpose. In front of me."
+      ]
+     ]
+    },
+    {
+     "bg": "@beach",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador nodding up at an empty lifeguard tower on the beach at night, waterproof watch on the wrist, surf breaking beyond.",
+     "say": [
+      [
+       "reese",
+       "Met the lifeguard on the tower. Jordan. Steady. Didn't blink once."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "spo": {
+         "jordan": 20
+        }
+       },
+       "say": [
+        [
+         "reese",
+         "Met Jordan on the tower. Jordan watched you a lot. I noticed."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "@beach",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador on the dark sand at night, half laughing, wiping one eye with the back of a wrist.",
+     "say": [
+      [
+       "reese",
+       "I'm proud of you. I'm also going to need a minute."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit down on the sand beside Reese",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     },
+     "r": "Reese leans on your shoulder and watches the surf like it owes an apology."
+    },
+    {
+     "t": "\"Jordan's just a friend.\"",
+     "tone": "honest",
+     "need": {
+      "spo": {
+       "jordan": 20
+      }
+     },
+     "fx": {
+      "jlk": {
+       "jordan": 8
+      },
+      "t": -2
+     },
+     "r": "\"I didn't ask. Now I'm going to wonder.\""
+    },
+    {
+     "t": "Walk Reese back to the hauler",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_talk",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "e",
+   "at": "dock",
+   "label": "Reese at the end of the dock",
+   "when": {
+    "rom": [
+     2
+    ],
+    "b": 50,
+    "sp": 40,
+    "dates": {
+     "reese": 3
+    }
+   },
+   "scene": [
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador sitting on the end of the rental dock in low evening sun, white tee, turning a sun-faded cap in both hands.",
+     "cap": "Reese asked you here. Reese never asks anyone anywhere."
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador on the dock edge in evening sun, cap on the boards, looking toward the camera, steady.",
+     "say": [
+      [
+       "reese",
+       "Hey, you. I'm bad at this, so I'll do it like a handover."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador on the dock in evening sun, fighting a smile, scarred eyebrow up, the inlet bright behind.",
+     "say": [
+      [
+       "reese",
+       "Patient's a racer. Rides fast. I'm attached. End of report."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador close on the dock in evening sun, waterproof watch on, forearms on the knees, serious.",
+     "say": [
+      [
+       "reese",
+       "My terms. Call me after every race. Win or lose. Every one."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Just you.\"",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "excl": 1,
+      "rom": 3,
+      "promise": "call_after_race",
+      "b": 4
+     },
+     "then": [
+      {
+       "bg": "dock",
+       "light": "day",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "wear": {
+        "reese": "off"
+       },
+       "shot": "Reese Amador laughing on the dock in evening sun, head tipped back, cap jammed back on, eyes shining.",
+       "say": [
+        [
+         "reese",
+         "Okay. Okay. I'm going to be insufferable about this."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"I can't promise that yet.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "sp": -4
+     },
+     "r": "\"Okay. That stings. I'd still take it over a nice lie.\""
+    },
+    {
+     "t": "Tell Reese about a road town",
+     "tone": "honest",
+     "need": {
+      "secfrom": 1
+     },
+     "fx": {
+      "reveal": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_danny",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "m",
+   "at": "window",
+   "label": "Reese, early, in uniform",
+   "when": {
+    "t": 50,
+    "st": 2
+   },
+   "fx": {
+    "know": 2
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador in the navy work tee at the walk-up coffee window in the morning, three thimble cups of cafecito lined up on the counter.",
+     "cap": "No Sunday this week, so Reese comes before the boat. Three cups of cafecito."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador at the domino table under the shade tree in the morning, beside a small grey-haired woman in a pressed blouse setting out tiles.",
+     "cap": "Mrs. Ocampo sets out the tiles. Reese has sat here every week for a year.",
+     "v": [
+      {
+       "when": {
+        "know": 2
+       },
+       "cap": "Mrs. Ocampo, Danny's mother. Reese has sat here every week for a year."
+      }
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "A small grey-haired woman in a pressed blouse slapping down a domino at the table in the morning, Reese Amador grinning beside the woman.",
+     "cap": "Mrs. Ocampo asks what you ride. You answer. A long nod, then a double six."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador close at the domino table in the morning, looking away down Calle Ocho, jaw tight, waterproof watch on the wrist.",
+     "say": [
+      [
+       "reese",
+       "Danny rented a ski for his birthday. I was the one who got there. A year ago."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Play a whole game with Mrs. Ocampo",
+     "tone": "sweet",
+     "fx": {
+      "b": 10,
+      "t": 6
+     },
+     "r": "You lose three straight. Mrs. Ocampo keeps score out loud. Reese has to look away."
+    },
+    {
+     "t": "Sit beside Reese and say nothing",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6
+     },
+     "r": "Under the table, Reese's knee finds yours and stays."
+    }
+   ]
+  },
+  {
+   "id": "reese_dark_run",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "e",
+   "at": "fireboat",
+   "label": "Reese on the fireboat",
+   "title": "Reese",
+   "var": "reese_dark",
+   "pri": 3,
+   "arc": "dark",
+   "vgate": {
+    "rom": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "when": {
+    "flag": "mia_run_any"
+   },
+   "scene": [
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador alone on the fireboat's rail in low evening sun, navy work tee, staring out at the bay, very still.",
+     "cap": "Reese is on the rail of a boat that isn't going anywhere."
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Reese Amador turning toward the camera on the fireboat's deck in evening sun, the radio handset on its hook behind.",
+     "say": [
+      [
+       "reese",
+       "The night you ran the bay, I was on this boat. Waiting to fish you out."
+      ]
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "tag": [
+      "run"
+     ],
+     "shot": "Reese Amador close on the fireboat's deck in evening sun, eyes shining, arms crossed tight over the work tee.",
+     "say": [
+      [
+       "reese",
+       "Every night shift since, I listen for {mynum}. I can't keep doing that."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold Reese",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     },
+     "r": "Reese lets you, and doesn't let go first."
+    },
+    {
+     "t": "\"No more night runs. I'm done.\"",
+     "tone": "honest",
+     "fx": {
+      "promise": "no_runs",
+      "t": 4
+     },
+     "r": "\"I'm going to hold you to that. Every shift.\""
+    },
+    {
+     "t": "Leave Reese to the boat",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "rom": 8,
+      "b": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_dark_crash",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "e",
+   "at": "fireboat",
+   "label": "Reese on the fireboat",
+   "title": "Reese",
+   "var": "reese_dark",
+   "pri": 2,
+   "arc": "dark",
+   "vgate": {
+    "rom": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "when": {
+    "flag": "mia_reese_crash"
+   },
+   "scene": [
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador sitting on a coiled hose on the fireboat dock in low evening sun, elbows on the knees, staring at the boards.",
+     "cap": "Daytona played on every screen in the station. Eleven medics. Nobody spoke."
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "shot": "Reese Amador standing on the fireboat dock in evening sun, facing the camera, trauma shears on the belt, jaw set.",
+     "say": [
+      [
+       "reese",
+       "I've pulled people out of worse. I'd never watched someone I love go in."
+      ]
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador close on the fireboat dock in evening sun, rubbing the scarred eyebrow with a thumb, tired.",
+     "say": [
+      [
+       "reese",
+       "I can't do the next one from a break room."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold Reese",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     },
+     "r": "Reese holds on like you might wash away."
+    },
+    {
+     "t": "\"No more stupid risks. On or off the course.\"",
+     "tone": "honest",
+     "fx": {
+      "promise": "no_runs",
+      "t": 4
+     },
+     "r": "\"Say it again. Slower. Okay.\""
+    },
+    {
+     "t": "Leave Reese to the boat",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "rom": 8,
+      "b": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_dark_danny",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "e",
+   "at": "fireboat",
+   "label": "Reese on the fireboat",
+   "title": "Reese",
+   "var": "reese_dark",
+   "arc": "dark",
+   "vgate": {
+    "rom": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "scene": [
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador at the fireboat's stern in low evening sun, looking across the bay toward the causeway, one hand on the rail.",
+     "cap": "A year ago this week, Reese was on this boat, near the causeway, too late."
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador close at the stern in evening sun, waterproof watch on the wrist, eyes on the water, voice clearly going.",
+     "say": [
+      [
+       "reese",
+       "Danny Ocampo. Twenty-six. A rental ski, at night. I did everything right."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "know": 2
+       },
+       "say": [
+        [
+         "reese",
+         "You know about Danny. You don't know I still hear that engine idling."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "shot": "Reese Amador turning from the rail toward the camera in evening sun, arms folded, steady and wrecked.",
+     "say": [
+      [
+       "reese",
+       "I can't love someone I'm going to pull out of the water."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold Reese",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     },
+     "r": "Reese shakes once, hard, and then breathes."
+    },
+    {
+     "t": "\"Nothing on the water after dark. Ever.\"",
+     "tone": "honest",
+     "fx": {
+      "promise": "no_runs",
+      "t": 4
+     },
+     "r": "\"Don't say it if you can't keep it. Okay. Okay.\""
+    },
+    {
+     "t": "Leave Reese to the boat",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "rom": 8,
+      "b": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_lanyard",
+   "leg": "R8",
+   "wd": 1,
+   "slot": "e",
+   "at": "stilts",
+   "label": "Stiltsville at sunset",
+   "title": "The lanyard",
+   "arc": "gesture",
+   "limit": "kiss",
+   "when": {
+    "st": 2
+   },
+   "fx": {
+    "flag": "mia_reese_lanyard",
+    "b": 12,
+    "t": 12,
+    "wo": -20
+   },
+   "scene": [
+    {
+     "kind": "pov",
+     "bg": "stilts",
+     "light": "day",
+     "shot": "Point of view over bare handlebars idling among weathered stilt houses at sunset, a small plain skiff tied to a piling ahead.",
+     "cap": "Stiltsville at sunset. You pull the lanyard; the engine dies. Reese is waiting."
+    },
+    {
+     "bg": "stilts",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador sitting in a small plain skiff among stilt houses at sunset, white tee and sun-faded cap, outboard tilted up.",
+     "say": [
+      [
+       "reese",
+       "Traded a shift for this. Cost me three favours and a cake."
+      ]
+     ]
+    },
+    {
+     "bg": "stilts",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador in the skiff at sunset holding a coiled red kill-switch lanyard in both hands, looking down at it, very still.",
+     "say": [
+      [
+       "you",
+       "You decide when I stop."
+      ]
+     ]
+    },
+    {
+     "bg": "stilts",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador close in the skiff at last light, the red lanyard wrapped round one fist, eyes shining, stilt houses dark behind.",
+     "say": [
+      [
+       "reese",
+       "That's the most unfair thing anyone's ever given me. I'm keeping it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay out here till the light goes",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 45
+     },
+     "fx": {
+      "sp": 4
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "cap": "Among the stilt houses, Reese kisses you, the lanyard still round one fist."
+      }
+     ]
+    },
+    {
+     "t": "\"Keep it. Ride back with me.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "Reese clips the lanyard to a key ring on the spot. It stays there."
+    }
+   ]
+  },
+  {
+   "id": "reese_neglect",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "title": "The sandbar",
+   "when": {
+    "b": 60,
+    "tx": 35,
+    "flag": "mia_run_any",
+    "notseen": [
+     "yanet_neglect",
+     "nadege_neglect"
+    ]
+   },
+   "fx": {
+    "flag": "tr_case_tip",
+    "case": 10
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "reese",
+       "Brito asked me which boats meet {mynum} at the sandbar. I gave her the names."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "tag": [
+      "case"
+     ],
+     "say": [
+      [
+       "reese",
+       "I don't lie for people who stop picking up. You're hearing it from me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Reese. Why?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 2
+     },
+     "r": "\"Brito asked. You didn't call. That's the whole chart.\""
+    },
+    {
+     "t": "Hang up",
+     "tone": "cool",
+     "fx": {
+      "b": -5
+     }
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "reese_d_colada",
+   "plan": "colada",
+   "when": {
+    "leg": [
+     "L2",
+     "L4"
+    ],
+    "wd": [
+     2,
+     5
+    ]
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador at the walk-up coffee window in early morning, navy work tee, trauma shears on the belt, two thimble cups of colada, eyes half shut.",
+     "cap": "Seven a.m. Reese is off a twenty-four, still in uniform. Two coladas, paid."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese Amador leaning on the coffee window counter in early morning, laughing tiredly toward the camera, colada in hand.",
+     "say": [
+      [
+       "reese",
+       "Rule one. If I fall asleep mid-sentence, finish it for me. Nicely."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "shot": "Reese Amador crouching on the Calle Ocho pavement in early morning, eye to eye with a rooster, wagging one finger at it.",
+     "cap": "The rooster walks right up to Reese. Reese lectures it about cholesterol."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador walking down Calle Ocho in morning light, navy work tee, a paper bag of pastelitos, looking back toward the camera.",
+     "say": [
+      [
+       "reese",
+       "Last night was a lot. I don't want to talk about it. I wanted to see you."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Next time, sleep first. Then call me.\"",
+     "heart": true,
+     "tone": "sweet",
+     "need": {
+      "sp": 20
+     },
+     "fx": {
+      "sp": 4
+     },
+     "r": "\"That's the sweetest bossy thing anyone's ever said to me.\""
+    },
+    {
+     "t": "Get Reese to the car before Reese sleeps standing up",
+     "tone": "sweet",
+     "fx": {
+      "b": 3
+     },
+     "r": "Reese is asleep in the passenger seat before you find the keys."
+    }
+   ]
+  },
+  {
+   "id": "reese_d_rockpit",
+   "plan": "rockpit",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "limit": "kiss",
+   "fx": {
+    "adr": true
+   },
+   "scene": [
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador on the white limestone edge of a flooded quarry at dawn, white tee and sun-faded cap, arms folded, mist on the water.",
+     "say": [
+      [
+       "reese",
+       "Show me what you do when it's legal."
+      ]
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "rockpit",
+     "light": "day",
+     "shot": "Point of view over bare handlebars carving across glassy green quarry water at dawn, hand-set orange buoys ahead, mist lifting.",
+     "cap": "Legal water. Your buoys. Nobody else awake. You ride it like a race."
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador on the white rock edge at dawn pressing a button on a waterproof watch, eyes following something fast across the water.",
+     "say": [
+      [
+       "reese",
+       "Forty-one seconds a lap. I timed it. I time everything when I'm scared."
+      ]
+     ]
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador sitting on the limestone edge at dawn, cap pushed back, smiling at the water despite trying not to.",
+     "say": [
+      [
+       "reese",
+       "Okay. That was beautiful. I'm still going to worry. Get used to it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pull up at the edge beside Reese",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 45
+     },
+     "fx": {
+      "sp": 4
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "cap": "At the rock pit's edge, Reese kisses you first, watch still running."
+      }
+     ]
+    },
+    {
+     "t": "Ride one more lap, slower, for Reese",
+     "tone": "honest",
+     "fx": {
+      "b": 4
+     },
+     "r": "Reese doesn't time that one. Reese just watches."
+    }
+   ]
+  },
+  {
+   "id": "reese_d_fishhouse",
+   "plan": "fishhouse",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador at a plastic table outside the fish house by the river yard gate at night, white tee and cap, freighters loading across the river.",
+     "cap": "The fish house by the river yard gate. Plastic chairs. Best snapper in the city."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador grinning across the plastic table at night under string lights, a whole fried snapper on a plate in front of Reese.",
+     "say": [
+      [
+       "reese",
+       "I ordered for us both. I'm a medic. I make decisions under pressure."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador looking down at a handheld radio on the plastic table at night, face suddenly still, the river dark behind.",
+     "cap": "Reese's radio clicks twice. Reese's whole face changes."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "wear": {
+      "reese": "off"
+     },
+     "shot": "Reese Amador standing up from the table at night, radio in one hand, cap going on, already half turned toward the gate.",
+     "say": [
+      [
+       "reese",
+       "Boat fire off the Rickenbacker. They're calling everyone in. I'm so sorry."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Call me after. I'll come to you.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 55,
+      "t": 40,
+      "rom": [
+       2,
+       3,
+       5
+      ],
+      "wd": [
+       2,
+       5
+      ]
+     },
+     "fx": {
+      "sp": 6,
+      "b": 4,
+      "flag": "mia_reese_night"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "cap": "Two a.m., Reese's door. Reese, smelling of smoke and the bay, pulls you in."
+      },
+      {
+       "kind": "insert",
+       "insert": "shears",
+       "night": true,
+       "cap": "Shears, keys and a folded jacket on Reese's counter. The radio stays off."
+      },
+      {
+       "kind": "black",
+       "cap": "Nobody calls. For once, nobody calls."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "reese",
+         "up"
+        ]
+       ],
+       "cap": "Seven a.m., the balcony, two coffees. Reese is asleep sitting up."
+      }
+     ]
+    },
+    {
+     "t": "\"I'll wait up.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 6
+     },
+     "r": "Reese squeezes your shoulder going past. Doesn't look back. Can't."
+    },
+    {
+     "t": "\"Go.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "Reese is gone before the snapper's cold. You eat both."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "reese_call_r1",
+   "leg": "R1",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "You're eight hours ahead and I'm on nights. We're both awake. Talk."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "How many rescue boats on that course? Count them for me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Count the rescue boats for Reese",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 2,
+      "t": 2
+     },
+     "r": "\"Four. Okay. I can sleep on four.\""
+    },
+    {
+     "t": "\"Miss me?\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "\"I miss knowing where you are.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r2",
+   "leg": "R2",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Twelve hours ahead. You're living in my tomorrow. How is it?"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Warm water's no excuse. Drink like it's your job. It is."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Reese about tomorrow",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 2,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"Not now. Moto first.\"",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r3",
+   "leg": "R3",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "A whole lap of an island. Open water. Where are the safety boats?"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Wear the bright vest. Not the cool one. The bright one."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"The bright one. Promise.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "wo": -5,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"The cool one is bright.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "\"Not bright enough to find in a swell.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r4",
+   "leg": "R4",
+   "wd": [
+    1,
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Six-foot surf in the forecast. I read it twice. Then a third time."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "I've got leave. It's a domestic flight. Say the word and I'm on the sand."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Fly Reese out for the surf round ($450)",
+     "tone": "sweet",
+     "fx": {
+      "fly": "now",
+      "cx": 1,
+      "b": 3
+     },
+     "r": "\"Booked. Aisle seat. I'm bringing the good sunscreen.\""
+    },
+    {
+     "t": "\"Don't fly. I'll ring you after.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r5",
+   "leg": "R5",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Sardinia. I looked it up. Pretty water. Rocks everywhere. Mind the rocks."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Slow night here. Tell me something with colour in it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Reese what colour the water is",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    },
+    {
+     "t": "\"Go to sleep, Reese.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     },
+     "r": "\"Can't. On till seven. Keep talking.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r6",
+   "leg": "R6",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Read about summer storms there. If you hear thunder, you get off the water."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Don't argue with lightning. You'll lose, and I'll be too far away."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Off at the first rumble.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "wo": -5,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"Worried?\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "\"Professionally. Personally. Pick one. They're both yes.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r7",
+   "leg": "R7",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "You're racing inside a volcano. Somebody signed off on that."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Ride like I'm watching. I am. Every lap, on a phone, in the break room."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Then I'll ride clean.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "wo": -5,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Wave at the camera for you?\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"Don't you dare take a hand off the bars.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_call_r9",
+   "leg": "R9",
+   "wd": [
+    2,
+    3
+   ],
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Last one. Desert water. Drink twice what you think you need."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Win, lose, I don't care. Come back with the same number of bones."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Same number. I promise.\"",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "wo": -5,
+      "b": 3
+     }
+    },
+    {
+     "t": "\"Watch the final with me?\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"I'll be on the phone the whole time. Screaming quietly.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_after",
+   "leg": [
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "seen": "reese_talk",
+    "rom": [
+     3,
+     5
+    ],
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "You called. Like you said you would. Okay. Now tell me."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": "win"
+        }
+       },
+       "say": [
+        [
+         "reese",
+         "You won, and you called. Two good things in one night."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "say": [
+        [
+         "reese",
+         "You called. Good. Now the truth. What hurts?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Station's dark. Everybody's asleep but me and the pumps. Go slow."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Reese the whole race",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"I just wanted to hear you.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "Reese doesn't say anything for a second. That's the answer."
+    }
+   ]
+  },
+  {
+   "id": "reese_vc_crash",
+   "leg": [
+    "R1",
+    "R2",
+    "R3",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1,
+    "res": {
+     "crash": true
+    }
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Don't hang up. Turn the phone. No, toward the monitor behind you."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Heart rate's fine. Pressure's fine. Oxygen's fine. Okay. Okay."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Who's your medic there? Put them on. I have questions."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let Reese read the monitor",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "wo": -5,
+      "b": 2
+     },
+     "r": "Reese reads every number out loud. Twice."
+    },
+    {
+     "t": "\"I'm fine. Really.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "t": -2
+     },
+     "r": "\"You're fine when I say you're fine.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_vc_daytona",
+   "leg": "R4",
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "st": 1,
+    "res": {
+     "crash": true
+    },
+    "here": false
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "It was on every screen in the station. Turn the phone toward the monitor."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Pulse is fast. That's fear, that's fine. Pupils? Look at the light. Okay."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "reese",
+       "Eleven medics watched you not get up for nine seconds. I counted."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Let Reese read the monitor",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "wo": -5,
+      "b": 2,
+      "flag": "mia_reese_crash"
+     },
+     "r": "Reese reads the numbers, then can't speak for a while."
+    },
+    {
+     "t": "\"I'm fine. Really.\"",
+     "tone": "cool",
+     "fx": {
+      "cx": 1,
+      "t": -2,
+      "flag": "mia_reese_crash"
+     },
+     "r": "\"I watched it twice. Try a different word.\""
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "reese_t_stitches",
+   "leg": "L0",
+   "when": {
+    "seen": "reese_meet"
+   },
+   "text": "Your customer: six stitches, no tendon. Thought you'd want to know. Reese.",
+   "opts": [
+    {
+     "t": "\"Thanks for telling me.\"",
+     "fx": {
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Do you text every driver?\"",
+     "fx": {
+      "sp": 2
+     },
+     "r": "\"Only the ones who held pressure right.\""
+    }
+   ]
+  },
+  {
+   "id": "reese_t_window",
+   "when": {
+    "seen": "reese_d_colada",
+    "home": true
+   },
+   "bid": true,
+   "text": "Off at seven. Window? I'll be the one asleep on the counter.",
+   "opts": [
+    {
+     "t": "\"Save me a stool.\"",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_call",
+   "when": {
+    "seen": "reese_d_fishhouse",
+    "noflag": "mia_reese_night",
+    "slot": "n"
+   },
+   "bid": true,
+   "text": "2:04. Boat's out. Everyone's breathing. I owe you half a snapper.",
+   "opts": [
+    {
+     "t": "\"Glad everyone's breathing.\"",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"Proud of you. Now sleep.\"",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "\"Bossy. Okay.\""
+    },
+    {
+     "t": "Leave it till morning",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "reese_storm",
+   "when": {
+    "leg": "R8",
+    "wd": 4,
+    "slot": "n",
+    "st": 1
+   },
+   "bid": true,
+   "text": "Tell me where you are.",
+   "opts": [
+    {
+     "t": "Tell Reese exactly where you are",
+     "fx": {
+      "cx": 1,
+      "b": 4
+     },
+     "r": "\"Okay. Stay there. Text me every hour.\""
+    },
+    {
+     "t": "Go to the station",
+     "fx": {
+      "cx": 1,
+      "b": 8,
+      "wo": -10
+     },
+     "r": "You reach the station in the rain. Reese yells at you, then doesn't let go."
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "reese_home_ideal",
+    "limit": "kiss",
+    "scene": [
+     {
+      "bg": "gate",
+      "light": "day",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "wear": {
+       "reese": "off"
+      },
+      "shot": "Reese Amador running across an airport arrivals hall toward the camera, white tee and sun-faded cap, grinning, people turning to look.",
+      "cap": "Reese runs the last ten feet. Reese never runs anywhere off duty."
+     },
+     {
+      "bg": "gate",
+      "light": "day",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "wear": {
+       "reese": "off"
+      },
+      "shot": "Reese Amador close in the arrivals hall, catching breath, laughing, cap knocked crooked.",
+      "say": [
+       [
+        "reese",
+        "Hey, you. Let me look at you. All parts present."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Catch Reese",
+      "heart": true,
+      "tone": "sweet",
+      "need": {
+       "rom": [
+        2,
+        3,
+        5
+       ]
+      },
+      "fx": {
+       "sp": 4,
+       "b": 2
+      },
+      "then": [
+       {
+        "kind": "kiss",
+        "who": [
+         [
+          "reese",
+          "up"
+         ]
+        ],
+        "cap": "Reese kisses you in the middle of arrivals, then checks your pupils. Habit."
+       }
+      ]
+     },
+     {
+      "t": "\"Hey, you.\"",
+      "tone": "funny",
+      "fx": {
+       "b": 3,
+       "cx": 1
+      },
+      "r": "Reese laughs. You stole the line. Reese lets you keep it."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "reese_home_strange",
+    "scene": [
+     {
+      "bg": "fireboat",
+      "light": "day",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese Amador coiling hose on the fireboat dock in daylight, navy work tee, looking up toward the camera, polite and careful.",
+      "say": [
+       [
+        "reese",
+        "Oh. Hey. You're back. I didn't... hi."
+       ]
+      ]
+     },
+     {
+      "bg": "fireboat",
+      "light": "day",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese Amador standing with the coiled hose over one shoulder on the fireboat dock, head tilted, studying the camera.",
+      "say": [
+       [
+        "reese",
+        "Sorry. It's been a while. I forgot how you stand."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Help coil the hose and catch up",
+      "tone": "honest",
+      "fx": {
+       "b": 3,
+       "cx": 1,
+       "sp": 2
+      }
+     },
+     {
+      "t": "\"I've been busy.\"",
+      "tone": "cool",
+      "fx": {
+       "sp": -2
+      },
+      "r": "\"Sure. Everybody's busy.\""
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "reese_home_doubt",
+    "scene": [
+     {
+      "bg": "window",
+      "light": "day",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "wear": {
+       "reese": "off"
+      },
+      "shot": "Reese Amador alone at the domino table by the coffee window in daylight, white tee, an untouched colada, calm, waiting.",
+      "cap": "Reese skips the small talk. Reese always does."
+     },
+     {
+      "bg": "window",
+      "light": "day",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "wear": {
+       "reese": "off"
+      },
+      "shot": "Reese Amador close at the domino table in daylight, forearms on the table, eyes steady on the camera.",
+      "say": [
+       [
+        "reese",
+        "Somebody else? Okay. Then tell me. I can take a true thing."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "\"Yes. There was.\"",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"No. There's nobody.\"",
+      "fx": {
+       "lie": 1
+      },
+      "r": "Reese nods and believes you. You'll remember that face."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "reese_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "reese",
+       "up"
+      ]
+     ],
+     "cap": "Two coffees on Reese's balcony. Called in: uniform on, ten minutes late."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "reese_leak_confront",
+    "scene": [
+     {
+      "bg": "fireboat",
+      "light": "night",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese Amador sitting on a hose reel on the fireboat dock under floodlights at night, a phone face down on the boards, waiting.",
+      "cap": "Reese has turned the phone face down. Reese never does that."
+     },
+     {
+      "bg": "fireboat",
+      "light": "night",
+      "who": [
+       [
+        "reese",
+        "flat"
+       ]
+      ],
+      "shot": "Reese Amador close under the floodlights at night, elbows on the knees, eyes steady on the camera.",
+      "say": [
+       [
+        "reese",
+        "I heard something. I'd rather hear it from you. Go slow."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Reese everything",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It's a rumour.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "fireboat",
+    "light": "night",
+    "who": [
+     [
+      "reese",
+      "down"
+     ]
+    ],
+    "shot": "Reese Amador looking out at the black bay from the fireboat dock at night, jaw tight, very still under the floodlights.",
+    "say": [
+     [
+      "reese",
+      "Thank you. That hurt less than finding out. Not by much."
+     ]
+    ]
+   },
+   {
+    "bg": "fireboat",
+    "light": "night",
+    "who": [
+     [
+      "reese",
+      "flat"
+     ]
+    ],
+    "shot": "Reese Amador turning back toward the camera under the floodlights at night, tired, not leaving.",
+    "say": [
+     [
+      "reese",
+      "I'm not going anywhere. I'm also not okay yet. Give me a week."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "fireboat",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "flat"
+      ]
+     ],
+     "shot": "Reese Amador nodding once on the hose reel under the floodlights at night, turning the phone back over.",
+     "say": [
+      [
+       "reese",
+       "Okay. I believe you. I don't do that lightly."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "bg": "fireboat",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "shot": "Reese Amador standing up from the hose reel under the floodlights at night, phone in hand, face closed.",
+     "say": [
+      [
+       "reese",
+       "I triage liars for a living. You're not even a good one."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "fireboat",
+    "light": "night",
+    "who": [
+     [
+      "reese",
+      "down"
+     ]
+    ],
+    "shot": "Reese Amador rubbing the scarred eyebrow on the fireboat dock at night, a tired half laugh under the floodlights.",
+    "say": [
+     [
+      "reese",
+      "A kiss. Adrenaline. I've seen what adrenaline does. Fine. Once."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "bg": "fireboat",
+    "light": "night",
+    "shot": "An empty hose reel on the fireboat dock under floodlights at night, a phone face down on the boards beside it.",
+    "cap": "Reese doesn't follow. Reese finishes the shift."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "@water",
+   "light": "dim",
+   "who": [
+    [
+     "reese",
+     "up"
+    ]
+   ],
+   "wear": {
+    "reese": "off"
+   },
+   "shot": "Reese Amador at the end of a long wooden dock on a desert lake at dusk, white tee and sun-faded cap, keys on a red cord in one hand.",
+   "cap": "Reese, at the end of the dock. Cap pushed back. Not checking anybody's pupils.",
+   "v": [
+    {
+     "when": {
+      "flag": "mia_reese_lanyard"
+     },
+     "cap": "Reese, at the end of the dock. Your red lanyard swings from Reese's keys."
+    }
+   ]
+  }
+ ],
+ "ult": [
+  {
+   "id": "reese_ult",
+   "demand": "After Havasu, you stop.",
+   "days": 27,
+   "when": {
+    "wo": 60,
+    "rom": [
+     3,
+     5
+    ],
+    "leg": [
+     "R8",
+     "R9"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "fireboat",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "down"
+      ]
+     ],
+     "shot": "Reese Amador sitting on the fireboat dock's edge under floodlights at night, waterproof watch off, turning it over in both hands.",
+     "say": [
+      [
+       "reese",
+       "I did the math on your season. Every rescue. I can't do another one."
+      ]
+     ]
+    },
+    {
+     "bg": "fireboat",
+     "light": "night",
+     "who": [
+      [
+       "reese",
+       "cold"
+      ]
+     ],
+     "shot": "Reese Amador looking straight toward the camera under the floodlights at night, the watch held still, steady.",
+     "say": [
+      [
+       "reese",
+       "After Havasu, you stop. I'm asking once. I won't ask twice."
+      ]
+     ]
+    }
+   ],
+   "met": {
+    "fx": {
+     "flag": "mia_reese_stop",
+     "b": 10,
+     "t": 10
+    },
+    "scene": [
+     {
+      "bg": "fireboat",
+      "light": "night",
+      "who": [
+       [
+        "reese",
+        "up"
+       ]
+      ],
+      "shot": "Reese Amador laughing and crying at once on the fireboat dock at night, watch back on, head bowed under the floodlights.",
+      "say": [
+       [
+        "reese",
+        "Okay. Then I'm coming to Havasu, and I'm screaming the whole final."
+       ]
+      ]
+     }
+    ]
+   },
+   "missed": {
+    "fx": {
+     "rom": 8,
+     "b": -6
+    },
+    "scene": [
+     {
+      "bg": "fireboat",
+      "light": "night",
+      "who": [
+       [
+        "reese",
+        "down"
+       ]
+      ],
+      "shot": "Reese Amador alone on the fireboat's bench at night, a small television's glow on Reese's face, the bay black behind.",
+      "cap": "Reese doesn't argue. Reese watches the final alone, on the station's small TV."
+     }
+    ]
+   }
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mia_reese_stop",
+    "rom": [
+     3,
+     5
+    ]
+   },
+   "x": "You stopped after Havasu. Some mornings you ride at sunrise anyway, for nothing.",
+   "card": {
+    "pic": "plate",
+    "lines": [
+     "Your plate hangs in Reese's hallway. Reese dusts it like a medal.",
+     "Reese made the helicopter crew. You were in the front row, crying."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_reese_lanyard",
+    "rom": [
+     3,
+     5
+    ]
+   },
+   "x": "Reese graduated rescue-swimmer training. Your red lanyard rides on Reese's keys.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Reese still wants the call after every race. You still make it.",
+     "Noche Buena, Reese is on call. Chela packs {him:reese} a plate anyway."
+    ]
+   }
+  },
+  {
+   "when": {
+    "rom": [
+     3,
+     5,
+     7
+    ]
+   },
+   "x": "Reese is away in rescue-swimmer training. You write letters. Paper, with stamps.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Reese's handwriting is terrible. You read every word twice.",
+     "One letter just says: \"Call after the race.\" You always do."
+    ]
+   }
+  },
+  {
+   "x": "Race day at the Basin. Reese runs the med tent. Professional, kind, gone.",
+   "card": {
+    "pic": "onecoffee",
+    "lines": [
+     "Reese checks your pupils after the moto and says you're fine.",
+     "You are. That's the strange part."
+    ]
+   }
+  }
+ ]
+}

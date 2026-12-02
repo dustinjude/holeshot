@@ -1,0 +1,348 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "flat": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ],
+   "down": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later."
+   ],
+   "cold": [
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ]
+  },
+  "1": {
+   "up": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "flat": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "down": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ],
+   "cold": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later."
+   ]
+  },
+  "2": {
+   "up": [
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ],
+   "flat": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ],
+   "down": [
+    "Sit down a minute.",
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad."
+   ],
+   "cold": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ]
+  },
+  "3": {
+   "up": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later.",
+    "Fine. Talk.",
+    "The buoys moved again."
+   ],
+   "flat": [
+    "Good to see you.",
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good.",
+    "Sit down a minute."
+   ],
+   "down": [
+    "The wind is up. Careful out there.",
+    "I saw your laps. Not bad.",
+    "Coffee is on the table."
+   ],
+   "cold": [
+    "Busy day. Make it quick.",
+    "There you are.",
+    "Long week, this one."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Coffee is on the table.",
+    "Busy day. Make it quick.",
+    "There you are."
+   ],
+   "flat": [
+    "Long week, this one.",
+    "Back already?",
+    "Not now. Come back later."
+   ],
+   "down": [
+    "Fine. Talk.",
+    "The buoys moved again.",
+    "Good to see you."
+   ],
+   "cold": [
+    "Say it plainly.",
+    "Morning. The water looks good today.",
+    "You again. Good."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "tavi_c_work",
+   "ask": "Ask about the work",
+   "line": "Long hours, honest pay. That is the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tavi_c_past",
+   "ask": "Ask about the old days",
+   "line": "Another time. Ask me when we know each other.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tavi_c_you",
+   "ask": "Ask about your season",
+   "line": "You ride well. You talk too much.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tavi_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Sorry is a start. Not the end.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Good. Keep going."
+   ],
+   "flat": [
+    "Hm. Go on."
+   ],
+   "down": [
+    "Not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won it. Drinks are on the yard."
+  ],
+  "pod": [
+   "A podium. Good work."
+  ],
+  "pts": [
+   "Points. Next week, more."
+  ],
+  "back": [
+   "Bad day. It happens."
+  ],
+  "dnf": [
+   "Which part broke?"
+  ],
+  "crash": [
+   "Are you hurt? Sit down."
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard from the harbor.",
+   "card": {
+    "pic": "trophy",
+    "lines": [
+     "The season ended.",
+     "Some things stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "kel_duel",
+   "leg": "R1",
+   "wd": 4,
+   "slot": "a",
+   "fixed": true,
+   "at": "quay",
+   "title": "The drag",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "tavi",
+       "up"
+      ]
+     ],
+     "shot": "Tavi straddles a maroon ski at the quay drag line, afternoon.",
+     "say": [
+      [
+       "tavi",
+       "Loser buys tea for the yard."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Race",
+     "fx": {
+      "ride": {
+       "mode": "drag"
+      },
+      "flag": "kel_drag",
+      "card": "kel_card_tavi"
+     }
+    },
+    {
+     "t": "Not today",
+     "fx": {
+      "b": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tavi_rebound",
+   "leg": "R1",
+   "wd": 2,
+   "slot": "a",
+   "at": "quay",
+   "label": "Tavi on the quay",
+   "scene": [
+    {
+     "bg": "quay",
+     "who": [
+      [
+       "tavi",
+       "flat"
+      ]
+     ],
+     "shot": "Tavi points at the harbour wall from the quay, afternoon.",
+     "cap": "Tavi shows you the rebound off the wall."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank Tavi",
+     "fx": {
+      "b": 6
+     }
+    },
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "tavi_feast",
+   "in": "kel_feast",
+   "scene": [
+    {
+     "bg": "strand",
+     "who": [
+      [
+       "tavi",
+       "up"
+      ]
+     ],
+     "shot": "Tavi by a fire on the sand, grinning.",
+     "cap": "Tavi wants a rematch.",
+     "v": [
+      {
+       "when": {
+        "seen": "tavi_rebound"
+       },
+       "cap": "Tavi wants to show you the harbour wall again."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Rematch",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Next year",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

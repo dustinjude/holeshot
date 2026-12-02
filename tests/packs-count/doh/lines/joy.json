@@ -1,0 +1,460 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "joy_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "joy_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "joy_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "joy_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Takes the job abroad.",
+   "card": {
+    "pic": "hotel",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Stays, promoted.",
+   "card": {
+    "pic": "hotel",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "joy_checkin",
+   "leg": "R1",
+   "wd": 1,
+   "slot": "e",
+   "at": "hotel",
+   "label": "Check in",
+   "title": "Placeholder: the rules of the hotel bar.",
+   "scene": [
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Joy behind the front desk in the marble lobby, tablet to her chest, evening",
+     "cap": "Placeholder: the rules of the hotel bar."
+    },
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Joy behind the front desk in the marble lobby, tablet to her chest, evening",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Joy behind the front desk in the marble lobby, tablet to her chest, evening",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Joy behind the front desk in the marble lobby, tablet to her chest, evening",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank her",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "doh_log",
+   "leg": "R1",
+   "wd": 4,
+   "slot": "n",
+   "fixed": true,
+   "at": "hotel",
+   "title": "The visitor log",
+   "scene": [
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ],
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Joy closing the front desk at midnight, turning a page of a visitor log toward you",
+     "cap": "Placeholder: a page of the log, without comment."
+    },
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ],
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Joy closing the front desk at midnight, turning a page of a visitor log toward you",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Joy closing the front desk at midnight, turning a page of a visitor log toward you",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "hotel",
+     "who": [
+      [
+       "quinn",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Joy closing the front desk at midnight, turning a page of a visitor log toward you",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask Joy to keep watching",
+     "fx": {
+      "t": -3
+     }
+    },
+    {
+     "t": "Thank her and say nothing",
+     "fx": {
+      "t": 6,
+      "flag": "doh_joy_log"
+     }
+    },
+    {
+     "t": "Tell Quinn",
+     "fx": {
+      "bk": {
+       "quinn": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "joy_singapore",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "n",
+   "at": "hotelbar",
+   "label": "Joy closes the bar",
+   "when": {
+    "t": 50
+   },
+   "title": "Placeholder: a job abroad.",
+   "scene": [
+    {
+     "bg": "hotelbar",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Joy wiping down the long bar at closing, the Corniche lights through glass",
+     "cap": "Placeholder: a job abroad."
+    },
+    {
+     "bg": "hotelbar",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Joy wiping down the long bar at closing, the Corniche lights through glass",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "hotelbar",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Joy wiping down the long bar at closing, the Corniche lights through glass",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "hotelbar",
+     "who": [
+      [
+       "joy",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Joy wiping down the long bar at closing, the Corniche lights through glass",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take it",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Stay",
+     "fx": {}
+    }
+   ]
+  }
+ ]
+}

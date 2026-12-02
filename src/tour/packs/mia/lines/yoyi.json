@@ -1,0 +1,3536 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Oh. You. I'm mid-bounce, so make it quick.",
+    "Huh. Didn't think you remembered the way to the yard.",
+    "Good mood today. It's fragile. Handle with care."
+   ],
+   "flat": [
+    "Door's open because it's hot. Not because of you.",
+    "Say it fast. I've got a session at the top of the hour.",
+    "I'm working. You remember my work? The thing I do?",
+    {
+     "x": "Headphones are on. They're staying on.",
+     "at": "riveryard"
+    }
+   ],
+   "down": [
+    "Not today, Pez. I'm out of everything.",
+    "I'd rather sit with a bad mix than with you right now.",
+    "Whatever it is, I can't carry it today."
+   ],
+   "cold": [
+    "No.",
+    "You know where the door is. You helped hang it.",
+    "I muted you. Took me nine tries. Leave it muted.",
+    {
+     "x": "Want to talk about the track? Read the credits.",
+     "when": {
+      "flag": "mia_yoyi_sold"
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "Pez? Look at you. Look at me, looking at you.",
+    "Okay, okay, you exist. Come in before I get weird about it.",
+    "Hey, stranger who used to steal my pastelitos."
+   ],
+   "flat": [
+    "Pez. Long time. Too long. Whatever. Sit.",
+    "You still take it with three sugars, or did the tour fix that?",
+    "I've got a beat and a broken fan. Pick one.",
+    {
+     "x": "Mind the cables. The cables have opinions.",
+     "at": "riveryard"
+    }
+   ],
+   "down": [
+    "Bad day in the box. Don't take it personal.",
+    "I'm low. It passes. Like the drawbridge.",
+    "Nothing sounds right today. Including me."
+   ],
+   "cold": [
+    "Hey. Busy.",
+    "Not a great time, Pez.",
+    "I'll call you. Probably."
+   ]
+  },
+  "1": {
+   "up": [
+    "Pez! Perfect timing. I need ears.",
+    "There you are. I made something. You're hearing it.",
+    "Sit, sit. Don't touch the dials. Fine. Touch one dial.",
+    {
+     "x": "I played our track for Hap. Hap said \"loud.\" I'm framing it.",
+     "when": {
+      "flag": "mia_yoyi_first"
+     }
+    }
+   ],
+   "flat": [
+    "Hey. Feet off the rug, it's vintage. It's from the curb.",
+    "You look like a long moto. The bad kind.",
+    "Two minutes to bounce this, then I'm all yours. Figure of speech.",
+    "How's Chela? Still feeding the whole block?",
+    {
+     "x": "Hap asked what the thumping is. I told him art.",
+     "at": "riveryard"
+    }
+   ],
+   "down": [
+    "Rent's due on the box. Talk to me about anything else.",
+    "I wrote eight bars and hated nine of them.",
+    "Sit with me. Don't say it's good. Just sit."
+   ],
+   "cold": [
+    "I'm annoyed. Give me a loop to cool off.",
+    "Don't. I saw what you posted. Or didn't post.",
+    "The headphones are on for a reason, Pez.",
+    {
+     "x": "Somebody runs the river dark some nights. I hear it from the box. Don't say who.",
+     "when": {
+      "flag": "mia_run_any"
+     }
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    "Pez! I sampled a pelican. It's a hook. Don't laugh.",
+    {
+     "x": "Both tracks in. My name on both. Yours in the thank-yous. Big font.",
+     "when": {
+      "flag": "mia_yoyi_kept"
+     }
+    },
+    "You came! Okay. Act normal. I'm acting extremely normal.",
+    "Grab the mic. Read me your grocery list. I need a voice.",
+    "Ronny came by to borrow the wifi. Four hours later he's sampling. Help.",
+    {
+     "x": "I ordered yours already. Three sugars. Some things don't change.",
+     "at": "window"
+    },
+    {
+     "x": "Lux's people called the yard. Nobody calls the yard.",
+     "when": {
+      "flag": "lux_hook"
+     }
+    }
+   ],
+   "flat": [
+    "Hey. You just interrupted a bad take. Thank you.",
+    "Listen to this and tell me the truth. Gently.",
+    "I cleaned the box. Look. A clean box. For no reason.",
+    "My aunt called from Hialeah. Asked if you're eating. I said no, obviously.",
+    {
+     "x": "Freighter's loading. Every forklift is a snare. Listen.",
+     "at": "riveryard"
+    },
+    {
+     "x": "Our label has one artist and one fan. Both in this room.",
+     "when": {
+      "flag": "mia_label_indie"
+     }
+    },
+    {
+     "x": "If you see Vale, I have a video idea. Mention it casually. Very casually.",
+     "when": {
+      "met": "vale"
+     }
+    }
+   ],
+   "down": [
+    "Long one. The mix fought back and won.",
+    "Stay a little? I'm better with noise around.",
+    "I sent you four voice notes. Ignore three."
+   ],
+   "cold": [
+    "I'm mad, and I'm making a beat about it.",
+    "Talk. I'll listen. I'm still mad.",
+    "You vanish, then you show up. I'm learning the pattern.",
+    {
+     "x": "Boyd's crew came by to say thanks. For the terms. Thanks a lot.",
+     "when": {
+      "flag": "mia_yoyi_terms"
+     }
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "Pez. Hi. Come here. Okay, that's enough. No. Come back.",
+    "I made you a beat about the inlet. It's mostly you yelling.",
+    "You walked in and the mix got better. That's science.",
+    "My whole day had a hole in it. A you-shaped hole. Hi.",
+    "Sit on the amp. That's your seat now. I decided.",
+    {
+     "x": "Same stools. Same order. You still steal my pastelito. Sit.",
+     "at": "window",
+     "when": {
+      "dow": [
+       0
+      ]
+     }
+    },
+    {
+     "x": "I paid a chunk off the box. With your money. I'm still mad. Thank you.",
+     "when": {
+      "flag": "mia_yoyi_paid"
+     }
+    }
+   ],
+   "flat": [
+    "Pez. Coffee's on the speaker. Don't knock it over.",
+    "Run me through your day. Slow. Like a breakdown.",
+    "You smell like the bay. I'm putting that in a track.",
+    "Talk to me. I'll loop the good parts.",
+    "Tell me something true. I'll put a bassline under it.",
+    {
+     "x": "Box is cold, coffee's hot. Stay a while.",
+     "at": "riveryard"
+    },
+    {
+     "x": "The crowd's loud. I'm louder. Stay where I can see you.",
+     "at": "floodgate"
+    },
+    {
+     "x": "Royalties came in again. Funny how they always come in.",
+     "when": {
+      "flag": "mia_yoyi_wash"
+     }
+    }
+   ],
+   "down": [
+    "Come here. Don't talk. The mix lost and so did I.",
+    "I'm tired in my bones, Pez. Just stay put.",
+    "Bad call from the bank. Tell me about the water."
+   ],
+   "cold": [
+    "Sit. Not on the amp. On the crate. This is a crate talk.",
+    "Don't. Not yet. Let me finish being mad first.",
+    "I get loud when I'm scared. Notice how quiet I am."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "yoyi_c_bridge",
+   "ask": "Ask what Yoyi's building today",
+   "st": 0,
+   "line": "A beat out of the drawbridge bell. Every time it opens, I get two bars free.",
+   "opts": [
+    {
+     "t": "\"Play it for me.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": 2
+     },
+     "r": "Yoyi plays it twice, watching your face, not the speakers."
+    },
+    {
+     "t": "\"The bridge wants a credit.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"It's on the list. Below you. Above Hap.\""
+    },
+    {
+     "t": "Hold the mic for the next opening",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "flow": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_memos",
+   "ask": "Ask what's on the old phone taped to the desk",
+   "st": 1,
+   "when": {
+    "t": 30
+   },
+   "line": "Every voice memo you ever sent me. Since we were fourteen. Don't make it weird.",
+   "opts": [
+    {
+     "t": "\"Play me one.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "know": 1
+     },
+     "r": "You at fourteen, singing the wrong words. Yoyi knows all of them."
+    },
+    {
+     "t": "\"That's a lot of me.\"",
+     "tone": "funny",
+     "fx": {
+      "t": 3,
+      "know": 1
+     },
+     "r": "\"It's the right amount of you.\""
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_box",
+   "ask": "Ask how the studio got built",
+   "st": 1,
+   "when": {
+    "t": 50
+   },
+   "line": "A loan. Boyd's. Thirty grand at friend rates. It's forty-one now. Friends, huh?",
+   "opts": [
+    {
+     "t": "\"You never said a word.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "know": 2
+     },
+     "r": "\"Because you'd try to fix it. Like now. Look at your face.\""
+    },
+    {
+     "t": "Sit on the amp and listen",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "know": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_oldfile",
+   "ask": "Ask about the oldest file on the drive",
+   "st": 2,
+   "when": {
+    "t": 70
+   },
+   "line": "Seventeen, my bedroom, a hook. I played it for one person. Then the radio.",
+   "opts": [
+    {
+     "t": "Ask Yoyi to play it, just once",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "know": 3
+     }
+    },
+    {
+     "t": "\"Did Lux ever say anything?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "know": 3
+     },
+     "r": "\"Not one word. Fourteen years. Not one.\""
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_season",
+   "ask": "Ask what the season sounds like to Yoyi",
+   "st": 1,
+   "line": "Like an engine and a phone ringing. Mostly the phone. Mostly me calling.",
+   "opts": [
+    {
+     "t": "\"I always pick up.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": 3
+     },
+     "r": "\"On the fourth ring. I count.\""
+    },
+    {
+     "t": "Tell Yoyi what the start line sounds like",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    },
+    {
+     "t": "\"You should get a hobby.\"",
+     "tone": "cool",
+     "fx": {
+      "b": -2
+     },
+     "r": "Yoyi turns the volume up instead of answering."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_c_back",
+   "ask": "Turn up with two coladas, like old times",
+   "st": -1,
+   "line": "Coladas are cheating. Sit down. Not close. Closer than that. Okay, stop.",
+   "opts": [
+    {
+     "t": "\"I messed up. I'm here.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Bring Yoyi a used drum machine",
+     "cost": 40,
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "It works. Yoyi forgives the drum machine first. You're next in line."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "And the bass drops and the whole yard nods. Hap nodded! Hap!",
+    "So I found a drum loop in a broken ceiling fan. Long story. Great story."
+   ],
+   "flat": [
+    "Mm-hm. Keep going. I'm looping your voice while you talk.",
+    "Yeah? Then what? Don't skip the boring part, that's the good part."
+   ],
+   "down": [
+    "Thanks for letting me talk it flat.",
+    "You didn't fix it. Good. That's what I needed."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! That's going in a track. Credit: you. Small font.",
+    "Stop. I'm wheezing. I can't breathe."
+   ],
+   "flat": [
+    "Funny. Late on the punchline, though. Run it back.",
+    "I'll laugh at that later. In the booth. Alone."
+   ],
+   "down": [
+    "I'd laugh if I had it in me. Save it for tomorrow.",
+    "Half a laugh. That's a lot, today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful, Pez. I keep voice memos.",
+    "Say that again into the mic. For the archive."
+   ],
+   "flat": [
+    "Ooh. Say it slower. I'm sampling that.",
+    "In a metal box that smells like solder? Commitment."
+   ],
+   "down": [
+    "Pez. Ask me on a day I can hear it.",
+    "I can't. Not because of you. Because of today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "The announcer screamed for you. I chopped it. It's a hook by sunrise.",
+   "You won. I taped the crowd. You'll hear yourself on loop by morning."
+  ],
+  "pod": [
+   "Podium! Posted. Already posted. Don't make me take it down.",
+   "I posted you. Three angles. Every one's your good side."
+  ],
+  "pts": [
+   "Next week.",
+   "Next week. I'll have the beat ready for it."
+  ],
+  "back": [
+   "The track's better than the race. Come record.",
+   "Forget the sheet. Come to the box. I'll put a beat under the whole mess."
+  ],
+  "dnf": [
+   "Hey. Engines quit. People don't. Sit with me.",
+   "Sit with me. We'll make something out of the bad part."
+  ],
+  "crash": [
+   "Do you know how that looked? I'm so proud and so mad. Sit down.",
+   "You got up. You got UP. I'm yelling because I'm proud. And furious."
+  ],
+  "remote": {
+   "win": [
+    "You WON. I'm on the container roof yelling. A freighter honked back.",
+    "You won! I'm making the call into a beat. You'll have it by breakfast."
+   ],
+   "pod": [
+    "Podium. Posted it before you were off the water.",
+    "Posted, tagged, pinned. The whole yard's seen it. Twice."
+   ],
+   "pts": [
+    "Next week. Call me after you eat something.",
+    "Next week, Pez. I mean it."
+   ],
+   "back": [
+    "The track's better than the race. Come record when you land.",
+    "Rough one. The track's better than the race. Come record."
+   ],
+   "dnf": [
+    "I watched the tow boat. Call me. I'll play you something stupid.",
+    "The machine quit. You didn't. Call me when you can."
+   ],
+   "crash": [
+    "Pick up. PICK UP. Okay. You're up. I'm proud. I'm furious.",
+    "I saw it live. I threw a headphone. Are you okay? Talk. I'm proud."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "yoyi_studio",
+   "leg": "L0",
+   "wd": 2,
+   "slot": "n",
+   "at": "riveryard",
+   "label": "Yoyi's container studio",
+   "fx": {
+    "xp": {
+     "flow": 10
+    },
+    "meet": "yoyi"
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo in the lit doorway of a matte-black shipping container at night, headphones around the neck, arms wide toward the camera.",
+     "say": [
+      [
+       "yoyi",
+       "Pez! You found the box. Get in. The air-con works if you believe."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo at a cluttered mixing desk inside the container at night, blue studio light, ringed fingers on the pads, eyes closed, listening.",
+     "cap": "A loop: a halyard ringing on a boat outside, slowed until it sounds like church."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo swinging a studio microphone on its arm toward the camera inside the container at night, grinning, palm-print sleeves flapping.",
+     "say": [
+      [
+       "yoyi",
+       "Say something into the mic. Anything. I'll make it sound expensive."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Worst studio in Miami. Five stars.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4
+     },
+     "r": "Yoyi loops \"worst studio\" four times and calls it a chorus."
+    },
+    {
+     "t": "\"I missed this. I missed you.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": 4
+     },
+     "r": "Yoyi gets very busy with one fader for a while."
+    },
+    {
+     "t": "\"Mic check. One, two.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": -3
+     },
+     "r": "Yoyi saves it anyway, in a folder called Later."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_viral",
+   "leg": "R1",
+   "wd": 7,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "title": "Yoyi",
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "I sampled you. Don't be mad."
+      ]
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "The loop plays: your line from the press tent, chopped over a kick drum.",
+     "v": [
+      {
+       "when": {
+        "res": {
+         "band": [
+          "win",
+          "pod"
+         ]
+        }
+       },
+       "cap": "The loop plays: your podium line, chopped over a kick drum."
+      }
+     ]
+    },
+    {
+     "kind": "phone",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Thirty-eight thousand plays. I checked. I'm checking again."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Send it.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4,
+      "cx": 1
+     },
+     "r": "Yoyi sends the whole beat in eleven seconds."
+    },
+    {
+     "t": "\"Ask me first next time.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "cx": 1
+     },
+     "r": "\"Next time. Promise. Ask first. Writing it down.\""
+    }
+   ]
+  },
+  {
+   "id": "yoyi_first",
+   "leg": "L2",
+   "wd": 3,
+   "slot": "a",
+   "at": "riveryard",
+   "label": "The first track",
+   "when": {
+    "seen": "yoyi_viral"
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo in the container's open door in the afternoon, gravel yard and boats on blocks behind, waving the camera in with a ringed hand.",
+     "say": [
+      [
+       "yoyi",
+       "Pez. The sample was the trailer. Today we make the movie."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo at the mixing desk inside the container in afternoon light, a notebook open, a pen between the teeth.",
+     "say": [
+      [
+       "yoyi",
+       "A song needs a subject. Pick one. Don't overthink it. Overthink it a little."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo holding a studio microphone out toward the camera inside the container, afternoon, rings on every finger, nervous grin.",
+     "v": [
+      {
+       "when": {
+        "sp": 50
+       },
+       "say": [
+        [
+         "yoyi",
+         "Water, the city. Or a person, if there's one worth it. Don't look at me."
+        ]
+       ]
+      }
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Water, money, the city. Pick one. I'll make it loud."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo leaning back from the desk in the container, afternoon, headphones on one ear, pointing a pen at the camera.",
+     "say": [
+      [
+       "yoyi",
+       "We drop it when you hit ten thousand followers. Till then it's ours."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "The water",
+     "tone": "honest",
+     "fx": {
+      "track": {
+       "subject": "water"
+      },
+      "flag": "mia_yoyi_first"
+     },
+     "r": "Yoyi builds it on the river slapping the container wall. It sounds like home."
+    },
+    {
+     "t": "The city",
+     "tone": "funny",
+     "fx": {
+      "track": {
+       "subject": "city"
+      },
+      "flag": "mia_yoyi_first"
+     },
+     "r": "Car horns, dominoes, a rooster. Yoyi calls it the national anthem."
+    },
+    {
+     "t": "The money",
+     "need": {
+      "spx": 49
+     },
+     "tone": "bold",
+     "fx": {
+      "track": {
+       "subject": "money"
+      },
+      "flag": "mia_yoyi_first"
+     },
+     "r": "Fifty-eight grand, set to a beat. It sounds better than it felt."
+    },
+    {
+     "t": "A person",
+     "need": {
+      "sp": 50
+     },
+     "tone": "sweet",
+     "fx": {
+      "track": {
+       "subject": "person"
+      },
+      "flag": "mia_yoyi_first"
+     },
+     "r": "Yoyi asks who. You don't say. Yoyi writes it anyway."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_pattaya",
+   "leg": "L2",
+   "slot": "n",
+   "at": "riveryard",
+   "label": "Yoyi's Pattaya plan",
+   "when": {
+    "met": "yoyi"
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo on an upturned crate outside the glowing container at night, a phone's glow on the face, rings tapping the screen.",
+     "say": [
+      [
+       "yoyi",
+       "A beach club in Thailand booked you. A stage. Pez, that's a show."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo close by the container door at night, rubbing the back of the neck, not quite looking at the camera.",
+     "say": [
+      [
+       "yoyi",
+       "Sixteen hundred to fly me out. I looked. I'm not asking. I'm asking."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Fly Yoyi out for the show ($1,600)",
+     "tone": "sweet",
+     "fx": {
+      "fly": "next",
+      "b": 10,
+      "sp": 6,
+      "flag": "mia_yoyi_flew"
+     },
+     "r": "Yoyi has the seat booked while you're still talking."
+    },
+    {
+     "t": "\"Watch from the side of the stage. On video.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "flag": "mia_yoyi_vc"
+     },
+     "r": "Yoyi says fine. Yoyi says it twice."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_lux",
+   "in": "vos_party",
+   "when": {
+    "met": "yoyi"
+   },
+   "scene": [
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi Lazo walking away down a long marina dock at night, headphones on, hands in the shorts pockets, the lit yacht behind.",
+     "cap": "The hook starts and Yoyi is gone before the chorus. You follow down the dock."
+    },
+    {
+     "bg": "marina",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi Lazo sitting at the end of a dark dock at night, legs over the water, rings turning on one hand, the yacht's lights blurred behind.",
+     "say": [
+      [
+       "yoyi",
+       "I'm fine. It's a good song. Everybody knows the hook. Everybody."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit down beside Yoyi",
+     "need": {
+      "t": 50
+     },
+     "tone": "sweet",
+     "fx": {
+      "b": 8,
+      "know": 3
+     },
+     "then": [
+      {
+       "bg": "marina",
+       "light": "night",
+       "who": [
+        [
+         "yoyi",
+         "down"
+        ]
+       ],
+       "shot": "Yoyi Lazo at the end of the dark dock at night, wiping one eye with a ringed thumb, faint yacht music behind.",
+       "say": [
+        [
+         "yoyi",
+         "Seventeen. I played it once, for Lux, three blocks over. Then it was the radio."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Sit down beside Yoyi",
+     "need": {
+      "tx": 49
+     },
+     "tone": "sweet",
+     "fx": {
+      "b": 8
+     },
+     "r": "Yoyi doesn't say why. Yoyi leans on your shoulder instead."
+    },
+    {
+     "t": "\"Want to go make something better than that?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4,
+      "sp": 2
+     },
+     "r": "Yoyi laughs, red-eyed, and is already walking to the car."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_take",
+   "leg": [
+    "L4",
+    "L7"
+   ],
+   "slot": "n",
+   "at": "riveryard",
+   "label": "A late session with Yoyi",
+   "when": {
+    "sp": 45,
+    "st": 1
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo slumped back in a desk chair inside the container in the small hours, blue light, headphones around the neck, grinning at the ceiling.",
+     "cap": "Three a.m. The take is done. It's the one. You both know it."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo leaning toward the camera from the desk chair inside the container, quiet, very close.",
+     "say": [
+      [
+       "yoyi",
+       "Run it back. No. Don't. I want to remember it the first time."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo close in the blue studio light, rings on the chair's arm, looking straight at the camera, not away for once.",
+     "say": [
+      [
+       "yoyi",
+       "That take's about somebody. Has been for years. Don't make me say who."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Don't make Yoyi say it",
+     "heart": true,
+     "tone": "sweet",
+     "need": {
+      "sp": 45,
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "sp": 6,
+      "flag": "mia_yoyi_kiss"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "yoyi",
+         "up"
+        ]
+       ],
+       "cap": "Yoyi kisses you between the speakers. Somewhere, the take is still looping."
+      }
+     ]
+    },
+    {
+     "t": "\"Run it back. Then I'll answer.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 2,
+      "b": 3
+     },
+     "r": "Yoyi plays it four times. You don't answer. Yoyi doesn't push."
+    },
+    {
+     "t": "\"Then don't. Not tonight.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "sp": -3
+     },
+     "r": "Yoyi nods, smiles at the floor, and saves the take under your name."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_late",
+   "leg": [
+    "L7",
+    "R8"
+   ],
+   "wd": [
+    1,
+    2,
+    3
+   ],
+   "slot": "n",
+   "at": "riveryard",
+   "label": "Stay for the last take",
+   "when": {
+    "flag": "mia_yoyi_kiss",
+    "rom": [
+     2,
+     3,
+     5
+    ],
+    "sp": 55,
+    "t": 40
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo bent over the mixing desk inside the container late at night, blue light, one ringed hand raised for quiet, eyes shut.",
+     "cap": "The last take of the night. Yoyi doesn't breathe through the whole thing."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo spinning slowly in the desk chair inside the container at night, arms out, rings flashing, laughing up at the low ceiling.",
+     "say": [
+      [
+       "yoyi",
+       "That's a hook. That's the hook. Pez, that's the whole song."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo by the container door at night, headphones lowered, the yard's sodium light outside, a hand on the door, not opening it.",
+     "say": [
+      [
+       "yoyi",
+       "I can drive you to the loft. Or there's the couch. It's terrible. It's yours."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 55,
+      "t": 40
+     },
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "yoyi",
+         "up"
+        ]
+       ],
+       "cap": "Yoyi kisses you with the take still playing, and forgets to stop it."
+      },
+      {
+       "kind": "insert",
+       "insert": "headphones",
+       "night": true,
+       "cap": "Headphones on the hook. The faders go dark one by one."
+      },
+      {
+       "kind": "black",
+       "cap": "The drawbridge goes up and down twice. Nobody counts."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "yoyi",
+         "up"
+        ]
+       ],
+       "cap": "Noon. Yoyi's up first, humming last night's hook into a coffee."
+      }
+     ]
+    },
+    {
+     "t": "\"Drive me home. Ask me again.\"",
+     "tone": "sweet",
+     "fx": {
+      "sp": 2,
+      "t": 3
+     },
+     "r": "Yoyi drives the long way, with the take on, the windows down."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_debt",
+   "leg": [
+    "L4",
+    "L7"
+   ],
+   "slot": "a",
+   "at": "riveryard",
+   "label": "A dent in Yoyi's door",
+   "when": {
+    "t": 50
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi Lazo sitting on the container's step in the afternoon, a fresh dent in the door behind, staring at the gravel, rings off in one fist.",
+     "cap": "The container door has a new dent at boot height. Yoyi's rings are off."
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi Lazo close on the container step in the afternoon, eyes red, a palmful of rings held open.",
+     "say": [
+      [
+       "yoyi",
+       "Boyd's men came by. Polite. They admired the speakers. Then counted them."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "cold"
+      ]
+     ],
+     "shot": "Yoyi Lazo standing in the container doorway in afternoon glare, arms folded over the palm-print shirt, jaw tight.",
+     "say": [
+      [
+       "yoyi",
+       "Thirty for the box at Boyd's friend rates. It's forty-one. Every month, more."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "know": 2
+       },
+       "say": [
+        [
+         "yoyi",
+         "Every month I pay, it gets bigger. That's not a loan, Pez. That's a pet."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Put $5,000 on Yoyi's loan",
+     "cost": 5000,
+     "tone": "sweet",
+     "fx": {
+      "b": 10,
+      "flag": "mia_yoyi_paid"
+     },
+     "r": "Yoyi counts it twice and calls you an idiot, crying."
+    },
+    {
+     "t": "Ask Boyd for terms",
+     "tone": "bold",
+     "fx": {
+      "debt": {
+       "boyd": "favour"
+      },
+      "flag": "mia_yoyi_terms"
+     },
+     "remember": "boyd"
+    },
+    {
+     "t": "\"Run my money through your royalties.\"",
+     "need": {
+      "b": 50
+     },
+     "dcost": 5000,
+     "tone": "wild",
+     "fx": {
+      "b": 4,
+      "flag": "mia_yoyi_wash",
+      "secret": [
+       "yoyi",
+       15,
+       "crime"
+      ]
+     },
+     "r": "Yoyi opens a second set of books. Neither of you says the word."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_label",
+   "leg": "L7",
+   "slot": "a",
+   "at": "riveryard",
+   "label": "Slack Tide calls",
+   "when": {
+    "mrep": 50,
+    "flag": "lux_follow"
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo pacing the gravel yard in the afternoon, a phone pressed to one ear, free hand waving, a freighter across the river behind.",
+     "cap": "Slack Tide Records called Yoyi. Then called again, which is how you know."
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo at the mixing desk inside the container in the afternoon, holding up two fingers toward the camera, grinning.",
+     "say": [
+      [
+       "yoyi",
+       "Twenty thousand up front. Two tracks by the home round. Two, Pez."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo leaning on the container wall in the afternoon, rings tapping a plain paper coffee cup, looking past the camera toward the downtown towers.",
+     "say": [
+      [
+       "yoyi",
+       "Or our own label. A distributor in Hialeah puts up five grand. Small. Ours."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo close by the container door in afternoon light, chewing a ring, thinking hard.",
+     "say": [
+      [
+       "yoyi",
+       "Slack Tide's in Brickell. Nice lobby. A chrome wave thing. Very serious wave."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Slack Tide's deal",
+     "tone": "bold",
+     "fx": {
+      "cash": 20000,
+      "flag": "mia_label_slack"
+     },
+     "r": "Yoyi signs with the good pen. Then texts you the photo of the pen."
+    },
+    {
+     "t": "Start Yoyi's own label",
+     "tone": "sweet",
+     "fx": {
+      "cash": 5000,
+      "b": 15,
+      "flag": "mia_label_indie"
+     },
+     "r": "Yoyi paints a fish on the container door. No name under it. Everyone knows."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_talk",
+   "leg": "L7",
+   "slot": "n",
+   "at": "riveryard",
+   "label": "Yoyi, on the container roof",
+   "when": {
+    "b": 60,
+    "t": 50,
+    "sp": 40,
+    "rom": [
+     1,
+     2
+    ],
+    "dates": {
+     "yoyi": 3
+    }
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo sitting cross-legged on the container's roof at night beside a small speaker, the river's lit freighters below.",
+     "cap": "Yoyi's up on the container roof. There's a ladder, a speaker, and a speech."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo on the container roof at night, headphones around the neck, turning the rings one by one, looking toward the camera.",
+     "say": [
+      [
+       "yoyi",
+       "Am I the friend who makes the beats, or am I yours?"
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "cold"
+      ]
+     ],
+     "shot": "Yoyi Lazo close on the roof at night, very serious, the drawbridge lights behind.",
+     "say": [
+      [
+       "yoyi",
+       "My terms. Tell me before you tell the internet. Me first. Always me first."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_yoyi_ours"
+       },
+       "say": [
+        [
+         "yoyi",
+         "You kept the sandbar for us. That. Always. Tell me before the internet."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Mine.\"",
+     "heart": true,
+     "tone": "sweet",
+     "fx": {
+      "excl": 1,
+      "rom": 3,
+      "promise": "yoyi_firsttold",
+      "b": 4
+     },
+     "then": [
+      {
+       "bg": "riveryard",
+       "light": "night",
+       "who": [
+        [
+         "yoyi",
+         "up"
+        ]
+       ],
+       "shot": "Yoyi Lazo laughing on the container roof at night, both hands over the face, rings flashing, the speaker knocked sideways.",
+       "say": [
+        [
+         "yoyi",
+         "Say it again. No. Into the mic. I need it on a file."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"I don't know yet.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "sp": -6
+     },
+     "r": "Yoyi nods, then nods again. \"Fair. That's fair. I hate it.\""
+    },
+    {
+     "t": "Tell Yoyi about a road town",
+     "need": {
+      "secfrom": 1
+     },
+     "tone": "honest",
+     "fx": {
+      "reveal": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_deadline",
+   "leg": "R8",
+   "wd": [
+    1,
+    2,
+    3
+   ],
+   "slot": "n",
+   "at": "riveryard",
+   "label": "The two-track deadline",
+   "when": {
+    "flag": "mia_label_slack"
+   },
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo at the mixing desk inside the container at night, a wall of blurred sticky notes above, chewing a pen.",
+     "cap": "Slack Tide wants two tracks by Sunday. There's a storm coming. There's a race."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "shot": "Yoyi Lazo close at the desk at night, rubbing tired eyes, blue light on the face.",
+     "say": [
+      [
+       "yoyi",
+       "Two sessions this week, Pez. I know what week it is. I know."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo turning in the desk chair toward the camera at night, headphones around the neck, hands open.",
+     "say": [
+      [
+       "yoyi",
+       "Miss it and the label keeps the money and my name. Your call. Don't make it one."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Two sessions, back to back. Lose the morning.",
+     "tone": "honest",
+     "fx": {
+      "en": -30,
+      "xp": {
+       "flow": 15
+      },
+      "b": 6,
+      "flag": "mia_yoyi_kept",
+      "slots": 1
+     },
+     "r": "Both tracks in by sunrise. Yoyi's name stays on them."
+    },
+    {
+     "t": "\"I can't this week.\"",
+     "tone": "honest",
+     "fx": {
+      "t": -10,
+      "flag": "mia_yoyi_lost"
+     },
+     "r": "Yoyi doesn't argue. Yoyi just stops looking up from the desk."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_post_seen",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "var": "yoyi_post",
+   "pri": 2,
+   "vgate": {
+    "rom": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "arc": "dark",
+   "title": "Yoyi",
+   "when": {
+    "secfrom": 1
+   },
+   "fx": {
+    "leak": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "cold"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "I posted us. The two of us at the box. I didn't ask. I know."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Somebody in the comments knew who else was in your last clip. Named them."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "So. Who is that, Pez? Don't lie. I'm too tired to be lied to."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Yoyi everything",
+     "tone": "honest",
+     "fx": {
+      "reveal": true
+     }
+    },
+    {
+     "t": "\"You posted us without asking.\"",
+     "tone": "bold",
+     "fx": {
+      "rom": 8,
+      "b": -5
+     },
+     "r": "Yoyi hangs up first. Then calls back. Then hangs up again."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_post_public",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "n",
+   "ev": "call",
+   "remote": true,
+   "vc": true,
+   "var": "yoyi_post",
+   "vgate": {
+    "rom": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "arc": "dark",
+   "title": "Yoyi",
+   "fx": {
+    "jlall": 15,
+    "fol": 20000
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "I posted us. You on the amp, laughing at my mix. I didn't ask. It's everywhere."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Your phone's about to ring. Lumen. Sponsors. Everyone. I'm sorry. I'm not sorry."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "I wanted one thing that was loud and ours. I took it. Say something."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Forgive Yoyi",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "t": -4
+     },
+     "r": "\"Okay. Okay. I'll ask next time. I'll ask every time.\""
+    },
+    {
+     "t": "\"You posted us without asking.\"",
+     "tone": "bold",
+     "fx": {
+      "rom": 8,
+      "b": -5
+     },
+     "r": "Yoyi hangs up first. Then calls back. Then hangs up again."
+    },
+    {
+     "t": "\"Then let's make it official.\"",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "rom": 3,
+      "excl": 1
+     },
+     "r": "Yoyi screams into a pillow on the call. Then posts a second one. With your blessing."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_credit",
+   "leg": "R9",
+   "wd": 7,
+   "ev": "post",
+   "remote": true,
+   "vc": true,
+   "arc": "gesture",
+   "title": "Yoyi",
+   "when": {
+    "st": 1
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Pez. The final. You're on every feed. I can't breathe. I'm breathing."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Wait. What are you doing? Why is your post loading? Pez?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Post Yoyi. Put Yoyi's name first on the record.",
+     "tone": "sweet",
+     "fx": {
+      "b": 15,
+      "sp": 12,
+      "flag": "mia_yoyi_credited",
+      "cx": 1
+     },
+     "then": [
+      {
+       "kind": "vc",
+       "who": [
+        [
+         "yoyi",
+         "up"
+        ]
+       ],
+       "say": [
+        [
+         "yoyi",
+         "My name. First. Before yours. On your feed. Pez."
+        ]
+       ],
+       "v": [
+        {
+         "when": {
+          "noflag": "mia_yoyi_first"
+         },
+         "say": [
+          [
+           "yoyi",
+           "First on the next record? Before yours? We haven't made it. We will."
+          ]
+         ]
+        },
+        {
+         "when": {
+          "flag": "lux_credit_yoyi"
+         },
+         "say": [
+          [
+           "yoyi",
+           "Lux said my name on a stage. Now you. I'm crying. Don't look."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "\"Call you from the plane.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Call from the plane. Call from the gate. Call from the cab. Ignore that.\""
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "yoyi_d_colada",
+   "plan": "colada",
+   "when": {
+    "leg": [
+     "L2",
+     "L4"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo at a pastel walk-up coffee window in the morning, pouring colada into a row of thimble cups, rings clinking.",
+     "say": [
+      [
+       "yoyi",
+       "Like when we were twelve, but you pay."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo eating a pastelito over a paper napkin at the coffee window counter, morning, flakes on the palm-print shirt, laughing.",
+     "cap": "Yoyi eats a guava pastelito the old way: over the napkin, losing half of it."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo walking a sunny Calle Ocho pavement in the morning, headphones around the neck, holding a small audio recorder up toward a domino table.",
+     "say": [
+      [
+       "yoyi",
+       "Calle Ocho before noon is a whole album. Listen. Dominoes. That's a snare."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo stopped under a shade tree on Calle Ocho in the morning, looking at the camera, suddenly shy.",
+     "say": [
+      [
+       "yoyi",
+       "We used to walk this every day. You'd race me to the corner. You'd lose."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Yoyi's hand on the walk back",
+     "heart": true,
+     "tone": "sweet",
+     "need": {
+      "sp": 25
+     },
+     "fx": {
+      "sp": 4
+     },
+     "r": "Yoyi says nothing for a whole block. Yoyi has never said nothing for a block."
+    },
+    {
+     "t": "Race Yoyi to the corner",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "You win. Yoyi claims a false start and demands a rematch next week."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_d_sandbar",
+   "plan": "sandbar",
+   "when": {
+    "leg": [
+     "L4",
+     "L7"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo waist-deep in turquoise water off a white sandbar in the afternoon, palm-print shirt on, holding a plain speaker overhead, boats anchored behind.",
+     "say": [
+      [
+       "yoyi",
+       "Raft-up rules: nobody's sad within forty feet of a speaker."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo sitting on a boat's bow at the sandbar in late gold afternoon light, a plain can of soda in hand, grinning at the camera.",
+     "say": [
+      [
+       "yoyi",
+       "Two Hialeah rats at the sandbar. Look at us, Pez. Look at us."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo holding a phone up at arm's length toward the low sun over anchored boats, its glow on the face, rings bright.",
+     "cap": "The light goes gold. Yoyi gets the shot: boats, sun, the back of your head."
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo on the bow, thumb hovering over a phone, its glow on the face, eyebrows up at the camera.",
+     "say": [
+      [
+       "yoyi",
+       "Can I post it? It's just the back of your head. A famous back of a head."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Get in the next one properly",
+     "heart": true,
+     "tone": "funny",
+     "need": {
+      "sp": 30
+     },
+     "fx": {
+      "sp": 4,
+      "clip": [
+       3,
+       "The sandbar at gold hour",
+       0,
+       "yoyi"
+      ],
+      "post": true
+     },
+     "r": "Yoyi posts both. The second one does numbers."
+    },
+    {
+     "t": "\"Post it.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "clip": [
+       2,
+       "The sandbar",
+       0,
+       "yoyi"
+      ],
+      "post": true
+     }
+    },
+    {
+     "t": "\"Keep it for us.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "flag": "mia_yoyi_ours"
+     },
+     "r": "Yoyi locks the phone like a diary. \"For us. Fine. For us.\""
+    }
+   ]
+  },
+  {
+   "id": "yoyi_d_rooftop",
+   "plan": "rooftop",
+   "when": {
+    "leg": [
+     "L7"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo stepping onto a rooftop bar deck at night beside a lit blue infinity pool, towers lit behind, stopping to stare.",
+     "cap": "The Thirty-Ninth. Yoyi used to point at it from the causeway and say one day."
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "shot": "Yoyi Lazo seated at a rooftop table at night, holding a blurred menu close, eyebrows climbing.",
+     "say": [
+      [
+       "yoyi",
+       "Pez. A water is eighteen dollars. A water. I'm drinking it slow."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "vos",
+       "up"
+      ]
+     ],
+     "shot": "Sterling Vos in a cream knit polo at the next rooftop table at night, raising an unlabelled silver can toward the camera, smiling wide.",
+     "say": [
+      [
+       "vos",
+       "Love this. Love you two. Next round's on me. Don't argue, it's deductible."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo leaning across the rooftop table at night, voice low, rings on the glass tabletop, the pool's blue light on the face.",
+     "say": [
+      [
+       "yoyi",
+       "That's the crypto guy from the bus benches. Why does he know your name?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_vos_signed"
+       },
+       "say": [
+        [
+         "yoyi",
+         "Your sponsor waved like he owns the table. Does he own the table?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stick to the water. Hold Yoyi's hand on the table.",
+     "heart": true,
+     "tone": "sweet",
+     "need": {
+      "sp": 35
+     },
+     "fx": {
+      "sp": 4
+     },
+     "r": "Yoyi looks at your hand. Then at Vos. Then holds on harder."
+    },
+    {
+     "t": "Order the drinks Yoyi never could",
+     "drink": true,
+     "tone": "wild",
+     "fx": {
+      "b": 4
+     },
+     "r": "Two cocktails the colour of the pool. Yoyi photographs them, then hides the phone."
+    },
+    {
+     "t": "Leave before Vos sends more",
+     "tone": "funny",
+     "fx": {
+      "t": 3
+     },
+     "r": "In the elevator Yoyi laughs so hard the doors close twice."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "yoyi_call_r1",
+   "leg": "R1",
+   "wd": 3,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Doha! Send me a sound from there. Wind, a door, the harbour. I'm building a kit."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "You sound tired. That's a compliment. Tired is a texture."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the phone up to the harbour",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "\"I'll send you a whole voice note.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     },
+     "r": "Yoyi sends your voice note back with a kick drum under it. You sound great."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r2",
+   "leg": "R2",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "A real stage! Are you nervous? I'm nervous. For you. Professionally."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_yoyi_flew"
+       },
+       "say": [
+        [
+         "yoyi",
+         "Packing! Is it hot there? Don't answer. I'm bringing the jacket anyway."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Count four bars in your head. Then you're in. That's the whole secret."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Count me in, then.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "Yoyi counts. You both crack up on three."
+    },
+    {
+     "t": "Ask Yoyi what you should sing",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r3",
+   "leg": "R3",
+   "wd": 3,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "A whole island in one lap? That's not a race, that's an album. Side A, side B."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Bring me a sound from the rough water up north. I want the scary one."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'll record the reef.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     }
+    },
+    {
+     "t": "\"I'm scared already.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"Good. Scared sounds great in the low end.\""
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r4",
+   "leg": "R4",
+   "wd": 3,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Daytona! Everything there is loud and painted. You'll fit right in."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "down"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "I texted you six times. The long one was a mistake. Read the one with the beat."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I read all six.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"All six? Even the long one? Oh no.\""
+    },
+    {
+     "t": "Play Yoyi the shore break over the phone",
+     "tone": "honest",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r5",
+   "leg": "R5",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "A yacht party show, Pez. You're a yacht person now. Disgusting. So proud."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Is the water that blue? Send proof. Send a boat horn."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "lux_follow"
+       },
+       "say": [
+        [
+         "yoyi",
+         "Lux follows you now. Lux. Okay. Cool. Normal. Ignore that."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"I'll open with the hook you made me.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     }
+    },
+    {
+     "t": "Send Yoyi a boat horn",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "Yoyi has it in a beat within the hour."
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r7",
+   "leg": "R7",
+   "wd": 2,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "A lake inside a volcano. Pez. If they ask you to sing, sing."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Leave your phone recording in your pocket. Anything. I'll find the song in it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Only if you promise not to post it.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     },
+     "r": "\"I promise. I promise. I'll ask. Ignore my face.\""
+    },
+    {
+     "t": "\"I'll record it for you.\"",
+     "tone": "sweet",
+     "fx": {
+      "cx": 1,
+      "b": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_call_r9",
+   "leg": "R9",
+   "wd": 3,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "The last one. I've got a beat ready for every result. Five beats. Four are sad."
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "yoyi",
+       "Win or lose, I'm playing it loud. The whole yard's going to hear it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Get on a plane. Come watch.\"",
+     "tone": "sweet",
+     "fx": {
+      "fly": "now",
+      "b": 4,
+      "cx": 1
+     },
+     "r": "Yoyi is booked before you finish. Arrives Thursday, headphones on."
+    },
+    {
+     "t": "\"Play the happy one first.\"",
+     "tone": "funny",
+     "fx": {
+      "cx": 1,
+      "sp": 3
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "yoyi_t_beat",
+   "when": {
+    "leg": [
+     "R1",
+     "R3",
+     "R6"
+    ],
+    "wd": [
+     4,
+     5
+    ]
+   },
+   "bid": true,
+   "text": "Sent you a beat. Don't play it in public. Ignore that. Play it in public.",
+   "opts": [
+    {
+     "t": "Listen to it twice",
+     "fx": {
+      "cx": 1,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_t_late",
+   "leg": "R5",
+   "when": {
+    "wd": [
+     3,
+     4
+    ]
+   },
+   "bid": true,
+   "text": "You up? It's six hours later there. Or earlier. Math is fake. Call me.",
+   "opts": [
+    {
+     "t": "\"Later. Go to sleep, Yoyi.\"",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "sp": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_t_stage",
+   "leg": "R2",
+   "when": {
+    "flag": "mia_yoyi_vc",
+    "wd": 5
+   },
+   "bid": true,
+   "text": "Prop me on a speaker by the stage. Don't look at me. Okay, look once.",
+   "opts": [
+    {
+     "t": "Prop the phone on a speaker",
+     "fx": {
+      "cx": 1,
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "\"I'll call you after.\"",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "yoyi_t_window",
+   "when": {
+    "home": true,
+    "dow": [
+     0
+    ],
+    "cxa": 2
+   },
+   "bid": true,
+   "text": "Window. Usual stool. I ordered yours. It's getting cold. It's not. Come anyway.",
+   "opts": [
+    {
+     "t": "\"On my way.\"",
+     "fx": {
+      "cx": 1,
+      "b": 2
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "b": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_t_raid",
+   "leg": "R7",
+   "when": {
+    "flag": "mia_label_slack",
+    "wd": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "bid": true,
+   "text": "The tower on the news, with the chrome wave in the lobby? That's Slack Tide's.",
+   "opts": [
+    {
+     "t": "\"We'll figure it out. Together.\"",
+     "fx": {
+      "cx": 1,
+      "t": 4
+     }
+    },
+    {
+     "t": "\"Don't spend anything yet.\"",
+     "fx": {
+      "cx": 1,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "yoyi_t_sold",
+   "when": {
+    "flag": "mia_yoyi_first",
+    "noflag": [
+     "mia_label_slack",
+     "mia_label_indie"
+    ],
+    "leg": "R8",
+    "wd": 6,
+    "b": 60,
+    "tx": 35,
+    "notseen": [
+     "yanet_neglect",
+     "nadege_neglect"
+    ]
+   },
+   "text": "Slack Tide bought our track. My name on it. You weren't picking up. Sorry.",
+   "opts": [
+    {
+     "t": "\"You sold it?\"",
+     "fx": {
+      "flag": "mia_yoyi_sold",
+      "t": -5
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "flag": "mia_yoyi_sold",
+      "b": -5
+     }
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "yoyi_home_ideal",
+    "limit": "kiss",
+    "scene": [
+     {
+      "bg": "gate",
+      "light": "day",
+      "who": [
+       [
+        "yoyi",
+        "up"
+       ]
+      ],
+      "shot": "Yoyi Lazo seen from behind at airport arrivals, holding a big hand-lettered cardboard sign up toward the doors, headphones around the neck.",
+      "cap": "Arrivals. Yoyi made a sign. From here it's all cardboard. You'll never know."
+     },
+     {
+      "bg": "gate",
+      "light": "day",
+      "who": [
+       [
+        "yoyi",
+        "up"
+       ]
+      ],
+      "shot": "Yoyi Lazo turning toward the camera at airport arrivals, the cardboard sign folded shut under one arm, beaming.",
+      "say": [
+       [
+        "yoyi",
+        "Don't read it. It's too much. I stayed up making it. Hi."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Kiss Yoyi in arrivals",
+      "heart": true,
+      "tone": "sweet",
+      "need": {
+       "flag": "mia_yoyi_kiss",
+       "rom": [
+        1,
+        2,
+        3,
+        5
+       ]
+      },
+      "fx": {
+       "sp": 4,
+       "b": 2
+      },
+      "then": [
+       {
+        "kind": "kiss",
+        "who": [
+         [
+          "yoyi",
+          "up"
+         ]
+        ],
+        "cap": "Yoyi drops the sign. Somebody steps on it. Nobody minds."
+       }
+      ]
+     },
+     {
+      "t": "Ask what the sign said",
+      "tone": "funny",
+      "fx": {
+       "b": 3,
+       "cx": 1
+      },
+      "r": "\"Lyrics. Bad ones. It lives in a bin now.\""
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "yoyi_home_strange",
+    "scene": [
+     {
+      "bg": "riveryard",
+      "light": "day",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi Lazo at the mixing desk inside the container in the afternoon, headphones on, glancing over one shoulder toward the camera, not getting up.",
+      "say": [
+       [
+        "yoyi",
+        "Oh. Hey. You're back. I'd have come out, but the mix."
+       ]
+      ]
+     },
+     {
+      "bg": "riveryard",
+      "light": "day",
+      "who": [
+       [
+        "yoyi",
+        "flat"
+       ]
+      ],
+      "shot": "Yoyi Lazo half turned in the desk chair in the afternoon, headphones lowered, a polite smile, rings still on the faders.",
+      "say": [
+       [
+        "yoyi",
+        "You sound different on the phone than in here. In here's better. I think."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Pull up the crate and listen to the mix",
+      "tone": "sweet",
+      "fx": {
+       "b": 3,
+       "cx": 1,
+       "sp": 2
+      }
+     },
+     {
+      "t": "\"Same old me.\"",
+      "tone": "cool",
+      "fx": {
+       "sp": -2
+      },
+      "r": "Yoyi puts the headphones back on. Not all the way."
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "yoyi_home_doubt",
+    "scene": [
+     {
+      "bg": "riveryard",
+      "light": "night",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi Lazo standing in the lit container doorway at night, arms folded over the palm-print shirt, not smiling.",
+      "cap": "Yoyi doesn't hug you. Yoyi always hugs you."
+     },
+     {
+      "bg": "riveryard",
+      "light": "night",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi Lazo close in the doorway at night, one ringed hand held out flat toward the camera, palm up, waiting.",
+      "say": [
+       [
+        "yoyi",
+        "Can I see your phone?"
+       ]
+      ]
+     },
+     {
+      "bg": "riveryard",
+      "light": "night",
+      "who": [
+       [
+        "yoyi",
+        "down"
+       ]
+      ],
+      "shot": "Yoyi Lazo looking away into the dark yard at night, jaw working.",
+      "say": [
+       [
+        "yoyi",
+        "I hate that I asked. I'm still asking."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Hand it over",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"No. But ask me anything.\"",
+      "tone": "honest",
+      "fx": {
+       "t": 2
+      },
+      "r": "Yoyi asks one question. You answer it. It's enough, for tonight."
+     },
+     {
+      "t": "\"There's nothing on it.\"",
+      "fx": {
+       "lie": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "yoyi_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "yoyi",
+       "up"
+      ]
+     ],
+     "cap": "The container at noon. Two coffees on a speaker. Yoyi's looping your yawn."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "yoyi_leak_confront",
+    "scene": [
+     {
+      "bg": "riveryard",
+      "light": "night",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi Lazo pacing the gravel outside the glowing container at night, a phone gripped in one fist, its glow on the knuckles.",
+      "cap": "Yoyi has watched the clip forty times. Yoyi kept count."
+     },
+     {
+      "bg": "riveryard",
+      "light": "night",
+      "who": [
+       [
+        "yoyi",
+        "cold"
+       ]
+      ],
+      "shot": "Yoyi Lazo stopped close at night, eyes red, one ringed hand held out toward the camera, palm up.",
+      "say": [
+       [
+        "yoyi",
+        "Give me your phone. I know what that makes me. Give it to me."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Yoyi everything",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It's not what it looks like.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "riveryard",
+    "light": "night",
+    "who": [
+     [
+      "yoyi",
+      "down"
+     ]
+    ],
+    "shot": "Yoyi Lazo sitting on the container step at night, elbows on knees, staring at the gravel.",
+    "say": [
+     [
+      "yoyi",
+      "Thank you for saying it. I'm going to need to hate you for a while."
+     ]
+    ]
+   },
+   {
+    "bg": "riveryard",
+    "light": "night",
+    "who": [
+     [
+      "yoyi",
+      "down"
+     ]
+    ],
+    "shot": "Yoyi Lazo at the mixing desk at night, headphones on, back to the camera, shoulders hunched, the room dark but for the lit faders.",
+    "cap": "Yoyi plays the same four bars until two. Then lets you sit on the amp."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "flat"
+      ]
+     ],
+     "shot": "Yoyi Lazo exhaling on the container step at night, setting a phone face down on the gravel.",
+     "say": [
+      [
+       "yoyi",
+       "Fine. I believe you. I'm deleting the clip. Slowly. Okay. It's deleted."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "yoyi",
+       "cold"
+      ]
+     ],
+     "shot": "Yoyi Lazo in the container doorway at night, pulling the headphones on, already turning away.",
+     "say": [
+      [
+       "yoyi",
+       "I've known your voice since we were twelve. That one's lying."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "riveryard",
+    "light": "night",
+    "who": [
+     [
+      "yoyi",
+      "down"
+     ]
+    ],
+    "shot": "Yoyi Lazo laughing once, without fun, on the container step at night, rubbing both eyes with the heels of the hands.",
+    "say": [
+     [
+      "yoyi",
+      "A kiss. After a race. From anybody else I'd buy it. Almost."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "bg": "riveryard",
+    "light": "night",
+    "shot": "The matte-black container at night, its door shut, the cut window glowing blue, the gravel yard empty.",
+    "cap": "Behind the door, the same four bars, over and over, until the sun comes up."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "@water",
+   "light": "dim",
+   "who": [
+    [
+     "yoyi",
+     "up"
+    ]
+   ],
+   "shot": "Yoyi Lazo at the end of a long wooden dock on a desert lake at dusk, headphones still around the neck, eyes bright, waiting.",
+   "cap": "Yoyi, at the end of the dock. Headphones still on the neck. No music playing.",
+   "v": [
+    {
+     "when": {
+      "flag": [
+       "lux_credit_yoyi",
+       "mia_yoyi_credited"
+      ]
+     },
+     "cap": "Yoyi, at the end of the dock, crying, not hiding it. Two credits in one season."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "rom": [
+     3,
+     5
+    ],
+    "flag": "mia_yoyi_credited"
+   },
+   "x": "The record came out with Yoyi's name first. The box is paid off. It's loud.",
+   "card": {
+    "pic": "headphones",
+    "lines": [
+     "Yoyi plays it at Noche Buena. Chela makes the cousins dance.",
+     "Your engine at idle is the kick drum on track one. Yoyi calls it a feature."
+    ]
+   }
+  },
+  {
+   "when": {
+    "rom": [
+     3,
+     5
+    ]
+   },
+   "x": "Together, loud. Yoyi posts you every Sunday. You post back. Everyone complains.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "The container window glows blue till four. Your boots are by the door.",
+     "Yoyi still asks before posting. Mostly. You still say yes."
+    ]
+   }
+  },
+  {
+   "when": {
+    "side": "boyd"
+   },
+   "x": "Boyd collected. The box went too. Yoyi makes beats in a Hialeah garage now.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "The container's a respray bay. The blue light got painted over.",
+     "Yoyi still sends voice notes. Shorter ones. No beats in them."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_yoyi_terms",
+    "debt": true,
+    "noflag": "tr_boyd_fell"
+   },
+   "x": "Boyd's terms came due. The container has a new lock. It isn't Yoyi's.",
+   "card": {
+    "pic": "keys",
+    "lines": [
+     "Yoyi records on a laptop in Chela's carport now. Chela hums along.",
+     "Neither of you says Boyd's name at the table."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_label_slack",
+    "noflag": "mia_yoyi_lost"
+   },
+   "x": "Yoyi signed to Slack Tide alone. The credit reads Yoyi Lazo. In big letters.",
+   "card": {
+    "pic": "contract",
+    "lines": [
+     "The credit Lux never gave. A label gave it instead. Yoyi framed it.",
+     "You get a text every time it streams. Yoyi set that up. You can't stop it."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_yoyi_sold"
+   },
+   "x": "Your track, under Yoyi's name, on a Slack Tide playlist. It's doing fine.",
+   "card": {
+    "pic": "headphones",
+    "lines": [
+     "You hear it in a gas station in Homestead. You know every bar.",
+     "One text, at Christmas: \"I'm sorry. It's a good song.\""
+    ]
+   }
+  },
+  {
+   "when": {
+    "b": 40
+   },
+   "x": "Sunday breakfast at the window. Same stools. Yoyi still orders for you.",
+   "card": {
+    "pic": "window",
+    "lines": [
+     "Same stools since you were twelve. Yoyi calls it a lifetime contract.",
+     "Neither of you brings up the summer. You both remember it."
+    ]
+   }
+  },
+  {
+   "x": "Yoyi stopped answering. The container's still at the yard. The window's dark.",
+   "card": {
+    "pic": "riveryard",
+    "lines": [
+     "Some nights the window glows blue again. You don't knock.",
+     "A beat turns up on your phone at Christmas. No message. You know whose."
+    ]
+   }
+  }
+ ]
+}

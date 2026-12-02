@@ -1,0 +1,159 @@
+[
+ {
+  "id": "dab_st_cars",
+  "at": "paddock",
+  "scene": [
+   {
+    "bg": "paddock",
+    "who": [],
+    "shot": "Wide shot: A rental car stuck in soft sand above the tide line, wheels dug in",
+    "cap": "Placeholder: a tourist is stuck."
+   },
+   {
+    "bg": "paddock",
+    "who": [],
+    "shot": "Medium shot: A rental car stuck in soft sand above the tide line, wheels dug in",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Push",
+    "fx": {
+     "xp": {
+      "fit": 5
+     },
+     "pmood": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "dab_st_speed",
+  "at": "diner",
+  "scene": [
+   {
+    "bg": "diner",
+    "who": [],
+    "shot": "Wide shot: An old man in a diner booth holding a faded photo of cars on the beach",
+    "cap": "Placeholder: he remembers the beach races."
+   },
+   {
+    "bg": "diner",
+    "who": [],
+    "shot": "Medium shot: An old man in a diner booth holding a faded photo of cars on the beach",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Listen",
+    "fx": {
+     "pmood": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "dab_st_rip",
+  "at": "pier",
+  "scene": [
+   {
+    "bg": "pier",
+    "who": [
+     [
+      "jordan",
+      "cold"
+     ]
+    ],
+    "shot": "Wide shot: Jordan sprinting into the surf by the pier with a rescue tube",
+    "cap": "Placeholder: a swimmer in a rip."
+   },
+   {
+    "bg": "pier",
+    "who": [
+     [
+      "jordan",
+      "cold"
+     ]
+    ],
+    "shot": "Medium shot: Jordan sprinting into the surf by the pier with a rescue tube",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Run with Jordan",
+    "fx": {
+     "bk": {
+      "jordan": 6
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "dab_st_bike",
+  "at": "pier",
+  "scene": [
+   {
+    "bg": "pier",
+    "who": [],
+    "shot": "Wide shot: A row of big motorcycles parked along the boardwalk in the sun",
+    "cap": "Placeholder: nobody told the bikes."
+   },
+   {
+    "bg": "pier",
+    "who": [],
+    "shot": "Medium shot: A row of big motorcycles parked along the boardwalk in the sun",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Admire",
+    "fx": {
+     "pmood": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "dab_st_nest",
+  "at": "paddock",
+  "scene": [
+   {
+    "bg": "paddock",
+    "who": [
+     [
+      "jordan",
+      "flat"
+     ]
+    ],
+    "shot": "Wide shot: Lifeguards staking out turtle-nest zones on the dunes with tape",
+    "cap": "Placeholder: next month's nests."
+   },
+   {
+    "bg": "paddock",
+    "who": [
+     [
+      "jordan",
+      "flat"
+     ]
+    ],
+    "shot": "Medium shot: Lifeguards staking out turtle-nest zones on the dunes with tape",
+    "cap": "Placeholder: the scene goes on."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Help",
+    "fx": {
+     "bk": {
+      "jordan": 3
+     }
+    }
+   }
+  ]
+ }
+]

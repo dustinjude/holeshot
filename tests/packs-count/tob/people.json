@@ -1,0 +1,297 @@
+{
+ "togar": {
+  "n": "Togar",
+  "full": "Togar Simanjuntak",
+  "age": 27,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "thrill",
+  "role": "A support-class rider who crosses from Samosir every morning; a tenor in his family church choir.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Broad, brown skin, a wide grin, short black hair, a small cross on a cord",
+  "wear": {
+   "usual": "a rain jacket over a race bib",
+   "race": "a race suit with blank panels"
+  },
+  "sched": [
+   [
+    "church",
+    8,
+    11,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "balige",
+    7,
+    18,
+    {}
+   ],
+   [
+    "palmwine",
+    18,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "ruth": 2,
+   "poltak": 2,
+   "dian": 1
+  },
+  "guest": {
+   "name": "TOGAR",
+   "num": 9,
+   "hull": "#8b1e2d",
+   "trim": "#f4f1ea",
+   "launch": 1,
+   "corner": 1.02,
+   "chopR": 1.06
+  }
+ },
+ "ruth": {
+  "n": "Ruth",
+  "full": "Ompung Ruth",
+  "age": 74,
+  "g": "she",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "fear",
+  "role": "The weaver who gives you her own ulos.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Small, brown skin deeply lined, white hair in a bun, a wide gap-toothed smile, strong weaver hands",
+  "wear": {
+   "usual": "a kebaya blouse and a sarong, a woven cloth over one shoulder"
+  },
+  "sched": [
+   [
+    "church",
+    8,
+    11,
+    {
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "balige",
+    8,
+    11,
+    {
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "ruthhouse",
+    7,
+    18,
+    {}
+   ]
+  ],
+  "ties": {
+   "togar": 2,
+   "poltak": 2,
+   "hendra": 1
+  }
+ },
+ "dian": {
+  "n": "Dian",
+  "full": "Dian Pratiwi",
+  "age": 28,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "rom": 1,
+  "town": "heart",
+  "dz": "thrill",
+  "style": "volatile",
+  "tones": {
+   "love": [
+    "bold",
+    "honest"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "role": "A Jakarta photojournalist, here for a sports story.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": {
+   "w": "light-brown skin, short hair, a silver ear cuff, sharp dark eyes",
+   "m": "light-brown skin, short hair, a neat beard, sharp dark eyes"
+  },
+  "wear": {
+   "usual": "a camera on a worn strap, a field vest full of lens caps, cargo trousers, sandals"
+  },
+  "sched": [
+   [
+    "cages",
+    5,
+    9,
+    {}
+   ],
+   [
+    "balige",
+    9,
+    17,
+    {}
+   ],
+   [
+    "shore",
+    18,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "togar": 1,
+   "poltak": 1,
+   "hendra": 2,
+   "quinn": 1
+  }
+ },
+ "hendra": {
+  "n": "Hendra",
+  "full": "Pak Hendra",
+  "age": 55,
+  "g": "he",
+  "rom": 0,
+  "town": "wire",
+  "dz": "cold",
+  "role": "Owner of an invented fish-farm company.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Heavy-set, brown skin, a neat moustache, a gold ring",
+  "wear": {
+   "usual": "a dark batik shirt, an expensive watch"
+  },
+  "sched": [
+   [
+    "balige",
+    11,
+    17,
+    {
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "cages",
+    6,
+    14,
+    {}
+   ]
+  ],
+  "ties": {
+   "dian": 2,
+   "ruth": 1,
+   "poltak": 2,
+   "teo": 1
+  }
+ },
+ "poltak": {
+  "n": "Poltak",
+  "age": 40,
+  "g": "he",
+  "rom": 0,
+  "town": "helper",
+  "dz": "thrill",
+  "role": "The fixer who maps your marga.",
+  "v": "Placeholder voice.",
+  "know": [
+   "Placeholder reveal at 30.",
+   "Placeholder reveal at 50.",
+   "Placeholder reveal at 70."
+  ],
+  "cold": "Placeholder: shut.",
+  "mood": {
+   "up": "Warm.",
+   "flat": "Even.",
+   "down": "Low.",
+   "cold": "Shut."
+  },
+  "look": "Wiry, brown skin, a quick smile",
+  "wear": {
+   "usual": "a cap, two phones, a lanyard of press passes with no readable text"
+  },
+  "sched": [
+   [
+    "balige",
+    8,
+    18,
+    {}
+   ],
+   [
+    "palmwine",
+    18,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "togar": 2,
+   "ruth": 2,
+   "hendra": 2,
+   "dian": 1
+  }
+ }
+}

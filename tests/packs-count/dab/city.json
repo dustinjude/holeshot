@@ -1,0 +1,166 @@
+{
+ "c": "dab",
+ "n": "Daytona Beach",
+ "country": "USA",
+ "accent": "#d7263d",
+ "trophy": "The Surf Bowl",
+ "world": "Present-day Daytona Beach, Florida: wide hard-packed sand that cars drive on, sunrise over the Atlantic surf, a long pier and boardwalk, sunset over the Halifax River, the tall red lighthouse at Ponce Inlet, old-Florida fish camps, seawalls still broken from old storms.",
+ "allow": [
+  "Daytona Beach",
+  "Ormond Beach",
+  "Ponce Inlet",
+  "the Halifax River",
+  "the Atlantic",
+  "I-95",
+  "Florida"
+ ],
+ "deny": [],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "fishcamp",
+  "pier"
+ ],
+ "places": {
+  "paddock": {
+   "n": "The beach paddock",
+   "kind": "pits",
+   "roles": [
+    "pits",
+    "beach",
+    "stay"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "venue": true,
+   "p": "Haulers and canopies on hard-packed sand, surf breaking white beyond, cars parked on the beach, hotel towers behind with no names",
+   "pn": "Work lights on canopies, the surf's white lines in the dark, the pier's lights to the north",
+   "acts": [
+    "dab_a_practice"
+   ]
+  },
+  "seawall": {
+   "n": "Walt's motel and its broken seawall",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A two-storey 1980s motel painted coral, a pool with no water, the seawall in tilted slabs on the sand, a lifeguard tower nearby",
+   "pn": "The motel's sign unlit, two windows lit, the slabs pale in moonlight"
+  },
+  "pier": {
+   "n": "The pier and boardwalk",
+   "kind": "party",
+   "roles": [
+    "party",
+    "beach"
+   ],
+   "o": [
+    7,
+    26
+   ],
+   "p": "A long concrete pier on pilings, the boardwalk's arcades and shuttered stands, gulls",
+   "pn": "Pier lights strung over black water, the boardwalk's neon with no readable signs, surf under the pilings"
+  },
+  "inlet": {
+   "n": "Ponce Inlet and the lighthouse",
+   "kind": "water",
+   "roles": [
+    "water"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "p": "The red-brick lighthouse over dunes, the inlet's jetty, standing waves on the bar",
+   "pn": "The lighthouse beam turning over the inlet"
+  },
+  "diner": {
+   "n": "The Exit 261 Diner",
+   "kind": "eat",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    5,
+    23
+   ],
+   "p": "A chrome-and-vinyl diner under a highway sign with nothing readable, trucks in the lot",
+   "pn": "The diner's windows bright, one unmarked patrol car in the lot"
+  },
+  "fishcamp": {
+   "n": "Gator's Rest fish camp",
+   "kind": "bar",
+   "roles": [
+    "bar",
+    "eat"
+   ],
+   "o": [
+    11,
+    25
+   ],
+   "p": "A tin-roofed shack on stilts over the river, boats tied to the deck, a bait cooler",
+   "pn": "Bare bulbs over the deck, the river black, a jukebox glow"
+  }
+ },
+ "ev": {
+  "paddock": {
+   "race": "Race day on the sand, flags with no logos, the course buoys beyond the break.",
+   "offshore": "The course moved offshore, buoys far out past the break, a grey swell."
+  }
+ },
+ "acts": [
+  {
+   "id": "dab_a_practice",
+   "at": "paddock",
+   "label": "Practice laps",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  }
+ ],
+ "dates": {
+  "dab_fishcamp": {
+   "label": "Fried shrimp at the fish camp",
+   "at": "fishcamp",
+   "slot": "e",
+   "cost": 40,
+   "en": -5
+  },
+  "dab_tower": {
+   "label": "Sunrise on the lifeguard tower",
+   "at": "paddock",
+   "slot": "m",
+   "cost": 0,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{me} takes the {trophy} in {town}."
+  ],
+  "pod": [
+   "A podium for {me} in {town}."
+  ]
+ },
+ "lang": {
+  "safe": [],
+  "check": true
+ }
+}

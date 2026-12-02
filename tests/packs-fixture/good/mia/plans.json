@@ -1,0 +1,23 @@
+{
+ "stilts": {
+  "label": "Stilt houses at sunset",
+  "at": "dock",
+  "slot": "e",
+  "cost": 80,
+  "en": -10
+ },
+ "colada": {
+  "label": "Coffee and a walk",
+  "at": "casa",
+  "slot": "m",
+  "cost": 12,
+  "en": -5
+ },
+ "sandbar": {
+  "label": "The sandbar raft-up",
+  "at": "dock",
+  "slot": "a",
+  "cost": 40,
+  "en": -15
+ }
+}

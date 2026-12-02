@@ -1,0 +1,948 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Copy. Make it fast, I've got a heat sheet eating me alive.",
+    "You. Fine. Thirty seconds.",
+    "I'm in a decent mood. Don't test it."
+   ],
+   "flat": [
+    "Number, problem, solution. In that order.",
+    "If it's not about the course, it's not about me.",
+    "Talk to the clipboard. The clipboard's nicer."
+   ],
+   "down": [
+    "Not now. The goddamn ocean's winning.",
+    "Whatever it is, the answer's later.",
+    "Go ride. I've got nothing for you."
+   ],
+   "cold": [
+    "Behind the rope.",
+    "You're on my sand. That's all you are.",
+    "Radio's for emergencies. You're not one.",
+    {
+     "x": "You rode my course like a dare. We're done talking.",
+     "when": {
+      "flag": "dab_rode_break"
+     }
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    "New face. Welcome to the beach. Don't park on the soft part.",
+    "Race office is wherever I'm standing. You found it.",
+    "Hey, {mynum}. You're on my list. The good one, so far."
+   ],
+   "flat": [
+    "Dee. Race director. Clipboard, headset, no lunch.",
+    "You need a wristband, a tech slot or a miracle?",
+    "Riders' meeting is mandatory. I take attendance. Personally.",
+    {
+     "x": "Park above the tide line. The Atlantic tows for free and keeps the car.",
+     "at": "paddock"
+    }
+   ],
+   "down": [
+    "Swell's building. My blood pressure's building faster.",
+    "Give me a minute. The promoter just called. Again.",
+    "Sorry. Long one. What do you need?"
+   ],
+   "cold": [
+    "Something you need, {mynum}?",
+    "Make it short.",
+    "I'm listening. Barely."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey. Look at you, still in one piece.",
+    "Copy that, you're here. Good. One less radio call.",
+    "You read the briefing. I noticed. Nobody reads the briefing.",
+    {
+     "x": "You backed me on the sand. I owe you a coffee. I owe everybody a coffee.",
+     "when": {
+      "flag": "dab_rf_dee"
+     }
+    }
+   ],
+   "flat": [
+    "What've you got? Talk while I walk.",
+    "Lunch is in my car. It's been in my car since yesterday.",
+    "Hold on. Copy, tower, I see it. Okay. You.",
+    {
+     "x": "Sided with the lifeguards, huh. Fair. Don't tell them I said fair.",
+     "when": {
+      "flag": "dab_rf_jordan"
+     }
+    }
+   ],
+   "down": [
+    "The forecast lied. Forecasts lie to me personally.",
+    "I've had four hours of sleep and six of the promoter.",
+    "Don't ask how it's going. It's going."
+   ],
+   "cold": [
+    "You again. What.",
+    "I've got a full grid and no patience left.",
+    "Say it straight. I'm out of time for crooked."
+   ]
+  },
+  "2": {
+   "up": [
+    "There's my problem child. Kidding. Mostly.",
+    "You. Good. Somebody sane on this beach.",
+    "Grab a water out of my cooler. Not the sandwich. That's mine, in theory.",
+    {
+     "x": "Your name's on the safety draft. Spelled right, even.",
+     "when": {
+      "flag": "dab_safety"
+     }
+    }
+   ],
+   "flat": [
+    "Sit on the cooler. Don't sit on the clipboard.",
+    "Talk to me. Radio's quiet for once.",
+    "You eat yet? Course you didn't. Neither did I.",
+    {
+     "x": "Offshore course. Your doing. If it's flat out there, I'm buying.",
+     "when": {
+      "flag": "dab_offshore"
+     }
+    },
+    {
+     "x": "Break course. I've begged every rescue ski on the coast to stand by.",
+     "when": {
+      "flag": "dab_break"
+     }
+    }
+   ],
+   "down": [
+    "Bad day. The ocean doesn't care whose TV slot it is.",
+    "I've rewritten the start procedure three times. It's still the ocean.",
+    "Stand here a minute. Don't say anything. That helps."
+   ],
+   "cold": [
+    "I liked you better before.",
+    "Go on. I'm listening. I'm also counting.",
+    "Whatever you did, I heard about it on the radio."
+   ]
+  },
+  "3": {
+   "up": [
+    "Get over here. I saved you half a sandwich. On this beach, that's a medal.",
+    "My favorite rider. Don't spread it around, the others will riot.",
+    "Copy, copy. Everybody hush, my rider's here.",
+    "Watching you come through the break is the only part of this job I like.",
+    "Whatever you need. If I can do it with a clipboard, it's done.",
+    {
+     "x": "You helped write the safety plan. Every lifeguard out here knows your number.",
+     "when": {
+      "flag": "dab_safety"
+     }
+    }
+   ],
+   "flat": [
+    "Talk to me about anything but surf. I'm begging.",
+    "You're the only one who asks how I'm doing. It's weird. Keep doing it.",
+    "Twenty years running races. You're top five people. Top ten. Top five.",
+    "Radio's on. Ignore it unless it screams.",
+    "That cooler's the best seat on the beach. It's yours.",
+    {
+     "x": "Sand's hard as a road down by the water. Don't get cocky on it.",
+     "at": "paddock"
+    }
+   ],
+   "down": [
+    "One of those days. The ocean's been a bastard since six.",
+    "I'd quit if I knew how to do anything else.",
+    "The promoter wants miracles. I've got a clipboard."
+   ],
+   "cold": [
+    "You, of all people.",
+    "I trusted you on my beach. Think about that.",
+    "Not mad. Disappointed. Mad's coming.",
+    {
+     "x": "You rode the break on the first day. I'm still not over it.",
+     "when": {
+      "flag": "dab_rode_break"
+     }
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "dee_c_job",
+   "ask": "Ask what a race director actually does",
+   "st": 0,
+   "line": "Two hundred decisions a day. I get yelled at for three. Good ratio.",
+   "opts": [
+    {
+     "t": "Ask which three",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "\"The start, the surf, and the porta-johns. Every single round.\""
+    },
+    {
+     "t": "Offer to carry the buoy bags",
+     "fx": {
+      "b": 4,
+      "en": -5
+     },
+     "r": "Dee lets you carry them, and doesn't say thank you, and remembers."
+    },
+    {
+     "t": "Let her get back to it",
+     "tone": "cool",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dee_c_raced",
+   "ask": "Ask if she ever raced",
+   "st": 1,
+   "line": "Runabouts, the nineties, Gulf coast. This chin met a buoy in '97. Buoy won.",
+   "opts": [
+    {
+     "t": "Ask how she finished that day",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Fourth. Bleeding. Nobody red-flagged it. That's why I'm careful.\""
+    },
+    {
+     "t": "Ask if the buoy's okay",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     }
+    },
+    {
+     "t": "Ask why she stopped",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "b": 1
+     },
+     "r": "\"Money. It's always money. Then somebody handed me a clipboard.\""
+    }
+   ]
+  },
+  {
+   "id": "dee_c_promoter",
+   "ask": "Ask who wants the race run in this surf",
+   "st": 2,
+   "line": "The promoter. He's got a TV slot and nothing else. Guess who signs my checks.",
+   "opts": [
+    {
+     "t": "Ask what happens if she says no",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Then he finds a director who says yes. And that one gets somebody killed.\""
+    },
+    {
+     "t": "Tell her she's the only adult here",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "Say the riders came to race",
+     "tone": "bold",
+     "fx": {
+      "b": -1,
+      "t": 1
+     },
+     "r": "Dee looks at you a long time. \"Copy. Noted.\""
+    }
+   ]
+  },
+  {
+   "id": "dee_c_course",
+   "ask": "Ask how she'd ride her own course",
+   "st": 0,
+   "line": "Out through the break on a lull, not a set. Slalom the swell. Don't hero it.",
+   "opts": [
+    {
+     "t": "Ask how you spot a lull",
+     "tone": "honest",
+     "fx": {
+      "t": 2,
+      "xp": {
+       "ride": 3
+      }
+     },
+     "r": "Let the set roll through. Count it. Go behind the last one, Dee says."
+    },
+    {
+     "t": "Say heroes win races",
+     "tone": "bold",
+     "fx": {
+      "b": -1
+     },
+     "r": "\"Heroes win one race. I've got nine on the calendar.\""
+    },
+    {
+     "t": "Thank her",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dee_c_worst",
+   "ask": "Ask what keeps her up at night",
+   "st": 2,
+   "when": {
+    "t": 60
+   },
+   "line": "One more rider in a rip and I call it myself. I already wrote the radio call.",
+   "opts": [
+    {
+     "t": "Say you'd back her",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 3
+     },
+     "r": "Dee nods once and goes back to the clipboard. Her pen doesn't move for a while."
+    },
+    {
+     "t": "Ask what it would cost her",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"The job. Probably the next one too. Fine. I'm good at sandwiches.\""
+    }
+   ]
+  },
+  {
+   "id": "dee_c_back",
+   "ask": "Bring her a hot Cuban sandwich and an apology",
+   "st": -1,
+   "line": "You brought lunch. Nobody brings me lunch. Sit down before I get emotional.",
+   "opts": [
+    {
+     "t": "Apologise properly",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 3
+     },
+     "r": "Dee eats half the sandwich standing up. It's the most she's eaten all week."
+    },
+    {
+     "t": "Explain yourself",
+     "fx": {
+      "t": 5
+     }
+    },
+    {
+     "t": "Just hand over the sandwich",
+     "tone": "sweet",
+     "fx": {
+      "t": 6
+     },
+     "r": "\"Copy,\" Dee says, with her mouth full, and that's the apology accepted."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Huh. Go on.",
+    "Copy. Keep going, I'm walking.",
+    "That's good. Tell me more while I sign this."
+   ],
+   "flat": [
+    "I'm listening. Radio's just loud. Go on.",
+    "Keep going. I'm also counting buoys.",
+    "Go on. I'll nod at the right parts."
+   ],
+   "down": [
+    "Yeah. I know that feeling.",
+    "Sit. The ocean'll still be there.",
+    "Damn. Take my water. I've got four."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Okay, that's going in the briefing.",
+    "Don't make me laugh, I'll drop the radio.",
+    "You're funnier than the promoter. Low bar. Still."
+   ],
+   "flat": [
+    "That's funny. I'll laugh at lunch. If there's lunch.",
+    "Ha. Copy.",
+    "I'd laugh, but the tower's calling."
+   ],
+   "down": [
+    "Not today. Save it.",
+    "Funny. Ask me again after the motos.",
+    "I'll laugh tomorrow. Write it down for me."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won through that? I told the whole tower. Twice.",
+   "I read your number on the PA and my voice cracked. Don't repeat that.",
+   "The promoter wants your picture. Tell him it costs a lunch. Mine.",
+   "Clean race. Thank you."
+  ],
+  "pod": [
+   "Podium. Clean lines, no stupid. That's my favorite kind.",
+   "I watched every lap from the tower. You earned that step.",
+   "Good ride. I'm telling everybody on the radio, so get used to it.",
+   "Clean race. Thank you."
+  ],
+  "pts": [
+   "Clean race. Thank you.",
+   "Points in that surf is a real day's work.",
+   "Nothing broke, no rescue ski launched. I'll take that every weekend."
+  ],
+  "back": [
+   "Clean race. Thank you.",
+   "Back of the pack, still on the ski. Count it.",
+   "Next round. Bring a smaller ocean."
+  ],
+  "dnf": [
+   "You okay? Really? Okay. Then I'll go see what broke.",
+   "First question: are you hurt. Second question can wait.",
+   "You're standing. Good. The timing sheet can go to hell."
+  ],
+  "crash": [
+   "Look at me. Follow my finger. Okay. Now I'll go yell at the timing.",
+   "I left the tower to my assistant. Don't move till the medic says so.",
+   "Are you hurt? Answer me first. The results can wait all damn night."
+  ],
+  "remote": {
+   "win": [
+    "Saw it on the feed. Copy, winner. The beach is still yelling."
+   ],
+   "pod": [
+    "Podium on the feed. I cheered. In the race office. Alone."
+   ],
+   "pts": [
+    "Points. Solid. I'll take solid every week."
+   ],
+   "back": [
+    "Saw the sheet. The Atlantic owes you one. Next time."
+   ],
+   "dnf": [
+    "Heard you didn't finish. You okay? Text me. Then tell me what broke."
+   ],
+   "crash": [
+    "Saw the crash on the feed. Are you hurt? Call me. Timing can wait."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "dab_redflag",
+   "leg": "R4",
+   "wd": 1,
+   "slot": "a",
+   "fixed": true,
+   "at": "paddock",
+   "title": "Red flag",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee at the water's edge on hard sand, afternoon, navy windbreaker and plain cap, headset on, clipboard up, big white surf breaking behind.",
+     "cap": "Six-foot sets, and building. The course buoys are somewhere out in that."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Jordan in a red patrol jacket without insignia over a red rash guard, rescue tube on one shoulder, pointing hard at the surf, afternoon.",
+     "say": [
+      [
+       "jordan",
+       "Your inside buoy is sitting in a rip. I pulled two swimmers out of it today."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "dee",
+       "down"
+      ]
+     ],
+     "shot": "Dee on the sand in the afternoon, navy windbreaker, headset pulled down around her neck, rubbing her eyes under her cap, race canopies behind her.",
+     "say": [
+      [
+       "dee",
+       "Lieutenant, I've got forty riders, a TV truck and a promoter who'd sue God."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "shot": "Jordan in a red patrol jacket without insignia over a red rash guard, arms crossed, looking past the breakers at the open swell, afternoon.",
+     "say": [
+      [
+       "jordan",
+       "So move it past the bar. Swell out there, no break. Nobody drowns on TV."
+      ]
+     ]
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ],
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "shot": "Dee with her clipboard and Jordan in a red patrol jacket without insignia stand apart on hard sand, both turning toward the camera, afternoon.",
+     "cap": "They both turn and look at you, like you're the tiebreaker. You are."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Side with Jordan",
+     "tone": "honest",
+     "fx": {
+      "flag": "dab_rf_jordan",
+      "bk": {
+       "jordan": 6
+      },
+      "b": -2
+     },
+     "r": "Dee writes something on the clipboard. It isn't a compliment."
+    },
+    {
+     "t": "Side with Dee",
+     "tone": "bold",
+     "fx": {
+      "flag": "dab_rf_dee",
+      "b": 4
+     },
+     "r": "\"Copy,\" Dee says. The lieutenant walks back to the tower without a word."
+    },
+    {
+     "t": "Ride the course anyway",
+     "tone": "wild",
+     "fx": {
+      "flag": "dab_rode_break",
+      "xp": {
+       "ride": 15
+      },
+      "clip": [
+       2,
+       "Through the Daytona shore break",
+       0
+      ],
+      "bk": {
+       "jordan": -6
+      }
+     },
+     "then": [
+      {
+       "kind": "pov",
+       "bg": "paddock",
+       "shot": "Bare handlebars pointed into a wall of breaking white surf in the afternoon, spray in the air, a course buoy tossing beyond it.",
+       "cap": "The first wave stands you straight up. The second one puts you under."
+      },
+      {
+       "bg": "paddock",
+       "who": [
+        [
+         "jordan",
+         "cold"
+        ]
+       ],
+       "shot": "Jordan in a red patrol jacket without insignia, knee-deep in foam, rescue tube in one hand, staring hard toward the camera, afternoon.",
+       "say": [
+        [
+         "jordan",
+         "Now I've seen it."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dab_safety",
+   "in": "dab_wall",
+   "scene": [
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee strides across the motel's cracked lot in the afternoon, navy windbreaker flapping, headset around her neck, clipboard under her arm.",
+     "cap": "Dee's car is parked across two spaces. She didn't bother with the lines."
+    },
+    {
+     "bg": "seawall",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee stops at the edge of the broken seawall slabs, afternoon, navy windbreaker, headset around her neck, looking straight toward the camera.",
+     "say": [
+      [
+       "dee",
+       "Sorry, Walt. I'm stealing a rider."
+      ],
+      [
+       "dee",
+       "Lifeguard shack, now. We draft the course move today. I need a rider on it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Go to the safety meeting",
+     "tone": "honest",
+     "fx": {
+      "flag": "dab_safety",
+      "b": 6,
+      "bk": {
+       "jordan": 6
+      }
+     },
+     "r": "Three hours on folding chairs. Your name goes on the draft under Jordan's."
+    }
+   ]
+  },
+  {
+   "id": "dab_vote_safe",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "m",
+   "fixed": true,
+   "at": "meeting",
+   "var": "dab_vote",
+   "pri": 1,
+   "when": {
+    "flag": "dab_safety"
+   },
+   "title": "The vote",
+   "scene": [
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee at the front of a crowded white riders' meeting tent, morning, headset around her neck, clipboard raised, rows of chairs facing her.",
+     "cap": "Riders' meeting. Forty riders, one coffee urn, nobody sitting where they should."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee holds up a stapled draft of blurred pages at the front of the riders' meeting tent, morning, reading glasses on, pen in her teeth.",
+     "say": [
+      [
+       "dee",
+       "Safety draft says offshore, past the bar. {mynum} helped write it. Hands up."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille in a silver-and-petrol race suit with blank panels leans on a tent pole in the riders' meeting tent, morning, arms folded, unimpressed.",
+     "say": [
+      [
+       "camille",
+       "Surf is for surfers, no? Past the bar is the sea."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico Altamar in a printed silk shirt with crimson palms over a white tee sits at a row's end, morning, eyes on clasped hands.",
+     "say": [
+      [
+       "nico",
+       "Surf, flat, whatever. Dale. I ride anything."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "up"
+      ]
+     ],
+     "shot": "Dee looks straight toward the camera from the front of the riders' meeting tent, morning, a short smile, clipboard against her chest.",
+     "cap": "Forty riders look at the draft, then at you. Where your hand goes, theirs go."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Move it offshore",
+     "tone": "honest",
+     "fx": {
+      "flag": "dab_offshore",
+      "respect": {
+       "camille": 4,
+       "nico": 4
+      }
+     },
+     "r": "Your hand goes up. The room follows it. Dee writes OFFSHORE in capitals."
+    },
+    {
+     "t": "Race the break",
+     "tone": "wild",
+     "fx": {
+      "flag": "dab_break",
+      "fol": 2000,
+      "bk": {
+       "jordan": -6
+      }
+     },
+     "r": "You wrote the plan and voted against it. The tent gets loud. The feed loves it."
+    },
+    {
+     "t": "Abstain",
+     "tone": "cool",
+     "fx": {
+      "flag": "dab_break"
+     },
+     "r": "Without your hand the draft dies in the room. The majority races the break."
+    }
+   ]
+  },
+  {
+   "id": "dab_vote",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "m",
+   "fixed": true,
+   "at": "meeting",
+   "var": "dab_vote",
+   "title": "The vote",
+   "scene": [
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee at the front of a crowded white riders' meeting tent, morning, headset around her neck, clipboard raised, rows of chairs facing her.",
+     "cap": "Riders' meeting. Forty riders, one coffee urn, nobody sitting where they should."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "down"
+      ]
+     ],
+     "shot": "Dee leans on a folding table at the front of the riders' meeting tent, morning, reading glasses on, a cold sandwich untouched beside the clipboard.",
+     "say": [
+      [
+       "dee",
+       "The lifeguards want it offshore. The promoter wants the break. Show of hands."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Camille in a silver-and-petrol race suit with blank panels leans on a tent pole in the riders' meeting tent, morning, arms folded, unimpressed.",
+     "say": [
+      [
+       "camille",
+       "Surf is for surfers, no? Past the bar is the sea."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico Altamar in a printed silk shirt with crimson palms over a white tee sits at a row's end, morning, eyes on clasped hands.",
+     "say": [
+      [
+       "nico",
+       "Surf, flat, whatever. Dale. I ride anything."
+      ]
+     ]
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "dee",
+       "flat"
+      ]
+     ],
+     "shot": "Dee at the front of the riders' meeting tent, morning, pen raised over the clipboard, headset around her neck, looking toward the camera.",
+     "cap": "Nobody moves first. Your hand is one of forty, and it's the one she's watching."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Move it offshore",
+     "tone": "honest",
+     "odds": {
+      "base": 0.45,
+      "lvl": {
+       "charm": 0.05
+      }
+     },
+     "win": {
+      "fx": {
+       "flag": "dab_offshore",
+       "respect": {
+        "camille": 4,
+        "nico": 4
+       }
+      },
+      "r": "Hands go up behind yours, slowly, then all at once. Offshore it is."
+     },
+     "lose": {
+      "fx": {
+       "flag": "dab_break",
+       "respect": {
+        "camille": 4,
+        "nico": 4
+       }
+      },
+      "r": "Your hand's up. Not enough others. \"Copy,\" Dee says. \"We race the break.\""
+     }
+    },
+    {
+     "t": "Race the break",
+     "tone": "wild",
+     "fx": {
+      "flag": "dab_break",
+      "fol": 2000,
+      "bk": {
+       "jordan": -6
+      }
+     },
+     "r": "The break wins, loudly. Somebody films the show of hands. The feed loves it."
+    },
+    {
+     "t": "Abstain",
+     "tone": "cool",
+     "fx": {
+      "flag": "dab_break"
+     },
+     "r": "You keep your hands in your lap. The majority races the break."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "dab_break"
+   },
+   "x": "The county wanted a name after the break. The promoter gave them Dee's.",
+   "card": {
+    "pic": "radio",
+    "lines": [
+     "Dee Castellano was let go as race director after round four.",
+     "She runs a rescue-ski school on the Halifax now. Nobody skips the safety talk."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "dab_offshore"
+   },
+   "x": "Next April, the Daytona course was offshore from the first briefing.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Dee Castellano ran the next Daytona round, with the course past the bar.",
+     "The safety draft is laminated and taped inside the race office door."
+    ]
+   }
+  },
+  {
+   "x": "A text from a Florida number: a photo of a clipboard and a cold sandwich.",
+   "card": {
+    "pic": "lanyard",
+    "lines": [
+     "Dee Castellano ran the next race at Daytona, and the one after that.",
+     "She still hasn't finished lunch."
+    ]
+   }
+  }
+ ]
+}

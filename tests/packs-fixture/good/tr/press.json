@@ -1,0 +1,26 @@
+{
+ "site": {
+  "win": [
+   "{me} takes the {trophy}."
+  ],
+  "pod": [
+   "{me} on the box in {town}."
+  ],
+  "throw": [
+   "Number {mynum} under review after the moto."
+  ]
+ },
+ "town": {
+  "win": [
+   "{town} cheers for {me}."
+  ],
+  "crash": [
+   "A hard fall for {me} in {town}."
+  ]
+ },
+ "tide": {
+  "kiss": [
+   "A kiss on the pontoon, and the paddock talks."
+  ]
+ }
+}

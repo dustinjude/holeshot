@@ -1,0 +1,722 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "ronny_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ronny_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ronny_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ronny_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ],
+  "remote": {
+   "win": [
+    "Placeholder line."
+   ],
+   "pod": [
+    "Placeholder line."
+   ],
+   "pts": [
+    "Placeholder line."
+   ],
+   "back": [
+    "Placeholder line."
+   ],
+   "dnf": [
+    "Placeholder line."
+   ],
+   "crash": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "dock",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "dock",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "dock",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "ronny_inlet",
+   "k": "ronny",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 4,
+   "slot": "m",
+   "at": "dock",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 1 of ronny inlet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 2 of ronny inlet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 3 of ronny inlet.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 4 of ronny inlet.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_ronny_holder"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "b": 10
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "ronny_case",
+   "k": "ronny",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 5,
+   "slot": "n",
+   "at": "riveryard",
+   "when": {
+    "noflag": "mia_boyd_freight"
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the riveryard, frame 1 of ronny case.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the riveryard, frame 2 of ronny case.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the riveryard, frame 3 of ronny case.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "riveryard",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the riveryard, frame 4 of ronny case.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_flash_ronny",
+      "run": "mia_run_l0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ronny_plane",
+   "k": "ronny",
+   "title": "Placeholder title.",
+   "leg": "L2",
+   "at": "dock",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 1 of ronny plane.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 2 of ronny plane.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 3 of ronny plane.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 4 of ronny plane.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "ronny_pay",
+   "k": "ronny",
+   "title": "Placeholder title.",
+   "leg": [
+    "L2",
+    "L4"
+   ],
+   "at": "bay7",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "ronny",
+       "flat"
+      ]
+     ],
+     "shot": "Ronny at the bay7, frame 1 of ronny pay.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "ronny",
+       "flat"
+      ]
+     ],
+     "shot": "Ronny at the bay7, frame 2 of ronny pay.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "ronny",
+       "flat"
+      ]
+     ],
+     "shot": "Ronny at the bay7, frame 3 of ronny pay.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "bay7",
+     "who": [
+      [
+       "ronny",
+       "flat"
+      ]
+     ],
+     "shot": "Ronny at the bay7, frame 4 of ronny pay.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_ronny_paid"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "ronny_confess",
+   "k": "ronny",
+   "title": "Placeholder title.",
+   "leg": "L7",
+   "at": "dock",
+   "when": {
+    "t": 60
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 1 of ronny confess.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 2 of ronny confess.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 3 of ronny confess.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "dock",
+     "who": [
+      [
+       "ronny",
+       "down"
+      ]
+     ],
+     "shot": "Ronny at the dock, frame 4 of ronny confess.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_ronny_false"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "ronny_signed",
+   "k": "ronny",
+   "title": "Placeholder title.",
+   "leg": "home",
+   "at": "marina",
+   "when": {
+    "pods": 3
+   },
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ],
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Ronny and Lourdes at the marina, frame 1 of ronny signed.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ],
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Ronny and Lourdes at the marina, frame 2 of ronny signed.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ],
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Ronny and Lourdes at the marina, frame 3 of ronny signed.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "marina",
+     "who": [
+      [
+       "ronny",
+       "up"
+      ],
+      [
+       "lourdes",
+       "up"
+      ]
+     ],
+     "shot": "Ronny and Lourdes at the marina, frame 4 of ronny signed.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_ronny_signed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ronny_holder",
+   "k": "ronny",
+   "title": "Placeholder title.",
+   "leg": [
+    "R8",
+    "R9"
+   ],
+   "ev": "pre",
+   "when": {
+    "flag": "mia_ronny_holder"
+   },
+   "scene": [
+    {
+     "kind": "pov",
+     "bg": "pontoon",
+     "shot": "Point of view at the start pontoon, bare handlebars, the holder hands on the stern below frame.",
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ]
+}

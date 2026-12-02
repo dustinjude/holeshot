@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Holeshot</title>
-<meta name="description" content="Jet ski closed-course racing from behind your ski.">
+<title>Holeshot: Plate One</title>
+<meta name="description" content="One racer's season on a world tour of ski racing: race weeks in real towns, home in Miami, and closed-course racing from behind your ski.">
 <meta name="theme-color" content="#06202a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -85,14 +85,14 @@
       <p><b>Drag:</b> two skis, 1,000 feet, a pro tree. Both ride the same craft with the same build, so the race is your reaction. The two stage lights come on, then all three ambers together, and the green four tenths of a second after them. Tap anywhere to go. Then three green trim lights come on down the strip: tap each the instant it lights and the hull trims up and runs faster for the rest of the run. Slow taps give some of that away, a missed one gives it all, and a tap with no light on costs you the next trim. Go before the green and it is a red light: you lose. Leave on the ambers and you can beat the green itself; that is how the final is won. Three rounds, a quicker rival each round. Drag parts in the Garage take a few hundredths each off your run, and the later rivals have them.</p>
       <p><b>Garage:</b> you start with a bare ski and $3,500, and every finish pays prize money. Spend it on parts, three levels of each, and service the engine, supercharger and pump as they wear. Setup is free: each setting trades one strength for another. Each craft has its own build.</p>
       <p class="fine"><b>Classes:</b> Stock counts parts up to level 1, Limited up to level 2, Open all three. The whole field is built to the class limit, so a ski short of it is giving speed away, and parts above it do not count. Bigger classes are faster and pay more.</p>
-      <p><b>The start:</b> the 2 card, the 1 card, then the band drops and everyone goes. The first buoy is a long run away: that run is the holeshot.</p>
+      <p><b>The start:</b> the 2 card, the 1 card, then the band drops, at a moment nobody can predict. Tap the moment the band drops (the up arrow on a keyboard): how long you took shows on screen and on the results. Tap after the 1 card and before the band and you're held for a second; don't tap at all and the ski leaves half a second late. The first buoy is a long run away: lead the field round it and that is the holeshot. In an item race or a crate run the band drops on the beat and the ski goes by itself.</p>
       <p><b>Rough water:</b> swell, chop and wakes throw the ski into the air. Up there nothing drives it and the bars do little. Land with the bars straight: come down with them turned and the landing scrubs speed.</p>
       <p class="fine"><b>Ocean sites:</b> Daytona Beach and Stormhead Rocks run in a big swell. Off the top of a wave the ski flies, and the troughs hide the next buoy until you climb out of them.</p>
       <p class="fine"><b>Rough patches:</b> the pale blobs on the course map are places where the water stands up taller: surf along a beach, wind in a canyon mouth, crossed wakes. Expect air there, and line up straight before you reach one.</p>
       <p class="fine"><b>Wakes:</b> cross a rival's wake and it kicks you up. Sit right behind one and you ride their rough water, slower and with less grip, so pull out to pass.</p>
       <p class="fine"><b>On screen:</b> arrows under the timing strip call the next turn in its buoy's colour, more of them for a tighter turn. Markers at the foot of the screen are rivals right behind you.</p>
       <p class="fine"><b>Flow:</b> take a turn buoy close on the inside, without having left the lane, and a flow bar lights. Each bar is a little more top speed, up to five. Run off course and they go out.</p>
-      <p class="fine"><b>Rider aids</b> line the ski up with the lane when your thumbs are off, ease it away from the edges, lift the throttle before a turn too tight to take flat out, and lay arrows on the water showing the way ahead. Turn them off and all of that is yours.</p>
+      <p class="fine"><b>Rider aids</b> line the ski up with the lane when your thumbs are off, ease it away from the edges, lift the throttle before a turn too tight to take flat out, and lay arrows on the water showing a line that takes each turn buoy close on the inside. Turn them off and all of that is yours.</p>
       <p class="fine"><b>Response:</b> Calm moves the bars gently, Quick snaps them over.</p>
       <p class="fine"><b>Rivals:</b> the field starts at Pro. Pin it at Easy, Medium or Hard if you want it gentler, or pick Auto and it matches itself to you: win and they are quicker next race, finish down the order and they ease off. Quick rivals cut to the inside of the turns, and at every level the riders behind you push.</p>
       <p class="fine"><b>Want it harder still?</b> Turn Rider aids off: no help lining up, and the throttle stays pinned into every turn unless you brake.</p>
@@ -106,7 +106,7 @@
   <p class="fine" id="setup">Dustin &middot; Sea-Doo 325 &middot; Lake Havasu</p>
   <button class="go" id="go" type="button">Start race</button>
   <button class="alt" id="quit" type="button" hidden>Abandon tour</button>
-  <button class="alt" id="toCity" type="button">Back to the city</button>
+  <button class="alt" id="toCity" type="button">Back to the tour</button>
 </section>
 
 <section class="plate" id="result" hidden>
@@ -136,19 +136,19 @@
   <button class="alt" id="toSetup" type="button">Back to setup</button>
 </section>
 
-<!-- Side Hustle City, the main game. It sits over the race in a shadow root, so its styles and the race's cannot meet. -->
-<div id="city" hidden></div>
-<template id="cityT"><style>
-/*@citycss*/
+<!-- Plate One, the story. It sits over the race in a shadow root, so its styles and the race's cannot meet. -->
+<div id="tour" hidden></div>
+<template id="tourT"><style>
+/*@tourcss*/
 </style>
-<!--@city-->
+<!--@tour-->
 </template>
 
 <!-- three.js r128 and its glTF loader are kept in js/ so the installed app works with no connection -->
 <script src="js/three.min.js"></script>
 <script src="js/GLTFLoader.js"></script>
 <script src="js/game.js"></script>
-<script src="js/city.js"></script>
+<script src="js/tour.js"></script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:') window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>

@@ -1,0 +1,76 @@
+{
+ "beats": [
+  {
+   "id": "mia_open_flash",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "m",
+   "ev":"open",
+   "scene": [
+    {
+     "bg": "@water",
+     "shot": "Nobody at the water, night, frame 1 of mia open flash.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "@water",
+     "shot": "Nobody at the water, night, frame 2 of mia open flash.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "@water",
+     "shot": "Nobody at the water, night, frame 3 of mia open flash.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "kind": "card",
+     "cap": "Four days earlier."
+    }
+   ]
+  },
+  {
+   "id": "mia_open_october",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "m",
+   "ev":"open",
+   "scene": [
+    {
+     "bg": "hav:coppercove",
+     "shot": "Nobody at the coppercove, night, frame 1 of mia open october.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "hav:coppercove",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the coppercove, night, frame 1 of mia open october b.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "hav:coppercove",
+     "who": [
+      [
+       "marisa",
+       "flat"
+      ]
+     ],
+     "shot": "Marisa at the coppercove, night, frame 1 of mia open october c.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ]
+  }
+ ]
+}

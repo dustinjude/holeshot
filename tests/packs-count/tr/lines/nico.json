@@ -1,0 +1,1456 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "flat": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "down": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ],
+   "cold": [
+    "Placeholder greeting.",
+    "Placeholder greeting.",
+    "Placeholder greeting."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "nico_c_1",
+   "ask": "Placeholder question?",
+   "st": 0,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_c_2",
+   "ask": "Placeholder question?",
+   "st": 1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_c_3",
+   "ask": "Placeholder question?",
+   "st": 2,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_c_4",
+   "ask": "Placeholder question?",
+   "st": -1,
+   "line": "Placeholder line.",
+   "opts": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder line."
+   ],
+   "flat": [
+    "Placeholder line."
+   ],
+   "down": [
+    "Placeholder line."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder line."
+  ],
+  "pod": [
+   "Placeholder line."
+  ],
+  "pts": [
+   "Placeholder line."
+  ],
+  "back": [
+   "Placeholder line."
+  ],
+  "dnf": [
+   "Placeholder line."
+  ],
+  "crash": [
+   "Placeholder line."
+  ]
+ },
+ "epi": [
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "goldchain",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "goldchain",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "goldchain",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "goldchain",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  },
+  {
+   "x": "Placeholder line.",
+   "card": {
+    "pic": "goldchain",
+    "lines": [
+     "Placeholder line.",
+     "Placeholder line."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "nico_dawn",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "L0",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the water, frame 1 of nico dawn.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the water, frame 2 of nico dawn.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the water, frame 3 of nico dawn.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the water, frame 4 of nico dawn.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_nico_dawn_won"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "mia_nico_owe200"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nico_t1",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R1",
+   "wd": 6,
+   "slot": "e",
+   "in": "camille_pools",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 1 of nico t1.",
+     "cap": "Placeholder line.",
+     "v": [
+      {
+       "when": {
+        "contact": "nico"
+       },
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 2 of nico t1.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_war"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nico_beach",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": 3,
+   "slot": "n",
+   "at": "@beach",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the beach, frame 1 of nico beach.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the beach, frame 2 of nico beach.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the beach, frame 3 of nico beach.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@beach",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the beach, frame 4 of nico beach.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_envelope",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R2",
+   "wd": 5,
+   "slot": "n",
+   "in": "pat_show",
+   "fx": {
+    "flag": "nico_envelope_seen"
+   },
+   "scene": [
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Nico and Teo at the party, frame 1 of nico envelope.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@party",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Nico and Teo at the party, frame 2 of nico envelope.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_leverage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nico_floor",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 2,
+   "slot": "a",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "lourdes",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael and Lourdes at the marina, frame 1 of nico floor.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "lourdes",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael and Lourdes at the marina, frame 2 of nico floor.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "lourdes",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael and Lourdes at the marina, frame 3 of nico floor.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "up"
+      ],
+      [
+       "lourdes",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael and Lourdes at the marina, frame 4 of nico floor.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_yacht",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "L4",
+   "wd": 3,
+   "slot": "e",
+   "in": "vos_party",
+   "scene": [
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "up"
+      ],
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Nico and Lux at the marina, frame 1 of nico yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "up"
+      ],
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Nico and Lux at the marina, frame 2 of nico yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "up"
+      ],
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Nico and Lux at the marina, frame 3 of nico yacht.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:marina",
+     "who": [
+      [
+       "nico",
+       "up"
+      ],
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "shot": "Nico and Lux at the marina, frame 4 of nico yacht.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "wild",
+     "fx": {
+      "sp": 8,
+      "adr": true
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_sound",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R3",
+   "wd": 4,
+   "slot": "a",
+   "in": "cay_sprint",
+   "scene": [
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the water, frame 1 of nico sound.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the water, frame 2 of nico sound.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_rip",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R4",
+   "wd": 5,
+   "slot": "a",
+   "fixed": true,
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 1 of nico rip.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 2 of nico rip.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 3 of nico rip.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 4 of nico rip.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_covered"
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_exposed"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_venturi",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R5",
+   "wd": 3,
+   "slot": "n",
+   "at": "@water",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the water, frame 1 of nico venturi.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the water, frame 2 of nico venturi.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the water, frame 3 of nico venturi.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the water, frame 4 of nico venturi.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_novent"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nico_proud",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "e",
+   "in": "gyr_res",
+   "scene": [
+    {
+     "bg": "@eat",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the food stall, frame 1 of nico proud.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@eat",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "shot": "Nico at the food stall, frame 2 of nico proud.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_lake",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R7",
+   "wd": 6,
+   "slot": "n",
+   "at": "@water",
+   "limit": "kiss",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the water, frame 1 of nico lake.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the water, frame 2 of nico lake.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the water, frame 3 of nico lake.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@water",
+     "who": [
+      [
+       "nico",
+       "down"
+      ]
+     ],
+     "shot": "Nico at the water, frame 4 of nico lake.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "need": {
+      "flag": "mia_hap_lesson3"
+     },
+     "fx": {
+      "flag": "nico_lesson",
+      "fear": {
+       "nico": false
+      }
+     }
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_broke"
+     }
+    },
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 6
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nico",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nico_intent",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 6,
+   "slot": "n",
+   "at": "mia:showroom",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the showroom, frame 1 of nico intent.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the showroom, frame 2 of nico intent.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the showroom, frame 3 of nico intent.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the showroom, frame 4 of nico intent.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_cut",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "e",
+   "in": "nadege_race",
+   "arc": "dark",
+   "scene": [
+    {
+     "bg": "mia:basin",
+     "who": [
+      [
+       "nico",
+       "down"
+      ],
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Nico and Rafael at the basin, frame 1 of nico cut.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:basin",
+     "who": [
+      [
+       "nico",
+       "down"
+      ],
+      [
+       "rafael",
+       "cold"
+      ]
+     ],
+     "shot": "Nico and Rafael at the basin, frame 2 of nico cut.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_cut"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nico_dealer",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R8",
+   "wd": 7,
+   "slot": "n",
+   "at": "mia:showroom",
+   "arc": "gesture",
+   "limit": "night",
+   "label": "Placeholder label.",
+   "scene": [
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael at the showroom, frame 1 of nico dealer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael at the showroom, frame 2 of nico dealer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael at the showroom, frame 3 of nico dealer.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:showroom",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ],
+      [
+       "rafael",
+       "down"
+      ]
+     ],
+     "shot": "Nico and Rafael at the showroom, frame 4 of nico dealer.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder heart choice.",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "sp": 8
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "nico",
+         "up"
+        ]
+       ],
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "insert",
+       "insert": "goldchain",
+       "night": true,
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder line."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "nico",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder line."
+      }
+     ]
+    },
+    {
+     "t": "Placeholder choice.",
+     "fx": {
+      "flag": "nico_free"
+     }
+    },
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "nico_duel",
+   "k": "nico",
+   "title": "Placeholder title.",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "in": "hav_res",
+   "scene": [
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 1 of nico duel.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "@pits",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the paddock, frame 2 of nico duel.",
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "nico_leak",
+    "k": "nico",
+    "title": "Placeholder title.",
+    "scene": [
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nico",
+        "cold"
+       ]
+      ],
+      "shot": "Nico at the team hotel, frame 1 of nico leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nico",
+        "cold"
+       ]
+      ],
+      "shot": "Nico at the team hotel, frame 2 of nico leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nico",
+        "cold"
+       ]
+      ],
+      "shot": "Nico at the team hotel, frame 3 of nico leak.",
+      "cap": "Placeholder line."
+     },
+     {
+      "bg": "teamhotel",
+      "who": [
+       [
+        "nico",
+        "cold"
+       ]
+      ],
+      "shot": "Nico at the team hotel, frame 4 of nico leak.",
+      "cap": "Placeholder line."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     },
+     {
+      "t": "Placeholder choice."
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "nico",
+      "down"
+     ]
+    ],
+    "shot": "Nico at the team hotel, frame 1 of nico leak confess.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Nico at the team hotel, frame 1 of nico leak lie ok.",
+     "cap": "Placeholder line."
+    }
+   ],
+   "fail": [
+    {
+     "bg": "teamhotel",
+     "who": [
+      [
+       "nico",
+       "cold"
+      ]
+     ],
+     "shot": "Nico at the team hotel, frame 1 of nico leak lie fail.",
+     "cap": "Placeholder line."
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "nico",
+      "down"
+     ]
+    ],
+    "shot": "Nico at the team hotel, frame 1 of nico leak blame.",
+    "cap": "Placeholder line."
+   }
+  ],
+  "walk": [
+   {
+    "bg": "teamhotel",
+    "who": [
+     [
+      "nico",
+      "cold"
+     ]
+    ],
+    "shot": "Nico at the team hotel, frame 1 of nico leak walk.",
+    "cap": "Placeholder line."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "nico",
+     "up"
+    ]
+   ],
+   "shot": "Nico at the enddock, night, frame 1 of nico dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+<div class="app" id="app">
+  <section class="scr" id="home" hidden>
+    <p class="eyebrow">Nine Waters World Tour</p>
+    <h1>Holeshot: Plate One</h1>
+    <p class="lede">One racer's season: race weeks in real towns, home in Miami.</p>
+    <button class="go" id="free" type="button">Free play</button>
+  </section>
+  <section class="scr" id="gate" hidden>
+    <p class="eyebrow">Before you start</p>
+    <h1>Adults only</h1>
+    <p class="lede">Plate One is a story for adults. Expect crime, violence, strong language and romance. The racing on its own is for everybody.</p>
+    <button class="go" id="adult" type="button">I'm 18 or older</button>
+    <button class="alt" id="racing" type="button">Just the racing</button>
+  </section>
+</div>
+<section class="mk" id="mk" hidden aria-label="The tour entry form">
+  <header class="mk-top"><p class="eyebrow">Bay 7 · Nine Waters World Tour</p><h2>The entry form</h2></header>
+  <div class="mk-win" id="mk-win" aria-hidden="true"></div>
+  <form class="mk-form" id="mkf" autocomplete="off" novalidate>
+    <button type="button" class="alt" id="mk-dustin">Ride as Dustin Charrier #40</button>
+    <div class="mk-2">
+      <label>First name<input id="mk-first" type="text" maxlength="14" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <label>Last name<input id="mk-last" type="text" maxlength="17" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+    </div>
+    <label class="mk-n">Number<input id="mk-num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="done"></label>
+    <p class="fine" id="mk-numh"></p>
+    <p class="mk-l" id="mk-skil">Your ski</p>
+    <div class="seg two" role="group" aria-labelledby="mk-skil">
+      <button type="button" data-ski="miami">The Miami ski</button>
+      <button type="button" data-ski="paint">Paint your own</button>
+    </div>
+    <div class="mk-cols" id="mk-cols" hidden>
+      <label>Hull<input id="mk-c-hull" type="color"></label>
+      <label>Trim<input id="mk-c-trim" type="color"></label>
+      <label>Slashes<input id="mk-c-slash" type="color"></label>
+      <label>Plates<input id="mk-c-plate" type="color"></label>
+      <label>Gear<input id="mk-c-gear0" type="color"></label>
+      <label>Gear trim<input id="mk-c-gear1" type="color"></label>
+    </div>
+    <p class="fine" id="mk-skih"></p>
+    <p class="mk-l" id="mk-eyel">Who catches your eye</p>
+    <div class="seg" role="group" aria-labelledby="mk-eyel">
+      <button type="button" data-mkeye="men">Men</button>
+      <button type="button" data-mkeye="women">Women</button>
+      <button type="button" data-mkeye="everyone">Everyone</button>
+    </div>
+    <p class="fine">This sets who flirts back. Change it any time in You.</p>
+    <p class="err" id="mk-err" role="alert"></p>
+    <button type="submit" class="go" id="mk-go">Sign the form</button>
+  </form>
+</section>
+<div class="story" id="kview" hidden>
+  <header class="top" id="hud"></header>
+  <main class="main" id="main">
+    <div class="scene" id="scene" hidden><div class="lays"></div><div class="over"></div></div>
+    <div class="tabv" id="tabv"></div>
+  </main>
+  <nav class="tabs" id="tabs" aria-label="Screens">
+    <button type="button" data-tab="here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Here</span></button>
+    <button type="button" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></button>
+    <button type="button" data-tab="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg><span>Tour</span></button>
+    <button type="button" data-tab="people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.4-6 6.5-6s5.7 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.2 2.6 3.5 6"/></svg><span>People</span></button>
+    <button type="button" data-tab="you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg><span>You</span></button>
+  </nav>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="phonev" id="phonev" hidden></div>
+<div class="sheet cine full" id="sheet" role="dialog" aria-modal="true" hidden></div>

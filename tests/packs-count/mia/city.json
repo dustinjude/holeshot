@@ -1,0 +1,461 @@
+{
+ "c": "mia",
+ "n": "Miami",
+ "country": "United States",
+ "accent": "#14a3a3",
+ "trophy": "the Basin Revival trophy",
+ "world": "Present-day Miami, Florida, United States: shallow green Biscayne Bay inside the barrier islands, a working river through downtown, humid haze, afternoon thunderheads, royal palms and sea grape, terrazzo and jalousie windows, coral-rock walls, pelicans on pilings.",
+ "allow": [
+  "Miami",
+  "Florida",
+  "Biscayne Bay",
+  "the Miami River",
+  "Virginia Key",
+  "Key Biscayne",
+  "the Rickenbacker Causeway",
+  "Hialeah",
+  "Westchester",
+  "Calle Ocho",
+  "Brickell",
+  "Coconut Grove",
+  "Haulover",
+  "Homestead",
+  "Key Largo",
+  "the Keys",
+  "Stiltsville",
+  "the Everglades",
+  "the Atlantic",
+  "the Gulf Stream",
+  "St. Petersburg"
+ ],
+ "deny": [
+  "Miami Marine Stadium",
+  "Domino Park",
+  "Thunder Alley",
+  "Dinner Key"
+ ],
+ "limit": "normal",
+ "crime": true,
+ "drink": [
+  "tower",
+  "floodgate",
+  "riveryard",
+  "marina"
+ ],
+ "places": {
+  "bay7": {
+   "n": "Bay 7",
+   "kind": "shop",
+   "roles": [
+    "stay",
+    "work"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A roll-up door half open on a cinder-block industrial strip, sun on the concrete apron; inside under fluorescent tubes, the ski on its stand, a box fan, a red toolbox with a prayer card taped to it.",
+   "pn": "The roll-up lit from inside, the rest of the strip dark under one sodium light, a trailer fender, moths at the tube.",
+   "map": [
+    60,
+    80
+   ]
+  },
+  "casa": {
+   "n": "Chela's house",
+   "kind": "home",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    6,
+    22
+   ],
+   "p": "A single-storey concrete house painted pale green, jalousie windows, a mango tree over a carport with a long table and folding chairs, chain-link with bougainvillea.",
+   "pn": "The carport under one bulb, plates under foil on the table, a television glow through the jalousies.",
+   "map": [
+    60,
+    500
+   ]
+  },
+  "window": {
+   "n": "Café Sereno",
+   "kind": "cafe",
+   "roles": [
+    "eat"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "p": "A walk-up window in a pastel wall, thimble cups of colada on the counter, a domino table under a shade tree with tiles mid-game, a rooster on the pavement.",
+   "pn": "The window shuttered, a string of bulbs over the empty domino table, a scooter parked against the wall.",
+   "map": [
+    180,
+    300
+   ]
+  },
+  "dock": {
+   "n": "Cutline Rentals dock",
+   "kind": "marina",
+   "roles": [
+    "water",
+    "beach",
+    "work"
+   ],
+   "o": [
+    8,
+    19
+   ],
+   "p": "A floating rental dock lined with identical plain rental skis, the inlet standing waves beyond at ebb, condo towers behind.",
+   "pn": "The dock chained, one light on a piling, white water in the dark inlet.",
+   "map": [
+    360,
+    40
+   ]
+  },
+  "basin": {
+   "n": "The Basin",
+   "kind": "venue",
+   "roles": [
+    "pits",
+    "water"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "p": "A long cantilevered concrete grandstand under layers of graffiti with no legible words, flat green water, the downtown skyline across the bay, mangroves at the edges.",
+   "pn": "The grandstand black against the city glow, work lights along the basin edge.",
+   "map": [
+    340,
+    520
+   ],
+   "venue": true
+  },
+  "showroom": {
+   "n": "Altamar Marine",
+   "kind": "dealer",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    9,
+    19
+   ],
+   "p": "A glass showroom of glossy crimson hulls on carpeted stands under showroom light, palms along the lot, the waterway behind.",
+   "pn": "The showroom lit behind glass, the lot empty, one crimson ski lit like jewellery.",
+   "map": [
+    340,
+    90
+   ]
+  },
+  "tower": {
+   "n": "VOS Capital and The Thirty-Ninth",
+   "kind": "bar",
+   "roles": [
+    "bar"
+   ],
+   "o": [
+    10,
+    26
+   ],
+   "p": "A glass-and-chrome lobby with a chrome wave sculpture, the bay through floor-to-ceiling glass, a cruise ship sliding past, linen sofas.",
+   "pn": "The rooftop: a lit infinity pool glowing blue, the towers lit, the causeway lights over black water.",
+   "map": [
+    280,
+    300
+   ]
+  },
+  "marina": {
+   "n": "The marina in Coconut Grove",
+   "kind": "marina",
+   "roles": [
+    "work",
+    "water"
+   ],
+   "o": [
+    7,
+    23
+   ],
+   "p": "Rows of moored sailboats and one tall white motor yacht at the end of a long dock; banyans over the road; a peacock on a bollard; a small parts counter with no logos.",
+   "pn": "Halyards ringing on masts, the yacht deck lights and masthead light, black water.",
+   "map": [
+    200,
+    480
+   ]
+  },
+  "stilt": {
+   "n": "Boyd's stilt house",
+   "kind": "house",
+   "roles": [],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A weathered wooden house on pilings over pale green shallows, a long dock, a center-console boat tied off, the skyline tiny on the horizon.",
+   "pn": "Amber windows over black water, a lantern on the dock, stars.",
+   "map": [
+    390,
+    640
+   ]
+  },
+  "riveryard": {
+   "n": "The river yard",
+   "kind": "yard",
+   "roles": [
+    "work",
+    "eat"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "Gravel, boats on blocks, a shipping container painted matte black with a window cut in it, an old wooden trawler at the bulkhead, freighters across the river, a drawbridge rising.",
+   "pn": "Sodium light, the container window glowing blue from studio lights, the trawler cabin lamp, a freighter deck light.",
+   "map": [
+    250,
+    240
+   ]
+  },
+  "floodgate": {
+   "n": "Floodgate",
+   "kind": "club",
+   "roles": [
+    "party"
+   ],
+   "o": [
+    22,
+    29
+   ],
+   "p": "A squat brick pumping station with tall arched windows, a loading dock, a rusted sluice gate, palms, the river behind.",
+   "pn": "A line along the brick wall under one sodium light, the arched windows pulsing violet and amber, the loading-dock door open on a low stage.",
+   "map": [
+    230,
+    200
+   ]
+  },
+  "stilts": {
+   "n": "Stiltsville",
+   "kind": "trip",
+   "roles": [],
+   "o": [
+    17,
+    20
+   ],
+   "p": "Stilt houses on pilings at sunset, engines off, lightning far out over the bay.",
+   "map": [
+    380,
+    600
+   ],
+   "dim": 1
+  },
+  "rockpit": {
+   "n": "The rock pit",
+   "kind": "trip",
+   "roles": [],
+   "o": [
+    6,
+    9
+   ],
+   "p": "The rock pit at dawn: white limestone edges, cement plants, glassy green water, buoys set by hand.",
+   "map": [
+    40,
+    200
+   ],
+   "dim": 1
+  },
+  "fireboat": {
+   "n": "The fireboat station",
+   "kind": "trip",
+   "roles": [],
+   "o": [
+    0,
+    24
+   ],
+   "p": "The county fireboat station dock: a red-and-white fireboat with no markings, coiled hose.",
+   "pn": "The fireboat station dock at night, the boat lit, coiled hose.",
+   "map": [
+    300,
+    400
+   ]
+  },
+  "stpier": {
+   "n": "The St. Petersburg pier paddock",
+   "kind": "venue",
+   "roles": [],
+   "o": [
+    6,
+    20
+   ],
+   "p": "A pier paddock on Tampa Bay: canopies along a long pier, flat water, the city low behind.",
+   "map": [
+    380,
+    700
+   ],
+   "dim": 1
+  }
+ },
+ "ev": {
+  "casa": {
+   "storm": "Accordion shutters shut, palm fronds flying, green-grey light.",
+   "noche": "String lights over the carport table, a roasting box smoking in the yard.",
+   "flood": "A water line on the walls, furniture drying on the lawn."
+  },
+  "basin": {
+   "race": "Canopies, buoys, a crowd far off in the grandstand.",
+   "storm": "Whitecaps on the basin, green storm light."
+  },
+  "marina": {
+   "boatshow": "White tents, glossy hulls on stands, carpet on floating docks, flags without logos."
+  },
+  "tower": {
+   "raid": "The lobby taped off, file boxes, blue light on glass, no insignia."
+  },
+  "dock": {
+   "sandbar": "Dozens of boats anchored in waist-deep turquoise water, speakers on bows, nobody in focus."
+  }
+ },
+ "map": {
+  "h": 710,
+  "cols": [
+   0,
+   133,
+   267,
+   400
+  ],
+  "rows": [
+   150,
+   290,
+   430,
+   570
+  ],
+  "water": [
+   [
+    300,
+    300,
+    400,
+    710
+   ]
+  ],
+  "land": []
+ },
+ "acts": [
+  {
+   "id": "mia_a_service",
+   "at": "bay7",
+   "label": "Service the ski with Rory",
+   "slot": [
+    "a"
+   ],
+   "cost": 350,
+   "en": -15,
+   "xp": {
+    "wrench": 15
+   }
+  },
+  {
+   "id": "mia_a_train",
+   "at": "bay7",
+   "label": "Train",
+   "slot": [
+    "m"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "fit": 15
+   }
+  },
+  {
+   "id": "mia_a_eat",
+   "at": "casa",
+   "label": "Eat at Chela's",
+   "slot": [
+    "e"
+   ],
+   "cost": 0,
+   "en": 15
+  },
+  {
+   "id": "mia_a_colada",
+   "at": "window",
+   "label": "Colada",
+   "slot": [
+    "m"
+   ],
+   "cost": 3,
+   "en": 10
+  },
+  {
+   "id": "mia_a_shift",
+   "at": "dock",
+   "label": "Rental-dock shift",
+   "slot": [
+    "a"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 5
+   }
+  },
+  {
+   "id": "mia_a_laps",
+   "at": "basin",
+   "label": "Permitted practice laps",
+   "slot": [
+    "m"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   }
+  },
+  {
+   "id": "mia_a_studio",
+   "at": "riveryard",
+   "label": "Studio session with Yoyi",
+   "slot": [
+    "a",
+    "n"
+   ],
+   "cost": 250,
+   "en": -15,
+   "xp": {
+    "flow": 15
+   }
+  },
+  {
+   "id": "mia_a_show",
+   "at": "floodgate",
+   "label": "A club show",
+   "slot": [
+    "n"
+   ],
+   "cost": 0,
+   "en": -15,
+   "xp": {
+    "flow": 10
+   }
+  }
+ ],
+ "press": {
+  "win": [
+   "Placeholder headline for {me}."
+  ],
+  "pod": [
+   "Placeholder headline for {me}."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "colada",
+   "corazón",
+   "dale",
+   "pastelitos"
+  ],
+  "check": true
+ }
+}

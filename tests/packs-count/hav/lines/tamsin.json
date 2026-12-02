@@ -1,0 +1,337 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "tamsin_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tamsin_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tamsin_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tamsin_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Next year at Copper Cove.",
+   "card": {
+    "pic": "coppercove",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hav_bag",
+   "leg": "R9",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "channel",
+   "title": "The bag run",
+   "scene": [
+    {
+     "bg": "channel",
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ],
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: The channel under the gold-lit bridge at night, the freestyle stage on its barge, Teo at the rail",
+     "cap": "Placeholder: the bag, during the show."
+    },
+    {
+     "bg": "channel",
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ],
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: The channel under the gold-lit bridge at night, the freestyle stage on its barge, Teo at the rail",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "channel",
+     "who": [
+      [
+       "tamsin",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: The channel under the gold-lit bridge at night, the freestyle stage on its barge, Teo at the rail",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "channel",
+     "who": [
+      [
+       "teo",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: The channel under the gold-lit bridge at night, the freestyle stage on its barge, Teo at the rail",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Run it",
+     "fx": {
+      "run": "hav_r_bag"
+     }
+    },
+    {
+     "t": "Walk away",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "tamsin_lights",
+   "in": "hav_bag",
+   "when": {
+    "t": 60
+   },
+   "scene": [
+    {
+     "bg": "channel",
+     "who": [
+      [
+       "tamsin",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Tamsin at the lighting desk by the stage, a hand on the master switch",
+     "cap": "Placeholder: say when."
+    },
+    {
+     "bg": "channel",
+     "who": [
+      [
+       "tamsin",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Tamsin at the lighting desk by the stage, a hand on the master switch",
+     "cap": "Placeholder: the scene goes on."
+    }
+   ]
+  }
+ ]
+}

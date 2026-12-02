@@ -1,0 +1,70 @@
+{
+  "gate": {
+    "n": "Airport gate",
+    "p": "An airport gate in hard morning light: floor-to-ceiling glass, a parked airliner with plain white livery on the apron, rows of empty grey seats, one race helmet bag on a seat by the window.",
+    "pn": "An airport gate at night: sodium apron lights through the glass, the airliner's wing reflecting them, a cleaning cart left by the seats, a departures screen glowing far off and out of focus."
+  },
+  "plane": {
+    "n": "Plane window",
+    "p": "Looking out of an airliner window in daylight: the wing over a white floor of cloud, deep blue sea showing through a gap far below.",
+    "pn": "Looking out of an airliner window at night: the wing tip light blinking red, a coastal city's grid of amber lights far below."
+  },
+  "crewmotel": {
+    "n": "Crew motel",
+    "p": "A roadside two-storey motel room seen from its open door by day: a box air conditioner in the window, a wetsuit drying over the shower rail, a gear bag open on worn carpet, plain covers on two narrow beds at the edge of frame.",
+    "pn": "The same motel room at night, lit only by the parking lot's sodium light through half-closed blinds, a phone charging on the nightstand, a race helmet on the chair."
+  },
+  "teamhotel": {
+    "n": "Team hotel",
+    "p": "A business hotel lobby by day: polished marble floor, a wide revolving door, a folded race canopy and a stack of kit bags by a luggage cart, glass doors onto a hot bright street.",
+    "pn": "The same hotel lobby at night: the lobby bar in low amber light, empty lounge chairs, a riders' kit bag waiting by the lift doors."
+  },
+  "niceplace": {
+    "n": "The nice place",
+    "p": "A suite's private balcony over calm blue water by day: two cane chairs, linen curtains lifting in the breeze, a bowl of fruit on a small table, boats far out.",
+    "pn": "The same balcony at night: the water black below with scattered boat lights, two glasses on the rail, the curtains lit warm from the room behind."
+  },
+  "hallway": {
+    "n": "Hotel hallway",
+    "p": "A long hotel hallway by day: patterned carpet, plain doors with no readable numbers, a room-service tray on the floor outside one door.",
+    "pn": "The same hotel hallway at one in the morning: the lights dimmed, a green exit glow at the far end, one door ajar with warm light spilling across the carpet."
+  },
+  "hauler": {
+    "n": "Race hauler",
+    "p": "Inside a race hauler's trailer by day: tool walls with every wrench in its place, a sit-down race ski on its stand, a fold-down bench, a coffee maker, a cooler, plain stickers with no logos, the ramp open to a sunny paddock.",
+    "pn": "Inside the race hauler at night: the dome light on over the ski on its stand, rain streaking the small side window, the tool walls in shadow.",
+    "v": {
+      "storm": "Inside the race hauler in a storm: the ramp down and water sheeting off it, lightning over a paddock of flattened canopies, the ski strapped to its stand, the dome light swinging."
+    }
+  },
+  "box": {
+    "n": "Container workshop",
+    "p": "A plain steel shipping container at the edge of a race paddock by day, both doors swung wide as a workshop: a tarp awning off one side, a sit-down race ski on its stand inside, a workbench of tools, a cot folded against the wall, a cooler, a box fan.",
+    "pn": "The container workshop at night: a work lamp hanging from the roof inside, the cot unfolded, moths circling the lamp, the paddock dark beyond the open doors.",
+    "v": {
+      "storm": "The container workshop in a storm: rain drumming on the steel roof, water sheeting off the tarp awning, lightning over the paddock's canopies, the ski on its stand under the swinging work lamp."
+    }
+  },
+  "truckcab": {
+    "n": "Truck cab",
+    "p": "From the passenger seat of a pickup truck towing a race trailer by day: a dusty dashboard, a long straight highway ahead, flat country with palms or desert through the windscreen.",
+    "pn": "The same truck cab at night: the dashboard glow, headlights on a white line, a gas station's bright canopy coming up ahead with no signs."
+  },
+  "meeting": {
+    "n": "Riders' meeting tent",
+    "p": "A white event tent by day: plastic chairs in uneven rows, a whiteboard with a hand-drawn course of buoys and arrows and no readable words, a standing fan, the sea bright through the open side."
+  },
+  "techbay": {
+    "n": "Tech bay",
+    "p": "A covered scrutineering bay by day: a sit-down race ski on a stand with its hood off, a clipboard on the seat, a sound meter on a tripod, plain blank inspection tags on a hook."
+  },
+  "pontoon": {
+    "n": "Start pontoon",
+    "p": "Point of view from a race ski on the start pontoon by day: bare handlebars low in frame, eleven empty race skis along the line to either side, no riders and no faces, the first turn buoy small and far ahead on bright water."
+  },
+  "medtent": {
+    "n": "Med tent",
+    "p": "Inside a white medical tent at a race venue by day: a folding cot, an ice chest, a pressure cuff on a hook, a stack of towels, the race water bright through the open flap.",
+    "pn": "The medical tent at night: work lights on stands, the cot empty, the paddock quiet and dark through the open flap."
+  }
+}

@@ -1,7 +1,29 @@
 //<core>
-// Course units: 260 units a second is a flat-out 84 mph.
+// Course units: 260 units a second (VMAX) reads 79.8 mph, the Sea-Doo 325 flat out with no parts on it.
 const DS=16, VMAX=260, MPH=79.8/VMAX, TAU=6.283185307, FRONT=10, BACK=6;
 const A0=150, TURN_MAX=1.6, GRIP=360, KLAT=12, ALIGN=1.4, IDLE=14, BRAKE=60, BRAKE_A=90, TRAIL_DT=.07, TRAIL_LIFE=2.4;
+// How far outside a turn buoy's centre a rival aims (see aiDrive). It binds where the buoy stands inside the lane or close
+// to its edge: in a corner tighter than the lane is wide (Daytona's slalom, Stormhead, Red Rock, Bayou, Pattaya, Havasu)
+// and lightly at a few corners elsewhere. Chosen on the 264-race sim set: 48 and 60 still left Daytona's rivals touching
+// a slalom buoy 0.8 to 2.8 times a race; 66 keeps every course under 0.5 with the fewest off-course episodes.
+const AI_BUOY_GAP=66;
+// The slowing a rival plans its corners with (see planThr). BRAKE is more than a ski off the throttle sheds before a
+// corner: coasting, a ski loses 27 to 50 units a second each second from 120 to 180 units a second. Planning with 40
+// makes a rival roll off earlier, so it does not arrive hot and wash out wide; it costs the winner about 2.3 s a race.
+// It is the knob to turn toward BRAKE if Pro feels too easy. The player's throttle aid still plans with BRAKE.
+const AI_BRAKE=40;
+// What contact between two skis costs (see collide). A touch closing slower than CONTACT_RUB units a second (about 6 mph)
+// is a rub and costs nothing. A harder one costs the ski that ran into the other CONTACT_TAKE of the speed it carried in,
+// never more than CONTACT_MAX of its speed, once in CONTACT_HOLD seconds. These are first guesses, to be tuned once
+// contact has been felt on a phone.
+const CONTACT_RUB=20, CONTACT_TAKE=.5, CONTACT_MAX=.3, CONTACT_HOLD=.4;
+// A turn buoy left on the wrong side, with the ski passing between it and the inside of the turn, is a missed buoy (see
+// flowStep). In a race it costs all the flow and holds the engine to MISS_LIM of its power for MISS_HOLD seconds, a little
+// harder than the hold for running off course. It is set so that a cut is slower than going round: with a 1.5 s hold at
+// half power, cutting Daytona's slalom from the rivals' line still gained up to 1.8 s a race; with 2 s at .45 every cut
+// measured loses at least 1 s. IJSBA closed course penalises a missed buoy at the flag instead; which to use, and how
+// hard, is Dustin's call.
+const MISS_HOLD=2, MISS_LIM=.45;
 // the water has height: GRAV pulls a ski that has left it back down, and a hop smaller than HOP is not worth calling one
 const GRAV=150, HOP=24, KICK=10, WAKE_T=1.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -28,6 +50,44 @@ const RACERS=[
   {name:'Chris',full:'Chris Macclugage',num:46,launch:1.02,corner:1.01,chopR:1.05,hull:'#c98a3e',trim:'#fcfdfb'},
   {name:'Dustin',full:'Dustin Charrier',num:40,launch:1.05,corner:1.05,chopR:1.06,hull:'#1f5fd6',trim:'#ffc62a'}];
 for(const r of RACERS) if(!r.full) r.full=r.name;
+//<R1 riders>
+// The pro tour's field of twelve (docs/tour/tech.md 3.1): the ten above, the player in Dustin's slot (ri 9), and two invented
+// rivals appended after them. Their ratings are placeholders that each sum to 3.16, the roster's ceiling (GDD 6.2). craft is
+// the machine each rides in a pro field; team shows on the results. aggr is how hard each dives for the inside of a turn
+// when the player is alongside (see aiDrive). fear is Nico's: in a moto whose chop is at least fear.chop his turning drops
+// by fear.turn (counted as form, inside the cap) and his rough-water rating becomes fear.chopR.
+// Camille rides the Sea-Doo 325 (craft 0), not the 350 tech.md 3.1 first gave her: on the 350's twitchy hull (stab .8) her
+// rough-water rating was wasted and she averaged 4.1 at pace 1 in `sim --pro`, outside the top four GDD 6.1 asks for; on
+// the 325 she averages 3.5, level with Vanjae, whose ratings sum to the same 3.16.
+// Free play never uses ri 10 or 11: every free-play path loops over RACERS, and RIDERS[ri] is the same object as RACERS[ri]
+// for ri 0 to 9, so free play races exactly as before.
+const RIVALS=[
+  {name:'Camille',full:'Camille Roux',num:11,launch:1.00,corner:1.04,chopR:1.12,hull:'#c9ced6',trim:'#0e4d64',craft:0,team:'Northwake',aggr:.3},
+  {name:'Nico',full:'Nico Altamar',num:7,launch:1.14,corner:1.06,chopR:.96,hull:'#c8102e',trim:'#eef1f4',craft:2,team:'Altamar Racing',aggr:.75,
+   fear:{chop:.6,turn:-.02,chopR:.92}}];
+const RIDERS=RACERS.concat(RIVALS);
+const RIDER_ID=['vanjae','vaylon','deven','garrett','tory','andre','jj','gj','chris','dustin','camille','nico'];
+const RIDER_REAL=[1,1,1,1,1,1,1,1,1,1,0,0];
+// The third grid row of a twelve-rider field, four path points behind BACK.
+const BACK2=2;
+// A landing that takes more than HARD_LAND units a second off a ski is a hard landing (W.ev 'land', read by tele.js as a
+// possible crash). The most a landing can take is 14% of the speed. Measured with `sim --pro --crash` (Dec 1 2026): the
+// median landing takes 6, one in a hundred 31; about one landing in a thousand takes more than 35, none at all at paces 0
+// and .5, and at pace 1 about two a moto across the field of twelve, nearly all at Toba and Daytona.
+const HARD_LAND=35;
+// Story form on a ski, capped at FORM_CAP summed across top, turn and launch: past it all three are scaled down together
+// (tech.md 0.2). mode 'axis' caps each axis on its own instead (rules.capMode).
+const FORM_CAP=.02;
+function capForm(f,mode){
+  const o={top:+(f&&f.top)||0,turn:+(f&&f.turn)||0,launch:+(f&&f.launch)||0};
+  if(mode==='axis'){for(const k in o) o[k]=clamp(o[k],-FORM_CAP,FORM_CAP); return o;}
+  const sum=Math.abs(o.top)+Math.abs(o.turn)+Math.abs(o.launch);
+  if(sum>FORM_CAP) for(const k in o) o[k]*=FORM_CAP/sum;
+  return o;
+}
+// A per-rider option given either by ri or by id ('nico').
+function byRider(m,ri){return m?(m[ri]!==undefined?m[ri]:m[RIDER_ID[ri]]):undefined;}
+//</R1 riders>
 const CRAFTS=[
   {name:'Sea-Doo 325',top:1.00,acc:1.07,turn:1.06,stab:.97,sh:{L:21,S:18,B:7.7,bow:13,seat:14,deck:0,mark:1}},
   {name:'Sea-Doo 350',top:1.04,acc:1.12,turn:.93,stab:.8,sh:{L:22.5,S:18,B:7.8,bow:11,seat:13,deck:0,mark:2}},
@@ -46,10 +106,17 @@ const PARTS=[
   {name:'Intake grate',note:'Keeps the pump fed in rough water',fx:[0,0,1,0,4],cost:[400,900,1700]},
   {name:'Handling kit',note:'Sponsons, ride plate and bars',fx:[0,0,0,2.5,2],cost:[600,1400,2600]}];
 // Setup costs nothing and every setting is a trade. Five positions, -2 to 2; fx is what one step toward the right-hand end does.
+// The right setup depends on the water: the launch end of the pitch pays on the hairpin courses and the top-speed end on the
+// open ones; trim toward rough water pays in a chop and costs on flat water.
 const TUNE=[
-  {name:'Impeller pitch',lo:'Launch',hi:'Top speed',fx:[.6,-1,-2.5,0,0]},
+  {name:'Impeller pitch',lo:'Launch',hi:'Top speed',fx:[.4,-2.5,-4,0,0]},
   {name:'Sponson depth',lo:'Top speed',hi:'Turning',fx:[-.4,0,0,1.6,0]},
-  {name:'Trim',lo:'Top speed',hi:'Rough water',fx:[-.4,0,0,0,3.5]}];
+  {name:'Trim',lo:'Top speed',hi:'Rough water',fx:[-.3,0,0,0,6]}];
+// Trim toward rough water also settles the hull. Each step toward that end raises what it takes for a wave top to throw the
+// ski off the water by CALM, and softens the speed lost on landing by the square of that; each step toward top speed does the
+// opposite. Only the player's ski has a setup, so rivals and patrols keep calm 1 and ride as before. CALM is a dial: .015
+// splits the courses about evenly between the two ends, .025 or more makes rough trim win on most of them.
+const CALM=.015;
 const WEAR=['Engine','Supercharger','Pump'], BARE=.95;
 // what a build is worth: a ski with no parts is a little down on today's race pace, a full one well up on it
 function garageMod(levels,setup,wear){
@@ -61,18 +128,34 @@ function garageMod(levels,setup,wear){
     const d=c=>c<60?(60-c)/60*.06:0;
     m[0]*=1-d(wear[0]); m[1]*=1-d(wear[1]); m[2]*=1-1.5*d(wear[2]); m[4]*=1-d(wear[2]);
   }
-  return {top:m[0],acc:m[1],launch:m[2],turn:m[3],stab:m[4]};
+  return {top:m[0],acc:m[1],launch:m[2],turn:m[3],stab:m[4],calm:1+CALM*(setup?setup[2]||0:0)};
 }
-const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1};
+const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1,calm:1};
 
 // Rival pace runs from 0 to 1. The named levels are points on that scale; Auto moves along it after every race.
 const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.78},{name:'Pro',pace:1}];
 // top: straight-line speed. skill: how hard they corner. line: how far they cut to the inside of a turn.
 // ease: how much a rival well ahead of the player backs off. push: how much one behind is spurred on.
+// A rival never has more engine than the same machine would give the player at full flow. Up to about pace .69 it has
+// less than the bare machine; from there to Hard it has the same; over the last stretch to Pro it gains FLOW_TOP, what
+// five buoys of flow give the player (1.5% each, see stepSki), so a Pro rival rides as if it never dropped its flow. What
+// makes Pro harder than that is cornering: PRO_SKILL (how hard they plan their corners) and PRO_GRIP (how much more grip
+// than you), both reached at Pro. They are first guesses, to be set once Dustin has played a few Pro races on his phone.
+// Measured on Dec 1 2026 with a strong synthetic player at Pro on the same Stock-class machine, 20 races: grip .07 with
+// skill .09 gives 2 wins and 15 podiums; grip .04 with skill .15 gives 5 wins and 16; grip .02 with skill .12 gives 6
+// wins and 16. Both of the others are easier, so a harder Pro needs more of one or both.
+const FLOW_TOP=.075, PRO_SKILL=.09, PRO_GRIP=.07;
 function rivalSpec(p){
   p=clamp(p,0,1);
   const x=Math.max(0,p-.78)/.22;                                  // the last stretch of the scale, up to Pro, climbs more steeply
-  return {top:.9+.144*p+.045*x,skill:.82+.304*p+.09*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+.07*x};   // grip: at the very top of the scale they also find a little more of it than you have
+  return {top:Math.min(1,.9+.144*p)+FLOW_TOP*x,skill:.82+.304*p+PRO_SKILL*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+PRO_GRIP*x};
+}
+// The patrol skis in a run from the law keep the rivals' old scale, which has a little more engine than the player's
+// machine from about pace .69 up. The chase was tuned on it (tools/chase.mjs), so it stays as it was.
+function patrolSpec(p){
+  p=clamp(p,0,1);
+  const x=Math.max(0,p-.78)/.22;
+  return {top:.9+.144*p+.045*x,skill:.82+.304*p+.09*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+.07*x};
 }
 const SITES=[
   // A closed course in the IJSBA mould: a long run to a wide first turn, then hairpins and two buoy slaloms too wide to straight-line.
@@ -120,7 +203,10 @@ const SITES=[
      [2220,1250],[2420,1600,.9],[2180,1950,.9],[2360,2280],[2120,2540],[1720,2470],[1380,2250],[1040,2470],[760,2520]],
    land:[],zones:[],marks:[{t:'startboat',f:.012}]},
   // An alpine lake: granite islands under pines, a gap between two of them, and snow on the peaks all round. Wind chop off the glacier.
-  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,
+  // Run in reverse, the line moves 5% of a lap on, off the corner at the first control point, so the field runs about 260 m
+  // to the first corner that needs a lift (start, read by buildCourse). Forward keeps its line: no start point gives that
+  // lap a real first turn.
+  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,start:[0,.05],
    ctrl:[[700,3600],[680,2900],[760,2200],[1000,1600,.8],[860,1100,.8],[1100,560],[1700,400],[2200,700],[2350,1250],[2900,1450],[3300,1900],[3150,2500],[2600,2600,.85],[2200,2950,.85],[2500,3450],[2150,3950],[1500,4050],[1000,3900]],
    land:[[1650,1250,170,1],[1530,1420,110,0],[2700,2050,140,1],[1650,2750,190,1],[1480,2900,120,0],[1750,3350,130,1]],
    zones:[[3300,1900,320,.5]],marks:[{t:'startboat',f:.012}]},
@@ -130,7 +216,9 @@ const SITES=[
    land:[[1700,1300,180,1],[1550,1470,120,0],[2750,2450,170,1],[1600,3300,200,1],[1450,3480,130,0]],
    zones:[[3500,2200,300,.35]],marks:[{t:'huts',x:3050,y:3500},{t:'startboat',f:.012}],boats:[[.45,.6,1]]},
   // A city river loop: stone quays and parkland, a skyline on every side, and two steel bridges to run under.
-  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,
+  // In reverse the line moves 5.4% of a lap on, off the corner at the first control point, for about 210 m to the first
+  // corner that needs a lift. Forward stays where it is, because the city's runs on this river go forward.
+  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,start:[0,.054],
    ctrl:[[650,3300],[640,2600],[520,2000],[800,1450],[640,950],[1000,450],[1700,380],[2200,700],[2250,1250,.85],[2700,1550,.85],[3250,1400],[3550,1850],[3300,2400],[2750,2500],[2450,2950],[2700,3450],[2250,3900],[1500,3850],[1050,3650]],
    land:[],marks:[{t:'bridge',f:.36,steel:true},{t:'bridge',f:.83,steel:true}]},
   // After the real Jet Around Cayman: one lap of Grand Cayman, clockwise, from Seven Mile Public Beach heading north. Calm in
@@ -191,8 +279,9 @@ function buildCourse(site,rev){
     for(let q=-14;q<=14&&peak;q++) if(q&&Math.abs(ks[(j+q+N)%N])>=a&&(Math.abs(ks[(j+q+N)%N])>a||q<0)) peak=false;
     if(!peak) continue;
     const p=path[j], right=ks[j]>0, sg=right?1:-1, d=Math.min(p.w+8,.8/a);
-    turns.push({idx:j,right,k:a,x:p.x-p.ty*sg*d,y:p.y+p.tx*sg*d,wob:0});
-    for(let q=-9;q<=9;q++) path[(j+q+N)%N].c=sg;
+    turns.push({idx:j,right,k:a,d,x:p.x-p.ty*sg*d,y:p.y+p.tx*sg*d,wob:0});
+    // the points round a turn know which way it goes (c) and how far from the centre line its buoy stands (bd)
+    for(let q=-9;q<=9;q++){const r=path[(j+q+N)%N]; r.c=sg; r.bd=d;}
   }
 
   // terrain: every land mass is a cluster of round blobs, and none of it may reach into the lane
@@ -268,15 +357,28 @@ function buildCourse(site,rev){
     for(let y=y0;y<=y1;y+=90){wall(x0-60,y); wall(x1+60,y);}
     site.bowlBox=[x0,y0,x1,y1];
   }
+  // The start line can sit anywhere on the lap: a site's start:[forward, reverse] is a fraction of the lap from the first
+  // control point. The path and its turns are turned round so that index 0 is the line. This comes after all the land is
+  // placed, on the unturned path, so the scenery and the banks stay exactly where they were.
+  const so=((Math.round(((site.start&&site.start[rev?1:0])||0)*N)%N)+N)%N;
+  if(so){
+    const r=path.slice(so).concat(path.slice(0,so)); path.length=0; for(const p of r) path.push(p);
+    for(const t of turns) t.idx=(t.idx-so+N)%N;
+    turns.sort((a,b)=>a.idx-b.idx);                                     // gridUp finds the first buoy ahead of the grid by this order
+  }
   const marks=(site.marks||[]).map(m=>{
     if(m.f==null) return Object.assign({idx:-1,h:0,w:0},m);
-    const idx=((Math.round((rev?1-m.f:m.f)*N)%N)+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
+    // Bridges and arches keep their place on the water. So does the start boat, unless the line has moved: then it goes
+    // beside the new grid. (Left where it was, it would lie far down the lap; moved on a reverse course whose line has not
+    // moved, such as the lagoon's night runs, it would come within a few feet of an island.)
+    const idx=m.t==='startboat'&&so?Math.round(m.f*N)%N:((Math.round((rev?1-m.f:m.f)*N)-so)%N+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
     if(m.t==='bridge'||m.t==='arch') for(const sd of [-1,1]) land.push({x:p.x-p.ty*sd*(p.w+34),y:p.y+p.tx*sd*(p.w+34),r:20,top:0,obj:true});
     return o;
   });
   // checkpoints: the point on the course nearest each named place
   const cps=(site.cps||[]).map(c=>{let bi=0,bd=1e18; for(let j=0;j<N;j++){const d=(path[j].x-c[0])**2+(path[j].y-c[1])**2; if(d<bd){bd=d; bi=j;}} return {idx:bi,name:c[2]};});
   if(rev) cps.reverse();
+  if(so) cps.sort((a,b)=>a.idx-b.idx);                                  // they are met in lap order from the moved line
   return {path,N,L,turns,land,marks,cps,zones:site.zones||[]};
 }
 
@@ -304,21 +406,25 @@ function makeWorld(site,rev){
 }
 
 function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
-  const r=RACERS[ri], c=CRAFTS[ci]; md=md||NOMOD;
+  const r=RIDERS[ri], c=CRAFTS[ci]; md=md||NOMOD;
   return {name:r.name,full:r.full,num:r.num,craft:c.name,hull:r.hull,trim:r.trim,sh:c.sh,ri,me,ai:!me,
     x:p.x-p.ty*grid,y:p.y+p.tx*grid,h:p.h,vx:0,vy:0,v:0,steer:0,thr:0,brk:0,slip:0,rough:0,lean:0,rpm:1800,
     z:0,vz:0,hw:null,hv0:0,air:0,kick:0,land:0,crook:0,lands:0,soft:0,wakeR:0,wakeCd:0,hops:0,
-    top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,
+    top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,calm:md.calm||1,
+    // room: how far the pack effect (band) may lift a rival's top end, so that on a straight it is never faster than the
+    // player at full flow on the same machine. At Pro it is 0, and a rival behind catches up only by cornering harder.
+    room:me?9:Math.max(0,(1+FLOW_TOP)/lv.top-1),
     skill:me?1:lv.skill,ease:me?0:lv.ease,push:me?0:lv.push,line:me?0:lv.line,band:0,flow:0,lim:1,
     hold:me?.1:.12+Math.max(0,1.16-r.launch)*.8+Math.max(0,1-lv.skill)*.3,seed:ri*1.7,
-    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,beach:0,tn:0,tl:0,clean:true,
+    idx,lap:0,off:grid,out:0,wrong:0,stuck:0,resc:0,fin:null,bump:0,hc:0,beach:0,tn:0,tl:0,clean:true,ta:null,miss:0,
     laneNow:grid,laneT,dodge:0,bobble:0,sec:-1,trail:[],trailT:0};
 }
 
 // line the field up just past the start line: five on the front row with the player, five behind
 // order: optional, the riders in the order they finished the last moto; the grid is then lined up in that order,
 // the front row first. Without it the player starts on the front row and the rest fill in round them.
-function gridUp(W,pr,pc,pace,pm,rm,order){
+function gridUp(W,pr,pc,pace,pm,rm,order,o){
+  if(o) return gridPro(W,pr,pc,pace,pm,rm,order,o);
   const sw=W.path[FRONT].w, k=Math.min(1,(sw-38)/147), front=[-112,56,0,112], back=[-112,-56,0,56,112], lm=W.site.lane-70, lv=rivalSpec(pace);
   let n=0;
   W.skis=[]; W.t=0; W.go=false;
@@ -341,19 +447,56 @@ function gridUp(W,pr,pc,pace,pm,rm,order){
   for(const s of W.skis) s.tn=first;
   return W.pl;
 }
+//<R1 grid>
+// gridUp with its ninth argument, o={field, grid12, form, fear, aggr, capMode}: the pro tour's field (tech.md 3.1).
+// field: the riders by ri, the player included (all of RIDERS if left out). They line up three rows of four at FRONT, BACK
+// and BACK2, each row filled from the inside of turn 1 outward, in the order given by order, or with the player first and
+// the rest in the field's order. grid12:false with ten or fewer riders uses free play's ten slots instead.
+// A rival rides its own craft (RIVALS' craft); the roster keeps free play's. form ({ri or id: {top,turn,launch}}) scales a
+// rival's numbers under the summed cap; fear ({ri or id: false}) cancels a rider's fear, which otherwise applies when the
+// moto's chop reaches it and counts inside the cap. aggr ({ri or id: n}) overrides a rider's own aggr.
+function gridPro(W,pr,pc,pace,pm,rm,order,o){
+  const sw=W.path[FRONT].w, k=Math.min(1,(sw-38)/147), lm=W.site.lane-70, lv=rivalSpec(pace);
+  const field=o.field||RIDERS.map((r,i)=>i), seq=order||[pr].concat(field.filter(i=>i!==pr));
+  const first=Math.max(0,W.turns.findIndex(t=>t.idx>FRONT)), t1=W.turns[first], sg=t1&&!t1.right?-1:1;
+  let slots;
+  if(o.grid12===false&&seq.length<=10) slots=[[FRONT,-56],[FRONT,0],[FRONT,56],[FRONT,-112],[FRONT,112],[BACK,-56],[BACK,0],[BACK,56],[BACK,-112],[BACK,112]];
+  else{slots=[]; for(const row of [FRONT,BACK,BACK2]) for(const x of [84,28,-28,-84]) slots.push([row,x*sg]);}
+  W.skis=[]; W.t=0; W.go=false;
+  seq.forEach((i,n)=>{
+    const q=slots[Math.min(n,slots.length-1)], me=i===pr, r=RIDERS[i];
+    const ci=me?pc:r.craft!=null?r.craft:(i*2+1)%CRAFTS.length;
+    const s=makeSki(i,ci,me,W.path[q[0]],q[1]*k,me?0:(hash(i,7,3)*2-1)*lm,q[0],lv,me?pm:rm);
+    if(!me){
+      // fear follows the chop: it is form for this moto, inside the cap, and swaps the rider's rough-water rating
+      const fe=r.fear&&W.env.chop>=r.fear.chop&&byRider(o.fear,i)!==false, f=Object.assign({top:0,turn:0,launch:0},byRider(o.form,i));
+      if(fe){f.turn=(+f.turn||0)+r.fear.turn; s.stab*=r.fear.chopR/r.chopR; s.fear=true;}
+      const c=capForm(f,o.capMode);
+      s.top*=1+c.top; s.turn*=1+c.turn; s.launch*=1+c.launch; s.form=c;
+      const ag=byRider(o.aggr,i); if(ag!=null||r.aggr) s.aggr=ag!=null?+ag:r.aggr;
+    }
+    if(r.team) s.team=r.team;
+    W.skis.push(s); if(me) W.pl=s;
+  });
+  for(const t of W.turns) t.wob=0;
+  for(const s of W.skis) s.tn=first;
+  return W.pl;
+}
+//</R1 grid>
 
 // ---------- runs from the law ----------
 // The player alone on the line with a load to carry, or just the law to lose. Patrol skis come off the bank behind at
 // intervals and hunt (see aiDrive). n: how many. pace: as for rivals. cm: the machine they ride.
-const PATROL={full:'Harbor Patrol',hull:'#16294d',trim:'#fcfdfb'};
+const PATROL={full:'Marine patrol',hull:'#16294d',trim:'#fcfdfb'};
 const CHASE_R=100, CHASE_FILL=11, CHASE_DRAIN=6, CHASE_HIT=11, CHASE_CARGO=6, CHASE_LOST=620, CHASE_TOUCH=42, CHASE_KNOCK=.82, CHASE_COOL=2.2, CHASE_BAND=.2;
 function runGrid(W,pr,pc,pm,n,pace,cm){
-  const lv=rivalSpec(pace), k=Math.min(1,(W.path[FRONT].w-38)/147);
+  const lv=patrolSpec(pace), k=Math.min(1,(W.path[FRONT].w-38)/147);
   W.skis=[]; W.t=0; W.go=false;
   W.pl=makeSki(pr,pc,true,W.path[FRONT],0,0,FRONT,lv,pm); W.skis.push(W.pl);
   for(let i=0;i<n;i++){
     const ri=(pr+1+i)%RACERS.length, s=makeSki(ri,(ri*2+1)%CRAFTS.length,false,W.path[BACK],(i%2?56:-56)*k*(1+(i>>1)*.8),0,BACK,lv,cm);
-    Object.assign(s,PATROL,{name:'Patrol '+(i+1),num:i+1,hunt:true,cop:true,hit:0,hold:2.5+3.5*i,cool:0,push:.02+.06*pace,ease:.3,line:.3});
+    // room 9: a patrol ski's pack effect (up to CHASE_BAND) lifts its speed without the rivals' cap
+    Object.assign(s,PATROL,{name:'Patrol '+(i+1),num:i+1,hunt:true,cop:true,room:9,hit:0,hold:2.5+3.5*i,cool:0,push:.02+.06*pace,ease:.3,line:.3});
     W.skis.push(s);
   }
   W.run={bust:0,cargo:100,near:0,dist:1e9,ah:0,sd:0,clear:0,hits:0,lands:W.pl.lands,last:2.5+3.5*Math.max(0,n-1)};
@@ -367,23 +510,143 @@ function runGrid(W,pr,pc,pm,n,pace,cm){
 // A ram or a crooked landing also knocks the cargo about. clear counts the seconds since the last patrol ski was in sight.
 function chaseStep(W,dt){
   const R=W.run, P=W.pl; let near=0, d1=1e9;
+  if(R.pro) R.lit=false;                                  //<R5/> the spotlight is found again every step
   for(const s of W.skis){
     if(!s.cop) continue;
+    if(R.pro&&patrolPro(W,s,dt)) continue;                //<R5/> a shaken patrol is out of the hunt
     const d=Math.hypot(s.x-P.x,s.y-P.y);
     // where the nearest one is from the saddle: ah ahead (negative is behind), sd to the right
     if(d<d1){d1=d; const ch=Math.cos(P.h), sh=Math.sin(P.h); R.ah=(s.x-P.x)*ch+(s.y-P.y)*sh; R.sd=-(s.x-P.x)*sh+(s.y-P.y)*ch;}
-    if(d<CHASE_R&&s.hold<=0) near++;
+    if(d<(s.boat?BOAT_NEAR:CHASE_R)&&s.hold<=0) near++;   //<R5/> the boat reaches further
     // a patrol ski that gets hull to hull rams the player: it knocks speed off them and the load about, then drops back to come again
-    if(d<CHASE_TOUCH&&s.hold<=0&&s.cool<=0&&!s.hit){
+    if(d<(s.boat?BOAT_TOUCH:CHASE_TOUCH)&&s.hold<=0&&s.cool<=0&&!s.hit){   //<R5/> and is wider
       s.hit=1; s.cool=CHASE_COOL; R.hits++; R.bust=Math.min(100,R.bust+CHASE_HIT); R.cargo=Math.max(0,R.cargo-CHASE_CARGO);
       P.vx*=CHASE_KNOCK; P.vy*=CHASE_KNOCK; P.bump=Math.max(P.bump,.3);
-    }else if(d>70) s.hit=0;
+    }else if(d>(s.boat?BOAT_TOUCH+28:70)) s.hit=0;
   }
   if(P.lands!==R.lands){R.lands=P.lands; if(P.land>18&&P.crook>.7) R.cargo=Math.max(0,R.cargo-5);}
   const slow=1-Math.min(1,P.v/(P.top*.8));
-  R.bust=clamp(R.bust+(near?CHASE_FILL*(1+.5*(near-1))*(.15+2.2*slow):-CHASE_DRAIN)*dt,0,100);
-  R.near=near; R.dist=d1; R.clear=d1>CHASE_LOST&&W.t>R.last+2?R.clear+dt:0;
+  //<R5 cone and cap>
+  // In the boat's spotlight the gauge fills CONE_FILL times as fast and drains at CONE_DRAIN of the usual rate.
+  // A run with a cap (the prologue) never fills past it. Neither is reached unless runPro set the run up.
+  let rate=near?CHASE_FILL*(1+.5*(near-1))*(.15+2.2*slow):-CHASE_DRAIN;
+  if(R.lit){rate*=near?CONE_FILL:CONE_DRAIN; R.seen+=dt;}
+  R.bust=clamp(R.bust+rate*dt,0,100);
+  if(R.cap) R.bust=Math.min(R.bust,R.cap);
+  //</R5 cone and cap>
+  //<R5 sitting>
+  // Standing still or crawling never loses them. clear only counts while the player is riding at CHASE_GO of their top
+  // speed or better, and a player below CHASE_SIT of it for a second is sitting: the patrols come round for them (aiDrive).
+  const pv=P.v/P.top;
+  R.slowT=W.go&&pv<CHASE_SIT?(R.slowT||0)+dt:0; R.sit=R.slowT>1;
+  R.near=near; R.dist=d1; R.clear=d1>CHASE_LOST&&W.t>R.last+2?(pv>=CHASE_GO?R.clear+dt:R.clear):0;
+  //</R5 sitting>
 }
+//<R5 sitting>
+const CHASE_GO=.55, CHASE_SIT=.45;
+// A patrol with the player sitting (W.run.sit). One that has gone past turns and comes back down the course the way it
+// came, on the player's side of the lane; once it is close, from either side, it steers straight at them and stops on
+// them, where the gauge fills at its fastest. True while it is doing so (simStep then does not count it as lost).
+function patrolBack(s,W,dt,lm){
+  const P=W.pl, N=W.N;
+  s.back=false;
+  if(!W.run.sit||s.gone||s.hold>0||s.fin!=null) {s.brk=0; return false;}
+  const dx=P.x-s.x, dy=P.y-s.y, d=Math.hypot(dx,dy), g=(P.lap*N+P.idx)-(s.lap*N+s.idx);
+  if(g>=-1&&d>=220){s.brk=0; return false;}
+  let wx=P.x, wy=P.y;
+  if(g<-5&&d>=220){const q=W.path[(s.idx-3+N)%N], o=clamp(P.off,-lm,lm); wx=q.x-q.ty*o; wy=q.y+q.tx*o;}
+  const tg=clamp(angDiff(Math.atan2(wy-s.y,wx-s.x),s.h)*2.6,-1,1);
+  s.steer=clamp(tg,s.steer0-9*dt,s.steer0+9*dt);
+  s.thr=d>170?(Math.abs(tg)>.8?.45:.8):d>64?.35:0; s.brk=d>64?0:1;
+  if(s.cool>0) s.thr=Math.min(s.thr,.3);
+  return s.back=true;
+}
+//</R5 sitting>
+
+//<R5 pro runs>
+// What the story's runs add (tech.md 3.7). None of it is reached unless runPro is called after runGrid, so the old runs
+// and tools/chase.mjs without flags come out exactly as before.
+// CHASE_SPIN: seconds a shaken patrol spins. CHASE_SHAKE: what a shake takes off the gauge. CHASE_HOP: the climb off a
+// wave top that throws a patrol, if it is within CHASE_LEAD of the player and has its bars turned more than CHASE_YAW
+// (it was led there: a patrol far behind does not throw itself off). CHASE_BANK: how square a hit on land has to be. CHASE_CUT: how many path points ahead
+// of the player the cut-off patrol aims.
+const CHASE_SPIN=3, CHASE_SHAKE=25, CHASE_HOP=HOP*1.4, CHASE_LEAD=260, CHASE_YAW=.25, CHASE_BANK=.4, CHASE_CUT=11;
+// The patrol boat: slower and far heavier on the helm than a ski, wide, and it reaches further. It waits BOAT_AT of the
+// way round the lap and gets under way once the player is within BOAT_WAKE path points of it, aiming BOAT_CUT ahead of them.
+// BOAT_ROOM: the most the chase may lift its top speed (a patrol ski's is not held), so a ski flat out leaves it behind.
+const BOAT_TOP=.85, BOAT_TURN=.6, BOAT_NEAR=125, BOAT_TOUCH=58, BOAT_BODY=46, BOAT_AT=.42, BOAT_WAKE=42, BOAT_CUT=16, BOAT_ROOM=0;
+// Its spotlight: how far it throws, half its width in radians, how fast it can be swung, and what it does to the gauge:
+// the fill is CONE_FILL times as fast, and in clear water the drain is only CONE_DRAIN of what it was.
+const CONE_R=420, CONE_A=.2, CONE_SWING=.8, CONE_FILL=1.3, CONE_DRAIN=.7;
+// o is the story's run: {cops, level, pace, cap, shake, cutoff, boat, hold}. Call it straight after runGrid.
+// A cap of 100 or more is no cap.
+function runPro(W,o){
+  const R=W.run, N=W.N, cops=W.skis.filter(s=>s.cop), late=Math.max(0,+o.hold||0);
+  Object.assign(R,{pro:true,cap:o.cap>0&&o.cap<100?+o.cap:0,shake:!!o.shake,shakes:0,clips:[],seen:0,lit:false});
+  // an ally's card or a bought edge: every patrol leaves the bank that much later
+  if(late){for(const s of cops) s.hold+=late; R.last+=late;}
+  // with two patrol skis the second works ahead of the player, on their line
+  if(o.cutoff&&cops.length>=2) cops[1].cut=CHASE_CUT;
+  const nb=clamp(o.boat|0,0,2), pace=o.pace==null?.3:+o.pace, lv=patrolSpec(pace), cm=garageMod(PARTS.map(()=>o.level|0),null,null);
+  for(let b=0;b<nb;b++){
+    const idx=Math.min(N-24,FRONT+Math.round(N*BOAT_AT*(b+1)/(nb>1?1.4:1))), ri=(W.pl.ri+1+cops.length+b)%RACERS.length;
+    const s=makeSki(ri,(ri*2+1)%CRAFTS.length,false,W.path[idx],0,0,idx,lv,cm);
+    Object.assign(s,PATROL,{name:'Patrol boat',num:7+b,hunt:true,cop:true,boat:true,room:BOAT_ROOM,hit:0,hold:1e6,wait:true,cool:0,push:.02+.06*pace,ease:.3,line:.3,
+      cut:BOAT_CUT,lamp:s.h+Math.PI,sh:Object.assign({},s.sh,{L:36,S:30,B:12.5})});
+    s.top*=BOAT_TOP; s.turn*=BOAT_TURN; s.tn=W.pl.tn;
+    W.skis.push(s);
+  }
+  for(const s of W.skis) if(s.cop){s.gone=false; s.spin=0; s.hp0=s.hops; s.pv=0;}
+  return R;
+}
+// Broken water for a patrol to be thrown off (tech.md 3.7): on the two flat courses a story run stands the water up at
+// one bend, where a hunting ski has its bars turned. [x, y, radius, how much taller], as a site's own zones.
+// runSite gives the course as a story run rides it; an ordinary race or an old run never sees it.
+const RUN_CHOP={lagoon:[[1018,1618,240,.7],[2678,2965,240,.8]],river:[[2886,1511,300,2.8]]};
+function runSite(site){const z=RUN_CHOP[site.id]; return z?Object.assign({},site,{zones:(site.zones||[]).concat(z)}):site;}
+// One patrol in a story run, each step, before chaseStep weighs it. True when it has been shaken and is out of the hunt.
+function patrolPro(W,s,dt){
+  const R=W.run, P=W.pl, N=W.N;
+  if(s.gone){
+    // spun out: no throttle and the stern coming round, for CHASE_SPIN seconds; after that it sits where it stopped
+    if(s.spin>0){s.spin-=dt; s.h+=s.spinD*2.6*Math.max(0,s.spin/CHASE_SPIN)*dt; s.steer=s.spinD;} else s.steer=0;
+    s.thr=0; s.brk=0;
+    return true;
+  }
+  const dx=P.x-s.x, dy=P.y-s.y, d=Math.hypot(dx,dy)||1;
+  if(s.boat){
+    const gap=(s.lap*N+s.idx)-(P.lap*N+P.idx);
+    if(s.wait&&W.go&&gap<BOAT_WAKE){s.wait=false; s.hold=0;}
+    // it works across to the player's line as they come up to it; once they are on it, it has had its one go at
+    // blocking and follows like any patrol, on a slower hull
+    if(gap<BOAT_CUT/2) s.cut=0;
+    // the spotlight swings toward the player no faster than CONE_SWING, so a quick move across its bow gets out of it
+    s.lamp+=clamp(angDiff(Math.atan2(dy,dx),s.lamp),-CONE_SWING*dt,CONE_SWING*dt);
+    if(W.go&&d<CONE_R&&Math.abs(angDiff(Math.atan2(dy,dx),s.lamp))<CONE_A) R.lit=true;
+    // a hull that size does not give way: the player is put outside it
+    if(d<BOAT_BODY&&s.hold<=0){const k=(BOAT_BODY-d)/d; P.x+=dx*k; P.y+=dy*k;}
+  }
+  if(R.shake&&W.go&&s.hold<=0){
+    const v=Math.hypot(s.vx,s.vy), fresh=s.bump>.3-1.5*dt;
+    let why=null;
+    // off a wave top too hard (skis only: the boat ploughs through)
+    if(s.hops!==s.hp0){s.hp0=s.hops; if(!s.boat&&s.vz>CHASE_HOP&&d<CHASE_LEAD&&Math.abs(s.steer)>CHASE_YAW) why='hop';}
+    // a turn buoy hit hard enough to jolt the hull (collide leaves the ski 24 units from it and sets bump)
+    if(!why&&fresh) for(const g of W.turns) if(Math.hypot(s.x-g.x,s.y-g.y)<24.5){why='buoy'; break;}
+    // land hit squarely: glance took half the square of the incidence off the speed, so the incidence is read back from the loss
+    if(!why&&fresh&&s.beach>.2-1.5*dt&&s.pv>1&&Math.sqrt(Math.max(0,2*(1-v/s.pv)))*Math.min(1,s.pv/200)>CHASE_BANK) why='bank';
+    s.pv=v;
+    // nobody is shaken off a player who is sitting still
+    if(why&&!R.sit){
+      s.gone=true; s.spin=CHASE_SPIN; s.spinD=s.steer<0?-1:1; s.ai=false; s.nores=true; s.thr=0; s.brk=0; s.cool=0;
+      R.shakes++; R.clips.push({kind:'shake',t:+W.t.toFixed(1),why,boat:!!s.boat});
+      R.bust=Math.max(0,R.bust-CHASE_SHAKE);
+      return true;
+    }
+  }
+  return false;
+}
+//</R5 pro runs>
 
 // rough water at this ski: site chop and swell, less of it for a stable hull
 function roughAt(s,env){
@@ -409,9 +672,10 @@ function stepSki(s,dt,env){
     if(s.z<=hw){landed=Math.max(0,hv-s.vz); s.z=hw; s.vz=hv; s.air=0; flying=false; s.soft=.3;}
   }else{
     // it leaves the water when a wake kicks it up, or when it is climbing and the water under it falls away faster than it can fall: off the top of a wave
+    // A hull trimmed for rough water (calm over 1) needs a little more of both to leave the water; one trimmed for top speed less.
     const kick=s.kick; s.kick=0;
     if(kick>KICK&&kick>hv){s.z=hw+kick*dt; s.vz=kick; s.air=dt; flying=true; s.hops++;}
-    else if(hv>HOP&&ha<-GRAV){s.z=hw; s.vz=hv; s.air=dt; flying=true; s.hops++;}
+    else if(hv>HOP*s.calm&&ha<-GRAV*s.calm){s.z=hw; s.vz=hv; s.air=dt; flying=true; s.hops++;}
     else{s.z=hw; s.vz=hv;}
   }
   if(s.soft>0) s.soft-=dt;
@@ -423,8 +687,9 @@ function stepSki(s,dt,env){
   s.h+=w*dt;
   c=Math.cos(s.h); sn=Math.sin(s.h);
   let fwd=s.vx*c+s.vy*sn; lat=-s.vx*sn+s.vy*c;
-  // flow and the pack effect lift the top end a little; rough water and leaving the lane pull it down
-  const lift=1+.015*s.flow+s.band, top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
+  // flow and the pack effect lift the top end a little, the pack effect only as far as the ski's room; rough water and
+  // leaving the lane pull it down
+  const lift=1+.015*s.flow+Math.min(s.band,s.room), top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
   if(flying) fwd-=fwd*.05*dt;                                   // nothing drives a hull that is out of the water
   else if(fwd<vt){
     const u=fwd/top, a=A0*s.acc*lift*(fwd<s.top*.5?s.launch:1)*s.thr*(1-.25*r)*(1-u*u);
@@ -432,9 +697,10 @@ function stepSki(s,dt,env){
   }else fwd+=(vt-fwd)*(s.lim<1?.9:.15+.25*fwd/s.top)*dt;
   if(s.brk&&fwd>0&&!flying) fwd=Math.max(0,fwd-BRAKE_A*dt);
   // Coming down costs speed, and more of it if the bars are turned or the hull is crossed up when it lands: land straight.
+  // A hull trimmed for rough water lands softer, one trimmed for top speed harder.
   if(landed>0){
     s.crook=1.4*Math.abs(s.steer)+2*Math.abs(lat)/Math.max(60,sp); s.land=landed; s.lands++;
-    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook));
+    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook)/(s.calm*s.calm));
   }
   // Grip pulls the ski's track round to where it points, but only so hard. Past that it slides, and a slide scrubs speed.
   const cap=flying?0:GRIP*s.turn*(1-.25*r)*(.8+.2*s.thr)*(s.soft>0?.6:1)*dt;
@@ -449,15 +715,15 @@ function stepSki(s,dt,env){
   s.rpm+=(rt-s.rpm)*Math.min(1,dt*7);
 }
 
-// throttle a rider can hold now and still make the turns coming up
-function planThr(s,path,N,i0,skill){
+// throttle a rider can hold now and still make the turns coming up, planning to slow at dec before each
+function planThr(s,path,N,i0,skill,dec=BRAKE){
   const aLat=GRIP*s.turn*.7*skill, yaw=TURN_MAX*s.turn*.78, n=Math.min(64,10+Math.floor(s.v/5));
   let allow=1e12;
   for(let k=1;k<=n;k++){
     const kk=Math.abs(path[(i0+k)%N].k);
     if(kk<2e-4) continue;
     // the speed a corner can be taken at is set by grip, and in the tightest ones by how fast the hull can be turned
-    const vy=yaw/kk, a2=Math.min(aLat/kk,vy*vy)+2*BRAKE*k*DS;
+    const vy=yaw/kk, a2=Math.min(aLat/kk,vy*vy)+2*dec*k*DS;
     if(a2<allow) allow=a2;
   }
   return clamp((Math.sqrt(allow)-s.v)/30+.6,0,1);
@@ -477,7 +743,8 @@ function track(s,W){
 }
 function rescue(s,W){
   const p=W.path[s.idx];
-  s.x=p.x; s.y=p.y; s.h=p.h; s.vx=p.tx*70; s.vy=p.ty*70; s.v=70; s.steer=0; s.hw=null; s.air=0; s.vz=0; s.kick=0; s.off=0; s.out=0; s.wrong=0; s.stuck=0; s.trail.length=0; s.resc++;
+  if(W.ev) W.ev.push({t:W.t,k:'rescue',ri:s.ri,why:s.stuck>1.6?'stuck':s.wrong>1.4?'wrong':'off'});   // R1: for tele.js
+  s.x=p.x; s.y=p.y; s.h=p.h; s.vx=p.tx*70; s.vy=p.ty*70; s.v=70; s.steer=0; s.hw=null; s.air=0; s.vz=0; s.kick=0; s.off=0; s.out=0; s.wrong=0; s.stuck=0; s.trail.length=0; s.ta=null; s.resc++;
 }
 
 // What the player's thumbs ask for, turned into bars, throttle and brake.
@@ -507,17 +774,31 @@ function playerDrive(s,W,dt,inp,cfg){
 }
 
 // Flow: take a turn buoy on its inside half without having left the lane and the ski carries a little more speed.
-// Five steps, all lost by running off course. Returns 1 for a clean buoy, 2 for one passed wide, -1 when flow is lost.
-function flowStep(s,W){
+// Five steps, all lost by running off course. A buoy is judged where the ski crosses the line through it, square to the
+// course: the inside half of the lane is clean, nearer the outside is wide, and between the buoy and the inside of the turn
+// is a missed buoy, which loses all the flow. In a corner tighter than the lane is wide the buoy stands inside the lane, so
+// the lane alone does not stop a cut there. The crossing is found from one step to the next (s.ta keeps how far past the
+// buoy the ski was), because at a tight apex the ski's place along the course can jump several points in one step. A ski
+// that never crosses the line near the buoy (a rescue, or a line far outside it) is judged as wide once it is 24 points past.
+// miss false (runs from the law and the crate run, where the line is not a racing line) judges a pass on the buoy's
+// inside as wide: no flow for it, and no penalty.
+// Returns 1 for a clean buoy, 2 for one passed wide, -1 when flow is lost off course, -2 for a missed buoy.
+function flowStep(s,W,miss=true){
   const T=W.turns, N=W.N;
   if(!T.length) return 0;
   let lost=0;
   if(s.out>0){s.clean=false; if(s.flow){s.flow=0; lost=-1;}}
-  const t=T[s.tn%T.length];
-  if(s.lap*N+s.idx<s.tl*N+t.idx) return lost;
-  const clean=s.clean&&(t.right?1:-1)*s.off/W.path[t.idx].w>.25;
+  const t=T[s.tn%T.length], p=W.path[t.idx], sg=t.right?1:-1;
+  // along: how far past the buoy the ski is, along the course there; lat: how far across the lane from its centre line
+  const along=(s.x-t.x)*p.tx+(s.y-t.y)*p.ty, lat=-(s.x-p.x)*p.ty+(s.y-p.y)*p.tx;
+  const near=Math.abs(along)<160&&Math.abs(lat)<p.w+60, crossed=near&&s.ta!=null&&s.ta<0&&along>=0;
+  s.ta=near?along:null;
+  if(!crossed&&s.lap*N+s.idx<s.tl*N+t.idx+24) return lost;
+  s.ta=null; s.tn++; if(s.tn%T.length===0) s.tl++;
+  const was=s.clean; s.clean=true;
+  if(crossed&&sg*lat>t.d){if(!miss) return lost||2; s.flow=0; return -2;}
+  const clean=crossed&&was&&sg*lat/p.w>.25;
   if(clean&&s.flow<5) s.flow++;
-  s.clean=true; s.tn++; if(s.tn%T.length===0) s.tl++;
   return lost||(clean?1:2);
 }
 
@@ -537,14 +818,36 @@ function aiDrive(s,W,dt){
   const look=4+Math.floor(s.v/22), t=path[(s.idx+look)%N], lm=Math.min(t.w,path[s.idx].w,path[(s.idx+look+8)%N].w)-62, tc=path[(s.idx+look+10)%N].c*s.line;
   s.laneNow+=(s.laneT*lm/(W.site.lane-62)*(1-.7*Math.abs(tc))+tc*lm*.8-s.laneNow)*Math.min(1,dt*(tc?1.8:.7));
   let ln=clamp(s.laneNow+s.dodge,-lm,lm);
+  //<R1 aggr>
+  // A pro rival with aggr dives for the inside of a turn when the player is alongside as they come to its buoy: the aim
+  // moves toward the inside by aggr x 0.35 of the lane. The buoy gap below still holds it outside the buoy. Only skis given
+  // aggr in a pro field have it, so free play and the runs never reach this.
+  if(s.aggr&&!s.hunt&&W.pl&&W.pl!==s&&W.turns.length){
+    const tt=W.turns[s.tn%W.turns.length], ahd=(tt.idx-s.idx+N)%N, P=W.pl;
+    const dx=P.x-s.x, dy=P.y-s.y;
+    if(ahd>=2&&ahd<=6&&Math.abs(dx*ch+dy*sh)<60&&dx*dx+dy*dy<150*150) ln=clamp(ln+(tt.right?1:-1)*s.aggr*.35*lm,-lm,lm);
+  }
+  //</R1 aggr>
+  // A rival keeps its aim at least AI_BUOY_GAP outside a turn buoy. In a corner tighter than the lane is wide the buoy
+  // stands inside the lane, and an inside line would run through it or round its wrong side. Two points are checked: the
+  // one ahead that sets the line into the turn, and one just ahead of the ski, so the aim stays outside while the ski
+  // passes the buoy (aiming at a point ahead cuts the corner, and that is where rivals were hitting it). Runs from the law
+  // (W.run: the patrol skis, and the player's ski when a test drives it) keep their old lines, so the chase is as tuned.
+  if(!W.run) for(const q of [2,look+10]){
+    const tq=path[(s.idx+q)%N];
+    if(tq.c&&tq.bd!=null){const li=tq.bd-AI_BUOY_GAP; ln=tq.c>0?Math.min(ln,li):Math.max(ln,-li);}
+  }
   // A patrol ski hunts: once it is near the player along the course it comes across the lane to where they are and sits on them.
-  const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx):0;
+  const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx)+(s.cut||0):0;   //<R5/> s.cut: a cut-off patrol aims that far ahead of the player
   if(s.hunt&&hg>-6&&hg<14) ln=clamp(W.pl.off,-lm-24,lm+24);
   const want=Math.atan2(t.y+t.tx*ln-s.y,t.x-t.ty*ln-s.x), tg=clamp(angDiff(want,s.h)*2.6,-1,1);
+  s.steer0=s.steer;                                       //<R5/> for patrolBack
   s.steer+=clamp(tg-s.steer,-9*dt,9*dt);
-  s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)));          // a rival chasing the player corners harder, as well as running a touch faster
+  // a rival chasing the player corners harder, as well as running a touch faster. Runs from the law plan with BRAKE, as before.
+  s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)),W.run?BRAKE:AI_BRAKE);
   // one that has got ahead waits for the player to come to it, and one alongside holds their speed
   if(s.hunt){if(s.cool>0){s.cool-=dt; s.thr=Math.min(s.thr,.3);} else if(hg<-8) s.thr=Math.min(s.thr,.2);}
+  if(s.hunt&&W.run) patrolBack(s,W,dt,lm);                //<R5/> the player is sitting: come round for them
   // the odd lazy moment
   if(s.bobble>0){s.bobble-=dt; s.thr=Math.min(s.thr,.5);}
   else{
@@ -568,28 +871,50 @@ function glance(s,nx,ny){
 function collide(W,dt){
   const skis=W.skis, drag=Math.exp(-.4*dt);
   for(let i=0;i<skis.length;i++) for(let j=i+1;j<skis.length;j++){
-    // skis rub and part: nobody is stopped by a touch
+    // Two skis closer than 34 units have touched. The ski that ran into the other pays for it: it is the one put back,
+    // so the ski it hit is not towed along, and a hit (not a rub) costs it some of the speed it carried in.
     const a=skis[i], b=skis[j], dx=b.x-a.x, dy=b.y-a.y, d2=dx*dx+dy*dy;
     if(d2<1156&&d2>1e-4){
-      const d=Math.sqrt(d2), u=(34-d)/2/d;
-      a.x-=dx*u; a.y-=dy*u; b.x+=dx*u; b.y+=dy*u;
-      const rv=((b.vx-a.vx)*dx+(b.vy-a.vy)*dy)/d;
-      if(rv<-50&&a.bump<=0&&b.bump<=0) a.bump=b.bump=.25;
+      const d=Math.sqrt(d2), nx=dx/d, ny=dy/d, an=a.vx*nx+a.vy*ny, bn=b.vx*nx+b.vy*ny, rv=bn-an;
+      // ca and cb are the speed each ski carries into the other along the line between them. A patrol ski is shoved
+      // evenly and costs nothing here, as before: the chase has its own ram in chaseStep.
+      const law=a.cop||b.cop, ca=law?0:Math.max(0,an-Math.max(bn,0)), cb=law?0:Math.max(0,Math.min(an,0)-bn), cs=ca+cb;
+      const wa=cs>1?ca/cs:.5, ov=34-d;
+      a.x-=nx*ov*wa; a.y-=ny*ov*wa; b.x+=nx*ov*(1-wa); b.y+=ny*ov*(1-wa);
+      // Once per touch: skis pinned together in a pile-up would otherwise be stripped of speed on every step.
+      if(rv<-CONTACT_RUB&&a.hc<=0&&b.hc<=0){
+        const ja=Math.min(CONTACT_TAKE*ca,CONTACT_MAX*a.v), jb=Math.min(CONTACT_TAKE*cb,CONTACT_MAX*b.v);
+        a.vx-=ja*nx; a.vy-=ja*ny; b.vx+=jb*nx; b.vy+=jb*ny; a.hc=b.hc=CONTACT_HOLD;
+        // R1: the hit for tele.js; by is the ski that ran into the other (the one from behind)
+        if(W.ev) W.ev.push({t:W.t,k:'hit',a:a.ri,b:b.ri,by:ca>=cb?a.ri:b.ri,v:Math.round(-rv)});
+      }
+      // A hard hit shakes the player's camera and thuds, as a buoy or a bank does: shell.js acts on a bump over .27.
+      if(rv<-50&&a.bump<=0&&b.bump<=0) a.bump=b.bump=.3;
     }
   }
   for(const s of skis){
     for(const g of W.turns){
       const dx=s.x-g.x, dy=s.y-g.y, d2=dx*dx+dy*dy;
       if(d2<576&&d2>1e-4){
-        // a turn buoy gives way: the ski slips round it, and the speed that was going into it is partly lost
+        g.wob=1;
+        // A ski already against a bank rides over the buoy: held between the two, it would be pushed back and forth
+        // and pumped faster on every step.
+        if(s.beach>0) continue;
+        // A turn buoy gives way: the ski slips round it, never faster than it came in, and it loses more the squarer it hits.
+        // Without the cap, the push along the buoy would add speed on a glancing touch.
         const d=Math.sqrt(d2), nx=dx/d, ny=dy/d, vn=s.vx*nx+s.vy*ny;
-        s.x=g.x+nx*24; s.y=g.y+ny*24; g.wob=1;
+        s.x=g.x+nx*24; s.y=g.y+ny*24;
         if(vn<0){
+          const cap=Math.max(0,Math.hypot(s.vx,s.vy)+.3*vn);
           let tx=-ny, ty=nx;
           if(Math.cos(s.h)*tx+Math.sin(s.h)*ty<0){tx=-tx; ty=-ty;}
           s.vx+=-vn*(nx+.7*tx); s.vy+=-vn*(ny+.7*ty);
-          if(vn<-70) s.bump=.3;
+          const v1=Math.hypot(s.vx,s.vy); if(v1>cap&&v1>0){s.vx*=cap/v1; s.vy*=cap/v1;}
+          if(vn<-70){s.bump=.3; if(W.ev) W.ev.push({t:W.t,k:'buoy',ri:s.ri,v:Math.round(-vn)});}   // R1: event for tele.js
         }
+        // As at a bank, the bow is pushed round to run along the buoy instead of into it, so a ski held into one slides off.
+        const ch=Math.cos(s.h), sh=Math.sin(s.h);
+        if(ch*nx+sh*ny<0){let tx=-ny, ty=nx; if(ch*tx+sh*ty<0){tx=-tx; ty=-ty;} s.h+=angDiff(Math.atan2(ty,tx),s.h)*Math.min(1,dt*14);}
       }
     }
     for(const b of W.land){
@@ -599,7 +924,8 @@ function collide(W,dt){
       if(d2<m*m&&d2>1e-4){
         const d=Math.sqrt(d2), nx=dx/d, ny=dy/d;
         s.x=b.x+nx*m; s.y=b.y+ny*m;
-        if(glance(s,nx,ny)>.3) s.bump=.3;
+        const gl=glance(s,nx,ny);
+        if(gl>.3){s.bump=.3; if(W.ev) W.ev.push({t:W.t,k:'bank',ri:s.ri,v:+gl.toFixed(2)});}   // R1: event for tele.js
         s.vx*=drag; s.vy*=drag; s.beach=.2;
         // the bow is pushed round to run along the bank instead of into it
         const ch=Math.cos(s.h), sh=Math.sin(s.h);
@@ -611,6 +937,7 @@ function collide(W,dt){
       }
     }
     if(s.bump>0) s.bump-=dt;
+    if(s.hc>0) s.hc-=dt;
     if(s.beach>0) s.beach-=dt;
   }
 }
@@ -647,7 +974,7 @@ function simStep(W,dt){
       // the pack closes up on the player: rivals behind push, and at the gentler levels rivals ahead ease a touch
       const gap=(pa-(s.lap*N+s.idx))/Math.min(N*.1,80);
       // a patrol ski is spurred on over a much shorter distance than a rival, and held back hard once it is past the player
-      if(s.hunt){const g=pa-(s.lap*N+s.idx); s.band=s.cool>0||g<-2?-s.ease:g>3?s.push+(CHASE_BAND-s.push)*Math.min(1,(g-3)/7):s.push;}
+      if(s.hunt){const g=pa-(s.lap*N+s.idx)+(s.cut||0); s.band=s.cool>0||g<-2?-s.ease:g>3?s.push+(CHASE_BAND-s.push)*Math.min(1,(g-3)/7):s.push;}   //<R5/> s.cut, as in aiDrive
       else s.band=gap>0?Math.min(1,gap)*s.push:Math.max(-1,gap)*s.ease;
       if(s.fin!=null) s.thr=Math.min(s.thr,.35);
     }
@@ -655,12 +982,21 @@ function simStep(W,dt){
     // outside the lane the engine is held back until the ski is on course again
     const over=Math.abs(s.off)-W.path[s.idx].w;
     s.lim=over>0?1-.5*Math.min(1,over/50):1;
+    // after a missed buoy the engine is held back the same way for a while (shell.js sets s.miss from flowStep's -2)
+    if(s.miss>0){s.miss-=dt; s.lim=Math.min(s.lim,MISS_LIM);}
+    const l0=s.lands;
     stepSki(s,dt,W.env);
+    // R1: a hard landing for tele.js. stepSki took f of the speed on landing (from s.land and s.crook, as it worked it out).
+    if(W.ev&&s.lands!==l0){
+      const f=Math.min(.14,s.land*(.0004+.0014*s.crook)), lost=s.v*f/(1-f);
+      if(W.landLog) W.landLog.push(lost);
+      if(lost>HARD_LAND) W.ev.push({t:W.t,k:'land',ri:s.ri,v:Math.round(lost)});
+    }
     if(!go) continue;
     if(s.fin==null&&s.lap>=W.laps) s.fin=t;
     const p=W.path[s.idx];
     s.out=over>6?s.out+dt:0;
-    s.wrong=s.v>40&&Math.cos(s.h)*p.tx+Math.sin(s.h)*p.ty<-.3?s.wrong+dt:0;
+    s.wrong=!s.back&&s.v>40&&Math.cos(s.h)*p.tx+Math.sin(s.h)*p.ty<-.3?s.wrong+dt:0;   //<R5/> s.back: a patrol coming round for a sitting player
     s.stuck=s.v<12&&s.hold<=0&&s.thr>.2?s.stuck+dt:0;
     // nobody is left lost: a ski that stays off course, turns round or parks on a bank is put back in the lane
     if(!s.nores&&(s.out>2.6||over>360||s.wrong>1.4||s.stuck>1.6)) rescue(s,W);
@@ -741,5 +1077,25 @@ function dragStep(W,dt,launch,tap,rnd){
     if(s.trailT<=0&&s.v>30){s.trailT=TRAIL_DT; s.trail.push(s.x-Math.cos(s.h)*20,s.y-Math.sin(s.h)*20,W.t);}
     while(s.trail.length&&W.t-s.trail[2]>TRAIL_LIFE) s.trail.splice(0,3);
   }
+}
+
+// The on-water guide (rider aids) shows a racing line, not the lane centre. A buoy only counts as clean, and builds flow,
+// when it is taken in the inside quarter of the lane (flowStep), so the guide bends to the inside of every turn buoy.
+// guideLine gives the guide's sideways offset at each path point, on the same axis as s.off (positive is the ski's right).
+// Each turn adds a cos-squared bell GUIDE_SPAN path points each side of its buoy, peaking at GUIDE_PEAK of the half-width
+// on the inside but never nearer the buoy than GUIDE_CLEAR. The bells are added, not the larger one kept, so where a left
+// and a right turn come close the line weaves smoothly instead of stepping sideways. The sum is held to GUIDE_MAX of the
+// half-width. The peak stays at half the lane so the line keeps out of the zone where the steering aid starts to push back
+// (playerDrive eases the ski back past half the lane). It is drawn only: no physics or AI reads it, and the sim never calls
+// it. The shape, an inside line with no wide entry, is a first cut for Dustin to judge on his phone.
+const GUIDE_PEAK=.5, GUIDE_CLEAR=30, GUIDE_SPAN=24, GUIDE_MAX=.6;
+function guideLine(path,turns,N){
+  const g=new Float32Array(N);
+  for(const t of turns){
+    const p=path[t.idx], sg=t.right?1:-1, bo=sg*(-(t.x-p.x)*p.ty+(t.y-p.y)*p.tx), pk=Math.max(0,Math.min(GUIDE_PEAK*p.w,bo-GUIDE_CLEAR));
+    for(let q=-GUIDE_SPAN;q<=GUIDE_SPAN;q++){const c=Math.cos(Math.PI/2*q/GUIDE_SPAN); g[(t.idx+q+N)%N]+=sg*pk*c*c;}
+  }
+  for(let j=0;j<N;j++){const m=GUIDE_MAX*path[j].w; g[j]=clamp(g[j],-m,m);}
+  return g;
 }
 //</core>

@@ -1,0 +1,290 @@
+{
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "shot": "Nobody at the enddock, night, frame 1 of tr end dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  },
+  {
+   "bg": "hav:enddock",
+   "shot": "Nobody at the enddock, night, frame 2 of tr end dock.",
+   "cap": "Placeholder line.",
+   "light": "night"
+  },
+  {
+   "bg": "hav:enddock",
+   "who": [
+    [
+     "rory",
+     "up"
+    ]
+   ],
+   "shot": "Rory at the end of the dock at sunrise holding two coffees, the lake still.",
+   "cap": "Placeholder line."
+  }
+ ],
+ "noche": [
+  {
+   "id": "tr_noche_roof",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the casa, night, frame 1 of tr noche roof.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "chela",
+       "up"
+      ]
+     ],
+     "shot": "Chela at the casa, night, frame 2 of tr noche roof.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "tr_noche_cousin",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, night, frame 1 of tr noche cousin.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "chela",
+       "flat"
+      ]
+     ],
+     "shot": "Chela at the casa, night, frame 2 of tr noche cousin.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "tr_noche_visit",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, night, frame 1 of tr noche visit.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "chela",
+       "down"
+      ]
+     ],
+     "shot": "Chela at the casa, night, frame 2 of tr noche visit.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "tr_noche_chair",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "yanet",
+       "down"
+      ]
+     ],
+     "shot": "Yanet at the casa, night, frame 1 of tr noche chair.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:casa",
+     "who": [
+      [
+       "yanet",
+       "down"
+      ]
+     ],
+     "shot": "Yanet at the casa, night, frame 2 of tr noche chair.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "tr_noche_beach",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:dock",
+     "shot": "Nobody at the dock, night, frame 1 of tr noche beach.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:dock",
+     "shot": "Nobody at the dock, night, frame 2 of tr noche beach.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "tr_noche_stilt",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:stilt",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the stilt, night, frame 1 of tr noche stilt.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    },
+    {
+     "bg": "mia:stilt",
+     "who": [
+      [
+       "boyd",
+       "flat"
+      ]
+     ],
+     "shot": "Boyd at the stilt, night, frame 2 of tr noche stilt.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ],
+   "ch": [
+    {
+     "t": "Placeholder choice."
+    }
+   ]
+  },
+  {
+   "id": "tr_noche_plate",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:bay7",
+     "shot": "Nobody at the bay7, night, frame 1 of tr noche plate.",
+     "cap": "Placeholder line.",
+     "light": "night"
+    }
+   ]
+  },
+  {
+   "id": "tr_noche_last",
+   "leg": "EPI",
+   "title": "Placeholder title.",
+   "scene": [
+    {
+     "bg": "mia:dock",
+     "shot": "Nobody at the dock, frame 1 of tr noche last.",
+     "cap": "Placeholder line."
+    },
+    {
+     "bg": "mia:dock",
+     "shot": "Nobody at the dock, frame 2 of tr noche last.",
+     "cap": "Placeholder line."
+    }
+   ]
+  }
+ ],
+ "next": [
+  {
+   "id": "tr_next_boyd",
+   "leg": "EPI",
+   "text": "Placeholder text."
+  },
+  {
+   "id": "tr_next_marisa",
+   "leg": "EPI",
+   "text": "Placeholder text."
+  },
+  {
+   "id": "tr_next_lourdes",
+   "leg": "EPI",
+   "text": "Placeholder text."
+  },
+  {
+   "id": "tr_next_nadege",
+   "leg": "EPI",
+   "text": "Placeholder text."
+  },
+  {
+   "id": "tr_next_unknown",
+   "leg": "EPI",
+   "text": "Placeholder text."
+  }
+ ]
+}

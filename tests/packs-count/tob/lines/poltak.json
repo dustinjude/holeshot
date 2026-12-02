@@ -1,0 +1,383 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "poltak_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "poltak_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "poltak_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "poltak_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Fixes for Quinn's next film.",
+   "card": {
+    "pic": "palmwine",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "In trouble with Hendra.",
+   "card": {
+    "pic": "palmwine",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "tob_marga",
+   "leg": "R7",
+   "wd": 1,
+   "slot": "e",
+   "at": "palmwine",
+   "label": "What's your marga?",
+   "title": "Placeholder: what's your marga?",
+   "scene": [
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Poltak drawing a family web with a finger on the stall bench, a single bulb above",
+     "cap": "Placeholder: what's your marga?"
+    },
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Poltak drawing a family web with a finger on the stall bench, a single bulb above",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Poltak drawing a family web with a finger on the stall bench, a single bulb above",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "palmwine",
+     "who": [
+      [
+       "poltak",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Poltak drawing a family web with a finger on the stall bench, a single bulb above",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Play along",
+     "fx": {
+      "b": 6,
+      "flag": "tob_marga_map"
+     }
+    },
+    {
+     "t": "I don't have one",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "poltak_sorry",
+   "leg": "R7",
+   "wd": 7,
+   "slot": "a",
+   "at": "balige",
+   "label": "Poltak owns up",
+   "when": {
+    "t": 70
+   },
+   "title": "Placeholder: what I was paid to hide.",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "poltak",
+       "down"
+      ],
+      [
+       "dian",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Poltak and Dian at the paddock edge, Poltak handing over a phone",
+     "cap": "Placeholder: what I was paid to hide."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "poltak",
+       "down"
+      ],
+      [
+       "dian",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Poltak and Dian at the paddock edge, Poltak handing over a phone",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "poltak",
+       "down"
+      ]
+     ],
+     "shot": "Close-up: Poltak and Dian at the paddock edge, Poltak handing over a phone",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "balige",
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Poltak and Dian at the paddock edge, Poltak handing over a phone",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank him",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  }
+ ]
+}

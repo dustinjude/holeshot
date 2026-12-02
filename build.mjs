@@ -1,159 +1,135 @@
-// Assembles the game into dist/: a plain static folder that any https host can serve and that installs to a phone's
-// home screen. No dependencies: `node build.mjs`. With --test it writes dist-test/ instead, with a few test hooks
-// exposed on window.__hs (see tests/smoke.mjs).
-import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync} from 'node:fs';
+// Assembles the app into dist/: a plain static folder that any https host can serve and that installs to a phone's home
+// screen. No dependencies: `node build.mjs`.
+// Until merge two (docs/tour/tech.md 1.4) the site root keeps today's game: legacy/ is today's built site, frozen, and is
+// copied into dist/ unchanged and then checked byte for byte. Holeshot: Plate One is built into dist/t/.
+// With --test it writes dist-test/ instead, with Plate One at its root and no legacy copy, and with a few test hooks exposed
+// on window.__hs (see tests/smoke.mjs).
+import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync, mkdtempSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join, relative, dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {compile} from './tools/packs.mjs';
 import {fileURLToPath} from 'node:url';
-import {vegasText} from './src/vegas/edition.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const TEST = process.argv.includes('--test');
-const OUT = join(ROOT, TEST ? 'dist-test' : 'dist');
+const DIST = join(ROOT, TEST ? 'dist-test' : 'dist');
+const LEGACY = join(ROOT, 'legacy');
+// where Plate One goes, on disk and as the address it is served at
+const OUT = TEST ? DIST : join(DIST, 't');
+const BASE = TEST ? '/' : '/t/';
 const src = p => join(ROOT, 'src', p);
 const read = p => readFileSync(p, 'utf8');
 const trim = s => s.replace(/\n+$/, '');
+// every file under a folder, as paths relative to it with forward slashes, in a stable order
+const walk = (top, skip = '') => {
+  const out = [];
+  (function go(d) {
+    for (const f of readdirSync(d).sort()) {
+      const p = join(d, f);
+      if (skip && p === skip) continue;
+      if (statSync(p).isDirectory()) go(p); else out.push(relative(top, p).split('\\').join('/'));
+    }
+  })(top);
+  return out;
+};
 
-// The game is one script in one strict-mode scope. core.js goes first; shell.js holds one marker line for each other
-// part, which is inserted there. Top-level consts are initialised in this order, so keep it.
+// The game is one script in one strict-mode scope. core.js goes first, then courses.js; shell.js holds one marker line for
+// each other part, which is inserted there. Top-level consts are initialised in this order, so keep it.
 let shell = read(src('game/shell.js'));
-for (const k of ['draw', 'arcade', 'r3', 'party', 'run', 'bridge']) {
+for (const k of ['tele', 'draw', 'arcade', 'r3', 'pro3', 'party', 'run', 'bridge']) {
   const mark = '//@' + k;
   if (shell.split(mark).length !== 2) throw new Error(`src/game/shell.js needs exactly one "${mark}" line`);
   shell = shell.replace(mark, () => trim(read(src(`game/${k}.js`))));
 }
-let game = "(()=>{'use strict';\n" + trim(read(src('game/core.js'))) + '\n' + trim(shell) + '\n})();\n';
+let game = "(()=>{'use strict';\n" + trim(read(src('game/core.js'))) + '\n' + trim(read(src('game/courses.js'))) + '\n' + trim(shell) + '\n})();\n';
 if (TEST) {
   // hooks for tests only: read the state, let the player's ski drive itself, run the sim faster than real time
   const hooks = ";window.__hs={state:()=>({mode,gmode,site:site.id,place:place(),lap:pl.lap,laps:LAPS,quality:QUAL,dpr:DPR," +
-    "models:skis.filter(s=>s.model).map(s=>s.ri),gl:!!G.on,city:HX.on,cityOn:!!window.CITYON,kind:HX.kind,tour:tour.round,cash:gar.cash,run:wd.run?{bust:wd.run.bust,cargo:wd.run.cargo,hits:wd.run.hits,cops:ais.length}:null}),auto:()=>{pl.ai=true;pl.skill=.9;}," +
+    "skins:skis.filter(s=>s.skin).length,riders:skis.filter(s=>s.rig&&s.rig.k3).length,resc:pl.resc,fin:pl.fin,paused,t:wd.t,gl:!!G.on,city:HX.on,cityOn:!!window.CITYON,kind:HX.kind,tour:tour.round,cash:gar.cash,run:wd.run?{bust:wd.run.bust,cargo:wd.run.cargo,hits:wd.run.hits,cops:ais.length}:null,band:ST.band,react:ST.react,jumped:ST.jump,late:ST.late,t1:ST.turn1,count:countT,v:pl.v,brk:pl.brk,hold:pl.hold," +
+    "splits:splits.slice(),lastLap,lt:pl.lt?pl.lt.slice():null,rec,gapA:el.gapA.textContent,gapB:el.gapB.textContent,gapAc:el.gapA.className,gapBc:el.gapB.className})," +
+    // auto(k) rides at skill k (.9 if left out), so a test can have the player finish down the order.
+    // a ski on autopilot that is still waiting on the line for a tap leaves .1 s after the band, as every ski did before
+    "auto:k=>{pl.ai=true;pl.skill=k>0?k:.9;if(pl.hold>8)pl.hold=Math.max(0,.1-wd.t);}," +
     "run:sec=>{for(let i=0;i<sec*120&&!paused;i++)update(1/120);},pay:n=>{gar.cash+=n;}};\n";
   game = game.replace(/\}\)\(\);\n$/, () => hooks + '})();\n');
 }
 new Function(game);   // parses only: a syntax error stops the build here instead of on a phone
 
-// Side Hustle City is a script of its own, so its names stay out of the game's scope. Its styles and markup go into a
-// <template> in the page, which the script copies into a shadow root.
-let city = trim(read(src('city/city.js'))) + '\n';
-for (const k of ['art', 'photo', 'ui', 'hustle', 'life', 'street', 'getaway', 'world', 'talk', 'cut', 'folk', 'cast-room','residency']) {
-  const mark = '//@' + k;
-  if (city.split(mark).length !== 2) throw new Error(`src/city/city.js needs exactly one "${mark}" line`);
-  city = city.replace(mark, () => trim(read(src(k==='residency'?'vegas/residency.js':`city/${k}.js`))));
-}
-if (city.split('/*@cast*/null').length !== 2) throw new Error('src/city/city.js needs exactly one /*@cast*/null');
-city = city.replace('/*@cast*/null', () => JSON.stringify(JSON.parse(read(src('city/cast.json')))));
-// What the people say and do (src/city/lines/<name>.json, read by folk.js), one object keyed by file name.
+// The story is a script of its own, so its names stay out of the game's scope. Each of its parts is joined in at its
+// //@name line (src/tour/<name>.js). Its styles and markup go into a <template> in the page, which the script copies into
+// a shadow root.
+let tour = trim(read(src('tour/tour.js'))) + '\n';
 {
-  const dir = src('city/lines'), lines = {};
-  for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
-    try { lines[f.slice(0, -5)] = JSON.parse(read(join(dir, f))); } catch (e) { throw new Error(`src/city/lines/${f}: ${e.message}`); }
+  const marks = [...tour.matchAll(/^\/\/@([\w-]+)[ \t]*$/gm)].map(m => m[1]);
+  for (const k of marks) {
+    if (tour.split('//@' + k + '\n').length !== 2) throw new Error(`src/tour/tour.js needs exactly one "//@${k}" line`);
+    tour = tour.replace('//@' + k + '\n', () => trim(read(src(`tour/${k}.js`))) + '\n');
   }
-  scenePics(lines);
-  if (city.split('/*@lines*/null').length !== 2) throw new Error('src/city/folk.js needs exactly one /*@lines*/null');
-  city = city.replace('/*@lines*/null', () => JSON.stringify(lines));
 }
-new Function(city);
+// The content packs (src/tour/packs) are checked and compiled by tools/packs.mjs: any pack-check error stops the build.
+// The packs are written to a scratch folder now and copied in once the output folder exists; the picture catalog and the
+// live-line cast go to netlify/lib for the server. packv holds each pack's hash, so the story fetches a changed pack fresh.
+const PACKS_TMP = mkdtempSync(join(tmpdir(), 'holeshot-packs-'));
+const {packv} = compile({dir: src('tour/packs'), out: PACKS_TMP, lib: join(ROOT, 'netlify/lib'), log: console.log});
+// The reference renders some people's anchors are made from are inputs for the art function, never served pictures.
+if (existsSync(src('tour/refs'))) cpSync(src('tour/refs'), join(ROOT, 'netlify/lib/refs'), {recursive: true});
+if (tour.split('/*@packv*/null').length !== 2) throw new Error('src/tour/tour.js needs exactly one /*@packv*/null');
+tour = tour.replace('/*@packv*/null', () => JSON.stringify(packv));
+new Function(tour);
 
 let html = read(src('index.html'));
 if (html.split('/*@css*/').length !== 2) throw new Error('src/index.html needs exactly one /*@css*/');
 html = html.replace('/*@css*/', () => trim(read(src('style.css'))));
-for (const [mark, file] of [['/*@citycss*/', 'city/city.css'], ['<!--@city-->', 'city/city.html']]) {
+for (const [mark, file] of [['/*@tourcss*/', 'tour/tour.css'], ['<!--@tour-->', 'tour/tour.html']]) {
   if (html.split(mark).length !== 2) throw new Error(`src/index.html needs exactly one ${mark}`);
   html = html.replace(mark, () => trim(read(src(file))));
 }
+// the installed app opens where Plate One is served, and stays there
+const manifest = JSON.parse(read(src('manifest.webmanifest')));
+manifest.start_url = manifest.scope = BASE;
 
-rmSync(OUT, {recursive: true, force: true});
+rmSync(DIST, {recursive: true, force: true});
+if (!TEST) {
+  // the frozen root: today's game, exactly as it went live
+  if (!existsSync(join(LEGACY, 'index.html'))) throw new Error('legacy/ is missing: the root has nothing to serve');
+  cpSync(LEGACY, DIST, {recursive: true});
+}
 mkdirSync(join(OUT, 'js'), {recursive: true});
-if(TEST){writeFileSync(join(OUT, 'classic.html'), html);writeFileSync(join(OUT,'js/city.js'),city);}
-const vegas = vegasText(html).replace('<title>Holeshot</title>', '<title>The Velvet Mile · Holeshot Las Vegas</title>')
-  .replace('Jet ski closed-course racing from behind your ski.', 'Build a life in Las Vegas: work the Strip, make rent, fall for the locals and race at Lake Mead.')
-  .replace('<div id="city" hidden>', '<div id="city" data-vegas hidden>')
-  .replace('<div class="app"', '<div class="mile-head"><small>HOLESHOT &nbsp; / &nbsp; LAS VEGAS, NV</small><strong>The Velvet Mile</strong><span>RESIDENT EDITION &nbsp; ♦ &nbsp; NEVADA</span></div><div class="app"')
-  .replace('<div class="mile-head">', '<link rel="stylesheet" href="vegas/resident.css"><div class="mile-head">')
-  .replace('<script src="js/city.js"></script>', '<div id="vegas-loading" role="status" style="position:fixed;inset:0;z-index:21;display:grid;place-content:center;background:#211a22;color:#efca82;font:italic 30px Georgia,serif">Checking in to Las Vegas…</div><script type="module" src="vegas/save.js"></script>');
-writeFileSync(join(OUT, 'index.html'), vegas);
-mkdirSync(join(OUT, 'vegas'), {recursive:true});
-for (const file of ['resident.css', 'save.js', 'strip.svg']) cpSync(src('vegas/'+file), join(OUT,'vegas',file));
+writeFileSync(join(OUT, 'index.html'), html);
 writeFileSync(join(OUT, 'js/game.js'), game);
-const vegasCity=vegasText(city);new Function(vegasCity);writeFileSync(join(OUT,'js/vegas.js'),vegasCity);
+writeFileSync(join(OUT, 'js/tour.js'), tour);
+writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
+// Plate One carries its own copies of three.js, the icons and the models: r3.js asks for models by a relative address
+// (models/...), so at /t/ they must be at /t/models/, and the copies cost nothing on a host that stores files by content.
 cpSync(join(ROOT, 'vendor/three.min.js'), join(OUT, 'js/three.min.js'));
 cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(OUT, 'js/GLTFLoader.js'));
-cpSync(src('manifest.webmanifest'), join(OUT, 'manifest.webmanifest'));
 cpSync(src('icons'), join(OUT, 'icons'), {recursive: true});
 cpSync(join(ROOT, 'models'), join(OUT, 'models'), {recursive: true});
-cpSync(src('city/references'), join(OUT, 'cast-references'), {recursive: true});
-cpSync(src('city/portraits'), join(OUT, 'cast-portraits'), {recursive: true});
+if (readdirSync(PACKS_TMP).length) cpSync(PACKS_TMP, join(OUT, 'packs'), {recursive: true});
+rmSync(PACKS_TMP, {recursive: true, force: true});
 
-// The offline cache lists every file and is named from a hash of their contents, so an installed copy picks up a
-// new build by itself.
-const files = [];
-(function walk(d) {
-  for (const f of readdirSync(d).sort()) {
-    const p = join(d, f);
-    if (statSync(p).isDirectory()) walk(p); else files.push(relative(OUT, p).split('\\').join('/'));
-  }
-})(OUT);
+// The offline cache lists every file Plate One ships and is named from a hash of their contents, so an installed copy
+// picks up a new build by itself.
+const files = walk(OUT);
 const h = createHash('sha256');
 for (const f of files) h.update(f).update(readFileSync(join(OUT, f)));
-const version = 'holeshot-' + h.digest('hex').slice(0, 10);
+const version = 't-files-' + h.digest('hex').slice(0, 10);
 let sw = read(src('sw.js'));
+if (sw.split("'__VERSION__'").length !== 2 || sw.split('__FILES__').length !== 2) throw new Error('src/sw.js needs one __VERSION__ and one __FILES__');
 sw = sw.replace("'__VERSION__'", () => JSON.stringify(version)).replace('__FILES__', () => JSON.stringify(['./', ...files]));
 writeFileSync(join(OUT, 'sw.js'), sw);
 
+if (!TEST) {
+  // Every root file must be legacy's, byte for byte, and nothing of legacy's may be missing: the root is frozen.
+  const have = walk(DIST, OUT), want = walk(LEGACY);
+  const bad = want.filter(f => !have.includes(f)).map(f => 'missing ' + f)
+    .concat(have.filter(f => !want.includes(f)).map(f => 'extra ' + f))
+    .concat(want.filter(f => have.includes(f) && !readFileSync(join(DIST, f)).equals(readFileSync(join(LEGACY, f)))).map(f => 'changed ' + f));
+  if (bad.length) throw new Error('the root of dist/ is not legacy/:\n  ' + bad.slice(0, 20).join('\n  '));
+}
+
 const kb = n => (n / 1024).toFixed(0) + ' KB';
 const total = files.reduce((a, f) => a + statSync(join(OUT, f)).size, 0);
-console.log(`built ${relative(ROOT, OUT)}/ (${files.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, cache ${version}`);
-
-// Every panel of a story gets a photograph (netlify/lib/art.mts makes them): story beats and what follows a choice, dates,
-// things that happen on the street, and the panels after a choice in a conversation or a text. In each scene the first panel
-// in a place is the establishing shot, made from the place's photograph and the portraits of who is in it. Every later panel
-// in that place is made from that shot (of), so the room, the light and what people are wearing stay put while the moment
-// changes; until its own picture exists a later panel shows the establishing shot (alt) when nobody new has walked in. A
-// panel's key goes on it as pic; what the server needs goes in netlify/lib/scenes.json. A key is a hash of the scene and
-// the panel's words, so changing a panel's words remakes that picture and adding a panel disturbs no other.
-function scenePics(lines) {
-  const dark = h => h >= 20 || h < 6;
-  // the bar has no windows and is shown open, so it is always its night picture; the club and the night market likewise
-  const DIM = ['bar', 'club', 'market', 'vesper'];
-  const fromOf = (bg, night) => bg + (night || DIM.includes(bg) ? '-night' : '-day');
-  const hash = x => 'x-' + createHash('sha256').update(x).digest('hex').slice(0, 8);
-  const out = {};
-  const shoot = (id, panels, hh, alternate = false) => {
-    const lead = {};
-    (panels || []).forEach(p => {
-      // not at home: the player's home changes (furnished, moved), so it keeps its own photograph for how it is now
-      if (!p || p.bg === 'black' || p.bg === 'home') return;
-      if (alternate && (p.h != null || DIM.includes(p.bg))) return;
-      const h = p.h != null ? p.h : hh != null ? hh : 21, night = dark(h) || p.bg === 'vesper', who = p.who || [];
-      const what = (p.cap || (p.say || []).map(([k, x]) => x).join(' ')).replace(/["“”]/g, '').slice(0, 420);
-      const grp = p.bg + (night || DIM.includes(p.bg) ? '|n' : '|d'), first = lead[grp];
-      // the scene's opening shot keeps the scene's own key
-      const key = !Object.keys(lead).length ? hash(id) : hash(id + '|' + p.bg + '|' + who.join(';') + '|' + what);
-      if (alternate) p.otherPic = key;
-      else p.pic = key;
-      if (!first) { lead[grp] = {key, who}; out[key] = {from: fromOf(p.bg, night), who, what, night}; return; }
-      if (key !== first.key) out[key] = {from: fromOf(p.bg, night), of: first.key, who, what, night};
-      if (!alternate && key !== first.key && who.every(([w]) => first.who.some(([x]) => x === w))) p.alt = first.key;
-    });
-  };
-  const anytime = (id, panels, hour) => {
-    shoot(id, panels, hour);
-    shoot(id + ':other-light', panels, dark(hour) ? 14 : 22, true);
-    for (const panel of panels) if (panel?.otherPic) panel.dn = dark(hour) ? 1 : 0;
-  };
-  const after = ch => (ch || []).flatMap(c => [...(c.then || []), ...((c.win || {}).then || []), ...((c.lose || {}).then || [])]);
-  for (const [k, d] of Object.entries(lines)) {
-    for (const b of d.beats || []) shoot(k + ':' + b.id, [...b.scene, ...after(b.ch)], b.h && b.h[0]);
-    for (const x of d.dates || []) shoot(k + ':' + x.id, [...x.scene, ...after(x.ch)], 21);
-    for (const c of d.chats || []) anytime(k + ':' + c.id, after(c.opts), 14);
-    for (const t of d.texts || []) anytime(k + ':' + t.id, after(t.opts), 14);
-    for (const e of d.street || []) {
-      // a street encounter written as one paragraph is one panel: where it happens and whose face it shows
-      if (!e.scene) e.scene = [{bg: e.bg || 'alley', who: e.face ? [[e.face, 'flat']] : [], cap: e.x}];
-      anytime(k + ':' + e.id, [...e.scene, ...after(e.ch)], e.when && e.when.h ? e.when.h[0] : 14);
-    }
-  }
-  const file = join(ROOT, 'netlify/lib/scenes.json'), next = JSON.stringify(out, Object.keys(out).sort().concat(['from', 'of', 'who', 'what', 'night']), 1) + '\n';
-  let prev = ''; try { prev = read(file); } catch (e) {}
-  if (prev !== next) writeFileSync(file, next);
-}
+console.log(`built ${relative(ROOT, OUT)}/ (${files.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, tour.js ${kb(tour.length)}, cache ${version}` +
+  (TEST ? '' : `; root is legacy/ (${walk(LEGACY).length} files, unchanged)`));

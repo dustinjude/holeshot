@@ -1,0 +1,473 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "tan_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "Your holder at Havasu.",
+   "card": {
+    "pic": "rentals",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Mee's apprentice.",
+   "card": {
+    "pic": "rentals",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "pat_claim",
+   "leg": "R2",
+   "wd": 1,
+   "slot": "m",
+   "fixed": true,
+   "at": "rentals",
+   "title": "The damage claim",
+   "scene": [
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "down"
+      ],
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Tan at the end of the rental line, Rory mortified beside a scratched rental ski, morning",
+     "cap": "Placeholder: the rental man wants 40,000 baht."
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "down"
+      ],
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Tan at the end of the rental line, Rory mortified beside a scratched rental ski, morning",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "down"
+      ]
+     ],
+     "shot": "Close-up: Tan at the end of the rental line, Rory mortified beside a scratched rental ski, morning",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "rory",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Tan at the end of the rental line, Rory mortified beside a scratched rental ski, morning",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pay",
+     "fx": {
+      "cash": -1200,
+      "bk": {
+       "rory": 3
+      }
+     }
+    },
+    {
+     "t": "Back Tan up",
+     "fx": {
+      "flag": "pat_tan_vouch"
+     }
+    },
+    {
+     "t": "Bring Mee to look",
+     "fx": {
+      "bk": {
+       "mee": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan_hold",
+   "leg": "R2",
+   "wd": [
+    3,
+    4
+   ],
+   "slot": "m",
+   "at": "paddock",
+   "label": "Tan holds your stern",
+   "title": "Placeholder: he holds, you launch.",
+   "scene": [
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "tan",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Tan crouched in the shallows holding the stern of your ski, eyes on the first buoy",
+     "cap": "Placeholder: he holds, you launch."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "tan",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Tan crouched in the shallows holding the stern of your ski, eyes on the first buoy",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "tan",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Tan crouched in the shallows holding the stern of your ski, eyes on the first buoy",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddock",
+     "who": [
+      [
+       "tan",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Tan crouched in the shallows holding the stern of your ski, eyes on the first buoy",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Thank him",
+     "fx": {
+      "b": 4,
+      "edge": {
+       "launch": 0.01,
+       "until": "R2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tan_bed",
+   "leg": "R2",
+   "wd": 7,
+   "slot": "n",
+   "at": "rentals",
+   "label": "A cot for Tan",
+   "when": {
+    "flag": "pat_tan_vouch"
+   },
+   "title": "Placeholder: Mee offers him the cot.",
+   "scene": [
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "up"
+      ],
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Mee showing Tan a folded cot in the workshop gazebo at night, Tan shy",
+     "cap": "Placeholder: Mee offers him the cot."
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "up"
+      ],
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Mee showing Tan a folded cot in the workshop gazebo at night, Tan shy",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "tan",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Mee showing Tan a folded cot in the workshop gazebo at night, Tan shy",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "rentals",
+     "who": [
+      [
+       "mee",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Mee showing Tan a folded cot in the workshop gazebo at night, Tan shy",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Smile",
+     "fx": {
+      "b": 4
+     }
+    }
+   ]
+  }
+ ]
+}

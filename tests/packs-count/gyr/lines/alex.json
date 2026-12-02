@@ -1,0 +1,872 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "alex_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A clean fling.",
+   "card": {
+    "pic": "zamoly",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Heartbreak.",
+   "card": {
+    "pic": "zamoly",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "Follows you.",
+   "card": {
+    "pic": "zamoly",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "See you at Havasu.",
+   "card": {
+    "pic": "zamoly",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  },
+  {
+   "x": "It was a con.",
+   "card": {
+    "pic": "zamoly",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "dock": [
+  {
+   "bg": "gyr:zamoly",
+   "who": [
+    [
+     "alex",
+     "up"
+    ]
+   ],
+   "shot": "Medium shot: Alex remembered at zamoly at dusk, months later, glad to see you",
+   "cap": "Placeholder: you came."
+  }
+ ],
+ "follow": {
+  "greet": {
+   "up": [
+    "Placeholder: another town."
+   ],
+   "flat": [
+    "Placeholder: morning."
+   ],
+   "down": [
+    "Placeholder: long day."
+   ],
+   "cold": [
+    "Placeholder: not now."
+   ]
+  },
+  "chats": [
+   {
+    "id": "alex_f_road",
+    "ask": "Ask about the road",
+    "line": "Placeholder: the road.",
+    "opts": [
+     {
+      "t": "Laugh",
+      "fx": {
+       "b": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "alex_f_home",
+    "ask": "Ask about home",
+    "line": "Placeholder: home.",
+    "opts": [
+     {
+      "t": "Listen",
+      "fx": {
+       "b": 2
+      }
+     }
+    ]
+   }
+  ],
+  "race": {
+   "win": [
+    "Placeholder: you won."
+   ],
+   "pod": [
+    "Placeholder: a podium."
+   ],
+   "pts": [
+    "Placeholder: points."
+   ],
+   "back": [
+    "Placeholder: a bad day."
+   ],
+   "dnf": [
+    "Placeholder: which part?"
+   ],
+   "crash": [
+    "Placeholder: are you hurt?"
+   ]
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {}
+   ],
+   [
+    "@eat",
+    18,
+    21,
+    {}
+   ],
+   [
+    "@bar",
+    21,
+    24,
+    {}
+   ]
+  ]
+ },
+ "texts": [
+  {
+   "id": "alex_t_clean",
+   "text": "Placeholder: clean ride.",
+   "opts": [
+    {
+     "t": "Thank you",
+     "fx": {
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "gyr_oldtown",
+   "leg": "R6",
+   "wd": 2,
+   "slot": "e",
+   "at": "oldtown",
+   "label": "The old town with Alex",
+   "title": "Placeholder: that one is a cumulus. A friend.",
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Alex pointing at clouds over the baroque square at dusk, a tablet of radar in hand",
+     "cap": "Placeholder: that one is a cumulus. A friend."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Alex pointing at clouds over the baroque square at dusk, a tablet of radar in hand",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Alex pointing at clouds over the baroque square at dusk, a tablet of radar in hand",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Alex pointing at clouds over the baroque square at dusk, a tablet of radar in hand",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Listen",
+     "fx": {
+      "sp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_rain",
+   "leg": "R6",
+   "wd": [
+    3,
+    4
+   ],
+   "slot": "a",
+   "at": "zamoly",
+   "label": "Which setup in the rain?",
+   "title": "Placeholder: which setup if it rains?",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Alex at the weather desk tent in the paddock, looking up from the radar",
+     "cap": "Placeholder: which setup if it rains?"
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Alex at the weather desk tent in the paddock, looking up from the radar",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Alex at the weather desk tent in the paddock, looking up from the radar",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Alex at the weather desk tent in the paddock, looking up from the radar",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Who's it for?",
+     "fx": {
+      "flag": "gyr_alex_asked"
+     }
+    },
+    {
+     "t": "Tell Alex",
+     "fx": {
+      "flag": "gyr_alex_con"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_big",
+   "leg": "R6",
+   "wd": [
+    5,
+    6
+   ],
+   "slot": "n",
+   "at": "zamoly",
+   "label": "After the storm",
+   "limit": "night",
+   "title": "Placeholder: stay?",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Alex on the lawn after the storm, rain shell open, the sky clearing behind",
+     "cap": "Placeholder: stay?"
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Alex on the lawn after the storm, rain shell open, the sky clearing behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Alex on the lawn after the storm, rain shell open, the sky clearing behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Alex on the lawn after the storm, rain shell open, the sky clearing behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay",
+     "fx": {
+      "sp": 8
+     },
+     "heart": true,
+     "need": {
+      "sp": 55
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "alex",
+         "up"
+        ]
+       ]
+      },
+      {
+       "kind": "insert",
+       "insert": "door",
+       "night": true
+      },
+      {
+       "kind": "black",
+       "cap": "Placeholder: the night."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "alex",
+         "flat"
+        ]
+       ],
+       "cap": "Placeholder: two coffees in the morning."
+      }
+     ]
+    },
+    {
+     "t": "Say goodnight",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "alex_last",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "n",
+   "at": "zamoly",
+   "label": "The last night",
+   "title": "Placeholder: the week ends.",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Alex leaning on a car at the lake edge at night, a printed forecast in hand",
+     "cap": "Placeholder: the week ends."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Alex leaning on a car at the lake edge at night, a printed forecast in hand",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Alex leaning on a car at the lake edge at night, a printed forecast in hand",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Alex leaning on a car at the lake edge at night, a printed forecast in hand",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "A clean goodbye",
+     "fx": {
+      "flag": "gyr_alex_memory",
+      "card": "gyr_card_alex"
+     }
+    },
+    {
+     "t": "Promise Havasu",
+     "fx": {
+      "flag": "hv_alex"
+     }
+    },
+    {
+     "t": "Ask Alex to follow",
+     "fx": {
+      "trav": 1
+     },
+     "need": {
+      "b": 50,
+      "sp": 60
+     }
+    },
+    {
+     "t": "Walk away",
+     "fx": {}
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "alex_d_storm",
+   "plan": "gyr_storm",
+   "scene": [
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Alex at the wheel of a car on a plains road, a thunderhead ahead over sunflowers",
+     "cap": "Placeholder: chase the storm."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Alex at the wheel of a car on a plains road, a thunderhead ahead over sunflowers",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Alex at the wheel of a car on a plains road, a thunderhead ahead over sunflowers",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Alex at the wheel of a car on a plains road, a thunderhead ahead over sunflowers",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "zamoly",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Alex at the wheel of a car on a plains road, a thunderhead ahead over sunflowers",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Faster",
+     "fx": {
+      "sp": 8,
+      "adr": true
+     },
+     "tone": "wild"
+    },
+    {
+     "t": "Watch",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "alex_d_oldtown",
+   "plan": "gyr_oldtown",
+   "scene": [
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Alex on a corner balcony in the old town at dusk, the cathedral hill behind",
+     "cap": "Placeholder: the old town."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Alex on a corner balcony in the old town at dusk, the cathedral hill behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Alex on a corner balcony in the old town at dusk, the cathedral hill behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Alex on a corner balcony in the old town at dusk, the cathedral hill behind",
+     "cap": "Placeholder: the moment of choice."
+    },
+    {
+     "bg": "oldtown",
+     "who": [
+      [
+       "alex",
+       "up"
+      ]
+     ],
+     "shot": "Side view: Alex on a corner balcony in the old town at dusk, the cathedral hill behind",
+     "cap": "Placeholder: one more beat."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Be honest",
+     "fx": {
+      "sp": 4
+     },
+     "tone": "honest"
+    },
+    {
+     "t": "Walk on",
+     "fx": {
+      "sp": 1
+     }
+    }
+   ]
+  }
+ ]
+}

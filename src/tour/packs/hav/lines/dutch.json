@@ -1,0 +1,904 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Boat's full.",
+    "Fish don't care who you are. I'm still deciding.",
+    "You can stand on the dock. It's public."
+   ],
+   "flat": [
+    {
+     "x": "Huh. Morning.",
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
+    },
+    "Not taking passengers.",
+    "Lake's open to everybody. I'm not.",
+    {
+     "x": "Motor's running. That's my answer.",
+     "at": "guideboat"
+    }
+   ],
+   "down": [
+    "Later. Or not.",
+    "Go ride. I'm busy being old.",
+    "Leave it. Whatever it is, leave it."
+   ],
+   "cold": [
+    "Mm.",
+    "You've got your own boat now. Go use it.",
+    "I said what I had to say. So did you.",
+    {
+     "x": "Your canopy's that way.",
+     "at": "coppercove"
+    }
+   ]
+  },
+  "0": {
+   "up": [
+    {
+     "x": "Glass this morning. You missed it.",
+     "when": {
+      "slot": "a"
+     }
+    },
+    "Racer. Huh. You're early for a racer.",
+    "Fish are biting. Don't make a thing of it.",
+    {
+     "x": "Step in the middle. Not the side. Middle.",
+     "at": "guideboat"
+    }
+   ],
+   "flat": [
+    {
+     "x": "You need the boat or the shade?",
+     "at": "guideboat"
+    },
+    "Net's by your foot. Don't step in it.",
+    "Lake's in a mood. Watch where you put your feet.",
+    {
+     "x": "Dutch. I run the boat. You sit in it.",
+     "at": "guideboat"
+    }
+   ],
+   "down": [
+    {
+     "x": "Heat's coming. Find shade by noon.",
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
+    },
+    "Heat's got everybody short. Me first.",
+    "Lake's low on patience. Me too.",
+    "Long week. Doesn't matter whose."
+   ],
+   "cold": [
+    "Yeah?",
+    "Rocks are slick by the ramp. Mind them.",
+    "Lake's got manners. Some folks don't.",
+    {
+     "x": "Pits are loud. I'm not here for the pits.",
+     "at": "coppercove"
+    }
+   ]
+  },
+  "1": {
+   "up": [
+    "You came back. Lake noticed.",
+    "Coffee's in the thermos. Cups are wherever you find them.",
+    "Got a striper at six. He was bigger than your ski.",
+    {
+     "x": "Sit in the bow. Feet off the rods.",
+     "at": "guideboat"
+    },
+    {
+     "x": "Two-fifteen. Still two-fifteen.",
+     "when": {
+      "flag": "hav_wind_known"
+     }
+    }
+   ],
+   "flat": [
+    "Morning. Or near enough.",
+    "Lake's thinking about something. Give her a minute.",
+    "Earl says you're all right. Earl says that about raccoons.",
+    {
+     "x": "Wind's not up yet. You can hear yourself.",
+     "at": "guideboat"
+    }
+   ],
+   "down": [
+    "Bad night? Lake had one too. Look at her.",
+    "Nobody sleeps race week. Not even the carp.",
+    "Sit. Don't talk. It helps."
+   ],
+   "cold": [
+    "Huh.",
+    "Boat's going out. You can be on it or not.",
+    "Lake forgets fast. I don't.",
+    {
+     "x": "Too many boats in here. You're one of them.",
+     "at": "coppercove"
+    }
+   ]
+  },
+  "2": {
+   "up": [
+    "Lake's flat for you. Don't waste it.",
+    "Brought a second cup. Somebody might as well use it.",
+    "You ride better than you talk. That's the right way round.",
+    {
+     "x": "Untie the bow line. You know which one by now.",
+     "at": "guideboat"
+    },
+    {
+     "x": "Checked the sky. Two-fifteen, same as I said.",
+     "when": {
+      "flag": "hav_wind_known"
+     }
+    }
+   ],
+   "flat": [
+    "Coffee's black. It's the only kind.",
+    "Heron's been on that rock since four. Patient bird.",
+    "Lake moved three feet of sand this week. Nobody asked her.",
+    {
+     "x": "Glass till noon. Then she changes her mind.",
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
+    },
+    {
+     "x": "Your canopy's flapping. Means the wind's on time.",
+     "at": "coppercove"
+    }
+   ],
+   "down": [
+    "You look the way the lake looks in August.",
+    "Sit. Nothing out here needs you to be anybody.",
+    "Rough one. Lake has those. She gets over it.",
+    {
+     "x": "Sea's in your face. I can tell. Lake's quieter.",
+     "when": {
+      "flag": "hav_dutch_sea"
+     }
+    }
+   ],
+   "cold": [
+    "You've got till the motor warms up.",
+    "Lake keeps score. So do I. Mine's shorter.",
+    "Coffee's still hot. That's not about you.",
+    {
+     "x": "Busy. The fish aren't, but I am.",
+     "at": "guideboat"
+    }
+   ]
+  },
+  "3": {
+   "up": [
+    "Kept you a cup. Don't make a speech about it.",
+    "Lake's been asking after you. Not in words.",
+    "Earl's telling the '86 story again. You're in it now.",
+    {
+     "x": "Good morning for it. Most are, if you're out early.",
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
+    },
+    "You've got a lake face now. Took you long enough.",
+    {
+     "x": "Take the tiller. I'll pretend not to watch.",
+     "at": "guideboat"
+    },
+    {
+     "x": "Two-fifteen. Look at you, remembering.",
+     "when": {
+      "flag": "hav_wind_known"
+     }
+    },
+    {
+     "x": "Grandfather fished the sea off Norway. I got his hands. Not the rest.",
+     "when": {
+      "flag": "hav_dutch_sea"
+     }
+    }
+   ],
+   "flat": [
+    "Sit where you sat last time.",
+    "Lake's in a good mood. Don't tell her I said so.",
+    "Forty years and she still keeps a secret or two.",
+    "Tamsin radioed. Wants you somewhere. I forgot where. On purpose.",
+    {
+     "x": "Mountains are close today. Means heat by noon.",
+     "at": "guideboat",
+     "when": {
+      "slot": "m"
+     }
+    },
+    {
+     "x": "Cast where the shadow ends. That's where they sit.",
+     "at": "guideboat"
+    },
+    {
+     "x": "Crowd's loud. Lake doesn't mind. She's heard worse.",
+     "at": "coppercove"
+    }
+   ],
+   "down": [
+    "Here. Coffee. Then whatever it is.",
+    "She had a bad year once. Came back. So will you.",
+    "Long face. Lake's got a long face too. Sit with her.",
+    {
+     "x": "You ride on that thing all year. The sea. I still can't figure it.",
+     "when": {
+      "flag": "hav_dutch_sea"
+     }
+    }
+   ],
+   "cold": [
+    "I'm not angry. I'm fishing.",
+    "You know where the boat is. You know when.",
+    "Lake doesn't hold a grudge. She just doesn't forget.",
+    {
+     "x": "Pits are full of people who think they know me. Go on.",
+     "at": "coppercove"
+    }
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "dutch_c_guide",
+   "ask": "Ask about guiding",
+   "st": 0,
+   "line": "Forty years. Folks catch fish, they think they did it. I let them.",
+   "opts": [
+    {
+     "t": "Ask what the trick is",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "Get up before the lake does, Dutch says. That's all of it."
+    },
+    {
+     "t": "Offer to bait hooks",
+     "fx": {
+      "b": 4,
+      "en": -5
+     }
+    },
+    {
+     "t": "Say you'd take the credit too",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "Dutch almost laughs. It's a near thing."
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_teacher",
+   "ask": "Ask who taught him the lake",
+   "st": 1,
+   "line": "Old river man. Knew it before the dam. Said the lake's just the river, waiting.",
+   "opts": [
+    {
+     "t": "Ask what the river was like",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "Red, Dutch says. Fast. Nobody's seen it red in a long time."
+    },
+    {
+     "t": "Ask what it's waiting for",
+     "tone": "cool",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "Dutch looks at you a while. Rain, he says. Or us to leave."
+    },
+    {
+     "t": "Just listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_cuts",
+   "ask": "Ask about the water",
+   "st": 2,
+   "line": "Shortage on the river. Arizona took the biggest cut. Some farms quit planting.",
+   "opts": [
+    {
+     "t": "Ask what it means for the lake",
+     "tone": "honest",
+     "fx": {
+      "t": 5
+     },
+     "r": "Down past Yuma, most years, it quits before it reaches the sea, Dutch says."
+    },
+    {
+     "t": "Say Miami has the opposite problem",
+     "tone": "funny",
+     "fx": {
+      "b": 3
+     },
+     "r": "Too much water, Dutch says. Huh. Can't picture it."
+    },
+    {
+     "t": "Say nothing. Watch the shore.",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_you",
+   "ask": "Let Dutch ask about the sea",
+   "st": 0,
+   "line": "Tamsin says you raced on the sea all year. What's it do, under you?",
+   "opts": [
+    {
+     "t": "Tell him it never holds still",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "Dutch nods slowly, like that answered something else."
+    },
+    {
+     "t": "Say your grandmother won't watch it",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Dutch nods. Some people know better than to watch water."
+    },
+    {
+     "t": "Say a lake's harder",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "Don't flatter her, Dutch says. She'll get ideas."
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_earl",
+   "ask": "Ask about Earl",
+   "st": 1,
+   "line": "Earl's been coming down since the pits were dirt. Tells it better every year.",
+   "opts": [
+    {
+     "t": "Ask if the story's true",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "bk": {
+       "earl": 1
+      }
+     },
+     "r": "Most of it, Dutch says. The good parts."
+    },
+    {
+     "t": "Say you'd like to hear it",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "bk": {
+       "earl": 2
+      }
+     }
+    },
+    {
+     "t": "Ask why he doesn't race",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     },
+     "r": "Somebody's got to tow Earl in, Dutch says."
+    }
+   ]
+  },
+  {
+   "id": "dutch_c_back",
+   "ask": "Bring him a thermos of black coffee",
+   "st": -1,
+   "line": "Coffee's coffee. Sit in the bow. Don't talk till the fish do.",
+   "opts": [
+    {
+     "t": "Say you were wrong",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 3
+     },
+     "r": "Dutch pours you a cup out of your own thermos."
+    },
+    {
+     "t": "Sit in the bow. Don't talk.",
+     "tone": "cool",
+     "fx": {
+      "t": 7
+     }
+    },
+    {
+     "t": "Explain yourself",
+     "fx": {
+      "t": 4
+     },
+     "r": "Dutch lets you finish. He lets the motor finish too."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Huh. Go on.",
+    "That so. Keep going.",
+    "Mm. Lake likes a good story. So do I, some days."
+   ],
+   "flat": [
+    "I'm listening. Fish aren't.",
+    "Go on. Slow. We're drifting anyway.",
+    "Mm."
+   ],
+   "down": [
+    "Huh. That's a weight.",
+    "Lake's heard worse. So have I.",
+    "Sit with it. The boat's in no hurry."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Huh. That's one.",
+    "Earl would laugh at that. Earl laughs at weather.",
+    "Not bad. Don't do it again."
+   ],
+   "flat": [
+    "That was a joke.",
+    "Write it down. I'll read it in winter.",
+    "Fish didn't think so either."
+   ],
+   "down": [
+    "Mm. No.",
+    "Keep it. Lake's not in the mood.",
+    "Try that on the heron. He's patient."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You read her right. She'll change the book on you next year.",
+   "Huh. Lake let you have it.",
+   "Rode it like you lived here. Don't move here."
+  ],
+  "pod": [
+   "On the box. Lake's been kinder to better.",
+   "Podium. Fine. Get some water in you.",
+   "Close enough to smell it. That's the lake's sense of humour."
+  ],
+  "pts": [
+   "Points. Wind took the rest.",
+   "Middle of the pack. Lake doesn't do favourites.",
+   "You finished. Half the boats on this lake can't say that."
+  ],
+  "back": [
+   "Back of the field. She had her say today.",
+   "She shook you off. She does that.",
+   "Bad day on a good lake. Happens."
+  ],
+  "dnf": [
+   "Boat's tied off. Your ski's on the trailer. Sit.",
+   "Lake took it. Lake gives things back, sometimes. Slowly.",
+   "Tell me what broke when you've got your breath back."
+  ],
+  "crash": [
+   "Grab the gunwale. Don't try to stand. I've got you.",
+   "She throws everybody once. Stay down a minute.",
+   "Saw it from the boat. You're in one piece. Stay that way."
+  ]
+ },
+ "beats": [
+  {
+   "id": "hav_wind",
+   "leg": "R9",
+   "wd": 2,
+   "slot": "a",
+   "at": "guideboat",
+   "label": "Dutch's boat, before the wind",
+   "scene": [
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Dutch sits in his dented aluminium boat on glassy blue water in early afternoon, rods racked, squinting down the lake at a dark line of ripples.",
+     "cap": "No ripple by the boat. Dutch hasn't cast in an hour. He's watching the far end."
+    },
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Dutch close in his boat in afternoon light, polarised glasses on their cord, one finger raised toward the camera, the lake still glassy behind.",
+     "say": [
+      [
+       "dutch",
+       "Sunday the wind comes on at two-fifteen. Not two. Not half past. Two-fifteen."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "card": "gyr_card_alex"
+       },
+       "cap": "Alex's forecast says the same, to the minute."
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Write it on your wrist",
+     "tone": "honest",
+     "fx": {
+      "flag": "hav_wind_known",
+      "t": 6,
+      "b": 3
+     },
+     "r": "Dutch watches you write it. He doesn't say good. He nods."
+    },
+    {
+     "t": "Ask how he knows",
+     "tone": "cool",
+     "fx": {
+      "flag": "hav_wind_known",
+      "b": 5
+     },
+     "r": "Forty years of watching, Dutch says, and goes back to watching."
+    }
+   ]
+  },
+  {
+   "id": "dutch_hour",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "m",
+   "ev": "pre",
+   "when": {
+    "flag": "hav_wind_known"
+   },
+   "scene": [
+    {
+     "kind": "card",
+     "cap": "Dead glass this morning. Dutch said two-fifteen. Moto 4 runs straight into it."
+    }
+   ]
+  },
+  {
+   "id": "dutch_line",
+   "leg": "R9",
+   "wd": 3,
+   "slot": "m",
+   "at": "guideboat",
+   "label": "Out on the glass with Dutch",
+   "scene": [
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Dutch at the tiller of his aluminium boat on glassy water at dawn, pointing a thermos cup south down the lake, red mountains mirrored.",
+     "say": [
+      [
+       "dutch",
+       "They keep this lake full. Pumps lift it over the mountains to Phoenix, Tucson."
+      ]
+     ]
+    },
+    {
+     "bg": "guideboat",
+     "who": [
+      [
+       "dutch",
+       "down"
+      ]
+     ],
+     "shot": "Dutch close in his boat at dawn, glasses pushed up, looking at the bare rocky shoreline, mouth a flat line in his grey beard.",
+     "say": [
+      [
+       "dutch",
+       "Upriver the big lakes wear a white ring on the rock. That's water that's gone."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Ask what happens if it runs short",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "Somebody far away decides, Dutch says. Again."
+    },
+    {
+     "t": "Pour him more coffee and watch the glass",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     }
+    },
+    {
+     "t": "Ask if he'd ever leave the lake",
+     "tone": "honest",
+     "need": {
+      "t": 55
+     },
+     "fx": {
+      "flag": "hav_dutch_sea",
+      "t": 5,
+      "b": 3
+     },
+     "then": [
+      {
+       "bg": "guideboat",
+       "who": [
+        [
+         "dutch",
+         "down"
+        ]
+       ],
+       "shot": "Dutch looks away across the glassy lake at dawn, glasses pushed up on his hat brim, rubbing his eyes with one heavy hand.",
+       "say": [
+        [
+         "dutch",
+         "Drove to California once, to see the sea. Saw it move. Turned the truck around."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hav_res",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "at": "enddock",
+   "title": "The lake's verdict",
+   "scene": [
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Dutch stands close at the shore end of a long wooden dock at night, hat in his hand, the lake black behind him, the bridge's glow far off.",
+     "cap": "Dutch is waiting where the dock meets the sand. Hat off, for once.",
+     "say": [
+      [
+       "dutch",
+       "She let you have the last word today. She doesn't, often."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "champ": true,
+        "crown": "win"
+       },
+       "say": [
+        [
+         "dutch",
+         "Both. Huh. Don't get used to it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "champ": true
+       },
+       "say": [
+        [
+         "dutch",
+         "One's the year. The other's a Sunday. Pick which you'll tell."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "crown": "win"
+       },
+       "say": [
+        [
+         "dutch",
+         "Which one counts? Ask me in ten years."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "dnf"
+        }
+       },
+       "cap": "Dutch towed you in. He doesn't say anything all the way back.",
+       "say": []
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        },
+        "flag": "hav_wind_known"
+       },
+       "say": [
+        [
+         "dutch",
+         "Wind came at two-fifteen. You knew. Good."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": "pod"
+        }
+       },
+       "say": [
+        [
+         "dutch",
+         "Podium. She blew, you held on. That's all there is to it."
+        ]
+       ]
+      },
+      {
+       "when": {
+        "res": {
+         "band": [
+          "pts",
+          "back"
+         ]
+        }
+       },
+       "say": [
+        [
+         "dutch",
+         "The lake doesn't care. That's what I like about it."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "bg": "enddock",
+     "who": [
+      [
+       "dutch",
+       "flat"
+      ]
+     ],
+     "shot": "Dutch walks away along the sandy shore toward moored fishing boats at night, seen from behind, hat back on, the dock out of frame.",
+     "cap": "He puts his hat back on and heads for the boats. He doesn't look down the dock.",
+     "say": [
+      [
+       "dutch",
+       "Wind's laid down. Go on."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "tr_boyd_fell"
+       },
+       "say": [
+        [
+         "dutch",
+         "Law boats out half of Friday night. Lake's quieter for it. Go on."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fx": {
+    "cue": "hav_shore"
+   }
+  },
+  {
+   "id": "hav_shore",
+   "leg": "R9",
+   "wd": 7,
+   "slot": "e",
+   "title": "The walk along the shore",
+   "fx": {
+    "cue": "enddock"
+   },
+   "scene": [
+    {
+     "bg": "coppercove",
+     "light": "night",
+     "who": [],
+     "shot": "The sand paddock after dark half packed away, canopies folding, trailers pulling out, the shore path running south along black water.",
+     "cap": "The paddock's coming down around you. Canopies folding, generators going quiet."
+    },
+    {
+     "bg": "enddock",
+     "light": "night",
+     "who": [],
+     "shot": "A shore path of packed sand along black water at night, small replica lighthouses lit on the rocks, a long dock ahead with one lamp at its end.",
+     "cap": "You walk the shore toward the dock. Every little lighthouse is lit."
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "hav_dutch_sea"
+   },
+   "x": "A postcard from California: \"Stood in it to the ankle. Cold. Once is plenty.\"",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "Dutch drove to the sea again in November.",
+     "This time he got out of the truck."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "hav_wind_known"
+   },
+   "x": "A text in November: \"Wind came at two-fifteen. Thought you'd want to know.\"",
+   "card": {
+    "pic": "guideboat",
+    "lines": [
+     "Dutch still keeps the hour.",
+     "Now somebody else does too."
+    ]
+   }
+  },
+  {
+   "x": "A photograph of the lake at dawn. No note. Dutch doesn't do notes.",
+   "card": {
+    "pic": "guideboat",
+    "lines": [
+     "Glass all the way to the mountains.",
+     "Dutch out in it, early, as always."
+    ]
+   }
+  }
+ ]
+}

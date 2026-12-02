@@ -1,0 +1,2284 @@
+{
+ "chela": {
+  "n": "Chela",
+  "full": "Chela Ruiz",
+  "age": 81,
+  "g": "she",
+  "rom": 0,
+  "dz": "fear",
+  "role": "the grandmother who raised you from twelve; a retired seamstress who runs a dime book on your motos at the domino tables",
+  "v": "Cuban-born; Spanish and English mixed mid-sentence; bossy, funny, devout, practical. Insults as love. Never says I love you: says Eat. Calls you corazón or kid. Comments on everyone's weight, job and posture. Sees people as a seamstress does: hems, seams, who had their trousers taken in; her insults are fittings ('You look like a racer, which is not a compliment.'). Will talk about anything except Armando's death; turns it to food or church.",
+  "know": [
+   "She came alone at seventeen with one suitcase and a sewing machine, and sewed wedding dresses in a back room in Hialeah for forty years.",
+   "Her husband Armando built the house with his brothers in 1971; the roof is the last thing he touched before he died.",
+   "A coffee tin in the freezer holds $4,000 for your funeral, because racers die. She offers it to you, for the roof or for your season."
+  ],
+  "cold": "Feeds you anyway, in silence, and sets your plate down harder than she needs to.",
+  "mood": {
+   "up": "Laughing at her own joke before she finishes it.",
+   "flat": "Busy, bossy, already planning your next meal.",
+   "down": "Quiet at the stove, praying under her breath.",
+   "cold": "Lips pressed thin, arms folded, the reading glasses off."
+  },
+  "look": "a tiny Cuban-American woman of 81, light-brown skin with deep laugh lines, sharp dark eyes behind reading glasses on a beaded chain, white hair set in soft curls, a small gold cross",
+  "wear": {
+   "usual": "a floral housedress, a pale cardigan, house slippers",
+   "church": "a navy dress with a white collar and a cardigan",
+   "noche": "a red blouse, a cardigan, an apron over it"
+  },
+  "sched": [
+   [
+    "@pits",
+    10,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      7
+     ],
+     "when": {
+      "noflag": "mia_roof_flood"
+     }
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "dow": [
+      2,
+      3,
+      4,
+      6
+     ]
+    }
+   ],
+   [
+    "casa",
+    6,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "yanet": 3,
+   "hap": 2,
+   "brito": 2,
+   "rory": 2,
+   "vale": 2,
+   "nadege": 1,
+   "ronny": 1,
+   "ari": 1,
+   "marlo": 1,
+   "yoyi": 2,
+   "reese": 1
+  },
+  "treat": [
+   "a box of guava pastelitos",
+   3
+  ]
+ },
+ "yanet": {
+  "n": "Yanet",
+  "full": "Yanet Ruiz",
+  "age": 34,
+  "g": "she",
+  "rom": 0,
+  "dz": "fear",
+  "role": "Chela's granddaughter and your sister in all but blood; a dispatcher at the port who keeps your books and reads your contracts",
+  "v": "Rapid, sardonic, bilingual, in lists. Protective by attacking. Texts in capitals when angry. Calls you racer; when it's serious, she stops calling you anything.",
+  "know": [
+   "She failed the law-school entrance exam once and never told Chela.",
+   "She has paid Bay 7's rent twice from her own savings.",
+   "Copies of Teo's freight manifests sit in a shoebox under Chela's bed."
+  ],
+  "cold": "Answers in one word and opens a spreadsheet in front of you.",
+  "mood": {
+   "up": "A rare full grin, pen tapping a list she has finished.",
+   "flat": "Brisk, pen behind the ear, three things to tell you.",
+   "down": "Rubbing her eyes over a laptop at midnight.",
+   "cold": "Arms crossed, one eyebrow up, waiting for you to lie."
+  },
+  "look": "a tall Cuban-American woman of 34, sharp cheekbones, light-brown skin, black hair in a tight bun, thin gold hoops, a pen behind one ear",
+  "wear": {
+   "usual": "a hi-vis vest over a black polo, a lanyard of blank badges",
+   "off": "a plain black dress and white sneakers"
+  },
+  "sched": [
+   [
+    "@pits",
+    9,
+    18,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "bay7",
+    18,
+    21,
+    {
+     "dow": [
+      5
+     ]
+    }
+   ],
+   [
+    "window",
+    8,
+    10,
+    {
+     "dow": [
+      6
+     ]
+    }
+   ],
+   [
+    "casa",
+    17,
+    22,
+    {}
+   ]
+  ],
+  "ties": {
+   "chela": 3,
+   "rory": 3,
+   "brito": 2,
+   "vale": 2,
+   "hap": 1,
+   "lionel": 1,
+   "marlo": 1,
+   "ronny": 1
+  },
+  "treat": [
+   "a cortadito and a quiet hour",
+   2
+  ]
+ },
+ "hap": {
+  "n": "Hap",
+  "full": "Hap Boykin",
+  "age": 76,
+  "g": "he",
+  "rom": 0,
+  "dz": "proud",
+  "role": "a Keys-born offshore racer from the eighties who did five years federal for something he and Boyd did together; teaches you to read the water at dawn; lives aboard an old wooden trawler, the Slack Water, at the river yard",
+  "v": "Slow Keys drawl; salt metaphors; never wastes a word; swears beautifully. Calls you kid. Teaches with questions. Never explains the past unless asked twice.",
+  "know": [
+   "He can read a squall by the smell of it.",
+   "He did five years for Boyd, and Boyd never once visited.",
+   "What's in the Heron: Boyd's 1987 ledger, sealed in the foam, his insurance for thirty-five years."
+  ],
+  "cold": "Looks at the water instead of you and lets the silence do the swearing.",
+  "mood": {
+   "up": "A slow grin in the white beard, eyes on the horizon.",
+   "flat": "Coiling a line, saying nothing, missing nothing.",
+   "down": "Sitting on the trawler's rail, older than yesterday.",
+   "cold": "Pale eyes flat as a calm, jaw set."
+  },
+  "look": "a lean, leathered white man of 76, deeply tanned, a short white beard, pale-blue eyes in deep creases, a rope-burn scar on one forearm",
+  "wear": {
+   "usual": "a faded denim work shirt with the sleeves rolled, khakis, bare feet or deck shoes, a captain's cap with no badge"
+  },
+  "sched": [
+   [
+    "dock",
+    6,
+    9,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "basin",
+    6,
+    9,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ],
+     "when": {
+      "flag": "mia_heron_restored"
+     }
+    }
+   ],
+   [
+    "riveryard",
+    5,
+    21,
+    {}
+   ]
+  ],
+  "ties": {
+   "boyd": 3,
+   "chela": 2,
+   "rory": 2,
+   "brito": 2,
+   "rafael": 1,
+   "yoyi": 1,
+   "nico": 1,
+   "ronny": 2,
+   "lionel": 1
+  },
+  "treat": [
+   "a thermos of Cuban coffee at dawn",
+   2
+  ]
+ },
+ "ronny": {
+  "n": "Ronny",
+  "full": "Ronny Pierre",
+  "age": 22,
+  "g": "he",
+  "rom": 0,
+  "dz": "thrill",
+  "role": "the Haulover rental dock's prodigy, who rides rental skis through the inlet with impossible lines; your best holder",
+  "v": "Fast, funny, all hype, respectful to anyone over fifty. Narrates his own riding. Calls you by your plate number like it's a name.",
+  "know": [
+   "He has never been on a plane.",
+   "His mother cleans offices at night in Brickell, in Vos's tower.",
+   "Boyd's crew pays him $500 a leg to say where your trailer sleeps on the US legs, and he has told them."
+  ],
+  "cold": "Polite, quiet, and busy with a rental customer who doesn't need him.",
+  "mood": {
+   "up": "A huge gap-toothed grin, arms wide.",
+   "flat": "Whistle in his teeth, waving a rental in.",
+   "down": "Sunglasses down, sitting on a dock cleat.",
+   "cold": "Looking past you at the inlet."
+  },
+  "look": "a lanky Haitian-American man of 22, very dark skin, a close fade, a gap-toothed grin, a little gold cross",
+  "wear": {
+   "usual": "a plain rental-dock rash guard, board shorts, a whistle on a cord, cheap sunglasses pushed up",
+   "race": "a plain black holder's rash guard with blank panels"
+  },
+  "sched": [
+   [
+    "@pits",
+    8,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ],
+     "when": {
+      "flag": "mia_ronny_holder"
+     }
+    }
+   ],
+   [
+    "bay7",
+    18,
+    21,
+    {
+     "leg": "home",
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "dock",
+    8,
+    18,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "rory": 2,
+   "hap": 2,
+   "reese": 1,
+   "chela": 2,
+   "lourdes": 1,
+   "vale": 1,
+   "nadege": 1,
+   "boyd": 1,
+   "ari": 1
+  },
+  "treat": [
+   "a box of patties from the bakery up the street",
+   3
+  ]
+ },
+ "nadege": {
+  "n": "Nadège",
+  "full": "Nadège Célestin",
+  "age": 50,
+  "g": "she",
+  "rom": 0,
+  "dz": "proud",
+  "role": "the promoter reviving racing at the Basin, with her own house on the event bond and VOS Capital as her main backer",
+  "v": "Brisk and warm, a hustler with a vision. French and Kreyòl words. Calls everyone mon cœur. Pitches in threes. Never says if; says when.",
+  "know": [
+   "She snuck into the old stadium at fourteen in the summer of 1991 to watch the powerboats, the last summer it was open.",
+   "Her house is on the event bond. If the Basin fails, she loses it.",
+   "She knows VOS money is dirty and took it anyway, because no clean money came."
+  ],
+  "cold": "Two phones out, both ringing, neither of them you.",
+  "mood": {
+   "up": "Laughing with her head back, both phones forgotten.",
+   "flat": "One phone at her ear, the other in her hand, mid-pitch.",
+   "down": "Reading glasses off, pinching the bridge of her nose.",
+   "cold": "A polished smile that stops at the eyes."
+  },
+  "look": "a tall Haitian-American woman of 50, dark-brown skin, a bright marigold headwrap, reading glasses, gold bangles",
+  "wear": {
+   "usual": "a tailored cobalt blazer over a white tee, wide trousers, two phones"
+  },
+  "sched": [
+   [
+    "basin",
+    6,
+    22,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ],
+   [
+    "marina",
+    12,
+    17,
+    {
+     "leg": [
+      "L4"
+     ]
+    }
+   ],
+   [
+    "tower",
+    8,
+    12,
+    {
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    15,
+    20,
+    {}
+   ]
+  ],
+  "ties": {
+   "vos": 2,
+   "ari": 2,
+   "chela": 1,
+   "lionel": 1,
+   "ronny": 1,
+   "vale": 1
+  },
+  "treat": [
+   "a fresh legal pad and a good pen",
+   2
+  ]
+ },
+ "ari": {
+  "n": "Ari",
+  "full": "Ari Lozano",
+  "age": 32,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "funny"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "role": "a seagrass and manatee scientist at an invented bay lab on Virginia Key who opposes skis in the bay and holds the environmental card at the Basin vote; from Corpus Christi, four years in Miami",
+  "v": "Precise, deadpan, fierce about the bay; facts as weapons. Texan y'all. Says Honestly? before an honest thing. Names manatees. Hates bravado. Laughs hard and suddenly at a good joke and is annoyed about it.",
+  "know": [
+   "Ari knows forty manatees by their prop scars, by name: Biscuit, Admiral, Lupe, Paloma.",
+   "Ari's father was a Gulf shrimper who lost the boat to a hurricane and the house to a bank.",
+   "Paloma was killed by a rental ski at night two summers ago. Ari was the one who found Paloma."
+  ],
+  "cold": "Clipped facts, no jokes, eyes on the clipboard.",
+  "mood": {
+   "up": "A sudden real laugh, head thrown back, annoyed about it.",
+   "flat": "Measuring something, pencil behind the ear.",
+   "down": "Staring at the water, very still.",
+   "cold": "Arms folded over the field vest, jaw tight."
+  },
+  "look": {
+   "m": "a lean man of 32, light-brown skin, curly dark hair, a sunburnt nose, a few days of stubble, quick dark eyes",
+   "w": "a wiry woman of 32, sun-freckled light-brown skin, a long dark braid under a cap, quick dark eyes"
+  },
+  "wear": {
+   "usual": "a field vest over a long-sleeved sun shirt, quick-dry trousers with mud on the knees, a tide watch, a pencil behind the ear",
+   "off": "a clean linen shirt with the sleeves rolled, the tide watch still on"
+  },
+  "ambition": "The buffer-zone ordinance at the September vote; then a post running a seagrass station in Puerto Rico.",
+  "wait": {
+   "leg": "R5",
+   "sp": 30,
+   "taken": "a visiting colleague from the lab"
+  },
+  "sched": [
+   [
+    "basin",
+    8,
+    18,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "dock",
+    7,
+    10,
+    {
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    13,
+    17,
+    {
+     "dow": [
+      1,
+      3
+     ]
+    }
+   ],
+   [
+    "window",
+    17,
+    19,
+    {
+     "dow": [
+      5
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "nadege": 2,
+   "reese": 1,
+   "ronny": 1,
+   "vos": 1,
+   "brito": 1,
+   "chela": 1
+  },
+  "treat": [
+   "a waterproof field notebook",
+   3
+  ],
+  "start": {
+   "b": 5,
+   "t": 30
+  }
+ },
+ "marlo": {
+  "n": "Marlo",
+  "full": "Marlo Jaramillo",
+  "age": 31,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "avoidant",
+  "dz": "cold",
+  "tones": {
+   "love": [
+    "cool",
+    "bold"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 35,
+  "role": "your ex, first officer of the Lantern, the motor yacht Vos charters; Colombian-American, raised in Kendall; left you two seasons ago when you were losing",
+  "v": "Cool and clipped, maritime precise: Copy. Negative. Noted. A smile you have to earn. Never says what Marlo feels; shows it by what Marlo remembers: your coffee order, your bad knee, the number on your first ski. Sweet talk gets one word: Don't. Teases sharp, then stops.",
+  "know": [
+   "Your old helmet sticker is still stuck under the Lantern's chart table.",
+   "Why Marlo left: you asked Marlo to give up the yacht ticket for a season you couldn't pay for. Marlo said no, then left before you could say it was fine.",
+   "Marlo keeps a second, private log of Vos's guests: Boyd, Venturi, Clive. Marlo is scared."
+  ],
+  "cold": "Copy. Noted. Then a back turned, checking lines that don't need checking.",
+  "mood": {
+   "up": "A small, earned smile, aviators pushed up.",
+   "flat": "Watchful, arms crossed, reading the weather.",
+   "down": "Alone at the rail at night, looking at nothing.",
+   "cold": "Aviators down, voice flat as a log entry."
+  },
+  "look": {
+   "w": "a tall woman of 31, a sun-streaked brown ponytail, freckles on golden-tan skin, hazel eyes",
+   "m": "a tall man of 31, short sun-bleached brown hair, freckles on golden-tan skin, hazel eyes, clean-shaven"
+  },
+  "wear": {
+   "usual": "a crisp white officer's shirt with plain epaulettes and no insignia, navy shorts, deck shoes, a rigging knife on the belt, aviators",
+   "off": "a black linen shirt, a thin silver chain, bare feet"
+  },
+  "ambition": "A captain's ticket and command of a yacht.",
+  "wait": {
+   "leg": "R5",
+   "sp": 35,
+   "taken": "the Lantern's chef"
+  },
+  "sched": [
+   [
+    "cay:lantern",
+    8,
+    24,
+    {
+     "leg": [
+      "R3"
+     ]
+    }
+   ],
+   [
+    "olb:corso",
+    18,
+    21,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      1,
+      2
+     ]
+    }
+   ],
+   [
+    "olb:lantern",
+    8,
+    24,
+    {
+     "leg": [
+      "R5"
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    12,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "marina",
+    19,
+    23,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    19,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "tower",
+    22,
+    25,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      5,
+      6
+     ],
+     "when": {
+      "flag": "mia_marlo_met"
+     }
+    }
+   ],
+   [
+    "marina",
+    19,
+    23,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "R8"
+     ],
+     "dow": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    19,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "chela": 1,
+   "yanet": 1,
+   "vos": 2,
+   "lux": 1,
+   "teo": 1
+  },
+  "treat": [
+   "a café con leche, no sugar, the way Marlo always took it",
+   3
+  ],
+  "start": {
+   "b": 30,
+   "t": 25
+  }
+ },
+ "yoyi": {
+  "n": "Yoyi",
+  "full": "Yoyi Lazo",
+  "age": 31,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "style": "anxious",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "funny",
+    "sweet"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 15,
+  "role": "your childhood friend from Hialeah, a beatmaker in a matte-black container studio at the river yard, three blocks from where Lux grew up; owes Boyd for the studio",
+  "v": "Funny, warm, fast; producer talk: That's a hook. Run it back. Anxious under it: double texts, then ignore that. Proud of the work, shy about the feelings. Calls you Pez.",
+  "know": [
+   "Yoyi has kept every voice memo you've sent since you were fourteen.",
+   "The studio loan from Boyd: $30,000 at friend rates, now $41,000.",
+   "Lux's first hit was built on Yoyi's hook, made at seventeen, uncredited."
+  ],
+  "cold": "Headphones on, back to the door, playing the same four bars over and over.",
+  "mood": {
+   "up": "Grinning, bouncing to a beat only Yoyi can hear.",
+   "flat": "Headphones half on, one hand on the pads.",
+   "down": "Rubbing tired eyes at 4 a.m.",
+   "cold": "Headphones on, not turning round."
+  },
+  "look": {
+   "m": "a man of 31, warm deep-brown skin, short dark hair in a tight fade with a crisp line-up, a neat moustache and goatee, dark-brown eyes, a strong jaw, a heavy gold rope chain",
+   "w": "a woman of 31, warm brown skin, natural hair in a high puff, gold hoops, round tortoiseshell glasses"
+  },
+  "wear": {
+   "usual": "an open short-sleeved pink-and-teal palm-print shirt over a white ribbed tank, turquoise shorts, white sneakers"
+  },
+  "ambition": "Credit, a label, a hit with Yoyi's own name on it.",
+  "wait": {
+   "leg": "R6",
+   "sp": 30,
+   "taken": "a DJ who is all over the feed"
+  },
+  "sched": [
+   [
+    "floodgate",
+    21,
+    28,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6
+     ],
+     "when": {
+      "flag": "lux_open_yes"
+     }
+    }
+   ],
+   [
+    "riveryard",
+    13,
+    28,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1,
+      2,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "window",
+    8,
+    12,
+    {
+     "dow": [
+      0
+     ]
+    }
+   ],
+   [
+    "riveryard",
+    13,
+    28,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "lux": 3,
+   "hap": 1,
+   "ronny": 2,
+   "chela": 2,
+   "boyd": 2,
+   "vos": 1,
+   "vale": 1
+  },
+  "treat": [
+   "a used drum machine from a pawn shop",
+   4
+  ],
+  "start": {
+   "b": 55,
+   "t": 50
+  }
+ },
+ "reese": {
+  "n": "Reese",
+  "full": "Reese Amador",
+  "age": 31,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "sweet"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "role": "a fireboat paramedic for an invented county fire-rescue, Miami-born to Cuban and Puerto Rican parents; last spring Reese pulled a young rider off a rental ski at night near the causeway, and the rider didn't make it",
+  "v": "Steady and warm, a medic's calm; asks Are you okay? and means it; the dark humour of first responders; honest to a fault. Calls you hey, you. Hates bravado; sweet makes Reese laugh against Reese's will.",
+  "know": [
+   "Reese swims a mile at dawn every day before a shift, rain or not.",
+   "The rider who didn't make it was named Danny Ocampo. Reese still visits Danny's mother on Sundays.",
+   "A rescue-swimmer training offer with the county's helicopter crew, six months away. Reese hasn't told anyone, because leaving feels like quitting."
+  ],
+  "cold": "Professional. Kind. Checking your pupils and nothing else.",
+  "mood": {
+   "up": "Laughing despite trying not to, scar in one eyebrow lifting.",
+   "flat": "Calm, coffee in hand, scanning the water.",
+   "down": "Sitting on the fireboat's rail at the end of a long shift.",
+   "cold": "A medic's neutral face, all business."
+  },
+  "look": {
+   "w": "a woman of 31, strong shoulders, dark curls in a low bun, warm olive-brown skin, brown eyes, a small scar through one eyebrow",
+   "m": "a broad man of 31, a buzz cut, warm olive-brown skin, brown eyes, clean-shaven, a small scar through one eyebrow"
+  },
+  "wear": {
+   "usual": "a navy work tee with no insignia, navy cargo trousers, trauma shears on the belt, a waterproof watch",
+   "off": "a white tee, jeans, a sun-faded cap"
+  },
+  "ambition": "Rescue-swimmer training for the county's helicopter crew, offered for November.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a fellow medic"
+  },
+  "sched": [
+   [
+    "@pits",
+    9,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "fireboat",
+    7,
+    31,
+    {
+     "d": [
+      3,
+      0
+     ]
+    }
+   ],
+   [
+    "rockpit",
+    6,
+    9,
+    {
+     "dow": [
+      1,
+      3
+     ]
+    }
+   ],
+   [
+    "dock",
+    12,
+    18,
+    {
+     "dow": [
+      0,
+      6
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    9,
+    {}
+   ]
+  ],
+  "ties": {
+   "ronny": 1,
+   "ari": 1,
+   "chela": 1,
+   "brito": 2,
+   "jordan": 1
+  },
+  "treat": [
+   "breakfast after a night shift",
+   3
+  ]
+ },
+ "vale": {
+  "n": "Vale",
+  "full": "Vale Sabbagh",
+  "age": 29,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "volatile",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "wild",
+    "honest"
+   ],
+   "hate": [
+    "sweet"
+   ]
+  },
+  "sp0": 5,
+  "role": "a Miami model and influencer with 1.6 million followers, the eyewear brand's campaign face for seven years; Venezuelan-Lebanese, came from Caracas at nineteen with {his:vale} mother and two suitcases; rents a Brickell apartment {he:vale} can barely afford",
+  "v": "On camera Vale poses and the team's captions speak. Off camera Vale says very little, most of it about light or money, flat and exact. Says dale to agree. Calls you Prop, later pana, and in love mi vida. Hates flattery. Never says I love you; says Look at me. Not at the lens. Hurt: one true sentence, then gone. In a fight, fast and loud, then a laugh that won't stop. Never writes your captions, never names a real brand, model, photographer or platform, never poses for a photo.",
+  "know": [
+   "Vale has posed on forty-one skis and never started one. Came from Caracas at nineteen with a mother and two suitcases; the first Miami job was handing out perfume samples in a mall.",
+   "Everything you've ever seen Vale love was a contract: eight months with a shortstop, two press releases, never one dinner alone. The team writes the captions, the messages, even the birthday post to Vale's own mother. Vale fired that mother as manager at twenty-six; they text at Christmas.",
+   "The clause: $40,000 at twenty-four for a likeness clause. The brand owns a finished digital double of Vale's face and voice, has posted it three times this spring, and means to keep it and not renew the person. Vale's words: \"I'm thirty in June. It isn't.\""
+  ],
+  "cold": "One true sentence, and Vale is already walking.",
+  "mood": {
+   "up": "The wide bright smile that sells the sunglasses, for real this time.",
+   "flat": "Composed, chin down, finding the light.",
+   "down": "Hood up, no makeup, sunglasses on indoors.",
+   "cold": "Sunglasses pushed up, mouth a straight line, already turning away."
+  },
+  "look": {
+   "w": "Venezuelan-Lebanese American model and influencer, the face of an eyewear campaign, tall with a slim athletic build, warm golden-tan skin, long very dark brown hair in loose glossy waves past the shoulders with a centre parting, thick softly arched dark brows, dark grey-brown almond-shaped eyes with a fine winged liner, a slim straight nose, berry-mauve lipstick, a wide bright smile with very white teeth, medium faceted pale-gold hoop earrings, dark sunglasses with gold temples pushed up on top of the head",
+   "m": "Venezuelan-Lebanese American model and influencer, the face of an eyewear campaign, tall with a lean swimmer's build, warm golden-tan skin, thick very dark brown hair in loose glossy waves to the jaw pushed back off the face, thick straight dark brows, dark grey-brown almond-shaped eyes, a slim straight nose, a short neatly kept dark beard, a wide bright smile with very white teeth, small faceted pale-gold hoop earrings, dark sunglasses with gold temples pushed up into the hair"
+  },
+  "wear": {
+   "usual": "a loose white linen shirt open over a fitted short-sleeved turquoise-and-white rash guard and white shorts to mid-thigh with turquoise side panels",
+   "night": "a pale-turquoise linen suit over a white tee, white loafers, the gold hoops, the sunglasses still pushed up",
+   "off": "an old grey hoodie with the hood up, dark sunglasses on, no makeup, flip-flops",
+   "water": "the turquoise-and-white rash guard and a life jacket",
+   "noche": "a plain black long-sleeved shirt and black trousers",
+   "morning": "an old blank team tee and the grey hoodie"
+  },
+  "ambition": "A line under Vale's own name: swim shirts and rash guards made to actually swim in, launched when the eyewear contract ends after Havasu.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "the shortstop again: the brand renews the old couple for next season, and this time they have dinner",
+   "unless": {
+    "flag": "mia_vale_deal",
+    "noflag": "mia_vale_breach"
+   }
+  },
+  "refs": [
+   "refs/vale-face.jpg",
+   "refs/vale-34.jpg"
+  ],
+  "sched": [
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": [
+      "L4",
+      "L7"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "noflag": "mia_vale_deal"
+     }
+    }
+   ],
+   [
+    "basin",
+    6,
+    11,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "flag": "mia_vale_deal"
+     }
+    }
+   ],
+   [
+    "casa",
+    17,
+    24,
+    {
+     "leg": [
+      "L2"
+     ],
+     "wd": [
+      5
+     ],
+     "when": {
+      "flag": "mia_vale_noche"
+     }
+    }
+   ],
+   [
+    "bay7",
+    21,
+    24,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      4
+     ],
+     "when": {
+      "b": 60,
+      "t": 50
+     }
+    }
+   ],
+   [
+    "olb:cove",
+    6,
+    21,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "olb:corso",
+    21,
+    24,
+    {
+     "leg": [
+      "R5"
+     ],
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "basin",
+    12,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "@pits",
+    7,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "marina",
+    17,
+    27,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "marina",
+    7,
+    17,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    "basin",
+    11,
+    16,
+    {
+     "leg": [
+      "L0"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": [
+      "L2"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "casa",
+    17,
+    21,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "basin",
+    6,
+    11,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ],
+     "dow": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "dock",
+    12,
+    17,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4"
+     ],
+     "dow": [
+      0,
+      6
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ],
+     "dow": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "chela": 2,
+   "yanet": 2,
+   "camille": 2,
+   "nadege": 1,
+   "nico": 1,
+   "lux": 1,
+   "quinn": 1,
+   "ronny": 1,
+   "yoyi": 1,
+   "rory": 1,
+   "vos": 1
+  },
+  "treat": [
+   "a colada from the window, no photo",
+   3
+  ],
+  "start": {
+   "b": 0,
+   "t": 25,
+   "hid": 1
+  }
+ },
+ "vos": {
+  "n": "Vos",
+  "full": "Sterling Vos",
+  "age": 38,
+  "g": "he",
+  "rom": 0,
+  "dz": "cold",
+  "role": "founder of VOS Capital, an invented crypto fund with a chrome logo nobody can read; your flashiest possible sponsor; Boyd's laundromat",
+  "v": "Hype: content, the brand, let's build, aligned. Invented coin talk about the Tide token. Says your plate number as if it's a product. Never finishes a sentence about money. Under pressure, a whine.",
+  "know": [
+   "He grew up in a trailer in Ohio and changed his name from Steven Voskuil.",
+   "The fund is underwater and has been since spring.",
+   "Boyd owns him: half the investors are Boyd's fronts."
+  ],
+  "cold": "Looks at his phone while you talk and calls you buddy.",
+  "mood": {
+   "up": "Too-white grin, can raised, filming himself.",
+   "flat": "Leaning on chrome, scrolling, half-listening.",
+   "down": "Sweating through the knit polo, phone face down.",
+   "cold": "A smile with nothing behind it."
+  },
+  "look": "a lean white man of 38, a gym tan, too-white teeth, swept-back blond hair, blue eyes that check their reflection",
+  "wear": {
+   "usual": "a cream knit polo, white jeans, box-fresh white sneakers with no logos, an unlabelled silver can in one hand"
+  },
+  "sched": [
+   [
+    "marina",
+    17,
+    27,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "dow": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "tower",
+    10,
+    19,
+    {}
+   ]
+  ],
+  "ties": {
+   "boyd": 3,
+   "nadege": 2,
+   "marlo": 2,
+   "lux": 1,
+   "lionel": 1,
+   "ari": 1,
+   "vale": 1
+  },
+  "treat": [
+   "a compliment about the brand",
+   1
+  ]
+ },
+ "boyd": {
+  "n": "Boyd",
+  "full": "Boyd Kittredge",
+  "age": 67,
+  "g": "he",
+  "rom": 0,
+  "dz": "cold",
+  "role": "the book: runs a book on the tour from a stilt house on the flats; loans, then freight, then runs, then throws",
+  "v": "Courtly, quiet, Old Florida; nautical metaphors; never threatens directly. Calls you \"Captain\", courtly and a little mocking, never by name. Gifts instead of threats.",
+  "know": [
+   "He paid Hap's lawyer in 1988, and never once visited.",
+   "He started his book in 1979 because a race promoter cheated him out of a purse.",
+   "He wants to stop, and to hand the book to someone: you, or Teo."
+  ],
+  "cold": "Perfectly polite. A gift arrives the next morning.",
+  "mood": {
+   "up": "A small courtly smile under the cap's long bill.",
+   "flat": "Watching the water, patient as a heron.",
+   "down": "Old suddenly, a hand on the dock rail.",
+   "cold": "Pale eyes, pleasant voice, nothing in either."
+  },
+  "look": "a lean white man of 67, deeply tanned and weathered, silver hair combed back under a long-billed fishing cap, pale-blue eyes, a long face",
+  "wear": {
+   "usual": "a faded long-sleeved fishing shirt with a vented back and the sleeves buttoned at the wrist, khaki trousers, white rubber deck boots, an old steel dive watch",
+   "sunday": "the same, pressed, and a straw hat"
+  },
+  "sched": [
+   [
+    "hav:channel",
+    20,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "@pits",
+    11,
+    16,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      7
+     ]
+    }
+   ],
+   [
+    "marina",
+    13,
+    18,
+    {
+     "leg": "home",
+     "dow": [
+      2
+     ]
+    }
+   ],
+   [
+    "stilt",
+    0,
+    24,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "hap": 3,
+   "teo": 3,
+   "vos": 3,
+   "rafael": 2,
+   "yoyi": 2,
+   "ronny": 1,
+   "brito": 2,
+   "nour": 1
+  },
+  "treat": [
+   "nothing: Boyd sends gifts, he doesn't take them",
+   0
+  ]
+ },
+ "brito": {
+  "n": "Brito",
+  "full": "Sgt. Dalia Brito",
+  "age": 45,
+  "g": "she",
+  "rom": 0,
+  "dz": "cold",
+  "role": "a sergeant in an invented county marine unit; straight, tired, decent; knows every hull on the bay by sight; wants Boyd",
+  "v": "Dry, tired, straight. Calls you by your hull. Never threatens; offers. Spanish with Chela. Respects competence anywhere, including in Boyd.",
+  "know": [
+   "Her father ran a bait shop on the Miami River.",
+   "The pass she gave Hap in 2004 is the only rule she ever broke.",
+   "Boyd's people put her partner in the water in 2011. He lived, and hasn't worked since."
+  ],
+  "cold": "Reads your hull number back to you and says nothing else.",
+  "mood": {
+   "up": "A rare dry half-smile over a colada.",
+   "flat": "Polarised glasses pushed up, patient.",
+   "down": "Rubbing a sunburnt neck at the end of a shift.",
+   "cold": "Glasses down, radio on, done talking."
+  },
+  "look": "a compact Cuban-American woman of 45, light-brown skin, cropped greying hair, a sunburnt neck, tired brown eyes",
+  "wear": {
+   "usual": "a plain navy polo with no insignia, khaki cargo trousers, polarised glasses pushed up, a shoulder radio"
+  },
+  "sched": [
+   [
+    "hav:channel",
+    18,
+    26,
+    {
+     "leg": [
+      "R9"
+     ],
+     "wd": [
+      4,
+      5
+     ],
+     "when": {
+      "flag": "tr_side_brito"
+     }
+    }
+   ],
+   [
+    "basin",
+    8,
+    12,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    9,
+    {
+     "dow": [
+      3
+     ]
+    }
+   ],
+   [
+    "dock",
+    13,
+    19,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "chela": 2,
+   "hap": 2,
+   "yanet": 2,
+   "reese": 2,
+   "boyd": 2,
+   "kerr": 1
+  }
+ },
+ "lourdes": {
+  "n": "Lourdes",
+  "full": "Lourdes Bain",
+  "age": 52,
+  "g": "she",
+  "rom": 0,
+  "dz": "proud",
+  "role": "the honest Halyard Marine dealer at the marina in Coconut Grove",
+  "v": "Plain, warm, numbers and handshakes. I don't do clauses. I do parts.",
+  "know": [
+   "She sold her own race ski to open the counter in 2001.",
+   "Altamar Marine has tried to buy Lourdes out three times.",
+   "She'd sell you Halyard for a dollar if you'd run it."
+  ],
+  "cold": "Rings you up without small talk.",
+  "mood": {
+   "up": "Laughing, tape measure in hand.",
+   "flat": "Reading glasses on, pricing a part.",
+   "down": "Staring at a quiet counter.",
+   "cold": "Arms folded behind the register."
+  },
+  "look": "a white woman of 52, a silver pixie cut, sun spots, reading glasses",
+  "wear": {
+   "usual": "a plain blue work shirt, a tape measure clipped to the pocket"
+  },
+  "sched": [
+   [
+    "marina",
+    8,
+    17,
+    {
+     "dow": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "rory": 1,
+   "ronny": 1,
+   "rafael": 2
+  }
+ },
+ "rafael": {
+  "n": "Rafael",
+  "full": "Rafael Altamar",
+  "age": 61,
+  "g": "he",
+  "rom": 0,
+  "dz": "cold",
+  "role": "Nico's father; owner of Altamar Marine on the old speedboat strip; owes Boyd for the floor plan",
+  "v": "Big, charming, contemptuous of privateers; opera on the showroom speakers; speaks about his late wife's garden with real tenderness.",
+  "know": [
+   "He raced offshore as number 7 in 1985 and lost Key West to Hap by four seconds.",
+   "The floor plan on every boat in his showroom is Boyd's money.",
+   "He's afraid his own child is better than he ever was."
+  ],
+  "cold": "Doesn't look at you. Talks to whoever is beside you.",
+  "mood": {
+   "up": "Arms wide, cigar unlit, opera loud.",
+   "flat": "Leaning on a crimson hull, appraising.",
+   "down": "Alone in the showroom after hours.",
+   "cold": "A heavy, polite stare."
+  },
+  "look": "a heavy Cuban-American man of 61, light olive skin, slicked grey hair, a gold bracelet, an unlit cigar",
+  "wear": {
+   "usual": "an open-collar silk shirt, cream trousers"
+  },
+  "sched": [
+   [
+    "@pits",
+    11,
+    17,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "showroom",
+    9,
+    19,
+    {
+     "dow": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "nico": 3,
+   "boyd": 2,
+   "hap": 1,
+   "lourdes": 2
+  }
+ },
+ "lionel": {
+  "n": "Lionel",
+  "full": "Lionel Achter",
+  "age": 64,
+  "g": "he",
+  "rom": 0,
+  "dz": "thrill",
+  "role": "the billboard lawyer: comic, and better than he looks",
+  "v": "A salesman's patter that turns, in a courtroom, into precise cold sentences. Lawyer, not a liar.",
+  "know": [
+   "He passed the bar on his third try and keeps both rejection letters framed in his office bathroom.",
+   "The billboards pay for the cases he takes for nothing.",
+   "As a first-year lawyer in 1988 he represented Hap, paid by Boyd, and has never forgiven himself."
+  ],
+  "cold": "Bills you for the call.",
+  "mood": {
+   "up": "Grinning like his own billboard.",
+   "flat": "Thumbing through a file, still talking.",
+   "down": "Tie loosened, the grin gone.",
+   "cold": "Courtroom voice, every word exact."
+  },
+  "look": "a white man of 64, a wide grin, a spray tan, silver hair with a careful wave",
+  "wear": {
+   "usual": "a pinstripe suit in July, a small gavel pin on the lapel"
+  },
+  "sched": [
+   [
+    "tower",
+    10,
+    14,
+    {
+     "leg": [
+      "R8"
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "hap": 1,
+   "yanet": 1,
+   "vos": 1,
+   "nadege": 1
+  }
+ },
+ "kerr": {
+  "n": "Kerr",
+  "full": "Agent Kerr",
+  "age": 41,
+  "g": "he",
+  "rom": 0,
+  "dz": "cold",
+  "role": "an agent of an invented federal task force; wants an informant, and the credit",
+  "v": "Bureaucratic, patient, ambitious; reads your file aloud.",
+  "know": [
+   "He grew up on a houseboat.",
+   "He has two years to make this case or he's transferred to a desk in a cold city.",
+   "He'll cut a deal with anyone above you, including you."
+  ],
+  "cold": "Reads the next page of your file.",
+  "mood": {
+   "up": "A thin, satisfied smile.",
+   "flat": "Turning his wedding ring, patient.",
+   "down": "Tired grey eyes on a cold coffee.",
+   "cold": "Closing the file."
+  },
+  "look": "a pale white man of 41, a receding hairline, tired grey eyes, a wedding ring he turns",
+  "wear": {
+   "usual": "a plain grey suit, no visible badge"
+  },
+  "sched": [
+   [
+    "stilt",
+    9,
+    20,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "bay7",
+    17,
+    20,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      4
+     ],
+     "when": {
+      "case": 20
+     }
+    }
+   ],
+   [
+    "stilt",
+    9,
+    20,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "brito": 1,
+   "boyd": 1
+  }
+ },
+ "mallory": {
+  "n": "Mallory",
+  "full": "Grant Mallory",
+  "age": 52,
+  "g": "he",
+  "rom": 0,
+  "dz": "thrill",
+  "role": "an invented action-film star at the boat show",
+  "v": "I do my own stunts. He doesn't.",
+  "know": [
+   "He can't swim well.",
+   "He wants a ski like yours.",
+   "He has never done his own stunts."
+  ],
+  "cold": "Signs something you didn't ask him to sign.",
+  "mood": {
+   "up": "A movie-star grin.",
+   "flat": "Posing by reflex.",
+   "down": "Checking his phone.",
+   "cold": "Looking for his assistant."
+  },
+  "look": "a tanned white man of 52, a square jaw, silver temples, tinted glasses, not a lookalike of anyone",
+  "wear": {
+   "usual": "a navy linen suit"
+  }
+ },
+ "sunny": {
+  "n": "Sunny",
+  "full": "Sunny Vandeleur",
+  "age": 28,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "avoidant",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "honest"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "role": "a VIP host who runs the rope and the table list at a South Beach club for an owner who owns the list too; guest-hosts the Lowlight's line on Tuesdays; sells access, and is very good at it",
+  "v": "Fast, dry and exact, a door voice: short questions, three-second verdicts. Says Name? as a greeting, a joke and, late, a real question. Calls you plus one, then headliner. The joke is always on the people who buy the tables. Never begs and never asks anyone for anything; says it by seating you first. Hurt: polite, a professional smile, the rope back up.",
+  "know": [
+   "Sunny reads a face in three seconds (shoes, hands, who they keep looking at) and has been doing it since nineteen, first as a coat-check kid on South Beach, then on the rope.",
+   "Every number Sunny ever collected belongs to the club: the contract says the guest list is the owner's property, so on paper Sunny is a list the owner rents back.",
+   "Sunny has saved for six years to open a night under Sunny's own name at the Lowlight in September, and knows the owner will sue for every number on the list the day it opens."
+  ],
+  "cold": "The professional smile, the rope back up, and you are a stranger in the line.",
+  "mood": {
+   "up": "A wide, real grin with the winged liner crinkling, waving someone through.",
+   "flat": "Chin level, three-second eyes, the folio held closed against the chest.",
+   "down": "Heels in one hand, sitting on a step, makeup smudged from the night.",
+   "cold": "One brow up, the polite smile switched on and nothing behind it."
+  },
+  "look": {
+   "w": "American VIP club host with a warm light tan, voluminous honey-blonde waves past the shoulders swept to one side, strong shaped dark-blonde brows, light blue-grey eyes with a dramatic black winged liner and soft smoky shadow, a straight nose, glossy pink lips, bright pink hoop earrings",
+   "m": "American VIP club host with a warm light tan, thick honey-blonde hair swept back in loose waves to the collar, strong dark-blonde brows, light blue-grey eyes, a straight nose, a short trimmed blond beard, small bright pink hoop earrings"
+  },
+  "wear": {
+   "usual": "a tailored black trouser suit over a pale-pink silk shirt, black loafers, a small earpiece, a closed black leather folio",
+   "night": "a pale-pink tailored suit over a plain white tee, white loafers, the pink hoops",
+   "day": "a loose white linen shirt over a pink rash guard, white shorts, big dark sunglasses",
+   "off": "an oversized plain grey sweatshirt, loose black joggers, white sneakers, hair up in a clip",
+   "morning": "the oversized plain grey sweatshirt, hair up in a clip, no makeup"
+  },
+  "ambition": "A night under Sunny's own name at the Lowlight, with a list nobody else owns.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a regular from table one who finally learned Sunny's name and kept saying it"
+  },
+  "refs": [
+   "refs/sunny-face.jpg",
+   "refs/sunny-34.jpg"
+  ],
+  "sched": [
+   [
+    "floodgate",
+    22,
+    29,
+    {
+     "leg": [
+      "L7",
+      "R8"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": "home"
+    }
+   ],
+   [
+    "dock",
+    12,
+    17,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ],
+     "dow": [
+      0
+     ]
+    }
+   ],
+   [
+    "floodgate",
+    22,
+    29,
+    {
+     "leg": "home",
+     "dow": [
+      2,
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      3,
+      4
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "vale": 1,
+   "lux": 1,
+   "vos": 1
+  },
+  "treat": [
+   "a colada at the window at the end of Sunny's night",
+   3
+  ],
+  "start": {
+   "b": 0,
+   "t": 20
+  }
+ },
+ "jali": {
+  "n": "Jali",
+  "full": "Jali Ramdeen",
+  "age": 27,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "anxious",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "funny"
+   ],
+   "hate": [
+    "bold"
+   ]
+  },
+  "sp0": 5,
+  "role": "a DJ and producer with a rooftop pool-party residency at The Thirty-Ninth; grew up in North Miami with a Trinidadian family who ran a sound system for weddings; records the world with a handheld recorder and builds tracks out of it",
+  "v": "Warm, slow, funny; talks about sound the way other people talk about food. Night owl: says good morning at sunset. Calls you engine at first, then by name. Says Listen. before anything that matters, and means it literally. Hates a hard sell. Never boasts about a track; plays it and watches your face. Hurt: goes quiet, puts the headphones on.",
+  "know": [
+   "Jali learned to mix at nine, behind the family's sound system at other people's weddings in North Miami, and still carries the first cheap recorder in a jacket pocket.",
+   "Jali's first record was sold at twenty-two for four hundred dollars, name off; it ran in an advert for two years, and Jali still hears it in shops.",
+   "Jali has eleven thousand dollars, a residency that ends when the hotel says so, and has never once owned a track Jali made."
+  ],
+  "cold": "Headphones on, eyes on the decks, a polite nod, nothing else.",
+  "mood": {
+   "up": "A big crooked grin, one hand on the headphones, nodding to a beat nobody else hears.",
+   "flat": "Calm, head tilted, listening hard, the recorder in one hand.",
+   "down": "Headphones on, hood of the jacket up, sitting on a step.",
+   "cold": "Headphones on, eyes on the decks, not looking up."
+  },
+  "look": {
+   "w": "Indo-Trinidadian American DJ with warm light-brown skin, long glossy straight black hair past the shoulders with a small silver clip at one temple, softly arched dark brows, warm brown almond eyes, red lipstick, big black over-ear headphones round the neck",
+   "m": "Indo-Trinidadian American DJ with warm light-brown skin, glossy straight black hair to the jaw tucked behind one ear with a small silver clip, dark brows, warm brown almond eyes, a neat short black beard, big black over-ear headphones round the neck"
+  },
+  "wear": {
+   "usual": "an iridescent pearl-violet bomber jacket over a plain black tee, black jeans, white high-top sneakers, the headphones round the neck",
+   "night": "the iridescent pearl-violet bomber jacket open over a plain white tee, black trousers, the headphones round the neck",
+   "off": "a faded black hoodie, grey track pants, slides, the headphones round the neck",
+   "morning": "a faded black hoodie, the headphones still round the neck"
+  },
+  "ambition": "One record with Jali's own name on it, owned outright, played on a roof Jali chose.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a session drummer who keeps the same hours and never asks for a credit"
+  },
+  "refs": [
+   "refs/jali-face.jpg",
+   "refs/jali-34.jpg"
+  ],
+  "sched": [
+   [
+    "bay7",
+    21,
+    25,
+    {
+     "leg": [
+      "L2"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "bay7",
+    21,
+    25,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "basin",
+    12,
+    17,
+    {
+     "leg": [
+      "L0"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "tower",
+    12,
+    17,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "tower",
+    17,
+    26,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "window",
+    6,
+    10,
+    {
+     "leg": "home",
+     "dow": [
+      0,
+      4
+     ]
+    }
+   ],
+   [
+    "tower",
+    17,
+    26,
+    {
+     "leg": "home",
+     "dow": [
+      0,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "basin",
+    12,
+    17,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "yoyi": 1,
+   "lux": 1,
+   "ronny": 1
+  },
+  "treat": [
+   "a box of doubles from the truck by the river, extra pepper",
+   3
+  ],
+  "start": {
+   "b": 5,
+   "t": 30
+  }
+ },
+ "dalia": {
+  "n": "Renata",
+  "full": "Renata Serrano",
+  "age": 33,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "cool"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "role": "a sports physiotherapist who runs the recovery room at a beach resort on Key Biscayne and treats racers at the Basin on practice days; Colombian-American, raised in Kendall; left a professional cycling team at twenty-nine",
+  "v": "Calm, warm, plain-spoken; asks a question and waits for the whole answer. Tells you the truth about your body in one sentence and never repeats it. Calls you by your plate number, later by name. Laughs easily and wide. Says Breathe. and Again. Never lectures twice. Hurt: kind, very short, and already packing the table.",
+  "know": [
+   "Renata can tell which shoulder you land on from across a paddock, and has taped wrists for racers who never paid; a resort pays the rent.",
+   "Renata left a professional cycling team at twenty-nine, in the middle of a season, because of what its team doctor was doing to riders and asking Renata to sign; Renata would not sign, and walked.",
+   "A big road team wants Renata as head of performance: ten months a year away from Miami, starting in October, cleaner people this time; Renata wants it and has not said yes."
+  ],
+  "cold": "Kind, brief, and already folding the table.",
+  "mood": {
+   "up": "A wide easy laugh, head back, gold leaf earrings swinging.",
+   "flat": "Calm, attentive, head tilted, one hand resting on a treatment table.",
+   "down": "Sitting on the edge of the table, hands clasped, looking at the floor.",
+   "cold": "Arms folded, the smile gone, already turning to pack."
+  },
+  "look": {
+   "w": "Colombian-American sports physiotherapist with warm tan skin, long dark-brown hair in a deep side part falling past the shoulders, defined dark brows, warm brown eyes, a wide easy smile with white teeth, coral-red lipstick, long gold leaf-shaped drop earrings",
+   "m": "Colombian-American sports physiotherapist with warm tan skin, thick dark-brown hair with a deep side part, defined dark brows, warm brown eyes, a short neat dark beard, a wide easy smile with white teeth, small gold leaf-shaped stud earrings"
+  },
+  "wear": {
+   "usual": "a navy short-sleeved clinic polo with blank panels, navy trousers, white trainers, a roll of white tape on one wrist",
+   "night": "a rust-coloured linen shirt with the sleeves rolled, dark trousers, the gold leaf earrings",
+   "off": "a loose cream linen shirt, olive trousers, leather sandals",
+   "morning": "a loose cream linen shirt, barefoot, hair tied back"
+  },
+  "ambition": "To run a team's whole medical side the clean way, with the authority to say no.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a swim coach who is in bed by ten and up at four"
+  },
+  "refs": [
+   "refs/dalia-face.jpg",
+   "refs/dalia-34.jpg"
+  ],
+  "sched": [
+   [
+    "basin",
+    7,
+    17,
+    {
+     "leg": [
+      "L2",
+      "L4"
+     ],
+     "wd": [
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "dock",
+    12,
+    17,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "window",
+    17,
+    20,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    6,
+    12,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    7,
+    17,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "window",
+    6,
+    9,
+    {
+     "leg": "home",
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "rory": 1,
+   "reese": 1,
+   "hap": 1
+  },
+  "treat": [
+   "a cold coconut from the cart by the Basin",
+   3
+  ],
+  "start": {
+   "b": 5,
+   "t": 40
+  }
+ }
+}

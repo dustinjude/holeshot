@@ -1,0 +1,158 @@
+{
+ "earl": {
+  "n": "Earl",
+  "full": "Earl Dockery",
+  "age": 71,
+  "g": "he",
+  "rom": 0,
+  "town": "hero",
+  "dz": "proud",
+  "role": "a retired Duluth machinist and snowbird who raced stand-up skis in the eighties and wants one more lap on this lake",
+  "v": "Cheerful, slow, Upper Midwest; calls everyone 'friend'; tells the same three stories (the '82 dirt pits, the '86 win, the winter he spent in a garage) beautifully, and says so.",
+  "know": [
+   "He rode the very first finals on this lake in '82, when the pits were a dirt lot and the trophy was a hubcap on a board.",
+   "When his wife Joanie died he sold the house in Duluth, bought the RV, and has followed the races south every winter since.",
+   "His cardiologist told him no more riding. He has the letter in the glovebox. He is riding anyway."
+  ],
+  "cold": "He calls you 'sir or ma'am' like a stranger at a gas station, and talks about the weather.",
+  "mood": {
+   "up": "Moustache lifted by a huge grin, eyes creased shut with laughing.",
+   "flat": "Easy, chewing a toothpick, thumbs in his belt loops.",
+   "down": "Cap off, turning it slowly in his hands.",
+   "cold": "Polite and faraway, looking at the mountains."
+  },
+  "look": "an American man of 71, lean and wiry, sun-spotted white skin, a white walrus moustache, pale blue eyes in deep creases",
+  "wear": {
+   "usual": "a faded trucker cap with no logo, a faded blue pearl-snap western shirt, jeans, white sneakers",
+   "race": "an old black shorty wetsuit under a faded copper-and-cream jersey with blank panels, a white open-face helmet"
+  },
+  "sched": [
+   ["coppercove", 6, 9, {"wd": [4]}],
+   ["rvpark", 7, 22, {}]
+  ],
+  "ties": {"dutch": 2, "tamsin": 1},
+  "treat": ["A cold root beer in a glass bottle", 3],
+  "moods": ["flat", "up", "down", "cold"],
+  "guest": {"name": "EARL", "num": 86, "hull": "#e8e2d0", "trim": "#c56a2d", "launch": 0.98, "corner": 1.0, "chopR": 0.98}
+ },
+ "dutch": {
+  "n": "Dutch",
+  "full": "Dutch Halvorsen",
+  "age": 66,
+  "g": "he",
+  "rom": 0,
+  "town": "keeper",
+  "dz": "cold",
+  "role": "a fishing guide who has worked this lake for forty years and knows the hour the wind comes",
+  "v": "Laconic; talks about the lake as a person with moods and habits; plain and factual about the river's water cuts, and worried; never wastes a word on praise.",
+  "know": [
+   "Forty years guiding on this lake. He learned it from a man who learned it before the dam made it a lake at all.",
+   "The water cuts on the river keep him up at night. Every year the line on the rocks is lower and the people who decide live somewhere else.",
+   "He has never been to the sea. He went to look once, as far as the beach, and turned the truck around. It frightens him."
+  ],
+  "cold": "He nods once, looks past you at the water, and starts the motor.",
+  "mood": {
+   "up": "A short dry laugh into his beard, eyes crinkled behind the glasses.",
+   "flat": "Squinting at the far shore, reading it.",
+   "down": "Glasses pushed up, rubbing his eyes, older than he was.",
+   "cold": "Silent, mouth a flat line in the beard."
+  },
+  "look": "an American man of 66 of Norwegian descent, weathered and deeply lined white skin, a short grey beard, heavy forearms, grey eyes",
+  "wear": {
+   "usual": "a sweat-stained wide-brim canvas hat, a pale long-sleeve fishing shirt with sun sleeves, polarised glasses on a cord, khaki work trousers"
+  },
+  "sched": [
+   ["coppercove", 13, 18, {"wd": [4, 6, 7]}],
+   ["guideboat", 5, 14, {}]
+  ],
+  "ties": {"earl": 2, "maribel": 1, "tamsin": 1},
+  "treat": ["A thermos of hot black coffee", 3],
+  "moods": ["flat", "up", "down", "cold"]
+ },
+ "maribel": {
+  "n": "Maribel",
+  "full": "Maribel Ochoa",
+  "age": 39,
+  "g": "she",
+  "rom": 0,
+  "town": "wire",
+  "dz": "proud",
+  "role": "a decontamination inspector at the mussel line, who grew up on the river and has never waved a boat through",
+  "v": "By the book and wry about it; proud of the lake like it is family; quotes the rules from memory and then tells you why they are right; calls everyone 'skipper' until she likes them.",
+  "know": [
+   "She grew up on the river below the dam, at her father's fuel dock, and has inspected forty thousand boats. She has counted.",
+   "Last season a man offered her an envelope to wave a boat through. She wrote down his registration and said no.",
+   "She knows who hosed the rival's rig. She saw the hose, the hands and the man, and he works for Boyd."
+  ],
+  "cold": "Strictly the clipboard: your registration, your hull, step back from the vehicle.",
+  "mood": {
+   "up": "A wide grin under the hat brim, clipboard tucked under one arm.",
+   "flat": "Pen behind her ear, checking a hull drain with two fingers.",
+   "down": "Sitting on a cone in the shade, hat in her lap.",
+   "cold": "Clipboard up like a shield, eyes level."
+  },
+  "look": "a Mexican-American woman of 39, light-brown skin, a long black braid, dark brows, a scar through one eyebrow, strong hands",
+  "wear": {
+   "usual": "a plain khaki polo with no insignia, a wide sun hat, a clipboard, a brass hose wrench on her belt, work boots"
+  },
+  "sched": [
+   ["decon", 20, 24, {"wd": [4]}],
+   ["decon", 6, 20, {}]
+  ],
+  "ties": {"tamsin": 1, "dutch": 1},
+  "treat": ["A bag of fresh tamales from the market", 3],
+  "moods": ["flat", "up", "down", "cold"]
+ },
+ "tamsin": {
+  "n": "Tamsin",
+  "full": "Tamsin Whitley",
+  "age": 48,
+  "g": "she",
+  "rom": 0,
+  "town": "helper",
+  "dz": "proud",
+  "role": "runs the invented Copper Cove venue and controls the lights for the night freestyle show under the bridge",
+  "v": "Brisk, funny, motherly to every racer in the paddock; talks to you and two radios at once and loses none of the threads; swears cheerfully.",
+  "know": [
+   "She has run Copper Cove for eleven years. Before that she ran a ski-rental shack with a cash box and a dog.",
+   "Boyd's people rented the houseboat slip right beside the freestyle stage, paid cash, a month early, and asked where the light board sits.",
+   "If anyone is about to get hurt under that bridge, she will kill the lights on it, whatever it costs her."
+  ],
+  "cold": "Both radios up, half a sentence for you, the other half for somebody's trailer.",
+  "mood": {
+   "up": "Laughing with her head back, one radio squawking on her hip.",
+   "flat": "Walking fast, talking into a radio, waving you along.",
+   "down": "Hat off, one hand over her eyes, both radios quiet.",
+   "cold": "Arms folded, the radios turned down, waiting."
+  },
+  "look": "an American woman of 48, tall, tanned white skin with freckles, a silver-blonde ponytail, green eyes, laugh lines",
+  "wear": {
+   "usual": "a rolled-sleeve white linen shirt, khaki shorts, two radios on her belt, a frayed straw hat, sunglasses pushed up"
+  },
+  "sched": [
+   ["channel", 20, 26, {"wd": [5, 6]}],
+   ["coppercove", 6, 20, {}]
+  ],
+  "ties": {"earl": 1, "maribel": 1, "dutch": 1},
+  "treat": ["Two spare radio batteries, charged", 3],
+  "moods": ["flat", "up", "down", "cold"]
+ },
+ "kip": {
+  "n": "Kip",
+  "full": "Kip Strand",
+  "age": 34,
+  "g": "he",
+  "rom": 0,
+  "town": "cameo",
+  "role": "an invented tech founder who came to Tamsin's party to disrupt something",
+  "v": "Fast, sunny and empty; every idea starts with 'What if'; drops the names of investors nobody has heard of.",
+  "look": "an American man of 34, pale skin, a neat beard, very white teeth, a short side part",
+  "wear": {
+   "usual": "a grey fleece vest over a black hoodie, slim jeans, white sneakers, a smartwatch"
+  },
+  "sched": [
+   ["coppercove", 17, 22, {"wd": [5]}]
+  ],
+  "moods": ["up", "flat"]
+ }
+}

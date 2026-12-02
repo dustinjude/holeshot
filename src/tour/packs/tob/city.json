@@ -1,0 +1,313 @@
+{
+ "c": "tob",
+ "n": "Lake Toba",
+ "country": "Indonesia",
+ "accent": "#8b1e2d",
+ "trophy": "The Caldera Cup",
+ "world": "Present-day Balige on the southern shore of Lake Toba, North Sumatra, Indonesia: a vast volcanic lake about 900 metres up, steep green-gold caldera walls with pine, rice terraces, Batak houses with saddle-shaped roofs carved in red, white and black, family tombs topped with Batak roofs standing in the fields, white church steeples, painted double-deck wooden ferries at a pier, morning mist, a hard afternoon wind.",
+ "allow": [
+  "Lake Toba",
+  "Toba",
+  "Balige",
+  "Samosir",
+  "North Sumatra",
+  "Sumatra",
+  "Indonesia",
+  "Indonesian",
+  "Jakarta",
+  "Medan",
+  "Batak"
+ ],
+ "deny": [
+  "Aquabike",
+  "UIM",
+  "Aquafarm",
+  "Toba Pulp",
+  "Japfa",
+  "Regal Springs",
+  "HKBP",
+  "Inna Parapat",
+  "Labersa"
+ ],
+ "limit": "normal",
+ "kissOnly": true,
+ "crime": false,
+ "drink": [
+  "palmwine"
+ ],
+ "places": {
+  "balige": {
+   "n": "the Balige shore paddock",
+   "kind": "pits",
+   "roles": [
+    "pits"
+   ],
+   "o": [
+    6,
+    20
+   ],
+   "venue": true,
+   "p": "White canopies and ski trailers on a grassy shore, the lake vast and silver, green caldera walls across the water, a white church steeple behind.",
+   "pn": "Paddock lights on the grass, the lake black beyond the buoys, a few lights of Samosir far across the water.",
+   "acts": [
+    "tob_a_practice",
+    "tob_a_wind"
+   ]
+  },
+  "ruthhouse": {
+   "n": "Ompung Ruth's house",
+   "kind": "home",
+   "roles": [],
+   "o": [
+    7,
+    19
+   ],
+   "p": "A Batak wooden house on stilts with a soaring saddle roof carved in red, white and black, a loom on the porch, chickens, a rice field beyond.",
+   "acts": [
+    "tob_a_loom"
+   ],
+   "dim": 1
+  },
+  "palmwine": {
+   "n": "the palm-wine stall",
+   "kind": "eat",
+   "roles": [
+    "eat",
+    "bar",
+    "party"
+   ],
+   "o": [
+    16,
+    25
+   ],
+   "dim": 1,
+   "pn": "A wooden stall under a tin roof on the shore road at night, long benches, a guitar on a nail, bamboo cups, a single bulb.",
+   "acts": [
+    "tob_a_fish"
+   ]
+  },
+  "cages": {
+   "n": "Pak Hendra's fish cages",
+   "kind": "work",
+   "roles": [
+    "work"
+   ],
+   "o": [
+    5,
+    17
+   ],
+   "p": "Rows of square floating fish cages on misty water, a plank walkway between them, stacked feed sacks with no print, the caldera wall behind.",
+   "dim": 1
+  },
+  "shore": {
+   "n": "the lakeshore by the old ferry pier",
+   "kind": "beach",
+   "roles": [
+    "beach",
+    "water"
+   ],
+   "o": [
+    0,
+    24
+   ],
+   "p": "A grassy lakeshore with wooden fishing canoes pulled up, a painted wooden ferry moored far off in the background, mist on the water.",
+   "pn": "The old pier's single lamp, the lake still and black, stars over the caldera rim.",
+   "acts": [
+    "tob_a_walk"
+   ]
+  },
+  "terraces": {
+   "n": "the rice terraces above Balige",
+   "kind": "view",
+   "roles": [],
+   "o": [
+    5,
+    11
+   ],
+   "dim": 1,
+   "p": "Green rice terraces stepping down a hillside at dawn, mist in the valleys, a Batak roof among palms, Lake Toba silver far below."
+  },
+  "church": {
+   "n": "the hillside church",
+   "kind": "church",
+   "roles": [],
+   "o": [
+    6,
+    20
+   ],
+   "p": "A white church with a tall steeple on a green hill, the lake far below, family tombs with small Batak roofs in the rice fields.",
+   "pn": "The white steeple floodlit against the dark hill, warm light through the open church doors.",
+   "acts": [
+    "tob_a_choir"
+   ]
+  },
+  "inn": {
+   "n": "the guesthouse on the hill",
+   "kind": "hotel",
+   "roles": [
+    "stay"
+   ],
+   "lodge": "teamhotel",
+   "o": [
+    0,
+    24
+   ],
+   "p": "A small hillside guesthouse with a carved Batak roof over the veranda, wicker chairs, potted orchids, the lake below through pine trees.",
+   "pn": "The guesthouse veranda at night, one paper lantern, the lake a dark plain below with a few boat lights."
+  }
+ },
+ "ev": {
+  "balige": {
+   "race": "Race day on the grassy Balige shore: canopies, flags with no logos, families on mats on the slope, the buoys in a line along the lake.",
+   "wind": "The afternoon wind on the lake: whitecaps in rows, canopies straining on their ropes, the caldera wall hazed."
+  }
+ },
+ "acts": [
+  {
+   "id": "tob_a_practice",
+   "at": "balige",
+   "label": "Practice laps along the shore",
+   "slot": [
+    "m"
+   ],
+   "cost": 0,
+   "en": -20,
+   "xp": {
+    "ride": 10
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "tob_a_wind",
+   "at": "balige",
+   "label": "Ride the afternoon wind",
+   "slot": [
+    "a"
+   ],
+   "cost": 0,
+   "en": -25,
+   "xp": {
+    "ride": 14
+   },
+   "ride": {
+    "mode": "practice",
+    "laps": 2
+   }
+  },
+  {
+   "id": "tob_a_loom",
+   "at": "ruthhouse",
+   "label": "Sit with Ruth at the loom",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 8,
+    "bk": {
+     "ruth": 4
+    }
+   }
+  },
+  {
+   "id": "tob_a_fish",
+   "at": "palmwine",
+   "label": "Grilled lake fish and rice",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "cost": 6,
+   "en": 15
+  },
+  {
+   "id": "tob_a_walk",
+   "at": "shore",
+   "label": "Walk the shore",
+   "slot": [
+    "m",
+    "a",
+    "e",
+    "n"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 5
+   }
+  },
+  {
+   "id": "tob_a_choir",
+   "at": "church",
+   "label": "Listen to choir practice from the steps",
+   "slot": [
+    "e"
+   ],
+   "cost": 0,
+   "en": 5,
+   "fx": {
+    "pmood": 6
+   }
+  }
+ ],
+ "dates": {
+  "tob_terraces": {
+   "label": "The rice terraces at dawn, on Dian's motorbike",
+   "at": "terraces",
+   "slot": "m",
+   "cost": 10,
+   "en": -10
+  },
+  "tob_shore": {
+   "label": "A walk on the shore at dusk",
+   "at": "shore",
+   "slot": "e",
+   "cost": 0,
+   "en": -5
+  }
+ },
+ "press": {
+  "win": [
+   "{trophy} goes to {me} on {town}.",
+   "{town}: {me} wins in the afternoon wind.",
+   "Nine hundred metres up, {me} rides on top."
+  ],
+  "pod": [
+   "A podium for {me} at {town}.",
+   "{trophy}: {me} on the podium after a rough moto 2.",
+   "{town}: {me} survives the wind and finishes on the podium."
+  ],
+  "pts": [
+   "{me} scores points at {town}.",
+   "{place} at {town} for {me}.",
+   "{me} takes points out of the caldera."
+  ],
+  "back": [
+   "{town}'s wind humbles {me}.",
+   "A hard weekend at {town} for {me}.",
+   "{me} finishes {place} at {town}."
+  ],
+  "dnf": [
+   "{me} out at {town}.",
+   "{town} ends early for {me}.",
+   "No finish for {me} in the caldera wind."
+  ]
+ },
+ "lang": {
+  "safe": [
+   "Horas",
+   "mauliate",
+   "terima kasih",
+   "Ompung",
+   "marga",
+   "ulos",
+   "Pak"
+  ],
+  "check": true
+ }
+}

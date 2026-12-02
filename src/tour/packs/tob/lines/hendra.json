@@ -1,0 +1,393 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Ah. The rider with opinions. Smile, people are watching.",
+    "Hello, hello. I greet everyone. It costs nothing.",
+    {"x": "The walkway is for my workers. You may stand at the end. Today.", "at": "cages"}
+   ],
+   "flat": [
+    "Yes? Quickly. I have four hundred people and one of you.",
+    "My office takes messages. So do I, briefly.",
+    {"x": "Mind the feed sacks. They cost more than your opinion.", "at": "cages"},
+    {"x": "You gave the press a quote for the village. Here's mine: I'm busy.", "when": {"flag": "tob_spoke"}}
+   ],
+   "down": [
+    "Not now. My accountant already ruined the day.",
+    "Sit if you want. I'm not hosting.",
+    "Whatever you came to say, my bank said it first."
+   ],
+   "cold": [
+    "Pak Hendra is busy.",
+    "We have nothing to discuss. Enjoy the race.",
+    "I shook your hand once. That was the polite part.",
+    {"x": "Your face, my cages, the newspaper. Thank you very much.", "when": {"flag": "tob_spoke"}}
+   ]
+  },
+  "0": {
+   "up": [
+    "A rider! Welcome, welcome. Somebody bring this one a plate.",
+    "Pak Hendra. Everyone says Pak. Even my wife, when she's angry.",
+    {"x": "Welcome to my office. Twelve rows, no walls, best view in Sumatra.", "at": "cages"},
+    {"x": "A rider at my end of the paddock! Good. My tent has chairs.", "at": "balige", "when": {"noflag": "tob_spoke"}}
+   ],
+   "flat": [
+    "Hendra. Fish, mostly. And whatever the bank says I do.",
+    "You're one of the riders. Good. I like riders. Mostly.",
+    {"x": "Careful on the planks. My men walk them blind. You'd swim.", "at": "cages"}
+   ],
+   "down": [
+    "Excuse me. A long call with Medan. Sit.",
+    "Numbers again. Always numbers. Sit anyway.",
+    "My accountant says smile. So. Smiling."
+   ],
+   "cold": [
+    "Yes. Hello. I am very busy, as you see.",
+    "You are with the race. The race wants my shore. Hello.",
+    "I have five minutes, and I've already spent four."
+   ]
+  },
+  "1": {
+   "up": [
+    "You again! Good. Come meet my foreman. He's been with me since one cage.",
+    "You look thin. Riders always look thin. My grill is lit.",
+    {"x": "My men saw you ride past. They cheered. I pay them to work.", "at": "cages"},
+    {"x": "You came to my lunch. A sensible rider. Sit.", "when": {"flag": "tob_lunch"}}
+   ],
+   "flat": [
+    "My daughter wants to be a lawyer. Medan. Very expensive. Good.",
+    "Busy is good. Busy means everyone gets paid.",
+    {"x": "The journalist's witness. Hm. Coffee, at least?", "when": {"flag": "tob_witness"}}
+   ],
+   "down": [
+    "The bank called. Banks always call. Sit.",
+    "My head hurts. Not your fault. Probably.",
+    "Excuse me. Feed prices. You don't want to know."
+   ],
+   "cold": [
+    "Hello. My people are working, so I am working.",
+    "Polite riders I like. Opinions I can find anywhere.",
+    {"x": "The journalist's witness. Write down that my coffee is good.", "when": {"flag": "tob_witness"}}
+   ]
+  },
+  "2": {
+   "up": [
+    "My friend! Come. My foreman wants a photo with you.",
+    "Ah, good! Coffee from the hills. Real coffee, not paddock coffee.",
+    {"x": "My workers watch your practice laps from the walkway. Every lap.", "at": "cages"},
+    {"x": "My tent, my chair, my fish. Sit before somebody important does.", "at": "balige", "when": {"noflag": "tob_spoke"}},
+    {"x": "You stood up for my workers. They heard. Thank you.", "when": {"flag": "tob_hendra_side"}}
+   ],
+   "flat": [
+    "Sit. Tell me about your sponsors. Do they pay on time?",
+    "Business is family here. Every job is somebody's school fees.",
+    {"x": "The tour again? Same cages. My speech gets better.", "at": "cages"}
+   ],
+   "down": [
+    "Sit. Don't ask about my week.",
+    "Four hundred payslips. One signature. Mine. Heavy pen.",
+    "My wife says I work too much. My bank says too little."
+   ],
+   "cold": [
+    "You've been talking to the village. Fine. I talk to them too.",
+    "Mm. Hello. I'm counting sacks.",
+    {"x": "You spoke for the village. I heard it with my workers.", "when": {"flag": "tob_spoke"}}
+   ]
+  },
+  "3": {
+   "up": [
+    "My friend! My workers ask about you. Every day: the rider.",
+    "Come, come. My daughter wants your autograph. For her friends, she says.",
+    "You came! Good. My grill, my fish. Eat before my foreman does.",
+    "You! Good. Sit. My driver is bringing coffee.",
+    "My foreman said you'd come by. He's never wrong. I pay him for it.",
+    {"x": "Mind the planks, my friend. My men would never forgive me.", "at": "cages"},
+    {"x": "You took my side. Four hundred families know your name.", "when": {"flag": "tob_hendra_side"}}
+   ],
+   "flat": [
+    "Sit. My office is noisy. Here it's quiet. Sit.",
+    "Tell me about your grandmother. My mother would have liked her.",
+    "What I like about riders: you all pay for your own mistakes.",
+    "My daughter says I talk too much. Tell me if I do. Don't.",
+    "Coffee? From the hills. My wife's family grows it.",
+    {"x": "The race leaves, the cages stay. Sit while we're both here.", "at": "cages"},
+    {"x": "You said yes to the journalist. Still welcome here. Funny town.", "when": {"flag": "tob_witness"}}
+   ],
+   "down": [
+    "Sit with me. Bad numbers. Good company helps.",
+    "My father would know what to do. I only know what it costs.",
+    "Excuse me. The bank. Again. Sit."
+   ],
+   "cold": [
+    "My friend. Still my friend. Today, a little less. Sit.",
+    "I'm disappointed. I'll get over it. Business.",
+    {"x": "The village's rider now. Good. Somebody should be.", "when": {"flag": "tob_spoke"}}
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "hendra_c_work",
+   "ask": "Ask Hendra about the cages",
+   "st": 0,
+   "line": "Tilapia. Twelve rows, a harvest every week, never a late payday. Ask anyone.",
+   "opts": [
+    {"t": "Ask how many people work them", "tone": "honest", "fx": {"t": 4, "know": 1}, "r": "Four hundred. He names three of their children without stopping for breath."},
+    {"t": "Ask what the fish eat", "tone": "funny", "fx": {"b": 2}, "r": "\"Better than riders.\" He laughs for both of you."},
+    {"t": "\"Impressive.\"", "tone": "cool", "fx": {"b": 2}}
+   ]
+  },
+  {
+   "id": "hendra_c_books",
+   "ask": "Ask how business is",
+   "st": 1,
+   "line": "Good. Very good. The bank says so. The feed bills say something else.",
+   "opts": [
+    {"t": "Ask who sells him the feed", "tone": "honest", "need": {"t": 55}, "fx": {"t": 3, "know": 2}, "r": "\"Medan. It all ships through Teo.\" He says the name like a bill he can't pay."},
+    {"t": "\"Every business has a bank.\"", "fx": {"b": 3}, "r": "\"Yes! You understand. The journalists don't understand.\""},
+    {"t": "Let it go", "fx": {"t": 1}}
+   ]
+  },
+  {
+   "id": "hendra_c_father",
+   "ask": "Ask how the cages started",
+   "st": 2,
+   "line": "My father had one cage and a canoe. I have twelve rows and a bank.",
+   "opts": [
+    {"t": "Ask what his father would say now", "tone": "honest", "need": {"t": 60}, "fx": {"t": 3, "know": 3}, "r": "\"He'd say stop.\" He watches the water a long time. \"I know. I'm afraid to.\""},
+    {"t": "\"He'd be proud.\"", "tone": "sweet", "fx": {"b": 4}, "r": "\"Proud. Yes.\" He turns his ring once. \"Yes.\""},
+    {"t": "Listen", "fx": {"b": 2, "t": 1}}
+   ]
+  },
+  {
+   "id": "hendra_c_you",
+   "ask": "Let Hendra ask about your season",
+   "st": 0,
+   "line": "Round seven! Your sponsors pay you? Tell them Hendra pays faster.",
+   "opts": [
+    {"t": "\"Some of them pay.\"", "tone": "honest", "fx": {"b": 3, "t": 3}, "r": "\"Some! Ha. Like my customers. Come to me when the others don't.\""},
+    {"t": "\"I'm not for sale, Pak.\"", "tone": "bold", "fx": {"t": 3, "b": -1}, "r": "\"Everybody says that. Some even mean it. Good.\""},
+    {"t": "Talk about the ski instead", "fx": {"b": 1}}
+   ]
+  },
+  {
+   "id": "hendra_c_back",
+   "ask": "Go back to Hendra and hear him out",
+   "st": -1,
+   "line": "Back again? Hm. Sit. My coffee, my chair. I'm listening.",
+   "opts": [
+    {"t": "Apologise for how you said it", "tone": "honest", "fx": {"t": 8, "b": 2}},
+    {"t": "Say you meant it, and you're sorry it costs him", "tone": "honest", "fx": {"t": 6}, "r": "\"Sorry is cheap. Honest is not. I'll take honest.\""},
+    {"t": "Drink his coffee and say nothing", "tone": "cool", "fx": {"t": 3}, "r": "He drinks his too. It is the best conversation you've had."}
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": ["Yes! Good. Go on, I'm listening with both ears.", "Ha! And then? Tell me the end."],
+   "flat": ["Mm. Yes. Go on.", "I'm listening. My watch is listening too."],
+   "down": ["Sorry. Again? My head is with the bank.", "Tell me slowly. It's been a long one."]
+  },
+  "joke": {
+   "up": ["Ha! Good! I'll tell that one at my tent.", "Very funny. You should be in sales."],
+   "flat": ["Ha. Yes. A joke. Good.", "I laugh at every rider's joke. That's hospitality."],
+   "down": ["Ha. Later I'll laugh properly.", "Good one. Save it for a better day."]
+  }
+ },
+ "race": {
+  "win": [
+   "Champion! A photograph, you and me. My canteen needs it on the wall.",
+   "You won! My workers watched from the walkway. Now they want a picture."
+  ],
+  "pod": [
+   "A podium! Come, a photo. My people love a podium.",
+   "Up on the step! Good for you, good for Balige, good for business."
+  ],
+  "pts": [
+   "Points. Fine. Next year, the podium. I'll be watching.",
+   "Points. My foreman says solid. I say: more."
+  ],
+  "back": [
+   "The lake is difficult.",
+   "Back of the field. Hm. Nobody photographs the back."
+  ],
+  "dnf": [
+   "Machines. I have forty engines on my feed boats. I understand.",
+   "Out? Hm. Bad luck is expensive. I know."
+  ],
+  "crash": [
+   "Hendra rings himself. \"Rest. Don't ride hurt. Nobody pays you for that.\"",
+   "Hendra's assistant calls to ask how you are. Hendra is in a meeting."
+  ],
+  "remote": {
+   "win": ["Hendra's office sends congratulations. The letterhead is bigger than the letter."],
+   "pod": ["A message from Hendra: \"Podium! Next time, a photo for my canteen.\""],
+   "pts": ["Hendra's office notes your points. Politely. Briefly."],
+   "back": ["Nothing from Hendra this week. Busy, his assistant says."],
+   "dnf": ["Hendra's assistant: \"Pak Hendra says machines are expensive.\""],
+   "crash": ["A printed card from Balige: get well soon, on Hendra's letterhead."]
+  }
+ },
+ "beats": [
+  {
+   "id": "tob_cages",
+   "leg": "R7",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "cages",
+   "title": "The cages",
+   "scene": [
+    {
+     "bg": "cages",
+     "who": [["hendra", "up"]],
+     "shot": "Hendra in a dark batik shirt strides along a plank walkway between rows of fish cages in early afternoon sun, arms wide toward the camera.",
+     "cap": "Pak Hendra gives the riders' tour himself. He shakes every hand twice."
+    },
+    {
+     "bg": "cages",
+     "who": [["hendra", "flat"]],
+     "shot": "Hendra stands at a cage rail in early afternoon sun, one heavy hand on the wood, workers tipping plain feed sacks behind him.",
+     "say": [["hendra", "Four hundred people eat because of these cages. Move the buoys, not my families."]]
+    },
+    {
+     "bg": "cages",
+     "who": [["hendra", "up"]],
+     "shot": "Hendra leans toward the camera on the walkway in early afternoon sun, smiling, a gold ring on the hand at his chest, the caldera wall behind.",
+     "say": [["hendra", "Lunch first! Then ten seconds on film: the cages are fine. A fee, invoiced."]]
+    },
+    {
+     "bg": "cages",
+     "who": [["togar", "flat"], ["ruth", "down"]],
+     "shot": "Ruth and Togar at the shore end of the walkway in early afternoon light, Ruth pointing down at grey foam along a cage wall.",
+     "say": [["togar", "Ompung says she drank this water as a girl. Now the cages are killing it."]]
+    },
+    {
+     "bg": "cages",
+     "who": [["hendra", "down"], ["ruth", "flat"]],
+     "shot": "Hendra turns his gold ring at the cage rail as the afternoon wind rises, Ruth watching him from further along the walkway.",
+     "say": [["hendra", "Tell Ompung I hear her. Then tell her who pays the school fees here."]]
+    },
+    {
+     "bg": "cages",
+     "who": [["dian", "flat"]],
+     "shot": "A race official in a plain polo shirt holds up a radio on the windy walkway in the afternoon, Dian behind the official with a long lens lowered.",
+     "cap": "The organiser's man waves a radio. No rider talks to the press. About anything."
+    },
+    {
+     "bg": "cages",
+     "who": [["dian", "cold"]],
+     "shot": "Dian steps close on the walkway in the afternoon wind, looking hard toward the camera, rows of fish cages grey behind.",
+     "say": [["dian", "Dawn tomorrow, here. I need a witness. Or eat at his table. Your choice."]]
+    }
+   ],
+   "ch": [
+    {"t": "Take Hendra's lunch, and his fee", "fx": {"cash": 1000, "flag": ["tob_fee", "tob_lunch"], "b": 6, "tk": {"ruth": -20}, "bk": {"dian": -8}}, "r": "Ten seconds on film, the word fine. His office pays by invoice before the coffee."},
+    {"t": "Be Dian's witness at dawn", "tone": "bold", "fx": {"flag": "tob_witness", "bk": {"dian": 10}, "b": -6}, "r": "Hendra's smile stays exactly where it was. His eyes move to the next rider."},
+    {"t": "Neither. You came to race.", "tone": "cool", "fx": {"b": -1}, "r": "Hendra shrugs. Dian shrugs. The one thing they agree on all week."}
+   ]
+  },
+  {
+   "id": "tob_hosp",
+   "leg": "R7",
+   "wd": 5,
+   "slot": "e",
+   "fixed": true,
+   "at": "balige",
+   "title": "Pak Hendra's tent",
+   "scene": [
+    {
+     "bg": "balige",
+     "who": [["hendra", "up"]],
+     "light": "day", "shot": "Hendra laughs under a white hospitality canopy on the paddock lawn at dusk, an arm around a guest's shoulders, long tables of food behind.",
+     "cap": "Grilled lake fish, rice, sweet tea, and a host who knows every name in the tent.",
+     "v": [
+      {"when": {"flag": "tob_fee"}, "cap": "Hendra spots you across the lawn and comes the whole way, arms already open."},
+      {"when": {"flag": "tob_witness"}, "cap": "Hendra sees you arrive. He finishes his conversation first. Then another."}
+     ]
+    },
+    {
+     "bg": "balige",
+     "who": [["hendra", "flat"]],
+     "light": "day", "shot": "Hendra holds out a plate of grilled fish and rice toward the camera under the canopy at dusk, lanterns lit, guests out of focus.",
+     "say": [["hendra", "Eat. My fish. Tell me it's the best on the lake. Then tell everyone."]],
+     "v": [
+      {"when": {"flag": "tob_fee"}, "say": [["hendra", "There you are! Eat. Your ten seconds played very well. Very well."]]},
+      {"when": {"flag": "tob_witness"}, "say": [["hendra", "You chose the camera people. Eat anyway. My cages raised this fish."]]}
+     ]
+    },
+    {
+     "bg": "balige",
+     "who": [["hendra", "up"]],
+     "light": "day", "shot": "Hendra waves both arms over the crowd under the canopy at dusk, calling out, riders and guests turning toward him.",
+     "say": [["hendra", "Photographs! Every rider with the host. Somebody find a long lens."]]
+    }
+   ],
+   "ch": [
+    {"t": "Stand with Hendra for the photo", "fx": {"flag": "tob_con", "b": 4}, "r": "Hendra's arm lands on your shoulders. Dian's lens fires twice. The tent claps."},
+    {"t": "Keep to the food", "fx": {"en": 5}, "r": "The fish really is the best on the lake. You tell him so from a distance."}
+   ]
+  },
+  {
+   "id": "hendra_after",
+   "leg": "R7",
+   "wd": [6, 7],
+   "slot": "n",
+   "at": "inn",
+   "label": "Hendra on the veranda",
+   "when": {"flag": "tob_spoke"},
+   "scene": [
+    {
+     "bg": "inn",
+     "who": [["hendra", "down"]],
+     "shot": "Hendra sits heavily in a wicker chair on the guesthouse veranda at night, one paper lantern lit, the dark lake below.",
+     "cap": "Hendra's driver brought a message: the guesthouse veranda. Hendra came up alone.",
+     "v": [
+      {"when": {"flag": "tob_fee"}, "cap": "Hendra's fee is in your account. Hendra is on the veranda, alone, waiting."}
+     ]
+    },
+    {
+     "bg": "inn",
+     "who": [["hendra", "cold"]],
+     "shot": "Hendra leans forward in the wicker chair at night, turning his gold ring, looking up toward the camera, lantern light on his face.",
+     "say": [["hendra", "You don't have to feed them. I do."]]
+    },
+    {
+     "bg": "inn",
+     "who": [["hendra", "down"]],
+     "shot": "Hendra sits back in the wicker chair at night with his eyes closed, steel watch loose on his wrist, the lantern swinging slightly.",
+     "say": [["hendra", "The tent came down in an hour. The bank called in two. I'm not angry. I'm tired."]]
+    }
+   ],
+   "ch": [
+    {"t": "\"Then move them. I'll say that too.\"", "tone": "bold", "fx": {"t": 4, "b": 2}, "r": "\"Move them. Easy for a rider.\" He almost smiles. \"Maybe. Maybe.\""},
+    {"t": "Ask what he really came up here to say", "tone": "honest", "need": {"t": 60}, "fx": {"t": 4, "know": 3},
+     "then": [
+      {
+       "bg": "inn",
+       "who": [["hendra", "down"]],
+       "shot": "Hendra stares down at the dark lake from the guesthouse veranda at night, both hands on the rail, his back half turned.",
+       "say": [["hendra", "I know what the cages do to the lake. I've known for years. I'm afraid to stop."]]
+      }
+     ]},
+    {"t": "\"I said what I believed, Pak.\"", "tone": "cool", "fx": {"b": -2, "t": 2}, "r": "\"Good. So did I. For thirty years.\" He stands, and goes down the steps."}
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {"flag": ["tob_spoke", "tob_poltak_told"]},
+   "x": "The story ran, a fixer backed it, and the cages moved out past the point.",
+   "card": {"pic": "cages", "lines": ["Poltak talked, and a rider had said it first.", "Pak Hendra moved his cages a kilometre offshore. Four hundred still work them."]}
+  },
+  {
+   "when": {"flag": "tob_spoke"},
+   "x": "A photo from Poltak: Hendra's cages further out, a boat towing the last row.",
+   "card": {"pic": "cages", "lines": ["You said it to the press at Balige: move the cages.", "Pak Hendra moved them, slowly, and told everyone it was his idea."]}
+  },
+  {
+   "x": "The cages are still off the Balige shore. Hendra still says four hundred.",
+   "card": {"pic": "cages", "lines": ["Pak Hendra still hosts the race at Balige.", "His tent is bigger every year. So are the feed bills."]}
+  }
+ ]
+}

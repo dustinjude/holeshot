@@ -1,0 +1,954 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "2": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "3": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3.",
+    "Placeholder greeting 4.",
+    "Placeholder greeting 5."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "flat": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "down": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ],
+   "cold": [
+    "Placeholder greeting 1.",
+    "Placeholder greeting 2.",
+    "Placeholder greeting 3."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "erzsi_c_work",
+   "ask": "Ask about the work",
+   "line": "Placeholder: the work.",
+   "opts": [
+    {
+     "t": "Listen",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "erzsi_c_past",
+   "ask": "Ask about the past",
+   "line": "Placeholder: the past.",
+   "opts": [
+    {
+     "t": "Fair enough",
+     "fx": {
+      "t": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "erzsi_c_you",
+   "ask": "Ask about your season",
+   "line": "Placeholder: your season.",
+   "opts": [
+    {
+     "t": "Laugh",
+     "fx": {
+      "b": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "erzsi_c_back",
+   "st": -1,
+   "ask": "Say sorry",
+   "line": "Placeholder: sorry is a start.",
+   "opts": [
+    {
+     "t": "Mean it",
+     "fx": {
+      "t": 5
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Placeholder: good."
+   ],
+   "flat": [
+    "Placeholder: hm."
+   ],
+   "down": [
+    "Placeholder: not today."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Placeholder: you won."
+  ],
+  "pod": [
+   "Placeholder: a podium."
+  ],
+  "pts": [
+   "Placeholder: points."
+  ],
+  "back": [
+   "Placeholder: a bad day."
+  ],
+  "dnf": [
+   "Placeholder: which part?"
+  ],
+  "crash": [
+   "Placeholder: are you hurt?"
+  ]
+ },
+ "epi": [
+  {
+   "x": "A postcard of the lake at six.",
+   "card": {
+    "pic": "langos",
+    "lines": [
+     "Placeholder: the season ended.",
+     "Placeholder: something stayed."
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "gyr_clink",
+   "leg": "R6",
+   "wd": 1,
+   "slot": "n",
+   "at": "paddockbar",
+   "label": "The first night",
+   "title": "Placeholder: nobody clinks here.",
+   "scene": [
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "bence",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: Erzsi at the container bar counter at night, one finger raised, Kozma behind the counter",
+     "cap": "Placeholder: nobody clinks here."
+    },
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "bence",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: Erzsi at the container bar counter at night, one finger raised, Kozma behind the counter",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Erzsi at the container bar counter at night, one finger raised, Kozma behind the counter",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "paddockbar",
+     "who": [
+      [
+       "bence",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: Erzsi at the container bar counter at night, one finger raised, Kozma behind the counter",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Apologise",
+     "fx": {
+      "b": 4,
+      "pmood": 3
+     }
+    },
+    {
+     "t": "Ask for the whole story",
+     "fx": {
+      "b": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "gyr_choice",
+   "leg": "R6",
+   "wd": 3,
+   "slot": "a",
+   "fixed": true,
+   "at": "langos",
+   "title": "Two obligations",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "flat"
+      ],
+      [
+       "lili",
+       "flat"
+      ],
+      [
+       "gergo",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Erzsi at a picnic table between Lili and Gergő, both waiting for an answer",
+     "cap": "Placeholder: Lili's dawn session, or Gergő's foreman."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "flat"
+      ],
+      [
+       "lili",
+       "flat"
+      ],
+      [
+       "gergo",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Erzsi at a picnic table between Lili and Gergő, both waiting for an answer",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Erzsi at a picnic table between Lili and Gergő, both waiting for an answer",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "lili",
+       "flat"
+      ],
+      [
+       "gergo",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Erzsi at a picnic table between Lili and Gergő, both waiting for an answer",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Lili",
+     "fx": {
+      "flag": "gyr_lili_coach",
+      "bk": {
+       "lili": 10
+      }
+     }
+    },
+    {
+     "t": "Gergő",
+     "fx": {
+      "flag": "gyr_gergo_foreman",
+      "bk": {
+       "gergo": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gyr_storm",
+   "k": "rory",
+   "leg": "R6",
+   "wd": 5,
+   "slot": "n",
+   "fixed": true,
+   "at": "box",
+   "title": "The storm hold",
+   "scene": [
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ],
+      [
+       "teo",
+       "down"
+      ]
+     ],
+     "shot": "Wide shot: Rory on a cooler in the container workshop, hail on the roof, Teo soaked at the ramp",
+     "cap": "Placeholder: what do you actually want?"
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ],
+      [
+       "teo",
+       "down"
+      ]
+     ],
+     "shot": "Medium shot: Rory on a cooler in the container workshop, hail on the roof, Teo soaked at the ramp",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "rory",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: Rory on a cooler in the container workshop, hail on the roof, Teo soaked at the ramp",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "box",
+     "who": [
+      [
+       "teo",
+       "down"
+      ]
+     ],
+     "shot": "Low angle: Rory on a cooler in the container workshop, hail on the roof, Teo soaked at the ramp",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "The sergeant",
+     "fx": {
+      "flag": "tr_side_brito"
+     }
+    },
+    {
+     "t": "The task force",
+     "fx": {
+      "flag": "tr_side_kerr"
+     }
+    },
+    {
+     "t": "The bookmaker",
+     "fx": {
+      "flag": "tr_side_boyd"
+     }
+    },
+    {
+     "t": "Teo",
+     "fx": {
+      "flag": "tr_side_teo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gyr_call",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "m",
+   "fixed": true,
+   "at": "meeting",
+   "title": "The storm call",
+   "scene": [
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Wide shot: The riders' meeting tent with a radar screen on an easel, Camille and Nico arguing",
+     "cap": "Placeholder: race into it, or wait?"
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ],
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Medium shot: The riders' meeting tent with a radar screen on an easel, Camille and Nico arguing",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "camille",
+       "flat"
+      ]
+     ],
+     "shot": "Close-up: The riders' meeting tent with a radar screen on an easel, Camille and Nico arguing",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "meeting",
+     "who": [
+      [
+       "nico",
+       "flat"
+      ]
+     ],
+     "shot": "Low angle: The riders' meeting tent with a radar screen on an easel, Camille and Nico arguing",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Push",
+     "fx": {
+      "flag": "gyr_push",
+      "spm": 3
+     }
+    },
+    {
+     "t": "Safety",
+     "fx": {
+      "flag": "gyr_safe",
+      "bk": {
+       "rory": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gyr_res_win",
+   "k": "erzsi",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "gyr_res",
+   "pri": 5,
+   "at": "langos",
+   "when": {
+    "res": {
+     "band": "win"
+    }
+   },
+   "title": "The town resolves: a win",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Erzsi handing a lángos over the stand counter at dusk, Gergő raising a cup beside her",
+     "cap": "Placeholder: lángos for life."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Erzsi handing a lángos over the stand counter at dusk, Gergő raising a cup beside her",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Erzsi handing a lángos over the stand counter at dusk, Gergő raising a cup beside her",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Erzsi handing a lángos over the stand counter at dusk, Gergő raising a cup beside her",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "gyr_res_pod",
+   "k": "erzsi",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "gyr_res",
+   "pri": 5,
+   "at": "langos",
+   "when": {
+    "res": {
+     "band": "pod"
+    }
+   },
+   "title": "The town resolves: a podium",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Lili holding out her helmet and a marker at a picnic table at dusk",
+     "cap": "Placeholder: sign my helmet?"
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Lili holding out her helmet and a marker at a picnic table at dusk",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Lili holding out her helmet and a marker at a picnic table at dusk",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Lili holding out her helmet and a marker at a picnic table at dusk",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "gyr_res_pts",
+   "k": "erzsi",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "gyr_res",
+   "pri": 5,
+   "at": "langos",
+   "when": {
+    "res": {
+     "band": "pts"
+    }
+   },
+   "title": "The town resolves: points",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Gergő at a picnic table at dusk in factory overalls, nodding",
+     "cap": "Placeholder: me too. Every week."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Gergő at a picnic table at dusk in factory overalls, nodding",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Gergő at a picnic table at dusk in factory overalls, nodding",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Gergő at a picnic table at dusk in factory overalls, nodding",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "gyr_res_back",
+   "k": "erzsi",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "gyr_res",
+   "pri": 5,
+   "at": "langos",
+   "when": {
+    "res": {
+     "band": "back"
+    }
+   },
+   "title": "The town resolves: the back",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: Erzsi wiping the counter of the stand at dusk, the lake flat behind",
+     "cap": "Placeholder: the lake is flat. People aren't."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: Erzsi wiping the counter of the stand at dusk, the lake flat behind",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: Erzsi wiping the counter of the stand at dusk, the lake flat behind",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: Erzsi wiping the counter of the stand at dusk, the lake flat behind",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "gyr_res_dnf",
+   "k": "erzsi",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "gyr_res",
+   "pri": 5,
+   "at": "langos",
+   "when": {
+    "res": {
+     "band": "dnf"
+    }
+   },
+   "title": "The town resolves: no finish",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: A towel held out under the striped awning at dusk, rain on the lawn",
+     "cap": "Placeholder: Alex brings a towel."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ],
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Medium shot: A towel held out under the striped awning at dusk, rain on the lawn",
+     "cap": "Placeholder: the scene goes on."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ]
+     ],
+     "shot": "Close-up: A towel held out under the striped awning at dusk, rain on the lawn",
+     "cap": "Placeholder: a short reply."
+    },
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "gergo",
+       "up"
+      ]
+     ],
+     "shot": "Low angle: A towel held out under the striped awning at dusk, rain on the lawn",
+     "cap": "Placeholder: the moment of choice."
+    }
+   ]
+  },
+  {
+   "id": "gyr_res",
+   "k": "erzsi",
+   "leg": "R6",
+   "wd": 7,
+   "slot": "e",
+   "fixed": true,
+   "var": "gyr_res",
+   "at": "langos",
+   "title": "The town resolves",
+   "scene": [
+    {
+     "bg": "langos",
+     "who": [
+      [
+       "erzsi",
+       "up"
+      ]
+     ],
+     "shot": "Wide shot: the lángos stand at dusk, string lights on, the lawn empty",
+     "cap": "Placeholder: the week is over."
+    }
+   ]
+  }
+ ]
+}
