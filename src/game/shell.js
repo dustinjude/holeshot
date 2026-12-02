@@ -12,8 +12,10 @@ const KEY='holeshot.';
 const RSTAT=[['launch','Launch',.9,1.16],['corner','Corners',.9,1.16],['chopR','Rough',.9,1.18]];
 const CSTAT=[['top','Speed',.94,1.06],['acc','Accel',.8,1.2],['turn','Turn',.8,1.2],['stab','Stable',.75,1.35]];
 // The tour is a season of race weekends, ending at Havasu. Each weekend is two motos on the same course: moto points add up to the
-// weekend overall, and the weekend overall pays series points on the same scale.
-const TOUR=[[6,false],[10,false],[2,false],[9,false],[3,false],[7,false],[4,false],[8,false],[0,false]], PTS=[25,20,16,13,11,9,7,5,3,1], MOTOS=TOUR.length*2;
+// weekend overall, and the weekend overall pays series points on the same scale. Riverfront (round 4) and Glacier Lake
+// (round 6) are run in reverse: forward, both give the field 800 m or more flat out before a corner that needs a lift, and
+// reversed (with the line moved, see start in SITES) they have a real first turn and go round anticlockwise.
+const TOUR=[[6,false],[10,false],[2,false],[9,true],[3,false],[7,true],[4,false],[8,false],[0,false]], PTS=[25,20,16,13,11,9,7,5,3,1], MOTOS=TOUR.length*2;
 const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0b0','#9be23c','#c98a3e'];
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
@@ -144,6 +146,20 @@ function playerMod(){const b=build(myCraft()), cap=CLASSES[gar.cls].cap; const m
 function rivalMod(){const cap=CLASSES[gar.cls].cap; return garageMod(PARTS.map(()=>cap),null,null);}
 function serviceCost(k,b){return Math.round((SERVICE[k]+(k===1?250*b.p[3]:0))*HX.svc/10)*10;}
 function garChanged(){if(mode==='idle') reset(); summary(); buildGarage();}
+// The course the setup is for: the one loaded for the next start, or in the city's garage, where nothing starts, the city's
+// next race weekend while the season has one left.
+function setupSite(){
+  if(HX.on&&HX.kind==='garage') return tour.round<MOTOS?SITES[TOUR[tStop()][0]]:null;
+  return wd?wd.site:null;
+}
+// The water on a course in a few words, from its chop and swell, so the setup can be chosen for it. It says what the water is
+// like, not which setting to run.
+function waterWords(s){
+  const c=s.chop||0, a=s.swell?s.swell.amp||6:0;
+  const chop=c<.25?'':(c<.35?'light':c<.55?'moderate':c<.65?'steady':'heavy')+' chop';
+  const swell=a?(a>=12?'a big':a>=6?'a rolling':'a gentle')+' swell'+(s.swell2&&s.swell2.amp>=5?' and a cross sea':''):'';
+  return chop&&swell?chop+' on '+swell:chop||swell||'flat water';
+}
 function buildGarage(){
   const box=el.garage, b=build(myCraft()), cap=CLASSES[gar.cls].cap;
   const E=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; if(tag==='button') e.type='button'; return e;};
@@ -176,6 +192,7 @@ function buildGarage(){
     row.append(left,bt); box.appendChild(row);
   });
   box.appendChild(E('div','eyebrow','Setup'));
+  const ws=setupSite(); if(ws) box.appendChild(E('p','fine',ws.name+': '+waterWords(ws)+'.'));
   TUNE.forEach((t,i)=>{
     const row=E('div','grow'), st=E('div','steps'), ends=E('div','ends');
     row.appendChild(E('b',null,t.name)); row.appendChild(E('span'));
@@ -476,19 +493,19 @@ function craftOf(i){return CRAFTS[i===tour.r?tour.c:(i*2+1)%CRAFTS.length].name;
 // the weekend so far: after moto 1, the points it paid; after moto 2, the overall
 function showWeekend(){
   el.podBtn.hidden=true; statCells([]);
-  const S=SITES[TOUR[tour.last&&tour.round%2===0?tour.last.stop:tStop()][0]];
+  const st=TOUR[tour.last&&tour.round%2===0?tour.last.stop:tStop()], S=SITES[st[0]], rv=st[1]?' reverse':'';
   if(tour.round%2===1){
     const p1=RACERS.map(()=>0); tour.m1.forEach((ri,i)=>{p1[ri]=i+1;});
     const ord=RACERS.map((r,i)=>i).sort((a,b)=>tour.wk[b]-tour.wk[a]||p1[a]-p1[b]), pos=ord.indexOf(tour.r)+1, slot=tour.m1.indexOf(tour.r);
     el.place.textContent=ordinal(pos);
-    el.resEyebrow.textContent='Weekend after moto 1 · '+S.name;
+    el.resEyebrow.textContent='Weekend after moto 1 · '+S.name+rv;
     board(ord.map(i=>({name:RACERS[i].full+(i===tour.r?' (you)':''),craft:'Moto 1 '+ordinal(p1[i]),val:tour.wk[i]+' pts',extra:'',me:i===tour.r})));
     el.sum.textContent='Moto 2 lines up in the order moto 1 finished: you start on the '+(slot<5?'front':'back')+' row. Points from both motos add up to the weekend overall; a tie goes to moto 2.';
     el.again.textContent='Start moto 2'; resAction=startCountdown; el.swap.hidden=true;
   }else{
     const L=tour.last, pos=L.ord.indexOf(tour.r)+1;
     el.place.textContent=pos===1?'Winner':ordinal(pos);
-    el.resEyebrow.textContent='Weekend overall · '+S.name;
+    el.resEyebrow.textContent='Weekend overall · '+S.name+rv;
     board(L.ord.map((i,n)=>({name:RACERS[i].full+(i===tour.r?' (you)':''),craft:'Motos '+L.p1[i]+'\u2011'+L.p2[i],val:L.wk[i]+' pts',extra:'+'+PTS[n]+' series',me:i===tour.r})));
     el.sum.textContent=(pos===1?'You won the weekend.':RACERS[L.ord[0]].full+' won the weekend. You were '+ordinal(pos)+' overall.')+' The top three go up for the award ceremony.';
     el.again.textContent='Award ceremony'; el.swap.hidden=true;
@@ -510,10 +527,10 @@ function showStandings(){
       rows:order.slice(0,3).map(i=>({ri:i,name:RACERS[i].full+(i===tour.r?' (you)':''),val:tour.pts[i]+' pts'})),after:HX.on?hsExit:backToSetup});
   }else{
     const st=TOUR[tStop()];
-    el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+', two motos.';
+    el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+(st[1]?' reverse':'')+', two motos.';
     el.again.textContent='Next weekend'; resAction=startCountdown; el.swap.hidden=false;
     // in the city the next weekend is five days off, and a lot can happen in five days
-    if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
+    if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+(st[1]?' reverse':'')+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
   }
 }
 
@@ -1071,7 +1088,7 @@ function showTab(t){
     TOUR.forEach((st,i)=>{
       const s=SITES[st[0]], d=document.createElement('div'); d.className='opt site'+(i===cur?' cur':'');
       const l=document.createElement('span'); l.textContent=s.name;
-      const sm=document.createElement('small'); sm.textContent='Round '+(i+1)+' · two motos · '+lapsTxt(s.laps)+' each'; l.appendChild(sm);
+      const sm=document.createElement('small'); sm.textContent='Round '+(i+1)+(st[1]?' · reverse':'')+' · two motos · '+lapsTxt(s.laps)+' each'; l.appendChild(sm);
       const n=document.createElement('span'); n.className='laps'; n.textContent=i<cur?(tour.hist[i]?ordinal(tour.hist[i])+' overall':'Done'):i===cur?(tour.round%2?'Moto 2 next':'Next'):'';
       d.append(siteIcon(st[0]),l,n); el.list.appendChild(d);
     });

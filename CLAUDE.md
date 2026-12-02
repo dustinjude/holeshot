@@ -286,7 +286,8 @@ The city's places and people are photographs where one exists, and the drawings 
 
 These are free play, and what the city's race weekends, open race and drag runs are built on.
 
-- Race: one race, 10 riders, 3 laps (4 at Sundown Stadium, 1 at Jet Around Cayman), on any course in either direction.
+- Race: one race, 10 riders, 3 laps (4 at Sundown Stadium, 1 at Jet Around Cayman), on any course, forward. Reverse is used
+  only by the tour and the city's night runs: on some courses (Sundown Stadium, Red Rock) the reverse grid sits on a corner.
 - The start (shell.js, "the start", state in `ST`): in a race or a tour, and so in the city's open races and weekends, the
   band drops at a random moment 0.8 to 2.0 s after the 1 card (`BAND_WIN`, never later than 3.8 s from Start, because tests
   use `run(4)`), and the ski goes on the first fresh tap or up arrow. A tap after the 1 card is a jump (held `START_JUMP`
@@ -300,7 +301,9 @@ These are free play, and what the city's race weekends, open race and drag runs 
   `buildCourse`), not to scale: about 2:40 a lap. Rough-water zones off the north coast, East End and Pedro; named
   checkpoints (`cps`) are called out with the time. The real event has a fuel stop and checkpoints with GPS; neither the
   route map nor the distance is published, so the shape is a guess from race reports.
-- Tour: 9 race weekends ending at Lake Havasu (`TOUR`), with Jet Around Cayman as round 2. Each weekend is two motos on one course; moto 2 lines up in
+- Tour: 9 race weekends ending at Lake Havasu (`TOUR`), with Jet Around Cayman as round 2. Riverfront (round 4) and Glacier
+  Lake (round 6) run in reverse, anticlockwise, with the start line moved (`start` in `SITES`, applied in `buildCourse`) so
+  each has a real run to its first turn. Each weekend is two motos on one course; moto 2 lines up in
   moto 1's finishing order. Moto points (`PTS` 25-20-16-13-11-9-7-5-3-1) add up to the weekend overall, a tie going
   to the better moto 2. The weekend overall pays series points on the same scale. Award ceremony after each weekend
   and a championship ceremony at the end. Saved as `tour13`.
@@ -308,7 +311,11 @@ These are free play, and what the city's race weekends, open race and drag runs 
   the run. Drag parts in the garage. The rival gets the same machine apart from drag parts.
 - Items and Crates: arcade modes in the spirit of Crash Team Racing and Crash Warped, with all-original art and
   no characters from those games.
-- Garage: parts, setup, wear and cash, informed by deanstrong.cc. Classes Stock, Limited, Open.
+- Garage: parts, setup, wear and cash, informed by deanstrong.cc. Classes Stock, Limited, Open. Setup (`TUNE`) is
+  meant to depend on the water: launch pitch pays on the hairpin courses, top-speed pitch on the open ones, and rough-water
+  trim, which also settles the player's hops and landings (`CALM` in core.js), pays in a chop and costs on flat water. Only
+  the player's ski carries a setup (on the drag strip the rival gets the same one), so the rivals and patrols on a course,
+  `tools/sim.mjs` and `tools/chase.mjs` are not touched by it.
 - Difficulty is a pace from 0 to 1; Easy, Medium, Hard and Pro sit on it. Pro is the default and is meant to be hard.
 
 ## Racers
