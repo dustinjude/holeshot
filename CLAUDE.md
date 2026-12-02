@@ -368,6 +368,14 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   chosen on Dec 1 2026 as the player's ski in Plate One, keeping its own look with the player's number on the plates (still
   repaintable). The made-up brand names, the 77 and their raised letters were taken out of the paint and normal map, and the
   stray skin Meshy put on it was removed. 10,346 triangles, 1.9 MB. Nothing loads it yet.
+- Dustin's models of Dec 2 2026 (he left their use to Claude): the blonde racer is Camille Roux's woman casting in Plate One
+  (`models-source/people/camille.glb`, face references in `src/tour/refs/`; her suit has a motorcycle maker's name, a gear
+  maker's mark and 911 printed on it, so only her face is used). Three women are kept but not cast, because nobody written
+  looks like them and a new character means new scenes: `models-source/people/extra-vip.glb` (blonde, South Beach),
+  `extra-resort.glb` and `extra-dj.glb` (dark-haired; the DJ wears headphones). `models-source/ski-50.glb` is an orange, black
+  and blue ski numbered 50 with a hull maker's name printed on it: nothing loads it, and the printed names must come off first,
+  as they did for the Miami ski. A gold trophy with a blue globe (535,000 triangles, 46 MB) is kept only in his Drive folder
+  until it is cut down; it is meant for the championship ceremony.
 - Budget per ski with rider: 40,000 triangles or fewer, 1024 px textures, about 2 MB after `npm run model`.
 - Why `model.json` plus JPEGs instead of `.glb`: the old claude.ai host wouldn't serve `.glb`. Any normal host would,
   but the folder form works everywhere, so it stays.
