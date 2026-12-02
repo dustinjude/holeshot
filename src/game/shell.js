@@ -239,9 +239,18 @@ function hudLabels(){const l=document.querySelectorAll('#hud .lbl'), rn=gmode===
 
 function pace(){return riv==='auto'?autoPace:LEVELS[+riv].pace;}
 function paceName(p){return p<.31?'Easy':p<.64?'Medium':p<.89?'Hard':'Pro';}
-// Auto: win and the field gets quicker, by more the easier the win; finish down the order and it eases off.
+// Auto: after every race the field moves by how far you finished from the winner, in seconds, so that it settles where you
+// finish about AUTO_AIM seconds behind on average. A win never makes it easier and a defeat never makes it quicker. Below
+// .7 a win may move it further, so that a strong rider is not left long at the .5 a new life starts on. Above Hard (.78)
+// the scale climbs two to four times as steeply (rivalSpec), so steps are halved there.
+// AUTO_AIM is the dial, and a first guess until Dustin has raced on it. Measured on Dec 2 2026 with the made-up players of
+// tools/auto.mjs: 1.2 wins 50% of races and loses 4.1% of them by 8 s or more, .8 wins 53% and loses 3.6% that heavily,
+// 1.5 wins 48% and loses 4.5%, and 2.5 wins 42% and loses 5.9%. The rule before this one won 42% and lost 8.8%.
+const AUTO_AIM=1.2;
 function autoAdjust(p,margin){
-  const d=p===1?(margin>4?.16:margin>1.5?.1:.05):p<=3?0:p<=5?-.06:p<=7?-.11:-.16, was=autoPace;
+  const e=.012*(margin+AUTO_AIM), was=autoPace;
+  let d=p===1?clamp(e,.01,autoPace<.7?.12:.08):clamp(e,-.08,0);
+  if(autoPace>.78) d*=.5;
   autoPace=clamp(autoPace+d,0,1); store(PKEY('o8.pace'),autoPace.toFixed(3));
   return autoPace-was;
 }
