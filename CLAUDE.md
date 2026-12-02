@@ -377,6 +377,14 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   and blue ski numbered 50 with a hull maker's name printed on it: nothing loads it, and the printed names must come off first,
   as they did for the Miami ski. A gold trophy with a blue globe (535,000 triangles, 46 MB) is kept only in his Drive folder
   until it is cut down; it is meant for the championship ceremony.
+- The main character (Dustin, Dec 2 2026: "Male is main character of game"): a man with short dark hair, a short beard
+  and tattooed forearms, in three outfits, `models-source/people/hero-casual.glb` (a tee and a cap, both with words printed on
+  them), `hero-club.glb` (plain black shirt and trousers) and `hero-race.glb` (a black and yellow race suit with a gear
+  maker's name on it). About 102,000 triangles each with Mixamo bones and two animations, so each needs cutting down and its
+  printed words removed before the game loads it. Nothing uses them yet. Plate One's photographs stay first person (the
+  player is never in shot), so he is for where the player is seen: the rider on the player's ski, the podium, the creation
+  screen. Two more women from the same day are stored and not cast: `extra-rocker.glb` (big black and pink hair, an
+  eighties rock look) and `extra-rapper.glb` (a high braided updo, a purple stage outfit).
 - Budget per ski with rider: 40,000 triangles or fewer, 1024 px textures, about 2 MB after `npm run model`.
 - Why `model.json` plus JPEGs instead of `.glb`: the old claude.ai host wouldn't serve `.glb`. Any normal host would,
   but the folder form works everywhere, so it stays.
