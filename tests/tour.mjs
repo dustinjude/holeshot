@@ -38,6 +38,15 @@ const {packv} = compile({dir: join(ROOT, 'tests/packs-fixture/good'), out: join(
     {...p0, cap: 'The fourth panel, with the choices.'}];
   writeFileSync(f, JSON.stringify(m));
 }
+// A second copy of Miami with an opening in it (the fixture has none, so its seasons start as the kernel starts them): a
+// page opened with ?open=1 is served this one, and plays "Four days earlier.", the entry form and "Last October" (K7).
+{
+  const m = JSON.parse(readFileSync(join(TMP, 'packs/mia.json'), 'utf8'));
+  m.lines.open = {beats: [{id: 'open_freeze', ev: 'open', scene: [{kind: 'card', cap: 'Four days earlier.'}]},
+    {id: 'open_october', ev: 'open', title: 'Last October', scene: [{kind: 'card', cap: 'Last October.'}], ch: [{t: 'Take the card', fx: {mood: 1}}]}]};
+  mkdirSync(join(TMP, 'open/packs'), {recursive: true});
+  writeFileSync(join(TMP, 'open/packs/mia.json'), JSON.stringify(m));
+}
 const read = p => readFileSync(join(ROOT, 'src', p), 'utf8').replace(/\n+$/, '');
 let tourJs = read('tour/tour.js') + '\n';
 for (const k of [...tourJs.matchAll(/^\/\/@([\w-]+)[ \t]*$/gm)].map(m => m[1])) tourJs = tourJs.replace('//@' + k + '\n', () => read(`tour/${k}.js`) + '\n');
@@ -54,7 +63,8 @@ const server = createServer((req, res) => {
   // no service worker here: the fixture packs must not be cached against the real ones
   else if (p === '/sw.js') { res.writeHead(404).end(); return; }
   else {
-    const f = p.startsWith('/packs/') ? normalize(join(TMP, p)) : normalize(join(DIST, p));
+    const opening = p === '/packs/mia.json' && /[?&]open=1/.test(req.headers.referer || '');
+    const f = p.startsWith('/packs/') ? normalize(join(TMP, opening ? 'open' : '', p)) : normalize(join(DIST, p));
     if ((f.startsWith(TMP) || f.startsWith(DIST)) && existsSync(f)) body = readFileSync(f);
   }
   if (body == null) { res.writeHead(404).end('not found'); return; }
@@ -403,6 +413,68 @@ try {
   check(!ts.some(x => { const k = x.x.split(' ')[0]; return meter[k] && /[+-]\d/.test(x.x) && !x.ids.includes(meter[k]); }), 'no pop-up for a meter the top bar does not show yet',
     JSON.stringify(ts.filter(x => meter[x.x.split(' ')[0]] && !x.ids.includes(meter[x.x.split(' ')[0]])).slice(0, 3)));
   check(!ts.some((x, i) => ts.some((y, j) => j > i && y.x === x.x && y.at - x.at < 5)), 'changes to the same thing are merged into one pop-up');
+
+  // ---------- the opening and the entry form (K7), at 440 × 956 ----------
+  {
+    const po = await newPage(440, 956);
+    await po.goto(URL0 + '?open=1');
+    await tap(po, '#adult');
+    await po.waitForFunction(() => { const b = document.getElementById('tour').shadowRoot.getElementById('begin'); return b && !b.hidden; });
+    await tap(po, '#begin');
+    const s0 = await sheet(po);
+    check(s0 && /Four days earlier/.test(s0.body) && await Q(po, ({R, t}) => t.S.made === 0 && R.getElementById('kview').hidden), 'Begin plays the opening first, before the season is made', JSON.stringify(s0));
+    await choose(po);
+    await po.waitForTimeout(500);
+    const mk = await Q(po, ({R}) => {
+      const host = document.getElementById('tour'), box = id => { const r = R.getElementById(id).getBoundingClientRect(); return {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right)}; };
+      const hud = document.getElementById('hud').getBoundingClientRect(), top = R.querySelector('.mk-top').getBoundingClientRect();
+      return {up: !R.getElementById('mk').hidden, cls: host.className, on: window.CITYON, kind: window.__hs.state().kind, bg: getComputedStyle(host).backgroundImage,
+        win: box('mk-win'), form: box('mkf'), hud: Math.round(hud.bottom), top: Math.round(top.bottom), over: document.elementFromPoint(220, 20) === host, vw: innerWidth, doc: document.documentElement.scrollWidth,
+        first: R.getElementById('mk-first').value, num: R.getElementById('mk-num').value, miami: R.querySelector('#mk [data-ski="miami"]').classList.contains('on')};
+    });
+    check(mk.up && /\bmk\b/.test(mk.cls) && mk.on === false && mk.kind === 'preview', 'the entry form is up over the racing\'s turntable', JSON.stringify(mk));
+    check(mk.bg === 'none' && mk.win.b - mk.win.t >= 120 && mk.form.t >= mk.win.b - 1 && mk.form.b <= 957, 'the layer is see-through in the window between the top band and the form', JSON.stringify(mk));
+    check(mk.over && mk.top >= mk.hud - 14, 'the top band covers the race page\'s header', JSON.stringify({hud: mk.hud, top: mk.top}));
+    check(mk.first === 'Dustin' && mk.num === '40' && mk.miami && mk.doc <= mk.vw, 'it opens on Dustin Charrier #40 and the Miami ski; nothing scrolls sideways', JSON.stringify(mk));
+    await targets(po, 'the entry form');
+    await shot(po, 'create');
+    await po.locator('#mk-num').fill('116');
+    await tap(po, '#mk-go');
+    check(await Q(po, ({R}) => !R.getElementById('mk').hidden && /taken/.test(R.getElementById('mk-err').textContent)), 'a roster number is refused on the form');
+    await po.locator('#mk-first').fill('Ana'); await po.locator('#mk-last').fill('Reyes'); await po.locator('#mk-num').fill('77');
+    await po.keyboard.press('ArrowUp'); await po.keyboard.press('Escape');
+    check(await po.evaluate(() => { const s = window.__hs.state(); return s.mode === 'idle' && !s.paused && window.CITYON === false; }), 'keys typed on the form are not the racing\'s');
+    await tap(po, '#mk [data-ski="paint"]');
+    await po.waitForTimeout(600);
+    await shot(po, 'create-paint');
+    await tap(po, '#mk-go');
+    const me = await po.evaluate(() => ({me: window.HS.racer().me, on: window.CITYON, cls: document.getElementById('tour').className}));
+    check(me.me.full === 'Ana Reyes' && me.me.num === 77 && !me.me.model && me.on === true && !/\bmk\b/.test(me.cls), 'signing saves the racer through HS.racer (a painted ski: no model) and puts the turntable away', JSON.stringify(me));
+    const s1 = await sheet(po);
+    check(s1 && s1.title === 'Last October', '"Last October" follows the form', JSON.stringify(s1));
+    await choose(po, /Take the card/);
+    check(await Q(po, ({t}) => t.S.made === 1 && t.S.op == null && t.S.me.num === 77 && t.S.bt['#L0|1|m'] != null), 'the opening ends with the season made and day one\'s arrive seam filled');
+    await closeAll(po);
+    // the People tab's empty state, the map's labels, and a pop-up put away by the next tap
+    await tab(po, 'people');
+    check(await Q(po, ({R}) => !!R.querySelector('#tabv [data-person]') || /People you meet show up here/.test(R.getElementById('tabv').textContent)), 'the People tab lists who you know, or says nobody yet');
+    await shot(po, 'people-day1');
+    await tab(po, 'map');
+    const pins = await Q(po, ({R}) => { const mp = R.getElementById('map').getBoundingClientRect();
+      return [...R.querySelectorAll('#map .pn')].map(e => { const r = e.getBoundingClientRect(); return {x: e.textContent, in: r.left >= mp.left - 1 && r.right <= mp.right + 1 && r.bottom <= mp.bottom + 1, lines: Math.round(r.height / parseFloat(getComputedStyle(e).lineHeight))}; })
+        .filter(x => !x.in || x.lines > 2); });
+    check(!pins.length, 'every map label is inside the map, on at most two lines', JSON.stringify(pins));
+    await Q(po, ({t}) => { t.HOOK.toast(['A note that stays six seconds']); });
+    await po.waitForTimeout(600);
+    const has = () => Q(po, ({R}) => [...R.getElementById('toasts').children].some(e => /six seconds/.test(e.textContent)));
+    // Earlier pop-ups may still be on screen, so this one can wait its turn: give it up to ten seconds to come out.
+    let up = await has();
+    for (let i = 0; !up && i < 20; i++) { await po.waitForTimeout(500); up = await has(); }
+    await po.waitForTimeout(450);
+    await tab(po, 'here');
+    check(up && !(await has()), 'a pop-up is put away by the next tap', 'showing before the tap: ' + up);
+    await po.context().close();
+  }
 } catch (e) {
   check(false, 'the run: ' + String(e.stack || e).split('\n').slice(0, process.env.TOUR_DEBUG ? 30 : 3).join(' '));
 } finally {

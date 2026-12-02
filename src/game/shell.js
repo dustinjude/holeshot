@@ -1294,6 +1294,12 @@ function frame(ts){
 }
 function key(e,d){
   if(window.CITYON) return;
+  //<R2 keys>
+  // The creation turntable is behind a form: no key is the racing's while it is up. And a key typed into a field or a
+  // list anywhere is that field's, never the ski's (the story's fields are in a shadow root, so the event's path is read).
+  if(HX.kind==='preview') return;
+  {const cp=e.composedPath?e.composedPath():null, t=cp&&cp.length?cp[0]:e.target; if(t&&t.nodeType===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;}
+  //</R2>
   const k=e.key;
   if(k==='ArrowLeft'||k==='a'||k==='A'){keys.left=d; if(d) lastSide=-1;}
   else if(k==='ArrowRight'||k==='d'||k==='D'){keys.right=d; if(d) lastSide=1;}
@@ -1467,6 +1473,8 @@ function proSite(s){
     if(c.night) v.night=true;
   }
   if(HX.night&&!v.night) v=Object.assign({},v,{night:true});
+  // a story run on a flat course has its broken water (core.js, RUN_CHOP), so the 3D water and the map show it
+  if(gmode==='run'&&runIsPro(HX.run)) v=runSite(v);
   return v;
 }
 // which course, which way round and how many laps this open runs
@@ -1643,7 +1651,7 @@ function proBook(order,out,rows,x,auto){
 // finishes as proLots says. If it was the stop's last moto the weekend closes on the motos actually ridden.
 function proForfeit(o){
   const b=proBook(proLots(o).concat(pro.r),pro.r,null,{forfeit:true},null);
-  hsMoto(b.moto); if(b.weekend) hsDone(b.weekend);
+  // the reports are returned, and kept for HS.report: no callback is called, since any still held belongs to an open that is over
   return b.weekend?[b.moto,b.weekend]:[b.moto];
 }
 // A missed stop: every moto of it still to run is booked with the player out. Returns the weekend's report.
@@ -1756,8 +1764,8 @@ function proRows(){
   }
   return rows.sort((a,b)=>a.t-b.t);
 }
-// what the board says under a name in pro: You, a rival's team, a real rider's number. No manufacturer's name.
-function proTag(s){return s.me?'You':s.guest?(s.team||'#'+s.num):s.ri>=RACERS.length?s.team||'#'+s.num:'#'+s.num;}
+// what the board says under a name in pro: the player's own number (the name already says "(you)"), a rival's team, a real rider's number. No manufacturer's name.
+function proTag(s){return s.me?'#'+s.num:s.guest?(s.team||'#'+s.num):s.ri>=RACERS.length?s.team||'#'+s.num:'#'+s.num;}
 function proBoard(rows,extra){
   const win=rows[0].t;
   board(rows.map((r,i)=>({name:r.s.full+(r.me?' (you)':''),craft:proTag(r.s),val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:extra?extra(i,r):'',me:r.me})));
@@ -1778,7 +1786,7 @@ function proFinish(){
     const t=pl.lt&&pl.lt.length>1?pl.lt[1]:0, q=proKeep(proQualiGrid(t));
     el.place.textContent=ordinal(q.pos);
     statCells([['Flying lap',t>0?fmt(t):'–'],['Out lap',pl.lt&&pl.lt[0]>0?fmt(pl.lt[0]):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Pole',fmt(q.times[q.grid[0]])]]);
-    board(q.grid.map((ri,i)=>({name:who(ri)+(ri===pro.r?' (you)':''),craft:ri===pro.r?'You':RIDERS[ri].team||'#'+RIDERS[ri].num,
+    board(q.grid.map((ri,i)=>({name:who(ri)+(ri===pro.r?' (you)':''),craft:ri===pro.r?'#'+ME.num:RIDERS[ri].team||'#'+RIDERS[ri].num,
       val:q.times[ri]!=null?(i?'+'+(q.times[ri]-q.times[q.grid[0]]).toFixed(2):fmt(q.times[ri])):'No time',extra:'',me:ri===pro.r})));
     el.sum.textContent='You line up '+ordinal(q.pos)+' of '+PRO_N+', on the '+(q.pos<=4?'front':q.pos<=8?'second':'third')+' row.';
     resAt=clock+1.1; hsDone(q); return;

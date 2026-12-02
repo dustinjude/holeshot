@@ -60,17 +60,25 @@ const LEG6=[];
 slotHook(5,"k6leg",()=>{const k=K6();if(k.leg===S.leg)return;const from=legById(k.leg);k.leg=S.leg;for(const f of LEG6)f(from,leg())});
 
 // ---------- window.HS, through one adapter ----------
-// live: the new bridge (R2, tech 3.5), told apart by HS.report. open hides the story while the racing runs and brings it
-// back when the racing reports; a mode the old bridge cannot play is never sent to it. stub: a result rolled at once, so
-// runs, shows and skipped rounds still move the story without the racing side (R5's runs are not built yet).
+// live: the new bridge (R2, tech 3.5), told apart by HS.report. open hides the story while the racing has the screen.
+// The bridge's contract: done is data at the flag (the result plate is still up, so the story must not take the screen
+// then), moto is moto 1's report, and exit says the screen is the story's again. So the adapter holds the result until
+// exit, then shows the story and calls the caller's done with it, and after that the caller's exit if it gave one.
+// An open the racing refuses (it returns false) never hides the story: the result is rolled instead, marked refused,
+// or reported as {ok:false, refused:true} when there is no roll. stub: a result rolled at once, so runs, shows and
+// skipped rounds still move the story without the racing side.
 const HSX={
   live:()=>!!(HS&&typeof HS.open==="function"&&typeof HS.report==="function"),
   open(c,roll){
-    if(!HSX.live()){const rep=roll?roll(c):{kind:c.mode,ok:true,stub:1};rep.stub=1;return c.done&&c.done(rep)}
-    host.hidden=true;
-    const back=f=>x=>{host.hidden=false;try{HS.city(true)}catch(e){}did1(()=>{if(f)f(x)})};
-    try{HS.open(Object.assign({},c,{done:back(c.done),exit:back(c.exit)}))}
-    catch(e){host.hidden=false;const rep=roll?roll(c):{kind:c.mode,ok:true};rep.stub=1;c.done&&c.done(rep)}
+    const stub=why=>{const rep=roll?roll(c):why?{kind:c.mode,ok:false}:{kind:c.mode,ok:true};rep.stub=1;if(why)rep[why]=true;c.done&&c.done(rep);c.exit&&c.exit()};
+    if(!HSX.live())return stub();
+    let held,got=false,home=false,opened=false;
+    const exit=()=>{if(home)return;home=true;host.hidden=false;try{HS.city(true)}catch(e){}did1(()=>{if(got&&c.done)c.done(held);if(c.exit)c.exit()})};
+    const o=Object.assign({},c,{done:x=>{held=x;got=true},exit});
+    if(c.moto)o.moto=x=>{try{c.moto(x)}catch(e){}};
+    try{opened=HS.open(o)!==false}catch(e){host.hidden=false;return stub("failed")}
+    if(!opened){host.hidden=false;return stub("refused")}
+    if(!home)host.hidden=true;
   },
   skip:()=>{try{return HS&&typeof HS.skip==="function"?HS.skip():null}catch(e){return null}},
 };

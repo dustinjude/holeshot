@@ -109,7 +109,9 @@ const server = createServer(async (req, res) => {
   let file = p.endsWith('/') ? p + 'index.html' : p, out = null;
   if (file === '/js/tour.js') out = tourJs;
   else {
-    const f = file.startsWith('/packs/') ? normalize(join(TMP, file)) : normalize(join(DIST, file));
+    // The fixture's packs come first; a real pack the service worker's list names is served from the build, so its install can finish.
+    let f = file.startsWith('/packs/') ? normalize(join(TMP, file)) : normalize(join(DIST, file));
+    if (file.startsWith('/packs/') && !existsSync(f)) f = normalize(join(DIST, file));
     if ((f.startsWith(TMP) || f.startsWith(DIST)) && existsSync(f)) out = readFileSync(f);
   }
   if (out == null) return res.writeHead(404).end('not found');

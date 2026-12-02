@@ -510,8 +510,34 @@ function chaseStep(W,dt){
   R.bust=clamp(R.bust+rate*dt,0,100);
   if(R.cap) R.bust=Math.min(R.bust,R.cap);
   //</R5 cone and cap>
-  R.near=near; R.dist=d1; R.clear=d1>CHASE_LOST&&W.t>R.last+2?R.clear+dt:0;
+  //<R5 sitting>
+  // Standing still or crawling never loses them. clear only counts while the player is riding at CHASE_GO of their top
+  // speed or better, and a player below CHASE_SIT of it for a second is sitting: the patrols come round for them (aiDrive).
+  const pv=P.v/P.top;
+  R.slowT=W.go&&pv<CHASE_SIT?(R.slowT||0)+dt:0; R.sit=R.slowT>1;
+  R.near=near; R.dist=d1; R.clear=d1>CHASE_LOST&&W.t>R.last+2?(pv>=CHASE_GO?R.clear+dt:R.clear):0;
+  //</R5 sitting>
 }
+//<R5 sitting>
+const CHASE_GO=.55, CHASE_SIT=.45;
+// A patrol with the player sitting (W.run.sit). One that has gone past turns and comes back down the course the way it
+// came, on the player's side of the lane; once it is close, from either side, it steers straight at them and stops on
+// them, where the gauge fills at its fastest. True while it is doing so (simStep then does not count it as lost).
+function patrolBack(s,W,dt,lm){
+  const P=W.pl, N=W.N;
+  s.back=false;
+  if(!W.run.sit||s.gone||s.hold>0||s.fin!=null) {s.brk=0; return false;}
+  const dx=P.x-s.x, dy=P.y-s.y, d=Math.hypot(dx,dy), g=(P.lap*N+P.idx)-(s.lap*N+s.idx);
+  if(g>=-1&&d>=220){s.brk=0; return false;}
+  let wx=P.x, wy=P.y;
+  if(g<-5&&d>=220){const q=W.path[(s.idx-3+N)%N], o=clamp(P.off,-lm,lm); wx=q.x-q.ty*o; wy=q.y+q.tx*o;}
+  const tg=clamp(angDiff(Math.atan2(wy-s.y,wx-s.x),s.h)*2.6,-1,1);
+  s.steer=clamp(tg,s.steer0-9*dt,s.steer0+9*dt);
+  s.thr=d>170?(Math.abs(tg)>.8?.45:.8):d>64?.35:0; s.brk=d>64?0:1;
+  if(s.cool>0) s.thr=Math.min(s.thr,.3);
+  return s.back=true;
+}
+//</R5 sitting>
 
 //<R5 pro runs>
 // What the story's runs add (tech.md 3.7). None of it is reached unless runPro is called after runGrid, so the old runs
@@ -529,9 +555,10 @@ const BOAT_TOP=.85, BOAT_TURN=.6, BOAT_NEAR=125, BOAT_TOUCH=58, BOAT_BODY=46, BO
 // the fill is CONE_FILL times as fast, and in clear water the drain is only CONE_DRAIN of what it was.
 const CONE_R=420, CONE_A=.2, CONE_SWING=.8, CONE_FILL=1.3, CONE_DRAIN=.7;
 // o is the story's run: {cops, level, pace, cap, shake, cutoff, boat, hold}. Call it straight after runGrid.
+// A cap of 100 or more is no cap.
 function runPro(W,o){
   const R=W.run, N=W.N, cops=W.skis.filter(s=>s.cop), late=Math.max(0,+o.hold||0);
-  Object.assign(R,{pro:true,cap:o.cap>0?Math.min(100,+o.cap):0,shake:!!o.shake,shakes:0,clips:[],seen:0,lit:false});
+  Object.assign(R,{pro:true,cap:o.cap>0&&o.cap<100?+o.cap:0,shake:!!o.shake,shakes:0,clips:[],seen:0,lit:false});
   // an ally's card or a bought edge: every patrol leaves the bank that much later
   if(late){for(const s of cops) s.hold+=late; R.last+=late;}
   // with two patrol skis the second works ahead of the player, on their line
@@ -548,6 +575,11 @@ function runPro(W,o){
   for(const s of W.skis) if(s.cop){s.gone=false; s.spin=0; s.hp0=s.hops; s.pv=0;}
   return R;
 }
+// Broken water for a patrol to be thrown off (tech.md 3.7): on the two flat courses a story run stands the water up at
+// one bend, where a hunting ski has its bars turned. [x, y, radius, how much taller], as a site's own zones.
+// runSite gives the course as a story run rides it; an ordinary race or an old run never sees it.
+const RUN_CHOP={lagoon:[[1018,1618,240,.7],[2678,2965,240,.8]],river:[[2886,1511,300,2.8]]};
+function runSite(site){const z=RUN_CHOP[site.id]; return z?Object.assign({},site,{zones:(site.zones||[]).concat(z)}):site;}
 // One patrol in a story run, each step, before chaseStep weighs it. True when it has been shaken and is out of the hunt.
 function patrolPro(W,s,dt){
   const R=W.run, P=W.pl, N=W.N;
@@ -580,7 +612,8 @@ function patrolPro(W,s,dt){
     // land hit squarely: glance took half the square of the incidence off the speed, so the incidence is read back from the loss
     if(!why&&fresh&&s.beach>.2-1.5*dt&&s.pv>1&&Math.sqrt(Math.max(0,2*(1-v/s.pv)))*Math.min(1,s.pv/200)>CHASE_BANK) why='bank';
     s.pv=v;
-    if(why){
+    // nobody is shaken off a player who is sitting still
+    if(why&&!R.sit){
       s.gone=true; s.spin=CHASE_SPIN; s.spinD=s.steer<0?-1:1; s.ai=false; s.nores=true; s.thr=0; s.brk=0; s.cool=0;
       R.shakes++; R.clips.push({kind:'shake',t:+W.t.toFixed(1),why,boat:!!s.boat});
       R.bust=Math.max(0,R.bust-CHASE_SHAKE);
@@ -782,11 +815,13 @@ function aiDrive(s,W,dt){
   const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx)+(s.cut||0):0;   //<R5/> s.cut: a cut-off patrol aims that far ahead of the player
   if(s.hunt&&hg>-6&&hg<14) ln=clamp(W.pl.off,-lm-24,lm+24);
   const want=Math.atan2(t.y+t.tx*ln-s.y,t.x-t.ty*ln-s.x), tg=clamp(angDiff(want,s.h)*2.6,-1,1);
+  s.steer0=s.steer;                                       //<R5/> for patrolBack
   s.steer+=clamp(tg-s.steer,-9*dt,9*dt);
   // a rival chasing the player corners harder, as well as running a touch faster. Runs from the law plan with BRAKE, as before.
   s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)),W.run?BRAKE:AI_BRAKE);
   // one that has got ahead waits for the player to come to it, and one alongside holds their speed
   if(s.hunt){if(s.cool>0){s.cool-=dt; s.thr=Math.min(s.thr,.3);} else if(hg<-8) s.thr=Math.min(s.thr,.2);}
+  if(s.hunt&&W.run) patrolBack(s,W,dt,lm);                //<R5/> the player is sitting: come round for them
   // the odd lazy moment
   if(s.bobble>0){s.bobble-=dt; s.thr=Math.min(s.thr,.5);}
   else{
@@ -935,7 +970,7 @@ function simStep(W,dt){
     if(s.fin==null&&s.lap>=W.laps) s.fin=t;
     const p=W.path[s.idx];
     s.out=over>6?s.out+dt:0;
-    s.wrong=s.v>40&&Math.cos(s.h)*p.tx+Math.sin(s.h)*p.ty<-.3?s.wrong+dt:0;
+    s.wrong=!s.back&&s.v>40&&Math.cos(s.h)*p.tx+Math.sin(s.h)*p.ty<-.3?s.wrong+dt:0;   //<R5/> s.back: a patrol coming round for a sitting player
     s.stuck=s.v<12&&s.hold<=0&&s.thr>.2?s.stuck+dt:0;
     // nobody is left lost: a ski that stays off course, turns round or parks on a bank is put back in the lane
     if(!s.nores&&(s.out>2.6||over>360||s.wrong>1.4||s.stuck>1.6)) rescue(s,W);
@@ -3239,6 +3274,9 @@ function drawTurnBuoy(g,R2){
 function w2s(x,y){const dx=x-camX, dy=y-camY; return [V.ox+zoom*(dx*V.c-dy*V.s),V.oy+zoom*(dx*V.s+dy*V.c)];}
 function tag(s,mark){
   if(!s||wd.t<3) return;
+  //<R6 marked rivals: theirs is drawn by proTags>
+  if(proMarked(s)) return;
+  //</R6>
   const p=w2s(s.x,s.y), q=w2s(pl.x,pl.y), tx=mark+' '+s.name.toUpperCase();
   if(Math.hypot(p[0]-q[0],p[1]-q[1])<76) return;
   if(p[0]<10||p[0]>W-10||p[1]<hudBottom+20||p[1]>H-10) return;
@@ -3386,12 +3424,85 @@ function hudOverlay(idle,racing){
     ctx.fillStyle='rgba(255,255,255,.9)';
     ctx.beginPath(); ctx.arc(kx,stick.oy,20,0,TAU); ctx.fill();
   }
+  //<R6 pro HUD>
+  if(racing){proTags(); proChip();}
+  //</R6>
   if(mode==='race'&&!paused&&inp.brk){
     ctx.font="italic 800 20px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillStyle=COL.red; ctx.fillRect(W/2-44,H*.86-15,88,30);
     ctx.fillStyle='#fff'; ctx.fillText('BRAKE',W/2,H*.86+1);
   }
 }
+
+//<R6 pro HUD: marked rivals and the throw chip>
+// In a pro race tele.js follows the marked rivals (the story's list, or the two invented riders) and any band the player
+// has agreed to finish in. teleHud() is asked five times a second, not every frame. Free play has no telemetry, so nothing
+// here draws there.
+let proHudC=null, proHudT=-9, proBoxC=null, proBoxT=-9, proChipY=0;
+function proHud(){
+  if(!HX.pro||typeof teleHud!=='function'||!TELE||TELE.W!==wd) return null;
+  if(proHudC&&proHudC.w===wd&&Math.abs(clock-proHudT)<.2) return proHudC.h;
+  let h=null; try{h=teleHud();}catch(e){h=null;}
+  proHudC={w:wd,h}; proHudT=clock;
+  // where the chip goes: under the pause button and the two gap lines, which the page lays out
+  if(h&&h.band){const e=$('sub'), r=e&&e.getBoundingClientRect(); proChipY=r&&r.bottom>20?r.bottom+8:hudBottom+120;}
+  return h;
+}
+function proMarked(s){const h=proHud(); return !!(h&&s&&!s.me&&h.marks.some(m=>m.ri===s.ri));}
+// Where each marked rival's tag goes this frame: [left, middle y, width, ski, words]. Worked out once a frame, because the
+// 3D view asks first, to keep the other riders' names off them, and hudOverlay draws them afterwards. A marked rival is
+// named whenever they are on screen, however far off; two that would touch are stacked.
+function proBoxes(){
+  if(proBoxC&&proBoxT===clock&&proBoxC.w===wd) return proBoxC.b;
+  const h=proHud(), b=[];
+  if(h&&h.marks.length&&(G.on||wd.t>=3)){
+    ctx.font="700 13px 'Barlow Condensed','Arial Narrow',sans-serif";
+    for(const m of h.marks){
+      const s=skis.find(k=>k.ri===m.ri&&!k.me); if(!s||s.gone) continue;
+      const d=Math.hypot(s.x-pl.x,s.y-pl.y); let x, y;
+      if(G.on){
+        if(d<40||d>3200||!s.g3||!s.g3.visible) continue;
+        const p=g3Proj(s.x,s.g3.position.y+27,s.y); if(!p||p[0]<24||p[0]>W-24||p[1]<hudBottom+16||p[1]>H*.8) continue;
+        x=p[0]; y=p[1]-10;
+      }else{
+        const p=w2s(s.x,s.y), q=w2s(pl.x,pl.y);
+        if(Math.hypot(p[0]-q[0],p[1]-q[1])<76||p[0]<10||p[0]>W-10||p[1]<hudBottom+20||p[1]>H-10) continue;
+        x=p[0]; y=p[1]-40*zoom*SK-14;
+      }
+      const tx=s.name.toUpperCase()+(m.place>0?'  P'+m.place:''), w=ctx.measureText(tx).width+14;
+      for(const r of b) if(x-w/2<r[0]+r[2]+2&&r[0]<x+w/2+2&&Math.abs(y-r[1])<21) y=r[1]-21;
+      b.push([x-w/2,y,w,s,tx,G.on?clamp(1.7-d/1200,.6,1):1]);
+    }
+  }
+  proBoxC={w:wd,b}; proBoxT=clock;
+  return b;
+}
+// a marked rival's tag: a plate in their hull colour with their trim under it, their name and their place
+function proTags(){
+  const b=proBoxes(); if(!b.length) return;
+  ctx.font="700 13px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(const r of b){
+    const s=r[3], v=parseInt(String(s.hull).slice(1),16)||0, lum=((v>>16&255)*.3+(v>>8&255)*.59+(v&255)*.11)/255;
+    ctx.globalAlpha=r[5];
+    ctx.fillStyle='rgba(6,32,42,.8)'; ctx.fillRect(r[0]-1.5,r[1]-11.5,r[2]+3,23);
+    ctx.fillStyle=s.hull; ctx.fillRect(r[0],r[1]-10,r[2],20);
+    ctx.fillStyle=s.trim; ctx.fillRect(r[0],r[1]+7,r[2],3);
+    ctx.fillStyle=lum>.58?'#06202a':'#f8fcfa'; ctx.fillText(r[4],r[0]+r[2]/2,r[1]-.5);
+  }
+  ctx.globalAlpha=1;
+}
+// The throw chip, under the position and the gap lines: the band the player agreed to finish in ("Band 5–8", "Behind Nico"), amber. It is
+// filled while the race stands inside the band and an outline while it does not.
+function proChip(){
+  const h=proHud(), bd=h&&h.band; if(!bd||!bd.text) return;
+  const tx=bd.text.toUpperCase(), x=16, y=proChipY||hudBottom+120, AMB='#ffb020';
+  ctx.font="700 13px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='left'; ctx.textBaseline='middle';
+  const w=ctx.measureText(tx).width+18;
+  ctx.fillStyle=bd.inBand?AMB:'rgba(6,32,42,.78)'; ctx.fillRect(x,y,w,22);
+  ctx.strokeStyle=AMB; ctx.lineWidth=1.5; ctx.strokeRect(x+.75,y+.75,w-1.5,20.5);
+  ctx.fillStyle=bd.inBand?'#06202a':AMB; ctx.fillText(tx,x+9,y+11.5);
+}
+//</R6>
 // ---------- the view from behind the rider ----------
 // The race is still run on a flat map. Here its (x, y) become (x, z) with y up, and the camera rides low behind your ski.
 // A ski model points along +x. If the 3D library or WebGL is missing, the overhead view above is used instead.
@@ -4114,6 +4225,9 @@ function g3IK(a,b,l1,l2,px,py,pz,up,lo){
 }
 function g3Pose(s,sq,near){
   if(s.model) return;                          // a model's rider is part of the model
+  //<R6 boats: nobody is drawn aboard; only the wheel turns with the helm>
+  if(s.boat){s.rig.bar.rotation.y=-s.steer*.42; return;}
+  //</R6>
   const R=s.rig, st=s.gy, lean=s.lean;
   // hips come up off the seat in the air and in rough water, and slide to the inside of a turn; the body leans with them
   // a winner stands up tall to celebrate
@@ -4138,11 +4252,14 @@ function g3Pose(s,sq,near){
   }
   if(R.k3){g3RigPose(s); if(R.bkM) R.bk.matrix.multiplyMatrices(R.torso.matrix,R.bkM);}
 }
-function g3Plate(n){
+//<R6 plate colour: bg is the player's own plate colour (s.plate); without it the plate is white with dark numbers as before>
+function g3Dark(hex){const v=parseInt(String(hex).slice(1),16)||0; return ((v>>16&255)*.3+(v>>8&255)*.59+(v&255)*.11)/255<.45;}
+//</R6>
+function g3Plate(n,bg){
   const c=mk(96,60), x=c.getContext('2d');
-  x.fillStyle='#fdfdf8'; x.beginPath(); x.moveTo(10,2); x.arcTo(94,2,94,58,10); x.arcTo(94,58,2,58,10); x.arcTo(2,58,2,2,10); x.arcTo(2,2,94,2,10); x.closePath(); x.fill();
+  x.fillStyle=bg||'#fdfdf8'; x.beginPath(); x.moveTo(10,2); x.arcTo(94,2,94,58,10); x.arcTo(94,58,2,58,10); x.arcTo(2,58,2,2,10); x.arcTo(2,2,94,2,10); x.closePath(); x.fill();
   // three-digit numbers are squeezed to fit the plate rather than shrunk
-  x.fillStyle='#0b1013'; x.font="italic 800 50px 'Barlow Condensed','Arial Narrow',Arial,sans-serif"; x.textAlign='center'; x.textBaseline='middle';
+  x.fillStyle=bg&&g3Dark(bg)?'#fafaf6':'#0b1013'; x.font="italic 800 50px 'Barlow Condensed','Arial Narrow',Arial,sans-serif"; x.textAlign='center'; x.textBaseline='middle';
   const tw=x.measureText(String(n)).width, k=Math.min(1,80/Math.max(1,tw));
   x.save(); x.translate(48,33); x.scale(k,1); x.fillText(String(n),0,0); x.restore();
   const t=new T3.CanvasTexture(c); t.generateMipmaps=false; t.minFilter=T3.LinearFilter; return t;
@@ -4156,7 +4273,7 @@ function g3Skis(){
     s.g3s=new T3.Mesh(G.shGeo,G.shMat); s.g3s.renderOrder=-3; s.g3s.scale.set(s.sh.L+s.sh.S+8,s.sh.B*2+6,1); G.shG.add(s.g3s);
     // a boat (s.boat) gets its own hull from g3BoatGeo2 once that is built in; everything else is a ski as before
     const g=new T3.Group(), geo=s.boat&&typeof g3BoatGeo2==='function'?g3BoatGeo2(s):g3SkiGeo(s), rg=g3RiderGeo(s), bar=g3Bar(s.sh), M=x=>new T3.Mesh(x,G.mat);
-    const pm=new T3.MeshBasicMaterial({map:g3Plate(s.num)}); pm.userData.own=true;
+    const pm=new T3.MeshBasicMaterial({map:g3Plate(s.num,s.plate/*<R6/>*/)}); pm.userData.own=true;
     // hx, hy: where the hips sit; fx, fy, fz: where the feet go; gz: how far out the grips are. A painted ski model moves them to fit its own shape.
     const R=s.rig={torso:M(rg.torso),head:M(rg.head),bar:M(geo.bar),ua:[M(rg.ua),M(rg.ua)],fa:[M(rg.fa),M(rg.fa)],th:[M(rg.th),M(rg.th)],sn:[M(rg.sn),M(rg.sn)],
       fz:geo.fz,hx:RIG.hip[0],hy:RIG.hip[1],fx:-.6,fy:6.3,gz:4.15};
@@ -4166,13 +4283,19 @@ function g3Skis(){
     g.add(body,fit,R.bar,R.torso); for(const q of R.limbs) g.add(q);
     s.hull3=[body,fit,R.bar];                    // the built ski, hidden when a painted ski model takes its place
     for(const sd of [-1,1]){const pl8=new T3.Mesh(G.plGeo,pm); pl8.scale.set(4.6,2.9,1); pl8.position.set(geo.plate[0],geo.plate[1],sd*geo.plate[2]); pl8.rotation.set(sd*-.2,sd<0?Math.PI:0,0); g.add(pl8); s.hull3.push(pl8);}
-    {const bk=new T3.Mesh(G.plGeo,pm); bk.scale.set(3.5,2.5,1); bk.setRotationFromMatrix(G.backM); bk.position.set(1.95-2.2*.762,2.65+2.2*.647,0); R.torso.add(bk); R.bk=bk;}
+    {const bk=new T3.Mesh(G.plGeo,pm); bk.scale.set(3.5,2.5,1); bk.setRotationFromMatrix(G.backM); bk.position.set(1.95-2.2*.762,2.65+2.2*.647,0); R.torso.add(bk); R.bk=bk;
+     bk.visible=!s.blank;   //<R6/> a ski with blank plates has no number on the rider's back either
+    }
     s.parts=g.children.slice(); s.hullBox=new T3.Box3().setFromBufferAttribute(geo.body.attributes.position);
     // a patrol ski carries a light bar ahead of the bars: a red lamp and a blue one, lit turn about (render3)
     s.lights=null;
     if(s.cop){
       const lamp=(c,z)=>{const m=new T3.Mesh(new T3.BoxGeometry(1.3,.9,2.1),new T3.MeshBasicMaterial({color:c})); m.material.userData.own=true; m.position.set(bar[0]+2.4,bar[1]+1.3,z); g.add(m); return m;};
       s.lights=[lamp(0xff2a2a,-1.1),lamp(0x2a6bff,1.1)];
+      //<R6 boat lamps: a boat's are bigger and sit along the top of its console's windscreen (g3BoatGeo2 in run.js: the
+      // console's top is at bar[1]+.85 and the screen stands 2.6 over it, 4.4 to 6.1 ahead of the wheel)>
+      if(s.boat) s.lights.forEach((m,i)=>{m.scale.set(1.25,1.25,1.5); m.position.set(bar[0]+5.2,bar[1]+.85+2.6+.55,(i?1:-1)*1.75);});
+      //</R6>
     }
     G.skiG.add(g); s.g3=g; s.gp=0; s.gr=0; s.gy=0; s.gl=s.lands; s.ge=0; s.skin=null; s.skinMesh=null; s.model=false;
   }
@@ -4320,6 +4443,10 @@ function render3(){
   if(G.cer){
     // the ceremony: a slow drift from side to side in front of the podium
     const c=G.cer, a=c.a0+Math.sin(clock*.28)*.3, d=W<H?86:112; px=c.x+Math.cos(a)*d; pz=c.z+Math.sin(a)*d; py=W<H?17:22; tx=c.x; tz=c.z; ty=W<H?9:17; G.ch=pl.h;
+  //<R6 preview: the turntable's own camera>
+  }else if(G.tt&&idle){
+    const o=g3PreviewCam(); px=o[0]; py=o[1]; pz=o[2]; tx=pl.x; ty=o[3]; tz=pl.y; G.ch=pl.h;
+  //</R6>
   }else if(idle){
     const a=clock*.2+1; px=pl.x+Math.cos(a)*170; pz=pl.y+Math.sin(a)*170; py=64; tx=pl.x; ty=9; tz=pl.y; G.ch=pl.h;
   }else{
@@ -4357,7 +4484,8 @@ function render3(){
   const jy=shake?Math.sin(clock*53)*shake*.5:0;
   cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*.5,tz);
   if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*.045+(shake?Math.sin(clock*47)*shake*.004:0));
-  const fov=G.cer?(W<H?66:48):(W<H?80:54)+(idle?0:6*q);
+  let fov=G.cer?(W<H?66:48):(W<H?80:54)+(idle?0:6*q);
+  if(G.tt&&idle) fov=34;   //<R6/> the turntable is seen through a longer lens
   if(Math.abs(fov-cam.fov)>.05){cam.fov=fov; cam.updateProjectionMatrix();}
   cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
   G.sky.position.copy(cam.position); G.water.position.set(px,0,pz);
@@ -4386,6 +4514,9 @@ function render3(){
     s.gy+=((s.air>0||s.soft>0?1:Math.min(.6,s.rough*sq*1.2))-s.gy)*Math.min(1,dt*(s.air>0?12:5));
     g3Pose(s,sq,idle||(s.x-px)*(s.x-px)+(s.y-pz)*(s.y-pz)<520*520);
   }
+  //<R6 preview: only the player's ski is on the turntable>
+  if(G.tt){for(const s of skis) if(!s.me&&s.g3){s.g3.visible=false; s.g3s.visible=false;}}
+  //</R6>
   // floats and buoys bob on it
   {const m=G.tmp, fl=G.fl, e=m.elements;
    for(let i=0;i<fl.length;i++){const f=fl[i]; m.makeScale(f.s,f.s,f.s); e[12]=f.x; e[13]=g3H(f.x,f.z)+f.s*.25; e[14]=f.z; G.flM.setMatrixAt(i,m);}
@@ -4395,6 +4526,7 @@ function render3(){
     if(wd.go) G.bandT+=dt; else G.bandT=0;
     G.band.visible=G.bandT<.5; G.band.position.y=5-G.bandT*G.bandT*220; G.band.rotation.z=G.bandT*1.5;
   }
+  if(G.tt&&G.band) G.band.visible=false;   //<R6/> no start band across the turntable
   TURNS.forEach((g,i)=>{const m=G.tb[i]; m.position.y=g3H(g.x,g.y)-1.5; m.rotation.z=g.wob*.45*Math.sin(clock*13); m.rotation.x=g.wob*.3*Math.cos(clock*11);});
   if(G.cer) g3CerFrame(dt);
   if(dt>0){g3Spray(dt); g3Wakes(); g3FwFrame(dt);}
@@ -4414,9 +4546,12 @@ function render3(){
   if(racing){
     // name up to four rivals in view, not the whole field: the rider directly ahead first, then the nearest. A name that
     // would cover one already drawn is left out rather than painted over it.
-    const near=ais.filter(s=>s.g3.visible).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)), ia=tagA?near.indexOf(tagA):-1;
+    //<R6 marked rivals: their tags are drawn by hudOverlay (proTags in draw.js); the other names keep off them>
+    const mb=proBoxes();
+    const near=ais.filter(s=>s.g3.visible&&!mb.some(r=>r[3]===s)).sort((a,b)=>Math.hypot(a.x-pl.x,a.y-pl.y)-Math.hypot(b.x-pl.x,b.y-pl.y)), ia=tagA?near.indexOf(tagA):-1;
     if(ia>0){near.splice(ia,1); near.unshift(tagA);}
-    const put=[]; for(const s of near.slice(0,4)) g3Tag(s,put);
+    const put=mb.map(r=>[r[0],r[1],r[2]]); for(const s of near.slice(0,4)) g3Tag(s,put);
+    //</R6>
     // Rivals hidden right behind you get a marker at the foot of the screen, on the side they are on. The row sits above the
     // phone's home bar (safeB), between the steering pads, and in Items either side of the item button. The markers are
     // spread MARK_GAP apart so none sits on another; where a stretch is too short for them all, they overlap rather than leave it.
@@ -4609,7 +4744,7 @@ function g3Bottle(){
   return new T3.Mesh(b.done(),G.matSki);
 }
 function g3Figure(ri){
-  const r=RACERS[ri]||RACERS[0], rg=g3RiderGeo({hull:r.hull,trim:r.trim}), M=x=>new T3.Mesh(x,G.mat), F=new T3.Group();
+  const r=cerLook(ri)/*<R6/>*/, rg=g3RiderGeo({hull:r.hull,trim:r.trim}), M=x=>new T3.Mesh(x,G.mat), F=new T3.Group();
   const R={torso:M(rg.torso),head:M(rg.head),ua:[M(rg.ua),M(rg.ua)],fa:[M(rg.fa),M(rg.fa)],th:[M(rg.th),M(rg.th)],sn:[M(rg.sn),M(rg.sn)]};
   R.head.position.set(RIG.neck[0],RIG.neck[1],0); R.torso.add(R.head); F.add(R.torso);
   for(const q of R.ua.concat(R.fa,R.th,R.sn)) F.add(q);
@@ -4742,7 +4877,7 @@ function g3CerLabels(){
     const r=cer.rows[f.i]; if(!r) continue;
     G.v.set(0,c.D+c.H[f.i]+(f.i?23:30),c.Zs[f.i]).applyMatrix4(c.g.matrixWorld);
     const q=g3Proj(G.v.x,G.v.y,G.v.z); if(!q) continue;
-    const s=(RACERS[r.ri]||{name:r.name}).name.toUpperCase();
+    const s=cerLook(r.ri,r.name).name.toUpperCase();   //<R6/>
     ctx.font="700 15px 'Barlow Condensed','Arial Narrow',sans-serif"; const tw=ctx.measureText(s).width+14;
     ctx.fillStyle='rgba(6,32,42,.72)'; ctx.fillRect(q[0]-tw/2,q[1]-11,tw,22);
     ctx.fillStyle=MEDAL[f.i]; ctx.fillRect(q[0]-tw/2,q[1]+9,tw,3);
@@ -4818,11 +4953,30 @@ function g3UseModels(){
 // every pixel of the picture is traced back to the spot on the hull it covers, and the new colour is chosen from where that
 // spot is. The built rider rides on top and moves as before. Which model a racer gets goes by their craft.
 const BASES=['models/ski-blue/','models/ski-116/','models/ski-105/'];
+//<R6 miami: a fourth base>
+// Dustin's own ski, models/ski-miami/. No craft maps to it: a ski rides it only when it asks for it by name (s.base), which
+// the pro player's does. With s.stamp it keeps its own paint, and only the number plates and the name are stamped on; without,
+// it is repainted like the other three. It is not fetched until a ski asks, so free play never downloads it. BASE_OWN: from
+// this index on a base keeps its own picture (for stamping), its normal map and its roughness map.
+BASES.push('models/ski-miami/');
+const BASE_OWN=3;
+function g3BaseOf(s){const i=s.base?BASES.indexOf(s.base):-1; return i>=0?i:BASE_OF[s.sh.mark]||0;}
+function g3BaseAsk(i){
+  if(!G.baseAsk) G.baseAsk={};
+  if(G.baseAsk[i]) return; G.baseAsk[i]=1;
+  g3Load(BASES[i]).then(gl=>{
+    let mesh=null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o=>{if(o.isMesh&&!mesh) mesh=o;});
+    if(mesh&&mesh.material.map) g3Work({bi:i,mesh},true);
+  }).catch(()=>{});
+}
+// what the paint depends on beyond the hull, the trim, the number and the name; nothing for a ski with none of it set
+function g3SkinMore(s){return s.slash||s.plate||s.blank||s.stamp?'|'+(s.slash||'')+','+(s.plate||'')+','+(s.blank?1:0)+(s.stamp?1:0):'';}
+//</R6>
 const BASE_OF=[0,1,1,2,2];                     // by craft mark: GP1800, Sea-Doo 325, Sea-Doo 350, FX SVHO, Ultra
 const SKIN_N=1024;
 function g3Bases(){
   G.bases=[]; G.skinTex={}; G.skinQ=[];
-  BASES.forEach((dir,i)=>g3Load(dir).then(gl=>{
+  BASES.forEach((dir,i)=>i>=BASE_OWN/*<R6/> fetched when asked for*/?null:g3Load(dir).then(gl=>{
     let mesh=null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o=>{if(o.isMesh&&!mesh) mesh=o;});
     if(mesh&&mesh.material.map) g3Work({bi:i,mesh},false);
   }).catch(()=>{}));
@@ -4851,24 +5005,30 @@ function g3Base(j){
   else{const t=new T3.BufferGeometry(); t.setAttribute('position',new T3.BufferAttribute(pos,3)); if(idx) t.setIndex(new T3.BufferAttribute(idx,1)); t.computeVertexNormals(); nrm=t.attributes.normal.array;}
   const N=SKIN_N, c=mk(N,N), x=c.getContext('2d'); x.drawImage(mesh.material.map.image,0,0,N,N);
   const src=x.getImageData(0,0,N,N).data; c.width=c.height=1;
-  return skinCall({type:'prep',bi:j.bi,src,pos,nrm,uv,idx,N}).then(F=>{
+  //<R6 miami: its own surface is kept>
+  const own=j.bi>=BASE_OWN?{normalMap:mesh.material.normalMap||null,roughnessMap:mesh.material.roughnessMap||null}:null;
+  //</R6>
+  return skinCall({type:'prep',bi:j.bi,src,pos,nrm,uv,idx,N,keep:!!own}).then(F=>{
     // the shape in the ski's own frame: bow along +x, keel at y=0, rider's right along +z, one unit long
     const geo=new T3.BufferGeometry();
     geo.setAttribute('position',new T3.BufferAttribute(F.P,3)); geo.setAttribute('normal',new T3.BufferAttribute(F.Q,3)); geo.setAttribute('uv',new T3.BufferAttribute(uv,2));
     if(idx) geo.setIndex(new T3.BufferAttribute(idx,1));
     geo.computeBoundingSphere();
     mesh.geometry.dispose(); mesh.material.map.dispose(); mesh.material.dispose();
-    G.bases[j.bi]={geo,F,mesh:[]}; g3UseBases();
+    G.bases[j.bi]={geo,F,mesh:[],own/*<R6/>*/}; g3UseBases();
   });
 }
 // What the paint depends on. The player's ski is painted at full size; rivals, seen from further off, at half.
-function g3SkinKey(s,bi){return bi+'|'+s.hull+'|'+s.trim+'|'+s.num+'|'+s.name+'|'+(s.me?1:0);}
+function g3SkinKey(s,bi){return bi+'|'+s.hull+'|'+s.trim+'|'+s.num+'|'+s.name+'|'+(s.me?1:0)+g3SkinMore(s)/*<R6/>*/;}
 function g3UseBases(){
   if(!G.bases) return;
   const want={};
   for(const s of skis){
     if(!s.hull3||!s.g3||s.model) continue;
-    const bi=BASE_OF[s.sh.mark]||0, B=G.bases[bi]; if(!B) continue;
+    //<R6 boats keep their own hull; a ski may ask for a base by name>
+    if(s.boat) continue;
+    const bi=g3BaseOf(s), B=G.bases[bi]; if(!B){if(bi>=BASE_OWN) g3BaseAsk(bi); continue;}
+    //</R6>
     const key=g3SkinKey(s,bi); want[key]=1;
     if(s.skin===key) continue;
     const tex=G.skinTex[key];
@@ -4886,11 +5046,17 @@ function g3SkinNext(){
   Promise.resolve(p).catch(()=>{}).then(()=>{if(G.skinQ.length) setTimeout(g3SkinNext,16); else G.skinBusy=false;});
 }
 function g3PaintJob(j){
-  const B=G.bases[j.bi], s=j.s, racer={hull:s.hull,trim:s.trim,num:s.num,name:s.name}, gl=skinGlyphs(racer);
+  const B=G.bases[j.bi], s=j.s, racer={hull:s.hull,trim:s.trim,num:s.num,name:s.name};
+  //<R6 the player's own slash and plate colours, blank plates, and paint kept under a stamp>
+  if(s.slash) racer.slash=s.slash; if(s.plate) racer.plate=s.plate;
+  if(s.blank){racer.blank=true; racer.name='';}
+  if(s.stamp&&B.own) racer.stamp=true;
+  //</R6>
+  const gl=skinGlyphs(racer);
   return skinCall({type:'paint',bi:j.bi,racer,half:!s.me,plate:gl.plate,name:gl.name}).then(r=>{
     const t=new T3.CanvasTexture(skinFinish(r)); t.flipY=false; t.encoding=T3.LinearEncoding; t.anisotropy=Math.min(4,G.r.capabilities.getMaxAnisotropy());
     G.skinTex[j.key]=t;
-    for(const o of skis) if(o.hull3&&!o.model&&o.skin!==j.key&&g3SkinKey(o,j.bi)===j.key&&(BASE_OF[o.sh.mark]||0)===j.bi) g3PutBase(o,B,t,j.key);
+    for(const o of skis) if(o.hull3&&!o.model&&!o.boat&&o.skin!==j.key&&g3SkinKey(o,j.bi)===j.key&&g3BaseOf(o)===j.bi/*<R6/>*/) g3PutBase(o,B,t,j.key);
   });
 }
 // The heavy part of the work runs in a worker thread, so the game keeps drawing while a model is read or a ski is painted.
@@ -4913,15 +5079,19 @@ function skinCall(m){
 }
 // What the worker does with a message. A worker keeps each model's prep, so painting only needs the racer's details.
 function skinDo(m,P){
-  if(m.type==='prep'){const p=skinPrep(m.src,m.pos,m.nrm,m.uv,m.idx,m.N); P[m.bi]=p; return p.F;}
+  if(m.type==='prep'){const p=skinPrep(m.src,m.pos,m.nrm,m.uv,m.idx,m.N); if(m.keep) p.src=m.src; /*<R6/> the picture itself, for stamping*/ P[m.bi]=p; return p.F;}
   if(m.type==='paint') return skinPaint(P[m.bi],m.racer,m.half,m.plate,m.name);
-  if(m.type==='rider') return skinRecolour(m.px,m.to);
+  if(m.type==='rider') return skinRecolour(m.px,m.to,m.to2/*<R6/>*/);
   return null;
 }
 function g3PutBase(s,B,tex,key){
   if(s.skinMesh&&s.skinMesh.parent) s.skinMesh.parent.remove(s.skinMesh);
   const b=s.hullBox, len=b.max.x-b.min.x, cx=(b.max.x+b.min.x)/2, y0=b.min.y+.4;
   const mat=new T3.MeshStandardMaterial({map:tex,roughness:.42,metalness:0,envMap:G.env||null,envMapIntensity:.6,side:T3.DoubleSide}); mat.userData.own=true; mat.userData.cached=true;
+  //<R6 miami: the model's own relief, and under a stamp its own gloss>
+  if(B.own&&B.own.normalMap) mat.normalMap=B.own.normalMap;
+  if(B.own&&B.own.roughnessMap&&s.stamp){mat.roughnessMap=B.own.roughnessMap; mat.roughness=1;}
+  //</R6>
   const m=new T3.Mesh(B.geo,mat); m.scale.setScalar(len); m.position.set(cx,y0,0);
   s.g3.add(m); B.mesh.push(m); s.skinMesh=m; s.skin=key;
   for(const q of s.hull3) q.visible=false;
@@ -5089,12 +5259,18 @@ function skinPaint(prep,racer,half,plate,name){
   const N=prep.N, pm=prep.pm, nm=prep.nm, kind=prep.kind, sh=prep.sh, lit=prep.lit, high=prep.high, zmax=prep.zmax;
   const st=half?2:1, W=N/st, d=new Uint8ClampedArray(W*W*4);
   const hull=skinRgb(racer.hull), trim=skinRgb(racer.trim), lumH=(hull[0]*.3+hull[1]*.59+hull[2]*.11)/255;
-  const tail=hull.map(v=>v*(lumH>.75?.8:.62)), ink=[11,16,19], paper=[253,253,248], PW=256, PH=128, NW=512, NH=64;
+  const tail=hull.map(v=>v*(lumH>.75?.8:.62)), PW=256, PH=128, NW=512, NH=64;
+  //<R6 the racer's own slash and plate colours; stamp keeps the model's own paint (prep.src) under the plates and the name>
+  const slash=racer.slash?skinRgb(racer.slash):trim, paper=racer.plate?skinRgb(racer.plate):[253,253,248];
+  const ink=(paper[0]*.3+paper[1]*.59+paper[2]*.11)/255<.45?[250,250,246]:[11,16,19], stamp=racer.stamp&&prep.src?prep.src:null;
+  //</R6>
   // a rounded plate: u and v run 0..1 across it; -1 outside, else how much ink the number puts there
   const onPlate=(u,v)=>{if(u<0||u>1||v<0||v>1) return -1; const ex=Math.max(0,Math.abs(u-.5)*2-.82)/.18, ey=Math.max(0,Math.abs(v-.5)*2-.64)/.36; if(ex*ex+ey*ey>1) return -1;
     return 1-plate[(Math.min(PH-1,v*PH|0)*PW+Math.min(PW-1,u*PW|0))*4]/255;};
   for(let yy=0;yy<W;yy++) for(let xx=0;xx<W;xx++){
-    const k=yy*st*N+xx*st, o=(yy*W+xx)*4, kd=kind[k]; if(!kd) continue;
+    const k=yy*st*N+xx*st, o=(yy*W+xx)*4, kd=kind[k];
+    if(stamp){d[o]=stamp[k*4]; d[o+1]=stamp[k*4+1]; d[o+2]=stamp[k*4+2]; d[o+3]=255;}   //<R6/> the model's own paint first
+    if(!kd) continue;
     const X=pm[k*3]/30000, Y=pm[k*3+1]/30000, Z=pm[k*3+2]/30000, nx=nm[k*3], ny=nm[k*3+1], nz=nm[k*3+2], nl=Math.hypot(nx,ny,nz)||1;
     const top=ny/nl, side=nz/nl, l=lit[k]/255; let c=null, s=sh[k]/200;
     // number plates go over paint and fittings alike, so they are always whole; side plates only on the outer skin,
@@ -5104,6 +5280,14 @@ function skinPaint(prep,racer,half,plate,name){
     if(Math.abs(side)>.35&&side*Z>0&&outer) ink0=onPlate(((X-.12)/.062*(side>0?1:-1)+1)/2,1-((Y-high*.36)/(high*.088)+1)/2);
     if(ink0<0&&top>.5&&kd!==5) ink0=onPlate((Z/.062+1)/2,1-((X-.24)/.034+1)/2);
     if(ink0>=0){c=paper.map((v,j)=>v+(ink[j]-v)*ink0); s=.85+.15*Math.min(1,s);}
+    //<R6 stamp: off the plates only the name is added, in the plate's colour>
+    else if(stamp){
+      if(!(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16)) continue;
+      const u=((X+.30)/.14*(side>0?1:-1)+1)/2, v=1-(Y-.095)/.035;
+      if(!(u>=0&&u<=1&&name[(Math.min(NH-1,v*NH|0)*NW+Math.min(NW-1,u*NW|0))*4]>110)) continue;
+      c=paper; s=1;
+    }
+    //</R6>
     else if(kd===1||kd===5){
       // fittings keep their light and dark but lose any colour, so no old logo or trim colour is left on them
       const g=kd===5?20+l*90:14+l*140; d[o]=g; d[o+1]=g*1.04; d[o+2]=g*1.1; d[o+3]=255; continue;}
@@ -5111,7 +5295,7 @@ function skinPaint(prep,racer,half,plate,name){
     else{
       // the slashes rake forward as they rise; ahead of them the hull colour, behind them its darker tone
       const q=X-(Y-.14)*1.15+.06;
-      c=q>.1?hull:q>.075?trim:q>.055?hull:q>-.03?trim:tail;
+      c=q>.1?hull:q>.075?slash:q>.055?hull:q>-.03?slash:tail;   //<R6/> slash is the trim colour unless the racer has their own
       if(top>.6&&Math.abs(Z)<.016&&X>-.02) c=trim;                                             // crown stripe along the hood
       if(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16){                                   // name along the tail
         const u=((X+.30)/.14*(side>0?1:-1)+1)/2, v=1-(Y-.095)/.035;
@@ -5157,11 +5341,12 @@ function g3RiderCopy(src){
   root.scale.setScalar(src.k);
   return {root,mesh,bones,rest};
 }
-function g3RiderKey(s){return s.hull+'|'+s.trim;}
+function g3RiderKey(s){return s.gear?'g|'+s.gear[0]+'|'+s.gear[1]:s.hull+'|'+s.trim;}   //<R6/> gear: the player's own two colours
 function g3UseRiders(){
   const src=G.rider; if(!src) return;
   for(const s of skis){
     const R=s.rig; if(!R||!s.g3||s.model) continue;
+    if(s.boat) continue;   //<R6/> nobody is drawn aboard a boat
     if(!R.k3){
       const K=g3RiderCopy(src); R.k3=K; src.used.push(K);
       K.mesh.material=src.mesh.material.clone(); K.mesh.material.skinning=true;
@@ -5173,25 +5358,28 @@ function g3UseRiders(){
     }
     const key=g3RiderKey(s), t=src.tex[key];
     if(t){if(R.k3.mesh.material.map!==t){R.k3.mesh.material.map=t; R.k3.mesh.material.needsUpdate=true;}}
-    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.hull,trim:s.trim},s.me);
+    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:null/*<R6/>*/},s.me);
   }
 }
 // The racer's colours on the gear.
 function g3RiderPaint(j){
   const src=G.rider, o=src.mesh.material.map, img=o.image;
   if(!src.px){const N=Math.min(1024,img.width||1024), c=mk(N,N), x=c.getContext('2d'); x.drawImage(img,0,0,N,N); src.px=x.getImageData(0,0,N,N).data; src.N=N; c.width=c.height=1;}
-  return skinCall({type:'rider',px:src.px,to:skinRgb(j.hull)}).then(p=>{
+  return skinCall({type:'rider',px:src.px,to:skinRgb(j.hull),to2:j.to2?skinRgb(j.to2):null/*<R6/>*/}).then(p=>{
     const N=src.N, c=mk(N,N), x=c.getContext('2d'), im=x.createImageData(N,N); im.data.set(p); x.putImageData(im,0,0);
     const t=new T3.CanvasTexture(c); t.flipY=o.flipY; t.encoding=T3.LinearEncoding; t.wrapS=o.wrapS; t.wrapT=o.wrapT;
     src.tex[j.key]=t; g3UseRiders();
   });
 }
 // The model's own bright orange becomes the racer's hull colour, keeping its light and dark.
-function skinRecolour(px,to){
+function skinRecolour(px,to,to2){
   const p=new Uint8ClampedArray(px);
   for(let i=0;i<p.length;i+=4){
     const hsl=skinHsl(p[i],p[i+1],p[i+2]), h=hsl[0], s=hsl[1], l=hsl[2];
     if(h>14&&h<48&&s>.55&&l>.25){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to[q]*f);}
+    //<R6 gear: with a second colour, the suit's yellow and red accents take it>
+    else if(to2&&(h>=48&&h<70||h<=8||h>=345)&&s>.6&&l>.22&&l<.8){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to2[q]*f);}
+    //</R6>
   }
   return p;
 }
@@ -5237,6 +5425,46 @@ function g3RigPose(s){
     g3Aim(K,B[side+'UpLeg'],N.clone().sub(J),g); g3Aim(K,B[side+'Leg'],A.clone().sub(N),g);
   }
 }
+
+//<R6 preview: the creation turntable>
+// g3Preview(true, me) shows the player's ski and rider alone, in an even light, with the camera going slowly round them and
+// no race running: the shell has loaded the home water with the ski dressed as `me` and left the mode idle. `at` is optional,
+// {x, y, size}: where on the screen the ski sits (fractions of the width and height) and how much of the width its length
+// takes. Without `at`: on a wide screen the ski sits in the right-hand 40%, clear of a form laid over the left; on an upright
+// phone it sits across the top quarter, clear of a form laid over the rest. g3Preview(false) puts the light, the lens and
+// the camera's centre back as they were. Loading a course while the preview is on puts that
+// course's light back, so every g3Preview(true) sets the even light again.
+function g3Preview(on,me,at){
+  if(!G.on) return false;
+  const t0=G.tt?G.tt.t0:clock;                 // a ski redressed mid-turn carries on turning from where it was
+  if(G.tt){
+    // undo: the course's own light (the same lines g3Site sets it with), and the picture centred again
+    const P=G.P;
+    if(P){G.sunL.position.copy(G.u.uSun.value); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.color.set(0xffffff); G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);}
+    if(G.night&&typeof g3Night==='function') g3Night(true);
+    G.cam.clearViewOffset(); G.cam.updateProjectionMatrix();
+    G.tt=null;
+  }
+  if(!on) return true;
+  const a=at||{}, land=W>=H;
+  G.tt={x:a.x!=null?+a.x:land?.8:.5,y:a.y!=null?+a.y:land?.56:.25,size:a.size>0?+a.size:land?.3:.6,w:0,h:0,t0};
+  // even light from above and a soft key from over the camera's shoulder (render3 keeps it there), white, so the colours
+  // on the form are the colours on the ski
+  G.hemi.color.set(0xffffff); G.hemi.groundColor.set(0xb8c4c8); G.hemi.intensity=.82; G.sunL.color.set(0xffffff); G.sunL.intensity=.5;
+  return true;
+}
+// where the turntable's camera stands this frame: [x, y, z, the height it looks at]
+function g3PreviewCam(){
+  const v=G.tt, cam=G.cam, len=pl.sh.L+pl.sh.S;
+  // the ski is put at its place on the screen by sliding the whole picture, which leaves its shape undistorted
+  if(v.w!==W||v.h!==H){v.w=W; v.h=H; cam.setViewOffset(W,H,(.5-v.x)*W,(.5-v.y)*H,W,H);}
+  // far enough back that the ski's length takes `size` of the width through the 34 degree lens
+  const d=len/(2*Math.tan(17*Math.PI/180)*(W/H)*v.size), a=(clock-v.t0)*.42+pl.h+2.3, el=.26;
+  const px=pl.x+Math.cos(a)*d*Math.cos(el), pz=pl.y+Math.sin(a)*d*Math.cos(el);
+  G.sunL.position.set(px-pl.x+Math.sin(a)*d*.5,d*.9,pz-pl.y-Math.cos(a)*d*.5).normalize();
+  return [px,d*Math.sin(el)+7,pz,7];
+}
+//</R6>
 // ---------- the new courses in 3D ----------
 // Palettes and scenery for Plate One's seven courses (courses.js), and night. Joined after r3.js, so PAL3, G, Bld, C3 and
 // g3Many are all there. g3Site calls g3Extra(S,P) once a course's land, trees and marks are built; for every older course
@@ -5560,6 +5788,17 @@ function celeStep(dt){
   if(cele.t>4.6){pl.nores=false; cele=null;}
 }
 
+//<R6 names and colours for any of the twelve>
+// Who stands on the podium: the short name over the figure and the colours they wear. The field is twelve (RIDERS), and in
+// the pro season the player's slot shows the racer they made (the shell's whoShort and ME), never the roster's name for
+// that slot. name0 is the row's own name, used when the slot is not a rider at all.
+function cerLook(ri,name0){
+  const r=RIDERS[ri], pro=typeof whoShort==='function'&&HX.pro;
+  if(pro&&ri===HX.me) return {name:whoShort(ri),full:who(ri),hull:(pl&&pl.me&&pl.hull)||ME.hull,trim:(pl&&pl.me&&pl.trim)||ME.trim};
+  if(!r) return {name:String(name0||'').replace(' (you)',''),full:String(name0||''),hull:RIDERS[0].hull,trim:RIDERS[0].trim};
+  return {name:r.name,full:pro?who(ri):r.full,hull:r.hull,trim:r.trim};
+}
+//</R6>
 // the ceremony: the top three on a podium, trophies, champagne and confetti, then on to whatever comes next
 function startCeremony(o){
   cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null;
@@ -5619,7 +5858,7 @@ function podium2D(){
     ctx.fillStyle='#fcfdfb'; ctx.fillRect(x-bw/2+3,base-h,bw-6,h);
     ctx.fillStyle=MEDAL[i]; ctx.fillRect(x-bw/2+3,base-h,bw-6,8);
     ctx.fillStyle='#06202a'; ctx.font="italic 800 38px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.fillText(String(i+1),x,base-h/2+4);
-    const col=(RACERS[r.ri]||RACERS[0]).hull;
+    const col=cerLook(r.ri).hull;   //<R6/>
     ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,base-h-26,16,0,TAU); ctx.fill(); ctx.strokeStyle='#fcfdfb'; ctx.lineWidth=3; ctx.stroke();
     ctx.fillStyle='#f1fbf8'; ctx.font="700 15px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.fillText(r.name.replace(' (you)','').toUpperCase(),x,base-h-56);
   }
@@ -5945,6 +6184,12 @@ function frame(ts){
 }
 function key(e,d){
   if(window.CITYON) return;
+  //<R2 keys>
+  // The creation turntable is behind a form: no key is the racing's while it is up. And a key typed into a field or a
+  // list anywhere is that field's, never the ski's (the story's fields are in a shadow root, so the event's path is read).
+  if(HX.kind==='preview') return;
+  {const cp=e.composedPath?e.composedPath():null, t=cp&&cp.length?cp[0]:e.target; if(t&&t.nodeType===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;}
+  //</R2>
   const k=e.key;
   if(k==='ArrowLeft'||k==='a'||k==='A'){keys.left=d; if(d) lastSide=-1;}
   else if(k==='ArrowRight'||k==='d'||k==='D'){keys.right=d; if(d) lastSide=1;}
@@ -6118,6 +6363,8 @@ function proSite(s){
     if(c.night) v.night=true;
   }
   if(HX.night&&!v.night) v=Object.assign({},v,{night:true});
+  // a story run on a flat course has its broken water (core.js, RUN_CHOP), so the 3D water and the map show it
+  if(gmode==='run'&&runIsPro(HX.run)) v=runSite(v);
   return v;
 }
 // which course, which way round and how many laps this open runs
@@ -6294,7 +6541,7 @@ function proBook(order,out,rows,x,auto){
 // finishes as proLots says. If it was the stop's last moto the weekend closes on the motos actually ridden.
 function proForfeit(o){
   const b=proBook(proLots(o).concat(pro.r),pro.r,null,{forfeit:true},null);
-  hsMoto(b.moto); if(b.weekend) hsDone(b.weekend);
+  // the reports are returned, and kept for HS.report: no callback is called, since any still held belongs to an open that is over
   return b.weekend?[b.moto,b.weekend]:[b.moto];
 }
 // A missed stop: every moto of it still to run is booked with the player out. Returns the weekend's report.
@@ -6407,8 +6654,8 @@ function proRows(){
   }
   return rows.sort((a,b)=>a.t-b.t);
 }
-// what the board says under a name in pro: You, a rival's team, a real rider's number. No manufacturer's name.
-function proTag(s){return s.me?'You':s.guest?(s.team||'#'+s.num):s.ri>=RACERS.length?s.team||'#'+s.num:'#'+s.num;}
+// what the board says under a name in pro: the player's own number (the name already says "(you)"), a rival's team, a real rider's number. No manufacturer's name.
+function proTag(s){return s.me?'#'+s.num:s.guest?(s.team||'#'+s.num):s.ri>=RACERS.length?s.team||'#'+s.num:'#'+s.num;}
 function proBoard(rows,extra){
   const win=rows[0].t;
   board(rows.map((r,i)=>({name:r.s.full+(r.me?' (you)':''),craft:proTag(r.s),val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:extra?extra(i,r):'',me:r.me})));
@@ -6429,7 +6676,7 @@ function proFinish(){
     const t=pl.lt&&pl.lt.length>1?pl.lt[1]:0, q=proKeep(proQualiGrid(t));
     el.place.textContent=ordinal(q.pos);
     statCells([['Flying lap',t>0?fmt(t):'–'],['Out lap',pl.lt&&pl.lt[0]>0?fmt(pl.lt[0]):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Pole',fmt(q.times[q.grid[0]])]]);
-    board(q.grid.map((ri,i)=>({name:who(ri)+(ri===pro.r?' (you)':''),craft:ri===pro.r?'You':RIDERS[ri].team||'#'+RIDERS[ri].num,
+    board(q.grid.map((ri,i)=>({name:who(ri)+(ri===pro.r?' (you)':''),craft:ri===pro.r?'#'+ME.num:RIDERS[ri].team||'#'+RIDERS[ri].num,
       val:q.times[ri]!=null?(i?'+'+(q.times[ri]-q.times[q.grid[0]]).toFixed(2):fmt(q.times[ri])):'No time',extra:'',me:ri===pro.r})));
     el.sum.textContent='You line up '+ordinal(q.pos)+' of '+PRO_N+', on the '+(q.pos<=4?'front':q.pos<=8?'second':'third')+' row.';
     resAt=clock+1.1; hsDone(q); return;
@@ -6519,14 +6766,13 @@ let runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
 function runBegin(){
   const q=HX.run;
   runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
-  if(q.cap||q.shake||q.cutoff||q.boat||q.hold) runPro(wd,q);
-  // A boat keeps its own hull: reading as a model, it is passed over by the painted ski models, the rigged riders and the
-  // rider's pose (r3.js looks at s.model for all three, and sets it false for every ski it builds).
-  for(const s of wd.skis) if(s.boat) Object.defineProperty(s,'model',{get(){return true;},set(){},enumerable:true,configurable:true});
+  if(runIsPro(q)) runPro(wd,q);
   // A night run on one of the old courses: pro3.js lights its own courses by site.night; the others are darkened here.
   // Loading a course always puts the day back, so nothing has to be undone afterwards.
   if(G.on&&typeof g3Night==='function'&&(q.night||wd.site.night)&&!G.night) g3Night(true);
 }
+// A story run: one that asks for anything runPro adds. A cap of 100 or more is no cap.
+function runIsPro(q){return !!(q&&(q.cap>0&&q.cap<100||q.shake||q.cutoff||q.boat||q.hold));}
 // the patrols still hunting: a shaken one is out of it
 const runLaw=()=>ais.filter(s=>s.cop&&!s.gone).length;
 // One step of a run, after the sim has moved. True once it is over.
@@ -6581,9 +6827,10 @@ function runFinish(how){
     :'They have you, the ski and whatever was on it.';
   el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true; el.podBtn.hidden=true;
   resAt=clock+1.1;
+  // site: the course's id, as in every other report; siteName: its name for showing.
   // seen: whole seconds in the boat's spotlight. shakes: how many patrols were shaken; clips has one {kind:'shake'} for each.
   hsDone({kind:'run',ok,how,cargo:Math.round(R.cargo),hits:R.hits,shakes:R.shakes|0,clips:(R.clips||[]).slice(),seen:Math.round(R.seen||0),
-    clean,quit,night:!!(q.night||wd.site.night),t:finT,site:site.name});
+    clean,quit,night:!!(q.night||wd.site.night),t:finT,site:site.id,siteName:site.name});
 }
 function runHud(){
   const R=wd.run, racing=mode==='race', t=mode==='done'?finT:racing?wd.t:0, drop=HX.run.type!=='chase';
@@ -6700,6 +6947,13 @@ function g3BoatGeo2(s){
 // only through window.HS, below (docs/tour/tech.md 3.5). While the story is on screen window.CITYON is true and nothing here
 // runs or draws. The story has the pro season (the save pro.ptour1, in shell.js), its own racer (ME) and one wallet; free
 // play keeps its garage, its tour and every one of its saved keys, and nothing in a pro session writes them.
+// The three callbacks of one HS.open, and what each may do (tech.md 3.5):
+//   done(result): data, at the flag, once. The result plate is still on screen and the player has not left it, so the
+//     story books the result and must not take the screen back here (no HS.city(true), nothing shown).
+//   moto(report): data. The report of a moto as it is booked; with a whole weekend in one open that is moto 1's, and
+//     the weekend's result follows through done when the last moto closes it.
+//   exit(): the screen is the story's. The player left the plate or the pits, or retired; the racing is quiet.
+// All three are forgotten at exit, so nothing later (HS.forfeit, HS.skip, another open) can call a stale one.
 // HX holds what the story asked for. Its first line lasts the session (HS.city); the rest is set afresh by every HS.open.
 const HX={on:false,pro:false,prefix:'pro.',me:9,back:'Back to the tour',split:true,capMode:'sum',wget:()=>0,wset:()=>{},
   kind:'',disc:1,svc:1,purse:1,top:1,turn:1,launch:1,edge:null,shop:false,done:null,exit:null,moto:null,won:0,run:null,
@@ -6727,9 +6981,9 @@ let free=null;      // what free play had loaded, kept while the story has the p
 // The story takes the page. o: {pro, prefix, me, back, split, capMode}.
 function cityOn(o){
   if(HX.on){
-    // The story is back on screen while a result or the pits is still up (it called this from its done callback): the
-    // racing lets go without a second report.
-    if(!window.CITYON) hsQuiet();
+    // The story is back on screen while a result or the pits is still up: the racing lets go without a second report,
+    // and this open's callbacks are forgotten.
+    if(!window.CITYON){HX.done=HX.moto=HX.exit=null; hsQuiet();}
     return;
   }
   o=o||{};
@@ -6787,6 +7041,10 @@ function hsOpen(c){
   if(window.CITYON===false&&(mode==='race'||mode==='count')) return false;     // one thing at a time
   hxReset();
   const fn=f=>typeof f==='function'?f:null, e=clampEdge(c.edge), run=c.mode==='run';
+  // a course or a rider the racing does not know is said out loud: the run falls back to the first course, the grid slot is dropped
+  if(run&&c.run&&c.run.site!=null&&!SITES.some(s=>s.id===c.run.site)) console.warn('HS.open: no course "'+c.run.site+'" for a run; riding '+SITES[0].id);
+  if(c.site!=null&&!SITES.some(s=>s.id===c.site)) console.warn('HS.open: no course "'+c.site+'"');
+  if(Array.isArray(c.grid)) for(const v of c.grid) if(riOf(v)<0) console.warn('HS.open: no rider "'+v+'" in grid');
   const opp=c.guest!=null?c.guest:c.rival, oi=opp!=null&&typeof opp!=='object'?riOf(opp):-1;
   Object.assign(HX,{kind:c.mode,done:fn(c.done),exit:fn(c.exit),moto:fn(c.moto),edge:e,top:1+e.top,turn:1+e.turn,launch:1+e.launch,
     form:c.form&&typeof c.form==='object'?c.form:null,fear:c.fear&&typeof c.fear==='object'?c.fear:null,aggr:c.aggr&&typeof c.aggr==='object'?c.aggr:null,
@@ -6824,8 +7082,8 @@ function hsQuiet(){
 // back to the story, from the pits or from a result
 function hsExit(){
   if(!HX.on) return;
+  const f=HX.exit; HX.done=HX.moto=HX.exit=null;
   hsQuiet();
-  const f=HX.exit; HX.exit=null;
   if(f) try{f();}catch(e){}
 }
 // the story hears about a race once, when it is decided
@@ -6901,7 +7159,8 @@ window.HS={
   // reports booked after seq `since`, oldest first; the last eight are kept, through a reload
   report(since){return HX.on&&pro?pro.rep.filter(r=>r.seq>(+since||0)).map(r=>JSON.parse(JSON.stringify(r))):[];},
   open:hsOpen,
-  // gives up the next moto of this stop without riding it; returns its report, and the weekend's if that closed it
+  // gives up the next moto of this stop without riding it; returns its report, and the weekend's if that closed it.
+  // forfeit and skip only return their reports: no callback of any open is called
   forfeit(o){return HX.on&&pro&&!proDone()?proForfeit(o||{}):null;},
   // a stop the rider was not at: every moto of it still to run is booked with the player out; returns the weekend's report
   skip(o){return HX.on&&pro&&!proDone()?proSkip(o||{}):null;},

@@ -13,6 +13,42 @@
     <button class="alt" id="racing" type="button">Just the racing</button>
   </section>
 </div>
+<section class="mk" id="mk" hidden aria-label="The tour entry form">
+  <header class="mk-top"><p class="eyebrow">Bay 7 · Nine Waters World Tour</p><h2>The entry form</h2></header>
+  <div class="mk-win" id="mk-win" aria-hidden="true"></div>
+  <form class="mk-form" id="mkf" autocomplete="off" novalidate>
+    <button type="button" class="alt" id="mk-dustin">Ride as Dustin Charrier #40</button>
+    <div class="mk-2">
+      <label>First name<input id="mk-first" type="text" maxlength="14" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+      <label>Last name<input id="mk-last" type="text" maxlength="17" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+    </div>
+    <label class="mk-n">Number<input id="mk-num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="done"></label>
+    <p class="fine" id="mk-numh"></p>
+    <p class="mk-l" id="mk-skil">Your ski</p>
+    <div class="seg two" role="group" aria-labelledby="mk-skil">
+      <button type="button" data-ski="miami">The Miami ski</button>
+      <button type="button" data-ski="paint">Paint your own</button>
+    </div>
+    <div class="mk-cols" id="mk-cols" hidden>
+      <label>Hull<input id="mk-c-hull" type="color"></label>
+      <label>Trim<input id="mk-c-trim" type="color"></label>
+      <label>Slashes<input id="mk-c-slash" type="color"></label>
+      <label>Plates<input id="mk-c-plate" type="color"></label>
+      <label>Gear<input id="mk-c-gear0" type="color"></label>
+      <label>Gear trim<input id="mk-c-gear1" type="color"></label>
+    </div>
+    <p class="fine" id="mk-skih"></p>
+    <p class="mk-l" id="mk-eyel">Who catches your eye</p>
+    <div class="seg" role="group" aria-labelledby="mk-eyel">
+      <button type="button" data-mkeye="men">Men</button>
+      <button type="button" data-mkeye="women">Women</button>
+      <button type="button" data-mkeye="everyone">Everyone</button>
+    </div>
+    <p class="fine">This sets who flirts back. Change it any time in You.</p>
+    <p class="err" id="mk-err" role="alert"></p>
+    <button type="submit" class="go" id="mk-go">Sign the form</button>
+  </form>
+</section>
 <div class="story" id="kview" hidden>
   <header class="top" id="hud"></header>
   <main class="main" id="main">

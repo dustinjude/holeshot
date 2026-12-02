@@ -9,14 +9,13 @@ let runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
 function runBegin(){
   const q=HX.run;
   runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
-  if(q.cap||q.shake||q.cutoff||q.boat||q.hold) runPro(wd,q);
-  // A boat keeps its own hull: reading as a model, it is passed over by the painted ski models, the rigged riders and the
-  // rider's pose (r3.js looks at s.model for all three, and sets it false for every ski it builds).
-  for(const s of wd.skis) if(s.boat) Object.defineProperty(s,'model',{get(){return true;},set(){},enumerable:true,configurable:true});
+  if(runIsPro(q)) runPro(wd,q);
   // A night run on one of the old courses: pro3.js lights its own courses by site.night; the others are darkened here.
   // Loading a course always puts the day back, so nothing has to be undone afterwards.
   if(G.on&&typeof g3Night==='function'&&(q.night||wd.site.night)&&!G.night) g3Night(true);
 }
+// A story run: one that asks for anything runPro adds. A cap of 100 or more is no cap.
+function runIsPro(q){return !!(q&&(q.cap>0&&q.cap<100||q.shake||q.cutoff||q.boat||q.hold));}
 // the patrols still hunting: a shaken one is out of it
 const runLaw=()=>ais.filter(s=>s.cop&&!s.gone).length;
 // One step of a run, after the sim has moved. True once it is over.
@@ -71,9 +70,10 @@ function runFinish(how){
     :'They have you, the ski and whatever was on it.';
   el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true; el.podBtn.hidden=true;
   resAt=clock+1.1;
+  // site: the course's id, as in every other report; siteName: its name for showing.
   // seen: whole seconds in the boat's spotlight. shakes: how many patrols were shaken; clips has one {kind:'shake'} for each.
   hsDone({kind:'run',ok,how,cargo:Math.round(R.cargo),hits:R.hits,shakes:R.shakes|0,clips:(R.clips||[]).slice(),seen:Math.round(R.seen||0),
-    clean,quit,night:!!(q.night||wd.site.night),t:finT,site:site.name});
+    clean,quit,night:!!(q.night||wd.site.night),t:finT,site:site.id,siteName:site.name});
 }
 function runHud(){
   const R=wd.run, racing=mode==='race', t=mode==='done'?finT:racing?wd.t:0, drop=HX.run.type!=='chase';

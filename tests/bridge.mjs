@@ -81,7 +81,9 @@ try {
     return s;
   };
   const retire = async () => { await toRace(); await run(3); await click('toSetup'); };
-  const ride = async () => { await toRace(); const s = await runTo('done', 10, 80); await run(5); return s; };
+  // k: the autopilot's skill, for a ride that has to finish down the order (SLOW); left out, it rides to win
+  const SLOW = .45;
+  const ride = async k => { await toRace(); if (k) await page.evaluate(k => window.__hs.auto(k), k); const s = await runTo('done', 10, 120); await run(5); return s; };
 
   // ---------- free play's keys, before ----------
   let freeBefore = null;
@@ -108,8 +110,13 @@ try {
   let pace0 = null;
   await step('(1) a split weekend: moto 1, the pits, moto 2 in moto 1\'s order, the weekend report', async () => {
     await boot();
+    // (10) Auto pace is seeded off its default, and moto 2 is ridden slowly, so that the pace has to move after this
+    // ordinary weekend and would move after the banded, retired and forfeited ones below if they let it
+    await page.evaluate(() => localStorage.setItem('holeshot.pro.o8.pace', '0.620'));
+    await boot(false);
     const I0 = await page.evaluate(() => window.HS.info());
     pace0 = I0.pace;
+    check(pace0 === .62, '(10) the seeded pro.o8.pace was not read', pace0);
     check(I0.stop === 0 && I0.m === 0 && I0.total === 9 && I0.motos === 2 && !I0.done, 'a fresh season does not start at stop 0', I0);
     const cal = await page.evaluate(() => window.HS.calendar());
     check(cal.length === 9 && cal[2].motos === 1 && cal[8].crown === 2 && cal[0].site === 'harbour', 'the calendar is not the season', cal.map(c => c.site + ':' + c.motos));
@@ -150,8 +157,8 @@ try {
       check(m1.passes.length >= 60 || bad.length <= 2, 'passes do not add up to the places gained and lost', {bad, n: m1.passes.length});
     }
     check(d.result && d.rows === 12 && d.again === 'To the pits', 'the plate after moto 1 is not 12 rows and "To the pits"', {rows: d.rows, again: d.again});
-    check(d.board.some(t => /Dustin Charrier \(you\)You/.test(t)) && d.board.some(t => /Camille RouxNorthwake/.test(t)) && d.board.some(t => /Vanjae Ramgeet#116/.test(t)) && !d.board.some(t => /Sea-Doo|Yamaha|Kawasaki/.test(t)),
-      'the board does not show You, the team and the number in place of the craft', d.board.slice(0, 4));
+    check(d.board.some(t => /Dustin Charrier \(you\)#40/.test(t) && !/You/.test(t)) && d.board.some(t => /Camille RouxNorthwake/.test(t)) && d.board.some(t => /Vanjae Ramgeet#116/.test(t)) && !d.board.some(t => /Sea-Doo|Yamaha|Kawasaki/.test(t)),
+      'the board does not show the player as their name with (you) once and their number, and the team or the number in place of the craft', d.board.slice(0, 4));
     await page.screenshot({path: join(ROOT, 'tests', 'out', 'bridge-moto1.png')});
     let I = await page.evaluate(() => window.HS.info());
     check(I.stop === 0 && I.m === 1 && I.mid && I.seq === 1 && !I.live, 'the season is not mid-weekend after moto 1', I);
@@ -164,7 +171,7 @@ try {
     const g2 = p.skis.slice().sort((a, c) => c.idx - a.idx || 0).map(k => k.ri);
     check(same(p.skis.map(k => k.ri), m1.ord), 'moto 2 is not gridded in moto 1\'s order', {grid: p.skis.map(k => k.ri), ord: m1.ord});
     check(p.skis[0].idx > p.skis[4].idx && p.skis[4].idx > p.skis[8].idx && g2.length === 12, 'the grid is not three rows of four', p.skis.map(k => k.idx));
-    s = await ride();
+    s = await ride(SLOW);
     if (!check(s.mode === 'done', 'moto 2 did not finish', s.mode)) return;
     b = await got(); d = await dom();
     check(b.motos.length === 2 && b.done.length === 1, 'after moto 2: two moto reports and one weekend report', {motos: b.motos.length, done: b.done.length});
@@ -190,9 +197,9 @@ try {
     check(wk.length === 1 && wk[0].place === w.ord.indexOf(9) + 1 && same(wk[0].m, [m1.me.place, m2.me.place]), 'weekends() does not hold the weekend', wk);
     check((await page.evaluate(() => window.__cash)) === 500, 'the racing paid a purse in pro');
     // Auto moves once, after the last moto, by the place and margin of that moto (today's rule until RA-12 lands)
-    const moved = m2.me.place === 1 || m2.me.place > 3;
-    check(moved ? I.pace !== pace0 : I.pace === pace0, 'Auto pace after a clean weekend finishing ' + m2.me.place + ' in moto 2', {before: pace0, after: I.pace});
-    pace0 = I.pace;
+    check(m2.me.place > 3, '(10) the slow ride did not finish outside the top three, so the pace checks prove nothing', m2.me.place);
+    check(I.pace < pace0, '(10) Auto pace did not ease after an ordinary weekend finishing ' + m2.me.place + ' in moto 2', {before: pace0, after: I.pace});
+    pace0 = Math.round(I.pace * 1000) / 1000;      // as it is saved, and so as a reload reads it
   }, 600000);
 
   // ---------- (5) a reload between the flag and done ----------
@@ -269,7 +276,7 @@ try {
     const w = r.f[1];
     check(w.wk[9] === PTS[m1.me.place - 1] && w.me.m[0] === m1.me.place && w.me.out[1] === true, 'the forfeited weekend is not scored from moto 1 alone', {wk: w.wk[9], me: w.me});
     check(w.series[9] === (await page.evaluate(() => window.HS.standings().find(x => x.me).pts)) && w.paid[9] === PTS[w.ord.indexOf(9)], 'the player was not paid series points for the weekend ridden in part', {paid: w.paid[9]});
-    check(b.done.length === 1 && b.done[0].seq === w.seq && b.motos.length === 2, 'forfeit() did not call done as a ridden moto would', {done: b.done.length, motos: b.motos.length});
+    check(b.done.length === 0 && b.motos.length === 1, 'forfeit() called a callback of the open that was over (it only returns its reports)', {done: b.done.length, motos: b.motos.length});
     check(r.I.stop === 5 && r.I.pace === pace0, '(10) Auto pace moved after a weekend with a forfeit', {stop: r.I.stop, before: pace0, after: r.I.pace});
   }, 420000);
 
@@ -278,16 +285,17 @@ try {
     // Győr, two motos of three laps on flat water, both ridden, the first with a band
     await clr();
     await page.evaluate(() => window.__open({mode: 'tour', band: {lo: 5, hi: 8, moto: 1}}));
-    let s = await ride();
+    let s = await ride(SLOW);
     if (!check(s.mode === 'done', 'Győr\'s moto 1 did not finish', s.mode)) return;
     let b = await got();
     check(b.motos[0].band && typeof b.motos[0].band.inBand === 'boolean' && /^(ok|obvious|outside|dx)$/.test(b.motos[0].band.verdict), 'the moto report has no throw verdict', b.motos[0].band);
     await click('again');
     await page.evaluate(() => window.__open({mode: 'tour'}));
-    s = await ride();
+    s = await ride(SLOW);
     b = await got();
     const I = await page.evaluate(() => window.HS.info());
     check(b.done.length === 1 && b.done[0].banded === true && I.stop === 6, 'the banded weekend did not close', {done: b.done.length, stop: I.stop});
+    check(b.motos[1] && b.motos[1].me.place > 3, 'the banded weekend\'s moto 2 did not finish outside the top three, so the pace check proves nothing', b.motos[1] && b.motos[1].me.place);
     check(I.pace === pace0, 'Auto pace moved after a weekend with a throw band', {before: pace0, after: I.pace});
     await click('again');
   }, 600000);
@@ -346,7 +354,7 @@ try {
     if (!check(s.mode === 'done', 'the duel did not finish', s.mode)) return;
     let b = await got(); d = await dom();
     check(b.done.length === 1 && b.done[0].kind === 'duel' && typeof b.done[0].win === 'boolean' && b.done[0].margin >= 0 && typeof b.done[0].contact === 'boolean' && b.done[0].vs === 'nico', 'the duel\'s report is not {win, margin, contact}', b.done[0]);
-    check(d.rows === 2 && d.board.some(t => /Ana Reyes \(you\)You/.test(t)) && /^(Win|Loss)$/.test(d.place), 'the duel\'s board does not show the player\'s own name', d.board);
+    check(d.rows === 2 && d.board.some(t => /Ana Reyes \(you\)#\d+/.test(t) && !/You/.test(t)) && /^(Win|Loss)$/.test(d.place), 'the duel\'s board does not show the player\'s own name', d.board);
     check((await page.evaluate(() => window.HS.info())).seq === (await page.evaluate(() => window.HS.report(0).at(-1).seq)), 'a duel took a seq');
     await click('again'); await clr();
     // the chrome wrap for one open, then ME again
@@ -383,9 +391,61 @@ try {
     check(same(p.skis.map(k => k.ri), [11, 10, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8]), 'a grid from the story does not override qualifying', p.skis.map(k => k.ri));
   }, 600000);
 
+  // ---------- (10) a retirement and a forfeit, each followed by a ridden moto 2 ----------
+  await step('(10) a ridden moto 2 after a retirement or a forfeit in moto 1 leaves Auto pace where it was', async () => {
+    // Toba: retire from moto 1, then ride moto 2 down the order
+    await clr();
+    await page.evaluate(() => window.__open({mode: 'tour'}));
+    await retire();
+    await page.evaluate(() => window.__open({mode: 'tour'}));
+    let s = await ride(SLOW);
+    if (!check(s.mode === 'done', 'Toba\'s moto 2 did not finish', s.mode)) return;
+    let b = await got(), I = await page.evaluate(() => window.HS.info());
+    check(b.done.length === 1 && b.done[0].retired === true && I.stop === 7, 'the weekend with a retirement did not close', {done: b.done.length, stop: I.stop});
+    check(b.motos[1] && b.motos[1].me.place > 3, 'moto 2 after the retirement did not finish outside the top three, so the pace check proves nothing', b.motos[1] && b.motos[1].me.place);
+    check(I.pace === pace0, 'Auto pace moved after a ridden moto 2 in a weekend with a retirement', {before: pace0, after: I.pace});
+    await click('again');
+    // Miami: give up moto 1 from the pits, then ride moto 2 down the order
+    await clr();
+    const f = await page.evaluate(() => window.HS.forfeit());
+    b = await got();
+    check(Array.isArray(f) && f.length === 1 && f[0].me.forfeit === true && b.motos.length === 0 && b.done.length === 0, 'forfeit() of moto 1 did not return one moto report and call nothing', {f: f && f.length, motos: b.motos.length, done: b.done.length});
+    await page.evaluate(() => window.__open({mode: 'tour'}));
+    s = await ride(SLOW);
+    if (!check(s.mode === 'done', 'Miami\'s moto 2 did not finish', s.mode)) return;
+    b = await got(); I = await page.evaluate(() => window.HS.info());
+    check(b.done.length === 1 && b.done[0].forfeit === true && I.stop === 8, 'the weekend with a forfeit did not close', {done: b.done.length, stop: I.stop});
+    check(b.motos[0] && b.motos[0].me.place > 3, 'moto 2 after the forfeit did not finish outside the top three, so the pace check proves nothing', b.motos[0] && b.motos[0].me.place);
+    check(I.pace === pace0, 'Auto pace moved after a ridden moto 2 in a weekend with a forfeit', {before: pace0, after: I.pace});
+    await click('again');
+  }, 600000);
+
+  // ---------- the keys ----------
+  await step('no key is the racing\'s while the creation turntable is up, or from a field', async () => {
+    const r = await page.evaluate(() => {
+      const press = (k, t) => (t || window).dispatchEvent(new KeyboardEvent('keydown', {key: k, bubbles: true, composed: true}));
+      window.HS.preview(true);
+      press('Enter'); press(' '); press('p');
+      const a = window.__hs.state();
+      window.HS.preview(false);
+      // the pits of a practice, where Enter starts the countdown
+      window.__open({mode: 'practice', site: 'lagoon', laps: 1});
+      const i = document.createElement('input'); document.body.appendChild(i); i.focus();
+      press('Enter', i); press('a', i);
+      const b = window.__hs.state();
+      i.remove();
+      press('Enter');
+      const c = window.__hs.state();
+      return {a: {mode: a.mode, paused: a.paused}, b: b.mode, c: c.mode};
+    });
+    check(r.a.mode === 'idle' && !r.a.paused, 'a key reached the racing while HS.preview was on', r.a);
+    check(r.b === 'idle', 'a key typed into a field started the countdown', r.b);
+    check(r.c === 'count', 'Enter in the pits no longer starts the countdown', r.c);
+    await run(5); await click('toSetup');
+  });
+
   // ---------- (4) Havasu ----------
   await step('(4) Havasu books two Crown motos without points, then motos 3 and 4', async () => {
-    await page.evaluate(() => { window.HS.skip(); window.HS.skip(); });       // Toba and Miami
     await clr();
     let I = await page.evaluate(() => window.HS.info());
     check(I.stop === 8 && I.motos === 4 && I.nopts === true && I.site === 'havasu', 'stop 8 is not Havasu with four motos, the Crown first', I);

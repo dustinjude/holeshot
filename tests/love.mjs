@@ -93,7 +93,7 @@ ok(S().cast.vela === 'm' && k3.tokFill('{he:vela}') === 'he', 'the casting locks
 ok(k3.tokFill('{he:marin}, {brother:marin}') === 'he, brother', 'a locked casting keeps its pronouns');
 ok(k3.tokFill('{his:cruz} {he:teo} {He:nobody}') === 'his he {He:nobody}', 'one-casting people use g; a token for someone not loaded stays as written');
 S().me.eye = 'everyone';
-ok(k3.tokFill('{me} · {mylast} · {mynum} · {desc} · {town} · {zzz}') === 'Dustin Charrier · Charrier · Number 40 · the blue-and-yellow ski · Miami · {zzz}',
+ok(k3.tokFill('{me} · {mylast} · {mynum} · {desc} · {town} · {zzz}') === 'Dustin Charrier · Charrier · Number 40 · the black-and-pink ski · Miami · {zzz}',
   'player and town tokens; an unknown token stays as written', k3.tokFill('{me} · {mylast} · {mynum} · {desc} · {town} · {zzz}'));
 S().spon.vos = {dn: 0};
 ok(k3.tokFill('{desc}') === 'the chrome ski', 'the chrome wrap is the description while VOS sponsors you');

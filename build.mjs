@@ -48,8 +48,9 @@ if (TEST) {
   const hooks = ";window.__hs={state:()=>({mode,gmode,site:site.id,place:place(),lap:pl.lap,laps:LAPS,quality:QUAL,dpr:DPR," +
     "skins:skis.filter(s=>s.skin).length,riders:skis.filter(s=>s.rig&&s.rig.k3).length,resc:pl.resc,fin:pl.fin,paused,t:wd.t,gl:!!G.on,city:HX.on,cityOn:!!window.CITYON,kind:HX.kind,tour:tour.round,cash:gar.cash,run:wd.run?{bust:wd.run.bust,cargo:wd.run.cargo,hits:wd.run.hits,cops:ais.length}:null,band:ST.band,react:ST.react,jumped:ST.jump,late:ST.late,t1:ST.turn1,count:countT,v:pl.v,brk:pl.brk,hold:pl.hold," +
     "splits:splits.slice(),lastLap,lt:pl.lt?pl.lt.slice():null,rec,gapA:el.gapA.textContent,gapB:el.gapB.textContent,gapAc:el.gapA.className,gapBc:el.gapB.className})," +
+    // auto(k) rides at skill k (.9 if left out), so a test can have the player finish down the order.
     // a ski on autopilot that is still waiting on the line for a tap leaves .1 s after the band, as every ski did before
-    "auto:()=>{pl.ai=true;pl.skill=.9;if(pl.hold>8)pl.hold=Math.max(0,.1-wd.t);}," +
+    "auto:k=>{pl.ai=true;pl.skill=k>0?k:.9;if(pl.hold>8)pl.hold=Math.max(0,.1-wd.t);}," +
     "run:sec=>{for(let i=0;i<sec*120&&!paused;i++)update(1/120);},pay:n=>{gar.cash+=n;}};\n";
   game = game.replace(/\}\)\(\);\n$/, () => hooks + '})();\n');
 }

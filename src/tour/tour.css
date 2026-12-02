@@ -111,13 +111,20 @@ button:disabled{opacity:.45;cursor:default}
 .bgm{fill:#20302a}.wtr{fill:#0f3a4e}.lnd{fill:#2a3d33}.map.night .bgm{fill:#0e1618}.map.night .wtr{fill:#081e2a}
 .rd path{fill:none;stroke:#ffffff24;stroke-width:3;stroke-dasharray:6 6}
 .cop rect{fill:#e9ecef}.cop .b1{fill:#3d7bff}.cop .b2{fill:#ff3d3d}
-.pin{position:absolute;transform:translate(-50%,-50%);width:auto;max-width:36%;min-width:44px;min-height:44px;margin:0;padding:4px;border:0;background:none;
+/* A pin is as wide as its label needs (at most two lines of about 20 letters), never squeezed by the map's edge: a pin
+   near the left or right edge hangs its label inward from the dot (.l, .r), one near the foot puts it above (.up). */
+.pin{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:128px;min-width:44px;min-height:44px;margin:0;padding:4px;border:0;background:none;
  display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit}
+.pin.l{align-items:flex-start;transform:translate(-15px,-50%)}.pin.l .pn{text-align:left}
+.pin.r{align-items:flex-end;transform:translate(15px,-50%)}.pin.r .pn{text-align:right}
+.pin.up{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 15px))}
+.pin.up.l{transform:translate(-15px,calc(-100% + 15px))}.pin.up.r{transform:translate(15px,calc(-100% + 15px))}
 .pin .dot{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #0b1014;box-shadow:0 0 0 2px var(--accent)}
 .pin.me .dot{background:var(--accent);box-shadow:0 0 0 7px #ffffff2a}
 .pin.wait .dot{animation:beat 1.4s ease-in-out infinite}
 .pin:disabled{opacity:1}
-.pn{font:700 12px/1.15 Archivo,sans-serif;text-align:center;text-shadow:0 1px 3px #000,0 0 8px #000;overflow-wrap:anywhere}
+.pn{font:700 12px/1.15 Archivo,sans-serif;text-align:center;text-shadow:0 1px 3px #000,0 0 8px #000;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .pf{display:flex;gap:2px}.pf em{font:700 11px Archivo,sans-serif;font-style:normal}
 
 /* pop-ups */
@@ -212,6 +219,50 @@ button:disabled{opacity:.45;cursor:default}
 .insf{position:absolute;inset:0}
 .kissf{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#6a3030,#140808 70%)}
 .kissf .face{filter:blur(1.5px);box-shadow:0 0 60px #ffb38a66}
+
+/* ---------- creation (create.js) ----------
+   The entry form over the racing's turntable. While it is up the layer is see-through (:host(.mk)): a solid band at the
+   top covers the race page's own header, the ski turns in the window under it, and the form fills the rest and scrolls
+   inside itself. Without a turntable (.mk-flat) the layer stays solid. */
+:host(.mk){background:none;overflow:hidden}
+:host(.mk.mk-flat){background:var(--bg)}
+:host(.mk) .app{display:none}
+.mk{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.mk-top{flex:none;min-height:calc(var(--hud,0px) + 22px);padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 22px;background:linear-gradient(#080c10 0,#080c10 calc(100% - 18px),#080c1000)}
+.mk-top h2{margin:0;font:400 24px/1.05 Bungee,sans-serif}
+.mk-win{flex:none;height:25vh;height:25dvh;min-height:120px}
+:host(.mk-flat) .mk-win{display:none}
+.mk-form{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px max(16px,env(safe-area-inset-bottom,0px));
+ background:var(--bg);border-top:2px solid var(--accent);border-radius:18px 18px 0 0}
+.mk-form label{display:block;margin:0 0 10px;color:var(--mute);font:600 13px Archivo,sans-serif}
+.mk-form input[type=text]{display:block;width:100%;height:48px;margin:4px 0 0;padding:0 12px;border:1px solid #ffffff2a;border-radius:12px;background:#ffffff0c;
+ color:var(--ink);font:600 17px Archivo,sans-serif;-webkit-user-select:text;user-select:text}
+.mk-form input:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.mk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mk-n input[type=text]{width:120px;font:400 22px Bungee,sans-serif}
+.mk-l{margin:14px 0 4px;color:var(--mute);font:600 13px Archivo,sans-serif}
+.seg.two{grid-template-columns:1fr 1fr}
+.mk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 0}
+.mk-cols label{margin:0}
+.mk-cols input{display:block;width:100%;height:44px;margin:4px 0 0;padding:2px;border:1px solid #ffffff2a;border-radius:10px;background:#ffffff0c}
+.fine.bad,.err{color:#ff9a8a}
+.err{min-height:20px;margin:6px 0;font:600 14px Archivo,sans-serif}
+.err:empty{min-height:0;margin:0}
+@media (min-aspect-ratio:1/1){
+ /* a wide screen: the form down the left, the ski to its right */
+ .mk{right:auto;width:56%;margin:0}
+ .mk-win{display:none}
+}
+
+/* ---------- the epilogue (epi.js) ----------
+   A person's card on a card panel: the face and the name, where they are, the panel's line and the card's two. */
+.ecard .ec-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.ecard .ec-h b{display:block;font:800 18px/1.2 Archivo,sans-serif}
+.ecard .ec-h span span{display:block;color:var(--accent);font:600 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ecard .ec-pic{position:relative;height:120px;margin:0 0 12px;border-radius:12px;overflow:hidden}
+.ecard .ec-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ecard p{margin:0 0 6px}
+.ecard .fin{margin:12px 0 0;color:var(--mute);font-size:13px}
 
 @keyframes push{from{transform:scale(1)}to{transform:scale(1.04)}}
 @keyframes dis{from{opacity:0}to{opacity:1}}

@@ -55,16 +55,26 @@ function toastShow(list){
   for(const x of arr(list))toastAdd(x,/[-−]\$?\d/.test(x)?"down":"up");
   toastFlush();
 }
+// A pop-up is read once: the next tap anywhere puts away whatever is showing (a meter's first line stays six seconds
+// otherwise, long enough to follow you across tabs), and what was waiting behind it comes out. A pop-up under 400 ms old
+// is left, so the tap that raised it never takes it down.
+function toastTap(){
+  const box=$("toasts");if(!box||!box.children.length)return;
+  const t=performance.now();let gone=0;
+  for(const el of [...box.children])if(t-(+el.dataset.t||0)>400){el.remove();gone++}
+  if(gone&&TT){clearTimeout(TT);TT=0;if(TQ.length)setTimeout(toastFlush,0)}
+}
 function toastFlush(){
   const box=$("toasts");if(!box)return;
   if(HOOK.isOpen()||TT)return;
   TQ=TQ.filter(q=>q.k==null||q.n!==0);
   if(!TQ.length)return;
   const now2=TQ.splice(0,Math.max(0,2-box.children.length));
-  if(!now2.length)return;
+  // With two already up there is no room: look again shortly, or a change queued now would never come out.
+  if(!now2.length){TT=setTimeout(()=>{TT=0;toastFlush()},400);return}
   let long=0;
   for(const q of now2){const c=q.c==="intro"?"intro":q.k!=null?(q.n<0?"down":"up"):q.c;
-    const el=document.createElement("p");el.className="toast "+c;el.textContent=toastText(q);box.appendChild(el);
+    const el=document.createElement("p");el.className="toast "+c;el.textContent=toastText(q);el.dataset.t=performance.now();box.appendChild(el);
     const life=c==="intro"?6000:2800;long=Math.max(long,life);setTimeout(()=>{el.remove();},life)}
   snd(now2.some(q=>q.c==="intro")?"intro":now2.some(q=>q.k!=null?q.n>0:q.c==="up")?"up":"down");
   // the next two once these have gone
@@ -187,7 +197,7 @@ function skipWhen(nf){const d=nf.dn-S.dn;return (d===0?"Today":d===1?"Tomorrow":
 // a tell, the state, where they are now, and their clock.
 function peopleView(){
   const ks=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met);
-  if(!ks.length)return `<p class="lede">Nobody yet. Talk to whoever is around.</p>`;
+  if(!ks.length)return `<p class="lede" id="nobody">Nobody yet. People you meet show up here.</p>`;
   const grp={here:[],tour:[],mia:[],away:[]};
   for(const k of ks){const q=P[k];
     if(q.c==="tr"||S.pp[k].trav)grp.tour.push(k);else if(q.c===S.c)grp.here.push(k);else if(q.c==="mia")grp.mia.push(k);else grp.away.push(k)}
@@ -239,8 +249,10 @@ function youView(){
   return h.join("");
 }
 function newSeason(){
+  // Starting over starts the racing's season over too (HS.resetAll: the racer, the standings, the field's level), or the
+  // new story would open on the old season's points.
   modal("New season","<p>Start the season again from day one? This life is gone for good.</p>",[["Start over",()=>{
-    setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()},0)}],["Keep playing",0]],1);
+    setTimeout(()=>{try{if(HS&&HS.resetAll)HS.resetAll()}catch(e){}try{localStorage.removeItem(KEY)}catch(e){}location.reload()},0)}],["Keep playing",0]],1);
 }
 
 // ---------- the morning recap ----------
@@ -263,6 +275,7 @@ EV.recap=()=>{
 // ---------- taps that only redraw ----------
 // Tabs, the eye setting, the switches. Capture phase for data-go, so the map hands over to Here before the move redraws.
 root.addEventListener("click",e=>{
+  toastTap();
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.go!=null&&!HOOK.isOpen())TAB="here";
 },true);

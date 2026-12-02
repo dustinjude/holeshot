@@ -855,8 +855,8 @@ HS.standings()   // [{pos,ri,id,full,num,real,me,pts,wins,pods,last,gap}]
 HS.weekends()    // hist, compact
 HS.report(since) // reports with seq > since, oldest first (kept: the last 8)
 HS.open(c)       // §3.4 modes; keys below
-HS.forfeit()     // gives up the next moto of this stop without riding it (§3.3); returns its report(s)
-HS.skip()        // returns the booked record
+HS.forfeit()     // gives up the next moto of this stop without riding it (§3.3); returns its report(s); calls no callback
+HS.skip()        // returns the booked record; calls no callback
 HS.newSeason({champ})                     // after the epilogue: new ptour1; the champion's plate is 1
 HS.resetAll()    // a new season from creation
 ```
@@ -865,7 +865,7 @@ HS.resetAll()    // a new season from creation
 
 | Key | Meaning |
 |---|---|
-| `done(rep)`, `exit()`, `moto(rep)` | Callbacks, each wrapped in try/catch |
+| `done(rep)`, `exit()`, `moto(rep)` | Callbacks, each wrapped in try/catch; the contract is below the table |
 | `edge:{top,turn,launch}` | Clamped by `clampEdge` to ±0.02 summed across the three axes (§0.2); becomes `HX.top`, `HX.turn`, `HX.launch` |
 | `form:{id:{top,turn,launch}}` | Rivals, clamped the same way, with the rival's fear counted inside (§3.1) |
 | `fear:{id:false}` | Cancels a rival's fear, and adds nothing else |
@@ -881,6 +881,8 @@ HS.resetAll()    // a new season from creation
 | `guest`, `rival`, `bet`, `level` | Duel and drag |
 | `run:{...}` | §3.7 |
 | `nopts` | The Crown motos |
+
+**The callbacks' contract.** `done(rep)` is data at the flag, once: the result plate is still on screen, so the story books the result and must not take the screen back (no `HS.city(true)`, nothing shown). `moto(rep)` is data: a moto's report as it is booked, which with a whole weekend in one open is moto 1's (the weekend's result follows through `done`). `exit()` means the screen is the story's: the player left the plate or the pits, or retired. All three are forgotten at exit, so `HS.forfeit()`, `HS.skip()` and later opens never call a stale one; forfeit and skip only return their reports. The story's adapter (`HSX.open` in money.js) holds the result until `exit`, then shows the story and calls its caller's `done` with it. `HS.open` returns false when it opens nothing, and the adapter then never hides the story. The keys do nothing while `HS.preview` is on, and a key typed into a field is never the racing's. An unknown `run.site`, `site` or `grid` id is logged with `console.warn`.
 
 **`HX` gains:**
 
@@ -927,12 +929,18 @@ The story decides what the throw verdict costs.
 
 | Mechanic | Rule |
 |---|---|
-| `cap` | The bust gauge stops at `cap` (90 in the prologue) |
+| `cap` | The bust gauge stops at `cap` (90 in the prologue). A cap of 100 or more is no cap. |
 | `shake` | A `hunt` ski that hops off a wave at more than `HOP*1.4`, clips a turn buoy, or hits land at more than 0.4 goes into `s.spin=3` seconds: throttle 0 and a yaw drift. The bust gauge drains by 25. A clip `{kind:'shake'}` goes into the run result's `shakes`. Gated on `W.run.shake`, so ordinary races cannot reach it. |
 | `cutoff` | With 2 patrols, the second targets the player's line 8–14 path points ahead (a cut-off) instead of sitting on the player |
 | `boat` | The patrol boat: a `hunt` hull with top ×0.85, turn ×0.6 and a wider collision radius, drawn by `g3BoatGeo2` (in run.js). Its spotlight is a cone in `runOverlay` toward the player; inside the cone the bust fill is ×1.3. |
 
-**Results:** the run result reports `how:'made'|'lost'|'gone'|'pinched'` with the cards **Made it**, **Lost them**, **Cargo gone** and **Pinched** (S12), plus `shakes`, `seen` (seconds inside the cone) and `cargo`.
+**Kept departures from the table (R5, as built and tuned):** a shaken patrol stays out for the rest of the run after its 3-second spin, it does not rejoin; in the boat's spotlight the gauge's drain in clear water is slowed to ×0.7, as well as the fill being ×1.3; and a hop only shakes a patrol that is within 260 units of the player with its bars turned (more than 0.25), so a patrol far behind does not throw itself off.
+
+**Nobody loses them by stopping.** The chase's "clear" timer (six seconds with no patrol in sight ends a chase as Lost them) only counts while the player rides at 55% of their top speed or better. A player below 45% of it for a second is sitting: a patrol that has gone past turns and comes back down the course, and any patrol close by steers straight at them and stops on them, where the gauge fills fastest. This applies to every run; `tools/chase.mjs` without flags is unchanged by it.
+
+**Broken water (`RUN_CHOP`, `runSite` in core.js).** On the two flat courses a story run (one that asks for `cap`, `shake`, `cutoff`, `boat` or `hold`) adds rough-water zones at a bend, where a hunting patrol can be thrown off a wave top: two on `lagoon`, one on `river`. They are ordinary zones on the site as loaded, so the water and the map show them; ordinary races and old runs never have them.
+
+**Results:** the run result reports `how:'made'|'lost'|'gone'|'pinched'` with the cards **Made it**, **Lost them**, **Cargo gone** and **Pinched** (S12), plus `shakes`, `seen` (seconds inside the cone) and `cargo`. `site` is the course's id and `siteName` its name.
 
 **Where runs come from:** a row in `<c>/runs.json` (§2.3), started by a `run` effect or by Miami's night offer. The Havasu bag run is the row `hav_r_bag`: `havasu` reversed, at night, from the bridge end, with the Havasu cards able to take patrols off. `law.js` sets `mia_run_any` the first time a Miami night run the player chose ends (not the L0 prologue flash runs) (CODEFLAGS, §6.1).
 
@@ -947,7 +955,7 @@ The story decides what the throw verdict costs.
 
 Ally cards and bought edges remove patrols or delay their launch (`hold`).
 
-**`tools/chase.mjs`:** with no flags its output is unchanged. `--pro` runs `shake`, `cutoff` and `boat` on lagoon (night), river, havasu and daytona at levels 1–3. **Target:** a bare ski copes with 1–2 bars, 3 bars wants shakes, and skill beats numbers.
+**`tools/chase.mjs`:** with no flags its output is unchanged. `--pro` runs `shake`, `cutoff` and `boat` on lagoon (night), river, havasu and daytona at levels 1–3, and ends with the sitting duck (a rider who brakes after 1, 4 or 8 seconds and stays stopped, in a chase and on a drop), which must be made 0% of the time. **Target:** a bare ski copes with 1–2 bars, 3 bars wants shakes, and skill beats numbers.
 
 ### 3.8 New courses and conditions (R4)
 

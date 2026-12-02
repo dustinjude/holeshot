@@ -3,6 +3,13 @@
 // only through window.HS, below (docs/tour/tech.md 3.5). While the story is on screen window.CITYON is true and nothing here
 // runs or draws. The story has the pro season (the save pro.ptour1, in shell.js), its own racer (ME) and one wallet; free
 // play keeps its garage, its tour and every one of its saved keys, and nothing in a pro session writes them.
+// The three callbacks of one HS.open, and what each may do (tech.md 3.5):
+//   done(result): data, at the flag, once. The result plate is still on screen and the player has not left it, so the
+//     story books the result and must not take the screen back here (no HS.city(true), nothing shown).
+//   moto(report): data. The report of a moto as it is booked; with a whole weekend in one open that is moto 1's, and
+//     the weekend's result follows through done when the last moto closes it.
+//   exit(): the screen is the story's. The player left the plate or the pits, or retired; the racing is quiet.
+// All three are forgotten at exit, so nothing later (HS.forfeit, HS.skip, another open) can call a stale one.
 // HX holds what the story asked for. Its first line lasts the session (HS.city); the rest is set afresh by every HS.open.
 const HX={on:false,pro:false,prefix:'pro.',me:9,back:'Back to the tour',split:true,capMode:'sum',wget:()=>0,wset:()=>{},
   kind:'',disc:1,svc:1,purse:1,top:1,turn:1,launch:1,edge:null,shop:false,done:null,exit:null,moto:null,won:0,run:null,
@@ -30,9 +37,9 @@ let free=null;      // what free play had loaded, kept while the story has the p
 // The story takes the page. o: {pro, prefix, me, back, split, capMode}.
 function cityOn(o){
   if(HX.on){
-    // The story is back on screen while a result or the pits is still up (it called this from its done callback): the
-    // racing lets go without a second report.
-    if(!window.CITYON) hsQuiet();
+    // The story is back on screen while a result or the pits is still up: the racing lets go without a second report,
+    // and this open's callbacks are forgotten.
+    if(!window.CITYON){HX.done=HX.moto=HX.exit=null; hsQuiet();}
     return;
   }
   o=o||{};
@@ -90,6 +97,10 @@ function hsOpen(c){
   if(window.CITYON===false&&(mode==='race'||mode==='count')) return false;     // one thing at a time
   hxReset();
   const fn=f=>typeof f==='function'?f:null, e=clampEdge(c.edge), run=c.mode==='run';
+  // a course or a rider the racing does not know is said out loud: the run falls back to the first course, the grid slot is dropped
+  if(run&&c.run&&c.run.site!=null&&!SITES.some(s=>s.id===c.run.site)) console.warn('HS.open: no course "'+c.run.site+'" for a run; riding '+SITES[0].id);
+  if(c.site!=null&&!SITES.some(s=>s.id===c.site)) console.warn('HS.open: no course "'+c.site+'"');
+  if(Array.isArray(c.grid)) for(const v of c.grid) if(riOf(v)<0) console.warn('HS.open: no rider "'+v+'" in grid');
   const opp=c.guest!=null?c.guest:c.rival, oi=opp!=null&&typeof opp!=='object'?riOf(opp):-1;
   Object.assign(HX,{kind:c.mode,done:fn(c.done),exit:fn(c.exit),moto:fn(c.moto),edge:e,top:1+e.top,turn:1+e.turn,launch:1+e.launch,
     form:c.form&&typeof c.form==='object'?c.form:null,fear:c.fear&&typeof c.fear==='object'?c.fear:null,aggr:c.aggr&&typeof c.aggr==='object'?c.aggr:null,
@@ -127,8 +138,8 @@ function hsQuiet(){
 // back to the story, from the pits or from a result
 function hsExit(){
   if(!HX.on) return;
+  const f=HX.exit; HX.done=HX.moto=HX.exit=null;
   hsQuiet();
-  const f=HX.exit; HX.exit=null;
   if(f) try{f();}catch(e){}
 }
 // the story hears about a race once, when it is decided
@@ -204,7 +215,8 @@ window.HS={
   // reports booked after seq `since`, oldest first; the last eight are kept, through a reload
   report(since){return HX.on&&pro?pro.rep.filter(r=>r.seq>(+since||0)).map(r=>JSON.parse(JSON.stringify(r))):[];},
   open:hsOpen,
-  // gives up the next moto of this stop without riding it; returns its report, and the weekend's if that closed it
+  // gives up the next moto of this stop without riding it; returns its report, and the weekend's if that closed it.
+  // forfeit and skip only return their reports: no callback of any open is called
   forfeit(o){return HX.on&&pro&&!proDone()?proForfeit(o||{}):null;},
   // a stop the rider was not at: every moto of it still to run is booked with the player out; returns the weekend's report
   skip(o){return HX.on&&pro&&!proDone()?proSkip(o||{}):null;},

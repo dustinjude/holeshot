@@ -509,8 +509,34 @@ function chaseStep(W,dt){
   R.bust=clamp(R.bust+rate*dt,0,100);
   if(R.cap) R.bust=Math.min(R.bust,R.cap);
   //</R5 cone and cap>
-  R.near=near; R.dist=d1; R.clear=d1>CHASE_LOST&&W.t>R.last+2?R.clear+dt:0;
+  //<R5 sitting>
+  // Standing still or crawling never loses them. clear only counts while the player is riding at CHASE_GO of their top
+  // speed or better, and a player below CHASE_SIT of it for a second is sitting: the patrols come round for them (aiDrive).
+  const pv=P.v/P.top;
+  R.slowT=W.go&&pv<CHASE_SIT?(R.slowT||0)+dt:0; R.sit=R.slowT>1;
+  R.near=near; R.dist=d1; R.clear=d1>CHASE_LOST&&W.t>R.last+2?(pv>=CHASE_GO?R.clear+dt:R.clear):0;
+  //</R5 sitting>
 }
+//<R5 sitting>
+const CHASE_GO=.55, CHASE_SIT=.45;
+// A patrol with the player sitting (W.run.sit). One that has gone past turns and comes back down the course the way it
+// came, on the player's side of the lane; once it is close, from either side, it steers straight at them and stops on
+// them, where the gauge fills at its fastest. True while it is doing so (simStep then does not count it as lost).
+function patrolBack(s,W,dt,lm){
+  const P=W.pl, N=W.N;
+  s.back=false;
+  if(!W.run.sit||s.gone||s.hold>0||s.fin!=null) {s.brk=0; return false;}
+  const dx=P.x-s.x, dy=P.y-s.y, d=Math.hypot(dx,dy), g=(P.lap*N+P.idx)-(s.lap*N+s.idx);
+  if(g>=-1&&d>=220){s.brk=0; return false;}
+  let wx=P.x, wy=P.y;
+  if(g<-5&&d>=220){const q=W.path[(s.idx-3+N)%N], o=clamp(P.off,-lm,lm); wx=q.x-q.ty*o; wy=q.y+q.tx*o;}
+  const tg=clamp(angDiff(Math.atan2(wy-s.y,wx-s.x),s.h)*2.6,-1,1);
+  s.steer=clamp(tg,s.steer0-9*dt,s.steer0+9*dt);
+  s.thr=d>170?(Math.abs(tg)>.8?.45:.8):d>64?.35:0; s.brk=d>64?0:1;
+  if(s.cool>0) s.thr=Math.min(s.thr,.3);
+  return s.back=true;
+}
+//</R5 sitting>
 
 //<R5 pro runs>
 // What the story's runs add (tech.md 3.7). None of it is reached unless runPro is called after runGrid, so the old runs
@@ -528,9 +554,10 @@ const BOAT_TOP=.85, BOAT_TURN=.6, BOAT_NEAR=125, BOAT_TOUCH=58, BOAT_BODY=46, BO
 // the fill is CONE_FILL times as fast, and in clear water the drain is only CONE_DRAIN of what it was.
 const CONE_R=420, CONE_A=.2, CONE_SWING=.8, CONE_FILL=1.3, CONE_DRAIN=.7;
 // o is the story's run: {cops, level, pace, cap, shake, cutoff, boat, hold}. Call it straight after runGrid.
+// A cap of 100 or more is no cap.
 function runPro(W,o){
   const R=W.run, N=W.N, cops=W.skis.filter(s=>s.cop), late=Math.max(0,+o.hold||0);
-  Object.assign(R,{pro:true,cap:o.cap>0?Math.min(100,+o.cap):0,shake:!!o.shake,shakes:0,clips:[],seen:0,lit:false});
+  Object.assign(R,{pro:true,cap:o.cap>0&&o.cap<100?+o.cap:0,shake:!!o.shake,shakes:0,clips:[],seen:0,lit:false});
   // an ally's card or a bought edge: every patrol leaves the bank that much later
   if(late){for(const s of cops) s.hold+=late; R.last+=late;}
   // with two patrol skis the second works ahead of the player, on their line
@@ -547,6 +574,11 @@ function runPro(W,o){
   for(const s of W.skis) if(s.cop){s.gone=false; s.spin=0; s.hp0=s.hops; s.pv=0;}
   return R;
 }
+// Broken water for a patrol to be thrown off (tech.md 3.7): on the two flat courses a story run stands the water up at
+// one bend, where a hunting ski has its bars turned. [x, y, radius, how much taller], as a site's own zones.
+// runSite gives the course as a story run rides it; an ordinary race or an old run never sees it.
+const RUN_CHOP={lagoon:[[1018,1618,240,.7],[2678,2965,240,.8]],river:[[2886,1511,300,2.8]]};
+function runSite(site){const z=RUN_CHOP[site.id]; return z?Object.assign({},site,{zones:(site.zones||[]).concat(z)}):site;}
 // One patrol in a story run, each step, before chaseStep weighs it. True when it has been shaken and is out of the hunt.
 function patrolPro(W,s,dt){
   const R=W.run, P=W.pl, N=W.N;
@@ -579,7 +611,8 @@ function patrolPro(W,s,dt){
     // land hit squarely: glance took half the square of the incidence off the speed, so the incidence is read back from the loss
     if(!why&&fresh&&s.beach>.2-1.5*dt&&s.pv>1&&Math.sqrt(Math.max(0,2*(1-v/s.pv)))*Math.min(1,s.pv/200)>CHASE_BANK) why='bank';
     s.pv=v;
-    if(why){
+    // nobody is shaken off a player who is sitting still
+    if(why&&!R.sit){
       s.gone=true; s.spin=CHASE_SPIN; s.spinD=s.steer<0?-1:1; s.ai=false; s.nores=true; s.thr=0; s.brk=0; s.cool=0;
       R.shakes++; R.clips.push({kind:'shake',t:+W.t.toFixed(1),why,boat:!!s.boat});
       R.bust=Math.max(0,R.bust-CHASE_SHAKE);
@@ -781,11 +814,13 @@ function aiDrive(s,W,dt){
   const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx)+(s.cut||0):0;   //<R5/> s.cut: a cut-off patrol aims that far ahead of the player
   if(s.hunt&&hg>-6&&hg<14) ln=clamp(W.pl.off,-lm-24,lm+24);
   const want=Math.atan2(t.y+t.tx*ln-s.y,t.x-t.ty*ln-s.x), tg=clamp(angDiff(want,s.h)*2.6,-1,1);
+  s.steer0=s.steer;                                       //<R5/> for patrolBack
   s.steer+=clamp(tg-s.steer,-9*dt,9*dt);
   // a rival chasing the player corners harder, as well as running a touch faster. Runs from the law plan with BRAKE, as before.
   s.thr=planThr(s,path,N,s.idx,s.skill*(1+1.2*Math.max(0,s.band)),W.run?BRAKE:AI_BRAKE);
   // one that has got ahead waits for the player to come to it, and one alongside holds their speed
   if(s.hunt){if(s.cool>0){s.cool-=dt; s.thr=Math.min(s.thr,.3);} else if(hg<-8) s.thr=Math.min(s.thr,.2);}
+  if(s.hunt&&W.run) patrolBack(s,W,dt,lm);                //<R5/> the player is sitting: come round for them
   // the odd lazy moment
   if(s.bobble>0){s.bobble-=dt; s.thr=Math.min(s.thr,.5);}
   else{
@@ -934,7 +969,7 @@ function simStep(W,dt){
     if(s.fin==null&&s.lap>=W.laps) s.fin=t;
     const p=W.path[s.idx];
     s.out=over>6?s.out+dt:0;
-    s.wrong=s.v>40&&Math.cos(s.h)*p.tx+Math.sin(s.h)*p.ty<-.3?s.wrong+dt:0;
+    s.wrong=!s.back&&s.v>40&&Math.cos(s.h)*p.tx+Math.sin(s.h)*p.ty<-.3?s.wrong+dt:0;   //<R5/> s.back: a patrol coming round for a sitting player
     s.stuck=s.v<12&&s.hold<=0&&s.thr>.2?s.stuck+dt:0;
     // nobody is left lost: a ski that stays off course, turns round or parks on a bank is put back in the lane
     if(!s.nores&&(s.out>2.6||over>360||s.wrong>1.4||s.stuck>1.6)) rescue(s,W);

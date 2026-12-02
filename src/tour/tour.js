@@ -58,6 +58,8 @@ const HOOK={
   tone:(k,tone)=>tone0(k,tone),                 // K3 love.js: what a tone does to spark
   heartOk:(k,c)=>heartOk0(k,c),                 // K3 love.js: whether a ♥ choice shows
   talk:null,                                    // K8 talk.js: "Say something in your own words"
+  opening:null,                                 // K7 open.js: the first ten minutes, before the clock starts
+  title:null,                                   // K7 open.js: what the title screen offers beside the season button
 };
 
 // ---------- the save ----------
@@ -65,7 +67,9 @@ const HOOK={
 // The kernel adds: hub (a hub in progress), sst (the last slot whose hooks ran), drunk (drink chosen tonight), hap (today's
 // local happening), owed (a fixed slot whose choice is made but whose scene is not over), d0 (the morning snapshot), hearts (♥ choices made today), aseq (the absolute slot count).
 const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c:"mia",from:"2026-11-01"};return {v:1,seed:Math.floor(r()*1e9),made:0,
-  me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#1b5fd1",trim:"#f5c518",slash:"#ffffff",plate:"#ffffff",gear:["#1b5fd1","#f5c518"]},eye:"everyone"},
+  // The default racer is Dustin Charrier #40 on his own Miami ski (liv.model): black with pink and cyan, as the model is
+  // painted, so the colours here are what the law would describe. create.js (K7) is where the player changes any of it.
+  me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#16171b",trim:"#ff4fa3",slash:"#35d6e8",plate:"#ffffff",gear:["#16171b","#ff4fa3"],model:"miami"},eye:"everyone"},
   dn:dnOf(g.from),sl:0,li:0,leg:g.id,c:g.c,wd:1,at:"",lodge:"home",ph:"home",
   en:80,mood:60,sk:{ride:0,wrench:0,charm:0,fit:0,flow:0},hung:0,banged:0,wear:0,spare:0,rental:0,
   // credit: what a charge could not take from clean money (road.js, HOOK.pay); money.js (K6) settles it.
@@ -208,7 +212,8 @@ function show(){
   const v=$("kview");if(v)v.hidden=!live;
   let go=$("begin");
   if(on&&!go){go=document.createElement("button");go.type="button";go.id="begin";go.className="go";$("free").before(go)}
-  if(go){go.hidden=!READY;go.textContent=S&&S.made?"Continue the season":"Start the season"}
+  if(go){go.hidden=!READY;go.textContent=S&&(S.made||S.op)?"Continue the season":"Start the season"}
+  if(HOOK.title)HOOK.title();
 }
 // Every tap that does something is wrapped in a before and after snapshot, so what it changed can pop up (HOOK.toast).
 const snap=()=>{const o={cash:S.cash,dirty:S.dirty,en:Math.round(S.en),mood:Math.round(S.mood),heat:S.heat,fol:S.fol,pp:{}};
@@ -262,8 +267,10 @@ function resume(){
   log("The scene was cut short. The day goes on.");
   afterScene(1);
 }
-// A new season starts on the first leg's first morning. K7's opening (open.js) takes over day 1 once it lands.
+// A new season starts on the first leg's first morning. When the packs hold an opening (ev:"open" beats), open.js (K7)
+// plays it first, creation included, and hands day one's night to the clock (HOOK.opening returns true while it has it).
 function begin(){
+  if(!S.made&&HOOK.opening&&HOOK.opening())return;
   if(!S.made){S.made=1;S.d0=snap();log("Day one of the season.");save();slotStart()}
   else slotStart();
 }
@@ -303,9 +310,9 @@ const CITY=window.CITY={
 //@map
 //@kinds
 //@photo
-//@create (K7)
-//@open (K7)
-//@epi (K7)
+//@create
+//@open
+//@epi
 //@talk (K8)
 //@cloud (K8)
 

@@ -25,7 +25,8 @@
     "test:art:old": "node tests/art-old.mjs",
     "test:talk:old": "node tests/talk-old.mjs",
     "test:cloud": "node tests/cloud.mjs",
-    "test:k6": "node tests/k6.mjs"
+    "test:k6": "node tests/k6.mjs",
+    "test:k7": "node tests/k7.mjs"
   },
   "engines": {
     "node": ">=22"

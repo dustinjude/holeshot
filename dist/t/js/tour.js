@@ -58,6 +58,8 @@ const HOOK={
   tone:(k,tone)=>tone0(k,tone),                 // K3 love.js: what a tone does to spark
   heartOk:(k,c)=>heartOk0(k,c),                 // K3 love.js: whether a ♥ choice shows
   talk:null,                                    // K8 talk.js: "Say something in your own words"
+  opening:null,                                 // K7 open.js: the first ten minutes, before the clock starts
+  title:null,                                   // K7 open.js: what the title screen offers beside the season button
 };
 
 // ---------- the save ----------
@@ -65,7 +67,9 @@ const HOOK={
 // The kernel adds: hub (a hub in progress), sst (the last slot whose hooks ran), drunk (drink chosen tonight), hap (today's
 // local happening), owed (a fixed slot whose choice is made but whose scene is not over), d0 (the morning snapshot), hearts (♥ choices made today), aseq (the absolute slot count).
 const fresh=()=>{const R=(T&&T.rules)||{},st=R.start||{},g=legs()[0]||{id:"L0",c:"mia",from:"2026-11-01"};return {v:1,seed:Math.floor(r()*1e9),made:0,
-  me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#1b5fd1",trim:"#f5c518",slash:"#ffffff",plate:"#ffffff",gear:["#1b5fd1","#f5c518"]},eye:"everyone"},
+  // The default racer is Dustin Charrier #40 on his own Miami ski (liv.model): black with pink and cyan, as the model is
+  // painted, so the colours here are what the law would describe. create.js (K7) is where the player changes any of it.
+  me:{first:"Dustin",last:"Charrier",num:40,liv:{hull:"#16171b",trim:"#ff4fa3",slash:"#35d6e8",plate:"#ffffff",gear:["#16171b","#ff4fa3"],model:"miami"},eye:"everyone"},
   dn:dnOf(g.from),sl:0,li:0,leg:g.id,c:g.c,wd:1,at:"",lodge:"home",ph:"home",
   en:80,mood:60,sk:{ride:0,wrench:0,charm:0,fit:0,flow:0},hung:0,banged:0,wear:0,spare:0,rental:0,
   // credit: what a charge could not take from clean money (road.js, HOOK.pay); money.js (K6) settles it.
@@ -208,7 +212,8 @@ function show(){
   const v=$("kview");if(v)v.hidden=!live;
   let go=$("begin");
   if(on&&!go){go=document.createElement("button");go.type="button";go.id="begin";go.className="go";$("free").before(go)}
-  if(go){go.hidden=!READY;go.textContent=S&&S.made?"Continue the season":"Start the season"}
+  if(go){go.hidden=!READY;go.textContent=S&&(S.made||S.op)?"Continue the season":"Start the season"}
+  if(HOOK.title)HOOK.title();
 }
 // Every tap that does something is wrapped in a before and after snapshot, so what it changed can pop up (HOOK.toast).
 const snap=()=>{const o={cash:S.cash,dirty:S.dirty,en:Math.round(S.en),mood:Math.round(S.mood),heat:S.heat,fol:S.fol,pp:{}};
@@ -262,8 +267,10 @@ function resume(){
   log("The scene was cut short. The day goes on.");
   afterScene(1);
 }
-// A new season starts on the first leg's first morning. K7's opening (open.js) takes over day 1 once it lands.
+// A new season starts on the first leg's first morning. When the packs hold an opening (ev:"open" beats), open.js (K7)
+// plays it first, creation included, and hands day one's night to the clock (HOOK.opening returns true while it has it).
 function begin(){
+  if(!S.made&&HOOK.opening&&HOOK.opening())return;
   if(!S.made){S.made=1;S.d0=snap();log("Day one of the season.");save();slotStart()}
   else slotStart();
 }
@@ -2364,17 +2371,25 @@ const LEG6=[];
 slotHook(5,"k6leg",()=>{const k=K6();if(k.leg===S.leg)return;const from=legById(k.leg);k.leg=S.leg;for(const f of LEG6)f(from,leg())});
 
 // ---------- window.HS, through one adapter ----------
-// live: the new bridge (R2, tech 3.5), told apart by HS.report. open hides the story while the racing runs and brings it
-// back when the racing reports; a mode the old bridge cannot play is never sent to it. stub: a result rolled at once, so
-// runs, shows and skipped rounds still move the story without the racing side (R5's runs are not built yet).
+// live: the new bridge (R2, tech 3.5), told apart by HS.report. open hides the story while the racing has the screen.
+// The bridge's contract: done is data at the flag (the result plate is still up, so the story must not take the screen
+// then), moto is moto 1's report, and exit says the screen is the story's again. So the adapter holds the result until
+// exit, then shows the story and calls the caller's done with it, and after that the caller's exit if it gave one.
+// An open the racing refuses (it returns false) never hides the story: the result is rolled instead, marked refused,
+// or reported as {ok:false, refused:true} when there is no roll. stub: a result rolled at once, so runs, shows and
+// skipped rounds still move the story without the racing side.
 const HSX={
   live:()=>!!(HS&&typeof HS.open==="function"&&typeof HS.report==="function"),
   open(c,roll){
-    if(!HSX.live()){const rep=roll?roll(c):{kind:c.mode,ok:true,stub:1};rep.stub=1;return c.done&&c.done(rep)}
-    host.hidden=true;
-    const back=f=>x=>{host.hidden=false;try{HS.city(true)}catch(e){}did1(()=>{if(f)f(x)})};
-    try{HS.open(Object.assign({},c,{done:back(c.done),exit:back(c.exit)}))}
-    catch(e){host.hidden=false;const rep=roll?roll(c):{kind:c.mode,ok:true};rep.stub=1;c.done&&c.done(rep)}
+    const stub=why=>{const rep=roll?roll(c):why?{kind:c.mode,ok:false}:{kind:c.mode,ok:true};rep.stub=1;if(why)rep[why]=true;c.done&&c.done(rep);c.exit&&c.exit()};
+    if(!HSX.live())return stub();
+    let held,got=false,home=false,opened=false;
+    const exit=()=>{if(home)return;home=true;host.hidden=false;try{HS.city(true)}catch(e){}did1(()=>{if(got&&c.done)c.done(held);if(c.exit)c.exit()})};
+    const o=Object.assign({},c,{done:x=>{held=x;got=true},exit});
+    if(c.moto)o.moto=x=>{try{c.moto(x)}catch(e){}};
+    try{opened=HS.open(o)!==false}catch(e){host.hidden=false;return stub("failed")}
+    if(!opened){host.hidden=false;return stub("refused")}
+    if(!home)host.hidden=true;
   },
   skip:()=>{try{return HS&&typeof HS.skip==="function"?HS.skip():null}catch(e){return null}},
 };
@@ -3488,16 +3503,26 @@ function toastShow(list){
   for(const x of arr(list))toastAdd(x,/[-−]\$?\d/.test(x)?"down":"up");
   toastFlush();
 }
+// A pop-up is read once: the next tap anywhere puts away whatever is showing (a meter's first line stays six seconds
+// otherwise, long enough to follow you across tabs), and what was waiting behind it comes out. A pop-up under 400 ms old
+// is left, so the tap that raised it never takes it down.
+function toastTap(){
+  const box=$("toasts");if(!box||!box.children.length)return;
+  const t=performance.now();let gone=0;
+  for(const el of [...box.children])if(t-(+el.dataset.t||0)>400){el.remove();gone++}
+  if(gone&&TT){clearTimeout(TT);TT=0;if(TQ.length)setTimeout(toastFlush,0)}
+}
 function toastFlush(){
   const box=$("toasts");if(!box)return;
   if(HOOK.isOpen()||TT)return;
   TQ=TQ.filter(q=>q.k==null||q.n!==0);
   if(!TQ.length)return;
   const now2=TQ.splice(0,Math.max(0,2-box.children.length));
-  if(!now2.length)return;
+  // With two already up there is no room: look again shortly, or a change queued now would never come out.
+  if(!now2.length){TT=setTimeout(()=>{TT=0;toastFlush()},400);return}
   let long=0;
   for(const q of now2){const c=q.c==="intro"?"intro":q.k!=null?(q.n<0?"down":"up"):q.c;
-    const el=document.createElement("p");el.className="toast "+c;el.textContent=toastText(q);box.appendChild(el);
+    const el=document.createElement("p");el.className="toast "+c;el.textContent=toastText(q);el.dataset.t=performance.now();box.appendChild(el);
     const life=c==="intro"?6000:2800;long=Math.max(long,life);setTimeout(()=>{el.remove();},life)}
   snd(now2.some(q=>q.c==="intro")?"intro":now2.some(q=>q.k!=null?q.n>0:q.c==="up")?"up":"down");
   // the next two once these have gone
@@ -3620,7 +3645,7 @@ function skipWhen(nf){const d=nf.dn-S.dn;return (d===0?"Today":d===1?"Tomorrow":
 // a tell, the state, where they are now, and their clock.
 function peopleView(){
   const ks=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met);
-  if(!ks.length)return `<p class="lede">Nobody yet. Talk to whoever is around.</p>`;
+  if(!ks.length)return `<p class="lede" id="nobody">Nobody yet. People you meet show up here.</p>`;
   const grp={here:[],tour:[],mia:[],away:[]};
   for(const k of ks){const q=P[k];
     if(q.c==="tr"||S.pp[k].trav)grp.tour.push(k);else if(q.c===S.c)grp.here.push(k);else if(q.c==="mia")grp.mia.push(k);else grp.away.push(k)}
@@ -3672,8 +3697,10 @@ function youView(){
   return h.join("");
 }
 function newSeason(){
+  // Starting over starts the racing's season over too (HS.resetAll: the racer, the standings, the field's level), or the
+  // new story would open on the old season's points.
   modal("New season","<p>Start the season again from day one? This life is gone for good.</p>",[["Start over",()=>{
-    setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()},0)}],["Keep playing",0]],1);
+    setTimeout(()=>{try{if(HS&&HS.resetAll)HS.resetAll()}catch(e){}try{localStorage.removeItem(KEY)}catch(e){}location.reload()},0)}],["Keep playing",0]],1);
 }
 
 // ---------- the morning recap ----------
@@ -3696,6 +3723,7 @@ EV.recap=()=>{
 // ---------- taps that only redraw ----------
 // Tabs, the eye setting, the switches. Capture phase for data-go, so the map hands over to Here before the move redraws.
 root.addEventListener("click",e=>{
+  toastTap();
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.go!=null&&!HOOK.isOpen())TAB="here";
 },true);
@@ -3845,7 +3873,11 @@ function mapView(){
   const waits=new Set(ids.filter(id=>id!==S.at&&placeActs(id).some(a=>a.id&&a.hot>=2)));
   const pins=ids.map(id=>{const [x,y]=spot[id],ppl=HOOK.present(id),me=id===S.at;
     const lab=me?"You are here: "+L[id].n:"Go to "+L[id].n;
-    return `<button type="button" class="pin${me?" me":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(2)}%">`+
+    // Near the left or right edge the label hangs inward from the dot, near the foot it goes above it, so no name is cut
+    // off or squeezed to a letter a line. A pin on the right is placed from the right edge, so its box grows leftward.
+    const fx=x/W,side=fx<.18?" l":fx>.82?" r":"",up=y/H>.9?" up":"";
+    const pos=side===" r"?`right:${((1-fx)*100).toFixed(2)}%`:`left:${(fx*100).toFixed(2)}%`;
+    return `<button type="button" class="pin${side}${up}${me?" me":""}${waits.has(id)?" wait":""}" ${me?"disabled":`data-go="${esc(id)}"`} aria-label="${esc(lab)}" style="${pos};top:${(y/H*100).toFixed(2)}%">`+
       `<i class="dot"></i><span class="pn">${esc(L[id].n)}</span>${ppl.length?`<span class="pf">${ppl.slice(0,3).map(k=>faceStub(k,pp(k).mood,22)).join("")}${ppl.length>3?`<em>+${ppl.length-3}</em>`:""}</span>`:""}</button>`}).join("");
   return `<p class="eyebrow">${esc(townName(S.c))} · ${esc(slotName(S.sl))}</p><div class="map${n?" night":""}" id="map" style="aspect-ratio:${W}/${H}">`+
     `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" class="bgm"/>${shapes}<g class="rd">${roads}</g>${patrol}</svg>${pins}</div>`+
@@ -4510,9 +4542,451 @@ root.addEventListener("click",async e=>{
 
 // Test hooks for tests/photo.mjs, only when the page asked for them.
 if(window.__tourTest)window.__tourPhoto={ART,kitFor,anchorKey,kitsOf,artRank,artList,artFrame,pinWait,DEP,wallOpen};
-//@create (K7)
-//@open (K7)
-//@epi (K7)
+// ---------- creation ----------
+// Joined into tour.js at //@create (docs/tour/tech.md 4.13, 3.2; GDD 2.1). The tour entry form: a clipboard on Rory's knee
+// in Bay 7. A name, a number, the ski and who catches your eye; no player pronouns, because every line says "you". The
+// player's ski turns behind the form on the racing's turntable (HS.preview), repainted as the form changes, and the form
+// is signed through HS.racer, which checks the number and saves the racer under pro.racer.
+//
+// The ski offered first is Dustin's own Miami ski (models/ski-miami/): it keeps its black, pink and cyan paint, and only
+// the plates and the name are stamped on it (the racing calls that model:'miami', which rides base 'models/ski-miami/'
+// with stamp:true). Choosing colours clears that: the ski is then painted like any other, in the colours chosen.
+// The default racer is Dustin Charrier #40, one tap.
+//
+// While the form is up the story's layer is see-through above it (the host carries the class mk), so the turntable shows
+// in the window between the top band, which covers the race page's own header, and the form.
+
+// The number rule (tech 3.2), mirrored from the bridge so the form can say why before it is signed: 2 to 199, and none of
+// the nine other roster numbers or the two rivals'. 1 is the champion's.
+const MK_TAKEN=[116,3,27,114,88,31,45,96,46,11,7];
+// The Miami ski as the story describes it (the hull description, the gear), and the colours a painted ski starts from.
+const MIAMI={hull:"#16171b",trim:"#ff4fa3",slash:"#35d6e8",plate:"#ffffff",gear:["#16171b","#ff4fa3"],model:"miami"};
+const PAINT0={hull:"#1f5fd6",trim:"#ffc62a",slash:"#ffffff",plate:"#ffffff",gear:["#1f5fd6","#ffc62a"]};
+const MKCOLS=[["hull","Hull"],["trim","Trim"],["slash","Slashes"],["plate","Plates"],["gear0","Gear"],["gear1","Gear trim"]];
+const hexOk=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
+const nameClean=(v,n)=>String(v==null?"":v).replace(/[\u0000-\u001f<>{}]/g,"").replace(/\s+/g," ").trim().slice(0,n);
+
+// Why a number cannot be carried, or "" when it can. champ lets the number 1 through for a defending champion.
+function numWhy(n,champ){
+  if(!(n===Math.floor(n))||n<1||n>199)return "A number from 2 to 199.";
+  if(n===1)return champ?"":"Number 1 is the prize. Win the tour and it is yours.";
+  if(MK_TAKEN.includes(n))return "Number "+n+" is taken on this tour.";
+  return "";
+}
+// The racer as the racing wants it (HS.racer, HS.preview). On the Miami ski the colours sent are the ski's own pink and
+// cyan, which the racing uses for the name tag and the map dot (a black dot would be lost on dark water); the paint
+// itself is the model's. A painted ski sends its own colours and no model.
+function racerSpec(me=S.me){
+  const l=me.liv||{},mi=l.model==="miami",g=arr(l.gear);
+  return {name:nameClean(me.first,14),full:nameClean(me.first+" "+me.last,32),num:+me.num,hull:mi?MIAMI.trim:l.hull,trim:mi?MIAMI.slash:l.trim,
+    slash:mi?null:l.slash||null,plate:mi?null:l.plate||null,gear:hexOk(g[0])&&hexOk(g[1])?[g[0],g[1]]:null,craft:0,model:mi?"miami":null};
+}
+
+// ---------- the form ----------
+// MK is the form as it stands: the names and number as typed, the eye, whether the Miami ski is kept, and the colours of a
+// painted ski (kept while the Miami ski is chosen, so going back to "Paint your own" finds them again).
+let MK=null,MKDONE=null,MKT=0;
+const mkEl=id=>$("mk-"+id);
+const mkChamp=()=>{try{return !!(HS&&HS.racer&&HS.racer().me.num===1)}catch(e){return false}};
+function mkFrom(me){
+  const l=me.liv||{},mi=l.model==="miami",c=mi?PAINT0:l;
+  return {first:me.first||"",last:me.last||"",num:String(me.num==null?"":me.num),eye:me.eye||"everyone",miami:mi,
+    col:{hull:c.hull||PAINT0.hull,trim:c.trim||PAINT0.trim,slash:c.slash||PAINT0.slash,plate:c.plate||PAINT0.plate,gear0:arr(c.gear)[0]||c.hull||PAINT0.hull,gear1:arr(c.gear)[1]||c.trim||PAINT0.trim}};
+}
+// The form as a racer record (S.me's shape).
+function mkMe(){
+  const c=MK.col;
+  return {first:nameClean(MK.first,14),last:nameClean(MK.last,17),num:parseInt(MK.num,10),eye:MK.eye,
+    liv:MK.miami?Object.assign({},MIAMI,{gear:MIAMI.gear.slice()}):{hull:c.hull,trim:c.trim,slash:c.slash,plate:c.plate,gear:[c.gear0,c.gear1]}};
+}
+// What stops the form being signed: [field, why], or null.
+function mkWhy(){
+  const me=mkMe();
+  if(!me.first)return ["first","A first name, at least."];
+  if(!/^\d{1,3}$/.test(MK.num.trim()))return ["num","A number from 2 to 199."];
+  const w=numWhy(me.num,mkChamp());if(w)return ["num",w];
+  if(!MK.miami)for(const [k] of MKCOLS)if(!hexOk(MK.col[k]))return ["cols","Pick every colour."];
+  return null;
+}
+// Draws the form's state into the page: the fields keep what is typed, so only the parts that follow from it are set.
+function mkSync(fill){
+  if(fill){mkEl("first").value=MK.first;mkEl("last").value=MK.last;mkEl("num").value=MK.num;
+    for(const [k] of MKCOLS){const i=mkEl("c-"+k);if(i)i.value=MK.col[k]}}
+  for(const b of root.querySelectorAll("#mk [data-ski]")){const on=(b.dataset.ski==="miami")===MK.miami;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  for(const b of root.querySelectorAll("#mk [data-mkeye]")){const on=b.dataset.mkeye===MK.eye;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  mkEl("cols").hidden=MK.miami;
+  mkEl("skih").textContent=MK.miami?"Black, pink and cyan, as it came out of the crate. Your number goes on the plates.":"Painted live on the ski above. The law describes what it sees.";
+  const w=mkWhy();
+  mkEl("numh").textContent=w&&w[0]==="num"&&MK.num.trim()?w[1]:"2 to 199. The roster's numbers and the rivals' 11 and 7 are taken.";
+  mkEl("numh").classList.toggle("bad",!!(w&&w[0]==="num"&&MK.num.trim()));
+  mkEl("err").textContent="";
+}
+// Where the ski sits on an upright phone: the middle of the window the form leaves, as fractions of the screen. On a wide
+// screen the turntable's own place (to the right of the form) is right, so nothing is passed.
+function mkAt(){
+  const w=window.innerWidth||0,h=window.innerHeight||0,win=mkEl("win");
+  if(!w||!h||w>=h||!win||!win.getBoundingClientRect)return undefined;
+  const r=win.getBoundingClientRect();if(!r.height)return {x:.5,y:.25,size:.6};
+  return {x:.5,y:cl((r.top+r.height*.52)/h,.12,.5),size:.62};
+}
+// The turntable follows the form, a quarter of a second after the last change (a colour picker fires on every drag).
+// A form that cannot be signed yet (a number half typed) keeps the ski as it last was.
+function mkPreview(now1){
+  clearTimeout(MKT);
+  const go=()=>{if(!MK||mkWhy()||!HS||typeof HS.preview!=="function")return;try{HS.preview(true,racerSpec(mkMe()),mkAt())}catch(e){}};
+  if(now1)go();else MKT=setTimeout(go,250);
+}
+// Opens the form over the turntable. done() is called once it is signed, with S.me set and the racer saved.
+function createOpen(done){
+  MKDONE=done||null;MK=mkFrom(S.me||fresh().me);
+  // a defending champion keeps the 1 the racing gave them
+  if(mkChamp())MK.num="1";
+  $("mk").hidden=false;host.classList.add("mk");host.scrollTop=0;
+  // The top band is made as tall as the race page's own header (only measured, never touched), so none of it shows under.
+  try{const h=document.getElementById("hud"),r=h&&h.getBoundingClientRect();$("mk").style.setProperty("--hud",Math.round(r&&r.height?r.bottom:0)+"px")}catch(e){}
+  mkSync(1);
+  // With no turntable behind it (WebGL off, or the racing without a preview) the layer stays solid.
+  let live=false;
+  if(HS&&typeof HS.preview==="function")try{live=HS.preview(true,racerSpec(mkWhy()?fresh().me:mkMe()),mkAt())!==false&&window.CITYON===false}catch(e){}
+  host.classList.toggle("mk-flat",!live);
+}
+const createUp=()=>!!MK&&!$("mk").hidden;
+function createShut(){
+  clearTimeout(MKT);
+  if(HS&&typeof HS.preview==="function")try{HS.preview(false)}catch(e){}
+  $("mk").hidden=true;host.classList.remove("mk","mk-flat");MK=null;
+}
+// Signing: the form is checked here, then by the racing (HS.racer), whose answer is final. The racer is saved with the
+// story's save, and the opening goes on.
+function mkSign(){
+  if(!MK)return;
+  const w=mkWhy();
+  if(w){mkEl("err").textContent=w[1];const f=mkEl(w[0]);if(f&&f.focus)f.focus();return}
+  const me=mkMe();
+  if(HS&&typeof HS.racer==="function"){
+    let r=null;try{r=HS.racer(racerSpec(me))}catch(e){}
+    // The racing refuses a 1 it is asked for, even the champion's own: the champion's racer then stays as the racing has it.
+    if(r&&!r.ok&&!(r.err==="num"&&me.num===1&&mkChamp())){
+      mkEl("err").textContent=r.err==="num"?"That number is taken on this tour.":r.err==="name"?"The form needs a name.":"The form needs every colour.";return}
+  }
+  S.me=me;save();
+  const done=MKDONE;MKDONE=null;createShut();
+  if(done)done();
+}
+// The form's own taps and typing. None of them is the kernel router's: nothing here carries its data- attributes.
+root.addEventListener("input",e=>{
+  const t=e.target;if(!MK||!t||!t.id||!t.id.startsWith("mk-"))return;
+  if(t.id==="mk-first")MK.first=t.value;else if(t.id==="mk-last")MK.last=t.value;
+  else if(t.id==="mk-num"){const v=t.value.replace(/\D/g,"").slice(0,3);if(v!==t.value)t.value=v;MK.num=v}
+  else if(t.id.startsWith("mk-c-")){MK.col[t.id.slice(5)]=String(t.value).toLowerCase()}
+  mkSync(0);mkPreview();
+});
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||!MK||!$("mk").contains(t))return;
+  if(t.id==="mk-dustin"){const d=fresh().me;MK=mkFrom(Object.assign({},d,{eye:MK.eye}));mkSync(1);mkPreview(1);return}
+  if(t.dataset.ski){MK.miami=t.dataset.ski==="miami";mkSync(1);mkPreview(1);return}
+  if(t.dataset.mkeye){MK.eye=t.dataset.mkeye;mkSync(0);return}
+  if(t.id==="mk-go"){e.preventDefault();did1(mkSign)}
+});
+root.addEventListener("submit",e=>{if(e.target&&e.target.id==="mkf"){e.preventDefault();if(MK)did1(mkSign)}});
+// A turned phone moves the window, so the ski is placed again.
+window.addEventListener("resize",()=>{if(createUp())mkPreview()});
+// ---------- the opening ----------
+// Joined into tour.js at //@open (docs/tour/tech.md 4.13; GDD 2.2). The first ten minutes, after the adults-only gate: the
+// flash-forward and its ride on the unmarked matte-black ski, "Four days earlier.", the entry form (create.js), "Last
+// October", the dawn match race against Nico, Bay 7 and the sheet, the first choice (who you owe first), Sunday at
+// Chela's, and the hook. Every word of it is the packs': the beats with ev:"open" in mia/lines/open.json, played in file
+// order. This file only sequences them, and adds the two things that are not scenes: the ride after open_flash and the
+// form after open_freeze.
+//
+// The opening is day one of the first leg. It owns that day's slots (the template's !arrive and bay7 seams, which it
+// fills), moves the clock from Morning to Night as its scenes call for, and hands the night to the clock: the player
+// sleeps and wakes on day two with the recap, like any other morning. S.made stays 0 until then, so the story's own
+// screen never shows between its scenes. S.op = {i} keeps the step, saved after each one, so a page closed in the middle
+// comes back to the title with "Continue the season" and picks up at the step it was on.
+//
+// A pack with no opening beats (the checker's fixture) has no opening: the season then starts as the kernel starts it.
+
+// What the sequence does around a beat, by id: then is what follows it (the ride, the form), sl the slot of day one it
+// plays in. A beat not named here plays in the slot the one before it left.
+const OPENX={open_flash:{then:"ride"},open_freeze:{then:"create"},open_bay7:{sl:1},open_offers:{sl:1},open_chela:{sl:2},open_hook:{sl:3}};
+const openBeats=()=>Object.values(BEAT).filter(b=>b.ev==="open"&&!b.in);
+// The steps: every opening beat in file order, the ride and the form where they belong. The form always plays: with no
+// open_freeze to follow, it comes first.
+function openSteps(){
+  const out=[];let made=false;
+  for(const b of openBeats()){out.push({id:b.id,b});const x=OPENX[b.id]||{};
+    if(x.then==="ride")out.push({id:"ride"});
+    if(x.then==="create"){out.push({id:"create"});made=true}}
+  if(!made)out.unshift({id:"create"});
+  return out;
+}
+// Day one's fixed slots are the opening's: each slot it leaves is marked filled, so the template's seam never plays there.
+const openMark=()=>{const g=leg();if(g)S.bt[slotKey(g,1,slotId(S.sl))]={d:S.dn,l:S.leg}};
+// Moves day one on to slot sl, running each slot's hooks as the clock would (calls and texts for that hour still queue;
+// they wait until the opening is over, since nothing interrupts a scene).
+function openSlotTo(sl){
+  while(S.sl<sl&&S.sl<SL().length-1){openMark();S.sl++;save()}
+  S.wd=wdNow();S.ph=phase();slotHooks();
+  // What the hooks queued (a call, a text's ring) is held back until the opening is over, so it cannot come up between
+  // two of its scenes while the racing gives the screen back after the dawn race.
+  if(S.pend.length){S.op.pend=arr(S.op.pend).concat(S.pend);S.pend=[]}
+}
+// The flash-forward's ride (tech 4.13): a chase on the home water at night, one patrol ski, the bust gauge capped, on the
+// matte-black ski with blank plates. It writes no heat and no description: it has not happened yet. However it ends
+// (lost them, cornered at the cap, given up), the frame freezes and the story goes back four days.
+function openRide(nx){
+  const row=typeof runRow==="function"?runRow("mia_r_flash"):null,R=((T&&T.rules)||{}).runs||{};
+  const liv=(row&&row.livery)||{hull:"#141518",trim:"#1c1e21",slash:"#1c1e21",plate:"#2a2c30",blank:true};
+  let went=false;const go=()=>{if(went)return;went=true;nx()};
+  const c={mode:"run",run:{type:"chase",name:"Lights off",site:(row&&row.site)||"lagoon",rev:false,laps:1,night:true,cops:1,level:0,pace:.35,
+    cap:R.prologueCap||90,shake:true,livery:liv},night:true,livery:liv,done:go,exit:go};
+  if(typeof HSX==="object"&&HSX)HSX.open(c,()=>({kind:"run",ok:true,how:"lost",cargo:0,hits:0}));else go();
+}
+function openRun(){
+  const st=openSteps(),i=S.op.i;
+  if(i>=st.length)return openEnd();
+  const s=st[i],nx=()=>{if(!S.op)return;S.op.i=i+1;save();openRun()};
+  if(s.id==="create")return createOpen(nx);
+  if(s.id==="ride")return openRide(nx);
+  // A beat whose choice was made before the page closed is not played twice.
+  if(S.bt[s.id]!=null)return nx();
+  // The scenes before the form are a flash-forward: the clock has not started. After it, day one runs.
+  // Everyone in those scenes is someone you know by the end of the day (Chela's table, the three offers), so they are on
+  // the People tab from day one. Not before the form: meeting someone fixes their casting, and the eye is chosen there.
+  if(st.slice(0,i).some(x=>x.id==="create")){
+    openSlotTo((OPENX[s.id]||{}).sl||S.sl);
+    for(const pn of arr(s.b.scene))for(const w of [...arr(pn.who),...arr(pn.say)])if(w&&P[w[0]])meet(w[0]);
+  }
+  playBeat(s.b,{done:nx});
+}
+// The opening is over: the season is made, day one's slots are filled up to now, and the clock takes the rest of the
+// day (after the hook, the night: sleep, the daily hooks, the first recap).
+function openEnd(){
+  const g=leg();
+  if(g)for(let i=0;i<=S.sl;i++){const k=slotKey(g,1,slotId(i));if(S.bt[k]==null)S.bt[k]={d:S.dn,l:S.leg}}
+  S.pend=arr(S.op&&S.op.pend).concat(S.pend);
+  S.op=null;S.made=1;S.at=placeOf("stay")||S.at;
+  log("Day one of the season.");
+  save();
+  next({en:0});
+}
+// begin() asks here first. True while the opening has the screen.
+HOOK.opening=()=>{
+  if(!S||S.made||!openBeats().length)return false;
+  if(!S.op){S.op={i:0};S.d0=snap();save()}
+  openRun();
+  return true;
+};
+// The title screen while an opening is half played: "Continue the season" (the kernel's button), and "Start over" under
+// it, which forgets the save and the racing's season and comes back to a clean title.
+HOOK.title=()=>{
+  const home=$("home");if(!home)return;
+  let b=$("again");
+  const want=!!(S&&S.op&&!S.made&&READY);
+  if(want&&!b){b=document.createElement("button");b.type="button";b.id="again";b.className="alt";b.textContent="Start over";
+    const go=$("begin");if(go)go.after(b);else home.appendChild(b)}
+  if(b)b.hidden=!want;
+};
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||t.id!=="again"||HOOK.isOpen())return;
+  try{if(HS&&HS.resetAll)HS.resetAll()}catch(x){}
+  try{localStorage.removeItem(KEY)}catch(x){}
+  S=fresh();HOOK.packIn(S.c).catch(()=>{}).then(()=>render());
+});
+// ---------- endings and the epilogue ----------
+// Joined into tour.js at //@epi (docs/tour/tech.md 4.13, 2.1; GDD 10; open-calls.md §3). The End of the Dock, Noche Buena,
+// the cards, the verdict, next season's first text and the end card. The words are the packs': packs/epi.json holds
+// tr/endings.json (dock, wait, alone, noche, next) and every person's dock and epi blocks. This file decides who waits,
+// plays the frames in order, and works out the four axes.
+//
+// The End of the Dock (HOOK.enddock, cued by the finale's chain on R9 Sunday evening): the dock frame; then whoever with
+// a claim and a dock block has the highest bond + trust + spark is waiting, and their dock panels play, then endings.wait
+// with its three choices: walk (to them), turn (to the next-highest claim with a dock block, whose dock panels then
+// play), alone. With nobody waiting, or alone chosen, the first endings.alone beat whose condition holds plays (the last
+// has none); its effects (the flag tr_alone) are set there, so Noche Buena reads them.
+//
+// The epilogue (EV.epi, on arriving at the EPI leg): endings.noche in file order, where a var group plays its first
+// passing member by pri (the last has no condition) and an entry without var plays if its condition holds; the cards of
+// everyone you met come after the opening group and before Hap's ashes, the plate and the last panel, with Wake Line's
+// finale after the cards. Then the verdict, the first of endings.next whose condition holds, and the end card.
+// S.fin = {love, how, left, did:[step ids], next, done} keeps what was decided and how far the epilogue has played, so
+// a page closed in the middle picks it up at the step it was on.
+
+const endings=()=>(EPI&&EPI.endings)||{};
+const fin=()=>S.fin||(S.fin={love:"",how:"",did:[]});
+// R7 ended with no side picked: Boyd's is the side you are on (open-calls §3).
+function sideFix(){if(flagOn("tr_side_default")&&(!S.side||S.side==="default"))S.side="boyd"}
+// The people who could be waiting: a claim, a dock block, and loaded; the highest bond + trust + spark first.
+const dockScore=k=>{const p=pp(k);return p.b+p.t+(p.sp||0)};
+const dockRank=()=>claims().filter(k=>P[k]&&dockOf(k).length).sort((a,b)=>dockScore(b)-dockScore(a));
+const withK=(panels,k)=>arr(panels).map(pn=>Object.assign({_k:k},pn));
+const DOCKT="The End of the Dock";
+
+function endDock(done){
+  if(S.bt.enddock!=null)return done();
+  markB("enddock");sideFix();
+  const E=endings(),ks=dockRank(),W=ks[0]||null,f=fin();
+  const end=(k,how)=>{f.love=k||"";f.how=how;if(W&&k!==W)f.left=W;save();done()};
+  // Alone: because nobody waits ("none"), or because you chose it ("alone").
+  const alone=how=>{
+    const al=arr(E.alone),b=al.find(x=>!x.when||whenOk(P[x.k]?x.k:null,x.when))||al[al.length-1];
+    if(!b)return end("",how);
+    playBeat(Object.assign({title:"Alone"},b),{done:()=>end("",how)});
+  };
+  const frame=withK(E.dock,W);
+  if(!W)return frame.length?cut(DOCKT,frame,[["Go on",()=>alone("none")]],{src:"enddock",summary:DOCKT}):alone("none");
+  // Turning back plays the next claim's dock panels: you walked to someone else.
+  const turn=()=>{const k2=ks[1];cut(DOCKT,withK(dockOf(k2),k2),[["Go on",()=>end(k2,"turn")]],{src:"enddock:turn",k:k2,summary:DOCKT})};
+  const w=E.wait||{},ch=[];
+  for(const c of arr(w.ch)){
+    // turn needs someone to turn to: a second claim with a dock block of their own
+    if(c.turn&&!ks[1])continue;
+    const b=choiceOf(W,c,DOCKT,c.turn?turn:c.alone?()=>alone("alone"):()=>end(W,"walk"),null);if(b)ch.push(b)}
+  if(!ch.length)ch.push(["Walk out to the end",()=>end(W,"walk")]);
+  cut(DOCKT,[...frame,...withK(dockOf(W),W),...withK(w.scene,W)],ch,{src:"enddock",k:W,summary:DOCKT});
+}
+HOOK.enddock=done=>endDock(done);
+
+// ---------- the four axes (GDD 10) ----------
+// Titles, love, money and freedom, each worked out on its own from the save, and the named frame the ending card carries.
+// Nothing here names the player: the card is read beside lines about the bag and the law.
+const FRAMES={
+  "Plate One":"Champion of the Nine Waters. Clean, broke, and the number one is yours.",
+  "Bought and Paid":"Champion, with the book behind you. Somebody else knows what it cost.",
+  "Witness":"You kept your name. Somebody else lost theirs.",
+  "Pinched":"The season ends in an interview room.",
+  "Gone":"A far beach, one bag, no forwarding address.",
+  "Desert Crown":"The Crown without the tour. Which one counts?",
+  "The Long Way":"No title. Alive, free, and not finished.",
+};
+function verdict(){
+  sideFix();
+  const f=fin(),tb=tab(),fg=typeof finale==="function"?finale():null,last=(fg&&S.res[fg.id])||{};
+  const champ=!!tb.champ,crown=last.crown==="win"||last.crown===1,pos=tb.pos||null;
+  const pinched=flagOn("hav_bag_pinched"),gone=flagOn("tr_gone"),side=S.side||"";
+  const free=pinched?"Pinched":gone?"Gone":side==="brito"||side==="kerr"?"Witness":side==="teo"?"Freight":side==="boyd"&&!flagOn("tr_boyd_fell")?"Owned":"Free and clean";
+  const broke=typeof ruined==="function"&&ruined(),richAt=(((T&&T.rules)||{}).money||{}).rich||150000;
+  const money=broke?"Ruined":S.cash>=richAt||!!(S.mus&&S.mus.label)||flagOn("tr_northwake")?"Rich":"Getting by";
+  const love=gone?"":f.love||"";
+  const frame=pinched?"Pinched":gone?"Gone":free==="Witness"?"Witness":champ&&free==="Owned"?"Bought and Paid":champ?"Plate One":crown?"Desert Crown":"The Long Way";
+  const titles=champ&&crown?"Plate One and the Desert Crown":champ?"Plate One":(crown?"The Desert Crown":"No title")+(pos?", "+ORD(pos)+" on the tour":"");
+  return {frame,line:FRAMES[frame],champ,crown,pos,free,money,love,
+    rows:[["Titles",titles],["Love",love&&P[love]?P[love].n:gone?"Nobody goes where you went":"Your own company"],
+      ["Money",money+" · "+$$(S.cash)],["Freedom",free]]};
+}
+
+// ---------- the cards ----------
+// Everyone you met gives one card: their epilogue line and the card's two lines, under their face and where they are
+// now. The person you walked to comes first, then your other claims, then everyone else by bond. Someone from a town you
+// left, who is not travelling with you, sends theirs as a postcard (their later block is why the build kept their name).
+function epiWhere(k){
+  const q=P[k]||{},p=pp(k),f=fin();
+  if(f.love===k)return "With you";
+  if(f.left===k)return "The one you turned from";
+  if(q.c==="tr")return "On tour";
+  if(q.c==="mia")return "Miami";
+  if(p.trav||S.hv.includes(k))return "Flew in from "+townName(q.c);
+  return (arr((EPIP[k]||{}).later).length?"A postcard from ":"")+townName(q.c);
+}
+function epiCards(){
+  const f=fin(),rank=k=>(f.love===k?1e6:0)+(claimOf(k)?1e4:0)+pp(k).b;
+  return folkEpi().filter(e=>P[e.k]).sort((a,b)=>rank(b.k)-rank(a.k)).map(e=>{
+    const k=e.k,c=e.card||{},x=HOOK.tok(e.x||"",k),lines=arr(c.lines).map(l=>HOOK.tok(l,k)),key=pickKey(c.key||c.pic);
+    const pic=key&&HOOK.artHas(key)?`<div class="ec-pic">${HOOK.artImg(key,"pic")}</div>`:"";
+    return {k,log:P[k].n+": "+[x,...lines].join(" "),html:`<div class="ecard" data-epi="${esc(k)}"><div class="ec-h">${faceStub(k,pp(k).mood==="cold"?"cold":"flat",56)}`+
+      `<span><b>${esc(P[k].n)}</b><span>${esc(epiWhere(k))}</span></span></div>${pic}${x?`<p class="cap">${esc(x)}</p>`:""}${lines.map(l=>`<p>${esc(l)}</p>`).join("")}</div>`};
+  });
+}
+// Plays cards one a panel on the cutscene sheet, with its tap, hold, Skip and Next; the last carries "Go on".
+function deck(title,cards,done,bg){
+  if(!cards.length)return done();
+  const run=i=>{const c=cards[i],last=i===cards.length-1;
+    if(c.log)blog(c.log);
+    modal(title,c.html,last?[["Go on",done]]:[],0,{kind:"card",bg,light:"night",_cut:{i,n:cards.length,last,next:()=>run(i+1),skip:()=>run(cards.length-1)}})};
+  run(0);
+}
+
+// ---------- the epilogue ----------
+// A noche var group's member: the highest pri whose condition holds, then file order; the last has no condition.
+function nochePick(name){
+  const ms=arr(endings().noche).filter(b=>b.var===name);
+  return ms.map((m,i)=>[m,i]).sort((a,b)=>(b[0].pri||0)-(a[0].pri||0)||a[1]-b[1]).map(x=>x[0]).find(m=>!m.when||whenOk(P[m.k]?m.k:null,m.when))||null;
+}
+// The steps, by id. Wake Line's finale was queued for this leg by fame.js; it is taken into the sequence here (S.fin.wake)
+// so it plays after the cards and not in front of Chela's table.
+function epiSteps(){
+  const out=[],seen=new Set(),f=fin();let first=true;
+  const people=()=>{out.push({id:"cards"});for(const id of arr(f.wake))out.push({id:"wake:"+id,wake:id})};
+  for(const b of arr(endings().noche)){
+    if(b.var){if(seen.has(b.var))continue;seen.add(b.var);out.push({id:"n:"+b.var,v:b.var})}
+    else out.push({id:"n:"+b.id,b});
+    if(first){first=false;people()}
+  }
+  if(first)people();
+  out.push({id:"verdict"},{id:"next"},{id:"end"});
+  return out;
+}
+function epiWake(){
+  const f=fin(),ids=[];
+  S.pend=S.pend.filter(e=>{const m=/^wake:(.+)$/.exec(e);if(m){ids.push(m[1]);return false}return true});
+  if(ids.length)f.wake=[...new Set([...arr(f.wake),...ids])];
+}
+function epilogue(){
+  const f=fin();
+  if(f.done)return endCard();
+  sideFix();epiWake();
+  if(!f.did)f.did=[];
+  const s=epiSteps().find(x=>!f.did.includes(x.id));
+  if(!s)return endCard();
+  const nx=()=>{if(!f.did.includes(s.id))f.did.push(s.id);save();epilogue()};
+  if(s.id==="cards")return deck("Noche Buena",epiCards(),nx,HOOK.resolve("mia:casa")?"mia:casa":S.at);
+  if(s.wake){const e=typeof wakeOf==="function"?wakeOf(s.wake):null;
+    return e&&S.bt[e.id]==null?playBeat(Object.assign({},e,{k:P[e.k]?e.k:null}),{done:nx}):nx()}
+  if(s.id==="verdict"){const v=verdict();
+    return cut(v.frame,[{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",cap:v.line,rows:v.rows}],[["Go on",nx]],{src:"epi:verdict",summary:v.frame})}
+  if(s.id==="next")return nextText(nx);
+  if(s.id==="end"){f.done=S.dn;S.over=S.over||"season";save();return endCard()}
+  const b=s.v?nochePick(s.v):(!s.b.when||whenOk(P[s.b.k]?s.b.k:null,s.b.when)?s.b:null);
+  if(!b||(S.bt[b.id]!=null&&seenB(b)))return nx();
+  playBeat(Object.assign({title:"Noche Buena"},b),{done:nx});
+}
+// Next season's first text: the first whose condition holds. A sender the packs do not know is an unknown number.
+function nextText(nx){
+  const t=arr(endings().next).find(x=>!x.when||whenOk(P[x.k]?x.k:null,x.when));
+  if(!t)return nx();
+  const k=P[t.k]?t.k:null,title=k?"Text from "+P[k].n:"Unknown number";
+  fin().next=t.id;
+  if(k)meet(k);
+  const ch=choices(k,t.opts,title,nx,null);
+  cut(title,[k?{kind:"phone",who:[[k,"flat"]],say:[[k,t.text]]}:{kind:"phone",who:[],cap:t.text}],ch.length?ch:[["Go on",nx]],{src:t.id,k,summary:title});
+}
+// The end card: the frame and the four axes again, the credits, and the ways on. It is the season's last screen and comes
+// back whenever the story is opened on a finished season. A new season keeps the racer (the champion carries the 1,
+// HS.newSeason), forgets this life and returns to the title.
+const CREDITS="Holeshot: Plate One. Dean Strong Watercraft Performance. The riders on the water are real. Everyone else, and every business, is invented.";
+let ENDUP=0;
+function endCard(){
+  const v=verdict();ENDUP=1;
+  modal(v.frame,`<p class="cap">${esc(v.line)}</p>`,[
+    ["New season",()=>{try{if(HS&&HS.newSeason)HS.newSeason({champ:v.champ})}catch(e){}
+      setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}RD.reload()},0)}],
+    ["Free play",()=>{ENDUP=0;CITY.leave()}],
+    ["Look back at the season",0]],1,{kind:"card",bg:HOOK.resolve("mia:bay7")?"mia:bay7":S.at,light:"day",rows:[...v.rows,["Credits",CREDITS]]});
+}
+EV.epi=()=>epilogue();
+// On arriving at the epilogue leg, and on every slot there until it is done.
+const epiDue=()=>{const g=leg();return !!(S&&S.made&&g&&g.kind==="epi"&&!fin().done)};
+slotHook(5.6,"epi",()=>{if(epiDue()){epiWake();pq("epi")}});
+// A page reopened in the middle of the epilogue has no slot hook to wake it (its slot has started already), and a
+// finished season shows its end card once each time the story comes up: both are picked up after a draw.
+{const r0=HOOK.render;HOOK.render=()=>{r0();
+  if(!S||BUSY||HOOK.isOpen())return;
+  if(epiDue()&&!S.pend.includes("epi"))return epilogue();
+  const g=leg();if(S.fin&&S.fin.done&&g&&g.kind==="epi"&&!ENDUP)endCard()}}
+
+if(window.__tourTest)window.__k7={MK_TAKEN,MIAMI,PAINT0,numWhy,racerSpec,mkFrom,mkMe,mkWhy,createOpen,createShut,createUp,mkSign,get MK(){return MK},
+  OPENX,openBeats,openSteps,openRun,openEnd,endings,endDock,dockRank,verdict,epiCards,epiSteps,nochePick,epilogue,nextText,endCard,epiWhere,fin};
 //@talk (K8)
 //@cloud (K8)
 
