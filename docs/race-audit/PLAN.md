@@ -28,7 +28,7 @@ Difficulty knobs are set last, after Dustin plays on the phone: RIV_REACT (P2), 
 
 Questions for Dustin before or while building:
 - The start: the band window, the jump penalty, and tap-to-go versus hold-and-release.
-- What a bare stock ski should read on the HUD, and whether to soften acceleration.
+- What a bare stock ski should read on the HUD, and whether to soften acceleration. (Answered in part on Dec 2 2026: "Stock class skis go up to 85mph." The game already reads 77 to 82 for a Stock-class build and 83 to 88 at full flow, so P16's readout cut is cancelled; see the note at the top of P16.md. Acceleration is still open.)
 - The missed-buoy penalty.
 - The Havasu turn-1 reshape (only if P4 still needs it).
 - Which ski each real racer rides.
