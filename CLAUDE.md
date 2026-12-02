@@ -381,7 +381,8 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
 - The quality governor (`govern` in shell.js) treats each step down as a trial: it keeps the step only if the median of 60
   frame intervals after it is at least 10% faster than before (`Q_N`, `Q_GAIN`), and otherwise goes back up and tries no
   step down for 60 s (`Q_HOLD`), since the limit is then a frame cap (iOS Low Power Mode, heat) or the processor, not pixels.
-  It never steps up on its own. A kept level is saved as `level,day` (`o18.q` in 3D, `o18.q2` on the flat view) and used
+  It never steps up on its own. A step skips levels that draw at the same density on that screen (`qNext`: on a 2x screen
+  levels 3 and 2 are both 2x, so it goes from 3 to 1), and on a 1x screen in 3D there is no step. A kept level is saved as `level,day` (`o18.q` in 3D, `o18.q2` on the flat view) and used
   only on that day, so each device settles again once a day. Picture: Sharp (`o8.pic`) pins the top level.
 - Check phone sizes: 440x956 at 3x (his phone) and 390x780. Nothing may scroll sideways.
 - For screenshots of the city with its real fonts in a sandbox without Google Fonts, `tests/scratch/` (git-ignored) has

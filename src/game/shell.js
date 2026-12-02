@@ -994,7 +994,7 @@ function hud(dt){
 
 function resize(){
   // level 3 draws at the screen's full pixel density (3 on recent iPhones); a device that cannot hold the frame rate steps down
-  DPR=Math.min(QUAL>2?3:QUAL>1?2:QUAL?1.5:G.on?1:1.1,window.devicePixelRatio||1);
+  DPR=qDpr(QUAL);
   {const q=document.querySelectorAll('.qnow'), s='Drawing at '+(Math.round(DPR*10)/10)+'x now'; for(let i=0;i<q.length;i++) set(q[i],s);}
   W=cv.clientWidth||window.innerWidth||390; H=cv.clientHeight||window.innerHeight||700;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
@@ -1273,6 +1273,15 @@ function qDay(){const d=new Date(); return Math.floor((d.getTime()-d.getTimezone
 function qMed(a){const b=a.slice().sort((x,y)=>x-y); return b[b.length>>1];}
 // The top level is 3 in 3D (the screen's full pixel density) and 2 on the flat view.
 function qTop(){return G.on?3:2;}
+// The pixel density a level draws at on this screen: never more than the screen's own.
+function qDpr(q){return Math.min(q>2?3:q>1?2:q?1.5:G.on?1:1.1,window.devicePixelRatio||1);}
+// The level a step down goes to: the next one down that draws less. On a 2x screen levels 3 and 2 both draw at 2x, so a trial of
+// that step could never show a gain and the phone would never get below 2x; the step goes straight to 1.5x. On the flat view a step
+// below level 2 also drops the moving ripples. -1 when no lower level draws less, as on a 1x screen in 3D.
+function qNext(){
+  for(let q=QUAL-1;q>=0;q--) if(qDpr(q)<qDpr(QUAL)||(!G.on&&QUAL>1&&q<2)) return q;
+  return -1;
+}
 // A level the governor kept is saved with its day (o18.q in 3D, o18.q2 on the flat view), so one slow day, or a phone stuck by an
 // older version (o17.q, o8.q), does not keep the picture soft for good. On Sharp, or with nothing saved today, it is the top level.
 function qLoad(){
@@ -1304,7 +1313,11 @@ function govern(raw,gap){
   ftAvg+=(raw-ftAvg)*.05;
   if(QUAL<1||qHold>0){slowT=0; return;}
   slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
-  if(slowT>1.1){qProbe={from:QUAL,med:qMed(qRing)}; qRing=[]; QUAL--; slowT=0; ftAvg=.016; calmT=.7; resize();}
+  if(slowT>1.1){
+    const q=qNext(); slowT=0; ftAvg=.016;
+    if(q<0) return;                                // nothing lower draws less, so there is nothing to try
+    qProbe={from:QUAL,med:qMed(qRing)}; qRing=[]; QUAL=q; calmT=.7; resize();
+  }
 }
 
 // ---------- loop and listeners ----------
