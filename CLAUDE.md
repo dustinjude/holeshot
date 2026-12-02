@@ -370,9 +370,10 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   stray skin Meshy put on it was removed. 10,346 triangles, 1.9 MB. Nothing loads it yet.
 - Dustin's models of Dec 2 2026 (he left their use to Claude): the blonde racer is Camille Roux's woman casting in Plate One
   (`models-source/people/camille.glb`, face references in `src/tour/refs/`; her suit has a motorcycle maker's name, a gear
-  maker's mark and 911 printed on it, so only her face is used). Three women are kept but not cast, because nobody written
-  looks like them and a new character means new scenes: `models-source/people/extra-vip.glb` (blonde, South Beach),
-  `extra-resort.glb` and `extra-dj.glb` (dark-haired; the DJ wears headphones). `models-source/ski-50.glb` is an orange, black
+  maker's mark and 911 printed on it, so only her face is used). The other three women are
+  new Miami people being written for the story (brief: docs/tour/briefs/new3.md): Sunny Vandeleur the VIP host, Jali Ramdeen
+  the DJ and Dalia Serrano the physiotherapist (`models-source/people/sunny.glb`, `jali.glb`, `dalia.glb`, face references in
+  `src/tour/refs/`). `models-source/ski-50.glb` is an orange, black
   and blue ski numbered 50 with a hull maker's name printed on it: nothing loads it, and the printed names must come off first,
   as they did for the Miami ski. A gold trophy with a blue globe (535,000 triangles, 46 MB) is kept only in his Drive folder
   until it is cut down; it is meant for the championship ceremony.
