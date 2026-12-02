@@ -27,7 +27,8 @@
     "test:cloud": "node tests/cloud.mjs",
     "test:k6": "node tests/k6.mjs",
     "test:k7": "node tests/k7.mjs",
-    "test:k5": "node tests/k5.mjs"
+    "test:k5": "node tests/k5.mjs",
+    "test:k8": "node tests/k8.mjs"
   },
   "engines": {
     "node": ">=22"

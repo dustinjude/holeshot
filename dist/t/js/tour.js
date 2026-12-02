@@ -17,7 +17,7 @@ root.appendChild(document.getElementById("tourT").content.cloneNode(true));
 const HS=window.HS;
 const $=id=>root.getElementById(id);
 // The hash of every content pack, filled in by the build, so a changed pack is fetched fresh.
-const PACKV={"tr":"a9679456c5","mia":"bd56447987","doh":"32a054ccc6","pat":"386fe593d3","cay":"bead3f5a0c","dab":"75d2a16027","olb":"195e67944f","gyr":"9ee27c9180","tob":"b3437d0b63","hav":"e984388b6c","epi":"6f01a0f128"};
+const PACKV={"tr":"a9679456c5","mia":"ab9ade7498","doh":"32a054ccc6","pat":"386fe593d3","cay":"bead3f5a0c","dab":"75d2a16027","olb":"195e67944f","gyr":"9ee27c9180","tob":"b3437d0b63","hav":"e984388b6c","epi":"b0fba935ea"};
 
 // Saved settings and the save go through try/catch, because localStorage can throw in a private window or with site data
 // blocked. The game is still playable then; it just forgets.
@@ -5629,8 +5629,234 @@ slotHook(5.6,"epi",()=>{if(epiDue()){epiWake();pq("epi")}});
 
 if(window.__tourTest)window.__k7={MK_TAKEN,MIAMI,PAINT0,numWhy,racerSpec,mkFrom,mkMe,mkWhy,createOpen,createShut,createUp,mkSign,get MK(){return MK},
   OPENX,openBeats,openSteps,openRun,openEnd,endings,endDock,dockRank,verdict,epiCards,epiSteps,nochePick,epilogue,nextText,endCard,epiWhere,fin};
-//@talk (K8)
-//@cloud (K8)
+// ---------- in your own words ----------
+// Joined into tour.js at //@talk (docs/tour/tech.md 4.15, §7 K8). "Say something in your own words" in a conversation: the
+// line goes to /api/tour-talk (netlify/functions/tour-talk.mts), Claude writes the reply in character, and it comes back as
+// {say, bond, trust, mood, note}, which lands through the kernel's FX (b, t, mood, mem), clamped again here. The written
+// choices stay one tap away, and are all there is when live lines cannot be had.
+//
+// What is sent: the pack and the person, the line typed, the casting met, the place (12 characters), the hour and the day,
+// the person's mood, stage, bond, trust, how much they have told you, what they remember and the last few lines of this
+// conversation, and, only for someone who can be romanced (romOk: 25 or older, not young, not shielded), the romance state,
+// spark as a tell and jealousy. Nothing about the player: no name, no number. Nothing is sent before the 18+ answer.
+//
+// Caps: a visit (one person, one slot) takes 6 lines, a day 30, one person 10 a day; what a day of talk can move one person's
+// bond or trust is ±6 in all, so flattery cannot be farmed. The day's counts live in S.said.
+// When it cannot be had: offline, or switched off on the server (503 "off", or 403/404: no such function here) for the rest
+// of the session, or after a 429 for a minute. The option is then not offered at all (HOOK.talk is null).
+const SAY={url:"/api/tour-talk",visit:6,day:30,person:10,cap:6,wait:15000,off:0,until:0,seq:0,v:null,now:()=>Date.now()};
+const sayOn=()=>!SAY.off&&SAY.now()>=SAY.until&&adult()&&typeof fetch==="function"&&globalThis.navigator?.onLine!==false;
+Object.defineProperty(HOOK,"talk",{configurable:true,enumerable:true,get:()=>sayOn()?sayOpen:null,set:()=>{}});
+
+// Today's counts: {dn, n (lines today), pp:{k:{n, b, t}}}.
+function said(){if(!S.said||S.said.dn!==S.dn)S.said={dn:S.dn,n:0,pp:{}};return S.said}
+const saidK=k=>{const d=said();return d.pp[k]||(d.pp[k]={n:0,b:0,t:0})};
+// The visit: the same person in the same slot. Leaving and coming back in the slot continues it.
+function visit(k){const id=k+":"+now();if(!SAY.v||SAY.v.id!==id)SAY.v={id,k,hist:[],n:0};return SAY.v}
+const sayLeft=k=>Math.min(SAY.visit-visit(k).n,SAY.day-said().n,SAY.person-saidK(k).n);
+const sayRemote=(k,o)=>o&&o.remote!=null?!!o.remote:HOOK.where(k)!==S.at;
+// The panel: the place (or the phone) with the person's face, the words over it.
+const sayPanel=(k,remote)=>({kind:"card",bg:remote?"black":S.at,who:[[k,pp(k).mood]]});
+
+function sayOpen(k,o){
+  if(!P[k])return;
+  const v=visit(k),q=P[k],p=pp(k),left=sayLeft(k),remote=sayRemote(k,o);v.remote=remote;
+  const hist=v.hist.slice(-4).map(h=>`<p class="say${h.r==="me"?" me":""}"><b>${h.r==="me"?"You":esc(q.n)}</b> ${esc(h.t)}</p>`).join("");
+  const ch=[];
+  let x=hist;
+  if(left>0&&sayOn()){
+    x+=`<label class="sayl" for="say">${remote?"On the phone with ":"Say something to "}${esc(q.n)}</label>`+
+      `<input id="say" class="sayin" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-describedby="say-note">`+
+      `<p class="fine" id="say-note">An AI model reads what you type and writes ${esc(q.n)}'s reply. Keep it in the story; leave out anything personal.</p>`;
+    // Say it waits for words: a tap with nothing typed would only redraw this.
+    ch.push(["Say it",()=>saySend(k),true]);
+  }else x+=`<p class="cap">${esc(q.n)} has said enough for now.</p>`;
+  ch.push(["Leave it there",()=>sayBye(k)],["Back to written choices",()=>sayBack(k)]);
+  modal(q.n,x,ch,0,sayPanel(k,remote));
+}
+// Typing turns Say it on; Enter sends.
+root.addEventListener("input",e=>{
+  if(!e.target||e.target.id!=="say"||!modal.ch[0]||modal.ch[0][0]!=="Say it")return;
+  const on=!!e.target.value.trim();modal.ch[0][2]=!on;
+  const b=$("sheet")&&$("sheet").querySelector('[data-ch="0"]');if(b)b.disabled=!on;
+});
+root.addEventListener("keydown",e=>{
+  if(!e.target||e.target.id!=="say"||e.key!=="Enter")return;
+  e.preventDefault();e.stopPropagation();
+  const b=$("sheet")&&$("sheet").querySelector('[data-ch="0"]');if(b&&!b.disabled)b.click();
+});
+
+// The body: short fields only, as tour-talk.mts reads them.
+function sayBody(k,t,remote){
+  const q=P[k],p=pp(k),v=visit(k),love=typeof romOk==="function"&&romOk(k);
+  const place=(L[S.at]&&L[S.at].n)||S.at||"";
+  const b={c:q.c,who:k,say:t,at:(place.length<=12?place:S.at||"").slice(0,12),hour:hourNow(),day:Math.max(1,S.dn-dnOf((legs()[0]||{}).from||"2026-11-01")+1),
+    mood:p.mood,stage:stage(k),know:p.know|0,bond:Math.round(p.b),trust:Math.round(p.t),wo:Math.round(p.wo||0),
+    mem:arr(p.mem).slice(0,4).map(m=>String(m).slice(0,90)),hist:v.hist.slice(-6).map(h=>({r:h.r,t:h.t.slice(0,240)})),remote};
+  const c=q.cast?castOfK(k):null;if(c)b.cast=c;
+  // Romance goes only with someone who can be romanced; for the young and the shielded nothing of it is sent.
+  if(love){const tell=typeof sparkTell==="function"?sparkTell(k):"";
+    b.state=p.st|0;b.spark=tell==="Cooling"?"cooling":String([80,60,40,20].find(n=>(p.sp||0)>=n)||0);b.jl=Math.round(p.jl||0)}
+  return b;
+}
+function saySend(k){
+  const el=$("say"),t=(el?el.value:"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,200),v=visit(k),q=P[k],remote=!!v.remote;
+  if(!t||sayLeft(k)<=0||!sayOn())return sayOpen(k,{remote});
+  const my=++SAY.seq,ctl=typeof AbortController==="function"?new AbortController():null,to=setTimeout(()=>ctl&&ctl.abort(),SAY.wait);
+  modal(q.n,`<p class="say me"><b>You</b> ${esc(t)}</p><p class="cap" role="status">${esc(q.n)} thinks about that.</p>`,
+    [["Never mind",()=>{SAY.seq++;clearTimeout(to);ctl&&ctl.abort();sayOpen(k,{remote})}]],0,sayPanel(k,remote));
+  let st=0;
+  fetch(SAY.url,{method:"POST",headers:{"content-type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify(sayBody(k,t,remote))})
+    .then(r=>{st=r.status;if(!r.ok)throw st;return r.json()})
+    .then(o=>{clearTimeout(to);if(my===SAY.seq)sayLand(k,t,o)})
+    .catch(()=>{clearTimeout(to);if(my!==SAY.seq)return;
+      if(st===403||st===404||st===405||st===503)SAY.off=1;else if(st===429)SAY.until=SAY.now()+60000;
+      sayFail(k,st)});
+}
+// The reply lands: shown escaped, its numbers clamped (−3 to 3 a line, ±6 a day per person), applied through FX.
+function sayLand(k,t,o){
+  const q=P[k],v=visit(k),say=String(o&&o.say||"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,420);
+  if(!say||S.over)return sayFail(k,0);
+  if(o.crisis){HOOK.shut();modal("A moment out of the game",`<p>${esc(say)}</p>`,[["Back to the game",()=>sayOpen(k,{remote:v.remote})]]);return}
+  const d=said(),dk=saidK(k);d.n++;dk.n++;v.n++;
+  const lim=(x,sum)=>cl(cl(Math.round(+x)||0,-3,3),-SAY.cap-sum,SAY.cap-sum),gb=lim(o.bond,dk.b),gt=lim(o.trust,dk.t);
+  dk.b+=gb;dk.t+=gt;
+  const fx={};if(gb)fx.b=gb;if(gt)fx.t=gt;
+  if(["up","flat","down","cold"].includes(o.mood))fx.mood=o.mood;
+  const note=String(o.note||"").replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,90);if(note)fx.mem=note;
+  const a=snap();
+  fxDo(k,fx);
+  if(v.hist.length===0)xp("charm");
+  v.hist.push({r:"me",t},{r:"them",t:say});v.hist=v.hist.slice(-8);
+  log(q.n+": "+say);blog(q.n+": "+say);
+  HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(deltas(a,snap()));
+}
+function sayFail(k,st){
+  const v=visit(k);HOOK.shut();
+  const why=st===429?"Too many lines too fast. Give it a minute.":SAY.off?"Live dialogue is switched off right now.":"Live dialogue is unavailable right now.";
+  modal(P[k].n,`<p class="cap" role="status">${esc(why)} You can keep talking with the written choices.</p>`,
+    [["Back to written choices",()=>sayBack(k)],["Leave it there",()=>sayBye(k)]],0,sayPanel(k,!!v.remote));
+}
+// Back to the menu, the conversation goes on. Leaving after live lines spends the slot, as a chat does; leaving before
+// saying anything does not.
+function sayBack(k){
+  const v=visit(k),m=talkMenu(k).map(c=>c[0]==="Leave"&&v.n?["Leave",()=>sayBye(k)]:c);
+  modal(P[k].n,"",m,0,{bg:v.remote?"black":S.at,who:[[k,pp(k).mood]]});
+}
+function sayBye(k){const v=visit(k);if(v.n&&!v.spent){v.spent=1;afterScene(1)}}
+
+if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,said,visit,sayLeft});
+// ---------- the cloud backup ----------
+// Joined into tour.js at //@cloud (docs/tour/tech.md 1.3, 1.6, §7 K8). A copy of the season on this site's server, through
+// /api/tour-life (netlify/server/index.ts): the save tour1 and the pro racing's keys (holeshot.pro.*), nothing else. There
+// is no account and no code to type: the server gives this browser a random id in an HttpOnly cookie (__Host-tour) on the
+// first GET, and the copy belongs to that id. It brings a season back on this browser after its site data is lost, and it
+// is never read by anyone else.
+//
+// Revisions: every PUT names the revision it was built on, and the server refuses a stale one with 409. The rule here:
+//  - at start, if the server holds a season and this browser has none (no tour1, or one that never started), the server's is
+//    put back and the page reloads;
+//  - if the server holds a later revision than the one this browser last saw, or a PUT comes back 409, another copy of the
+//    game saved since. Backing up stops and You asks which to keep: the saved copy (put back, reload) or this one (sent over
+//    the saved one with the revision just read);
+//  - otherwise a PUT goes up whenever the save has changed: every 30 s while playing, and when the page is hidden.
+// Offline it waits; a 403, 404 or 405 (no such route here) stops it for the session. Nothing is asked before the 18+
+// answer, and the switch on You (tour.cloud = "0") turns it off.
+const CLOUD={url:"/api/tour-life",rk:"tour.cloud.rev",rev:null,last:"",busy:0,stop:0,st:"",at:0,remote:null,iv:0,
+  reload:()=>window.__tourReload?window.__tourReload():location.reload(),every:30000,max:590000};
+const cloudOn=()=>load("tour.cloud")!=="0";
+const cloudKey=k=>k===KEY||/^holeshot\.pro\.[\w.]+$/.test(k);
+function cloudSnap(){const o={};try{for(const k of Object.keys(localStorage).filter(cloudKey).sort())o[k]=localStorage.getItem(k)}catch(e){}return o}
+const madeOf=x=>{try{const o=JSON.parse(x);return !!(o&&o.made)}catch(e){return false}};
+const cloudOk=()=>cloudOn()&&adult()&&!CLOUD.stop&&typeof fetch==="function"&&globalThis.navigator?.onLine!==false;
+const timeout=ms=>typeof AbortSignal!=="undefined"&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
+
+// Reads the server's copy. Returns false when the cloud cannot be used now.
+async function cloudGet(){
+  const r=await fetch(CLOUD.url,{cache:"no-store",credentials:"same-origin",signal:timeout(4000)});
+  if(r.status===403||r.status===404||r.status===405){CLOUD.stop=1;CLOUD.st="off";return null}
+  if(!r.ok)throw r.status;
+  const o=await r.json();
+  if(!o||!Number.isSafeInteger(o.revision))throw 0;
+  return o;
+}
+async function cloudConnect(){
+  const o=await cloudGet();if(!o)return false;
+  const mine=Number(load(CLOUD.rk)||0),snap=o.snapshot&&typeof o.snapshot==="object"?o.snapshot:null;
+  if(snap&&typeof snap[KEY]==="string"&&o.revision>mine){
+    const here=load(KEY),started=madeOf(here)||!!(S&&S.made);
+    if(!started&&madeOf(snap[KEY])){cloudPut(snap,o.revision);CLOUD.st="restored";CLOUD.reload();return false}
+    if(started&&here!==snap[KEY]){CLOUD.remote={rev:o.revision,snap};CLOUD.stop=1;CLOUD.st="conflict";return false}
+  }
+  CLOUD.rev=o.revision;store(CLOUD.rk,String(o.revision));
+  return true;
+}
+// Puts a saved copy back in place of this browser's.
+function cloudPut(snap,rev){
+  try{for(const k of Object.keys(localStorage).filter(cloudKey))localStorage.removeItem(k)}catch(e){}
+  for(const [k,v] of Object.entries(snap))if(cloudKey(k)&&typeof v==="string")store(k,v);
+  store(CLOUD.rk,String(rev));CLOUD.last="";
+}
+async function cloudFlush(){
+  if(CLOUD.busy||!cloudOk())return;
+  CLOUD.busy=1;
+  try{
+    if(CLOUD.rev==null&&!await cloudConnect())return;
+    const data=cloudSnap(),txt=JSON.stringify(data);
+    if(!data[KEY]||!madeOf(data[KEY])||txt===CLOUD.last)return;
+    if(txt.length>CLOUD.max){CLOUD.st="big";return}
+    const r=await fetch(CLOUD.url,{method:"PUT",credentials:"same-origin",headers:{"content-type":"application/json"},
+      body:JSON.stringify({revision:CLOUD.rev,snapshot:data}),signal:timeout(8000)});
+    if(r.status===409){CLOUD.rev=null;const o=await cloudGet().catch(()=>null);
+      if(o&&o.snapshot)CLOUD.remote={rev:o.revision,snap:o.snapshot};CLOUD.stop=1;CLOUD.st="conflict";return}
+    if(r.status===413){CLOUD.st="big";return}
+    if(r.status===403||r.status===404||r.status===405){CLOUD.stop=1;CLOUD.st="off";return}
+    if(!r.ok)throw r.status;
+    const o=await r.json();if(!Number.isSafeInteger(o&&o.revision))throw 0;
+    CLOUD.rev=o.revision;store(CLOUD.rk,String(o.revision));CLOUD.last=txt;CLOUD.st="saved";CLOUD.at=Date.now();
+  }catch(e){CLOUD.st=CLOUD.st==="conflict"?"conflict":"wait"}
+  finally{CLOUD.busy=0}
+}
+function cloudStart(){
+  if(!cloudOk()||CLOUD.iv)return;
+  cloudFlush().then(()=>{if(!CLOUD.stop&&!CLOUD.iv&&typeof setInterval==="function")CLOUD.iv=setInterval(()=>{if(!document.hidden)cloudFlush()},CLOUD.every)});
+}
+// The two answers to a conflict.
+function cloudUseSaved(){const x=CLOUD.remote;if(!x)return;cloudPut(x.snap,x.rev);CLOUD.remote=null;CLOUD.reload()}
+function cloudKeepMine(){const x=CLOUD.remote;CLOUD.rev=x?x.rev:null;CLOUD.remote=null;CLOUD.stop=0;CLOUD.st="";CLOUD.last="";
+  if(x)store(CLOUD.rk,String(x.rev));cloudStart();cloudFlush()}
+
+// The card on You: the switch, how it stands, and the conflict's two answers.
+function cloudCard(){
+  const on=cloudOn(),x=CLOUD.remote,day=s=>{try{const o=JSON.parse(s);return "day "+(o.dn-dnOf((legs()[0]||{}).from||"2026-11-01")+1)}catch(e){return "a season"}};
+  const st=!on?"Off":!adult()?"":CLOUD.st==="saved"?"Saved "+new Date(CLOUD.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})
+    :CLOUD.st==="conflict"?"Another copy saved since":CLOUD.st==="off"?"Not on this site":CLOUD.st==="big"?"Too big to send"
+    :globalThis.navigator?.onLine===false?"Offline: waits":CLOUD.st==="wait"?"Will try again":"On";
+  let h=`<div class="card cloud"><p class="eyebrow">Cloud backup</p><div class="kv"><span>${esc(st)}</span>`+
+    `<button type="button" class="mini" data-cloud="sw" aria-pressed="${on}">${on?"On":"Off"}</button></div>`;
+  if(on&&x)h+=`<p class="fine">This browser's season is at ${esc(day(load(KEY)))}; the saved copy is at ${esc(day(x.snap[KEY]))}. Keep one; the other is gone.</p>`+
+    `<div class="seg two"><button type="button" data-cloud="saved">Use the saved copy</button><button type="button" data-cloud="mine">Keep this one</button></div>`;
+  h+=`<p class="fine">Keeps this season and your racing on this site's server, tied to this browser by a cookie. Nothing else is sent.</p></div>`;
+  return h;
+}
+// You is ui.js's (K4); the card goes in before its Free play button.
+{const you0=youView;youView=()=>{const h=you0(),c=cloudCard(),i=h.indexOf('<button type="button" class="go" data-free');return i<0?h+c:h.slice(0,i)+c+h.slice(i)}}
+root.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="adult"){setTimeout(cloudStart,0);return}
+  const c=t.dataset.cloud;if(!c||HOOK.isOpen())return;
+  if(c==="sw"){store("tour.cloud",cloudOn()?"0":"1");if(cloudOn()){CLOUD.stop=0;cloudStart()}else{clearInterval(CLOUD.iv);CLOUD.iv=0}render();return}
+  if(c==="saved")return modal("Use the saved copy",`<p>This browser's season is replaced by the saved one, and the page reloads.</p>`,[["Use it",cloudUseSaved],["Not now",0]]);
+  if(c==="mine")return modal("Keep this one",`<p>The saved copy is replaced by this browser's season.</p>`,[["Keep this one",()=>{cloudKeepMine();setTimeout(render,0)}],["Not now",0]]);
+});
+if(typeof document!=="undefined"){
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)cloudFlush()});
+  window.addEventListener("pagehide",()=>cloudFlush());
+  window.addEventListener("online",()=>cloudStart());
+}
+cloudStart();
+
+if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{CLOUD,cloudFlush,cloudConnect,cloudStart,cloudSnap,cloudCard,cloudUseSaved,cloudKeepMine});
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,

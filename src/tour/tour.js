@@ -313,8 +313,8 @@ const CITY=window.CITY={
 //@create
 //@open
 //@epi
-//@talk (K8)
-//@cloud (K8)
+//@talk
+//@cloud
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.
 if(window.__tourTest)CITY.t={get S(){return S},set S(v){S=v},T:()=>T,P,LN,PK,BEAT,WHEN,FX,EV,HOOK,SEAM,DAY_HOOKS,SLOT_HOOKS,

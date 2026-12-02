@@ -624,6 +624,11 @@ button:disabled{opacity:.45;cursor:default}
  .cpic .layer,.cpic .layer.in,.scene .layer,.scene .layer.in,.ringf>i,.pin.wait .dot{animation:none}
  .toast,.toast.intro{animation:none}
 }
+/* live lines (talk.js): the line typed, over the card panel; 16px so iOS does not zoom */
+.sayl{display:block;margin:10px 0 4px;color:var(--mute);font:700 13px Archivo,sans-serif}
+.sayin{display:block;width:100%;height:48px;margin:0;padding:0 12px;border:1px solid #ffffff2a;border-radius:12px;background:#ffffff0c;color:var(--ink);font:400 16px Archivo,sans-serif;box-sizing:border-box}
+.sayin:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.words.over .say+.say{margin-top:6px}
 </style>
 <div class="app" id="app">
   <section class="scr" id="home" hidden>
