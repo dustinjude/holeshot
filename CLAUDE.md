@@ -298,6 +298,13 @@ These are free play, and what the city's race weekends, open race and drag runs 
   results show Start and the place into turn 1. Items, crates, drag and runs keep the 3 s band and the .1 s launch.
   `__hs.auto()` launches a ski still waiting on the line. The window, the jump hold and `RIV_REACT` are guesses until
   Dustin has done starts on his phone.
+- Sound (shell.js, "sound"): the engine is two oscillators at the craft's firing rate (`CYL`: the Sea-Doos are threes, the
+  others fours) through a soft clipper, a resonant low-pass and a compressor, shaped for a phone speaker, which plays almost
+  nothing under 300 Hz; it flares in the air (`AIR_REV`). `hit()` plays every one-shot from a stored second of noise:
+  `splash` (a landing, sized by `pl.land`), `bonk` (a buoy or bank, once per hit) and `rub` (another ski, from its side);
+  `knocks` decides which. `CUE_G` lifts every note (`blip`) over the louder engine and `sirenVol` in run.js keeps the siren
+  above it. The levels (`ENG_G`, `ENG_THR`, `WATER_G`, `SPLASH_G`, `BONK_G`, `RUB_G`, `SIREN_FAR`, `SIREN_UP`) come from offline
+  renders through a model of a phone speaker and have not been heard on a phone.
 - Jet Around Cayman (`cayman`): after the real endurance race once round Grand Cayman (Easter Monday, from Seven
   Mile Public Beach, heading north, so clockwise). One lap of a freehand island (`island` outline filled with land in
   `buildCourse`), not to scale: about 2:40 a lap. Rough-water zones off the north coast, East End and Pedro; named
