@@ -4,6 +4,11 @@
 // sees and hears, and what the city is told. HX.run is what the city asked for:
 // {type:'drop' or 'chase', name, site, rev, laps, cops, level (their parts, 0 to 3), pace}.
 let runSeen={hits:0,near:0,warn:0,sir:0,hi:false};
+// How loud the siren is with the nearest patrol ski d units away: SIREN_FAR at 520, the edge of hearing it, rising to
+// SIREN_FAR+SIREN_UP alongside. It tells the player how close the law is, so it has to stay plainly above the engine: these are
+// about five times the levels it had against the old, quieter engine (.02 and .07), on top of what blip() adds to every note.
+const SIREN_FAR=.13, SIREN_UP=.3;
+function sirenVol(d){return SIREN_FAR+SIREN_UP*(1-d/520);}
 function runBegin(){runSeen={hits:0,near:0,warn:0,sir:0,hi:false};}
 // One step of a run, after the sim has moved. True once it is over.
 function runTick(dt){
@@ -16,7 +21,7 @@ function runTick(dt){
   runSeen.warn=w;
   // a two-tone siren, louder the closer the nearest patrol ski is
   runSeen.sir-=dt;
-  if(R.dist<520&&runSeen.sir<=0){runSeen.sir=.36; runSeen.hi=!runSeen.hi; blip(runSeen.hi?740:560,.3,'triangle',.02+.07*(1-R.dist/520));}
+  if(R.dist<520&&runSeen.sir<=0){runSeen.sir=.36; runSeen.hi=!runSeen.hi; blip(runSeen.hi?740:560,.3,'triangle',sirenVol(R.dist));}
   if(R.bust>=100){runFinish('bust'); return true;}
   if(q.type==='chase'&&R.clear>=6){runFinish('lost'); return true;}
   return false;
