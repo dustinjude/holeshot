@@ -30,6 +30,8 @@ checked and what you couldn't check.
 - `npm run test:photo`: plays the city with photographs in headless Chrome against a stand-in server with placeholder
   pictures: which picture each place, hour and mood shows, the fallbacks, the Photos/Drawn switch, the offline cache.
 - `node tools/chase.mjs [site]`: runs from the law in Node, for tuning the `CHASE_` constants in core.js.
+- `node tools/auto.mjs`: plays city seasons over real sim races to measure Auto difficulty (`AUTO_AIM` in shell.js): wins,
+  blowouts and where the pace settles, against the rule it replaced. `--table tests/scratch/auto-table.json` keeps the slow part.
 - `npm run model -- <file.glb> <name>`: shrink a 3D model into `models/<name>/` (see Models).
 
 ## Layout
@@ -286,7 +288,8 @@ The city's places and people are photographs where one exists, and the drawings 
 
 These are free play, and what the city's race weekends, open race and drag runs are built on.
 
-- Race: one race, 10 riders, 3 laps (4 at Sundown Stadium, 1 at Jet Around Cayman), on any course in either direction.
+- Race: one race, 10 riders, 3 laps (4 at Sundown Stadium, 1 at Jet Around Cayman), on any course, forward. Reverse is used
+  only by the tour and the city's night runs: on some courses (Sundown Stadium, Red Rock) the reverse grid sits on a corner.
 - The start (shell.js, "the start", state in `ST`): in a race or a tour, and so in the city's open races and weekends, the
   band drops at a random moment 0.8 to 2.0 s after the 1 card (`BAND_WIN`, never later than 3.8 s from Start, because tests
   use `run(4)`), and the ski goes on the first fresh tap or up arrow. A tap after the 1 card is a jump (held `START_JUMP`
@@ -295,21 +298,44 @@ These are free play, and what the city's race weekends, open race and drag runs 
   results show Start and the place into turn 1. Items, crates, drag and runs keep the 3 s band and the .1 s launch.
   `__hs.auto()` launches a ski still waiting on the line. The window, the jump hold and `RIV_REACT` are guesses until
   Dustin has done starts on his phone.
+- Sound (shell.js, "sound"): the engine is two oscillators at the craft's firing rate (`CYL`: the Sea-Doos are threes, the
+  others fours) through a soft clipper, a resonant low-pass and a compressor, shaped for a phone speaker, which plays almost
+  nothing under 300 Hz; it flares in the air (`AIR_REV`). `hit()` plays every one-shot from a stored second of noise:
+  `splash` (a landing, sized by `pl.land`), `bonk` (a buoy or bank, once per hit) and `rub` (another ski, from its side);
+  `knocks` decides which. `CUE_G` lifts every note (`blip`) over the louder engine and `sirenVol` in run.js keeps the siren
+  above it. The levels (`ENG_G`, `ENG_THR`, `WATER_G`, `SPLASH_G`, `BONK_G`, `RUB_G`, `SIREN_FAR`, `SIREN_UP`) come from offline
+  renders through a model of a phone speaker and have not been heard on a phone.
 - Jet Around Cayman (`cayman`): after the real endurance race once round Grand Cayman (Easter Monday, from Seven
   Mile Public Beach, heading north, so clockwise). One lap of a freehand island (`island` outline filled with land in
   `buildCourse`), not to scale: about 2:40 a lap. Rough-water zones off the north coast, East End and Pedro; named
   checkpoints (`cps`) are called out with the time. The real event has a fuel stop and checkpoints with GPS; neither the
   route map nor the distance is published, so the shape is a guess from race reports.
-- Tour: 9 race weekends ending at Lake Havasu (`TOUR`), with Jet Around Cayman as round 2. Each weekend is two motos on one course; moto 2 lines up in
+- Tour: 9 race weekends ending at Lake Havasu (`TOUR`), with Jet Around Cayman as round 2. Riverfront (round 4) and Glacier
+  Lake (round 6) run in reverse, anticlockwise, with the start line moved (`start` in `SITES`, applied in `buildCourse`) so
+  each has a real run to its first turn. Each weekend is two motos on one course; moto 2 lines up in
   moto 1's finishing order. Moto points (`PTS` 25-20-16-13-11-9-7-5-3-1) add up to the weekend overall, a tie going
   to the better moto 2. The weekend overall pays series points on the same scale. Award ceremony after each weekend
   and a championship ceremony at the end. Saved as `tour13`.
+- The grid (`gridOrder` in shell.js): a race, an item race and every moto 1 (and so the city's open races) draw the rivals'
+  slots; the player keeps the front-row slot they always had. A tour's draw is seeded (`tour.seed`, the round), so a
+  restarted moto lines up the same; a race draws once per start (`gridO`), not at every reset behind the setup plate.
+  Chases, drag and crates pass no order and core.js, the sim and the chase are untouched. Series ties go on countback
+  (`tourOrder`, `tour.fin`: most weekend wins, then 2nds and so on), then the latest weekend; roster order only before
+  any weekend. Saves from before countback have no `fin` and go straight to the latest weekend; `tour13` was not bumped.
+  Even drawn, the title tends to go to the same rival, from the placeholder crafts and lane preferences: ask Dustin.
 - Drag: reaction-time ladder (quarterfinal, semifinal, final) on a Christmas tree, then tapping trim lights during
   the run. Drag parts in the garage. The rival gets the same machine apart from drag parts.
 - Items and Crates: arcade modes in the spirit of Crash Team Racing and Crash Warped, with all-original art and
   no characters from those games.
-- Garage: parts, setup, wear and cash, informed by deanstrong.cc. Classes Stock, Limited, Open.
+- Garage: parts, setup, wear and cash, informed by deanstrong.cc. Classes Stock, Limited, Open. Setup (`TUNE`) is
+  meant to depend on the water: launch pitch pays on the hairpin courses, top-speed pitch on the open ones, and rough-water
+  trim, which also settles the player's hops and landings (`CALM` in core.js), pays in a chop and costs on flat water. Only
+  the player's ski carries a setup (on the drag strip the rival gets the same one), so the rivals and patrols on a course,
+  `tools/sim.mjs` and `tools/chase.mjs` are not touched by it.
 - Difficulty is a pace from 0 to 1; Easy, Medium, Hard and Pro sit on it. Pro is the default and is meant to be hard.
+  Auto, which the city always races on, moves after every race by the gap to the winner in seconds (`autoAdjust`), aiming for
+  `AUTO_AIM` (1.2 s) behind on average, with half steps above Hard. In the model of tools/auto.mjs it wins about half its races
+  and halves the 8 s defeats of the old place-based rule; the number is a guess until Dustin has raced on it.
 
 ## Racers
 
@@ -329,7 +355,7 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   the model. The player's ski paints at 1024 px, rivals at 512, one job at a time through `g3Work`. The heavy work
   (`skinPrep`, `skinPaint`, `skinRecolour`) runs in a Web Worker built from those same functions (`SKIN_SRC`,
   `skinCall`), so they must stay self-contained: no `mk`, `T3`, `G` or DOM inside them. Without workers it runs inline.
-  The frame-rate governor in `frame()` doesn't sample while `G.skinBusy`, so painting can't lower the saved quality.
+  The quality governor (`govern`, called from `frame()`) doesn't sample while `G.skinBusy`, so painting can't lower the saved quality.
 - `MODELS` (fused ski-and-rider models, no skeleton, rider can't move) is empty now. `models/vanjae-116/` (his real
   #116 ski) and `models/green-black/` are kept and still ship; `{0:'models/vanjae-116/',2:'models/green-black/'}`
   brings them back.
@@ -342,6 +368,15 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   chosen on Dec 1 2026 as the player's ski in Plate One, keeping its own look with the player's number on the plates (still
   repaintable). The made-up brand names, the 77 and their raised letters were taken out of the paint and normal map, and the
   stray skin Meshy put on it was removed. 10,346 triangles, 1.9 MB. Nothing loads it yet.
+- Dustin's models of Dec 2 2026 (he left their use to Claude): the blonde racer is Camille Roux's woman casting in Plate One
+  (`models-source/people/camille.glb`, face references in `src/tour/refs/`; her suit has a motorcycle maker's name, a gear
+  maker's mark and 911 printed on it, so only her face is used). The other three women are
+  new Miami people being written for the story (brief: docs/tour/briefs/new3.md): Sunny Vandeleur the VIP host, Jali Ramdeen
+  the DJ and Dalia Serrano the physiotherapist (`models-source/people/sunny.glb`, `jali.glb`, `dalia.glb`, face references in
+  `src/tour/refs/`). `models-source/ski-50.glb` is an orange, black
+  and blue ski numbered 50 with a hull maker's name printed on it: nothing loads it, and the printed names must come off first,
+  as they did for the Miami ski. A gold trophy with a blue globe (535,000 triangles, 46 MB) is kept only in his Drive folder
+  until it is cut down; it is meant for the championship ceremony.
 - Budget per ski with rider: 40,000 triangles or fewer, 1024 px textures, about 2 MB after `npm run model`.
 - Why `model.json` plus JPEGs instead of `.glb`: the old claude.ai host wouldn't serve `.glb`. Any normal host would,
   but the folder form works everywhere, so it stays.
@@ -372,9 +407,15 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
   while someone else is serving that folder. For more, build with `node build.mjs --test`, which exposes `window.__hs`
   (`state()`, `auto()`, `run(seconds)`).
 - Headless Chrome renders with software WebGL. Its frame rate says nothing about a phone, and the auto quality
-  drops to its lowest there. For performance, ask Dustin for a screen recording from his phone. His last one held
+  drops there. For performance, ask Dustin for a screen recording from his phone. His last one held
   60 frames a second, the most a screen recording captures, at the old 2x pixel cap; the 3x top level
-  (`QUAL` 3, saved as `o17.q`) is not yet confirmed on his phone.
+  (`QUAL` 3) is not yet confirmed on his phone. The Picture row (More, Pause) shows the pixel density the race is drawn at.
+- The quality governor (`govern` in shell.js) treats each step down as a trial: it keeps the step only if the median of 60
+  frame intervals after it is at least 10% faster than before (`Q_N`, `Q_GAIN`), and otherwise goes back up and tries no
+  step down for 60 s (`Q_HOLD`), since the limit is then a frame cap (iOS Low Power Mode, heat) or the processor, not pixels.
+  It never steps up on its own. A step skips levels that draw at the same density on that screen (`qNext`: on a 2x screen
+  levels 3 and 2 are both 2x, so it goes from 3 to 1), and on a 1x screen in 3D there is no step. A kept level is saved as `level,day` (`o18.q` in 3D, `o18.q2` on the flat view) and used
+  only on that day, so each device settles again once a day. Picture: Sharp (`o8.pic`) pins the top level.
 - Check phone sizes: 440x956 at 3x (his phone) and 390x780. Nothing may scroll sideways.
 - For screenshots of the city with its real fonts in a sandbox without Google Fonts, `tests/scratch/` (git-ignored) has
   scripts that serve Bungee and Archivo from local copies.
@@ -393,9 +434,10 @@ Chris Macclugage #46, Dustin Charrier #40. Deven, Tory, Andre and GJ have placeh
 ## Conventions
 
 - Saved data goes through `store`/`load` (try/catch around localStorage). When a saved shape changes, change its key
-  (`tour12` to `tour13`, `o9.q` to `o17.q`) rather than migrating.
+  (`tour12` to `tour13`, `o17.q` to `o18.q`) rather than migrating.
 - Speeds are game units; `MPH` converts for display. Top speeds were brought down 5% earlier because 91 mph looked
-  unrealistic: keep them believable.
+  unrealistic: keep them believable. Dustin's number (Dec 2 2026): Stock class skis go up to 85 mph. The game reads 77 to 82 for a
+  full Stock-class build flat out and 83 to 88 at full flow, so the readout was left alone (docs/race-audit/P16.md).
 - Built skis, riders and liveries are original designs. Real liveries come only from models Dustin supplies.
 - Write comments as plain sentences about what the code does and why.
 

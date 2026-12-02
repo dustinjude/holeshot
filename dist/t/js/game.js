@@ -1,6 +1,6 @@
 (()=>{'use strict';
 //<core>
-// Course units: 260 units a second is a flat-out 84 mph.
+// Course units: 260 units a second (VMAX) reads 79.8 mph, the Sea-Doo 325 flat out with no parts on it.
 const DS=16, VMAX=260, MPH=79.8/VMAX, TAU=6.283185307, FRONT=10, BACK=6;
 const A0=150, TURN_MAX=1.6, GRIP=360, KLAT=12, ALIGN=1.4, IDLE=14, BRAKE=60, BRAKE_A=90, TRAIL_DT=.07, TRAIL_LIFE=2.4;
 // How far outside a turn buoy's centre a rival aims (see aiDrive). It binds where the buoy stands inside the lane or close
@@ -107,10 +107,17 @@ const PARTS=[
   {name:'Intake grate',note:'Keeps the pump fed in rough water',fx:[0,0,1,0,4],cost:[400,900,1700]},
   {name:'Handling kit',note:'Sponsons, ride plate and bars',fx:[0,0,0,2.5,2],cost:[600,1400,2600]}];
 // Setup costs nothing and every setting is a trade. Five positions, -2 to 2; fx is what one step toward the right-hand end does.
+// The right setup depends on the water: the launch end of the pitch pays on the hairpin courses and the top-speed end on the
+// open ones; trim toward rough water pays in a chop and costs on flat water.
 const TUNE=[
-  {name:'Impeller pitch',lo:'Launch',hi:'Top speed',fx:[.6,-1,-2.5,0,0]},
+  {name:'Impeller pitch',lo:'Launch',hi:'Top speed',fx:[.4,-2.5,-4,0,0]},
   {name:'Sponson depth',lo:'Top speed',hi:'Turning',fx:[-.4,0,0,1.6,0]},
-  {name:'Trim',lo:'Top speed',hi:'Rough water',fx:[-.4,0,0,0,3.5]}];
+  {name:'Trim',lo:'Top speed',hi:'Rough water',fx:[-.3,0,0,0,6]}];
+// Trim toward rough water also settles the hull. Each step toward that end raises what it takes for a wave top to throw the
+// ski off the water by CALM, and softens the speed lost on landing by the square of that; each step toward top speed does the
+// opposite. Only the player's ski has a setup, so rivals and patrols keep calm 1 and ride as before. CALM is a dial: .015
+// splits the courses about evenly between the two ends, .025 or more makes rough trim win on most of them.
+const CALM=.015;
 const WEAR=['Engine','Supercharger','Pump'], BARE=.95;
 // what a build is worth: a ski with no parts is a little down on today's race pace, a full one well up on it
 function garageMod(levels,setup,wear){
@@ -122,9 +129,9 @@ function garageMod(levels,setup,wear){
     const d=c=>c<60?(60-c)/60*.06:0;
     m[0]*=1-d(wear[0]); m[1]*=1-d(wear[1]); m[2]*=1-1.5*d(wear[2]); m[4]*=1-d(wear[2]);
   }
-  return {top:m[0],acc:m[1],launch:m[2],turn:m[3],stab:m[4]};
+  return {top:m[0],acc:m[1],launch:m[2],turn:m[3],stab:m[4],calm:1+CALM*(setup?setup[2]||0:0)};
 }
-const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1};
+const NOMOD={top:1,acc:1,launch:1,turn:1,stab:1,calm:1};
 
 // Rival pace runs from 0 to 1. The named levels are points on that scale; Auto moves along it after every race.
 const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.78},{name:'Pro',pace:1}];
@@ -197,7 +204,10 @@ const SITES=[
      [2220,1250],[2420,1600,.9],[2180,1950,.9],[2360,2280],[2120,2540],[1720,2470],[1380,2250],[1040,2470],[760,2520]],
    land:[],zones:[],marks:[{t:'startboat',f:.012}]},
   // An alpine lake: granite islands under pines, a gap between two of them, and snow on the peaks all round. Wind chop off the glacier.
-  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,
+  // Run in reverse, the line moves 5% of a lap on, off the corner at the first control point, so the field runs about 260 m
+  // to the first corner that needs a lift (start, read by buildCourse). Forward keeps its line: no start point gives that
+  // lap a real first turn.
+  {id:'glacier',name:'Glacier Lake',sub:'Alpine lake under snowy peaks. Granite islands, a narrow gap between two of them, and an icy wind chop.',laps:3,chop:.6,swell:null,lane:130,isles:true,start:[0,.05],
    ctrl:[[700,3600],[680,2900],[760,2200],[1000,1600,.8],[860,1100,.8],[1100,560],[1700,400],[2200,700],[2350,1250],[2900,1450],[3300,1900],[3150,2500],[2600,2600,.85],[2200,2950,.85],[2500,3450],[2150,3950],[1500,4050],[1000,3900]],
    land:[[1650,1250,170,1],[1530,1420,110,0],[2700,2050,140,1],[1650,2750,190,1],[1480,2900,120,0],[1750,3350,130,1]],
    zones:[[3300,1900,320,.5]],marks:[{t:'startboat',f:.012}]},
@@ -207,7 +217,9 @@ const SITES=[
    land:[[1700,1300,180,1],[1550,1470,120,0],[2750,2450,170,1],[1600,3300,200,1],[1450,3480,130,0]],
    zones:[[3500,2200,300,.35]],marks:[{t:'huts',x:3050,y:3500},{t:'startboat',f:.012}],boats:[[.45,.6,1]]},
   // A city river loop: stone quays and parkland, a skyline on every side, and two steel bridges to run under.
-  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,
+  // In reverse the line moves 5.4% of a lap on, off the corner at the first control point, for about 210 m to the first
+  // corner that needs a lift. Forward stays where it is, because the city's runs on this river go forward.
+  {id:'river',name:'Riverfront',sub:'A city river loop between stone quays and parkland, under two steel bridges and a skyline.',laps:3,chop:.2,swell:null,lane:115,banks:true,start:[0,.054],
    ctrl:[[650,3300],[640,2600],[520,2000],[800,1450],[640,950],[1000,450],[1700,380],[2200,700],[2250,1250,.85],[2700,1550,.85],[3250,1400],[3550,1850],[3300,2400],[2750,2500],[2450,2950],[2700,3450],[2250,3900],[1500,3850],[1050,3650]],
    land:[],marks:[{t:'bridge',f:.36,steel:true},{t:'bridge',f:.83,steel:true}]},
   // After the real Jet Around Cayman: one lap of Grand Cayman, clockwise, from Seven Mile Public Beach heading north. Calm in
@@ -346,15 +358,28 @@ function buildCourse(site,rev){
     for(let y=y0;y<=y1;y+=90){wall(x0-60,y); wall(x1+60,y);}
     site.bowlBox=[x0,y0,x1,y1];
   }
+  // The start line can sit anywhere on the lap: a site's start:[forward, reverse] is a fraction of the lap from the first
+  // control point. The path and its turns are turned round so that index 0 is the line. This comes after all the land is
+  // placed, on the unturned path, so the scenery and the banks stay exactly where they were.
+  const so=((Math.round(((site.start&&site.start[rev?1:0])||0)*N)%N)+N)%N;
+  if(so){
+    const r=path.slice(so).concat(path.slice(0,so)); path.length=0; for(const p of r) path.push(p);
+    for(const t of turns) t.idx=(t.idx-so+N)%N;
+    turns.sort((a,b)=>a.idx-b.idx);                                     // gridUp finds the first buoy ahead of the grid by this order
+  }
   const marks=(site.marks||[]).map(m=>{
     if(m.f==null) return Object.assign({idx:-1,h:0,w:0},m);
-    const idx=((Math.round((rev?1-m.f:m.f)*N)%N)+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
+    // Bridges and arches keep their place on the water. So does the start boat, unless the line has moved: then it goes
+    // beside the new grid. (Left where it was, it would lie far down the lap; moved on a reverse course whose line has not
+    // moved, such as the lagoon's night runs, it would come within a few feet of an island.)
+    const idx=m.t==='startboat'&&so?Math.round(m.f*N)%N:((Math.round((rev?1-m.f:m.f)*N)-so)%N+N)%N, p=path[idx], o={t:m.t,idx,x:p.x,y:p.y,h:p.h,w:p.w,steel:!!m.steel};
     if(m.t==='bridge'||m.t==='arch') for(const sd of [-1,1]) land.push({x:p.x-p.ty*sd*(p.w+34),y:p.y+p.tx*sd*(p.w+34),r:20,top:0,obj:true});
     return o;
   });
   // checkpoints: the point on the course nearest each named place
   const cps=(site.cps||[]).map(c=>{let bi=0,bd=1e18; for(let j=0;j<N;j++){const d=(path[j].x-c[0])**2+(path[j].y-c[1])**2; if(d<bd){bd=d; bi=j;}} return {idx:bi,name:c[2]};});
   if(rev) cps.reverse();
+  if(so) cps.sort((a,b)=>a.idx-b.idx);                                  // they are met in lap order from the moved line
   return {path,N,L,turns,land,marks,cps,zones:site.zones||[]};
 }
 
@@ -386,7 +411,7 @@ function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
   return {name:r.name,full:r.full,num:r.num,craft:c.name,hull:r.hull,trim:r.trim,sh:c.sh,ri,me,ai:!me,
     x:p.x-p.ty*grid,y:p.y+p.tx*grid,h:p.h,vx:0,vy:0,v:0,steer:0,thr:0,brk:0,slip:0,rough:0,lean:0,rpm:1800,
     z:0,vz:0,hw:null,hv0:0,air:0,kick:0,land:0,crook:0,lands:0,soft:0,wakeR:0,wakeCd:0,hops:0,
-    top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,
+    top:VMAX*c.top*md.top*(me?1:lv.top),acc:c.acc*md.acc*(me?1:lv.top),launch:r.launch*md.launch,turn:c.turn*r.corner*md.turn*(me?1:lv.grip),stab:c.stab*r.chopR*md.stab,calm:md.calm||1,
     // room: how far the pack effect (band) may lift a rival's top end, so that on a straight it is never faster than the
     // player at full flow on the same machine. At Pro it is 0, and a rival behind catches up only by cornering harder.
     room:me?9:Math.max(0,(1+FLOW_TOP)/lv.top-1),
@@ -648,9 +673,10 @@ function stepSki(s,dt,env){
     if(s.z<=hw){landed=Math.max(0,hv-s.vz); s.z=hw; s.vz=hv; s.air=0; flying=false; s.soft=.3;}
   }else{
     // it leaves the water when a wake kicks it up, or when it is climbing and the water under it falls away faster than it can fall: off the top of a wave
+    // A hull trimmed for rough water (calm over 1) needs a little more of both to leave the water; one trimmed for top speed less.
     const kick=s.kick; s.kick=0;
     if(kick>KICK&&kick>hv){s.z=hw+kick*dt; s.vz=kick; s.air=dt; flying=true; s.hops++;}
-    else if(hv>HOP&&ha<-GRAV){s.z=hw; s.vz=hv; s.air=dt; flying=true; s.hops++;}
+    else if(hv>HOP*s.calm&&ha<-GRAV*s.calm){s.z=hw; s.vz=hv; s.air=dt; flying=true; s.hops++;}
     else{s.z=hw; s.vz=hv;}
   }
   if(s.soft>0) s.soft-=dt;
@@ -672,9 +698,10 @@ function stepSki(s,dt,env){
   }else fwd+=(vt-fwd)*(s.lim<1?.9:.15+.25*fwd/s.top)*dt;
   if(s.brk&&fwd>0&&!flying) fwd=Math.max(0,fwd-BRAKE_A*dt);
   // Coming down costs speed, and more of it if the bars are turned or the hull is crossed up when it lands: land straight.
+  // A hull trimmed for rough water lands softer, one trimmed for top speed harder.
   if(landed>0){
     s.crook=1.4*Math.abs(s.steer)+2*Math.abs(lat)/Math.max(60,sp); s.land=landed; s.lands++;
-    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook));
+    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook)/(s.calm*s.calm));
   }
   // Grip pulls the ski's track round to where it points, but only so hard. Past that it slides, and a slide scrubs speed.
   const cap=flying?0:GRIP*s.turn*(1-.25*r)*(.8+.2*s.thr)*(s.soft>0?.6:1)*dt;
@@ -1214,15 +1241,19 @@ const KEY='holeshot.';
 const RSTAT=[['launch','Launch',.9,1.16],['corner','Corners',.9,1.16],['chopR','Rough',.9,1.18]];
 const CSTAT=[['top','Speed',.94,1.06],['acc','Accel',.8,1.2],['turn','Turn',.8,1.2],['stab','Stable',.75,1.35]];
 // The tour is a season of race weekends, ending at Havasu. Each weekend is two motos on the same course: moto points add up to the
-// weekend overall, and the weekend overall pays series points on the same scale.
-const TOUR=[[6,false],[10,false],[2,false],[9,false],[3,false],[7,false],[4,false],[8,false],[0,false]], PTS=[25,20,16,13,11,9,7,5,3,1], MOTOS=TOUR.length*2;
+// weekend overall, and the weekend overall pays series points on the same scale. Riverfront (round 4) and Glacier Lake
+// (round 6) are run in reverse: forward, both give the field 800 m or more flat out before a corner that needs a lift, and
+// reversed (with the line moved, see start in SITES) they have a real first turn and go round anticlockwise.
+const TOUR=[[6,false],[10,false],[2,false],[9,true],[3,false],[7,true],[4,false],[8,false],[0,false]], PTS=[25,20,16,13,11,9,7,5,3,1], MOTOS=TOUR.length*2;
 const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0b0','#9be23c','#c98a3e'];
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
   ['aids','Rider aids',[['on','On'],['off','Off']]],
-  ['sound','Sound',[['off','Off'],['on','On']]]];
+  ['sound','Sound',[['off','Off'],['on','On']]],
+  ['pic','Picture',[['auto','Auto'],['sharp','Sharp']]]];
 // Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on'};
+// Picture on Auto lets the quality governor (govern) lower the resolution on a device that cannot keep up; Sharp keeps the top level.
+const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on',pic:'auto'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
 // The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
@@ -1238,7 +1269,7 @@ let tab='r', gmode='single', resAction=null, quitArm=false;
 // rivals: 'auto' follows the player's results along the pace scale; '0' to '3' pin it to a named level
 const RIV=['auto','0','1','2','3'];
 let riv='3', autoPace=.5, racePace=.5;
-let tour={round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:0,c:0};
+let tour=freshTour();
 let W=0,H=0,DPR=1,hudBottom=84,safeB=0;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
@@ -1249,10 +1280,17 @@ let splits=[],cpT=[],lastLap=0,rec=null,gapH=[];
 let stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
 let camX=0,camY=0,camA=0,zoom=.6,shake=0,gapT=0,tagA=null,tagB=null,idleS=0,revShown=-1,flowShown=-1,SK=1;
 let QUAL=2,slowT=0,ftAvg=.016,calmT=1,acc=0,padL=false,padR=false,bothT=0,lastSide=0;
+// The quality governor (govern) tries each step down as an experiment. It compares the median of Q_N frame intervals before the
+// step with the median of Q_N after it, and keeps the step only if frames came at least 10% faster (after <= Q_GAIN of before).
+// A step that did not help means the limit is a frame cap (iOS Low Power Mode, heat throttling) or the processor, not pixels, so
+// the level goes back up and no step down is tried for Q_HOLD seconds. qRing holds the recent intervals and qProbe the step on trial.
+const Q_N=60, Q_GAIN=.9, Q_HOLD=60;
+let qRing=[],qProbe=null,qHold=0;
 const V={ox:0,oy:0,c:1,s:0,rot:0};
 const keys={left:false,right:false,lift:false}, ptrs=new Map(), inp={steer:0,dig:true,brk:0};
 let stick=null;
-const snd={ac:null};
+// The race's sound. Besides the audio nodes, it keeps what knocks() needs between steps (see there).
+const snd={ac:null,bump:0,kt:0,touchT:-9,ramT:-9,ram:0};
 
 function store(k,v){try{localStorage.setItem(KEY+k,String(v));}catch(e){}}
 function load(k){try{return localStorage.getItem(KEY+k);}catch(e){return null;}}
@@ -1349,6 +1387,20 @@ function playerMod(){const b=build(myCraft()), cap=CLASSES[gar.cls].cap; const m
 function rivalMod(){const cap=CLASSES[gar.cls].cap; return garageMod(PARTS.map(()=>cap),null,null);}
 function serviceCost(k,b){return Math.round((SERVICE[k]+(k===1?250*b.p[3]:0))*HX.svc/10)*10;}
 function garChanged(){if(mode==='idle') reset(); summary(); buildGarage();}
+// The course the setup is for: the one loaded for the next start, or in the city's garage, where nothing starts, the city's
+// next race weekend while the season has one left.
+function setupSite(){
+  if(HX.on&&HX.kind==='garage') return tour.round<MOTOS?SITES[TOUR[tStop()][0]]:null;
+  return wd?wd.site:null;
+}
+// The water on a course in a few words, from its chop and swell, so the setup can be chosen for it. It says what the water is
+// like, not which setting to run.
+function waterWords(s){
+  const c=s.chop||0, a=s.swell?s.swell.amp||6:0;
+  const chop=c<.25?'':(c<.35?'light':c<.55?'moderate':c<.65?'steady':'heavy')+' chop';
+  const swell=a?(a>=12?'a big':a>=6?'a rolling':'a gentle')+' swell'+(s.swell2&&s.swell2.amp>=5?' and a cross sea':''):'';
+  return chop&&swell?chop+' on '+swell:chop||swell||'flat water';
+}
 function buildGarage(){
   const box=el.garage, b=build(myCraft()), cap=CLASSES[gar.cls].cap;
   const E=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; if(tag==='button') e.type='button'; return e;};
@@ -1381,6 +1433,7 @@ function buildGarage(){
     row.append(left,bt); box.appendChild(row);
   });
   box.appendChild(E('div','eyebrow','Setup'));
+  const ws=setupSite(); if(ws) box.appendChild(E('p','fine',ws.name+': '+waterWords(ws)+'.'));
   TUNE.forEach((t,i)=>{
     const row=E('div','grow'), st=E('div','steps'), ends=E('div','ends');
     row.appendChild(E('b',null,t.name)); row.appendChild(E('span'));
@@ -1414,13 +1467,37 @@ function loadSite(i,rv){
   idleS=0; calmT=1;
   reset();
 }
+// The grid. Moto 2 of a tour weekend lines up in the order moto 1 finished. A single race, an item race and moto 1 draw the
+// rivals' slots, as a moto 1 draw does at a real race, so the same four riders don't own the front row: the player keeps the
+// front-row slot they have always started from (gridUp puts the first rider of an order there) and the nine rivals are shuffled
+// into the rest. A tour's draw is seeded by the tour and the round, so restarting a moto lines up the same grid. Chases, the drag
+// strip and the crate run pass no order and line up as they always have.
+let gridO=null;      // the drawn order of a single or item race: kept through resets at the setup plate, drawn again for each race
+function gridDraw(rnd){
+  const o=RACERS.map((r,i)=>i).filter(i=>i!==sel.r);
+  for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1)); [o[i],o[j]]=[o[j],o[i]];}
+  return [sel.r].concat(o);
+}
+// a small seeded generator (mulberry32): the same seed always gives the same numbers
+function seeded(a){return ()=>{a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296;};}
+function gridOrder(){
+  if(gmode==='tour'){
+    if(tour.round%2===1) return Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
+    // a save from before the draw has no seed, and draws from 0
+    return gridDraw(seeded(hash(tour.seed|0,tour.round,41)*4294967296));
+  }
+  if(gmode==='single'||gmode==='items'){
+    if(!gridO||gridO[0]!==sel.r) gridO=gridDraw(Math.random);
+    return gridO;
+  }
+  return null;
+}
 function reset(){
   cele=null; conf=[];
   // the gap readouts lose their trend colour: the drag and run readouts write the same two spans
   el.gapA.className=el.gapB.className='';
   if(gmode==='drag'){dragReset(); return;}
-  // moto 2 of a tour weekend lines up in the order moto 1 finished
-  const order=gmode==='tour'&&tour.round%2===1&&Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
+  const order=gridOrder();
   racePace=pace();
   if(gmode==='run'){const q=HX.run; wd.laps=q.laps||1; pl=runGrid(wd,sel.r,sel.c,playerMod(),q.cops,q.pace,garageMod(PARTS.map(()=>q.level|0),null,null)); runBegin();}
   //<R2 pro grid>
@@ -1442,7 +1519,7 @@ function reset(){
   stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
   stick=null; ptrs.clear(); ST.id=null; tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h;
-  landSeen=0;
+  landSeen=0; knockReset();
   if(G.on) g3Skis(); else dressSkis();
   hudLabels();
   if(isArc()) arcadeSetup(); else objs=[];
@@ -1453,9 +1530,18 @@ function hudLabels(){const l=document.querySelectorAll('#hud .lbl'), rn=gmode===
 
 function pace(){return riv==='auto'?autoPace:LEVELS[+riv].pace;}
 function paceName(p){return p<.31?'Easy':p<.64?'Medium':p<.89?'Hard':'Pro';}
-// Auto: win and the field gets quicker, by more the easier the win; finish down the order and it eases off.
+// Auto: after every race the field moves by how far you finished from the winner, in seconds, so that it settles where you
+// finish about AUTO_AIM seconds behind on average. A win never makes it easier and a defeat never makes it quicker. Below
+// .7 a win may move it further, so that a strong rider is not left long at the .5 a new life starts on. Above Hard (.78)
+// the scale climbs two to four times as steeply (rivalSpec), so steps are halved there.
+// AUTO_AIM is the dial, and a first guess until Dustin has raced on it. Measured on Dec 2 2026 with the made-up players of
+// tools/auto.mjs: 1.2 wins 50% of races and loses 4.1% of them by 8 s or more, .8 wins 53% and loses 3.6% that heavily,
+// 1.5 wins 48% and loses 4.5%, and 2.5 wins 42% and loses 5.9%. The rule before this one won 42% and lost 8.8%.
+const AUTO_AIM=1.2;
 function autoAdjust(p,margin){
-  const d=p===1?(margin>4?.16:margin>1.5?.1:.05):p<=3?0:p<=5?-.06:p<=7?-.11:-.16, was=autoPace;
+  const e=.012*(margin+AUTO_AIM), was=autoPace;
+  let d=p===1?clamp(e,.01,autoPace<.7?.12:.08):clamp(e,-.08,0);
+  if(autoPace>.78) d*=.5;
   autoPace=clamp(autoPace+d,0,1); store(PKEY('o8.pace'),autoPace.toFixed(3));
   return autoPace-was;
 }
@@ -1463,13 +1549,21 @@ function autoAdjust(p,margin){
 // tour.round counts motos: the weekend is round/2, and an odd round means moto 2 is next
 function tourLive(){return tour.round>0&&tour.round<MOTOS;}
 function tStop(){return Math.min(TOUR.length-1,Math.floor(tour.round/2));}
-function freshTour(){return {round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:sel.r,c:sel.c};}
+// seed: draws each moto 1 grid (gridOrder). fin: for countback, how many times each rider has finished a weekend 1st, 2nd and so on.
+function freshTour(){return {round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:sel.r,c:sel.c,
+  seed:(Math.random()*1e9)|0,fin:RACERS.map(()=>PTS.map(()=>0))};}
+const finOk=f=>Array.isArray(f)&&f.length===RACERS.length&&f.every(r=>Array.isArray(r)&&r.length===PTS.length&&r.every(n=>Number.isInteger(n)&&n>=0));
 function saveTour(){store(PKEY('tour13'),JSON.stringify(tour));}
 function loadTour(){
   try{
     const t=JSON.parse(load(PKEY('tour13')));
     if(t&&Array.isArray(t.pts)&&t.pts.length===RACERS.length&&Array.isArray(t.wk)&&t.wk.length===RACERS.length&&Array.isArray(t.hist)&&t.round>=0&&t.round<=MOTOS&&(t.round%2===0||Array.isArray(t.m1))&&
-       t.r>=0&&t.r<RACERS.length&&t.c>=0&&t.c<CRAFTS.length) tour=t;
+       t.r>=0&&t.r<RACERS.length&&t.c>=0&&t.c<CRAFTS.length){
+      // A save from before countback, or one whose counts are the wrong shape, goes without them: the series order then falls to
+      // the latest weekend, which is fairer than counts that miss half a season. Before any weekend is booked a zeroed count is exact.
+      if(!finOk(t.fin)){if(t.round<2) t.fin=RACERS.map(()=>PTS.map(()=>0)); else delete t.fin;}
+      tour=t;
+    }
   }catch(e){}
 }
 // Book one moto. ris: the racers in finishing order. out, if given, is a rider who did not finish and scores nothing.
@@ -1484,7 +1578,7 @@ function tourScore(ris,out){
     const p1=RACERS.map(()=>0), p2=RACERS.map(()=>0);
     tour.m1.forEach((ri,i)=>{p1[ri]=i+1;}); tour.m2.forEach((ri,i)=>{p2[ri]=i+1;});
     const ord=RACERS.map((r,i)=>i).sort((a,b)=>tour.wk[b]-tour.wk[a]||p2[a]-p2[b]);
-    ord.forEach((ri,i)=>{tour.pts[ri]+=PTS[i];});
+    ord.forEach((ri,i)=>{tour.pts[ri]+=PTS[i]; if(tour.fin&&tour.fin[ri]) tour.fin[ri][i]++;});
     tour.last={stop:tStop(),ord,wk:tour.wk.slice(),p1,p2};
     tour.hist.push(ord.indexOf(tour.r)+1);
   }
@@ -1517,6 +1611,7 @@ function startCountdown(){
   if(gmode==='drag'){startDrag(); return;}
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
+  gridO=null;          // the race has its grid, so the next one draws its own
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
   // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
   const fi=TURNS.findIndex(t=>t.idx>FRONT);
@@ -1694,24 +1789,38 @@ function finish(){
   }
 }
 
-function tourOrder(){return RACERS.map((r,i)=>i).sort((a,b)=>tour.pts[b]-tour.pts[a]||a-b);}
+// The series order: points, then countback (most weekend wins, then most 2nds, and so on), then the better place at the latest
+// weekend. Roster order settles it only before any weekend has been run, so the player, last on the roster, no longer loses every tie.
+// A save from before countback has no fin and goes straight from points to the latest weekend.
+function seriesKey(){
+  const L=tour.last&&tour.last.ord;
+  return {F:finOk(tour.fin)?tour.fin:null,L:Array.isArray(L)&&L.length===RACERS.length?L:null};
+}
+// [d, why]: d>0 puts b ahead of a; why is what settled it: 'pts', a countback place (0 for wins), 'last' or 'roster'
+function seriesCmp(a,b,K){
+  const d=tour.pts[b]-tour.pts[a]; if(d) return [d,'pts'];
+  if(K.F) for(let k=0;k<PTS.length;k++) if(K.F[a][k]!==K.F[b][k]) return [K.F[b][k]-K.F[a][k],k];
+  if(K.L) return [K.L.indexOf(a)-K.L.indexOf(b),'last'];
+  return [a-b,'roster'];
+}
+function tourOrder(){const K=seriesKey(); return RACERS.map((r,i)=>i).sort((a,b)=>seriesCmp(a,b,K)[0]);}
 function craftOf(i){return CRAFTS[i===tour.r?tour.c:(i*2+1)%CRAFTS.length].name;}
 // the weekend so far: after moto 1, the points it paid; after moto 2, the overall
 function showWeekend(){
   el.podBtn.hidden=true; statCells([]);
-  const S=SITES[TOUR[tour.last&&tour.round%2===0?tour.last.stop:tStop()][0]];
+  const st=TOUR[tour.last&&tour.round%2===0?tour.last.stop:tStop()], S=SITES[st[0]], rv=st[1]?' reverse':'';
   if(tour.round%2===1){
     const p1=RACERS.map(()=>0); tour.m1.forEach((ri,i)=>{p1[ri]=i+1;});
     const ord=RACERS.map((r,i)=>i).sort((a,b)=>tour.wk[b]-tour.wk[a]||p1[a]-p1[b]), pos=ord.indexOf(tour.r)+1, slot=tour.m1.indexOf(tour.r);
     el.place.textContent=ordinal(pos);
-    el.resEyebrow.textContent='Weekend after moto 1 · '+S.name;
+    el.resEyebrow.textContent='Weekend after moto 1 · '+S.name+rv;
     board(ord.map(i=>({name:RACERS[i].full+(i===tour.r?' (you)':''),craft:'Moto 1 '+ordinal(p1[i]),val:tour.wk[i]+' pts',extra:'',me:i===tour.r})));
     el.sum.textContent='Moto 2 lines up in the order moto 1 finished: you start on the '+(slot<5?'front':'back')+' row. Points from both motos add up to the weekend overall; a tie goes to moto 2.';
     el.again.textContent='Start moto 2'; resAction=startCountdown; el.swap.hidden=true;
   }else{
     const L=tour.last, pos=L.ord.indexOf(tour.r)+1;
     el.place.textContent=pos===1?'Winner':ordinal(pos);
-    el.resEyebrow.textContent='Weekend overall · '+S.name;
+    el.resEyebrow.textContent='Weekend overall · '+S.name+rv;
     board(L.ord.map((i,n)=>({name:RACERS[i].full+(i===tour.r?' (you)':''),craft:'Motos '+L.p1[i]+'\u2011'+L.p2[i],val:L.wk[i]+' pts',extra:'+'+PTS[n]+' series',me:i===tour.r})));
     el.sum.textContent=(pos===1?'You won the weekend.':RACERS[L.ord[0]].full+' won the weekend. You were '+ordinal(pos)+' overall.')+' The top three go up for the award ceremony.';
     el.again.textContent='Award ceremony'; el.swap.hidden=true;
@@ -1733,11 +1842,21 @@ function showStandings(){
       rows:order.slice(0,3).map(i=>({ri:i,name:RACERS[i].full+(i===tour.r?' (you)':''),val:tour.pts[i]+' pts'})),after:HX.on?hsExit:backToSetup});
   }else{
     const st=TOUR[tStop()];
-    el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+', two motos.';
+    el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+(st[1]?' reverse':'')+', two motos.';
     el.again.textContent='Next weekend'; resAction=startCountdown; el.swap.hidden=false;
     // in the city the next weekend is five days off, and a lot can happen in five days
-    if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
+    if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+(st[1]?' reverse':'')+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
   }
+  el.sum.textContent+=tieLine(order,done);
+}
+// The board shows only points, so when the top two are level, say what puts the leader ahead.
+function tieLine(order,done){
+  const a=order[0], b=order[1];
+  if(b==null||tour.pts[a]!==tour.pts[b]||!tour.pts[a]) return '';
+  const w=seriesCmp(a,b,seriesKey())[1];
+  const by=w===0?'on weekend wins':typeof w==='number'?'on weekend '+ordinal(w+1)+'s':w==='last'?'on the latest weekend\'s result':'';
+  if(!by) return '';
+  return ' Level on points at the top: '+(a===tour.r?'you':RACERS[a].full)+(done?' took the title ':a===tour.r?' are ahead ':' is ahead ')+by+'.';
 }
 
 // ---------- drag racing ----------
@@ -1821,7 +1940,7 @@ function dragUpdate(dt){
   const o=ais[0];
   if(o.go!=null&&o.go<0&&!dg.oFoul){dg.oFoul=true; flash(o.name+' red light','',1400);}
   if(pl.v>stat.vmax) stat.vmax=pl.v;
-  if(pl.lands!==landSeen){landSeen=pl.lands; shake=Math.max(shake,Math.min(4,pl.land*.06)); blip(70,.1,'sine',Math.min(.2,pl.land*.004));}
+  if(pl.lands!==landSeen){landSeen=pl.lands; shake=Math.max(shake,Math.min(4,pl.land*.06)); splash(pl.land);}
   // the run is over once both are across the line, or one is and the other is well beaten
   const a=pl.fin, b=o.fin;
   if(!dg.done&&(a!=null&&b!=null||a!=null&&wd.t>a+2||b!=null&&wd.t>b+(pl.go==null?1.5:2.5))) dragFinish();
@@ -2675,10 +2794,10 @@ function update(dt){
         }
         lapSeen=pl.lap;
       }
-      if(pl.bump>.27){shake=Math.max(shake,2.2); blip(90,.12,'sine',.2);}
+      knocks(dt);
       if(pl.lands!==landSeen){
-        // back on the water: a thump, and a warning if the bars were turned when it came down
-        landSeen=pl.lands; shake=Math.max(shake,Math.min(5,pl.land*.07)); blip(70,.1,'sine',Math.min(.22,pl.land*.004));
+        // back on the water: a splash, and a warning if the bars were turned when it came down
+        landSeen=pl.lands; shake=Math.max(shake,Math.min(5,pl.land*.07)); splash(pl.land);
         if(pl.land>18&&pl.crook>.7){stat.rough++; flash('Rough landing','bad',700); buzz(18);}
       }
       if(gmode==='run'&&runTick(dt)){}
@@ -5801,7 +5920,8 @@ function cerLook(ri,name0){
 //</R6>
 // the ceremony: the top three on a podium, trophies, champagne and confetti, then on to whatever comes next
 function startCeremony(o){
-  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null;
+  // building the podium compiles shaders and loads meshes, which is not a fair sample for the quality governor
+  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null; calmT=1;
   el.result.hidden=true; el.start.hidden=true; el.pause.hidden=true;
   el.cerEyebrow.textContent=o.eyebrow; el.cerTitle.textContent=o.title; el.cerList.textContent='';
   o.rows.forEach((r,i)=>{
@@ -5866,7 +5986,8 @@ function podium2D(){
 
 function resize(){
   // level 3 draws at the screen's full pixel density (3 on recent iPhones); a device that cannot hold the frame rate steps down
-  DPR=Math.min(QUAL>2?3:QUAL>1?2:QUAL?1.5:G.on?1:1.1,window.devicePixelRatio||1);
+  DPR=qDpr(QUAL);
+  {const q=document.querySelectorAll('.qnow'), s='Drawing at '+(Math.round(DPR*10)/10)+'x now'; for(let i=0;i<q.length;i++) set(q[i],s);}
   W=cv.clientWidth||window.innerWidth||390; H=cv.clientHeight||window.innerHeight||700;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
   const r=el.hud.getBoundingClientRect(); hudBottom=(r&&r.bottom>20?r.bottom:98)-16;
@@ -5957,6 +6078,8 @@ function setOpt(k,v){
   //</R2>
   if(k==='ctrl'){stick=null; ptrs.clear();}
   if(k==='sound'&&v==='on'){audioInit(); audioWake();}
+  // Sharp goes to the top level at once; back on Auto, the level found today (or the top one) is tried again from a fresh start.
+  if(k==='pic'){qReset(); QUAL=qLoad(); resize();}
   syncOpts();
 }
 function buildOpts(box,pre){
@@ -5973,6 +6096,8 @@ function buildOpts(box,pre){
     row.append(lab,seg);
     // a phone on silent mutes the page's sound whatever this says
     if(o[0]==='sound'){const n=document.createElement('div'); n.className='fine'; n.textContent='Silent mode on the phone mutes it'; row.appendChild(n);}
+    // the pixel density the race is drawn at now, kept up to date by resize()
+    if(o[0]==='pic'){const n=document.createElement('div'); n.className='fine qnow'; row.appendChild(n);}
     box.appendChild(row);
   }
 }
@@ -6010,7 +6135,7 @@ function showTab(t){
     TOUR.forEach((st,i)=>{
       const s=SITES[st[0]], d=document.createElement('div'); d.className='opt site'+(i===cur?' cur':'');
       const l=document.createElement('span'); l.textContent=s.name;
-      const sm=document.createElement('small'); sm.textContent='Round '+(i+1)+' · two motos · '+lapsTxt(s.laps)+' each'; l.appendChild(sm);
+      const sm=document.createElement('small'); sm.textContent='Round '+(i+1)+(st[1]?' · reverse':'')+' · two motos · '+lapsTxt(s.laps)+' each'; l.appendChild(sm);
       const n=document.createElement('span'); n.className='laps'; n.textContent=i<cur?(tour.hist[i]?ordinal(tour.hist[i])+' overall':'Done'):i===cur?(tour.round%2?'Moto 2 next':'Next'):'';
       d.append(siteIcon(st[0]),l,n); el.list.appendChild(d);
     });
@@ -6082,23 +6207,52 @@ function showTab(t){
 }
 
 // ---------- sound ----------
+// How many cylinders each craft's engine has. A four-stroke fires on half its cylinders each turn, so at the same revs the
+// Yamaha and Kawasaki fours sound a third higher than the Sea-Doo threes. Only the sound reads this, so it lives here, not in CRAFTS.
+const CYL={'Sea-Doo 325':3,'Sea-Doo 350':3,'Yamaha GP1800':4,'Yamaha FX SVHO':4,'Kawasaki Ultra':4};
+// Out of the water the engine flares at once: the note jumps this much (one and a half semitones) on top of the slower rise in
+// rpm that core.js models, and the sound brightens and roughens with it.
+const AIR_REV=Math.pow(2,1.5/12);
+// Levels, set from offline renders through a model of a phone speaker (nothing much under 300 Hz) and still to be judged by ear on
+// Dustin's phone. The engine plays at ENG_G idling and ENG_THR more at full throttle. WATER_G is the hull's hiss at top speed on
+// flat water, as it was before the engine was made louder, so it now sits well under the engine. CUE_G turns up every note the race
+// plays (blip: the countdown, the lap and flag notes, a clean buoy, the arcade's, the fanfares, the siren). Those notes were set
+// against an engine about 16 dB quieter on a phone; left alone, a lap note is 17 dB under this one and the countdown is under the
+// idling engine. At 2.5 a lap note is about 9 dB under the racing engine and the countdown 4 dB over the idling one.
+const ENG_G=.2, ENG_THR=.1, WATER_G=.06, CUE_G=2.5;
 function audioInit(){
   if(snd.ac||opt.sound!=='on') return;
   // On an iPhone this states what Web Audio does there anyway: it plays alongside the player's music and the silent switch mutes it.
   try{if(navigator.audioSession) navigator.audioSession.type='ambient';}catch(e){}
   try{
     const AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
-    const master=ac.createGain(); master.gain.value=.5; master.connect(ac.destination);
-    const o1=ac.createOscillator(), o2=ac.createOscillator(), lp=ac.createBiquadFilter(), eg=ac.createGain();
-    o1.type='sawtooth'; o2.type='square'; lp.type='lowpass'; lp.frequency.value=600; eg.gain.value=0;
-    o1.connect(lp); o2.connect(lp); lp.connect(eg); eg.connect(master); o1.start(); o2.start();
+    // Everything leaves through a compressor, so the race can play loud on a phone speaker and a splash or a fanfare on top of the
+    // engine is held down instead of clipping. The compressor also adds some make-up gain of its own.
+    const master=ac.createGain(), comp=ac.createDynamicsCompressor();
+    master.gain.value=.8; comp.threshold.value=-18; comp.knee.value=8; comp.ratio.value=4; comp.attack.value=.004; comp.release.value=.2;
+    master.connect(comp); comp.connect(ac.destination);
+    // The engine's level and the water's. They are made straight after the master, so a check that reads the context's gains in
+    // the order they were made still finds them second and third.
+    const eg=ac.createGain(), wg=ac.createGain(); eg.gain.value=0; wg.gain.value=0;
+    // The engine: a sawtooth at the firing rate and a quieter square a hair above it, so the two beat slowly. Nothing plays below
+    // the firing rate, where a phone speaker plays almost nothing. A soft clipper (tanh) then adds the upper harmonics that carry
+    // the note on a phone, more of them the harder it is driven, so throttle and air make it bark. Last, a resonant low-pass that
+    // opens with the revs, and a lift round 1.1 kHz, where a phone speaker is at its best.
+    const o1=ac.createOscillator(), o2=ac.createOscillator(), g2=ac.createGain(), drive=ac.createGain(), clip=ac.createWaveShaper();
+    const lp=ac.createBiquadFilter(), pk=ac.createBiquadFilter(), curve=new Float32Array(1024);
+    for(let i=0;i<1024;i++) curve[i]=Math.tanh(2*(i/511.5-1))/Math.tanh(2);
+    o1.type='sawtooth'; o2.type='square'; g2.gain.value=.35; drive.gain.value=.6; clip.curve=curve; clip.oversample='2x';
+    lp.type='lowpass'; lp.frequency.value=1000; lp.Q.value=2;
+    pk.type='peaking'; pk.frequency.value=1100; pk.Q.value=.8; pk.gain.value=6;
+    o1.connect(drive); o2.connect(g2); g2.connect(drive); drive.connect(clip); clip.connect(lp); lp.connect(pk); pk.connect(eg);
+    eg.connect(master); o1.start(); o2.start();
+    // A second of noise: the hiss of the hull on the water, and every splash, knock and scrape (hit) plays a piece of it.
     const len=ac.sampleRate, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
     const ns=ac.createBufferSource(); ns.buffer=buf; ns.loop=true;
     const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1800; bp.Q.value=.6;
-    const wg=ac.createGain(); wg.gain.value=0;
     ns.connect(bp); bp.connect(wg); wg.connect(master); ns.start();
-    snd.ac=ac; snd.master=master; snd.o1=o1; snd.o2=o2; snd.lp=lp; snd.eg=eg; snd.wg=wg;
+    snd.ac=ac; snd.master=master; snd.buf=buf; snd.o1=o1; snd.o2=o2; snd.drive=drive; snd.lp=lp; snd.eg=eg; snd.wg=wg;
   }catch(e){snd.ac=null;}
 }
 // iOS stops a page's sound for a call, Siri, the app switcher or a lock, and lets it start again only inside a tap. So the race
@@ -6120,9 +6274,11 @@ function audioSleep(){
   if(ac.state==='closed') return;
   try{const p=ac.suspend(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
 }
-// How slowly (a time constant in seconds) the engine and the water fade once the results plate is up after the flag.
-// At .3 a cruising engine (gain .075) is below .001 about 1.3 s after the plate; the old fade (.06) cut it in a quarter of a second.
-const ROLL_OUT=.3;
+// How slowly (time constants in seconds) the engine fades. ROLL_OUT is for the engine and the water once the results plate is up
+// after the flag: at .25 a cruising engine (gain about .23) is below .001 about 1.4 s after the plate. CUT is for a pause, a
+// hidden page or Sound turned off: at .04 a full-throttle engine (.3) is below .001 in under a quarter of a second. Both were
+// shortened when the engine was made louder, so it is gone as soon after the plate or a pause as the quieter one was.
+const ROLL_OUT=.25, CUT=.04;
 function audioFrame(){
   if(!snd.ac) return;
   try{
@@ -6130,45 +6286,160 @@ function audioFrame(){
     // then rolls away. A pause, a hidden page or Sound turned off silence it at once.
     const live=opt.sound==='on'&&!paused&&!document.hidden&&(mode==='race'||mode==='count'||(mode==='done'&&resAt>0));
     const roll=!live&&mode==='done'&&opt.sound==='on'&&!document.hidden;
-    const t=snd.ac.currentTime, f=pl.rpm/60*1.5;
-    snd.o1.frequency.setTargetAtTime(f,t,.04); snd.o2.frequency.setTargetAtTime(f*.5,t,.04);
-    snd.lp.frequency.setTargetAtTime(350+pl.rpm*.18,t,.05);
-    snd.eg.gain.setTargetAtTime(live?.05+.07*pl.thr:0,t,roll?ROLL_OUT:.06);
-    snd.wg.gain.setTargetAtTime(live?.06*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:.1);
+    const t=snd.ac.currentTime, air=pl.air>0, f=pl.rpm/60*(CYL[pl.craft]||3)/2*(air?AIR_REV:1);
+    snd.o1.frequency.setTargetAtTime(f,t,.04); snd.o2.frequency.setTargetAtTime(f*1.003,t,.04);
+    // more throttle drives the clipper harder and opens the filter with the revs; in the air both go further
+    snd.drive.gain.setTargetAtTime(.6+1.2*pl.thr+(air?.5:0),t,.05);
+    snd.lp.frequency.setTargetAtTime((600+pl.rpm*.25)*(air?1.4:1),t,.05);
+    snd.eg.gain.setTargetAtTime(live?ENG_G+ENG_THR*pl.thr:0,t,roll?ROLL_OUT:live?.06:CUT);
+    // The hull's hiss stops within a few hundredths of a second of leaving the water, and comes back on landing.
+    snd.wg.gain.setTargetAtTime(live&&!air?WATER_G*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:air?.02:.1);
   }catch(e){}
 }
+// One note: vol is its level among the race's notes, before CUE_G.
 function blip(freq,dur,type,vol){
   if(!snd.ac||opt.sound!=='on') return;
   try{
     const ac=snd.ac, t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
     o.type=type||'sine'; o.frequency.value=freq;
-    g.gain.setValueAtTime(vol||.2,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    g.gain.setValueAtTime((vol||.2)*CUE_G,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
     o.connect(g); g.connect(snd.master); o.start(t); o.stop(t+dur+.02);
   }catch(e){}
 }
+// One splash, knock or scrape: a piece of the stored noise from a random place in it, through a band-pass at f (Q q), rising to
+// gain g in att seconds and dying away over dec, panned when pan is given (-1 left to 1 right). With f0 it also plays a sine that
+// falls from f0 to f1 Hz over sw seconds at gain sg, for the body of a knock. Every source is stopped when its sound is over.
+function hit(o){
+  if(!snd.ac||opt.sound!=='on') return;
+  try{
+    const ac=snd.ac, t=ac.currentTime, att=o.att||.004;
+    let out=snd.master;
+    if(o.pan&&ac.createStereoPanner){const p=ac.createStereoPanner(); p.pan.value=clamp(o.pan,-1,1); p.connect(out); out=p;}
+    if(o.g>0){
+      const s=ac.createBufferSource(), b=ac.createBiquadFilter(), g=ac.createGain(), end=t+att+o.dec;
+      s.buffer=snd.buf; s.loop=true; b.type='bandpass'; b.frequency.value=o.f; b.Q.value=o.q||1;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(o.g,t+att); g.gain.exponentialRampToValueAtTime(.001,end);
+      s.connect(b); b.connect(g); g.connect(out); s.start(t,Math.random()*.9); s.stop(end+.02);
+    }
+    if(o.f0&&o.sg>0){
+      const w=ac.createOscillator(), g=ac.createGain(), end=t+o.sw+.04;
+      w.type='sine'; w.frequency.setValueAtTime(o.f0,t); w.frequency.exponentialRampToValueAtTime(o.f1,t+o.sw);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(o.sg,t+.004); g.gain.exponentialRampToValueAtTime(.001,end);
+      w.connect(g); g.connect(out); w.start(t); w.stop(end+.02);
+    }
+  }catch(e){}
+}
+// A landing. pl.land says how hard the hull came down: about 23 is a typical landing, over 40 a big one (about one in five).
+// The splash grows and lasts longer with it; only a big landing adds the low slap of the hull coming down flat, or the slaps
+// would come every few seconds on rough water. SPLASH_G is set from an offline render through a phone-speaker model: a typical
+// landing about 11 dB under the engine, a big one within about 6 dB of it. Dustin's ear on his phone has the last word.
+const SPLASH_G=1.1, SLAP_G=.3;
+function splash(land){
+  const k=clamp(land/40,.3,1.5);
+  hit({f:900,q:.7,g:SPLASH_G*k,att:.006,dec:.18+.004*land,f0:land>40?190:0,f1:70,sw:.09,sg:SLAP_G*Math.min(1,k)});
+}
+// A turn buoy or a bank: a hollow knock, a falling note with some noise on it. A ski against the player's is a contact instead.
+const BONK_G=2.5, BONK_TONE=.6;
+function bonk(){hit({f:600,q:1,g:BONK_G,att:.003,dec:.14,f0:240,f1:150,sw:.08,sg:BONK_TONE});}
+// Another ski against the player's: a short scrape and a knock, from the side it is on (at most .6 of the way to one ear, so both
+// still hear it). A rub that goes on repeats it about four times a second, so a repeat is the scrape alone, and quieter.
+const RUB_G=1.4, RUB_TONE=.8;
+function rub(pan,again){hit({f:1500,q:1,g:again?RUB_G*.5:RUB_G,att:.003,dec:.06,pan,f0:again?0:250,f1:220,sw:.04,sg:RUB_TONE});}
+// What the player's ski runs into, checked on every step of a race; it shakes the view even with the sound off.
+// A contact is another ski within TOUCH_R that is still closing on the player at TOUCH_V or more, the closing speed collide() in
+// core.js counts as a contact, heard at most every TOUCH_GAP seconds (core.js counts one at most every quarter second too).
+// A buoy or a bank sets pl.bump to .3, which then counts down: the knock plays on the step it rises, not on every step it is
+// high. A ski that close is a contact rather than a buoy, and a ram in a run from the law already has its own sound (run.js), so
+// neither plays a knock; nothing plays for TOUCH_AGAIN seconds after a ram.
+const TOUCH_R=36, TOUCH_V=50, TOUCH_GAP=.25, TOUCH_AGAIN=.4;
+function knockReset(){snd.bump=pl.bump; snd.kt=0; snd.touchT=snd.ramT=-9; snd.ram=wd.run?wd.run.hits:0;}
+function knocks(dt){
+  snd.kt+=dt;
+  if(wd.run&&wd.run.hits!==snd.ram){snd.ram=wd.run.hits; snd.ramT=snd.kt;}
+  const ram=snd.kt-snd.ramT<TOUCH_AGAIN;
+  let o=null, od=1e9, touch=false;
+  for(const s of skis) if(s!==pl){const d=Math.hypot(s.x-pl.x,s.y-pl.y); if(d<od){od=d; o=s;}}
+  if(o&&od<TOUCH_R){
+    const dx=o.x-pl.x, dy=o.y-pl.y, cl=-((o.vx-pl.vx)*dx+(o.vy-pl.vy)*dy)/(od||1);
+    if(cl>=TOUCH_V&&snd.kt-snd.touchT>=TOUCH_GAP){
+      const again=snd.kt-snd.touchT<TOUCH_AGAIN, side=(dy*Math.cos(pl.h)-dx*Math.sin(pl.h))/(od||1);
+      touch=true; snd.touchT=snd.kt;
+      if(!ram) rub(clamp(side,-1,1)*.6,again);
+      if(!calm) shake=Math.max(shake,1.2);
+    }
+  }
+  if(pl.bump>snd.bump+.01&&pl.bump>.27){
+    shake=Math.max(shake,2.2);
+    if(!touch&&od>=TOUCH_R&&!ram) bonk();
+  }
+  snd.bump=pl.bump;
+}
 // the white flag: two short high notes 150 ms apart
 function whiteFlag(){blip(990,.1,'square',.1); setTimeout(()=>blip(990,.1,'square',.1),150);}
+
+// ---------- the picture quality governor ----------
+// The local day number, so a level the governor settled on is used only on the day it was found.
+function qDay(){const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);}
+function qMed(a){const b=a.slice().sort((x,y)=>x-y); return b[b.length>>1];}
+// The top level is 3 in 3D (the screen's full pixel density) and 2 on the flat view.
+function qTop(){return G.on?3:2;}
+// The pixel density a level draws at on this screen: never more than the screen's own.
+function qDpr(q){return Math.min(q>2?3:q>1?2:q?1.5:G.on?1:1.1,window.devicePixelRatio||1);}
+// The level a step down goes to: the next one down that draws less. On a 2x screen levels 3 and 2 both draw at 2x, so a trial of
+// that step could never show a gain and the phone would never get below 2x; the step goes straight to 1.5x. On the flat view a step
+// below level 2 also drops the moving ripples. -1 when no lower level draws less, as on a 1x screen in 3D.
+function qNext(){
+  for(let q=QUAL-1;q>=0;q--) if(qDpr(q)<qDpr(QUAL)||(!G.on&&QUAL>1&&q<2)) return q;
+  return -1;
+}
+// A level the governor kept is saved with its day (o18.q in 3D, o18.q2 on the flat view), so one slow day, or a phone stuck by an
+// older version (o17.q, o8.q), does not keep the picture soft for good. On Sharp, or with nothing saved today, it is the top level.
+function qLoad(){
+  const top=qTop(), v=String(load(PKEY(G.on?'o18.q':'o18.q2'))||'').split(','), q=parseInt(v[0],10);
+  return opt.pic!=='sharp'&&+v[1]===qDay()&&q>=0&&q<=top?q:top;
+}
+//<R2 pro quality> a level kept during the pro season is saved under the tour's key, not free play's
+function qSave(){store(PKEY(G.on?'o18.q':'o18.q2'),QUAL+','+qDay());}
+//</R2>
+// forgets any step on trial and the frames seen so far, and waits a moment before sampling again
+function qReset(){qRing=[]; qProbe=null; qHold=0; slowT=0; ftAvg=.016; calmT=Math.max(calmT,.7);}
+// Called once a frame with raw, the frame's time as the race uses it (at most .1 s), and gap, the time since the last frame (at
+// most 5 s), which the trial compares: raw would hide whether a step down helped a device slower than ten frames a second, and
+// one long gap, such as a page coming back from the background, cannot move a median. It never steps up on its own, in a race
+// or out of one: a level is only raised to undo its own step down that did not help.
+function govern(raw,gap){
+  // No samples while skis are being painted: handing a finished ski to the screen can cost a frame, which says nothing about the device.
+  if(G.skinBusy) calmT=Math.max(calmT,.5);
+  if(paused||opt.pic==='sharp') return;
+  if(qHold>0) qHold-=raw;
+  if(calmT>0){calmT-=raw; return;}               // a course that has just loaded is still painting its tiles: not a fair sample
+  qRing.push(gap); if(qRing.length>Q_N) qRing.shift();
+  if(qProbe){
+    // a step on trial is judged once Q_N frames have been seen at the lower level
+    if(qRing.length<Q_N) return;
+    if(qMed(qRing)>qProbe.med*Q_GAIN){QUAL=qProbe.from; qHold=Q_HOLD; calmT=.7; resize();}
+    else qSave();
+    qProbe=null; qRing=[]; slowT=0; ftAvg=.016;
+    return;
+  }
+  ftAvg+=(raw-ftAvg)*.05;
+  if(QUAL<1||qHold>0){slowT=0; return;}
+  slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
+  if(slowT>1.1){
+    const q=qNext(); slowT=0; ftAvg=.016;
+    if(q<0) return;                                // nothing lower draws less, so there is nothing to try
+    qProbe={from:QUAL,med:qMed(qRing)}; qRing=[]; QUAL=q; calmT=.7; resize();
+  }
+}
 
 // ---------- loop and listeners ----------
 let last=0;
 function frame(ts){
   if(window.CITYON){last=ts; requestAnimationFrame(frame); return;}          // nothing runs or draws while the city is on screen
-  const raw=Math.min(.1,(ts-last)/1000||.016); last=ts;
-  // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time. This is watched
-  // from the setup screen on, so the picture has usually settled before the first race, and the answer is remembered.
-  // Nor while skis are being painted: handing a finished ski to the screen can cost a frame, which says nothing about the device.
-  if(G.skinBusy) calmT=Math.max(calmT,.5);
-  if(QUAL>0&&!paused){
-    if(calmT>0) calmT-=raw;                      // a course that has just loaded is still painting its tiles: not a fair sample
-    else{
-      ftAvg+=(raw-ftAvg)*.05;
-      slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
-      //<R2 pro quality>
-      // a step down made during a pro race is saved under the tour's key, not free play's
-      if(slowT>1.1){QUAL--; slowT=0; ftAvg=.016; calmT=.7; store(PKEY(G.on?'o17.q':'o8.q'),QUAL); resize();}
-      //</R2>
-    }
-  }
+  const dt=(ts-last)/1000, raw=Math.min(.1,dt||.016); last=ts;
+  // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time, if a step helps.
+  // This is watched from the setup screen on, so the picture has usually settled before the first race.
+  govern(raw,Math.min(5,dt||.016));
   if(!paused){
     // the race always advances in the same small steps, so the ski handles the same at any frame rate
     acc+=raw; let n=0;
@@ -6763,6 +7034,11 @@ function proSummary(){
 // gauge stops there), shake (patrols can be shaken), cutoff (the second patrol works ahead of you), boat (how many patrol
 // boats), hold (seconds every patrol is late leaving the bank)}. A run without the optional keys is the run it always was.
 let runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
+// How loud the siren is with the nearest patrol ski d units away: SIREN_FAR at 520, the edge of hearing it, rising to
+// SIREN_FAR+SIREN_UP alongside. It tells the player how close the law is, so it has to stay plainly above the engine: these are
+// about five times the levels it had against the old, quieter engine (.02 and .07), on top of what blip() adds to every note.
+const SIREN_FAR=.13, SIREN_UP=.3;
+function sirenVol(d){return SIREN_FAR+SIREN_UP*(1-d/520);}
 function runBegin(){
   const q=HX.run;
   runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
@@ -6788,7 +7064,7 @@ function runTick(dt){
   runSeen.warn=w;
   // a two-tone siren, louder the closer the nearest patrol is
   runSeen.sir-=dt;
-  if(R.dist<520&&runSeen.sir<=0){runSeen.sir=.36; runSeen.hi=!runSeen.hi; blip(runSeen.hi?740:560,.3,'triangle',.02+.07*(1-R.dist/520));}
+  if(R.dist<520&&runSeen.sir<=0){runSeen.sir=.36; runSeen.hi=!runSeen.hi; blip(runSeen.hi?740:560,.3,'triangle',sirenVol(R.dist));}
   if(R.bust>=100){runFinish('pinched'); return true;}
   if(q.type!=='chase'&&R.cargo<=0){runFinish('gone'); return true;}
   if(q.type==='chase'&&R.clear>=6){runFinish('lost'); return true;}
@@ -6997,7 +7273,8 @@ function cityOn(o){
   riv='auto'; {const a=parseFloat(load(PKEY('o8.pace'))); autoPace=a>=0&&a<=1?a:.5;}
   // steering and aids chosen in the pits are the tour's own; until one is, free play's stand
   for(const q of OPTS){const v=load(PKEY('o8.'+q[0])); if(q[0]!=='sound'&&q[2].some(c=>c[0]===v)) opt[q[0]]=v;}
-  {const q=parseInt(load(PKEY(G.on?'o17.q':'o8.q')),10); if(q>=0&&q<QUAL) QUAL=q;}
+  // the picture level the governor kept for the tour today, never sharper than free play's now
+  {const q=qLoad(); if(q<QUAL) QUAL=q;}
   gmode='pro';
   mode='idle'; paused=false; resAt=0; el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; setLive(false);
   audioFrame(); audioSleep();
@@ -7202,7 +7479,7 @@ document.body.classList.toggle('drag',gmode==='drag'); newLadder();
 if(gmode==='tour'&&tourLive()){sel.r=tour.r; sel.c=tour.c;}
 buildOpts(el.optsMore,'m'); buildOpts(el.optsPause,'p');
 resAction=startCountdown;
-G.on=g3Init(); gcv.hidden=!G.on; if(G.on) g3Models(); QUAL=G.on?pick('o17.q',4,3):pick('o8.q',3,2);
+G.on=g3Init(); gcv.hidden=!G.on; if(G.on) g3Models(); QUAL=qLoad();
 if(!G.on) buildSprites();
 resize(); stage(); refreshSetup(); resize();
 requestAnimationFrame(frame);

@@ -53,7 +53,8 @@ function cityOn(o){
   riv='auto'; {const a=parseFloat(load(PKEY('o8.pace'))); autoPace=a>=0&&a<=1?a:.5;}
   // steering and aids chosen in the pits are the tour's own; until one is, free play's stand
   for(const q of OPTS){const v=load(PKEY('o8.'+q[0])); if(q[0]!=='sound'&&q[2].some(c=>c[0]===v)) opt[q[0]]=v;}
-  {const q=parseInt(load(PKEY(G.on?'o17.q':'o8.q')),10); if(q>=0&&q<QUAL) QUAL=q;}
+  // the picture level the governor kept for the tour today, never sharper than free play's now
+  {const q=qLoad(); if(q<QUAL) QUAL=q;}
   gmode='pro';
   mode='idle'; paused=false; resAt=0; el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; setLive(false);
   audioFrame(); audioSleep();

@@ -541,7 +541,7 @@ Made once for the whole tour, in the tour-wide look (a sports drama on a pro tou
 In Miami (R8) only the race-day, meeting, hotel and Chela's-table rows apply; Camille trains alone and out of sight.
 
 **Look** (portrait prompt; age 29)
-- Woman: lean and long-limbed, sun-bleached blonde hair cropped short at the nape, fair skin tanned and freckled across the nose.
+- Woman (from Dustin's model, 2 Dec 2026): lean and long-limbed, sun-bleached blonde hair pulled back in a high ponytail with loose strands at the temples, fair skin lightly tanned, strong straight brows. Her anchor is made with two cropped renders of the model as references, the face and the three-quarter, cut above the collarbone so none of the model's printed race suit shows: `src/tour/refs/camille-face.jpg` and `camille-34.jpg` ("keep the face, hair and skin; the clothes follow the text"). No shot may say her hair is short or cropped.
 - Man: lean and long-limbed, close-cropped sun-bleached hair, fair skin tanned and freckled across the nose, a day of fair stubble.
 - Both: grey eyes, sharp cheekbones, a thin pale scar on the chin, a still, upright posture that is a little too careful. **Race:** a silver-and-petrol race suit with blank panels. **Off the water:** a tailored navy men's blazer over a plain white tank or tee, dark jeans, worn leather boat shoes, a steel watch on a faded canvas strap. Glamorous the way a sailor is: a face that looks good tired.
 

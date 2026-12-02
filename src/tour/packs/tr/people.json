@@ -43,8 +43,14 @@
   "ri": 10,
   "gear": "a silver-and-petrol race suit with blank panels",
   "ski": "a silver hull with petrol trim and plain silver number plates",
+  "refs": {
+   "w": [
+    "refs/camille-face.jpg",
+    "refs/camille-34.jpg"
+   ]
+  },
   "look": {
-   "w": "lean and long-limbed, sun-bleached blonde hair cropped short at the nape, fair skin tanned and freckled across the nose, grey eyes, sharp cheekbones, a thin pale scar on the chin, a still upright posture",
+   "w": "lean and long-limbed, sun-bleached blonde hair pulled back in a high ponytail with loose strands at the temples, fair skin lightly tanned, strong straight brows, grey eyes, sharp cheekbones, a thin pale scar on the chin, a still upright posture",
    "m": "lean and long-limbed, close-cropped sun-bleached hair, fair skin tanned and freckled across the nose, a day of fair stubble, grey eyes, sharp cheekbones, a thin pale scar on the chin, a still upright posture"
   },
   "wear": {

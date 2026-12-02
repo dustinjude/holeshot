@@ -196,19 +196,19 @@ glacier: lap 10815 units, 13 turns, 77 land blobs, tightest radius 112
   fwd pace 1 grid 3 | bot P10 139.9 | field 126.0..139.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 242 | hops 498 airShare 10.4% highest 6.1 hardestLanding 72 | DNF 0
   fwd pace 1 grid 6 | bot P10 141.0 | field 124.6..141.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 484 airShare 10.1% highest 6.1 hardestLanding 70 | DNF 0
   fwd pace 1 grid 9 | bot P10 140.0 | field 124.6..140.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 502 airShare 10.4% highest 6.1 hardestLanding 68 | DNF 0
-  rev pace 0 grid 0 | bot P1 139.6 | field 139.6..154.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 295 airShare 4.6% highest 9.8 hardestLanding 86 | DNF 0
-  rev pace 0 grid 3 | bot P1 139.4 | field 139.4..150.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 217 airShare 3.6% highest 8.4 hardestLanding 83 | DNF 0
-  rev pace 0 grid 6 | bot P1 139.5 | field 139.5..154.8 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 44 | hops 206 airShare 3.4% highest 10.0 hardestLanding 87 | DNF 0
-  rev pace 0 grid 9 | bot P1 139.4 | field 139.4..155.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 203 airShare 3.6% highest 8.9 hardestLanding 87 | DNF 0
-  rev pace 0.5 grid 0 | bot P3 138.9 | field 138.2..143.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 357 airShare 6.4% highest 11.3 hardestLanding 86 | DNF 0
-  rev pace 0.5 grid 3 | bot P7 141.0 | field 137.1..142.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 309 airShare 5.3% highest 9.9 hardestLanding 86 | DNF 0
-  rev pace 0.5 grid 6 | bot P4 139.6 | field 136.8..143.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 309 airShare 5.5% highest 9.2 hardestLanding 87 | DNF 0
-  rev pace 0.5 grid 9 | bot P3 139.2 | field 136.6..144.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 187 | hops 283 airShare 5.4% highest 10.5 hardestLanding 87 | DNF 0
-  rev pace 1 grid 0 | bot P10 141.2 | field 125.7..141.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 374 | hops 413 airShare 7.6% highest 10.5 hardestLanding 86 | DNF 0
-  rev pace 1 grid 3 | bot P10 141.2 | field 123.5..141.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 375 airShare 7.1% highest 12.0 hardestLanding 89 | DNF 0
-  rev pace 1 grid 6 | bot P10 140.9 | field 123.5..140.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 386 airShare 7.0% highest 12.0 hardestLanding 88 | DNF 0
-  rev pace 1 grid 9 | bot P10 141.0 | field 123.5..141.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 396 | hops 384 airShare 7.4% highest 12.0 hardestLanding 88 | DNF 0
-  glacier over 24 races | buoy contacts 0.2 a race (bot 0.0) | wrong-side passes 0 of 9300 (bot 0) | off-course episodes 0 (0 steps): 0 outside, 0 inside
+  rev pace 0 grid 0 | bot P1 138.6 | field 138.6..155.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 374 | hops 250 airShare 4.0% highest 8.2 hardestLanding 84 | DNF 0
+  rev pace 0 grid 3 | bot P1 139.3 | field 139.3..151.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 283 airShare 4.7% highest 8.7 hardestLanding 88 | DNF 0
+  rev pace 0 grid 6 | bot P1 138.5 | field 138.5..155.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 220 | hops 201 airShare 3.4% highest 10.0 hardestLanding 79 | DNF 0
+  rev pace 0 grid 9 | bot P1 138.3 | field 138.3..155.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 200 airShare 3.5% highest 9.8 hardestLanding 88 | DNF 0
+  rev pace 0.5 grid 0 | bot P6 140.6 | field 138.2..144.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 418 | hops 357 airShare 5.9% highest 11.4 hardestLanding 88 | DNF 0
+  rev pace 0.5 grid 3 | bot P3 138.7 | field 137.6..142.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 330 | hops 372 airShare 6.3% highest 10.3 hardestLanding 86 | DNF 0
+  rev pace 0.5 grid 6 | bot P3 138.6 | field 137.1..143.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 352 | hops 332 airShare 5.7% highest 10.1 hardestLanding 88 | DNF 0
+  rev pace 0.5 grid 9 | bot P2 138.1 | field 136.8..143.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 220 | hops 319 airShare 5.5% highest 11.2 hardestLanding 86 | DNF 0
+  rev pace 1 grid 0 | bot P10 140.0 | field 124.7..140.0 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 330 | hops 405 airShare 7.5% highest 11.6 hardestLanding 85 | DNF 0
+  rev pace 1 grid 3 | bot P10 140.9 | field 124.0..140.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 242 | hops 407 airShare 7.7% highest 10.6 hardestLanding 86 | DNF 0
+  rev pace 1 grid 6 | bot P10 141.1 | field 124.0..141.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 372 airShare 7.0% highest 11.2 hardestLanding 87 | DNF 0
+  rev pace 1 grid 9 | bot P10 139.4 | field 124.0..139.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 394 airShare 7.4% highest 11.1 hardestLanding 87 | DNF 0
+  glacier over 24 races | buoy contacts 0.0 a race (bot 0.0) | wrong-side passes 0 of 9360 (bot 0) | off-course episodes 0 (0 steps): 0 outside, 0 inside
 lagoon: lap 11772 units, 16 turns, 72 land blobs, tightest radius 117
   fwd pace 0 grid 0 | bot P1 149.1 | field 149.1..167.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 173 airShare 2.0% highest 3.4 hardestLanding 45 | DNF 0
   fwd pace 0 grid 3 | bot P1 150.5 | field 150.5..168.8 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 22 | hops 166 airShare 1.9% highest 3.9 hardestLanding 52 | DNF 0
@@ -248,19 +248,19 @@ river: lap 11468 units, 15 turns, 356 land blobs, tightest radius 133
   fwd pace 1 grid 3 | bot P10 145.6 | field 129.6..145.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 220 airShare 2.6% highest 2.5 hardestLanding 36 | DNF 0
   fwd pace 1 grid 6 | bot P10 143.6 | field 128.1..143.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 44 | hops 173 airShare 2.0% highest 2.5 hardestLanding 39 | DNF 0
   fwd pace 1 grid 9 | bot P10 143.7 | field 128.1..143.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 164 airShare 2.0% highest 2.4 hardestLanding 36 | DNF 0
-  rev pace 0 grid 0 | bot P1 143.3 | field 143.3..158.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 66 | hops 272 airShare 2.8% highest 2.1 hardestLanding 34 | DNF 0
-  rev pace 0 grid 3 | bot P1 144.7 | field 144.7..157.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 66 | hops 215 airShare 2.2% highest 2.2 hardestLanding 32 | DNF 0
-  rev pace 0 grid 6 | bot P1 143.5 | field 143.5..158.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 173 airShare 1.7% highest 2.3 hardestLanding 34 | DNF 0
-  rev pace 0 grid 9 | bot P1 143.4 | field 143.4..158.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 133 airShare 1.3% highest 1.9 hardestLanding 30 | DNF 0
-  rev pace 0.5 grid 0 | bot P1 143.2 | field 143.2..147.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 308 | hops 311 airShare 3.7% highest 2.1 hardestLanding 34 | DNF 0
-  rev pace 0.5 grid 3 | bot P3 144.1 | field 141.7..147.1 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 220 | hops 281 airShare 3.1% highest 2.2 hardestLanding 34 | DNF 0
-  rev pace 0.5 grid 6 | bot P3 143.0 | field 141.5..146.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 218 airShare 2.4% highest 1.8 hardestLanding 29 | DNF 0
-  rev pace 0.5 grid 9 | bot P3 143.1 | field 141.6..146.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 44 | hops 229 airShare 2.5% highest 2.3 hardestLanding 34 | DNF 0
-  rev pace 1 grid 0 | bot P10 144.4 | field 128.6..144.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 176 | hops 257 airShare 3.1% highest 3.0 hardestLanding 40 | DNF 0
-  rev pace 1 grid 3 | bot P10 145.6 | field 126.6..145.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 265 airShare 3.0% highest 2.3 hardestLanding 34 | DNF 0
-  rev pace 1 grid 6 | bot P10 144.8 | field 126.6..144.8 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 181 airShare 2.1% highest 2.4 hardestLanding 33 | DNF 0
-  rev pace 1 grid 9 | bot P10 144.9 | field 126.6..144.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 22 | hops 201 airShare 2.3% highest 1.8 hardestLanding 30 | DNF 0
-  river over 24 races | buoy contacts 0.0 a race (bot 0.0) | wrong-side passes 0 of 10680 (bot 0) | off-course episodes 0 (0 steps): 0 outside, 0 inside
+  rev pace 0 grid 0 | bot P1 143.4 | field 143.4..158.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 66 | hops 202 airShare 2.1% highest 2.2 hardestLanding 30 | DNF 0
+  rev pace 0 grid 3 | bot P1 144.9 | field 144.9..156.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 66 | hops 211 airShare 2.2% highest 2.5 hardestLanding 36 | DNF 0
+  rev pace 0 grid 6 | bot P1 143.6 | field 143.6..158.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 167 airShare 1.7% highest 2.4 hardestLanding 31 | DNF 0
+  rev pace 0 grid 9 | bot P1 143.5 | field 143.5..158.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 44 | hops 154 airShare 1.5% highest 1.8 hardestLanding 28 | DNF 0
+  rev pace 0.5 grid 0 | bot P2 143.3 | field 143.1..147.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 283 airShare 3.2% highest 2.1 hardestLanding 32 | DNF 0
+  rev pace 0.5 grid 3 | bot P3 144.2 | field 141.8..147.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 269 airShare 3.0% highest 2.3 hardestLanding 35 | DNF 0
+  rev pace 0.5 grid 6 | bot P3 143.0 | field 141.5..146.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 221 airShare 2.5% highest 2.2 hardestLanding 34 | DNF 0
+  rev pace 0.5 grid 9 | bot P3 143.2 | field 141.6..147.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 198 | hops 253 airShare 2.8% highest 2.2 hardestLanding 32 | DNF 0
+  rev pace 1 grid 0 | bot P10 144.7 | field 128.6..144.7 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 330 | hops 298 airShare 3.4% highest 3.1 hardestLanding 38 | DNF 0
+  rev pace 1 grid 3 | bot P10 146.2 | field 126.7..146.2 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 233 airShare 2.7% highest 2.1 hardestLanding 32 | DNF 0
+  rev pace 1 grid 6 | bot P10 144.4 | field 126.7..144.4 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 132 | hops 232 airShare 2.7% highest 2.9 hardestLanding 38 | DNF 0
+  rev pace 1 grid 9 | bot P10 144.3 | field 126.7..144.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 252 airShare 2.9% highest 2.0 hardestLanding 32 | DNF 0
+  river over 24 races | buoy contacts 0.0 a race (bot 0.0) | wrong-side passes 0 of 10800 (bot 0) | off-course episodes 0 (0 steps): 0 outside, 0 inside
 cayman: lap 40809 units, 6 turns, 662 land blobs, tightest radius 530
   fwd pace 0 grid 0 | bot P1 160.1 | field 160.1..179.3 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 88 | hops 189 airShare 2.6% highest 7.1 hardestLanding 56 | DNF 0
   fwd pace 0 grid 3 | bot P1 159.8 | field 159.8..179.5 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 154 | hops 177 airShare 2.4% highest 5.8 hardestLanding 46 | DNF 0
@@ -287,4 +287,4 @@ cayman: lap 40809 units, 6 turns, 662 land blobs, tightest radius 530
   rev pace 1 grid 6 | bot P10 161.9 | field 145.0..161.9 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 110 | hops 462 airShare 9.7% highest 17.4 hardestLanding 106 | DNF 0
   rev pace 1 grid 9 | bot P10 161.6 | field 145.0..161.6 | offCourseSteps 0 rescues 0 bankSteps 0 bumpSteps 66 | hops 467 airShare 9.7% highest 18.4 hardestLanding 111 | DNF 0
   cayman over 24 races | buoy contacts 0.0 a race (bot 0.0) | wrong-side passes 0 of 1440 (bot 0) | off-course episodes 0 (0 steps): 0 outside, 0 inside
-all: 264 races | off-course episodes 3, steps 199 | rescues 0 | DNF 0 | buoy contacts 91 (0.34 a race, bot 5) | wrong-side passes 0 of 122100 (bot 0)
+all: 264 races | off-course episodes 3, steps 199 | rescues 0 | DNF 0 | buoy contacts 89 (0.34 a race, bot 4) | wrong-side passes 0 of 122280 (bot 0)
