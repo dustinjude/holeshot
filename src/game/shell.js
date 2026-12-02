@@ -60,7 +60,8 @@ let qRing=[],qProbe=null,qHold=0;
 const V={ox:0,oy:0,c:1,s:0,rot:0};
 const keys={left:false,right:false,lift:false}, ptrs=new Map(), inp={steer:0,dig:true,brk:0};
 let stick=null;
-const snd={ac:null};
+// The race's sound. Besides the audio nodes, it keeps what knocks() needs between steps (see there).
+const snd={ac:null,bump:0,kt:0,touchT:-9,ramT:-9,ram:0};
 
 function store(k,v){try{localStorage.setItem(KEY+k,String(v));}catch(e){}}
 function load(k){try{return localStorage.getItem(KEY+k);}catch(e){return null;}}
@@ -277,7 +278,7 @@ function reset(){
   stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
   stick=null; ptrs.clear(); ST.id=null; tagA=tagB=null; gapT=0;
   camX=pl.x; camY=pl.y; camA=PATH[(pl.idx+4)%N].h;
-  landSeen=0;
+  landSeen=0; knockReset();
   if(G.on) g3Skis(); else dressSkis();
   hudLabels();
   if(isArc()) arcadeSetup(); else objs=[];
@@ -685,7 +686,7 @@ function dragUpdate(dt){
   const o=ais[0];
   if(o.go!=null&&o.go<0&&!dg.oFoul){dg.oFoul=true; flash(o.name+' red light','',1400);}
   if(pl.v>stat.vmax) stat.vmax=pl.v;
-  if(pl.lands!==landSeen){landSeen=pl.lands; shake=Math.max(shake,Math.min(4,pl.land*.06)); blip(70,.1,'sine',Math.min(.2,pl.land*.004));}
+  if(pl.lands!==landSeen){landSeen=pl.lands; shake=Math.max(shake,Math.min(4,pl.land*.06)); splash(pl.land);}
   // the run is over once both are across the line, or one is and the other is well beaten
   const a=pl.fin, b=o.fin;
   if(!dg.done&&(a!=null&&b!=null||a!=null&&wd.t>a+2||b!=null&&wd.t>b+(pl.go==null?1.5:2.5))) dragFinish();
@@ -939,10 +940,10 @@ function update(dt){
         }
         lapSeen=pl.lap;
       }
-      if(pl.bump>.27){shake=Math.max(shake,2.2); blip(90,.12,'sine',.2);}
+      knocks(dt);
       if(pl.lands!==landSeen){
-        // back on the water: a thump, and a warning if the bars were turned when it came down
-        landSeen=pl.lands; shake=Math.max(shake,Math.min(5,pl.land*.07)); blip(70,.1,'sine',Math.min(.22,pl.land*.004));
+        // back on the water: a splash, and a warning if the bars were turned when it came down
+        landSeen=pl.lands; shake=Math.max(shake,Math.min(5,pl.land*.07)); splash(pl.land);
         if(pl.land>18&&pl.crook>.7){stat.rough++; flash('Rough landing','bad',700); buzz(18);}
       }
       if(gmode==='run'&&runTick(dt)){}
@@ -1236,23 +1237,52 @@ function showTab(t){
 }
 
 // ---------- sound ----------
+// How many cylinders each craft's engine has. A four-stroke fires on half its cylinders each turn, so at the same revs the
+// Yamaha and Kawasaki fours sound a third higher than the Sea-Doo threes. Only the sound reads this, so it lives here, not in CRAFTS.
+const CYL={'Sea-Doo 325':3,'Sea-Doo 350':3,'Yamaha GP1800':4,'Yamaha FX SVHO':4,'Kawasaki Ultra':4};
+// Out of the water the engine flares at once: the note jumps this much (one and a half semitones) on top of the slower rise in
+// rpm that core.js models, and the sound brightens and roughens with it.
+const AIR_REV=Math.pow(2,1.5/12);
+// Levels, set from offline renders through a model of a phone speaker (nothing much under 300 Hz) and still to be judged by ear on
+// Dustin's phone. The engine plays at ENG_G idling and ENG_THR more at full throttle. WATER_G is the hull's hiss at top speed on
+// flat water, as it was before the engine was made louder, so it now sits well under the engine. CUE_G turns up every note the race
+// plays (blip: the countdown, the lap and flag notes, a clean buoy, the arcade's, the fanfares, the siren). Those notes were set
+// against an engine about 16 dB quieter on a phone; left alone, a lap note is 17 dB under this one and the countdown is under the
+// idling engine. At 2.5 a lap note is about 9 dB under the racing engine and the countdown 4 dB over the idling one.
+const ENG_G=.2, ENG_THR=.1, WATER_G=.06, CUE_G=2.5;
 function audioInit(){
   if(snd.ac||opt.sound!=='on') return;
   // On an iPhone this states what Web Audio does there anyway: it plays alongside the player's music and the silent switch mutes it.
   try{if(navigator.audioSession) navigator.audioSession.type='ambient';}catch(e){}
   try{
     const AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
-    const master=ac.createGain(); master.gain.value=.5; master.connect(ac.destination);
-    const o1=ac.createOscillator(), o2=ac.createOscillator(), lp=ac.createBiquadFilter(), eg=ac.createGain();
-    o1.type='sawtooth'; o2.type='square'; lp.type='lowpass'; lp.frequency.value=600; eg.gain.value=0;
-    o1.connect(lp); o2.connect(lp); lp.connect(eg); eg.connect(master); o1.start(); o2.start();
+    // Everything leaves through a compressor, so the race can play loud on a phone speaker and a splash or a fanfare on top of the
+    // engine is held down instead of clipping. The compressor also adds some make-up gain of its own.
+    const master=ac.createGain(), comp=ac.createDynamicsCompressor();
+    master.gain.value=.8; comp.threshold.value=-18; comp.knee.value=8; comp.ratio.value=4; comp.attack.value=.004; comp.release.value=.2;
+    master.connect(comp); comp.connect(ac.destination);
+    // The engine's level and the water's. They are made straight after the master, so a check that reads the context's gains in
+    // the order they were made still finds them second and third.
+    const eg=ac.createGain(), wg=ac.createGain(); eg.gain.value=0; wg.gain.value=0;
+    // The engine: a sawtooth at the firing rate and a quieter square a hair above it, so the two beat slowly. Nothing plays below
+    // the firing rate, where a phone speaker plays almost nothing. A soft clipper (tanh) then adds the upper harmonics that carry
+    // the note on a phone, more of them the harder it is driven, so throttle and air make it bark. Last, a resonant low-pass that
+    // opens with the revs, and a lift round 1.1 kHz, where a phone speaker is at its best.
+    const o1=ac.createOscillator(), o2=ac.createOscillator(), g2=ac.createGain(), drive=ac.createGain(), clip=ac.createWaveShaper();
+    const lp=ac.createBiquadFilter(), pk=ac.createBiquadFilter(), curve=new Float32Array(1024);
+    for(let i=0;i<1024;i++) curve[i]=Math.tanh(2*(i/511.5-1))/Math.tanh(2);
+    o1.type='sawtooth'; o2.type='square'; g2.gain.value=.35; drive.gain.value=.6; clip.curve=curve; clip.oversample='2x';
+    lp.type='lowpass'; lp.frequency.value=1000; lp.Q.value=2;
+    pk.type='peaking'; pk.frequency.value=1100; pk.Q.value=.8; pk.gain.value=6;
+    o1.connect(drive); o2.connect(g2); g2.connect(drive); drive.connect(clip); clip.connect(lp); lp.connect(pk); pk.connect(eg);
+    eg.connect(master); o1.start(); o2.start();
+    // A second of noise: the hiss of the hull on the water, and every splash, knock and scrape (hit) plays a piece of it.
     const len=ac.sampleRate, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0);
     for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
     const ns=ac.createBufferSource(); ns.buffer=buf; ns.loop=true;
     const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1800; bp.Q.value=.6;
-    const wg=ac.createGain(); wg.gain.value=0;
     ns.connect(bp); bp.connect(wg); wg.connect(master); ns.start();
-    snd.ac=ac; snd.master=master; snd.o1=o1; snd.o2=o2; snd.lp=lp; snd.eg=eg; snd.wg=wg;
+    snd.ac=ac; snd.master=master; snd.buf=buf; snd.o1=o1; snd.o2=o2; snd.drive=drive; snd.lp=lp; snd.eg=eg; snd.wg=wg;
   }catch(e){snd.ac=null;}
 }
 // iOS stops a page's sound for a call, Siri, the app switcher or a lock, and lets it start again only inside a tap. So the race
@@ -1274,9 +1304,11 @@ function audioSleep(){
   if(ac.state==='closed') return;
   try{const p=ac.suspend(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
 }
-// How slowly (a time constant in seconds) the engine and the water fade once the results plate is up after the flag.
-// At .3 a cruising engine (gain .075) is below .001 about 1.3 s after the plate; the old fade (.06) cut it in a quarter of a second.
-const ROLL_OUT=.3;
+// How slowly (time constants in seconds) the engine fades. ROLL_OUT is for the engine and the water once the results plate is up
+// after the flag: at .25 a cruising engine (gain about .23) is below .001 about 1.4 s after the plate. CUT is for a pause, a
+// hidden page or Sound turned off: at .04 a full-throttle engine (.3) is below .001 in under a quarter of a second. Both were
+// shortened when the engine was made louder, so it is gone as soon after the plate or a pause as the quieter one was.
+const ROLL_OUT=.25, CUT=.04;
 function audioFrame(){
   if(!snd.ac) return;
   try{
@@ -1284,21 +1316,93 @@ function audioFrame(){
     // then rolls away. A pause, a hidden page or Sound turned off silence it at once.
     const live=opt.sound==='on'&&!paused&&!document.hidden&&(mode==='race'||mode==='count'||(mode==='done'&&resAt>0));
     const roll=!live&&mode==='done'&&opt.sound==='on'&&!document.hidden;
-    const t=snd.ac.currentTime, f=pl.rpm/60*1.5;
-    snd.o1.frequency.setTargetAtTime(f,t,.04); snd.o2.frequency.setTargetAtTime(f*.5,t,.04);
-    snd.lp.frequency.setTargetAtTime(350+pl.rpm*.18,t,.05);
-    snd.eg.gain.setTargetAtTime(live?.05+.07*pl.thr:0,t,roll?ROLL_OUT:.06);
-    snd.wg.gain.setTargetAtTime(live?.06*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:.1);
+    const t=snd.ac.currentTime, air=pl.air>0, f=pl.rpm/60*(CYL[pl.craft]||3)/2*(air?AIR_REV:1);
+    snd.o1.frequency.setTargetAtTime(f,t,.04); snd.o2.frequency.setTargetAtTime(f*1.003,t,.04);
+    // more throttle drives the clipper harder and opens the filter with the revs; in the air both go further
+    snd.drive.gain.setTargetAtTime(.6+1.2*pl.thr+(air?.5:0),t,.05);
+    snd.lp.frequency.setTargetAtTime((600+pl.rpm*.25)*(air?1.4:1),t,.05);
+    snd.eg.gain.setTargetAtTime(live?ENG_G+ENG_THR*pl.thr:0,t,roll?ROLL_OUT:live?.06:CUT);
+    // The hull's hiss stops within a few hundredths of a second of leaving the water, and comes back on landing.
+    snd.wg.gain.setTargetAtTime(live&&!air?WATER_G*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:air?.02:.1);
   }catch(e){}
 }
+// One note: vol is its level among the race's notes, before CUE_G.
 function blip(freq,dur,type,vol){
   if(!snd.ac||opt.sound!=='on') return;
   try{
     const ac=snd.ac, t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
     o.type=type||'sine'; o.frequency.value=freq;
-    g.gain.setValueAtTime(vol||.2,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    g.gain.setValueAtTime((vol||.2)*CUE_G,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
     o.connect(g); g.connect(snd.master); o.start(t); o.stop(t+dur+.02);
   }catch(e){}
+}
+// One splash, knock or scrape: a piece of the stored noise from a random place in it, through a band-pass at f (Q q), rising to
+// gain g in att seconds and dying away over dec, panned when pan is given (-1 left to 1 right). With f0 it also plays a sine that
+// falls from f0 to f1 Hz over sw seconds at gain sg, for the body of a knock. Every source is stopped when its sound is over.
+function hit(o){
+  if(!snd.ac||opt.sound!=='on') return;
+  try{
+    const ac=snd.ac, t=ac.currentTime, att=o.att||.004;
+    let out=snd.master;
+    if(o.pan&&ac.createStereoPanner){const p=ac.createStereoPanner(); p.pan.value=clamp(o.pan,-1,1); p.connect(out); out=p;}
+    if(o.g>0){
+      const s=ac.createBufferSource(), b=ac.createBiquadFilter(), g=ac.createGain(), end=t+att+o.dec;
+      s.buffer=snd.buf; s.loop=true; b.type='bandpass'; b.frequency.value=o.f; b.Q.value=o.q||1;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(o.g,t+att); g.gain.exponentialRampToValueAtTime(.001,end);
+      s.connect(b); b.connect(g); g.connect(out); s.start(t,Math.random()*.9); s.stop(end+.02);
+    }
+    if(o.f0&&o.sg>0){
+      const w=ac.createOscillator(), g=ac.createGain(), end=t+o.sw+.04;
+      w.type='sine'; w.frequency.setValueAtTime(o.f0,t); w.frequency.exponentialRampToValueAtTime(o.f1,t+o.sw);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(o.sg,t+.004); g.gain.exponentialRampToValueAtTime(.001,end);
+      w.connect(g); g.connect(out); w.start(t); w.stop(end+.02);
+    }
+  }catch(e){}
+}
+// A landing. pl.land says how hard the hull came down: about 23 is a typical landing, over 40 a big one (about one in five).
+// The splash grows and lasts longer with it; only a big landing adds the low slap of the hull coming down flat, or the slaps
+// would come every few seconds on rough water. SPLASH_G is set from an offline render through a phone-speaker model: a typical
+// landing about 11 dB under the engine, a big one within about 6 dB of it. Dustin's ear on his phone has the last word.
+const SPLASH_G=1.1, SLAP_G=.3;
+function splash(land){
+  const k=clamp(land/40,.3,1.5);
+  hit({f:900,q:.7,g:SPLASH_G*k,att:.006,dec:.18+.004*land,f0:land>40?190:0,f1:70,sw:.09,sg:SLAP_G*Math.min(1,k)});
+}
+// A turn buoy or a bank: a hollow knock, a falling note with some noise on it. A ski against the player's is a contact instead.
+const BONK_G=2.5, BONK_TONE=.6;
+function bonk(){hit({f:600,q:1,g:BONK_G,att:.003,dec:.14,f0:240,f1:150,sw:.08,sg:BONK_TONE});}
+// Another ski against the player's: a short scrape and a knock, from the side it is on (at most .6 of the way to one ear, so both
+// still hear it). A rub that goes on repeats it about four times a second, so a repeat is the scrape alone, and quieter.
+const RUB_G=1.4, RUB_TONE=.8;
+function rub(pan,again){hit({f:1500,q:1,g:again?RUB_G*.5:RUB_G,att:.003,dec:.06,pan,f0:again?0:250,f1:220,sw:.04,sg:RUB_TONE});}
+// What the player's ski runs into, checked on every step of a race; it shakes the view even with the sound off.
+// A contact is another ski within TOUCH_R that is still closing on the player at TOUCH_V or more, the closing speed collide() in
+// core.js counts as a contact, heard at most every TOUCH_GAP seconds (core.js counts one at most every quarter second too).
+// A buoy or a bank sets pl.bump to .3, which then counts down: the knock plays on the step it rises, not on every step it is
+// high. A ski that close is a contact rather than a buoy, and a ram in a run from the law already has its own sound (run.js), so
+// neither plays a knock; nothing plays for TOUCH_AGAIN seconds after a ram.
+const TOUCH_R=36, TOUCH_V=50, TOUCH_GAP=.25, TOUCH_AGAIN=.4;
+function knockReset(){snd.bump=pl.bump; snd.kt=0; snd.touchT=snd.ramT=-9; snd.ram=wd.run?wd.run.hits:0;}
+function knocks(dt){
+  snd.kt+=dt;
+  if(wd.run&&wd.run.hits!==snd.ram){snd.ram=wd.run.hits; snd.ramT=snd.kt;}
+  const ram=snd.kt-snd.ramT<TOUCH_AGAIN;
+  let o=null, od=1e9, touch=false;
+  for(const s of skis) if(s!==pl){const d=Math.hypot(s.x-pl.x,s.y-pl.y); if(d<od){od=d; o=s;}}
+  if(o&&od<TOUCH_R){
+    const dx=o.x-pl.x, dy=o.y-pl.y, cl=-((o.vx-pl.vx)*dx+(o.vy-pl.vy)*dy)/(od||1);
+    if(cl>=TOUCH_V&&snd.kt-snd.touchT>=TOUCH_GAP){
+      const again=snd.kt-snd.touchT<TOUCH_AGAIN, side=(dy*Math.cos(pl.h)-dx*Math.sin(pl.h))/(od||1);
+      touch=true; snd.touchT=snd.kt;
+      if(!ram) rub(clamp(side,-1,1)*.6,again);
+      if(!calm) shake=Math.max(shake,1.2);
+    }
+  }
+  if(pl.bump>snd.bump+.01&&pl.bump>.27){
+    shake=Math.max(shake,2.2);
+    if(!touch&&od>=TOUCH_R&&!ram) bonk();
+  }
+  snd.bump=pl.bump;
 }
 // the white flag: two short high notes 150 ms apart
 function whiteFlag(){blip(990,.1,'square',.1); setTimeout(()=>blip(990,.1,'square',.1),150);}
