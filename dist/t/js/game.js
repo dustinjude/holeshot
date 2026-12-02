@@ -51,6 +51,44 @@ const RACERS=[
   {name:'Chris',full:'Chris Macclugage',num:46,launch:1.02,corner:1.01,chopR:1.05,hull:'#c98a3e',trim:'#fcfdfb'},
   {name:'Dustin',full:'Dustin Charrier',num:40,launch:1.05,corner:1.05,chopR:1.06,hull:'#1f5fd6',trim:'#ffc62a'}];
 for(const r of RACERS) if(!r.full) r.full=r.name;
+//<R1 riders>
+// The pro tour's field of twelve (docs/tour/tech.md 3.1): the ten above, the player in Dustin's slot (ri 9), and two invented
+// rivals appended after them. Their ratings are placeholders that each sum to 3.16, the roster's ceiling (GDD 6.2). craft is
+// the machine each rides in a pro field; team shows on the results. aggr is how hard each dives for the inside of a turn
+// when the player is alongside (see aiDrive). fear is Nico's: in a moto whose chop is at least fear.chop his turning drops
+// by fear.turn (counted as form, inside the cap) and his rough-water rating becomes fear.chopR.
+// Camille rides the Sea-Doo 325 (craft 0), not the 350 tech.md 3.1 first gave her: on the 350's twitchy hull (stab .8) her
+// rough-water rating was wasted and she averaged 4.1 at pace 1 in `sim --pro`, outside the top four GDD 6.1 asks for; on
+// the 325 she averages 3.5, level with Vanjae, whose ratings sum to the same 3.16.
+// Free play never uses ri 10 or 11: every free-play path loops over RACERS, and RIDERS[ri] is the same object as RACERS[ri]
+// for ri 0 to 9, so free play races exactly as before.
+const RIVALS=[
+  {name:'Camille',full:'Camille Roux',num:11,launch:1.00,corner:1.04,chopR:1.12,hull:'#c9ced6',trim:'#0e4d64',craft:0,team:'Northwake',aggr:.3},
+  {name:'Nico',full:'Nico Altamar',num:7,launch:1.14,corner:1.06,chopR:.96,hull:'#c8102e',trim:'#eef1f4',craft:2,team:'Altamar Racing',aggr:.75,
+   fear:{chop:.6,turn:-.02,chopR:.92}}];
+const RIDERS=RACERS.concat(RIVALS);
+const RIDER_ID=['vanjae','vaylon','deven','garrett','tory','andre','jj','gj','chris','dustin','camille','nico'];
+const RIDER_REAL=[1,1,1,1,1,1,1,1,1,1,0,0];
+// The third grid row of a twelve-rider field, four path points behind BACK.
+const BACK2=2;
+// A landing that takes more than HARD_LAND units a second off a ski is a hard landing (W.ev 'land', read by tele.js as a
+// possible crash). The most a landing can take is 14% of the speed. Measured with `sim --pro --crash` (Dec 1 2026): the
+// median landing takes 6, one in a hundred 31; about one landing in a thousand takes more than 35, none at all at paces 0
+// and .5, and at pace 1 about two a moto across the field of twelve, nearly all at Toba and Daytona.
+const HARD_LAND=35;
+// Story form on a ski, capped at FORM_CAP summed across top, turn and launch: past it all three are scaled down together
+// (tech.md 0.2). mode 'axis' caps each axis on its own instead (rules.capMode).
+const FORM_CAP=.02;
+function capForm(f,mode){
+  const o={top:+(f&&f.top)||0,turn:+(f&&f.turn)||0,launch:+(f&&f.launch)||0};
+  if(mode==='axis'){for(const k in o) o[k]=clamp(o[k],-FORM_CAP,FORM_CAP); return o;}
+  const sum=Math.abs(o.top)+Math.abs(o.turn)+Math.abs(o.launch);
+  if(sum>FORM_CAP) for(const k in o) o[k]*=FORM_CAP/sum;
+  return o;
+}
+// A per-rider option given either by ri or by id ('nico').
+function byRider(m,ri){return m?(m[ri]!==undefined?m[ri]:m[RIDER_ID[ri]]):undefined;}
+//</R1 riders>
 const CRAFTS=[
   {name:'Sea-Doo 325',top:1.00,acc:1.07,turn:1.06,stab:.97,sh:{L:21,S:18,B:7.7,bow:13,seat:14,deck:0,mark:1}},
   {name:'Sea-Doo 350',top:1.04,acc:1.12,turn:.93,stab:.8,sh:{L:22.5,S:18,B:7.8,bow:11,seat:13,deck:0,mark:2}},
@@ -344,7 +382,7 @@ function makeWorld(site,rev){
 }
 
 function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
-  const r=RACERS[ri], c=CRAFTS[ci]; md=md||NOMOD;
+  const r=RIDERS[ri], c=CRAFTS[ci]; md=md||NOMOD;
   return {name:r.name,full:r.full,num:r.num,craft:c.name,hull:r.hull,trim:r.trim,sh:c.sh,ri,me,ai:!me,
     x:p.x-p.ty*grid,y:p.y+p.tx*grid,h:p.h,vx:0,vy:0,v:0,steer:0,thr:0,brk:0,slip:0,rough:0,lean:0,rpm:1800,
     z:0,vz:0,hw:null,hv0:0,air:0,kick:0,land:0,crook:0,lands:0,soft:0,wakeR:0,wakeCd:0,hops:0,
@@ -361,7 +399,8 @@ function makeSki(ri,ci,me,p,grid,laneT,idx,lv,md){
 // line the field up just past the start line: five on the front row with the player, five behind
 // order: optional, the riders in the order they finished the last moto; the grid is then lined up in that order,
 // the front row first. Without it the player starts on the front row and the rest fill in round them.
-function gridUp(W,pr,pc,pace,pm,rm,order){
+function gridUp(W,pr,pc,pace,pm,rm,order,o){
+  if(o) return gridPro(W,pr,pc,pace,pm,rm,order,o);
   const sw=W.path[FRONT].w, k=Math.min(1,(sw-38)/147), front=[-112,56,0,112], back=[-112,-56,0,56,112], lm=W.site.lane-70, lv=rivalSpec(pace);
   let n=0;
   W.skis=[]; W.t=0; W.go=false;
@@ -384,11 +423,47 @@ function gridUp(W,pr,pc,pace,pm,rm,order){
   for(const s of W.skis) s.tn=first;
   return W.pl;
 }
+//<R1 grid>
+// gridUp with its ninth argument, o={field, grid12, form, fear, aggr, capMode}: the pro tour's field (tech.md 3.1).
+// field: the riders by ri, the player included (all of RIDERS if left out). They line up three rows of four at FRONT, BACK
+// and BACK2, each row filled from the inside of turn 1 outward, in the order given by order, or with the player first and
+// the rest in the field's order. grid12:false with ten or fewer riders uses free play's ten slots instead.
+// A rival rides its own craft (RIVALS' craft); the roster keeps free play's. form ({ri or id: {top,turn,launch}}) scales a
+// rival's numbers under the summed cap; fear ({ri or id: false}) cancels a rider's fear, which otherwise applies when the
+// moto's chop reaches it and counts inside the cap. aggr ({ri or id: n}) overrides a rider's own aggr.
+function gridPro(W,pr,pc,pace,pm,rm,order,o){
+  const sw=W.path[FRONT].w, k=Math.min(1,(sw-38)/147), lm=W.site.lane-70, lv=rivalSpec(pace);
+  const field=o.field||RIDERS.map((r,i)=>i), seq=order||[pr].concat(field.filter(i=>i!==pr));
+  const first=Math.max(0,W.turns.findIndex(t=>t.idx>FRONT)), t1=W.turns[first], sg=t1&&!t1.right?-1:1;
+  let slots;
+  if(o.grid12===false&&seq.length<=10) slots=[[FRONT,-56],[FRONT,0],[FRONT,56],[FRONT,-112],[FRONT,112],[BACK,-56],[BACK,0],[BACK,56],[BACK,-112],[BACK,112]];
+  else{slots=[]; for(const row of [FRONT,BACK,BACK2]) for(const x of [84,28,-28,-84]) slots.push([row,x*sg]);}
+  W.skis=[]; W.t=0; W.go=false;
+  seq.forEach((i,n)=>{
+    const q=slots[Math.min(n,slots.length-1)], me=i===pr, r=RIDERS[i];
+    const ci=me?pc:r.craft!=null?r.craft:(i*2+1)%CRAFTS.length;
+    const s=makeSki(i,ci,me,W.path[q[0]],q[1]*k,me?0:(hash(i,7,3)*2-1)*lm,q[0],lv,me?pm:rm);
+    if(!me){
+      // fear follows the chop: it is form for this moto, inside the cap, and swaps the rider's rough-water rating
+      const fe=r.fear&&W.env.chop>=r.fear.chop&&byRider(o.fear,i)!==false, f=Object.assign({top:0,turn:0,launch:0},byRider(o.form,i));
+      if(fe){f.turn=(+f.turn||0)+r.fear.turn; s.stab*=r.fear.chopR/r.chopR; s.fear=true;}
+      const c=capForm(f,o.capMode);
+      s.top*=1+c.top; s.turn*=1+c.turn; s.launch*=1+c.launch; s.form=c;
+      const ag=byRider(o.aggr,i); if(ag!=null||r.aggr) s.aggr=ag!=null?+ag:r.aggr;
+    }
+    if(r.team) s.team=r.team;
+    W.skis.push(s); if(me) W.pl=s;
+  });
+  for(const t of W.turns) t.wob=0;
+  for(const s of W.skis) s.tn=first;
+  return W.pl;
+}
+//</R1 grid>
 
 // ---------- runs from the law ----------
 // The player alone on the line with a load to carry, or just the law to lose. Patrol skis come off the bank behind at
 // intervals and hunt (see aiDrive). n: how many. pace: as for rivals. cm: the machine they ride.
-const PATROL={full:'Harbor Patrol',hull:'#16294d',trim:'#fcfdfb'};
+const PATROL={full:'Marine patrol',hull:'#16294d',trim:'#fcfdfb'};
 const CHASE_R=100, CHASE_FILL=11, CHASE_DRAIN=6, CHASE_HIT=11, CHASE_CARGO=6, CHASE_LOST=620, CHASE_TOUCH=42, CHASE_KNOCK=.82, CHASE_COOL=2.2, CHASE_BAND=.2;
 function runGrid(W,pr,pc,pm,n,pace,cm){
   const lv=patrolSpec(pace), k=Math.min(1,(W.path[FRONT].w-38)/147);
@@ -411,23 +486,110 @@ function runGrid(W,pr,pc,pm,n,pace,cm){
 // A ram or a crooked landing also knocks the cargo about. clear counts the seconds since the last patrol ski was in sight.
 function chaseStep(W,dt){
   const R=W.run, P=W.pl; let near=0, d1=1e9;
+  if(R.pro) R.lit=false;                                  //<R5/> the spotlight is found again every step
   for(const s of W.skis){
     if(!s.cop) continue;
+    if(R.pro&&patrolPro(W,s,dt)) continue;                //<R5/> a shaken patrol is out of the hunt
     const d=Math.hypot(s.x-P.x,s.y-P.y);
     // where the nearest one is from the saddle: ah ahead (negative is behind), sd to the right
     if(d<d1){d1=d; const ch=Math.cos(P.h), sh=Math.sin(P.h); R.ah=(s.x-P.x)*ch+(s.y-P.y)*sh; R.sd=-(s.x-P.x)*sh+(s.y-P.y)*ch;}
-    if(d<CHASE_R&&s.hold<=0) near++;
+    if(d<(s.boat?BOAT_NEAR:CHASE_R)&&s.hold<=0) near++;   //<R5/> the boat reaches further
     // a patrol ski that gets hull to hull rams the player: it knocks speed off them and the load about, then drops back to come again
-    if(d<CHASE_TOUCH&&s.hold<=0&&s.cool<=0&&!s.hit){
+    if(d<(s.boat?BOAT_TOUCH:CHASE_TOUCH)&&s.hold<=0&&s.cool<=0&&!s.hit){   //<R5/> and is wider
       s.hit=1; s.cool=CHASE_COOL; R.hits++; R.bust=Math.min(100,R.bust+CHASE_HIT); R.cargo=Math.max(0,R.cargo-CHASE_CARGO);
       P.vx*=CHASE_KNOCK; P.vy*=CHASE_KNOCK; P.bump=Math.max(P.bump,.3);
-    }else if(d>70) s.hit=0;
+    }else if(d>(s.boat?BOAT_TOUCH+28:70)) s.hit=0;
   }
   if(P.lands!==R.lands){R.lands=P.lands; if(P.land>18&&P.crook>.7) R.cargo=Math.max(0,R.cargo-5);}
   const slow=1-Math.min(1,P.v/(P.top*.8));
-  R.bust=clamp(R.bust+(near?CHASE_FILL*(1+.5*(near-1))*(.15+2.2*slow):-CHASE_DRAIN)*dt,0,100);
+  //<R5 cone and cap>
+  // In the boat's spotlight the gauge fills CONE_FILL times as fast and drains at CONE_DRAIN of the usual rate.
+  // A run with a cap (the prologue) never fills past it. Neither is reached unless runPro set the run up.
+  let rate=near?CHASE_FILL*(1+.5*(near-1))*(.15+2.2*slow):-CHASE_DRAIN;
+  if(R.lit){rate*=near?CONE_FILL:CONE_DRAIN; R.seen+=dt;}
+  R.bust=clamp(R.bust+rate*dt,0,100);
+  if(R.cap) R.bust=Math.min(R.bust,R.cap);
+  //</R5 cone and cap>
   R.near=near; R.dist=d1; R.clear=d1>CHASE_LOST&&W.t>R.last+2?R.clear+dt:0;
 }
+
+//<R5 pro runs>
+// What the story's runs add (tech.md 3.7). None of it is reached unless runPro is called after runGrid, so the old runs
+// and tools/chase.mjs without flags come out exactly as before.
+// CHASE_SPIN: seconds a shaken patrol spins. CHASE_SHAKE: what a shake takes off the gauge. CHASE_HOP: the climb off a
+// wave top that throws a patrol, if it is within CHASE_LEAD of the player and has its bars turned more than CHASE_YAW
+// (it was led there: a patrol far behind does not throw itself off). CHASE_BANK: how square a hit on land has to be. CHASE_CUT: how many path points ahead
+// of the player the cut-off patrol aims.
+const CHASE_SPIN=3, CHASE_SHAKE=25, CHASE_HOP=HOP*1.4, CHASE_LEAD=260, CHASE_YAW=.25, CHASE_BANK=.4, CHASE_CUT=11;
+// The patrol boat: slower and far heavier on the helm than a ski, wide, and it reaches further. It waits BOAT_AT of the
+// way round the lap and gets under way once the player is within BOAT_WAKE path points of it, aiming BOAT_CUT ahead of them.
+// BOAT_ROOM: the most the chase may lift its top speed (a patrol ski's is not held), so a ski flat out leaves it behind.
+const BOAT_TOP=.85, BOAT_TURN=.6, BOAT_NEAR=125, BOAT_TOUCH=58, BOAT_BODY=46, BOAT_AT=.42, BOAT_WAKE=42, BOAT_CUT=16, BOAT_ROOM=0;
+// Its spotlight: how far it throws, half its width in radians, how fast it can be swung, and what it does to the gauge:
+// the fill is CONE_FILL times as fast, and in clear water the drain is only CONE_DRAIN of what it was.
+const CONE_R=420, CONE_A=.2, CONE_SWING=.8, CONE_FILL=1.3, CONE_DRAIN=.7;
+// o is the story's run: {cops, level, pace, cap, shake, cutoff, boat, hold}. Call it straight after runGrid.
+function runPro(W,o){
+  const R=W.run, N=W.N, cops=W.skis.filter(s=>s.cop), late=Math.max(0,+o.hold||0);
+  Object.assign(R,{pro:true,cap:o.cap>0?Math.min(100,+o.cap):0,shake:!!o.shake,shakes:0,clips:[],seen:0,lit:false});
+  // an ally's card or a bought edge: every patrol leaves the bank that much later
+  if(late){for(const s of cops) s.hold+=late; R.last+=late;}
+  // with two patrol skis the second works ahead of the player, on their line
+  if(o.cutoff&&cops.length>=2) cops[1].cut=CHASE_CUT;
+  const nb=clamp(o.boat|0,0,2), pace=o.pace==null?.3:+o.pace, lv=patrolSpec(pace), cm=garageMod(PARTS.map(()=>o.level|0),null,null);
+  for(let b=0;b<nb;b++){
+    const idx=Math.min(N-24,FRONT+Math.round(N*BOAT_AT*(b+1)/(nb>1?1.4:1))), ri=(W.pl.ri+1+cops.length+b)%RACERS.length;
+    const s=makeSki(ri,(ri*2+1)%CRAFTS.length,false,W.path[idx],0,0,idx,lv,cm);
+    Object.assign(s,PATROL,{name:'Patrol boat',num:7+b,hunt:true,cop:true,boat:true,room:BOAT_ROOM,hit:0,hold:1e6,wait:true,cool:0,push:.02+.06*pace,ease:.3,line:.3,
+      cut:BOAT_CUT,lamp:s.h+Math.PI,sh:Object.assign({},s.sh,{L:36,S:30,B:12.5})});
+    s.top*=BOAT_TOP; s.turn*=BOAT_TURN; s.tn=W.pl.tn;
+    W.skis.push(s);
+  }
+  for(const s of W.skis) if(s.cop){s.gone=false; s.spin=0; s.hp0=s.hops; s.pv=0;}
+  return R;
+}
+// One patrol in a story run, each step, before chaseStep weighs it. True when it has been shaken and is out of the hunt.
+function patrolPro(W,s,dt){
+  const R=W.run, P=W.pl, N=W.N;
+  if(s.gone){
+    // spun out: no throttle and the stern coming round, for CHASE_SPIN seconds; after that it sits where it stopped
+    if(s.spin>0){s.spin-=dt; s.h+=s.spinD*2.6*Math.max(0,s.spin/CHASE_SPIN)*dt; s.steer=s.spinD;} else s.steer=0;
+    s.thr=0; s.brk=0;
+    return true;
+  }
+  const dx=P.x-s.x, dy=P.y-s.y, d=Math.hypot(dx,dy)||1;
+  if(s.boat){
+    const gap=(s.lap*N+s.idx)-(P.lap*N+P.idx);
+    if(s.wait&&W.go&&gap<BOAT_WAKE){s.wait=false; s.hold=0;}
+    // it works across to the player's line as they come up to it; once they are on it, it has had its one go at
+    // blocking and follows like any patrol, on a slower hull
+    if(gap<BOAT_CUT/2) s.cut=0;
+    // the spotlight swings toward the player no faster than CONE_SWING, so a quick move across its bow gets out of it
+    s.lamp+=clamp(angDiff(Math.atan2(dy,dx),s.lamp),-CONE_SWING*dt,CONE_SWING*dt);
+    if(W.go&&d<CONE_R&&Math.abs(angDiff(Math.atan2(dy,dx),s.lamp))<CONE_A) R.lit=true;
+    // a hull that size does not give way: the player is put outside it
+    if(d<BOAT_BODY&&s.hold<=0){const k=(BOAT_BODY-d)/d; P.x+=dx*k; P.y+=dy*k;}
+  }
+  if(R.shake&&W.go&&s.hold<=0){
+    const v=Math.hypot(s.vx,s.vy), fresh=s.bump>.3-1.5*dt;
+    let why=null;
+    // off a wave top too hard (skis only: the boat ploughs through)
+    if(s.hops!==s.hp0){s.hp0=s.hops; if(!s.boat&&s.vz>CHASE_HOP&&d<CHASE_LEAD&&Math.abs(s.steer)>CHASE_YAW) why='hop';}
+    // a turn buoy hit hard enough to jolt the hull (collide leaves the ski 24 units from it and sets bump)
+    if(!why&&fresh) for(const g of W.turns) if(Math.hypot(s.x-g.x,s.y-g.y)<24.5){why='buoy'; break;}
+    // land hit squarely: glance took half the square of the incidence off the speed, so the incidence is read back from the loss
+    if(!why&&fresh&&s.beach>.2-1.5*dt&&s.pv>1&&Math.sqrt(Math.max(0,2*(1-v/s.pv)))*Math.min(1,s.pv/200)>CHASE_BANK) why='bank';
+    s.pv=v;
+    if(why){
+      s.gone=true; s.spin=CHASE_SPIN; s.spinD=s.steer<0?-1:1; s.ai=false; s.nores=true; s.thr=0; s.brk=0; s.cool=0;
+      R.shakes++; R.clips.push({kind:'shake',t:+W.t.toFixed(1),why,boat:!!s.boat});
+      R.bust=Math.max(0,R.bust-CHASE_SHAKE);
+      return true;
+    }
+  }
+  return false;
+}
+//</R5 pro runs>
 
 // rough water at this ski: site chop and swell, less of it for a stable hull
 function roughAt(s,env){
@@ -522,6 +684,7 @@ function track(s,W){
 }
 function rescue(s,W){
   const p=W.path[s.idx];
+  if(W.ev) W.ev.push({t:W.t,k:'rescue',ri:s.ri,why:s.stuck>1.6?'stuck':s.wrong>1.4?'wrong':'off'});   // R1: for tele.js
   s.x=p.x; s.y=p.y; s.h=p.h; s.vx=p.tx*70; s.vy=p.ty*70; s.v=70; s.steer=0; s.hw=null; s.air=0; s.vz=0; s.kick=0; s.off=0; s.out=0; s.wrong=0; s.stuck=0; s.trail.length=0; s.ta=null; s.resc++;
 }
 
@@ -596,6 +759,16 @@ function aiDrive(s,W,dt){
   const look=4+Math.floor(s.v/22), t=path[(s.idx+look)%N], lm=Math.min(t.w,path[s.idx].w,path[(s.idx+look+8)%N].w)-62, tc=path[(s.idx+look+10)%N].c*s.line;
   s.laneNow+=(s.laneT*lm/(W.site.lane-62)*(1-.7*Math.abs(tc))+tc*lm*.8-s.laneNow)*Math.min(1,dt*(tc?1.8:.7));
   let ln=clamp(s.laneNow+s.dodge,-lm,lm);
+  //<R1 aggr>
+  // A pro rival with aggr dives for the inside of a turn when the player is alongside as they come to its buoy: the aim
+  // moves toward the inside by aggr x 0.35 of the lane. The buoy gap below still holds it outside the buoy. Only skis given
+  // aggr in a pro field have it, so free play and the runs never reach this.
+  if(s.aggr&&!s.hunt&&W.pl&&W.pl!==s&&W.turns.length){
+    const tt=W.turns[s.tn%W.turns.length], ahd=(tt.idx-s.idx+N)%N, P=W.pl;
+    const dx=P.x-s.x, dy=P.y-s.y;
+    if(ahd>=2&&ahd<=6&&Math.abs(dx*ch+dy*sh)<60&&dx*dx+dy*dy<150*150) ln=clamp(ln+(tt.right?1:-1)*s.aggr*.35*lm,-lm,lm);
+  }
+  //</R1 aggr>
   // A rival keeps its aim at least AI_BUOY_GAP outside a turn buoy. In a corner tighter than the lane is wide the buoy
   // stands inside the lane, and an inside line would run through it or round its wrong side. Two points are checked: the
   // one ahead that sets the line into the turn, and one just ahead of the ski, so the aim stays outside while the ski
@@ -606,7 +779,7 @@ function aiDrive(s,W,dt){
     if(tq.c&&tq.bd!=null){const li=tq.bd-AI_BUOY_GAP; ln=tq.c>0?Math.min(ln,li):Math.max(ln,-li);}
   }
   // A patrol ski hunts: once it is near the player along the course it comes across the lane to where they are and sits on them.
-  const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx):0;
+  const hg=s.hunt?(W.pl.lap*N+W.pl.idx)-(s.lap*N+s.idx)+(s.cut||0):0;   //<R5/> s.cut: a cut-off patrol aims that far ahead of the player
   if(s.hunt&&hg>-6&&hg<14) ln=clamp(W.pl.off,-lm-24,lm+24);
   const want=Math.atan2(t.y+t.tx*ln-s.y,t.x-t.ty*ln-s.x), tg=clamp(angDiff(want,s.h)*2.6,-1,1);
   s.steer+=clamp(tg-s.steer,-9*dt,9*dt);
@@ -651,6 +824,8 @@ function collide(W,dt){
       if(rv<-CONTACT_RUB&&a.hc<=0&&b.hc<=0){
         const ja=Math.min(CONTACT_TAKE*ca,CONTACT_MAX*a.v), jb=Math.min(CONTACT_TAKE*cb,CONTACT_MAX*b.v);
         a.vx-=ja*nx; a.vy-=ja*ny; b.vx+=jb*nx; b.vy+=jb*ny; a.hc=b.hc=CONTACT_HOLD;
+        // R1: the hit for tele.js; by is the ski that ran into the other (the one from behind)
+        if(W.ev) W.ev.push({t:W.t,k:'hit',a:a.ri,b:b.ri,by:ca>=cb?a.ri:b.ri,v:Math.round(-rv)});
       }
       // A hard hit shakes the player's camera and thuds, as a buoy or a bank does: shell.js acts on a bump over .27.
       if(rv<-50&&a.bump<=0&&b.bump<=0) a.bump=b.bump=.3;
@@ -674,7 +849,7 @@ function collide(W,dt){
           if(Math.cos(s.h)*tx+Math.sin(s.h)*ty<0){tx=-tx; ty=-ty;}
           s.vx+=-vn*(nx+.7*tx); s.vy+=-vn*(ny+.7*ty);
           const v1=Math.hypot(s.vx,s.vy); if(v1>cap&&v1>0){s.vx*=cap/v1; s.vy*=cap/v1;}
-          if(vn<-70) s.bump=.3;
+          if(vn<-70){s.bump=.3; if(W.ev) W.ev.push({t:W.t,k:'buoy',ri:s.ri,v:Math.round(-vn)});}   // R1: event for tele.js
         }
         // As at a bank, the bow is pushed round to run along the buoy instead of into it, so a ski held into one slides off.
         const ch=Math.cos(s.h), sh=Math.sin(s.h);
@@ -688,7 +863,8 @@ function collide(W,dt){
       if(d2<m*m&&d2>1e-4){
         const d=Math.sqrt(d2), nx=dx/d, ny=dy/d;
         s.x=b.x+nx*m; s.y=b.y+ny*m;
-        if(glance(s,nx,ny)>.3) s.bump=.3;
+        const gl=glance(s,nx,ny);
+        if(gl>.3){s.bump=.3; if(W.ev) W.ev.push({t:W.t,k:'bank',ri:s.ri,v:+gl.toFixed(2)});}   // R1: event for tele.js
         s.vx*=drag; s.vy*=drag; s.beach=.2;
         // the bow is pushed round to run along the bank instead of into it
         const ch=Math.cos(s.h), sh=Math.sin(s.h);
@@ -737,7 +913,7 @@ function simStep(W,dt){
       // the pack closes up on the player: rivals behind push, and at the gentler levels rivals ahead ease a touch
       const gap=(pa-(s.lap*N+s.idx))/Math.min(N*.1,80);
       // a patrol ski is spurred on over a much shorter distance than a rival, and held back hard once it is past the player
-      if(s.hunt){const g=pa-(s.lap*N+s.idx); s.band=s.cool>0||g<-2?-s.ease:g>3?s.push+(CHASE_BAND-s.push)*Math.min(1,(g-3)/7):s.push;}
+      if(s.hunt){const g=pa-(s.lap*N+s.idx)+(s.cut||0); s.band=s.cool>0||g<-2?-s.ease:g>3?s.push+(CHASE_BAND-s.push)*Math.min(1,(g-3)/7):s.push;}   //<R5/> s.cut, as in aiDrive
       else s.band=gap>0?Math.min(1,gap)*s.push:Math.max(-1,gap)*s.ease;
       if(s.fin!=null) s.thr=Math.min(s.thr,.35);
     }
@@ -747,7 +923,14 @@ function simStep(W,dt){
     s.lim=over>0?1-.5*Math.min(1,over/50):1;
     // after a missed buoy the engine is held back the same way for a while (shell.js sets s.miss from flowStep's -2)
     if(s.miss>0){s.miss-=dt; s.lim=Math.min(s.lim,MISS_LIM);}
+    const l0=s.lands;
     stepSki(s,dt,W.env);
+    // R1: a hard landing for tele.js. stepSki took f of the speed on landing (from s.land and s.crook, as it worked it out).
+    if(W.ev&&s.lands!==l0){
+      const f=Math.min(.14,s.land*(.0004+.0014*s.crook)), lost=s.v*f/(1-f);
+      if(W.landLog) W.landLog.push(lost);
+      if(lost>HARD_LAND) W.ev.push({t:W.t,k:'land',ri:s.ri,v:Math.round(lost)});
+    }
     if(!go) continue;
     if(s.fin==null&&s.lap>=W.laps) s.fin=t;
     const p=W.path[s.idx];
@@ -1114,7 +1297,10 @@ function build(ci){
   if(!Array.isArray(b.d)||b.d.length!==DRAG_PARTS.length) b.d=DRAG_PARTS.map(()=>0);       // drag parts came later: older builds start with none
   return b;
 }
-function saveGar(){store(PKEY('garage1'),JSON.stringify(gar));}
+//<R2 pro garage>
+// the pro garage is the class build and is never saved
+function saveGar(){if(HX.pro) return; store(PKEY('garage1'),JSON.stringify(gar));}
+//</R2>
 function loadGar(){
   // the city's garage holds no cash of its own: its money is the city's, so only the class and the builds are read back
   try{
@@ -1183,7 +1369,10 @@ function buildGarage(){
 }
 
 function loadSite(i,rv){
-  wd=makeWorld(SITES[i],rv); site=wd.site; rev=wd.rev; PATH=wd.path; N=wd.N; TURNS=wd.turns; LAND=wd.land;
+  //<R2 conditions>
+  // in pro the story sets the water: a variant of the course, or the course by night (proSite). Free play never does.
+  wd=makeWorld(proSite(SITES[i]),rv); site=wd.site; rev=wd.rev; PATH=wd.path; N=wd.N; TURNS=wd.turns; LAND=wd.land;
+  //</R2>
   bx0=by0=1e9; bx1=by1=-1e9;
   for(const p of PATH){if(p.x<bx0)bx0=p.x;if(p.x>bx1)bx1=p.x;if(p.y<by0)by0=p.y;if(p.y>by1)by1=p.y;}
   buildProps(); if(G.on) g3Site(); else buildArt();
@@ -1199,12 +1388,18 @@ function reset(){
   const order=gmode==='tour'&&tour.round%2===1&&Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
   racePace=pace();
   if(gmode==='run'){const q=HX.run; wd.laps=q.laps||1; pl=runGrid(wd,sel.r,sel.c,playerMod(),q.cops,q.pace,garageMod(PARTS.map(()=>q.level|0),null,null)); runBegin();}
+  //<R2 pro grid>
+  else if(HX.pro) pl=proGrid();
+  //</R2>
   else pl=gridUp(wd,sel.r,sel.c,racePace,playerMod(),rivalMod(),order);
   skis=wd.skis; ais=skis.filter(s=>!s.me);
   for(const s of skis) stampInit(s);
   // where the start is the player's reaction, the rivals react like people too (see BAND_WIN). Patrol skis are never here.
   if(reactStart()) for(const s of ais) s.hold+=RIV_REACT+(Math.random()*2-1)*RIV_JIT;
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
+  //<R2 pro racer>
+  if(HX.pro) proDress(pl);
+  //</R2>
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
   LAPS=wd.laps; set(el.lapN,'/'+LAPS); set(el.posN,'/'+skis.length);
   parts=[]; lapSeen=0; lapStart=0; bestLap=0; rescSeen=0; finT=0; cpSeen=new Set();
@@ -1264,6 +1459,9 @@ function tourScore(ris,out){
 function stage(){
   if(gmode==='drag'){loadDrag(); return;}
   if(gmode==='run'){loadSite(Math.max(0,SITES.findIndex(s=>s.id===HX.run.site)),!!HX.run.rev); return;}
+  //<R2 pro stage>
+  if(HX.pro){const w=proWhere(); loadSite(w.i,w.rev); return;}
+  //</R2>
   if(gmode==='tour'){
     if(tour.round>=MOTOS) tour=freshTour();
     if(tour.round===0){tour.r=sel.r; tour.c=sel.c;}
@@ -1295,6 +1493,9 @@ function startCountdown(){
   el.banH.textContent=gmode==='items'?'Drive through item boxes, then tap the item button (or up arrow) to use it. Coins add top speed.':gmode==='crates'?'Smash the crates, hit the ramps, dodge the mines. Three lives.':hintText();
   if(gmode==='crates') el.banT.textContent=what+site.name;
   if(gmode==='run'){el.banT.textContent=(HX.run.name||'Run')+' · '+site.name; el.banH.textContent=(HX.run.type==='chase'?'Get round the lap without letting them pin you. ':'Get the load round the lap. Every ram and every bad landing costs some of it. ')+'The gauge fills while a patrol ski is on you, fastest when you are slow.';}
+  //<R2 pro count>
+  if(HX.pro) proCount();
+  //</R2>
   el.banner.hidden=false;
   audioInit(); audioWake();
 }
@@ -1384,6 +1585,9 @@ function statCells(cells){
 function finish(){
   if(gmode==='crates'){crateFinish(true); return;}
   if(gmode==='run'){runFinish('made'); return;}
+  //<R2 pro flag>
+  if(HX.pro){proFinish(); return;}
+  //</R2>
   mode='done'; finT=pl.fin; setLive(false);
   pl.ai=true; pl.skill=.8; pl.laneT=0;                        // the rider cruises on round while the results are up
   // the last lap's time, and the finish against the record race's
@@ -1512,7 +1716,9 @@ function newLadder(){
   ladder={round:0,opp:o.slice(0,3)};
 }
 function loadDrag(){
-  const strip=HX.on&&vegasEdition?{...DRAG_SITE,name:'Lake Mead Drag Strip'}:DRAG_SITE;
+  //<R2 drag strip>
+  const strip=DRAG_SITE;
+  //</R2>
   wd=makeWorld(strip,false); site=wd.site; rev=false; PATH=wd.path; N=wd.N; TURNS=wd.turns; LAND=wd.land;
   wd.finIdx=FRONT+Math.round(DRAG_D/DS);
   bx0=by0=1e9; bx1=by1=-1e9;
@@ -1527,7 +1733,9 @@ function dragReset(){
   // your ski with its drag parts; the rival rides the same build with the drag parts of its round
   const base=playerMod(), rl=ladder.round;
   pl=dragGrid(wd,sel.r,sel.c,ladder.opp[rl],dragMod(base,build(myCraft()).d),dragRT(rl,Math.random),dragMod(base,DRAG_PARTS.map(()=>rl)));
-  if(HX.on) Object.assign(wd.skis[1],cityRival);
+  //<R2 drag rival>
+  if(HX.on) proDragDress();
+  //</R2>
   skis=wd.skis; ais=[skis[1]]; racePace=1; wd.round=rl;
   if(sel.paint>=0){pl.hull=PAINTS[sel.paint]; pl.trim=lum(pl.hull)>.6?COL.ink:'#fcfdfb';}
   for(const s of skis){s.wx=[];s.wy=[];s.wa=[];s.wnx=[];s.wny=[];s.wm=0;}
@@ -1607,8 +1815,10 @@ function dragFinish(){
   else if(!win&&rt!=null) tip=' Close. A few hundredths sooner off the tree wins it.';
   el.sum.textContent=(win&&round===2?'You won the ladder. ':'')+'Prize '+money(prize)+'.'+tip;
   if(HX.on){
-    el.sum.textContent=(win?'You beat '+cityRival.name+' to the line.':cityRival.name+' takes it.')+tip;
-    el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true; el.podBtn.hidden=true; resAt=clock+1.3;
+    //<R2 drag rival>
+    el.sum.textContent=(win?'You beat '+dragRival().name+' to the line.':dragRival().name+' takes it.')+tip;
+    el.again.textContent=HX.back; resAction=hsExit; el.swap.hidden=true; el.podBtn.hidden=true; resAt=clock+1.3;
+    //</R2>
     hsDone({kind:'drag',win,red:pf,dnf:0}); return;
   }
   if(win&&round<2){ladder.round++; el.again.textContent='Next: '+ROUNDS[ladder.round].toLowerCase()+' vs '+RACERS[ladder.opp[ladder.round]].name; resAction=startDrag;}
@@ -1678,7 +1888,354 @@ function dragTrimLight(){
 }
 
 // ---------- reports ----------
-// Timing points, passes, incidents and the moto and weekend reports for the tour (docs/tour/tech.md 3.6). Empty until R3.
+// Timing points, passes, incidents and the moto and weekend reports for the tour (docs/tour/tech.md 3.6).
+// Nothing here changes a race: it only reads the world, apart from making W.ev (the list core.js pushes contacts to once
+// it exists) and adding its own 'off' entries to it. It has no DOM in it, so tests/tele.mjs runs it in Node with core.js.
+//
+// shell.js calls teleBegin(W,o) after gridUp, teleStep(W,dt) after every simStep, and teleReport(x) at the flag.
+// teleWeekend(x) builds the weekend report from the motos' orders. teleHud() is what draw.js shows while racing.
+// teleIncidents and teleThrow hold the classification rules and work on plain data, so they can be tested alone.
+
+// TELE_WIN: the 2 seconds of "a rescue after a hit", "a clean pass" and "one hit per pair". TELE_HIT: the closing speed
+// under which a touch is a rub, not an incident (core.js logs every touch over 20). TELE_OFF: how long a ski is outside
+// the lane before it is logged as off course. TELE_GAP: seconds between two "Passed Nico" flashes.
+// TELE_LAP and TELE_LOST are the throw's two tests (GDD 6.5): the last lap within 6% of the laps before it, and no more
+// than two places lost on the last lap without a logged incident.
+const TELE_WIN=2, TELE_HIT=40, TELE_OFF=.5, TELE_GAP=3, TELE_LAP=1.06, TELE_LOST=2, TELE_PASSES=60, TELE_INC=80;
+let TELE=null;
+
+// A rider given as a number (ri) or an id ('nico'), as a number; -1 if it is neither.
+function teleRi(v){return typeof v==='number'?v:RIDER_ID.indexOf(v);}
+function teleR3(v){return Math.round(v*1000)/1000;}
+
+// Start watching a race. Call it after gridUp, before the first step.
+// o: {me (the player's ri, W.pl's if left out), mark (riders to flash passes for, by ri or id; the invented rivals if
+// left out), band (the throw band, tech.md 2.8), grid (the grid order if it is not W.skis' order), pb (the best lap to
+// beat), flash (false for no flashes, or a function to call instead of shell.js's flash),
+// and seq, stop, m, cond, pace, nopts, which are copied into the report}.
+function teleBegin(W,o){
+  o=o||{};
+  const N=W.N, me=o.me!=null?teleRi(o.me):W.pl?W.pl.ri:-1;
+  // The timing points: the line (at 0) and every turn buoy (at its turn number, from 1), in course order.
+  const pts=[{idx:0,at:0}].concat(W.turns.map((t,k)=>({idx:t.idx,at:k+1}))).sort((a,b)=>a.idx-b.idx), M=pts.length;
+  // Points are numbered round the laps: g = lap*M + k. Everyone's first is the first one past the front row.
+  let g0=pts.findIndex(p=>p.idx>FRONT); if(g0<0) g0=M;
+  const grid=(o.grid||W.skis.map(s=>s.ri)).slice(), slot={};
+  W.skis.forEach((s,i)=>{slot[s.ri]=i;});
+  const mark=(o.mark||W.skis.map(s=>s.ri).filter(ri=>RIDER_REAL[ri]===0&&ri!==me)).map(teleRi).filter(ri=>ri>=0&&ri!==me);
+  W.ev=[];
+  TELE={W,o,me,N,M,pts,g0,end:W.laps*M,grid,slot,mark,
+    // per ski: g the next point, rk its place at the last point (its grid place before the first), tm the time at each
+    // point, laps its lap times, lp its place each time over the line, top its highest speed, off whether it is off now
+    q:W.skis.map(s=>({ri:s.ri,g:g0,rk:Math.max(0,grid.indexOf(s.ri)),tm:[],laps:[],lapT:0,lp:[],top:0,off:false})),
+    cross:[],passes:[],flashes:[],flashT:-9,rep:null};
+  return TELE;
+}
+
+// How far round the race point g is, in path points.
+function teleVal(T,g){return Math.floor(g/T.M)*T.N+T.pts[g%T.M].idx;}
+
+// Once a step, after simStep. For each ski: has it reached its next timing point, is it off course, how fast is it going.
+function teleStep(W,dt){
+  const T=TELE;
+  if(!T||T.W!==W||!W.go) return;
+  const skis=W.skis, t=W.t;
+  for(let i=0;i<skis.length;i++){
+    const s=skis[i], q=T.q[i];
+    if(!q) continue;
+    if(q.g<=T.end){
+      const pr=s.lap*T.N+s.idx;
+      while(q.g<=T.end&&pr>=teleVal(T,q.g)) teleCross(T,i,t);
+    }
+    if(s.out>TELE_OFF){if(!q.off){q.off=true; if(s.fin==null) W.ev.push({t,k:'off',ri:s.ri});}}
+    else if(!(s.out>0)) q.off=false;
+    if(s.fin==null&&s.v>q.top) q.top=s.v;
+  }
+}
+
+// Ski i reaches its next timing point. Every ski that was ahead of it at the point before and has not reached this one
+// yet has been passed by it. That is the whole of pass detection: the order at one point against the order at the next.
+function teleCross(T,i,t){
+  const q=T.q[i], g=q.g, gi=g-T.g0, k=g%T.M, row=T.cross[gi]||(T.cross[gi]=[]);
+  if(q.rk>0) for(let j=0;j<T.q.length;j++){
+    const p=T.q[j];
+    if(j===i||p.g!==g||p.rk>=q.rk) continue;
+    // t0: when the passed rider left the point before, the earliest the pass can have begun (0 off the grid)
+    const ps={t,lap:Math.max(1,Math.ceil(g/T.M)),at:T.pts[k].at,by:q.ri,on:p.ri,t0:p.tm.length?p.tm[p.tm.length-1]:0};
+    if(T.passes.length<4000) T.passes.push(ps);
+    telePassFlash(T,ps);
+  }
+  q.rk=row.length; row.push(q.ri); q.tm.push(t); q.g++;
+  if(k===0){q.laps.push(t-q.lapT); q.lapT=t; q.lp.push(q.rk);}
+}
+
+// "Passed Nico" and "Nico passed you": for marked rivals only, and no more than one every TELE_GAP seconds.
+// Each is kept in TELE.flashes as {t, k:'passed'|'passedBy', ri, text} and shown through shell.js's flash() when it is there.
+function telePassFlash(T,ps){
+  const mine=ps.by===T.me, ri=mine?ps.on:ps.by;
+  if(!(mine||ps.on===T.me)||!T.mark.includes(ri)||ps.t-T.flashT<TELE_GAP||T.o.flash===false) return;
+  const r=RIDERS[ri], name=(T.W.skis[T.slot[ri]]||r||{}).name||'', text=mine?'Passed '+name:name+' passed you';
+  T.flashT=ps.t;
+  T.flashes.push({t:ps.t,k:mine?'passed':'passedBy',ri,text});
+  try{
+    if(typeof T.o.flash==='function') T.o.flash(text,mine?'':'bad');
+    else if(typeof flash==='function') flash(text,mine?'':'bad',1200);
+  }catch(e){}
+}
+
+// The incidents of a race, from W.ev. Plain data in, plain data out.
+// ev: core.js's entries in time order: {t,k:'hit',a,b,by,v}, {t,k:'buoy'|'bank'|'land',ri,v}, {t,k:'rescue',ri,why}, and
+// this file's {t,k:'off',ri}. o: {fin: {ri: finishing time} (what a ski does after its own flag is not the race's),
+// hit: the closing speed that makes a touch an incident, win: the window in seconds}.
+// Gives {inc: [{t,k,ri,with,by,crash,v}], resc: {ri: rescues}, crashResc: {ri: crash rescues}}.
+// - A pair of skis that touch again within the window is one hit, with the hardest closing speed; by is the ski that ran
+//   into the other the first time. Hits softer than o.hit are then left out of inc.
+// - A rescue is a crash rescue when a hit involving the ski (any touch core.js logged, rubs included), or a hard landing
+//   by it, came in the window before it. The rescue and what caused it carry crash:true.
+function teleIncidents(ev,o){
+  o=o||{};
+  const win=o.win!=null?o.win:TELE_WIN, hitV=o.hit!=null?o.hit:TELE_HIT, fin=o.fin||{};
+  const racing=(ri,t)=>fin[ri]==null||t<=fin[ri];
+  const all=[], last={}, resc={}, crashResc={};
+  for(let n=0;n<ev.length;n++){
+    const e=ev[n];
+    if(e.k==='hit'){
+      if(!racing(e.a,e.t)&&!racing(e.b,e.t)) continue;
+      const key=Math.min(e.a,e.b)+':'+Math.max(e.a,e.b), p=last[key];
+      if(p&&e.t-p.t<=win){if(e.v>p.v) p.v=e.v; continue;}
+      all.push(last[key]={t:e.t,k:'hit',ri:e.a,with:e.b,by:e.by,crash:false,v:e.v});
+    }else if(e.k==='rescue'){
+      if(!racing(e.ri,e.t)) continue;
+      const r={t:e.t,k:'rescue',ri:e.ri,with:null,by:null,crash:false,why:e.why};
+      // look back through the window for a touch or a hard landing of this ski's
+      for(let m=n-1;m>=0&&ev[m].t>=e.t-win;m--){
+        const h=ev[m];
+        if((h.k==='hit'&&(h.a===e.ri||h.b===e.ri))||(h.k==='land'&&h.ri===e.ri)) r.crash=true;
+      }
+      if(r.crash) for(let m=all.length-1;m>=0&&all[m].t>=e.t-2*win;m--){
+        const h=all[m];
+        if(h.t>=e.t-win&&h.t<=e.t&&((h.k==='hit'&&(h.ri===e.ri||h.with===e.ri))||(h.k==='land'&&h.ri===e.ri))) h.crash=true;
+      }
+      resc[e.ri]=(resc[e.ri]||0)+1;
+      if(r.crash) crashResc[e.ri]=(crashResc[e.ri]||0)+1;
+      all.push(r);
+    }else if(e.k==='buoy'||e.k==='bank'||e.k==='land'||e.k==='off'){
+      if(!racing(e.ri,e.t)) continue;
+      all.push({t:e.t,k:e.k,ri:e.ri,with:null,by:null,crash:false,v:e.v});
+    }
+  }
+  // a merged hit a rescue pointed at stays in, however soft: it is why the rescue is a crash
+  return {inc:all.filter(e=>e.k!=='hit'||e.v>=hitV||e.crash),resc,crashResc};
+}
+
+// A hard crash: two or more crash rescues in a moto, or a DNF or a retirement after one (tech.md 3.6).
+function teleHard(crashResc,out){return crashResc>=2||(crashResc>=1&&!!out);}
+
+// The throw (GDD 6.5; tech.md 2.8 for the band's forms). Plain data in, plain data out.
+// band: {lo,hi,moto} is the player's place; with vs:'camille' it is that rival's place; {moto, behind:'nico'} is landed
+// by finishing behind that rival. f: {m (this moto, from 0), place, places: {id: place}, laps: the player's lap times,
+// lostLast: places lost on the last lap, incLast: an incident of the player's on the last lap, rescLast: a rescue of the
+// player's on the last lap, retired}.
+// Gives null when there is no band on this moto, or {inBand, lastRatio, lostLast, incLast, verdict}:
+// 'outside' the band; 'dx', the double-cross, outside it by winning the moto you were paid to lose; 'obvious', in the
+// band but the last lap was more than 6% slower than the laps before it (a rescue on that lap excuses it: the time went
+// somewhere everyone saw), or more than two places went on the last lap with no incident logged, or the player simply
+// retired with no crash; otherwise 'ok'.
+function teleThrow(band,f){
+  if(!band) return null;
+  if(band.moto!=null&&f.m!=null&&+band.moto!==f.m+1) return null;
+  const places=f.places||{}, rv=band.behind||band.vs, rp=rv!=null?places[rv]:null, lo=band.lo!=null?band.lo:1, hi=band.hi!=null?band.hi:99;
+  let inBand;
+  if(band.behind!=null) inBand=rp!=null&&f.place>rp;
+  else if(band.vs!=null) inBand=rp!=null&&rp>=lo&&rp<=hi;
+  else inBand=f.place>=lo&&f.place<=hi;
+  const laps=f.laps||[], n=laps.length;
+  let lastRatio=1;
+  if(n>=2){let a=0; for(let i=0;i<n-1;i++) a+=laps[i]; a/=n-1; if(a>0) lastRatio=teleR3(laps[n-1]/a);}
+  const lostLast=Math.max(0,f.lostLast||0), incLast=!!f.incLast;
+  // paid to lose means a band on your own result that leaves first place out
+  const paidToLose=band.vs==null&&(band.behind!=null||lo>1);
+  let verdict='ok';
+  if(!inBand) verdict=paidToLose&&f.place===1?'dx':'outside';
+  else if((lastRatio>TELE_LAP&&!f.rescLast)||(lostLast>TELE_LOST&&!incLast)||(f.retired&&!f.crash)) verdict='obvious';
+  return {inBand,lastRatio,lostLast,incLast,verdict};
+}
+
+// The words on the throw chip: "Band 5–8", "Behind Nico", or the rival's name and places for a band on a rival.
+function teleBandText(band){
+  if(!band) return '';
+  const nm=id=>{const r=RIDERS[teleRi(id)]; return r?r.name:String(id);}, span=band.lo===band.hi?''+band.lo:band.lo+'–'+band.hi;
+  return band.behind!=null?'Behind '+nm(band.behind):band.vs!=null?nm(band.vs)+' '+span:'Band '+span;
+}
+
+// The field in the order it stands now: the finished by time, then the rest by how far round they are.
+function teleNow(T){
+  const N=T.N;
+  return T.W.skis.slice().sort((a,b)=>a.fin!=null||b.fin!=null?(a.fin!=null?a.fin:1e9)-(b.fin!=null?b.fin:1e9):(b.lap*N+b.idx)-(a.lap*N+a.idx)).map(s=>s.ri);
+}
+// The seconds from rider a back to rider b at the last timing point both have reached: over zero, a was there first.
+function teleGap(T,a,b){
+  const qa=T.q[T.slot[a]], qb=T.q[T.slot[b]];
+  if(!qa||!qb) return null;
+  const c=Math.min(qa.tm.length,qb.tm.length)-1;
+  return c<0?null:teleR3(qb.tm[c]-qa.tm[c]);
+}
+
+// For the HUD (draw.js): the newest pass flash while it is fresh, each marked rival's place and gap (over zero, the rival
+// is ahead of the player by that many seconds), the throw chip and whether the player is in the band as things stand.
+function teleHud(){
+  const T=TELE;
+  if(!T) return null;
+  const W=T.W, ord=teleNow(T), place=ord.indexOf(T.me)+1, f=T.flashes[T.flashes.length-1];
+  const marks=T.mark.filter(ri=>T.slot[ri]!=null).map(ri=>{
+    const g=teleGap(T,ri,T.me);
+    return {ri,id:RIDER_ID[ri],name:W.skis[T.slot[ri]].name,place:ord.indexOf(ri)+1,gap:g};
+  });
+  let band=null;
+  const b=T.o.band;
+  if(b&&(b.moto==null||T.o.m==null||+b.moto===T.o.m+1)){
+    const places={}; ord.forEach((ri,i)=>{places[RIDER_ID[ri]]=i+1;});
+    const v=teleThrow(b,{place,places,laps:[]});
+    band={text:teleBandText(b),inBand:!!(v&&v.inBand)};
+  }
+  return {place,flash:f&&W.t-f.t<TELE_GAP?f:null,marks,band};
+}
+
+// The moto report (tech.md 3.6), built at the flag.
+// x: {ord (the finishing order shell.js booked; worked out here if left out), rows ([{ri,t}], the board's times, for
+// riders still on course), out (a rider, or riders, who did not finish: last, and no points), retired, forfeit,
+// wk (weekend points so far, after this moto), seq, stop, m, cond, pace, nopts (these over teleBegin's)}.
+function teleReport(x){
+  const T=TELE;
+  if(!T) return null;
+  x=x||{};
+  const W=T.W, o=T.o, N=T.N, M=T.M, me=T.me, skis=W.skis, pick=k=>x[k]!==undefined?x[k]:o[k]!==undefined?o[k]:null;
+  const outs=x.out==null?[]:[].concat(x.out).map(teleRi), given={};
+  for(const r of x.rows||[]) given[r.ri]=r.t;
+  // A rider still on course is timed by the pace held so far, as shell.js's board does it.
+  const ref=W.pl&&W.pl.fin!=null?W.pl.fin:W.t;
+  const time=s=>{
+    if(given[s.ri]!=null) return given[s.ri];
+    if(s.fin!=null) return s.fin;
+    const at=s.lap*N+s.idx, done=Math.max(1,(at-FRONT)*DS), left=Math.max(0,(W.laps*N-at)*DS);
+    return ref+left/Math.max(90,done/Math.max(ref,1));
+  };
+  const tOf={}; for(const s of skis) tOf[s.ri]=time(s);
+  const ord=x.ord?x.ord.slice():skis.map(s=>s.ri).sort((a,b)=>(outs.includes(a)?1:0)-(outs.includes(b)?1:0)||tOf[a]-tOf[b]);
+  const win=tOf[ord[0]];
+  const rows=ord.map(ri=>{
+    const q=T.q[T.slot[ri]], s=skis[T.slot[ri]], laps=q?q.laps.map(teleR3):[];
+    return {ri,t:teleR3(tOf[ri]),gap:teleR3(Math.max(0,tOf[ri]-win)),laps,best:laps.length?Math.min(...laps):null,fin:!!(s&&s.fin!=null)&&!outs.includes(ri)};
+  });
+  // turn 1 is the first timing point that is a buoy; the leaders are the first over the line each lap
+  let h=T.cross.findIndex((row,gi)=>row&&(gi+T.g0)%M!==0); if(h<0) h=0;
+  const first=T.cross[h]||[], leaders=[];
+  for(let l=1;l<=W.laps;l++){const row=T.cross[l*M-T.g0]; if(row&&row.length) leaders.push(row[0]);}
+  let changes=0, lead=null;
+  for(const row of T.cross){if(!row||!row.length) continue; if(lead!=null&&row[0]!==lead) changes++; lead=row[0];}
+  let fast=null;
+  for(const q of T.q) q.laps.forEach((v,l)=>{if(!fast||v<fast.t) fast={ri:q.ri,t:teleR3(v),lap:l+1};});
+
+  // incidents: what a ski did after its own flag is left out
+  const fin={}; for(const s of skis) if(s.fin!=null) fin[s.ri]=s.fin;
+  const I=teleIncidents(W.ev||[],{fin}), mine=e=>e.ri===me||e.with===me, theirs=e=>T.mark.includes(e.ri)||T.mark.includes(e.with);
+  const keep=tele1st(I.inc,TELE_INC,mine,theirs).sort((a,b)=>a.t-b.t);
+  const inc=keep.map(e=>({t:teleR3(e.t),k:e.k,ri:e.ri,with:e.with,by:e.by,crash:e.crash}));
+  // passes: the player's first, then the marked rivals', then the rest, each in time order
+  const pmine=p=>p.by===me||p.on===me, ptheirs=p=>T.mark.includes(p.by)||T.mark.includes(p.on);
+  const passes=tele1st(T.passes,TELE_PASSES,pmine,ptheirs).map(p=>({t:teleR3(p.t),lap:p.lap,at:p.at,by:p.by,on:p.on}));
+
+  // the player
+  const mq=T.q[T.slot[me]], place=ord.indexOf(me)+1, grid=T.grid.indexOf(me)+1, retired=!!x.retired, forfeit=!!x.forfeit;
+  const near=d=>{const ri=ord[place-1+d]; return place>0&&ri!=null?{ri,gap:teleR3(Math.abs(tOf[ri]-tOf[me]))}:null;};
+  const uniq=a=>a.filter((v,i)=>a.indexOf(v)===i);
+  const myPass=T.passes.filter(p=>p.by===me), myInc=I.inc.filter(mine), cr=I.crashResc[me]||0, mlaps=mq?mq.laps:[], best=mlaps.length?teleR3(Math.min(...mlaps)):null;
+  const meOut=retired||outs.includes(me);
+  const hitWith=ri=>I.inc.filter(e=>e.k==='hit'&&((e.ri===me&&e.with===ri)||(e.ri===ri&&e.with===me)));
+  const rep={seq:pick('seq'),kind:'moto',stop:pick('stop'),m:pick('m'),site:W.site.id,cond:x.cond!==undefined?x.cond:o.cond!==undefined?o.cond:W.site.cond||null,
+    pace:pick('pace'),nopts:!!pick('nopts'),grid:T.grid.slice(),ord,rows,
+    holeshot:first.length?first[0]:null,t1:first.slice(0,4),fast,leaders,changes,passes,inc,
+    me:mq?{grid,place,gained:grid-place,ahead:near(-1),behind:near(1),best,pb:best!=null&&o.pb>0&&best<o.pb,top:Math.round(mq.top*MPH),
+      clean:myInc.length===0,passed:uniq(myPass.map(p=>p.on)),passedBy:uniq(T.passes.filter(p=>p.on===me).map(p=>p.by)),
+      // mpass: passes made on marked rivals, for the story's fame (res.mpass); not in tech.md 3.6's list
+      mpass:myPass.filter(p=>T.mark.includes(p.on)).length,
+      resc:I.resc[me]||0,crashResc:cr,crash:teleHard(cr,meOut||(skis[T.slot[me]].fin==null&&x.dnf===true)),retired,forfeit}:null,
+    rivals:{},band:null,wk:null};
+  // the invented rivals in the field, and any other marked rider
+  const places={}; ord.forEach((ri,i)=>{places[RIDER_ID[ri]!=null?RIDER_ID[ri]:ri]=i+1;});
+  for(const ri of uniq(skis.map(s=>s.ri).filter(r=>RIDER_REAL[r]===0&&r!==me).concat(T.mark))){
+    if(T.slot[ri]==null) continue;
+    const hits=hitWith(ri), ps=myPass.filter(p=>p.on===ri);
+    // a pass is clean when the pair did not touch from 2 s before the stretch it was made on to 2 s after it
+    const dirty=p=>hits.some(e=>e.t>=p.t0-TELE_WIN&&e.t<=p.t+TELE_WIN);
+    rep.rivals[RIDER_ID[ri]!=null?RIDER_ID[ri]:ri]={place:ord.indexOf(ri)+1,dnf:outs.includes(ri),ahead:ord.indexOf(ri)<ord.indexOf(me),
+      contact:hits.length>0,cleanPass:ps.length>0&&!ps.some(dirty),iStarted:hits.some(e=>e.by===me)};
+  }
+  // the throw: the last lap begins the last time over the line before the flag (halfway round, in a one-lap race)
+  if(o.band&&mq){
+    const L=mq.laps.length, t0=L>=2?mq.tm[mq.tm.length-1]-mq.laps[L-1]:mq.tm.length?mq.tm[mq.tm.length>>1]:0;
+    const p0=L>=2?mq.lp[L-2]+1:place, last=myInc.filter(e=>e.t>=t0);
+    rep.band=teleThrow(o.band,{m:rep.m,place,places,laps:mlaps,lostLast:place-p0,incLast:last.length>0,rescLast:last.some(e=>e.k==='rescue'),retired,crash:rep.me.crash});
+  }
+  // weekend points so far: shell.js's own count if it gave one, or this moto's alone
+  rep.wk=x.wk?x.wk.slice():telePts([ord],[outs],rep.nopts);
+  T.rep=rep;
+  return rep;
+}
+
+// Up to n of list: those a() picks first, then those b() picks, then the rest, each group in the order it came.
+function tele1st(list,n,a,b){
+  const A=[], B=[], C=[];
+  for(const e of list) (a(e)?A:b(e)?B:C).push(e);
+  return A.concat(B,C).slice(0,n);
+}
+// Moto points by rider for a list of finishing orders. outs[m]: who scores nothing in moto m.
+function telePts(mo,outs,nopts){
+  const wk=RIDERS.map(()=>0);
+  if(!nopts) mo.forEach((ord,m)=>{const out=outs&&outs[m]!=null?[].concat(outs[m]).map(teleRi):[]; ord.forEach((ri,i)=>{if(!out.includes(ri)) wk[ri]+=PRO_PTS[i]||0;});});
+  return wk;
+}
+
+// The weekend report (tech.md 3.6), from the stop's motos.
+// x: {mo: the finishing orders of the motos that count, out: per moto who scored nothing (a rider, a list, or null),
+// pts: series points before this weekend, hist: the overall orders of the weekends before it (for countback),
+// me, stop, total (stops in the season, PRO_TOUR's if left out), seq, motos: the moto reports' seq numbers,
+// crown, skipped, retired, forfeit, band (the weekend's throw verdict, from the moto report that had one)}.
+// Any of the report's own fields given in x (wk, ord, series, standings and the rest) is used as given: shell.js books
+// the season and its numbers win.
+// The overall is the motos' points added up, a tie going to the better last moto, and it pays PRO_PTS to the series.
+// The standings go on countback (more wins, then more seconds, and so on, then the better latest weekend).
+function teleWeekend(x){
+  x=x||{};
+  const mo=x.mo||[], n=RIDERS.length, me=x.me!=null?teleRi(x.me):TELE?TELE.me:9, lastM=mo[mo.length-1]||[];
+  const field=[]; for(const ord of mo) for(const ri of ord) if(!field.includes(ri)) field.push(ri);
+  const wk=x.wk?x.wk.slice():telePts(mo,x.out,false);
+  const pl=ord=>{const p=new Array(n).fill(0); (ord||[]).forEach((ri,i)=>{p[ri]=i+1;}); return p;};
+  const p1=pl(mo[0]), p2=mo.length>1?pl(lastM):null, pL=pl(lastM);
+  const ord=x.ord?x.ord.slice():field.slice().sort((a,b)=>wk[b]-wk[a]||pL[a]-pL[b]);
+  const before=x.pts||new Array(n).fill(0), series=x.series?x.series.slice():before.map((v,ri)=>v+(ord.indexOf(ri)>=0?PRO_PTS[ord.indexOf(ri)]||0:0));
+  // countback: how many firsts, seconds and so on each rider has over the season's weekends, this one included
+  const hist=(x.hist||[]).concat([ord]), cnt=RIDERS.map(()=>new Array(n).fill(0)), latest=new Array(n).fill(n+1);
+  for(const w of hist) w.forEach((ri,i)=>{cnt[ri][i]++;});
+  ord.forEach((ri,i)=>{latest[ri]=i;});
+  const all=[]; for(let ri=0;ri<n;ri++) if(series[ri]>0||field.includes(ri)||hist.some(w=>w.includes(ri))) all.push(ri);
+  all.sort((a,b)=>{
+    if(series[b]!==series[a]) return series[b]-series[a];
+    for(let i=0;i<n;i++) if(cnt[a][i]!==cnt[b][i]) return cnt[b][i]-cnt[a][i];
+    return latest[a]-latest[b]||a-b;
+  });
+  const top=all.length?series[all[0]]:0;
+  const standings=x.standings||all.map((ri,i)=>({pos:i+1,ri,id:RIDER_ID[ri],pts:series[ri],wins:cnt[ri][0],pods:cnt[ri][0]+cnt[ri][1]+cnt[ri][2],last:latest[ri]<=n?latest[ri]+1:null,gap:top-series[ri]}));
+  const total=x.total!=null?x.total:typeof PRO_TOUR!=='undefined'?PRO_TOUR.length:9, stop=x.stop!=null?x.stop:null, left=Math.max(0,total-1-(stop||0));
+  const leader=x.leader!==undefined?x.leader:all.length?all[0]:null, gap=x.gap!==undefined?x.gap:top-(series[me]||0), final=x.final!==undefined?!!x.final:left===0;
+  const rep={seq:x.seq!=null?x.seq:null,kind:'weekend',stop,ord,p1,p2,wk,series,
+    // tie: the player's weekend total was level with another rider's, so the last moto decided between them
+    tie:x.tie!==undefined?!!x.tie:field.some(ri=>ri!==me&&field.includes(me)&&wk[ri]===wk[me]),
+    standings,leader,gap,alive:x.alive!==undefined?!!x.alive:PRO_PTS[0]*left>=gap,final,champ:x.champ!==undefined?x.champ:final?leader:null,
+    skipped:!!x.skipped,retired:!!x.retired,forfeit:!!x.forfeit,band:x.band||null,motos:(x.motos||[]).slice()};
+  if(x.crown) rep.crown=x.crown;
+  return rep;
+}
 // ---------- arcade modes ----------
 // Items: a race with item boxes and coins. Crates: a solo run down the course smashing crates, jumping ramps and dodging mines.
 const ITEMS={boost:{name:'Turbo',col:'#ff8a3c'},mine:{name:'Mine',col:'#e4392c'},torp:{name:'Torpedo',col:'#38c6f4'},shield:{name:'Shield',col:'#2de0b0'}};
@@ -1973,7 +2530,10 @@ function spray(dt){
 // are solo, the drag strip has its own tree, and runs from the law are tuned to that launch.
 // The window, the jump hold and RIV_REACT are first guesses, for Dustin to set once he has done a few starts on his phone.
 const BAND_WIN=[.8,2.0], START_JUMP=1.0, START_LATE=.5, RIV_REACT=.08, RIV_JIT=.04;
-const reactStart=()=>gmode==='single'||gmode==='tour';
+//<R2 pro start>
+// a pro moto and a duel start on the player's reaction too; qualifying and practice are ridden alone and keep the plain launch
+const reactStart=()=>gmode==='single'||gmode==='tour'||gmode==='pro'||gmode==='duel';
+//</R2>
 // The start as it happens. band: when the band drops, on the countT clock. taps1 and tapsB: the tap count at the 1 card and
 // at the band, so that only fresh taps count. go: the ski has been let go. react: seconds from the band to the launching tap.
 // jump, late: how it went otherwise. at: how far along the course (lap*N+idx) the first turn buoy is. turn1: the player's
@@ -2027,6 +2587,9 @@ function update(dt){
     else if(mode==='count'){pl.steer=0; pl.thr=0; pl.brk=0;}
     simStep(wd,dt);
     if(mode==='race') stampSkis();
+    //<R2 pro step>
+    if(HX.pro&&mode==='race') proStep(dt);
+    //</R2>
     if(isArc()&&mode==='race') arcadeStep(dt);
     if(mode==='race'){
       if(pl.v>stat.vmax) stat.vmax=pl.v;
@@ -2154,6 +2717,10 @@ function hud(dt){
       if(o&&o.b===tagB){const t=tr(ib,o.ib); cb=t>0?'up':t<0?'dn':'';}
       gapH.push({a:tagA,ia,b:tagB,ib}); if(gapH.length>GAP_HIST) gapH.shift();
     }
+    //<R2 marked rivals>
+    // with marked rivals the second line is theirs: each one's gap to you
+    if(HX.pro&&racing){const m=proMarkLine(); if(m){b=m; cb='';}}
+    //</R2>
     set(el.gapA,a); set(el.gapB,b);
     if(el.gapA.className!==ca) el.gapA.className=ca;
     if(el.gapB.className!==cb) el.gapB.className=cb;
@@ -5087,6 +5654,9 @@ function miniBar(v,lo,hi){
   bar.appendChild(fill); return bar;
 }
 function summary(){
+  //<R2 pro summary>
+  if(HX.pro){proSummary(); return;}
+  //</R2>
   const r=RACERS[sel.r], c=CRAFTS[sel.c];
   const where=gmode==='drag'?'Drag strip, 1,000 ft':gmode==='crates'?SITES[sel.s].name+' crate run':gmode==='items'?SITES[sel.s].name+' item race':gmode==='tour'?'Tour, round '+(tStop()+1)+' of '+TOUR.length+', moto '+(tour.round%2+1):SITES[sel.s].name;
   set(el.setup,r.full+' #'+r.num+' · '+c.name+' · '+where+' · '+CLASSES[gar.cls].name+' class · '+money(gar.cash));
@@ -5140,8 +5710,12 @@ function syncOpts(){
 function setOpt(k,v){
   opt[k]=v;
   // In the city the race's Sound is the city's speaker switch, so a change here shows in You, and free play's choice is left alone.
-  if(k==='sound'&&HX.on){try{localStorage.setItem('shc.snd',v==='on'?'1':'0');}catch(e){}}
-  else store('o8.'+k,v);
+  //<R2 pro settings>
+  // In pro the race's Sound is the tour's own switch (tour.snd), so a change here shows in You, and every other setting made in
+  // the pits is saved under the tour's keys: free play's choices are left alone.
+  if(k==='sound'&&HX.on){try{localStorage.setItem('tour.snd',v==='on'?'1':'0');}catch(e){}}
+  else store(PKEY('o8.'+k),v);
+  //</R2>
   if(k==='ctrl'){stick=null; ptrs.clear();}
   if(k==='sound'&&v==='on'){audioInit(); audioWake();}
   syncOpts();
@@ -5168,12 +5742,15 @@ function refreshSetup(){
   const dr=gmode==='drag';
   el.modeS.setAttribute('aria-pressed',String(gmode==='single')); el.modeT.setAttribute('aria-pressed',String(t)); el.modeD.setAttribute('aria-pressed',String(dr)); el.modeI.setAttribute('aria-pressed',String(gmode==='items')); el.modeC.setAttribute('aria-pressed',String(gmode==='crates'));
   el.tabS.textContent=t?'Stops':'Site'; el.tabS.disabled=dr;
-  el.go.textContent=dr&&HX.on?'Line up against '+cityRival.name:dr?(ladder.round?'Run the '+ROUNDS[ladder.round].toLowerCase()+' vs '+RACERS[ladder.opp[ladder.round]].name:'Start the ladder'):gmode==='items'?'Start item race':gmode==='crates'?'Start crate run':!t?'Start race':live?(tour.round%2?'Start moto 2':'Start round '+(tStop()+1)):'Start tour';
+  el.go.textContent=dr&&HX.on?'Line up against '+dragRival().name:dr?(ladder.round?'Run the '+ROUNDS[ladder.round].toLowerCase()+' vs '+RACERS[ladder.opp[ladder.round]].name:'Start the ladder'):gmode==='items'?'Start item race':gmode==='crates'?'Start crate run':!t?'Start race':live?(tour.round%2?'Start moto 2':'Start round '+(tStop()+1)):'Start tour';
   el.quit.hidden=!live||dr||HX.on; el.quit.textContent='Abandon tour'; quitArm=false;
   // from the city the plate is the pits for one thing: a weekend, an open race, a drag run, or the garage with nothing to start
   el.go.hidden=HX.on&&HX.kind==='garage';
-  el.startEyebrow.textContent=!HX.on?'Closed course · 10 riders':HX.kind==='garage'?'Tommy\'s Garage · your ski':t?'Race weekend · 10 riders':dr?'Drag strip · you against '+cityRival.name:'Open race · 10 riders';
+  el.startEyebrow.textContent=!HX.on?'Closed course · 10 riders':HX.kind==='garage'?'Tommy\'s Garage · your ski':t?'Race weekend · 10 riders':dr?'Drag strip · you against '+dragRival().name:'Open race · 10 riders';
   syncOpts(); summary(); showTab(tab);
+  //<R2 pro pits>
+  if(HX.pro) proSetup();
+  //</R2>
 }
 function setMode(m){
   gmode=m; store('mode',m); hudLabels(); document.body.classList.toggle('drag',m==='drag');
@@ -5207,6 +5784,9 @@ function showTab(t){
   }
   if(t==='s'){
     SITES.forEach((s,i)=>{
+      //<R2 pro courses>
+      if(s.pro) return;                     // the pro tour's courses stay out of free play's picker (S1)
+      //</R2>
       const b=document.createElement('button'); b.type='button'; b.className='opt site'; b.id='optS'+i;
       b.setAttribute('aria-pressed',String(i===sel.s));
       const l=document.createElement('span'); l.textContent=s.name;
@@ -5344,7 +5924,10 @@ function frame(ts){
     else{
       ftAvg+=(raw-ftAvg)*.05;
       slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
-      if(slowT>1.1){QUAL--; slowT=0; ftAvg=.016; calmT=.7; store(G.on?'o17.q':'o8.q',QUAL); resize();}
+      //<R2 pro quality>
+      // a step down made during a pro race is saved under the tour's key, not free play's
+      if(slowT>1.1){QUAL--; slowT=0; ftAvg=.016; calmT=.7; store(PKEY(G.on?'o17.q':'o8.q'),QUAL); resize();}
+      //</R2>
     }
   }
   if(!paused){
@@ -5435,55 +6018,576 @@ for(const r of RIV) $('rv'+r).addEventListener('click',()=>{
 });
 window.addEventListener('resize',resize);
 
+//<R2 pro season>
+// ---------- the pro season ----------
+// Holeshot: Plate One's racing (docs/tour/tech.md 3.2 to 3.5): a season of nine stops for a field of twelve, reached only
+// from the story through window.HS (bridge.js). It has its own save, pro.ptour1, and never reads or writes free play's
+// tour, garage or settings. A weekend is split across visits: a moto is ridden and booked, the story plays, and the story
+// opens the next. The racing pays no purse and holds no ceremony here: the story does both.
+// The player rides in slot HX.me (ri 9) as ME, a display override that never changes RACERS. In pro every ski is the class
+// build (all parts at level 3, no setup, no wear); what the story adds comes as edge, under the one cap.
+const PRO_N=RIDERS.length, ME_TAKEN=[116,3,27,114,88,31,45,96,46,11,7];
+// The default racer is Dustin Charrier #40 on his own Miami ski. model 'miami' is a hook for r3.js (R6): the player's ski
+// then carries base 'models/ski-miami/' and stamp:true, which asks for that model with its own texture kept and only the
+// plates and the name stamped on. Until R6 reads it, the ski is painted in the hull and trim colours like any other.
+const ME_DEFAULT={name:'Dustin',full:'Dustin Charrier',num:40,hull:'#1f5fd6',trim:'#ffc62a',slash:null,plate:null,gear:null,craft:0,model:'miami'};
+let ME=Object.assign({},ME_DEFAULT), pro=null, PT=null;
+// Every name in pro goes through these: the player's own for their slot, the rider's for the rest.
+function who(ri){return HX.pro&&ri===HX.me?ME.full:(RIDERS[ri]||RIDERS[0]).full;}
+function whoShort(ri){return HX.pro&&ri===HX.me?ME.name:(RIDERS[ri]||RIDERS[0]).name;}
+// A racer spec checked: a name, a number from 2 to 199 that nobody in the field carries (1 is the champion's, lax lets it
+// through for a saved racer), colours as #rrggbb. Returns {ok, me} or {ok:false, err}.
+function meCheck(q,lax){
+  if(!q||typeof q!=='object') return {ok:false,err:'name'};
+  const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():null;
+  const txt=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+  const full=txt(q.full||q.name,32), name=txt(q.name,14)||full.split(' ')[0].slice(0,14);
+  if(!full||!name) return {ok:false,err:'name'};
+  const num=+q.num;
+  if(num!==Math.floor(num)||!((num>=2&&num<=199&&ME_TAKEN.indexOf(num)<0)||(lax&&num===1))) return {ok:false,err:'num'};
+  const hull=hex(q.hull), trim=hex(q.trim);
+  if(!hull||!trim) return {ok:false,err:'colour'};
+  const slash=hex(q.slash), plate=hex(q.plate), gear=Array.isArray(q.gear)&&hex(q.gear[0])&&hex(q.gear[1])?[hex(q.gear[0]),hex(q.gear[1])]:null;
+  const stock=hull===ME_DEFAULT.hull&&trim===ME_DEFAULT.trim&&!slash&&!plate;
+  const me={name,full,num,hull,trim,slash,plate,gear,craft:q.craft>=0&&q.craft<CRAFTS.length?q.craft|0:0,model:q.model==='miami'||(q.model===undefined&&stock)?'miami':null};
+  if(q.num0>=2&&q.num0<=199) me.num0=q.num0|0;
+  return {ok:true,me};
+}
+function saveMe(){store(HX.prefix+'racer',JSON.stringify(ME));}
+function loadMe(){
+  ME=Object.assign({},ME_DEFAULT);
+  try{const r=meCheck(JSON.parse(load(HX.prefix+'racer')),true); if(r.ok) ME=r.me;}catch(e){}
+}
+// The class build for every craft, with the story's wallet behind its cash. It is never saved.
+function proGarage(){
+  const g={cls:CLASSES.length-1,crafts:{}};
+  Object.defineProperty(g,'cash',{get(){return HX.wget();},set(v){HX.wset(v);}});
+  CRAFTS.forEach((c,i)=>{g.crafts[i]={p:PARTS.map(()=>3),s:TUNE.map(()=>0),w:WEAR.map(()=>100),d:DRAG_PARTS.map(()=>0)};});
+  return g;
+}
+// the player's ski in pro: the class build with the story's edge on top, turn and launch
+function proMod(){const m=playerMod(); m.launch*=HX.launch; return m;}
+
+// The save. stop: the next stop in PRO_TOUR; m: the next moto of it, Crown motos first where a stop has them. pts: the
+// series; wk and mo: this stop's moto points and finishing orders; ox: who was out of each moto booked at this stop (-1
+// for nobody); crown: the Crown table of a stop that has one; grid: qualifying, {stop, ord, times}; hist: a record per
+// stop done; rep: the last eight reports, each with its seq; live: a moto under way, so a page killed in one can be told
+// (S6); fl: what this stop has seen that keeps Auto still (a throw band, a forfeit, a retirement, a skip); seed: this
+// season's lots.
+const z12=()=>RIDERS.map(()=>0);
+function freshPro(){
+  return {v:1,stop:0,m:0,r:HX.me,c:ME.craft|0,pts:z12(),wk:z12(),mo:[],ox:[],crown:{pts:z12(),mo:[]},grid:null,hist:[],seq:0,rep:[],live:null,fl:{},
+    seed:(Math.random()*1e6)|0,crownRes:null,pb:{}};
+}
+function savePro(){if(pro) store(HX.prefix+'ptour1',JSON.stringify(pro));}
+function loadPro(){
+  pro=null;
+  try{
+    const t=JSON.parse(load(HX.prefix+'ptour1')), a12=a=>Array.isArray(a)&&a.length===PRO_N;
+    if(t&&t.v===1&&t.stop>=0&&t.stop<=PRO_TOUR.length&&t.m>=0&&a12(t.pts)&&a12(t.wk)&&Array.isArray(t.mo)&&Array.isArray(t.ox)&&t.crown&&a12(t.crown.pts)&&Array.isArray(t.crown.mo)&&
+       Array.isArray(t.hist)&&Array.isArray(t.rep)&&t.seq>=0&&t.r===HX.me&&t.c>=0&&t.c<CRAFTS.length&&t.fl&&typeof t.fl==='object'&&
+       (t.stop>=PRO_TOUR.length||t.m<proMotos(PRO_TOUR[t.stop]))) pro=t;
+  }catch(e){}
+  if(!pro) pro=freshPro();
+  if(!pro.pb||typeof pro.pb!=='object') pro.pb={};
+}
+const proDone=()=>pro.stop>=PRO_TOUR.length;
+const proT=()=>PRO_TOUR[Math.min(pro.stop,PRO_TOUR.length-1)];
+const proMotos=T=>(T.crown|0)+T.motos;
+const proCrown=(T,m)=>m<(T.crown|0);
+// "Moto 1", "Crown moto 2"; Havasu's points motos are its motos 3 and 4
+function proMotoName(T,m){return proCrown(T,m)?'Crown moto '+(m+1):T.motos===1&&!T.crown?'The moto':'Moto '+(m+1);}
+// the condition a moto runs in: what the story asked for, else the calendar's
+function proCond(){
+  let c=HX.cond;
+  if(gmode!=='pro') return c||null;
+  const T=proT(), k=T.crown|0;
+  if(Array.isArray(c)) c=c[pro.m];
+  return c||(pro.m<k?(T.crownCond||[])[pro.m]:T.cond[pro.m-k])||null;
+}
+// The course as this open rides it: a named variant (courses.js), or the story's own chop, swell, zones and night.
+function proSite(s){
+  if(!HX.on) return s;
+  const c=proCond(); let v=s;
+  if(typeof c==='string') v=variant(s,c);
+  else if(c&&typeof c==='object'){
+    v=Object.assign({},s,{cond:typeof c.name==='string'?c.name.slice(0,20):'custom'});
+    if(c.chop>=0&&c.chop<=1) v.chop=+c.chop;
+    if(c.swell===null||(c.swell&&typeof c.swell==='object')) v.swell=c.swell;
+    if(Array.isArray(c.zones)) v.zones=c.zones;
+    if(c.night) v.night=true;
+  }
+  if(HX.night&&!v.night) v=Object.assign({},v,{night:true});
+  return v;
+}
+// which course, which way round and how many laps this open runs
+function proWhere(){
+  const T=proT(), tour=gmode==='pro';
+  const id=tour?(HX.site&&HX.site===T.alt?T.alt:T.site):HX.site||(proDone()?PRO_HOME.sites[0]:T.site);
+  return {i:Math.max(0,SITES.findIndex(s=>s.id===id)),rev:tour?!!T.rev:HX.rev,laps:tour?T.laps:gmode==='quali'?2:gmode==='duel'?HX.laps||1:HX.laps||2};
+}
+
+// Standings: points, then countback (most weekend wins, then most seconds, and so on), then the better place at the latest
+// weekend; before any weekend has run, by this season's lots. Never by roster order (GDD 6.1; the rule RA-13 gives free play).
+function proOrder(){
+  const F=RIDERS.map(()=>PRO_PTS.map(()=>0)), L=pro.hist.length?pro.hist[pro.hist.length-1].ord:null, sd=pro.seed%9973;
+  for(const h of pro.hist) h.ord.forEach((ri,i)=>{if(h.series[ri]>0||i<PRO_PTS.length&&h.dns!==ri) F[ri][i]++;});
+  const cb=(a,b)=>{for(let k=0;k<PRO_PTS.length;k++) if(F[a][k]!==F[b][k]) return F[b][k]-F[a][k]; return 0;};
+  return RIDERS.map((r,i)=>i).sort((a,b)=>pro.pts[b]-pro.pts[a]||cb(a,b)||(L?L.indexOf(a)-L.indexOf(b):hash(a,sd,43)-hash(b,sd,43)));
+}
+// alive: the points still to be won are at least the gap to the leader
+function proStandings(){
+  const ord=proOrder(), top=pro.pts[ord[0]], left=PRO_PTS[0]*Math.max(0,PRO_TOUR.length-pro.stop), L=pro.hist.length?pro.hist[pro.hist.length-1]:null;
+  return ord.map((ri,i)=>{
+    const me=ri===HX.me, q=me?ME:RIDERS[ri]; let wins=0, pods=0;
+    for(const h of pro.hist){const p=h.ord.indexOf(ri); if(h.dns===ri) continue; if(p===0) wins++; if(p<3) pods++;}
+    return {pos:i+1,ri,id:RIDER_ID[ri],name:q.name,full:q.full,num:q.num,real:!me&&!!RIDER_REAL[ri],me,team:RIDERS[ri].team||'',pts:pro.pts[ri],wins,pods,
+      last:L&&L.dns!==ri?L.ord.indexOf(ri)+1:0,gap:top-pro.pts[ri],alive:left>=top-pro.pts[ri]};
+  });
+}
+// The field without the player, in the order a moto nobody watched would have finished: each rider's three ratings added
+// up, any form (and Nico's fear in rough water), and luck.
+function proLots(o){
+  const T=proT(), s0=SITES.find(s=>s.id===T.site), s=proSite(s0), salt=pro.stop*8+pro.m+pro.seed%9973;
+  const sc=i=>{
+    const r=RIDERS[i], f=Object.assign({top:0,turn:0,launch:0},byRider(o&&o.form,i));
+    if(r.fear&&s.chop>=r.fear.chop&&byRider(o&&o.fear,i)!==false) f.turn+=r.fear.turn;
+    const c=capForm(f,HX.capMode);
+    return r.launch+r.corner+r.chopR+c.top+c.turn+c.launch+hash(i,salt,57)*.3;
+  };
+  return RIDERS.map((r,i)=>i).filter(i=>i!==pro.r).sort((a,b)=>sc(b)-sc(a));
+}
+// Where a moto lines up. Crown moto 1 and a stop with no qualifying go by the standings; a stop's first points moto by
+// qualifying (or the grid the story gives, or the standings if qualifying never ran); any later moto in the order the one
+// before it finished.
+function proGridOrder(){
+  const T=proT(), k=T.crown|0, m=pro.m, ok=g=>Array.isArray(g)&&g.length===PRO_N&&new Set(g).size===PRO_N&&g.every(i=>i>=0&&i<PRO_N&&i===Math.floor(i));
+  if(m>0&&m!==k){const prev=m<k?pro.crown.mo[m-1]:pro.mo[m-k-1]; if(ok(prev)) return prev.slice();}
+  if(ok(HX.grid)) return HX.grid.slice();
+  if(m===k&&T.grid==='quali'&&pro.grid&&pro.grid.stop===pro.stop&&ok(pro.grid.ord)) return pro.grid.ord.slice();
+  return proOrder();
+}
+// Qualifying for everyone but the player: the course's reference lap, quicker for a better rider and a rider in form, at
+// the field's pace, with a little luck (tech.md 3.4). QREF is the winner's lap at pace 1, so the pace term is measured
+// from there. t: the player's flying lap, or null. Stored as the grid for the stop's first points moto.
+function proQualiGrid(t){
+  const T=proT(), q=QREF[site.id]||{}, ref=q[site.cond||'base']||q.base||60, lv=rivalSpec(1).top/rivalSpec(racePace).top, salt=pro.stop+pro.seed%9973;
+  const times={};
+  RIDERS.forEach((r,i)=>{
+    if(i===pro.r) return;
+    const f=Object.assign({top:0,turn:0,launch:0},byRider(HX.form,i));
+    if(r.fear&&wd.env.chop>=r.fear.chop&&byRider(HX.fear,i)!==false) f.turn+=r.fear.turn;
+    const c=capForm(f,HX.capMode);
+    times[i]=Math.round(ref*(1-.6*((r.launch+r.corner+r.chopR)/3-1.03))*(1-(c.top+c.turn))*lv*(1+(hash(i,salt,91)*2-1)*.004)*1000)/1000;
+  });
+  const ord=Object.keys(times).map(Number).sort((a,b)=>times[a]-times[b]);
+  if(t>0){times[pro.r]=Math.round(t*1000)/1000; const at=ord.findIndex(i=>times[i]>t); ord.splice(at<0?ord.length:at,0,pro.r);}
+  else ord.push(pro.r);
+  pro.grid={stop:pro.stop,ord,times};
+  return {kind:'quali',stop:pro.stop,site:site.id,cond:site.cond||null,pace:racePace,grid:ord.slice(),pos:ord.indexOf(pro.r)+1,time:t>0?times[pro.r]:null,times};
+}
+
+// Book one moto. order: the twelve in finishing order; out: a rider who did not finish or did not start, who scores
+// nothing. A Crown moto (Havasu's first two) pays into the Crown table only. Every Havasu moto counts for the Desert
+// Crown: the best Crown total over all four, a tie going to moto 4. After the stop's last moto the weekend overall is the
+// moto points added up, a tie going to the better last moto, and it pays series points on the same scale, never doubled.
+// A rider out of every points moto of a stop takes no series points from it. auto: the player's place and margin in the
+// last moto, for the field's pace. Returns the stop's record once it is closed.
+function proScore(order,out,auto){
+  const T=proT(), crown=proCrown(T,pro.m), sp=pro.stop;
+  order.forEach((ri,i)=>{
+    if(ri===out) return;
+    if(T.crown) pro.crown.pts[ri]+=PRO_PTS[i];
+    if(!crown) pro.wk[ri]+=PRO_PTS[i];
+  });
+  if(T.crown) pro.crown.mo.push(order.slice());
+  if(!crown) pro.mo.push(order.slice());
+  pro.ox.push(out==null?-1:out); pro.m++; pro.live=null;
+  if(pro.m<proMotos(T)){savePro(); return null;}
+  const last=pro.mo[pro.mo.length-1], outs=pro.ox.slice(T.crown|0), dns=outs.every(x=>x===pro.r)?pro.r:-1;
+  const ord=RIDERS.map((r,i)=>i).sort((a,b)=>(a===dns)-(b===dns)||pro.wk[b]-pro.wk[a]||last.indexOf(a)-last.indexOf(b)), series=z12();
+  ord.forEach((ri,i)=>{if(ri!==dns){series[ri]=PRO_PTS[i]; pro.pts[ri]+=PRO_PTS[i];}});
+  const mp=ord.indexOf(pro.r), nb=[ord[mp-1],ord[mp+1]].filter(i=>i!=null&&i!==dns);
+  const h={stop:sp,ord,mo:pro.mo,ox:outs,wk:pro.wk,series,dns,tie:dns<0&&nb.some(i=>pro.wk[i]===pro.wk[pro.r]),
+    skipped:!!pro.fl.skipped,retired:!!pro.fl.retired,forfeit:!!pro.fl.forfeit,band:!!pro.fl.band,bv:pro.fl.bv||null};
+  if(T.crown){
+    const l4=pro.crown.mo[pro.crown.mo.length-1], cp=pro.crown.pts;
+    h.crown={pts:cp,ord:RIDERS.map((r,i)=>i).sort((a,b)=>cp[b]-cp[a]||l4.indexOf(a)-l4.indexOf(b))};
+    pro.crownRes={stop:sp,pts:cp.slice(),ord:h.crown.ord.slice()};
+  }
+  pro.hist.push(h);
+  // Auto moves once a stop, after its last moto, and not at all after a stop with a throw band, a forfeit, a retirement
+  // or a skip, so throwing a race never makes the next ones easier.
+  if(auto&&!(pro.fl.band||pro.fl.forfeit||pro.fl.retired||pro.fl.skipped)) autoAdjust(auto.p,auto.margin);
+  pro.stop++; pro.m=0; pro.wk=z12(); pro.mo=[]; pro.ox=[]; pro.crown={pts:z12(),mo:[]}; pro.grid=null; pro.fl={};
+  savePro();
+  return h;
+}
+// A report gets the next seq and is kept, the last eight of them, so the story can ask again after a reload.
+function proKeep(rep){rep.seq=++pro.seq; pro.rep.push(rep); while(pro.rep.length>8) pro.rep.shift(); savePro(); return rep;}
+// The weekend's report, from the stop's record (tech.md 3.6). tele.js lays it out where it is built in, from the season's
+// own numbers: series is every rider's points after the weekend, paid what this weekend added, leader and champ a ri.
+function proWeekendRep(h,motoSeqs){
+  const st=proStandings(), me=st.find(r=>r.me), pl2=o=>{const a=z12(); if(o) o.forEach((ri,i)=>{a[ri]=i+1;}); return a;}, fin=proDone();
+  const x={stop:h.stop,ord:h.ord.slice(),p1:pl2(h.mo[0]),p2:h.mo[1]?pl2(h.mo[1]):null,wk:h.wk.slice(),series:pro.pts.slice(),tie:!!h.tie,
+    standings:st,leader:st[0].ri,gap:me.gap,alive:me.alive,final:fin,champ:fin?st[0].ri:null,
+    crown:h.crown?{pts:h.crown.pts.slice(),ord:h.crown.ord.slice()}:null,skipped:h.skipped,retired:h.retired,forfeit:h.forfeit,band:h.bv||null,motos:motoSeqs||[]};
+  let t=null;
+  if(typeof teleWeekend==='function') try{t=teleWeekend(Object.assign({mo:h.mo,out:h.ox,me:pro.r,total:PRO_TOUR.length},x));}catch(e){t=null;}
+  return Object.assign(t||{kind:'weekend'},x,{kind:'weekend',c:PRO_TOUR[h.stop].c,paid:h.series.slice(),banded:h.band,dns:h.dns===pro.r,
+    me:{place:h.ord.indexOf(pro.r)+1,dns:h.dns===pro.r,m:h.mo.map(o=>o.indexOf(pro.r)+1),out:h.ox.map(o=>o===pro.r),wk:h.wk[pro.r],paid:h.series[pro.r],pts:me.pts,pos:me.pos}});
+}
+// The moto's report: the booking's own facts here, and everything tele.js timed and saw (tech.md 3.6) where it is built
+// in. rows: the board, in finishing order. x: {retired, forfeit, skipped}.
+function proMotoRep(order,rows,x){
+  const T=proT(), mi=order.indexOf(pro.r), out=x.retired||x.forfeit||x.skipped, win=rows&&rows.length?rows[0].t:0;
+  const base={kind:'moto',stop:pro.stop,c:T.c,m:pro.m,site:rows?site.id:T.site,cond:rows?site.cond||null:null,pace:rows?racePace:autoPace,nopts:proCrown(T,pro.m),
+    grid:PT&&PT.grid?PT.grid.slice():[],ord:order.slice()};
+  let t=null;
+  if(rows&&typeof teleReport==='function') try{t=teleReport(Object.assign({rows:x.retired?undefined:rows.map(r=>({ri:r.ri,t:r.t})),out:out?pro.r:null,retired:!!x.retired,forfeit:!!x.forfeit},base));}catch(e){t=null;}
+  const rep=Object.assign({},t||{},base), me0={grid:base.grid.indexOf(pro.r)+1,place:mi+1,out:!!out,retired:!!x.retired,forfeit:!!x.forfeit,skipped:!!x.skipped};
+  if(!rep.rows) rep.rows=(rows||[]).map(r=>{const s=skis.find(k=>k.ri===r.ri); return {ri:r.ri,t:Math.round(r.t*1000)/1000,gap:Math.round((r.t-win)*1000)/1000,
+    laps:s&&s.lt?s.lt.map(v=>Math.round(v*1000)/1000):[],best:s&&s.lt&&s.lt.length?Math.round(Math.min(...s.lt)*1000)/1000:null,fin:!!(s&&s.fin!=null)};});
+  if(rows&&PT){
+    // what the shell itself saw, for a build without tele.js: the holeshot, the leader at each lap, the fastest lap
+    if(rep.holeshot==null) rep.holeshot=PT.t1.length?PT.t1[0]:null;
+    if(!rep.t1) rep.t1=PT.t1.slice(0,4);
+    if(!rep.leaders) rep.leaders=PT.leaders.slice();
+    if(rep.changes==null) rep.changes=PT.changes;
+    if(!rep.fast){let fl=null; for(const s of skis) (s.lt||[]).forEach((v,i)=>{if(!fl||v<fl.t) fl={ri:s.ri,t:Math.round(v*1000)/1000,lap:i+1};}); rep.fast=fl;}
+    if(!rep.passes) rep.passes=[];
+    if(!rep.inc) rep.inc=[];
+    const ah=rows[mi-1], bh=rows[mi+1], mt=rows[mi].t;
+    Object.assign(me0,{gained:me0.grid?me0.grid-(mi+1):0,ahead:!out&&ah?{ri:ah.ri,gap:Math.round((mt-ah.t)*1000)/1000}:null,behind:!out&&bh?{ri:bh.ri,gap:Math.round((bh.t-mt)*1000)/1000}:null,
+      best:bestLap>0?Math.round(bestLap*1000)/1000:null,top:Math.round(stat.vmax*MPH),clean:stat.clean,turns:stat.turns,miss:stat.miss,resc:pl.resc,start:startText()});
+  }
+  rep.me=Object.assign(me0,t&&t.me||{},{place:mi+1,out:!!out,retired:!!x.retired,forfeit:!!x.forfeit,skipped:!!x.skipped});
+  const rv=Object.assign({},t&&t.rivals||{});
+  RIDERS.forEach((r,i)=>{
+    if(i<RACERS.length) return;
+    const id=RIDER_ID[i], p=order.indexOf(i)+1, s=rows?skis.find(k=>k.ri===i):null;
+    rv[id]=Object.assign({place:p,dnf:!!(rows&&s&&s.fin==null&&s.lap<LAPS-1),ahead:out||p<mi+1,contact:!!(PT&&PT.hit[i]),cleanPass:false,iStarted:false,fear:!!(s&&s.fear)},rv[id]||{});
+  });
+  rep.rivals=rv;
+  if(HX.band&&rows&&!rep.band){
+    // without tele.js: only whether the finish landed in the band
+    const b=HX.band, vs=riOf(b.vs!=null?b.vs:b.behind), p=mi+1, inBand=!out&&(b.behind!=null?vs>=0&&order.indexOf(vs)<mi:p>=(b.lo||1)&&p<=(b.hi||PRO_N));
+    rep.band={inBand,verdict:inBand?'ok':'outside',lo:b.lo||null,hi:b.hi||null,vs:vs>=0?RIDER_ID[vs]:null};
+  }
+  return rep;
+}
+// Booking a moto and telling the story: the moto's report always, and the weekend's when the moto closed it. Returns both.
+function proBook(order,out,rows,x,auto){
+  const rep=proMotoRep(order,rows,x), sq=pro.rep.filter(r=>r.kind==='moto'&&r.stop===pro.stop).map(r=>r.seq);
+  if(x.retired) pro.fl.retired=1;
+  if(x.forfeit) pro.fl.forfeit=1;
+  if(x.skipped) pro.fl.skipped=1;
+  if(rep.band) pro.fl.bv=rep.band;
+  if(rows&&rep.me.best>0){const k=site.id+'|'+(site.cond||'')+(rev?'|r':''); if(!(pro.pb[k]>0)||rep.me.best<pro.pb[k]) pro.pb[k]=rep.me.best;}
+  const T=proT(), h=proScore(order,out,auto);
+  rep.wk=(h?h.wk:pro.wk).slice(); if(T.crown) rep.crownPts=(h?h.crown.pts:pro.crown.pts).slice();
+  proKeep(rep);
+  const wk=h?proKeep(proWeekendRep(h,sq.concat(rep.seq))):null;
+  return {moto:rep,weekend:wk};
+}
+// A moto given up without riding it (tech.md 3.3): the player is a non-start with no points for it, the rest of the field
+// finishes as proLots says. If it was the stop's last moto the weekend closes on the motos actually ridden.
+function proForfeit(o){
+  const b=proBook(proLots(o).concat(pro.r),pro.r,null,{forfeit:true},null);
+  hsMoto(b.moto); if(b.weekend) hsDone(b.weekend);
+  return b.weekend?[b.moto,b.weekend]:[b.moto];
+}
+// A missed stop: every moto of it still to run is booked with the player out. Returns the weekend's report.
+function proSkip(o){
+  let b=null;
+  const sp=pro.stop;
+  while(!proDone()&&pro.stop===sp) b=proBook(proLots(o).concat(pro.r),pro.r,null,{skipped:true},null);
+  return b&&b.weekend;
+}
+
+// ---------- pro on the water ----------
+// The grid for whatever the story opened: the twelve for a moto, the player alone for qualifying and practice, the
+// player and one other for a duel. Called by reset().
+function proGrid(){
+  const w=proWhere(), me=HX.me, o={form:HX.form,fear:HX.fear,aggr:HX.aggr,capMode:HX.capMode,grid12:gmode==='pro'};
+  let order=null;
+  wd.laps=w.laps;
+  if(gmode==='pro'){o.field=RIDERS.map((r,i)=>i); order=proGridOrder();}
+  else if(gmode==='duel') o.field=[me,HX.guest?(me+1)%RACERS.length:HX.opp];
+  else o.field=[me];
+  const p=gridUp(wd,me,sel.c,racePace,proMod(),rivalMod(),order,o);
+  if(gmode==='duel'&&HX.guest){
+    // a guest rides a roster slot's physics with its own name, colours, ratings and craft laid over (as the drag rival is)
+    const s=wd.skis.find(k=>!k.me), g=HX.guest, r=RIDERS[s.ri], c0=CRAFTS.find(c=>c.name===s.craft)||CRAFTS[0], c1=g.craft!=null?CRAFTS[g.craft]:c0;
+    Object.assign(s,{name:g.name,full:g.full,num:g.num,hull:g.hull,trim:g.trim,guest:true,team:g.team||'',craft:c1.name,sh:c1.sh});
+    s.top*=c1.top/c0.top; s.acc*=c1.acc/c0.acc; s.turn*=c1.turn/c0.turn*g.corner/r.corner; s.stab*=c1.stab/c0.stab*g.chopR/r.chopR; s.launch*=g.launch/r.launch;
+    s.hold+=(Math.max(0,1.16-g.launch)-Math.max(0,1.16-r.launch))*.8;
+  }
+  PT={grid:(order||o.field).slice(),t1:[],leaders:[],lead:-1,changes:0,hit:{},ev:0};
+  wd.ev=null;
+  // tele.js (R3) times and watches the race from here on; without it the shell keeps the little it needs
+  if(gmode!=='practice'&&typeof teleBegin==='function'){
+    const t={me,grid:PT.grid.slice(),band:gmode==='pro'?HX.band:null,pb:pro.pb[wd.site.id+'|'+(wd.site.cond||'')+(wd.rev?'|r':'')]||0,
+      seq:pro.seq+1,stop:pro.stop,m:pro.m,cond:wd.site.cond||null,pace:racePace,nopts:gmode==='pro'&&proCrown(proT(),pro.m)};
+    if(HX.mark) t.mark=HX.mark.slice();
+    try{teleBegin(wd,t);}catch(e){}
+  }
+  if(!wd.ev&&gmode!=='practice'&&gmode!=='quali') wd.ev=[];
+  return p;
+}
+// The player's ski as the story has it: ME's name, number and colours, then this open's livery over them. Painting reads
+// name, num, hull and trim from the ski, so the livery paints with no more said. slash, plate, gear, blank, base and stamp
+// are for r3.js (R6): slash and plate colours, rider gear, a ski with no number or name on it, and Dustin's own model.
+function proDress(s){
+  const L=HX.livery||{}, q=HX.look||ME;
+  s.name=q.name; s.full=q.full; s.num=L.blank?'':L.num!=null?L.num:q.num; s.hull=L.hull||q.hull; s.trim=L.trim||q.trim;
+  s.slash=L.slash||(L.hull?null:q.slash)||null; s.plate=L.plate||(L.hull?null:q.plate)||null; s.gear=q.gear||null; s.blank=!!L.blank;
+  if(q.model&&!HX.livery){s.base='models/ski-'+q.model+'/'; s.stamp=true;}
+}
+// the other ski on the drag strip, when the story sent a guest
+function proDragDress(){
+  proDress(pl);
+  const g=HX.guest; if(g) Object.assign(wd.skis[1],{name:g.name,full:g.full,num:g.num,hull:g.hull,trim:g.trim,guest:true});
+}
+// Each step of a pro race. Until tele.js is built in this keeps the holeshot, the first four into turn 1, the leader at
+// each lap and whether a marked rival and the player touched.
+function proStep(dt){
+  if(gmode==='practice') return;
+  if(typeof teleStep==='function') try{teleStep(wd,dt);}catch(e){}
+  const T=PT; if(!T) return;
+  let lead=null;
+  for(const s of skis){
+    const g=s.fin!=null?1e9-s.fin:s.lap*N+s.idx;
+    if(!lead||g>lead.g) lead={s,g};
+    if(ST.at>0&&!s.t1&&g>=ST.at){s.t1=1; T.t1.push(s.ri);}
+  }
+  if(lead&&T.t1.length){
+    if(T.lead>=0&&lead.s.ri!==T.lead) T.changes++;
+    T.lead=lead.s.ri;
+    if(lead.s.lap>T.leaders.length&&T.leaders.length<LAPS) T.leaders.push(lead.s.ri);
+  }
+  const ev=wd.ev;
+  if(ev&&ev.length>T.ev){
+    for(let i=T.ev;i<ev.length;i++){const e=ev[i]; if(e.k==='hit'&&(e.a===pl.ri||e.b===pl.ri)) T.hit[e.a===pl.ri?e.b:e.a]=1;}
+    T.ev=ev.length;
+    // nobody else reads the list without tele.js, so it is not left to grow
+    if(typeof teleStep!=='function'&&ev.length>600){ev.length=0; T.ev=0;}
+  }
+}
+// The sub-HUD line for marked rivals: "Camille +1.2 · Nico -0.8", seconds by where each is on the course; + is ahead of you.
+function proMarkLine(){
+  if(!HX.mark||!HX.mark.length) return '';
+  const me=pl.lap*N+pl.idx, sp=Math.max(110,pl.v), out=[];
+  for(const ri of HX.mark){
+    const s=skis.find(k=>k.ri===ri&&!k.me); if(!s) continue;
+    const d=s.fin!=null?1e6:s.lap*N+s.idx-me, iv=d>0?interval(s,pl,s.fin!=null?s.pg-me:d,sp):interval(pl,s,-d,sp);
+    out.push(s.name+' '+(iv?(d>0?'+':'−')+iv.v.toFixed(1):(d>0?'+':'−')+'1 lap'));
+  }
+  return out.join(' · ');
+}
+// the banner as the count starts, and the mark that a moto is under way
+function proCount(){
+  if(gmode==='run'||gmode==='drag') return;
+  el.banT.textContent=proTitle()+' · '+site.name+' · '+lapsTxt(LAPS);
+  if(gmode==='quali') el.banH.textContent='Two laps alone. The second is the flying lap, and its time is your place on the grid. '+hintText();
+  else if(gmode==='practice') el.banH.textContent='The course to yourself. '+hintText();
+  if(gmode==='pro'){pro.live={stop:pro.stop,m:pro.m}; if(HX.band) pro.fl.band=1; savePro();}
+}
+function proTitle(){
+  if(HX.strip) return HX.strip;
+  const T=proT();
+  return gmode==='pro'?'Round '+(pro.stop+1)+' · '+proMotoName(T,pro.m):gmode==='quali'?'Qualifying':gmode==='practice'?'Practice':gmode==='duel'?'Match race':gmode==='drag'?'Drag run':'';
+}
+// the rows of a finished race, as finish() builds them: riders still on course are placed by the pace they have held
+function proRows(){
+  const rows=[{ri:pl.ri,s:pl,t:finT,me:true}];
+  for(const a of ais){
+    const done=Math.max(1,(a.lap*N+a.idx-FRONT)*DS), left=Math.max(0,(LAPS*N-(a.lap*N+a.idx))*DS), pc=Math.max(90,done/Math.max(finT,1));
+    rows.push({ri:a.ri,s:a,t:a.fin!=null?a.fin:finT+left/pc,me:false});
+  }
+  return rows.sort((a,b)=>a.t-b.t);
+}
+// what the board says under a name in pro: You, a rival's team, a real rider's number. No manufacturer's name.
+function proTag(s){return s.me?'You':s.guest?(s.team||'#'+s.num):s.ri>=RACERS.length?s.team||'#'+s.num:'#'+s.num;}
+function proBoard(rows,extra){
+  const win=rows[0].t;
+  board(rows.map((r,i)=>({name:r.s.full+(r.me?' (you)':''),craft:proTag(r.s),val:i?'+'+(r.t-win).toFixed(1):fmt(r.t),extra:extra?extra(i,r):'',me:r.me})));
+}
+// The flag in pro. A moto is booked and reported, and the plate sends the rider to the pits or the podium: the story
+// holds the ceremony and pays the purse. Qualifying, practice and a duel report and go back.
+function proFinish(){
+  mode='done'; finT=pl.fin; setLive(false);
+  pl.ai=true; pl.skill=.8; pl.laneT=0;
+  flash('Checkered flag'+(LAPS>1&&lastLap>0?' · '+fmt(lastLap):''),'',1000);
+  blip(660,.5,'square',.12);
+  const rows=proRows(), p=rows.findIndex(r=>r.me)+1, win=rows[0].t, T=proT(), title=proTitle();
+  lastRows=rows.map(r=>({ri:r.ri,name:r.s.full,t:r.t}));
+  el.podBtn.hidden=true; el.swap.hidden=true; resAction=hsExit; el.again.textContent=HX.back;
+  el.resEyebrow.textContent=title+' · '+site.name+(rev?' reverse':'');
+  const lapsTx=LAPS>1&&pl.lt&&pl.lt.length?' Laps '+pl.lt.map(fmt).join(' · ')+'.':'';
+  if(gmode==='quali'){
+    const t=pl.lt&&pl.lt.length>1?pl.lt[1]:0, q=proKeep(proQualiGrid(t));
+    el.place.textContent=ordinal(q.pos);
+    statCells([['Flying lap',t>0?fmt(t):'–'],['Out lap',pl.lt&&pl.lt[0]>0?fmt(pl.lt[0]):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Pole',fmt(q.times[q.grid[0]])]]);
+    board(q.grid.map((ri,i)=>({name:who(ri)+(ri===pro.r?' (you)':''),craft:ri===pro.r?'You':RIDERS[ri].team||'#'+RIDERS[ri].num,
+      val:q.times[ri]!=null?(i?'+'+(q.times[ri]-q.times[q.grid[0]]).toFixed(2):fmt(q.times[ri])):'No time',extra:'',me:ri===pro.r})));
+    el.sum.textContent='You line up '+ordinal(q.pos)+' of '+PRO_N+', on the '+(q.pos<=4?'front':q.pos<=8?'second':'third')+' row.';
+    resAt=clock+1.1; hsDone(q); return;
+  }
+  if(gmode==='practice'){
+    const lt=pl.lt||[], best=lt.length?Math.min(...lt):0;
+    el.place.textContent=best>0?fmt(best):'Done';
+    statCells([['Best lap',best>0?fmt(best):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Clean buoys',stat.clean+' of '+stat.turns,stat.miss?stat.miss+' missed':''],['Laps',String(lt.length)]]);
+    board([]); el.sum.textContent='Your time '+fmt(finT)+'.'+lapsTx;
+    resAt=clock+1.1; hsDone({kind:'practice',site:site.id,cond:site.cond||null,best:best>0?Math.round(best*1000)/1000:null,laps:lt.map(v=>Math.round(v*1000)/1000),resc:pl.resc,
+      t:Math.round(finT*1000)/1000,top:Math.round(stat.vmax*MPH),clean:stat.clean,turns:stat.turns}); return;
+  }
+  if(gmode==='duel'){
+    const o=rows.find(r=>!r.me), won=p===1, margin=Math.round(Math.abs(o.t-finT)*1000)/1000, contact=!!(PT&&PT.hit[o.ri]);
+    let t=null;
+    if(typeof teleReport==='function') try{t=teleReport({ord:rows.map(r=>r.ri),rows:rows.map(r=>({ri:r.ri,t:r.t}))});}catch(e){t=null;}
+    const touch=t&&t.inc?t.inc.some(e=>e.k==='hit'&&(e.ri===pl.ri||e.with===pl.ri)):contact;
+    el.place.textContent=won?'Win':'Loss';
+    statCells([['Margin',margin.toFixed(2)],['Best lap',bestLap>0?fmt(bestLap):'–'],['Fastest',Math.round(stat.vmax*MPH)+' mph'],['Start',startText()]]);
+    proBoard(rows);
+    el.sum.textContent=(won?'You beat '+o.s.name+' to the line.':o.s.name+' takes it.')+' Your time '+fmt(finT)+'.';
+    resAt=clock+(won?4.4:1.1); if(won) celebrate(true);
+    hsDone({kind:'duel',win:won,margin,contact:touch,iStarted:!!(t&&t.inc&&t.inc.some(e=>e.k==='hit'&&e.by===pl.ri)),site:site.id,cond:site.cond||null,
+      vs:o.s.guest?'guest':RIDER_ID[o.ri],t:Math.round(finT*1000)/1000,holeshot:t&&t.holeshot!=null?t.holeshot===pl.ri:PT&&PT.t1.length?PT.t1[0]===pl.ri:null,
+      crash:!!(t&&t.me&&t.me.crash),resc:pl.resc}); return;
+  }
+  // a moto
+  const m=pro.m, crown=proCrown(T,m), margin=p===1?rows[1].t-win:win-finT;
+  const b=proBook(rows.map(r=>r.ri),null,rows,{},{p,margin}), rep=b.moto, closed=!!b.weekend;
+  el.place.textContent=ordinal(p);
+  const hs=rep.holeshot!=null?skis.find(s=>s.ri===rep.holeshot):null, fl=rep.fast?skis.find(s=>s.ri===rep.fast.ri):null;
+  const mk=HX.mark&&HX.mark.length?rows.find(r=>r.ri===HX.mark[0]):null;
+  statCells([['Holeshot',hs?(hs.me?'You':hs.name):'–'],['Fastest lap',fl?(fl.me?'You':fl.name)+' '+fmt(rep.fast.t):'–'],
+    mk?['vs '+mk.s.name,(finT<=mk.t?'+':'−')+Math.abs(mk.t-finT).toFixed(1)]:['Best lap',bestLap>0?fmt(bestLap):'–'],['Start',startText()]]);
+  proBoard(rows,i=>'+'+PRO_PTS[i]+(crown?' Crown':' pts'));
+  const next=closed?'':' '+proMotoName(T,m+1)+(m+1===(T.crown|0)?' lines up by qualifying.':' lines up in this order.');
+  el.sum.textContent='Your time '+fmt(finT)+'.'+lapsTx+(crown?' The Crown motos pay no series points.':'')+next;
+  if(closed||HX.one){el.again.textContent=closed?'To the podium':'To the pits'; resAction=hsExit;}
+  else{el.again.textContent='Line up for '+proMotoName(T,m+1).toLowerCase(); resAction=startCountdown;}
+  resAt=clock+(p===1?4.4:1.1);
+  if(p===1) celebrate(true);
+  hsMoto(rep);
+  if(closed) hsDone(b.weekend);
+}
+// Retiring from a started pro race. A moto is booked with the player out: in the first, the next is still offered; in the
+// stop's last, the weekend closes. Either way the report says retired. Anything else is reported as given up.
+function proRetire(){
+  if(gmode==='pro'){
+    const o=ais.slice().sort((a,b)=>(b.fin!=null?1e9-b.fin:b.lap*N+b.idx)-(a.fin!=null?1e9-a.fin:a.lap*N+a.idx)).map(s=>s.ri);
+    finT=wd.t;
+    const rows=o.map((ri,i)=>({ri,s:skis.find(s=>s.ri===ri),t:wd.t+i,me:false})).concat({ri:pl.ri,s:pl,t:wd.t+99,me:true});
+    const b=proBook(o.concat(pro.r),pro.r,rows,{retired:true},null);
+    hsMoto(b.moto); if(b.weekend) hsDone(b.weekend);
+  }else if(gmode==='quali') hsDone(Object.assign(proKeep(proQualiGrid(0)),{retired:true}));
+  else if(gmode==='practice') hsDone({kind:'practice',site:site.id,cond:site.cond||null,best:pl.lt&&pl.lt.length?Math.round(Math.min(...pl.lt)*1000)/1000:null,
+    laps:(pl.lt||[]).map(v=>Math.round(v*1000)/1000),resc:pl.resc,quit:true});
+  else hsDone({kind:gmode,win:false,margin:null,contact:!!(PT&&Object.keys(PT.hit).length),quit:true,site:site.id});
+}
+// The pits in pro: the racer, the craft, the garage and the course are the story's, so only the settings show.
+function proPlate(on){
+  el.tabR.parentElement.hidden=on; el.lvLabel.parentElement.hidden=on;
+  for(const p of el.rules.querySelectorAll('.rules,p')) p.hidden=on;
+}
+function proSetup(){
+  proPlate(true);
+  const T=proT(), dr=gmode==='drag', n=gmode==='pro'?PRO_N:gmode==='duel'||dr?2:1;
+  el.startEyebrow.textContent=proTitle()+(n>2?' · '+n+' riders':n===2?' · you against '+dragRival().name:'');
+  el.go.hidden=false; el.quit.hidden=true;
+  el.go.textContent=dr?'Line up against '+dragRival().name:gmode==='quali'?'Go out for your lap':gmode==='practice'?'Ride':'To the line';
+  el.toCity.textContent=HX.back;
+}
+function proSummary(){
+  const w=proWhere(), s=wd.site;
+  set(el.setup,ME.full+' #'+ME.num+' · '+(gmode==='drag'?'Drag strip, 1,000 ft':s.name+' · '+lapsTxt(w.laps)+(s.cond?' · '+s.cond:'')));
+  el.ride.textContent='';
+}
+//</R2>
+
 // ---------- runs from the law ----------
-// A run is reached only from the city (HS.open with mode 'run'): a lap of a course with a load on the ski, or with nothing to
-// lose but the law, while patrol skis hunt the player. core.js decides it (runGrid, chaseStep); this is what the player
-// sees and hears, and what the city is told. HX.run is what the city asked for:
-// {type:'drop' or 'chase', name, site, rev, laps, cops, level (their parts, 0 to 3), pace}.
-let runSeen={hits:0,near:0,warn:0,sir:0,hi:false};
-function runBegin(){runSeen={hits:0,near:0,warn:0,sir:0,hi:false};}
+// A run is reached only from the story (HS.open with mode 'run'): a lap of a course with a load on the ski, or with nothing to
+// lose but the law, while the marine patrol hunts the player. core.js decides it (runGrid, runPro, chaseStep); this is what the
+// player sees and hears, and what the story is told. HX.run is what the story asked for (tech.md 3.7):
+// {type:'drop' or 'chase', name, site, rev, laps, cops, level (their parts, 0 to 3), pace, and, each optional, night, cap (the
+// gauge stops there), shake (patrols can be shaken), cutoff (the second patrol works ahead of you), boat (how many patrol
+// boats), hold (seconds every patrol is late leaving the bank)}. A run without the optional keys is the run it always was.
+let runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
+function runBegin(){
+  const q=HX.run;
+  runSeen={hits:0,near:0,warn:0,sir:0,hi:false,shakes:0,lit:false};
+  if(q.cap||q.shake||q.cutoff||q.boat||q.hold) runPro(wd,q);
+  // A boat keeps its own hull: reading as a model, it is passed over by the painted ski models, the rigged riders and the
+  // rider's pose (r3.js looks at s.model for all three, and sets it false for every ski it builds).
+  for(const s of wd.skis) if(s.boat) Object.defineProperty(s,'model',{get(){return true;},set(){},enumerable:true,configurable:true});
+  // A night run on one of the old courses: pro3.js lights its own courses by site.night; the others are darkened here.
+  // Loading a course always puts the day back, so nothing has to be undone afterwards.
+  if(G.on&&typeof g3Night==='function'&&(q.night||wd.site.night)&&!G.night) g3Night(true);
+}
+// the patrols still hunting: a shaken one is out of it
+const runLaw=()=>ais.filter(s=>s.cop&&!s.gone).length;
 // One step of a run, after the sim has moved. True once it is over.
 function runTick(dt){
   const R=wd.run, q=HX.run;
   chaseStep(wd,dt);
   if(R.hits!==runSeen.hits){runSeen.hits=R.hits; flash('Rammed','bad',650); buzz(30); shake=Math.max(shake,4); blip(110,.18,'sawtooth',.2);}
+  if(R.shakes&&R.shakes!==runSeen.shakes){runSeen.shakes=R.shakes; const c=R.clips[R.clips.length-1]; flash(c.boat?'Shook the boat':'Shook one','',900,c.why==='hop'?'Off a wave top':c.why==='buoy'?'Into the buoy':'Into the bank'); buzz(20); blip(880,.25,'triangle',.12);}
   if(!!R.near!==!!runSeen.near){runSeen.near=R.near; if(R.near&&R.bust<45) flash('Patrol on you','bad',700);}
+  if(!!R.lit!==runSeen.lit){runSeen.lit=!!R.lit; if(R.lit&&!R.near) flash('In the spotlight','bad',700);}
   const w=R.bust>=75?2:R.bust>=45?1:0;
   if(w>runSeen.warn) flash(w===2?'They nearly have you':'They are closing in','bad',900);
   runSeen.warn=w;
-  // a two-tone siren, louder the closer the nearest patrol ski is
+  // a two-tone siren, louder the closer the nearest patrol is
   runSeen.sir-=dt;
   if(R.dist<520&&runSeen.sir<=0){runSeen.sir=.36; runSeen.hi=!runSeen.hi; blip(runSeen.hi?740:560,.3,'triangle',.02+.07*(1-R.dist/520));}
-  if(R.bust>=100){runFinish('bust'); return true;}
+  if(R.bust>=100){runFinish('pinched'); return true;}
+  if(q.type!=='chase'&&R.cargo<=0){runFinish('gone'); return true;}
   if(q.type==='chase'&&R.clear>=6){runFinish('lost'); return true;}
   return false;
 }
-// how: 'made' (the lap is done), 'lost' (nobody left in sight), 'bust' (they have you) or 'quit' (the rider gave it up)
+// The four ways a run ends, in the fence's words (S12): 'made' (Made it: the load is round the lap), 'lost' (Lost them: a
+// chase ridden out, or nobody left in sight), 'gone' (Cargo gone: the load is in the water, or was dumped) and 'pinched'
+// (Pinched: they have you, or you gave yourself up). The bridge's old words still come in: 'bust' is pinched, and 'quit' is
+// the load dumped on a drop and giving yourself up in a chase. A capped run (the prologue) is never Pinched.
+const RUN_WORD={made:'Made it',lost:'Lost them',gone:'Cargo gone',pinched:'Pinched'};
 function runFinish(how){
-  const R=wd.run, q=HX.run, ok=how==='made'||how==='lost', drop=q.type!=='chase';
+  const R=wd.run, q=HX.run, drop=q.type!=='chase', quit=how==='quit';
+  if(quit) how=drop?'gone':R.cap?'lost':'pinched';
+  else if(how==='bust') how='pinched';
+  else if(how==='made'&&!drop) how='lost';
+  else if(how==='made'&&R.cargo<=0) how='gone';
+  if(how==='pinched'&&R.cap) how=drop?'gone':'lost';
+  const ok=how==='made'||how==='lost', law=runLaw(), all=ais.filter(s=>s.cop).length, clean=!law||R.clear>=6;
   mode='done'; finT=wd.t; setLive(false);
   for(const s of ais){s.hunt=false; s.laneT=0;}
   if(ok){pl.ai=true; pl.skill=.8; pl.laneT=0;} else{pl.thr=0; pl.brk=1; pl.steer=0;}
-  flash(ok?(how==='lost'?'Lost them':drop?'Delivered':'Got away'):'Busted',ok?'':'bad',1200);
+  flash(RUN_WORD[how],ok?'':'bad',1200);
   blip(ok?660:150,.5,'square',.12);
-  el.place.textContent=ok?(how==='lost'?'Clean away':drop?'Delivered':'Got away'):'Busted';
+  el.place.textContent=RUN_WORD[how];
   el.resEyebrow.textContent=(q.name||'Run')+' · '+site.name;
-  statCells([['Time',fmt(finT)],[drop?'Load intact':'Rammed',drop?Math.round(R.cargo)+'%':R.hits+(R.hits===1?' time':' times')],['Patrols',String(ais.length)],['Fastest',Math.round(stat.vmax*MPH)+' mph']]);
+  statCells([['Time',fmt(finT)],[drop?'Load intact':'Rammed',drop?Math.round(R.cargo)+'%':R.hits+(R.hits===1?' time':' times')],
+    R.shake?['Shaken',(R.shakes|0)+' of '+all]:['Patrols',String(all)],['Fastest',Math.round(stat.vmax*MPH)+' mph']]);
   board([]);
   // a run is hard on the ski: every ram and every rough landing tells
   const gb=build(myCraft());
   gb.w[0]=Math.max(0,gb.w[0]-(3+.2*stat.rough)); gb.w[1]=Math.max(0,gb.w[1]-(2+gb.p[3])); gb.w[2]=Math.max(0,gb.w[2]-(2+1.5*R.hits+stat.off));
   saveGar();
-  el.sum.textContent=ok?(drop?(R.cargo>=95?'Not a mark on the load.':R.cargo>=60?'The load took some knocks. It will pay less.':'Most of the load is in the water.')
-      :(how==='lost'?'Nobody behind you. They will be looking for somebody else tonight.':'You made the slip with them still behind you. They saw the ski.'))
+  el.sum.textContent=how==='made'?(R.cargo>=95?'Not a mark on the load.':R.cargo>=60?'The load took some knocks. It will pay less.':'Most of the load is in the water.')
+    :how==='lost'?(clean?'Nobody behind you. They will be looking for somebody else tonight.':'You made the slip with them still behind you. They saw the ski.')
+    :how==='gone'?(quit?'You put the load over the side and let them go past.':'The last of the load went over the side. Nothing left to deliver.')
     :'They have you, the ski and whatever was on it.';
   el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true; el.podBtn.hidden=true;
   resAt=clock+1.1;
-  hsDone({kind:'run',ok,how,cargo:Math.round(R.cargo),hits:R.hits,t:finT,site:site.name});
+  // seen: whole seconds in the boat's spotlight. shakes: how many patrols were shaken; clips has one {kind:'shake'} for each.
+  hsDone({kind:'run',ok,how,cargo:Math.round(R.cargo),hits:R.hits,shakes:R.shakes|0,clips:(R.clips||[]).slice(),seen:Math.round(R.seen||0),
+    clean,quit,night:!!(q.night||wd.site.night),t:finT,site:site.name});
 }
 function runHud(){
   const R=wd.run, racing=mode==='race', t=mode==='done'?finT:racing?wd.t:0, drop=HX.run.type!=='chase';
-  set(el.pos,Math.round(R.bust)+'%'); set(el.lap,drop?Math.round(R.cargo)+'%':String(ais.length));
+  set(el.pos,Math.round(R.bust)+'%'); set(el.lap,drop?Math.round(R.cargo)+'%':String(runLaw()));
   set(el.time,fmt(t)); set(el.mph,String(Math.round(pl.v*MPH)));
   set(el.rpm,(Math.round(pl.rpm/50)*50).toLocaleString('en-US')+' rpm');
   const f=clamp((pl.rpm-1200)/7700,0,1);
@@ -5494,14 +6598,19 @@ function runHud(){
 }
 // the gauge that decides it, under the top strip: amber while it creeps, red and blue while a patrol ski is on the player
 function runOverlay(){
-  const R=wd.run; if(!R||mode==='done') return;
+  const R=wd.run; if(!R) return;
+  runBoats();
+  if(mode==='done') return;
   ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(R.pro) runCones(R);
   // it sits between the pause button and the course map
   const w=Math.min(200,W-224), x=70, y=hudBottom+10, on=R.near>0, lit=Math.floor(clock*6)%2;
   ctx.fillStyle='rgba(6,32,42,.6)'; ctx.fillRect(x-3,y-3,w+6,16);
   ctx.fillStyle=on?(lit?'#e4392c':'#2f6fe4'):'#f1b53c'; ctx.fillRect(x,y,w*R.bust/100,10);
   ctx.font="800 12px 'Barlow Condensed','Arial Narrow',sans-serif"; ctx.textAlign='left'; ctx.textBaseline='top';
-  ctx.fillStyle='#fff'; ctx.fillText(on?'PATROL ON YOU':'THE LAW',x,y+16);
+  // a capped run: a tick where the gauge stops
+  if(R.cap&&R.cap<100){ctx.fillStyle='rgba(255,255,255,.7)'; ctx.fillRect(x+w*R.cap/100-1,y-2,2,14);}
+  ctx.fillStyle='#fff'; ctx.fillText(on?'PATROL ON YOU':R.lit?'IN THE SPOTLIGHT':'MARINE PATROL',x,y+16);
   // a patrol ski that is behind or alongside cannot be seen from the saddle: a marker low on the screen shows which side it is on,
   // bigger the closer it is
   if(R.dist<420&&R.ah<30){
@@ -5516,128 +6625,315 @@ function runOverlay(){
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   }
 }
-// ---------- Side Hustle City ----------
-// The main game is a life sim, Side Hustle City (src/city), laid over this page. It is a script of its own and reaches the racing
-// only through window.HS, below. While the city is on screen window.CITYON is true and nothing here runs or draws.
-// The city has a garage and a tour of its own, saved apart from free play (PKEY), and one wallet: in the city, gar.cash is the
-// city's money. HX holds what the city asked for when it opened the pits: prices, purse, small rider edges, and where to report.
-const HX={on:false,kind:'',disc:1,svc:1,purse:1,top:1,turn:1,shop:true,done:null,exit:null,won:0,run:null,wget:()=>0,wset:()=>{}};
-const vegasEdition=!!document.querySelector('#city[data-vegas]');
-const PKEY=k=>HX.on?(vegasEdition?'velvet.':'city.')+k:k;
+// A patrol boat is built as a ski is (g3Skis), with a rider and number plates it has no use for: the first time each one is
+// seen they are put away. Its wheel stays, and the two lamps r3.js gives every patrol sit on its console.
+function runBoats(){
+  if(!G.on) return;
+  for(const s of ais){
+    if(!s.boat||!s.g3||s.g3.userData.boat) continue;
+    s.g3.userData.boat=true;
+    const R=s.rig; if(R){R.torso.visible=false; for(const q of R.limbs) q.visible=false;}
+  }
+}
+// The patrol boat's spotlight, drawn over the 3D view: the pool it throws on the water, and the beam down to it when the
+// boat itself is in view. The pool lies along the lamp's line at the player's distance, so when it is on the ski the
+// player sees the water round them light up. It is brighter at night, and warmer while it has the player.
+function runCones(R){
+  if(!G.on||typeof g3Proj!=='function') return;
+  for(const s of ais){
+    if(!s.boat||s.gone||s.lamp==null) continue;
+    const d=Math.min(CONE_R,Math.hypot(pl.x-s.x,pl.y-s.y)); if(d<30||Math.hypot(pl.x-s.x,pl.y-s.y)>CONE_R*2.2) continue;
+    const c=Math.cos(s.lamp), sn=Math.sin(s.lamp), cx=s.x+c*d, cy=s.y+sn*d, r=Math.max(16,d*Math.tan(CONE_A)), k=(G.night?1.5:1)*(R.lit?1.25:1);
+    const pts=[]; let miss=0;
+    for(let i=0;i<16;i++){const a=i/16*TAU, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r, p=g3Proj(x,g3H(x,y)+.4,y); if(p) pts.push(p); else miss++;}
+    if(pts.length<5||miss>8) continue;
+    const poly=q=>{ctx.beginPath(); ctx.moveTo(q[0][0],q[0][1]); for(let i=1;i<q.length;i++) ctx.lineTo(q[i][0],q[i][1]); ctx.closePath(); ctx.fill();};
+    ctx.fillStyle='rgba(255,246,206,'+(.17*k).toFixed(3)+')'; poly(pts);
+    // the beam: from the lamp on the boat to the two sides of the pool
+    const a0=g3Proj(s.x+c*20,s.g3?s.g3.position.y+9:9,s.y+sn*20), e1=g3Proj(cx-sn*r,g3H(cx-sn*r,cy+c*r)+.4,cy+c*r), e2=g3Proj(cx+sn*r,g3H(cx+sn*r,cy-c*r)+.4,cy-c*r);
+    if(a0&&e1&&e2){
+      const g=ctx.createLinearGradient(a0[0],a0[1],(e1[0]+e2[0])/2,(e1[1]+e2[1])/2);
+      g.addColorStop(0,'rgba(255,250,224,'+(.42*k).toFixed(3)+')'); g.addColorStop(1,'rgba(255,246,206,'+(.06*k).toFixed(3)+')');
+      ctx.fillStyle=g; poly([a0,e1,e2]);
+      ctx.fillStyle='rgba(255,252,236,.95)'; ctx.beginPath(); ctx.arc(a0[0],a0[1],3.2,0,TAU); ctx.fill();
+    }
+  }
+  // caught in it: the glare comes down from the top of the screen
+  if(R.lit){
+    const g=ctx.createLinearGradient(0,0,0,H*.5);
+    g.addColorStop(0,'rgba(255,248,214,'+(G.night?.3:.2)+')'); g.addColorStop(1,'rgba(255,248,214,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H*.5);
+  }
+}
+// The patrol boat's hull, for g3Skis (r3.js calls this in place of g3SkiGeo when s.boat): a rigid inflatable with a centre
+// console, in the patrol's colours, about 5 metres to a ski's 3. Same parts as g3SkiGeo returns: body (the paint), trim (the
+// fittings), bar (the wheel, which turns with the helm), fz (the feet, unused: nobody is drawn aboard) and plate (where the
+// number goes, on the console's sides).
+function g3BoatGeo2(s){
+  const sh=s.sh, L=sh.L, S=sh.S, B=sh.B, g=new Bld(), m=new Bld(), hb=new Bld();
+  const hull=C3(s.hull), trim=C3(s.trim), deck=C3('#56616a'), dark=C3('#12181c'), glass=C3('#0b1418'), lampC=C3('#fff3c4'), eng=C3('#1b2228');
+  const bar=g3Bar(sh), top=bar[1]+.85, cx0=bar[0]-6, cx1=bar[0]+5;
+  // the rigid hull: straight-sided aft, then rising and closing to the stem
+  g.wedge(-S,L*.3,B*.74,B*.8,-1.4,4.2,-1.4,4.4,hull);
+  g.wedge(L*.3,L*.78,B*.8,B*.46,-1.4,4.4,1,5.2,hull);
+  g.wedge(L*.78,L-1,B*.46,B*.1,1,5.2,3.4,6,hull);
+  // the collar: a tube down each side that meets at the bow
+  for(const sd of [-1,1]){
+    g.tube([-S-1,4.9,sd*B*.84],[L*.3,5.1,sd*B*.9],2.2,2.2,trim,8);
+    g.tube([L*.3,5.1,sd*B*.9],[L*.78,5.9,sd*B*.54],2.2,2,trim,8);
+    g.tube([L*.78,5.9,sd*B*.54],[L,6.7,sd*B*.05],2,1.5,trim,8);
+    // a band in the hull colour along the collar, and an outboard each side of the transom
+    g.wedge(-S+4,L*.25,.35,.35,4.2,5.9,4.4,6.1,hull,sd*(B*.87+2.1));
+    m.box(-S-2.6,6.2,sd*3.2,3.6,5.2,3,eng); m.box(-S-2.9,2.2,sd*3.2,1.6,3.6,1.4,dark);
+  }
+  m.wedge(-S+.5,L*.74,B*.68,B*.38,4,4.7,4.2,5.5,deck);                                    // deck
+  m.wedge(cx0,cx1,4.2,3.7,4.7,top,4.7,top-2.4,trim);                                      // console
+  m.wedge(cx1-.6,cx1+1.1,3.5,3.2,top-2.4,top+2.6,top-2.6,top+1.6,glass);                  // windscreen
+  m.box(cx0-4.5,6.3,0,4,3.2,7.5,dark);                                                    // helm seat
+  // a post on the foredeck with the searchlight on it
+  m.tube([L*.5,5.3,0],[L*.5,9.2,0],.4,.4,dark,6); m.box(L*.5+.7,9.9,0,2.4,2,2,lampC);
+  hb.tube([0,0,-1.5],[0,0,1.5],.3,.3,dark,6); hb.box(0,0,0,.5,2.6,.5,dark);
+  return {body:g.done(),trim:m.done(),bar:hb.done(),fz:3,plate:[bar[0]-.5,(4.7+top)/2+.3,4.32]};
+}
+// ---------- the bridge to the story ----------
+// The game is Holeshot: Plate One, a story (src/tour) laid over this page. It is a script of its own and reaches the racing
+// only through window.HS, below (docs/tour/tech.md 3.5). While the story is on screen window.CITYON is true and nothing here
+// runs or draws. The story has the pro season (the save pro.ptour1, in shell.js), its own racer (ME) and one wallet; free
+// play keeps its garage, its tour and every one of its saved keys, and nothing in a pro session writes them.
+// HX holds what the story asked for. Its first line lasts the session (HS.city); the rest is set afresh by every HS.open.
+const HX={on:false,pro:false,prefix:'pro.',me:9,back:'Back to the tour',split:true,capMode:'sum',wget:()=>0,wset:()=>{},
+  kind:'',disc:1,svc:1,purse:1,top:1,turn:1,launch:1,edge:null,shop:false,done:null,exit:null,moto:null,won:0,run:null,
+  form:null,fear:null,aggr:null,mark:null,band:null,cond:null,night:false,strip:'',grid:null,guest:null,opp:-1,nopts:false,livery:null,seqAt:0,
+  site:null,rev:false,laps:0,bet:0,level:0,one:true,look:null};
+// Everything one HS.open sets, back to nothing. The purse is the story's in pro (S3), so the racing pays none.
+function hxReset(){
+  Object.assign(HX,{kind:'',disc:1,svc:1,purse:HX.on?0:1,top:1,turn:1,launch:1,edge:null,shop:false,done:null,exit:null,moto:null,won:0,run:null,
+    form:null,fear:null,aggr:null,mark:null,band:null,cond:null,night:false,strip:'',grid:null,guest:null,opp:-1,nopts:false,livery:null,seqAt:0,
+    site:null,rev:false,laps:0,bet:0,level:0,one:HX.split,look:null});
+}
+// Saved keys in a pro session carry the session's prefix; free play's carry none.
+const PKEY=k=>HX.on?HX.prefix+k:k;
 const pcost=(p,l)=>Math.round(p.cost[l]*HX.disc/10)*10;
-// Marcus, the city's rival, only ever lines up on the drag strip, so nobody on the real roster gives up a place to him.
-const cityRival=vegasEdition?{name:'Kit',full:'Kit Navarro',num:77,hull:'#ae4763',trim:'#efcf8e'}:{name:'Marcus',full:'Marcus',num:13,hull:'#b3261e',trim:'#fcfdfb'};
-let free=null;      // what free play had loaded, kept while the city has its own garage and tour in
+// The one cap (tech.md 0.2): every story effect on the player's ski is held to 0.02 in total across top, turn and launch,
+// all three scaled down together past it. rules.capMode 'axis' caps each on its own instead. A rival's form goes through
+// the same cap in gridUp, with its fear counted inside.
+function clampEdge(e){return capForm(e,HX.capMode);}
+// A rider named by ri or by id ('nico'): the ri, or -1.
+function riOf(v){const i=typeof v==='number'?v:RIDER_ID.indexOf(String(v)); return i>=0&&i<RIDERS.length&&i===Math.floor(i)?i:-1;}
+// The other ski on the drag strip or in a duel when it is a guest (a town hero, built from people.json): what shows of it.
+function dragRival(){return HX.guest||(HX.opp>=0?RIDERS[HX.opp]:{name:'Rival',full:'Rival',num:0,hull:'#b3261e',trim:'#fcfdfb'});}
+let free=null;      // what free play had loaded, kept while the story has the page
 
-function cityOn(){
-  if(HX.on) return;
-  saveGar(); saveTour();
-  free={gar,tour,r:sel.r,c:sel.c,paint:sel.paint,riv,autoPace,gmode,ladder};
-  HX.on=true;
-  gar={cls:0,crafts:{}}; Object.defineProperty(gar,'cash',{get(){return HX.wget();},set(v){HX.wset(v);}}); loadGar();
-  sel.r=pick(PKEY('racer'),RACERS.length,free.r); sel.c=pick(PKEY('craft'),CRAFTS.length,free.c); sel.paint=pick(PKEY('paint'),PAINTS.length,free.paint);
-  tour=freshTour(); loadTour(); if(tourLive()){sel.r=tour.r; sel.c=tour.c;}
-  // the city's field finds its own level
+// The story takes the page. o: {pro, prefix, me, back, split, capMode}.
+function cityOn(o){
+  if(HX.on){
+    // The story is back on screen while a result or the pits is still up (it called this from its done callback): the
+    // racing lets go without a second report.
+    if(!window.CITYON) hsQuiet();
+    return;
+  }
+  o=o||{};
+  free={gar,r:sel.r,c:sel.c,paint:sel.paint,riv,autoPace,gmode,ladder,opt:Object.assign({},opt),qual:QUAL};
+  Object.assign(HX,{on:true,pro:true,prefix:typeof o.prefix==='string'&&/^[a-z][a-z0-9]*\.$/.test(o.prefix)?o.prefix:'pro.',
+    me:o.me>=0&&o.me<RACERS.length?o.me|0:9,back:o.back?String(o.back).slice(0,40):'Back to the tour',split:o.split!==false,capMode:o.capMode==='axis'?'axis':'sum'});
+  hxReset();
+  loadMe(); loadPro();
+  gar=proGarage(); sel.r=HX.me; sel.c=pro.c; sel.paint=-1;
+  // the pro field finds its own level, kept apart from free play's
   riv='auto'; {const a=parseFloat(load(PKEY('o8.pace'))); autoPace=a>=0&&a<=1?a:.5;}
+  // steering and aids chosen in the pits are the tour's own; until one is, free play's stand
+  for(const q of OPTS){const v=load(PKEY('o8.'+q[0])); if(q[0]!=='sound'&&q[2].some(c=>c[0]===v)) opt[q[0]]=v;}
+  {const q=parseInt(load(PKEY(G.on?'o17.q':'o8.q')),10); if(q>=0&&q<QUAL) QUAL=q;}
+  gmode='pro';
   mode='idle'; paused=false; resAt=0; el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; setLive(false);
   audioFrame(); audioSleep();
-  document.body.classList.add('city'); el.toSetup.textContent='Retire: counts as a DNF';
+  document.body.classList.add('city'); document.body.classList.remove('drag'); el.toSetup.textContent='Retire: counts as a DNF'; el.toCity.textContent=HX.back;
   window.CITYON=true;
 }
+// Free play takes the page back, exactly as it was left.
 function cityOff(){
   if(!HX.on) return;
-  saveGar(); saveTour();
-  HX.on=false; Object.assign(HX,{kind:'',disc:1,svc:1,purse:1,top:1,turn:1,shop:true,done:null,exit:null,won:0,run:null});
-  gar=free.gar; tour=free.tour; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder; free=null;
-  document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.go.hidden=false;
+  // nothing of the season is written here: every booking saved itself
+  HX.on=false; HX.pro=false; hxReset();
+  gar=free.gar; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder;
+  Object.assign(opt,free.opt); QUAL=free.qual; free=null; pro=null;
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  proPlate(false);
+  document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.toCity.textContent='Back to the tour'; el.go.hidden=false;
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false; setLive(false); hudLabels();
-  // free play's own Sound choice again: on unless it was saved as off
-  opt.sound=load('o8.sound')==='off'?'off':'on';
   window.CITYON=false; stage(); refreshSetup(); resize();
 }
-// the city opens the pits: c.mode is 'tour' (a race weekend), 'open' (one race), 'drag' (a run against Marcus), 'garage' (no race)
-// or 'run' (a load to carry or the law to lose, c.run as in run.js), which skips the pits and goes straight to the line
+// A livery for one open: colours as #rrggbb, a number, or blank plates. Anything else is dropped.
+function liveryOf(v){
+  if(!v||typeof v!=='object') return null;
+  const hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x)?x.toLowerCase():null, n=Math.round(+v.num);
+  const L={hull:hex(v.hull),trim:hex(v.trim),slash:hex(v.slash),plate:hex(v.plate),num:n>=0&&n<=199&&v.num!=null&&v.num!==''?n:null,blank:!!v.blank};
+  return L.hull||L.trim||L.slash||L.plate||L.num!=null||L.blank?L:null;
+}
+// A guest ski: a name, a number, colours and ratings, each held to what the roster's own run to.
+function guestOf(v){
+  if(!v||typeof v!=='object') return null;
+  const hex=(x,d)=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x)?x.toLowerCase():d, txt=(x,n,d)=>String(x==null?'':x).replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n)||d;
+  const rate=(x,d)=>x>0?clamp(+x,.9,1.16):d, full=txt(v.full||v.name,32,'Rival'), n=Math.round(+v.num);
+  return {name:txt(v.name,14,full.split(' ')[0]),full,num:n>=0&&n<=999?n:0,hull:hex(v.hull,'#b3261e'),trim:hex(v.trim,'#fcfdfb'),
+    launch:rate(v.launch,1.03),corner:rate(v.corner,1.03),chopR:rate(v.chopR,1.03),craft:v.craft>=0&&v.craft<CRAFTS.length?v.craft|0:null,team:v.team?txt(v.team,24,''):''};
+}
+// The story opens the racing: c.mode is 'tour' (the next moto of this stop), 'quali', 'practice', 'duel', 'drag' or 'run'
+// (tech.md 3.4). Every other key is optional (tech.md 3.5) and lasts for this open only. A run goes straight to the line;
+// the others come up in the pits. False when there is nothing to open.
 function hsOpen(c){
-  if(!HX.on) return;
-  Object.assign(HX,{kind:c.mode,disc:c.disc||1,svc:c.svc||1,purse:c.purse==null?1:c.purse,top:c.top||1,turn:c.turn||1,shop:c.mode==='garage',done:c.done||null,exit:c.exit||null,won:0,
-    run:c.mode==='run'?Object.assign({type:'drop',name:'Run',site:'river',rev:false,laps:1,cops:1,level:0,pace:.3},c.run):null});
-  gmode=c.mode==='tour'?'tour':c.mode==='drag'?'drag':c.mode==='run'?'run':'single';
-  el.toSetup.textContent=gmode==='run'?(HX.run.type==='chase'?'Give yourself up':'Dump the load and give up'):'Retire: counts as a DNF';
+  if(!HX.on||!c||['tour','quali','practice','duel','drag','run'].indexOf(c.mode)<0) return false;
+  if((c.mode==='tour'||c.mode==='quali')&&proDone()) return false;
+  if(window.CITYON===false&&(mode==='race'||mode==='count')) return false;     // one thing at a time
+  hxReset();
+  const fn=f=>typeof f==='function'?f:null, e=clampEdge(c.edge), run=c.mode==='run';
+  const opp=c.guest!=null?c.guest:c.rival, oi=opp!=null&&typeof opp!=='object'?riOf(opp):-1;
+  Object.assign(HX,{kind:c.mode,done:fn(c.done),exit:fn(c.exit),moto:fn(c.moto),edge:e,top:1+e.top,turn:1+e.turn,launch:1+e.launch,
+    form:c.form&&typeof c.form==='object'?c.form:null,fear:c.fear&&typeof c.fear==='object'?c.fear:null,aggr:c.aggr&&typeof c.aggr==='object'?c.aggr:null,
+    mark:Array.isArray(c.mark)?c.mark.map(riOf).filter(i=>i>=0&&i!==HX.me):null,band:c.band&&typeof c.band==='object'?c.band:null,
+    cond:c.cond||null,night:!!(c.night||run&&c.run&&c.run.night),strip:c.strip?String(c.strip).slice(0,60):'',grid:Array.isArray(c.grid)?c.grid.map(riOf):null,
+    guest:opp&&typeof opp==='object'?guestOf(opp):null,opp:oi>=0&&oi!==HX.me?oi:-1,nopts:!!c.nopts,livery:liveryOf(c.livery||run&&c.run&&c.run.livery),seqAt:pro.seq,
+    site:typeof c.site==='string'&&SITES.some(s=>s.id===c.site)?c.site:null,rev:!!c.rev,laps:c.laps>0?Math.min(9,c.laps|0):0,bet:+c.bet||0,level:clamp(c.level|0,0,2),
+    one:c.split==null?HX.split:c.split!==false,
+    run:run?Object.assign({type:'drop',name:'Run',site:'river',rev:false,laps:1,cops:1,level:0,pace:.3},c.run):null});
+  if(HX.kind==='duel'&&!HX.guest&&HX.opp<0) HX.opp=RIDER_ID.indexOf('nico');
+  gmode=c.mode==='tour'?'pro':c.mode;
+  el.toSetup.textContent=gmode==='run'?(HX.run.type==='chase'?'Give yourself up':'Dump the load and give up'):gmode==='practice'?'Back to the pits':
+    gmode==='quali'?'Abandon the lap':gmode==='pro'?'Retire: counts as a DNF':'Give it up';
   hudLabels(); document.body.classList.toggle('drag',gmode==='drag');
-  if(tourLive()){sel.r=tour.r; sel.c=tour.c;}
-  if(gmode==='drag'){const o=(sel.r+1)%RACERS.length; ladder={round:clamp(c.level|0,0,2),opp:[o,o,o]};}
-  tab=HX.shop?'g':tab==='g'?'c':tab;
+  sel.r=HX.me; sel.c=pro.c; sel.paint=-1;
+  // the class build, fresh for every open: no wear in pro (S2)
+  gar=proGarage();
+  if(gmode==='drag'){const o=HX.opp>=0?HX.opp:(sel.r+1)%RACERS.length; ladder={round:HX.level,opp:[o,o,o]};}
+  tab='h';
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
   mode='idle'; paused=false; resAt=0; resAction=startCountdown; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
-  // One sound switch in the city: its speaker in You (shc.snd, on unless set to '0'), read at every visit, since it can change between them.
-  opt.sound=(()=>{try{return localStorage.getItem('shc.snd')!=='0';}catch(e){return true;}})()?'on':'off';
+  // One sound switch with the tour: its setting in You (tour.snd, on unless '0'), read at every open, since it can change between them.
+  opt.sound=(()=>{try{return localStorage.getItem('tour.snd')!=='0';}catch(e){return true;}})()?'on':'off';
   window.CITYON=false; stage(); refreshSetup(); resize();
   if(gmode==='run') startCountdown();
+  return true;
 }
-// back to the city, from the pits or from a result
-function hsExit(){
-  if(!HX.on) return;
+// The racing lets go of the screen: plates down, sound asleep, nothing running.
+function hsQuiet(){
   cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
+  if(typeof g3Preview==='function'&&HX.kind==='preview') g3Preview(false);
   window.CITYON=true;
-  const f=HX.exit; if(f) f();
 }
-// the city hears about a race once, when it is decided
-function hsDone(res){const f=HX.done; HX.done=null; if(f) f(res);}
-function weekendRes(dnf){
-  const L=tour.last;
-  return {kind:'tour',p:L.ord.indexOf(tour.r)+1,m:[L.p1[tour.r],L.p2[tour.r]],prize:HX.won,site:SITES[TOUR[L.stop][0]].name,
-    round:Math.floor(tour.round/2),total:TOUR.length,tpos:tourOrder().indexOf(tour.r)+1,dnf};
+// back to the story, from the pits or from a result
+function hsExit(){
+  if(!HX.on) return;
+  hsQuiet();
+  const f=HX.exit; HX.exit=null;
+  if(f) try{f();}catch(e){}
 }
-// A weekend the rider was not at, or the rest of one they left: the field takes the points for every moto still to run.
-function hsSkip(){
-  if(tour.round>=MOTOS) return;
-  if(tour.round===0){tour.r=sel.r; tour.c=sel.c;}
-  do{
-    const o=RACERS.map((r,i)=>i).filter(i=>i!==tour.r).sort((a,b)=>hash(a,tour.round,5)-hash(b,tour.round,5));
-    tourScore(o.concat(tour.r),tour.r);
-  }while(tour.round%2);
+// the story hears about a race once, when it is decided
+function hsDone(res){
+  const f=HX.done; HX.done=null;
+  if(gmode==='run'&&!el.again.hidden) el.again.textContent=HX.back;
+  if(f) try{f(res);}catch(e){}
 }
-// Retiring from a started race. In a tour it ends the weekend; anywhere it is reported as a DNF.
+// a moto's report, as soon as it is booked
+function hsMoto(rep){const f=HX.moto; if(f) try{f(rep);}catch(e){}}
+// Retiring from a started race. A moto is booked with the player out; anything else is reported as given up.
 function hsRetire(){
   if(!HX.on||(mode!=='race'&&mode!=='count')) return;
   if(gmode==='run'){runFinish('quit'); el.result.hidden=true;}
-  else if(gmode==='tour'){
-    const o=ais.slice().sort((a,b)=>(b.lap*N+b.idx)-(a.lap*N+a.idx)).map(s=>s.ri);
-    tourScore(o.concat(tour.r),tour.r);
-    if(tour.round%2) hsSkip();
-    hsDone(weekendRes(1));
-  }else hsDone({kind:gmode==='drag'?'drag':'open',p:RACERS.length,win:false,prize:0,site:site.name,dnf:1});
+  else if(gmode==='drag') hsDone({kind:'drag',win:false,red:false,quit:true,dnf:1});
+  else proRetire();
   hsExit();
 }
 window.HS={
-  wallet(g,s){HX.wget=g; HX.wset=s;},
-  city(on){if(on) cityOn(); else cityOff();},
-  open:hsOpen,
-  // what the city shows about the racing: weekends done, whether moto 2 of one is waiting, the next site, the standings, the ski
+  // on: the story takes the page. o: {pro:true, prefix:'pro.', me:9, back:'Back to the tour', split, capMode}. off: free play.
+  city(on,o){if(on) cityOn(o); else cityOff();},
+  // clean money is the story's: how to read it and how to set it
+  wallet(g,s){if(typeof g==='function') HX.wget=g; if(typeof s==='function') HX.wset=s;},
+  // The player's racer: {name, full, num, hull, trim, slash, plate, gear:[a,b], craft}. Checked (the number rule of tech.md 3.2)
+  // and saved under pro.racer. Returns {ok, me} or {ok:false, err:'name'|'num'|'colour'}. With no spec: the racer as it stands.
+  racer(spec){
+    if(spec==null) return {ok:true,me:Object.assign({},ME)};
+    const r=meCheck(spec); if(!r.ok) return r;
+    ME=r.me; saveMe();
+    if(HX.on&&pro&&pro.m===0&&!pro.hist.length){pro.c=ME.craft; savePro();}
+    return {ok:true,me:Object.assign({},ME)};
+  },
+  // The creation turntable: the player's painted ski turning behind the form. r3.js draws it once g3Preview is built (R6);
+  // until then the racing shows the home water with the ski in the spec's colours and the idle camera going round.
+  preview(on,spec){
+    if(!HX.on) return false;
+    if(!on){if(HX.kind==='preview'){hsQuiet(); HX.kind='';} return true;}
+    const r=spec?meCheck(spec):{ok:true,me:ME}, me=r.ok?r.me:ME;
+    hxReset(); HX.kind='preview'; HX.site=PRO_HOME.sites[0]; HX.look=me;
+    gmode='practice'; gar=proGarage(); sel.r=HX.me; sel.c=me.craft|0; sel.paint=-1;
+    mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false);
+    window.CITYON=false; stage(); resize();
+    if(typeof g3Preview==='function') g3Preview(true,me);
+    return r.ok;
+  },
+  // the field of twelve, the player's own racer in their slot
+  riders(){
+    return RIDERS.map((r,i)=>{const me=i===HX.me, q=me?ME:r;
+      return {ri:i,id:RIDER_ID[i],name:q.name,full:q.full,num:q.num,hull:q.hull,trim:q.trim,real:!me&&!!RIDER_REAL[i],rival:i>=RACERS.length,me,team:r.team||'',
+        launch:r.launch,corner:r.corner,chopR:r.chopR};});
+  },
+  // the season's stops
+  calendar(){
+    return PRO_TOUR.map((T,i)=>{const s=SITES.find(x=>x.id===T.site);
+      return {stop:i,c:T.c,site:T.site,name:s.name,rev:!!T.rev,laps:T.laps,motos:T.motos,crown:T.crown|0,cond:T.cond.slice(),crownCond:T.crownCond?T.crownCond.slice():null,
+        may:T.may.slice(),variants:Object.keys(VARIANTS[T.site]||{}),grid:T.grid,alt:T.alt||null,chop:s.chop};});
+  },
+  // where the season stands
   info(){
-    const ci=myCraft(), b=build(ci), live=tour.round<MOTOS;
-    return {round:Math.floor(tour.round/2),mid:tour.round%2,total:TOUR.length,next:live?SITES[TOUR[tStop()][0]].name:'',
-      pts:tour.pts[tour.r]||0,pos:tourOrder().indexOf(tour.r)+1,cls:CLASSES[gar.cls].name,craft:CRAFTS[ci].name,
-      parts:b.p.reduce((a,c)=>a+c,0)+b.d.reduce((a,c)=>a+c,0),wear:Math.round(Math.min(b.w[0],b.w[1],b.w[2]))};
+    if(!HX.on||!pro) return null;
+    const T=proT(), st=proStandings(), me=st.find(r=>r.me), done=proDone();
+    return {stop:pro.stop,m:pro.m,mid:pro.m>0,motos:done?0:proMotos(T),total:PRO_TOUR.length,c:done?'':T.c,site:done?'':T.site,nopts:!done&&proCrown(T,pro.m),
+      pts:me.pts,pos:me.pos,gap:me.gap,leader:{ri:st[0].ri,real:st[0].real,me:st[0].me},alive:me.alive,seq:pro.seq,pace:autoPace,done,
+      champ:done?{ri:st[0].ri,me:st[0].me}:null,crown:pro.crownRes||null,live:pro.live,grid:!!(pro.grid&&pro.grid.stop===pro.stop),plate:ME.num};
   },
-  skip:hsSkip,
-  newTour(){const r=tour.r, c=tour.c; tour=freshTour(); tour.r=r; tour.c=c; saveTour();},
-  // lose a pink slip run and every part comes off the ski
-  strip(){const b=build(myCraft()); b.p=PARTS.map(()=>0); b.d=DRAG_PARTS.map(()=>0); saveGar();},
-  fresh(){const b=build(myCraft()); b.w=WEAR.map(()=>100); saveGar();},
-  // a part Dex can get: the next level of something not yet maxed, at half price
-  offer(){
-    const b=build(myCraft()), c=PARTS.map((p,i)=>i).filter(i=>b.p[i]<3); if(!c.length) return null;
-    const i=c[Math.floor(Math.random()*c.length)]; return {i,name:PARTS[i].name,level:b.p[i]+1,cost:Math.round(PARTS[i].cost[b.p[i]]*.5/10)*10};
+  standings(){return HX.on&&pro?proStandings():[];},
+  // each weekend done, in short
+  weekends(){
+    if(!HX.on||!pro) return [];
+    return pro.hist.map(h=>({stop:h.stop,c:PRO_TOUR[h.stop].c,ord:h.ord.slice(),place:h.ord.indexOf(pro.r)+1,m:h.mo.map(o=>o.indexOf(pro.r)+1),wk:h.wk[pro.r],
+      series:h.series[pro.r],winner:h.ord[0],skipped:!!h.skipped,retired:!!h.retired,forfeit:!!h.forfeit,band:!!h.band,crown:h.crown?h.crown.ord.indexOf(pro.r)+1:0}));
   },
-  grant(i){const b=build(myCraft()); if(b.p[i]<3){b.p[i]++; saveGar();}},
-  // a new life in the city: its tour and garage start over
-  resetAll(){if(!HX.on) return; tour=freshTour(); saveTour(); gar.cls=0; gar.crafts={}; saveGar(); autoPace=.5; store(PKEY('o8.pace'),'0.500');}
+  // reports booked after seq `since`, oldest first; the last eight are kept, through a reload
+  report(since){return HX.on&&pro?pro.rep.filter(r=>r.seq>(+since||0)).map(r=>JSON.parse(JSON.stringify(r))):[];},
+  open:hsOpen,
+  // gives up the next moto of this stop without riding it; returns its report, and the weekend's if that closed it
+  forfeit(o){return HX.on&&pro&&!proDone()?proForfeit(o||{}):null;},
+  // a stop the rider was not at: every moto of it still to run is booked with the player out; returns the weekend's report
+  skip(o){return HX.on&&pro&&!proDone()?proSkip(o||{}):null;},
+  // after the epilogue: a new season with the same racer; the champion rides with plate 1
+  newSeason(o){
+    if(!HX.on) return false;
+    if(o&&o.champ){if(ME.num!==1) ME.num0=ME.num; ME.num=1;} else if(ME.num===1) ME.num=ME.num0||ME_DEFAULT.num;
+    saveMe();
+    pro=freshPro(); savePro(); return true;
+  },
+  // a new season from creation: the racer, the season and the field's level all start over
+  resetAll(){
+    if(!HX.on) return false;
+    ME=Object.assign({},ME_DEFAULT); saveMe();
+    pro=freshPro(); savePro(); autoPace=.5; store(PKEY('o8.pace'),'0.500'); return true;
+  },
+  // for tests: what the racing holds just now, read only
+  _peek(){
+    return {on:HX.on,pro:HX.pro,prefix:HX.prefix,kind:HX.kind,gmode,mode,edge:HX.edge,top:HX.top,turn:HX.turn,launch:HX.launch,purse:HX.purse,cond:wd&&wd.site.cond||null,
+      chop:wd?wd.env.chop:0,night:!!(wd&&wd.site.night),site:site.id,laps:LAPS,pace:autoPace,me:Object.assign({},ME),
+      skis:skis.map(s=>({ri:s.ri,me:!!s.me,name:s.name,full:s.full,num:s.num,hull:s.hull,trim:s.trim,slash:s.slash||null,plate:s.plate||null,blank:!!s.blank,base:s.base||null,
+        top:s.top,turn:s.turn,launch:s.launch,stab:s.stab,form:s.form||null,fear:!!s.fear,aggr:s.aggr==null?null:s.aggr,idx:s.idx,off:s.off,guest:!!s.guest,team:s.team||'',
+        key:typeof g3SkinKey==='function'&&s.sh?g3SkinKey(s,0):'',skin:s.skin||null}))};
+  }
 };
 
 const pick=(k,n,dflt)=>{const v=parseInt(load(k),10); return v>=0&&v<n?v:dflt;};
 sel.r=pick('racer',RACERS.length,RACERS.length-1);   // a new player rides as Dustin
 sel.c=pick('craft',CRAFTS.length,0); sel.s=pick('site',SITES.length,0);
+//<R2 pro courses>
+if(SITES[sel.s].pro) sel.s=0;
+//</R2>
 sel.paint=pick('paint',PAINTS.length,-1);
 {const r=load('o10.riv'), a=parseFloat(load('o8.pace')); if(RIV.indexOf(r)>=0) riv=r; if(a>=0&&a<=1) autoPace=a;}
 for(const o of OPTS){const v=load('o8.'+o[0]); if(o[2].some(c=>c[0]===v)) opt[o[0]]=v;}

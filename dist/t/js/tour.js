@@ -17,7 +17,7 @@ root.appendChild(document.getElementById("tourT").content.cloneNode(true));
 const HS=window.HS;
 const $=id=>root.getElementById(id);
 // The hash of every content pack, filled in by the build, so a changed pack is fetched fresh.
-const PACKV={"tr":"0ed33e7456","mia":"606ad30d1f","epi":"d839d2d9ee"};
+const PACKV={"tr":"3514c5c819","mia":"bd56447987","doh":"32a054ccc6","pat":"386fe593d3","cay":"bead3f5a0c","dab":"75d2a16027","olb":"195e67944f","gyr":"9ee27c9180","tob":"b3437d0b63","hav":"e984388b6c","epi":"6f01a0f128"};
 
 // Saved settings and the save go through try/catch, because localStorage can throw in a private window or with site data
 // blocked. The game is still playable then; it just forgets.
@@ -378,8 +378,10 @@ function fixedAt(wd,sl){
   const s=slotId(sl),key=slotKey(g,wd,s);
   if(S.bt[key]!=null)return null;
   if(S.hub&&S.hub.dn===S.dn&&wd===wdNow()&&S.hub.slots.includes(s)&&S.hub.n<S.hub.max&&hubLeft().length)return {kind:"hub",key,b:BEAT[S.hub.id]};
-  const b=fixedBeat(g.id,wd,s);if(b)return {kind:b.hub?"hubopen":"beat",key,b};
-  const sm=seamAt(g,wd,s);if(sm)return {kind:"seam",key,v:sm.v,story:sm.story,g,wd,slot:s};
+  // A fixed beat on an engine seam (the meeting, qualifying, a moto, Bay 7...) plays first and the seam still runs after
+  // it in the same slot; only hosp and press are seams whose content a pack beat replaces (nour_hosp, nour_cold).
+  const sm=seamAt(g,wd,s),eng=sm&&!sm.story&&!["hosp","press"].includes(sm.v)?{kind:"seam",key,v:sm.v,story:sm.story,g,wd,slot:s}:null;
+  const b=fixedBeat(g.id,wd,s);if(b)return {kind:b.hub?"hubopen":"beat",key,b,then:eng};if(sm)return {kind:"seam",key,v:sm.v,story:sm.story,g,wd,slot:s};
   return null;
 }
 const fixedNow=()=>{const it=fixedAt(wdNow(),S.sl);return it&&it.key===PLAY?null:it};
@@ -392,7 +394,7 @@ function playFixed(it){
   // The slot is marked filled as soon as a choice is made (playBeat's used), and S.owed says the slot is still to be
   // spent: a reload in the middle of a choice's then panels finishes the slot (boot) instead of playing the seam again.
   const done=()=>{S.bt[it.key]={d:S.dn,l:S.leg};S.owed=null;PLAY="";afterScene(1)};
-  if(it.kind==="beat")return playBeat(it.b,{fixed:1,done,key:it.key});
+  if(it.kind==="beat")return playBeat(it.b,{fixed:1,key:it.key,done:it.then?()=>{const f=SEAM[it.then.v];if(f)f({g:it.then.g,wd:it.then.wd,slot:it.then.slot,v:it.then.v,done});else done()}:done});
   if(it.kind==="hubopen")return hubOpen(it.b,done,it.key);
   if(it.kind==="hub")return hubMenu(done,it.key);
   const f=SEAM[it.v];
@@ -525,7 +527,8 @@ function dispatch(e){
 const later=(what,pkg)=>a=>log("("+what+(a?" ("+a+")":"")+": "+pkg+".)");
 
 // A part (in:) plays only inside its host, never on its own through a cue.
-EV.beat=id=>{const b=BEAT[id];if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{free:1})};
+// A queued beat was picked when it was queued (its chance rolled then), so it is not rolled again here.
+EV.beat=id=>{const b=BEAT[id];if(b&&!b.in&&beatLive(b,{any:1,rolled:1}))playBeat(b,{free:1})};
 EV.ask=id=>showText(id);
 EV.call=id=>ringCall(id);
 EV.recap=()=>recap();
@@ -687,6 +690,13 @@ const WHEN={
   // Added 1 Dec 2026 (tech 2.7): at least n dates played with each person named ({ari:3}). dc counts every date played;
   // an older save has only dv, the distinct dates seen, which is a floor.
   dates:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&Math.max(p.dc||0,arr(p.dv).length)>=n}),
+  // Added 1 Dec 2026 (tech 2.7): you have fitted a part (an id from rules.parts, or a list: any of them), or none of them;
+  // your ski is impounded right now (law.js sets S.impound at a pinch; it ends with the leg).
+  part:v=>arr(v).some(x=>S.parts.includes(x)), nopart:v=>!arr(v).some(x=>S.parts.includes(x)),
+  impound:v=>!!S.impound===v,
+  // Added 1 Dec 2026 (tech 2.7): at least n chats had with each person named ({marlo:2}); a chat plays once, so p.cs (the
+  // chats had) is the count.
+  chats:v=>Object.entries(v).every(([o,n])=>{const p=S.pp[o];return !!p&&arr(p.cs).length>=n}),
   // A love secret about you has leaked (love.js leakNow marks it with via; a confession is not a leak): true for any,
   // false for none, or a person id for one that reached that person (kept from them, or from everyone with a claim).
   // leakd: a love secret has leaked. true or false for any; a person id for a secret involving that person (whoever it
@@ -820,7 +830,7 @@ const FX={
   respect:v=>{for(const [o,n] of Object.entries(v)){const x=rvOf(o);x.r=cl(x.r+n)}},
   wear:v=>{S.wear=cl(S.wear+v)}, fix:()=>{S.wear=0},
   part:v=>{if(!S.parts.includes(v))S.parts.push(v)},
-  holder:v=>{S.holder=v}, card:v=>{for(const x of arr(v))if(!S.cards.includes(x))S.cards.push(x)}, side:v=>{S.side=v},
+  holder:v=>{S.holder=v}, card:v=>{for(const x of arr(v))if(!S.cards.includes(x))S.cards.push(x)}, side:v=>{S.side=v;flagSet("tr_side_"+v)},
   band:v=>{S.band=Object.assign({leg:S.leg,dn:S.dn,verdict:null},v)},
   bet:v=>{S.bets.push(Object.assign({leg:S.leg,dn:S.dn},v))},
   qualdrop:()=>{S.qualdrop=S.leg}, rental:v=>{S.rental=v?1:0},
@@ -829,8 +839,13 @@ const FX={
 function fxDo(k,fx){
   if(!fx)return;
   if(P[k])meet(k);
-  for(const c in fx){const f=FX[c];if(f)f(fx[c],k,P[k]?pp(k):null);else note("Unknown effect "+c);if(S.over)return}
+  // Effects that give (card, part, keep, flag and the rest) apply before effects that start something (run, ride, show,
+  // cue), whatever order the keys are written in, so what was given is in hand when it starts: tamsin_lights'
+  // card:"hav_card_lights" is held when run:"hav_r_bag" builds its tiles. Otherwise the written order holds.
+  const keys=Object.keys(fx),last=keys.filter(c=>FX_LAST.has(c));
+  for(const c of [...keys.filter(c=>!FX_LAST.has(c)),...last]){const f=FX[c];if(f)f(fx[c],k,P[k]?pp(k):null);else note("Unknown effect "+c);if(S.over)return}
 }
+const FX_LAST=new Set(["run","ride","show","cue"]);
 
 // ---------- choices ----------
 // A written choice as a dialog button: [label, what it does, disabled], or null when it is a ♥ choice that cannot be
@@ -854,6 +869,8 @@ function choiceOf(k,c,title,after,pre){
   // A choice whose need (a condition) fails is hidden, so twins with opposite needs never show together (bible: "need
   // {rom:[...]}" pairs). Only money (cost, dcost) leaves a choice shown and disabled.
   if(typeof c.need==="object"&&c.need&&!whenOk(k,c.need))return null;
+  // A shop choice that gives a part you have already fitted (fx.part) is hidden: buying it again would do nothing.
+  if(c.fx&&typeof c.fx.part==="string"&&S.parts.includes(c.fx.part))return null;
   const lab=HOOK.tok(c.t,k)+(c.heart?" ♥":"")+(c.cost?" · "+$$(c.cost):"")+(c.dcost?" · "+$$(c.dcost)+" dirty":"");
   return [lab,()=>{
     // love.js (K3) records which choice this tap made, so a secret it creates knows whether it was a night.
@@ -935,7 +952,9 @@ function seenB(b){const x=S.bt[b.id];if(x==null||b.once===false)return false;
   return b.rep==="day"?x.d===S.dn:b.rep==="leg"?x.l===S.leg:true}
 const markB=id=>{S.bt[id]={d:S.dn,l:S.leg}};
 const timeOk=b=>(b.leg==null||legIn(b.leg))&&(b.wd==null||inr(wdNow(),b.wd))&&(b.slot==null||inr(slotId(S.sl),b.slot));
-const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,b.when);
+// o.rolled: the beat was already picked with its when (a chance rolled once there), so chance is not rolled again.
+const noChance=w=>{if(!w||w.chance==null)return w;const x=Object.assign({},w);delete x.chance;return x};
+const beatLive=(b,o={})=>!!b&&!seenB(b)&&(o.any||timeOk(b))&&whenOk(b.k,o.rolled?noChance(b.when):b.when);
 // A var group plays one member: the first by pri (highest first), then file order, whose when holds. Once one has played
 // the whole group is done. A group gate (vgate, the same when on every member that carries one) is read first: when it
 // fails no member plays and the slot is free. stat ignores it, as it ignores every condition.
@@ -957,7 +976,14 @@ function beatPick(list,o={}){
 // what may change before then.
 const fixedBeat=(legId,wd,s,stat)=>beatPick(FIXED[legId+"|"+wd+"|"+s]||[],{stat})[0]||null;
 // A host's live parts: their panels are spliced in after the host's and their choices (up to two each) join the host's set.
-const partsOf=b=>[...(PARTS[b.id]||[]),...(b.var&&b.var!==b.id?PARTS[b.var]||[]:[])].filter(x=>!seenB(x)&&whenOk(x.k,x.when));
+// A var group's members share their name's parts.
+// A part's in may name its var group's id or any member: it joins whichever member plays.
+const partsOf=b=>{const ids=b.var?[b.var,...(VARS[b.var]||[]).map(m=>m.id)]:[b.id];
+  return [...new Set(ids.flatMap(i=>PARTS[i]||[]))].filter(x=>!seenB(x)&&whenOk(x.k,x.when))};
+// One level of nesting: a part (or a hub conversation) may host parts of its own. A host's scene is each live part followed
+// by that part's live parts; a part played as a hub conversation brings its own. A nested part plays only inside its
+// parent part, so never when the parent did not, and never on its own (cueChain and EV.beat refuse any beat with in).
+const sceneParts=b=>b.hub?[]:partsOf(b).flatMap(x=>b.in?[x]:[x,...partsOf(x)]);
 // Plays a beat as a cutscene. o.done ends a fixed item; o.free means it uses no slot (a beat that came to you); otherwise
 // it uses the slot it was played in. The beat (its parts, and its var group) is marked seen once a choice is made.
 function playBeat(b,o={}){
@@ -966,7 +992,7 @@ function playBeat(b,o={}){
   // passing, or a fixed item's done): no slot, recap or call comes between (the finale: hav_res cues hav_shore, which cues
   // enddock). pend0 is what was waiting before, so only this beat's own cues are taken.
   const pend0=new Set(S.pend);
-  const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=b.hub?[]:partsOf(b);
+  const k=P[b.k]?b.k:null,t=HOOK.tok(b.title||b.label||(k?P[k].n:""),k),parts=sceneParts(b);
   if(k)meet(k);
   const used=()=>{if(o.key&&S.bt[o.key]==null){S.bt[o.key]={d:S.dn,l:S.leg};S.owed={key:o.key,n:0,sleep:0}}
     if(S.bt[b.id]!=null&&seenB(b))return;markB(b.id);for(const x of parts)markB(x.id);
@@ -988,14 +1014,24 @@ function cueChain(ids,fin){
   // A cue may name a var group (its name) or any member: the whole group resolves, and the first passing member by pri plays.
   const g=BEAT[id]&&BEAT[id].var||(VARS[id]?id:null);
   const b=g?varPick(g,{any:1}):BEAT[id];
-  if(b&&!b.in&&beatLive(b,{any:1}))playBeat(b,{done:rest});else rest();
+  if(b&&!b.in&&beatLive(b,{any:1,rolled:!!g}))playBeat(b,{done:rest});else rest();
 }
 // The End of the Dock as a cue target (tech 2.2: the season's last scene). epi.js (K7) replaces this stand-in: the frame
-// from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims).
+// from tr/endings.json dock, then the dock variant of whoever waits (the highest bond + trust + spark among your claims),
+// then endings.wait; with no claim, endings.alone.
 HOOK.enddock=HOOK.enddock||(done=>{
   if(S.bt.enddock!=null)return done();markB("enddock");
   const ks=claims().filter(k=>dockOf(k).length).sort((a,b)=>{const x=pp(a),y=pp(b);return (y.b+y.t+(y.sp||0))-(x.b+x.t+(x.sp||0))});
-  const panels=[...arr(EPI&&EPI.endings&&EPI.endings.dock),...(ks[0]?dockOf(ks[0]).map(pn=>Object.assign({_k:ks[0]},pn)):[])];
+  const E=(EPI&&EPI.endings)||{},panels=[...arr(E.dock),...(ks[0]?dockOf(ks[0]).map(pn=>Object.assign({_k:ks[0]},pn)):[])];
+  // Nobody waiting: the first alone beat whose when holds (the last has none).
+  const alone=()=>{const al=arr(E.alone),b=al.find(x=>!x.when||whenOk(null,x.when))||al[al.length-1];
+    if(!b)return done();cut("The End of the Dock",arr(b.scene),[["Go on",()=>{if(b.fx)fxDo(null,b.fx);done()}]],{src:"enddock:alone"})};
+  // Someone waiting: their dock panels, then wait's scene. Until epi.js, every wait choice is played as walk (turn and alone
+  // are K7's: the next claim's dock panels, or the alone beats).
+  const w=E.wait;
+  if(!ks[0])return panels.length?cut("The End of the Dock",panels,[["Go on",alone]],{src:"enddock"}):alone();
+  if(w&&arr(w.ch).length)return cut("The End of the Dock",[...panels,...arr(w.scene).map(pn=>Object.assign({_k:ks[0]},pn))],
+    arr(w.ch).map(c=>[c.t,()=>{if(c.fx)fxDo(ks[0],c.fx);done()}]),{src:"enddock",k:ks[0]});
   cut("The End of the Dock",panels.length?panels:[{kind:"card",cap:"The end of the dock."}],[["Go on",done]],{src:"enddock"});
 });
 // A hub: the opening everyone sees, then a menu of its conversations (parts with in: the hub's id), one per slot it spans,
@@ -1119,12 +1155,21 @@ function playDate(k,d,pl){
 function morning(){
   if(S.inbox.length>=3)return;
   laterGhosts();
-  const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
-    &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)});
+  const ids=Object.keys(TEXTS).filter(id=>{const t=TEXTS[id];return !slotText(t)&&textLive(id)});
   if(!ids.length)return;
   const id=pick(ids);S.inbox.push({id,d:S.dn});
   if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++;
 }
+// A text that can arrive now: not seen, not already waiting, from someone met, on its leg, its condition holding.
+function textLive(id){const t=TEXTS[id];return S.bt[id]==null&&!S.inbox.some(m=>m.id===id)&&P[t.k]&&S.pp[t.k]&&S.pp[t.k].met
+  &&(t.leg==null||legIn(t.leg))&&whenOk(t.k,t.when)}
+// A text whose condition names a slot (a Sunday-night card text, a goodnight) is not one of the morning's texts: it
+// arrives at the start of that slot, every such text whose condition holds, past the morning's limit of three waiting.
+const slotText=t=>!!(t&&t.when&&t.when.slot!=null);
+function slotTexts(){
+  for(const id of Object.keys(TEXTS))if(slotText(TEXTS[id])&&textLive(id)){S.inbox.push({id,d:S.dn});if(TEXTS[id].bid)pp(TEXTS[id].k).bid[0]++}
+}
+slotHook(6,"slottexts",()=>slotTexts());
 function dawn(){
   // kept promises are done; one still to come waits; one whose day has passed is broken
   S.prom=S.prom.filter(p=>{if(p.kept)return false;if(now()<=p.due)return true;
@@ -1242,7 +1287,11 @@ function descText(){
 const rivalName=(id,fall)=>id==="me"||id==="you"?"you":P[id]&&P[id].tour?P[id].n:fall;
 
 function tokFill(s,k){
-  return String(s==null?"":s).replace(/\{(\w+)(?::(\w+))?\}/g,(m,a,b)=>{
+  // Trophy names start with "The" (house style). After a "the " already written, the token drops its own article,
+  // so "the {trophy}" never prints "the The ...".
+  s=String(s==null?"":s).replace(/\b(the)\s+\{trophy\}/gi,(m,t)=>t+" {trophy:the}");
+  return s.replace(/\{(\w+)(?::(\w+))?\}/g,(m,a,b)=>{
+    if(a==="trophy"&&b==="the")return String((typeof CITY0!=="undefined"&&CITY0.trophy)||"").replace(/^the\s+/i,"");
     if(b){if(!P[b])return m;const lo=a[0].toLowerCase()+a.slice(1),set=TOKP[pronOf(b)];
       if(set[lo]==null)return m;return a===lo?set[lo]:up1(set[lo])}
     const me=S.me||{};
@@ -1307,7 +1356,8 @@ function rowCovers(k,row,h){
 }
 const rowRule=(k,x)=>(x.leg==null||legIn(x.leg))&&(x.wd==null||inr(wdNow(),x.wd))&&(x.dow==null||inr(dow(),x.dow))
   &&(x.d==null||(wdNow()-1)%x.d[0]===x.d[1])&&(x.when==null||whenOk(k,x.when));
-const rowSpec=row=>!!row[3]&&Object.keys(row[3]).length>0;
+// A row's wear (the outfit its kit is dressed in, packs.mjs) is not a rule: a row with only wear is a plain row.
+const rowSpec=row=>!!row[3]&&Object.keys(row[3]).some(k=>k!=="wear");
 const schedRows=k=>arr(following(k)?EPIP[k].follow.sched:P[k]&&P[k].sched);
 function schedOf(k,h=hourNow()){
   const rows=schedRows(k);
@@ -1399,12 +1449,13 @@ function stateTick(k){
 }
 
 // ---------- the meters ----------
-// Spark: ×1.5 inside the adrenaline window; Rory's gains halved until rory_lit has played; never under 25 when all in; a
+// Spark: ×1.5 inside the adrenaline window; Rory's gains halved until the flag rory_lit is set (the beat sets it, and so
+// does rory_hold without playing it); never under 25 when all in; a
 // fall marks "Cooling". Nobody young or shielded from romance has spark at all.
 function spAdd(k,v){
   const p=S.pp[k];if(!p||!P[k]||!v||youngK(k)||shieldK(k,"romance"))return;
   const R=LR();let d=v;
-  if(d>0){if(S.adr>0)d*=(R.adr&&R.adr.x)||1.5;if(k==="rory"&&S.bt.rory_lit==null)d*=.5;if(d>=4)p.lastNew=S.dn}
+  if(d>0){if(S.adr>0)d*=(R.adr&&R.adr.x)||1.5;if(k==="rory"&&!flagOn("rory_lit"))d*=.5;if(d>=4)p.lastNew=S.dn}
   else p.cool=S.dn;
   p.sp=cl(p.sp+d);if(p.st===5)p.sp=Math.max(p.sp,R.floor5);
   stateTick(k);
@@ -1457,7 +1508,9 @@ function gateOk(k,name){
     case "talk":return b>=g(G.talk)[0]&&t>=g(G.talk)[1]&&sp>=g(G.talk)[2]&&p.dv.length>=(g(G.talk)[3]||3);
     case "keys":return st===3&&b>=g(G.keys)[0]&&t>=g(G.keys)[1]&&p.togR!=null&&rnd()-p.togR>=(g(G.keys)[2]||2)&&(p.homes||0)>=1;
     case "fling":return legIn("road")&&sp>=g(G.fling)[0]&&b>=g(G.fling)[1];
-    case "follow":return b>=g(G.follow)[0]&&sp>=g(G.follow)[1];
+    // Following you on the road has no engine threshold: a town week cannot reach bond 50, so the choice's own need and
+    // when decide (heartOkK still refuses the young and the town's limits).
+    case "follow":return true;
   }
   return true;
 }
@@ -1510,9 +1563,21 @@ FX.secret=(v,k)=>{
 // work is over.
 let CHOSEN=null;
 HOOK.chosen=(k,c)=>{CHOSEN={k,night:choiceKind(c||{})==="night"};queueMicrotask(()=>{CHOSEN=null})};
-// A written exposure plays now. It counts as public (a post, a broadcast, a photo) for Vale's contract.
-FX.leak=(v,k)=>{const i=v==="told"?S.toldi:S.sec.findIndex(s=>s.k===k&&!s.out);if(i!=null&&i>=0&&S.sec[i])leakNow(i,"written")};
-function leakNow(i,via){const s=S.sec[i];s.out=1;s.via=via;s.lday=S.dn;pq("leak:"+i);valeLeak(s)}
+// A written exposure plays now. It counts as public (a post, a broadcast, a photo) for Vale's contract. leak:"told" is the
+// secret told recorded; leak:"heaviest" the heaviest open love secret about anyone; anything else, the scene person's.
+function heaviestI(){let i=-1;S.sec.forEach((s,j)=>{if(s.kind==="love"&&!s.out&&!s.done&&(i<0||s.w>S.sec[i].w))i=j});return i}
+FX.leak=(v,k)=>{const i=v==="told"?S.toldi:v==="heaviest"?heaviestI():S.sec.findIndex(s=>s.k===k&&!s.out);if(i!=null&&i>=0&&S.sec[i])leakNow(i,"written")};
+function leakNow(i,via){const s=S.sec[i];s.out=1;s.via=via;s.lday=S.dn;pq("leak:"+i);valeLeak(s);nourBench(s)}
+// nour_benched: a love secret involving Nour gets out, so the broadcast stands her down for the following round (a stand-in
+// host, K5). Set at any leg but R9, it is cleared on reaching the leg after the next race leg; S.nbench is where it was set.
+function nourBench(s){
+  if(s.kind!=="love"||s.k!=="nour"||S.leg==="R9")return;
+  S.nbench=S.li;flagSet("nour_benched");
+}
+slotHook(5.05,"nbench",()=>{
+  if(S.nbench==null)return;const nx=legs().findIndex((g,j)=>j>S.nbench&&g.kind==="race");
+  if(nx<0||S.li>nx){S.nbench=null;delete S.f.nour_benched}
+});
 // Confessing to k (romance brief 6.5): every open secret kept from k is told, at the confession's price.
 FX.reveal=(v,k)=>{
   if(!P[k])return;const own=S.sec.filter(s=>!s.done&&s.k!==k&&(s.o===k||s.o==="*"));
@@ -2257,7 +2322,7 @@ const K6DEF={
   costs:{bay7:950,living:200,entry:450,share:0.15,respray:1800,lawyer:[3000,12000],bail:[10000,50000],studio:250},
   money:{seize:20000,spendHeat:10,debt:{interest:0.1,from:"R2"},ronny:500,
     wash:{cap:10000,yoyi:{cut:0.2,bond:50,k:"yoyi"},bay7:{cut:0.25,heat:3,case:2,k:"yanet"},vos:{cut:0.1,caseOnFall:5,k:"vos",fall:"R7"}},
-    roof:{cost:18000,due:"2027-09-01",quote:"L4"}},
+    roof:{cost:18000,due:"2027-09-01",quote:"L4"},ruin:{sale:0.6}},
   bet:{stake:10000,odds:{top3:[1.2,3],win:[2,12]},cap:40000},
   band:{fee:[10000,40000],miss:1.5,lap:0.06,places:2,fine:2000,spm:-15,max:4},
   heat:{bars:[20,40,60,80,95],decay:{miami:3,miami3:1,away:2},night:10,day:20,shake:4,clip:12,review:15,spend:10,fight:5,lawyer:-20,
@@ -2283,8 +2348,13 @@ const RK=k=>merge(K6DEF[k],((T&&T.rules)||{})[k]);
 // share, warrants, raids, run counts, the weekends already booked, sponsor state, streams and the feed.
 const K6=()=>S.k6||(S.k6={leg:S.leg,offers:0,wash:{},rory:0,vosW:0,warrant:0,raided:{},rl:{},rn:-1,wk:{},cond:{},led:[],
   tiers:{},wd:{},boost:1,withhold:"",brito:{},streams:[]});
-// Something every K6 file wants to note on the current leg's record of conduct (the press reads it).
-const conduct=tag=>{const c=K6().cond,a=c[S.leg]||(c[S.leg]=[]);if(!a.includes(tag))a.push(tag)};
+// Something every K6 file wants to note on the current leg's record of conduct (the press reads it). Each tag remembers
+// the event that earned it (K6().evNow while one is being booked: a run, an arrest, a reviewed throw), so a headline about
+// it is the same scandal for clause 14, not a new one.
+const conduct=tag=>{const k=K6(),c=k.cond,a=c[S.leg]||(c[S.leg]=[]);if(!a.includes(tag))a.push(tag);
+  if(k.evNow){const e=k.cev||(k.cev={}),x=e[S.leg]||(e[S.leg]={});x[tag]=k.evNow}};
+// Books one event: everything it does (heat, tags, the description) carries its key.
+function asEvent(key,fn){const k=K6(),o=k.evNow;k.evNow=key;try{return fn()}finally{k.evNow=o}}
 const mled=(what,n)=>{const l=K6().led;l.unshift({d:S.dn,w:what,n:Math.round(n)});l.length=Math.min(l.length,30)};
 
 // ---------- the leg change ----------
@@ -2331,7 +2401,7 @@ function purse(n,what){
   earn(n-share,what||"purse");return n-share;
 }
 HOOK.purse=(n,what)=>purse(n,what);
-FX.cash=v=>{if(v>0)earn(v,"cash");else S.cash=Math.max(0,S.cash+v)};
+FX.cash=v=>{if(v>0)earn(v,"cash");else pay(-v,"cash")};
 
 // ---------- dirty money ----------
 FX.dirty=v=>{S.dirty=Math.max(0,Math.round(S.dirty+v));if(v>0)mled("dirty",v)};
@@ -2346,6 +2416,8 @@ function spendDirty(n,seen){
 function seize(){const cap=RK("money").seize,x=Math.max(0,S.dirty-cap);if(x){S.dirty-=x;log("They count the bag and keep "+$$(x)+".")}return x}
 
 // ---------- the book ----------
+// The payout is stake × odds, the stake included (what the book hands back on a win, tech 2.2: "the payout (stake × odds,
+// dirty) never exceeds cap"), so 3 to 1 on $10,000 returns $30,000.
 // Where the book expects you to finish: the mean of your last three weekend overall places, else your standings place,
 // else mid-field. The odds run linearly from odds[on][0] at 1st to odds[on][1] at 12th.
 function expPlace(){
@@ -2379,28 +2451,34 @@ FX.band=v=>{
   S.band=Object.assign({},v,{fee:cl(Math.round((v&&v.fee)||F[0]),F[0],F[1]),leg:S.leg,dn:S.dn,verdict:null});
 };
 // The verdict on a band from the moto (GDD 6.5). m: {p, rv:{camille:n}, last, avg, lost, inc}: your place, the rivals'
-// places, your last lap and average lap, places lost on the last lap, and whether an incident was logged. Clean if the
-// place (yours, or the rival's with vs) is in the band, the last lap within 6% of the average and no more than two places
-// lost on the last lap without an incident; too obvious otherwise; outside if it missed; the double-cross if you won when
-// paid to lose.
+// places, your last lap and average lap, places lost on the last lap, and whether an incident was logged. A band is
+// landed when the place is in it: yours ({lo, hi}), the rival's ({vs, lo, hi}), or, for a relative band ({behind:
+// "camille"}), yours behind that rival's. Landed, it is clean only if the last lap is within rules.band.lap (6%) of the
+// average and no more than rules.band.places (2) were lost on the last lap without an incident, else too obvious, for
+// every kind of band. Missed, it is outside; a win when you were paid to finish lower (or behind) is the double-cross.
 function throwVerdict(m,b=S.band){
   if(!b||!m)return null;const R=RK("band");
-  const at=b.vs?(m.rv||{})[b.vs]:m.p;
-  if(!b.vs&&m.p===1&&b.lo>1)return "dx";
-  if(at==null||at<b.lo||at>b.hi)return "outside";
-  if(b.vs)return "ok";
+  if(!b.vs&&m.p===1&&(b.behind||b.lo>1))return "dx";
+  let landed;
+  if(b.behind){const x=(m.rv||{})[b.behind];landed=x!=null&&m.p!=null&&m.p>x}
+  else{const at=b.vs?(m.rv||{})[b.vs]:m.p;landed=at!=null&&at>=b.lo&&at<=b.hi}
+  if(!landed)return "outside";
   const slow=m.last&&m.avg&&m.last>m.avg*(1+R.lap),dropped=(m.lost||0)>R.places&&!m.inc;
   return slow||dropped?"obvious":"ok";
 }
 // Judging the open band: the money, the consequences, then the band's own fx for that verdict.
 function bandJudge(verdict){
   const b=S.band;if(!b||b.verdict)return;b.verdict=verdict;const R=RK("band");
+  asEvent("band:"+b.leg+":"+b.dn,()=>bandMoney(b,verdict,R));
+  fxDo(null,b[{ok:"ok",obvious:"review",outside:"out",dx:"cross"}[verdict]]);
+}
+function bandMoney(b,verdict,R){
   if(verdict==="ok"||verdict==="obvious"){S.dirty+=b.fee;log("Boyd's envelope: "+$$(b.fee)+".");conduct("throw")}
   if(verdict==="obvious"){pay(R.fine,"stewards' fine");FX.spm(R.spm);caseAdd(RK("case").review);crime(RK("heat").review);S.qhold=1;
-    conduct("throwreview");sponsorBreach("review")}
+    conduct("throwreview");sponsorBreach("review",K6().evNow)}
   if(verdict==="outside"){FX.debt({boyd:Math.round(b.fee*R.miss)});log("Outside the band. Boyd wants "+$$(b.fee*R.miss)+".")}
-  if(verdict==="dx"){FX.fol(RK("fame").win);flagSet("tr_boyd_cross");log("You won when you were paid to lose. Boyd will answer, off the water.")}
-  fxDo(null,b[{ok:"ok",obvious:"review",outside:"out",dx:"cross"}[verdict]]);
+  // The double-cross doubles that win's followers: added now if the weekend is booked, else when it is.
+  if(verdict==="dx"){const g=K6().wkFol&&K6().wkFol[b.leg];if(g!=null)FX.fol(g);else K6().dx=b.leg;flagSet("tr_boyd_cross");log("You won when you were paid to lose. Boyd will answer, off the water.")}
 }
 HOOK.bandJudge=v=>bandJudge(v);HOOK.throwVerdict=(m,b)=>throwVerdict(m,b);
 
@@ -2436,6 +2514,23 @@ LEG6.push((from,g)=>{
   if(g&&S.debt.boyd>0&&legIdx(g.id)>=legIdx(D.from)&&legIdx(D.from)>=0){const i=Math.round(S.debt.boyd*D.interest);S.debt.boyd+=i;log("Boyd's interest: "+$$(i)+".")}
   if(flagOn("mia_ronny_paid"))pay(RK("money").ronny,"ronny");
 });
+
+// ---------- ruin ----------
+// GDD 10's money ending: ruined is the ski sold or Bay 7 lost. Judged once, when the epilogue leg arrives: if everything
+// owed is more than clean money and the bag, the ski is sold (rules.money.ruin.sale × the ski's value, to what is owed),
+// and if Bay 7's rent or the credit is still unpaid after that, Bay 7 goes. S.skiSold and S.bay7Lost hold the day; the
+// ruined condition reads them, so a beat can also set them (sold:"ski" or sold:"bay7").
+function ruinJudge(){
+  const k=K6();if(k.ruinDone)return;k.ruinDone=S.dn;
+  if(bank().net>=0)return;
+  const v=Math.round(((RK("start")||{}).ski||38000)*RK("money").ruin.sale);
+  S.skiSold=S.dn;earn(v,"the ski, sold");log("The ski is sold for "+$$(v)+".");
+  if((S.bay7Due||0)>0||(S.credit||0)>0){S.bay7Lost=S.dn;log("Bay 7 goes.")}
+}
+LEG6.push((from,g)=>{if(g&&g.kind==="epi")ruinJudge()});
+const ruined=()=>!!(S.skiSold||S.bay7Lost);
+WHEN.ruined=v=>ruined()===!!v;
+FX.sold=v=>{if(v==="ski")S.skiSold=S.skiSold||S.dn;else if(v==="bay7")S.bay7Lost=S.bay7Lost||S.dn};
 
 // ---------- the roof ----------
 // $n toward Chela's roof from clean money, or {n, from}: someone else's money, credited without touching yours (Vale's
@@ -2518,13 +2613,18 @@ function barsWake(a,b){
 }
 // The daily decay (−3 a day in Miami, −1 at 3+ bars, −2 away), the description fading after a week with no witness,
 // and mood −5 a day at 3+ bars (GDD 5.2).
+// Away is anywhere but Miami, and the days of a gap between legs (road.js runs this hook once a day there while S.c is
+// still the town left behind).
 dayHook(1,"heat",()=>{
-  const d=RK("heat").decay,g=leg(),bars=lightBars();
+  const d=RK("heat").decay,g=leg(),bars=lightBars(),away=S.c!=="mia"||!!(S.trip&&S.trip.st==="gap");
   if(bars>=3)S.mood=cl(S.mood-5);
-  S.heat=cl(S.heat-(S.c==="mia"?(bars>=3?d.miami3??1:d.miami??3):d.away??2));
+  S.heat=cl(S.heat-(!away?(bars>=3?d.miami3??1:d.miami??3):d.away??2));
   if(g&&g.heat==="local"&&S.lheat[S.c])S.lheat[S.c]=cl(S.lheat[S.c]-(d.away??2));
   if(S.desc&&S.dn-(S.desc.dn||0)>=RK("heat").descDays){S.desc=null;log("Nobody has seen the ski in a week. The description goes cold.")}
 });
+// R7 ends with no side picked: the side is "default" and tr_side_default is set (bible 2.7; picking a side sets S.side and
+// tr_side_<id>, folk.js FX.side).
+LEG6.push(from=>{if(from&&from.id==="R7"&&!S.side){S.side="default";flagSet("tr_side_default")}});
 // Local heat resets on leaving; the case's reports land on each US road leg; the impound ends; a warrant is served on
 // landing in Miami.
 LEG6.push((from,g)=>{
@@ -2562,6 +2662,17 @@ function respray(){
 }
 
 // ---------- the patrols ----------
+// Which held cards count on a run (open calls, the Havasu review): the hav_card_ cards only on hav_r_bag, and hav_card_hose
+// only for the Brito or Kerr sting (on the boyd or teo sides it does nothing, and so pays nothing); any other pack's cards
+// only on that pack's own cards:true runs, told apart by the id's prefix.
+const pre=id=>String(id).split("_")[0];
+function runCards(row){
+  if(!row||!row.cards)return 0;
+  return arr(S.cards).filter(c=>{
+    if(/^hav_card_/.test(c)){if(row.id!=="hav_r_bag")return false;return c!=="hav_card_hose"||flagOn("tr_side_brito")||flagOn("tr_side_kerr")}
+    return pre(c)===pre(row.id);
+  }).length;
+}
 // tech 3.7: 1 bar (or none), one patrol ski; 2, two with a cut-off; 3 and up, two and the boat. 4–5 add consequences, not
 // hunters: the inlet is closed, so a run ends at the nearest marina. Each card held takes one patrol off a cards:true run;
 // a card with no patrol left to take delays the first launch instead.
@@ -2583,12 +2694,15 @@ EV.run=id=>runStart(id);
 // report comes back to runEnd; until R5, HSX rolls one from the bars and your Ride skill.
 function runStart(id){
   const row=runRow(id);if(!row){note("No run "+id);return}
-  const cards=row.cards?S.cards.length:0,w=lawFor(lightBars(),cards),night=row.night!==false;
+  const cards=runCards(row),w=lawFor(lightBars(),cards),night=row.night!==false;
   S.en=cl(S.en-RK("energy").run);
   const spec={type:row.kind==="chase"?"chase":"drop",name:row.name||row.cargo||"The run",site:row.site,rev:!!row.rev,laps:row.laps||1,
-    cops:w.cops,level:w.level,pace:w.pace,night,cap:row.cap||(row.fixed&&row.fixed.leg==="L0"?RK("runs").prologueCap:undefined),shake:true,cutoff:w.cutoff,boat:w.boat,hold:w.hold};
-  K6().run={id,dn:S.dn};
-  HSX.open({mode:"run",run:spec,night,livery:S.spon&&S.spon.vos?RK("sponsors").vos.wrap:undefined,done:rep=>runEnd(row,rep)},runRoll);
+    cops:w.cops,level:w.level,pace:w.pace,night,cap:row.cap||(row.fixed&&row.fixed.leg==="L0"?RK("runs").prologueCap:undefined),shake:true,cutoff:w.cutoff,boat:w.boat,hold:w.hold,
+    inlet:w.inlet};
+  K6().run={id,dn:S.dn};const k=K6(),rr=k.rr||(k.rr={}),rk=S.leg+"|"+id;rr[rk]=(rr[rk]||0)+1;
+  // The row's own livery (the prologue's matte black) for this ride, else the chrome wrap while VOS sponsors you.
+  const liv=row.livery||(S.spon&&S.spon.vos?RK("sponsors").vos.wrap:undefined);
+  HSX.open({mode:"run",run:Object.assign(spec,liv?{livery:liv}:{}),night,livery:liv,done:rep=>runEnd(row,rep)},runRoll);
 }
 // The stand-in roll: Made it more likely with Ride and fewer patrols; a chase can only be Lost them or Pinched, and a
 // capped run (the prologue) is never Pinched.
@@ -2601,7 +2715,9 @@ function runRoll(c){
 // The old run results (Delivered, Got away, Busted, Quit) read as the fence's four (S12).
 const HOWS={made:"made",lost:"lost",gone:"gone",pinched:"pinched",bust:"pinched",quit:"gone"};
 const RUNCARD={made:"Made it",lost:"Lost them",gone:"Cargo gone",pinched:"Pinched"};
-function runEnd(row,rep){
+// Everything a run does is one event for clause 14 (heat, the description, the headlines, a clip, an arrest from it).
+function runEnd(row,rep){const key="run:"+row.id+":"+S.dn;K6().lastEv=key;return asEvent(key,()=>runEnd1(row,rep))}
+function runEnd1(row,rep){
   rep=rep||{};let how=HOWS[rep.how]||(rep.ok?"made":"pinched");
   if(row.kind==="chase"&&how==="made")how="lost";
   K6().run=null;const H=RK("heat"),R=RK("runs"),night=row.night!==false,shakes=rep.shakes||0;
@@ -2611,8 +2727,11 @@ function runEnd(row,rep){
   if(how==="made"){const pr=arr(row.pay).length?row.pay:R.pay,base=pr[0]+(pr[1]-pr[0])*(rep.cargo!=null?rep.cargo/100:.7);
     paid=Math.round(base*(1+.1*lightBars())/10)*10;if(pr[1]>0){S.dirty+=paid;mled("run",paid)}}
   if(shakes){FX.clip([Math.min(5,2+shakes),"A chase on the water, lights behind you",H.clip,null]);S.clip.chase=1;S.clip.g=RK("fame").chase}
-  if(row.c==="mia")flagSet("mia_run_any");
+  // mia_run_any: a Miami run the player chose; the L0 prologue's flash runs do not count.
+  if(row.c==="mia"&&row.id!=="mia_r_flash"&&row.id!=="mia_r_flashr")flagSet("mia_run_any");
   (K6().rl[S.leg]=(K6().rl[S.leg]||0)+1);
+  // tr_gone: the Havasu bag run made or lost with no side taken (you kept the bag).
+  if(row.id==="hav_r_bag"&&(how==="made"||how==="lost")&&S.side==="none")flagSet("tr_gone");
   const fx=row[how];
   cut(RUNCARD[how],[{kind:"card",cap:RUNCARD[how]+(paid?". "+$$(paid)+" in the bag.":".")}],[["Go on",()=>{fxDo(row.who&&P[row.who]?row.who:null,fx);if(how==="pinched")pq("pinch")}]],{src:"run:"+row.id});
 }
@@ -2625,7 +2744,8 @@ slotHook(5.1,"runs",()=>{
   const k=K6(),R=RK("runs"),took=S.debt.boyd>0||S.debt.fav>0||S.debt.since!=null;
   if(S.c==="mia"&&slotId(S.sl)==="n"&&took&&k.rn!==S.dn&&(k.rl[S.leg]||0)<R.leg&&offerRows().length){k.rn=S.dn;pq("runoffer")}
 });
-const offerRows=()=>arr(PK.mia&&PK.mia.runs).filter(x=>!x.fixed&&whenOk(x.who||null,x.when));
+// A row with perleg is offered at most that many times a leg (inside rules.runs.leg).
+const offerRows=()=>arr(PK.mia&&PK.mia.runs).filter(x=>!x.fixed&&whenOk(x.who||null,x.when)&&!(x.perleg!=null&&((K6().rr||{})[S.leg+"|"+x.id]||0)>=x.perleg));
 EV.runoffer=()=>{
   const rows=offerRows();if(!rows.length)return;const row=pick(rows);
   cut("The burner",[{kind:"phone",who:[],cap:"Tonight. "+(row.cargo?row.cargo[0].toUpperCase()+row.cargo.slice(1)+". ":"")+"Lights off."}],
@@ -2633,22 +2753,29 @@ EV.runoffer=()=>{
 };
 
 // ---------- Pinched ----------
-// A chapter, not a reload (GDD 5.3): the search (the bag over $20,000 is seized), the impound (you race the spare or a
-// demo ski, top −0.01, until the next leg), the one call, then the way out: Lionel, a favour for the task force, or the
-// time. A bust never ends the season.
+// A chapter, not a reload (GDD 5.3): the search (the bag over $20,000 is seized), the impound (you race the spare, or a
+// demo ski at top −0.01 if there is no spare (mia_spare_bought or mia_heron_restored), until the next leg), the one call,
+// then the way out: Lionel, a favour for the task force, or the time. A bust never ends the season. S.pinched holds from
+// the arrest until you are out (the pinched condition). An arrest after a run is that run's event for clause 14.
+WHEN.pinched=v=>!!S.pinched===!!v;
+const unpinch=()=>{S.pinched=0};
+// The time served: each day's decay and clocks (the heat hook) and the packages' gap clocks for the days skipped.
+function serve(days){const h=DAY_HOOKS.find(x=>x.name==="heat");for(let i=0;i<days;i++){S.dn++;if(h)h.f()}for(const f of GAP_HOOKS)f(days)}
 function pinchedOne(){
   const ks=Object.keys(S.pp).filter(k=>P[k]&&S.pp[k].met&&!P[k].young).sort((a,b)=>S.pp[b].t-S.pp[a].t);
   return ks[0]||null;
 }
 EV.pinch=()=>{
-  const air=K6().airport;K6().airport=0;conduct("pinched");flagSet("tr_pinched");
-  seize();caseFind();S.impound=1;S.edge.push({src:"impound",leg:S.leg,top:-0.01});
-  sponsorEvent("arrest");
+  const air=K6().airport,ev=air||!K6().lastEv?"pinch:"+S.dn:K6().lastEv;K6().airport=0;K6().lastEv=null;S.pinched=1;
+  if(!flagOn("tr_pinched_once"))flagSet("tr_pinched_once");
+  asEvent(ev,()=>{conduct("pinched");flagSet("tr_pinched");
+    seize();caseFind();S.impound=1;if(!flagOn("mia_spare_bought")&&!flagOn("mia_heron_restored"))S.edge.push({src:"impound",leg:S.leg,top:-0.01});
+    sponsorEvent("arrest")});
   const one=pinchedOne(),fee=Math.round(RK("costs").lawyer[0]+(RK("costs").lawyer[1]-RK("costs").lawyer[0])*S.case/100);
   const out=[
-    ["Lionel · "+$$(fee),()=>{pay(fee,"lawyer");log("Lionel Achter gets you out by morning.")},S.cash<fee],
-    ["A favour for the task force",()=>{flagSet("tr_informant");heatAdd(RK("heat").inform);log("You make a deal. You'll be hearing from them.")}],
-    ["Do the time",()=>{const days=3,g=leg();S.dn+=days;log(days+" days in county.");
+    ["Lionel · "+$$(fee),()=>{unpinch();pay(fee,"lawyer");log("Lionel Achter gets you out by morning.")},S.cash<fee],
+    ["A favour for the task force",()=>{unpinch();flagSet("tr_informant");heatAdd(RK("heat").inform);log("You make a deal. You'll be hearing from them.")}],
+    ["Do the time",()=>{const days=3,g=leg();serve(days);unpinch();log(days+" days in county.");
       const next=legs().slice(S.li+1).find(x=>x.kind==="race");if(next&&S.dn>=legStart(next)){FX.skip(true);HSX.skip()}else if(g&&g.kind==="race"&&!(S.res[g.id]&&S.res[g.id].done)&&S.dn>legEndDn(g)-2){FX.skip(true);HSX.skip()}}],
   ];
   cut("Pinched",[{kind:"card",cap:air?"The airport. Two officers at the jet bridge, and your plate number on a printout.":"Lights, a swim deck, cuffs."},
@@ -2705,7 +2832,8 @@ function tierReached(t){
 
 // ---------- clips ----------
 // clip: [q, caption, heat?, who?]. q is 1–5; heat, when given, means the clip shows your hull; who is in shot.
-FX.clip=v=>{v=arr(v);S.clip={q:cl(+v[0]||1,1,5),cap:v[1]||"A clip",t:v[1]||"A clip",heat:v[2]||0,who:v[3]||null,dn:S.dn};
+// A clip made while an event is being booked (a run's chase) carries its key, so posting it is that event for clause 14.
+FX.clip=v=>{v=arr(v);S.clip={q:cl(+v[0]||1,1,5),cap:v[1]||"A clip",t:v[1]||"A clip",heat:v[2]||0,who:v[3]||null,dn:S.dn,ev:K6().evNow||null};
   S.clips.unshift(S.clip);S.clips.length=Math.min(S.clips.length,30)};
 // Posting the held clip: followers by its quality (or its own gain), ×10 if it goes viral (5% × quality, +10% in a week
 // you won). A clip that shows the hull adds heat and is a clause-14 breach at 2+ bars; whoever is in shot becomes a leak
@@ -2716,7 +2844,7 @@ function post(){
   const F=RK("fame"),won=resNow().band==="win",viral=r()<F.viral.per*c.q+(won?F.viral.won:0);
   let gain=c.g||F.clip*c.q;if(viral){gain*=F.viral.x;c.viral=1;log("The clip goes viral.");sponsorEvent("viral")}
   folAdd(gain);c.v=Math.round(gain).toLocaleString("en-US")+" followers";c.posted=S.dn;S.clip=null;
-  if(c.heat){crime(c.heat);descWrite("the feed");conduct("desc");if(c.chase)sponsorBreach("chase")}
+  if(c.heat)asEvent(c.ev||"clip:"+S.dn,()=>{crime(c.heat);descWrite("the feed");conduct("desc");if(c.chase)sponsorBreach("chase")});
   return gain;
 }
 FX.post=()=>{post()};
@@ -2731,12 +2859,13 @@ function pressPool(src,tag){
   if(src==="town")pool=pool.concat(arr((CITY0.press||{})[tag]));
   return CRIME().includes(tag)?pool.filter(x=>!meRe.test(x)):pool;
 }
-// One headline: tokens filled, recorded in S.press, a clause-14 breach when it is about crime at 2+ bars.
+// One headline: tokens filled, recorded in S.press, a clause-14 breach when it is about crime at 2+ bars. The breach is
+// the event the tag came from (K6().cev), else one per tag a leg, so three papers on one event are one breach.
 function headline(src,tag){
   const pool=pressPool(src,tag);if(!pool.length)return null;
   const crimeT=CRIME().includes(tag),x=HOOK.tok(pick(pool));
   const h={x,src,tag,leg:S.leg,dn:S.dn,crime:crimeT?1:0};S.press.unshift(h);S.press.length=Math.min(S.press.length,40);
-  if(crimeT)sponsorBreach("headline");
+  if(crimeT)sponsorBreach("headline",((K6().cev||{})[S.leg]||{})[tag]||"press:"+S.leg+":"+tag);
   return h;
 }
 // Three a weekend, one per source: each takes the first conduct tag (crime first) its pool has and no other source used,
@@ -2751,19 +2880,27 @@ function pressWeekend(res){
   return out;
 }
 HOOK.press=res=>pressWeekend(res||resNow());
-// press: a conduct tag or band (one headline from the first source that has it), or a line as written.
+// press: a conduct tag or band (one headline from the first source that has it), or a line as written. A tag or band no
+// pool has falls back to this weekend's band pool.
+const PTAGS=["calledout","kiss","crash","win","pod","pts","back","dnf"];
 FX.press=v=>{for(const src of ["site","town","tide"])if(pressPool(src,v).length)return void headline(src,v);
+  if(CRIME().includes(v)||PTAGS.includes(v)){const b=resNow().band||"pts";for(const src of ["site","town","tide"])if(pressPool(src,b).length)return void headline(src,b)}
   S.press.unshift({x:HOOK.tok(String(v)),id:v,leg:S.leg,dn:S.dn})};
 
 // ---------- the weekend ----------
 // Booked once, the first slot after this leg's weekend is done (race.js fills S.res): the purse if race.js left it, the
-// book, followers, sponsor mood, the sponsors' money and claims, Nour's airtime, and the three headlines.
+// book, followers (res.mpass: passes on marked rivals, rules.fame.pass each; a crash clip), sponsor mood, the sponsors' money and claims, Nour's airtime, and the three headlines.
 slotHook(5.3,"weekend",()=>{const x=S.res[S.leg];if(x&&x.done&&!K6().wk[S.leg]){K6().wk[S.leg]=S.dn;weekend6(x)}});
 function weekend6(res){
   const F=RK("fame"),M=RK("spm"),b=res.band||"pts";
   if(res.purse&&!res.paid){purse(res.purse,"purse");res.paid=1}
   if(res.p)betJudge(res.p);
-  folAdd((F[b]||0)+(res.holeshot?F.holeshot:0)+(res.podk?F.kiss:0));
+  const base=F[b]||0,k=K6();
+  folAdd(base+(res.holeshot?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);
+  // The double-cross doubles that win's followers (money.js bandMoney leaves k.dx when it is judged first).
+  (k.wkFol||(k.wkFol={}))[S.leg]=base;if(k.dx===S.leg){k.dx=null;folAdd(base)}
+  // A crash makes a clip worth rules.fame.crash when posted (GDD 5.5), unless one is already held.
+  if(res.crash&&!S.clip){FX.clip([3,"A crash, from the grandstand"]);S.clip.g=F.crash}
   FX.spm(Array.isArray(M[b])?M[b][res.p&&res.p<=5?1:0]:M[b]||0);
   sponsorWeekend(res);
   // Nour's airtime (GDD 5.5): bond 40+ and not benched, followers +500; bond 60+, sponsor mood +2; done with you, −1.
@@ -2888,7 +3025,10 @@ LEG6.push((from,g)=>{const L=RK("music").label;
 // 70 or more; contingency claims are filed by Rory at his trust 60+, or by you on the night.
 //
 // VOS clause 14 (rules.sponsors.vos.c14): a crime-tagged headline, a posted chase clip that shows the hull, an arrest or
-// a reviewed throw while you are at 2+ bars is a breach. The first withholds the next round's $2,500 and costs sponsor
+// a reviewed throw while you are at 2+ bars is a breach. Clause 14 counts events, not headlines: everything one event does
+// (a run seen, an arrest, a reviewed throw, a chase clip posted, the papers about any of them) carries the event's key
+// (money.js asEvent, conduct), and a key already counted is never a second breach. The first breach withholds that round's
+// $2,500 (taken back from clean money if the round has already been paid, the shortfall on credit) and costs sponsor
 // mood −10; the second ends the deal and claws back the $15,000 signing from clean money, the shortfall becoming
 // debt.vos. From R6, when VOS's payments bounce, it is moot. While VOS sponsors you the chrome wrap is your livery on the
 // water and your hull description (HOOK.livery, law.js livNow, tokens.js descText).
@@ -2913,19 +3053,24 @@ const vosMoot=()=>{const i=legIdx(SP("vos").moot);return i>=0&&S.li>=i};
 HOOK.livery=()=>S.spon&&S.spon.vos?Object.assign({},SP("vos").wrap):null;
 
 // ---------- clause 14 ----------
-// why: "headline", "chase", "arrest" or "review". One breach per call, only at 2+ bars, never once moot.
-function sponsorBreach(why){
-  const v=SP("vos"),c=v.c14||{};
+// why: "headline", "chase", "arrest" or "review"; ev: the event's key (the one being booked, if none is given). One breach
+// per event, only at 2+ bars, never once moot.
+function sponsorBreach(why,ev){
+  const v=SP("vos"),c=v.c14||{},k=K6();ev=ev||k.evNow||why+":"+S.leg+":"+S.dn;
   if(!S.spon.vos||vosMoot()||lightBars()<(c.bars||2))return false;
+  const seen=k.c14ev||(k.c14ev={});if(seen[ev])return false;seen[ev]=1;
   S.c14=(S.c14||0)+1;
-  if(S.c14===1){K6().withhold=1;FX.spm((c.first||{}).spm??-10);log("VOS invokes clause fourteen ("+why+"). This round's money is withheld.")}
+  if(S.c14===1){FX.spm((c.first||{}).spm??-10);
+    const paid=(k.vosPaid||{})[S.leg];
+    if(paid){k.vosPaid[S.leg]=0;pay(paid,"VOS clause 14");if(S.spon.vos)S.spon.vos.paid-=paid;log("VOS invokes clause fourteen ("+why+") and takes back this round's "+$$(paid)+".")}
+    else{k.withhold=1;log("VOS invokes clause fourteen ("+why+"). This round's money is withheld.")}}
   else{const claw=(c.second||{}).claw??v.sign,take=Math.min(S.cash,claw);S.cash-=take;S.debt.vos=(S.debt.vos||0)+(claw-take);
     delete S.spon.vos;flagSet("tr_vos_out");log("VOS ends the deal under clause fourteen and claws back "+$$(claw)+(claw>take?"; you owe them "+$$(claw-take):"")+".")}
   return true;
 }
 // Other events sponsors hear about: an arrest (clause 14; Fathom walks), a viral clip (Fathom pays).
 function sponsorEvent(e){
-  if(e==="arrest"){sponsorBreach("arrest");drop("fathom","an arrest")}
+  if(e==="arrest"){sponsorBreach("arrest",K6().evNow);drop("fathom","an arrest")}
   if(e==="viral"&&S.spon.fathom){earnSp("fathom",SP("fathom").viral);K6().viral=rnd()}
 }
 
@@ -2938,7 +3083,8 @@ EV.offer=k=>{if(S.spon[k])return;
 // ---------- the weekend's money ----------
 function sponsorWeekend(res){
   const b=res.band,podium=b==="win"||b==="pod";
-  if(S.spon.vos&&!vosMoot()){if(K6().withhold){K6().withhold=0;log("VOS withholds the round's payment.")}else earnSp("vos",SP("vos").round)}
+  if(S.spon.vos&&!vosMoot()){if(K6().withhold){K6().withhold=0;log("VOS withholds the round's payment.")}
+    else{const n=earnSp("vos",SP("vos").round),k=K6();(k.vosPaid||(k.vosPaid={}))[S.leg]=n}}
   if(S.spon.fathom)earnSp("fathom",SP("fathom").round);
   if(S.spon.northwake)earnSp("northwake",SP("northwake").round);
   if(b==="win"&&!S.spon.fathom&&SP("fathom").orWin)sponsorOffer("fathom");
@@ -2993,7 +3139,7 @@ function tapWin(o={}){
 }
 const tapGrade=p=>p>=.8?"great":p>=.5?"ok":"miss";
 // The roll when the game is skipped: it leans on Flow and on the window, as playing would.
-const tapRoll=o=>cl(.2+.1*lvl("flow")+(tapWin(o)-105)/250+r()*.45,0,1);
+const tapRoll=o=>cl(.2+.1*lvl("flow")+(tapWin(o)-RK("music").window)/250+r()*.45,0,1);
 // o: {title, at, sub, window, wmod, n, bpm, skip}. done(score, played).
 function tapPlay(o,done){
   const id="tap"+(++TAPN);let fin=0,stop=()=>{};
@@ -3046,7 +3192,7 @@ function tapStage(box,o,fin){
 if(window.__tourTest)window.__k6={RK,K6,HSX,pay,settle,earn,purse,spendDirty,seize,expPlace,betOdds,betJudge,throwVerdict,bandJudge,wash,roofInfo,
   claimFile,bank,heatAdd,crime,caseAdd,caseFind,descWrite,descMatch,respray,lawFor,runRow,runStart,runEnd,runRoll,folAdd,post,pressPool,headline,
   pressWeekend,weekend6,radioDay,radioNow,sign,drop,sponsorBreach,sponsorEvent,sponsorWeekend,sponsorReview,SHOWS,playShow,showPay,recordTrack,
-  release,streamWeek,tapWin,tapGrade,tapRoll,tapPlay,LEG6};
+  release,streamWeek,tapWin,tapGrade,tapRoll,tapPlay,LEG6,runCards,asEvent,serve,ruinJudge,ruined,offerRows};
 // ---------- the cutscene player ----------
 // Joined into tour.js at //@cut (docs/tour/tech.md 4.11; GDD 8.1, 8.3). Every interaction plays here as full-screen panels:
 // a 3:4 picture above, the words below, the choices on the last panel. It replaces the kernel's stand-ins through HOOK.cut,
@@ -3063,12 +3209,13 @@ if(window.__tourTest)window.__k6={RK,K6,HSX,pay,settle,earn,purse,spendDirty,sei
 // the first scene played after a reload starts again on the panel it was on. A picture that arrives while its panel is
 // open dissolves in (HOOK.picLate, called by photo.js).
 //
-// Pictures: photo.js (P3) plugs in HOOK.artHas(key), HOOK.artMay(key), HOOK.artImg(key, cls) and HOOK.want(panel, i);
-// until then every panel shows its drawn stand-in from kinds.js.
+// Pictures: photo.js (P3) plugs in HOOK.artHas(key), HOOK.artMay(key), HOOK.artImg(key, cls), HOOK.want(panel, i) and
+// HOOK.kitOf(person, place, light); until then every panel shows its drawn stand-in from kinds.js.
 
 HOOK.artHas=HOOK.artHas||(()=>false);
 HOOK.artMay=HOOK.artMay||(()=>false);
 HOOK.artImg=HOOK.artImg||(()=>"");
+HOOK.kitOf=HOOK.kitOf||(()=>"");
 let SH=null,CUTBOOT=0,SHUT_T=0;
 const sheetEl=()=>$("sheet");
 HOOK.isOpen=()=>{const m=sheetEl();return !!m&&!m.hidden};
@@ -3104,9 +3251,27 @@ function playCut(t,panels,end,o){
   run(start);
 }
 
-// The picture of a panel, as {key, html, pend}: key names what is shown (so two panels of the same shot keep the same
-// picture and its push-in), pend the photograph still on its way.
-const pickKey=(v,ck)=>typeof v==="string"?v:v&&typeof v==="object"?v[ck]||null:null;
+// The picture of a panel, as {key, html, pend, chips}: key names what is shown (so two panels of the same shot keep the
+// same picture and its push-in), pend the panel's own photograph while it is still on its way (picLate dissolves it in
+// when it comes, even over an establishing shot or a place photo), chips whether the panel's people go over the picture
+// as face chips because they are not in it (a place photo or a drawing).
+//
+// A casting map (pic, alt) is keyed by every two-casting person in the scene's chain, which can include someone seen
+// earlier at the same place and not in this panel, so the entry is the one whose every "person:casting" is the casting in
+// play now. With no such entry there is no picture: another casting's picture is never shown (S10).
+const castHit=m=>String(m).split(",").every(s=>{if(!s)return true;const i=s.indexOf(":");return i>0&&castOfK(s.slice(0,i))===s.slice(i+1)});
+function pickKey(v){
+  if(typeof v==="string")return v;
+  if(!v||typeof v!=="object"||Array.isArray(v))return null;
+  let best=null,n=-1;
+  for(const m of Object.keys(v))if(castHit(m)){const c=m?m.split(",").length:0;if(c>n){n=c;best=v[m]}}
+  return typeof best==="string"?best:null;
+}
+// A backdrop's place photographs, by light, and the one for a light.
+function placePics(x){
+  const b=typeof HOOK.bg==="function"?HOOK.bg(x):null,p=b&&b.pic;
+  return !p?[]:typeof p==="string"?[p]:Object.values(p).filter(v=>typeof v==="string");
+}
 function placePic(x,light){
   const b=typeof HOOK.bg==="function"?HOOK.bg(x):null,p=b&&b.pic;
   if(!p)return null;
@@ -3115,20 +3280,32 @@ function placePic(x,light){
 }
 const DRAWN=new Set(["phone","ring","vc","black","card"]);
 function panelPic(pn){
-  const kind=pn.kind||"photo",light=lightOf(pn),ck=castKey(pn.who);
+  const kind=pn.kind||"photo",light=lightOf(pn);
   let pend="";
   const tryKey=key=>{if(!key)return "";if(HOOK.artHas(key))return key;if(!pend&&HOOK.artMay(key))pend=key;return ""};
   if(!DRAWN.has(kind)){
-    // a photo panel: its own picture for this casting, else this casting's establishing shot, else the place photo with
-    // face chips (S10); an insert, the kiss and the morning have their own keys; else the drawn stand-in
-    const own=tryKey(pickKey(pn.pic,ck))||tryKey(pickKey(pn.alt,ck))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
+    // a photo panel: its own picture for these castings, else their establishing shot, else the place photo with face
+    // chips (S10); an insert, the kiss and the morning have their own keys; else the drawn stand-in. The own picture is
+    // tried first, so while something else stands in it is the one asked for and kept pending.
+    const own=tryKey(pickKey(pn.pic));
     if(own)return {key:own,html:HOOK.artImg(own,"pic"),pend:"",chips:false};
+    const sh=tryKey(pickKey(pn.alt))||(kind==="insert"&&pn.insert?tryKey("tr-i-"+pn.insert):"");
+    // an establishing shot that is the place itself (the first panel of a chain) has nobody in it: chips go over it
+    if(sh)return {key:sh,html:HOOK.artImg(sh,"pic"),pend,chips:pn.bg!=="black"&&placePics(pn.bg).includes(sh)};
     if(kind==="photo"&&pn.bg&&pn.bg!=="black"){const pl=tryKey(placePic(pn.bg,light));
       if(pl)return {key:pl,html:HOOK.artImg(pl,"pic"),pend,chips:true}}
   }
-  const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"");
-  return {key,html:drawPanel(pn,light),pend,chips:(kind==="photo"||kind==="pov")&&pn.bg!=="black"};
+  // a phone thread is drawn over the sender's kit where they are now, when photo.js has it (tech 4.11)
+  const k0=(arr(pn.who).find(w=>w&&P[w[0]])||[])[0];
+  const kit=kind==="phone"&&k0&&HOOK.kitOf?HOOK.kitOf(k0,HOOK.where(k0)||S.at,light)||"":"";
+  const key="d:"+kind+":"+(pn.bg||"")+":"+light+":"+(pn.insert||"")+(DRAWN.has(kind)||kind==="kiss"?":"+arr(pn.who).map(w=>w&&w[0]).join(","):"")+(kit?":"+kit:"");
+  return {key,html:drawPanel(pn,light,kit),pend,chips:(kind==="photo"||kind==="pov")&&pn.bg!=="black"};
 }
+// The face chips over the picture, and the others in frame on the slate (only when the picture carries no chips).
+function chipsHtml(pic,who){
+  return pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
+}
+const othersHtml=(pic,pn,who,sp)=>(pic.chips||(pn.kind||"photo")==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp)).map(q=>faceStub(q[0],q[1],24)).join("");
 
 // Draws the sheet for one dialog: a cutscene panel (o is the panel) or a plain dialog (no o), both in the same layout.
 function drawSheet(t,x,ch,o){
@@ -3141,17 +3318,15 @@ function drawSheet(t,x,ch,o){
   // the slate: the first speaker (or the caller, or whoever is in frame) with their mood, and the others as face chips
   const sp=w&&w.say[0]?w.say[0][0]:kind==="ring"||kind==="vc"||kind==="phone"?who[0]&&who[0][0]:"";
   const spm=(who.find(q=>q[0]===sp)||[])[1]||"flat";
-  // the others in frame go on the slate only when the picture does not already carry their chips
-  const others=pic.chips||kind==="black"||pn.bg==="black"?[]:who.filter(q=>q[0]!==sp);
   const slate=`<div class="slate"><b>${esc(sp?sayName(sp):"")}</b>${sp&&P[sp]?`<i class="mc" style="--mc:${MOODC[spm]||MOODC.flat}" title="${esc(spm)}"></i>`:""}`+
-    `<span class="sl-at">${esc(kind==="photo"&&pn.bg&&pn.bg!=="black"?placeName(pn.bg):"")}</span><span class="sl-who">${others.map(q=>faceStub(q[0],q[1],24)).join("")}</span></div>`;
+    `<span class="sl-at">${esc(kind==="photo"&&pn.bg&&pn.bg!=="black"?placeName(pn.bg):"")}</span><span class="sl-who">${othersHtml(pic,pn,who,sp)}</span></div>`;
   let words="";
   if(w){const t2=[];if(w.cap)t2.push(`<p class="cap">${esc(w.cap)}</p>`);
     w.say.forEach(([k2,line],i)=>t2.push(`<p class="say${k2==="you"?" me":""}">${i&&k2!==sp?`<b>${esc(sayName(k2))}</b> `:""}${esc(line)}</p>`));words=t2.join("")}
   else words=x||"";
   if(pn.rows)words+=`<dl class="rows">${arr(pn.rows).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
   const inPic=kind==="card"||kind==="black";
-  const chips=pic.chips&&who.length?`<div class="chips n${who.length}">${who.slice(0,3).map(([k2,md])=>`<span>${faceStub(k2,md||"flat",58)}<b>${esc(P[k2].n)}</b></span>`).join("")}</div>`:"";
+  const chips=chipsHtml(pic,who);
   const nch=ch.length;
   m.className=`sheet cine full k-${kind}${nch>3?" more":""}`;
   m.setAttribute("aria-label",t||"");
@@ -3167,7 +3342,7 @@ function drawSheet(t,x,ch,o){
   if(old&&old.dataset.key===pic.key)box.prepend(old);
   else{const lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.dataset.key=pic.key;lay.innerHTML=pic.html;box.prepend(lay);
     if(old){old.classList.add("old");box.prepend(old);setTimeout(()=>old.remove(),320)}}
-  SH={t,o:pn,cu,nch};
+  SH={t,o:pn,cu,nch,sp};
   m.hidden=false;
   if(w&&(w.cap||w.say.length))blog([...(w.cap?[w.cap]:[]),...w.say.map(([k2,l])=>sayName(k2)+": "+l)].join(" "));
   if(kind==="ring")snd("ring");
@@ -3189,14 +3364,24 @@ function fitWords(b){
   b.classList.add("clip");
 }
 
-// A picture made while its panel is open dissolves in over the drawing (tech 4.11, picLate).
-HOOK.picLate=key=>{
-  const m=sheetEl();if(!m||m.hidden)return;const c=m.querySelector(".cpic[data-pend]");
-  if(!c||c.dataset.pend!==key||!HOOK.artHas(key))return;
-  c.removeAttribute("data-pend");
-  const old=c.querySelector(".layer:not(.old)"),lay=document.createElement("div");
-  lay.className="layer in";lay.dataset.key=key;lay.innerHTML=HOOK.artImg(key,"pic");c.prepend(lay);
+// Pictures arrived while a panel is open (photo.js calls this; tech 4.11, picLate): the panel works its picture out again,
+// and when that has changed (its own picture over its establishing shot or the place photo, a place photo over the
+// drawing, a kit behind a phone thread) the new one dissolves in over the old for 250 ms, and the face chips and the
+// slate follow it. True when the picture changed.
+HOOK.picLate=()=>{
+  const m=sheetEl();if(!m||m.hidden||!SH||!SH.o)return false;
+  const c=m.querySelector(".cpic");if(!c)return false;
+  const pn=SH.o,pic=panelPic(pn),old=c.querySelector(".layer:not(.old)");
+  if(pic.pend)c.dataset.pend=pic.pend;else c.removeAttribute("data-pend");
+  if(old&&old.dataset.key===pic.key)return false;
+  const who=arr(pn.who).filter(w=>w&&P[w[0]]),lay=document.createElement("div");
+  lay.className="layer in";lay.dataset.key=pic.key;lay.innerHTML=pic.html;c.prepend(lay);
   if(old){old.classList.add("old");c.prepend(old);setTimeout(()=>old.remove(),320)}
+  const ch=c.querySelector(".chips"),nc=chipsHtml(pic,who);
+  if(ch)ch.remove();
+  if(nc){const tt=c.querySelector(".ttl");if(tt)tt.insertAdjacentHTML("afterend",nc);else c.insertAdjacentHTML("beforeend",nc)}
+  const sw=m.querySelector(".slate .sl-who");if(sw)sw.innerHTML=othersHtml(pic,pn,who,SH.sp);
+  return true;
 };
 
 // ---------- input ----------
@@ -3842,32 +4027,34 @@ function drawBg(x,light){
 
 // ---------- faces ----------
 // faceStub: a round chip with the person's initials on the accent, the ring in the colour of their mood. P3's photo.js
-// may lay a portrait over it (HOOK.face). The player has no face.
+// may lay a portrait over it (HOOK.face). The player has no face. o.vc marks the video call's face, which for a ♥ role is
+// their video-call portrait rather than the anchor (tech 4.11 vc).
 const MOODC={up:"#ffd166",flat:"#cfd8dc",down:"#6c8ca8",cold:"#8fb3ff"};
 const initials=k=>{const n=(P[k]&&(P[k].full||P[k].n))||String(k||"?");const w=n.replace(/[^\p{L}\s'-]/gu,"").split(/\s+/).filter(Boolean);
   return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
-function faceStub(k,mood="flat",size=44){
-  const ph=HOOK.face?HOOK.face(k,mood,size):"";
+function faceStub(k,mood="flat",size=44,o){
+  const ph=HOOK.face?HOOK.face(k,mood,size,o||null):"";
   return `<span class="face m-${esc(mood)}" style="--s:${size}px;--mc:${MOODC[mood]||MOODC.flat}" aria-hidden="true"><b>${esc(initials(k))}</b>${ph||""}</span>`;
 }
 
 // ---------- the drawn panels ----------
 // Panels that are always drawn: what each looks like, as the contents of the picture box. who is the panel's [[k, mood]].
-function drawPanel(pn,light){
+// kit is the sender's kit picture for a phone thread (photo.js, via cut.js), drawn blurred in place of their place's drawing.
+function drawPanel(pn,light,kit){
   const n=light==="night"||light==="dim",who=arr(pn.who).filter(w=>w&&P[w[0]]),k=who[0]&&who[0][0],m=(who[0]&&who[0][1])||"flat";
   const u="k"+(++KSEQ);
   switch(pn.kind){
     case "phone":{
-      // the thread over the sender's usual place, blurred: the phone in the middle, the message in its bubble (and in the
-      // caption band below), and the photo a photo text carries as an inset
+      // the thread over the sender's kit where they are now (or the drawing of that place), blurred: the phone in the
+      // middle, the message in its bubble (and in the caption band below), and the photo a photo text carries as an inset
       const place=k&&HOOK.where(k)||S.at;
       const w=pn._w,msg=w?[w.cap,...w.say.map(x=>x[1])].filter(Boolean).join(" "):"";
-      return `<div class="blur">${drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
+      return `<div class="blur">${kit&&HOOK.artImg(kit,"pic")||drawBg(place,light)}</div><div class="phonef"><div class="ph-top">${k?faceStub(k,m,30):""}<b>${esc(k?P[k].n:"Unknown number")}</b></div>`+
         `<i class="bub l s"></i>${pn.insert?`<div class="bub l pic">${drawInsert(pn.insert)}</div>`:""}${msg?`<p class="bub l txt">${esc(msg)}</p>`:`<i class="bub l"></i>`}</div>`}
     case "ring":
       return `<div class="blur">${drawBg(k&&HOOK.where(k)||S.at,light)}</div><div class="ringf">${k?faceStub(k,m,148):""}<i></i><i></i><i></i></div>`;
     case "vc":
-      return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170):""}</div></div><span class="pip">Camera off</span></div>`;
+      return `<div class="vcf"><div class="vcin">${drawBg(k&&HOOK.where(k)||S.at,"night")}<div class="vcface">${k?faceStub(k,m,170,{vc:1}):""}</div></div><span class="pip">Camera off</span></div>`;
     case "black":return `<div class="blackf"></div>`;
     case "pov":
       return kwrap(u,n,K.sky(u)+K.stars(n,9)+K.sea(u,170)+`<path d="M-20 400q60-140 170-150q110 10 170 150z" fill="#16181c"/><path d="M20 290q130-40 260 0" stroke="#2b3036" stroke-width="14" fill="none" stroke-linecap="round"/>`+
@@ -3894,7 +4081,435 @@ function drawInsert(id){
   else o=`<rect x="105" y="200" width="90" height="70" rx="10" class="ac"/>`;
   return kwrap(u,1,`<rect width="300" height="400" fill="#17140f"/><ellipse cx="150" cy="280" rx="140" ry="60" fill="#2a241c"/>`+K.lamp(u,150,230,150,"y")+o);
 }
-//@photo (P3)
+// ---------- photographs ----------
+// Joined into tour.js at //@photo (docs/tour/tech.md 4.14, §5, S9, S10, S14, S15). Every picture in the story is drawn by
+// kinds.js; this lays photographs over the drawings where they exist. They are made by an image model on the server, once
+// each, the first time a screen asks for one or when the server's own filler gets to it (netlify/lib/tourart.mts holds the
+// catalog, the prompts and the limits), kept there, and fetched here through Netlify's Image CDN at two shapes: 3:4 at
+// 960 x 1280 for panels, kits and places, 1:1 at 256 or 96 for faces. A picture not made yet, not loadable, or switched
+// off in You (Drawn) is the drawing, so the story is whole with no connection at all. Nothing here can make a picture
+// that is not in the server's catalog, and nothing here splits a key to learn what it is: the pack's tables say.
+//
+// It plugs into the cutscene player and the screens through HOOK: artHas(key), artMay(key) (true while a picture may still
+// come, and asks for it), artImg(key, cls), want(panel, i) (a scene's panels, as it starts), face(k, mood, size, o) (a
+// portrait over a face chip; o.vc for the video call's face), kitOf(k, place, light) (the kit behind a phone thread),
+// picLate (cut.js's dissolve, called here when pictures arrive) and photoSwitch (the Photos/Drawn switch in You).
+//
+// Asking (lifted from the old city): what is on screen first, two at a time, then everything else quietly by priority.
+// The open scene's pictures (its panels, as it starts, and whatever the panel on screen is waiting for) are a tier of
+// their own while the sheet is open, so the everyday wants a render re-ranks never go ahead of them. Nothing is asked
+// for, and the server is not polled, before the 18+ answer, while the story is hidden behind a race or free play, with
+// Drawn chosen, or offline. Four tries in a row that bring nothing stop the asking for a while. A picture made from a person's portrait
+// waits until Dustin has approved (pinned) that portrait, so it is not asked for before then (§5.5).
+//
+// Castings (S10): cut.js's pickKey takes the entry of a panel's casting map that matches the castings in play now (the
+// map is keyed by every two-casting person in the scene's chain, not only those in the panel). A map with no entry for
+// them shows the place photo with face chips, never another casting's picture.
+//
+// Kits (§5.3): a panel with one person in it and no picture of its own (a greeting, a chat line) shows that person's kit
+// for the place: the schedule row that puts them there now, in its one light, flat or up, in their casting. A mood with no
+// kit (down, cold) is the flat kit with that mood's face chip on it. A traveller has kits only at the pits and the travel
+// sets; anywhere else they are a face chip over the place photograph (cut.js's fallback).
+//
+// The wall (in You) shows every picture made, a pack at a time. With the pin token typed in once (kept as tour.pintoken,
+// sent only as x-pin-token to /api/tour-art-pin), each picture gets Approve and Reject, and a pack gets "Approve all shown".
+
+const ART={on:false,ready:{},bad:{},gone:{},seen:{},raw:{},fly:{},tries:{},q:[],rests:{},busys:{},tot:{},listed:{},note:null,
+  pause:0,gen:0,sc:0,hid:0,kick:0,tm:0,watch:0,fails:0,nocdn:0,cdnFail:0,dirty:0,down:0,pins:null,rejects:{},pinT:0,c:"",next:{},wall:null};
+const AKEY=/^[a-z0-9-]{3,24}$/;
+const photoOn=()=>load("tour.photo")!=="0";
+const pinTok=()=>load("tour.pintoken")||"";
+// A kit shown with a mood's face chip is asked for as "<kit>~<person>~<mood>"; the picture itself is the part before ~.
+const kbase=k=>String(k||"").split("~")[0];
+const kpre=k=>String(k).slice(0,String(k).indexOf("-"));
+const artClean=m=>{const o={};if(m&&typeof m==="object")for(const k in m)if(AKEY.test(k)&&/^[a-f0-9]{6,16}$/.test(m[k]))o[k]=m[k];return o};
+const artSave=()=>store("tour.art",JSON.stringify(ART.ready));
+try{ART.ready=artClean(JSON.parse(load("tour.art")||"null"))}catch(e){}
+const restHas=k=>Object.values(ART.rests).some(s=>s.has(k));
+
+// bad: pictures that would not load, with when; one is tried again after five minutes.
+const isBad=k=>!!ART.bad[k]&&Date.now()-ART.bad[k]<300000;
+HOOK.artHas=k=>{k=kbase(k);return photoOn()&&!!ART.ready[k]&&!isBad(k)};
+// True while the picture is still to come, and asks for it at once: the panel on screen wants it now.
+HOOK.artMay=k=>{k=kbase(k);if(!photoOn()||!ART.on||ART.ready[k]||ART.gone[k]||!restHas(k))return false;artWant(k,120,1);return true};
+
+// ---------- the pack's tables ----------
+// A person's portraits (anchor, moods, video-call portraits, kiss...) and kits: from their pack, or carried with them when
+// their pack is gone (road.js keeps a follower's and an hv_ holder's in P[k].art; folk.js an epilogue guest's).
+const packArt=c=>(PK[c]&&PK[c].art)||{};
+const peopleArt=k=>{const q=P[k];if(!q)return null;return (q.art&&q.art.people)||(packArt(q.c).people||{})[k]||null};
+function kitsOf(k){
+  const q=P[k];if(!q)return null;
+  const f=following(k)&&EPI&&EPI.art&&EPI.art.kits&&EPI.art.kits[k];
+  return f||(q.art&&q.art.kits)||(packArt(q.c).kits||{})[k]||null;
+}
+const byCast=(v,k)=>typeof v==="string"?v:v&&typeof v==="object"?v[castOfK(k)]||null:null;
+// A person's portrait in a mood, in their casting, or null.
+const anchorKey=(k,mood)=>{const t=peopleArt(k);return t?byCast(t[mood||"flat"],k):null};
+// The schedule row that puts k at bg now (its index), or -1: the first row that covers this hour, as people.js picks it.
+function rowNow(k,bg){
+  const want=HOOK.resolve(bg),rows=schedRows(k),h=hourNow();
+  for(const spec of [true,false])for(let i=0;i<rows.length;i++){const row=rows[i];
+    if(Array.isArray(row)&&rowSpec(row)===spec&&rowCovers(k,row,h)){const at=HOOK.resolve(row[0]);if(at)return at===want?i:-1}}
+  return -1;
+}
+// The kit for k at a backdrop in a mood, or null: the row that puts them there now first, then one in the panel's light,
+// then any kit at that place.
+function kitFor(k,bg,mood,light){
+  const tb=kitsOf(k),b=HOOK.bg(bg);if(!tb||!b||!b.pic)return null;
+  const pics=typeof b.pic==="string"?[b.pic]:Object.values(b.pic),here=placePic(bg,light),row=rowNow(k,bg);
+  let best=null,sc=-1;
+  for(const [ri,ent] of Object.entries(tb))for(const [from,kit] of Object.entries(ent||{})){
+    if(!pics.includes(from))continue;
+    const s=(+ri===row?2:0)+(from===here?1:0);if(s>sc){sc=s;best=kit}}
+  if(!best)return null;
+  const up=mood==="up",key=byCast(best[up?"up":"flat"],k);
+  if(!key)return null;
+  return up||!mood||mood==="flat"?key:key+"~"+k+"~"+mood;
+}
+
+// ---------- which picture ----------
+const KITP=new WeakSet();
+// A photo panel with one person and no picture of its own shows their kit (see the top). Worked out again for each scene,
+// because the casting, the hour and the mood can all have changed.
+function kitSet(pn){
+  if(KITP.has(pn)){delete pn.pic;KITP.delete(pn)}
+  if(pn.pic||(pn.kind||"photo")!=="photo"||!pn.bg||pn.bg==="black")return;
+  const who=arr(pn.who).filter(w=>Array.isArray(w)&&P[w[0]]);if(who.length!==1)return;
+  const key=kitFor(who[0][0],pn.bg,who[0][1]||"flat",lightOf(pn));
+  if(key){pn.pic=key;KITP.add(pn)}
+}
+// What each picture is made from that Dustin must approve first: the portraits of who is in it.
+const DEP={};
+function depSet(key,who,mood){key=kbase(key);if(!key||DEP[key])return;const d=who.map(([k,m])=>anchorKey(k,mood||m)||anchorKey(k,"flat")).filter(Boolean);if(d.length)DEP[key]=d}
+// A scene's panels, as it starts (cut.js): each a want in the open scene's tier (ART.sc counts scenes).
+HOOK.want=(pn,i)=>{
+  if(!pn||typeof pn!=="object")return;
+  if(!+i)ART.sc++;
+  kitSet(pn);
+  if(!photoOn())return;
+  const p=100-Math.min(+i||0,40),who=arr(pn.who).filter(w=>Array.isArray(w)&&P[w[0]]),kind=pn.kind||"photo";
+  const own=pickKey(pn.pic),alt=pickKey(pn.alt);
+  if(own){depSet(own,who,KITP.has(pn)?"flat":kind==="kiss"?"up":kind==="morning"?"flat":null);artWant(kbase(own),p,1);preload(kbase(own))}
+  if(alt){artWant(alt,p-2,1);preload(alt)}
+  if(kind==="insert"&&pn.insert)artWant("tr-i-"+pn.insert,p,1);
+  if(pn.bg&&pn.bg!=="black"){const pl=placePic(pn.bg,lightOf(pn));if(pl){artWant(pl,p-4,1);preload(pl)}}
+  for(const [k,m] of who)faceWant(k,m||"flat",p-6,1);
+};
+// The kit behind a phone thread from k (cut.js): their flat kit where they are now, when it has been made; else it is
+// asked for (it is on screen) and the thread is drawn over the drawing of that place.
+HOOK.kitOf=(k,at,light)=>{
+  if(!photoOn()||!P[k]||!at)return "";
+  const kk=kitFor(k,at,"flat",light);if(!kk)return "";
+  if(HOOK.artHas(kk))return kk;
+  depSet(kk,[[k,"flat"]],"flat");artWant(kk,110,1);return "";
+};
+
+// ---------- the pictures themselves ----------
+// The address of a picture cut to w by h by the Image CDN, and the picture as it was made, tried if the CDN copy will not
+// load (the error listener below); after that the drawing.
+function artSrc(k,w,h){
+  const raw="/api/tour-art/"+ART.ready[k]+"/"+k,direct=ART.nocdn||ART.raw[k];
+  return [direct?raw:"/.netlify/images?url="+encodeURIComponent(raw)+"&w="+w+"&h="+h+"&fit=cover&fm=webp&q=72",direct?"":raw];
+}
+function imgTag(k,w,h,cls,lazy){
+  const [src,raw]=artSrc(k,w,h),seen=ART.seen[src];
+  return `<img class="${cls} ph${seen?" on":""}" src="${esc(src)}"${raw?` data-raw="${esc(raw)}"`:""} data-art="${esc(k)}" alt="" decoding="${seen?"sync":"async"}"${lazy?' loading="lazy"':""} draggable="false">`;
+}
+// A panel's picture (3:4). A kit with a mood's face chip carries the chip in the corner.
+HOOK.artImg=(k,cls)=>{
+  const [b,who,mood]=String(k).split("~");
+  if(!HOOK.artHas(b))return "";
+  return imgTag(b,960,1280,cls||"pic")+(who&&P[who]?`<span class="kchip">${faceStub(who,mood,58)}</span>`:"");
+};
+// Fetched ahead (a scene's next panels), so they are ready, and shown at once, when the panel turns.
+function preload(k){
+  if(!HOOK.artHas(k))return;const [src]=artSrc(k,960,1280);if(ART.seen[src]||preload.on[src])return;
+  preload.on[src]=1;const im=new Image();im.onload=()=>{ART.seen[src]=1};im.src=src;
+}
+preload.on={};
+// A portrait over a face chip, in the mood asked for; until the mood's own picture exists their flat one stands in. The
+// video call's face (kinds.js marks it o.vc) is a ♥ role's video-call portrait when there is one (§4.11 vc); anyone else's
+// is their anchor in the call's mood.
+function faceWant(k,mood,p,top){const f=anchorKey(k,"flat"),m=anchorKey(k,mood);if(f)artWant(f,p,top);if(m&&m!==f){if(f)DEP[m]=DEP[m]||[f];artWant(m,p-1,top)}}
+HOOK.face=(k,mood,size,o)=>{
+  if(!photoOn()||!P[k])return "";
+  const t=peopleArt(k)||{};
+  if(o&&o.vc&&t.vc){const v=byCast(mood==="up"&&t.vcu?t.vcu:t.vc,k);
+    if(v){if(!DEP[v])DEP[v]=[anchorKey(k,"flat")].filter(Boolean);artWant(v,90,1);if(HOOK.artHas(v))return imgTag(v,960,1280,"")}}
+  const flat=anchorKey(k,"flat"),want=anchorKey(k,mood)||flat;if(!want)return "";
+  faceWant(k,mood,80);
+  const use=HOOK.artHas(want)?want:flat&&HOOK.artHas(flat)?flat:"";
+  if(!use)return "";
+  const px=size<=48?96:256;
+  return imgTag(use,px,px,"");
+};
+root.addEventListener("load",e=>{const t=e.target;if(t.tagName!=="IMG"||!t.dataset.art)return;
+  ART.seen[t.getAttribute("src")]=1;t.classList.add("on");
+  if(t.dataset.fell){ART.raw[t.dataset.art]=1;if(++ART.cdnFail>=2)ART.nocdn=1}},true);
+root.addEventListener("error",e=>{const t=e.target;if(t.tagName!=="IMG"||!t.dataset.art)return;
+  if(t.dataset.raw){const raw=t.dataset.raw;t.removeAttribute("data-raw");t.dataset.fell="1";t.src=raw;return}
+  ART.bad[t.dataset.art]=Date.now();
+  // a broken picture in the open scene falls back at once to what the panel would show without it
+  const lay=t.closest(".cpic .layer");
+  if(!(lay&&HOOK.isOpen()&&HOOK.picLate()))t.remove();
+  artDirty()},true);
+// A finger on the screen: hold off re-drawing until it lifts, so a tap is never lost to a picture arriving.
+root.addEventListener("pointerdown",()=>{ART.down=Date.now()},true);
+for(const ev of ["pointerup","pointercancel"])window.addEventListener(ev,()=>{ART.down=0},true);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)artKick()});
+
+// Pictures arrived: the open panel works its picture out again and dissolves in a better one (cut.js picLate), and the
+// screen redraws at a quiet moment.
+function artArrived(){HOOK.picLate();artDirty()}
+function artDirty(){
+  if(ART.dirty)return;ART.dirty=1;
+  const go=()=>{if(ART.down&&Date.now()-ART.down<4000||HOOK.isOpen())return setTimeout(go,400);
+    ART.dirty=0;if(!host.hidden&&READY&&S&&S.made)HOOK.render()};
+  setTimeout(go,60);
+}
+
+// ---------- where things stand on the server ----------
+// GET /api/tour-art?c=<c> answers for that town plus tr, Miami and the endings. The current town is asked as the story
+// opens and while pictures are awaited; a keeper's town and, from Friday, the next town, now and then.
+async function artList(c){
+  try{
+    const r=await fetch("/api/tour-art?c="+encodeURIComponent(c),{cache:"no-store"});if(!r.ok)throw 0;
+    const m=await r.json();if(!m||typeof m.ready!=="object")throw 0;
+    const rd=artClean(m.ready),got=[];let news=0;
+    for(const k in rd)if(ART.ready[k]!==rd[k]){ART.ready[k]=rd[k];delete ART.bad[k];got.push(k);news=1}
+    // a picture of this answer's packs that is no longer listed (remade at a new tag) is forgotten
+    for(const k of Object.keys(ART.ready))if(!rd[k]&&[c,"tr","mia"].includes(kpre(k))){delete ART.ready[k];news=1}
+    ART.on=!!m.on;ART.tot[c]=+m.total||0;ART.listed[c]=Date.now();
+    ART.rests[c]=new Set((Array.isArray(m.rest)?m.rest:[]).filter(k=>AKEY.test(k)));
+    ART.busys[c]=new Set(Array.isArray(m.busy)?m.busy:[]);
+    for(const k of Array.isArray(m.gone)?m.gone:[])ART.gone[k]=1;
+    ART.note=m.note&&typeof m.note.why==="string"?m.note:null;
+    if(news){artSave();artArrived()}
+    return m;
+  }catch(e){return null}
+}
+// Which pictures are approved: GET /api/tour-art-pin, now and then. Without an answer nothing waits on approval.
+async function pinList(tok){
+  try{const r=await fetch("/api/tour-art-pin",{cache:"no-store",headers:tok?{"x-pin-token":tok}:{}});if(!r.ok)throw 0;
+    const m=await r.json();ART.pins=m&&m.pins&&typeof m.pins==="object"?m.pins:{};ART.rejects=m&&m.rejects||{};ART.pinT=Date.now();artKick();return m}
+  catch(e){ART.pinT=Date.now();return null}
+}
+const live=()=>adult()&&READY&&S&&S.made&&photoOn()&&!host.hidden&&!document.hidden&&navigator.onLine!==false;
+// Called after every screen is drawn: keeps the lists fresh and asks quietly for the everyday pictures.
+function artFrame(){
+  if(!live())return;
+  ART.gen++;
+  const now=Date.now();
+  if(ART.c!==S.c||now-(ART.listed[S.c]||0)>60000){ART.c=S.c;ART.listed[S.c]=now;artList(S.c).then(()=>{artWants();artKick()})}
+  for(const c of new Set(Object.values(S.kept||{})))if(c!==S.c&&now-(ART.listed[c]||0)>600000){ART.listed[c]=now;artList(c)}
+  if(now-ART.pinT>60000){ART.pinT=now;pinList()}
+  nextTown();
+  artWants();
+  artKick();
+}
+// The everyday pictures, by priority: the place you are in, who is here (faces and kits), this town's places and people,
+// the shared sets and travellers, Miami's faces (the phone), the endings' pictures of people you have met, and from
+// Friday of a race week the next town's places and venue.
+function artWants(){
+  if(!ART.on||!photoOn()||!S)return;
+  const light=lightOf({}),pl=placePic(S.at,light);if(pl)artWant(pl,60);
+  for(const k of HOOK.present(S.at)){faceWant(k,pp(k).mood||"flat",50);const kk=kitFor(k,S.at,"flat",light);if(kk){depSet(kk,[[k,"flat"]],"flat");artWant(kk,45)}}
+  const vals=o=>{const out=[];const w=v=>{if(typeof v==="string")out.push(v);else if(v&&typeof v==="object")Object.values(v).forEach(w)};w(o);return out};
+  const town=packArt(S.c);
+  for(const id in town.places||{}){const t=town.places[id];vals(t).forEach((k,i)=>artWant(k,(id===S.at?30:20)-i))}
+  for(const k in P){if(!HOOK.inTown(k))continue;const f=anchorKey(k,"flat");if(f)artWant(f,P[k].c==="tr"?10:15)}
+  vals((packArt("tr").sets)||{}).forEach(k=>artWant(k,10));
+  for(const k in P)if(P[k].c==="mia"){const f=anchorKey(k,"flat");if(f)artWant(f,8)}
+  if(EPI&&EPI.people)for(const c in EPI.people)for(const [k,e] of Object.entries(EPI.people[c]||{}))if(S.pp[k]&&S.pp[k].met&&e&&e.art){const f=byCast(e.art.flat,k);if(f)artWant(f,5)}
+  const nx=ART.next[S.c];if(nx)vals([nx.places,nx.rm]).forEach(k=>artWant(k,2));
+}
+// From Friday (wd5) of a race week, the next town's places and venue are asked for at low priority, read from its pack
+// file without loading its people.
+function nextTown(){
+  const g=leg(),n=g&&g.kind==="race"&&wdNow()>=5?legs()[S.li+1]:null;
+  if(!n||n.c===S.c||ART.next[S.c]!==undefined)return;
+  ART.next[S.c]=null;
+  const v=PACKV&&PACKV[n.c],own=PK[n.c];
+  (own?Promise.resolve(own):fetch("packs/"+n.c+".json"+(v?"?v="+v:"")).then(r=>r.ok?r.json():null)).then(b=>{
+    const a=b&&b.art;if(!a)return;ART.next[S.c]={places:a.places||{},rm:a.rm||{}};
+    if(Date.now()-(ART.listed[n.c]||0)>600000){ART.listed[n.c]=Date.now();artList(n.c)}
+    artWants();artKick()}).catch(()=>{});
+}
+
+// ---------- asking ----------
+// Every picture a screen would like and does not have goes on the list with a priority; the newest screen's wants go
+// first. Two are asked for at a time. The server takes the request and makes the picture in its own time (a background
+// function), so after asking, the list is looked at every few seconds until the picture is there.
+// top marks a want of the open scene (ART.sc): it keeps its own priority, tp, in a tier above everything else while a
+// sheet is open, whatever the everyday wants of later renders say.
+function artWant(k,p,top){
+  if(!k||!AKEY.test(k)||!ART.on||!photoOn()||ART.ready[k]||ART.gone[k]||ART.fly[k])return;
+  let x=ART.q.find(y=>y.k===k);
+  if(!x){x={k,p,t:0,g:ART.gen,top:-1,tp:0};ART.q.push(x)}
+  else if(x.g!==ART.gen){x.g=ART.gen;x.p=p}else if(p>x.p)x.p=p;
+  if(top){if(x.top!==ART.sc){x.top=ART.sc;x.tp=p}else if(p>x.tp)x.tp=p}
+  artKick();
+}
+const artRank=x=>x.top===ART.sc&&HOOK.isOpen()?1e6+x.tp:(x.g===ART.gen?1000:0)+x.p;
+function artKick(){if(ART.kick)return;ART.kick=1;setTimeout(()=>{ART.kick=0;artPump()},0)}
+// A picture made from a portrait Dustin has not approved yet waits; the portrait itself is asked for instead.
+function pinWait(k){
+  const d=DEP[k];if(!d||!ART.pins)return false;
+  const x=ART.q.find(y=>y.k===k)||{p:10,top:-1,tp:0},top=x.top===ART.sc;
+  let wait=false;for(const a of d)if(!ART.ready[a]||ART.pins[a]!==ART.ready[a]){wait=true;if(!ART.ready[a])artWant(a,top?x.tp:x.p,top)}
+  return wait;
+}
+function artPump(){
+  if(!ART.on||!live())return;
+  // back from hidden: watching what is being made starts again
+  if(Object.keys(ART.fly).length)artWatch();
+  const now=Date.now(),later=ms=>{clearTimeout(ART.tm);ART.tm=setTimeout(artPump,Math.max(200,ms))};
+  if(now<ART.pause)return later(ART.pause-now);
+  while(Object.keys(ART.fly).length<2){
+    const c=ART.q.filter(x=>x.t<=now&&!pinWait(x.k)).sort((a,b)=>artRank(b)-artRank(a))[0];
+    if(!c){const nx=Math.min(...ART.q.filter(x=>x.t>now).map(x=>x.t));if(isFinite(nx))later(nx-now);return}
+    ART.q.splice(ART.q.indexOf(c),1);
+    if(ART.ready[c.k]||ART.gone[c.k])continue;
+    artAsk(c);
+  }
+}
+// Ask again later, a little later each time, but not for ever: a picture that will not come is left for the next visit.
+function artBack(c,sec){if((ART.tries[c.k]||0)<6){c.t=Date.now()+sec*1000;ART.q.push(c)}else ART.gone[c.k]=1}
+async function artAsk(c){
+  ART.fly[c.k]={c,idle:Date.now()};ART.tries[c.k]=(ART.tries[c.k]||0)+1;
+  let st=0;
+  try{st=(await fetch("/api/tour-art-make",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:c.k})})).status}catch(e){}
+  if(st===202||st===200)return artWatch();
+  // not taken: too many asks, no connection, or no such function on this host
+  delete ART.fly[c.k];ART.pause=Date.now()+(st===429?60000:30000);artBack(c,45);artPump();
+}
+function artWatch(){if(!ART.watch)ART.watch=setTimeout(artPoll,4000)}
+async function artPoll(){
+  ART.watch=0;
+  const fly=Object.keys(ART.fly);if(!fly.length)return;
+  // nothing is polled while the story is hidden (a race, free play, the page in the background): artPump starts the
+  // watch again on the way back, and the time away does not count against a picture being made
+  if(!live()){if(!ART.hid)ART.hid=Date.now();return}
+  if(ART.hid){const away=Date.now()-ART.hid;ART.hid=0;for(const f of Object.values(ART.fly))f.idle+=away}
+  // the current town's answer covers tr, Miami and the endings; a picture of another town is looked up in that town's
+  const cs=new Set([ART.c||S.c,...fly.map(kpre).filter(p=>p&&p!=="tr"&&p!=="mia")]);
+  let m=null;for(const c of cs){const a=await artList(c);if(c===(ART.c||S.c))m=a}
+  const now=Date.now(),busy=k=>Object.values(ART.busys).some(s=>s.has(k));
+  for(const k of Object.keys(ART.fly)){
+    const f=ART.fly[k];
+    if(ART.ready[k]){delete ART.fly[k];ART.fails=0}
+    else if(ART.gone[k])delete ART.fly[k];
+    else if(busy(k))f.idle=now;
+    else if(now-f.idle>20000){   // nobody is making it and it is not there: the try failed
+      delete ART.fly[k];artBack(f.c,20*ART.tries[k]);
+      // several in a row means something is wrong at the server's end, not with one picture: stop asking for a while
+      if(++ART.fails>=4)ART.pause=now+Math.min(30,5*(ART.fails-3))*60000;
+    }
+  }
+  if(m&&!m.on){ART.on=false;ART.q=[];ART.fly={}}
+  if(!m)ART.pause=now+30000;
+  if(Object.keys(ART.fly).length)artWatch();
+  artPump();
+}
+HOOK.photoSwitch=()=>{if(photoOn()){ART.pause=0;ART.fails=0;artKick()}else{ART.q=[]}};
+
+// ---------- You: the count, the wall, approving ----------
+// Drawn after the rest of You, above Free play.
+const render1=HOOK.render;
+HOOK.render=()=>{render1();if(TAB==="you"&&S)youPhotos();artFrame()};
+function youPhotos(){
+  const tv=$("tabv"),at=tv&&tv.querySelector("[data-free]");if(!tv||tv.querySelector("#pcard"))return;
+  const n=Object.keys(ART.ready).length,tot=ART.tot[S.c]||0,on=photoOn(),tok=pinTok();
+  const say=!on?"Drawn pictures. Switch Pictures to Photos in Settings for the real thing."
+    :ART.on?(tot&&n>=tot?"All "+n+" photos are made.":n+" photos made so far. The rest are made on the live site, what you are looking at first. Anything missing is drawn until its photo is ready.")
+    :n?n+" photos. New ones can't be made right now, so anything missing is drawn.":"Photos need the live site and a connection. Until then the story is drawn.";
+  const h=`<div class="card" id="pcard"><p class="eyebrow">Photographs</p><p class="fine">${esc(say)}</p>`+
+    (on&&ART.on&&ART.note&&ART.note.ago<900?`<p class="fine">The latest photo didn't come through. It will be tried again.</p>`:"")+
+    (n?`<button type="button" class="mini" data-pw="wall">See all ${n}</button>`:"")+
+    (tok?`<div class="kv"><span>Approving pictures as the owner</span><button type="button" class="mini" data-pw="forget">Forget key</button></div>`
+      :`<p class="fine">Owner only: type the approval key once to approve pictures.</p><div class="pwkey"><input id="pwtok" type="password" autocomplete="off" spellcheck="false" aria-label="Approval key"><button type="button" class="mini" data-pw="key">Save</button></div>`)+`</div>`;
+  if(at)at.insertAdjacentHTML("beforebegin",h);else tv.insertAdjacentHTML("beforeend",h);
+}
+// What a picture is, from the pack tables: {face: 1:1 portrait, label, kind}.
+function artIndex(){
+  const ix={},nm=k=>P[k]?P[k].n:k,MOOD={flat:"",up:"happy",down:"low",cold:"cold"};
+  const put=(v,o,cast)=>{if(typeof v==="string"){if(!ix[v])ix[v]=Object.assign({},o,{label:o.label+(cast?" ("+(cast==="w"?"woman":"man")+")":"")})}
+    else if(v&&typeof v==="object")for(const [c,x] of Object.entries(v))put(x,o,c.length===1?c:cast)};
+  const all=[...Object.keys(PK).map(c=>[c,PK[c].art]),["epi",EPI&&EPI.art]];
+  for(const k in P)if(P[k].art)all.push([P[k].c,{people:{[k]:P[k].art.people},kits:{[k]:P[k].art.kits}}]);
+  for(const [c,a] of all){if(!a)continue;
+    for(const [k,t] of Object.entries(a.people||{}))for(const [m,v] of Object.entries(t||{})){
+      const face=m in MOOD;put(v,{face,kind:face?"face":m,label:nm(k)+(face?MOOD[m]?" · "+MOOD[m]:"":" · "+({vc:"video call",vcu:"video call, happy",kiss:"kiss",morning:"morning",rail:"podium rail",gear:"race gear",ski:"ski"}[m]||m))})}
+    for(const [id,t] of Object.entries(a.places||{}))put(t,{kind:"place",label:(((PK[c]||{}).city||{}).places||{})[id]?.n||id})
+    for(const [id,t] of Object.entries(a.sets||{}))put(t,{kind:"set",label:(SETS[id]&&SETS[id].n)||id});
+    for(const [id,t] of Object.entries(a.rm||{}))put(t,{kind:"race",label:"Race day · "+id});
+    for(const [id,t] of Object.entries(a.inserts||{}))put(t,{kind:"insert",label:"Close-up · "+id});
+    for(const [k,rows] of Object.entries(a.kits||{}))for(const ent of Object.values(rows||{}))for(const kit of Object.values(ent||{}))put(kit,{kind:"kit",label:nm(k)+" · where they hang out"});
+  }
+  return ix;
+}
+function wallOpen(c){
+  let w=$("pwall");
+  if(!w){w=document.createElement("section");w.id="pwall";w.className="pwall";w.setAttribute("role","dialog");w.setAttribute("aria-label","Photographs");root.appendChild(w)}
+  const ix=artIndex(),ks=Object.keys(ART.ready).filter(k=>!isBad(k)),packs=[...new Set(ks.map(kpre))].sort();
+  c=ART.wall=c&&packs.includes(c)?c:packs.includes(S.c)?S.c:packs[0]||"";
+  const tok=pinTok(),mine=ks.filter(k=>kpre(k)===c).sort((a,b)=>(ix[b]&&ix[b].face?1:0)-(ix[a]&&ix[a].face?1:0)||a.localeCompare(b));
+  const pinned=k=>!!ART.pins&&ART.pins[k]===ART.ready[k],rej=k=>!!ART.rejects[k]&&ART.rejects[k].tag===ART.ready[k];
+  const waiting=ks.filter(k=>ix[k]&&ix[k].face&&!pinned(k)&&!rej(k));
+  const fig=k=>{const o=ix[k]||{label:k},face=!!o.face;
+    return `<figure class="${face?"fc":""}${pinned(k)?" pinned":rej(k)?" rej":""}" data-key="${esc(k)}">${face?imgTag(k,256,256,"",1):imgTag(k,960,1280,"",1)}`+
+      `<figcaption>${esc(o.label)}${pinned(k)?" · approved":rej(k)?" · rejected":""}</figcaption>`+
+      (tok?`<div class="pwb"><button type="button" class="mini" data-pw="ok" data-key="${esc(k)}"${pinned(k)?" disabled":""}>Approve</button><button type="button" class="mini" data-pw="no" data-key="${esc(k)}"${rej(k)?" disabled":""}>Reject</button></div>`:"")+`</figure>`};
+  w.innerHTML=`<div class="pwh"><p class="eyebrow">Photographs · ${ks.length}</p><button type="button" class="mini" data-pw="close">Close</button></div>`+
+    `<div class="seg">${packs.map(p=>`<button type="button" data-pw="pack" data-c="${esc(p)}" class="${p===c?"on":""}" aria-pressed="${p===c}">${esc(p==="tr"?"Tour":p==="mia"?"Miami":(((PK[p]||{}).city||{}).n)||p)}</button>`).join("")}</div>`+
+    (tok?`<p class="fine" id="pwst">${waiting.length} portrait${waiting.length===1?"":"s"} waiting for approval${ART.pins?"":" (approvals not loaded yet)"}.</p>`+
+      `<button type="button" class="mini" data-pw="all">Approve all shown</button>`:"")+
+    `<div class="wall">${mine.map(fig).join("")||`<p class="fine">Nothing made here yet.</p>`}</div>`;
+  w.hidden=false;w.scrollTop=0;
+}
+const wallMsg=t=>{const s=$("pwst");if(s)s.textContent=t};
+// Approve or reject one picture at the tag it is shown at. The token goes only to the pin endpoint, as x-pin-token.
+async function pinOne(k,ok){
+  const tok=pinTok(),tag=ART.ready[k];if(!tok||!tag)return false;
+  let r=null;
+  try{r=await fetch("/api/tour-art-pin",{method:"POST",cache:"no-store",headers:{"content-type":"application/json","x-pin-token":tok},body:JSON.stringify({key:k,tag,ok})})}catch(e){}
+  if(!r||!r.ok){wallMsg(!r?"No connection.":r.status===403?"The approval key is wrong. Forget it in You and type it again.":r.status===429?"Too many at once. Wait a minute.":"That didn't go through ("+r.status+").");return false}
+  ART.pins=ART.pins||{};
+  if(ok){ART.pins[k]=tag;delete ART.rejects[k]}else{ART.rejects[k]={tag,note:"",t:Date.now()};if(ART.pins[k]===tag)delete ART.pins[k]}
+  return true;
+}
+root.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-pw]");if(!t||!S)return;
+  const a=t.dataset.pw,k=t.dataset.key;
+  if(a==="key"){const v=($("pwtok")||{}).value||"";if(v.trim())store("tour.pintoken",v.trim());HOOK.render();return}
+  if(a==="forget"){try{localStorage.removeItem("tour.pintoken")}catch(e2){}HOOK.render();return}
+  if(a==="wall"){wallOpen();if(pinTok())pinList(pinTok()).then(()=>{if(!$("pwall").hidden)wallOpen(ART.wall)});return}
+  if(a==="close"){$("pwall").hidden=true;return}
+  if(a==="pack"){wallOpen(t.dataset.c);return}
+  if(a==="ok"||a==="no"){t.disabled=true;if(await pinOne(k,a==="ok"))wallOpen(ART.wall);else t.disabled=false;return}
+  if(a==="all"){
+    const ix=artIndex(),list=[...$("pwall").querySelectorAll("figure.fc[data-key]")].map(f=>f.dataset.key).filter(x=>ix[x]&&ix[x].face&&!(ART.pins&&ART.pins[x]===ART.ready[x]));
+    t.disabled=true;let n=0;for(const x of list){wallMsg("Approving "+(n+1)+" of "+list.length+"…");if(!await pinOne(x,true))return;n++}
+    wallOpen(ART.wall);wallMsg(n+" approved.");
+  }
+});
+
+{const st=document.createElement("style");st.textContent=`.ph{opacity:0;transition:opacity .3s}.ph.on{opacity:1}
+.kchip{position:absolute;left:14px;bottom:14px;z-index:2}
+.pwkey{display:flex;gap:8px;align-items:center}.pwkey input{flex:1;-webkit-user-select:text;user-select:text;min-height:40px;border-radius:10px;border:1px solid #ffffff2a;background:#0006;color:var(--ink);padding:0 10px;font:16px Archivo,sans-serif}
+.pwkey button{width:auto;margin:0}
+.pwall{position:fixed;inset:0;z-index:30;overflow-y:auto;overflow-x:hidden;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.pwh{display:flex;justify-content:space-between;align-items:center;gap:8px}.pwh button{width:auto;margin:0}
+.pwall .seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pwall .seg button{width:auto;min-height:36px;margin:0;padding:0 12px;border:1px solid #ffffff2a;background:none;font-size:14px}
+.pwall .seg button.on{border-color:var(--accent);color:var(--accent)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.wall figure{margin:0;display:flex;flex-direction:column;gap:4px}.wall img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#ffffff0d}
+.wall figure.fc img{aspect-ratio:1;border-radius:50%}.wall figure.pinned img{box-shadow:0 0 0 2px #5bd38a}.wall figure.rej img{box-shadow:0 0 0 2px #ff6b6b;opacity:.6}
+.wall figcaption{font-size:12px;color:var(--mute);overflow-wrap:anywhere}.pwb{display:flex;gap:4px}.pwb button{min-height:34px;margin:0;font-size:12px;padding:0 4px}`;root.appendChild(st)}
+
+// Test hooks for tests/photo.mjs, only when the page asked for them.
+if(window.__tourTest)window.__tourPhoto={ART,kitFor,anchorKey,kitsOf,artRank,artList,artFrame,pinWait,DEP,wallOpen};
 //@create (K7)
 //@open (K7)
 //@epi (K7)
