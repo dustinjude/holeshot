@@ -904,9 +904,11 @@ const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
   ['aids','Rider aids',[['on','On'],['off','Off']]],
-  ['sound','Sound',[['off','Off'],['on','On']]]];
+  ['sound','Sound',[['off','Off'],['on','On']]],
+  ['pic','Picture',[['auto','Auto'],['sharp','Sharp']]]];
 // Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on'};
+// Picture on Auto lets the quality governor (govern) lower the resolution on a device that cannot keep up; Sharp keeps the top level.
+const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on',pic:'auto'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
 // The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
@@ -922,7 +924,7 @@ let tab='r', gmode='single', resAction=null, quitArm=false;
 // rivals: 'auto' follows the player's results along the pace scale; '0' to '3' pin it to a named level
 const RIV=['auto','0','1','2','3'];
 let riv='3', autoPace=.5, racePace=.5;
-let tour={round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:0,c:0};
+let tour=freshTour();
 let W=0,H=0,DPR=1,hudBottom=84,safeB=0;
 let skis=[],ais=[],pl=null,parts=[];
 let mode='idle',paused=false,clock=0,countT=0,card=0,finT=0,resAt=0,flashUntil=0;
@@ -933,6 +935,12 @@ let splits=[],cpT=[],lastLap=0,rec=null,gapH=[];
 let stat={vmax:0,clean:0,turns:0,miss:0,off:0,rough:0};
 let camX=0,camY=0,camA=0,zoom=.6,shake=0,gapT=0,tagA=null,tagB=null,idleS=0,revShown=-1,flowShown=-1,SK=1;
 let QUAL=2,slowT=0,ftAvg=.016,calmT=1,acc=0,padL=false,padR=false,bothT=0,lastSide=0;
+// The quality governor (govern) tries each step down as an experiment. It compares the median of Q_N frame intervals before the
+// step with the median of Q_N after it, and keeps the step only if frames came at least 10% faster (after <= Q_GAIN of before).
+// A step that did not help means the limit is a frame cap (iOS Low Power Mode, heat throttling) or the processor, not pixels, so
+// the level goes back up and no step down is tried for Q_HOLD seconds. qRing holds the recent intervals and qProbe the step on trial.
+const Q_N=60, Q_GAIN=.9, Q_HOLD=60;
+let qRing=[],qProbe=null,qHold=0;
 const V={ox:0,oy:0,c:1,s:0,rot:0};
 const keys={left:false,right:false,lift:false}, ptrs=new Map(), inp={steer:0,dig:true,brk:0};
 let stick=null;
@@ -1107,13 +1115,37 @@ function loadSite(i,rv){
   idleS=0; calmT=1;
   reset();
 }
+// The grid. Moto 2 of a tour weekend lines up in the order moto 1 finished. A single race, an item race and moto 1 draw the
+// rivals' slots, as a moto 1 draw does at a real race, so the same four riders don't own the front row: the player keeps the
+// front-row slot they have always started from (gridUp puts the first rider of an order there) and the nine rivals are shuffled
+// into the rest. A tour's draw is seeded by the tour and the round, so restarting a moto lines up the same grid. Chases, the drag
+// strip and the crate run pass no order and line up as they always have.
+let gridO=null;      // the drawn order of a single or item race: kept through resets at the setup plate, drawn again for each race
+function gridDraw(rnd){
+  const o=RACERS.map((r,i)=>i).filter(i=>i!==sel.r);
+  for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1)); [o[i],o[j]]=[o[j],o[i]];}
+  return [sel.r].concat(o);
+}
+// a small seeded generator (mulberry32): the same seed always gives the same numbers
+function seeded(a){return ()=>{a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296;};}
+function gridOrder(){
+  if(gmode==='tour'){
+    if(tour.round%2===1) return Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
+    // a save from before the draw has no seed, and draws from 0
+    return gridDraw(seeded(hash(tour.seed|0,tour.round,41)*4294967296));
+  }
+  if(gmode==='single'||gmode==='items'){
+    if(!gridO||gridO[0]!==sel.r) gridO=gridDraw(Math.random);
+    return gridO;
+  }
+  return null;
+}
 function reset(){
   cele=null; conf=[];
   // the gap readouts lose their trend colour: the drag and run readouts write the same two spans
   el.gapA.className=el.gapB.className='';
   if(gmode==='drag'){dragReset(); return;}
-  // moto 2 of a tour weekend lines up in the order moto 1 finished
-  const order=gmode==='tour'&&tour.round%2===1&&Array.isArray(tour.m1)&&tour.m1.length===RACERS.length?tour.m1:null;
+  const order=gridOrder();
   racePace=pace();
   if(gmode==='run'){const q=HX.run; wd.laps=q.laps||1; pl=runGrid(wd,sel.r,sel.c,playerMod(),q.cops,q.pace,garageMod(PARTS.map(()=>q.level|0),null,null)); runBegin();}
   else pl=gridUp(wd,sel.r,sel.c,racePace,playerMod(),rivalMod(),order);
@@ -1150,13 +1182,21 @@ function autoAdjust(p,margin){
 // tour.round counts motos: the weekend is round/2, and an odd round means moto 2 is next
 function tourLive(){return tour.round>0&&tour.round<MOTOS;}
 function tStop(){return Math.min(TOUR.length-1,Math.floor(tour.round/2));}
-function freshTour(){return {round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:sel.r,c:sel.c};}
+// seed: draws each moto 1 grid (gridOrder). fin: for countback, how many times each rider has finished a weekend 1st, 2nd and so on.
+function freshTour(){return {round:0,pts:RACERS.map(()=>0),wk:RACERS.map(()=>0),m1:null,m2:null,last:null,hist:[],r:sel.r,c:sel.c,
+  seed:(Math.random()*1e9)|0,fin:RACERS.map(()=>PTS.map(()=>0))};}
+const finOk=f=>Array.isArray(f)&&f.length===RACERS.length&&f.every(r=>Array.isArray(r)&&r.length===PTS.length&&r.every(n=>Number.isInteger(n)&&n>=0));
 function saveTour(){store(PKEY('tour13'),JSON.stringify(tour));}
 function loadTour(){
   try{
     const t=JSON.parse(load(PKEY('tour13')));
     if(t&&Array.isArray(t.pts)&&t.pts.length===RACERS.length&&Array.isArray(t.wk)&&t.wk.length===RACERS.length&&Array.isArray(t.hist)&&t.round>=0&&t.round<=MOTOS&&(t.round%2===0||Array.isArray(t.m1))&&
-       t.r>=0&&t.r<RACERS.length&&t.c>=0&&t.c<CRAFTS.length) tour=t;
+       t.r>=0&&t.r<RACERS.length&&t.c>=0&&t.c<CRAFTS.length){
+      // A save from before countback, or one whose counts are the wrong shape, goes without them: the series order then falls to
+      // the latest weekend, which is fairer than counts that miss half a season. Before any weekend is booked a zeroed count is exact.
+      if(!finOk(t.fin)){if(t.round<2) t.fin=RACERS.map(()=>PTS.map(()=>0)); else delete t.fin;}
+      tour=t;
+    }
   }catch(e){}
 }
 // Book one moto. ris: the racers in finishing order. out, if given, is a rider who did not finish and scores nothing.
@@ -1171,7 +1211,7 @@ function tourScore(ris,out){
     const p1=RACERS.map(()=>0), p2=RACERS.map(()=>0);
     tour.m1.forEach((ri,i)=>{p1[ri]=i+1;}); tour.m2.forEach((ri,i)=>{p2[ri]=i+1;});
     const ord=RACERS.map((r,i)=>i).sort((a,b)=>tour.wk[b]-tour.wk[a]||p2[a]-p2[b]);
-    ord.forEach((ri,i)=>{tour.pts[ri]+=PTS[i];});
+    ord.forEach((ri,i)=>{tour.pts[ri]+=PTS[i]; if(tour.fin&&tour.fin[ri]) tour.fin[ri][i]++;});
     tour.last={stop:tStop(),ord,wk:tour.wk.slice(),p1,p2};
     tour.hist.push(ord.indexOf(tour.r)+1);
   }
@@ -1201,6 +1241,7 @@ function startCountdown(){
   if(gmode==='drag'){startDrag(); return;}
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
+  gridO=null;          // the race has its grid, so the next one draws its own
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
   // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
   const fi=TURNS.findIndex(t=>t.idx>FRONT);
@@ -1372,7 +1413,21 @@ function finish(){
   }
 }
 
-function tourOrder(){return RACERS.map((r,i)=>i).sort((a,b)=>tour.pts[b]-tour.pts[a]||a-b);}
+// The series order: points, then countback (most weekend wins, then most 2nds, and so on), then the better place at the latest
+// weekend. Roster order settles it only before any weekend has been run, so the player, last on the roster, no longer loses every tie.
+// A save from before countback has no fin and goes straight from points to the latest weekend.
+function seriesKey(){
+  const L=tour.last&&tour.last.ord;
+  return {F:finOk(tour.fin)?tour.fin:null,L:Array.isArray(L)&&L.length===RACERS.length?L:null};
+}
+// [d, why]: d>0 puts b ahead of a; why is what settled it: 'pts', a countback place (0 for wins), 'last' or 'roster'
+function seriesCmp(a,b,K){
+  const d=tour.pts[b]-tour.pts[a]; if(d) return [d,'pts'];
+  if(K.F) for(let k=0;k<PTS.length;k++) if(K.F[a][k]!==K.F[b][k]) return [K.F[b][k]-K.F[a][k],k];
+  if(K.L) return [K.L.indexOf(a)-K.L.indexOf(b),'last'];
+  return [a-b,'roster'];
+}
+function tourOrder(){const K=seriesKey(); return RACERS.map((r,i)=>i).sort((a,b)=>seriesCmp(a,b,K)[0]);}
 function craftOf(i){return CRAFTS[i===tour.r?tour.c:(i*2+1)%CRAFTS.length].name;}
 // the weekend so far: after moto 1, the points it paid; after moto 2, the overall
 function showWeekend(){
@@ -1416,6 +1471,16 @@ function showStandings(){
     // in the city the next weekend is five days off, and a lot can happen in five days
     if(HX.on){el.sum.textContent='Next: round '+(tStop()+1)+' of '+TOUR.length+' at '+SITES[st[0]].name+(st[1]?' reverse':'')+', in five days.'; el.again.textContent='Back to the city'; resAction=hsExit; el.swap.hidden=true;}
   }
+  el.sum.textContent+=tieLine(order,done);
+}
+// The board shows only points, so when the top two are level, say what puts the leader ahead.
+function tieLine(order,done){
+  const a=order[0], b=order[1];
+  if(b==null||tour.pts[a]!==tour.pts[b]||!tour.pts[a]) return '';
+  const w=seriesCmp(a,b,seriesKey())[1];
+  const by=w===0?'on weekend wins':typeof w==='number'?'on weekend '+ordinal(w+1)+'s':w==='last'?'on the latest weekend\'s result':'';
+  if(!by) return '';
+  return ' Level on points at the top: '+(a===tour.r?'you':RACERS[a].full)+(done?' took the title ':a===tour.r?' are ahead ':' is ahead ')+by+'.';
 }
 
 // ---------- drag racing ----------
@@ -4611,7 +4676,8 @@ function celeStep(dt){
 
 // the ceremony: the top three on a podium, trophies, champagne and confetti, then on to whatever comes next
 function startCeremony(o){
-  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null;
+  // building the podium compiles shaders and loads meshes, which is not a fair sample for the quality governor
+  cer=Object.assign({t:0},o); mode='podium'; setLive(false); resAt=0; cele=null; calmT=1;
   el.result.hidden=true; el.start.hidden=true; el.pause.hidden=true;
   el.cerEyebrow.textContent=o.eyebrow; el.cerTitle.textContent=o.title; el.cerList.textContent='';
   o.rows.forEach((r,i)=>{
@@ -4676,7 +4742,8 @@ function podium2D(){
 
 function resize(){
   // level 3 draws at the screen's full pixel density (3 on recent iPhones); a device that cannot hold the frame rate steps down
-  DPR=Math.min(QUAL>2?3:QUAL>1?2:QUAL?1.5:G.on?1:1.1,window.devicePixelRatio||1);
+  DPR=qDpr(QUAL);
+  {const q=document.querySelectorAll('.qnow'), s='Drawing at '+(Math.round(DPR*10)/10)+'x now'; for(let i=0;i<q.length;i++) set(q[i],s);}
   W=cv.clientWidth||window.innerWidth||390; H=cv.clientHeight||window.innerHeight||700;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
   const r=el.hud.getBoundingClientRect(); hudBottom=(r&&r.bottom>20?r.bottom:98)-16;
@@ -4760,6 +4827,8 @@ function setOpt(k,v){
   else store('o8.'+k,v);
   if(k==='ctrl'){stick=null; ptrs.clear();}
   if(k==='sound'&&v==='on'){audioInit(); audioWake();}
+  // Sharp goes to the top level at once; back on Auto, the level found today (or the top one) is tried again from a fresh start.
+  if(k==='pic'){qReset(); QUAL=qLoad(); resize();}
   syncOpts();
 }
 function buildOpts(box,pre){
@@ -4776,6 +4845,8 @@ function buildOpts(box,pre){
     row.append(lab,seg);
     // a phone on silent mutes the page's sound whatever this says
     if(o[0]==='sound'){const n=document.createElement('div'); n.className='fine'; n.textContent='Silent mode on the phone mutes it'; row.appendChild(n);}
+    // the pixel density the race is drawn at now, kept up to date by resize()
+    if(o[0]==='pic'){const n=document.createElement('div'); n.className='fine qnow'; row.appendChild(n);}
     box.appendChild(row);
   }
 }
@@ -4946,23 +5017,67 @@ function blip(freq,dur,type,vol){
 // the white flag: two short high notes 150 ms apart
 function whiteFlag(){blip(990,.1,'square',.1); setTimeout(()=>blip(990,.1,'square',.1),150);}
 
+// ---------- the picture quality governor ----------
+// The local day number, so a level the governor settled on is used only on the day it was found.
+function qDay(){const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);}
+function qMed(a){const b=a.slice().sort((x,y)=>x-y); return b[b.length>>1];}
+// The top level is 3 in 3D (the screen's full pixel density) and 2 on the flat view.
+function qTop(){return G.on?3:2;}
+// The pixel density a level draws at on this screen: never more than the screen's own.
+function qDpr(q){return Math.min(q>2?3:q>1?2:q?1.5:G.on?1:1.1,window.devicePixelRatio||1);}
+// The level a step down goes to: the next one down that draws less. On a 2x screen levels 3 and 2 both draw at 2x, so a trial of
+// that step could never show a gain and the phone would never get below 2x; the step goes straight to 1.5x. On the flat view a step
+// below level 2 also drops the moving ripples. -1 when no lower level draws less, as on a 1x screen in 3D.
+function qNext(){
+  for(let q=QUAL-1;q>=0;q--) if(qDpr(q)<qDpr(QUAL)||(!G.on&&QUAL>1&&q<2)) return q;
+  return -1;
+}
+// A level the governor kept is saved with its day (o18.q in 3D, o18.q2 on the flat view), so one slow day, or a phone stuck by an
+// older version (o17.q, o8.q), does not keep the picture soft for good. On Sharp, or with nothing saved today, it is the top level.
+function qLoad(){
+  const top=qTop(), v=String(load(G.on?'o18.q':'o18.q2')||'').split(','), q=parseInt(v[0],10);
+  return opt.pic!=='sharp'&&+v[1]===qDay()&&q>=0&&q<=top?q:top;
+}
+function qSave(){store(G.on?'o18.q':'o18.q2',QUAL+','+qDay());}
+// forgets any step on trial and the frames seen so far, and waits a moment before sampling again
+function qReset(){qRing=[]; qProbe=null; qHold=0; slowT=0; ftAvg=.016; calmT=Math.max(calmT,.7);}
+// Called once a frame with raw, the frame's time as the race uses it (at most .1 s), and gap, the time since the last frame (at
+// most 5 s), which the trial compares: raw would hide whether a step down helped a device slower than ten frames a second, and
+// one long gap, such as a page coming back from the background, cannot move a median. It never steps up on its own, in a race
+// or out of one: a level is only raised to undo its own step down that did not help.
+function govern(raw,gap){
+  // No samples while skis are being painted: handing a finished ski to the screen can cost a frame, which says nothing about the device.
+  if(G.skinBusy) calmT=Math.max(calmT,.5);
+  if(paused||opt.pic==='sharp') return;
+  if(qHold>0) qHold-=raw;
+  if(calmT>0){calmT-=raw; return;}               // a course that has just loaded is still painting its tiles: not a fair sample
+  qRing.push(gap); if(qRing.length>Q_N) qRing.shift();
+  if(qProbe){
+    // a step on trial is judged once Q_N frames have been seen at the lower level
+    if(qRing.length<Q_N) return;
+    if(qMed(qRing)>qProbe.med*Q_GAIN){QUAL=qProbe.from; qHold=Q_HOLD; calmT=.7; resize();}
+    else qSave();
+    qProbe=null; qRing=[]; slowT=0; ftAvg=.016;
+    return;
+  }
+  ftAvg+=(raw-ftAvg)*.05;
+  if(QUAL<1||qHold>0){slowT=0; return;}
+  slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
+  if(slowT>1.1){
+    const q=qNext(); slowT=0; ftAvg=.016;
+    if(q<0) return;                                // nothing lower draws less, so there is nothing to try
+    qProbe={from:QUAL,med:qMed(qRing)}; qRing=[]; QUAL=q; calmT=.7; resize();
+  }
+}
+
 // ---------- loop and listeners ----------
 let last=0;
 function frame(ts){
   if(window.CITYON){last=ts; requestAnimationFrame(frame); return;}          // nothing runs or draws while the city is on screen
-  const raw=Math.min(.1,(ts-last)/1000||.016); last=ts;
-  // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time. This is watched
-  // from the setup screen on, so the picture has usually settled before the first race, and the answer is remembered.
-  // Nor while skis are being painted: handing a finished ski to the screen can cost a frame, which says nothing about the device.
-  if(G.skinBusy) calmT=Math.max(calmT,.5);
-  if(QUAL>0&&!paused){
-    if(calmT>0) calmT-=raw;                      // a course that has just loaded is still painting its tiles: not a fair sample
-    else{
-      ftAvg+=(raw-ftAvg)*.05;
-      slowT=ftAvg>(mode==='race'?.022:.02)?slowT+raw:0;
-      if(slowT>1.1){QUAL--; slowT=0; ftAvg=.016; calmT=.7; store(G.on?'o17.q':'o8.q',QUAL); resize();}
-    }
-  }
+  const dt=(ts-last)/1000, raw=Math.min(.1,dt||.016); last=ts;
+  // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time, if a step helps.
+  // This is watched from the setup screen on, so the picture has usually settled before the first race.
+  govern(raw,Math.min(5,dt||.016));
   if(!paused){
     // the race always advances in the same small steps, so the ski handles the same at any frame rate
     acc+=raw; let n=0;
@@ -5263,7 +5378,7 @@ document.body.classList.toggle('drag',gmode==='drag'); newLadder();
 if(gmode==='tour'&&tourLive()){sel.r=tour.r; sel.c=tour.c;}
 buildOpts(el.optsMore,'m'); buildOpts(el.optsPause,'p');
 resAction=startCountdown;
-G.on=g3Init(); gcv.hidden=!G.on; if(G.on) g3Models(); QUAL=G.on?pick('o17.q',4,3):pick('o8.q',3,2);
+G.on=g3Init(); gcv.hidden=!G.on; if(G.on) g3Models(); QUAL=qLoad();
 if(!G.on) buildSprites();
 resize(); stage(); refreshSetup(); resize();
 requestAnimationFrame(frame);
