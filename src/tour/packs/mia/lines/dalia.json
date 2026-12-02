@@ -1,0 +1,2147 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Hi. I'm with a client. That's the answer.",
+    "You look well. Good. That's all I needed to know.",
+    "Busy day. Not for you."
+   ],
+   "flat": [
+    "I'll tape anyone. I don't have to talk to them.",
+    "The table's booked.",
+    "Not today. Not this week, probably."
+   ],
+   "down": [
+    "Please don't. I'm tired.",
+    "I can't fix this one with tape.",
+    "Another day. Maybe."
+   ],
+   "cold": [
+    "You know what you did. So do I.",
+    "I walked out on better people than you.",
+    "My door's shut. Gently. Shut."
+   ]
+  },
+  "0": {
+   "up": [
+    "Hi! You're the one landing on the left shoulder. Every time.",
+    "Morning. Good lap. Bad landing.",
+    {
+     "x": "Racer. Sit if you're hurting. Stand if you're lying about it.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Hi. Which bit hurts?",
+    "Breathe. Then talk.",
+    "I'm Renata. I fix people. Mostly racers. Sometimes tourists."
+   ],
+   "down": [
+    "Long day at the resort. Talk slowly.",
+    "I've had four sunburns and a sprain since breakfast. Hi.",
+    "Hey. I'm a bit flat. It'll pass."
+   ],
+   "cold": [
+    "If you want a note saying you're fine, I don't write those.",
+    "I don't do favours on the table.",
+    "Ask straight or don't ask."
+   ]
+  },
+  "1": {
+   "up": [
+    "Number on the trailer! Still landing left?",
+    "There you are. Shoulder?",
+    {
+     "x": "Colada first, then the shoulder. In that order.",
+     "at": "window"
+    }
+   ],
+   "flat": [
+    "Hi. Show me your hands. Grip. Again.",
+    "You're walking better. Good. Don't celebrate.",
+    "Hey. Sit. Let's look."
+   ],
+   "down": [
+    "Bad day. A kid tore something at the resort. Healed fine. Still.",
+    "Hey. Distract me. Talk about engines.",
+    "I'm off in an hour. Then I'm a person."
+   ],
+   "cold": [
+    "I'm annoyed with you. I'll still check the wrist.",
+    "You ignored me. Your shoulder didn't.",
+    "Say it plain. I'll hear it."
+   ]
+  },
+  "2": {
+   "up": [
+    "Hey, you! Look at that posture. Who taught you that?",
+    "There you are. My best patient. Don't tell the others.",
+    "You came by. Good. I was hoping.",
+    {
+     "x": "Coconut cart's open. Sit with me ten minutes.",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Hey. How did you sleep? Honestly.",
+    "Hi. Give me the wrist. I'll be quick.",
+    "You look tired in the good way. Ride well?",
+    {
+     "x": "Morning. I saved you the stool by the window.",
+     "at": "window"
+    }
+   ],
+   "down": [
+    "Don't ask me how I am. Just sit.",
+    "Long one. Talk to me about anything with no bones in it.",
+    "I'm fine. You'd say that too. Sit."
+   ],
+   "cold": [
+    "We're okay. I'm just disappointed. Briefly.",
+    "Talk to me straight and I'll get over it.",
+    "Breathe first. Then explain."
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are. Come here. All in one piece?",
+    "Hey, you. I've been watching the gate all morning.",
+    "You! Look at you. Good. Good.",
+    "Hi. I like your face when it's not hurting.",
+    {
+     "x": "I bought two coladas before I saw you. Optimist.",
+     "at": "window"
+    }
+   ],
+   "flat": [
+    "Hey. Sit with me. Nothing's wrong. I just want you here.",
+    "Hi. Let me look at you. Not as a physio.",
+    "Breathe. Good. Again. Now tell me your week.",
+    "There you are. Tell me your day. All of it.",
+    {
+     "x": "The table can wait. Sit on it anyway.",
+     "at": "basin"
+    }
+   ],
+   "down": [
+    "Hold my hand a minute. That's all.",
+    "Rough day. Stay till I've packed up.",
+    "I'm tired. You're the only easy thing."
+   ],
+   "cold": [
+    "I care about you. I'm also cross. Both, fully.",
+    "Talk to me. I'm not going anywhere tonight.",
+    "Say the true version. I've heard every other one."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "dalia_c_work",
+   "ask": "Ask Renata what the resort is like",
+   "st": 0,
+   "line": "Rich people's sunburns and one racer's shoulder a week. The racers keep me honest.",
+   "opts": [
+    {
+     "t": "\"Whose shoulder this week?\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 4,
+      "b": 2
+     },
+     "r": "\"Yours. You just haven't admitted it.\""
+    },
+    {
+     "t": "\"Why work on racers at all?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"Because they tell me the truth about their bodies. Eventually.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_c_kendall",
+   "ask": "Ask where Renata grew up",
+   "st": 1,
+   "line": "Kendall. Four brothers. I set my first finger at eleven. It was crooked. I'm better now.",
+   "opts": [
+    {
+     "t": "\"Whose finger?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"The middle one. Still points it at me every Christmas.\""
+    },
+    {
+     "t": "\"Is your family proud?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "b": 2
+     },
+     "r": "\"Proud. And worried I'll leave again. Both.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_c_road",
+   "ask": "Ask what Renata did before the resort",
+   "st": 2,
+   "line": "Six years with a cycling team. Every road in Europe. I left in the middle of a season.",
+   "opts": [
+    {
+     "t": "\"Why the middle?\"",
+     "tone": "honest",
+     "need": {
+      "t": 45
+     },
+     "fx": {
+      "t": 5
+     },
+     "r": "\"Because that's when they asked me to sign.\" Renata doesn't say for what."
+    },
+    {
+     "t": "\"Do you miss it?\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 3,
+      "b": 2
+     },
+     "r": "\"The roads. Not the people. Most of the people.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_c_you",
+   "ask": "Ask what your body is telling Renata",
+   "st": 1,
+   "line": "You sleep five hours, you land left, and you smile through pain. Two of those are fixable.",
+   "opts": [
+    {
+     "t": "\"Which one isn't?\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4
+     },
+     "r": "\"The smile. I'm not touching that.\""
+    },
+    {
+     "t": "\"Fix the sleep, then.\"",
+     "tone": "honest",
+     "fx": {
+      "en": 10,
+      "t": 2
+     },
+     "r": "Renata writes it on your hand in pen. Bed by eleven. You manage twice."
+    }
+   ]
+  },
+  {
+   "id": "dalia_c_back",
+   "ask": "Ask Renata to start over",
+   "st": -1,
+   "line": "Okay. Sit. Tell me what hurts. Start there.",
+   "opts": [
+    {
+     "t": "Tell Renata the true version",
+     "tone": "honest",
+     "fx": {
+      "t": 8,
+      "b": 2
+     },
+     "r": "Renata listens to all of it. Then tapes your wrist. That's a start."
+    },
+    {
+     "t": "\"Nothing. Forget it.\"",
+     "fx": {
+      "t": 1
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Go on. I've got all afternoon. Well, twenty minutes.",
+    "Mm. Keep going. I'm listening with both ears."
+   ],
+   "flat": [
+    "I'm listening. Breathe while you talk.",
+    "Say that again, slower. I want all of it."
+   ],
+   "down": [
+    "Thanks. Keep talking. It helps.",
+    "Just talk. I'll sit here."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! That's awful. Again.",
+    "Stop. I laugh too loud. The clients will hear."
+   ],
+   "flat": [
+    "Mm. That one needs physio.",
+    "Funny. Not the funniest thing today. Close."
+   ],
+   "down": [
+    "Save it. I'll need it tomorrow.",
+    "Almost. Try me after a coffee."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Careful. I know exactly what your pulse is doing.",
+    "That's nice. Say it when you're not on my table."
+   ],
+   "flat": [
+    "Mm. Ask me off the clock.",
+    "Your heart rate just told me you meant that."
+   ],
+   "down": [
+    "Not today. Keep it for me, though.",
+    "I can't right now. Ask again. I'd like you to."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won! And you landed right. I saw. I'm so proud.",
+   "First! Now come here and let me check the wrist anyway."
+  ],
+  "pod": [
+   "Podium. Clean landings. Somebody listened to me.",
+   "On the box! Ice, water, then celebrate. In that order."
+  ],
+  "pts": [
+   "Points. You rode smart. Your body will thank you Tuesday.",
+   "Middle of the pack, all in one piece. I'll take it."
+  ],
+  "back": [
+   "Bad day. Body's fine, I watched. Come eat something.",
+   "Rough one. Sit. We'll look at it tomorrow, not tonight."
+  ],
+  "dnf": [
+   "Sit. Don't talk. Let me look first.",
+   "I saw you go down. I'm here. Breathe. Again."
+  ],
+  "crash": [
+   "I ran the whole grandstand. Don't move. Let me look.",
+   "Hey. Hey. Look at me. Follow my finger. Good. Good."
+  ],
+  "ahead": {
+   "nico": {
+    "pod": [
+     "Ahead of Nico. {He:nico} landed badly twice. I noticed."
+    ]
+   },
+   "camille": {
+    "pts": [
+     "Ahead of Camille. That back of Camille's worries me. Not my business."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pts": [
+     "Nico was quicker. {He:nico} also won't walk on Tuesday. Choose."
+    ]
+   },
+   "camille": {
+    "back": [
+     "Camille rides through pain. Don't copy that part."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "You won! I watched on a phone in the resort's laundry room. Screamed.",
+    "First! Ice the wrist tonight anyway. I'm serious."
+   ],
+   "pod": [
+    "Podium! You landed clean. I could tell from here.",
+    "On the box! Drink water before champagne. Well done."
+   ],
+   "pts": [
+    "Points. Sleep. Eight hours. I'll know if you don't.",
+    "Middle. All in one piece. That's a good weekend."
+   ],
+   "back": [
+    "Rough one. Body okay? Then it's only a result.",
+    "Bad day. Tell me where it hurts. Then sleep."
+   ],
+   "dnf": [
+    "Tell me you're okay. Then tell me what hurts.",
+    "Call me. I'll walk you through what to check."
+   ],
+   "crash": [
+    "Call me now. I need to hear you breathe.",
+    "Who checked you? Put them on the phone. Please."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "dalia_table",
+   "leg": "L2",
+   "wd": 3,
+   "slot": "a",
+   "at": "basin",
+   "label": "A treatment table under the grandstand",
+   "title": "The left shoulder",
+   "hot": 1,
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano at a folding treatment table under the graffiti grandstand in the afternoon, navy clinic polo, taping a racer's wrist, a cooler beside.",
+     "cap": "A folding table and a cooler under the grandstand. Half the paddock queues here."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "shot": "Renata Serrano looking up from the treatment table toward the camera in the afternoon, a wide easy smile, one hand raised to wait.",
+     "say": [
+      [
+       "dalia",
+       "You. You land on your left shoulder every time. Your left shoulder has noticed."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano standing by the empty table in the afternoon, patting it twice, gold leaf earrings catching the light, eyebrows up.",
+     "say": [
+      [
+       "dalia",
+       "Sit. Ten minutes. If I'm wrong, I'll buy the coconuts."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "shot": "Renata Serrano laughing by the treatment table in the afternoon, head back, a roll of white tape in one hand.",
+     "cap": "Renata isn't wrong. Renata buys the coconuts anyway."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Get on the table",
+     "tone": "honest",
+     "cost": 60,
+     "fx": {
+      "en": 15,
+      "b": 4,
+      "t": 3,
+      "edge": {
+       "turn": 0.005
+      }
+     },
+     "r": "Ten minutes. The shoulder stops whispering. Renata writes nothing down."
+    },
+    {
+     "t": "\"I'm fine.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 3
+     },
+     "r": "\"Everyone's fine. Come back when you're honest. I'll be here.\""
+    },
+    {
+     "t": "\"Who sent you?\"",
+     "tone": "wild",
+     "fx": {
+      "sp": -3,
+      "t": 2
+     },
+     "r": "\"Your shoulder.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_more",
+   "leg": "L4",
+   "wd": 4,
+   "slot": "m",
+   "at": "basin",
+   "label": "Renata at the Basin, before practice",
+   "title": "One more session",
+   "hot": 1,
+   "when": {
+    "seen": "dalia_table"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano at the water's edge by the grandstand in the morning, arms folded, watching skis warm up on the flat green basin.",
+     "cap": "Saturday. Two sessions done this week. You want a third before tonight."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano turning toward the camera at the water's edge in the morning, calm, holding up two fingers.",
+     "say": [
+      [
+       "dalia",
+       "Two good sessions. A third is where people get hurt. I'll say it once."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "shot": "Renata Serrano sitting on the grandstand's lowest step in the morning with a coconut in each hand, offering a small shrug and a smile.",
+     "say": [
+      [
+       "dalia",
+       "Or sit with me and drink a coconut. Your call. Really."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "One more session",
+     "tone": "wild",
+     "fx": {
+      "xp": {
+       "ride": 10
+      },
+      "en": -15,
+      "sp": -3
+     },
+     "r": "A good session. Renata watches all of it and says nothing at all."
+    },
+    {
+     "t": "Sit. Drink the coconut",
+     "tone": "cool",
+     "fx": {
+      "en": 20,
+      "slots": 1,
+      "t": 5,
+      "sp": 4
+     },
+     "r": "An hour on the step. Renata names every rider's bad habit. Not yours. Kindly."
+    },
+    {
+     "t": "\"What would you do?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4,
+      "b": 2
+     },
+     "r": "\"I'd rest. But I'm not you. That's why I asked.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_why",
+   "leg": "L7",
+   "wd": 3,
+   "slot": "a",
+   "at": "dock",
+   "label": "Renata at Haulover after a shift",
+   "title": "Why I left",
+   "when": {
+    "seen": "dalia_more",
+    "t": 45
+   },
+   "scene": [
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano sitting at the end of the rental dock in the afternoon, cream linen shirt, sandals off, the inlet's standing waves beyond.",
+     "cap": "Renata's day off. The first one you've seen Renata take."
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "down"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano looking out at the inlet from the dock in the afternoon, elbows on knees, serious, the condo towers pale behind.",
+     "say": [
+      [
+       "dalia",
+       "The team doctor was doing things to riders. Asked me to sign for them. I didn't."
+      ]
+     ]
+    },
+    {
+     "bg": "dock",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano turning to look at the camera on the dock in the afternoon, a small steady smile, wind in the hair.",
+     "say": [
+      [
+       "dalia",
+       "I walked off in the middle of a stage. Flew home. Never told my mother why. Now you know."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Stay here a while. With me.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 35
+     },
+     "fx": {
+      "rom": 2,
+      "sp": 6,
+      "b": 4,
+      "flag": "mia_dalia_close"
+     },
+     "r": "Renata leans on your shoulder. The left one. Carefully."
+    },
+    {
+     "t": "\"You did the right thing.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "b": 3
+     },
+     "r": "\"I know. It's nice to hear it anyway.\""
+    },
+    {
+     "t": "Say nothing. Sit with Renata",
+     "tone": "cool",
+     "fx": {
+      "b": 4,
+      "sp": 3
+     },
+     "r": "Twenty minutes of waves. Renata says thank you at the end."
+    }
+   ]
+  },
+  {
+   "id": "dalia_offer",
+   "leg": "L7",
+   "wd": 4,
+   "slot": "e",
+   "at": "window",
+   "label": "Renata at the window, evening",
+   "title": "The road",
+   "arc": "dark",
+   "hot": 2,
+   "when": {
+    "seen": "dalia_table"
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "light": "night",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "night"
+     },
+     "shot": "Renata Serrano at the shuttered coffee window in the evening, rust linen shirt, a folded letter of blurred print in one hand, one colada left.",
+     "cap": "A road team wants Renata. Head of performance. October. Ten months a year away."
+    },
+    {
+     "bg": "window",
+     "light": "night",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "wear": {
+      "dalia": "night"
+     },
+     "shot": "Renata Serrano laughing at the domino table in the evening, shaking the letter at the sky, half delighted, half scared.",
+     "say": [
+      [
+       "dalia",
+       "Clean people this time. I checked. I'd have the power to say no to anyone."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "night",
+     "who": [
+      [
+       "dalia",
+       "down"
+      ]
+     ],
+     "wear": {
+      "dalia": "night"
+     },
+     "shot": "Renata Serrano sitting at the domino table in the evening, the letter face down under one hand, looking at the camera, steady.",
+     "say": [
+      [
+       "dalia",
+       "I'm not asking you anything. I want you to know before anyone else. That's all."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_dalia_close"
+       },
+       "say": [
+        [
+         "dalia",
+         "You heard why I left the last team. You get to hear this first too. That's all."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Stay. I'm asking.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ]
+     },
+     "fx": {
+      "sp": 4,
+      "flag": "mia_dalia_ask"
+     },
+     "r": "Renata closes both eyes. \"Okay. I heard you. Give me till September.\"",
+     "remember": "dalia"
+    },
+    {
+     "t": "\"Go. You'd be brilliant.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 6,
+      "b": 2,
+      "flag": "mia_dalia_go"
+     },
+     "r": "\"Thank you. That's the hardest nice thing anyone's said to me.\"",
+     "remember": "dalia"
+    },
+    {
+     "t": "\"What do you want?\"",
+     "tone": "cool",
+     "fx": {
+      "t": 8,
+      "b": 3,
+      "flag": "mia_dalia_hers"
+     },
+     "r": "Renata thinks for a long time. \"Both. Nobody gets both. Let me think.\"",
+     "remember": "dalia"
+    }
+   ]
+  },
+  {
+   "id": "dalia_answer_s",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "m",
+   "at": "basin",
+   "label": "Renata at the Basin, before the storm",
+   "title": "The answer",
+   "arc": "gesture",
+   "hot": 2,
+   "var": "dalia_answer",
+   "pri": 2,
+   "when": {
+    "flag": "mia_dalia_ask"
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano folding up the treatment table under the grandstand in the morning, green storm light over the basin, palms starting to bend.",
+     "cap": "The storm's coming in. Renata packs the table. Renata has an answer."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "shot": "Renata Serrano turning from the folded table toward the camera in the morning, a wide easy smile, hair blowing across the face.",
+     "say": [
+      [
+       "dalia",
+       "I said no to the road. Not for you. For me, with you in it. Is that okay?"
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "shot": "Renata Serrano stepping close under the grandstand in the morning, the gold leaf earrings swinging in the wind, laughing.",
+     "say": [
+      [
+       "dalia",
+       "I'm taking the Basin's medical room in the spring. If the vote lets us have spring."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Renata in the wind",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "sp": 6,
+      "b": 5,
+      "flag": "mia_dalia_stays"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "dalia",
+         "up"
+        ]
+       ],
+       "cap": "The first rain hits the grandstand. Renata doesn't notice. Neither do you."
+      }
+     ]
+    },
+    {
+     "t": "\"It's more than okay.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "flag": "mia_dalia_stays"
+     },
+     "r": "Renata hugs you hard enough to check your ribs. Habit."
+    }
+   ]
+  },
+  {
+   "id": "dalia_answer_h",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "m",
+   "at": "basin",
+   "label": "Renata at the Basin, before the storm",
+   "title": "Both",
+   "var": "dalia_answer",
+   "pri": 1,
+   "when": {
+    "flag": "mia_dalia_hers"
+   },
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "shot": "Renata Serrano under the grandstand in the morning, green storm light, holding a folded letter of blurred print up and grinning.",
+     "say": [
+      [
+       "dalia",
+       "I asked them for both. One season, not ten. Home every August. They said yes."
+      ]
+     ]
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano close by the folded table in the morning, wind in the hair, looking at the camera, a little nervous.",
+     "say": [
+      [
+       "dalia",
+       "Nobody asked me what I wanted before. You did. So I asked them."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"August, then. I'll be at the gate.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 5,
+      "flag": "mia_dalia_both"
+     },
+     "r": "Renata writes August on your wrist tape. In pen. You keep it a week."
+    },
+    {
+     "t": "\"Go get them.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 3,
+      "flag": "mia_dalia_both"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dalia_answer",
+   "leg": "R8",
+   "wd": 4,
+   "slot": "m",
+   "at": "basin",
+   "label": "Renata at the Basin, before the storm",
+   "title": "October",
+   "var": "dalia_answer",
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano taping a wrist on the treatment table under the grandstand in the morning, green storm light over the basin, the cooler packed.",
+     "cap": "Renata tapes your wrist one more time. October is in three weeks."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "shot": "Renata Serrano patting the tape smooth and looking up toward the camera in the morning, a wide brave smile, wind lifting the hair.",
+     "say": [
+      [
+       "dalia",
+       "Land right on Sunday. Then land right for ten months. I'll be watching."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Thank you. For all of it.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "t": 3
+     }
+    },
+    {
+     "t": "\"See you in Europe sometime.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 2,
+      "sp": 2
+     },
+     "r": "\"Bring the left shoulder. I miss it already.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_ice",
+   "leg": [
+    "L2",
+    "L4",
+    "L7",
+    "R8"
+   ],
+   "ev": "home",
+   "title": "Ice at seven",
+   "when": {
+    "met": "dalia",
+    "lastdnf": true
+   },
+   "scene": [
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano at Bay 7's half-open roll-up door in the morning, navy polo, a small cooler in one hand and a roll of tape in the other.",
+     "cap": "Seven a.m., the first day back. Someone told Renata about the weekend."
+    },
+    {
+     "bg": "bay7",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano sitting on the red toolbox in Bay 7 by day, patting the lid beside, calm, the cooler open at the feet.",
+     "say": [
+      [
+       "dalia",
+       "Sit. Show me where it landed. Don't tell me it's fine."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Show Renata",
+     "tone": "honest",
+     "fx": {
+      "en": 15,
+      "t": 4,
+      "b": 3
+     },
+     "r": "Bruised, not broken. Renata says it once and starts the ice."
+    },
+    {
+     "t": "\"It's fine.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 2,
+      "t": -2
+     },
+     "r": "Renata leaves the ice anyway. And a note: Liar. Ice twenty minutes."
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "dalia_d_colada",
+   "plan": "colada",
+   "when": {
+    "leg": [
+     "L2",
+     "L4",
+     "L7"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano at the coffee window in the morning, cream linen shirt, laughing with the counter woman, two thimble cups of colada set out.",
+     "cap": "Renata knows the colada counter by name. And everyone's knees on Calle Ocho."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano walking a pastel pavement in the morning, pointing discreetly at an old man's stride, eyes bright with professional interest.",
+     "say": [
+      [
+       "dalia",
+       "That man had a new hip in the spring. Look at him go. I could cry."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano under a shade tree on the pavement in the morning, sunlight through leaves, looking straight at the camera with a soft smile.",
+     "say": [
+      [
+       "dalia",
+       "I don't do this. Walks with no purpose. This one has a purpose. You."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Take Renata's hand",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 25
+     },
+     "fx": {
+      "sp": 4,
+      "b": 3
+     },
+     "r": "Renata checks your pulse with the thumb, out of habit. Then just holds on."
+    },
+    {
+     "t": "\"Show me another miracle hip.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "Renata finds three. One is a dog's. Renata counts it."
+    }
+   ]
+  },
+  {
+   "id": "dalia_d_rockpit",
+   "plan": "rockpit",
+   "when": {
+    "leg": [
+     "L4",
+     "L7",
+     "R8"
+    ]
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano standing on the white rock edge of a flooded quarry at dawn in a life jacket over a cream shirt, mist on the green water.",
+     "cap": "Dawn at the rock pit. Renata insisted on the life jacket. Renata insisted on two."
+    },
+    {
+     "kind": "pov",
+     "bg": "rockpit",
+     "light": "day",
+     "shot": "Point of view over bare handlebars on glassy green quarry water at dawn, a second plain ski idling just ahead through the mist.",
+     "cap": "Renata rides like a physio: smooth, square, landing on both sides. Show-off."
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "wear": {
+      "dalia": "off"
+     },
+     "shot": "Renata Serrano laughing on a plain ski idling in the quarry at dawn, life jacket on, hair tied back, the white rock walls glowing.",
+     "say": [
+      [
+       "dalia",
+       "Both hands! Look at you! You landed square! I'm going to cry on a ski."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pull up beside Renata and kiss {him:dalia}",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "sp": 4
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "dalia",
+         "up"
+        ]
+       ],
+       "cap": "Two skis, idling, bumping gently. Renata laughs into it."
+      }
+     ]
+    },
+    {
+     "t": "Race Renata to the far buoy",
+     "tone": "cool",
+     "fx": {
+      "b": 4,
+      "xp": {
+       "ride": 5
+      }
+     },
+     "r": "Renata wins. Renata will not stop mentioning it."
+    }
+   ]
+  },
+  {
+   "id": "dalia_d_fishhouse",
+   "plan": "fishhouse",
+   "when": {
+    "leg": [
+     "L7",
+     "R8"
+    ],
+    "wd": [
+     1,
+     2,
+     3
+    ]
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "wear": {
+      "dalia": "night"
+     },
+     "shot": "Renata Serrano at an outdoor table by a river yard gate at night, rust linen shirt, gold leaf earrings, freighters loading across the water.",
+     "cap": "The fish house. Renata ordered for both of you before you sat down. Correctly."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "night"
+     },
+     "shot": "Renata Serrano watching a crane swing over a freighter across the river at night, chin on one hand, thoughtful, the table lamp warm.",
+     "say": [
+      [
+       "dalia",
+       "Six years on buses across Europe. I never once ate at dinnertime. Look at us."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "dalia": "night"
+     },
+     "shot": "Renata Serrano close across the outdoor table at night, both hands flat on the table, steady eyes on the camera, a small smile.",
+     "say": [
+      [
+       "dalia",
+       "I'm not going to say anything clever. I'd like you to come home with me."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "wear": {
+      "dalia": "night"
+     },
+     "shot": "Renata Serrano standing at the river yard gate at night, car keys in one hand, laughing, waiting for an answer.",
+     "say": [
+      [
+       "dalia",
+       "Or say no. I'll still drive you home. Your home. Breathe. Then answer."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Your home.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ],
+      "sp": 55,
+      "t": 40,
+      "sober": true
+     },
+     "fx": {
+      "sp": 6,
+      "b": 4,
+      "flag": "mia_dalia_night"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "dalia",
+         "up"
+        ]
+       ],
+       "cap": "At the car, before the keys. Renata takes the kiss slowly. On purpose."
+      },
+      {
+       "kind": "insert",
+       "insert": "tidewatch",
+       "night": true,
+       "cap": "A watch on a nightstand. Renata takes it off. Nobody's timing anything."
+      },
+      {
+       "kind": "black",
+       "cap": "Breathe. Again."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "dalia",
+         "up"
+        ]
+       ],
+       "wear": {
+        "dalia": "morning"
+       },
+       "cap": "Seven a.m. Two coffees. Renata has already checked your shoulder. Twice."
+      }
+     ]
+    },
+    {
+     "t": "\"Drive me home. Ask me again soon.\"",
+     "tone": "cool",
+     "fx": {
+      "b": 4,
+      "t": 3
+     },
+     "r": "Renata drives you home and says, at the door, \"I will.\""
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "dalia_call_a",
+   "leg": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "dalia",
+    "st": 0,
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "dalia",
+       "I watched both motos. You landed left twice. Ice it. Hi. How are you?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Hi. I'll ice it.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     },
+     "r": "\"Liar. Do it anyway.\""
+    },
+    {
+     "t": "\"You watched both?\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"Twice. For the shoulder.\" Renata is smiling."
+    }
+   ]
+  },
+  {
+   "id": "dalia_call_b",
+   "leg": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "dalia",
+    "st": 1,
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "dalia",
+       "Big water this week. How did you sleep? Honestly. Don't round up."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Four hours. Honestly.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "cx": 1
+     },
+     "r": "\"Thank you. Now go to bed. I'll stay on till you do.\""
+    },
+    {
+     "t": "\"Like a baby.\"",
+     "tone": "wild",
+     "fx": {
+      "sp": -2,
+      "cx": 1
+     },
+     "r": "\"Babies wake up every two hours. So, yes.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_call_c",
+   "leg": [
+    "R7",
+    "R9"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "dalia",
+    "st": 1,
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "dalia",
+       "You landed square all weekend. I watched every one. I'm very proud."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_dalia_go"
+       },
+       "say": [
+        [
+         "dalia",
+         "I signed with the road team today. You landed square all weekend. Both good."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"You taught me.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Come and see the next one.\"",
+     "tone": "cool",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "dalia_t_ice",
+   "when": {
+    "seen": "dalia_table"
+   },
+   "text": "Ice. Twenty minutes. Tonight. I'll ask tomorrow and I'll know.",
+   "opts": [
+    {
+     "t": "\"Icing now.\"",
+     "fx": {
+      "b": 2,
+      "cx": 1,
+      "en": 5
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "dalia_t_sleep",
+   "when": {
+    "seen": "dalia_more",
+    "slot": "n"
+   },
+   "bid": true,
+   "text": "It's eleven. You told me bed by eleven. I'm in bed. Are you?",
+   "opts": [
+    {
+     "t": "\"Lights out. Night, Renata.\"",
+     "fx": {
+      "sp": 3,
+      "cx": 1,
+      "en": 5
+     }
+    },
+    {
+     "t": "\"Five more minutes.\"",
+     "fx": {
+      "sp": 1,
+      "cx": 1
+     },
+     "r": "\"Liar. Goodnight.\""
+    }
+   ]
+  },
+  {
+   "id": "dalia_t_road",
+   "when": {
+    "flag": "mia_dalia_go"
+   },
+   "text": "Flights booked. Early October. I bought a coat. It's very serious. Thank you.",
+   "opts": [
+    {
+     "t": "\"Send a picture of the coat.\"",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"I'll miss you.\"",
+     "fx": {
+      "sp": 2,
+      "cx": 1
+     },
+     "r": "\"I know. Me too. Ice your wrist.\""
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "dalia_home_ideal",
+    "scene": [
+     {
+      "bg": "gate",
+      "light": "day",
+      "who": [
+       [
+        "dalia",
+        "up"
+       ]
+      ],
+      "wear": {
+       "dalia": "off"
+      },
+      "shot": "Renata Serrano in an airport arrivals hall by day, cream linen shirt, waving both arms toward the camera, a small cooler at the feet.",
+      "say": [
+       [
+        "dalia",
+        "There you are! Walk to me. I want to see how you're walking."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Walk straight to Renata",
+      "tone": "honest",
+      "fx": {
+       "sp": 3,
+       "b": 2,
+       "cx": 1
+      }
+     },
+     {
+      "t": "Limp, as a joke",
+      "tone": "wild",
+      "fx": {
+       "sp": -2,
+       "b": 1,
+       "cx": 1
+      },
+      "r": "Renata does not find it funny. For about four seconds."
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "dalia_home_strange",
+    "scene": [
+     {
+      "bg": "basin",
+      "light": "day",
+      "who": [
+       [
+        "dalia",
+        "flat"
+       ]
+      ],
+      "shot": "Renata Serrano at the treatment table under the grandstand by day, finishing with another racer, nodding toward the camera, polite.",
+      "say": [
+       [
+        "dalia",
+        "Oh. Hi. You're back. I'll be a minute. Take a number."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Take a number. Wait",
+      "tone": "cool",
+      "fx": {
+       "b": 3,
+       "cx": 1
+      }
+     },
+     {
+      "t": "\"I'll come back.\"",
+      "fx": {
+       "sp": -2
+      }
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "dalia_home_doubt",
+    "scene": [
+     {
+      "bg": "basin",
+      "light": "day",
+      "who": [
+       [
+        "dalia",
+        "cold"
+       ]
+      ],
+      "shot": "Renata Serrano standing by the folded treatment table by day, arms crossed, a phone held screen-down in one hand, calm and cold.",
+      "say": [
+       [
+        "dalia",
+        "Someone sent me a picture. I'm not going to guess. Tell me."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "\"It's true. I'll tell you everything.\"",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It's nothing.\"",
+      "fx": {
+       "lie": 1
+      },
+      "r": "Renata nods once. Starts packing the table."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "dalia_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "dalia",
+       "up"
+      ]
+     ],
+     "wear": {
+      "dalia": "morning"
+     },
+     "cap": "Two coffees. Renata, barefoot, testing your shoulder before you're awake."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "dalia_leak_confront",
+    "scene": [
+     {
+      "bg": "basin",
+      "light": "day",
+      "who": [
+       [
+        "dalia",
+        "cold"
+       ]
+      ],
+      "shot": "Renata Serrano folding the treatment table under the grandstand by day, slowly, not looking up, the cooler already packed.",
+      "cap": "Renata is packing the table. It's two in the afternoon. Renata never packs at two."
+     },
+     {
+      "bg": "basin",
+      "light": "day",
+      "who": [
+       [
+        "dalia",
+        "cold"
+       ]
+      ],
+      "shot": "Renata Serrano looking up from the folded table toward the camera by day, steady and very quiet, hands flat on the table top.",
+      "say": [
+       [
+        "dalia",
+        "I heard. I'd rather hear it from you. Breathe. Then tell me."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Renata everything",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It's a rumour.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "basin",
+    "light": "day",
+    "who": [
+     [
+      "dalia",
+      "down"
+     ]
+    ],
+    "shot": "Renata Serrano sitting on the grandstand's lowest step by day, elbows on knees, looking at the green water.",
+    "say": [
+     [
+      "dalia",
+      "Thank you for saying it. That hurt. It's a clean hurt. I'll heal."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "flat"
+      ]
+     ],
+     "shot": "Renata Serrano unfolding the treatment table again by day, a small tired nod toward the camera.",
+     "say": [
+      [
+       "dalia",
+       "Okay. I believe you. Don't make me regret that."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "dalia",
+       "cold"
+      ]
+     ],
+     "shot": "Renata Serrano lifting the folded table under one arm by day, already turning away from the camera.",
+     "say": [
+      [
+       "dalia",
+       "Your pulse just answered for you. Goodbye."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "basin",
+    "light": "day",
+    "who": [
+     [
+      "dalia",
+      "down"
+     ]
+    ],
+    "shot": "Renata Serrano pressing both palms to the eyes by the treatment table by day, then letting the hands fall, a tired breath.",
+    "say": [
+     [
+      "dalia",
+      "One kiss. Adrenaline. I've seen adrenaline do worse. Once. Okay."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "bg": "basin",
+    "shot": "An empty patch of concrete under the graffiti grandstand by day, a single roll of white tape left behind on the ground.",
+    "cap": "Renata takes the table and leaves the tape. You keep it in the toolbox."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "@water",
+   "light": "dim",
+   "who": [
+    [
+     "dalia",
+     "up"
+    ]
+   ],
+   "wear": {
+    "dalia": "off"
+   },
+   "shot": "Renata Serrano at the end of a long wooden dock on a desert lake at dusk, cream linen shirt, hands empty, a wide easy smile.",
+   "say": [
+    [
+     "dalia",
+     "You landed square all week. I watched every one. Come here. Breathe."
+    ]
+   ],
+   "v": [
+    {
+     "when": {
+      "flag": "mia_dalia_stays"
+     },
+     "say": [
+      [
+       "dalia",
+       "I stayed. Best call I ever made. Second best: this. Come here."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mia_dalia_stays"
+   },
+   "x": "Renata runs the Basin's medical room now. The racers queue. You queue too.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Renata said no to the road and yes to Miami. Never once regretted it aloud.",
+     "Your left shoulder hasn't hurt since spring."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_dalia_both"
+   },
+   "x": "Renata on the road ten months, home every August. You're at the gate every August.",
+   "card": {
+    "pic": "ticket",
+    "lines": [
+     "A boarding pass under a coffee mug, every August.",
+     "Renata's team has the cleanest season in years. Renata says nothing about it."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_dalia_night"
+   },
+   "x": "Renata's watch lives on your nightstand now. Neither of you times anything.",
+   "card": {
+    "pic": "tidewatch",
+    "lines": [
+     "Bed by eleven. Renata enforces it. Mostly.",
+     "Two coffees at seven. The shoulder check is free."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_dalia_go"
+   },
+   "x": "Renata is head of performance on a road team in Europe. A postcard: Land square.",
+   "card": {
+    "pic": "postcard",
+    "lines": [
+     "The postcard is a mountain pass. Renata has circled one bend.",
+     "Two words on the back. You know which."
+    ]
+   }
+  },
+  {
+   "x": "Renata still tapes wrists under the grandstand on practice days. Yours first.",
+   "card": {
+    "pic": "basin",
+    "lines": [
+     "Breathe. Again. Renata says it to everyone now.",
+     "Your shoulder sends its regards."
+    ]
+   }
+  }
+ ]
+}

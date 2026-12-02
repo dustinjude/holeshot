@@ -1819,5 +1819,466 @@
   "wear": {
    "usual": "a navy linen suit"
   }
+ },
+ "sunny": {
+  "n": "Sunny",
+  "full": "Sunny Vandeleur",
+  "age": 28,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "avoidant",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "honest"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 5,
+  "role": "a VIP host who runs the rope and the table list at a South Beach club for an owner who owns the list too; guest-hosts the Lowlight's line on Tuesdays; sells access, and is very good at it",
+  "v": "Fast, dry and exact, a door voice: short questions, three-second verdicts. Says Name? as a greeting, a joke and, late, a real question. Calls you plus one, then headliner. The joke is always on the people who buy the tables. Never begs and never asks anyone for anything; says it by seating you first. Hurt: polite, a professional smile, the rope back up.",
+  "know": [
+   "Sunny reads a face in three seconds (shoes, hands, who they keep looking at) and has been doing it since nineteen, first as a coat-check kid on South Beach, then on the rope.",
+   "Every number Sunny ever collected belongs to the club: the contract says the guest list is the owner's property, so on paper Sunny is a list the owner rents back.",
+   "Sunny has saved for six years to open a night under Sunny's own name at the Lowlight in September, and knows the owner will sue for every number on the list the day it opens."
+  ],
+  "cold": "The professional smile, the rope back up, and you are a stranger in the line.",
+  "mood": {
+   "up": "A wide, real grin with the winged liner crinkling, waving someone through.",
+   "flat": "Chin level, three-second eyes, the folio held closed against the chest.",
+   "down": "Heels in one hand, sitting on a step, makeup smudged from the night.",
+   "cold": "One brow up, the polite smile switched on and nothing behind it."
+  },
+  "look": {
+   "w": "American VIP club host with a warm light tan, voluminous honey-blonde waves past the shoulders swept to one side, strong shaped dark-blonde brows, light blue-grey eyes with a dramatic black winged liner and soft smoky shadow, a straight nose, glossy pink lips, bright pink hoop earrings",
+   "m": "American VIP club host with a warm light tan, thick honey-blonde hair swept back in loose waves to the collar, strong dark-blonde brows, light blue-grey eyes, a straight nose, a short trimmed blond beard, small bright pink hoop earrings"
+  },
+  "wear": {
+   "usual": "a tailored black trouser suit over a pale-pink silk shirt, black loafers, a small earpiece, a closed black leather folio",
+   "night": "a pale-pink tailored suit over a plain white tee, white loafers, the pink hoops",
+   "day": "a loose white linen shirt over a pink rash guard, white shorts, big dark sunglasses",
+   "off": "an oversized plain grey sweatshirt, loose black joggers, white sneakers, hair up in a clip",
+   "morning": "the oversized plain grey sweatshirt, hair up in a clip, no makeup"
+  },
+  "ambition": "A night under Sunny's own name at the Lowlight, with a list nobody else owns.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a regular from table one who finally learned Sunny's name and kept saying it"
+  },
+  "refs": [
+   "refs/sunny-face.jpg",
+   "refs/sunny-34.jpg"
+  ],
+  "sched": [
+   [
+    "floodgate",
+    22,
+    29,
+    {
+     "leg": [
+      "L7",
+      "R8"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "window",
+    7,
+    10,
+    {
+     "leg": "home"
+    }
+   ],
+   [
+    "dock",
+    12,
+    17,
+    {
+     "leg": [
+      "L0",
+      "L2",
+      "L4",
+      "L7"
+     ],
+     "dow": [
+      0
+     ]
+    }
+   ],
+   [
+    "floodgate",
+    22,
+    29,
+    {
+     "leg": "home",
+     "dow": [
+      2,
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "tower",
+    21,
+    26,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      3,
+      4
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "vale": 1,
+   "lux": 1,
+   "vos": 1
+  },
+  "treat": [
+   "a colada at the window at the end of Sunny's night",
+   3
+  ],
+  "start": {
+   "b": 0,
+   "t": 20
+  }
+ },
+ "jali": {
+  "n": "Jali",
+  "full": "Jali Ramdeen",
+  "age": 27,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "anxious",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "funny"
+   ],
+   "hate": [
+    "bold"
+   ]
+  },
+  "sp0": 5,
+  "role": "a DJ and producer with a rooftop pool-party residency at The Thirty-Ninth; grew up in North Miami with a Trinidadian family who ran a sound system for weddings; records the world with a handheld recorder and builds tracks out of it",
+  "v": "Warm, slow, funny; talks about sound the way other people talk about food. Night owl: says good morning at sunset. Calls you engine at first, then by name. Says Listen. before anything that matters, and means it literally. Hates a hard sell. Never boasts about a track; plays it and watches your face. Hurt: goes quiet, puts the headphones on.",
+  "know": [
+   "Jali learned to mix at nine, behind the family's sound system at other people's weddings in North Miami, and still carries the first cheap recorder in a jacket pocket.",
+   "Jali's first record was sold at twenty-two for four hundred dollars, name off; it ran in an advert for two years, and Jali still hears it in shops.",
+   "Jali has eleven thousand dollars, a residency that ends when the hotel says so, and has never once owned a track Jali made."
+  ],
+  "cold": "Headphones on, eyes on the decks, a polite nod, nothing else.",
+  "mood": {
+   "up": "A big crooked grin, one hand on the headphones, nodding to a beat nobody else hears.",
+   "flat": "Calm, head tilted, listening hard, the recorder in one hand.",
+   "down": "Headphones on, hood of the jacket up, sitting on a step.",
+   "cold": "Headphones on, eyes on the decks, not looking up."
+  },
+  "look": {
+   "w": "Indo-Trinidadian American DJ with warm light-brown skin, long glossy straight black hair past the shoulders with a small silver clip at one temple, softly arched dark brows, warm brown almond eyes, red lipstick, big black over-ear headphones round the neck",
+   "m": "Indo-Trinidadian American DJ with warm light-brown skin, glossy straight black hair to the jaw tucked behind one ear with a small silver clip, dark brows, warm brown almond eyes, a neat short black beard, big black over-ear headphones round the neck"
+  },
+  "wear": {
+   "usual": "an iridescent pearl-violet bomber jacket over a plain black tee, black jeans, white high-top sneakers, the headphones round the neck",
+   "night": "the iridescent pearl-violet bomber jacket open over a plain white tee, black trousers, the headphones round the neck",
+   "off": "a faded black hoodie, grey track pants, slides, the headphones round the neck",
+   "morning": "a faded black hoodie, the headphones still round the neck"
+  },
+  "ambition": "One record with Jali's own name on it, owned outright, played on a roof Jali chose.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a session drummer who keeps the same hours and never asks for a credit"
+  },
+  "refs": [
+   "refs/jali-face.jpg",
+   "refs/jali-34.jpg"
+  ],
+  "sched": [
+   [
+    "bay7",
+    21,
+    25,
+    {
+     "leg": [
+      "L2"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "bay7",
+    21,
+    25,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      2
+     ]
+    }
+   ],
+   [
+    "basin",
+    12,
+    17,
+    {
+     "leg": [
+      "L0"
+     ],
+     "wd": [
+      5
+     ]
+    }
+   ],
+   [
+    "tower",
+    12,
+    17,
+    {
+     "leg": [
+      "L4"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "tower",
+    17,
+    26,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      1
+     ]
+    }
+   ],
+   [
+    "window",
+    6,
+    10,
+    {
+     "leg": "home",
+     "dow": [
+      0,
+      4
+     ]
+    }
+   ],
+   [
+    "tower",
+    17,
+    26,
+    {
+     "leg": "home",
+     "dow": [
+      0,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "basin",
+    12,
+    17,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "yoyi": 1,
+   "lux": 1,
+   "ronny": 1
+  },
+  "treat": [
+   "a box of doubles from the truck by the river, extra pepper",
+   3
+  ],
+  "start": {
+   "b": 5,
+   "t": 30
+  }
+ },
+ "dalia": {
+  "n": "Renata",
+  "full": "Renata Serrano",
+  "age": 33,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "style": "secure",
+  "dz": "fear",
+  "tones": {
+   "love": [
+    "honest",
+    "cool"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 0,
+  "role": "a sports physiotherapist who runs the recovery room at a beach resort on Key Biscayne and treats racers at the Basin on practice days; Colombian-American, raised in Kendall; left a professional cycling team at twenty-nine",
+  "v": "Calm, warm, plain-spoken; asks a question and waits for the whole answer. Tells you the truth about your body in one sentence and never repeats it. Calls you by your plate number, later by name. Laughs easily and wide. Says Breathe. and Again. Never lectures twice. Hurt: kind, very short, and already packing the table.",
+  "know": [
+   "Renata can tell which shoulder you land on from across a paddock, and has taped wrists for racers who never paid; a resort pays the rent.",
+   "Renata left a professional cycling team at twenty-nine, in the middle of a season, because of what its team doctor was doing to riders and asking Renata to sign; Renata would not sign, and walked.",
+   "A big road team wants Renata as head of performance: ten months a year away from Miami, starting in October, cleaner people this time; Renata wants it and has not said yes."
+  ],
+  "cold": "Kind, brief, and already folding the table.",
+  "mood": {
+   "up": "A wide easy laugh, head back, gold leaf earrings swinging.",
+   "flat": "Calm, attentive, head tilted, one hand resting on a treatment table.",
+   "down": "Sitting on the edge of the table, hands clasped, looking at the floor.",
+   "cold": "Arms folded, the smile gone, already turning to pack."
+  },
+  "look": {
+   "w": "Colombian-American sports physiotherapist with warm tan skin, long dark-brown hair in a deep side part falling past the shoulders, defined dark brows, warm brown eyes, a wide easy smile with white teeth, coral-red lipstick, long gold leaf-shaped drop earrings",
+   "m": "Colombian-American sports physiotherapist with warm tan skin, thick dark-brown hair with a deep side part, defined dark brows, warm brown eyes, a short neat dark beard, a wide easy smile with white teeth, small gold leaf-shaped stud earrings"
+  },
+  "wear": {
+   "usual": "a navy short-sleeved clinic polo with blank panels, navy trousers, white trainers, a roll of white tape on one wrist",
+   "night": "a rust-coloured linen shirt with the sleeves rolled, dark trousers, the gold leaf earrings",
+   "off": "a loose cream linen shirt, olive trousers, leather sandals",
+   "morning": "a loose cream linen shirt, barefoot, hair tied back"
+  },
+  "ambition": "To run a team's whole medical side the clean way, with the authority to say no.",
+  "wait": {
+   "leg": "R7",
+   "sp": 30,
+   "taken": "a swim coach who is in bed by ten and up at four"
+  },
+  "refs": [
+   "refs/dalia-face.jpg",
+   "refs/dalia-34.jpg"
+  ],
+  "sched": [
+   [
+    "basin",
+    7,
+    17,
+    {
+     "leg": [
+      "L2",
+      "L4"
+     ],
+     "wd": [
+      3,
+      4
+     ]
+    }
+   ],
+   [
+    "dock",
+    12,
+    17,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      3
+     ]
+    }
+   ],
+   [
+    "window",
+    17,
+    20,
+    {
+     "leg": [
+      "L7"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    6,
+    12,
+    {
+     "leg": [
+      "R8"
+     ],
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "basin",
+    7,
+    17,
+    {
+     "leg": "home",
+     "dow": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   [
+    "window",
+    6,
+    9,
+    {
+     "leg": "home",
+     "dow": [
+      2,
+      4
+     ]
+    }
+   ]
+  ],
+  "ties": {
+   "rory": 1,
+   "reese": 1,
+   "hap": 1
+  },
+  "treat": [
+   "a cold coconut from the cart by the Basin",
+   3
+  ],
+  "start": {
+   "b": 5,
+   "t": 40
+  }
  }
 }

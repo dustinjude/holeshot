@@ -1,0 +1,2217 @@
+{
+ "greet": {
+  "-1": {
+   "up": [
+    "Oh. You. I'm working. That's all.",
+    "Good set tonight. Not for you, though.",
+    "I'm in a good mood. Don't spend it."
+   ],
+   "flat": [
+    "Headphones are on. That's an answer.",
+    "I heard what you did. On repeat, in my head.",
+    "Not now. Maybe not later either."
+   ],
+   "down": [
+    "I can't do this one tonight.",
+    "Leave it. I'm tired of the sound of it.",
+    "Please just let me pack the decks."
+   ],
+   "cold": [
+    "You sold the engine. I heard it in a lobby.",
+    "I don't owe you a conversation.",
+    "Walk on. The track's not yours anymore."
+   ]
+  },
+  "0": {
+   "up": [
+    "Hey, engine! You sound better than you look. Kidding.",
+    "Oh, it's the second buoy. Hi.",
+    {
+     "x": "Shh. Listen. That's your ski, two laps ago. Isn't it pretty?",
+     "at": "basin"
+    }
+   ],
+   "flat": [
+    "Listen. No, really. Hear that? Somebody's pump is going.",
+    "Hi. I'm recording. Talk quietly or talk interesting.",
+    "Good morning. It's sunset, I know. Good morning."
+   ],
+   "down": [
+    "Long night. My ears are ringing. Say it slow.",
+    "Hey. Sorry. I've had a crowd in my head all day.",
+    "Hi. I'm only half here."
+   ],
+   "cold": [
+    "If you want a shout-out, the answer's no.",
+    "I don't take requests. Especially not that one.",
+    "You've got the look of someone selling something."
+   ]
+  },
+  "1": {
+   "up": [
+    "Engine! Come here. I made your pump sound like a choir.",
+    "There you are. Your ski's in my head all week.",
+    {
+     "x": "Up all night, so this is basically my bedtime story. Hi.",
+     "at": "window"
+    }
+   ],
+   "flat": [
+    "Hey. Listen to this. Then tell me honestly.",
+    "You again. Good. I need ears that don't flatter me.",
+    {
+     "x": "The roof's quiet till eight. Sit on the decks with me.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "The hotel moved my set again. Talk about anything else.",
+    "Bad night. The crowd wanted the same song four times.",
+    "Hi. I'm sulking. It'll pass."
+   ],
+   "cold": [
+    "I'm cross with you. I'll get over it. Not yet.",
+    "Something you said keeps looping. Not in a good way.",
+    "Give me a minute before you talk."
+   ]
+  },
+  "2": {
+   "up": [
+    "You! Listen. I fixed the drop. I fixed it at four a.m.",
+    "Hey, you. Breakfast? It's eight at night. Breakfast.",
+    "There's my favourite noise.",
+    {
+     "x": "You came to the roof. Stand by the decks. Best sound up here.",
+     "at": "tower"
+    }
+   ],
+   "flat": [
+    "Hey. Sit. I'll play you something nobody's heard.",
+    "You. Good. I needed a face that isn't dancing.",
+    "Listen. The bay's doing that hum again.",
+    {
+     "x": "Your bay at night has a better echo than any studio I've paid for.",
+     "at": "bay7"
+    }
+   ],
+   "down": [
+    "Don't fix it. Just stay till the song ends.",
+    "I'm tired. Talk to me like it's four a.m.",
+    "Hi. Headphones off for you. Only you."
+   ],
+   "cold": [
+    "We're okay. I'm just loud inside right now.",
+    "I'm annoyed. Ask me why. Then listen.",
+    "Say it straight. I'll hear the rest anyway."
+   ]
+  },
+  "3": {
+   "up": [
+    "There you are. The best sound I know is you walking in.",
+    "Hey, engine. Hey, you. Same thing, really.",
+    "You! I wrote eight bars about your laugh. Don't ask.",
+    "Morning. Sunset. Whatever. Hi, you.",
+    {
+     "x": "Doubles and colada at dawn. Our hour. Sit.",
+     "at": "window"
+    }
+   ],
+   "flat": [
+    "Hey. Come here. Listen with me.",
+    "Sit close. The roof's too loud for anything but close.",
+    "You look tired. Good tired?",
+    "I kept the good headphones for you.",
+    {
+     "x": "The decks are packed. I'm all yours till the sun comes up.",
+     "at": "tower"
+    }
+   ],
+   "down": [
+    "Hold the other ear. I don't want to hear this alone.",
+    "Bad day. Play me anything but my own stuff.",
+    "Stay. Just the hum of the bay. That's enough."
+   ],
+   "cold": [
+    "I like you and I'm furious. Both songs at once.",
+    "Talk. I'm listening even with the headphones on.",
+    "Don't make it pretty. Make it true."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "jali_c_sound",
+   "ask": "Ask what Jali hears at the Basin",
+   "st": 0,
+   "line": "Thirty pumps. Every one has a voice. Yours sounds like it's arguing with the water.",
+   "opts": [
+    {
+     "t": "\"Is it winning?\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4,
+      "b": 2
+     },
+     "r": "\"Two laps in three. The third, the water wins. Like a chorus.\""
+    },
+    {
+     "t": "\"Teach me to hear it.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "t": 2
+     },
+     "r": "Ten minutes, eyes shut on the grandstand. You hear a bad bearing. Jali cheers."
+    }
+   ]
+  },
+  {
+   "id": "jali_c_family",
+   "ask": "Ask where Jali learned to mix",
+   "st": 1,
+   "line": "Weddings. My family's sound system, North Miami. Nine years old, under a folding table.",
+   "opts": [
+    {
+     "t": "\"What did nine-year-old you play?\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"The same four love songs, in a different order, every Saturday for ten years.\""
+    },
+    {
+     "t": "\"Do they come to your roof?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 4
+     },
+     "r": "\"They think a hotel roof is showing off. They're right. They came once.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_c_name",
+   "ask": "Ask why Jali never says whose tracks are whose",
+   "st": 2,
+   "line": "Because I've never owned one. I sold the first at twenty-two. Four hundred, name off.",
+   "opts": [
+    {
+     "t": "\"Where is it now?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "\"In a shoe shop on Brickell. Every time. I buy socks and listen.\""
+    },
+    {
+     "t": "\"Next one's yours.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": -3,
+      "b": 2
+     },
+     "r": "\"Easy to say from the outside.\" Jali smiles anyway."
+    }
+   ]
+  },
+  {
+   "id": "jali_c_hours",
+   "ask": "Ask when Jali sleeps",
+   "st": 1,
+   "line": "Seven to two. In the day. Blackout curtains. My plants think I'm a vampire.",
+   "opts": [
+    {
+     "t": "\"I'm up at six for practice.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4
+     },
+     "r": "\"So we'd overlap at six. I'd be going to bed. Romantic.\""
+    },
+    {
+     "t": "\"Doesn't it get lonely?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3,
+      "sp": 2
+     },
+     "r": "\"The city's loudest at four a.m. You just have to listen.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_c_back",
+   "ask": "Ask Jali to hear you out",
+   "st": -1,
+   "line": "Fine. One song long. Go.",
+   "opts": [
+    {
+     "t": "Say sorry and mean it, the whole song",
+     "tone": "honest",
+     "fx": {
+      "t": 8,
+      "b": 2
+     },
+     "r": "The song ends. Jali lets the next one start. That's a yes, sort of."
+    },
+    {
+     "t": "\"Never mind.\"",
+     "fx": {
+      "t": 1
+     }
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Mm. Keep talking. Your voice has a nice low end.",
+    "Go on. I'm recording. Kidding. Mostly."
+   ],
+   "flat": [
+    "I'm listening. Properly. Headphones off.",
+    "Say that bit again. Slower."
+   ],
+   "down": [
+    "Thanks. Keep going. I like the sound of you.",
+    "Talk to me about anything. Lawnmowers. Anything."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Okay, that's going in a track.",
+    "That's terrible. I love it. Again."
+   ],
+   "flat": [
+    "Mm. The timing's good. The joke's a demo.",
+    "I'll laugh at the remix."
+   ],
+   "down": [
+    "Save it for when I've slept.",
+    "Almost made me laugh. Almost counts."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "That landed right on the beat.",
+    "Careful. I'll loop that and play it back to you."
+   ],
+   "flat": [
+    "Smooth. Too smooth. Rough it up a bit.",
+    "Mm. Ask me at sunrise. I'm softer at sunrise."
+   ],
+   "down": [
+    "Not tonight. Hold that thought for me.",
+    "That's sweet. My head's too loud right now."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "You won! I had your engine in my ears the whole last lap.",
+   "First! I'm putting that crowd noise under a drop. Forever."
+  ],
+  "pod": [
+   "Podium! The crowd went up a key when you crossed.",
+   "On the box. Your pump sounded happy. I could tell."
+  ],
+  "pts": [
+   "Points. Solid. The engine sounded tired, not you.",
+   "Middle. Fine. Next one, I want that roar again."
+  ],
+  "back": [
+   "Rough one. It still sounded good from the steps.",
+   "Come up to the roof. No one's dancing to racing tonight."
+  ],
+  "dnf": [
+   "I heard it stop. Are you okay? Say something.",
+   "The engine cut and my stomach went. Talk to me."
+  ],
+  "crash": [
+   "I took the headphones off. I didn't want to hear it. Are you okay?",
+   "I've never run down a grandstand before. I ran. Talk."
+  ],
+  "ahead": {
+   "nico": {
+    "pod": [
+     "Ahead of Nico. {He:nico} revs too much. All bass, no tune."
+    ]
+   },
+   "camille": {
+    "pts": [
+     "Ahead of Camille. That ski's the quietest out there. Not today."
+    ]
+   }
+  },
+  "behind": {
+   "nico": {
+    "pts": [
+     "Nico again. {His:nico} engine's loud. Yours was louder in my head."
+    ]
+   },
+   "camille": {
+    "back": [
+     "Camille glides. You argue with the water. I prefer arguing."
+    ]
+   }
+  },
+  "remote": {
+   "win": [
+    "You won! I played your engine to the whole roof. They danced to it.",
+    "First! I'm screaming in a stairwell. Ignore the echo."
+   ],
+   "pod": [
+    "Podium! I heard it on the stream with my eyes shut. Perfect.",
+    "On the box! I'm adding a cheer sample in your honour."
+   ],
+   "pts": [
+    "Points. Fine. Sleep. Then call me at a strange hour.",
+    "Middle of the pack. Your engine sounded good anyway."
+   ],
+   "back": [
+    "Bad one. I'll play something sad on the roof. In solidarity.",
+    "Next time. Call me. I'm awake. Obviously."
+   ],
+   "dnf": [
+    "I heard the stream go quiet. Text me one word.",
+    "Tell me you're okay. I'm not playing anything till you do."
+   ],
+   "crash": [
+    "I stopped the set. Mid-song. I've never done that. Call me.",
+    "I can't hear anything but my heart. Call me."
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "jali_rec",
+   "leg": "L0",
+   "wd": 5,
+   "slot": "a",
+   "at": "basin",
+   "label": "Someone recording on the grandstand",
+   "title": "The second buoy",
+   "hot": 1,
+   "scene": [
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "shot": "Jali Ramdeen sitting on the graffiti grandstand steps in the afternoon, big headphones on, holding a small handheld recorder out toward the water.",
+     "cap": "Someone on the grandstand is recording practice. Not filming. Recording."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "shot": "Jali Ramdeen pulling one ear of the headphones off on the grandstand steps in the afternoon, grinning down toward the camera, recorder raised.",
+     "say": [
+      [
+       "jali",
+       "You! The one that sounds like it's arguing. Do the second buoy again. Lift off late."
+      ]
+     ]
+    },
+    {
+     "kind": "pov",
+     "bg": "basin",
+     "light": "day",
+     "shot": "Point of view over bare handlebars rounding an orange buoy on flat green water in the afternoon, the graffiti grandstand tilted behind.",
+     "cap": "You lift off late. The pump coughs, catches and screams."
+    },
+    {
+     "bg": "basin",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "shot": "Jali Ramdeen on the grandstand steps in the afternoon with both hands over the headphones, eyes shut, laughing, the recorder in one hand.",
+     "say": [
+      [
+       "jali",
+       "That. That cough before the scream. That's a whole track. I'm Jali."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Want another one?\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4,
+      "b": 3,
+      "xp": {
+       "ride": 5
+      }
+     },
+     "r": "You give Jali six more. Jali keeps the third. \"The third one's honest.\""
+    },
+    {
+     "t": "\"What's it for?\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "\"For me. Nobody's paying. That's how you know it'll be good.\""
+    },
+    {
+     "t": "\"That sound's mine. What's it worth?\"",
+     "tone": "bold",
+     "fx": {
+      "sp": -3,
+      "t": -2
+     },
+     "r": "Jali's smile goes polite. \"Nothing, yet. That's the honest answer.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_night",
+   "leg": "L2",
+   "wd": 3,
+   "slot": "n",
+   "at": "bay7",
+   "label": "Jali at Bay 7, late",
+   "title": "Wrong hours",
+   "hot": 1,
+   "when": {
+    "seen": "jali_rec"
+   },
+   "scene": [
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "shot": "Jali Ramdeen at Bay 7's half-open roll-up door at night, iridescent jacket, a recorder in one hand and a bag of doubles in the other.",
+     "cap": "Eleven at night. Jali calls it early. Jali brought doubles."
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "shot": "Jali Ramdeen crouched beside a ski on its stand in Bay 7 at night, headphones on, holding the recorder close to the engine bay.",
+     "say": [
+      [
+       "jali",
+       "Idle it. Don't rev. I want it breathing. There. Listen to that."
+      ]
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "shot": "Jali Ramdeen sitting on the red toolbox in Bay 7 at night, headphones set beside on the lid, nodding toward them with a shy grin.",
+     "say": [
+      [
+       "jali",
+       "Put those on. It's your engine and the Basin crowd and a steel pan. Be honest."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Call it Second Buoy.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "sp": 4,
+      "flag": "mia_jali_named"
+     },
+     "r": "Jali writes it on a doubles bag. \"Second Buoy. Done. It's real now.\""
+    },
+    {
+     "t": "\"It's good. Is that my engine?\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 4,
+      "b": 2
+     },
+     "r": "\"It's your engine on its best day. You should hear its worst.\""
+    },
+    {
+     "t": "\"Drop the steel pan.\"",
+     "tone": "bold",
+     "fx": {
+      "sp": -2,
+      "t": 2
+     },
+     "r": "\"No.\" Jali keeps the steel pan. Jali was right."
+    }
+   ]
+  },
+  {
+   "id": "jali_drop",
+   "leg": "L4",
+   "wd": 2,
+   "slot": "n",
+   "at": "tower",
+   "label": "Jali's set on the roof",
+   "title": "The drop",
+   "hot": 1,
+   "when": {
+    "seen": "jali_night"
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen behind a pair of decks by the glowing rooftop pool at night, headphones half on, one hand raised, the crowd dark and waiting.",
+     "cap": "Jali's roof. Two hundred people who came for the pool and stayed for the decks."
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen throwing both arms up behind the decks at night, laughing, the rooftop crowd jumping in a blur of light by the pool.",
+     "cap": "The cough, the scream, the steel pan. Second Buoy. The whole roof goes up.",
+     "v": [
+      {
+       "when": {
+        "noflag": "mia_jali_named"
+       },
+       "cap": "The cough, the scream, the steel pan. Your engine. The whole roof goes up."
+      }
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen glancing from the decks toward the rooftop bar at night, where a man in a cream suit raises a glass, unsmiling.",
+     "say": [
+      [
+       "jali",
+       "Cream suit at the bar. Third time this month. That's an agency. That's money."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Dance where Jali can see you",
+     "tone": "funny",
+     "fx": {
+      "sp": 5,
+      "b": 2,
+      "en": -10
+     },
+     "r": "You dance badly by the pool. Jali plays the drop twice. For you, or at you."
+    },
+    {
+     "t": "Stand by the decks till close",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 2
+     },
+     "r": "Jali hands you nothing and talks the whole set. Best seat on the roof."
+    }
+   ]
+  },
+  {
+   "id": "jali_offer",
+   "leg": "L4",
+   "wd": 4,
+   "slot": "a",
+   "at": "tower",
+   "label": "Jali in the tower lobby",
+   "title": "Name off",
+   "hot": 2,
+   "when": {
+    "seen": "jali_drop"
+   },
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "down"
+      ]
+     ],
+     "shot": "Jali Ramdeen on a linen sofa in a glass tower lobby by day, a thick folder of blurred pages on the low table, headphones round the neck.",
+     "cap": "The cream suit's agency sent a folder. Then a car. Then the folder again."
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "shot": "Jali Ramdeen leaning forward on the sofa by day, tapping the closed folder, the bay bright through the glass behind.",
+     "say": [
+      [
+       "jali",
+       "Sixty grand for Second Buoy. Outright. For a luxury tower ad. \"Authentic Miami energy.\""
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "cold"
+      ]
+     ],
+     "shot": "Jali Ramdeen sitting back on the sofa by day, arms folded, a half laugh with no joy in it, looking toward the camera.",
+     "say": [
+      [
+       "jali",
+       "Name off. A house producer gets the credit. A house producer in a different city."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "shot": "Jali Ramdeen close on the sofa by day, the folder open at a page tabbed in yellow, its print blurred, one finger on the tab.",
+     "say": [
+      [
+       "jali",
+       "And they need your release. Your engine, your number. Four grand to you, by Friday."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sign the release. Take the four grand",
+     "tone": "bold",
+     "fx": {
+      "cash": 4000,
+      "t": -8,
+      "flag": "mia_jali_release"
+     },
+     "r": "Jali watches you sign. Says nothing. Puts the headphones on.",
+     "remember": "jali"
+    },
+    {
+     "t": "\"Not unless Jali's name is on it.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 10,
+      "b": 5,
+      "sp": 4,
+      "flag": "mia_jali_backed"
+     },
+     "r": "The agency thanks you for your time. The four grand goes to a different engine.",
+     "remember": "jali"
+    },
+    {
+     "t": "\"It's your track. Your call first.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 5,
+      "b": 2
+     },
+     "r": "\"Mine first. Nobody's ever said that order out loud.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_dawn",
+   "leg": "L4",
+   "wd": 5,
+   "slot": "m",
+   "at": "window",
+   "label": "Jali at the window at dawn",
+   "title": "Breakfast at sunrise",
+   "when": {
+    "seen": "jali_drop"
+   },
+   "scene": [
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen at the coffee window at sunrise in a faded black hoodie, headphones round the neck, two thimble cups of colada on the counter.",
+     "cap": "Valentine's Day, seven a.m. Jali hasn't slept. Jali is ordering breakfast for two."
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen at the domino table in the early morning, eyes half shut, listening to the clack of tiles with a soft smile.",
+     "say": [
+      [
+       "jali",
+       "Listen. Dominoes, a rooster, a bus. Best mix in Miami. Nobody can buy it."
+      ]
+     ]
+    },
+    {
+     "bg": "window",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen close at the domino table in morning light, chin on one fist, looking straight at the camera, serious and shy.",
+     "say": [
+      [
+       "jali",
+       "I keep ending my nights here so they end with you. I'm slow. Is slow okay?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Slow's perfect.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 35
+     },
+     "fx": {
+      "rom": 2,
+      "sp": 6,
+      "b": 4,
+      "flag": "mia_jali_slow"
+     },
+     "r": "Jali grins into the colada and falls asleep on the domino table. Happily."
+    },
+    {
+     "t": "\"Go to bed, Jali.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 4
+     },
+     "r": "\"It's my bedtime and your breakfast. We're a time zone.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_choose",
+   "leg": "L7",
+   "wd": 2,
+   "slot": "n",
+   "at": "bay7",
+   "label": "Jali at Bay 7, the deadline",
+   "title": "Money now",
+   "arc": "dark",
+   "hot": 2,
+   "when": {
+    "seen": "jali_offer"
+   },
+   "scene": [
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "down"
+      ]
+     ],
+     "shot": "Jali Ramdeen sitting on Bay 7's concrete floor at night with the back against the red toolbox, hood up, headphones on, the folder closed beside.",
+     "cap": "The agency's last offer runs out at midnight. Jali came here to wait it out.",
+     "v": [
+      {
+       "when": {
+        "flag": "mia_jali_release"
+       },
+       "cap": "The agency already has your engine. Tonight it wants Jali's name off for good."
+      }
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "shot": "Jali Ramdeen pushing the hood back on Bay 7's floor at night, headphones down round the neck, looking up at the camera.",
+     "say": [
+      [
+       "jali",
+       "Sixty thousand is a real studio and two years of rent. My name is two words."
+      ]
+     ]
+    },
+    {
+     "bg": "bay7",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "down"
+      ]
+     ],
+     "shot": "Jali Ramdeen close on Bay 7's floor at night, turning a cheap old recorder over in both hands, eyes on it, not the camera.",
+     "say": [
+      [
+       "jali",
+       "Tell me I'm stupid to say no. Or tell me I'm stupid to say yes. Just tell me."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Take the money. Make the next one yours.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 2,
+      "t": -4,
+      "flag": "mia_jali_sold"
+     },
+     "r": "Jali signs at 11:58 on your toolbox. Then cries, quietly, at 11:59."
+    },
+    {
+     "t": "\"Keep your name. I'll stake you the gap.\"",
+     "tone": "honest",
+     "cost": 3000,
+     "fx": {
+      "t": 10,
+      "b": 6,
+      "sp": 6,
+      "flag": "mia_jali_kept"
+     },
+     "r": "Three thousand from the roof jar. Jali won't take it twice. Takes it once."
+    },
+    {
+     "t": "\"Keep your name.\"",
+     "tone": "bold",
+     "fx": {
+      "t": 4,
+      "sp": -2,
+      "flag": "mia_jali_kept"
+     },
+     "r": "\"Easy for you.\" Jali keeps it anyway. Midnight passes. Nothing explodes."
+    }
+   ]
+  },
+  {
+   "id": "jali_lights_k",
+   "leg": "R8",
+   "wd": 1,
+   "slot": "n",
+   "at": "tower",
+   "label": "Jali's last set of the season",
+   "title": "Second Buoy",
+   "arc": "gesture",
+   "hot": 2,
+   "var": "jali_lights",
+   "pri": 1,
+   "when": {
+    "flag": "mia_jali_kept"
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen behind the decks on the rooftop at night, the pool glowing, leaning into a microphone with a huge grin, the crowd packed in.",
+     "say": [
+      [
+       "jali",
+       "This is Second Buoy. I'm Jali Ramdeen. I made it. With {mynum}. Out tonight."
+      ]
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen jumping behind the decks at night as the rooftop crowd erupts by the pool, arms up, headphones flying off one ear.",
+     "cap": "The cough, the scream, the steel pan. Two hundred people sing an engine."
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen stepping out from behind the decks at night, the track still playing, walking toward the camera through the crowd.",
+     "say": [
+      [
+       "jali",
+       "It plays itself for four minutes. I timed it. Come here."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Jali in the middle of the drop",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "sp": 6,
+      "b": 4,
+      "mrep": 5
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jali",
+         "up"
+        ]
+       ],
+       "cap": "The track hits the steel pan. Jali laughs into the kiss. Right on the beat."
+      }
+     ]
+    },
+    {
+     "t": "Cheer louder than the roof",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "mrep": 3
+     },
+     "r": "Jali points at you from the decks. Two hundred people turn to look."
+    }
+   ]
+  },
+  {
+   "id": "jali_lights",
+   "leg": "R8",
+   "wd": 1,
+   "slot": "n",
+   "at": "tower",
+   "label": "Jali's last set of the season",
+   "title": "Somebody else's name",
+   "var": "jali_lights",
+   "scene": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "down"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen behind the decks on the rooftop at night, headphones on, eyes shut, the crowd by the pool dancing to someone else's song.",
+     "cap": "The tower's own campaign plays in the lifts. Your engine. Somebody else's name.",
+     "v": [
+      {
+       "when": {
+        "noflag": "mia_jali_sold"
+       },
+       "cap": "Jali's last set of the season. Second Buoy still isn't out anywhere."
+      }
+     ]
+    },
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen lifting one ear of the headphones at the decks at night, a small tired smile toward the camera.",
+     "say": [
+      [
+       "jali",
+       "Sixty thousand bought a studio. The next one's mine. Stay for the set?"
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "noflag": "mia_jali_sold"
+       },
+       "say": [
+        [
+         "jali",
+         "No campaign, no money, no release yet. Just me. Stay for the set?"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Stay till the last song",
+     "tone": "honest",
+     "fx": {
+      "b": 4,
+      "en": -10
+     },
+     "r": "Jali plays the slow one last. Nobody dances to it but Jali."
+    },
+    {
+     "t": "\"Next one. I'll be there.\"",
+     "tone": "honest",
+     "fx": {
+      "t": 3
+     },
+     "r": "\"Bring the engine.\""
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "id": "jali_d_rockpit",
+   "plan": "rockpit",
+   "when": {
+    "leg": [
+     "L2",
+     "L4",
+     "L7"
+    ]
+   },
+   "scene": [
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen sitting on a white limestone edge of a flooded quarry at dawn, hoodie up, mist on the water, recorder held out low.",
+     "cap": "Dawn at the rock pit. Your morning. The very end of Jali's night."
+    },
+    {
+     "kind": "pov",
+     "bg": "rockpit",
+     "light": "day",
+     "shot": "Point of view over bare handlebars idling on glassy green quarry water at dawn, mist lifting, a lone figure on the white rock edge.",
+     "cap": "You idle along the edge. Jali waves the recorder: closer, closer."
+    },
+    {
+     "bg": "rockpit",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen laughing on the rock edge at dawn, hood fallen back, headphones on, eyes closed, one hand flat on the stone.",
+     "say": [
+      [
+       "jali",
+       "Your idle and the birds. I'm going to cry. I won't. I might."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit beside Jali till the sun's up",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "sp": 25
+     },
+     "fx": {
+      "sp": 4,
+      "b": 3
+     },
+     "r": "Jali sleeps forty minutes on the rock. Wakes up holding your sleeve."
+    },
+    {
+     "t": "Do one more lap. Loud",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 5
+      }
+     },
+     "r": "Jali records it half asleep. \"Too loud. Perfect. Again.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_d_fishhouse",
+   "plan": "fishhouse",
+   "when": {
+    "leg": [
+     "L4",
+     "L7",
+     "R8"
+    ]
+   },
+   "limit": "kiss",
+   "scene": [
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "shot": "Jali Ramdeen at an outdoor table by a river yard gate at night, iridescent jacket, a plate of fried fish, freighters lit across the water.",
+     "cap": "Dinner at six. Jali's on the roof at nine. This is lunch, Jali says."
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "shot": "Jali Ramdeen holding the recorder up toward a freighter loading across the river at night, head cocked, listening to the cranes.",
+     "say": [
+      [
+       "jali",
+       "The cranes are in B flat. Every night. Somebody should pay them."
+      ]
+     ]
+    },
+    {
+     "bg": "riveryard",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "shot": "Jali Ramdeen close at the outdoor table at night, chin on one hand, headphones off for once, looking straight across at the camera.",
+     "say": [
+      [
+       "jali",
+       "I've never had dinner with someone at dinnertime. This is very strange. I like it."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Kiss Jali before the roof",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       1,
+       2,
+       3,
+       5
+      ],
+      "sp": 45
+     },
+     "fx": {
+      "sp": 4
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jali",
+         "up"
+        ]
+       ],
+       "cap": "A crane drops a container across the river. Jali says it was on the beat."
+      }
+     ]
+    },
+    {
+     "t": "Walk Jali to the roof",
+     "tone": "sweet",
+     "fx": {
+      "b": 4
+     },
+     "r": "Jali makes you carry the record bag. It's mostly snacks."
+    }
+   ]
+  },
+  {
+   "id": "jali_d_stilts",
+   "plan": "stilts",
+   "when": {
+    "leg": [
+     "L7",
+     "R8"
+    ],
+    "wd": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "limit": "night",
+   "scene": [
+    {
+     "bg": "stilts",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen on the bow of a small boat among old stilt houses at sunset, engines off, glassy pink water, headphones round the neck.",
+     "cap": "Stiltsville, engines off. Jali wanted to record nothing. Nothing turns out to be loud."
+    },
+    {
+     "bg": "stilts",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen holding the recorder out over the side at sunset, grinning, water lapping at a stilt house's pilings close by.",
+     "say": [
+      [
+       "jali",
+       "Water on old wood. Pelicans. Your breathing. Don't stop breathing."
+      ]
+     ]
+    },
+    {
+     "bg": "stilts",
+     "light": "day",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "off"
+     },
+     "shot": "Jali Ramdeen switching the recorder off and setting it face down on the bench at sunset, looking up toward the camera, quiet.",
+     "say": [
+      [
+       "jali",
+       "No set tonight. I took it off. First night off in a year. Take me somewhere."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"Bay 7. It hums at night. You said.\"",
+     "heart": true,
+     "tone": "honest",
+     "need": {
+      "rom": [
+       2,
+       3,
+       5
+      ],
+      "sp": 55,
+      "t": 40,
+      "sober": true
+     },
+     "fx": {
+      "sp": 6,
+      "b": 4,
+      "flag": "mia_jali_night"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "jali",
+         "up"
+        ]
+       ],
+       "cap": "Jali kisses you with the recorder off. First time Jali hasn't kept the sound."
+      },
+      {
+       "kind": "insert",
+       "insert": "headphones",
+       "night": true,
+       "cap": "The headphones on their hook. Nobody's listening to anything else."
+      },
+      {
+       "kind": "black",
+       "cap": "The bay hums. Nobody records it."
+      },
+      {
+       "kind": "morning",
+       "who": [
+        [
+         "jali",
+         "up"
+        ]
+       ],
+       "wear": {
+        "jali": "morning"
+       },
+       "cap": "Three in the afternoon. Two coffees anyway. Jali calls it morning."
+      }
+     ]
+    },
+    {
+     "t": "\"Let's just stay out here.\"",
+     "tone": "sweet",
+     "fx": {
+      "b": 4,
+      "sp": 2
+     },
+     "r": "Till the stars. Jali records eleven minutes of you both saying nothing."
+    }
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "id": "jali_call_a",
+   "leg": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "jali",
+    "st": 0,
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "jali",
+       "What does it sound like there? Hold the phone up. No, longer. Shh."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Hold the phone up to the night",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     },
+     "r": "Two whole minutes. \"Thank you. That's going somewhere.\""
+    },
+    {
+     "t": "\"It sounds like I miss Miami.\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"That's a lyric. Don't tell anyone.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_call_b",
+   "leg": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "jali",
+    "st": 1,
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "jali",
+       "It's four here and I'm wide awake. Perfect timing, for once. Talk."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Talk till Jali falls asleep",
+     "tone": "honest",
+     "fx": {
+      "sp": 3,
+      "b": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Play me what you made this week.\"",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     },
+     "r": "Jali plays it down the phone. It has a cough in it. Yours."
+    }
+   ]
+  },
+  {
+   "id": "jali_call_c",
+   "leg": [
+    "R7",
+    "R9"
+   ],
+   "wd": 7,
+   "slot": "n",
+   "remote": true,
+   "vc": true,
+   "bid": true,
+   "when": {
+    "met": "jali",
+    "st": 1,
+    "raced": true
+   },
+   "scene": [
+    {
+     "kind": "ring",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ]
+    },
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "say": [
+      [
+       "jali",
+       "I played your engine on the roof tonight. Someone asked who you were."
+      ]
+     ],
+     "v": [
+      {
+       "when": {
+        "flag": "mia_jali_kept"
+       },
+       "say": [
+        [
+         "jali",
+         "Second Buoy had more plays this week. My name on it. Every one."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "\"What did you tell them?\"",
+     "tone": "funny",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "\"I said, mine.\""
+    },
+    {
+     "t": "\"Proud of you.\"",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "cx": 1
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "jali_t_file",
+   "when": {
+    "seen": "jali_rec"
+   },
+   "text": "Your third lap. Seventeen seconds. I've listened to it fifty times. Is that weird?",
+   "opts": [
+    {
+     "t": "\"A bit. Keep going.\"",
+     "fx": {
+      "sp": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "jali_t_four",
+   "when": {
+    "seen": "jali_night",
+    "slot": "n"
+   },
+   "bid": true,
+   "text": "4:12 a.m. Can't sleep. The bay's doing that hum. Are you up?",
+   "opts": [
+    {
+     "t": "\"I am now.\"",
+     "fx": {
+      "sp": 3,
+      "cx": 1
+     },
+     "r": "Eleven seconds of voice note: the hum. Nothing else. It's nice."
+    },
+    {
+     "t": "Answer in the morning",
+     "fx": {
+      "b": 1
+     },
+     "r": "\"Morning. I'm going to bed. Hi.\""
+    }
+   ]
+  },
+  {
+   "id": "jali_t_backed",
+   "when": {
+    "flag": "mia_jali_backed"
+   },
+   "text": "The cream suit called you difficult. I've never been so happy to hear a word.",
+   "opts": [
+    {
+     "t": "\"Difficult's my middle name.\"",
+     "fx": {
+      "b": 2,
+      "cx": 1
+     }
+    },
+    {
+     "t": "\"Stay difficult.\"",
+     "fx": {
+      "sp": 2,
+      "cx": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jali_t_release",
+   "when": {
+    "flag": "mia_jali_release"
+   },
+   "text": "Heard your engine in the tower lift today. Somebody else's name on it. Okay.",
+   "opts": [
+    {
+     "t": "\"I'm sorry.\"",
+     "fx": {
+      "t": 3
+     }
+    },
+    {
+     "t": "Leave it on read",
+     "fx": {
+      "t": -2
+     }
+    }
+   ]
+  }
+ ],
+ "home": {
+  "ideal": [
+   {
+    "id": "jali_home_ideal",
+    "scene": [
+     {
+      "bg": "bay7",
+      "light": "day",
+      "who": [
+       [
+        "jali",
+        "up"
+       ]
+      ],
+      "wear": {
+       "jali": "off"
+      },
+      "shot": "Jali Ramdeen asleep sitting up on the red toolbox in Bay 7 in daylight, hoodie up, headphones on, a bag of doubles in the lap.",
+      "cap": "Jali waited up all night at Bay 7. It shows. Doubles, cold, saved for you."
+     }
+    ],
+    "ch": [
+     {
+      "t": "Wake Jali gently",
+      "tone": "honest",
+      "fx": {
+       "sp": 3,
+       "b": 2,
+       "cx": 1
+      }
+     },
+     {
+      "t": "Eat the doubles first",
+      "tone": "funny",
+      "fx": {
+       "b": 3,
+       "cx": 1
+      },
+      "r": "Jali wakes up to the smell. \"Thief. Welcome home.\""
+     }
+    ]
+   }
+  ],
+  "strangers": [
+   {
+    "id": "jali_home_strange",
+    "scene": [
+     {
+      "bg": "basin",
+      "light": "day",
+      "who": [
+       [
+        "jali",
+        "flat"
+       ]
+      ],
+      "shot": "Jali Ramdeen on the grandstand steps by day, headphones on, glancing up toward the camera and lifting one ear, polite.",
+      "say": [
+       [
+        "jali",
+        "Oh. Hi. You sound different. Or I forgot what you sound like."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "\"Listen properly, then.\"",
+      "tone": "funny",
+      "fx": {
+       "b": 3,
+       "cx": 1
+      }
+     },
+     {
+      "t": "\"Been busy.\"",
+      "tone": "cool",
+      "fx": {
+       "sp": -2
+      }
+     }
+    ]
+   }
+  ],
+  "suspicious": [
+   {
+    "id": "jali_home_doubt",
+    "scene": [
+     {
+      "bg": "basin",
+      "light": "day",
+      "who": [
+       [
+        "jali",
+        "cold"
+       ]
+      ],
+      "shot": "Jali Ramdeen standing on the grandstand steps by day with a phone held screen-away from the camera, headphones down, jaw tight.",
+      "say": [
+       [
+        "jali",
+        "Someone sent me this. I keep playing it back. Tell me what I'm hearing."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "\"It's real. All of it. Here.\"",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It's nothing.\"",
+      "fx": {
+       "lie": 1
+      },
+      "r": "Jali puts the headphones back on. Slowly."
+     }
+    ]
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "jali_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "jali",
+       "up"
+      ]
+     ],
+     "wear": {
+      "jali": "morning"
+     },
+     "cap": "Two in the afternoon. Two coffees. Jali says good morning and means it."
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "jali_leak_confront",
+    "scene": [
+     {
+      "bg": "tower",
+      "light": "night",
+      "who": [
+       [
+        "jali",
+        "cold"
+       ]
+      ],
+      "wear": {
+       "jali": "night"
+      },
+      "shot": "Jali Ramdeen stopping the decks on the rooftop at night, one hand flat on the mixer, the crowd by the pool turning in confusion.",
+      "cap": "The music stops. Two hundred people look round. Jali is looking at you."
+     },
+     {
+      "bg": "tower",
+      "light": "night",
+      "who": [
+       [
+        "jali",
+        "cold"
+       ]
+      ],
+      "wear": {
+       "jali": "night"
+      },
+      "shot": "Jali Ramdeen close behind the silent decks at night, headphones round the neck, eyes on the camera, very calm.",
+      "say": [
+       [
+        "jali",
+        "I heard. From three people. I'd like to hear it from the fourth."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Jali everything",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"People talk. It's not true.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "tower",
+    "light": "night",
+    "who": [
+     [
+      "jali",
+      "down"
+     ]
+    ],
+    "wear": {
+     "jali": "night"
+    },
+    "shot": "Jali Ramdeen sitting on the edge of the decks on the roof at night, headphones on, staring at the glowing pool.",
+    "say": [
+     [
+      "jali",
+      "Thank you for saying it. I need a few songs. Don't go far."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "flat"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen starting the music again on the roof at night, a small nod toward the camera, the crowd moving again.",
+     "say": [
+      [
+       "jali",
+       "Okay. I believe you. That's me choosing to."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "bg": "tower",
+     "light": "night",
+     "who": [
+      [
+       "jali",
+       "cold"
+      ]
+     ],
+     "wear": {
+      "jali": "night"
+     },
+     "shot": "Jali Ramdeen pulling the headphones on at the decks at night, turning away from the camera to the crowd.",
+     "say": [
+      [
+       "jali",
+       "I listen for a living. That was out of tune."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "tower",
+    "light": "night",
+    "who": [
+     [
+      "jali",
+      "down"
+     ]
+    ],
+    "wear": {
+     "jali": "night"
+    },
+    "shot": "Jali Ramdeen rubbing both eyes behind the decks at night, the pool light blue on the hands, a tired breath out.",
+    "say": [
+     [
+      "jali",
+      "One kiss, adrenaline. Fine. I've heard that song. Don't play it twice."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "bg": "tower",
+    "light": "night",
+    "shot": "A pair of DJ decks left on by a glowing rooftop pool at night, headphones hung on a mic stand, nobody behind them.",
+    "cap": "The decks keep playing for an hour after Jali leaves. Then they stop."
+   }
+  ]
+ },
+ "dock": [
+  {
+   "bg": "@water",
+   "light": "dim",
+   "who": [
+    [
+     "jali",
+     "up"
+    ]
+   ],
+   "wear": {
+    "jali": "off"
+   },
+   "shot": "Jali Ramdeen at the end of a long wooden dock on a desert lake at dusk, hoodie, headphones round the neck, recorder switched off.",
+   "say": [
+    [
+     "jali",
+     "Listen. Nothing. Just the lake and you. I'm not recording. Come here."
+    ]
+   ],
+   "v": [
+    {
+     "when": {
+      "flag": "mia_jali_slow"
+     },
+     "say": [
+      [
+       "jali",
+       "Slow, I said. Took us a season. Worth it. Come here."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mia_jali_kept"
+   },
+   "x": "Second Buoy came out under Jali's own name. Then a second. A label called. Jali said no.",
+   "card": {
+    "pic": "headphones",
+    "lines": [
+     "Jali owns every second of it. Plays it at weddings in North Miami.",
+     "The cough before the scream is the bit people sing."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_jali_sold"
+   },
+   "x": "Second Buoy sells towers on every bus. Jali bought a studio. The next one has a name.",
+   "card": {
+    "pic": "headphones",
+    "lines": [
+     "Jali's studio has blackout curtains and one photo of a buoy.",
+     "The new record is called Mine. It's quiet. It's good."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": [
+     "mia_jali_slow",
+     "mia_jali_night"
+    ]
+   },
+   "x": "Jali sleeps days at Bay 7 now. You wake up to a new track every morning.",
+   "card": {
+    "pic": "twocoffees",
+    "lines": [
+     "Breakfast at dawn: yours, and Jali's dinner. Every day.",
+     "Chela calls Jali the night shift. Jali loves that."
+    ]
+   }
+  },
+  {
+   "when": {
+    "flag": "mia_jali_release"
+   },
+   "x": "Jali still plays the roof at The Thirty-Ninth. Never that track. Never to you.",
+   "card": {
+    "pic": "tower",
+    "lines": [
+     "A polite wave from the decks when you pass.",
+     "Your engine sells towers now. Nobody knows it's yours."
+    ]
+   }
+  },
+  {
+   "x": "Jali's roof has a new residency. Your engine is still somewhere in the mix.",
+   "card": {
+    "pic": "headphones",
+    "lines": [
+     "A voice note at Christmas: a rooster, dominoes, a bus.",
+     "No words. You know who it's from."
+    ]
+   }
+  }
+ ]
+}
