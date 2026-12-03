@@ -15,7 +15,7 @@ function walk3Open(){
     color:(P[k]&&P[k].col)||getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d"
   }));
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";
-  const light=typeof lightOf==="function"?lightOf({}):"afternoon";
+  const light=typeof slotName==="function"?slotName(S.sl).toLowerCase():(typeof lightOf==="function"?lightOf({}):"afternoon");
   const me=typeof racerSpec==="function"?racerSpec(S.me):null;
   const gNow=typeof leg==="function"?leg():null;
   const raceDay=!!(gNow&&gNow.kind==="race"&&typeof wdNow==="function"&&wdNow()>=5);
@@ -28,8 +28,8 @@ function walk3Open(){
     me,
     people,
     onNear:t=>walk3SyncNear(t),
-    onTalk:id=>{walk3Close(); did1(()=>talkTo(id));},
-    onSki:()=>{walk3Close(); if(typeof createOpen==="function") createOpen(()=>{render();});},
+    onTalk:id=>{walk3Close(true); did1(()=>talkTo(id));},
+    onSki:()=>{walk3Close(true); if(typeof createOpen==="function") createOpen(()=>{render();});},
     onExit:()=>walk3Close()
   });
   if(!ok){
@@ -49,14 +49,14 @@ function walk3Open(){
   host.classList.add("hub");
 }
 
-function walk3Close(){
+function walk3Close(silent){
   if(!HUB_ON) return;
   HUB_ON=false; HUB_NEAR=null; HUB_STK=null;
   try{if(HS&&HS.hub) HS.hub(false);}catch(e){}
   const hv=$("hubv"); if(hv) hv.hidden=true;
   host.classList.remove("hub");
   const knob=$("hub-knob"); if(knob) knob.style.transform="";
-  render();
+  if(!silent) render();
 }
 
 function walk3SyncNear(t){

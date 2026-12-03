@@ -32,7 +32,7 @@ function wToneHint(k){
 function wVoiceLine(k,kind="listen"){
   if(!P[k])return "Good to see you.";
   const p=pp(k),ln=linesOf(k)||{};
-  const norm=list=>arr(list).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
+  const norm=list=>arr(list).filter(x=>typeof x==="string"||(x&&whenOk(k,x.when))).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
   let pool=[];
   if(kind==="greet"){
     const st=stage(k),g=(ln.greet||{})[st]||{};
@@ -40,11 +40,11 @@ function wVoiceLine(k,kind="listen"){
   }
   if(!pool.length){
     const re=(ln.react||{})[kind]||(ln.react||{}).listen||(ln.react||{}).joke||{};
-    pool=[...norm(re[p.mood==="cold"?"down":p.mood]||re.flat),...norm(re.flat)];
+    pool=[...norm(re[p.mood==="cold"?"down":p.mood]||re.flat),...norm(re.flat),...norm(re.up),...norm(re.down)];
   }
   if(!pool.length)return greetOf(k)||"Good timing.";
   const uniq=[...new Set(pool)];
-  const rl=p.rl||(p.rl={}),key="w_"+kind,seen=rl[key]||(rl[key]=[]);
+  const rl=p.rl||(p.rl={}),seen=rl[kind]||(rl[kind]=[]);
   let fresh=uniq.filter(x=>!seen.includes(x));
   if(!fresh.length){const last=seen[0];seen.length=0;fresh=uniq.filter(x=>x!==last);if(!fresh.length)fresh=uniq}
   const line=pick(fresh);
@@ -56,10 +56,12 @@ function wVoiceLine(k,kind="listen"){
 // panel with seamless handoff to Gemini 4 Neon live chat (1 slot total via owe:1).
 function wChoices(k,list,title,whoList,followKs,o={}){
   const remote=!!o.remote;
-  return arr(list).filter(c=>c&&(!c.ok||c.ok(k))).map(c=>[
+  return arr(list).filter(c=>c&&(!c.ok||c.ok(k))&&(!c.heart||HOOK.heartOk(k,c))).map(c=>[
     HOOK.tok(c.t,k)+(c.cost?" · "+$$(c.cost):"")+(c.heart?" ♥":""),
     ()=>{
       if(c.cost)S.cash-=c.cost;
+      if(c.heart)wHeartSpend();
+      if(c.drink)S.drunk=1;
       if(c.tone)HOOK.tone(k,c.tone);
       let br=c;
       if(c.odds){
@@ -68,23 +70,33 @@ function wChoices(k,list,title,whoList,followKs,o={}){
         if(od.b&&p)x+=od.b*p.b;if(od.t&&p)x+=od.t*p.t;
         br=r()<Math.min(.95,x)?c.win||{}:c.lose||{};
       }
-      fxDo(k,br.fx);if(S.over)return;
-      if(br.r)log(br.r);
+      let fx=br.fx;
+      if(fx&&(fx.mem||fx.memk)){
+        fx=Object.assign({},fx);
+        if(typeof fx.mem==="string")fx.mem=HOOK.tok(fx.mem,k);
+        if(fx.memk&&typeof fx.memk==="object"){
+          const mk={};for(const [mkKey,mv] of Object.entries(fx.memk))mk[mkKey]=typeof mv==="string"?HOOK.tok(mv,mkKey):mv;
+          fx.memk=mk;
+        }
+      }
+      fxDo(k,fx);if(S.over)return;
+      const resTxt=br.r?HOOK.tok(br.r,k):"";
+      if(resTxt)log(resTxt);
       const ks=arr(followKs).filter(x=>P[x]);
       const sp=ks[0]||k;
       const rKind=c.heart?"flirt":c.tone==="funny"?"joke":"listen";
-      const spoken=br.say||(P[sp]?wVoiceLine(sp,rKind):"");
+      const spoken=br.say?HOOK.tok(br.say,sp):(P[sp]?wVoiceLine(sp,rKind):"");
       const finCh=[];
       for(const fk of ks.slice(0,2)){
         if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(fk)>0)){
           const label=ks.length>1?"Keep talking with "+P[fk].n:(remote?"Keep chatting on the phone":"Reply in your own words");
-          finCh.push([label,()=>HOOK.talk(fk,{remote,seed:spoken||br.r||"",owe:1})]);
+          finCh.push([label,()=>HOOK.talk(fk,{remote,seed:spoken||resTxt||"",owe:1})]);
         }
       }
       finCh.push([remote?"Hang up":"Go on",()=>afterScene(1)]);
       const pn=remote
-        ?{kind:"phone",who:whoList,say:[[sp,spoken||br.r||"Talk soon."]]}
-        :{bg:S.at,who:whoList,cap:br.r||"",say:spoken?[[sp,spoken]]:[]};
+        ?{kind:"phone",who:whoList,say:[[sp,spoken||resTxt||"Talk soon."]]}
+        :{bg:S.at,who:whoList,cap:resTxt,say:spoken?[[sp,spoken]]:[]};
       cut(title,[pn],finCh,{src:"wf:"+title+":"+sp,k:sp});
     },
     !needOk(c)
@@ -167,18 +179,18 @@ const HANGOUTS=[
    label:k=>"Grab coffee & gossip with "+P[k].n,sub:"1 slot · $8",
    scene:k=>`Two paper cups on a sun-warmed rail in ${CITY0.n||"town"}. ${P[k].n} leans back and watches the street wake up, finally off the clock for twenty minutes.`,
    ch:k=>[
-     {t:"Ask who really runs things in "+(CITY0.n||"this town"),tone:"cool",fx:{cash:-8,b:3,t:3,en:6,xp:{charm:5},mem:"Shared morning coffee and talked local politics"},r:P[k].n+" lowers their voice and gives you the map nobody prints."},
-     {t:"Tell a story from an earlier stop on tour",tone:"funny",fx:{cash:-8,b:4,t:1,en:6,pmood:3,xp:{charm:6},mem:"Laughed over coffee swapping road stories"},r:P[k].n+" laughs hard enough to spill foam on the table."},
-     {t:"Just sit in the sun and catch your breath",tone:"sweet",fx:{cash:-8,b:3,t:3,en:12,pmood:4,mem:"Had a quiet, easy coffee together"},r:"No hustle, no cameras. You both leave lighter."}
-   ]},
+      {t:"Ask who really runs things in "+(CITY0.n||"this town"),tone:"cool",fx:{cash:-8,b:3,t:3,en:6,xp:{charm:5},mem:"Shared morning coffee and talked local politics"},r:P[k].n+" lowers {his:"+k+"} voice and gives you the map nobody prints."},
+      {t:"Tell a story from an earlier stop on tour",tone:"funny",fx:{cash:-8,b:4,t:1,en:6,pmood:3,xp:{charm:6},mem:"Laughed over coffee swapping road stories"},r:P[k].n+" laughs hard enough to spill foam on the table."},
+      {t:"Just sit in the sun and catch your breath",tone:"sweet",fx:{cash:-8,b:3,t:3,en:12,pmood:4,mem:"Had a quiet, easy coffee together"},r:"No hustle, no cameras. You both leave lighter."}
+    ]},
   {id:"h_streetfood",tags:["local","food","music","racer","wrench","tour"],slot:["a","e","n"],
    ok:()=>S.cash>=18,
    label:k=>"Split local street food with "+P[k].n,sub:"1 slot · $18 · Energy",
    scene:k=>`${P[k].n} knows a window two blocks off the tourist strip where the grill never cools down. Smoke, lime, and greaseproof paper on the hood of a parked car.`,
    ch:k=>[
-     {t:"Let "+P[k].n+" order for both of you",tone:"sweet",fx:{cash:-18,b:5,t:2,en:14,pmood:4,mem:"Let them pick the best local food spot"},r:P[k].n+" lights up — nobody ever lets them order without asking what's in it."},
+     {t:"Let "+P[k].n+" order for both of you",tone:"sweet",fx:{cash:-18,b:5,t:2,en:14,pmood:4,mem:"Let {him:"+k+"} pick the best local food spot"},r:P[k].n+" lights up — nobody ever lets {him:"+k+"} order without asking what's in it."},
      {t:"Challenge "+P[k].n+" on the hottest sauce on the counter",tone:"wild",fx:{cash:-18,b:4,en:10,pmood:5,xp:{fit:3,charm:3},mem:"Survived the hottest pepper sauce together"},r:"Eyes watering, laughing on the curb. Instant respect from the cook too."},
-     {t:"Pay the tab and ask about home",tone:"honest",fx:{cash:-18,b:4,t:4,en:12,mem:"Opened up over late street food"},r:"The food opens a door — "+P[k].n+" tells you something they usually keep tucked away."}
+     {t:"Pay the tab and ask about home",tone:"honest",fx:{cash:-18,b:4,t:4,en:12,mem:"Opened up over late street food"},r:"The food opens a door — "+P[k].n+" tells you something {he:"+k+"} usually keeps tucked away."}
    ]},
   {id:"h_freestyle",tags:["music","press","local"],slot:["a","e","n"],
    ok:()=>S.en>=6,
@@ -187,7 +199,7 @@ const HANGOUTS=[
    ch:k=>[
      {t:"Spit something raw off the top",tone:"bold",fx:{b:4,t:2,en:-6,xp:{flow:9},mrep:2,mem:"Freestyled together off a portable speaker"},r:"Two lines land cold and "+P[k].n+" hits rewind on the beat immediately."},
      {t:"Build the rhythm together and hum a hook",tone:"sweet",fx:{b:5,t:3,en:-5,xp:{flow:7,charm:3},mrep:1,mem:"Built a hook together out by the water"},r:"It's rough on a phone mic, but the groove sticks in your head all night."},
-     {t:"Let "+P[k].n+" play their favorite local track",tone:"honest",fx:{b:4,t:4,pmood:5,xp:{flow:4},mem:"Shared favorite tracks on a quiet evening"},r:"You get the whole story behind the song — and a little more of who "+P[k].n+" is."}
+     {t:"Let "+P[k].n+" play {his:"+k+"} favorite local track",tone:"honest",fx:{b:4,t:4,pmood:5,xp:{flow:4},mem:"Shared favorite tracks on a quiet evening"},r:"You get the whole story behind the song — and a little more of who "+P[k].n+" is."}
    ]},
   {id:"h_workout",tags:["racer","water","tour","wrench"],slot:["m","a"],
    ok:()=>S.en>=12,
@@ -223,7 +235,7 @@ const HANGOUTS=[
    label:k=>"Catch the sunset away from everyone with "+P[k].n+" ♥",sub:"1 slot · Romance",heart:true,
    scene:k=>`The sky over ${CITY0.n||"the bay"} goes copper and violet. You find a quiet stretch of seawall with ${P[k].n} where nobody is holding a phone or a clipboard.`,
    ch:k=>[
-     {t:"Tell "+P[k].n+" straight that you've been thinking about them",heart:true,tone:"honest",fx:{b:4,t:3,sp:8,pmood:5,mem:"Watched the sunset together and said what was real"},r:P[k].n+" holds your gaze a beat longer than usual — quiet and completely present."},
+     {t:"Tell "+P[k].n+" straight that you've been thinking about {him:"+k+"}",heart:true,tone:"honest",fx:{b:4,t:3,sp:8,pmood:5,mem:"Watched the sunset together and said what was real"},r:P[k].n+" holds your gaze a beat longer than usual — quiet and completely present."},
      {t:"Dare "+P[k].n+" to skip the paddock dinner and stay out",heart:true,tone:"wild",fx:{b:3,sp:9,pmood:6,xp:{charm:3},mem:"Ditched the crowd at sunset together"},r:"A quick grin, a glance back at the road, and "+P[k].n+" says yes."},
      {t:"Keep it warm and effortless",heart:true,tone:"sweet",fx:{b:5,t:4,sp:6,pmood:5,mem:"Had an easy golden-hour evening together"},r:"Shoulder to shoulder on the warm concrete until the first stars come out."}
    ]},
@@ -233,7 +245,7 @@ const HANGOUTS=[
    scene:k=>`${P[k].n} angles the lens against the water glare. "Thirty seconds, zero script — let people see the real paddock, not the brochure."`,
    ch:k=>[
      {t:"Keep it gritty and real — salt, tools, truth",tone:"honest",fx:{b:4,t:3,fol:550,xp:{charm:5},mem:"Shot a raw dockside clip together"},r:"It feels unpolished in the best way. Followers tick up fast."},
-     {t:"Hype up "+P[k].n+" on camera instead of yourself",tone:"sweet",fx:{b:6,t:4,fol:300,xp:{charm:4},mem:"Put them in the spotlight on camera"},r:P[k].n+" tries to wave you off, smiling the whole time."},
+     {t:"Hype up "+P[k].n+" on camera instead of yourself",tone:"sweet",fx:{b:6,t:4,fol:300,xp:{charm:4},mem:"Put {him:"+k+"} in the spotlight on camera"},r:P[k].n+" tries to wave you off, smiling the whole time."},
      {t:"Call out the whole grid for Sunday",tone:"bold",fx:{b:2,fol:850,spm:2,xp:{flow:4},mem:"Dropped a bold call-out clip together"},r:"Instant noise in the paddock. Everybody's watching your lane now."}
    ]},
   {id:"h_startdrill",tags:["racer","wrench"],slot:["m","a"],
@@ -249,7 +261,7 @@ const HANGOUTS=[
    label:k=>"Learn a trick of the trade from "+P[k].n,sub:"1 slot · Craft & Wrench",
    scene:k=>`${P[k].n} clears a corner of the bench and sets down two clean tools. "Most people rush this part," ${P[k].n} says. "Watch the hands, not the clock."`,
    ch:k=>[
-     {t:"Follow "+P[k].n+"'s technique step by step",tone:"honest",fx:{b:5,t:4,en:-6,xp:{wrench:7,flow:4},wear:-5,mem:"Learned hands-on craft details at their bench"},r:"Slow work turns into real touch. "+P[k].n+" nods, genuinely impressed."},
+     {t:"Follow "+P[k].n+"'s technique step by step",tone:"honest",fx:{b:5,t:4,en:-6,xp:{wrench:7,flow:4},wear:-5,mem:"Learned hands-on craft details at {his:"+k+"} bench"},r:"Slow work turns into real touch. "+P[k].n+" nods, genuinely impressed."},
      {t:"Bring your own twist and compare notes",tone:"bold",fx:{b:4,t:3,en:-6,xp:{wrench:5,charm:4},mem:"Traded craft techniques back and forth"},r:"A friendly argument over two ways to solve the same problem — both sharper after."}
    ]},
   {id:"h_weather",tags:["water","local","press"],slot:["m","a"],
@@ -266,7 +278,7 @@ const HANGOUTS=[
    scene:k=>`A glowing corner counter after the paddock clears out. ${P[k].n} slides a hot plate across the table and lets out a long breath. "Best hour of the day."`,
    ch:k=>[
      {t:"Trade your favorite road disaster stories",tone:"funny",fx:{cash:-14,b:5,t:2,en:14,pmood:5,xp:{charm:4},mem:"Traded road disaster stories over a late-night plate"},r:"By dessert you're both laughing hard enough the cook asks what happened."},
-     {t:"Ask "+P[k].n+" about the life they had before all this",tone:"honest",fx:{cash:-14,b:4,t:5,en:12,pmood:3,mem:"Had a real late-night talk over hot food"},r:"Something honest slips out when the neon buzzes low and the street goes quiet."}
+     {t:"Ask "+P[k].n+" about the life {he:"+k+"} had before all this",tone:"honest",fx:{cash:-14,b:4,t:5,en:12,pmood:3,mem:"Had a real late-night talk over hot food"},r:"Something honest slips out when the neon buzzes low and the street goes quiet."}
    ]},
   {id:"h_playlist",tags:["music","local","press","racer"],slot:["a","e","n"],
    ok:()=>true,
@@ -274,7 +286,7 @@ const HANGOUTS=[
    scene:k=>`${P[k].n} hands you one earbud on a quiet bench overlooking ${placeName(S.at)}. "You can't really know a stop until you hear what people play after midnight here."`,
    ch:k=>[
      {t:"Soak in the track and break down the drums",tone:"honest",fx:{b:5,t:3,pmood:5,xp:{flow:7},mrep:1,mem:"Swapped headphones and local tracks together"},r:"Fresh percussion hits your head immediately — you hum it walking away."},
-     {t:"Play one of your own rough Miami demos back",tone:"bold",fx:{b:4,t:4,pmood:4,xp:{flow:6,charm:4},mrep:2,mem:"Shared a rough Miami demo on shared headphones"},r:P[k].n+" sits straight up at the hook. 'Wait — run that back.'"}
+     {t:"Play one of your own rough Miami demos back",tone:"bold",ok:()=>!!((S.mus&&arr(S.mus.tracks).length)||S.mrep>0),fx:{b:4,t:4,pmood:4,xp:{flow:6,charm:4},mrep:2,mem:"Shared a rough Miami demo on shared headphones"},r:P[k].n+" sits straight up at the hook. 'Wait — run that back.'"}
    ]},
   {id:"h_recovery",tags:["water","craft","local","racer","tour"],slot:["m","a","e"],
    ok:()=>true,
@@ -349,7 +361,7 @@ const GROUPS=[
      const part=ca?a:b,crush=ca?b:a;
      return [
        {t:"Stay locked in on "+P[part].n+" and shut the room out",tone:"honest",
-        fx:{bk:{[part]:4},tk:{[part]:3},jlk:{[part]:-8},spk:{[crush]:-2},memk:{[part]:"Stayed completely locked in on you with others watching",[crush]:"Kept your eyes on "+P[part].n+" instead of looking back"}},
+        fx:{bk:{[part]:4},tk:{[part]:3},jlk:{[part]:-8},spk:{[crush]:-2},memk:{[part]:"Stayed completely locked in on "+P[part].n+" with others watching",[crush]:"Kept your eyes on "+P[part].n+" instead of looking back"}},
         r:P[part].n+" notices immediately and leans a little closer. "+P[crush].n+" looks away with a faint half-smile."},
        {t:"Hold "+P[crush].n+"'s gaze a beat too long",heart:true,tone:"bold",ok:()=>wRomSafe(crush),
         fx:{spk:{[crush]:6},bk:{[crush]:2},jlk:{[part]:8},memk:{[crush]:"Held a charged look across the room while "+P[part].n+" stood right there",[part]:"Caught you looking a beat too long at "+P[crush].n}},
@@ -360,12 +372,12 @@ const GROUPS=[
      ];
    }},
   {id:"g_triangle",pri:10,
-   ok:(a,b)=>wRomSafe(a)&&wRomSafe(b)&&(claimOf(a)||pp(a).sp>=20)&&(claimOf(b)||pp(b).sp>=20),
+   ok:(a,b)=>{const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);return wRomSafe(a)&&wRomSafe(b)&&(clm(a)||pp(a).sp>=20)&&(clm(b)||pp(b).sp>=20)},
    label:(a,b)=>`Caught between ${P[a].n} & ${P[b].n}`,
    scene:(a,b)=>`${P[a].n} and ${P[b].n} are standing three feet apart when you walk up. Both of them look at you at the exact same second, and the air goes noticeably tighter.`,
    ch:(a,b)=>[
-     {t:"Give "+P[a].n+" your full attention",tone:"bold",fx:{bk:{[a]:4,[b]:-1},spk:{[a]:5},jlk:{[b]:6},memk:{[a]:"Chose their side when "+P[b].n+" was right there",[b]:"Focused on "+P[a].n+" in front of them"}},r:P[a].n+" smiles slow. "+P[b].n+" checks their phone like they suddenly have somewhere to be."},
-     {t:"Give "+P[b].n+" your full attention",tone:"bold",fx:{bk:{[b]:4,[a]:-1},spk:{[b]:5},jlk:{[a]:6},memk:{[b]:"Chose their side when "+P[a].n+" was right there",[a]:"Focused on "+P[b].n+" in front of them"}},r:P[b].n+" warms right up while "+P[a].n+" goes quiet."},
+     {t:"Give "+P[a].n+" your full attention",tone:"bold",fx:{bk:{[a]:4,[b]:-1},spk:{[a]:5},jlk:{[b]:6},memk:{[a]:"Chose {his:"+a+"} side when "+P[b].n+" was right there",[b]:"Focused on "+P[a].n+" in front of {him:"+b+"}"}},r:P[a].n+" smiles slow. "+P[b].n+" checks {his:"+b+"} phone like {he:"+b+"} suddenly has somewhere to be."},
+     {t:"Give "+P[b].n+" your full attention",tone:"bold",fx:{bk:{[b]:4,[a]:-1},spk:{[b]:5},jlk:{[a]:6},memk:{[b]:"Chose {his:"+b+"} side when "+P[a].n+" was right there",[a]:"Focused on "+P[b].n+" in front of {him:"+a+"}"}},r:P[b].n+" warms right up while "+P[a].n+" goes quiet."},
      {t:"Play it smooth and pull both into the same joke",tone:"funny",odds:{base:.55,lvl:{charm:.08}},
       win:{fx:{bk:{[a]:3,[b]:3},spk:{[a]:3,[b]:3},xp:{charm:6},memk:{[a]:"Smooth-talked a tense moment with "+P[b].n,[b]:"Kept things charming with "+P[a].n+" around"}},r:"Somehow you disarm both of them. Neither one backs off, though."},
       lose:{fx:{jlk:{[a]:4,[b]:4},pmood:-2,memk:{[a]:"Tried to play both sides with "+P[b].n,[b]:"Noticed you playing both sides with "+P[a].n}},r:"They share one dry look that says they both know exactly what you're doing."}}
@@ -390,9 +402,9 @@ const GROUPS=[
      return [
        {t:"Own it openly in front of "+P[wit].n,tone:"bold",
         fx:hid
-          ?{bk:{[part]:2,[wit]:2},tk:{[part]:-2},spk:{[part]:4},fol:250,memk:{[part]:"Claimed them openly even though they prefer keeping quiet",[wit]:"Confirmed you and "+P[part].n+" are together"}}
-          :{bk:{[part]:5,[wit]:2},tk:{[part]:4},spk:{[part]:4},jlk:{},fol:300,jlall:6,memk:{[part]:"Claimed them proudly in front of "+P[wit].n,[wit]:"Saw you claim "+P[part].n+" openly"}},
-        r:hid?P[part].n+" blinks, caught between a flush and a warning glance, while "+P[wit].n+" grins.":"No hesitation. "+P[part].n+" lights up as "+P[wit].n+" raises a glass to both of you."},
+          ?{bk:{[part]:2,[wit]:2},tk:{[part]:-2},spk:{[part]:4},fol:250,memk:{[part]:"Claimed {him:"+part+"} openly even though {he:"+part+"} prefers keeping quiet",[wit]:"Confirmed you and "+P[part].n+" are together"}}
+          :{bk:{[part]:5,[wit]:2},tk:{[part]:4},spk:{[part]:4},jlk:{},fol:300,jlall:6,memk:{[part]:"Claimed {him:"+part+"} proudly in front of "+P[wit].n,[wit]:"Saw you claim "+P[part].n+" openly"}},
+        r:hid?P[part].n+" blinks, caught between a flush and a warning glance, while "+P[wit].n+" grins.":"No hesitation. "+P[part].n+" lights up as "+P[wit].n+(wDrinkOk(wit)?" raises a glass to both of you.":" nods warmly to both of you.")},
        {t:"Keep it smooth and give nothing away",tone:"cool",
         fx:hid
           ?{bk:{[part]:4},tk:{[part]:5},spk:{[part]:3},memk:{[part]:"Protected your privacy smoothly around "+P[wit].n}}
@@ -423,7 +435,7 @@ const GROUPS=[
         fx:{bk:{[target]:4,[wing]:2},spk:{[target]:6},pmood:4,xp:{charm:5},memk:{[target]:"Turned "+P[wing].n+"'s teasing into real sparks",[wing]:"Handled the setup with "+P[target].n+" like a pro"}},
         r:P[target].n+" fails completely to hide a grin while "+P[wing].n+" backs away laughing."},
        {t:"Turn the teasing right back onto "+P[wing].n,tone:"funny",
-        fx:{bk:{[target]:3,[wing]:4},tk:{[target]:2},pmood:4,xp:{charm:5},memk:{[target]:"Saved them from "+P[wing].n+"'s teasing",[wing]:"Traded sharp banter together"}},
+        fx:{bk:{[target]:3,[wing]:4},tk:{[target]:2},pmood:4,xp:{charm:5},memk:{[target]:"Saved {him:"+target+"} from "+P[wing].n+"'s teasing",[wing]:"Traded sharp banter together"}},
         r:P[target].n+" gives you a grateful look as "+P[wing].n+" throws up both hands."}
      ];
    }},
@@ -434,8 +446,8 @@ const GROUPS=[
      return `${P[r1].n} is dissecting the last moto's water conditions while ${P[o1].n} listens with arms crossed. The second you walk in, ${P[r1].n} flicks a chin your way: "Ask the privateer."`},
    ch:(a,b)=>{const r1=P[a].ri!=null?a:b,o1=r1===a?b:a;return[
      {t:"Talk back and back your own riding",tone:"bold",fx:{respect:{[r1]:4},grudge:{[r1]:3},bk:{[o1]:3},xp:{charm:4},memk:{[r1]:"Stood your ground in front of "+P[o1].n,[o1]:"Held your own trading fire with "+P[r1].n}},r:"The paddock goes half a beat quieter. "+P[r1].n+" actually looks amused."},
-     {t:"Agree with "+P[o1].n+" and read the chop",tone:"honest",fx:{bk:{[o1]:5,[r1]:2},tk:{[o1]:3},respect:{[r1]:3},xp:{ride:4},memk:{[o1]:"Backed their read of the water",[r1]:"Talked real water sense with "+P[o1].n}},r:"Real talk beats ego — even "+P[r1].n+" gives a short nod."},
-     {t:"Laugh it off and buy the table a round",tone:"funny",cost:20,need:{cash:20},fx:{bk:{[a]:3,[b]:3},pmood:4,xp:{charm:5},memk:{[a]:"Defused paddock tension with a round",[b]:"Bought a round when things got sharp"}},r:"Twenty bucks buys a truce — at least until the next starting band."}
+     {t:"Agree with "+P[o1].n+" and read the chop",tone:"honest",fx:{bk:{[o1]:5,[r1]:2},tk:{[o1]:3},respect:{[r1]:3},xp:{ride:4},memk:{[o1]:"Backed {his:"+o1+"} read of the water",[r1]:"Talked real water sense with "+P[o1].n}},r:"Real talk beats ego — even "+P[r1].n+" gives a short nod."},
+     {t:"Laugh it off and buy the table a round",tone:"funny",drink:true,cost:20,need:{cash:20},ok:()=>wDrinkOk(a)&&wDrinkOk(b),fx:{bk:{[a]:3,[b]:3},pmood:4,xp:{charm:5},memk:{[a]:"Defused paddock tension with a round",[b]:"Bought a round when things got sharp"}},r:"Twenty bucks buys a truce — at least until the next starting band."}
    ]}},
   {id:"g_ties",pri:7,
    ok:(a,b)=>!!((P[a].ties&&P[a].ties[b])||(P[b].ties&&P[b].ties[a])),
@@ -443,7 +455,7 @@ const GROUPS=[
    scene:(a,b)=>`${P[a].n} and ${P[b].n} are deep in a half-finished conversation that goes back years. When they spot you, ${P[a].n} waves you into the circle.`,
    ch:(a,b)=>[
      {t:"Listen closely and ask the sharp follow-up",tone:"honest",fx:{bk:{[a]:3,[b]:3},tk:{[a]:3,[b]:3},xp:{charm:5},memk:{[a]:"Hung out together with "+P[b].n,[b]:"Hung out together with "+P[a].n}},r:"Both of them open up a notch. Good company pays off twice."},
-     {t:"Back "+P[a].n+"'s side of the story",tone:"sweet",fx:{bk:{[a]:5,[b]:1},tk:{[a]:3},memk:{[a]:"Had their back in front of "+P[b].n,[b]:"Sided with "+P[a].n+" in a friendly debate"}},r:P[a].n+" grins like they won a trophy. "+P[b].n+" rolls their eyes good-naturedly."},
+     {t:"Back "+P[a].n+"'s side of the story",tone:"sweet",fx:{bk:{[a]:5,[b]:1},tk:{[a]:3},memk:{[a]:"Had {his:"+a+"} back in front of "+P[b].n,[b]:"Sided with "+P[a].n+" in a friendly debate"}},r:P[a].n+" grins like {he:"+a+"} won a trophy. "+P[b].n+" rolls {his:"+b+"} eyes good-naturedly."},
      {t:"Pitch an idea that gets both of them talking",tone:"wild",fx:{bk:{[a]:3,[b]:4},pmood:4,xp:{flow:4,charm:3},memk:{[a]:"Sparked a lively brainstorm with "+P[b].n,[b]:"Sparked a lively brainstorm with "+P[a].n}},r:"Half an hour disappears before anybody checks the clock."}
    ]},
   {id:"g_wager",pri:5,
@@ -727,7 +739,7 @@ const ACT_FLAVOR={
 const ARRIVAL_SOLO=[
   {id:"ar_spot",cap:(k,pl)=>`${P[k].n} spots you stepping into ${pl} and raises a chin your way.`},
   {id:"ar_wave",cap:(k,pl)=>`You barely cross the threshold at ${pl} before ${P[k].n} calls your name from across the room.`},
-  {id:"ar_lean",cap:(k,pl)=>`${P[k].n} leans off the rail at ${pl} as soon as they clock you coming in.`},
+  {id:"ar_lean",cap:(k,pl)=>HOOK.tok(`${P[k].n} leans off the rail at ${pl} as soon as {he:${k}} clocks you coming in.`,k)},
   {id:"ar_catch",cap:(k,pl)=>`${P[k].n} catches your eye in the ${wSlotName()} light at ${pl} and motions you over.`}
 ];
 const ARRIVAL_DUO=[
@@ -774,7 +786,7 @@ function wTryArrival(force=false){
       ch.push(["Answer in your own words",()=>{meet(tense);p.cx=S.dn;HOOK.talk(tense,{seed:say})}]);
     }
     ch.push(["Not right now",()=>{if(typeof jlAdd==="function")jlAdd(tense,4)}]);
-    cut(P[tense].n,[{bg:S.at,who:[[tense,"cold"]],cap:`${P[tense].n} clocks you walking into ${pl}. The smile doesn't quite reach their eyes.`,say:[[tense,say]]}],ch,{src:"wa:tense:"+tense,k:tense});
+    cut(P[tense].n,[{bg:S.at,who:[[tense,"cold"]],cap:HOOK.tok(`${P[tense].n} clocks you walking into ${pl}. The smile doesn't quite reach {his:${tense}} eyes.`,tense),say:[[tense,say]]}],ch,{src:"wa:tense:"+tense,k:tense});
     return true;
   }
   const sparkHit=here.find(k=>wRomSafe(k)&&(pp(k).st>=2||pp(k).sp>=35)&&!arrSeen.includes("rs:"+k));
@@ -787,7 +799,7 @@ function wTryArrival(force=false){
     if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(sparkHit)>0)){
       ch.push(["Answer in your own words",()=>{meet(sparkHit);p.cx=S.dn;HOOK.talk(sparkHit,{seed:say})}]);
     }
-    ch.push(["Hold their gaze and smile",()=>{meet(sparkHit);p.cx=S.dn;fxDo(sparkHit,{sp:3,b:1});log("You catch "+P[sparkHit].n+"'s eye across "+pl+".")}]);
+    ch.push([HOOK.tok("Hold {his:"+sparkHit+"} gaze and smile",sparkHit),()=>{meet(sparkHit);p.cx=S.dn;fxDo(sparkHit,{sp:3,b:1});log("You catch "+P[sparkHit].n+"'s eye across "+pl+".")}]);
     cut(P[sparkHit].n,[{bg:S.at,who:[[sparkHit,"up"]],cap:`${P[sparkHit].n} spots you the second you step into ${pl} and drifts straight out of the crowd toward you.`,say:[[sparkHit,say]]}],ch,{src:"wa:rom:"+sparkHit,k:sparkHit});
     return true;
   }
@@ -836,9 +848,10 @@ function wPickRemote(){
   if(!cand.length)return null;
   const fresh=cand.filter(k=>!rc.includes(k));
   const pool=fresh.length?fresh:cand;
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
   pool.sort((a,b)=>{
-    const sa=(claimOf(a)?30:0)+(P[a].ri!=null?15:0)+pp(a).b;
-    const sb=(claimOf(b)?30:0)+(P[b].ri!=null?15:0)+pp(b).b;
+    const sa=(clm(a)?30:0)+(P[a].ri!=null?15:0)+pp(a).b;
+    const sb=(clm(b)?30:0)+(P[b].ri!=null?15:0)+pp(b).b;
     return sb-sa;
   });
   return pool[0]||null;
@@ -864,7 +877,7 @@ function runRemoteCheckIn(k){
 const GRUDGE_TAUNTS=[
   {id:"gt_dock",cap:(k,pl)=>`${P[k].n} idles a tuned hull beside the dark pilings at ${pl}, water slapping the bow under a single amber lamp.`,
    say:k=>P[k].ri!=null?`"No race director, no cameras. Just you, me, and a thousand feet of black water."`:`"Water's glass after dark. Let's see if that ski actually moves."`},
-  {id:"gt_bet",cap:(k,pl)=>`Down past the quiet end of ${pl}, ${P[k].n} pulls a lanyard onto their wrist and points out past the channel marker.`,
+  {id:"gt_bet",cap:(k,pl)=>HOOK.tok(`Down past the quiet end of ${pl}, ${P[k].n} pulls a lanyard onto {his:${k}} wrist and points out past the channel marker.`,k),
    say:k=>P[k].ri!=null?`"Everybody talks loud in the pits. Put your ski in the water right now."`:`"Two markers out and back, winner takes the bragging rights. You in?"`},
   {id:"gt_lamp",cap:(k,pl)=>`${P[k].n} revs twice at the edge of ${pl} — a low two-stroke bark that makes three locals look up from the rail.`,
    say:()=>`"Still got gas in the tank, or are you saving it all for Sunday?"`}
@@ -877,7 +890,7 @@ function wIsGrudgeRacer(k){
   return tags.includes("racer")||tags.includes("water");
 }
 function wGrudgeOk(){
-  if(!S||S.over||S.en<12)return false;
+  if(!S||S.over||S.impound||S.en<12)return false;
   const sl=slotId(S.sl);if(sl!=="e"&&sl!=="n")return false;
   return wState().grDay!==S.dn;
 }
@@ -909,7 +922,7 @@ function wGrudgeFinish(k,cfg,rep){
   let heatHit=false;
   if(cfg.stake>0&&wCrimeOk()&&r()<cfg.heatChance){
     heatHit=true;
-    S.heat=cl((S.heat||0)+cfg.heat);
+    if(typeof crime==="function")crime(cfg.heat);else S.heat=cl((S.heat||0)+cfg.heat);
   }
   if(won){
     g.w++;g.streak=(g.streak||0)+1;g.last={k,won:1,mode:cfg.mode,stake:cfg.stake,leg:S.leg};
@@ -952,13 +965,15 @@ function wGrudgeFinish(k,cfg,rep){
 function runGrudgeRace(k){
   if(!P[k])return;
   const q=P[k],p=pp(k),ws=wState();
-  meet(k);p.cx=S.dn;
   const tpl=wPickFresh(GRUDGE_TAUNTS,ws.gr||(ws.gr=[]),4);
   const pl=L[S.at]?L[S.at].n:placeName(S.at);
   const canBet=wCrimeOk()&&!shieldK(k,"betting");
+  const curSite=typeof calOf==="function"&&typeof leg==="function"&&leg()?calOf(leg()).site:null;
   const launch=cfg=>{
+    meet(k);p.cx=S.dn;
     if(cfg.stake>0)S.cash-=cfg.stake;
-    const spec={mode:cfg.mode,vs:k,level:cfg.level||1};
+    const spec={mode:cfg.mode,vs:k,level:cfg.level||1,night:true};
+    if(curSite)spec.site=curSite;
     if(cfg.laps)spec.laps=cfg.laps;
     if(cfg.rough)spec.rough=true;
     HOOK.ride(spec,rep=>{
@@ -987,6 +1002,7 @@ const wRelSpot=()=>REL_SPOTS[S&&S.c]||"a quiet stretch away from the paddock";
 
 function wRelDateOk(k){
   if(!S||!P[k]||!wRomSafe(k))return false;
+  const p=pp(k);if(p.st===4||p.st===8)return false;
   if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return false;
   if(!["a","e","n"].includes(slotId(S.sl)))return false;
   const ws=wState(),rd=ws.rdDay||(ws.rdDay={});
@@ -995,7 +1011,6 @@ function wRelDateOk(k){
 function runRelDate(k){
   if(!P[k])return;
   const q=P[k],p=pp(k),ws=wState(),rd=ws.rdDay||(ws.rdDay={});
-  rd[k]=S.dn;meet(k);p.cx=S.dn;
   const spot=wRelSpot(),who=[[k,"up"]],other=wOtherClaim(k);
   const canKiss=HOOK.heartOk(k,{heart:true,limit:"kiss"});
   const canNight=HOOK.heartOk(k,{heart:true,limit:"night"});
@@ -1021,6 +1036,7 @@ function runRelDate(k){
   const ch=raw.map((c,idx)=>[
     c.t+" ♥",
     ()=>{
+      rd[k]=S.dn;meet(k);p.cx=S.dn;
       wHeartSpend();
       if(c.tone)HOOK.tone(k,c.tone);
       const isNight=canNight&&idx===raw.length-1;
@@ -1050,8 +1066,8 @@ function runRelDate(k){
 function wRelDefineStep(k){
   if(!S||!P[k]||!romOk(k))return null;
   if(!HOOK.heartOk(k,{heart:true}))return null;
-  if(typeof limitNow==="function"&&limitNow().noNew)return null;
   const p=pp(k),n=P[k].n;
+  if(typeof limitNow==="function"&&limitNow().noNew&&!p.st)return null;
   if(p.st===1&&p.sp>=30&&p.b>=30)return {next:2,label:"Ask "+n+" to start seeing each other ♥"};
   if(p.st===2&&p.b>=48&&p.t>=38&&p.sp>=42)return {next:3,label:"Make it official with "+n+" ♥"};
   if(p.st===3&&p.b>=72&&p.t>=62&&p.sp>=52)return {next:5,label:"Tell "+n+" you're all in ♥"};
@@ -1060,8 +1076,8 @@ function wRelDefineStep(k){
 function runRelDefine(k){
   const step=wRelDefineStep(k);if(!step||!P[k])return;
   const q=P[k],p=pp(k),who=[[k,"up"]],other=wOtherClaim(k);
-  meet(k);p.cx=S.dn;
   const finish=(newSt,excl,fx,capTxt,sayTxt)=>{
+    meet(k);p.cx=S.dn;
     wHeartSpend();
     if(typeof setSt==="function")setSt(k,newSt);else p.st=newSt;
     if(excl!=null)p.excl=excl?1:0;
@@ -1080,7 +1096,7 @@ function runRelDefine(k){
       ["Tell "+q.n+" you want to really see each other ♥",()=>finish(2,0,{b:5,t:4,sp:6,pmood:5,mem:"Started seeing each other for real"},"You and "+q.n+" stop pretending it's casual.",wVoiceLine(k,"flirt"))],
       ["Keep it light for now",0]
     ];
-    return cut("What Are We? · "+q.n,[{bg:S.at,who,cap:`${q.n} catches the quiet between you and tilts their head. "We've been circling this all week. Say what you want."`}],ch,{src:"wdef:open:"+k,k});
+    return cut("What Are We? · "+q.n,[{bg:S.at,who,cap:HOOK.tok(`${q.n} catches the quiet between you and tilts {his:${k}} head. "We've been circling this all week. Say what you want."`,k)}],ch,{src:"wdef:open:"+k,k});
   }
   if(step.next===3){
     const ch=[
@@ -1106,17 +1122,16 @@ function wRelClearOk(k){
 function runClearAir(k){
   if(!P[k])return;
   const q=P[k],p=pp(k),ws=wState(),ca=ws.caDay||(ws.caDay={});
-  ca[k]=S.dn;meet(k);p.cx=S.dn;
   const onBreak=p.st===8,vol=q.style==="volatile",who=[[k,"cold"]];
   const raw=[
-    {t:"Look "+q.n+" in the eye and reassure them",tone:"honest",
-     fx:p.t>=45?{b:4,t:3,jl:-20,pmood:3,mem:"Cleared the air and reassured them"}:{b:2,jl:-10,mem:"Tried to reassure them while trust was thin"},
-     r:p.t>=45?q.n+" lets out a long breath — the wall comes down a notch.":q.n+" listens without interrupting, though they're still watching your actions."},
-    {t:"Own what you got wrong, no excuses",tone:"sweet",
-     fx:{b:3,t:6,jl:-18,pmood:2,mem:"Owned your mistakes straight to their face"},
+    {t:HOOK.tok("Look "+q.n+" in the eye and reassure {him:"+k+"}",k),tone:"honest",
+     fx:p.t>=45?{b:4,t:3,jl:-20,pmood:3,mem:HOOK.tok("Cleared the air and reassured {him:"+k+"}",k)}:{b:2,jl:-10,mem:HOOK.tok("Tried to reassure {him:"+k+"} while trust was thin",k)},
+     r:HOOK.tok(p.t>=45?q.n+" lets out a long breath — the wall comes down a notch.":q.n+" listens without interrupting, though {he:"+k+"} is still watching your actions.",k)},
+    {t:HOOK.tok("Own what you got wrong, no excuses",k),tone:"sweet",
+     fx:{b:3,t:6,jl:-18,pmood:2,mem:HOOK.tok("Owned your mistakes straight to {his:"+k+"} face",k)},
      r:"No spin, no alibis. "+q.n+" respects that more than a smooth answer."}
   ];
-  if(wRomSafe(k)){
+  if(wRomSafe(k)&&!(typeof limitNow==="function"&&limitNow().restraint)&&HOOK.heartOk(k,{heart:true,limit:"kiss"})){
     raw.push({
       t:"Lean into the tension and turn the argument into heat",heart:true,tone:"bold",
       fx:vol?{b:4,sp:10,jl:-14,pmood:4,mem:"Turned a heated fight straight back into sparks"}:{b:2,sp:5,jl:-6,t:-1,mem:"Tried to kiss away an argument"},
@@ -1126,6 +1141,7 @@ function runClearAir(k){
   const ch=raw.map(c=>[
     c.t+(c.heart?" ♥":""),
     ()=>{
+      ca[k]=S.dn;meet(k);p.cx=S.dn;
       if(c.heart)wHeartSpend();
       if(c.tone)HOOK.tone(k,c.tone);
       fxDo(k,c.fx);
@@ -1179,19 +1195,19 @@ function runSendText(k){
   if(canFlirt){
     ch.push([
       (late?"Send a late-night flirt ♥":"Send a flirty text ♥"),
-      ()=>send("flirt",{b:2,sp:late?5:4,pmood:3,mem:late?"Sent a late-night text that kept them smiling":"Flirted over text between slots"},
+      ()=>send("flirt",{b:2,sp:late?5:4,pmood:3,mem:HOOK.tok(late?"Sent a late-night text that kept {him:"+k+"} smiling":"Flirted over text between slots",k)},
         late?"Still awake? Can't get you out of my head tonight.":"Quick check — are you free later, or do I have to steal you away?",
         "You sent "+q.n+" a flirty text.")
     ]);
   }
   ch.push([
-    "Check in and keep them close",
+    HOOK.tok("Check in and keep {him:"+k+"} close",k),
     ()=>send("care",{b:2,t:2,jl:p.jl>0?-6:0,wo:p.wo>0?-6:0,pmood:2,mem:"Checked in by text without waiting to be asked"},
       "Just wanted to check in. Thinking about you today.",
       "You checked in on "+q.n+" by text.")
   ]);
   ch.push([
-    at&&L[at]?"Ask what's moving at "+L[at].n:"Ping them for paddock news",
+    at&&L[at]?"Ask what's moving at "+L[at].n:HOOK.tok("Ping {him:"+k+"} for paddock news",k),
     ()=>send("ping",{b:2,pmood:2},
       at&&L[at]?"How's the scene over at "+L[at].n+" right now?":"What's the word around town today?",
       "You pinged "+q.n+" by text.")
@@ -1205,7 +1221,7 @@ function wPersonDossier(k){
   const q=P[k],p=pp(k),c=typeof personCard==="function"?personCard(k):{n:q.n,b:Math.round(p.b),t:Math.round(p.t),at:HOOK.where(k),state:"",tell:""};
   const at=c.at,jl=wJlTell(k),hint=wToneHint(k);
   const rows=[];
-  if(q.role)rows.push(`<p class="dos-role">${esc(q.role)}</p>`);
+  if(q.role)rows.push(`<p class="dos-role">${esc(HOOK.tok(q.role,k))}</p>`);
   const badges=[];
   if(c.state)badges.push(`<span class="rtag">${esc(c.state)}${p.excl?" · Exclusive":""}</span>`);
   if(jl)badges.push(`<span class="rtag warn">${esc(jl)}</span>`);

@@ -210,7 +210,7 @@ function tripChoose(g,n,t){
     const tiers=arr(n.lodge).filter(x=>LO[x]);
     if(tiers.length<2){t.lodge=tiers[0]||arr(n.lodge)[0]||"crewmotel";return stepTo("bill")}
     const low=Math.min(...tiers.map(x=>LO[x].night||0));
-    cut("Where do you stay?",[{bg:"teamhotel",who:[],cap:nights+" nights in "+(((PK[n.c]||{}).city||{}).n||n.c)+"."}],
+    cut("Where do you stay?",[{bg:"teamhotel",who:[],cap:nights+" nights in "+townName(n.c)+"."}],
       tiers.map(x=>{const c=(LO[x].night||0)*nights;return [LODGE[x]+" · "+$$(LO[x].night||0)+" a night · "+$$(c),()=>{t.lodge=x;stepTo("bill")},c>S.cash&&(LO[x].night||0)>low]}),{src:"road:lodge"});
   };
   if(n.rental&&!t.fr)return cut("Freight or a rental?",[{bg:"@shop",who:[],cap:"Ship your own ski, or rent one there (turning a touch worse until Wrench 3)."}],
@@ -257,6 +257,7 @@ function gapRun(g,days,then,t){
     // Whole weeks, to the nearest (at least one), so the charge agrees with the gap's words ("Two weeks." for 16 days).
     if(C.living)HOOK.pay(Math.max(1,Math.round(days/7))*C.living,"living");
     const heat=DAY_HOOKS.find(h=>h.name==="heat");if(heat)for(let i=0;i<days;i++)heat.f();
+    if(S.desc&&S.dn+days-S.desc.dn>=((((T&&T.rules)||{}).heat||{}).descDays||7))S.desc=null;
     for(const h of GAP_HOOKS)h(days);
     pq("gap:"+g.id);save()}
   const ks=asks(k=>!S.pp[k].trav);
@@ -279,7 +280,7 @@ async function arrive(g,n,t){
   S.lodge=t.lodge||arr(n.lodge)[0]||"home";S.rental=t.fr==="rental"?1:0;
   if(lateLeg(n))await guestAll();
   S.at=placeOf("stay")||S.at;
-  for(const k of claims())pp(k).cx=S.dn;
+  for(const k of (typeof claimsK==="function"?claimsK():claims()))pp(k).cx=S.dn;
   S.trip=null;BUSY=0;
   if(n.kind==="epi")S.pend=S.pend.filter(e=>e!=="recap");
   else{pq("arrive:"+n.id);if(n.c==="mia"&&g.c!=="mia")pq("home")}
@@ -344,9 +345,9 @@ EV.gap=()=>evFire("gap");
 // Caribbean or far), arriving Thursday evening (wd4, S5). Meeting them at arrivals is a promise for that evening.
 function flyOut(k,v){
   if(!P[k])return null;
-  // Arrivals are Thursday evening: a booking for this leg after that is for the next race leg instead, and with none left
-  // it is refused, so no promise is ever made that is already overdue.
-  const eve=Math.max(0,slotIdx("e")),n4=SL().length,late=x=>now()>(legStart(x)+3)*n4+eve;
+  // Arrivals are Thursday evening: a booking for this leg on or after that slot is for the next race leg instead, and
+  // with none left it is refused, so no promise is ever made that is already overdue or missed.
+  const eve=Math.max(0,slotIdx("e")),n4=SL().length,late=x=>now()>=(legStart(x)+3)*n4+eve;
   let i=v==="now"&&leg()&&leg().kind==="race"&&!late(leg())?S.li:legs().findIndex((x,j)=>j>S.li&&x.kind==="race"&&!late(x));
   const g=legs()[i];
   if(!g){log(P[k].n+" can't fly out: there is no race left to fly to.");return null}
@@ -356,7 +357,7 @@ function flyOut(k,v){
   S.fly[k]={leg:g.id,from,to:legEndDn(g),cls};
   S.prom=S.prom.filter(p=>p.id!=="fly:"+k);
   S.prom.push({id:"fly:"+k,k,at:null,due:from*n4+eve,what:"to meet "+P[k].n+" at arrivals"});
-  log(P[k].n+" flies out to "+(((PK[g.c]||{}).city||{}).n||g.c)+".");
+  log(P[k].n+" flies out to "+townName(g.c)+".");
   return S.fly[k];
 }
 FX.fly=(v,k)=>{flyOut(k,v)};

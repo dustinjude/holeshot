@@ -249,7 +249,7 @@ function confront(i,o){
   const then=(ps,fn)=>()=>{fn();cut(t,arr(ps).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})};
   if(!s){
     // Jealousy with nothing to find: reassurance lands only at trust 50+; below that it reads as lip service.
-    cut(t,scene,[["\"You're the one.\"",()=>jlAdd(o,p.t>=50?-10:5)],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
+    cut(t,scene,[["\"You're the one.\"",()=>{const ok=p.t>=50;jlAdd(o,ok?-10:5);log(ok?t+" lets out a breath and lets it go.":t+" hears you, though it doesn't fully land.");cut(t,[{bg:S.at,who:[[o,ok?"flat":"down"]],cap:ok?HOOK.tok(t+" searches your face for a second, then nods and lets {his:"+o+"} shoulders drop.",o):HOOK.tok(t+" doesn't argue, though {he:"+o+"} still isn't completely convinced.",o),_k:o}],[["Go on",0]],{src:"conf:"+o,k:o})}],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
     return;
   }
   const done=()=>{s.done=1;s.out=1},found=!!s.out,ch=[];
@@ -257,7 +257,7 @@ function confront(i,o){
   ch.push([lab(isL,"Lie"),()=>{
     const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,okd=r()<odds;
     p.lied++;if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
-    if(okd){s.out=0;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
+    if(okd){s.out=0;s.via=null;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
     else then(lk.lie&&lk.lie.fail,()=>{done();outcome(o,found?"worse":"found")})()}]);
   if(s.kind==="love"&&kissOnly(s))ch.push(["Blame the moment",then(lk.blame,()=>{done();outcome(o,"blame")})]);
   ch.push([lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);if(found){done();outcome(o,"found")}else{jlAdd(o,10);bond(o,-5)}})]);

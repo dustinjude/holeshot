@@ -41,13 +41,13 @@ const REAL_WORDS = /\b(vanjae|vaylon|ramgeet|loftin|mclean|macclugage|charrier)\
 const NOCRIME = "No drugs, smuggling or runs exist in this town; if the player raises them, the person does not know of any here.";
 const TOWNS: Record<string, { n: string; x?: string }> = {
   mia: { n: "Miami, Florida" },
-  doh: { n: "Doha, Qatar", x: NOCRIME + " Never give a local a family name." },
+  doh: { n: "Doha, Qatar", x: NOCRIME + " Never give a local a family name. Local restraint applies: no alcohol and no public intimacy or kisses here." },
   pat: { n: "Pattaya, Thailand", x: NOCRIME + " Never mention royalty." },
   cay: { n: "Grand Cayman" },
   dab: { n: "Daytona Beach, Florida" },
   olb: { n: "Olbia, Sardinia" },
   gyr: { n: "Győr, Hungary" },
-  tob: { n: "Lake Toba, Sumatra", x: NOCRIME },
+  tob: { n: "Lake Toba, Sumatra", x: NOCRIME + " Local restraint applies: keep romance discreet here (no overnights)." },
   hav: { n: "Lake Havasu City, Arizona" },
 };
 
@@ -98,6 +98,14 @@ const rivalName = (id: unknown): string => {
   if (tr && Object.hasOwn(tr, k)) return tr[k].n;
   return "";
 };
+const castName = (id: unknown): string => {
+  const k = clip(id, 16).toLowerCase();
+  if (!k || REAL_IDS.has(k)) return "";
+  for (const pack of Object.values(CAST)) {
+    if (pack && Object.hasOwn(pack, k)) return pack[k].n;
+  }
+  return "";
+};
 
 function dedupeMem(raw: unknown): string[] {
   const seen = new Set<string>(), out: string[] = [];
@@ -141,7 +149,7 @@ function buildRaceLine(raw: unknown): string {
     const gr = r.gr as Record<string, unknown>;
     const gw = num(gr.w, 0, 99, 0), gl = num(gr.l, 0, 99, 0);
     if (gw + gl > 0) {
-      const vs = rivalName(gr.vs) || clip(gr.vs, 16);
+      const vs = castName(gr.vs) || clip(gr.vs, 16);
       parts.push(`After-hours grudge record: ${gw}-${gl}${vs ? ` (latest vs ${vs})` : ""}.`);
     }
   }
@@ -215,12 +223,15 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
   const young = !!p.young || (age > 0 && age < 25);
   const romOk = !!p.rom && !young && !shield.includes("romance");
 
-  const stage = num(body.stage, -1, 3), know = num(body.know, 0, 3), state = romOk ? num(body.state, 0, 8) : 0;
+  const stage = num(body.stage, -1, 3);
+  const rawKnow = Number(body.know);
+  const know = rawKnow >= 70 ? 3 : rawKnow >= 50 ? 2 : rawKnow >= 30 ? 1 : num(body.know, 0, 3);
+  const state = romOk ? num(body.state, 0, 8) : 0;
   const mood = MOODS.includes(body.mood) ? body.mood : "flat";
   const remote = body.remote === true || body.remote === 1;
   const mem = dedupeMem(body.mem);
   const hist = (Array.isArray(body.hist) ? body.hist : []).slice(-6).map((h: any) => ({ me: h?.r === "me", t: clip(h?.t, 200) })).filter((h: any) => h.t);
-  const town = TOWNS[c] || TOWNS[clip(body.town, 8)];
+  const town = TOWNS[clip(body.town, 8)] || TOWNS[c];
   const crimeFree = !!town?.x?.includes("No drugs");
   const at = clip(body.at, 12).replace(/[^\w -]/g, "").replace(/_/g, " ");
   let spark = "";

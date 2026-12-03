@@ -185,14 +185,14 @@ function herePeopleHTML(){
       const q=P[k],p=pp(k),hasChat=chatsFor(k).length>0,unmet=!p.met;
       const c=typeof personCard==="function"?personCard(k):null;
       const jl=typeof wJlTell==="function"?wJlTell(k):"";
-      const role=q.role?String(q.role).replace(/\.$/,""):"";
+      const role=q.role?HOOK.tok(String(q.role),k).replace(/\.$/,""):"";
       const tag=jl?`<em class="rtag warn">${esc(jl)}</em>`:(c&&c.state?`<em class="rtag">${esc(c.state)}</em>`:"");
       const meta=hasChat?`<span class="hp-new">New conversation${role?" · "+esc(role):""}</span>`
         :unmet?`<span class="hp-new">New face${role?" · "+esc(role):""}</span>`
         :c&&c.tell?`<span class="hp-tell">${esc(c.tell)}</span>`
         :`<span>${esc(role?role+" · Bond "+Math.round(p.b):"Bond "+Math.round(p.b)+" · Trust "+Math.round(p.t))}</span>`;
       const canChat=!!(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0));
-      const chatBtn=canChat?`<button type="button" class="mini" data-x="${xa(()=>{meet(k);pp(k).cx=S.dn;HOOK.talk(k)})}" aria-label="Live chat with ${esc(q.n)}">Chat</button>`:"";
+      const chatBtn=canChat?`<button type="button" class="mini" data-x="${xa(()=>{meet(k);HOOK.talk(k)})}" aria-label="Live chat with ${esc(q.n)}">Chat</button>`:"";
       return `<div class="hp-card${hasChat||unmet?" fresh":""}" data-here-who="${esc(k)}">${faceStub(k,p.mood,42)}<div class="hp-info"><div class="hp-top"><b>${esc(q.n)}</b>${tag}</div>${meta}</div><div class="hp-btns">${chatBtn}<button type="button" class="mini${hasChat||unmet?" hot":""}" data-who="${esc(k)}" aria-label="Talk to ${esc(q.n)}">Talk</button></div></div>`;
     });
     return `<div class="here-sec" id="here-people"><p class="sec-h">Right here · ${here.length}</p><div class="hp-list">${rows.join("")}</div></div>`;
@@ -245,13 +245,15 @@ function peopleView(){
   const grp={here:[],tour:[],mia:[],away:[]};
   for(const k of ks){const q=P[k];
     if(q.c==="tr"||S.pp[k].trav)grp.tour.push(k);else if(q.c===S.c)grp.here.push(k);else if(q.c==="mia")grp.mia.push(k);else grp.away.push(k)}
-  const score=k=>{const p=pp(k);return (claimOf(k)?40:0)+(p.st>=2?20:0)+(p.sp||0)*.4+p.b};
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
+  const score=k=>{const p=pp(k);return (clm(k)?40:0)+(p.st>=2?20:0)+(p.sp||0)*.4+p.b};
   const names={here:"In "+(CITY0.n||"town"),tour:"On tour",mia:"Miami",away:"Earlier stops"};
   return Object.entries(grp).filter(([,l])=>l.length).map(([g,l])=>`<h2 class="gh">${esc(names[g])}</h2><div class="cards">${l.sort((a,b)=>score(b)-score(a)).map(personRow).join("")}</div>`).join("");
 }
 function personRow(k){
   const c=typeof personCard==="function"?personCard(k):{k,n:P[k].n,b:Math.round(pp(k).b),t:Math.round(pp(k).t),at:HOOK.where(k)},p=pp(k);
-  const at=c.at,clock=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2?(S.dn-p.cx)+"d quiet":"";
+  const clm=typeof claimK==="function"?claimK(k):claimOf(k);
+  const at=c.at,clock=clm&&p.cx>=0&&S.dn-p.cx>=2?(S.dn-p.cx)+"d quiet":"";
   const jl=typeof wJlTell==="function"?wJlTell(k):"";
   const hint=typeof wToneHint==="function"?wToneHint(k):"";
   const tags=[];
@@ -285,12 +287,24 @@ function youView(){
   if(S.debt&&S.debt.boyd>0)h.push(row("Owed to Boyd",$$(S.debt.boyd)));
   h.push(row("Clean money",$$(S.cash)));
   if(S.seen1.bag!=null)h.push(row("Dirty money",$$(S.dirty)));
-  const wash=Object.values(S.wash||{}).reduce((a,v)=>a+(+v||0),0);if(wash)h.push(row("Washing",$$(wash)));
+  const washMap=typeof K6==="function"?K6().wash:S.wash;
+  const washSum=Object.values(washMap||{}).reduce((a,v)=>a+(+v||0),0);if(washSum)h.push(row("Washed",$$(washSum)));
   if(S.credit)h.push(row("On credit",$$(S.credit)));
   if(S.bay7Due)h.push(row("Bay 7 rent owed",$$(S.bay7Due)));
   h.push(`</div><div class="card"><p class="eyebrow">Skills</p>`);
   for(const [s,n] of Object.entries(SKN)){const l=lvl(s);h.push(`<div class="kv"><span>${n}</span><b>${"●".repeat(l)}${"○".repeat(5-l)}</b></div>`)}
   h.push(`</div>`);
+  const tracks=arr(S.mus&&S.mus.tracks);
+  if(tracks.length){
+    const needFol=(typeof RK==="function"&&(RK("music")||{}).release)||2000;
+    const rows=tracks.map((t,i)=>{
+      const lab=t.t||("Track "+(i+1));
+      if(t.rel!=null)return row(lab,"Released");
+      if(typeof release==="function")return `<div class="kv"><span>${esc(lab)} · Unreleased</span><button type="button" class="mini hot" data-x="${xa(()=>{release(i);render()})}"${S.fol<needFol?" disabled":""}>Release</button></div>`;
+      return row(lab,"Demo");
+    }).join("");
+    h.push(`<div class="card"><p class="eyebrow">Music${S.mrep?" · Rep "+Math.round(S.mrep):""}</p>${rows}${tracks.some(t=>t.rel==null)&&S.fol<needFol?`<p class="fine">Need ${needFol.toLocaleString("en-US")} followers to release a track.</p>`:""}</div>`);
+  }
   const sp=Object.keys(S.spon||{}).filter(k=>S.spon[k]);
   if(sp.length)h.push(`<div class="card"><p class="eyebrow">Sponsors</p>${sp.map(k=>row(k.toUpperCase(),"Signed")).join("")}</div>`);
   if(arr(S.cards).length)h.push(`<div class="card"><p class="eyebrow">Cards you hold</p>${arr(S.cards).map(c=>`<p class="li">${esc(String(c).replace(/^[a-z]+_/,"").replace(/_/g," "))}</p>`).join("")}</div>`);

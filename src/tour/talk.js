@@ -112,9 +112,9 @@ function sayRv(k){
 function sayRel(k,p,love){
   const q=P[k],o={};
   if(love){
-    const clm=typeof claimOf==="function"&&claimOf(k);
+    const clm=typeof claimK==="function"?claimK(k):(typeof claimOf==="function"&&claimOf(k));
     if(clm&&p.cx!=null&&p.cx>=0&&S.dn-p.cx>=3)o.days=S.dn-p.cx;
-    const others=typeof claims==="function"?claims().filter(x=>x!==k):[];
+    const others=(typeof claimsK==="function"?claimsK():typeof claims==="function"?claims():[]).filter(x=>x!==k);
     if((clm||(p.jl||0)>=25)&&others.length)o.other=1;
     if((clm||(p.sp||0)>=25)&&others.some(x=>HOOK.inTown(x)))o.tr=1;
     if(p.st===8)o.brk=1;
@@ -132,10 +132,11 @@ function sayBody(k,t,remote){
   const place=(L[S.at]&&L[S.at].n)||S.at||"";
   const seen=new Set(),mem=[];
   for(const m of arr(p.mem)){const s=String(m).slice(0,90),key=s.toLowerCase();if(s&&!seen.has(key)){seen.add(key);mem.push(s);if(mem.length>=4)break}}
+  const kn=p.know>=70?3:p.know>=50?2:p.know>=30?1:cl(p.know|0,0,3);
   const b={c:q.c,who:k,say:t,at:(place.length<=12?place:S.at||"").slice(0,12),hour:hourNow(),day:Math.max(1,S.dn-dnOf((legs()[0]||{}).from||"2026-11-01")+1),
-    mood:p.mood,stage:stage(k),know:p.know|0,bond:Math.round(p.b),trust:Math.round(p.t),wo:Math.round(p.wo||0),
+    mood:p.mood,stage:stage(k),know:kn,bond:Math.round(p.b),trust:Math.round(p.t),wo:Math.round(p.wo||0),
     mem,hist:v.hist.slice(-6).map(h=>({r:h.r,t:h.t.slice(0,200)})),remote};
-  if(q.c==="tr"&&S.c)b.town=S.c;
+  if(S.c&&(q.c==="tr"||S.c!==q.c))b.town=S.c;
   const c=q.cast?castOfK(k):null;if(c)b.cast=c;
   // Romance goes only with someone who can be romanced; for the young and the shielded nothing of it is sent.
   if(love){const tell=typeof sparkTell==="function"?sparkTell(k):"";

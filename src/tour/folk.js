@@ -388,14 +388,15 @@ function runChat(k,c){
 // Listen, joke and flirt: non-repeating deck from the person's react pools for their mood, with optional live follow-up.
 function react(k,kind,fx,tone,heart){
   const p=pp(k),pools=(linesOf(k).react||{})[kind]||{};
-  const norm=list=>arr(list).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
-  const primary=norm(pools[p.mood==="cold"?"down":p.mood]||pools.flat);
-  const all=[...new Set([...primary,...norm(pools.flat)])];
+  const norm=list=>arr(list).filter(x=>typeof x==="string"||(x&&whenOk(k,x.when))).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
+  const moodKey=p.mood==="cold"?"down":p.mood;
+  const primary=norm(pools[moodKey]||pools.flat);
+  const all=[...new Set([...primary,...norm(pools.flat),...norm(pools.up),...norm(pools.down)])];
   const pool=primary.length?primary:all.length?all:["…"];
   const rl=p.rl||(p.rl={}),seen=rl[kind]||(rl[kind]=[]);
   let fresh=pool.filter(x=>!seen.includes(x));
   if(!fresh.length)fresh=all.filter(x=>!seen.includes(x));
-  if(!fresh.length){const last=seen[0];seen.length=0;fresh=pool.filter(x=>x!==last);if(!fresh.length)fresh=pool}
+  if(!fresh.length){const last=seen[0];seen.length=0;fresh=all.filter(x=>x!==last);if(!fresh.length)fresh=pool}
   const line=pick(fresh);
   const idx=seen.indexOf(line);if(idx>=0)seen.splice(idx,1);
   seen.unshift(line);if(seen.length>Math.max(all.length,6))seen.length=Math.max(all.length,6);
@@ -608,7 +609,7 @@ function playDate(k,d,pl){
   p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id);p.cx=S.dn;p.dc=(p.dc||0)+1;
   // A played date is seen like a beat, so seen:"ari_d_colada" reads it.
   markB(d.id);
-  fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2)p.st=2;
+  fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2){if(typeof setSt==="function")setSt(k,2);else p.st=2}
   const ch=choices(k,d.ch,t,()=>afterScene(1));
   cut(t,arr(d.scene).map(pn=>Object.assign({_k:k},pn)),ch.length?ch:[["Walk home",()=>afterScene(1)]],{src:d.id,k});
 }

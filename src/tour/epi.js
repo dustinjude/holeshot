@@ -67,11 +67,11 @@ const FRAMES={
 function verdict(){
   sideFix();
   const f=fin(),tb=tab(),fg=typeof finale==="function"?finale():null,last=(fg&&S.res[fg.id])||{};
-  const champ=!!tb.champ,crown=last.crown==="win"||last.crown===1,pos=tb.pos||null;
+  const champ=!!tb.champ,crown=last.crownw==="win"||(last.crown&&last.crown.you===1)||last.crown==="win"||last.crown===1,pos=tb.pos||null;
   const pinched=flagOn("hav_bag_pinched"),gone=flagOn("tr_gone"),side=S.side||"";
   const free=pinched?"Pinched":gone?"Gone":side==="brito"||side==="kerr"?"Witness":side==="teo"?"Freight":side==="boyd"&&!flagOn("tr_boyd_fell")?"Owned":"Free and clean";
   const broke=typeof ruined==="function"&&ruined(),richAt=(((T&&T.rules)||{}).money||{}).rich||150000;
-  const money=broke?"Ruined":S.cash>=richAt||!!(S.mus&&S.mus.label)||flagOn("tr_northwake")?"Rich":"Getting by";
+  const money=broke?"Ruined":S.cash>=richAt||!!(S.mus&&S.mus.label&&!flagOn("tr_label_recoup"))||!!(S.spon&&S.spon.northwake)?"Rich":"Getting by";
   const love=gone?"":f.love||"";
   const frame=pinched?"Pinched":gone?"Gone":free==="Witness"?"Witness":champ&&free==="Owned"?"Bought and Paid":champ?"Plate One":crown?"Desert Crown":"The Long Way";
   const titles=champ&&crown?"Plate One and the Desert Crown":champ?"Plate One":(crown?"The Desert Crown":"No title")+(pos?", "+ORD(pos)+" on the tour":"");

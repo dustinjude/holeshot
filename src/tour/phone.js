@@ -52,16 +52,17 @@ const li=(a,b,attr="")=>`<div class="pl-r"${attr}><span>${a}</span>${b!=null?`<b
 function appMessages(){
   const h=[];
   if(typeof wCanText==="function"&&typeof runSendText==="function"){
+    const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
     const reach=Object.keys(P).filter(k=>wCanText(k)).sort((a,b)=>{
       const pa=pp(a),pb=pp(b);
-      const oa=claimOf(a)&&pa.cx>=0&&S.dn-pa.cx>=2?60:0,ob=claimOf(b)&&pb.cx>=0&&S.dn-pb.cx>=2?60:0;
-      const sa=oa+(claimOf(a)?35:0)+(pa.st>=2?15:0)+(pa.sp||0)*.5+pa.b;
-      const sb=ob+(claimOf(b)?35:0)+(pb.st>=2?15:0)+(pb.sp||0)*.5+pb.b;
+      const oa=clm(a)&&pa.cx>=0&&S.dn-pa.cx>=2?60:0,ob=clm(b)&&pb.cx>=0&&S.dn-pb.cx>=2?60:0;
+      const sa=oa+(clm(a)?35:0)+(pa.st>=2?15:0)+(pa.sp||0)*.5+pa.b;
+      const sb=ob+(clm(b)?35:0)+(pb.st>=2?15:0)+(pb.sp||0)*.5+pb.b;
       return sb-sa;
     }).slice(0,4);
     if(reach.length){
       const chips=reach.map(k=>{
-        const p=pp(k),due=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2;
+        const p=pp(k),due=clm(k)&&p.cx>=0&&S.dn-p.cx>=2;
         const heart=typeof romOk==="function"&&romOk(k)&&(p.st>=1||(p.sp||0)>=15);
         const sub=due?(S.dn-p.cx)+"d quiet":heart?"Spark ♥":"Text";
         return `<button type="button" class="ph-chip" data-x="${xa(()=>{PHAPP=null;runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
@@ -103,7 +104,21 @@ function appBurner(){
   if(S.dirty>0)h.push(li("The bag",esc($$(S.dirty))));
   if(S.debt&&S.debt.boyd>0)h.push(li("Owed to Boyd",esc($$(S.debt.boyd))));
   if(S.debt&&S.debt.fav)h.push(li("A favour owed","Boyd"));
-  if(S.band)h.push(li("A band is open",esc((S.band.lo||"?")+"–"+(S.band.hi||"?"))));
+  if(S.band&&!S.band.verdict)h.push(li("A band is open",esc((S.band.lo||"?")+"–"+(S.band.hi||"?"))));
+  if(S.dirty>0&&typeof wash==="function"&&typeof K6==="function"&&typeof RK==="function"){
+    const W=(RK("money")||{}).wash||{};
+    const fronts=[
+      ["yoyi","Yoyi's royalties",S.pp.yoyi&&S.pp.yoyi.b>=(W.yoyi&&W.yoyi.bond||50)],
+      ["bay7","Bay 7 invoices",true],
+      ["vos","VOS fund",!!(S.spon&&S.spon.vos)]
+    ];
+    for(const [id,lab,ok] of fronts){
+      const f=W[id];if(!f||!ok)continue;
+      const left=Math.max(0,(W.cap||3000)-(K6().wash[id+"|"+S.leg]||0));
+      const amt=Math.min(S.dirty,left);
+      if(amt>0)h.push(`<div class="pl-r"><span>${esc(lab)} · ${Math.round((1-(f.cut||0))*100)}% clean</span><button type="button" class="mini hot" data-x="${xa(()=>{wash(id,amt);render()})}">Wash ${esc($$(amt))}</button></div>`);
+    }
+  }
   return h.join("")||`<p class="fine">Nothing on it. Keep it that way.</p>`;
 }
 function appLionel(){

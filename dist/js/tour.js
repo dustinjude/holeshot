@@ -947,14 +947,15 @@ function runChat(k,c){
 // Listen, joke and flirt: non-repeating deck from the person's react pools for their mood, with optional live follow-up.
 function react(k,kind,fx,tone,heart){
   const p=pp(k),pools=(linesOf(k).react||{})[kind]||{};
-  const norm=list=>arr(list).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
-  const primary=norm(pools[p.mood==="cold"?"down":p.mood]||pools.flat);
-  const all=[...new Set([...primary,...norm(pools.flat)])];
+  const norm=list=>arr(list).filter(x=>typeof x==="string"||(x&&whenOk(k,x.when))).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
+  const moodKey=p.mood==="cold"?"down":p.mood;
+  const primary=norm(pools[moodKey]||pools.flat);
+  const all=[...new Set([...primary,...norm(pools.flat),...norm(pools.up),...norm(pools.down)])];
   const pool=primary.length?primary:all.length?all:["…"];
   const rl=p.rl||(p.rl={}),seen=rl[kind]||(rl[kind]=[]);
   let fresh=pool.filter(x=>!seen.includes(x));
   if(!fresh.length)fresh=all.filter(x=>!seen.includes(x));
-  if(!fresh.length){const last=seen[0];seen.length=0;fresh=pool.filter(x=>x!==last);if(!fresh.length)fresh=pool}
+  if(!fresh.length){const last=seen[0];seen.length=0;fresh=all.filter(x=>x!==last);if(!fresh.length)fresh=pool}
   const line=pick(fresh);
   const idx=seen.indexOf(line);if(idx>=0)seen.splice(idx,1);
   seen.unshift(line);if(seen.length>Math.max(all.length,6))seen.length=Math.max(all.length,6);
@@ -1167,7 +1168,7 @@ function playDate(k,d,pl){
   p.dv=p.dv.filter(x=>x!==d.id);p.dv.push(d.id);p.cx=S.dn;p.dc=(p.dc||0)+1;
   // A played date is seen like a beat, so seen:"ari_d_colada" reads it.
   markB(d.id);
-  fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2)p.st=2;
+  fxDo(k,Object.assign({sp:first?6:2},d.fx||{}));if(p.st<2){if(typeof setSt==="function")setSt(k,2);else p.st=2}
   const ch=choices(k,d.ch,t,()=>afterScene(1));
   cut(t,arr(d.scene).map(pn=>Object.assign({_k:k},pn)),ch.length?ch:[["Walk home",()=>afterScene(1)]],{src:d.id,k});
 }
@@ -1676,7 +1677,7 @@ function confront(i,o){
   const then=(ps,fn)=>()=>{fn();cut(t,arr(ps).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})};
   if(!s){
     // Jealousy with nothing to find: reassurance lands only at trust 50+; below that it reads as lip service.
-    cut(t,scene,[["\"You're the one.\"",()=>jlAdd(o,p.t>=50?-10:5)],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
+    cut(t,scene,[["\"You're the one.\"",()=>{const ok=p.t>=50;jlAdd(o,ok?-10:5);log(ok?t+" lets out a breath and lets it go.":t+" hears you, though it doesn't fully land.");cut(t,[{bg:S.at,who:[[o,ok?"flat":"down"]],cap:ok?HOOK.tok(t+" searches your face for a second, then nods and lets {his:"+o+"} shoulders drop.",o):HOOK.tok(t+" doesn't argue, though {he:"+o+"} still isn't completely convinced.",o),_k:o}],[["Go on",0]],{src:"conf:"+o,k:o})}],[lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);bond(o,-3)})]],{src:"conf:"+o,k:o});
     return;
   }
   const done=()=>{s.done=1;s.out=1},found=!!s.out,ch=[];
@@ -1684,7 +1685,7 @@ function confront(i,o){
   ch.push([lab(isL,"Lie"),()=>{
     const R=LR(),odds=R.lie[0]+R.lie[1]*lvl("charm")+R.lie[2]*p.t,okd=r()<odds;
     p.lied++;if(p.prom&&/nolies/.test(p.prom.id))p.prom.ok=false;
-    if(okd){s.out=0;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
+    if(okd){s.out=0;s.via=null;s.w=Math.round(s.w*1.5);cut(t,arr(lk.lie&&lk.lie.ok).map(pn=>Object.assign({_k:o},pn)),[["Go on",0]],{src:"conf:"+o,k:o})}
     else then(lk.lie&&lk.lie.fail,()=>{done();outcome(o,found?"worse":"found")})()}]);
   if(s.kind==="love"&&kissOnly(s))ch.push(["Blame the moment",then(lk.blame,()=>{done();outcome(o,"blame")})]);
   ch.push([lab(isW,"Walk out"),then(lk.walk,()=>{extra(isW);if(found){done();outcome(o,"found")}else{jlAdd(o,10);bond(o,-5)}})]);
@@ -2169,7 +2170,7 @@ function tripChoose(g,n,t){
     const tiers=arr(n.lodge).filter(x=>LO[x]);
     if(tiers.length<2){t.lodge=tiers[0]||arr(n.lodge)[0]||"crewmotel";return stepTo("bill")}
     const low=Math.min(...tiers.map(x=>LO[x].night||0));
-    cut("Where do you stay?",[{bg:"teamhotel",who:[],cap:nights+" nights in "+(((PK[n.c]||{}).city||{}).n||n.c)+"."}],
+    cut("Where do you stay?",[{bg:"teamhotel",who:[],cap:nights+" nights in "+townName(n.c)+"."}],
       tiers.map(x=>{const c=(LO[x].night||0)*nights;return [LODGE[x]+" · "+$$(LO[x].night||0)+" a night · "+$$(c),()=>{t.lodge=x;stepTo("bill")},c>S.cash&&(LO[x].night||0)>low]}),{src:"road:lodge"});
   };
   if(n.rental&&!t.fr)return cut("Freight or a rental?",[{bg:"@shop",who:[],cap:"Ship your own ski, or rent one there (turning a touch worse until Wrench 3)."}],
@@ -2216,6 +2217,7 @@ function gapRun(g,days,then,t){
     // Whole weeks, to the nearest (at least one), so the charge agrees with the gap's words ("Two weeks." for 16 days).
     if(C.living)HOOK.pay(Math.max(1,Math.round(days/7))*C.living,"living");
     const heat=DAY_HOOKS.find(h=>h.name==="heat");if(heat)for(let i=0;i<days;i++)heat.f();
+    if(S.desc&&S.dn+days-S.desc.dn>=((((T&&T.rules)||{}).heat||{}).descDays||7))S.desc=null;
     for(const h of GAP_HOOKS)h(days);
     pq("gap:"+g.id);save()}
   const ks=asks(k=>!S.pp[k].trav);
@@ -2238,7 +2240,7 @@ async function arrive(g,n,t){
   S.lodge=t.lodge||arr(n.lodge)[0]||"home";S.rental=t.fr==="rental"?1:0;
   if(lateLeg(n))await guestAll();
   S.at=placeOf("stay")||S.at;
-  for(const k of claims())pp(k).cx=S.dn;
+  for(const k of (typeof claimsK==="function"?claimsK():claims()))pp(k).cx=S.dn;
   S.trip=null;BUSY=0;
   if(n.kind==="epi")S.pend=S.pend.filter(e=>e!=="recap");
   else{pq("arrive:"+n.id);if(n.c==="mia"&&g.c!=="mia")pq("home")}
@@ -2303,9 +2305,9 @@ EV.gap=()=>evFire("gap");
 // Caribbean or far), arriving Thursday evening (wd4, S5). Meeting them at arrivals is a promise for that evening.
 function flyOut(k,v){
   if(!P[k])return null;
-  // Arrivals are Thursday evening: a booking for this leg after that is for the next race leg instead, and with none left
-  // it is refused, so no promise is ever made that is already overdue.
-  const eve=Math.max(0,slotIdx("e")),n4=SL().length,late=x=>now()>(legStart(x)+3)*n4+eve;
+  // Arrivals are Thursday evening: a booking for this leg on or after that slot is for the next race leg instead, and
+  // with none left it is refused, so no promise is ever made that is already overdue or missed.
+  const eve=Math.max(0,slotIdx("e")),n4=SL().length,late=x=>now()>=(legStart(x)+3)*n4+eve;
   let i=v==="now"&&leg()&&leg().kind==="race"&&!late(leg())?S.li:legs().findIndex((x,j)=>j>S.li&&x.kind==="race"&&!late(x));
   const g=legs()[i];
   if(!g){log(P[k].n+" can't fly out: there is no race left to fly to.");return null}
@@ -2315,7 +2317,7 @@ function flyOut(k,v){
   S.fly[k]={leg:g.id,from,to:legEndDn(g),cls};
   S.prom=S.prom.filter(p=>p.id!=="fly:"+k);
   S.prom.push({id:"fly:"+k,k,at:null,due:from*n4+eve,what:"to meet "+P[k].n+" at arrivals"});
-  log(P[k].n+" flies out to "+(((PK[g.c]||{}).city||{}).n||g.c)+".");
+  log(P[k].n+" flies out to "+townName(g.c)+".");
   return S.fly[k];
 }
 FX.fly=(v,k)=>{flyOut(k,v)};
@@ -2498,7 +2500,8 @@ function weekendBook(g,rep){
   tabUp(rep);S.tab.last=p;S.tab.lastBand=band;
   rvWeekend(x);rvWeekDone();
   // Nour's benching lasts one round after it was set (bible 3.8): the engine clears it once that round is raced.
-  if(flagOn("nour_benched")&&rnd()-S.f.nour_benched.r>=1)delete S.f.nour_benched;
+  x.nourBenched=flagOn("nour_benched")&&rnd()-(S.f.nour_benched.r||0)>=1?1:0;
+  if(x.nourBenched)delete S.f.nour_benched;
   const M=RR().mood||{};if(M[band])S.mood=cl(S.mood+M[band]);
   if(FX.adr)FX.adr(4);
   if(!S.clip&&!dns){if(band==="win")FX.clip([5,"The win, from the start pontoon"]);else if(x.holeshot||x.hs1)FX.clip([3,"The holeshot"]);else if(x.mpass)FX.clip([3,"A pass on a rival"])}
@@ -2710,7 +2713,7 @@ function nwOrdersCard(g,done){
 function nwOrdersResolve(g,x){
   if(!x||!x.nwOrder||x.nwResolved)return;
   x.nwResolved=1;
-  const beatCam=arr(x.ahead).includes("camille"),cleanBeat=beatCam&&!arr(x.contact).includes("camille");
+  const beatCam=(arr(x.mahead).length||arr(x.mbehind).length?arr(x.mahead):arr(x.ahead)).includes("camille"),cleanBeat=beatCam&&!arr(x.contact).includes("camille");
   if(x.nwOrder==="obey"){
     if(!beatCam){
       if(P.marisa)fxDo("marisa",{t:8,b:5});
@@ -2774,11 +2777,19 @@ SEAM.hosp=o=>{const sp=Object.keys(S.spon||{});
 // bay7: Bay 7 on a Miami leg's first afternoon: service (wear back to nothing), a part from rules.parts, Rory.
 SEAM.bay7=o=>bay7(o.done);
 function bay7(done){
-  const PT=RR().parts||{},C=RN("costs",{service:[350,900]}),svc=Math.round(arr(C.service)[0]+(arr(C.service)[1]-arr(C.service)[0])*S.wear/100);
+  const PT=RR().parts||{},C=RN("costs",{service:[350,900]});
+  const wMult=Math.max(.5,1+lvl("wrench")*((RR().skills||{}).wrench||-.1));
+  const svc=Math.round((arr(C.service)[0]+(arr(C.service)[1]-arr(C.service)[0])*S.wear/100)*wMult);
+  const hc=typeof K6==="function"?Math.max(0,K6().hcredit||0):0;
   const ch=[["Back to work",()=>done()]];
   if(S.wear>0)ch.push(["Service the ski · "+$$(svc),()=>{FX.cash(-svc);S.wear=0;log("Rory services the ski.");bay7(done)},S.cash<svc]);
-  for(const [id,q] of Object.entries(PT))if(!q.special&&q.price&&!S.parts.includes(id))ch.push([(q.n||id)+" · "+$$(q.price),()=>{FX.cash(-q.price);FX.part(id);log("Fitted: "+(q.n||id)+".");bay7(done)},S.cash<q.price]);
-  modal("Bay 7",`<p class="cap">${esc("The shop under the loft. Wear "+Math.round(S.wear)+". "+(S.parts.length?S.parts.length+" story parts on the ski.":"Nothing extra on the ski."))}</p>`,ch,0,{bg:"bay7",who:P.rory?[["rory","flat"]]:[]});
+  for(const [id,q] of Object.entries(PT))if(!q.special&&q.price&&!S.parts.includes(id)){
+    const use=Math.min(hc,q.price),due=q.price-use;
+    const lab=(q.n||id)+" · "+(use?$$(due)+" ("+$$(use)+" Halyard credit)":$$(q.price));
+    ch.push([lab,()=>{if(use>0&&typeof K6==="function")K6().hcredit=Math.max(0,(K6().hcredit||0)-use);if(due>0)FX.cash(-due);FX.part(id);log("Fitted: "+(q.n||id)+".");bay7(done)},S.cash<due]);
+  }
+  const cap="The shop under the loft. Wear "+Math.round(S.wear)+". "+(S.parts.length?S.parts.length+" story parts on the ski.":"Nothing extra on the ski.")+(hc>0?" Halyard parts credit: "+$$(hc)+".":"");
+  modal("Bay 7",`<p class="cap">${esc(cap)}</p>`,ch,0,{bg:"bay7",who:P.rory?[["rory","flat"]]:[]});
 }
 // pre: race morning's one panel, or the beats due here (ev "pre": sabotage, Brito's pit visit). A pre beat with wd 7 waits
 // for the wd7 morning (open calls §3).
@@ -2790,10 +2801,10 @@ const playList=(bs,done)=>steps(bs.map(b=>nx=>playBeat(b,{done:nx})),done);
 SEAM.pre=o=>{const bs=preBeats(o.wd);if(bs.length)return playList(bs,o.done);
   card("Race morning","Covers off, fuel in, the paddock waking up. "+motoName(o.g,calOf(o.g).crown)+" this afternoon.",[["Go on",o.done]],"pre")};
 // press: the Saturday scrum where no beat hosts it: Nour's caption (or a stand-in's), the rivals', one choice. It reads moto 1.
-SEAM.press=o=>{const g=o.g,x=rec(g),pn=[];
+SEAM.press=o=>{const g=o.g,x=rec(g),cal=calOf(g),m1Name=motoName(g,cal.crown),m2Name=motoName(g,cal.crown+1),pn=[];
   for(const k of seamPeople("scrum")){const t=seamLine(k,"scrum");if(t)pn.push({bg:PITS,who:benched(k)?[]:[[k,pp(k).mood]],cap:t,_k:k})}
-  if(!pn.length)pn.push({bg:PITS,kind:"card",cap:"The press scrum after moto 1."});
-  const m1=x.m1||{};pn.push({bg:PITS,kind:"card",cap:"Moto 1: you "+(m1.out?"did not finish":ORDN(m1.p))+". The cameras want moto 2."});
+  if(!pn.length)pn.push({bg:PITS,kind:"card",cap:"The press scrum after "+m1Name.toLowerCase()+"."});
+  const m1=x.m1||{};pn.push({bg:PITS,kind:"card",cap:m1Name+": you "+(m1.out?"did not finish":ORDN(m1.p))+". The cameras want "+m2Name.toLowerCase()+"."});
   const foe=arr(x.contact)[0]||arr(x.mbehind)[0];
   const ch=[["Keep it about the racing",()=>{FX.spm(1);o.done()}]];
   if(foe)ch.push(["Call out "+rName(foe),()=>{rvCallout(foe);FX.fol(800);o.done()}]);
@@ -2900,16 +2911,18 @@ function paddockMic(g,x,phase,done){
   const hostWho=host?[[host,pp(host).mood]]:[];
   const town=CITY0.n||"town";
   const foes=rivalIds(),foe=arr(x.contact)[0]||(phase==="m1"?arr(x.mbehind)[0]||arr(x.mahead)[0]:arr(x.behind)[0]||arr(x.ahead)[0])||foes[0]||null;
-  const crew=["rory","mateo"].find(k=>P[k]&&S.pp[k]&&S.pp[k].met)||null;
+  const cal=calOf(g),m1Name=motoName(g,cal.crown),m2Name=motoName(g,cal.crown+1);
+  const crew=["rory","mateo"].find(k=>P[k]&&S.pp[k]&&S.pp[k].met&&HOOK.inTown(k))||null;
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
   const close=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&P[k].ri==null&&!P[k].young)
-    .sort((a,b)=>(pp(b).b+(claimOf(b)?40:0))-(pp(a).b+(claimOf(a)?40:0)))[0]||null;
+    .sort((a,b)=>(pp(b).b+(clm(b)?40:0))-(pp(a).b+(clm(a)?40:0)))[0]||null;
   let cap="",ask="";
   if(phase==="m1"){
-    if(m1.out||x.crash){cap="A handheld mic catches you still dripping off the ramp.";ask="\"Rough Moto 1 — can you flip the script in Moto 2?\""}
+    if(m1.out||x.crash){cap="A handheld mic catches you still dripping off the ramp.";ask=`"Rough ${m1Name} — can you flip the script in ${m2Name}?"`}
     else if(arr(x.contact).length){cap="A live stream camera swings in before your helmet is even off.";ask=`"You and ${rName(x.contact[0])} traded paint on the water — message sent?"`}
-    else if(m1.p===1){cap="The paddock mic finds you unzipping your vest after taking Moto 1.";ask="\"You owned that moto — is anybody even close to you today?\""}
-    else if(m1.p&&m1.p<=3){cap="A lens and a mic step into your path right off the dock.";ask="\"Top three in Moto 1 — are you gunning for the top step next?\""}
-    else{cap="A dockside camera tracks you walking back to the trailer.";ask="\"Heavy traffic in Moto 1 — what changes before Moto 2?\""}
+    else if(m1.p===1){cap=`The paddock mic finds you unzipping your vest after taking ${m1Name}.`;ask="\"You owned that moto — is anybody even close to you today?\""}
+    else if(m1.p&&m1.p<=3){cap="A lens and a mic step into your path right off the dock.";ask=`"Top three in ${m1Name} — are you gunning for the top step next?"`}
+    else{cap="A dockside camera tracks you walking back to the trailer.";ask=`"Heavy traffic in ${m1Name} — what changes before ${m2Name}?"`}
   }else{
     if(x.band==="win"){cap="Live mic shoved under your chin while the crowd is still roaring.";ask=`"Winner in ${town} — who needs to hear you right now?"`}
     else if(x.band==="pod"){cap="The post-race camera locks onto you stepping down from the ramp.";ask=`"Podium in ${town} — what's your message heading to the next stop?"`}
@@ -2931,11 +2944,11 @@ function paddockMic(g,x,phase,done){
   }
   if(phase==="m1"&&crew){
     ch.push(["Credit "+rName(crew)+" & your pit crew",()=>{
-      fxDo(crew,{b:5,t:4,mem:"Credited them on live mic after Moto 1"});
+      fxDo(crew,{b:5,t:4,mem:"Credited them on live mic after "+m1Name});
       FX.spm(2);FX.edge({turn:.005});
       S.mic={leg:g.id,kind:"crew",who:crew};
       log("You shouted out "+rName(crew)+" on live mic — the crew fires right up.");
-      cut("Paddock Mic",[{bg:PITS,who:[[crew,"up"]],cap:rName(crew)+" grins behind the canopy and immediately grabs the wrench kit for Moto 2.",say:[[crew,"\"Say less — I'll have this hull turning on rails in twenty minutes.\""]],_k:crew}],[["Go on",done]],{src:"mic:crew:"+crew,k:crew});
+      cut("Paddock Mic",[{bg:PITS,who:[[crew,"up"]],cap:rName(crew)+" grins behind the canopy and immediately grabs the wrench kit for "+m2Name+".",say:[[crew,"\"Say less — I'll have this hull turning on rails in twenty minutes.\""]],_k:crew}],[["Go on",done]],{src:"mic:crew:"+crew,k:crew});
     }]);
   }else if(phase==="post"&&close){
     ch.push(["Shout out "+rName(close)+" on camera",()=>{
@@ -2944,7 +2957,11 @@ function paddockMic(g,x,phase,done){
       FX.fol(800);
       S.mic={leg:g.id,kind:"shoutout",who:close};
       log("You gave "+rName(close)+" a real shout-out on the live stream.");
-      cut("Paddock Mic",[{bg:PITS,who:[[close,"up"]],cap:rName(close)+" catches the clip before you even leave the dock.",say:[[close,"\"Heard that. Don't think I'm letting you forget it.\""]],_k:close}],[["Go on",done]],{src:"mic:shout:"+close,k:close});
+      const hereClose=HOOK.inTown(close);
+      const pn=hereClose
+        ?{bg:PITS,who:[[close,"up"]],cap:rName(close)+" catches the clip before you even leave the dock.",say:[[close,"\"Heard that. Don't think I'm letting you forget it.\""]],_k:close}
+        :{kind:"phone",who:[[close,"up"]],cap:rName(close)+" catches the stream from away and texts before you even leave the dock.",say:[[close,"\"Heard that. Don't think I'm letting you forget it.\""]],_k:close};
+      cut("Paddock Mic",[pn],[["Go on",done]],{src:"mic:shout:"+close,k:close});
     }]);
   }
   ch.push(["Plug your music & drop a dockside hook",()=>{
@@ -2970,11 +2987,11 @@ function paddockMic(g,x,phase,done){
 // The pits after moto 1 (between): the leaderboard, Rory's wear call, dockside live mic, then one scene: a pack beat due
 // here (ev "between"), otherwise one visitor (someone with a claim on you who is in town, or a rival you touched).
 function between(g,done){
-  const x=rec(g),m1=x.m1||{},W=WEAR(),C=RN("costs",{service:[350,900]});
+  const x=rec(g),m1=x.m1||{},W=WEAR(),C=RN("costs",{service:[350,900]}),m1Name=motoName(g,calOf(g).crown);
   const rv=rivalIds().filter(k=>(m1.rv||{})[k]).map(k=>rName(k)+" "+(arr(m1.rdnf).includes(k)?"out":ORDN(m1.rv[k])));
-  const st=[nx=>card("The pits","Moto 1: you "+(m1.out?"out":ORDN(m1.p))+(rv.length?". "+rv.join(", "):"")+".",[["Go on",nx]],"between")];
+  const st=[nx=>card("The pits",m1Name+": you "+(m1.out?"out":ORDN(m1.p))+(rv.length?". "+rv.join(", "):"")+".",[["Go on",nx]],"between")];
   if(S.wear>=W.slow){const n=arr(C.service)[1]||900;
-    st.push(nx=>cut("The pits",[{bg:"@shop",who:P.rory?[["rory","down"]]:[],cap:"Rory has his head in the hull. \"Wear's showing. Fix it now, or ride it.\""}],
+    st.push(nx=>cut("The pits",[{bg:"@shop",who:P.rory?[["rory","down"]]:[],cap:HOOK.tok("Rory has {his:rory} head in the hull. \"Wear's showing. Fix it now, or ride it.\"","rory")}],
       [["Fix it now · "+$$(n),()=>{FX.cash(-n);S.wear=Math.max(0,S.wear-40);nx()},S.cash<n],["Ride it as it is",nx]],{src:"wear"}))}
   if(!m1.ff)st.push(nx=>paddockMic(g,x,"m1",nx));
   st.push(nx=>{
@@ -3080,10 +3097,15 @@ FX.skip=v=>{const g=raceLeg(),t=g&&!rec(g).done?g:legs().slice(S.li+1).find(q=>q
 // own. The edge sheet applies; Ride XP for riding. Coming back without riding reports {quit:true}.
 HOOK.ride=(spec,done)=>{
   spec=spec||{};const mode=["duel","drag"].includes(spec.mode)?spec.mode:"practice",c={mode,edge:edgeFor(mode).edge};
-  for(const k of ["site","laps","level"])if(spec[k]!=null)c[k]=spec[k];if(spec.rev)c.rev=true;
+  for(const k of ["site","laps","level"])if(spec[k]!=null)c[k]=spec[k];if(spec.rev)c.rev=true;if(spec.night)c.night=true;
   if(spec.cond)c.cond=spec.cond;else if(spec.rough)c.cond={name:"rough",chop:.6};
   const vs=spec.vs||spec.rival;
-  if(vs&&mode!=="practice"){if(P[vs]&&P[vs].guest)c.guest=Object.assign({full:P[vs].full||P[vs].n},P[vs].guest);else c.rival=vs;if(P[vs]&&P[vs].ri!=null)c.mark=[vs]}
+  if(vs&&mode!=="practice"){
+    if(P[vs]&&P[vs].guest)c.guest=Object.assign({full:P[vs].full||P[vs].n},P[vs].guest);
+    else if(P[vs]&&P[vs].ri!=null){c.rival=vs;c.mark=[vs]}
+    else if(P[vs])c.guest={full:P[vs].full||P[vs].n,name:P[vs].n,num:0,hull:P[vs].col||"#c8553d",trim:"#fcfdfb"};
+    else c.rival=vs;
+  }
   const roll=()=>mode==="practice"?{kind:"practice",best:null,laps:[]}:{kind:mode,win:r()<.5};
   raceOpen(c,roll,rep=>{rep=rep||{kind:mode,quit:true,win:false};if(!rep.quit)xp("ride",5);if(done)done(rep)});
 };
@@ -3386,8 +3408,9 @@ FX.debt=v=>{for(const [w,n] of Object.entries(v||{})){
 // Boyd's interest: none until rules.money.debt.from, then 10% a leg. Ronny's silence costs $500 a leg while
 // mia_ronny_paid holds; the choice that set it paid the first leg's.
 LEG6.push((from,g)=>{
+  if(!g||g.kind==="epi")return;
   const D=RK("money").debt;
-  if(g&&S.debt.boyd>0&&legIdx(g.id)>=legIdx(D.from)&&legIdx(D.from)>=0){const i=Math.round(S.debt.boyd*D.interest);S.debt.boyd+=i;log("Boyd's interest: "+$$(i)+".")}
+  if(S.debt.boyd>0&&legIdx(g.id)>=legIdx(D.from)&&legIdx(D.from)>=0){const i=Math.round(S.debt.boyd*D.interest);S.debt.boyd+=i;log("Boyd's interest: "+$$(i)+".")}
   if(flagOn("mia_ronny_paid"))pay(RK("money").ronny,"ronny");
 });
 
@@ -3440,10 +3463,20 @@ appBank=function(){
   if(b.dirty)h.push(li("The bag",esc($$(b.dirty))));
   if(b.credit)h.push(li("On credit",esc($$(b.credit))));
   if(b.bay7Due)h.push(li("Bay 7 rent owed",esc($$(b.bay7Due))));
-  if(b.boyd)h.push(li("Owed to Boyd",esc($$(b.boyd))));
+  if(b.boyd){
+    const payAmt=Math.min(1000,b.boyd,b.clean);
+    h.push(payAmt>0
+      ?`<div class="pl-r"><span>Owed to Boyd · ${esc($$(b.boyd))}</span><button type="button" class="mini" data-x="${xa(()=>{pay(payAmt,"boyd");FX.debt({boyd:-payAmt});render()})}">Pay ${esc($$(payAmt))}</button></div>`
+      :li("Owed to Boyd",esc($$(b.boyd))));
+  }
   if(b.fav)h.push(li("Favours owed to Boyd",String(b.fav)));
   if(b.vos)h.push(li("Owed to VOS",esc($$(b.vos))));
-  if(b.roof.shown)h.push(li("The roof",esc($$(b.roof.paid)+" of "+$$(b.roof.cost))));
+  if(b.roof.shown){
+    const roofAmt=Math.min(1000,b.roof.left,b.clean);
+    h.push(b.roof.left>0&&roofAmt>0
+      ?`<div class="pl-r"><span>The roof · ${esc($$(b.roof.paid)+" / "+$$(b.roof.cost))}</span><button type="button" class="mini hot" data-x="${xa(()=>{FX.roof(roofAmt);render()})}">Put ${esc($$(roofAmt))}</button></div>`
+      :li("The roof",esc($$(b.roof.paid)+" of "+$$(b.roof.cost))));
+  }
   if(b.rory)h.push(li("Rory's share this season",esc($$(b.rory))));
   for(const k of b.spon)h.push(li(esc((SPN[k]||k).toString()),"Sponsor"));
   for(const c of S.claims)if(c.open)h.push(`<div class="pl-r"><span>${esc(c.t||"A claim")}</span><button type="button" class="mini hot" data-x="${xa(()=>{claimFile(c)})}">File ${esc($$(c.amt||0))}</button></div>`);
@@ -3671,7 +3704,7 @@ EV.raid=()=>{
 // Lionel, from the phone at 2+ bars: the heat down for $3,000, or a fight with VOS over its clawback.
 HOOK.lionel=()=>{
   const L=RK("costs").lawyer[0],ch=[[ "Make the heat go away · "+$$(L),()=>{pay(L,"lawyer");heatAdd(RK("heat").lawyer)},S.cash<L]];
-  if(S.debt.vos>0)ch.push(["Fight VOS's claim · "+$$(L),()=>{pay(L,"lawyer");S.debt.vos=Math.round(S.debt.vos/2);log("Lionel gets VOS's claim cut in half.")},S.cash<L]);
+  if(S.debt.vos>L&&!K6().vosFought)ch.push(["Fight VOS's claim · "+$$(L),()=>{pay(L,"lawyer");K6().vosFought=1;S.debt.vos=Math.round(S.debt.vos/2);log("Lionel gets VOS's claim cut in half.")},S.cash<L]);
   ch.push(["Just checking in",0]);
   cut("Lionel Achter",[{kind:"vc",who:P.lionel?[["lionel","up"]]:[],say:P.lionel?[["lionel","Talk to me. Slowly."]]:[],cap:P.lionel?"":"Lionel picks up on the second ring."}],ch,{src:"lionel"});
 };
@@ -3776,7 +3809,7 @@ function weekend6(res){
   if(res.purse&&!res.paid){purse(res.purse,"purse");res.paid=1}
   if(res.p)betJudge(res.p);
   const base=F[b]||0,k=K6();
-  folAdd(base+(res.holeshot?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);
+  folAdd(base+(res.holeshot||res.hs1?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);
   // The double-cross doubles that win's followers (money.js bandMoney leaves k.dx when it is judged first).
   (k.wkFol||(k.wkFol={}))[S.leg]=base;if(k.dx===S.leg){k.dx=null;folAdd(base)}
   // A crash makes a clip worth rules.fame.crash when posted (GDD 5.5), unless one is already held.
@@ -3785,7 +3818,8 @@ function weekend6(res){
   sponsorWeekend(res);
   // Nour's airtime (GDD 5.5): bond 40+ and not benched, followers +500; bond 60+, sponsor mood +2; done with you, −1.
   const n=S.pp.nour,A=F.airtime;
-  if(n&&P.nour&&!flagOn("nour_benched")){if(n.t<20)FX.spm(A.cold);else{if(n.b>=40)folAdd(A.b40);if(n.b>=60)FX.spm(A.b60)}}
+  const nBench=res.nourBenched!=null?!!res.nourBenched:flagOn("nour_benched");
+  if(n&&P.nour&&!nBench){if(n.t<20)FX.spm(A.cold);else{if(n.b>=40)folAdd(A.b40);if(n.b>=60)FX.spm(A.b60)}}
   pressWeekend(res);
 }
 
@@ -3971,7 +4005,7 @@ function sponsorWeekend(res){
   // Contingency claims: Halyard's podium and win money, Fathom's holeshot and pole.
   const cl0=S.claims.length,H=SP("halyard"),Fa=SP("fathom");
   if(S.spon.halyard&&podium)FX.claim({id:"halyard_"+S.leg,t:"Halyard contingency",amt:b==="win"?H.win:H.pod});
-  if(S.spon.fathom&&res.holeshot)FX.claim({id:"fathom_hs_"+S.leg,t:"Fathom holeshot bonus",amt:Fa.holeshot});
+  if(S.spon.fathom&&(res.holeshot||res.hs1))FX.claim({id:"fathom_hs_"+S.leg,t:"Fathom holeshot bonus",amt:Fa.holeshot});
   if(S.spon.fathom&&res.qual===1)FX.claim({id:"fathom_pole_"+S.leg,t:"Fathom pole bonus",amt:Fa.pole});
   if(S.claims.length>cl0){if(S.pp.rory&&S.pp.rory.t>=60){for(const c of S.claims)claimFile(c);log("Rory files the claims himself.")}else pq("claims")}
   // Fathom wants one viral-quality clip every two rounds.
@@ -4501,14 +4535,14 @@ function herePeopleHTML(){
       const q=P[k],p=pp(k),hasChat=chatsFor(k).length>0,unmet=!p.met;
       const c=typeof personCard==="function"?personCard(k):null;
       const jl=typeof wJlTell==="function"?wJlTell(k):"";
-      const role=q.role?String(q.role).replace(/\.$/,""):"";
+      const role=q.role?HOOK.tok(String(q.role),k).replace(/\.$/,""):"";
       const tag=jl?`<em class="rtag warn">${esc(jl)}</em>`:(c&&c.state?`<em class="rtag">${esc(c.state)}</em>`:"");
       const meta=hasChat?`<span class="hp-new">New conversation${role?" · "+esc(role):""}</span>`
         :unmet?`<span class="hp-new">New face${role?" · "+esc(role):""}</span>`
         :c&&c.tell?`<span class="hp-tell">${esc(c.tell)}</span>`
         :`<span>${esc(role?role+" · Bond "+Math.round(p.b):"Bond "+Math.round(p.b)+" · Trust "+Math.round(p.t))}</span>`;
       const canChat=!!(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0));
-      const chatBtn=canChat?`<button type="button" class="mini" data-x="${xa(()=>{meet(k);pp(k).cx=S.dn;HOOK.talk(k)})}" aria-label="Live chat with ${esc(q.n)}">Chat</button>`:"";
+      const chatBtn=canChat?`<button type="button" class="mini" data-x="${xa(()=>{meet(k);HOOK.talk(k)})}" aria-label="Live chat with ${esc(q.n)}">Chat</button>`:"";
       return `<div class="hp-card${hasChat||unmet?" fresh":""}" data-here-who="${esc(k)}">${faceStub(k,p.mood,42)}<div class="hp-info"><div class="hp-top"><b>${esc(q.n)}</b>${tag}</div>${meta}</div><div class="hp-btns">${chatBtn}<button type="button" class="mini${hasChat||unmet?" hot":""}" data-who="${esc(k)}" aria-label="Talk to ${esc(q.n)}">Talk</button></div></div>`;
     });
     return `<div class="here-sec" id="here-people"><p class="sec-h">Right here · ${here.length}</p><div class="hp-list">${rows.join("")}</div></div>`;
@@ -4561,13 +4595,15 @@ function peopleView(){
   const grp={here:[],tour:[],mia:[],away:[]};
   for(const k of ks){const q=P[k];
     if(q.c==="tr"||S.pp[k].trav)grp.tour.push(k);else if(q.c===S.c)grp.here.push(k);else if(q.c==="mia")grp.mia.push(k);else grp.away.push(k)}
-  const score=k=>{const p=pp(k);return (claimOf(k)?40:0)+(p.st>=2?20:0)+(p.sp||0)*.4+p.b};
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
+  const score=k=>{const p=pp(k);return (clm(k)?40:0)+(p.st>=2?20:0)+(p.sp||0)*.4+p.b};
   const names={here:"In "+(CITY0.n||"town"),tour:"On tour",mia:"Miami",away:"Earlier stops"};
   return Object.entries(grp).filter(([,l])=>l.length).map(([g,l])=>`<h2 class="gh">${esc(names[g])}</h2><div class="cards">${l.sort((a,b)=>score(b)-score(a)).map(personRow).join("")}</div>`).join("");
 }
 function personRow(k){
   const c=typeof personCard==="function"?personCard(k):{k,n:P[k].n,b:Math.round(pp(k).b),t:Math.round(pp(k).t),at:HOOK.where(k)},p=pp(k);
-  const at=c.at,clock=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2?(S.dn-p.cx)+"d quiet":"";
+  const clm=typeof claimK==="function"?claimK(k):claimOf(k);
+  const at=c.at,clock=clm&&p.cx>=0&&S.dn-p.cx>=2?(S.dn-p.cx)+"d quiet":"";
   const jl=typeof wJlTell==="function"?wJlTell(k):"";
   const hint=typeof wToneHint==="function"?wToneHint(k):"";
   const tags=[];
@@ -4601,12 +4637,24 @@ function youView(){
   if(S.debt&&S.debt.boyd>0)h.push(row("Owed to Boyd",$$(S.debt.boyd)));
   h.push(row("Clean money",$$(S.cash)));
   if(S.seen1.bag!=null)h.push(row("Dirty money",$$(S.dirty)));
-  const wash=Object.values(S.wash||{}).reduce((a,v)=>a+(+v||0),0);if(wash)h.push(row("Washing",$$(wash)));
+  const washMap=typeof K6==="function"?K6().wash:S.wash;
+  const washSum=Object.values(washMap||{}).reduce((a,v)=>a+(+v||0),0);if(washSum)h.push(row("Washed",$$(washSum)));
   if(S.credit)h.push(row("On credit",$$(S.credit)));
   if(S.bay7Due)h.push(row("Bay 7 rent owed",$$(S.bay7Due)));
   h.push(`</div><div class="card"><p class="eyebrow">Skills</p>`);
   for(const [s,n] of Object.entries(SKN)){const l=lvl(s);h.push(`<div class="kv"><span>${n}</span><b>${"●".repeat(l)}${"○".repeat(5-l)}</b></div>`)}
   h.push(`</div>`);
+  const tracks=arr(S.mus&&S.mus.tracks);
+  if(tracks.length){
+    const needFol=(typeof RK==="function"&&(RK("music")||{}).release)||2000;
+    const rows=tracks.map((t,i)=>{
+      const lab=t.t||("Track "+(i+1));
+      if(t.rel!=null)return row(lab,"Released");
+      if(typeof release==="function")return `<div class="kv"><span>${esc(lab)} · Unreleased</span><button type="button" class="mini hot" data-x="${xa(()=>{release(i);render()})}"${S.fol<needFol?" disabled":""}>Release</button></div>`;
+      return row(lab,"Demo");
+    }).join("");
+    h.push(`<div class="card"><p class="eyebrow">Music${S.mrep?" · Rep "+Math.round(S.mrep):""}</p>${rows}${tracks.some(t=>t.rel==null)&&S.fol<needFol?`<p class="fine">Need ${needFol.toLocaleString("en-US")} followers to release a track.</p>`:""}</div>`);
+  }
   const sp=Object.keys(S.spon||{}).filter(k=>S.spon[k]);
   if(sp.length)h.push(`<div class="card"><p class="eyebrow">Sponsors</p>${sp.map(k=>row(k.toUpperCase(),"Signed")).join("")}</div>`);
   if(arr(S.cards).length)h.push(`<div class="card"><p class="eyebrow">Cards you hold</p>${arr(S.cards).map(c=>`<p class="li">${esc(String(c).replace(/^[a-z]+_/,"").replace(/_/g," "))}</p>`).join("")}</div>`);
@@ -4719,16 +4767,17 @@ const li=(a,b,attr="")=>`<div class="pl-r"${attr}><span>${a}</span>${b!=null?`<b
 function appMessages(){
   const h=[];
   if(typeof wCanText==="function"&&typeof runSendText==="function"){
+    const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
     const reach=Object.keys(P).filter(k=>wCanText(k)).sort((a,b)=>{
       const pa=pp(a),pb=pp(b);
-      const oa=claimOf(a)&&pa.cx>=0&&S.dn-pa.cx>=2?60:0,ob=claimOf(b)&&pb.cx>=0&&S.dn-pb.cx>=2?60:0;
-      const sa=oa+(claimOf(a)?35:0)+(pa.st>=2?15:0)+(pa.sp||0)*.5+pa.b;
-      const sb=ob+(claimOf(b)?35:0)+(pb.st>=2?15:0)+(pb.sp||0)*.5+pb.b;
+      const oa=clm(a)&&pa.cx>=0&&S.dn-pa.cx>=2?60:0,ob=clm(b)&&pb.cx>=0&&S.dn-pb.cx>=2?60:0;
+      const sa=oa+(clm(a)?35:0)+(pa.st>=2?15:0)+(pa.sp||0)*.5+pa.b;
+      const sb=ob+(clm(b)?35:0)+(pb.st>=2?15:0)+(pb.sp||0)*.5+pb.b;
       return sb-sa;
     }).slice(0,4);
     if(reach.length){
       const chips=reach.map(k=>{
-        const p=pp(k),due=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2;
+        const p=pp(k),due=clm(k)&&p.cx>=0&&S.dn-p.cx>=2;
         const heart=typeof romOk==="function"&&romOk(k)&&(p.st>=1||(p.sp||0)>=15);
         const sub=due?(S.dn-p.cx)+"d quiet":heart?"Spark ♥":"Text";
         return `<button type="button" class="ph-chip" data-x="${xa(()=>{PHAPP=null;runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
@@ -4770,7 +4819,21 @@ function appBurner(){
   if(S.dirty>0)h.push(li("The bag",esc($$(S.dirty))));
   if(S.debt&&S.debt.boyd>0)h.push(li("Owed to Boyd",esc($$(S.debt.boyd))));
   if(S.debt&&S.debt.fav)h.push(li("A favour owed","Boyd"));
-  if(S.band)h.push(li("A band is open",esc((S.band.lo||"?")+"–"+(S.band.hi||"?"))));
+  if(S.band&&!S.band.verdict)h.push(li("A band is open",esc((S.band.lo||"?")+"–"+(S.band.hi||"?"))));
+  if(S.dirty>0&&typeof wash==="function"&&typeof K6==="function"&&typeof RK==="function"){
+    const W=(RK("money")||{}).wash||{};
+    const fronts=[
+      ["yoyi","Yoyi's royalties",S.pp.yoyi&&S.pp.yoyi.b>=(W.yoyi&&W.yoyi.bond||50)],
+      ["bay7","Bay 7 invoices",true],
+      ["vos","VOS fund",!!(S.spon&&S.spon.vos)]
+    ];
+    for(const [id,lab,ok] of fronts){
+      const f=W[id];if(!f||!ok)continue;
+      const left=Math.max(0,(W.cap||3000)-(K6().wash[id+"|"+S.leg]||0));
+      const amt=Math.min(S.dirty,left);
+      if(amt>0)h.push(`<div class="pl-r"><span>${esc(lab)} · ${Math.round((1-(f.cut||0))*100)}% clean</span><button type="button" class="mini hot" data-x="${xa(()=>{wash(id,amt);render()})}">Wash ${esc($$(amt))}</button></div>`);
+    }
+  }
   return h.join("")||`<p class="fine">Nothing on it. Keep it that way.</p>`;
 }
 function appLionel(){
@@ -5812,11 +5875,11 @@ const FRAMES={
 function verdict(){
   sideFix();
   const f=fin(),tb=tab(),fg=typeof finale==="function"?finale():null,last=(fg&&S.res[fg.id])||{};
-  const champ=!!tb.champ,crown=last.crown==="win"||last.crown===1,pos=tb.pos||null;
+  const champ=!!tb.champ,crown=last.crownw==="win"||(last.crown&&last.crown.you===1)||last.crown==="win"||last.crown===1,pos=tb.pos||null;
   const pinched=flagOn("hav_bag_pinched"),gone=flagOn("tr_gone"),side=S.side||"";
   const free=pinched?"Pinched":gone?"Gone":side==="brito"||side==="kerr"?"Witness":side==="teo"?"Freight":side==="boyd"&&!flagOn("tr_boyd_fell")?"Owned":"Free and clean";
   const broke=typeof ruined==="function"&&ruined(),richAt=(((T&&T.rules)||{}).money||{}).rich||150000;
-  const money=broke?"Ruined":S.cash>=richAt||!!(S.mus&&S.mus.label)||flagOn("tr_northwake")?"Rich":"Getting by";
+  const money=broke?"Ruined":S.cash>=richAt||!!(S.mus&&S.mus.label&&!flagOn("tr_label_recoup"))||!!(S.spon&&S.spon.northwake)?"Rich":"Getting by";
   const love=gone?"":f.love||"";
   const frame=pinched?"Pinched":gone?"Gone":free==="Witness"?"Witness":champ&&free==="Owned"?"Bought and Paid":champ?"Plate One":crown?"Desert Crown":"The Long Way";
   const titles=champ&&crown?"Plate One and the Desert Crown":champ?"Plate One":(crown?"The Desert Crown":"No title")+(pos?", "+ORD(pos)+" on the tour":"");
@@ -6050,9 +6113,9 @@ function sayRv(k){
 function sayRel(k,p,love){
   const q=P[k],o={};
   if(love){
-    const clm=typeof claimOf==="function"&&claimOf(k);
+    const clm=typeof claimK==="function"?claimK(k):(typeof claimOf==="function"&&claimOf(k));
     if(clm&&p.cx!=null&&p.cx>=0&&S.dn-p.cx>=3)o.days=S.dn-p.cx;
-    const others=typeof claims==="function"?claims().filter(x=>x!==k):[];
+    const others=(typeof claimsK==="function"?claimsK():typeof claims==="function"?claims():[]).filter(x=>x!==k);
     if((clm||(p.jl||0)>=25)&&others.length)o.other=1;
     if((clm||(p.sp||0)>=25)&&others.some(x=>HOOK.inTown(x)))o.tr=1;
     if(p.st===8)o.brk=1;
@@ -6070,10 +6133,11 @@ function sayBody(k,t,remote){
   const place=(L[S.at]&&L[S.at].n)||S.at||"";
   const seen=new Set(),mem=[];
   for(const m of arr(p.mem)){const s=String(m).slice(0,90),key=s.toLowerCase();if(s&&!seen.has(key)){seen.add(key);mem.push(s);if(mem.length>=4)break}}
+  const kn=p.know>=70?3:p.know>=50?2:p.know>=30?1:cl(p.know|0,0,3);
   const b={c:q.c,who:k,say:t,at:(place.length<=12?place:S.at||"").slice(0,12),hour:hourNow(),day:Math.max(1,S.dn-dnOf((legs()[0]||{}).from||"2026-11-01")+1),
-    mood:p.mood,stage:stage(k),know:p.know|0,bond:Math.round(p.b),trust:Math.round(p.t),wo:Math.round(p.wo||0),
+    mood:p.mood,stage:stage(k),know:kn,bond:Math.round(p.b),trust:Math.round(p.t),wo:Math.round(p.wo||0),
     mem,hist:v.hist.slice(-6).map(h=>({r:h.r,t:h.t.slice(0,200)})),remote};
-  if(q.c==="tr"&&S.c)b.town=S.c;
+  if(S.c&&(q.c==="tr"||S.c!==q.c))b.town=S.c;
   const c=q.cast?castOfK(k):null;if(c)b.cast=c;
   // Romance goes only with someone who can be romanced; for the young and the shielded nothing of it is sent.
   if(love){const tell=typeof sparkTell==="function"?sparkTell(k):"";
@@ -6286,7 +6350,7 @@ function wToneHint(k){
 function wVoiceLine(k,kind="listen"){
   if(!P[k])return "Good to see you.";
   const p=pp(k),ln=linesOf(k)||{};
-  const norm=list=>arr(list).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
+  const norm=list=>arr(list).filter(x=>typeof x==="string"||(x&&whenOk(k,x.when))).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
   let pool=[];
   if(kind==="greet"){
     const st=stage(k),g=(ln.greet||{})[st]||{};
@@ -6294,11 +6358,11 @@ function wVoiceLine(k,kind="listen"){
   }
   if(!pool.length){
     const re=(ln.react||{})[kind]||(ln.react||{}).listen||(ln.react||{}).joke||{};
-    pool=[...norm(re[p.mood==="cold"?"down":p.mood]||re.flat),...norm(re.flat)];
+    pool=[...norm(re[p.mood==="cold"?"down":p.mood]||re.flat),...norm(re.flat),...norm(re.up),...norm(re.down)];
   }
   if(!pool.length)return greetOf(k)||"Good timing.";
   const uniq=[...new Set(pool)];
-  const rl=p.rl||(p.rl={}),key="w_"+kind,seen=rl[key]||(rl[key]=[]);
+  const rl=p.rl||(p.rl={}),seen=rl[kind]||(rl[kind]=[]);
   let fresh=uniq.filter(x=>!seen.includes(x));
   if(!fresh.length){const last=seen[0];seen.length=0;fresh=uniq.filter(x=>x!==last);if(!fresh.length)fresh=uniq}
   const line=pick(fresh);
@@ -6310,10 +6374,12 @@ function wVoiceLine(k,kind="listen"){
 // panel with seamless handoff to Gemini 4 Neon live chat (1 slot total via owe:1).
 function wChoices(k,list,title,whoList,followKs,o={}){
   const remote=!!o.remote;
-  return arr(list).filter(c=>c&&(!c.ok||c.ok(k))).map(c=>[
+  return arr(list).filter(c=>c&&(!c.ok||c.ok(k))&&(!c.heart||HOOK.heartOk(k,c))).map(c=>[
     HOOK.tok(c.t,k)+(c.cost?" · "+$$(c.cost):"")+(c.heart?" ♥":""),
     ()=>{
       if(c.cost)S.cash-=c.cost;
+      if(c.heart)wHeartSpend();
+      if(c.drink)S.drunk=1;
       if(c.tone)HOOK.tone(k,c.tone);
       let br=c;
       if(c.odds){
@@ -6322,23 +6388,33 @@ function wChoices(k,list,title,whoList,followKs,o={}){
         if(od.b&&p)x+=od.b*p.b;if(od.t&&p)x+=od.t*p.t;
         br=r()<Math.min(.95,x)?c.win||{}:c.lose||{};
       }
-      fxDo(k,br.fx);if(S.over)return;
-      if(br.r)log(br.r);
+      let fx=br.fx;
+      if(fx&&(fx.mem||fx.memk)){
+        fx=Object.assign({},fx);
+        if(typeof fx.mem==="string")fx.mem=HOOK.tok(fx.mem,k);
+        if(fx.memk&&typeof fx.memk==="object"){
+          const mk={};for(const [mkKey,mv] of Object.entries(fx.memk))mk[mkKey]=typeof mv==="string"?HOOK.tok(mv,mkKey):mv;
+          fx.memk=mk;
+        }
+      }
+      fxDo(k,fx);if(S.over)return;
+      const resTxt=br.r?HOOK.tok(br.r,k):"";
+      if(resTxt)log(resTxt);
       const ks=arr(followKs).filter(x=>P[x]);
       const sp=ks[0]||k;
       const rKind=c.heart?"flirt":c.tone==="funny"?"joke":"listen";
-      const spoken=br.say||(P[sp]?wVoiceLine(sp,rKind):"");
+      const spoken=br.say?HOOK.tok(br.say,sp):(P[sp]?wVoiceLine(sp,rKind):"");
       const finCh=[];
       for(const fk of ks.slice(0,2)){
         if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(fk)>0)){
           const label=ks.length>1?"Keep talking with "+P[fk].n:(remote?"Keep chatting on the phone":"Reply in your own words");
-          finCh.push([label,()=>HOOK.talk(fk,{remote,seed:spoken||br.r||"",owe:1})]);
+          finCh.push([label,()=>HOOK.talk(fk,{remote,seed:spoken||resTxt||"",owe:1})]);
         }
       }
       finCh.push([remote?"Hang up":"Go on",()=>afterScene(1)]);
       const pn=remote
-        ?{kind:"phone",who:whoList,say:[[sp,spoken||br.r||"Talk soon."]]}
-        :{bg:S.at,who:whoList,cap:br.r||"",say:spoken?[[sp,spoken]]:[]};
+        ?{kind:"phone",who:whoList,say:[[sp,spoken||resTxt||"Talk soon."]]}
+        :{bg:S.at,who:whoList,cap:resTxt,say:spoken?[[sp,spoken]]:[]};
       cut(title,[pn],finCh,{src:"wf:"+title+":"+sp,k:sp});
     },
     !needOk(c)
@@ -6421,18 +6497,18 @@ const HANGOUTS=[
    label:k=>"Grab coffee & gossip with "+P[k].n,sub:"1 slot · $8",
    scene:k=>`Two paper cups on a sun-warmed rail in ${CITY0.n||"town"}. ${P[k].n} leans back and watches the street wake up, finally off the clock for twenty minutes.`,
    ch:k=>[
-     {t:"Ask who really runs things in "+(CITY0.n||"this town"),tone:"cool",fx:{cash:-8,b:3,t:3,en:6,xp:{charm:5},mem:"Shared morning coffee and talked local politics"},r:P[k].n+" lowers their voice and gives you the map nobody prints."},
-     {t:"Tell a story from an earlier stop on tour",tone:"funny",fx:{cash:-8,b:4,t:1,en:6,pmood:3,xp:{charm:6},mem:"Laughed over coffee swapping road stories"},r:P[k].n+" laughs hard enough to spill foam on the table."},
-     {t:"Just sit in the sun and catch your breath",tone:"sweet",fx:{cash:-8,b:3,t:3,en:12,pmood:4,mem:"Had a quiet, easy coffee together"},r:"No hustle, no cameras. You both leave lighter."}
-   ]},
+      {t:"Ask who really runs things in "+(CITY0.n||"this town"),tone:"cool",fx:{cash:-8,b:3,t:3,en:6,xp:{charm:5},mem:"Shared morning coffee and talked local politics"},r:P[k].n+" lowers {his:"+k+"} voice and gives you the map nobody prints."},
+      {t:"Tell a story from an earlier stop on tour",tone:"funny",fx:{cash:-8,b:4,t:1,en:6,pmood:3,xp:{charm:6},mem:"Laughed over coffee swapping road stories"},r:P[k].n+" laughs hard enough to spill foam on the table."},
+      {t:"Just sit in the sun and catch your breath",tone:"sweet",fx:{cash:-8,b:3,t:3,en:12,pmood:4,mem:"Had a quiet, easy coffee together"},r:"No hustle, no cameras. You both leave lighter."}
+    ]},
   {id:"h_streetfood",tags:["local","food","music","racer","wrench","tour"],slot:["a","e","n"],
    ok:()=>S.cash>=18,
    label:k=>"Split local street food with "+P[k].n,sub:"1 slot · $18 · Energy",
    scene:k=>`${P[k].n} knows a window two blocks off the tourist strip where the grill never cools down. Smoke, lime, and greaseproof paper on the hood of a parked car.`,
    ch:k=>[
-     {t:"Let "+P[k].n+" order for both of you",tone:"sweet",fx:{cash:-18,b:5,t:2,en:14,pmood:4,mem:"Let them pick the best local food spot"},r:P[k].n+" lights up — nobody ever lets them order without asking what's in it."},
+     {t:"Let "+P[k].n+" order for both of you",tone:"sweet",fx:{cash:-18,b:5,t:2,en:14,pmood:4,mem:"Let {him:"+k+"} pick the best local food spot"},r:P[k].n+" lights up — nobody ever lets {him:"+k+"} order without asking what's in it."},
      {t:"Challenge "+P[k].n+" on the hottest sauce on the counter",tone:"wild",fx:{cash:-18,b:4,en:10,pmood:5,xp:{fit:3,charm:3},mem:"Survived the hottest pepper sauce together"},r:"Eyes watering, laughing on the curb. Instant respect from the cook too."},
-     {t:"Pay the tab and ask about home",tone:"honest",fx:{cash:-18,b:4,t:4,en:12,mem:"Opened up over late street food"},r:"The food opens a door — "+P[k].n+" tells you something they usually keep tucked away."}
+     {t:"Pay the tab and ask about home",tone:"honest",fx:{cash:-18,b:4,t:4,en:12,mem:"Opened up over late street food"},r:"The food opens a door — "+P[k].n+" tells you something {he:"+k+"} usually keeps tucked away."}
    ]},
   {id:"h_freestyle",tags:["music","press","local"],slot:["a","e","n"],
    ok:()=>S.en>=6,
@@ -6441,7 +6517,7 @@ const HANGOUTS=[
    ch:k=>[
      {t:"Spit something raw off the top",tone:"bold",fx:{b:4,t:2,en:-6,xp:{flow:9},mrep:2,mem:"Freestyled together off a portable speaker"},r:"Two lines land cold and "+P[k].n+" hits rewind on the beat immediately."},
      {t:"Build the rhythm together and hum a hook",tone:"sweet",fx:{b:5,t:3,en:-5,xp:{flow:7,charm:3},mrep:1,mem:"Built a hook together out by the water"},r:"It's rough on a phone mic, but the groove sticks in your head all night."},
-     {t:"Let "+P[k].n+" play their favorite local track",tone:"honest",fx:{b:4,t:4,pmood:5,xp:{flow:4},mem:"Shared favorite tracks on a quiet evening"},r:"You get the whole story behind the song — and a little more of who "+P[k].n+" is."}
+     {t:"Let "+P[k].n+" play {his:"+k+"} favorite local track",tone:"honest",fx:{b:4,t:4,pmood:5,xp:{flow:4},mem:"Shared favorite tracks on a quiet evening"},r:"You get the whole story behind the song — and a little more of who "+P[k].n+" is."}
    ]},
   {id:"h_workout",tags:["racer","water","tour","wrench"],slot:["m","a"],
    ok:()=>S.en>=12,
@@ -6477,7 +6553,7 @@ const HANGOUTS=[
    label:k=>"Catch the sunset away from everyone with "+P[k].n+" ♥",sub:"1 slot · Romance",heart:true,
    scene:k=>`The sky over ${CITY0.n||"the bay"} goes copper and violet. You find a quiet stretch of seawall with ${P[k].n} where nobody is holding a phone or a clipboard.`,
    ch:k=>[
-     {t:"Tell "+P[k].n+" straight that you've been thinking about them",heart:true,tone:"honest",fx:{b:4,t:3,sp:8,pmood:5,mem:"Watched the sunset together and said what was real"},r:P[k].n+" holds your gaze a beat longer than usual — quiet and completely present."},
+     {t:"Tell "+P[k].n+" straight that you've been thinking about {him:"+k+"}",heart:true,tone:"honest",fx:{b:4,t:3,sp:8,pmood:5,mem:"Watched the sunset together and said what was real"},r:P[k].n+" holds your gaze a beat longer than usual — quiet and completely present."},
      {t:"Dare "+P[k].n+" to skip the paddock dinner and stay out",heart:true,tone:"wild",fx:{b:3,sp:9,pmood:6,xp:{charm:3},mem:"Ditched the crowd at sunset together"},r:"A quick grin, a glance back at the road, and "+P[k].n+" says yes."},
      {t:"Keep it warm and effortless",heart:true,tone:"sweet",fx:{b:5,t:4,sp:6,pmood:5,mem:"Had an easy golden-hour evening together"},r:"Shoulder to shoulder on the warm concrete until the first stars come out."}
    ]},
@@ -6487,7 +6563,7 @@ const HANGOUTS=[
    scene:k=>`${P[k].n} angles the lens against the water glare. "Thirty seconds, zero script — let people see the real paddock, not the brochure."`,
    ch:k=>[
      {t:"Keep it gritty and real — salt, tools, truth",tone:"honest",fx:{b:4,t:3,fol:550,xp:{charm:5},mem:"Shot a raw dockside clip together"},r:"It feels unpolished in the best way. Followers tick up fast."},
-     {t:"Hype up "+P[k].n+" on camera instead of yourself",tone:"sweet",fx:{b:6,t:4,fol:300,xp:{charm:4},mem:"Put them in the spotlight on camera"},r:P[k].n+" tries to wave you off, smiling the whole time."},
+     {t:"Hype up "+P[k].n+" on camera instead of yourself",tone:"sweet",fx:{b:6,t:4,fol:300,xp:{charm:4},mem:"Put {him:"+k+"} in the spotlight on camera"},r:P[k].n+" tries to wave you off, smiling the whole time."},
      {t:"Call out the whole grid for Sunday",tone:"bold",fx:{b:2,fol:850,spm:2,xp:{flow:4},mem:"Dropped a bold call-out clip together"},r:"Instant noise in the paddock. Everybody's watching your lane now."}
    ]},
   {id:"h_startdrill",tags:["racer","wrench"],slot:["m","a"],
@@ -6503,7 +6579,7 @@ const HANGOUTS=[
    label:k=>"Learn a trick of the trade from "+P[k].n,sub:"1 slot · Craft & Wrench",
    scene:k=>`${P[k].n} clears a corner of the bench and sets down two clean tools. "Most people rush this part," ${P[k].n} says. "Watch the hands, not the clock."`,
    ch:k=>[
-     {t:"Follow "+P[k].n+"'s technique step by step",tone:"honest",fx:{b:5,t:4,en:-6,xp:{wrench:7,flow:4},wear:-5,mem:"Learned hands-on craft details at their bench"},r:"Slow work turns into real touch. "+P[k].n+" nods, genuinely impressed."},
+     {t:"Follow "+P[k].n+"'s technique step by step",tone:"honest",fx:{b:5,t:4,en:-6,xp:{wrench:7,flow:4},wear:-5,mem:"Learned hands-on craft details at {his:"+k+"} bench"},r:"Slow work turns into real touch. "+P[k].n+" nods, genuinely impressed."},
      {t:"Bring your own twist and compare notes",tone:"bold",fx:{b:4,t:3,en:-6,xp:{wrench:5,charm:4},mem:"Traded craft techniques back and forth"},r:"A friendly argument over two ways to solve the same problem — both sharper after."}
    ]},
   {id:"h_weather",tags:["water","local","press"],slot:["m","a"],
@@ -6520,7 +6596,7 @@ const HANGOUTS=[
    scene:k=>`A glowing corner counter after the paddock clears out. ${P[k].n} slides a hot plate across the table and lets out a long breath. "Best hour of the day."`,
    ch:k=>[
      {t:"Trade your favorite road disaster stories",tone:"funny",fx:{cash:-14,b:5,t:2,en:14,pmood:5,xp:{charm:4},mem:"Traded road disaster stories over a late-night plate"},r:"By dessert you're both laughing hard enough the cook asks what happened."},
-     {t:"Ask "+P[k].n+" about the life they had before all this",tone:"honest",fx:{cash:-14,b:4,t:5,en:12,pmood:3,mem:"Had a real late-night talk over hot food"},r:"Something honest slips out when the neon buzzes low and the street goes quiet."}
+     {t:"Ask "+P[k].n+" about the life {he:"+k+"} had before all this",tone:"honest",fx:{cash:-14,b:4,t:5,en:12,pmood:3,mem:"Had a real late-night talk over hot food"},r:"Something honest slips out when the neon buzzes low and the street goes quiet."}
    ]},
   {id:"h_playlist",tags:["music","local","press","racer"],slot:["a","e","n"],
    ok:()=>true,
@@ -6528,7 +6604,7 @@ const HANGOUTS=[
    scene:k=>`${P[k].n} hands you one earbud on a quiet bench overlooking ${placeName(S.at)}. "You can't really know a stop until you hear what people play after midnight here."`,
    ch:k=>[
      {t:"Soak in the track and break down the drums",tone:"honest",fx:{b:5,t:3,pmood:5,xp:{flow:7},mrep:1,mem:"Swapped headphones and local tracks together"},r:"Fresh percussion hits your head immediately — you hum it walking away."},
-     {t:"Play one of your own rough Miami demos back",tone:"bold",fx:{b:4,t:4,pmood:4,xp:{flow:6,charm:4},mrep:2,mem:"Shared a rough Miami demo on shared headphones"},r:P[k].n+" sits straight up at the hook. 'Wait — run that back.'"}
+     {t:"Play one of your own rough Miami demos back",tone:"bold",ok:()=>!!((S.mus&&arr(S.mus.tracks).length)||S.mrep>0),fx:{b:4,t:4,pmood:4,xp:{flow:6,charm:4},mrep:2,mem:"Shared a rough Miami demo on shared headphones"},r:P[k].n+" sits straight up at the hook. 'Wait — run that back.'"}
    ]},
   {id:"h_recovery",tags:["water","craft","local","racer","tour"],slot:["m","a","e"],
    ok:()=>true,
@@ -6603,7 +6679,7 @@ const GROUPS=[
      const part=ca?a:b,crush=ca?b:a;
      return [
        {t:"Stay locked in on "+P[part].n+" and shut the room out",tone:"honest",
-        fx:{bk:{[part]:4},tk:{[part]:3},jlk:{[part]:-8},spk:{[crush]:-2},memk:{[part]:"Stayed completely locked in on you with others watching",[crush]:"Kept your eyes on "+P[part].n+" instead of looking back"}},
+        fx:{bk:{[part]:4},tk:{[part]:3},jlk:{[part]:-8},spk:{[crush]:-2},memk:{[part]:"Stayed completely locked in on "+P[part].n+" with others watching",[crush]:"Kept your eyes on "+P[part].n+" instead of looking back"}},
         r:P[part].n+" notices immediately and leans a little closer. "+P[crush].n+" looks away with a faint half-smile."},
        {t:"Hold "+P[crush].n+"'s gaze a beat too long",heart:true,tone:"bold",ok:()=>wRomSafe(crush),
         fx:{spk:{[crush]:6},bk:{[crush]:2},jlk:{[part]:8},memk:{[crush]:"Held a charged look across the room while "+P[part].n+" stood right there",[part]:"Caught you looking a beat too long at "+P[crush].n}},
@@ -6614,12 +6690,12 @@ const GROUPS=[
      ];
    }},
   {id:"g_triangle",pri:10,
-   ok:(a,b)=>wRomSafe(a)&&wRomSafe(b)&&(claimOf(a)||pp(a).sp>=20)&&(claimOf(b)||pp(b).sp>=20),
+   ok:(a,b)=>{const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);return wRomSafe(a)&&wRomSafe(b)&&(clm(a)||pp(a).sp>=20)&&(clm(b)||pp(b).sp>=20)},
    label:(a,b)=>`Caught between ${P[a].n} & ${P[b].n}`,
    scene:(a,b)=>`${P[a].n} and ${P[b].n} are standing three feet apart when you walk up. Both of them look at you at the exact same second, and the air goes noticeably tighter.`,
    ch:(a,b)=>[
-     {t:"Give "+P[a].n+" your full attention",tone:"bold",fx:{bk:{[a]:4,[b]:-1},spk:{[a]:5},jlk:{[b]:6},memk:{[a]:"Chose their side when "+P[b].n+" was right there",[b]:"Focused on "+P[a].n+" in front of them"}},r:P[a].n+" smiles slow. "+P[b].n+" checks their phone like they suddenly have somewhere to be."},
-     {t:"Give "+P[b].n+" your full attention",tone:"bold",fx:{bk:{[b]:4,[a]:-1},spk:{[b]:5},jlk:{[a]:6},memk:{[b]:"Chose their side when "+P[a].n+" was right there",[a]:"Focused on "+P[b].n+" in front of them"}},r:P[b].n+" warms right up while "+P[a].n+" goes quiet."},
+     {t:"Give "+P[a].n+" your full attention",tone:"bold",fx:{bk:{[a]:4,[b]:-1},spk:{[a]:5},jlk:{[b]:6},memk:{[a]:"Chose {his:"+a+"} side when "+P[b].n+" was right there",[b]:"Focused on "+P[a].n+" in front of {him:"+b+"}"}},r:P[a].n+" smiles slow. "+P[b].n+" checks {his:"+b+"} phone like {he:"+b+"} suddenly has somewhere to be."},
+     {t:"Give "+P[b].n+" your full attention",tone:"bold",fx:{bk:{[b]:4,[a]:-1},spk:{[b]:5},jlk:{[a]:6},memk:{[b]:"Chose {his:"+b+"} side when "+P[a].n+" was right there",[a]:"Focused on "+P[b].n+" in front of {him:"+a+"}"}},r:P[b].n+" warms right up while "+P[a].n+" goes quiet."},
      {t:"Play it smooth and pull both into the same joke",tone:"funny",odds:{base:.55,lvl:{charm:.08}},
       win:{fx:{bk:{[a]:3,[b]:3},spk:{[a]:3,[b]:3},xp:{charm:6},memk:{[a]:"Smooth-talked a tense moment with "+P[b].n,[b]:"Kept things charming with "+P[a].n+" around"}},r:"Somehow you disarm both of them. Neither one backs off, though."},
       lose:{fx:{jlk:{[a]:4,[b]:4},pmood:-2,memk:{[a]:"Tried to play both sides with "+P[b].n,[b]:"Noticed you playing both sides with "+P[a].n}},r:"They share one dry look that says they both know exactly what you're doing."}}
@@ -6644,9 +6720,9 @@ const GROUPS=[
      return [
        {t:"Own it openly in front of "+P[wit].n,tone:"bold",
         fx:hid
-          ?{bk:{[part]:2,[wit]:2},tk:{[part]:-2},spk:{[part]:4},fol:250,memk:{[part]:"Claimed them openly even though they prefer keeping quiet",[wit]:"Confirmed you and "+P[part].n+" are together"}}
-          :{bk:{[part]:5,[wit]:2},tk:{[part]:4},spk:{[part]:4},jlk:{},fol:300,jlall:6,memk:{[part]:"Claimed them proudly in front of "+P[wit].n,[wit]:"Saw you claim "+P[part].n+" openly"}},
-        r:hid?P[part].n+" blinks, caught between a flush and a warning glance, while "+P[wit].n+" grins.":"No hesitation. "+P[part].n+" lights up as "+P[wit].n+" raises a glass to both of you."},
+          ?{bk:{[part]:2,[wit]:2},tk:{[part]:-2},spk:{[part]:4},fol:250,memk:{[part]:"Claimed {him:"+part+"} openly even though {he:"+part+"} prefers keeping quiet",[wit]:"Confirmed you and "+P[part].n+" are together"}}
+          :{bk:{[part]:5,[wit]:2},tk:{[part]:4},spk:{[part]:4},jlk:{},fol:300,jlall:6,memk:{[part]:"Claimed {him:"+part+"} proudly in front of "+P[wit].n,[wit]:"Saw you claim "+P[part].n+" openly"}},
+        r:hid?P[part].n+" blinks, caught between a flush and a warning glance, while "+P[wit].n+" grins.":"No hesitation. "+P[part].n+" lights up as "+P[wit].n+(wDrinkOk(wit)?" raises a glass to both of you.":" nods warmly to both of you.")},
        {t:"Keep it smooth and give nothing away",tone:"cool",
         fx:hid
           ?{bk:{[part]:4},tk:{[part]:5},spk:{[part]:3},memk:{[part]:"Protected your privacy smoothly around "+P[wit].n}}
@@ -6677,7 +6753,7 @@ const GROUPS=[
         fx:{bk:{[target]:4,[wing]:2},spk:{[target]:6},pmood:4,xp:{charm:5},memk:{[target]:"Turned "+P[wing].n+"'s teasing into real sparks",[wing]:"Handled the setup with "+P[target].n+" like a pro"}},
         r:P[target].n+" fails completely to hide a grin while "+P[wing].n+" backs away laughing."},
        {t:"Turn the teasing right back onto "+P[wing].n,tone:"funny",
-        fx:{bk:{[target]:3,[wing]:4},tk:{[target]:2},pmood:4,xp:{charm:5},memk:{[target]:"Saved them from "+P[wing].n+"'s teasing",[wing]:"Traded sharp banter together"}},
+        fx:{bk:{[target]:3,[wing]:4},tk:{[target]:2},pmood:4,xp:{charm:5},memk:{[target]:"Saved {him:"+target+"} from "+P[wing].n+"'s teasing",[wing]:"Traded sharp banter together"}},
         r:P[target].n+" gives you a grateful look as "+P[wing].n+" throws up both hands."}
      ];
    }},
@@ -6688,8 +6764,8 @@ const GROUPS=[
      return `${P[r1].n} is dissecting the last moto's water conditions while ${P[o1].n} listens with arms crossed. The second you walk in, ${P[r1].n} flicks a chin your way: "Ask the privateer."`},
    ch:(a,b)=>{const r1=P[a].ri!=null?a:b,o1=r1===a?b:a;return[
      {t:"Talk back and back your own riding",tone:"bold",fx:{respect:{[r1]:4},grudge:{[r1]:3},bk:{[o1]:3},xp:{charm:4},memk:{[r1]:"Stood your ground in front of "+P[o1].n,[o1]:"Held your own trading fire with "+P[r1].n}},r:"The paddock goes half a beat quieter. "+P[r1].n+" actually looks amused."},
-     {t:"Agree with "+P[o1].n+" and read the chop",tone:"honest",fx:{bk:{[o1]:5,[r1]:2},tk:{[o1]:3},respect:{[r1]:3},xp:{ride:4},memk:{[o1]:"Backed their read of the water",[r1]:"Talked real water sense with "+P[o1].n}},r:"Real talk beats ego — even "+P[r1].n+" gives a short nod."},
-     {t:"Laugh it off and buy the table a round",tone:"funny",cost:20,need:{cash:20},fx:{bk:{[a]:3,[b]:3},pmood:4,xp:{charm:5},memk:{[a]:"Defused paddock tension with a round",[b]:"Bought a round when things got sharp"}},r:"Twenty bucks buys a truce — at least until the next starting band."}
+     {t:"Agree with "+P[o1].n+" and read the chop",tone:"honest",fx:{bk:{[o1]:5,[r1]:2},tk:{[o1]:3},respect:{[r1]:3},xp:{ride:4},memk:{[o1]:"Backed {his:"+o1+"} read of the water",[r1]:"Talked real water sense with "+P[o1].n}},r:"Real talk beats ego — even "+P[r1].n+" gives a short nod."},
+     {t:"Laugh it off and buy the table a round",tone:"funny",drink:true,cost:20,need:{cash:20},ok:()=>wDrinkOk(a)&&wDrinkOk(b),fx:{bk:{[a]:3,[b]:3},pmood:4,xp:{charm:5},memk:{[a]:"Defused paddock tension with a round",[b]:"Bought a round when things got sharp"}},r:"Twenty bucks buys a truce — at least until the next starting band."}
    ]}},
   {id:"g_ties",pri:7,
    ok:(a,b)=>!!((P[a].ties&&P[a].ties[b])||(P[b].ties&&P[b].ties[a])),
@@ -6697,7 +6773,7 @@ const GROUPS=[
    scene:(a,b)=>`${P[a].n} and ${P[b].n} are deep in a half-finished conversation that goes back years. When they spot you, ${P[a].n} waves you into the circle.`,
    ch:(a,b)=>[
      {t:"Listen closely and ask the sharp follow-up",tone:"honest",fx:{bk:{[a]:3,[b]:3},tk:{[a]:3,[b]:3},xp:{charm:5},memk:{[a]:"Hung out together with "+P[b].n,[b]:"Hung out together with "+P[a].n}},r:"Both of them open up a notch. Good company pays off twice."},
-     {t:"Back "+P[a].n+"'s side of the story",tone:"sweet",fx:{bk:{[a]:5,[b]:1},tk:{[a]:3},memk:{[a]:"Had their back in front of "+P[b].n,[b]:"Sided with "+P[a].n+" in a friendly debate"}},r:P[a].n+" grins like they won a trophy. "+P[b].n+" rolls their eyes good-naturedly."},
+     {t:"Back "+P[a].n+"'s side of the story",tone:"sweet",fx:{bk:{[a]:5,[b]:1},tk:{[a]:3},memk:{[a]:"Had {his:"+a+"} back in front of "+P[b].n,[b]:"Sided with "+P[a].n+" in a friendly debate"}},r:P[a].n+" grins like {he:"+a+"} won a trophy. "+P[b].n+" rolls {his:"+b+"} eyes good-naturedly."},
      {t:"Pitch an idea that gets both of them talking",tone:"wild",fx:{bk:{[a]:3,[b]:4},pmood:4,xp:{flow:4,charm:3},memk:{[a]:"Sparked a lively brainstorm with "+P[b].n,[b]:"Sparked a lively brainstorm with "+P[a].n}},r:"Half an hour disappears before anybody checks the clock."}
    ]},
   {id:"g_wager",pri:5,
@@ -6981,7 +7057,7 @@ const ACT_FLAVOR={
 const ARRIVAL_SOLO=[
   {id:"ar_spot",cap:(k,pl)=>`${P[k].n} spots you stepping into ${pl} and raises a chin your way.`},
   {id:"ar_wave",cap:(k,pl)=>`You barely cross the threshold at ${pl} before ${P[k].n} calls your name from across the room.`},
-  {id:"ar_lean",cap:(k,pl)=>`${P[k].n} leans off the rail at ${pl} as soon as they clock you coming in.`},
+  {id:"ar_lean",cap:(k,pl)=>HOOK.tok(`${P[k].n} leans off the rail at ${pl} as soon as {he:${k}} clocks you coming in.`,k)},
   {id:"ar_catch",cap:(k,pl)=>`${P[k].n} catches your eye in the ${wSlotName()} light at ${pl} and motions you over.`}
 ];
 const ARRIVAL_DUO=[
@@ -7028,7 +7104,7 @@ function wTryArrival(force=false){
       ch.push(["Answer in your own words",()=>{meet(tense);p.cx=S.dn;HOOK.talk(tense,{seed:say})}]);
     }
     ch.push(["Not right now",()=>{if(typeof jlAdd==="function")jlAdd(tense,4)}]);
-    cut(P[tense].n,[{bg:S.at,who:[[tense,"cold"]],cap:`${P[tense].n} clocks you walking into ${pl}. The smile doesn't quite reach their eyes.`,say:[[tense,say]]}],ch,{src:"wa:tense:"+tense,k:tense});
+    cut(P[tense].n,[{bg:S.at,who:[[tense,"cold"]],cap:HOOK.tok(`${P[tense].n} clocks you walking into ${pl}. The smile doesn't quite reach {his:${tense}} eyes.`,tense),say:[[tense,say]]}],ch,{src:"wa:tense:"+tense,k:tense});
     return true;
   }
   const sparkHit=here.find(k=>wRomSafe(k)&&(pp(k).st>=2||pp(k).sp>=35)&&!arrSeen.includes("rs:"+k));
@@ -7041,7 +7117,7 @@ function wTryArrival(force=false){
     if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(sparkHit)>0)){
       ch.push(["Answer in your own words",()=>{meet(sparkHit);p.cx=S.dn;HOOK.talk(sparkHit,{seed:say})}]);
     }
-    ch.push(["Hold their gaze and smile",()=>{meet(sparkHit);p.cx=S.dn;fxDo(sparkHit,{sp:3,b:1});log("You catch "+P[sparkHit].n+"'s eye across "+pl+".")}]);
+    ch.push([HOOK.tok("Hold {his:"+sparkHit+"} gaze and smile",sparkHit),()=>{meet(sparkHit);p.cx=S.dn;fxDo(sparkHit,{sp:3,b:1});log("You catch "+P[sparkHit].n+"'s eye across "+pl+".")}]);
     cut(P[sparkHit].n,[{bg:S.at,who:[[sparkHit,"up"]],cap:`${P[sparkHit].n} spots you the second you step into ${pl} and drifts straight out of the crowd toward you.`,say:[[sparkHit,say]]}],ch,{src:"wa:rom:"+sparkHit,k:sparkHit});
     return true;
   }
@@ -7090,9 +7166,10 @@ function wPickRemote(){
   if(!cand.length)return null;
   const fresh=cand.filter(k=>!rc.includes(k));
   const pool=fresh.length?fresh:cand;
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
   pool.sort((a,b)=>{
-    const sa=(claimOf(a)?30:0)+(P[a].ri!=null?15:0)+pp(a).b;
-    const sb=(claimOf(b)?30:0)+(P[b].ri!=null?15:0)+pp(b).b;
+    const sa=(clm(a)?30:0)+(P[a].ri!=null?15:0)+pp(a).b;
+    const sb=(clm(b)?30:0)+(P[b].ri!=null?15:0)+pp(b).b;
     return sb-sa;
   });
   return pool[0]||null;
@@ -7118,7 +7195,7 @@ function runRemoteCheckIn(k){
 const GRUDGE_TAUNTS=[
   {id:"gt_dock",cap:(k,pl)=>`${P[k].n} idles a tuned hull beside the dark pilings at ${pl}, water slapping the bow under a single amber lamp.`,
    say:k=>P[k].ri!=null?`"No race director, no cameras. Just you, me, and a thousand feet of black water."`:`"Water's glass after dark. Let's see if that ski actually moves."`},
-  {id:"gt_bet",cap:(k,pl)=>`Down past the quiet end of ${pl}, ${P[k].n} pulls a lanyard onto their wrist and points out past the channel marker.`,
+  {id:"gt_bet",cap:(k,pl)=>HOOK.tok(`Down past the quiet end of ${pl}, ${P[k].n} pulls a lanyard onto {his:${k}} wrist and points out past the channel marker.`,k),
    say:k=>P[k].ri!=null?`"Everybody talks loud in the pits. Put your ski in the water right now."`:`"Two markers out and back, winner takes the bragging rights. You in?"`},
   {id:"gt_lamp",cap:(k,pl)=>`${P[k].n} revs twice at the edge of ${pl} — a low two-stroke bark that makes three locals look up from the rail.`,
    say:()=>`"Still got gas in the tank, or are you saving it all for Sunday?"`}
@@ -7131,7 +7208,7 @@ function wIsGrudgeRacer(k){
   return tags.includes("racer")||tags.includes("water");
 }
 function wGrudgeOk(){
-  if(!S||S.over||S.en<12)return false;
+  if(!S||S.over||S.impound||S.en<12)return false;
   const sl=slotId(S.sl);if(sl!=="e"&&sl!=="n")return false;
   return wState().grDay!==S.dn;
 }
@@ -7163,7 +7240,7 @@ function wGrudgeFinish(k,cfg,rep){
   let heatHit=false;
   if(cfg.stake>0&&wCrimeOk()&&r()<cfg.heatChance){
     heatHit=true;
-    S.heat=cl((S.heat||0)+cfg.heat);
+    if(typeof crime==="function")crime(cfg.heat);else S.heat=cl((S.heat||0)+cfg.heat);
   }
   if(won){
     g.w++;g.streak=(g.streak||0)+1;g.last={k,won:1,mode:cfg.mode,stake:cfg.stake,leg:S.leg};
@@ -7206,13 +7283,15 @@ function wGrudgeFinish(k,cfg,rep){
 function runGrudgeRace(k){
   if(!P[k])return;
   const q=P[k],p=pp(k),ws=wState();
-  meet(k);p.cx=S.dn;
   const tpl=wPickFresh(GRUDGE_TAUNTS,ws.gr||(ws.gr=[]),4);
   const pl=L[S.at]?L[S.at].n:placeName(S.at);
   const canBet=wCrimeOk()&&!shieldK(k,"betting");
+  const curSite=typeof calOf==="function"&&typeof leg==="function"&&leg()?calOf(leg()).site:null;
   const launch=cfg=>{
+    meet(k);p.cx=S.dn;
     if(cfg.stake>0)S.cash-=cfg.stake;
-    const spec={mode:cfg.mode,vs:k,level:cfg.level||1};
+    const spec={mode:cfg.mode,vs:k,level:cfg.level||1,night:true};
+    if(curSite)spec.site=curSite;
     if(cfg.laps)spec.laps=cfg.laps;
     if(cfg.rough)spec.rough=true;
     HOOK.ride(spec,rep=>{
@@ -7241,6 +7320,7 @@ const wRelSpot=()=>REL_SPOTS[S&&S.c]||"a quiet stretch away from the paddock";
 
 function wRelDateOk(k){
   if(!S||!P[k]||!wRomSafe(k))return false;
+  const p=pp(k);if(p.st===4||p.st===8)return false;
   if(!HOOK.heartOk(k,{heart:true,gate:"ask"}))return false;
   if(!["a","e","n"].includes(slotId(S.sl)))return false;
   const ws=wState(),rd=ws.rdDay||(ws.rdDay={});
@@ -7249,7 +7329,6 @@ function wRelDateOk(k){
 function runRelDate(k){
   if(!P[k])return;
   const q=P[k],p=pp(k),ws=wState(),rd=ws.rdDay||(ws.rdDay={});
-  rd[k]=S.dn;meet(k);p.cx=S.dn;
   const spot=wRelSpot(),who=[[k,"up"]],other=wOtherClaim(k);
   const canKiss=HOOK.heartOk(k,{heart:true,limit:"kiss"});
   const canNight=HOOK.heartOk(k,{heart:true,limit:"night"});
@@ -7275,6 +7354,7 @@ function runRelDate(k){
   const ch=raw.map((c,idx)=>[
     c.t+" ♥",
     ()=>{
+      rd[k]=S.dn;meet(k);p.cx=S.dn;
       wHeartSpend();
       if(c.tone)HOOK.tone(k,c.tone);
       const isNight=canNight&&idx===raw.length-1;
@@ -7304,8 +7384,8 @@ function runRelDate(k){
 function wRelDefineStep(k){
   if(!S||!P[k]||!romOk(k))return null;
   if(!HOOK.heartOk(k,{heart:true}))return null;
-  if(typeof limitNow==="function"&&limitNow().noNew)return null;
   const p=pp(k),n=P[k].n;
+  if(typeof limitNow==="function"&&limitNow().noNew&&!p.st)return null;
   if(p.st===1&&p.sp>=30&&p.b>=30)return {next:2,label:"Ask "+n+" to start seeing each other ♥"};
   if(p.st===2&&p.b>=48&&p.t>=38&&p.sp>=42)return {next:3,label:"Make it official with "+n+" ♥"};
   if(p.st===3&&p.b>=72&&p.t>=62&&p.sp>=52)return {next:5,label:"Tell "+n+" you're all in ♥"};
@@ -7314,8 +7394,8 @@ function wRelDefineStep(k){
 function runRelDefine(k){
   const step=wRelDefineStep(k);if(!step||!P[k])return;
   const q=P[k],p=pp(k),who=[[k,"up"]],other=wOtherClaim(k);
-  meet(k);p.cx=S.dn;
   const finish=(newSt,excl,fx,capTxt,sayTxt)=>{
+    meet(k);p.cx=S.dn;
     wHeartSpend();
     if(typeof setSt==="function")setSt(k,newSt);else p.st=newSt;
     if(excl!=null)p.excl=excl?1:0;
@@ -7334,7 +7414,7 @@ function runRelDefine(k){
       ["Tell "+q.n+" you want to really see each other ♥",()=>finish(2,0,{b:5,t:4,sp:6,pmood:5,mem:"Started seeing each other for real"},"You and "+q.n+" stop pretending it's casual.",wVoiceLine(k,"flirt"))],
       ["Keep it light for now",0]
     ];
-    return cut("What Are We? · "+q.n,[{bg:S.at,who,cap:`${q.n} catches the quiet between you and tilts their head. "We've been circling this all week. Say what you want."`}],ch,{src:"wdef:open:"+k,k});
+    return cut("What Are We? · "+q.n,[{bg:S.at,who,cap:HOOK.tok(`${q.n} catches the quiet between you and tilts {his:${k}} head. "We've been circling this all week. Say what you want."`,k)}],ch,{src:"wdef:open:"+k,k});
   }
   if(step.next===3){
     const ch=[
@@ -7360,17 +7440,16 @@ function wRelClearOk(k){
 function runClearAir(k){
   if(!P[k])return;
   const q=P[k],p=pp(k),ws=wState(),ca=ws.caDay||(ws.caDay={});
-  ca[k]=S.dn;meet(k);p.cx=S.dn;
   const onBreak=p.st===8,vol=q.style==="volatile",who=[[k,"cold"]];
   const raw=[
-    {t:"Look "+q.n+" in the eye and reassure them",tone:"honest",
-     fx:p.t>=45?{b:4,t:3,jl:-20,pmood:3,mem:"Cleared the air and reassured them"}:{b:2,jl:-10,mem:"Tried to reassure them while trust was thin"},
-     r:p.t>=45?q.n+" lets out a long breath — the wall comes down a notch.":q.n+" listens without interrupting, though they're still watching your actions."},
-    {t:"Own what you got wrong, no excuses",tone:"sweet",
-     fx:{b:3,t:6,jl:-18,pmood:2,mem:"Owned your mistakes straight to their face"},
+    {t:HOOK.tok("Look "+q.n+" in the eye and reassure {him:"+k+"}",k),tone:"honest",
+     fx:p.t>=45?{b:4,t:3,jl:-20,pmood:3,mem:HOOK.tok("Cleared the air and reassured {him:"+k+"}",k)}:{b:2,jl:-10,mem:HOOK.tok("Tried to reassure {him:"+k+"} while trust was thin",k)},
+     r:HOOK.tok(p.t>=45?q.n+" lets out a long breath — the wall comes down a notch.":q.n+" listens without interrupting, though {he:"+k+"} is still watching your actions.",k)},
+    {t:HOOK.tok("Own what you got wrong, no excuses",k),tone:"sweet",
+     fx:{b:3,t:6,jl:-18,pmood:2,mem:HOOK.tok("Owned your mistakes straight to {his:"+k+"} face",k)},
      r:"No spin, no alibis. "+q.n+" respects that more than a smooth answer."}
   ];
-  if(wRomSafe(k)){
+  if(wRomSafe(k)&&!(typeof limitNow==="function"&&limitNow().restraint)&&HOOK.heartOk(k,{heart:true,limit:"kiss"})){
     raw.push({
       t:"Lean into the tension and turn the argument into heat",heart:true,tone:"bold",
       fx:vol?{b:4,sp:10,jl:-14,pmood:4,mem:"Turned a heated fight straight back into sparks"}:{b:2,sp:5,jl:-6,t:-1,mem:"Tried to kiss away an argument"},
@@ -7380,6 +7459,7 @@ function runClearAir(k){
   const ch=raw.map(c=>[
     c.t+(c.heart?" ♥":""),
     ()=>{
+      ca[k]=S.dn;meet(k);p.cx=S.dn;
       if(c.heart)wHeartSpend();
       if(c.tone)HOOK.tone(k,c.tone);
       fxDo(k,c.fx);
@@ -7433,19 +7513,19 @@ function runSendText(k){
   if(canFlirt){
     ch.push([
       (late?"Send a late-night flirt ♥":"Send a flirty text ♥"),
-      ()=>send("flirt",{b:2,sp:late?5:4,pmood:3,mem:late?"Sent a late-night text that kept them smiling":"Flirted over text between slots"},
+      ()=>send("flirt",{b:2,sp:late?5:4,pmood:3,mem:HOOK.tok(late?"Sent a late-night text that kept {him:"+k+"} smiling":"Flirted over text between slots",k)},
         late?"Still awake? Can't get you out of my head tonight.":"Quick check — are you free later, or do I have to steal you away?",
         "You sent "+q.n+" a flirty text.")
     ]);
   }
   ch.push([
-    "Check in and keep them close",
+    HOOK.tok("Check in and keep {him:"+k+"} close",k),
     ()=>send("care",{b:2,t:2,jl:p.jl>0?-6:0,wo:p.wo>0?-6:0,pmood:2,mem:"Checked in by text without waiting to be asked"},
       "Just wanted to check in. Thinking about you today.",
       "You checked in on "+q.n+" by text.")
   ]);
   ch.push([
-    at&&L[at]?"Ask what's moving at "+L[at].n:"Ping them for paddock news",
+    at&&L[at]?"Ask what's moving at "+L[at].n:HOOK.tok("Ping {him:"+k+"} for paddock news",k),
     ()=>send("ping",{b:2,pmood:2},
       at&&L[at]?"How's the scene over at "+L[at].n+" right now?":"What's the word around town today?",
       "You pinged "+q.n+" by text.")
@@ -7459,7 +7539,7 @@ function wPersonDossier(k){
   const q=P[k],p=pp(k),c=typeof personCard==="function"?personCard(k):{n:q.n,b:Math.round(p.b),t:Math.round(p.t),at:HOOK.where(k),state:"",tell:""};
   const at=c.at,jl=wJlTell(k),hint=wToneHint(k);
   const rows=[];
-  if(q.role)rows.push(`<p class="dos-role">${esc(q.role)}</p>`);
+  if(q.role)rows.push(`<p class="dos-role">${esc(HOOK.tok(q.role,k))}</p>`);
   const badges=[];
   if(c.state)badges.push(`<span class="rtag">${esc(c.state)}${p.excl?" · Exclusive":""}</span>`);
   if(jl)badges.push(`<span class="rtag warn">${esc(jl)}</span>`);
@@ -7593,7 +7673,7 @@ function walk3Open(){
     color:(P[k]&&P[k].col)||getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d"
   }));
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";
-  const light=typeof lightOf==="function"?lightOf({}):"afternoon";
+  const light=typeof slotName==="function"?slotName(S.sl).toLowerCase():(typeof lightOf==="function"?lightOf({}):"afternoon");
   const me=typeof racerSpec==="function"?racerSpec(S.me):null;
   const gNow=typeof leg==="function"?leg():null;
   const raceDay=!!(gNow&&gNow.kind==="race"&&typeof wdNow==="function"&&wdNow()>=5);
@@ -7606,8 +7686,8 @@ function walk3Open(){
     me,
     people,
     onNear:t=>walk3SyncNear(t),
-    onTalk:id=>{walk3Close(); did1(()=>talkTo(id));},
-    onSki:()=>{walk3Close(); if(typeof createOpen==="function") createOpen(()=>{render();});},
+    onTalk:id=>{walk3Close(true); did1(()=>talkTo(id));},
+    onSki:()=>{walk3Close(true); if(typeof createOpen==="function") createOpen(()=>{render();});},
     onExit:()=>walk3Close()
   });
   if(!ok){
@@ -7627,14 +7707,14 @@ function walk3Open(){
   host.classList.add("hub");
 }
 
-function walk3Close(){
+function walk3Close(silent){
   if(!HUB_ON) return;
   HUB_ON=false; HUB_NEAR=null; HUB_STK=null;
   try{if(HS&&HS.hub) HS.hub(false);}catch(e){}
   const hv=$("hubv"); if(hv) hv.hidden=true;
   host.classList.remove("hub");
   const knob=$("hub-knob"); if(knob) knob.style.transform="";
-  render();
+  if(!silent) render();
 }
 
 function walk3SyncNear(t){

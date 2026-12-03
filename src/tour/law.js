@@ -219,7 +219,7 @@ EV.raid=()=>{
 // Lionel, from the phone at 2+ bars: the heat down for $3,000, or a fight with VOS over its clawback.
 HOOK.lionel=()=>{
   const L=RK("costs").lawyer[0],ch=[[ "Make the heat go away · "+$$(L),()=>{pay(L,"lawyer");heatAdd(RK("heat").lawyer)},S.cash<L]];
-  if(S.debt.vos>0)ch.push(["Fight VOS's claim · "+$$(L),()=>{pay(L,"lawyer");S.debt.vos=Math.round(S.debt.vos/2);log("Lionel gets VOS's claim cut in half.")},S.cash<L]);
+  if(S.debt.vos>L&&!K6().vosFought)ch.push(["Fight VOS's claim · "+$$(L),()=>{pay(L,"lawyer");K6().vosFought=1;S.debt.vos=Math.round(S.debt.vos/2);log("Lionel gets VOS's claim cut in half.")},S.cash<L]);
   ch.push(["Just checking in",0]);
   cut("Lionel Achter",[{kind:"vc",who:P.lionel?[["lionel","up"]]:[],say:P.lionel?[["lionel","Talk to me. Slowly."]]:[],cap:P.lionel?"":"Lionel picks up on the second ring."}],ch,{src:"lionel"});
 };

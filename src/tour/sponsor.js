@@ -73,7 +73,7 @@ function sponsorWeekend(res){
   // Contingency claims: Halyard's podium and win money, Fathom's holeshot and pole.
   const cl0=S.claims.length,H=SP("halyard"),Fa=SP("fathom");
   if(S.spon.halyard&&podium)FX.claim({id:"halyard_"+S.leg,t:"Halyard contingency",amt:b==="win"?H.win:H.pod});
-  if(S.spon.fathom&&res.holeshot)FX.claim({id:"fathom_hs_"+S.leg,t:"Fathom holeshot bonus",amt:Fa.holeshot});
+  if(S.spon.fathom&&(res.holeshot||res.hs1))FX.claim({id:"fathom_hs_"+S.leg,t:"Fathom holeshot bonus",amt:Fa.holeshot});
   if(S.spon.fathom&&res.qual===1)FX.claim({id:"fathom_pole_"+S.leg,t:"Fathom pole bonus",amt:Fa.pole});
   if(S.claims.length>cl0){if(S.pp.rory&&S.pp.rory.t>=60){for(const c of S.claims)claimFile(c);log("Rory files the claims himself.")}else pq("claims")}
   // Fathom wants one viral-quality clip every two rounds.

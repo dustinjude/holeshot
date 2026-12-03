@@ -85,7 +85,7 @@ function weekend6(res){
   if(res.purse&&!res.paid){purse(res.purse,"purse");res.paid=1}
   if(res.p)betJudge(res.p);
   const base=F[b]||0,k=K6();
-  folAdd(base+(res.holeshot?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);
+  folAdd(base+(res.holeshot||res.hs1?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);
   // The double-cross doubles that win's followers (money.js bandMoney leaves k.dx when it is judged first).
   (k.wkFol||(k.wkFol={}))[S.leg]=base;if(k.dx===S.leg){k.dx=null;folAdd(base)}
   // A crash makes a clip worth rules.fame.crash when posted (GDD 5.5), unless one is already held.
@@ -94,7 +94,8 @@ function weekend6(res){
   sponsorWeekend(res);
   // Nour's airtime (GDD 5.5): bond 40+ and not benched, followers +500; bond 60+, sponsor mood +2; done with you, −1.
   const n=S.pp.nour,A=F.airtime;
-  if(n&&P.nour&&!flagOn("nour_benched")){if(n.t<20)FX.spm(A.cold);else{if(n.b>=40)folAdd(A.b40);if(n.b>=60)FX.spm(A.b60)}}
+  const nBench=res.nourBenched!=null?!!res.nourBenched:flagOn("nour_benched");
+  if(n&&P.nour&&!nBench){if(n.t<20)FX.spm(A.cold);else{if(n.b>=40)folAdd(A.b40);if(n.b>=60)FX.spm(A.b60)}}
   pressWeekend(res);
 }
 
