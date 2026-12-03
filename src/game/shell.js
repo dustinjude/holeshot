@@ -1563,13 +1563,25 @@ function key(e,d){
 }
 window.addEventListener('keydown',e=>key(e,true));
 window.addEventListener('keyup',e=>key(e,false));
-window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;});
+window.addEventListener('blur',()=>{
+  keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;
+  if(typeof HUB!=='undefined'){HUB.keys={w:0,s:0,a:0,d:0,run:0}; HUB.stick={x:0,y:0,run:false}; HUB.drag=null;}
+});
 // A hidden page stops drawing frames, so the sound is set silent here: the ski after the flag would otherwise keep its engine going.
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseGame(); audioFrame();}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(typeof HUB!=='undefined'){HUB.keys={w:0,s:0,a:0,d:0,run:0}; HUB.stick={x:0,y:0,run:false}; HUB.drag=null;}
+    pauseGame(); audioFrame();
+  }
+});
 // A lifted finger or a key is a tap iOS accepts for starting sound again (a finger going down is not), wherever it lands.
 for(const t of ['pointerup','touchend','keydown']) window.addEventListener(t,audioWake,{capture:true,passive:true});
 cv.addEventListener('pointerdown',e=>{
-  if(typeof HUB!=='undefined'&&HUB.on){HUB.drag={id:e.pointerId,x:e.clientX}; try{cv.setPointerCapture(e.pointerId);}catch(err){} e.preventDefault(); return;}
+  if(typeof HUB!=='undefined'&&HUB.on){
+    HUB.drag={id:e.pointerId,x:e.clientX,sx:e.clientX,sy:e.clientY,moved:0};
+    try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    e.preventDefault(); return;
+  }
   if(gmode==='items'&&mode==='race'){const b=itemBtn(); if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+10){useItem(pl); e.preventDefault(); return;}}
   if(mode==='race'||mode==='count'){
     taps++; ST.tap=e.pointerId;
@@ -1580,7 +1592,11 @@ cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
 });
 cv.addEventListener('pointermove',e=>{
-  if(typeof HUB!=='undefined'&&HUB.on&&HUB.drag&&e.pointerId===HUB.drag.id){hub3Orbit(e.clientX-HUB.drag.x); HUB.drag.x=e.clientX; return;}
+  if(typeof HUB!=='undefined'&&HUB.on&&HUB.drag&&e.pointerId===HUB.drag.id){
+    const dx=e.clientX-HUB.drag.x;
+    HUB.drag.moved=Math.max(HUB.drag.moved,Math.hypot(e.clientX-HUB.drag.sx,e.clientY-HUB.drag.sy));
+    hub3Orbit(dx); HUB.drag.x=e.clientX; return;
+  }
   if(stick&&e.pointerId===stick.id){
     stick.x=e.clientX;
     // the track follows a thumb that slides past its end, so coming back steers at once
@@ -1589,7 +1605,10 @@ cv.addEventListener('pointermove',e=>{
   }else if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId,e.clientX);
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture']) cv.addEventListener(t,e=>{
-  if(typeof HUB!=='undefined'&&HUB.drag&&e.pointerId===HUB.drag.id) HUB.drag=null;
+  if(typeof HUB!=='undefined'&&HUB.drag&&e.pointerId===HUB.drag.id){
+    const d=HUB.drag; HUB.drag=null;
+    if(t==='pointerup'&&HUB.on&&d.moved<8&&typeof hub3Tap==='function') hub3Tap(e.clientX,e.clientY);
+  }
   if(stick&&e.pointerId===stick.id) stick=null;
   if(e.pointerId===ST.id) ST.id=null;
   ptrs.delete(e.pointerId);

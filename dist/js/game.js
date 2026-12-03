@@ -6558,13 +6558,25 @@ function key(e,d){
 }
 window.addEventListener('keydown',e=>key(e,true));
 window.addEventListener('keyup',e=>key(e,false));
-window.addEventListener('blur',()=>{keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;});
+window.addEventListener('blur',()=>{
+  keys.left=keys.right=keys.lift=keys.gas=false; ptrs.clear(); stick=null; ST.id=null;
+  if(typeof HUB!=='undefined'){HUB.keys={w:0,s:0,a:0,d:0,run:0}; HUB.stick={x:0,y:0,run:false}; HUB.drag=null;}
+});
 // A hidden page stops drawing frames, so the sound is set silent here: the ski after the flag would otherwise keep its engine going.
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseGame(); audioFrame();}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(typeof HUB!=='undefined'){HUB.keys={w:0,s:0,a:0,d:0,run:0}; HUB.stick={x:0,y:0,run:false}; HUB.drag=null;}
+    pauseGame(); audioFrame();
+  }
+});
 // A lifted finger or a key is a tap iOS accepts for starting sound again (a finger going down is not), wherever it lands.
 for(const t of ['pointerup','touchend','keydown']) window.addEventListener(t,audioWake,{capture:true,passive:true});
 cv.addEventListener('pointerdown',e=>{
-  if(typeof HUB!=='undefined'&&HUB.on){HUB.drag={id:e.pointerId,x:e.clientX}; try{cv.setPointerCapture(e.pointerId);}catch(err){} e.preventDefault(); return;}
+  if(typeof HUB!=='undefined'&&HUB.on){
+    HUB.drag={id:e.pointerId,x:e.clientX,sx:e.clientX,sy:e.clientY,moved:0};
+    try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    e.preventDefault(); return;
+  }
   if(gmode==='items'&&mode==='race'){const b=itemBtn(); if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+10){useItem(pl); e.preventDefault(); return;}}
   if(mode==='race'||mode==='count'){
     taps++; ST.tap=e.pointerId;
@@ -6575,7 +6587,11 @@ cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
 });
 cv.addEventListener('pointermove',e=>{
-  if(typeof HUB!=='undefined'&&HUB.on&&HUB.drag&&e.pointerId===HUB.drag.id){hub3Orbit(e.clientX-HUB.drag.x); HUB.drag.x=e.clientX; return;}
+  if(typeof HUB!=='undefined'&&HUB.on&&HUB.drag&&e.pointerId===HUB.drag.id){
+    const dx=e.clientX-HUB.drag.x;
+    HUB.drag.moved=Math.max(HUB.drag.moved,Math.hypot(e.clientX-HUB.drag.sx,e.clientY-HUB.drag.sy));
+    hub3Orbit(dx); HUB.drag.x=e.clientX; return;
+  }
   if(stick&&e.pointerId===stick.id){
     stick.x=e.clientX;
     // the track follows a thumb that slides past its end, so coming back steers at once
@@ -6584,7 +6600,10 @@ cv.addEventListener('pointermove',e=>{
   }else if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId,e.clientX);
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture']) cv.addEventListener(t,e=>{
-  if(typeof HUB!=='undefined'&&HUB.drag&&e.pointerId===HUB.drag.id) HUB.drag=null;
+  if(typeof HUB!=='undefined'&&HUB.drag&&e.pointerId===HUB.drag.id){
+    const d=HUB.drag; HUB.drag=null;
+    if(t==='pointerup'&&HUB.on&&d.moved<8&&typeof hub3Tap==='function') hub3Tap(e.clientX,e.clientY);
+  }
   if(stick&&e.pointerId===stick.id) stick=null;
   if(e.pointerId===ST.id) ST.id=null;
   ptrs.delete(e.pointerId);
@@ -7411,45 +7430,121 @@ function hubBannerTex(title,accentHex){
   return hubTex(hubAniso(t));
 }
 
-// Procedural stylized human figure (used while rigged GLTF loads or for cast without a dedicated .glb)
-function hubBuildActor(id,accentHex,isPlayer){
-  const g=new T3.Group(), h=hubHash(id);
-  const skins=['#e3b692','#c9926b','#9e6745','#6d4329','#d8a782','#b57d56'];
+// Procedural stylized human figure (used while rigged GLTF loads or for cast without a matching .glb)
+function hubBuildActor(id,accentHex,isPlayer,gender){
+  const g=new T3.Group(), h=hubHash(id), h2=hubHash(id+'b'), h3=hubHash(id+'c');
+  const isW=!isPlayer&&gender==='w';
+  const skins=['#e6ba96','#cf9870','#a46c49','#72472d','#dca984','#ba815a'];
   const skin=isPlayer?'#d8a782':skins[Math.floor(h*skins.length)];
-  const shirt=isPlayer?'#1a1e24':(accentHex||['#2d6ea3','#c8553d','#2a8a78','#8e5ea2','#c98a3e','#364958'][Math.floor(hubHash(id+'s')*6)]);
-  const pants=isPlayer?'#14181e':(h>.5?'#222c38':'#3d3830');
-  const hair=isPlayer?'#231b15':['#1a1512','#3d281a','#664628','#d0ccc4','#151316'][Math.floor(hubHash(id+'h')*5)];
+  const palette=['#2d6ea3','#c8553d','#2a8a78','#8e5ea2','#c98a3e','#364958','#d46b4e','#27788e'];
+  const shirt=isPlayer?'#1a1e24':(accentHex||palette[Math.floor(hubHash(id+'s')*palette.length)]);
+  const pants=isPlayer?'#14181e':['#1f2936','#3d3830','#2a343d','#c8bfa8','#1c2026'][Math.floor(hubHash(id+'p')*5)];
+  const hair=isPlayer?'#231b15':['#1a1512','#3d281a','#6e4b2a','#b8925a','#c8c4bc','#141216'][Math.floor(hubHash(id+'h')*6)];
+  const shoeC=isPlayer?'#1c2026':(h2>.5?'#222830':'#d8dde0');
 
   const mat=col=>hubTrack(new T3.MeshLambertMaterial({color:col}));
-  const M={skin:mat(skin),shirt:mat(shirt),pants:mat(pants),hair:mat(hair),shoe:mat('#1e2226')};
-  const part=(geo,m,px,py,pz,rx)=>{const o=new T3.Mesh(hubTrack(geo),m); o.position.set(px,py,pz); if(rx) o.rotation.x=rx; return o;};
+  const M={skin:mat(skin),shirt:mat(shirt),pants:mat(pants),hair:mat(hair),shoe:mat(shoeC),
+    sole:mat('#eceff2'),belt:mat('#1e1916'),trim:mat('#e6edf0'),glass:mat('#141a22')};
+  const part=(geo,m,px,py,pz,rx,rz)=>{const o=new T3.Mesh(hubTrack(geo),m); o.position.set(px,py,pz); if(rx) o.rotation.x=rx; if(rz) o.rotation.z=rz; return o;};
 
+  const shorts=!isPlayer&&h2<.46;
+  const sleeveless=!isPlayer&&(isW?h3<.52:h3<.25);
+  const hasCollar=!sleeveless&&h3>.52;
+  const hasCap=!isPlayer&&(isW?h>.76:h>.54);
+  const hasGlasses=!isPlayer&&hubHash(id+'g')>.56;
+
+  // Legs with shorts/pants distinction and two-tone deck shoes flush at y=0
+  const hipX=isW?.095:.112, legR0=isW?.068:.078, legR1=isW?.050:.060;
   const legL=new T3.Group(), legR=new T3.Group();
-  legL.position.set(-.11,.88,0); legR.position.set(.11,.88,0);
-  legL.add(part(new T3.CylinderGeometry(.075,.06,.78,8),M.pants,0,-.41,0));
-  legL.add(part(new T3.BoxGeometry(.13,.1,.24),M.shoe,0,-.83,.04));
-  legR.add(part(new T3.CylinderGeometry(.075,.06,.78,8),M.pants,0,-.41,0));
-  legR.add(part(new T3.BoxGeometry(.13,.1,.24),M.shoe,0,-.83,.04));
+  legL.position.set(-hipX,.86,0); legR.position.set(hipX,.86,0);
+  for(const lg of [legL,legR]){
+    if(shorts){
+      lg.add(part(new T3.CylinderGeometry(legR0,legR0*.92,.36,8),M.pants,0,-.18,0));
+      lg.add(part(new T3.CylinderGeometry(legR0*.82,legR1*.86,.44,8),M.skin,0,-.56,0));
+    }else{
+      lg.add(part(new T3.CylinderGeometry(legR0,legR1,.77,8),M.pants,0,-.39,0));
+    }
+    lg.add(part(new T3.BoxGeometry(.115,.065,.23),M.shoe,0,-.80,.035));
+    lg.add(part(new T3.BoxGeometry(.122,.028,.24),M.sole,0,-.846,.035));
+  }
   g.add(legL,legR);
 
-  const torso=part(new T3.CylinderGeometry(.20,.16,.58,10),M.shirt,0,1.18,0);
-  torso.scale.set(1.15,1,.72);
-  g.add(torso);
+  // Pelvis / waistband & belt detail
+  const hipW=isW?.175:.168;
+  const pelvis=part(new T3.CylinderGeometry(hipW*.92,hipW,.18,10),M.pants,0,.89,0);
+  pelvis.scale.set(1.12,1,.74); g.add(pelvis);
+  const belt=part(new T3.CylinderGeometry(hipW*.96,hipW*.96,.045,10),M.belt,0,.97,0);
+  belt.scale.set(1.13,1,.76); g.add(belt);
 
+  // Gender-aware torso + collar/neckline detail
+  const shW=isW?.178:.212, wW=isW?.136:.164;
+  const torso=part(new T3.CylinderGeometry(shW,wW,.50,10),M.shirt,0,1.22,0);
+  torso.scale.set(isW?1.08:1.18,1,isW?.70:.74); g.add(torso);
+  if(hasCollar){
+    const col=part(new T3.CylinderGeometry(.088,.10,.055,10),M.trim,0,1.46,.01);
+    col.scale.set(1.05,1,.88); g.add(col);
+  }else{
+    g.add(part(new T3.CylinderGeometry(.075,.085,.04,8),M.skin,0,1.46,.02));
+  }
+
+  // Arms with short-sleeve / sleeveless skin forearms and distinct hands
+  const armX=isW?.225:.275, armR0=isW?.046:.056, armR1=isW?.038:.046;
   const armL=new T3.Group(), armR=new T3.Group();
-  armL.position.set(-.27,1.40,0); armR.position.set(.27,1.40,0);
-  armL.add(part(new T3.CylinderGeometry(.055,.048,.52,7),M.shirt,0,-.24,0));
-  armL.add(part(new T3.SphereGeometry(.05,7,6),M.skin,0,-.53,0));
-  armR.add(part(new T3.CylinderGeometry(.055,.048,.52,7),M.shirt,0,-.24,0));
-  armR.add(part(new T3.SphereGeometry(.05,7,6),M.skin,0,-.53,0));
+  armL.position.set(-armX,1.41,0); armR.position.set(armX,1.41,0);
+  for(const am of [armL,armR]){
+    if(sleeveless){
+      am.add(part(new T3.CylinderGeometry(armR0,armR1,.50,8),M.skin,0,-.25,0));
+    }else{
+      am.add(part(new T3.CylinderGeometry(armR0*1.08,armR0*.98,.20,8),M.shirt,0,-.10,0));
+      am.add(part(new T3.CylinderGeometry(armR0*.90,armR1,.31,8),M.skin,0,-.34,0));
+    }
+    am.add(part(new T3.SphereGeometry(armR1*1.05,7,6),M.skin,0,-.52,0));
+  }
   g.add(armL,armR);
 
-  g.add(part(new T3.CylinderGeometry(.06,.065,.12,8),M.skin,0,1.50,0));
+  // Neck + sculpted head + gender-aware hair + optional cap/sunglasses
+  g.add(part(new T3.CylinderGeometry(.052,.058,.13,8),M.skin,0,1.51,0));
   const head=new T3.Group(); head.position.set(0,1.65,0);
-  head.add(part(new T3.SphereGeometry(.135,12,10),M.skin,0,0,0));
-  head.add(part(new T3.SphereGeometry(.142,10,8,0,TAU,0,Math.PI*.56),M.hair,0,.02,-.01));
+  const skull=part(new T3.SphereGeometry(isW?.126:.134,12,10),M.skin,0,0,0);
+  skull.scale.set(.94,1.06,.98); head.add(skull);
+
+  if(isW){
+    head.add(part(new T3.SphereGeometry(.134,10,8,0,TAU,0,Math.PI*.60),M.hair,0,.02,-.01));
+    if(h3<.45){
+      // Long draped back hair
+      const back=part(new T3.CylinderGeometry(.11,.13,.30,9),M.hair,0,-.12,-.06);
+      back.scale.set(1.05,1,.65); head.add(back);
+    }else if(h3<.78){
+      // High bun / ponytail
+      head.add(part(new T3.SphereGeometry(.068,8,7),M.hair,0,.09,-.12));
+    }else{
+      // Chin-length bob
+      const bob=part(new T3.CylinderGeometry(.125,.132,.18,9),M.hair,0,-.05,-.03);
+      bob.scale.set(1.04,1,.88); head.add(bob);
+    }
+  }else{
+    head.add(part(new T3.SphereGeometry(.140,10,8,0,TAU,0,Math.PI*.52),M.hair,0,.025,-.01));
+    if(!isPlayer&&h3>.64){
+      // Subtle short beard/jawline shade
+      const beard=part(new T3.SphereGeometry(.124,10,6,0,TAU,Math.PI*.56,Math.PI*.36),M.hair,0,-.015,.018);
+      beard.scale.set(.92,.96,.95); head.add(beard);
+    }
+  }
+
+  if(hasCap){
+    const capM=mat(h2>.5?'#1c232b':shirt);
+    head.add(part(new T3.SphereGeometry(.144,10,7,0,TAU,0,Math.PI*.48),capM,0,.032,0));
+    const bill=part(new T3.BoxGeometry(.17,.022,.14),capM,0,.042,.12,.08);
+    head.add(bill);
+  }
+  if(hasGlasses){
+    head.add(part(new T3.BoxGeometry(.056,.032,.02),M.glass,-.04,.012,.124));
+    head.add(part(new T3.BoxGeometry(.056,.032,.02),M.glass,.04,.012,.124));
+    head.add(part(new T3.BoxGeometry(.032,.01,.018),M.glass,0,.016,.126));
+  }
   g.add(head);
 
+  if(isW) g.scale.setScalar(.965);
   const sh=new T3.Mesh(hubTrack(new T3.CircleGeometry(.36,16)),hubTrack(new T3.MeshBasicMaterial({color:0x05080c,transparent:true,opacity:.42,depthWrite:false})));
   sh.rotation.x=-Math.PI/2; sh.position.y=.015; g.add(sh);
 
@@ -7491,7 +7586,8 @@ function hubLoadPerson(name){
     });
     const wrap=new T3.Group();
     if(hasBones&&bMaxY-bMinY>.4){
-      const footPad=Math.min(.04,Math.max(0,bMinY));
+      // Toe/foot bones sit inside the shoe at bMinY above the sole (sole sits at y=0 in authored space).
+      const footPad=Math.max(0,bMinY);
       const h=Math.max(.5,(bMaxY-bMinY)+footPad);
       const sc=1.78/h;
       root.scale.setScalar(sc);
@@ -7514,9 +7610,11 @@ function hubAttachRig(actor,name,preferDance){
   hubLoadPerson(name).then(res=>{
     if(!HUB.on||!actor.group||!actor.group.parent) return;
     if(res.wrap.parent) res.wrap.parent.remove(res.wrap);
+    res.wrap.position.set(0,0,0);
     if(actor.fallback) actor.fallback.visible=false;
     actor.group.add(res.wrap);
     actor.rigWrap=res.wrap;
+    actor.rigRoot=res.root;
     if(res.clips.length){
       const mixer=new T3.AnimationMixer(res.root);
       const find=rx=>res.clips.find(c=>rx.test(c.name||''));
@@ -7524,7 +7622,7 @@ function hubAttachRig(actor,name,preferDance){
       const runC=find(/run/i)||walkC;
       const danceC=find(/strut|dance|beats/i)||null;
       const acts={};
-      if(walkC){acts.walk=mixer.clipAction(walkC); acts.walk.play(); acts.walk.setEffectiveWeight(1); acts.walk.timeScale=0; acts.walk.time=(walkC.duration||1)*.22;}
+      if(walkC){acts.walk=mixer.clipAction(walkC); acts.walk.play(); acts.walk.setEffectiveWeight(1); acts.walk.timeScale=0; acts.walk.time=0;}
       if(runC&&runC!==walkC){acts.run=mixer.clipAction(runC); acts.run.play(); acts.run.setEffectiveWeight(0);}
       if(danceC){acts.dance=mixer.clipAction(danceC); acts.dance.play(); acts.dance.setEffectiveWeight(0);}
       if(preferDance&&acts.dance){
@@ -7577,11 +7675,15 @@ function hubBuildSki(me){
       if(!HUB.on||!g.parent) return;
       const o=gl.scene;
       o.traverse(m=>{
-        if(!m.isMesh) return;
-        const M=m.material;
-        for(const t of [M.map,M.emissiveMap]) if(t) t.encoding=T3.LinearEncoding;
-        if(G.env){M.envMap=G.env; M.envMapIntensity=.55;}
-        M.needsUpdate=true;
+        if(!m.isMesh&&!m.isSkinnedMesh) return;
+        const mats=Array.isArray(m.material)?m.material:[m.material];
+        for(const M of mats){
+          if(!M) continue;
+          for(const t of [M.map,M.emissiveMap]) if(t) t.encoding=T3.LinearEncoding;
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.55;}
+          if(m.isSkinnedMesh) M.skinning=true;
+          M.needsUpdate=true;
+        }
       });
       o.updateMatrixWorld(true);
       let b=new T3.Box3().setFromObject(o), sz=b.getSize(new T3.Vector3());
@@ -8130,21 +8232,25 @@ function hub3Set(on,opts){
 
   // Player avatar: hero-race on race days, hero-club evening/night, hero-casual daytime
   const plGroup=new T3.Group(); plGroup.position.set(0,0,5.6);
-  const plFb=hubBuildActor('player',HUB.opts.accent,true);
+  const plFb=hubBuildActor('player',HUB.opts.accent,true,'m');
   plGroup.add(plFb); scene.add(plGroup);
-  HUB.pl={group:plGroup,fallback:plFb,x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,mixer:null,acts:null,mode:'idle'};
+  HUB.pl={group:plGroup,fallback:plFb,x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,mixer:null,acts:null,rigWrap:null,rigRoot:null,mode:'idle'};
   const heroRig=HUB.opts.raceDay?'hero-race':(night||evening)?'hero-club':'hero-casual';
   hubAttachRig(HUB.pl,heroRig,false);
 
-  // Present NPCs around the paddock — wire all 10 dedicated/extra rigged cast models
-  const HUB_RIGS={camille:'camille',nico:'nico',vale:'vale',dalia:'dalia',jali:'jali',lux:'lux',nour:'nour',rory:'rory',yoyi:'yoyi'};
+  // Present NPCs around the paddock — only attach a GLB rig when the character's current casting/gender matches that model
+  const HUB_RIGS={
+    camille:{rig:'camille',g:'w'},nico:{rig:'nico',g:'m'},vale:{rig:'vale',g:'w'},
+    dalia:{rig:'dalia',g:'w'},jali:{rig:'jali',g:'w'},lux:{rig:'lux',g:'w'},
+    nour:{rig:'nour',g:'w'},rory:{rig:'rory',g:'m'},yoyi:{rig:'yoyi',g:'m'}
+  };
   const people=Array.isArray(HUB.opts.people)?HUB.opts.people.slice(0,8):[];
   const usedRig=new Set();
   HUB.npcs=[];
   people.forEach((p,i)=>{
     const sp=HUB_SPOTS[i%HUB_SPOTS.length];
     const g=new T3.Group(); g.position.set(sp[0],0,sp[1]); g.rotation.y=sp[2];
-    const fb=hubBuildActor(p.id,p.color||HUB.opts.accent,false);
+    const fb=hubBuildActor(p.id,p.color||HUB.opts.accent,false,p.gender||'');
     g.add(fb); scene.add(g);
     const ring=new T3.Mesh(
       hubTrack(new T3.RingGeometry(.52,.64,24)),
@@ -8153,14 +8259,12 @@ function hub3Set(on,opts){
     ring.rotation.x=-Math.PI/2; ring.position.y=.02; g.add(ring);
 
     const npc={
-      id:p.id,name:p.name,role:p.role||'',color:p.color||HUB.opts.accent||'#ff8a3d',
+      id:p.id,name:p.name,role:p.role||'',gender:p.gender||'',color:p.color||HUB.opts.accent||'#ff8a3d',
       group:g,fallback:fb,ring,x:sp[0],z:sp[1],baseYaw:sp[2],yaw:sp[2],
-      bob:i*1.3,greet:0,wasNear:false,mixer:null,acts:null,mode:'idle'
+      bob:i*1.3,greet:0,wasNear:false,mixer:null,acts:null,rigWrap:null,rigRoot:null,mode:'idle'
     };
-    let rigName=null;
-    if(HUB_RIGS[p.id]&&!usedRig.has(HUB_RIGS[p.id])) rigName=HUB_RIGS[p.id];
-    else if((night||evening)&&!usedRig.has('extra-rapper')) rigName='extra-rapper';
-    else if((night||evening)&&!usedRig.has('extra-rocker')) rigName='extra-rocker';
+    const entry=HUB_RIGS[p.id];
+    const rigName=entry&&!usedRig.has(entry.rig)&&(!p.gender||p.gender===entry.g)?entry.rig:null;
     if(rigName){usedRig.add(rigName); hubAttachRig(npc,rigName,(rigName==='vale'||rigName==='lux'||rigName==='nour')&&night);}
     HUB.npcs.push(npc);
   });
@@ -8173,8 +8277,22 @@ function hub3Set(on,opts){
 function hub3Dispose(){
   if(!HUB.on&&!HUB.scene) return;
   HUB.on=false; HUB.near=null; HUB.drag=null;
-  if(HUB.pl&&HUB.pl.rigWrap&&HUB.pl.rigWrap.parent) HUB.pl.rigWrap.parent.remove(HUB.pl.rigWrap);
-  for(const n of HUB.npcs) if(n.rigWrap&&n.rigWrap.parent) n.rigWrap.parent.remove(n.rigWrap);
+  const disposeActor=a=>{
+    if(!a) return;
+    if(a.mixer){
+      try{a.mixer.stopAllAction();}catch(e){}
+      try{if(a.rigRoot) a.mixer.uncacheRoot(a.rigRoot);}catch(e){}
+      a.mixer=null; a.acts=null;
+    }
+    if(a.rigWrap){
+      a.rigWrap.position.set(0,0,0);
+      if(a.rigWrap.parent) a.rigWrap.parent.remove(a.rigWrap);
+      a.rigWrap=null;
+    }
+    a.rigRoot=null;
+  };
+  disposeActor(HUB.pl);
+  for(const n of HUB.npcs) disposeActor(n);
   for(const d of HUB.disposables) try{if(d&&d.dispose) d.dispose();}catch(e){}
   for(const t of HUB.textures) try{if(t&&t.dispose) t.dispose();}catch(e){}
   HUB.disposables=[]; HUB.textures=[]; HUB.npcs=[]; HUB.boats=[]; HUB.buoys=[]; HUB.birds=[]; HUB.palms=[];
@@ -8228,6 +8346,32 @@ function hub3Proj(x,y,z){
   return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H];
 }
 
+// Tap directly on an NPC (body or overhead badge) or the ski on screen to talk/customize
+function hub3Tap(sx,sy){
+  if(!HUB.on||!HUB.cam||!HUB.opts) return false;
+  const segDist=(px,py,a,b)=>{
+    if(!a&&!b) return Infinity;
+    if(!a) return Math.hypot(px-b[0],py-b[1]);
+    if(!b) return Math.hypot(px-a[0],py-a[1]);
+    const dx=b[0]-a[0], dy=b[1]-a[1], l2=dx*dx+dy*dy;
+    const t=l2>1?clamp(((px-a[0])*dx+(py-a[1])*dy)/l2,0,1):0;
+    return Math.hypot(px-(a[0]+dx*t),py-(a[1]+dy*t));
+  };
+  let best=null, bestD=Infinity;
+  for(const n of HUB.npcs){
+    const d=segDist(sx,sy,hub3Proj(n.x,.25,n.z),hub3Proj(n.x,2.10,n.z));
+    if(d<56&&d<bestD){bestD=d; best={kind:'talk',id:n.id};}
+  }
+  if(HUB.ski){
+    const d=segDist(sx,sy,hub3Proj(HUB.ski.x,.80,HUB.ski.z),hub3Proj(HUB.ski.x,1.95,HUB.ski.z));
+    if(d<72&&d<bestD){bestD=d; best={kind:'ski'};}
+  }
+  if(!best) return false;
+  if(best.kind==='talk'&&HUB.opts.onTalk){HUB.opts.onTalk(best.id); return true;}
+  if(best.kind==='ski'&&HUB.opts.onSki){HUB.opts.onSki(); return true;}
+  return false;
+}
+
 function hub3AnimateRig(actor,dt,moving,running,greeting){
   if(actor.mixer&&actor.acts){
     const a=actor.acts;
@@ -8259,11 +8403,21 @@ function hub3AnimateRig(actor,dt,moving,running,greeting){
       if(actor.mode!=='idle'){
         if(a.run) a.run.setEffectiveWeight(0);
         if(a.dance) a.dance.setEffectiveWeight(0);
-        if(a.walk){
-          a.walk.setEffectiveWeight(1); a.walk.timeScale=0;
-          a.walk.time=(a.walk.getClip().duration||1)*.22;
-        }
+        if(a.walk){a.walk.setEffectiveWeight(1); a.walk.timeScale=0;}
         actor.mode='idle';
+      }
+      if(a.walk){
+        // Smoothly return walk cycle to t=0 (neutral standing pose) instead of freezing mid-stride
+        const dur=a.walk.getClip().duration||1;
+        let tm=((a.walk.time%dur)+dur)%dur;
+        if(tm>.015&&dur-tm>.015){
+          const step=Math.min(1,dt*8);
+          tm=tm>dur*.5?tm+(dur-tm)*step:tm*(1-step);
+          if(tm>=dur-.015||tm<=.015) tm=0;
+          a.walk.time=tm;
+        }else if(a.walk.time!==0){
+          a.walk.time=0;
+        }
       }
       actor.mixer.update(0);
     }
@@ -8296,10 +8450,14 @@ function hub3AnimateRig(actor,dt,moving,running,greeting){
       actor.fallback.position.y=Math.sin(actor.bob)*.015;
     }
   }
-  if(actor.rigWrap&&!moving&&actor.mode!=='dance'){
-    actor.bob+=dt*2.0;
-    const greetHop=greeting>0?Math.sin(greeting*Math.PI)*.035:0;
-    actor.rigWrap.position.y=Math.sin(actor.bob)*.01+greetHop;
+  if(actor.rigWrap){
+    if(moving||actor.mode==='dance'){
+      actor.rigWrap.position.y=0;
+    }else{
+      actor.bob+=dt*2.0;
+      const greetHop=greeting>0?Math.sin(greeting*Math.PI)*.035:0;
+      actor.rigWrap.position.y=(1+Math.sin(actor.bob))*.005+greetHop;
+    }
   }
 }
 
@@ -8424,12 +8582,26 @@ function hub3Frame(dt){
     bd.wL.rotation.z=flap; bd.wR.rotation.z=-flap;
   }
 
-  // Smooth third-person camera with exponential damping
-  const dist=W<H?5.8:5.0, height=W<H?3.1:2.65;
-  const cx=pl.x+Math.sin(HUB.camYaw)*dist, cz=pl.z+Math.cos(HUB.camYaw)*dist;
+  // Smooth third-person camera with gantry (z=-9.3) & canopy (z=-7) clip avoidance
+  const baseDist=W<H?5.8:5.0, baseH=W<H?3.1:2.65;
+  const snY=Math.sin(HUB.camYaw), csY=Math.cos(HUB.camYaw);
+  let effDist=baseDist, effH=baseH;
+  if(csY<-.05){
+    const maxZDist=(pl.z-(-8.5))/(-csY);
+    if(maxZDist<effDist) effDist=clamp(maxZDist,2.2,baseDist);
+  }
+  let cx=pl.x+snY*effDist, cz=pl.z+csY*effDist;
+  const inCanopy=(x,z)=>z<-4.8&&z>-9.2&&((x>-6.3&&x<-1.9)||(x>1.7&&x<6.1));
+  if(inCanopy(cx,cz)||inCanopy((pl.x+cx)*.5,(pl.z+cz)*.5)){
+    effDist=Math.min(effDist,3.4);
+    effH=Math.min(effH,2.08);
+    cx=pl.x+snY*effDist; cz=pl.z+csY*effDist;
+  }
+  cx=clamp(cx,-11.5,11.5);
+  cz=clamp(cz,-8.5,15.8);
   const k=1-Math.exp(-7.5*dt);
-  HUB.v2.set(cx,height,cz);
-  HUB.v3.set(pl.x-Math.sin(HUB.camYaw)*1.2,1.42,pl.z-Math.cos(HUB.camYaw)*1.2);
+  HUB.v2.set(cx,effH,cz);
+  HUB.v3.set(pl.x-snY*1.2,1.42,pl.z-csY*1.2);
   HUB.camPos.lerp(HUB.v2,k);
   HUB.camLook.lerp(HUB.v3,k);
   HUB.cam.position.copy(HUB.camPos);
@@ -8534,7 +8706,7 @@ function cityOff(){
   HX.on=false; HX.pro=false; hxReset();
   gar=free.gar; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder;
   Object.assign(opt,free.opt); QUAL=free.qual; free=null; pro=null;
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   proPlate(false);
   document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.toCity.textContent='Back to the tour'; el.go.hidden=false;
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false; setLive(false); hudLabels();
@@ -8587,7 +8759,7 @@ function hsOpen(c){
   gar=proGarage();
   if(gmode==='drag'){const o=HX.opp>=0?HX.opp:(sel.r+1)%RACERS.length; ladder={round:HX.level,opp:[o,o,o]};}
   tab='h';
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   mode='idle'; paused=false; resAt=0; resAction=startCountdown; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
   // One sound switch with the tour: its setting in You (tour.snd, on unless '0'), read at every open, since it can change between them.
   opt.sound=(()=>{try{return localStorage.getItem('tour.snd')!=='0';}catch(e){return true;}})()?'on':'off';
@@ -8597,7 +8769,7 @@ function hsOpen(c){
 }
 // The racing lets go of the screen: plates down, sound asleep, nothing running.
 function hsQuiet(){
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
   if(typeof g3Preview==='function'&&HX.kind==='preview') g3Preview(false);
   if(typeof hub3Set==='function'&&HX.kind==='hub') hub3Set(false);
@@ -8656,13 +8828,14 @@ window.HS={
   // The walkable 3D paddock/marina hub in story mode.
   hub(on,opts){
     if(!HX.on||typeof hub3Set!=='function') return false;
-    if(!on){if(HX.kind==='hub'){hsQuiet(); HX.kind='';} return true;}
+    if(!on){if(HX.kind==='hub'){hsQuiet(); HX.kind='';} else document.body.classList.remove('hubing'); return true;}
     if(!G.on) return false;
     hxReset(); HX.kind='hub';
     mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false);
     audioFrame(); audioSleep();
     window.CITYON=false; resize();
     const ok=hub3Set(true,opts);
+    document.body.classList.toggle('hubing',!!ok);
     if(!ok){hsQuiet(); HX.kind='';}
     return ok;
   },
@@ -8725,7 +8898,6 @@ window.HS={
         key:typeof g3SkinKey==='function'&&s.sh?g3SkinKey(s,0):'',skin:s.skin||null}))};
   }
 };
-
 const pick=(k,n,dflt)=>{const v=parseInt(load(k),10); return v>=0&&v<n?v:dflt;};
 sel.r=pick('racer',RACERS.length,RACERS.length-1);   // a new player rides as Dustin
 sel.c=pick('craft',CRAFTS.length,0); sel.s=pick('site',SITES.length,0);

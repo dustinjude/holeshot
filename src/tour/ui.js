@@ -185,7 +185,8 @@ function hereView(){
   const acts=placeActs(S.at);
   const btn=(lab,attr,sub,dis,cls="")=>`<button type="button" class="act${cls}" ${attr} aria-label="${esc(lab)}"${dis?" disabled":""}><span>${esc(lab)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
   const list=[];
-  if(HS&&typeof HS.hub==="function"){
+  const HUB_KINDS={pits:1,marina:1,yard:1,shop:1,beach:1,trip:1};
+  if(HS&&typeof HS.hub==="function"&&L[S.at]&&HUB_KINDS[L[S.at].kind]){
     const hereN=(HOOK.present(S.at)||[]).length;
     list.push(btn("Walk in 3D",`data-x="${xa(()=>walk3Open())}"`,(hereN?hereN+" around · ":"")+"free roam & ski",false," hot"));
   }

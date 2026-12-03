@@ -68,7 +68,7 @@ function cityOff(){
   HX.on=false; HX.pro=false; hxReset();
   gar=free.gar; sel.r=free.r; sel.c=free.c; sel.paint=free.paint; riv=free.riv; autoPace=free.autoPace; gmode=free.gmode; ladder=free.ladder;
   Object.assign(opt,free.opt); QUAL=free.qual; free=null; pro=null;
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   proPlate(false);
   document.body.classList.remove('city'); document.body.classList.toggle('drag',gmode==='drag'); el.toSetup.textContent='Back to setup'; el.toCity.textContent='Back to the tour'; el.go.hidden=false;
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false; setLive(false); hudLabels();
@@ -121,7 +121,7 @@ function hsOpen(c){
   gar=proGarage();
   if(gmode==='drag'){const o=HX.opp>=0?HX.opp:(sel.r+1)%RACERS.length; ladder={round:HX.level,opp:[o,o,o]};}
   tab='h';
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   mode='idle'; paused=false; resAt=0; resAction=startCountdown; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=false;
   // One sound switch with the tour: its setting in You (tour.snd, on unless '0'), read at every open, since it can change between them.
   opt.sound=(()=>{try{return localStorage.getItem('tour.snd')!=='0';}catch(e){return true;}})()?'on':'off';
@@ -131,7 +131,7 @@ function hsOpen(c){
 }
 // The racing lets go of the screen: plates down, sound asleep, nothing running.
 function hsQuiet(){
-  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
+  cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering','hubing');
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
   if(typeof g3Preview==='function'&&HX.kind==='preview') g3Preview(false);
   if(typeof hub3Set==='function'&&HX.kind==='hub') hub3Set(false);
@@ -190,13 +190,14 @@ window.HS={
   // The walkable 3D paddock/marina hub in story mode.
   hub(on,opts){
     if(!HX.on||typeof hub3Set!=='function') return false;
-    if(!on){if(HX.kind==='hub'){hsQuiet(); HX.kind='';} return true;}
+    if(!on){if(HX.kind==='hub'){hsQuiet(); HX.kind='';} else document.body.classList.remove('hubing'); return true;}
     if(!G.on) return false;
     hxReset(); HX.kind='hub';
     mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false);
     audioFrame(); audioSleep();
     window.CITYON=false; resize();
     const ok=hub3Set(true,opts);
+    document.body.classList.toggle('hubing',!!ok);
     if(!ok){hsQuiet(); HX.kind='';}
     return ok;
   },

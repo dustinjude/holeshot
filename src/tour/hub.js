@@ -11,6 +11,7 @@ function walk3Open(){
     id:k,
     name:(P[k]&&P[k].n)||k,
     role:(P[k]&&P[k].role)||"",
+    gender:(typeof castOfK==="function"&&castOfK(k))||(P[k]&&P[k].g==="she"?"w":P[k]&&P[k].g==="he"?"m":""),
     color:(P[k]&&P[k].col)||getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d"
   }));
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";

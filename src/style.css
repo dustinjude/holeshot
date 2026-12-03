@@ -40,6 +40,7 @@ body{background:var(--water);color:var(--foam);font-family:var(--body);overflow:
 .sub{position:fixed;z-index:3;top:calc(env(safe-area-inset-top,0px) + 82px);left:max(16px,env(safe-area-inset-left,0px));
   display:none;flex-direction:column;gap:9px;align-items:flex-start;pointer-events:none}
 body.live .sub{display:flex}
+body.hubing .hud,body.hubing .sub,body.hubing #pauseBtn{display:none}
 .icon{pointer-events:auto;appearance:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(241,251,248,.55);
   background:rgba(var(--ink-rgb),.55);color:var(--foam);display:grid;place-items:center;cursor:pointer;padding:0}
 .icon svg{width:16px;height:16px;display:block}
