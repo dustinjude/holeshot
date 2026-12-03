@@ -3015,7 +3015,7 @@ function postFlow(g,done){
   if(protestDue(g,x))st.push(nx=>protestFlow(g,x,nx));
   st.push(nx=>{if(x.band==="win"||x.band==="pod")return podium(g,x,nx);nx()});
   st.push(nx=>pressConf(g,x,nx));
-  if(!x.forfeit)st.push(nx=>paddockMic(g,x,"post",nx));
+  st.push(nx=>{if(x.forfeit||x.pressPlayed)return nx();paddockMic(g,x,"post",nx)});
   st.push(nx=>card("The standings",standText(g,x),[["Go on",nx]],"standings"));
   st.push(nx=>{const ks=stakers().filter(k=>HOOK.inTown(k)&&P[k].ri==null).map(k=>[k,raceLine(k,x)]).filter(a=>a[1]).slice(0,2);
     if(!ks.length)return nx();cut("After the race",ks.map(([k,l])=>({bg:PITS,who:[[k,pp(k).mood]],say:[[k,l]],_k:k})),[["Go on",nx]],{src:"racelines"})});
@@ -3053,6 +3053,7 @@ function podium(g,x,done){
 function pressConf(g,x,done){
   const qs=[];for(const k of seamPeople("press"))for(const q of arr(linesOf(k).seam.press))if(q&&whenOk(k,q.when))qs.push([k,q]);
   if(!qs.length)return done();
+  x.pressPlayed=1;
   steps(qs.slice(0,3).map(([k,q])=>nx=>{
     const sub=benched(k),say=arr(q.say).map(([w,t])=>[sub&&w===k?"A stand-in":w,t]),v=arr(q.v).map(e=>Object.assign({},e,{say:e.say&&sub?arr(e.say).map(([w,t])=>[w===k?"A stand-in":w,t]):e.say}));
     const ch=arr(q.ch).map(c=>choiceOf(k,c,"The press conference",()=>{const gr=c.fx&&c.fx.grudge;if(gr)for(const r0 of Object.keys(gr))if(gr[r0]>0)x.calledout=r0;nx()})).filter(Boolean);
@@ -3807,6 +3808,10 @@ slotHook(5.3,"weekend",()=>{const x=S.res[S.leg];if(x&&x.done&&!K6().wk[S.leg]){
 function weekend6(res){
   const F=RK("fame"),M=RK("spm"),b=res.band||"pts";
   if(res.purse&&!res.paid){purse(res.purse,"purse");res.paid=1}
+  if(!res.dns&&!res.skipped&&!res.forfeit&&b!=="dnf"&&(typeof heatBars==="function"?heatBars():0)<2){
+    const stip=S.fol>=50000?2000:S.fol>=10000?1200:S.fol>=5000?600:0;
+    if(stip){earn(stip,"appearance fee");log("Promoter appearance fee: "+$$(stip)+".")}
+  }
   if(res.p)betJudge(res.p);
   const base=F[b]||0,k=K6();
   folAdd(base+(res.holeshot||res.hs1?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);
@@ -7665,13 +7670,20 @@ let HUB_ON=false, HUB_NEAR=null, HUB_STK=null;
 function walk3Open(){
   if(HUB_ON||!S||S.over||!HS||typeof HS.hub!=="function") return;
   const here=HOOK.present(S.at)||[];
-  const people=here.map(k=>({
-    id:k,
-    name:(P[k]&&P[k].n)||k,
-    role:(P[k]&&P[k].role)||"",
-    gender:(typeof castOfK==="function"&&castOfK(k))||(P[k]&&P[k].g==="she"?"w":P[k]&&P[k].g==="he"?"m":""),
-    color:(P[k]&&P[k].col)||getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d"
-  }));
+  const people=here.map(k=>{
+    let tag="";
+    if(typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k)) tag="grudge";
+    else if(typeof wRelDateOk==="function"&&wRelDateOk(k)) tag="heart";
+    else if((typeof chatsFor==="function"&&chatsFor(k).length>0)||!(S.pp[k]&&S.pp[k].met)) tag="new";
+    return {
+      id:k,
+      name:(P[k]&&P[k].n)||k,
+      role:(P[k]&&P[k].role)||"",
+      gender:(typeof castOfK==="function"&&castOfK(k))||(P[k]&&P[k].g==="she"?"w":P[k]&&P[k].g==="he"?"m":""),
+      color:(P[k]&&P[k].col)||getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d",
+      tag
+    };
+  });
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";
   const light=typeof slotName==="function"?slotName(S.sl).toLowerCase():(typeof lightOf==="function"?lightOf({}):"afternoon");
   const me=typeof racerSpec==="function"?racerSpec(S.me):null;
@@ -7728,9 +7740,12 @@ function walk3SyncNear(t){
   }
   hint.hidden=true;
   act.hidden=false;
-  act.innerHTML=t.kind==="talk"
-    ? `<span>Talk to ${esc(t.name)}</span><small>E / Tap</small>`
-    : `<span>${esc(t.name)}</span><small>Paint & Entry</small>`;
+  if(t.kind==="talk"){
+    const sub=t.tag==="grudge"?"Grudge / Talk":t.tag==="heart"?"Slip Away ♥ / Talk":"E / Tap";
+    act.innerHTML=`<span>Talk to ${esc(t.name)}</span><small>${esc(sub)}</small>`;
+  }else{
+    act.innerHTML=`<span>${esc(t.name)}</span><small>Paint & Entry</small>`;
+  }
 }
 
 // Button taps & touch thumbstick inside the transparent Shadow DOM hub overlay

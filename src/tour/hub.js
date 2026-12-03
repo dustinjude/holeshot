@@ -7,13 +7,20 @@ let HUB_ON=false, HUB_NEAR=null, HUB_STK=null;
 function walk3Open(){
   if(HUB_ON||!S||S.over||!HS||typeof HS.hub!=="function") return;
   const here=HOOK.present(S.at)||[];
-  const people=here.map(k=>({
-    id:k,
-    name:(P[k]&&P[k].n)||k,
-    role:(P[k]&&P[k].role)||"",
-    gender:(typeof castOfK==="function"&&castOfK(k))||(P[k]&&P[k].g==="she"?"w":P[k]&&P[k].g==="he"?"m":""),
-    color:(P[k]&&P[k].col)||getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d"
-  }));
+  const people=here.map(k=>{
+    let tag="";
+    if(typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k)) tag="grudge";
+    else if(typeof wRelDateOk==="function"&&wRelDateOk(k)) tag="heart";
+    else if((typeof chatsFor==="function"&&chatsFor(k).length>0)||!(S.pp[k]&&S.pp[k].met)) tag="new";
+    return {
+      id:k,
+      name:(P[k]&&P[k].n)||k,
+      role:(P[k]&&P[k].role)||"",
+      gender:(typeof castOfK==="function"&&castOfK(k))||(P[k]&&P[k].g==="she"?"w":P[k]&&P[k].g==="he"?"m":""),
+      color:(P[k]&&P[k].col)||getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d",
+      tag
+    };
+  });
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";
   const light=typeof slotName==="function"?slotName(S.sl).toLowerCase():(typeof lightOf==="function"?lightOf({}):"afternoon");
   const me=typeof racerSpec==="function"?racerSpec(S.me):null;
@@ -70,9 +77,12 @@ function walk3SyncNear(t){
   }
   hint.hidden=true;
   act.hidden=false;
-  act.innerHTML=t.kind==="talk"
-    ? `<span>Talk to ${esc(t.name)}</span><small>E / Tap</small>`
-    : `<span>${esc(t.name)}</span><small>Paint & Entry</small>`;
+  if(t.kind==="talk"){
+    const sub=t.tag==="grudge"?"Grudge / Talk":t.tag==="heart"?"Slip Away ♥ / Talk":"E / Tap";
+    act.innerHTML=`<span>Talk to ${esc(t.name)}</span><small>${esc(sub)}</small>`;
+  }else{
+    act.innerHTML=`<span>${esc(t.name)}</span><small>Paint & Entry</small>`;
+  }
 }
 
 // Button taps & touch thumbstick inside the transparent Shadow DOM hub overlay

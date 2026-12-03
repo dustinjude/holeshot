@@ -937,9 +937,21 @@ function hub3Set(on,opts){
     );
     ring.rotation.x=-Math.PI/2; ring.position.y=.02; g.add(ring);
 
+    const tag=p.tag||'';
+    let beacon=null;
+    if(tag){
+      const bCol=tag==='grudge'?'#ff7b29':tag==='heart'?'#ff4fa3':'#35d6e8';
+      beacon=new T3.Mesh(
+        hubTrack(new T3.OctahedronGeometry(.11,0)),
+        hubTrack(new T3.MeshBasicMaterial({color:bCol,transparent:true,opacity:.9}))
+      );
+      beacon.position.y=2.36;
+      g.add(beacon);
+    }
+
     const npc={
-      id:p.id,name:p.name,role:p.role||'',gender:p.gender||'',color:p.color||HUB.opts.accent||'#ff8a3d',
-      group:g,fallback:fb,ring,x:sp[0],z:sp[1],baseYaw:sp[2],yaw:sp[2],
+      id:p.id,name:p.name,role:p.role||'',gender:p.gender||'',color:p.color||HUB.opts.accent||'#ff8a3d',tag,
+      group:g,fallback:fb,ring,beacon,x:sp[0],z:sp[1],baseYaw:sp[2],yaw:sp[2],
       bob:i*1.3,greet:0,wasNear:false,mixer:null,acts:null,rigWrap:null,rigRoot:null,mode:'idle'
     };
     const entry=HUB_RIGS[p.id];
@@ -1195,11 +1207,15 @@ function hub3Frame(dt){
     n.yaw+=angDiff(targetYaw,n.yaw)*(1-Math.exp(-(close?6:1.8)*dt));
     n.group.rotation.y=n.yaw;
     hub3AnimateRig(n,dt,false,false,n.greet);
-    if(d<bestD){bestD=d; best={kind:'talk',id:n.id,name:n.name,role:n.role};}
+    if(d<bestD){bestD=d; best={kind:'talk',id:n.id,name:n.name,role:n.role,tag:n.tag};}
     if(n.ring){
       const nearMe=d<2.9;
       n.ring.material.opacity=nearMe?.58+.18*Math.sin(HUB.clock*4.5):.18;
       n.ring.scale.setScalar(nearMe?1.08+.05*Math.sin(HUB.clock*4.5):1);
+    }
+    if(n.beacon){
+      n.beacon.rotation.y=HUB.clock*2.2+n.bob;
+      n.beacon.position.y=2.36+Math.sin(HUB.clock*3.2+n.bob)*.08;
     }
   }
   if(HUB.ski){
@@ -1307,7 +1323,9 @@ function hub3Frame(dt){
   };
   for(const n of HUB.npcs){
     const hot=HUB.near&&HUB.near.kind==='talk'&&HUB.near.id===n.id;
-    drawTag(n.x,2.08,n.z,n.name.toUpperCase(),n.color,hot,hot?'TALK':null);
+    const tagCol=n.tag==='grudge'?'#ff7b29':n.tag==='heart'?'#ff4fa3':n.tag==='new'?'#35d6e8':n.color;
+    const sub=hot?(n.tag==='grudge'?'GRUDGE':n.tag==='heart'?'♥ TALK':'TALK'):(n.tag==='grudge'?'GRUDGE':n.tag==='heart'?'♥':n.tag==='new'?'NEW':null);
+    drawTag(n.x,2.08,n.z,n.name.toUpperCase(),tagCol,hot,sub);
   }
   if(HUB.ski){
     const m=HUB.opts&&HUB.opts.me||ME;

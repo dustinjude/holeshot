@@ -677,7 +677,7 @@ function postFlow(g,done){
   if(protestDue(g,x))st.push(nx=>protestFlow(g,x,nx));
   st.push(nx=>{if(x.band==="win"||x.band==="pod")return podium(g,x,nx);nx()});
   st.push(nx=>pressConf(g,x,nx));
-  if(!x.forfeit)st.push(nx=>paddockMic(g,x,"post",nx));
+  st.push(nx=>{if(x.forfeit||x.pressPlayed)return nx();paddockMic(g,x,"post",nx)});
   st.push(nx=>card("The standings",standText(g,x),[["Go on",nx]],"standings"));
   st.push(nx=>{const ks=stakers().filter(k=>HOOK.inTown(k)&&P[k].ri==null).map(k=>[k,raceLine(k,x)]).filter(a=>a[1]).slice(0,2);
     if(!ks.length)return nx();cut("After the race",ks.map(([k,l])=>({bg:PITS,who:[[k,pp(k).mood]],say:[[k,l]],_k:k})),[["Go on",nx]],{src:"racelines"})});
@@ -715,6 +715,7 @@ function podium(g,x,done){
 function pressConf(g,x,done){
   const qs=[];for(const k of seamPeople("press"))for(const q of arr(linesOf(k).seam.press))if(q&&whenOk(k,q.when))qs.push([k,q]);
   if(!qs.length)return done();
+  x.pressPlayed=1;
   steps(qs.slice(0,3).map(([k,q])=>nx=>{
     const sub=benched(k),say=arr(q.say).map(([w,t])=>[sub&&w===k?"A stand-in":w,t]),v=arr(q.v).map(e=>Object.assign({},e,{say:e.say&&sub?arr(e.say).map(([w,t])=>[w===k?"A stand-in":w,t]):e.say}));
     const ch=arr(q.ch).map(c=>choiceOf(k,c,"The press conference",()=>{const gr=c.fx&&c.fx.grudge;if(gr)for(const r0 of Object.keys(gr))if(gr[r0]>0)x.calledout=r0;nx()})).filter(Boolean);

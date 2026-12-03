@@ -83,7 +83,7 @@
     "wear": {"moto": 8, "rough": 6, "rescue": 5, "slow": 60, "bad": 85, "slowTop": -0.01, "badTop": -0.02, "sabotage": 30},
     "skills": {"xp": [30, 80, 150, 250, 400], "ride": 0.005, "rideCap": 0.02, "wrench": -0.1, "rentalFree": 3, "charm": 0.05, "fit": 5, "flow": 10},
     "edgeCap": 0.02,
-    "capMode": "sum",
+    "capMode": "axis",
     "edges": {"dawn": 0.005, "setup": 0.01, "holder": 0.01, "rental": -0.01, "banged": -0.01, "demo": -0.01},
     "crash": {"rescues": 2, "window": 2},
     "banged": {"turn": -0.01, "physio": 600, "slot": 1, "double": ["dab", "tob"]},

@@ -83,6 +83,10 @@ slotHook(5.3,"weekend",()=>{const x=S.res[S.leg];if(x&&x.done&&!K6().wk[S.leg]){
 function weekend6(res){
   const F=RK("fame"),M=RK("spm"),b=res.band||"pts";
   if(res.purse&&!res.paid){purse(res.purse,"purse");res.paid=1}
+  if(!res.dns&&!res.skipped&&!res.forfeit&&b!=="dnf"&&(typeof heatBars==="function"?heatBars():0)<2){
+    const stip=S.fol>=50000?2000:S.fol>=10000?1200:S.fol>=5000?600:0;
+    if(stip){earn(stip,"appearance fee");log("Promoter appearance fee: "+$$(stip)+".")}
+  }
   if(res.p)betJudge(res.p);
   const base=F[b]||0,k=K6();
   folAdd(base+(res.holeshot||res.hs1?F.holeshot:0)+(res.podk?F.kiss:0)+(res.mpass||0)*F.pass);

@@ -266,7 +266,8 @@ const weekendHook = () => t.SLOT_HOOKS.find(h => h.name === 'weekend').f();
 
 // ---------- the one cap, and its mode ----------
 {
-  quiet(); const s = S(); at('R1', 6, 'a'); s.edge = [{src: '', leg: 'R1', top: 0.02}, {src: '', leg: 'R1', turn: 0.02}]; s.parts = [];
+  quiet(); const s = S(), origMode = t.T().rules.capMode; at('R1', 6, 'a'); s.edge = [{src: '', leg: 'R1', top: 0.02}, {src: '', leg: 'R1', turn: 0.02}]; s.parts = [];
+  t.T().rules.capMode = 'sum';
   const a = k5.edgeFor('tour', 1);
   ok(Math.abs(Math.abs(a.edge.top) + Math.abs(a.edge.turn) + Math.abs(a.edge.launch) - 0.02) < 1e-6 && a.scaled, 'capMode sum: the three axes scaled down together to 0.02', JSON.stringify(a.edge));
   t.T().rules.capMode = 'axis';
@@ -274,7 +275,7 @@ const weekendHook = () => t.SLOT_HOOKS.find(h => h.name === 'weekend').f();
   ok(b.edge.top === 0.02 && b.edge.turn === 0.02, 'capMode axis: each axis held on its own', JSON.stringify(b.edge));
   B.calls = []; k5.reset(); fresh(); B.PLAN = [{p: 5}]; seam('moto1', 6, 'a'); U.run();
   ok(B.calls.some(c => c[0] === 'city' && c[1] === true && c[2] && c[2].capMode === 'axis'), 'a capMode other than sum goes to the racing through HS.city', JSON.stringify(B.calls));
-  t.T().rules.capMode = 'sum'; s.edge = [];
+  t.T().rules.capMode = origMode; s.edge = [];
 }
 
 // ---------- a page killed mid-moto, and between the flag and done ----------
