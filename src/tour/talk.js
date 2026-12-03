@@ -1,13 +1,14 @@
 // ---------- in your own words ----------
 // Joined into tour.js at //@talk (docs/tour/tech.md 4.15, §7 K8). "Say something in your own words" in a conversation: the
-// line goes to /api/tour-talk (netlify/functions/tour-talk.mts), Claude writes the reply in character, and it comes back as
-// {say, bond, trust, mood, note}, which lands through the kernel's FX (b, t, mood, mem), clamped again here. The written
-// choices stay one tap away, and are all there is when live lines cannot be had.
+// line goes to /api/tour-talk (netlify/functions/tour-talk.mts), Gemini 4 Neon writes the reply in character, and it comes
+// back as {say, bond, trust, mood, note}, which lands through the kernel's FX (b, t, mood, mem), clamped again here. The
+// written choices stay one tap away, and are all there is when live lines cannot be had.
 //
-// What is sent: the pack and the person, the line typed, the casting met, the place (12 characters), the hour and the day,
-// the person's mood, stage, bond, trust, how much they have told you, what they remember and the last few lines of this
-// conversation, and, only for someone who can be romanced (romOk: 25 or older, not young, not shielded), the romance state,
-// spark as a tell and jealousy. Nothing about the player: no name, no number. Nothing is sent before the 18+ answer.
+// What is sent: the pack and the person, the line typed, the casting met, the place (12 characters), the current town (for
+// travellers), the hour and day, the person's mood, stage, bond, trust, how much they have told you, what they remember, the
+// last few lines of this conversation, optional compact race/rivalry/relationship signals once active, and—only for someone
+// who can be romanced (romOk: 25 or older, not young, not shielded)—romance state, spark as a tell and jealousy. Nothing
+// about the player: no name, no number. Nothing is sent before the 18+ answer.
 //
 // Caps: a visit (one person, one slot) takes 6 lines, a day 30, one person 10 a day; what a day of talk can move one person's
 // bond or trust is ±6 in all, so flattery cannot be farmed. The day's counts live in S.said.
@@ -55,17 +56,78 @@ root.addEventListener("keydown",e=>{
   const b=$("sheet")&&$("sheet").querySelector('[data-ch="0"]');if(b&&!b.disabled)b.click();
 });
 
+// Compact latest race & series context (omitted before any race is run; never carries player name or number).
+function sayRace(){
+  const ls=legs(),res=S.res||{};let g=null,x=null,mid=0;
+  for(let i=ls.length-1;i>=0;i--){const lg=ls[i],r=res[lg.id];if(r&&r.done&&!r.skipped){g=lg;x=r;break}}
+  if(!x){const cur=leg(),r=cur&&res[cur.id];if(r&&r.m1){g=cur;x=r;mid=1}}
+  const tab=S.tab||{};
+  if(!x&&!tab.pos)return null;
+  const o={};
+  if(x&&g){
+    if(g.c)o.leg=g.c;
+    if(mid){
+      o.mid=1;
+      if(x.m1.out)o.band="dnf";else if(x.m1.p)o.p=x.m1.p;
+      if(x.crash)o.crash=1;
+      if(arr(x.mahead).length)o.beat=arr(x.mahead).slice(0,2);
+      if(arr(x.mbehind).length)o.lost=arr(x.mbehind).slice(0,2);
+    }else{
+      if(x.p)o.p=x.p;if(x.band)o.band=x.band;
+      if(x.crash)o.crash=1;if(x.holeshot||x.hs1)o.hs=1;
+      if(arr(x.ahead).length)o.beat=arr(x.ahead).slice(0,2);
+      if(arr(x.behind).length)o.lost=arr(x.behind).slice(0,2);
+    }
+    if(x.calledout)o.call=x.calledout;
+  }
+  if(tab.pos){
+    o.pos=tab.pos;
+    if(tab.gap)o.gap=tab.gap;
+    if(tab.leaderk)o.ldr=tab.leaderk;
+    if(tab.wins)o.wins=tab.wins;
+    if(tab.streak>=2)o.streak=tab.streak;
+  }
+  return Object.keys(o).length?o:null;
+}
+// Compact rivalry snapshot when speaking to a track rival (Camille, Nico).
+function sayRv(k){
+  const q=P[k],x=q&&q.ri!=null&&S.rv&&S.rv[k];if(!x)return null;
+  const o={g:Math.round(x.g||0),r:Math.round(x.r||0)},h=arr(x.h2h);
+  if((h[0]||0)+(h[1]||0)>0){o.w=h[0]|0;o.l=h[1]|0}
+  return o;
+}
+// Compact relationship & heat dynamics (omitted when none apply).
+function sayRel(k,p,love){
+  const q=P[k],o={};
+  if(love){
+    const clm=typeof claimOf==="function"&&claimOf(k);
+    if(clm&&p.cx!=null&&p.cx>=0&&S.dn-p.cx>=3)o.days=S.dn-p.cx;
+    if((clm||(p.jl||0)>=25)&&typeof claims==="function"&&claims().some(x=>x!==k))o.other=1;
+    if(p.excl)o.excl=1;
+  }
+  if(p.lied>0)o.lied=1;
+  if(p.prom&&p.prom.ok===false)o.prom="broken";
+  const bars=typeof lightBars==="function"?lightBars():0;
+  if(bars>=2&&!(CITY0&&CITY0.crime===false)&&!(q&&arr(q.shield).includes("crime")))o.heat=bars;
+  return Object.keys(o).length?o:null;
+}
 // The body: short fields only, as tour-talk.mts reads them.
 function sayBody(k,t,remote){
   const q=P[k],p=pp(k),v=visit(k),love=typeof romOk==="function"&&romOk(k);
   const place=(L[S.at]&&L[S.at].n)||S.at||"";
+  const seen=new Set(),mem=[];
+  for(const m of arr(p.mem)){const s=String(m).slice(0,90),key=s.toLowerCase();if(s&&!seen.has(key)){seen.add(key);mem.push(s);if(mem.length>=4)break}}
   const b={c:q.c,who:k,say:t,at:(place.length<=12?place:S.at||"").slice(0,12),hour:hourNow(),day:Math.max(1,S.dn-dnOf((legs()[0]||{}).from||"2026-11-01")+1),
     mood:p.mood,stage:stage(k),know:p.know|0,bond:Math.round(p.b),trust:Math.round(p.t),wo:Math.round(p.wo||0),
-    mem:arr(p.mem).slice(0,4).map(m=>String(m).slice(0,90)),hist:v.hist.slice(-6).map(h=>({r:h.r,t:h.t.slice(0,240)})),remote};
+    mem,hist:v.hist.slice(-6).map(h=>({r:h.r,t:h.t.slice(0,200)})),remote};
+  if(q.c==="tr"&&S.c)b.town=S.c;
   const c=q.cast?castOfK(k):null;if(c)b.cast=c;
   // Romance goes only with someone who can be romanced; for the young and the shielded nothing of it is sent.
   if(love){const tell=typeof sparkTell==="function"?sparkTell(k):"";
     b.state=p.st|0;b.spark=tell==="Cooling"?"cooling":String([80,60,40,20].find(n=>(p.sp||0)>=n)||0);b.jl=Math.round(p.jl||0)}
+  const rc=sayRace();if(rc)b.race=rc;
+  const rv=sayRv(k);if(rv)b.rv=rv;
+  const rl=sayRel(k,p,love);if(rl)b.rel=rl;
   return b;
 }
 function saySend(k){
@@ -92,7 +154,8 @@ function sayLand(k,t,o){
   dk.b+=gb;dk.t+=gt;
   const fx={};if(gb)fx.b=gb;if(gt)fx.t=gt;
   if(["up","flat","down","cold"].includes(o.mood))fx.mood=o.mood;
-  const note=String(o.note||"").replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,90);if(note)fx.mem=note;
+  const note=String(o.note||"").replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,90);
+  if(note&&!arr(pp(k).mem).some(m=>String(m).toLowerCase()===note.toLowerCase()))fx.mem=note;
   const a=snap();
   fxDo(k,fx);
   if(v.hist.length===0)xp("charm");

@@ -78,8 +78,10 @@ function sponsorWeekend(res){
   if(S.claims.length>cl0){if(S.pp.rory&&S.pp.rory.t>=60){for(const c of S.claims)claimFile(c);log("Rory files the claims himself.")}else pq("claims")}
   // Fathom wants one viral-quality clip every two rounds.
   if(S.spon.fathom&&rnd()-(K6().viral||S.spon.fathom.r0||(S.spon.fathom.r0=rnd()))>=2){FX.spm(-5);K6().viral=rnd()}
-  // Northwake: top 5 in the standings after Daytona.
-  const N=SP("northwake");if(S.leg===N.after&&tab().pos&&tab().pos<=N.top)flagSet("tr_northwake_offer");
+  // Northwake: top 5 in the standings after Daytona; top 3 by Toba earns next season's lead-ride offer.
+  const N=SP("northwake");
+  if(S.leg===N.after&&tab().pos&&tab().pos<=N.top)flagSet("tr_northwake_offer");
+  if(N.lead&&S.leg===N.lead.by&&tab().pos&&tab().pos<=N.lead.pos)flagSet("tr_northwake_lead");
 }
 // The Sunday-night choice: file them now (it takes the slot) or leave them for later in Bank.
 EV.claims=()=>{const open=S.claims.filter(c=>c.open);if(!open.length)return;

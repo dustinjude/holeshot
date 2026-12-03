@@ -1,10 +1,7 @@
-// Offline support for Plate One. build.mjs fills in VERSION (a hash of the build) and FILES (everything Plate One ships),
-// so an installed copy updates itself when a new build is published. Fonts are cached the first time they load.
-// Until merge two Plate One lives at /t/ and this worker's scope is /t/. The root's own game has its own worker and its own
-// caches on the same origin, so this one names its file caches t-files-<hash> and only ever deletes older t-files- caches.
-// Pictures are kept in a cache of their own (ART) that outlives new builds: a picture's address changes whenever the
-// picture does, so a kept copy is never out of date. ART has the same name at /t/ and at the root, so pictures cached
-// during the preview carry over to the launch.
+// Offline support for Holeshot: Plate One at the site root. build.mjs fills in VERSION (a hash of the build) and FILES
+// (everything Plate One ships), so an installed copy updates itself when a new build is published. Fonts are cached the
+// first time they load. On activate, every old cache except the current VERSION and ART ('tour-art-1') is deleted so phones
+// upgrading from the old root build clean up stale caches while keeping cached photographs.
 const VERSION = '__VERSION__';
 const FILES = __FILES__;
 const ART = 'tour-art-1';
@@ -12,7 +9,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('t-files-') && k !== VERSION).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== ART).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 // The picture key a cached request is for: /api/tour-art/<tag>/<key>, asked for directly or through the Image CDN.

@@ -134,6 +134,7 @@ function hsQuiet(){
   cer=null; cele=null; conf=[]; el.cer.hidden=true; document.body.classList.remove('cering');
   mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false); audioFrame(); audioSleep();
   if(typeof g3Preview==='function'&&HX.kind==='preview') g3Preview(false);
+  if(typeof hub3Set==='function'&&HX.kind==='hub') hub3Set(false);
   window.CITYON=true;
 }
 // back to the story, from the pits or from a result
@@ -186,6 +187,21 @@ window.HS={
     if(typeof g3Preview==='function') g3Preview(true,me);
     return r.ok;
   },
+  // The walkable 3D paddock/marina hub in story mode.
+  hub(on,opts){
+    if(!HX.on||typeof hub3Set!=='function') return false;
+    if(!on){if(HX.kind==='hub'){hsQuiet(); HX.kind='';} return true;}
+    if(!G.on) return false;
+    hxReset(); HX.kind='hub';
+    mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false);
+    audioFrame(); audioSleep();
+    window.CITYON=false; resize();
+    const ok=hub3Set(true,opts);
+    if(!ok){hsQuiet(); HX.kind='';}
+    return ok;
+  },
+  hubStick(x,y,run){if(typeof hub3Stick==='function') hub3Stick(x,y,run);},
+  hubAction(){return typeof hub3Trigger==='function'?hub3Trigger():false;},
   // the field of twelve, the player's own racer in their slot
   riders(){
     return RIDERS.map((r,i)=>{const me=i===HX.me, q=me?ME:r;
@@ -243,3 +259,4 @@ window.HS={
         key:typeof g3SkinKey==='function'&&s.sh?g3SkinKey(s,0):'',skin:s.skin||null}))};
   }
 };
+

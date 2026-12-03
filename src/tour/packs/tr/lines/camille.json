@@ -2544,7 +2544,8 @@
      "t": "Pass Camille the rice",
      "tone": "sweet",
      "need": {
-      "t": 40
+      "t": 40,
+      "flag": "mia_inv_camille"
      },
      "fx": {
       "b": 8,

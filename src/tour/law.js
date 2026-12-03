@@ -51,9 +51,10 @@ dayHook(1,"heat",()=>{
 LEG6.push(from=>{if(from&&from.id==="R7"&&!S.side){S.side="default";flagSet("tr_side_default")}});
 // Local heat resets on leaving; the case's reports land on each US road leg; the impound ends; a warrant is served on
 // landing in Miami.
+const hasSpare=()=>flagOn("mia_spare_bought")||flagOn("mia_heron_restored");
 LEG6.push((from,g)=>{
   if(from&&from.heat==="local")delete S.lheat[from.c];
-  if(S.impound){S.impound=0;S.edge=S.edge.filter(e=>e.src!=="impound")}
+  if(S.impound){S.impound=0;if(K6().impSpare){S.spare=0;K6().impSpare=0}S.edge=S.edge.filter(e=>e.src!=="impound")}
   if(g&&legIn("usroad",g)&&!flagOn("mia_ronny_paid")&&!flagOn("mia_ronny_false")){caseAdd(RK("case").reports);conduct("case")}
   if(g&&g.c==="mia"&&from&&from.c!=="mia"&&K6().warrant){K6().warrant=0;K6().airport=1;pq("pinch")}
 });
@@ -193,16 +194,19 @@ EV.pinch=()=>{
   const air=K6().airport,ev=air||!K6().lastEv?"pinch:"+S.dn:K6().lastEv;K6().airport=0;K6().lastEv=null;S.pinched=1;
   if(!flagOn("tr_pinched_once"))flagSet("tr_pinched_once");
   asEvent(ev,()=>{conduct("pinched");flagSet("tr_pinched");
-    seize();caseFind();S.impound=1;if(!flagOn("mia_spare_bought")&&!flagOn("mia_heron_restored"))S.edge.push({src:"impound",leg:S.leg,top:-0.01});
+    seize();caseFind();S.impound=1;
+    if(hasSpare()){S.spare=1;K6().impSpare=1}
+    else{const pen=(T&&T.rules&&T.rules.edges&&T.rules.edges.demo!=null)?T.rules.edges.demo:-0.01;S.edge.push({src:"impound",leg:S.leg,top:pen})}
     sponsorEvent("arrest")});
   const one=pinchedOne(),fee=Math.round(RK("costs").lawyer[0]+(RK("costs").lawyer[1]-RK("costs").lawyer[0])*S.case/100);
+  const impLine=flagOn("mia_heron_restored")?" Your ski is impounded — you'll race the Heron until next leg.":flagOn("mia_spare_bought")?" Your ski is impounded — you'll race the spare until next leg.":" Your ski is impounded — a demo ski until next leg.";
   const out=[
     ["Lionel · "+$$(fee),()=>{unpinch();pay(fee,"lawyer");log("Lionel Achter gets you out by morning.")},S.cash<fee],
     ["A favour for the task force",()=>{unpinch();flagSet("tr_informant");heatAdd(RK("heat").inform);log("You make a deal. You'll be hearing from them.")}],
     ["Do the time",()=>{const days=3,g=leg();serve(days);unpinch();log(days+" days in county.");
       const next=legs().slice(S.li+1).find(x=>x.kind==="race");if(next&&S.dn>=legStart(next)){FX.skip(true);HSX.skip()}else if(g&&g.kind==="race"&&!(S.res[g.id]&&S.res[g.id].done)&&S.dn>legEndDn(g)-2){FX.skip(true);HSX.skip()}}],
   ];
-  cut("Pinched",[{kind:"card",cap:air?"The airport. Two officers at the jet bridge, and your plate number on a printout.":"Lights, a swim deck, cuffs."},
+  cut("Pinched",[{kind:"card",cap:(air?"The airport. Two officers at the jet bridge, and your plate number on a printout.":"Lights, a swim deck, cuffs.")+impLine},
     {kind:"phone",who:one?[[one,"down"]]:[],cap:"One call."+(one?" You call "+whoName(one)+".":"")}],out,{src:"pinch"});
 };
 // A raid on Bay 7 at 4 bars: 40% of the bag impounded, a free slot lost, and the case can find something.

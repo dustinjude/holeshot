@@ -16,23 +16,20 @@
   to = "/"
   status = 301
 
-# Until merge two Plate One is previewed at /t/ while the root keeps today's game. /?tour=1 is the address the design
-# names for it, so it is sent there.
+# Merge Two: Plate One is live at the site root. Send old /t/ preview links to /.
 [[redirects]]
-  from = "/"
-  to = "/t/"
-  status = 302
-  force = true
-  query = {tour = "1"}
+  from = "/t"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/t/*"
+  to = "/"
+  status = 301
 
 # The service worker must always be fetched fresh so new versions reach phones.
 [[headers]]
   for = "/sw.js"
-  [headers.values]
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/t/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
 

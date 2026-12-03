@@ -15,8 +15,9 @@
 // The number rule (tech 3.2), mirrored from the bridge so the form can say why before it is signed: 2 to 199, and none of
 // the nine other roster numbers or the two rivals'. 1 is the champion's.
 const MK_TAKEN=[116,3,27,114,88,31,45,96,46,11,7];
-// The Miami ski as the story describes it (the hull description, the gear), and the colours a painted ski starts from.
+// The Miami ski and Factory orange ski as the story describes them, and the colours a painted ski starts from.
 const MIAMI={hull:"#16171b",trim:"#ff4fa3",slash:"#35d6e8",plate:"#ffffff",gear:["#16171b","#ff4fa3"],model:"miami"};
+const SKI50={hull:"#ff5a1f",trim:"#10151c",slash:"#1b7ef2",plate:"#ffffff",gear:["#16171b","#ff5a1f"],model:"50"};
 const PAINT0={hull:"#1f5fd6",trim:"#ffc62a",slash:"#ffffff",plate:"#ffffff",gear:["#1f5fd6","#ffc62a"]};
 const MKCOLS=[["hull","Hull"],["trim","Trim"],["slash","Slashes"],["plate","Plates"],["gear0","Gear"],["gear1","Gear trim"]];
 const hexOk=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
@@ -33,27 +34,27 @@ function numWhy(n,champ){
 // cyan, which the racing uses for the name tag and the map dot (a black dot would be lost on dark water); the paint
 // itself is the model's. A painted ski sends its own colours and no model.
 function racerSpec(me=S.me){
-  const l=me.liv||{},mi=l.model==="miami",g=arr(l.gear);
-  return {name:nameClean(me.first,14),full:nameClean(me.first+" "+me.last,32),num:+me.num,hull:mi?MIAMI.trim:l.hull,trim:mi?MIAMI.slash:l.trim,
-    slash:mi?null:l.slash||null,plate:mi?null:l.plate||null,gear:hexOk(g[0])&&hexOk(g[1])?[g[0],g[1]]:null,craft:0,model:mi?"miami":null};
+  const l=me.liv||{},mi=l.model==="miami",s50=l.model==="50",own=mi||s50,g=arr(l.gear);
+  return {name:nameClean(me.first,14),full:nameClean(me.first+" "+me.last,32),num:+me.num,hull:mi?MIAMI.trim:s50?SKI50.hull:l.hull,trim:mi?MIAMI.slash:s50?SKI50.slash:l.trim,
+    slash:own?null:l.slash||null,plate:own?null:l.plate||null,gear:hexOk(g[0])&&hexOk(g[1])?[g[0],g[1]]:null,craft:0,model:own?l.model:null};
 }
 
 // ---------- the form ----------
-// MK is the form as it stands: the names and number as typed, the eye, whether the Miami ski is kept, and the colours of a
-// painted ski (kept while the Miami ski is chosen, so going back to "Paint your own" finds them again).
+// MK is the form as it stands: the names and number as typed, the eye, the ski mode ("miami", "50", or "paint"), and the
+// colours of a painted ski (kept while a preset ski is chosen, so going back to "Paint your own" finds them again).
 let MK=null,MKDONE=null,MKT=0;
 const mkEl=id=>$("mk-"+id);
 const mkChamp=()=>{try{return !!(HS&&HS.racer&&HS.racer().me.num===1)}catch(e){return false}};
 function mkFrom(me){
-  const l=me.liv||{},mi=l.model==="miami",c=mi?PAINT0:l;
-  return {first:me.first||"",last:me.last||"",num:String(me.num==null?"":me.num),eye:me.eye||"everyone",miami:mi,
+  const l=me.liv||{},mode=l.model==="miami"||l.model==="50"?l.model:"paint",c=mode!=="paint"?PAINT0:l;
+  return {first:me.first||"",last:me.last||"",num:String(me.num==null?"":me.num),eye:me.eye||"everyone",ski:mode,
     col:{hull:c.hull||PAINT0.hull,trim:c.trim||PAINT0.trim,slash:c.slash||PAINT0.slash,plate:c.plate||PAINT0.plate,gear0:arr(c.gear)[0]||c.hull||PAINT0.hull,gear1:arr(c.gear)[1]||c.trim||PAINT0.trim}};
 }
 // The form as a racer record (S.me's shape).
 function mkMe(){
   const c=MK.col;
-  return {first:nameClean(MK.first,14),last:nameClean(MK.last,17),num:parseInt(MK.num,10),eye:MK.eye,
-    liv:MK.miami?Object.assign({},MIAMI,{gear:MIAMI.gear.slice()}):{hull:c.hull,trim:c.trim,slash:c.slash,plate:c.plate,gear:[c.gear0,c.gear1]}};
+  const liv=MK.ski==="miami"?Object.assign({},MIAMI,{gear:MIAMI.gear.slice()}):MK.ski==="50"?Object.assign({},SKI50,{gear:SKI50.gear.slice()}):{hull:c.hull,trim:c.trim,slash:c.slash,plate:c.plate,gear:[c.gear0,c.gear1]};
+  return {first:nameClean(MK.first,14),last:nameClean(MK.last,17),num:parseInt(MK.num,10),eye:MK.eye,liv};
 }
 // What stops the form being signed: [field, why], or null.
 function mkWhy(){
@@ -61,17 +62,17 @@ function mkWhy(){
   if(!me.first)return ["first","A first name, at least."];
   if(!/^\d{1,3}$/.test(MK.num.trim()))return ["num","A number from 2 to 199."];
   const w=numWhy(me.num,mkChamp());if(w)return ["num",w];
-  if(!MK.miami)for(const [k] of MKCOLS)if(!hexOk(MK.col[k]))return ["cols","Pick every colour."];
+  if(MK.ski==="paint")for(const [k] of MKCOLS)if(!hexOk(MK.col[k]))return ["cols","Pick every colour."];
   return null;
 }
 // Draws the form's state into the page: the fields keep what is typed, so only the parts that follow from it are set.
 function mkSync(fill){
   if(fill){mkEl("first").value=MK.first;mkEl("last").value=MK.last;mkEl("num").value=MK.num;
     for(const [k] of MKCOLS){const i=mkEl("c-"+k);if(i)i.value=MK.col[k]}}
-  for(const b of root.querySelectorAll("#mk [data-ski]")){const on=(b.dataset.ski==="miami")===MK.miami;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+  for(const b of root.querySelectorAll("#mk [data-ski]")){const on=b.dataset.ski===MK.ski;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
   for(const b of root.querySelectorAll("#mk [data-mkeye]")){const on=b.dataset.mkeye===MK.eye;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
-  mkEl("cols").hidden=MK.miami;
-  mkEl("skih").textContent=MK.miami?"Black, pink and cyan, as it came out of the crate. Your number goes on the plates.":"Painted live on the ski above. The law describes what it sees.";
+  mkEl("cols").hidden=MK.ski!=="paint";
+  mkEl("skih").textContent=MK.ski==="miami"?"Black, pink and cyan, as it came out of the crate. Your number goes on the plates.":MK.ski==="50"?"Orange, black and cobalt factory hull, stripped of maker logos. Your number goes on the plates.":"Painted live on the ski above. The law describes what it sees.";
   const w=mkWhy();
   mkEl("numh").textContent=w&&w[0]==="num"&&MK.num.trim()?w[1]:"2 to 199. The roster's numbers and the rivals' 11 and 7 are taken.";
   mkEl("numh").classList.toggle("bad",!!(w&&w[0]==="num"&&MK.num.trim()));
@@ -140,7 +141,7 @@ root.addEventListener("input",e=>{
 root.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t||!MK||!$("mk").contains(t))return;
   if(t.id==="mk-dustin"){const d=fresh().me;MK=mkFrom(Object.assign({},d,{eye:MK.eye}));mkSync(1);mkPreview(1);return}
-  if(t.dataset.ski){MK.miami=t.dataset.ski==="miami";mkSync(1);mkPreview(1);return}
+  if(t.dataset.ski){MK.ski=t.dataset.ski;mkSync(1);mkPreview(1);return}
   if(t.dataset.mkeye){MK.eye=t.dataset.mkeye;mkSync(0);return}
   if(t.id==="mk-go"){e.preventDefault();did1(mkSign)}
 });

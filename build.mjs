@@ -16,8 +16,8 @@ const TEST = process.argv.includes('--test');
 const DIST = join(ROOT, TEST ? 'dist-test' : 'dist');
 const LEGACY = join(ROOT, 'legacy');
 // where Plate One goes, on disk and as the address it is served at
-const OUT = TEST ? DIST : join(DIST, 't');
-const BASE = TEST ? '/' : '/t/';
+const OUT = DIST;
+const BASE = '/';
 const src = p => join(ROOT, 'src', p);
 const read = p => readFileSync(p, 'utf8');
 const trim = s => s.replace(/\n+$/, '');
@@ -37,7 +37,7 @@ const walk = (top, skip = '') => {
 // The game is one script in one strict-mode scope. core.js goes first, then courses.js; shell.js holds one marker line for
 // each other part, which is inserted there. Top-level consts are initialised in this order, so keep it.
 let shell = read(src('game/shell.js'));
-for (const k of ['tele', 'draw', 'arcade', 'r3', 'pro3', 'party', 'run', 'bridge']) {
+for (const k of ['tele', 'draw', 'arcade', 'r3', 'pro3', 'party', 'run', 'hub3', 'bridge']) {
   const mark = '//@' + k;
   if (shell.split(mark).length !== 2) throw new Error(`src/game/shell.js needs exactly one "${mark}" line`);
   shell = shell.replace(mark, () => trim(read(src(`game/${k}.js`))));
@@ -90,18 +90,11 @@ const manifest = JSON.parse(read(src('manifest.webmanifest')));
 manifest.start_url = manifest.scope = BASE;
 
 rmSync(DIST, {recursive: true, force: true});
-if (!TEST) {
-  // the frozen root: today's game, exactly as it went live
-  if (!existsSync(join(LEGACY, 'index.html'))) throw new Error('legacy/ is missing: the root has nothing to serve');
-  cpSync(LEGACY, DIST, {recursive: true});
-}
 mkdirSync(join(OUT, 'js'), {recursive: true});
 writeFileSync(join(OUT, 'index.html'), html);
 writeFileSync(join(OUT, 'js/game.js'), game);
 writeFileSync(join(OUT, 'js/tour.js'), tour);
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
-// Plate One carries its own copies of three.js, the icons and the models: r3.js asks for models by a relative address
-// (models/...), so at /t/ they must be at /t/models/, and the copies cost nothing on a host that stores files by content.
 cpSync(join(ROOT, 'vendor/three.min.js'), join(OUT, 'js/three.min.js'));
 cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(OUT, 'js/GLTFLoader.js'));
 cpSync(src('icons'), join(OUT, 'icons'), {recursive: true});
@@ -109,27 +102,18 @@ cpSync(join(ROOT, 'models'), join(OUT, 'models'), {recursive: true});
 if (readdirSync(PACKS_TMP).length) cpSync(PACKS_TMP, join(OUT, 'packs'), {recursive: true});
 rmSync(PACKS_TMP, {recursive: true, force: true});
 
-// The offline cache lists every file Plate One ships and is named from a hash of their contents, so an installed copy
-// picks up a new build by itself.
-const files = walk(OUT);
+// The offline cache lists core files Plate One ships (skipping on-demand 3D hub cast, trophy, and optional ski-50)
+// and is named from a hash of their contents, so an installed copy picks up a new build by itself.
+const allFiles = walk(OUT);
+const swFiles = allFiles.filter(f => !f.startsWith('models/people/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
 const h = createHash('sha256');
-for (const f of files) h.update(f).update(readFileSync(join(OUT, f)));
+for (const f of swFiles) h.update(f).update(readFileSync(join(OUT, f)));
 const version = 't-files-' + h.digest('hex').slice(0, 10);
 let sw = read(src('sw.js'));
 if (sw.split("'__VERSION__'").length !== 2 || sw.split('__FILES__').length !== 2) throw new Error('src/sw.js needs one __VERSION__ and one __FILES__');
-sw = sw.replace("'__VERSION__'", () => JSON.stringify(version)).replace('__FILES__', () => JSON.stringify(['./', ...files]));
+sw = sw.replace("'__VERSION__'", () => JSON.stringify(version)).replace('__FILES__', () => JSON.stringify(['./', ...swFiles]));
 writeFileSync(join(OUT, 'sw.js'), sw);
 
-if (!TEST) {
-  // Every root file must be legacy's, byte for byte, and nothing of legacy's may be missing: the root is frozen.
-  const have = walk(DIST, OUT), want = walk(LEGACY);
-  const bad = want.filter(f => !have.includes(f)).map(f => 'missing ' + f)
-    .concat(have.filter(f => !want.includes(f)).map(f => 'extra ' + f))
-    .concat(want.filter(f => have.includes(f) && !readFileSync(join(DIST, f)).equals(readFileSync(join(LEGACY, f)))).map(f => 'changed ' + f));
-  if (bad.length) throw new Error('the root of dist/ is not legacy/:\n  ' + bad.slice(0, 20).join('\n  '));
-}
-
 const kb = n => (n / 1024).toFixed(0) + ' KB';
-const total = files.reduce((a, f) => a + statSync(join(OUT, f)).size, 0);
-console.log(`built ${relative(ROOT, OUT)}/ (${files.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, tour.js ${kb(tour.length)}, cache ${version}` +
-  (TEST ? '' : `; root is legacy/ (${walk(LEGACY).length} files, unchanged)`));
+const total = allFiles.reduce((a, f) => a + statSync(join(OUT, f)).size, 0);
+console.log(`built ${relative(ROOT, OUT)}/ (${allFiles.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, tour.js ${kb(tour.length)}, cache ${version}`);

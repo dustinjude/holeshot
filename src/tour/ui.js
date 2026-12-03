@@ -163,8 +163,9 @@ function sceneSync(show){
   const here=HOOK.present(S.at);
   if(sc.dataset.key!==key){
     const pk=placePic(S.at,light),html=pk&&HOOK.artHas(pk)?HOOK.artImg(pk,"pic"):drawBg(S.at,light);
-    const old=sc.querySelector(".layer"),lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.innerHTML=html;
-    sc.querySelector(".lays").appendChild(lay);if(old){old.classList.add("old");setTimeout(()=>old.remove(),320)}
+    const lays=sc.querySelector(".lays");for(const e of lays.querySelectorAll(".layer.old"))e.remove();
+    const old=lays.querySelector(".layer"),lay=document.createElement("div");lay.className="layer"+(old?" in":"");lay.innerHTML=html;
+    lays.appendChild(lay);if(old){old.classList.add("old");setTimeout(()=>old.remove(),320)}
     sc.dataset.key=key;
   }
   sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p><div class="here-faces">${here.map(k=>
@@ -184,6 +185,10 @@ function hereView(){
   const acts=placeActs(S.at);
   const btn=(lab,attr,sub,dis,cls="")=>`<button type="button" class="act${cls}" ${attr} aria-label="${esc(lab)}"${dis?" disabled":""}><span>${esc(lab)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
   const list=[];
+  if(HS&&typeof HS.hub==="function"){
+    const hereN=(HOOK.present(S.at)||[]).length;
+    list.push(btn("Walk in 3D",`data-x="${xa(()=>walk3Open())}"`,(hereN?hereN+" around · ":"")+"free roam & ski",false," hot"));
+  }
   for(const a of acts){AA.push(a);list.push(btn(a.label+(a.sub?" · "+a.sub:""),`data-a="${AA.length-1}"`,"1 slot",!a.ok,a.hot>=2?" hot":""))}
   list.push(btn("Rest",`data-x="${xa(()=>rest())}"`,"1 slot · energy back"));
   h.push(`<div class="acts">${list.join("")}</div>`);

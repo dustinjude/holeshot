@@ -1225,13 +1225,55 @@ function g3FwFrame(dt){
 
 // The podium: a pontoon moored beside the finish line, three blocks on it, the top three standing on them with their trophies.
 function g3Tex(w,h,f){const c=mk(w,h), x=c.getContext('2d'); f(x,w,h); const t=new T3.CanvasTexture(c); t.minFilter=T3.LinearFilter; t.generateMipmaps=false; return t;}
+function g3TrophyLoad(){
+  if(G.trophySrc||G.trophyAsk) return; G.trophyAsk=1;
+  g3Load('models/trophy/').then(gl=>{
+    const o=gl.scene;
+    o.traverse(m=>{
+      if(!m.isMesh) return;
+      m.userData.shared=true;
+      const M=m.material;
+      for(const t of [M.map,M.emissiveMap]) if(t) t.encoding=T3.LinearEncoding;
+      if(G.env){M.envMap=G.env; M.envMapIntensity=.75;}
+      M.needsUpdate=true;
+    });
+    o.updateMatrixWorld(true);
+    const b=new T3.Box3().setFromObject(o), sz=b.getSize(new T3.Vector3()), ctr=b.getCenter(new T3.Vector3());
+    const sc=5.6/Math.max(.1,sz.y);
+    const wrap=new T3.Group();
+    o.scale.setScalar(sc);
+    o.position.set(-ctr.x*sc,-b.min.y*sc,-ctr.z*sc);
+    o.rotation.y=Math.PI/2;
+    wrap.add(o);
+    G.trophySrc=wrap;
+    if(G.cer&&G.cer.figs&&G.cer.figs[0]&&!G.cer.figs[0].tr3){
+      const f=G.cer.figs[0], m=wrap.clone(true);
+      m.position.copy(f.tr.position); m.rotation.copy(f.tr.rotation);
+      G.cer.g.remove(f.tr); G.cer.g.add(m); f.tr=m; f.tr3=1;
+    }
+  }).catch(()=>{G.trophyAsk=0;});
+}
 function g3Trophy(col,k){
-  const b=new Bld(), c=C3(col), d=C3('#3a2a1e'), hi=C3('#fff6d8');
-  b.box(0,.5*k,0,2*k,1*k,2*k,d); b.box(0,1.1*k,0,1.4*k,.25*k,1.4*k,c);
-  b.tube([0,1.2*k,0],[0,2.3*k,0],.28*k,.22*k,c,8); b.ball([0,2.35*k,0],[.45*k,.25*k,.45*k],c,8,4);
-  b.tube([0,2.45*k,0],[0,3*k,0],.35*k,1*k,c,10); b.tube([0,3*k,0],[0,4.1*k,0],1*k,1.2*k,c,10); b.ball([0,4.1*k,0],[1.2*k,.18*k,1.2*k],hi,10,3);
-  for(const sd of [-1,1]) b.tube([0,3.9*k,sd*1.05*k],[0,3.05*k,sd*1.45*k],.16*k,.16*k,c,5);
-  return new T3.Mesh(b.done(),G.matSki);
+  const b=new Bld(), c=C3(col), d=C3('#231a14'), hi=C3('#fff6d8'), globe=C3('#1c6fd6'), rim=C3('#ffd75c');
+  b.box(0,.5*k,0,2.2*k,1*k,2.2*k,d); b.box(0,1.1*k,0,1.6*k,.26*k,1.6*k,c);
+  b.tube([0,1.2*k,0],[0,2.35*k,0],.30*k,.24*k,c,8); b.ball([0,2.4*k,0],[.52*k,.28*k,.52*k],rim,10,5);
+  if(k>1){
+    // Winner's championship trophy: gold cradle holding a sapphire-blue globe
+    b.tube([0,2.55*k,0],[0,3.15*k,0],.38*k,.95*k,c,10);
+    b.ball([0,3.85*k,0],[.92*k,.92*k,.92*k],globe,14,10);
+    b.ball([0,3.85*k,0],[1.06*k,.14*k,1.06*k],rim,14,4);
+    for(const sd of [-1,1]) b.tube([0,3.95*k,sd*1.05*k],[0,3.05*k,sd*1.38*k],.16*k,.16*k,hi,6);
+  }else{
+    b.tube([0,2.45*k,0],[0,3*k,0],.35*k,1*k,c,10); b.tube([0,3*k,0],[0,4.1*k,0],1*k,1.2*k,c,10); b.ball([0,4.1*k,0],[1.2*k,.18*k,1.2*k],hi,10,3);
+    for(const sd of [-1,1]) b.tube([0,3.9*k,sd*1.05*k],[0,3.05*k,sd*1.45*k],.16*k,.16*k,c,5);
+  }
+  const mesh=new T3.Mesh(b.done(),G.matSki);
+  // External championship trophy model (models/trophy/) when loaded
+  if(k>1){
+    g3TrophyLoad();
+    if(G.trophySrc){const m=G.trophySrc.clone(true); m.userData.tr3=1; return m;}
+  }
+  return mesh;
 }
 function g3Bottle(){
   const b=new Bld(), g=C3('#1f4a2c'), f=C3('#e2c25a');
@@ -1292,7 +1334,9 @@ function g3CerStart(rows){
     const F=g3Figure(r.ri); F.position.set(0,D+H[i],Zs[i]); g.add(F);
     const tr=g3Trophy(MEDAL[i],i?.85:1.15); g.add(tr);
     const bt=i?g3Bottle():null; if(bt) g.add(bt);
-    figs.push({F,tr,bt,i,ph:i*1.9});
+    const isHero=!!(typeof HX==='object'&&HX.pro&&r.ri===HX.me);
+    if(isHero) g3HeroRider();
+    figs.push({F,tr,bt,i,ph:i*1.9,ri:r.ri,isHero,k3:null});
   });
   g.position.set(X,0,Z); g.rotation.y=-Math.atan2(FZ,FX);
   G.scene.add(g);
@@ -1308,7 +1352,8 @@ function g3CerRocket(){
 }
 function g3CerEnd(){
   const c=G.cer; if(!c) return;
-  c.g.traverse(o=>{if(o.material&&o.material.map&&o.userData.own){o.material.map.dispose(); o.material.dispose();} if(o.geometry&&o.geometry!==G.plGeo) o.geometry.dispose();});
+  for(const f of c.figs||[]) if(f.k3){if(f.k3.root.parent) f.k3.root.parent.remove(f.k3.root); if(f.k3.mesh&&f.k3.mesh.material) f.k3.mesh.material.dispose(); f.k3=null;}
+  c.g.traverse(o=>{if(o.material&&o.material.map&&o.userData.own){o.material.map.dispose(); o.material.dispose();} if(o.geometry&&o.geometry!==G.plGeo&&!o.isSkinnedMesh&&!o.userData.shared) o.geometry.dispose();});
   G.scene.remove(c.g); G.cer=null;
   if(G.fw){G.fL.fill(0); G.fs.fill(0); G.fc.fill(0); const g=G.fw.geometry; g.attributes.aS.needsUpdate=g.attributes.aC.needsUpdate=true;}
   G.skiG.visible=G.shG.visible=G.wake.visible=G.guide.visible=true; if(G.objG) G.objG.visible=true;
@@ -1353,6 +1398,21 @@ function g3CerFrame(dt){
           g3Emit(w.x,w.y,w.z,vx*Math.cos(a)+vz*Math.sin(a),vy,-vx*Math.sin(a)+vz*Math.cos(a),.9,3.2,.55+Math.random()*.3,.7);
         }
       }
+    }
+    // Pose rigged 3D riders on the podium: hero-race for the player, painted rider-fly for rivals
+    const podSrc=f.isHero?(G.heroRider||G.rider):G.rider;
+    if(podSrc){
+      if(f.k3&&f.k3.src!==podSrc){if(f.k3.root.parent) f.k3.root.parent.remove(f.k3.root); if(f.k3.mesh&&f.k3.mesh.material) f.k3.mesh.material.dispose(); f.k3=null;}
+      if(!f.k3){
+        const K=g3RiderCopy(podSrc); f.k3=K;
+        K.mesh.material=podSrc.mesh.material.clone(); K.mesh.material.skinning=true;
+        if(!podSrc.ownTex&&podSrc.tex){const lk=cerLook(f.ri), t=podSrc.tex[lk.hull+'|'+lk.trim]; if(t) K.mesh.material.map=t;}
+        if(G.env){K.mesh.material.envMap=G.env; K.mesh.material.envMapIntensity=.6;}
+        f.F.add(K.root);
+        R.torso.visible=false; for(const q of R.ua.concat(R.fa,R.th,R.sn)) q.visible=false;
+      }
+      f.F.updateMatrixWorld(true);
+      g3RigPoseObj(f.k3,f.F,R);
     }
   }
   // confetti drifting down over the blocks, and more fireworks behind
@@ -1453,7 +1513,7 @@ const BASES=['models/ski-blue/','models/ski-116/','models/ski-105/'];
 // the pro player's does. With s.stamp it keeps its own paint, and only the number plates and the name are stamped on; without,
 // it is repainted like the other three. It is not fetched until a ski asks, so free play never downloads it. BASE_OWN: from
 // this index on a base keeps its own picture (for stamping), its normal map and its roughness map.
-BASES.push('models/ski-miami/');
+BASES.push('models/ski-miami/','models/ski-50/');
 const BASE_OWN=3;
 function g3BaseOf(s){const i=s.base?BASES.indexOf(s.base):-1; return i>=0?i:BASE_OF[s.sh.mark]||0;}
 function g3BaseAsk(i){
@@ -1808,8 +1868,12 @@ function skinPaint(prep,racer,half,plate,name){
 // the place of the built rider's body: every frame the built rider's joints are still worked out (hips on the seat, hands on
 // the grips, boots in the footwells, lean, standing up, the fist in the air), and the rig's bones are turned to match,
 // using the rig's own bone lengths. Each racer gets their own copy of the skeleton and their colours on the gear.
-const RIDER='models/rider-fly/', K3BACK=.6;
+const RIDER='models/rider-fly/', HERO_RIDER='models/hero-race/', K3BACK=.6;
 const RIG3=['Hips','Spine02','Spine01','Spine','neck','Head','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'];
+function g3HeroRider(){
+  if(G.heroRider||G.heroRiderAsk) return; G.heroRiderAsk=1;
+  g3Load(HERO_RIDER).then(gl=>{G.heroRider=g3RiderSrc(gl.scene); if(G.heroRider) G.heroRider.ownTex=true; g3UseRiders();}).catch(()=>{G.heroRiderAsk=0;});
+}
 function g3RiderSrc(scene){
   let mesh=null; scene.traverse(o=>{if(o.isSkinnedMesh&&!mesh) mesh=o;});
   if(!mesh||!mesh.material.map) return null;
@@ -1834,14 +1898,24 @@ function g3RiderCopy(src){
   const rest={}; for(const n in bones) rest[n]=bones[n].quaternion.clone();
   root.rotation.y=Math.PI/2;                 // the model faces +z, the ski points along +x
   root.scale.setScalar(src.k);
-  return {root,mesh,bones,rest};
+  return {root,mesh,bones,rest,src};
 }
 function g3RiderKey(s){return s.gear?'g|'+s.gear[0]+'|'+s.gear[1]:s.hull+'|'+s.trim;}   //<R6/> gear: the player's own two colours
 function g3UseRiders(){
-  const src=G.rider; if(!src) return;
+  const defSrc=G.rider;
   for(const s of skis){
     const R=s.rig; if(!R||!s.g3||s.model) continue;
     if(s.boat) continue;   //<R6/> nobody is drawn aboard a boat
+    const wantHero=!!(s.me&&typeof HX==='object'&&HX.pro);
+    if(wantHero) g3HeroRider();
+    const src=(wantHero&&G.heroRider)||defSrc;
+    if(!src) continue;
+    // Swap from generic rider-fly to hero-race once hero-race finishes loading
+    if(R.k3&&R.k3.src!==src){
+      if(R.k3.root.parent) R.k3.root.parent.remove(R.k3.root);
+      if(R.k3.mesh&&R.k3.mesh.material) R.k3.mesh.material.dispose();
+      R.k3=null;
+    }
     if(!R.k3){
       const K=g3RiderCopy(src); R.k3=K; src.used.push(K);
       K.mesh.material=src.mesh.material.clone(); K.mesh.material.skinning=true;
@@ -1849,8 +1923,9 @@ function g3UseRiders(){
       s.g3.add(K.root); R.torso.visible=false; for(const q of R.limbs) q.visible=false;
       // the back number stays: it moves off the hidden built torso and follows it from outside, a little further back to
       // sit on the rigged rider's vest
-      if(R.bk){R.bk.position.x-=K3BACK; R.bk.updateMatrix(); R.bkM=R.bk.matrix.clone(); R.torso.remove(R.bk); s.g3.add(R.bk); R.bk.matrixAutoUpdate=false;}
+      if(R.bk&&!R.bkMoved){R.bk.position.x-=K3BACK; R.bk.updateMatrix(); R.bkM=R.bk.matrix.clone(); R.torso.remove(R.bk); s.g3.add(R.bk); R.bk.matrixAutoUpdate=false; R.bkMoved=true;}
     }
+    if(src.ownTex) continue;
     const key=g3RiderKey(s), t=src.tex[key];
     if(t){if(R.k3.mesh.material.map!==t){R.k3.mesh.material.map=t; R.k3.mesh.material.needsUpdate=true;}}
     else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:null/*<R6/>*/},s.me);
@@ -1897,8 +1972,10 @@ function g3Knee(a,b,l1,l2,px,py,pz){
   return new T3.Vector3(a.x+dx*al+px/pl*h,a.y+dy*al+py/pl*h,a.z+dz*al+pz/pl*h);
 }
 const SPINE3=[[0,0],[1.05,1.55],[2.2,3],[3.3,4.25],[4.25,5.15],[4.95,6.05]];
-function g3RigPose(s){
-  const R=s.rig, K=R.k3, src=G.rider, B=K.bones, g=s.g3, V=T3.Vector3;
+function g3RigPose(s){g3RigPoseObj(s.rig.k3,s.g3,s.rig);}
+function g3RigPoseObj(K,g,R){
+  const src=K.src||G.rider, B=K.bones, V=T3.Vector3;
+  if(!src) return;
   for(const n in B) B[n].quaternion.copy(K.rest[n]);
   // hips where the built rider's hips are
   const tq=R.torso.quaternion, hip=new V(0,-.35,0).applyQuaternion(tq).add(R.torso.position);

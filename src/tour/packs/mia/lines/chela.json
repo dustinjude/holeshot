@@ -1342,7 +1342,8 @@
     {
      "t": "Pay Nico the two hundred, here",
      "need": {
-      "flag": "mia_nico_owe200"
+      "flag": "mia_nico_owe200",
+      "noflag": "mia_inv_camille"
      },
      "cost": 200,
      "fx": {

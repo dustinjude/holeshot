@@ -166,6 +166,7 @@ function weekendBook(g,rep){
   const M=RR().mood||{};if(M[band])S.mood=cl(S.mood+M[band]);
   if(FX.adr)FX.adr(4);
   if(!S.clip&&!dns){if(band==="win")FX.clip([5,"The win, from the start pontoon"]);else if(x.holeshot||x.hs1)FX.clip([3,"The holeshot"]);else if(x.mpass)FX.clip([3,"A pass on a rival"])}
+  nwOrdersResolve(g,x);
   stance(x);
 }
 // A weekend rolled from the motos the story booked itself (no bridge): each rider's mean place, out counting 12th.
@@ -230,7 +231,7 @@ function edgeFor(kind,mi){
   if(S.rental&&lvl("wrench")<(SK.rentalFree||3))add("A rental ski","turn",E.rental);
   if(x.dawn&&(kind==="tour"||kind==="quali"))add("The dawn ride","turn",E.dawn);
   const PT=RR().parts||{};
-  for(const id of arr(S.parts)){const q=PT[id]||{};for(const ax of ["top","turn","launch"])if(q[ax])add(q.n||id,ax,q[ax])}
+  if(!S.impound)for(const id of arr(S.parts)){const q=PT[id]||{};for(const ax of ["top","turn","launch"])if(q[ax])add(q.n||id,ax,q[ax])}
   if(S.wear>W.bad)add("Wear: overdue","top",W.badTop);else if(S.wear>W.slow)add("Wear","top",W.slowTop);
   // Havasu's wind (open calls §3): knowing it is worth +0.005 in moto 4, the second points moto.
   if(g&&g.week==="havasu"&&kind==="tour"&&mi===2&&flagOn("hav_wind_known"))add("Reading the afternoon wind","turn",.005);
@@ -289,6 +290,109 @@ function raceLine(k,x){
   if(!pool)pool=R[x.band];
   return arr(pool).length?pick(arr(pool)):null;
 }
+// Remote race lines for Sunday-night calls from people not in town (tech 2.5, 4.9).
+function remoteRaceLine(k,x){
+  const R=(linesOf(k).race||{}).remote||{};let pool=null;
+  if(x.crash&&arr(R.crash).length)pool=R.crash;
+  if(!pool&&x.band)pool=R[x.band];
+  return arr(pool).length?pick(arr(pool)):null;
+}
+// Up to two met, out-of-town people with a remote race line for this weekend, claims first then bond + spark.
+function raceCallPick(x){
+  if(!x||!x.done||x.skipped)return [];
+  return Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&P[k].ri==null&&!HOOK.inTown(k)&&remoteRaceLine(k,x))
+    .sort((a,b)=>(claimOf(b)?1:0)-(claimOf(a)?1:0)||((pp(b).b+pp(b).sp)-(pp(a).b+pp(a).sp))).slice(0,2);
+}
+// Sunday-night call round for remote race lines (never on Havasu R9 after !enddock).
+function raceCalls(g,done){
+  const x=g?rec(g):null;if(!x||!x.done||x.skipped||x.rcall||g.week==="havasu")return done&&done();
+  const ks=raceCallPick(x);x.rcall=1;if(!ks.length)return done&&done();
+  steps(ks.map(k=>nx=>{
+    const line=remoteRaceLine(k,x),n=rName(k),p=pp(k);
+    if(!line)return nx();
+    const recC=st=>{const l=S.clog||(S.clog=[]);l.unshift({id:"rcall:"+g.id+":"+k,k,d:S.dn,s:S.sl,st,vm:0,heard:1});l.length=Math.min(l.length,30)};
+    const ans=()=>{recC("ans");p.cx=S.dn;cut(n,[{kind:"vc",who:[[k,p.mood]],say:[[k,line]],_k:k}],[["Hang up",nx]],{src:"rcall:"+g.id+":"+k,k})};
+    cut("Call from "+n,[{kind:"ring",who:[[k,"flat"]],cap:n+" is calling after the weekend."}],[["Answer",ans],["Can't talk",()=>{recC("cant");nx()}]],{src:"rcall:"+g.id+":"+k,k});
+  }),done);
+}
+EV.racecall=()=>{const g=raceLeg();if(g)raceCalls(g,()=>{})};
+slotHook(5.7,"racecall",()=>{
+  const g=raceLeg();if(!g||g.week==="havasu"||wdNow()!==7||slotId(S.sl)!=="n")return;
+  const x=rec(g);if(x.done&&!x.skipped&&!x.rcall&&raceCallPick(x).length)pq("racecall");
+});
+
+// ---------- protests, tech teardowns, and Northwake team orders (GDD 6.6) ----------
+const PROTEST=()=>RN("protest",{bond:1000,dq:{spm:-25},legal:{nico:{grudge:5,respect:-5}}});
+function protestDue(g,x){
+  if(!x||x.band!=="win"||x.protested||x.skipped)return false;
+  if(S.parts.includes("illegal"))return true;
+  if(P.nico&&!K5().legalProtest&&(rvOf("nico").g>=50||(x.rv&&x.rv.nico===2)))return true;
+  return false;
+}
+function protestFlow(g,x,done){
+  x.protested=1;const PR=PROTEST(),bondAmt=PR.bond||1000,ill=S.parts.includes("illegal");
+  const pn=[{bg:"techbay",kind:"card",who:P.nico?[["nico","cold"]]:[],cap:"Altamar puts down the "+$$(bondAmt)+" protest bond. Tech rolls your ski into the bay for a teardown."}];
+  if(ill){
+    S.parts=S.parts.filter(id=>id!=="illegal");
+    x.dq=1;x.band="dnf";x.p=12;x.purse=0;S.tab.last=12;S.tab.lastBand="dnf";
+    if(PR.dq&&PR.dq.spm)FX.spm(PR.dq.spm);
+    flagSet("tr_protest_dq");
+    if(typeof conduct==="function")conduct("throwreview");
+    log("Disqualified in tech: the river-yard parts come off the ski.");
+    pn.push({bg:"techbay",kind:"card",who:P.rory?[["rory","down"]]:[],cap:"They pull the river-yard parts out of the hull. Disqualified. No purse, no points, and the sponsors hear before you leave the tent."});
+  }else{
+    K5().legalProtest=g.id;
+    const lg=(PR.legal&&PR.legal.nico)||{grudge:5,respect:-5};
+    if(P.nico){const v=rvOf("nico");if(lg.grudge)v.g=cl(v.g+lg.grudge);if(lg.respect)v.r=cl(v.r+lg.respect)}
+    log("Tech clears the ski. Altamar forfeits the "+$$(bondAmt)+" protest bond.");
+    pn.push({bg:"techbay",kind:"card",who:P.rory?[["rory","up"]]:[],cap:"Clean to the millimetre. Tech signs the sheet, Altamar forfeits the "+$$(bondAmt)+" bond, and Nico doesn't wait around to watch you bolt the hood back down."});
+  }
+  cut("Tech teardown",pn,[["Go on",done]],{src:"protest:"+g.id});
+}
+function canCamilleWin(){
+  if(!P.camille)return false;
+  const st=arr(hs("standings"));if(!st.length)return true;
+  const c=st.find(r=>r.ri===P.camille.ri);
+  if(!c)return false;
+  return c.alive!==false&&(c.gap==null||c.gap<=25);
+}
+function nwOrdersDue(g){
+  const nw=(RR().sponsors&&RR().sponsors.northwake)||{};
+  if(!g||g.id!==(nw.orders||"R9")||booked(g)!==1)return false;
+  if(!(S.spon&&S.spon.northwake)&&!flagOn("tr_northwake"))return false;
+  if(rec(g).nwOrder)return false;
+  return canCamilleWin();
+}
+function nwOrdersCard(g,done){
+  const x=rec(g);
+  const pn=[{bg:PITS,who:P.marisa?[["marisa","flat"]]:[],cap:"Your pit radio crackles before moto 4. Marisa Kell's voice is level: \"Camille can still take Plate One. Hold station and let her through.\""}];
+  cut("Team orders",pn,[
+    ["Obey team orders",()=>{x.nwOrder="obey";flagSet("tr_nw_obeyed");log("You acknowledge Northwake's team orders for moto 4.");done()}],
+    ["Refuse — race for the win",()=>{x.nwOrder="refuse";flagSet("tr_nw_refused");log("You tell Marisa you're racing moto 4 to win.");done()}]
+  ],{src:"nworders"});
+}
+function nwOrdersResolve(g,x){
+  if(!x||!x.nwOrder||x.nwResolved)return;
+  x.nwResolved=1;
+  const beatCam=arr(x.ahead).includes("camille"),cleanBeat=beatCam&&!arr(x.contact).includes("camille");
+  if(x.nwOrder==="obey"){
+    if(!beatCam){
+      if(P.marisa)fxDo("marisa",{t:8,b:5});
+      flagSet("marisa_lead_yes");
+      log("You held station for Camille. Marisa keeps her word: next season's Northwake lead ride is yours.");
+    }else{
+      if(typeof drop==="function")drop("northwake","ignored team orders");
+      flagSet("tr_nw_dropped");
+      if(P.marisa)fxDo("marisa",{t:-10});
+      log("You told Marisa you'd obey, then beat Camille anyway. Northwake terminates your deal after Havasu.");
+    }
+  }else if(x.nwOrder==="refuse"){
+    if(typeof drop==="function")drop("northwake","refused team orders");
+    flagSet("tr_nw_dropped");
+    if(cleanBeat&&P.camille){const v=rvOf("camille");v.r=cl(v.r+10);log("Northwake drops you after Havasu — and Camille respects you for beating her clean (+10).")}
+    else log("Northwake drops you after Havasu for refusing team orders.");
+  }
+}
 // GDD 5.4's danger-stance table: how a result lands on everyone with a stake. No romance meter moves for anyone young.
 const STANCE={win:{fear:{b:2},thrill:{sp:10},proud:{b:5},cold:{sp:12}},pod:{fear:{b:2},thrill:{sp:6},proud:{b:4},cold:{sp:6}},
   pts:{proud:{b:1},cold:{sp:-4}},dnf:{fear:{b:3},proud:{b:3},cold:{sp:-8}},crash:{fear:{wo:25},thrill:{sp:8},proud:{b:6},cold:{sp:-10}}};
@@ -308,8 +412,13 @@ SEAM.dawn=o=>card("The dawn ride","Sixty seconds of the course before anyone is 
   [["Ride the dawn lap",()=>HOOK.ride({mode:"practice",laps:1},rep=>{if(rep&&!rep.quit){rec(o.g).dawn=1;log("You know the water a little better.")}o.done()})],
    ["Sleep in",()=>{S.en=cl(S.en+10);o.done()}]],"dawn");
 SEAM.meeting=o=>{const g=o.g,cal=calOf(g),ch=condChop(g,condFor(g,1));
-  card("The riders' meeting",(cal.name||"The course")+": "+(cal.laps||3)+(cal.laps===1?" lap":" laps")+". The chop forecast: "+(ch>=.5?"big":ch>=.3?"lively":"flat")+". Tech after.",
-    [["Go on",o.done]],"meeting")};
+  const base=(cal.name||"The course")+": "+(cal.laps||3)+(cal.laps===1?" lap":" laps")+". The chop forecast: "+(ch>=.5?"big":ch>=.3?"lively":"flat")+".";
+  if(S.parts.includes("illegal"))return cut("The riders' meeting and tech",[
+    {bg:"meeting",kind:"card",cap:base+" Tech inspection after."},
+    {bg:"techbay",kind:"card",who:P.rory?[["rory","down"]]:[],cap:"Tech glances twice at the river-yard hardware in the hull. Pull it now, or bluff through scrutineering and risk a teardown if you win."}
+  ],[["Pull the illegal parts",()=>{S.parts=S.parts.filter(id=>id!=="illegal");log("You pull the river-yard parts before tech. The ski clears clean.");o.done()}],
+     ["Bluff through tech",()=>{log("You pass scrutineering with the river-yard parts still in the hull.");o.done()}]],{src:"meeting"});
+  card("The riders' meeting",base+" Tech clears the ski.",[["Go on",o.done]],"meeting")};
 // quali: practice with Rory's setup call (rough or flat; matched to the water, turning +0.01), then the flying lap.
 SEAM.quali=o=>{const g=o.g,x=rec(g),rough=condChop(g,condFor(g,1))>=.5;sync();
   if(S.qualdrop===g.id)return card("Qualifying","No flying lap for you this time. The grid goes by the standings.",[["Go on",o.done]],"quali");
@@ -395,6 +504,7 @@ function motoSeam(o,f){
   const k=K5();if(k.live&&k.live.leg===g.id&&k.live.kind==="tour"){k.live=null;const li=liveHS()?hs("info"):null;
     if(!liveHS()||li&&li.live){S.irq=(S.irq||0)+1;pre.push(nx=>card("Back to the grid","The race was interrupted. Back to the grid.",[["Go on",nx]],"irq"))}}
   if(f.pre)pre.push(nx=>{const bs=preBeats(o.wd);bs.length?playList(bs,nx):nx()});
+  if(nwOrdersDue(g))pre.push(nx=>nwOrdersCard(g,nx));
   steps(pre,()=>pontoon(g,false,()=>ride1(g,false,()=>motoSeam(o,f),()=>leftPits(g,()=>motoSeam(o,f)))));
 }
 // One moto through the racing: cb when it was booked, none when the player came back without racing.
@@ -470,7 +580,8 @@ function postFlow(g,done){
   const hav=g.week==="havasu",st=[];
   st.push(nx=>card((CITY0.trophy||"The weekend"),resultText(g,x),[["Go on",nx]],"result"));
   if(x.skipped)return steps(st,()=>{x.postd=1;save();done()});
-  if(x.band==="win"||x.band==="pod")st.push(nx=>podium(g,x,nx));
+  if(protestDue(g,x))st.push(nx=>protestFlow(g,x,nx));
+  st.push(nx=>{if(x.band==="win"||x.band==="pod")return podium(g,x,nx);nx()});
   st.push(nx=>pressConf(g,x,nx));
   st.push(nx=>card("The standings",standText(g,x),[["Go on",nx]],"standings"));
   st.push(nx=>{const ks=stakers().filter(k=>HOOK.inTown(k)&&P[k].ri==null).map(k=>[k,raceLine(k,x)]).filter(a=>a[1]).slice(0,2);
@@ -582,4 +693,5 @@ WHEN.crown=v=>inr(resNow().crownw,v);
 
 if(window.__tourTest)window.__k5={apply,sync,motoBook,weekendBook,edgeFor,sheetText,worthText,tabUp,forfeitNow,skipNow,rollMoto,stubWeekend,
   calOf,booked,crownBooked,condFor,condChop,rideWon,rvOpen:()=>rvOpen(),rivalIds:()=>rivalIds(),rvOf:k=>rvOf(k),rvMoto:x=>rvMoto(x),K5,bandOf,luck,postFlow,between,
+  remoteRaceLine,raceCallPick,raceCalls,protestDue,protestFlow,canCamilleWin,nwOrdersDue,nwOrdersCard,nwOrdersResolve,
   reset:()=>{CAL=null;MERI=null;CAPSENT=""}};

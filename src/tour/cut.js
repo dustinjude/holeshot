@@ -179,6 +179,7 @@ HOOK.picLate=()=>{
   const pn=SH.o,pic=panelPic(pn),old=c.querySelector(".layer:not(.old)");
   if(pic.pend)c.dataset.pend=pic.pend;else c.removeAttribute("data-pend");
   if(old&&old.dataset.key===pic.key)return false;
+  for(const e of c.querySelectorAll(".layer.old"))e.remove();
   const who=arr(pn.who).filter(w=>w&&P[w[0]]),lay=document.createElement("div");
   lay.className="layer in";lay.dataset.key=pic.key;lay.innerHTML=pic.html;c.prepend(lay);
   if(old){old.classList.add("old");c.prepend(old);setTimeout(()=>old.remove(),320)}

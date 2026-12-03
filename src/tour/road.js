@@ -325,6 +325,16 @@ SEAM.depart=o=>{
   if(TRIP.indexOf(S.trip.st)>=TRIP.indexOf("gap")){S.left=g.id;return o.done()}
   SEAMDONE=o.done;trip();
 };
+// Home-leg arrival fallback when a Miami return leg (L2, L4, L7) has no dedicated 1m pack beat.
+SEAM["!arrive"]=o=>{
+  const copy={
+    L2:["Home for December","Miami air hits warm out of the terminal. Five days home before Christmas, with Bay 7 and Chela's table waiting."],
+    L4:["Back on the bay","Long flight home from Pattaya. The salt air feels familiar and the ski is waiting back at Bay 7."],
+    L7:["Home before Europe","Back in Miami with Daytona still in your shoulders. One short week at home before the tour heads to Europe."]
+  };
+  const [title,cap]=copy[o.g.id]||["Back in "+townName(o.g.c),"You drop the bags and catch your breath before the week begins."];
+  cut(title,[{bg:stayAt(),who:[],cap}],[["Go on",o.done]],{src:o.v+":"+o.g.id});
+};
 EV.trip=()=>legCheck();
 EV.depart=()=>evFire("travel");
 EV.gap=()=>evFire("gap");

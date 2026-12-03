@@ -25,8 +25,9 @@
     <label class="mk-n">Number<input id="mk-num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="done"></label>
     <p class="fine" id="mk-numh"></p>
     <p class="mk-l" id="mk-skil">Your ski</p>
-    <div class="seg two" role="group" aria-labelledby="mk-skil">
+    <div class="seg" role="group" aria-labelledby="mk-skil">
       <button type="button" data-ski="miami">The Miami ski</button>
+      <button type="button" data-ski="50">Factory orange</button>
       <button type="button" data-ski="paint">Paint your own</button>
     </div>
     <div class="mk-cols" id="mk-cols" hidden>
@@ -66,3 +67,16 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="phonev" id="phonev" hidden></div>
 <div class="sheet cine full" id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div class="hubv" id="hubv" hidden>
+  <header class="hub-top">
+    <div class="hub-at" id="hub-at"></div>
+    <button type="button" class="hub-back" id="hub-back">Back</button>
+  </header>
+  <footer class="hub-foot">
+    <div class="hub-pad" id="hub-pad" aria-label="Move"><i></i><b id="hub-knob"></b></div>
+    <div class="hub-ctl">
+      <p class="hub-hint" id="hub-hint">Walk up to talk · Drag water to look · WASD / Stick</p>
+      <button type="button" class="hub-act" id="hub-act" hidden></button>
+    </div>
+  </footer>
+</div>

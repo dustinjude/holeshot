@@ -1519,6 +1519,7 @@ let last=0;
 function frame(ts){
   if(window.CITYON){last=ts; requestAnimationFrame(frame); return;}          // nothing runs or draws while the city is on screen
   const dt=(ts-last)/1000, raw=Math.min(.1,dt||.016); last=ts;
+  if(typeof HUB!=='undefined'&&HUB.on){hub3Frame(raw); requestAnimationFrame(frame); return;}
   // A device that cannot hold the frame rate loses the moving shimmer and some sharpness, a step at a time, if a step helps.
   // This is watched from the setup screen on, so the picture has usually settled before the first race.
   govern(raw,Math.min(5,dt||.016));
@@ -1541,6 +1542,7 @@ function key(e,d){
   // The creation turntable is behind a form: no key is the racing's while it is up. And a key typed into a field or a
   // list anywhere is that field's, never the ski's (the story's fields are in a shadow root, so the event's path is read).
   if(HX.kind==='preview') return;
+  if(typeof HUB!=='undefined'&&HUB.on){hub3Key(e,d); return;}
   {const cp=e.composedPath?e.composedPath():null, t=cp&&cp.length?cp[0]:e.target; if(t&&t.nodeType===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;}
   //</R2>
   const k=e.key;
@@ -1567,6 +1569,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseGame(
 // A lifted finger or a key is a tap iOS accepts for starting sound again (a finger going down is not), wherever it lands.
 for(const t of ['pointerup','touchend','keydown']) window.addEventListener(t,audioWake,{capture:true,passive:true});
 cv.addEventListener('pointerdown',e=>{
+  if(typeof HUB!=='undefined'&&HUB.on){HUB.drag={id:e.pointerId,x:e.clientX}; try{cv.setPointerCapture(e.pointerId);}catch(err){} e.preventDefault(); return;}
   if(gmode==='items'&&mode==='race'){const b=itemBtn(); if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r+10){useItem(pl); e.preventDefault(); return;}}
   if(mode==='race'||mode==='count'){
     taps++; ST.tap=e.pointerId;
@@ -1577,6 +1580,7 @@ cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
 });
 cv.addEventListener('pointermove',e=>{
+  if(typeof HUB!=='undefined'&&HUB.on&&HUB.drag&&e.pointerId===HUB.drag.id){hub3Orbit(e.clientX-HUB.drag.x); HUB.drag.x=e.clientX; return;}
   if(stick&&e.pointerId===stick.id){
     stick.x=e.clientX;
     // the track follows a thumb that slides past its end, so coming back steers at once
@@ -1585,6 +1589,7 @@ cv.addEventListener('pointermove',e=>{
   }else if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId,e.clientX);
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture']) cv.addEventListener(t,e=>{
+  if(typeof HUB!=='undefined'&&HUB.drag&&e.pointerId===HUB.drag.id) HUB.drag=null;
   if(stick&&e.pointerId===stick.id) stick=null;
   if(e.pointerId===ST.id) ST.id=null;
   ptrs.delete(e.pointerId);
@@ -1647,7 +1652,7 @@ function meCheck(q,lax){
   if(!hull||!trim) return {ok:false,err:'colour'};
   const slash=hex(q.slash), plate=hex(q.plate), gear=Array.isArray(q.gear)&&hex(q.gear[0])&&hex(q.gear[1])?[hex(q.gear[0]),hex(q.gear[1])]:null;
   const stock=hull===ME_DEFAULT.hull&&trim===ME_DEFAULT.trim&&!slash&&!plate;
-  const me={name,full,num,hull,trim,slash,plate,gear,craft:q.craft>=0&&q.craft<CRAFTS.length?q.craft|0:0,model:q.model==='miami'||(q.model===undefined&&stock)?'miami':null};
+  const me={name,full,num,hull,trim,slash,plate,gear,craft:q.craft>=0&&q.craft<CRAFTS.length?q.craft|0:0,model:q.model==='miami'||q.model==='50'?q.model:(q.model===undefined&&stock)?'miami':null};
   if(q.num0>=2&&q.num0<=199) me.num0=q.num0|0;
   return {ok:true,me};
 }
@@ -2109,8 +2114,8 @@ function proSummary(){
 //</R2>
 
 //@run
+//@hub3
 //@bridge
-
 const pick=(k,n,dflt)=>{const v=parseInt(load(k),10); return v>=0&&v<n?v:dflt;};
 sel.r=pick('racer',RACERS.length,RACERS.length-1);   // a new player rides as Dustin
 sel.c=pick('craft',CRAFTS.length,0); sel.s=pick('site',SITES.length,0);
