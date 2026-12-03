@@ -553,8 +553,86 @@ function crownSeam(o){
   pontoon(g,true,()=>ride1(g,true,()=>crownSeam(o),()=>card("The Crown","You came back without racing. The Crown moto goes on without you.",
     [["Back to the line",()=>crownSeam(o)],["Give it up",()=>{forfeitNow();crownSeam(o)}]],"crown")),crownBooked(g)>0);
 }
-// The pits after moto 1 (between): the leaderboard, Rory's wear call, then one scene: a pack beat due here (ev "between"),
-// otherwise one visitor (someone with a claim on you who is in town, or a rival you touched).
+// Post-moto live mic & paddock call-out moment: lets you fire a shot at a rival, shout out your crew or partner,
+// plug your music, or stay ice-cold right as you step off the ski. Feeds into followers, rivalry, edges, and Live Talk.
+function paddockMic(g,x,phase,done){
+  if(!x||x.skipped)return done();
+  const m1=x.m1||{};
+  if(phase==="m1"&&m1.ff)return done();
+  if(phase==="post"&&x.forfeit)return done();
+  const host=P.nour&&!benched("nour")?"nour":P.sienna?"sienna":null;
+  const hostWho=host?[[host,pp(host).mood]]:[];
+  const town=CITY0.n||"town";
+  const foes=rivalIds(),foe=arr(x.contact)[0]||(phase==="m1"?arr(x.mbehind)[0]||arr(x.mahead)[0]:arr(x.behind)[0]||arr(x.ahead)[0])||foes[0]||null;
+  const crew=["rory","mateo"].find(k=>P[k]&&S.pp[k]&&S.pp[k].met)||null;
+  const close=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&P[k].ri==null&&!P[k].young)
+    .sort((a,b)=>(pp(b).b+(claimOf(b)?40:0))-(pp(a).b+(claimOf(a)?40:0)))[0]||null;
+  let cap="",ask="";
+  if(phase==="m1"){
+    if(m1.out||x.crash){cap="A handheld mic catches you still dripping off the ramp.";ask="\"Rough Moto 1 — can you flip the script in Moto 2?\""}
+    else if(arr(x.contact).length){cap="A live stream camera swings in before your helmet is even off.";ask=`"You and ${rName(x.contact[0])} traded paint on the water — message sent?"`}
+    else if(m1.p===1){cap="The paddock mic finds you unzipping your vest after taking Moto 1.";ask="\"You owned that moto — is anybody even close to you today?\""}
+    else if(m1.p&&m1.p<=3){cap="A lens and a mic step into your path right off the dock.";ask="\"Top three in Moto 1 — are you gunning for the top step next?\""}
+    else{cap="A dockside camera tracks you walking back to the trailer.";ask="\"Heavy traffic in Moto 1 — what changes before Moto 2?\""}
+  }else{
+    if(x.band==="win"){cap="Live mic shoved under your chin while the crowd is still roaring.";ask=`"Winner in ${town} — who needs to hear you right now?"`}
+    else if(x.band==="pod"){cap="The post-race camera locks onto you stepping down from the ramp.";ask=`"Podium in ${town} — what's your message heading to the next stop?"`}
+    else if(x.crash||x.band==="dnf"){cap="A reporter steps past the tape as you haul back into the pits.";ask="\"Tough break today — does this shake you for the next round?\""}
+    else{cap="A paddock mic catches you wiping salt off your face.";ask=`"Weekend's in the books in ${town} — what do you tell the field?"`}
+  }
+  const ch=[];
+  if(foe){
+    ch.push(["Call out "+rName(foe)+" on live mic",()=>{
+      rvCallout(foe);
+      FX.fol(phase==="post"?1400:1100);
+      S.mood=cl(S.mood+4);
+      rem(foe,"Called them out on live mic in "+town);
+      S.mic={leg:g.id,kind:"callout",who:foe};
+      log("You called out "+rName(foe)+" on the paddock mic.");
+      const snapLine=phase==="m1"?"\"Keep talking into that camera. See you at turn one.\"":`"Save the speeches. Next stop is mine."`;
+      cut("Paddock Mic",[{bg:PITS,who:[[foe,"cold"]],cap:rName(foe)+" hears every word from two tents over and locks eyes with you.",say:[[foe,snapLine]],_k:foe}],[["Go on",done]],{src:"mic:call:"+foe,k:foe});
+    }]);
+  }
+  if(phase==="m1"&&crew){
+    ch.push(["Credit "+rName(crew)+" & your pit crew",()=>{
+      fxDo(crew,{b:5,t:4,mem:"Credited them on live mic after Moto 1"});
+      FX.spm(2);FX.edge({turn:.005});
+      S.mic={leg:g.id,kind:"crew",who:crew};
+      log("You shouted out "+rName(crew)+" on live mic — the crew fires right up.");
+      cut("Paddock Mic",[{bg:PITS,who:[[crew,"up"]],cap:rName(crew)+" grins behind the canopy and immediately grabs the wrench kit for Moto 2.",say:[[crew,"\"Say less — I'll have this hull turning on rails in twenty minutes.\""]],_k:crew}],[["Go on",done]],{src:"mic:crew:"+crew,k:crew});
+    }]);
+  }else if(phase==="post"&&close){
+    ch.push(["Shout out "+rName(close)+" on camera",()=>{
+      const love=typeof romOk==="function"&&romOk(close);
+      fxDo(close,Object.assign({b:6,mem:"Dedicated the post-race interview in "+town+" to them"},love?{sp:4}:{}));
+      FX.fol(800);
+      S.mic={leg:g.id,kind:"shoutout",who:close};
+      log("You gave "+rName(close)+" a real shout-out on the live stream.");
+      cut("Paddock Mic",[{bg:PITS,who:[[close,"up"]],cap:rName(close)+" catches the clip before you even leave the dock.",say:[[close,"\"Heard that. Don't think I'm letting you forget it.\""]],_k:close}],[["Go on",done]],{src:"mic:shout:"+close,k:close});
+    }]);
+  }
+  ch.push(["Plug your music & drop a dockside hook",()=>{
+    const bonus=lvl("flow")>=2?400:0;
+    FX.mrep(phase==="post"?3:2);FX.fol((phase==="post"?1000:700)+bonus);
+    xp("flow",phase==="post"?8:6);S.mood=cl(S.mood+4);
+    S.mic={leg:g.id,kind:"music"};
+    log("Your dockside hook clips straight onto everyone's feed.");
+    cut("Paddock Mic",[{bg:PITS,who:hostWho,cap:"You drop four sharp bars straight down the barrel of the lens. The clip is already circulating before you hit the trailer."}],[["Go on",done]],{src:"mic:music"});
+  }]);
+  ch.push(["Keep it ice-cold & let the ski talk",()=>{
+    FX.spm(2);
+    if(phase==="m1"){FX.edge({launch:.005});S.en=cl(S.en+6)}
+    if(foe)rvEvent(foe,"pass");
+    S.mic={leg:g.id,kind:"cold"};
+    log("Short answer, steady eyes. Sponsors and rivals both notice.");
+    done();
+  }]);
+  const pn=host?{bg:PITS,who:hostWho,cap,say:[[host,ask]],_k:host}:{bg:PITS,who:[],cap:cap+" "+ask};
+  cut(phase==="m1"?"Dockside Live Mic":"Post-Race Hot Mic",[pn],ch,{src:"mic:"+phase+":"+g.id,k:host});
+}
+
+// The pits after moto 1 (between): the leaderboard, Rory's wear call, dockside live mic, then one scene: a pack beat due
+// here (ev "between"), otherwise one visitor (someone with a claim on you who is in town, or a rival you touched).
 function between(g,done){
   const x=rec(g),m1=x.m1||{},W=WEAR(),C=RN("costs",{service:[350,900]});
   const rv=rivalIds().filter(k=>(m1.rv||{})[k]).map(k=>rName(k)+" "+(arr(m1.rdnf).includes(k)?"out":ORDN(m1.rv[k])));
@@ -562,6 +640,7 @@ function between(g,done){
   if(S.wear>=W.slow){const n=arr(C.service)[1]||900;
     st.push(nx=>cut("The pits",[{bg:"@shop",who:P.rory?[["rory","down"]]:[],cap:"Rory has his head in the hull. \"Wear's showing. Fix it now, or ride it.\""}],
       [["Fix it now · "+$$(n),()=>{FX.cash(-n);S.wear=Math.max(0,S.wear-40);nx()},S.cash<n],["Ride it as it is",nx]],{src:"wear"}))}
+  if(!m1.ff)st.push(nx=>paddockMic(g,x,"m1",nx));
   st.push(nx=>{
     const b=beatPick(Object.values(BEAT).filter(b=>b.ev==="between"&&!b.in)).sort((a,c)=>(c.pri||0)-(a.pri||0))[0];
     if(b)return playBeat(b,{done:nx});
@@ -572,9 +651,9 @@ function between(g,done){
   });
   steps(st,done);
 }
-// After the weekend's last moto: the result, the podium and Champagne, the press conference, the standings card, people's
-// race lines, the med tent after a hard crash (in place of the town's resolution), and the post beats (one here; at
-// Havasu up to three, all before the End of the Dock).
+// After the weekend's last moto: the result, the podium and Champagne, the press conference, post-race hot mic, the
+// standings card, people's race lines, the med tent after a hard crash (in place of the town's resolution), and the post
+// beats (one here; at Havasu up to three, all before the End of the Dock).
 function postFlow(g,done){
   const x=rec(g);if(!x.done)return done();
   const hav=g.week==="havasu",st=[];
@@ -583,6 +662,7 @@ function postFlow(g,done){
   if(protestDue(g,x))st.push(nx=>protestFlow(g,x,nx));
   st.push(nx=>{if(x.band==="win"||x.band==="pod")return podium(g,x,nx);nx()});
   st.push(nx=>pressConf(g,x,nx));
+  if(!x.forfeit)st.push(nx=>paddockMic(g,x,"post",nx));
   st.push(nx=>card("The standings",standText(g,x),[["Go on",nx]],"standings"));
   st.push(nx=>{const ks=stakers().filter(k=>HOOK.inTown(k)&&P[k].ri==null).map(k=>[k,raceLine(k,x)]).filter(a=>a[1]).slice(0,2);
     if(!ks.length)return nx();cut("After the race",ks.map(([k,l])=>({bg:PITS,who:[[k,pp(k).mood]],say:[[k,l]],_k:k})),[["Go on",nx]],{src:"racelines"})});

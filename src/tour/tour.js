@@ -315,6 +315,7 @@ const CITY=window.CITY={
 //@epi
 //@talk
 //@cloud
+//@world
 //@hub
 
 // Test hooks for tests/kernel.mjs, only when the page asked for them before this script ran.

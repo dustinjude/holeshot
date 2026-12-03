@@ -4,3 +4,6 @@ tests/out/
 .DS_Store
 tests/scratch/
 netlify/lib/refs/
+
+# Local Netlify folder
+.netlify

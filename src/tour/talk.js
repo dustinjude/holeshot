@@ -20,10 +20,10 @@ Object.defineProperty(HOOK,"talk",{configurable:true,enumerable:true,get:()=>say
 
 // Today's counts: {dn, n (lines today), pp:{k:{n, b, t}}}.
 function said(){if(!S.said||S.said.dn!==S.dn)S.said={dn:S.dn,n:0,pp:{}};return S.said}
-const saidK=k=>{const d=said();return d.pp[k]||(d.pp[k]={n:0,b:0,t:0})};
+const saidK=k=>{const d=said();return d.pp[k]||(d.pp[k]={n:0,b:0,t:0,sp:0})};
 // The visit: the same person in the same slot. Leaving and coming back in the slot continues it.
 function visit(k){const id=k+":"+now();if(!SAY.v||SAY.v.id!==id)SAY.v={id,k,hist:[],n:0};return SAY.v}
-const sayLeft=k=>Math.min(SAY.visit-visit(k).n,SAY.day-said().n,SAY.person-saidK(k).n);
+const sayLeft=k=>{const id=k+":"+now(),vn=SAY.v&&SAY.v.id===id?SAY.v.n:0;return Math.min(SAY.visit-vn,SAY.day-said().n,SAY.person-saidK(k).n)};
 const sayRemote=(k,o)=>o&&o.remote!=null?!!o.remote:HOOK.where(k)!==S.at;
 // The panel: the place (or the phone) with the person's face, the words over it.
 const sayPanel=(k,remote)=>({kind:"card",bg:remote?"black":S.at,who:[[k,pp(k).mood]]});
@@ -31,6 +31,12 @@ const sayPanel=(k,remote)=>({kind:"card",bg:remote?"black":S.at,who:[[k,pp(k).mo
 function sayOpen(k,o){
   if(!P[k])return;
   const v=visit(k),q=P[k],p=pp(k),left=sayLeft(k),remote=sayRemote(k,o);v.remote=remote;
+  if(o&&o.owe)v.owe=1;
+  if(o&&o.seed){
+    const sd=String(o.seed).replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,200);
+    const last=v.hist[v.hist.length-1];
+    if(sd&&(!last||last.r!=="them"||last.t!==sd)){v.hist.push({r:"them",t:sd});v.hist=v.hist.slice(-8)}
+  }
   const hist=v.hist.slice(-4).map(h=>`<p class="say${h.r==="me"?" me":""}"><b>${h.r==="me"?"You":esc(q.n)}</b> ${esc(h.t)}</p>`).join("");
   const ch=[];
   let x=hist;
@@ -41,7 +47,8 @@ function sayOpen(k,o){
     // Say it waits for words: a tap with nothing typed would only redraw this.
     ch.push(["Say it",()=>saySend(k),true]);
   }else x+=`<p class="cap">${esc(q.n)} has said enough for now.</p>`;
-  ch.push(["Leave it there",()=>sayBye(k)],["Back to written choices",()=>sayBack(k)]);
+  ch.push(["Leave it there",()=>sayBye(k)]);
+  if(!v.owe)ch.push(["Back to written choices",()=>sayBack(k)]);
   modal(q.n,x,ch,0,sayPanel(k,remote));
 }
 // Typing turns Say it on; Enter sends.
@@ -62,7 +69,7 @@ function sayRace(){
   for(let i=ls.length-1;i>=0;i--){const lg=ls[i],r=res[lg.id];if(r&&r.done&&!r.skipped){g=lg;x=r;break}}
   if(!x){const cur=leg(),r=cur&&res[cur.id];if(r&&r.m1){g=cur;x=r;mid=1}}
   const tab=S.tab||{};
-  if(!x&&!tab.pos)return null;
+  if(!x&&!tab.pos&&!(S.grudge&&(S.grudge.w||S.grudge.l))&&!(S.mic&&S.mic.kind))return null;
   const o={};
   if(x&&g){
     if(g.c)o.leg=g.c;
@@ -87,6 +94,11 @@ function sayRace(){
     if(tab.wins)o.wins=tab.wins;
     if(tab.streak>=2)o.streak=tab.streak;
   }
+  if(S.grudge&&(S.grudge.w||S.grudge.l)){
+    o.gr={w:S.grudge.w|0,l:S.grudge.l|0};
+    if(S.grudge.last&&S.grudge.last.k)o.gr.vs=S.grudge.last.k;
+  }
+  if(S.mic&&S.mic.kind)o.mic=S.mic.kind;
   return Object.keys(o).length?o:null;
 }
 // Compact rivalry snapshot when speaking to a track rival (Camille, Nico).
@@ -102,7 +114,10 @@ function sayRel(k,p,love){
   if(love){
     const clm=typeof claimOf==="function"&&claimOf(k);
     if(clm&&p.cx!=null&&p.cx>=0&&S.dn-p.cx>=3)o.days=S.dn-p.cx;
-    if((clm||(p.jl||0)>=25)&&typeof claims==="function"&&claims().some(x=>x!==k))o.other=1;
+    const others=typeof claims==="function"?claims().filter(x=>x!==k):[];
+    if((clm||(p.jl||0)>=25)&&others.length)o.other=1;
+    if((clm||(p.sp||0)>=25)&&others.some(x=>HOOK.inTown(x)))o.tr=1;
+    if(p.st===8)o.brk=1;
     if(p.excl)o.excl=1;
   }
   if(p.lied>0)o.lied=1;
@@ -150,31 +165,41 @@ function sayLand(k,t,o){
   if(!say||S.over)return sayFail(k,0);
   if(o.crisis){HOOK.shut();modal("A moment out of the game",`<p>${esc(say)}</p>`,[["Back to the game",()=>sayOpen(k,{remote:v.remote})]]);return}
   const d=said(),dk=saidK(k);d.n++;dk.n++;v.n++;
-  const lim=(x,sum)=>cl(cl(Math.round(+x)||0,-3,3),-SAY.cap-sum,SAY.cap-sum),gb=lim(o.bond,dk.b),gt=lim(o.trust,dk.t);
-  dk.b+=gb;dk.t+=gt;
-  const fx={};if(gb)fx.b=gb;if(gt)fx.t=gt;
+  const lim=(x,sum,lo=-3,hi=3)=>cl(cl(Math.round(+x)||0,lo,hi),-SAY.cap-sum,SAY.cap-sum);
+  const gb=lim(o.bond,dk.b),gt=lim(o.trust,dk.t);
+  const love=typeof romOk==="function"&&romOk(k);
+  const gsp=love&&o.spark?lim(o.spark,dk.sp||0,-2,3):0;
+  dk.b+=gb;dk.t+=gt;dk.sp=(dk.sp||0)+gsp;
+  const fx={};if(gb)fx.b=gb;if(gt)fx.t=gt;if(gsp)fx.sp=gsp;
   if(["up","flat","down","cold"].includes(o.mood))fx.mood=o.mood;
   const note=String(o.note||"").replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,90);
   if(note&&!arr(pp(k).mem).some(m=>String(m).toLowerCase()===note.toLowerCase()))fx.mem=note;
-  const a=snap();
+  const a=snap(),spBefore=typeof sparkTell==="function"?sparkTell(k):"";
+  pp(k).cx=S.dn;
   fxDo(k,fx);
-  if(v.hist.length===0)xp("charm");
+  if(v.n===1)xp("charm");
   v.hist.push({r:"me",t},{r:"them",t:say});v.hist=v.hist.slice(-8);
   log(q.n+": "+say);blog(q.n+": "+say);
-  HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(deltas(a,snap()));
+  const spAfter=love&&typeof sparkTell==="function"?sparkTell(k):"";
+  const ds=deltas(a,snap());
+  if(gsp>0&&spAfter&&spAfter!==spBefore)ds.push(q.n+": "+spAfter);
+  HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(ds);
 }
 function sayFail(k,st){
   const v=visit(k);HOOK.shut();
   const why=st===429?"Too many lines too fast. Give it a minute.":SAY.off?"Live dialogue is switched off right now.":"Live dialogue is unavailable right now.";
+  const ch=[];
+  if(!v.owe)ch.push(["Back to written choices",()=>sayBack(k)]);
+  ch.push(["Leave it there",()=>sayBye(k)]);
   modal(P[k].n,`<p class="cap" role="status">${esc(why)} You can keep talking with the written choices.</p>`,
-    [["Back to written choices",()=>sayBack(k)],["Leave it there",()=>sayBye(k)]],0,sayPanel(k,!!v.remote));
+    ch,0,sayPanel(k,!!v.remote));
 }
 // Back to the menu, the conversation goes on. Leaving after live lines spends the slot, as a chat does; leaving before
 // saying anything does not.
 function sayBack(k){
-  const v=visit(k),m=talkMenu(k).map(c=>c[0]==="Leave"&&v.n?["Leave",()=>sayBye(k)]:c);
+  const v=visit(k),m=talkMenu(k).map(c=>c[0]==="Leave"&&(v.n||v.owe)?["Leave",()=>sayBye(k)]:c);
   modal(P[k].n,"",m,0,{bg:v.remote?"black":S.at,who:[[k,pp(k).mood]]});
 }
-function sayBye(k){const v=visit(k);if(v.n&&!v.spent){v.spent=1;afterScene(1)}}
+function sayBye(k){const v=visit(k);if((v.n||v.owe)&&!v.spent){v.spent=1;afterScene(1)}}
 
 if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,said,visit,sayLeft});

@@ -120,7 +120,7 @@ const lifeCalls = (sv, m) => sv.calls.filter(c => c.url === '/api/tour-life' && 
   ok(!U.btn(/^Say it$/).disabled, 'typing turns Say it on');
   U.btn(/^Say it$/).click(); await settle();
   const c = talkCalls(sv)[0], b = c && c.body;
-  const ALLOWED = new Set(['c', 'who', 'say', 'at', 'hour', 'day', 'mood', 'stage', 'know', 'bond', 'trust', 'wo', 'mem', 'hist', 'remote', 'cast', 'state', 'spark', 'jl']);
+  const ALLOWED = new Set(['c', 'who', 'say', 'at', 'hour', 'day', 'mood', 'stage', 'know', 'bond', 'trust', 'wo', 'mem', 'hist', 'remote', 'cast', 'state', 'spark', 'jl', 'town', 'race', 'rv', 'rel']);
   ok(b && Object.keys(b).every(k => ALLOWED.has(k)), 'only the short fields tour-talk.mts reads are sent', b && Object.keys(b).join(','));
   ok(b && b.c === 'mia' && b.who === 'ari' && b.say === 'I am going to win this thing' && /^[mw]$/.test(b.cast) && b.at.length <= 12 &&
     [8, 13, 18, 22].includes(b.hour) && b.day >= 1 && typeof b.remote === 'boolean', 'pack, person, line, casting, place (12), hour, day and remote', JSON.stringify(b));
@@ -132,10 +132,21 @@ const lifeCalls = (sv, m) => sv.calls.filter(c => c.url === '/api/tour-life' && 
   ok(p1.b === p0.b + 2 && p1.t === p0.t + 1 && p1.mood === 'up' && p1.mem[0] === 'Promised a ride after Havasu', 'bond, trust, mood and memory land through FX',
     JSON.stringify({b: [p0.b, p1.b], t: [p0.t, p1.t], m: p1.mood, mem: p1.mem}));
   ok(t.S.said && t.S.said.n === 1 && t.S.said.pp.ari.n === 1 && t.S.sl === sl0, 'the day counts the line; the slot is not spent while talking');
-  sv.talk = () => ({status: 200, json: {say: 'Sure.', bond: 0, trust: 0, mood: 'flat', note: ''}});
+  sv.talk = () => ({status: 200, json: {say: 'Sure.', bond: 0, trust: 0, mood: 'flat', note: 'promised a ride after havasu'}});
   await say(A, 'ari', 'Remember that?');
   const h = talkCalls(sv)[1].body.hist;
   ok(h.length === 2 && h[0].r === 'me' && h[1].r === 'them' && h[1].t === 'You came back. Good.', 'the next line carries the conversation so far', JSON.stringify(h));
+  ok(p1.mem.length === 1, 'duplicate memory notes are not saved twice', JSON.stringify(p1.mem));
+  // Traveller town + race finish + rivalry snapshot in sayBody
+  const r1 = (t.T && t.T.legs || []).find(g => g.kind === 'race') || {id: 'R1'};
+  if (r1) t.S.res[r1.id] = {done: 1, p: 1, band: 'win', hs1: 1, ahead: ['nico'], behind: ['camille'], calledout: 'nico'};
+  t.S.tab = {pos: 2, gap: 5, leaderk: 'camille', wins: 1, streak: 1};
+  t.S.rv.camille = {g: 32, r: 48, h2h: [2, 1]};
+  const cb = A.k.sayBody('camille', 'Fast water today.', false);
+  ok(cb.town === t.S.c && cb.race && cb.race.p === 1 && cb.race.band === 'win' && cb.race.pos === 2 && cb.rv && cb.rv.r === 48 && cb.rv.w === 2,
+    'traveller gets current town plus compact race and rivalry context', JSON.stringify({town: cb.town, race: cb.race, rv: cb.rv}));
+  if (r1) delete t.S.res[r1.id];
+  t.S.tab = {};
   U.btn(/^Leave it there$/).click(); await settle();
   ok(t.S.sl !== sl0 || t.S.dn !== A.t.S.dn - 1, 'leaving after live lines spends the slot, as a chat does', `${sl0} -> ${t.S.sl}`);
 
@@ -169,12 +180,23 @@ const lifeCalls = (sv, m) => sv.calls.filter(c => c.url === '/api/tour-life' && 
   t.S.said = {dn: t.S.dn - 1, n: 30, pp: {}}; A.k.SAY.v = null; U.shut(); A.k.sayOpen('sunny');
   ok(!!U.input(), 'the next day starts again');
 
-  // ---------- the young ----------
+  // ---------- spark & the young ----------
+  const pSp = t.pp('ari'); const sp0 = pSp.sp || 0;
+  t.S.said = null; A.k.SAY.v = null; U.shut(); A.k.sayOpen('ari');
+  sv.talk = () => ({status: 200, json: {say: 'Hold that thought.', bond: 1, trust: 0, spark: 9, mood: 'up', note: ''}});
+  await say(A, 'ari', 'You stole the show tonight');
+  ok(pSp.sp > sp0 && pSp.sp <= sp0 + 6, 'live lines apply clamped spark for romanceable adults', `${sp0} -> ${pSp.sp}`);
+  await say(A, 'ari', 'Still thinking about earlier');
+  await say(A, 'ari', 'Third flirty line');
+  ok(t.S.said.pp.ari.sp <= 6, 'live lines cap per-person daily spark delta at 6', JSON.stringify(t.S.said.pp.ari));
+
   const n0 = talkCalls(sv).length;
+  const rSp0 = t.pp('ronny').sp || 0;
+  sv.talk = () => ({status: 200, json: {say: 'Cool run.', bond: 1, trust: 0, spark: 3, mood: 'up', note: ''}});
   A.k.SAY.v = null; t.S.said = null; U.shut(); A.k.sayOpen('ronny');
   await say(A, 'ronny', 'you look great');
   const yb = talkCalls(sv)[n0] && talkCalls(sv)[n0].body;
-  ok(yb && yb.who === 'ronny' && !('state' in yb) && !('spark' in yb) && !('jl' in yb), 'for a young person no romance field is sent (the server keeps them out of it)', JSON.stringify(yb));
+  ok(yb && yb.who === 'ronny' && !('state' in yb) && !('spark' in yb) && !('jl' in yb) && (t.pp('ronny').sp || 0) === rSp0, 'for a young person no romance field is sent and spark is never applied', JSON.stringify(yb));
 
   // ---------- the crisis message ----------
   sv.talk = () => ({status: 200, json: {crisis: true, say: 'Stepping out of the game for a second. Call or text 988.', bond: 0, trust: 0, mood: 'flat', note: ''}});

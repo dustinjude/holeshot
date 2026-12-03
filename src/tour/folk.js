@@ -361,13 +361,13 @@ function talkTo(k){
 function talkMenu(k){
   const p=pp(k),q=P[k],m=[],re=linesOf(k).react||{};
   for(const c of chatsFor(k))m.push([HOOK.tok(c.ask,k),()=>runChat(k,c)]);
+  for(const d of dateOpts(k))m.push(d);
+  if(HOOK.talk)m.push(["Say something in your own words",()=>HOOK.talk(k)]);
   if(re.listen)m.push(["Listen",()=>react(k,"listen",{b:2,t:1})]);
   if(re.joke)m.push(["Joke",()=>react(k,"joke",{b:1},"funny")]);
   // gate names the love gate (tech 4.6) that love.js applies: flirt here, ask for a date below.
   if(re.flirt&&HOOK.heartOk(k,{heart:true,gate:"flirt"}))m.push(["Flirt ♥",()=>react(k,"flirt",{sp:3},"bold",1)]);
   if(Array.isArray(q.treat)){const [n,c]=q.treat;m.push(["Buy "+n+(c?" · "+$$(c):""),()=>{S.cash-=c||0;fxDo(k,{b:3});log("You buy "+q.n+" "+n+".");afterScene(1)},S.cash<(c||0)])}
-  for(const d of dateOpts(k))m.push(d);
-  if(HOOK.talk)m.push(["Say something in your own words",()=>HOOK.talk(k)]);
   m.push(["Leave",0]);
   return m;
 }
@@ -385,12 +385,29 @@ function runChat(k,c){
   const ch=choices(k,c.opts,t,()=>afterScene(1),used);
   cut(t,scene,ch.length?ch:[["Go on",()=>{used();afterScene(1)}]],{src:c.id,k});
 }
-// Listen, joke and flirt: one line from the person's react pools for their mood.
+// Listen, joke and flirt: non-repeating deck from the person's react pools for their mood, with optional live follow-up.
 function react(k,kind,fx,tone,heart){
-  const p=pp(k),pools=(linesOf(k).react||{})[kind]||{},line=pick(arr(pools[p.mood==="cold"?"down":p.mood]||pools.flat||["…"]));
-  cut(P[k].n,[{bg:S.at,who:[[k,p.mood]],say:[[k,line]]}],[["Go on",()=>{
+  const p=pp(k),pools=(linesOf(k).react||{})[kind]||{};
+  const norm=list=>arr(list).map(x=>typeof x==="string"?x:(x&&x.x)||"").filter(Boolean);
+  const primary=norm(pools[p.mood==="cold"?"down":p.mood]||pools.flat);
+  const all=[...new Set([...primary,...norm(pools.flat)])];
+  const pool=primary.length?primary:all.length?all:["…"];
+  const rl=p.rl||(p.rl={}),seen=rl[kind]||(rl[kind]=[]);
+  let fresh=pool.filter(x=>!seen.includes(x));
+  if(!fresh.length)fresh=all.filter(x=>!seen.includes(x));
+  if(!fresh.length){const last=seen[0];seen.length=0;fresh=pool.filter(x=>x!==last);if(!fresh.length)fresh=pool}
+  const line=pick(fresh);
+  const idx=seen.indexOf(line);if(idx>=0)seen.splice(idx,1);
+  seen.unshift(line);if(seen.length>Math.max(all.length,6))seen.length=Math.max(all.length,6);
+  const apply=()=>{
     if(heart){if(S.hearts.dn!==S.dn)S.hearts={dn:S.dn,n:0};S.hearts.n++}
-    fxDo(k,fx);if(tone)HOOK.tone(k,tone);afterScene(1)}]],{src:kind+":"+k,k});
+    fxDo(k,fx);if(tone)HOOK.tone(k,tone);
+  };
+  const ch=[["Go on",()=>{apply();afterScene(1)}]];
+  if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0)){
+    ch.unshift(["Reply in your own words",()=>{apply();HOOK.talk(k,{seed:line,owe:1})}]);
+  }
+  cut(P[k].n,[{bg:S.at,who:[[k,p.mood]],say:[[k,line]]}],ch,{src:kind+":"+k,k});
 }
 
 // ---------- beats ----------

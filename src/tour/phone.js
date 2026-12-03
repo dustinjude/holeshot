@@ -51,6 +51,24 @@ function phoneSync(){
 const li=(a,b,attr="")=>`<div class="pl-r"${attr}><span>${a}</span>${b!=null?`<b>${b}</b>`:""}</div>`;
 function appMessages(){
   const h=[];
+  if(typeof wCanText==="function"&&typeof runSendText==="function"){
+    const reach=Object.keys(P).filter(k=>wCanText(k)).sort((a,b)=>{
+      const pa=pp(a),pb=pp(b);
+      const oa=claimOf(a)&&pa.cx>=0&&S.dn-pa.cx>=2?60:0,ob=claimOf(b)&&pb.cx>=0&&S.dn-pb.cx>=2?60:0;
+      const sa=oa+(claimOf(a)?35:0)+(pa.st>=2?15:0)+(pa.sp||0)*.5+pa.b;
+      const sb=ob+(claimOf(b)?35:0)+(pb.st>=2?15:0)+(pb.sp||0)*.5+pb.b;
+      return sb-sa;
+    }).slice(0,4);
+    if(reach.length){
+      const chips=reach.map(k=>{
+        const p=pp(k),due=claimOf(k)&&p.cx>=0&&S.dn-p.cx>=2;
+        const heart=typeof romOk==="function"&&romOk(k)&&(p.st>=1||(p.sp||0)>=15);
+        const sub=due?(S.dn-p.cx)+"d quiet":heart?"Spark ♥":"Text";
+        return `<button type="button" class="ph-chip" data-x="${xa(()=>{PHAPP=null;runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
+      }).join("");
+      h.push(`<div class="ph-reach"><p class="sec-h">Reach out · 0 slots</p><div class="ph-chips">${chips}</div></div>`);
+    }
+  }
   for(const m of S.inbox){const t=TEXTS[m.id];if(!t)continue;
     h.push(`<button type="button" class="row-b msg new" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(t.k))}">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></button>`)}
   const old=Object.keys(TEXTS).filter(id=>S.bt[id]!=null).sort((a,b)=>(S.bt[b].d||0)-(S.bt[a].d||0)).slice(0,20);

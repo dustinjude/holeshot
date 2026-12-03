@@ -52,5 +52,5 @@ self.addEventListener('fetch', e => {
       const c = r.clone(); caches.open(VERSION).then(x => x.put(e.request, c));
     }
     return r;
-  }).catch(() => caches.open(VERSION).then(c => c.match('index.html')))));
+  }).catch(() => e.request.mode === 'navigate' ? caches.open(VERSION).then(c => c.match('index.html')) : Response.error())));
 });

@@ -4,7 +4,7 @@
 // copied into dist/ unchanged and then checked byte for byte. Holeshot: Plate One is built into dist/t/.
 // With --test it writes dist-test/ instead, with Plate One at its root and no legacy copy, and with a few test hooks exposed
 // on window.__hs (see tests/smoke.mjs).
-import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync, mkdtempSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync, mkdtempSync, renameSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join, relative, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -89,31 +89,37 @@ for (const [mark, file] of [['/*@tourcss*/', 'tour/tour.css'], ['<!--@tour-->', 
 const manifest = JSON.parse(read(src('manifest.webmanifest')));
 manifest.start_url = manifest.scope = BASE;
 
-rmSync(DIST, {recursive: true, force: true});
-mkdirSync(join(OUT, 'js'), {recursive: true});
-writeFileSync(join(OUT, 'index.html'), html);
-writeFileSync(join(OUT, 'js/game.js'), game);
-writeFileSync(join(OUT, 'js/tour.js'), tour);
-writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
-cpSync(join(ROOT, 'vendor/three.min.js'), join(OUT, 'js/three.min.js'));
-cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(OUT, 'js/GLTFLoader.js'));
-cpSync(src('icons'), join(OUT, 'icons'), {recursive: true});
-cpSync(join(ROOT, 'models'), join(OUT, 'models'), {recursive: true});
-if (readdirSync(PACKS_TMP).length) cpSync(PACKS_TMP, join(OUT, 'packs'), {recursive: true});
+const STAGE = DIST + '.__tmp';
+const OLD = DIST + '.__old';
+rmSync(STAGE, {recursive: true, force: true});
+rmSync(OLD, {recursive: true, force: true});
+mkdirSync(join(STAGE, 'js'), {recursive: true});
+writeFileSync(join(STAGE, 'index.html'), html);
+writeFileSync(join(STAGE, 'js/game.js'), game);
+writeFileSync(join(STAGE, 'js/tour.js'), tour);
+writeFileSync(join(STAGE, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
+cpSync(join(ROOT, 'vendor/three.min.js'), join(STAGE, 'js/three.min.js'));
+cpSync(join(ROOT, 'vendor/GLTFLoader.js'), join(STAGE, 'js/GLTFLoader.js'));
+cpSync(src('icons'), join(STAGE, 'icons'), {recursive: true});
+cpSync(join(ROOT, 'models'), join(STAGE, 'models'), {recursive: true});
+if (readdirSync(PACKS_TMP).length) cpSync(PACKS_TMP, join(STAGE, 'packs'), {recursive: true});
 rmSync(PACKS_TMP, {recursive: true, force: true});
 
 // The offline cache lists core files Plate One ships (skipping on-demand 3D hub cast, trophy, and optional ski-50)
 // and is named from a hash of their contents, so an installed copy picks up a new build by itself.
-const allFiles = walk(OUT);
+const allFiles = walk(STAGE);
 const swFiles = allFiles.filter(f => !f.startsWith('models/people/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
 const h = createHash('sha256');
-for (const f of swFiles) h.update(f).update(readFileSync(join(OUT, f)));
+for (const f of swFiles) h.update(f).update(readFileSync(join(STAGE, f)));
 const version = 't-files-' + h.digest('hex').slice(0, 10);
 let sw = read(src('sw.js'));
 if (sw.split("'__VERSION__'").length !== 2 || sw.split('__FILES__').length !== 2) throw new Error('src/sw.js needs one __VERSION__ and one __FILES__');
 sw = sw.replace("'__VERSION__'", () => JSON.stringify(version)).replace('__FILES__', () => JSON.stringify(['./', ...swFiles]));
-writeFileSync(join(OUT, 'sw.js'), sw);
+writeFileSync(join(STAGE, 'sw.js'), sw);
 
 const kb = n => (n / 1024).toFixed(0) + ' KB';
-const total = allFiles.reduce((a, f) => a + statSync(join(OUT, f)).size, 0);
+const total = allFiles.reduce((a, f) => a + statSync(join(STAGE, f)).size, 0);
+if (existsSync(DIST)) renameSync(DIST, OLD);
+renameSync(STAGE, DIST);
+rmSync(OLD, {recursive: true, force: true});
 console.log(`built ${relative(ROOT, OUT)}/ (${allFiles.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, tour.js ${kb(tour.length)}, cache ${version}`);
