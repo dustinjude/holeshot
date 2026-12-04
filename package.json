@@ -4,8 +4,10 @@
   "type": "module",
   "description": "Jet ski closed-course racing from behind your ski. A static web app that installs to a phone's home screen.",
   "scripts": {
-    "build": "node build.mjs",
-    "start": "node build.mjs && node serve.mjs",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:v1": "node build.mjs",
+    "start": "npm run build && node serve.mjs",
     "sim": "node tools/sim.mjs",
     "sim:pro": "node tools/sim.mjs --pro",
     "test": "node tests/smoke.mjs",
@@ -45,6 +47,10 @@
     "@netlify/blobs": "^11.1.12",
     "@netlify/database": "^2.0.4",
     "@netlify/server": "^0.1.6",
-    "drizzle-orm": "^1.0.0-beta.22"
+    "@types/three": "^0.187.0",
+    "drizzle-orm": "^1.0.0-beta.22",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }

@@ -1,0 +1,858 @@
+import * as THREE from "three";
+import type { TimeOfDay } from "../types";
+import { waveHeight } from "./waves";
+
+export interface RampSpec {
+  x: number;
+  z: number;
+  yaw: number;
+  width: number;
+  length: number;
+  height: number;
+}
+
+export interface RaceGate {
+  x: number;
+  z: number;
+  rad: number;
+  group: THREE.Group;
+  ring: THREE.Mesh;
+}
+
+export interface BayDrop {
+  x: number;
+  z: number;
+  mesh: THREE.Group;
+}
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) / 4294967296;
+}
+
+function makeWoodTex(repX: number, repY: number): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#5b422e";
+  x.fillRect(0, 0, 256, 256);
+  for (let row = 0; row < 8; row++) {
+    const y = row * 32;
+    const sh = Math.round((hash("w" + row) - 0.5) * 26);
+    x.fillStyle = `rgb(${98 + sh},${71 + sh},${50 + sh})`;
+    x.fillRect(0, y + 2, 256, 28);
+    x.fillStyle = "rgba(20,12,6,0.16)";
+    for (let g = 0; g < 5; g++) x.fillRect(0, y + 5 + g * 5, 256, 1);
+    const jx = Math.floor(hash("wj" + row) * 180) + 32;
+    x.fillStyle = "#26180f";
+    x.fillRect(0, y, 256, 2);
+    x.fillRect(jx, y, 2, 32);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repX, repY);
+  t.anisotropy = 4;
+  return t;
+}
+
+function makeApronTex(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#48515c";
+  x.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 360; i++) {
+    const gx = hash("ax" + i) * 512, gy = hash("ay" + i) * 256;
+    x.fillStyle = i % 2 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.06)";
+    x.fillRect(gx, gy, 4, 4);
+  }
+  x.strokeStyle = "rgba(255,209,92,0.72)";
+  x.lineWidth = 4;
+  x.strokeRect(24, 24, 140, 176);
+  x.strokeRect(186, 24, 140, 176);
+  x.strokeRect(348, 24, 140, 176);
+  x.fillStyle = "#ff4fa3";
+  for (let i = 0; i < 16; i++) x.fillRect(10 + i * 32, 224, 18, 12);
+  x.fillStyle = "rgba(240,248,255,0.48)";
+  x.font = "800 26px Inter, sans-serif";
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.fillText("PIT 01", 94, 112);
+  x.fillText("BAYFRONT", 256, 112);
+  x.fillText("GARAGE", 418, 112);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+function makeBannerTex(title: string, sub: string, accent: string): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#0b1220";
+  x.fillRect(0, 0, 512, 128);
+  x.fillStyle = accent;
+  x.fillRect(0, 0, 512, 10);
+  x.fillRect(0, 118, 512, 10);
+  x.fillStyle = "#ffffff";
+  x.font = "900 34px 'Archivo Black', Impact, sans-serif";
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.fillText(title, 256, 52);
+  x.fillStyle = "#35e2f5";
+  x.font = "700 17px Inter, sans-serif";
+  x.fillText(sub, 256, 92);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+export class MiamiWorld {
+  public readonly group = new THREE.Group();
+  public readonly ramps: RampSpec[] = [
+    { x: -48, z: 74, yaw: 0.25, width: 6.0, length: 12.5, height: 2.8 },
+    { x: 56, z: 112, yaw: -0.42, width: 6.4, length: 13.0, height: 3.1 },
+    { x: -18, z: 175, yaw: 0.12, width: 6.4, length: 13.5, height: 3.2 },
+    { x: 96, z: 68, yaw: -0.78, width: 6.0, length: 12.0, height: 2.9 }
+  ];
+  public readonly raceGates: RaceGate[] = [];
+  public readonly dropPoints: BayDrop[] = [];
+  public readonly bridgePylons: { x: number; z: number; r: number }[] = [];
+  public readonly sandbarCenter = new THREE.Vector2(148, 128);
+  public readonly sandbarRadius = 21;
+  public readonly slipPos = new THREE.Vector3(0, 0, 14.5);
+
+  private eqBars: { mesh: THREE.Mesh; phase: number }[] = [];
+  private palms: { crown: THREE.Group; phase: number }[] = [];
+  private boats: { group: THREE.Group; x: number; z: number; baseRot: number; phase: number }[] = [];
+  private torches: { flame: THREE.Mesh; phase: number }[] = [];
+  private embers: THREE.BufferAttribute | null = null;
+  private emberPoints: THREE.Points | null = null;
+  private nightLights: THREE.PointLight[] = [];
+  private skylineGlowMats: THREE.MeshBasicMaterial[] = [];
+
+  constructor(scene: THREE.Scene) {
+    this.buildMarina();
+    this.buildSkyline();
+    this.buildSandbarIsland();
+    this.buildCausewayBridge();
+    this.buildRamps();
+    this.buildRaceCircuit();
+    this.buildMidnightDrops();
+    this.buildBoats();
+    this.buildEmbers();
+    scene.add(this.group);
+  }
+
+  private cast<T extends THREE.Object3D>(obj: T): T {
+    obj.traverse(m => {
+      if (m instanceof THREE.Mesh) {
+        m.castShadow = true;
+        m.receiveShadow = true;
+      }
+    });
+    return obj;
+  }
+
+  private buildMarina() {
+    const woodMat = (rx: number, ry: number) =>
+      new THREE.MeshStandardMaterial({ map: makeWoodTex(rx, ry), roughness: 0.56, metalness: 0.05 });
+
+    // 4 Connected Walkable Pier Decks
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(14.0, 0.44, 21.6), woodMat(4, 7));
+    deck.position.set(0, -0.22, 1.0);
+    deck.receiveShadow = true;
+    this.group.add(deck);
+
+    const westDeck = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.44, 16.4), woodMat(2.5, 5));
+    westDeck.position.set(-10.8, -0.22, -1.6);
+    westDeck.receiveShadow = true;
+    this.group.add(westDeck);
+
+    const eastDeck = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.44, 13.0), woodMat(2.2, 4));
+    eastDeck.position.set(10.2, -0.22, -3.2);
+    eastDeck.receiveShadow = true;
+    this.group.add(eastDeck);
+
+    const apron = new THREE.Mesh(
+      new THREE.BoxGeometry(31.0, 0.46, 12.6),
+      new THREE.MeshStandardMaterial({ map: makeApronTex(), roughness: 0.72, metalness: 0.06 })
+    );
+    apron.position.set(0, -0.23, -15.6);
+    apron.receiveShadow = true;
+    this.group.add(apron);
+
+    // Shoreline Seawall & Sand Beach behind the Apron
+    const shore = new THREE.Mesh(
+      new THREE.BoxGeometry(320, 2.6, 56),
+      new THREE.MeshStandardMaterial({ color: "#cbb08a", roughness: 0.92 })
+    );
+    shore.position.set(0, -1.35, -49);
+    shore.receiveShadow = true;
+    this.group.add(shore);
+
+    // Floating Launch Ramp & Finger Slip
+    const rampMat = new THREE.MeshStandardMaterial({ color: "#4e5966", roughness: 0.52, metalness: 0.14 });
+    const ramp = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.2, 3.6), rampMat);
+    ramp.position.set(0, -0.5, 13.0);
+    ramp.rotation.x = 0.34;
+    ramp.receiveShadow = true;
+    this.group.add(ramp);
+
+    const fpMat = new THREE.MeshStandardMaterial({ color: "#7f8c9a", roughness: 0.48, metalness: 0.2 });
+    for (const fx of [-4.6, 4.6]) {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.32, 6.4), fpMat);
+      f.position.set(fx, -0.78, 14.2);
+      this.group.add(this.cast(f));
+    }
+
+    // Perimeter Pilings + Warm Lanterns
+    const timberM = new THREE.MeshStandardMaterial({ color: "#3d2c1e", roughness: 0.78 });
+    const lampM = new THREE.MeshBasicMaterial({ color: 0xffd178 });
+    const pileGeo = new THREE.CylinderGeometry(0.21, 0.24, 2.6, 10);
+    const coords = [
+      [-14.9, -8.0], [-14.9, -2.0], [-14.9, 4.0], [-14.9, 6.6], [-10.8, 6.6],
+      [-7.0, 11.4], [7.0, 11.4], [7.0, 6.6], [13.8, 3.2], [13.8, -2.5], [13.8, -8.2]
+    ];
+    coords.forEach(([px, pz], idx) => {
+      const p = new THREE.Mesh(pileGeo, timberM);
+      p.position.set(px, -0.25, pz);
+      this.group.add(this.cast(p));
+      if (idx % 2 === 0) {
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.2, 8), lampM);
+        b.position.set(px, 0.96, pz);
+        this.group.add(b);
+      }
+    });
+
+    // Overhead Catenary Festoon String Lights
+    const postM = new THREE.MeshStandardMaterial({ color: "#222934", roughness: 0.38, metalness: 0.72 });
+    const wireM = new THREE.MeshBasicMaterial({ color: 0x12161e });
+    const bulbGeo = new THREE.SphereGeometry(0.08, 6, 5);
+    for (const sz of [-3.5, 4.0]) {
+      for (const sx of [-6.8, 6.8]) {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 5.2, 8), postM);
+        pole.position.set(sx, 2.6, sz);
+        this.group.add(this.cast(pole));
+      }
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 10; i++) {
+        const u = i / 10;
+        const bx = -6.8 + u * 13.6;
+        const by = 5.15 - Math.sin(u * Math.PI) * 0.62;
+        pts.push(new THREE.Vector3(bx, by, sz));
+        if (i > 0 && i < 10) {
+          const bulb = new THREE.Mesh(bulbGeo, lampM);
+          bulb.position.set(bx, by - 0.1, sz);
+          this.group.add(bulb);
+        }
+      }
+      this.group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.02, 4, false), wireM));
+    }
+
+    // Paddock Entrance Gantry with Glowing Vice Sign
+    const gantry = new THREE.Group();
+    gantry.position.set(0, 0, -9.4);
+    const chromeM = new THREE.MeshStandardMaterial({ color: "#c9d4de", roughness: 0.26, metalness: 0.82 });
+    for (const gx of [-4.8, 4.8]) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 4.4, 10), chromeM);
+      leg.position.set(gx, 2.2, 0);
+      gantry.add(leg);
+    }
+    const gSign = new THREE.Mesh(
+      new THREE.BoxGeometry(10.0, 1.25, 0.26),
+      new THREE.MeshStandardMaterial({
+        map: makeBannerTex("MIAMI BAYFRONT", "PRO CIRCUIT · OPEN WATER MARINA", "#ff4fa3"),
+        roughness: 0.35,
+        metalness: 0.12,
+        emissive: new THREE.Color("#2a1228"),
+        emissiveIntensity: 0.6
+      })
+    );
+    gSign.position.set(0, 4.0, 0);
+    gantry.add(gSign);
+    this.group.add(this.cast(gantry));
+
+    // Paddock Canopies & Wrench Bay
+    const tentColors = ["#ff4fa3", "#2296e8"];
+    [-4.3, 4.3].forEach((tx, idx) => {
+      const tg = new THREE.Group();
+      tg.position.set(tx, 0, -7.0);
+      const rM = new THREE.MeshStandardMaterial({ color: tentColors[idx], roughness: 0.7 });
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(2.7, 0.95, 4), rM);
+      roof.rotation.y = Math.PI / 4;
+      roof.position.y = 3.15;
+      tg.add(roof);
+      for (const lx of [-1.8, 1.8]) {
+        for (const lz of [-1.8, 1.8]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.6, 6), chromeM);
+          leg.position.set(lx, 1.3, lz);
+          tg.add(leg);
+        }
+      }
+      this.group.add(this.cast(tg));
+    });
+
+    // Red Mechanic Tool Chest & Fuel Jugs
+    const redM = new THREE.MeshStandardMaterial({ color: "#d63228", roughness: 0.32, metalness: 0.52 });
+    const chest = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.0, 0.58), redM);
+    chest.position.set(-4.6, 0.5, -7.8);
+    this.group.add(this.cast(chest));
+
+    // West Neon Waterfront Bar & Lounge
+    const bar = new THREE.Group();
+    bar.position.set(-12.4, 0, -2.5);
+    const barWood = new THREE.MeshStandardMaterial({ color: "#543824", roughness: 0.65 });
+    const barTop = new THREE.MeshStandardMaterial({ color: "#8c613e", roughness: 0.28, metalness: 0.1 });
+    const neonPink = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
+    const neonCyan = new THREE.MeshBasicMaterial({ color: 0x35e2f5 });
+
+    const bBase = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.08, 5.4), barWood);
+    bBase.position.y = 0.54;
+    bar.add(bBase);
+    const bCounter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 5.8), barTop);
+    bCounter.position.set(0.2, 1.12, 0);
+    bar.add(bCounter);
+    for (const px of [-1.05, 1.05]) {
+      for (const pz of [-2.55, 2.55]) {
+        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 3.2, 8), barWood);
+        p.position.set(px, 1.6, pz);
+        bar.add(p);
+      }
+    }
+    const bRoof = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.2, 6.2), new THREE.MeshStandardMaterial({ color: "#2c2420", roughness: 0.8 }));
+    bRoof.position.set(0.15, 3.2, 0);
+    bRoof.rotation.z = -0.07;
+    bar.add(bRoof);
+    const bNeon = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.16, 5.4), neonPink);
+    bNeon.position.set(1.68, 2.98, 0);
+    bar.add(bNeon);
+    const bStrip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 5.2), neonCyan);
+    bStrip.position.set(1.0, 0.12, 0);
+    bar.add(bStrip);
+    for (const sz of [-1.6, 0, 1.6]) {
+      const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.72, 8), postM);
+      sl.position.set(1.6, 0.36, sz);
+      bar.add(sl);
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 12), barTop);
+      st.position.set(1.6, 0.74, sz);
+      bar.add(st);
+    }
+    this.group.add(this.cast(bar));
+
+    // Flickering Tiki Torches along the Bar Edge
+    for (const [tx, tz, ph] of [[-14.3, -6.8, 0], [-14.3, 1.8, 2.1], [-14.3, 5.8, 4.2]]) {
+      const tg = new THREE.Group();
+      tg.position.set(tx, 0, tz);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 2.1, 6), timberM);
+      pole.position.y = 1.05;
+      tg.add(pole);
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.34, 7), new THREE.MeshBasicMaterial({ color: 0xffb84d }));
+      flame.position.y = 2.3;
+      tg.add(flame);
+      this.torches.push({ flame, phase: ph });
+      this.group.add(tg);
+    }
+
+    // East Sound Stage with 7 Audio-Reactive LED Equalizer Bars
+    const stage = new THREE.Group();
+    stage.position.set(11.6, 0, -5.6);
+    const cabM = new THREE.MeshStandardMaterial({ color: "#141a24", roughness: 0.52, metalness: 0.3 });
+    const sub = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.05, 1.2), cabM);
+    sub.position.y = 0.52;
+    stage.add(sub);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.85, 0.96), cabM);
+    top.position.y = 1.45;
+    stage.add(top);
+    const eqColors = [0x35e2f5, 0x5ce8ff, 0xff4fa3, 0xffd15c, 0xff4fa3, 0x5ce8ff, 0x35e2f5];
+    for (let i = 0; i < 7; i++) {
+      const barM = new THREE.Mesh(
+        new THREE.BoxGeometry(0.08, 0.32, 0.09),
+        new THREE.MeshBasicMaterial({ color: eqColors[i] })
+      );
+      barM.position.set(-0.56, 1.82, (i - 3) * 0.13);
+      stage.add(barM);
+      this.eqBars.push({ mesh: barM, phase: i * 0.95 });
+    }
+    this.group.add(this.cast(stage));
+
+    // Warm & Neon Night Point Lights (modulated by TimeOfDay)
+    const addNL = (col: number, x: number, y: number, z: number, dist: number) => {
+      const pl = new THREE.PointLight(col, 0, dist, 1.6);
+      pl.position.set(x, y, z);
+      this.group.add(pl);
+      this.nightLights.push(pl);
+    };
+    addNL(0xff52a8, -10.5, 3.0, -2.5, 22);
+    addNL(0xffc268, -2.5, 3.8, -1.5, 24);
+    addNL(0xffc268, 3.5, 3.8, 3.5, 24);
+    addNL(0x35e2f5, 10.2, 3.2, -5.2, 20);
+    addNL(0x52c8ff, 0.0, 3.5, -14.8, 22);
+
+    // Coastal Palm Trees Framing the Marina
+    for (let i = 0; i < 10; i++) {
+      const px = -34 + i * 7.6 + (hash("px" + i) - 0.5) * 2.0;
+      const pz = -25.5 - hash("pz" + i) * 7.5;
+      const palm = this.makePalm(i + 1, 0.95 + hash("ps" + i) * 0.35);
+      palm.position.set(px, -0.2, pz);
+      this.group.add(palm);
+    }
+  }
+
+  private makePalm(seed: number, scale: number): THREE.Group {
+    const g = new THREE.Group();
+    const trunkM = new THREE.MeshStandardMaterial({ color: "#5e4532", roughness: 0.88 });
+    const leafM = new THREE.MeshStandardMaterial({ color: "#2d6d3f", roughness: 0.72 });
+    const lean = (hash("pl" + seed) - 0.5) * 0.35;
+    let cx = 0, cy = 0;
+    const segH = 1.25 * scale;
+    for (let i = 0; i < 5; i++) {
+      const seg = new THREE.Mesh(
+        new THREE.CylinderGeometry((0.21 - i * 0.024) * scale, (0.24 - i * 0.026) * scale, segH * 1.08, 7),
+        trunkM
+      );
+      const ang = lean * (i + 1) * 0.38;
+      seg.position.set(cx + Math.sin(ang) * segH * 0.5, cy + Math.cos(ang) * segH * 0.5, 0);
+      seg.rotation.z = -ang;
+      g.add(seg);
+      cx += Math.sin(ang) * segH;
+      cy += Math.cos(ang) * segH;
+    }
+    const crown = new THREE.Group();
+    crown.position.set(cx, cy, 0);
+    const frondGeo = new THREE.BoxGeometry(0.45 * scale, 0.05 * scale, 2.6 * scale);
+    for (let f = 0; f < 7; f++) {
+      const fg = new THREE.Group();
+      fg.rotation.y = (f / 7) * Math.PI * 2 + hash("pf" + seed + f) * 0.3;
+      const inner = new THREE.Mesh(frondGeo, leafM);
+      inner.position.set(0, 0.14 * scale, 1.2 * scale);
+      inner.rotation.x = 0.32 + (f % 2) * 0.14;
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.26 * scale, 1.2 * scale, 4), leafM);
+      tip.position.set(0, -0.26 * scale, 2.75 * scale);
+      tip.rotation.x = Math.PI * 0.66;
+      fg.add(inner, tip);
+      crown.add(fg);
+    }
+    g.add(crown);
+    this.palms.push({ crown, phase: seed * 1.7 });
+    return this.cast(g);
+  }
+
+  private makeWindowTex(seed: number, accentHex: string): THREE.CanvasTexture {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 256;
+    const x = c.getContext("2d")!;
+    x.fillStyle = "#162336";
+    x.fillRect(0, 0, 128, 256);
+    // Subtle vertical glass mullion lines
+    x.fillStyle = "rgba(255,255,255,0.04)";
+    for (let col = 0; col < 8; col++) x.fillRect(col * 16, 0, 2, 256);
+    // Scattered crisp glowing apartment/office windows
+    for (let row = 1; row < 28; row++) {
+      for (let col = 0; col < 7; col++) {
+        const h = hash(`win${seed}:${row}:${col}`);
+        if (h > 0.62) {
+          x.fillStyle = h > 0.92 ? accentHex : h > 0.78 ? "#ffe6ad" : "#c8ebff";
+          x.globalAlpha = 0.45 + (h - 0.62) * 1.4;
+          x.fillRect(8 + col * 16, row * 9, 10, 4);
+        }
+      }
+    }
+    x.globalAlpha = 1;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }
+
+  private buildSkyline() {
+    // Distant Miami Brickell & Art Deco Glass Skyline along Northern Horizon
+    const neonCols = ["#35e2f5", "#ff4fa3", "#ffd15c", "#9872ff"];
+    for (let i = 0; i < 24; i++) {
+      const bx = -240 + i * 21 + (hash("sbx" + i) - 0.5) * 8;
+      const bz = -185 - hash("sbz" + i) * 85;
+      const bw = 9 + hash("sbw" + i) * 9;
+      const bd = 9 + hash("sbd" + i) * 8;
+      const bh = 28 + hash("sbh" + i) * 68;
+      const winTex = this.makeWindowTex(i, neonCols[i % neonCols.length]);
+      const mat = new THREE.MeshStandardMaterial({
+        map: winTex,
+        emissiveMap: winTex,
+        emissive: new THREE.Color("#ffffff"),
+        emissiveIntensity: 0.55,
+        roughness: 0.28,
+        metalness: 0.62
+      });
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), mat);
+      tower.position.set(bx, bh * 0.5 - 2.0, bz);
+      this.group.add(tower);
+
+      // Thin architectural neon roofline crown
+      const glowM = new THREE.MeshBasicMaterial({ color: neonCols[i % neonCols.length] });
+      this.skylineGlowMats.push(glowM);
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.35, 0.55, bd + 0.35), glowM);
+      crown.position.set(bx, bh - 2.0, bz);
+      this.group.add(crown);
+    }
+  }
+
+  private buildSandbarIsland() {
+    // Walkable Offshore Sandbar Party Island at (148, 128)
+    const sg = new THREE.Group();
+    sg.position.set(this.sandbarCenter.x, 0, this.sandbarCenter.y);
+
+    const mound = new THREE.Mesh(
+      new THREE.CylinderGeometry(16, 26, 2.2, 28),
+      new THREE.MeshStandardMaterial({ color: "#ebd3a7", roughness: 0.92 })
+    );
+    mound.position.y = -1.08;
+    mound.receiveShadow = true;
+    sg.add(mound);
+
+    // Palms + Beach Umbrellas + Glowing Campfire
+    for (const [ox, oz, s] of [[-5, -4, 0.95], [6, -6, 1.1], [2, 6, 0.85]]) {
+      const p = this.makePalm(50 + ox, s);
+      p.position.set(ox, -0.1, oz);
+      sg.add(p);
+    }
+    const poleM = new THREE.MeshStandardMaterial({ color: "#d4dce4", roughness: 0.3, metalness: 0.7 });
+    for (const [ux, uz, col] of [[-6, 4, "#ff4fa3"], [7, 2, "#35e2f5"]] as [number, number, string][]) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 2.6, 8), poleM);
+      pole.position.set(ux, 1.3, uz);
+      const top = new THREE.Mesh(new THREE.ConeGeometry(1.85, 0.55, 8), new THREE.MeshStandardMaterial({ color: col, roughness: 0.75 }));
+      top.position.set(ux, 2.55, uz);
+      sg.add(this.cast(pole), this.cast(top));
+    }
+
+    const fire = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.95, 7), new THREE.MeshBasicMaterial({ color: 0xff9b38 }));
+    fire.position.set(0, 0.45, 0);
+    sg.add(fire);
+    this.torches.push({ flame: fire, phase: 1.4 });
+    const fireL = new THREE.PointLight(0xff9c42, 0, 28, 1.5);
+    fireL.position.set(0, 2.2, 0);
+    sg.add(fireL);
+    this.nightLights.push(fireL);
+
+    // Iconic glowing Sandbar Party beach arch facing the marina
+    const archM = new THREE.MeshStandardMaterial({ color: "#6b472b", roughness: 0.78 });
+    for (const ax of [-3.4, 3.4]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 4.4, 8), archM);
+      post.position.set(ax, 2.1, -9.5);
+      sg.add(this.cast(post));
+    }
+    const archSign = new THREE.Mesh(
+      new THREE.BoxGeometry(7.6, 1.15, 0.24),
+      new THREE.MeshStandardMaterial({
+        map: makeBannerTex("SANDBAR PARTY", "BISCAYNE BAY · FREE ROAM ISLAND", "#35e2f5"),
+        roughness: 0.35,
+        emissive: new THREE.Color("#103242"),
+        emissiveIntensity: 0.7
+      })
+    );
+    archSign.position.set(0, 4.1, -9.5);
+    archSign.rotation.y = Math.PI;
+    sg.add(this.cast(archSign));
+
+    this.group.add(sg);
+  }
+
+  private buildCausewayBridge() {
+    // Venetian Causeway Bridge spanning z = 225 (weave under pylons to break Marine Patrol!)
+    const bg = new THREE.Group();
+    const concM = new THREE.MeshStandardMaterial({ color: "#9aa3ad", roughness: 0.82 });
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(440, 2.4, 14), concM);
+    deck.position.set(0, 11.5, 225);
+    bg.add(deck);
+
+    const railLightM = new THREE.MeshBasicMaterial({ color: 0xffd178 });
+    for (let x = -190; x <= 190; x += 38) {
+      const pylon = new THREE.Mesh(new THREE.BoxGeometry(4.2, 16, 12.5), concM);
+      pylon.position.set(x, 4.0, 225);
+      bg.add(pylon);
+      this.bridgePylons.push({ x, z: 225, r: 5.5 });
+
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6), railLightM);
+      lamp.position.set(x, 14.2, 219);
+      bg.add(lamp);
+    }
+    this.group.add(bg);
+  }
+
+  private buildRamps() {
+    const woodM = new THREE.MeshStandardMaterial({ color: "#785134", roughness: 0.72 });
+    const neonM = new THREE.MeshBasicMaterial({ color: 0x35e2f5 });
+    for (const r of this.ramps) {
+      const rg = new THREE.Group();
+      rg.position.set(r.x, -1.1, r.z);
+      rg.rotation.y = r.yaw;
+      const slope = Math.atan2(r.height, r.length);
+      const len = Math.hypot(r.length, r.height);
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(r.width, 0.35, len), woodM);
+      deck.position.set(0, r.height * 0.5, 0);
+      deck.rotation.x = -slope;
+      rg.add(deck);
+      for (const sx of [-r.width * 0.48, r.width * 0.48]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, len), neonM);
+        rail.position.set(sx, r.height * 0.5 + 0.24, 0);
+        rail.rotation.x = -slope;
+        rg.add(rail);
+      }
+      this.group.add(this.cast(rg));
+    }
+  }
+
+  private buildRaceCircuit() {
+    // 8-Gate Biscayne Bay Pro Buoy Circuit
+    const pts: [number, number][] = [
+      [0, 56],
+      [-72, 108],
+      [-98, 178],
+      [-26, 206],
+      [68, 198],
+      [112, 134],
+      [94, 62],
+      [34, 38]
+    ];
+    const coneGeo = new THREE.ConeGeometry(0.9, 2.4, 10);
+    const ringGeo = new THREE.TorusGeometry(4.2, 0.22, 8, 28);
+    pts.forEach(([x, z], idx) => {
+      const g = new THREE.Group();
+      g.position.set(x, -1.0, z);
+      const col = idx === 0 ? 0x42e88b : idx % 2 === 0 ? 0xff4fa3 : 0x35e2f5;
+      const bM = new THREE.MeshStandardMaterial({ color: col, roughness: 0.35, emissive: new THREE.Color(col), emissiveIntensity: 0.45 });
+      for (const ox of [-5.2, 5.2]) {
+        const buoy = new THREE.Mesh(coneGeo, bM);
+        buoy.position.set(ox, 1.1, 0);
+        g.add(buoy);
+      }
+      const ring = new THREE.Mesh(
+        ringGeo,
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.35 })
+      );
+      ring.position.y = 4.6;
+      g.add(ring);
+      this.group.add(g);
+      this.raceGates.push({ x, z, rad: 12.5, group: g, ring });
+    });
+  }
+
+  private buildMidnightDrops() {
+    const coords: [number, number][] = [
+      [-115, 148],
+      [8, 248],
+      [126, 178]
+    ];
+    for (const [x, z] of coords) {
+      const g = new THREE.Group();
+      g.position.set(x, -0.5, z);
+      const crate = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 0.9, 1.4),
+        new THREE.MeshStandardMaterial({ color: "#ffd15c", roughness: 0.3, emissive: new THREE.Color("#ff8800"), emissiveIntensity: 0.6 })
+      );
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.3, 1.4, 24, 12, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xffd15c, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })
+      );
+      beam.position.y = 12;
+      g.add(crate, beam);
+      g.visible = false;
+      this.group.add(g);
+      this.dropPoints.push({ x, z, mesh: g });
+    }
+  }
+
+  private buildBoats() {
+    const specs: [number, number, number, boolean][] = [
+      [26, 4, -2.3, true],
+      [-23, 8, 0.25, false],
+      [124, 152, -0.8, true],
+      [-76, 48, 1.1, false]
+    ];
+    for (const [x, z, rot, yacht] of specs) {
+      const g = new THREE.Group();
+      const whiteM = new THREE.MeshStandardMaterial({ color: "#eef4f8", roughness: 0.25, metalness: 0.12 });
+      const darkM = new THREE.MeshStandardMaterial({ color: "#152030", roughness: 0.3, metalness: 0.5 });
+      const glowM = new THREE.MeshBasicMaterial({ color: 0xffd178 });
+      if (yacht) {
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.6, 14.5), whiteM); hull.position.y = 0.6; g.add(hull);
+        const bow = new THREE.Mesh(new THREE.ConeGeometry(2.1, 4.2, 4), whiteM); bow.rotation.set(Math.PI / 2, Math.PI / 4, 0); bow.position.set(0, 0.65, 9.3); g.add(bow);
+        const d1 = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.3, 8.2), whiteM); d1.position.set(0, 2.0, -0.8); g.add(d1);
+        const win = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.5, 6.4), darkM); win.position.set(0, 2.05, -0.4); g.add(win);
+        const nav = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), glowM); nav.position.set(0, 3.8, -1.6); g.add(nav);
+      } else {
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.9, 7.2), whiteM); hull.position.y = 0.35; g.add(hull);
+        const bow = new THREE.Mesh(new THREE.ConeGeometry(1.25, 2.4, 4), whiteM); bow.rotation.set(Math.PI / 2, Math.PI / 4, 0); bow.position.set(0, 0.4, 4.8); g.add(bow);
+        const con = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.6), darkM); con.position.set(0, 1.2, 0.2); g.add(con);
+      }
+      g.position.set(x, -1.0, z);
+      g.rotation.y = rot;
+      this.group.add(this.cast(g));
+      this.boats.push({ group: g, x, z, baseRot: rot, phase: x * 0.13 + z * 0.07 });
+    }
+  }
+
+  private buildEmbers() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const x = c.getContext("2d")!;
+    const g = x.createRadialGradient(32, 32, 2, 32, 32, 28);
+    g.addColorStop(0, "rgba(255,235,175,1)");
+    g.addColorStop(0.4, "rgba(255,195,95,0.65)");
+    g.addColorStop(1, "rgba(255,150,40,0)");
+    x.fillStyle = g;
+    x.fillRect(0, 0, 64, 64);
+    const glowTex = new THREE.CanvasTexture(c);
+    glowTex.colorSpace = THREE.SRGBColorSpace;
+
+    const count = 56;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (hash("ex" + i) - 0.5) * 30;
+      pos[i * 3 + 1] = 0.5 + hash("ey" + i) * 4.2;
+      pos[i * 3 + 2] = -15 + hash("ez" + i) * 26;
+    }
+    const geo = new THREE.BufferGeometry();
+    const attr = new THREE.BufferAttribute(pos, 3);
+    geo.setAttribute("position", attr);
+    const pts = new THREE.Points(
+      geo,
+      new THREE.PointsMaterial({
+        map: glowTex,
+        color: 0xffd584,
+        size: 0.34,
+        transparent: true,
+        opacity: 0.82,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    this.group.add(pts);
+    this.embers = attr;
+    this.emberPoints = pts;
+  }
+
+  public setTimeOfDay(tod: TimeOfDay) {
+    const night = tod === "night";
+    const dusk = tod === "sunset" || tod === "dawn";
+    const nlInt = night ? 2.4 : dusk ? 1.2 : 0.0;
+    for (const l of this.nightLights) l.intensity = nlInt;
+    if (this.emberPoints) this.emberPoints.visible = night || tod === "sunset";
+    for (const m of this.skylineGlowMats) {
+      m.visible = night || dusk;
+    }
+  }
+
+  public update(dt: number, t: number, activeGateIdx: number, showGates: boolean) {
+    for (const eq of this.eqBars) {
+      eq.mesh.scale.y = 0.35 + Math.abs(Math.sin(t * 5.8 + eq.phase)) * 1.15 + Math.abs(Math.cos(t * 11.4 + eq.phase)) * 0.45;
+    }
+    for (const p of this.palms) {
+      p.crown.rotation.z = Math.sin(t * 0.95 + p.phase) * 0.055;
+      p.crown.rotation.x = Math.cos(t * 0.72 + p.phase) * 0.035;
+    }
+    for (const tc of this.torches) {
+      const s = 0.88 + Math.sin(t * 11.5 + tc.phase) * 0.18 + Math.cos(t * 17 + tc.phase) * 0.08;
+      tc.flame.scale.set(s, s * 1.15, s);
+    }
+    for (const b of this.boats) {
+      const wy = waveHeight(b.x, b.z, t);
+      b.group.position.y = wy + 0.08;
+      b.group.rotation.z = Math.sin(t * 1.2 + b.phase) * 0.04;
+      b.group.rotation.x = Math.cos(t * 0.95 + b.phase) * 0.025;
+    }
+    if (this.embers && this.emberPoints?.visible) {
+      for (let i = 0; i < this.embers.count; i++) {
+        let ex = this.embers.getX(i) + Math.sin(t * 0.7 + i * 1.2) * dt * 0.2;
+        let ey = this.embers.getY(i) + dt * (0.16 + (i % 5) * 0.03);
+        const ez = this.embers.getZ(i) + Math.cos(t * 0.5 + i) * dt * 0.14;
+        if (ey > 4.6) {
+          ey = 0.4;
+          ex = (hash("rx" + i + Math.floor(t)) - 0.5) * 28;
+        }
+        this.embers.setXYZ(i, ex, ey, ez);
+      }
+      this.embers.needsUpdate = true;
+    }
+    this.raceGates.forEach((g, idx) => {
+      g.group.position.y = waveHeight(g.x, g.z, t) - 0.1;
+      const isNext = showGates && idx === activeGateIdx;
+      g.ring.visible = showGates;
+      const mat = g.ring.material as THREE.MeshBasicMaterial;
+      mat.opacity = isNext ? 0.88 : 0.22;
+      g.ring.scale.setScalar(isNext ? 1.15 + Math.sin(t * 6) * 0.1 : 0.85);
+      g.ring.rotation.y = t * (isNext ? 2.4 : 0.6);
+    });
+    for (const dp of this.dropPoints) {
+      if (dp.mesh.visible) {
+        dp.mesh.position.y = waveHeight(dp.x, dp.z, t) + 0.45;
+        dp.mesh.rotation.y = t * 1.4;
+      }
+    }
+  }
+
+  // Walkable surface check: Marina 4-wing pier OR offshore Sandbar Party Island!
+  public isWalkable(x: number, z: number): boolean {
+    const inMain = Math.abs(x) <= 6.55 && z >= -9.8 && z <= 11.3;
+    const inApron = Math.abs(x) <= 14.8 && z >= -21.2 && z <= -9.2;
+    const inWest = x >= -14.5 && x <= -6.2 && z >= -9.8 && z <= 6.2;
+    const inEast = x >= 6.2 && x <= 13.5 && z >= -9.8 && z <= 3.0;
+    const inSandbar = Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) <= 15.2;
+    return inMain || inApron || inWest || inEast || inSandbar;
+  }
+
+  public clampWalk(oldX: number, oldZ: number, tryX: number, tryZ: number): [number, number] {
+    // Keep clear of bar counter & speaker stack
+    const clean = (x: number, z: number): [number, number] => {
+      let nx = x, nz = z;
+      if (nx < -10.4 && nx > -14.2 && nz > -5.5 && nz < 0.5) nx = -10.4;
+      if (Math.hypot(nx - 11.6, nz - -5.6) < 1.35) {
+        const a = Math.atan2(nz - -5.6, nx - 11.6);
+        nx = 11.6 + Math.cos(a) * 1.35;
+        nz = -5.6 + Math.sin(a) * 1.35;
+      }
+      return [nx, nz];
+    };
+    const [aX, aZ] = clean(tryX, tryZ);
+    if (this.isWalkable(aX, aZ)) return [aX, aZ];
+    const [bX, bZ] = clean(tryX, oldZ);
+    if (this.isWalkable(bX, bZ)) return [bX, bZ];
+    const [cX, cZ] = clean(oldX, tryZ);
+    if (this.isWalkable(cX, cZ)) return [cX, cZ];
+    return [oldX, oldZ];
+  }
+
+  public zoneNameAt(x: number, z: number, riding: boolean): string {
+    if (Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) < 34) return "SANDBAR ISLAND";
+    if (Math.abs(z - 225) < 26) return "VENETIAN CAUSEWAY";
+    if (riding && z > 22) return "BISCAYNE BAY";
+    if (z < -9.8) return "PADDOCK GARAGE";
+    if (x < -6.6) return "VICE WATERFRONT BAR";
+    if (x > 6.6) return "EAST SOUND STAGE";
+    return "BAYFRONT MARINA";
+  }
+
+  // Returns ramp height elevation if jet ski is riding up one of the 4 bay stunt ramps
+  public rampLift(x: number, z: number): { onRamp: boolean; y: number; launchPitch: number } {
+    for (const r of this.ramps) {
+      const dx = x - r.x, dz = z - r.z;
+      const c = Math.cos(-r.yaw), s = Math.sin(-r.yaw);
+      const lx = dx * c - dz * s;
+      const lz = dx * s + dz * c;
+      if (Math.abs(lx) <= r.width * 0.56 && Math.abs(lz) <= r.length * 0.52) {
+        const u = (lz + r.length * 0.5) / r.length; // 0 at bottom -> 1 at lip
+        return { onRamp: true, y: -1.05 + u * r.height, launchPitch: Math.atan2(r.height, r.length) };
+      }
+    }
+    return { onRamp: false, y: -10, launchPitch: 0 };
+  }
+}
