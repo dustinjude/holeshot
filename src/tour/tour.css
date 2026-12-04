@@ -436,6 +436,17 @@ button:disabled{opacity:.45;cursor:default}
 :host(.hub) .phonev,:host(.hub) .sheet{pointer-events:auto}
 :host(.hub) .phonev{z-index:30}
 
+/* ---------- voice-to-voice live AI controls (mic + character voice toggle) ---------- */
+.say-in-row{display:flex;align-items:center;gap:6px}
+.say-in-row .sayin{flex:1;min-width:0}
+.say-mic,.say-spk{flex:none;width:42px;height:42px;margin:0;padding:0;border-radius:10px;border:1px solid #ffffff34;
+ background:#121b26;color:var(--ink);font:700 17px/1 Archivo,sans-serif;display:grid;place-items:center;cursor:pointer}
+.say-spk.on{border-color:#35d6e8aa;background:#0e2630;color:#9cf2fc}
+.say-mic.live{border-color:#ff4f6e;background:#3a111a;color:#ffd8df;animation:micpulse 1s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 #ff4f6e88}50%{box-shadow:0 0 0 6px #ff4f6e00}}
+.hub-dlg-hrow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hub-dlg-hrow .say-spk{width:34px;height:34px;font-size:15px}
+
 /* ---------- desktop responsive shell (prevents 1400px stretched mobile columns) ---------- */
 @media (min-width:820px){
  .story{left:50%;right:auto;width:min(820px,100vw);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 0 60px #000a}

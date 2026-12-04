@@ -703,6 +703,17 @@ function standText(g,x){
   if(t.gap)out.push((t.alive===false?"Out of the title fight. ":"")+t.gap+" behind the "+(t.leaderk&&t.leaderk!=="you"?rName(t.leaderk):"points leader")+".");
   if(g.week==="havasu"&&x.crownw)out.push("The Desert Crown: "+(x.crownw==="win"?"yours":"not yours")+". Plate One: "+(x.plate==="win"?"yours":"not yours")+".");
   if(g.week==="havasu")for(const k of rvGesture())out.push(rName(k)+" waits at the end of the cool-down lap.");
+  if(x&&!x.skipped){
+    const wl=[];
+    if(x.band==="win")wl.push(t.streak>=2?t.streak+"-round win streak":"Took the top step");
+    else if(x.band==="pod")wl.push("Podium surge");
+    else if(x.crash)wl.push("Survived heavy water");
+    if(x.holeshot||x.hs1)wl.push("holeshot rocket");
+    const beat=arr(x.ahead).filter(id=>P[id]).map(rName);
+    if(beat.length)wl.push("beat "+beat.join(" & "));
+    if(x.calledout&&P[x.calledout])wl.push("called out "+rName(x.calledout)+" on live mic");
+    if(wl.length)out.push("Wake Line recap: "+wl.join(" · ")+".");
+  }
   return out.join(" · ")||"The table is still settling.";
 }
 // The podium (GDD 4.5): the trophy, the crowd, the champagne; Champagne: who you bring up (podk), and the photo posts to

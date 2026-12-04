@@ -820,17 +820,23 @@ function hubBuildWaterfrontBar(accentHex,night,evening){
   return g;
 }
 
-// Bistro cocktail table with glowing drinks (West Waterfront Bar Deck)
-function hubBuildBistro(accentHex,night,evening){
+// Bistro table: glowing drinks on waterfront bar decks, or warm brass tea lanterns in Doha
+function hubBuildBistro(accentHex,night,evening,dry){
   const g=new T3.Group();
   const darkM=hubTrack(new T3.MeshLambertMaterial({color:'#1d242c'}));
   const woodM=hubTrack(new T3.MeshLambertMaterial({color:'#846042'}));
-  const glM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?(accentHex||'#35d6e8'):'#d9eef4'}));
   const base=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.28,.34,.05,10)),darkM); base.position.y=.025; g.add(base);
   const stem=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.05,.96,7)),darkM); stem.position.y=.50; g.add(stem);
   const top=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.48,.48,.06,12)),woodM); top.position.y=1.0; g.add(top);
-  const d1=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.035,.16,7)),glM); d1.position.set(-.14,1.11,.08); g.add(d1);
-  const d2=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.035,.14,7)),hubTrack(new T3.MeshBasicMaterial({color:'#ff7eb2'}))); d2.position.set(.15,1.10,-.10); g.add(d2);
+  if(dry){
+    const lan=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.07,.08,.18,8)),hubTrack(new T3.MeshBasicMaterial({color:night||evening?'#ffcf6e':'#e6c07b'})));
+    lan.position.set(0,1.12,0); g.add(lan);
+    const cap=new T3.Mesh(hubTrack(new T3.ConeGeometry(.09,.07,8)),darkM); cap.position.set(0,1.24,0); g.add(cap);
+  }else{
+    const glM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?(accentHex||'#35d6e8'):'#d9eef4'}));
+    const d1=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.035,.16,7)),glM); d1.position.set(-.14,1.11,.08); g.add(d1);
+    const d2=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.035,.14,7)),hubTrack(new T3.MeshBasicMaterial({color:'#ff7eb2'}))); d2.position.set(.15,1.10,-.10); g.add(d2);
+  }
   return g;
 }
 
@@ -1480,13 +1486,14 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
     hubAddSpot(scene,{kind:'travel',id:'travel',name:'Walk to Another Spot in Town',x:12.0,z:-14.8,r0:1.05,r1:1.25,rad:2.8,color:accentHex,zone:'apron'});
   }
 
-  // ZONE C: West Waterfront Bar & Lounge Deck + Bistro Tables + Marina Torches
+  // ZONE C: West Waterfront Bar / Doha Lounge Deck + Bistro Tables + Marina Torches
+  const isDry=townCode==='doh';
   const bar=hubBuildWaterfrontBar(accentHex,night,evening);
   bar.position.set(-12.4,0,-2.5);
   scene.add(bar);
-  hubAddSpot(scene,{kind:'bar',id:'bar',name:'Waterfront Bar · Work the Room',x:-10.0,z:-2.5,r0:.95,r1:1.12,rad:2.7,color:accentHex,zone:'bar'});
-  const b1=hubBuildBistro(accentHex,night,evening); b1.position.set(-8.2,0,2.8); scene.add(b1);
-  const b2=hubBuildBistro(accentHex,night,evening); b2.position.set(-10.6,0,3.6); scene.add(b2);
+  hubAddSpot(scene,{kind:'bar',id:'bar',name:isDry?'Waterfront Lounge · Work the Room':'Waterfront Bar · Work the Room',x:-10.0,z:-2.5,r0:.95,r1:1.12,rad:2.7,color:accentHex,zone:'bar'});
+  const b1=hubBuildBistro(accentHex,night,evening,isDry); b1.position.set(-8.2,0,2.8); scene.add(b1);
+  const b2=hubBuildBistro(accentHex,night,evening,isDry); b2.position.set(-10.6,0,3.6); scene.add(b2);
   const umbPole=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.055,2.5,6)),gPoleM); umbPole.position.set(-12.6,1.25,4.6); scene.add(umbPole);
   const umbTop=new T3.Mesh(hubTrack(new T3.ConeGeometry(1.75,.55,8)),hubTrack(new T3.MeshLambertMaterial({color:accentHex||'#ff8a3d'})));
   umbTop.position.set(-12.6,2.45,4.6); scene.add(umbTop);
@@ -1610,17 +1617,28 @@ function hub3Set(on,opts){
   };
   const people=Array.isArray(HUB.opts.people)?HUB.opts.people.slice(0,10):[];
   const usedRig=new Set();
+  const beaconGeo=hubTrack(new T3.OctahedronGeometry(.13,0));
   HUB.npcs=[];
   people.forEach((p,i)=>{
     const sp=HUB_SPOTS[i%HUB_SPOTS.length];
     const g=new T3.Group(); g.position.set(sp.x,0,sp.z); g.rotation.y=sp.yaw;
     const fb=hubBuildActor(p.id,p.color||HUB.opts.accent,false,p);
     g.add(fb); scene.add(g);
+    const hasPlan=HUB.planIds.has(p.id);
+    const bCol=hasPlan?'#ffd058':p.racer?'#ff5a36':p.canDate?'#ff6fa3':p.hasBeat?'#35d6e8':null;
     const ring=new T3.Mesh(
-      hubTrack(new T3.RingGeometry(.52,.64,24)),
-      hubTrack(new T3.MeshBasicMaterial({color:p.color||HUB.opts.accent||'#ff8a3d',transparent:true,opacity:.22,side:T3.DoubleSide,depthWrite:false}))
+      hubTrack(new T3.RingGeometry(.52,.66,24)),
+      hubTrack(new T3.MeshBasicMaterial({color:bCol||p.color||HUB.opts.accent||'#ff8a3d',transparent:true,opacity:bCol?.44:.22,side:T3.DoubleSide,depthWrite:false}))
     );
     ring.rotation.x=-Math.PI/2; ring.position.y=.02; g.add(ring);
+
+    const beacon=new T3.Mesh(
+      beaconGeo,
+      hubTrack(new T3.MeshBasicMaterial({color:bCol||'#ffd058',transparent:true,opacity:.88}))
+    );
+    beacon.position.y=2.48;
+    beacon.visible=!!bCol;
+    g.add(beacon);
 
     const proxy=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.68,.68,1.9,8)),hubTrack(new T3.MeshBasicMaterial({visible:false})));
     proxy.position.set(0,.95,0);
@@ -1632,15 +1650,15 @@ function hub3Set(on,opts){
       :/music|rapper|dj|producer|club|artist/.test(roleTxt)||p.id==='lux'?'music'
       :/rival|racer|rider|champion/.test(roleTxt)||p.racer?'racer':'social';
     const initState=sp.zone==='bar'?'bar':sp.zone==='east'?'stage':sp.zone==='apron'?'wrench':'lookout';
-    const initLabel=sp.zone==='bar'?'AT THE BAR':sp.zone==='east'?'BY THE STAGE':sp.zone==='apron'?'IN THE PITS':'BY THE SLIPS';
+    const initLabel=sp.zone==='bar'?(town==='doh'?'AT THE LOUNGE':'AT THE BAR'):sp.zone==='east'?'BY THE STAGE':sp.zone==='apron'?'IN THE PITS':'BY THE SLIPS';
     const patrol=Array.isArray(sp.patrol)?sp.patrol.map(pt=>[pt[0],pt[1]]):null;
     const npc={
       id:p.id,name:p.name,role:p.role||'',color:p.color||HUB.opts.accent||'#ff8a3d',
-      mark:p.mark||'',rom:!!p.rom,racer:!!p.racer,canChat:!!p.canChat,canFollow:!!p.canFollow,
+      mark:p.mark||'',rom:!!p.rom,canDate:!!p.canDate,hasBeat:!!p.hasBeat,racer:!!p.racer,canChat:!!p.canChat,canFollow:!!p.canFollow,
       prefTag,
       greetLine:p.greet||'',flirtLine:p.flirt||'',
       banterLines:Array.isArray(p.banter)?p.banter:[],
-      group:g,fallback:fb,ring,proxy,
+      group:g,fallback:fb,ring,beacon,proxy,
       x:sp.x,z:sp.z,homeX:sp.x,homeZ:sp.z,zone:sp.zone||'pier',baseYaw:sp.yaw,yaw:sp.yaw,
       pairIdx:sp.pairWith!=null&&sp.pairWith<people.length?sp.pairWith:-1,
       patrol,patIdx:0,patWait:1.5+hubHash('pw'+p.id)*3.5,
@@ -2180,7 +2198,7 @@ function hub3Frame(dt){
   hubAudUpdate(dt,curZ,moving,running);
   if(curZ!==HUB.zone){
     HUB.zone=curZ;
-    if(HUB.opts&&HUB.opts.onZone) try{HUB.opts.onZone(curZ,HUB_ZONE_NAMES[curZ]||curZ);}catch(e){}
+    if(HUB.opts&&HUB.opts.onZone) try{HUB.opts.onZone(curZ,curZ==='bar'&&HUB.opts.town==='doh'?'West Waterfront Tea Lounge':(HUB_ZONE_NAMES[curZ]||curZ));}catch(e){}
     if(HUB.followId){
       const comp=HUB.npcs.find(o=>o.id===HUB.followId);
       if(comp&&comp.sayT<=0){
@@ -2637,12 +2655,24 @@ function hub3Frame(dt){
     ctx.restore();
   };
 
+  const isDryTown=HUB.opts&&HUB.opts.town==='doh';
   for(const n of HUB.npcs){
     const isF=n.id===HUB.followId;
     const hasP=HUB.planIds.has(n.id);
     const hot=(HUB.near&&HUB.near.kind==='talk'&&HUB.near.id===n.id)||HUB.focusId===n.id||(HUB.coop&&HUB.coop.npcId===n.id);
-    const sub=isF?'WITH YOU':hasP?'PLAN READY':hot?'INTERACT':n.actLabel||null;
-    drawTag(n.x,2.08,n.z,n.name.toUpperCase(),hasP?'#ff6fa3':isF?'#ffd058':n.color,hot||hasP,sub,hasP?'★':n.mark);
+    if(n.beacon){
+      const bCol=hasP?'#ffd058':n.racer?'#ff5a36':n.canDate?'#ff6fa3':n.hasBeat?'#35d6e8':null;
+      n.beacon.visible=!!bCol&&!HUB.focusId&&!HUB.coop;
+      if(n.beacon.visible){
+        n.beacon.material.color.set(bCol);
+        n.beacon.position.y=2.48+Math.sin(t*2.8+n.bob)*.09;
+        n.beacon.rotation.y=t*1.9+n.bob;
+      }
+    }
+    const baseAct=isDryTown&&n.actLabel==='AT THE BAR'?'AT THE LOUNGE':n.actLabel;
+    const sub=isF?'WITH YOU':hasP?'PLAN READY':n.racer?'GRUDGE READY':n.canDate?'DATE READY':hot?'INTERACT':baseAct||null;
+    const tagCol=hasP?'#ffd058':n.racer?'#ff5a36':n.canDate?'#ff6fa3':isF?'#ffd058':n.color;
+    drawTag(n.x,2.08,n.z,n.name.toUpperCase(),tagCol,hot||hasP||n.racer,sub,hasP?'★':n.mark);
     if(n.sayT>0&&n.sayTxt){
       drawBubble(n.x,2.24,n.z,n.sayTxt,n.color,Math.min(1,n.sayT/.6));
     }
@@ -2663,7 +2693,7 @@ function hub3Frame(dt){
       const hot=HUB.near&&HUB.near.kind==='ski';
       drawTag(HUB.ski.x,1.95,HUB.ski.z,'#'+(m.num||40)+' SKI',HUB.opts&&HUB.opts.accent||'#35d6e8',hot,hot?'SKI MENU':null);
     }
-    const spotShort={bench:'WRENCH',bar:'BAR',mic:'LIVE MIC',lookout:'OVERLOOK',board:'STANDINGS',rival_ski:'RIVAL SKI',launch:'LAUNCH',travel:'TOWN GATE'};
+    const spotShort={bench:'WRENCH',bar:isDryTown?'LOUNGE':'BAR',mic:'LIVE MIC',lookout:'OVERLOOK',board:'STANDINGS',rival_ski:'RIVAL SKI',launch:'LAUNCH',travel:'TOWN GATE'};
     for(const sp of HUB.spots){
       const hot=HUB.near&&HUB.near.kind===sp.kind&&HUB.near.id===sp.id;
       const d=Math.hypot(pl.x-sp.x,pl.z-sp.z);
@@ -2698,7 +2728,7 @@ function hub3Frame(dt){
     ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillStyle='rgba(255,255,255,.38)';
     ctx.fillText('PITS',mx+mw*.5,my+16);
-    ctx.fillText('BAR',mx+18,my+54);
+    ctx.fillText(isDryTown?'TEA':'BAR',mx+18,my+54);
     ctx.fillText('STAGE',mx+mw-18,my+50);
     ctx.fillText('PIER',mx+mw*.5,my+84);
     ctx.fillStyle='rgba(255,255,255,.55)';
@@ -2710,11 +2740,11 @@ function hub3Frame(dt){
     }
     for(const n of HUB.npcs){
       const p=toMap(n.x,n.z);
-      if(n.id===HUB.followId||HUB.planIds.has(n.id)){
-        ctx.strokeStyle=HUB.planIds.has(n.id)?'#ff6fa3':'#ffd058'; ctx.lineWidth=1.6;
+      if(n.id===HUB.followId||HUB.planIds.has(n.id)||n.racer||n.canDate){
+        ctx.strokeStyle=HUB.planIds.has(n.id)?'#ffd058':n.racer?'#ff5a36':n.canDate?'#ff6fa3':'#ffd058'; ctx.lineWidth=1.6;
         ctx.beginPath(); ctx.arc(p[0],p[1],5.2,0,TAU); ctx.stroke();
       }
-      ctx.fillStyle=HUB.planIds.has(n.id)?'#ff6fa3':n.mark==='♥'?'#ff6fa3':n.mark==='!'?'#ffd058':n.mark==='⚡'?'#35d6e8':'#d4e0e8';
+      ctx.fillStyle=HUB.planIds.has(n.id)?'#ffd058':n.racer?'#ff5a36':n.canDate||n.mark==='♥'?'#ff6fa3':n.mark==='!'?'#35d6e8':'#d4e0e8';
       ctx.beginPath(); ctx.arc(p[0],p[1],3,0,TAU); ctx.fill();
     }
     const pp=toMap(pl.x,pl.z);

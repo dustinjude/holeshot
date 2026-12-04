@@ -196,16 +196,18 @@ function walk3Open(keepComp){
   if(HUB_ON||!S||S.over||!HS||typeof HS.hub!=="function") return;
   const here=(HOOK&&HOOK.present?HOOK.present(S.at):[])||[];
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";
-  const zoneMap=["Main Pier","Main Pier","Bar Deck","Bar Deck","Paddock","East Stage","Main Pier","Paddock","Paddock","East Stage"];
+  const isDry=S.c==="doh";
+  const zoneMap=["Main Pier","Main Pier",isDry?"Lounge Deck":"Bar Deck",isDry?"Lounge Deck":"Bar Deck","Paddock","East Stage","Main Pier","Paddock","Paddock","East Stage"];
   const people=here.map((k,idx)=>{
     const q=P[k]||{}, p=S.pp&&S.pp[k];
     const hasChat=typeof chatsFor==="function"&&chatsFor(k).length>0;
     const rom=typeof wRomSafe==="function"?wRomSafe(k):false;
+    const canDate=typeof wRelDateOk==="function"&&wRelDateOk(k);
     const heart=rom&&p&&(p.st>=2||(p.sp||0)>=25);
     const racer=typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
     const canChat=!!(HOOK&&HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0));
     const canFollow=typeof stage==="function"?stage(k)>=0:true;
-    const mark=hasChat?"!":heart?"♥":q.ri!=null?"⚡":"";
+    const mark=racer?"⚡":canDate?"♥":hasChat?"!":heart?"♥":q.ri!=null?"⚡":"";
     const greet=typeof wVoiceLine==="function"?wVoiceLine(k,"greet"):"";
     const flirt=rom&&typeof wVoiceLine==="function"?wVoiceLine(k,"flirt"):"";
     const gender=(typeof castOfK==="function"&&castOfK(k))||(q.g==="she"?"w":q.g==="he"?"m":"");
@@ -217,6 +219,8 @@ function walk3Open(keepComp){
       gender,
       mark,
       rom,
+      canDate,
+      hasBeat:hasChat,
       racer,
       canChat,
       canFollow,
@@ -224,7 +228,7 @@ function walk3Open(keepComp){
       flirt,
       banter:walk3BanterLinesFor(k,q),
       zoneLabel:zoneMap[idx%zoneMap.length],
-      color:q.col||(heart?"#ff6fa3":q.ri!=null?"#35d6e8":accent)
+      color:q.col||(racer?"#ff5a36":canDate||heart?"#ff6fa3":q.ri!=null?"#35d6e8":accent)
     };
   });
   const light=typeof slotName==="function"?slotName(S.sl).toLowerCase():(typeof lightOf==="function"?lightOf({}):"afternoon");
@@ -292,6 +296,7 @@ function walk3Open(keepComp){
 }
 
 function walk3Close(skipRender){
+  if(typeof sayVoiceStop==="function") sayVoiceStop();
   if(!HUB_ON) return;
   HUB_ON=false; HUB_NEAR=null; HUB_STK=null; HUB_COMP=null; HUB_DLG=null; HUB_DIR=false; HUB_INV=null; HUB_COOP=null;
   try{if(HS&&HS.hubStopActivity) HS.hubStopActivity();}catch(e){}
@@ -315,16 +320,17 @@ function walk3DirToggle(force){
   const planSet=new Set((typeof aiPlans==="function"?aiPlans():[]).map(x=>x.k));
   const pplHtml=HUB_PEOPLE.length
     ? HUB_PEOPLE.map(p=>{
-        const tag=planSet.has(p.id)?"★ Plan ready":HUB_COMP===p.id?"With you":p.zoneLabel;
+        const tag=planSet.has(p.id)?"★ Plan ready":p.racer?"⚡ Grudge":p.canDate?"♥ Date ready":HUB_COMP===p.id?"With you":p.zoneLabel;
         const mk=planSet.has(p.id)?"★ ":p.mark?`${p.mark} `:"";
         return `<button type="button" class="hub-dir-b" data-hwalk="talk:${esc(p.id)}"><span>${esc(mk+p.name)}</span><small>${esc(tag)}</small></button>`;
       }).join("")
     : `<p class="fine">Quiet right now — check the Town Travel Gate to walk somewhere busier.</p>`;
+  const barLabel=S&&S.c==="doh"?"Waterfront Lounge":"Waterfront Bar";
   const spots=[
     ["ski","ski","Your Jet Ski","Main Pier"],
     ["bench","bench","Wrench Bench","Main Pier"],
     ["launch","launch","Launch Slip","South Pier"],
-    ["bar","bar","Waterfront Bar","West Deck"],
+    ["bar","bar",barLabel,"West Deck"],
     ["board","board","Standings Board","Paddock"],
     ["rival_ski","rival_ski","Rival Factory Ski","Paddock"],
     ["mic","mic","Dockside Live Mic","East Stage"],
@@ -361,6 +367,7 @@ function walk3Follow(id){
 
 // Close in-world 3D conversation/activity panel and release cinematic focus or co-op camera
 function walk3DlgClose(){
+  if(typeof sayVoiceStop==="function") sayVoiceStop();
   HUB_DLG=null;
   if(HUB_COOP){
     HUB_COOP=null;
@@ -589,7 +596,10 @@ function walk3DlgRender(){
   const stats=`Bond ${Math.round(p.b||0)} · Trust ${Math.round(p.t||0)}${spTell?` · ${spTell}`:""}`;
   const shortRole=hubShortRole(q.role);
   const subTitle=HUB_DLG.mode==="coop"&&HUB_ACT_META[HUB_DLG.act]?HUB_ACT_META[HUB_DLG.act].title:shortRole;
-  let body=`<div class="hub-dlg-h"><div class="hub-dlg-top"><b>${esc(q.n||id)}</b>${subTitle?`<em>${esc(subTitle)}</em>`:""}</div><span>${esc(stats)}</span></div>`;
+  const vOk=typeof sayVoiceOk==="function"&&sayVoiceOk();
+  const vOn=vOk&&typeof sayVoiceOn==="function"&&sayVoiceOn();
+  const spkBtn=vOk?`<button type="button" class="say-spk${vOn?" on":""}" data-hdlg="voice" aria-label="${vOn?"Mute character voice":"Speak character replies aloud"}" title="${vOn?"Voice on":"Voice off"}">${vOn?"🔊":"🔇"}</button>`:"";
+  let body=`<div class="hub-dlg-h"><div class="hub-dlg-hrow"><div class="hub-dlg-top"><b>${esc(q.n||id)}</b>${subTitle?`<em>${esc(subTitle)}</em>`:""}</div>${spkBtn}</div><span>${esc(stats)}</span></div>`;
   body+=`<p class="hub-dlg-line">${esc(HUB_DLG.line||"")}</p>`;
   if(Array.isArray(HUB_DLG.imp)&&HUB_DLG.imp.length){
     body+=`<div class="hub-dlg-imp">${HUB_DLG.imp.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
@@ -630,7 +640,8 @@ function walk3DlgRender(){
         const cls=HUB_DLG.cta.heart?"hub-dlg-b rom":"hub-dlg-b go";
         body+=`<div class="hub-dlg-ch" style="margin-bottom:8px"><button type="button" class="${cls}" data-hdlg="cta">${esc(HUB_DLG.cta.label)}</button></div>`;
       }
-      body+=`<form class="hub-dlg-form" id="hub-say-f"><input id="hub-say" class="hub-dlg-in" type="text" maxlength="200" placeholder="Ask ${esc(q.n)} out, to wrench, race, or hang..." autocomplete="off"><button type="submit" class="hub-dlg-b go">Send</button></form>`;
+      const micBtn=typeof sayMicOk==="function"&&sayMicOk()?`<button type="button" class="say-mic" data-hdlg="mic" aria-label="Speak line with microphone" title="Speak with mic">🎙</button>`:"";
+      body+=`<form class="hub-dlg-form" id="hub-say-f"><input id="hub-say" class="hub-dlg-in" type="text" maxlength="200" placeholder="Ask ${esc(q.n)} out, to wrench, race, or hang..." autocomplete="off">${micBtn}<button type="submit" class="hub-dlg-b go">Send</button></form>`;
       const chips=typeof sayPrompts==="function"?sayPrompts(id,true):[];
       if(chips.length){
         body+=`<div class="say-chips" aria-label="Quick lines">${chips.map(c=>`<button type="button" class="say-chip${c.cls?" "+c.cls:""}" data-hubchip="${esc(c.t)}">${esc(c.t)}</button>`).join("")}</div>`;
@@ -780,6 +791,7 @@ function walk3Live3dSend(rawText){
       HUB_DLG.line=say;
       HUB_DLG.imp=parts;
       HUB_DLG.cta=actRes&&actRes.cta||null;
+      if(typeof sayVoiceOn==="function"&&sayVoiceOn()&&typeof saySpeak==="function") saySpeak(id,say);
       if(HS&&HS.hubEmote) HS.hubEmote(id,gsp>0||(actRes&&actRes.cta&&actRes.cta.heart)?"flirt":"wave",say,parts.slice(0,3).join(" · "));
       walk3SyncPlans();
       walk3DlgRender();
@@ -895,7 +907,7 @@ function walk3Spot(kind){
         }
         ch.push(["Work the room (1 slot)",()=>{if(typeof runExplore==="function") runExplore(); else render();}]);
         ch.push(["Back to 3D dock",()=>walk3Open(comp)]);
-        modal("Waterfront Bar",body,ch,0,{kind:"card",bg:S.at||"black"});
+        modal(S.c==="doh"?"Waterfront Lounge":"Waterfront Bar",body,ch,0,{kind:"card",bg:S.at||"black"});
         return;
       }
       if(typeof runExplore==="function") runExplore();
@@ -1061,7 +1073,7 @@ function walk3SyncNear(t){
     talk:[`Interact with ${t.name}`,"Talk & Do Stuff · E"],
     bench:[t.name||"Wrench Bench","Tune & Repair"],
     ski:[t.name||"Your Ski","Ski Menu · Tune & Paint"],
-    bar:["Waterfront Bar",HUB_COMP?"Drinks Together / Work Room":"Work the Room"],
+    bar:[S&&S.c==="doh"?"Waterfront Lounge":"Waterfront Bar",HUB_COMP?(S&&S.c==="doh"?"Tea Lounge / Work Room":"Drinks Together / Work Room"):"Work the Room"],
     mic:["Dockside Live Mic",S&&S.c==="mia"?"Studio Session":"Live Freestyle"],
     board:["Tour Standings","Live Table & Schedule"],
     rival_ski:[t.name||"Rival Ski","Inspect & Call Out"],
@@ -1125,6 +1137,17 @@ root.addEventListener("click",e=>{
     e.stopPropagation();
     const act=dl.getAttribute("data-hdlg");
     if(act==="close") walk3DlgClose();
+    else if(act==="voice"&&HUB_DLG){
+      if(typeof sayVoiceToggle==="function"){
+        const on=sayVoiceToggle();
+        dl.classList.toggle("on",on);
+        dl.textContent=on?"🔊":"🔇";
+        if(on&&HUB_DLG.line&&typeof saySpeak==="function") saySpeak(HUB_DLG.id,HUB_DLG.line);
+      }
+    }
+    else if(act==="mic"&&HUB_DLG){
+      if(typeof sayMicToggle==="function") sayMicToggle("hub-say",dl,txt=>walk3Live3dSend(txt));
+    }
     else if(act==="banter"&&HUB_DLG){HUB_DLG.mode="banter"; walk3DlgRender();}
     else if(act==="live3d"&&HUB_DLG){HUB_DLG.mode="live3d"; walk3DlgRender();}
     else if(act==="follow"&&HUB_DLG){const id=HUB_DLG.id; walk3DlgClose(); walk3Follow(id);}

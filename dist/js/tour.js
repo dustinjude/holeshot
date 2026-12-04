@@ -3056,6 +3056,17 @@ function standText(g,x){
   if(t.gap)out.push((t.alive===false?"Out of the title fight. ":"")+t.gap+" behind the "+(t.leaderk&&t.leaderk!=="you"?rName(t.leaderk):"points leader")+".");
   if(g.week==="havasu"&&x.crownw)out.push("The Desert Crown: "+(x.crownw==="win"?"yours":"not yours")+". Plate One: "+(x.plate==="win"?"yours":"not yours")+".");
   if(g.week==="havasu")for(const k of rvGesture())out.push(rName(k)+" waits at the end of the cool-down lap.");
+  if(x&&!x.skipped){
+    const wl=[];
+    if(x.band==="win")wl.push(t.streak>=2?t.streak+"-round win streak":"Took the top step");
+    else if(x.band==="pod")wl.push("Podium surge");
+    else if(x.crash)wl.push("Survived heavy water");
+    if(x.holeshot||x.hs1)wl.push("holeshot rocket");
+    const beat=arr(x.ahead).filter(id=>P[id]).map(rName);
+    if(beat.length)wl.push("beat "+beat.join(" & "));
+    if(x.calledout&&P[x.calledout])wl.push("called out "+rName(x.calledout)+" on live mic");
+    if(wl.length)out.push("Wake Line recap: "+wl.join(" · ")+".");
+  }
   return out.join(" · ")||"The table is still settling.";
 }
 // The podium (GDD 4.5): the trophy, the crowd, the champagne; Champagne: who you bring up (podk), and the photo posts to
@@ -6488,6 +6499,91 @@ function sayPrompts(k,in3d){
   return list.slice(0,3);
 }
 
+// ---------- Voice-to-Voice Live AI (browser-native SpeechRecognition mic + per-character TTS replies) ----------
+const SAY_VOICE={rec:null,recBtn:null,active:false};
+const sayMicOk=()=>typeof window!=="undefined"&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+const sayVoiceOk=()=>typeof window!=="undefined"&&!!window.speechSynthesis&&typeof SpeechSynthesisUtterance==="function";
+function sayVoiceOn(){
+  if(!sayVoiceOk())return false;
+  try{return localStorage.getItem("tour.voice")==="1";}catch(e){return false;}
+}
+function sayVoiceToggle(){
+  if(!sayVoiceOk())return false;
+  const next=!sayVoiceOn();
+  try{localStorage.setItem("tour.voice",next?"1":"0");}catch(e){}
+  if(!next)sayVoiceStop();
+  return next;
+}
+function sayVoiceStop(){
+  if(SAY_VOICE.rec){try{SAY_VOICE.rec.abort();}catch(e){} SAY_VOICE.rec=null;}
+  if(SAY_VOICE.recBtn){SAY_VOICE.recBtn.classList.remove("live");SAY_VOICE.recBtn=null;}
+  SAY_VOICE.active=false;
+  if(sayVoiceOk()){try{window.speechSynthesis.cancel();}catch(e){}}
+}
+function saySpeak(k,text){
+  if(!sayVoiceOk()||!text)return;
+  const clean=String(text).replace(/[*_`~#<>]/g,"").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  try{
+    const ss=window.speechSynthesis;
+    ss.cancel();
+    const u=new SpeechSynthesisUtterance(clean);
+    const q=(P&&P[k])||{};
+    const fem=typeof castOfK==="function"&&q.cast?castOfK(k)==="w":q.g==="she";
+    let h=0;for(let i=0;i<String(k||"").length;i++)h=(h*31+String(k).charCodeAt(i))|0;
+    const uHash=Math.abs(h);
+    const voices=ss.getVoices?ss.getVoices().filter(v=>/^en/i.test(v.lang||"")):[];
+    if(voices.length){
+      const femRe=/samantha|victoria|karen|moira|tessa|serena|ava|allison|zira|aria|jenny|natasha|female|woman/i;
+      const maleRe=/daniel|alex|aaron|fred|oliver|arthur|david|mark|guy|ryan|male|man/i;
+      const pref=voices.filter(v=>fem?femRe.test(v.name):maleRe.test(v.name));
+      const pool=pref.length?pref:voices;
+      u.voice=pool[uHash%pool.length];
+    }
+    u.pitch=(fem?1.04:0.93)+((uHash%7)-3)*0.025;
+    u.rate=0.98+((uHash>>3)%5)*0.02;
+    u.volume=0.95;
+    ss.speak(u);
+  }catch(e){}
+}
+function sayMicToggle(inpId,btn,onAutoSend){
+  if(!sayMicOk())return;
+  if(SAY_VOICE.active){sayVoiceStop();return;}
+  try{
+    if(sayVoiceOk())window.speechSynthesis.cancel();
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const rec=new SR();
+    rec.lang="en-US"; rec.interimResults=true; rec.maxAlternatives=1; rec.continuous=false;
+    SAY_VOICE.rec=rec; SAY_VOICE.recBtn=btn||null; SAY_VOICE.active=true;
+    if(btn)btn.classList.add("live");
+    let finalTxt="";
+    rec.onresult=ev=>{
+      let txt="";
+      for(let i=ev.resultIndex;i<ev.results.length;i++){
+        txt+=ev.results[i][0].transcript;
+        if(ev.results[i].isFinal)finalTxt=txt;
+      }
+      const inp=$(inpId);
+      if(inp&&txt.trim()){
+        inp.value=txt.trim().slice(0,200);
+        inp.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+    };
+    const done=()=>{
+      const sendTxt=finalTxt.trim();
+      SAY_VOICE.rec=null;
+      if(SAY_VOICE.recBtn){SAY_VOICE.recBtn.classList.remove("live");SAY_VOICE.recBtn=null;}
+      SAY_VOICE.active=false;
+      if(sendTxt&&typeof onAutoSend==="function")onAutoSend(sendTxt);
+    };
+    rec.onerror=done; rec.onend=done;
+    rec.start();
+  }catch(e){sayVoiceStop();}
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)sayVoiceStop();});
+}
+
 function sayOpen(k,o){
   if(!P[k])return;
   const v=visit(k),q=P[k],p=pp(k),left=sayLeft(k),remote=sayRemote(k,o);v.remote=remote;
@@ -6507,22 +6603,48 @@ function sayOpen(k,o){
   if(left>0&&sayOn()){
     const chips=sayPrompts(k,false);
     const chipHtml=chips.length?`<div class="say-chips" aria-label="Conversation ideas">${chips.map(c=>`<button type="button" class="say-chip${c.cls?" "+c.cls:""}" data-saychip="${esc(c.t)}">${esc(c.t)}</button>`).join("")}</div>`:"";
+    const micBtn=sayMicOk()?`<button type="button" class="say-mic" data-saymic="say" aria-label="Speak line with microphone" title="Speak with mic">🎙</button>`:"";
+    const vOn=sayVoiceOn();
+    const spkBtn=sayVoiceOk()?`<button type="button" class="say-spk${vOn?" on":""}" data-sayvoice="${esc(k)}" aria-label="${vOn?"Mute character voice":"Speak character replies aloud"}" title="${vOn?"Voice on":"Voice off"}">${vOn?"🔊":"🔇"}</button>`:"";
     x+=`<label class="sayl" for="say">${remote?"On the phone with ":"Say something to "}${esc(q.n)}</label>`+
-      `<input id="say" class="sayin" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-describedby="say-note">`+
+      `<div class="say-in-row"><input id="say" class="sayin" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-describedby="say-note">${micBtn}${spkBtn}</div>`+
       chipHtml+
       `<p class="fine" id="say-note">An AI model reads what you type and replies in character — plans, dates, and tips you agree to carry into the game.</p>`;
     // Say it waits for words: a tap with nothing typed would only redraw this.
     ch.push(["Say it",()=>saySend(k),true]);
   }else x+=`<p class="cap">${esc(q.n)} has said enough for now.</p>`;
   if(imp&&imp.cta&&typeof imp.cta.run==="function"){
-    ch.push([imp.cta.label,()=>{const fn=imp.cta.run; v.lastImpact=null; HOOK.shut(); fn();}]);
+    ch.push([imp.cta.label,()=>{const fn=imp.cta.run; v.lastImpact=null; sayVoiceStop(); HOOK.shut(); fn();}]);
   }
   ch.push(["Leave it there",()=>sayBye(k)]);
   if(!v.owe)ch.push(["Back to written choices",()=>sayBack(k)]);
   modal(q.n,x,ch,0,sayPanel(k,remote));
 }
-// Typing turns Say it on; Enter sends; tapping a starter chip fills #say and enables Say it.
+// Typing turns Say it on; Enter sends; tapping a starter chip fills #say and enables Say it; mic & voice buttons work inline.
 root.addEventListener("click",e=>{
+  const mic=e.target&&e.target.closest?e.target.closest("[data-saymic]"):null;
+  if(mic){
+    e.stopPropagation();
+    const inpId=mic.getAttribute("data-saymic")||"say";
+    sayMicToggle(inpId,mic,txt=>{
+      const b=$("sheet")&&$("sheet").querySelector('[data-ch="0"]');
+      if(inpId==="say"&&b&&!b.disabled)b.click();
+    });
+    return;
+  }
+  const spk=e.target&&e.target.closest?e.target.closest("[data-sayvoice]"):null;
+  if(spk){
+    e.stopPropagation();
+    const k=spk.getAttribute("data-sayvoice");
+    const on=sayVoiceToggle();
+    spk.classList.toggle("on",on);
+    spk.textContent=on?"🔊":"🔇";
+    if(on&&k&&S&&P&&P[k]){
+      const v=visit(k),lastThem=[...v.hist].reverse().find(h=>h.r==="them");
+      if(lastThem)saySpeak(k,lastThem.t);
+    }
+    return;
+  }
   const chip=e.target&&e.target.closest?e.target.closest("[data-saychip]"):null;
   if(!chip)return;
   const inp=$("say");
@@ -6680,6 +6802,7 @@ function sayLand(k,t,o){
   if(gsp)impBadges.push(gsp>0?"♥ Spark up":"Spark cooled");
   for(const b of actRes.badges){impBadges.push(b); ds.push(q.n+": "+b);}
   v.lastImpact=(impBadges.length||actRes.cta)?{badges:impBadges,cta:actRes.cta}:null;
+  if(sayVoiceOn())saySpeak(k,say);
   HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(ds);
 }
 function sayFail(k,st){
@@ -6694,10 +6817,11 @@ function sayFail(k,st){
 // Back to the menu, the conversation goes on. Leaving after live lines spends the slot, as a chat does; leaving before
 // saying anything does not.
 function sayBack(k){
+  sayVoiceStop();
   const v=visit(k),m=talkMenu(k).map(c=>c[0]==="Leave"&&(v.n||v.owe)?["Leave",()=>sayBye(k)]:c);
   modal(P[k].n,"",m,0,{bg:v.remote?"black":S.at,who:[[k,pp(k).mood]]});
 }
-function sayBye(k){const v=visit(k);if((v.n||v.owe)&&!v.spent){v.spent=1;afterScene(1)}}
+function sayBye(k){sayVoiceStop();const v=visit(k);if((v.n||v.owe)&&!v.spent){v.spent=1;afterScene(1)}}
 
 if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,sayPrompts,said,visit,sayLeft,sayLand,sayApplyAction,aiPlans,sayRunPlan});
 // ---------- the cloud backup ----------
@@ -8552,16 +8676,18 @@ function walk3Open(keepComp){
   if(HUB_ON||!S||S.over||!HS||typeof HS.hub!=="function") return;
   const here=(HOOK&&HOOK.present?HOOK.present(S.at):[])||[];
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";
-  const zoneMap=["Main Pier","Main Pier","Bar Deck","Bar Deck","Paddock","East Stage","Main Pier","Paddock","Paddock","East Stage"];
+  const isDry=S.c==="doh";
+  const zoneMap=["Main Pier","Main Pier",isDry?"Lounge Deck":"Bar Deck",isDry?"Lounge Deck":"Bar Deck","Paddock","East Stage","Main Pier","Paddock","Paddock","East Stage"];
   const people=here.map((k,idx)=>{
     const q=P[k]||{}, p=S.pp&&S.pp[k];
     const hasChat=typeof chatsFor==="function"&&chatsFor(k).length>0;
     const rom=typeof wRomSafe==="function"?wRomSafe(k):false;
+    const canDate=typeof wRelDateOk==="function"&&wRelDateOk(k);
     const heart=rom&&p&&(p.st>=2||(p.sp||0)>=25);
     const racer=typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
     const canChat=!!(HOOK&&HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0));
     const canFollow=typeof stage==="function"?stage(k)>=0:true;
-    const mark=hasChat?"!":heart?"♥":q.ri!=null?"⚡":"";
+    const mark=racer?"⚡":canDate?"♥":hasChat?"!":heart?"♥":q.ri!=null?"⚡":"";
     const greet=typeof wVoiceLine==="function"?wVoiceLine(k,"greet"):"";
     const flirt=rom&&typeof wVoiceLine==="function"?wVoiceLine(k,"flirt"):"";
     const gender=(typeof castOfK==="function"&&castOfK(k))||(q.g==="she"?"w":q.g==="he"?"m":"");
@@ -8573,6 +8699,8 @@ function walk3Open(keepComp){
       gender,
       mark,
       rom,
+      canDate,
+      hasBeat:hasChat,
       racer,
       canChat,
       canFollow,
@@ -8580,7 +8708,7 @@ function walk3Open(keepComp){
       flirt,
       banter:walk3BanterLinesFor(k,q),
       zoneLabel:zoneMap[idx%zoneMap.length],
-      color:q.col||(heart?"#ff6fa3":q.ri!=null?"#35d6e8":accent)
+      color:q.col||(racer?"#ff5a36":canDate||heart?"#ff6fa3":q.ri!=null?"#35d6e8":accent)
     };
   });
   const light=typeof slotName==="function"?slotName(S.sl).toLowerCase():(typeof lightOf==="function"?lightOf({}):"afternoon");
@@ -8648,6 +8776,7 @@ function walk3Open(keepComp){
 }
 
 function walk3Close(skipRender){
+  if(typeof sayVoiceStop==="function") sayVoiceStop();
   if(!HUB_ON) return;
   HUB_ON=false; HUB_NEAR=null; HUB_STK=null; HUB_COMP=null; HUB_DLG=null; HUB_DIR=false; HUB_INV=null; HUB_COOP=null;
   try{if(HS&&HS.hubStopActivity) HS.hubStopActivity();}catch(e){}
@@ -8671,16 +8800,17 @@ function walk3DirToggle(force){
   const planSet=new Set((typeof aiPlans==="function"?aiPlans():[]).map(x=>x.k));
   const pplHtml=HUB_PEOPLE.length
     ? HUB_PEOPLE.map(p=>{
-        const tag=planSet.has(p.id)?"★ Plan ready":HUB_COMP===p.id?"With you":p.zoneLabel;
+        const tag=planSet.has(p.id)?"★ Plan ready":p.racer?"⚡ Grudge":p.canDate?"♥ Date ready":HUB_COMP===p.id?"With you":p.zoneLabel;
         const mk=planSet.has(p.id)?"★ ":p.mark?`${p.mark} `:"";
         return `<button type="button" class="hub-dir-b" data-hwalk="talk:${esc(p.id)}"><span>${esc(mk+p.name)}</span><small>${esc(tag)}</small></button>`;
       }).join("")
     : `<p class="fine">Quiet right now — check the Town Travel Gate to walk somewhere busier.</p>`;
+  const barLabel=S&&S.c==="doh"?"Waterfront Lounge":"Waterfront Bar";
   const spots=[
     ["ski","ski","Your Jet Ski","Main Pier"],
     ["bench","bench","Wrench Bench","Main Pier"],
     ["launch","launch","Launch Slip","South Pier"],
-    ["bar","bar","Waterfront Bar","West Deck"],
+    ["bar","bar",barLabel,"West Deck"],
     ["board","board","Standings Board","Paddock"],
     ["rival_ski","rival_ski","Rival Factory Ski","Paddock"],
     ["mic","mic","Dockside Live Mic","East Stage"],
@@ -8717,6 +8847,7 @@ function walk3Follow(id){
 
 // Close in-world 3D conversation/activity panel and release cinematic focus or co-op camera
 function walk3DlgClose(){
+  if(typeof sayVoiceStop==="function") sayVoiceStop();
   HUB_DLG=null;
   if(HUB_COOP){
     HUB_COOP=null;
@@ -8945,7 +9076,10 @@ function walk3DlgRender(){
   const stats=`Bond ${Math.round(p.b||0)} · Trust ${Math.round(p.t||0)}${spTell?` · ${spTell}`:""}`;
   const shortRole=hubShortRole(q.role);
   const subTitle=HUB_DLG.mode==="coop"&&HUB_ACT_META[HUB_DLG.act]?HUB_ACT_META[HUB_DLG.act].title:shortRole;
-  let body=`<div class="hub-dlg-h"><div class="hub-dlg-top"><b>${esc(q.n||id)}</b>${subTitle?`<em>${esc(subTitle)}</em>`:""}</div><span>${esc(stats)}</span></div>`;
+  const vOk=typeof sayVoiceOk==="function"&&sayVoiceOk();
+  const vOn=vOk&&typeof sayVoiceOn==="function"&&sayVoiceOn();
+  const spkBtn=vOk?`<button type="button" class="say-spk${vOn?" on":""}" data-hdlg="voice" aria-label="${vOn?"Mute character voice":"Speak character replies aloud"}" title="${vOn?"Voice on":"Voice off"}">${vOn?"🔊":"🔇"}</button>`:"";
+  let body=`<div class="hub-dlg-h"><div class="hub-dlg-hrow"><div class="hub-dlg-top"><b>${esc(q.n||id)}</b>${subTitle?`<em>${esc(subTitle)}</em>`:""}</div>${spkBtn}</div><span>${esc(stats)}</span></div>`;
   body+=`<p class="hub-dlg-line">${esc(HUB_DLG.line||"")}</p>`;
   if(Array.isArray(HUB_DLG.imp)&&HUB_DLG.imp.length){
     body+=`<div class="hub-dlg-imp">${HUB_DLG.imp.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
@@ -8986,7 +9120,8 @@ function walk3DlgRender(){
         const cls=HUB_DLG.cta.heart?"hub-dlg-b rom":"hub-dlg-b go";
         body+=`<div class="hub-dlg-ch" style="margin-bottom:8px"><button type="button" class="${cls}" data-hdlg="cta">${esc(HUB_DLG.cta.label)}</button></div>`;
       }
-      body+=`<form class="hub-dlg-form" id="hub-say-f"><input id="hub-say" class="hub-dlg-in" type="text" maxlength="200" placeholder="Ask ${esc(q.n)} out, to wrench, race, or hang..." autocomplete="off"><button type="submit" class="hub-dlg-b go">Send</button></form>`;
+      const micBtn=typeof sayMicOk==="function"&&sayMicOk()?`<button type="button" class="say-mic" data-hdlg="mic" aria-label="Speak line with microphone" title="Speak with mic">🎙</button>`:"";
+      body+=`<form class="hub-dlg-form" id="hub-say-f"><input id="hub-say" class="hub-dlg-in" type="text" maxlength="200" placeholder="Ask ${esc(q.n)} out, to wrench, race, or hang..." autocomplete="off">${micBtn}<button type="submit" class="hub-dlg-b go">Send</button></form>`;
       const chips=typeof sayPrompts==="function"?sayPrompts(id,true):[];
       if(chips.length){
         body+=`<div class="say-chips" aria-label="Quick lines">${chips.map(c=>`<button type="button" class="say-chip${c.cls?" "+c.cls:""}" data-hubchip="${esc(c.t)}">${esc(c.t)}</button>`).join("")}</div>`;
@@ -9136,6 +9271,7 @@ function walk3Live3dSend(rawText){
       HUB_DLG.line=say;
       HUB_DLG.imp=parts;
       HUB_DLG.cta=actRes&&actRes.cta||null;
+      if(typeof sayVoiceOn==="function"&&sayVoiceOn()&&typeof saySpeak==="function") saySpeak(id,say);
       if(HS&&HS.hubEmote) HS.hubEmote(id,gsp>0||(actRes&&actRes.cta&&actRes.cta.heart)?"flirt":"wave",say,parts.slice(0,3).join(" · "));
       walk3SyncPlans();
       walk3DlgRender();
@@ -9251,7 +9387,7 @@ function walk3Spot(kind){
         }
         ch.push(["Work the room (1 slot)",()=>{if(typeof runExplore==="function") runExplore(); else render();}]);
         ch.push(["Back to 3D dock",()=>walk3Open(comp)]);
-        modal("Waterfront Bar",body,ch,0,{kind:"card",bg:S.at||"black"});
+        modal(S.c==="doh"?"Waterfront Lounge":"Waterfront Bar",body,ch,0,{kind:"card",bg:S.at||"black"});
         return;
       }
       if(typeof runExplore==="function") runExplore();
@@ -9417,7 +9553,7 @@ function walk3SyncNear(t){
     talk:[`Interact with ${t.name}`,"Talk & Do Stuff · E"],
     bench:[t.name||"Wrench Bench","Tune & Repair"],
     ski:[t.name||"Your Ski","Ski Menu · Tune & Paint"],
-    bar:["Waterfront Bar",HUB_COMP?"Drinks Together / Work Room":"Work the Room"],
+    bar:[S&&S.c==="doh"?"Waterfront Lounge":"Waterfront Bar",HUB_COMP?(S&&S.c==="doh"?"Tea Lounge / Work Room":"Drinks Together / Work Room"):"Work the Room"],
     mic:["Dockside Live Mic",S&&S.c==="mia"?"Studio Session":"Live Freestyle"],
     board:["Tour Standings","Live Table & Schedule"],
     rival_ski:[t.name||"Rival Ski","Inspect & Call Out"],
@@ -9481,6 +9617,17 @@ root.addEventListener("click",e=>{
     e.stopPropagation();
     const act=dl.getAttribute("data-hdlg");
     if(act==="close") walk3DlgClose();
+    else if(act==="voice"&&HUB_DLG){
+      if(typeof sayVoiceToggle==="function"){
+        const on=sayVoiceToggle();
+        dl.classList.toggle("on",on);
+        dl.textContent=on?"🔊":"🔇";
+        if(on&&HUB_DLG.line&&typeof saySpeak==="function") saySpeak(HUB_DLG.id,HUB_DLG.line);
+      }
+    }
+    else if(act==="mic"&&HUB_DLG){
+      if(typeof sayMicToggle==="function") sayMicToggle("hub-say",dl,txt=>walk3Live3dSend(txt));
+    }
     else if(act==="banter"&&HUB_DLG){HUB_DLG.mode="banter"; walk3DlgRender();}
     else if(act==="live3d"&&HUB_DLG){HUB_DLG.mode="live3d"; walk3DlgRender();}
     else if(act==="follow"&&HUB_DLG){const id=HUB_DLG.id; walk3DlgClose(); walk3Follow(id);}

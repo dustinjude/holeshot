@@ -1375,7 +1375,19 @@ function audioFrame(){
     snd.eg.gain.setTargetAtTime(live?ENG_G+ENG_THR*pl.thr:0,t,roll?ROLL_OUT:live?.06:CUT);
     // The hull's hiss stops within a few hundredths of a second of leaving the water, and comes back on landing.
     snd.wg.gain.setTargetAtTime(live&&!air?WATER_G*Math.min(1,pl.v/VMAX)*(1+pl.rough):0,t,roll?ROLL_OUT:air?.02:.1);
+    // Supercharger bypass chirp on sharp off-throttle lift or airborne unload off a wave crest
+    if(live&&(!snd.bovT||t-snd.bovT>.55)){
+      if((snd.prevThr>.72&&pl.thr<.28&&pl.rpm>5000)||(!snd.prevAir&&air&&pl.v>145)){
+        snd.bovT=t; bovChirp();
+      }
+    }
+    snd.prevThr=pl.thr; snd.prevAir=air;
   }catch(e){}
+}
+// Supercharger blow-off valve flutter/chirp on boost release
+function bovChirp(){
+  if(!snd.ac||opt.sound!=='on') return;
+  hit({f:2600,q:4.5,g:.22,att:.005,dec:.095,f0:1750,f1:980,sw:.075,sg:.045});
 }
 // One note: vol is its level among the race's notes, before CUE_G.
 function blip(freq,dur,type,vol){
@@ -1416,6 +1428,7 @@ function hit(o){
 // landing about 11 dB under the engine, a big one within about 6 dB of it. Dustin's ear on his phone has the last word.
 const SPLASH_G=1.1, SLAP_G=.3;
 function splash(land){
+  if(typeof spawnSpray==='function') spawnSpray(clamp(Math.round(land/8),2,8));
   const k=clamp(land/40,.3,1.5);
   hit({f:900,q:.7,g:SPLASH_G*k,att:.006,dec:.18+.004*land,f0:land>40?190:0,f1:70,sw:.09,sg:SLAP_G*Math.min(1,k)});
 }
@@ -1513,6 +1526,44 @@ function govern(raw,gap){
   }
 }
 
+// ---------- helmet-visor water spray droplets (3D racing overlay, off when reduced motion / calm is on) ----------
+const SPRAY=[];
+function spawnSpray(n){
+  if(!G.on||calm||mode!=='race') return;
+  for(let i=0;i<n;i++){
+    if(SPRAY.length>=28) SPRAY.shift();
+    const edge=Math.random()<.5?Math.random()*.28:1-Math.random()*.28;
+    SPRAY.push({
+      x:edge*W,
+      y:(.16+Math.random()*.64)*H,
+      r:2.2+Math.random()*4.2,
+      vy:14+Math.random()*26,
+      life:1.1+Math.random()*.8,
+      max:1.9
+    });
+  }
+}
+function sprayOverlay(dt){
+  if(!G.on||calm||mode!=='race'){SPRAY.length=0; return;}
+  // Subtle carving spray when leaning hard at speed or trailing closely behind a rival's wake
+  if(pl.air<=0&&pl.v>155&&Math.abs(pl.steer)>.68&&Math.random()<dt*4.5) spawnSpray(1);
+  if(!SPRAY.length) return;
+  ctx.save();
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  for(let i=SPRAY.length-1;i>=0;i--){
+    const d=SPRAY[i];
+    d.life-=dt;
+    if(d.life<=0){SPRAY.splice(i,1); continue;}
+    d.y+=d.vy*dt;
+    const a=clamp(d.life/d.max,.05,1)*.34;
+    ctx.fillStyle=`rgba(218,246,255,${a.toFixed(3)})`;
+    ctx.beginPath(); ctx.ellipse(d.x,d.y,d.r*.78,d.r*1.28,0,0,TAU); ctx.fill();
+    ctx.fillStyle=`rgba(255,255,255,${(a*1.15).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(d.x-d.r*.22,d.y-d.r*.32,d.r*.28,0,TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+
 // ---------- loop and listeners ----------
 let last=0;
 function frame(ts){
@@ -1530,6 +1581,7 @@ function frame(ts){
     audioFrame();
   }
   if(G.on) render3(); else render();
+  if(G.on&&!paused) sprayOverlay(raw);
   if(gmode==='drag'&&mode!=='idle') dragOverlay();
   if(isArc()&&mode!=='idle') arcadeOverlay();
   if(gmode==='run'&&mode!=='idle') runOverlay();

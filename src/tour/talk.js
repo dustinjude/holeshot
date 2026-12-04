@@ -317,6 +317,91 @@ function sayPrompts(k,in3d){
   return list.slice(0,3);
 }
 
+// ---------- Voice-to-Voice Live AI (browser-native SpeechRecognition mic + per-character TTS replies) ----------
+const SAY_VOICE={rec:null,recBtn:null,active:false};
+const sayMicOk=()=>typeof window!=="undefined"&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+const sayVoiceOk=()=>typeof window!=="undefined"&&!!window.speechSynthesis&&typeof SpeechSynthesisUtterance==="function";
+function sayVoiceOn(){
+  if(!sayVoiceOk())return false;
+  try{return localStorage.getItem("tour.voice")==="1";}catch(e){return false;}
+}
+function sayVoiceToggle(){
+  if(!sayVoiceOk())return false;
+  const next=!sayVoiceOn();
+  try{localStorage.setItem("tour.voice",next?"1":"0");}catch(e){}
+  if(!next)sayVoiceStop();
+  return next;
+}
+function sayVoiceStop(){
+  if(SAY_VOICE.rec){try{SAY_VOICE.rec.abort();}catch(e){} SAY_VOICE.rec=null;}
+  if(SAY_VOICE.recBtn){SAY_VOICE.recBtn.classList.remove("live");SAY_VOICE.recBtn=null;}
+  SAY_VOICE.active=false;
+  if(sayVoiceOk()){try{window.speechSynthesis.cancel();}catch(e){}}
+}
+function saySpeak(k,text){
+  if(!sayVoiceOk()||!text)return;
+  const clean=String(text).replace(/[*_`~#<>]/g,"").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  try{
+    const ss=window.speechSynthesis;
+    ss.cancel();
+    const u=new SpeechSynthesisUtterance(clean);
+    const q=(P&&P[k])||{};
+    const fem=typeof castOfK==="function"&&q.cast?castOfK(k)==="w":q.g==="she";
+    let h=0;for(let i=0;i<String(k||"").length;i++)h=(h*31+String(k).charCodeAt(i))|0;
+    const uHash=Math.abs(h);
+    const voices=ss.getVoices?ss.getVoices().filter(v=>/^en/i.test(v.lang||"")):[];
+    if(voices.length){
+      const femRe=/samantha|victoria|karen|moira|tessa|serena|ava|allison|zira|aria|jenny|natasha|female|woman/i;
+      const maleRe=/daniel|alex|aaron|fred|oliver|arthur|david|mark|guy|ryan|male|man/i;
+      const pref=voices.filter(v=>fem?femRe.test(v.name):maleRe.test(v.name));
+      const pool=pref.length?pref:voices;
+      u.voice=pool[uHash%pool.length];
+    }
+    u.pitch=(fem?1.04:0.93)+((uHash%7)-3)*0.025;
+    u.rate=0.98+((uHash>>3)%5)*0.02;
+    u.volume=0.95;
+    ss.speak(u);
+  }catch(e){}
+}
+function sayMicToggle(inpId,btn,onAutoSend){
+  if(!sayMicOk())return;
+  if(SAY_VOICE.active){sayVoiceStop();return;}
+  try{
+    if(sayVoiceOk())window.speechSynthesis.cancel();
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const rec=new SR();
+    rec.lang="en-US"; rec.interimResults=true; rec.maxAlternatives=1; rec.continuous=false;
+    SAY_VOICE.rec=rec; SAY_VOICE.recBtn=btn||null; SAY_VOICE.active=true;
+    if(btn)btn.classList.add("live");
+    let finalTxt="";
+    rec.onresult=ev=>{
+      let txt="";
+      for(let i=ev.resultIndex;i<ev.results.length;i++){
+        txt+=ev.results[i][0].transcript;
+        if(ev.results[i].isFinal)finalTxt=txt;
+      }
+      const inp=$(inpId);
+      if(inp&&txt.trim()){
+        inp.value=txt.trim().slice(0,200);
+        inp.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+    };
+    const done=()=>{
+      const sendTxt=finalTxt.trim();
+      SAY_VOICE.rec=null;
+      if(SAY_VOICE.recBtn){SAY_VOICE.recBtn.classList.remove("live");SAY_VOICE.recBtn=null;}
+      SAY_VOICE.active=false;
+      if(sendTxt&&typeof onAutoSend==="function")onAutoSend(sendTxt);
+    };
+    rec.onerror=done; rec.onend=done;
+    rec.start();
+  }catch(e){sayVoiceStop();}
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)sayVoiceStop();});
+}
+
 function sayOpen(k,o){
   if(!P[k])return;
   const v=visit(k),q=P[k],p=pp(k),left=sayLeft(k),remote=sayRemote(k,o);v.remote=remote;
@@ -336,22 +421,48 @@ function sayOpen(k,o){
   if(left>0&&sayOn()){
     const chips=sayPrompts(k,false);
     const chipHtml=chips.length?`<div class="say-chips" aria-label="Conversation ideas">${chips.map(c=>`<button type="button" class="say-chip${c.cls?" "+c.cls:""}" data-saychip="${esc(c.t)}">${esc(c.t)}</button>`).join("")}</div>`:"";
+    const micBtn=sayMicOk()?`<button type="button" class="say-mic" data-saymic="say" aria-label="Speak line with microphone" title="Speak with mic">🎙</button>`:"";
+    const vOn=sayVoiceOn();
+    const spkBtn=sayVoiceOk()?`<button type="button" class="say-spk${vOn?" on":""}" data-sayvoice="${esc(k)}" aria-label="${vOn?"Mute character voice":"Speak character replies aloud"}" title="${vOn?"Voice on":"Voice off"}">${vOn?"🔊":"🔇"}</button>`:"";
     x+=`<label class="sayl" for="say">${remote?"On the phone with ":"Say something to "}${esc(q.n)}</label>`+
-      `<input id="say" class="sayin" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-describedby="say-note">`+
+      `<div class="say-in-row"><input id="say" class="sayin" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-describedby="say-note">${micBtn}${spkBtn}</div>`+
       chipHtml+
       `<p class="fine" id="say-note">An AI model reads what you type and replies in character — plans, dates, and tips you agree to carry into the game.</p>`;
     // Say it waits for words: a tap with nothing typed would only redraw this.
     ch.push(["Say it",()=>saySend(k),true]);
   }else x+=`<p class="cap">${esc(q.n)} has said enough for now.</p>`;
   if(imp&&imp.cta&&typeof imp.cta.run==="function"){
-    ch.push([imp.cta.label,()=>{const fn=imp.cta.run; v.lastImpact=null; HOOK.shut(); fn();}]);
+    ch.push([imp.cta.label,()=>{const fn=imp.cta.run; v.lastImpact=null; sayVoiceStop(); HOOK.shut(); fn();}]);
   }
   ch.push(["Leave it there",()=>sayBye(k)]);
   if(!v.owe)ch.push(["Back to written choices",()=>sayBack(k)]);
   modal(q.n,x,ch,0,sayPanel(k,remote));
 }
-// Typing turns Say it on; Enter sends; tapping a starter chip fills #say and enables Say it.
+// Typing turns Say it on; Enter sends; tapping a starter chip fills #say and enables Say it; mic & voice buttons work inline.
 root.addEventListener("click",e=>{
+  const mic=e.target&&e.target.closest?e.target.closest("[data-saymic]"):null;
+  if(mic){
+    e.stopPropagation();
+    const inpId=mic.getAttribute("data-saymic")||"say";
+    sayMicToggle(inpId,mic,txt=>{
+      const b=$("sheet")&&$("sheet").querySelector('[data-ch="0"]');
+      if(inpId==="say"&&b&&!b.disabled)b.click();
+    });
+    return;
+  }
+  const spk=e.target&&e.target.closest?e.target.closest("[data-sayvoice]"):null;
+  if(spk){
+    e.stopPropagation();
+    const k=spk.getAttribute("data-sayvoice");
+    const on=sayVoiceToggle();
+    spk.classList.toggle("on",on);
+    spk.textContent=on?"🔊":"🔇";
+    if(on&&k&&S&&P&&P[k]){
+      const v=visit(k),lastThem=[...v.hist].reverse().find(h=>h.r==="them");
+      if(lastThem)saySpeak(k,lastThem.t);
+    }
+    return;
+  }
   const chip=e.target&&e.target.closest?e.target.closest("[data-saychip]"):null;
   if(!chip)return;
   const inp=$("say");
@@ -509,6 +620,7 @@ function sayLand(k,t,o){
   if(gsp)impBadges.push(gsp>0?"♥ Spark up":"Spark cooled");
   for(const b of actRes.badges){impBadges.push(b); ds.push(q.n+": "+b);}
   v.lastImpact=(impBadges.length||actRes.cta)?{badges:impBadges,cta:actRes.cta}:null;
+  if(sayVoiceOn())saySpeak(k,say);
   HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(ds);
 }
 function sayFail(k,st){
@@ -523,9 +635,10 @@ function sayFail(k,st){
 // Back to the menu, the conversation goes on. Leaving after live lines spends the slot, as a chat does; leaving before
 // saying anything does not.
 function sayBack(k){
+  sayVoiceStop();
   const v=visit(k),m=talkMenu(k).map(c=>c[0]==="Leave"&&(v.n||v.owe)?["Leave",()=>sayBye(k)]:c);
   modal(P[k].n,"",m,0,{bg:v.remote?"black":S.at,who:[[k,pp(k).mood]]});
 }
-function sayBye(k){const v=visit(k);if((v.n||v.owe)&&!v.spent){v.spent=1;afterScene(1)}}
+function sayBye(k){sayVoiceStop();const v=visit(k);if((v.n||v.owe)&&!v.spent){v.spent=1;afterScene(1)}}
 
 if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,sayPrompts,said,visit,sayLeft,sayLand,sayApplyAction,aiPlans,sayRunPlan});
