@@ -179,5 +179,100 @@
     "r": "Halfway round, then the river. The quay applauds the dunk louder than the flips."
    }
   ]
+ },
+ {
+  "id": "gyr_st_kayak",
+  "at": "bridge",
+  "slot": "m",
+  "title": "River pace",
+  "scene": [
+   {
+    "bg": "bridge",
+    "light": "day",
+    "who": [
+     [
+      "petra",
+      "up"
+     ]
+    ],
+    "shot": "Petra stands on stone quay steps by the steel bridge in crisp morning light, stopwatch raised as narrow sprint kayaks slice past across green current.",
+    "say": [
+     [
+      "petra",
+      "Watch their shoulders stay level through the eddy. That is real balance."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Time the next split with Petra",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "petra": 4
+     },
+     "xp": {
+      "flow": 5,
+      "fit": 4
+     }
+    },
+    "r": "Clean cadence, zero panic. Petra nods — 'Bring that to turn one.'"
+   },
+   {
+    "t": "Jog the stone steps to warm up",
+    "tone": "bold",
+    "fx": {
+     "bk": {
+      "petra": 3
+     },
+     "xp": {
+      "fit": 6
+     },
+     "en": -5,
+     "pmood": 3
+    },
+    "r": "Three fast sets up the quay steps. Petra clocks you and smirks."
+   }
+  ]
+ },
+ {
+  "id": "gyr_st_garlic",
+  "at": "langos",
+  "slot": "e",
+  "title": "Picnic debate",
+  "scene": [
+   {
+    "bg": "langos",
+    "light": "night",
+    "who": [],
+    "shot": "String lights glowing over wooden picnic tables beside the quarry lake at dusk, visiting mechanics sketching buoy turns in garlic oil on paper plates.",
+    "cap": "Mechanics from four countries argue turn-one lines over hot lángos."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Join in and draw your late-apex line",
+    "tone": "bold",
+    "fx": {
+     "xp": {
+      "ride": 5,
+      "charm": 4
+     },
+     "pmood": 4
+    },
+    "r": "Two mechanics groan and immediately rethink their own rider's setup."
+   },
+   {
+    "t": "Sit back, listen, and enjoy hot lángos",
+    "cost": 5,
+    "tone": "cool",
+    "fx": {
+     "en": 12,
+     "pmood": 4
+    },
+    "r": "Best five bucks in Europe, plus free paddock intel from four teams."
+   }
+  ]
  }
 ]

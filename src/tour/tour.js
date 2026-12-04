@@ -204,6 +204,19 @@ function here0(){
   h.push(`<button type="button" class="alt" id="free">Free play</button>`);
   v.innerHTML=h.join("");
 }
+let TITLE3D=false;
+function title3d(on){
+  if(on===TITLE3D)return;
+  if(on){
+    if(HS&&typeof HS.preview==="function"&&!host.classList.contains("hub")&&!host.classList.contains("mk")){
+      const ok=HS.preview(true,{name:"Dustin",full:"Dustin Charrier",num:40,hull:"#00d4c8",trim:"#ff4fa3",craft:0,model:"miami",avatar:"f1"},{x:.5,y:.66,size:.76});
+      if(ok){TITLE3D=true;host.classList.add("title3d");}
+    }
+  }else{
+    TITLE3D=false;host.classList.remove("title3d");
+    if(HS&&typeof HS.preview==="function"&&!host.classList.contains("mk")&&!host.classList.contains("hub"))HS.preview(false);
+  }
+}
 // One screen at a time: the gate until the player has said they are an adult, the title screen until a season is
 // running, the story after.
 function show(){
@@ -214,6 +227,7 @@ function show(){
   if(on&&!go){go=document.createElement("button");go.type="button";go.id="begin";go.className="go";$("free").before(go)}
   if(go){go.hidden=!READY;go.textContent=S&&(S.made||S.op)?"Continue the season":"Start the season"}
   if(HOOK.title)HOOK.title();
+  title3d(on&&!live&&!HOOK.isOpen()&&!host.hidden);
 }
 // Every tap that does something is wrapped in a before and after snapshot, so what it changed can pop up (HOOK.toast).
 const snap=()=>{const o={cash:S.cash,dirty:S.dirty,en:Math.round(S.en),mood:Math.round(S.mood),heat:S.heat,fol:S.fol,pp:{}};
@@ -270,6 +284,7 @@ function resume(){
 // A new season starts on the first leg's first morning. When the packs hold an opening (ev:"open" beats), open.js (K7)
 // plays it first, creation included, and hands day one's night to the clock (HOOK.opening returns true while it has it).
 function begin(){
+  title3d(false);
   if(!S.made&&HOOK.opening&&HOOK.opening())return;
   if(!S.made){S.made=1;S.d0=snap();log("Day one of the season.");save();slotStart()}
   else slotStart();
@@ -280,7 +295,7 @@ function begin(){
 // what free play's "Back to the tour" button calls.
 const CITY=window.CITY={
   enter(){HS.city(true);host.hidden=false;render();host.scrollTop=0;},
-  leave(){host.hidden=true;HS.city(false);}
+  leave(){title3d(false);host.hidden=true;HS.city(false);}
 };
 
 // The kernel's own few styles, for its stand-in screen and dialog; K4's tour.css replaces them.

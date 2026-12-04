@@ -329,5 +329,67 @@
    "down",
    "cold"
   ]
+ },
+ "kendra": {
+  "n": "Kendra",
+  "full": "Kendra Brooks",
+  "age": 31,
+  "g": "she",
+  "rom": 0,
+  "dz": "proud",
+  "role": "marine-radio weather dispatcher and reef-marker tender between Seven Mile and East End",
+  "v": "Crisp, funny, unflappable; speaks in clean swell numbers and dry island wit; completely unimpressed by visiting yacht money.",
+  "know": [
+   "She knows every reef cut around Grand Cayman by compass bearing and the shade of blue over the ledge.",
+   "She runs the island weather check on marine radio at dawn so small fishing skiffs do not get caught by squalls.",
+   "A charter group offered her double pay to dispatch only for superyachts, and she laughed them off the dock."
+  ],
+  "cold": "Taps the radio handset against her palm, reads the wind speed flatly, and signs off.",
+  "mood": {
+   "up": "Easy laugh, radio clipped to her collar, sunglasses tilted up.",
+   "flat": "Scanning the horizon line past the reef, calm and exact.",
+   "down": "Checking barometer charts under the tent shade, rubbing her temples.",
+   "cold": "Radio voice only — clipped, polite, finished."
+  },
+  "look": "a Caymanian woman of 31, rich brown skin, dark braids gathered back with a cloth band, bright sharp eyes, athletic build",
+  "wear": {
+   "usual": "a pale aqua sun shirt with rolled sleeves, khaki utility shorts, boat shoes, a handheld marine radio clipped at the shoulder"
+  },
+  "sched": [
+   [
+    "sevenmile",
+    7,
+    15,
+    {}
+   ],
+   [
+    "eastend",
+    15,
+    19,
+    {}
+   ],
+   [
+    "gtbar",
+    19,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "deroy": 2,
+   "jody": 2,
+   "verna": 1,
+   "marlon": 1
+  },
+  "treat": [
+   "Cold coconut water with lime",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

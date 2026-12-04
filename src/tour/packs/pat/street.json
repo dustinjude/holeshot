@@ -231,5 +231,97 @@
     }
    }
   ]
+ },
+ {
+  "id": "pat_st_grill",
+  "at": "market",
+  "slot": "n",
+  "title": "Rain on the tarp",
+  "scene": [
+   {
+    "bg": "market",
+    "light": "night",
+    "who": [
+     [
+      "ploi",
+      "up"
+     ]
+    ],
+    "shot": "Ploi grins beneath a glowing tarp awning at the night market while warm rain drums overhead, waving a hot seafood skewer toward the camera.",
+    "say": [
+     [
+      "ploi",
+      "Five-minute shower! Duck under my tarp and eat before the smoke wins."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Grab a skewer and wait out the rain",
+    "cost": 6,
+    "tone": "sweet",
+    "fx": {
+     "bk": {
+      "ploi": 4
+     },
+     "en": 12,
+     "pmood": 4
+    },
+    "r": "Steam, charcoal, and warm rain drumming overhead. Best six bucks on tour."
+   },
+   {
+    "t": "Ask Ploi how the rain changes tomorrow's water",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "ploi": 3
+     },
+     "xp": {
+      "ride": 5
+     }
+    },
+    "r": "'Flattens the morning chop, then glass by eight,' she winks."
+   }
+  ]
+ },
+ {
+  "id": "pat_st_kite",
+  "at": "paddock",
+  "slot": "a",
+  "title": "Red kite",
+  "scene": [
+   {
+    "bg": "paddock",
+    "light": "day",
+    "who": [],
+    "shot": "A bright red diamond kite climbing sharp over pale Jomtien sand in bright afternoon sun, orange course buoys bobbing offshore behind.",
+    "cap": "A bright red kite pulls hard over the beach — cleaner than any wind vane."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Read the gust angle against the buoys",
+    "tone": "cool",
+    "fx": {
+     "xp": {
+      "ride": 6
+     },
+     "edge": {
+      "turn": 0.005
+     }
+    },
+    "r": "Crosswind drops ten degrees inside buoy three. Useful mental note."
+   },
+   {
+    "t": "Watch the kite climb and unwind",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 5,
+     "en": 5
+    },
+    "r": "Ten minutes watching the sky knocks race-week tension straight out."
+   }
+  ]
  }
 ]

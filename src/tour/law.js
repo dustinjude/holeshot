@@ -85,6 +85,7 @@ function respray(){
   if(!spendDirty(RK("costs").respray)){note("A respray is paid from the bag");return false}
   S.desc=null;heatAdd(RK("heat").respray);log("The river yard resprays the ski overnight.");return true;
 }
+FX.respray=()=>respray();
 
 // ---------- the patrols ----------
 // Which held cards count on a run (open calls, the Havasu review): the hav_card_ cards only on hav_r_bag, and hav_card_hose

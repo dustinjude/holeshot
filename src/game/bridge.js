@@ -176,15 +176,16 @@ window.HS={
   },
   // The creation turntable: the player's painted ski turning behind the form. r3.js draws it once g3Preview is built (R6);
   // until then the racing shows the home water with the ski in the spec's colours and the idle camera going round.
-  preview(on,spec){
+  preview(on,spec,at){
     if(!HX.on) return false;
-    if(!on){if(HX.kind==='preview'){hsQuiet(); HX.kind='';} return true;}
+    if(!on){if(HX.kind==='preview'){hsQuiet(); HX.kind='';} else document.body.classList.remove('hubing'); return true;}
     const r=spec?meCheck(spec):{ok:true,me:ME}, me=r.ok?r.me:ME;
     hxReset(); HX.kind='preview'; HX.site=PRO_HOME.sites[0]; HX.look=me;
     gmode='practice'; gar=proGarage(); sel.r=HX.me; sel.c=me.craft|0; sel.paint=-1;
     mode='idle'; paused=false; resAt=0; el.result.hidden=true; el.pause.hidden=true; el.start.hidden=true; setLive(false);
     window.CITYON=false; stage(); resize();
-    if(typeof g3Preview==='function') g3Preview(true,me);
+    if(typeof g3Preview==='function') g3Preview(true,me,at);
+    document.body.classList.add('hubing');
     return r.ok;
   },
   // The walkable 3D paddock/marina hub in story mode.
@@ -202,7 +203,14 @@ window.HS={
     return ok;
   },
   hubStick(x,y,run){if(typeof hub3Stick==='function') hub3Stick(x,y,run);},
-  hubAction(){return typeof hub3Trigger==='function'?hub3Trigger():false;},
+  hubAction(actKind){return typeof hub3Trigger==='function'?hub3Trigger(actKind):false;},
+  hubEmote(id,kind,line,badge){return typeof hub3Emote==='function'?hub3Emote(id,kind,line,badge):false;},
+  hubFollow(id){return typeof hub3Follow==='function'?hub3Follow(id):false;},
+  hubFocus(id){return typeof hub3Focus==='function'?hub3Focus(id):false;},
+  hubWalkTo(kind,id){return typeof hub3WalkTo==='function'?hub3WalkTo(kind,id):false;},
+  hubActivity(npcId,actType){return typeof hub3StartActivity==='function'?hub3StartActivity(npcId,actType):false;},
+  hubStopActivity(){return typeof hub3StopActivity==='function'?hub3StopActivity():false;},
+  hubPlans(ids){return typeof hub3SetPlans==='function'?hub3SetPlans(ids):false;},
   // the field of twelve, the player's own racer in their slot
   riders(){
     return RIDERS.map((r,i)=>{const me=i===HX.me, q=me?ME:r;
@@ -260,4 +268,3 @@ window.HS={
         key:typeof g3SkinKey==='function'&&s.sh?g3SkinKey(s,0):'',skin:s.skin||null}))};
   }
 };
-

@@ -115,7 +115,7 @@ function motoBook(g,rep){
   // The Desert Crown's table (Havasu): each rival's place and yours, from the Crown points so far (crownp reads it).
   if(rep.crownPts)x.crown=crownMap(rep.crownPts,rep.ord,my);
   wearAdd(chopOf(g,rep),me.resc||0,me.forfeit||me.skipped);
-  if(!me.forfeit&&!me.skipped){S.en=cl(S.en-Math.max(0,(ENERGY().moto||20)-EN_SLOT));xp("ride",15)}
+  if(!me.forfeit&&!me.skipped){const fitSave=lvl("fit")>=3?4:0;S.en=cl(S.en-Math.max(0,(ENERGY().moto||20)-EN_SLOT-fitSave));xp("ride",15)}
   rvMoto(rep);rvMotoDone();edgeSpent();
   if(crown){x.cm=(x.cm||0)+1;return}
   x.pm=(x.pm||0)+1;
@@ -161,7 +161,7 @@ function weekendBook(g,rep){
   x.purse=n;
   tabUp(rep);S.tab.last=p;S.tab.lastBand=band;
   rvWeekend(x);rvWeekDone();
-  // Nour's benching lasts one round after it was set (bible 3.8): the engine clears it once that round is raced.
+  // Nour's benching lasts one round after it was set (bible 3.8): snapshot for fame.js before clearing it once raced.
   x.nourBenched=flagOn("nour_benched")&&rnd()-(S.f.nour_benched.r||0)>=1?1:0;
   if(x.nourBenched)delete S.f.nour_benched;
   const M=RR().mood||{};if(M[band])S.mood=cl(S.mood+M[band]);
@@ -375,7 +375,7 @@ function nwOrdersCard(g,done){
 function nwOrdersResolve(g,x){
   if(!x||!x.nwOrder||x.nwResolved)return;
   x.nwResolved=1;
-  const beatCam=(arr(x.mahead).length||arr(x.mbehind).length?arr(x.mahead):arr(x.ahead)).includes("camille"),cleanBeat=beatCam&&!arr(x.contact).includes("camille");
+  const mHasCam=arr(x.mahead).includes("camille")||arr(x.mbehind).includes("camille"),beatCam=mHasCam?arr(x.mahead).includes("camille"):arr(x.ahead).includes("camille"),cleanBeat=beatCam&&!arr(x.contact).includes("camille");
   if(x.nwOrder==="obey"){
     if(!beatCam){
       if(P.marisa)fxDo("marisa",{t:8,b:5});
@@ -569,11 +569,11 @@ function paddockMic(g,x,phase,done){
   const m1=x.m1||{};
   if(phase==="m1"&&m1.ff)return done();
   if(phase==="post"&&x.forfeit)return done();
+  const cal=calOf(g),m1Name=motoName(g,cal.crown),m2Name=motoName(g,cal.crown+1);
   const host=P.nour&&!benched("nour")?"nour":P.sienna?"sienna":null;
   const hostWho=host?[[host,pp(host).mood]]:[];
   const town=CITY0.n||"town";
   const foes=rivalIds(),foe=arr(x.contact)[0]||(phase==="m1"?arr(x.mbehind)[0]||arr(x.mahead)[0]:arr(x.behind)[0]||arr(x.ahead)[0])||foes[0]||null;
-  const cal=calOf(g),m1Name=motoName(g,cal.crown),m2Name=motoName(g,cal.crown+1);
   const crew=["rory","mateo"].find(k=>P[k]&&S.pp[k]&&S.pp[k].met&&HOOK.inTown(k))||null;
   const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
   const close=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&P[k].ri==null&&!P[k].young)
@@ -627,8 +627,9 @@ function paddockMic(g,x,phase,done){
     }]);
   }
   ch.push(["Plug your music & drop a dockside hook",()=>{
-    const bonus=lvl("flow")>=2?400:0;
-    FX.mrep(phase==="post"?3:2);FX.fol((phase==="post"?1000:700)+bonus);
+    const bonus=lvl("flow")>=3?650:lvl("flow")>=2?400:0;
+    const mrepAdd=(phase==="post"?3:2)+(lvl("flow")>=3?1:0);
+    FX.mrep(mrepAdd);FX.fol((phase==="post"?1000:700)+bonus);
     xp("flow",phase==="post"?8:6);S.mood=cl(S.mood+4);
     S.mic={leg:g.id,kind:"music"};
     log("Your dockside hook clips straight onto everyone's feed.");
@@ -645,16 +646,20 @@ function paddockMic(g,x,phase,done){
   const pn=host?{bg:PITS,who:hostWho,cap,say:[[host,ask]],_k:host}:{bg:PITS,who:[],cap:cap+" "+ask};
   cut(phase==="m1"?"Dockside Live Mic":"Post-Race Hot Mic",[pn],ch,{src:"mic:"+phase+":"+g.id,k:host});
 }
-
 // The pits after moto 1 (between): the leaderboard, Rory's wear call, dockside live mic, then one scene: a pack beat due
 // here (ev "between"), otherwise one visitor (someone with a claim on you who is in town, or a rival you touched).
 function between(g,done){
   const x=rec(g),m1=x.m1||{},W=WEAR(),C=RN("costs",{service:[350,900]}),m1Name=motoName(g,calOf(g).crown);
   const rv=rivalIds().filter(k=>(m1.rv||{})[k]).map(k=>rName(k)+" "+(arr(m1.rdnf).includes(k)?"out":ORDN(m1.rv[k])));
   const st=[nx=>card("The pits",m1Name+": you "+(m1.out?"out":ORDN(m1.p))+(rv.length?". "+rv.join(", "):"")+".",[["Go on",nx]],"between")];
-  if(S.wear>=W.slow){const n=arr(C.service)[1]||900;
-    st.push(nx=>cut("The pits",[{bg:"@shop",who:P.rory?[["rory","down"]]:[],cap:HOOK.tok("Rory has {his:rory} head in the hull. \"Wear's showing. Fix it now, or ride it.\"","rory")}],
-      [["Fix it now · "+$$(n),()=>{FX.cash(-n);S.wear=Math.max(0,S.wear-40);nx()},S.cash<n],["Ride it as it is",nx]],{src:"wear"}))}
+  if(S.wear>=W.slow){const n=arr(C.service)[1]||900,diy=lvl("wrench")>=3;
+    st.push(nx=>{
+      const wch=[];
+      if(diy)wch.push(["Fix it yourself (Wrench 3+) · Free",()=>{S.wear=Math.max(0,S.wear-40);xp("wrench",5);log("You strip the hull yourself between motos.");nx()}]);
+      wch.push(["Fix it now · "+$$(n),()=>{FX.cash(-n);S.wear=Math.max(0,S.wear-40);nx()},S.cash<n]);
+      wch.push(["Ride it as it is",nx]);
+      cut("The pits",[{bg:"@shop",who:P.rory?[["rory","down"]]:[],cap:HOOK.tok("Rory has {his:rory} head in the hull. \"Wear's showing. Fix it now, or ride it.\"","rory")}],wch,{src:"wear"});
+    })}
   if(!m1.ff)st.push(nx=>paddockMic(g,x,"m1",nx));
   st.push(nx=>{
     const b=beatPick(Object.values(BEAT).filter(b=>b.ev==="between"&&!b.in)).sort((a,c)=>(c.pri||0)-(a.pri||0))[0];

@@ -7,26 +7,62 @@
   "scene": [
    {
     "bg": "channel",
-    "who": [["rory", "up"]],
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
     "shot": "Rory grins toward the camera beside a small white-and-red replica lighthouse, twice Rory's height, on the rocky shore by the channel, hard afternoon light.",
-    "say": [["rory", "That's the cutest thing I've ever seen. It's got a little door."]]
+    "say": [
+     [
+      "rory",
+      "That's the cutest thing I've ever seen. It's got a little door."
+     ]
+    ]
    },
    {
     "bg": "channel",
-    "who": [["rory", "up"]],
+    "who": [
+     [
+      "rory",
+      "up"
+     ]
+    ],
     "shot": "Rory points down the shoreline at a second small replica lighthouse on the rocks, palms and the stone bridge beyond, afternoon.",
     "cap": "There's another one down the shore. And another. Rory wants to see them all."
    }
   ],
   "ch": [
-   {"t": "Walk the lighthouses with Rory", "tone": "sweet", "fx": {"pmood": 3, "bk": {"rory": 2}, "en": -5}, "r": "Rory counts six before the heat wins. Rory names the fourth one after Hap."},
-   {"t": "\"It's a lighthouse in a desert.\"", "tone": "funny", "fx": {"pmood": 3}, "r": "Rory: \"Built to scale, too. Somebody measured twice.\""}
+   {
+    "t": "Walk the lighthouses with Rory",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 3,
+     "bk": {
+      "rory": 2
+     },
+     "en": -5
+    },
+    "r": "Rory counts six before the heat wins. Rory names the fourth one after Hap."
+   },
+   {
+    "t": "\"It's a lighthouse in a desert.\"",
+    "tone": "funny",
+    "fx": {
+     "pmood": 3
+    },
+    "r": "Rory: \"Built to scale, too. Somebody measured twice.\""
+   }
   ]
  },
  {
   "id": "hav_st_bridge",
   "at": "channel",
-  "slot": ["a", "e"],
+  "slot": [
+   "a",
+   "e"
+  ],
   "title": "Is it real?",
   "scene": [
    {
@@ -37,14 +73,34 @@
    }
   ],
   "ch": [
-   {"t": "Tell them the story", "tone": "honest", "fx": {"xp": {"charm": 3}, "pmood": 2}, "r": "Bought in '68. Numbered stones, rebuilt on dry land. They dug the channel after."},
-   {"t": "\"It's a very good fake.\"", "tone": "funny", "fx": {"pmood": 2}, "r": "They look so let down that you tell them the truth anyway."}
+   {
+    "t": "Tell them the story",
+    "tone": "honest",
+    "fx": {
+     "xp": {
+      "charm": 3
+     },
+     "pmood": 2
+    },
+    "r": "Bought in '68. Numbered stones, rebuilt on dry land. They dug the channel after."
+   },
+   {
+    "t": "\"It's a very good fake.\"",
+    "tone": "funny",
+    "fx": {
+     "pmood": 2
+    },
+    "r": "They look so let down that you tell them the truth anyway."
+   }
   ]
  },
  {
   "id": "hav_st_poker",
   "at": "channel",
-  "slot": ["m", "a"],
+  "slot": [
+   "m",
+   "a"
+  ],
   "title": "The poker run",
   "scene": [
    {
@@ -61,8 +117,21 @@
    }
   ],
   "ch": [
-   {"t": "Watch them go", "fx": {"pmood": 5}, "r": "The water shakes against the rocks for a full minute after they pass."},
-   {"t": "\"Fold.\"", "tone": "funny", "fx": {"pmood": 4}, "r": "He laughs, and doesn't."}
+   {
+    "t": "Watch them go",
+    "fx": {
+     "pmood": 5
+    },
+    "r": "The water shakes against the rocks for a full minute after they pass."
+   },
+   {
+    "t": "\"Fold.\"",
+    "tone": "funny",
+    "fx": {
+     "pmood": 4
+    },
+    "r": "He laughs, and doesn't."
+   }
   ]
  },
  {
@@ -79,8 +148,119 @@
    }
   ],
   "ch": [
-   {"t": "Down a bottle of water", "fx": {"en": 5}, "r": "Somebody hands you a second one without a word."},
-   {"t": "Head back out in it", "tone": "bold", "fx": {"en": -5, "xp": {"ride": 2}}, "r": "The handlebars are too hot to hold for the first lap."}
+   {
+    "t": "Down a bottle of water",
+    "fx": {
+     "en": 5
+    },
+    "r": "Somebody hands you a second one without a word."
+   },
+   {
+    "t": "Head back out in it",
+    "tone": "bold",
+    "fx": {
+     "en": -5,
+     "xp": {
+      "ride": 2
+     }
+    },
+    "r": "The handlebars are too hot to hold for the first lap."
+   }
+  ]
+ },
+ {
+  "id": "hav_st_flake",
+  "at": "coppercove",
+  "slot": [
+   "m",
+   "a"
+  ],
+  "title": "Sun Flake",
+  "scene": [
+   {
+    "bg": "coppercove",
+    "light": "day",
+    "who": [
+     [
+      "bree",
+      "up"
+     ]
+    ],
+    "shot": "Bree tilting a freshly painted metallic-flake hull panel in bright desert sun at Copper Cove, smiling proudly.",
+    "say": [
+     [
+      "bree",
+      "Look at that copper sparkle. Makes factory wraps look like cardboard."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Compliment the clear-coat and ask her trick",
+    "tone": "sweet",
+    "fx": {
+     "bk": {
+      "bree": 3
+     },
+     "xp": {
+      "wrench": 3
+     },
+     "pmood": 3
+    },
+    "r": "Bree laughs and tells you never to rush the flash time in desert air."
+   },
+   {
+    "t": "Promise her a photo if you take the trophy",
+    "tone": "bold",
+    "fx": {
+     "bk": {
+      "bree": 3
+     },
+     "fol": 350
+    },
+    "r": "'Hold you to it,' Bree calls after you."
+   }
+  ]
+ },
+ {
+  "id": "hav_st_dusk",
+  "at": "channel",
+  "slot": [
+   "e",
+   "n"
+  ],
+  "title": "Red Rock Dusk",
+  "scene": [
+   {
+    "bg": "channel",
+    "light": "night",
+    "who": [],
+    "shot": "Twilight over a desert lake channel under a stone bridge, warm water reflecting purple mesas and strings of dock lights.",
+    "cap": "Desert air cools fast. Music drifts off houseboats under the bridge."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Lean on the rail and soak in finale week",
+    "tone": "honest",
+    "fx": {
+     "en": 8,
+     "pmood": 6
+    },
+    "r": "Nine rounds across the world, all coming down to one strip of water."
+   },
+   {
+    "t": "Film the bridge lights for your followers",
+    "tone": "cool",
+    "fx": {
+     "fol": 500,
+     "xp": {
+      "charm": 3
+     }
+    },
+    "r": "Desert dusk hits different on camera."
+   }
   ]
  }
 ]

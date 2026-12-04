@@ -2021,5 +2021,136 @@
     ]
    }
   }
- ]
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "dian_leak_confront",
+    "scene": [
+     {
+      "kind": "vc",
+      "who": [
+       [
+        "dian",
+        "cold"
+       ]
+      ],
+      "say": [
+       [
+        "dian",
+        "People send me frames I never asked to see. Tell me the truth."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Dian the truth",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It is just paddock talk.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "End the call",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "dian",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "dian",
+      "Thank you for saying it plain. I need tonight to sort my head."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "dian",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "dian",
+       "Fine. Then it was a bad angle. Do not give them another one."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "dian",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "dian",
+       "I look at frames all day. You cannot crop your way out of this."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "dian",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "dian",
+      "One fast moment. Maybe. It still sits sharp in my chest."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "kind": "phone",
+    "who": [
+     [
+      "dian",
+      "cold"
+     ]
+    ],
+    "cap": "Dian closes the call without raising a voice."
+   }
+  ]
+ }
 }

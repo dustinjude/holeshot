@@ -4,7 +4,10 @@
   "title": "Perfect shells",
   "leg": "R5",
   "at": "cove",
-  "slot": ["m", "a"],
+  "slot": [
+   "m",
+   "a"
+  ],
   "scene": [
    {
     "bg": "cove",
@@ -18,8 +21,22 @@
    }
   ],
   "ch": [
-   {"t": "Pocket a few", "tone": "wild", "fx": {"flag": "olb_shells", "pmood": 3}, "r": "Into the pocket. Sardinia will never miss them."},
-   {"t": "Leave them where they are", "fx": {"flag": "olb_shells_left"}, "r": "You leave the island its shells."}
+   {
+    "t": "Pocket a few",
+    "tone": "wild",
+    "fx": {
+     "flag": "olb_shells",
+     "pmood": 3
+    },
+    "r": "Into the pocket. Sardinia will never miss them."
+   },
+   {
+    "t": "Leave them where they are",
+    "fx": {
+     "flag": "olb_shells_left"
+    },
+    "r": "You leave the island its shells."
+   }
   ]
  },
  {
@@ -27,50 +44,114 @@
   "title": "A ferry's wake",
   "leg": "R5",
   "at": "piers",
-  "slot": ["m", "a"],
+  "slot": [
+   "m",
+   "a"
+  ],
   "scene": [
    {
     "bg": "piers",
-    "who": [["efisio", "cold"]],
+    "who": [
+     [
+      "efisio",
+      "cold"
+     ]
+    ],
     "shot": "Efisio stands in his small work boat in the old harbour, glaring after a huge white ferry as its wake heaves through the rows of mussel floats.",
     "cap": "A ferry the size of a hospital goes by. Its wake rips through Efisio's floats."
    },
    {
     "bg": "piers",
-    "who": [["efisio", "cold"]],
+    "who": [
+     [
+      "efisio",
+      "cold"
+     ]
+    ],
     "shot": "Efisio in a yellow oilskin hauls a snapped mussel line out of green water, the floats tangled behind him, his jaw set.",
     "cap": "Efisio swears at it for a full minute and never repeats himself. Then he hauls."
    }
   ],
   "ch": [
-   {"t": "Jump in and help re-tie the lines", "tone": "sweet", "fx": {"bk": {"efisio": 3}, "en": -10}, "r": "Two broken lines, re-tied. Efisio says nothing. He hands you the good gloves."},
-   {"t": "Keep walking", "fx": {}}
+   {
+    "t": "Jump in and help re-tie the lines",
+    "tone": "sweet",
+    "fx": {
+     "bk": {
+      "efisio": 3
+     },
+     "en": -10
+    },
+    "r": "Two broken lines, re-tied. Efisio says nothing. He hands you the good gloves."
+   },
+   {
+    "t": "Keep walking",
+    "fx": {}
+   }
   ]
  },
  {
   "id": "olb_st_cork",
   "title": "Lunch inland",
   "leg": "R5",
-  "when": {"met": "marta"},
+  "when": {
+   "met": "marta"
+  },
   "at": "corso",
-  "slot": ["e"],
+  "slot": [
+   "e"
+  ],
   "scene": [
    {
     "bg": "corso",
-    "who": [["marta", "up"]],
+    "who": [
+     [
+      "marta",
+      "up"
+     ]
+    ],
     "shot": "Marta leans on a café table under string lights at dusk, ponytail swinging, waving a car key toward the camera with a wicked grin.",
-    "say": [["marta", "My aunt cooks for twelve. There are four of us. Tomorrow at one. You're coming."]]
+    "say": [
+     [
+      "marta",
+      "My aunt cooks for twelve. There are four of us. Tomorrow at one. You're coming."
+     ]
+    ]
    },
    {
     "bg": "corso",
-    "who": [["marta", "up"]],
+    "who": [
+     [
+      "marta",
+      "up"
+     ]
+    ],
     "shot": "Marta laughs at a café table under string lights at dusk, counting off dishes on her fingers.",
-    "say": [["marta", "Up in the cork oaks. Bring nothing. If you bring something, she's offended."]]
+    "say": [
+     [
+      "marta",
+      "Up in the cork oaks. Bring nothing. If you bring something, she's offended."
+     ]
+    ]
    }
   ],
   "ch": [
-   {"t": "\"One o'clock. I'll bring nothing.\"", "tone": "funny", "fx": {"bk": {"marta": 4}, "en": 15, "slots": 1}, "r": "Lunch in the cork oaks lasts four hours. Her aunt sends you home with half a cheese."},
-   {"t": "\"I'm riding tomorrow. Next time.\"", "fx": {}}
+   {
+    "t": "\"One o'clock. I'll bring nothing.\"",
+    "tone": "funny",
+    "fx": {
+     "bk": {
+      "marta": 4
+     },
+     "en": 15,
+     "slots": 1
+    },
+    "r": "Lunch in the cork oaks lasts four hours. Her aunt sends you home with half a cheese."
+   },
+   {
+    "t": "\"I'm riding tomorrow. Next time.\"",
+    "fx": {}
+   }
   ]
  },
  {
@@ -78,7 +159,9 @@
   "title": "Three in the morning",
   "leg": "R5",
   "at": "hotel",
-  "slot": ["n"],
+  "slot": [
+   "n"
+  ],
   "scene": [
    {
     "bg": "hotel",
@@ -88,8 +171,118 @@
    }
   ],
   "ch": [
-   {"t": "Pillow over your head. Sleep anyway.", "fx": {"en": -5}, "r": "You sleep in pieces. The wind does not."},
-   {"t": "Get up and watch the harbour", "fx": {"en": -10, "pmood": 4}, "r": "Whitecaps under the quay lamps. The ferries ride it like it's nothing."}
+   {
+    "t": "Pillow over your head. Sleep anyway.",
+    "fx": {
+     "en": -5
+    },
+    "r": "You sleep in pieces. The wind does not."
+   },
+   {
+    "t": "Get up and watch the harbour",
+    "fx": {
+     "en": -10,
+     "pmood": 4
+    },
+    "r": "Whitecaps under the quay lamps. The ferries ride it like it's nothing."
+   }
+  ]
+ },
+ {
+  "id": "olb_st_scooter",
+  "title": "Two-stroke dusk",
+  "leg": "R5",
+  "at": "corso",
+  "slot": [
+   "e"
+  ],
+  "scene": [
+   {
+    "bg": "corso",
+    "light": "night",
+    "who": [
+     [
+      "lorenzo",
+      "up"
+     ]
+    ],
+    "shot": "Lorenzo leans beside a restored cream vintage steel scooter on a lamplit granite pedestrian street at dusk, grinning toward the camera.",
+    "say": [
+     [
+      "lorenzo",
+      "Sixty-two years old and starts on the first kick. Listen to that idle!"
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Admire the engine work",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "lorenzo": 4
+     },
+     "xp": {
+      "wrench": 5
+     },
+     "pmood": 3
+    },
+    "r": "Lorenzo beams and pops the side cowl so you can see every clean bolt."
+   },
+   {
+    "t": "Challenge him to a friendly espresso race",
+    "tone": "funny",
+    "fx": {
+     "bk": {
+      "lorenzo": 3
+     },
+     "pmood": 4,
+     "en": 6
+    },
+    "r": "'Winner buys gelato!' he laughs, locking the stand."
+   }
+  ]
+ },
+ {
+  "id": "olb_st_granite",
+  "title": "Pink granite",
+  "leg": "R5",
+  "at": "cove",
+  "slot": [
+   "m"
+  ],
+  "scene": [
+   {
+    "bg": "cove",
+    "light": "day",
+    "who": [],
+    "shot": "Smooth pink Gallura granite boulders glowing in early morning sun beside crystal turquoise water, Tavolara's sheer cliff rising pale across the gulf.",
+    "cap": "Dawn turns the granite cove rose-gold. Tavolara floats like a ship."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Swim twenty slow strokes out and back",
+    "tone": "sweet",
+    "fx": {
+     "en": 10,
+     "pmood": 6,
+     "xp": {
+      "fit": 4
+     }
+    },
+    "r": "Cold salt wakes every muscle up cleaner than coffee ever could."
+   },
+   {
+    "t": "Shoot a quick dawn frame for your feed",
+    "tone": "bold",
+    "fx": {
+     "fol": 700,
+     "pmood": 3
+    },
+    "r": "Half your followers ask if the water colour is filtered. It is not."
+   }
   ]
  }
 ]

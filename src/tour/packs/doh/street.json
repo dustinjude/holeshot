@@ -250,5 +250,93 @@
     }
    }
   ]
+ },
+ {
+  "id": "doh_st_cedar",
+  "at": "yard",
+  "slot": "a",
+  "title": "Cedar curls",
+  "scene": [
+   {
+    "bg": "yard",
+    "who": [
+     [
+      "tariq",
+      "up"
+     ]
+    ],
+    "shot": "Tariq under the boatyard awning in afternoon sun, lifting a long curly cedar shaving off a dhow plank with a wooden plane, grinning.",
+    "say": [
+     [
+      "tariq",
+      "Straight grain takes a light hand. Same as steering a ski off a wall."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Try one pass with the hand plane",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "tariq": 4
+     },
+     "xp": {
+      "wrench": 5
+     },
+     "pmood": 3
+    },
+    "r": "A clean ribbon curls up. Tariq nods like you passed tech inspection."
+   },
+   {
+    "t": "Ask what the afternoon breeze is doing",
+    "tone": "cool",
+    "fx": {
+     "bk": {
+      "tariq": 2
+     },
+     "xp": {
+      "ride": 4
+     }
+    },
+    "r": "He points at the flag halyard. 'Turning ten degrees north by four.'"
+   }
+  ]
+ },
+ {
+  "id": "doh_st_lights",
+  "at": "dhows",
+  "slot": "n",
+  "title": "Glass towers",
+  "scene": [
+   {
+    "bg": "dhows",
+    "light": "night",
+    "who": [],
+    "shot": "Wooden dhows strung with warm amber bulbs in the foreground, glass towers across the bay mirrored unbroken on black calm water at night.",
+    "cap": "No wind at all. The skyline sits upside down across the black harbour."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Sit on the quay wall and breathe it in",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 6,
+     "en": 6
+    },
+    "r": "Quiet harbour, warm lamps, zero static. Round one feels real now."
+   },
+   {
+    "t": "Grab a quick photo for back home",
+    "tone": "bold",
+    "fx": {
+     "fol": 650,
+     "pmood": 3
+    },
+    "r": "Miami friends flood your comments before you even stand up."
+   }
+  ]
  }
 ]

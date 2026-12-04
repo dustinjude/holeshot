@@ -4319,5 +4319,28 @@
     }
    ]
   }
- }
+ },
+ "morning": [
+  {
+   "id": "nour_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "nour",
+       "up"
+      ]
+     ],
+     "cap": "Two espressos on the sill. Nour is reading race notes without a mic.",
+     "say": [
+      [
+       "nour",
+       "Off the record until nine. Tell me something true before I dress."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
 }

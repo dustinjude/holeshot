@@ -2131,5 +2131,136 @@
     ]
    }
   }
- ]
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "jordan_leak_confront",
+    "scene": [
+     {
+      "kind": "vc",
+      "who": [
+       [
+        "jordan",
+        "cold"
+       ]
+      ],
+      "say": [
+       [
+        "jordan",
+        "I keep people from drowning, not guessing. Tell me if the rumour is true."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Jordan the truth",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It is just paddock talk.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "End the call",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "jordan",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "jordan",
+      "Straight answer. Respect for that much. Still need some space."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "jordan",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "jordan",
+       "Okay. I buy it. Keep your word clean from here on."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "jordan",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "jordan",
+       "You sound like every rider who swore they stayed outside the flags."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "jordan",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "jordan",
+      "Adrenaline wears off fast. What you did in it stays longer."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "kind": "phone",
+    "who": [
+     [
+      "jordan",
+      "cold"
+     ]
+    ],
+    "cap": "Jordan cuts the call short. No yelling, just a closed door."
+   }
+  ]
+ }
 }

@@ -2916,5 +2916,28 @@
     ]
    ]
   }
+ ],
+ "morning": [
+  {
+   "id": "nico_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "nico",
+       "up"
+      ]
+     ],
+     "cap": "Sunlight on hotel sheets. Nico is tying trainers, watching the clock.",
+     "say": [
+      [
+       "nico",
+       "Coffee downstairs in ten. Do not tell anyone I waited for you."
+      ]
+     ]
+    }
+   ]
+  }
  ]
 }

@@ -1,0 +1,749 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Hey, {mynum}. You actually leaned into that turn today.",
+    "Good light out here. Better if someone does something reckless.",
+    "Tell me you're not playing it safe all week."
+   ],
+   "flat": [
+    "Checking the wind. Chop's building nicely.",
+    "Salt on every lens again. Worth it.",
+    "Hey. Paddock's stiff today, isn't it?"
+   ],
+   "down": [
+    "Flat water all morning. Nothing to jump off.",
+    "Battery died right on the cleanest wake of the day.",
+    "Long flight, short sleep."
+   ],
+   "cold": [
+    "Working. Give me a minute.",
+    "Not rolling right now.",
+    "Keep out of the light, yeah?"
+   ]
+  },
+  "1": {
+   "up": [
+    "There's my favorite trouble. Ready for the highlight reel?",
+    "Light's gold right now. Come jump a wake with me.",
+    "You're riding looser this week. Looks good on you."
+   ],
+   "flat": [
+    "Hey, {mynum}. Thirty minutes before the breeze turns.",
+    "Cutting clips on a dock piling again. Glamorous life.",
+    "How's the hull holding up?"
+   ],
+   "down": [
+    "Shoulder aches when the damp rolls in.",
+    "Sponsor passed on the last edit. Too raw, they said.",
+    "Sometimes I miss riding without filming it."
+   ],
+   "cold": [
+    "Short on time today.",
+    "Skip the banter for an hour.",
+    "Need quiet while I sort cards."
+   ]
+  },
+  "2": {
+   "up": [
+    "Look who found me before the crowd did.",
+    "I saved the best angle on the water for you.",
+    "You look fast even standing still."
+   ],
+   "flat": [
+    "Hey you. Pull up a crate.",
+    "Good to see a real face in this paddock.",
+    "Was just thinking about your start on Sunday."
+   ],
+   "down": [
+    "Glad it's you. Everybody else wants something today.",
+    "Collarbone's loud tonight. Sit with me a minute?",
+    "Tired of chasing views just to pay freight."
+   ],
+   "cold": [
+    "Not right now, okay?",
+    "Give me a little room.",
+    "We'll talk after the heat cools off."
+   ]
+  },
+  "3": {
+   "up": [
+    "Drop everything and come watch the light hit the channel.",
+    "Best part of any stop on this tour just walked up.",
+    "Left the camera behind this time. Just wanted you.",
+    "Tell me the truth — did you come looking for me?",
+    "Salt in your hair and a win in your eyes."
+   ],
+   "flat": [
+    "Hey. Grabbed two cold drinks before you even got here.",
+    "Sit down. Tell me what really happened out there.",
+    "You make every paddock feel smaller in the best way.",
+    "Half the tour thinks we're plotting something. Maybe we are.",
+    "Good to have you close."
+   ],
+   "down": [
+    "Come here. Don't ask if I'm okay, just stay five minutes.",
+    "Rough morning. Better already now that you're standing there.",
+    "I hate letting people see me tired. Guess you don't count."
+   ],
+   "cold": [
+    "Don't play sweet when we both know what happened.",
+    "I thought you were straight with me.",
+    "Give me space before I say something harsh."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Camera's off. Enjoy the flat water.",
+    "Still riding stiff? Good for you.",
+    "Save the charm for the sponsors."
+   ],
+   "flat": [
+    "Got footage to cut. Keep moving.",
+    "Yeah. Saw your moto.",
+    "Busy right now."
+   ],
+   "down": [
+    "Not in the mood to pretend we're fine.",
+    "Leave it alone today.",
+    "I've got enough noise in my head already."
+   ],
+   "cold": [
+    "Lens cap's on.",
+    "Talk to somebody else.",
+    "Nothing to shoot here."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "sienna_c_mend",
+   "ask": "Clear the air with Sienna",
+   "st": -1,
+   "line": "You left me hanging when it counted. Give me one honest reason to trust you.",
+   "opts": [
+    {
+     "t": "I messed up. No spin, just sorry.",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12,
+      "mem": "Owned up cleanly when things went cold"
+     },
+     "r": "Sienna studies your face for three quiet seconds, then nods once."
+    },
+    {
+     "t": "We're both stubborn. Let's call a truce.",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 8
+     },
+     "r": "A reluctant half-grin breaks through."
+    }
+   ]
+  },
+  {
+   "id": "sienna_c_air",
+   "ask": "Ask how Sienna got into freestyle",
+   "st": 0,
+   "line": "Racing teaches where the buoy sits. Freestyle teaches how the hull flies.",
+   "opts": [
+    {
+     "t": "Teach me how to read big wake without tightening up",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "xp": {
+       "ride": 5,
+       "flow": 4
+      }
+     },
+     "r": "Sienna grins and traces an arc in the air with two fingers."
+    },
+    {
+     "t": "Sounds like a fast way to crack ribs",
+     "tone": "funny",
+     "fx": {
+      "b": 4,
+      "pmood": 2
+     },
+     "r": "Sienna laughs. 'Only if you land stiff.'"
+    }
+   ]
+  },
+  {
+   "id": "sienna_c_scar",
+   "ask": "Ask about the collarbone scar",
+   "st": 1,
+   "line": "Stunt shoot, two years back. Boat cut my landing. Snapped clean; deal died.",
+   "opts": [
+    {
+     "t": "That's why you shoot your own footage now",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "know": 1
+     },
+     "r": "Sienna touches the camera strap quietly. 'Nobody calls my landing anymore.'"
+    },
+    {
+     "t": "Still getting back on the water takes real nerve",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "sp": 4
+     },
+     "r": "Sienna looks down for half a beat, caught off guard by the warmth."
+    }
+   ]
+  },
+  {
+   "id": "sienna_c_crew",
+   "ask": "Ask what Sienna wants after this tour",
+   "st": 2,
+   "line": "A rider-owned film crew. Three cameras, fast boats, zero suits cutting us.",
+   "opts": [
+    {
+     "t": "Count me in for the first shoot",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "sp": 5,
+      "know": 2
+     },
+     "r": "Sienna's whole face lights up. 'Careful. I hold people to dares.'"
+    },
+    {
+     "t": "That's going to make promoters nervous",
+     "tone": "wild",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "sp": 4
+     },
+     "r": "'Good,' Sienna says, grinning wide."
+    }
+   ]
+  },
+  {
+   "id": "sienna_c_quiet",
+   "ask": "Ask what Sienna does off camera",
+   "st": 3,
+   "line": "Empty dock at sunset, water slapping hulls. Easier when you sit beside me.",
+   "opts": [
+    {
+     "t": "Let's steal an evening like that soon",
+     "heart": true,
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "sp": 7,
+      "know": 3
+     },
+     "r": "Sienna bumps your shoulder lightly. 'Name the dock.'"
+    },
+    {
+     "t": "You don't have to perform around me",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "sp": 5
+     },
+     "r": "Sienna exhales slowly and smiles — the real one, not the camera grin."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Saw a pelican dive right across turn three. Best stunt on the course.",
+    "Water's got teeth today. Riders who stiffen up will hate lap four."
+   ],
+   "flat": [
+    "Funny how loud a paddock gets right before nobody has a line left.",
+    "You actually listen when people talk. Rare around here."
+   ],
+   "down": [
+    "Feels good to drop the bright voice for five minutes. Thanks.",
+    "Sometimes this tour feels like running uphill in soaking boots."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Keep making me laugh and I'll drop the rig in the bay.",
+    "That's going straight into the outtakes reel."
+   ],
+   "flat": [
+    "Okay, that one earned a grin.",
+    "Not bad for someone who turns left for a living."
+   ],
+   "down": [
+    "Alright, you got a smile out of me. Happy now?",
+    "Needed that more than I wanted to admit."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "Keep looking at me like that and I'll skip the schedule.",
+    "Bold move in daylight. I like it."
+   ],
+   "flat": [
+    "Doing this right here in the pits? Dangerous.",
+    "You've got good timing. I'll give you that."
+   ],
+   "down": [
+    "Easy — you're making it way too hard to stay grumpy.",
+    "Come say that again once the sun goes down."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Clean air start to flag! Got three angles of that holeshot — pure fire.",
+   "That was not polite racing. Loved every second of it."
+  ],
+  "pod": [
+   "Podium looks right on you. Take top step next time for the big shot.",
+   "Smooth through the chop — stayed loose while others froze."
+  ],
+  "pts": [
+   "Solid points, zero panic. That's how you survive nine rounds.",
+   "Not flashy, just smart. Surviving the chop is half the job."
+  ],
+  "back": [
+   "Rough pack out there. Shake it off — nobody remembers a tough heat.",
+   "Water looked ugly from the rail. We'll find speed in the replay."
+  ],
+  "dnf": [
+   "Hardware quits sometimes. You walked off intact — that's what counts.",
+   "Hate seeing a hull stop early. Let's grab food and reset."
+  ],
+  "crash": [
+   "Hey — breathe. Ribs good? Forget the ski, look at me first.",
+   "Saw that landing from the rail and my stomach dropped. Glad you're up."
+  ]
+ },
+ "beats": [
+  {
+   "id": "sienna_dark",
+   "k": "sienna",
+   "title": "Cracked Lens",
+   "leg": [
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+   ],
+   "at": "@water",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "arc": "dark",
+   "limit": "kiss",
+   "when": {
+    "b": 30,
+    "sp": 20
+   },
+   "scene": [
+    {
+     "bg": "@water",
+     "light": "night",
+     "who": [
+      [
+       "sienna",
+       "down"
+      ]
+     ],
+     "shot": "Sienna sitting alone on a wooden dock edge at dusk, holding a cracked waterproof camera housing, dark water behind.",
+     "cap": "Dusk on the dock. Sienna turns a cracked camera case in quiet hands."
+    },
+    {
+     "bg": "@water",
+     "light": "night",
+     "who": [
+      [
+       "sienna",
+       "down"
+      ]
+     ],
+     "shot": "Close view of Sienna on the dock looking out across dark ripples, collarbone taut under a dark zip top.",
+     "say": [
+      [
+       "sienna",
+       "Sponsor killed the buyout. Maybe I'm just chasing air till I break."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Sit close and tell Sienna not to quit on the crew",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 8,
+      "sp": 6,
+      "flag": "sienna_backed",
+      "mem": "Stood by them when the sponsor pulled out"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "sienna",
+         "up"
+        ]
+       ],
+       "cap": "Dock lights warm the water. Sienna sets the camera down and leans in."
+      }
+     ]
+    },
+    {
+     "t": "Put up cash for a new housing right now",
+     "cost": 200,
+     "tone": "bold",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "sp": 5,
+      "flag": "sienna_backed",
+      "mem": "Helped replace the cracked camera rig without hesitating"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sienna_gesture",
+   "k": "sienna",
+   "title": "First Light",
+   "leg": [
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "at": "@water",
+   "slot": [
+    "m",
+    "e"
+   ],
+   "arc": "gesture",
+   "limit": "night",
+   "when": {
+    "b": 45,
+    "sp": 30,
+    "flag": "sienna_backed"
+   },
+   "scene": [
+    {
+     "bg": "@water",
+     "light": "day",
+     "who": [
+      [
+       "sienna",
+       "up"
+      ]
+     ],
+     "shot": "Sienna holding up a freshly mounted action camera beside a calm morning harbour, grinning into low golden sunlight.",
+     "say": [
+      [
+       "sienna",
+       "Turned down a safe corporate edit. Kept our raw cut. We jump clean."
+      ]
+     ]
+    },
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "sienna",
+       "up"
+      ]
+     ],
+     "cap": "Early sun through blinds. Two coffees on the sill, nobody rushing."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Pull Sienna close and stay another hour",
+     "heart": true,
+     "tone": "sweet",
+     "fx": {
+      "b": 8,
+      "t": 6,
+      "sp": 10,
+      "rom": 3,
+      "flag": "sienna_allin",
+      "mem": "Shared a slow morning after deciding to jump clean together"
+     }
+    },
+    {
+     "t": "Toast the new crew with lukewarm coffee",
+     "tone": "funny",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "sp": 6,
+      "flag": "sienna_allin"
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "sienna_t_wake",
+   "text": "Offshore wind, glass water, two-foot rollers outside. Come ride?",
+   "opts": [
+    {
+     "t": "On my way down now",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "sp": 3
+     }
+    },
+    {
+     "t": "Save me the clean line",
+     "tone": "funny",
+     "fx": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sienna_t_clip",
+   "text": "Cut a twenty-second clip of your turn-two spray. Post it or vault?",
+   "opts": [
+    {
+     "t": "Post it. Let the paddock watch.",
+     "tone": "wild",
+     "fx": {
+      "fol": 500,
+      "b": 3,
+      "sp": 2
+     }
+    },
+    {
+     "t": "Keep it between us for now",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2,
+      "sp": 4
+     }
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "sienna_leak",
+    "k": "sienna",
+    "title": "Off Camera",
+    "scene": [
+     {
+      "bg": "teamhotel",
+      "light": "night",
+      "who": [
+       [
+        "sienna",
+        "cold"
+       ]
+      ],
+      "shot": "Sienna standing in a quiet hotel corridor at night, camera bag slung low, jaw set, eyes steady on the camera.",
+      "say": [
+       [
+        "sienna",
+        "Everybody in the paddock talks loud. Tell me straight what I heard."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Confess",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "Lie",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Blame the moment",
+      "fx": {
+       "b": -3
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -6,
+       "sp": -4
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "teamhotel",
+    "light": "night",
+    "who": [
+     [
+      "sienna",
+      "down"
+     ]
+    ],
+    "shot": "Sienna leaning back against a hotel corridor wall at night, exhaling slowly, hurt but listening.",
+    "cap": "Sienna nods tight-jawed. 'Hurts. Still glad you didn't spin me.'"
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "teamhotel",
+     "light": "night",
+     "who": [
+      [
+       "sienna",
+       "flat"
+      ]
+     ],
+     "shot": "Sienna watching closely in a dim hotel corridor at night, unreadable, strap tight in one hand.",
+     "cap": "'Alright,' Sienna says quietly. 'Don't make me regret buying that.'"
+    }
+   ],
+   "fail": [
+    {
+     "bg": "teamhotel",
+     "light": "night",
+     "who": [
+      [
+       "sienna",
+       "cold"
+      ]
+     ],
+     "shot": "Sienna turning away in a dim hotel corridor at night, eyes flat, shoulder set.",
+     "cap": "'I read faces through a lens all week. You're a terrible liar.'"
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "teamhotel",
+    "light": "night",
+    "who": [
+     [
+      "sienna",
+      "down"
+     ]
+    ],
+    "shot": "Sienna shaking head slowly in a hotel corridor at night, arms folded tight.",
+    "cap": "'The moment. Funny how gravity only works one way for you.'"
+   }
+  ],
+  "walk": [
+   {
+    "bg": "teamhotel",
+    "light": "night",
+    "who": [
+     [
+      "sienna",
+      "cold"
+     ]
+    ],
+    "shot": "Sienna alone in an empty hotel corridor at night, watching you leave without moving.",
+    "cap": "Sienna doesn't chase you down the hall."
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "sienna_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "sienna",
+       "up"
+      ]
+     ],
+     "cap": "Bright salt air through the open balcony. Sienna is wide awake, grinning.",
+     "say": [
+      [
+       "sienna",
+       "Water looks glass out there. Five more minutes, then we go."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "light": "night",
+   "who": [
+    [
+     "sienna",
+     "up"
+    ]
+   ],
+   "shot": "Sienna sitting at the end of a wooden lake dock at night, no camera in hand, warm smile, desert stars reflected behind.",
+   "say": [
+    [
+     "sienna",
+     "Left the cameras in the truck. Some endings are just for us."
+    ]
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "sienna_allin"
+   },
+   "x": "Three cameras, one rented van, and the best raw footage of the winter.",
+   "card": {
+    "lines": [
+     "Sienna launches the rider-owned crew before spring to half a million views.",
+     "No corporate voice. Just salt, throttle, and both of you laughing."
+    ]
+   }
+  },
+  {
+   "x": "Still chasing clean air down the coast, camera strap always ready.",
+   "card": {
+    "lines": [
+     "Sienna keeps shooting independent edits and trading clips whenever paths cross."
+    ]
+   }
+  }
+ ]
+}

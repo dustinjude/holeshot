@@ -1840,5 +1840,28 @@
     }
    ]
   }
+ ],
+ "morning": [
+  {
+   "id": "lux_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "lux",
+       "up"
+      ]
+     ],
+     "cap": "Late morning, curtains drawn. Lux is humming a hook against the pillow.",
+     "say": [
+      [
+       "lux",
+       "Nobody knows where we are for one whole hour. Keep it quiet."
+      ]
+     ]
+    }
+   ]
+  }
  ]
 }

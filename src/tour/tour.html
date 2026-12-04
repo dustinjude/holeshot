@@ -24,16 +24,39 @@
     </div>
     <label class="mk-n">Number<input id="mk-num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="done"></label>
     <p class="fine" id="mk-numh"></p>
-    <p class="mk-l" id="mk-skil">Your ski</p>
-    <div class="seg" role="group" aria-labelledby="mk-skil">
+    <p class="mk-l" id="mk-avl">Your rider</p>
+    <div class="seg two" role="group" aria-labelledby="mk-avl">
+      <button type="button" data-av="m1">Classic</button>
+      <button type="button" data-av="f1">Teal Pro</button>
+      <button type="button" data-av="m2">Crimson Pro</button>
+      <button type="button" data-av="f2">Coral Pro</button>
+    </div>
+    <p class="mk-l" id="mk-skil">Your runabout</p>
+    <div class="seg two" role="group" aria-labelledby="mk-skil">
       <button type="button" data-ski="miami">The Miami ski</button>
-      <button type="button" data-ski="50">Factory orange</button>
+      <button type="button" data-ski="apex">Apex Carbon</button>
+      <button type="button" data-ski="viper">Viper Race</button>
       <button type="button" data-ski="paint">Paint your own</button>
+    </div>
+    <div id="mk-custom" hidden>
+      <p class="mk-l" id="mk-hulll">Runabout hull</p>
+      <div class="seg" role="group" aria-labelledby="mk-hulll">
+        <button type="button" data-hull="0">Pro GP</button>
+        <button type="button" data-hull="1">Race 116</button>
+        <button type="button" data-hull="3">Offshore 105</button>
+      </div>
+      <p class="mk-l" id="mk-wrapl">Graphic wrap</p>
+      <div class="seg two" role="group" aria-labelledby="mk-wrapl">
+        <button type="button" data-wrap="slash">Slashes</button>
+        <button type="button" data-wrap="check">Checkers</button>
+        <button type="button" data-wrap="wave">Offshore Wave</button>
+        <button type="button" data-wrap="split">Stealth Split</button>
+      </div>
     </div>
     <div class="mk-cols" id="mk-cols" hidden>
       <label>Hull<input id="mk-c-hull" type="color"></label>
       <label>Trim<input id="mk-c-trim" type="color"></label>
-      <label>Slashes<input id="mk-c-slash" type="color"></label>
+      <label>Graphics<input id="mk-c-slash" type="color"></label>
       <label>Plates<input id="mk-c-plate" type="color"></label>
       <label>Gear<input id="mk-c-gear0" type="color"></label>
       <label>Gear trim<input id="mk-c-gear1" type="color"></label>
@@ -69,13 +92,24 @@
 <div class="sheet cine full" id="sheet" role="dialog" aria-modal="true" hidden></div>
 <div class="hubv" id="hubv" hidden>
   <header class="hub-top">
-    <div class="hub-at" id="hub-at"></div>
-    <button type="button" class="hub-back" id="hub-back">Back</button>
+    <div class="hub-head">
+      <div class="hub-at" id="hub-at"></div>
+      <button type="button" class="hub-comp" id="hub-comp" hidden></button>
+      <button type="button" class="hub-plan" id="hub-plan" hidden></button>
+    </div>
+    <div class="hub-nav">
+      <button type="button" class="hub-ph" id="hub-phone" data-app="" aria-label="Phone">Phone</button>
+      <button type="button" class="hub-map" id="hub-map">Marina</button>
+      <button type="button" class="hub-back" id="hub-back">Back</button>
+    </div>
   </header>
-  <footer class="hub-foot">
+  <aside class="hub-dir" id="hub-dir" hidden aria-label="Marina directory"></aside>
+  <section class="hub-dlg" id="hub-dlg" hidden aria-label="In-world conversation"></section>
+  <footer class="hub-foot" id="hub-foot">
     <div class="hub-pad" id="hub-pad" aria-label="Move"><i></i><b id="hub-knob"></b></div>
     <div class="hub-ctl">
-      <p class="hub-hint" id="hub-hint">Walk up to talk · Drag water to look · WASD / Stick</p>
+      <div class="hub-q" id="hub-q" hidden></div>
+      <p class="hub-hint" id="hub-hint">Tap deck to walk · Drag to look · Scroll to zoom · WASD / Stick</p>
       <button type="button" class="hub-act" id="hub-act" hidden></button>
     </div>
   </footer>

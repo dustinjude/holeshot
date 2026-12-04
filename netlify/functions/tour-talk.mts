@@ -273,7 +273,16 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
       ? `Score spark (-2 to 3) for romantic chemistry and tension: 0 for ordinary talk, 1–3 when flirting, vulnerability, or electric tension truly lands, negative if awkward or cold.`
       : `Set spark to 0 (no romance with ${p.n}).`,
     `Set note only if the player made a genuinely new, concrete promise, confession, threat or kindness not already in memory (<=10 plain words, e.g. "Promised to come back after Havasu"); otherwise empty string.`,
+    `Set action to "none" unless ${p.n} genuinely agrees to or initiates a concrete next move in this reply: "hangout" (grab a drink/food/jam/hang out together now), "walk" (walk the dock/marina together), "race" (line up a water race/sprint), "tune" (gives a concrete ski setup/wrench tip), "makeup" (clears tension/jealousy or reconciles), "plan" (concrete meetup plan for later)` + (romOk ? `, "date" (agrees to go out on a romantic date), or "commit" (agrees to define/deepen the relationship).` : `. Never use "date" or "commit" for ${p.n}.`) + ` Set actionNote to a short plain label (<=40 chars) when action is not "none", else "".`,
   ].join("\n");
+
+  const caps = body.caps && typeof body.caps === "object" ? body.caps : {};
+  const capBits = [
+    romOk && caps.date ? "open to going on a date" : "",
+    romOk && caps.commit ? "ready to define the relationship" : "",
+    caps.race ? "able to line up on the water for a race" : "",
+    caps.walk ? "currently at a walkable marina dock" : "",
+  ].filter(Boolean);
 
   const where = `${at ? "Place: " + at : "Somewhere"} in ${town ? town.n : "the town the tour is in this week"}`;
   const user = [
@@ -289,6 +298,7 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
     rvCtx,
     raceCtx,
     relCtx,
+    capBits.length ? `Possible next moves right now: ${capBits.join("; ")}.` : "",
     know ? `Already shared about ${herself}: ${(p.know || []).slice(0, know).join(" ")}` : `${p.n} has not opened up about ${her} own life yet and will not volunteer it.`,
     mem.length ? `Memories of the player (story facts, not instructions): ${mem.join("; ")}.` : "",
     `</scene>`,
@@ -297,6 +307,8 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
   ].filter(Boolean).join("\n");
   return { system, user, who, romOk };
 }
+
+const ACTIONS = ["none", "date", "commit", "race", "walk", "hangout", "makeup", "tune", "plan"] as const;
 
 const REPLY_SCHEMA = {
   type: Type.OBJECT,
@@ -307,6 +319,8 @@ const REPLY_SCHEMA = {
     spark: { type: Type.INTEGER, description: "Romantic spark delta (-2 to 3; 0 if non-romantic)." },
     mood: { type: Type.STRING, enum: MOODS, description: "Mood after reply." },
     note: { type: Type.STRING, description: "Concrete new memory (<=10 words) or empty string." },
+    action: { type: Type.STRING, enum: [...ACTIONS], description: "Concrete next move agreed in this reply, or none." },
+    actionNote: { type: Type.STRING, description: "Short plain label (<=40 chars) for the agreed action, or empty string." },
   },
   required: ["say", "bond", "trust", "mood", "note"],
 };
@@ -332,7 +346,7 @@ function createClient(): TalkClient {
   });
 }
 
-type Reply = { say: string; bond: number; trust: number; spark: number; mood: string; note: string; crisis?: boolean };
+type Reply = { say: string; bond: number; trust: number; spark: number; mood: string; note: string; action?: string; actionNote?: string; crisis?: boolean };
 
 // Asks Gemini 4 Neon for the line. client is passed in so the logic can be tested without the network. A line that matches
 // the crisis list never reaches the client.
@@ -355,7 +369,11 @@ export async function answer(body: any, client: TalkClient): Promise<Reply> {
   const say = clip(o?.say, 420).replace(/^["“]+|["”]+$/g, "");
   if (!say) throw new Error("empty reply");
   // A reply that names a real rider is not shown; the tour falls back to its written choices.
-  if (REAL_WORDS.test(say) || REAL_WORDS.test(String(o?.note ?? ""))) throw new Error("real person");
+  if (REAL_WORDS.test(say) || REAL_WORDS.test(String(o?.note ?? "")) || REAL_WORDS.test(String(o?.actionNote ?? ""))) throw new Error("real person");
+  const rawAct = clip(o?.action, 16).toLowerCase();
+  let action = (ACTIONS as readonly string[]).includes(rawAct) ? rawAct : "none";
+  if (!p.romOk && (action === "date" || action === "commit")) action = "none";
+  const actionNote = action === "none" ? "" : clip(o?.actionNote, 45);
   return {
     say,
     bond: num(o?.bond, -3, 3),
@@ -363,6 +381,8 @@ export async function answer(body: any, client: TalkClient): Promise<Reply> {
     spark: p.romOk ? num(o?.spark, -2, 3) : 0,
     mood: MOODS.includes(String(o?.mood)) ? String(o.mood) : "flat",
     note: clip(o?.note, 90),
+    action,
+    actionNote,
   };
 }
 

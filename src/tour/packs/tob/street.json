@@ -260,5 +260,97 @@
     "r": "From the lake, she says, this morning. She says it like a dare."
    }
   ]
+ },
+ {
+  "id": "tob_st_ferry",
+  "at": "shore",
+  "slot": "m",
+  "title": "The wooden ferry",
+  "scene": [
+   {
+    "bg": "shore",
+    "light": "day",
+    "who": [
+     [
+      "surya",
+      "up"
+     ]
+    ],
+    "shot": "Surya leans out beside a painted double-deck wooden ferry at the old pier in morning mist, wiping a brass wrench and grinning toward the camera.",
+    "say": [
+     [
+      "surya",
+      "Forty years of Samosir crossings and she still purrs better than new."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Peek down into the wooden engine room",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "surya": 4
+     },
+     "xp": {
+      "wrench": 6
+     },
+     "pmood": 3
+    },
+    "r": "Hand-machined brass fittings gleaming in warm oil. Pure craftsmanship."
+   },
+   {
+    "t": "Share morning black coffee on the pier",
+    "tone": "sweet",
+    "fx": {
+     "bk": {
+      "surya": 3
+     },
+     "en": 8,
+     "pmood": 4
+    },
+    "r": "Mist lifts off the pine cliffs while the ferry bell rings for boarding."
+   }
+  ]
+ },
+ {
+  "id": "tob_st_pine",
+  "at": "terraces",
+  "slot": "a",
+  "title": "Highland breeze",
+  "scene": [
+   {
+    "bg": "terraces",
+    "light": "day",
+    "who": [],
+    "shot": "Steep green rice terraces and pine ridges overlooking vast blue Lake Toba in bright afternoon sun, white wind lines streaking far below.",
+    "cap": "Warm pine air up on the ridge. Down below, white wind lines cross the lake."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Track the afternoon wind pattern from above",
+    "tone": "cool",
+    "fx": {
+     "xp": {
+      "ride": 6
+     },
+     "edge": {
+      "turn": 0.005
+     }
+    },
+    "r": "From up here you can see the exact lee pocket along the east buoys."
+   },
+   {
+    "t": "Sit under the pines and clear your lungs",
+    "tone": "sweet",
+    "fx": {
+     "en": 10,
+     "pmood": 6
+    },
+    "r": "Nine hundred metres up and quiet as a cathedral. Pure reset."
+   }
+  ]
  }
 ]

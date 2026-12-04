@@ -2075,5 +2075,28 @@
     }
    ]
   }
+ ],
+ "morning": [
+  {
+   "id": "quinn_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "quinn",
+       "up"
+      ]
+     ],
+     "cap": "Morning light across the floor. Quinn left the camera shut in its case.",
+     "say": [
+      [
+       "quinn",
+       "Not rolling. Not taking notes. Just stay another ten minutes."
+      ]
+     ]
+    }
+   ]
+  }
  ]
 }

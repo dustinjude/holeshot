@@ -219,5 +219,97 @@
     "r": "Four minutes. The best four minutes of the week, maybe."
    }
   ]
+ },
+ {
+  "id": "cay_st_radio",
+  "title": "Dawn check",
+  "leg": "R3",
+  "at": "sevenmile",
+  "slot": "m",
+  "scene": [
+   {
+    "bg": "sevenmile",
+    "light": "day",
+    "who": [
+     [
+      "kendra",
+      "up"
+     ]
+    ],
+    "shot": "Kendra stands beneath casuarinas on Seven Mile Beach in early golden light, holding a marine radio handset and nodding toward the calm aqua water.",
+    "say": [
+     [
+      "kendra",
+      "Ten knots east, three-foot swell off East End. Ready for the long lap?"
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Log the East End swell numbers with Kendra",
+    "tone": "honest",
+    "fx": {
+     "bk": {
+      "kendra": 4
+     },
+     "xp": {
+      "ride": 5
+     },
+     "edge": {
+      "turn": 0.005
+     }
+    },
+    "r": "She marks two clean cuts on your wrist band with a black pen."
+   },
+   {
+    "t": "Share morning coffee under the trees",
+    "tone": "sweet",
+    "fx": {
+     "bk": {
+      "kendra": 3
+     },
+     "en": 6,
+     "pmood": 4
+    },
+    "r": "Quiet morning breeze and sharp island jokes before the beach fills."
+   }
+  ]
+ },
+ {
+  "id": "cay_st_ray",
+  "title": "Shadow on sand",
+  "leg": "R3",
+  "at": "sound",
+  "slot": "a",
+  "scene": [
+   {
+    "bg": "sound",
+    "light": "day",
+    "who": [],
+    "shot": "A large southern stingray gliding silently over pale white sand in impossibly clear shallow turquoise water in North Sound under noon sun.",
+    "cap": "A wide dark wing glides right past your boots in knee-deep clear water."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Stand completely still and watch it pass",
+    "tone": "sweet",
+    "fx": {
+     "pmood": 6,
+     "en": 4
+    },
+    "r": "Effortless glide without a single ripple. Makes every engine feel loud."
+   },
+   {
+    "t": "Film a quiet ten-second clip from the gunwale",
+    "tone": "bold",
+    "fx": {
+     "fol": 700,
+     "pmood": 3
+    },
+    "r": "Cleanest turquoise frame of the whole season — views climb fast."
+   }
+  ]
  }
 ]

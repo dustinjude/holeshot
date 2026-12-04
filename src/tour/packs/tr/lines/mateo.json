@@ -1,0 +1,759 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Good morning, {mynum}. Your bow looks cleaner than half the grid.",
+    "Fresh resin cures fast in this heat. Good day to build.",
+    "Crack a sponson, bring it here before you tape over it."
+   ],
+   "flat": [
+    "Hey. Checking seams before tech opens.",
+    "Keep an eye on your intake bolts after rough water.",
+    "Quiet morning in the tents."
+   ],
+   "down": [
+    "Three cracked hulls since sunrise. Nobody lifts on chop.",
+    "Dust in my coffee again.",
+    "Long night under the work lamps."
+   ],
+   "cold": [
+    "Hands are full of epoxy. Later.",
+    "Stand clear of the sander.",
+    "Not right now."
+   ]
+  },
+  "1": {
+   "up": [
+    "There's a rider who actually checks the bottom of the hull.",
+    "Coffee's fresh on the toolbox if you want a cup.",
+    "Rory says you're riding smoother. I can tell by the wear marks."
+   ],
+   "flat": [
+    "Hey, {mynum}. Need a quick look at your trim plates?",
+    "Half this paddock runs on duct tape and prayers.",
+    "Good seeing a steady face around here."
+   ],
+   "down": [
+    "Hands are stiff today. Too many hours sanding carbon.",
+    "Freight lost my best vacuum pump between stops.",
+    "Sometimes I miss having one shop door with a real lock."
+   ],
+   "cold": [
+    "Give me twenty minutes to finish this layup.",
+    "Short on patience today.",
+    "Talk after tech."
+   ]
+  },
+  "2": {
+   "up": [
+    "Always got a spare stool by the bench for you.",
+    "You bring good weather into this tent, {mynum}.",
+    "Saved a clean carbon patch in case you get brave in turn one."
+   ],
+   "flat": [
+    "Pull up a crate. Tell me how the water felt.",
+    "Good to see you. Haven't talked to anyone sane since noon.",
+    "Your hull is dialed. Rest of it is on you."
+   ],
+   "down": [
+    "Glad you stopped by. Needed a quiet minute away from broken skis.",
+    "Eyes burn from shop lights. Walk with me for a breath?",
+    "Everyone calls at midnight when it breaks. Never when it holds."
+   ],
+   "cold": [
+    "Let's not pretend nothing happened.",
+    "Give me a day to cool off.",
+    "I'm working."
+   ]
+  },
+  "3": {
+   "up": [
+    "Put the tools down the second I saw you walking up.",
+    "Best sound in any paddock is your footsteps outside the tent.",
+    "You look sharp today. Almost forgot how tired I am.",
+    "Grab your jacket — I'm closing the bench early for you.",
+    "Nine stops and you're still the only person I look for first."
+   ],
+   "flat": [
+    "Hey you. Coffee's hot, bench is clear.",
+    "Tell me the real version of your day, not the podium one.",
+    "Feels like home wherever we unpack the cases now.",
+    "Your hull is solid. Sit down before you run yourself ragged.",
+    "Always easier to breathe when you're around."
+   ],
+   "down": [
+    "Don't fix it. Just sit beside me while the sun drops.",
+    "Long week, heavy hands. You showing up helps more than you know.",
+    "I get quiet when I'm beat. Still want you here."
+   ],
+   "cold": [
+    "I don't do half-truths, and you knew that.",
+    "Trust is like carbon weave — paint doesn't hide a split.",
+    "Step back until you're ready to shoot straight."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Hull looks intact. Good luck out there.",
+    "Shop queue is full through Sunday.",
+    "Plenty of other tents in the paddock."
+   ],
+   "flat": [
+    "Parts are on the bench. Leave the invoice on the clip.",
+    "Busy curing resin.",
+    "Yeah."
+   ],
+   "down": [
+    "Long week. Keep it short.",
+    "Not looking to rehash it today.",
+    "Let me finish this patch in peace."
+   ],
+   "cold": [
+    "We're done talking.",
+    "Take the ski somewhere else.",
+    "Close the tent flap on your way out."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "mateo_c_mend",
+   "ask": "Make things right with Mateo",
+   "st": -1,
+   "line": "I patch broken hulls all week. Don't make me guess if you're straight.",
+   "opts": [
+    {
+     "t": "You're right. I owe you the straight truth.",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12,
+      "mem": "Spoke honestly to rebuild broken trust"
+     },
+     "r": "Mateo sets the sanding block down and meets your eyes. 'Fair enough.'"
+    },
+    {
+     "t": "I'm here because you matter to me.",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "The tightness around Mateo's shoulders eases slightly."
+    }
+   ]
+  },
+  {
+   "id": "mateo_c_hull",
+   "ask": "Ask how Mateo reads a hull by hand",
+   "st": 0,
+   "line": "Paint lies. Run your palm along the chine and feel every hard landing.",
+   "opts": [
+    {
+     "t": "Show me what to check before race morning",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "wrench": 6
+      }
+     },
+     "r": "Mateo guides your hand along a hairline seam — pure paddock gold."
+    },
+    {
+     "t": "So you know every secret in this paddock",
+     "tone": "funny",
+     "fx": {
+      "b": 4,
+      "pmood": 2
+     },
+     "r": "'More than I ask for,' Mateo says deadpan."
+    }
+   ]
+  },
+  {
+   "id": "mateo_c_yard",
+   "ask": "Ask why Mateo left the boatyard",
+   "st": 1,
+   "line": "Built yacht hulls for owners who hated salt. Out here the work matters.",
+   "opts": [
+    {
+     "t": "Privateers wouldn't make half these grids without you",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "sp": 4,
+      "know": 1
+     },
+     "r": "Mateo hides a quiet smile behind a coffee mug."
+    },
+    {
+     "t": "Living out of two flight cases takes grit",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 6,
+      "know": 1
+     },
+     "r": "'Light bags, clear head,' Mateo answers."
+    }
+   ]
+  },
+  {
+   "id": "mateo_c_sabotage",
+   "ask": "Ask what Mateo spots around the tents at night",
+   "st": 2,
+   "line": "Chop leaves jagged cracks. Tools leave clean marks. I spot both fast.",
+   "opts": [
+    {
+     "t": "Good to know you've got eyes on the lane",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "sp": 4,
+      "know": 2
+     },
+     "r": "Mateo taps the notebook in the shirt pocket. 'Always.'"
+    },
+    {
+     "t": "Teach me how to spot tampering myself",
+     "tone": "cool",
+     "fx": {
+      "b": 4,
+      "t": 5,
+      "xp": {
+       "wrench": 5
+      }
+     },
+     "r": "Mateo walks you through three quick checks around the pump shoe."
+    }
+   ]
+  },
+  {
+   "id": "mateo_c_future",
+   "ask": "Ask if Mateo wants a permanent shop again",
+   "st": 3,
+   "line": "Small harbor shop, open doors, sea breeze. Lately I don't want it alone.",
+   "opts": [
+    {
+     "t": "Leave room for a race trailer in the driveway",
+     "heart": true,
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "sp": 8,
+      "know": 3
+     },
+     "r": "Mateo smiles slow and warm. 'Already measured the gate.'"
+    },
+    {
+     "t": "Wherever you build it, I'm bringing my hull there",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "sp": 5
+     },
+     "r": "Mateo nods, eyes steady and soft."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good epoxy cure, good breeze, clean water — simple days win.",
+    "Rory and I argued an hour over two millimetres of ride plate."
+   ],
+   "flat": [
+    "Most riders talk too fast and wrench too late. Not you.",
+    "Quiet company beats loud crowds every day of the week."
+   ],
+   "down": [
+    "Thanks for letting me sit in silence a minute. Means a lot.",
+    "Long stretches between stops catch up to your hands."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Keep talking like that and I'm charging double for sandpaper.",
+    "Dry. I respect it."
+   ],
+   "flat": [
+    "Got a quiet laugh out of me. Don't let it go to your head.",
+    "Alright, that wasn't bad."
+   ],
+   "down": [
+    "Almost smiled. Give it another minute.",
+    "Good timing. Needed the air cleared."
+   ]
+  },
+  "flirt": {
+   "up": [
+    "You're distracting me while I measure resin. Careful.",
+    "Say that again when I don't have gloves on."
+   ],
+   "flat": [
+    "Smooth. Practice that in the mirror or just on me?",
+    "You know exactly what that smile does, don't you?"
+   ],
+   "down": [
+    "Not fair pulling that look when I'm tired.",
+    "Stay a little closer and see what happens."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Clean win. Hull tracked on rails — you earned every inch.",
+   "Watched from the fence. Not a single wasted move."
+  ],
+  "pod": [
+   "Strong podium. Bring the ski by later and I'll check seams free.",
+   "Solid pace all moto. That's how titles are built."
+  ],
+  "pts": [
+   "Good points in tough water. Hull's whole and you keep pushing.",
+   "Steady ride. Nothing flashy, nothing broken."
+  ],
+  "back": [
+   "Tough heat. Don't chew on it — we'll tune the bottom for bite.",
+   "Everyone eats bad chop once a season. Shake it off."
+  ],
+  "dnf": [
+   "Bring the ski straight to my tent. We'll build it back stronger.",
+   "Mechanicals hit the best builds. You kept your head."
+  ],
+  "crash": [
+   "Forget fiberglass — sit down and let me check your hands first.",
+   "Hulls can be patched overnight. You only get one body."
+  ]
+ },
+ "beats": [
+  {
+   "id": "mateo_dark",
+   "k": "mateo",
+   "title": "Two in the Morning",
+   "leg": [
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+   ],
+   "at": "@pits",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "arc": "dark",
+   "limit": "kiss",
+   "when": {
+    "b": 30,
+    "sp": 20
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "light": "night",
+     "who": [
+      [
+       "mateo",
+       "down"
+      ]
+     ],
+     "shot": "Mateo working alone under a single hanging work lamp in a quiet paddock tent at night, carbon cloth spread across a bench.",
+     "cap": "Every tent is dark except Mateo's work lamp over a split race hull."
+    },
+    {
+     "bg": "@pits",
+     "light": "night",
+     "who": [
+      [
+       "mateo",
+       "down"
+      ]
+     ],
+     "shot": "Close view of Mateo rubbing tired eyes beside a resin pot at night, sleeves rolled, shoulders heavy.",
+     "say": [
+      [
+       "mateo",
+       "I patch everyone else's season while my own shop sits waiting."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Help finish the layup and tell Mateo you're not leaving",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 8,
+      "sp": 7,
+      "xp": {
+       "wrench": 5
+      },
+      "flag": "mateo_stayed",
+      "mem": "Stayed up late helping finish a carbon repair together"
+     },
+     "then": [
+      {
+       "kind": "kiss",
+       "who": [
+        [
+         "mateo",
+         "up"
+        ]
+       ],
+       "cap": "Gloves off, lamp humming low. Mateo catches your wrist and leans in."
+      }
+     ]
+    },
+    {
+     "t": "Bring hot food and make Mateo take a break",
+     "tone": "sweet",
+     "fx": {
+      "b": 7,
+      "t": 7,
+      "sp": 5,
+      "flag": "mateo_stayed",
+      "mem": "Made them stop working at midnight and eat"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mateo_gesture",
+   "k": "mateo",
+   "title": "Carbon Plate",
+   "leg": [
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R9"
+   ],
+   "at": "@pits",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "arc": "gesture",
+   "limit": "night",
+   "when": {
+    "b": 45,
+    "sp": 30,
+    "flag": "mateo_stayed"
+   },
+   "scene": [
+    {
+     "bg": "@pits",
+     "light": "day",
+     "who": [
+      [
+       "mateo",
+       "up"
+      ]
+     ],
+     "shot": "Mateo holding a hand-laid black carbon ride plate in morning sunlight beside a race tent, quiet proud smile.",
+     "say": [
+      [
+       "mateo",
+       "Laid a custom plate for your hull. And I inquired on a harbor shop."
+      ]
+     ]
+    },
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "mateo",
+       "up"
+      ]
+     ],
+     "cap": "Quiet hotel morning. Dark coffee, bright sun, steady hands on yours."
+    }
+   ],
+   "ch": [
+    {
+     "t": "Tell Mateo you want something real after Havasu",
+     "heart": true,
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 7,
+      "sp": 10,
+      "rom": 3,
+      "edge": {
+       "turn": 0.008
+      },
+      "flag": "mateo_allin",
+      "mem": "Shared a quiet morning and talked about building a life after Havasu"
+     }
+    },
+    {
+     "t": "Promise to test that ride plate at full throttle",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "sp": 6,
+      "edge": {
+       "turn": 0.008
+      },
+      "flag": "mateo_allin"
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "mateo_t_seam",
+   "text": "Spotted a stress line on your starboard sponson. Drop by — ten-minute fix.",
+   "opts": [
+    {
+     "t": "You catch everything. Thanks, Mateo.",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 3,
+      "wear": -8
+     }
+    },
+    {
+     "t": "I owe you dark roast all week",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "sp": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "mateo_t_dinner",
+   "text": "Closed the bench early. Quiet noodle spot two blocks over if hungry.",
+   "opts": [
+    {
+     "t": "Save me a seat",
+     "tone": "honest",
+     "fx": {
+      "b": 3,
+      "sp": 3
+     }
+    },
+    {
+     "t": "Be right there",
+     "tone": "sweet",
+     "fx": {
+      "b": 2,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "mateo_leak",
+    "k": "mateo",
+    "title": "Hairline Crack",
+    "scene": [
+     {
+      "bg": "teamhotel",
+      "light": "night",
+      "who": [
+       [
+        "mateo",
+        "cold"
+       ]
+      ],
+      "shot": "Mateo seated at a quiet hotel lobby table at night, hands folded still, eyes calm and steady on the camera.",
+      "say": [
+       [
+        "mateo",
+        "Heard your name with someone else. Tell me straight where we stand."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Confess",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "Lie",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "Blame the moment",
+      "fx": {
+       "b": -3
+      }
+     },
+     {
+      "t": "Walk out",
+      "fx": {
+       "b": -6,
+       "sp": -4
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "bg": "teamhotel",
+    "light": "night",
+    "who": [
+     [
+      "mateo",
+      "down"
+     ]
+    ],
+    "shot": "Mateo looking down at folded hands at a dim hotel table at night, quiet and steady.",
+    "cap": "Mateo exhales. 'Glad you respected me enough to say it straight.'"
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "bg": "teamhotel",
+     "light": "night",
+     "who": [
+      [
+       "mateo",
+       "flat"
+      ]
+     ],
+     "shot": "Mateo studying you quietly across a hotel lobby table at night, face calm and unreadable.",
+     "cap": "'Alright,' Mateo says softly. 'I'll believe you once.'"
+    }
+   ],
+   "fail": [
+    {
+     "bg": "teamhotel",
+     "light": "night",
+     "who": [
+      [
+       "mateo",
+       "cold"
+      ]
+     ],
+     "shot": "Mateo standing up slowly from a hotel lobby table at night, expression closed.",
+     "cap": "'I spot hairline cracks for a living. Don't insult both of us.'"
+    }
+   ]
+  },
+  "blame": [
+   {
+    "bg": "teamhotel",
+    "light": "night",
+    "who": [
+     [
+      "mateo",
+      "down"
+     ]
+    ],
+    "shot": "Mateo shaking head quietly at a hotel table at night, eyes tired.",
+    "cap": "'Moments don't make choices. People do.'"
+   }
+  ],
+  "walk": [
+   {
+    "bg": "teamhotel",
+    "light": "night",
+    "who": [
+     [
+      "mateo",
+      "cold"
+     ]
+    ],
+    "shot": "Mateo sitting alone at a dim hotel table at night, watching the empty doorway.",
+    "cap": "Mateo stays seated and lets the quiet settle."
+   }
+  ]
+ },
+ "morning": [
+  {
+   "id": "mateo_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "mateo",
+       "up"
+      ]
+     ],
+     "cap": "Dawn light through thin curtains. Mateo is sketching a chine on a napkin.",
+     "say": [
+      [
+       "mateo",
+       "Sorry. Woke up with an idea for your trim. Stay right there."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "dock": [
+  {
+   "bg": "hav:enddock",
+   "light": "night",
+   "who": [
+    [
+     "mateo",
+     "up"
+    ]
+   ],
+   "shot": "Mateo standing at the end of a wooden lake dock at night, sleeves rolled, calm warm smile, still water behind.",
+   "say": [
+    [
+     "mateo",
+     "Every case is packed except one. Which coast are we unpacking it on?"
+    ]
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "when": {
+    "flag": "mateo_allin"
+   },
+   "x": "A harbor carbon shop with open doors, fresh resin, and room for two hulls.",
+   "card": {
+    "lines": [
+     "Mateo opens the harbor shop by spring with a rack built for your ski.",
+     "No more flight cases. Just salt air, steady hands, and coffee at dawn."
+    ]
+   }
+  },
+  {
+   "x": "Still keeping half the privateer grid afloat from two flight cases.",
+   "card": {
+    "lines": [
+     "Mateo stays on the circuit with a standing discount for your hull."
+    ]
+   }
+  }
+ ]
+}

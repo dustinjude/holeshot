@@ -1341,5 +1341,237 @@
    "lux": 1,
    "boyd": 1
   }
+ },
+ "sienna": {
+  "n": "Sienna",
+  "full": "Sienna Cole",
+  "age": 28,
+  "rom": 1,
+  "cast": {
+   "design": "w",
+   "both": true
+  },
+  "role": "Travelling freestyle stunt rider and action-cam shooter who follows the circuit filming viral water clips and daring racers to ride looser",
+  "v": "Fast, bright, fearless, half-teasing and half-sincere. Talks in motion, angles and water feel. Calls good riding clean air and stiff riding tax-season posture. Flirts straight ahead without hiding behind irony; goes unusually quiet when talking about the crash that ended a factory stunt deal.",
+  "know": [
+   "Sienna lost a factory freestyle deal two years ago after landing flat off a boat wake and snapping a collarbone before a sponsor shoot.",
+   "Every viral clip pays the freight for the next stop on tour; there is no savings account behind the grins.",
+   "Secretly wants to build an independent riders-owned water media crew so athletes stop giving away their best footage for free."
+  ],
+  "cold": "Turns the camera lens away, packs the rig without looking up, and gives one-word answers.",
+  "mood": {
+   "up": "Grinning wide, camera strap slung across one shoulder, daring you before you finish saying hello.",
+   "flat": "Checking light on the water, wiping salt off a lens with a shirt hem.",
+   "down": "Quiet, rubbing the left collarbone, watching other riders take clean landings.",
+   "cold": "Lens cap snapped shut, polite nod, already walking down the dock."
+  },
+  "style": "volatile",
+  "dz": "thrill",
+  "tones": {
+   "love": [
+    "bold",
+    "wild"
+   ],
+   "hate": [
+    "cool"
+   ]
+  },
+  "sp0": 8,
+  "tour": true,
+  "look": {
+   "w": "athletic and sun-bronzed, wavy chestnut hair bleached at the tips and tied half up, amber eyes, a scatter of freckles, a thin pale scar near the left collarbone, an easy wide grin",
+   "m": "lean and sun-bronzed, messy sun-streaked brown hair, amber eyes, light stubble, a thin pale scar near the left collarbone, an easy wide grin"
+  },
+  "wear": {
+   "usual": "a cropped charcoal rash-guard zip top over board shorts, worn canvas slip-ons, a compact waterproof action camera clipped to a chest strap, woven cord bracelets"
+  },
+  "sched": [
+   [
+    "@water",
+    7,
+    12,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ],
+   [
+    "@pits",
+    12,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ],
+   [
+    "@bar",
+    18,
+    25,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ],
+   [
+    "mia:dock",
+    8,
+    17,
+    {
+     "leg": "home"
+    }
+   ],
+   [
+    "mia:floodgate",
+    18,
+    25,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "quinn": 2,
+   "nour": 2,
+   "nico": 1,
+   "rory": 1,
+   "lux": 1
+  },
+  "treat": [
+   "an iced mango smoothie",
+   5
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
+ },
+ "mateo": {
+  "n": "Mateo",
+  "full": "Mateo Cruz",
+  "age": 33,
+  "rom": 1,
+  "cast": {
+   "design": "m",
+   "both": true
+  },
+  "role": "Travelling carbon-hull fabricator and fiberglass repair specialist who keeps half the privateer paddock afloat between motos",
+  "v": "Calm, dry, unhurried, with quiet warmth once you earn it. Speaks like someone who trusts hands more than speeches. Notices hairline cracks in hulls and people before anyone else does. Dry jokes delivered completely deadpan; tender when nobody else is watching.",
+  "know": [
+   "Mateo apprenticed at a racing boatyard in San Diego before quitting to run a mobile carbon-repair rig out of two flight cases.",
+   "Once patched a competitor's cracked sponson at two in the morning before a title race and never sent an invoice.",
+   "Keeps a notebook of every hull modification on tour and can spot a tampered intake grate from ten feet away."
+  ],
+  "cold": "Sets down the sanding block, says the queue is full this week, and goes back to the resin.",
+  "mood": {
+   "up": "A rare slow grin, resin dust on one sleeve, sliding a cold drink across the bench.",
+   "flat": "Focused and steady, running fingertips along a carbon seam.",
+   "down": "Rubbing tired eyes under a work lamp, quiet about the long hours.",
+   "cold": "Flat voice, clipboard up, strictly parts and labour."
+  },
+  "style": "secure",
+  "dz": "proud",
+  "tones": {
+   "love": [
+    "honest",
+    "sweet"
+   ],
+   "hate": [
+    "wild"
+   ]
+  },
+  "sp0": 6,
+  "tour": true,
+  "look": {
+   "m": "broad-shouldered and steady, warm tan skin, short dark wavy hair, neat dark beard, calm brown eyes, strong calloused hands dusted faintly with white sanding powder",
+   "w": "strong-shouldered and steady, warm tan skin, dark wavy hair pulled into a low bun with a wooden pin, calm brown eyes, strong calloused hands dusted faintly with white sanding powder"
+  },
+  "wear": {
+   "usual": "a faded olive work shirt with rolled sleeves over a plain white tee, heavy dark utility trousers, scuffed leather work boots, safety glasses pushed up on the forehead"
+  },
+  "sched": [
+   [
+    "@pits",
+    7,
+    18,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ],
+   [
+    "@eat",
+    18,
+    22,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ],
+   [
+    "teamhotel",
+    22,
+    26,
+    {
+     "leg": [
+      "road",
+      "R8"
+     ]
+    }
+   ],
+   [
+    "mia:bay7",
+    10,
+    18,
+    {
+     "leg": "home"
+    }
+   ],
+   [
+    "mia:window",
+    7,
+    10,
+    {
+     "leg": "home"
+    }
+   ],
+   [
+    "mia:marina",
+    18,
+    24,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "rory": 3,
+   "camille": 2,
+   "hap": 2,
+   "marisa": 1,
+   "sienna": 1
+  },
+  "treat": [
+   "a hot dark roast coffee",
+   4
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

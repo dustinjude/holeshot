@@ -108,7 +108,9 @@ function hudHTML(on){
   if(on.bag)row2.push(`<span class="mt bag" id="bag" title="Dirty money">Bag ${esc($$(S.dirty))}</span>`);
   if(on.bars){const n=lightBars();row2.push(`<span class="mt" id="bars" title="${n} light bar${n>1?"s":""}">${Array.from({length:5},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>`)}
   if(on.desc)row2.push(`<button type="button" class="mtb" id="desc" data-x="${xa(()=>descTell())}" aria-label="Described: who saw you"><span class="mt dsc">Described</span></button>`);
-  return `<div class="hr1"><div class="clk" id="clock"><b>${esc(clockLine())}</b>${dl!=null?`<span>${dl===0?"Race day":dl===1?"1 day to the line":dl+" days to the line"}${g&&g.kind!=="race"?" · "+esc(nextTownName()):""}</span>`:""}</div>`+
+  const slIdx=S.sl|0, slN=SL().length||4;
+  const pips=`<span class="sl-pips" title="Slot ${slIdx+1} of ${slN}: ${esc(slotName(slIdx))}" aria-label="Slot ${slIdx+1} of ${slN}">${Array.from({length:slN},(_,i)=>`<i class="${i<slIdx?"past":i===slIdx?"now":""}"></i>`).join("")}</span>`;
+  return `<div class="hr1"><div class="clk" id="clock"><div class="clk-r"><b>${esc(clockLine())}</b>${pips}</div>${dl!=null?`<span>${dl===0?"Race day":dl===1?"1 day to the line":dl+" days to the line"}${g&&g.kind!=="race"?" · "+esc(nextTownName()):""}</span>`:""}</div>`+
     `<span class="cash" id="cash">${esc($$(S.cash))}</span><button type="button" class="phb" id="phone" data-app="" aria-label="Phone${badge?", "+badge+" new":""}">${PHONE_ICON}${badge?`<i class="badge">${badge}</i>`:""}</button></div>`+
     (row2.length?`<div class="hr2">${row2.join("")}</div>`:"");
 }
@@ -154,6 +156,7 @@ function renderStory(){
   const tv=$("tabv");
   tv.innerHTML=TAB==="map"?mapView():TAB==="tour"?tourView():TAB==="people"?peopleView():TAB==="you"?youView():hereView();
   phoneSync();
+  if(typeof walk3SyncPhone==="function")walk3SyncPhone();
   toastShow([]);
 }
 // The place's picture on Here stays on the page while the rest is rebuilt, so one place dissolves into the next.
@@ -169,7 +172,7 @@ function sceneSync(show){
     sc.dataset.key=key;
   }
   sc.querySelector(".over").innerHTML=`<p class="pl">${esc(L[S.at]?L[S.at].n:placeName(S.at))}</p><div class="here-faces">${here.map(k=>
-    `<button type="button" class="fc" data-who="${esc(k)}" aria-label="Talk to ${esc(P[k].n)}">${faceStub(k,pp(k).mood,52)}<b>${esc(P[k].n)}</b></button>`).join("")}</div>`;
+    `<button type="button" class="fc" data-who="${esc(k)}" aria-label="Talk to ${esc(P[k].n)}">${faceStub(k,pp(k).mood,40)}<b>${esc(P[k].n)}</b></button>`).join("")}</div>`;
 }
 function herePeopleHTML(){
   const here=(HOOK.present(S.at)||[]).filter(k=>P[k]);
@@ -185,14 +188,14 @@ function herePeopleHTML(){
       const q=P[k],p=pp(k),hasChat=chatsFor(k).length>0,unmet=!p.met;
       const c=typeof personCard==="function"?personCard(k):null;
       const jl=typeof wJlTell==="function"?wJlTell(k):"";
-      const role=q.role?HOOK.tok(String(q.role),k).replace(/\.$/,""):"";
+      const role=q.role?String(q.role).replace(/\.$/,""):"";
       const tag=jl?`<em class="rtag warn">${esc(jl)}</em>`:(c&&c.state?`<em class="rtag">${esc(c.state)}</em>`:"");
       const meta=hasChat?`<span class="hp-new">New conversation${role?" · "+esc(role):""}</span>`
         :unmet?`<span class="hp-new">New face${role?" · "+esc(role):""}</span>`
         :c&&c.tell?`<span class="hp-tell">${esc(c.tell)}</span>`
         :`<span>${esc(role?role+" · Bond "+Math.round(p.b):"Bond "+Math.round(p.b)+" · Trust "+Math.round(p.t))}</span>`;
       const canChat=!!(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0));
-      const chatBtn=canChat?`<button type="button" class="mini" data-x="${xa(()=>{meet(k);HOOK.talk(k)})}" aria-label="Live chat with ${esc(q.n)}">Chat</button>`:"";
+      const chatBtn=canChat?`<button type="button" class="mini" data-x="${xa(()=>{meet(k);pp(k).cx=S.dn;HOOK.talk(k)})}" aria-label="Live chat with ${esc(q.n)}">Chat</button>`:"";
       return `<div class="hp-card${hasChat||unmet?" fresh":""}" data-here-who="${esc(k)}">${faceStub(k,p.mood,42)}<div class="hp-info"><div class="hp-top"><b>${esc(q.n)}</b>${tag}</div>${meta}</div><div class="hp-btns">${chatBtn}<button type="button" class="mini${hasChat||unmet?" hot":""}" data-who="${esc(k)}" aria-label="Talk to ${esc(q.n)}">Talk</button></div></div>`;
     });
     return `<div class="here-sec" id="here-people"><p class="sec-h">Right here · ${here.length}</p><div class="hp-list">${rows.join("")}</div></div>`;
@@ -214,19 +217,35 @@ function hereView(){
   const nf=nextFixed();
   h.push(`<p class="next" id="next">${esc(nextLine())}</p>`);
   h.push(`<div id="log">${S.log[0]?`<p>${esc(S.log[0].x)}</p>`:""}</div>`);
+  if(HS&&typeof HS.hub==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+    const hereN=(HOOK.present(S.at)||[]).length;
+    const pk=typeof wPlaceKind==="function"?wPlaceKind(S.at):"";
+    const placeVerb=pk==="pits"?"Step into the 3D Paddock":pk==="bar"?"Walk the 3D Waterfront Bar":"Step onto the 3D Dock";
+    const wSub=(hereN?hereN+" around · ":"")+"Roam, wrench, hang out & talk live · Free";
+    h.push(`<button type="button" class="hub-hero" id="here-walk3" data-x="${xa(()=>walk3Open())}" aria-label="${esc(placeVerb)}"><span><b>${esc(placeVerb)}</b><small>${esc(wSub)}</small></span><em>3D →</em></button>`);
+  }
   const wait=[];
   for(const m of S.inbox){const tx=TEXTS[m.id];if(!tx)continue;const k=tx.k;
     wait.push(`<button type="button" class="row-b msg" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(k))}">${P[k]?faceStub(k,"flat",30):""}<span>Text from ${esc(whoName(k))}</span></button>`)}
+  if(typeof aiPlans==="function"){
+    for(const pl of aiPlans()){
+      if(!P[pl.k]||!HOOK.inTown(pl.k))continue;
+      const q=P[pl.k], where=HOOK.where(pl.k);
+      const badge=pl.kind==="date"?"♥ Date Plan":pl.kind==="commit"?"♥ Talk For Real":pl.kind==="race"?"⚡ Water Challenge":pl.kind==="walk"?"Walk Together":"Active Plan";
+      const sub=(pl.label||q.n)+(where&&where!==S.at&&L[where]?" · At "+L[where].n:" · Ready now");
+      wait.push(`<button type="button" class="row-b new plan-b" data-x="${xa(()=>sayRunPlan(pl))}" aria-label="${esc(badge+" with "+q.n)}">${faceStub(pl.k,pp(pl.k).mood,30)}<span><b>${esc(badge)} · ${esc(q.n)}</b>${esc(sub)}</span></button>`);
+    }
+  }
   if(wait.length)h.push(`<div class="waits">${wait.join("")}</div>`);
   const pplHtml=herePeopleHTML();
   if(pplHtml)h.push(pplHtml);
   const acts=placeActs(S.at);
   const btn=(lab,attr,sub,dis,cls="")=>`<button type="button" class="act${cls}" ${attr} aria-label="${esc(lab)}"${dis?" disabled":""}><span>${esc(lab)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
   const list=[];
-  const HUB_KINDS={pits:1,marina:1,yard:1,shop:1,beach:1,trip:1};
-  if(HS&&typeof HS.hub==="function"&&L[S.at]&&HUB_KINDS[L[S.at].kind]){
-    const hereN=(HOOK.present(S.at)||[]).length;
-    list.push(btn("Walk in 3D",`data-x="${xa(()=>walk3Open())}"`,(hereN?hereN+" around · ":"")+"free roam & ski",false," hot"));
+  if(typeof wSkiMenu==="function"&&typeof wPlaceKind==="function"&&["pits","shop","water"].includes(wPlaceKind(S.at))){
+    const num=S.me&&S.me.num?"#"+S.me.num:"Your ski";
+    const wPct=Math.round(S.wear||0);
+    list.push(btn("Ski & setup",`data-x="${xa(()=>wSkiMenu("hub"))}"`,num+" · Wear "+wPct+"%"+(S.desc?" · Marked":""),false));
   }
   for(const a of acts){AA.push(a);list.push(btn(a.label+(a.sub?" · "+a.sub:""),`data-a="${AA.length-1}"`,"1 slot",!a.ok,a.hot>=2?" hot":""))}
   list.push(btn("Rest",`data-x="${xa(()=>rest())}"`,"1 slot · energy back"));
@@ -298,12 +317,12 @@ function youView(){
   if(tracks.length){
     const needFol=(typeof RK==="function"&&(RK("music")||{}).release)||2000;
     const rows=tracks.map((t,i)=>{
-      const lab=t.t||("Track "+(i+1));
-      if(t.rel!=null)return row(lab,"Released");
+      const lab=t.t||(P[t.subject]?("Track · "+P[t.subject].n):("Track "+(i+1)));
+      if(t.rel!=null)return row(lab,t.hit?"Hit ★":"Released");
       if(typeof release==="function")return `<div class="kv"><span>${esc(lab)} · Unreleased</span><button type="button" class="mini hot" data-x="${xa(()=>{release(i);render()})}"${S.fol<needFol?" disabled":""}>Release</button></div>`;
       return row(lab,"Demo");
     }).join("");
-    h.push(`<div class="card"><p class="eyebrow">Music${S.mrep?" · Rep "+Math.round(S.mrep):""}</p>${rows}${tracks.some(t=>t.rel==null)&&S.fol<needFol?`<p class="fine">Need ${needFol.toLocaleString("en-US")} followers to release a track.</p>`:""}</div>`);
+    h.push(`<div class="card"><p class="eyebrow">Music${S.mus&&S.mus.rep?" · Rep "+Math.round(S.mus.rep):""}</p>${rows}${tracks.some(t=>t.rel==null)&&S.fol<needFol?`<p class="fine">Need ${needFol.toLocaleString("en-US")} followers to release a track.</p>`:""}</div>`);
   }
   const sp=Object.keys(S.spon||{}).filter(k=>S.spon[k]);
   if(sp.length)h.push(`<div class="card"><p class="eyebrow">Sponsors</p>${sp.map(k=>row(k.toUpperCase(),"Signed")).join("")}</div>`);

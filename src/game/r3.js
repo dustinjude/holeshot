@@ -380,7 +380,7 @@ function g3Backdrop(S,P,cx,cz,R){
       }else{b.tri3([x0,-12,z0],[x1,-12,z1],[x1,h1,z1],q,q,t); b.tri3([x0,-12,z0],[x1,h1,z1],[x0,h0,z0],q,t,t);}
     }
   }
-  if(b.p.length) S.add(new T3.Mesh(b.done(),G.matBack));
+  if(b.p.length){const m=new T3.Mesh(b.done(),G.matBack.clone()); m.material.userData.own=true; S.add(m); G.backdrop=m;}
 }
 
 // ----- landmarks, and the life round a course -----
@@ -536,7 +536,7 @@ function g3Scenery(S,P){
 }
 
 function g3Site(){
-  const P=G.P=PAL3[site.id]||PAL3.havasu, u=G.u;
+  const P=G.P=PAL3[site.id]||PAL3.havasu, u=G.u; G.backdrop=null;
   if(G.site){g3Clear(G.site); G.scene.remove(G.site);}
   const S=G.site=new T3.Group(); G.scene.add(S);
   u.uDeep.value.set(P.deep); u.uShal.value.set(P.shal); u.uZen.value.set(P.zen); u.uHor.value.set(P.hor);
@@ -1399,8 +1399,9 @@ function g3CerFrame(dt){
         }
       }
     }
-    // Pose rigged 3D riders on the podium: hero-race for the player, painted rider-fly for rivals
-    const podSrc=f.isHero?(G.heroRider||G.rider):G.rider;
+    // Pose rigged 3D riders on the podium: chosen player hero for Tour player, painted rider-fly for rivals
+    const hk=g3HeroKey();
+    const podSrc=f.isHero?((G.heroRiders&&G.heroRiders[hk])||G.rider):G.rider;
     if(podSrc){
       if(f.k3&&f.k3.src!==podSrc){if(f.k3.root.parent) f.k3.root.parent.remove(f.k3.root); if(f.k3.mesh&&f.k3.mesh.material) f.k3.mesh.material.dispose(); f.k3=null;}
       if(!f.k3){
@@ -1513,7 +1514,7 @@ const BASES=['models/ski-blue/','models/ski-116/','models/ski-105/'];
 // the pro player's does. With s.stamp it keeps its own paint, and only the number plates and the name are stamped on; without,
 // it is repainted like the other three. It is not fetched until a ski asks, so free play never downloads it. BASE_OWN: from
 // this index on a base keeps its own picture (for stamping), its normal map and its roughness map.
-BASES.push('models/ski-miami/','models/ski-50/');
+BASES.push('models/ski-miami/','models/ski-apex/','models/ski-viper/');
 const BASE_OWN=3;
 function g3BaseOf(s){const i=s.base?BASES.indexOf(s.base):-1; return i>=0?i:BASE_OF[s.sh.mark]||0;}
 function g3BaseAsk(i){
@@ -1525,7 +1526,7 @@ function g3BaseAsk(i){
   }).catch(()=>{});
 }
 // what the paint depends on beyond the hull, the trim, the number and the name; nothing for a ski with none of it set
-function g3SkinMore(s){return s.slash||s.plate||s.blank||s.stamp?'|'+(s.slash||'')+','+(s.plate||'')+','+(s.blank?1:0)+(s.stamp?1:0):'';}
+function g3SkinMore(s){return s.slash||s.plate||s.blank||s.stamp||(s.wrap&&s.wrap!=='slash')?'|'+(s.slash||'')+','+(s.plate||'')+','+(s.blank?1:0)+(s.stamp?1:0)+(s.wrap&&s.wrap!=='slash'?','+s.wrap:''):'';}
 //</R6>
 const BASE_OF=[0,1,1,2,2];                     // by craft mark: GP1800, Sea-Doo 325, Sea-Doo 350, FX SVHO, Ultra
 const SKIN_N=1024;
@@ -1604,6 +1605,7 @@ function g3PaintJob(j){
   const B=G.bases[j.bi], s=j.s, racer={hull:s.hull,trim:s.trim,num:s.num,name:s.name};
   //<R6 the player's own slash and plate colours, blank plates, and paint kept under a stamp>
   if(s.slash) racer.slash=s.slash; if(s.plate) racer.plate=s.plate;
+  if(s.wrap&&s.wrap!=='slash') racer.wrap=s.wrap;
   if(s.blank){racer.blank=true; racer.name='';}
   if(s.stamp&&B.own) racer.stamp=true;
   //</R6>
@@ -1848,11 +1850,30 @@ function skinPaint(prep,racer,half,plate,name){
       const g=kd===5?20+l*90:14+l*140; d[o]=g; d[o+1]=g*1.04; d[o+2]=g*1.1; d[o+3]=255; continue;}
     else if(kd===3){d[o]=16; d[o+1]=20; d[o+2]=23; d[o+3]=255; continue;}
     else{
-      // the slashes rake forward as they rise; ahead of them the hull colour, behind them its darker tone
-      const q=X-(Y-.14)*1.15+.06;
-      c=q>.1?hull:q>.075?slash:q>.055?hull:q>-.03?slash:tail;   //<R6/> slash is the trim colour unless the racer has their own
-      if(top>.6&&Math.abs(Z)<.016&&X>-.02) c=trim;                                             // crown stripe along the hood
-      if(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16){                                   // name along the tail
+      const wp=racer.wrap||'slash';
+      if(wp==='check'){
+        // Checkered racing flank banner fading into dark tail + bold hood spear
+        const q=X-(Y-.14)*.95+.04;
+        const chk=((Math.floor((X+.5)*24)+Math.floor(Y*34))&1);
+        c=q>.10?hull:q>-.08?(chk?slash:trim):tail;
+        if(top>.55&&Math.abs(Z)<.038*Math.max(.18,1-(X-.02)*1.6)&&X>-.04) c=trim;
+      }else if(wp==='wave'){
+        // Sweeping twin-wave offshore livery + dual hood stripes
+        const wv=Y-.12-.046*Math.sin((X+.12)*11.5);
+        c=wv>.028?hull:wv>.004?trim:wv>-.022?slash:tail;
+        if(top>.6&&Math.abs(Math.abs(Z)-.024)<.009&&X>-.04) c=trim;
+      }else if(wp==='split'){
+        // Diagonal two-tone stealth split with crisp chine pinstripe
+        const sp=X*.78+(Y-.14)*1.35;
+        c=sp>.07?hull:sp>.048?trim:sp>.024?tail:sp>.006?slash:tail;
+        if(top>.6&&Math.abs(Z)<.018&&X>-.02) c=slash;
+      }else{
+        // Classic slashes rake forward as they rise; ahead of them the hull colour, behind them its darker tone
+        const q=X-(Y-.14)*1.15+.06;
+        c=q>.1?hull:q>.075?slash:q>.055?hull:q>-.03?slash:tail;   //<R6/> slash is the trim colour unless the racer has their own
+        if(top>.6&&Math.abs(Z)<.016&&X>-.02) c=trim;              // crown stripe along the hood
+      }
+      if(Math.abs(side)>.45&&Y>.095&&Y<.13&&X>-.44&&X<-.16){      // name along the tail
         const u=((X+.30)/.14*(side>0?1:-1)+1)/2, v=1-(Y-.095)/.035;
         if(u>=0&&u<=1&&name[(Math.min(NH-1,v*NH|0)*NW+Math.min(NW-1,u*NW|0))*4]>110) c=trim;
       }
@@ -1868,11 +1889,19 @@ function skinPaint(prep,racer,half,plate,name){
 // the place of the built rider's body: every frame the built rider's joints are still worked out (hips on the seat, hands on
 // the grips, boots in the footwells, lean, standing up, the fist in the air), and the rig's bones are turned to match,
 // using the rig's own bone lengths. Each racer gets their own copy of the skeleton and their colours on the gear.
-const RIDER='models/rider-fly/', HERO_RIDER='models/hero-race/', K3BACK=.6;
+const RIDER='models/rider-fly/', K3BACK=.6;
+const HERO_RIDERS={m1:'models/hero-race/',f1:'models/people/hero-f1/',m2:'models/people/hero-m2/',f2:'models/people/hero-f2/'};
 const RIG3=['Hips','Spine02','Spine01','Spine','neck','Head','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'];
-function g3HeroRider(){
-  if(G.heroRider||G.heroRiderAsk) return; G.heroRiderAsk=1;
-  g3Load(HERO_RIDER).then(gl=>{G.heroRider=g3RiderSrc(gl.scene); if(G.heroRider) G.heroRider.ownTex=true; g3UseRiders();}).catch(()=>{G.heroRiderAsk=0;});
+function g3HeroKey(){
+  const q=typeof HX==='object'&&(HX.look||(typeof ME==='object'&&ME));
+  return q&&q.avatar&&HERO_RIDERS[q.avatar]?q.avatar:'m1';
+}
+function g3HeroRider(k){
+  k=k||g3HeroKey();
+  if(!G.heroRiders) G.heroRiders={};
+  if(!G.heroRiderAsk) G.heroRiderAsk={};
+  if(G.heroRiders[k]||G.heroRiderAsk[k]) return; G.heroRiderAsk[k]=1;
+  g3Load(HERO_RIDERS[k]).then(gl=>{const src=g3RiderSrc(gl.scene); if(src){src.ownTex=true; G.heroRiders[k]=src;} g3UseRiders();}).catch(()=>{G.heroRiderAsk[k]=0;});
 }
 function g3RiderSrc(scene){
   let mesh=null; scene.traverse(o=>{if(o.isSkinnedMesh&&!mesh) mesh=o;});
@@ -1907,8 +1936,9 @@ function g3UseRiders(){
     const R=s.rig; if(!R||!s.g3||s.model) continue;
     if(s.boat) continue;   //<R6/> nobody is drawn aboard a boat
     const wantHero=!!(s.me&&typeof HX==='object'&&HX.pro);
-    if(wantHero) g3HeroRider();
-    const src=(wantHero&&G.heroRider)||defSrc;
+    const hk=wantHero?(s.avatar&&HERO_RIDERS[s.avatar]?s.avatar:g3HeroKey()):null;
+    if(wantHero) g3HeroRider(hk);
+    const src=(wantHero&&G.heroRiders&&G.heroRiders[hk])||defSrc;
     if(!src) continue;
     // Swap from generic rider-fly to hero-race once hero-race finishes loading
     if(R.k3&&R.k3.src!==src){
@@ -1928,7 +1958,7 @@ function g3UseRiders(){
     if(src.ownTex) continue;
     const key=g3RiderKey(s), t=src.tex[key];
     if(t){if(R.k3.mesh.material.map!==t){R.k3.mesh.material.map=t; R.k3.mesh.material.needsUpdate=true;}}
-    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:null/*<R6/>*/},s.me);
+    else if(!G.skinQ.some(j=>j.rider&&j.key===key)) g3Work({rider:true,key,hull:s.gear?s.gear[0]:s.hull,trim:s.trim,to2:s.gear?s.gear[1]:s.trim/*<R6/>*/},s.me);
   }
 }
 // The racer's colours on the gear.
@@ -1941,14 +1971,14 @@ function g3RiderPaint(j){
     src.tex[j.key]=t; g3UseRiders();
   });
 }
-// The model's own bright orange becomes the racer's hull colour, keeping its light and dark.
+// The model's own turquoise vest & helmet stripes become the racer's hull colour, and neon coral accents become the trim colour.
 function skinRecolour(px,to,to2){
   const p=new Uint8ClampedArray(px);
   for(let i=0;i<p.length;i+=4){
     const hsl=skinHsl(p[i],p[i+1],p[i+2]), h=hsl[0], s=hsl[1], l=hsl[2];
-    if(h>14&&h<48&&s>.55&&l>.25){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to[q]*f);}
-    //<R6 gear: with a second colour, the suit's yellow and red accents take it>
-    else if(to2&&(h>=48&&h<70||h<=8||h>=345)&&s>.6&&l>.22&&l<.8){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to2[q]*f);}
+    if(h>155&&h<220&&s>.35&&l>.18&&l<.85){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to[q]*f);}
+    //<R6 gear: with a second colour, the suit's coral/red trim accents take it>
+    else if(to2&&(h<=32||h>=330)&&s>.4&&l>.2&&l<.84){const f=Math.min(1.6,l/.5); for(let q=0;q<3;q++) p[i+q]=Math.min(255,to2[q]*f);}
     //</R6>
   }
   return p;

@@ -357,5 +357,67 @@
    "down",
    "cold"
   ]
+ },
+ "surya": {
+  "n": "Surya",
+  "full": "Surya Hutapea",
+  "age": 34,
+  "g": "he",
+  "rom": 0,
+  "dz": "thrill",
+  "role": "wooden-ferry diesel mechanic and evening acoustic guitarist on the Balige shore",
+  "v": "Steady, musical, warm, laughs low in his chest; taps rhythms on fuel drums; compares Lake Toba's afternoon wind to a song that speeds up.",
+  "know": [
+   "He keeps three wooden lake ferries running between Balige and Samosir with parts he machines himself.",
+   "He plays Batak folk chords at the palm-wine stall after dusk and writes quiet songs about the caldera.",
+   "He knows every shift of the afternoon mountain wind because he learned it steering timber boats with his father."
+  ],
+  "cold": "Sets the spanner on a wooden crate, wipes his fingers clean, and turns back to the ferry engine.",
+  "mood": {
+   "up": "Warm wide smile, fingers drumming a soft rhythm on his knee.",
+   "flat": "Listening to an engine idle or watching pine ridges across the lake.",
+   "down": "Tuning an old acoustic guitar quietly under the eaves.",
+   "cold": "Polite nod, eyes fixed on the diesel manifold."
+  },
+  "look": "a Batak Indonesian man of 34, warm brown skin, short wavy black hair, gentle laugh lines, strong mechanic's hands",
+  "wear": {
+   "usual": "an open plaid work shirt over a plain dark tee, rolled work trousers, worn sandals, a wooden guitar pick on a cord"
+  },
+  "sched": [
+   [
+    "shore",
+    7,
+    12,
+    {}
+   ],
+   [
+    "balige",
+    12,
+    18,
+    {}
+   ],
+   [
+    "palmwine",
+    18,
+    24,
+    {}
+   ]
+  ],
+  "ties": {
+   "togar": 2,
+   "poltak": 2,
+   "ruth": 1,
+   "dian": 1
+  },
+  "treat": [
+   "Hot Sumatran black coffee",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

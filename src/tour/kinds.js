@@ -145,9 +145,72 @@ function drawBg(x,light){
 const MOODC={up:"#ffd166",flat:"#cfd8dc",down:"#6c8ca8",cold:"#8fb3ff"};
 const initials=k=>{const n=(P[k]&&(P[k].full||P[k].n))||String(k||"?");const w=n.replace(/[^\p{L}\s'-]/gu,"").split(/\s+/).filter(Boolean);
   return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
+function faceSvg(k,mood="flat"){
+  const q=(P&&P[k])||{}, u="f"+(++KSEQ), h=khash(String(k||"?")), r=krng(h||7);
+  const fem=q.g==="she", role=String(q.role||"").toLowerCase();
+  const isRacer=/rival|racer|rider|freestyle|champion/.test(role)||q.ri!=null;
+  const isWrench=/mechanic|wrench|crew chief|fabricator|hull|shop/.test(role);
+  const isMusic=/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux"||k==="yoyi";
+  const isMedia=/photo|press|host|media|journalist|promoter|agent/.test(role);
+  const skins=["#e7bc98","#d49f77","#b57c56","#8a5638","#dfb08a","#c48a62"];
+  const hairs=["#1a1513","#382418","#5e3d22","#121318","#7c4324","#a68b67"];
+  const shirts=["#265f8f","#b84c37","#227b6c","#6c4a82","#b87a2e","#2f4656"];
+  const skin=skins[h%skins.length], hair=hairs[(h>>3)%hairs.length];
+  const bgAcc=q.col||shirts[(h>>5)%shirts.length];
+  const topCol=isWrench?"#2a333d":isMusic?"#20182b":isMedia?"#28303b":shirts[(h>>7)%shirts.length];
+  const hs=(h>>2)%3;
+  // Hair back layer (for flowing waves / ponytail)
+  let hairBack="";
+  if(fem&&hs===0)hairBack=`<circle cx="44" cy="18" r="8" fill="${hair}"/><path d="M44 18q9 10 6 24q-6-2-8-14z" fill="${hair}"/>`;
+  else if(fem&&hs===1)hairBack=`<path d="M16 26q0-16 16-17t16 17v21q-5 4-9 2l-2-10h-10l-2 10q-4 2-9-2z" fill="${hair}"/>`;
+  else if(fem)hairBack=`<path d="M17 27q0-16 15-17t15 17v11q-4 4-8 2v-8h-14v8q-4 2-8-2z" fill="${hair}"/>`;
+  // Outfit & role details on shoulders
+  let outfit=`<path d="M10 64q3-16 22-17t22 17z" fill="${topCol}"/>`;
+  if(isRacer)outfit+=`<path d="M17 52h30l3 5H14z" fill="#eef4f8" opacity=".88"/><path d="M26 47h12v5H26z" fill="${bgAcc}"/>`;
+  else if(isWrench)outfit+=`<path d="M14 51h11v13H14zM39 51h11v13H39z" fill="#1b222a" opacity=".7"/>`;
+  else if(isMusic)outfit+=`<path d="M24 49q8 8 16 0" stroke="#f0c85a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  else if(isMedia)outfit+=`<path d="M24 48l8 12l8-12" stroke="#dce4ec" stroke-width="2" fill="none"/>`;
+  // Hair crown / cap
+  let hairFront=`<path d="M19 28q2-15 13-16t13 16q-3-7-13-7t-13 7z" fill="${hair}"/>`;
+  if(fem&&hs===1)hairFront=`<path d="M18 30q2-16 14-17t14 17q-5-8-14-7t-14 7z" fill="${hair}"/>`;
+  else if(!fem&&hs===2&&!isWrench)hairFront=`<path d="M19 27q0-14 13-15t13 15q-3-5-13-5t-13 5z" fill="${hair}"/><ellipse cx="32" cy="14" rx="11" ry="4.5" fill="${hair}"/>`;
+  const cap=(isWrench||(!fem&&r()<.24))?`<path d="M18 24q2-12 14-12t14 12z" fill="${topCol}"/><path d="M17 24q15-4 32 0q-2 3-16 2t-16-2z" fill="#13171d"/>`:"";
+  const phones=isMusic?`<path d="M17 30q0-16 15-16t15 16" stroke="#181c24" stroke-width="3" fill="none"/><rect x="14" y="25" width="4.5" height="10" rx="2" fill="${bgAcc}"/><rect x="45.5" y="25" width="4.5" height="10" rx="2" fill="${bgAcc}"/>`:"";
+  // Eyes or sunglasses
+  const shades=isRacer||(isMusic&&!fem)||r()>.76;
+  let eyes="";
+  if(shades){
+    eyes=`<rect x="20" y="27" width="10.5" height="5.2" rx="2" fill="#10151c"/><rect x="33.5" y="27" width="10.5" height="5.2" rx="2" fill="#10151c"/>`+
+      `<path d="M30.5 29h3M20 27.6h10.5M33.5 27.6h10.5" stroke="${bgAcc}" stroke-width="1.1"/>`+
+      `<path d="M22 28.5l2.5 2M35.5 28.5l2.5 2" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>`;
+  }else{
+    const bY=mood==="up"?25.2:mood==="down"?26.4:25.8;
+    const bL=mood==="cold"?"M21 26.2l8 .9":mood==="down"?"M21 27.4l8-1.5":"M21 "+bY+"q4-1.6 8 0";
+    const bR=mood==="cold"?"M43 26.2l-8 .9":mood==="down"?"M43 27.4l-8-1.5":"M43 "+bY+"q-4-1.6-8 0";
+    eyes=`<path d="${bL}" stroke="${hair}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`+
+      `<path d="${bR}" stroke="${hair}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`+
+      `<circle cx="25.5" cy="30" r="2.1" fill="#15181d"/><circle cx="38.5" cy="30" r="2.1" fill="#15181d"/>`+
+      `<circle cx="26.2" cy="29.3" r=".7" fill="#fff"/><circle cx="39.2" cy="29.3" r=".7" fill="#fff"/>`;
+  }
+  const mouth=mood==="up"?`<path d="M26.5 38.2q5.5 4.4 11 0" stroke="#6c362c" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    :mood==="down"?`<path d="M27.5 40.2q4.5-2.8 9 0" stroke="#6c362c" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+    :mood==="cold"?`<path d="M27.5 39.2h9" stroke="#6c362c" stroke-width="1.7" fill="none" stroke-linecap="round"/>`
+    :`<path d="M27.5 39q4.5 1.8 9 0" stroke="#6c362c" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  return `<svg class="face-svg" viewBox="0 0 64 64" aria-hidden="true">`+
+    `<defs><radialGradient id="${u}b" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="${bgAcc}" stop-opacity=".85"/><stop offset="1" stop-color="#0d131d"/></radialGradient></defs>`+
+    `<rect width="64" height="64" fill="url(#${u}b)"/>`+
+    hairBack+outfit+
+    `<rect x="27.5" y="40" width="9" height="10" rx="4" fill="${skin}"/>`+
+    `<ellipse cx="32" cy="43" rx="5.5" ry="2.2" fill="#000" opacity=".14"/>`+
+    `<ellipse cx="18.5" cy="31" rx="2.5" ry="3.5" fill="${skin}"/><ellipse cx="45.5" cy="31" rx="2.5" ry="3.5" fill="${skin}"/>`+
+    `<ellipse cx="32" cy="30.5" rx="${fem?12.2:12.8}" ry="${fem?14.2:14.6}" fill="${skin}"/>`+
+    `<path d="M32 31.5v3.2q-1.2.8-2.2.2" stroke="#000" stroke-opacity=".16" stroke-width="1.2" fill="none" stroke-linecap="round"/>`+
+    eyes+mouth+hairFront+cap+phones+
+    `</svg>`;
+}
 function faceStub(k,mood="flat",size=44,o){
   const ph=HOOK.face?HOOK.face(k,mood,size,o||null):"";
-  return `<span class="face m-${esc(mood)}" style="--s:${size}px;--mc:${MOODC[mood]||MOODC.flat}" aria-hidden="true"><b>${esc(initials(k))}</b>${ph||""}</span>`;
+  return `<span class="face m-${esc(mood)}" style="--s:${size}px;--mc:${MOODC[mood]||MOODC.flat}" aria-hidden="true"><b>${esc(initials(k))}</b>${faceSvg(k,mood)}${ph||""}</span>`;
 }
 
 // ---------- the drawn panels ----------

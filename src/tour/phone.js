@@ -14,7 +14,8 @@ const clog=()=>S.clog||(S.clog=[]);
 const burnerOn=()=>!!(S.debt&&(S.debt.boyd>0||S.debt.fav))||Object.keys(S.f).some(f=>/^mia_boyd/.test(f))||S.dirty>0;
 const lionelOn=()=>lightBars()>=2;
 const phoneBadge=()=>S.inbox.length+clog().filter(c=>c.vm&&!c.heard).length;
-const APPS=()=>[["messages","Messages",S.inbox.length],["calls","Calls",clog().filter(c=>c.vm&&!c.heard).length],["feed","Feed",0],["radio","Radio",0],["bank","Bank",0],
+const feedBadge=()=>(S.clip?1:0)+arr(S.mus&&S.mus.tracks).filter(t=>t&&t.rel==null&&S.fol>=(typeof RK==="function"?RK("music").release:10000)).length;
+const APPS=()=>[["messages","Messages",S.inbox.length],["calls","Calls",clog().filter(c=>c.vm&&!c.heard).length],["feed","Feed",feedBadge()],["radio","Radio",0],["bank","Bank",0],
   ...(burnerOn()?[["burner","Burner",0]]:[]),...(lionelOn()?[["lionel","Lionel",0]]:[])];
 
 function ringK(id){
@@ -83,9 +84,40 @@ function appCalls(){
 }
 function appFeed(){
   const h=[li("Followers",esc(Math.round(S.fol).toLocaleString("en-US")))];
-  for(const c of arr(S.clips).slice(0,10))h.push(li(esc(c.t||c.x||"A clip"),c.v!=null?esc(c.v):null));
-  for(const p of arr(S.press).slice(0,10))h.push(`<p class="li">${esc(typeof p==="string"?p:p.x||p.t||"")}</p>`);
-  return h.join("")+(arr(S.clips).length||arr(S.press).length?"":`<p class="fine">Post a clip after a ride and it lands here.</p>`);
+  if(S.mus&&S.mus.rep>0)h.push(li("Music rep",esc(String(Math.round(S.mus.rep)))));
+  if(S.clip){
+    const c=S.clip,warn=[];
+    if(c.heat)warn.push("Hull on camera · +heat");
+    if(c.who)warn.push("Shows "+whoName(c.who));
+    h.push(`<div class="ph-card"><div class="ph-card-h"><b>Held clip</b><span>Q${c.q||1}</span></div><p>${esc(c.cap||c.t||"A clip")}</p>`+
+      (warn.length?`<p class="ph-card-warn">${esc(warn.join(" · "))}</p>`:"")+
+      `<div class="ph-btns"><button type="button" class="mini hot" data-x="${xa(()=>{if(typeof post==="function"){const g=post();if(g)note("+"+Math.round(g).toLocaleString("en-US")+" followers")}})}">Post clip</button>`+
+      `<button type="button" class="mini" data-x="${xa(()=>{S.clip=null;note("Clip discarded")})}">Discard</button></div></div>`);
+  }
+  const tracks=arr(S.mus&&S.mus.tracks);
+  if(tracks.length){
+    const need=typeof RK==="function"?RK("music").release:10000;
+    h.push(`<p class="sec-h ph-sec">Your tracks</p>`);
+    tracks.forEach((t,i)=>{
+      const subj=P[t.subject]?P[t.subject].n:(t.subject||"The water");
+      const meta="Q"+(t.q||1)+(t.hit?" · Hit ★":t.rel!=null?" · Streaming":" · Unreleased");
+      const btn=t.rel==null
+        ?`<button type="button" class="mini${S.fol>=need?" hot":""}"${S.fol<need?" disabled":""} data-x="${xa(()=>{if(typeof release==="function"&&release(i))note("Track released")})}">${S.fol>=need?"Release":"Need "+Math.round(need/1000)+"k"}</button>`
+        :`<b>${t.hit?"Hit ★":"Live"}</b>`;
+      h.push(`<div class="pl-r"><span><b>${esc("Track · "+subj)}</b><small>${esc(meta)}</small></span>${btn}</div>`);
+    });
+  }
+  const posted=arr(S.clips).filter(c=>c!==S.clip).slice(0,10);
+  if(posted.length){
+    h.push(`<p class="sec-h ph-sec">Feed</p>`);
+    for(const c of posted)h.push(li(esc(c.t||c.x||"A clip")+(c.viral?" · Viral":""),c.v!=null?esc(c.v):null));
+  }
+  const press=arr(S.press).slice(0,10);
+  if(press.length){
+    h.push(`<p class="sec-h ph-sec">Press</p>`);
+    for(const p of press)h.push(`<p class="li">${esc(typeof p==="string"?p:p.x||p.t||"")}</p>`);
+  }
+  return h.join("")+(S.clip||tracks.length||posted.length||press.length?"":`<p class="fine">Post a clip after a ride and it lands here.</p>`);
 }
 function appRadio(){
   const lines=[...arr(S.news).slice(0,6).map(x=>typeof x==="string"?x:x.x||""),...(S.c==="mia"?arr(PK.mia&&PK.mia.radio).filter(x=>whenOk(null,x.when)).slice(0,4).map(x=>x.line):[])].filter(Boolean);
@@ -105,19 +137,24 @@ function appBurner(){
   if(S.debt&&S.debt.boyd>0)h.push(li("Owed to Boyd",esc($$(S.debt.boyd))));
   if(S.debt&&S.debt.fav)h.push(li("A favour owed","Boyd"));
   if(S.band&&!S.band.verdict)h.push(li("A band is open",esc((S.band.lo||"?")+"–"+(S.band.hi||"?"))));
-  if(S.dirty>0&&typeof wash==="function"&&typeof K6==="function"&&typeof RK==="function"){
-    const W=(RK("money")||{}).wash||{};
+  if(S.desc)h.push(li("Hull description","Active"));
+  if(S.desc&&S.c==="mia"&&typeof respray==="function"){
+    const cost=typeof RK==="function"?RK("costs").respray:1800;
+    h.push(`<div class="ph-card"><div class="ph-card-h"><b>River yard respray</b><span>${esc($$(cost))} dirty</span></div><p>Clears your hull description overnight and drops heat.</p><div class="ph-btns"><button type="button" class="mini${S.dirty>=cost?" hot":""}"${S.dirty<cost?" disabled":""} data-x="${xa(()=>{if(respray())note("Ski resprayed · description cleared")})}">Respray ski</button></div></div>`);
+  }
+  if(S.dirty>0&&typeof wash==="function"&&typeof RK==="function"){
+    const W=RK("money").wash,k6=typeof K6==="function"?K6():{wash:{}};
     const fronts=[
-      ["yoyi","Yoyi's royalties",S.pp.yoyi&&S.pp.yoyi.b>=(W.yoyi&&W.yoyi.bond||50)],
-      ["bay7","Bay 7 invoices",true],
-      ["vos","VOS fund",!!(S.spon&&S.spon.vos)]
+      {id:"bay7",lab:"Bay 7 invoices",sub:"25% cut · +heat, +case",ok:S.c==="mia"||flagOn("mia_yanet_met")||!!S.pp.yanet},
+      {id:"yoyi",lab:"Yoyi royalties",sub:"20% cut · clean",ok:!!(S.pp.yoyi&&S.pp.yoyi.b>=(W.yoyi.bond||50))},
+      {id:"vos",lab:"VOS fund",sub:"10% cut · paper trail",ok:!!(S.spon&&S.spon.vos)||flagOn("mia_vos_clean")}
     ];
-    for(const [id,lab,ok] of fronts){
-      const f=W[id];if(!f||!ok)continue;
-      const left=Math.max(0,(W.cap||3000)-(K6().wash[id+"|"+S.leg]||0));
-      const amt=Math.min(S.dirty,left);
-      if(amt>0)h.push(`<div class="pl-r"><span>${esc(lab)} · ${Math.round((1-(f.cut||0))*100)}% clean</span><button type="button" class="mini hot" data-x="${xa(()=>{wash(id,amt);render()})}">Wash ${esc($$(amt))}</button></div>`);
-    }
+    const rows=fronts.filter(f=>f.ok).map(f=>{
+      const left=Math.max(0,W.cap-((k6.wash||{})[f.id+"|"+S.leg]||0));
+      const amt=Math.min(S.dirty,left,2500);
+      return `<div class="pl-r"><span><b>${esc(f.lab)}</b><small>${esc(f.sub+(left?" · "+$$(left)+" cap left":" · maxed this leg"))}</small></span><button type="button" class="mini${amt>0?" hot":""}"${amt<=0?" disabled":""} data-x="${xa(()=>{const net=wash(f.id,amt);if(net)note($$(net)+" clean")})}">${amt>0?"Wash "+$$(amt):"Maxed"}</button></div>`;
+    });
+    if(rows.length)h.push(`<p class="sec-h ph-sec">Clean the bag</p>`+rows.join(""));
   }
   return h.join("")||`<p class="fine">Nothing on it. Keep it that way.</p>`;
 }

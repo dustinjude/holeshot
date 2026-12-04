@@ -1,0 +1,434 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Szia, {mynum}! Flat quarry water hides nothing — pure speed here!",
+    "Your posture looks good. Drop your shoulders two inches on turn one.",
+    "Watch the river eddy under the bridge if you test over there."
+   ],
+   "flat": [
+    "Timing sprint starts off the stone quay.",
+    "Erzsi told me you eat lángos like a real athlete. Good sign.",
+    "Hey. Fast summer week in Győr."
+   ],
+   "down": [
+    "Thunderhead cut our morning paddle twenty minutes short.",
+    "Half my juniors stayed up watching football instead of sleeping.",
+    "Heavy air before the rain breaks."
+   ],
+   "cold": [
+    "Mid-session. Catch me after.",
+    "Not right now.",
+    "Keep clear of the steps."
+   ]
+  },
+  "1": {
+   "up": [
+    "Szia, {mynum}! Clocked your split off the gravel beach — quick!",
+    "Gergő says you push clean without cutting corners. Respect.",
+    "Grab water — summer sun off the quarry cooks your focus fast."
+   ],
+   "flat": [
+    "Quarry lake rides faster than saltwater. Adjust your braking point.",
+    "Good seeing a rider who trains off the ski too.",
+    "How is your grip holding up after moto practice?"
+   ],
+   "down": [
+    "Old shoulder barked at me during stretches today.",
+    "Club roof leaks every time a summer storm rolls across the plains.",
+    "Long stretch since six this morning."
+   ],
+   "cold": [
+    "Need ten minutes to log these splits.",
+    "Later, {mynum}.",
+    "Not right now."
+   ]
+  },
+  "2": {
+   "up": [
+    "There is my sharpest tour athlete! Ready to beat the clock?",
+    "Saved you a spot at Erzsi's picnic bench before the garlic runs out.",
+    "Lili was studying your start stance all afternoon, you know."
+   ],
+   "flat": [
+    "How are the legs feeling on freshwater?",
+    "Evening breeze off the poplars finally cooled the lawn.",
+    "Good seeing you, {mynum}."
+   ],
+   "down": [
+    "Glad you stopped by. Coaching takes more breath than racing did.",
+    "Thunder rumbling over the sunflowers makes everyone restless.",
+    "Big Sunday ahead — breathe out before the band snaps."
+   ],
+   "cold": [
+    "Let us cool down before talking.",
+    "Not tonight.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "You have real sprint composure now, {mynum}! Clock does not lie!",
+    "Win that Rába Cup and Erzsi will fry garlic lángos till midnight!",
+    "Gergő, Lili, and me are backing you loud from the grass!",
+    "Best training partner on the shore all week.",
+    "Any time you pass through Hungary, my stopwatch is yours."
+   ],
+   "flat": [
+    "Sit down and shake out your forearms for five minutes.",
+    "You handled flat-water pressure like a pro.",
+    "Tell me how the quarry grip felt on lap four.",
+    "Always welcome on the stone quay.",
+    "Good having a real competitor in town."
+   ],
+   "down": [
+    "Lake lawn gets quiet fast once the canopies fold up.",
+    "Sit with me while the river lamps come on.",
+    "Nice sharing a calm evening with somebody who works hard."
+   ],
+   "cold": [
+    "I thought we had straight honesty between us.",
+    "Come back when you want to talk plain.",
+    "Leave it for tonight."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Training lane is busy today, {mynum}.",
+    "Stopwatch is running. Keep moving.",
+    "Save the excuses."
+   ],
+   "flat": [
+    "Focus on your own laps.",
+    "Yeah.",
+    "Short on time."
+   ],
+   "down": [
+    "Storm humidity makes my shoulder ache. Not now.",
+    "Long morning by the bridge.",
+    "Leave it."
+   ],
+   "cold": [
+    "Session over.",
+    "Nothing to say.",
+    "Busy."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "petra_c_mend",
+   "ask": "Clear the air with Petra",
+   "st": -1,
+   "line": "Bad split happens. You own it, adjust, and go again. Speak.",
+   "opts": [
+    {
+     "t": "I slipped up. Sorry, Petra — clean slate?",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Petra clicks her stopwatch reset. 'Zeroed out. We are good.'"
+    },
+    {
+     "t": "Let me grab fresh lángos from Erzsi for both of us.",
+     "cost": 10,
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "Petra grins. 'Garlic and sour cream. Forgiven.'"
+    }
+   ]
+  },
+  {
+   "id": "petra_c_fresh",
+   "ask": "Ask Petra how freshwater changes the ride",
+   "st": 0,
+   "line": "Freshwater sits lower on the hull. Brake two lengths earlier on turns.",
+   "opts": [
+    {
+     "t": "No wonder turn two felt slippery — köszönöm!",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "turn": 0.005
+      }
+     },
+     "r": "Petra nods approvingly. 'Smart riders adapt before qualifying.'"
+    },
+    {
+     "t": "I love how fast a quarry lake runs when you nail it",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 3
+     },
+     "r": "'Pure speed, zero excuses,' Petra grins."
+    }
+   ]
+  },
+  {
+   "id": "petra_c_kayak",
+   "ask": "Ask about Petra's sprint kayaking days",
+   "st": 1,
+   "line": "Eight years chasing tenths on the Danube. One torn tendon ended it.",
+   "opts": [
+    {
+     "t": "Turning that grit into coaching takes real heart",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 1
+     },
+     "r": "Petra smiles softly. 'Faster kids keep the clock exciting.'"
+    },
+    {
+     "t": "Bet you can still beat half your juniors to the bridge",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "know": 1
+     },
+     "r": "'Only in a two-hundred-metre sprint,' she laughs."
+    }
+   ]
+  },
+  {
+   "id": "petra_c_gergo",
+   "ask": "Ask how Petra helps Gergő between factory shifts",
+   "st": 2,
+   "line": "He works all night and still shows up tired. I drill his grip for free.",
+   "opts": [
+    {
+     "t": "That kind of quiet backing keeps a sport alive",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "pmood": 4,
+      "know": 2
+     },
+     "r": "Petra shrugs, pleased. 'He would never accept charity, only drills.'"
+    },
+    {
+     "t": "Show me those same grip drills — I want in",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "fit": 5
+      },
+      "know": 2
+     },
+     "r": "'Careful what you ask for,' Petra laughs, lifting her stopwatch."
+    }
+   ]
+  },
+  {
+   "id": "petra_c_breath",
+   "ask": "Ask Petra's key to beating late-moto fatigue",
+   "st": 3,
+   "line": "Exhale hard on every straight. Tight breath locks your forearms fast.",
+   "opts": [
+    {
+     "t": "Loose jaw, steady breath — locking that in for Sunday",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "xp": {
+       "fit": 6,
+       "flow": 4
+      },
+      "know": 3
+     },
+     "r": "Petra grins wide. 'Watch how strong you feel on the final lap.'"
+    },
+    {
+     "t": "Wait till you see my final-lap split this weekend",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4,
+      "know": 3
+     },
+     "r": "'I will have the stopwatch ready on the grass,' Petra laughs."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good evening air off the lake. Keep going.",
+    "You have a sharp way of telling a story."
+   ],
+   "flat": [
+    "Nice resting the lungs for five minutes.",
+    "Talk away — clock is off."
+   ],
+   "down": [
+    "Long season across continents wears on you. Hydrate.",
+    "Kösz for sitting a minute."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Almost dropped my stopwatch in the river!",
+    "Erzsi is going to laugh hard at that one."
+   ],
+   "flat": [
+    "Dry wit. Fits Hungary nicely.",
+    "Solid line — earned a real smile."
+   ],
+   "down": [
+    "Okay, that shook off the storm gloom. Kösz.",
+    "Good one for a heavy afternoon."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Fastest lap and first across the line!! Textbook sprint composure!",
+   "You did not fade a single tenth on the last lap! Brilliant win!"
+  ],
+  "pod": [
+   "Podium on Zámoly Lake! Sharp lungs, sharp lines — well earned!",
+   "Flat-water speed with zero mistakes — proud watching that!"
+  ],
+  "pts": [
+   "Clean points on a ruthless quarry course. Good engine management.",
+   "Steady pace all moto — strong stamina out there."
+  ],
+  "back": [
+   "Freshwater punishes tiny slips. Review the split and go again.",
+   "Tough draw on the start. Shake out the arms and reset."
+  ],
+  "dnf": [
+   "Cruel mechanical when your pace was climbing. Nothing you could do.",
+   "Hate seeing a good run stopped by hardware. Chin up."
+  ],
+  "crash": [
+   "Hard slap on the quarry! Breathe slow and check your ribs first.",
+   "Glad you swam clear quick. Rest up tonight."
+  ]
+ },
+ "beats": [
+  {
+   "id": "petra_eddy",
+   "k": "petra",
+   "title": "Confluence Sprint",
+   "at": "bridge",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "bridge",
+     "light": "day",
+     "who": [
+      [
+       "petra",
+       "up"
+      ]
+     ],
+     "shot": "Petra stands on the stone quay steps under the steel bridge in summer daylight, holding up a weathered stopwatch and smiling toward the camera.",
+     "say": [
+      [
+       "petra",
+       "Ten-minute breath and grip circuit on the steps. Beat Gergő's time."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Run Petra's sprint-step and breath drill",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "en": -8,
+      "xp": {
+       "fit": 8,
+       "ride": 4
+      },
+      "edge": {
+       "launch": 0.005
+      },
+      "mem": "Ran her breath and grip sprint circuit on the Győr quay steps"
+     },
+     "r": "Lungs burning, legs crisp — Petra clicks the watch and grins wide."
+    },
+    {
+     "t": "Stretch by the river and trade training philosophies",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 6,
+      "en": 8,
+      "pmood": 5,
+      "xp": {
+       "flow": 5
+      },
+      "mem": "Stretched by the confluence and talked sprint psychology"
+     },
+     "r": "Your forearms loosen up and the river current feels hypnotic."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "petra_t_wind",
+   "text": "Quarry lake is dead flat before the noon breeze. Best speed test now.",
+   "opts": [
+    {
+     "t": "Hitting the water right now — kösz!",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 4
+      }
+     }
+    },
+    {
+     "t": "Best coach on the shoreline",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Still running dawn drills on the Győr quay, now coaching national champs.",
+   "card": {
+    "lines": [
+     "Petra still cites your final-lap breathing drill to every new junior squad."
+    ]
+   }
+  }
+ ]
+}

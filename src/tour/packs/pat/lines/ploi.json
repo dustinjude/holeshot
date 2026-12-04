@@ -1,0 +1,425 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Sawasdee! Hungry rider or fast rider? Usually both!",
+    "Watch the Jomtien swell after three — it slaps lazy bows.",
+    "You look like somebody who can handle real chilli, {mynum}."
+   ],
+   "flat": [
+    "Coals just hit peak heat. Best squid on the beach road.",
+    "Ton says the visiting skis are wild fast this year.",
+    "Hey. First time on the Gulf?"
+   ],
+   "down": [
+    "Squall blew ash across my prep table right before sunset.",
+    "Tourists always ask for no spice, then complain it is plain.",
+    "Hot air and no breeze tonight."
+   ],
+   "cold": [
+    "Order fast or step aside.",
+    "Busy right now.",
+    "Later."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey, water ghost! Saw you skipping the outside chop today!",
+    "Mee says your hull sounds crisp — coming from her that is huge.",
+    "Sit on the red stool. Fresh prawns hitting the rack now."
+   ],
+   "flat": [
+    "Tide pulls south faster than the buoys show. Remember that.",
+    "Good seeing a rider who eats where locals eat.",
+    "How are the forearms holding up?"
+   ],
+   "down": [
+    "Ice guy showed up an hour late. Half my cooler melted.",
+    "Stand on concrete eight hours and your calves sing.",
+    "Slow crowd tonight before race weekend."
+   ],
+   "cold": [
+    "Five orders backed up. Talk later.",
+    "Not right now.",
+    "Give me a minute."
+   ]
+  },
+  "2": {
+   "up": [
+    "There is my favorite customer! Extra lime, no charge!",
+    "Ton owes me fifty baht — I bet you would nail the shore launch!",
+    "You bring good luck to this corner of the market."
+   ],
+   "flat": [
+    "Pull up a stool. You look like you need real food, not gels.",
+    "Quiet minute before the dinner rush hits.",
+    "Good to see you, {mynum}."
+   ],
+   "down": [
+    "Glad you stopped by. Smoke gets heavy when you are tired.",
+    "Rent went up on the stall lane again. Mai pen rai — we fight.",
+    "Sometimes I miss spotting longtail boats out in open air."
+   ],
+   "cold": [
+    "Let the coals cool before we talk.",
+    "Not tonight.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "Jomtien looks good on you, {mynum}! Fast water, louder grill!",
+    "Win that Sea Cup and the whole market eats on my fire!",
+    "Mee, Ton, and me all picked you for the top step.",
+    "Best energy on the beach road all week.",
+    "Always a hot plate waiting behind the counter for you."
+   ],
+   "flat": [
+    "Take a breather out of the paddock noise. Sit.",
+    "Any time you fly back to Thailand, first meal is mine.",
+    "You stayed cool when half the field lost their heads.",
+    "Tell me how the waves treated you today.",
+    "Good having you around the stall."
+   ],
+   "down": [
+    "Market feels quieter once the tour packs up its tents.",
+    "Sit with me while the coals burn down low.",
+    "Good sharing a late plate with a real friend."
+   ],
+   "cold": [
+    "Thought we had better trust than that.",
+    "Come back when you are ready to talk straight.",
+    "Leave it for now."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Line is long tonight. Order or move.",
+    "Grill is hot, patience is short.",
+    "Save the talk."
+   ],
+   "flat": [
+    "Next in line.",
+    "Yeah.",
+    "Busy at the coals."
+   ],
+   "down": [
+    "Smoke in my eyes. Not now.",
+    "Long night already.",
+    "Leave it."
+   ],
+   "cold": [
+    "Stall is full.",
+    "Keep walking.",
+    "Nothing to say."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "ploi_c_mend",
+   "ask": "Make things right with Ploi",
+   "st": -1,
+   "line": "Do not stand in my smoke looking guilty. Say what you mean.",
+   "opts": [
+    {
+     "t": "I was out of line. Sorry, Ploi — let us reset.",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Ploi clacks her tongs once and nods. 'Mai pen rai. Sit down.'"
+    },
+    {
+     "t": "Let me help haul your ice bags to make up for it.",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 9,
+      "en": -4
+     },
+     "r": "Ploi laughs. 'Strong back, fast learner. Okay, we are good.'"
+    }
+   ]
+  },
+  {
+   "id": "ploi_c_tide",
+   "ask": "Ask Ploi how the Jomtien tide shifts",
+   "st": 0,
+   "line": "Outer sandbar steepens the chop at four. Cut tight inside the buoy.",
+   "opts": [
+    {
+     "t": "Real local edge — thank you, Ploi",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "turn": 0.005
+      }
+     },
+     "r": "Ploi winks. 'Now go win me fifty baht off Ton.'"
+    },
+    {
+     "t": "You read this bay better than half the race marshals",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 3
+     },
+     "r": "'Half?' Ploi grins. 'Try all of them.'"
+    }
+   ]
+  },
+  {
+   "id": "ploi_c_boats",
+   "ask": "Ask about Ploi's days spotting longtail boats",
+   "st": 1,
+   "line": "Used to ride the bow waving left or right over coral heads at dawn.",
+   "opts": [
+    {
+     "t": "No wonder nothing rattles you in a busy market",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 1
+     },
+     "r": "Ploi laughs bright. 'Reef rocks teach faster reflexes than chefs.'"
+    },
+    {
+     "t": "Ever wish you were back on the water full time?",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 5,
+      "know": 1
+     },
+     "r": "'Every sunset,' she admits softly, flipping a skewer."
+    }
+   ]
+  },
+  {
+   "id": "ploi_c_dream",
+   "ask": "Ask what Ploi is saving for",
+   "st": 2,
+   "line": "A corner room with fans and a real hood, so my mum sits off the smoke.",
+   "opts": [
+    {
+     "t": "You will get it — best grill on Jomtien already",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "pmood": 4,
+      "know": 2
+     },
+     "r": "Ploi beams and slides an extra grilled prawn onto your plate."
+    },
+    {
+     "t": "I will tell every crew on tour to eat here",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "fol": 250,
+      "know": 2
+     },
+     "r": "'Bring them hungry!' Ploi laughs, clacking her tongs."
+    }
+   ]
+  },
+  {
+   "id": "ploi_c_nerve",
+   "ask": "Ask why Ploi calls fast riders water ghosts",
+   "st": 3,
+   "line": "When you skip clean over chop without fighting it, you vanish ahead.",
+   "opts": [
+    {
+     "t": "Stay loose, let the ski float — I feel that",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "xp": {
+       "flow": 6
+      },
+      "know": 3
+     },
+     "r": "Ploi taps her heart once. 'Fast mind, calm hands.'"
+    },
+    {
+     "t": "Watch for a ghost on Sunday afternoon",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4,
+      "know": 3
+     },
+     "r": "'I am raising my bet with Ton right now!' Ploi laughs."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Night market sounds better with a good story over the sizzle.",
+    "Go on — coals are steady, I am listening."
+   ],
+   "flat": [
+    "Good crowd tonight. Nice catching up between orders.",
+    "Eat while it is hot, talk while you chew."
+   ],
+   "down": [
+    "Long week on the road, yeah? Sit and breathe.",
+    "Mai pen rai. Tomorrow's tide washes it clean."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Nearly dropped two squid skewers laughing!",
+    "Okay, you just earned extra chilli sauce."
+   ],
+   "flat": [
+    "Not bad! Sharp enough for Jomtien.",
+    "Got a laugh out of me — rare during dinner rush."
+   ],
+   "down": [
+    "Needed that laugh tonight. Thanks, water ghost.",
+    "Alright, that woke me right up."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Water ghost!! You flew right over that chop! Dinner is on me!",
+   "Ton just paid up fifty baht! Best finish on Jomtien all year!"
+  ],
+  "pod": [
+   "Podium on Jomtien Beach! The whole market lane is cheering!",
+   "Clean grit through the sunset swell — you earned that trophy!"
+  ],
+  "pts": [
+   "Good points in nasty Gulf chop. Eat big tonight and recover.",
+   "Steady ride out there — half the grid drowned on lap four."
+  ],
+  "back": [
+   "Jomtien waves bite everyone once. Shake it off and eat.",
+   "Tough heat out there. Tomorrow is fresh water."
+  ],
+  "dnf": [
+   "Ugh, bad luck when the engine quits! Sit down, fresh prawns coming.",
+   "Mechanicals are cruel. You were flying before it stopped."
+  ],
+  "crash": [
+   "Big splash — glad you are walking! Sit here and get warm broth.",
+   "You popped right back up like a buoy. Tough as teak."
+  ]
+ },
+ "beats": [
+  {
+   "id": "ploi_grill",
+   "k": "ploi",
+   "title": "Smoke & Lime",
+   "at": "market",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "market",
+     "light": "night",
+     "who": [
+      [
+       "ploi",
+       "up"
+      ]
+     ],
+     "shot": "Ploi leans over a smoking charcoal grill under bare night-market bulbs, holding out a small bowl of steaming lime-chilli seafood broth with a teasing grin.",
+     "say": [
+      [
+       "ploi",
+       "Off-menu test batch. Too hot for tourists. Dare you try it?"
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Drink it straight without blinking",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "en": 15,
+      "pmood": 5,
+      "xp": {
+       "fit": 4
+      },
+      "mem": "Survived her fiery off-menu market broth without blinking"
+     },
+     "r": "Fire hits your throat, then pure lime bliss. Ploi cheers loud."
+    },
+    {
+     "t": "Taste slow and ask what spices she balances",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 6,
+      "en": 12,
+      "xp": {
+       "charm": 5
+      },
+      "mem": "Shared late-night market broth and talked recipes behind her stall"
+     },
+     "r": "She grins and breaks down every herb like a chef's secret."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "ploi_t_squid",
+   "text": "Fresh catch off the pier just hit my coals. Saving you a plate.",
+   "opts": [
+    {
+     "t": "On my way — extra lime!",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "en": 6
+     }
+    },
+    {
+     "t": "You are a lifesaver, Ploi",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Opened her own bright corner kitchen off the Jomtien beach road.",
+   "card": {
+    "lines": [
+     "Ploi's new menu features a fiery grilled squid plate named Water Ghost."
+    ]
+   }
+  }
+ ]
+}

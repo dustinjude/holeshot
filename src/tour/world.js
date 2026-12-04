@@ -887,7 +887,7 @@ function wIsGrudgeRacer(k){
   const q=P[k];if(!q||stage(k)<0)return false;
   if(q.ri!=null||q.guest)return true;
   const tags=wTags(k);
-  return tags.includes("racer")||tags.includes("water");
+  return tags.includes("racer");
 }
 function wGrudgeOk(){
   if(!S||S.over||S.impound||S.en<12)return false;
@@ -917,7 +917,8 @@ function wGrudgeFinish(k,cfg,rep){
   ws.grDay=S.dn;
   const won=typeof rideWon==="function"?rideWon(rep):!!rep.win;
   const g=S.grudge||(S.grudge={w:0,l:0,streak:0,last:null});
-  S.en=cl(S.en-12);
+  const enCost=lvl("fit")>=3?8:12;
+  S.en=cl(S.en-enCost);
   S.wear=cl((S.wear||0)+(cfg.rough?6:4));
   let heatHit=false;
   if(cfg.stake>0&&wCrimeOk()&&r()<cfg.heatChance){
@@ -925,18 +926,21 @@ function wGrudgeFinish(k,cfg,rep){
     if(typeof crime==="function")crime(cfg.heat);else S.heat=cl((S.heat||0)+cfg.heat);
   }
   if(won){
+    const ridePerk=lvl("ride")>=3;
+    const winCash=cfg.stake>0?(ridePerk?Math.round(cfg.winCash*1.15/10)*10:cfg.winCash):0;
+    const respGain=(cfg.resp||4)+(ridePerk?2:0);
     g.w++;g.streak=(g.streak||0)+1;g.last={k,won:1,mode:cfg.mode,stake:cfg.stake,leg:S.leg};
     S.adr=Math.max(S.adr||0,2);
     const fx={b:4,fol:cfg.fol,xp:{ride:cfg.xp,flow:3},pmood:5,mem:"Beat "+q.n+" in an after-hours "+cfg.name.toLowerCase()};
-    if(cfg.stake>0)fx.cash=cfg.winCash;
+    if(cfg.stake>0)fx.cash=winCash;
     if(cfg.edge)fx.edge=cfg.edge;
-    if(q.ri!=null){fx.respect={[k]:cfg.resp};fx.grudge={[k]:cfg.stake>=400?4:2}}
+    if(q.ri!=null){fx.respect={[k]:respGain};fx.grudge={[k]:cfg.stake>=400?4:2}}
     fxDo(k,fx);
     const line=q.ri!=null
       ?"\"Alright. You got that one. Don't expect the same lane on Sunday.\""
       :"\"Damn — that hull hooks up hard in the dark. Respect.\"";
-    const cap=(cfg.stake>0?`You edge ${q.n} at the marker and pocket ${$$(cfg.winCash-cfg.stake)} profit.`:`You shut ${q.n} down cleanly across the dark water.`)+(heatHit?" Blue lights sweep the seawall as you kill the motor — time to vanish!":"");
-    log("After-hours grudge win over "+q.n+(cfg.stake?" (+"+$$(cfg.winCash-cfg.stake)+")":"")+"!");
+    const cap=(cfg.stake>0?`You edge ${q.n} at the marker and pocket ${$$(winCash-cfg.stake)} profit${ridePerk?" (Ride 3+ side-bet bonus)":""}.`:`You shut ${q.n} down cleanly across the dark water.`)+(heatHit?" Blue lights sweep the seawall as you kill the motor — time to vanish!":"");
+    log("After-hours grudge win over "+q.n+(cfg.stake?" (+"+$$(winCash-cfg.stake)+")":"")+"!");
     const ch=[];
     if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0)){
       ch.push(["Talk trash / Reply in your own words",()=>HOOK.talk(k,{seed:line,owe:1})]);
@@ -968,6 +972,7 @@ function runGrudgeRace(k){
   const tpl=wPickFresh(GRUDGE_TAUNTS,ws.gr||(ws.gr=[]),4);
   const pl=L[S.at]?L[S.at].n:placeName(S.at);
   const canBet=wCrimeOk()&&!shieldK(k,"betting");
+  const rideNote=lvl("ride")>=3&&canBet?" · Ride 3+ side-bet bonus active":"";
   const curSite=typeof calOf==="function"&&typeof leg==="function"&&leg()?calOf(leg()).site:null;
   const launch=cfg=>{
     meet(k);p.cx=S.dn;
@@ -989,7 +994,7 @@ function runGrudgeRace(k){
     ch.push(["High Stakes · Rough Water · $400",()=>launch({name:"Rough-Water Grudge",mode:"duel",laps:2,rough:true,level:2,stake:400,winCash:850,fol:1200,xp:22,resp:6,heat:18,heatChance:.45,edge:{turn:.008}}),S.cash<400]);
   }
   ch.push(["Walk away",0]);
-  cut("After-Hours Grudge · "+q.n,[{bg:S.at,who:[[k,p.mood]],cap:tpl.cap(k,pl),say:[[k,tpl.say(k)]]}],ch,{src:"wgr:open:"+k,k});
+  cut("After-Hours Grudge · "+q.n,[{bg:S.at,who:[[k,p.mood]],cap:tpl.cap(k,pl)+rideNote,say:[[k,tpl.say(k)]]}],ch,{src:"wgr:open:"+k,k});
 }
 
 // ---------- 8. Dynamic Relationship Moves, Milestones, Proactive Texting & Dossier ----------
@@ -1131,6 +1136,13 @@ function runClearAir(k){
      fx:{b:3,t:6,jl:-18,pmood:2,mem:HOOK.tok("Owned your mistakes straight to {his:"+k+"} face",k)},
      r:"No spin, no alibis. "+q.n+" respects that more than a smooth answer."}
   ];
+  if(lvl("charm")>=3){
+    raw.unshift({
+      t:"Talk it out smooth (Charm 3+)",tone:"funny",
+      fx:{b:4,t:4,jl:-24,pmood:4,xp:{charm:4},mem:"Disarmed a tense moment with steady charm"},
+      r:"Half the tension drains out before you finish the second sentence. "+q.n+" almost smiles."
+    });
+  }
   if(wRomSafe(k)&&!(typeof limitNow==="function"&&limitNow().restraint)&&HOOK.heartOk(k,{heart:true,limit:"kiss"})){
     raw.push({
       t:"Lean into the tension and turn the argument into heat",heart:true,tone:"bold",
@@ -1248,6 +1260,185 @@ function wPersonDossier(k){
   modal(q.n,`<div class="dos">${rows.join("")}</div>`,ch,0,{kind:"card",bg:at||"black",who:[[k,p.mood]]});
 }
 
+// ---------- 9. Ski & Wrench Bench Menu + Studio Track Session ----------
+function wSkiMenu(from){
+  if(!S)return;
+  const ws=wState(),wPct=Math.round(S.wear||0),num=S.me&&S.me.num?"#"+S.me.num:"Your ski";
+  const PT=(T&&T.rules&&T.rules.parts)||{};
+  const parts=arr(S.parts).map(id=>(PT[id]&&PT[id].n)||id);
+  const diy=lvl("wrench")>=3,tunedToday=ws.tuneDay===S.dn;
+  const perks=[];
+  if(diy)perks.push("Wrench 3+: free DIY tune");
+  if(lvl("fit")>=3)perks.push("Fit 3+: low-drain motos");
+  if(lvl("ride")>=3)perks.push("Ride 3+: +15% grudge pot");
+  const rows=[
+    `<div class="ski-m"><b>${esc(num)}</b><span>Wear ${wPct}% · ${S.desc?"Hull description active":"Clean hull"}</span></div>`,
+    `<p class="dos-role">${parts.length?"Fitted: "+esc(parts.join(", ")):"Stock hull — no story parts fitted yet."}</p>`
+  ];
+  if(perks.length)rows.push(`<p class="dos-hint">${esc(perks.join(" · "))}</p>`);
+  if(S.desc)rows.push(`<p class="dos-warn">Police have your hull colours. Respray in Miami to clear the mark.</p>`);
+  const ch=[];
+  if(!tunedToday){
+    const cost=diy?0:250;
+    const lab=diy?"DIY tune & repair (Wrench 3+) · Free":"Paddock tune & repair · "+$$(cost);
+    ch.push([lab,()=>{
+      if(cost>0)FX.cash(-cost);
+      ws.tuneDay=S.dn;
+      S.wear=Math.max(0,(S.wear||0)-35);
+      S.edge.push({src:"tune",leg:S.leg,turn:.005});
+      xp("wrench",6);
+      log(diy?"You tune the pump and pull 35% wear off the hull yourself.":"Paddock tune done — wear down and turn-in sharper.");
+      wSkiMenu(from);
+    },cost>0&&S.cash<cost]);
+  }
+  if(S.desc&&S.c==="mia"&&typeof respray==="function"){
+    const rc=(RK("costs")||{}).respray||1800;
+    ch.push(["River yard respray · "+$$(rc)+" dirty",()=>{if(respray())wSkiMenu(from)},S.dirty<rc]);
+  }
+  const gk=wGrudgeOpp(S.at);
+  if(gk)ch.push(["After-hours grudge vs "+P[gk].n,()=>runGrudgeRace(gk)]);
+  if(typeof createOpen==="function")ch.push(["Repaint & edit entry",()=>createOpen(()=>render())]);
+  ch.push(["Close",0]);
+  modal(from==="bench"?"Wrench Bench":"Your Ski · "+num,`<div class="dos">${rows.join("")}</div>`,ch,0,{kind:"card",bg:S.at||"black"});
+}
+
+function runStudioTrack(){
+  if(!S)return;
+  const M=RK("music"),free=!!(S.pp.yoyi&&S.pp.yoyi.b>=(M.yoyiFree||60)),cost=(RK("costs")||{}).studio||250;
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
+  const muses=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&!P[k].young&&(clm(k)||pp(k).sp>=25||pp(k).b>=35))
+    .sort((a,b)=>(pp(b).sp+(clm(b)?30:0)+pp(b).b)-(pp(a).sp+(clm(a)?30:0)+pp(a).b)).slice(0,3);
+  const goRec=subj=>{
+    if(!free&&S.cash<cost){note("Need "+$$(cost)+" for studio time");return}
+    if(!free)pay(cost,"studio");
+    if(typeof tapPlay==="function"){
+      tapPlay({title:"The studio",sub:"Lay it down on the beat."},p=>{
+        let q=1+Math.round(p*4);
+        if(lvl("flow")>=3)q++;
+        recordTrack(subj,q);
+        xp("flow",6);
+        afterScene(1);
+      });
+    }else{
+      let q=3+(lvl("flow")>=3?1:0);
+      recordTrack(subj,q);xp("flow",6);afterScene(1);
+    }
+  };
+  const ch=[["Write about the water & the tour",()=>goRec("the water")]];
+  for(const k of muses)ch.push(["Write about "+P[k].n+(pp(k).sp>=50?" (+1 quality)":""),()=>goRec(k)]);
+  ch.push(["Not right now",0]);
+  const noteLine=(free?"Yoyi lets you run the board for free.":"Studio time is "+$$(cost)+".")+(lvl("flow")>=3?" Flow 3+ adds +1 track quality.":"");
+  cut("Studio Session",[{bg:S.at,who:P.yoyi&&HOOK.inTown("yoyi")?[["yoyi",pp("yoyi").mood]]:[],cap:noteLine+" Pick what the track is about."}],ch,{src:"w:studio"});
+}
+
+// ---------- 10. Story Pacing: Arrival Episode Card, Mid-Week Road Calls, Post-Moto Drama & Havasu Eve ----------
+function wPickHomeTie(){
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
+  const pool=["ari","vale","marlo","chela","yanet","yoyi"].filter(k=>P[k]&&S.pp[k]&&S.pp[k].met&&stage(k)>=0&&!HOOK.inTown(k));
+  if(!pool.length)return null;
+  pool.sort((a,b)=>{
+    const sa=(clm(a)?60:0)+(pp(a).st>=2?25:0)+(pp(a).sp||0)*.5+pp(a).b;
+    const sb=(clm(b)?60:0)+(pp(b).st>=2?25:0)+(pp(b).sp||0)*.5+pp(b).b;
+    return sb-sa;
+  });
+  return pool[0]||null;
+}
+
+EV.w_arrive=()=>{
+  const ws=wState();ws.legCard=S.leg;
+  const g=leg(),t=S.tab||{},town=CITY0.n||"Town";
+  const stand=t.pos?"Series: "+t.pos+(t.pos===1?"st (leading)":t.gap?" ("+t.gap+" pts back)":""):"Series: opening week";
+  const topRv=rivalIds().slice().sort((a,b)=>rvOf(b).g-rvOf(a).g)[0];
+  const rvTxt=topRv?P[topRv].n+": grudge "+Math.round(rvOf(topRv).g)+", respect "+Math.round(rvOf(topRv).r):"Field: wide open";
+  const ties=typeof claimsK==="function"?claimsK():claims();
+  const relTxt=ties.length?"Heart on the line: "+ties.map(k=>P[k].n).join(", "):"No claim holding you back yet";
+  const hullTxt="Cash "+$$(S.cash)+" · Wear "+Math.round(S.wear||0)+"%"+(S.heat>=20?" · Heat "+Math.round(S.heat):"");
+  cut("Arriving in "+town,[{kind:"card",cap:[stand,rvTxt,relTxt,hullTxt].join(" · ")}],[["Hit the docks",0]],{src:"w:arrive:"+S.leg});
+};
+
+EV.w_roadcall=()=>{
+  const ws=wState();ws.rcLeg=S.leg;
+  const k=wPickHomeTie();if(!k)return;
+  const q=P[k],p=pp(k);meet(k);p.cx=S.dn;
+  const clm=typeof claimK==="function"?claimK(k):claimOf(k);
+  const town=CITY0.n||"the road",isLove=wRomSafe(k)&&(clm||p.sp>=30);
+  const line=isLove?`"Missed your face on the feed. How's ${town} treating you — and who's hovering around your tent?"`:`"Miami's still humid, Bay 7's still standing. Tell me you're keeping the ski in one piece out in ${town}."`;
+  const ch=[];
+  if(isLove){
+    ch.push([HOOK.tok("Tell "+q.n+" you miss {him:"+k+"} — nobody else compares ♥",k),()=>{wHeartSpend();fxDo(k,{b:4,t:3,sp:5,jl:-10,pmood:4,mem:HOOK.tok("Called from "+town+" and kept {him:"+k+"} close",k)});log("Miami feels closer after talking to "+q.n+".")}]);
+  }
+  ch.push(["Give "+q.n+" the real rundown on "+town,()=>{fxDo(k,{b:4,t:3,wo:p.wo>0?-8:0,pmood:3,mem:"Checked in from "+town+" mid-week"});log("You caught "+q.n+" up from "+town+".")}]);
+  if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0)){
+    ch.push(["Keep talking in your own words",()=>HOOK.talk(k,{remote:true,seed:line})]);
+  }
+  ch.push(["Keep it short — race week's loud",()=>{fxDo(k,{b:1});log("Quick wave to Miami, back to the paddock.")}]);
+  cut("Miami on the Line · "+q.n,[{kind:"vc",who:[[k,p.mood]],cap:q.n+" calls from Miami while the evening cools in "+town+".",say:[[k,line]]}],ch,{src:"w:rc:"+S.leg+":"+k,k});
+};
+
+EV.w_contact=()=>{
+  const ws=wState();ws.conLeg=S.leg;
+  const x=S.res[S.leg]||{},k=arr(x.contact).find(id=>P[id]&&P[id].ri!=null);
+  if(!k)return;
+  const q=P[k],p=pp(k);meet(k);p.cx=S.dn;
+  const line=`"You ran me wide on the buoy and you know it. Next moto I'm not lifting."`;
+  const ch=[
+    [HOOK.tok("Stand your ground — tell "+q.n+" to hold {his:"+k+"} line",k),()=>{rvEvent(k,"callout");FX.fol(600);fxDo(k,{b:1,mem:"Stood your ground after rubbing hulls on the water"});log(q.n+" backs off a step, jaw tight.")}],
+    ["Own the bump and keep it racer-to-racer",()=>{rvOf(k).r=cl((rvOf(k).r||0)+6);rvOf(k).g=cl((rvOf(k).g||0)-4);fxDo(k,{b:3,t:2,mem:"Kept it straight after trading paint"});log(q.n+" gives a sharp nod. Respect earned.")}]
+  ];
+  if(HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0)){
+    ch.push(["Answer in your own words",()=>HOOK.talk(k,{seed:line})]);
+  }
+  cut("Paddock Heat · "+q.n,[{bg:S.at,who:[[k,"cold"]],cap:HOOK.tok(q.n+" catches you beside the trailer with salt still drying on {his:"+k+"} vest.",k),say:[[k,line]]}],ch,{src:"w:con:"+S.leg+":"+k,k});
+};
+
+EV.w_wear=()=>{
+  const ws=wState();ws.wearLeg=S.leg;
+  const k=["rory","mateo"].find(id=>P[id]&&HOOK.inTown(id))||"rory";
+  if(!P[k])return;
+  const diy=lvl("wrench")>=3,wPct=Math.round(S.wear||0);
+  const line=`"Wear's sitting at ${wPct}%. Run it like this tomorrow and you're giving away top speed on the back straight."`;
+  const ch=[];
+  if(diy){
+    ch.push(["Tear it down together (Wrench 3+) · Free",()=>{S.wear=Math.max(0,S.wear-35);xp("wrench",6);fxDo(k,{b:3,t:2});log("Late lamp, clean pump — wear pulled back down.")}]);
+  }
+  ch.push(["Buy rush parts & fix it now · $250",()=>{FX.cash(-250);S.wear=Math.max(0,S.wear-35);fxDo(k,{b:2});log("Fresh seals and bearings in before race morning.")},S.cash<250]);
+  ch.push(["Leave it — I'll ride around it",()=>{S.mood=cl(S.mood+2);log("You close the cowling and bet on your hands.")}]);
+  cut("Late Lamp · "+P[k].n,[{bg:S.at,who:[[k,"down"]],cap:P[k].n+" taps a flashlight against your intake grate.",say:[[k,line]]}],ch,{src:"w:wear:"+S.leg,k});
+};
+
+EV.w_havasu=()=>{
+  const ws=wState();ws.havEve=1;
+  const clm=k=>typeof claimK==="function"?claimK(k):claimOf(k);
+  const topRv=rivalIds().slice().sort((a,b)=>rvOf(b).g-rvOf(a).g)[0];
+  const close=Object.keys(P).filter(k=>S.pp[k]&&S.pp[k].met&&P[k].ri==null&&!P[k].young)
+    .sort((a,b)=>(pp(b).b+(clm(b)?50:0)+pp(b).sp*.4)-(pp(a).b+(clm(a)?50:0)+pp(a).sp*.4))[0];
+  const pn=[];
+  if(topRv){
+    pn.push({bg:S.at,who:[[topRv,"flat"]],cap:"Sunset turns the Havasu channel copper. "+P[topRv].n+" stands by the bridge railing watching the empty buoys.",say:[[topRv,`"Every mile from Miami comes down to this water. Don't leave anything on the beach."`]]});
+  }
+  if(close){
+    pn.push({kind:HOOK.inTown(close)?undefined:"vc",bg:S.at,who:[[close,"up"]],cap:HOOK.inTown(close)?P[close].n+" finds you after the crowd clears.":P[close].n+" lights up your screen from across the map.",say:[[close,`"Whatever Plate One says Sunday — remember who was in your corner before the noise."`]]});
+  }
+  if(!pn.length)pn.push({kind:"card",cap:"Havasu eve. The channel goes still under the bridge. Tomorrow the season decides itself."});
+  const ch=[
+    ["Lock in for Plate One (+launch edge)",()=>{S.edge.push({src:"havasu",leg:S.leg,launch:.006});S.mood=cl(S.mood+5);log("Quiet pulse. Ready for the Crown and Plate One.")}],
+    ["Take a breath and stay close to "+((close&&P[close].n)||"your crew"),()=>{if(close)fxDo(close,{b:4,t:3,sp:wRomSafe(close)?4:0});S.en=cl(S.en+10);log("You step back from the noise and sleep steady.")}]
+  ];
+  cut("Championship Eve · Havasu",pn,ch,{src:"w:havasu"});
+};
+
+slotHook(6.8,"world",()=>{
+  if(!S||S.over||BUSY)return;
+  const g=leg(),ws=wState(),sl=slotId(S.sl),d=dow();
+  if(!g)return;
+  if(S.c!=="mia"&&g.kind==="race"&&d===1&&ws.legCard!==S.leg){ws.legCard=S.leg;pq("w_arrive");return}
+  const rx=S.res[S.leg];
+  if(rx&&arr(rx.contact).some(id=>P[id]&&P[id].ri!=null)&&ws.conLeg!==S.leg){ws.conLeg=S.leg;pq("w_contact");return}
+  if(S.c==="hav"&&d===3&&sl==="e"&&!ws.havEve){ws.havEve=1;pq("w_havasu");return}
+  if(S.c!=="mia"&&S.c!=="hav"&&g.kind==="race"&&d===3&&sl==="e"&&ws.rcLeg!==S.leg&&wPickHomeTie()){ws.rcLeg=S.leg;pq("w_roadcall");return}
+  if(g.kind==="race"&&S.wear>=60&&d>=4&&sl==="e"&&ws.wearLeg!==S.leg){ws.wearLeg=S.leg;pq("w_wear");return}
+});
+
 // ---------- Wire cleanly into talkMenu, placeActs, doAct, and go ----------
 const _talkMenu0=talkMenu;
 talkMenu=function(k){
@@ -1266,7 +1457,9 @@ talkMenu=function(k){
   if(wGrudgeOk()&&wIsGrudgeRacer(k)){
     extras.push(["Challenge "+P[k].n+" to an after-hours grudge race · 1 slot",()=>runGrudgeRace(k)]);
   }
-  const hangs=wHangoutsFor(k);
+  const baseCount=m.filter(x=>x&&!/Say something|Listen|Leave/.test(String(x[0]||""))).length;
+  const maxHangs=baseCount>=5?1:2;
+  const hangs=wHangoutsFor(k).slice(0,maxHangs);
   for(const h of hangs)extras.push([h.label(k)+(h.sub?" · "+h.sub:""),()=>runHangout(k,h)]);
   if(!extras.length)return m;
   // Insert relationship moves, grudge challenge & hangouts right after scripted chats/dates and before "Say something" / "Listen" / "Leave"
@@ -1281,6 +1474,16 @@ placeActs=function(at){
   const out=_placeActs0(at);
   if(!S||!L[at])return out;
   const kind=wPlaceKind(at);
+  // 0a. Studio track session in Miami (at studio/shop when Yoyi is met or at studio)
+  if(S.c==="mia"&&(at==="studio"||(kind==="shop"&&S.pp.yoyi&&S.pp.yoyi.met))){
+    const M=RK("music"),free=!!(S.pp.yoyi&&S.pp.yoyi.b>=(M.yoyiFree||60)),cost=(RK("costs")||{}).studio||250;
+    out.push({label:"Record a track",sub:free?"Free (Yoyi) · Studio":$$(cost)+" · Studio",ok:free||S.cash>=cost,hot:1,fn:()=>runStudioTrack()});
+  }
+  // 0b. River yard respray in Miami when hull description is active
+  if(S.c==="mia"&&S.desc&&["shop","water"].includes(kind)&&typeof respray==="function"){
+    const rc=(RK("costs")||{}).respray||1800;
+    out.push({label:"River yard respray",sub:$$(rc)+" dirty · Clears hull",ok:S.dirty>=rc,hot:2,fn:()=>{if(respray())afterScene(1)}});
+  }
   // 1. After-Hours 1v1 Grudge Race challenge during Evening/Night at water/pits/bar/shop/street spots
   if(["water","pits","bar","shop","street"].includes(kind)){
     const gk=wGrudgeOpp(at);
@@ -1337,4 +1540,4 @@ go=function(x){
 };
 
 // Expose hooks for tests
-if(typeof window!=="undefined"&&window.__tourTest)window.__world={wHangoutsFor,wPickGroup,wTags,wVoiceLine,wTryArrival,wPickRemote,runRemoteCheckIn,wGrudgeOpp,runGrudgeRace,runExplore,wRelDateOk,runRelDate,wRelDefineStep,runRelDefine,wRelClearOk,runClearAir,wCanText,runSendText,wPersonDossier,wJlTell,wToneHint,places:()=>Object.keys(L),HANGOUTS,GROUPS,EXPLORE,TOWN_EXPLORE};
+if(typeof window!=="undefined"&&window.__tourTest)window.__world={wHangoutsFor,wPickGroup,wTags,wVoiceLine,wTryArrival,wPickRemote,runRemoteCheckIn,wIsGrudgeRacer,wGrudgeOpp,runGrudgeRace,runExplore,wRelDateOk,runRelDate,wRelDefineStep,runRelDefine,wRelClearOk,runClearAir,wCanText,runSendText,wPersonDossier,wJlTell,wToneHint,wSkiMenu,runStudioTrack,wPickHomeTie,places:()=>Object.keys(L),HANGOUTS,GROUPS,EXPLORE,TOWN_EXPLORE};

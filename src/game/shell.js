@@ -1,4 +1,3 @@
-
 const $=id=>document.getElementById(id);
 const cv=$('sea'), gcv=$('gl');
 let ctx=cv.getContext('2d');
@@ -1671,7 +1670,10 @@ function meCheck(q,lax){
   if(!hull||!trim) return {ok:false,err:'colour'};
   const slash=hex(q.slash), plate=hex(q.plate), gear=Array.isArray(q.gear)&&hex(q.gear[0])&&hex(q.gear[1])?[hex(q.gear[0]),hex(q.gear[1])]:null;
   const stock=hull===ME_DEFAULT.hull&&trim===ME_DEFAULT.trim&&!slash&&!plate;
-  const me={name,full,num,hull,trim,slash,plate,gear,craft:q.craft>=0&&q.craft<CRAFTS.length?q.craft|0:0,model:q.model==='miami'||q.model==='50'?q.model:(q.model===undefined&&stock)?'miami':null};
+  const modelOk=v=>v==='miami'||v==='apex'||v==='viper';
+  const me={name,full,num,hull,trim,slash,plate,gear,craft:q.craft>=0&&q.craft<CRAFTS.length?q.craft|0:0,model:modelOk(q.model)?q.model:(q.model===undefined&&stock)?'miami':null};
+  if(q.avatar&&/^(m1|f1|m2|f2)$/.test(q.avatar)) me.avatar=q.avatar;
+  if(q.wrap&&/^(slash|check|wave|split)$/.test(q.wrap)) me.wrap=q.wrap;
   if(q.num0>=2&&q.num0<=199) me.num0=q.num0|0;
   return {ok:true,me};
 }
@@ -1966,6 +1968,7 @@ function proDress(s){
   const L=HX.livery||{}, q=HX.look||ME;
   s.name=q.name; s.full=q.full; s.num=L.blank?'':L.num!=null?L.num:q.num; s.hull=L.hull||q.hull; s.trim=L.trim||q.trim;
   s.slash=L.slash||(L.hull?null:q.slash)||null; s.plate=L.plate||(L.hull?null:q.plate)||null; s.gear=q.gear||null; s.blank=!!L.blank;
+  s.wrap=(!HX.livery&&q.wrap)||'slash'; s.avatar=q.avatar||'m1';
   if(q.model&&!HX.livery){s.base='models/ski-'+q.model+'/'; s.stamp=true;}
 }
 // the other ski on the drag strip, when the story sent a guest
@@ -2135,6 +2138,7 @@ function proSummary(){
 //@run
 //@hub3
 //@bridge
+
 const pick=(k,n,dflt)=>{const v=parseInt(load(k),10); return v>=0&&v<n?v:dflt;};
 sel.r=pick('racer',RACERS.length,RACERS.length-1);   // a new player rides as Dustin
 sel.c=pick('craft',CRAFTS.length,0); sel.s=pick('site',SITES.length,0);

@@ -2280,5 +2280,73 @@
    "b": 5,
    "t": 40
   }
+ },
+ "kiko": {
+  "n": "Kiko",
+  "full": "Kiko Delgado",
+  "age": 26,
+  "g": "he",
+  "rom": 0,
+  "dz": "thrill",
+  "role": "Late-night taco truck owner and underground Miami beatmaker who knows every street rumor between the river and Biscayne Bay",
+  "v": "Warm, rhythmic, fast-talking Miami local with infectious energy. Talks about food and drum grooves in the same breath. Always knows who is beefing at the marina and never charges a hungry friend full price after midnight.",
+  "know": [
+   "He built his first drum kit out of thrift-store hardware while working double shifts in his uncle's kitchen.",
+   "Yoyi mastered two early instrumentals for free; Kiko still slides fresh tacos under the studio door every Friday.",
+   "He sees every late-night pickup rolling out of the river yard and keeps his mouth shut unless someone he trusts is walking into a trap."
+  ],
+  "cold": "Hands over the paper tray without the extra lime, says the grill is closing, and turns up the truck radio.",
+  "mood": {
+   "up": "Tapping a beat on the metal counter, grinning through kitchen steam.",
+   "flat": "Chopping cilantro fast, nodding along to a bassline in one earbud.",
+   "down": "Leaning on the truck window after a slow night, wiping down the stainless counter.",
+   "cold": "Eyes on the flat-top grill, strictly taking orders."
+  },
+  "look": "a Cuban-American man of 26, warm brown skin, short tight curls, bright dark eyes, a thin goatee, a silver chain over a black tee",
+  "wear": {
+   "usual": "a black apron tied over a faded teal tee, dark joggers, clean retro sneakers, a single wireless earbud"
+  },
+  "sched": [
+   [
+    "window",
+    7,
+    12,
+    {
+     "leg": "home"
+    }
+   ],
+   [
+    "bay7",
+    12,
+    18,
+    {
+     "leg": "home"
+    }
+   ],
+   [
+    "floodgate",
+    18,
+    26,
+    {
+     "leg": "home"
+    }
+   ]
+  ],
+  "ties": {
+   "yoyi": 3,
+   "ronny": 2,
+   "rory": 1,
+   "chela": 1
+  },
+  "treat": [
+   "a cold lime soda",
+   4
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

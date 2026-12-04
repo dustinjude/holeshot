@@ -1,0 +1,424 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Yo! Fresh lime, hot grill, heavy kick — welcome to real Miami.",
+    "Saw your trailer roll past earlier. Thing looks mean.",
+    "Hungry? Nobody races fast on an empty stomach."
+   ],
+   "flat": [
+    "What's good, {mynum}? Chopping onions and chasing basslines.",
+    "Hot afternoon. Even the iguanas are hiding.",
+    "Truck's open till the club empties out."
+   ],
+   "down": [
+    "Generator coughed twice before sunset. Holding on with prayers.",
+    "Slow Tuesday. Good night to cook beats instead of pork.",
+    "Feet hurt, speakers hum, we keep moving."
+   ],
+   "cold": [
+    "Give me a second, order's backing up.",
+    "Watch the grease rail.",
+    "Busy right now."
+   ]
+  },
+  "1": {
+   "up": [
+    "{mynum}! New drum loop in the cab — wait till you hear this snare.",
+    "Extra lime on the house today. You earned it.",
+    "Word around the river is you're turning heads on the bay."
+   ],
+   "flat": [
+    "Hey! Yoyi said you might swing by.",
+    "Same street, new rumors. Food or gossip first?",
+    "Grab a crate by the bumper."
+   ],
+   "down": [
+    "City inspector hovered forty minutes looking to write a ticket.",
+    "Beat I made at four sounded flat in daylight. Brutal.",
+    "Rough night on the strip."
+   ],
+   "cold": [
+    "Need five minutes to clear the grill.",
+    "Hold that thought, yeah?",
+    "Not right now."
+   ]
+  },
+  "2": {
+   "up": [
+    "My favorite racer! Saved the crispy edges off the flat-top.",
+    "Half the block asks when you're dropping another track.",
+    "Keep cooking with Yoyi and I'll blast your tape off the truck."
+   ],
+   "flat": [
+    "What's the word on the water, {mynum}?",
+    "Pull up. Cold soda's already in the cooler for you.",
+    "You look sharper than last week."
+   ],
+   "down": [
+    "Glad it's you. Needed somebody real at the window tonight.",
+    "Uncle's truck needs an alternator before Friday. Always something.",
+    "Tough shift, friend."
+   ],
+   "cold": [
+    "Thought we were tighter than that.",
+    "Give me a minute to cool down.",
+    "Not tonight."
+   ]
+  },
+  "3": {
+   "up": [
+    "Family discount is permanent — keep your wallet in your pocket.",
+    "{mynum}! Sampled ocean chop under a snare loop. Pure gold.",
+    "Every time you pull up, the whole corner jumps ten notches.",
+    "Tell Rory I wrapped a plate in foil before the rush hits.",
+    "Miami's got your back — and so does this truck."
+   ],
+   "flat": [
+    "Good seeing you. Grill's hot, headphones are charged.",
+    "Sit by the speaker and tell me who's loud at the marina.",
+    "Your corner of the bay feels louder when you're in town.",
+    "Saved the good limes behind the counter for you.",
+    "Always got your back on this strip."
+   ],
+   "down": [
+    "Long night, dead block — glad you walked over.",
+    "Sit with me while I lock up the awning, yeah?",
+    "You're one of the few who checks in when nothing's free."
+   ],
+   "cold": [
+    "I don't hold grudges long, but don't play me.",
+    "We need to talk straight before we're cool again.",
+    "Leave it for tomorrow."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Two tacos, eight bucks. Exact change.",
+    "Menu's on the window.",
+    "Next in line."
+   ],
+   "flat": [
+    "Grill's busy. Order or step left.",
+    "Yeah. What do you want?",
+    "No extra sauce today."
+   ],
+   "down": [
+    "Long shift. Not chatting.",
+    "Just pay and go.",
+    "Music's loud for a reason."
+   ],
+   "cold": [
+    "Window's closing.",
+    "Try down the block.",
+    "We're good here."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "kiko_c_mend",
+   "ask": "Patch things up with Kiko",
+   "st": -1,
+   "line": "I feed half this block on trust. Don't leave me sideways when I help.",
+   "opts": [
+    {
+     "t": "My fault, Kiko. Won't happen again.",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Kiko taps the metal counter twice and nods. 'Alright. We're good.'"
+    },
+    {
+     "t": "Let me buy the next tray for the crew.",
+     "cost": 20,
+     "tone": "sweet",
+     "fx": {
+      "b": 7,
+      "t": 10
+     },
+     "r": "Kiko cracks a grin. 'Smart move.'"
+    }
+   ]
+  },
+  {
+   "id": "kiko_c_beats",
+   "ask": "Ask Kiko about making beats in the truck",
+   "st": 0,
+   "line": "Chop onions at noon, chop drums at three. Same wrist rhythm.",
+   "opts": [
+    {
+     "t": "Play me what you're cooking right now",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "xp": {
+       "flow": 6
+      },
+      "mrep": 2
+     },
+     "r": "Kiko passes one earbud across the window — the bass hits hard."
+    },
+    {
+     "t": "Next time I record, let's build a groove together",
+     "tone": "wild",
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "xp": {
+       "flow": 4,
+       "charm": 3
+      }
+     },
+     "r": "'Say less!' Kiko grins wide."
+    }
+   ]
+  },
+  {
+   "id": "kiko_c_yoyi",
+   "ask": "Ask how Kiko met Yoyi",
+   "st": 1,
+   "line": "Brought a rough demo and twenty bucks. Yoyi fixed it free — never forgot.",
+   "opts": [
+    {
+     "t": "That sounds exactly like Yoyi",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "t": 5,
+      "bk": {
+       "yoyi": 2
+      },
+      "know": 1
+     },
+     "r": "Kiko smiles. 'Real ones remember who opened the door.'"
+    },
+    {
+     "t": "No wonder you still drop tacos at the studio",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "pmood": 3,
+      "know": 1
+     },
+     "r": "'Loyalty tastes better with hot sauce,' Kiko says."
+    }
+   ]
+  },
+  {
+   "id": "kiko_c_river",
+   "ask": "Ask what Kiko sees by the river late at night",
+   "st": 2,
+   "line": "Park past midnight and nobody sees you. Black trucks roll out riding low.",
+   "opts": [
+    {
+     "t": "Keep your head down — stay clear of Boyd's mess",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "know": 2
+     },
+     "r": "Kiko taps his temple. 'Eyes open, mouth shut — unless it's you.'"
+    },
+    {
+     "t": "If trouble heads toward Bay 7, text me",
+     "tone": "cool",
+     "fx": {
+      "b": 5,
+      "t": 6,
+      "know": 2
+     },
+     "r": "'You'll know five minutes before they turn the corner,' Kiko promises."
+    }
+   ]
+  },
+  {
+   "id": "kiko_c_dream",
+   "ask": "Ask what Kiko's big play is",
+   "st": 3,
+   "line": "Waterfront taco spot with a beat booth in back. Zero velvet rope.",
+   "opts": [
+    {
+     "t": "I'll play opening night for free",
+     "tone": "bold",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "mrep": 3,
+      "know": 3
+     },
+     "r": "Kiko slams the counter grinning. 'Booked! You're headlining!'"
+    },
+    {
+     "t": "Half the bay would live in that booth",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4
+     },
+     "r": "'That's the whole dream,' Kiko says warmly."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Best bassline I ever heard came from a loose city bus exhaust.",
+    "Miami's loud, messy, and unbeatable when the breeze hits right."
+   ],
+   "flat": [
+    "Same hustle every afternoon, different faces at the window.",
+    "Appreciated, friend — everybody talks, few actually listen."
+   ],
+   "down": [
+    "Long shift. Thanks for letting me vent without fixing it.",
+    "Tomorrow's a fresh prep sheet."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Alright, you almost made me drop the spatula!",
+    "That's a bar right there."
+   ],
+   "flat": [
+    "Heh — okay, good one.",
+    "You're getting smoother on land too."
+   ],
+   "down": [
+    "Needed that laugh. Respect.",
+    "Okay, mood's already back up two points."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "First place! Tacos on the house — well, at least yours!",
+   "Miami's finest! You owned that whole bay."
+  ],
+  "pod": [
+   "Podium finish! Grab a cold soda on the house, champ.",
+   "Clean hardware! The whole strip is talking."
+  ],
+  "pts": [
+   "Points on the board — keep stacking them till Havasu.",
+   "Smart ride. You stayed upright and kept moving."
+  ],
+  "back": [
+   "Tough water, no stress. Eat hot and bounce back next round.",
+   "Everybody hits a bad bounce. Next moto's yours."
+  ],
+  "dnf": [
+   "Rough break on the ski. Sit by the truck till the smoke clears.",
+   "Engines quit; riders don't. You'll be back."
+  ],
+  "crash": [
+   "Glad you're walking! Sit down — water and hot food coming right up.",
+   "Scared half the block with that spill. Take it easy tonight."
+  ]
+ },
+ "beats": [
+  {
+   "id": "kiko_session",
+   "k": "kiko",
+   "title": "Tailgate Beat",
+   "at": "floodgate",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "when": {
+    "b": 15
+   },
+   "scene": [
+    {
+     "bg": "floodgate",
+     "light": "night",
+     "who": [
+      [
+       "kiko",
+       "up"
+      ]
+     ],
+     "shot": "Kiko leaning out of a lit taco truck window at night near a Miami club, holding a small sampler pad, grinning.",
+     "say": [
+      [
+       "kiko",
+       "Club line's slow — hop on this eight-bar loop before the rush."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Drop a quick verse by the truck speakers",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 4,
+      "mrep": 4,
+      "fol": 500,
+      "xp": {
+       "flow": 8
+      },
+      "mem": "Freestyled outside the taco truck for the club line"
+     },
+     "r": "Twenty people pull out phones and start nodding on the curb."
+    },
+    {
+     "t": "Hang back and help Kiko tweak the drum groove",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 6,
+      "mrep": 2,
+      "xp": {
+       "flow": 6
+      },
+      "mem": "Helped fine-tune a fresh beat at the truck"
+     },
+     "r": "The snare locks in tight — Kiko saves the file immediately."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "kiko_t_food",
+   "text": "Fresh batch off the grill near Bay 7. Walk over before Ronny eats it all.",
+   "opts": [
+    {
+     "t": "Save me two plates!",
+     "tone": "funny",
+     "fx": {
+      "b": 3,
+      "en": 8
+     }
+    },
+    {
+     "t": "Appreciate you, Kiko",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Still spinning beats out the taco truck — now with a two-block line.",
+   "card": {
+    "lines": [
+     "Kiko parks by the bay with louder speakers and your plate behind the till."
+    ]
+   }
+  }
+ ]
+}

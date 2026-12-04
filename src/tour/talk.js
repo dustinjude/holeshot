@@ -18,15 +18,306 @@ const SAY={url:"/api/tour-talk",visit:6,day:30,person:10,cap:6,wait:15000,off:0,
 const sayOn=()=>!SAY.off&&SAY.now()>=SAY.until&&adult()&&typeof fetch==="function"&&globalThis.navigator?.onLine!==false;
 Object.defineProperty(HOOK,"talk",{configurable:true,enumerable:true,get:()=>sayOn()?sayOpen:null,set:()=>{}});
 
-// Today's counts: {dn, n (lines today), pp:{k:{n, b, t}}}.
+// Today's counts: {dn, n (lines today), pp:{k:{n, b, t, sp, acts}}}.
 function said(){if(!S.said||S.said.dn!==S.dn)S.said={dn:S.dn,n:0,pp:{}};return S.said}
-const saidK=k=>{const d=said();return d.pp[k]||(d.pp[k]={n:0,b:0,t:0,sp:0})};
+const saidK=k=>{const d=said();return d.pp[k]||(d.pp[k]={n:0,b:0,t:0,sp:0,acts:[]})};
+// Active plans / invites agreed to inside AI chat (persisted on S.aiPlans across scenes, Here & 3D).
+function aiPlans(){
+  if(!S)return [];
+  if(!Array.isArray(S.aiPlans))S.aiPlans=[];
+  S.aiPlans=S.aiPlans.filter(pl=>pl&&P[pl.k]&&(S.dn-(pl.dn||0)<=2)&&(!pl.c||pl.c===S.c||P[pl.k].c==="tr"));
+  return S.aiPlans;
+}
+function aiPlanAdd(pl){
+  if(!S||!pl||!pl.k||!P[pl.k])return null;
+  const list=aiPlans();
+  const idx=list.findIndex(x=>x.k===pl.k&&x.kind===pl.kind);
+  const rec=Object.assign({id:pl.kind+":"+pl.k,dn:S.dn,c:S.c,at:HOOK.where(pl.k)||S.at||""},pl);
+  if(idx>=0)list[idx]=rec;else list.unshift(rec);
+  if(list.length>6)list.length=6;
+  return rec;
+}
+function aiPlanDone(id){
+  if(!S||!Array.isArray(S.aiPlans))return;
+  S.aiPlans=S.aiPlans.filter(x=>x.id!==id);
+}
+function sayInfer3dAct(k,text){
+  const s=String(text||"").toLowerCase();
+  const tags=typeof wTags==="function"?wTags(k):[];
+  if(/wrench|ski|hull|impeller|tune|setup|plug|pit|bench|shop/.test(s))return "wrench";
+  if(/mic|freestyle|beat|music|song|track|stage|jam|rap|verse/.test(s))return "mic";
+  if(/sunset|bay|water|overlook|view|quiet|breeze|stars|pier|rail/.test(s))return "lookout";
+  if(/drink|bar|round|beer|cocktail|shot|booth|coffee|eat|food/.test(s)&&!(typeof shieldK==="function"&&shieldK(k,"nightlife")))return "bar";
+  if(/race|sprint|buoy|grudge|line up|slip/.test(s))return "launch";
+  if(tags.includes("wrench"))return "wrench";
+  if(tags.includes("music"))return "mic";
+  if(typeof wDrinkOk==="function"&&wDrinkOk(k))return "bar";
+  return "lookout";
+}
+function sayActLabel(act,name){
+  const map={
+    bar:"Grab a drink with "+name,
+    wrench:"Wrench on your ski with "+name,
+    mic:"Jam at the stage with "+name,
+    lookout:"Watch the bay with "+name,
+    launch:"Sprint off the slip with "+name
+  };
+  return map[act]||("Hang out with "+name);
+}
+// Launch the real gameplay follow-through for an AI-agreed plan (works from 2D chat, Here tab, or 3D hub).
+function sayRunPlan(pl,opts){
+  if(!pl||!P[pl.k])return false;
+  const k=pl.k, q=P[k], p=pp(k), in3d=!!(opts&&opts.in3d);
+  aiPlanDone(pl.id);
+  meet(k); p.cx=S.dn;
+  if(typeof fxDo==="function")fxDo(k,{b:2,t:2});
+  // If we're in 2D and the character is somewhere else in town, move there smoothly before starting.
+  const where=HOOK.where(k);
+  if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"){S.at=where;}
+  if(pl.kind==="date"){
+    if(in3d&&typeof walk3Close==="function")walk3Close(true);
+    // Prefer a written date for this character if one is available right now, otherwise launch Slip Away directly.
+    const dList=typeof linesOf==="function"?arr(linesOf(k).dates):[];
+    const match=dList.find(d=>{
+      const dp=typeof DATES==="object"&&DATES[d.plan];
+      return dp&&(!dp.cost||S.cash>=dp.cost)&&(!d.when||typeof whenOk!=="function"||whenOk(k,d.when));
+    });
+    if(match&&typeof playDate==="function"){playDate(k,match,DATES[match.plan]); return true;}
+    if(typeof runRelDate==="function"){runRelDate(k); return true;}
+  }
+  if(pl.kind==="commit"){
+    if(in3d&&typeof walk3Close==="function")walk3Close(true);
+    if(typeof wRelDefineStep==="function"&&wRelDefineStep(k)&&typeof runRelDefine==="function"){runRelDefine(k); return true;}
+    if(typeof romOk==="function"&&romOk(k)){
+      const nextSt=p.st===8?2:p.st<2?2:Math.min(3,p.st+1);
+      if(typeof setSt==="function")setSt(k,nextSt);else p.st=nextSt;
+      if(typeof fxDo==="function")fxDo(k,{b:3,t:3,sp:4,mem:"Agreed to take things seriously together"});
+      log("You and "+q.n+" put it on the table — things just shifted for real.");
+      render();
+      return true;
+    }
+  }
+  if(pl.kind==="race"){
+    if(in3d&&typeof walk3Close==="function")walk3Close(true);
+    if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k)&&typeof runGrudgeRace==="function"){runGrudgeRace(k); return true;}
+    if(HOOK&&HOOK.ride){
+      HOOK.ride({mode:"practice",laps:1,water:S.c||"mia"},()=>{
+        if(typeof xp==="function")xp("ride",8);
+        if(typeof fxDo==="function")fxDo(k,{b:3,t:2,mem:"Ran a quick water sprint together"});
+        log("You and "+q.n+" ripped a fast warm-up sprint off the slip.");
+        render();
+      });
+      return true;
+    }
+  }
+  if(pl.kind==="walk"){
+    if(in3d&&typeof walk3Follow==="function"){walk3Follow(k); return true;}
+    if(typeof walk3Open==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+      HOOK.shut();
+      walk3Open(k);
+      return true;
+    }
+  }
+  if(pl.kind==="hangout"||pl.kind==="plan"){
+    const act=pl.act||sayInfer3dAct(k,pl.label);
+    if(in3d&&typeof walk3DoActivity==="function"){walk3DoActivity(k,act); return true;}
+    if(typeof HANGOUTS!=="undefined"&&Array.isArray(HANGOUTS)&&typeof runHangout==="function"){
+      const tags=typeof wTags==="function"?wTags(k):[];
+      const prefMap={bar:["h_nightcap","h_coffee","h_streetfood"],wrench:["h_wrench","h_craft"],mic:["h_freestyle","h_photo"],lookout:["h_dockwalk","h_sunset","h_coffee"],launch:["h_buoys","h_startdrill"]};
+      const prefs=prefMap[act]||[];
+      let h=HANGOUTS.find(x=>prefs.includes(x.id)&&(!x.ok||x.ok(k)));
+      if(!h)h=HANGOUTS.find(x=>x.tags.some(tg=>tags.includes(tg))&&(!x.ok||x.ok(k)));
+      if(!h)h=HANGOUTS.find(x=>!x.ok||x.ok(k));
+      if(h){runHangout(k,h); return true;}
+    }
+  }
+  if(typeof talkTo==="function"){talkTo(k); return true;}
+  return false;
+}
+
+// Apply structured gameplay outcome from /api/tour-talk (`action` + `actionNote`) and return {badges, plan, cta}.
+function sayApplyAction(k,o,opts){
+  const res={badges:[],plan:null,cta:null,didFollow:false};
+  if(!S||!P[k]||!o)return res;
+  const rawAct=String(o.action||"none").toLowerCase().trim();
+  if(!rawAct||rawAct==="none")return res;
+  const q=P[k], p=pp(k), love=typeof romOk==="function"&&romOk(k), dk=saidK(k);
+  if(!Array.isArray(dk.acts))dk.acts=[];
+  const firstAct=!dk.acts.includes(rawAct);
+  const note=String(o.actionNote||"").replace(/[\u0000-\u001f\u007f<>]/g," ").trim().slice(0,45);
+  const in3d=!!(opts&&opts.in3d);
+
+  if(rawAct==="date"){
+    if(!love)return res;
+    if(firstAct){
+      dk.acts.push(rawAct);
+      if(p.st===0){if(typeof setSt==="function")setSt(k,1);else p.st=1; res.badges.push("Flirting");}
+      fxDo(k,{b:2,sp:4,mem:note||("Agreed to go out together in "+(townName(S.c)||"town"))});
+      res.badges.push("♥ Date Agreed");
+    }
+    const plan=aiPlanAdd({k,kind:"date",label:note||("Date with "+q.n),act:"lookout"});
+    res.plan=plan;
+    res.cta={kind:"date",heart:true,label:"♥ Go on date with "+q.n+" now",run:()=>sayRunPlan(plan,{in3d})};
+    log("You and "+q.n+" agreed to go out"+(note?" ("+note+")":"")+".");
+    return res;
+  }
+
+  if(rawAct==="commit"){
+    if(!love)return res;
+    if(firstAct){
+      dk.acts.push(rawAct);
+      if(p.st===8){
+        if(typeof setSt==="function")setSt(k,2);else p.st=2;
+        if(typeof jlAdd==="function")jlAdd(k,-15);else p.jl=Math.max(0,(p.jl||0)-15);
+        fxDo(k,{b:3,t:3,sp:4,mem:"Talked through the break and got back together"});
+        res.badges.push("♥ Back Together");
+        log("You and "+q.n+" got back on the same page.");
+        return res;
+      }
+      if(p.st<2){
+        if(typeof setSt==="function")setSt(k,p.st===0?1:2);else p.st=p.st===0?1:2;
+      }
+      fxDo(k,{b:3,t:3,sp:4,mem:note||"Talked openly about where you stand"});
+      res.badges.push("♥ Relationship Deepened");
+    }
+    const canDef=typeof wRelDefineStep==="function"&&wRelDefineStep(k);
+    const plan=aiPlanAdd({k,kind:"commit",label:note||("Define things with "+q.n)});
+    res.plan=plan;
+    res.cta={kind:"commit",heart:true,label:canDef?"♥ "+canDef.label:"♥ Make it official with "+q.n,run:()=>sayRunPlan(plan,{in3d})};
+    log(q.n+" is ready to take things further with you.");
+    return res;
+  }
+
+  if(rawAct==="race"){
+    if(firstAct){
+      dk.acts.push(rawAct);
+      fxDo(k,{b:1,mem:note||("Set up a head-to-head water challenge with "+q.n)});
+      res.badges.push("⚡ Race Challenge On");
+    }
+    const plan=aiPlanAdd({k,kind:"race",label:note||("Race vs "+q.n),act:"launch"});
+    res.plan=plan;
+    const isRacer=typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
+    res.cta={kind:"race",label:isRacer?"⚡ Line up grudge race vs "+q.n:"⚡ Run practice sprint with "+q.n,run:()=>sayRunPlan(plan,{in3d})};
+    log(q.n+" accepted your challenge on the water.");
+    return res;
+  }
+
+  if(rawAct==="walk"){
+    if(firstAct){
+      dk.acts.push(rawAct);
+      fxDo(k,{b:1});
+    }
+    if(in3d&&typeof walk3Follow==="function"){
+      walk3Follow(k);
+      res.didFollow=true;
+      res.badges.push("Walking Together");
+      return res;
+    }
+    const plan=aiPlanAdd({k,kind:"walk",label:note||("Walk the marina with "+q.n)});
+    res.plan=plan;
+    if(typeof walk3Open==="function"&&(typeof walk3Ok!=="function"||walk3Ok(S.at))){
+      res.cta={kind:"walk",label:"Walk the 3D marina with "+q.n,run:()=>sayRunPlan(plan,{in3d:false})};
+      res.badges.push("Walking Invite");
+    }
+    return res;
+  }
+
+  if(rawAct==="hangout"){
+    const act=sayInfer3dAct(k,(note||"")+" "+(o.say||""));
+    if(firstAct){
+      dk.acts.push(rawAct);
+      fxDo(k,{b:2,mem:note||("Agreed to "+sayActLabel(act,q.n).toLowerCase())});
+      res.badges.push("Activity Agreed");
+    }
+    const plan=aiPlanAdd({k,kind:"hangout",label:note||sayActLabel(act,q.n),act});
+    res.plan=plan;
+    res.cta={kind:"hangout",label:(in3d?"Do it now: ":"Go now: ")+sayActLabel(act,q.n),run:()=>sayRunPlan(plan,{in3d})};
+    log("You and "+q.n+" agreed to "+sayActLabel(act,q.n).toLowerCase()+".");
+    return res;
+  }
+
+  if(rawAct==="makeup"){
+    if(firstAct){
+      dk.acts.push(rawAct);
+      if(love){
+        if(typeof jlAdd==="function")jlAdd(k,-16);else p.jl=Math.max(0,(p.jl||0)-16);
+      }
+      if(p.mood==="cold")p.mood="flat";
+      fxDo(k,{b:2,t:3,mem:note||"Cleared the air and squashed the tension"});
+      res.badges.push(love?"Air Cleared · Jealousy Cooled":"Air Cleared · +Trust");
+      log("You and "+q.n+" cleared the air.");
+    }
+    if(love&&p.st===8){
+      const plan=aiPlanAdd({k,kind:"commit",label:"Get back together with "+q.n});
+      res.plan=plan;
+      res.cta={kind:"commit",heart:true,label:"♥ Talk about getting back together",run:()=>sayRunPlan(plan,{in3d})};
+    }
+    return res;
+  }
+
+  if(rawAct==="tune"){
+    if(firstAct){
+      dk.acts.push(rawAct);
+      if(typeof S.wear==="number"&&S.wear>0)S.wear=Math.max(0,S.wear-8);
+      if(typeof xp==="function")xp("wrench",4);
+      const edgeTag="ai:"+k+":"+S.leg;
+      if(Array.isArray(S.edge)&&!S.edge.some(e=>e&&e.src===edgeTag)){
+        S.edge.push({src:edgeTag,leg:S.leg,turn:.005});
+        res.badges.push("-8% Wear · +Turn Edge");
+      }else{
+        res.badges.push("-8% Wear · +Wrench XP");
+      }
+      fxDo(k,{t:1,mem:note||"Shared a useful ski setup tip"});
+      log(q.n+"'s setup tip shaved wear and dialed in your cornering.");
+    }
+    return res;
+  }
+
+  if(rawAct==="plan"){
+    const act=sayInfer3dAct(k,(note||"")+" "+(o.say||""));
+    const plan=aiPlanAdd({k,kind:"plan",label:note||("Meet up with "+q.n),act});
+    res.plan=plan;
+    if(firstAct){
+      dk.acts.push(rawAct);
+      fxDo(k,{b:1,t:1,mem:note||("Made plans to meet up with "+q.n)});
+      res.badges.push("Plan Saved");
+    }
+    res.cta={kind:"plan",label:in3d?"Do it now: "+sayActLabel(act,q.n):"Follow through: "+plan.label,run:()=>sayRunPlan(plan,{in3d})};
+    log("Saved plan with "+q.n+": "+(plan.label)+".");
+    return res;
+  }
+
+  return res;
+}
+
 // The visit: the same person in the same slot. Leaving and coming back in the slot continues it.
-function visit(k){const id=k+":"+now();if(!SAY.v||SAY.v.id!==id)SAY.v={id,k,hist:[],n:0};return SAY.v}
+function visit(k){const id=k+":"+now();if(!SAY.v||SAY.v.id!==id)SAY.v={id,k,hist:[],n:0,lastImpact:null};return SAY.v}
 const sayLeft=k=>{const id=k+":"+now(),vn=SAY.v&&SAY.v.id===id?SAY.v.n:0;return Math.min(SAY.visit-vn,SAY.day-said().n,SAY.person-saidK(k).n)};
 const sayRemote=(k,o)=>o&&o.remote!=null?!!o.remote:HOOK.where(k)!==S.at;
 // The panel: the place (or the phone) with the person's face, the words over it.
 const sayPanel=(k,remote)=>({kind:"card",bg:remote?"black":S.at,who:[[k,pp(k).mood]]});
+
+// Contextual starter prompt chips so players immediately see what live AI chat can trigger (strictly age & shield safe).
+function sayPrompts(k,in3d){
+  if(!P||!P[k])return [];
+  const q=P[k], p=pp(k), love=typeof romOk==="function"&&romOk(k);
+  const role=String(q.role||"").toLowerCase();
+  const canDrink=!(typeof youngK==="function"&&youngK(k))&&(typeof wDrinkOk!=="function"||wDrinkOk(k))&&!(typeof shieldK==="function"&&shieldK(k,"nightlife"));
+  const list=[], push=(t,cls="")=>{if(t&&!list.some(x=>x.t===t))list.push({t,cls});};
+  if(love){
+    if((p.jl||0)>=20||p.mood==="cold"||p.st===8)push("Can we talk and clear the air?","rom");
+    else if(typeof HOOK.heartOk==="function"&&HOOK.heartOk(k,{heart:true,gate:"ask"}))push("Want to go out together later?","rom");
+    else push("Got a quiet minute away from the crowd?","rom");
+  }
+  if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k))push("Line up on the water for a run?","hot");
+  if(/mechanic|wrench|fabricator|hull|shop/.test(role)||(S&&(S.wear||0)>=18))push("Any tips to dial in my ski setup?","hot");
+  if(/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux")push("Want to jam at the sound stage?","hot");
+  if(canDrink)push("Want to grab a drink together?");
+  if(!in3d&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))push("Walk the marina dock with me?");
+  push("How's the paddock feeling this week?");
+  push("Watch the water with me for a minute?");
+  return list.slice(0,3);
+}
 
 function sayOpen(k,o){
   if(!P[k])return;
@@ -40,18 +331,37 @@ function sayOpen(k,o){
   const hist=v.hist.slice(-4).map(h=>`<p class="say${h.r==="me"?" me":""}"><b>${h.r==="me"?"You":esc(q.n)}</b> ${esc(h.t)}</p>`).join("");
   const ch=[];
   let x=hist;
+  const imp=v.lastImpact;
+  if(imp&&imp.badges&&imp.badges.length){
+    x+=`<div class="say-imp">${imp.badges.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`;
+  }
   if(left>0&&sayOn()){
+    const chips=sayPrompts(k,false);
+    const chipHtml=chips.length?`<div class="say-chips" aria-label="Conversation ideas">${chips.map(c=>`<button type="button" class="say-chip${c.cls?" "+c.cls:""}" data-saychip="${esc(c.t)}">${esc(c.t)}</button>`).join("")}</div>`:"";
     x+=`<label class="sayl" for="say">${remote?"On the phone with ":"Say something to "}${esc(q.n)}</label>`+
       `<input id="say" class="sayin" type="text" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-describedby="say-note">`+
-      `<p class="fine" id="say-note">An AI model reads what you type and writes ${esc(q.n)}'s reply. Keep it in the story; leave out anything personal.</p>`;
+      chipHtml+
+      `<p class="fine" id="say-note">An AI model reads what you type and replies in character — plans, dates, and tips you agree to carry into the game.</p>`;
     // Say it waits for words: a tap with nothing typed would only redraw this.
     ch.push(["Say it",()=>saySend(k),true]);
   }else x+=`<p class="cap">${esc(q.n)} has said enough for now.</p>`;
+  if(imp&&imp.cta&&typeof imp.cta.run==="function"){
+    ch.push([imp.cta.label,()=>{const fn=imp.cta.run; v.lastImpact=null; HOOK.shut(); fn();}]);
+  }
   ch.push(["Leave it there",()=>sayBye(k)]);
   if(!v.owe)ch.push(["Back to written choices",()=>sayBack(k)]);
   modal(q.n,x,ch,0,sayPanel(k,remote));
 }
-// Typing turns Say it on; Enter sends.
+// Typing turns Say it on; Enter sends; tapping a starter chip fills #say and enables Say it.
+root.addEventListener("click",e=>{
+  const chip=e.target&&e.target.closest?e.target.closest("[data-saychip]"):null;
+  if(!chip)return;
+  const inp=$("say");
+  if(!inp)return;
+  inp.value=chip.getAttribute("data-saychip")||"";
+  inp.dispatchEvent(new Event("input",{bubbles:true}));
+  try{inp.focus();}catch(err){}
+});
 root.addEventListener("input",e=>{
   if(!e.target||e.target.id!=="say"||!modal.ch[0]||modal.ch[0][0]!=="Say it")return;
   const on=!!e.target.value.trim();modal.ch[0][2]=!on;
@@ -126,6 +436,15 @@ function sayRel(k,p,love){
   if(bars>=2&&!(CITY0&&CITY0.crime===false)&&!(q&&arr(q.shield).includes("crime")))o.heat=bars;
   return Object.keys(o).length?o:null;
 }
+// Compact capability flags so Gemini knows what real game outcomes are possible right now.
+function sayCaps(k,love,remote){
+  const o={};
+  if(love&&typeof HOOK.heartOk==="function"&&HOOK.heartOk(k,{heart:true,gate:"ask"}))o.date=1;
+  if(love&&typeof wRelDefineStep==="function"&&wRelDefineStep(k))o.commit=1;
+  if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k))o.race=1;
+  if(!remote&&(typeof walk3Ok!=="function"||walk3Ok(S.at)))o.walk=1;
+  return Object.keys(o).length?o:null;
+}
 // The body: short fields only, as tour-talk.mts reads them.
 function sayBody(k,t,remote){
   const q=P[k],p=pp(k),v=visit(k),love=typeof romOk==="function"&&romOk(k);
@@ -144,6 +463,7 @@ function sayBody(k,t,remote){
   const rc=sayRace();if(rc)b.race=rc;
   const rv=sayRv(k);if(rv)b.rv=rv;
   const rl=sayRel(k,p,love);if(rl)b.rel=rl;
+  const cp=sayCaps(k,love,remote);if(cp)b.caps=cp;
   return b;
 }
 function saySend(k){
@@ -160,7 +480,7 @@ function saySend(k){
       if(st===403||st===404||st===405||st===503)SAY.off=1;else if(st===429)SAY.until=SAY.now()+60000;
       sayFail(k,st)});
 }
-// The reply lands: shown escaped, its numbers clamped (−3 to 3 a line, ±6 a day per person), applied through FX.
+// The reply lands: shown escaped, its numbers clamped (−3 to 3 a line, ±6 a day per person), applied through FX + structured actions.
 function sayLand(k,t,o){
   const q=P[k],v=visit(k),say=String(o&&o.say||"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,420);
   if(!say||S.over)return sayFail(k,0);
@@ -178,12 +498,19 @@ function sayLand(k,t,o){
   const a=snap(),spBefore=typeof sparkTell==="function"?sparkTell(k):"";
   pp(k).cx=S.dn;
   fxDo(k,fx);
+  const actRes=sayApplyAction(k,o,{in3d:false});
   if(v.n===1)xp("charm");
   v.hist.push({r:"me",t},{r:"them",t:say});v.hist=v.hist.slice(-8);
   log(q.n+": "+say);blog(q.n+": "+say);
   const spAfter=love&&typeof sparkTell==="function"?sparkTell(k):"";
   const ds=deltas(a,snap());
   if(gsp>0&&spAfter&&spAfter!==spBefore)ds.push(q.n+": "+spAfter);
+  const impBadges=[];
+  if(gb)impBadges.push((gb>0?"+":"")+gb+" Bond");
+  if(gt)impBadges.push((gt>0?"+":"")+gt+" Trust");
+  if(gsp)impBadges.push("♥ "+(gsp>0?"+":"")+gsp+" Spark");
+  for(const b of actRes.badges){impBadges.push(b); ds.push(q.n+": "+b);}
+  v.lastImpact=(impBadges.length||actRes.cta)?{badges:impBadges,cta:actRes.cta}:null;
   HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(ds);
 }
 function sayFail(k,st){
@@ -203,4 +530,4 @@ function sayBack(k){
 }
 function sayBye(k){const v=visit(k);if((v.n||v.owe)&&!v.spent){v.spent=1;afterScene(1)}}
 
-if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,said,visit,sayLeft});
+if(window.__tourTest)window.__k8=Object.assign(window.__k8||{},{SAY,sayBody,sayOpen,sayPrompts,said,visit,sayLeft,sayLand,sayApplyAction,aiPlans,sayRunPlan});

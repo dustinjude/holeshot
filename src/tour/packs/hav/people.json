@@ -27,13 +27,46 @@
    "race": "an old black shorty wetsuit under a faded copper-and-cream jersey with blank panels, a white open-face helmet"
   },
   "sched": [
-   ["coppercove", 6, 9, {"wd": [4]}],
-   ["rvpark", 7, 22, {}]
+   [
+    "coppercove",
+    6,
+    9,
+    {
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "rvpark",
+    7,
+    22,
+    {}
+   ]
   ],
-  "ties": {"dutch": 2, "tamsin": 1},
-  "treat": ["A cold root beer in a glass bottle", 3],
-  "moods": ["flat", "up", "down", "cold"],
-  "guest": {"name": "EARL", "num": 86, "hull": "#e8e2d0", "trim": "#c56a2d", "launch": 0.98, "corner": 1.0, "chopR": 0.98}
+  "ties": {
+   "dutch": 2,
+   "tamsin": 1
+  },
+  "treat": [
+   "A cold root beer in a glass bottle",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ],
+  "guest": {
+   "name": "EARL",
+   "num": 86,
+   "hull": "#e8e2d0",
+   "trim": "#c56a2d",
+   "launch": 0.98,
+   "corner": 1.0,
+   "chopR": 0.98
+  }
  },
  "dutch": {
   "n": "Dutch",
@@ -62,12 +95,40 @@
    "usual": "a sweat-stained wide-brim canvas hat, a pale long-sleeve fishing shirt with sun sleeves, polarised glasses on a cord, khaki work trousers"
   },
   "sched": [
-   ["coppercove", 13, 18, {"wd": [4, 6, 7]}],
-   ["guideboat", 5, 14, {}]
+   [
+    "coppercove",
+    13,
+    18,
+    {
+     "wd": [
+      4,
+      6,
+      7
+     ]
+    }
+   ],
+   [
+    "guideboat",
+    5,
+    14,
+    {}
+   ]
   ],
-  "ties": {"earl": 2, "maribel": 1, "tamsin": 1},
-  "treat": ["A thermos of hot black coffee", 3],
-  "moods": ["flat", "up", "down", "cold"]
+  "ties": {
+   "earl": 2,
+   "maribel": 1,
+   "tamsin": 1
+  },
+  "treat": [
+   "A thermos of hot black coffee",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  },
  "maribel": {
   "n": "Maribel",
@@ -96,12 +157,37 @@
    "usual": "a plain khaki polo with no insignia, a wide sun hat, a clipboard, a brass hose wrench on her belt, work boots"
   },
   "sched": [
-   ["decon", 20, 24, {"wd": [4]}],
-   ["decon", 6, 20, {}]
+   [
+    "decon",
+    20,
+    24,
+    {
+     "wd": [
+      4
+     ]
+    }
+   ],
+   [
+    "decon",
+    6,
+    20,
+    {}
+   ]
   ],
-  "ties": {"tamsin": 1, "dutch": 1},
-  "treat": ["A bag of fresh tamales from the market", 3],
-  "moods": ["flat", "up", "down", "cold"]
+  "ties": {
+   "tamsin": 1,
+   "dutch": 1
+  },
+  "treat": [
+   "A bag of fresh tamales from the market",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  },
  "tamsin": {
   "n": "Tamsin",
@@ -130,12 +216,39 @@
    "usual": "a rolled-sleeve white linen shirt, khaki shorts, two radios on her belt, a frayed straw hat, sunglasses pushed up"
   },
   "sched": [
-   ["channel", 20, 26, {"wd": [5, 6]}],
-   ["coppercove", 6, 20, {}]
+   [
+    "channel",
+    20,
+    26,
+    {
+     "wd": [
+      5,
+      6
+     ]
+    }
+   ],
+   [
+    "coppercove",
+    6,
+    20,
+    {}
+   ]
   ],
-  "ties": {"earl": 1, "maribel": 1, "dutch": 1},
-  "treat": ["Two spare radio batteries, charged", 3],
-  "moods": ["flat", "up", "down", "cold"]
+  "ties": {
+   "earl": 1,
+   "maribel": 1,
+   "dutch": 1
+  },
+  "treat": [
+   "Two spare radio batteries, charged",
+   3
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  },
  "kip": {
   "n": "Kip",
@@ -151,8 +264,76 @@
    "usual": "a grey fleece vest over a black hoodie, slim jeans, white sneakers, a smartwatch"
   },
   "sched": [
-   ["coppercove", 17, 22, {"wd": [5]}]
+   [
+    "coppercove",
+    17,
+    22,
+    {
+     "wd": [
+      5
+     ]
+    }
+   ]
   ],
-  "moods": ["up", "flat"]
+  "moods": [
+   "up",
+   "flat"
+  ]
+ },
+ "bree": {
+  "n": "Bree",
+  "full": "Bree Holloway",
+  "age": 30,
+  "g": "she",
+  "rom": 0,
+  "dz": "proud",
+  "role": "Desert custom-hull painter and Copper Cove freestyle judge who grew up wrenching beside the channel",
+  "v": "Sharp, sunny, no-nonsense desert local. Reads wind glare off the mesas like a clock. Respects clean lines and hates excuses; speaks fast and laughs louder than the generators.",
+  "know": [
+   "She painted her first race hull at nineteen in a tin garage outside Parker and still mixes her own flake clear-coat.",
+   "She judges the night freestyle show under the bridge and knows every rider who fakes big air from a shallow launch.",
+   "She turned down a shop job in Phoenix because she could not stand living two hours from the lake."
+  ],
+  "cold": "Lowers her spray mask, points at the waiting list on the wall, and says she is booked through winter.",
+  "mood": {
+   "up": "Paint flecks on her knuckles, grinning under a backward cap as boats rumble down the channel.",
+   "flat": "Squinting at the wind ripples on Copper Cove, clipboard tucked under one arm.",
+   "down": "Sitting on an overturned bucket in the shade, rubbing paint thinner off her wrists.",
+   "cold": "Sunglasses down, arms crossed, short and clipped."
+  },
+  "look": "an American woman of 30, sun-tanned skin, auburn braids tucked under a faded cap, hazel eyes, faint metallic paint flecks on her forearms",
+  "wear": {
+   "usual": "a faded desert-tan tank top, cutoff work shorts, dusty leather boots, a stopwatch on a lanyard"
+  },
+  "sched": [
+   [
+    "coppercove",
+    7,
+    17,
+    {}
+   ],
+   [
+    "channel",
+    17,
+    26,
+    {}
+   ]
+  ],
+  "ties": {
+   "tamsin": 2,
+   "earl": 2,
+   "maribel": 1,
+   "dutch": 1
+  },
+  "treat": [
+   "an ice-cold prickly pear lemonade",
+   4
+  ],
+  "moods": [
+   "flat",
+   "up",
+   "down",
+   "cold"
+  ]
  }
 }

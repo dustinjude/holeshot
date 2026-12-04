@@ -1,0 +1,429 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Welcome to the yard, {mynum}. Cedar smells better than fuel, no?",
+    "Good lines on your hull. Built for tight turns.",
+    "Watch the Gulf breeze after three. It turns sharper than it looks."
+   ],
+   "flat": [
+    "Planing ribs while the morning stays cool.",
+    "Faisal says you listen when people talk water. Rare on tour.",
+    "Hey. First week in Doha moves fast."
+   ],
+   "down": [
+    "Humidity warped a clean plank overnight. Starting again.",
+    "Noon glare beats the life out of timber and riders both.",
+    "Slow morning at the slipway."
+   ],
+   "cold": [
+    "Sharp chisel in my hand. Later.",
+    "Not now.",
+    "Need quiet on this joint."
+   ]
+  },
+  "1": {
+   "up": [
+    "Hey, {mynum}! Looked smooth out on the basin earlier.",
+    "Hamad says your corner entry made him rethink his trim.",
+    "Sit a minute — tea is still warm under the awning."
+   ],
+   "flat": [
+    "Basin looks flat until the seawall bounce hits turn three.",
+    "Anil stopped by looking for a brass fitting. Both phones ringing.",
+    "Good to see you back at the yard."
+   ],
+   "down": [
+    "Dust in my eyes and three hulls waiting on ribs.",
+    "Half the port crews rush jobs that deserve patience.",
+    "Long afternoon under the tin roof."
+   ],
+   "cold": [
+    "Give me ten minutes to finish this cut.",
+    "Later, {mynum}.",
+    "Short on patience right now."
+   ]
+  },
+  "2": {
+   "up": [
+    "There is the rider who actually reads the water! Grab a cup.",
+    "Saved you a seat where the shade catches the harbour draft.",
+    "Faisal smiles more when you drop by the yard, you know."
+   ],
+   "flat": [
+    "How is the ski holding up in this heat?",
+    "Quiet lanes at dusk beat every loud dock on earth.",
+    "Good seeing you, {mynum}."
+   ],
+   "down": [
+    "Glad you came by. Even good wood fights back some days.",
+    "Hands ache from the plane. Tea fixes half of it.",
+    "Big week coming up — keep your centre low."
+   ],
+   "cold": [
+    "Let us cool off before we talk.",
+    "Not right now.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "You carry yourself like a boatman now, {mynum}. Respect.",
+    "Win that basin and I will carve your number in cedar.",
+    "Best company this yard has had all season.",
+    "Harbour lamps look right behind a calm mind.",
+    "Always a warm glass waiting for you here."
+   ],
+   "flat": [
+    "Take five minutes off the clock. The basin will wait.",
+    "Any time you pass through Doha, my bench is open.",
+    "You kept your poise through a noisy opener.",
+    "Sit down — tell me how the hull felt today.",
+    "Good having a friend in the paddock."
+   ],
+   "down": [
+    "Season openers pass fast once the lights turn on.",
+    "Sit quiet with me while the dhows settle for the night.",
+    "Good sharing tea with someone who does not rush."
+   ],
+   "cold": [
+    "I thought we spoke plain with each other.",
+    "Come back when you want an honest talk.",
+    "Leave it for tonight."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Sawdust in the air today. Mind your step.",
+    "Busy bench, {mynum}.",
+    "Not much time to talk."
+   ],
+   "flat": [
+    "Wood does not like rushing.",
+    "Yeah.",
+    "Keep it short."
+   ],
+   "down": [
+    "Hot wind off the port today. Leave it.",
+    "Long shift at the cradle.",
+    "Another day."
+   ],
+   "cold": [
+    "Nothing to add.",
+    "Save it.",
+    "Busy."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "tariq_c_mend",
+   "ask": "Clear the air with Tariq",
+   "st": -1,
+   "line": "A crooked seam only gets worse if you hide it. Speak straight.",
+   "opts": [
+    {
+     "t": "I pushed past my place. We are square if you are.",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Tariq sets down his mallet and shakes your hand. 'Good. Fresh grain.'"
+    },
+    {
+     "t": "Let me buy the next karak in the lanes.",
+     "cost": 6,
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "Tariq's mouth twitches into a grin. 'Cardamom heavy. Deal.'"
+    }
+   ]
+  },
+  {
+   "id": "tariq_c_bounce",
+   "ask": "Ask Tariq how the walled basin rides",
+   "st": 0,
+   "line": "Stone walls bounce wakes right back across lap three. Ride light knees.",
+   "opts": [
+    {
+     "t": "That explains the weird chop off the wall",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "turn": 0.005
+      }
+     },
+     "r": "Tariq taps the bench. 'Respect the rebound and you pass two hulls.'"
+    },
+    {
+     "t": "Nothing beats learning from someone who built boats here",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 3
+     },
+     "r": "'Wood teaches you to listen to water,' Tariq smiles."
+    }
+   ]
+  },
+  {
+   "id": "tariq_c_craft",
+   "ask": "Ask how Tariq learned dhow carpentry",
+   "st": 1,
+   "line": "My uncle taught me by ear. Hit a plank and hear where it is tired.",
+   "opts": [
+    {
+     "t": "Carbon hulls are the same — you feel a soft spot first",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "know": 1
+     },
+     "r": "Tariq nods warmly. 'Different glue, same honest water.'"
+    },
+    {
+     "t": "Show me that balance board behind your bench",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "fit": 4
+      },
+      "know": 1
+     },
+     "r": "You hold thirty seconds without wobbling. Tariq actually applauds."
+    }
+   ]
+  },
+  {
+   "id": "tariq_c_yard",
+   "ask": "Ask what keeps Tariq at Faisal's yard",
+   "st": 2,
+   "line": "My mother lives two lanes away. Big shipyards pay more, not better.",
+   "opts": [
+    {
+     "t": "Family comes first — my grandmother keeps me grounded too",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "pmood": 4,
+      "know": 2
+     },
+     "r": "Tariq pours a second glass without asking. 'Then you already know.'"
+    },
+    {
+     "t": "Plus Faisal would be lost without your hands here",
+     "tone": "sweet",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "know": 2
+     },
+     "r": "'Never tell him that,' Tariq laughs softly. 'He will double my hours.'"
+    }
+   ]
+  },
+  {
+   "id": "tariq_c_season",
+   "ask": "Ask Tariq's advice for a long world tour",
+   "st": 3,
+   "line": "Nine stops means nine different winds. Leave yesterday's anger on shore.",
+   "opts": [
+    {
+     "t": "I am carrying that line all the way to Havasu",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "xp": {
+       "flow": 6
+      },
+      "know": 3
+     },
+     "r": "Tariq raises his glass of tea. 'Sail straight, {mynum}.'"
+    },
+    {
+     "t": "Save me a cedar keepsake if I take the podium",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4,
+      "know": 3
+     },
+     "r": "'Already picked the plank,' Tariq grins."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Good evening air off the basin tonight.",
+    "You have a calm way of telling a story."
+   ],
+   "flat": [
+    "Every season brings loud riders. Nice meeting a steady one.",
+    "Take a breath. The water is not running away."
+   ],
+   "down": [
+    "Long days add up in the knees. Rest when you can.",
+    "Shukran for sitting a minute."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Careful, you will make me slip with the plane.",
+    "Good one. Even Faisal would laugh at that."
+   ],
+   "flat": [
+    "Dry enough for the desert. I like it.",
+    "Earned a real grin with that."
+   ],
+   "down": [
+    "That took the edge off a long afternoon. Shukran.",
+    "Okay, that one landed."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Cleanest run on the basin all day! The whole yard cheered!",
+   "You read the seawall bounce like you grew up here. Well won!"
+  ],
+  "pod": [
+   "Podium in Doha! Hard-earned hardware on tricky water.",
+   "Steady hands, clean lines — proud to watch you up there."
+  ],
+  "pts": [
+   "Solid points for round one. Build from a straight keel.",
+   "Good composure out there when the rebound got ugly."
+  ],
+  "back": [
+   "First round humbles everyone once. Keep your head level.",
+   "Rough draw on the basin. Plenty of season left to climb."
+  ],
+  "dnf": [
+   "Hate seeing a good machine quit early. We will patch it.",
+   "Bad luck on the water. You handled it with class."
+  ],
+  "crash": [
+   "Hard spill — sit under the awning and catch your breath first.",
+   "Hulls mend faster than ribs. Glad you walked away standing."
+  ]
+ },
+ "beats": [
+  {
+   "id": "tariq_cedar",
+   "k": "tariq",
+   "title": "Cedar Balance",
+   "at": "yard",
+   "slot": [
+    "m",
+    "a"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "yard",
+     "light": "day",
+     "who": [
+      [
+       "tariq",
+       "up"
+      ]
+     ],
+     "shot": "Tariq stands under the shade awning at the boatyard in bright daylight, holding out a smooth hand-planed cedar balance board with a grin.",
+     "say": [
+      [
+       "tariq",
+       "Five minutes on my cedar roller. Best wake drill in the Gulf."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Test your stance on Tariq's balance board",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "fit": 6,
+       "ride": 5
+      },
+      "pmood": 4,
+      "mem": "Tested balance on his hand-carved cedar roller at the boatyard"
+     },
+     "r": "Your ankles burn for three minutes, then lock in solid. Tariq beams."
+    },
+    {
+     "t": "Share gahwa and talk hull geometry instead",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 6,
+      "xp": {
+       "wrench": 5
+      },
+      "en": 8,
+      "mem": "Talked hull geometry over coffee under the boatyard awning"
+     },
+     "r": "He sketches chine angles in sawdust — worth a second a lap."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "tariq_t_breeze",
+   "text": "North breeze just smoothed the basin out. Best water before noon.",
+   "opts": [
+    {
+     "t": "Heading down to the quay now — shukran!",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 4
+      }
+     }
+    },
+    {
+     "t": "Appreciate the weather eye, Tariq",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Still shaping cedar ribs beside Faisal's slipway, tracking every tour wind.",
+   "card": {
+    "lines": [
+     "A small hand-carved cedar plaque with your plate number hangs over his bench."
+    ]
+   }
+  }
+ ]
+}

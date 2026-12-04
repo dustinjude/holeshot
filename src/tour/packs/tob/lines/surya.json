@@ -1,0 +1,433 @@
+{
+ "greet": {
+  "0": {
+   "up": [
+    "Horas, {mynum}! Welcome nine hundred metres up! Thin air, fast lake!",
+    "Clean engine note on your ski — almost sings like a guitar.",
+    "Wait till two o'clock. The caldera wind writes a whole new song."
+   ],
+   "flat": [
+    "Checking injector lines before the Samosir crossing.",
+    "Togar told me you appreciate good music as much as speed.",
+    "Hey. Big race week on Lake Toba."
+   ],
+   "down": [
+    "Old diesel pump fought me all morning. Finally won.",
+    "Afternoon squall pushed chop right over the pier steps.",
+    "Tired hands today."
+   ],
+   "cold": [
+    "Tools out. Catch you later.",
+    "Not right now.",
+    "Engine work comes first."
+   ]
+  },
+  "1": {
+   "up": [
+    "Horas, {mynum}! Looked smooth gliding over the morning mist!",
+    "Poltak says you never complain about altitude — rare for visitors!",
+    "Pull up a bench tonight. Guitar comes off the nail at dusk."
+   ],
+   "flat": [
+    "High altitude steals a touch of top-end power. Lean into your corners.",
+    "Good seeing a rider who respects the lake's rhythm.",
+    "How is your hull feeling in highland air?"
+   ],
+   "down": [
+    "Ferry timber needs dry sun and the clouds keep teasing rain.",
+    "Worry about the water around the cages more every season.",
+    "Long afternoon on the pier."
+   ],
+   "cold": [
+    "Need ten minutes to finish bleeding this fuel line.",
+    "Later, {mynum}.",
+    "Not right now."
+   ]
+  },
+  "2": {
+   "up": [
+    "There is my musical racer! Coffee is dark and strong today!",
+    "Saved you a seat at the palm-wine stall under the tin roof.",
+    "Ompung Ruth smiled when I told her you liked the choir singing."
+   ],
+   "flat": [
+    "How is the ski breathing up in the clouds?",
+    "Pine scent off the hills beats fuel smoke any evening.",
+    "Good seeing you, {mynum}."
+   ],
+   "down": [
+    "Glad you drifted by. Some days an engine just wants company.",
+    "Hands smell like diesel and pine resin. Normal Toba week.",
+    "Big Sunday ahead — ride the wind's tempo, do not fight it."
+   ],
+   "cold": [
+    "Let us cool off before we talk.",
+    "Not tonight.",
+    "Give me space."
+   ]
+  },
+  "3": {
+   "up": [
+    "You ride the caldera wind like a Batak boatman now, {mynum}! Horas!",
+    "Take that Caldera Cup and we will play till the stars fade!",
+    "Togar, Poltak, and me are cheering loud from the grassy shore!",
+    "Best company on the Balige road all week.",
+    "Always a warm coffee and a spare guitar waiting for you here."
+   ],
+   "flat": [
+    "Sit down and listen to the lake settle for five minutes.",
+    "Any time you return to Sumatra, my pier is open.",
+    "You kept your grace in high air and heavy wind.",
+    "Tell me how the afternoon chop felt today.",
+    "Good having a real friend on the shore."
+   ],
+   "down": [
+    "Shore road feels quiet once the tour canopies come down.",
+    "Sit with me while the lights of Samosir blink across the water.",
+    "Good sharing quiet chords with somebody who listens."
+   ],
+   "cold": [
+    "I thought we played in tune with each other.",
+    "Come back when you want an honest talk.",
+    "Leave it for tonight."
+   ]
+  },
+  "-1": {
+   "up": [
+    "Ferry engine needs work today, {mynum}.",
+    "Busy shore this morning.",
+    "Not much time to talk."
+   ],
+   "flat": [
+    "Diesel first.",
+    "Yeah.",
+    "Keep it brief."
+   ],
+   "down": [
+    "Heavy wind off the ridge today. Leave it.",
+    "Long shift by the pier.",
+    "Another day."
+   ],
+   "cold": [
+    "Nothing to say.",
+    "Move along.",
+    "Busy."
+   ]
+  }
+ },
+ "chats": [
+  {
+   "id": "surya_c_mend",
+   "ask": "Clear the air with Surya",
+   "st": -1,
+   "line": "A sour string ruins the whole song. Tune it straight and speak.",
+   "opts": [
+    {
+     "t": "I hit a bad note earlier. Sorry, Surya — we square?",
+     "tone": "honest",
+     "fx": {
+      "b": 8,
+      "t": 12
+     },
+     "r": "Surya strums one clean chord and smiles. 'In tune again. Sit.'"
+    },
+    {
+     "t": "Let me buy hot Sumatra coffee for both of us.",
+     "cost": 6,
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 9
+     },
+     "r": "Surya laughs low. 'Dark and sweet. Hard to stay mad at that.'"
+    }
+   ]
+  },
+  {
+   "id": "surya_c_alt",
+   "ask": "Ask Surya how altitude and wind affect Lake Toba",
+   "st": 0,
+   "line": "Thin air softens peak revs, and the wind stacks steep off Samosir.",
+   "opts": [
+    {
+     "t": "Carry corner momentum instead of relying on straight pull",
+     "tone": "honest",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "xp": {
+       "ride": 6
+      },
+      "edge": {
+       "turn": 0.005
+      }
+     },
+     "r": "Surya nods warmly. 'Exactly. Keep the melody moving smoothly.'"
+    },
+    {
+     "t": "Racing inside a volcano feels unreal anyway",
+     "tone": "bold",
+     "fx": {
+      "b": 5,
+      "t": 3,
+      "pmood": 4
+     },
+     "r": "'Oldest big bowl on earth,' Surya grins proudly."
+    }
+   ]
+  },
+  {
+   "id": "surya_c_ferry",
+   "ask": "Ask how Surya keeps the old wooden ferries running",
+   "st": 1,
+   "line": "Three ferries, zero spare parts nearby. You learn to machine anything.",
+   "opts": [
+    {
+     "t": "True mechanic's craft — no laptop diagnostics out here",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "xp": {
+       "wrench": 4
+      },
+      "know": 1
+     },
+     "r": "Surya taps his ear. 'Your ear tells you truth faster than screens.'"
+    },
+    {
+     "t": "Ever sneak extra horse power into the Sunday ferry?",
+     "tone": "funny",
+     "fx": {
+      "b": 5,
+      "t": 4,
+      "know": 1
+     },
+     "r": "'Only when Togar is running late for choir!' Surya laughs."
+    }
+   ]
+  },
+  {
+   "id": "surya_c_music",
+   "ask": "Ask about the songs Surya writes at dusk",
+   "st": 2,
+   "line": "Short tunes about pine ridges, mist, and families crossing the water.",
+   "opts": [
+    {
+     "t": "I write music too — best lines come right after water time",
+     "tone": "honest",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "xp": {
+       "flow": 6
+      },
+      "know": 2
+     },
+     "r": "Surya lights up. 'Then tonight we trade four bars each, deal?'"
+    },
+    {
+     "t": "Play one for me later when the stall calms down",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "pmood": 4,
+      "know": 2
+     },
+     "r": "'Gladly,' Surya smiles, tapping a soft beat on the table."
+    }
+   ]
+  },
+  {
+   "id": "surya_c_tempo",
+   "ask": "Ask Surya how he reads the lake like music",
+   "st": 3,
+   "line": "Dawn is a slow hymn. Noon builds percussion. Dusk resolves back home.",
+   "opts": [
+    {
+     "t": "Match the tempo instead of rushing the bar — mauliate",
+     "tone": "honest",
+     "fx": {
+      "b": 7,
+      "t": 6,
+      "xp": {
+       "flow": 7
+      },
+      "know": 3
+     },
+     "r": "Surya smiles wide. 'You hear it now. Carry that rhythm Sunday.'"
+    },
+    {
+     "t": "Let us record a riff before I fly back to Miami",
+     "tone": "bold",
+     "fx": {
+      "b": 6,
+      "t": 5,
+      "mrep": 2,
+      "know": 3
+     },
+     "r": "'My phone mic is terrible, so bring yours!' Surya laughs."
+    }
+   ]
+  }
+ ],
+ "react": {
+  "listen": {
+   "up": [
+    "Pine breeze and warm fire — best hour on Lake Toba.",
+    "Good story, {mynum}. Keep going."
+   ],
+   "flat": [
+    "Nice slowing the tempo down after a noisy day.",
+    "I am listening. Coffee is still hot."
+   ],
+   "down": [
+    "Altitude tires the chest before you notice. Breathe easy.",
+    "Mauliate for sitting a quiet minute."
+   ]
+  },
+  "joke": {
+   "up": [
+    "Ha! Nearly snapped my high string laughing!",
+    "Togar is going to sing that line all week!"
+   ],
+   "flat": [
+    "Good timing on that punchline!",
+    "Earned a real laugh out of me."
+   ],
+   "down": [
+    "That lifted the mountain mist right off. Mauliate.",
+    "Good laugh for a quiet evening."
+   ]
+  }
+ },
+ "race": {
+  "win": [
+   "Horas!! You rode the caldera wind like a symphony! What a win!",
+   "First to the flag nine hundred metres up! Tonight we sing loud!"
+  ],
+  "pod": [
+   "Podium on Lake Toba! Smooth lines through nasty afternoon chop!",
+   "High air, wild wind, pure composure — proud watching you!"
+  ],
+  "pts": [
+   "Strong points out of the caldera. You respected the altitude.",
+   "Clean steady rhythm when half the field bounced wide."
+  ],
+  "back": [
+   "Toba's afternoon wind humbles everyone once. Shake it off tonight.",
+   "Rough chop out there. Coffee and chords will fix the mood."
+  ],
+  "dnf": [
+   "Hate seeing an engine stall in mountain air. You had good rhythm.",
+   "Rough mechanical luck. Sit by the stall and rest."
+  ],
+  "crash": [
+   "Heavy bounce off a steep wave! Glad you swam back laughing.",
+   "Lake water is cool — wrap up warm and catch your breath."
+  ]
+ },
+ "beats": [
+  {
+   "id": "surya_guitar",
+   "k": "surya",
+   "title": "Caldera Chords",
+   "at": "palmwine",
+   "slot": [
+    "e",
+    "n"
+   ],
+   "when": {
+    "b": 12
+   },
+   "scene": [
+    {
+     "bg": "palmwine",
+     "light": "night",
+     "who": [
+      [
+       "surya",
+       "up"
+      ]
+     ],
+     "shot": "Surya sits on a wooden bench under a single warm bulb at the palm-wine stall at night, cradling a worn acoustic guitar and smiling warmly.",
+     "say": [
+      [
+       "surya",
+       "Togar says you make music back home. Give me a rhythm over these chords."
+      ]
+     ]
+    }
+   ],
+   "ch": [
+    {
+     "t": "Drop a verse over Surya's Batak acoustic riff",
+     "tone": "bold",
+     "fx": {
+      "b": 7,
+      "t": 5,
+      "xp": {
+       "flow": 9
+      },
+      "mrep": 3,
+      "pmood": 6,
+      "mem": "Jammed late at night over his Batak acoustic guitar by Lake Toba"
+     },
+     "r": "The whole wooden bench starts clapping on the two and four. Pure magic."
+    },
+    {
+     "t": "Tap the beat on a bamboo cup and learn the melody",
+     "tone": "sweet",
+     "fx": {
+      "b": 6,
+      "t": 6,
+      "xp": {
+       "flow": 6,
+       "charm": 4
+      },
+      "en": 8,
+      "mem": "Learned a traditional caldera rhythm together under the tin roof"
+     },
+     "r": "Easy harmony under a single warm bulb while the lake hushes outside."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "surya_t_mist",
+   "text": "Mist just cleared early and the lake is a mirror. Go fly before noon.",
+   "opts": [
+    {
+     "t": "Heading down to the shore — mauliate!",
+     "tone": "bold",
+     "fx": {
+      "b": 3,
+      "xp": {
+       "ride": 4
+      }
+     }
+    },
+    {
+     "t": "Save the guitar for tonight, Surya",
+     "tone": "sweet",
+     "fx": {
+      "b": 3,
+      "t": 2
+     }
+    }
+   ]
+  }
+ ],
+ "epi": [
+  {
+   "x": "Still keeping the Samosir ferries humming and playing dusk chords in Balige.",
+   "card": {
+    "lines": [
+     "Surya plays a tune at the stall every summer he calls Miami Wind."
+    ]
+   }
+  }
+ ]
+}

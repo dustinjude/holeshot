@@ -293,4 +293,5 @@ function g3Night(on){
     G.sunL.position.copy(u.uSun.value); u.uSunCol.value.set(P.sunCol||'#fff2d8'); G.sunL.color.set(P.sunCol||'#fff2d8'); G.sunL.intensity=P.sunI||.6; G.hemi.intensity=P.hemiI||.66; G.hemi.groundColor.set(P.shal).lerp(C3('#ffffff'),.35);
   }
   if(G.proLit) G.proLit.material.color.set(on?0xffffff:0x8a8a84);
+  if(G.backdrop) G.backdrop.material.color.set(on?0x182538:0xffffff);
 }

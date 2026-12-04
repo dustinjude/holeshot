@@ -2557,5 +2557,28 @@
     }
    ]
   }
+ ],
+ "morning": [
+  {
+   "id": "rory_morning",
+   "scene": [
+    {
+     "kind": "morning",
+     "who": [
+      [
+       "rory",
+       "up"
+      ]
+     ],
+     "cap": "First light over the paddock. Rory already has two mugs on the tailgate.",
+     "say": [
+      [
+       "rory",
+       "Slept better than I have since March. Drink up, water moves early."
+      ]
+     ]
+    }
+   ]
+  }
  ]
 }

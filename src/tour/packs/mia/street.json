@@ -590,5 +590,148 @@
     "r": "The elders raise their little cups to you."
    }
   ]
+ },
+ {
+  "id": "mia_st_tacos",
+  "title": "Midnight Grill",
+  "at": "floodgate",
+  "slot": [
+   "e",
+   "n"
+  ],
+  "scene": [
+   {
+    "bg": "floodgate",
+    "light": "night",
+    "who": [
+     [
+      "kiko",
+      "up"
+     ]
+    ],
+    "shot": "Kiko leaning out of a bright food truck window at night by a Miami curb, steam rising off the grill.",
+    "say": [
+     [
+      "kiko",
+      "Yo, {mynum}! Fresh limes, hot grill, new drum loop. Grab a plate."
+     ]
+    ]
+   }
+  ],
+  "ch": [
+   {
+    "t": "Grab tacos and nod along to the beat",
+    "cost": 12,
+    "tone": "sweet",
+    "fx": {
+     "en": 12,
+     "pmood": 4,
+     "bk": {
+      "kiko": 3
+     },
+     "xp": {
+      "flow": 4
+     }
+    },
+    "r": "Hot food and a nasty drum loop — hard to beat Miami at midnight."
+   },
+   {
+    "t": "Trade dock rumors for five minutes",
+    "tone": "cool",
+    "fx": {
+     "bk": {
+      "kiko": 2
+     },
+     "xp": {
+      "charm": 4
+     }
+    },
+    "r": "Kiko tips his chin toward the river and tells you who was bragging loud tonight."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_squall",
+  "title": "Three-Minute Squall",
+  "slot": [
+   "a",
+   "e"
+  ],
+  "scene": [
+   {
+    "bg": "dock",
+    "light": "day",
+    "who": [],
+    "shot": "Sudden tropical rain hammering a Miami wooden dock in bright afternoon light, bay turning silver, pelicans on pilings.",
+    "cap": "Warm rain drops out of a half-blue sky, soaking the dock in seconds."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Duck under the tin awning with the dock regulars",
+    "tone": "funny",
+    "fx": {
+     "en": 5,
+     "pmood": 4,
+     "xp": {
+      "charm": 3
+     }
+    },
+    "r": "Three minutes later the sun burns back through and everybody walks out steaming."
+   },
+   {
+    "t": "Watch how the wind flattens the inlet chop",
+    "tone": "cool",
+    "fx": {
+     "xp": {
+      "ride": 5
+     }
+    },
+    "r": "Heavy rain knocks the surface flat — a clean pocket if you ever race through a storm."
+   }
+  ]
+ },
+ {
+  "id": "mia_st_carbon",
+  "title": "Hull Check",
+  "at": "bay7",
+  "slot": [
+   "m",
+   "a"
+  ],
+  "scene": [
+   {
+    "bg": "bay7",
+    "light": "day",
+    "who": [],
+    "shot": "A quiet Miami garage bay in morning sun, fiberglass tools and fresh sandpaper laid out beside a gleaming hull on stands.",
+    "cap": "Fresh resin smell drifts from the next bay as a smooth patch dries."
+   }
+  ],
+  "ch": [
+   {
+    "t": "Check your own bow seams while the light is sharp",
+    "tone": "honest",
+    "fx": {
+     "wear": -5,
+     "xp": {
+      "wrench": 4
+     }
+    },
+    "r": "You catch a loose rub-rail screw before it ever sees salt water."
+   },
+   {
+    "t": "Drop a cold coffee by the next bay over",
+    "cost": 5,
+    "tone": "sweet",
+    "fx": {
+     "pmood": 3,
+     "xp": {
+      "charm": 3
+     }
+    },
+    "r": "Good neighbors in a boatyard always pay back twice."
+   }
+  ]
  }
 ]

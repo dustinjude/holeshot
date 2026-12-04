@@ -1871,5 +1871,136 @@
     ]
    }
   }
- ]
+ ],
+ "leak": {
+  "confront": [
+   {
+    "id": "andrea_leak_confront",
+    "scene": [
+     {
+      "kind": "vc",
+      "who": [
+       [
+        "andrea",
+        "cold"
+       ]
+      ],
+      "say": [
+       [
+        "andrea",
+        "Even the quiet coves hear paddock gossip. Tell me what is real."
+       ]
+      ]
+     }
+    ],
+    "ch": [
+     {
+      "t": "Tell Andrea the truth",
+      "tone": "honest",
+      "fx": {
+       "reveal": true
+      }
+     },
+     {
+      "t": "\"It is just paddock talk.\"",
+      "fx": {
+       "lie": 1
+      }
+     },
+     {
+      "t": "End the call",
+      "fx": {
+       "b": -8,
+       "scar": [
+        15,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "confess": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "andrea",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "andrea",
+      "Honesty is cold water, but at least it is clear. Let me breathe."
+     ]
+    ]
+   }
+  ],
+  "lie": {
+   "ok": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "andrea",
+       "flat"
+      ]
+     ],
+     "say": [
+      [
+       "andrea",
+       "Good. Then we leave the noise in the paddock where it belongs."
+      ]
+     ]
+    }
+   ],
+   "fail": [
+    {
+     "kind": "vc",
+     "who": [
+      [
+       "andrea",
+       "cold"
+      ]
+     ],
+     "say": [
+      [
+       "andrea",
+       "You held your breath on that answer. I coach breath for a living."
+      ]
+     ]
+    }
+   ]
+  },
+  "blame": [
+   {
+    "kind": "vc",
+    "who": [
+     [
+      "andrea",
+      "down"
+     ]
+    ],
+    "say": [
+     [
+      "andrea",
+      "A kiss in the noise. I hear you. It still sits heavy."
+     ]
+    ]
+   }
+  ],
+  "walk": [
+   {
+    "kind": "phone",
+    "who": [
+     [
+      "andrea",
+      "cold"
+     ]
+    ],
+    "cap": "Andrea closes the screen slowly, calm and unreachable."
+   }
+  ]
+ }
 }
