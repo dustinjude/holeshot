@@ -1,16 +1,17 @@
-import type { CamMode, CastDef, InputState, MissionState, PlayMode, SaveState, TimeOfDay } from "../types";
+import type { ActiveDeal, CamMode, CastDef, InputState, MissionState, PlayMode, SaveState, TalkCamAngle, TimeOfDay } from "../types";
 import { CAST } from "../data/cast";
 import { HERO_OUTFITS, SKIS } from "../data/skis";
 import type { CharacterActor, CharacterSystem } from "../engine/characters";
 import type { JetSkiSystem } from "../engine/jetski";
 import type { MiamiWorld } from "../engine/world";
-import { listenMic, micSupported, sendLiveTalk, speakLine, stopSpeech } from "../engine/dialogue";
+import { cloudStatus, listenMic, micSupported, sendLiveTalk, speakLine, stopSpeech } from "../engine/dialogue";
 
 export interface HudCallbacks {
   onEnterGame: () => void;
   onRideSki: () => void;
   onStepOff: () => void;
   onToggleCam: () => void;
+  onCycleTalkCam: () => TalkCamAngle;
   onOpenDialogue: (npc: CharacterActor) => void;
   onCloseDialogue: () => void;
   onStartRace: (grudgeRivalId?: string) => void;
@@ -18,6 +19,7 @@ export interface HudCallbacks {
   onEndMission: () => void;
   onSelectSki: (skiId: string) => void;
   onUpgradeSki: (part: "engine" | "pump" | "hull") => void;
+  onRepairHull: (free?: boolean) => void;
   onSelectOutfit: (outfitId: string) => void;
   onSetTime: (tod: TimeOfDay) => void;
   onToggleRadio: () => void;
@@ -48,6 +50,9 @@ export class GtaHud {
   private toastTimer = 0;
   private bannerTimer = 0;
   private dlgBusy = false;
+  private deferredInstall: { prompt: () => Promise<void> } | null = null;
+  private pendingDeal: ActiveDeal | null = null;
+  private dlgErrNote = "";
 
   // Multi-touch tracking (left side = floating thumbstick, right side = smooth orbit look)
   private stickTouchId: number | null = null;
@@ -167,6 +172,25 @@ export class GtaHud {
     $<HTMLButtonElement>("phone-close").addEventListener("click", () => this.togglePhone(false));
     $<HTMLButtonElement>("rh-quit").addEventListener("click", () => this.cb.onEndMission());
     $<HTMLButtonElement>("comp-pill").addEventListener("click", () => this.cb.onToggleFollow(null));
+    $<HTMLButtonElement>("dlg-cam").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      const ang = this.cb.onCycleTalkCam();
+      $<HTMLButtonElement>("dlg-cam").textContent = ang === "ots" ? "OTS" : ang === "twoshot" ? "2-SHOT" : "CLOSE";
+    });
+
+    // Live online/offline connectivity banner
+    const syncNet = () => {
+      $<HTMLDivElement>("offline-pill").hidden = navigator.onLine;
+    };
+    window.addEventListener("online", syncNet);
+    window.addEventListener("offline", syncNet);
+    syncNet();
+
+    // Capture Chromium PWA install prompt if available
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      this.deferredInstall = e as unknown as { prompt: () => Promise<void> };
+    });
 
     // Phone Tabs
     $<HTMLDivElement>("phone-tabs").addEventListener("click", e => {
@@ -626,20 +650,25 @@ export class GtaHud {
     this.dialogueNpc = npc;
     this.currentSave = save;
     this.currentChars = chars;
+    this.pendingDeal = save.deals.find(d => d.npcId === npc.id) || null;
+    this.dlgErrNote = "";
     this.cb.onOpenDialogue(npc);
-    this.renderDialogue(npc.def!.greet, []);
-    speakLine(npc.def!, npc.def!.greet, save.ttsOn);
+    this.renderDialogue([], "");
+    const rel = save.rels[npc.id];
+    if (!rel?.hist?.length) speakLine(npc.def!, npc.def!.greet, save.ttsOn);
   }
 
   public closeDialogue() {
     if (!this.dialogueNpc) return;
     stopSpeech();
     this.dialogueNpc = null;
+    this.pendingDeal = null;
+    this.dlgErrNote = "";
     $<HTMLDivElement>("dlg").hidden = true;
     this.cb.onCloseDialogue();
   }
 
-  private renderDialogue(line: string, badges: string[]) {
+  private renderDialogue(badges: string[], thinkingLine = "") {
     const npc = this.dialogueNpc;
     const save = this.currentSave;
     const chars = this.currentChars;
@@ -664,10 +693,80 @@ export class GtaHud {
       save.ttsOn = !save.ttsOn;
       if (!save.ttsOn) stopSpeech();
       this.cb.onSaveChanged();
-      this.renderDialogue($<HTMLParagraphElement>("dlg-line").textContent || "", badges);
+      this.renderDialogue(badges, thinkingLine);
     };
 
-    $<HTMLParagraphElement>("dlg-line").textContent = line;
+    // Scrollable conversation transcript (never overwrites history!)
+    const logEl = $<HTMLDivElement>("dlg-log");
+    logEl.innerHTML = "";
+    const addMsg = (cls: string, txt: string) => {
+      const d = document.createElement("div");
+      d.className = `dlg-msg ${cls}`;
+      d.textContent = txt;
+      logEl.appendChild(d);
+    };
+    if (!rel.hist.length) {
+      addMsg("them", def.greet);
+    } else {
+      for (const h of rel.hist.slice(-8)) {
+        addMsg(h.r === "me" ? "me" : "them", h.t);
+      }
+    }
+    if (thinkingLine) {
+      addMsg("me", thinkingLine);
+      addMsg("them", `${def.name} is thinking...`);
+    }
+    if (this.dlgErrNote) {
+      addMsg("err", this.dlgErrNote);
+    }
+    logEl.scrollTop = logEl.scrollHeight;
+
+    // Live Mechanical Consequence CTA Bar (wired directly to AI action/actionNote!)
+    const dealEl = $<HTMLDivElement>("dlg-deal");
+    if (this.pendingDeal) {
+      const dl = this.pendingDeal;
+      dealEl.hidden = false;
+      dealEl.innerHTML = "";
+      const sp = document.createElement("span");
+      sp.textContent = `★ ${dl.note}`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent =
+        dl.kind === "grudge" ? "LAUNCH DUEL"
+        : dl.kind === "run" ? "START RUN"
+        : dl.kind === "repair" ? "FREE REPAIR"
+        : dl.kind === "date" ? "ROLL TOGETHER"
+        : "CLAIM DEAL";
+      btn.onclick = () => {
+        save.deals = save.deals.filter(x => x.id !== dl.id);
+        this.pendingDeal = null;
+        this.cb.onSaveChanged();
+        this.cb.onSfx("cash");
+        if (dl.kind === "grudge") {
+          this.closeDialogue();
+          this.cb.onStartRace(def.id);
+        } else if (dl.kind === "run") {
+          this.closeDialogue();
+          this.cb.onStartMidnightRun();
+        } else if (dl.kind === "repair") {
+          this.cb.onRepairHull(true);
+          this.renderDialogue(badges);
+        } else if (dl.kind === "date") {
+          this.cb.onToggleFollow(def.id);
+          this.showToast(`${def.name} is rolling with you!`, 2.6);
+          this.closeDialogue();
+        } else {
+          save.cash += dl.stake || 750;
+          this.cb.onSaveChanged();
+          this.showToast(`Sponsor deal banked: +$${(dl.stake || 750).toLocaleString()}!`, 2.8);
+          this.renderDialogue(badges);
+        }
+      };
+      dealEl.append(sp, btn);
+    } else {
+      dealEl.hidden = true;
+    }
+
     $<HTMLDivElement>("dlg-badges").innerHTML = badges.map(b => `<span>${b}</span>`).join("");
 
     // Contextual GTA Action Buttons
@@ -694,6 +793,14 @@ export class GtaHud {
         this.cb.onStartMidnightRun();
       });
     }
+    if (def.id === "mateo" && save.hull < 100) {
+      const free = rel.bond >= 40;
+      const cost = free ? 0 : Math.max(120, Math.round((100 - save.hull) * 12));
+      addBtn(free ? "🔧 Free Hull Patch" : `🔧 Patch Hull ($${cost})`, "go", () => {
+        this.cb.onRepairHull(free);
+        this.renderDialogue(badges);
+      });
+    }
     if (def.rom) {
       addBtn("♥ Flirt", "rom", () => this.submitLiveDialogue("You look dangerously good under these marina lights tonight."));
     }
@@ -715,11 +822,18 @@ export class GtaHud {
     if (!npc || !npc.def || !save || this.dlgBusy) return;
     const def = npc.def;
     this.dlgBusy = true;
-    this.renderDialogue(`You: "${playerText}"\n${def.name} is replying...`, []);
+    this.dlgErrNote = "";
+    this.renderDialogue([], playerText);
 
     const reply = await sendLiveTalk(def, save, playerText, false);
     this.dlgBusy = false;
     if (!this.dialogueNpc || this.dialogueNpc.id !== def.id) return;
+
+    if (reply.offline) {
+      this.dlgErrNote = reply.say;
+      this.renderDialogue([]);
+      return;
+    }
 
     const rel = save.rels[def.id];
     rel.bond = Math.max(0, Math.min(100, rel.bond + reply.bond));
@@ -731,19 +845,42 @@ export class GtaHud {
     rel.mood = reply.mood;
     if (reply.note && !rel.mem.includes(reply.note)) rel.mem.push(reply.note);
     rel.hist.push({ r: "me", t: playerText }, { r: "them", t: reply.say });
-    if (rel.hist.length > 10) rel.hist = rel.hist.slice(-10);
+    if (rel.hist.length > 14) rel.hist = rel.hist.slice(-14);
+
+    // Wire live AI action / negotiated deals into executable world consequences!
+    const actStr = `${reply.action || ""} ${reply.actionNote || ""}`.toLowerCase();
+    let dealKind: ActiveDeal["kind"] | null = null;
+    if (/grudge|race|duel|bet/.test(actStr) && def.racer) dealKind = "grudge";
+    else if (/run|drop|midnight|smuggl/.test(actStr) && def.underworld) dealKind = "run";
+    else if (/repair|patch|hull|wrench/.test(actStr) && def.id === "mateo") dealKind = "repair";
+    else if (/date|walk|hang|sandbar/.test(actStr) && def.rom) dealKind = "date";
+    else if (/sponsor|bonus|deal|cash/.test(actStr)) dealKind = "sponsor";
+
+    if (dealKind) {
+      const deal: ActiveDeal = {
+        id: `${def.id}-${Date.now()}`,
+        npcId: def.id,
+        npcName: def.name,
+        kind: dealKind,
+        note: reply.actionNote || `${def.name}: ${dealKind.toUpperCase()}`,
+        stake: dealKind === "run" ? 4500 : dealKind === "grudge" ? 2500 : 850
+      };
+      save.deals = [deal, ...save.deals.filter(d => d.npcId !== def.id)].slice(0, 6);
+      this.pendingDeal = deal;
+    }
 
     const badges: string[] = [];
     if (reply.bond) badges.push(`${reply.bond > 0 ? "+" : ""}${reply.bond} Bond`);
     if (reply.trust) badges.push(`${reply.trust > 0 ? "+" : ""}${reply.trust} Trust`);
     if (reply.spark) badges.push(`♥ Spark`);
+    if (dealKind) badges.push(`★ Deal Logged`);
 
     npc.greet = 1.4;
     npc.sayTxt = reply.say.slice(0, 96);
     npc.sayT = 4.6;
 
     this.cb.onSaveChanged();
-    this.renderDialogue(reply.say, badges);
+    this.renderDialogue(badges);
     speakLine(def, reply.say, save.ttsOn);
   }
 
@@ -810,6 +947,23 @@ export class GtaHud {
         );
       }
     } else if (this.phoneTab === "missions") {
+      if (save.deals.length) {
+        this.addPhoneSection(body, `NEGOTIATED DEALS (${save.deals.length})`);
+        for (const dl of save.deals) {
+          this.addPhoneCard(body, "", `${dl.npcName} · ${dl.kind.toUpperCase()}`, dl.note, "GO", "ph-go hot", () => {
+            save.deals = save.deals.filter(x => x.id !== dl.id);
+            this.cb.onSaveChanged();
+            this.togglePhone(false);
+            if (dl.kind === "grudge") this.cb.onStartRace(dl.npcId);
+            else if (dl.kind === "run") this.cb.onStartMidnightRun();
+            else if (dl.kind === "repair") this.cb.onRepairHull(true);
+            else {
+              const npc = chars.npcs.find(n => n.id === dl.npcId);
+              if (npc) this.cb.onTeleportTo(npc.x, npc.z + 2.1, dl.npcName);
+            }
+          });
+        }
+      }
       this.addPhoneSection(body, "OPEN-WATER EVENTS");
       this.addPhoneCard(body, "", "Pro Buoy Circuit (2 Laps)", "6 GLB racers · Win $3,500 + 80 Rep", "RACE", "ph-go", () => {
         this.togglePhone(false);
@@ -848,6 +1002,30 @@ export class GtaHud {
         );
       }
     } else if (this.phoneTab === "garage") {
+      this.addPhoneSection(body, "BAY 7 HULL INTEGRITY");
+      const hullPct = Math.round(save.hull);
+      const freeFix = (save.rels["mateo"]?.bond || 0) >= 40;
+      const fixCost = freeFix ? 0 : Math.max(120, Math.round((100 - hullPct) * 12));
+      this.addPhoneCard(
+        body,
+        "",
+        `Hull Integrity · ${hullPct}%`,
+        hullPct >= 100
+          ? "Mint gelcoat · Full top speed"
+          : hullPct < 40
+            ? "Damaged! Top speed reduced — patch at Bay 7"
+            : freeFix
+              ? "Mateo comps your patch (Bond 40+)"
+              : `Bay 7 patch: $${fixCost.toLocaleString()}`,
+        hullPct >= 100 ? "MINT" : freeFix ? "FREE" : `$${fixCost}`,
+        hullPct >= 100 ? "ph-go on" : "ph-go hot",
+        () => {
+          if (hullPct >= 100) return;
+          this.cb.onRepairHull(freeFix);
+          this.renderPhoneBody();
+        }
+      );
+
       this.addPhoneSection(body, "PERFORMANCE TUNING");
       const parts: { key: "engine" | "pump" | "hull"; label: string }[] = [
         { key: "engine", label: "Supercharger / Top Speed" },
@@ -938,6 +1116,33 @@ export class GtaHud {
         this.cb.onSaveChanged();
         this.renderPhoneBody();
       });
+
+      this.addPhoneSection(body, "CLOUD SAVE & APP INSTALL");
+      const saveDesc =
+        cloudStatus === "synced" ? "Synced to /api/tour-life + iPhone local"
+        : cloudStatus === "offline" ? "Offline — saving locally until signal returns"
+        : "Saved locally (syncs on next change)";
+      this.addPhoneCard(body, "", "Cloud Progress Sync", saveDesc, cloudStatus.toUpperCase(), cloudStatus === "synced" ? "ph-go on" : "ph-go", () => {
+        this.cb.onSaveChanged();
+        this.showToast("Progress synced!", 1.8);
+      });
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
+      this.addPhoneCard(
+        body,
+        "",
+        "Install Fullscreen App",
+        isStandalone ? "Running fullscreen on Home Screen" : "iPhone Safari: tap Share ↑ → Add to Home Screen",
+        isStandalone ? "INSTALLED" : "INSTALL",
+        isStandalone ? "ph-go on" : "ph-go",
+        () => {
+          if (this.deferredInstall) {
+            void this.deferredInstall.prompt();
+            this.deferredInstall = null;
+          } else {
+            this.showToast("In Safari: tap Share (↑) → Add to Home Screen", 4.0);
+          }
+        }
+      );
     }
   }
 

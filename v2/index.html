@@ -129,7 +129,10 @@
     </div>
   </div>
 
-  <!-- Cinematic Over-the-Shoulder Live AI Dialogue Overlay -->
+  <!-- Offline Connectivity Indicator -->
+  <div id="offline-pill" class="offline-pill" hidden>OFFLINE · LOCAL SAVE ONLY</div>
+
+  <!-- Cinematic Multi-Angle Live AI Dialogue Overlay -->
   <div id="dlg" class="dlg" hidden>
     <div class="dlg-head">
       <img id="dlg-pic" class="dlg-pic" alt="">
@@ -140,10 +143,12 @@
         </div>
         <div id="dlg-stats" class="dlg-stats">Bond 30 · Trust 25</div>
       </div>
+      <button id="dlg-cam" class="icon-btn cam-cut" type="button" title="Cut camera angle">OTS</button>
       <button id="dlg-tts" class="icon-btn" type="button" title="Toggle voice">🔊</button>
       <button id="dlg-close" class="icon-btn" type="button" title="Step back">✕</button>
     </div>
-    <p id="dlg-line" class="dlg-line"></p>
+    <div id="dlg-log" class="dlg-log"></div>
+    <div id="dlg-deal" class="dlg-deal" hidden></div>
     <div id="dlg-badges" class="dlg-badges"></div>
     <div id="dlg-actions" class="dlg-actions"></div>
     <form id="dlg-form" class="dlg-form">

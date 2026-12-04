@@ -838,4 +838,91 @@ html, body {
   height: 220px;
 }
 
+/* Scrollable AI Dialogue Transcript, Multi-Angle Cut & Consequence CTA */
+.offline-pill {
+  position: fixed;
+  top: calc(var(--safe-t) + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 73, 92, 0.9);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.icon-btn.cam-cut {
+  width: auto;
+  padding: 0 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+}
+.dlg-log {
+  max-height: 148px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 6px;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.dlg-msg {
+  padding: 8px 11px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 92%;
+  word-wrap: break-word;
+}
+.dlg-msg.them {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f8ff;
+  border-bottom-left-radius: 4px;
+}
+.dlg-msg.me {
+  align-self: flex-end;
+  background: rgba(53, 226, 245, 0.18);
+  border: 1px solid rgba(53, 226, 245, 0.35);
+  color: #e4fbff;
+  border-bottom-right-radius: 4px;
+}
+.dlg-msg.err {
+  align-self: stretch;
+  max-width: 100%;
+  background: rgba(255, 134, 59, 0.16);
+  border: 1px solid rgba(255, 134, 59, 0.45);
+  color: #ffe3cc;
+  font-size: 12px;
+}
+.dlg-deal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 4px 0 6px;
+  border-radius: 12px;
+  background: rgba(255, 209, 92, 0.14);
+  border: 1px solid rgba(255, 209, 92, 0.55);
+  font-size: 12px;
+  color: #fff3cc;
+}
+.dlg-deal button {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 0;
+  background: var(--gold);
+  color: #08101a;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 [hidden] { display: none !important; }

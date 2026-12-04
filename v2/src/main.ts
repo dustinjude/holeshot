@@ -1,12 +1,12 @@
 import * as THREE from "three";
-import type { CamMode, MissionState, PlayMode, TimeOfDay } from "./types";
+import type { CamMode, MissionState, PlayMode, TalkCamAngle, TimeOfDay } from "./types";
 import { HERO_OUTFITS, SKIS } from "./data/skis";
 import { EngineRenderer } from "./engine/renderer";
 import { MiamiWorld } from "./engine/world";
 import { CharacterSystem } from "./engine/characters";
 import { JetSkiSystem } from "./engine/jetski";
 import { CoastalAudio } from "./engine/audio";
-import { loadSave, persistSave } from "./engine/dialogue";
+import { loadSave, persistSave, pullCloudSave } from "./engine/dialogue";
 import { GtaHud } from "./ui/hud";
 
 interface FloatBadge {
@@ -41,6 +41,7 @@ class HoleshotV2 {
 
   private mode: PlayMode = "foot";
   private camMode: CamMode = "chase";
+  private talkCam: TalkCamAngle = "ots";
   private camYaw = 0;
   private camPitch = 0.24;
   private camPos = new THREE.Vector3(0, 3.2, 11.4);
@@ -99,6 +100,10 @@ class HoleshotV2 {
         this.camMode = this.camMode === "chase" ? "helmet" : "chase";
         this.hud.showToast(this.camMode === "helmet" ? "First-Person Helmet Cam" : "Dynamic Chase Cam", 1.8);
       },
+      onCycleTalkCam: () => {
+        this.talkCam = this.talkCam === "ots" ? "twoshot" : this.talkCam === "twoshot" ? "closeup" : "ots";
+        return this.talkCam;
+      },
       onOpenDialogue: npc => {
         this.chars.focusId = npc.id;
       },
@@ -110,6 +115,7 @@ class HoleshotV2 {
       onEndMission: () => this.endMission("Event ended"),
       onSelectSki: skiId => this.selectOrBuySki(skiId),
       onUpgradeSki: part => this.upgradeSki(part),
+      onRepairHull: free => this.repairHull(!!free),
       onSelectOutfit: outfitId => this.selectOutfit(outfitId),
       onSetTime: tod => this.setTimeOfDay(tod, true),
       onToggleRadio: () => {
@@ -138,18 +144,20 @@ class HoleshotV2 {
   }
 
   private async boot() {
-    this.hud.setBootProgress(15, "Loading rigged hero & Vice jet ski...");
+    this.hud.setBootProgress(20, "Syncing cloud save & launching Vice ski...");
     const outfit = HERO_OUTFITS.find(o => o.id === this.save.outfitId) || HERO_OUTFITS[0];
-    await Promise.all([
+    const [cloud] = await Promise.all([
+      pullCloudSave(this.save),
       this.chars.setPlayerOutfit(outfit.model),
       this.ski.setSki(this.save.skiId)
     ]);
+    this.save = cloud;
+    this.setTimeOfDay(this.save.time, false);
 
-    this.hud.setBootProgress(35, "Loading 12 rigged 3D crew & snapping portraits...");
-    await this.chars.spawnCast((done, total) => {
-      const pct = 35 + Math.round((done / total) * 62);
-      this.hud.setBootProgress(pct, `Loaded ${done}/${total} 3D characters...`);
-    });
+    // Instant progressive boot: load Camille & Nico first so you drop into the marina right away;
+    // the remaining 10 crew members & portraits stream seamlessly in the background!
+    this.hud.setBootProgress(62, "Waking up Bayfront Marina...");
+    await this.chars.spawnCast(undefined, ["camille", "nico"]);
 
     this.hud.setBootProgress(100, "Miami Bayfront is live.", true);
     if ("serviceWorker" in navigator) {
@@ -320,6 +328,21 @@ class HoleshotV2 {
     this.save.upgrades[part] = lv + 1;
     this.audio.sfx("cash");
     this.hud.showToast(`Upgraded ${part.toUpperCase()} to LV ${lv + 1}!`, 2.4);
+    persistSave(this.save);
+  }
+
+  private repairHull(free: boolean) {
+    if (this.save.hull >= 100) return;
+    const cost = free ? 0 : Math.max(120, Math.round((100 - this.save.hull) * 12));
+    if (cost > 0 && this.save.cash < cost) {
+      this.audio.sfx("alert");
+      this.hud.showToast(`Need $${cost.toLocaleString()} for Bay 7 hull patch`, 2.4);
+      return;
+    }
+    this.save.cash -= cost;
+    this.save.hull = 100;
+    this.audio.sfx("cash");
+    this.hud.showToast(free ? "Mateo patched your hull on the house (100%)!" : `Hull patched to 100% (-$${cost})`, 2.4);
     persistSave(this.save);
   }
 
@@ -535,13 +558,23 @@ class HoleshotV2 {
     if (focusNpc && this.mode === "foot") {
       const mx = (pl.x + focusNpc.x) * 0.5, mz = (pl.z + focusNpc.z) * 0.5;
       const dx = focusNpc.x - pl.x, dz = focusNpc.z - pl.z, dl = Math.max(0.5, Math.hypot(dx, dz));
-      const rx = -dz / dl, rz = dx / dl;
-      const sway = Math.sin(this.clock * 0.72) * 0.045;
-      this.tmpV.set(pl.x - (dx / dl) * 2.15 + rx * (1.35 + sway), 1.84 + Math.sin(this.clock * 0.95) * 0.03, pl.z - (dz / dl) * 2.15 + rz * (1.35 + sway));
-      this.tmpL.set(mx, 1.48, mz);
+      const ux = dx / dl, uz = dz / dl;
+      const rx = -uz, rz = ux;
+      const sway = Math.sin(this.clock * 0.72) * 0.04;
+      if (this.talkCam === "closeup") {
+        this.tmpV.set(focusNpc.x - ux * 1.45 + rx * (0.38 + sway), 1.66 + Math.sin(this.clock * 0.9) * 0.02, focusNpc.z - uz * 1.45 + rz * (0.38 + sway));
+        this.tmpL.set(focusNpc.x, 1.56, focusNpc.z);
+      } else if (this.talkCam === "twoshot") {
+        this.tmpV.set(mx + rx * (2.65 + sway), 1.78, mz + rz * (2.65 + sway));
+        this.tmpL.set(mx, 1.46, mz);
+      } else {
+        this.tmpV.set(pl.x - ux * 2.15 + rx * (1.35 + sway), 1.84 + Math.sin(this.clock * 0.95) * 0.03, pl.z - uz * 2.15 + rz * (1.35 + sway));
+        this.tmpL.set(mx, 1.48, mz);
+      }
       this.camPos.lerp(this.tmpV, k);
       this.camLook.lerp(this.tmpL, k);
-      this.engine.camera.fov += ((window.innerWidth < window.innerHeight ? 54 : 44) - this.engine.camera.fov) * k;
+      const wantFov = this.talkCam === "closeup" ? (window.innerWidth < window.innerHeight ? 44 : 36) : (window.innerWidth < window.innerHeight ? 54 : 44);
+      this.engine.camera.fov += (wantFov - this.engine.camera.fov) * k;
       this.engine.camera.updateProjectionMatrix();
     } else if (this.mode === "ski") {
       const baseFov = (window.innerWidth < window.innerHeight ? 68 : 56) + (this.ski.boostActive ? 10 : 0) + (this.ski.apexSurge > 0 ? 6 : 0);

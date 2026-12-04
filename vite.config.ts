@@ -21,18 +21,19 @@ function holeshotAssetsPlugin() {
         const p = path.join(iconDir, f);
         if (fs.existsSync(p)) fs.copyFileSync(p, path.join(outDir, f));
       }
-      // Write clean manifest.json for iPhone Home Screen fullscreen launch
+      // Write clean manifest.json for iPhone Home Screen fullscreen launch (Portrait + Landscape)
       const manifest = {
         name: "HOLESHOT: Miami Bayfront",
         short_name: "HOLESHOT",
         start_url: "/",
         display: "standalone",
-        orientation: "portrait",
+        orientation: "any",
         background_color: "#070b12",
         theme_color: "#070b12",
         icons: [
-          { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icon-512.png", sizes: "512x512", type: "image/png" }
+          { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
       };
       fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2));

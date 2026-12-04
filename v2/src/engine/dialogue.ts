@@ -18,12 +18,13 @@ export function defaultSave(): SaveState {
     };
   }
   return {
-    cash: 12500,
-    rep: 240,
+    cash: 1800,
+    rep: 120,
     heat: 0,
+    hull: 100,
     time: "sunset",
     skiId: "ski-miami",
-    ownedSkis: ["ski-miami", "ski-blue"],
+    ownedSkis: ["ski-miami"],
     outfitId: "hero-casual",
     upgrades: { engine: 0, pump: 0, hull: 0 },
     wins: 0,
@@ -33,9 +34,13 @@ export function defaultSave(): SaveState {
     stuntsDone: 0,
     radioOn: true,
     ttsOn: true,
+    deals: [],
     rels
   };
 }
+
+let cloudRev = 0;
+export let cloudStatus: "local" | "synced" | "offline" = "local";
 
 export function loadSave(): SaveState {
   try {
@@ -46,6 +51,8 @@ export function loadSave(): SaveState {
     return {
       ...base,
       ...parsed,
+      hull: typeof parsed.hull === "number" ? Math.max(0, Math.min(100, parsed.hull)) : 100,
+      deals: Array.isArray(parsed.deals) ? parsed.deals : [],
       upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
       rels: { ...base.rels, ...(parsed.rels || {}) }
     };
@@ -54,12 +61,66 @@ export function loadSave(): SaveState {
   }
 }
 
+export async function pullCloudSave(local: SaveState): Promise<SaveState> {
+  try {
+    const res = await fetch("/api/tour-life", { credentials: "same-origin" });
+    if (!res.ok) return local;
+    const data = await res.json();
+    cloudRev = Number(data?.revision) || 0;
+    const raw = data?.snapshot?.["holeshot.pro.v2"];
+    if (typeof raw === "string") {
+      const parsed = JSON.parse(raw) as Partial<SaveState>;
+      cloudStatus = "synced";
+      const merged: SaveState = {
+        ...local,
+        ...parsed,
+        hull: typeof parsed.hull === "number" ? parsed.hull : local.hull,
+        deals: Array.isArray(parsed.deals) ? parsed.deals : local.deals,
+        upgrades: { ...local.upgrades, ...(parsed.upgrades || {}) },
+        rels: { ...local.rels, ...(parsed.rels || {}) }
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(merged));
+      return merged;
+    }
+    cloudStatus = "synced";
+  } catch {
+    cloudStatus = navigator.onLine ? "local" : "offline";
+  }
+  return local;
+}
+
+let cloudTimer: number | null = null;
 export function persistSave(save: SaveState) {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
   } catch {
     // Ignore storage quota errors
   }
+  // Debounced background cloud sync to /api/tour-life
+  if (cloudTimer) window.clearTimeout(cloudTimer);
+  cloudTimer = window.setTimeout(async () => {
+    try {
+      const res = await fetch("/api/tour-life", {
+        method: "PUT",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          revision: cloudRev,
+          snapshot: {
+            tour1: "v2",
+            "holeshot.pro.v2": JSON.stringify(save)
+          }
+        })
+      });
+      if (res.ok) {
+        const d = await res.json();
+        cloudRev = Number(d?.revision) || cloudRev + 1;
+        cloudStatus = "synced";
+      }
+    } catch {
+      cloudStatus = navigator.onLine ? "local" : "offline";
+    }
+  }, 1400);
 }
 
 // Deterministic per-character Web Speech TTS
@@ -132,7 +193,10 @@ export interface LiveReply {
   spark: number;
   mood: "up" | "flat" | "down" | "cold";
   note: string;
+  action?: string;
+  actionNote?: string;
   crisis?: boolean;
+  offline?: boolean;
 }
 
 // Live Gemini AI call wired straight to our existing /api/tour-talk Netlify Function!
@@ -180,23 +244,22 @@ export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: st
         spark: def.rom ? Number(data.spark) || 0 : 0,
         mood: (["up", "flat", "down", "cold"].includes(data.mood) ? data.mood : "flat") as LiveReply["mood"],
         note: String(data.note || ""),
+        action: data.action ? String(data.action) : undefined,
+        actionNote: data.actionNote ? String(data.actionNote) : undefined,
         crisis: !!data.crisis
       };
     }
   } catch {
-    // Graceful in-character fallback when running offline or locally without Netlify Functions
+    // Never silently mask an AI outage as a real Gemini response — flag offline honestly!
   }
 
-  const lo = playerLine.toLowerCase();
-  const isFlirt = def.rom && /\b(date|kiss|hot|cute|pretty|gorgeous|drink|sandbar|tonight|flirt|love)\b/.test(lo);
-  const isRace = /\b(race|grudge|fast|slow|beat|ski|buoy|wake|water)\b/.test(lo);
-  const reply = isFlirt ? def.flirt : isRace ? def.taunt : def.greet;
   return {
-    say: reply,
-    bond: 2,
-    trust: 1,
-    spark: isFlirt ? 4 : 0,
-    mood: isFlirt ? "up" : "flat",
-    note: ""
+    say: "Live AI signal dropped on the dock—try again in a moment, or use the quick dock actions below.",
+    bond: 0,
+    trust: 0,
+    spark: 0,
+    mood: rel.mood,
+    note: "",
+    offline: true
   };
 }

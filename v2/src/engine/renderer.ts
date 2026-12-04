@@ -191,7 +191,12 @@ export class EngineRenderer {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    const glCtx = this.renderer.getContext();
+    const dbg = glCtx.getExtension("WEBGL_debug_renderer_info");
+    const gpuStr = dbg ? String(glCtx.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+    const isSoftwareGl = /swiftshader|llvmpipe|software/i.test(gpuStr);
 
     this.scene = new THREE.Scene();
     this.scene.fog = new THREE.FogExp2(0x8f4552, 0.0022);
@@ -200,15 +205,16 @@ export class EngineRenderer {
     this.camera = new THREE.PerspectiveCamera(aspect < 1 ? 62 : 50, aspect, 0.25, 1600);
 
     this.composer = new EffectComposer(this.renderer);
-    this.composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
     this.composer.setSize(window.innerWidth, window.innerHeight);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.42,
+      isSoftwareGl ? 0.25 : 0.42,
       0.55,
       0.82
     );
+    this.bloomPass.enabled = !isSoftwareGl || window.innerWidth < 1200;
     this.composer.addPass(this.bloomPass);
     this.composer.addPass(new OutputPass());
 

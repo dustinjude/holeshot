@@ -355,7 +355,8 @@ export class JetSkiSystem {
     if (this.apexSurge > 0) this.apexSurge = Math.max(0, this.apexSurge - dt);
 
     const boostMul = (this.boostActive ? spec.boost : 1) * (this.apexSurge > 0 ? 1.12 : 1);
-    const maxSpd = spec.topSpeed * boostMul;
+    const hullPenalty = save.hull < 40 ? 0.82 + (save.hull / 40) * 0.18 : 1.0;
+    const maxSpd = spec.topSpeed * boostMul * hullPenalty;
     const steerRate = (spec.carve + (brake ? 0.85 : 0)) * (0.45 + 0.55 * Math.min(1, this.speed / 14));
     this.yaw += steer * steerRate * dt;
 
@@ -385,6 +386,9 @@ export class JetSkiSystem {
       }
     }
     if (blockedPier || hitPylon || Math.abs(nx) > 330 || nz < -22 || nz > 340) {
+      if (this.speed > 10 && (blockedPier || hitPylon)) {
+        save.hull = Math.max(15, save.hull - Math.min(12, this.speed * 0.35));
+      }
       this.speed *= 0.45;
       if (blockedPier && this.z >= 11.4) this.z = 11.7;
     } else {
@@ -411,6 +415,7 @@ export class JetSkiSystem {
         this.vy = 0;
         if (landedAir > 0.55) {
           this.lastLandingAir = landedAir;
+          save.hull = Math.max(15, save.hull - Math.round(landedAir * 3.2));
           const reward = Math.round(landedAir * 350);
           onStunt?.(landedAir, reward);
           onSplash?.();

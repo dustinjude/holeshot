@@ -401,81 +401,93 @@ export class CharacterSystem {
     this.bindRig(this.player, rig, "#35e2f5");
   }
 
-  public async spawnCast(onProgress?: (loaded: number, total: number) => void) {
+  public async spawnCast(onProgress?: (loaded: number, total: number) => void, priorityIds?: string[]) {
     let loaded = 0;
     const total = CAST.length;
     const beaconGeo = new THREE.OctahedronGeometry(0.09, 0);
 
-    await Promise.all(
-      CAST.map(async (def, idx) => {
-        const g = new THREE.Group();
-        g.position.set(def.home[0], 0, def.home[1]);
-        g.rotation.y = def.home[2];
-        this.addContactDisc(g);
+    const spawnOne = async (def: CastDef, idx: number) => {
+      const g = new THREE.Group();
+      g.position.set(def.home[0], 0, def.home[1]);
+      g.rotation.y = def.home[2];
+      this.addContactDisc(g);
 
-        const ring = new THREE.Mesh(
-          new THREE.RingGeometry(0.52, 0.66, 24),
-          new THREE.MeshBasicMaterial({ color: def.color, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false })
-        );
-        ring.rotation.x = -Math.PI / 2;
-        ring.position.y = 0.022;
-        g.add(ring);
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.52, 0.66, 24),
+        new THREE.MeshBasicMaterial({ color: def.color, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.022;
+      g.add(ring);
 
-        const beacon = new THREE.Mesh(
-          beaconGeo,
-          new THREE.MeshBasicMaterial({ color: def.color, transparent: true, opacity: 0.9 })
-        );
-        beacon.position.y = 2.48;
-        beacon.visible = def.racer || !!def.underworld;
-        g.add(beacon);
+      const beacon = new THREE.Mesh(
+        beaconGeo,
+        new THREE.MeshBasicMaterial({ color: def.color, transparent: true, opacity: 0.9 })
+      );
+      beacon.position.y = 2.48;
+      beacon.visible = def.racer || !!def.underworld;
+      g.add(beacon);
 
-        this.scene.add(g);
+      this.scene.add(g);
 
-        const actor: CharacterActor = {
-          id: def.id,
-          def,
-          group: g,
-          x: def.home[0],
-          z: def.home[1],
-          yaw: def.home[2],
-          speed: 0,
-          bob: idx * 1.3,
-          moveBlend: 0,
-          lookYaw: 0,
-          greet: 0,
-          dramaT: 0,
-          dramaCd: 0,
-          sayTxt: "",
-          sayT: 0,
-          sayCd: 0,
-          actState: def.defaultAct,
-          actTimer: 7 + (idx % 5) * 3.5,
-          targetPos: null,
-          baseYaw: def.home[2],
-          wasNear: false,
-          mixer: null,
-          acts: null,
-          bones: null,
-          idleQuats: null,
-          handProps: null,
-          rigWrap: null,
-          ring,
-          beacon,
-          mode: "idle"
-        };
-        this.npcs.push(actor);
+      const actor: CharacterActor = {
+        id: def.id,
+        def,
+        group: g,
+        x: def.home[0],
+        z: def.home[1],
+        yaw: def.home[2],
+        speed: 0,
+        bob: idx * 1.3,
+        moveBlend: 0,
+        lookYaw: 0,
+        greet: 0,
+        dramaT: 0,
+        dramaCd: 0,
+        sayTxt: "",
+        sayT: 0,
+        sayCd: 0,
+        actState: def.defaultAct,
+        actTimer: 7 + (idx % 5) * 3.5,
+        targetPos: null,
+        baseYaw: def.home[2],
+        wasNear: false,
+        mixer: null,
+        acts: null,
+        bones: null,
+        idleQuats: null,
+        handProps: null,
+        rigWrap: null,
+        ring,
+        beacon,
+        mode: "idle"
+      };
+      this.npcs.push(actor);
 
-        try {
-          const rig = await loadRiggedModel(def.id, this.maxAniso);
-          this.portraits.snap(this.renderer, def.id, rig.wrap, def.color);
-          this.bindRig(actor, rig, def.color);
-        } catch (err) {
-          console.warn("Could not load rigged model:", def.id, err);
+      try {
+        const rig = await loadRiggedModel(def.id, this.maxAniso);
+        this.portraits.snap(this.renderer, def.id, rig.wrap, def.color);
+        this.bindRig(actor, rig, def.color);
+      } catch (err) {
+        console.warn("Could not load rigged model:", def.id, err);
+      }
+      loaded++;
+      onProgress?.(loaded, total);
+    };
+
+    const prioSet = new Set(priorityIds || []);
+    const prioList = priorityIds?.length ? CAST.map((d, i) => ({ d, i })).filter(x => prioSet.has(x.d.id)) : CAST.map((d, i) => ({ d, i }));
+    const restList = priorityIds?.length ? CAST.map((d, i) => ({ d, i })).filter(x => !prioSet.has(x.d.id)) : [];
+
+    await Promise.all(prioList.map(x => spawnOne(x.d, x.i)));
+    if (restList.length) {
+      // Stream remaining crew seamlessly in background without blocking play!
+      void (async () => {
+        for (const x of restList) {
+          await spawnOne(x.d, x.i);
         }
-        loaded++;
-        onProgress?.(loaded, total);
-      })
-    );
+      })();
+    }
   }
 
   private bindRig(actor: CharacterActor, rig: LoadedRig, accent: string) {

@@ -1,7 +1,17 @@
 export type TimeOfDay = "dawn" | "noon" | "sunset" | "night";
 export type PlayMode = "foot" | "ski";
 export type CamMode = "chase" | "helmet";
+export type TalkCamAngle = "ots" | "twoshot" | "closeup";
 export type ActivityType = "bar" | "wrench" | "stage" | "lookout" | "sandbar";
+
+export interface ActiveDeal {
+  id: string;
+  npcId: string;
+  npcName: string;
+  kind: "grudge" | "run" | "repair" | "date" | "sponsor";
+  note: string;
+  stake: number;
+}
 
 export interface CastDef {
   id: string;
@@ -58,6 +68,7 @@ export interface SaveState {
   cash: number;
   rep: number;
   heat: number; // 0..5 stars
+  hull: number; // 0..100% hull integrity
   time: TimeOfDay;
   skiId: string;
   ownedSkis: string[];
@@ -70,6 +81,7 @@ export interface SaveState {
   stuntsDone: number;
   radioOn: boolean;
   ttsOn: boolean;
+  deals: ActiveDeal[];
   rels: Record<string, RelState>;
 }
 
