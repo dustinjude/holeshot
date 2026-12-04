@@ -1,7 +1,9 @@
-import type { CastDef, RelState, SaveState } from "../types";
+import type { ActionKind, CastDef, RelState, SaveState } from "../types";
 import { CAST } from "../data/cast";
 
 const SAVE_KEY = "holeshot.v2.save";
+
+export let ttsSpeaking = false;
 
 export function defaultSave(): SaveState {
   const rels: Record<string, RelState> = {};
@@ -23,6 +25,8 @@ export function defaultSave(): SaveState {
     heat: 0,
     hull: 100,
     time: "sunset",
+    weather: "chop",
+    controlMode: "onehand",
     skiId: "ski-miami",
     ownedSkis: ["ski-miami"],
     outfitId: "hero-casual",
@@ -32,6 +36,7 @@ export function defaultSave(): SaveState {
     grudgeLosses: 0,
     runsDone: 0,
     stuntsDone: 0,
+    cachesFound: [],
     radioOn: true,
     ttsOn: true,
     deals: [],
@@ -52,6 +57,9 @@ export function loadSave(): SaveState {
       ...base,
       ...parsed,
       hull: typeof parsed.hull === "number" ? Math.max(0, Math.min(100, parsed.hull)) : 100,
+      weather: parsed.weather || "chop",
+      controlMode: parsed.controlMode === "pedals" ? "pedals" : "onehand",
+      cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : [],
       deals: Array.isArray(parsed.deals) ? parsed.deals : [],
       upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
       rels: { ...base.rels, ...(parsed.rels || {}) }
@@ -75,6 +83,9 @@ export async function pullCloudSave(local: SaveState): Promise<SaveState> {
         ...local,
         ...parsed,
         hull: typeof parsed.hull === "number" ? parsed.hull : local.hull,
+        weather: parsed.weather || local.weather,
+        controlMode: parsed.controlMode === "pedals" ? "pedals" : local.controlMode,
+        cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : local.cachesFound,
         deals: Array.isArray(parsed.deals) ? parsed.deals : local.deals,
         upgrades: { ...local.upgrades, ...(parsed.upgrades || {}) },
         rels: { ...local.rels, ...(parsed.rels || {}) }
@@ -123,7 +134,7 @@ export function persistSave(save: SaveState) {
   }, 1400);
 }
 
-// Deterministic per-character Web Speech TTS
+// Deterministic per-character Web Speech TTS (tracks ttsSpeaking so character gestures sync!)
 export function speakLine(def: CastDef, text: string, enabled: boolean) {
   if (!enabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {
@@ -134,13 +145,18 @@ export function speakLine(def: CastDef, text: string, enabled: boolean) {
     u.pitch = def.pitch;
     u.rate = def.rate;
     u.volume = 0.92;
+    u.onstart = () => { ttsSpeaking = true; };
+    u.onend = () => { ttsSpeaking = false; };
+    u.onerror = () => { ttsSpeaking = false; };
+    ttsSpeaking = true;
     window.speechSynthesis.speak(u);
   } catch {
-    // Ignore speech synthesis errors on restricted platforms
+    ttsSpeaking = false;
   }
 }
 
 export function stopSpeech() {
+  ttsSpeaking = false;
   try {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
@@ -191,15 +207,30 @@ export interface LiveReply {
   bond: number;
   trust: number;
   spark: number;
+  grudge: number;
   mood: "up" | "flat" | "down" | "cold";
   note: string;
-  action?: string;
-  actionNote?: string;
+  action: ActionKind;
+  stake: number;
+  actionTitle: string;
   crisis?: boolean;
   offline?: boolean;
 }
 
-// Live Gemini AI call wired straight to our existing /api/tour-talk Netlify Function!
+const VALID_ACTIONS = new Set<ActionKind>([
+  "none",
+  "grudge_race",
+  "side_bet",
+  "midnight_run",
+  "free_repair",
+  "tune_boost",
+  "sponsor_deal",
+  "walk_with_me",
+  "date",
+  "stunt_challenge"
+]);
+
+// Live Gemini AI call wired straight to our upgraded /api/tour-talk Netlify Function!
 export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: string, remote = false): Promise<LiveReply> {
   const rel = save.rels[def.id] || { bond: 20, trust: 20, spark: 0, grudge: 0, mood: "flat", claim: false, mem: [], hist: [] };
   const body = {
@@ -237,15 +268,19 @@ export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: st
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (data?.say) {
+      const rawAct = String(data.action || "none").toLowerCase() as ActionKind;
+      const action: ActionKind = VALID_ACTIONS.has(rawAct) ? rawAct : "none";
       return {
         say: String(data.say),
         bond: Number(data.bond) || 0,
         trust: Number(data.trust) || 0,
         spark: def.rom ? Number(data.spark) || 0 : 0,
+        grudge: Number(data.grudge) || 0,
         mood: (["up", "flat", "down", "cold"].includes(data.mood) ? data.mood : "flat") as LiveReply["mood"],
-        note: String(data.note || ""),
-        action: data.action ? String(data.action) : undefined,
-        actionNote: data.actionNote ? String(data.actionNote) : undefined,
+        note: String(data.memoryNote || data.note || ""),
+        action,
+        stake: Math.max(0, Math.round(Number(data.stake) || 0)),
+        actionTitle: String(data.actionTitle || data.actionNote || ""),
         crisis: !!data.crisis
       };
     }
@@ -258,8 +293,12 @@ export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: st
     bond: 0,
     trust: 0,
     spark: 0,
+    grudge: 0,
     mood: rel.mood,
     note: "",
+    action: "none",
+    stake: 0,
+    actionTitle: "",
     offline: true
   };
 }

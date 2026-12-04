@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { CamMode, MissionState, PlayMode, TalkCamAngle, TimeOfDay } from "./types";
+import type { CamMode, MissionState, PlayMode, TalkCamAngle, WeatherMode } from "./types";
 import { HERO_OUTFITS, SKIS } from "./data/skis";
 import { EngineRenderer } from "./engine/renderer";
 import { MiamiWorld } from "./engine/world";
@@ -52,6 +52,7 @@ class HoleshotV2 {
 
   private clock = 0;
   private lastTs = performance.now();
+  private lightningCd = 7;
   private floats: FloatBadge[] = [];
   private droplets: { x: number; y: number; r: number; a: number }[] = [];
   private gpsTarget: { x: number; z: number; label: string } | null = null;
@@ -75,7 +76,12 @@ class HoleshotV2 {
 
   constructor() {
     this.audio.radioOn = this.save.radioOn;
-    this.setTimeOfDay(this.save.time, false);
+    this.setWeather(this.save.weather, false);
+
+    // Sync already-collected Stiltsville hidden caches
+    for (const c of this.world.stiltCaches) {
+      if (this.save.cachesFound.includes(c.id)) c.found = true;
+    }
 
     this.chars.onDrama = (claimId, compId) => {
       const claim = this.chars.npcs.find(n => n.id === claimId);
@@ -90,10 +96,7 @@ class HoleshotV2 {
     };
 
     this.hud = new GtaHud({
-      onEnterGame: () => {
-        this.audio.unlock();
-        this.hud.showToast("Walk down the pier & tap RIDE SKI — or tap the radar for the Bay Map!", 4.2);
-      },
+      onFirstTouch: () => this.audio.unlock(),
       onRideSki: () => this.boardSki(),
       onStepOff: () => this.stepOffSki(),
       onToggleCam: () => {
@@ -110,14 +113,14 @@ class HoleshotV2 {
       onCloseDialogue: () => {
         this.chars.focusId = null;
       },
-      onStartRace: rivalId => this.startRace(rivalId),
-      onStartMidnightRun: () => this.startMidnightRun(),
+      onStartRace: (rivalId, stake) => this.startRace(rivalId, stake),
+      onStartMidnightRun: stake => this.startMidnightRun(stake),
       onEndMission: () => this.endMission("Event ended"),
       onSelectSki: skiId => this.selectOrBuySki(skiId),
       onUpgradeSki: part => this.upgradeSki(part),
       onRepairHull: free => this.repairHull(!!free),
       onSelectOutfit: outfitId => this.selectOutfit(outfitId),
-      onSetTime: tod => this.setTimeOfDay(tod, true),
+      onSetWeather: w => this.setWeather(w, true),
       onToggleRadio: () => {
         this.save.radioOn = !this.save.radioOn;
         this.audio.radioOn = this.save.radioOn;
@@ -140,11 +143,12 @@ class HoleshotV2 {
       onSfx: k => this.audio.sfx(k)
     });
 
-    this.boot();
+    // Zero blocking splash — render live 3D Bayfront Marina immediately on frame 1!
+    requestAnimationFrame(this.frame);
+    void this.boot();
   }
 
   private async boot() {
-    this.hud.setBootProgress(20, "Syncing cloud save & launching Vice ski...");
     const outfit = HERO_OUTFITS.find(o => o.id === this.save.outfitId) || HERO_OUTFITS[0];
     const [cloud] = await Promise.all([
       pullCloudSave(this.save),
@@ -152,25 +156,23 @@ class HoleshotV2 {
       this.ski.setSki(this.save.skiId)
     ]);
     this.save = cloud;
-    this.setTimeOfDay(this.save.time, false);
+    this.setWeather(this.save.weather, false);
+    for (const c of this.world.stiltCaches) {
+      if (this.save.cachesFound.includes(c.id)) c.found = true;
+    }
 
-    // Instant progressive boot: load Camille & Nico first so you drop into the marina right away;
-    // the remaining 10 crew members & portraits stream seamlessly in the background!
-    this.hud.setBootProgress(62, "Waking up Bayfront Marina...");
+    // Priority cast (Camille & Nico) spawns first; other 10 crew stream silently in background!
     await this.chars.spawnCast(undefined, ["camille", "nico"]);
-
-    this.hud.setBootProgress(100, "Miami Bayfront is live.", true);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
-
-    requestAnimationFrame(this.frame);
   }
 
-  private setTimeOfDay(tod: TimeOfDay, saveIt: boolean) {
-    this.save.time = tod;
-    this.engine.setTimeOfDay(tod);
-    this.world.setTimeOfDay(tod);
+  private setWeather(w: WeatherMode, saveIt: boolean) {
+    this.save.weather = w;
+    this.save.time = w === "glass" ? "noon" : w === "chop" ? "sunset" : "night";
+    this.engine.setWeather(w);
+    this.world.setTimeOfDay(this.save.time, w === "squall");
     if (saveIt) persistSave(this.save);
   }
 
@@ -226,7 +228,7 @@ class HoleshotV2 {
     this.hud.showToast(`Arrived at ${label}`, 2.2);
   }
 
-  private async startRace(grudgeRivalId?: string) {
+  private async startRace(grudgeRivalId?: string, customStake?: number) {
     this.boardSki();
     this.ski.x = 0;
     this.ski.z = 34;
@@ -236,9 +238,10 @@ class HoleshotV2 {
     await this.ski.spawnRaceField(grudgeRivalId);
 
     const g0 = this.world.raceGates[0];
+    const stake = customStake || (grudgeRivalId ? 2500 : 3500);
     this.mission = {
       kind: grudgeRivalId ? "grudge" : "race",
-      title: grudgeRivalId ? `GRUDGE VS ${grudgeRivalId.toUpperCase()}` : "MIAMI PRO BUOY CIRCUIT",
+      title: grudgeRivalId ? `GRUDGE VS ${grudgeRivalId.toUpperCase()} · $${stake.toLocaleString()}` : "MIAMI PRO BUOY CIRCUIT",
       rivalId: grudgeRivalId,
       laps: grudgeRivalId ? 1 : 2,
       lap: 1,
@@ -246,7 +249,7 @@ class HoleshotV2 {
       totalGates: this.world.raceGates.length,
       countdown: 3.2,
       elapsed: 0,
-      stake: grudgeRivalId ? 2500 : 3500,
+      stake,
       dropIdx: 0,
       totalDrops: 0,
       escapeTimer: 0,
@@ -257,8 +260,8 @@ class HoleshotV2 {
     this.audio.sfx("beep");
   }
 
-  private startMidnightRun() {
-    this.setTimeOfDay("night", true);
+  private startMidnightRun(customStake?: number) {
+    this.setWeather("neon_night", true);
     this.boardSki();
     this.ski.x = 0;
     this.ski.z = 22;
@@ -275,15 +278,15 @@ class HoleshotV2 {
       totalGates: 0,
       countdown: 0,
       elapsed: 0,
-      stake: 4500,
+      stake: customStake || 4500,
       dropIdx: 0,
       totalDrops: this.world.dropPoints.length,
       escapeTimer: 12,
       spotted: false,
       waypoint: [d0.x, d0.z]
     };
-    this.save.heat = Math.max(this.save.heat, 2);
-    this.hud.showBanner("MIDNIGHT RUN · DODGE PATROL", 2.4);
+    this.save.heat = Math.max(this.save.heat, 3);
+    this.hud.showBanner("MIDNIGHT RUN · DODGE CHOPPER & PATROL", 2.4);
     this.audio.sfx("alert");
   }
 
@@ -497,7 +500,7 @@ class HoleshotV2 {
       );
     }
 
-    // 2. Update JetSki Physics, Pro AI Racers & Marine Patrol
+    // 2. Update JetSki Physics, Freestyle Trick Combos, Pro AI Racers & Patrol / Coast Chopper
     this.ski.update(
       dt,
       this.clock,
@@ -506,20 +509,57 @@ class HoleshotV2 {
       this.save,
       this.world,
       this.mission,
-      (airSec, reward) => {
+      (trickName, airSec, reward, combo) => {
         this.save.cash += reward;
-        this.save.rep += 25;
+        this.save.rep += 25 * combo;
         this.save.stuntsDone++;
         persistSave(this.save);
-        this.hud.showBanner(`BIG AIR ${airSec.toFixed(1)}s · +$${reward}`, 2.0);
+        const mult = combo > 1 ? ` ×${combo}` : "";
+        this.hud.showBanner(`${trickName}${mult} (${airSec.toFixed(1)}s) · +$${reward.toLocaleString()}`, 2.2);
         this.audio.sfx("cash");
       },
       () => this.audio.sfx("splash")
     );
     this.ski.updateAiRacers(dt, this.clock, this.world, this.mission);
     const chaseHot = this.mission.kind === "run" || this.save.heat >= 1.5;
-    this.mission.spotted = this.ski.updatePatrols(dt, this.clock, chaseHot, this.mode === "ski", this.world);
+    this.mission.spotted = this.ski.updatePatrols(dt, this.clock, chaseHot, this.save.heat, this.mode === "ski", this.world);
     this.updateMissions(dt);
+
+    // Open-bay Activities: Stiltsville Hidden Stash Caches & Star Island Sponsor Photo Passes!
+    if (this.mode === "ski") {
+      for (const c of this.world.stiltCaches) {
+        if (!c.found && Math.hypot(this.ski.x - c.x, this.ski.z - c.z) < 9.5) {
+          c.found = true;
+          this.save.cachesFound.push(c.id);
+          this.save.cash += 650;
+          this.save.rep += 30;
+          persistSave(this.save);
+          this.audio.sfx("cash");
+          this.hud.showBanner(`STILTSVILLE CACHE · +$650`, 2.2);
+        }
+      }
+      for (const pp of this.world.photoPasses) {
+        if (pp.cd <= 0 && Math.hypot(this.ski.x - pp.x, this.ski.z - pp.z) < 10.5) {
+          pp.cd = 45;
+          this.save.cash += 500;
+          this.save.rep += 25;
+          persistSave(this.save);
+          this.audio.sfx("cash");
+          this.hud.showBanner(`SPONSOR PHOTO PASS · +$500`, 2.0);
+        }
+      }
+    }
+
+    // Tropical Squall periodic distant lightning + thunder boom
+    const stormy = this.save.weather === "squall";
+    if (stormy) {
+      this.lightningCd -= dt;
+      if (this.lightningCd <= 0) {
+        this.lightningCd = 6 + Math.random() * 9;
+        this.engine.triggerLightning();
+        this.audio.sfx("thunder");
+      }
+    }
 
     // 3. Update Living 3D Crew & World Environment
     const activeX = this.mode === "ski" ? this.ski.x : pl.x;
@@ -537,7 +577,7 @@ class HoleshotV2 {
       this.mission.nextGate,
       this.mission.kind === "race" || this.mission.kind === "grudge"
     );
-    this.engine.update(this.clock, activeX, activeZ);
+    this.engine.update(this.clock, activeX, activeZ, dt);
 
     // 4. Audio Engine
     this.audio.update(
@@ -549,7 +589,8 @@ class HoleshotV2 {
       plMoving,
       plRunning,
       chaseHot && this.mission.spotted,
-      this.clock
+      this.clock,
+      stormy
     );
 
     // 5. Camera Choreography (Over-the-Shoulder Dialogue / Foot Third-Person / Ski Chase / Ski Helmet Cam)
@@ -686,13 +727,29 @@ class HoleshotV2 {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    // Helmet Cam Visor Water Droplets!
-    if (this.mode === "ski" && this.camMode === "helmet") {
-      if (this.ski.sprayIntensity > 0.15 && Math.random() < this.ski.sprayIntensity * 0.45 && this.droplets.length < 28) {
+    // Tropical Squall Diagonal Rain Streaks + Helmet/Storm Lens Droplets!
+    const stormy = this.save.weather === "squall";
+    if (stormy) {
+      ctx.strokeStyle = "rgba(195, 228, 255, 0.28)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i < 65; i++) {
+        const rx = ((i * 97 + this.clock * 320) % (W + 120)) - 60;
+        const ry = ((i * 131 + this.clock * 980) % (H + 80)) - 40;
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 9, ry + 26);
+      }
+      ctx.stroke();
+    }
+
+    const wantDrops = stormy || (this.mode === "ski" && this.camMode === "helmet");
+    if (wantDrops) {
+      const rate = stormy ? 0.55 : this.ski.sprayIntensity * 0.45;
+      if ((stormy || this.ski.sprayIntensity > 0.15) && Math.random() < rate && this.droplets.length < (stormy ? 40 : 28)) {
         this.droplets.push({
           x: Math.random() * W,
-          y: Math.random() * H * 0.72,
-          r: 2.5 + Math.random() * 5.5,
+          y: Math.random() * H * 0.78,
+          r: (stormy ? 3.2 : 2.5) + Math.random() * 5.8,
           a: 0.55 + Math.random() * 0.35
         });
       }

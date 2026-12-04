@@ -308,21 +308,36 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
   return { system, user, who, romOk };
 }
 
-const ACTIONS = ["none", "date", "commit", "race", "walk", "hangout", "makeup", "tune", "plan"] as const;
+const ACTIONS = [
+  "none",
+  "grudge_race",
+  "side_bet",
+  "midnight_run",
+  "free_repair",
+  "tune_boost",
+  "sponsor_deal",
+  "walk_with_me",
+  "date",
+  "stunt_challenge"
+] as const;
+
+type ActionKind = (typeof ACTIONS)[number];
 
 const REPLY_SCHEMA = {
   type: Type.OBJECT,
   properties: {
     say: { type: Type.STRING, description: "Spoken reply, 1-3 sentences." },
+    mood: { type: Type.STRING, enum: MOODS, description: "Mood after reply." },
     bond: { type: Type.INTEGER, description: "Closeness delta, -3 to 3." },
     trust: { type: Type.INTEGER, description: "Trust delta, -3 to 3." },
     spark: { type: Type.INTEGER, description: "Romantic spark delta (-2 to 3; 0 if non-romantic)." },
-    mood: { type: Type.STRING, enum: MOODS, description: "Mood after reply." },
-    note: { type: Type.STRING, description: "Concrete new memory (<=10 words) or empty string." },
-    action: { type: Type.STRING, enum: [...ACTIONS], description: "Concrete next move agreed in this reply, or none." },
-    actionNote: { type: Type.STRING, description: "Short plain label (<=40 chars) for the agreed action, or empty string." },
+    grudge: { type: Type.INTEGER, description: "Rivalry/grudge delta, -3 to 3." },
+    action: { type: Type.STRING, enum: [...ACTIONS], description: "Concrete next move or counter-offer agreed in this reply, or none." },
+    stake: { type: Type.INTEGER, description: "Cash wager or payout in dollars (0 if no money involved)." },
+    actionTitle: { type: Type.STRING, description: "Short plain CTA label (<=40 chars) for the deal, or empty string." },
+    memoryNote: { type: Type.STRING, description: "Concrete new memory (<=10 words) or empty string." },
   },
-  required: ["say", "bond", "trust", "mood", "note"],
+  required: ["say", "mood", "bond", "trust", "spark", "grudge", "action", "stake", "actionTitle", "memoryNote"],
 };
 
 export const DEFAULT_MODEL = "gemini-4-neon";
@@ -346,12 +361,32 @@ function createClient(): TalkClient {
   });
 }
 
-type Reply = { say: string; bond: number; trust: number; spark: number; mood: string; note: string; action?: string; actionNote?: string; crisis?: boolean };
+type Reply = {
+  say: string;
+  bond: number;
+  trust: number;
+  spark: number;
+  grudge: number;
+  mood: string;
+  note: string;
+  memoryNote: string;
+  action: ActionKind;
+  stake: number;
+  actionTitle: string;
+  actionNote?: string;
+  crisis?: boolean;
+};
+
+function parseDollarStake(text: string): number {
+  const m = text.match(/\$\s*(\d{2,5})/) || text.match(/\b(\d{3,5})\s*(?:bucks|dollars)\b/i);
+  if (!m) return 0;
+  return Math.max(100, Math.min(25000, parseInt(m[1], 10) || 0));
+}
 
 // Asks Gemini 4 Neon for the line. client is passed in so the logic can be tested without the network. A line that matches
 // the crisis list never reaches the client.
 export async function answer(body: any, client: TalkClient): Promise<Reply> {
-  if (isCrisis(body?.say)) return { ...CRISIS_REPLY };
+  if (isCrisis(body?.say)) return { ...CRISIS_REPLY, grudge: 0, memoryNote: "", action: "none", stake: 0, actionTitle: "" };
   const p = buildPrompt(body);
   const model = env("HS_TALK_MODEL") || DEFAULT_MODEL;
   const response = await client.models.generateContent({
@@ -368,21 +403,102 @@ export async function answer(body: any, client: TalkClient): Promise<Reply> {
   try { o = JSON.parse((response.text ?? "{}").trim()); } catch { throw new Error("bad reply json"); }
   const say = clip(o?.say, 420).replace(/^["“]+|["”]+$/g, "");
   if (!say) throw new Error("empty reply");
+  const rawNote = clip(o?.memoryNote ?? o?.note, 90);
+  const rawTitle = clip(o?.actionTitle ?? o?.actionNote, 45);
   // A reply that names a real rider is not shown; the tour falls back to its written choices.
-  if (REAL_WORDS.test(say) || REAL_WORDS.test(String(o?.note ?? "")) || REAL_WORDS.test(String(o?.actionNote ?? ""))) throw new Error("real person");
-  const rawAct = clip(o?.action, 16).toLowerCase();
-  let action = (ACTIONS as readonly string[]).includes(rawAct) ? rawAct : "none";
-  if (!p.romOk && (action === "date" || action === "commit")) action = "none";
-  const actionNote = action === "none" ? "" : clip(o?.actionNote, 45);
+  if (REAL_WORDS.test(say) || REAL_WORDS.test(rawNote) || REAL_WORDS.test(rawTitle)) throw new Error("real person");
+
+  const rawAct = clip(o?.action, 24).toLowerCase();
+  let action: ActionKind = (ACTIONS as readonly string[]).includes(rawAct) ? (rawAct as ActionKind) : "none";
+  let bond = num(o?.bond, -3, 3);
+  let trust = num(o?.trust, -3, 3);
+  let spark = p.romOk ? num(o?.spark, -2, 3) : 0;
+  let grudge = num(o?.grudge, -3, 3);
+  let stake = Math.max(0, Math.min(25000, Math.round(Number(o?.stake) || 0)));
+  let actionTitle = rawTitle;
+
+  const plSay = String(body?.say || "");
+  const mentionedStake = parseDollarStake(plSay) || parseDollarStake(say);
+
+  // Guarantee explicit player challenges/asks never dead-end as action:"none" with zero deltas!
+  if (action === "none") {
+    const wantsRace = /\b(race|grudge|duel|line up|buoy|run me|beat you)\b/i.test(plSay);
+    const wantsBet = /\b(bet|wager|\$\d+)\b/i.test(plSay);
+    const wantsRun = /\b(midnight|drop|smuggl|cargo|patrol run|bay run)\b/i.test(plSay);
+    const wantsRepair = /\b(repair|fix|patch|hull|damage)\b/i.test(plSay);
+    const wantsTune = /\b(tune|upgrade|impeller|supercharger|wrench|boost)\b/i.test(plSay);
+    const wantsStunt = /\b(stunt|ramp|big air|trick|barrel|wake transfer)\b/i.test(plSay);
+    const wantsSponsor = /\b(sponsor|deal|bonus|photo pass|yacht)\b/i.test(plSay);
+    const wantsWalk = /\b(walk with|roll with|come with|stroll)\b/i.test(plSay);
+    const wantsDate = p.romOk && /\b(date|drink|sandbar|tonight|dinner|kiss|flirt|gorgeous|hot)\b/i.test(plSay);
+
+    if (wantsRun) {
+      action = "midnight_run";
+      stake = stake || mentionedStake || 4500;
+      actionTitle = actionTitle || `Midnight Bay Run · $${stake.toLocaleString()}`;
+      if (!bond && !trust) trust = 1;
+    } else if (wantsRace || wantsBet) {
+      action = wantsBet && !wantsRace ? "side_bet" : "grudge_race";
+      stake = stake || mentionedStake || (action === "side_bet" ? 500 : 1500);
+      actionTitle = actionTitle || `${action === "side_bet" ? "Side Bet" : "Grudge Race"} · $${stake.toLocaleString()}`;
+      if (!bond && !trust && !grudge) { grudge = 1; bond = 1; }
+    } else if (wantsRepair) {
+      action = "free_repair";
+      actionTitle = actionTitle || "Bay 7 Hull Patch";
+      if (!bond && !trust) trust = 1;
+    } else if (wantsTune) {
+      action = "tune_boost";
+      actionTitle = actionTitle || "Bay 7 Impeller Tune";
+      if (!bond && !trust) bond = 1;
+    } else if (wantsStunt) {
+      action = "stunt_challenge";
+      stake = stake || mentionedStake || 1200;
+      actionTitle = actionTitle || `Freestyle Stunt · $${stake.toLocaleString()}`;
+      if (!bond && !trust) bond = 1;
+    } else if (wantsSponsor) {
+      action = "sponsor_deal";
+      stake = stake || mentionedStake || 1000;
+      actionTitle = actionTitle || `Sponsor Bonus · $${stake.toLocaleString()}`;
+      if (!bond && !trust) trust = 1;
+    } else if (wantsDate) {
+      action = "date";
+      actionTitle = actionTitle || "Sunset Date at Sandbar";
+      if (!spark) spark = 2;
+      if (!bond) bond = 1;
+    } else if (wantsWalk) {
+      action = "walk_with_me";
+      actionTitle = actionTitle || "Roll Together";
+      if (!bond) bond = 1;
+    }
+  } else {
+    if (!stake && (action === "grudge_race" || action === "side_bet" || action === "midnight_run" || action === "sponsor_deal" || action === "stunt_challenge")) {
+      stake = mentionedStake || (action === "midnight_run" ? 4500 : action === "grudge_race" ? 1500 : 750);
+    }
+    if (!actionTitle) {
+      actionTitle = stake ? `${action.replace(/_/g, " ").toUpperCase()} · $${stake.toLocaleString()}` : action.replace(/_/g, " ").toUpperCase();
+    }
+    if (!bond && !trust && !spark && !grudge) bond = 1;
+  }
+
+  if (!p.romOk && action === "date") {
+    action = "walk_with_me";
+    actionTitle = "Roll Together";
+    spark = 0;
+  }
+  const cleanTitle = action === "none" ? "" : clip(actionTitle, 45);
   return {
     say,
-    bond: num(o?.bond, -3, 3),
-    trust: num(o?.trust, -3, 3),
-    spark: p.romOk ? num(o?.spark, -2, 3) : 0,
+    bond,
+    trust,
+    spark,
+    grudge,
     mood: MOODS.includes(String(o?.mood)) ? String(o.mood) : "flat",
-    note: clip(o?.note, 90),
+    note: rawNote,
+    memoryNote: rawNote,
     action,
-    actionNote,
+    stake: action === "none" ? 0 : stake,
+    actionTitle: cleanTitle,
+    actionNote: cleanTitle,
   };
 }
 

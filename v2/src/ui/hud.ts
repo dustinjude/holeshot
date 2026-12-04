@@ -1,4 +1,4 @@
-import type { ActiveDeal, CamMode, CastDef, InputState, MissionState, PlayMode, SaveState, TalkCamAngle, TimeOfDay } from "../types";
+import type { ActionKind, ActiveDeal, CamMode, CastDef, InputState, MissionState, PlayMode, SaveState, TalkCamAngle, TimeOfDay, WeatherMode } from "../types";
 import { CAST } from "../data/cast";
 import { HERO_OUTFITS, SKIS } from "../data/skis";
 import type { CharacterActor, CharacterSystem } from "../engine/characters";
@@ -7,21 +7,21 @@ import type { MiamiWorld } from "../engine/world";
 import { cloudStatus, listenMic, micSupported, sendLiveTalk, speakLine, stopSpeech } from "../engine/dialogue";
 
 export interface HudCallbacks {
-  onEnterGame: () => void;
+  onFirstTouch: () => void;
   onRideSki: () => void;
   onStepOff: () => void;
   onToggleCam: () => void;
   onCycleTalkCam: () => TalkCamAngle;
   onOpenDialogue: (npc: CharacterActor) => void;
   onCloseDialogue: () => void;
-  onStartRace: (grudgeRivalId?: string) => void;
-  onStartMidnightRun: () => void;
+  onStartRace: (grudgeRivalId?: string, stake?: number) => void;
+  onStartMidnightRun: (stake?: number) => void;
   onEndMission: () => void;
   onSelectSki: (skiId: string) => void;
   onUpgradeSki: (part: "engine" | "pump" | "hull") => void;
   onRepairHull: (free?: boolean) => void;
   onSelectOutfit: (outfitId: string) => void;
-  onSetTime: (tod: TimeOfDay) => void;
+  onSetWeather: (w: WeatherMode) => void;
   onToggleRadio: () => void;
   onToggleFollow: (npcId: string | null) => void;
   onTeleportTo: (x: number, z: number, label: string) => void;
@@ -53,6 +53,7 @@ export class GtaHud {
   private deferredInstall: { prompt: () => Promise<void> } | null = null;
   private pendingDeal: ActiveDeal | null = null;
   private dlgErrNote = "";
+  private ridePadActive = false;
 
   // Multi-touch tracking (left side = floating thumbstick, right side = smooth orbit look)
   private stickTouchId: number | null = null;
@@ -68,20 +69,6 @@ export class GtaHud {
   constructor(cb: HudCallbacks) {
     this.cb = cb;
     this.bindControls();
-  }
-
-  public setBootProgress(pct: number, msg: string, ready = false) {
-    $<HTMLDivElement>("boot-fill").style.width = `${Math.max(8, Math.min(100, pct))}%`;
-    $<HTMLDivElement>("boot-msg").textContent = msg;
-    const btn = $<HTMLButtonElement>("boot-go");
-    btn.hidden = !ready;
-  }
-
-  public hideBoot() {
-    const boot = $<HTMLDivElement>("boot");
-    boot.classList.add("fade");
-    setTimeout(() => (boot.hidden = true), 460);
-    $<HTMLDivElement>("hud").hidden = false;
   }
 
   public showToast(text: string, sec = 2.8) {
@@ -111,7 +98,7 @@ export class GtaHud {
   }
 
   private syncKeyboardInput() {
-    if (this.stickTouchId !== null) return;
+    if (this.stickTouchId !== null || this.ridePadActive) return;
     const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
     if (typing || this.dialogueNpc || this.phoneOpen) {
       this.input.moveX = 0;
@@ -138,10 +125,14 @@ export class GtaHud {
   }
 
   private bindControls() {
-    $<HTMLButtonElement>("boot-go").addEventListener("click", () => {
-      this.hideBoot();
-      this.cb.onEnterGame();
-    });
+    // Unlock coastal WebAudio transparently on first touch/click anywhere (zero blocking splash!)
+    const unlockOnce = () => {
+      this.cb.onFirstTouch();
+      window.removeEventListener("pointerdown", unlockOnce);
+      window.removeEventListener("touchstart", unlockOnce);
+    };
+    window.addEventListener("pointerdown", unlockOnce, { passive: true });
+    window.addEventListener("touchstart", unlockOnce, { passive: true });
 
     $<HTMLButtonElement>("btn-ride").addEventListener("click", () => {
       this.cb.onSfx("ui");
@@ -164,10 +155,9 @@ export class GtaHud {
       this.phoneTab = "map";
       this.togglePhone(true);
     });
-    $<HTMLButtonElement>("nav-pill").addEventListener("click", () => {
+    $<HTMLButtonElement>("btn-gps-clear").addEventListener("click", () => {
       this.cb.onSfx("ui");
-      this.phoneTab = "map";
-      this.togglePhone(true);
+      this.cb.onSetGps(null);
     });
     $<HTMLButtonElement>("phone-close").addEventListener("click", () => this.togglePhone(false));
     $<HTMLButtonElement>("rh-quit").addEventListener("click", () => this.cb.onEndMission());
@@ -204,7 +194,56 @@ export class GtaHud {
       this.onRefreshPhone?.();
     });
 
-    // On-Ski Touch Pedals (multi-touch safe via pointer events)
+    // Default Single-Thumb Portrait Ride Pad: hold & drag left/right = carve + auto-gas, up detent = BOOST, down = BRAKE
+    const ridePad = $<HTMLDivElement>("ride-pad");
+    const rideKnob = $<HTMLDivElement>("ride-knob");
+    let ridePtrId: number | null = null;
+    const updateRidePad = (clientX: number, clientY: number) => {
+      const rect = ridePad.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const maxR = rect.width * 0.36;
+      const dx = Math.max(-maxR, Math.min(maxR, clientX - cx));
+      const dy = Math.max(-maxR, Math.min(maxR, clientY - cy));
+      rideKnob.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px))`;
+      this.input.moveX = dx / maxR;
+      const isBoost = dy < -maxR * 0.48;
+      const isBrake = dy > maxR * 0.48;
+      if (isBoost && !this.input.boost) this.cb.onSfx("boost");
+      this.input.boost = isBoost;
+      this.input.brake = isBrake;
+      this.input.gas = !isBrake;
+      ridePad.classList.add("active");
+      ridePad.classList.toggle("boost", isBoost);
+      ridePad.classList.toggle("brake", isBrake);
+      rideKnob.textContent = isBoost ? "BOOST" : isBrake ? "BRAKE" : "GAS";
+    };
+    const resetRidePad = () => {
+      ridePtrId = null;
+      this.ridePadActive = false;
+      this.input.moveX = 0;
+      this.input.gas = false;
+      this.input.brake = false;
+      this.input.boost = false;
+      rideKnob.style.transform = "translate(-50%, -50%)";
+      rideKnob.textContent = "HOLD";
+      ridePad.classList.remove("active", "boost", "brake");
+    };
+    ridePad.addEventListener("pointerdown", e => {
+      e.stopPropagation();
+      ridePtrId = e.pointerId;
+      this.ridePadActive = true;
+      ridePad.setPointerCapture(e.pointerId);
+      updateRidePad(e.clientX, e.clientY);
+    });
+    ridePad.addEventListener("pointermove", e => {
+      if (e.pointerId !== ridePtrId) return;
+      updateRidePad(e.clientX, e.clientY);
+    });
+    ridePad.addEventListener("pointerup", e => { if (e.pointerId === ridePtrId) resetRidePad(); });
+    ridePad.addEventListener("pointercancel", e => { if (e.pointerId === ridePtrId) resetRidePad(); });
+
+    // Optional Two-Thumb Pedals (multi-touch safe via pointer events)
     const bindPedal = (id: string, prop: "gas" | "brake" | "boost") => {
       const el = $<HTMLButtonElement>(id);
       const set = (down: boolean) => {
@@ -370,10 +409,16 @@ export class GtaHud {
     this.currentGps = gps;
     this.currentMode = mode;
 
+    const weatherLabel: Record<WeatherMode, string> = {
+      glass: "GLASS SUN",
+      chop: "GOLDEN CHOP",
+      squall: "TROPICAL SQUALL",
+      neon_night: "NEON NIGHT"
+    };
     $<HTMLDivElement>("hud-zone").textContent = zone;
     $<HTMLDivElement>("hud-cash").textContent = `$${Math.round(save.cash).toLocaleString()}`;
     $<HTMLSpanElement>("hud-rep").textContent = `REP ${Math.round(save.rep)}`;
-    $<HTMLSpanElement>("hud-time").textContent = save.time.toUpperCase();
+    $<HTMLSpanElement>("hud-time").textContent = weatherLabel[save.weather] || save.time.toUpperCase();
 
     // GTA Wanted Stars
     const starsEl = $<HTMLDivElement>("hud-stars");
@@ -381,9 +426,11 @@ export class GtaHud {
     starsEl.classList.toggle("hot", mission.spotted || save.heat >= 2);
     starsEl.innerHTML = sCount > 0 ? `<span class="s-on">${"★".repeat(sCount)}</span>${"☆".repeat(5 - sCount)}` : "";
 
-    // Mission Objective Pill & Race HUD
+    // Mission Objective Pill & Race HUD (Top 25% read-only; EXIT EVENT lives in bottom 40%!)
     const objEl = $<HTMLDivElement>("hud-obj");
     const raceHud = $<HTMLDivElement>("race-hud");
+    $<HTMLButtonElement>("rh-quit").hidden = mission.kind === "none" || !!this.dialogueNpc || this.phoneOpen;
+    $<HTMLButtonElement>("btn-gps-clear").hidden = !gps || mission.kind !== "none" || !!this.dialogueNpc || this.phoneOpen;
     if (mission.kind === "race" || mission.kind === "grudge") {
       objEl.hidden = true;
       raceHud.hidden = false;
@@ -401,7 +448,7 @@ export class GtaHud {
       if (mission.dropIdx < mission.totalDrops) {
         objEl.textContent = `MIDNIGHT RUN · Collect drop ${mission.dropIdx + 1}/${mission.totalDrops} ($${mission.stake.toLocaleString()})`;
       } else if (save.heat > 0.2) {
-        objEl.textContent = `LOSE MARINE PATROL · Cut behind Causeway Bridge or Sandbar (${Math.ceil(mission.escapeTimer)}s)`;
+        objEl.textContent = `LOSE PATROL · Cut under Causeway or Stiltsville pilings (${Math.ceil(mission.escapeTimer)}s)`;
       } else {
         objEl.textContent = `RETURN TO BAYFRONT MARINA · Bank $${mission.stake.toLocaleString()}`;
       }
@@ -410,21 +457,23 @@ export class GtaHud {
       objEl.hidden = true;
     }
 
-    // Companion strip
+    // Companion strip (bottom 40% thumb zone)
     const compPill = $<HTMLButtonElement>("comp-pill");
-    if (chars.followId && mode === "foot") {
+    if (chars.followId && mode === "foot" && !this.dialogueNpc && !this.phoneOpen) {
       const f = chars.npcs.find(n => n.id === chars.followId);
       compPill.hidden = !f;
-      if (f) compPill.textContent = `Walking with ${f.def?.name || f.id} · Part ways`;
+      if (f) compPill.textContent = `${f.def?.name || f.id} ✕`;
     } else {
       compPill.hidden = true;
     }
 
-    // Mode-specific Controls
+    // Mode-specific Controls (One-Hand Ride Pad default, optional Two-Thumb Pedals)
     const onSki = mode === "ski";
     $<HTMLDivElement>("foot-acts").hidden = onSki || !!this.dialogueNpc;
     $<HTMLDivElement>("ski-acts").hidden = !onSki || !!this.dialogueNpc;
     $<HTMLDivElement>("ski-hud").hidden = !onSki || !!this.dialogueNpc;
+    $<HTMLDivElement>("ride-pad").hidden = save.controlMode === "pedals";
+    $<HTMLDivElement>("ski-pedals").hidden = save.controlMode !== "pedals";
     $<HTMLButtonElement>("btn-cam").textContent = onSki ? (camMode === "helmet" ? "HELM" : "CHASE") : "CAM";
 
     if (!onSki) {
@@ -563,10 +612,41 @@ export class GtaHud {
 
     // Sandbar Island
     const [sx, sz] = toR(world.sandbarCenter.x, world.sandbarCenter.y);
-    ctx.fillStyle = "rgba(235, 211, 167, 0.52)";
+    ctx.fillStyle = "rgba(235, 211, 167, 0.55)";
     ctx.beginPath();
     ctx.arc(sx, sz, 20 * scale, 0, Math.PI * 2);
     ctx.fill();
+
+    // Stiltsville Wooden Reef Houses
+    const [stx, stz] = toR(world.stiltsvilleCenter.x, world.stiltsvilleCenter.y);
+    ctx.fillStyle = "rgba(66, 232, 139, 0.35)";
+    ctx.beginPath();
+    ctx.arc(stx, stz, 26 * scale, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cape Florida Lighthouse
+    const [lx, lz] = toR(world.lighthouseCenter.x, world.lighthouseCenter.y);
+    ctx.fillStyle = "rgba(255, 110, 90, 0.72)";
+    ctx.beginPath();
+    ctx.arc(lx, lz, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cruising Star Island Mega-Yachts
+    for (const y of world.cruisingYachts) {
+      const [yx, yz] = toR(y.x, y.z);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(yx - 5, yz - 3, 10, 6);
+    }
+
+    // Coast Guard Chopper (3+ Stars)
+    if (ski.chopper?.group.visible) {
+      const [hx, hz] = toR(ski.chopper.x, ski.chopper.z);
+      ctx.strokeStyle = "#ff495c";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(hx, hz, 9, 0, Math.PI * 2);
+      ctx.stroke();
+    }
 
     // Docked jet ski blip when on foot
     if (!riding) {
@@ -732,33 +812,45 @@ export class GtaHud {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent =
-        dl.kind === "grudge" ? "LAUNCH DUEL"
-        : dl.kind === "run" ? "START RUN"
-        : dl.kind === "repair" ? "FREE REPAIR"
-        : dl.kind === "date" ? "ROLL TOGETHER"
-        : "CLAIM DEAL";
+        dl.kind === "grudge_race" || dl.kind === "side_bet" ? `⚡ RACE · $${(dl.stake || 500).toLocaleString()}`
+        : dl.kind === "midnight_run" ? `🚤 RUN · $${(dl.stake || 4500).toLocaleString()}`
+        : dl.kind === "free_repair" ? "🔧 FREE PATCH"
+        : dl.kind === "tune_boost" ? "⚡ TUNE BOOST"
+        : dl.kind === "date" || dl.kind === "walk_with_me" ? "♥ ROLL TOGETHER"
+        : dl.kind === "stunt_challenge" ? "🚀 STUNT GPS"
+        : `★ BANK $${(dl.stake || 850).toLocaleString()}`;
       btn.onclick = () => {
         save.deals = save.deals.filter(x => x.id !== dl.id);
         this.pendingDeal = null;
         this.cb.onSaveChanged();
         this.cb.onSfx("cash");
-        if (dl.kind === "grudge") {
+        if (dl.kind === "grudge_race" || dl.kind === "side_bet") {
           this.closeDialogue();
-          this.cb.onStartRace(def.id);
-        } else if (dl.kind === "run") {
+          this.cb.onStartRace(def.id, dl.stake || 500);
+        } else if (dl.kind === "midnight_run") {
           this.closeDialogue();
-          this.cb.onStartMidnightRun();
-        } else if (dl.kind === "repair") {
+          this.cb.onStartMidnightRun(dl.stake || 4500);
+        } else if (dl.kind === "free_repair") {
           this.cb.onRepairHull(true);
           this.renderDialogue(badges);
-        } else if (dl.kind === "date") {
+        } else if (dl.kind === "tune_boost") {
+          save.upgrades.pump = Math.min(5, save.upgrades.pump + 1);
+          this.cb.onSaveChanged();
+          this.showToast(`Bay 7 Tune Boost applied! Impeller LV ${save.upgrades.pump}`, 2.6);
+          this.renderDialogue(badges);
+        } else if (dl.kind === "date" || dl.kind === "walk_with_me") {
           this.cb.onToggleFollow(def.id);
+          if (dl.kind === "date") this.cb.onSetGps({ x: 148, z: 128, label: "Sandbar Date" });
           this.showToast(`${def.name} is rolling with you!`, 2.6);
           this.closeDialogue();
+        } else if (dl.kind === "stunt_challenge") {
+          this.cb.onSetGps({ x: 56, z: 112, label: "Stunt Ramp Challenge" });
+          this.closeDialogue();
         } else {
-          save.cash += dl.stake || 750;
+          save.cash += dl.stake || 850;
+          save.rep += 35;
           this.cb.onSaveChanged();
-          this.showToast(`Sponsor deal banked: +$${(dl.stake || 750).toLocaleString()}!`, 2.8);
+          this.showToast(`Sponsor deal banked: +$${(dl.stake || 850).toLocaleString()}!`, 2.8);
           this.renderDialogue(badges);
         }
       };
@@ -784,13 +876,13 @@ export class GtaHud {
     if (def.racer) {
       addBtn("⚡ Grudge Race ($2,500)", "hot", () => {
         this.closeDialogue();
-        this.cb.onStartRace(def.id);
+        this.cb.onStartRace(def.id, 2500);
       });
     }
     if (def.underworld) {
       addBtn("🚤 Midnight Bay Run ($4,500)", "hot", () => {
         this.closeDialogue();
-        this.cb.onStartMidnightRun();
+        this.cb.onStartMidnightRun(4500);
       });
     }
     if (def.id === "mateo" && save.hull < 100) {
@@ -838,6 +930,7 @@ export class GtaHud {
     const rel = save.rels[def.id];
     rel.bond = Math.max(0, Math.min(100, rel.bond + reply.bond));
     rel.trust = Math.max(0, Math.min(100, rel.trust + reply.trust));
+    rel.grudge = Math.max(0, Math.min(100, rel.grudge + reply.grudge));
     if (def.rom) {
       rel.spark = Math.max(0, Math.min(100, rel.spark + reply.spark));
       if (rel.spark >= 45) rel.claim = true;
@@ -847,23 +940,16 @@ export class GtaHud {
     rel.hist.push({ r: "me", t: playerText }, { r: "them", t: reply.say });
     if (rel.hist.length > 14) rel.hist = rel.hist.slice(-14);
 
-    // Wire live AI action / negotiated deals into executable world consequences!
-    const actStr = `${reply.action || ""} ${reply.actionNote || ""}`.toLowerCase();
-    let dealKind: ActiveDeal["kind"] | null = null;
-    if (/grudge|race|duel|bet/.test(actStr) && def.racer) dealKind = "grudge";
-    else if (/run|drop|midnight|smuggl/.test(actStr) && def.underworld) dealKind = "run";
-    else if (/repair|patch|hull|wrench/.test(actStr) && def.id === "mateo") dealKind = "repair";
-    else if (/date|walk|hang|sandbar/.test(actStr) && def.rom) dealKind = "date";
-    else if (/sponsor|bonus|deal|cash/.test(actStr)) dealKind = "sponsor";
-
-    if (dealKind) {
+    // Wire typed ActionKind directly into executable world consequences!
+    const act: ActionKind = reply.action;
+    if (act !== "none") {
       const deal: ActiveDeal = {
         id: `${def.id}-${Date.now()}`,
         npcId: def.id,
         npcName: def.name,
-        kind: dealKind,
-        note: reply.actionNote || `${def.name}: ${dealKind.toUpperCase()}`,
-        stake: dealKind === "run" ? 4500 : dealKind === "grudge" ? 2500 : 850
+        kind: act,
+        note: reply.actionTitle || `${def.name}: ${act.replace(/_/g, " ").toUpperCase()}`,
+        stake: reply.stake || (act === "midnight_run" ? 4500 : act === "grudge_race" ? 1500 : 500)
       };
       save.deals = [deal, ...save.deals.filter(d => d.npcId !== def.id)].slice(0, 6);
       this.pendingDeal = deal;
@@ -872,8 +958,9 @@ export class GtaHud {
     const badges: string[] = [];
     if (reply.bond) badges.push(`${reply.bond > 0 ? "+" : ""}${reply.bond} Bond`);
     if (reply.trust) badges.push(`${reply.trust > 0 ? "+" : ""}${reply.trust} Trust`);
+    if (reply.grudge) badges.push(`${reply.grudge > 0 ? "+" : ""}${reply.grudge} Grudge`);
     if (reply.spark) badges.push(`♥ Spark`);
-    if (dealKind) badges.push(`★ Deal Logged`);
+    if (act !== "none") badges.push(`★ ${reply.actionTitle || "Deal Ready"}`);
 
     npc.greet = 1.4;
     npc.sayTxt = reply.say.slice(0, 96);
@@ -923,12 +1010,12 @@ export class GtaHud {
       body.appendChild(wrap);
       this.drawFullMap(cv);
 
-      const landmarks: { label: string; sub: string; x: number; z: number; tpX: number; tpZ: number }[] = [
-        { label: "Bayfront Marina", sub: "Pier, Bar, Stage & Your Ski Slip", x: 0, z: 14.5, tpX: 0, tpZ: 6.2 },
-        { label: "Sandbar Party Island", sub: "Offshore turquoise shoal · Hang with Hap", x: 148, z: 128, tpX: 148, tpZ: 134 },
-        { label: "Pro Buoy Circuit Start", sub: "8-Gate Biscayne Bay championship track", x: 0, z: 56, tpX: 0, tpZ: 14.5 },
-        { label: "Venetian Causeway Bridge", sub: "Cut under concrete pylons to lose Patrol", x: 0, z: 225, tpX: 0, tpZ: 14.5 },
-        { label: "Neon Stunt Ramp", sub: "Launch big air for cash & rep", x: 38, z: 74, tpX: 0, tpZ: 14.5 }
+      const landmarks: { label: string; sub: string; x: number; z: number }[] = [
+        { label: "Bayfront Marina", sub: "Pier, Bar, Stage, Bay 7 & Your Ski Slip", x: 0, z: 14.5 },
+        { label: "Sandbar Party Island", sub: "Walkable turquoise shoal · Hang with Hap", x: 148, z: 128 },
+        { label: "Stiltsville Reef Houses", sub: "Shallow slalom pilings · Patrol-free + 3 Caches", x: -155, z: 165 },
+        { label: "Cape Florida & Yacht Row", sub: "Lighthouse beam, rideable V-wakes & Photo Passes", x: 175, z: 255 },
+        { label: "Venetian Causeway Bridge", sub: "Cut under pylons to break Coast Chopper & Patrol", x: 0, z: 225 }
       ];
       this.addPhoneSection(body, "SET GPS WAYPOINT");
       for (const lm of landmarks) {
@@ -950,13 +1037,14 @@ export class GtaHud {
       if (save.deals.length) {
         this.addPhoneSection(body, `NEGOTIATED DEALS (${save.deals.length})`);
         for (const dl of save.deals) {
-          this.addPhoneCard(body, "", `${dl.npcName} · ${dl.kind.toUpperCase()}`, dl.note, "GO", "ph-go hot", () => {
+          this.addPhoneCard(body, "", `${dl.npcName} · ${dl.kind.replace(/_/g, " ").toUpperCase()}`, dl.note, "GO", "ph-go hot", () => {
             save.deals = save.deals.filter(x => x.id !== dl.id);
             this.cb.onSaveChanged();
             this.togglePhone(false);
-            if (dl.kind === "grudge") this.cb.onStartRace(dl.npcId);
-            else if (dl.kind === "run") this.cb.onStartMidnightRun();
-            else if (dl.kind === "repair") this.cb.onRepairHull(true);
+            if (dl.kind === "grudge_race" || dl.kind === "side_bet") this.cb.onStartRace(dl.npcId, dl.stake || 500);
+            else if (dl.kind === "midnight_run") this.cb.onStartMidnightRun(dl.stake || 4500);
+            else if (dl.kind === "free_repair") this.cb.onRepairHull(true);
+            else if (dl.kind === "stunt_challenge") this.cb.onSetGps({ x: 56, z: 112, label: "Stunt Challenge" });
             else {
               const npc = chars.npcs.find(n => n.id === dl.npcId);
               if (npc) this.cb.onTeleportTo(npc.x, npc.z + 2.1, dl.npcName);
@@ -969,12 +1057,12 @@ export class GtaHud {
         this.togglePhone(false);
         this.cb.onStartRace();
       });
-      this.addPhoneCard(body, "", "Boyd's Midnight Bay Run", "3 offshore drops · Dodge Marine Patrol · $4,500", "RUN", "ph-go hot", () => {
+      this.addPhoneCard(body, "", "Boyd's Midnight Bay Run", "3 offshore drops · Dodge Patrol & Chopper · $4,500", "RUN", "ph-go hot", () => {
         this.togglePhone(false);
-        this.cb.onStartMidnightRun();
+        this.cb.onStartMidnightRun(4500);
       });
-      this.addPhoneSection(body, "FAST TRAVEL / GPS");
-      this.addPhoneCard(body, "", "Bayfront Marina & Launch Slip", "Your docked ski, bar, stage & pit row", "GO", "ph-go", () => {
+      this.addPhoneSection(body, "FAST TRAVEL");
+      this.addPhoneCard(body, "", "Bayfront Marina & Launch Slip", "Your docked ski, bar, stage & Bay 7", "GO", "ph-go", () => {
         this.togglePhone(false);
         this.cb.onTeleportTo(0, 6.2, "Bayfront Marina");
       });
@@ -1084,27 +1172,44 @@ export class GtaHud {
       }
       body.appendChild(grid);
     } else if (this.phoneTab === "vibe") {
-      this.addPhoneSection(body, "MIAMI TIME OF DAY");
+      this.addPhoneSection(body, "DYNAMIC TROPICAL WEATHER");
       const grid = document.createElement("div");
       grid.className = "ph-grid";
-      const times: { id: TimeOfDay; label: string }[] = [
-        { id: "dawn", label: "🌅 Dawn Glass" },
-        { id: "noon", label: "☀️ Miami Noon" },
-        { id: "sunset", label: "🌇 Golden Sunset" },
-        { id: "night", label: "🌃 Vice Neon Night" }
+      const weathers: { id: WeatherMode; label: string }[] = [
+        { id: "glass", label: "☀️ Glass Sun" },
+        { id: "chop", label: "🌇 Golden Chop" },
+        { id: "squall", label: "⛈️ Tropical Squall" },
+        { id: "neon_night", label: "🌃 Neon Harbor Night" }
       ];
-      for (const tm of times) {
+      for (const wm of weathers) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `ph-tile ${save.time === tm.id ? "on" : ""}`;
-        btn.textContent = tm.label;
+        btn.className = `ph-tile ${save.weather === wm.id ? "on" : ""}`;
+        btn.textContent = wm.label;
         btn.onclick = () => {
-          this.cb.onSetTime(tm.id);
+          this.cb.onSetWeather(wm.id);
           this.renderPhoneBody();
         };
         grid.appendChild(btn);
       }
       body.appendChild(grid);
+
+      this.addPhoneSection(body, "IPHONE RIDING CONTROLS");
+      this.addPhoneCard(
+        body,
+        "",
+        "Ski Steering Layout",
+        save.controlMode === "onehand"
+          ? "One-Hand Ride Pad (hold & drag to carve, up = boost)"
+          : "Two-Thumb Pedals (left thumb steer + CARVE/BOOST/GAS)",
+        save.controlMode === "onehand" ? "1-HAND" : "2-THUMB",
+        "ph-go on",
+        () => {
+          save.controlMode = save.controlMode === "onehand" ? "pedals" : "onehand";
+          this.cb.onSaveChanged();
+          this.renderPhoneBody();
+        }
+      );
 
       this.addPhoneSection(body, "SOUND & VOICE");
       this.addPhoneCard(body, "", "Vice Synthwave Dock Radio", save.radioOn ? "Playing coastal bassline" : "Muted", save.radioOn ? "ON" : "OFF", save.radioOn ? "ph-go on" : "ph-go", () => {
@@ -1196,10 +1301,10 @@ export class GtaHud {
     ctx.fillStyle = "#06182c";
     ctx.fillRect(0, 0, W, H);
 
-    // Map world [-220..220] X and [-35..265] Z -> canvas (Z increases UP so Open Bay is North!)
+    // Map world [-220..220] X and [-35..285] Z -> canvas (Z increases UP so Open Bay is North!)
     const toM = (wx: number, wz: number): [number, number] => [
-      W * 0.5 - (wx / 420) * (W - 44),
-      H - 28 - ((wz + 30) / 300) * (H - 56)
+      W * 0.5 - (wx / 440) * (W - 44),
+      H - 26 - ((wz + 30) / 315) * (H - 52)
     ];
 
     // Grid lines
@@ -1242,8 +1347,29 @@ export class GtaHud {
     const [sx, sy] = toM(world.sandbarCenter.x, world.sandbarCenter.y);
     ctx.fillStyle = "rgba(235, 211, 167, 0.85)";
     ctx.beginPath();
-    ctx.arc(sx, sy, 20, 0, Math.PI * 2);
+    ctx.arc(sx, sy, 18, 0, Math.PI * 2);
     ctx.fill();
+
+    // Stiltsville Wooden Reef Houses
+    const [stx, sty] = toM(world.stiltsvilleCenter.x, world.stiltsvilleCenter.y);
+    ctx.fillStyle = "rgba(66, 232, 139, 0.52)";
+    ctx.beginPath();
+    ctx.arc(stx, sty, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cape Florida Lighthouse
+    const [lx, ly] = toM(world.lighthouseCenter.x, world.lighthouseCenter.y);
+    ctx.fillStyle = "#ff5a46";
+    ctx.beginPath();
+    ctx.arc(lx, ly, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cruising Mega-Yachts
+    for (const y of world.cruisingYachts) {
+      const [yx, yy] = toM(y.x, y.z);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(yx - 8, yy - 4, 16, 8);
+    }
 
     // Active GPS Pin
     if (this.currentGps) {
@@ -1255,19 +1381,20 @@ export class GtaHud {
       ctx.stroke();
     }
 
-    // Labels
-    ctx.font = "800 18px Inter, sans-serif";
+    // Labels for all 4 Landmarks
+    ctx.font = "800 15px Inter, sans-serif";
     ctx.textAlign = "center";
     const drawTag = (tx: number, ty: number, txt: string, col: string) => {
-      ctx.fillStyle = "rgba(6, 14, 24, 0.85)";
-      const w = ctx.measureText(txt).width + 16;
-      ctx.fillRect(tx - w / 2, ty - 14, w, 24);
+      ctx.fillStyle = "rgba(6, 14, 24, 0.88)";
+      const w = ctx.measureText(txt).width + 14;
+      ctx.fillRect(tx - w / 2, ty - 12, w, 21);
       ctx.fillStyle = col;
-      ctx.fillText(txt, tx, ty + 4);
+      ctx.fillText(txt, tx, ty + 3);
     };
-    drawTag(mx, my + 26, "BAYFRONT MARINA", "#ffffff");
-    drawTag(sx, sy - 28, "SANDBAR PARTY", "#ffd15c");
-    drawTag(W * 0.5, by - 16, "VENETIAN CAUSEWAY", "#bfe8ff");
+    drawTag(mx, my + 24, "BAYFRONT MARINA", "#ffffff");
+    drawTag(sx, sy - 24, "SANDBAR ISLAND", "#ffd15c");
+    drawTag(stx, sty - 28, "STILTSVILLE REEF", "#42e88b");
+    drawTag(lx - 26, ly - 20, "CAPE FLORIDA LIGHT", "#ff9d8f");
 
     // Player live marker
     const px = this.currentMode === "ski" ? ski.x : chars.player.x;

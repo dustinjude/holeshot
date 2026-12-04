@@ -3,8 +3,8 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import type { TimeOfDay } from "../types";
-import { WATER_Y, WAVE_GLSL } from "./waves";
+import type { TimeOfDay, WeatherMode } from "../types";
+import { setWaveScale, WATER_Y, WAVE_GLSL } from "./waves";
 
 interface SkyPalette {
   zenith: string;
@@ -331,7 +331,8 @@ export class EngineRenderer {
         uFogD: { value: 0.0022 },
         uSun: { value: new THREE.Vector3(-0.46, 0.15, -0.87).normalize() },
         uSunCol: { value: new THREE.Color("#ffb366") },
-        uGlow: { value: 0.65 }
+        uGlow: { value: 0.65 },
+        uWaveScale: { value: 1.0 }
       },
       vertexShader: /* glsl */ `
         uniform float uT;
@@ -480,11 +481,60 @@ export class EngineRenderer {
     this.scene.environment = this.envRT.texture;
   }
 
-  public update(timeSec: number, focusX: number, focusZ: number) {
+  public weather: WeatherMode = "chop";
+  public lightningFlash = 0;
+
+  public setWeather(w: WeatherMode) {
+    this.weather = w;
+    if (w === "glass") {
+      this.setTimeOfDay("noon");
+      setWaveScale(0.75);
+      this.waterMat.uniforms.uWaveScale.value = 0.75;
+    } else if (w === "chop") {
+      this.setTimeOfDay("sunset");
+      setWaveScale(1.15);
+      this.waterMat.uniforms.uWaveScale.value = 1.15;
+    } else if (w === "neon_night") {
+      this.setTimeOfDay("night");
+      setWaveScale(1.05);
+      this.waterMat.uniforms.uWaveScale.value = 1.05;
+    } else {
+      // Miami Tropical Squall: dark storm sky, deep churning waves, dramatic atmosphere!
+      this.setTimeOfDay("night");
+      setWaveScale(1.88);
+      this.waterMat.uniforms.uWaveScale.value = 1.88;
+      this.skyMat.uniforms.uZen.value.set("#0a1420");
+      this.skyMat.uniforms.uHor.value.set("#28394a");
+      this.waterMat.uniforms.uDeep.value.set("#071c2b");
+      this.waterMat.uniforms.uShal.value.set("#165260");
+      this.waterMat.uniforms.uFogCol.value.set("#1a2736");
+      this.waterMat.uniforms.uFogD.value = 0.0042;
+      if (this.scene.fog instanceof THREE.FogExp2) {
+        this.scene.fog.color.set("#1a2736");
+        this.scene.fog.density = 0.0042;
+      }
+      this.hemi.intensity = 0.78;
+      this.sun.intensity = 0.95;
+      this.bloomPass.strength = 0.45;
+      (this.stars.material as THREE.PointsMaterial).opacity = 0.0;
+    }
+  }
+
+  public triggerLightning() {
+    this.lightningFlash = 1.0;
+  }
+
+  public update(timeSec: number, focusX: number, focusZ: number, dt = 0.016) {
     this.skyMat.uniforms.uT.value = timeSec;
     this.waterMat.uniforms.uT.value = timeSec;
     this.skyMesh.position.set(focusX, 0, focusZ);
     this.stars.position.set(focusX, 0, focusZ);
+
+    if (this.lightningFlash > 0) {
+      this.lightningFlash = Math.max(0, this.lightningFlash - dt * 3.8);
+      this.hemi.intensity = 0.78 + this.lightningFlash * 2.4;
+      this.sun.intensity = 0.95 + this.lightningFlash * 3.2;
+    }
 
     // Keep high-res shadow frustum centered around the player!
     this.sun.target.position.set(focusX, 0, focusZ);

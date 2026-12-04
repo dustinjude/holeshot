@@ -1,14 +1,26 @@
 export type TimeOfDay = "dawn" | "noon" | "sunset" | "night";
+export type WeatherMode = "glass" | "chop" | "squall" | "neon_night";
 export type PlayMode = "foot" | "ski";
 export type CamMode = "chase" | "helmet";
 export type TalkCamAngle = "ots" | "twoshot" | "closeup";
 export type ActivityType = "bar" | "wrench" | "stage" | "lookout" | "sandbar";
+export type ActionKind =
+  | "none"
+  | "grudge_race"
+  | "side_bet"
+  | "midnight_run"
+  | "free_repair"
+  | "tune_boost"
+  | "sponsor_deal"
+  | "walk_with_me"
+  | "date"
+  | "stunt_challenge";
 
 export interface ActiveDeal {
   id: string;
   npcId: string;
   npcName: string;
-  kind: "grudge" | "run" | "repair" | "date" | "sponsor";
+  kind: Exclude<ActionKind, "none">;
   note: string;
   stake: number;
 }
@@ -70,6 +82,8 @@ export interface SaveState {
   heat: number; // 0..5 stars
   hull: number; // 0..100% hull integrity
   time: TimeOfDay;
+  weather: WeatherMode;
+  controlMode: "onehand" | "pedals";
   skiId: string;
   ownedSkis: string[];
   outfitId: string;
@@ -79,6 +93,7 @@ export interface SaveState {
   grudgeLosses: number;
   runsDone: number;
   stuntsDone: number;
+  cachesFound: string[];
   radioOn: boolean;
   ttsOn: boolean;
   deals: ActiveDeal[];

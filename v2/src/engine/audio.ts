@@ -98,13 +98,25 @@ export class CoastalAudio {
     }
   }
 
-  update(dt: number, riding: boolean, speedRatio: number, throttle: number, boosting: boolean, walking: boolean, running: boolean, chaseActive: boolean, timeSec: number) {
+  update(
+    dt: number,
+    riding: boolean,
+    speedRatio: number,
+    throttle: number,
+    boosting: boolean,
+    walking: boolean,
+    running: boolean,
+    chaseActive: boolean,
+    timeSec: number,
+    stormy = false
+  ) {
     const ctx = this.ctx;
     if (!ctx || ctx.state !== "running") return;
     const now = ctx.currentTime;
 
-    // Surf swells slightly louder out in the bay
-    this.surfGain?.gain.setTargetAtTime(riding ? 0.095 : 0.052, now, 0.2);
+    // Surf & storm wind swells louder out in the bay or during Tropical Squall
+    const baseSurf = riding ? 0.095 : 0.052;
+    this.surfGain?.gain.setTargetAtTime(stormy ? baseSurf * 1.95 : baseSurf, now, 0.2);
 
     // Supercharged engine + BOV chirp on sudden throttle lift
     if (riding && this.engOsc && this.engSub && this.engGain) {
@@ -185,10 +197,30 @@ export class CoastalAudio {
     }
   }
 
-  sfx(kind: "step" | "cash" | "boost" | "splash" | "alert" | "beep" | "go" | "ui") {
+  sfx(kind: "step" | "cash" | "boost" | "splash" | "alert" | "beep" | "go" | "ui" | "thunder") {
     const ctx = this.ctx, m = this.master;
     if (!ctx || !m || ctx.state !== "running") return;
     const t = ctx.currentTime;
+    if (kind === "thunder") {
+      const len = Math.floor(ctx.sampleRate * 1.4);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.42));
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const flt = ctx.createBiquadFilter();
+      flt.type = "lowpass";
+      flt.frequency.setValueAtTime(140, t);
+      flt.frequency.exponentialRampToValueAtTime(42, t + 1.3);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.28, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.35);
+      src.connect(flt).connect(g).connect(m);
+      src.start(t);
+      return;
+    }
     const o = ctx.createOscillator(), g = ctx.createGain();
     if (kind === "step") {
       o.type = "triangle";

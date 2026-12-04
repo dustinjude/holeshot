@@ -19,45 +19,33 @@
   <canvas id="gl"></canvas>
   <canvas id="fx2d"></canvas>
 
-  <!-- Cinematic Boot / Loading Splash -->
-  <div id="boot" class="boot">
-    <div class="boot-card">
-      <div class="boot-kicker">MIAMI BAYFRONT · BISCAYNE BAY</div>
-      <h1 class="boot-title">HOLESHOT</h1>
-      <p class="boot-sub">Open-water marina, pro buoy racing, midnight runs &amp; live AI crew</p>
-      <div class="boot-bar"><div id="boot-fill" class="boot-fill"></div></div>
-      <div id="boot-msg" class="boot-msg">Loading Miami Bayfront...</div>
-      <button id="boot-go" class="boot-btn" hidden>ENTER MIAMI</button>
-    </div>
-  </div>
-
-  <!-- Minimal Portrait-First GTA HUD -->
-  <div id="hud" class="hud" hidden>
-    <!-- Top Bar -->
+  <!-- Portrait One-Handed GTA HUD (Instant-Play, Top 25% Strictly Read-Only) -->
+  <div id="hud" class="hud">
+    <!-- Top Bar (Strictly Read-Only Telemetry: Zone, Cash, Rep, Wanted Stars, Weather) -->
     <div class="hud-top">
       <div class="hud-left">
         <div id="hud-zone" class="zone-pill">BAYFRONT MARINA</div>
         <div id="hud-obj" class="obj-pill" hidden></div>
       </div>
       <div class="hud-right">
-        <div class="stat-cash" id="hud-cash">$12,500</div>
+        <div class="stat-cash" id="hud-cash">$1,800</div>
         <div class="stat-meta">
-          <span id="hud-rep">REP 240</span>
+          <span id="hud-rep">REP 120</span>
           <span class="dot">·</span>
-          <span id="hud-time">SUNSET</span>
+          <span id="hud-time">GOLDEN CHOP</span>
         </div>
         <div id="hud-stars" class="stars" aria-label="Wanted level"></div>
       </div>
     </div>
 
-    <!-- Live GPS Directional Compass Pill (tap to open Map) -->
-    <button id="nav-pill" class="nav-pill" type="button" hidden>
+    <!-- Read-Only Live GPS Directional Compass Pill -->
+    <div id="nav-pill" class="nav-pill" hidden>
       <span id="nav-arrow" class="nav-arrow">▲</span>
       <b id="nav-label">SANDBAR PARTY</b>
       <span id="nav-dist">142m</span>
-    </button>
+    </div>
 
-    <!-- Race / Chase / Stunt Center Banner -->
+    <!-- Read-Only Race / Chase / Stunt Telemetry Banner -->
     <div id="banner" class="banner" hidden></div>
     <div id="race-hud" class="race-hud" hidden>
       <div class="rh-pos" id="rh-pos">1ST<span>/6</span></div>
@@ -65,11 +53,7 @@
         <div id="rh-lap">LAP 1 / 2</div>
         <div id="rh-time">0:00.0</div>
       </div>
-      <button id="rh-quit" class="rh-quit" type="button">END</button>
     </div>
-
-    <!-- Companion Active Strip -->
-    <button id="comp-pill" class="comp-pill" type="button" hidden></button>
 
     <!-- Toast Notification -->
     <div id="toast" class="toast" hidden></div>
@@ -79,10 +63,15 @@
       <div id="stick-knob" class="stick-knob"></div>
     </div>
 
-    <!-- Bottom Controls Dock (Portrait iPhone 18 Pro Max Ergonomics) -->
+    <!-- Bottom 40% One-Handed Thumb Zone (All Interactive Controls >= 48x48px) -->
     <div class="hud-bot">
-      <!-- Bottom-Left: Ski Speedo stacked cleanly above Rotating Circular GTA Mini-Map -->
+      <!-- Bottom-Left: Quick Utility Chips + Ski Speedo + Rotating Circular GTA Mini-Map -->
       <div class="bot-left">
+        <div class="bot-chips">
+          <button id="rh-quit" class="chip-btn danger" type="button" hidden>EXIT EVENT</button>
+          <button id="btn-gps-clear" class="chip-btn" type="button" hidden>GPS ✕</button>
+          <button id="comp-pill" class="chip-btn" type="button" hidden></button>
+        </div>
         <div id="ski-hud" class="ski-hud" hidden>
           <div class="ski-mph"><b id="ski-mph">0</b><span>MPH</span></div>
           <div class="ski-boost-track"><div id="ski-boost-fill" class="ski-boost-fill"></div></div>
@@ -94,7 +83,7 @@
         </div>
       </div>
 
-      <!-- Bottom-Right Contextual Action Cluster -->
+      <!-- Bottom-Right Contextual Thumb Arc -->
       <div class="act-col">
         <div class="act-row-sm">
           <button id="btn-cam" class="fab sm" type="button" title="Camera">CAM</button>
@@ -113,13 +102,19 @@
           </button>
         </div>
 
-        <!-- On-Ski Tactile Controls (Portrait Right-Thumb Zone) -->
+        <!-- On-Ski Controls: Default Single-Thumb Ride Pad + Optional Two-Thumb Pedals -->
         <div id="ski-acts" class="ski-acts" hidden>
           <button id="btn-dock" class="act-pill dock" type="button" hidden>
             <b>STEP OFF</b>
             <span id="btn-dock-sub">Marina Pier</span>
           </button>
-          <div class="ski-pedals">
+          <div id="ride-pad" class="ride-pad" aria-label="Single-thumb ride pad">
+            <div class="rp-up">▲ BOOST</div>
+            <div class="rp-mid">◀ CARVE ▶</div>
+            <div class="rp-dn">▼ BRAKE</div>
+            <div id="ride-knob" class="ride-knob">HOLD</div>
+          </div>
+          <div id="ski-pedals" class="ski-pedals" hidden>
             <button id="btn-brake" class="pedal brk" type="button">CARVE</button>
             <button id="btn-boost" class="pedal bst" type="button">BOOST</button>
             <button id="btn-gas" class="pedal gas" type="button">GAS</button>

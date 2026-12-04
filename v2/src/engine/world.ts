@@ -129,12 +129,20 @@ export class MiamiWorld {
   public readonly bridgePylons: { x: number; z: number; r: number }[] = [];
   public readonly sandbarCenter = new THREE.Vector2(148, 128);
   public readonly sandbarRadius = 21;
+  public readonly stiltsvilleCenter = new THREE.Vector2(-155, 165);
+  public readonly lighthouseCenter = new THREE.Vector2(175, 255);
   public readonly slipPos = new THREE.Vector3(0, 0, 14.5);
+
+  public readonly stiltCaches: { id: string; x: number; z: number; mesh: THREE.Group; found: boolean }[] = [];
+  public readonly photoPasses: { id: string; x: number; z: number; mesh: THREE.Mesh; cd: number }[] = [];
+  public readonly cruisingYachts: { group: THREE.Group; x: number; z: number; dir: number; speed: number; minX: number; maxX: number }[] = [];
 
   private eqBars: { mesh: THREE.Mesh; phase: number }[] = [];
   private palms: { crown: THREE.Group; phase: number }[] = [];
   private boats: { group: THREE.Group; x: number; z: number; baseRot: number; phase: number }[] = [];
   private torches: { flame: THREE.Mesh; phase: number }[] = [];
+  private gulls: { group: THREE.Group; wingL: THREE.Mesh; wingR: THREE.Mesh; cx: number; cz: number; rad: number; h: number; spd: number; ph: number }[] = [];
+  private lighthouseBeam: THREE.Group | null = null;
   private embers: THREE.BufferAttribute | null = null;
   private emberPoints: THREE.Points | null = null;
   private nightLights: THREE.PointLight[] = [];
@@ -144,11 +152,15 @@ export class MiamiWorld {
     this.buildMarina();
     this.buildSkyline();
     this.buildSandbarIsland();
+    this.buildStiltsville();
+    this.buildCapeFloridaLighthouse();
+    this.buildCruisingMegaYachts();
     this.buildCausewayBridge();
     this.buildRamps();
     this.buildRaceCircuit();
     this.buildMidnightDrops();
     this.buildBoats();
+    this.buildSeagulls();
     this.buildEmbers();
     scene.add(this.group);
   }
@@ -741,12 +753,223 @@ export class MiamiWorld {
     this.emberPoints = pts;
   }
 
-  public setTimeOfDay(tod: TimeOfDay) {
-    const night = tod === "night";
+  private buildStiltsville() {
+    // Stiltsville Wooden Reef Houses on shallow slalom pilings at (-155, 165) — Patrol boats cannot enter!
+    const sg = new THREE.Group();
+    const cx = this.stiltsvilleCenter.x, cz = this.stiltsvilleCenter.y;
+    const pilingM = new THREE.MeshStandardMaterial({ color: "#5e4633", roughness: 0.9 });
+    const deckM = new THREE.MeshStandardMaterial({ color: "#8c694a", roughness: 0.85 });
+    const roofM = new THREE.MeshStandardMaterial({ color: "#3d5564", roughness: 0.72 });
+    const houseSpecs: [number, number, string, number][] = [
+      [0, 0, "#ffd8b8", 0.15],
+      [-26, -18, "#b8efe6", -0.3],
+      [24, -14, "#ffc4d8", 0.45],
+      [-18, 26, "#fff0c2", -0.2],
+      [22, 22, "#c6e4ff", 0.25]
+    ];
+    for (const [ox, oz, col, rot] of houseSpecs) {
+      const hg = new THREE.Group();
+      hg.position.set(cx + ox, 0, cz + oz);
+      hg.rotation.y = rot;
+      // Slalom wooden pilings
+      for (const px of [-3.6, 0, 3.6]) {
+        for (const pz of [-2.8, 2.8]) {
+          const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 5.2, 7), pilingM);
+          pil.position.set(px, 0.2, pz);
+          hg.add(pil);
+        }
+      }
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.32, 7.2), deckM);
+      deck.position.y = 2.6;
+      hg.add(deck);
+      const walls = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.2, 5.2), new THREE.MeshStandardMaterial({ color: col, roughness: 0.78 }));
+      walls.position.y = 4.35;
+      hg.add(walls);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 1.8, 4), roofM);
+      roof.rotation.y = Math.PI / 4;
+      roof.position.y = 6.85;
+      hg.add(roof);
+      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd178 }));
+      lantern.position.set(0, 3.9, 3.1);
+      hg.add(lantern);
+      sg.add(this.cast(hg));
+    }
+    // 3 Hidden Stash Caches tucked between Stiltsville pilings!
+    const cachePts: [string, number, number][] = [
+      ["stilt-1", cx - 12, cz - 8],
+      ["stilt-2", cx + 10, cz + 4],
+      ["stilt-3", cx - 4, cz + 22]
+    ];
+    for (const [id, x, z] of cachePts) {
+      const cg = new THREE.Group();
+      cg.position.set(x, -0.4, z);
+      const box = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.95, 0),
+        new THREE.MeshBasicMaterial({ color: 0x42e88b })
+      );
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.9, 14, 10, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x42e88b, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false })
+      );
+      beam.position.y = 7;
+      cg.add(box, beam);
+      sg.add(cg);
+      this.stiltCaches.push({ id, x, z, mesh: cg, found: false });
+    }
+    this.group.add(sg);
+  }
+
+  private buildCapeFloridaLighthouse() {
+    // Cape Florida Lighthouse on Key Biscayne reef point (175, 255) with rotating volumetric spotlight beam!
+    const lg = new THREE.Group();
+    const cx = this.lighthouseCenter.x, cz = this.lighthouseCenter.y;
+    lg.position.set(cx, 0, cz);
+
+    const island = new THREE.Mesh(
+      new THREE.CylinderGeometry(18, 28, 2.8, 22),
+      new THREE.MeshStandardMaterial({ color: "#d8c39b", roughness: 0.92 })
+    );
+    island.position.y = -1.2;
+    lg.add(island);
+
+    const whiteM = new THREE.MeshStandardMaterial({ color: "#f6f8fa", roughness: 0.42 });
+    const redM = new THREE.MeshStandardMaterial({ color: "#d93b3b", roughness: 0.48 });
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.9, 26, 16), whiteM);
+    tower.position.y = 13.0;
+    lg.add(tower);
+    for (const ry of [6, 13, 20]) {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(2.9 - ry * 0.03, 3.1 - ry * 0.03, 2.8, 16), redM);
+      band.position.y = ry;
+      lg.add(band);
+    }
+    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 2.8, 12), new THREE.MeshBasicMaterial({ color: 0xfff0b8 }));
+    lantern.position.y = 27.2;
+    lg.add(lantern);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(2.5, 2.4, 12), redM);
+    cap.position.y = 29.8;
+    lg.add(cap);
+
+    const beamPivot = new THREE.Group();
+    beamPivot.position.y = 27.2;
+    const cone = new THREE.Mesh(
+      new THREE.ConeGeometry(9.5, 95, 16, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: 0xffe8a8,
+        transparent: true,
+        opacity: 0.085,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      })
+    );
+    cone.rotation.x = Math.PI / 2;
+    cone.position.z = 48;
+    beamPivot.add(cone);
+    lg.add(beamPivot);
+    this.lighthouseBeam = beamPivot;
+
+    this.group.add(this.cast(lg));
+  }
+
+  private buildCruisingMegaYachts() {
+    // 2 Star Island Cruising Mega-Yachts throwing real rideable V-wakes + 3 Sponsor Photo Passes!
+    const specs: [number, number, number, number, number][] = [
+      [40, 122, 1, 8.2, -110],
+      [95, 192, -1, 7.6, -90]
+    ];
+    const whiteM = new THREE.MeshStandardMaterial({ color: "#f2f6fa", roughness: 0.22, metalness: 0.14 });
+    const glassM = new THREE.MeshStandardMaterial({ color: "#0d1a2c", roughness: 0.15, metalness: 0.85 });
+    const cyanNeon = new THREE.MeshBasicMaterial({ color: 0x35e2f5 });
+    const wakeMat = new THREE.MeshBasicMaterial({ color: 0xe8f9ff, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+
+    for (const [x, z, dir, speed, minX] of specs) {
+      const yg = new THREE.Group();
+      const hull = new THREE.Mesh(new THREE.BoxGeometry(6.2, 2.6, 26), whiteM);
+      hull.position.y = 1.1;
+      yg.add(hull);
+      const bow = new THREE.Mesh(new THREE.ConeGeometry(3.1, 7.5, 4), whiteM);
+      bow.rotation.set(Math.PI / 2, Math.PI / 4, 0);
+      bow.position.set(0, 1.15, 16.5);
+      yg.add(bow);
+      const deck1 = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.0, 15.5), whiteM);
+      deck1.position.set(0, 3.2, -1.5);
+      yg.add(deck1);
+      const deck2 = new THREE.Mesh(new THREE.BoxGeometry(4.0, 1.6, 9.2), whiteM);
+      deck2.position.set(0, 4.9, -2.0);
+      yg.add(deck2);
+      const win = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.75, 12.2), glassM);
+      win.position.set(0, 3.3, -0.8);
+      yg.add(win);
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.16, 24.5), cyanNeon);
+      trim.position.set(0, 2.25, 0);
+      yg.add(trim);
+
+      // Visible rideable V-wake foam arms trailing behind the stern (-Z in local yacht space)
+      for (const side of [-1, 1]) {
+        const wArm = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 28), wakeMat);
+        wArm.rotation.x = -Math.PI / 2;
+        wArm.rotation.z = side * 0.34;
+        wArm.position.set(side * 6.8, 0.12, -23.5);
+        yg.add(wArm);
+      }
+
+      yg.position.set(x, -1.0, z);
+      yg.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+      this.group.add(this.cast(yg));
+      this.cruisingYachts.push({ group: yg, x, z, dir, speed, minX, maxX: 165 });
+    }
+
+    // 3 Sponsor Photo Pass rings along Mega-Yacht Row & Lighthouse
+    const passPts: [string, number, number][] = [
+      ["photo-1", 82, 138],
+      ["photo-2", 132, 196],
+      ["photo-3", 156, 232]
+    ];
+    const ringGeo = new THREE.TorusGeometry(4.6, 0.26, 8, 28);
+    for (const [id, x, z] of passPts) {
+      const ring = new THREE.Mesh(
+        ringGeo,
+        new THREE.MeshBasicMaterial({ color: 0xff4fa3, transparent: true, opacity: 0.72 })
+      );
+      ring.position.set(x, 3.8, z);
+      this.group.add(ring);
+      this.photoPasses.push({ id, x, z, mesh: ring, cd: 0 });
+    }
+  }
+
+  private buildSeagulls() {
+    const bodyM = new THREE.MeshBasicMaterial({ color: 0xf6f9fc });
+    for (let i = 0; i < 7; i++) {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.65, 5), bodyM);
+      body.rotation.x = Math.PI / 2;
+      g.add(body);
+      const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.04, 0.22), bodyM);
+      wingL.position.set(0.36, 0, 0);
+      const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.04, 0.22), bodyM);
+      wingR.position.set(-0.36, 0, 0);
+      g.add(wingL, wingR);
+      this.group.add(g);
+      this.gulls.push({
+        group: g,
+        wingL,
+        wingR,
+        cx: (i % 2 === 0 ? 0 : 28) + (hash("gx" + i) - 0.5) * 32,
+        cz: 10 + i * 16,
+        rad: 18 + (i % 4) * 11,
+        h: 11 + (i % 3) * 4.5,
+        spd: 0.28 + (i % 3) * 0.08,
+        ph: i * 1.15
+      });
+    }
+  }
+
+  public setTimeOfDay(tod: TimeOfDay, stormy = false) {
+    const night = tod === "night" || stormy;
     const dusk = tod === "sunset" || tod === "dawn";
-    const nlInt = night ? 2.4 : dusk ? 1.2 : 0.0;
+    const nlInt = night ? 2.6 : dusk ? 1.2 : 0.0;
     for (const l of this.nightLights) l.intensity = nlInt;
-    if (this.emberPoints) this.emberPoints.visible = night || tod === "sunset";
+    if (this.emberPoints) this.emberPoints.visible = !stormy && (night || tod === "sunset");
     for (const m of this.skylineGlowMats) {
       m.visible = night || dusk;
     }
@@ -769,6 +992,43 @@ export class MiamiWorld {
       b.group.position.y = wy + 0.08;
       b.group.rotation.z = Math.sin(t * 1.2 + b.phase) * 0.04;
       b.group.rotation.x = Math.cos(t * 0.95 + b.phase) * 0.025;
+    }
+    // Circling Seagulls
+    for (const g of this.gulls) {
+      const a = t * g.spd + g.ph;
+      const gx = g.cx + Math.cos(a) * g.rad;
+      const gz = g.cz + Math.sin(a) * g.rad;
+      g.group.position.set(gx, g.h + Math.sin(t * 1.4 + g.ph) * 1.2, gz);
+      g.group.rotation.y = -a;
+      const flap = Math.sin(t * 6.5 + g.ph * 2) * 0.38;
+      g.wingL.rotation.z = flap;
+      g.wingR.rotation.z = -flap;
+    }
+    // Rotating Cape Florida Lighthouse Beam
+    if (this.lighthouseBeam) {
+      this.lighthouseBeam.rotation.y = t * 0.55;
+    }
+    // Cruising Star Island Mega-Yachts
+    for (const y of this.cruisingYachts) {
+      y.x += y.dir * y.speed * dt;
+      if (y.x > y.maxX) { y.dir = -1; y.group.rotation.y = -Math.PI / 2; }
+      if (y.x < y.minX) { y.dir = 1; y.group.rotation.y = Math.PI / 2; }
+      y.group.position.set(y.x, waveHeight(y.x, y.z, t) + 0.05, y.z);
+      y.group.rotation.z = Math.sin(t * 0.9 + y.z) * 0.025;
+    }
+    // Spin Hidden Stiltsville Caches & Sponsor Photo Passes
+    for (const c of this.stiltCaches) {
+      c.mesh.visible = !c.found;
+      if (!c.found) {
+        c.mesh.position.y = waveHeight(c.x, c.z, t) + 0.7 + Math.sin(t * 2.8) * 0.25;
+        c.mesh.rotation.y = t * 1.8;
+      }
+    }
+    for (const pp of this.photoPasses) {
+      if (pp.cd > 0) pp.cd = Math.max(0, pp.cd - dt);
+      pp.mesh.visible = pp.cd <= 0;
+      pp.mesh.rotation.y = t * 1.4;
+      pp.mesh.position.y = waveHeight(pp.x, pp.z, t) + 4.2 + Math.sin(t * 2.2) * 0.3;
     }
     if (this.embers && this.emberPoints?.visible) {
       for (let i = 0; i < this.embers.count; i++) {
@@ -798,6 +1058,18 @@ export class MiamiWorld {
         dp.mesh.rotation.y = t * 1.4;
       }
     }
+  }
+
+  // Returns true + launch boost if ski crosses a cruising Star Island Mega-Yacht's V-wake!
+  public yachtWakeLift(x: number, z: number): boolean {
+    for (const y of this.cruisingYachts) {
+      const behindX = (x - y.x) * -y.dir;
+      const latZ = Math.abs(z - y.z);
+      if (behindX > 10 && behindX < 42 && Math.abs(latZ - behindX * 0.34) < 5.5) {
+        return true;
+      }
+    }
+    return false;
   }
 
   // Walkable surface check: Marina 4-wing pier OR offshore Sandbar Party Island!
@@ -833,6 +1105,8 @@ export class MiamiWorld {
 
   public zoneNameAt(x: number, z: number, riding: boolean): string {
     if (Math.hypot(x - this.sandbarCenter.x, z - this.sandbarCenter.y) < 34) return "SANDBAR ISLAND";
+    if (Math.hypot(x - this.stiltsvilleCenter.x, z - this.stiltsvilleCenter.y) < 52) return "STILTSVILLE REEF";
+    if (Math.hypot(x - this.lighthouseCenter.x, z - this.lighthouseCenter.y) < 56) return "CAPE FLORIDA LIGHT";
     if (Math.abs(z - 225) < 26) return "VENETIAN CAUSEWAY";
     if (riding && z > 22) return "BISCAYNE BAY";
     if (z < -9.8) return "PADDOCK GARAGE";

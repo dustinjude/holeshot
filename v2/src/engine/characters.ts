@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ActivityType, CastDef, RelState } from "../types";
 import { CAST } from "../data/cast";
 import type { MiamiWorld } from "./world";
+import { ttsSpeaking } from "./dialogue";
 
 interface RigBones {
   hips: THREE.Bone | null;
@@ -534,7 +535,6 @@ export class CharacterSystem {
     talking: boolean,
     lookTargetYaw: number | null
   ) {
-    if (!a.mixer || !a.acts) return;
     const drama = a.dramaT > 0;
     const st = a.actState;
     if (a.handProps) {
@@ -548,39 +548,50 @@ export class CharacterSystem {
     a.moveBlend += (wantBlend - a.moveBlend) * (1 - Math.exp(-9.5 * dt));
     if (a.moveBlend < 0.008 && !moving) a.moveBlend = 0;
 
-    if (moving) {
-      const want = running && a.acts.run ? "run" : "walk";
-      if (a.mode !== want) {
-        if (want === "run" && a.acts.run) {
-          a.acts.run.reset().setEffectiveWeight(1).play();
-          a.acts.walk?.crossFadeTo(a.acts.run, 0.18, false);
-        } else if (a.acts.walk) {
-          a.acts.walk.reset().setEffectiveWeight(1).play();
-          if (a.mode === "run" && a.acts.run) a.acts.run.crossFadeTo(a.acts.walk, 0.18, false);
+    if (a.mixer && a.acts) {
+      if (moving) {
+        const want = running && a.acts.run ? "run" : "walk";
+        if (a.mode !== want) {
+          if (want === "run" && a.acts.run) {
+            a.acts.run.reset().setEffectiveWeight(1).play();
+            a.acts.walk?.crossFadeTo(a.acts.run, 0.18, false);
+          } else if (a.acts.walk) {
+            a.acts.walk.reset().setEffectiveWeight(1).play();
+            if (a.mode === "run" && a.acts.run) a.acts.run.crossFadeTo(a.acts.walk, 0.18, false);
+          }
+          a.mode = want;
         }
-        a.mode = want;
+        if (want === "walk" && a.acts.walk) {
+          a.acts.walk.setEffectiveWeight(Math.max(0.05, a.moveBlend));
+          a.acts.walk.timeScale = Math.max(0.75, Math.min(1.55, a.speed / 1.65));
+        }
+        if (want === "run" && a.acts.run) {
+          a.acts.run.setEffectiveWeight(Math.max(0.05, a.moveBlend));
+          a.acts.run.timeScale = Math.max(0.85, Math.min(1.45, a.speed / 4.2));
+        }
+        a.mixer.update(dt);
+      } else if (a.moveBlend > 0.008) {
+        const act = a.mode === "run" && a.acts.run ? a.acts.run : a.acts.walk;
+        act?.setEffectiveWeight(a.moveBlend);
+        a.mixer.update(dt * a.moveBlend);
+      } else if (a.mode !== "idle") {
+        a.acts.walk?.setEffectiveWeight(0);
+        a.acts.run?.setEffectiveWeight(0);
+        a.mode = "idle";
       }
-      if (want === "walk" && a.acts.walk) {
-        a.acts.walk.setEffectiveWeight(Math.max(0.05, a.moveBlend));
-        a.acts.walk.timeScale = Math.max(0.75, Math.min(1.55, a.speed / 1.65));
-      }
-      if (want === "run" && a.acts.run) {
-        a.acts.run.setEffectiveWeight(Math.max(0.05, a.moveBlend));
-        a.acts.run.timeScale = Math.max(0.85, Math.min(1.45, a.speed / 4.2));
-      }
-      a.mixer.update(dt);
-    } else if (a.moveBlend > 0.008) {
-      const act = a.mode === "run" && a.acts.run ? a.acts.run : a.acts.walk;
-      act?.setEffectiveWeight(a.moveBlend);
-      a.mixer.update(dt * a.moveBlend);
-    } else if (a.mode !== "idle") {
-      a.acts.walk?.setEffectiveWeight(0);
-      a.acts.run?.setEffectiveWeight(0);
-      a.mode = "idle";
+    }
+
+    // Footstep-synced procedural stride bob & subtle breathing sway so characters NEVER glide like mannequins!
+    if (a.rigWrap) {
+      const strideFreq = running ? 11.5 : 7.6;
+      a.rigWrap.position.y = moving
+        ? Math.abs(Math.sin(t * strideFreq + a.bob)) * (running ? 0.065 : 0.038) * a.moveBlend
+        : Math.sin(t * 1.9 + a.bob) * 0.009;
+      a.rigWrap.rotation.z = moving ? Math.sin(t * strideFreq + a.bob) * 0.025 * a.moveBlend : 0;
     }
 
     if (a.idleQuats && a.bones) {
-      const idleW = 1 - a.moveBlend;
+      const idleW = a.mixer ? 1 - a.moveBlend : 1;
       const B = a.bones;
       if (idleW > 0.005) {
         for (const [b, iq] of a.idleQuats) {
@@ -616,9 +627,10 @@ export class CharacterSystem {
           mulBone(B.head, 0.07 * gw, 0, 0);
           mulBone(B.foreR, -0.34 * gw, 0, 0.2 * Math.sin(t * 10) * gw);
         } else if (talking) {
-          mulBone(B.spine2, Math.sin(t * 2.2 + ph) * 0.025 * idleW, Math.sin(t * 1.3 + ph) * 0.04 * idleW, 0);
-          mulBone(B.head, Math.sin(t * 2.8 + ph) * 0.06 * idleW, Math.sin(t * 1.5 + ph) * 0.07 * idleW, 0);
-          mulBone(B.foreR, (-0.16 + Math.sin(t * 3.4 + ph) * 0.12) * idleW, 0, 0);
+          const spk = ttsSpeaking ? 1.85 : 0.75;
+          mulBone(B.spine2, Math.sin(t * 3.1 + ph) * 0.03 * spk * idleW, Math.sin(t * 1.6 + ph) * 0.05 * spk * idleW, 0);
+          mulBone(B.head, Math.sin(t * 4.2 + ph) * 0.065 * spk * idleW, Math.sin(t * 2.1 + ph) * 0.08 * spk * idleW, 0);
+          mulBone(B.foreR, (-0.22 + Math.sin(t * 5.2 + ph) * 0.15 * spk) * idleW, 0, ttsSpeaking ? Math.cos(t * 4.1) * 0.12 * idleW : 0);
         } else {
           mulBone(B.head, Math.sin(ph * 0.7) * 0.025 * idleW, Math.sin(ph * 0.42) * 0.14 * idleW, 0);
         }

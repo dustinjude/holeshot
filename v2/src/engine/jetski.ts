@@ -195,9 +195,14 @@ export class JetSkiSystem {
   public airTime = 0;
   public lastLandingAir = 0;
   public sprayIntensity = 0;
+  public comboCount = 0;
+  public comboTimer = 0;
+  private airSpin = 0;
+  private launchedFromWake = false;
 
   public readonly aiRacers: AiRacer[] = [];
   public readonly patrols: PatrolBoat[] = [];
+  public chopper: { group: THREE.Group; rotor: THREE.Mesh; tailRotor: THREE.Mesh; beam: THREE.Mesh; x: number; z: number; yaw: number } | null = null;
 
   private readonly scene: THREE.Scene;
   private skiMesh: THREE.Group | null = null;
@@ -312,9 +317,13 @@ export class JetSkiSystem {
     save: SaveState,
     world: MiamiWorld,
     mission: MissionState,
-    onStunt?: (airSec: number, reward: number) => void,
+    onStunt?: (label: string, airSec: number, reward: number, combo: number) => void,
     onSplash?: () => void
   ) {
+    if (this.comboTimer > 0) {
+      this.comboTimer = Math.max(0, this.comboTimer - dt);
+      if (this.comboTimer <= 0) this.comboCount = 0;
+    }
     const spec = this.getSpec(save);
     const lockedStart = mission.kind !== "none" && mission.countdown > 0;
 
@@ -396,28 +405,45 @@ export class JetSkiSystem {
       this.z = nz;
     }
 
-    // Shared wave buoyancy + Stunt Ramp launches!
+    // Shared wave buoyancy + Stunt Ramp launches + Star Island Mega-Yacht Rideable V-Wakes!
     const wy = waveHeight(this.x, this.z, t);
     const ramp = world.rampLift(this.x, this.z);
+    const onYachtWake = !ramp.onRamp && this.airTime === 0 && this.speed > 16 && world.yachtWakeLift(this.x, this.z);
     const surfY = ramp.onRamp ? Math.max(wy, ramp.y) : wy;
 
     if (ramp.onRamp && this.speed > 14 && this.y <= surfY + 0.45) {
       this.y = surfY + 0.12;
-      this.vy = Math.sin(ramp.launchPitch) * this.speed * 0.72;
+      this.vy = Math.sin(ramp.launchPitch) * this.speed * 0.76;
+      this.launchedFromWake = false;
+      this.airSpin = 0;
+    } else if (onYachtWake && this.y <= surfY + 0.3) {
+      this.y = surfY + 0.2;
+      this.vy = Math.min(13.5, this.speed * 0.44);
+      this.launchedFromWake = true;
+      this.airSpin = 0;
     } else if (this.y > surfY + 0.18 || this.vy > 0.2) {
       this.vy -= 18.5 * dt;
       this.y += this.vy * dt;
       this.airTime += dt;
+      if (Math.abs(steer) > 0.4) this.airSpin += Math.abs(steer) * dt * 2.8;
       if (this.y <= surfY) {
         this.y = surfY;
         const landedAir = this.airTime;
+        const didSpin = this.airSpin > 1.1;
+        const fromWake = this.launchedFromWake;
         this.airTime = 0;
+        this.airSpin = 0;
+        this.launchedFromWake = false;
         this.vy = 0;
-        if (landedAir > 0.55) {
+        if (landedAir > 0.5) {
           this.lastLandingAir = landedAir;
-          save.hull = Math.max(15, save.hull - Math.round(landedAir * 3.2));
-          const reward = Math.round(landedAir * 350);
-          onStunt?.(landedAir, reward);
+          save.hull = Math.max(15, save.hull - Math.round(landedAir * 2.6));
+          this.comboCount = this.comboTimer > 0 ? Math.min(5, this.comboCount + 1) : 1;
+          this.comboTimer = 6.5;
+          const trickName = fromWake ? "WAKE TRANSFER" : didSpin ? "BARREL SPIN" : "BIG AIR";
+          const baseReward = Math.round(landedAir * (didSpin ? 460 : fromWake ? 420 : 340));
+          const reward = baseReward * this.comboCount;
+          onStunt?.(trickName, landedAir, reward, this.comboCount);
           onSplash?.();
           this.sprayIntensity = 1.0;
         }
@@ -426,15 +452,18 @@ export class JetSkiSystem {
       this.y += (surfY + 0.08 - this.y) * (1 - Math.exp(-12 * dt));
       this.vy = 0;
       this.airTime = 0;
+      this.airSpin = 0;
     }
 
-    // Dynamic carve roll & wave pitch
+    // Dynamic carve roll (plus Barrel Spin visual!) & wave pitch
     const slope = waveSlope(this.x, this.z, t);
-    const targetRoll = -steer * Math.min(0.46, this.speed / 44);
+    const targetRoll = this.airTime > 0 && Math.abs(steer) > 0.4
+      ? this.roll - steer * dt * 6.5
+      : -steer * Math.min(0.46, this.speed / 44);
     const targetPitch = this.airTime > 0
       ? Math.max(-0.45, Math.min(0.35, -this.vy * 0.04))
       : Math.max(-0.28, Math.min(0.28, -(slope.nx * Math.sin(this.yaw) + slope.nz * Math.cos(this.yaw)) * 0.7 - (throttle * 0.08)));
-    this.roll += (targetRoll - this.roll) * (1 - Math.exp(-10 * dt));
+    this.roll = this.airTime > 0 && Math.abs(steer) > 0.4 ? targetRoll : this.roll + (targetRoll - this.roll) * (1 - Math.exp(-10 * dt));
     this.pitch += (targetPitch - this.pitch) * (1 - Math.exp(-9 * dt));
 
     this.group.position.set(this.x, this.y, this.z);
@@ -664,11 +693,46 @@ export class JetSkiSystem {
         patrolPhase: i * Math.PI
       });
     });
+
+    // Coast Guard Helicopter (activates at 3+ Wanted Stars!)
+    const hg = new THREE.Group();
+    const cgOrange = new THREE.MeshStandardMaterial({ color: "#e84a28", roughness: 0.32, metalness: 0.25 });
+    const cgWhite = new THREE.MeshStandardMaterial({ color: "#f4f7fa", roughness: 0.3 });
+    const darkGlass = new THREE.MeshStandardMaterial({ color: "#111b2a", roughness: 0.2, metalness: 0.75 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.0, 5.6), cgWhite);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.55, 5.7), cgOrange);
+    stripe.position.y = -0.2;
+    const canopy = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.1, 2.2), darkGlass);
+    canopy.position.set(0, 0.2, 2.4);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.75, 5.4), cgOrange);
+    tail.position.set(0, 0.25, -4.8);
+    const rotor = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.08, 0.35), darkGlass);
+    rotor.position.set(0, 1.55, 0);
+    const tailRotor = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.8, 0.22), darkGlass);
+    tailRotor.position.set(0.42, 0.35, -7.2);
+    const beam = new THREE.Mesh(
+      new THREE.ConeGeometry(8.5, 34, 16, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: 0xd8f4ff,
+        transparent: true,
+        opacity: 0.14,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      })
+    );
+    beam.position.set(0, -17.5, 5.5);
+    beam.rotation.x = 0.24;
+    hg.add(body, stripe, canopy, tail, rotor, tailRotor, beam);
+    hg.visible = false;
+    this.scene.add(hg);
+    this.chopper = { group: hg, rotor, tailRotor, beam, x: 0, z: 160, yaw: 0 };
   }
 
-  public updatePatrols(dt: number, t: number, activeChase: boolean, riding: boolean, world: MiamiWorld): boolean {
+  public updatePatrols(dt: number, t: number, activeChase: boolean, heat: number, riding: boolean, world: MiamiWorld): boolean {
     let spottedNow = false;
-    const behindBridge = this.z > 228 || Math.hypot(this.x - world.sandbarCenter.x, this.z - world.sandbarCenter.y) < 34;
+    const inStiltsville = Math.hypot(this.x - world.stiltsvilleCenter.x, this.z - world.stiltsvilleCenter.y) < 52;
+    const behindBridge = this.z > 228 || inStiltsville || Math.hypot(this.x - world.sandbarCenter.x, this.z - world.sandbarCenter.y) < 34;
 
     for (const p of this.patrols) {
       const flash = Math.sin(t * 14 + p.patrolPhase) > 0;
@@ -692,6 +756,11 @@ export class JetSkiSystem {
         if (activeChase && distToPl < 28 && !behindBridge) spottedNow = true;
       }
 
+      // Patrol boats cannot enter Stiltsville shallow wooden pilings!
+      if (Math.hypot(tx - world.stiltsvilleCenter.x, tz - world.stiltsvilleCenter.y) < 58) {
+        tx = world.stiltsvilleCenter.x + 68;
+      }
+
       const dx = tx - p.x, dz = tz - p.z;
       const wantYaw = Math.atan2(dx, dz);
       let diff = (wantYaw - p.yaw) % (Math.PI * 2);
@@ -705,6 +774,29 @@ export class JetSkiSystem {
       p.group.position.set(p.x, waveHeight(p.x, p.z, t) + 0.08, p.z);
       p.group.rotation.set(0, p.yaw, Math.sin(t * 1.4 + p.patrolPhase) * 0.03, "YXZ");
     }
+
+    // 3+ Wanted Stars: Patrolling Coast Guard Chopper sweeping volumetric spotlight!
+    if (this.chopper) {
+      const showChopper = heat >= 2.6;
+      this.chopper.group.visible = showChopper;
+      if (showChopper) {
+        const c = this.chopper;
+        c.rotor.rotation.y += dt * 26;
+        c.tailRotor.rotation.x += dt * 34;
+        const orbitAng = t * 0.45;
+        const wantX = (behindBridge ? 0 : this.x) + Math.cos(orbitAng) * 34;
+        const wantZ = (behindBridge ? 170 : this.z) + Math.sin(orbitAng) * 34;
+        c.x += (wantX - c.x) * (1 - Math.exp(-1.4 * dt));
+        c.z += (wantZ - c.z) * (1 - Math.exp(-1.4 * dt));
+        c.yaw = Math.atan2(this.x - c.x, this.z - c.z);
+        c.group.position.set(c.x, 26 + Math.sin(t * 1.8) * 1.4, c.z);
+        c.group.rotation.set(0.08, c.yaw, Math.sin(t * 0.9) * 0.08, "YXZ");
+        if (!behindBridge && Math.hypot(this.x - c.x, this.z - c.z) < 42) {
+          spottedNow = true;
+        }
+      }
+    }
+
     return spottedNow;
   }
 }
