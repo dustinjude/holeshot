@@ -18,7 +18,8 @@ const HUB_CACHE={};
 const HUB={
   on:false,scene:null,cam:null,opts:null,clock:0,
   pl:null,npcs:[],ski:null,skiRing:null,spots:[],
-  water:null,waterPos:null,waterBase:null,
+  water:null,waterPos:null,waterBase:null,waterMat:null,skyMat:null,
+  eqBars:[],embers:null,emberPos:null,sunLight:null,prevRender:null,
   boats:[],mooredSkis:[],baySki:null,buoys:[],birds:[],palms:[],flags:[],torches:[],
   near:null,nearPair:null,zone:'',
   followId:null,focusId:null,coop:null,planIds:new Set(),
@@ -335,7 +336,71 @@ function hubColor(hex,fb){return new T3.Color(hex||fb||'#ff8a3d');}
 function hubTrack(obj){if(obj) HUB.disposables.push(obj); return obj;}
 function hubTex(t){if(t) HUB.textures.push(t); return t;}
 function hubHash(s){let h=2166136261; s=String(s||''); for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return (h>>>0)/4294967296;}
+function hubKHash(s){let h=2166136261>>>0; s=String(s||'?'); for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0;} return h>>>0;}
+function hubKRng(seed){let a=(seed>>>0)||7; return ()=>{a=(a+0x6D2B79F5)>>>0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296;};}
 function hubAniso(t){try{if(t&&G.r&&G.r.capabilities) t.anisotropy=Math.min(4,G.r.capabilities.getMaxAnisotropy());}catch(e){} return t;}
+function hubStd(opts){
+  const o=Object.assign({roughness:.68,metalness:.06},opts||{});
+  if(G.env&&o.envMap===undefined){o.envMap=G.env; if(o.envMapIntensity===undefined) o.envMapIntensity=.34;}
+  return hubTrack(new T3.MeshStandardMaterial(o));
+}
+function hubCast(obj,recvOnly){
+  if(!obj) return obj;
+  obj.traverse(m=>{
+    if(!m.isMesh&&!m.isSkinnedMesh) return;
+    if(m.material&&m.material.visible===false) return;
+    if(!recvOnly) m.castShadow=true;
+    m.receiveShadow=true;
+  });
+  return obj;
+}
+
+// Physical 3D handheld props (cocktail/tea cup, wrench, handheld mic) toggled live by activity state
+function hubBuildHandProps(accentHex,dry){
+  const g=new T3.Group();
+  // 1. Drink glass (or Doha brass karak-tea cup)
+  const drink=new T3.Group();
+  if(dry){
+    const brassM=hubStd({color:'#d8aa4a',roughness:.30,metalness:.68});
+    const teaM=hubStd({color:'#6e3d1e',roughness:.25,metalness:.05});
+    const cup=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.042,.034,.11,10)),brassM);
+    const tea=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.038,.038,.015,10)),teaM); tea.position.y=.046;
+    drink.add(cup,tea);
+  }else{
+    const glassM=hubStd({color:accentHex||'#35d6e8',roughness:.18,metalness:.12,emissive:accentHex||'#35d6e8',emissiveIntensity:.28});
+    const rimM=hubStd({color:'#eef6f8',roughness:.2,metalness:.1});
+    const cup=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.042,.030,.13,10)),glassM);
+    const straw=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.006,.006,.16,6)),rimM);
+    straw.position.set(.014,.05,0); straw.rotation.z=-.22;
+    drink.add(cup,straw);
+  }
+  drink.position.set(0,-.02,.05);
+  drink.visible=false;
+  g.add(drink);
+
+  // 2. Chrome mechanic wrench
+  const wrench=new T3.Group();
+  const chM=hubStd({color:'#cfd8e0',roughness:.24,metalness:.82});
+  const shaft=new T3.Mesh(hubTrack(new T3.BoxGeometry(.024,.014,.26)),chM); shaft.position.z=.10;
+  const jaw=new T3.Mesh(hubTrack(new T3.TorusGeometry(.032,.010,6,10,Math.PI*1.35)),chM);
+  jaw.rotation.x=Math.PI/2; jaw.position.z=.24;
+  wrench.add(shaft,jaw);
+  wrench.visible=false;
+  g.add(wrench);
+
+  // 3. Handheld stage microphone
+  const mic=new T3.Group();
+  const bodyM=hubStd({color:'#1c222a',roughness:.42,metalness:.35});
+  const grillM=hubStd({color:'#c8d2dc',roughness:.28,metalness:.78});
+  const handle=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.018,.014,.16,8)),bodyM);
+  const head=new T3.Mesh(hubTrack(new T3.SphereGeometry(.032,10,8)),grillM); head.position.y=.095;
+  mic.add(handle,head);
+  mic.rotation.x=.55; mic.position.set(0,.02,.05);
+  mic.visible=false;
+  g.add(mic);
+
+  return {group:g,drink,wrench,mic};
+}
 
 // Procedural weathered wooden boardwalk plank or coastal stone paver texture
 function hubDeckTex(stone,repX,repY){
@@ -460,139 +525,178 @@ function hubBoardTex(boardData,accentHex){
   return hubTex(hubAniso(t));
 }
 
-// Procedural stylized human figure with distinct role silhouettes, hairstyles & accessories
+// Procedural stylized PBR human figure synced to faceSvg portrait colors/hair/gender with articulated forearms & handheld props
 function hubBuildActor(id,accentHex,isPlayer,meta){
   const g=new T3.Group(), h=hubHash(id);
+  const kh=hubKHash(id), kr=hubKRng(kh||7);
   const m=meta||{};
-  const fem=m.g==='she';
+  const fem=m.gender?m.gender==='w':m.g==='she';
   const roleTxt=String(m.role||'').toLowerCase();
   const isRacer=/rival|racer|rider|freestyle|champion/.test(roleTxt)||m.mark==='⚡';
   const isWrench=/mechanic|wrench|crew chief|fabricator|hull|shop/.test(roleTxt);
   const isMusic=/music|rapper|dj|producer|singer|club|artist/.test(roleTxt)||id==='lux'||id==='yoyi';
   const isMedia=/photo|press|host|media|journalist|promoter|agent/.test(roleTxt);
-  const skins=['#e3b692','#c9926b','#9e6745','#6d4329','#d8a782','#b57d56'];
-  const skin=isPlayer?'#d8a782':skins[Math.floor(h*skins.length)];
-  const shirt=isPlayer?'#1a1e24':(accentHex||['#2d6ea3','#c8553d','#2a8a78','#8e5ea2','#c98a3e','#364958'][Math.floor(hubHash(id+'s')*6)]);
-  const jacket=isPlayer?'#232934':(isWrench?'#2b333c':isMusic?'#1c1824':['#26303d','#3e2c26','#213630','#34273c'][Math.floor(hubHash(id+'j')*4)]);
-  const pants=isPlayer?'#14181e':(isWrench?'#272d34':h>.5?'#222c38':'#3d3830');
-  const hair=isPlayer?'#231b15':['#1a1512','#3d281a','#664628','#c8c0b4','#151316','#8a4a2a'][Math.floor(hubHash(id+'h')*6)];
+  // Exact same skin/hair/shirt palette & deterministic hash as faceSvg (kinds.js) so 3D cast matches 2D portraits!
+  const skins=['#e7bc98','#d49f77','#b57c56','#8a5638','#dfb08a','#c48a62'];
+  const hairs=['#1a1513','#382418','#5e3d22','#121318','#7c4324','#a68b67'];
+  const shirts=['#265f8f','#b84c37','#227b6c','#6c4a82','#b87a2e','#2f4656'];
+  const skin=isPlayer?'#d8a782':skins[kh%skins.length];
+  const hair=isPlayer?'#231b15':hairs[(kh>>3)%hairs.length];
+  const bgAcc=accentHex||shirts[(kh>>5)%shirts.length];
+  const shirt=isPlayer?'#1a1e24':(isWrench?'#2a333d':isMusic?'#20182b':isMedia?'#28303b':shirts[(kh>>7)%shirts.length]);
+  const jacket=isPlayer?'#232934':(isWrench?'#1b222a':isMusic?'#1c1824':['#26303d','#3e2c26','#213630','#34273c'][Math.floor(hubHash(id+'j')*4)]);
+  const pants=isPlayer?'#14181e':(isWrench?'#232930':h>.5?'#1e2733':'#3b352d');
+  const hairStyle=(kh>>2)%3;
+  const hasCap=isWrench||(!fem&&kr()<.24);
+  const hasShades=isRacer||(isMusic&&!fem)||kr()>.76;
 
-  const mat=col=>hubTrack(new T3.MeshLambertMaterial({color:col}));
   const M={
-    skin:mat(skin),shirt:mat(shirt),jacket:mat(jacket),pants:mat(pants),
-    hair:mat(hair),shoe:mat('#1e2226'),dark:mat('#111519'),
-    trim:mat('#eef3f6'),gold:mat('#e6bc55'),accent:mat(accentHex||'#35d6e8')
+    skin:hubStd({color:skin,roughness:.54,metalness:.02,envMapIntensity:.28}),
+    shirt:hubStd({color:shirt,roughness:.74,metalness:.04,envMapIntensity:.25}),
+    jacket:hubStd({color:jacket,roughness:.66,metalness:.08,envMapIntensity:.30}),
+    pants:hubStd({color:pants,roughness:.78,metalness:.03,envMapIntensity:.22}),
+    hair:hubStd({color:hair,roughness:.58,metalness:.06,envMapIntensity:.30}),
+    shoe:hubStd({color:'#1c2026',roughness:.46,metalness:.10,envMapIntensity:.36}),
+    dark:hubStd({color:'#11151a',roughness:.36,metalness:.25,envMapIntensity:.45}),
+    lens:hubStd({color:'#0e141c',roughness:.12,metalness:.88,envMapIntensity:.95}),
+    trim:hubStd({color:'#eef3f6',roughness:.56,metalness:.08,envMapIntensity:.32}),
+    gold:hubStd({color:'#eec458',roughness:.24,metalness:.82,envMapIntensity:.85}),
+    accent:hubStd({color:bgAcc,roughness:.48,metalness:.14,envMapIntensity:.42})
   };
   const part=(geo,mt,px,py,pz,rx,rz)=>{
     const o=new T3.Mesh(hubTrack(geo),mt); o.position.set(px,py,pz);
     if(rx) o.rotation.x=rx; if(rz) o.rotation.z=rz;
+    o.castShadow=true; o.receiveShadow=true;
     return o;
   };
 
-  // Articulated legs + sneakers with white sole trim
+  // Articulated legs + sculpted athletic sneakers with sole trim
   const legL=new T3.Group(), legR=new T3.Group();
-  legL.position.set(fem?-.092:-.11,.88,0); legR.position.set(fem?.092:.11,.88,0);
-  legL.add(part(new T3.CylinderGeometry(fem?.066:.074,fem?.052:.058,.78,8),M.pants,0,-.41,0));
-  legL.add(part(new T3.BoxGeometry(.125,.085,.23),M.shoe,0,-.82,.04));
-  legL.add(part(new T3.BoxGeometry(.128,.024,.235),M.trim,0,-.865,.04));
-  legR.add(part(new T3.CylinderGeometry(fem?.066:.074,fem?.052:.058,.78,8),M.pants,0,-.41,0));
-  legR.add(part(new T3.BoxGeometry(.125,.085,.23),M.shoe,0,-.82,.04));
-  legR.add(part(new T3.BoxGeometry(.128,.024,.235),M.trim,0,-.865,.04));
+  legL.position.set(fem?-.094:-.112,.88,0); legR.position.set(fem?.094:.112,.88,0);
+  const buildLeg=lg=>{
+    lg.add(part(new T3.CylinderGeometry(fem?.068:.076,fem?.056:.064,.40,10),M.pants,0,-.20,0));
+    lg.add(part(new T3.SphereGeometry(fem?.056:.063,8,6),M.pants,0,-.40,0));
+    lg.add(part(new T3.CylinderGeometry(fem?.055:.062,fem?.046:.052,.38,10),M.pants,0,-.59,0));
+    lg.add(part(new T3.BoxGeometry(.124,.078,.235),M.shoe,0,-.82,.042));
+    lg.add(part(new T3.BoxGeometry(.128,.025,.242),M.trim,0,-.865,.042));
+    lg.add(part(new T3.BoxGeometry(.116,.024,.08),M.accent,0,-.80,-.035));
+  };
+  buildLeg(legL); buildLeg(legR);
   g.add(legL,legR);
 
-  // Waist belt / hem
-  g.add(part(new T3.CylinderGeometry(fem?.148:.168,fem?.150:.170,.08,10),M.dark,0,.90,0));
+  // Pelvis / belt with metallic buckle
+  g.add(part(new T3.CylinderGeometry(fem?.148:.168,fem?.152:.172,.09,12),M.dark,0,.90,0));
+  g.add(part(new T3.BoxGeometry(.055,.048,.025),M.gold,0,.90,fem?.148:.166));
 
-  // Torso + distinct silhouette layers
-  const torso=part(new T3.CylinderGeometry(fem?.175:.208,fem?.142:.165,.56,10),M.shirt,0,1.19,0);
+  // Tapered sculpted torso + shoulder yoke
+  const torso=part(new T3.CylinderGeometry(fem?.176:.212,fem?.140:.164,.56,14),M.shirt,0,1.19,0);
   torso.scale.set(fem?1.04:1.18,1,.72);
   g.add(torso);
+  const chestCap=part(new T3.SphereGeometry(fem?.175:.210,12,8),M.shirt,0,1.42,0);
+  chestCap.scale.set(fem?1.04:1.18,.42,.70);
+  g.add(chestCap);
+
   if(isRacer||isPlayer){
-    // Racing chest stripe, collar & PFD race vest back/buckle detail
-    g.add(part(new T3.BoxGeometry(fem?.34:.40,.08,.26),M.trim,0,1.30,.01));
-    g.add(part(new T3.CylinderGeometry(.095,.105,.07,8),M.dark,0,1.47,0));
+    g.add(part(new T3.BoxGeometry(fem?.34:.40,.085,.265),M.trim,0,1.30,.01));
+    g.add(part(new T3.CylinderGeometry(.094,.106,.07,10),M.dark,0,1.47,0));
+    g.add(part(new T3.BoxGeometry(fem?.18:.22,.055,.27),M.accent,0,1.37,.01));
     if(isRacer){
-      g.add(part(new T3.BoxGeometry(fem?.24:.28,.34,.05),M.dark,0,1.20,-.14));
-      g.add(part(new T3.BoxGeometry(fem?.16:.20,.05,.06),M.accent,0,1.22,-.15));
+      g.add(part(new T3.BoxGeometry(fem?.24:.28,.34,.055),M.dark,0,1.20,-.14));
+      g.add(part(new T3.BoxGeometry(fem?.16:.20,.055,.065),M.accent,0,1.22,-.15));
     }
   }else if(isWrench||h>.55){
-    // Open utility vest / jacket lapels
-    g.add(part(new T3.BoxGeometry(.09,.52,.24),M.jacket,fem?-.12:-.145,1.19,.015));
-    g.add(part(new T3.BoxGeometry(.09,.52,.24),M.jacket,fem?.12:.145,1.19,.015));
+    g.add(part(new T3.BoxGeometry(.095,.52,.245),M.jacket,fem?-.122:-.148,1.19,.016));
+    g.add(part(new T3.BoxGeometry(.095,.52,.245),M.jacket,fem?.122:.148,1.19,.016));
   }
   if(isMusic){
-    // Gold chain collar accent
-    const ch=part(new T3.TorusGeometry(.085,.014,6,14),M.gold,0,1.42,.08);
+    const ch=part(new T3.TorusGeometry(.088,.014,8,16),M.gold,0,1.42,.085);
     ch.rotation.x=Math.PI*.42; g.add(ch);
   }
   if(isMedia){
-    // Cross-body camera strap + lens body at hip
-    g.add(part(new T3.BoxGeometry(.032,.56,.26),M.dark,0,1.20,.02,0,.55));
-    g.add(part(new T3.BoxGeometry(.12,.09,.09),M.dark,.16,.98,.08));
+    g.add(part(new T3.BoxGeometry(.034,.56,.265),M.dark,0,1.20,.02,0,.55));
+    g.add(part(new T3.BoxGeometry(.12,.09,.095),M.dark,.16,.98,.085));
+    g.add(part(new T3.CylinderGeometry(.032,.034,.04,10),M.lens,.16,.98,.135,Math.PI/2));
   }
 
-  // Articulated arms with sleeve contrast
+  // Articulated shoulders, upper arms, elbows, forearms & hand anchor
   const armL=new T3.Group(), armR=new T3.Group();
-  const ax=fem?.225:.275;
+  const foreL=new T3.Group(), foreR=new T3.Group();
+  const ax=fem?.224:.272;
   const sleeveMat=isWrench||isPlayer?M.shirt:M.skin;
-  armL.position.set(-ax,1.40,0); armR.position.set(ax,1.40,0);
-  armL.add(part(new T3.CylinderGeometry(fem?.052:.058,fem?.046:.052,.22,7),M.shirt,0,-.10,0));
-  armL.add(part(new T3.CylinderGeometry(fem?.044:.048,fem?.038:.044,.32,7),sleeveMat,0,-.35,0));
-  armL.add(part(new T3.SphereGeometry(.046,7,6),M.skin,0,-.53,0));
-  armR.add(part(new T3.CylinderGeometry(fem?.052:.058,fem?.046:.052,.22,7),M.shirt,0,-.10,0));
-  armR.add(part(new T3.CylinderGeometry(fem?.044:.048,fem?.038:.044,.32,7),sleeveMat,0,-.35,0));
-  armR.add(part(new T3.SphereGeometry(.046,7,6),M.skin,0,-.53,0));
+  armL.position.set(-ax,1.41,0); armR.position.set(ax,1.41,0);
+  const buildArm=(arm,fore,side)=>{
+    arm.add(part(new T3.SphereGeometry(fem?.058:.066,10,8),M.shirt,0,0,0));
+    arm.add(part(new T3.CylinderGeometry(fem?.052:.058,fem?.044:.050,.25,9),M.shirt,0,-.13,0));
+    fore.position.set(0,-.26,0);
+    fore.add(part(new T3.SphereGeometry(fem?.044:.050,8,6),sleeveMat,0,0,0));
+    fore.add(part(new T3.CylinderGeometry(fem?.043:.048,fem?.035:.040,.25,9),sleeveMat,0,-.13,0));
+    fore.add(part(new T3.SphereGeometry(.042,8,7),M.skin,0,-.27,0));
+    arm.add(fore);
+    if(side>0){
+      const handAnchor=new T3.Group();
+      handAnchor.position.set(0,-.28,.02);
+      fore.add(handAnchor);
+      return handAnchor;
+    }
+    return null;
+  };
+  buildArm(armL,foreL,-1);
+  const handR=buildArm(armR,foreR,1);
   g.add(armL,armR);
 
-  // Neck & expressive head with varied hairstyles
-  g.add(part(new T3.CylinderGeometry(.054,.060,.12,8),M.skin,0,1.50,0));
+  // Sculpted neck, ears, contoured head & portrait-matched hairstyle/accessories
+  g.add(part(new T3.CylinderGeometry(.052,.062,.13,10),M.skin,0,1.50,0));
   const head=new T3.Group(); head.position.set(0,1.65,0);
-  head.add(part(new T3.SphereGeometry(.132,12,10),M.skin,0,0,0));
-  head.add(part(new T3.SphereGeometry(.140,10,8,0,TAU,0,Math.PI*.56),M.hair,0,.02,-.01));
-  const hairStyle=Math.floor(hubHash(id+'hs')*3);
+  const skull=part(new T3.SphereGeometry(.132,16,12),M.skin,0,0,0);
+  skull.scale.set(fem?.94:.98,1.06,.98);
+  head.add(skull);
+  // Ears
+  head.add(part(new T3.SphereGeometry(.024,7,6),M.skin,fem?-.124:-.128,0,0));
+  head.add(part(new T3.SphereGeometry(.024,7,6),M.skin,fem?.124:.128,0,0));
+  // Hair cap
+  head.add(part(new T3.SphereGeometry(.141,14,10,0,TAU,0,Math.PI*.56),M.hair,0,.022,-.012));
   if(fem){
     if(hairStyle===0){
-      // High ponytail
-      head.add(part(new T3.SphereGeometry(.065,8,6),M.hair,0,.08,-.12));
-      head.add(part(new T3.CylinderGeometry(.052,.032,.26,8),M.hair,0,-.05,-.16,.32));
+      head.add(part(new T3.SphereGeometry(.065,10,8),M.hair,0,.08,-.12));
+      head.add(part(new T3.CylinderGeometry(.052,.030,.28,10),M.hair,0,-.06,-.16,.32));
     }else if(hairStyle===1){
-      // Flowing shoulder waves
-      head.add(part(new T3.CylinderGeometry(.11,.12,.26,8),M.hair,0,-.06,-.08,.12));
+      head.add(part(new T3.CylinderGeometry(.112,.124,.28,12),M.hair,0,-.06,-.075,.12));
     }else{
-      // Sleek chin bob
-      head.add(part(new T3.SphereGeometry(.144,10,8,0,TAU,0,Math.PI*.68),M.hair,0,.01,-.02));
+      head.add(part(new T3.SphereGeometry(.145,14,10,0,TAU,0,Math.PI*.68),M.hair,0,.01,-.02));
     }
   }else if(hairStyle===2&&!isWrench){
-    // Styled top curl / locs volume
-    head.add(part(new T3.BoxGeometry(.18,.075,.20),M.hair,0,.11,-.01));
+    const topHair=part(new T3.SphereGeometry(.118,12,8),M.hair,0,.10,-.01);
+    topHair.scale.set(1.05,.55,1.05); head.add(topHair);
   }
-  if(isRacer||isMusic||h>.64){
-    // Wraparound sport shades / club sunglasses
-    head.add(part(new T3.BoxGeometry(.168,.044,.042),M.dark,0,.018,.118));
-    head.add(part(new T3.BoxGeometry(.174,.012,.044),M.accent,0,.038,.118));
+  if(hasShades){
+    // Sleek dual-lens reflective sport sunglasses
+    head.add(part(new T3.BoxGeometry(.072,.042,.028),M.lens,-.044,.018,.122));
+    head.add(part(new T3.BoxGeometry(.072,.042,.028),M.lens,.044,.018,.122));
+    head.add(part(new T3.BoxGeometry(.024,.014,.024),M.accent,0,.024,.124));
+    head.add(part(new T3.BoxGeometry(.168,.010,.030),M.accent,0,.039,.122));
   }else{
-    head.add(part(new T3.SphereGeometry(.015,6,5),M.dark,-.044,.018,.122));
-    head.add(part(new T3.SphereGeometry(.015,6,5),M.dark,.044,.018,.122));
+    head.add(part(new T3.SphereGeometry(.014,8,6),M.dark,-.042,.018,.122));
+    head.add(part(new T3.SphereGeometry(.014,8,6),M.dark,.042,.018,.122));
+    head.add(part(new T3.BoxGeometry(.034,.009,.012),M.hair,-.042,.042,.121));
+    head.add(part(new T3.BoxGeometry(.034,.009,.012),M.hair,.042,.042,.121));
   }
-  if(isWrench||(!fem&&h<.25)){
-    // Baseball cap + front brim
-    head.add(part(new T3.SphereGeometry(.144,10,6,0,TAU,0,Math.PI*.48),M.jacket,0,.035,0));
-    head.add(part(new T3.BoxGeometry(.16,.018,.12),M.jacket,0,.065,.12));
+  if(hasCap){
+    head.add(part(new T3.SphereGeometry(.145,12,8,0,TAU,0,Math.PI*.48),M.shirt,0,.038,0));
+    head.add(part(new T3.BoxGeometry(.158,.016,.115),M.dark,0,.064,.12));
   }
   if(isMusic){
-    // Over-ear DJ headphones band + accent earcups
-    const band=part(new T3.TorusGeometry(.142,.014,6,16,Math.PI),M.dark,0,.02,0);
+    const band=part(new T3.TorusGeometry(.142,.014,8,18,Math.PI),M.dark,0,.02,0);
     head.add(band);
-    head.add(part(new T3.CylinderGeometry(.044,.044,.026,10),M.accent,-.148,.01,0,0,Math.PI/2));
-    head.add(part(new T3.CylinderGeometry(.044,.044,.026,10),M.accent,.148,.01,0,0,Math.PI/2));
+    head.add(part(new T3.CylinderGeometry(.044,.044,.028,12),M.accent,-.148,.01,0,0,Math.PI/2));
+    head.add(part(new T3.CylinderGeometry(.044,.044,.028,12),M.accent,.148,.01,0,0,Math.PI/2));
   }
   g.add(head);
 
-  // Soft ground contact shadow disc
-  const sh=new T3.Mesh(hubTrack(new T3.CircleGeometry(.38,16)),hubTrack(new T3.MeshBasicMaterial({color:0x05080c,transparent:true,opacity:.42,depthWrite:false})));
-  sh.rotation.x=-Math.PI/2; sh.position.y=.015; g.add(sh);
+  const isDry=HUB.opts&&HUB.opts.town==='doh';
+  const handProps=hubBuildHandProps(bgAcc,isDry);
+  if(handR) handR.add(handProps.group);
 
-  g.userData.limbs={legL,legR,armL,armR,head};
+  g.userData.limbs={legL,legR,armL,armR,foreL,foreR,head,handR,handProps};
   return g;
 }
 
@@ -613,6 +717,7 @@ function hubExtractRigData(root,walkClip){
   bones.armR=findBone(/rightarm$/i);
   bones.foreL=findBone(/leftforearm$/i);
   bones.foreR=findBone(/rightforearm$/i);
+  bones.handR=findBone(/righthand$/i);
   const idleQuats=new Map();
   if(walkClip&&allBones.length){
     const tmpMixer=new T3.AnimationMixer(root);
@@ -644,13 +749,15 @@ function hubLoadPerson(name){
     root.traverse(o=>{
       if(o.isMesh||o.isSkinnedMesh){
         o.frustumCulled=false;
+        o.castShadow=true;
+        o.receiveShadow=true;
         const mats=Array.isArray(o.material)?o.material:[o.material];
         for(const M of mats){
           if(!M) continue;
           for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxAniso>1) t.anisotropy=maxAniso;}
-          if(G.env){M.envMap=G.env; M.envMapIntensity=.36;}
-          if(typeof M.roughness==='number') M.roughness=clamp(M.roughness,.50,.74);
-          if(typeof M.metalness==='number'&&M.metalness>.22) M.metalness=.22;
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.40;}
+          if(typeof M.roughness==='number') M.roughness=clamp(M.roughness,.48,.74);
+          if(typeof M.metalness==='number'&&M.metalness>.24) M.metalness=.24;
           if(o.isSkinnedMesh) M.skinning=true;
           M.needsUpdate=true;
         }
@@ -704,6 +811,19 @@ function hubAttachRig(actor,name,preferDance){
     actor.moveBlend=0;
     actor.lookYaw=0;
     actor.lookPitch=0;
+    // Attach physical 3D handheld props directly onto the GLB skeleton's right hand bone!
+    if(actor.rigData&&actor.rigData.bones&&actor.rigData.bones.handR){
+      const handB=actor.rigData.bones.handR;
+      const isDry=HUB.opts&&HUB.opts.town==='doh';
+      const hp=hubBuildHandProps(actor.color||(HUB.opts&&HUB.opts.accent),isDry);
+      const worldS=new T3.Vector3();
+      res.root.updateMatrixWorld(true);
+      handB.getWorldScale(worldS);
+      const inv=1/Math.max(.005,worldS.x||1);
+      hp.group.scale.setScalar(inv);
+      handB.add(hp.group);
+      actor.rigHandProps=hp;
+    }
     if(res.clips.length){
       const mixer=new T3.AnimationMixer(res.root);
       const find=rx=>res.clips.find(c=>rx.test(c.name||''));
@@ -728,14 +848,14 @@ function hubBuildSki(me,isRival,inWater,modelOverride){
   const g=new T3.Group();
   const baseY=inWater?0:.52;
   if(!inWater){
-    const matAl=hubTrack(new T3.MeshLambertMaterial({color:'#a9b6bf'}));
-    const matRub=hubTrack(new T3.MeshLambertMaterial({color:'#1d2228'}));
-    const box=(w,h,d,m,x,y,z)=>{const o=new T3.Mesh(hubTrack(new T3.BoxGeometry(w,h,d)),m); o.position.set(x,y,z); g.add(o); return o;};
+    const matAl=hubStd({color:'#b4c0ca',roughness:.32,metalness:.78,envMapIntensity:.65});
+    const matRub=hubStd({color:'#1d2228',roughness:.82,metalness:.06});
+    const box=(w,h,d,m,x,y,z)=>{const o=new T3.Mesh(hubTrack(new T3.BoxGeometry(w,h,d)),m); o.position.set(x,y,z); o.castShadow=true; o.receiveShadow=true; g.add(o); return o;};
     box(1.05,.08,2.2,matAl,0,.46,0);
     for(const sx of [-.48,.48]) for(const sz of [-.92,.92]){
       box(.07,.40,.07,matAl,sx,.26,sz);
       const wh=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.065,.065,.045,10)),matRub);
-      wh.rotation.z=Math.PI/2; wh.position.set(sx,.065,sz); g.add(wh);
+      wh.rotation.z=Math.PI/2; wh.position.set(sx,.065,sz); wh.castShadow=true; g.add(wh);
     }
     for(const sx of [-.46,.46]) box(.12,.06,2.3,matRub,sx,.52,0);
   }
@@ -744,10 +864,10 @@ function hubBuildSki(me,isRival,inWater,modelOverride){
   const hullC=isRival?(me&&me.hull||'#b82238'):(me&&me.model==='miami'?'#16171b':(me&&me.hull||'#1f5fd6'));
   const trimC=isRival?(me&&me.trim||'#ffd048'):(me&&me.model==='miami'?'#ff4fa3':(me&&me.trim||'#ffc62a'));
   const slashC=isRival?(me&&me.slash||'#f2f6f8'):(me&&me.model==='miami'?'#35d6e8':(me&&me.slash||trimC));
-  const mHull=hubTrack(new T3.MeshLambertMaterial({color:hullC}));
-  const mTrim=hubTrack(new T3.MeshLambertMaterial({color:trimC}));
-  const mSlash=hubTrack(new T3.MeshLambertMaterial({color:slashC}));
-  const mSeat=hubTrack(new T3.MeshLambertMaterial({color:'#181c20'}));
+  const mHull=hubStd({color:hullC,roughness:.24,metalness:.18,envMapIntensity:.72});
+  const mTrim=hubStd({color:trimC,roughness:.28,metalness:.22,envMapIntensity:.62});
+  const mSlash=hubStd({color:slashC,roughness:.26,metalness:.20,envMapIntensity:.62});
+  const mSeat=hubStd({color:'#181c20',roughness:.76,metalness:.06});
 
   const body=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.12,.42,2.95)),mHull); body.position.set(0,baseY+.26,0); fb.add(body);
   const bow=new T3.Mesh(hubTrack(new T3.ConeGeometry(.58,1.0,4)),mHull); bow.rotation.set(Math.PI/2,Math.PI/4,0); bow.position.set(0,baseY+.24,1.88); fb.add(bow);
@@ -755,6 +875,7 @@ function hubBuildSki(me,isRival,inWater,modelOverride){
   const hood=new T3.Mesh(hubTrack(new T3.BoxGeometry(.74,.24,1.15)),mSlash); hood.position.set(0,baseY+.56,.58); hood.rotation.x=.14; fb.add(hood);
   const seat=new T3.Mesh(hubTrack(new T3.BoxGeometry(.46,.24,1.35)),mSeat); seat.position.set(0,baseY+.56,-.48); fb.add(seat);
   const bar=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.03,.03,.76,8)),mSeat); bar.rotation.z=Math.PI/2; bar.position.set(0,baseY+.78,.32); fb.add(bar);
+  hubCast(fb);
   g.add(fb);
 
   const cIdx=me&&me.craft!=null?me.craft|0:0;
@@ -767,9 +888,10 @@ function hubBuildSki(me,isRival,inWater,modelOverride){
       const o=gl.scene.clone(true);
       o.traverse(m=>{
         if(!m.isMesh) return;
+        m.castShadow=true; m.receiveShadow=true;
         const M=m.material;
         for(const t of [M.map,M.emissiveMap]) if(t) t.encoding=T3.LinearEncoding;
-        if(G.env){M.envMap=G.env; M.envMapIntensity=.55;}
+        if(G.env){M.envMap=G.env; M.envMapIntensity=.65;}
         M.needsUpdate=true;
       });
       o.updateMatrixWorld(true);
@@ -830,10 +952,10 @@ function hubBuildTorch(night,evening,phase){
 // Composite 8-part Waterfront Bar & Cafe Shack (West Boardwalk Deck)
 function hubBuildWaterfrontBar(accentHex,night,evening){
   const g=new T3.Group();
-  const woodM=hubTrack(new T3.MeshLambertMaterial({color:night?'#332419':'#6b4a32'}));
-  const darkM=hubTrack(new T3.MeshLambertMaterial({color:'#1d242c'}));
-  const topM=hubTrack(new T3.MeshLambertMaterial({color:night?'#453425':'#916a46'}));
-  const roofM=hubTrack(new T3.MeshLambertMaterial({color:night?'#2a221c':'#7f6448'}));
+  const woodM=hubStd({color:night?'#332419':'#6b4a32',roughness:.72,metalness:.04});
+  const darkM=hubStd({color:'#1d242c',roughness:.44,metalness:.42});
+  const topM=hubStd({color:night?'#453425':'#916a46',roughness:.36,metalness:.06,envMapIntensity:.55});
+  const roofM=hubStd({color:night?'#2a221c':'#7f6448',roughness:.78,metalness:.04});
   const accM=hubTrack(new T3.MeshBasicMaterial({color:accentHex||'#ff8a3d'}));
   const glowM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0xffcf78:0xf0e8dc}));
 
@@ -859,8 +981,9 @@ function hubBuildWaterfrontBar(accentHex,night,evening){
   for(const lz of [-1.6,0,1.6]){
     const lamp=new T3.Mesh(hubTrack(new T3.SphereGeometry(.12,7,6)),glowM); lamp.position.set(1.25,2.65,lz); g.add(lamp);
   }
+  hubCast(g);
   if(night||evening){
-    const pl=new T3.PointLight(0xffb45c,night?1.35:.70,15,1.6); pl.position.set(1.6,2.5,0); g.add(pl);
+    const pl=new T3.PointLight(0xffb45c,night?1.55:.85,16,1.6); pl.position.set(1.6,2.5,0); g.add(pl);
   }
   return g;
 }
@@ -868,8 +991,8 @@ function hubBuildWaterfrontBar(accentHex,night,evening){
 // Bistro table: glowing drinks on waterfront bar decks, or warm brass tea lanterns in Doha
 function hubBuildBistro(accentHex,night,evening,dry){
   const g=new T3.Group();
-  const darkM=hubTrack(new T3.MeshLambertMaterial({color:'#1d242c'}));
-  const woodM=hubTrack(new T3.MeshLambertMaterial({color:'#846042'}));
+  const darkM=hubStd({color:'#1d242c',roughness:.38,metalness:.55});
+  const woodM=hubStd({color:'#846042',roughness:.44,metalness:.06,envMapIntensity:.45});
   const base=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.28,.34,.05,10)),darkM); base.position.y=.025; g.add(base);
   const stem=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.05,.96,7)),darkM); stem.position.y=.50; g.add(stem);
   const top=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.48,.48,.06,12)),woodM); top.position.y=1.0; g.add(top);
@@ -882,27 +1005,35 @@ function hubBuildBistro(accentHex,night,evening,dry){
     const d1=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.035,.16,7)),glM); d1.position.set(-.14,1.11,.08); g.add(d1);
     const d2=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.035,.14,7)),hubTrack(new T3.MeshBasicMaterial({color:'#ff7eb2'}))); d2.position.set(.15,1.10,-.10); g.add(d2);
   }
-  return g;
+  return hubCast(g);
 }
 
-// Composite 6-part Dockside Speaker Stack & Live Mic Stand (East Jetty)
+// Composite 6-part Dockside Speaker Stack, Audio-Reactive EQ & Live Mic Stand (East Jetty)
 function hubBuildSoundStage(accentHex,night,evening){
   const g=new T3.Group();
-  const cabM=hubTrack(new T3.MeshLambertMaterial({color:'#161b22'}));
-  const trimM=hubTrack(new T3.MeshLambertMaterial({color:'#8b98a6'}));
-  const coneM=hubTrack(new T3.MeshLambertMaterial({color:'#2c3540'}));
-  const eqM=hubTrack(new T3.MeshBasicMaterial({color:accentHex||'#35d6e8'}));
+  const cabM=hubStd({color:'#161b22',roughness:.58,metalness:.24});
+  const trimM=hubStd({color:'#aebac6',roughness:.26,metalness:.82,envMapIntensity:.75});
+  const coneM=hubStd({color:'#2c3540',roughness:.48,metalness:.30});
+  const eqCols=[accentHex||'#35d6e8','#5ce8ff','#ff6fa3','#ffd058',accentHex||'#35d6e8'];
 
   const sub=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.15,.95,.85)),cabM); sub.position.set(0,.48,0); g.add(sub);
   const top=new T3.Mesh(hubTrack(new T3.BoxGeometry(.95,.75,.72)),cabM); top.position.set(0,1.32,0); g.add(top);
   const w1=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.28,.28,.06,12)),coneM); w1.rotation.z=Math.PI/2; w1.position.set(-.58,.48,0); g.add(w1);
   const w2=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.22,.22,.06,12)),coneM); w2.rotation.z=Math.PI/2; w2.position.set(-.48,1.32,0); g.add(w2);
-  const eq=new T3.Mesh(hubTrack(new T3.BoxGeometry(.08,.12,.64)),eqM); eq.position.set(-.48,1.62,0); g.add(eq);
+  // 5 live pulsing equalizer light bars along the speaker brow
+  for(let ei=0;ei<5;ei++){
+    const eqM=hubTrack(new T3.MeshBasicMaterial({color:eqCols[ei]}));
+    const bar=new T3.Mesh(hubTrack(new T3.BoxGeometry(.07,.22,.085)),eqM);
+    bar.position.set(-.49,1.64,(ei-2)*.13);
+    g.add(bar);
+    HUB.eqBars.push({mesh:bar,phase:ei*1.15});
+  }
   const mBase=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.20,.22,.04,10)),trimM); mBase.position.set(-1.05,.02,.72); g.add(mBase);
   const mPole=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.022,.025,1.42,6)),trimM); mPole.position.set(-1.05,.73,.72); g.add(mPole);
-  const micHead=new T3.Mesh(hubTrack(new T3.SphereGeometry(.055,8,6)),trimM); micHead.position.set(-1.12,1.45,.72); g.add(micHead);
+  const micHead=new T3.Mesh(hubTrack(new T3.SphereGeometry(.055,10,8)),trimM); micHead.position.set(-1.12,1.45,.72); g.add(micHead);
+  hubCast(g);
   if(night||evening){
-    const pl=new T3.PointLight(0x52e0ff,night?.85:.42,10,1.6); pl.position.set(-.9,2.1,.4); g.add(pl);
+    const pl=new T3.PointLight(0x52e0ff,night?1.05:.52,12,1.6); pl.position.set(-.9,2.1,.4); g.add(pl);
   }
   return g;
 }
@@ -910,8 +1041,8 @@ function hubBuildSoundStage(accentHex,night,evening){
 // Tiered Aluminum Spectator Bleachers (East Jetty)
 function hubBuildBleachers(){
   const g=new T3.Group();
-  const alM=hubTrack(new T3.MeshLambertMaterial({color:'#b8c3cc'}));
-  const frM=hubTrack(new T3.MeshLambertMaterial({color:'#2c3540'}));
+  const alM=hubStd({color:'#c2ccd6',roughness:.30,metalness:.74,envMapIntensity:.65});
+  const frM=hubStd({color:'#2c3540',roughness:.50,metalness:.48});
   for(let r=0;r<3;r++){
     const plank=new T3.Mesh(hubTrack(new T3.BoxGeometry(.36,.07,3.1)),alM);
     plank.position.set(r*.42,.38+r*.36,0); g.add(plank);
@@ -919,24 +1050,24 @@ function hubBuildBleachers(){
     leg.position.set(r*.42,(.38+r*.36)/2,-1.3); g.add(leg);
     const leg2=leg.clone(); leg2.position.z=1.3; g.add(leg2);
   }
-  return g;
+  return hubCast(g);
 }
 
 // Composite 5-part Town Travel Arch / Marina Shuttle Gate (East Paddock Apron)
 function hubBuildTravelGate(accentHex,destLabel,night,evening){
   const g=new T3.Group();
-  const postM=hubTrack(new T3.MeshLambertMaterial({color:'#c0cbd4'}));
+  const postM=hubStd({color:'#c4cfd8',roughness:.32,metalness:.72,envMapIntensity:.60});
   const accM=hubTrack(new T3.MeshBasicMaterial({color:accentHex||'#35d6e8'}));
   for(const gz of [-1.55,1.55]){
     const p=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.10,.12,3.4,8)),postM); p.position.set(0,1.7,gz); g.add(p);
   }
   const sign=new T3.Mesh(
     hubTrack(new T3.BoxGeometry(.22,.85,3.5)),
-    hubTrack(new T3.MeshLambertMaterial({map:hubBannerTex('TOWN TRAVEL',accentHex,destLabel||'WALK TO ANOTHER SPOT')}))
+    hubStd({map:hubBannerTex('TOWN TRAVEL',accentHex,destLabel||'WALK TO ANOTHER SPOT'),roughness:.45,metalness:.10})
   );
   sign.position.set(0,3.15,0); g.add(sign);
   const strip=new T3.Mesh(hubTrack(new T3.BoxGeometry(.26,.09,3.55)),accM); strip.position.set(0,2.68,0); g.add(strip);
-  return g;
+  return hubCast(g);
 }
 
 // Composite multi-frond curved palm tree
@@ -1300,89 +1431,188 @@ function hubBuildVenueLandmarks(scene,pal,night,evening,morning,townCode,accentH
 function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   const accentHex=(HUB.opts&&HUB.opts.accent)||'#ff8a3d';
 
-  // Sky gradient dome
-  const skyGeo=hubTrack(new T3.SphereGeometry(148,24,14));
-  const pos=skyGeo.attributes.position, cols=[];
-  const cZen=night?new T3.Color('#060d1c'):evening?new T3.Color('#23244c'):morning?new T3.Color('#3b6fa8'):hubColor(pal.zen);
-  const cHor=night?new T3.Color('#132238'):evening?new T3.Color('#e88754'):morning?new T3.Color('#f4c49c'):hubColor(pal.hor);
-  const tmp=new T3.Color();
-  for(let i=0;i<pos.count;i++){
-    const u=clamp((pos.getY(i)+10)/130,0,1);
-    tmp.copy(cHor).lerp(cZen,Math.pow(u,.65));
-    cols.push(tmp.r,tmp.g,tmp.b);
-  }
-  skyGeo.setAttribute('color',new T3.Float32BufferAttribute(cols,3));
-  scene.add(new T3.Mesh(skyGeo,hubTrack(new T3.MeshBasicMaterial({vertexColors:true,side:T3.BackSide,fog:false}))));
-
+  // GLSL Atmospheric Sky Dome with drifting volumetric clouds & glowing sun/moon corona
+  const cZen=night?new T3.Color('#050c1a'):evening?new T3.Color('#1c2246'):morning?new T3.Color('#3468a2'):hubColor(pal.zen);
+  const cHor=night?new T3.Color('#14243c'):evening?new T3.Color('#ee844e'):morning?new T3.Color('#f6c69c'):hubColor(pal.hor);
+  const cSun=night?new T3.Color('#c8dcff'):evening?new T3.Color('#ffb266'):morning?new T3.Color('#ffe0a8'):new T3.Color('#fff7de');
   const sd=pal.sun||[.4,.5,-.7];
   const sunDir=new T3.Vector3(sd[0],night?.45:evening?.16:morning?.26:Math.max(.35,sd[1]),sd[2]).normalize();
-  const orb=new T3.Mesh(
-    hubTrack(new T3.SphereGeometry(night?3.4:5.2,14,12)),
-    hubTrack(new T3.MeshBasicMaterial({color:night?0xdfeaff:evening?0xffb268:morning?0xffe0a8:0xfff9e2,fog:false}))
-  );
-  orb.position.copy(sunDir).multiplyScalar(128);
-  scene.add(orb);
+
+  const skyMat=hubTrack(new T3.ShaderMaterial({
+    side:T3.BackSide,depthWrite:false,fog:false,
+    uniforms:{
+      uT:{value:0},
+      uZen:{value:cZen.clone()},
+      uHor:{value:cHor.clone()},
+      uSun:{value:sunDir.clone()},
+      uSunCol:{value:cSun.clone()},
+      uNight:{value:night?1.0:0.0},
+      uWarm:{value:evening?0.85:morning?0.45:0.15}
+    },
+    vertexShader:`varying vec3 vD; void main(){vD=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+    fragmentShader:`uniform vec3 uZen,uHor,uSun,uSunCol; uniform float uT,uNight,uWarm; varying vec3 vD;
+float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y);}
+void main(){
+  vec3 d=normalize(vD); float y=max(d.y,0.0);
+  vec3 col=mix(uHor,uZen,pow(y,0.52));
+  float s=max(dot(d,uSun),0.0);
+  // Horizon sunset/sunrise glow band toward sun azimuth
+  col+=uSunCol*(pow(s,6.0)*0.22*uWarm*exp(-y*3.2));
+  // Crisp sun/moon disc + soft atmospheric halo
+  col+=uSunCol*(pow(s,mix(1600.0,2600.0,uNight))*2.2+pow(s,140.0)*0.34+pow(s,16.0)*0.11);
+  // Multi-octave drifting clouds tinted warmly by sun
+  vec2 cp=d.xz/(y+0.18)*1.55+vec2(uT*0.008,uT*0.003);
+  float c=vnoise(cp)*0.55+vnoise(cp*2.15+3.1)*0.28+vnoise(cp*4.4+7.3)*0.17;
+  float mask=smoothstep(0.54,0.78,c)*smoothstep(0.02,0.22,y);
+  vec3 cCol=mix(vec3(0.96,0.97,1.0),uSunCol,0.35*uWarm+0.25*pow(s,3.0));
+  cCol=mix(cCol,vec3(0.18,0.26,0.40),uNight*0.82);
+  col=mix(col,cCol,mask*mix(0.72,0.30,uNight));
+  gl_FragColor=vec4(col,1.0);
+}`
+  }));
+  scene.add(new T3.Mesh(hubTrack(new T3.SphereGeometry(148,28,16)),skyMat));
+  HUB.skyMat=skyMat;
 
   if(night){
-    const sp=[], n=210;
+    const sp=[], n=240;
     for(let i=0;i<n;i++){
       const th=hubHash('sa'+i)*TAU, ph=.18+hubHash('sb'+i)*1.2;
       sp.push(Math.cos(th)*Math.cos(ph)*134,Math.sin(ph)*134,Math.sin(th)*Math.cos(ph)*134);
     }
     const sg=hubTrack(new T3.BufferGeometry());
     sg.setAttribute('position',new T3.Float32BufferAttribute(sp,3));
-    scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.2,sizeAttenuation:true,fog:false}))));
+    scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.35,sizeAttenuation:true,fog:false}))));
   }
 
-  // 3-point outdoor lighting (sculpted warm sun key + balanced HemisphereLight fill + crisp sky rim)
-  const hemiSky=night?0x46669c:evening?0xffc294:morning?0xffe4c6:0xeaf4ff;
-  const hemiGnd=night?0x152030:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
-  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.66:evening?.76:.70));
+  // 3-point outdoor lighting with real-time directional soft shadows!
+  const hemiSky=night?0x4c6fa8:evening?0xffc496:morning?0xffe4c6:0xeaf4ff;
+  const hemiGnd=night?0x182538:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
+  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.68:evening?.78:.72));
 
-  const sun=new T3.DirectionalLight(night?0x92b8f2:evening?0xffa05c:morning?0xffd8b2:0xfff6e2,night?.58:evening?.96:.88);
-  sun.position.copy(sunDir).multiplyScalar(45);
+  const sun=new T3.DirectionalLight(night?0x9ac0f8:evening?0xffa460:morning?0xffd8b2:0xfff6e2,night?.66:evening?1.12:1.05);
+  sun.position.copy(sunDir).multiplyScalar(42);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.camera.left=-22; sun.shadow.camera.right=22;
+  sun.shadow.camera.top=22; sun.shadow.camera.bottom=-22;
+  sun.shadow.camera.near=5; sun.shadow.camera.far=95;
+  sun.shadow.bias=-0.0006;
+  sun.shadow.normalBias=0.035;
   scene.add(sun);
+  HUB.sunLight=sun;
 
-  const rim=new T3.DirectionalLight(night?0x4a7cc2:0xbce6ff,night?.42:.36);
+  const rim=new T3.DirectionalLight(night?0x5084cc:0xbce6ff,night?.45:.38);
   rim.position.set(-sun.position.x*.7,14,-sun.position.z*.7);
   scene.add(rim);
 
-  // Shimmering ocean/lake water
-  const wGeo=hubTrack(new T3.PlaneGeometry(260,260,36,36));
+  // GLSL Marina Ocean Shader: Fresnel sky reflections, dual-scrolling normal ripples, sun glitter, pier shoreline foam & dock-light shimmer!
+  const wGeo=hubTrack(new T3.PlaneGeometry(260,260,64,64));
   wGeo.rotateX(-Math.PI/2);
-  const wPos=wGeo.attributes.position;
-  const wBase=new Float32Array(wPos.count);
-  for(let i=0;i<wPos.count;i++) wBase[i]=wPos.getY(i);
-  const wCol=hubColor(pal.deep).lerp(hubColor(pal.shal),townCode==='cay'?.55:.36);
-  if(night) wCol.multiplyScalar(.32); else if(evening) wCol.lerp(new T3.Color('#3b2c44'),.26);
-  const water=new T3.Mesh(wGeo,hubTrack(new T3.MeshPhongMaterial({color:wCol,specular:night?0x44689a:evening?0xffae6e:0xc4eef6,shininess:82,flatShading:true})));
+  const wDeep=hubColor(pal.deep), wShal=hubColor(pal.shal);
+  if(night){wDeep.multiplyScalar(.24); wShal.multiplyScalar(.28);}
+  else if(evening){wDeep.lerp(new T3.Color('#201c34'),.35); wShal.lerp(new T3.Color('#4a3444'),.24);}
+  const fogCol=new T3.Color(night?0x0c1728:evening?0x7e4d46:hubColor(pal.hor));
+  const detTex=(G.u&&G.u.uDet&&G.u.uDet.value)?G.u.uDet.value:g3Detail();
+  const waterMat=hubTrack(new T3.ShaderMaterial({
+    uniforms:{
+      uT:{value:0},
+      uDet:{value:detTex},
+      uDeep:{value:wDeep},
+      uShal:{value:wShal},
+      uZen:{value:cZen.clone()},
+      uHor:{value:cHor.clone()},
+      uFogCol:{value:fogCol},
+      uFogD:{value:night?.0095:.0048},
+      uSun:{value:sunDir.clone()},
+      uSunCol:{value:cSun.clone()},
+      uGlow:{value:night?1.0:evening?0.58:0.0}
+    },
+    vertexShader:`uniform float uT; varying vec3 vW; varying float vH;
+void main(){
+  vec4 w=modelMatrix*vec4(position,1.0);
+  float h=sin(w.x*0.17+uT*1.35)*0.095+cos(w.z*0.14-uT*1.05)*0.080+sin((w.x+w.z)*0.09+uT*0.75)*0.055;
+  w.y+=h; vH=h; vW=w.xyz;
+  gl_Position=projectionMatrix*viewMatrix*w;
+}`,
+    fragmentShader:`uniform float uT,uFogD,uGlow; uniform sampler2D uDet;
+uniform vec3 uDeep,uShal,uZen,uHor,uFogCol,uSun,uSunCol;
+varying vec3 vW; varying float vH;
+float boxD(vec2 p,vec2 c,vec2 b){vec2 q=abs(p-c)-b; return length(max(q,0.0))+min(max(q.x,q.y),0.0);}
+void main(){
+  vec3 V=cameraPosition-vW; float d=length(V); V/=max(d,0.001);
+  vec2 uv1=vW.xz*0.042+vec2(uT*0.032,uT*0.022);
+  vec2 uv2=vW.zx*0.018+vec2(-uT*0.018,uT*0.014);
+  vec3 t1=texture2D(uDet,uv1).rgb;
+  vec3 t2=texture2D(uDet,uv2).rgb;
+  vec2 g=((t1.rg-0.5)*0.55+(t2.rg-0.5)*0.75);
+  // Subtle large swell slope
+  g+=vec2(cos(vW.x*0.17+uT*1.35)*0.05,-sin(vW.z*0.14-uT*1.05)*0.045);
+  vec3 n=normalize(vec3(-g.x,1.0,-g.y));
+  float nv=max(dot(n,V),0.0);
+  float fres=0.035+0.965*pow(1.0-nv,4.4);
+  vec3 R=reflect(-V,n); R.y=abs(R.y);
+  vec3 sky=mix(uHor,uZen,pow(R.y,0.52));
+  // Distance to the 4 marina deck rectangles for turquoise shallows & shoreline foam
+  float dPier=min(
+    min(boxD(vW.xz,vec2(0.0,1.0),vec2(7.0,10.8)),boxD(vW.xz,vec2(-10.8,-1.6),vec2(4.1,8.2))),
+    min(boxD(vW.xz,vec2(10.2,-3.2),vec2(3.6,6.5)),boxD(vW.xz,vec2(0.0,-15.5),vec2(15.2,6.1)))
+  );
+  float nearShore=smoothstep(18.0,0.0,dPier);
+  vec3 body=mix(uDeep,uShal,clamp(0.18+0.44*nv*nv+0.38*nearShore+0.35*vH,0.0,1.0));
+  vec3 col=mix(body,sky,fres*0.84);
+  // Crisp sun/moon water glitter path
+  float sd=max(dot(R,uSun),0.0);
+  col+=uSunCol*(pow(sd,300.0)*1.45+pow(sd,24.0)*0.14);
+  // Warm amber bar/pier lantern & cyan east-stage reflections shimmering on ripples at evening/night
+  if(uGlow>0.01){
+    float rip=0.55+0.45*sin(t1.b*12.0+uT*2.8);
+    float dBar=length(vW.xz-vec2(-12.5,-2.5));
+    float dPierL=length(vW.xz-vec2(0.0,1.5));
+    float dStg=length(vW.xz-vec2(12.2,-5.5));
+    col+=vec3(1.0,0.68,0.32)*(exp(-dBar*0.095)*0.55+exp(-dPierL*0.075)*0.32)*uGlow*rip;
+    col+=vec3(0.28,0.86,1.0)*exp(-dStg*0.10)*0.48*uGlow*rip;
+  }
+  // Animated shoreline foam lapping right along the pier pilings & seawall
+  float foamNoise=t1.b*0.6+t2.b*0.4;
+  float shoreWave=smoothstep(1.65,0.0,abs(dPier-0.25-sin(uT*1.8+foamNoise*5.0)*0.22));
+  float foam=shoreWave*smoothstep(0.36,0.68,foamNoise+0.18)*0.72;
+  col=mix(col,mix(vec3(0.92,0.96,0.98),uHor,0.22),clamp(foam,0.0,0.78));
+  float fg=1.0-exp(-pow(d*uFogD,2.0));
+  gl_FragColor=vec4(mix(col,uFogCol,clamp(fg,0.0,1.0)),1.0);
+}`
+  }));
+  const water=new T3.Mesh(wGeo,waterMat);
   water.position.y=-1.15;
   scene.add(water);
-  HUB.water=water; HUB.waterPos=wPos; HUB.waterBase=wBase;
+  HUB.water=water; HUB.waterMat=waterMat; HUB.waterPos=null; HUB.waterBase=null;
 
-  // ZONE A: Main Marina Pier Deck (walkable)
+  // ZONE A/C/D/B: PBR Walkable Marina Pier Decks & Concrete Paddock Apron (receive real-time shadows + subtle damp sheen at night/evening!)
   const stonePier=['doh','olb','gyr'].includes(townCode);
-  const deckMat=hubTrack(new T3.MeshLambertMaterial({map:hubDeckTex(stonePier,4,7)}));
+  const deckRough=night||evening?(stonePier?.52:.48):(stonePier?.68:.62);
+  const deckEnv=night||evening?.48:.32;
+  const deckMat=hubStd({map:hubDeckTex(stonePier,4,7),roughness:deckRough,metalness:.04,envMapIntensity:deckEnv});
   const deck=new T3.Mesh(hubTrack(new T3.BoxGeometry(14.0,.42,21.6)),deckMat);
-  deck.position.set(0,-.21,1.0);
+  deck.position.set(0,-.21,1.0); deck.receiveShadow=true;
   scene.add(deck); HUB.walkMeshes.push(deck);
 
   // ZONE C: West Waterfront Bar & Lounge Deck
-  const westMat=hubTrack(new T3.MeshLambertMaterial({map:hubDeckTex(stonePier,2.5,5)}));
+  const westMat=hubStd({map:hubDeckTex(stonePier,2.5,5),roughness:deckRough,metalness:.04,envMapIntensity:deckEnv});
   const westDeck=new T3.Mesh(hubTrack(new T3.BoxGeometry(8.2,.42,16.4)),westMat);
-  westDeck.position.set(-10.8,-.21,-1.6);
+  westDeck.position.set(-10.8,-.21,-1.6); westDeck.receiveShadow=true;
   scene.add(westDeck); HUB.walkMeshes.push(westDeck);
 
   // ZONE D: East Sound Stage & Lookout Jetty
-  const eastMat=hubTrack(new T3.MeshLambertMaterial({map:hubDeckTex(stonePier,2.2,4)}));
+  const eastMat=hubStd({map:hubDeckTex(stonePier,2.2,4),roughness:deckRough,metalness:.04,envMapIntensity:deckEnv});
   const eastDeck=new T3.Mesh(hubTrack(new T3.BoxGeometry(7.2,.42,13.0)),eastMat);
-  eastDeck.position.set(10.2,-.21,-3.2);
+  eastDeck.position.set(10.2,-.21,-3.2); eastDeck.receiveShadow=true;
   scene.add(eastDeck); HUB.walkMeshes.push(eastDeck);
 
   // ZONE B: Walkable Concrete Paddock Apron with painted PIT 01 / PADDOCK / TOWN GATE markings
-  const apronMat=hubTrack(new T3.MeshLambertMaterial({map:hubApronTex(night,accentHex)}));
+  const apronMat=hubStd({map:hubApronTex(night,accentHex),roughness:night||evening?.64:.78,metalness:.03,envMapIntensity:.28});
   const apron=new T3.Mesh(hubTrack(new T3.BoxGeometry(30.4,.44,12.2)),apronMat);
-  apron.position.set(0,-.22,-15.5);
+  apron.position.set(0,-.22,-15.5); apron.receiveShadow=true;
   scene.add(apron); HUB.walkMeshes.push(apron);
 
   // Painted yellow paddock safety stripe separating apron & pier
@@ -1391,8 +1621,8 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   lineA.position.set(0,.012,-9.8); scene.add(lineA);
 
   // Perimeter curbs only along open water edges
-  const timberMat=hubTrack(new T3.MeshLambertMaterial({color:stonePier?'#6c7072':'#3b2b1e'}));
-  const curb=(w,d,cx,cz)=>{const m=new T3.Mesh(hubTrack(new T3.BoxGeometry(w,.16,d)),timberMat); m.position.set(cx,.08,cz); scene.add(m);};
+  const timberMat=hubStd({color:stonePier?'#6c7072':'#3b2b1e',roughness:.74,metalness:.04});
+  const curb=(w,d,cx,cz)=>{const m=new T3.Mesh(hubTrack(new T3.BoxGeometry(w,.16,d)),timberMat); m.position.set(cx,.08,cz); m.castShadow=true; m.receiveShadow=true; scene.add(m);};
   curb(.28,5.2,-6.86,9.2);
   curb(.28,8.4,6.86,7.5);
   curb(4.6,.28,-4.5,11.66);
@@ -1403,22 +1633,22 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   curb(7.2,.28,10.2,3.16);
 
   // South Launch Ramp / Practice Slip sloping into the bay
-  const ramp=new T3.Mesh(hubTrack(new T3.BoxGeometry(4.4,.18,3.2)),hubTrack(new T3.MeshLambertMaterial({color:'#4a5259'})));
-  ramp.position.set(0,-.48,12.9); ramp.rotation.x=.34; scene.add(ramp);
+  const ramp=new T3.Mesh(hubTrack(new T3.BoxGeometry(4.4,.18,3.2)),hubStd({color:'#4a5259',roughness:.58,metalness:.08}));
+  ramp.position.set(0,-.48,12.9); ramp.rotation.x=.34; ramp.receiveShadow=true; scene.add(ramp);
   hubAddSpot(scene,{kind:'launch',id:'launch',name:'Launch Slip · Practice Ride',x:0,z:10.3,r0:1.05,r1:1.25,rad:2.6,color:'#35d6e8',zone:'pier'});
 
   // Pilings & perimeter dock lanterns
-  const pileGeo=hubTrack(new T3.CylinderGeometry(.20,.23,2.5,8));
-  const capGeo=hubTrack(new T3.CylinderGeometry(.22,.22,.08,8));
+  const pileGeo=hubTrack(new T3.CylinderGeometry(.20,.23,2.5,10));
+  const capGeo=hubTrack(new T3.CylinderGeometry(.22,.22,.08,10));
   const lampMat=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0xffcb78:0xdce4e8}));
-  const capMat=hubTrack(new T3.MeshLambertMaterial({color:'#231a14'}));
-  const postMat=hubTrack(new T3.MeshLambertMaterial({color:'#262d34'}));
+  const capMat=hubStd({color:'#231a14',roughness:.45,metalness:.45});
+  const postMat=hubStd({color:'#262d34',roughness:.38,metalness:.65});
   const pileCoords=[
     [-14.9,-8.0],[-14.9,-2.0],[-14.9,4.0],[-14.9,6.6],[-10.8,6.6],[-7.0,11.4],
     [7.0,11.4],[7.0,6.6],[13.8,3.2],[13.8,-2.5],[13.8,-8.2]
   ];
   pileCoords.forEach(([px,pz],idx)=>{
-    const p=new T3.Mesh(pileGeo,timberMat); p.position.set(px,-.25,pz); scene.add(p);
+    const p=new T3.Mesh(pileGeo,timberMat); p.position.set(px,-.25,pz); p.castShadow=true; p.receiveShadow=true; scene.add(p);
     const cap=new T3.Mesh(capGeo,capMat); cap.position.set(px,1.02,pz); scene.add(cap);
     if(idx%2===0){
       const bulb=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.11,.11,.18,8)),lampMat);
@@ -1426,14 +1656,14 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
     }
   });
 
-  // Tall string-light poles & catenary warm festoon bulbs spanning the main pier (high arch clears Standings Board)
+  // Tall string-light poles & catenary warm festoon bulbs spanning the main pier
   const bulbGeo=hubTrack(new T3.SphereGeometry(.075,6,5));
   const wireMat=hubTrack(new T3.MeshBasicMaterial({color:0x1b2026}));
   const bulbMat=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0xffd37a:0xe8ecee}));
   for(const sz of [-3.5,3.6]){
     for(const sx of [-6.8,6.8]){
       const pole=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.055,.07,5.2,6)),postMat);
-      pole.position.set(sx,2.6,sz); scene.add(pole);
+      pole.position.set(sx,2.6,sz); pole.castShadow=true; scene.add(pole);
     }
     const pts=[];
     for(let s=0;s<=10;s++){
@@ -1446,23 +1676,40 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   }
 
   if(night||evening){
-    const pl1=new T3.PointLight(0xffb45c,night?1.45:.85,22,1.6); pl1.position.set(-4.5,3.3,-2.5); scene.add(pl1);
-    const pl2=new T3.PointLight(0xffb45c,night?1.45:.85,22,1.6); pl2.position.set(4.5,3.3,2.5); scene.add(pl2);
-    const pl3=new T3.PointLight(0x6fd4ff,night?.75:.35,18,1.6); pl3.position.set(0,3.2,-14.5); scene.add(pl3);
+    const pl1=new T3.PointLight(0xffb45c,night?1.65:.95,24,1.6); pl1.position.set(-4.5,3.3,-2.5); scene.add(pl1);
+    const pl2=new T3.PointLight(0xffb45c,night?1.65:.95,24,1.6); pl2.position.set(4.5,3.3,2.5); scene.add(pl2);
+    const pl3=new T3.PointLight(0x6fd4ff,night?.85:.42,20,1.6); pl3.position.set(0,3.2,-14.5); scene.add(pl3);
+
+    // Warm drifting lantern embers / coastal fireflies floating gently across the pier & bar deck
+    const ec=56, ep=new Float32Array(ec*3);
+    for(let i=0;i<ec;i++){
+      ep[i*3]=(hubHash('ex'+i)-.5)*28;
+      ep[i*3+1]=.4+hubHash('ey'+i)*3.8;
+      ep[i*3+2]=-14+hubHash('ez'+i)*24;
+    }
+    const eg=hubTrack(new T3.BufferGeometry());
+    const eAttr=new T3.BufferAttribute(ep,3);
+    eg.setAttribute('position',eAttr);
+    const ePts=new T3.Points(eg,hubTrack(new T3.PointsMaterial({
+      color:0xffcf78,size:night?.14:.11,transparent:true,opacity:night?.72:.45,
+      blending:T3.AdditiveBlending,depthWrite:false
+    })));
+    scene.add(ePts);
+    HUB.embers=ePts; HUB.emberPos=eAttr;
   }
 
   // Paddock entrance gantry arch + animated fluttering race feather flags
   const gantry=new T3.Group(); gantry.position.set(0,0,-9.3);
-  const gPoleM=hubTrack(new T3.MeshLambertMaterial({color:'#c5cfd6'}));
+  const gPoleM=hubStd({color:'#c5cfd6',roughness:.30,metalness:.75,envMapIntensity:.65});
   for(const gx of [-4.6,4.6]){
     const leg=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.11,.13,4.2,8)),gPoleM); leg.position.set(gx,2.1,0); gantry.add(leg);
   }
   const board=new T3.Mesh(
     hubTrack(new T3.BoxGeometry(9.6,1.15,.22)),
-    hubTrack(new T3.MeshLambertMaterial({map:hubBannerTex(HUB_TOWN_TITLE[townCode]||'PRO TOUR PADDOCK',accentHex,HUB.opts&&HUB.opts.placeName)}))
+    hubStd({map:hubBannerTex(HUB_TOWN_TITLE[townCode]||'PRO TOUR PADDOCK',accentHex,HUB.opts&&HUB.opts.placeName),roughness:.44,metalness:.08})
   );
   board.position.set(0,3.85,0); gantry.add(board);
-  scene.add(gantry);
+  scene.add(hubCast(gantry));
 
   // 4 fluttering race feather flags across the waterfront
   const flagCoords=[[-6.6,-9.4,accentHex,0],[6.6,-9.4,'#35d6e8',1.6],[-13.4,-9.4,'#ffd048',3.1],[12.8,-9.4,accentHex,4.5]];
@@ -1472,35 +1719,36 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
 
   // Two paddock canopy tents flanking the gantry
   const tentColors=[hubColor(accentHex,'#ff8a3d'),new T3.Color('#1f6fd1')];
-  const poleMat=hubTrack(new T3.MeshLambertMaterial({color:'#c8d2d8'}));
+  const poleMat=hubStd({color:'#c8d2d8',roughness:.30,metalness:.72});
   [-4.1,3.9].forEach((tx,i)=>{
     const tz=-7.0, tg=new T3.Group(); tg.position.set(tx,0,tz);
-    const roof=new T3.Mesh(hubTrack(new T3.ConeGeometry(2.7,.95,4)),hubTrack(new T3.MeshLambertMaterial({color:tentColors[i]})));
+    const roofM=hubStd({color:tentColors[i],roughness:.76,metalness:.04});
+    const roof=new T3.Mesh(hubTrack(new T3.ConeGeometry(2.7,.95,4)),roofM);
     roof.rotation.y=Math.PI/4; roof.position.y=3.15; tg.add(roof);
-    const valance=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.8,.28,3.8)),hubTrack(new T3.MeshLambertMaterial({color:tentColors[i]})));
+    const valance=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.8,.28,3.8)),roofM);
     valance.position.y=2.56; tg.add(valance);
     for(const lx of [-1.82,1.82]) for(const lz of [-1.82,1.82]){
       const leg=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.045,2.6,6)),poleMat);
       leg.position.set(lx,1.3,lz); tg.add(leg);
     }
-    scene.add(tg);
+    scene.add(hubCast(tg));
   });
 
   // ZONE A/B PROP: Interactive rolling red tool chest (Wrench Bench)
-  const redM=hubTrack(new T3.MeshLambertMaterial({color:'#c9362b'}));
-  const darkM=hubTrack(new T3.MeshLambertMaterial({color:'#1d232a'}));
-  const chest=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.1,.95,.55)),redM); chest.position.set(-4.6,.48,-7.8); scene.add(chest);
+  const redM=hubStd({color:'#c9362b',roughness:.34,metalness:.48,envMapIntensity:.55});
+  const darkM=hubStd({color:'#1d232a',roughness:.68,metalness:.14});
+  const chest=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.1,.95,.55)),redM); chest.position.set(-4.6,.48,-7.8); chest.castShadow=true; chest.receiveShadow=true; scene.add(chest);
   hubAddSpot(scene,{kind:'bench',id:'bench',name:'Wrench Bench · Tune & Repair',x:-4.6,z:-7.4,r0:.85,r1:1.02,rad:2.5,color:accentHex,zone:'pier'});
   for(let k=0;k<3;k++){
-    const jug=new T3.Mesh(hubTrack(new T3.BoxGeometry(.26,.42,.26)),k===1?hubTrack(new T3.MeshLambertMaterial({color:'#e8b828'})):redM);
-    jug.position.set(-3.4+k*.34,.21,-7.9); scene.add(jug);
+    const jug=new T3.Mesh(hubTrack(new T3.BoxGeometry(.26,.42,.26)),k===1?hubStd({color:'#e8b828',roughness:.44,metalness:.10}):redM);
+    jug.position.set(-3.4+k*.34,.21,-7.9); jug.castShadow=true; scene.add(jug);
   }
   const tireGeo=hubTrack(new T3.TorusGeometry(.32,.12,8,14));
-  for(let k=0;k<2;k++){const tr=new T3.Mesh(tireGeo,darkM); tr.rotation.x=Math.PI/2; tr.position.set(5.4,.12+k*.22,-6.8); scene.add(tr);}
-  const cooler=new T3.Mesh(hubTrack(new T3.BoxGeometry(.72,.44,.44)),hubTrack(new T3.MeshLambertMaterial({color:'#237cc2'})));
-  cooler.position.set(3.2,.22,-7.6); scene.add(cooler);
-  const lid=new T3.Mesh(hubTrack(new T3.BoxGeometry(.76,.08,.48)),hubTrack(new T3.MeshLambertMaterial({color:'#eef2f5'})));
-  lid.position.set(3.2,.46,-7.6); scene.add(lid);
+  for(let k=0;k<2;k++){const tr=new T3.Mesh(tireGeo,darkM); tr.rotation.x=Math.PI/2; tr.position.set(5.4,.12+k*.22,-6.8); tr.castShadow=true; scene.add(tr);}
+  const cooler=new T3.Mesh(hubTrack(new T3.BoxGeometry(.72,.44,.44)),hubStd({color:'#237cc2',roughness:.36,metalness:.08}));
+  cooler.position.set(3.2,.22,-7.6); cooler.castShadow=true; scene.add(cooler);
+  const lid=new T3.Mesh(hubTrack(new T3.BoxGeometry(.76,.08,.48)),hubStd({color:'#eef2f5',roughness:.36,metalness:.05}));
+  lid.position.set(3.2,.46,-7.6); lid.castShadow=true; scene.add(lid);
 
   // ZONE B: Standings & Race Schedule Display Board (back center of apron)
   const brdG=new T3.Group(); brdG.position.set(0,0,-19.2);
@@ -1509,10 +1757,10 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   }
   const brdFace=new T3.Mesh(
     hubTrack(new T3.BoxGeometry(3.8,1.9,.16)),
-    hubTrack(new T3.MeshLambertMaterial({map:hubBoardTex(HUB.opts&&HUB.opts.board,accentHex)}))
+    hubStd({map:hubBoardTex(HUB.opts&&HUB.opts.board,accentHex),roughness:.38,metalness:.08})
   );
   brdFace.position.set(0,1.75,0); brdG.add(brdFace);
-  scene.add(brdG);
+  scene.add(hubCast(brdG));
   hubAddSpot(scene,{kind:'board',id:'board',name:'Tour Standings & Schedule',x:0,z:-18.0,r0:.95,r1:1.15,rad:2.7,color:'#35d6e8',zone:'apron'});
 
   // ZONE B: Rival Display Ski on paddock apron (-9.5, -14.8) — now with real GLTF model!
@@ -1539,9 +1787,9 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   hubAddSpot(scene,{kind:'bar',id:'bar',name:isDry?'Waterfront Lounge · Work the Room':'Waterfront Bar · Work the Room',x:-10.0,z:-2.5,r0:.95,r1:1.12,rad:2.7,color:accentHex,zone:'bar'});
   const b1=hubBuildBistro(accentHex,night,evening,isDry); b1.position.set(-8.2,0,2.8); scene.add(b1);
   const b2=hubBuildBistro(accentHex,night,evening,isDry); b2.position.set(-10.6,0,3.6); scene.add(b2);
-  const umbPole=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.055,2.5,6)),gPoleM); umbPole.position.set(-12.6,1.25,4.6); scene.add(umbPole);
-  const umbTop=new T3.Mesh(hubTrack(new T3.ConeGeometry(1.75,.55,8)),hubTrack(new T3.MeshLambertMaterial({color:accentHex||'#ff8a3d'})));
-  umbTop.position.set(-12.6,2.45,4.6); scene.add(umbTop);
+  const umbPole=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.045,.055,2.5,6)),gPoleM); umbPole.position.set(-12.6,1.25,4.6); umbPole.castShadow=true; scene.add(umbPole);
+  const umbTop=new T3.Mesh(hubTrack(new T3.ConeGeometry(1.75,.55,8)),hubStd({color:accentHex||'#ff8a3d',roughness:.76}));
+  umbTop.position.set(-12.6,2.45,4.6); umbTop.castShadow=true; scene.add(umbTop);
   [[-14.2,-6.8],[-14.2,1.6],[-14.2,5.8]].forEach(([tx,tz],ti)=>{
     const tc=hubBuildTorch(night,evening,ti*2.1); tc.position.set(tx,0,tz); scene.add(tc);
   });
@@ -1552,20 +1800,20 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   scene.add(stage);
   hubAddSpot(scene,{kind:'mic',id:'mic',name:'Dockside Mic · Freestyle / Studio',x:10.1,z:-5.6,r0:.9,r1:1.08,rad:2.6,color:'#35d6e8',zone:'east'});
   const bleach=hubBuildBleachers(); bleach.position.set(11.9,0,-2.0); scene.add(bleach);
-  const bWood=hubTrack(new T3.MeshLambertMaterial({color:'#6e4c30'}));
-  const benchSeat=new T3.Mesh(hubTrack(new T3.BoxGeometry(.56,.10,2.2)),bWood); benchSeat.position.set(12.2,.48,1.2); scene.add(benchSeat);
+  const bWood=hubStd({color:'#6e4c30',roughness:.66,metalness:.04});
+  const benchSeat=new T3.Mesh(hubTrack(new T3.BoxGeometry(.56,.10,2.2)),bWood); benchSeat.position.set(12.2,.48,1.2); benchSeat.castShadow=true; benchSeat.receiveShadow=true; scene.add(benchSeat);
   for(const bz of [.4,2.0]){
-    const leg=new T3.Mesh(hubTrack(new T3.BoxGeometry(.44,.44,.12)),darkM); leg.position.set(12.2,.22,bz); scene.add(leg);
+    const leg=new T3.Mesh(hubTrack(new T3.BoxGeometry(.44,.44,.12)),darkM); leg.position.set(12.2,.22,bz); leg.castShadow=true; scene.add(leg);
   }
   hubAddSpot(scene,{kind:'lookout',id:'lookout',name:'Waterfront Overlook · Catch Breath',x:11.2,z:1.2,r0:.85,r1:1.02,rad:2.5,color:'#ff6fa3',zone:'east'});
 
   // Place-specific 3D venue prop accents so Pits, Bar/Club, and Beach/Water spots feel visually distinct
   const pk=String((HUB.opts&&HUB.opts.placeKind)||'').toLowerCase();
   if(/pits|shop|paddock|garage|hauler|work|yard|techbay/.test(pk)){
-    const drumM=hubTrack(new T3.MeshLambertMaterial({color:'#1f5ca8'}));
+    const drumM=hubStd({color:'#1f5ca8',roughness:.36,metalness:.55});
     const drumG=hubTrack(new T3.CylinderGeometry(.30,.30,.86,12));
     [[6.4,-12.2],[7.1,-12.4],[6.75,-11.7]].forEach(([dx,dz])=>{
-      const d=new T3.Mesh(drumG,drumM); d.position.set(dx,.43,dz); scene.add(d);
+      const d=new T3.Mesh(drumG,drumM); d.position.set(dx,.43,dz); d.castShadow=true; scene.add(d);
     });
     const lampM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0xfff1c4:0xdce8f0}));
     for(const lx of [-4.1,3.9]){
@@ -1585,9 +1833,9 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
   }else if(/water|beach|marina|dock|pier|harbor|harbour|lake|river|boat/.test(pk)){
     const umbCols=[hubColor(accentHex,'#35d6e8'),new T3.Color('#ff7a45')];
     [[-5.5,7.4],[5.5,7.4]].forEach(([ux,uz],ui)=>{
-      const p=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.04,.05,2.35,6)),gPoleM); p.position.set(ux,1.18,uz); scene.add(p);
-      const c=new T3.Mesh(hubTrack(new T3.ConeGeometry(1.45,.46,8)),hubTrack(new T3.MeshLambertMaterial({color:umbCols[ui]})));
-      c.position.set(ux,2.32,uz); scene.add(c);
+      const p=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.04,.05,2.35,6)),gPoleM); p.position.set(ux,1.18,uz); p.castShadow=true; scene.add(p);
+      const c=new T3.Mesh(hubTrack(new T3.ConeGeometry(1.45,.46,8)),hubStd({color:umbCols[ui],roughness:.76}));
+      c.position.set(ux,2.32,uz); c.castShadow=true; scene.add(c);
     });
   }
 
@@ -1614,6 +1862,22 @@ function hub3Set(on,opts){
   const pal=PAL3[HUB_PAL[town]||'daytona']||PAL3.daytona;
   const light=HUB.opts.light||'afternoon';
   const night=light==='night', evening=light==='evening', morning=light==='morning';
+
+  // Enable ACES Filmic Tone Mapping + Soft PCF Shadows while inside the 3D Marina (restored cleanly in hub3Dispose)
+  if(G.r){
+    HUB.prevRender={
+      tm:G.r.toneMapping,
+      exp:G.r.toneMappingExposure,
+      sh:G.r.shadowMap?G.r.shadowMap.enabled:false,
+      shType:G.r.shadowMap?G.r.shadowMap.type:T3.PCFShadowMap
+    };
+    G.r.toneMapping=T3.ACESFilmicToneMapping;
+    G.r.toneMappingExposure=night?1.18:evening?1.10:morning?1.06:1.02;
+    if(G.r.shadowMap){
+      G.r.shadowMap.enabled=true;
+      G.r.shadowMap.type=T3.PCFSoftShadowMap;
+    }
+  }
 
   const scene=new T3.Scene();
   const fogCol=night?0x0c1728:evening?0x7e4d46:hubColor(pal.hor);
@@ -1642,16 +1906,16 @@ function hub3Set(on,opts){
   scene.add(skiProxy); HUB.pickTargets.push(skiProxy);
   HUB.ski={group:skiG,x:4.1,z:3.4};
 
-  // Shared soft ground contact shadow disc (lives on actor.group so GLB rigs stay firmly grounded when fallback hides)
-  const shGeo=hubTrack(new T3.CircleGeometry(.42,18));
-  const shMat=hubTrack(new T3.MeshBasicMaterial({color:0x04070c,transparent:true,opacity:night?.34:.44,depthWrite:false}));
+  // Subtle ambient-occlusion contact disc directly under feet (complements real-time directional shadows)
+  const shGeo=hubTrack(new T3.CircleGeometry(.36,18));
+  const shMat=hubTrack(new T3.MeshBasicMaterial({color:0x04070c,transparent:true,opacity:night?.24:.26,depthWrite:false}));
   const addShadow=grp=>{const s=new T3.Mesh(shGeo,shMat); s.rotation.x=-Math.PI/2; s.position.y=.014; grp.add(s);};
 
   // Player avatar: chosen hero model (m1 cycles race/club/casual by time of day; f1/m2/f2 use their rigged pro model)
   const plGroup=new T3.Group(); plGroup.position.set(0,0,5.6);
   const plFb=hubBuildActor('player',HUB.opts.accent,true);
   plGroup.add(plFb); addShadow(plGroup); scene.add(plGroup);
-  HUB.pl={group:plGroup,fallback:plFb,x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,emote:0,mixer:null,acts:null,rigWrap:null,rigRoot:null,rigData:null,moveBlend:0,lookYaw:0,lookPitch:0,mode:'idle'};
+  HUB.pl={group:plGroup,fallback:plFb,color:HUB.opts.accent||'#35d6e8',x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,emote:0,mixer:null,acts:null,rigWrap:null,rigRoot:null,rigData:null,rigHandProps:null,moveBlend:0,lookYaw:0,lookPitch:0,mode:'idle'};
   const av=HUB.opts.me&&HUB.opts.me.avatar;
   const heroRig=av&&/^(f1|m2|f2)$/.test(av)?'hero-'+av:HUB.opts.raceDay?'hero-race':(night||evening)?'hero-club':'hero-casual';
   hubAttachRig(HUB.pl,heroRig,false);
@@ -1704,7 +1968,9 @@ function hub3Set(on,opts){
     const patrol=Array.isArray(sp.patrol)?sp.patrol.map(pt=>[pt[0],pt[1]]):null;
     const npc={
       id:p.id,name:p.name,role:p.role||'',color:p.color||HUB.opts.accent||'#ff8a3d',
-      mark:p.mark||'',rom:!!p.rom,canDate:!!p.canDate,hasBeat:!!p.hasBeat,racer:!!p.racer,canChat:!!p.canChat,canFollow:!!p.canFollow,
+      mark:p.mark||'',rom:!!p.rom,canDate:!!p.canDate,hasBeat:!!p.hasBeat,racer:!!p.racer,
+      isClaim:!!p.isClaim,isRival:!!p.isRival,
+      canChat:!!p.canChat,canFollow:!!p.canFollow,
       prefTag,
       greetLine:p.greet||'',flirtLine:p.flirt||'',
       banterLines:Array.isArray(p.banter)?p.banter:[],
@@ -1716,8 +1982,9 @@ function hub3Set(on,opts){
       actTimer:5.5+hubHash('at'+p.id)*9.5,route:[],fxT:1.5+hubHash('fx'+p.id)*2.0,
       approaching:false,approachT:0,
       bob:i*1.3,greet:0,wasNear:false,
+      dramaT:0,dramaCd:0,
       sayTxt:'',sayT:0,sayCd:0,
-      mixer:null,acts:null,mode:'idle'
+      mixer:null,acts:null,rigWrap:null,rigRoot:null,rigData:null,rigHandProps:null,mode:'idle'
     };
     const entry=HUB_RIGS[p.id];
     const pGen=p.gender||(p.g==='she'?'w':p.g==='he'?'m':'');
@@ -1737,8 +2004,21 @@ function hub3Dispose(){
   HUB.on=false; HUB.near=null; HUB.nearPair=null; HUB.drag=null; HUB.auto=null;
   HUB.followId=null; HUB.focusId=null; HUB.coop=null; HUB.zone=''; HUB.banterPending=null; HUB.radarRect=null;
   HUB.planIds=new Set();
+  if(G.r&&HUB.prevRender){
+    G.r.toneMapping=HUB.prevRender.tm;
+    G.r.toneMappingExposure=HUB.prevRender.exp;
+    if(G.r.shadowMap){
+      G.r.shadowMap.enabled=HUB.prevRender.sh;
+      G.r.shadowMap.type=HUB.prevRender.shType;
+    }
+    HUB.prevRender=null;
+  }
   const disposeActor=a=>{
     if(!a) return;
+    if(a.rigHandProps&&a.rigHandProps.group&&a.rigHandProps.group.parent){
+      a.rigHandProps.group.parent.remove(a.rigHandProps.group);
+    }
+    a.rigHandProps=null;
     if(a.mixer){
       try{a.mixer.stopAllAction();}catch(e){}
       try{if(a.rigRoot) a.mixer.uncacheRoot(a.rigRoot);}catch(e){}
@@ -1755,9 +2035,10 @@ function hub3Dispose(){
   for(const t of HUB.textures) try{if(t&&t.dispose) t.dispose();}catch(e){}
   HUB.disposables=[]; HUB.textures=[]; HUB.npcs=[]; HUB.spots=[];
   HUB.boats=[]; HUB.mooredSkis=[]; HUB.baySki=null; HUB.buoys=[]; HUB.birds=[]; HUB.palms=[]; HUB.flags=[]; HUB.torches=[];
+  HUB.eqBars=[]; HUB.embers=null; HUB.emberPos=null; HUB.sunLight=null;
   HUB.walkMeshes=[]; HUB.pickTargets=[]; HUB.floats=[];
   HUB.pl=null; HUB.ski=null; HUB.skiRing=null; HUB.autoMark=null;
-  HUB.water=null; HUB.waterPos=null; HUB.waterBase=null; HUB.scene=null; HUB.cam=null;
+  HUB.water=null; HUB.waterPos=null; HUB.waterBase=null; HUB.waterMat=null; HUB.skyMat=null; HUB.scene=null; HUB.cam=null;
 }
 
 function hub3Key(e,down){
@@ -1949,7 +2230,7 @@ function hub3Tap(clientX,clientY){
   return false;
 }
 
-// Trigger an in-world 3D character reaction (wave/nod, floating speech bubble, floating +Bond / ♥ badge)
+// Trigger an in-world 3D character reaction (wave/nod, speech bubble, +Bond badge & tactile shoulder particle burst)
 function hub3Emote(id,kind,line,badge){
   if(!HUB.on) return false;
   hubAudSfx(kind||'wave');
@@ -1958,8 +2239,18 @@ function hub3Emote(id,kind,line,badge){
   if(!n) return false;
   n.greet=1.7;
   if(line){n.sayTxt=String(line).slice(0,115); n.sayT=5.4; n.sayCd=7.0;}
+  const col=kind==='flirt'?'#ff6fa3':kind==='grudge'||kind==='tune'?'#35d6e8':kind==='follow'?'#ffd058':'#ffe066';
   if(badge){
-    HUB.floats.push({x:n.x,y:2.35,z:n.z,text:badge,col:kind==='flirt'?'#ff6fa3':kind==='grudge'||kind==='tune'?'#35d6e8':kind==='follow'?'#ffd058':'#ffe066',t:2.6,max:2.6});
+    HUB.floats.push({x:n.x,y:2.35,z:n.z,text:badge,col,t:2.6,max:2.6});
+  }
+  const sym=kind==='flirt'?'♥':kind==='mic'||kind==='stage'?'♪':'✦';
+  for(let k=0;k<3;k++){
+    HUB.floats.push({
+      x:n.x+(Math.random()-.5)*.75,
+      y:1.65+Math.random()*.45,
+      z:n.z+(Math.random()-.5)*.75,
+      text:sym,col,t:1.15+k*.2,max:1.55
+    });
   }
   return true;
 }
@@ -1992,10 +2283,22 @@ function hubMulBone(b,rx,ry,rz){
   _hubQ.setFromEuler(_hubE);
   b.quaternion.multiply(_hubQ);
 }
+function hubSyncHandProps(hp,showProp){
+  if(!hp) return;
+  hp.drink.visible=showProp==='bar';
+  hp.wrench.visible=showProp==='wrench';
+  hp.mic.visible=showProp==='stage';
+}
 
 function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState,spd,lookTargetYaw){
   const st=actState||'';
   const curSpd=typeof spd==='number'?spd:(running?4.8:moving?2.2:0);
+  const drama=(actor.dramaT||0)>0;
+  const propKind=(!moving&&greeting<=0&&!talking&&!drama&&(st==='bar'||st==='wrench'||st==='stage'))?st:'';
+  hubSyncHandProps(actor.rigHandProps,propKind);
+  if(actor.fallback&&actor.fallback.userData&&actor.fallback.userData.limbs){
+    hubSyncHandProps(actor.fallback.userData.limbs.handProps,propKind);
+  }
   if(actor.mixer&&actor.acts){
     const a=actor.acts;
     const wantDance=!moving&&(actor.preferDance||st==='stage')&&!!a.dance;
@@ -2063,25 +2366,35 @@ function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState,spd,lo
           hubMulBone(B.spine,breath*.016,-sway*.018,-sway*.012);
           hubMulBone(B.spine1,breath*.022,0,0);
           hubMulBone(B.spine2,Math.sin(ph-.4)*.020*idleW,0,0);
-          if(st==='wrench'){
+          if(drama){
+            // Live tense head-shake & crossed-posture reaction during love-triangle drama!
+            hubMulBone(B.spine2,-.05*idleW,0,0);
+            hubMulBone(B.head,.04*idleW,Math.sin(HUB.clock*8.5)*.22*idleW,0);
+            hubMulBone(B.foreR,-.22*idleW,0,0);
+          }else if(st==='wrench'){
             const wr=Math.sin(HUB.clock*6.5+ph)*idleW;
             hubMulBone(B.spine,.20*idleW,0,0);
             hubMulBone(B.head,.14*idleW,Math.sin(HUB.clock*1.4+ph)*.10*idleW,0);
-            hubMulBone(B.foreR,wr*.18,0,0);
+            hubMulBone(B.foreR,-.32*idleW+wr*.22,0,0);
           }else if(st==='stage'){
             const bt=HUB.clock*5.4+ph;
             hubMulBone(B.spine2,Math.sin(bt)*.055*idleW,Math.cos(bt*.5)*.05*idleW,0);
             hubMulBone(B.head,Math.sin(bt*2)*.075*idleW,Math.sin(bt*.5)*.09*idleW,0);
+            hubMulBone(B.foreR,-.36*idleW+Math.sin(bt)*.10*idleW,0,0);
+          }else if(st==='bar'){
+            const sip=Math.sin(HUB.clock*.95+ph)>.45?1:0;
+            hubMulBone(B.foreR,(-.28-sip*.24)*idleW,0,0);
+            hubMulBone(B.head,(-sip*.06+Math.sin(HUB.clock*.9+ph)*.035)*idleW,Math.sin(HUB.clock*.6+ph)*.18*idleW,0);
           }else if(greeting>0){
             const gw=Math.sin(greeting*Math.PI)*idleW;
             hubMulBone(B.spine2,.04*gw,0,0);
             hubMulBone(B.head,.08*gw,0,0);
-            hubMulBone(B.foreR,-.28*gw,0,.18*Math.sin(HUB.clock*10)*gw);
+            hubMulBone(B.foreR,-.34*gw,0,.20*Math.sin(HUB.clock*10)*gw);
           }else if(talking){
             hubMulBone(B.spine2,Math.sin(HUB.clock*2.2+ph)*.025*idleW,Math.sin(HUB.clock*1.3+ph)*.04*idleW,0);
             hubMulBone(B.head,Math.sin(HUB.clock*2.8+ph)*.06*idleW,Math.sin(HUB.clock*1.5+ph)*.07*idleW,0);
-            hubMulBone(B.foreR,-.14*idleW+Math.sin(HUB.clock*3.4+ph)*.10*idleW,0,0);
-          }else if(st==='bar'||st==='lookout'||st==='board'){
+            hubMulBone(B.foreR,-.16*idleW+Math.sin(HUB.clock*3.4+ph)*.12*idleW,0,0);
+          }else if(st==='lookout'||st==='board'){
             hubMulBone(B.head,Math.sin(HUB.clock*.9+ph)*.035*idleW,Math.sin(HUB.clock*.6+ph)*.18*idleW,0);
           }else{
             hubMulBone(B.head,Math.sin(ph*.7)*.025*idleW,Math.sin(ph*.42)*.14*idleW,0);
@@ -2099,74 +2412,96 @@ function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState,spd,lo
   }
   if(actor.fallback&&actor.fallback.visible&&actor.fallback.userData.limbs){
     const L=actor.fallback.userData.limbs;
+    const damp=1-Math.exp(-7.5*dt);
+    const setFore=(lX,rX)=>{
+      if(L.foreL) L.foreL.rotation.x+=(lX-L.foreL.rotation.x)*damp;
+      if(L.foreR) L.foreR.rotation.x+=(rX-L.foreR.rotation.x)*damp;
+    };
     if(moving){
       actor.bob+=dt*(running?11:7.5);
       const sw=Math.sin(actor.bob)*(running?.65:.42);
       L.legL.rotation.x=sw; L.legR.rotation.x=-sw;
       L.armL.rotation.x=-sw*.85; L.armR.rotation.x=sw*.85;
       L.armL.rotation.z*=.85; L.armR.rotation.z*=.85; L.head.rotation.y*=.85; L.head.rotation.x*=.85;
+      setFore(running?-.72:-.24,running?-.72:-.24);
       actor.fallback.position.y=Math.abs(Math.sin(actor.bob))*.05;
     }else{
       actor.bob+=dt*2.0;
       L.legL.rotation.x*=.85; L.legR.rotation.x*=.85;
-      const damp=1-Math.exp(-7*dt);
-      if(greeting>0){
-        L.armR.rotation.x+=(-2.45-L.armR.rotation.x)*(1-Math.exp(-10*dt));
-        L.armR.rotation.z=Math.sin(HUB.clock*10)*.22-.22;
+      if(drama){
+        L.armL.rotation.x+=(-0.45-L.armL.rotation.x)*damp;
+        L.armR.rotation.x+=(-0.45-L.armR.rotation.x)*damp;
+        L.armL.rotation.z+=(-0.22-L.armL.rotation.z)*damp;
+        L.armR.rotation.z+=(0.22-L.armR.rotation.z)*damp;
+        setFore(-.85,-.85);
+        L.head.rotation.y=Math.sin(HUB.clock*8.5)*.32;
+        L.head.rotation.x=.06;
+        actor.fallback.position.y=0;
+      }else if(greeting>0){
+        L.armR.rotation.x+=(-2.25-L.armR.rotation.x)*(1-Math.exp(-10*dt));
+        L.armR.rotation.z=Math.sin(HUB.clock*10)*.24-.20;
         L.armL.rotation.x*=.85; L.armL.rotation.z*=.85;
+        setFore(-.15,-.55);
         L.head.rotation.x=Math.sin(HUB.clock*5)*.08;
         L.head.rotation.y*=.85;
         actor.fallback.position.y=0;
       }else if(st==='wrench'){
         const wr=Math.sin(HUB.clock*7.2+actor.bob);
-        L.armR.rotation.x+=(-1.15+wr*.38-L.armR.rotation.x)*damp;
-        L.armR.rotation.z+=(-0.18-L.armR.rotation.z)*damp;
-        L.armL.rotation.x+=(-0.82-wr*.14-L.armL.rotation.x)*damp;
+        L.armR.rotation.x+=(-0.82+wr*.28-L.armR.rotation.x)*damp;
+        L.armR.rotation.z+=(-0.16-L.armR.rotation.z)*damp;
+        L.armL.rotation.x+=(-0.62-wr*.14-L.armL.rotation.x)*damp;
         L.armL.rotation.z+=(0.15-L.armL.rotation.z)*damp;
+        setFore(-.65,-.75+wr*.25);
         L.head.rotation.x+=(0.24-L.head.rotation.x)*damp;
         L.head.rotation.y=Math.sin(HUB.clock*1.5+actor.bob)*.14;
         actor.fallback.position.y=-.03+Math.abs(wr)*.015;
       }else if(st==='stage'){
         const bt=HUB.clock*5.8+actor.bob;
-        L.armL.rotation.x+=(-0.78+Math.sin(bt)*.30-L.armL.rotation.x)*damp;
-        L.armR.rotation.x+=(-0.86+Math.cos(bt)*.32-L.armR.rotation.x)*damp;
-        L.armL.rotation.z+=(0.22-L.armL.rotation.z)*damp;
-        L.armR.rotation.z+=(-0.22-L.armR.rotation.z)*damp;
+        L.armL.rotation.x+=(-0.55+Math.sin(bt)*.24-L.armL.rotation.x)*damp;
+        L.armR.rotation.x+=(-0.68+Math.cos(bt)*.18-L.armR.rotation.x)*damp;
+        L.armL.rotation.z+=(0.20-L.armL.rotation.z)*damp;
+        L.armR.rotation.z+=(-0.18-L.armR.rotation.z)*damp;
+        setFore(-.62,-1.18+Math.sin(bt)*.12);
         L.head.rotation.x=Math.sin(bt*2)*.14;
         L.head.rotation.y=Math.sin(bt*.5)*.18;
         actor.fallback.position.y=Math.abs(Math.sin(bt))*.04;
       }else if(st==='bar'){
         const sip=Math.sin(HUB.clock*.95+actor.bob)>.35;
-        const wantR=sip?-1.55:-0.48+Math.sin(HUB.clock*2.2+actor.bob)*.14;
+        const wantR=sip?-1.05:-0.42+Math.sin(HUB.clock*2.2+actor.bob)*.10;
         L.armR.rotation.x+=(wantR-L.armR.rotation.x)*damp;
         L.armR.rotation.z+=(-0.12-L.armR.rotation.z)*damp;
-        L.armL.rotation.x+=(-0.28-L.armL.rotation.x)*damp;
+        L.armL.rotation.x+=(-0.22-L.armL.rotation.x)*damp;
         L.armL.rotation.z*=.85;
+        setFore(-.22,sip?-1.25:-.92);
         L.head.rotation.x=sip?-.10:Math.sin(HUB.clock*1.8+actor.bob)*.06;
         L.head.rotation.y=Math.sin(HUB.clock*1.1+actor.bob)*.22;
         actor.fallback.position.y=0;
       }else if(st==='board'){
-        L.armR.rotation.x+=(-1.20+Math.sin(HUB.clock*1.4+actor.bob)*.16-L.armR.rotation.x)*damp;
+        L.armR.rotation.x+=(-0.95+Math.sin(HUB.clock*1.4+actor.bob)*.14-L.armR.rotation.x)*damp;
         L.armR.rotation.z*=.85; L.armL.rotation.x*=.85; L.armL.rotation.z*=.85;
+        setFore(-.15,-.48);
         L.head.rotation.x+=(-0.12-L.head.rotation.x)*damp;
         L.head.rotation.y=Math.sin(HUB.clock*.9+actor.bob)*.28;
         actor.fallback.position.y=0;
       }else if(st==='lookout'){
-        L.armL.rotation.x+=(-0.28-L.armL.rotation.x)*damp;
-        L.armR.rotation.x+=(-0.28-L.armR.rotation.x)*damp;
+        L.armL.rotation.x+=(-0.22-L.armL.rotation.x)*damp;
+        L.armR.rotation.x+=(-0.22-L.armR.rotation.x)*damp;
         L.armL.rotation.z*=.85; L.armR.rotation.z*=.85;
+        setFore(-.28,-.28);
         L.head.rotation.x=Math.sin(HUB.clock*.8+actor.bob)*.04;
         L.head.rotation.y=Math.sin(HUB.clock*.62+actor.bob)*.36;
         actor.fallback.position.y=0;
       }else if(talking){
-        L.armR.rotation.x+=(-0.62+Math.sin(HUB.clock*3.6+actor.bob)*.24-L.armR.rotation.x)*damp;
-        L.armL.rotation.x+=(-0.32+Math.cos(HUB.clock*2.8+actor.bob)*.14-L.armL.rotation.x)*damp;
+        L.armR.rotation.x+=(-0.48+Math.sin(HUB.clock*3.6+actor.bob)*.22-L.armR.rotation.x)*damp;
+        L.armL.rotation.x+=(-0.28+Math.cos(HUB.clock*2.8+actor.bob)*.14-L.armL.rotation.x)*damp;
         L.armR.rotation.z*=.85; L.armL.rotation.z*=.85;
+        setFore(-.48,-.72+Math.sin(HUB.clock*3.6+actor.bob)*.16);
         L.head.rotation.x=Math.sin(HUB.clock*2.4+actor.bob)*.08;
         L.head.rotation.y=Math.sin(HUB.clock*1.5+actor.bob)*.16;
         actor.fallback.position.y=0;
       }else{
         L.armL.rotation.x*=.85; L.armR.rotation.x*=.85; L.armL.rotation.z*=.85; L.armR.rotation.z*=.85;
+        setFore(-.14,-.14);
         L.head.rotation.x*=.85;
         L.head.rotation.y=Math.sin(actor.bob*.45)*.22;
         actor.fallback.position.y=0;
@@ -2399,9 +2734,10 @@ function hub3Frame(dt){
     }
   }
 
-  // Update ALL NPCs: Co-Op Partner, Walk-With-Me Companion, Proactive Approach, or Autonomous Dockside Routine
+  // Update ALL NPCs: Co-Op Partner, Walk-With-Me Companion, Proactive Approach, Emergent Drama, or Autonomous Dockside Routine
   let best=null, bestD=3.1;
   let nearPair=null;
+  const followNpc=HUB.followId?HUB.npcs.find(o=>o.id===HUB.followId):null;
   for(let i=0;i<HUB.npcs.length;i++){
     const n=HUB.npcs[i];
     const isFollower=n.id===HUB.followId;
@@ -2410,12 +2746,39 @@ function hub3Frame(dt){
     const close=d<4.2;
     if(n.sayT>0) n.sayT=Math.max(0,n.sayT-dt);
     if(n.sayCd>0) n.sayCd=Math.max(0,n.sayCd-dt);
-    if(close&&!n.wasNear&&!isFollower&&!isCoop&&!n.approaching){
+    if(n.dramaT>0) n.dramaT=Math.max(0,n.dramaT-dt);
+    if(n.dramaCd>0) n.dramaCd=Math.max(0,n.dramaCd-dt);
+
+    // Live Emergent Love-Triangle Drama: walking past a romantic claim with ANOTHER romanceable partner!
+    if(!isFollower&&!isCoop&&!HUB.focusId&&n.isClaim&&followNpc&&followNpc.id!==n.id&&followNpc.rom&&d<5.8&&n.dramaCd<=0){
+      n.dramaT=3.4;
+      n.dramaCd=38.0;
+      const dramaLines=[
+        `"Really? Walking right past me with ${followNpc.name}?"`,
+        `"Didn't realize you already had company on this dock."`,
+        `"Bold move bringing ${followNpc.name} right through my corner."`
+      ];
+      n.sayTxt=dramaLines[Math.floor(hubHash('dr'+n.id+Math.floor(HUB.clock))*dramaLines.length)];
+      n.sayT=5.4; n.sayCd=14.0;
+      HUB.floats.push({x:n.x,y:2.42,z:n.z,text:'⚡ CAUGHT',col:'#ff4d5a',t:2.6,max:2.6});
+      hubAudSfx('grudge');
+      if(HUB.opts&&HUB.opts.onDrama) try{HUB.opts.onDrama(n.id,followNpc.id);}catch(e){}
+    }else if(close&&!n.wasNear&&!isFollower&&!isCoop&&!n.approaching){
       n.greet=1.35;
-      if(n.greetLine&&n.sayCd<=0){
-        n.sayTxt=n.greetLine.slice(0,95);
-        n.sayT=4.4;
-        n.sayCd=15.0;
+      if(n.sayCd<=0){
+        if((n.racer||n.isRival)&&Math.random()<.45){
+          const taunts=[
+            `"Keep talking on the planks — see you at buoy one."`,
+            `"Nice setup. Still looks half a boat length slow."`,
+            `"Hope that pump's dialed — water's mean out past the slip."`
+          ];
+          n.sayTxt=taunts[Math.floor(Math.random()*taunts.length)];
+          n.sayT=4.6; n.sayCd=16.0;
+        }else if(n.greetLine){
+          n.sayTxt=n.greetLine.slice(0,95);
+          n.sayT=4.4;
+          n.sayCd=15.0;
+        }
       }
     }
     n.wasNear=close;
@@ -2442,17 +2805,18 @@ function hub3Frame(dt){
         n.yaw+=angDiff(targetYaw,n.yaw)*(1-Math.exp(-8*dt));
       }
     }else if(isFollower&&HUB.focusId!==n.id){
-      const goalX=pl.x-Math.sin(pl.yaw)*1.35+Math.cos(pl.yaw)*1.05;
-      const goalZ=pl.z-Math.cos(pl.yaw)*1.35-Math.sin(pl.yaw)*1.05;
+      // Side-by-side companion choreography: stays just off your right shoulder while walking or pausing
+      const goalX=pl.x-Math.sin(pl.yaw)*1.05+Math.cos(pl.yaw)*1.12;
+      const goalZ=pl.z-Math.cos(pl.yaw)*1.05-Math.sin(pl.yaw)*1.12;
       const fdx=goalX-n.x, fdz=goalZ-n.z, fd=Math.hypot(fdx,fdz);
-      if(fd>.85){
-        npcRunning=fd>3.4||running;
-        const fSpd=npcRunning?5.4:3.2;
+      if(fd>.78){
+        npcRunning=fd>3.2||running;
+        const fSpd=npcRunning?5.5:3.3;
         const [nx,nz]=hubMoveClamped(n.x,n.z,n.x+(fdx/fd)*fSpd*dt,n.z+(fdz/fd)*fSpd*dt,n.id);
         if(Math.hypot(nx-n.x,nz-n.z)>.005){
           n.x=nx; n.z=nz; n.group.position.set(n.x,0,n.z);
           const wy=Math.atan2(fdx,fdz);
-          n.yaw+=angDiff(wy,n.yaw)*(1-Math.exp(-9*dt));
+          n.yaw+=angDiff(wy,n.yaw)*(1-Math.exp(-9.5*dt));
           npcMoving=true;
         }
       }
@@ -2583,8 +2947,15 @@ function hub3Frame(dt){
     if(n.ring){
       const nearMe=d<3.1||HUB.focusId===n.id||isCoop;
       const hasP=HUB.planIds.has(n.id);
-      n.ring.material.opacity=isFollower||hasP?.68:nearMe?.58+.18*Math.sin(HUB.clock*4.5):.18;
-      n.ring.scale.setScalar(nearMe||hasP?1.08+.05*Math.sin(HUB.clock*4.5):1);
+      if(n.dramaT>0){
+        n.ring.material.color.set('#ff3b4e');
+        n.ring.material.opacity=.72+.22*Math.sin(HUB.clock*12);
+        n.ring.scale.setScalar(1.16+.08*Math.sin(HUB.clock*12));
+      }else{
+        n.ring.material.color.set(hasP?'#ffd058':n.racer?'#ff5a36':n.canDate?'#ff6fa3':n.color);
+        n.ring.material.opacity=isFollower||hasP?.68:nearMe?.58+.18*Math.sin(HUB.clock*4.5):.18;
+        n.ring.scale.setScalar(nearMe||hasP?1.08+.05*Math.sin(HUB.clock*4.5):1);
+      }
     }
   }
 
@@ -2632,15 +3003,24 @@ function hub3Frame(dt){
     if(f.t<=0) HUB.floats.splice(i,1);
   }
 
-  // Living waterfront animations: water waves, moored boats/skis, live bay practice ski, flags, torches, palms, birds
+  // Living waterfront animations: GLSL ocean & clouds, stage EQ, lantern embers, boats, skis, flags, torches, palms, birds
   const t=HUB.clock;
-  if(HUB.waterPos){
-    const p=HUB.waterPos, wt=t*1.4;
-    for(let i=0;i<p.count;i++){
-      const x=p.getX(i), z=p.getZ(i);
-      p.setY(i,Math.sin(x*.18+wt)*.14+Math.cos(z*.15-wt*.85)*.11);
+  if(HUB.waterMat&&HUB.waterMat.uniforms) HUB.waterMat.uniforms.uT.value=t;
+  if(HUB.skyMat&&HUB.skyMat.uniforms) HUB.skyMat.uniforms.uT.value=t;
+  for(const eq of HUB.eqBars){
+    const pulse=.35+Math.abs(Math.sin(t*5.6+eq.phase))*.95+Math.abs(Math.cos(t*11.2+eq.phase*1.7))*.45;
+    eq.mesh.scale.y=pulse;
+  }
+  if(HUB.emberPos){
+    const ep=HUB.emberPos;
+    for(let i=0;i<ep.count;i++){
+      let ex=ep.getX(i)+Math.sin(t*.7+i*1.3)*dt*.16;
+      let ey=ep.getY(i)+dt*(.14+(i%5)*.03);
+      let ez=ep.getZ(i)+Math.cos(t*.55+i*.9)*dt*.12;
+      if(ey>4.4){ey=.35; ex=(hubHash('rx'+i+Math.floor(t))-.5)*26;}
+      ep.setXYZ(i,ex,ey,ez);
     }
-    p.needsUpdate=true;
+    ep.needsUpdate=true;
   }
   for(const b of HUB.boats){
     const ph=t*1.3+b.phase;
@@ -2697,20 +3077,21 @@ function hub3Frame(dt){
     bd.wL.rotation.z=flap; bd.wR.rotation.z=-flap;
   }
 
-  // Smooth third-person camera (or cinematic two-shot for Co-Op Activities & In-World 3D Dialogue!)
+  // Smooth third-person camera (or cinematic two-shot with subtle handheld breathing for Co-Op & In-World 3D Dialogue!)
   const k=1-Math.exp(-7.2*dt);
   const coopNpc=HUB.coop?HUB.npcs.find(o=>o.id===HUB.coop.npcId):null;
   const focusNpc=!coopNpc&&HUB.focusId?HUB.npcs.find(o=>o.id===HUB.focusId):null;
   if(coopNpc&&HUB.coop.phase==='play'){
     const midX=(pl.x+coopNpc.x)*.5, midZ=(pl.z+coopNpc.z)*.5;
-    const ang=HUB.coop.act==='lookout'||HUB.coop.act==='mic'?-2.35:HUB.coop.act==='bar'?0.38:-0.85;
-    HUB.v2.set(midX+Math.cos(ang)*3.5,2.05,midZ+Math.sin(ang)*3.5);
+    const ang=(HUB.coop.act==='lookout'||HUB.coop.act==='mic'?-2.35:HUB.coop.act==='bar'?0.38:-0.85)+Math.sin(t*.42)*.06;
+    HUB.v2.set(midX+Math.cos(ang)*3.5,2.05+Math.sin(t*.85)*.035,midZ+Math.sin(ang)*3.5);
     HUB.v3.set(midX,HUB.coop.lookY||1.45,midZ);
   }else if(focusNpc){
     const midX=(pl.x+focusNpc.x)*.5, midZ=(pl.z+focusNpc.z)*.5;
     const dx=focusNpc.x-pl.x, dz=focusNpc.z-pl.z, dl=Math.max(.5,Math.hypot(dx,dz));
     const rx=-dz/dl, rz=dx/dl;
-    HUB.v2.set(pl.x-dx/dl*2.3+rx*1.45,1.88,pl.z-dz/dl*2.3+rz*1.45);
+    const sway=Math.sin(t*.68)*.045;
+    HUB.v2.set(pl.x-dx/dl*2.3+rx*(1.45+sway),1.88+Math.sin(t*.92)*.028,pl.z-dz/dl*2.3+rz*(1.45+sway));
     HUB.v3.set(midX,1.46,midZ);
   }else{
     const dist=HUB.camDist;

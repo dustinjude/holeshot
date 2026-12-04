@@ -8678,6 +8678,7 @@ function walk3Open(keepComp){
   const accent=getComputedStyle(host).getPropertyValue("--accent").trim()||"#ff8a3d";
   const isDry=S.c==="doh";
   const zoneMap=["Main Pier","Main Pier",isDry?"Lounge Deck":"Bar Deck",isDry?"Lounge Deck":"Bar Deck","Paddock","East Stage","Main Pier","Paddock","Paddock","East Stage"];
+  const claimSet=new Set(typeof claimsK==="function"?claimsK():[]);
   const people=here.map((k,idx)=>{
     const q=P[k]||{}, p=S.pp&&S.pp[k];
     const hasChat=typeof chatsFor==="function"&&chatsFor(k).length>0;
@@ -8685,6 +8686,8 @@ function walk3Open(keepComp){
     const canDate=typeof wRelDateOk==="function"&&wRelDateOk(k);
     const heart=rom&&p&&(p.st>=2||(p.sp||0)>=25);
     const racer=typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
+    const isClaim=rom&&(claimSet.has(k)||(p&&p.st>=3));
+    const isRival=!!(racer||q.ri!=null||(p&&p.grudge));
     const canChat=!!(HOOK&&HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(k)>0));
     const canFollow=typeof stage==="function"?stage(k)>=0:true;
     const mark=racer?"⚡":canDate?"♥":hasChat?"!":heart?"♥":q.ri!=null?"⚡":"";
@@ -8702,6 +8705,8 @@ function walk3Open(keepComp){
       canDate,
       hasBeat:hasChat,
       racer,
+      isClaim,
+      isRival,
       canChat,
       canFollow,
       greet,
@@ -8747,6 +8752,13 @@ function walk3Open(keepComp){
     onRadarTap:()=>walk3DirToggle(),
     onFocusEnd:()=>walk3DlgClose(),
     onInvite:(id,act,line)=>walk3OnInvite(id,act,line),
+    onDrama:(id,compId)=>{
+      if(P&&P[id]&&P[compId]){
+        const p=pp(id);
+        p.mood="cold";
+        log(`${P[id].n} clocked you walking the dock with ${P[compId].n}.`);
+      }
+    },
     onActivityReady:(id,act)=>walk3ActivityReady(id,act),
     onTalk:id=>{walk3Close(true); did1(()=>talkTo(id));},
     onQuick:(id,act)=>walk3Quick(id,act),
