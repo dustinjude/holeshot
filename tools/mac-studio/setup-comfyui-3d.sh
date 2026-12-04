@@ -24,14 +24,19 @@ if [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
   exit 1
 fi
 
-# 1. Verify Xcode Command Line Tools + Metal compiler (required for native M5 Metal kernels)
-if ! xcrun --find metal >/dev/null 2>&1; then
-  echo "Metal toolchain not found. Triggering Xcode Command Line Tools install..."
+# 1. Verify Xcode Command Line Tools (non-fatal note if offline xcrun metal compiler isn't present yet)
+if ! xcode-select -p >/dev/null 2>&1; then
+  echo "Installing Xcode Command Line Tools..."
   xcode-select --install || true
   echo "Re-run this script once Xcode Command Line Tools finishes installing."
   exit 1
 fi
-echo "[ok] Metal compiler: $(xcrun --find metal)"
+if xcrun --find metal >/dev/null 2>&1; then
+  echo "[ok] Full Metal toolchain: $(xcrun --find metal)"
+else
+  echo "[note] Command Line Tools found (runtime Metal works; install Xcode later if you want full offline Metal 4.1 kernels)."
+fi
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # 2. Pick Python 3.12 or 3.13 (Homebrew preferred; required for PyTorch 2.15 + ComfyUI)
 PY_BIN=""
