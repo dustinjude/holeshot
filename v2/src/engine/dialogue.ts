@@ -40,6 +40,7 @@ export function defaultSave(): SaveState {
     radioOn: true,
     ttsOn: true,
     deals: [],
+    wardrobe: {},
     rels
   };
 }
@@ -61,6 +62,7 @@ export function loadSave(): SaveState {
       controlMode: parsed.controlMode === "pedals" ? "pedals" : "onehand",
       cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : [],
       deals: Array.isArray(parsed.deals) ? parsed.deals : [],
+      wardrobe: parsed.wardrobe && typeof parsed.wardrobe === "object" ? parsed.wardrobe : {},
       upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
       rels: { ...base.rels, ...(parsed.rels || {}) }
     };
@@ -87,6 +89,7 @@ export async function pullCloudSave(local: SaveState): Promise<SaveState> {
         controlMode: parsed.controlMode === "pedals" ? "pedals" : local.controlMode,
         cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : local.cachesFound,
         deals: Array.isArray(parsed.deals) ? parsed.deals : local.deals,
+        wardrobe: parsed.wardrobe && typeof parsed.wardrobe === "object" ? parsed.wardrobe : local.wardrobe,
         upgrades: { ...local.upgrades, ...(parsed.upgrades || {}) },
         rels: { ...local.rels, ...(parsed.rels || {}) }
       };

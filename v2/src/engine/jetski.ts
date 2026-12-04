@@ -1,10 +1,11 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
-import type { InputState, MissionState, SaveState, SkiDef } from "../types";
+import type { CharacterWardrobe, InputState, MissionState, SaveState, SkiDef } from "../types";
 import { SKIS } from "../data/skis";
 import { waveHeight, waveSlope } from "./waves";
 import type { MiamiWorld } from "./world";
+import { applyWardrobeToRig, buildAccessoryPack, type AccessoryPack } from "./wardrobe";
 
 const loader = new GLTFLoader();
 const skiCache = new Map<string, Promise<THREE.Group>>();
@@ -207,6 +208,8 @@ export class JetSkiSystem {
   private readonly scene: THREE.Scene;
   private skiMesh: THREE.Group | null = null;
   private mountedRider: THREE.Group | null = null;
+  private passengerMesh: THREE.Group | null = null;
+  public passengerId: string | null = null;
   private currentSkiId = "";
   private carveTimer = 0;
 
@@ -297,6 +300,67 @@ export class JetSkiSystem {
 
   public setRiderVisible(v: boolean) {
     if (this.mountedRider) this.mountedRider.visible = v;
+    if (this.passengerMesh) this.passengerMesh.visible = v && !!this.passengerId;
+  }
+
+  private passengerAcc: AccessoryPack | null = null;
+
+  public async setPassenger(npcId: string | null, wardrobe?: CharacterWardrobe) {
+    if (this.passengerId === npcId) {
+      if (this.passengerMesh) {
+        this.passengerMesh.visible = !!npcId && !!this.mountedRider?.visible;
+        if (wardrobe) applyWardrobeToRig(this.passengerMesh, this.passengerAcc, wardrobe);
+      }
+      return;
+    }
+    this.passengerId = npcId;
+    if (this.passengerMesh) {
+      this.group.remove(this.passengerMesh);
+      this.passengerMesh = null;
+      this.passengerAcc = null;
+    }
+    if (!npcId) return;
+    try {
+      const gltf = await loader.loadAsync(`/models/people/${npcId}/model.json`);
+      if (this.passengerId !== npcId) return;
+      const root = gltf.scene;
+      root.traverse(o => {
+        if (o instanceof THREE.Mesh) {
+          o.frustumCulled = false;
+          o.castShadow = true;
+          o.receiveShadow = true;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          for (const m of mats) {
+            const sm = m as THREE.MeshStandardMaterial;
+            if (sm.map) sm.map.colorSpace = THREE.SRGBColorSpace;
+            sm.needsUpdate = true;
+          }
+        }
+      });
+      root.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(root);
+      const sz = box.getSize(new THREE.Vector3());
+      const ctr = box.getCenter(new THREE.Vector3());
+      const sc = 1.62 / Math.max(0.5, sz.y);
+      root.scale.setScalar(sc);
+      root.position.set(-ctr.x * sc, -box.min.y * sc, -ctr.z * sc);
+      const wrap = new THREE.Group();
+      wrap.add(root);
+      const acc = buildAccessoryPack();
+      acc.headGroup.position.set(0, 1.48, 0.02);
+      acc.torsoGroup.position.set(0, 1.20, 0.02);
+      wrap.add(acc.headGroup, acc.torsoGroup);
+      if (wardrobe) applyWardrobeToRig(wrap, acc, wardrobe);
+      // Seated directly behind the player gripping into the carve!
+      wrap.position.set(0, 0.14, -0.94);
+      wrap.rotation.x = 0.22;
+      wrap.visible = !!this.mountedRider?.visible;
+      this.group.add(wrap);
+      this.passengerMesh = wrap;
+      this.passengerAcc = acc;
+    } catch {
+      // Ignore if passenger mesh fails to load
+    }
   }
 
   public getSpec(save: SaveState): SkiDef {
@@ -471,6 +535,7 @@ export class JetSkiSystem {
     if (this.mountedRider) {
       const wantLean = -steer * 0.22;
       this.mountedRider.rotation.z += (wantLean - this.mountedRider.rotation.z) * (1 - Math.exp(-10 * dt));
+      if (this.passengerMesh) this.passengerMesh.rotation.z = this.mountedRider.rotation.z * 0.9;
     }
 
     // Visor spray intensity for Helmet Cam

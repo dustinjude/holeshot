@@ -1,10 +1,11 @@
-import type { ActionKind, ActiveDeal, CamMode, CastDef, InputState, MissionState, PlayMode, SaveState, TalkCamAngle, TimeOfDay, WeatherMode } from "../types";
+import type { ActionKind, ActiveDeal, CamMode, CharacterWardrobe, InputState, MissionState, PlayMode, SaveState, TalkCamAngle, TimeOfDay, WeatherMode, WorldSpot } from "../types";
 import { CAST } from "../data/cast";
 import { HERO_OUTFITS, SKIS } from "../data/skis";
 import type { CharacterActor, CharacterSystem } from "../engine/characters";
 import type { JetSkiSystem } from "../engine/jetski";
 import type { MiamiWorld } from "../engine/world";
 import { cloudStatus, listenMic, micSupported, sendLiveTalk, speakLine, stopSpeech } from "../engine/dialogue";
+import { ACCESSORY_DEFS, STYLE_PRESETS, defaultWardrobe } from "../engine/wardrobe";
 
 export interface HudCallbacks {
   onFirstTouch: () => void;
@@ -21,6 +22,8 @@ export interface HudCallbacks {
   onUpgradeSki: (part: "engine" | "pump" | "hull") => void;
   onRepairHull: (free?: boolean) => void;
   onSelectOutfit: (outfitId: string) => void;
+  onUpdateWardrobe: (charId: string, w: CharacterWardrobe) => void;
+  onWorldSpot: (spot: WorldSpot) => void;
   onSetWeather: (w: WeatherMode) => void;
   onToggleRadio: () => void;
   onToggleFollow: (npcId: string | null) => void;
@@ -46,7 +49,8 @@ export class GtaHud {
   public dialogueNpc: CharacterActor | null = null;
 
   private readonly cb: HudCallbacks;
-  private phoneTab: "map" | "missions" | "contacts" | "garage" | "vibe" = "missions";
+  private phoneTab: "map" | "missions" | "contacts" | "style" | "garage" | "vibe" = "missions";
+  private styleCharId = "camille";
   private toastTimer = 0;
   private bannerTimer = 0;
   private dlgBusy = false;
@@ -400,7 +404,8 @@ export class GtaHud {
     chars: CharacterSystem,
     world: MiamiWorld,
     camYaw: number,
-    gps: { x: number; z: number; label: string } | null
+    gps: { x: number; z: number; label: string } | null,
+    nearSpot: WorldSpot | null = null
   ) {
     this.currentSave = save;
     this.currentChars = chars;
@@ -457,12 +462,12 @@ export class GtaHud {
       objEl.hidden = true;
     }
 
-    // Companion strip (bottom 40% thumb zone)
+    // Companion strip (bottom 40% thumb zone — shows both on-foot & passenger riding!)
     const compPill = $<HTMLButtonElement>("comp-pill");
-    if (chars.followId && mode === "foot" && !this.dialogueNpc && !this.phoneOpen) {
+    if (chars.followId && !this.dialogueNpc && !this.phoneOpen) {
       const f = chars.npcs.find(n => n.id === chars.followId);
       compPill.hidden = !f;
-      if (f) compPill.textContent = `${f.def?.name || f.id} ✕`;
+      if (f) compPill.textContent = mode === "ski" ? `🚤 ${f.def?.name || f.id} ✕` : `${f.def?.name || f.id} ✕`;
     } else {
       compPill.hidden = true;
     }
@@ -477,6 +482,19 @@ export class GtaHud {
     $<HTMLButtonElement>("btn-cam").textContent = onSki ? (camMode === "helmet" ? "HELM" : "CHASE") : "CAM";
 
     if (!onSki) {
+      const worldBtn = $<HTMLButtonElement>("btn-world");
+      if (nearSpot && !this.dialogueNpc && !this.phoneOpen) {
+        worldBtn.hidden = false;
+        $<HTMLElement>("btn-w-main").textContent = nearSpot.title;
+        $<HTMLElement>("btn-w-sub").textContent = nearSpot.sub;
+        worldBtn.onclick = () => {
+          this.cb.onSfx("ui");
+          this.cb.onWorldSpot(nearSpot);
+        };
+      } else {
+        worldBtn.hidden = true;
+      }
+
       const intBtn = $<HTMLButtonElement>("btn-interact");
       if (nearNpc && !this.dialogueNpc) {
         intBtn.hidden = false;
@@ -900,10 +918,16 @@ export class GtaHud {
       const following = chars.followId === def.id;
       addBtn(following ? "Part Ways" : "Walk With Me", "go", () => {
         this.cb.onToggleFollow(following ? null : def.id);
-        this.showToast(following ? `Parted ways with ${def.name}` : `${def.name} is rolling with you`);
+        this.showToast(following ? `Parted ways with ${def.name}` : `${def.name} is rolling with you (board ski to ride together!)`);
         this.closeDialogue();
       });
     }
+    addBtn("🎨 Style Outfit", "rom", () => {
+      this.styleCharId = def.id;
+      this.closeDialogue();
+      this.phoneTab = "style";
+      this.togglePhone(true);
+    });
 
     $<HTMLDivElement>("dlg").hidden = false;
   }
@@ -1075,20 +1099,172 @@ export class GtaHud {
       for (const def of CAST) {
         const rel = save.rels[def.id];
         const pic = chars.portraits.get(def.id);
-        this.addPhoneCard(
-          body,
-          pic,
-          `${def.name} · ${def.role}`,
-          `Bond ${Math.round(rel.bond)} · ${def.zone.toUpperCase()}${rel.claim ? " · ♥ Together" : ""}`,
-          "MEET",
-          def.racer ? "ph-go hot" : "ph-go",
-          () => {
-            this.togglePhone(false);
-            const npc = chars.npcs.find(n => n.id === def.id);
-            if (npc) this.cb.onTeleportTo(npc.x, npc.z + 2.1, def.name);
-          }
-        );
+        const row = document.createElement("div");
+        row.className = "ph-card";
+        if (pic) {
+          const img = document.createElement("img");
+          img.src = pic;
+          row.appendChild(img);
+        }
+        const info = document.createElement("div");
+        info.className = "ph-info";
+        info.innerHTML = `<b>${def.name} · ${def.role}</b><span>Bond ${Math.round(rel.bond)} · ${def.zone.toUpperCase()}${rel.claim ? " · ♥ Together" : ""}</span>`;
+        row.appendChild(info);
+
+        const btns = document.createElement("div");
+        btns.className = "ph-btns";
+        const styleB = document.createElement("button");
+        styleB.type = "button";
+        styleB.className = "ph-go";
+        styleB.textContent = "STYLE";
+        styleB.onclick = () => {
+          this.cb.onSfx("ui");
+          this.styleCharId = def.id;
+          this.phoneTab = "style";
+          this.updatePhoneTabActive();
+          this.renderPhoneBody();
+        };
+        const meetB = document.createElement("button");
+        meetB.type = "button";
+        meetB.className = def.racer ? "ph-go hot" : "ph-go";
+        meetB.textContent = "MEET";
+        meetB.onclick = () => {
+          this.cb.onSfx("ui");
+          this.togglePhone(false);
+          const npc = chars.npcs.find(n => n.id === def.id);
+          const tx = npc ? npc.x : def.home[0];
+          const tz = npc ? npc.z : def.home[1];
+          this.cb.onTeleportTo(tx, tz + 2.1, def.name);
+        };
+        btns.append(styleB, meetB);
+        row.appendChild(btns);
+        body.appendChild(row);
       }
+    } else if (this.phoneTab === "style") {
+      this.addPhoneSection(body, "SELECT CHARACTER TO STYLE");
+      const strip = document.createElement("div");
+      strip.className = "style-strip";
+      const targets: { id: string; name: string }[] = [
+        { id: "player", name: "You" },
+        ...CAST.map(c => ({ id: c.id, name: c.name }))
+      ];
+      for (const tg of targets) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `style-char ${this.styleCharId === tg.id ? "on" : ""}`;
+        const pic = chars.portraits.get(tg.id);
+        if (pic) {
+          const im = document.createElement("img");
+          im.src = pic;
+          btn.appendChild(im);
+        }
+        const sp = document.createElement("span");
+        sp.textContent = tg.name;
+        btn.appendChild(sp);
+        btn.onclick = () => {
+          this.cb.onSfx("ui");
+          this.styleCharId = tg.id;
+          this.renderPhoneBody();
+        };
+        strip.appendChild(btn);
+      }
+      body.appendChild(strip);
+
+      const curW: CharacterWardrobe = save.wardrobe[this.styleCharId]
+        ? {
+            preset: save.wardrobe[this.styleCharId].preset,
+            accessories: [...(save.wardrobe[this.styleCharId].accessories || [])],
+            hiddenMeshes: [...(save.wardrobe[this.styleCharId].hiddenMeshes || [])]
+          }
+        : defaultWardrobe();
+
+      const applyNew = (next: CharacterWardrobe) => {
+        this.cb.onUpdateWardrobe(this.styleCharId, next);
+        this.renderPhoneBody();
+      };
+
+      const targetName = targets.find(t => t.id === this.styleCharId)?.name || this.styleCharId;
+      this.addPhoneSection(body, `${targetName.toUpperCase()} · SKIN-SAFE OUTFIT RE-DYE`);
+      const sGrid = document.createElement("div");
+      sGrid.className = "swatch-grid";
+      for (const p of STYLE_PRESETS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `swatch-btn ${curW.preset === p.id ? "on" : ""}`;
+        b.innerHTML = `<span class="swatch-dot" style="background:${p.swatch}"></span><span>${p.name}</span>`;
+        b.onclick = () => {
+          this.cb.onSfx("ui");
+          applyNew({ ...curW, preset: p.id });
+        };
+        sGrid.appendChild(b);
+      }
+      body.appendChild(sGrid);
+
+      this.addPhoneSection(body, "SNAP-ON 3D LUXURY ACCESSORIES");
+      const aGrid = document.createElement("div");
+      aGrid.className = "acc-grid";
+      for (const a of ACCESSORY_DEFS) {
+        const on = curW.accessories.includes(a.id);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `acc-chip ${on ? "on" : ""}`;
+        b.textContent = `${a.icon} ${a.name}`;
+        b.onclick = () => {
+          this.cb.onSfx("ui");
+          const nextAcc = on ? curW.accessories.filter(x => x !== a.id) : [...curW.accessories, a.id];
+          applyNew({ ...curW, accessories: nextAcc });
+        };
+        aGrid.appendChild(b);
+      }
+      body.appendChild(aGrid);
+
+      const modMeshes = chars.getModularGarments(this.styleCharId);
+      if (modMeshes.length) {
+        this.addPhoneSection(body, "MODULAR GARMENT LAYERS (MULTI-MESH GLB)");
+        const mGrid = document.createElement("div");
+        mGrid.className = "acc-grid";
+        for (const mn of modMeshes) {
+          const visible = !curW.hiddenMeshes.includes(mn);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `acc-chip ${visible ? "on" : ""}`;
+          b.textContent = `${visible ? "✓" : "✕"} ${mn.replace(/_/g, " ")}`;
+          b.onclick = () => {
+            this.cb.onSfx("ui");
+            const nextH = visible ? [...curW.hiddenMeshes, mn] : curW.hiddenMeshes.filter(x => x !== mn);
+            applyNew({ ...curW, hiddenMeshes: nextH });
+          };
+          mGrid.appendChild(b);
+        }
+        body.appendChild(mGrid);
+      }
+
+      this.addPhoneSection(body, "QUICK ACTIONS");
+      const qaGrid = document.createElement("div");
+      qaGrid.className = "ph-grid";
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "ph-tile";
+      resetBtn.textContent = "↺ Reset Signature Fit";
+      resetBtn.onclick = () => {
+        this.cb.onSfx("ui");
+        applyNew(defaultWardrobe());
+      };
+      qaGrid.appendChild(resetBtn);
+      if (this.styleCharId !== "player") {
+        const seeBtn = document.createElement("button");
+        seeBtn.type = "button";
+        seeBtn.className = "ph-tile on";
+        seeBtn.textContent = `👁 See ${targetName} Live`;
+        seeBtn.onclick = () => {
+          this.cb.onSfx("ui");
+          this.togglePhone(false);
+          const npc = chars.npcs.find(n => n.id === this.styleCharId);
+          if (npc) this.cb.onTeleportTo(npc.x, npc.z + 2.0, targetName);
+        };
+        qaGrid.appendChild(seeBtn);
+      }
+      body.appendChild(qaGrid);
     } else if (this.phoneTab === "garage") {
       this.addPhoneSection(body, "BAY 7 HULL INTEGRITY");
       const hullPct = Math.round(save.hull);

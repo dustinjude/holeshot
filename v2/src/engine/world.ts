@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { TimeOfDay } from "../types";
+import type { TimeOfDay, WorldSpot } from "../types";
 import { waveHeight } from "./waves";
 
 export interface RampSpec {
@@ -54,6 +54,31 @@ function makeWoodTex(repX: number, repY: number): THREE.CanvasTexture {
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repX, repY);
+  t.anisotropy = 4;
+  return t;
+}
+
+function makeWoodBumpTex(repX: number, repY: number): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#c8c8c8";
+  x.fillRect(0, 0, 256, 256);
+  for (let row = 0; row < 8; row++) {
+    const y = row * 32;
+    const shade = 188 + Math.round((hash("wb" + row) - 0.5) * 34);
+    x.fillStyle = `rgb(${shade},${shade},${shade})`;
+    x.fillRect(0, y + 3, 256, 26);
+    x.fillStyle = "rgba(0,0,0,0.18)";
+    for (let g = 0; g < 6; g++) x.fillRect(0, y + 4 + g * 4, 256, 1);
+    const jx = Math.floor(hash("wj" + row) * 180) + 32;
+    x.fillStyle = "#181818";
+    x.fillRect(0, y, 256, 3);
+    x.fillRect(jx, y, 3, 32);
+  }
+  const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(repX, repY);
   t.anisotropy = 4;
@@ -136,6 +161,13 @@ export class MiamiWorld {
   public readonly stiltCaches: { id: string; x: number; z: number; mesh: THREE.Group; found: boolean }[] = [];
   public readonly photoPasses: { id: string; x: number; z: number; mesh: THREE.Mesh; cd: number }[] = [];
   public readonly cruisingYachts: { group: THREE.Group; x: number; z: number; dir: number; speed: number; minX: number; maxX: number }[] = [];
+  public readonly worldSpots: WorldSpot[] = [
+    { id: "bar", title: "BUY ROUND", sub: "Vice Bar · $150 (+6 Bond)", x: -10.3, z: -2.5, rad: 3.8 },
+    { id: "stage", title: "HYPE CROWD", sub: "Sound Stage · +15 Rep", x: 9.6, z: -4.4, rad: 3.8 },
+    { id: "bay7", title: "BAY 7 PATCH", sub: "Tool Chest · Repair Hull", x: -4.4, z: -7.6, rad: 3.4 },
+    { id: "campfire", title: "CHILL BY FIRE", sub: "Sandbar · Clear Heat", x: 148, z: 128, rad: 5.2 }
+  ];
+  public pulseStageBoost = 0;
 
   private eqBars: { mesh: THREE.Mesh; phase: number }[] = [];
   private palms: { crown: THREE.Group; phase: number }[] = [];
@@ -146,7 +178,10 @@ export class MiamiWorld {
   private embers: THREE.BufferAttribute | null = null;
   private emberPoints: THREE.Points | null = null;
   private nightLights: THREE.PointLight[] = [];
+  private stageLight: THREE.PointLight | null = null;
   private skylineGlowMats: THREE.MeshBasicMaterial[] = [];
+  private woodMats: THREE.MeshStandardMaterial[] = [];
+  private towerStrobes: THREE.Mesh[] = [];
 
   constructor(scene: THREE.Scene) {
     this.buildMarina();
@@ -176,8 +211,17 @@ export class MiamiWorld {
   }
 
   private buildMarina() {
-    const woodMat = (rx: number, ry: number) =>
-      new THREE.MeshStandardMaterial({ map: makeWoodTex(rx, ry), roughness: 0.56, metalness: 0.05 });
+    const woodMat = (rx: number, ry: number) => {
+      const m = new THREE.MeshStandardMaterial({
+        map: makeWoodTex(rx, ry),
+        bumpMap: makeWoodBumpTex(rx, ry),
+        bumpScale: 0.036,
+        roughness: 0.56,
+        metalness: 0.06
+      });
+      this.woodMats.push(m);
+      return m;
+    };
 
     // 4 Connected Walkable Pier Decks
     const deck = new THREE.Mesh(new THREE.BoxGeometry(14.0, 0.44, 21.6), woodMat(4, 7));
@@ -320,11 +364,11 @@ export class MiamiWorld {
     chest.position.set(-4.6, 0.5, -7.8);
     this.group.add(this.cast(chest));
 
-    // West Neon Waterfront Bar & Lounge
+    // West Neon Waterfront Bar & Lounge (Art-Deco Backlit Bottles + Slatted Cedar Pergola)
     const bar = new THREE.Group();
     bar.position.set(-12.4, 0, -2.5);
-    const barWood = new THREE.MeshStandardMaterial({ color: "#543824", roughness: 0.65 });
-    const barTop = new THREE.MeshStandardMaterial({ color: "#8c613e", roughness: 0.28, metalness: 0.1 });
+    const barWood = new THREE.MeshStandardMaterial({ color: "#543824", roughness: 0.62 });
+    const barTop = new THREE.MeshStandardMaterial({ color: "#8c613e", roughness: 0.24, metalness: 0.14 });
     const neonPink = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
     const neonCyan = new THREE.MeshBasicMaterial({ color: 0x35e2f5 });
 
@@ -334,6 +378,41 @@ export class MiamiWorld {
     const bCounter = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 5.8), barTop);
     bCounter.position.set(0.2, 1.12, 0);
     bar.add(bCounter);
+
+    // Backlit Art-Deco Liquor Wall + Glowing Glass Bottles
+    const backWall = new THREE.Mesh(
+      new THREE.BoxGeometry(0.18, 2.2, 4.8),
+      new THREE.MeshStandardMaterial({ color: "#1c2638", roughness: 0.32, metalness: 0.4 })
+    );
+    backWall.position.set(-0.92, 1.85, 0);
+    bar.add(backWall);
+    const glowPanel = new THREE.Mesh(
+      new THREE.BoxGeometry(0.06, 1.15, 4.3),
+      new THREE.MeshBasicMaterial({ color: 0x26b9d4 })
+    );
+    glowPanel.position.set(-0.80, 1.95, 0);
+    bar.add(glowPanel);
+    const bottleCols = [0x35e2f5, 0xff4fa3, 0xffc857, 0x3be38e, 0xd8a8ff, 0xff8040];
+    const bottleGeo = new THREE.CylinderGeometry(0.045, 0.055, 0.28, 8);
+    for (let row = 0; row < 2; row++) {
+      const sy = 1.55 + row * 0.44;
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 4.2), barTop);
+      shelf.position.set(-0.68, sy, 0);
+      bar.add(shelf);
+      for (let b = 0; b < 7; b++) {
+        const bm = new THREE.MeshStandardMaterial({
+          color: bottleCols[(b + row * 3) % bottleCols.length],
+          roughness: 0.12,
+          metalness: 0.18,
+          emissive: new THREE.Color(bottleCols[(b + row * 3) % bottleCols.length]),
+          emissiveIntensity: 0.35
+        });
+        const bottle = new THREE.Mesh(bottleGeo, bm);
+        bottle.position.set(-0.66, sy + 0.16, -1.75 + b * 0.58);
+        bar.add(bottle);
+      }
+    }
+
     for (const px of [-1.05, 1.05]) {
       for (const pz of [-2.55, 2.55]) {
         const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 3.2, 8), barWood);
@@ -345,6 +424,12 @@ export class MiamiWorld {
     bRoof.position.set(0.15, 3.2, 0);
     bRoof.rotation.z = -0.07;
     bar.add(bRoof);
+    // Slatted Cedar Pergola Overhang Beams
+    for (let s = 0; s < 6; s++) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.09, 0.14), barWood);
+      slat.position.set(1.65, 3.04, -2.5 + s * 1.0);
+      bar.add(slat);
+    }
     const bNeon = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.16, 5.4), neonPink);
     bNeon.position.set(1.68, 2.98, 0);
     bar.add(bNeon);
@@ -360,6 +445,55 @@ export class MiamiWorld {
       bar.add(st);
     }
     this.group.add(this.cast(bar));
+
+    // South Beach VIP Lounge Daybed Cabanas (White Linen + Turquoise/Pink Cushions)
+    const linenM = new THREE.MeshStandardMaterial({ color: "#f3f6fa", roughness: 0.78 });
+    const cabanaSpecs: [number, number, number, string][] = [
+      [-12.4, 4.3, Math.PI / 2, "#35e2f5"],
+      [12.0, 1.2, -Math.PI / 2, "#ff4fa3"]
+    ];
+    for (const [cx, cz, ry, accentCol] of cabanaSpecs) {
+      const cab = new THREE.Group();
+      cab.position.set(cx, 0, cz);
+      cab.rotation.y = ry;
+      const bed = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.42, 1.5), linenM);
+      bed.position.y = 0.24;
+      cab.add(bed);
+      const accentM = new THREE.MeshStandardMaterial({ color: accentCol, roughness: 0.65 });
+      for (const px of [-0.55, 0.55]) {
+        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.24, 0.32), accentM);
+        pil.position.set(px, 0.56, -0.5);
+        pil.rotation.x = 0.25;
+        cab.add(pil);
+      }
+      for (const lx of [-1.02, 1.02]) {
+        for (const lz of [-0.72, 0.72]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.25, 6), chromeM);
+          leg.position.set(lx, 1.12, lz);
+          cab.add(leg);
+        }
+      }
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.08, 1.65), linenM);
+      canopy.position.y = 2.26;
+      cab.add(canopy);
+      this.group.add(this.cast(cab));
+    }
+
+    // Chrome Dock Mooring Cleats + Coiled Manila Rope Rings along Pier Edges
+    const ropeM = new THREE.MeshStandardMaterial({ color: "#c2a67c", roughness: 0.92 });
+    for (const [mx, mz] of [[-6.35, 8.8], [6.35, 8.8], [-6.35, 2.8], [6.35, 2.8], [-14.1, -0.4], [13.1, -0.4]]) {
+      const cleat = new THREE.Group();
+      cleat.position.set(mx, 0.02, mz);
+      const cBase = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.36), chromeM);
+      cBase.position.y = 0.03;
+      const cHorn = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.54), chromeM);
+      cHorn.position.y = 0.11;
+      const coil = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.045, 7, 14), ropeM);
+      coil.rotation.x = Math.PI / 2;
+      coil.position.set(mx > 0 ? -0.34 : 0.34, 0.045, 0.18);
+      cleat.add(cBase, cHorn, coil);
+      this.group.add(this.cast(cleat));
+    }
 
     // Flickering Tiki Torches along the Bar Edge
     for (const [tx, tz, ph] of [[-14.3, -6.8, 0], [-14.3, 1.8, 2.1], [-14.3, 5.8, 4.2]]) {
@@ -398,16 +532,17 @@ export class MiamiWorld {
     this.group.add(this.cast(stage));
 
     // Warm & Neon Night Point Lights (modulated by TimeOfDay)
-    const addNL = (col: number, x: number, y: number, z: number, dist: number) => {
+    const addNL = (col: number, x: number, y: number, z: number, dist: number): THREE.PointLight => {
       const pl = new THREE.PointLight(col, 0, dist, 1.6);
       pl.position.set(x, y, z);
       this.group.add(pl);
       this.nightLights.push(pl);
+      return pl;
     };
     addNL(0xff52a8, -10.5, 3.0, -2.5, 22);
     addNL(0xffc268, -2.5, 3.8, -1.5, 24);
     addNL(0xffc268, 3.5, 3.8, 3.5, 24);
-    addNL(0x35e2f5, 10.2, 3.2, -5.2, 20);
+    this.stageLight = addNL(0x35e2f5, 10.2, 3.2, -5.2, 20);
     addNL(0x52c8ff, 0.0, 3.5, -14.8, 22);
 
     // Coastal Palm Trees Framing the Marina
@@ -490,6 +625,8 @@ export class MiamiWorld {
   private buildSkyline() {
     // Distant Miami Brickell & Art Deco Glass Skyline along Northern Horizon
     const neonCols = ["#35e2f5", "#ff4fa3", "#ffd15c", "#9872ff"];
+    const spireM = new THREE.MeshStandardMaterial({ color: "#b6c2d0", roughness: 0.35, metalness: 0.8 });
+    const strobeGeo = new THREE.SphereGeometry(0.45, 7, 6);
     for (let i = 0; i < 24; i++) {
       const bx = -240 + i * 21 + (hash("sbx" + i) - 0.5) * 8;
       const bz = -185 - hash("sbz" + i) * 85;
@@ -501,9 +638,9 @@ export class MiamiWorld {
         map: winTex,
         emissiveMap: winTex,
         emissive: new THREE.Color("#ffffff"),
-        emissiveIntensity: 0.55,
-        roughness: 0.28,
-        metalness: 0.62
+        emissiveIntensity: 0.62,
+        roughness: 0.18,
+        metalness: 0.68
       });
       const tower = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), mat);
       tower.position.set(bx, bh * 0.5 - 2.0, bz);
@@ -515,6 +652,17 @@ export class MiamiWorld {
       const crown = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.35, 0.55, bd + 0.35), glowM);
       crown.position.set(bx, bh - 2.0, bz);
       this.group.add(crown);
+
+      // Blinking Red Rooftop Aviation Warning Strobe on Tall Brickell Towers
+      if (bh > 58) {
+        const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.18, 8, 6), spireM);
+        spire.position.set(bx, bh + 2.0, bz);
+        this.group.add(spire);
+        const strobe = new THREE.Mesh(strobeGeo, new THREE.MeshBasicMaterial({ color: 0xff2c44 }));
+        strobe.position.set(bx, bh + 6.2, bz);
+        this.group.add(strobe);
+        this.towerStrobes.push(strobe);
+      }
     }
   }
 
@@ -964,20 +1112,39 @@ export class MiamiWorld {
     }
   }
 
+  private baseNlInt = 0;
+
   public setTimeOfDay(tod: TimeOfDay, stormy = false) {
     const night = tod === "night" || stormy;
     const dusk = tod === "sunset" || tod === "dawn";
     const nlInt = night ? 2.6 : dusk ? 1.2 : 0.0;
+    this.baseNlInt = nlInt;
     for (const l of this.nightLights) l.intensity = nlInt;
     if (this.emberPoints) this.emberPoints.visible = !stormy && (night || tod === "sunset");
     for (const m of this.skylineGlowMats) {
       m.visible = night || dusk;
     }
+    // Dynamic Wet-Deck PBR Reflections during Tropical Squall & Neon Harbor Night
+    const wetRough = stormy ? 0.18 : tod === "night" ? 0.28 : dusk ? 0.44 : 0.62;
+    const wetMetal = stormy ? 0.22 : tod === "night" ? 0.14 : 0.05;
+    for (const wm of this.woodMats) {
+      wm.roughness = wetRough;
+      wm.metalness = wetMetal;
+      wm.needsUpdate = true;
+    }
   }
 
   public update(dt: number, t: number, activeGateIdx: number, showGates: boolean) {
+    if (this.pulseStageBoost > 0) this.pulseStageBoost = Math.max(0, this.pulseStageBoost - dt);
+    const eqBoost = this.pulseStageBoost > 0 ? 1.85 : 1.0;
     for (const eq of this.eqBars) {
-      eq.mesh.scale.y = 0.35 + Math.abs(Math.sin(t * 5.8 + eq.phase)) * 1.15 + Math.abs(Math.cos(t * 11.4 + eq.phase)) * 0.45;
+      eq.mesh.scale.y = (0.35 + Math.abs(Math.sin(t * 5.8 + eq.phase)) * 1.15 + Math.abs(Math.cos(t * 11.4 + eq.phase)) * 0.45) * eqBoost;
+    }
+    if (this.stageLight) {
+      this.stageLight.intensity = this.pulseStageBoost > 0 ? 3.6 + Math.sin(t * 18) * 1.4 : this.baseNlInt;
+    }
+    for (let i = 0; i < this.towerStrobes.length; i++) {
+      this.towerStrobes[i].visible = Math.sin(t * 3.1 + i * 1.37) > 0.35;
     }
     for (const p of this.palms) {
       p.crown.rotation.z = Math.sin(t * 0.95 + p.phase) * 0.055;

@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { ActivityType, CastDef, RelState } from "../types";
+import type { ActivityType, CastDef, CharacterWardrobe, RelState, WeatherMode } from "../types";
 import { CAST } from "../data/cast";
 import type { MiamiWorld } from "./world";
 import { ttsSpeaking } from "./dialogue";
+import { applyWardrobeToRig, buildAccessoryPack, defaultWardrobe, listModularGarments, type AccessoryPack } from "./wardrobe";
 
 interface RigBones {
   hips: THREE.Bone | null;
@@ -48,6 +49,12 @@ export interface CharacterActor {
   sayTxt: string;
   sayT: number;
   sayCd: number;
+  simIcon: string;
+  simIconT: number;
+  slotId: string | null;
+  chatPartnerId: string | null;
+  chatTimer: number;
+  needs: { thirst: number; hype: number; social: number };
   actState: ActivityType | "";
   actTimer: number;
   targetPos: [number, number] | null;
@@ -58,6 +65,8 @@ export interface CharacterActor {
   bones: RigBones | null;
   idleQuats: Map<THREE.Bone, THREE.Quaternion> | null;
   handProps: HandProps | null;
+  accPack: AccessoryPack | null;
+  modularGarments: string[];
   rigWrap: THREE.Group | null;
   ring?: THREE.Mesh;
   beacon?: THREE.Mesh;
@@ -273,8 +282,8 @@ class PortraitStudio {
     return this.cache.get(id) || "";
   }
 
-  public snap(renderer: THREE.WebGLRenderer, id: string, rigWrap: THREE.Group, accentHex: string) {
-    if (this.cache.has(id)) return;
+  public snap(renderer: THREE.WebGLRenderer, id: string, rigWrap: THREE.Group, accentHex: string, force = false) {
+    if (!force && this.cache.has(id)) return;
     const prevParent = rigWrap.parent;
     const prevPos = rigWrap.position.clone();
     const prevRot = rigWrap.rotation.clone();
@@ -316,15 +325,49 @@ class PortraitStudio {
   }
 }
 
-const MARINA_STATIONS: { x: number; z: number; yaw: number; act: ActivityType }[] = [
-  { x: -9.0, z: -2.2, yaw: 1.5, act: "bar" },
-  { x: -9.5, z: 2.0, yaw: 0.9, act: "bar" },
-  { x: -4.2, z: -8.2, yaw: 0.3, act: "wrench" },
-  { x: 3.4, z: -12.8, yaw: -0.4, act: "wrench" },
-  { x: 9.8, z: -4.8, yaw: -1.6, act: "stage" },
-  { x: 10.2, z: -1.2, yaw: -1.4, act: "stage" },
-  { x: 2.8, z: 5.0, yaw: -2.6, act: "lookout" },
-  { x: -3.2, z: 6.2, yaw: 2.7, act: "lookout" }
+interface SmartSlot {
+  id: string;
+  x: number;
+  z: number;
+  yaw: number;
+  act: ActivityType;
+  icon: string;
+  shelter: boolean;
+  inspectSki?: boolean;
+}
+
+const MARINA_SLOTS: SmartSlot[] = [
+  { id: "bar-1", x: -10.3, z: -4.1, yaw: -1.55, act: "bar", icon: "🍸", shelter: true },
+  { id: "bar-2", x: -10.3, z: -2.5, yaw: -1.55, act: "bar", icon: "🍸", shelter: true },
+  { id: "bar-3", x: -10.3, z: -0.9, yaw: -1.55, act: "bar", icon: "🍸", shelter: true },
+  { id: "bar-lounge", x: -9.0, z: 2.2, yaw: 0.85, act: "bar", icon: "🍸", shelter: true },
+  { id: "bay7-1", x: -4.2, z: -7.5, yaw: 0.25, act: "wrench", icon: "🔧", shelter: true },
+  { id: "bay7-2", x: 4.1, z: -7.4, yaw: -0.35, act: "wrench", icon: "🔧", shelter: true },
+  { id: "stage-1", x: 9.6, z: -5.4, yaw: 1.55, act: "stage", icon: "🎵", shelter: false },
+  { id: "stage-2", x: 9.8, z: -3.2, yaw: 1.25, act: "stage", icon: "🎵", shelter: false },
+  { id: "stage-3", x: 8.6, z: -1.4, yaw: 1.05, act: "stage", icon: "🎵", shelter: false },
+  { id: "ski-check-1", x: -2.4, z: 9.6, yaw: 0.45, act: "lookout", icon: "🚤", shelter: false, inspectSki: true },
+  { id: "ski-check-2", x: 2.6, z: 9.4, yaw: -0.45, act: "lookout", icon: "🚤", shelter: false, inspectSki: true },
+  { id: "lookout-1", x: 4.2, z: 3.4, yaw: 0.35, act: "lookout", icon: "🌊", shelter: false },
+  { id: "lookout-2", x: -4.5, z: 4.2, yaw: -0.35, act: "lookout", icon: "🌊", shelter: false }
+];
+
+// Overheard multi-turn GTA/Sims NPC-to-NPC dialogues around Bayfront Marina!
+const PAIR_BANTER: Record<string, [string, string, string]> = {
+  "camille:nico": ["You still braking early at buoy three, Nico?", "Check the splits tonight—you're eating my roost.", "⚡"],
+  "nico:camille": ["Five grand says your pump fades by lap two.", "Put the cash on the dock and stop talking.", "⚡"],
+  "lux:sienna": ["The yacht crowd from Star Island is rolling in.", "Good—I've got a new sunset set loaded on the stage.", "🎵"],
+  "sienna:lux": ["Did you see who pulled up on the Vice ski?", "Half the pier noticed. Buy them a drink first.", "🍸"],
+  "boyd:quinn": ["Patrol chopper's sweeping north of the Causeway.", "Keep the drops low near Stiltsville pilings.", "🚤"],
+  "mateo:rory": ["That supercharger whine sounds lean on top.", "Tell our rookie to swing by Bay 7 before the heat.", "🔧"],
+  "dalia:camille": ["Sponsors are watching the yacht-row photo passes.", "Let them watch—I'm taking the whole purse.", "🔥"]
+};
+
+const GENERIC_DUO: [string, string, string][] = [
+  ["Water's looking fast past the Causeway tonight.", "Wait till the mega-yacht wakes roll in.", "💬"],
+  ["Who's buying the next round at the Vice Bar?", "Whoever takes first on the buoy circuit.", "🍸"],
+  ["Heard Boyd's running three midnight drops tonight.", "Keep your voice down—Marine Patrol's idling out there.", "⚡"],
+  ["Sandbar Party's gonna pop off after sunset.", "I'm grabbing a cold drink and heading out.", "🔥"]
 ];
 
 export class CharacterSystem {
@@ -339,6 +382,8 @@ export class CharacterSystem {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly maxAniso: number;
   private currentOutfit = "";
+  private savedWardrobes: Record<string, CharacterWardrobe> = {};
+  private pairChatCd = 8;
 
   constructor(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
     this.scene = scene;
@@ -366,6 +411,12 @@ export class CharacterSystem {
       sayTxt: "",
       sayT: 0,
       sayCd: 0,
+      simIcon: "",
+      simIconT: 0,
+      slotId: null,
+      chatPartnerId: null,
+      chatTimer: 0,
+      needs: { thirst: 20, hype: 50, social: 40 },
       actState: "",
       actTimer: 0,
       targetPos: null,
@@ -376,9 +427,80 @@ export class CharacterSystem {
       bones: null,
       idleQuats: null,
       handProps: null,
+      accPack: null,
+      modularGarments: [],
       rigWrap: null,
       mode: "idle"
     };
+  }
+
+  public setSavedWardrobes(w: Record<string, CharacterWardrobe>) {
+    this.savedWardrobes = w || {};
+    if (this.player.rigWrap && this.savedWardrobes["player"]) {
+      applyWardrobeToRig(this.player.rigWrap, this.player.accPack, this.savedWardrobes["player"]);
+    }
+    for (const n of this.npcs) {
+      if (n.rigWrap && this.savedWardrobes[n.id]) {
+        applyWardrobeToRig(n.rigWrap, n.accPack, this.savedWardrobes[n.id]);
+      }
+    }
+  }
+
+  public applyCharacterWardrobe(charId: string, wardrobe: CharacterWardrobe) {
+    this.savedWardrobes[charId] = wardrobe;
+    const actor = charId === "player" ? this.player : this.npcs.find(n => n.id === charId);
+    if (!actor || !actor.rigWrap) return;
+    applyWardrobeToRig(actor.rigWrap, actor.accPack, wardrobe);
+    this.portraits.snap(this.renderer, actor.id, actor.rigWrap, actor.def?.color || "#35e2f5", true);
+  }
+
+  public getModularGarments(charId: string): string[] {
+    const actor = charId === "player" ? this.player : this.npcs.find(n => n.id === charId);
+    return actor?.modularGarments || [];
+  }
+
+  public triggerCrowdReaction(
+    originX: number,
+    originZ: number,
+    kind: "bar_round" | "stage_hype" | "ski_roar",
+    rels?: Record<string, RelState>
+  ): number {
+    let reacted = 0;
+    const barLines = ["Cheers to that!", "Top-shelf pour, legend!", "Best night at Bayfront!", "I'll drink to your holeshot!"];
+    const hypeLines = ["Turn it up!!", "Biscayne's feeling that bass!", "South Beach energy!", "Let's gooo!!"];
+    const skiLines = ["Hear that supercharger!", "Clean launch!", "Show-off—love it!", "Rip it past buoy one!"];
+    for (const n of this.npcs) {
+      if (n.def?.zone === "sandbar" && originZ < 60) continue;
+      const dist = Math.hypot(n.x - originX, n.z - originZ);
+      if (dist > 22) continue;
+      reacted++;
+      n.greet = 2.4;
+      n.baseYaw = Math.atan2(originX - n.x, originZ - n.z);
+      n.simIcon = kind === "bar_round" ? "🍸" : kind === "stage_hype" ? "🎵" : "🔥";
+      n.simIconT = 4.2;
+      if (kind === "bar_round") {
+        n.needs.thirst = 0;
+        n.needs.social = 0;
+        if (rels?.[n.id]) rels[n.id].bond = Math.min(100, rels[n.id].bond + 6);
+        if (Math.random() < 0.7) {
+          n.sayTxt = `"${barLines[reacted % barLines.length]}"`;
+          n.sayT = 3.8;
+        }
+      } else if (kind === "stage_hype") {
+        n.needs.hype = 0;
+        n.actState = "stage";
+        if (Math.random() < 0.7) {
+          n.sayTxt = `"${hypeLines[reacted % hypeLines.length]}"`;
+          n.sayT = 3.6;
+        }
+      } else {
+        if (Math.random() < 0.55) {
+          n.sayTxt = `"${skiLines[reacted % skiLines.length]}"`;
+          n.sayT = 3.4;
+        }
+      }
+    }
+    return reacted;
   }
 
   private addContactDisc(group: THREE.Group) {
@@ -400,6 +522,7 @@ export class CharacterSystem {
     }
     const rig = await loadRiggedModel(modelName, this.maxAniso);
     this.bindRig(this.player, rig, "#35e2f5");
+    this.portraits.snap(this.renderer, "player", rig.wrap, "#35e2f5", true);
   }
 
   public async spawnCast(onProgress?: (loaded: number, total: number) => void, priorityIds?: string[]) {
@@ -448,8 +571,18 @@ export class CharacterSystem {
         sayTxt: "",
         sayT: 0,
         sayCd: 0,
+        simIcon: "",
+        simIconT: 0,
+        slotId: null,
+        chatPartnerId: null,
+        chatTimer: 0,
+        needs: {
+          thirst: 25 + (idx * 17) % 60,
+          hype: 20 + (idx * 23) % 65,
+          social: 30 + (idx * 13) % 55
+        },
         actState: def.defaultAct,
-        actTimer: 7 + (idx % 5) * 3.5,
+        actTimer: 4 + (idx % 5) * 2.5,
         targetPos: null,
         baseYaw: def.home[2],
         wasNear: false,
@@ -458,6 +591,8 @@ export class CharacterSystem {
         bones: null,
         idleQuats: null,
         handProps: null,
+        accPack: null,
+        modularGarments: [],
         rigWrap: null,
         ring,
         beacon,
@@ -467,8 +602,8 @@ export class CharacterSystem {
 
       try {
         const rig = await loadRiggedModel(def.id, this.maxAniso);
-        this.portraits.snap(this.renderer, def.id, rig.wrap, def.color);
         this.bindRig(actor, rig, def.color);
+        this.portraits.snap(this.renderer, def.id, rig.wrap, def.color);
       } catch (err) {
         console.warn("Could not load rigged model:", def.id, err);
       }
@@ -496,6 +631,39 @@ export class CharacterSystem {
     actor.rigWrap = rig.wrap;
     actor.bones = rig.bones;
     actor.idleQuats = rig.idleQuats;
+    actor.modularGarments = listModularGarments(rig.wrap);
+
+    // Attach Universal 3D Accessory Pack (works cleanly on BOTH rigged bones AND unrigged 2K Tripo models!)
+    const acc = buildAccessoryPack();
+    rig.root.updateMatrixWorld(true);
+    if (rig.bones.head) {
+      const ws = new THREE.Vector3();
+      rig.bones.head.getWorldScale(ws);
+      acc.headGroup.scale.setScalar(1 / Math.max(0.005, ws.x || 1));
+      acc.headGroup.position.set(0, 0.08 / Math.max(0.005, ws.x || 1), 0);
+      rig.bones.head.add(acc.headGroup);
+    } else {
+      acc.headGroup.position.set(0, 1.615, 0.015);
+      rig.wrap.add(acc.headGroup);
+    }
+    if (rig.bones.spine2 || rig.bones.spine1) {
+      const sp = (rig.bones.spine2 || rig.bones.spine1)!;
+      const ws = new THREE.Vector3();
+      sp.getWorldScale(ws);
+      acc.torsoGroup.scale.setScalar(1 / Math.max(0.005, ws.x || 1));
+      sp.add(acc.torsoGroup);
+    } else {
+      acc.torsoGroup.position.set(0, 1.32, 0.02);
+      rig.wrap.add(acc.torsoGroup);
+    }
+    actor.accPack = acc;
+
+    // Apply any saved custom Wardrobe immediately
+    const savedW = this.savedWardrobes[actor.id] || defaultWardrobe();
+    if (savedW.preset !== "original" || savedW.accessories.length || savedW.hiddenMeshes.length) {
+      applyWardrobeToRig(rig.wrap, acc, savedW);
+    }
+
     if (rig.bones.handR) {
       const hp = buildHandProps(accent);
       const ws = new THREE.Vector3();
@@ -652,14 +820,74 @@ export class CharacterSystem {
     playerZ: number,
     playerYaw: number,
     playerRiding: boolean,
-    rels: Record<string, RelState>
+    rels: Record<string, RelState>,
+    weather: WeatherMode = "chop",
+    playerHull = 100
   ): CharacterActor | null {
     let nearest: CharacterActor | null = null;
     let bestD = 3.5;
     const followNpc = this.followId ? this.npcs.find(n => n.id === this.followId) || null : null;
+    const stormy = weather === "squall";
+
+    // Schedule spontaneous GTA/Sims NPC-to-NPC overheard conversations every ~11-16s
+    this.pairChatCd -= dt;
+    if (this.pairChatCd <= 0 && !this.focusId) {
+      this.pairChatCd = 11 + Math.random() * 6;
+      const avail = this.npcs.filter(
+        n => n.def?.zone !== "sandbar" && n.id !== this.followId && !n.chatPartnerId && !n.targetPos && n.sayT <= 0
+      );
+      if (avail.length >= 2) {
+        const a = avail[Math.floor(Math.random() * avail.length)];
+        let b: CharacterActor | null = null;
+        let bd = 13;
+        for (const cand of avail) {
+          if (cand.id === a.id) continue;
+          const dist = Math.hypot(cand.x - a.x, cand.z - a.z);
+          if (dist < bd) { bd = dist; b = cand; }
+        }
+        if (b) {
+          a.chatPartnerId = b.id;
+          b.chatPartnerId = a.id;
+          a.chatTimer = 9.0;
+          b.chatTimer = 9.0;
+          const pairKey = `${a.id}:${b.id}`;
+          const script = PAIR_BANTER[pairKey] || GENERIC_DUO[Math.floor(Math.random() * GENERIC_DUO.length)];
+          a.sayTxt = `"${script[0]}"`;
+          a.sayT = 4.2;
+          a.simIcon = script[2];
+          a.simIconT = 6.5;
+          b.simIcon = "💬";
+          b.simIconT = 6.5;
+          // Partner replies 3.2s later via delayed sayCd hook
+          window.setTimeout(() => {
+            if (b && b.chatPartnerId === a.id && !this.focusId) {
+              b.sayTxt = `"${script[1]}"`;
+              b.sayT = 4.4;
+              b.simIcon = script[2];
+              b.simIconT = 4.8;
+              b.greet = 1.6;
+            }
+          }, 3200);
+        }
+      }
+    }
+
+    const usedSlots = new Set<string>();
+    for (const o of this.npcs) {
+      if (o.slotId) usedSlots.add(o.slotId);
+    }
 
     for (const n of this.npcs) {
       const def = n.def!;
+      const ridingWithPlayer = playerRiding && n.id === this.followId;
+      n.group.visible = !ridingWithPlayer;
+      if (ridingWithPlayer) {
+        // Keep logical position synced to player so they step off WITH you at Sandbar or Marina!
+        n.x = playerX;
+        n.z = playerZ;
+        continue;
+      }
+
       const isFollow = n.id === this.followId && !playerRiding;
       const dx = playerX - n.x;
       const dz = playerZ - n.z;
@@ -671,6 +899,16 @@ export class CharacterSystem {
       if (n.greet > 0) n.greet = Math.max(0, n.greet - dt);
       if (n.dramaT > 0) n.dramaT = Math.max(0, n.dramaT - dt);
       if (n.dramaCd > 0) n.dramaCd = Math.max(0, n.dramaCd - dt);
+      if (n.simIconT > 0) n.simIconT = Math.max(0, n.simIconT - dt);
+      if (n.chatTimer > 0) {
+        n.chatTimer -= dt;
+        if (n.chatTimer <= 0) n.chatPartnerId = null;
+      }
+
+      // Tick Sims Needs organically
+      n.needs.thirst = Math.min(100, n.needs.thirst + dt * 2.2);
+      n.needs.hype = Math.min(100, n.needs.hype + dt * 1.9);
+      n.needs.social = Math.min(100, n.needs.social + dt * 1.6);
 
       const rel = rels[n.id];
       const isClaim = !!(rel && (rel.claim || rel.spark >= 40));
@@ -686,6 +924,8 @@ export class CharacterSystem {
         n.sayTxt = `"Really? Strolling past me with ${followNpc.def.name}?"`;
         n.sayT = 5.4;
         n.sayCd = 14;
+        n.simIcon = "💢";
+        n.simIconT = 5.4;
         this.onDrama?.(n.id, followNpc.id);
       } else if (close && !n.wasNear && !isFollow && !this.focusId) {
         n.greet = 1.4;
@@ -699,6 +939,7 @@ export class CharacterSystem {
 
       let moving = false;
       let running = false;
+      const partner = n.chatPartnerId ? this.npcs.find(p => p.id === n.chatPartnerId) || null : null;
 
       if (isFollow && this.focusId !== n.id) {
         const gx = playerX - Math.sin(playerYaw) * 1.1 + Math.cos(playerYaw) * 1.15;
@@ -715,32 +956,97 @@ export class CharacterSystem {
             moving = true;
           }
         }
+      } else if (partner && !close && this.focusId !== n.id) {
+        // Walk up face-to-face to chat partner!
+        const cdx = partner.x - n.x, cdz = partner.z - n.z, cd = Math.hypot(cdx, cdz);
+        if (cd > 1.85) {
+          const spd = 1.85;
+          const [nx, nz] = world.clampWalk(n.x, n.z, n.x + (cdx / cd) * spd * dt, n.z + (cdz / cd) * spd * dt);
+          if (Math.hypot(nx - n.x, nz - n.z) > 0.004) {
+            n.x = nx; n.z = nz;
+            n.yaw += angDiff(Math.atan2(cdx, cdz), n.yaw) * (1 - Math.exp(-8 * dt));
+            n.speed = spd;
+            moving = true;
+          }
+        } else {
+          n.baseYaw = Math.atan2(cdx, cdz);
+        }
       } else if (def.zone !== "sandbar" && !close && this.focusId !== n.id) {
+        // Weather Shelter Reaction: during Tropical Squall, sprint under Bar Roof or Bay 7 Canopies!
+        const curSlot = n.slotId ? MARINA_SLOTS.find(s => s.id === n.slotId) : null;
+        if (stormy && (!curSlot || !curSlot.shelter) && !n.targetPos) {
+          const shelters = MARINA_SLOTS.filter(s => s.shelter && !usedSlots.has(s.id));
+          const pick = shelters[Math.floor(Math.random() * shelters.length)] || MARINA_SLOTS[0];
+          if (n.slotId) usedSlots.delete(n.slotId);
+          n.slotId = pick.id;
+          usedSlots.add(pick.id);
+          n.targetPos = [pick.x, pick.z];
+          n.baseYaw = pick.yaw;
+          n.actState = pick.act;
+          n.simIcon = "☔";
+          n.simIconT = 5.0;
+          if (n.sayCd <= 0 && Math.random() < 0.35) {
+            n.sayTxt = `"Squall's dumping—get under the roof!"`;
+            n.sayT = 3.6;
+            n.sayCd = 25;
+          }
+        }
+
         if (n.targetPos) {
           const pdx = n.targetPos[0] - n.x, pdz = n.targetPos[1] - n.z, pd = Math.hypot(pdx, pdz);
           if (pd < 0.55) {
             n.targetPos = null;
             n.actTimer = 11 + Math.random() * 10;
+            const slot = n.slotId ? MARINA_SLOTS.find(s => s.id === n.slotId) : null;
+            if (slot) {
+              n.simIcon = stormy ? "☔" : slot.icon;
+              n.simIconT = 4.2;
+              if (slot.act === "bar") n.needs.thirst = 0;
+              if (slot.act === "stage") n.needs.hype = 0;
+              if (slot.inspectSki && n.sayCd <= 0) {
+                n.sayTxt = playerHull < 65
+                  ? `"Your hull's chewed up (${Math.round(playerHull)}%)—hit Mateo in Bay 7!"`
+                  : `"Clean Vice setup at the slip. Take it out past the mega-yachts."`;
+                n.sayT = 4.4;
+                n.sayCd = 22;
+              }
+            }
           } else {
-            const spd = 1.65;
+            running = stormy;
+            const spd = stormy ? 3.8 : 1.7;
             const [nx, nz] = world.clampWalk(n.x, n.z, n.x + (pdx / pd) * spd * dt, n.z + (pdz / pd) * spd * dt);
             if (Math.hypot(nx - n.x, nz - n.z) > 0.004) {
               n.x = nx; n.z = nz;
-              n.yaw += angDiff(Math.atan2(pdx, pdz), n.yaw) * (1 - Math.exp(-7 * dt));
+              n.yaw += angDiff(Math.atan2(pdx, pdz), n.yaw) * (1 - Math.exp(-7.5 * dt));
               n.speed = spd;
               moving = true;
             } else {
               n.targetPos = null;
-              n.actTimer = 5;
+              n.actTimer = 4;
             }
           }
         } else {
           n.actTimer -= dt;
           if (n.actTimer <= 0) {
-            const st = MARINA_STATIONS[Math.floor(Math.random() * MARINA_STATIONS.length)];
-            n.targetPos = [st.x, st.z];
-            n.baseYaw = st.yaw;
-            n.actState = st.act;
+            if (n.slotId) usedSlots.delete(n.slotId);
+            // Sims-style need-weighted slot selection!
+            const pool = MARINA_SLOTS.filter(s => !usedSlots.has(s.id) && (!stormy || s.shelter));
+            const wantAct: ActivityType =
+              stormy ? "bar"
+              : n.needs.thirst > 72 ? "bar"
+              : n.needs.hype > 72 ? "stage"
+              : def.id === "mateo" ? "wrench"
+              : "lookout";
+            const preferred = pool.filter(s => s.act === wantAct);
+            const pick =
+              preferred.length ? preferred[Math.floor(Math.random() * preferred.length)]
+              : pool.length ? pool[Math.floor(Math.random() * pool.length)]
+              : MARINA_SLOTS[Math.floor(Math.random() * MARINA_SLOTS.length)];
+            n.slotId = pick.id;
+            usedSlots.add(pick.id);
+            n.targetPos = [pick.x, pick.z];
+            n.baseYaw = pick.yaw;
+            n.actState = pick.act;
           }
         }
       }
@@ -749,15 +1055,21 @@ export class CharacterSystem {
         n.speed = 0;
         const wantYaw = (close || isFollow || this.focusId === n.id || n.dramaT > 0)
           ? Math.atan2(dx, dz)
-          : n.baseYaw + Math.sin(t * 0.55 + n.bob) * 0.2;
-        n.yaw += angDiff(wantYaw, n.yaw) * (1 - Math.exp(-(close ? 7 : 2.5) * dt));
+          : partner
+            ? Math.atan2(partner.x - n.x, partner.z - n.z)
+            : n.baseYaw + Math.sin(t * 0.55 + n.bob) * 0.16;
+        n.yaw += angDiff(wantYaw, n.yaw) * (1 - Math.exp(-(close || partner ? 7 : 2.5) * dt));
       }
 
       n.group.position.set(n.x, 0, n.z);
       n.group.rotation.y = n.yaw;
 
-      const lookY = d < 7.5 || this.focusId === n.id ? Math.atan2(dx, dz) : null;
-      this.animateActor(n, dt, t, moving, running, this.focusId === n.id, lookY);
+      const talkingNow = this.focusId === n.id || (!!partner && n.sayT > 0);
+      const lookY =
+        d < 7.5 || this.focusId === n.id ? Math.atan2(dx, dz)
+        : partner ? Math.atan2(partner.x - n.x, partner.z - n.z)
+        : null;
+      this.animateActor(n, dt, t, moving, running, talkingNow, lookY);
 
       if (n.ring) {
         n.ring.visible = !this.focusId;

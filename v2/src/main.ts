@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { CamMode, MissionState, PlayMode, TalkCamAngle, WeatherMode } from "./types";
+import type { CamMode, CharacterWardrobe, MissionState, PlayMode, TalkCamAngle, WeatherMode, WorldSpot } from "./types";
 import { HERO_OUTFITS, SKIS } from "./data/skis";
 import { EngineRenderer } from "./engine/renderer";
 import { MiamiWorld } from "./engine/world";
@@ -50,9 +50,14 @@ class HoleshotV2 {
   private tmpL = new THREE.Vector3();
   private projV = new THREE.Vector3();
 
+  // Dedicated cinema dialogue key & cyan rim fill lights (short-radius portrait fill, zero deck glare)
+  private talkKeyLight = new THREE.PointLight(0xffe2be, 0, 3.2, 2.0);
+  private talkRimLight = new THREE.PointLight(0x35e2f5, 0, 3.0, 2.0);
+
   private clock = 0;
   private lastTs = performance.now();
   private lightningCd = 7;
+  private pierRoarCd = 0;
   private floats: FloatBadge[] = [];
   private droplets: { x: number; y: number; r: number; a: number }[] = [];
   private gpsTarget: { x: number; z: number; label: string } | null = null;
@@ -75,7 +80,9 @@ class HoleshotV2 {
   };
 
   constructor() {
+    this.engine.scene.add(this.talkKeyLight, this.talkRimLight);
     this.audio.radioOn = this.save.radioOn;
+    this.chars.setSavedWardrobes(this.save.wardrobe);
     this.setWeather(this.save.weather, false);
 
     // Sync already-collected Stiltsville hidden caches
@@ -120,6 +127,8 @@ class HoleshotV2 {
       onUpgradeSki: part => this.upgradeSki(part),
       onRepairHull: free => this.repairHull(!!free),
       onSelectOutfit: outfitId => this.selectOutfit(outfitId),
+      onUpdateWardrobe: (charId, w) => this.updateWardrobe(charId, w),
+      onWorldSpot: spot => this.handleWorldSpot(spot),
       onSetWeather: w => this.setWeather(w, true),
       onToggleRadio: () => {
         this.save.radioOn = !this.save.radioOn;
@@ -128,6 +137,9 @@ class HoleshotV2 {
       },
       onToggleFollow: id => {
         this.chars.followId = id;
+        if (this.mode === "ski") {
+          void this.ski.setPassenger(id, id ? this.save.wardrobe[id] : undefined);
+        }
       },
       onTeleportTo: (x, z, label) => this.teleport(x, z, label),
       onSetGps: target => {
@@ -156,6 +168,7 @@ class HoleshotV2 {
       this.ski.setSki(this.save.skiId)
     ]);
     this.save = cloud;
+    this.chars.setSavedWardrobes(this.save.wardrobe);
     this.setWeather(this.save.weather, false);
     for (const c of this.world.stiltCaches) {
       if (this.save.cachesFound.includes(c.id)) c.found = true;
@@ -165,6 +178,56 @@ class HoleshotV2 {
     await this.chars.spawnCast(undefined, ["camille", "nico"]);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  }
+
+  private updateWardrobe(charId: string, w: CharacterWardrobe) {
+    this.save.wardrobe[charId] = w;
+    this.chars.applyCharacterWardrobe(charId, w);
+    if (this.ski.passengerId === charId) {
+      void this.ski.setPassenger(charId, w);
+    }
+    persistSave(this.save);
+  }
+
+  private handleWorldSpot(spot: WorldSpot) {
+    if (spot.id === "bar") {
+      if (this.save.cash < 150) {
+        this.audio.sfx("alert");
+        this.hud.showToast("Need $150 to buy a round at Vice Bar!", 2.4);
+        return;
+      }
+      this.save.cash -= 150;
+      const cnt = this.chars.triggerCrowdReaction(spot.x, spot.z, "bar_round", this.save.rels);
+      this.pushFloat(spot.x, 2.25, spot.z, "🍸 ROUND BOUGHT!", "#ff4fa3");
+      this.audio.sfx("cash");
+      this.hud.showToast(`Bought a round at Vice Bar! +6 Bond with ${cnt || "nearby"} crew`, 2.8);
+      persistSave(this.save);
+    } else if (spot.id === "stage") {
+      this.world.pulseStageBoost = 5.0;
+      const cnt = this.chars.triggerCrowdReaction(spot.x, spot.z, "stage_hype");
+      this.save.rep += 15;
+      this.pushFloat(spot.x, 2.25, spot.z, "🎵 +15 REP", "#35e2f5");
+      this.audio.sfx("go");
+      this.hud.showToast(`Hyped East Sound Stage! (${cnt} vibing · +15 Rep)`, 2.6);
+      persistSave(this.save);
+    } else if (spot.id === "bay7") {
+      if (this.save.hull >= 100) {
+        this.hud.showToast("Your jet ski hull is already 100% mint!", 2.0);
+        return;
+      }
+      this.repairHull((this.save.rels["mateo"]?.bond || 0) >= 40);
+    } else if (spot.id === "campfire") {
+      this.save.heat = 0;
+      if (this.chars.followId && this.save.rels[this.chars.followId]) {
+        const rel = this.save.rels[this.chars.followId];
+        rel.bond = Math.min(100, rel.bond + 4);
+        rel.spark = Math.min(100, rel.spark + 4);
+      }
+      this.pushFloat(spot.x, 2.25, spot.z, "🔥 HEAT CLEARED", "#ffd15c");
+      this.audio.sfx("ui");
+      this.hud.showToast("Chilled by the Sandbar fire! Wanted heat cleared.", 2.6);
+      persistSave(this.save);
     }
   }
 
@@ -180,9 +243,16 @@ class HoleshotV2 {
     this.mode = "ski";
     this.chars.player.group.visible = false;
     this.ski.setRiderVisible(true);
+    const fid = this.chars.followId;
+    void this.ski.setPassenger(fid, fid ? this.save.wardrobe[fid] : undefined);
     this.camYaw = this.ski.yaw + Math.PI;
     this.audio.sfx("boost");
-    this.hud.showToast("Open water! Use left thumb to carve, right buttons for Throttle & Boost", 3.2);
+    if (fid) {
+      const comp = this.chars.npcs.find(n => n.id === fid);
+      this.hud.showToast(`${comp?.def?.name || fid} hopped on back! Hold & drag Ride Pad to carve & boost.`, 3.2);
+    } else {
+      this.hud.showToast("Open water! Hold & drag the Ride Pad to carve, slide UP to Boost.", 3.0);
+    }
   }
 
   private stepOffSki() {
@@ -190,20 +260,35 @@ class HoleshotV2 {
     this.mode = "foot";
     this.ski.speed = 0;
     this.ski.setRiderVisible(false);
+    void this.ski.setPassenger(null);
     this.chars.player.group.visible = true;
     if (onSandbar) {
       this.chars.player.x = this.world.sandbarCenter.x - 4;
       this.chars.player.z = this.world.sandbarCenter.y + 4;
-      this.hud.showToast("Stepped onto Sandbar Party Island", 2.4);
     } else {
       this.chars.player.x = 0;
       this.chars.player.z = 9.2;
       this.ski.x = 0;
       this.ski.z = 14.5;
       this.ski.yaw = 0;
-      this.hud.showToast("Docked at Bayfront Marina", 2.2);
     }
     this.chars.player.group.position.set(this.chars.player.x, 0, this.chars.player.z);
+
+    if (this.chars.followId) {
+      const comp = this.chars.npcs.find(n => n.id === this.chars.followId);
+      if (comp) {
+        comp.x = this.chars.player.x + 1.5;
+        comp.z = this.chars.player.z - 0.8;
+        comp.group.position.set(comp.x, 0, comp.z);
+        comp.group.visible = true;
+        this.hud.showToast(
+          onSandbar ? `Arrived at Sandbar Island with ${comp.def?.name || comp.id}!` : `Docked at Bayfront Marina with ${comp.def?.name || comp.id}`,
+          2.6
+        );
+        return;
+      }
+    }
+    this.hud.showToast(onSandbar ? "Stepped onto Sandbar Party Island" : "Docked at Bayfront Marina", 2.2);
   }
 
   private teleport(x: number, z: number, label: string) {
@@ -561,14 +646,22 @@ class HoleshotV2 {
       }
     }
 
-    // 3. Update Living 3D Crew & World Environment
+    // 3. Update Living 3D Crew (GTA + Sims Autonomy) & World Environment
+    if (this.pierRoarCd > 0) this.pierRoarCd -= dt;
+    if (this.mode === "ski" && this.ski.boostActive && this.ski.z < 36 && this.pierRoarCd <= 0) {
+      this.pierRoarCd = 12;
+      this.chars.triggerCrowdReaction(this.ski.x, Math.min(8, this.ski.z), "ski_roar");
+    }
+
     const activeX = this.mode === "ski" ? this.ski.x : pl.x;
     const activeZ = this.mode === "ski" ? this.ski.z : pl.z;
     const nearNpc = this.chars.updateNPCs(
       dt, this.clock, this.world, activeX, activeZ,
       this.mode === "ski" ? this.ski.yaw : pl.yaw,
       this.mode === "ski",
-      this.save.rels
+      this.save.rels,
+      this.save.weather,
+      this.save.hull
     );
 
     this.world.update(
@@ -593,31 +686,41 @@ class HoleshotV2 {
       stormy
     );
 
-    // 5. Camera Choreography (Over-the-Shoulder Dialogue / Foot Third-Person / Ski Chase / Ski Helmet Cam)
+    // 5. Camera Choreography (Dead-Center Close-Up / OTS / Two-Shot + Cinema Key & Rim Cutscene Lights)
     const k = 1 - Math.exp(-7.5 * dt);
     const focusNpc = this.chars.focusId ? this.chars.npcs.find(n => n.id === this.chars.focusId) || null : null;
     if (focusNpc && this.mode === "foot") {
+      const kCut = 1 - Math.exp(-13.0 * dt);
       const mx = (pl.x + focusNpc.x) * 0.5, mz = (pl.z + focusNpc.z) * 0.5;
       const dx = focusNpc.x - pl.x, dz = focusNpc.z - pl.z, dl = Math.max(0.5, Math.hypot(dx, dz));
       const ux = dx / dl, uz = dz / dl;
       const rx = -uz, rz = ux;
-      const sway = Math.sin(this.clock * 0.72) * 0.04;
+      const sway = Math.sin(this.clock * 0.72) * 0.02;
       if (this.talkCam === "closeup") {
-        this.tmpV.set(focusNpc.x - ux * 1.45 + rx * (0.38 + sway), 1.66 + Math.sin(this.clock * 0.9) * 0.02, focusNpc.z - uz * 1.45 + rz * (0.38 + sway));
-        this.tmpL.set(focusNpc.x, 1.56, focusNpc.z);
+        // Exact dead-center portrait hero framing!
+        this.tmpV.set(focusNpc.x - ux * 1.40 + rx * sway, 1.58 + Math.sin(this.clock * 0.9) * 0.012, focusNpc.z - uz * 1.40 + rz * sway);
+        this.tmpL.set(focusNpc.x, 1.46, focusNpc.z);
       } else if (this.talkCam === "twoshot") {
         this.tmpV.set(mx + rx * (2.65 + sway), 1.78, mz + rz * (2.65 + sway));
         this.tmpL.set(mx, 1.46, mz);
       } else {
-        this.tmpV.set(pl.x - ux * 2.15 + rx * (1.35 + sway), 1.84 + Math.sin(this.clock * 0.95) * 0.03, pl.z - uz * 2.15 + rz * (1.35 + sway));
+        this.tmpV.set(pl.x - ux * 2.15 + rx * (1.28 + sway), 1.82 + Math.sin(this.clock * 0.95) * 0.025, pl.z - uz * 2.15 + rz * (1.28 + sway));
         this.tmpL.set(mx, 1.48, mz);
       }
-      this.camPos.lerp(this.tmpV, k);
-      this.camLook.lerp(this.tmpL, k);
-      const wantFov = this.talkCam === "closeup" ? (window.innerWidth < window.innerHeight ? 44 : 36) : (window.innerWidth < window.innerHeight ? 54 : 44);
-      this.engine.camera.fov += (wantFov - this.engine.camera.fov) * k;
+      // Subtle Hollywood warm key light + Miami cyan rim highlight on focused NPC (zero floor glare!)
+      this.talkKeyLight.position.set(focusNpc.x - ux * 0.85 - rx * 0.45, 1.92, focusNpc.z - uz * 0.85 - rz * 0.45);
+      this.talkKeyLight.intensity += (0.52 - this.talkKeyLight.intensity) * kCut;
+      this.talkRimLight.position.set(focusNpc.x + ux * 0.75 + rx * 0.55, 1.92, focusNpc.z + uz * 0.75 + rz * 0.55);
+      this.talkRimLight.intensity += (0.45 - this.talkRimLight.intensity) * kCut;
+
+      this.camPos.lerp(this.tmpV, kCut);
+      this.camLook.lerp(this.tmpL, kCut);
+      const wantFov = this.talkCam === "closeup" ? (window.innerWidth < window.innerHeight ? 42 : 35) : (window.innerWidth < window.innerHeight ? 54 : 44);
+      this.engine.camera.fov += (wantFov - this.engine.camera.fov) * kCut;
       this.engine.camera.updateProjectionMatrix();
     } else if (this.mode === "ski") {
+      this.talkKeyLight.intensity *= 0.85;
+      this.talkRimLight.intensity *= 0.85;
       const baseFov = (window.innerWidth < window.innerHeight ? 68 : 56) + (this.ski.boostActive ? 10 : 0) + (this.ski.apexSurge > 0 ? 6 : 0);
       this.engine.camera.fov += (baseFov - this.engine.camera.fov) * (1 - Math.exp(-6 * dt));
       this.engine.camera.updateProjectionMatrix();
@@ -652,6 +755,8 @@ class HoleshotV2 {
         this.camLook.lerp(this.tmpL, 1 - Math.exp(-10 * dt));
       }
     } else {
+      this.talkKeyLight.intensity *= 0.85;
+      this.talkRimLight.intensity *= 0.85;
       const targetFov = window.innerWidth < window.innerHeight ? 62 : 50;
       if (Math.abs(this.engine.camera.fov - targetFov) > 0.2) {
         this.engine.camera.fov += (targetFov - this.engine.camera.fov) * k;
@@ -673,7 +778,7 @@ class HoleshotV2 {
     // 6. Render 3D Scene w/ UnrealBloom Post-Processing
     this.engine.render();
 
-    // 7. Render 2D World Overlay (3D Nameplates, Speech Bubbles, Floating Badges, Helmet Visor Droplets)
+    // 7. Render 2D World Overlay (3D Nameplates, Sims Activity Icons, Speech Bubbles, Floating Badges, Rain/Droplets)
     this.render2DOverlay(dt);
 
     // 8. Sync Portrait GTA HUD & Mini-Map
@@ -682,6 +787,18 @@ class HoleshotV2 {
     const nearSandbarDock = Math.hypot(this.ski.x - this.world.sandbarCenter.x, this.ski.z - this.world.sandbarCenter.y) < 34;
     const canDock = nearMarinaDock ? "Bayfront Pier" : nearSandbarDock ? "Sandbar Island" : null;
     const zone = this.world.zoneNameAt(activeX, activeZ, this.mode === "ski");
+
+    let nearSpot: WorldSpot | null = null;
+    if (this.mode === "foot") {
+      let bestD = Infinity;
+      for (const sp of this.world.worldSpots) {
+        const d = Math.hypot(pl.x - sp.x, pl.z - sp.z);
+        if (d < sp.rad && d < bestD) {
+          bestD = d;
+          nearSpot = sp;
+        }
+      }
+    }
 
     // Auto-clear custom GPS waypoint when player arrives
     if (this.gpsTarget && Math.hypot(activeX - this.gpsTarget.x, activeZ - this.gpsTarget.z) < 18) {
@@ -703,7 +820,8 @@ class HoleshotV2 {
       this.chars,
       this.world,
       this.camYaw,
-      this.gpsTarget
+      this.gpsTarget,
+      nearSpot
     );
   };
 
@@ -791,6 +909,26 @@ class HoleshotV2 {
           ctx.fillRect(p[0] - tw / 2, p[1] + 9, tw, 2.5);
           ctx.fillStyle = "#ffffff";
           ctx.fillText(label, p[0], p[1]);
+
+          // Floating Sims Activity / Mood Icon Badge (🍸 🎵 🔧 💬 🚤 ☔ 🔥)
+          if (n.simIcon && n.simIconT > 0 && n.sayT <= 0) {
+            const bobY = Math.sin(this.clock * 4.2 + n.bob) * 3.5;
+            const iy = p[1] - 26 + bobY;
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, n.simIconT / 0.6);
+            ctx.fillStyle = "rgba(10, 18, 30, 0.90)";
+            ctx.beginPath();
+            ctx.arc(p[0], iy, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = def.color;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.font = "14px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(n.simIcon, p[0], iy + 1);
+            ctx.restore();
+          }
         }
 
         if (n.sayT > 0 && n.sayTxt && !this.chars.focusId) {
