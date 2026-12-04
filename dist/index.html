@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/assets/index-B-wiLSYW.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CTw1b9iB.css">
+  <script type="module" crossorigin src="/assets/index-BPaNuRV5.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BF2ZeuR0.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -50,6 +50,13 @@
         <div id="hud-stars" class="stars" aria-label="Wanted level"></div>
       </div>
     </div>
+
+    <!-- Live GPS Directional Compass Pill (tap to open Map) -->
+    <button id="nav-pill" class="nav-pill" type="button" hidden>
+      <span id="nav-arrow" class="nav-arrow">▲</span>
+      <b id="nav-label">SANDBAR PARTY</b>
+      <span id="nav-dist">142m</span>
+    </button>
 
     <!-- Race / Chase / Stunt Center Banner -->
     <div id="banner" class="banner" hidden></div>
@@ -156,7 +163,8 @@
         <span class="ph-net">5G · BAYFRONT</span>
       </div>
       <div class="phone-tabs" id="phone-tabs">
-        <button data-tab="missions" class="active" type="button">Missions</button>
+        <button data-tab="map" type="button">Map</button>
+        <button data-tab="missions" class="active" type="button">Events</button>
         <button data-tab="contacts" type="button">Crew</button>
         <button data-tab="garage" type="button">Garage</button>
         <button data-tab="vibe" type="button">Vibe</button>

@@ -23,6 +23,7 @@ export interface HudCallbacks {
   onToggleRadio: () => void;
   onToggleFollow: (npcId: string | null) => void;
   onTeleportTo: (x: number, z: number, label: string) => void;
+  onSetGps: (target: { x: number; z: number; label: string } | null) => void;
   onOrbitDrag: (dx: number, dy: number) => void;
   onSaveChanged: () => void;
   onSfx: (k: "cash" | "alert" | "ui" | "boost") => void;
@@ -43,7 +44,7 @@ export class GtaHud {
   public dialogueNpc: CharacterActor | null = null;
 
   private readonly cb: HudCallbacks;
-  private phoneTab: "missions" | "contacts" | "garage" | "vibe" = "missions";
+  private phoneTab: "map" | "missions" | "contacts" | "garage" | "vibe" = "missions";
   private toastTimer = 0;
   private bannerTimer = 0;
   private dlgBusy = false;
@@ -155,7 +156,12 @@ export class GtaHud {
     });
     $<HTMLButtonElement>("radar-wrap").addEventListener("click", () => {
       this.cb.onSfx("ui");
-      this.phoneTab = "missions";
+      this.phoneTab = "map";
+      this.togglePhone(true);
+    });
+    $<HTMLButtonElement>("nav-pill").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.phoneTab = "map";
       this.togglePhone(true);
     });
     $<HTMLButtonElement>("phone-close").addEventListener("click", () => this.togglePhone(false));
@@ -313,6 +319,10 @@ export class GtaHud {
   private onToggleTts: (() => void) | null = null;
   private currentSave: SaveState | null = null;
   private currentChars: CharacterSystem | null = null;
+  private currentWorld: MiamiWorld | null = null;
+  private currentSki: JetSkiSystem | null = null;
+  private currentGps: { x: number; z: number; label: string } | null = null;
+  private currentMode: PlayMode = "foot";
 
   public syncState(
     save: SaveState,
@@ -326,10 +336,15 @@ export class GtaHud {
     ski: JetSkiSystem,
     chars: CharacterSystem,
     world: MiamiWorld,
-    camYaw: number
+    camYaw: number,
+    gps: { x: number; z: number; label: string } | null
   ) {
     this.currentSave = save;
     this.currentChars = chars;
+    this.currentWorld = world;
+    this.currentSki = ski;
+    this.currentGps = gps;
+    this.currentMode = mode;
 
     $<HTMLDivElement>("hud-zone").textContent = zone;
     $<HTMLDivElement>("hud-cash").textContent = `$${Math.round(save.cash).toLocaleString()}`;
@@ -415,28 +430,64 @@ export class GtaHud {
       if (canDockHere) $<HTMLElement>("btn-dock-sub").textContent = canDockHere;
     }
 
-    // Rotating Circular GTA Mini-Map Radar
-    this.drawRadar(
-      onSki ? ski.x : chars.player.x,
-      onSki ? ski.z : chars.player.z,
-      onSki ? ski.yaw : camYaw,
-      onSki,
-      chars,
-      ski,
-      world,
-      mission
-    );
+    // Determine active GPS target (Mission Waypoint > Custom GPS > Helpful Free-Roam Guide)
+    const px = onSki ? ski.x : chars.player.x;
+    const pz = onSki ? ski.z : chars.player.z;
+    const fx = onSki ? Math.sin(ski.yaw) : -Math.sin(camYaw);
+    const fz = onSki ? Math.cos(ski.yaw) : -Math.cos(camYaw);
+    const rx = -fz;
+    const rz = fx;
+
+    let activeNav: { x: number; z: number; label: string; isMission: boolean } | null = null;
+    if (mission.waypoint) {
+      const lbl =
+        mission.kind === "race" || mission.kind === "grudge"
+          ? `GATE ${mission.nextGate + 1}/${mission.totalGates}`
+          : mission.dropIdx < mission.totalDrops
+            ? `DROP ${mission.dropIdx + 1}/${mission.totalDrops}`
+            : "MARINA DOCK";
+      activeNav = { x: mission.waypoint[0], z: mission.waypoint[1], label: lbl, isMission: true };
+    } else if (gps) {
+      activeNav = { x: gps.x, z: gps.z, label: gps.label.toUpperCase(), isMission: false };
+    } else if (onSki && Math.hypot(px, pz - 14.5) > 55) {
+      activeNav = { x: 0, z: 14.5, label: "MARINA DOCK", isMission: false };
+    } else if (!onSki && !nearSlip && Math.hypot(px - ski.x, pz - ski.z) > 10) {
+      activeNav = { x: ski.x, z: ski.z, label: "YOUR SKI", isMission: false };
+    }
+
+    const navPill = $<HTMLButtonElement>("nav-pill");
+    if (activeNav && !this.dialogueNpc && !this.phoneOpen) {
+      const dx = activeNav.x - px;
+      const dz = activeNav.z - pz;
+      const dist = Math.round(Math.hypot(dx, dz));
+      const rightD = dx * rx + dz * rz;
+      const fwdD = dx * fx + dz * fz;
+      const relDeg = (Math.atan2(rightD, fwdD) * 180) / Math.PI;
+      navPill.hidden = false;
+      navPill.classList.toggle("race", activeNav.isMission);
+      $<HTMLSpanElement>("nav-arrow").style.transform = `rotate(${relDeg.toFixed(1)}deg)`;
+      $<HTMLElement>("nav-label").textContent = activeNav.label;
+      $<HTMLSpanElement>("nav-dist").textContent = `${dist}m`;
+    } else {
+      navPill.hidden = true;
+    }
+
+    // Rotating Circular GTA Mini-Map Radar (true forward-up, non-mirrored!)
+    this.drawRadar(px, pz, fx, fz, rx, rz, onSki, chars, ski, world, activeNav);
   }
 
   private drawRadar(
     px: number,
     pz: number,
-    heading: number,
+    fx: number,
+    fz: number,
+    rx: number,
+    rz: number,
     riding: boolean,
     chars: CharacterSystem,
     ski: JetSkiSystem,
     world: MiamiWorld,
-    mission: MissionState
+    activeNav: { x: number; z: number; label: string; isMission: boolean } | null
   ) {
     const ctx = this.radarCtx;
     const W = this.radarCanvas.width, H = this.radarCanvas.height;
@@ -447,30 +498,48 @@ export class GtaHud {
     ctx.fillStyle = "#081626";
     ctx.fillRect(0, 0, W, H);
 
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(heading); // rotates with player heading like GTA!
+    // Exact camera/ski-aligned projection: straight ahead = UP (-Y), right = RIGHT (+X)
+    const toR = (wx: number, wz: number): [number, number] => {
+      const dx = wx - px, dz = wz - pz;
+      return [cx + (dx * rx + dz * rz) * scale, cy - (dx * fx + dz * fz) * scale];
+    };
 
-    const toR = (wx: number, wz: number): [number, number] => [(wx - px) * scale, (wz - pz) * scale];
+    // Subtle distance rings
+    ctx.strokeStyle = "rgba(53, 226, 245, 0.14)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, cx * 0.48, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Draw world-aligned rectangles via 4 projected corners (zero mirroring!)
+    const drawPolyRect = (x0: number, z0: number, w: number, h: number, fill: string) => {
+      const p1 = toR(x0, z0);
+      const p2 = toR(x0 + w, z0);
+      const p3 = toR(x0 + w, z0 + h);
+      const p4 = toR(x0, z0 + h);
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]);
+      ctx.lineTo(p3[0], p3[1]);
+      ctx.lineTo(p4[0], p4[1]);
+      ctx.closePath();
+      ctx.fill();
+    };
 
     // Marina pier footprint
-    ctx.fillStyle = "rgba(210, 224, 240, 0.24)";
-    const drawRect = (x0: number, z0: number, w: number, h: number) => {
-      const [rx, rz] = toR(x0, z0);
-      ctx.fillRect(rx, rz, w * scale, h * scale);
-    };
-    drawRect(-7, -9.8, 14, 21.6);
-    drawRect(-15.5, -21.8, 31, 12.6);
-    drawRect(-15, -9.8, 8.4, 16.4);
-    drawRect(6.5, -9.8, 7.4, 13);
+    const pierCol = "rgba(210, 224, 240, 0.28)";
+    drawPolyRect(-7, -9.8, 14, 21.6, pierCol);
+    drawPolyRect(-15.5, -21.8, 31, 12.6, pierCol);
+    drawPolyRect(-15, -9.8, 8.4, 16.4, pierCol);
+    drawPolyRect(6.5, -9.8, 7.4, 13, pierCol);
 
     // Causeway Bridge line
-    ctx.fillStyle = "rgba(180, 195, 210, 0.35)";
-    drawRect(-220, 218, 440, 14);
+    drawPolyRect(-220, 218, 440, 14, "rgba(180, 195, 210, 0.38)");
 
     // Sandbar Island
     const [sx, sz] = toR(world.sandbarCenter.x, world.sandbarCenter.y);
-    ctx.fillStyle = "rgba(235, 211, 167, 0.45)";
+    ctx.fillStyle = "rgba(235, 211, 167, 0.52)";
     ctx.beginPath();
     ctx.arc(sx, sz, 20 * scale, 0, Math.PI * 2);
     ctx.fill();
@@ -495,10 +564,10 @@ export class GtaHud {
 
     // AI Racers
     for (const r of ski.aiRacers) {
-      const [rx, rz] = toR(r.x, r.z);
+      const [ax, az] = toR(r.x, r.z);
       ctx.fillStyle = "#ff5a36";
       ctx.beginPath();
-      ctx.arc(rx, rz, 5, 0, Math.PI * 2);
+      ctx.arc(ax, az, 5, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -511,32 +580,44 @@ export class GtaHud {
       ctx.fill();
     }
 
-    // Active Mission Waypoint Beacon (clamped to radar edge if far!)
-    if (mission.waypoint) {
-      let [wx, wz] = toR(mission.waypoint[0], mission.waypoint[1]);
-      const d = Math.hypot(wx, wz);
+    // Active GPS / Mission Waypoint Beacon (clamped to radar edge if far!)
+    if (activeNav) {
+      const [rawX, rawZ] = toR(activeNav.x, activeNav.z);
+      let vx = rawX - cx, vz = rawZ - cy;
+      const d = Math.hypot(vx, vz);
       const maxD = cx - 14;
-      if (d > maxD) { wx = (wx / d) * maxD; wz = (wz / d) * maxD; }
-      ctx.strokeStyle = "#ffd15c";
+      if (d > maxD) { vx = (vx / d) * maxD; vz = (vz / d) * maxD; }
+      const wx = cx + vx, wz = cy + vz;
+      const col = activeNav.isMission ? "#ffd15c" : "#35e2f5";
+      ctx.strokeStyle = col;
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(wx, wz, 8, 0, Math.PI * 2);
+      ctx.arc(wx, wz, 8.5, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = "#ffd15c";
+      ctx.fillStyle = col;
       ctx.beginPath();
       ctx.arc(wx, wz, 4, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.restore();
+    // Rotating North ("N" = Open Bay +Z) indicator on radar rim
+    const northR = cx - 13;
+    const nX = cx + rz * northR;
+    const nY = cy - fz * northR;
+    const nEl = document.querySelector(".radar-n") as HTMLElement | null;
+    if (nEl) {
+      nEl.style.left = `${(nX / W) * 100}%`;
+      nEl.style.top = `${(nY / H) * 100}%`;
+      nEl.style.transform = "translate(-50%, -50%)";
+    }
 
-    // Player Arrow Dead-Center
+    // Player Arrow Dead-Center pointing straight UP (forward!)
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.moveTo(cx, cy - 9);
-    ctx.lineTo(cx + 6, cy + 7);
+    ctx.moveTo(cx, cy - 10);
+    ctx.lineTo(cx + 6.5, cy + 7.5);
     ctx.lineTo(cx, cy + 3.5);
-    ctx.lineTo(cx - 6, cy + 7);
+    ctx.lineTo(cx - 6.5, cy + 7.5);
     ctx.closePath();
     ctx.fill();
   }
@@ -693,7 +774,42 @@ export class GtaHud {
     const clockMap: Record<TimeOfDay, string> = { dawn: "6:18 AM", noon: "1:45 PM", sunset: "7:24 PM", night: "11:40 PM" };
     $<HTMLSpanElement>("ph-clock").textContent = clockMap[save.time];
 
-    if (this.phoneTab === "missions") {
+    if (this.phoneTab === "map") {
+      this.addPhoneSection(body, "BISCAYNE BAY GPS MAP");
+      const wrap = document.createElement("div");
+      wrap.className = "map-card";
+      const cv = document.createElement("canvas");
+      cv.className = "map-canvas";
+      cv.width = 640;
+      cv.height = 440;
+      wrap.appendChild(cv);
+      body.appendChild(wrap);
+      this.drawFullMap(cv);
+
+      const landmarks: { label: string; sub: string; x: number; z: number; tpX: number; tpZ: number }[] = [
+        { label: "Bayfront Marina", sub: "Pier, Bar, Stage & Your Ski Slip", x: 0, z: 14.5, tpX: 0, tpZ: 6.2 },
+        { label: "Sandbar Party Island", sub: "Offshore turquoise shoal · Hang with Hap", x: 148, z: 128, tpX: 148, tpZ: 134 },
+        { label: "Pro Buoy Circuit Start", sub: "8-Gate Biscayne Bay championship track", x: 0, z: 56, tpX: 0, tpZ: 14.5 },
+        { label: "Venetian Causeway Bridge", sub: "Cut under concrete pylons to lose Patrol", x: 0, z: 225, tpX: 0, tpZ: 14.5 },
+        { label: "Neon Stunt Ramp", sub: "Launch big air for cash & rep", x: 38, z: 74, tpX: 0, tpZ: 14.5 }
+      ];
+      this.addPhoneSection(body, "SET GPS WAYPOINT");
+      for (const lm of landmarks) {
+        const isPinned = this.currentGps?.label === lm.label;
+        this.addPhoneCard(
+          body,
+          "",
+          lm.label,
+          lm.sub,
+          isPinned ? "CLEAR" : "PIN GPS",
+          isPinned ? "ph-go on" : "ph-go",
+          () => {
+            this.cb.onSetGps(isPinned ? null : { x: lm.x, z: lm.z, label: lm.label });
+            this.togglePhone(false);
+          }
+        );
+      }
+    } else if (this.phoneTab === "missions") {
       this.addPhoneSection(body, "OPEN-WATER EVENTS");
       this.addPhoneCard(body, "", "Pro Buoy Circuit (2 Laps)", "6 GLB racers · Win $3,500 + 80 Rep", "RACE", "ph-go", () => {
         this.togglePhone(false);
@@ -862,5 +978,102 @@ export class GtaHud {
     };
     row.appendChild(btn);
     parent.appendChild(row);
+  }
+
+  private drawFullMap(cv: HTMLCanvasElement) {
+    const ctx = cv.getContext("2d");
+    const world = this.currentWorld;
+    const ski = this.currentSki;
+    const chars = this.currentChars;
+    if (!ctx || !world || !ski || !chars) return;
+
+    const W = cv.width, H = cv.height;
+    ctx.fillStyle = "#06182c";
+    ctx.fillRect(0, 0, W, H);
+
+    // Map world [-220..220] X and [-35..265] Z -> canvas (Z increases UP so Open Bay is North!)
+    const toM = (wx: number, wz: number): [number, number] => [
+      W * 0.5 - (wx / 420) * (W - 44),
+      H - 28 - ((wz + 30) / 300) * (H - 56)
+    ];
+
+    // Grid lines
+    ctx.strokeStyle = "rgba(53, 226, 245, 0.08)";
+    ctx.lineWidth = 1;
+    for (let x = -180; x <= 180; x += 60) {
+      const [mx] = toM(x, 0);
+      ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, H); ctx.stroke();
+    }
+    for (let z = 0; z <= 240; z += 60) {
+      const [, my] = toM(0, z);
+      ctx.beginPath(); ctx.moveTo(0, my); ctx.lineTo(W, my); ctx.stroke();
+    }
+
+    // Pro Buoy Race Circuit dashed loop
+    ctx.strokeStyle = "rgba(255, 79, 163, 0.45)";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    world.raceGates.forEach((g, i) => {
+      const [gx, gy] = toM(g.x, g.z);
+      if (i === 0) ctx.moveTo(gx, gy);
+      else ctx.lineTo(gx, gy);
+    });
+    ctx.closePath();
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Venetian Causeway Bridge
+    const [, by] = toM(0, 225);
+    ctx.fillStyle = "rgba(180, 195, 210, 0.5)";
+    ctx.fillRect(16, by - 5, W - 32, 10);
+
+    // Bayfront Marina Pier
+    const [mx, my] = toM(0, 0);
+    ctx.fillStyle = "rgba(220, 232, 244, 0.72)";
+    ctx.fillRect(mx - 22, my - 10, 44, 24);
+
+    // Sandbar Party Island
+    const [sx, sy] = toM(world.sandbarCenter.x, world.sandbarCenter.y);
+    ctx.fillStyle = "rgba(235, 211, 167, 0.85)";
+    ctx.beginPath();
+    ctx.arc(sx, sy, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Active GPS Pin
+    if (this.currentGps) {
+      const [gx, gy] = toM(this.currentGps.x, this.currentGps.z);
+      ctx.strokeStyle = "#35e2f5";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 14, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Labels
+    ctx.font = "800 18px Inter, sans-serif";
+    ctx.textAlign = "center";
+    const drawTag = (tx: number, ty: number, txt: string, col: string) => {
+      ctx.fillStyle = "rgba(6, 14, 24, 0.85)";
+      const w = ctx.measureText(txt).width + 16;
+      ctx.fillRect(tx - w / 2, ty - 14, w, 24);
+      ctx.fillStyle = col;
+      ctx.fillText(txt, tx, ty + 4);
+    };
+    drawTag(mx, my + 26, "BAYFRONT MARINA", "#ffffff");
+    drawTag(sx, sy - 28, "SANDBAR PARTY", "#ffd15c");
+    drawTag(W * 0.5, by - 16, "VENETIAN CAUSEWAY", "#bfe8ff");
+
+    // Player live marker
+    const px = this.currentMode === "ski" ? ski.x : chars.player.x;
+    const pz = this.currentMode === "ski" ? ski.z : chars.player.z;
+    const [plx, ply] = toM(px, pz);
+    ctx.fillStyle = "#42e88b";
+    ctx.beginPath();
+    ctx.arc(plx, ply, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
   }
 }

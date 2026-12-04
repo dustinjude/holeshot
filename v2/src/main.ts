@@ -53,6 +53,7 @@ class HoleshotV2 {
   private lastTs = performance.now();
   private floats: FloatBadge[] = [];
   private droplets: { x: number; y: number; r: number; a: number }[] = [];
+  private gpsTarget: { x: number; z: number; label: string } | null = null;
 
   private mission: MissionState = {
     kind: "none",
@@ -90,7 +91,7 @@ class HoleshotV2 {
     this.hud = new GtaHud({
       onEnterGame: () => {
         this.audio.unlock();
-        this.hud.showToast("Walk down the pier & tap RIDE SKI — or chat live with the crew!", 4.2);
+        this.hud.showToast("Walk down the pier & tap RIDE SKI — or tap the radar for the Bay Map!", 4.2);
       },
       onRideSki: () => this.boardSki(),
       onStepOff: () => this.stepOffSki(),
@@ -120,6 +121,11 @@ class HoleshotV2 {
         this.chars.followId = id;
       },
       onTeleportTo: (x, z, label) => this.teleport(x, z, label),
+      onSetGps: target => {
+        this.gpsTarget = target;
+        if (target) this.hud.showToast(`GPS pinned: ${target.label}`, 2.2);
+        else this.hud.showToast("GPS waypoint cleared", 1.6);
+      },
       onOrbitDrag: (dx, dy) => {
         this.camYaw -= dx * 0.0055;
         this.camPitch = Math.max(0.08, Math.min(0.62, this.camPitch + dy * 0.0038));
@@ -603,6 +609,13 @@ class HoleshotV2 {
     const canDock = nearMarinaDock ? "Bayfront Pier" : nearSandbarDock ? "Sandbar Island" : null;
     const zone = this.world.zoneNameAt(activeX, activeZ, this.mode === "ski");
 
+    // Auto-clear custom GPS waypoint when player arrives
+    if (this.gpsTarget && Math.hypot(activeX - this.gpsTarget.x, activeZ - this.gpsTarget.z) < 18) {
+      this.hud.showToast(`Arrived at ${this.gpsTarget.label}`, 2.0);
+      this.audio.sfx("ui");
+      this.gpsTarget = null;
+    }
+
     this.hud.syncState(
       this.save,
       this.mode,
@@ -615,7 +628,8 @@ class HoleshotV2 {
       this.ski,
       this.chars,
       this.world,
-      this.camYaw
+      this.camYaw,
+      this.gpsTarget
     );
   };
 
@@ -737,6 +751,56 @@ class HoleshotV2 {
         ctx.fillRect(sp[0] - 44, sp[1] + 9, 88, 2.5);
         ctx.fillStyle = "#ffffff";
         ctx.fillText("YOUR SKI", sp[0], sp[1] + 2);
+      }
+    }
+
+    // 3D On-Screen Projected Waypoint Diamond (Race Gates, Drops, or Custom GPS Pin)
+    const wp = this.mission.waypoint
+      ? {
+          x: this.mission.waypoint[0],
+          z: this.mission.waypoint[1],
+          label:
+            this.mission.kind === "race" || this.mission.kind === "grudge"
+              ? `GATE ${this.mission.nextGate + 1}`
+              : this.mission.dropIdx < this.mission.totalDrops
+                ? `DROP ${this.mission.dropIdx + 1}`
+                : "MARINA",
+          col: "#ffd15c"
+        }
+      : this.gpsTarget
+        ? { x: this.gpsTarget.x, z: this.gpsTarget.z, label: this.gpsTarget.label.toUpperCase(), col: "#35e2f5" }
+        : null;
+
+    if (wp && !this.hud.phoneOpen && !this.chars.focusId) {
+      const ax = this.mode === "ski" ? this.ski.x : this.chars.player.x;
+      const az = this.mode === "ski" ? this.ski.z : this.chars.player.z;
+      const dist = Math.round(Math.hypot(wp.x - ax, wp.z - az));
+      const p = this.project(wp.x, 5.2, wp.z);
+      if (p) {
+        const x = Math.max(44, Math.min(W - 44, p[0]));
+        const y = Math.max(96, Math.min(H - 180, p[1]));
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = wp.col;
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.lineTo(8, 0);
+        ctx.lineTo(0, 10);
+        ctx.lineTo(-8, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#06101c";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = "800 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        const tag = `${wp.label} · ${dist}m`;
+        const tw = ctx.measureText(tag).width + 14;
+        ctx.fillStyle = "rgba(6, 14, 24, 0.85)";
+        ctx.fillRect(-tw / 2, 13, tw, 19);
+        ctx.fillStyle = wp.col;
+        ctx.fillText(tag, 0, 26);
+        ctx.restore();
       }
     }
 
