@@ -76,32 +76,25 @@ function sayRunPlan(pl,opts){
   if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"){S.at=where;}
   if(pl.kind==="date"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
-    // Prefer a written date for this character if one is available right now, otherwise launch Slip Away directly.
+    // Prefer a written date for this character if one is available right now, otherwise launch Slip Away if eligible.
     const dList=typeof linesOf==="function"?arr(linesOf(k).dates):[];
     const match=dList.find(d=>{
       const dp=typeof DATES==="object"&&DATES[d.plan];
       return dp&&(!dp.cost||S.cash>=dp.cost)&&(!d.when||typeof whenOk!=="function"||whenOk(k,d.when));
     });
     if(match&&typeof playDate==="function"){playDate(k,match,DATES[match.plan]); return true;}
-    if(typeof runRelDate==="function"){runRelDate(k); return true;}
+    if((typeof wRelDateOk!=="function"||wRelDateOk(k))&&typeof runRelDate==="function"){runRelDate(k); return true;}
   }
   if(pl.kind==="commit"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
     if(typeof wRelDefineStep==="function"&&wRelDefineStep(k)&&typeof runRelDefine==="function"){runRelDefine(k); return true;}
-    if(typeof romOk==="function"&&romOk(k)){
-      const nextSt=p.st===8?2:p.st<2?2:Math.min(3,p.st+1);
-      if(typeof setSt==="function")setSt(k,nextSt);else p.st=nextSt;
-      if(typeof fxDo==="function")fxDo(k,{b:3,t:3,sp:4,mem:"Agreed to take things seriously together"});
-      log("You and "+q.n+" put it on the table — things just shifted for real.");
-      render();
-      return true;
-    }
   }
   if(pl.kind==="race"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
-    if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k)&&typeof runGrudgeRace==="function"){runGrudgeRace(k); return true;}
+    if(typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k)&&typeof runGrudgeRace==="function"){runGrudgeRace(k); return true;}
     if(HOOK&&HOOK.ride){
-      HOOK.ride({mode:"practice",laps:1,water:S.c||"mia"},()=>{
+      const curSite=typeof calOf==="function"&&typeof leg==="function"&&leg()?calOf(leg()).site:undefined;
+      HOOK.ride({mode:"practice",laps:1,site:curSite},()=>{
         if(typeof xp==="function")xp("ride",8);
         if(typeof fxDo==="function")fxDo(k,{b:3,t:2,mem:"Ran a quick water sprint together"});
         log("You and "+q.n+" ripped a fast warm-up sprint off the slip.");
@@ -142,6 +135,7 @@ function sayApplyAction(k,o,opts){
   const rawAct=String(o.action||"none").toLowerCase().trim();
   if(!rawAct||rawAct==="none")return res;
   const q=P[k], p=pp(k), love=typeof romOk==="function"&&romOk(k), dk=saidK(k);
+  const noNew=typeof limitNow==="function"&&!!limitNow().noNew;
   if(!Array.isArray(dk.acts))dk.acts=[];
   const firstAct=!dk.acts.includes(rawAct);
   const note=String(o.actionNote||"").replace(/[\u0000-\u001f\u007f<>]/g," ").trim().slice(0,45);
@@ -151,13 +145,15 @@ function sayApplyAction(k,o,opts){
     if(!love)return res;
     if(firstAct){
       dk.acts.push(rawAct);
-      if(p.st===0){if(typeof setSt==="function")setSt(k,1);else p.st=1; res.badges.push("Flirting");}
+      if(p.st===0&&!noNew){if(typeof setSt==="function")setSt(k,1);else p.st=1; res.badges.push("Flirting");}
       fxDo(k,{b:2,sp:4,mem:note||("Agreed to go out together in "+(townName(S.c)||"town"))});
       res.badges.push("♥ Date Agreed");
     }
     const plan=aiPlanAdd({k,kind:"date",label:note||("Date with "+q.n),act:"lookout"});
     res.plan=plan;
-    res.cta={kind:"date",heart:true,label:"♥ Go on date with "+q.n+" now",run:()=>sayRunPlan(plan,{in3d})};
+    if(typeof wRelDateOk!=="function"||wRelDateOk(k)){
+      res.cta={kind:"date",heart:true,label:"♥ Go on date with "+q.n+" now",run:()=>sayRunPlan(plan,{in3d})};
+    }
     log("You and "+q.n+" agreed to go out"+(note?" ("+note+")":"")+".");
     return res;
   }
@@ -174,17 +170,19 @@ function sayApplyAction(k,o,opts){
         log("You and "+q.n+" got back on the same page.");
         return res;
       }
-      if(p.st<2){
-        if(typeof setSt==="function")setSt(k,p.st===0?1:2);else p.st=p.st===0?1:2;
+      if(p.st===0&&!noNew){
+        if(typeof setSt==="function")setSt(k,1);else p.st=1;
       }
       fxDo(k,{b:3,t:3,sp:4,mem:note||"Talked openly about where you stand"});
       res.badges.push("♥ Relationship Deepened");
     }
     const canDef=typeof wRelDefineStep==="function"&&wRelDefineStep(k);
-    const plan=aiPlanAdd({k,kind:"commit",label:note||("Define things with "+q.n)});
-    res.plan=plan;
-    res.cta={kind:"commit",heart:true,label:canDef?"♥ "+canDef.label:"♥ Make it official with "+q.n,run:()=>sayRunPlan(plan,{in3d})};
-    log(q.n+" is ready to take things further with you.");
+    if(canDef){
+      const plan=aiPlanAdd({k,kind:"commit",label:note||("Define things with "+q.n)});
+      res.plan=plan;
+      res.cta={kind:"commit",heart:true,label:"♥ "+canDef.label,run:()=>sayRunPlan(plan,{in3d})};
+      log(q.n+" is ready to take things further with you.");
+    }
     return res;
   }
 
@@ -196,7 +194,7 @@ function sayApplyAction(k,o,opts){
     }
     const plan=aiPlanAdd({k,kind:"race",label:note||("Race vs "+q.n),act:"launch"});
     res.plan=plan;
-    const isRacer=typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
+    const isRacer=typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
     res.cta={kind:"race",label:isRacer?"⚡ Line up grudge race vs "+q.n:"⚡ Run practice sprint with "+q.n,run:()=>sayRunPlan(plan,{in3d})};
     log(q.n+" accepted your challenge on the water.");
     return res;
@@ -508,7 +506,7 @@ function sayLand(k,t,o){
   const impBadges=[];
   if(gb)impBadges.push((gb>0?"+":"")+gb+" Bond");
   if(gt)impBadges.push((gt>0?"+":"")+gt+" Trust");
-  if(gsp)impBadges.push("♥ "+(gsp>0?"+":"")+gsp+" Spark");
+  if(gsp)impBadges.push(gsp>0?"♥ Spark up":"Spark cooled");
   for(const b of actRes.badges){impBadges.push(b); ds.push(q.n+": "+b);}
   v.lastImpact=(impBadges.length||actRes.cta)?{badges:impBadges,cta:actRes.cta}:null;
   HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(ds);

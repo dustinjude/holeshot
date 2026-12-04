@@ -147,7 +147,7 @@ const initials=k=>{const n=(P[k]&&(P[k].full||P[k].n))||String(k||"?");const w=n
   return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
 function faceSvg(k,mood="flat"){
   const q=(P&&P[k])||{}, u="f"+(++KSEQ), h=khash(String(k||"?")), r=krng(h||7);
-  const fem=q.g==="she", role=String(q.role||"").toLowerCase();
+  const fem=typeof castOfK==="function"&&q.cast?castOfK(k)==="w":q.g==="she", role=String(q.role||"").toLowerCase();
   const isRacer=/rival|racer|rider|freestyle|champion/.test(role)||q.ri!=null;
   const isWrench=/mechanic|wrench|crew chief|fabricator|hull|shop/.test(role);
   const isMusic=/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux"||k==="yoyi";

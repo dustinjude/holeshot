@@ -209,7 +209,7 @@ function title3d(on){
   if(on===TITLE3D)return;
   if(on){
     if(HS&&typeof HS.preview==="function"&&!host.classList.contains("hub")&&!host.classList.contains("mk")){
-      const ok=HS.preview(true,{name:"Dustin",full:"Dustin Charrier",num:40,hull:"#00d4c8",trim:"#ff4fa3",craft:0,model:"miami",avatar:"f1"},{x:.5,y:.66,size:.76});
+      const ok=HS.preview(true,{name:"Dustin",full:"Dustin Charrier",num:40,hull:"#00d4c8",trim:"#ff4fa3",craft:0,model:"miami",avatar:"m1"},{x:.5,y:.66,size:.76});
       if(ok){TITLE3D=true;host.classList.add("title3d");}
     }
   }else{
@@ -4810,6 +4810,7 @@ function phoneSync(){
   v.innerHTML=`<div class="phone" role="dialog" aria-label="Phone">${head}<div class="ph-b">${body}</div></div>`;
 }
 const li=(a,b,attr="")=>`<div class="pl-r"${attr}><span>${a}</span>${b!=null?`<b>${b}</b>`:""}</div>`;
+function phoneLeave3d(){if(typeof HUB_ON!=="undefined"&&HUB_ON&&typeof walk3Close==="function")walk3Close(true);PHAPP=null;}
 function appMessages(){
   const h=[];
   if(typeof wCanText==="function"&&typeof runSendText==="function"){
@@ -4826,13 +4827,13 @@ function appMessages(){
         const p=pp(k),due=clm(k)&&p.cx>=0&&S.dn-p.cx>=2;
         const heart=typeof romOk==="function"&&romOk(k)&&(p.st>=1||(p.sp||0)>=15);
         const sub=due?(S.dn-p.cx)+"d quiet":heart?"Spark ♥":"Text";
-        return `<button type="button" class="ph-chip" data-x="${xa(()=>{PHAPP=null;runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
+        return `<button type="button" class="ph-chip" data-x="${xa(()=>{phoneLeave3d();runSendText(k)})}" aria-label="Text ${esc(whoName(k))}">${faceStub(k,p.mood,28)}<span><b>${esc(whoName(k))}</b><small>${esc(sub)}</small></span></button>`;
       }).join("");
       h.push(`<div class="ph-reach"><p class="sec-h">Reach out · 0 slots</p><div class="ph-chips">${chips}</div></div>`);
     }
   }
   for(const m of S.inbox){const t=TEXTS[m.id];if(!t)continue;
-    h.push(`<button type="button" class="row-b msg new" data-x="${xa(()=>showText(m.id))}" aria-label="Text from ${esc(whoName(t.k))}">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></button>`)}
+    h.push(`<button type="button" class="row-b msg new" data-x="${xa(()=>{phoneLeave3d();showText(m.id)})}" aria-label="Text from ${esc(whoName(t.k))}">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></button>`)}
   const old=Object.keys(TEXTS).filter(id=>S.bt[id]!=null).sort((a,b)=>(S.bt[b].d||0)-(S.bt[a].d||0)).slice(0,20);
   for(const id of old){const t=TEXTS[id];h.push(`<div class="row-b msg">${P[t.k]?faceStub(t.k,"flat",34):""}<span><b>${esc(whoName(t.k))}</b>${esc(HOOK.tok(t.text,t.k))}</span></div>`)}
   return h.join("")||`<p class="fine">No messages.</p>`;
@@ -4840,7 +4841,7 @@ function appMessages(){
 function appCalls(){
   const L2={ans:"Answered",dec:"Declined",cant:"Can't talk"};
   return clog().map((r,i)=>`<div class="pl-r">${P[r.k]?faceStub(r.k,"flat",30):""}<span><b>${esc(whoName(r.k))}</b>${esc(DOW[dow(r.d)]+" "+slotName(r.s).toLowerCase()+" · "+L2[r.st])}</span>`+
-    (r.vm?`<button type="button" class="mini${r.heard?"":" hot"}" data-x="${xa(()=>voicemail(i))}">Voicemail</button>`:"")+`</div>`).join("")||`<p class="fine">No calls yet.</p>`;
+    (r.vm?`<button type="button" class="mini${r.heard?"":" hot"}" data-x="${xa(()=>{phoneLeave3d();voicemail(i)})}">Voicemail</button>`:"")+`</div>`).join("")||`<p class="fine">No calls yet.</p>`;
 }
 function appFeed(){
   const h=[li("Followers",esc(Math.round(S.fol).toLocaleString("en-US")))];
@@ -4920,7 +4921,7 @@ function appBurner(){
 }
 function appLionel(){
   return `<p class="li">Lionel. Lawyer. Picks up on the second ring.</p>`+
-    (HOOK.lionel?`<button type="button" class="go" data-x="${xa(()=>HOOK.lionel())}">Call Lionel</button>`:`<p class="fine">He'll call you if it comes to that.</p>`);
+    (HOOK.lionel?`<button type="button" class="go" data-x="${xa(()=>{phoneLeave3d();HOOK.lionel()})}">Call Lionel</button>`:`<p class="fine">He'll call you if it comes to that.</p>`);
 }
 root.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t||t.dataset.app==null||!S)return;
@@ -5159,7 +5160,7 @@ const initials=k=>{const n=(P[k]&&(P[k].full||P[k].n))||String(k||"?");const w=n
   return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
 function faceSvg(k,mood="flat"){
   const q=(P&&P[k])||{}, u="f"+(++KSEQ), h=khash(String(k||"?")), r=krng(h||7);
-  const fem=q.g==="she", role=String(q.role||"").toLowerCase();
+  const fem=typeof castOfK==="function"&&q.cast?castOfK(k)==="w":q.g==="she", role=String(q.role||"").toLowerCase();
   const isRacer=/rival|racer|rider|freestyle|champion/.test(role)||q.ri!=null;
   const isWrench=/mechanic|wrench|crew chief|fabricator|hull|shop/.test(role);
   const isMusic=/music|rapper|dj|producer|singer|club|artist/.test(role)||k==="lux"||k==="yoyi";
@@ -6246,32 +6247,25 @@ function sayRunPlan(pl,opts){
   if(!in3d&&where&&where!==S.at&&L[where]&&pl.kind!=="walk"){S.at=where;}
   if(pl.kind==="date"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
-    // Prefer a written date for this character if one is available right now, otherwise launch Slip Away directly.
+    // Prefer a written date for this character if one is available right now, otherwise launch Slip Away if eligible.
     const dList=typeof linesOf==="function"?arr(linesOf(k).dates):[];
     const match=dList.find(d=>{
       const dp=typeof DATES==="object"&&DATES[d.plan];
       return dp&&(!dp.cost||S.cash>=dp.cost)&&(!d.when||typeof whenOk!=="function"||whenOk(k,d.when));
     });
     if(match&&typeof playDate==="function"){playDate(k,match,DATES[match.plan]); return true;}
-    if(typeof runRelDate==="function"){runRelDate(k); return true;}
+    if((typeof wRelDateOk!=="function"||wRelDateOk(k))&&typeof runRelDate==="function"){runRelDate(k); return true;}
   }
   if(pl.kind==="commit"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
     if(typeof wRelDefineStep==="function"&&wRelDefineStep(k)&&typeof runRelDefine==="function"){runRelDefine(k); return true;}
-    if(typeof romOk==="function"&&romOk(k)){
-      const nextSt=p.st===8?2:p.st<2?2:Math.min(3,p.st+1);
-      if(typeof setSt==="function")setSt(k,nextSt);else p.st=nextSt;
-      if(typeof fxDo==="function")fxDo(k,{b:3,t:3,sp:4,mem:"Agreed to take things seriously together"});
-      log("You and "+q.n+" put it on the table — things just shifted for real.");
-      render();
-      return true;
-    }
   }
   if(pl.kind==="race"){
     if(in3d&&typeof walk3Close==="function")walk3Close(true);
-    if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k)&&typeof runGrudgeRace==="function"){runGrudgeRace(k); return true;}
+    if(typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k)&&typeof runGrudgeRace==="function"){runGrudgeRace(k); return true;}
     if(HOOK&&HOOK.ride){
-      HOOK.ride({mode:"practice",laps:1,water:S.c||"mia"},()=>{
+      const curSite=typeof calOf==="function"&&typeof leg==="function"&&leg()?calOf(leg()).site:undefined;
+      HOOK.ride({mode:"practice",laps:1,site:curSite},()=>{
         if(typeof xp==="function")xp("ride",8);
         if(typeof fxDo==="function")fxDo(k,{b:3,t:2,mem:"Ran a quick water sprint together"});
         log("You and "+q.n+" ripped a fast warm-up sprint off the slip.");
@@ -6312,6 +6306,7 @@ function sayApplyAction(k,o,opts){
   const rawAct=String(o.action||"none").toLowerCase().trim();
   if(!rawAct||rawAct==="none")return res;
   const q=P[k], p=pp(k), love=typeof romOk==="function"&&romOk(k), dk=saidK(k);
+  const noNew=typeof limitNow==="function"&&!!limitNow().noNew;
   if(!Array.isArray(dk.acts))dk.acts=[];
   const firstAct=!dk.acts.includes(rawAct);
   const note=String(o.actionNote||"").replace(/[\u0000-\u001f\u007f<>]/g," ").trim().slice(0,45);
@@ -6321,13 +6316,15 @@ function sayApplyAction(k,o,opts){
     if(!love)return res;
     if(firstAct){
       dk.acts.push(rawAct);
-      if(p.st===0){if(typeof setSt==="function")setSt(k,1);else p.st=1; res.badges.push("Flirting");}
+      if(p.st===0&&!noNew){if(typeof setSt==="function")setSt(k,1);else p.st=1; res.badges.push("Flirting");}
       fxDo(k,{b:2,sp:4,mem:note||("Agreed to go out together in "+(townName(S.c)||"town"))});
       res.badges.push("♥ Date Agreed");
     }
     const plan=aiPlanAdd({k,kind:"date",label:note||("Date with "+q.n),act:"lookout"});
     res.plan=plan;
-    res.cta={kind:"date",heart:true,label:"♥ Go on date with "+q.n+" now",run:()=>sayRunPlan(plan,{in3d})};
+    if(typeof wRelDateOk!=="function"||wRelDateOk(k)){
+      res.cta={kind:"date",heart:true,label:"♥ Go on date with "+q.n+" now",run:()=>sayRunPlan(plan,{in3d})};
+    }
     log("You and "+q.n+" agreed to go out"+(note?" ("+note+")":"")+".");
     return res;
   }
@@ -6344,17 +6341,19 @@ function sayApplyAction(k,o,opts){
         log("You and "+q.n+" got back on the same page.");
         return res;
       }
-      if(p.st<2){
-        if(typeof setSt==="function")setSt(k,p.st===0?1:2);else p.st=p.st===0?1:2;
+      if(p.st===0&&!noNew){
+        if(typeof setSt==="function")setSt(k,1);else p.st=1;
       }
       fxDo(k,{b:3,t:3,sp:4,mem:note||"Talked openly about where you stand"});
       res.badges.push("♥ Relationship Deepened");
     }
     const canDef=typeof wRelDefineStep==="function"&&wRelDefineStep(k);
-    const plan=aiPlanAdd({k,kind:"commit",label:note||("Define things with "+q.n)});
-    res.plan=plan;
-    res.cta={kind:"commit",heart:true,label:canDef?"♥ "+canDef.label:"♥ Make it official with "+q.n,run:()=>sayRunPlan(plan,{in3d})};
-    log(q.n+" is ready to take things further with you.");
+    if(canDef){
+      const plan=aiPlanAdd({k,kind:"commit",label:note||("Define things with "+q.n)});
+      res.plan=plan;
+      res.cta={kind:"commit",heart:true,label:"♥ "+canDef.label,run:()=>sayRunPlan(plan,{in3d})};
+      log(q.n+" is ready to take things further with you.");
+    }
     return res;
   }
 
@@ -6366,7 +6365,7 @@ function sayApplyAction(k,o,opts){
     }
     const plan=aiPlanAdd({k,kind:"race",label:note||("Race vs "+q.n),act:"launch"});
     res.plan=plan;
-    const isRacer=typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
+    const isRacer=typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(k);
     res.cta={kind:"race",label:isRacer?"⚡ Line up grudge race vs "+q.n:"⚡ Run practice sprint with "+q.n,run:()=>sayRunPlan(plan,{in3d})};
     log(q.n+" accepted your challenge on the water.");
     return res;
@@ -6678,7 +6677,7 @@ function sayLand(k,t,o){
   const impBadges=[];
   if(gb)impBadges.push((gb>0?"+":"")+gb+" Bond");
   if(gt)impBadges.push((gt>0?"+":"")+gt+" Trust");
-  if(gsp)impBadges.push("♥ "+(gsp>0?"+":"")+gsp+" Spark");
+  if(gsp)impBadges.push(gsp>0?"♥ Spark up":"Spark cooled");
   for(const b of actRes.badges){impBadges.push(b); ds.push(q.n+": "+b);}
   v.lastImpact=(impBadges.length||actRes.cta)?{badges:impBadges,cta:actRes.cta}:null;
   HOOK.shut();sayOpen(k,{remote:v.remote});render();HOOK.toast(ds);
@@ -8098,10 +8097,10 @@ function wSkiMenu(from){
     ch.push([lab,()=>{
       if(cost>0)FX.cash(-cost);
       ws.tuneDay=S.dn;
-      S.wear=Math.max(0,(S.wear||0)-35);
+      S.wear=Math.max(0,(S.wear||0)-20);
       S.edge.push({src:"tune",leg:S.leg,turn:.005});
       xp("wrench",6);
-      log(diy?"You tune the pump and pull 35% wear off the hull yourself.":"Paddock tune done — wear down and turn-in sharper.");
+      log(diy?"You tune the pump and pull 20% wear off the hull yourself.":"Paddock tune done — wear down 20% and turn-in sharper.");
       wSkiMenu(from);
     },cost>0&&S.cash<cost]);
   }
@@ -8243,7 +8242,7 @@ EV.w_havasu=()=>{
 
 slotHook(6.8,"world",()=>{
   if(!S||S.over||BUSY)return;
-  const g=leg(),ws=wState(),sl=slotId(S.sl),d=dow();
+  const g=leg(),ws=wState(),sl=slotId(S.sl),d=wdNow();
   if(!g)return;
   if(S.c!=="mia"&&g.kind==="race"&&d===1&&ws.legCard!==S.leg){ws.legCard=S.leg;pq("w_arrive");return}
   const rx=S.res[S.leg];
@@ -8783,11 +8782,12 @@ function walk3ActivityChoice(choice){
     const keepC=HUB_COMP||id;
     walk3Close(true);
     did1(()=>{
-      if(typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(id)&&typeof runGrudgeRace==="function"){
+      if(typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(id)&&typeof runGrudgeRace==="function"){
         runGrudgeRace(id); return;
       }
       if(HOOK&&HOOK.ride){
-        HOOK.ride({mode:"practice",laps:1,water:S.c||"mia"},()=>{
+        const curSite=typeof calOf==="function"&&typeof leg==="function"&&leg()?calOf(leg()).site:undefined;
+        HOOK.ride({mode:"practice",laps:1,site:curSite},()=>{
           if(typeof xp==="function") xp("ride",8);
           if(typeof fxDo==="function") fxDo(id,{b:3,t:2,mem:"Ran a quick dockside sprint off the slip"});
           log(`You and ${q.n} ripped a fast warm-up sprint off the slip.`);
@@ -8802,7 +8802,7 @@ function walk3ActivityChoice(choice){
     });
     return;
   }
-  if(choice==="lookout_date"&&romSafe){
+  if(choice==="lookout_date"&&romSafe&&(typeof wRelDateOk!=="function"||wRelDateOk(id))){
     walk3Close(true);
     did1(()=>{
       if(typeof runRelDate==="function") runRelDate(id);
@@ -8825,9 +8825,10 @@ function walk3ActivityChoice(choice){
       emote="flirt";
       reply=typeof wVoiceLine==="function"?wVoiceLine(id,"flirt"):`"Keep pouring like that and we're not leaving this deck early."`;
       if(fresh){
+        if(typeof wHeartSpend==="function") wHeartSpend();
         if(typeof fxDo==="function") fxDo(id,{b:2,sp:3,mem:"Shared a close drink under the west deck lanterns"});
-        else{p.b=Math.min(100,(p.b||0)+2); p.sp=Math.min(100,(p.sp||0)+3);}
-        badges=["♥ +3 Spark","+2 Bond"];
+        else p.b=Math.min(100,(p.b||0)+2);
+        badges=["♥ Spark","+2 Bond"];
       }
     }else if(choice==="talk"){
       reply=typeof wVoiceLine==="function"?wVoiceLine(id,"warm"):`"Half the paddock thinks they're quiet — everybody talks after one drink."`;
@@ -8940,7 +8941,8 @@ function walk3DlgRender(){
   const romSafe=typeof wRomSafe==="function"&&wRomSafe(id);
   const canLive=!!(HOOK&&HOOK.talk&&(typeof sayLeft!=="function"||sayLeft(id)>0));
   const activePlan=(typeof aiPlans==="function"?aiPlans():[]).find(x=>x.k===id)||null;
-  const stats=`Bond ${Math.round(p.b||0)} · Trust ${Math.round(p.t||0)}${romSafe&&p.sp?` · Spark ${Math.round(p.sp)}`:""}`;
+  const spTell=romSafe&&typeof sparkTell==="function"?sparkTell(id):"";
+  const stats=`Bond ${Math.round(p.b||0)} · Trust ${Math.round(p.t||0)}${spTell?` · ${spTell}`:""}`;
   const shortRole=hubShortRole(q.role);
   const subTitle=HUB_DLG.mode==="coop"&&HUB_ACT_META[HUB_DLG.act]?HUB_ACT_META[HUB_DLG.act].title:shortRole;
   let body=`<div class="hub-dlg-h"><div class="hub-dlg-top"><b>${esc(q.n||id)}</b>${subTitle?`<em>${esc(subTitle)}</em>`:""}</div><span>${esc(stats)}</span></div>`;
@@ -8956,7 +8958,7 @@ function walk3DlgRender(){
       if(act==="bar"){
         btns.push(`<button type="button" class="hub-dlg-b go" data-hcoop="toast">Toast to the week (+2 Bond · +4 Energy)</button>`);
         btns.push(`<button type="button" class="hub-dlg-b" data-hcoop="talk">Swap paddock stories (+2 Trust · +Charm)</button>`);
-        if(romSafe) btns.push(`<button type="button" class="hub-dlg-b rom" data-hcoop="flirt">♥ Lean in close (+3 Spark · +2 Bond)</button>`);
+        if(romSafe) btns.push(`<button type="button" class="hub-dlg-b rom" data-hcoop="flirt">♥ Lean in close (+Spark · +2 Bond)</button>`);
       }else if(act==="wrench"){
         btns.push(`<button type="button" class="hub-dlg-b go" data-hcoop="tune">Wrench on ski together (-12% Wear · +6 Wrench XP)</button>`);
         btns.push(`<button type="button" class="hub-dlg-b" data-hcoop="setup">Dial rough-water setup (+3 Trust · +4 Ride XP)</button>`);
@@ -8964,7 +8966,7 @@ function walk3DlgRender(){
         btns.push(`<button type="button" class="hub-dlg-b go" data-hcoop="drop">Trade 8 bars live (+7 Flow XP · +350 Followers)</button>`);
         btns.push(`<button type="button" class="hub-dlg-b" data-hcoop="vibe">Catch the beat & vibe (+3 Bond · +4 Energy)</button>`);
       }else if(act==="launch"){
-        const isRacer=typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(id);
+        const isRacer=typeof wGrudgeOk==="function"&&wGrudgeOk()&&typeof wIsGrudgeRacer==="function"&&wIsGrudgeRacer(id);
         btns.push(`<button type="button" class="hub-dlg-b go" data-hcoop="launch_race">${isRacer?"⚡ Drop in for Grudge Race now":"⚡ Drop in for 3D Practice Sprint"}</button>`);
       }else{
         btns.push(`<button type="button" class="hub-dlg-b go" data-hcoop="rest">Watch the bay together (+8 Energy · +3 Bond)</button>`);
@@ -9059,12 +9061,16 @@ function walk3BanterReply(tone){
     if(bMap) bMap[id]=S.dn;
     const p=pp(id);
     p.cx=S.dn;
-    p.b=Math.min(100,(p.b||0)+2);
-    if(tone==="warm"){p.t=Math.min(100,(p.t||0)+2); badge="+2 Bond · +2 Trust";}
-    else if(isFlirt){p.sp=Math.min(100,(p.sp||0)+3); badge="♥ +3 Spark · +2 Bond";}
-    else{if(typeof xp==="function") xp("charm",2); badge="+2 Bond · +Charm";}
     const mNote=`Shared a dockside moment in ${townName(S.c)}`;
-    if(Array.isArray(p.mem)&&!p.mem.includes(mNote)) p.mem.unshift(mNote);
+    const fx={b:2};
+    if(Array.isArray(p.mem)&&!p.mem.includes(mNote)) fx.mem=mNote;
+    if(tone==="warm"){fx.t=2; badge="+2 Bond · +2 Trust";}
+    else if(isFlirt){
+      if(typeof wHeartSpend==="function") wHeartSpend();
+      fx.sp=3; badge="♥ Spark · +2 Bond";
+    }else{if(typeof xp==="function") xp("charm",2); badge="+2 Bond · +Charm";}
+    if(typeof fxDo==="function") fxDo(id,fx);
+    else{p.b=Math.min(100,(p.b||0)+2); if(fx.t) p.t=Math.min(100,(p.t||0)+fx.t);}
   }
   HUB_DLG.line=reply;
   HUB_DLG.imp=badge?[badge]:[];
@@ -9084,17 +9090,25 @@ function walk3Live3dSend(rawText){
     return;
   }
   const v=typeof visit==="function"?visit(id):null;
+  const my=++SAY.seq, ctl=typeof AbortController==="function"?new AbortController():null, to=setTimeout(()=>ctl&&ctl.abort(),SAY.wait);
+  let st=0;
   HUB_DLG.busy=true;
   HUB_DLG.cta=null;
   HUB_DLG.imp=[];
   HUB_DLG.line=`You: "${text}"`;
   walk3DlgRender();
-  fetch(SAY.url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(sayBody(id,text,false))})
-    .then(r=>{if(!r.ok) throw r.status; return r.json();})
+  fetch(SAY.url,{method:"POST",headers:{"content-type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify(sayBody(id,text,false))})
+    .then(r=>{st=r.status; if(!r.ok) throw st; return r.json();})
     .then(o=>{
-      if(!HUB_ON||!HUB_DLG||HUB_DLG.id!==id) return;
+      clearTimeout(to);
+      if(my!==SAY.seq||!HUB_ON||!HUB_DLG||HUB_DLG.id!==id) return;
       const say=String(o&&o.say||"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,320);
       if(!say) throw 0;
+      if(o.crisis){
+        walk3Close(true);
+        modal("A moment out of the game",`<p>${esc(say)}</p>`,[["Back to the game",()=>walk3Open()]]);
+        return;
+      }
       const d=said(), dk=saidK(id);
       d.n++; dk.n++; if(v) v.n++;
       const lim=(x,sum,lo=-3,hi=3)=>cl(cl(Math.round(+x)||0,lo,hi),-SAY.cap-sum,SAY.cap-sum);
@@ -9116,7 +9130,7 @@ function walk3Live3dSend(rawText){
       const parts=[];
       if(gb) parts.push((gb>0?"+":"")+gb+" Bond");
       if(gt) parts.push((gt>0?"+":"")+gt+" Trust");
-      if(gsp) parts.push("♥ "+(gsp>0?"+":"")+gsp+" Spark");
+      if(gsp) parts.push(gsp>0?"♥ Spark up":"Spark cooled");
       if(actRes&&Array.isArray(actRes.badges)) parts.push(...actRes.badges);
       HUB_DLG.busy=false;
       HUB_DLG.line=say;
@@ -9127,6 +9141,10 @@ function walk3Live3dSend(rawText){
       walk3DlgRender();
     })
     .catch(()=>{
+      clearTimeout(to);
+      if(my!==SAY.seq) return;
+      if(st===403||st===404||st===405||st===503) SAY.off=1;
+      else if(st===429) SAY.until=SAY.now()+60000;
       if(!HUB_ON||!HUB_DLG||HUB_DLG.id!==id) return;
       HUB_DLG.busy=false;
       HUB_DLG.mode="banter";
@@ -9193,13 +9211,16 @@ function walk3Quick(id,act){
     meet(id);
     const p=pp(id);
     p.cx=S.dn;
-    p.b=Math.min(100,(p.b||0)+1);
+    const fx={b:1};
     if(isFlirt){
-      p.sp=Math.min(100,(p.sp||0)+2);
-      badge="♥ +2 Spark · +1 Bond";
+      if(typeof wHeartSpend==="function") wHeartSpend();
+      fx.sp=2;
+      badge="♥ Spark · +1 Bond";
     }else{
       badge="+1 Bond";
     }
+    if(typeof fxDo==="function") fxDo(id,fx);
+    else p.b=Math.min(100,(p.b||0)+1);
   }
   if(HS&&HS.hubEmote) HS.hubEmote(id,isFlirt?"flirt":"wave",line,badge);
 }
@@ -9214,15 +9235,18 @@ function walk3Spot(kind){
       if(comp){
         const q=P[comp], ws=typeof wState==="function"?wState():null;
         const barUsed=ws&&ws.hubBarDay===S.dn;
-        const body=`<div class="dos"><p class="dos-role">You and ${esc(q.n)} pull up two stools at the waterfront bar under the lanterns.</p></div>`;
+        const canDrink=!(typeof youngK==="function"&&youngK(comp))&&(typeof wDrinkOk!=="function"||wDrinkOk(comp))&&!(typeof shieldK==="function"&&shieldK(comp,"nightlife"));
+        const body=`<div class="dos"><p class="dos-role">You and ${esc(q.n)} pull up two stools at the waterfront lounge under the lanterns.</p></div>`;
         const ch=[];
-        if(!barUsed){
+        if(!barUsed&&canDrink){
           ch.push([`Grab a round with ${q.n} (+2 Bond · Free)`,()=>{
             if(ws) ws.hubBarDay=S.dn;
-            const p=pp(comp); p.b=Math.min(100,(p.b||0)+2); p.cx=S.dn;
-            if(typeof wRomSafe==="function"&&wRomSafe(comp)) p.sp=Math.min(100,(p.sp||0)+2);
+            pp(comp).cx=S.dn;
+            const rom=typeof wRomSafe==="function"&&wRomSafe(comp);
+            if(typeof fxDo==="function") fxDo(comp,Object.assign({b:2},rom?{sp:2}:{}));
+            else pp(comp).b=Math.min(100,(pp(comp).b||0)+2);
             log(`Shared a dockside round with ${q.n} on the west deck.`);
-            walk3Open();
+            walk3Open(comp);
           }]);
         }
         ch.push(["Work the room (1 slot)",()=>{if(typeof runExplore==="function") runExplore(); else render();}]);
@@ -9296,7 +9320,8 @@ function walk3Spot(kind){
       const ch=[
         ["Run Practice Laps (Free · +8 Ride XP)",()=>{
           if(HOOK&&HOOK.ride){
-            HOOK.ride({mode:"practice",laps:1,water:S.c||"mia"},()=>{
+            const curSite=typeof calOf==="function"&&typeof leg==="function"&&leg()?calOf(leg()).site:undefined;
+            HOOK.ride({mode:"practice",laps:1,site:curSite},()=>{
               if(typeof xp==="function") xp("ride",8);
               log("Clean warm-up laps off the slip — throttle hand dialed in.");
               if(!S.over&&walk3Ok(S.at)) walk3Open(comp); else render();

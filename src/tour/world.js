@@ -1284,10 +1284,10 @@ function wSkiMenu(from){
     ch.push([lab,()=>{
       if(cost>0)FX.cash(-cost);
       ws.tuneDay=S.dn;
-      S.wear=Math.max(0,(S.wear||0)-35);
+      S.wear=Math.max(0,(S.wear||0)-20);
       S.edge.push({src:"tune",leg:S.leg,turn:.005});
       xp("wrench",6);
-      log(diy?"You tune the pump and pull 35% wear off the hull yourself.":"Paddock tune done — wear down and turn-in sharper.");
+      log(diy?"You tune the pump and pull 20% wear off the hull yourself.":"Paddock tune done — wear down 20% and turn-in sharper.");
       wSkiMenu(from);
     },cost>0&&S.cash<cost]);
   }
@@ -1429,7 +1429,7 @@ EV.w_havasu=()=>{
 
 slotHook(6.8,"world",()=>{
   if(!S||S.over||BUSY)return;
-  const g=leg(),ws=wState(),sl=slotId(S.sl),d=dow();
+  const g=leg(),ws=wState(),sl=slotId(S.sl),d=wdNow();
   if(!g)return;
   if(S.c!=="mia"&&g.kind==="race"&&d===1&&ws.legCard!==S.leg){ws.legCard=S.leg;pq("w_arrive");return}
   const rx=S.res[S.leg];

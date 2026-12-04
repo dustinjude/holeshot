@@ -6567,8 +6567,8 @@ function key(e,d){
   // The creation turntable is behind a form: no key is the racing's while it is up. And a key typed into a field or a
   // list anywhere is that field's, never the ski's (the story's fields are in a shadow root, so the event's path is read).
   if(HX.kind==='preview') return;
-  if(typeof HUB!=='undefined'&&HUB.on){hub3Key(e,d); return;}
   {const cp=e.composedPath?e.composedPath():null, t=cp&&cp.length?cp[0]:e.target; if(t&&t.nodeType===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;}
+  if(typeof HUB!=='undefined'&&HUB.on){hub3Key(e,d); return;}
   //</R2>
   const k=e.key;
   if(k==='ArrowLeft'||k==='a'||k==='A'){keys.left=d; if(d) lastSide=-1;}
@@ -6603,7 +6603,7 @@ document.addEventListener('visibilitychange',()=>{
 for(const t of ['pointerup','touchend','keydown']) window.addEventListener(t,audioWake,{capture:true,passive:true});
 cv.addEventListener('pointerdown',e=>{
   if(typeof HUB!=='undefined'&&HUB.on){
-    HUB.drag={id:e.pointerId,x:e.clientX,sx:e.clientX,sy:e.clientY,moved:0};
+    HUB.drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:0};
     try{cv.setPointerCapture(e.pointerId);}catch(err){}
     e.preventDefault(); return;
   }
@@ -6618,9 +6618,9 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
   if(typeof HUB!=='undefined'&&HUB.on&&HUB.drag&&e.pointerId===HUB.drag.id){
-    const dx=e.clientX-HUB.drag.x;
+    const dx=e.clientX-HUB.drag.x, dy=e.clientY-HUB.drag.y;
     HUB.drag.moved=Math.max(HUB.drag.moved,Math.hypot(e.clientX-HUB.drag.sx,e.clientY-HUB.drag.sy));
-    hub3Orbit(dx); HUB.drag.x=e.clientX; return;
+    hub3Orbit(dx,dy); HUB.drag.x=e.clientX; HUB.drag.y=e.clientY; return;
   }
   if(stick&&e.pointerId===stick.id){
     stick.x=e.clientX;
@@ -6638,6 +6638,9 @@ for(const t of ['pointerup','pointercancel','lostpointercapture']) cv.addEventLi
   if(e.pointerId===ST.id) ST.id=null;
   ptrs.delete(e.pointerId);
 });
+cv.addEventListener('wheel',e=>{
+  if(typeof HUB!=='undefined'&&HUB.on&&typeof hub3Zoom==='function'){hub3Zoom(e.deltaY); e.preventDefault();}
+},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 el.go.addEventListener('click',startCountdown);
 el.again.addEventListener('click',()=>resAction());

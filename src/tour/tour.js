@@ -209,7 +209,7 @@ function title3d(on){
   if(on===TITLE3D)return;
   if(on){
     if(HS&&typeof HS.preview==="function"&&!host.classList.contains("hub")&&!host.classList.contains("mk")){
-      const ok=HS.preview(true,{name:"Dustin",full:"Dustin Charrier",num:40,hull:"#00d4c8",trim:"#ff4fa3",craft:0,model:"miami",avatar:"f1"},{x:.5,y:.66,size:.76});
+      const ok=HS.preview(true,{name:"Dustin",full:"Dustin Charrier",num:40,hull:"#00d4c8",trim:"#ff4fa3",craft:0,model:"miami",avatar:"m1"},{x:.5,y:.66,size:.76});
       if(ok){TITLE3D=true;host.classList.add("title3d");}
     }
   }else{
