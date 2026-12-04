@@ -18,12 +18,13 @@ const TOUR=[[6,false],[10,false],[2,false],[9,true],[3,false],[7,true],[4,false]
 const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0b0','#9be23c','#c98a3e'];
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
-  ['aids','Rider aids',[['on','On'],['off','Off']]],
+  ['cam','Camera',[['chase','Chase'],['helmet','Helmet']]],
+  ['aids','Rider aids',[['off','Off'],['on','Assist']]],
   ['sound','Sound',[['off','Off'],['on','On']]],
   ['pic','Picture',[['auto','Auto'],['sharp','Sharp']]]];
 // Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
 // Picture on Auto lets the quality governor (govern) lower the resolution on a device that cannot keep up; Sharp keeps the top level.
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on',pic:'auto'};
+const opt={ctrl:'hold',feel:'mid',cam:'chase',aids:'off',sound:'on',pic:'auto'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
 // The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
@@ -38,7 +39,7 @@ const sel={r:0,c:0,s:0,paint:-1};
 let tab='r', gmode='single', resAction=null, quitArm=false;
 // rivals: 'auto' follows the player's results along the pace scale; '0' to '3' pin it to a named level
 const RIV=['auto','0','1','2','3'];
-let riv='3', autoPace=.5, racePace=.5;
+let riv='3', autoPace=.68, racePace=.68;
 let tour=freshTour();
 let W=0,H=0,DPR=1,hudBottom=84,safeB=0;
 let skis=[],ais=[],pl=null,parts=[];
@@ -1602,6 +1603,7 @@ function key(e,d){
   else if(k==='ArrowDown'||k==='s'||k==='S') keys.lift=d;
   else if(gmode==='items'&&(k==='ArrowUp'||k==='w'||k==='W'||k===' ')){if(d&&!e.repeat&&mode==='race') useItem(pl); if(mode==='race'||mode==='count'){e.preventDefault(); return;}}
   else if(k==='ArrowUp'||k==='w'||k==='W'||(k===' '&&gmode==='drag'&&(mode==='count'||mode==='race'))){if(d&&!e.repeat&&!keys.gas){taps++; ST.tap=null;} keys.gas=d;}
+  else if(d&&(k==='v'||k==='V')&&(mode==='race'||mode==='count')){opt.cam=opt.cam==='helmet'?'chase':'helmet'; store('o8.cam',opt.cam); flash(opt.cam==='helmet'?'Helmet cam':'Chase cam','',700); return;}
   else if(d&&(k==='p'||k==='P'||k==='Escape')){if(paused) resumeGame(); else pauseGame(); return;}
   else if(d&&(k===' '||k==='Enter')){
     if(e.target&&e.target.tagName==='BUTTON') return;

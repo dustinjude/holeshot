@@ -945,41 +945,49 @@ function render3(){
   }else if(idle){
     const a=clock*.2+1; px=pl.x+Math.cos(a)*170; pz=pl.y+Math.sin(a)*170; py=64; tx=pl.x; ty=9; tz=pl.y; G.ch=pl.h;
   }else{
+    const helmet=typeof opt!=='undefined'&&opt.cam==='helmet'&&racing&&gmode!=='drag';
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
-    G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
-    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski.
-    // pl.tl is the lap the next buoy is on. Past the last lap that buoy lies beyond the flag, so on the run to the line the
-    // camera does not turn toward it, and the ski is in the middle of the picture when the flag drops.
-    let fw=0, fx=0, fz=0;
-    if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
-      const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
-      const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
-      const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
-      if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
-      fw=fw*fw*(3-2*fw);
+    G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(helmet?14:mode==='count'?8:4.5)));
+    if(helmet){
+      const ch=Math.cos(pl.h), sh=Math.sin(pl.h);
+      const hop=pl.air>0?Math.max(0,pl.z-pl.hw):0, up=2.2*hop/(1+hop/30);
+      px=pl.x+ch*3; pz=pl.y+sh*3; py=19+up;
+      tx=pl.x+Math.cos(pl.h+into*.35)*190; tz=pl.y+Math.sin(pl.h+into*.35)*190; ty=13+up*.45;
+      G.td=0;
+    }else{
+      let fw=0, fx=0, fz=0;
+      if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
+        const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
+        const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
+        const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+        if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
+        fw=fw*fw*(3-2*fw);
+      }
+      // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
+      // movement never hints at when the band will drop.
+      const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
+      // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
+      const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
+      px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
+      // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
+      // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
+      // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
+      const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
+      G.td+=(ta-G.td)*Math.min(1,dt*3);
+      const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
+      tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
     }
-    // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
-    // movement never hints at when the band will drop.
-    const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
-    // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
-    const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
-    px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
-    // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
-    // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
-    // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
-    const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
-    G.td+=(ta-G.td)*Math.min(1,dt*3);
-    const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
-    tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
   }
   G.cx=px; G.cz=pz;
   {const l=Math.hypot(tx-px,tz-pz)||1; G.fx=(tx-px)/l; G.fz=(tz-pz)/l;}
-  G.cy+=(g3H(pl.x,pl.y)*.45-G.cy)*Math.min(1,dt*2.5);
+  const isHelm=typeof opt!=='undefined'&&opt.cam==='helmet'&&racing&&gmode!=='drag';
+  G.cy+=(g3H(pl.x,pl.y)*(isHelm?.82:.45)-G.cy)*Math.min(1,dt*(isHelm?8:2.5));
   const jy=shake?Math.sin(clock*53)*shake*.5:0;
-  cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*.5,tz);
-  if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*.045+(shake?Math.sin(clock*47)*shake*.004:0));
-  let fov=G.cer?(W<H?66:48):(W<H?80:54)+(idle?0:6*q);
+  cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*(isHelm?.65:.5),tz);
+  if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*(isHelm?.16:.045)+(shake?Math.sin(clock*47)*shake*.004:0));
+  const surgeFov=racing&&pl.surge>0?3.8*Math.min(1,pl.surge/.7):0;
+  let fov=G.cer?(W<H?66:48):(W<H?(isHelm?88:80):(isHelm?66:54))+(idle?0:6*q+surgeFov);
   if(G.tt&&idle) fov=34;   //<R6/> the turntable is seen through a longer lens
   if(Math.abs(fov-cam.fov)>.05){cam.fov=fov; cam.updateProjectionMatrix();}
   cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
@@ -998,10 +1006,11 @@ function render3(){
     const rl=clamp(s.lean*BANK-Math.atan2(hr-hl,16)*.8,-BANK_MAX,BANK_MAX);
     s.gp+=(pt-s.gp)*Math.min(1,dt*10); s.gr+=(rl-s.gr)*Math.min(1,dt*10);
     s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5+Math.abs(Math.sin(s.gr))*s.sh.B*BANK_LIFT,s.y);
+    if(s.me){s.g3.visible=!isHelm; s.g3s.visible=true;}
     if(!s.me){
       // a rival that comes between the camera and your ski would fill the screen: it is left out, and a marker at the foot of the screen stands in for it
       const dx=s.x-px, dz=s.y-pz, fw=dx*G.fx+dz*G.fz;
-      s.g3.visible=s.g3s.visible=idle||fw>62||fw<-30; s.gs=s.g3.visible?null:(-dx*G.fz+dz*G.fx);
+      s.g3.visible=s.g3s.visible=idle||fw>(isHelm?16:62)||fw<-30; s.gs=s.g3.visible?null:(-dx*G.fz+dz*G.fx);
     }
     s.g3.rotation.set(s.gr,-s.h-(s.spinV||0),s.gp,'YZX');
     s.g3s.position.set(s.x+c*2,(hf+hb+hr+hl)/4+.2,s.y+sn*2); s.g3s.rotation.set(-Math.PI/2,0,-s.h);

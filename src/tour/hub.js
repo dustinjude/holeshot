@@ -599,7 +599,8 @@ function walk3DlgRender(){
   const vOk=typeof sayVoiceOk==="function"&&sayVoiceOk();
   const vOn=vOk&&typeof sayVoiceOn==="function"&&sayVoiceOn();
   const spkBtn=vOk?`<button type="button" class="say-spk${vOn?" on":""}" data-hdlg="voice" aria-label="${vOn?"Mute character voice":"Speak character replies aloud"}" title="${vOn?"Voice on":"Voice off"}">${vOn?"🔊":"🔇"}</button>`:"";
-  let body=`<div class="hub-dlg-h"><div class="hub-dlg-hrow"><div class="hub-dlg-top"><b>${esc(q.n||id)}</b>${subTitle?`<em>${esc(subTitle)}</em>`:""}</div>${spkBtn}</div><span>${esc(stats)}</span></div>`;
+  const faceHtml=typeof faceStub==="function"?faceStub(id,p.mood||"flat",44):"";
+  let body=`<div class="hub-dlg-h"><div class="hub-dlg-hrow"><div class="hub-dlg-who">${faceHtml}<div class="hub-dlg-meta"><div class="hub-dlg-top"><b>${esc(q.n||id)}</b>${subTitle?`<em>${esc(subTitle)}</em>`:""}</div><span>${esc(stats)}</span></div></div>${spkBtn}</div></div>`;
   body+=`<p class="hub-dlg-line">${esc(HUB_DLG.line||"")}</p>`;
   if(Array.isArray(HUB_DLG.imp)&&HUB_DLG.imp.length){
     body+=`<div class="hub-dlg-imp">${HUB_DLG.imp.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;

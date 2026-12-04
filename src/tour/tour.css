@@ -446,6 +446,9 @@ button:disabled{opacity:.45;cursor:default}
 @keyframes micpulse{0%,100%{box-shadow:0 0 0 0 #ff4f6e88}50%{box-shadow:0 0 0 6px #ff4f6e00}}
 .hub-dlg-hrow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hub-dlg-hrow .say-spk{width:34px;height:34px;font-size:15px}
+.hub-dlg-who{display:flex;align-items:center;gap:10px;min-width:0}
+.hub-dlg-who .face{flex:none}
+.hub-dlg-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
 
 /* ---------- desktop responsive shell (prevents 1400px stretched mobile columns) ---------- */
 @media (min-width:820px){

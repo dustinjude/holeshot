@@ -12,7 +12,7 @@ const AI_BUOY_GAP=66;
 // corner: coasting, a ski loses 27 to 50 units a second each second from 120 to 180 units a second. Planning with 40
 // makes a rival roll off earlier, so it does not arrive hot and wash out wide; it costs the winner about 2.3 s a race.
 // It is the knob to turn toward BRAKE if Pro feels too easy. The player's throttle aid still plans with BRAKE.
-const AI_BRAKE=40;
+const AI_BRAKE=52;
 // What contact between two skis costs (see collide). A touch closing slower than CONTACT_RUB units a second (about 6 mph)
 // is a rub and costs nothing. A harder one costs the ski that ran into the other CONTACT_TAKE of the speed it carried in,
 // never more than CONTACT_MAX of its speed, once in CONTACT_HOLD seconds. These are first guesses, to be tuned once
@@ -145,11 +145,11 @@ const LEVELS=[{name:'Easy',pace:.12},{name:'Medium',pace:.5},{name:'Hard',pace:.
 // Measured on Dec 1 2026 with a strong synthetic player at Pro on the same Stock-class machine, 20 races: grip .07 with
 // skill .09 gives 2 wins and 15 podiums; grip .04 with skill .15 gives 5 wins and 16; grip .02 with skill .12 gives 6
 // wins and 16. Both of the others are easier, so a harder Pro needs more of one or both.
-const FLOW_TOP=.075, PRO_SKILL=.09, PRO_GRIP=.07;
+const FLOW_TOP=.075, PRO_SKILL=.13, PRO_GRIP=.10;
 function rivalSpec(p){
   p=clamp(p,0,1);
   const x=Math.max(0,p-.78)/.22;                                  // the last stretch of the scale, up to Pro, climbs more steeply
-  return {top:Math.min(1,.9+.144*p)+FLOW_TOP*x,skill:.82+.304*p+PRO_SKILL*x,line:.8*p+.1*x,ease:.06*(1-p),push:.03+.03*p+.015*x,grip:1+PRO_GRIP*x};
+  return {top:Math.min(1,.92+.135*p)+FLOW_TOP*x,skill:.86+.304*p+PRO_SKILL*x,line:.84*p+.1*x,ease:.025*(1-p),push:.04+.035*p+.02*x,grip:1+PRO_GRIP*x};
 }
 // The patrol skis in a run from the law keep the rivals' old scale, which has a little more engine than the player's
 // machine from about pace .69 up. The chase was tuned on it (tools/chase.mjs), so it stays as it was.
@@ -680,20 +680,23 @@ function stepSki(s,dt,env){
     else{s.z=hw; s.vz=hv;}
   }
   if(s.soft>0) s.soft-=dt;
+  if(s.surge>0) s.surge=Math.max(0,s.surge-dt);
   let c=Math.cos(s.h), sn=Math.sin(s.h), lat=-s.vx*sn+s.vy*c;
   // The bars turn the hull straight away, at much the same rate whatever the speed, only a little heavier flat out.
+  // Braking bites the sponsons into the water for sharper hairpin rotation (+28% bite).
   // A hull that is sliding swings back toward the way it is going.
+  const carve=s.brk&&!flying?1.28:1;
   const auth=flying?.3:.6+.4*Math.sqrt(s.thr);
-  const w=s.steer*TURN_MAX*s.turn*auth*Math.min(1,sp/50+.3*s.thr)/(1+.45*q*q)+ALIGN*lat/Math.max(sp,80);
+  const w=s.steer*TURN_MAX*s.turn*carve*auth*Math.min(1,sp/50+.3*s.thr)/(1+.45*q*q)+ALIGN*lat/Math.max(sp,80);
   s.h+=w*dt;
   c=Math.cos(s.h); sn=Math.sin(s.h);
   let fwd=s.vx*c+s.vy*sn; lat=-s.vx*sn+s.vy*c;
-  // flow and the pack effect lift the top end a little, the pack effect only as far as the ski's room; rough water and
-  // leaving the lane pull it down
-  const lift=1+.015*s.flow+Math.min(s.band,s.room), top=s.top*lift*(1-.1*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
+  // flow, apex exit surge, and the pack effect lift the top end; rough water and leaving the lane pull it down
+  const surgeLift=s.surge>0?.06*(s.surge/.7):0;
+  const lift=1+.015*s.flow+surgeLift+Math.min(s.band,s.room), top=s.top*lift*(1-.12*r)*s.lim, vt=s.brk?0:IDLE+(top-IDLE)*s.thr;
   if(flying) fwd-=fwd*.05*dt;                                   // nothing drives a hull that is out of the water
   else if(fwd<vt){
-    const u=fwd/top, a=A0*s.acc*lift*(fwd<s.top*.5?s.launch:1)*s.thr*(1-.25*r)*(1-u*u);
+    const u=fwd/top, a=A0*s.acc*lift*(1+surgeLift*2)*(fwd<s.top*.5?s.launch:1)*s.thr*(1-.26*r)*(1-u*u);
     fwd=Math.min(vt,fwd+Math.max(0,a)*dt);
   }else fwd+=(vt-fwd)*(s.lim<1?.9:.15+.25*fwd/s.top)*dt;
   if(s.brk&&fwd>0&&!flying) fwd=Math.max(0,fwd-BRAKE_A*dt);
@@ -701,10 +704,10 @@ function stepSki(s,dt,env){
   // A hull trimmed for rough water lands softer, one trimmed for top speed harder.
   if(landed>0){
     s.crook=1.4*Math.abs(s.steer)+2*Math.abs(lat)/Math.max(60,sp); s.land=landed; s.lands++;
-    fwd*=1-Math.min(.14,landed*(.0004+.0014*s.crook)/(s.calm*s.calm));
+    fwd*=1-Math.min(.22,landed*(.0005+.0018*s.crook)/(s.calm*s.calm));
   }
   // Grip pulls the ski's track round to where it points, but only so hard. Past that it slides, and a slide scrubs speed.
-  const cap=flying?0:GRIP*s.turn*(1-.25*r)*(.8+.2*s.thr)*(s.soft>0?.6:1)*dt;
+  const cap=flying?0:GRIP*s.turn*carve*(1-.25*r)*(.8+.2*s.thr)*(s.soft>0?.6:1)*dt;
   lat-=clamp(lat*Math.min(1,KLAT*dt),-cap,cap);
   if(fwd>0&&!flying) fwd=Math.max(0,fwd-(.1*Math.abs(w)*fwd+.8*Math.abs(lat))*dt);
   s.vx=fwd*c-lat*sn; s.vy=fwd*sn+lat*c;
@@ -754,14 +757,13 @@ function playerDrive(s,W,dt,inp,cfg){
   const path=W.path, N=W.N, q=Math.min(1,s.v/VMAX);
   let want=clamp(inp.steer*cfg.lock*(inp.dig?1-.3*q:1),-1,1);
   if(cfg.aids){
-    // steering aid: thumbs off, the ski lines itself up with the lane ahead, and it is eased back from the edges
-    // On a straight it does that firmly, so a tap moves the ski across and then it runs true again; in a corner it only nudges, and the turning is yours.
-    const n=5+Math.floor(s.v/24), a=path[(s.idx+n)%N], lane=Math.min(path[s.idx].w,a.w), e=Math.abs(s.off)/lane-.5;
+    // Light steering assist only: gently helps keep straight on straights without driving corners for you
+    const n=5+Math.floor(s.v/24), a=path[(s.idx+n)%N], lane=Math.min(path[s.idx].w,a.w), e=Math.abs(s.off)/lane-.55;
     let bend=0;
     for(let k=0;k<=n+4;k+=2){const c=Math.abs(path[(s.idx+k)%N].ks); if(c>bend) bend=c;}
-    const lim=.6-(.6-cfg.help)*Math.min(1,bend*380);
-    const help=clamp(angDiff(a.h,s.h)*1.5-(e>0?(s.off>0?e:-e)*1.6:0),-lim,lim);
-    want=clamp(want+help*(1-.75*Math.abs(inp.steer)),-1,1);
+    const lim=.28-(.28-cfg.help*.45)*Math.min(1,bend*380);
+    const help=clamp(angDiff(a.h,s.h)*1.1-(e>0?(s.off>0?e:-e)*1.1:0),-lim,lim);
+    want=clamp(want+help*(1-.85*Math.abs(inp.steer)),-1,1);
   }
   // the bars move at a limited rate, and come back to centre faster than they go to lock
   const back=Math.abs(want)<Math.abs(s.steer)||want*s.steer<0;
@@ -769,8 +771,8 @@ function playerDrive(s,W,dt,inp,cfg){
   s.steer+=clamp(want-s.steer,-lim,lim);
   s.brk=inp.brk?1:0;
   let th=inp.brk?0:1;
-  // throttle aid: ease off before a turn the ski could not make flat out
-  if(cfg.aids&&th){const a=planThr(s,path,N,s.idx,.92); if(a<th) th=Math.max(a,.4);}
+  // Light throttle assist: trims a touch before hairpins, never replaces real braking
+  if(cfg.aids&&th){const a=planThr(s,path,N,s.idx,.96); if(a<th) th=Math.max(a,.72);}
   s.thr=th;
 }
 
@@ -799,7 +801,7 @@ function flowStep(s,W,miss=true){
   const was=s.clean; s.clean=true;
   if(crossed&&sg*lat>t.d){if(!miss) return lost||2; s.flow=0; return -2;}
   const clean=crossed&&was&&sg*lat/p.w>.25;
-  if(clean&&s.flow<5) s.flow++;
+  if(clean){if(s.flow<5) s.flow++; s.surge=.7;}
   return lost||(clean?1:2);
 }
 
@@ -849,11 +851,11 @@ function aiDrive(s,W,dt){
   // one that has got ahead waits for the player to come to it, and one alongside holds their speed
   if(s.hunt){if(s.cool>0){s.cool-=dt; s.thr=Math.min(s.thr,.3);} else if(hg<-8) s.thr=Math.min(s.thr,.2);}
   if(s.hunt&&W.run) patrolBack(s,W,dt,lm);                //<R5/> the player is sitting: come round for them
-  // the odd lazy moment
+  // the odd lazy moment (rarer at higher skill)
   if(s.bobble>0){s.bobble-=dt; s.thr=Math.min(s.thr,.5);}
   else{
     const sec=Math.floor(W.t);
-    if(sec!==s.sec){s.sec=sec; if(sec>6&&hash(sec,s.ri,77)<.05*(1.1-s.skill)) s.bobble=.7;}
+    if(sec!==s.sec){s.sec=sec; if(sec>6&&hash(sec,s.ri,77)<.03*(1.05-s.skill)) s.bobble=.6;}
   }
 }
 
@@ -1247,12 +1249,13 @@ const TOUR=[[6,false],[10,false],[2,false],[9,true],[3,false],[7,true],[4,false]
 const PAINTS=['#fcfdfb','#16222a','#ff8a3c','#ff4fa3','#a78bfa','#38c6f4','#2de0b0','#9be23c','#c98a3e'];
 const OPTS=[['ctrl','Steering',[['hold','Hold sides'],['slide','Slide']]],
   ['feel','Response',[['low','Calm'],['mid','Normal'],['high','Quick']]],
-  ['aids','Rider aids',[['on','On'],['off','Off']]],
+  ['cam','Camera',[['chase','Chase'],['helmet','Helmet']]],
+  ['aids','Rider aids',[['off','Off'],['on','Assist']]],
   ['sound','Sound',[['off','Off'],['on','On']]],
   ['pic','Picture',[['auto','Auto'],['sharp','Sharp']]]];
 // Race sound is on unless the player turned it off: a saved o8.sound still wins. In the city it follows the city's speaker (bridge.js).
 // Picture on Auto lets the quality governor (govern) lower the resolution on a device that cannot keep up; Sharp keeps the top level.
-const opt={ctrl:'hold',feel:'mid',aids:'on',sound:'on',pic:'auto'};
+const opt={ctrl:'hold',feel:'mid',cam:'chase',aids:'off',sound:'on',pic:'auto'};
 // for each Response setting: how fast the bars move and how much lock a held side asks for; and how far the thumb slides for full lock
 const FEEL={low:[2.6,.8],mid:[3.6,1],high:[5.2,1.15]}, SLIDE={low:74,mid:58,high:44}, STEP=1/120, HELP=.25;
 // The gap readouts refresh every quarter second. Their colour compares each with the reading GAP_HIST refreshes (three seconds)
@@ -1267,7 +1270,7 @@ const sel={r:0,c:0,s:0,paint:-1};
 let tab='r', gmode='single', resAction=null, quitArm=false;
 // rivals: 'auto' follows the player's results along the pace scale; '0' to '3' pin it to a named level
 const RIV=['auto','0','1','2','3'];
-let riv='3', autoPace=.5, racePace=.5;
+let riv='3', autoPace=.68, racePace=.68;
 let tour=freshTour();
 let W=0,H=0,DPR=1,hudBottom=84,safeB=0;
 let skis=[],ais=[],pl=null,parts=[];
@@ -4568,41 +4571,49 @@ function render3(){
   }else if(idle){
     const a=clock*.2+1; px=pl.x+Math.cos(a)*170; pz=pl.y+Math.sin(a)*170; py=64; tx=pl.x; ty=9; tz=pl.y; G.ch=pl.h;
   }else{
+    const helmet=typeof opt!=='undefined'&&opt.cam==='helmet'&&racing&&gmode!=='drag';
     const into=mode==='race'&&pl.out<=0?clamp(angDiff(PATH[(pl.idx+12)%N].h,pl.h),-.6,.6)*.5:0;
     // while a winner spins a donut the camera holds its heading, or the picture would spin with the ski
-    G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(mode==='count'?8:4.5)));
-    // the turn buoy being rounded: the next one as it comes close, then the one just passed until it falls behind the ski.
-    // pl.tl is the lap the next buoy is on. Past the last lap that buoy lies beyond the flag, so on the run to the line the
-    // camera does not turn toward it, and the ski is in the middle of the picture when the flag drops.
-    let fw=0, fx=0, fz=0;
-    if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
-      const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
-      const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
-      const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
-      if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
-      fw=fw*fw*(3-2*fw);
+    G.ch+=angDiff(pl.h+into,G.ch)*(cele&&cele.donut&&cele.t<4?0:Math.min(1,dt*(helmet?14:mode==='count'?8:4.5)));
+    if(helmet){
+      const ch=Math.cos(pl.h), sh=Math.sin(pl.h);
+      const hop=pl.air>0?Math.max(0,pl.z-pl.hw):0, up=2.2*hop/(1+hop/30);
+      px=pl.x+ch*3; pz=pl.y+sh*3; py=19+up;
+      tx=pl.x+Math.cos(pl.h+into*.35)*190; tz=pl.y+Math.sin(pl.h+into*.35)*190; ty=13+up*.45;
+      G.td=0;
+    }else{
+      let fw=0, fx=0, fz=0;
+      if(mode==='race'&&pl.out<=0&&TURNS.length&&gmode!=='drag'&&G.sw<.01){
+        const L=TURNS.length, A=TURNS[pl.tn%L], B=TURNS[(pl.tn-1+L)%L];
+        const da=Math.hypot(A.x-pl.x,A.y-pl.y), db=Math.hypot(B.x-pl.x,B.y-pl.y), bb=angDiff(Math.atan2(B.y-pl.y,B.x-pl.x),pl.h);
+        const wa=pl.tl<wd.laps?clamp((280-da)/180,0,1):0, wb=pl.tn>0?clamp((150-db)/80,0,1)*clamp((1.9-Math.abs(bb))/.6,0,1):0;
+        if(wa>=wb){fw=wa; fx=A.x; fz=A.y;}else{fw=wb; fx=B.x; fz=B.y;}
+        fw=fw*fw*(3-2*fw);
+      }
+      // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
+      // movement never hints at when the band will drop.
+      const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
+      // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
+      const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
+      px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
+      // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
+      // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
+      // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
+      const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
+      G.td+=(ta-G.td)*Math.min(1,dt*3);
+      const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
+      tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
     }
-    // On the line the camera eases in. Where the band's moment is the player's to catch, it has settled by the 1 card, so its
-    // movement never hints at when the band will drop.
-    const k=mode==='count'?1+.35*(1-Math.min(1,countT/(reactStart()?1.8:3))):1, a=G.ch+G.sw, back=(80+10*q)*k, ah=150*Math.max(0,1-G.sw/1.3);
-    // on the drag strip the camera sits behind the middle of the two lanes, so both skis are in the picture
-    const dr=gmode==='drag', sh=dr?-pl.off*.85:0, cx=pl.x-Math.sin(pl.h)*sh, cz=pl.y+Math.cos(pl.h)*sh, bk=dr?back*1.25:back;
-    px=cx-Math.cos(a)*bk; pz=cz-Math.sin(a)*bk; py=(dr?48:41)*k;
-    // The aim point lies along the orbit, so the ski stays in the middle of the picture while the camera swings round at the
-    // flag (while racing the orbit is the heading). Near a turn the aim turns about the camera toward the buoy, by half its
-    // bearing and at most CAM_AIM, so the buoy stays in frame through turn-in and the apex. The camera itself does not move.
-    const AIM=(W<H?CAM_AIM:CAM_AIM/2)*(calm?.5:1), ta=fw>0?clamp(angDiff(Math.atan2(fz-pz,fx-px),a)*.5,-AIM,AIM)*fw:0;
-    G.td+=(ta-G.td)*Math.min(1,dt*3);
-    const ux=cx+Math.cos(a)*ah-px, uz=cz+Math.sin(a)*ah-pz, cs=Math.cos(G.td), sn=Math.sin(G.td);
-    tx=px+ux*cs-uz*sn; tz=pz+ux*sn+uz*cs; ty=13;
   }
   G.cx=px; G.cz=pz;
   {const l=Math.hypot(tx-px,tz-pz)||1; G.fx=(tx-px)/l; G.fz=(tz-pz)/l;}
-  G.cy+=(g3H(pl.x,pl.y)*.45-G.cy)*Math.min(1,dt*2.5);
+  const isHelm=typeof opt!=='undefined'&&opt.cam==='helmet'&&racing&&gmode!=='drag';
+  G.cy+=(g3H(pl.x,pl.y)*(isHelm?.82:.45)-G.cy)*Math.min(1,dt*(isHelm?8:2.5));
   const jy=shake?Math.sin(clock*53)*shake*.5:0;
-  cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*.5,tz);
-  if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*.045+(shake?Math.sin(clock*47)*shake*.004:0));
-  let fov=G.cer?(W<H?66:48):(W<H?80:54)+(idle?0:6*q);
+  cam.position.set(px,py+G.cy+jy,pz); cam.up.set(0,1,0); cam.lookAt(tx,ty+G.cy*(isHelm?.65:.5),tz);
+  if(!calm&&!idle&&!G.cer) cam.rotateZ(-pl.lean*(isHelm?.16:.045)+(shake?Math.sin(clock*47)*shake*.004:0));
+  const surgeFov=racing&&pl.surge>0?3.8*Math.min(1,pl.surge/.7):0;
+  let fov=G.cer?(W<H?66:48):(W<H?(isHelm?88:80):(isHelm?66:54))+(idle?0:6*q+surgeFov);
   if(G.tt&&idle) fov=34;   //<R6/> the turntable is seen through a longer lens
   if(Math.abs(fov-cam.fov)>.05){cam.fov=fov; cam.updateProjectionMatrix();}
   cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
@@ -4621,10 +4632,11 @@ function render3(){
     const rl=clamp(s.lean*BANK-Math.atan2(hr-hl,16)*.8,-BANK_MAX,BANK_MAX);
     s.gp+=(pt-s.gp)*Math.min(1,dt*10); s.gr+=(rl-s.gr)*Math.min(1,dt*10);
     s.g3.position.set(s.x,(hf+hb+hr+hl)/4+up-.5+s.rough*sq*Math.sin(clock*29+s.seed)*.5+Math.abs(Math.sin(s.gr))*s.sh.B*BANK_LIFT,s.y);
+    if(s.me){s.g3.visible=!isHelm; s.g3s.visible=true;}
     if(!s.me){
       // a rival that comes between the camera and your ski would fill the screen: it is left out, and a marker at the foot of the screen stands in for it
       const dx=s.x-px, dz=s.y-pz, fw=dx*G.fx+dz*G.fz;
-      s.g3.visible=s.g3s.visible=idle||fw>62||fw<-30; s.gs=s.g3.visible?null:(-dx*G.fz+dz*G.fx);
+      s.g3.visible=s.g3s.visible=idle||fw>(isHelm?16:62)||fw<-30; s.gs=s.g3.visible?null:(-dx*G.fz+dz*G.fx);
     }
     s.g3.rotation.set(s.gr,-s.h-(s.spinV||0),s.gp,'YZX');
     s.g3s.position.set(s.x+c*2,(hf+hb+hr+hl)/4+.2,s.y+sn*2); s.g3s.rotation.set(-Math.PI/2,0,-s.h);
@@ -6628,6 +6640,7 @@ function key(e,d){
   else if(k==='ArrowDown'||k==='s'||k==='S') keys.lift=d;
   else if(gmode==='items'&&(k==='ArrowUp'||k==='w'||k==='W'||k===' ')){if(d&&!e.repeat&&mode==='race') useItem(pl); if(mode==='race'||mode==='count'){e.preventDefault(); return;}}
   else if(k==='ArrowUp'||k==='w'||k==='W'||(k===' '&&gmode==='drag'&&(mode==='count'||mode==='race'))){if(d&&!e.repeat&&!keys.gas){taps++; ST.tap=null;} keys.gas=d;}
+  else if(d&&(k==='v'||k==='V')&&(mode==='race'||mode==='count')){opt.cam=opt.cam==='helmet'?'chase':'helmet'; store('o8.cam',opt.cam); flash(opt.cam==='helmet'?'Helmet cam':'Chase cam','',700); return;}
   else if(d&&(k==='p'||k==='P'||k==='Escape')){if(paused) resumeGame(); else pauseGame(); return;}
   else if(d&&(k===' '||k==='Enter')){
     if(e.target&&e.target.tagName==='BUTTON') return;
@@ -8007,22 +8020,61 @@ function hubBuildActor(id,accentHex,isPlayer,meta){
   return g;
 }
 
+// Sample walk(0) + walk(D/2) 50/50 to cancel leg stride & arm swing into a clean planted standing pose (zero T-pose, zero frozen stride)
+function hubExtractRigData(root,walkClip){
+  const bones={}, allBones=[];
+  const findBone=(rx)=>{for(const b of allBones) if(rx.test(b.name||'')) return b; return null;};
+  root.traverse(o=>{if(o.isBone) allBones.push(o);});
+  bones.hips=findBone(/hips$/i);
+  bones.spine=findBone(/spine$/i);
+  bones.spine1=findBone(/spine0?1$/i);
+  bones.spine2=findBone(/spine0?2$/i);
+  bones.neck=findBone(/neck$/i);
+  bones.head=findBone(/(?:^|:)head$/i);
+  bones.shL=findBone(/leftshoulder$/i);
+  bones.shR=findBone(/rightshoulder$/i);
+  bones.armL=findBone(/leftarm$/i);
+  bones.armR=findBone(/rightarm$/i);
+  bones.foreL=findBone(/leftforearm$/i);
+  bones.foreR=findBone(/rightforearm$/i);
+  const idleQuats=new Map();
+  if(walkClip&&allBones.length){
+    const tmpMixer=new T3.AnimationMixer(root);
+    const act=tmpMixer.clipAction(walkClip);
+    act.play(); act.setEffectiveWeight(1); act.timeScale=1;
+    const dur=walkClip.duration||1;
+    const qA=new Map();
+    tmpMixer.setTime(0);
+    for(const b of allBones) qA.set(b,b.quaternion.clone());
+    tmpMixer.setTime(dur*.5);
+    for(const b of allBones){
+      const qa=qA.get(b), qb=b.quaternion.clone();
+      if(qa){qa.slerp(qb,.5); idleQuats.set(b,qa);}
+    }
+    tmpMixer.stopAllAction();
+    tmpMixer.uncacheRoot(root);
+    for(const [b,q] of idleQuats) b.quaternion.copy(q);
+  }
+  return {bones,allBones,idleQuats};
+}
+
 // Loads a rigged GLTF person from models/people/<name>/ (cached for the session)
 function hubLoadPerson(name){
   if(!name||!(window.THREE&&THREE.GLTFLoader)) return Promise.reject();
   if(HUB_CACHE[name]) return HUB_CACHE[name];
   const p=g3Load('models/people/'+name+'/').then(gl=>{
     const root=gl.scene;
+    const maxAniso=G.r&&G.r.capabilities?Math.min(4,G.r.capabilities.getMaxAnisotropy()):1;
     root.traverse(o=>{
       if(o.isMesh||o.isSkinnedMesh){
         o.frustumCulled=false;
         const mats=Array.isArray(o.material)?o.material:[o.material];
         for(const M of mats){
           if(!M) continue;
-          for(const t of [M.map,M.emissiveMap]) if(t) t.encoding=T3.LinearEncoding;
-          if(G.env){M.envMap=G.env; M.envMapIntensity=.18;}
-          if(typeof M.roughness==='number'&&M.roughness<.78) M.roughness=.78;
-          if(typeof M.metalness==='number'&&M.metalness>.15) M.metalness=.15;
+          for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxAniso>1) t.anisotropy=maxAniso;}
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.36;}
+          if(typeof M.roughness==='number') M.roughness=clamp(M.roughness,.50,.74);
+          if(typeof M.metalness==='number'&&M.metalness>.22) M.metalness=.22;
           if(o.isSkinnedMesh) M.skinning=true;
           M.needsUpdate=true;
         }
@@ -8055,7 +8107,10 @@ function hubLoadPerson(name){
       root.position.set(-ctr.x*sc,-box.min.y*sc,-ctr.z*sc);
     }
     wrap.add(root);
-    return {wrap,root,clips:gl.animations||[]};
+    const clips=gl.animations||[];
+    const walkC=clips.find(c=>/walk/i.test(c.name||''))||clips[0]||null;
+    const rigData=hubExtractRigData(root,walkC);
+    return {wrap,root,clips,rigData};
   }).catch(err=>{delete HUB_CACHE[name]; throw err;});
   HUB_CACHE[name]=p;
   return p;
@@ -8069,18 +8124,21 @@ function hubAttachRig(actor,name,preferDance){
     if(actor.fallback) actor.fallback.visible=false;
     actor.group.add(res.wrap);
     actor.rigWrap=res.wrap;
+    actor.rigData=res.rigData||null;
+    actor.moveBlend=0;
+    actor.lookYaw=0;
+    actor.lookPitch=0;
     if(res.clips.length){
       const mixer=new T3.AnimationMixer(res.root);
       const find=rx=>res.clips.find(c=>rx.test(c.name||''));
       const walkC=find(/walk/i)||res.clips[0];
       const runC=find(/run/i)||walkC;
-      const danceC=find(/strut|dance/i)||null;
+      const danceC=find(/strut|dance|beat/i)||null;
       const acts={};
-      if(walkC){acts.walk=mixer.clipAction(walkC); acts.walk.play(); acts.walk.setEffectiveWeight(1); acts.walk.timeScale=0; acts.walk.time=0;}
+      if(walkC){acts.walk=mixer.clipAction(walkC); acts.walk.play(); acts.walk.setEffectiveWeight(0); acts.walk.timeScale=1;}
       if(runC&&runC!==walkC){acts.run=mixer.clipAction(runC); acts.run.play(); acts.run.setEffectiveWeight(0);}
       if(danceC){acts.dance=mixer.clipAction(danceC); acts.dance.play(); acts.dance.setEffectiveWeight(0);}
       if(preferDance&&acts.dance){
-        if(acts.walk) acts.walk.setEffectiveWeight(0);
         acts.dance.setEffectiveWeight(1); acts.dance.timeScale=.85;
       }
       mixer.update(0.016);
@@ -8700,16 +8758,16 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
     scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.2,sizeAttenuation:true,fog:false}))));
   }
 
-  // 3-point outdoor lighting (warm sun key + balanced HemisphereLight fill so white resort wear keeps crisp folds)
-  const hemiSky=night?0x3e5888:evening?0xffb888:morning?0xffe0be:0xe6f0fa;
-  const hemiGnd=night?0x111a26:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.18);
-  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.62:evening?.72:.66));
+  // 3-point outdoor lighting (sculpted warm sun key + balanced HemisphereLight fill + crisp sky rim)
+  const hemiSky=night?0x46669c:evening?0xffc294:morning?0xffe4c6:0xeaf4ff;
+  const hemiGnd=night?0x152030:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
+  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.66:evening?.76:.70));
 
-  const sun=new T3.DirectionalLight(night?0x82ace8:evening?0xff9452:morning?0xffd2a6:0xfff2d8,night?.48:evening?.86:.76);
+  const sun=new T3.DirectionalLight(night?0x92b8f2:evening?0xffa05c:morning?0xffd8b2:0xfff6e2,night?.58:evening?.96:.88);
   sun.position.copy(sunDir).multiplyScalar(45);
   scene.add(sun);
 
-  const rim=new T3.DirectionalLight(night?0x3a6494:0xa8dcff,night?.28:.24);
+  const rim=new T3.DirectionalLight(night?0x4a7cc2:0xbce6ff,night?.42:.36);
   rim.position.set(-sun.position.x*.7,14,-sun.position.z*.7);
   scene.add(rim);
 
@@ -9008,11 +9066,16 @@ function hub3Set(on,opts){
   scene.add(skiProxy); HUB.pickTargets.push(skiProxy);
   HUB.ski={group:skiG,x:4.1,z:3.4};
 
+  // Shared soft ground contact shadow disc (lives on actor.group so GLB rigs stay firmly grounded when fallback hides)
+  const shGeo=hubTrack(new T3.CircleGeometry(.42,18));
+  const shMat=hubTrack(new T3.MeshBasicMaterial({color:0x04070c,transparent:true,opacity:night?.34:.44,depthWrite:false}));
+  const addShadow=grp=>{const s=new T3.Mesh(shGeo,shMat); s.rotation.x=-Math.PI/2; s.position.y=.014; grp.add(s);};
+
   // Player avatar: chosen hero model (m1 cycles race/club/casual by time of day; f1/m2/f2 use their rigged pro model)
   const plGroup=new T3.Group(); plGroup.position.set(0,0,5.6);
   const plFb=hubBuildActor('player',HUB.opts.accent,true);
-  plGroup.add(plFb); scene.add(plGroup);
-  HUB.pl={group:plGroup,fallback:plFb,x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,emote:0,mixer:null,acts:null,rigWrap:null,rigRoot:null,mode:'idle'};
+  plGroup.add(plFb); addShadow(plGroup); scene.add(plGroup);
+  HUB.pl={group:plGroup,fallback:plFb,x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,emote:0,mixer:null,acts:null,rigWrap:null,rigRoot:null,rigData:null,moveBlend:0,lookYaw:0,lookPitch:0,mode:'idle'};
   const av=HUB.opts.me&&HUB.opts.me.avatar;
   const heroRig=av&&/^(f1|m2|f2)$/.test(av)?'hero-'+av:HUB.opts.raceDay?'hero-race':(night||evening)?'hero-club':'hero-casual';
   hubAttachRig(HUB.pl,heroRig,false);
@@ -9034,7 +9097,7 @@ function hub3Set(on,opts){
     const sp=HUB_SPOTS[i%HUB_SPOTS.length];
     const g=new T3.Group(); g.position.set(sp.x,0,sp.z); g.rotation.y=sp.yaw;
     const fb=hubBuildActor(p.id,p.color||HUB.opts.accent,false,p);
-    g.add(fb); scene.add(g);
+    g.add(fb); addShadow(g); scene.add(g);
     const hasPlan=HUB.planIds.has(p.id);
     const bCol=hasPlan?'#ffd058':p.racer?'#ff5a36':p.canDate?'#ff6fa3':p.hasBeat?'#35d6e8':null;
     const ring=new T3.Mesh(
@@ -9346,42 +9409,116 @@ function hub3Proj(x,y,z){
   return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H];
 }
 
-function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState){
+const _hubQ=new T3.Quaternion(), _hubE=new T3.Euler();
+function hubMulBone(b,rx,ry,rz){
+  if(!b) return;
+  _hubE.set(rx,ry,rz,'XYZ');
+  _hubQ.setFromEuler(_hubE);
+  b.quaternion.multiply(_hubQ);
+}
+
+function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState,spd,lookTargetYaw){
   const st=actState||'';
+  const curSpd=typeof spd==='number'?spd:(running?4.8:moving?2.2:0);
   if(actor.mixer&&actor.acts){
     const a=actor.acts;
-    if(moving){
-      const want=running&&a.run?'run':'walk';
-      if(actor.mode!==want){
-        if(want==='run'){
-          a.run.reset().setEffectiveWeight(1).play();
-          if(a.walk) a.walk.crossFadeTo(a.run,.18,false);
-        }else{
-          a.walk.timeScale=1.08;
-          if(actor.mode==='run'&&a.run){a.walk.reset().setEffectiveWeight(1).play(); a.run.crossFadeTo(a.walk,.18,false);}
-          else a.walk.setEffectiveWeight(1);
-        }
-        actor.mode=want;
-      }
-      if(want==='walk'&&a.walk) a.walk.timeScale=1.05;
-      if(want==='run'&&a.run) a.run.timeScale=1.15;
-      actor.mixer.update(dt);
-    }else if((actor.preferDance||st==='stage')&&a.dance){
+    const wantDance=!moving&&(actor.preferDance||st==='stage')&&!!a.dance;
+    if(wantDance){
       if(actor.mode!=='dance'){
         if(a.walk) a.walk.setEffectiveWeight(0);
+        if(a.run) a.run.setEffectiveWeight(0);
         a.dance.reset().setEffectiveWeight(1).play();
-        a.dance.timeScale=.82;
+        a.dance.timeScale=.84;
         actor.mode='dance';
       }
+      actor.moveBlend=0;
       actor.mixer.update(dt);
     }else{
-      if(actor.mode!=='idle'){
-        if(a.run) a.run.setEffectiveWeight(0);
-        if(a.dance) a.dance.setEffectiveWeight(0);
-        if(a.walk){a.walk.setEffectiveWeight(1); a.walk.timeScale=0; a.walk.time=0;}
-        actor.mode='idle';
+      if(actor.mode==='dance'&&a.dance){a.dance.setEffectiveWeight(0); actor.mode='idle';}
+      const targetBlend=moving?1:0;
+      actor.moveBlend=(actor.moveBlend||0)+(targetBlend-(actor.moveBlend||0))*(1-Math.exp(-9.5*dt));
+      if(actor.moveBlend<.008&&!moving) actor.moveBlend=0;
+      if(moving){
+        const want=running&&a.run?'run':'walk';
+        if(actor.mode!==want){
+          if(want==='run'){
+            a.run.reset().setEffectiveWeight(1).play();
+            if(a.walk) a.walk.crossFadeTo(a.run,.18,false);
+          }else{
+            a.walk.reset().setEffectiveWeight(1).play();
+            if(actor.mode==='run'&&a.run) a.run.crossFadeTo(a.walk,.18,false);
+          }
+          actor.mode=want;
+        }
+        if(want==='walk'&&a.walk){
+          a.walk.setEffectiveWeight(Math.max(.05,actor.moveBlend));
+          a.walk.timeScale=clamp(curSpd/1.65,.72,1.55);
+        }
+        if(want==='run'&&a.run){
+          a.run.setEffectiveWeight(Math.max(.05,actor.moveBlend));
+          a.run.timeScale=clamp(curSpd/4.2,.85,1.45);
+        }
+        actor.mixer.update(dt);
+      }else if(actor.moveBlend>.008){
+        const active=actor.mode==='run'&&a.run?a.run:a.walk;
+        if(active) active.setEffectiveWeight(actor.moveBlend);
+        actor.mixer.update(dt*actor.moveBlend);
+      }else{
+        if(actor.mode!=='idle'){
+          if(a.run) a.run.setEffectiveWeight(0);
+          if(a.walk) a.walk.setEffectiveWeight(0);
+          actor.mode='idle';
+        }
       }
-      actor.mixer.update(0);
+      // Smoothly blend into synthesized planted standing pose + live skeletal breathing, gestures & eye-contact head tracking
+      if(actor.rigData&&actor.rigData.idleQuats){
+        const idleW=1-(actor.moveBlend||0);
+        const B=actor.rigData.bones;
+        if(idleW>.005){
+          for(const [b,iq] of actor.rigData.idleQuats){
+            if(idleW>=.995) b.quaternion.copy(iq);
+            else b.quaternion.slerp(iq,idleW);
+          }
+          actor.bob=(actor.bob||0)+dt*(st==='stage'?5.4:1.85);
+          const ph=actor.bob;
+          const breath=Math.sin(ph)*idleW;
+          const sway=Math.sin(ph*.48)*idleW;
+          hubMulBone(B.hips,0,sway*.028,sway*.016);
+          hubMulBone(B.spine,breath*.016,-sway*.018,-sway*.012);
+          hubMulBone(B.spine1,breath*.022,0,0);
+          hubMulBone(B.spine2,Math.sin(ph-.4)*.020*idleW,0,0);
+          if(st==='wrench'){
+            const wr=Math.sin(HUB.clock*6.5+ph)*idleW;
+            hubMulBone(B.spine,.20*idleW,0,0);
+            hubMulBone(B.head,.14*idleW,Math.sin(HUB.clock*1.4+ph)*.10*idleW,0);
+            hubMulBone(B.foreR,wr*.18,0,0);
+          }else if(st==='stage'){
+            const bt=HUB.clock*5.4+ph;
+            hubMulBone(B.spine2,Math.sin(bt)*.055*idleW,Math.cos(bt*.5)*.05*idleW,0);
+            hubMulBone(B.head,Math.sin(bt*2)*.075*idleW,Math.sin(bt*.5)*.09*idleW,0);
+          }else if(greeting>0){
+            const gw=Math.sin(greeting*Math.PI)*idleW;
+            hubMulBone(B.spine2,.04*gw,0,0);
+            hubMulBone(B.head,.08*gw,0,0);
+            hubMulBone(B.foreR,-.28*gw,0,.18*Math.sin(HUB.clock*10)*gw);
+          }else if(talking){
+            hubMulBone(B.spine2,Math.sin(HUB.clock*2.2+ph)*.025*idleW,Math.sin(HUB.clock*1.3+ph)*.04*idleW,0);
+            hubMulBone(B.head,Math.sin(HUB.clock*2.8+ph)*.06*idleW,Math.sin(HUB.clock*1.5+ph)*.07*idleW,0);
+            hubMulBone(B.foreR,-.14*idleW+Math.sin(HUB.clock*3.4+ph)*.10*idleW,0,0);
+          }else if(st==='bar'||st==='lookout'||st==='board'){
+            hubMulBone(B.head,Math.sin(HUB.clock*.9+ph)*.035*idleW,Math.sin(HUB.clock*.6+ph)*.18*idleW,0);
+          }else{
+            hubMulBone(B.head,Math.sin(ph*.7)*.025*idleW,Math.sin(ph*.42)*.14*idleW,0);
+          }
+        }
+        // Live eye-contact head/neck tracking toward nearby player
+        const wantLook=typeof lookTargetYaw==='number'?clamp(angDiff(lookTargetYaw,actor.yaw),-.62,.62):0;
+        actor.lookYaw=(actor.lookYaw||0)+(wantLook-(actor.lookYaw||0))*(1-Math.exp(-5.5*dt));
+        if(Math.abs(actor.lookYaw)>.008){
+          hubMulBone(B.neck,0,actor.lookYaw*.38,0);
+          hubMulBone(B.head,0,actor.lookYaw*.62,0);
+        }
+      }
     }
   }
   if(actor.fallback&&actor.fallback.visible&&actor.fallback.userData.limbs){
@@ -9460,15 +9597,10 @@ function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState){
       }
     }
   }
-  if(actor.rigWrap&&!moving&&actor.mode!=='dance'){
-    actor.bob+=dt*(st==='stage'?5.6:1.9);
-    actor.rigWrap.position.y=st==='stage'?Math.abs(Math.sin(actor.bob))*.035:0;
-    actor.rigWrap.scale.y=1+Math.sin(actor.bob)*.008;
-    actor.rigWrap.rotation.x=greeting>0?Math.sin(greeting*Math.PI)*.06:st==='wrench'?.12:0;
-  }else if(actor.rigWrap){
+  if(actor.rigWrap){
     actor.rigWrap.position.y=0;
-    actor.rigWrap.scale.y=1;
-    actor.rigWrap.rotation.x=0;
+    actor.rigWrap.scale.set(1,1,1);
+    actor.rigWrap.rotation.set(0,0,0);
   }
 }
 
@@ -9602,7 +9734,8 @@ function hub3Frame(dt){
   if(pl.emote>0) pl.emote=Math.max(0,pl.emote-dt);
   pl.group.position.set(pl.x,0,pl.z);
   pl.group.rotation.y=pl.yaw;
-  hub3AnimateRig(pl,dt,moving,running,pl.emote,false,plActState);
+  const plLook=HUB.focusId?(()=>{const fn=HUB.npcs.find(o=>o.id===HUB.focusId); return fn?Math.atan2(fn.x-pl.x,fn.z-pl.z):null;})():null;
+  hub3AnimateRig(pl,dt,moving,running,pl.emote,false,plActState,pl.speed,plLook);
 
   // Detect live zone transitions (Main Pier, Paddock Apron, West Bar Deck, East Sound Stage)
   const curZ=hubZoneOf(pl.x,pl.z);
@@ -9614,7 +9747,7 @@ function hub3Frame(dt){
       const comp=HUB.npcs.find(o=>o.id===HUB.followId);
       if(comp&&comp.sayT<=0){
         const zLines={
-          bar:'"Bar deck\'s got the best vibe on the dock. Grab a round?"',
+          bar:HUB.opts&&HUB.opts.town==='doh'?'"Quiet breeze on the tea lounge deck. Good spot to catch up."':'"Bar deck\'s got the best vibe on the dock. Grab a round?"',
           apron:'"Pit row\'s locked in. Want to check the standings board?"',
           east:'"Good view of the buoys and stage from this jetty."',
           pier:'"Right back by the slips and your ski."'
@@ -9840,7 +9973,9 @@ function hub3Frame(dt){
     }
     n.group.rotation.y=n.yaw;
     const animState=(close||HUB.focusId===n.id)&&!isCoop?'':(talkingPair?'':npcActState);
-    hub3AnimateRig(n,dt,npcMoving,npcRunning,n.greet,talkingPair||HUB.focusId===n.id,animState);
+    const npcSpd=npcRunning?4.4:npcMoving?1.75:0;
+    const npcLook=(d<7.0||HUB.focusId===n.id)?Math.atan2(dx,dz):(mate?Math.atan2(mate.x-n.x,mate.z-n.z):null);
+    hub3AnimateRig(n,dt,npcMoving,npcRunning,n.greet,talkingPair||HUB.focusId===n.id,animState,npcSpd,npcLook);
 
     // Subtle living ambient cues while NPCs wrench or jam on stage (zero heavy allocations)
     if(!npcMoving&&!HUB.focusId&&(animState==='wrench'||animState==='stage')){

@@ -596,22 +596,61 @@ function hubBuildActor(id,accentHex,isPlayer,meta){
   return g;
 }
 
+// Sample walk(0) + walk(D/2) 50/50 to cancel leg stride & arm swing into a clean planted standing pose (zero T-pose, zero frozen stride)
+function hubExtractRigData(root,walkClip){
+  const bones={}, allBones=[];
+  const findBone=(rx)=>{for(const b of allBones) if(rx.test(b.name||'')) return b; return null;};
+  root.traverse(o=>{if(o.isBone) allBones.push(o);});
+  bones.hips=findBone(/hips$/i);
+  bones.spine=findBone(/spine$/i);
+  bones.spine1=findBone(/spine0?1$/i);
+  bones.spine2=findBone(/spine0?2$/i);
+  bones.neck=findBone(/neck$/i);
+  bones.head=findBone(/(?:^|:)head$/i);
+  bones.shL=findBone(/leftshoulder$/i);
+  bones.shR=findBone(/rightshoulder$/i);
+  bones.armL=findBone(/leftarm$/i);
+  bones.armR=findBone(/rightarm$/i);
+  bones.foreL=findBone(/leftforearm$/i);
+  bones.foreR=findBone(/rightforearm$/i);
+  const idleQuats=new Map();
+  if(walkClip&&allBones.length){
+    const tmpMixer=new T3.AnimationMixer(root);
+    const act=tmpMixer.clipAction(walkClip);
+    act.play(); act.setEffectiveWeight(1); act.timeScale=1;
+    const dur=walkClip.duration||1;
+    const qA=new Map();
+    tmpMixer.setTime(0);
+    for(const b of allBones) qA.set(b,b.quaternion.clone());
+    tmpMixer.setTime(dur*.5);
+    for(const b of allBones){
+      const qa=qA.get(b), qb=b.quaternion.clone();
+      if(qa){qa.slerp(qb,.5); idleQuats.set(b,qa);}
+    }
+    tmpMixer.stopAllAction();
+    tmpMixer.uncacheRoot(root);
+    for(const [b,q] of idleQuats) b.quaternion.copy(q);
+  }
+  return {bones,allBones,idleQuats};
+}
+
 // Loads a rigged GLTF person from models/people/<name>/ (cached for the session)
 function hubLoadPerson(name){
   if(!name||!(window.THREE&&THREE.GLTFLoader)) return Promise.reject();
   if(HUB_CACHE[name]) return HUB_CACHE[name];
   const p=g3Load('models/people/'+name+'/').then(gl=>{
     const root=gl.scene;
+    const maxAniso=G.r&&G.r.capabilities?Math.min(4,G.r.capabilities.getMaxAnisotropy()):1;
     root.traverse(o=>{
       if(o.isMesh||o.isSkinnedMesh){
         o.frustumCulled=false;
         const mats=Array.isArray(o.material)?o.material:[o.material];
         for(const M of mats){
           if(!M) continue;
-          for(const t of [M.map,M.emissiveMap]) if(t) t.encoding=T3.LinearEncoding;
-          if(G.env){M.envMap=G.env; M.envMapIntensity=.18;}
-          if(typeof M.roughness==='number'&&M.roughness<.78) M.roughness=.78;
-          if(typeof M.metalness==='number'&&M.metalness>.15) M.metalness=.15;
+          for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxAniso>1) t.anisotropy=maxAniso;}
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.36;}
+          if(typeof M.roughness==='number') M.roughness=clamp(M.roughness,.50,.74);
+          if(typeof M.metalness==='number'&&M.metalness>.22) M.metalness=.22;
           if(o.isSkinnedMesh) M.skinning=true;
           M.needsUpdate=true;
         }
@@ -644,7 +683,10 @@ function hubLoadPerson(name){
       root.position.set(-ctr.x*sc,-box.min.y*sc,-ctr.z*sc);
     }
     wrap.add(root);
-    return {wrap,root,clips:gl.animations||[]};
+    const clips=gl.animations||[];
+    const walkC=clips.find(c=>/walk/i.test(c.name||''))||clips[0]||null;
+    const rigData=hubExtractRigData(root,walkC);
+    return {wrap,root,clips,rigData};
   }).catch(err=>{delete HUB_CACHE[name]; throw err;});
   HUB_CACHE[name]=p;
   return p;
@@ -658,18 +700,21 @@ function hubAttachRig(actor,name,preferDance){
     if(actor.fallback) actor.fallback.visible=false;
     actor.group.add(res.wrap);
     actor.rigWrap=res.wrap;
+    actor.rigData=res.rigData||null;
+    actor.moveBlend=0;
+    actor.lookYaw=0;
+    actor.lookPitch=0;
     if(res.clips.length){
       const mixer=new T3.AnimationMixer(res.root);
       const find=rx=>res.clips.find(c=>rx.test(c.name||''));
       const walkC=find(/walk/i)||res.clips[0];
       const runC=find(/run/i)||walkC;
-      const danceC=find(/strut|dance/i)||null;
+      const danceC=find(/strut|dance|beat/i)||null;
       const acts={};
-      if(walkC){acts.walk=mixer.clipAction(walkC); acts.walk.play(); acts.walk.setEffectiveWeight(1); acts.walk.timeScale=0; acts.walk.time=0;}
+      if(walkC){acts.walk=mixer.clipAction(walkC); acts.walk.play(); acts.walk.setEffectiveWeight(0); acts.walk.timeScale=1;}
       if(runC&&runC!==walkC){acts.run=mixer.clipAction(runC); acts.run.play(); acts.run.setEffectiveWeight(0);}
       if(danceC){acts.dance=mixer.clipAction(danceC); acts.dance.play(); acts.dance.setEffectiveWeight(0);}
       if(preferDance&&acts.dance){
-        if(acts.walk) acts.walk.setEffectiveWeight(0);
         acts.dance.setEffectiveWeight(1); acts.dance.timeScale=.85;
       }
       mixer.update(0.016);
@@ -1289,16 +1334,16 @@ function hubBuildEnvironment(scene,pal,night,evening,morning,townCode){
     scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.2,sizeAttenuation:true,fog:false}))));
   }
 
-  // 3-point outdoor lighting (warm sun key + balanced HemisphereLight fill so white resort wear keeps crisp folds)
-  const hemiSky=night?0x3e5888:evening?0xffb888:morning?0xffe0be:0xe6f0fa;
-  const hemiGnd=night?0x111a26:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.18);
-  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.62:evening?.72:.66));
+  // 3-point outdoor lighting (sculpted warm sun key + balanced HemisphereLight fill + crisp sky rim)
+  const hemiSky=night?0x46669c:evening?0xffc294:morning?0xffe4c6:0xeaf4ff;
+  const hemiGnd=night?0x152030:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
+  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.66:evening?.76:.70));
 
-  const sun=new T3.DirectionalLight(night?0x82ace8:evening?0xff9452:morning?0xffd2a6:0xfff2d8,night?.48:evening?.86:.76);
+  const sun=new T3.DirectionalLight(night?0x92b8f2:evening?0xffa05c:morning?0xffd8b2:0xfff6e2,night?.58:evening?.96:.88);
   sun.position.copy(sunDir).multiplyScalar(45);
   scene.add(sun);
 
-  const rim=new T3.DirectionalLight(night?0x3a6494:0xa8dcff,night?.28:.24);
+  const rim=new T3.DirectionalLight(night?0x4a7cc2:0xbce6ff,night?.42:.36);
   rim.position.set(-sun.position.x*.7,14,-sun.position.z*.7);
   scene.add(rim);
 
@@ -1597,11 +1642,16 @@ function hub3Set(on,opts){
   scene.add(skiProxy); HUB.pickTargets.push(skiProxy);
   HUB.ski={group:skiG,x:4.1,z:3.4};
 
+  // Shared soft ground contact shadow disc (lives on actor.group so GLB rigs stay firmly grounded when fallback hides)
+  const shGeo=hubTrack(new T3.CircleGeometry(.42,18));
+  const shMat=hubTrack(new T3.MeshBasicMaterial({color:0x04070c,transparent:true,opacity:night?.34:.44,depthWrite:false}));
+  const addShadow=grp=>{const s=new T3.Mesh(shGeo,shMat); s.rotation.x=-Math.PI/2; s.position.y=.014; grp.add(s);};
+
   // Player avatar: chosen hero model (m1 cycles race/club/casual by time of day; f1/m2/f2 use their rigged pro model)
   const plGroup=new T3.Group(); plGroup.position.set(0,0,5.6);
   const plFb=hubBuildActor('player',HUB.opts.accent,true);
-  plGroup.add(plFb); scene.add(plGroup);
-  HUB.pl={group:plGroup,fallback:plFb,x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,emote:0,mixer:null,acts:null,rigWrap:null,rigRoot:null,mode:'idle'};
+  plGroup.add(plFb); addShadow(plGroup); scene.add(plGroup);
+  HUB.pl={group:plGroup,fallback:plFb,x:0,z:5.6,yaw:Math.PI,speed:0,bob:0,emote:0,mixer:null,acts:null,rigWrap:null,rigRoot:null,rigData:null,moveBlend:0,lookYaw:0,lookPitch:0,mode:'idle'};
   const av=HUB.opts.me&&HUB.opts.me.avatar;
   const heroRig=av&&/^(f1|m2|f2)$/.test(av)?'hero-'+av:HUB.opts.raceDay?'hero-race':(night||evening)?'hero-club':'hero-casual';
   hubAttachRig(HUB.pl,heroRig,false);
@@ -1623,7 +1673,7 @@ function hub3Set(on,opts){
     const sp=HUB_SPOTS[i%HUB_SPOTS.length];
     const g=new T3.Group(); g.position.set(sp.x,0,sp.z); g.rotation.y=sp.yaw;
     const fb=hubBuildActor(p.id,p.color||HUB.opts.accent,false,p);
-    g.add(fb); scene.add(g);
+    g.add(fb); addShadow(g); scene.add(g);
     const hasPlan=HUB.planIds.has(p.id);
     const bCol=hasPlan?'#ffd058':p.racer?'#ff5a36':p.canDate?'#ff6fa3':p.hasBeat?'#35d6e8':null;
     const ring=new T3.Mesh(
@@ -1935,42 +1985,116 @@ function hub3Proj(x,y,z){
   return [(v.x*.5+.5)*W,(-v.y*.5+.5)*H];
 }
 
-function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState){
+const _hubQ=new T3.Quaternion(), _hubE=new T3.Euler();
+function hubMulBone(b,rx,ry,rz){
+  if(!b) return;
+  _hubE.set(rx,ry,rz,'XYZ');
+  _hubQ.setFromEuler(_hubE);
+  b.quaternion.multiply(_hubQ);
+}
+
+function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState,spd,lookTargetYaw){
   const st=actState||'';
+  const curSpd=typeof spd==='number'?spd:(running?4.8:moving?2.2:0);
   if(actor.mixer&&actor.acts){
     const a=actor.acts;
-    if(moving){
-      const want=running&&a.run?'run':'walk';
-      if(actor.mode!==want){
-        if(want==='run'){
-          a.run.reset().setEffectiveWeight(1).play();
-          if(a.walk) a.walk.crossFadeTo(a.run,.18,false);
-        }else{
-          a.walk.timeScale=1.08;
-          if(actor.mode==='run'&&a.run){a.walk.reset().setEffectiveWeight(1).play(); a.run.crossFadeTo(a.walk,.18,false);}
-          else a.walk.setEffectiveWeight(1);
-        }
-        actor.mode=want;
-      }
-      if(want==='walk'&&a.walk) a.walk.timeScale=1.05;
-      if(want==='run'&&a.run) a.run.timeScale=1.15;
-      actor.mixer.update(dt);
-    }else if((actor.preferDance||st==='stage')&&a.dance){
+    const wantDance=!moving&&(actor.preferDance||st==='stage')&&!!a.dance;
+    if(wantDance){
       if(actor.mode!=='dance'){
         if(a.walk) a.walk.setEffectiveWeight(0);
+        if(a.run) a.run.setEffectiveWeight(0);
         a.dance.reset().setEffectiveWeight(1).play();
-        a.dance.timeScale=.82;
+        a.dance.timeScale=.84;
         actor.mode='dance';
       }
+      actor.moveBlend=0;
       actor.mixer.update(dt);
     }else{
-      if(actor.mode!=='idle'){
-        if(a.run) a.run.setEffectiveWeight(0);
-        if(a.dance) a.dance.setEffectiveWeight(0);
-        if(a.walk){a.walk.setEffectiveWeight(1); a.walk.timeScale=0; a.walk.time=0;}
-        actor.mode='idle';
+      if(actor.mode==='dance'&&a.dance){a.dance.setEffectiveWeight(0); actor.mode='idle';}
+      const targetBlend=moving?1:0;
+      actor.moveBlend=(actor.moveBlend||0)+(targetBlend-(actor.moveBlend||0))*(1-Math.exp(-9.5*dt));
+      if(actor.moveBlend<.008&&!moving) actor.moveBlend=0;
+      if(moving){
+        const want=running&&a.run?'run':'walk';
+        if(actor.mode!==want){
+          if(want==='run'){
+            a.run.reset().setEffectiveWeight(1).play();
+            if(a.walk) a.walk.crossFadeTo(a.run,.18,false);
+          }else{
+            a.walk.reset().setEffectiveWeight(1).play();
+            if(actor.mode==='run'&&a.run) a.run.crossFadeTo(a.walk,.18,false);
+          }
+          actor.mode=want;
+        }
+        if(want==='walk'&&a.walk){
+          a.walk.setEffectiveWeight(Math.max(.05,actor.moveBlend));
+          a.walk.timeScale=clamp(curSpd/1.65,.72,1.55);
+        }
+        if(want==='run'&&a.run){
+          a.run.setEffectiveWeight(Math.max(.05,actor.moveBlend));
+          a.run.timeScale=clamp(curSpd/4.2,.85,1.45);
+        }
+        actor.mixer.update(dt);
+      }else if(actor.moveBlend>.008){
+        const active=actor.mode==='run'&&a.run?a.run:a.walk;
+        if(active) active.setEffectiveWeight(actor.moveBlend);
+        actor.mixer.update(dt*actor.moveBlend);
+      }else{
+        if(actor.mode!=='idle'){
+          if(a.run) a.run.setEffectiveWeight(0);
+          if(a.walk) a.walk.setEffectiveWeight(0);
+          actor.mode='idle';
+        }
       }
-      actor.mixer.update(0);
+      // Smoothly blend into synthesized planted standing pose + live skeletal breathing, gestures & eye-contact head tracking
+      if(actor.rigData&&actor.rigData.idleQuats){
+        const idleW=1-(actor.moveBlend||0);
+        const B=actor.rigData.bones;
+        if(idleW>.005){
+          for(const [b,iq] of actor.rigData.idleQuats){
+            if(idleW>=.995) b.quaternion.copy(iq);
+            else b.quaternion.slerp(iq,idleW);
+          }
+          actor.bob=(actor.bob||0)+dt*(st==='stage'?5.4:1.85);
+          const ph=actor.bob;
+          const breath=Math.sin(ph)*idleW;
+          const sway=Math.sin(ph*.48)*idleW;
+          hubMulBone(B.hips,0,sway*.028,sway*.016);
+          hubMulBone(B.spine,breath*.016,-sway*.018,-sway*.012);
+          hubMulBone(B.spine1,breath*.022,0,0);
+          hubMulBone(B.spine2,Math.sin(ph-.4)*.020*idleW,0,0);
+          if(st==='wrench'){
+            const wr=Math.sin(HUB.clock*6.5+ph)*idleW;
+            hubMulBone(B.spine,.20*idleW,0,0);
+            hubMulBone(B.head,.14*idleW,Math.sin(HUB.clock*1.4+ph)*.10*idleW,0);
+            hubMulBone(B.foreR,wr*.18,0,0);
+          }else if(st==='stage'){
+            const bt=HUB.clock*5.4+ph;
+            hubMulBone(B.spine2,Math.sin(bt)*.055*idleW,Math.cos(bt*.5)*.05*idleW,0);
+            hubMulBone(B.head,Math.sin(bt*2)*.075*idleW,Math.sin(bt*.5)*.09*idleW,0);
+          }else if(greeting>0){
+            const gw=Math.sin(greeting*Math.PI)*idleW;
+            hubMulBone(B.spine2,.04*gw,0,0);
+            hubMulBone(B.head,.08*gw,0,0);
+            hubMulBone(B.foreR,-.28*gw,0,.18*Math.sin(HUB.clock*10)*gw);
+          }else if(talking){
+            hubMulBone(B.spine2,Math.sin(HUB.clock*2.2+ph)*.025*idleW,Math.sin(HUB.clock*1.3+ph)*.04*idleW,0);
+            hubMulBone(B.head,Math.sin(HUB.clock*2.8+ph)*.06*idleW,Math.sin(HUB.clock*1.5+ph)*.07*idleW,0);
+            hubMulBone(B.foreR,-.14*idleW+Math.sin(HUB.clock*3.4+ph)*.10*idleW,0,0);
+          }else if(st==='bar'||st==='lookout'||st==='board'){
+            hubMulBone(B.head,Math.sin(HUB.clock*.9+ph)*.035*idleW,Math.sin(HUB.clock*.6+ph)*.18*idleW,0);
+          }else{
+            hubMulBone(B.head,Math.sin(ph*.7)*.025*idleW,Math.sin(ph*.42)*.14*idleW,0);
+          }
+        }
+        // Live eye-contact head/neck tracking toward nearby player
+        const wantLook=typeof lookTargetYaw==='number'?clamp(angDiff(lookTargetYaw,actor.yaw),-.62,.62):0;
+        actor.lookYaw=(actor.lookYaw||0)+(wantLook-(actor.lookYaw||0))*(1-Math.exp(-5.5*dt));
+        if(Math.abs(actor.lookYaw)>.008){
+          hubMulBone(B.neck,0,actor.lookYaw*.38,0);
+          hubMulBone(B.head,0,actor.lookYaw*.62,0);
+        }
+      }
     }
   }
   if(actor.fallback&&actor.fallback.visible&&actor.fallback.userData.limbs){
@@ -2049,15 +2173,10 @@ function hub3AnimateRig(actor,dt,moving,running,greeting,talking,actState){
       }
     }
   }
-  if(actor.rigWrap&&!moving&&actor.mode!=='dance'){
-    actor.bob+=dt*(st==='stage'?5.6:1.9);
-    actor.rigWrap.position.y=st==='stage'?Math.abs(Math.sin(actor.bob))*.035:0;
-    actor.rigWrap.scale.y=1+Math.sin(actor.bob)*.008;
-    actor.rigWrap.rotation.x=greeting>0?Math.sin(greeting*Math.PI)*.06:st==='wrench'?.12:0;
-  }else if(actor.rigWrap){
+  if(actor.rigWrap){
     actor.rigWrap.position.y=0;
-    actor.rigWrap.scale.y=1;
-    actor.rigWrap.rotation.x=0;
+    actor.rigWrap.scale.set(1,1,1);
+    actor.rigWrap.rotation.set(0,0,0);
   }
 }
 
@@ -2191,7 +2310,8 @@ function hub3Frame(dt){
   if(pl.emote>0) pl.emote=Math.max(0,pl.emote-dt);
   pl.group.position.set(pl.x,0,pl.z);
   pl.group.rotation.y=pl.yaw;
-  hub3AnimateRig(pl,dt,moving,running,pl.emote,false,plActState);
+  const plLook=HUB.focusId?(()=>{const fn=HUB.npcs.find(o=>o.id===HUB.focusId); return fn?Math.atan2(fn.x-pl.x,fn.z-pl.z):null;})():null;
+  hub3AnimateRig(pl,dt,moving,running,pl.emote,false,plActState,pl.speed,plLook);
 
   // Detect live zone transitions (Main Pier, Paddock Apron, West Bar Deck, East Sound Stage)
   const curZ=hubZoneOf(pl.x,pl.z);
@@ -2203,7 +2323,7 @@ function hub3Frame(dt){
       const comp=HUB.npcs.find(o=>o.id===HUB.followId);
       if(comp&&comp.sayT<=0){
         const zLines={
-          bar:'"Bar deck\'s got the best vibe on the dock. Grab a round?"',
+          bar:HUB.opts&&HUB.opts.town==='doh'?'"Quiet breeze on the tea lounge deck. Good spot to catch up."':'"Bar deck\'s got the best vibe on the dock. Grab a round?"',
           apron:'"Pit row\'s locked in. Want to check the standings board?"',
           east:'"Good view of the buoys and stage from this jetty."',
           pier:'"Right back by the slips and your ski."'
@@ -2429,7 +2549,9 @@ function hub3Frame(dt){
     }
     n.group.rotation.y=n.yaw;
     const animState=(close||HUB.focusId===n.id)&&!isCoop?'':(talkingPair?'':npcActState);
-    hub3AnimateRig(n,dt,npcMoving,npcRunning,n.greet,talkingPair||HUB.focusId===n.id,animState);
+    const npcSpd=npcRunning?4.4:npcMoving?1.75:0;
+    const npcLook=(d<7.0||HUB.focusId===n.id)?Math.atan2(dx,dz):(mate?Math.atan2(mate.x-n.x,mate.z-n.z):null);
+    hub3AnimateRig(n,dt,npcMoving,npcRunning,n.greet,talkingPair||HUB.focusId===n.id,animState,npcSpd,npcLook);
 
     // Subtle living ambient cues while NPCs wrench or jam on stage (zero heavy allocations)
     if(!npcMoving&&!HUB.focusId&&(animState==='wrench'||animState==='stage')){
