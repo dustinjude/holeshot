@@ -1,5 +1,5 @@
 // Holeshot v2 Service Worker — flushes all legacy v1 caches immediately
-const VERSION = "hs-v2-e9d8c2654d";
+const VERSION = "hs-v2-e692476ac6";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {
   e.waitUntil(

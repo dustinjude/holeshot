@@ -38,8 +38,31 @@ console.log(`Source ${charId}: ${Math.round(rawTris).toLocaleString()} tris | ri
 const gt = (...a) => execFileSync("npx", ["-y", "@gltf-transform/cli@4.1.1", ...a], { stdio: "inherit" });
 let cur = glbPath;
 
-// Simplify ultra-heavy unrigged meshes (300k+) cleanly to ~45k-50k game-ready tris while preserving silhouette
-if (rawTris > 65000) {
+// Auto-rig static ComfyUI meshes locally via Blender headless when available (keeps Walking/Running/Strut animations!)
+const maleIds = new Set(["nico", "mateo", "rory", "yoyi", "teo", "ari", "boyd", "hap", "vos", "rafael", "kiko", "hero", "hero-casual", "hero-club", "hero-race", "hero-m2"]);
+const genderArg = process.argv[4];
+const isMale = genderArg ? /^m/i.test(genderArg) : maleIds.has(charId);
+const donorFile = path.join(root, "tools", "rig-templates", isMale ? "male-mixamo.gltf" : "female-mixamo.gltf");
+const autorigPy = path.join(root, "tools", "autorig-comfyui.py");
+let didAutoRig = false;
+if (!hasRig && fs.existsSync(autorigPy) && fs.existsSync(donorFile)) {
+  try {
+    execFileSync("which", ["blender"], { stdio: "ignore" });
+    const riggedOut = path.join(tmp, "autorigged.glb");
+    console.log(`Auto-rigging static ${charId} (${isMale ? "male" : "female"}) via Blender + ${path.basename(donorFile)}...`);
+    execFileSync("blender", [
+      "--background", "--python", autorigPy, "--",
+      "--input", cur, "--donor", donorFile, "--output", riggedOut, "--target-faces", "55000"
+    ], { stdio: "inherit" });
+    cur = riggedOut;
+    didAutoRig = true;
+  } catch (e) {
+    console.warn("Local Blender auto-rig skipped:", e.message);
+  }
+}
+
+// Simplify ultra-heavy meshes cleanly to ~45k-50k game-ready tris if not already decimated by Blender
+if (!didAutoRig && rawTris > 65000) {
   const ratio = Math.max(0.12, Math.min(0.65, 45000 / rawTris)).toFixed(3);
   const s1 = path.join(tmp, "s1.glb");
   gt("simplify", cur, s1, "--ratio", ratio, "--error", "0.0005");
@@ -64,14 +87,24 @@ const dest = path.join(root, "models", "people", charId);
 fs.rmSync(dest, { recursive: true, force: true });
 fs.mkdirSync(dest, { recursive: true });
 
+// Identify occlusionTexture (ORM) image indices so we can gently lift overly dark baked eye-socket AO
+const occImgIndices = new Set();
+for (const mat of (g.materials || [])) {
+  const oi = mat?.occlusionTexture?.index;
+  if (oi != null && g.textures?.[oi]?.source != null) {
+    occImgIndices.add(g.textures[oi].source);
+  }
+}
+
 // Convert PNG textures to crisp 90% progressive 2K JPEGs (keeps BaseColor, Normal & Metallic/Roughness sharp at ~3.5MB total)
 (g.images || []).forEach((im, k) => {
   const srcImg = path.join(outDir, im.uri);
   const dstJpg = path.join(dest, `tex${k}.jpg`);
-  execFileSync("python3", [
-    "-c",
-    `from PIL import Image; Image.open(${JSON.stringify(srcImg)}).convert("RGB").save(${JSON.stringify(dstJpg)}, "JPEG", quality=90, optimize=True)`
-  ]);
+  const liftAo = occImgIndices.has(k);
+  const py = liftAo
+    ? `from PIL import Image; im = Image.open(${JSON.stringify(srcImg)}).convert("RGB"); r, g, b = im.split(); r = r.point(lambda x: int(105 + x * 150 / 255)); Image.merge("RGB", (r, g, b)).save(${JSON.stringify(dstJpg)}, "JPEG", quality=90, optimize=True)`
+    : `from PIL import Image; Image.open(${JSON.stringify(srcImg)}).convert("RGB").save(${JSON.stringify(dstJpg)}, "JPEG", quality=90, optimize=True)`;
+  execFileSync("python3", ["-c", py]);
   im.uri = `tex${k}.jpg`;
   im.mimeType = "image/jpeg";
 });
@@ -83,4 +116,4 @@ const finalTris = g.meshes
   .flatMap(m => m.primitives)
   .reduce((a, p) => a + (p.indices != null ? g.accessors[p.indices].count : g.accessors[p.attributes.POSITION].count) / 3, 0);
 const totalBytes = fs.readdirSync(dest).reduce((a, f) => a + fs.statSync(path.join(dest, f)).size, 0);
-console.log(`READY -> models/people/${charId}/ : ${Math.round(finalTris).toLocaleString()} tris | ${(totalBytes / 1048576).toFixed(2)} MB | rigged: ${hasRig}`);
+console.log(`READY -> models/people/${charId}/ : ${Math.round(finalTris).toLocaleString()} tris | ${(totalBytes / 1048576).toFixed(2)} MB | rigged: ${hasRig || didAutoRig}`);
