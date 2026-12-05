@@ -61,8 +61,8 @@ if (!hasRig && fs.existsSync(autorigPy) && fs.existsSync(donorFile)) {
   }
 }
 
-// Simplify ultra-heavy meshes cleanly to ~45k-50k game-ready tris if not already decimated by Blender
-if (!didAutoRig && rawTris > 65000) {
+// Simplify ultra-heavy static meshes cleanly to ~45k-50k game-ready tris (never crush pre-rigged Ultra-HD faces!)
+if (!didAutoRig && !hasRig && rawTris > 85000) {
   const ratio = Math.max(0.12, Math.min(0.65, 45000 / rawTris)).toFixed(3);
   const s1 = path.join(tmp, "s1.glb");
   gt("simplify", cur, s1, "--ratio", ratio, "--error", "0.0005");
