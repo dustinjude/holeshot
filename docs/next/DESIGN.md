@@ -3,7 +3,7 @@
 Dustin's call on 5 Dec 2026, after playing Plate One (this repo, live at `/t/`) and the version another assistant built
 (`reference/gemini-v2/`): "I want a mix of both. Yours is better to play, but theirs is more interactive and better graphics
 and more immersive." Build a new game up from both. This page says what comes from each and what gets built first.
-Nothing here is built yet.
+Nothing here is built yet. The build plan, with what was checked first, is `PLAN.md`.
 
 ## The game in one paragraph
 You are a pro racer whose home is a Miami bayfront you can walk around. Your racer is on screen: on the dock, on the ski, on
@@ -31,13 +31,15 @@ the race weekends are raced, as in Plate One.
 - **The top of the other version's screen.** Five banners cover the top third of a phone. One line says what to do next.
 
 ## The first hour (this is the slice to build first)
-1. The bayfront at dusk. Your racer stands on the dock. One line at the top: "Chela is at the window."
-2. Walk to her. The written opening plays (it exists: `mia/lines/open.json`).
-3. Rory at Bay 7: the first written scene with him. The ski is on its stand.
-4. Ride off the dock. Open water, your racer on the ski, the skyline behind.
-5. A marker at the start arch. A three-lap race on the bay with the full field, with Plate One's start, rivals and sound.
-6. The podium, then back on the dock at night, and one text on the phone.
-7. The report button works from the first build.
+The written opening, in its written order (`mia/lines/open.json`), played in the world. `PLAN.md` has the steps before it.
+1. Night on the lagoon: you are already on the ski, and the law is behind you. A short chase.
+2. The entry form: your name, your number, your ski.
+3. A flashback, in photographs.
+4. Dawn at the Basin. Your racer stands on the dock. Nico is by the ramp: walk up to him.
+5. "Line up." A one-lap duel with Nico, drawn by the new renderer, raced by Plate One's racing.
+6. Bay 7: Rory and Yanet, then the three backers and their offers.
+7. Chela's house, in photographs. That night, one text on the phone.
+8. The report button works from the first build.
 
 ## How it is built
 - **A new shell, old engines.** A new app: TypeScript, Vite, current three.js, because the world, the people and the lighting

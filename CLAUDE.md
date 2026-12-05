@@ -14,8 +14,9 @@ checked and what you couldn't check.
 
 Dustin wants one new game built from two: Plate One (this repo's story game, live at `/t/`) and a third-person open-world
 version another assistant built for him (`reference/gemini-v2/`, source only, not built here). The plan is
-`docs/next/DESIGN.md`: a walkable 3D Miami with the player on screen, this repo's racing logic and written season kept, a
-report button that saves the last 30 seconds, scenes approved as stills first. A small playable slice comes first. Plate One's
+`docs/next/DESIGN.md` (the idea) and `docs/next/PLAN.md` (the build plan, what was checked first, the order and the rough
+costs): a walkable 3D Miami with the player on screen, this repo's racing logic and written season kept, a
+report button that saves the last 30 seconds, scenes approved as stills first. Step 0 is one race redrawn by a new renderer at `/n/`, then the opening hour as a slice; nothing is built until he says go. Plate One's
 own build (`plate-one-engine`) is paused. He wants usage kept low: one builder at a time.
 
 ## Commands
