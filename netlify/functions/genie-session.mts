@@ -27,40 +27,70 @@ export interface GenieClientLike {
   };
 }
 
-function resolveApiKey(userSupplied?: unknown): { key: string; source: "server" | "client" } | null {
-  const serverKey = (env("GEMINI_API_KEY") || env("GOOGLE_API_KEY") || "").trim();
-  if (serverKey) return { key: serverKey, source: "server" };
-  if (typeof userSupplied === "string") {
-    const clean = userSupplied.trim();
-    if (clean.length >= 20 && clean.length <= 200 && /^[A-Za-z0-9_\-]+$/.test(clean)) {
-      return { key: clean, source: "client" };
-    }
+const DIRECT_GEMINI_BASE_URL = "https://generativelanguage.googleapis.com";
+
+function cleanDirectKey(val: unknown): string {
+  if (typeof val !== "string") return "";
+  const clean = val.trim();
+  if (clean.length >= 20 && clean.length <= 200 && /^[A-Za-z0-9_\-]+$/.test(clean)) {
+    return clean;
   }
+  return "";
+}
+
+function getDirectServerKey(): string {
+  const explicit = cleanDirectKey(env("GENIE_API_KEY"));
+  if (explicit) return explicit;
+  const gemini = cleanDirectKey(env("GEMINI_API_KEY") || env("GOOGLE_API_KEY"));
+  // Netlify AI Gateway auto-injects a non-AIza GEMINI_API_KEY alongside GOOGLE_GEMINI_BASE_URL.
+  // Treat AIza... keys (or keys without a gateway base URL) as direct Google AI Studio keys.
+  if (gemini && (gemini.startsWith("AIza") || !env("GOOGLE_GEMINI_BASE_URL"))) {
+    return gemini;
+  }
+  return "";
+}
+
+function resolveApiKey(
+  userSupplied?: unknown
+): { key: string; source: "server" | "client"; direct: boolean } | null {
+  const clientKey = cleanDirectKey(userSupplied);
+  if (clientKey) return { key: clientKey, source: "client", direct: true };
+
+  const directServer = getDirectServerKey();
+  if (directServer) return { key: directServer, source: "server", direct: true };
+
+  const gatewayKey = (env("GEMINI_API_KEY") || "").trim();
+  if (gatewayKey) return { key: gatewayKey, source: "server", direct: false };
+
   return null;
 }
 
 export function isServerKeyConfigured(): boolean {
-  return Boolean((env("GEMINI_API_KEY") || env("GOOGLE_API_KEY") || "").trim());
+  return Boolean(getDirectServerKey());
 }
 
-function defaultClientFactory(apiKey: string): GenieClientLike {
-  return new GoogleGenAI({ apiKey }) as unknown as GenieClientLike;
+function defaultClientFactory(apiKey: string, direct = true): GenieClientLike {
+  return new GoogleGenAI({
+    apiKey,
+    ...(direct ? { httpOptions: { baseUrl: DIRECT_GEMINI_BASE_URL } } : {}),
+  }) as unknown as GenieClientLike;
 }
 
 export async function handleGenieAction(
   body: Record<string, unknown>,
-  clientFactory: (apiKey: string) => GenieClientLike = defaultClientFactory
+  clientFactory: (apiKey: string, direct?: boolean) => GenieClientLike = defaultClientFactory
 ): Promise<{ status: number; payload: Record<string, unknown> }> {
   const disabled = env("HS_GENIE")?.trim().toLowerCase() === "off";
   const action = typeof body?.action === "string" ? body.action.trim().toLowerCase() : "status";
 
   if (action === "status") {
+    const directServer = Boolean(getDirectServerKey());
     return {
       status: 200,
       payload: {
         ok: true,
         disabled,
-        serverKeyConfigured: isServerKeyConfigured(),
+        serverKeyConfigured: directServer,
         model: GENIE_MODEL,
         apiVersion: GENIE_API_VERSION,
       },
@@ -77,12 +107,12 @@ export async function handleGenieAction(
       status: 503,
       payload: {
         error: "missing_api_key",
-        message: "Genie 4 requires a paid-tier GEMINI_API_KEY set on Netlify or entered in the Genie 4 setup drawer.",
+        message: "Genie 4 requires a paid-tier GEMINI_API_KEY (or GENIE_API_KEY) set on Netlify or entered in the Genie 4 setup drawer.",
       },
     };
   }
 
-  const ai = clientFactory(resolved.key);
+  const ai = clientFactory(resolved.key, resolved.direct);
 
   if (action === "create") {
     const interaction = await ai.interactions.create({

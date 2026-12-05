@@ -221,12 +221,13 @@ export class GenieModalUI {
       videoElement: video,
       prompt,
       seedImage: this.useSeedFrame ? this.seedImage : null,
-      userApiKey: this.serverStatus?.serverKeyConfigured ? undefined : userApiKey,
+      userApiKey: userApiKey || undefined,
     });
 
     if (!ok) {
       $<HTMLDivElement>("genie-setup").hidden = false;
       $<HTMLDivElement>("genie-stage").hidden = true;
+      $<HTMLDivElement>("genie-key-row").hidden = false;
     }
   }
 

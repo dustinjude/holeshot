@@ -140,6 +140,27 @@ check(
   "client BYOK key mints ephemeral token cleanly when server key is not set"
 );
 
+// 6b. Netlify AI Gateway non-AIza key reports serverKeyConfigured=false and prefers direct client key
+process.env.GEMINI_API_KEY = "nf_gateway_token_not_aiza_123456";
+process.env.GOOGLE_GEMINI_BASE_URL = "https://gateway.netlify.app/gemini";
+const stGateway = await handleGenieAction({ action: "status" });
+let sawDirect = false;
+const directOverride = await handleGenieAction(
+  { action: "create", apiKey: "AIzaSyDirectPaidTierKeyOverride1234" },
+  (key, direct) => {
+    sawDirect = Boolean(direct) && key === "AIzaSyDirectPaidTierKeyOverride1234";
+    return mockFactory(key);
+  }
+);
+check(
+  stGateway.payload.serverKeyConfigured === false &&
+    directOverride.status === 200 &&
+    directOverride.payload.keySource === "client" &&
+    sawDirect,
+  "Netlify AI Gateway non-AIza key is distinguished from direct paid-tier key and client AIza key routes directly"
+);
+delete process.env.GOOGLE_GEMINI_BASE_URL;
+
 // 7. HS_GENIE=off kill switch
 process.env.HS_GENIE = "off";
 const offRes = await handleGenieAction({ action: "create", apiKey: "AIzaSyClientProvidedPaidTierKey98765" }, mockFactory);
