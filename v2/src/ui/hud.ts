@@ -50,6 +50,7 @@ export interface HudCallbacks {
   onOrbitDrag: (dx: number, dy: number) => void;
   onSaveChanged: () => void;
   onSfx: (k: "cash" | "alert" | "ui" | "boost") => void;
+  onOpenGenie: () => void;
 }
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -85,6 +86,7 @@ export class GtaHud {
   };
   public phoneOpen = false;
   public podiumOpen = false;
+  public genieOpen = false;
   public dialogueNpc: CharacterActor | null = null;
 
   private readonly cb: HudCallbacks;
@@ -186,7 +188,7 @@ export class GtaHud {
   private syncKeyboardInput() {
     if (this.stickTouchId !== null || this.ridePadActive) return;
     const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
-    if (typing || this.dialogueNpc || this.phoneOpen || this.podiumOpen) {
+    if (typing || this.dialogueNpc || this.phoneOpen || this.podiumOpen || this.genieOpen) {
       this.input.moveX = 0;
       this.input.moveY = 0;
       this.input.sprint = false;
@@ -227,6 +229,10 @@ export class GtaHud {
     $<HTMLButtonElement>("btn-dock").addEventListener("click", () => {
       this.cb.onSfx("ui");
       this.cb.onStepOff();
+    });
+    $<HTMLButtonElement>("btn-genie").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.cb.onOpenGenie();
     });
     $<HTMLButtonElement>("btn-cam").addEventListener("click", () => {
       this.cb.onSfx("ui");
@@ -1338,6 +1344,29 @@ export class GtaHud {
         `;
       }
       body.appendChild(storyBox);
+
+      // Genie 4 Live World Mode 1-tap card
+      const genieCard = document.createElement("div");
+      genieCard.className = "ph-genie-card";
+      genieCard.innerHTML = `
+        <div class="ph-genie-top">
+          <span>✨ GENIE 4 LIVE WORLD</span>
+          <span>24 FPS · 48 kHz FOLEY</span>
+        </div>
+        <b>Step Inside Photorealistic Miami</b>
+        <p>Stream a live steerable Biscayne Bay jet ski run, marina sunset walk, or Stiltsville reef world—seeded from your current 3D view.</p>
+      `;
+      const gBtn = document.createElement("button");
+      gBtn.type = "button";
+      gBtn.className = "ph-genie-btn";
+      gBtn.textContent = "✨ OPEN GENIE 4 LIVE MODE";
+      gBtn.onclick = () => {
+        this.cb.onSfx("ui");
+        this.togglePhone(false);
+        this.cb.onOpenGenie();
+      };
+      genieCard.appendChild(gBtn);
+      body.appendChild(genieCard);
 
       // 1-Tap Skip to Next Event + Live Daily Schedule Countdowns
       const nextEv = getNextEventStatus(save.clockHour, save.completedEventsToday);

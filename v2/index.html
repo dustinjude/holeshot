@@ -119,6 +119,7 @@
       <!-- Bottom-Right Contextual Thumb Arc -->
       <div class="act-col">
         <div class="act-row-sm">
+          <button id="btn-genie" class="fab sm genie" type="button" title="Genie 4 Live World">✨</button>
           <button id="btn-cam" class="fab sm" type="button" title="Camera">CAM</button>
           <button id="btn-phone" class="fab sm phone" type="button" title="Miami Phone">📱<span id="phone-badge" class="phone-badge" hidden>1</span></button>
         </div>
@@ -218,6 +219,111 @@
       </div>
       <div id="phone-body" class="phone-body"></div>
       <button id="phone-close" class="phone-home" type="button">Close Phone</button>
+    </div>
+  </div>
+
+  <!-- Genie 4 Live World Modal (24fps WebRTC + 48kHz Foley Audio) -->
+  <div id="genie-modal" class="genie-modal" hidden>
+    <!-- Setup Launcher -->
+    <div id="genie-setup" class="genie-setup">
+      <div class="genie-head">
+        <div class="genie-title-col">
+          <div class="genie-kicker">✨ GOOGLE DEEPMIND · GENIE 4 LIVE</div>
+          <h2>Miami Interactive World</h2>
+          <p>Real-time 24 fps steerable world + 48 kHz stereo Foley over WebRTC</p>
+        </div>
+        <button id="genie-close" class="icon-btn" type="button" title="Close Genie 4">✕</button>
+      </div>
+
+      <div id="genie-key-status" class="genie-key-status checking">Checking Genie 4 session broker...</div>
+
+      <div id="genie-key-row" class="genie-key-row" hidden>
+        <label for="genie-apikey">Paid-Tier Gemini API Key (session only — minted into ephemeral token server-side)</label>
+        <input id="genie-apikey" type="password" autocomplete="off" placeholder="AIza... (or set GEMINI_API_KEY in Netlify Site Env)">
+      </div>
+
+      <div class="genie-sec-lbl">CHOOSE MIAMI WORLD PRESET</div>
+      <div id="genie-presets" class="genie-presets"></div>
+
+      <div class="genie-seed-bar">
+        <label class="genie-seed-toggle">
+          <input id="genie-seed-chk" type="checkbox">
+          <span>Seed Frame 0 from Live 3D View <small>(16:9 JPEG &lt; 48 KB)</small></span>
+        </label>
+        <button id="genie-seed-refresh" class="genie-mini-btn" type="button">↻ Snapshot</button>
+      </div>
+      <div id="genie-seed-preview" class="genie-seed-preview" hidden>
+        <img id="genie-seed-img" alt="3D seed frame">
+        <span id="genie-seed-meta">960×540 · 28 KB JPEG</span>
+      </div>
+
+      <div class="genie-sec-lbl">WORLD PROMPT <small>(Frame-0 propulsion + physical Foley · no music words)</small></div>
+      <textarea id="genie-prompt" class="genie-prompt" rows="4" maxlength="1200"></textarea>
+
+      <div class="genie-cost-note">
+        <b>Billing Safety Guard:</b> Genie 4 is paid-tier (~$0.10/sec · $6.05/min). Sessions warn at 90s, auto-complete at 1:55, and auto-stop if this tab is hidden &gt; 10s.
+      </div>
+
+      <div id="genie-err" class="genie-err" hidden></div>
+
+      <button id="genie-launch" class="genie-launch-btn" type="button">▶ LAUNCH GENIE 4 LIVE</button>
+    </div>
+
+    <!-- Live Interactive WebRTC Stage -->
+    <div id="genie-stage" class="genie-stage" hidden>
+      <div class="genie-stage-top">
+        <div id="genie-live-pill" class="genie-live-pill connecting">● CONNECTING</div>
+        <div class="genie-stage-right">
+          <span id="genie-cost" class="genie-cost">~$0.00</span>
+          <button id="genie-mute" class="icon-btn" type="button" title="Toggle Foley Audio">🔊</button>
+          <button id="genie-stop" class="genie-stop-btn" type="button">■ END</button>
+        </div>
+      </div>
+
+      <div class="genie-viewport">
+        <video id="genie-video" autoplay playsinline></video>
+        <div id="genie-loading" class="genie-loading">
+          <div class="genie-spinner"></div>
+          <div id="genie-loading-text">Initializing Genie 4 world (~5–10s)...</div>
+        </div>
+        <div id="genie-caption" class="genie-caption">WASD Move · Arrows Look · E / Q / R World Actions</div>
+      </div>
+
+      <div class="genie-controls">
+        <div id="genie-action-chips" class="genie-action-chips"></div>
+
+        <form id="genie-steer-form" class="genie-steer-form">
+          <button id="genie-talk-mode" class="genie-mode-btn" type="button" title="Switch between world steering and quoted spoken dialogue">⚡ STEER</button>
+          <input id="genie-steer-in" class="genie-steer-in" type="text" maxlength="220" autocomplete="off" placeholder="Steer world (e.g. 'Roll in golden sunset waves')...">
+          <button class="genie-send-btn" type="submit">SEND</button>
+        </form>
+
+        <div class="genie-pads">
+          <div class="genie-pad">
+            <div class="genie-pad-lbl">MOVE (WASD)</div>
+            <div class="genie-dpad">
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="key_w">W</button>
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="key_a">A</button>
+              <button type="button" class="gpad-btn" data-genie-key="key_s">S</button>
+              <button type="button" class="gpad-btn" data-genie-key="key_d">D</button>
+            </div>
+          </div>
+
+          <div class="genie-pad">
+            <div class="genie-pad-lbl">LOOK (ARROWS)</div>
+            <div class="genie-dpad">
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_up">▲</button>
+              <span></span>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_left">◀</button>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_down">▼</button>
+              <button type="button" class="gpad-btn" data-genie-key="arrow_right">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

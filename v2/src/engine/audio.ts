@@ -98,6 +98,18 @@ export class CoastalAudio {
     }
   }
 
+  setSuspended(paused: boolean) {
+    if (!this.ctx || !this.master) return;
+    const t = this.ctx.currentTime;
+    if (paused) {
+      this.master.gain.setTargetAtTime(0.0001, t, 0.04);
+      if (this.ctx.state === "running") this.ctx.suspend().catch(() => {});
+    } else {
+      if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+      this.master.gain.setTargetAtTime(0.36, t, 0.06);
+    }
+  }
+
   update(
     dt: number,
     riding: boolean,

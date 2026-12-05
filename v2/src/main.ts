@@ -21,6 +21,7 @@ import { JetSkiSystem } from "./engine/jetski";
 import { CoastalAudio } from "./engine/audio";
 import { loadSave, persistSave, pullCloudSave } from "./engine/dialogue";
 import { GtaHud } from "./ui/hud";
+import { GenieModalUI } from "./ui/genieModal";
 
 interface FloatBadge {
   x: number;
@@ -51,6 +52,7 @@ class HoleshotV2 {
   private ski = new JetSkiSystem(this.engine.scene);
   private audio = new CoastalAudio();
   private hud: GtaHud;
+  private genie: GenieModalUI;
 
   private mode: PlayMode = "foot";
   private camMode: CamMode = "chase";
@@ -188,6 +190,24 @@ class HoleshotV2 {
         this.camPitch = Math.max(0.08, Math.min(0.62, this.camPitch + dy * 0.0038));
       },
       onSaveChanged: () => persistSave(this.save),
+      onSfx: k => this.audio.sfx(k),
+      onOpenGenie: () => {
+        this.hud.togglePhone(false);
+        void this.genie.open();
+      }
+    });
+
+    this.genie = new GenieModalUI({
+      getCanvas: () => this.glCanvas,
+      renderFreshFrame: () => this.engine.render(),
+      onActiveChange: active => {
+        this.hud.genieOpen = active;
+        this.audio.setSuspended(active);
+        if (!active) {
+          this.lastTs = performance.now();
+        }
+      },
+      onToast: (msg, sec) => this.hud.showToast(msg, sec),
       onSfx: k => this.audio.sfx(k)
     });
 
@@ -1092,6 +1112,10 @@ class HoleshotV2 {
 
   private frame = (now: number) => {
     requestAnimationFrame(this.frame);
+    if (this.genie?.isOpen) {
+      this.lastTs = now;
+      return;
+    }
     const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTs) / 1000));
     this.lastTs = now;
     this.clock += dt;
