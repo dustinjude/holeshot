@@ -147,8 +147,25 @@ def add_uv_quad(name, bl, br, tr, tl, mat, parent=None):
     return link_obj(name, mesh, mat, parent)
 
 
+def join_by_material(root_obj):
+    groups = {}
+    for ch in list(root_obj.children):
+        if ch.type == "MESH" and len(ch.data.materials) == 1:
+            groups.setdefault(ch.data.materials[0].name, []).append(ch)
+    for key, objs in groups.items():
+        if len(objs) < 2:
+            continue
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in objs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        bpy.ops.object.join()
+        objs[0].name = f"Merged_{key}"
+
+
 def export_model(root_obj, out_dir):
     os.makedirs(out_dir, exist_ok=True)
+    join_by_material(root_obj)
     # Select only hierarchy of root_obj
     bpy.ops.object.select_all(action="DESELECT")
 
@@ -651,61 +668,62 @@ def main():
     export_model(palm, palm_dir)
 
     # Step 2 (Backwave visual check): Assemble coastal showcase scene & render Cycles preview PNG!
-    clear_scene()
-    scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
-    scene.cycles.samples = 28
-    scene.cycles.use_denoising = False
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
-    scene.render.filepath = PREVIEW_OUT
-    scene.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in scene.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
-    scene.view_settings.exposure = 0.15
+    if os.environ.get("SKIP_CYCLES") != "1":
+        clear_scene()
+        scene = bpy.context.scene
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = 28
+        scene.cycles.use_denoising = False
+        scene.render.resolution_x = 1280
+        scene.render.resolution_y = 720
+        scene.render.filepath = PREVIEW_OUT
+        scene.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in scene.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
+        scene.view_settings.exposure = 0.15
 
-    # Warm golden-afternoon coastal sky world
-    world = bpy.data.worlds.new("CoastalWorld")
-    scene.world = world
-    world.use_nodes = True
-    bg = world.node_tree.nodes.get("Background")
-    if bg:
-        bg.inputs[0].default_value = (0.34, 0.56, 0.78, 1.0)
-        bg.inputs[1].default_value = 0.85
+        # Warm golden-afternoon coastal sky world
+        world = bpy.data.worlds.new("CoastalWorld")
+        scene.world = world
+        world.use_nodes = True
+        bg = world.node_tree.nodes.get("Background")
+        if bg:
+            bg.inputs[0].default_value = (0.34, 0.56, 0.78, 1.0)
+            bg.inputs[1].default_value = 0.85
 
-    # Sunlight + soft warm dock fill
-    sun_d = bpy.data.lights.new("Sun", "SUN")
-    sun_d.energy = 3.8
-    sun_d.color = (1.0, 0.94, 0.84)
-    sun_o = bpy.data.objects.new("Sun", sun_d)
-    bpy.context.collection.objects.link(sun_o)
-    sun_o.rotation_euler = (math.radians(54), math.radians(12), math.radians(-38))
+        # Sunlight + soft warm dock fill
+        sun_d = bpy.data.lights.new("Sun", "SUN")
+        sun_d.energy = 3.8
+        sun_d.color = (1.0, 0.94, 0.84)
+        sun_o = bpy.data.objects.new("Sun", sun_d)
+        bpy.context.collection.objects.link(sun_o)
+        sun_o.rotation_euler = (math.radians(54), math.radians(12), math.radians(-38))
 
-    # Marina plank ground & turquoise water surrounding it
-    wood_gnd = make_mat("PreviewDeck", (0.34, 0.25, 0.17, 1.0), roughness=0.65)
-    water_m = make_mat("PreviewWater", (0.04, 0.34, 0.44, 1.0), metallic=0.1, roughness=0.08)
-    add_box("PreviewDeck", (24.0, 18.0, 0.2), (0, 2.0, -0.1), wood_gnd)
-    add_box("PreviewWater", (140.0, 140.0, 0.1), (0, 0, -0.65), water_m)
+        # Marina plank ground & turquoise water surrounding it
+        wood_gnd = make_mat("PreviewDeck", (0.34, 0.25, 0.17, 1.0), roughness=0.65)
+        water_m = make_mat("PreviewWater", (0.04, 0.34, 0.44, 1.0), metallic=0.1, roughness=0.08)
+        add_box("PreviewDeck", (24.0, 18.0, 0.2), (0, 2.0, -0.1), wood_gnd)
+        add_box("PreviewWater", (140.0, 140.0, 0.1), (0, 0, -0.65), water_m)
 
-    # Place all 4 hero props facing the preview camera (-Y) so every sign & silhouette is crystal clear!
-    build_marina_arch(gantry_sign, loc=(0.0, 5.2, 0.0))
-    bar_o = build_velvet_bar(bar_sign, loc=(-7.4, -1.6, 0.0))
-    bar_o.rotation_euler = (0, 0, math.radians(-22))  # angled slightly so +X Velvet Tide facade faces camera nicely
-    build_pit_bay(pit_sign, loc=(6.2, 0.4, 0.0))
-    build_coastal_palm(loc=(-9.8, 4.8, 0.0))
-    p2 = build_coastal_palm(loc=(9.5, 4.2, 0.0))
-    p2.rotation_euler = (0, 0, math.radians(145))
+        # Place all 4 hero props facing the preview camera (-Y) so every sign & silhouette is crystal clear!
+        build_marina_arch(gantry_sign, loc=(0.0, 5.2, 0.0))
+        bar_o = build_velvet_bar(bar_sign, loc=(-7.4, -1.6, 0.0))
+        bar_o.rotation_euler = (0, 0, math.radians(-22))  # angled slightly so +X Velvet Tide facade faces camera nicely
+        build_pit_bay(pit_sign, loc=(6.2, 0.4, 0.0))
+        build_coastal_palm(loc=(-9.8, 4.8, 0.0))
+        p2 = build_coastal_palm(loc=(9.5, 4.2, 0.0))
+        p2.rotation_euler = (0, 0, math.radians(145))
 
-    # Camera looking north (+Y) across the marina showcase
-    cam_d = bpy.data.cameras.new("PreviewCam")
-    cam_d.lens = 28
-    cam_o = bpy.data.objects.new("PreviewCam", cam_d)
-    bpy.context.collection.objects.link(cam_o)
-    cam_o.location = (0.4, -13.8, 3.6)
-    direction = Vector((0.0, 2.2, 2.5)) - cam_o.location
-    cam_o.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-    scene.camera = cam_o
+        # Camera looking north (+Y) across the marina showcase
+        cam_d = bpy.data.cameras.new("PreviewCam")
+        cam_d.lens = 28
+        cam_o = bpy.data.objects.new("PreviewCam", cam_d)
+        bpy.context.collection.objects.link(cam_o)
+        cam_o.location = (0.4, -13.8, 3.6)
+        direction = Vector((0.0, 2.2, 2.5)) - cam_o.location
+        cam_o.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+        scene.camera = cam_o
 
-    bpy.ops.render.render(write_still=True)
+        bpy.ops.render.render(write_still=True)
 
     # Report exported sizes
     for sub in ["marina-arch", "velvet-bar", "pit-bay", "coastal-palm"]:

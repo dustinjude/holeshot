@@ -272,8 +272,31 @@ window.HS={
 };
 
 // ---------- Backwave-style Spatial Tap-to-Pin & 30s Gameplay Replay Debugger ----------
-const PIN={open:false,ring:[],acc:0,lastSnap:null,thumb:'',screen:null,world:null,tag:'',lastId:'',wasPaused:false,wired:false};
+const PIN={open:false,ring:[],inputs:[],lastIn:null,raceCfg:null,acc:0,lastSnap:null,thumb:'',screen:null,world:null,tag:'',lastId:'',wasPaused:false,wired:false};
 const pinR=v=>Math.round((+v||0)*100)/100;
+
+function pinInputReset(){
+  PIN.inputs.length=0;
+  PIN.lastIn=null;
+  PIN.raceCfg={
+    site:site?site.id:'',rev:!!rev,gmode,laps:LAPS|0,
+    craft:typeof myCraft==='function'?myCraft():sel.c|0,
+    aids:opt.aids,feel:opt.feel,ctrl:opt.ctrl,cam:opt.cam
+  };
+}
+
+function pinInput(){
+  if(PIN.open) return;
+  const t=pinR(wd?wd.t:clock);
+  const st=pinR(inp.steer), br=pinR(inp.brk), tp=taps|0;
+  const prev=PIN.lastIn;
+  if(prev&&prev[1]===st&&prev[2]===br&&prev[3]===tp) return;
+  const ev=[t,st,br,tp];
+  PIN.lastIn=ev;
+  PIN.inputs.push(ev);
+  const cut=t-30.5;
+  while(PIN.inputs.length>300||(PIN.inputs.length>1&&PIN.inputs[0][0]<cut)) PIN.inputs.shift();
+}
 
 function pinSample(fps){
   const draws=G.r&&G.r.info&&G.r.info.render?G.r.info.render.calls:0;
@@ -381,7 +404,8 @@ function pinWireUI(){
     form.hidden=false;
     hint.textContent='Tap anywhere to move pin · Add note below';
     const wTxt=PIN.world?`3D (${PIN.world.x}, ${PIN.world.y}, ${PIN.world.z}${PIN.world.hit?' · '+PIN.world.hit:''})`:`Screen ${(nx*100)|0}%, ${(ny*100)|0}%`;
-    meta.textContent=`${PIN.ring.length} replay frames (~${Math.round(PIN.ring.length/2)}s) · ${wTxt}`;
+    const inTxt=PIN.inputs.length?` · ${PIN.inputs.length} inputs`:'';
+    meta.textContent=`${PIN.ring.length} replay frames (~${Math.round(PIN.ring.length/2)}s)${inTxt} · ${wTxt}`;
   };
 
   img.addEventListener('pointerdown',e=>{
@@ -412,13 +436,16 @@ function pinWireUI(){
     const txt=(note.value||'').trim();
     if(!txt&&!PIN.tag){note.focus(); return;}
     send.disabled=true; send.textContent='Saving...';
+    const isRace=PIN.lastSnap&&PIN.lastSnap.kind==='race';
     const payload={
       note:txt||PIN.tag,
       tag:PIN.tag,
       screen:PIN.screen,
       world:PIN.world,
       snap:PIN.lastSnap,
+      raceCfg:isRace?PIN.raceCfg:null,
       replay30s:PIN.ring.slice(-60),
+      inputs30s:isRace?PIN.inputs.slice(-300):[],
       thumb:PIN.thumb
     };
     let id='', savedRemote=false;
@@ -432,7 +459,7 @@ function pinWireUI(){
     // Always keep a compact local backup too so offline sessions never lose a pin
     try{
       const loc=JSON.parse(localStorage.getItem('holeshot.pins')||'[]');
-      loc.unshift({id,t:Date.now(),tag:PIN.tag,note:payload.note,screen:PIN.screen,world:PIN.world,snap:PIN.lastSnap,replayCount:payload.replay30s.length});
+      loc.unshift({id,t:Date.now(),tag:PIN.tag,note:payload.note,screen:PIN.screen,world:PIN.world,snap:PIN.lastSnap,raceCfg:payload.raceCfg,replayCount:payload.replay30s.length,inputCount:payload.inputs30s.length});
       if(loc.length>20) loc.length=20;
       localStorage.setItem('holeshot.pins',JSON.stringify(loc));
     }catch(err){}
@@ -480,7 +507,7 @@ function pinClose(){
 }
 
 function pinState(){
-  return {open:PIN.open,frames:PIN.ring.length,lastId:PIN.lastId,world:PIN.world,screen:PIN.screen,snap:PIN.lastSnap};
+  return {open:PIN.open,frames:PIN.ring.length,inputs:PIN.inputs.length,raceCfg:PIN.raceCfg,lastId:PIN.lastId,world:PIN.world,screen:PIN.screen,snap:PIN.lastSnap};
 }
 
 if(typeof document!=='undefined'){

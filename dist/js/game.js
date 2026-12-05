@@ -1613,6 +1613,7 @@ function startCountdown(){
   if(gmode==='drag'){startDrag(); return;}
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
+  if(typeof pinInputReset==='function') pinInputReset();
   gridO=null;          // the race has its grid, so the next one draws its own
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
   // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
@@ -1907,6 +1908,7 @@ function dragReset(){
 function startDrag(){
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   dragReset();
+  if(typeof pinInputReset==='function') pinInputReset();
   const st=2.2+Math.random()*.4, amb=st+1+Math.random()*1.6;
   dg={tt:0,stage:st,amb,green:amb+TREE,lit:0,done:false,shown:false,tapSeen:taps,trimSeen:0,lostSeen:0};
   wd.t=-(dg.green); mode='count'; calmT=.8; keys.gas=false;
@@ -2716,6 +2718,7 @@ function update(dt){
     }else if(wd.t>=START_LATE){ST.go=ST.late=true; pl.hold=0; flash('Late off the line','bad',900);}
   }
   readInput(dt);
+  if(typeof pinInput==='function'&&(mode==='race'||mode==='count')) pinInput();
   if(cele) celeStep(dt);
   if(gmode==='drag'){if(mode!=='idle') dragUpdate(dt);}
   else{
@@ -3917,7 +3920,7 @@ function g3Clear(grp){
   // so is the shape of a painted ski model, which every racer on that model shares
   for(const b of G.bases||[]) if(b&&b.mesh){for(const m of b.mesh){if(m.parent) m.parent.remove(m); m.material.dispose();} b.mesh=[];}
   if(G.rider){for(const k of G.rider.used){if(k.root.parent) k.root.parent.remove(k.root); k.mesh.material.dispose(); k.mesh.skeleton.dispose();} G.rider.used=[];}
-  grp.traverse(o=>{if(o.geometry&&o.geometry!==G.shGeo&&o.geometry!==G.plGeo) o.geometry.dispose(); if(o.material&&o.material.userData.own) o.material.dispose(); if(o.isInstancedMesh) o.dispose();});
+  grp.traverse(o=>{if(o.geometry&&o.geometry!==G.shGeo&&o.geometry!==G.plGeo&&!(o.geometry.userData&&o.geometry.userData.shared)) o.geometry.dispose(); if(o.material&&o.material.userData&&o.material.userData.own) o.material.dispose(); if(o.isInstancedMesh) o.dispose();});
   while(grp.children.length) grp.remove(grp.children[0]);
 }
 
@@ -4075,9 +4078,35 @@ function g3Bowl(S){
     const m=new T3.Mesh(new T3.PlaneGeometry(w,h),gm); m.rotation.x=-Math.PI/2; m.position.set(cx,8,cz); S.add(m);
   }
 }
+// Cached session loader for Blender-authored race course hero props (shared GPU buffers, zero re-parse per course)
+const G3_PROPS={};
+function g3PropLoad(dir){
+  if(!dir||!(window.THREE&&THREE.GLTFLoader)) return Promise.reject();
+  if(G3_PROPS[dir]) return G3_PROPS[dir];
+  const p=g3Load(dir).then(gl=>{
+    const root=gl.scene;
+    const maxA=G.r&&G.r.capabilities?Math.min(4,G.r.capabilities.getMaxAnisotropy()):1;
+    root.traverse(o=>{
+      if(o.isMesh){
+        if(o.geometry){o.geometry.userData=o.geometry.userData||{}; o.geometry.userData.shared=true;}
+        const mats=Array.isArray(o.material)?o.material:[o.material];
+        for(const M of mats){
+          if(!M) continue;
+          for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxA>1) t.anisotropy=maxA;}
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.72;}
+          M.needsUpdate=true;
+        }
+      }
+    });
+    return root;
+  }).catch(err=>{delete G3_PROPS[dir]; throw err;});
+  G3_PROPS[dir]=p;
+  return p;
+}
 function g3Scenery(S,P){
   const add=(b,mat)=>{const m=new T3.Mesh(b.done(),mat||G.mat); S.add(m); return m;}, wht=C3('#f4f6f3'), red=C3(COL.red), dk=C3('#1c2429');
   G.bob=[];
+  const yachtSlots=[];
   for(const m of wd.marks||[]){
     if(m.t==='bridge'){
       // a timber truss bridge: the channel runs under its main span
@@ -4141,14 +4170,16 @@ function g3Scenery(S,P){
       for(let z=-380;z<=40;z+=40) b.box(0,6,z,3,22,3,pile);
       const t=add(b); t.position.set(m.x,0,m.y);
     }else if(m.t==='startboat'){
-      // the start boat, lying off the line
-      const p=PATH[m.idx], x=p.x+p.ty*(p.w+70), z=p.y-p.tx*(p.w+70), t=new T3.Mesh(g3BoatGeo(wht,C3('#e4392c')),G.mat);
-      t.rotation.y=-p.h; S.add(t); G.bob.push({m:t,x,z,k:1});
-      const f=new T3.Mesh(new T3.PlaneGeometry(16,10),G.matChk); f.position.set(-2,36,0); t.add(f);
+      // the start boat, lying off the line (upgrades to sculpted Blender luxury sport yacht!)
+      const p=PATH[m.idx], x=p.x+p.ty*(p.w+70), z=p.y-p.tx*(p.w+70);
+      const t=new T3.Group(), fb=new T3.Mesh(g3BoatGeo(wht,C3('#e4392c')),G.mat);
+      t.add(fb); t.rotation.y=-p.h; S.add(t); G.bob.push({m:t,x,z,k:1});
+      const f=new T3.Mesh(new T3.PlaneGeometry(16,10),G.matChk); f.position.set(-14,38,0); t.add(f);
+      yachtSlots.push({host:t,fb,sc:8.2});
     }
   }
   if(site.bowl&&site.bowlBox) g3Bowl(S);
-  // boats lying off the course to watch
+  // boats lying off the course to watch (nearest spectator yachts upgrade to sculpted Blender sport yachts!)
   const tints=[[wht,C3('#1f4f8a')],[C3('#1d2b3a'),wht],[wht,C3('#1f9d8a')],[C3('#c9ced0'),C3('#e4392c')]], geos=[];
   (site.boats||[]).forEach((r,ri)=>{
     const sd=rev?-r[2]:r[2], f0=rev?1-r[1]:r[0], f1=rev?1-r[0]:r[1];
@@ -4156,9 +4187,29 @@ function g3Scenery(S,P){
       const p=PATH[((j%N)+N)%N], off=p.w+130+hash(j,ri,61)*110, x=p.x-p.ty*sd*off, z=p.y+p.tx*sd*off;
       if(inLand(x,z,-60)) continue;
       const k=Math.floor(hash(j,ri,62)*tints.length); if(!geos[k]) geos[k]=g3BoatGeo(tints[k][0],tints[k][1]);
-      const t=new T3.Mesh(geos[k],G.mat), sc=.8+hash(j,ri,63)*.5; t.scale.set(sc,sc,sc); t.rotation.y=hash(j,ri,64)*TAU; S.add(t); G.bob.push({m:t,x,z,k:sc});
+      const sc=.8+hash(j,ri,63)*.5, ry=hash(j,ri,64)*TAU;
+      if(yachtSlots.length<11){
+        const host=new T3.Group(), fb=new T3.Mesh(geos[k],G.mat);
+        fb.scale.set(sc,sc,sc); host.add(fb); host.rotation.y=ry; S.add(host); G.bob.push({m:host,x,z,k:sc});
+        yachtSlots.push({host,fb,sc:7.8*sc});
+      }else{
+        const t=new T3.Mesh(geos[k],G.mat); t.scale.set(sc,sc,sc); t.rotation.y=ry; S.add(t); G.bob.push({m:t,x,z,k:sc});
+      }
     }
   });
+  if(yachtSlots.length){
+    g3PropLoad('models/hub/marina-yacht/').then(src=>{
+      if(G.site!==S) return;
+      for(const slot of yachtSlots){
+        const cl=src.clone(true);
+        cl.scale.setScalar(slot.sc);
+        cl.rotation.y=Math.PI/2;
+        cl.position.y=-2;
+        slot.host.add(cl);
+        slot.fb.visible=false;
+      }
+    }).catch(()=>{});
+  }
   // people along the water's edge near the start
   if(site.shore){
     const b=new Bld(), w=C3('#ffffff'), list=[], f=PATH[0], shirts=TENTS.concat(['#f4f6f3','#ffc62a','#38c6f4','#ff8a3c']);
@@ -4241,12 +4292,26 @@ function g3Site(){
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,23,0); b.geo(new T3.ConeGeometry(11,8,12),c,0,33,0);
     const m=new T3.Mesh(b.done(),g.right?G.matY:G.matR); m.position.set(g.x,0,g.y); S.add(m); return m;
   });
-  // the finish: a checkered tower on each edge of the lane and a banner strung between them
+  // the finish: sculpted Blender pontoon box-truss gantry w/ HOLESHOT FINISH banner (instant procedural fallback while loading!)
   {const f=PATH[wd.finIdx||0], w=f.w+16, b=new Bld(), k=C3('#10181c');
+   const finFb=new T3.Group();
    for(const sd of [-1,1]) for(let q=0;q<8;q++) b.geo(new T3.CylinderGeometry(7,7,8,10),(q+(sd>0?1:0))&1?k:wht,f.x-f.ty*sd*w,4+q*8,f.y+f.tx*sd*w);
-   S.add(new T3.Mesh(b.done(),G.mat));
+   finFb.add(new T3.Mesh(b.done(),G.mat));
    const g=new T3.PlaneGeometry(w*2,18), uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*w*2/18,uv.getY(i));
-   const m=new T3.Mesh(g,G.matChk); m.position.set(f.x,55,f.y); m.rotation.y=-Math.atan2(f.tx,-f.ty); S.add(m);}
+   const m=new T3.Mesh(g,G.matChk); m.position.set(f.x,55,f.y); m.rotation.y=-Math.atan2(f.tx,-f.ty); finFb.add(m);
+   S.add(finFb);
+   const finHost=new T3.Group();
+   finHost.position.set(f.x,0,f.y);
+   finHost.rotation.y=-Math.atan2(f.tx,-f.ty);
+   S.add(finHost);
+   g3PropLoad('models/race/finish-gantry/').then(src=>{
+     if(G.site!==S) return;
+     const cl=src.clone(true);
+     const sy=clamp(w/82,.95,1.55);
+     cl.scale.set(w/50,sy,sy);
+     finHost.add(cl);
+     finFb.visible=false;
+   }).catch(()=>{});}
   g3Scenery(S,P);
   if(typeof g3Extra==='function') g3Extra(S,P);   // the new courses' own scenery (pro3.js), when it is built in
   g3Backdrop(S,P,(bx0+bx1)/2,(by0+by1)/2,Math.hypot(bx1-bx0,by1-by0)/2+(site.banks?1500:4600));
@@ -7683,11 +7748,11 @@ function hubBuildRoute(fx,fz,tx,tz){
   const pts=[];
   if(fz0!==tz0){
     if(fz0==='apron'||tz0==='apron'){
-      if(fz0==='bar') pts.push([-4.0,-9.6]);
-      else if(fz0==='east') pts.push([4.0,-9.6]);
-      else if(fz0==='pier') pts.push([0,-9.6]);
-      if(tz0==='bar') pts.push([-4.5,-8.8]);
-      else if(tz0==='east') pts.push([4.5,-8.8]);
+      if(fz0==='bar') pts.push([-1.8,-8.4],[0,-10.4]);
+      else if(fz0==='east') pts.push([1.8,-8.4],[0,-10.4]);
+      else if(fz0==='pier') pts.push([0,-9.8]);
+      if(tz0==='bar') pts.push([0,-10.2],[-1.8,-8.4]);
+      else if(tz0==='east') pts.push([0,-10.2],[1.8,-8.4]);
       else if(tz0==='pier') pts.push([0,-8.5]);
     }else if((fz0==='bar'&&tz0==='east')||(fz0==='east'&&tz0==='bar')){
       pts.push([0,-4.4]);
@@ -7721,7 +7786,7 @@ function hubInWalkZone(x,z){
   return false;
 }
 
-// Push out of solid prop obstacles (bar shack, gantry posts, ski stands, standings board, bleachers)
+// Push out of solid prop obstacles (bar shack, gantry posts, ski stands, standings board, bleachers, pit props)
 function hubResolveObstacles(x,z,skipNpcId){
   let nx=x, nz=z;
   // West bar counter solid rectangle
@@ -7748,17 +7813,17 @@ function hubResolveObstacles(x,z,skipNpcId){
     const dx=nx-(-9.5), dz=nz-(-14.8), d=Math.hypot(dx,dz);
     if(d<1.75&&d>.001){nx=-9.5+dx/d*1.75; nz=-14.8+dz/d*1.75;}
   }
-  // Speaker stack on east jetty (11.6, -6.2)
+  // Speaker stack & DJ stage on east jetty (11.6, -6.2)
   {
     const dx=nx-11.6, dz=nz-(-6.2), d=Math.hypot(dx,dz);
-    if(d<1.15&&d>.001){nx=11.6+dx/d*1.15; nz=-6.2+dz/d*1.15;}
+    if(d<1.35&&d>.001){nx=11.6+dx/d*1.35; nz=-6.2+dz/d*1.35;}
   }
   // East jetty bleachers (11.9, -2.0)
   if(nx>10.9&&nz>-3.6&&nz<-0.3){nx=10.9;}
-  // West bistro tables (-8.2, 2.8) & (-10.6, 3.6)
-  for(const [tx,tz] of [[-8.2,2.8],[-10.6,3.6]]){
+  // West bistro tables + West/East Pit Bay props (wrench chest, tire rack, diagnostic table, marine cooler)
+  for(const [tx,tz,rad] of [[-8.2,2.8,.78],[-10.6,3.6,.78],[-4.6,-7.85,.92],[5.14,-7.68,.88],[3.55,-7.95,.92],[3.12,-6.42,.68]]){
     const dx=nx-tx, dz=nz-tz, d=Math.hypot(dx,dz);
-    if(d<.78&&d>.001){nx=tx+dx/d*.78; nz=tz+dz/d*.78;}
+    if(d<rad&&d>.001){nx=tx+dx/d*rad; nz=tz+dz/d*rad;}
   }
   // NPCs
   for(const n of HUB.npcs){
@@ -8589,9 +8654,10 @@ function hubBuildPalm(trunkM,leafM,seed,scale){
   return g;
 }
 
-// Composite bobbing moored boat (style: 'cruiser' | 'yacht' | 'longtail')
+// Composite bobbing moored boat (style: 'cruiser' | 'yacht' | 'longtail') — cruiser & yacht upgrade to sculpted Blender marina-yacht!
 function hubBuildBoat(style,accentHex,night,evening){
   const g=new T3.Group();
+  const fb=new T3.Group();
   const whiteM=hubTrack(new T3.MeshLambertMaterial({color:night?'#8f9ba6':'#eef2f4'}));
   const darkM=hubTrack(new T3.MeshLambertMaterial({color:'#1d2934'}));
   const accM=hubTrack(new T3.MeshLambertMaterial({color:accentHex||'#2b74b8'}));
@@ -8600,37 +8666,46 @@ function hubBuildBoat(style,accentHex,night,evening){
 
   if(style==='longtail'){
     const woodM=hubTrack(new T3.MeshLambertMaterial({color:'#6e492c'}));
-    const hull=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.55,.55,7.2)),woodM); hull.position.y=.18; g.add(hull);
+    const hull=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.55,.55,7.2)),woodM); hull.position.y=.18; fb.add(hull);
     const prow=new T3.Mesh(hubTrack(new T3.ConeGeometry(.78,2.4,4)),woodM);
-    prow.rotation.set(Math.PI*.36,Math.PI/4,0); prow.position.set(0,.88,4.35); g.add(prow);
-    const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.60,.14,6.4)),accM); stripe.position.y=.38; g.add(stripe);
-    const shade=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.65,.08,3.2)),accM); shade.position.set(0,1.45,-.4); g.add(shade);
+    prow.rotation.set(Math.PI*.36,Math.PI/4,0); prow.position.set(0,.88,4.35); fb.add(prow);
+    const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.60,.14,6.4)),accM); stripe.position.y=.38; fb.add(stripe);
+    const shade=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.65,.08,3.2)),accM); shade.position.set(0,1.45,-.4); fb.add(shade);
     for(const sx of [-.72,.72]) for(const sz of [-1.8,1.0]){
-      const post=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.03,.03,1.2,5)),woodM); post.position.set(sx,.85,sz); g.add(post);
+      const post=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.03,.03,1.2,5)),woodM); post.position.set(sx,.85,sz); fb.add(post);
     }
     const ribbon=new T3.Mesh(hubTrack(new T3.BoxGeometry(.16,.9,.16)),hubTrack(new T3.MeshLambertMaterial({color:'#f24968'})));
-    ribbon.position.set(0,1.52,4.9); g.add(ribbon);
+    ribbon.position.set(0,1.52,4.9); fb.add(ribbon);
   }else if(style==='yacht'){
-    const hull=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.8,1.35,12.5)),whiteM); hull.position.y=.52; g.add(hull);
+    const hull=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.8,1.35,12.5)),whiteM); hull.position.y=.52; fb.add(hull);
     const bow=new T3.Mesh(hubTrack(new T3.ConeGeometry(1.9,3.6,4)),whiteM);
-    bow.rotation.set(Math.PI/2,Math.PI/4,0); bow.position.set(0,.58,8.0); g.add(bow);
-    const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.9,.24,11.6)),darkM); stripe.position.y=.98; g.add(stripe);
-    const deck1=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.1,1.15,6.8)),whiteM); deck1.position.set(0,1.72,-.6); g.add(deck1);
-    const win1=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.18,.42,5.4)),glassM); win1.position.set(0,1.76,-.2); g.add(win1);
-    const deck2=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.3,.92,3.8)),whiteM); deck2.position.set(0,2.72,-1.1); g.add(deck2);
-    const arch=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.5,.16,.5)),whiteM); arch.position.set(0,3.55,-1.5); g.add(arch);
-    const mast=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.04,.07,1.4,6)),whiteM); mast.position.set(0,4.25,-1.5); g.add(mast);
-    const nav=new T3.Mesh(hubTrack(new T3.SphereGeometry(.12,6,6)),glowM); nav.position.set(0,4.96,-1.5); g.add(nav);
+    bow.rotation.set(Math.PI/2,Math.PI/4,0); bow.position.set(0,.58,8.0); fb.add(bow);
+    const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.9,.24,11.6)),darkM); stripe.position.y=.98; fb.add(stripe);
+    const deck1=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.1,1.15,6.8)),whiteM); deck1.position.set(0,1.72,-.6); fb.add(deck1);
+    const win1=new T3.Mesh(hubTrack(new T3.BoxGeometry(3.18,.42,5.4)),glassM); win1.position.set(0,1.76,-.2); fb.add(win1);
+    const deck2=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.3,.92,3.8)),whiteM); deck2.position.set(0,2.72,-1.1); fb.add(deck2);
+    const arch=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.5,.16,.5)),whiteM); arch.position.set(0,3.55,-1.5); fb.add(arch);
+    const mast=new T3.Mesh(hubTrack(new T3.CylinderGeometry(.04,.07,1.4,6)),whiteM); mast.position.set(0,4.25,-1.5); fb.add(mast);
+    const nav=new T3.Mesh(hubTrack(new T3.SphereGeometry(.12,6,6)),glowM); nav.position.set(0,4.96,-1.5); fb.add(nav);
   }else{
-    const hull=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.3,.85,6.6)),whiteM); hull.position.y=.28; g.add(hull);
+    const hull=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.3,.85,6.6)),whiteM); hull.position.y=.28; fb.add(hull);
     const bow=new T3.Mesh(hubTrack(new T3.ConeGeometry(1.15,2.2,4)),whiteM);
-    bow.rotation.set(Math.PI/2,Math.PI/4,0); bow.position.set(0,.32,4.35); g.add(bow);
-    const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.36,.18,6.0)),accM); stripe.position.y=.52; g.add(stripe);
-    const con=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.05,1.1,1.4)),whiteM); con.position.set(0,1.12,.1); g.add(con);
-    const screen=new T3.Mesh(hubTrack(new T3.BoxGeometry(.98,.48,.12)),glassM); screen.position.set(0,1.52,.78); screen.rotation.x=-.35; g.add(screen);
-    const top=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.75,.1,2.2)),accM); top.position.set(0,2.28,-.05); g.add(top);
-    const ob=new T3.Mesh(hubTrack(new T3.BoxGeometry(.42,.82,.48)),darkM); ob.position.set(0,.62,-3.48); g.add(ob);
-    const nav=new T3.Mesh(hubTrack(new T3.SphereGeometry(.09,6,6)),glowM); nav.position.set(0,2.42,.85); g.add(nav);
+    bow.rotation.set(Math.PI/2,Math.PI/4,0); bow.position.set(0,.32,4.35); fb.add(bow);
+    const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.36,.18,6.0)),accM); stripe.position.y=.52; fb.add(stripe);
+    const con=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.05,1.1,1.4)),whiteM); con.position.set(0,1.12,.1); fb.add(con);
+    const screen=new T3.Mesh(hubTrack(new T3.BoxGeometry(.98,.48,.12)),glassM); screen.position.set(0,1.52,.78); screen.rotation.x=-.35; fb.add(screen);
+    const top=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.75,.1,2.2)),accM); top.position.set(0,2.28,-.05); fb.add(top);
+    const ob=new T3.Mesh(hubTrack(new T3.BoxGeometry(.42,.82,.48)),darkM); ob.position.set(0,.62,-3.48); fb.add(ob);
+    const nav=new T3.Mesh(hubTrack(new T3.SphereGeometry(.09,6,6)),glowM); nav.position.set(0,2.42,.85); fb.add(nav);
+  }
+  g.add(fb);
+  if(style!=='longtail'){
+    hubAttachProp(g,fb,'marina-yacht',clone=>{
+      const sc=style==='yacht'?1.18:.86;
+      clone.scale.setScalar(sc);
+      clone.position.y=-.06;
+      clone.traverse(m=>{if(m.isMesh) m.castShadow=false;});
+    });
   }
 
   const rip=new T3.Mesh(
@@ -8659,23 +8734,28 @@ function hubBuildBaySki(accentHex){
   return {group:g,wake};
 }
 
-// Composite paddock team hauler semi-trailer
+// Composite paddock team hauler semi-trailer (upgrades to Blender PLATE ONE RACING #40 Team Hauler!)
 function hubBuildHauler(accentHex,night){
   const g=new T3.Group();
+  const fb=new T3.Group();
   const bodyM=hubTrack(new T3.MeshLambertMaterial({color:night?'#9aa4ae':'#eaeef2'}));
   const darkM=hubTrack(new T3.MeshLambertMaterial({color:'#1d2329'}));
   const accM=hubTrack(new T3.MeshLambertMaterial({color:accentHex||'#d94832'}));
   const chromeM=hubTrack(new T3.MeshLambertMaterial({color:'#c8d2da'}));
 
-  const trailer=new T3.Mesh(hubTrack(new T3.BoxGeometry(11.4,3.3,2.55)),bodyM); trailer.position.set(-1.2,2.25,0); g.add(trailer);
-  const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(11.48,.68,2.60)),accM); stripe.position.set(-1.2,2.15,0); g.add(stripe);
-  const cab=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.6,2.7,2.4)),accM); cab.position.set(5.9,1.95,0); g.add(cab);
-  const hood=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.5,1.55,2.1)),accM); hood.position.set(7.7,1.38,0); g.add(hood);
-  const grille=new T3.Mesh(hubTrack(new T3.BoxGeometry(.12,1.25,1.6)),chromeM); grille.position.set(8.46,1.35,0); g.add(grille);
+  const trailer=new T3.Mesh(hubTrack(new T3.BoxGeometry(11.4,3.3,2.55)),bodyM); trailer.position.set(-1.2,2.25,0); fb.add(trailer);
+  const stripe=new T3.Mesh(hubTrack(new T3.BoxGeometry(11.48,.68,2.60)),accM); stripe.position.set(-1.2,2.15,0); fb.add(stripe);
+  const cab=new T3.Mesh(hubTrack(new T3.BoxGeometry(2.6,2.7,2.4)),accM); cab.position.set(5.9,1.95,0); fb.add(cab);
+  const hood=new T3.Mesh(hubTrack(new T3.BoxGeometry(1.5,1.55,2.1)),accM); hood.position.set(7.7,1.38,0); fb.add(hood);
+  const grille=new T3.Mesh(hubTrack(new T3.BoxGeometry(.12,1.25,1.6)),chromeM); grille.position.set(8.46,1.35,0); fb.add(grille);
   const wGeo=hubTrack(new T3.CylinderGeometry(.52,.52,.36,12));
   for(const wx of [-5.2,-4.0,5.2,7.6]) for(const wz of [-1.22,1.22]){
-    const w=new T3.Mesh(wGeo,darkM); w.rotation.x=Math.PI/2; w.position.set(wx,.52,wz); g.add(w);
+    const w=new T3.Mesh(wGeo,darkM); w.rotation.x=Math.PI/2; w.position.set(wx,.52,wz); fb.add(w);
   }
+  g.add(fb);
+  hubAttachProp(g,fb,'team-hauler',clone=>{
+    clone.traverse(m=>{if(m.isMesh) m.castShadow=false;});
+  });
   return g;
 }
 
@@ -8702,37 +8782,65 @@ function hubAddSpot(scene,spec){
 
 // Venue-specific 3D skyline, architecture, moored boats, moored jet skis, bay racer, buoys & seabirds
 function hubBuildVenueLandmarks(scene,pal,night,evening,morning,townCode,accentHex){
-  const shoreY=-1.68;
   const litM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0xffd788:0xbcd6e8}));
   const cyanLitM=hubTrack(new T3.MeshBasicMaterial({color:night||evening?0x66e8ff:0x9ad4e4}));
 
-  const sandM=hubTrack(new T3.MeshLambertMaterial({color:night?0x1b222c:hubColor(pal.sand)}));
-  const shore=new T3.Mesh(hubTrack(new T3.BoxGeometry(190,1.4,34)),sandM);
-  shore.position.set(0,shoreY,-39); scene.add(shore);
+  // Grounded coastal seawall embankment strictly behind the paddock apron (no awkward sand shelf slicing across East/West open water!)
+  const wallM=hubTrack(new T3.MeshLambertMaterial({color:night?0x1b222c:townCode==='hav'?hubColor(pal.sand):0x4d555d}));
+  const shore=new T3.Mesh(hubTrack(new T3.BoxGeometry(72,1.2,20)),wallM);
+  shore.position.set(0,-.76,-30.5); scene.add(shore);
+  const farLandM=hubTrack(new T3.MeshLambertMaterial({color:night?0x161f2a:hubColor(pal.sand).lerp(new T3.Color('#4a5c58'),.38)}));
+  const farShore=new T3.Mesh(hubTrack(new T3.BoxGeometry(150,1.0,26)),farLandM);
+  farShore.position.set(0,-1.48,-76); scene.add(farShore);
 
   if(townCode==='mia'){
     const bay=new T3.Group(); bay.position.set(-11.5,0,-25.5); bay.rotation.y=.18;
-    const wallM=hubTrack(new T3.MeshLambertMaterial({color:night?'#384049':'#8b96a0'}));
+    const bayWallM=hubTrack(new T3.MeshLambertMaterial({color:night?'#384049':'#8b96a0'}));
     const roofM=hubTrack(new T3.MeshLambertMaterial({color:night?'#232b34':'#4f5d6b'}));
     const trimM=hubTrack(new T3.MeshLambertMaterial({color:'#35d6e8'}));
-    const shell=new T3.Mesh(hubTrack(new T3.BoxGeometry(9.2,4.8,6.2)),wallM); shell.position.y=2.4; bay.add(shell);
+    const shell=new T3.Mesh(hubTrack(new T3.BoxGeometry(9.2,4.8,6.2)),bayWallM); shell.position.y=2.4; bay.add(shell);
     const roof=new T3.Mesh(hubTrack(new T3.BoxGeometry(9.8,.42,6.8)),roofM); roof.position.y=4.9; roof.rotation.x=.06; bay.add(roof);
     const door=new T3.Mesh(hubTrack(new T3.BoxGeometry(4.4,3.4,.18)),hubTrack(new T3.MeshBasicMaterial({color:night||evening?0xffb85c:0x2b3640})));
     door.position.set(0,1.72,3.12); bay.add(door);
     const fascia=new T3.Mesh(hubTrack(new T3.BoxGeometry(9.3,.32,.22)),trimM); fascia.position.set(0,4.42,3.12); bay.add(fascia);
     scene.add(bay);
 
+    // Factory Plate One Racing #40 Semi-Hauler parked on the east rear apron facing the marina!
+    const miaHauler=hubBuildHauler(accentHex,night);
+    miaHauler.position.set(8.2,0,-24.6); miaHauler.rotation.y=-.16;
+    scene.add(miaHauler);
+
+    // Sculpted Blender Art-Deco Miami Bayfront Skyline clusters (replaces flat box slabs once loaded!)
+    const miaSkyHost=new T3.Group();
+    const miaSkyFb=new T3.Group();
     const mCols=['#e2ecf2','#f4d4d8','#cde9eb','#dce4ee'];
     for(let i=0;i<11;i++){
       const bx=-48+i*9.6+(hubHash('mb'+i)-.5)*3, bh=14+hubHash('mh'+i)*28, bw=4.2+hubHash('mw'+i)*3.6;
       const bm=hubTrack(new T3.MeshLambertMaterial({color:night?'#1d293a':mCols[i%mCols.length]}));
       const b=new T3.Mesh(hubTrack(new T3.BoxGeometry(bw,bh,5.5)),bm);
-      b.position.set(bx,bh/2-1,-68-hubHash('mz'+i)*14); scene.add(b);
+      b.position.set(bx,bh/2-1,-78-hubHash('mz'+i)*14); miaSkyFb.add(b);
       if(night||evening){
         const strip=new T3.Mesh(hubTrack(new T3.BoxGeometry(bw*.7,bh*.78,.2)),i%3===0?cyanLitM:litM);
-        strip.position.set(bx,bh/2-1,-65.2-hubHash('mz'+i)*14); scene.add(strip);
+        strip.position.set(bx,bh/2-1,-75.2-hubHash('mz'+i)*14); miaSkyFb.add(strip);
       }
     }
+    miaSkyHost.add(miaSkyFb);
+    scene.add(miaSkyHost);
+    hubLoadProp('miami-skyline').then(src=>{
+      if(!HUB.on||!miaSkyHost.parent) return;
+      [
+        {x:-24,y:-1.4,z:-82,ry:-.06,sx:1.05,sy:.84},
+        {x:24,y:-1.4,z:-86,ry:.14,sx:1.04,sy:.78}
+      ].forEach(cfg=>{
+        const cl=src.clone(true);
+        cl.position.set(cfg.x,cfg.y,cfg.z);
+        cl.rotation.y=cfg.ry;
+        cl.scale.set(cfg.sx,cfg.sy,1.0);
+        cl.traverse(m=>{if(m.isMesh) m.castShadow=false;});
+        miaSkyHost.add(cl);
+      });
+      miaSkyFb.visible=false;
+    }).catch(()=>{});
   }else if(townCode==='doh'){
     for(let i=0;i<12;i++){
       const bx=-52+i*9.4, bh=18+hubHash('dh'+i)*36, bz=-70-hubHash('dz'+i)*16;
@@ -8873,8 +8981,8 @@ function hubBuildVenueLandmarks(scene,pal,night,evening,morning,townCode,accentH
   });
 
   // Moored boats bobbing cleanly outside the expanded side decks
-  const boatConfigs=townCode==='olb'
-    ? [{style:'yacht',x:24,z:2.5,rot:-2.35},{style:'cruiser',x:-20.5,z:6.5,rot:.25}]
+  const boatConfigs=townCode==='olb'||townCode==='mia'
+    ? [{style:'yacht',x:22.5,z:3.2,rot:-2.42},{style:'cruiser',x:-20.0,z:5.6,rot:.28}]
     : townCode==='pat'
       ? [{style:'longtail',x:-19.5,z:4.5,rot:.18},{style:'longtail',x:19.5,z:6.8,rot:-.35}]
       : [{style:'cruiser',x:-20.0,z:5.2,rot:.22},{style:'cruiser',x:20.5,z:1.5,rot:-2.8}];
@@ -9214,12 +9322,12 @@ void main(){
     const fl=hubBuildFeatherFlag(fc,ph); fl.position.set(fx,0,fz); scene.add(fl);
   });
 
-  // Two paddock canopy bays flanking the gantry: West bay upgraded to sculpted Blender Bay 7 Factory Pit + Wrench Station!
+  // Two paddock canopy bays flanking the gantry: West -> Bay 7 Factory Pit, East -> Pro Blue Hospitality & Tire Canopy!
   const tentColors=[hubColor(accentHex,'#ff8a3d'),new T3.Color('#1f6fd1')];
   const poleMat=hubStd({color:'#c8d2d8',roughness:.30,metalness:.72});
   const redM=hubStd({color:'#c9362b',roughness:.34,metalness:.48,envMapIntensity:.55});
   const darkM=hubStd({color:'#1d232a',roughness:.68,metalness:.14});
-  let westPitFb=null;
+  let westPitFb=null, eastPitFb=null;
   [-4.1,3.9].forEach((tx,i)=>{
     const tz=-7.0, host=new T3.Group(); host.position.set(tx,0,tz);
     const tg=new T3.Group();
@@ -9237,6 +9345,9 @@ void main(){
     if(i===0){
       westPitFb=tg;
       hubAttachProp(host,tg,'pit-bay');
+    }else{
+      eastPitFb=tg;
+      hubAttachProp(host,tg,'pit-east');
     }
   });
 
@@ -9249,12 +9360,18 @@ void main(){
     jug.position.set(-3.4+4.1+k*.34,.21,-7.9+7.0); jug.castShadow=true;
     if(westPitFb) westPitFb.add(jug); else scene.add(jug);
   }
+  // Fallback east pit tires & cooler (hidden automatically once Blender pit-east finishes loading)
   const tireGeo=hubTrack(new T3.TorusGeometry(.32,.12,8,14));
-  for(let k=0;k<2;k++){const tr=new T3.Mesh(tireGeo,darkM); tr.rotation.x=Math.PI/2; tr.position.set(5.4,.12+k*.22,-6.8); tr.castShadow=true; scene.add(tr);}
+  for(let k=0;k<2;k++){
+    const tr=new T3.Mesh(tireGeo,darkM); tr.rotation.x=Math.PI/2; tr.position.set(5.4-3.9,.12+k*.22,-6.8+7.0); tr.castShadow=true;
+    if(eastPitFb) eastPitFb.add(tr); else scene.add(tr);
+  }
   const cooler=new T3.Mesh(hubTrack(new T3.BoxGeometry(.72,.44,.44)),hubStd({color:'#237cc2',roughness:.36,metalness:.08}));
-  cooler.position.set(3.2,.22,-7.6); cooler.castShadow=true; scene.add(cooler);
+  cooler.position.set(3.2-3.9,.22,-7.6+7.0); cooler.castShadow=true;
+  if(eastPitFb) eastPitFb.add(cooler); else scene.add(cooler);
   const lid=new T3.Mesh(hubTrack(new T3.BoxGeometry(.76,.08,.48)),hubStd({color:'#eef2f5',roughness:.36,metalness:.05}));
-  lid.position.set(3.2,.46,-7.6); lid.castShadow=true; scene.add(lid);
+  lid.position.set(3.2-3.9,.46,-7.6+7.0); lid.castShadow=true;
+  if(eastPitFb) eastPitFb.add(lid); else scene.add(lid);
 
   // ZONE B: Standings & Race Schedule Display Board (back center of apron)
   const brdG=new T3.Group(); brdG.position.set(0,0,-19.2);
@@ -9305,10 +9422,23 @@ void main(){
     const tc=hubBuildTorch(night,evening,ti*2.1); tc.position.set(tx,0,tz); scene.add(tc);
   });
 
-  // ZONE D: East Sound Stage, Spectator Bleachers & Sunset Lookout Bench
-  const stage=hubBuildSoundStage(accentHex,night,evening);
-  stage.position.set(11.6,0,-6.2);
-  scene.add(stage);
+  // ZONE D: East Sound Stage (Blender EAST JETTY LIVE hero stage + live pulsing EQ overlay!), Spectator Bleachers & Sunset Lookout Bench
+  const stageHost=new T3.Group(); stageHost.position.set(11.6,0,-6.2);
+  const stageFb=hubBuildSoundStage(accentHex,night,evening);
+  stageHost.add(stageFb);
+  const eqCols=[accentHex||'#35d6e8','#5ce8ff','#ff6fa3','#ffd058','#35d6e8'];
+  for(let ei=0;ei<5;ei++){
+    const eqM=hubTrack(new T3.MeshBasicMaterial({color:eqCols[ei]}));
+    const bar=new T3.Mesh(hubTrack(new T3.BoxGeometry(.055,.22,.095)),eqM);
+    bar.position.set(-.45,.74,(ei-2)*.18-.05);
+    stageHost.add(bar);
+    HUB.eqBars.push({mesh:bar,phase:ei*1.15+.4});
+  }
+  if(night||evening){
+    const stgLight=new T3.PointLight(0x52e0ff,night?1.25:.65,16,1.5); stgLight.position.set(-1.1,2.6,.2); stageHost.add(stgLight);
+  }
+  scene.add(stageHost);
+  hubAttachProp(stageHost,stageFb,'sound-stage');
   hubAddSpot(scene,{kind:'mic',id:'mic',name:'Dockside Mic · Freestyle / Studio',x:10.1,z:-5.6,r0:.9,r1:1.08,rad:2.6,color:'#35d6e8',zone:'east'});
   const bleach=hubBuildBleachers(); bleach.position.set(11.9,0,-2.0); scene.add(bleach);
   const bWood=hubStd({color:'#6e4c30',roughness:.66,metalness:.04});
@@ -11065,8 +11195,31 @@ window.HS={
 };
 
 // ---------- Backwave-style Spatial Tap-to-Pin & 30s Gameplay Replay Debugger ----------
-const PIN={open:false,ring:[],acc:0,lastSnap:null,thumb:'',screen:null,world:null,tag:'',lastId:'',wasPaused:false,wired:false};
+const PIN={open:false,ring:[],inputs:[],lastIn:null,raceCfg:null,acc:0,lastSnap:null,thumb:'',screen:null,world:null,tag:'',lastId:'',wasPaused:false,wired:false};
 const pinR=v=>Math.round((+v||0)*100)/100;
+
+function pinInputReset(){
+  PIN.inputs.length=0;
+  PIN.lastIn=null;
+  PIN.raceCfg={
+    site:site?site.id:'',rev:!!rev,gmode,laps:LAPS|0,
+    craft:typeof myCraft==='function'?myCraft():sel.c|0,
+    aids:opt.aids,feel:opt.feel,ctrl:opt.ctrl,cam:opt.cam
+  };
+}
+
+function pinInput(){
+  if(PIN.open) return;
+  const t=pinR(wd?wd.t:clock);
+  const st=pinR(inp.steer), br=pinR(inp.brk), tp=taps|0;
+  const prev=PIN.lastIn;
+  if(prev&&prev[1]===st&&prev[2]===br&&prev[3]===tp) return;
+  const ev=[t,st,br,tp];
+  PIN.lastIn=ev;
+  PIN.inputs.push(ev);
+  const cut=t-30.5;
+  while(PIN.inputs.length>300||(PIN.inputs.length>1&&PIN.inputs[0][0]<cut)) PIN.inputs.shift();
+}
 
 function pinSample(fps){
   const draws=G.r&&G.r.info&&G.r.info.render?G.r.info.render.calls:0;
@@ -11174,7 +11327,8 @@ function pinWireUI(){
     form.hidden=false;
     hint.textContent='Tap anywhere to move pin · Add note below';
     const wTxt=PIN.world?`3D (${PIN.world.x}, ${PIN.world.y}, ${PIN.world.z}${PIN.world.hit?' · '+PIN.world.hit:''})`:`Screen ${(nx*100)|0}%, ${(ny*100)|0}%`;
-    meta.textContent=`${PIN.ring.length} replay frames (~${Math.round(PIN.ring.length/2)}s) · ${wTxt}`;
+    const inTxt=PIN.inputs.length?` · ${PIN.inputs.length} inputs`:'';
+    meta.textContent=`${PIN.ring.length} replay frames (~${Math.round(PIN.ring.length/2)}s)${inTxt} · ${wTxt}`;
   };
 
   img.addEventListener('pointerdown',e=>{
@@ -11205,13 +11359,16 @@ function pinWireUI(){
     const txt=(note.value||'').trim();
     if(!txt&&!PIN.tag){note.focus(); return;}
     send.disabled=true; send.textContent='Saving...';
+    const isRace=PIN.lastSnap&&PIN.lastSnap.kind==='race';
     const payload={
       note:txt||PIN.tag,
       tag:PIN.tag,
       screen:PIN.screen,
       world:PIN.world,
       snap:PIN.lastSnap,
+      raceCfg:isRace?PIN.raceCfg:null,
       replay30s:PIN.ring.slice(-60),
+      inputs30s:isRace?PIN.inputs.slice(-300):[],
       thumb:PIN.thumb
     };
     let id='', savedRemote=false;
@@ -11225,7 +11382,7 @@ function pinWireUI(){
     // Always keep a compact local backup too so offline sessions never lose a pin
     try{
       const loc=JSON.parse(localStorage.getItem('holeshot.pins')||'[]');
-      loc.unshift({id,t:Date.now(),tag:PIN.tag,note:payload.note,screen:PIN.screen,world:PIN.world,snap:PIN.lastSnap,replayCount:payload.replay30s.length});
+      loc.unshift({id,t:Date.now(),tag:PIN.tag,note:payload.note,screen:PIN.screen,world:PIN.world,snap:PIN.lastSnap,raceCfg:payload.raceCfg,replayCount:payload.replay30s.length,inputCount:payload.inputs30s.length});
       if(loc.length>20) loc.length=20;
       localStorage.setItem('holeshot.pins',JSON.stringify(loc));
     }catch(err){}
@@ -11273,7 +11430,7 @@ function pinClose(){
 }
 
 function pinState(){
-  return {open:PIN.open,frames:PIN.ring.length,lastId:PIN.lastId,world:PIN.world,screen:PIN.screen,snap:PIN.lastSnap};
+  return {open:PIN.open,frames:PIN.ring.length,inputs:PIN.inputs.length,raceCfg:PIN.raceCfg,lastId:PIN.lastId,world:PIN.world,screen:PIN.screen,snap:PIN.lastSnap};
 }
 
 if(typeof document!=='undefined'){

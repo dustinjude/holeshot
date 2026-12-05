@@ -291,7 +291,7 @@ function g3Clear(grp){
   // so is the shape of a painted ski model, which every racer on that model shares
   for(const b of G.bases||[]) if(b&&b.mesh){for(const m of b.mesh){if(m.parent) m.parent.remove(m); m.material.dispose();} b.mesh=[];}
   if(G.rider){for(const k of G.rider.used){if(k.root.parent) k.root.parent.remove(k.root); k.mesh.material.dispose(); k.mesh.skeleton.dispose();} G.rider.used=[];}
-  grp.traverse(o=>{if(o.geometry&&o.geometry!==G.shGeo&&o.geometry!==G.plGeo) o.geometry.dispose(); if(o.material&&o.material.userData.own) o.material.dispose(); if(o.isInstancedMesh) o.dispose();});
+  grp.traverse(o=>{if(o.geometry&&o.geometry!==G.shGeo&&o.geometry!==G.plGeo&&!(o.geometry.userData&&o.geometry.userData.shared)) o.geometry.dispose(); if(o.material&&o.material.userData&&o.material.userData.own) o.material.dispose(); if(o.isInstancedMesh) o.dispose();});
   while(grp.children.length) grp.remove(grp.children[0]);
 }
 
@@ -449,9 +449,35 @@ function g3Bowl(S){
     const m=new T3.Mesh(new T3.PlaneGeometry(w,h),gm); m.rotation.x=-Math.PI/2; m.position.set(cx,8,cz); S.add(m);
   }
 }
+// Cached session loader for Blender-authored race course hero props (shared GPU buffers, zero re-parse per course)
+const G3_PROPS={};
+function g3PropLoad(dir){
+  if(!dir||!(window.THREE&&THREE.GLTFLoader)) return Promise.reject();
+  if(G3_PROPS[dir]) return G3_PROPS[dir];
+  const p=g3Load(dir).then(gl=>{
+    const root=gl.scene;
+    const maxA=G.r&&G.r.capabilities?Math.min(4,G.r.capabilities.getMaxAnisotropy()):1;
+    root.traverse(o=>{
+      if(o.isMesh){
+        if(o.geometry){o.geometry.userData=o.geometry.userData||{}; o.geometry.userData.shared=true;}
+        const mats=Array.isArray(o.material)?o.material:[o.material];
+        for(const M of mats){
+          if(!M) continue;
+          for(const t of [M.map,M.emissiveMap]) if(t){t.encoding=T3.LinearEncoding; if(maxA>1) t.anisotropy=maxA;}
+          if(G.env){M.envMap=G.env; M.envMapIntensity=.72;}
+          M.needsUpdate=true;
+        }
+      }
+    });
+    return root;
+  }).catch(err=>{delete G3_PROPS[dir]; throw err;});
+  G3_PROPS[dir]=p;
+  return p;
+}
 function g3Scenery(S,P){
   const add=(b,mat)=>{const m=new T3.Mesh(b.done(),mat||G.mat); S.add(m); return m;}, wht=C3('#f4f6f3'), red=C3(COL.red), dk=C3('#1c2429');
   G.bob=[];
+  const yachtSlots=[];
   for(const m of wd.marks||[]){
     if(m.t==='bridge'){
       // a timber truss bridge: the channel runs under its main span
@@ -515,14 +541,16 @@ function g3Scenery(S,P){
       for(let z=-380;z<=40;z+=40) b.box(0,6,z,3,22,3,pile);
       const t=add(b); t.position.set(m.x,0,m.y);
     }else if(m.t==='startboat'){
-      // the start boat, lying off the line
-      const p=PATH[m.idx], x=p.x+p.ty*(p.w+70), z=p.y-p.tx*(p.w+70), t=new T3.Mesh(g3BoatGeo(wht,C3('#e4392c')),G.mat);
-      t.rotation.y=-p.h; S.add(t); G.bob.push({m:t,x,z,k:1});
-      const f=new T3.Mesh(new T3.PlaneGeometry(16,10),G.matChk); f.position.set(-2,36,0); t.add(f);
+      // the start boat, lying off the line (upgrades to sculpted Blender luxury sport yacht!)
+      const p=PATH[m.idx], x=p.x+p.ty*(p.w+70), z=p.y-p.tx*(p.w+70);
+      const t=new T3.Group(), fb=new T3.Mesh(g3BoatGeo(wht,C3('#e4392c')),G.mat);
+      t.add(fb); t.rotation.y=-p.h; S.add(t); G.bob.push({m:t,x,z,k:1});
+      const f=new T3.Mesh(new T3.PlaneGeometry(16,10),G.matChk); f.position.set(-14,38,0); t.add(f);
+      yachtSlots.push({host:t,fb,sc:8.2});
     }
   }
   if(site.bowl&&site.bowlBox) g3Bowl(S);
-  // boats lying off the course to watch
+  // boats lying off the course to watch (nearest spectator yachts upgrade to sculpted Blender sport yachts!)
   const tints=[[wht,C3('#1f4f8a')],[C3('#1d2b3a'),wht],[wht,C3('#1f9d8a')],[C3('#c9ced0'),C3('#e4392c')]], geos=[];
   (site.boats||[]).forEach((r,ri)=>{
     const sd=rev?-r[2]:r[2], f0=rev?1-r[1]:r[0], f1=rev?1-r[0]:r[1];
@@ -530,9 +558,29 @@ function g3Scenery(S,P){
       const p=PATH[((j%N)+N)%N], off=p.w+130+hash(j,ri,61)*110, x=p.x-p.ty*sd*off, z=p.y+p.tx*sd*off;
       if(inLand(x,z,-60)) continue;
       const k=Math.floor(hash(j,ri,62)*tints.length); if(!geos[k]) geos[k]=g3BoatGeo(tints[k][0],tints[k][1]);
-      const t=new T3.Mesh(geos[k],G.mat), sc=.8+hash(j,ri,63)*.5; t.scale.set(sc,sc,sc); t.rotation.y=hash(j,ri,64)*TAU; S.add(t); G.bob.push({m:t,x,z,k:sc});
+      const sc=.8+hash(j,ri,63)*.5, ry=hash(j,ri,64)*TAU;
+      if(yachtSlots.length<11){
+        const host=new T3.Group(), fb=new T3.Mesh(geos[k],G.mat);
+        fb.scale.set(sc,sc,sc); host.add(fb); host.rotation.y=ry; S.add(host); G.bob.push({m:host,x,z,k:sc});
+        yachtSlots.push({host,fb,sc:7.8*sc});
+      }else{
+        const t=new T3.Mesh(geos[k],G.mat); t.scale.set(sc,sc,sc); t.rotation.y=ry; S.add(t); G.bob.push({m:t,x,z,k:sc});
+      }
     }
   });
+  if(yachtSlots.length){
+    g3PropLoad('models/hub/marina-yacht/').then(src=>{
+      if(G.site!==S) return;
+      for(const slot of yachtSlots){
+        const cl=src.clone(true);
+        cl.scale.setScalar(slot.sc);
+        cl.rotation.y=Math.PI/2;
+        cl.position.y=-2;
+        slot.host.add(cl);
+        slot.fb.visible=false;
+      }
+    }).catch(()=>{});
+  }
   // people along the water's edge near the start
   if(site.shore){
     const b=new Bld(), w=C3('#ffffff'), list=[], f=PATH[0], shirts=TENTS.concat(['#f4f6f3','#ffc62a','#38c6f4','#ff8a3c']);
@@ -615,12 +663,26 @@ function g3Site(){
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,23,0); b.geo(new T3.ConeGeometry(11,8,12),c,0,33,0);
     const m=new T3.Mesh(b.done(),g.right?G.matY:G.matR); m.position.set(g.x,0,g.y); S.add(m); return m;
   });
-  // the finish: a checkered tower on each edge of the lane and a banner strung between them
+  // the finish: sculpted Blender pontoon box-truss gantry w/ HOLESHOT FINISH banner (instant procedural fallback while loading!)
   {const f=PATH[wd.finIdx||0], w=f.w+16, b=new Bld(), k=C3('#10181c');
+   const finFb=new T3.Group();
    for(const sd of [-1,1]) for(let q=0;q<8;q++) b.geo(new T3.CylinderGeometry(7,7,8,10),(q+(sd>0?1:0))&1?k:wht,f.x-f.ty*sd*w,4+q*8,f.y+f.tx*sd*w);
-   S.add(new T3.Mesh(b.done(),G.mat));
+   finFb.add(new T3.Mesh(b.done(),G.mat));
    const g=new T3.PlaneGeometry(w*2,18), uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*w*2/18,uv.getY(i));
-   const m=new T3.Mesh(g,G.matChk); m.position.set(f.x,55,f.y); m.rotation.y=-Math.atan2(f.tx,-f.ty); S.add(m);}
+   const m=new T3.Mesh(g,G.matChk); m.position.set(f.x,55,f.y); m.rotation.y=-Math.atan2(f.tx,-f.ty); finFb.add(m);
+   S.add(finFb);
+   const finHost=new T3.Group();
+   finHost.position.set(f.x,0,f.y);
+   finHost.rotation.y=-Math.atan2(f.tx,-f.ty);
+   S.add(finHost);
+   g3PropLoad('models/race/finish-gantry/').then(src=>{
+     if(G.site!==S) return;
+     const cl=src.clone(true);
+     const sy=clamp(w/82,.95,1.55);
+     cl.scale.set(w/50,sy,sy);
+     finHost.add(cl);
+     finFb.visible=false;
+   }).catch(()=>{});}
   g3Scenery(S,P);
   if(typeof g3Extra==='function') g3Extra(S,P);   // the new courses' own scenery (pro3.js), when it is built in
   g3Backdrop(S,P,(bx0+bx1)/2,(by0+by1)/2,Math.hypot(bx1-bx0,by1-by0)/2+(site.banks?1500:4600));

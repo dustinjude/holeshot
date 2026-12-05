@@ -68,6 +68,8 @@ export default async (req: Request, context: Context) => {
   }
 
   const replay30s = Array.isArray(body?.replay30s) ? body.replay30s.slice(-65) : [];
+  const inputs30s = Array.isArray(body?.inputs30s) ? body.inputs30s.slice(-320) : [];
+  const raceCfg = body?.raceCfg && typeof body.raceCfg === "object" ? body.raceCfg : null;
   const id = makeId();
   const createdAt = new Date().toISOString();
 
@@ -80,8 +82,11 @@ export default async (req: Request, context: Context) => {
     screen: body?.screen && typeof body.screen === "object" ? body.screen : null,
     world: body?.world && typeof body.world === "object" ? body.world : null,
     snap: body?.snap && typeof body.snap === "object" ? body.snap : null,
+    raceCfg,
     replayCount: replay30s.length,
     replay30s,
+    inputCount: inputs30s.length,
+    inputs30s,
     thumb,
   };
 
@@ -97,6 +102,7 @@ export default async (req: Request, context: Context) => {
       kind: record.snap?.kind || "unknown",
       where: record.snap?.site || record.snap?.place || "",
       replayCount: replay30s.length,
+      inputCount: inputs30s.length,
     });
     if (list.length > 60) list.length = 60;
     await store.setJSON("index", list);

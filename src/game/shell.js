@@ -382,6 +382,7 @@ function startCountdown(){
   if(gmode==='drag'){startDrag(); return;}
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   if(gmode==='tour'){stage(); saveTour();} else reset();
+  if(typeof pinInputReset==='function') pinInputReset();
   gridO=null;          // the race has its grid, so the next one draws its own
   mode='count'; countT=0; card=0; tileRush=3; calmT=.8;
   // a fresh start: the band's moment, and the first turn buoy (as gridUp finds it), whose leader takes the holeshot
@@ -676,6 +677,7 @@ function dragReset(){
 function startDrag(){
   el.start.hidden=true; el.result.hidden=true; el.pause.hidden=true; paused=false; resAt=0;
   dragReset();
+  if(typeof pinInputReset==='function') pinInputReset();
   const st=2.2+Math.random()*.4, amb=st+1+Math.random()*1.6;
   dg={tt:0,stage:st,amb,green:amb+TREE,lit:0,done:false,shown:false,tapSeen:taps,trimSeen:0,lostSeen:0};
   wd.t=-(dg.green); mode='count'; calmT=.8; keys.gas=false;
@@ -894,6 +896,7 @@ function update(dt){
     }else if(wd.t>=START_LATE){ST.go=ST.late=true; pl.hold=0; flash('Late off the line','bad',900);}
   }
   readInput(dt);
+  if(typeof pinInput==='function'&&(mode==='race'||mode==='count')) pinInput();
   if(cele) celeStep(dt);
   if(gmode==='drag'){if(mode!=='idle') dragUpdate(dt);}
   else{

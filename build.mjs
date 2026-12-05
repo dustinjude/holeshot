@@ -108,7 +108,7 @@ rmSync(PACKS_TMP, {recursive: true, force: true});
 // The offline cache lists core files Plate One ships (skipping on-demand 3D hub cast, trophy, and optional ski-50)
 // and is named from a hash of their contents, so an installed copy picks up a new build by itself.
 const allFiles = walk(STAGE);
-const swFiles = allFiles.filter(f => !f.startsWith('models/people/') && !f.startsWith('models/hub/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
+const swFiles = allFiles.filter(f => !f.startsWith('models/people/') && !f.startsWith('models/hub/') && !f.startsWith('models/race/') && !f.startsWith('models/trophy/') && !f.startsWith('models/ski-50/'));
 const h = createHash('sha256');
 for (const f of swFiles) h.update(f).update(readFileSync(join(STAGE, f)));
 const version = 't-files-' + h.digest('hex').slice(0, 10);
