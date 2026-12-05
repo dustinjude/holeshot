@@ -1,6 +1,19 @@
 import * as THREE from "three";
-import type { CamMode, CharacterWardrobe, MissionState, PlayMode, TalkCamAngle, WeatherMode, WorldSpot } from "./types";
+import type { ActionKind, CamMode, CharacterWardrobe, DailyEvent, MissionState, PlayMode, TalkCamAngle, WeatherMode, WorldSpot } from "./types";
+import { CAST } from "./data/cast";
 import { HERO_OUTFITS, SKIS } from "./data/skis";
+import {
+  DAILY_EVENTS,
+  formatClock,
+  GAME_HOURS_PER_REAL_SEC,
+  getActiveStoryMission,
+  getMateoPartCap,
+  getNextEventStatus,
+  getSponsorStipend,
+  getTodFromHour,
+  recordRaceStandings,
+  STORY_MISSIONS
+} from "./data/campaign";
 import { EngineRenderer } from "./engine/renderer";
 import { MiamiWorld } from "./engine/world";
 import { CharacterSystem } from "./engine/characters";
@@ -56,6 +69,7 @@ class HoleshotV2 {
 
   private clock = 0;
   private lastTs = performance.now();
+  private clockSyncCd = 0;
   private lightningCd = 7;
   private pierRoarCd = 0;
   private floats: FloatBadge[] = [];
@@ -76,14 +90,26 @@ class HoleshotV2 {
     totalDrops: 3,
     escapeTimer: 0,
     spotted: false,
-    waypoint: null
+    waypoint: null,
+    launchRev: 0,
+    holeshotResult: null,
+    apexCallout: "",
+    apexDir: "",
+    splitGapText: "",
+    splitAhead: true,
+    stuntGoal: 0,
+    stuntCount: 0,
+    photoGoal: 3,
+    photoCount: 0,
+    heatNum: 1,
+    totalHeats: 1
   };
 
   constructor() {
     this.engine.scene.add(this.talkKeyLight, this.talkRimLight);
     this.audio.radioOn = this.save.radioOn;
     this.chars.setSavedWardrobes(this.save.wardrobe);
-    this.setWeather(this.save.weather, false);
+    this.applyClockLighting();
 
     // Sync already-collected Stiltsville hidden caches
     for (const c of this.world.stiltCaches) {
@@ -116,14 +142,24 @@ class HoleshotV2 {
       },
       onOpenDialogue: npc => {
         this.chars.focusId = npc.id;
+        this.checkTalkStoryProgress(npc.id);
       },
       onCloseDialogue: () => {
         this.chars.focusId = null;
       },
+      onTalkProgress: (npcId, sparkDelta, action) => {
+        void sparkDelta;
+        void action;
+        this.checkTalkStoryProgress(npcId);
+      },
       onStartRace: (rivalId, stake) => this.startRace(rivalId, stake),
       onStartMidnightRun: stake => this.startMidnightRun(stake),
+      onStartStoryMission: () => this.startStoryMission(),
+      onStartDailyEvent: ev => this.startDailyEvent(ev),
+      onSkipToNextEvent: () => this.skipToNextEvent(),
       onEndMission: () => this.endMission("Event ended"),
       onSelectSki: skiId => this.selectOrBuySki(skiId),
+      onSelectSkiPaint: paintId => this.selectSkiPaint(paintId),
       onUpgradeSki: part => this.upgradeSki(part),
       onRepairHull: free => this.repairHull(!!free),
       onSelectOutfit: outfitId => this.selectOutfit(outfitId),
@@ -165,19 +201,261 @@ class HoleshotV2 {
     const [cloud] = await Promise.all([
       pullCloudSave(this.save),
       this.chars.setPlayerOutfit(outfit.model),
-      this.ski.setSki(this.save.skiId)
+      this.ski.setSki(this.save.skiId, this.save.skiPaint)
     ]);
     this.save = cloud;
     this.chars.setSavedWardrobes(this.save.wardrobe);
-    this.setWeather(this.save.weather, false);
+    this.ski.applySkiPaint(this.save.skiPaint);
+    this.applyClockLighting();
     for (const c of this.world.stiltCaches) {
       if (this.save.cachesFound.includes(c.id)) c.found = true;
     }
 
-    // Priority cast (Camille & Nico) spawns first; other 10 crew stream silently in background!
-    await this.chars.spawnCast(undefined, ["camille", "nico"]);
+    // Priority cast (Rory, Mateo, Camille, Nico) spawns immediately for Ch.1 flow; rest stream in background!
+    await this.chars.spawnCast(undefined, ["rory", "mateo", "camille", "nico"]);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  }
+
+  private applyClockLighting() {
+    const tod = getTodFromHour(this.save.clockHour);
+    this.save.time = tod;
+    this.engine.setClockHour(this.save.clockHour, this.save.weather);
+    this.world.setTimeOfDay(tod, this.save.weather === "squall");
+  }
+
+  // Real-time Miami clock (1 in-game hour ≈ 50 real seconds) + automatic daily event alerts & sponsor stipends
+  private updateMiamiClock(dt: number) {
+    if (this.hud.phoneOpen || this.hud.dialogueNpc || this.hud.podiumOpen) return;
+    this.save.clockHour += dt * GAME_HOURS_PER_REAL_SEC;
+
+    if (this.save.clockHour >= 24) {
+      this.save.clockHour -= 24;
+      this.save.day += 1;
+      this.save.completedEventsToday = [];
+      this.save.alertedEventsToday = [];
+      // Automatic daily Vale/Quinn sponsor stipend on new day
+      const stipend = getSponsorStipend(this.save);
+      if (stipend > 0 && this.save.sponsorDayClaimed < this.save.day) {
+        this.save.cash += stipend;
+        this.save.sponsorDayClaimed = this.save.day;
+        this.pushAlert("vale", "Vale", "#ff6fa3", `Day ${this.save.day} sponsor stipend hit your account: +$${stipend.toLocaleString()}.`);
+        this.audio.sfx("cash");
+      }
+      persistSave(this.save);
+    }
+
+    // Smooth continuous lighting refresh every 0.35s (zero GPU stutter)
+    this.clockSyncCd += dt;
+    if (this.clockSyncCd >= 0.35) {
+      this.clockSyncCd = 0;
+      this.applyClockLighting();
+    }
+
+    // Trigger incoming character text alert banners when a daily event opens (or 45m prior!)
+    const h = this.save.clockHour;
+    for (const ev of DAILY_EVENTS) {
+      if (this.save.completedEventsToday.includes(ev.id)) continue;
+      if (this.save.alertedEventsToday.includes(ev.id)) continue;
+      const minsBefore = (ev.hour - h) * 60;
+      if (minsBefore <= 45 && h < ev.endHour) {
+        this.save.alertedEventsToday.push(ev.id);
+        const hostDef = CAST.find(c => c.id === ev.hostId);
+        const msg = minsBefore > 5
+          ? `${ev.shortTitle} opens in ${Math.round(minsBefore)}m — ${ev.alertText}`
+          : ev.alertText;
+        this.pushAlert(ev.hostId, ev.hostName, hostDef?.color || "#ffd15c", msg, ev.id);
+        persistSave(this.save);
+      }
+    }
+  }
+
+  private pushAlert(fromId: string, fromName: string, color: string, text: string, eventId?: string) {
+    const timeStr = formatClock(this.save.clockHour);
+    this.save.alerts.unshift({
+      id: `${fromId}-${Date.now()}`,
+      fromId,
+      fromName,
+      color,
+      text,
+      timeStr,
+      unread: true,
+      eventId
+    });
+    if (this.save.alerts.length > 12) this.save.alerts = this.save.alerts.slice(0, 12);
+    this.hud.showAlertBanner(fromName, text, color, 5.2);
+    this.audio.sfx("ui");
+  }
+
+  private skipToNextEvent() {
+    const next = getNextEventStatus(this.save.clockHour, this.save.completedEventsToday);
+    if (!next) return;
+    if (next.isLive) {
+      this.startDailyEvent(next.event);
+      return;
+    }
+    const targetH = next.event.hour;
+    if (targetH <= this.save.clockHour) {
+      this.save.day += 1;
+      this.save.completedEventsToday = [];
+      this.save.alertedEventsToday = [];
+    }
+    this.save.clockHour = targetH;
+    // Match weather cleanly to event time of day
+    if (next.event.kind === "run") this.save.weather = "neon_night";
+    else if (targetH >= 16.5 && targetH < 20.0) this.save.weather = "chop";
+    else if (targetH >= 9.0 && targetH < 16.5) this.save.weather = "glass";
+    else this.save.weather = "neon_night";
+
+    this.applyClockLighting();
+    const hostDef = CAST.find(c => c.id === next.event.hostId);
+    if (!this.save.alertedEventsToday.includes(next.event.id)) {
+      this.save.alertedEventsToday.push(next.event.id);
+    }
+    this.pushAlert(next.event.hostId, next.event.hostName, hostDef?.color || "#ffd15c", next.event.alertText, next.event.id);
+    this.hud.showToast(`Skipped to ${formatClock(targetH)} · ${next.event.title} is LIVE!`, 3.0);
+    persistSave(this.save);
+  }
+
+  private startDailyEvent(ev: DailyEvent) {
+    if (ev.hour > this.save.clockHour && ev.hour - this.save.clockHour < 18) {
+      this.save.clockHour = ev.hour;
+      this.applyClockLighting();
+    }
+    if (ev.kind === "race" || ev.kind === "qualifier") {
+      void this.startRace(undefined, ev.stake, {
+        title: ev.title.toUpperCase(),
+        laps: ev.kind === "qualifier" ? 2 : 1,
+        dailyEventId: ev.id
+      });
+    } else if (ev.kind === "sponsor") {
+      this.startPhotoShoot(ev.stake, ev.title.toUpperCase(), undefined, ev.id);
+    } else if (ev.kind === "run") {
+      this.startMidnightRun(ev.stake, undefined, ev.id);
+    } else if (ev.kind === "date") {
+      this.teleport(148, 134, "Sandbar Hangout");
+      this.save.heat = 0;
+      if (!this.save.completedEventsToday.includes(ev.id)) this.save.completedEventsToday.push(ev.id);
+      for (const id of ["sienna", "vale", "dalia", "lux"]) {
+        const r = this.save.rels[id];
+        if (r) { r.bond = Math.min(100, r.bond + 4); r.spark = Math.min(100, r.spark + 4); }
+      }
+      this.hud.showBanner("SANDBAR HANGOUT · +BOND & +SPARK", 2.6);
+      persistSave(this.save);
+    }
+  }
+
+  private getStoryTarget(): { x: number; z: number; label: string; isWater: boolean } | null {
+    const m = getActiveStoryMission(this.save);
+    if (!m) return null;
+    if (m.targetKind === "npc" || m.targetKind === "upgrade_or_patch" || m.targetKind === "romance_clash" || m.targetKind === "max_build") {
+      const npc = this.chars.npcs.find(n => n.id === m.leadNpcId);
+      const x = npc ? npc.x : m.targetPos[0];
+      const z = npc ? npc.z : m.targetPos[1];
+      return { x, z, label: m.title, isWater: false };
+    }
+    return { x: m.targetPos[0], z: m.targetPos[1], label: m.title, isWater: true };
+  }
+
+  private startStoryMission() {
+    const m = getActiveStoryMission(this.save);
+    if (!m) {
+      this.hud.showToast("You're already the Miami Pro Tour World Champion!", 2.6);
+      return;
+    }
+    if (typeof m.clockHint === "number") {
+      this.save.clockHour = m.clockHint;
+    }
+    if (m.weatherHint) {
+      this.save.weather = m.weatherHint;
+    }
+    this.applyClockLighting();
+
+    if (m.targetKind === "npc" || m.targetKind === "upgrade_or_patch" || m.targetKind === "romance_clash" || m.targetKind === "max_build") {
+      const npc = this.chars.npcs.find(n => n.id === m.leadNpcId);
+      const tx = npc ? npc.x : m.targetPos[0];
+      const tz = npc ? npc.z : m.targetPos[1];
+      this.teleport(tx, tz + 2.0, m.title);
+      if (npc) {
+        this.hud.openDialogue(npc, this.save, this.chars);
+      }
+    } else if (m.targetKind === "race" || m.targetKind === "stunt_race") {
+      const rc = m.raceConfig!;
+      const totalHeats = rc.heats || 1;
+      const heatNum = Math.min(totalHeats, this.save.semiHeatWins + 1);
+      void this.startRace(rc.rivalId, rc.stake, {
+        title: m.title.toUpperCase(),
+        laps: rc.laps,
+        storyMissionId: m.id,
+        stuntGoal: rc.stuntGoal || 0,
+        heatNum,
+        totalHeats
+      });
+    } else if (m.targetKind === "photo_shoot") {
+      this.startPhotoShoot(m.rewardCash, m.title.toUpperCase(), m.id);
+    } else if (m.targetKind === "run") {
+      this.startMidnightRun(m.rewardCash, m.id);
+    } else if (m.targetKind === "escape_chopper") {
+      this.startChopperEscape(m.id, m.rewardCash);
+    }
+  }
+
+  private completeStoryMission(missionId: string): string | null {
+    const active = getActiveStoryMission(this.save);
+    if (!active || active.id !== missionId) return null;
+
+    this.save.cash += active.rewardCash;
+    this.save.rep += active.rewardRep;
+    this.save.storyIdx = Math.min(STORY_MISSIONS.length, active.index + 1);
+    // Boost lead character Bond & Trust naturally as story chapters progress
+    const leadRel = this.save.rels[active.leadNpcId];
+    if (leadRel) {
+      leadRel.bond = Math.min(100, leadRel.bond + 8);
+      leadRel.trust = Math.min(100, leadRel.trust + 10);
+    }
+    const next = getActiveStoryMission(this.save);
+    const msg = next
+      ? `MISSION COMPLETE: ${active.title} · Next: ${next.title}`
+      : `🏆 WORLD CHAMPION! You took Camille's Miami Pro Tour Crown!`;
+    this.audio.sfx("cash");
+    this.hud.showBanner(`★ ${active.title.toUpperCase()} COMPLETE!`, 3.2);
+    if (next) {
+      const nextHost = CAST.find(c => c.id === next.leadNpcId);
+      this.pushAlert(
+        next.leadNpcId,
+        nextHost?.name || "Rory",
+        nextHost?.color || "#ffd15c",
+        `Next up (Ch.${next.chapter}): ${next.shortObj}`
+      );
+    }
+    persistSave(this.save);
+    return msg;
+  }
+
+  private checkTalkStoryProgress(npcId: string) {
+    const active = getActiveStoryMission(this.save);
+    if (!active) return;
+    if (active.id === "ch1_rory_brief" && npcId === "rory") {
+      this.completeStoryMission("ch1_rory_brief");
+    } else if (active.id === "ch3_marina_clash" && ["sienna", "vale", "dalia", "lux", "jali", "camille"].includes(npcId)) {
+      this.completeStoryMission("ch3_marina_clash");
+    }
+  }
+
+  private checkBuildStoryProgress() {
+    const active = getActiveStoryMission(this.save);
+    if (!active) return;
+    if (active.id === "ch1_mateo_tune") {
+      const totalUp = this.save.upgrades.engine + this.save.upgrades.pump + this.save.upgrades.hull;
+      if (this.save.hull >= 99 || totalUp >= 1) {
+        this.completeStoryMission("ch1_mateo_tune");
+      }
+    } else if (active.id === "ch4_max_build") {
+      const totalUp = this.save.upgrades.engine + this.save.upgrades.pump + this.save.upgrades.hull;
+      if (totalUp >= 6 || this.save.ownedSkis.length >= 2) {
+        this.completeStoryMission("ch4_max_build");
+      }
     }
   }
 
@@ -216,7 +494,7 @@ class HoleshotV2 {
         this.hud.showToast("Your jet ski hull is already 100% mint!", 2.0);
         return;
       }
-      this.repairHull((this.save.rels["mateo"]?.bond || 0) >= 40);
+      this.repairHull((this.save.rels["mateo"]?.bond || 0) >= 40 || this.save.weather === "squall");
     } else if (spot.id === "campfire") {
       this.save.heat = 0;
       if (this.chars.followId && this.save.rels[this.chars.followId]) {
@@ -233,9 +511,10 @@ class HoleshotV2 {
 
   private setWeather(w: WeatherMode, saveIt: boolean) {
     this.save.weather = w;
-    this.save.time = w === "glass" ? "noon" : w === "chop" ? "sunset" : "night";
-    this.engine.setWeather(w);
-    this.world.setTimeOfDay(this.save.time, w === "squall");
+    if (w === "glass") this.save.clockHour = 13.0;
+    else if (w === "chop") this.save.clockHour = 17.6;
+    else if (w === "neon_night") this.save.clockHour = 22.0;
+    this.applyClockLighting();
     if (saveIt) persistSave(this.save);
   }
 
@@ -313,22 +592,28 @@ class HoleshotV2 {
     this.hud.showToast(`Arrived at ${label}`, 2.2);
   }
 
-  private async startRace(grudgeRivalId?: string, customStake?: number) {
+  private async startRace(
+    grudgeRivalId?: string,
+    customStake?: number,
+    opts?: { title?: string; laps?: number; storyMissionId?: string; dailyEventId?: string; stuntGoal?: number; heatNum?: number; totalHeats?: number }
+  ) {
     this.boardSki();
     this.ski.x = 0;
     this.ski.z = 34;
     this.ski.yaw = 0;
     this.ski.speed = 0;
     this.ski.boostMeter = 1;
-    await this.ski.spawnRaceField(grudgeRivalId);
+    await this.ski.spawnRaceField(grudgeRivalId, this.save);
 
     const g0 = this.world.raceGates[0];
     const stake = customStake || (grudgeRivalId ? 2500 : 3500);
     this.mission = {
       kind: grudgeRivalId ? "grudge" : "race",
-      title: grudgeRivalId ? `GRUDGE VS ${grudgeRivalId.toUpperCase()} · $${stake.toLocaleString()}` : "MIAMI PRO BUOY CIRCUIT",
+      title: opts?.title || (grudgeRivalId ? `GRUDGE VS ${grudgeRivalId.toUpperCase()} · $${stake.toLocaleString()}` : "MIAMI PRO BUOY CIRCUIT"),
+      storyMissionId: opts?.storyMissionId,
+      dailyEventId: opts?.dailyEventId,
       rivalId: grudgeRivalId,
-      laps: grudgeRivalId ? 1 : 2,
+      laps: opts?.laps || (grudgeRivalId ? 1 : 2),
       lap: 1,
       nextGate: 0,
       totalGates: this.world.raceGates.length,
@@ -339,13 +624,110 @@ class HoleshotV2 {
       totalDrops: 0,
       escapeTimer: 0,
       spotted: false,
-      waypoint: [g0.x, g0.z]
+      waypoint: [g0.x, g0.z],
+      launchRev: 0,
+      holeshotResult: null,
+      apexCallout: "",
+      apexDir: "",
+      splitGapText: "",
+      splitAhead: true,
+      stuntGoal: opts?.stuntGoal || 0,
+      stuntCount: 0,
+      photoGoal: 3,
+      photoCount: 0,
+      heatNum: opts?.heatNum || 1,
+      totalHeats: opts?.totalHeats || 1
     };
-    this.hud.showBanner(this.mission.title, 1.5);
+    this.hud.showBanner(this.mission.title, 1.6);
     this.audio.sfx("beep");
   }
 
-  private startMidnightRun(customStake?: number) {
+  private startPhotoShoot(stake: number, title: string, storyMissionId?: string, dailyEventId?: string) {
+    this.boardSki();
+    this.ski.x = 34;
+    this.ski.z = 84;
+    this.ski.yaw = 0.72;
+    this.ski.speed = 10;
+    for (const pp of this.world.photoPasses) pp.cd = 0;
+    const p0 = this.world.photoPasses[0];
+    this.mission = {
+      kind: "photo_shoot",
+      title,
+      storyMissionId,
+      dailyEventId,
+      laps: 1,
+      lap: 1,
+      nextGate: 0,
+      totalGates: 0,
+      countdown: 0,
+      elapsed: 0,
+      stake,
+      dropIdx: 0,
+      totalDrops: 0,
+      escapeTimer: 0,
+      spotted: false,
+      waypoint: p0 ? [p0.x, p0.z] : [82, 138],
+      launchRev: 0,
+      holeshotResult: null,
+      apexCallout: "",
+      apexDir: "",
+      splitGapText: "",
+      splitAhead: true,
+      stuntGoal: 0,
+      stuntCount: 0,
+      photoGoal: this.world.photoPasses.length,
+      photoCount: 0,
+      heatNum: 1,
+      totalHeats: 1
+    };
+    this.hud.showBanner("STAR ISLAND SHOOT · HIT 3 PINK RINGS!", 2.4);
+    this.audio.sfx("go");
+  }
+
+  private startChopperEscape(storyMissionId: string, stake: number) {
+    this.save.weather = "neon_night";
+    this.save.clockHour = 23.0;
+    this.applyClockLighting();
+    this.boardSki();
+    this.ski.x = -36;
+    this.ski.z = 115;
+    this.ski.yaw = -1.1;
+    this.ski.speed = 16;
+    this.save.heat = 3.4;
+    this.mission = {
+      kind: "escape",
+      title: "STILTSVILLE CHOPPER SWEEP",
+      storyMissionId,
+      laps: 1,
+      lap: 1,
+      nextGate: 0,
+      totalGates: 0,
+      countdown: 0,
+      elapsed: 0,
+      stake,
+      dropIdx: 0,
+      totalDrops: 0,
+      escapeTimer: 10,
+      spotted: true,
+      waypoint: [this.world.stiltsvilleCenter.x, this.world.stiltsvilleCenter.y],
+      launchRev: 0,
+      holeshotResult: null,
+      apexCallout: "",
+      apexDir: "",
+      splitGapText: "",
+      splitAhead: true,
+      stuntGoal: 0,
+      stuntCount: 0,
+      photoGoal: 0,
+      photoCount: 0,
+      heatNum: 1,
+      totalHeats: 1
+    };
+    this.hud.showBanner("3★ CHOPPER SWEEP · HEAD FOR STILTSVILLE!", 2.6);
+    this.audio.sfx("alert");
+  }
+
+  private startMidnightRun(customStake?: number, storyMissionId?: string, dailyEventId?: string) {
     this.setWeather("neon_night", true);
     this.boardSki();
     this.ski.x = 0;
@@ -357,6 +739,8 @@ class HoleshotV2 {
     this.mission = {
       kind: "run",
       title: "BOYD'S MIDNIGHT BAY RUN",
+      storyMissionId,
+      dailyEventId,
       laps: 1,
       lap: 1,
       nextGate: 0,
@@ -368,7 +752,19 @@ class HoleshotV2 {
       totalDrops: this.world.dropPoints.length,
       escapeTimer: 12,
       spotted: false,
-      waypoint: [d0.x, d0.z]
+      waypoint: [d0.x, d0.z],
+      launchRev: 0,
+      holeshotResult: null,
+      apexCallout: "",
+      apexDir: "",
+      splitGapText: "",
+      splitAhead: true,
+      stuntGoal: 0,
+      stuntCount: 0,
+      photoGoal: 0,
+      photoCount: 0,
+      heatNum: 1,
+      totalHeats: 1
     };
     this.save.heat = Math.max(this.save.heat, 3);
     this.hud.showBanner("MIDNIGHT RUN · DODGE CHOPPER & PATROL", 2.4);
@@ -381,6 +777,8 @@ class HoleshotV2 {
     this.mission.kind = "none";
     this.mission.waypoint = null;
     this.mission.spotted = false;
+    this.mission.apexCallout = "";
+    this.mission.splitGapText = "";
     if (msg) this.hud.showToast(msg, 2.8);
   }
 
@@ -399,14 +797,28 @@ class HoleshotV2 {
       this.hud.showToast(`Bought ${def.name}!`, 2.6);
     }
     this.save.skiId = def.id;
-    this.ski.setSki(def.id);
+    void this.ski.setSki(def.id, this.save.skiPaint);
+    this.checkBuildStoryProgress();
     persistSave(this.save);
+  }
+
+  private selectSkiPaint(paintId: string) {
+    this.save.skiPaint = paintId;
+    this.ski.applySkiPaint(paintId);
+    persistSave(this.save);
+    this.hud.showToast(`Hull livery updated!`, 1.8);
   }
 
   private upgradeSki(part: "engine" | "pump" | "hull") {
     const lv = this.save.upgrades[part];
     if (lv >= 5) return;
-    const cost = 2000 + lv * 1500;
+    const cap = getMateoPartCap(this.save);
+    if (lv >= cap.maxStage) {
+      this.audio.sfx("alert");
+      this.hud.showToast(`Locked by Mateo! ${cap.nextHint}`, 3.0);
+      return;
+    }
+    const cost = 1400 + lv * 1200;
     if (this.save.cash < cost) {
       this.audio.sfx("alert");
       this.hud.showToast(`Need $${cost.toLocaleString()} for stage ${lv + 1}`, 2.4);
@@ -414,8 +826,15 @@ class HoleshotV2 {
     }
     this.save.cash -= cost;
     this.save.upgrades[part] = lv + 1;
+    // Tuning with Mateo builds his Trust automatically!
+    const mRel = this.save.rels["mateo"];
+    if (mRel) {
+      mRel.trust = Math.min(100, mRel.trust + 7);
+      mRel.bond = Math.min(100, mRel.bond + 5);
+    }
     this.audio.sfx("cash");
-    this.hud.showToast(`Upgraded ${part.toUpperCase()} to LV ${lv + 1}!`, 2.4);
+    this.hud.showToast(`Upgraded ${part.toUpperCase()} to LV ${lv + 1}! (+7 Mateo Trust)`, 2.5);
+    this.checkBuildStoryProgress();
     persistSave(this.save);
   }
 
@@ -429,8 +848,14 @@ class HoleshotV2 {
     }
     this.save.cash -= cost;
     this.save.hull = 100;
+    const mRel = this.save.rels["mateo"];
+    if (mRel) {
+      mRel.trust = Math.min(100, mRel.trust + 6);
+      mRel.bond = Math.min(100, mRel.bond + 4);
+    }
     this.audio.sfx("cash");
     this.hud.showToast(free ? "Mateo patched your hull on the house (100%)!" : `Hull patched to 100% (-$${cost})`, 2.4);
+    this.checkBuildStoryProgress();
     persistSave(this.save);
   }
 
@@ -459,15 +884,44 @@ class HoleshotV2 {
             this.hud.showBanner(String(cur), 0.9);
             this.audio.sfx("beep");
           } else {
-            this.hud.showBanner("GO!!", 1.0);
-            this.audio.sfx("go");
+            const hs = this.ski.fireHoleshotLaunch(m);
+            this.hud.showBanner(
+              hs === "perfect" ? "⚡ PERFECT HOLESHOT! GO!!" : hs === "good" ? "GOOD LAUNCH! GO!!" : "GO!!",
+              1.35
+            );
+            this.audio.sfx(hs === "perfect" ? "boost" : "go");
           }
         }
         return;
       }
+
       m.elapsed += dt;
       const g = this.world.raceGates[m.nextGate];
-      if (Math.hypot(this.ski.x - g.x, this.ski.z - g.z) < g.rad) {
+      const distToGate = Math.hypot(this.ski.x - g.x, this.ski.z - g.z);
+
+      // Impossible-to-miss Turn Apex Callout within 78m of every gate!
+      if (distToGate < 78) {
+        if (g.turnDir === "start") {
+          m.apexCallout = m.lap >= m.laps && m.nextGate === 0 ? "🏁 FINISH ARCH" : "🏁 START / FINISH";
+          m.apexDir = "finish";
+        } else if (g.turnDir === "left") {
+          m.apexCallout = g.turnSharp ? "◀ SHARP LEFT" : "◀ WIDE LEFT";
+          m.apexDir = "left";
+        } else {
+          m.apexCallout = g.turnSharp ? "▶ SHARP RIGHT" : "▶ WIDE RIGHT";
+          m.apexDir = "right";
+        }
+      } else {
+        m.apexCallout = "";
+        m.apexDir = "";
+      }
+
+      // Live Rival Split Gap (-0.4s CAMILLE / +0.7s NICO)
+      const split = this.ski.getRaceSplitGap(this.world, m);
+      m.splitGapText = split.text;
+      m.splitAhead = split.ahead;
+
+      if (distToGate < g.rad) {
         m.nextGate++;
         this.audio.sfx("ui");
         if (m.nextGate >= this.world.raceGates.length) {
@@ -476,19 +930,71 @@ class HoleshotV2 {
           if (m.lap > m.laps) {
             const rank = this.ski.getRaceRank(this.world, m);
             const won = rank === 1;
-            const payout = won ? m.stake : rank === 2 ? Math.round(m.stake * 0.5) : rank === 3 ? Math.round(m.stake * 0.25) : 300;
+            const payout = won ? m.stake : rank === 2 ? Math.round(m.stake * 0.5) : rank === 3 ? Math.round(m.stake * 0.25) : 350;
             this.save.cash += payout;
             this.save.rep += won ? 85 : 35;
+
             if (m.kind === "grudge") {
               if (won) this.save.grudgeWins++;
               else this.save.grudgeLosses++;
+              if (m.rivalId && this.save.rels[m.rivalId]) {
+                this.save.rels[m.rivalId].grudge = Math.min(100, this.save.rels[m.rivalId].grudge + (won ? 10 : 4));
+              }
             } else if (won) {
               this.save.wins++;
             }
+
+            // Update 8-Rider Pro Tour Championship Standings after every official heat!
+            const finishIds = this.ski.getFinishOrderIds(this.world, m);
+            const ptsEarned = recordRaceStandings(this.save, rank, finishIds);
+            if (m.dailyEventId && !this.save.completedEventsToday.includes(m.dailyEventId)) {
+              this.save.completedEventsToday.push(m.dailyEventId);
+            }
+
+            // Story mission completion checks
+            let storyAdvanced: string | undefined;
+            let heatInfo: string | undefined;
+            if (m.storyMissionId === "ch1_nico_qualifier" && won) {
+              storyAdvanced = this.completeStoryMission("ch1_nico_qualifier") || undefined;
+            } else if (m.storyMissionId === "ch2_squall_heat" && rank <= 3) {
+              storyAdvanced = this.completeStoryMission("ch2_squall_heat") || undefined;
+            } else if (m.storyMissionId === "ch3_sienna_invitational" && won && m.stuntCount >= m.stuntGoal) {
+              storyAdvanced = this.completeStoryMission("ch3_sienna_invitational") || undefined;
+            } else if (m.storyMissionId === "ch4_grand_prix_semi") {
+              if (won) {
+                this.save.semiHeatWins = Math.min(2, this.save.semiHeatWins + 1);
+                heatInfo = `SEMIFINAL HEATS WON: ${this.save.semiHeatWins}/2`;
+                if (this.save.semiHeatWins >= 2) {
+                  storyAdvanced = this.completeStoryMission("ch4_grand_prix_semi") || undefined;
+                }
+              } else {
+                heatInfo = `SEMIFINAL HEATS WON: ${this.save.semiHeatWins}/2 (Win 2 heats to advance)`;
+              }
+            } else if (m.storyMissionId === "ch4_world_finals" && won) {
+              storyAdvanced = this.completeStoryMission("ch4_world_finals") || undefined;
+            }
+
             persistSave(this.save);
             this.audio.sfx("cash");
-            this.hud.showBanner(won ? `1ST PLACE · +$${payout.toLocaleString()}` : `FINISHED #${rank} · +$${payout.toLocaleString()}`, 3.4);
+            const summaryTitle = m.title;
+            const totalRacers = this.ski.aiRacers.length + 1;
+            const hs = m.holeshotResult;
+            const bestSplit = m.splitGapText;
             this.endMission("");
+            this.hud.showPodium(
+              {
+                title: summaryTitle,
+                rank,
+                totalRacers,
+                payout,
+                pointsEarned: ptsEarned,
+                holeshot: hs,
+                bestSplit,
+                storyAdvanced,
+                heatInfo
+              },
+              this.save
+            );
             return;
           } else {
             this.hud.showBanner(`FINAL LAP!`, 1.4);
@@ -496,6 +1002,42 @@ class HoleshotV2 {
         }
         const ng = this.world.raceGates[m.nextGate];
         m.waypoint = [ng.x, ng.z];
+      }
+    } else if (m.kind === "photo_shoot") {
+      const nextPass = this.world.photoPasses.find(p => p.cd <= 0);
+      if (nextPass) m.waypoint = [nextPass.x, nextPass.z];
+      if (m.photoCount >= m.photoGoal) {
+        this.save.cash += m.stake;
+        this.save.rep += 90;
+        if (m.dailyEventId && !this.save.completedEventsToday.includes(m.dailyEventId)) {
+          this.save.completedEventsToday.push(m.dailyEventId);
+        }
+        if (m.storyMissionId === "ch2_vale_shoot") {
+          this.completeStoryMission("ch2_vale_shoot");
+        } else {
+          this.hud.showBanner(`SPONSOR SHOOT COMPLETE · +$${m.stake.toLocaleString()}`, 3.0);
+        }
+        persistSave(this.save);
+        this.audio.sfx("cash");
+        this.endMission("");
+      }
+    } else if (m.kind === "escape") {
+      if (m.spotted) {
+        m.escapeTimer = 10;
+      } else {
+        m.escapeTimer = Math.max(0, m.escapeTimer - dt);
+        if (m.escapeTimer <= 0) {
+          this.save.heat = 0;
+          if (m.storyMissionId === "ch3_stiltsville_escape") {
+            this.completeStoryMission("ch3_stiltsville_escape");
+          } else {
+            this.save.cash += m.stake;
+            this.hud.showBanner(`CHOPPER LOST · +$${m.stake.toLocaleString()}`, 3.0);
+          }
+          persistSave(this.save);
+          this.audio.sfx("cash");
+          this.endMission("");
+        }
       }
     } else if (m.kind === "run") {
       if (m.dropIdx < m.totalDrops) {
@@ -530,9 +1072,16 @@ class HoleshotV2 {
           this.save.rep += 110;
           this.save.runsDone++;
           this.save.heat = 0;
+          if (m.dailyEventId && !this.save.completedEventsToday.includes(m.dailyEventId)) {
+            this.save.completedEventsToday.push(m.dailyEventId);
+          }
+          if (m.storyMissionId === "ch2_boyd_favor") {
+            this.completeStoryMission("ch2_boyd_favor");
+          } else {
+            this.hud.showBanner(`RUN COMPLETE · +$${m.stake.toLocaleString()}`, 3.2);
+          }
           persistSave(this.save);
           this.audio.sfx("cash");
-          this.hud.showBanner(`RUN COMPLETE · +$${m.stake.toLocaleString()}`, 3.2);
           this.endMission("");
         }
       }
@@ -548,6 +1097,7 @@ class HoleshotV2 {
     this.clock += dt;
 
     this.hud.tickTimers(dt);
+    this.updateMiamiClock(dt);
 
     const inp = this.hud.input;
     const pl = this.chars.player;
@@ -557,7 +1107,7 @@ class HoleshotV2 {
     // 1. Update On-Foot Player or On-Ski Player
     if (this.mode === "foot") {
       const mag = Math.hypot(inp.moveX, inp.moveY);
-      if (mag > 0.08 && !this.chars.focusId && !this.hud.phoneOpen) {
+      if (mag > 0.08 && !this.chars.focusId && !this.hud.phoneOpen && !this.hud.podiumOpen) {
         plMoving = true;
         plRunning = inp.sprint || mag > 0.86;
         const spd = plRunning ? 6.0 : 3.5;
@@ -598,6 +1148,9 @@ class HoleshotV2 {
         this.save.cash += reward;
         this.save.rep += 25 * combo;
         this.save.stuntsDone++;
+        if (this.mission.stuntGoal > 0) {
+          this.mission.stuntCount++;
+        }
         persistSave(this.save);
         const mult = combo > 1 ? ` ×${combo}` : "";
         this.hud.showBanner(`${trickName}${mult} (${airSec.toFixed(1)}s) · +$${reward.toLocaleString()}`, 2.2);
@@ -606,7 +1159,7 @@ class HoleshotV2 {
       () => this.audio.sfx("splash")
     );
     this.ski.updateAiRacers(dt, this.clock, this.world, this.mission);
-    const chaseHot = this.mission.kind === "run" || this.save.heat >= 1.5;
+    const chaseHot = this.mission.kind === "run" || this.mission.kind === "escape" || this.save.heat >= 1.5;
     this.mission.spotted = this.ski.updatePatrols(dt, this.clock, chaseHot, this.save.heat, this.mode === "ski", this.world);
     this.updateMissions(dt);
 
@@ -624,13 +1177,18 @@ class HoleshotV2 {
         }
       }
       for (const pp of this.world.photoPasses) {
-        if (pp.cd <= 0 && Math.hypot(this.ski.x - pp.x, this.ski.z - pp.z) < 10.5) {
+        if (pp.cd <= 0 && Math.hypot(this.ski.x - pp.x, this.ski.z - pp.z) < 12.0) {
           pp.cd = 45;
           this.save.cash += 500;
           this.save.rep += 25;
+          if (this.mission.kind === "photo_shoot") {
+            this.mission.photoCount++;
+            this.hud.showBanner(`PHOTO PASS ${this.mission.photoCount}/${this.mission.photoGoal} · +$500`, 2.0);
+          } else {
+            this.hud.showBanner(`SPONSOR PHOTO PASS · +$500`, 2.0);
+          }
           persistSave(this.save);
           this.audio.sfx("cash");
-          this.hud.showBanner(`SPONSOR PHOTO PASS · +$500`, 2.0);
         }
       }
     }
@@ -646,7 +1204,7 @@ class HoleshotV2 {
       }
     }
 
-    // 3. Update Living 3D Crew (GTA + Sims Autonomy) & World Environment
+    // 3. Update Living 3D Crew (GTA + Sims Autonomy), 3D Gold Story Beacon & World Environment
     if (this.pierRoarCd > 0) this.pierRoarCd -= dt;
     if (this.mode === "ski" && this.ski.boostActive && this.ski.z < 36 && this.pierRoarCd <= 0) {
       this.pierRoarCd = 12;
@@ -664,11 +1222,22 @@ class HoleshotV2 {
       this.save.hull
     );
 
+    const storyTarget = this.getStoryTarget();
+    const showStoryBeacon = !!storyTarget && this.mission.kind === "none";
+    this.world.setStoryBeacon(
+      storyTarget?.x ?? 0,
+      storyTarget?.z ?? 0,
+      showStoryBeacon,
+      storyTarget?.isWater ?? false
+    );
+
     this.world.update(
       dt,
       this.clock,
       this.mission.nextGate,
-      this.mission.kind === "race" || this.mission.kind === "grudge"
+      this.mission.kind === "race" || this.mission.kind === "grudge",
+      this.ski.x,
+      this.ski.z
     );
     this.engine.update(this.clock, activeX, activeZ, dt);
 
@@ -779,7 +1348,7 @@ class HoleshotV2 {
     this.engine.render();
 
     // 7. Render 2D World Overlay (3D Nameplates, Sims Activity Icons, Speech Bubbles, Floating Badges, Rain/Droplets)
-    this.render2DOverlay(dt);
+    this.render2DOverlay(dt, storyTarget);
 
     // 8. Sync Portrait GTA HUD & Mini-Map
     const nearSlip = Math.hypot(pl.x - this.ski.x, pl.z - this.ski.z) < 9.5 || (Math.abs(pl.x) < 4.5 && pl.z > 7.5);
@@ -821,7 +1390,8 @@ class HoleshotV2 {
       this.world,
       this.camYaw,
       this.gpsTarget,
-      nearSpot
+      nearSpot,
+      storyTarget
     );
   };
 
@@ -834,7 +1404,7 @@ class HoleshotV2 {
     return [(this.projV.x * 0.5 + 0.5) * window.innerWidth, (-this.projV.y * 0.5 + 0.5) * window.innerHeight];
   }
 
-  private render2DOverlay(dt: number) {
+  private render2DOverlay(dt: number, storyTarget: { x: number; z: number; label: string; isWater: boolean } | null) {
     const W = window.innerWidth, H = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (this.fxCanvas.width !== Math.round(W * dpr) || this.fxCanvas.height !== Math.round(H * dpr)) {
@@ -982,7 +1552,7 @@ class HoleshotV2 {
       }
     }
 
-    // 3D On-Screen Projected Waypoint Diamond (Race Gates, Drops, or Custom GPS Pin)
+    // 3D On-Screen Projected Waypoint Diamond (Race Gates, Drops, Custom GPS, OR Active Gold Story Mission!)
     const wp = this.mission.waypoint
       ? {
           x: this.mission.waypoint[0],
@@ -990,23 +1560,29 @@ class HoleshotV2 {
           label:
             this.mission.kind === "race" || this.mission.kind === "grudge"
               ? `GATE ${this.mission.nextGate + 1}`
-              : this.mission.dropIdx < this.mission.totalDrops
-                ? `DROP ${this.mission.dropIdx + 1}`
-                : "MARINA",
+              : this.mission.kind === "photo_shoot"
+                ? `PHOTO ${this.mission.photoCount + 1}`
+                : this.mission.kind === "escape"
+                  ? "STILTSVILLE"
+                  : this.mission.dropIdx < this.mission.totalDrops
+                    ? `DROP ${this.mission.dropIdx + 1}`
+                    : "MARINA",
           col: "#ffd15c"
         }
       : this.gpsTarget
         ? { x: this.gpsTarget.x, z: this.gpsTarget.z, label: this.gpsTarget.label.toUpperCase(), col: "#35e2f5" }
-        : null;
+        : storyTarget
+          ? { x: storyTarget.x, z: storyTarget.z, label: `★ ${storyTarget.label.toUpperCase()}`, col: "#ffd15c" }
+          : null;
 
     if (wp && !this.hud.phoneOpen && !this.chars.focusId) {
       const ax = this.mode === "ski" ? this.ski.x : this.chars.player.x;
       const az = this.mode === "ski" ? this.ski.z : this.chars.player.z;
       const dist = Math.round(Math.hypot(wp.x - ax, wp.z - az));
-      const p = this.project(wp.x, 5.2, wp.z);
+      const p = this.project(wp.x, this.mission.kind === "race" || this.mission.kind === "grudge" ? 13.5 : 3.8, wp.z);
       if (p) {
         const x = Math.max(44, Math.min(W - 44, p[0]));
-        const y = Math.max(96, Math.min(H - 180, p[1]));
+        const y = Math.max(104, Math.min(H - 180, p[1]));
         ctx.save();
         ctx.translate(x, y);
         ctx.fillStyle = wp.col;

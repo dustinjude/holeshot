@@ -94,6 +94,93 @@ export interface WorldSpot {
   rad: number;
 }
 
+export interface TourStanding {
+  id: string;
+  name: string;
+  number: string;
+  points: number;
+  wins: number;
+  podiums: number;
+  h2hW: number; // Player wins vs this rider
+  h2hL: number; // Player losses vs this rider
+  isPlayer?: boolean;
+}
+
+export type StoryTargetKind =
+  | "npc"
+  | "upgrade_or_patch"
+  | "race"
+  | "photo_shoot"
+  | "run"
+  | "stunt_race"
+  | "romance_clash"
+  | "escape_chopper"
+  | "max_build";
+
+export interface StoryMission {
+  id: string;
+  index: number; // 0..11
+  chapter: 1 | 2 | 3 | 4;
+  chapterTitle: string;
+  title: string;
+  shortObj: string;
+  brief: string;
+  leadNpcId: string;
+  targetKind: StoryTargetKind;
+  targetPos: [number, number];
+  rewardCash: number;
+  rewardRep: number;
+  weatherHint?: WeatherMode;
+  clockHint?: number;
+  raceConfig?: {
+    laps: number;
+    rivalId?: string;
+    stake: number;
+    heats?: number;
+    squall?: boolean;
+    neon?: boolean;
+    stuntGoal?: number;
+  };
+}
+
+export interface DailyEvent {
+  id: string;
+  title: string;
+  shortTitle: string;
+  hour: number; // 0..24 start hour
+  endHour: number;
+  kind: "race" | "sponsor" | "qualifier" | "date" | "run";
+  hostId: string;
+  hostName: string;
+  alertText: string;
+  location: [number, number];
+  rewardText: string;
+  stake: number;
+}
+
+export interface TextAlert {
+  id: string;
+  fromId: string;
+  fromName: string;
+  color: string;
+  text: string;
+  timeStr: string;
+  unread: boolean;
+  eventId?: string;
+}
+
+export interface PodiumSummary {
+  title: string;
+  rank: number;
+  totalRacers: number;
+  payout: number;
+  pointsEarned: number;
+  holeshot: "perfect" | "good" | "bog" | null;
+  bestSplit: string;
+  storyAdvanced?: string;
+  heatInfo?: string;
+}
+
 export interface SaveState {
   cash: number;
   rep: number;
@@ -103,6 +190,7 @@ export interface SaveState {
   weather: WeatherMode;
   controlMode: "onehand" | "pedals";
   skiId: string;
+  skiPaint: string; // custom hull livery hex ("default" or hex)
   ownedSkis: string[];
   outfitId: string;
   upgrades: { engine: number; pump: number; hull: number };
@@ -117,11 +205,23 @@ export interface SaveState {
   deals: ActiveDeal[];
   wardrobe: Record<string, CharacterWardrobe>;
   rels: Record<string, RelState>;
+  // Career & Live Miami Clock fields
+  day: number;
+  clockHour: number; // 0..24 continuous real-time clock (1 hr ≈ 50s)
+  storyIdx: number; // 0..12 (12 = World Champ complete!)
+  semiHeatWins: number; // tracks 2-heat Miami Grand Prix semifinal
+  standings: TourStanding[];
+  completedEventsToday: string[];
+  alertedEventsToday: string[];
+  alerts: TextAlert[];
+  sponsorDayClaimed: number;
 }
 
 export interface MissionState {
-  kind: "none" | "race" | "grudge" | "run";
+  kind: "none" | "race" | "grudge" | "run" | "photo_shoot" | "escape";
   title: string;
+  storyMissionId?: string;
+  dailyEventId?: string;
   rivalId?: string;
   laps: number;
   lap: number;
@@ -135,6 +235,20 @@ export interface MissionState {
   escapeTimer: number;
   spotted: boolean;
   waypoint: [number, number] | null;
+  // Racing readability & Holeshot launch telemetry
+  launchRev: number; // 0..1 rev during 3-2-1 countdown
+  holeshotResult: "perfect" | "good" | "bog" | null;
+  apexCallout: string;
+  apexDir: "left" | "right" | "finish" | "";
+  splitGapText: string;
+  splitAhead: boolean;
+  // Multi-objective story counters
+  stuntGoal: number;
+  stuntCount: number;
+  photoGoal: number;
+  photoCount: number;
+  heatNum: number;
+  totalHeats: number;
 }
 
 export interface InputState {

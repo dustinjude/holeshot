@@ -1,6 +1,19 @@
-import type { ActionKind, ActiveDeal, CamMode, CharacterWardrobe, InputState, MissionState, PlayMode, SaveState, TalkCamAngle, TimeOfDay, WeatherMode, WorldSpot } from "../types";
+import type { ActionKind, ActiveDeal, CamMode, CharacterWardrobe, DailyEvent, InputState, MissionState, PlayMode, PodiumSummary, SaveState, TalkCamAngle, WeatherMode, WorldSpot } from "../types";
 import { CAST } from "../data/cast";
 import { HERO_OUTFITS, SKIS } from "../data/skis";
+import {
+  formatClock,
+  getActiveStoryMission,
+  getDailySchedule,
+  getDayLabel,
+  getMateoPartCap,
+  getNextEventStatus,
+  getPlayerTourRank,
+  getSponsorStipend,
+  SKI_PAINTS,
+  sortStandings,
+  STORY_MISSIONS
+} from "../data/campaign";
 import type { CharacterActor, CharacterSystem } from "../engine/characters";
 import type { JetSkiSystem } from "../engine/jetski";
 import type { MiamiWorld } from "../engine/world";
@@ -15,10 +28,15 @@ export interface HudCallbacks {
   onCycleTalkCam: () => TalkCamAngle;
   onOpenDialogue: (npc: CharacterActor) => void;
   onCloseDialogue: () => void;
+  onTalkProgress: (npcId: string, sparkDelta: number, action: ActionKind) => void;
   onStartRace: (grudgeRivalId?: string, stake?: number) => void;
   onStartMidnightRun: (stake?: number) => void;
+  onStartStoryMission: () => void;
+  onStartDailyEvent: (ev: DailyEvent) => void;
+  onSkipToNextEvent: () => void;
   onEndMission: () => void;
   onSelectSki: (skiId: string) => void;
+  onSelectSkiPaint: (paintId: string) => void;
   onUpgradeSki: (part: "engine" | "pump" | "hull") => void;
   onRepairHull: (free?: boolean) => void;
   onSelectOutfit: (outfitId: string) => void;
@@ -36,6 +54,26 @@ export interface HudCallbacks {
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
+function drawStar(ctx: CanvasRenderingContext2D, cx: number, cy: number, outerR: number, innerR: number, fill: string, stroke?: string) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+}
+
 export class GtaHud {
   public readonly input: InputState = {
     moveX: 0,
@@ -46,13 +84,16 @@ export class GtaHud {
     boost: false
   };
   public phoneOpen = false;
+  public podiumOpen = false;
   public dialogueNpc: CharacterActor | null = null;
 
   private readonly cb: HudCallbacks;
-  private phoneTab: "map" | "missions" | "contacts" | "style" | "garage" | "vibe" = "missions";
-  private styleCharId = "camille";
+  private phoneTab: "today" | "map" | "crew" | "ski" = "today";
+  private styleCharId: string | null = null;
   private toastTimer = 0;
   private bannerTimer = 0;
+  private alertTimer = 0;
+  private phoneTickCd = 0;
   private dlgBusy = false;
   private deferredInstall: { prompt: () => Promise<void> } | null = null;
   private pendingDeal: ActiveDeal | null = null;
@@ -89,6 +130,35 @@ export class GtaHud {
     this.bannerTimer = sec;
   }
 
+  public showAlertBanner(fromName: string, text: string, color = "#ffd15c", sec = 5.2) {
+    const el = $<HTMLDivElement>("alert-banner");
+    $<HTMLDivElement>("alert-dot").style.background = color;
+    $<HTMLElement>("alert-from").textContent = `${fromName.toUpperCase()} · TEXT ALERT`;
+    $<HTMLElement>("alert-text").textContent = text;
+    el.hidden = false;
+    this.alertTimer = sec;
+  }
+
+  public showPodium(summary: PodiumSummary, save: SaveState) {
+    this.podiumOpen = true;
+    const ord = summary.rank === 1 ? "1ST PLACE" : summary.rank === 2 ? "2ND PLACE" : summary.rank === 3 ? "3RD PLACE" : `${summary.rank}TH PLACE`;
+    $<HTMLDivElement>("pod-kicker").textContent = summary.heatInfo ? `${summary.title} · ${summary.heatInfo}` : summary.title;
+    $<HTMLDivElement>("pod-rank").textContent = ord;
+    const hsTag = summary.holeshot === "perfect" ? " · ⚡ PERFECT HOLESHOT" : summary.holeshot === "good" ? " · GOOD LAUNCH" : "";
+    $<HTMLDivElement>("pod-meta").textContent = `+$${summary.payout.toLocaleString()} · +${summary.pointsEarned} TOUR PTS${hsTag}`;
+    const stEl = $<HTMLDivElement>("pod-story");
+    if (summary.storyAdvanced) {
+      stEl.hidden = false;
+      stEl.textContent = `★ ${summary.storyAdvanced}`;
+    } else {
+      stEl.hidden = true;
+    }
+    const wrap = $<HTMLDivElement>("pod-standings");
+    wrap.innerHTML = "";
+    wrap.appendChild(this.buildStandingsTable(save));
+    $<HTMLDivElement>("podium-modal").hidden = false;
+  }
+
   public tickTimers(dt: number) {
     if (this.toastTimer > 0) {
       this.toastTimer -= dt;
@@ -98,13 +168,25 @@ export class GtaHud {
       this.bannerTimer -= dt;
       if (this.bannerTimer <= 0) $<HTMLDivElement>("banner").hidden = true;
     }
+    if (this.alertTimer > 0) {
+      this.alertTimer -= dt;
+      if (this.alertTimer <= 0) $<HTMLDivElement>("alert-banner").hidden = true;
+    }
+    // Live-tick Today countdowns once per second while Phone is open
+    if (this.phoneOpen && this.phoneTab === "today") {
+      this.phoneTickCd += dt;
+      if (this.phoneTickCd >= 1.2) {
+        this.phoneTickCd = 0;
+        this.renderPhoneBody();
+      }
+    }
     this.syncKeyboardInput();
   }
 
   private syncKeyboardInput() {
     if (this.stickTouchId !== null || this.ridePadActive) return;
     const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
-    if (typing || this.dialogueNpc || this.phoneOpen) {
+    if (typing || this.dialogueNpc || this.phoneOpen || this.podiumOpen) {
       this.input.moveX = 0;
       this.input.moveY = 0;
       this.input.sprint = false;
@@ -154,6 +236,15 @@ export class GtaHud {
       this.cb.onSfx("ui");
       this.togglePhone(true);
     });
+    $<HTMLButtonElement>("btn-skip-quick").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.cb.onSkipToNextEvent();
+    });
+    $<HTMLButtonElement>("pod-close").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.podiumOpen = false;
+      $<HTMLDivElement>("podium-modal").hidden = true;
+    });
     $<HTMLButtonElement>("radar-wrap").addEventListener("click", () => {
       this.cb.onSfx("ui");
       this.phoneTab = "map";
@@ -186,13 +277,14 @@ export class GtaHud {
       this.deferredInstall = e as unknown as { prompt: () => Promise<void> };
     });
 
-    // Phone Tabs
+    // 4-Tab Phone Bar (Today, Map, Crew, Ski)
     $<HTMLDivElement>("phone-tabs").addEventListener("click", e => {
       const btn = (e.target as HTMLElement).closest("button");
       if (!btn) return;
       const tab = btn.dataset.tab as typeof this.phoneTab;
       if (!tab) return;
       this.phoneTab = tab;
+      this.styleCharId = null;
       this.cb.onSfx("ui");
       this.updatePhoneTabActive();
       this.onRefreshPhone?.();
@@ -405,7 +497,8 @@ export class GtaHud {
     world: MiamiWorld,
     camYaw: number,
     gps: { x: number; z: number; label: string } | null,
-    nearSpot: WorldSpot | null = null
+    nearSpot: WorldSpot | null = null,
+    storyTarget: { x: number; z: number; label: string } | null = null
   ) {
     this.currentSave = save;
     this.currentChars = chars;
@@ -415,15 +508,31 @@ export class GtaHud {
     this.currentMode = mode;
 
     const weatherLabel: Record<WeatherMode, string> = {
-      glass: "GLASS SUN",
-      chop: "GOLDEN CHOP",
-      squall: "TROPICAL SQUALL",
-      neon_night: "NEON NIGHT"
+      glass: "GLASS",
+      chop: "CHOP",
+      squall: "SQUALL",
+      neon_night: "NEON"
     };
+    const activeStory = getActiveStoryMission(save);
+    const nextEv = getNextEventStatus(save.clockHour, save.completedEventsToday);
+    const tourRank = getPlayerTourRank(save);
+
     $<HTMLDivElement>("hud-zone").textContent = zone;
+    $<HTMLSpanElement>("hud-rank").textContent = `#${tourRank} PRO`;
     $<HTMLDivElement>("hud-cash").textContent = `$${Math.round(save.cash).toLocaleString()}`;
-    $<HTMLSpanElement>("hud-rep").textContent = `REP ${Math.round(save.rep)}`;
+    $<HTMLDivElement>("hud-clock").textContent = `${getDayLabel(save.day)} · ${formatClock(save.clockHour)}`;
+    $<HTMLSpanElement>("hud-next-ev").textContent = nextEv
+      ? nextEv.isLive
+        ? `${nextEv.event.shortTitle.toUpperCase()} LIVE`
+        : `${nextEv.event.shortTitle.toUpperCase()} ${nextEv.countdownLabel}`
+      : "OPEN BAY";
     $<HTMLSpanElement>("hud-time").textContent = weatherLabel[save.weather] || save.time.toUpperCase();
+
+    // Unread Text Alert Badge on Phone FAB
+    const unreadCnt = save.alerts.filter(a => a.unread).length;
+    const badgeEl = $<HTMLSpanElement>("phone-badge");
+    badgeEl.hidden = unreadCnt === 0;
+    if (unreadCnt > 0) badgeEl.textContent = String(Math.min(9, unreadCnt));
 
     // GTA Wanted Stars
     const starsEl = $<HTMLDivElement>("hud-stars");
@@ -431,24 +540,84 @@ export class GtaHud {
     starsEl.classList.toggle("hot", mission.spotted || save.heat >= 2);
     starsEl.innerHTML = sCount > 0 ? `<span class="s-on">${"★".repeat(sCount)}</span>${"☆".repeat(5 - sCount)}` : "";
 
-    // Mission Objective Pill & Race HUD (Top 25% read-only; EXIT EVENT lives in bottom 40%!)
+    // Always-On Golden Story Mission Card (hidden only during active race/grudge/run/escape/photo_shoot)
+    const storyCard = $<HTMLDivElement>("hud-story");
+    const inRace = mission.kind === "race" || mission.kind === "grudge";
+    const inEvent = mission.kind !== "none";
+    if (inRace) {
+      $<HTMLDivElement>("alert-banner").hidden = true;
+      $<HTMLDivElement>("toast").hidden = true;
+    }
+    if (!inEvent) {
+      storyCard.hidden = false;
+      if (activeStory) {
+        $<HTMLDivElement>("hud-story-ch").textContent = `★ CH.${activeStory.chapter} · MISSION ${activeStory.index + 1}/12`;
+        $<HTMLDivElement>("hud-story-title").textContent = activeStory.title;
+        $<HTMLDivElement>("hud-story-sub").textContent = activeStory.shortObj;
+      } else {
+        $<HTMLDivElement>("hud-story-ch").textContent = "★ WORLD CHAMPION";
+        $<HTMLDivElement>("hud-story-title").textContent = "Miami Pro Tour Crown Secured";
+        $<HTMLDivElement>("hud-story-sub").textContent = "Defend your #1 ranking in daily events & grudge races";
+      }
+    } else {
+      storyCard.hidden = true;
+    }
+
+    // Mission Objective Pill & Race HUD (Top 25% read-only; EXIT EVENT + 1-Tap Skip live in bottom 40%!)
     const objEl = $<HTMLDivElement>("hud-obj");
     const raceHud = $<HTMLDivElement>("race-hud");
-    $<HTMLButtonElement>("rh-quit").hidden = mission.kind === "none" || !!this.dialogueNpc || this.phoneOpen;
-    $<HTMLButtonElement>("btn-gps-clear").hidden = !gps || mission.kind !== "none" || !!this.dialogueNpc || this.phoneOpen;
-    if (mission.kind === "race" || mission.kind === "grudge") {
-      objEl.hidden = true;
+    const apexEl = $<HTMLDivElement>("apex-cue");
+    const hsBox = $<HTMLDivElement>("holeshot-box");
+    $<HTMLButtonElement>("rh-quit").hidden = !inEvent || !!this.dialogueNpc || this.phoneOpen;
+    $<HTMLButtonElement>("btn-skip-quick").hidden = inEvent || !!this.dialogueNpc || this.phoneOpen;
+    $<HTMLButtonElement>("btn-gps-clear").hidden = !gps || inEvent || !!this.dialogueNpc || this.phoneOpen;
+
+    if (inRace) {
+      objEl.hidden = mission.stuntGoal <= 0;
+      if (mission.stuntGoal > 0) {
+        objEl.textContent = `STUNT + SPRINT · Land Big Air stunts ${mission.stuntCount}/${mission.stuntGoal} & finish 1st`;
+      }
       raceHud.hidden = false;
       const rank = ski.getRaceRank(world, mission);
       const ord = rank === 1 ? "1ST" : rank === 2 ? "2ND" : rank === 3 ? "3RD" : `${rank}TH`;
       $<HTMLDivElement>("rh-pos").innerHTML = `${ord}<span>/${ski.aiRacers.length + 1}</span>`;
-      $<HTMLDivElement>("rh-lap").textContent = `LAP ${Math.min(mission.lap, mission.laps)} / ${mission.laps}`;
+      const heatPrefix = mission.totalHeats > 1 ? `H${mission.heatNum}/${mission.totalHeats} · ` : "";
+      $<HTMLDivElement>("rh-lap").textContent = `${heatPrefix}LAP ${Math.min(mission.lap, mission.laps)} / ${mission.laps}`;
       const sec = mission.elapsed;
       const m = Math.floor(sec / 60);
       const rem = (sec % 60).toFixed(1).padStart(4, "0");
       $<HTMLDivElement>("rh-time").textContent = `${m}:${rem}`;
+
+      // Live Rival Split Gap
+      const splitEl = $<HTMLDivElement>("rh-split");
+      if (mission.countdown <= 0 && mission.splitGapText) {
+        splitEl.hidden = false;
+        splitEl.textContent = mission.splitGapText;
+        splitEl.classList.toggle("ahead", mission.splitAhead);
+      } else {
+        splitEl.hidden = true;
+      }
+
+      // 3-2-1 Holeshot Launch Rev Gauge
+      if (mission.countdown > 0) {
+        hsBox.hidden = false;
+        $<HTMLDivElement>("hs-fill").style.width = `${Math.round(mission.launchRev * 100)}%`;
+      } else {
+        hsBox.hidden = true;
+      }
+
+      // Turn Apex Callout Banner (within 70m of turn arch!)
+      if (mission.countdown <= 0 && mission.apexCallout) {
+        apexEl.hidden = false;
+        apexEl.textContent = mission.apexCallout;
+        apexEl.className = `apex-cue ${mission.apexDir}`;
+      } else {
+        apexEl.hidden = true;
+      }
     } else if (mission.kind === "run") {
       raceHud.hidden = true;
+      apexEl.hidden = true;
+      hsBox.hidden = true;
       objEl.hidden = false;
       if (mission.dropIdx < mission.totalDrops) {
         objEl.textContent = `MIDNIGHT RUN · Collect drop ${mission.dropIdx + 1}/${mission.totalDrops} ($${mission.stake.toLocaleString()})`;
@@ -457,8 +626,24 @@ export class GtaHud {
       } else {
         objEl.textContent = `RETURN TO BAYFRONT MARINA · Bank $${mission.stake.toLocaleString()}`;
       }
+    } else if (mission.kind === "photo_shoot") {
+      raceHud.hidden = true;
+      apexEl.hidden = true;
+      hsBox.hidden = true;
+      objEl.hidden = false;
+      objEl.textContent = `STAR ISLAND SHOOT · Clear Pink Photo Passes (${mission.photoCount}/${mission.photoGoal})`;
+    } else if (mission.kind === "escape") {
+      raceHud.hidden = true;
+      apexEl.hidden = true;
+      hsBox.hidden = true;
+      objEl.hidden = false;
+      objEl.textContent = mission.spotted
+        ? `3★ CHOPPER SWEEP · Race into Stiltsville wooden pilings to break lock!`
+        : `STILTSVILLE COVER · Hold cover & shake chopper (${Math.ceil(mission.escapeTimer)}s)`;
     } else {
       raceHud.hidden = true;
+      apexEl.hidden = true;
+      hsBox.hidden = true;
       objEl.hidden = true;
     }
 
@@ -517,11 +702,11 @@ export class GtaHud {
       if (!airEl.hidden) airEl.textContent = `AIR ${ski.airTime.toFixed(1)}s`;
 
       const dockBtn = $<HTMLButtonElement>("btn-dock");
-      dockBtn.hidden = !canDockHere || mission.kind === "race" || mission.kind === "grudge";
+      dockBtn.hidden = !canDockHere || inRace;
       if (canDockHere) $<HTMLElement>("btn-dock-sub").textContent = canDockHere;
     }
 
-    // Determine active GPS target (Mission Waypoint > Custom GPS > Helpful Free-Roam Guide)
+    // Determine active GPS target (Active Event Waypoint > Custom GPS > Active Gold Story Mission)
     const px = onSki ? ski.x : chars.player.x;
     const pz = onSki ? ski.z : chars.player.z;
     const fx = onSki ? Math.sin(ski.yaw) : -Math.sin(camYaw);
@@ -531,23 +716,24 @@ export class GtaHud {
 
     let activeNav: { x: number; z: number; label: string; isMission: boolean } | null = null;
     if (mission.waypoint) {
-      const lbl =
-        mission.kind === "race" || mission.kind === "grudge"
-          ? `GATE ${mission.nextGate + 1}/${mission.totalGates}`
-          : mission.dropIdx < mission.totalDrops
-            ? `DROP ${mission.dropIdx + 1}/${mission.totalDrops}`
-            : "MARINA DOCK";
+      const lbl = inRace
+        ? `GATE ${mission.nextGate + 1}/${mission.totalGates}`
+        : mission.kind === "photo_shoot"
+          ? `PHOTO ${mission.photoCount + 1}/${mission.photoGoal}`
+          : mission.kind === "escape"
+            ? "STILTSVILLE REEF"
+            : mission.dropIdx < mission.totalDrops
+              ? `DROP ${mission.dropIdx + 1}/${mission.totalDrops}`
+              : "MARINA DOCK";
       activeNav = { x: mission.waypoint[0], z: mission.waypoint[1], label: lbl, isMission: true };
     } else if (gps) {
       activeNav = { x: gps.x, z: gps.z, label: gps.label.toUpperCase(), isMission: false };
-    } else if (onSki && Math.hypot(px, pz - 14.5) > 55) {
-      activeNav = { x: 0, z: 14.5, label: "MARINA DOCK", isMission: false };
-    } else if (!onSki && !nearSlip && Math.hypot(px - ski.x, pz - ski.z) > 10) {
-      activeNav = { x: ski.x, z: ski.z, label: "YOUR SKI", isMission: false };
+    } else if (storyTarget) {
+      activeNav = { x: storyTarget.x, z: storyTarget.z, label: `★ ${storyTarget.label.toUpperCase()}`, isMission: true };
     }
 
-    const navPill = $<HTMLButtonElement>("nav-pill");
-    if (activeNav && !this.dialogueNpc && !this.phoneOpen) {
+    const navPill = $<HTMLDivElement>("nav-pill");
+    if (activeNav && !this.dialogueNpc && !this.phoneOpen && !inRace) {
       const dx = activeNav.x - px;
       const dz = activeNav.z - pz;
       const dist = Math.round(Math.hypot(dx, dz));
@@ -563,8 +749,8 @@ export class GtaHud {
       navPill.hidden = true;
     }
 
-    // Rotating Circular GTA Mini-Map Radar (true forward-up, non-mirrored!)
-    this.drawRadar(px, pz, fx, fz, rx, rz, onSki, chars, ski, world, activeNav);
+    // Rotating Circular GTA Mini-Map Radar (true forward-up + Gold Story Star + Live Event pins!)
+    this.drawRadar(px, pz, fx, fz, rx, rz, onSki, chars, ski, world, activeNav, storyTarget, save);
   }
 
   private drawRadar(
@@ -578,7 +764,9 @@ export class GtaHud {
     chars: CharacterSystem,
     ski: JetSkiSystem,
     world: MiamiWorld,
-    activeNav: { x: number; z: number; label: string; isMission: boolean } | null
+    activeNav: { x: number; z: number; label: string; isMission: boolean } | null,
+    storyTarget: { x: number; z: number; label: string } | null,
+    save: SaveState
   ) {
     const ctx = this.radarCtx;
     const W = this.radarCanvas.width, H = this.radarCanvas.height;
@@ -702,8 +890,32 @@ export class GtaHud {
       ctx.fill();
     }
 
-    // Active GPS / Mission Waypoint Beacon (clamped to radar edge if far!)
-    if (activeNav) {
+    // Live Daily Event cyan diamond pins
+    for (const st of getDailySchedule(save.clockHour, save.completedEventsToday)) {
+      if (!st.isLive) continue;
+      const [ex, ez] = toR(st.event.location[0], st.event.location[1]);
+      let vx = ex - cx, vz = ez - cy;
+      const d = Math.hypot(vx, vz);
+      const maxD = cx - 16;
+      if (d > maxD) { vx = (vx / d) * maxD; vz = (vz / d) * maxD; }
+      ctx.fillStyle = "#35e2f5";
+      ctx.beginPath();
+      ctx.arc(cx + vx, cy + vz, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Always-On GOLD STAR (★) for Active Main Story Mission (clamped to radar rim if far!)
+    if (storyTarget) {
+      const [rawX, rawZ] = toR(storyTarget.x, storyTarget.z);
+      let vx = rawX - cx, vz = rawZ - cy;
+      const d = Math.hypot(vx, vz);
+      const maxD = cx - 15;
+      if (d > maxD) { vx = (vx / d) * maxD; vz = (vz / d) * maxD; }
+      drawStar(ctx, cx + vx, cy + vz, 11.5, 5.2, "#ffd15c", "#07101c");
+    }
+
+    // Active Race / Custom Waypoint Ring
+    if (activeNav && (!storyTarget || activeNav.x !== storyTarget.x || activeNav.z !== storyTarget.z)) {
       const [rawX, rawZ] = toR(activeNav.x, activeNav.z);
       let vx = rawX - cx, vz = rawZ - cy;
       const d = Math.hypot(vx, vz);
@@ -891,25 +1103,55 @@ export class GtaHud {
       actEl.appendChild(b);
     };
 
-    if (def.racer) {
-      addBtn("⚡ Grudge Race ($2,500)", "hot", () => {
+    // Story mission direct CTA when speaking with the active chapter lead!
+    const activeStory = getActiveStoryMission(save);
+    if (activeStory && activeStory.leadNpcId === def.id) {
+      addBtn(`★ ${activeStory.title}`, "hot", () => {
         this.closeDialogue();
-        this.cb.onStartRace(def.id, 2500);
+        this.cb.onStartStoryMission();
       });
     }
-    if (def.underworld) {
+
+    if (def.racer) {
+      const grudgeStake = 1500 + Math.round((rel.grudge || 0) * 35);
+      addBtn(`⚡ Grudge Race ($${grudgeStake.toLocaleString()})`, "hot", () => {
+        this.closeDialogue();
+        this.cb.onStartRace(def.id, grudgeStake);
+      });
+    }
+    if (def.id === "boyd") {
       addBtn("🚤 Midnight Bay Run ($4,500)", "hot", () => {
         this.closeDialogue();
         this.cb.onStartMidnightRun(4500);
       });
     }
-    if (def.id === "mateo" && save.hull < 100) {
-      const free = rel.bond >= 40;
-      const cost = free ? 0 : Math.max(120, Math.round((100 - save.hull) * 12));
-      addBtn(free ? "🔧 Free Hull Patch" : `🔧 Patch Hull ($${cost})`, "go", () => {
-        this.cb.onRepairHull(free);
-        this.renderDialogue(badges);
+    if (def.id === "mateo") {
+      if (save.hull < 100) {
+        const free = rel.bond >= 40 || save.weather === "squall";
+        const cost = free ? 0 : Math.max(120, Math.round((100 - save.hull) * 12));
+        addBtn(free ? "🔧 Free Storm/Bay Patch" : `🔧 Patch Hull ($${cost})`, "go", () => {
+          this.cb.onRepairHull(free);
+          this.renderDialogue(badges);
+        });
+      }
+      addBtn("🔧 Open Ski Upgrades", "go", () => {
+        this.closeDialogue();
+        this.phoneTab = "ski";
+        this.togglePhone(true);
       });
+    }
+    if ((def.id === "vale" || def.id === "quinn") && save.sponsorDayClaimed < save.day) {
+      const stipend = getSponsorStipend(save);
+      if (stipend > 0) {
+        addBtn(`💰 Claim Day ${save.day} Stipend ($${stipend})`, "go", () => {
+          save.cash += stipend;
+          save.sponsorDayClaimed = save.day;
+          this.cb.onSaveChanged();
+          this.cb.onSfx("cash");
+          this.showToast(`Sponsor stipend banked: +$${stipend.toLocaleString()}!`, 2.6);
+          this.renderDialogue(badges);
+        });
+      }
     }
     if (def.rom) {
       addBtn("♥ Flirt", "rom", () => this.submitLiveDialogue("You look dangerously good under these marina lights tonight."));
@@ -925,7 +1167,7 @@ export class GtaHud {
     addBtn("🎨 Style Outfit", "rom", () => {
       this.styleCharId = def.id;
       this.closeDialogue();
-      this.phoneTab = "style";
+      this.phoneTab = "crew";
       this.togglePhone(true);
     });
 
@@ -964,7 +1206,7 @@ export class GtaHud {
     rel.hist.push({ r: "me", t: playerText }, { r: "them", t: reply.say });
     if (rel.hist.length > 14) rel.hist = rel.hist.slice(-14);
 
-    // Wire typed ActionKind directly into executable world consequences!
+    // Wire typed ActionKind directly into executable world consequences (strictly speech-synced!)
     const act: ActionKind = reply.action;
     if (act !== "none") {
       const deal: ActiveDeal = {
@@ -990,6 +1232,7 @@ export class GtaHud {
     npc.sayTxt = reply.say.slice(0, 96);
     npc.sayT = 4.6;
 
+    this.cb.onTalkProgress(def.id, reply.spark, act);
     this.cb.onSaveChanged();
     this.renderDialogue(badges);
     speakLine(def, reply.say, save.ttsOn);
@@ -1000,6 +1243,10 @@ export class GtaHud {
     const sheet = $<HTMLDivElement>("phone");
     sheet.hidden = !open;
     if (open) {
+      if (this.currentSave) {
+        for (const a of this.currentSave.alerts) a.unread = false;
+        this.cb.onSaveChanged();
+      }
       this.updatePhoneTabActive();
       this.renderPhoneBody();
       this.onRefreshPhone = () => this.renderPhoneBody();
@@ -1012,6 +1259,39 @@ export class GtaHud {
     });
   }
 
+  private buildStandingsTable(save: SaveState): HTMLElement {
+    const tbl = document.createElement("table");
+    tbl.className = "standings-tbl";
+    tbl.innerHTML = `<thead><tr><th>#</th><th>RIDER</th><th>PTS</th><th>W/P</th><th>H2H</th></tr></thead>`;
+    const tb = document.createElement("tbody");
+    const rows = sortStandings(save.standings);
+    rows.forEach((r, idx) => {
+      const tr = document.createElement("tr");
+      if (r.isPlayer || r.id === "player") tr.className = "me";
+      const h2h = r.isPlayer || r.id === "player" ? "—" : `${r.h2hW}-${r.h2hL}`;
+      tr.innerHTML = `<td>${idx + 1}</td><td>${r.name} ${r.number}</td><td><b>${r.points}</b></td><td>${r.wins}/${r.podiums}</td><td>${h2h}</td>`;
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    return tbl;
+  }
+
+  private crewPerkLabel(id: string, save: SaveState): string {
+    const rel = save.rels[id];
+    if (id === "rory") return "Tour License · Mission Briefs";
+    if (id === "mateo") {
+      const cap = getMateoPartCap(save);
+      return `Bay 7 Parts LV 1–${cap.maxStage}${rel?.bond >= 40 ? " · Free Storm Patch" : ""}`;
+    }
+    if (id === "nico" || id === "camille") return `Pro Rival · Grudge ${Math.round(rel?.grudge || 0)} (Raises Stakes & Pace)`;
+    if (id === "vale" || id === "quinn") return `Sponsor Stipend · $${getSponsorStipend(save)}/day`;
+    if (id === "boyd") return "Midnight Runs · Fast Cash vs 3★ Heat";
+    if (id === "sienna" || id === "dalia" || id === "lux" || id === "jali") {
+      return rel?.claim ? "♥ Exclusive Romance · Jealousy Active" : "♥ Romance Arc · Sandbar Events";
+    }
+    return "Stiltsville & Sandbar Offshore Guide";
+  }
+
   private renderPhoneBody() {
     const body = $<HTMLDivElement>("phone-body");
     const save = this.currentSave;
@@ -1019,45 +1299,92 @@ export class GtaHud {
     if (!save || !chars) return;
     body.innerHTML = "";
 
-    const clockMap: Record<TimeOfDay, string> = { dawn: "6:18 AM", noon: "1:45 PM", sunset: "7:24 PM", night: "11:40 PM" };
-    $<HTMLSpanElement>("ph-clock").textContent = clockMap[save.time];
+    $<HTMLSpanElement>("ph-clock").textContent = `${getDayLabel(save.day)} · ${formatClock(save.clockHour)}`;
 
-    if (this.phoneTab === "map") {
-      this.addPhoneSection(body, "BISCAYNE BAY GPS MAP");
-      const wrap = document.createElement("div");
-      wrap.className = "map-card";
-      const cv = document.createElement("canvas");
-      cv.className = "map-canvas";
-      cv.width = 640;
-      cv.height = 440;
-      wrap.appendChild(cv);
-      body.appendChild(wrap);
-      this.drawFullMap(cv);
+    // ── TAB 1: TODAY (Active Gold Story Mission, Live Event Countdowns, 1-Tap Skip, Pro Tour Standings) ──
+    if (this.phoneTab === "today") {
+      const activeStory = getActiveStoryMission(save);
+      this.addPhoneSection(body, activeStory ? `CHAPTER ${activeStory.chapter}: ${activeStory.chapterTitle.toUpperCase()}` : "PRO TOUR CHAMPIONSHIP");
 
-      const landmarks: { label: string; sub: string; x: number; z: number }[] = [
-        { label: "Bayfront Marina", sub: "Pier, Bar, Stage, Bay 7 & Your Ski Slip", x: 0, z: 14.5 },
-        { label: "Sandbar Party Island", sub: "Walkable turquoise shoal · Hang with Hap", x: 148, z: 128 },
-        { label: "Stiltsville Reef Houses", sub: "Shallow slalom pilings · Patrol-free + 3 Caches", x: -155, z: 165 },
-        { label: "Cape Florida & Yacht Row", sub: "Lighthouse beam, rideable V-wakes & Photo Passes", x: 175, z: 255 },
-        { label: "Venetian Causeway Bridge", sub: "Cut under pylons to break Coast Chopper & Patrol", x: 0, z: 225 }
-      ];
-      this.addPhoneSection(body, "SET GPS WAYPOINT");
-      for (const lm of landmarks) {
-        const isPinned = this.currentGps?.label === lm.label;
+      const storyBox = document.createElement("div");
+      storyBox.className = "story-card-ph";
+      if (activeStory) {
+        storyBox.innerHTML = `
+          <div class="story-card-top">
+            <span>★ MISSION ${activeStory.index + 1} / ${STORY_MISSIONS.length}</span>
+            <span>+$${activeStory.rewardCash.toLocaleString()} · +${activeStory.rewardRep} REP</span>
+          </div>
+          <b>${activeStory.title}</b>
+          <p>${activeStory.brief}</p>
+        `;
+        const actRow = document.createElement("div");
+        actRow.className = "story-card-actions";
+        const goBtn = document.createElement("button");
+        goBtn.type = "button";
+        goBtn.className = "ph-btn-full";
+        goBtn.textContent = "★ START / GO TO OBJECTIVE";
+        goBtn.onclick = () => {
+          this.cb.onSfx("ui");
+          this.togglePhone(false);
+          this.cb.onStartStoryMission();
+        };
+        actRow.appendChild(goBtn);
+        storyBox.appendChild(actRow);
+      } else {
+        storyBox.innerHTML = `
+          <div class="story-card-top"><span>★ 12 / 12 COMPLETE</span><span>WORLD CHAMPION</span></div>
+          <b>Miami Pro Tour Champion</b>
+          <p>You defeated Camille under the Neon Harbor lights. Keep defending your #1 Tour Rank in daily events & grudge races!</p>
+        `;
+      }
+      body.appendChild(storyBox);
+
+      // 1-Tap Skip to Next Event + Live Daily Schedule Countdowns
+      const nextEv = getNextEventStatus(save.clockHour, save.completedEventsToday);
+      this.addPhoneSection(body, `TODAY'S MIAMI SCHEDULE · ${formatClock(save.clockHour)}`);
+
+      const skipBtn = document.createElement("button");
+      skipBtn.type = "button";
+      skipBtn.className = "ph-btn-skip";
+      skipBtn.textContent = nextEv.isLive
+        ? `⚡ JOIN LIVE: ${nextEv.event.shortTitle.toUpperCase()} NOW`
+        : `⏭ SKIP TO NEXT EVENT · ${nextEv.event.shortTitle.toUpperCase()} (${nextEv.countdownLabel})`;
+      skipBtn.onclick = () => {
+        this.cb.onSfx("ui");
+        if (nextEv.isLive) {
+          this.togglePhone(false);
+          this.cb.onStartDailyEvent(nextEv.event);
+        } else {
+          this.cb.onSkipToNextEvent();
+          this.renderPhoneBody();
+        }
+      };
+      body.appendChild(skipBtn);
+
+      for (const st of getDailySchedule(save.clockHour, save.completedEventsToday)) {
+        const ev = st.event;
+        const label = `${formatClock(ev.hour)} · ${ev.title}`;
+        const sub = `${ev.rewardText} · Hosted by ${ev.hostName} · ${st.countdownLabel}`;
         this.addPhoneCard(
           body,
           "",
-          lm.label,
-          lm.sub,
-          isPinned ? "CLEAR" : "PIN GPS",
-          isPinned ? "ph-go on" : "ph-go",
+          label,
+          sub,
+          st.done ? "DONE" : st.isLive ? "JOIN" : st.countdownLabel,
+          st.done ? "ph-go" : st.isLive ? "ph-go hot" : "ph-go on",
           () => {
-            this.cb.onSetGps(isPinned ? null : { x: lm.x, z: lm.z, label: lm.label });
+            if (st.done) return;
             this.togglePhone(false);
+            this.cb.onStartDailyEvent(ev);
           }
         );
       }
-    } else if (this.phoneTab === "missions") {
+
+      // Live 8-Rider Pro Tour Championship Standings
+      this.addPhoneSection(body, `PRO TOUR STANDINGS (RANK #${getPlayerTourRank(save)} OF 8)`);
+      body.appendChild(this.buildStandingsTable(save));
+
+      // Negotiated AI Deals
       if (save.deals.length) {
         this.addPhoneSection(body, `NEGOTIATED DEALS (${save.deals.length})`);
         for (const dl of save.deals) {
@@ -1076,26 +1403,139 @@ export class GtaHud {
           });
         }
       }
-      this.addPhoneSection(body, "OPEN-WATER EVENTS");
-      this.addPhoneCard(body, "", "Pro Buoy Circuit (2 Laps)", "6 GLB racers · Win $3,500 + 80 Rep", "RACE", "ph-go", () => {
-        this.togglePhone(false);
-        this.cb.onStartRace();
+
+      // Compact Quick Controls, Weather & Audio Strip
+      this.addPhoneSection(body, "QUICK SETTINGS & WEATHER");
+      const wGrid = document.createElement("div");
+      wGrid.className = "ph-grid";
+      const weathers: { id: WeatherMode; label: string }[] = [
+        { id: "glass", label: "☀️ Glass" },
+        { id: "chop", label: "🌇 Chop" },
+        { id: "squall", label: "⛈️ Squall" },
+        { id: "neon_night", label: "🌃 Neon" }
+      ];
+      for (const wm of weathers) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `ph-tile ${save.weather === wm.id ? "on" : ""}`;
+        b.textContent = wm.label;
+        b.onclick = () => {
+          this.cb.onSetWeather(wm.id);
+          this.renderPhoneBody();
+        };
+        wGrid.appendChild(b);
+      }
+      body.appendChild(wGrid);
+
+      const utilGrid = document.createElement("div");
+      utilGrid.className = "ph-grid";
+      const addUtil = (txt: string, on: boolean, fn: () => void) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `ph-tile ${on ? "on" : ""}`;
+        b.textContent = txt;
+        b.onclick = () => { this.cb.onSfx("ui"); fn(); this.renderPhoneBody(); };
+        utilGrid.appendChild(b);
+      };
+      addUtil(save.controlMode === "onehand" ? "🎮 1-Hand Pad" : "🎮 2-Thumb Pedals", true, () => {
+        save.controlMode = save.controlMode === "onehand" ? "pedals" : "onehand";
+        this.cb.onSaveChanged();
       });
-      this.addPhoneCard(body, "", "Boyd's Midnight Bay Run", "3 offshore drops · Dodge Patrol & Chopper · $4,500", "RUN", "ph-go hot", () => {
-        this.togglePhone(false);
-        this.cb.onStartMidnightRun(4500);
+      addUtil(save.radioOn ? "📻 Radio ON" : "📻 Radio OFF", save.radioOn, () => this.cb.onToggleRadio());
+      addUtil(save.ttsOn ? "🔊 Voice ON" : "🔇 Voice OFF", save.ttsOn, () => {
+        save.ttsOn = !save.ttsOn;
+        this.cb.onSaveChanged();
       });
-      this.addPhoneSection(body, "FAST TRAVEL");
-      this.addPhoneCard(body, "", "Bayfront Marina & Launch Slip", "Your docked ski, bar, stage & Bay 7", "GO", "ph-go", () => {
-        this.togglePhone(false);
-        this.cb.onTeleportTo(0, 6.2, "Bayfront Marina");
+      addUtil(`☁️ Sync: ${cloudStatus.toUpperCase()}`, cloudStatus === "synced", () => {
+        this.cb.onSaveChanged();
+        this.showToast("Cloud career synced!", 1.8);
       });
-      this.addPhoneCard(body, "", "Sandbar Party Island", "Offshore turquoise shoal · Hang with Hap", "GO", "ph-go", () => {
-        this.togglePhone(false);
-        this.cb.onTeleportTo(148, 134, "Sandbar Island");
-      });
-    } else if (this.phoneTab === "contacts") {
-      this.addPhoneSection(body, `MIAMI CREW (${CAST.length} REAL 3D RIGS)`);
+      body.appendChild(utilGrid);
+
+    // ── TAB 2: MAP (Bay GPS + Gold Story Pin + Live Event Pins + Fast Travel) ──
+    } else if (this.phoneTab === "map") {
+      this.addPhoneSection(body, "BISCAYNE BAY GPS · ★ GOLD STORY + LIVE EVENTS");
+      const wrap = document.createElement("div");
+      wrap.className = "map-card";
+      const cv = document.createElement("canvas");
+      cv.className = "map-canvas";
+      cv.width = 640;
+      cv.height = 440;
+      wrap.appendChild(cv);
+      body.appendChild(wrap);
+      this.drawFullMap(cv);
+
+      const activeStory = getActiveStoryMission(save);
+      if (activeStory) {
+        this.addPhoneCard(
+          body,
+          "",
+          `★ ${activeStory.title}`,
+          activeStory.shortObj,
+          "GO NOW",
+          "ph-go hot",
+          () => {
+            this.togglePhone(false);
+            this.cb.onStartStoryMission();
+          }
+        );
+      }
+
+      const landmarks: { label: string; sub: string; x: number; z: number; fastTravel?: boolean }[] = [
+        { label: "Bayfront Marina & Pit Row", sub: "Rory, Mateo Bay 7, Vice Bar & Your Ski Slip", x: 0, z: 6.2, fastTravel: true },
+        { label: "Sandbar Party Island", sub: "Walkable turquoise shoal · Hang with Hap & Bonfire", x: 148, z: 134, fastTravel: true },
+        { label: "Stiltsville Reef Houses", sub: "Shallow slalom pilings · Patrol-free + 3 Caches", x: -155, z: 165 },
+        { label: "Star Island Yacht Row & Light", sub: "Cruising V-wakes & Pink Sponsor Photo Passes", x: 82, z: 138 },
+        { label: "Venetian Causeway Bridge", sub: "Cut under pylons to break Coast Chopper & Patrol", x: 0, z: 225 }
+      ];
+      this.addPhoneSection(body, "GPS WAYPOINTS & FAST TRAVEL");
+      for (const lm of landmarks) {
+        const isPinned = this.currentGps?.label === lm.label;
+        this.addPhoneCard(
+          body,
+          "",
+          lm.label,
+          lm.sub,
+          lm.fastTravel ? "TRAVEL" : isPinned ? "CLEAR" : "PIN GPS",
+          lm.fastTravel ? "ph-go" : isPinned ? "ph-go on" : "ph-go",
+          () => {
+            this.togglePhone(false);
+            if (lm.fastTravel) this.cb.onTeleportTo(lm.x, lm.z, lm.label);
+            else this.cb.onSetGps(isPinned ? null : { x: lm.x, z: lm.z, label: lm.label });
+          }
+        );
+      }
+
+    // ── TAB 3: CREW (Relationships, Rivalries, Text Alerts & Inline Style Studio) ──
+    } else if (this.phoneTab === "crew") {
+      if (this.styleCharId) {
+        this.renderInlineStyleStudio(body, save, chars);
+        return;
+      }
+
+      if (save.alerts.length) {
+        this.addPhoneSection(body, `RECENT TEXT ALERTS (${save.alerts.length})`);
+        for (const al of save.alerts.slice(0, 3)) {
+          this.addPhoneCard(
+            body,
+            chars.portraits.get(al.fromId) || "",
+            `${al.fromName} · ${al.timeStr}`,
+            al.text,
+            "MEET",
+            "ph-go",
+            () => {
+              this.togglePhone(false);
+              const npc = chars.npcs.find(n => n.id === al.fromId);
+              const def = CAST.find(c => c.id === al.fromId);
+              const tx = npc ? npc.x : def?.home[0] || 0;
+              const tz = npc ? npc.z : def?.home[1] || 0;
+              this.cb.onTeleportTo(tx, tz + 2.1, al.fromName);
+            }
+          );
+        }
+      }
+
+      this.addPhoneSection(body, `MIAMI CREW · BONDS, RIVALRIES & PERKS (${CAST.length})`);
       for (const def of CAST) {
         const rel = save.rels[def.id];
         const pic = chars.portraits.get(def.id);
@@ -1108,7 +1548,8 @@ export class GtaHud {
         }
         const info = document.createElement("div");
         info.className = "ph-info";
-        info.innerHTML = `<b>${def.name} · ${def.role}</b><span>Bond ${Math.round(rel.bond)} · ${def.zone.toUpperCase()}${rel.claim ? " · ♥ Together" : ""}</span>`;
+        const statsStr = `Bond ${Math.round(rel.bond)} · Trust ${Math.round(rel.trust)}${def.racer ? ` · Grudge ${Math.round(rel.grudge)}` : ""}${def.rom ? ` · ${rel.claim ? "♥ Together" : `♥ ${Math.round(rel.spark)}`}` : ""}`;
+        info.innerHTML = `<b>${def.name} · ${def.role}</b><span>${statsStr}</span><div class="perk-pill">${this.crewPerkLabel(def.id, save)}</div>`;
         row.appendChild(info);
 
         const btns = document.createElement("div");
@@ -1120,8 +1561,6 @@ export class GtaHud {
         styleB.onclick = () => {
           this.cb.onSfx("ui");
           this.styleCharId = def.id;
-          this.phoneTab = "style";
-          this.updatePhoneTabActive();
           this.renderPhoneBody();
         };
         const meetB = document.createElement("button");
@@ -1140,135 +1579,12 @@ export class GtaHud {
         row.appendChild(btns);
         body.appendChild(row);
       }
-    } else if (this.phoneTab === "style") {
-      this.addPhoneSection(body, "SELECT CHARACTER TO STYLE");
-      const strip = document.createElement("div");
-      strip.className = "style-strip";
-      const targets: { id: string; name: string }[] = [
-        { id: "player", name: "You" },
-        ...CAST.map(c => ({ id: c.id, name: c.name }))
-      ];
-      for (const tg of targets) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `style-char ${this.styleCharId === tg.id ? "on" : ""}`;
-        const pic = chars.portraits.get(tg.id);
-        if (pic) {
-          const im = document.createElement("img");
-          im.src = pic;
-          btn.appendChild(im);
-        }
-        const sp = document.createElement("span");
-        sp.textContent = tg.name;
-        btn.appendChild(sp);
-        btn.onclick = () => {
-          this.cb.onSfx("ui");
-          this.styleCharId = tg.id;
-          this.renderPhoneBody();
-        };
-        strip.appendChild(btn);
-      }
-      body.appendChild(strip);
 
-      const curW: CharacterWardrobe = save.wardrobe[this.styleCharId]
-        ? {
-            preset: save.wardrobe[this.styleCharId].preset,
-            accessories: [...(save.wardrobe[this.styleCharId].accessories || [])],
-            hiddenMeshes: [...(save.wardrobe[this.styleCharId].hiddenMeshes || [])]
-          }
-        : defaultWardrobe();
-
-      const applyNew = (next: CharacterWardrobe) => {
-        this.cb.onUpdateWardrobe(this.styleCharId, next);
-        this.renderPhoneBody();
-      };
-
-      const targetName = targets.find(t => t.id === this.styleCharId)?.name || this.styleCharId;
-      this.addPhoneSection(body, `${targetName.toUpperCase()} · SKIN-SAFE OUTFIT RE-DYE`);
-      const sGrid = document.createElement("div");
-      sGrid.className = "swatch-grid";
-      for (const p of STYLE_PRESETS) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `swatch-btn ${curW.preset === p.id ? "on" : ""}`;
-        b.innerHTML = `<span class="swatch-dot" style="background:${p.swatch}"></span><span>${p.name}</span>`;
-        b.onclick = () => {
-          this.cb.onSfx("ui");
-          applyNew({ ...curW, preset: p.id });
-        };
-        sGrid.appendChild(b);
-      }
-      body.appendChild(sGrid);
-
-      this.addPhoneSection(body, "SNAP-ON 3D LUXURY ACCESSORIES");
-      const aGrid = document.createElement("div");
-      aGrid.className = "acc-grid";
-      for (const a of ACCESSORY_DEFS) {
-        const on = curW.accessories.includes(a.id);
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `acc-chip ${on ? "on" : ""}`;
-        b.textContent = `${a.icon} ${a.name}`;
-        b.onclick = () => {
-          this.cb.onSfx("ui");
-          const nextAcc = on ? curW.accessories.filter(x => x !== a.id) : [...curW.accessories, a.id];
-          applyNew({ ...curW, accessories: nextAcc });
-        };
-        aGrid.appendChild(b);
-      }
-      body.appendChild(aGrid);
-
-      const modMeshes = chars.getModularGarments(this.styleCharId);
-      if (modMeshes.length) {
-        this.addPhoneSection(body, "MODULAR GARMENT LAYERS (MULTI-MESH GLB)");
-        const mGrid = document.createElement("div");
-        mGrid.className = "acc-grid";
-        for (const mn of modMeshes) {
-          const visible = !curW.hiddenMeshes.includes(mn);
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = `acc-chip ${visible ? "on" : ""}`;
-          b.textContent = `${visible ? "✓" : "✕"} ${mn.replace(/_/g, " ")}`;
-          b.onclick = () => {
-            this.cb.onSfx("ui");
-            const nextH = visible ? [...curW.hiddenMeshes, mn] : curW.hiddenMeshes.filter(x => x !== mn);
-            applyNew({ ...curW, hiddenMeshes: nextH });
-          };
-          mGrid.appendChild(b);
-        }
-        body.appendChild(mGrid);
-      }
-
-      this.addPhoneSection(body, "QUICK ACTIONS");
-      const qaGrid = document.createElement("div");
-      qaGrid.className = "ph-grid";
-      const resetBtn = document.createElement("button");
-      resetBtn.type = "button";
-      resetBtn.className = "ph-tile";
-      resetBtn.textContent = "↺ Reset Signature Fit";
-      resetBtn.onclick = () => {
-        this.cb.onSfx("ui");
-        applyNew(defaultWardrobe());
-      };
-      qaGrid.appendChild(resetBtn);
-      if (this.styleCharId !== "player") {
-        const seeBtn = document.createElement("button");
-        seeBtn.type = "button";
-        seeBtn.className = "ph-tile on";
-        seeBtn.textContent = `👁 See ${targetName} Live`;
-        seeBtn.onclick = () => {
-          this.cb.onSfx("ui");
-          this.togglePhone(false);
-          const npc = chars.npcs.find(n => n.id === this.styleCharId);
-          if (npc) this.cb.onTeleportTo(npc.x, npc.z + 2.0, targetName);
-        };
-        qaGrid.appendChild(seeBtn);
-      }
-      body.appendChild(qaGrid);
-    } else if (this.phoneTab === "garage") {
-      this.addPhoneSection(body, "BAY 7 HULL INTEGRITY");
+    // ── TAB 4: SKI (Hull, Mateo Trust Stage 1–5 Upgrades, Livery/Paint, 7 Skis, Bay 7 View) ──
+    } else if (this.phoneTab === "ski") {
+      this.addPhoneSection(body, "BAY 7 HULL & QUICK VIEW");
       const hullPct = Math.round(save.hull);
-      const freeFix = (save.rels["mateo"]?.bond || 0) >= 40;
+      const freeFix = (save.rels["mateo"]?.bond || 0) >= 40 || save.weather === "squall";
       const fixCost = freeFix ? 0 : Math.max(120, Math.round((100 - hullPct) * 12));
       this.addPhoneCard(
         body,
@@ -1276,11 +1592,9 @@ export class GtaHud {
         `Hull Integrity · ${hullPct}%`,
         hullPct >= 100
           ? "Mint gelcoat · Full top speed"
-          : hullPct < 40
-            ? "Damaged! Top speed reduced — patch at Bay 7"
-            : freeFix
-              ? "Mateo comps your patch (Bond 40+)"
-              : `Bay 7 patch: $${fixCost.toLocaleString()}`,
+          : freeFix
+            ? "Mateo comps your emergency/bond patch (FREE)"
+            : `Bay 7 patch: $${fixCost.toLocaleString()} (Free at Mateo Bond 40)`,
         hullPct >= 100 ? "MINT" : freeFix ? "FREE" : `$${fixCost}`,
         hullPct >= 100 ? "ph-go on" : "ph-go hot",
         () => {
@@ -1289,8 +1603,21 @@ export class GtaHud {
           this.renderPhoneBody();
         }
       );
+      this.addPhoneCard(
+        body,
+        "",
+        "Bay 7 Paddock Garage",
+        "Jump straight to Mateo's wrench bay & your launch slip",
+        "BAY 7",
+        "ph-go",
+        () => {
+          this.togglePhone(false);
+          this.cb.onTeleportTo(-3.2, -5.8, "Bay 7 Garage");
+        }
+      );
 
-      this.addPhoneSection(body, "PERFORMANCE TUNING");
+      const cap = getMateoPartCap(save);
+      this.addPhoneSection(body, `PERFORMANCE TUNING · ${cap.nextHint.toUpperCase()}`);
       const parts: { key: "engine" | "pump" | "hull"; label: string }[] = [
         { key: "engine", label: "Supercharger / Top Speed" },
         { key: "pump", label: "Impeller Pump / Holeshot" },
@@ -1298,14 +1625,19 @@ export class GtaHud {
       ];
       for (const pt of parts) {
         const lv = save.upgrades[pt.key];
-        const cost = 2000 + lv * 1500;
+        const locked = lv >= cap.maxStage && lv < 5;
+        const cost = 1400 + lv * 1200;
         this.addPhoneCard(
           body,
           "",
           `${pt.label} · LV ${lv}/5`,
-          lv >= 5 ? "MAXED OUT" : `Next stage: $${cost.toLocaleString()}`,
-          lv >= 5 ? "MAX" : "TUNE",
-          lv >= 5 ? "ph-go on" : "ph-go",
+          lv >= 5
+            ? "CHAMPIONSHIP SPEC MAXED"
+            : locked
+              ? `Locked — ${cap.nextHint}`
+              : `Stage ${lv + 1}: $${cost.toLocaleString()}`,
+          lv >= 5 ? "MAX" : locked ? "LOCKED" : "TUNE",
+          lv >= 5 ? "ph-go on" : locked ? "ph-go" : "ph-go hot",
           () => {
             if (lv >= 5) return;
             this.cb.onUpgradeSki(pt.key);
@@ -1313,6 +1645,23 @@ export class GtaHud {
           }
         );
       }
+
+      this.addPhoneSection(body, "HULL LIVERY & PAINT");
+      const paintRow = document.createElement("div");
+      paintRow.className = "paint-row";
+      for (const sw of SKI_PAINTS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `paint-chip ${save.skiPaint === sw.id ? "on" : ""}`;
+        b.innerHTML = `<span class="paint-dot" style="background:${sw.hex}"></span><span>${sw.name}</span>`;
+        b.onclick = () => {
+          this.cb.onSfx("ui");
+          this.cb.onSelectSkiPaint(sw.id);
+          this.renderPhoneBody();
+        };
+        paintRow.appendChild(b);
+      }
+      body.appendChild(paintRow);
 
       this.addPhoneSection(body, "7 REAL 3D JET SKIS");
       for (const s of SKIS) {
@@ -1332,7 +1681,7 @@ export class GtaHud {
         );
       }
 
-      this.addPhoneSection(body, "PLAYER OUTFITS (6 RIGS)");
+      this.addPhoneSection(body, "RIDER OUTFITS (6 RIGS)");
       const grid = document.createElement("div");
       grid.className = "ph-grid";
       for (const o of HERO_OUTFITS) {
@@ -1347,83 +1696,93 @@ export class GtaHud {
         grid.appendChild(btn);
       }
       body.appendChild(grid);
-    } else if (this.phoneTab === "vibe") {
-      this.addPhoneSection(body, "DYNAMIC TROPICAL WEATHER");
-      const grid = document.createElement("div");
-      grid.className = "ph-grid";
-      const weathers: { id: WeatherMode; label: string }[] = [
-        { id: "glass", label: "☀️ Glass Sun" },
-        { id: "chop", label: "🌇 Golden Chop" },
-        { id: "squall", label: "⛈️ Tropical Squall" },
-        { id: "neon_night", label: "🌃 Neon Harbor Night" }
-      ];
-      for (const wm of weathers) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `ph-tile ${save.weather === wm.id ? "on" : ""}`;
-        btn.textContent = wm.label;
-        btn.onclick = () => {
-          this.cb.onSetWeather(wm.id);
-          this.renderPhoneBody();
+    }
+  }
+
+  private renderInlineStyleStudio(body: HTMLElement, save: SaveState, chars: CharacterSystem) {
+    const cid = this.styleCharId || "camille";
+    const backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "ph-btn-skip";
+    backBtn.textContent = "← BACK TO MIAMI CREW";
+    backBtn.onclick = () => {
+      this.cb.onSfx("ui");
+      this.styleCharId = null;
+      this.renderPhoneBody();
+    };
+    body.appendChild(backBtn);
+
+    const targets: { id: string; name: string }[] = [
+      { id: "player", name: "You" },
+      ...CAST.map(c => ({ id: c.id, name: c.name }))
+    ];
+    const targetName = targets.find(t => t.id === cid)?.name || cid;
+    const curW: CharacterWardrobe = save.wardrobe[cid]
+      ? {
+          preset: save.wardrobe[cid].preset,
+          accessories: [...(save.wardrobe[cid].accessories || [])],
+          hiddenMeshes: [...(save.wardrobe[cid].hiddenMeshes || [])]
+        }
+      : defaultWardrobe();
+
+    const applyNew = (next: CharacterWardrobe) => {
+      this.cb.onUpdateWardrobe(cid, next);
+      this.renderPhoneBody();
+    };
+
+    this.addPhoneSection(body, `${targetName.toUpperCase()} · OUTFIT RE-DYE`);
+    const sGrid = document.createElement("div");
+    sGrid.className = "swatch-grid";
+    for (const p of STYLE_PRESETS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `swatch-btn ${curW.preset === p.id ? "on" : ""}`;
+      b.innerHTML = `<span class="swatch-dot" style="background:${p.swatch}"></span><span>${p.name}</span>`;
+      b.onclick = () => {
+        this.cb.onSfx("ui");
+        applyNew({ ...curW, preset: p.id });
+      };
+      sGrid.appendChild(b);
+    }
+    body.appendChild(sGrid);
+
+    this.addPhoneSection(body, "3D LUXURY ACCESSORIES");
+    const aGrid = document.createElement("div");
+    aGrid.className = "acc-grid";
+    for (const a of ACCESSORY_DEFS) {
+      const on = curW.accessories.includes(a.id);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `acc-chip ${on ? "on" : ""}`;
+      b.textContent = `${a.icon} ${a.name}`;
+      b.onclick = () => {
+        this.cb.onSfx("ui");
+        const nextAcc = on ? curW.accessories.filter(x => x !== a.id) : [...curW.accessories, a.id];
+        applyNew({ ...curW, accessories: nextAcc });
+      };
+      aGrid.appendChild(b);
+    }
+    body.appendChild(aGrid);
+
+    const modMeshes = chars.getModularGarments(cid);
+    if (modMeshes.length) {
+      this.addPhoneSection(body, "MODULAR GARMENT LAYERS");
+      const mGrid = document.createElement("div");
+      mGrid.className = "acc-grid";
+      for (const mn of modMeshes) {
+        const visible = !curW.hiddenMeshes.includes(mn);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `acc-chip ${visible ? "on" : ""}`;
+        b.textContent = `${visible ? "✓" : "✕"} ${mn.replace(/_/g, " ")}`;
+        b.onclick = () => {
+          this.cb.onSfx("ui");
+          const nextH = visible ? [...curW.hiddenMeshes, mn] : curW.hiddenMeshes.filter(x => x !== mn);
+          applyNew({ ...curW, hiddenMeshes: nextH });
         };
-        grid.appendChild(btn);
+        mGrid.appendChild(b);
       }
-      body.appendChild(grid);
-
-      this.addPhoneSection(body, "IPHONE RIDING CONTROLS");
-      this.addPhoneCard(
-        body,
-        "",
-        "Ski Steering Layout",
-        save.controlMode === "onehand"
-          ? "One-Hand Ride Pad (hold & drag to carve, up = boost)"
-          : "Two-Thumb Pedals (left thumb steer + CARVE/BOOST/GAS)",
-        save.controlMode === "onehand" ? "1-HAND" : "2-THUMB",
-        "ph-go on",
-        () => {
-          save.controlMode = save.controlMode === "onehand" ? "pedals" : "onehand";
-          this.cb.onSaveChanged();
-          this.renderPhoneBody();
-        }
-      );
-
-      this.addPhoneSection(body, "SOUND & VOICE");
-      this.addPhoneCard(body, "", "Vice Synthwave Dock Radio", save.radioOn ? "Playing coastal bassline" : "Muted", save.radioOn ? "ON" : "OFF", save.radioOn ? "ph-go on" : "ph-go", () => {
-        this.cb.onToggleRadio();
-        this.renderPhoneBody();
-      });
-      this.addPhoneCard(body, "", "Character Voice TTS", save.ttsOn ? "Characters speak replies aloud" : "Silent text only", save.ttsOn ? "ON" : "OFF", save.ttsOn ? "ph-go on" : "ph-go", () => {
-        save.ttsOn = !save.ttsOn;
-        this.cb.onSaveChanged();
-        this.renderPhoneBody();
-      });
-
-      this.addPhoneSection(body, "CLOUD SAVE & APP INSTALL");
-      const saveDesc =
-        cloudStatus === "synced" ? "Synced to /api/tour-life + iPhone local"
-        : cloudStatus === "offline" ? "Offline — saving locally until signal returns"
-        : "Saved locally (syncs on next change)";
-      this.addPhoneCard(body, "", "Cloud Progress Sync", saveDesc, cloudStatus.toUpperCase(), cloudStatus === "synced" ? "ph-go on" : "ph-go", () => {
-        this.cb.onSaveChanged();
-        this.showToast("Progress synced!", 1.8);
-      });
-      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
-      this.addPhoneCard(
-        body,
-        "",
-        "Install Fullscreen App",
-        isStandalone ? "Running fullscreen on Home Screen" : "iPhone Safari: tap Share ↑ → Add to Home Screen",
-        isStandalone ? "INSTALLED" : "INSTALL",
-        isStandalone ? "ph-go on" : "ph-go",
-        () => {
-          if (this.deferredInstall) {
-            void this.deferredInstall.prompt();
-            this.deferredInstall = null;
-          } else {
-            this.showToast("In Safari: tap Share (↑) → Add to Home Screen", 4.0);
-          }
-        }
-      );
+      body.appendChild(mGrid);
     }
   }
 
@@ -1471,7 +1830,8 @@ export class GtaHud {
     const world = this.currentWorld;
     const ski = this.currentSki;
     const chars = this.currentChars;
-    if (!ctx || !world || !ski || !chars) return;
+    const save = this.currentSave;
+    if (!ctx || !world || !ski || !chars || !save) return;
 
     const W = cv.width, H = cv.height;
     ctx.fillStyle = "#06182c";
@@ -1547,6 +1907,19 @@ export class GtaHud {
       ctx.fillRect(yx - 8, yy - 4, 16, 8);
     }
 
+    // Live Daily Event Pins (Cyan diamonds)
+    for (const st of getDailySchedule(save.clockHour, save.completedEventsToday)) {
+      if (!st.isLive) continue;
+      const [ex, ey] = toM(st.event.location[0], st.event.location[1]);
+      ctx.fillStyle = "#35e2f5";
+      ctx.beginPath();
+      ctx.arc(ex, ey, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
     // Active GPS Pin
     if (this.currentGps) {
       const [gx, gy] = toM(this.currentGps.x, this.currentGps.z);
@@ -1555,6 +1928,13 @@ export class GtaHud {
       ctx.beginPath();
       ctx.arc(gx, gy, 14, 0, Math.PI * 2);
       ctx.stroke();
+    }
+
+    // Gold Story Star Pin (★) on Map!
+    const activeStory = getActiveStoryMission(save);
+    if (activeStory) {
+      const [stX, stY] = toM(activeStory.targetPos[0], activeStory.targetPos[1]);
+      drawStar(ctx, stX, stY, 17, 7.5, "#ffd15c", "#08101c");
     }
 
     // Labels for all 4 Landmarks

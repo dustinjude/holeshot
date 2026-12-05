@@ -483,40 +483,141 @@ export class EngineRenderer {
 
   public weather: WeatherMode = "chop";
   public lightningFlash = 0;
+  private lastEnvBucket: TimeOfDay = "sunset";
+  private cTmp1 = new THREE.Color();
+  private cTmp2 = new THREE.Color();
+  private vTmp1 = new THREE.Vector3();
+  private vTmp2 = new THREE.Vector3();
 
-  public setWeather(w: WeatherMode) {
-    this.weather = w;
-    if (w === "glass") {
-      this.setTimeOfDay("noon");
-      setWaveScale(0.75);
-      this.waterMat.uniforms.uWaveScale.value = 0.75;
-    } else if (w === "chop") {
-      this.setTimeOfDay("sunset");
-      setWaveScale(1.15);
-      this.waterMat.uniforms.uWaveScale.value = 1.15;
-    } else if (w === "neon_night") {
-      this.setTimeOfDay("night");
-      setWaveScale(1.05);
-      this.waterMat.uniforms.uWaveScale.value = 1.05;
+  // Smooth continuous Miami clock lighting across Dawn (5..9), Noon (9..16.5), Sunset (16.5..20), Night (20..5)
+  public setClockHour(hour: number, weather: WeatherMode) {
+    this.weather = weather;
+    const stormy = weather === "squall";
+    const h = ((hour % 24) + 24) % 24;
+
+    const lerpNum = (a: number, b: number, t: number) => a + (b - a) * t;
+    const blend = (pA: SkyPalette, pB: SkyPalette, f: number) => {
+      const t = Math.max(0, Math.min(1, f));
+      const cA = this.cTmp1;
+      const cB = this.cTmp2;
+      const mixCol = (a: string | number, b: string | number, out: THREE.Color) => {
+        cA.set(a as THREE.ColorRepresentation);
+        cB.set(b as THREE.ColorRepresentation);
+        out.copy(cA).lerp(cB, t);
+      };
+
+      this.vTmp1.set(pA.sunDir[0], pA.sunDir[1], pA.sunDir[2]).normalize();
+      this.vTmp2.set(pB.sunDir[0], pB.sunDir[1], pB.sunDir[2]).normalize();
+      this.sunDir.copy(this.vTmp1).lerp(this.vTmp2, t).normalize();
+
+      mixCol(pA.zenith, pB.zenith, this.skyMat.uniforms.uZen.value);
+      mixCol(pA.horizon, pB.horizon, this.skyMat.uniforms.uHor.value);
+      this.skyMat.uniforms.uSun.value.copy(this.sunDir);
+      mixCol(pA.sunCol, pB.sunCol, this.skyMat.uniforms.uSunCol.value);
+      this.skyMat.uniforms.uNight.value = lerpNum(pA.nightFactor, pB.nightFactor, t);
+      this.skyMat.uniforms.uWarm.value = lerpNum(pA.warmFactor, pB.warmFactor, t);
+
+      mixCol(pA.deep, pB.deep, this.waterMat.uniforms.uDeep.value);
+      mixCol(pA.shallow, pB.shallow, this.waterMat.uniforms.uShal.value);
+      this.waterMat.uniforms.uZen.value.copy(this.skyMat.uniforms.uZen.value);
+      this.waterMat.uniforms.uHor.value.copy(this.skyMat.uniforms.uHor.value);
+      mixCol(pA.fogCol, pB.fogCol, this.waterMat.uniforms.uFogCol.value);
+      const fogD = lerpNum(pA.fogDensity, pB.fogDensity, t);
+      this.waterMat.uniforms.uFogD.value = fogD;
+      this.waterMat.uniforms.uSun.value.copy(this.sunDir);
+      this.waterMat.uniforms.uSunCol.value.copy(this.skyMat.uniforms.uSunCol.value);
+
+      const nightF = this.skyMat.uniforms.uNight.value;
+      const warmF = this.skyMat.uniforms.uWarm.value;
+      this.waterMat.uniforms.uGlow.value = Math.max(nightF, warmF * 0.65);
+      (this.stars.material as THREE.PointsMaterial).opacity = Math.max(0, (nightF - 0.12) * 1.05);
+
+      if (this.scene.fog instanceof THREE.FogExp2) {
+        this.scene.fog.color.copy(this.waterMat.uniforms.uFogCol.value);
+        this.scene.fog.density = fogD;
+      }
+
+      mixCol(pA.hemiSky, pB.hemiSky, this.hemi.color);
+      mixCol(pA.hemiGnd, pB.hemiGnd, this.hemi.groundColor);
+      this.hemi.intensity = lerpNum(pA.hemiInt, pB.hemiInt, t);
+
+      this.sun.color.copy(this.skyMat.uniforms.uSunCol.value);
+      this.sun.intensity = lerpNum(pA.sunInt, pB.sunInt, t);
+      mixCol(pA.rimCol, pB.rimCol, this.rim.color);
+      this.rim.intensity = lerpNum(pA.rimInt, pB.rimInt, t);
+      this.rim.position.set(-this.sun.position.x * 0.6, 22, -this.sun.position.z * 0.6);
+
+      this.renderer.toneMappingExposure = lerpNum(pA.exposure, pB.exposure, t);
+      this.bloomPass.strength = lerpNum(pA.bloomStrength, pB.bloomStrength, t);
+      this.bloomPass.threshold = lerpNum(pA.bloomThreshold, pB.bloomThreshold, t);
+    };
+
+    let bucket: TimeOfDay = "night";
+    if (h >= 5.0 && h < 8.5) {
+      bucket = "dawn";
+      blend(PALETTES.night, PALETTES.dawn, (h - 5.0) / 3.5);
+    } else if (h >= 8.5 && h < 11.5) {
+      bucket = "noon";
+      blend(PALETTES.dawn, PALETTES.noon, (h - 8.5) / 3.0);
+    } else if (h >= 11.5 && h < 16.0) {
+      bucket = "noon";
+      blend(PALETTES.noon, PALETTES.noon, 0);
+    } else if (h >= 16.0 && h < 18.8) {
+      bucket = "sunset";
+      blend(PALETTES.noon, PALETTES.sunset, (h - 16.0) / 2.8);
+    } else if (h >= 18.8 && h < 21.0) {
+      bucket = "night";
+      blend(PALETTES.sunset, PALETTES.night, (h - 18.8) / 2.2);
     } else {
-      // Miami Tropical Squall: dark storm sky, deep churning waves, dramatic atmosphere!
-      this.setTimeOfDay("night");
-      setWaveScale(1.88);
-      this.waterMat.uniforms.uWaveScale.value = 1.88;
-      this.skyMat.uniforms.uZen.value.set("#0a1420");
-      this.skyMat.uniforms.uHor.value.set("#28394a");
-      this.waterMat.uniforms.uDeep.value.set("#071c2b");
-      this.waterMat.uniforms.uShal.value.set("#165260");
+      bucket = "night";
+      blend(PALETTES.night, PALETTES.night, 0);
+    }
+    this.timeOfDay = bucket;
+
+    // Apply wave scale & Tropical Squall atmospheric tint cleanly on top of live clock
+    const wScale = stormy ? 1.88 : weather === "glass" ? 0.75 : weather === "chop" ? 1.15 : 1.05;
+    setWaveScale(wScale);
+    this.waterMat.uniforms.uWaveScale.value = wScale;
+
+    if (stormy) {
+      this.skyMat.uniforms.uZen.value.lerp(this.cTmp1.set("#0a1420"), 0.85);
+      this.skyMat.uniforms.uHor.value.lerp(this.cTmp1.set("#26384a"), 0.85);
+      this.waterMat.uniforms.uDeep.value.lerp(this.cTmp1.set("#071c2b"), 0.85);
+      this.waterMat.uniforms.uShal.value.lerp(this.cTmp1.set("#165260"), 0.85);
       this.waterMat.uniforms.uFogCol.value.set("#1a2736");
-      this.waterMat.uniforms.uFogD.value = 0.0042;
+      this.waterMat.uniforms.uFogD.value = 0.0040;
       if (this.scene.fog instanceof THREE.FogExp2) {
         this.scene.fog.color.set("#1a2736");
-        this.scene.fog.density = 0.0042;
+        this.scene.fog.density = 0.0040;
       }
       this.hemi.intensity = 0.78;
       this.sun.intensity = 0.95;
       this.bloomPass.strength = 0.45;
       (this.stars.material as THREE.PointsMaterial).opacity = 0.0;
+    }
+
+    // Only rebake PMREM HDR envMap when transitioning between major time buckets (0 frame stutter!)
+    if (bucket !== this.lastEnvBucket) {
+      this.lastEnvBucket = bucket;
+      const envScene = new THREE.Scene();
+      const envDome = new THREE.Mesh(new THREE.SphereGeometry(20, 24, 14), this.skyMat);
+      envScene.add(envDome);
+      if (this.envRT) this.envRT.dispose();
+      this.envRT = this.pmrem.fromScene(envScene, 0.02);
+      this.scene.environment = this.envRT.texture;
+    }
+  }
+
+  public setWeather(w: WeatherMode) {
+    this.weather = w;
+    if (w === "glass") {
+      this.setClockHour(13.0, w);
+    } else if (w === "chop") {
+      this.setClockHour(17.8, w);
+    } else if (w === "neon_night") {
+      this.setClockHour(22.2, w);
+    } else {
+      this.setClockHour(19.5, w);
     }
   }
 

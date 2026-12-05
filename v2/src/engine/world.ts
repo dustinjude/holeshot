@@ -15,8 +15,12 @@ export interface RaceGate {
   x: number;
   z: number;
   rad: number;
+  yaw: number;
+  turnDir: "left" | "right" | "start";
+  turnSharp: boolean;
   group: THREE.Group;
   ring: THREE.Mesh;
+  skyBeam: THREE.Mesh;
 }
 
 export interface BayDrop {
@@ -182,6 +186,12 @@ export class MiamiWorld {
   private skylineGlowMats: THREE.MeshBasicMaterial[] = [];
   private woodMats: THREE.MeshStandardMaterial[] = [];
   private towerStrobes: THREE.Mesh[] = [];
+  private storyBeacon: THREE.Group | null = null;
+  private storyBeaconHalo: THREE.Mesh | null = null;
+  private storyBeaconDiamond: THREE.Mesh | null = null;
+  private raceRibbon: THREE.Mesh | null = null;
+  private raceRibbonPos: Float32Array | null = null;
+  private raceRibbonTex: THREE.CanvasTexture | null = null;
 
   constructor(scene: THREE.Scene) {
     this.buildMarina();
@@ -193,6 +203,8 @@ export class MiamiWorld {
     this.buildCausewayBridge();
     this.buildRamps();
     this.buildRaceCircuit();
+    this.buildRaceRibbon();
+    this.buildStoryBeacon();
     this.buildMidnightDrops();
     this.buildBoats();
     this.buildSeagulls();
@@ -771,39 +783,333 @@ export class MiamiWorld {
     }
   }
 
+  private makeArchTex(kind: "start" | "right" | "left"): THREE.CanvasTexture {
+    const c = document.createElement("canvas");
+    c.width = 512;
+    c.height = 128;
+    const x = c.getContext("2d")!;
+    if (kind === "start") {
+      const sq = 32;
+      for (let r = 0; r < 4; r++) {
+        for (let col = 0; col < 16; col++) {
+          x.fillStyle = (r + col) % 2 === 0 ? "#ffffff" : "#0b111c";
+          x.fillRect(col * sq, r * sq, sq, sq);
+        }
+      }
+      x.fillStyle = "rgba(8, 14, 24, 0.82)";
+      x.fillRect(126, 26, 260, 76);
+      x.fillStyle = "#42e88b";
+      x.font = "900 44px Inter, sans-serif";
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      x.fillText("START / FINISH", 256, 64);
+    } else if (kind === "right") {
+      x.fillStyle = "#ff243d";
+      x.fillRect(0, 0, 512, 128);
+      x.fillStyle = "#ffffff";
+      for (let i = 0; i < 6; i++) {
+        const bx = 34 + i * 82;
+        x.beginPath();
+        x.moveTo(bx, 22);
+        x.lineTo(bx + 36, 22);
+        x.lineTo(bx + 62, 64);
+        x.lineTo(bx + 36, 106);
+        x.lineTo(bx, 106);
+        x.lineTo(bx + 26, 64);
+        x.closePath();
+        x.fill();
+      }
+    } else {
+      x.fillStyle = "#ffd626";
+      x.fillRect(0, 0, 512, 128);
+      x.fillStyle = "#0b111c";
+      for (let i = 0; i < 6; i++) {
+        const bx = 34 + i * 82;
+        x.beginPath();
+        x.moveTo(bx + 62, 22);
+        x.lineTo(bx + 26, 22);
+        x.lineTo(bx, 64);
+        x.lineTo(bx + 26, 106);
+        x.lineTo(bx + 62, 106);
+        x.lineTo(bx + 36, 64);
+        x.closePath();
+        x.fill();
+      }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  }
+
   private buildRaceCircuit() {
-    // 8-Gate Biscayne Bay Pro Buoy Circuit
+    // 8-Gate Biscayne Bay Pro Tour Circuit with Giant Inflatable Turn-Gate Arches
+    // Designed with deliberate mix of LEFT (Yellow) and RIGHT (Red) sweeping & sharp turns + Checkered Start/Finish!
     const pts: [number, number][] = [
-      [0, 56],
-      [-72, 108],
-      [-98, 178],
-      [-26, 206],
-      [68, 198],
-      [112, 134],
-      [94, 62],
-      [34, 38]
+      [0, 58],       // Gate 0: Start/Finish Checkered Arch straight off Marina
+      [-74, 114],    // Gate 1: Sharp Right/Chicane entry
+      [-46, 174],    // Gate 2: Quick Right sweeper
+      [-104, 212],   // Gate 3: Sharp Left hair-pin around north reef
+      [24, 208],     // Gate 4: Fast Right backstretch
+      [112, 146],    // Gate 5: Wide Right sweep toward Sandbar channel
+      [74, 96],      // Gate 6: Sharp Left S-bend
+      [96, 48]       // Gate 7: Final Right sweep back to Start/Finish
     ];
-    const coneGeo = new THREE.ConeGeometry(0.9, 2.4, 10);
-    const ringGeo = new THREE.TorusGeometry(4.2, 0.22, 8, 28);
+    const startTex = this.makeArchTex("start");
+    const rightTex = this.makeArchTex("right");
+    const leftTex = this.makeArchTex("left");
+
+    const n = pts.length;
     pts.forEach(([x, z], idx) => {
+      const prev = pts[(idx - 1 + n) % n];
+      const next = pts[(idx + 1) % n];
+      const inX = x - prev[0], inZ = z - prev[1];
+      const outX = next[0] - x, outZ = next[1] - z;
+      const inL = Math.max(0.01, Math.hypot(inX, inZ));
+      const outL = Math.max(0.01, Math.hypot(outX, outZ));
+      const ux1 = inX / inL, uz1 = inZ / inL;
+      const ux2 = outX / outL, uz2 = outZ / outL;
+
+      // Cross product in XZ plane (forward = +Z, right = -X in Three.js Y-up look):
+      // Right vector of heading (ux, uz) is (-uz, ux). Dot(out, right) > 0 => turning RIGHT!
+      const turnDotRight = outX * (-uz1) + outZ * ux1;
+      const cosAng = Math.max(-1, Math.min(1, ux1 * ux2 + uz1 * uz2));
+      const turnDeg = (Math.acos(cosAng) * 180) / Math.PI;
+
+      const turnDir: "left" | "right" | "start" = idx === 0 ? "start" : turnDotRight > 0 ? "right" : "left";
+      const turnSharp = turnDeg >= 58;
+
+      // Orient arch perpendicular to average travel direction so racers fly cleanly through it
+      const avgX = ux1 + ux2, avgZ = uz1 + uz2;
+      const yaw = Math.atan2(avgX, avgZ);
+
       const g = new THREE.Group();
       g.position.set(x, -1.0, z);
-      const col = idx === 0 ? 0x42e88b : idx % 2 === 0 ? 0xff4fa3 : 0x35e2f5;
-      const bM = new THREE.MeshStandardMaterial({ color: col, roughness: 0.35, emissive: new THREE.Color(col), emissiveIntensity: 0.45 });
-      for (const ox of [-5.2, 5.2]) {
-        const buoy = new THREE.Mesh(coneGeo, bM);
-        buoy.position.set(ox, 1.1, 0);
-        g.add(buoy);
+      g.rotation.y = yaw;
+
+      const primaryHex = turnDir === "start" ? 0x42e88b : turnDir === "right" ? 0xff2842 : 0xffd626;
+      const bannerTex = turnDir === "start" ? startTex : turnDir === "right" ? rightTex : leftTex;
+
+      const pylonMat = new THREE.MeshStandardMaterial({
+        color: primaryHex,
+        roughness: 0.34,
+        metalness: 0.06,
+        emissive: new THREE.Color(primaryHex),
+        emissiveIntensity: 0.26
+      });
+      const baseMat = new THREE.MeshStandardMaterial({
+        color: 0x0e1828,
+        roughness: 0.45,
+        metalness: 0.2
+      });
+      const bannerMat = new THREE.MeshBasicMaterial({
+        map: bannerTex,
+        side: THREE.DoubleSide
+      });
+
+      // Giant Twin Inflatable Pylons (16.4m gate width, 11.8m arch clearance — unmistakable at 65+ MPH!)
+      const halfW = 8.2;
+      for (const sx of [-halfW, halfW]) {
+        const pontoon = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.05, 1.4, 12), baseMat);
+        pontoon.position.set(sx, 0.5, 0);
+        g.add(pontoon);
+
+        const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.45, 11.6, 12), pylonMat);
+        pylon.position.set(sx, 6.4, 0);
+        g.add(pylon);
+
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(1.02, 10, 8), pylonMat);
+        cap.position.set(sx, 12.2, 0);
+        g.add(cap);
+
+        // Glowing trim collars on pylons
+        const collar = new THREE.Mesh(
+          new THREE.TorusGeometry(1.22, 0.16, 8, 16),
+          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        collar.rotation.x = Math.PI / 2;
+        collar.position.set(sx, 5.8, 0);
+        g.add(collar);
       }
+
+      // High-Contrast Overhead Arch Crossbar Banner (16.4m wide × 2.8m tall)
+      const crossbar = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2 + 1.2, 2.75, 1.25), bannerMat);
+      crossbar.position.set(0, 12.1, 0);
+      g.add(crossbar);
+
+      // Pulsing Floating Target Halo inside the Arch
       const ring = new THREE.Mesh(
-        ringGeo,
-        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.35 })
+        new THREE.TorusGeometry(4.8, 0.26, 8, 32),
+        new THREE.MeshBasicMaterial({ color: primaryHex, transparent: true, opacity: 0.48 })
       );
-      ring.position.y = 4.6;
+      ring.position.set(0, 5.8, 0);
       g.add(ring);
+
+      // Towering Vertical Translucent Sky Beacon starting ABOVE crossbar (13.5m -> 85m, zero glare over arch banner!)
+      const skyBeam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.7, 2.8, 72, 12, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: primaryHex,
+          transparent: true,
+          opacity: 0.16,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      skyBeam.position.set(0, 49.5, 0);
+      g.add(skyBeam);
+
       this.group.add(g);
-      this.raceGates.push({ x, z, rad: 12.5, group: g, ring });
+      this.raceGates.push({ x, z, rad: 15.0, yaw, turnDir, turnSharp, group: g, ring, skyBeam });
     });
+  }
+
+  private buildRaceRibbon() {
+    // Animated glowing chevron texture scrolling along live ocean waves
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 256;
+    const x = c.getContext("2d")!;
+    x.clearRect(0, 0, 256, 256);
+
+    // Subtle luminous track edge rails
+    const grad = x.createLinearGradient(0, 0, 256, 0);
+    grad.addColorStop(0, "rgba(53, 226, 245, 0)");
+    grad.addColorStop(0.15, "rgba(53, 226, 245, 0.42)");
+    grad.addColorStop(0.5, "rgba(255, 214, 64, 0.25)");
+    grad.addColorStop(0.85, "rgba(53, 226, 245, 0.42)");
+    grad.addColorStop(1, "rgba(53, 226, 245, 0)");
+    x.fillStyle = grad;
+    x.fillRect(0, 0, 256, 256);
+
+    // Crisp forward chevrons (two per tile)
+    for (const cy of [64, 192]) {
+      x.fillStyle = "#ffffff";
+      x.shadowColor = "#35e2f5";
+      x.shadowBlur = 16;
+      x.beginPath();
+      x.moveTo(128, cy - 38);
+      x.lineTo(222, cy + 16);
+      x.lineTo(202, cy + 40);
+      x.lineTo(128, cy - 2);
+      x.lineTo(54, cy + 40);
+      x.lineTo(34, cy + 16);
+      x.closePath();
+      x.fill();
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.anisotropy = 4;
+    this.raceRibbonTex = tex;
+
+    const segs = 40;
+    const pos = new Float32Array((segs + 1) * 2 * 3);
+    const uv = new Float32Array((segs + 1) * 2 * 2);
+    const idx: number[] = [];
+    for (let i = 0; i <= segs; i++) {
+      uv[i * 4] = 0;
+      uv[i * 4 + 1] = i * 0.42;
+      uv[i * 4 + 2] = 1;
+      uv[i * 4 + 3] = i * 0.42;
+      if (i < segs) {
+        const a = i * 2, b = a + 1, cI = a + 2, d = a + 3;
+        idx.push(a, b, cI, b, d, cI);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+
+    const mesh = new THREE.Mesh(
+      geo,
+      new THREE.MeshBasicMaterial({
+        map: tex,
+        color: 0x62f5ff,
+        transparent: true,
+        opacity: 0.92,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    mesh.frustumCulled = false;
+    mesh.visible = false;
+    this.group.add(mesh);
+    this.raceRibbon = mesh;
+    this.raceRibbonPos = pos;
+  }
+
+  private buildStoryBeacon() {
+    // Soft Vertical 3D Gold Beacon marking the player's active Main Story Objective
+    const g = new THREE.Group();
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.45, 1.85, 58, 16, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd15c,
+        transparent: true,
+        opacity: 0.24,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    beam.position.y = 29;
+    g.add(beam);
+
+    const core = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.32, 58, 10, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: 0xfff0b2,
+        transparent: true,
+        opacity: 0.48,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    core.position.y = 29;
+    g.add(core);
+
+    const halo = new THREE.Mesh(
+      new THREE.RingGeometry(1.15, 1.75, 28),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd15c,
+        transparent: true,
+        opacity: 0.85,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      })
+    );
+    halo.rotation.x = -Math.PI / 2;
+    halo.position.y = 0.08;
+    g.add(halo);
+
+    const diamond = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.58, 0),
+      new THREE.MeshBasicMaterial({ color: 0xffdf70 })
+    );
+    diamond.position.y = 3.2;
+    g.add(diamond);
+
+    g.visible = false;
+    this.group.add(g);
+    this.storyBeacon = g;
+    this.storyBeaconHalo = halo;
+    this.storyBeaconDiamond = diamond;
+  }
+
+  public setStoryBeacon(x: number, z: number, visible: boolean, isWater = false) {
+    if (!this.storyBeacon) return;
+    this.storyBeacon.visible = visible;
+    if (visible) {
+      this.storyBeacon.position.set(x, isWater ? -0.5 : 0.02, z);
+    }
   }
 
   private buildMidnightDrops() {
@@ -1134,7 +1440,7 @@ export class MiamiWorld {
     }
   }
 
-  public update(dt: number, t: number, activeGateIdx: number, showGates: boolean) {
+  public update(dt: number, t: number, activeGateIdx: number, showGates: boolean, skiX = 0, skiZ = 34) {
     if (this.pulseStageBoost > 0) this.pulseStageBoost = Math.max(0, this.pulseStageBoost - dt);
     const eqBoost = this.pulseStageBoost > 0 ? 1.85 : 1.0;
     for (const eq of this.eqBars) {
@@ -1210,15 +1516,107 @@ export class MiamiWorld {
       }
       this.embers.needsUpdate = true;
     }
+
+    // Animate 3D Gold Story Beacon
+    if (this.storyBeacon?.visible) {
+      if (this.storyBeaconHalo) {
+        const sc = 0.92 + Math.sin(t * 3.8) * 0.16;
+        this.storyBeaconHalo.scale.setScalar(sc);
+      }
+      if (this.storyBeaconDiamond) {
+        this.storyBeaconDiamond.rotation.y = t * 2.1;
+        this.storyBeaconDiamond.position.y = 3.2 + Math.sin(t * 3.2) * 0.35;
+      }
+    }
+
+    // Giant Pro-Tour Turn-Gate Arches + Towering Sky Beacons
+    const nGates = this.raceGates.length;
+    const next2Idx = (activeGateIdx + 1) % nGates;
     this.raceGates.forEach((g, idx) => {
-      g.group.position.y = waveHeight(g.x, g.z, t) - 0.1;
+      g.group.position.y = waveHeight(g.x, g.z, t) - 0.15;
       const isNext = showGates && idx === activeGateIdx;
+      const isNext2 = showGates && idx === next2Idx;
       g.ring.visible = showGates;
+      g.skyBeam.visible = showGates || idx === 0;
       const mat = g.ring.material as THREE.MeshBasicMaterial;
-      mat.opacity = isNext ? 0.88 : 0.22;
-      g.ring.scale.setScalar(isNext ? 1.15 + Math.sin(t * 6) * 0.1 : 0.85);
-      g.ring.rotation.y = t * (isNext ? 2.4 : 0.6);
+      mat.opacity = isNext ? 0.62 : isNext2 ? 0.28 : 0.10;
+      g.ring.scale.setScalar(isNext ? 1.06 + Math.sin(t * 6.5) * 0.06 : 0.86);
+      g.ring.rotation.z = t * (isNext ? 2.4 : 0.5);
+
+      const beamMat = g.skyBeam.material as THREE.MeshBasicMaterial;
+      beamMat.opacity = isNext ? 0.24 + Math.sin(t * 5) * 0.04 : isNext2 ? 0.14 : showGates ? 0.07 : 0.08;
     });
+
+    // Animated Glowing Water-Surface Racing Ribbon (ski -> next gate -> gate+1)
+    if (this.raceRibbon && this.raceRibbonPos && this.raceRibbonTex) {
+      this.raceRibbon.visible = showGates && nGates >= 2;
+      if (showGates && nGates >= 2) {
+        const g1 = this.raceGates[activeGateIdx % nGates];
+        const g2 = this.raceGates[(activeGateIdx + 1) % nGates];
+        const g3 = this.raceGates[(activeGateIdx + 2) % nGates];
+
+        // Scroll chevrons forward briskly so direction is unmistakable!
+        this.raceRibbonTex.offset.y = -(t * 1.9) % 1;
+        // Tint ribbon subtly toward the upcoming gate's turn color (Red = Right, Yellow = Left, Cyan/Green = Start)
+        const rMat = this.raceRibbon.material as THREE.MeshBasicMaterial;
+        rMat.color.setHex(g1.turnDir === "right" ? 0xff6278 : g1.turnDir === "left" ? 0xffe45c : 0x56f7ff);
+
+        // Build smooth 2-segment Catmull-like curve: ski -> g1 -> g2 (with mild bend toward g3)
+        const segs = 40;
+        const p0x = skiX, p0z = skiZ;
+        const p1x = g1.x, p1z = g1.z;
+        const p2x = g2.x, p2z = g2.z;
+        const p3x = g3.x, p3z = g3.z;
+
+        const sample = (u: number): [number, number] => {
+          if (u <= 0.52) {
+            // Smooth quadratic curve from ski to Gate 1 curving into Gate 2's heading
+            const s = u / 0.52;
+            const c1x = p0x * 0.45 + p1x * 0.55;
+            const c1z = p0z * 0.45 + p1z * 0.55;
+            const inv = 1 - s;
+            return [
+              inv * inv * p0x + 2 * inv * s * c1x + s * s * p1x,
+              inv * inv * p0z + 2 * inv * s * c1z + s * s * p1z
+            ];
+          } else {
+            // Smooth quadratic curve from Gate 1 to Gate 2 anticipating Gate 3
+            const s = (u - 0.52) / 0.48;
+            const c2x = p1x * 0.42 + p2x * 0.46 + p3x * 0.12;
+            const c2z = p1z * 0.42 + p2z * 0.46 + p3z * 0.12;
+            const inv = 1 - s;
+            return [
+              inv * inv * p1x + 2 * inv * s * c2x + s * s * p2x,
+              inv * inv * p1z + 2 * inv * s * c2z + s * s * p2z
+            ];
+          }
+        };
+
+        const pos = this.raceRibbonPos;
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs;
+          const [cx, cz] = sample(u);
+          const [nx, nz] = sample(Math.min(1, u + 0.02));
+          let tx = nx - cx, tz = nz - cz;
+          const tl = Math.hypot(tx, tz) || 1;
+          tx /= tl; tz /= tl;
+          // Right perpendicular in XZ
+          const halfW = u < 0.55 ? 2.65 : 2.1;
+          const rx = -tz * halfW;
+          const rz = tx * halfW;
+          const wy = waveHeight(cx, cz, t) + 0.36;
+
+          pos[i * 6] = cx - rx;
+          pos[i * 6 + 1] = wy;
+          pos[i * 6 + 2] = cz - rz;
+          pos[i * 6 + 3] = cx + rx;
+          pos[i * 6 + 4] = wy;
+          pos[i * 6 + 5] = cz + rz;
+        }
+        (this.raceRibbon.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true;
+      }
+    }
+
     for (const dp of this.dropPoints) {
       if (dp.mesh.visible) {
         dp.mesh.position.y = waveHeight(dp.x, dp.z, t) + 0.45;

@@ -1,5 +1,13 @@
 import type { ActionKind, CastDef, RelState, SaveState } from "../types";
 import { CAST } from "../data/cast";
+import {
+  defaultStandings,
+  formatClock,
+  getActiveStoryMission,
+  getNextEventStatus,
+  getPlayerTourRank,
+  sortStandings
+} from "../data/campaign";
 
 const SAVE_KEY = "holeshot.v2.save";
 
@@ -9,8 +17,8 @@ export function defaultSave(): SaveState {
   const rels: Record<string, RelState> = {};
   for (const c of CAST) {
     rels[c.id] = {
-      bond: c.id === "rory" ? 45 : 22,
-      trust: c.id === "rory" ? 42 : 18,
+      bond: c.id === "rory" ? 45 : c.id === "mateo" ? 26 : 22,
+      trust: c.id === "rory" ? 42 : c.id === "mateo" ? 22 : 18,
       spark: c.rom ? 18 : 0,
       grudge: c.id === "nico" ? 32 : c.id === "camille" ? 20 : 0,
       mood: "flat",
@@ -23,11 +31,12 @@ export function defaultSave(): SaveState {
     cash: 1800,
     rep: 120,
     heat: 0,
-    hull: 100,
+    hull: 78, // Slightly beat-up starter ski ready for Mateo at Bay 7!
     time: "sunset",
     weather: "chop",
     controlMode: "onehand",
     skiId: "ski-miami",
+    skiPaint: "default",
     ownedSkis: ["ski-miami"],
     outfitId: "hero-casual",
     upgrades: { engine: 0, pump: 0, hull: 0 },
@@ -41,31 +50,64 @@ export function defaultSave(): SaveState {
     ttsOn: true,
     deals: [],
     wardrobe: {},
-    rels
+    rels,
+    day: 1,
+    clockHour: 15.75, // 3:45 PM Day 1 — golden afternoon leading right into Sunset Pro Qualifier!
+    storyIdx: 0,
+    semiHeatWins: 0,
+    standings: defaultStandings(),
+    completedEventsToday: [],
+    alertedEventsToday: [],
+    alerts: [
+      {
+        id: "init-rory",
+        fromId: "rory",
+        fromName: "Rory",
+        color: "#ffd15c",
+        text: "Welcome to Miami. Meet me at Pit Row for your Wildcard brief—Sunset Qualifier gate opens at 5:30 PM.",
+        timeStr: "3:45 PM",
+        unread: true,
+        eventId: "sunset_qualifier"
+      }
+    ],
+    sponsorDayClaimed: 0
   };
 }
 
 let cloudRev = 0;
 export let cloudStatus: "local" | "synced" | "offline" = "local";
 
+function hydrateSave(base: SaveState, parsed: Partial<SaveState>): SaveState {
+  return {
+    ...base,
+    ...parsed,
+    hull: typeof parsed.hull === "number" ? Math.max(0, Math.min(100, parsed.hull)) : base.hull,
+    weather: parsed.weather || base.weather,
+    controlMode: parsed.controlMode === "pedals" ? "pedals" : "onehand",
+    skiPaint: typeof parsed.skiPaint === "string" ? parsed.skiPaint : base.skiPaint,
+    cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : base.cachesFound,
+    deals: Array.isArray(parsed.deals) ? parsed.deals : base.deals,
+    wardrobe: parsed.wardrobe && typeof parsed.wardrobe === "object" ? parsed.wardrobe : base.wardrobe,
+    upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
+    rels: { ...base.rels, ...(parsed.rels || {}) },
+    day: typeof parsed.day === "number" && parsed.day >= 1 ? parsed.day : base.day,
+    clockHour: typeof parsed.clockHour === "number" && Number.isFinite(parsed.clockHour) ? ((parsed.clockHour % 24) + 24) % 24 : base.clockHour,
+    storyIdx: typeof parsed.storyIdx === "number" ? Math.max(0, Math.min(12, parsed.storyIdx)) : base.storyIdx,
+    semiHeatWins: typeof parsed.semiHeatWins === "number" ? parsed.semiHeatWins : base.semiHeatWins,
+    standings: Array.isArray(parsed.standings) && parsed.standings.length >= 6 ? sortStandings(parsed.standings) : base.standings,
+    completedEventsToday: Array.isArray(parsed.completedEventsToday) ? parsed.completedEventsToday : base.completedEventsToday,
+    alertedEventsToday: Array.isArray(parsed.alertedEventsToday) ? parsed.alertedEventsToday : base.alertedEventsToday,
+    alerts: Array.isArray(parsed.alerts) ? parsed.alerts.slice(0, 12) : base.alerts,
+    sponsorDayClaimed: typeof parsed.sponsorDayClaimed === "number" ? parsed.sponsorDayClaimed : base.sponsorDayClaimed
+  };
+}
+
 export function loadSave(): SaveState {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return defaultSave();
     const parsed = JSON.parse(raw) as Partial<SaveState>;
-    const base = defaultSave();
-    return {
-      ...base,
-      ...parsed,
-      hull: typeof parsed.hull === "number" ? Math.max(0, Math.min(100, parsed.hull)) : 100,
-      weather: parsed.weather || "chop",
-      controlMode: parsed.controlMode === "pedals" ? "pedals" : "onehand",
-      cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : [],
-      deals: Array.isArray(parsed.deals) ? parsed.deals : [],
-      wardrobe: parsed.wardrobe && typeof parsed.wardrobe === "object" ? parsed.wardrobe : {},
-      upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
-      rels: { ...base.rels, ...(parsed.rels || {}) }
-    };
+    return hydrateSave(defaultSave(), parsed);
   } catch {
     return defaultSave();
   }
@@ -81,18 +123,7 @@ export async function pullCloudSave(local: SaveState): Promise<SaveState> {
     if (typeof raw === "string") {
       const parsed = JSON.parse(raw) as Partial<SaveState>;
       cloudStatus = "synced";
-      const merged: SaveState = {
-        ...local,
-        ...parsed,
-        hull: typeof parsed.hull === "number" ? parsed.hull : local.hull,
-        weather: parsed.weather || local.weather,
-        controlMode: parsed.controlMode === "pedals" ? "pedals" : local.controlMode,
-        cachesFound: Array.isArray(parsed.cachesFound) ? parsed.cachesFound : local.cachesFound,
-        deals: Array.isArray(parsed.deals) ? parsed.deals : local.deals,
-        wardrobe: parsed.wardrobe && typeof parsed.wardrobe === "object" ? parsed.wardrobe : local.wardrobe,
-        upgrades: { ...local.upgrades, ...(parsed.upgrades || {}) },
-        rels: { ...local.rels, ...(parsed.rels || {}) }
-      };
+      const merged = hydrateSave(local, parsed);
       localStorage.setItem(SAVE_KEY, JSON.stringify(merged));
       return merged;
     }
@@ -236,6 +267,9 @@ const VALID_ACTIONS = new Set<ActionKind>([
 // Live Gemini AI call wired straight to our upgraded /api/tour-talk Netlify Function!
 export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: string, remote = false): Promise<LiveReply> {
   const rel = save.rels[def.id] || { bond: 20, trust: 20, spark: 0, grudge: 0, mood: "flat", claim: false, mem: [], hist: [] };
+  const activeM = getActiveStoryMission(save);
+  const nextEv = getNextEventStatus(save.clockHour, save.completedEventsToday);
+  const tourRank = getPlayerTourRank(save);
   const body = {
     c: def.pack,
     who: def.id,
@@ -243,6 +277,16 @@ export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: st
     at: def.zone === "sandbar" ? "sandbar" : "bayfront",
     say: playerLine.slice(0, 200),
     remote,
+    day: save.day,
+    hour: Math.floor(save.clockHour),
+    clock: formatClock(save.clockHour),
+    weather: save.weather,
+    activeMissionId: activeM ? activeM.id : "world_champ_complete",
+    activeMissionTitle: activeM ? activeM.title : "Defending Miami World Champ",
+    tourRank,
+    nextEvent: nextEv ? `${nextEv.event.shortTitle} (${nextEv.countdownLabel})` : "",
+    bond: Math.round(rel.bond),
+    trust: Math.round(rel.trust),
     stage: rel.bond >= 60 ? 3 : rel.bond >= 35 ? 2 : 1,
     know: Math.min(100, rel.bond + rel.trust),
     state: rel.claim ? 3 : rel.spark >= 30 ? 2 : rel.spark >= 15 ? 1 : 0,
@@ -252,6 +296,7 @@ export async function sendLiveTalk(def: CastDef, save: SaveState, playerLine: st
     hist: rel.hist.slice(-6),
     race: {
       wins: save.wins,
+      pos: tourRank,
       gr: { w: save.grudgeWins, l: save.grudgeLosses }
     },
     rv: def.racer ? { g: rel.grudge, r: rel.trust } : undefined,

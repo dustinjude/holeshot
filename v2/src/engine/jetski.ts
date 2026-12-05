@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { CharacterWardrobe, InputState, MissionState, SaveState, SkiDef } from "../types";
 import { SKIS } from "../data/skis";
+import { SKI_PAINTS } from "../data/campaign";
 import { waveHeight, waveSlope } from "./waves";
 import type { MiamiWorld } from "./world";
 import { applyWardrobeToRig, buildAccessoryPack, type AccessoryPack } from "./wardrobe";
@@ -160,11 +161,13 @@ interface AiRacer {
   x: number;
   z: number;
   yaw: number;
+  roll: number;
   speed: number;
   gateIdx: number;
   lap: number;
   finished: boolean;
   skill: number;
+  laneOffset: number;
 }
 
 interface PatrolBoat {
@@ -276,14 +279,21 @@ export class JetSkiSystem {
     this.buildPatrolBoats();
   }
 
-  public async setSki(skiId: string) {
-    if (this.currentSkiId === skiId && this.skiMesh) return;
+  private currentPaintId = "default";
+
+  public async setSki(skiId: string, paintId?: string) {
+    if (paintId) this.currentPaintId = paintId;
+    if (this.currentSkiId === skiId && this.skiMesh) {
+      this.applySkiPaint(this.currentPaintId);
+      return;
+    }
     const def = SKIS.find(s => s.id === skiId) || SKIS[0];
     this.currentSkiId = def.id;
     const mesh = await loadSkiModel(def.model);
     if (this.skiMesh) this.group.remove(this.skiMesh);
     this.skiMesh = mesh;
     this.group.add(mesh);
+    this.applySkiPaint(this.currentPaintId);
 
     // Mount real 3D rigged racer onto the jet ski (zero primitive cylinder/sphere!)
     if (!this.mountedRider) {
@@ -296,6 +306,53 @@ export class JetSkiSystem {
         // Ignore if offline
       }
     }
+  }
+
+  public applySkiPaint(paintId: string) {
+    this.currentPaintId = paintId || "default";
+    if (!this.skiMesh) return;
+    const sw = SKI_PAINTS.find(p => p.id === this.currentPaintId);
+    const isDefault = !sw || sw.id === "default";
+    const tint = new THREE.Color(isDefault ? "#ffffff" : sw.hex);
+    this.skiMesh.traverse(o => {
+      if (o instanceof THREE.Mesh) {
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        for (const m of mats) {
+          const sm = m as THREE.MeshStandardMaterial;
+          if (!sm.color) continue;
+          if (isDefault) {
+            sm.color.setHex(0xffffff);
+            sm.emissive.setHex(0x000000);
+            sm.emissiveIntensity = 0;
+          } else {
+            sm.color.copy(tint).lerp(new THREE.Color(0xffffff), 0.32);
+            sm.emissive.copy(tint);
+            sm.emissiveIntensity = 0.08;
+          }
+          sm.needsUpdate = true;
+        }
+      }
+    });
+  }
+
+  public fireHoleshotLaunch(mission: MissionState): "perfect" | "good" | "bog" {
+    const rev = mission.launchRev;
+    if (rev >= 0.64 && rev <= 0.90) {
+      this.speed = 25.5;
+      this.boostMeter = 1.0;
+      this.apexSurge = 1.65;
+      mission.holeshotResult = "perfect";
+      return "perfect";
+    }
+    if (rev >= 0.34 && rev < 0.64) {
+      this.speed = 16.5;
+      this.apexSurge = 0.55;
+      mission.holeshotResult = "good";
+      return "good";
+    }
+    this.speed = 7.5;
+    mission.holeshotResult = "bog";
+    return "bog";
   }
 
   public setRiderVisible(v: boolean) {
@@ -367,9 +424,9 @@ export class JetSkiSystem {
     const base = SKIS.find(s => s.id === save.skiId) || SKIS[0];
     return {
       ...base,
-      topSpeed: base.topSpeed + save.upgrades.engine * 1.4,
-      accel: base.accel + save.upgrades.pump * 1.6,
-      carve: base.carve + save.upgrades.hull * 0.18
+      topSpeed: base.topSpeed + save.upgrades.engine * 1.45,
+      accel: base.accel + save.upgrades.pump * 1.65,
+      carve: base.carve + save.upgrades.hull * 0.19
     };
   }
 
@@ -402,6 +459,16 @@ export class JetSkiSystem {
       this.group.rotation.set(this.pitch, this.yaw, this.roll, "YXZ");
       this.updateWakeAndSpray(dt, t, false);
       return;
+    }
+
+    // 3-2-1 Throttle-Timing Holeshot Launch Rev Meter
+    if (lockedStart) {
+      const revving = input.gas || input.boost || input.moveY < -0.25;
+      if (revving) {
+        mission.launchRev = Math.min(1, mission.launchRev + dt * 0.92);
+      } else {
+        mission.launchRev = Math.max(0, mission.launchRev - dt * 0.62);
+      }
     }
 
     const steer = -input.moveX;
@@ -612,16 +679,25 @@ export class JetSkiSystem {
     (this.sprayPts.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true;
   }
 
-  public async spawnRaceField(grudgeRivalId?: string) {
+  public async spawnRaceField(grudgeRivalId?: string, save?: SaveState) {
     this.clearRaceField();
+    const grudgeBoost = (id: string) => {
+      const g = save?.rels?.[id]?.grudge || 0;
+      return Math.min(0.09, g * 0.0012); // high rivalry grudge raises on-water pace & aggression!
+    };
     const specs: { id: string; name: string; model: string; skill: number }[] = grudgeRivalId
-      ? [{ id: grudgeRivalId, name: grudgeRivalId.toUpperCase(), model: "models/ski-116/", skill: 0.99 }]
+      ? [{
+          id: grudgeRivalId,
+          name: grudgeRivalId.charAt(0).toUpperCase() + grudgeRivalId.slice(1),
+          model: grudgeRivalId === "camille" ? "models/ski-116/" : grudgeRivalId === "sienna" ? "models/ski-apex/" : "models/ski-105/",
+          skill: 0.96 + grudgeBoost(grudgeRivalId)
+        }]
       : [
-          { id: "camille", name: "Camille", model: "models/ski-116/", skill: 1.00 },
-          { id: "nico", name: "Nico", model: "models/ski-105/", skill: 0.96 },
-          { id: "sienna", name: "Sienna", model: "models/ski-apex/", skill: 0.93 },
-          { id: "mateo", name: "Mateo", model: "models/green-black/", skill: 0.90 },
-          { id: "vale", name: "Vale", model: "models/ski-blue/", skill: 0.86 }
+          { id: "camille", name: "Camille", model: "models/ski-116/", skill: 0.99 + grudgeBoost("camille") },
+          { id: "nico", name: "Nico", model: "models/ski-105/", skill: 0.95 + grudgeBoost("nico") },
+          { id: "sienna", name: "Sienna", model: "models/ski-apex/", skill: 0.92 },
+          { id: "mateo", name: "Mateo", model: "models/green-black/", skill: 0.89 },
+          { id: "vale", name: "Vale", model: "models/ski-blue/", skill: 0.85 }
         ];
 
     for (let i = 0; i < specs.length; i++) {
@@ -635,7 +711,9 @@ export class JetSkiSystem {
       } catch {
         // Fallback hull if slow
       }
-      const gx = (i - (specs.length - 1) / 2) * 5.4;
+      // Side-by-side Pro Tour starting grid off Bayfront Marina
+      const laneIdx = i - (specs.length - 1) / 2;
+      const gx = laneIdx * 5.6 + (Math.abs(laneIdx) < 0.2 ? 5.6 : 0);
       const gz = 34;
       g.position.set(gx, -1.0, gz);
       this.scene.add(g);
@@ -646,11 +724,13 @@ export class JetSkiSystem {
         x: gx,
         z: gz,
         yaw: 0,
+        roll: 0,
         speed: 0,
         gateIdx: 0,
         lap: 1,
         finished: false,
-        skill: s.skill
+        skill: s.skill,
+        laneOffset: (i % 2 === 0 ? -1 : 1) * (1.8 + (i % 3) * 1.1)
       });
     }
   }
@@ -665,27 +745,52 @@ export class JetSkiSystem {
     if (mission.countdown > 0) {
       for (const r of this.aiRacers) {
         r.group.position.set(r.x, waveHeight(r.x, r.z, t) + 0.08, r.z);
+        r.group.rotation.set(0, 0, 0, "YXZ");
       }
       return;
     }
     const gates = world.raceGates;
+    const gLen = gates.length;
     for (const r of this.aiRacers) {
       if (r.finished) {
         r.speed *= Math.exp(-1.5 * dt);
+        r.roll *= Math.exp(-4 * dt);
       } else {
-        const g = gates[r.gateIdx % gates.length];
-        const dx = g.x - r.x, dz = g.z - r.z, d = Math.hypot(dx, dz);
-        const wantYaw = Math.atan2(dx, dz);
+        const g = gates[r.gateIdx % gLen];
+        const nextG = gates[(r.gateIdx + 1) % gLen];
+        // Aim slightly inside the turn apex using gate orientation + personal racing line
+        const apexSign = g.turnDir === "right" ? -1 : g.turnDir === "left" ? 1 : 0;
+        const lateral = apexSign * 3.2 + r.laneOffset * 0.55;
+        const rightX = -Math.cos(g.yaw);
+        const rightZ = Math.sin(g.yaw);
+        const aimX = g.x + rightX * lateral;
+        const aimZ = g.z + rightZ * lateral;
+
+        const dx = aimX - r.x, dz = aimZ - r.z;
+        const dCenter = Math.hypot(g.x - r.x, g.z - r.z);
+        // Smooth lookahead blend into next gate when within 22m of current gate
+        const lookBlend = Math.max(0, Math.min(0.45, (22 - dCenter) / 36));
+        const tx = dx * (1 - lookBlend) + (nextG.x - r.x) * lookBlend;
+        const tz = dz * (1 - lookBlend) + (nextG.z - r.z) * lookBlend;
+
+        const wantYaw = Math.atan2(tx, tz);
         let diff = (wantYaw - r.yaw) % (Math.PI * 2);
         if (diff > Math.PI) diff -= Math.PI * 2;
         if (diff < -Math.PI) diff += Math.PI * 2;
-        r.yaw += Math.max(-2.7 * dt, Math.min(2.7 * dt, diff));
-        const cornerBrake = Math.abs(diff) > 0.65 ? 0.78 : 1.0;
-        const targetSpd = 30.2 * r.skill * cornerBrake;
-        r.speed += (targetSpd - r.speed) * (1 - Math.exp(-2.8 * dt));
-        if (d < 13.5) {
+        const maxTurn = 3.1 * dt;
+        const stepYaw = Math.max(-maxTurn, Math.min(maxTurn, diff));
+        r.yaw += stepYaw;
+
+        const targetRoll = Math.max(-0.42, Math.min(0.42, -(stepYaw / Math.max(0.001, dt)) * 0.14));
+        r.roll += (targetRoll - r.roll) * (1 - Math.exp(-8 * dt));
+
+        // Realistic corner entry scrub + mild competitive pack elasticity
+        const cornerBrake = Math.abs(diff) > 0.72 ? 0.76 : Math.abs(diff) > 0.38 ? 0.90 : 1.0;
+        const targetSpd = 30.8 * r.skill * cornerBrake;
+        r.speed += (targetSpd - r.speed) * (1 - Math.exp(-3.1 * dt));
+        if (dCenter < g.rad) {
           r.gateIdx++;
-          if (r.gateIdx >= gates.length) {
+          if (r.gateIdx >= gLen) {
             r.gateIdx = 0;
             r.lap++;
             if (r.lap > mission.laps) r.finished = true;
@@ -695,22 +800,76 @@ export class JetSkiSystem {
       r.x += Math.sin(r.yaw) * r.speed * dt;
       r.z += Math.cos(r.yaw) * r.speed * dt;
       r.group.position.set(r.x, waveHeight(r.x, r.z, t) + 0.08, r.z);
-      r.group.rotation.set(-0.06, r.yaw, 0, "YXZ");
+      r.group.rotation.set(-0.06, r.yaw, r.roll, "YXZ");
     }
   }
 
-  public getRaceRank(world: MiamiWorld, mission: MissionState): number {
+  private raceProgressScore(world: MiamiWorld, lap: number, gateIdx: number, px: number, pz: number): number {
     const gLen = world.raceGates.length;
-    const score = (lap: number, gateIdx: number, px: number, pz: number) => {
-      const g = world.raceGates[gateIdx % gLen];
-      return lap * 10000 + gateIdx * 1000 - Math.hypot(g.x - px, g.z - pz);
-    };
-    const myScore = score(mission.lap, mission.nextGate, this.x, this.z);
+    const g = world.raceGates[gateIdx % gLen];
+    return lap * 10000 + gateIdx * 1000 - Math.hypot(g.x - px, g.z - pz);
+  }
+
+  public getRaceRank(world: MiamiWorld, mission: MissionState): number {
+    const myScore = this.raceProgressScore(world, mission.lap, mission.nextGate, this.x, this.z);
     let rank = 1;
     for (const r of this.aiRacers) {
-      if (score(r.lap, r.gateIdx, r.x, r.z) > myScore) rank++;
+      if (this.raceProgressScore(world, r.lap, r.gateIdx, r.x, r.z) > myScore) rank++;
     }
     return rank;
+  }
+
+  // Live rival split gap in seconds (e.g., "-0.4s CAMILLE" when chasing, "+0.8s NICO" when leading)
+  public getRaceSplitGap(world: MiamiWorld, mission: MissionState): { text: string; ahead: boolean } {
+    if (!this.aiRacers.length) return { text: "", ahead: true };
+    const myScore = this.raceProgressScore(world, mission.lap, mission.nextGate, this.x, this.z);
+    const refSpd = Math.max(18, this.speed || 26);
+
+    let bestAhead: { r: AiRacer; diffMeters: number } | null = null;
+    let bestBehind: { r: AiRacer; diffMeters: number } | null = null;
+
+    for (const r of this.aiRacers) {
+      const rScore = this.raceProgressScore(world, r.lap, r.gateIdx, r.x, r.z);
+      // Convert progress score gap cleanly into approximate course meters (~105m per gate)
+      const gateGap = (r.lap * world.raceGates.length + r.gateIdx) - (mission.lap * world.raceGates.length + mission.nextGate);
+      const curG = world.raceGates[mission.nextGate % world.raceGates.length];
+      const rG = world.raceGates[r.gateIdx % world.raceGates.length];
+      const dMine = Math.hypot(curG.x - this.x, curG.z - this.z);
+      const dRival = Math.hypot(rG.x - r.x, rG.z - r.z);
+      const meters = gateGap * 92 + (dMine - dRival);
+
+      if (rScore > myScore) {
+        if (!bestAhead || meters < bestAhead.diffMeters) {
+          bestAhead = { r, diffMeters: Math.max(2, meters) };
+        }
+      } else {
+        const behindM = Math.max(2, -meters);
+        if (!bestBehind || behindM < bestBehind.diffMeters) {
+          bestBehind = { r, diffMeters: behindM };
+        }
+      }
+    }
+
+    if (bestAhead) {
+      const sec = Math.min(29.9, bestAhead.diffMeters / refSpd);
+      return { text: `-${sec.toFixed(1)}s ${bestAhead.r.name.toUpperCase()}`, ahead: false };
+    }
+    if (bestBehind) {
+      const sec = Math.min(29.9, bestBehind.diffMeters / refSpd);
+      return { text: `+${sec.toFixed(1)}s ${bestBehind.r.name.toUpperCase()}`, ahead: true };
+    }
+    return { text: "", ahead: true };
+  }
+
+  public getFinishOrderIds(world: MiamiWorld, mission: MissionState): string[] {
+    const entries: { id: string; score: number }[] = [
+      { id: "player", score: this.raceProgressScore(world, mission.lap, mission.nextGate, this.x, this.z) }
+    ];
+    for (const r of this.aiRacers) {
+      entries.push({ id: r.id, score: this.raceProgressScore(world, r.lap, r.gateIdx, r.x, r.z) });
+    }
+    entries.sort((a, b) => b.score - a.score);
+    return entries.map(e => e.id);
   }
 
   private buildPatrolBoats() {

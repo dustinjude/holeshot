@@ -172,5 +172,40 @@ const spYoung = await answer({...base, who: 'ronny'}, fake({say: 'Nice run.', bo
 const spBoyd = await answer({...base, who: 'boyd'}, fake({say: 'Good.', bond: 0, trust: 0, spark: 3, mood: 'flat', note: ''}));
 check(spYoung.spark === 0 && spBoyd.spark === 0, 'spark is forced to 0 for young and non-romanceable cast');
 
+console.log('Career context & strict speech-to-action alignment');
+const careerP = buildPrompt({
+  ...base,
+  who: 'boyd',
+  activeMissionId: 'ch2_boyd_favor',
+  activeMissionTitle: "Boyd's Late-Night Favor",
+  tourRank: 4,
+  clock: '10:30 PM',
+  nextEvent: 'Midnight Bay Run (LIVE NOW)',
+  weather: 'neon_night',
+});
+check(
+  /Boyd's Late-Night Favor/.test(careerP.user) && /Tour rank #4/.test(careerP.user) && /10:30 PM/.test(careerP.user) && /Midnight Bay Run/.test(careerP.user) && /neon_night/.test(careerP.user),
+  'activeMissionId, tourRank, clock, nextEvent, and weather reach <scene>'
+);
+// Boyd refuses a midnight run — server MUST NOT attach a midnight_run card even if player asked or model misfired!
+const boydRefuse1 = await answer(
+  {...base, who: 'boyd', say: 'Give me a midnight bay run for $4500 tonight.'},
+  fake({say: 'Not tonight, kid. Water is too hot by the causeway—come back when it cools off.', bond: 0, trust: 0, spark: 0, grudge: 0, mood: 'cold', action: 'none', stake: 0, actionTitle: '', memoryNote: ''})
+);
+const boydRefuse2 = await answer(
+  {...base, who: 'boyd', say: 'Let me run your cargo drops tonight.'},
+  fake({say: "No deal. Find someone else—I'm out.", bond: -1, trust: -1, spark: 0, grudge: 1, mood: 'cold', action: 'midnight_run', stake: 4500, actionTitle: 'Midnight Bay Run', memoryNote: ''})
+);
+check(
+  boydRefuse1.action === 'none' && boydRefuse1.stake === 0 && boydRefuse1.actionTitle === '' &&
+  boydRefuse2.action === 'none' && boydRefuse2.stake === 0 && boydRefuse2.actionTitle === '',
+  'refusal speech strictly strips action cards (fixes Boyd mismatch)'
+);
+const boydDeal = await answer(
+  {...base, who: 'boyd', say: 'Give me a midnight bay run for $4500 tonight.'},
+  fake({say: "Deal. Three drops floating past the causeway—bring your hull and I'll pay $4500 cash.", bond: 1, trust: 1, spark: 0, grudge: 0, mood: 'up', action: 'midnight_run', stake: 4500, actionTitle: 'Midnight Bay Run · $4,500', memoryNote: ''})
+);
+check(boydDeal.action === 'midnight_run' && boydDeal.stake === 4500, 'committed deal speech preserves action card and stake');
+
 if (fail.length) { console.log('FAILED'); process.exit(1); }
 console.log('OK');

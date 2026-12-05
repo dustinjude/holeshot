@@ -273,7 +273,7 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
       ? `Score spark (-2 to 3) for romantic chemistry and tension: 0 for ordinary talk, 1–3 when flirting, vulnerability, or electric tension truly lands, negative if awkward or cold.`
       : `Set spark to 0 (no romance with ${p.n}).`,
     `Set note only if the player made a genuinely new, concrete promise, confession, threat or kindness not already in memory (<=10 plain words, e.g. "Promised to come back after Havasu"); otherwise empty string.`,
-    `Set action to "none" unless ${p.n} genuinely agrees to or initiates a concrete next move in this reply: "hangout" (grab a drink/food/jam/hang out together now), "walk" (walk the dock/marina together), "race" (line up a water race/sprint), "tune" (gives a concrete ski setup/wrench tip), "makeup" (clears tension/jealousy or reconciles), "plan" (concrete meetup plan for later)` + (romOk ? `, "date" (agrees to go out on a romantic date), or "commit" (agrees to define/deepen the relationship).` : `. Never use "date" or "commit" for ${p.n}.`) + ` Set actionNote to a short plain label (<=40 chars) when action is not "none", else "".`,
+    `Set action to "none" unless ${p.n} genuinely accepts, confirms, or initiates a concrete deal in this reply: "grudge_race" (water duel), "side_bet" (cash wager), "midnight_run" (late-night offshore drop run), "free_repair" (hull patch), "tune_boost" (wrench tune), "sponsor_deal" (sponsor stipend/photo pass), "walk_with_me" (walk/roll together), "stunt_challenge" (big-air challenge)` + (romOk ? `, or "date" (romantic hangout/date).` : `. Never use "date" for ${p.n}.`) + ` CRITICAL ALIGNMENT: Whenever action is NOT "none", ${p.n}'s spoken say line MUST verbally agree to and commit to that exact deal/stake. If ${p.n} refuses, declines, deflects, or tells the player no/later in say, you MUST set action to "none", stake to 0, and actionTitle to "".`,
   ].join("\n");
 
   const caps = body.caps && typeof body.caps === "object" ? body.caps : {};
@@ -284,11 +284,28 @@ export function buildPrompt(body: any): { system: string; user: string; who: str
     caps.walk ? "currently at a walkable marina dock" : "",
   ].filter(Boolean);
 
+  // Career & Live Miami context (activeMissionId, tourRank, clock, nextEvent, weather)
+  const careerBits: string[] = [];
+  const activeMissionId = clip(body.activeMissionId, 40);
+  const activeMissionTitle = clip(body.activeMissionTitle, 56);
+  if (activeMissionId || activeMissionTitle) {
+    careerBits.push(`Active story goal: ${activeMissionTitle || activeMissionId}${activeMissionId && activeMissionTitle ? ` (${activeMissionId})` : ""}`);
+  }
+  const tourRank = num(body.tourRank, 0, 20, 0);
+  if (tourRank > 0) careerBits.push(`Tour rank #${tourRank}`);
+  const clockStr = clip(body.clock, 18);
+  const nextEvStr = clip(body.nextEvent, 56);
+  if (nextEvStr) careerBits.push(`Next event: ${nextEvStr}`);
+  const weatherStr = clip(body.weather, 24);
+  if (weatherStr) careerBits.push(`Weather: ${weatherStr}`);
+
   const where = `${at ? "Place: " + at : "Somewhere"} in ${town ? town.n : "the town the tour is in this week"}`;
+  const timeStamp = clockStr ? `${clockStr} on day ${num(body.day, 1, 999, 1)}` : `${num(body.hour, 0, 23, 12)}:00 on day ${num(body.day, 1, 999, 1)}`;
   const user = [
     `<scene>`,
-    remote ? `A phone call. ${p.n} is not with the player. ${where}, where the player is. Time: ${num(body.hour, 0, 23, 12)}:00 on day ${num(body.day, 1, 999, 1)} of the season.`
-      : `${where}. Time: ${num(body.hour, 0, 23, 12)}:00 on day ${num(body.day, 1, 999, 1)} of the season.`,
+    remote ? `A phone call. ${p.n} is not with the player. ${where}, where the player is. Time: ${timeStamp} of the season.`
+      : `${where}. Time: ${timeStamp} of the season.`,
+    careerBits.length ? `${careerBits.join(". ")}.` : "",
     `${p.n} today: ${p.mood?.[mood] || p.mood?.flat || ""}`,
     `${p.n} ${STAGE[stage + 1]}. ${state ? STATES[state] : ""}`.trim(),
     `Closeness ${num(body.bond, 0, 100)} of 100. Trust ${num(body.trust, 0, 100)} of 100.${stage < 0 || mood === "cold" ? " " + p.n + " is cold toward the player; " + g + " would normally say: " + p.cold : ""}`,
@@ -383,6 +400,14 @@ function parseDollarStake(text: string): number {
   return Math.max(100, Math.min(25000, parseInt(m[1], 10) || 0));
 }
 
+// Strict speech-to-action refusal detector: if an NPC's spoken line refuses or deflects, never emit a conflicting deal card!
+const REFUSAL_RE = /\b(no deal|not tonight|not happening|ain't happening|forget it|hard pass|i'll pass|pass on that|can't do|won't do|won't run|not running|no runs|no way|too hot|not right now|not interested|come back when|earn my trust|find someone else|count me out|i'm out|off the table|don't think so|save your breath|keep walking|not with you|maybe another time|not today)\b/i;
+const COMMIT_RE = /\b(deal|you're on|line up|meet me|let's run|let's race|bring your ski|i'll patch|i'll tune|grab the drops|three drops|envelopes|i'm in|let's go|walk with|sandbar|tonight's good|put it up|shake on it|bet|wager|sponsor|bonus|stunt|ramp|slip one|gantry)\b/i;
+
+export function isRefusalSpeech(say: string): boolean {
+  return REFUSAL_RE.test(say);
+}
+
 // Asks Gemini 4 Neon for the line. client is passed in so the logic can be tested without the network. A line that matches
 // the crisis list never reaches the client.
 export async function answer(body: any, client: TalkClient): Promise<Reply> {
@@ -418,10 +443,18 @@ export async function answer(body: any, client: TalkClient): Promise<Reply> {
   let actionTitle = rawTitle;
 
   const plSay = String(body?.say || "");
-  const mentionedStake = parseDollarStake(plSay) || parseDollarStake(say);
+  const mentionedStake = parseDollarStake(say) || parseDollarStake(plSay);
+  const refused = isRefusalSpeech(say);
+  const committed = COMMIT_RE.test(say);
 
-  // Guarantee explicit player challenges/asks never dead-end as action:"none" with zero deltas!
-  if (action === "none") {
+  // Enforce strict Speech-to-Action Alignment:
+  // If the NPC verbally refused/deflected (e.g., Boyd turning down a run), NEVER emit a deal card!
+  if (refused) {
+    action = "none";
+    stake = 0;
+    actionTitle = "";
+  } else if (action === "none" && committed) {
+    // Only upgrade action:"none" when the NPC's own spoken line clearly committed to the player's ask!
     const wantsRace = /\b(race|grudge|duel|line up|buoy|run me|beat you)\b/i.test(plSay);
     const wantsBet = /\b(bet|wager|\$\d+)\b/i.test(plSay);
     const wantsRun = /\b(midnight|drop|smuggl|cargo|patrol run|bay run)\b/i.test(plSay);
@@ -470,7 +503,7 @@ export async function answer(body: any, client: TalkClient): Promise<Reply> {
       actionTitle = actionTitle || "Roll Together";
       if (!bond) bond = 1;
     }
-  } else {
+  } else if (action !== "none") {
     if (!stake && (action === "grudge_race" || action === "side_bet" || action === "midnight_run" || action === "sponsor_deal" || action === "stunt_challenge")) {
       stake = mentionedStake || (action === "midnight_run" ? 4500 : action === "grudge_race" ? 1500 : 750);
     }

@@ -21,38 +21,70 @@
 
   <!-- Portrait One-Handed GTA HUD (Instant-Play, Top 25% Strictly Read-Only) -->
   <div id="hud" class="hud">
-    <!-- Top Bar (Strictly Read-Only Telemetry: Zone, Cash, Rep, Wanted Stars, Weather) -->
+    <!-- Top Bar (Strictly Read-Only Telemetry: Active Gold Mission, Live Miami Clock, Cash, Tour Rank, Wanted Stars) -->
     <div class="hud-top">
       <div class="hud-left">
         <div id="hud-zone" class="zone-pill">BAYFRONT MARINA</div>
+        <div id="hud-story" class="story-pill">
+          <div class="story-kicker" id="hud-story-ch">★ CH.1 · MAIN MISSION</div>
+          <div class="story-title" id="hud-story-title">Meet Rory at Pit Row</div>
+          <div class="story-sub" id="hud-story-sub">Talk to Rory at Pit Row for your Pro Tour Wildcard</div>
+        </div>
         <div id="hud-obj" class="obj-pill" hidden></div>
       </div>
       <div class="hud-right">
-        <div class="stat-cash" id="hud-cash">$1,800</div>
+        <div class="stat-top-row">
+          <span id="hud-rank" class="rank-badge">#6 PRO</span>
+          <div class="stat-cash" id="hud-cash">$1,800</div>
+        </div>
+        <div class="stat-clock" id="hud-clock">DAY 1 · 3:45 PM</div>
         <div class="stat-meta">
-          <span id="hud-rep">REP 120</span>
+          <span id="hud-next-ev">QUAL IN 1h 45m</span>
           <span class="dot">·</span>
-          <span id="hud-time">GOLDEN CHOP</span>
+          <span id="hud-time">CHOP</span>
         </div>
         <div id="hud-stars" class="stars" aria-label="Wanted level"></div>
+      </div>
+    </div>
+
+    <!-- Incoming Character Text / Call Alert Banner (Read-Only) -->
+    <div id="alert-banner" class="alert-banner" hidden>
+      <div class="alert-dot" id="alert-dot"></div>
+      <div class="alert-copy">
+        <b id="alert-from">RORY · TEXT ALERT</b>
+        <span id="alert-text">Gate opens in 45m—bring your hull to the gantry.</span>
       </div>
     </div>
 
     <!-- Read-Only Live GPS Directional Compass Pill -->
     <div id="nav-pill" class="nav-pill" hidden>
       <span id="nav-arrow" class="nav-arrow">▲</span>
-      <b id="nav-label">SANDBAR PARTY</b>
-      <span id="nav-dist">142m</span>
+      <b id="nav-label">RORY · PIT ROW</b>
+      <span id="nav-dist">18m</span>
     </div>
 
     <!-- Read-Only Race / Chase / Stunt Telemetry Banner -->
     <div id="banner" class="banner" hidden></div>
+
+    <!-- Impossible-to-Miss Turn Apex Callout (Flashes within 70m of Turn Arch) -->
+    <div id="apex-cue" class="apex-cue" hidden>◀ SHARP LEFT</div>
+
+    <!-- 3-2-1 Throttle-Timing Holeshot Launch Rev Gauge -->
+    <div id="holeshot-box" class="holeshot-box" hidden>
+      <div class="hs-lbl">HOLD GAS IN GREEN FOR HOLESHOT!</div>
+      <div class="hs-track">
+        <div class="hs-sweet"></div>
+        <div id="hs-fill" class="hs-fill"></div>
+      </div>
+    </div>
+
     <div id="race-hud" class="race-hud" hidden>
       <div class="rh-pos" id="rh-pos">1ST<span>/6</span></div>
       <div class="rh-mid">
         <div id="rh-lap">LAP 1 / 2</div>
         <div id="rh-time">0:00.0</div>
       </div>
+      <div id="rh-split" class="rh-split" hidden>-0.4s CAMILLE</div>
     </div>
 
     <!-- Toast Notification -->
@@ -69,6 +101,7 @@
       <div class="bot-left">
         <div class="bot-chips">
           <button id="rh-quit" class="chip-btn danger" type="button" hidden>EXIT EVENT</button>
+          <button id="btn-skip-quick" class="chip-btn gold" type="button">⏭ SKIP TO EVENT</button>
           <button id="btn-gps-clear" class="chip-btn" type="button" hidden>GPS ✕</button>
           <button id="comp-pill" class="chip-btn" type="button" hidden></button>
         </div>
@@ -87,7 +120,7 @@
       <div class="act-col">
         <div class="act-row-sm">
           <button id="btn-cam" class="fab sm" type="button" title="Camera">CAM</button>
-          <button id="btn-phone" class="fab sm phone" type="button" title="GTA Phone">📱</button>
+          <button id="btn-phone" class="fab sm phone" type="button" title="Miami Phone">📱<span id="phone-badge" class="phone-badge" hidden>1</span></button>
         </div>
 
         <!-- On-Foot Contextual Actions -->
@@ -131,6 +164,18 @@
   <!-- Offline Connectivity Indicator -->
   <div id="offline-pill" class="offline-pill" hidden>OFFLINE · LOCAL SAVE ONLY</div>
 
+  <!-- Post-Race Podium & Live Pro Tour Standings Modal -->
+  <div id="podium-modal" class="podium-modal" hidden>
+    <div class="podium-card">
+      <div class="podium-kicker" id="pod-kicker">MIAMI PRO TOUR OFFICIAL HEAT</div>
+      <div class="podium-rank" id="pod-rank">1ST PLACE</div>
+      <div class="podium-meta" id="pod-meta">+$3,500 · +25 PTS · PERFECT HOLESHOT</div>
+      <div class="podium-story" id="pod-story" hidden></div>
+      <div class="standings-wrap" id="pod-standings"></div>
+      <button id="pod-close" class="podium-btn" type="button">CONTINUE CAREER</button>
+    </div>
+  </div>
+
   <!-- Cinematic Multi-Angle Live AI Dialogue Overlay -->
   <div id="dlg" class="dlg" hidden>
     <div class="dlg-head">
@@ -157,21 +202,19 @@
     </form>
   </div>
 
-  <!-- Slide-Up GTA Smartphone -->
+  <!-- Slide-Up GTA Smartphone (Clean 4-Tab Architecture: Today, Map, Crew, Ski) -->
   <div id="phone" class="phone-sheet" hidden>
     <div class="phone-frame">
       <div class="phone-island"></div>
       <div class="phone-bar">
-        <span id="ph-clock">8:42 PM</span>
-        <span class="ph-net">5G · BAYFRONT</span>
+        <span id="ph-clock">DAY 1 · 3:45 PM</span>
+        <span class="ph-net">5G · MIAMI TOUR</span>
       </div>
       <div class="phone-tabs" id="phone-tabs">
+        <button data-tab="today" class="active" type="button">Today</button>
         <button data-tab="map" type="button">Map</button>
-        <button data-tab="missions" class="active" type="button">Events</button>
-        <button data-tab="contacts" type="button">Crew</button>
-        <button data-tab="style" type="button">Style</button>
-        <button data-tab="garage" type="button">Garage</button>
-        <button data-tab="vibe" type="button">Vibe</button>
+        <button data-tab="crew" type="button">Crew</button>
+        <button data-tab="ski" type="button">Ski</button>
       </div>
       <div id="phone-body" class="phone-body"></div>
       <button id="phone-close" class="phone-home" type="button">Close Phone</button>
