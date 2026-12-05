@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#071824" />
+  <title>HOLESHOT · Next (Step 0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="ov"></canvas>
+
+  <!-- Live Race HUD -->
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="metric"><span class="k">POS</span><b id="hPos">1</b><small id="hPosN">/10</small></div>
+      <div class="metric"><span class="k">LAP</span><b id="hLap">1</b><small id="hLapN">/3</small></div>
+      <div class="metric metric-time"><span class="k">TIME</span><b id="hTime">0:00.0</b></div>
+      <div class="metric"><span class="k">MPH</span><b id="hMph">0</b></div>
+    </div>
+    <div class="hud-sub">
+      <div class="flow-strip" id="hFlow">
+        <span class="k">FLOW</span>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="rev-wrap">
+        <div class="rev-track"><div class="rev-fill" id="hRev"></div></div>
+        <span class="rpm-txt" id="hRpm">1,800 RPM</span>
+      </div>
+    </div>
+
+    <div class="hud-left">
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause">II</button>
+      <div class="gaps">
+        <div id="hGapA" class="gap"></div>
+        <div id="hGapB" class="gap"></div>
+      </div>
+      <div id="hPerf" class="perf-pill">60 FPS · 0 DRW</div>
+    </div>
+
+    <!-- Wide Turn Callout Banner (ahead of each turn gate arch) -->
+    <div id="turnCue" class="turn-cue" hidden>
+      <span id="turnDir" class="turn-dir">◄</span>
+      <span id="turnLabel" class="turn-label">LEFT APEX</span>
+      <span id="turnDist" class="turn-dist">120m</span>
+    </div>
+
+    <!-- Pre-start hint banner -->
+    <div id="banner" class="banner" hidden>
+      <div id="banTitle" class="ban-title">LAKE HAVASU · 3 LAPS</div>
+      <div id="banHint" class="ban-hint">Tap the moment the band drops. Hold left/right to steer, hold both sides to brake.</div>
+    </div>
+
+    <!-- Center race callout flash (2, 1, GO!, HOLESHOT, FULL FLOW, MISSED BUOY) -->
+    <div id="flash" class="flash"></div>
+
+    <!-- Touch side-pad visual feedback -->
+    <div class="pads" id="pads">
+      <div id="padL" class="pad">‹</div>
+      <div id="padR" class="pad">›</div>
+    </div>
+  </div>
+
+  <!-- Setup / Launch Overlay (shows live 3D Miami Ski #40 orbiting right on the water!) -->
+  <div id="setup" class="sheet-wrap">
+    <div class="setup-head">
+      <div class="eyebrow">HOLESHOT NEXT · STEP 0 · /n/</div>
+      <h1>BAY RACE</h1>
+      <p id="setupSub" class="sub">Plate One physics · modern Three.js · Dustin #40 on Miami hull</p>
+    </div>
+
+    <div class="setup-dock">
+      <div class="row-label">COURSE</div>
+      <div id="courseStrip" class="chip-row scroll-x"></div>
+
+      <div class="row-grid">
+        <div>
+          <div class="row-label">RIVALS</div>
+          <div id="diffStrip" class="chip-row"></div>
+        </div>
+        <div>
+          <div class="row-label">AIDS &amp; VIEW</div>
+          <div id="optStrip" class="chip-row"></div>
+        </div>
+      </div>
+
+      <div class="launch-row">
+        <button id="goBtn" class="btn-primary" type="button">DROP THE BAND</button>
+        <a class="btn-ghost" href="/">Plate One</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="eyebrow">PAUSED</div>
+      <h2>RACE MENU</h2>
+      <div class="modal-opts" id="pauseOpts"></div>
+      <div class="stack">
+        <button id="resumeBtn" class="btn-primary" type="button">Resume Race</button>
+        <button id="reportBtn" class="btn-accent" type="button">Report / Pin 3D Spot (30s Replay)</button>
+        <button id="restartBtn" class="btn-ghost" type="button">Restart Race</button>
+        <button id="setupBtn" class="btn-ghost" type="button">Change Course</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spatial Report / Pin Overlay -->
+  <div id="pinOverlay" class="pin-overlay" hidden>
+    <div id="pinCrosshair" class="pin-crosshair" hidden></div>
+    <div class="pin-top-banner">
+      <span id="pinPrompt">Tap any spot on the 3D scene to pin it</span>
+      <button id="pinCancel" class="btn-sm" type="button">Cancel</button>
+    </div>
+    <div id="pinDrawer" class="pin-drawer" hidden>
+      <div class="pin-meta">
+        <span id="pinWorldTxt">World: --</span>
+        <span id="pinPerfTxt">-- FPS</span>
+      </div>
+      <div class="chip-row" id="pinTags">
+        <button type="button" class="chip on" data-tag="Handling">Handling</button>
+        <button type="button" class="chip" data-tag="Visuals">Visuals</button>
+        <button type="button" class="chip" data-tag="Camera">Camera</button>
+        <button type="button" class="chip" data-tag="Perf">Perf</button>
+        <button type="button" class="chip" data-tag="Bug">Bug</button>
+      </div>
+      <textarea id="pinNote" rows="2" maxlength="380" placeholder="What felt off or looked wrong here?"></textarea>
+      <div class="pin-actions">
+        <button id="pinSubmit" class="btn-primary" type="button">Save 30s Replay &amp; Get Code</button>
+      </div>
+      <div id="pinResult" class="pin-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- Finish Results Sheet -->
+  <div id="result" class="modal-backdrop" hidden>
+    <div class="modal-card result-card">
+      <div class="eyebrow" id="resEyebrow">CHECKERED FLAG</div>
+      <h2 id="resTitle">1st PLACE</h2>
+      <div id="resStats" class="res-stats"></div>
+      <ol id="resBoard" class="res-board"></ol>
+      <div class="launch-row">
+        <button id="againBtn" class="btn-primary" type="button">Race Again</button>
+        <button id="resReportBtn" class="btn-accent" type="button">Pin Clip</button>
+        <button id="resSetupBtn" class="btn-ghost" type="button">Courses</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

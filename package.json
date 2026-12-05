@@ -8,6 +8,8 @@
     "build": "node build.mjs",
     "build:v1": "node build.mjs",
     "build:v2": "tsc && vite build",
+    "build:next": "node tools/next/mkcore.mjs && npx tsc -p app/tsconfig.json --noEmit && npx vite build --config app/vite.config.ts",
+    "test:next": "node tools/next/mkcore.mjs && node tools/next/check-parity.mjs && node tools/next/replay.mjs --self-test",
     "start": "npm run build && node serve.mjs",
     "sim": "node tools/sim.mjs",
     "sim:pro": "node tools/sim.mjs --pro",

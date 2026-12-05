@@ -15,10 +15,10 @@ const json = (o: unknown, status = 200) => Response.json(o, { status, headers: f
 const clip = (v: unknown, n: number) =>
   String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
 
-function makeId(): string {
+function makeId(prefix = "HS-"): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const b = randomBytes(4);
-  let out = "HS-";
+  let out = prefix;
   for (let i = 0; i < 4; i++) out += chars[b[i] % chars.length];
   return out;
 }
@@ -29,7 +29,7 @@ export default async (req: Request, context: Context) => {
 
   if (req.method === "GET") {
     if (idParam) {
-      if (!/^HS-[A-Z0-9]{4,8}$/.test(idParam)) return json({ error: "invalid id" }, 400);
+      if (!/^(HS|R)-[A-Z0-9]{4,8}$/.test(idParam)) return json({ error: "invalid id" }, 400);
       const pin = await store.get("pin/" + idParam, { type: "json" }).catch(() => null);
       if (!pin) return json({ error: "not found" }, 404);
       return json(pin);
@@ -68,9 +68,9 @@ export default async (req: Request, context: Context) => {
   }
 
   const replay30s = Array.isArray(body?.replay30s) ? body.replay30s.slice(-65) : [];
-  const inputs30s = Array.isArray(body?.inputs30s) ? body.inputs30s.slice(-320) : [];
+  const inputs30s = Array.isArray(body?.inputs30s) ? body.inputs30s.slice(-1800) : [];
   const raceCfg = body?.raceCfg && typeof body.raceCfg === "object" ? body.raceCfg : null;
-  const id = makeId();
+  const id = makeId(body?.app === "next" ? "R-" : "HS-");
   const createdAt = new Date().toISOString();
 
   const record = {

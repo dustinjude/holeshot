@@ -6,6 +6,7 @@
 // on window.__hs (see tests/smoke.mjs).
 import {readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync, mkdtempSync, renameSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {join, relative, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {compile} from './tools/packs.mjs';
@@ -122,4 +123,8 @@ const total = allFiles.reduce((a, f) => a + statSync(join(STAGE, f)).size, 0);
 if (existsSync(DIST)) renameSync(DIST, OLD);
 renameSync(STAGE, DIST);
 rmSync(OLD, {recursive: true, force: true});
+if (!TEST && existsSync(join(ROOT, 'app/vite.config.ts'))) {
+  execFileSync(process.execPath, [join(ROOT, 'tools/next/mkcore.mjs')], {cwd: ROOT, stdio: 'inherit'});
+  execFileSync(join(ROOT, 'node_modules/.bin/vite'), ['build', '--config', 'app/vite.config.ts'], {cwd: ROOT, stdio: 'inherit'});
+}
 console.log(`built ${relative(ROOT, OUT)}/ (${allFiles.length + 1} files, ${kb(total)}), game.js ${kb(game.length)}, tour.js ${kb(tour.length)}, cache ${version}`);
