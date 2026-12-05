@@ -18,6 +18,11 @@ export class RaceCamera {
   public fx = 1;
   public fz = 0;
 
+  private latSwing = 0;
+  private distDyn = 0;
+  private rollDyn = 0;
+  private prevV = 0;
+
   private ray = new THREE.Raycaster();
   private ndc = new THREE.Vector2();
   private waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -32,6 +37,10 @@ export class RaceCamera {
     this.cy = 0;
     this.sw = 0;
     this.td = 0;
+    this.latSwing = 0;
+    this.distDyn = 0;
+    this.rollDyn = 0;
+    this.prevV = session.pl.v;
     this.cx = session.pl.x - Math.cos(this.ch) * 90;
     this.cz = session.pl.y - Math.sin(this.ch) * 90;
   }
@@ -52,6 +61,9 @@ export class RaceCamera {
     const setup = session.mode === 'setup';
     const q = Math.min(1, pl.v / VMAX);
 
+    const accel = dt > 0.0005 ? clamp((pl.v - this.prevV) / dt / 180, -1, 1) : 0;
+    this.prevV = pl.v;
+
     this.sw += ((session.mode === 'done' ? 2.5 : 0) - this.sw) * Math.min(1, dt * 0.8);
     const isHelm = session.cfg.cam === 'helmet' && racing;
 
@@ -64,32 +76,43 @@ export class RaceCamera {
 
     if (setup) {
       // Heroic 3/4 orbit showcasing Dustin #40 on the Miami ski right on the starting grid!
-      const orbitA = pl.h + Math.PI + Math.sin(session.clock * 0.22) * 0.42 + 0.34;
+      const orbitA = pl.h + Math.PI + Math.sin(session.clock * 0.26) * 0.44 + 0.34;
       px = pl.x + Math.cos(orbitA) * 76;
       pz = pl.y + Math.sin(orbitA) * 76;
-      py = 29;
+      py = 29 + Math.sin(session.clock * 0.9) * 1.1;
       tx = pl.x + Math.cos(pl.h) * 28;
       tz = pl.y + Math.sin(pl.h) * 28;
       ty = 11;
       this.ch = pl.h;
       this.td = 0;
+      this.latSwing = 0;
+      this.distDyn = 0;
+      this.rollDyn = 0;
     } else if (isHelm) {
       const ch = Math.cos(pl.h);
       const sh = Math.sin(pl.h);
       const hop = pl.air > 0 ? Math.max(0, pl.z - pl.hw) : 0;
       const up = (2.2 * hop) / (1 + hop / 30);
-      const into = pl.lean * 0.32;
+      const into = pl.lean * 0.34;
       px = pl.x + ch * 3;
       pz = pl.y + sh * 3;
       py = 19 + up;
-      tx = pl.x + Math.cos(pl.h + into * 0.35) * 190;
-      tz = pl.y + Math.sin(pl.h + into * 0.35) * 190;
+      tx = pl.x + Math.cos(pl.h + into * 0.38) * 190;
+      tz = pl.y + Math.sin(pl.h + into * 0.38) * 190;
       ty = 13 + up * 0.45;
       this.ch = pl.h;
       this.td = 0;
     } else {
-      // Exact r3.js heading lag + turn-buoy look-in aim (CAM_AIM)
-      this.ch += angDiff(pl.h, this.ch) * Math.min(1, dt * (session.mode === 'count' ? 6 : 4.2));
+      // Fluid chase heading with slightly looser spring lag so turns feel whippy & alive
+      const followRate = session.mode === 'count' ? 6.5 : 5.4;
+      this.ch += angDiff(pl.h, this.ch) * Math.min(1, dt * followRate);
+
+      // Lateral outside-carve camera swing + punchy acceleration pull-back / brake dive-in
+      const targetSwing = calm ? 0 : clamp(-pl.lean * 11.5 + pl.slip * 0.06, -14.5, 14.5) * (0.35 + 0.65 * q);
+      this.latSwing += (targetSwing - this.latSwing) * Math.min(1, dt * 5.2);
+      const targetDist = calm ? 0 : clamp(accel * 7.5 - pl.brk * 6.5 + (pl.surge > 0 ? 4.5 : 0), -8, 10);
+      this.distDyn += (targetDist - this.distDyn) * Math.min(1, dt * 4.5);
+
       let fw = 0;
       let fx = 0;
       let fz = 0;
@@ -116,22 +139,26 @@ export class RaceCamera {
 
       const k = session.mode === 'count' ? 1 + 0.35 * (1 - Math.min(1, session.countT / 1.8)) : 1;
       const a = this.ch + this.sw;
-      const back = (80 + 10 * q) * k;
-      const ah = 150 * Math.max(0, 1 - this.sw / 1.3);
-      px = pl.x - Math.cos(a) * back;
-      pz = pl.y - Math.sin(a) * back;
-      py = 41 * k;
+      const back = (78 + 11 * q + this.distDyn) * k;
+      const ah = 152 * Math.max(0, 1 - this.sw / 1.3);
+      // Right vector perpendicular to chase heading for smooth lateral swing-out
+      const rx = -Math.sin(a);
+      const rz = Math.cos(a);
+      px = pl.x - Math.cos(a) * back + rx * this.latSwing;
+      pz = pl.y - Math.sin(a) * back + rz * this.latSwing;
+      const hop = pl.air > 0 ? Math.max(0, pl.z - pl.hw) : 0;
+      py = (39.5 + q * 2.2 - pl.brk * 2.0 + Math.min(5, hop * 0.25)) * k;
 
       const aim = (width < height ? CAM_AIM : CAM_AIM / 2) * (calm ? 0.5 : 1);
       const ta = fw > 0 ? clamp(angDiff(Math.atan2(fz - pz, fx - px), a) * 0.5, -aim, aim) * fw : 0;
-      this.td += (ta - this.td) * Math.min(1, dt * 3);
+      this.td += (ta - this.td) * Math.min(1, dt * 3.6);
       const ux = pl.x + Math.cos(a) * ah - px;
       const uz = pl.y + Math.sin(a) * ah - pz;
       const cs = Math.cos(this.td);
       const sn = Math.sin(this.td);
       tx = px + ux * cs - uz * sn;
       tz = pz + ux * sn + uz * cs;
-      ty = 13;
+      ty = 13 + Math.min(8, hop * 0.45);
     }
 
     this.cx = px;
@@ -141,23 +168,24 @@ export class RaceCamera {
     this.fz = (tz - pz) / fl;
 
     const wy = ocean.waterY(wd, pl.x, pl.y, px, pz, session.clock);
-    this.cy += (wy * (isHelm ? 0.82 : 0.45) - this.cy) * Math.min(1, dt * (isHelm ? 8 : 2.5));
-    const jy = session.shake > 0 && !calm ? Math.sin(session.clock * 53) * session.shake * 0.5 : 0;
+    this.cy += (wy * (isHelm ? 0.82 : 0.5) - this.cy) * Math.min(1, dt * (isHelm ? 8 : 3.2));
+    const jy = session.shake > 0 && !calm ? Math.sin(session.clock * 53) * session.shake * 0.55 : 0;
 
     cam.aspect = width / Math.max(1, height);
     cam.position.set(px, py + this.cy + jy, pz);
     cam.up.set(0, 1, 0);
     cam.lookAt(tx, ty + this.cy * (isHelm ? 0.65 : 0.5), tz);
+
+    const targetRoll = -pl.lean * (isHelm ? 0.18 : 0.068) - pl.steer * (isHelm ? 0.025 : 0.015);
+    this.rollDyn += (targetRoll - this.rollDyn) * Math.min(1, dt * 7.5);
     if (!calm && !setup) {
-      cam.rotateZ(-pl.lean * (isHelm ? 0.16 : 0.045) + (session.shake ? Math.sin(session.clock * 47) * session.shake * 0.004 : 0));
+      cam.rotateZ(this.rollDyn + (session.shake ? Math.sin(session.clock * 47) * session.shake * 0.0045 : 0));
     }
 
-    const surgeFov = racing && pl.surge > 0 ? 3.8 * Math.min(1, pl.surge / 0.7) : 0;
+    const surgeFov = racing && pl.surge > 0 ? 4.4 * Math.min(1, pl.surge / 0.7) : 0;
     const baseFov = width < height ? (isHelm ? 88 : 80) : isHelm ? 66 : 54;
-    const targetFov = setup ? (width < height ? 68 : 50) : baseFov + 6 * q + surgeFov;
-    if (Math.abs(targetFov - cam.fov) > 0.05) {
-      cam.fov = targetFov;
-    }
+    const targetFov = setup ? (width < height ? 68 : 50) : baseFov + 7.2 * q + surgeFov + Math.max(0, accel) * 2.2;
+    cam.fov += (targetFov - cam.fov) * Math.min(1, dt * (setup ? 12 : 6.5));
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
 

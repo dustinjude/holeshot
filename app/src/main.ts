@@ -145,7 +145,7 @@ function readInput(dt: number): void {
 
   if (L && R) {
     bothT += dt;
-    if (bothT > 0.14) {
+    if (bothT > 0.11) {
       inp.steer = 0;
       inp.brk = 1;
     } else {
@@ -290,6 +290,12 @@ const hud = new RaceHud({
   },
   onSelectDiff(diff: DifficultyKey) {
     session.configure({ diff });
+    saveCfg(session.cfg);
+    hud.rebuildSetup(session);
+  },
+  onCycleFeel() {
+    const next = session.cfg.feel === 'mid' ? 'high' : session.cfg.feel === 'high' ? 'low' : 'mid';
+    session.configure({ feel: next });
     saveCfg(session.cfg);
     hud.rebuildSetup(session);
   },
@@ -602,7 +608,14 @@ window.__nextRace = {
     session.paused = false;
     if (tap) session.registerTap();
     const sInp: PlayerInput = { steer, brk, dig: true };
-    for (let i = 0; i < ticks; i++) runStep(sInp);
+    const visStart = Math.max(0, ticks - 60);
+    for (let i = 0; i < ticks; i++) {
+      runStep(sInp);
+      if (i >= visStart && (i % 2 === 0 || i === ticks - 1)) {
+        cam.update(session, ocean, STEP * 2, width, height, glCanvas.height, calm);
+        fleet.update(session.wd, ocean, session.clock, STEP * 2, cam.cx, cam.cz, cam.fx, cam.fz, false, false);
+      }
+    }
     session.paused = true;
   },
   autoDrive(skill = 0.9) {
@@ -630,12 +643,17 @@ window.__nextRace = {
     const target = upToTick ?? cfg.endTick;
     const player = new ReplayPlayer(inputs, target);
     replayPlayer = player;
+    const visStart = Math.max(0, target - 60);
     while (session.tick < target) {
       const stepInp = player.sample(session.tick + 1, session);
       runStep(stepInp);
+      if (session.tick >= visStart && (session.tick % 2 === 0 || session.tick === target)) {
+        cam.update(session, ocean, STEP * 2, width, height, glCanvas.height, calm);
+        fleet.update(session.wd, ocean, session.clock, STEP * 2, cam.cx, cam.cz, cam.fx, cam.fz, false, false);
+      }
     }
     session.paused = true;
-    cam.update(session, ocean, 0.016, width, height, glCanvas.height, calm);
+    cam.update(session, ocean, 0, width, height, glCanvas.height, calm);
     fleet.update(session.wd, ocean, session.clock, 0, cam.cx, cam.cz, cam.fx, cam.fz, false, false);
     course.update(session.wd, ocean, session.clock, session.bandT, cam.cx, cam.cz);
     ocean.updateEffects(session.wd, session.clock, 0, cam.cx, cam.cz, session.mode === 'race' && session.cfg.aids, new Map());

@@ -234,7 +234,7 @@ html, body {
 /* Wide Turn Callout Banner */
 .turn-cue {
   position: absolute;
-  top: calc(146px + var(--safe-t));
+  top: calc(184px + var(--safe-t));
   left: 50%;
   transform: translateX(-50%);
   display: flex;

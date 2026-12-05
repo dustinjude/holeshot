@@ -6,11 +6,11 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { VMAX, clamp, type Ski, type World } from '../race/core.generated.js';
 import type { OceanSystem } from './water.ts';
 
-const BANK = 0.6;
-const BANK_MAX = 0.6;
-const BANK_LIFT = 0.3;
-const LEAN_IN = 0.2;
-const HIP_IN = 1.6;
+const BANK = 0.74;
+const BANK_MAX = 0.68;
+const BANK_LIFT = 0.34;
+const LEAN_IN = 0.28;
+const HIP_IN = 2.05;
 
 const RIG = {
   hip: [-4, 9.9] as const,
@@ -105,10 +105,20 @@ interface SkiVisual {
   fz: number;
   gz: number;
   barPos: THREE.Vector3;
-  // Smoothed visual state (exact r3.js variables)
+  // Smoothed visual & organic suspension state
   gp: number;
   gr: number;
   gy: number;
+  rLean: number;
+  rSteer: number;
+  rAccel: number;
+  rSquat: number;
+  rSquatV: number;
+  hullSquat: number;
+  hullSquatV: number;
+  yawSlip: number;
+  prevLands: number;
+  prevV: number;
   offscreenX: number | null;
 }
 
@@ -430,7 +440,10 @@ export class SkiFleetRenderer {
   private vDir = new THREE.Vector3();
   private vTorsoPos = new THREE.Vector3();
   private qTorso = new THREE.Quaternion();
+  private qSeg = new THREE.Quaternion();
+  private qTwist = new THREE.Quaternion();
   private qHead = new THREE.Quaternion();
+  private qBackRot = new THREE.Quaternion();
   private eTmp = new THREE.Euler();
   private mInv = new THREE.Matrix4();
   private vHip = new THREE.Vector3();
@@ -444,6 +457,7 @@ export class SkiFleetRenderer {
   constructor(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
     this.scene = scene;
     this.maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    this.qBackRot.setFromRotationMatrix(this.backRot);
     this.shadowMat = new THREE.MeshBasicMaterial({
       map: makeShadowTexture(),
       transparent: true,
@@ -589,6 +603,16 @@ export class SkiFleetRenderer {
         gp: 0,
         gr: 0,
         gy: 0,
+        rLean: 0,
+        rSteer: 0,
+        rAccel: 0,
+        rSquat: 0,
+        rSquatV: 0,
+        hullSquat: 0,
+        hullSquatV: 0,
+        yawSlip: 0,
+        prevLands: s.lands || 0,
+        prevV: s.v || 0,
         offscreenX: null,
       });
     }
@@ -729,7 +753,7 @@ export class SkiFleetRenderer {
     return out.set(a.x + dx * al + (px / pl) * h, a.y + dy * al + (py / pl) * h, a.z + dz * al + (pz / pl) * h);
   }
 
-  private poseRiggedRider(vis: SkiVisual, sq: number): void {
+  private poseRiggedRider(vis: SkiVisual, sq: number, clock: number): void {
     const K = vis.rider;
     if (!K) return;
     const s = vis.ski;
@@ -738,55 +762,122 @@ export class SkiFleetRenderer {
     for (const n in B) B[n].quaternion.copy(K.rest[n]);
 
     const st = vis.gy;
-    const lean = s.lean;
+    const lean = vis.rLean;
+    const steer = vis.rSteer;
     const ch = s.cheer && s.cheer > 0 ? Math.min(1, s.cheer * 2, (4 - s.cheer) * 3) : 0;
 
-    this.vTorsoPos.set(vis.hx + 0.9 * st + 0.6 * ch, vis.hy + 1.6 * st + 0.3 * s.rough * sq + 1.8 * ch, lean * HIP_IN);
-    this.eTmp.set(lean * LEAN_IN * (1 - ch), 0, 0.1 * st - 0.07 * sq + 0.4 * ch, 'XYZ');
+    // Alive micro-motion: breathing & subtle grid poise at low speed, athletic knee-pump on chop
+    const idleAmt = 1 - 0.75 * sq;
+    const breath = Math.sin(clock * 2.4 + s.seed);
+    const idleSway = Math.sin(clock * 1.55 + s.seed * 1.9) * idleAmt;
+    const idleGlance = Math.sin(clock * 0.95 + s.seed * 2.3) * 0.15 * idleAmt;
+    const chopPump = Math.sin(clock * 13.0 + s.seed * 3.1) * s.rough * sq;
+    const squat = vis.rSquat;
+
+    const hipX = vis.hx + 0.95 * st + 0.65 * ch + Math.max(0, vis.rAccel) * 0.55 - s.brk * 0.85 + Math.min(0, squat) * 0.55;
+    const hipY = vis.hy + 1.65 * st + squat * 1.55 + 0.38 * chopPump + 0.14 * breath * idleAmt + 1.85 * ch;
+    const hipZ = lean * HIP_IN + idleSway * 0.32;
+    this.vTorsoPos.set(hipX, hipY, hipZ);
+
+    const baseLean = lean * LEAN_IN * (1 - ch) + idleSway * 0.04;
+    const basePitch =
+      0.11 * st -
+      0.15 * sq -
+      Math.max(0, vis.rAccel) * 0.11 +
+      s.brk * 0.18 +
+      Math.min(0, squat) * 0.22 +
+      0.032 * breath +
+      0.42 * ch;
+    const totalTwist = (-steer * 0.28 - lean * 0.11 + idleSway * 0.05) * (1 - ch);
+
+    this.eTmp.set(baseLean, totalTwist * 0.5, basePitch, 'XYZ');
     this.qTorso.setFromEuler(this.eTmp);
-    this.eTmp.set(-lean * 0.22, -s.steer * 0.3 - lean * 0.25, 0.06 - 0.05 * st, 'XYZ');
-    this.qHead.setFromEuler(this.eTmp);
 
     // Position rider hips on seat
     this.vHip.set(0, -0.35, 0).applyQuaternion(this.qTorso).add(this.vTorsoPos);
     K.root.position.copy(src.hips).multiplyScalar(src.k).applyAxisAngle(this.vY, Math.PI / 2).negate().add(this.vHip);
 
-    // Position back race plate on rider's vest
+    // Position back race plate on rider's vest (zero GC)
     vis.backPlate.position.set(1.95 - 2.2 * 0.762 - 0.6, 2.65 + 2.2 * 0.647, 0).applyQuaternion(this.qTorso).add(this.vTorsoPos);
-    vis.backPlate.quaternion.copy(this.qTorso).multiply(new THREE.Quaternion().setFromRotationMatrix(this.backRot));
+    vis.backPlate.quaternion.copy(this.qTorso).multiply(this.qBackRot);
 
-    // Spine & head
+    // Progressive athletic spine S-curve + genuine axial shoulder counter-twist
     const spNames = ['Hips', 'Spine02', 'Spine01', 'Spine', 'neck'];
+    const twistPerBone = totalTwist / spNames.length;
     for (let i = 0; i < spNames.length; i++) {
+      const frac = (i + 1) / spNames.length;
+      const segLean = lean * (LEAN_IN * (0.85 + 0.55 * Math.sin(frac * Math.PI))) * (1 - ch) + idleSway * 0.045 * frac;
+      const segPitch = basePitch * (0.62 + 0.58 * frac) + 0.025 * breath * frac;
+      this.eTmp.set(segLean, 0, segPitch, 'XYZ');
+      this.qSeg.setFromEuler(this.eTmp);
       this.vDir
         .set(SPINE3[i + 1][0] - SPINE3[i][0], SPINE3[i + 1][1] - SPINE3[i][1], 0)
-        .applyQuaternion(this.qTorso);
+        .applyQuaternion(this.qSeg);
       this.aimBone(B[spNames[i]], this.vDir, vis.root);
+      this.qTwist.setFromAxisAngle(this.vY, twistPerBone);
+      B[spNames[i]].quaternion.multiply(this.qTwist);
     }
+
+    // Horizon-stabilized head + real axial yaw sighting into the turn apex
+    this.eTmp.set(-lean * 0.34, 0, 0.05 - 0.06 * st + 0.04 * sq + 0.02 * breath, 'XYZ');
+    this.qHead.setFromEuler(this.eTmp);
     this.vDir.set(0, 1, 0).applyQuaternion(this.qHead).applyQuaternion(this.qTorso);
     this.aimBone(B.Head, this.vDir, vis.root);
+    const headYaw = (-steer * 0.44 - lean * 0.24) * (1 - ch) + idleGlance;
+    this.qTwist.setFromAxisAngle(this.vY, headYaw);
+    B.Head.quaternion.multiply(this.qTwist);
 
-    // 2-bone IK arms (hands locked onto grips!) and legs (boots locked into footwells!)
+    // 2-bone IK arms (hands locked onto actively rotating handlebars!) & suspension-flexing legs
     vis.root.updateMatrixWorld(true);
     this.mInv.copy(vis.root.matrixWorld).invert();
     const boneAt = (name: string, out: THREE.Vector3) =>
       out.setFromMatrixPosition(B[name].matrixWorld).applyMatrix4(this.mInv);
 
+    const barYaw = -steer * 0.44;
+    const sinBar = Math.sin(barYaw);
+    const cosBar = Math.cos(barYaw);
+
     for (let i = 0; i < 2; i++) {
       const sd = i ? 1 : -1;
       const side = i ? 'Right' : 'Left';
       boneAt(side + 'Arm', this.vS);
-      this.vH.set(vis.barPos.x, vis.barPos.y + 0.3, sd * vis.gz);
+      this.vH.set(
+        vis.barPos.x + sinBar * sd * vis.gz,
+        vis.barPos.y + 0.32 - sd * lean * 0.18 + 0.05 * chopPump,
+        cosBar * sd * vis.gz
+      );
       if (i && ch > 0) {
-        this.vH.set(this.vS.x + 0.8, this.vS.y + 5.0, this.vS.z + 0.7);
+        this.vH.set(
+          this.vS.x + 0.8 + Math.sin(clock * 9) * 0.5,
+          this.vS.y + 5.0 + Math.cos(clock * 9) * 0.45,
+          this.vS.z + 0.7
+        );
       }
-      this.solveKnee(this.vS, this.vH, src.ua, src.fa, -0.25, 0.4, sd * 0.9, this.vMid);
+      this.solveKnee(
+        this.vS,
+        this.vH,
+        src.ua,
+        src.fa,
+        -0.28 - sd * steer * 0.22,
+        0.36 - sd * lean * 0.24,
+        sd * (0.94 + Math.abs(lean) * 0.26),
+        this.vMid
+      );
       this.aimBone(B[side + 'Arm'], this.vSub.copy(this.vMid).sub(this.vS), vis.root);
       this.aimBone(B[side + 'ForeArm'], this.vSub.copy(this.vH).sub(this.vMid), vis.root);
 
       boneAt(side + 'UpLeg', this.vJ);
       this.vA.set(vis.fx, vis.fy, sd * vis.fz);
-      this.solveKnee(this.vJ, this.vA, src.th, src.sn, 0.8, 0.55, sd * 0.3, this.vMid);
+      this.solveKnee(
+        this.vJ,
+        this.vA,
+        src.th,
+        src.sn,
+        0.82,
+        0.54,
+        sd * (0.32 + Math.max(0, sd * lean) * 0.38),
+        this.vMid
+      );
       this.aimBone(B[side + 'UpLeg'], this.vSub.copy(this.vMid).sub(this.vJ), vis.root);
       this.aimBone(B[side + 'Leg'], this.vSub.copy(this.vA).sub(this.vMid), vis.root);
     }
@@ -806,12 +897,37 @@ export class SkiFleetRenderer {
   ): { skiYs: Map<Ski, number>; offscreen: Array<{ ski: Ski; sideX: number }> } {
     const offscreen: Array<{ ski: Ski; sideX: number }> = [];
     this.skiYMap.clear();
+    const stepDt = dt > 0 ? Math.min(0.05, dt) : 0;
 
     for (const vis of this.visuals) {
       const s = vis.ski;
       const c = Math.cos(s.h);
       const sn = Math.sin(s.h);
       const sq = Math.min(1, s.v / VMAX);
+
+      // Smooth organic kinematics & damped harmonic landing/buoyancy springs
+      if (stepDt > 0) {
+        const accelRaw = clamp((s.v - vis.prevV) / stepDt / 260, -1, 1);
+        vis.prevV = s.v;
+        vis.rAccel += (accelRaw - vis.rAccel) * Math.min(1, stepDt * 7.5);
+        vis.rSteer += (s.steer - vis.rSteer) * Math.min(1, stepDt * 16);
+        const targetLean = clamp(s.lean * 1.15 + s.steer * 0.24, -1.25, 1.25);
+        vis.rLean += (targetLean - vis.rLean) * Math.min(1, stepDt * 11);
+
+        if (s.lands !== vis.prevLands) {
+          vis.prevLands = s.lands;
+          const hit = clamp((s.land || 12) * 0.14, 1.4, 5.8);
+          vis.hullSquatV -= hit * 1.15;
+          vis.rSquatV -= hit * 1.85;
+        }
+        vis.hullSquatV += (-72 * vis.hullSquat - 9.5 * vis.hullSquatV) * stepDt;
+        vis.hullSquat = clamp(vis.hullSquat + vis.hullSquatV * stepDt, -2.4, 1.6);
+        vis.rSquatV += (-94 * vis.rSquat - 11.2 * vis.rSquatV) * stepDt;
+        vis.rSquat = clamp(vis.rSquat + vis.rSquatV * stepDt, -1.35, 0.85);
+
+        const wantYawSlip = clamp((s.slip || 0) * 0.0024, -0.18, 0.18) * (0.25 + 0.75 * sq);
+        vis.yawSlip += (wantYawSlip - vis.yawSlip) * Math.min(1, stepDt * 12);
+      }
 
       const hf = ocean.waterY(wd, s.x + c * 13, s.y + sn * 13, camX, camZ, clock);
       const hb = ocean.waterY(wd, s.x - c * 13, s.y - sn * 13, camX, camZ, clock);
@@ -820,20 +936,43 @@ export class SkiFleetRenderer {
 
       const hop = s.air > 0 ? Math.max(0, s.z - s.hw) : 0;
       const up = (2.2 * hop) / (1 + hop / 30);
-      let pt = Math.atan2(hf - hb, 26) * 0.9 + 0.03 + 0.05 * sq * s.thr;
-      if (s.air > 0) pt += 0.07 + clamp(s.vz * 0.005, -0.1, 0.16);
-      const rl = clamp(s.lean * BANK - Math.atan2(hr - hl, 16) * 0.8, -BANK_MAX, BANK_MAX);
-      vis.gp += (pt - vis.gp) * Math.min(1, dt * 10);
-      vis.gr += (rl - vis.gr) * Math.min(1, dt * 10);
+      const idleRock = 1 - 0.75 * sq;
+      const idleRoll = Math.sin(clock * 2.3 + s.seed * 1.7) * 0.032 * idleRock;
+      const idlePitch = Math.cos(clock * 1.9 + s.seed * 1.3) * 0.022 * idleRock;
+
+      let pt =
+        Math.atan2(hf - hb, 26) * 0.92 +
+        0.03 +
+        0.055 * sq * s.thr +
+        Math.max(0, vis.rAccel) * 0.068 -
+        s.brk * 0.088 +
+        clamp(vis.hullSquatV * 0.014, -0.08, 0.08) +
+        idlePitch;
+      if (s.air > 0) pt += 0.075 + clamp(s.vz * 0.0055, -0.11, 0.17);
+      const rl = clamp(
+        s.lean * BANK + s.steer * 0.08 * sq - Math.atan2(hr - hl, 16) * 0.82 + idleRoll,
+        -BANK_MAX,
+        BANK_MAX
+      );
+      if (stepDt > 0) {
+        vis.gp += (pt - vis.gp) * Math.min(1, stepDt * 12);
+        vis.gr += (rl - vis.gr) * Math.min(1, stepDt * 13);
+      }
 
       const wy = (hf + hb + hr + hl) * 0.25;
-      const hullY = wy + up - 0.5 + s.rough * sq * Math.sin(clock * 29 + s.seed) * 0.5 + Math.abs(Math.sin(vis.gr)) * s.sh.B * BANK_LIFT;
+      const hullY =
+        wy +
+        up -
+        0.5 +
+        vis.hullSquat * 0.7 +
+        s.rough * sq * Math.sin(clock * 26 + s.seed) * 0.52 +
+        Math.abs(Math.sin(vis.gr)) * s.sh.B * BANK_LIFT;
       vis.root.position.set(s.x, hullY, s.y);
-      vis.root.rotation.set(vis.gr, -s.h - (s.spinV || 0), vis.gp, 'YZX');
+      vis.root.rotation.set(vis.gr, -s.h - (s.spinV || 0) + vis.yawSlip, vis.gp, 'YZX');
       this.skiYMap.set(s, hullY);
 
       vis.shadow.position.set(s.x + c * 2, wy + 0.25, s.y + sn * 2);
-      vis.shadow.rotation.set(-Math.PI / 2, 0, -s.h);
+      vis.shadow.rotation.set(-Math.PI / 2, 0, -s.h + vis.yawSlip);
 
       if (s.me) {
         vis.root.visible = !isHelmet;
@@ -850,12 +989,17 @@ export class SkiFleetRenderer {
         }
       }
 
-      const wantStand = s.air > 0 || s.soft > 0 ? 1 : Math.min(0.6, s.rough * sq * 1.2);
-      vis.gy += (wantStand - vis.gy) * Math.min(1, dt * (s.air > 0 ? 12 : 5));
+      if (stepDt > 0) {
+        const wantStand =
+          s.air > 0 || s.soft > 0
+            ? 1
+            : clamp(s.rough * sq * 1.25 + s.brk * 0.35 + Math.abs(vis.rLean) * 0.22 * sq, 0, 0.78);
+        vis.gy += (wantStand - vis.gy) * Math.min(1, stepDt * (s.air > 0 ? 13 : 6.5));
+      }
       if (vis.root.visible && vis.rider) {
         const d2 = (s.x - camX) * (s.x - camX) + (s.y - camZ) * (s.y - camZ);
         if (s.me || isSetup || d2 < 560 * 560) {
-          this.poseRiggedRider(vis, sq);
+          this.poseRiggedRider(vis, sq, clock);
         }
       }
     }

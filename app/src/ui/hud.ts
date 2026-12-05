@@ -23,6 +23,7 @@ function byId<T extends HTMLElement>(id: string): T {
 export interface HudCallbacks {
   onSelectSite: (siteId: string) => void;
   onSelectDiff: (diff: DifficultyKey) => void;
+  onCycleFeel: () => void;
   onToggleAids: () => void;
   onToggleCam: () => void;
   onToggleCtrl: () => void;
@@ -141,9 +142,11 @@ export class RaceHud {
       this.elDiffStrip.appendChild(b);
     }
 
+    const feelLabel = session.cfg.feel === 'high' ? 'Twitchy' : session.cfg.feel === 'low' ? 'Calm' : 'Quick';
     const mkOptRow = (parent: HTMLElement) => {
       parent.textContent = '';
       const defs: Array<[string, boolean, () => void]> = [
+        [`Turn: ${feelLabel}`, session.cfg.feel !== 'low', this.cb.onCycleFeel],
         [`Aids: ${session.cfg.aids ? 'On' : 'Off'}`, session.cfg.aids, this.cb.onToggleAids],
         [`Cam: ${session.cfg.cam === 'helmet' ? 'Helmet' : 'Chase'}`, session.cfg.cam === 'helmet', this.cb.onToggleCam],
         [`Steer: ${session.cfg.ctrl === 'slide' ? 'Slide' : 'Hold'}`, session.cfg.ctrl === 'slide', this.cb.onToggleCtrl],

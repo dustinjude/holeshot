@@ -39,16 +39,17 @@ export type FeelKey = 'low' | 'mid' | 'high';
 export type ControlMode = 'hold' | 'slide';
 export type CameraMode = 'chase' | 'helmet';
 
+// Upgraded response curves: overcomes high-speed dig damping (1 - 0.3*q) for crisp, twitchy buoy flicks
 export const FEEL_MAP: Record<FeelKey, readonly [number, number]> = {
-  low: [2.6, 0.8],
-  mid: [3.6, 1.0],
-  high: [5.2, 1.15],
+  low: [5.0, 1.08],
+  mid: [7.6, 1.32],
+  high: [10.8, 1.45],
 };
 
 export const SLIDE_MAP: Record<FeelKey, number> = {
-  low: 74,
-  mid: 58,
-  high: 44,
+  low: 58,
+  mid: 42,
+  high: 30,
 };
 
 export interface RaceConfig {
