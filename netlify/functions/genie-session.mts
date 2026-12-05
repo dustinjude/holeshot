@@ -31,8 +31,12 @@ const DIRECT_GEMINI_BASE_URL = "https://generativelanguage.googleapis.com";
 
 function cleanDirectKey(val: unknown): string {
   if (typeof val !== "string") return "";
-  const clean = val.trim();
-  if (clean.length >= 20 && clean.length <= 200 && /^[A-Za-z0-9_\-]+$/.test(clean)) {
+  // If iOS copy-paste included surrounding label/whitespace/invisible chars around an AIza key, extract it cleanly
+  const aiza = val.match(/AIza[A-Za-z0-9_\-]{20,80}/);
+  if (aiza) return aiza[0];
+  // Strip whitespace & invisible iOS paste characters (zero-width spaces, BOM, newlines)
+  const clean = val.replace(/[\s\u200B-\u200D\uFEFF]+/g, "").replace(/^["'`]+|["'`]+$/g, "");
+  if (clean.length >= 16 && clean.length <= 256 && /^[\x21-\x7E]+$/.test(clean)) {
     return clean;
   }
   return "";
@@ -43,7 +47,7 @@ function getDirectServerKey(): string {
   if (explicit) return explicit;
   const gemini = cleanDirectKey(env("GEMINI_API_KEY") || env("GOOGLE_API_KEY"));
   // Netlify AI Gateway auto-injects a non-AIza GEMINI_API_KEY alongside GOOGLE_GEMINI_BASE_URL.
-  // Treat AIza... keys (or keys without a gateway base URL) as direct Google AI Studio keys.
+  // Netlify AI Gateway does NOT support v1beta/interactions (genie-4) and returns an HTML 404.
   if (gemini && (gemini.startsWith("AIza") || !env("GOOGLE_GEMINI_BASE_URL"))) {
     return gemini;
   }
@@ -53,15 +57,18 @@ function getDirectServerKey(): string {
 function resolveApiKey(
   userSupplied?: unknown
 ): { key: string; source: "server" | "client"; direct: boolean } | null {
-  const clientKey = cleanDirectKey(userSupplied);
-  if (clientKey) return { key: clientKey, source: "client", direct: true };
+  if (typeof userSupplied === "string" && userSupplied.trim().length > 0) {
+    const clientKey = cleanDirectKey(userSupplied);
+    if (!clientKey) {
+      throw new BadRequest("Invalid API key format. Paste only the AIza... key from Google AI Studio.");
+    }
+    return { key: clientKey, source: "client", direct: true };
+  }
 
   const directServer = getDirectServerKey();
   if (directServer) return { key: directServer, source: "server", direct: true };
 
-  const gatewayKey = (env("GEMINI_API_KEY") || "").trim();
-  if (gatewayKey) return { key: gatewayKey, source: "server", direct: false };
-
+  // Never fall back to Netlify AI Gateway for genie-4 (it returns an HTML 404 for /v1beta/interactions).
   return null;
 }
 
@@ -107,7 +114,7 @@ export async function handleGenieAction(
       status: 503,
       payload: {
         error: "missing_api_key",
-        message: "Genie 4 requires a paid-tier GEMINI_API_KEY (or GENIE_API_KEY) set on Netlify or entered in the Genie 4 setup drawer.",
+        message: "Genie 4 requires a paid-tier Google AI Studio API key (AIza...). Paste it below or add GENIE_API_KEY in Netlify Site Env.",
       },
     };
   }
@@ -164,6 +171,28 @@ export async function handleGenieAction(
   throw new BadRequest("unsupported action");
 }
 
+function extractReadableError(e: any): string {
+  const candidates = [e?.body, e?.error?.message, e?.message];
+  for (const c of candidates) {
+    if (typeof c !== "string" || !c.trim()) continue;
+    const trimmed = c.trim();
+    if (trimmed.startsWith("{")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        const m = parsed?.error?.message || parsed?.message;
+        if (typeof m === "string" && m.trim()) return m.trim().slice(0, 260);
+      } catch {
+        // Not valid JSON
+      }
+    }
+    if (!trimmed.includes("httpMeta")) return trimmed.slice(0, 260);
+  }
+  const status = e?.statusCode ?? e?.status;
+  if (status === 400) return "Google rejected the API key or request (HTTP 400). Double-check your AIza... key from Google AI Studio.";
+  if (status === 401 || status === 403) return "API key rejected or project is not on Google AI Studio Paid Tier (HTTP " + status + ").";
+  return "Genie 4 session request failed.";
+}
+
 const json = (o: unknown, status = 200) =>
   Response.json(o, { status, headers: { "cache-control": "no-store" } });
 
@@ -192,16 +221,13 @@ export default async (req: Request) => {
     const { status, payload } = await handleGenieAction(body);
     return json(payload, status);
   } catch (e: any) {
-    if (e instanceof BadRequest) return json({ error: e.message }, 400);
-    const status = typeof e?.status === "number" ? e.status : undefined;
-    const msg = typeof e?.message === "string" ? e.message.slice(0, 220) : "Genie 4 session request failed.";
+    if (e instanceof BadRequest) return json({ error: "bad_request", message: e.message }, 400);
+    const status = typeof e?.statusCode === "number" ? e.statusCode : typeof e?.status === "number" ? e.status : undefined;
+    const msg = extractReadableError(e);
     console.error("genie-session failed:", status ?? msg);
-    if (status === 401 || status === 403) {
-      return json({ error: "auth_failed", message: "API key rejected or not enabled for Genie 4 paid tier." }, status);
-    }
-    if (status === 429) {
-      return json({ error: "rate_limited", message: "Gemini API rate limit reached. Try again shortly." }, 429);
-    }
+    if (status === 400) return json({ error: "bad_request", message: msg }, 400);
+    if (status === 401 || status === 403) return json({ error: "auth_failed", message: msg }, status);
+    if (status === 429) return json({ error: "rate_limited", message: "Gemini API rate limit reached. Try again shortly." }, 429);
     return json({ error: "failed", message: msg }, 502);
   }
 };

@@ -319,7 +319,7 @@ export class Genie4Controller {
   }): Promise<boolean> {
     if (this.isActive || this.stopping) return false;
     this.videoEl = opts.videoElement;
-    this.activeApiKey = opts.userApiKey?.trim() || undefined;
+    this.activeApiKey = opts.userApiKey?.replace(/[\s\u200B-\u200D\uFEFF]+/g, "") || undefined;
     this.elapsedSec = 0;
     this.startedAt = 0;
     this.hiddenSince = null;
@@ -350,7 +350,10 @@ export class Genie4Controller {
       this.message = "Negotiating WebRTC 24fps video + 48kHz audio stream...";
       this.emit();
 
-      const ai = new GoogleGenAI({ apiKey: authToken });
+      const ai = new GoogleGenAI({
+        apiKey: authToken,
+        httpOptions: { baseUrl: "https://generativelanguage.googleapis.com" },
+      });
       const transport = new InteractionWebRTCTransport({
         videoElement: opts.videoElement,
       });
