@@ -10,6 +10,14 @@ Performance), who plays on an iPhone 18 Pro Max and judges the game there.
 Keep replies short and mobile-friendly: he reads them on his phone. Lead with the answer. Always say what you
 checked and what you couldn't check.
 
+## Where the project is going (5 Dec 2026)
+
+Dustin wants one new game built from two: Plate One (this repo's story game, live at `/t/`) and a third-person open-world
+version another assistant built for him (`reference/gemini-v2/`, source only, not built here). The plan is
+`docs/next/DESIGN.md`: a walkable 3D Miami with the player on screen, this repo's racing logic and written season kept, a
+report button that saves the last 30 seconds, scenes approved as stills first. A small playable slice comes first. Plate One's
+own build (`plate-one-engine`) is paused. He wants usage kept low: one builder at a time.
+
 ## Commands
 
 - `npm run build`: assemble `src/` into `dist/` (`node build.mjs`, no dependencies). Always rebuild after editing `src/`.
