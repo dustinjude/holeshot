@@ -78,6 +78,10 @@
       </div>
     </div>
 
+    <!-- Auto-Steer Edge Visual Feedback (pointer-events: none) -->
+    <div id="steer-l" class="steer-edge left" hidden>◀ CARVE</div>
+    <div id="steer-r" class="steer-edge right" hidden>CARVE ▶</div>
+
     <div id="race-hud" class="race-hud" hidden>
       <div class="rh-pos" id="rh-pos">1ST<span>/6</span></div>
       <div class="rh-mid">
@@ -85,6 +89,40 @@
         <div id="rh-time">0:00.0</div>
       </div>
       <div id="rh-split" class="rh-split" hidden>-0.4s CAMILLE</div>
+    </div>
+
+    <!-- Crate Smash & Ramp Run Read-Only HUD -->
+    <div id="crate-hud" class="crate-hud" hidden>
+      <span id="cr-count">📦 0/16</span>
+      <span id="cr-lives">❤️❤️❤️</span>
+      <span id="cr-time">1:15</span>
+      <b id="cr-score">0 PTS</b>
+    </div>
+
+    <!-- 1,000-Ft Pro Christmas-Tree Drag Overlay -->
+    <div id="drag-hud" class="drag-hud" hidden>
+      <div class="drag-tree">
+        <div id="dt-stage" class="dt-bulb stage"></div>
+        <div id="dt-a1" class="dt-bulb amber"></div>
+        <div id="dt-a2" class="dt-bulb amber"></div>
+        <div id="dt-a3" class="dt-bulb amber"></div>
+        <div id="dt-go" class="dt-bulb green"></div>
+        <div id="dt-foul" class="dt-bulb red"></div>
+      </div>
+      <div class="drag-info">
+        <div id="drag-title" class="drag-title">1,000-FT PRO DRAG</div>
+        <div id="drag-status" class="drag-status">HOLD STEADY · WAIT FOR GREEN</div>
+        <div class="drag-bars">
+          <div class="drag-bar-row"><span>YOU</span><div class="drag-track"><div id="drag-you-fill" class="drag-fill you"></div></div><b id="drag-ft">0 FT</b></div>
+          <div class="drag-bar-row"><span id="drag-riv-lbl">RIVAL</span><div class="drag-track"><div id="drag-riv-fill" class="drag-fill riv"></div></div><b id="drag-rt">--</b></div>
+        </div>
+        <div class="drag-trims">
+          <span class="trim-lbl">TRIM SHIFTS:</span>
+          <span id="dt-t1" class="trim-dot">1</span>
+          <span id="dt-t2" class="trim-dot">2</span>
+          <span id="dt-t3" class="trim-dot">3</span>
+        </div>
+      </div>
     </div>
 
     <!-- Toast Notification -->
@@ -97,7 +135,7 @@
 
     <!-- Bottom 40% One-Handed Thumb Zone (All Interactive Controls >= 48x48px) -->
     <div class="hud-bot">
-      <!-- Bottom-Left: Quick Utility Chips + Ski Speedo + Rotating Circular GTA Mini-Map -->
+      <!-- Bottom-Left: Quick Utility Chips + Ski Speedo/Flow/Slide + Rotating Circular GTA Mini-Map -->
       <div class="bot-left">
         <div class="bot-chips">
           <button id="rh-quit" class="chip-btn danger" type="button" hidden>EXIT EVENT</button>
@@ -108,7 +146,12 @@
         </div>
         <div id="ski-hud" class="ski-hud" hidden>
           <div class="ski-mph"><b id="ski-mph">0</b><span>MPH</span></div>
-          <div class="ski-boost-track"><div id="ski-boost-fill" class="ski-boost-fill"></div></div>
+          <div class="ski-flow-row">
+            <span class="ski-flow-lbl">FLOW</span>
+            <span id="ski-flow-stars" class="ski-flow-stars">☆☆☆☆☆</span>
+          </div>
+          <div class="ski-boost-track" title="Boost"><div id="ski-boost-fill" class="ski-boost-fill"></div></div>
+          <div class="ski-slide-track" title="Slide-Boost Charge"><div id="ski-slide-fill" class="ski-slide-fill"></div></div>
           <div id="ski-air" class="ski-air" hidden>AIR!</div>
         </div>
         <div class="radar-wrap" id="radar-wrap">
@@ -120,6 +163,7 @@
       <!-- Bottom-Right Contextual Thumb Arc -->
       <div class="act-col">
         <div class="act-row-sm">
+          <button id="btn-play-modes" class="fab sm play-fab" type="button" title="Race & Play Modes">🏁</button>
           <button id="btn-genie" class="fab sm genie" type="button" title="Genie 4 Live World">✨</button>
           <button id="btn-cam" class="fab sm" type="button" title="Camera">CAM</button>
           <button id="btn-phone" class="fab sm phone" type="button" title="Miami Phone">📱<span id="phone-badge" class="phone-badge" hidden>1</span></button>
@@ -141,13 +185,21 @@
           </button>
         </div>
 
-        <!-- On-Ski Controls: Default Single-Thumb Ride Pad + Optional Two-Thumb Pedals -->
+        <!-- On-Ski Controls: Default Auto-Steer Boost Button + Optional 1-Hand Ride Pad + Optional 2-Thumb Pedals -->
         <div id="ski-acts" class="ski-acts" hidden>
           <button id="btn-dock" class="act-pill dock" type="button" hidden>
             <b>STEP OFF</b>
             <span id="btn-dock-sub">Marina Pier</span>
           </button>
-          <div id="ride-pad" class="ride-pad" aria-label="Single-thumb ride pad">
+          <button id="btn-drag-tap" class="drag-tap-btn" type="button" hidden>
+            <b id="drag-tap-main">WAIT FOR GREEN</b>
+            <span id="drag-tap-sub">TAP TO LAUNCH / SHIFT TRIM</span>
+          </button>
+          <div id="auto-steer-bar" class="auto-steer-bar" hidden>
+            <button id="btn-auto-brake" class="auto-brk-btn" type="button">BRAKE</button>
+            <button id="btn-auto-boost" class="auto-bst-btn" type="button">⚡<br>BOOST</button>
+          </div>
+          <div id="ride-pad" class="ride-pad" aria-label="Single-thumb ride pad" hidden>
             <div class="rp-up">▲ BOOST</div>
             <div class="rp-mid">◀ CARVE ▶</div>
             <div class="rp-dn">▼ BRAKE</div>
@@ -160,6 +212,61 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 1-Tap Play Modes Launcher Sheet (Pro Circuit 3 Courses, 1000-ft Drag, Crate Smash, Midnight Run) -->
+  <div id="play-modal" class="game-modal" hidden>
+    <div class="game-modal-card">
+      <div class="gm-head">
+        <div>
+          <div class="gm-kicker">🏁 INSTANT ACTION · BISCAYNE BAY</div>
+          <h3>Choose Your Event</h3>
+        </div>
+        <button id="play-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="play-body" class="gm-body"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Stiltsville High-Stakes Reef Dice Modal -->
+  <div id="dice-modal" class="game-modal" hidden>
+    <div class="game-modal-card dice-card">
+      <div class="gm-head">
+        <div>
+          <div class="gm-kicker">🎲 STILTSVILLE VELVET DECK</div>
+          <h3>High-Stakes Reef Dice</h3>
+        </div>
+        <button id="dice-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="dice-stage">
+        <div id="die-1" class="neon-die">6</div>
+        <div id="die-2" class="neon-die">5</div>
+      </div>
+      <div id="dice-status" class="dice-status">7 or 11 wins 2.2× · 2, 3, 12 busts · Otherwise hit your POINT!</div>
+      <div id="dice-stakes" class="dice-stakes"></div>
+      <div class="dice-actions">
+        <button id="dice-roll" class="podium-btn" type="button">🎲 ROLL BONES ($500)</button>
+        <button id="dice-cashout" class="chip-btn gold" type="button" hidden>TAKE SAFE PUSH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Branching Mature Story Scene Modal -->
+  <div id="scene-modal" class="game-modal" hidden>
+    <div class="game-modal-card scene-card">
+      <div class="scene-head">
+        <img id="scene-pic" class="scene-pic" alt="">
+        <div>
+          <div id="scene-kicker" class="gm-kicker">THE LANTERN · PRIVATE DECK</div>
+          <h3 id="scene-title">Old Keys, New Stakes</h3>
+          <div id="scene-loc" class="scene-loc">The Lantern Mega-Yacht</div>
+        </div>
+        <button id="scene-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <p id="scene-prose" class="scene-prose"></p>
+      <blockquote id="scene-quote" class="scene-quote"></blockquote>
+      <div id="scene-choices" class="scene-choices"></div>
     </div>
   </div>
 

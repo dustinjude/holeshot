@@ -188,9 +188,12 @@ export class JetSkiSystem {
   public x = 0;
   public y = -1.0;
   public z = 14.5;
+  public vx = 0;
+  public vz = 0;
   public vy = 0;
   public yaw = 0;
   public speed = 0;
+  public slipAngle = 0;
   public roll = 0;
   public pitch = 0;
   public boostMeter = 1;
@@ -215,6 +218,23 @@ export class JetSkiSystem {
   public passengerId: string | null = null;
   private currentSkiId = "";
   private carveTimer = 0;
+
+  public resetMotion(x: number, z: number, yaw = 0, spd = 0) {
+    this.x = x;
+    this.z = z;
+    this.yaw = yaw;
+    this.speed = spd;
+    this.vx = Math.sin(yaw) * spd;
+    this.vz = Math.cos(yaw) * spd;
+    this.vy = 0;
+    this.slipAngle = 0;
+    this.roll = 0;
+    this.pitch = 0;
+    this.airTime = 0;
+    this.airSpin = 0;
+    this.apexSurge = 0;
+    this.carveTimer = 0;
+  }
 
   // Dynamic 3D Wake Foam Trail & Soft Mist Spray Particles
   private wakePts: { x: number; z: number; yaw: number; life: number }[] = [];
@@ -337,22 +357,24 @@ export class JetSkiSystem {
 
   public fireHoleshotLaunch(mission: MissionState): "perfect" | "good" | "bog" {
     const rev = mission.launchRev;
-    if (rev >= 0.64 && rev <= 0.90) {
-      this.speed = 25.5;
+    let spd = 8.5;
+    let res: "perfect" | "good" | "bog" = "bog";
+    if (rev >= 0.58 && rev <= 0.92) {
+      spd = 26.5;
       this.boostMeter = 1.0;
       this.apexSurge = 1.65;
-      mission.holeshotResult = "perfect";
-      return "perfect";
+      mission.flowLevel = Math.min(5, Math.max(mission.flowLevel, 1));
+      res = "perfect";
+    } else if (rev >= 0.28 && rev < 0.58) {
+      spd = 17.5;
+      this.apexSurge = 0.65;
+      res = "good";
     }
-    if (rev >= 0.34 && rev < 0.64) {
-      this.speed = 16.5;
-      this.apexSurge = 0.55;
-      mission.holeshotResult = "good";
-      return "good";
-    }
-    this.speed = 7.5;
-    mission.holeshotResult = "bog";
-    return "bog";
+    this.speed = spd;
+    this.vx = Math.sin(this.yaw) * spd;
+    this.vz = Math.cos(this.yaw) * spd;
+    mission.holeshotResult = res;
+    return res;
   }
 
   public setRiderVisible(v: boolean) {
@@ -439,20 +461,25 @@ export class JetSkiSystem {
     world: MiamiWorld,
     mission: MissionState,
     onStunt?: (label: string, airSec: number, reward: number, combo: number) => void,
-    onSplash?: () => void
+    onSplash?: () => void,
+    onSlideBoost?: () => void
   ) {
     if (this.comboTimer > 0) {
       this.comboTimer = Math.max(0, this.comboTimer - dt);
       if (this.comboTimer <= 0) this.comboCount = 0;
     }
     const spec = this.getSpec(save);
-    const lockedStart = mission.kind !== "none" && mission.countdown > 0;
+    const isDrag = mission.kind === "drag";
+    const lockedStart = !isDrag && mission.kind !== "none" && mission.countdown > 0;
 
     if (!riding) {
       // Gently bob in water when docked
       const wy = waveHeight(this.x, this.z, t);
       this.y += (wy + 0.08 - this.y) * (1 - Math.exp(-8 * dt));
       this.speed *= Math.exp(-3 * dt);
+      this.vx *= Math.exp(-3 * dt);
+      this.vz *= Math.exp(-3 * dt);
+      this.slipAngle *= Math.exp(-5 * dt);
       this.roll *= Math.exp(-5 * dt);
       this.pitch = Math.sin(t * 1.6) * 0.03;
       this.group.position.set(this.x, this.y, this.z);
@@ -461,60 +488,126 @@ export class JetSkiSystem {
       return;
     }
 
+    // Dedicated Straight-Line 1,000-Ft Pro Drag Mode physics!
+    if (isDrag) {
+      this.yaw = 0;
+      this.x += (-0.5 - this.x) * (1 - Math.exp(-10 * dt));
+      if (mission.dragPhase === "green") {
+        const trimMul = 1 + mission.dragTrimHits * 0.095 + (this.apexSurge > 0 ? 0.16 : 0);
+        const topSpd = spec.topSpeed * 1.24 * trimMul;
+        const accelRate = (spec.accel * 1.38) * trimMul;
+        this.speed = Math.min(topSpd, this.speed + accelRate * dt);
+        if (this.apexSurge > 0) this.apexSurge = Math.max(0, this.apexSurge - dt);
+        this.z += this.speed * dt;
+        mission.dragDist = Math.max(0, this.z - 34);
+        this.boostActive = this.apexSurge > 0;
+      } else if (mission.dragPhase === "done") {
+        this.speed *= Math.exp(-2.2 * dt);
+        this.z += this.speed * dt;
+        this.boostActive = false;
+      } else {
+        this.speed = 0;
+        this.z = 34;
+        this.boostActive = false;
+      }
+      this.vx = 0;
+      this.vz = this.speed;
+      const wy = waveHeight(this.x, this.z, t);
+      this.y += (wy + 0.1 - this.y) * (1 - Math.exp(-14 * dt));
+      this.pitch = -Math.min(0.22, this.speed * 0.0055);
+      this.roll = Math.sin(t * 8) * 0.018;
+      this.group.position.set(this.x, this.y, this.z);
+      this.group.rotation.set(this.pitch, 0, this.roll, "YXZ");
+      this.updateWakeAndSpray(dt, t, this.speed > 4);
+      return;
+    }
+
     // 3-2-1 Throttle-Timing Holeshot Launch Rev Meter
     if (lockedStart) {
-      const revving = input.gas || input.boost || input.moveY < -0.25;
+      const revving = input.gas || input.boost || input.moveY < -0.25 || (save.controlMode === "autosteer" && Math.abs(input.moveX) > 0.1);
       if (revving) {
         mission.launchRev = Math.min(1, mission.launchRev + dt * 0.92);
       } else {
-        mission.launchRev = Math.max(0, mission.launchRev - dt * 0.62);
+        mission.launchRev = Math.max(0, mission.launchRev - dt * 0.56);
       }
     }
 
     const steer = -input.moveX;
-    const throttle = lockedStart ? 0 : (input.gas || input.moveY < -0.25 ? 1 : 0);
     const brake = !lockedStart && (input.brake || input.moveY > 0.35);
-    this.boostActive = !lockedStart && input.boost && this.boostMeter > 0.08 && throttle > 0;
+    // Claude v1's Effortless Auto-Throttle when in "autosteer" mode (zero awkward throttle thumb gymnastics!)
+    const autoGas = save.controlMode === "autosteer" && !lockedStart && !brake;
+    const manualGas = !lockedStart && (input.gas || input.moveY < -0.25);
+    const throttle = lockedStart ? 0 : (autoGas || manualGas ? 1 : 0);
 
+    this.boostActive = !lockedStart && input.boost && this.boostMeter > 0.06 && !brake;
     if (this.boostActive) {
-      this.boostMeter = Math.max(0, this.boostMeter - dt * 0.34);
+      this.boostMeter = Math.max(0, this.boostMeter - dt * 0.30);
     } else {
-      this.boostMeter = Math.min(1, this.boostMeter + dt * 0.13);
+      this.boostMeter = Math.min(1, this.boostMeter + dt * 0.15);
     }
 
-    // Hardcore Sponson Carving + Apex Exit Surge!
-    const hardCarve = Math.abs(steer) > 0.55 && this.speed > 12;
-    if (hardCarve) {
+    // Hydrodynamic Sponson Carving + Slide-Boost Charge & Release Burst!
+    const carvingHard = Math.abs(steer) > 0.36 && this.speed > 11 && !lockedStart;
+    if (carvingHard) {
       this.carveTimer += dt;
+      mission.slideCharge = Math.min(1, mission.slideCharge + dt * (brake ? 1.35 : 0.92));
     } else {
-      if (this.carveTimer > 0.48 && throttle > 0) {
-        this.apexSurge = 0.72;
+      if (mission.slideCharge >= 0.48 && throttle > 0 && !lockedStart) {
+        const power = mission.slideCharge;
+        this.apexSurge = 0.85 + power * 0.45;
+        this.boostMeter = Math.min(1, this.boostMeter + 0.18 * power);
+        onSlideBoost?.();
       }
+      mission.slideCharge = Math.max(0, mission.slideCharge - dt * 2.2);
       this.carveTimer = 0;
     }
     if (this.apexSurge > 0) this.apexSurge = Math.max(0, this.apexSurge - dt);
 
-    const boostMul = (this.boostActive ? spec.boost : 1) * (this.apexSurge > 0 ? 1.12 : 1);
-    const hullPenalty = save.hull < 40 ? 0.82 + (save.hull / 40) * 0.18 : 1.0;
+    // 5-Bar Flow Combo (+4% top speed per bar up to +20%) + Boost + Slide-Boost Surge!
+    const flowMul = 1 + Math.max(0, Math.min(5, mission.flowLevel)) * 0.04;
+    const boostMul = (this.boostActive ? spec.boost : 1) * (this.apexSurge > 0 ? 1.16 : 1) * flowMul;
+    const hullPenalty = save.hull < 40 ? 0.84 + (save.hull / 40) * 0.16 : 1.0;
     const maxSpd = spec.topSpeed * boostMul * hullPenalty;
-    const steerRate = (spec.carve + (brake ? 0.85 : 0)) * (0.45 + 0.55 * Math.min(1, this.speed / 14));
-    this.yaw += steer * steerRate * dt;
+
+    // Crisp, responsive carving rate with smooth brake-pivot for tight hairpins
+    const steerRate = (spec.carve * 1.18 + (brake ? 1.15 : 0)) * (0.52 + 0.48 * Math.min(1, this.speed / 12));
+    if (!lockedStart) {
+      this.yaw += steer * steerRate * dt;
+    }
+
+    // True 2D Hydrodynamic Velocity (vx, vz) with Keel Grip & Lateral Drift!
+    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
+    const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw);
+    let vFwd = this.vx * fx + this.vz * fz;
+    let vLat = this.vx * rx + this.vz * rz;
 
     if (throttle > 0) {
-      this.speed += spec.accel * boostMul * dt;
+      const accelPush = (spec.accel * 1.18) * boostMul;
+      vFwd += accelPush * dt;
     } else {
-      this.speed *= Math.exp(-1.15 * dt);
+      vFwd *= Math.exp(-1.15 * dt);
     }
     if (brake) {
-      this.speed *= Math.exp(-3.1 * dt);
+      vFwd *= Math.exp(-3.4 * dt);
     }
-    if (hardCarve) {
-      this.speed *= Math.exp(-0.42 * dt); // realistic carve bite scrub
+    if (carvingHard) {
+      vFwd *= Math.exp(-0.22 * dt); // gentle carve bite without killing momentum
     }
-    this.speed = Math.max(0, Math.min(maxSpd, this.speed));
+    vFwd = Math.max(0, Math.min(maxSpd, vFwd));
 
-    const nx = this.x + Math.sin(this.yaw) * this.speed * dt;
-    const nz = this.z + Math.cos(this.yaw) * this.speed * dt;
+    // Lateral keel slip: holds a thrilling controlled water drift on turn entry & whips cleanly into the exit!
+    const latGrip = brake ? 2.6 : carvingHard ? 3.8 : 6.2;
+    vLat *= Math.exp(-latGrip * dt);
+    const maxLat = Math.max(4, vFwd * 0.44);
+    vLat = Math.max(-maxLat, Math.min(maxLat, vLat));
+
+    this.vx = fx * vFwd + rx * vLat;
+    this.vz = fz * vFwd + rz * vLat;
+    this.speed = Math.hypot(this.vx, this.vz);
+    this.slipAngle = this.speed > 4 ? Math.atan2(vLat, Math.max(2, vFwd)) : 0;
+
+    const nx = this.x + this.vx * dt;
+    const nz = this.z + this.vz * dt;
 
     // World boundary & solid pier/bridge-pylon deflection
     const blockedPier = Math.abs(nx) < 15.6 && nz < 11.4 && nz > -24;
@@ -525,11 +618,14 @@ export class JetSkiSystem {
         break;
       }
     }
-    if (blockedPier || hitPylon || Math.abs(nx) > 330 || nz < -22 || nz > 340) {
+    if (blockedPier || hitPylon || Math.abs(nx) > 330 || nz < -22 || nz > 345) {
       if (this.speed > 10 && (blockedPier || hitPylon)) {
-        save.hull = Math.max(15, save.hull - Math.min(12, this.speed * 0.35));
+        save.hull = Math.max(15, save.hull - Math.min(10, this.speed * 0.3));
+        mission.flowLevel = Math.max(0, mission.flowLevel - 1);
       }
-      this.speed *= 0.45;
+      this.vx *= 0.4;
+      this.vz *= 0.4;
+      this.speed *= 0.4;
       if (blockedPier && this.z >= 11.4) this.z = 11.7;
     } else {
       this.x = nx;
@@ -542,9 +638,9 @@ export class JetSkiSystem {
     const onYachtWake = !ramp.onRamp && this.airTime === 0 && this.speed > 16 && world.yachtWakeLift(this.x, this.z);
     const surfY = ramp.onRamp ? Math.max(wy, ramp.y) : wy;
 
-    if (ramp.onRamp && this.speed > 14 && this.y <= surfY + 0.45) {
-      this.y = surfY + 0.12;
-      this.vy = Math.sin(ramp.launchPitch) * this.speed * 0.76;
+    if (ramp.onRamp && this.speed > 13 && this.y <= surfY + 0.45) {
+      this.y = surfY + 0.14;
+      this.vy = Math.sin(ramp.launchPitch) * this.speed * 0.80;
       this.launchedFromWake = false;
       this.airSpin = 0;
     } else if (onYachtWake && this.y <= surfY + 0.3) {
@@ -556,21 +652,22 @@ export class JetSkiSystem {
       this.vy -= 18.5 * dt;
       this.y += this.vy * dt;
       this.airTime += dt;
-      if (Math.abs(steer) > 0.4) this.airSpin += Math.abs(steer) * dt * 2.8;
+      if (Math.abs(steer) > 0.35) this.airSpin += Math.abs(steer) * dt * 2.8;
       if (this.y <= surfY) {
         this.y = surfY;
         const landedAir = this.airTime;
-        const didSpin = this.airSpin > 1.1;
+        const didSpin = this.airSpin > 1.05;
         const fromWake = this.launchedFromWake;
         this.airTime = 0;
         this.airSpin = 0;
         this.launchedFromWake = false;
         this.vy = 0;
-        if (landedAir > 0.5) {
+        if (landedAir > 0.48) {
           this.lastLandingAir = landedAir;
-          save.hull = Math.max(15, save.hull - Math.round(landedAir * 2.6));
+          save.hull = Math.max(15, save.hull - Math.round(landedAir * 2.2));
           this.comboCount = this.comboTimer > 0 ? Math.min(5, this.comboCount + 1) : 1;
           this.comboTimer = 6.5;
+          this.boostMeter = Math.min(1, this.boostMeter + 0.24);
           const trickName = fromWake ? "WAKE TRANSFER" : didSpin ? "BARREL SPIN" : "BIG AIR";
           const baseReward = Math.round(landedAir * (didSpin ? 460 : fromWake ? 420 : 340));
           const reward = baseReward * this.comboCount;
@@ -586,27 +683,27 @@ export class JetSkiSystem {
       this.airSpin = 0;
     }
 
-    // Dynamic carve roll (plus Barrel Spin visual!) & wave pitch
+    // Dynamic carve roll (amplified by lateral drift slip + Barrel Spin!) & wave pitch
     const slope = waveSlope(this.x, this.z, t);
-    const targetRoll = this.airTime > 0 && Math.abs(steer) > 0.4
+    const targetRoll = this.airTime > 0 && Math.abs(steer) > 0.35
       ? this.roll - steer * dt * 6.5
-      : -steer * Math.min(0.46, this.speed / 44);
+      : (-steer * Math.min(0.48, this.speed / 38) - this.slipAngle * 0.28);
     const targetPitch = this.airTime > 0
       ? Math.max(-0.45, Math.min(0.35, -this.vy * 0.04))
-      : Math.max(-0.28, Math.min(0.28, -(slope.nx * Math.sin(this.yaw) + slope.nz * Math.cos(this.yaw)) * 0.7 - (throttle * 0.08)));
-    this.roll = this.airTime > 0 && Math.abs(steer) > 0.4 ? targetRoll : this.roll + (targetRoll - this.roll) * (1 - Math.exp(-10 * dt));
+      : Math.max(-0.28, Math.min(0.28, -(slope.nx * fx + slope.nz * fz) * 0.7 - (throttle * 0.09) - (this.boostActive ? 0.06 : 0)));
+    this.roll = this.airTime > 0 && Math.abs(steer) > 0.35 ? targetRoll : this.roll + (targetRoll - this.roll) * (1 - Math.exp(-10 * dt));
     this.pitch += (targetPitch - this.pitch) * (1 - Math.exp(-9 * dt));
 
     this.group.position.set(this.x, this.y, this.z);
     this.group.rotation.set(this.pitch, this.yaw, this.roll, "YXZ");
     if (this.mountedRider) {
-      const wantLean = -steer * 0.22;
+      const wantLean = -steer * 0.25;
       this.mountedRider.rotation.z += (wantLean - this.mountedRider.rotation.z) * (1 - Math.exp(-10 * dt));
       if (this.passengerMesh) this.passengerMesh.rotation.z = this.mountedRider.rotation.z * 0.9;
     }
 
     // Visor spray intensity for Helmet Cam
-    const wantSpray = this.airTime === 0 && this.speed > 14 ? Math.min(1, (this.speed - 14) / 22 + (hardCarve ? 0.35 : 0)) : 0;
+    const wantSpray = this.airTime === 0 && this.speed > 13 ? Math.min(1, (this.speed - 13) / 20 + (carvingHard ? 0.42 : 0)) : 0;
     this.sprayIntensity += (wantSpray - this.sprayIntensity) * (1 - Math.exp(-4 * dt));
 
     this.updateWakeAndSpray(dt, t, this.airTime === 0 && this.speed > 4);
@@ -700,39 +797,37 @@ export class JetSkiSystem {
           { id: "vale", name: "Vale", model: "models/ski-blue/", skill: 0.85 }
         ];
 
-    for (let i = 0; i < specs.length; i++) {
-      const s = specs[i];
-      const g = new THREE.Group();
-      try {
-        const m = await loadSkiModel(s.model);
-        g.add(m);
-        const rider = await loadMountedRider();
-        g.add(rider);
-      } catch {
-        // Fallback hull if slow
-      }
-      // Side-by-side Pro Tour starting grid off Bayfront Marina
-      const laneIdx = i - (specs.length - 1) / 2;
-      const gx = laneIdx * 5.6 + (Math.abs(laneIdx) < 0.2 ? 5.6 : 0);
-      const gz = 34;
-      g.position.set(gx, -1.0, gz);
-      this.scene.add(g);
-      this.aiRacers.push({
-        id: s.id,
-        name: s.name,
-        group: g,
-        x: gx,
-        z: gz,
-        yaw: 0,
-        roll: 0,
-        speed: 0,
-        gateIdx: 0,
-        lap: 1,
-        finished: false,
-        skill: s.skill,
-        laneOffset: (i % 2 === 0 ? -1 : 1) * (1.8 + (i % 3) * 1.1)
-      });
-    }
+    await Promise.all(
+      specs.map(async (s, i) => {
+        const g = new THREE.Group();
+        try {
+          const [m, rider] = await Promise.all([loadSkiModel(s.model), loadMountedRider()]);
+          g.add(m, rider);
+        } catch {
+          // Fallback hull if slow
+        }
+        const laneIdx = i - (specs.length - 1) / 2;
+        const gx = laneIdx * 5.6 + (Math.abs(laneIdx) < 0.2 ? 5.6 : 0);
+        const gz = 34;
+        g.position.set(gx, -1.0, gz);
+        this.scene.add(g);
+        this.aiRacers.push({
+          id: s.id,
+          name: s.name,
+          group: g,
+          x: gx,
+          z: gz,
+          yaw: 0,
+          roll: 0,
+          speed: 0,
+          gateIdx: 0,
+          lap: 1,
+          finished: false,
+          skill: s.skill,
+          laneOffset: (i % 2 === 0 ? -1 : 1) * (1.8 + (i % 3) * 1.1)
+        });
+      })
+    );
   }
 
   public clearRaceField() {
@@ -740,7 +835,75 @@ export class JetSkiSystem {
     this.aiRacers.length = 0;
   }
 
+  public async spawnDragRival(rivalId: string) {
+    this.clearRaceField();
+    const model =
+      rivalId === "camille" ? "models/ski-116/"
+      : rivalId === "sienna" ? "models/ski-apex/"
+      : rivalId === "mateo" ? "models/green-black/"
+      : "models/ski-105/";
+    const skill =
+      rivalId === "camille" ? 1.03
+      : rivalId === "sienna" ? 0.96
+      : rivalId === "mateo" ? 0.92
+      : 0.89;
+    const g = new THREE.Group();
+    try {
+      const m = await loadSkiModel(model);
+      g.add(m);
+      const rider = await loadMountedRider();
+      g.add(rider);
+    } catch {
+      // Fallback
+    }
+    const gx = 6.0;
+    const gz = 34;
+    g.position.set(gx, -1.0, gz);
+    this.scene.add(g);
+    this.aiRacers.push({
+      id: rivalId,
+      name: rivalId.charAt(0).toUpperCase() + rivalId.slice(1),
+      group: g,
+      x: gx,
+      z: gz,
+      yaw: 0,
+      roll: 0,
+      speed: 0,
+      gateIdx: 0,
+      lap: 1,
+      finished: false,
+      skill,
+      laneOffset: 0
+    });
+  }
+
   public updateAiRacers(dt: number, t: number, world: MiamiWorld, mission: MissionState) {
+    // 1,000-ft Pro Drag Head-to-Head Rival Physics
+    if (mission.kind === "drag") {
+      const r = this.aiRacers[0];
+      if (!r) return;
+      if (mission.dragPhase === "green") {
+        // Slight realistic human reaction delay (~0.18s..0.32s) after green
+        if (mission.elapsed > 0.22) {
+          const topSpd = 35.5 * r.skill;
+          const accel = 15.8 * r.skill;
+          r.speed = Math.min(topSpd, r.speed + accel * dt);
+          r.z += r.speed * dt;
+          mission.dragRivalDist = Math.max(0, r.z - 34);
+          mission.dragRivalSpeed = r.speed;
+        }
+      } else if (mission.dragPhase === "done") {
+        r.speed *= Math.exp(-2.0 * dt);
+        r.z += r.speed * dt;
+      } else {
+        r.speed = 0;
+        r.z = 34;
+      }
+      r.group.position.set(r.x, waveHeight(r.x, r.z, t) + 0.08, r.z);
+      r.group.rotation.set(-Math.min(0.2, r.speed * 0.005), 0, 0, "YXZ");
+      return;
+    }
+
     if (mission.kind !== "race" && mission.kind !== "grudge") return;
     if (mission.countdown > 0) {
       for (const r of this.aiRacers) {
@@ -751,6 +914,7 @@ export class JetSkiSystem {
     }
     const gates = world.raceGates;
     const gLen = gates.length;
+    const myScore = this.raceProgressScore(world, mission.lap, mission.nextGate, this.x, this.z);
     for (const r of this.aiRacers) {
       if (r.finished) {
         r.speed *= Math.exp(-1.5 * dt);
@@ -758,7 +922,6 @@ export class JetSkiSystem {
       } else {
         const g = gates[r.gateIdx % gLen];
         const nextG = gates[(r.gateIdx + 1) % gLen];
-        // Aim slightly inside the turn apex using gate orientation + personal racing line
         const apexSign = g.turnDir === "right" ? -1 : g.turnDir === "left" ? 1 : 0;
         const lateral = apexSign * 3.2 + r.laneOffset * 0.55;
         const rightX = -Math.cos(g.yaw);
@@ -768,7 +931,6 @@ export class JetSkiSystem {
 
         const dx = aimX - r.x, dz = aimZ - r.z;
         const dCenter = Math.hypot(g.x - r.x, g.z - r.z);
-        // Smooth lookahead blend into next gate when within 22m of current gate
         const lookBlend = Math.max(0, Math.min(0.45, (22 - dCenter) / 36));
         const tx = dx * (1 - lookBlend) + (nextG.x - r.x) * lookBlend;
         const tz = dz * (1 - lookBlend) + (nextG.z - r.z) * lookBlend;
@@ -777,17 +939,21 @@ export class JetSkiSystem {
         let diff = (wantYaw - r.yaw) % (Math.PI * 2);
         if (diff > Math.PI) diff -= Math.PI * 2;
         if (diff < -Math.PI) diff += Math.PI * 2;
-        const maxTurn = 3.1 * dt;
+        const maxTurn = 3.15 * dt;
         const stepYaw = Math.max(-maxTurn, Math.min(maxTurn, diff));
         r.yaw += stepYaw;
 
         const targetRoll = Math.max(-0.42, Math.min(0.42, -(stepYaw / Math.max(0.001, dt)) * 0.14));
         r.roll += (targetRoll - r.roll) * (1 - Math.exp(-8 * dt));
 
-        // Realistic corner entry scrub + mild competitive pack elasticity
+        // Fair competitive pack elasticity so every race has thrilling overtakes without feeling scripted
+        const rScore = this.raceProgressScore(world, r.lap, r.gateIdx, r.x, r.z);
+        const scoreDiff = rScore - myScore;
+        const packMul = scoreDiff > 650 ? 0.92 : scoreDiff < -650 ? 1.06 : 1.0;
+
         const cornerBrake = Math.abs(diff) > 0.72 ? 0.76 : Math.abs(diff) > 0.38 ? 0.90 : 1.0;
-        const targetSpd = 30.8 * r.skill * cornerBrake;
-        r.speed += (targetSpd - r.speed) * (1 - Math.exp(-3.1 * dt));
+        const targetSpd = 30.2 * r.skill * cornerBrake * packMul;
+        r.speed += (targetSpd - r.speed) * (1 - Math.exp(-3.2 * dt));
         if (dCenter < g.rad) {
           r.gateIdx++;
           if (r.gateIdx >= gLen) {

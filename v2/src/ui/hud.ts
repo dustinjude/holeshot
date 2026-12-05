@@ -1,4 +1,4 @@
-import type { ActionKind, ActiveDeal, CamMode, CharacterWardrobe, DailyEvent, InputState, MissionState, PlayMode, PodiumSummary, PulseEncounter, SaveState, TalkCamAngle, WeatherMode, WorldSpot } from "../types";
+import type { ActionKind, ActiveDeal, CamMode, CharacterWardrobe, CourseId, DailyEvent, InputState, MissionState, PlayMode, PodiumSummary, PulseEncounter, SaveState, SceneChoice, StoryScene, TalkCamAngle, WeatherMode, WorldSpot } from "../types";
 import { CAST } from "../data/cast";
 import { HERO_OUTFITS, SKIS } from "../data/skis";
 import {
@@ -27,10 +27,14 @@ export interface HudCallbacks {
   onStepOff: () => void;
   onToggleCam: () => void;
   onCycleTalkCam: () => TalkCamAngle;
+  onInteractNpc: (npc: CharacterActor) => void;
   onOpenDialogue: (npc: CharacterActor) => void;
   onCloseDialogue: () => void;
   onTalkProgress: (npcId: string, sparkDelta: number, action: ActionKind) => void;
-  onStartRace: (grudgeRivalId?: string, stake?: number) => void;
+  onStartRace: (grudgeRivalId?: string, stake?: number, courseId?: CourseId) => void;
+  onStartDrag: (rivalId: string, stake: number) => void;
+  onDragTap: () => void;
+  onStartCrates: () => void;
   onStartMidnightRun: (stake?: number) => void;
   onStartStoryMission: () => void;
   onStartDailyEvent: (ev: DailyEvent) => void;
@@ -51,6 +55,8 @@ export interface HudCallbacks {
   onTeleportTo: (x: number, z: number, label: string) => void;
   onSetGps: (target: { x: number; z: number; label: string } | null) => void;
   onOrbitDrag: (dx: number, dy: number) => void;
+  onTapWorld: (clientX: number, clientY: number) => void;
+  onSelectSceneChoice: (scene: StoryScene, choice: SceneChoice) => void;
   onSaveChanged: () => void;
   onSfx: (k: "cash" | "alert" | "ui" | "boost") => void;
   onOpenGenie: () => void;
@@ -90,7 +96,14 @@ export class GtaHud {
   public phoneOpen = false;
   public podiumOpen = false;
   public genieOpen = false;
+  public playModalOpen = false;
+  public diceOpen = false;
+  public sceneOpen = false;
   public dialogueNpc: CharacterActor | null = null;
+
+  public get anyModalOpen(): boolean {
+    return this.phoneOpen || this.podiumOpen || this.genieOpen || this.playModalOpen || this.diceOpen || this.sceneOpen || !!this.dialogueNpc;
+  }
 
   private readonly cb: HudCallbacks;
   private phoneTab: "today" | "map" | "crew" | "ski" = "today";
@@ -108,13 +121,25 @@ export class GtaHud {
   private dlgErrNote = "";
   private ridePadActive = false;
 
-  // Multi-touch tracking (left side = floating thumbstick, right side = smooth orbit look)
+  // Multi-touch & Auto-Steer tracking
   private stickTouchId: number | null = null;
   private stickOrigin = { x: 0, y: 0 };
   private lookTouchId: number | null = null;
   private lookLast = { x: 0, y: 0 };
+  private tapStart: { x: number; y: number; ts: number; id: number } | null = null;
+  private autoSteerTouches = new Map<number, "left" | "right">();
+  private mouseSteerSide: "left" | "right" | null = null;
+  private autoBoostBtnDown = false;
+  private autoBrakeBtnDown = false;
+  private currentMissionKind: MissionState["kind"] = "none";
   private keys = new Set<string>();
   private mouseDrag = false;
+  private mouseDownPt = { x: 0, y: 0, ts: 0 };
+
+  // Stiltsville Reef Dice state
+  private diceStake = 500;
+  private dicePoint: number | null = null;
+  private diceBusy = false;
 
   private radarCanvas = $<HTMLCanvasElement>("radar");
   private radarCtx = this.radarCanvas.getContext("2d")!;
@@ -210,10 +235,14 @@ export class GtaHud {
     this.syncKeyboardInput();
   }
 
+  private isAutoSteerOnSki(): boolean {
+    return this.currentMode === "ski" && (this.currentSave?.controlMode ?? "autosteer") === "autosteer" && this.currentMissionKind !== "drag";
+  }
+
   private syncKeyboardInput() {
     if (this.stickTouchId !== null || this.ridePadActive) return;
     const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
-    if (typing || this.dialogueNpc || this.phoneOpen || this.podiumOpen || this.genieOpen) {
+    if (typing || this.anyModalOpen) {
       this.input.moveX = 0;
       this.input.moveY = 0;
       this.input.sprint = false;
@@ -222,6 +251,23 @@ export class GtaHud {
       this.input.boost = false;
       return;
     }
+
+    if (this.isAutoSteerOnSki()) {
+      let leftOn = this.keys.has("KeyA") || this.keys.has("ArrowLeft") || this.mouseSteerSide === "left";
+      let rightOn = this.keys.has("KeyD") || this.keys.has("ArrowRight") || this.mouseSteerSide === "right";
+      for (const side of this.autoSteerTouches.values()) {
+        if (side === "left") leftOn = true;
+        if (side === "right") rightOn = true;
+      }
+      const bothBrake = leftOn && rightOn;
+      this.input.moveX = bothBrake ? 0 : (rightOn ? 1 : 0) - (leftOn ? 1 : 0);
+      this.input.moveY = 0;
+      this.input.gas = !bothBrake && !this.autoBrakeBtnDown && !this.keys.has("KeyS") && !this.keys.has("ArrowDown");
+      this.input.brake = bothBrake || this.autoBrakeBtnDown || this.keys.has("KeyS") || this.keys.has("ArrowDown");
+      this.input.boost = this.autoBoostBtnDown || this.keys.has("Space") || this.keys.has("ShiftLeft");
+      return;
+    }
+
     let x = 0, y = 0;
     if (this.keys.has("KeyA") || this.keys.has("ArrowLeft")) x -= 1;
     if (this.keys.has("KeyD") || this.keys.has("ArrowRight")) x += 1;
@@ -255,6 +301,10 @@ export class GtaHud {
       this.cb.onSfx("ui");
       this.cb.onStepOff();
     });
+    $<HTMLButtonElement>("btn-play-modes").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.openPlayModes();
+    });
     $<HTMLButtonElement>("btn-genie").addEventListener("click", () => {
       this.cb.onSfx("ui");
       this.cb.onOpenGenie();
@@ -283,6 +333,26 @@ export class GtaHud {
       this.podiumOpen = false;
       $<HTMLDivElement>("podium-modal").hidden = true;
     });
+    $<HTMLButtonElement>("play-close").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.playModalOpen = false;
+      $<HTMLDivElement>("play-modal").hidden = true;
+    });
+    $<HTMLButtonElement>("dice-close").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.diceOpen = false;
+      this.dicePoint = null;
+      $<HTMLDivElement>("dice-modal").hidden = true;
+    });
+    $<HTMLButtonElement>("scene-close").addEventListener("click", () => {
+      this.cb.onSfx("ui");
+      this.sceneOpen = false;
+      $<HTMLDivElement>("scene-modal").hidden = true;
+    });
+    $<HTMLButtonElement>("btn-drag-tap").addEventListener("pointerdown", e => {
+      e.stopPropagation();
+      this.cb.onDragTap();
+    });
     $<HTMLButtonElement>("radar-wrap").addEventListener("click", () => {
       this.cb.onSfx("ui");
       this.phoneTab = "map";
@@ -300,6 +370,36 @@ export class GtaHud {
       const ang = this.cb.onCycleTalkCam();
       $<HTMLButtonElement>("dlg-cam").textContent = ang === "ots" ? "OTS" : ang === "twoshot" ? "2-SHOT" : "CLOSE";
     });
+
+    // Auto-Steer Boost & Brake thumb buttons
+    const autoBst = $<HTMLButtonElement>("btn-auto-boost");
+    autoBst.addEventListener("pointerdown", e => {
+      e.stopPropagation();
+      autoBst.setPointerCapture(e.pointerId);
+      this.autoBoostBtnDown = true;
+      autoBst.classList.add("down");
+      this.cb.onSfx("boost");
+    });
+    const endAutoBst = () => {
+      this.autoBoostBtnDown = false;
+      autoBst.classList.remove("down");
+    };
+    autoBst.addEventListener("pointerup", endAutoBst);
+    autoBst.addEventListener("pointercancel", endAutoBst);
+
+    const autoBrk = $<HTMLButtonElement>("btn-auto-brake");
+    autoBrk.addEventListener("pointerdown", e => {
+      e.stopPropagation();
+      autoBrk.setPointerCapture(e.pointerId);
+      this.autoBrakeBtnDown = true;
+      autoBrk.classList.add("down");
+    });
+    const endAutoBrk = () => {
+      this.autoBrakeBtnDown = false;
+      autoBrk.classList.remove("down");
+    };
+    autoBrk.addEventListener("pointerup", endAutoBrk);
+    autoBrk.addEventListener("pointercancel", endAutoBrk);
 
     // Live online/offline connectivity banner
     const syncNet = () => {
@@ -328,7 +428,7 @@ export class GtaHud {
       this.onRefreshPhone?.();
     });
 
-    // Default Single-Thumb Portrait Ride Pad: hold & drag left/right = carve + auto-gas, up detent = BOOST, down = BRAKE
+    // Optional Single-Thumb Portrait Ride Pad: hold & drag left/right = carve + auto-gas, up detent = BOOST, down = BRAKE
     const ridePad = $<HTMLDivElement>("ride-pad");
     const rideKnob = $<HTMLDivElement>("ride-knob");
     let ridePtrId: number | null = null;
@@ -393,15 +493,32 @@ export class GtaHud {
     bindPedal("btn-brake", "brake");
     bindPedal("btn-boost", "boost");
 
-    // Full-screen Canvas Multi-Touch: Left Half = Floating Thumbstick, Right Half = Smooth Orbit Look
+    // Full-screen Canvas Multi-Touch:
+    // - On-Ski Auto-Steer: Left Half = Carve Left, Right Half = Carve Right, Both = Brake-Carve!
+    // - On-Ski Drag Race: Tap anywhere = Launch / Shift Trim!
+    // - On-Foot: Short Tap = Tap-to-Walk / Tap-Character-to-Talk; Drag Left = Thumbstick; Drag Right = Orbit!
     const gl = $<HTMLCanvasElement>("gl");
     const stickBase = $<HTMLDivElement>("stick-base");
     const stickKnob = $<HTMLDivElement>("stick-knob");
 
     gl.addEventListener("touchstart", e => {
-      if (this.phoneOpen || this.dialogueNpc) return;
+      if (this.anyModalOpen) return;
+      if (this.currentMode === "ski" && this.currentMissionKind === "drag") {
+        this.cb.onDragTap();
+        return;
+      }
+      if (this.isAutoSteerOnSki()) {
+        const halfW = window.innerWidth * 0.5;
+        for (const t of Array.from(e.changedTouches)) {
+          this.autoSteerTouches.set(t.identifier, t.clientX < halfW ? "left" : "right");
+        }
+        return;
+      }
       const midX = window.innerWidth * 0.48;
       for (const t of Array.from(e.changedTouches)) {
+        if (this.currentMode === "foot" && !this.tapStart) {
+          this.tapStart = { x: t.clientX, y: t.clientY, ts: performance.now(), id: t.identifier };
+        }
         if (t.clientX < midX && this.stickTouchId === null) {
           this.stickTouchId = t.identifier;
           this.stickOrigin = { x: t.clientX, y: t.clientY };
@@ -417,8 +534,22 @@ export class GtaHud {
     }, { passive: true });
 
     gl.addEventListener("touchmove", e => {
-      if (this.phoneOpen || this.dialogueNpc) return;
+      if (this.anyModalOpen) return;
+      if (this.isAutoSteerOnSki()) {
+        const halfW = window.innerWidth * 0.5;
+        for (const t of Array.from(e.changedTouches)) {
+          if (this.autoSteerTouches.has(t.identifier)) {
+            this.autoSteerTouches.set(t.identifier, t.clientX < halfW ? "left" : "right");
+          }
+        }
+        return;
+      }
       for (const t of Array.from(e.changedTouches)) {
+        if (this.tapStart && t.identifier === this.tapStart.id) {
+          if (Math.hypot(t.clientX - this.tapStart.x, t.clientY - this.tapStart.y) > 12) {
+            this.tapStart = null;
+          }
+        }
         if (t.identifier === this.stickTouchId) {
           const dx = t.clientX - this.stickOrigin.x;
           const dy = t.clientY - this.stickOrigin.y;
@@ -443,6 +574,15 @@ export class GtaHud {
 
     const endTouch = (e: TouchEvent) => {
       for (const t of Array.from(e.changedTouches)) {
+        this.autoSteerTouches.delete(t.identifier);
+        if (this.tapStart && t.identifier === this.tapStart.id) {
+          const elapsed = performance.now() - this.tapStart.ts;
+          const moved = Math.hypot(t.clientX - this.tapStart.x, t.clientY - this.tapStart.y);
+          if (elapsed < 280 && moved < 14 && this.currentMode === "foot" && !this.anyModalOpen) {
+            this.cb.onTapWorld(t.clientX, t.clientY);
+          }
+          this.tapStart = null;
+        }
         if (t.identifier === this.stickTouchId) {
           this.stickTouchId = null;
           this.input.moveX = 0;
@@ -458,29 +598,60 @@ export class GtaHud {
     gl.addEventListener("touchend", endTouch, { passive: true });
     gl.addEventListener("touchcancel", endTouch, { passive: true });
 
-    // Desktop Mouse Orbit & Keyboard Controls (for Mac Studio play!)
+    // Desktop Mouse: Auto-Steer hold on ski, Drag tap in drag mode, Click-to-Walk or Orbit Drag on foot!
     gl.addEventListener("mousedown", e => {
-      if (this.phoneOpen || this.dialogueNpc) return;
+      if (this.anyModalOpen) return;
+      if (this.currentMode === "ski" && this.currentMissionKind === "drag") {
+        this.cb.onDragTap();
+        return;
+      }
+      if (this.isAutoSteerOnSki()) {
+        this.mouseSteerSide = e.clientX < window.innerWidth * 0.5 ? "left" : "right";
+        return;
+      }
       this.mouseDrag = true;
       this.lookLast = { x: e.clientX, y: e.clientY };
+      this.mouseDownPt = { x: e.clientX, y: e.clientY, ts: performance.now() };
     });
     window.addEventListener("mousemove", e => {
+      if (this.mouseSteerSide) {
+        this.mouseSteerSide = e.clientX < window.innerWidth * 0.5 ? "left" : "right";
+        return;
+      }
       if (!this.mouseDrag) return;
       const dx = e.clientX - this.lookLast.x;
       const dy = e.clientY - this.lookLast.y;
       this.lookLast = { x: e.clientX, y: e.clientY };
       this.cb.onOrbitDrag(dx, dy);
     });
-    window.addEventListener("mouseup", () => (this.mouseDrag = false));
+    window.addEventListener("mouseup", e => {
+      this.mouseSteerSide = null;
+      if (this.mouseDrag) {
+        this.mouseDrag = false;
+        const moved = Math.hypot(e.clientX - this.mouseDownPt.x, e.clientY - this.mouseDownPt.y);
+        const dtMs = performance.now() - this.mouseDownPt.ts;
+        if (moved < 10 && dtMs < 280 && this.currentMode === "foot" && !this.anyModalOpen) {
+          this.cb.onTapWorld(e.clientX, e.clientY);
+        }
+      }
+    });
 
     window.addEventListener("keydown", e => {
       const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
       if (typing) return;
+      if (e.code === "Space" && this.currentMode === "ski" && this.currentMissionKind === "drag") {
+        e.preventDefault();
+        this.cb.onDragTap();
+        return;
+      }
       this.keys.add(e.code);
       if (e.code === "KeyV") this.cb.onToggleCam();
       if (e.code === "KeyP" || e.code === "Tab") { e.preventDefault(); this.togglePhone(!this.phoneOpen); }
       if (e.code === "Escape") {
         if (this.phoneOpen) this.togglePhone(false);
+        else if (this.playModalOpen) { this.playModalOpen = false; $<HTMLDivElement>("play-modal").hidden = true; }
+        else if (this.diceOpen) { this.diceOpen = false; this.dicePoint = null; $<HTMLDivElement>("dice-modal").hidden = true; }
+        else if (this.sceneOpen) { this.sceneOpen = false; $<HTMLDivElement>("scene-modal").hidden = true; }
         else if (this.dialogueNpc) this.closeDialogue();
       }
     });
@@ -544,6 +715,7 @@ export class GtaHud {
     this.currentSki = ski;
     this.currentGps = gps;
     this.currentMode = mode;
+    this.currentMissionKind = mission.kind;
 
     const weatherLabel: Record<WeatherMode, string> = {
       glass: "GLASS",
@@ -578,11 +750,13 @@ export class GtaHud {
     starsEl.classList.toggle("hot", mission.spotted || save.heat >= 2);
     starsEl.innerHTML = sCount > 0 ? `<span class="s-on">${"★".repeat(sCount)}</span>${"☆".repeat(5 - sCount)}` : "";
 
-    // Always-On Golden Story Mission Card (hidden only during active race/grudge/run/escape/photo_shoot)
+    // Always-On Golden Story Mission Card (hidden only during active events)
     const storyCard = $<HTMLDivElement>("hud-story");
     const inRace = mission.kind === "race" || mission.kind === "grudge";
+    const inDrag = mission.kind === "drag";
+    const inCrates = mission.kind === "crates";
     const inEvent = mission.kind !== "none";
-    if (inRace) {
+    if (inRace || inDrag || inCrates) {
       $<HTMLDivElement>("alert-banner").hidden = true;
       $<HTMLDivElement>("toast").hidden = true;
     }
@@ -601,14 +775,19 @@ export class GtaHud {
       storyCard.hidden = true;
     }
 
-    // Mission Objective Pill & Race HUD (Top 25% read-only; EXIT EVENT + 1-Tap Skip live in bottom 40%!)
+    // Mission Objective Pill, Race HUD, Drag Christmas-Tree HUD & Crate Smash HUD
     const objEl = $<HTMLDivElement>("hud-obj");
     const raceHud = $<HTMLDivElement>("race-hud");
+    const dragHud = $<HTMLDivElement>("drag-hud");
+    const crateHud = $<HTMLDivElement>("crate-hud");
     const apexEl = $<HTMLDivElement>("apex-cue");
     const hsBox = $<HTMLDivElement>("holeshot-box");
-    $<HTMLButtonElement>("rh-quit").hidden = !inEvent || !!this.dialogueNpc || this.phoneOpen;
-    $<HTMLButtonElement>("btn-skip-quick").hidden = inEvent || !!this.dialogueNpc || this.phoneOpen;
-    $<HTMLButtonElement>("btn-gps-clear").hidden = !gps || inEvent || !!this.dialogueNpc || this.phoneOpen;
+    $<HTMLButtonElement>("rh-quit").hidden = !inEvent || this.anyModalOpen;
+    $<HTMLButtonElement>("btn-skip-quick").hidden = inEvent || this.anyModalOpen;
+    $<HTMLButtonElement>("btn-gps-clear").hidden = !gps || inEvent || this.anyModalOpen;
+
+    dragHud.hidden = !inDrag;
+    crateHud.hidden = !inCrates;
 
     if (inRace) {
       objEl.hidden = mission.stuntGoal <= 0;
@@ -626,7 +805,6 @@ export class GtaHud {
       const rem = (sec % 60).toFixed(1).padStart(4, "0");
       $<HTMLDivElement>("rh-time").textContent = `${m}:${rem}`;
 
-      // Live Rival Split Gap
       const splitEl = $<HTMLDivElement>("rh-split");
       if (mission.countdown <= 0 && mission.splitGapText) {
         splitEl.hidden = false;
@@ -636,7 +814,6 @@ export class GtaHud {
         splitEl.hidden = true;
       }
 
-      // 3-2-1 Holeshot Launch Rev Gauge
       if (mission.countdown > 0) {
         hsBox.hidden = false;
         $<HTMLDivElement>("hs-fill").style.width = `${Math.round(mission.launchRev * 100)}%`;
@@ -644,7 +821,6 @@ export class GtaHud {
         hsBox.hidden = true;
       }
 
-      // Turn Apex Callout Banner (within 70m of turn arch!)
       if (mission.countdown <= 0 && mission.apexCallout) {
         apexEl.hidden = false;
         apexEl.textContent = mission.apexCallout;
@@ -652,6 +828,60 @@ export class GtaHud {
       } else {
         apexEl.hidden = true;
       }
+    } else if (inDrag) {
+      raceHud.hidden = true;
+      apexEl.hidden = true;
+      hsBox.hidden = true;
+      objEl.hidden = true;
+      const dt = mission.dragTimer;
+      $<HTMLDivElement>("dt-stage").classList.toggle("on", mission.dragPhase !== "foul");
+      $<HTMLDivElement>("dt-a1").classList.toggle("on", mission.dragPhase === "amber" && dt >= 0.45);
+      $<HTMLDivElement>("dt-a2").classList.toggle("on", mission.dragPhase === "amber" && dt >= 0.95);
+      $<HTMLDivElement>("dt-a3").classList.toggle("on", mission.dragPhase === "amber" && dt >= 1.45);
+      $<HTMLDivElement>("dt-go").classList.toggle("on", mission.dragPhase === "green" || mission.dragPhase === "done");
+      $<HTMLDivElement>("dt-foul").classList.toggle("on", mission.dragPhase === "foul");
+      $<HTMLDivElement>("drag-title").textContent = mission.title;
+      const statusTxt =
+        mission.dragPhase === "stage" ? "STAGING ON THE WATER..."
+        : mission.dragPhase === "amber" ? "AMBERS FALLING — WAIT FOR GREEN!"
+        : mission.dragPhase === "foul" ? "RED LIGHT FOUL! JUMPED EARLY"
+        : mission.dragTrimLit ? "⚡ TRIM FLASH! TAP NOW!"
+        : mission.dragPhase === "green" ? "FULL THROTTLE! WATCH TRIM LIGHTS"
+        : "FINISH LINE CROSSED!";
+      $<HTMLDivElement>("drag-status").textContent = statusTxt;
+      const youPct = Math.min(100, (mission.dragDist / 305) * 100);
+      const rivPct = Math.min(100, (mission.dragRivalDist / 305) * 100);
+      $<HTMLDivElement>("drag-you-fill").style.width = `${youPct.toFixed(1)}%`;
+      $<HTMLDivElement>("drag-riv-fill").style.width = `${rivPct.toFixed(1)}%`;
+      $<HTMLElement>("drag-ft").textContent = `${Math.min(1000, Math.round(mission.dragDist * 3.281))} FT`;
+      $<HTMLElement>("drag-riv-lbl").textContent = (mission.rivalId || "RIVAL").toUpperCase().slice(0, 6);
+      $<HTMLElement>("drag-rt").textContent = mission.dragReactionMs > 0 ? `${mission.dragReactionMs}ms` : "--";
+      for (let i = 1; i <= 3; i++) {
+        const dot = $<HTMLSpanElement>(`dt-t${i}`);
+        dot.classList.toggle("hit", i <= mission.dragTrimHits);
+        dot.classList.toggle("lit", mission.dragTrimLit && i === mission.dragTrimIdx + 1);
+      }
+      const tapBtn = $<HTMLButtonElement>("btn-drag-tap");
+      tapBtn.classList.toggle("hot", mission.dragPhase === "green" && mission.dragReactionMs === 0);
+      tapBtn.classList.toggle("trim", mission.dragTrimLit);
+      $<HTMLElement>("drag-tap-main").textContent =
+        mission.dragPhase === "stage" || mission.dragPhase === "amber" ? "HOLD · WAIT FOR GREEN"
+        : mission.dragPhase === "foul" ? "RED LIGHT FOUL · STALLED!"
+        : mission.dragTrimLit ? "⚡ TAP TRIM SHIFT!"
+        : mission.dragPhase === "green" && mission.dragReactionMs === 0 ? "⚡ LAUNCH NOW!"
+        : "FULL BOOST · WATCH TRIM";
+      $<HTMLElement>("drag-tap-sub").textContent =
+        mission.dragTrimLit ? "+10% TOP SPEED BURST" : "TAP HERE OR SPACEBAR";
+    } else if (inCrates) {
+      raceHud.hidden = true;
+      apexEl.hidden = true;
+      hsBox.hidden = true;
+      objEl.hidden = true;
+      $<HTMLSpanElement>("cr-count").textContent = `📦 ${mission.cratesHit}/${mission.cratesTotal}`;
+      $<HTMLSpanElement>("cr-lives").textContent = "❤️".repeat(Math.max(0, mission.crateLives)) + "🖤".repeat(Math.max(0, 3 - mission.crateLives));
+      const remS = Math.max(0, Math.ceil(mission.crateTimeLeft));
+      $<HTMLSpanElement>("cr-time").textContent = `${Math.floor(remS / 60)}:${String(remS % 60).padStart(2, "0")}`;
+      $<HTMLElement>("cr-score").textContent = `${mission.crateScore.toLocaleString()} PTS`;
     } else if (mission.kind === "run") {
       raceHud.hidden = true;
       apexEl.hidden = true;
@@ -685,9 +915,9 @@ export class GtaHud {
       objEl.hidden = true;
     }
 
-    // Companion strip (bottom 40% thumb zone — shows both on-foot & passenger riding!)
+    // Companion strip (bottom 40% thumb zone)
     const compPill = $<HTMLButtonElement>("comp-pill");
-    if (chars.followId && !this.dialogueNpc && !this.phoneOpen) {
+    if (chars.followId && !this.anyModalOpen) {
       const f = chars.npcs.find(n => n.id === chars.followId);
       compPill.hidden = !f;
       if (f) compPill.textContent = mode === "ski" ? `🚤 ${f.def?.name || f.id} ✕` : `${f.def?.name || f.id} ✕`;
@@ -695,18 +925,33 @@ export class GtaHud {
       compPill.hidden = true;
     }
 
-    // Mode-specific Controls (One-Hand Ride Pad default, optional Two-Thumb Pedals)
+    // Mode-specific Controls (Default: Auto-Steer Left/Right + Big Boost; Optional: 1-Hand Pad or 2-Thumb Pedals)
     const onSki = mode === "ski";
-    $<HTMLDivElement>("foot-acts").hidden = onSki || !!this.dialogueNpc;
-    $<HTMLDivElement>("ski-acts").hidden = !onSki || !!this.dialogueNpc;
-    $<HTMLDivElement>("ski-hud").hidden = !onSki || !!this.dialogueNpc;
-    $<HTMLDivElement>("ride-pad").hidden = save.controlMode === "pedals";
-    $<HTMLDivElement>("ski-pedals").hidden = save.controlMode !== "pedals";
+    const autoMode = onSki && !inDrag && save.controlMode === "autosteer" && !this.anyModalOpen;
+    $<HTMLDivElement>("foot-acts").hidden = onSki || this.anyModalOpen;
+    $<HTMLDivElement>("ski-acts").hidden = !onSki || this.anyModalOpen;
+    $<HTMLDivElement>("ski-hud").hidden = !onSki || this.anyModalOpen;
+    $<HTMLButtonElement>("btn-drag-tap").hidden = !inDrag;
+    $<HTMLDivElement>("auto-steer-bar").hidden = !onSki || inDrag || save.controlMode !== "autosteer";
+    $<HTMLDivElement>("ride-pad").hidden = !onSki || inDrag || save.controlMode !== "onehand";
+    $<HTMLDivElement>("ski-pedals").hidden = !onSki || inDrag || save.controlMode !== "pedals";
     $<HTMLButtonElement>("btn-cam").textContent = onSki ? (camMode === "helmet" ? "HELM" : "CHASE") : "CAM";
+
+    // Auto-Steer translucent left/right edge visual indicators
+    const stL = $<HTMLDivElement>("steer-l");
+    const stR = $<HTMLDivElement>("steer-r");
+    stL.hidden = !autoMode;
+    stR.hidden = !autoMode;
+    if (autoMode) {
+      stL.classList.toggle("on", this.input.moveX < -0.15);
+      stR.classList.toggle("on", this.input.moveX > 0.15);
+      stL.classList.toggle("brk", this.input.brake);
+      stR.classList.toggle("brk", this.input.brake);
+    }
 
     if (!onSki) {
       const worldBtn = $<HTMLButtonElement>("btn-world");
-      if (nearSpot && !this.dialogueNpc && !this.phoneOpen) {
+      if (nearSpot && !this.anyModalOpen) {
         worldBtn.hidden = false;
         $<HTMLElement>("btn-w-main").textContent = nearSpot.title;
         $<HTMLElement>("btn-w-sub").textContent = nearSpot.sub;
@@ -719,32 +964,35 @@ export class GtaHud {
       }
 
       const intBtn = $<HTMLButtonElement>("btn-interact");
-      if (nearNpc && !this.dialogueNpc) {
+      if (nearNpc && !this.anyModalOpen) {
         intBtn.hidden = false;
         $<HTMLElement>("btn-int-main").textContent = "TALK";
         $<HTMLElement>("btn-int-sub").textContent = nearNpc.def?.name || nearNpc.id;
         intBtn.onclick = () => {
           this.cb.onSfx("ui");
-          this.openDialogue(nearNpc, save, chars);
+          this.cb.onInteractNpc(nearNpc);
         };
       } else {
         intBtn.hidden = true;
       }
-      $<HTMLButtonElement>("btn-ride").hidden = !nearSlip || !!this.dialogueNpc;
+      $<HTMLButtonElement>("btn-ride").hidden = !nearSlip || this.anyModalOpen;
     } else {
       const mph = Math.round(ski.speed * 2.237);
       $<HTMLElement>("ski-mph").textContent = String(mph);
+      const fl = Math.max(0, Math.min(5, mission.flowLevel));
+      $<HTMLSpanElement>("ski-flow-stars").textContent = "★".repeat(fl) + "☆".repeat(5 - fl);
       $<HTMLDivElement>("ski-boost-fill").style.width = `${Math.round(ski.boostMeter * 100)}%`;
+      $<HTMLDivElement>("ski-slide-fill").style.width = `${Math.round(Math.min(1, mission.slideCharge) * 100)}%`;
       const airEl = $<HTMLDivElement>("ski-air");
       airEl.hidden = ski.airTime < 0.25;
       if (!airEl.hidden) airEl.textContent = `AIR ${ski.airTime.toFixed(1)}s`;
 
       const dockBtn = $<HTMLButtonElement>("btn-dock");
-      dockBtn.hidden = !canDockHere || inRace;
+      dockBtn.hidden = !canDockHere || inRace || inDrag || inCrates;
       if (canDockHere) $<HTMLElement>("btn-dock-sub").textContent = canDockHere;
     }
 
-    // Determine active GPS target (Active Event Waypoint > Custom GPS > Active Gold Story Mission)
+    // Determine active GPS target
     const px = onSki ? ski.x : chars.player.x;
     const pz = onSki ? ski.z : chars.player.z;
     const fx = onSki ? Math.sin(ski.yaw) : -Math.sin(camYaw);
@@ -756,13 +1004,15 @@ export class GtaHud {
     if (mission.waypoint) {
       const lbl = inRace
         ? `GATE ${mission.nextGate + 1}/${mission.totalGates}`
-        : mission.kind === "photo_shoot"
-          ? `PHOTO ${mission.photoCount + 1}/${mission.photoGoal}`
-          : mission.kind === "escape"
-            ? "STILTSVILLE REEF"
-            : mission.dropIdx < mission.totalDrops
-              ? `DROP ${mission.dropIdx + 1}/${mission.totalDrops}`
-              : "MARINA DOCK";
+        : inCrates
+          ? `NEXT CRATE (${mission.cratesHit}/${mission.cratesTotal})`
+          : mission.kind === "photo_shoot"
+            ? `PHOTO ${mission.photoCount + 1}/${mission.photoGoal}`
+            : mission.kind === "escape"
+              ? "STILTSVILLE REEF"
+              : mission.dropIdx < mission.totalDrops
+                ? `DROP ${mission.dropIdx + 1}/${mission.totalDrops}`
+                : "MARINA DOCK";
       activeNav = { x: mission.waypoint[0], z: mission.waypoint[1], label: lbl, isMission: true };
     } else if (gps) {
       activeNav = { x: gps.x, z: gps.z, label: gps.label.toUpperCase(), isMission: false };
@@ -771,7 +1021,7 @@ export class GtaHud {
     }
 
     const navPill = $<HTMLDivElement>("nav-pill");
-    if (activeNav && !this.dialogueNpc && !this.phoneOpen && !inRace) {
+    if (activeNav && !this.anyModalOpen && !inRace && !inDrag && !inCrates) {
       const dx = activeNav.x - px;
       const dz = activeNav.z - pz;
       const dist = Math.round(Math.hypot(dx, dz));
@@ -787,7 +1037,7 @@ export class GtaHud {
       navPill.hidden = true;
     }
 
-    // Rotating Circular GTA Mini-Map Radar (true forward-up + Gold Story Star + Live Event pins!)
+    // Rotating Circular GTA Mini-Map Radar
     this.drawRadar(px, pz, fx, fz, rx, rz, onSki, chars, ski, world, activeNav, storyTarget, save);
   }
 
@@ -1549,8 +1799,15 @@ export class GtaHud {
         b.onclick = () => { this.cb.onSfx("ui"); fn(); this.renderPhoneBody(); };
         utilGrid.appendChild(b);
       };
-      addUtil(save.controlMode === "onehand" ? "🎮 1-Hand Pad" : "🎮 2-Thumb Pedals", true, () => {
-        save.controlMode = save.controlMode === "onehand" ? "pedals" : "onehand";
+      const ctrlLabel =
+        save.controlMode === "autosteer" ? "⚡ Auto-Steer"
+        : save.controlMode === "onehand" ? "🕹 1-Hand Pad"
+        : "🦶 2-Thumb Pedals";
+      addUtil(ctrlLabel, true, () => {
+        save.controlMode =
+          save.controlMode === "autosteer" ? "onehand"
+          : save.controlMode === "onehand" ? "pedals"
+          : "autosteer";
         this.cb.onSaveChanged();
       });
       addUtil(save.radioOn ? "📻 Radio ON" : "📻 Radio OFF", save.radioOn, () => this.cb.onToggleRadio());
@@ -1597,7 +1854,7 @@ export class GtaHud {
         { label: "Bayfront Marina & Velvet VIP", sub: "Walkable · Rory, Mateo, Vale, Marisa, Nour, Yoyi & VIP Champagne", x: 0, z: 6.2, fastTravel: true },
         { label: "The Lantern Mega-Yacht (Star Island)", sub: "Walkable Yacht · Marlo (Your Ex), Steaming Jacuzzi & Onyx Bar", x: 86, z: 141.5, fastTravel: true },
         { label: "Sandbar Beach & Tiki Club", sub: "Walkable Island · Hap, Sunset Bonfire & Tiki Rum Bar", x: 148, z: 134, fastTravel: true },
-        { label: "Stiltsville Velvet Reef Deck", sub: "Walkable Boardwalk · Teo, High-Stakes Dice & 3 Hidden Caches", x: -155, z: 170.5, fastTravel: true },
+        { label: "Stiltsville Velvet Reef Deck", sub: "Walkable Boardwalk · Teo, High-Stakes Dice & 3 Hidden Caches", x: -155, z: 166.8, fastTravel: true },
         { label: "Cape Florida Lighthouse Overlook", sub: "Walkable Pier · Ari, Moonlit Miami Skyline Bench & Reef Lab", x: 175, z: 243.5, fastTravel: true },
         { label: "Venetian Causeway Bridge", sub: "Water Route · Cut under pylons to break Coast Chopper & Patrol", x: 0, z: 225 }
       ];
@@ -2098,5 +2355,275 @@ export class GtaHud {
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 3;
     ctx.stroke();
+  }
+
+  // ══ 1-Tap Play Modes Sheet (3 Circuit Courses, 1,000-Ft Pro Drag, Crate Smash, Midnight Run) ══
+  public openPlayModes() {
+    this.togglePhone(false);
+    this.playModalOpen = true;
+    const body = $<HTMLDivElement>("play-body");
+    body.innerHTML = "";
+    const save = this.currentSave;
+
+    const addGroup = (title: string) => {
+      const lbl = document.createElement("div");
+      lbl.className = "mode-group-lbl";
+      lbl.textContent = title;
+      body.appendChild(lbl);
+    };
+    const addGrid = (items: { title: string; sub: string; cls?: string; onClick: () => void }[]) => {
+      const grid = document.createElement("div");
+      grid.className = "mode-grid";
+      for (const it of items) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `mode-btn ${it.cls || ""}`;
+        b.innerHTML = `<b>${it.title}</b><span>${it.sub}</span>`;
+        b.onclick = () => {
+          this.cb.onSfx("boost");
+          this.playModalOpen = false;
+          $<HTMLDivElement>("play-modal").hidden = true;
+          it.onClick();
+        };
+        grid.appendChild(b);
+      }
+      body.appendChild(grid);
+    };
+
+    addGroup("🏁 PRO CIRCUIT RACING (3 BISCAYNE COURSES)");
+    addGrid([
+      {
+        title: "Bayfront Grand Prix",
+        sub: "Classic 8-gate sweep · $3,500",
+        cls: "gold",
+        onClick: () => this.cb.onStartRace(undefined, 3500, "classic")
+      },
+      {
+        title: "Star Island Blitz",
+        sub: "Yacht Row & Lighthouse · $4,200",
+        cls: "hot",
+        onClick: () => this.cb.onStartRace(undefined, 4200, "star_island")
+      },
+      {
+        title: "Stiltsville Slalom",
+        sub: "Technical Reef & Bridge · $4,800",
+        cls: "hot",
+        onClick: () => this.cb.onStartRace(undefined, 4800, "stiltsville")
+      },
+      {
+        title: "Grudge vs Camille",
+        sub: "1v1 World Champ Heat · $5,000",
+        cls: "gold",
+        onClick: () => this.cb.onStartRace("camille", 5000, "classic")
+      }
+    ]);
+
+    const bestDrag = save?.bestDragSec ? `Best: ${save.bestDragSec.toFixed(2)}s` : "Pro Tree + 3 Trim Shifts";
+    addGroup(`⚡ 1,000-FT PRO DRAG STRIP · ${bestDrag.toUpperCase()}`);
+    addGrid([
+      { title: "Drag vs Nico", sub: "$1,500 Purse · Warm-Up", onClick: () => this.cb.onStartDrag("nico", 1500) },
+      { title: "Drag vs Mateo", sub: "$2,200 Purse · Bay 7 Spec", onClick: () => this.cb.onStartDrag("mateo", 2200) },
+      { title: "Drag vs Sienna", sub: "$3,000 Purse · Fast Reflex", cls: "hot", onClick: () => this.cb.onStartDrag("sienna", 3000) },
+      { title: "Drag vs Camille", sub: "$4,500 Purse · Pro Tree Queen", cls: "gold", onClick: () => this.cb.onStartDrag("camille", 4500) }
+    ]);
+
+    const bestCrate = save?.bestCrateScore ? `Best: ${save.bestCrateScore.toLocaleString()} PTS` : "16 Crates + 8 Sea Mines";
+    addGroup(`📦 ARCADE & UNDERWORLD · ${bestCrate.toUpperCase()}`);
+    addGrid([
+      {
+        title: "Crate Smash & Ramps",
+        sub: "16 neon & aerial crates · 3 lives",
+        cls: "gold",
+        onClick: () => this.cb.onStartCrates()
+      },
+      {
+        title: "Boyd's Midnight Run",
+        sub: "3 drops + Coast Chopper · $4,500",
+        cls: "hot",
+        onClick: () => this.cb.onStartMidnightRun(4500)
+      }
+    ]);
+
+    $<HTMLDivElement>("play-modal").hidden = false;
+  }
+
+  // ══ Interactive Stiltsville High-Stakes Reef Dice ══
+  public openReefDice(save: SaveState) {
+    this.currentSave = save;
+    this.diceOpen = true;
+    this.dicePoint = null;
+    this.diceBusy = false;
+    const modal = $<HTMLDivElement>("dice-modal");
+    const statusEl = $<HTMLDivElement>("dice-status");
+    const d1El = $<HTMLDivElement>("die-1");
+    const d2El = $<HTMLDivElement>("die-2");
+    const stakesEl = $<HTMLDivElement>("dice-stakes");
+    const rollBtn = $<HTMLButtonElement>("dice-roll");
+    const cashoutBtn = $<HTMLButtonElement>("dice-cashout");
+
+    const renderStakes = () => {
+      stakesEl.innerHTML = "";
+      for (const amt of [250, 500, 1000, 2500]) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `stake-chip ${this.diceStake === amt ? "on" : ""}`;
+        b.textContent = `$${amt >= 1000 ? `${amt / 1000}K` : amt}`;
+        b.disabled = this.dicePoint !== null;
+        b.onclick = () => {
+          this.cb.onSfx("ui");
+          this.diceStake = amt;
+          renderStakes();
+          syncButtons();
+        };
+        stakesEl.appendChild(b);
+      }
+    };
+
+    const syncButtons = () => {
+      if (this.dicePoint !== null) {
+        rollBtn.textContent = `🎲 ROLL FOR POINT (${this.dicePoint})`;
+        cashoutBtn.hidden = false;
+        cashoutBtn.textContent = `TAKE HALF PUSH (+$${Math.round(this.diceStake * 0.5)})`;
+      } else {
+        rollBtn.textContent = `🎲 ROLL BONES ($${this.diceStake.toLocaleString()})`;
+        cashoutBtn.hidden = true;
+      }
+    };
+
+    d1El.className = "neon-die";
+    d2El.className = "neon-die";
+    d1El.textContent = "6";
+    d2El.textContent = "5";
+    statusEl.textContent = "Come-Out Roll: 7 or 11 pays 2.2× · 2, 3, 12 busts · Anything else sets your POINT!";
+    renderStakes();
+    syncButtons();
+
+    cashoutBtn.onclick = () => {
+      if (this.diceBusy || this.dicePoint === null) return;
+      const back = Math.round(this.diceStake * 0.5);
+      save.cash += back;
+      this.dicePoint = null;
+      this.cb.onSfx("ui");
+      this.cb.onSaveChanged();
+      statusEl.textContent = `Pulled off the felt early — kept $${back.toLocaleString()}. Pick a stake to roll again.`;
+      renderStakes();
+      syncButtons();
+    };
+
+    rollBtn.onclick = () => {
+      if (this.diceBusy) return;
+      if (this.dicePoint === null) {
+        if (save.cash < this.diceStake) {
+          this.cb.onSfx("alert");
+          statusEl.textContent = `Need $${this.diceStake.toLocaleString()} cash to cover the reef table!`;
+          return;
+        }
+        save.cash -= this.diceStake;
+        this.cb.onSaveChanged();
+      }
+      this.diceBusy = true;
+      this.cb.onSfx("ui");
+      d1El.className = "neon-die";
+      d2El.className = "neon-die";
+      let ticks = 0;
+      const iv = window.setInterval(() => {
+        d1El.textContent = String(1 + Math.floor(Math.random() * 6));
+        d2El.textContent = String(1 + Math.floor(Math.random() * 6));
+        ticks++;
+        if (ticks >= 7) {
+          window.clearInterval(iv);
+          const a = 1 + Math.floor(Math.random() * 6);
+          const b = 1 + Math.floor(Math.random() * 6);
+          const tot = a + b;
+          d1El.textContent = String(a);
+          d2El.textContent = String(b);
+          this.diceBusy = false;
+
+          if (this.dicePoint === null) {
+            if (tot === 7 || tot === 11) {
+              const win = Math.round(this.diceStake * 2.2);
+              save.cash += win;
+              save.rep += 40;
+              save.heat = Math.max(0, save.heat - 0.8);
+              d1El.classList.add("win");
+              d2El.classList.add("win");
+              statusEl.textContent = `🔥 NATURAL ${tot}! Stiltsville pays +$${win.toLocaleString()}!`;
+              this.cb.onSfx("cash");
+              this.cb.onSaveChanged();
+            } else if (tot === 2 || tot === 3 || tot === 12) {
+              save.rep += 10;
+              d1El.classList.add("lose");
+              d2El.classList.add("lose");
+              statusEl.textContent = `CRAPS (${tot})! House swept $${this.diceStake.toLocaleString()} — roll again!`;
+              this.cb.onSfx("alert");
+              this.cb.onSaveChanged();
+            } else {
+              this.dicePoint = tot;
+              statusEl.textContent = `POINT IS ${tot}! Hit ${tot} before a 7 to win $${Math.round(this.diceStake * 2.2).toLocaleString()}!`;
+            }
+          } else {
+            if (tot === this.dicePoint) {
+              const win = Math.round(this.diceStake * 2.2);
+              save.cash += win;
+              save.rep += 55;
+              this.dicePoint = null;
+              d1El.classList.add("win");
+              d2El.classList.add("win");
+              statusEl.textContent = `💎 POINT ${tot} MADE! You took +$${win.toLocaleString()} off the Stiltsville felt!`;
+              this.cb.onSfx("cash");
+              this.cb.onSaveChanged();
+            } else if (tot === 7) {
+              this.dicePoint = null;
+              save.rep += 12;
+              d1El.classList.add("lose");
+              d2El.classList.add("lose");
+              statusEl.textContent = `SEVEN OUT! House took the pot. Roll again to win it back!`;
+              this.cb.onSfx("alert");
+              this.cb.onSaveChanged();
+            } else {
+              statusEl.textContent = `Rolled ${tot} — still chasing POINT ${this.dicePoint}! Roll again or pull out.`;
+            }
+          }
+          renderStakes();
+          syncButtons();
+        }
+      }, 55);
+    };
+
+    modal.hidden = false;
+  }
+
+  // ══ Interactive Mature Branching Story Scene Card ══
+  public openStoryScene(scene: StoryScene, portraitUrl?: string) {
+    this.sceneOpen = true;
+    const pic = $<HTMLImageElement>("scene-pic");
+    if (portraitUrl) {
+      pic.src = portraitUrl;
+      pic.hidden = false;
+    } else {
+      pic.hidden = true;
+    }
+    $<HTMLDivElement>("scene-kicker").textContent = scene.kicker;
+    $<HTMLElement>("scene-title").textContent = scene.title;
+    $<HTMLDivElement>("scene-loc").textContent = scene.location;
+    $<HTMLParagraphElement>("scene-prose").textContent = scene.prose;
+    $<HTMLElement>("scene-quote").textContent = `"${scene.quote}"`;
+
+    const box = $<HTMLDivElement>("scene-choices");
+    box.innerHTML = "";
+    for (const ch of scene.choices) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `scene-choice-btn ${ch.style || ""}`;
+      btn.innerHTML = `<b>${ch.label}</b><span>${ch.tag}</span>`;
+      btn.onclick = () => {
+        this.cb.onSfx("ui");
+        this.sceneOpen = false;
+        $<HTMLDivElement>("scene-modal").hidden = true;
+        this.cb.onSelectSceneChoice(scene, ch);
+      };
+      box.appendChild(btn);
+    }
+    $<HTMLDivElement>("scene-modal").hidden = false;
   }
 }

@@ -2244,4 +2244,441 @@ html, body {
   color: #ffd15c;
 }
 
+/* ══ Playability & Controls Overhaul: Auto-Steer, Flow/Slide, Drag Tree, Crate Smash, Dice & Scenes ══ */
+.fab.sm.play-fab {
+  border-color: rgba(66, 232, 139, 0.72);
+  background: linear-gradient(145deg, rgba(14, 52, 42, 0.96), rgba(8, 24, 34, 0.96));
+  color: #baffd8;
+  font-size: 18px;
+  box-shadow: 0 6px 20px rgba(66, 232, 139, 0.25);
+}
+
+.steer-edge {
+  position: fixed;
+  top: 44%;
+  transform: translateY(-50%);
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: rgba(8, 18, 32, 0.55);
+  border: 1px solid rgba(53, 226, 245, 0.28);
+  color: rgba(215, 248, 255, 0.58);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  z-index: 6;
+  transition: transform 0.08s ease, background 0.08s ease, color 0.08s ease;
+}
+.steer-edge.left { left: 8px; }
+.steer-edge.right { right: 8px; }
+.steer-edge.on {
+  background: rgba(53, 226, 245, 0.28);
+  border-color: rgba(53, 226, 245, 0.92);
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+.steer-edge.brk {
+  background: rgba(255, 134, 59, 0.32);
+  border-color: rgba(255, 134, 59, 0.95);
+  color: #ffe8d6;
+}
+
+.ski-flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+.ski-flow-lbl { color: #7feaff; }
+.ski-flow-stars { color: #ffd15c; letter-spacing: 1px; font-size: 11px; }
+.ski-slide-track {
+  width: 100%;
+  height: 5px;
+  margin-top: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.ski-slide-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffd15c, #ff4fa3);
+  transition: width 0.05s linear;
+}
+
+.auto-steer-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+}
+.auto-brk-btn {
+  min-width: 62px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 134, 59, 0.62);
+  background: rgba(34, 16, 12, 0.92);
+  color: #ffd9be;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  touch-action: none;
+}
+.auto-brk-btn.down {
+  background: rgba(255, 134, 59, 0.85);
+  color: #081018;
+}
+.auto-bst-btn {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 79, 163, 0.82);
+  background: radial-gradient(circle at 35% 30%, #ff6cb6, #d91c77);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  box-shadow: 0 10px 26px rgba(255, 79, 163, 0.45);
+  cursor: pointer;
+  touch-action: none;
+}
+.auto-bst-btn.down {
+  transform: scale(0.93);
+  background: radial-gradient(circle at 35% 30%, #ffd15c, #ff4fa3);
+}
+
+/* Crate Smash Top HUD */
+.crate-hud {
+  position: absolute;
+  top: calc(var(--safe-t) + 114px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: rgba(8, 16, 30, 0.92);
+  border: 1.5px solid rgba(53, 226, 245, 0.65);
+  color: #eefaff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.crate-hud b { color: #ffd15c; font-size: 13px; }
+
+/* 1,000-Ft Pro Christmas-Tree Drag Overlay */
+.drag-hud {
+  position: absolute;
+  top: calc(var(--safe-t) + 114px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(370px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(7, 13, 24, 0.94);
+  border: 1.5px solid rgba(255, 209, 92, 0.62);
+  pointer-events: none;
+}
+.drag-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #0d1522;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.dt-bulb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+.dt-bulb.stage.on { background: #35e2f5; box-shadow: 0 0 10px #35e2f5; }
+.dt-bulb.amber.on { background: #ffbd2e; box-shadow: 0 0 12px #ffbd2e; }
+.dt-bulb.green.on { background: #42e88b; box-shadow: 0 0 14px #42e88b; }
+.dt-bulb.red.on { background: #ff3855; box-shadow: 0 0 14px #ff3855; }
+.drag-info { flex: 1; min-width: 0; }
+.drag-title { font-size: 10px; font-weight: 900; letter-spacing: 0.12em; color: #ffd15c; }
+.drag-status { font-size: 13px; font-weight: 900; color: #ffffff; margin: 2px 0 6px; }
+.drag-bars { display: flex; flex-direction: column; gap: 5px; }
+.drag-bar-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 50px;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b7d2e8;
+}
+.drag-bar-row b { text-align: right; color: #ffffff; font-variant-numeric: tabular-nums; }
+.drag-track {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.drag-fill { height: 100%; width: 0%; transition: width 0.05s linear; }
+.drag-fill.you { background: linear-gradient(90deg, #35e2f5, #42e88b); }
+.drag-fill.riv { background: linear-gradient(90deg, #ff4fa3, #ff863b); }
+.drag-trims { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+.trim-lbl { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: #9eb4ca; }
+.trim-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.1);
+  color: #9eb4ca;
+}
+.trim-dot.lit { background: #ffd15c; color: #081018; box-shadow: 0 0 12px #ffd15c; transform: scale(1.15); }
+.trim-dot.hit { background: #42e88b; color: #05140c; }
+.drag-tap-btn {
+  min-width: 178px;
+  min-height: 68px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  border: 2px solid rgba(66, 232, 139, 0.85);
+  background: linear-gradient(135deg, #103229, #091d28);
+  color: #ffffff;
+  text-align: center;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+.drag-tap-btn.hot {
+  background: linear-gradient(135deg, #42e88b, #35e2f5);
+  color: #06131c;
+  border-color: #ffffff;
+}
+.drag-tap-btn.trim {
+  background: linear-gradient(135deg, #ffd15c, #ff6b3d);
+  color: #0a1018;
+  border-color: #ffffff;
+}
+.drag-tap-btn b { display: block; font-size: 14px; font-weight: 900; letter-spacing: 0.06em; }
+.drag-tap-btn span { display: block; font-size: 10px; font-weight: 700; opacity: 0.86; margin-top: 2px; }
+
+/* Play Modes, Stiltsville Reef Dice & Branching Story Scene Modals (Zero backdrop-filter!) */
+.game-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(var(--safe-b) + 12px);
+  background: rgba(4, 9, 18, 0.78);
+}
+.game-modal[hidden] { display: none; }
+.game-modal-card {
+  width: min(440px, 100%);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 24px;
+  background: #0b1424;
+  border: 1.5px solid rgba(53, 226, 245, 0.42);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68);
+  overflow: hidden;
+}
+.gm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.gm-kicker {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffd15c;
+  text-transform: uppercase;
+}
+.gm-head h3, .scene-head h3 {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.gm-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+.mode-group-lbl {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #35e2f5;
+  margin: 6px 2px 2px;
+  text-transform: uppercase;
+}
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.mode-btn {
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  border: 1px solid rgba(53, 226, 245, 0.34);
+  background: rgba(18, 32, 54, 0.96);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+.mode-btn.hot {
+  border-color: rgba(255, 79, 163, 0.56);
+  background: linear-gradient(135deg, rgba(46, 18, 42, 0.96), rgba(18, 28, 48, 0.96));
+}
+.mode-btn.gold {
+  border-color: rgba(255, 209, 92, 0.58);
+  background: linear-gradient(135deg, rgba(44, 34, 14, 0.96), rgba(18, 28, 46, 0.96));
+}
+.mode-btn b { display: block; font-size: 13px; font-weight: 900; }
+.mode-btn span { display: block; font-size: 10px; color: #b7d0e6; margin-top: 2px; }
+
+/* Stiltsville Reef Dice */
+.dice-card { border-color: rgba(255, 79, 163, 0.58); }
+.dice-stage {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 8px 0 12px;
+}
+.neon-die {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: #132238;
+  border: 2px solid #ff4fa3;
+  color: #ffffff;
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 22px rgba(255, 79, 163, 0.35);
+}
+.neon-die.win { border-color: #42e88b; color: #42e88b; box-shadow: 0 0 24px rgba(66, 232, 139, 0.45); }
+.neon-die.lose { border-color: #ff3855; color: #ff6b80; }
+.dice-status {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e6f5ff;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.dice-stakes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.stake-chip {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dcebf8;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.stake-chip.on {
+  border-color: #ffd15c;
+  background: rgba(255, 209, 92, 0.22);
+  color: #ffd15c;
+}
+.dice-actions { display: flex; flex-direction: column; gap: 8px; }
+
+/* Interactive Branching Story Scene Card */
+.scene-card { border-color: rgba(255, 79, 163, 0.62); }
+.scene-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.scene-head > div { flex: 1; min-width: 0; }
+.scene-pic {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 79, 163, 0.65);
+  background: #142236;
+  flex-shrink: 0;
+}
+.scene-loc { font-size: 11px; color: #9ec4df; margin-top: 2px; }
+.scene-prose {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d6e7f7;
+}
+.scene-quote {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid #ff4fa3;
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 79, 163, 0.1);
+  color: #ffffff;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.45;
+}
+.scene-choices { display: flex; flex-direction: column; gap: 8px; }
+.scene-choice-btn {
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(53, 226, 245, 0.45);
+  background: rgba(16, 30, 50, 0.96);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.scene-choice-btn.rom { border-color: rgba(255, 79, 163, 0.65); background: rgba(44, 16, 36, 0.96); }
+.scene-choice-btn.hot { border-color: rgba(255, 209, 92, 0.68); background: rgba(42, 30, 14, 0.96); }
+.scene-choice-btn b { font-size: 13px; font-weight: 800; }
+.scene-choice-btn span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #ffd15c;
+  white-space: nowrap;
+}
+
+
 

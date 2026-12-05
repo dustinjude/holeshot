@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { ActionKind, CamMode, CharacterWardrobe, DailyEvent, MissionState, PlayMode, PulseEncounter, TalkCamAngle, WeatherMode, WorldSpot } from "./types";
+import type { ActionKind, CamMode, CharacterWardrobe, CourseId, DailyEvent, MissionState, PlayMode, PulseEncounter, SceneChoice, StoryScene, TalkCamAngle, WeatherMode, WorldSpot } from "./types";
 import { CAST } from "./data/cast";
 import { HERO_OUTFITS, SKIS } from "./data/skis";
 import {
@@ -15,9 +15,10 @@ import {
   STORY_MISSIONS
 } from "./data/campaign";
 import { getHotTonightEncounters } from "./data/pulse";
+import { getUnplayedSceneForNpc } from "./data/scenes";
 import { EngineRenderer } from "./engine/renderer";
 import { MiamiWorld } from "./engine/world";
-import { CharacterSystem } from "./engine/characters";
+import { CharacterSystem, type CharacterActor } from "./engine/characters";
 import { JetSkiSystem } from "./engine/jetski";
 import { CoastalAudio } from "./engine/audio";
 import { loadSave, persistSave, pullCloudSave } from "./engine/dialogue";
@@ -39,6 +40,55 @@ function angDiff(target: number, cur: number): number {
   if (d > Math.PI) d -= Math.PI * 2;
   if (d < -Math.PI) d += Math.PI * 2;
   return d;
+}
+
+function makeDefaultMission(overrides: Partial<MissionState> = {}): MissionState {
+  return {
+    kind: "none",
+    title: "",
+    courseId: "classic",
+    laps: 2,
+    lap: 1,
+    nextGate: 0,
+    totalGates: 8,
+    countdown: 0,
+    elapsed: 0,
+    stake: 0,
+    dropIdx: 0,
+    totalDrops: 3,
+    escapeTimer: 0,
+    spotted: false,
+    waypoint: null,
+    launchRev: 0,
+    holeshotResult: null,
+    apexCallout: "",
+    apexDir: "",
+    splitGapText: "",
+    splitAhead: true,
+    flowLevel: 0,
+    slideCharge: 0,
+    dragPhase: "stage",
+    dragTimer: 0,
+    dragReactionMs: 0,
+    dragTrimIdx: 0,
+    dragTrimLit: false,
+    dragTrimHits: 0,
+    dragDist: 0,
+    dragRivalDist: 0,
+    dragRivalSpeed: 0,
+    cratesHit: 0,
+    cratesTotal: 16,
+    crateLives: 3,
+    crateTimeLeft: 75,
+    crateScore: 0,
+    stuntGoal: 0,
+    stuntCount: 0,
+    photoGoal: 3,
+    photoCount: 0,
+    heatNum: 1,
+    totalHeats: 1,
+    ...overrides
+  };
 }
 
 class HoleshotV2 {
@@ -65,6 +115,11 @@ class HoleshotV2 {
   private tmpV = new THREE.Vector3();
   private tmpL = new THREE.Vector3();
   private projV = new THREE.Vector3();
+  private raycaster = new THREE.Raycaster();
+  private groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  private walkTarget: { x: number; z: number; npcId?: string } | null = null;
+  private orbitIdleCd = 0;
+  private dragTrimWindow = 0;
 
   // Dedicated cinema dialogue key & cyan rim fill lights (short-radius portrait fill, zero deck glare)
   private talkKeyLight = new THREE.PointLight(0xffe2be, 0, 3.2, 2.0);
@@ -81,34 +136,7 @@ class HoleshotV2 {
   private droplets: { x: number; y: number; r: number; a: number }[] = [];
   private gpsTarget: { x: number; z: number; label: string } | null = null;
 
-  private mission: MissionState = {
-    kind: "none",
-    title: "",
-    laps: 2,
-    lap: 1,
-    nextGate: 0,
-    totalGates: 8,
-    countdown: 0,
-    elapsed: 0,
-    stake: 0,
-    dropIdx: 0,
-    totalDrops: 3,
-    escapeTimer: 0,
-    spotted: false,
-    waypoint: null,
-    launchRev: 0,
-    holeshotResult: null,
-    apexCallout: "",
-    apexDir: "",
-    splitGapText: "",
-    splitAhead: true,
-    stuntGoal: 0,
-    stuntCount: 0,
-    photoGoal: 3,
-    photoCount: 0,
-    heatNum: 1,
-    totalHeats: 1
-  };
+  private mission: MissionState = makeDefaultMission();
 
   constructor() {
     this.engine.scene.add(this.talkKeyLight, this.talkRimLight);
@@ -145,6 +173,7 @@ class HoleshotV2 {
         this.talkCam = this.talkCam === "ots" ? "twoshot" : this.talkCam === "twoshot" ? "closeup" : "ots";
         return this.talkCam;
       },
+      onInteractNpc: npc => this.interactWithNpc(npc),
       onOpenDialogue: npc => {
         this.chars.focusId = npc.id;
         this.checkTalkStoryProgress(npc.id);
@@ -157,7 +186,10 @@ class HoleshotV2 {
         void action;
         this.checkTalkStoryProgress(npcId);
       },
-      onStartRace: (rivalId, stake) => this.startRace(rivalId, stake),
+      onStartRace: (rivalId, stake, courseId) => void this.startRace(rivalId, stake, { courseId }),
+      onStartDrag: (rivalId, stake) => void this.startDragRace(rivalId, stake),
+      onDragTap: () => this.handleDragTap(),
+      onStartCrates: () => this.startCrateRun(),
       onStartMidnightRun: stake => this.startMidnightRun(stake),
       onStartStoryMission: () => this.startStoryMission(),
       onStartDailyEvent: ev => this.startDailyEvent(ev),
@@ -191,9 +223,12 @@ class HoleshotV2 {
         else this.hud.showToast("GPS waypoint cleared", 1.6);
       },
       onOrbitDrag: (dx, dy) => {
+        this.orbitIdleCd = 2.6;
         this.camYaw -= dx * 0.0055;
         this.camPitch = Math.max(0.08, Math.min(0.62, this.camPitch + dy * 0.0038));
       },
+      onTapWorld: (clientX, clientY) => this.handleTapWorld(clientX, clientY),
+      onSelectSceneChoice: (scene, choice) => this.handleSceneChoice(scene, choice),
       onSaveChanged: () => persistSave(this.save),
       onSfx: k => this.audio.sfx(k),
       onOpenGenie: () => {
@@ -253,7 +288,7 @@ class HoleshotV2 {
 
   // Real-time Miami clock (1 in-game hour ≈ 50 real seconds) + live daily alerts & spontaneous Miami Pulse DMs
   private updateMiamiClock(dt: number) {
-    if (this.hud.phoneOpen || this.hud.dialogueNpc || this.hud.podiumOpen) return;
+    if (this.hud.anyModalOpen) return;
     this.save.clockHour += dt * GAME_HOURS_PER_REAL_SEC;
 
     if (this.save.clockHour >= 24) {
@@ -605,27 +640,7 @@ class HoleshotV2 {
       this.hud.showBanner("THE LANTERN JACUZZI · +16 SPARK · +80 REP", 2.8);
       persistSave(this.save);
     } else if (spot.id === "reef_dice") {
-      if (this.save.cash < 500) {
-        this.audio.sfx("alert");
-        this.hud.showToast("Need $500 stake for Stiltsville High-Stakes Dice!", 2.4);
-        return;
-      }
-      this.save.cash -= 500;
-      const win = Math.random() < 0.56;
-      if (win) {
-        this.save.cash += 1100;
-        this.save.rep += 55;
-        this.save.heat = Math.max(0, this.save.heat - 1);
-        this.pushFloat(spot.x, 2.25, spot.z, "🎲 WON $1,100!", "#42e88b");
-        this.audio.sfx("cash");
-        this.hud.showBanner("HOT DICE AT STILTSVILLE · +$600 NET!", 2.6);
-      } else {
-        this.save.rep += 15;
-        this.pushFloat(spot.x, 2.25, spot.z, "🎲 HOUSE TOOK $500", "#ff495c");
-        this.audio.sfx("alert");
-        this.hud.showToast("Stiltsville house took $500—roll again to win it back!", 2.6);
-      }
-      persistSave(this.save);
+      this.hud.openReefDice(this.save);
     } else if (spot.id === "overlook") {
       this.save.heat = 0;
       this.save.rep += 35;
@@ -634,6 +649,103 @@ class HoleshotV2 {
       this.audio.sfx("go");
       this.hud.showBanner("CAPE FLORIDA OVERLOOK · ELECTRIC CHEMISTRY", 2.8);
       persistSave(this.save);
+    }
+  }
+
+  private interactWithNpc(npc: CharacterActor) {
+    this.walkTarget = null;
+    this.world.hideWalkRing();
+    const scene = getUnplayedSceneForNpc(npc.id, this.save.scenesPlayed);
+    if (scene) {
+      this.chars.focusId = npc.id;
+      this.hud.openStoryScene(scene, this.chars.portraits.get(npc.id));
+      return;
+    }
+    this.hud.openDialogue(npc, this.save, this.chars);
+  }
+
+  private handleSceneChoice(scene: StoryScene, choice: SceneChoice) {
+    if (!this.save.scenesPlayed.includes(scene.id)) {
+      this.save.scenesPlayed.push(scene.id);
+    }
+    if (choice.cashDelta) this.save.cash = Math.max(0, this.save.cash + choice.cashDelta);
+    if (choice.repDelta) this.save.rep += choice.repDelta;
+    if (choice.heatDelta) this.save.heat = Math.max(0, Math.min(5, this.save.heat + choice.heatDelta));
+
+    const rel = this.save.rels[scene.npcId];
+    if (rel) {
+      if (choice.bondDelta) rel.bond = Math.max(0, Math.min(100, rel.bond + choice.bondDelta));
+      if (choice.trustDelta) rel.trust = Math.max(0, Math.min(100, rel.trust + choice.trustDelta));
+      if (choice.sparkDelta) rel.spark = Math.max(0, Math.min(100, rel.spark + choice.sparkDelta));
+      if (choice.grudgeDelta) rel.grudge = Math.max(0, Math.min(100, rel.grudge + choice.grudgeDelta));
+      if ((choice.sparkDelta || 0) >= 8) rel.mood = "up";
+    }
+    this.chars.focusId = null;
+    this.audio.sfx(choice.cashDelta && choice.cashDelta > 0 ? "cash" : "go");
+    this.hud.showToast(choice.outcome, 3.4);
+    persistSave(this.save);
+
+    const npc = this.chars.npcs.find(n => n.id === scene.npcId);
+    if (choice.followUp === "drag") {
+      void this.startDragRace(scene.npcId, choice.followUpStake || 2500);
+    } else if (choice.followUp === "grudge") {
+      void this.startRace(scene.npcId, choice.followUpStake || 3000);
+    } else if (choice.followUp === "run") {
+      this.startMidnightRun(choice.followUpStake || 4800);
+    } else if (choice.followUp === "crates") {
+      this.startCrateRun();
+    } else if (choice.followUp === "date_yacht") {
+      this.startPrivateDate(scene.npcId, "yacht");
+    } else if (choice.followUp === "date_overlook") {
+      this.startPrivateDate(scene.npcId, "overlook");
+    } else if (choice.followUp === "talk" && npc) {
+      this.hud.openDialogue(npc, this.save, this.chars);
+    }
+  }
+
+  private handleTapWorld(clientX: number, clientY: number) {
+    if (this.mode !== "foot" || this.hud.anyModalOpen) return;
+    const ndc = new THREE.Vector2(
+      (clientX / window.innerWidth) * 2 - 1,
+      -(clientY / window.innerHeight) * 2 + 1
+    );
+    this.raycaster.setFromCamera(ndc, this.engine.camera);
+
+    // 1. Check if the player tapped directly on a 3D character!
+    const pl = this.chars.player;
+    let bestNpc: CharacterActor | null = null;
+    let bestRayDist = Infinity;
+    const npcCenter = new THREE.Vector3();
+    for (const n of this.chars.npcs) {
+      if (!n.group.visible) continue;
+      if (Math.hypot(n.x - pl.x, n.z - pl.z) > 28) continue;
+      npcCenter.set(n.x, 1.05, n.z);
+      const dRay = this.raycaster.ray.distanceToPoint(npcCenter);
+      if (dRay < 1.15 && dRay < bestRayDist) {
+        bestRayDist = dRay;
+        bestNpc = n;
+      }
+    }
+    if (bestNpc) {
+      this.audio.sfx("ui");
+      if (Math.hypot(bestNpc.x - pl.x, bestNpc.z - pl.z) < 3.4) {
+        this.interactWithNpc(bestNpc);
+      } else {
+        this.walkTarget = { x: bestNpc.x, z: bestNpc.z, npcId: bestNpc.id };
+        this.world.showWalkRing(bestNpc.x, bestNpc.z);
+      }
+      return;
+    }
+
+    // 2. Otherwise tap any walkable deck/sandbar/yacht surface to walk there!
+    const hit = new THREE.Vector3();
+    if (this.raycaster.ray.intersectPlane(this.groundPlane, hit)) {
+      if (Math.hypot(hit.x - pl.x, hit.z - pl.z) > 36) return;
+      if (this.world.isWalkable(hit.x, hit.z)) {
+        this.walkTarget = { x: hit.x, z: hit.z };
+        this.world.showWalkRing(hit.x, hit.z);
+        this.audio.sfx("ui");
+      }
     }
   }
 
@@ -658,7 +770,6 @@ class HoleshotV2 {
         stuntGoal: 2
       });
     } else {
-      // Romantic rendezvous or hot VIP meet-up! Bring the inviting character right to the destination with you!
       const npc = this.chars.npcs.find(n => n.id === p.fromId);
       this.teleport(p.destPos[0], p.destPos[1], p.destLabel);
       if (npc) {
@@ -673,7 +784,7 @@ class HoleshotV2 {
           if (CAST.find(c => c.id === npc.id)?.rom) rel.spark = Math.min(100, rel.spark + 8);
         }
         this.hud.showBanner(`🔥 ${p.title.toUpperCase()}`, 2.6);
-        this.hud.openDialogue(npc, this.save, this.chars);
+        this.interactWithNpc(npc);
       }
       persistSave(this.save);
     }
@@ -720,6 +831,8 @@ class HoleshotV2 {
   }
 
   private boardSki() {
+    this.walkTarget = null;
+    this.world.hideWalkRing();
     this.mode = "ski";
     this.chars.player.group.visible = false;
     this.ski.setRiderVisible(true);
@@ -727,15 +840,21 @@ class HoleshotV2 {
     void this.ski.setPassenger(fid, fid ? this.save.wardrobe[fid] : undefined);
     this.camYaw = this.ski.yaw + Math.PI;
     this.audio.sfx("boost");
-    if (fid) {
-      const comp = this.chars.npcs.find(n => n.id === fid);
-      this.hud.showToast(`${comp?.def?.name || fid} hopped on back! Hold & drag Ride Pad to carve & boost.`, 3.2);
-    } else {
-      this.hud.showToast("Open water! Ride to The Lantern, Sandbar, Stiltsville, or Lighthouse to step off!", 3.2);
+    if (this.mission.kind === "none") {
+      if (this.save.controlMode === "autosteer") {
+        this.hud.showToast("AUTO-GAS ON! Hold Left/Right half to carve · Both to brake · Tap ⚡ BOOST!", 3.2);
+      } else if (fid) {
+        const comp = this.chars.npcs.find(n => n.id === fid);
+        this.hud.showToast(`${comp?.def?.name || fid} hopped on back! Carve & boost across the bay.`, 3.0);
+      } else {
+        this.hud.showToast("Open water! Ride to The Lantern, Sandbar, Stiltsville, or Lighthouse to step off!", 3.0);
+      }
     }
   }
 
   private stepOffSki() {
+    this.walkTarget = null;
+    this.world.hideWalkRing();
     const dest = this.world.getDockingDestination(this.ski.x, this.ski.z) || {
       id: "marina",
       name: "Bayfront Marina",
@@ -744,15 +863,12 @@ class HoleshotV2 {
       skiYaw: 0
     };
     this.mode = "foot";
-    this.ski.speed = 0;
+    this.ski.resetMotion(dest.skiPos[0], dest.skiPos[1], dest.skiYaw, 0);
     this.ski.setRiderVisible(false);
     void this.ski.setPassenger(null);
     this.chars.player.group.visible = true;
     this.chars.player.x = dest.footPos[0];
     this.chars.player.z = dest.footPos[1];
-    this.ski.x = dest.skiPos[0];
-    this.ski.z = dest.skiPos[1];
-    this.ski.yaw = dest.skiYaw;
     this.chars.player.group.position.set(this.chars.player.x, 0, this.chars.player.z);
     this.snapFootCamera(this.chars.player.x, this.chars.player.z, dest.id);
 
@@ -771,7 +887,6 @@ class HoleshotV2 {
   }
 
   private snapFootCamera(x: number, z: number, destId?: string) {
-    // Orient player & camera toward the iconic focal point of each walkable destination!
     let lookX = x;
     let lookZ = z - 6;
     if (destId === "yacht") { lookX = this.world.lanternCenter.x; lookZ = this.world.lanternCenter.y - 4.0; }
@@ -794,6 +909,8 @@ class HoleshotV2 {
 
   private teleport(x: number, z: number, label: string) {
     this.endMission("");
+    this.walkTarget = null;
+    this.world.hideWalkRing();
     this.mode = "foot";
     this.ski.setRiderVisible(false);
     void this.ski.setPassenger(null);
@@ -801,16 +918,11 @@ class HoleshotV2 {
     this.chars.player.x = x;
     this.chars.player.z = z;
     this.chars.player.group.position.set(x, 0, z);
-    // Bring your ski to the nearest walkable destination's mooring slip so you're never stranded!
     const dest = this.world.getDockingDestination(x, z);
     if (dest) {
-      this.ski.x = dest.skiPos[0];
-      this.ski.z = dest.skiPos[1];
-      this.ski.yaw = dest.skiYaw;
+      this.ski.resetMotion(dest.skiPos[0], dest.skiPos[1], dest.skiYaw, 0);
     } else {
-      this.ski.x = 0;
-      this.ski.z = 14.5;
-      this.ski.yaw = 0;
+      this.ski.resetMotion(0, 14.5, 0, 0);
     }
     this.snapFootCamera(x, z, dest?.id);
     if (this.chars.followId) {
@@ -828,177 +940,196 @@ class HoleshotV2 {
   private async startRace(
     grudgeRivalId?: string,
     customStake?: number,
-    opts?: { title?: string; laps?: number; storyMissionId?: string; dailyEventId?: string; stuntGoal?: number; heatNum?: number; totalHeats?: number }
+    opts?: { title?: string; laps?: number; courseId?: CourseId; storyMissionId?: string; dailyEventId?: string; stuntGoal?: number; heatNum?: number; totalHeats?: number }
   ) {
-    this.boardSki();
-    this.ski.x = 0;
-    this.ski.z = 34;
-    this.ski.yaw = 0;
-    this.ski.speed = 0;
-    this.ski.boostMeter = 1;
-    await this.ski.spawnRaceField(grudgeRivalId, this.save);
-
+    this.endMission("");
+    const courseId: CourseId = opts?.courseId || "classic";
+    this.world.setCourse(courseId);
     const g0 = this.world.raceGates[0];
     const stake = customStake || (grudgeRivalId ? 2500 : 3500);
-    this.mission = {
+    const courseTitle =
+      courseId === "star_island" ? "STAR ISLAND BLITZ"
+      : courseId === "stiltsville" ? "STILTSVILLE REEF SLALOM"
+      : "BAYFRONT GRAND PRIX";
+    this.mission = makeDefaultMission({
       kind: grudgeRivalId ? "grudge" : "race",
-      title: opts?.title || (grudgeRivalId ? `GRUDGE VS ${grudgeRivalId.toUpperCase()} · $${stake.toLocaleString()}` : "MIAMI PRO BUOY CIRCUIT"),
+      courseId,
+      title: opts?.title || (grudgeRivalId ? `GRUDGE VS ${grudgeRivalId.toUpperCase()} · $${stake.toLocaleString()}` : courseTitle),
       storyMissionId: opts?.storyMissionId,
       dailyEventId: opts?.dailyEventId,
       rivalId: grudgeRivalId,
       laps: opts?.laps || (grudgeRivalId ? 1 : 2),
-      lap: 1,
-      nextGate: 0,
       totalGates: this.world.raceGates.length,
       countdown: 3.2,
-      elapsed: 0,
       stake,
-      dropIdx: 0,
       totalDrops: 0,
-      escapeTimer: 0,
-      spotted: false,
       waypoint: [g0.x, g0.z],
-      launchRev: 0,
-      holeshotResult: null,
-      apexCallout: "",
-      apexDir: "",
-      splitGapText: "",
-      splitAhead: true,
       stuntGoal: opts?.stuntGoal || 0,
-      stuntCount: 0,
-      photoGoal: 3,
-      photoCount: 0,
       heatNum: opts?.heatNum || 1,
       totalHeats: opts?.totalHeats || 1
-    };
+    });
+    this.boardSki();
+    this.ski.resetMotion(0, 34, 0, 0);
+    this.ski.boostMeter = 1;
     this.hud.showBanner(this.mission.title, 1.6);
     this.audio.sfx("beep");
+    void this.ski.spawnRaceField(grudgeRivalId, this.save);
+  }
+
+  private async startDragRace(rivalId: string, stake: number) {
+    this.endMission("");
+    this.world.setRaceGatesVisible(false);
+    this.world.setDragStripVisible(true);
+    this.dragTrimWindow = 0;
+    this.mission = makeDefaultMission({
+      kind: "drag",
+      title: `1,000-FT DRAG VS ${rivalId.toUpperCase()} · $${stake.toLocaleString()}`,
+      rivalId,
+      stake,
+      dragPhase: "stage",
+      dragTimer: 0,
+      dragReactionMs: 0,
+      dragTrimIdx: 0,
+      dragTrimLit: false,
+      dragTrimHits: 0,
+      dragDist: 0,
+      dragRivalDist: 0,
+      dragRivalSpeed: 0
+    });
+    this.boardSki();
+    this.ski.resetMotion(-0.5, 34, 0, 0);
+    this.ski.boostMeter = 1;
+    this.hud.showBanner(`1,000-FT PRO DRAG VS ${rivalId.toUpperCase()}`, 1.6);
+    this.audio.sfx("beep");
+    void this.ski.spawnDragRival(rivalId);
+  }
+
+  private handleDragTap() {
+    const m = this.mission;
+    if (m.kind !== "drag") return;
+    if (m.dragPhase === "stage" || m.dragPhase === "amber") {
+      // Red-light foul penalty! Brief 0.65s bog then live chase so the race stays thrilling
+      m.dragPhase = "foul";
+      m.dragTimer = 0;
+      this.audio.sfx("alert");
+      this.hud.showBanner("RED LIGHT FOUL! STALLED ON LAUNCH!", 1.4);
+      return;
+    }
+    if (m.dragPhase === "green") {
+      if (m.dragReactionMs === 0) {
+        m.dragReactionMs = Math.max(45, Math.round(m.elapsed * 1000));
+        if (m.dragReactionMs <= 260) {
+          this.ski.speed = Math.max(this.ski.speed, 22);
+          this.ski.apexSurge = 1.25;
+          this.audio.sfx("boost");
+          this.hud.showBanner(`⚡ ${m.dragReactionMs}ms PRO HOLESHOT!`, 1.4);
+        } else {
+          this.ski.speed = Math.max(this.ski.speed, 14);
+          this.audio.sfx("go");
+          this.hud.showBanner(`LAUNCH ${m.dragReactionMs}ms!`, 1.1);
+        }
+      } else if (m.dragTrimLit) {
+        m.dragTrimLit = false;
+        m.dragTrimIdx++;
+        m.dragTrimHits++;
+        this.dragTrimWindow = 0;
+        this.ski.apexSurge = 1.05;
+        this.audio.sfx("boost");
+        this.hud.showBanner(`⚡ PERFECT TRIM SHIFT ${m.dragTrimHits}/3!`, 1.1);
+      }
+    }
+  }
+
+  private startCrateRun() {
+    this.endMission("");
+    this.world.setRaceGatesVisible(false);
+    this.world.spawnCrateField();
+    const first = this.world.crates[0];
+    this.mission = makeDefaultMission({
+      kind: "crates",
+      title: "BISCAYNE CRATE SMASH & RAMPS",
+      cratesHit: 0,
+      cratesTotal: this.world.crates.length,
+      crateLives: 3,
+      crateTimeLeft: 75,
+      crateScore: 0,
+      stake: 3500,
+      waypoint: first ? [first.x, first.z] : null
+    });
+    this.boardSki();
+    this.ski.resetMotion(0, 32, 0, 10);
+    this.ski.boostMeter = 1;
+    this.hud.showBanner("SMASH 16 CRATES · HIT RAMPS FOR GOLD · DODGE MINES!", 2.5);
+    this.audio.sfx("go");
   }
 
   private startPhotoShoot(stake: number, title: string, storyMissionId?: string, dailyEventId?: string) {
+    this.endMission("");
     this.boardSki();
-    this.ski.x = 34;
-    this.ski.z = 84;
-    this.ski.yaw = 0.72;
-    this.ski.speed = 10;
+    this.ski.resetMotion(34, 84, 0.72, 10);
     for (const pp of this.world.photoPasses) pp.cd = 0;
     const p0 = this.world.photoPasses[0];
-    this.mission = {
+    this.mission = makeDefaultMission({
       kind: "photo_shoot",
       title,
       storyMissionId,
       dailyEventId,
       laps: 1,
-      lap: 1,
-      nextGate: 0,
       totalGates: 0,
-      countdown: 0,
-      elapsed: 0,
       stake,
-      dropIdx: 0,
       totalDrops: 0,
-      escapeTimer: 0,
-      spotted: false,
       waypoint: p0 ? [p0.x, p0.z] : [82, 138],
-      launchRev: 0,
-      holeshotResult: null,
-      apexCallout: "",
-      apexDir: "",
-      splitGapText: "",
-      splitAhead: true,
-      stuntGoal: 0,
-      stuntCount: 0,
-      photoGoal: this.world.photoPasses.length,
-      photoCount: 0,
-      heatNum: 1,
-      totalHeats: 1
-    };
+      photoGoal: this.world.photoPasses.length
+    });
     this.hud.showBanner("STAR ISLAND SHOOT · HIT 3 PINK RINGS!", 2.4);
     this.audio.sfx("go");
   }
 
   private startChopperEscape(storyMissionId: string, stake: number) {
+    this.endMission("");
     this.save.weather = "neon_night";
     this.save.clockHour = 23.0;
     this.applyClockLighting();
     this.boardSki();
-    this.ski.x = -36;
-    this.ski.z = 115;
-    this.ski.yaw = -1.1;
-    this.ski.speed = 16;
+    this.ski.resetMotion(-36, 115, -1.1, 16);
     this.save.heat = 3.4;
-    this.mission = {
+    this.mission = makeDefaultMission({
       kind: "escape",
       title: "STILTSVILLE CHOPPER SWEEP",
       storyMissionId,
       laps: 1,
-      lap: 1,
-      nextGate: 0,
       totalGates: 0,
-      countdown: 0,
-      elapsed: 0,
       stake,
-      dropIdx: 0,
       totalDrops: 0,
       escapeTimer: 10,
       spotted: true,
       waypoint: [this.world.stiltsvilleCenter.x, this.world.stiltsvilleCenter.y],
-      launchRev: 0,
-      holeshotResult: null,
-      apexCallout: "",
-      apexDir: "",
-      splitGapText: "",
-      splitAhead: true,
-      stuntGoal: 0,
-      stuntCount: 0,
-      photoGoal: 0,
-      photoCount: 0,
-      heatNum: 1,
-      totalHeats: 1
-    };
+      photoGoal: 0
+    });
     this.hud.showBanner("3★ CHOPPER SWEEP · HEAD FOR STILTSVILLE!", 2.6);
     this.audio.sfx("alert");
   }
 
   private startMidnightRun(customStake?: number, storyMissionId?: string, dailyEventId?: string) {
+    this.endMission("");
     this.setWeather("neon_night", true);
     this.boardSki();
-    this.ski.x = 0;
-    this.ski.z = 22;
-    this.ski.yaw = 0;
-    this.ski.speed = 6;
+    this.ski.resetMotion(0, 22, 0, 6);
     this.world.dropPoints.forEach((d, i) => (d.mesh.visible = i === 0));
     const d0 = this.world.dropPoints[0];
-    this.mission = {
+    this.mission = makeDefaultMission({
       kind: "run",
       title: "BOYD'S MIDNIGHT BAY RUN",
       storyMissionId,
       dailyEventId,
       laps: 1,
-      lap: 1,
-      nextGate: 0,
       totalGates: 0,
-      countdown: 0,
-      elapsed: 0,
       stake: customStake || 4500,
-      dropIdx: 0,
       totalDrops: this.world.dropPoints.length,
       escapeTimer: 12,
-      spotted: false,
       waypoint: [d0.x, d0.z],
-      launchRev: 0,
-      holeshotResult: null,
-      apexCallout: "",
-      apexDir: "",
-      splitGapText: "",
-      splitAhead: true,
-      stuntGoal: 0,
-      stuntCount: 0,
-      photoGoal: 0,
-      photoCount: 0,
-      heatNum: 1,
-      totalHeats: 1
-    };
+      photoGoal: 0
+    });
     this.save.heat = Math.max(this.save.heat, 3);
     this.hud.showBanner("MIDNIGHT RUN · DODGE CHOPPER & PATROL", 2.4);
     this.audio.sfx("alert");
@@ -1006,12 +1137,17 @@ class HoleshotV2 {
 
   private endMission(msg: string) {
     this.ski.clearRaceField();
+    this.world.setDragStripVisible(false);
+    this.world.setRaceGatesVisible(true);
+    this.world.clearCrateField();
     for (const d of this.world.dropPoints) d.mesh.visible = false;
     this.mission.kind = "none";
     this.mission.waypoint = null;
     this.mission.spotted = false;
     this.mission.apexCallout = "";
     this.mission.splitGapText = "";
+    this.mission.flowLevel = 0;
+    this.mission.slideCharge = 0;
     if (msg) this.hud.showToast(msg, 2.8);
   }
 
@@ -1156,7 +1292,8 @@ class HoleshotV2 {
 
       if (distToGate < g.rad) {
         m.nextGate++;
-        this.audio.sfx("ui");
+        m.flowLevel = Math.min(5, m.flowLevel + 1);
+        this.audio.sfx(m.flowLevel === 5 ? "boost" : "ui");
         if (m.nextGate >= this.world.raceGates.length) {
           m.nextGate = 0;
           m.lap++;
@@ -1177,14 +1314,12 @@ class HoleshotV2 {
               this.save.wins++;
             }
 
-            // Update 8-Rider Pro Tour Championship Standings after every official heat!
             const finishIds = this.ski.getFinishOrderIds(this.world, m);
             const ptsEarned = recordRaceStandings(this.save, rank, finishIds);
             if (m.dailyEventId && !this.save.completedEventsToday.includes(m.dailyEventId)) {
               this.save.completedEventsToday.push(m.dailyEventId);
             }
 
-            // Story mission completion checks
             let storyAdvanced: string | undefined;
             let heatInfo: string | undefined;
             if (m.storyMissionId === "ch1_nico_qualifier" && won) {
@@ -1235,6 +1370,151 @@ class HoleshotV2 {
         }
         const ng = this.world.raceGates[m.nextGate];
         m.waypoint = [ng.x, ng.z];
+      }
+    } else if (m.kind === "drag") {
+      // 1,000-Ft Pro Christmas-Tree Drag Race Loop
+      if (m.dragPhase === "stage") {
+        m.dragTimer += dt;
+        if (m.dragTimer >= 0.75) {
+          m.dragPhase = "amber";
+          m.dragTimer = 0;
+          this.audio.sfx("beep");
+        }
+      } else if (m.dragPhase === "amber") {
+        const prevStep = Math.floor(m.dragTimer / 0.5);
+        m.dragTimer += dt;
+        const curStep = Math.floor(m.dragTimer / 0.5);
+        if (curStep !== prevStep && curStep <= 3) this.audio.sfx("beep");
+        if (m.dragTimer >= 1.95) {
+          m.dragPhase = "green";
+          m.dragTimer = 0;
+          m.elapsed = 0;
+          this.audio.sfx("go");
+          this.hud.showBanner("🟢 GREEN! TAP TO LAUNCH!", 1.2);
+        }
+      } else if (m.dragPhase === "foul") {
+        m.dragTimer += dt;
+        if (m.dragTimer >= 0.65) {
+          m.dragPhase = "green";
+          m.elapsed = 0.55;
+          m.dragReactionMs = 550;
+          this.hud.showBanner("GO! CHASE THEM DOWN WITH TRIM SHIFTS!", 1.4);
+        }
+      } else if (m.dragPhase === "green") {
+        m.elapsed += dt;
+        // Auto-launch gently if player forgot to tap after 0.65s so ski never sits dead
+        if (m.dragReactionMs === 0 && m.elapsed > 0.65) {
+          m.dragReactionMs = 650;
+          this.ski.speed = Math.max(this.ski.speed, 11);
+        }
+        // Trigger 3 Trim-Shift flashes at 65m, 145m, 225m
+        const marks = [65, 145, 225];
+        if (!m.dragTrimLit && m.dragTrimIdx < marks.length && m.dragDist >= marks[m.dragTrimIdx]) {
+          m.dragTrimLit = true;
+          this.dragTrimWindow = 0.9;
+          this.audio.sfx("beep");
+        }
+        if (m.dragTrimLit) {
+          this.dragTrimWindow -= dt;
+          if (this.dragTrimWindow <= 0) {
+            m.dragTrimLit = false;
+            m.dragTrimIdx++;
+          }
+        }
+        // Finish check at 305m (1,000 ft)
+        if (m.dragDist >= 305 || m.dragRivalDist >= 305) {
+          const won = m.dragDist >= m.dragRivalDist;
+          m.dragPhase = "done";
+          const et = m.elapsed;
+          if (won) {
+            this.save.cash += m.stake;
+            this.save.rep += 70;
+            this.save.grudgeWins++;
+            if (this.save.bestDragSec === 0 || et < this.save.bestDragSec) {
+              this.save.bestDragSec = et;
+            }
+            if (m.rivalId && this.save.rels[m.rivalId]) {
+              this.save.rels[m.rivalId].grudge = Math.min(100, this.save.rels[m.rivalId].grudge + 8);
+              this.save.rels[m.rivalId].bond = Math.min(100, this.save.rels[m.rivalId].bond + 4);
+            }
+            this.audio.sfx("cash");
+            this.hud.showBanner(`🏆 1,000-FT WIN! ${et.toFixed(2)}s · +$${m.stake.toLocaleString()}`, 3.4);
+          } else {
+            const cons = Math.round(m.stake * 0.2);
+            this.save.cash += cons;
+            this.save.rep += 25;
+            this.save.grudgeLosses++;
+            this.audio.sfx("alert");
+            this.hud.showBanner(`RUNNER-UP (${et.toFixed(2)}s) · +$${cons} · NAIL THOSE TRIM SHIFTS!`, 3.4);
+          }
+          persistSave(this.save);
+          window.setTimeout(() => {
+            if (this.mission.kind === "drag") this.endMission("");
+          }, 1800);
+        }
+      }
+    } else if (m.kind === "crates") {
+      // Crate Smash & Ramp Run Arcade Loop
+      m.crateTimeLeft = Math.max(0, m.crateTimeLeft - dt);
+
+      // Check Crate Hits (water crates + golden aerial ramp crates)
+      for (const cr of this.world.crates) {
+        if (cr.hit) continue;
+        const dXZ = Math.hypot(this.ski.x - cr.x, this.ski.z - cr.z);
+        const hitDist = cr.aerial ? (this.ski.y > 0.55 ? 6.2 : 4.2) : 5.2;
+        if (dXZ < hitDist) {
+          cr.hit = true;
+          m.cratesHit++;
+          const pts = cr.aerial ? 600 : 250;
+          m.crateScore += pts;
+          m.flowLevel = Math.min(5, m.flowLevel + 1);
+          this.ski.boostMeter = Math.min(1, this.ski.boostMeter + 0.32);
+          this.pushFloat(cr.x, cr.aerial ? cr.y + 1.2 : 1.8, cr.z, cr.aerial ? `★ GOLDEN +${pts}` : `📦 +${pts}`, cr.aerial ? "#ffd15c" : "#35e2f5");
+          this.audio.sfx(cr.aerial ? "boost" : "cash");
+        }
+      }
+
+      // Check Spiked Crimson Sea Mines
+      for (const mn of this.world.mines) {
+        if (mn.hit) continue;
+        if (Math.hypot(this.ski.x - mn.x, this.ski.z - mn.z) < 3.6 && this.ski.airTime < 0.25) {
+          mn.hit = true;
+          m.crateLives = Math.max(0, m.crateLives - 1);
+          m.flowLevel = Math.max(0, m.flowLevel - 2);
+          this.ski.vx *= 0.35;
+          this.ski.vz *= 0.35;
+          this.ski.speed *= 0.35;
+          this.save.hull = Math.max(20, this.save.hull - 12);
+          this.pushFloat(mn.x, 2.0, mn.z, "💥 SEA MINE! -1 ❤️", "#ff3855");
+          this.audio.sfx("alert");
+          this.hud.showBanner(`SEA MINE HIT! ${m.crateLives} LIVES LEFT`, 1.4);
+        }
+      }
+
+      // Point waypoint at nearest remaining crate
+      let nearCr: { x: number; z: number } | null = null;
+      let nearD = Infinity;
+      for (const cr of this.world.crates) {
+        if (cr.hit) continue;
+        const d = Math.hypot(this.ski.x - cr.x, this.ski.z - cr.z);
+        if (d < nearD) { nearD = d; nearCr = cr; }
+      }
+      m.waypoint = nearCr ? [nearCr.x, nearCr.z] : null;
+
+      // Finish check: all 16 smashed OR time up OR 0 lives
+      if (m.cratesHit >= m.cratesTotal || m.crateTimeLeft <= 0 || m.crateLives <= 0) {
+        const timeBonus = m.cratesHit >= m.cratesTotal ? Math.round(m.crateTimeLeft * 35) : 0;
+        const lifeBonus = m.crateLives * 300;
+        const totalScore = m.crateScore + timeBonus + lifeBonus;
+        const medal = m.cratesHit >= 14 ? "🥇 GOLD" : m.cratesHit >= 9 ? "🥈 SILVER" : "🥉 BRONZE";
+        const cash = m.cratesHit >= 14 ? 4200 : m.cratesHit >= 9 ? 2400 : 1100;
+        this.save.cash += cash;
+        this.save.rep += Math.round(totalScore / 40);
+        if (totalScore > this.save.bestCrateScore) this.save.bestCrateScore = totalScore;
+        persistSave(this.save);
+        this.audio.sfx("cash");
+        this.hud.showBanner(`${medal} CRATE RUN! ${m.cratesHit}/${m.cratesTotal} · ${totalScore.toLocaleString()} PTS · +$${cash.toLocaleString()}`, 3.6);
+        this.endMission("");
       }
     } else if (m.kind === "photo_shoot") {
       const nextPass = this.world.photoPasses.find(p => p.cd <= 0);
@@ -1341,13 +1621,19 @@ class HoleshotV2 {
     let plMoving = false;
     let plRunning = false;
 
-    // 1. Update On-Foot Player or On-Ski Player
+    // 1. Update On-Foot Player (Thumbstick / Keyboard + Tap-to-Walk + Gentle Auto-Follow Foot Camera!)
+    if (this.orbitIdleCd > 0) this.orbitIdleCd = Math.max(0, this.orbitIdleCd - dt);
     if (this.mode === "foot") {
       const mag = Math.hypot(inp.moveX, inp.moveY);
-      if (mag > 0.08 && !this.chars.focusId && !this.hud.phoneOpen && !this.hud.podiumOpen) {
+      if (mag > 0.08 && !this.chars.focusId && !this.hud.anyModalOpen) {
+        // Manual joystick/WASD cancels Tap-to-Walk cleanly
+        if (this.walkTarget) {
+          this.walkTarget = null;
+          this.world.hideWalkRing();
+        }
         plMoving = true;
         plRunning = inp.sprint || mag > 0.86;
-        const spd = plRunning ? 6.0 : 3.5;
+        const spd = plRunning ? 6.0 : 3.6;
         const cs = Math.cos(this.camYaw), sn = Math.sin(this.camYaw);
         const wx = inp.moveX * cs + inp.moveY * sn;
         const wz = -inp.moveX * sn + inp.moveY * cs;
@@ -1356,6 +1642,42 @@ class HoleshotV2 {
         pl.z = nz;
         pl.yaw += angDiff(Math.atan2(wx, wz), pl.yaw) * (1 - Math.exp(-12 * dt));
         pl.speed = spd;
+        if (this.orbitIdleCd <= 0 && inp.moveY < -0.15) {
+          this.camYaw += angDiff(pl.yaw + Math.PI, this.camYaw) * (1 - Math.exp(-1.8 * dt));
+        }
+      } else if (this.walkTarget && !this.chars.focusId && !this.hud.anyModalOpen) {
+        const dx = this.walkTarget.x - pl.x;
+        const dz = this.walkTarget.z - pl.z;
+        const dist = Math.hypot(dx, dz);
+        const stopR = this.walkTarget.npcId ? 2.2 : 0.45;
+        if (dist <= stopR) {
+          const talkId = this.walkTarget.npcId;
+          this.walkTarget = null;
+          this.world.hideWalkRing();
+          pl.speed = 0;
+          if (talkId) {
+            const targetNpc = this.chars.npcs.find(n => n.id === talkId);
+            if (targetNpc) this.interactWithNpc(targetNpc);
+          }
+        } else {
+          plMoving = true;
+          plRunning = dist > 4.2;
+          const spd = plRunning ? 5.8 : 3.8;
+          const ux = dx / dist, uz = dz / dist;
+          const [nx, nz] = this.world.clampWalk(pl.x, pl.z, pl.x + ux * spd * dt, pl.z + uz * spd * dt);
+          if (Math.hypot(nx - pl.x, nz - pl.z) < 0.005) {
+            this.walkTarget = null;
+            this.world.hideWalkRing();
+          } else {
+            pl.x = nx;
+            pl.z = nz;
+            pl.yaw += angDiff(Math.atan2(ux, uz), pl.yaw) * (1 - Math.exp(-12 * dt));
+            pl.speed = spd;
+            if (this.orbitIdleCd <= 0) {
+              this.camYaw += angDiff(pl.yaw + Math.PI, this.camYaw) * (1 - Math.exp(-2.2 * dt));
+            }
+          }
+        }
       } else {
         pl.speed *= 0.8;
         if (this.chars.focusId) {
@@ -1372,7 +1694,7 @@ class HoleshotV2 {
       );
     }
 
-    // 2. Update JetSki Physics, Freestyle Trick Combos, Pro AI Racers & Patrol / Coast Chopper
+    // 2. Update JetSki Physics, Slide-Boost, 5-Bar Flow, Freestyle Tricks, Pro AI Racers & Patrol / Coast Chopper
     this.ski.update(
       dt,
       this.clock,
@@ -1393,7 +1715,11 @@ class HoleshotV2 {
         this.hud.showBanner(`${trickName}${mult} (${airSec.toFixed(1)}s) · +$${reward.toLocaleString()}`, 2.2);
         this.audio.sfx("cash");
       },
-      () => this.audio.sfx("splash")
+      () => this.audio.sfx("splash"),
+      () => {
+        this.audio.sfx("boost");
+        this.pushFloat(this.ski.x, this.ski.y + 2.2, this.ski.z, "⚡ SLIDE BOOST!", "#ff4fa3");
+      }
     );
     this.ski.updateAiRacers(dt, this.clock, this.world, this.mission);
     const chaseHot = this.mission.kind === "run" || this.mission.kind === "escape" || this.save.heat >= 1.5;
@@ -1788,7 +2114,7 @@ class HoleshotV2 {
       }
     }
 
-    // 3D On-Screen Projected Waypoint Diamond (Race Gates, Drops, Custom GPS, OR Active Gold Story Mission!)
+    // 3D On-Screen Projected Waypoint Diamond (Race Gates, Crates, Drops, Custom GPS, OR Active Gold Story Mission!)
     const wp = this.mission.waypoint
       ? {
           x: this.mission.waypoint[0],
@@ -1796,14 +2122,16 @@ class HoleshotV2 {
           label:
             this.mission.kind === "race" || this.mission.kind === "grudge"
               ? `GATE ${this.mission.nextGate + 1}`
-              : this.mission.kind === "photo_shoot"
-                ? `PHOTO ${this.mission.photoCount + 1}`
-                : this.mission.kind === "escape"
-                  ? "STILTSVILLE"
-                  : this.mission.dropIdx < this.mission.totalDrops
-                    ? `DROP ${this.mission.dropIdx + 1}`
-                    : "MARINA",
-          col: "#ffd15c"
+              : this.mission.kind === "crates"
+                ? `CRATE ${this.mission.cratesHit + 1}/${this.mission.cratesTotal}`
+                : this.mission.kind === "photo_shoot"
+                  ? `PHOTO ${this.mission.photoCount + 1}`
+                  : this.mission.kind === "escape"
+                    ? "STILTSVILLE"
+                    : this.mission.dropIdx < this.mission.totalDrops
+                      ? `DROP ${this.mission.dropIdx + 1}`
+                      : "MARINA",
+          col: this.mission.kind === "crates" ? "#35e2f5" : "#ffd15c"
         }
       : this.gpsTarget
         ? { x: this.gpsTarget.x, z: this.gpsTarget.z, label: this.gpsTarget.label.toUpperCase(), col: "#35e2f5" }
@@ -1811,7 +2139,7 @@ class HoleshotV2 {
           ? { x: storyTarget.x, z: storyTarget.z, label: `★ ${storyTarget.label.toUpperCase()}`, col: "#ffd15c" }
           : null;
 
-    if (wp && !this.hud.phoneOpen && !this.chars.focusId) {
+    if (wp && !this.hud.anyModalOpen && !this.chars.focusId) {
       const ax = this.mode === "ski" ? this.ski.x : this.chars.player.x;
       const az = this.mode === "ski" ? this.ski.z : this.chars.player.z;
       const dist = Math.round(Math.hypot(wp.x - ax, wp.z - az));

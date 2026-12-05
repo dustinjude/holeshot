@@ -203,6 +203,35 @@ export interface PodiumSummary {
   heatInfo?: string;
 }
 
+export type CourseId = "classic" | "star_island" | "stiltsville";
+
+export interface SceneChoice {
+  label: string;
+  tag: string;
+  style?: "hot" | "rom" | "go";
+  outcome: string;
+  cashDelta?: number;
+  repDelta?: number;
+  bondDelta?: number;
+  trustDelta?: number;
+  sparkDelta?: number;
+  grudgeDelta?: number;
+  heatDelta?: number;
+  followUp?: "drag" | "grudge" | "run" | "crates" | "date_yacht" | "date_overlook" | "talk";
+  followUpStake?: number;
+}
+
+export interface StoryScene {
+  id: string;
+  npcId: string;
+  title: string;
+  kicker: string;
+  location: string;
+  prose: string;
+  quote: string;
+  choices: [SceneChoice, SceneChoice, SceneChoice];
+}
+
 export interface SaveState {
   cash: number;
   rep: number;
@@ -210,7 +239,7 @@ export interface SaveState {
   hull: number; // 0..100% hull integrity
   time: TimeOfDay;
   weather: WeatherMode;
-  controlMode: "onehand" | "pedals";
+  controlMode: "autosteer" | "onehand" | "pedals";
   skiId: string;
   skiPaint: string; // custom hull livery hex ("default" or hex)
   ownedSkis: string[];
@@ -222,6 +251,9 @@ export interface SaveState {
   runsDone: number;
   stuntsDone: number;
   cachesFound: string[];
+  scenesPlayed: string[];
+  bestDragSec: number;
+  bestCrateScore: number;
   radioOn: boolean;
   ttsOn: boolean;
   deals: ActiveDeal[];
@@ -240,8 +272,9 @@ export interface SaveState {
 }
 
 export interface MissionState {
-  kind: "none" | "race" | "grudge" | "run" | "photo_shoot" | "escape";
+  kind: "none" | "race" | "grudge" | "run" | "photo_shoot" | "escape" | "drag" | "crates";
   title: string;
+  courseId: CourseId;
   storyMissionId?: string;
   dailyEventId?: string;
   rivalId?: string;
@@ -257,13 +290,31 @@ export interface MissionState {
   escapeTimer: number;
   spotted: boolean;
   waypoint: [number, number] | null;
-  // Racing readability & Holeshot launch telemetry
+  // Racing readability, Holeshot, Flow & Slide-Boost telemetry
   launchRev: number; // 0..1 rev during 3-2-1 countdown
   holeshotResult: "perfect" | "good" | "bog" | null;
   apexCallout: string;
   apexDir: "left" | "right" | "finish" | "";
   splitGapText: string;
   splitAhead: boolean;
+  flowLevel: number; // 0..5 clean turn-gate Flow combo (+4% top speed per bar!)
+  slideCharge: number; // 0..1 carve slide-boost charge
+  // 1,000-ft Pro-Tree Drag Race telemetry
+  dragPhase: "stage" | "amber" | "green" | "foul" | "done";
+  dragTimer: number;
+  dragReactionMs: number;
+  dragTrimIdx: number; // 0..3
+  dragTrimLit: boolean;
+  dragTrimHits: number;
+  dragDist: number; // 0..305m (1,000 ft)
+  dragRivalDist: number;
+  dragRivalSpeed: number;
+  // Crate Smash & Ramp Run telemetry
+  cratesHit: number;
+  cratesTotal: number;
+  crateLives: number;
+  crateTimeLeft: number;
+  crateScore: number;
   // Multi-objective story counters
   stuntGoal: number;
   stuntCount: number;

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { TimeOfDay, WorldSpot } from "../types";
+import type { CourseId, TimeOfDay, WorldSpot } from "../types";
 import { waveHeight } from "./waves";
 
 export interface RampSpec {
@@ -26,6 +26,24 @@ export interface RaceGate {
 export interface BayDrop {
   x: number;
   z: number;
+  mesh: THREE.Group;
+}
+
+export interface SmashCrate {
+  id: number;
+  x: number;
+  y: number;
+  z: number;
+  aerial: boolean;
+  hit: boolean;
+  mesh: THREE.Group;
+}
+
+export interface SeaMine {
+  id: number;
+  x: number;
+  z: number;
+  hit: boolean;
   mesh: THREE.Group;
 }
 
@@ -154,7 +172,10 @@ export class MiamiWorld {
     { x: 96, z: 68, yaw: -0.78, width: 6.0, length: 12.0, height: 2.9 }
   ];
   public readonly raceGates: RaceGate[] = [];
+  public currentCourseId: CourseId = "classic";
   public readonly dropPoints: BayDrop[] = [];
+  public readonly crates: SmashCrate[] = [];
+  public readonly mines: SeaMine[] = [];
   public readonly bridgePylons: { x: number; z: number; r: number }[] = [];
   public readonly sandbarCenter = new THREE.Vector2(148, 128);
   public readonly sandbarRadius = 21;
@@ -174,7 +195,7 @@ export class MiamiWorld {
     { id: "campfire", title: "CHILL BY FIRE", sub: "Sandbar · Clear Heat", x: 148, z: 128, rad: 4.5 },
     { id: "tiki_bar", title: "TIKI RUM TOAST", sub: "Sandbar Club · $180 (+10 Spark)", x: 154.5, z: 125.5, rad: 4.2 },
     { id: "jacuzzi", title: "VIP JACUZZI", sub: "The Lantern · $600 (+16 Spark)", x: 86.0, z: 132.2, rad: 4.6 },
-    { id: "reef_dice", title: "HIGH-STAKES DICE", sub: "Stiltsville · $500 Bet", x: -155.0, z: 164.0, rad: 4.8 },
+    { id: "reef_dice", title: "HIGH-STAKES DICE", sub: "Stiltsville · Play Reef Dice", x: -155.0, z: 164.0, rad: 4.8 },
     { id: "overlook", title: "MOONLIT OVERLOOK", sub: "Lighthouse · +15 Spark & Trust", x: 175.0, z: 241.0, rad: 5.2 }
   ];
   public pulseStageBoost = 0;
@@ -198,6 +219,10 @@ export class MiamiWorld {
   private raceRibbon: THREE.Mesh | null = null;
   private raceRibbonPos: Float32Array | null = null;
   private raceRibbonTex: THREE.CanvasTexture | null = null;
+  private dragStripGroup: THREE.Group | null = null;
+  private crateGroup = new THREE.Group();
+  private walkRing: THREE.Group | null = null;
+  private walkRingOuter: THREE.Mesh | null = null;
 
   constructor(scene: THREE.Scene) {
     this.buildMarina();
@@ -210,9 +235,12 @@ export class MiamiWorld {
     this.buildCruisingMegaYachts();
     this.buildCausewayBridge();
     this.buildRamps();
-    this.buildRaceCircuit();
+    this.setCourse("classic");
     this.buildRaceRibbon();
     this.buildStoryBeacon();
+    this.buildDragStrip();
+    this.buildWalkRing();
+    this.group.add(this.crateGroup);
     this.buildMidnightDrops();
     this.buildBoats();
     this.buildSeagulls();
@@ -1046,19 +1074,49 @@ export class MiamiWorld {
     return t;
   }
 
-  private buildRaceCircuit() {
-    // 8-Gate Biscayne Bay Pro Tour Circuit with Giant Inflatable Turn-Gate Arches
-    // Designed with deliberate mix of LEFT (Yellow) and RIGHT (Red) sweeping & sharp turns + Checkered Start/Finish!
-    const pts: [number, number][] = [
-      [0, 58],       // Gate 0: Start/Finish Checkered Arch straight off Marina
-      [-74, 114],    // Gate 1: Sharp Right/Chicane entry
-      [-46, 174],    // Gate 2: Quick Right sweeper
-      [-104, 212],   // Gate 3: Sharp Left hair-pin around north reef
-      [24, 208],     // Gate 4: Fast Right backstretch
-      [112, 146],    // Gate 5: Wide Right sweep toward Sandbar channel
-      [74, 96],      // Gate 6: Sharp Left S-bend
-      [96, 48]       // Gate 7: Final Right sweep back to Start/Finish
-    ];
+  public setCourse(courseId: CourseId) {
+    if (this.currentCourseId === courseId && this.raceGates.length > 0) return;
+    this.currentCourseId = courseId;
+    for (const old of this.raceGates) {
+      this.group.remove(old.group);
+    }
+    this.raceGates.length = 0;
+
+    // 3 Distinct 8-Gate Biscayne Bay Pro Tour Circuits
+    const COURSE_PTS: Record<CourseId, [number, number][]> = {
+      classic: [
+        [0, 58],       // Gate 0: Start/Finish Checkered Arch straight off Marina
+        [-74, 114],    // Gate 1: Sharp Right/Chicane entry
+        [-46, 174],    // Gate 2: Quick Right sweeper
+        [-104, 212],   // Gate 3: Sharp Left hair-pin around north reef
+        [24, 208],     // Gate 4: Fast Right backstretch
+        [112, 146],    // Gate 5: Wide Right sweep toward Sandbar channel
+        [74, 96],      // Gate 6: Sharp Left S-bend
+        [96, 48]       // Gate 7: Final Right sweep back to Start/Finish
+      ],
+      star_island: [
+        [0, 58],       // Gate 0: Marina launch straightaway
+        [68, 82],      // Gate 1: Fast east sweeper toward The Lantern
+        [124, 102],    // Gate 2: Wide left around Sandbar shoals
+        [176, 168],    // Gate 3: High-speed outer bay blast
+        [142, 232],    // Gate 4: Cape Florida lighthouse bend
+        [54, 212],     // Gate 5: Venetian Causeway sprint
+        [42, 142],     // Gate 6: Mega-Yacht chicane
+        [-24, 96]      // Gate 7: Final left hairpin to Marina finish
+      ],
+      stiltsville: [
+        [0, 58],       // Gate 0: Marina launch
+        [-58, 92],     // Gate 1: West channel kink
+        [-118, 128],   // Gate 2: Stiltsville outer approach
+        [-188, 172],   // Gate 3: Reef slalom hairpin
+        [-126, 236],   // Gate 4: Causeway north sweep
+        [-38, 248],    // Gate 5: Open-water full-boost straight
+        [-22, 176],    // Gate 6: Mid-bay chicane
+        [-64, 124]     // Gate 7: Tight left exit into home stretch
+      ]
+    };
+
+    const pts = COURSE_PTS[courseId] || COURSE_PTS.classic;
     const startTex = this.makeArchTex("start");
     const rightTex = this.makeArchTex("right");
     const leftTex = this.makeArchTex("left");
@@ -1074,8 +1132,6 @@ export class MiamiWorld {
       const ux1 = inX / inL, uz1 = inZ / inL;
       const ux2 = outX / outL, uz2 = outZ / outL;
 
-      // Cross product in XZ plane (forward = +Z, right = -X in Three.js Y-up look):
-      // Right vector of heading (ux, uz) is (-uz, ux). Dot(out, right) > 0 => turning RIGHT!
       const turnDotRight = outX * (-uz1) + outZ * ux1;
       const cosAng = Math.max(-1, Math.min(1, ux1 * ux2 + uz1 * uz2));
       const turnDeg = (Math.acos(cosAng) * 180) / Math.PI;
@@ -1083,7 +1139,6 @@ export class MiamiWorld {
       const turnDir: "left" | "right" | "start" = idx === 0 ? "start" : turnDotRight > 0 ? "right" : "left";
       const turnSharp = turnDeg >= 58;
 
-      // Orient arch perpendicular to average travel direction so racers fly cleanly through it
       const avgX = ux1 + ux2, avgZ = uz1 + uz2;
       const yaw = Math.atan2(avgX, avgZ);
 
@@ -1111,7 +1166,6 @@ export class MiamiWorld {
         side: THREE.DoubleSide
       });
 
-      // Giant Twin Inflatable Pylons (16.4m gate width, 11.8m arch clearance — unmistakable at 65+ MPH!)
       const halfW = 8.2;
       for (const sx of [-halfW, halfW]) {
         const pontoon = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.05, 1.4, 12), baseMat);
@@ -1126,7 +1180,6 @@ export class MiamiWorld {
         cap.position.set(sx, 12.2, 0);
         g.add(cap);
 
-        // Glowing trim collars on pylons
         const collar = new THREE.Mesh(
           new THREE.TorusGeometry(1.22, 0.16, 8, 16),
           new THREE.MeshBasicMaterial({ color: 0xffffff })
@@ -1136,12 +1189,10 @@ export class MiamiWorld {
         g.add(collar);
       }
 
-      // High-Contrast Overhead Arch Crossbar Banner (16.4m wide × 2.8m tall)
       const crossbar = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2 + 1.2, 2.75, 1.25), bannerMat);
       crossbar.position.set(0, 12.1, 0);
       g.add(crossbar);
 
-      // Pulsing Floating Target Halo inside the Arch
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(4.8, 0.26, 8, 32),
         new THREE.MeshBasicMaterial({ color: primaryHex, transparent: true, opacity: 0.48 })
@@ -1149,7 +1200,6 @@ export class MiamiWorld {
       ring.position.set(0, 5.8, 0);
       g.add(ring);
 
-      // Towering Vertical Translucent Sky Beacon starting ABOVE crossbar (13.5m -> 85m, zero glare over arch banner!)
       const skyBeam = new THREE.Mesh(
         new THREE.CylinderGeometry(0.7, 2.8, 72, 12, 1, true),
         new THREE.MeshBasicMaterial({
@@ -1165,7 +1215,7 @@ export class MiamiWorld {
       g.add(skyBeam);
 
       this.group.add(g);
-      this.raceGates.push({ x, z, rad: 15.0, yaw, turnDir, turnSharp, group: g, ring, skyBeam });
+      this.raceGates.push({ x, z, rad: 15.5, yaw, turnDir, turnSharp, group: g, ring, skyBeam });
     });
   }
 
@@ -1313,6 +1363,203 @@ export class MiamiWorld {
     if (visible) {
       this.storyBeacon.position.set(x, isWater ? -0.5 : 0.02, z);
     }
+  }
+
+  private buildDragStrip() {
+    // 1,000-ft (305m) Pro Drag Strip running straight north from z = 34 to z = 339!
+    // Left lane (Player): x = -0.5 | Center buoys: x = 2.75 | Right lane (Rival): x = 6.0
+    const dg = new THREE.Group();
+    const laneMatL = new THREE.MeshBasicMaterial({ color: 0x35e2f5 });
+    const laneMatC = new THREE.MeshBasicMaterial({ color: 0xffd15c });
+    const laneMatR = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
+    const buoyGeo = new THREE.CylinderGeometry(0.45, 0.65, 2.2, 8);
+
+    for (let z = 44; z <= 339; z += 34) {
+      for (const [bx, mat] of [[-4.5, laneMatL], [2.75, laneMatC], [10.0, laneMatR]] as [number, THREE.Material][]) {
+        const b = new THREE.Mesh(buoyGeo, mat);
+        b.position.set(bx, 0.2, z);
+        dg.add(b);
+      }
+    }
+
+    // Glowing Twin Lane Water Guides
+    const stripGeo = new THREE.PlaneGeometry(0.45, 305);
+    for (const [lx, col] of [[-4.5, 0x35e2f5], [2.75, 0xffd15c], [10.0, 0xff4fa3]] as [number, number][]) {
+      const rail = new THREE.Mesh(
+        stripGeo,
+        new THREE.MeshBasicMaterial({
+          color: col,
+          transparent: true,
+          opacity: 0.52,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        })
+      );
+      rail.rotation.x = -Math.PI / 2;
+      rail.position.set(lx, -0.55, 186.5);
+      dg.add(rail);
+    }
+
+    // Towering 1,000-FT Checkered Finish Gantry at z = 339
+    const fin = new THREE.Group();
+    fin.position.set(2.75, -0.8, 339);
+    const pylonM = new THREE.MeshStandardMaterial({ color: 0x42e88b, emissive: new THREE.Color(0x42e88b), emissiveIntensity: 0.35, roughness: 0.3 });
+    for (const sx of [-9.2, 9.2]) {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.4, 13, 10), pylonM);
+      p.position.set(sx, 6.5, 0);
+      fin.add(p);
+    }
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(19.6, 3.0, 1.4),
+      new THREE.MeshBasicMaterial({ map: makeBannerTex("1,000 FT FINISH", "PRO DRAG STRIP · BISCAYNE BAY", "#42e88b") })
+    );
+    bar.position.set(0, 12.6, 0);
+    fin.add(bar);
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.9, 3.2, 75, 12, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0x42e88b, transparent: true, opacity: 0.22, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+    );
+    beam.position.set(0, 50, 0);
+    fin.add(beam);
+    dg.add(fin);
+
+    dg.visible = false;
+    this.group.add(dg);
+    this.dragStripGroup = dg;
+  }
+
+  public setDragStripVisible(on: boolean) {
+    if (this.dragStripGroup) this.dragStripGroup.visible = on;
+  }
+
+  public setRaceGatesVisible(on: boolean) {
+    for (const g of this.raceGates) {
+      g.group.visible = on;
+    }
+  }
+
+  public spawnCrateField() {
+    this.clearCrateField();
+    // 12 Floating Neon Water Crates in an exciting sweeping run across Biscayne Bay
+    const waterPts: [number, number][] = [
+      [0, 54], [-18, 72], [-36, 94], [-56, 122],
+      [-28, 146], [8, 152], [44, 142], [74, 118],
+      [62, 86], [28, 104], [-10, 124], [24, 178]
+    ];
+    const crateGeo = new THREE.BoxGeometry(2.3, 2.3, 2.3);
+    const waterMat = new THREE.MeshStandardMaterial({
+      color: 0x35e2f5,
+      emissive: new THREE.Color(0x1698c4),
+      emissiveIntensity: 0.55,
+      roughness: 0.28,
+      metalness: 0.2
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xffd15c,
+      emissive: new THREE.Color(0xff9a1a),
+      emissiveIntensity: 0.72,
+      roughness: 0.22,
+      metalness: 0.45
+    });
+    const ringGeo = new THREE.RingGeometry(1.8, 2.5, 18);
+
+    let nextId = 1;
+    for (const [cx, cz] of waterPts) {
+      const g = new THREE.Group();
+      const box = new THREE.Mesh(crateGeo, waterMat);
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.85, 11, 8, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x35e2f5, transparent: true, opacity: 0.22, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      beam.position.y = 6;
+      const halo = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x35e2f5, transparent: true, opacity: 0.65, side: THREE.DoubleSide }));
+      halo.rotation.x = -Math.PI / 2;
+      halo.position.y = -0.8;
+      g.add(box, beam, halo);
+      g.position.set(cx, 0.2, cz);
+      this.crateGroup.add(g);
+      this.crates.push({ id: nextId++, x: cx, y: 0.2, z: cz, aerial: false, hit: false, mesh: g });
+    }
+
+    // 4 Golden Aerial Crates floating off the lips of the 4 bay stunt ramps (2x bonus points!)
+    for (const r of this.ramps) {
+      const ax = r.x + Math.sin(r.yaw) * (r.length * 0.68);
+      const az = r.z + Math.cos(r.yaw) * (r.length * 0.68);
+      const ay = r.height + 1.25;
+      const g = new THREE.Group();
+      const box = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 2.6), goldMat);
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 1.15, 16, 8, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xffd15c, transparent: true, opacity: 0.3, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      beam.position.y = 8;
+      g.add(box, beam);
+      g.position.set(ax, ay, az);
+      this.crateGroup.add(g);
+      this.crates.push({ id: nextId++, x: ax, y: ay, z: az, aerial: true, hit: false, mesh: g });
+    }
+
+    // 8 Spiked Crimson Sea Mines bobbing between crate lines!
+    const minePts: [number, number][] = [
+      [-10, 64], [-42, 108], [-12, 138], [26, 146],
+      [62, 130], [46, 98], [8, 114], [-34, 162]
+    ];
+    const mineBodyMat = new THREE.MeshStandardMaterial({ color: 0x221018, roughness: 0.4, metalness: 0.55 });
+    const mineGlowMat = new THREE.MeshBasicMaterial({ color: 0xff2b4a });
+    let mId = 1;
+    for (const [mx, mz] of minePts) {
+      const mg = new THREE.Group();
+      const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, 0), mineBodyMat);
+      const warnRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.1, 0.16, 6, 18),
+        new THREE.MeshBasicMaterial({ color: 0xff2b4a, transparent: true, opacity: 0.8 })
+      );
+      warnRing.rotation.x = Math.PI / 2;
+      const topBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.38, 8, 6), mineGlowMat);
+      topBeacon.position.y = 1.65;
+      mg.add(sphere, warnRing, topBeacon);
+      mg.position.set(mx, -0.3, mz);
+      this.crateGroup.add(mg);
+      this.mines.push({ id: mId++, x: mx, z: mz, hit: false, mesh: mg });
+    }
+  }
+
+  public clearCrateField() {
+    while (this.crateGroup.children.length > 0) {
+      this.crateGroup.remove(this.crateGroup.children[0]);
+    }
+    this.crates.length = 0;
+    this.mines.length = 0;
+  }
+
+  private buildWalkRing() {
+    const wg = new THREE.Group();
+    const inner = new THREE.Mesh(
+      new THREE.RingGeometry(0.28, 0.44, 24),
+      new THREE.MeshBasicMaterial({ color: 0x35e2f5, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })
+    );
+    inner.rotation.x = -Math.PI / 2;
+    const outer = new THREE.Mesh(
+      new THREE.RingGeometry(0.56, 0.72, 24),
+      new THREE.MeshBasicMaterial({ color: 0x7ff5ff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false })
+    );
+    outer.rotation.x = -Math.PI / 2;
+    wg.add(inner, outer);
+    wg.position.y = 0.06;
+    wg.visible = false;
+    this.group.add(wg);
+    this.walkRing = wg;
+    this.walkRingOuter = outer;
+  }
+
+  public showWalkRing(x: number, z: number) {
+    if (!this.walkRing) return;
+    this.walkRing.position.set(x, 0.06, z);
+    this.walkRing.visible = true;
+  }
+
+  public hideWalkRing() {
+    if (this.walkRing) this.walkRing.visible = false;
   }
 
   private buildMidnightDrops() {
@@ -1931,6 +2178,30 @@ export class MiamiWorld {
         dp.mesh.position.y = waveHeight(dp.x, dp.z, t) + 0.45;
         dp.mesh.rotation.y = t * 1.4;
       }
+    }
+
+    // Animate Crate Smash crates, Sea Mines, and Tap-to-Walk ring
+    for (const cr of this.crates) {
+      cr.mesh.visible = !cr.hit;
+      if (!cr.hit) {
+        cr.mesh.rotation.y = t * (cr.aerial ? 2.4 : 1.5) + cr.id;
+        cr.mesh.position.y = cr.aerial
+          ? cr.y + Math.sin(t * 3.2 + cr.id) * 0.35
+          : waveHeight(cr.x, cr.z, t) + 0.55 + Math.sin(t * 2.6 + cr.id) * 0.16;
+      }
+    }
+    for (const mn of this.mines) {
+      mn.mesh.visible = !mn.hit;
+      if (!mn.hit) {
+        mn.mesh.rotation.y = -t * 1.2 + mn.id;
+        mn.mesh.position.y = waveHeight(mn.x, mn.z, t) + 0.25;
+        const pulse = 0.92 + Math.sin(t * 7.5 + mn.id) * 0.12;
+        mn.mesh.scale.setScalar(pulse);
+      }
+    }
+    if (this.walkRing?.visible && this.walkRingOuter) {
+      const s = 0.85 + Math.sin(t * 6.5) * 0.22;
+      this.walkRingOuter.scale.setScalar(s);
     }
   }
 
