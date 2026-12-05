@@ -1546,8 +1546,10 @@ void main(){
   vec3 d=normalize(vD); float y=max(d.y,0.0);
   vec3 col=mix(uHor,uZen,pow(y,0.52));
   float s=max(dot(d,uSun),0.0);
-  // Horizon sunset/sunrise glow band toward sun azimuth
-  col+=uSunCol*(pow(s,6.0)*0.22*uWarm*exp(-y*3.2));
+  // Horizon sunset/sunrise glow band toward sun azimuth + warm coastal city night horizon glow behind skyline (-Z)
+  col+=uSunCol*(pow(s,6.0)*0.24*uWarm*exp(-y*3.2));
+  float cityDir=smoothstep(-0.15,0.85,-d.z);
+  col+=mix(vec3(0.45,0.22,0.44),vec3(0.14,0.42,0.58),0.5+0.5*d.x)*cityDir*exp(-y*5.2)*(uNight*0.42+uWarm*0.18);
   // Crisp sun/moon disc + soft atmospheric halo
   col+=uSunCol*(pow(s,mix(1600.0,2600.0,uNight))*2.2+pow(s,140.0)*0.34+pow(s,16.0)*0.11);
   // Multi-octave drifting clouds tinted warmly by sun
@@ -1563,6 +1565,19 @@ void main(){
   scene.add(new T3.Mesh(hubTrack(new T3.SphereGeometry(148,28,16)),skyMat));
   HUB.skyMat=skyMat;
 
+  const hubGlowTex=()=>{
+    const c=document.createElement('canvas'); c.width=c.height=32;
+    const x=c.getContext('2d'), g=x.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0,'rgba(255,255,255,1)');
+    g.addColorStop(.32,'rgba(255,244,218,.82)');
+    g.addColorStop(.70,'rgba(255,220,160,.24)');
+    g.addColorStop(1,'rgba(255,220,160,0)');
+    x.fillStyle=g; x.fillRect(0,0,32,32);
+    const t=new T3.CanvasTexture(c); t.needsUpdate=true;
+    return hubTrack(t);
+  };
+  const glowSprite=(night||evening)?hubGlowTex():null;
+
   if(night){
     const sp=[], n=240;
     for(let i=0;i<n;i++){
@@ -1571,15 +1586,15 @@ void main(){
     }
     const sg=hubTrack(new T3.BufferGeometry());
     sg.setAttribute('position',new T3.Float32BufferAttribute(sp,3));
-    scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.35,sizeAttenuation:true,fog:false}))));
+    scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.55,map:glowSprite,transparent:true,alphaTest:.02,depthWrite:false,sizeAttenuation:true,fog:false}))));
   }
 
   // 3-point outdoor lighting with real-time directional soft shadows!
-  const hemiSky=night?0x4c6fa8:evening?0xffc496:morning?0xffe4c6:0xeaf4ff;
-  const hemiGnd=night?0x182538:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
-  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.68:evening?.78:.72));
+  const hemiSky=night?0x5876b0:evening?0xffc496:morning?0xffe4c6:0xeaf4ff;
+  const hemiGnd=night?0x2e2436:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
+  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.72:evening?.78:.72));
 
-  const sun=new T3.DirectionalLight(night?0x9ac0f8:evening?0xffa460:morning?0xffd8b2:0xfff6e2,night?.66:evening?1.12:1.05);
+  const sun=new T3.DirectionalLight(night?0xa4c4f4:evening?0xffa460:morning?0xffd8b2:0xfff6e2,night?.58:evening?1.04:1.05);
   sun.position.copy(sunDir).multiplyScalar(42);
   sun.castShadow=true;
   const smSize=W<H?512:1024;
@@ -1616,7 +1631,7 @@ void main(){
       uFogD:{value:night?.0095:.0048},
       uSun:{value:sunDir.clone()},
       uSunCol:{value:cSun.clone()},
-      uGlow:{value:night?1.0:evening?0.58:0.0}
+      uGlow:{value:night?1.0:evening?0.62:0.0}
     },
     vertexShader:`uniform float uT; varying vec3 vW; varying float vH;
 void main(){
@@ -1653,15 +1668,21 @@ void main(){
   vec3 col=mix(body,sky,fres*0.84);
   // Crisp sun/moon water glitter path
   float sd=max(dot(R,uSun),0.0);
-  col+=uSunCol*(pow(sd,300.0)*1.45+pow(sd,24.0)*0.14);
-  // Warm amber bar/pier lantern & cyan east-stage reflections shimmering on ripples at evening/night
+  col+=uSunCol*(pow(sd,280.0)*1.60+pow(sd,22.0)*0.16);
+  // Stretched neon & lantern reflections dancing across dark evening/night ripples (Velvet Bar, East Stage, Gantry & Yacht underglow!)
   if(uGlow>0.01){
-    float rip=0.55+0.45*sin(t1.b*12.0+uT*2.8);
-    float dBar=length(vW.xz-vec2(-12.5,-2.5));
-    float dPierL=length(vW.xz-vec2(0.0,1.5));
-    float dStg=length(vW.xz-vec2(12.2,-5.5));
-    col+=vec3(1.0,0.68,0.32)*(exp(-dBar*0.095)*0.55+exp(-dPierL*0.075)*0.32)*uGlow*rip;
-    col+=vec3(0.28,0.86,1.0)*exp(-dStg*0.10)*0.48*uGlow*rip;
+    float rip=0.45+0.55*pow(0.5+0.5*sin(t1.b*14.0+uT*3.0+g.x*6.0),1.4);
+    float beat=0.78+0.22*sin(uT*5.8);
+    float dBar=length((vW.xz-vec2(-13.8,-2.5))*vec2(1.0,0.68));
+    float dPierL=length(vW.xz-vec2(0.0,2.5));
+    float dStg=length((vW.xz-vec2(13.2,-6.0))*vec2(1.0,0.72));
+    float dYachtE=length(vW.xz-vec2(22.5,3.2));
+    float dYachtW=length(vW.xz-vec2(-20.0,5.6));
+    col+=vec3(1.0,0.62,0.30)*(exp(-dBar*0.085)*0.72+exp(-dPierL*0.070)*0.38)*uGlow*rip;
+    col+=vec3(1.0,0.28,0.58)*exp(-dBar*0.13)*0.34*uGlow*rip;
+    col+=vec3(0.20,0.88,1.0)*exp(-dStg*0.082)*0.74*uGlow*rip*beat;
+    col+=vec3(1.0,0.26,0.54)*exp(-dStg*0.125)*0.36*uGlow*rip*(1.25-beat*0.35);
+    col+=vec3(0.14,0.86,0.98)*(exp(-dYachtE*0.15)+exp(-dYachtW*0.15))*0.42*uGlow*rip;
   }
   // Animated shoreline foam lapping right along the pier pilings & seawall
   float foamNoise=t1.b*0.6+t2.b*0.4;
@@ -1677,10 +1698,10 @@ void main(){
   scene.add(water);
   HUB.water=water; HUB.waterMat=waterMat; HUB.waterPos=null; HUB.waterBase=null;
 
-  // ZONE A/C/D/B: PBR Walkable Marina Pier Decks & Concrete Paddock Apron (receive real-time shadows + subtle damp sheen at night/evening!)
+  // ZONE A/C/D/B: PBR Walkable Marina Pier Decks & Concrete Paddock Apron (satin-damp reflective sheen at night/evening!)
   const stonePier=['doh','olb','gyr'].includes(townCode);
-  const deckRough=night||evening?(stonePier?.52:.48):(stonePier?.68:.62);
-  const deckEnv=night||evening?.48:.32;
+  const deckRough=night?(stonePier?.48:.46):evening?(stonePier?.56:.54):(stonePier?.68:.60);
+  const deckEnv=night?.56:evening?.46:.34;
   const deckMat=hubStd({map:hubDeckTex(stonePier,4,7),roughness:deckRough,metalness:.04,envMapIntensity:deckEnv});
   const deck=new T3.Mesh(hubTrack(new T3.BoxGeometry(14.0,.42,21.6)),deckMat);
   deck.position.set(0,-.21,1.0); deck.receiveShadow=true;
@@ -1780,7 +1801,7 @@ void main(){
     const eAttr=new T3.BufferAttribute(ep,3);
     eg.setAttribute('position',eAttr);
     const ePts=new T3.Points(eg,hubTrack(new T3.PointsMaterial({
-      color:0xffcf78,size:night?.14:.11,transparent:true,opacity:night?.72:.45,
+      color:0xffcf78,size:night?.22:.16,map:glowSprite,transparent:true,alphaTest:.02,opacity:night?.78:.52,
       blending:T3.AdditiveBlending,depthWrite:false
     })));
     scene.add(ePts);

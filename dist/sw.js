@@ -2,7 +2,7 @@
 // (everything Plate One ships), so an installed copy updates itself when a new build is published. Fonts are cached the
 // first time they load. On activate, every old cache except the current VERSION and ART ('tour-art-1') is deleted so phones
 // upgrading from the old root build clean up stale caches while keeping cached photographs.
-const VERSION = "t-files-244e2e00bf";
+const VERSION = "t-files-435480fa98";
 const FILES = ["./","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","js/GLTFLoader.js","js/game.js","js/three.min.js","js/tour.js","manifest.webmanifest","models/green-black/model.json","models/green-black/tex0.jpg","models/green-black/tex1.jpg","models/green-black/tex2.jpg","models/hero-race/model.json","models/hero-race/tex0.jpg","models/hero-race/tex1.jpg","models/hero-race/tex2.jpg","models/rider-fly/model.json","models/rider-fly/tex0.jpg","models/ski-105/model.json","models/ski-105/tex0.jpg","models/ski-116/model.json","models/ski-116/tex0.jpg","models/ski-apex/model.json","models/ski-apex/tex0.jpg","models/ski-apex/tex1.jpg","models/ski-apex/tex2.jpg","models/ski-blue/model.json","models/ski-blue/tex0.jpg","models/ski-blue/tex1.jpg","models/ski-blue/tex2.jpg","models/ski-miami/model.json","models/ski-miami/tex0.jpg","models/ski-miami/tex1.jpg","models/ski-miami/tex2.jpg","models/ski-viper/model.json","models/ski-viper/tex0.jpg","models/ski-viper/tex1.jpg","models/ski-viper/tex2.jpg","packs/cay.json","packs/dab.json","packs/doh.json","packs/epi.json","packs/gyr.json","packs/hav.json","packs/mia.json","packs/olb.json","packs/pat.json","packs/tob.json","packs/tour.json","packs/tr.json"];
 const ART = 'tour-art-1';
 self.addEventListener('install', e => {

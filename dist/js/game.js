@@ -4136,27 +4136,36 @@ function g3Scenery(S,P){
       for(let i=0;i<n;i++) for(let k=0;k<4;k++){const A=R[i], B=R[i+1], col=k===0?(i>4&&i<n-5?cap:rock):k===2?band:(i&1?rock:band); b.quad(A[k],A[(k+1)%4],B[(k+1)%4],B[k],col);}
       g3Across(add(b),m.x,m.y,m.h);
     }else if(m.t==='tower'){
-      // the race tower on the beach
+      // the race tower on the beach (upgrades to sculpted Blender Race Control & Timing Tower!)
       const b=new Bld(), y=Math.max(0,g3Ground(m.x,m.y)), st=C3('#9aa3a8');
       for(const i of [-1,1]) for(const j of [-1,1]){b.box(i*16,y+33,j*16,2,66,2,st); b.limb([i*16,y+2,j*16],[i*16,y+40,-j*16],1.2,1.2,st);}
       b.box(0,y+40,0,38,3,38,C3('#c9ced0')); b.box(0,y+67,0,44,3,44,wht); b.box(18,y+60,0,1.2,10,36,red); b.box(-18,y+46,0,1,9,34,dk);
       b.box(0,y+82,0,1.4,28,1.4,st);
-      const t=add(b); t.position.set(m.x,0,m.y);
-      const f=new T3.Mesh(new T3.PlaneGeometry(22,14),G.matChk); f.position.set(m.x+11,y+89,m.y); S.add(f);
+      const fb=add(b); fb.position.set(m.x,0,m.y);
+      const host=new T3.Group(); host.position.set(m.x,y,m.y); S.add(host);
+      g3PropLoad('models/race/race-tower/').then(src=>{if(G.site!==S) return; host.add(src.clone(true)); fb.visible=false;}).catch(()=>{});
+      const f=new T3.Mesh(new T3.PlaneGeometry(22,14),G.matChk); f.position.set(m.x+11,y+91,m.y); S.add(f);
     }else if(m.t==='light'){
+      // coastal lighthouse (upgrades to sculpted Blender tapered stone & crimson-banded lighthouse!)
       const b=new Bld(), y=Math.max(0,g3Ground(m.x,m.y))-1;
       b.geo(new T3.CylinderGeometry(8,13,72,12),wht,0,y+36,0); b.geo(new T3.CylinderGeometry(10.6,11.8,13,12),red,0,y+40,0);
       b.geo(new T3.CylinderGeometry(13,13,3,12),dk,0,y+73,0); b.geo(new T3.CylinderGeometry(6.5,6.5,12,8),C3('#ffe9a0'),0,y+80,0); b.geo(new T3.ConeGeometry(9.5,10,8),red,0,y+91,0);
-      const t=add(b); t.position.set(m.x,0,m.y);
+      const fb=add(b); fb.position.set(m.x,0,m.y);
+      const host=new T3.Group(); host.position.set(m.x,y,m.y); S.add(host);
+      g3PropLoad('models/race/lighthouse/').then(src=>{if(G.site!==S) return; host.add(src.clone(true)); fb.visible=false;}).catch(()=>{});
     }else if(m.t==='pier'){
-      // a pier out from the beach with a pavilion on its head
-      const b=new Bld(), L=m.x2-m.x, pl=C3('#b79a72'), pile=C3('#6b5843');
+      // a pier out from the beach with a pavilion on its head (upgrades to sculpted Blender Solmar Pier Club!)
+      const b=new Bld(), L=m.x2-m.x, pl=C3('#b79a72'), pile=C3('#6b5843'), rL=Math.max(20,L-42);
       b.box(L/2,17,0,L,3,26,pl);
       for(let x=10;x<L;x+=48) for(const z of [-10,10]) b.box(x,6,z,4,24,4,pile);
-      for(const z of [-13,13]) b.box(L/2,23,z,L,1.4,1.4,wht);
-      b.box(L-22,27,0,34,17,30,wht); b.box(L-22,23,0,35,6,31,C3('#2b7fd9'));
-      const c=[[L-42,36,-18],[L-2,36,-18],[L-2,36,18],[L-42,36,18]]; for(let k=0;k<4;k++) b.tri(c[k],c[(k+1)%4],[L-22,48,0],C3('#d8563a'));
+      for(const z of [-13,13]) b.box(rL/2,23,z,rL,1.4,1.4,wht);
       const t=add(b); t.position.set(m.x,0,m.y);
+      const pb=new Bld();
+      pb.box(L-22,27,0,34,17,30,wht); pb.box(L-22,23,0,35,6,31,C3('#2b7fd9'));
+      const c=[[L-42,36,-18],[L-2,36,-18],[L-2,36,18],[L-42,36,18]]; for(let k=0;k<4;k++) pb.tri(c[k],c[(k+1)%4],[L-22,48,0],C3('#d8563a'));
+      const pavFb=add(pb); pavFb.position.set(m.x,0,m.y);
+      const pavHost=new T3.Group(); pavHost.position.set(m.x+L-22,18.4,m.y); S.add(pavHost);
+      g3PropLoad('models/race/pier-pavilion/').then(src=>{if(G.site!==S) return; pavHost.add(src.clone(true)); pavFb.visible=false;}).catch(()=>{});
     }else if(m.t==='huts'){
       // huts on stilts over the lagoon, joined by a boardwalk
       const b=new Bld(), pile=C3('#6b5843'), deck=C3('#b79a72'), wall=C3('#e9dcc0'), roof=C3('#b08a4a');
@@ -4220,10 +4229,16 @@ function g3Scenery(S,P){
     }
     g3Many(S,b.done(),G.matI,list);
   }
-  // the start band, stretched across the lane just ahead of the front row
+  // the start band, stretched across the lane just ahead of the front row (upgrades to sculpted Blender optical start-gate pylons!)
   {const p=PATH[(FRONT+3)%N], b=new Bld(), w=p.w+6;
    for(const sd of [-1,1]){b.geo(new T3.CylinderGeometry(3.2,3.2,14,8),red,sd*w,5,0); b.geo(new T3.CylinderGeometry(3.4,3.4,4,8),wht,sd*w,7,0);}
-   g3Across(add(b),p.x,p.y,p.h);
+   const poleFb=add(b); g3Across(poleFb,p.x,p.y,p.h);
+   const poleHost=new T3.Group(); g3Across(poleHost,p.x,p.y,p.h); S.add(poleHost);
+   g3PropLoad('models/race/start-pylon/').then(src=>{
+     if(G.site!==S) return;
+     for(const sd of [-1,1]){const cl=src.clone(true); cl.position.set(sd*w,0,0); poleHost.add(cl);}
+     poleFb.visible=false;
+   }).catch(()=>{});
    G.band=new T3.Mesh(new T3.BoxGeometry(w*2,1.3,1.3),new T3.MeshBasicMaterial({color:0xfdfdf8})); G.band.material.userData.own=true;
    g3Across(G.band,p.x,p.y,p.h); S.add(G.band); G.bandT=0;}
 }
@@ -4285,13 +4300,27 @@ function g3Site(){
   if(site.drag) for(let j=FRONT+2;j<wd.finIdx+40;j+=2){const p=PATH[j]; fl.push({x:p.x,z:p.y,s:4.4,col:j===wd.finIdx?red:wht});}
   G.fl=fl; G.flM=new T3.InstancedMesh(new T3.IcosahedronGeometry(1,1),G.matF,fl.length); G.flM.frustumCulled=false;
   fl.forEach((f,i)=>G.flM.setColorAt(i,f.col)); S.add(G.flM);
-  // turn buoys: tall cylinders, red for a left turn and yellow for a right
+  // turn buoys: sculpted glossy inflatable motorsport apex buoys (red for left turn, yellow for right; instant procedural fallback!)
+  const buoySlots=[];
   G.tb=TURNS.map(g=>{
-    const b=new Bld(), c=g.right?yel:red;
+    const host=new T3.Group(), b=new Bld(), c=g.right?yel:red;
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,5,0); b.geo(new T3.CylinderGeometry(11.3,11.3,6,12),wht,0,14,0);
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,23,0); b.geo(new T3.ConeGeometry(11,8,12),c,0,33,0);
-    const m=new T3.Mesh(b.done(),g.right?G.matY:G.matR); m.position.set(g.x,0,g.y); S.add(m); return m;
+    const fb=new T3.Mesh(b.done(),g.right?G.matY:G.matR);
+    host.add(fb); host.position.set(g.x,0,g.y); S.add(host);
+    buoySlots.push({host,fb,right:!!g.right});
+    return host;
   });
+  if(buoySlots.length){
+    for(const right of [false,true]){
+      const list=buoySlots.filter(q=>q.right===right);
+      if(!list.length) continue;
+      g3PropLoad(right?'models/race/turn-buoy-yel/':'models/race/turn-buoy-red/').then(src=>{
+        if(G.site!==S) return;
+        for(const q of list){q.host.add(src.clone(true)); q.fb.visible=false;}
+      }).catch(()=>{});
+    }
+  }
   // the finish: sculpted Blender pontoon box-truss gantry w/ HOLESHOT FINISH banner (instant procedural fallback while loading!)
   {const f=PATH[wd.finIdx||0], w=f.w+16, b=new Bld(), k=C3('#10181c');
    const finFb=new T3.Group();
@@ -5913,7 +5942,18 @@ function proOlbia(S,P,lit){
    f.wedge(-170,130,30,30,-6,40,-6,44,w); f.wedge(130,190,30,3,-6,44,10,48,w); f.box(-20,8,0,300,6,60.4,r);
    f.box(-30,58,0,220,28,54,w); f.box(-30,60,0,218,6,54.6,k); f.box(-50,82,0,140,20,46,w); f.box(-50,84,0,138,5,46.6,k); f.box(-110,104,0,22,24,14,r);
    const m=new T3.Mesh(f.done(),G.mat); m.rotation.y=-Math.PI/2; S.add(m); G.bob.push({m,x:2900,z:2200,k:.4});}
-  const yg=proYacht(); for(const [x,z,a] of [[700,4500,.4],[2300,4650,2],[1500,4900,1.2]]) if(proGap(x,z)>120){const m=new T3.Mesh(yg,G.mat); m.rotation.y=a; S.add(m); G.bob.push({m,x,z,k:1});}
+  const yg=proYacht(), ySlots=[];
+  for(const [x,z,a] of [[700,4500,.4],[2300,4650,2],[1500,4900,1.2]]) if(proGap(x,z)>120){
+    const host=new T3.Group(), fb=new T3.Mesh(yg,G.mat);
+    host.add(fb); host.rotation.y=a; S.add(host); G.bob.push({m:host,x,z,k:1});
+    ySlots.push({host,fb});
+  }
+  if(ySlots.length&&typeof g3PropLoad==='function'){
+    g3PropLoad('models/hub/marina-yacht/').then(src=>{
+      if(G.site!==S) return;
+      for(const sl of ySlots){const cl=src.clone(true); cl.scale.setScalar(11.5); cl.rotation.y=Math.PI/2; cl.position.y=-2.5; sl.host.add(cl); sl.fb.visible=false;}
+    }).catch(()=>{});
+  }
   // rows of mussel floats west of the west pier
   const fl=[]; for(let r=0;r<6;r++) for(let i=0;i<22;i++) fl.push({x:-150-r*70,y:1,z:900+i*90,a:0,sx:5,col:C3(i%3?'#2a2f33':'#d8382c')});
   g3Many(S,new T3.SphereGeometry(1,8,6),G.matI,fl);
@@ -9059,8 +9099,10 @@ void main(){
   vec3 d=normalize(vD); float y=max(d.y,0.0);
   vec3 col=mix(uHor,uZen,pow(y,0.52));
   float s=max(dot(d,uSun),0.0);
-  // Horizon sunset/sunrise glow band toward sun azimuth
-  col+=uSunCol*(pow(s,6.0)*0.22*uWarm*exp(-y*3.2));
+  // Horizon sunset/sunrise glow band toward sun azimuth + warm coastal city night horizon glow behind skyline (-Z)
+  col+=uSunCol*(pow(s,6.0)*0.24*uWarm*exp(-y*3.2));
+  float cityDir=smoothstep(-0.15,0.85,-d.z);
+  col+=mix(vec3(0.45,0.22,0.44),vec3(0.14,0.42,0.58),0.5+0.5*d.x)*cityDir*exp(-y*5.2)*(uNight*0.42+uWarm*0.18);
   // Crisp sun/moon disc + soft atmospheric halo
   col+=uSunCol*(pow(s,mix(1600.0,2600.0,uNight))*2.2+pow(s,140.0)*0.34+pow(s,16.0)*0.11);
   // Multi-octave drifting clouds tinted warmly by sun
@@ -9076,6 +9118,19 @@ void main(){
   scene.add(new T3.Mesh(hubTrack(new T3.SphereGeometry(148,28,16)),skyMat));
   HUB.skyMat=skyMat;
 
+  const hubGlowTex=()=>{
+    const c=document.createElement('canvas'); c.width=c.height=32;
+    const x=c.getContext('2d'), g=x.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0,'rgba(255,255,255,1)');
+    g.addColorStop(.32,'rgba(255,244,218,.82)');
+    g.addColorStop(.70,'rgba(255,220,160,.24)');
+    g.addColorStop(1,'rgba(255,220,160,0)');
+    x.fillStyle=g; x.fillRect(0,0,32,32);
+    const t=new T3.CanvasTexture(c); t.needsUpdate=true;
+    return hubTrack(t);
+  };
+  const glowSprite=(night||evening)?hubGlowTex():null;
+
   if(night){
     const sp=[], n=240;
     for(let i=0;i<n;i++){
@@ -9084,15 +9139,15 @@ void main(){
     }
     const sg=hubTrack(new T3.BufferGeometry());
     sg.setAttribute('position',new T3.Float32BufferAttribute(sp,3));
-    scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.35,sizeAttenuation:true,fog:false}))));
+    scene.add(new T3.Points(sg,hubTrack(new T3.PointsMaterial({color:0xfff2dc,size:1.55,map:glowSprite,transparent:true,alphaTest:.02,depthWrite:false,sizeAttenuation:true,fog:false}))));
   }
 
   // 3-point outdoor lighting with real-time directional soft shadows!
-  const hemiSky=night?0x4c6fa8:evening?0xffc496:morning?0xffe4c6:0xeaf4ff;
-  const hemiGnd=night?0x182538:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
-  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.68:evening?.78:.72));
+  const hemiSky=night?0x5876b0:evening?0xffc496:morning?0xffe4c6:0xeaf4ff;
+  const hemiGnd=night?0x2e2436:hubColor(pal.shal).lerp(new T3.Color('#ffffff'),.22);
+  scene.add(new T3.HemisphereLight(hemiSky,hemiGnd,night?.72:evening?.78:.72));
 
-  const sun=new T3.DirectionalLight(night?0x9ac0f8:evening?0xffa460:morning?0xffd8b2:0xfff6e2,night?.66:evening?1.12:1.05);
+  const sun=new T3.DirectionalLight(night?0xa4c4f4:evening?0xffa460:morning?0xffd8b2:0xfff6e2,night?.58:evening?1.04:1.05);
   sun.position.copy(sunDir).multiplyScalar(42);
   sun.castShadow=true;
   const smSize=W<H?512:1024;
@@ -9129,7 +9184,7 @@ void main(){
       uFogD:{value:night?.0095:.0048},
       uSun:{value:sunDir.clone()},
       uSunCol:{value:cSun.clone()},
-      uGlow:{value:night?1.0:evening?0.58:0.0}
+      uGlow:{value:night?1.0:evening?0.62:0.0}
     },
     vertexShader:`uniform float uT; varying vec3 vW; varying float vH;
 void main(){
@@ -9166,15 +9221,21 @@ void main(){
   vec3 col=mix(body,sky,fres*0.84);
   // Crisp sun/moon water glitter path
   float sd=max(dot(R,uSun),0.0);
-  col+=uSunCol*(pow(sd,300.0)*1.45+pow(sd,24.0)*0.14);
-  // Warm amber bar/pier lantern & cyan east-stage reflections shimmering on ripples at evening/night
+  col+=uSunCol*(pow(sd,280.0)*1.60+pow(sd,22.0)*0.16);
+  // Stretched neon & lantern reflections dancing across dark evening/night ripples (Velvet Bar, East Stage, Gantry & Yacht underglow!)
   if(uGlow>0.01){
-    float rip=0.55+0.45*sin(t1.b*12.0+uT*2.8);
-    float dBar=length(vW.xz-vec2(-12.5,-2.5));
-    float dPierL=length(vW.xz-vec2(0.0,1.5));
-    float dStg=length(vW.xz-vec2(12.2,-5.5));
-    col+=vec3(1.0,0.68,0.32)*(exp(-dBar*0.095)*0.55+exp(-dPierL*0.075)*0.32)*uGlow*rip;
-    col+=vec3(0.28,0.86,1.0)*exp(-dStg*0.10)*0.48*uGlow*rip;
+    float rip=0.45+0.55*pow(0.5+0.5*sin(t1.b*14.0+uT*3.0+g.x*6.0),1.4);
+    float beat=0.78+0.22*sin(uT*5.8);
+    float dBar=length((vW.xz-vec2(-13.8,-2.5))*vec2(1.0,0.68));
+    float dPierL=length(vW.xz-vec2(0.0,2.5));
+    float dStg=length((vW.xz-vec2(13.2,-6.0))*vec2(1.0,0.72));
+    float dYachtE=length(vW.xz-vec2(22.5,3.2));
+    float dYachtW=length(vW.xz-vec2(-20.0,5.6));
+    col+=vec3(1.0,0.62,0.30)*(exp(-dBar*0.085)*0.72+exp(-dPierL*0.070)*0.38)*uGlow*rip;
+    col+=vec3(1.0,0.28,0.58)*exp(-dBar*0.13)*0.34*uGlow*rip;
+    col+=vec3(0.20,0.88,1.0)*exp(-dStg*0.082)*0.74*uGlow*rip*beat;
+    col+=vec3(1.0,0.26,0.54)*exp(-dStg*0.125)*0.36*uGlow*rip*(1.25-beat*0.35);
+    col+=vec3(0.14,0.86,0.98)*(exp(-dYachtE*0.15)+exp(-dYachtW*0.15))*0.42*uGlow*rip;
   }
   // Animated shoreline foam lapping right along the pier pilings & seawall
   float foamNoise=t1.b*0.6+t2.b*0.4;
@@ -9190,10 +9251,10 @@ void main(){
   scene.add(water);
   HUB.water=water; HUB.waterMat=waterMat; HUB.waterPos=null; HUB.waterBase=null;
 
-  // ZONE A/C/D/B: PBR Walkable Marina Pier Decks & Concrete Paddock Apron (receive real-time shadows + subtle damp sheen at night/evening!)
+  // ZONE A/C/D/B: PBR Walkable Marina Pier Decks & Concrete Paddock Apron (satin-damp reflective sheen at night/evening!)
   const stonePier=['doh','olb','gyr'].includes(townCode);
-  const deckRough=night||evening?(stonePier?.52:.48):(stonePier?.68:.62);
-  const deckEnv=night||evening?.48:.32;
+  const deckRough=night?(stonePier?.48:.46):evening?(stonePier?.56:.54):(stonePier?.68:.60);
+  const deckEnv=night?.56:evening?.46:.34;
   const deckMat=hubStd({map:hubDeckTex(stonePier,4,7),roughness:deckRough,metalness:.04,envMapIntensity:deckEnv});
   const deck=new T3.Mesh(hubTrack(new T3.BoxGeometry(14.0,.42,21.6)),deckMat);
   deck.position.set(0,-.21,1.0); deck.receiveShadow=true;
@@ -9293,7 +9354,7 @@ void main(){
     const eAttr=new T3.BufferAttribute(ep,3);
     eg.setAttribute('position',eAttr);
     const ePts=new T3.Points(eg,hubTrack(new T3.PointsMaterial({
-      color:0xffcf78,size:night?.14:.11,transparent:true,opacity:night?.72:.45,
+      color:0xffcf78,size:night?.22:.16,map:glowSprite,transparent:true,alphaTest:.02,opacity:night?.78:.52,
       blending:T3.AdditiveBlending,depthWrite:false
     })));
     scene.add(ePts);

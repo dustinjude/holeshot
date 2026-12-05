@@ -507,27 +507,36 @@ function g3Scenery(S,P){
       for(let i=0;i<n;i++) for(let k=0;k<4;k++){const A=R[i], B=R[i+1], col=k===0?(i>4&&i<n-5?cap:rock):k===2?band:(i&1?rock:band); b.quad(A[k],A[(k+1)%4],B[(k+1)%4],B[k],col);}
       g3Across(add(b),m.x,m.y,m.h);
     }else if(m.t==='tower'){
-      // the race tower on the beach
+      // the race tower on the beach (upgrades to sculpted Blender Race Control & Timing Tower!)
       const b=new Bld(), y=Math.max(0,g3Ground(m.x,m.y)), st=C3('#9aa3a8');
       for(const i of [-1,1]) for(const j of [-1,1]){b.box(i*16,y+33,j*16,2,66,2,st); b.limb([i*16,y+2,j*16],[i*16,y+40,-j*16],1.2,1.2,st);}
       b.box(0,y+40,0,38,3,38,C3('#c9ced0')); b.box(0,y+67,0,44,3,44,wht); b.box(18,y+60,0,1.2,10,36,red); b.box(-18,y+46,0,1,9,34,dk);
       b.box(0,y+82,0,1.4,28,1.4,st);
-      const t=add(b); t.position.set(m.x,0,m.y);
-      const f=new T3.Mesh(new T3.PlaneGeometry(22,14),G.matChk); f.position.set(m.x+11,y+89,m.y); S.add(f);
+      const fb=add(b); fb.position.set(m.x,0,m.y);
+      const host=new T3.Group(); host.position.set(m.x,y,m.y); S.add(host);
+      g3PropLoad('models/race/race-tower/').then(src=>{if(G.site!==S) return; host.add(src.clone(true)); fb.visible=false;}).catch(()=>{});
+      const f=new T3.Mesh(new T3.PlaneGeometry(22,14),G.matChk); f.position.set(m.x+11,y+91,m.y); S.add(f);
     }else if(m.t==='light'){
+      // coastal lighthouse (upgrades to sculpted Blender tapered stone & crimson-banded lighthouse!)
       const b=new Bld(), y=Math.max(0,g3Ground(m.x,m.y))-1;
       b.geo(new T3.CylinderGeometry(8,13,72,12),wht,0,y+36,0); b.geo(new T3.CylinderGeometry(10.6,11.8,13,12),red,0,y+40,0);
       b.geo(new T3.CylinderGeometry(13,13,3,12),dk,0,y+73,0); b.geo(new T3.CylinderGeometry(6.5,6.5,12,8),C3('#ffe9a0'),0,y+80,0); b.geo(new T3.ConeGeometry(9.5,10,8),red,0,y+91,0);
-      const t=add(b); t.position.set(m.x,0,m.y);
+      const fb=add(b); fb.position.set(m.x,0,m.y);
+      const host=new T3.Group(); host.position.set(m.x,y,m.y); S.add(host);
+      g3PropLoad('models/race/lighthouse/').then(src=>{if(G.site!==S) return; host.add(src.clone(true)); fb.visible=false;}).catch(()=>{});
     }else if(m.t==='pier'){
-      // a pier out from the beach with a pavilion on its head
-      const b=new Bld(), L=m.x2-m.x, pl=C3('#b79a72'), pile=C3('#6b5843');
+      // a pier out from the beach with a pavilion on its head (upgrades to sculpted Blender Solmar Pier Club!)
+      const b=new Bld(), L=m.x2-m.x, pl=C3('#b79a72'), pile=C3('#6b5843'), rL=Math.max(20,L-42);
       b.box(L/2,17,0,L,3,26,pl);
       for(let x=10;x<L;x+=48) for(const z of [-10,10]) b.box(x,6,z,4,24,4,pile);
-      for(const z of [-13,13]) b.box(L/2,23,z,L,1.4,1.4,wht);
-      b.box(L-22,27,0,34,17,30,wht); b.box(L-22,23,0,35,6,31,C3('#2b7fd9'));
-      const c=[[L-42,36,-18],[L-2,36,-18],[L-2,36,18],[L-42,36,18]]; for(let k=0;k<4;k++) b.tri(c[k],c[(k+1)%4],[L-22,48,0],C3('#d8563a'));
+      for(const z of [-13,13]) b.box(rL/2,23,z,rL,1.4,1.4,wht);
       const t=add(b); t.position.set(m.x,0,m.y);
+      const pb=new Bld();
+      pb.box(L-22,27,0,34,17,30,wht); pb.box(L-22,23,0,35,6,31,C3('#2b7fd9'));
+      const c=[[L-42,36,-18],[L-2,36,-18],[L-2,36,18],[L-42,36,18]]; for(let k=0;k<4;k++) pb.tri(c[k],c[(k+1)%4],[L-22,48,0],C3('#d8563a'));
+      const pavFb=add(pb); pavFb.position.set(m.x,0,m.y);
+      const pavHost=new T3.Group(); pavHost.position.set(m.x+L-22,18.4,m.y); S.add(pavHost);
+      g3PropLoad('models/race/pier-pavilion/').then(src=>{if(G.site!==S) return; pavHost.add(src.clone(true)); pavFb.visible=false;}).catch(()=>{});
     }else if(m.t==='huts'){
       // huts on stilts over the lagoon, joined by a boardwalk
       const b=new Bld(), pile=C3('#6b5843'), deck=C3('#b79a72'), wall=C3('#e9dcc0'), roof=C3('#b08a4a');
@@ -591,10 +600,16 @@ function g3Scenery(S,P){
     }
     g3Many(S,b.done(),G.matI,list);
   }
-  // the start band, stretched across the lane just ahead of the front row
+  // the start band, stretched across the lane just ahead of the front row (upgrades to sculpted Blender optical start-gate pylons!)
   {const p=PATH[(FRONT+3)%N], b=new Bld(), w=p.w+6;
    for(const sd of [-1,1]){b.geo(new T3.CylinderGeometry(3.2,3.2,14,8),red,sd*w,5,0); b.geo(new T3.CylinderGeometry(3.4,3.4,4,8),wht,sd*w,7,0);}
-   g3Across(add(b),p.x,p.y,p.h);
+   const poleFb=add(b); g3Across(poleFb,p.x,p.y,p.h);
+   const poleHost=new T3.Group(); g3Across(poleHost,p.x,p.y,p.h); S.add(poleHost);
+   g3PropLoad('models/race/start-pylon/').then(src=>{
+     if(G.site!==S) return;
+     for(const sd of [-1,1]){const cl=src.clone(true); cl.position.set(sd*w,0,0); poleHost.add(cl);}
+     poleFb.visible=false;
+   }).catch(()=>{});
    G.band=new T3.Mesh(new T3.BoxGeometry(w*2,1.3,1.3),new T3.MeshBasicMaterial({color:0xfdfdf8})); G.band.material.userData.own=true;
    g3Across(G.band,p.x,p.y,p.h); S.add(G.band); G.bandT=0;}
 }
@@ -656,13 +671,27 @@ function g3Site(){
   if(site.drag) for(let j=FRONT+2;j<wd.finIdx+40;j+=2){const p=PATH[j]; fl.push({x:p.x,z:p.y,s:4.4,col:j===wd.finIdx?red:wht});}
   G.fl=fl; G.flM=new T3.InstancedMesh(new T3.IcosahedronGeometry(1,1),G.matF,fl.length); G.flM.frustumCulled=false;
   fl.forEach((f,i)=>G.flM.setColorAt(i,f.col)); S.add(G.flM);
-  // turn buoys: tall cylinders, red for a left turn and yellow for a right
+  // turn buoys: sculpted glossy inflatable motorsport apex buoys (red for left turn, yellow for right; instant procedural fallback!)
+  const buoySlots=[];
   G.tb=TURNS.map(g=>{
-    const b=new Bld(), c=g.right?yel:red;
+    const host=new T3.Group(), b=new Bld(), c=g.right?yel:red;
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,5,0); b.geo(new T3.CylinderGeometry(11.3,11.3,6,12),wht,0,14,0);
     b.geo(new T3.CylinderGeometry(11,11,12,12),c,0,23,0); b.geo(new T3.ConeGeometry(11,8,12),c,0,33,0);
-    const m=new T3.Mesh(b.done(),g.right?G.matY:G.matR); m.position.set(g.x,0,g.y); S.add(m); return m;
+    const fb=new T3.Mesh(b.done(),g.right?G.matY:G.matR);
+    host.add(fb); host.position.set(g.x,0,g.y); S.add(host);
+    buoySlots.push({host,fb,right:!!g.right});
+    return host;
   });
+  if(buoySlots.length){
+    for(const right of [false,true]){
+      const list=buoySlots.filter(q=>q.right===right);
+      if(!list.length) continue;
+      g3PropLoad(right?'models/race/turn-buoy-yel/':'models/race/turn-buoy-red/').then(src=>{
+        if(G.site!==S) return;
+        for(const q of list){q.host.add(src.clone(true)); q.fb.visible=false;}
+      }).catch(()=>{});
+    }
+  }
   // the finish: sculpted Blender pontoon box-truss gantry w/ HOLESHOT FINISH banner (instant procedural fallback while loading!)
   {const f=PATH[wd.finIdx||0], w=f.w+16, b=new Bld(), k=C3('#10181c');
    const finFb=new T3.Group();
